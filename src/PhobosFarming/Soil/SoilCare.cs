@@ -299,5 +299,9 @@ public static class SoilCare
         if (Seen.Wants("farming.soil-tested", pawn)) Seen.Note("farming.soil-tested", pawn, zone.label + ", pH " + soil.reading.ph.ToString("0.0"));
         Messages.Message("PhobosFarming_SoilTested".Translate(pawn.LabelShort.Named("PAWN"), zone.label.Named("ZONE"), SoilWords.Acidity(soil.reading.ph).Named("ACIDITY"),
             soil.reading.ph.ToString("0.0").Named("PH")).Resolve(), new TargetInfo(zone.Cells[0], zone.Map), MessageTypeDefOf.TaskCompletion, historical: false);
+        // Farming 0.10.0: and in the next report from a home that writes them.
+        if (Framework.Mail.PhobosReports.Wants(zone.Map.Parent))
+            Framework.Mail.PhobosReports.Post(zone.Map.Parent, "soil:" + zone.ID, "PhobosFarming_NewsTested".Translate(pawn.LabelShort.Named("PAWN"), zone.label.Named("ZONE"),
+                SoilWords.Acidity(soil.reading.ph).Named("ACIDITY"), soil.reading.ph.ToString("0.0").Named("PH")).Resolve());
     }
 }

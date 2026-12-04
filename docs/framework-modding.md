@@ -1145,6 +1145,34 @@ PhobosMail.Deliver(message);
 - **Words are the player's language when it was written**, so translate before you post.
 - A message takes about 2 to 3 kB in the save. The player's setting **Most mail kept** limits how many.
 - `Phobos.Framework.Rules.MailboxRule` has the grades, what goes first at the limit and what goes on the air first; `FlatMapRule` lays a piece of the planet out flat, for a map in a window. Neither touches the game.
+- **A kind may take a thing's picture** (0.442.0): `iconThing` in place of `iconPath`, for a picture that is a folder or changes with the number.
+
+### News of the colony's places (Framework 0.442.0)
+
+**Your mod can say what happens at a home the player is not looking at.** The line goes into that home's next report, which D'thorga Radio Framework writes and carries. Without it nothing is made and nothing is kept, so you need no check of your own.
+
+```csharp
+using Phobos.Framework.Mail;
+
+// Something has happened. Ask first where the words cost anything to build.
+if (PhobosReports.Wants(map.Parent))
+    PhobosReports.Post(map.Parent, "mymod.kiln:" + kiln.def.defName, "MyMod_NewsKiln".Translate(kiln.Label), trouble: true);
+
+// Something is wrong and stays so: asked for once a day at each home that reports. Once, at start-up.
+PhobosReports.AddStanding("my mod's kilns", home => KilnsOutOfLime(home).Select(kiln => new PhobosNews("mymod.lime", "MyMod_NewsLime".Translate(), trouble: true)));
+```
+
+| What | What it does |
+| --- | --- |
+| `key` | The same for the same news. Posted again before the report has gone, it only counts up: "(212 in all)" |
+| `trouble` | The home writes the same day, and the letter comes at Priority. Otherwise the line waits for the next report |
+| `PhobosReports.Carrier` | Whoever takes the news to where it is read (an `INewsCarrier`). One only; the radio sets it |
+| `PhobosMail.KnowOurs(key, name, often)` | A sender of the colony's own, with how often they write until the player chooses (`MailOften`: `OnlyTrouble`, `Daily`, `Weekly`) |
+| `Phobos.Framework.Rules.MailReportRule` | Whether a report is due today. It does not touch the game |
+
+- **Write it as the people there would**: one whole line, in the player's language, with no mod's name in it.
+- **Never use it in place of an alert.** On the map the player is looking at, your alerts do this already, and the home that reads the reports writes none.
+- What the Framework says itself: crops killed by cold or by poison, and a works in trouble.
 
 ## Pictures, fades and progress bars
 

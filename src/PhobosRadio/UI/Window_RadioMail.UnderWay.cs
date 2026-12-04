@@ -41,6 +41,7 @@ public sealed partial class Window_RadioMail
             if (item.HomeMap == home)
                 pieces.Add(new PieceRow(item, item.def, TitleOf(item), SatelliteMail.WaitText(item), SatelliteMail.LeftTicks(item) is { } left
                     ? (item.OneWay ? "PhobosRadioHomes_Left" : "PhobosRadioMail_Left").Translate(left.ToStringTicksToPeriod().Named("TIME")).Resolve() : ""));
+        ReadRoadPieces();
         foreach (PrintWaiting print in HomePrinting.All)
             if (print is { def: { } def, content: { } content } && print.HomeMap == home)
                 pieces.Add(new PieceRow(null, def, "PhobosRadioHomes_PrintTitle".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), print.from.Named("FROM")).Resolve(),
@@ -51,6 +52,8 @@ public sealed partial class Window_RadioMail
     {
         string by = item.byMicrowave ? "PhobosRadioHomes_ByMicrowave".Translate().Resolve() : item.byRadio ? "PhobosRadioHomes_ByRadio".Translate().Resolve()
             : item.bySteps ? MailSteps.ByText(item) : item.satellite?.Label ?? "PhobosRadioMail_NoneYet".Translate().Resolve();
+        // Radio 0.189.0: what one of the colony's own has written.
+        if (item.letter is { } letter) return "PhobosRadioAway_Piece".Translate(letter.from.Named("FROM"), letter.subject.Named("SUBJECT"), by.Named("CALL")).Resolve();
         return item.content is { } content
             ? "PhobosRadioHomes_PieceThing".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), item.townName.Named("HOME"), by.Named("CALL")).Resolve()
             : "PhobosRadioMail_Piece".Translate((item.def?.LabelCap ?? "?").Named("KIND"), item.townName.Named("TOWN"), by.Named("CALL")).Resolve();
@@ -125,7 +128,7 @@ public sealed partial class Window_RadioMail
     void Pieces(Rect rect)
     {
         Widgets.BeginGroup(rect);
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioMail_SectionUnderWay".Translate(), pieces.Count(piece => piece.Item != null) + " / " + SatelliteMail.MostUnderWay);
+        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioMail_SectionUnderWay".Translate(), pieces.Count(piece => piece.Item is { letter: null }) + " / " + SatelliteMail.MostUnderWay);
         var outer = new Rect(0f, y, rect.width, rect.height - y);
         if (pieces.Count == 0)
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioMail_NoneUnderWay".Translate());

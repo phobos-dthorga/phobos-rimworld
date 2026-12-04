@@ -140,6 +140,9 @@ public sealed class ConvoyReachSource : IConvoyReachSource
     /// <summary>Radio 0.180.0: whether home sees the road through the convoy's camera, which D'thorga Framework asks as an ambush comes.</summary>
     public bool SeenFromHome(Caravan convoy) => RoadCameras.SeenFromHome(convoy);
 
+    /// <summary>Radio 0.189.0: when home last heard it, and the mail that waits for it.</summary>
+    public IEnumerable<string> HeardLines(Caravan convoy) => LastHeard.Lines(convoy);
+
     static IReadOnlyList<RelayNode> TradeEnds(Phobos.Framework.Trade.RemoteTradeAsk ask)
     {
         var ends = new List<RelayNode>();

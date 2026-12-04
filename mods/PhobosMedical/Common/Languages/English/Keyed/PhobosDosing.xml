@@ -88,4 +88,7 @@
   <PhobosDosing_SettingAnimalCareDesc>Animals bonded to someone, or with a master, are given cures, drugs against a disease that is winning, protection from toxins, and relief from extreme pain. Never anything addictive, and nothing their kind cannot swallow.</PhobosDosing_SettingAnimalCareDesc>
   <PhobosDosing_RefusalAnimalCannotTake>An animal cannot take {DRUG}.</PhobosDosing_RefusalAnimalCannotTake>
   <PhobosDosing_RefusalAddictiveForAnimal>{DRUG} is addictive; it is never given to an animal.</PhobosDosing_RefusalAddictiveForAnimal>
+
+  <!-- In a report from another of your homes (Medical 0.46.0), as the people there would write it. {WHAT} is what the alert says somebody lacks. -->
+  <PhobosDosing_NewsLacking>We have nothing for {WHO}: {WHAT}</PhobosDosing_NewsLacking>
 </LanguageData>

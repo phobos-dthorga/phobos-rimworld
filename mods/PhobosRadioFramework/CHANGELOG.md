@@ -24,6 +24,30 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.189.0] - 2026-12-04 - Draft
+
+Your own people by mail, the third slice of radio mail. Needs D'thorga Framework 0.442.0. Every figure is authored. Not yet tested in game (rows 1297 to 1315). **No setting is new or changed.**
+
+### Added
+
+- **Who is away is on the mail's map**: caravans, convoys and aircraft stand where home last heard their radio. The selected one shows its trail, there and on the world map.
+- **Overdue**: one that falls silent past the hour it gave opens one message by itself, with when and where it was last heard. A routine letter says when it is heard again.
+- **A report from the road** each day at a halt: how far, what happened, wounds, fuel and food. Trouble comes at the side, and one that cannot go on opens by itself.
+- **Letters to the road**: pick somebody under Away from home, in Write. It is read out by radio, or they fetch it at a place that holds your mail, where they also leave their own.
+- **Letters in somebody's own hand**: people away write home in the evening to whoever they miss, in one of eight manners by their traits. The reader is happier for four days and writes back. Colonists lent to another faction write too.
+- **Your other homes report** to one of them: people, food, stores, what runs low, and what is wrong in their fields, works and sickbeds. A button puts what they ask for in a caravan's load.
+- **Far places say when something is wrong**, or fall silent: relay masts and posts with data gear, and the depots and outposts beside them.
+- **How often each of your own writes**, under Who writes: trouble only, daily or weekly.
+- **A patient's readings**: send them by mail to a friendly town's doctor, or a better one at another home. The answer helps whoever tends or operates on that patient for three days. The patient needs a powered vitals monitor.
+
+### Changed
+
+- **The alert for those not heard from** also says where home last heard their radio.
+
+### For modders
+
+- **A manner of writing is a LetterMannerDef**, and what homes count is storesWatched in the rules Def. FarPlaces.Register adds a sort of far place. The modders' page for the radio has the rest.
+
 ## [0.188.1] - 2026-12-04 - Draft
 
 Not yet tested in game.

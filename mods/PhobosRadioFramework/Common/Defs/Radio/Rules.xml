@@ -322,6 +322,38 @@
       <Steel>25</Steel>
       <ComponentIndustrial>3</ComponentIndustrial>
     </mailboxCosts>
+    <!-- Your own people by mail (Radio 0.189.0; docs/development/radio-mail.md, ML12 and ML15 to ML21). Agent defaults, authored. Somebody who was heard is overdue 12 hours after the
+         hour they gave, and never within 6 hours of their last word; with no hour given, after a day on the move or three days standing. Home keeps 96 places of a trail (four days of
+         hours). The colony writes a letter home every 3 days at the most and one person every 8, at three chances in ten an evening hour. -->
+    <overdue>
+      <silentHours>6</silentHours>
+      <graceHours>12</graceHours>
+      <movingHours>24</movingHours>
+      <haltedHours>72</haltedHours>
+    </overdue>
+    <trailPlaces>96</trailPlaces>
+    <roadLetterEveryDays>3</roadLetterEveryDays>
+    <roadLetterPersonDays>8</roadLetterPersonDays>
+    <roadLetterChance>0.3</roadLetterChance>
+    <!-- What another home counts in its reports, and the least it would like to have: so many, and so many more a head. Below that, or going so fast that it lasts under eight days, it
+         asks for more. Food is counted in days of meals, by the game's own 1.6 nutrition a head. -->
+    <storesFoodDays>8</storesFoodDays>
+    <storesWatched>
+      <li><thing>Steel</thing><least>150</least></li>
+      <li><thing>WoodLog</thing><least>100</least></li>
+      <li><thing>ComponentIndustrial</thing><least>8</least></li>
+      <li><thing>Plasteel</thing></li>
+      <li><thing>ComponentSpacer</thing></li>
+      <li><thing>MedicineIndustrial</thing><least>5</least><eachPerson>2</eachPerson></li>
+      <li><thing>MedicineHerbal</thing></li>
+      <li><thing>Chemfuel</thing><least>75</least></li>
+      <li><thing>Uranium</thing></li>
+      <li><thing>Cloth</thing></li>
+      <li><thing>Silver</thing></li>
+    </storesWatched>
+    <!-- A far doctor's written advice on one patient closes half the gap between the two doctors' levels, as a call's does at its best, and serves for three days. -->
+    <mailedAdviceDays>3</mailedAdviceDays>
+    <mailedAdviceShare>0.5</mailedAdviceShare>
     <sstvAlbumMax>60</sstvAlbumMax>
     <sstvMapShotsMax>12</sstvMapShotsMax>
     <!-- Pirate and propaganda stations (Radio 0.134.0; Ideology; PP1 to PP5). Agent defaults, authored: heard within 40 tiles, 19:00 to

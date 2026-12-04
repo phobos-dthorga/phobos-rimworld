@@ -26,7 +26,7 @@ public sealed partial class Window_RadioMail
 
     void WriteTo(MapParent to, MailGrade urgent)
     {
-        place = to;
+        (place, roadKey) = (to, null);
         grade = urgent;
         pane = Pane.Write;
         kindsTick = readTick = -99999;
@@ -57,8 +57,11 @@ public sealed partial class Window_RadioMail
                     Widgets.Label(new Rect(6f, 0f, rect.width - 12f, high), refusal);
                     y = high + 6f;
                 }
-            Towns(new Rect(0f, y, TownsWidth, rect.height - y));
-            Kinds(new Rect(TownsWidth + 10f, y, rect.width - TownsWidth - 10f, rect.height - y));
+            float away = RoadList(new Rect(0f, y, TownsWidth, rect.height - y));
+            Towns(new Rect(0f, y + away, TownsWidth, rect.height - y - away));
+            var desk = new Rect(TownsWidth + 10f, y, rect.width - TownsWidth - 10f, rect.height - y);
+            if (roadKey != null && roadPage is { } page) RoadDesk(desk, page);
+            else Kinds(desk);
         }
         finally
         {
@@ -85,7 +88,7 @@ public sealed partial class Window_RadioMail
             MapParent each = places[i];
             bool ours = i < homes;
             var row = new Rect(0f, i * TownHeight, view.width, TownHeight - 2f);
-            if (each == place) Widgets.DrawHighlightSelected(row);
+            if (each == place && roadKey == null) Widgets.DrawHighlightSelected(row);
             Widgets.DrawHighlightIfMouseover(row);
             if ((ours ? each.ExpandingIcon : each.Faction?.def.FactionIcon) is { } icon)
             {
@@ -103,7 +106,7 @@ public sealed partial class Window_RadioMail
                     Widgets.Label(new Rect(row.xMax - 42f, row.y, 38f, row.height), goodwill.ToStringWithSign());
             if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, ours ? "PhobosRadioHomes_HomeTip".Translate(each.LabelCap.Named("HOME")) : "PhobosRadioMail_TownTip".Translate(each.LabelCap.Named("TOWN"), (each.Faction?.Name ?? "").Named("FACTION"), goodwill.ToStringWithSign().Named("GOODWILL")));
             if (!Widgets.ButtonInvisible(row)) continue;
-            place = each;
+            (place, roadKey) = (each, null);
             kindsTick = readTick = -99999;
             break;
         }

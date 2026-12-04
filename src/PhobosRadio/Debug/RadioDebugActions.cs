@@ -99,6 +99,28 @@ public static class RadioDebugActions
     private static void FillMail() =>
         Log.Message(Find.AnyPlayerHomeMap is { } home ? $"[PhobosRadio] {RadioMail.FillBox(home)} letter(s) posted; the mail holds {Phobos.Framework.Mail.PhobosMail.Messages.Count}." : "[PhobosRadio] No home to post to.");
 
+    /// <summary>Radio 0.189.0: everyone away who was heard is made to have been silent for four days, so that home misses them.</summary>
+    [DebugAction(Category, "Away: make all overdue", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void MakeOverdue() => Log.Message($"[PhobosRadio] {LastHeard.MakeOverdue()} of {LastHeard.Tracks.Count} who are away are now overdue. The next hour's look hears them again if their radio gets home.");
+
+    /// <summary>Radio 0.189.0: one hour's look now: positions, reports, letters and whatever waits.</summary>
+    [DebugAction(Category, "Away: listen now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void ListenNow()
+    {
+        LastHeard.Hourly();
+        Log.Message("[PhobosRadio] Away now:\n" + string.Join("\n", LastHeard.Tracks.Select(track => "  " + track.name + ": " + (LastHeard.Line(track) ?? "never heard") + "; " + (LastHeard.MailLine(track) ?? "no mail"))));
+    }
+
+    [DebugAction(Category, "Away: everyone writes home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void WriteHome() => Log.Message($"[PhobosRadio] {RoadLetters.WriteNow()} letter(s) written; each goes home once its caravan's radio gets through clearly, at the next hour's look.");
+
+    [DebugAction(Category, "Away: log a letter in every manner", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void LogLetters() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio]\n" + RoadLetters.Samples(home) : "[PhobosRadio] No home.");
+
+    [DebugAction(Category, "Reports: homes and far places now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void ReportNow() =>
+        Log.Message($"[PhobosRadio] {HomeReports.ReportNow()} other home(s) and {FarPlaces.ReportNow()} far place(s) reported to {HomeReports.Main?.Label ?? "nobody"}. None is written with no way there, or while the last still waits.");
+
     /// <summary>Radio 0.183.0: sticks the dish of every big-dish satellite whose dish is open, or opens every stuck one, for testing.</summary>
     [DebugAction(Category, "Satellites: stick or open big dishes", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void StickOrOpenDishes()

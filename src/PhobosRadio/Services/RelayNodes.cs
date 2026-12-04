@@ -418,6 +418,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     public bool PowersScatter => false;
     /// <summary>How sound the mast is, 1 new (Radio 0.37.0): it wears in the weather while the losses setting is on.</summary>
     float condition = 1f;
+    /// <summary>How sound it is, for its own report (Radio 0.189.0).</summary>
+    public float Condition => condition;
     /// <summary>Components a convoy spends to service it (authored).</summary>
     public const int ServiceComponents = 1;
     const int LookTicks = 2500;

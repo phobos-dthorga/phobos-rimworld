@@ -1,3 +1,4 @@
+using Phobos.Radio.Physics;
 using System.Collections.Generic;
 using Verse;
 
@@ -543,6 +544,24 @@ public class RadioRulesDef : Def
     public float mailDeskHours = 0.6f;
     /// <summary>What a mailbox at a relay mast or a relay post takes.</summary>
     public List<ThingDefCountClass> mailboxCosts = new();
+
+    // Your own people report (Radio 0.189.0; docs/development/radio-mail.md, slice 3). Every figure authored, for the owner to revise.
+    /// <summary>How long a silence lasts before somebody away is overdue.</summary>
+    public OverdueFigures overdue = new();
+    /// <summary>The places one trail keeps: at one an hour while it moves, some days of driving.</summary>
+    public int trailPlaces = 96;
+    /// <summary>The fewest days between two letters that people away write home, whoever writes; and between two from the same person.</summary>
+    public float roadLetterEveryDays = 3f;
+    public float roadLetterPersonDays = 8f;
+    /// <summary>The chance, each evening hour at rest, that somebody sits down to write once it is time for one.</summary>
+    public float roadLetterChance = 0.3f;
+    /// <summary>The stores another home counts in its reports, with the least it would like to have of each.</summary>
+    public List<StoresWatched> storesWatched = new();
+    /// <summary>The days of food under which a home says so.</summary>
+    public float storesFoodDays = 8f;
+    /// <summary>How long a far doctor's written advice on one patient counts, in days, and the share of the gap between carer and doctor it closes.</summary>
+    public float mailedAdviceDays = 3f;
+    public double mailedAdviceShare = 0.5;
 
     // Joint research with towns (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research: the figures"). Every figure authored, for the owner to revise.
     /// <summary>What each side does, how big a round is, how long it takes and what is asked back.</summary>

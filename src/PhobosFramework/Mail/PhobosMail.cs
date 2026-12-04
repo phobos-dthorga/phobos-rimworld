@@ -243,6 +243,34 @@ public static class PhobosMail
         Changed();
     }
 
+    /// <summary>
+    /// One of the colony's own writes reports (Framework 0.442.0): it is no stranger, and the player may choose how often. <paramref name="usual"/> is how often until they do.
+    /// One the player has blocked stays blocked.
+    /// </summary>
+    public static MailSender KnowOurs(string key, string name, MailOften usual)
+    {
+        MailSender sender = SenderOf(key, name);
+        bool news = sender.Usually(usual) || !sender.known;
+        sender.known = true;
+        if (news) Changed();
+        return sender;
+    }
+
+    public static void SetOften(MailSender sender, MailOften often)
+    {
+        if (sender.Often == often) return;
+        sender.Often = often;
+        Changed();
+        if (Seen.Wants("framework.mail-often", null, often.ToString())) Seen.Note("framework.mail-often", null, sender.name, often.ToString());
+    }
+
+    /// <summary>Somebody who writes is no more and has no letters here: they need no row.</summary>
+    public static void Forget(string key)
+    {
+        if (messages.Any(message => message.sender == key) || senders.RemoveAll(sender => sender.key == key && sender.Telling == null && !sender.blocked) == 0) return;
+        Changed();
+    }
+
     public static bool Blocked(string key) => SenderOf(key) is { blocked: true };
 
     /// <summary>Whether what they send is thrown away unread. What has come already stays.</summary>

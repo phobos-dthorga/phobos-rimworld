@@ -25,7 +25,9 @@ public sealed record MailAction(string Label, Action Do, string? Refusal = null,
 public class PhobosMailKindDef : Def
 {
     public Type workerClass = typeof(PhobosMailWorker);
+    /// <summary>Its picture: a texture's path, or (since Framework 0.442.0) the picture of a thing.</summary>
     public string? iconPath;
+    public ThingDef? iconThing;
 
     [Unsaved] PhobosMailWorker? worker;
     [Unsaved] Texture2D? icon;
@@ -43,7 +45,7 @@ public class PhobosMailKindDef : Def
 
     /// <summary>Its picture; the game's own letter when it has none.</summary>
     public Texture2D Icon => icon ??= (iconPath.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(iconPath, reportFailure: false))
-        ?? ContentFinder<Texture2D>.Get("UI/Letters/LetterUnopened", reportFailure: false) ?? BaseContent.BadTex;
+        ?? iconThing?.uiIcon ?? ContentFinder<Texture2D>.Get("UI/Letters/LetterUnopened", reportFailure: false) ?? BaseContent.BadTex;
 
     public override IEnumerable<string> ConfigErrors()
     {

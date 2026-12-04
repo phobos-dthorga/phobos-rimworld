@@ -16,6 +16,20 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.442.0] - 2026-12-04 - Draft
+
+What the colony's places have to say, for D'thorga Radio Framework 0.189.0 to carry. Without it nothing in play changes. Not yet tested in game (rows 1297 to 1299, 1308 and 1310).
+
+### Added
+
+- **Another home's report tells of crops killed by cold or poison, and of a works in trouble**, with D'thorga Radio Framework.
+- **The fleet board, a convoy's pane and that of a caravan on foot say when home last heard them**, with D'thorga Radio Framework.
+
+### For modders
+
+- **PhobosReports is a door any mod can hand its news through**: what has happened at a home, and what stays wrong there. The Framework's page for modders has an example.
+- **A sender of the colony's own** (PhobosMail.KnowOurs) says how often they write, and a mail kind may take a thing's picture (iconThing).
+
 ## [0.441.1] - 2026-12-04 - Draft
 
 Not yet tested in game (row 1371).

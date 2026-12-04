@@ -21,6 +21,12 @@
   <PhobosMail_ShowPlace>Show {PLACE}</PhobosMail_ShowPlace>
   <PhobosMail_ShowThing>Show the {THING}</PhobosMail_ShowThing>
 
+  <!-- What the colony's other places have to say (Framework 0.442.0): whole lines, as the people there would write them. -->
+  <PhobosReports_Times>{WORDS} ({COUNT} in all)</PhobosReports_Times>
+  <PhobosReports_Plant>The {BUILDING} is in trouble: {TROUBLE}</PhobosReports_Plant>
+  <PhobosReports_CropCold>The cold has killed {CROP} in our fields.</PhobosReports_CropCold>
+  <PhobosReports_CropPoison>Poison in the air has killed {CROP} in our fields.</PhobosReports_CropPoison>
+
   <PhobosFramework_SettingMostMailKept>Most mail kept</PhobosFramework_SettingMostMailKept>
   <PhobosFramework_SettingMostMailKeptDesc>How many letters the colony's mail keeps, in all its homes together. They stay until you throw them away. At this limit the oldest read routine letter goes first, then the oldest read letter of any grade. A letter that is unread or pinned never goes to make room; when nothing else can go, a new routine letter is turned away and you are told.
 

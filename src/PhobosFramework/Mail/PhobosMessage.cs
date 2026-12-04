@@ -169,8 +169,25 @@ public sealed class MailSender : IExposable
     public bool known;
     /// <summary>What they send is thrown away unread. They are never told.</summary>
     public bool blocked;
-    bool chosen;
+    /// <summary>It is one of the colony's own places, vehicles or people, and reports (Framework 0.442.0).</summary>
+    public bool ours;
+    bool chosen, oftenChosen;
     MailTelling telling = MailTelling.Lamp;
+    MailOften often, usual;
+
+    /// <summary>How often it reports: as the player has chosen, or as its kind does.</summary>
+    public MailOften Often
+    {
+        get => oftenChosen ? often : usual;
+        internal set => (oftenChosen, often) = (true, value);
+    }
+
+    internal bool Usually(MailOften by)
+    {
+        if (ours && usual == by) return false;
+        (ours, usual) = (true, by);
+        return true;
+    }
 
     /// <summary>How all they send makes itself known; null for as its grade says.</summary>
     public MailTelling? Telling
@@ -191,5 +208,9 @@ public sealed class MailSender : IExposable
         Scribe_Values.Look(ref blocked, "PhobosBlocked");
         Scribe_Values.Look(ref chosen, "PhobosChosen");
         Scribe_Values.Look(ref telling, "PhobosTelling", MailTelling.Lamp);
+        Scribe_Values.Look(ref ours, "PhobosOurs");
+        Scribe_Values.Look(ref usual, "PhobosUsual");
+        Scribe_Values.Look(ref oftenChosen, "PhobosOftenChosen");
+        Scribe_Values.Look(ref often, "PhobosOften");
     }
 }

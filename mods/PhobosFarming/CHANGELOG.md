@@ -17,6 +17,14 @@ tested in game unless an entry says the owner tested it.
   another mod's crop in a class moved to the repository's modders' page for farming, which the Workshop draft now links.
   Nothing in play changes.
 
+## [0.10.0] - 2026-12-04 - Draft
+
+For the reports between your homes. Needs D'thorga Framework 0.442.0, and D'thorga Radio Framework 0.189.0 to carry them. Not yet tested in game (row 1310).
+
+### Added
+
+- **Another home's report tells of its fields**: a soil that was tested, and fields that wait for lime or fertiliser the home has none of.
+
 ## [0.9.1] - 2026-12-04 - Draft
 
 For testing only; nothing in play changes. Not yet tested in game.

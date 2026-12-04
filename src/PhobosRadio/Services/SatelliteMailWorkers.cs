@@ -29,6 +29,9 @@ public class SatelliteMailWorker
     /// <summary>What crosses when this thing is sent: a copy of it, or the thing itself, off the map (its Def says <see cref="SatelliteMailDef.sendingTakesIt"/>). Null when it is gone.</summary>
     public virtual Thing? Pack(Thing chosen, Map home) => null;
 
+    /// <summary>Whoever or whatever was chosen stays at home and only words about them go (Radio 0.189.0: a patient's readings): the piece knows them by <see cref="SatelliteMailItem.about"/>.</summary>
+    public virtual bool ChoiceStays => false;
+
     /// <summary>It was handed to the station.</summary>
     public virtual void Sent(Map home, Settlement town) { }
 

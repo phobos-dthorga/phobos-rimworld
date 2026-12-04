@@ -25,7 +25,13 @@ public class WorldObjectComp_PhobosCaravanRadio : WorldObjectComp
     {
         // Guarded: the game asks for this every frame while the caravan is selected (UiGuard).
         if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
-        try { return OnFoot is { } caravan ? ConvoyRadio.Of(caravan)?.Line : null; }
+        try
+        {
+            if (OnFoot is not { } caravan) return null;
+            string? reach = ConvoyRadio.Of(caravan)?.Line;
+            string heard = string.Join("\n", ConvoyRadio.HeardLines(caravan));
+            return heard.Length == 0 ? reach : reach == null ? heard : reach + "\n" + heard;
+        }
         catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
     }
 

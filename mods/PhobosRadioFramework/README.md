@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.188.1, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.189.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -159,6 +159,9 @@ figures are here.
 - **Mail across the planet by HF (0.188.0)**: with an **HF modem**, letters and pictures cross the world with no satellite and no relays, whenever a band opens. Friendly towns, your other homes and **mailboxes** on your masts and posts hold mail
   until it can go on. **Nothing over 120 kB goes by HF, and a station connects by itself only at the four hours you set**; somebody on radio watch is sooner
   ([the guide](../../docs/player-guide/radio.md#mail-across-the-planet-by-hf-from-01880)).
+- **Your own people by mail (0.189.0)**: who is away is marked on the mail's map where you last heard them, with their trail, and **one that is overdue opens a message by itself**. Convoys report from a halt, your other homes tell what runs low, and far places say when something is wrong.
+  People who are apart write to each other in their own manner. A far doctor can advise on one patient by letter. **It needs a radio with whoever is away, and a way for mail between homes**
+  ([the guide](../../docs/player-guide/radio.md#your-own-people-by-mail-from-01890)).
 - **Research together with friendly towns (0.160.0)**: share a project by mail (satellite, or data radio from 0.175.0) with a town's named researcher. They add to the bench work your
   people do and write letters as they go; in return they ask for something small (from 0.165.0 also a log, a picture or samples). Works with any mod's bench research
   ([the guide](../../docs/player-guide/radio.md#research-together-with-a-town-from-01600)). From 0.161.0 each town is good at two or three fields and helps more with those, and

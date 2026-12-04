@@ -1,0 +1,192 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Health;
+using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Skills;
+using Phobos.Radio.Physics;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>What a far doctor has written about one patient, and until when it is of use. Saved.</summary>
+public sealed class AdviceLetter : IExposable
+{
+    public Pawn? patient;
+    public string doctor = "", place = "";
+    public int level;
+    public long until;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref patient, "PhobosPatient");
+        Scribe_Values.Look(ref doctor, "PhobosDoctor", "");
+        Scribe_Values.Look(ref place, "PhobosPlace", "");
+        Scribe_Values.Look(ref level, "PhobosLevel");
+        Scribe_Values.Look(ref until, "PhobosUntil");
+    }
+}
+
+/// <summary>
+/// A patient's readings to a far doctor (Radio 0.189.0; docs/development/radio-mail.md, ML21): the figures a vitals monitor has at the bedside go by mail to a friendly town, or to
+/// another home with a better doctor, and what comes back is advice on that one patient. While it is fresh, whoever tends them or operates on them does it as if talked through
+/// by that doctor (<see cref="AdviceRule"/>), at no cost in time. A call is there at once and lasts as long as the line; a letter takes some hours and is there all night.
+/// <para>Cost: nothing with no letter. With one, a comparison each time a doctor's work is worked out.</para>
+/// </summary>
+public static class MailedAdvice
+{
+    static List<AdviceLetter> letters = new();
+
+    static long Now => Find.TickManager.TicksAbs;
+
+    public static readonly ISkillLiftSource Source = new LetterLiftSource();
+
+    public static void Clear() => letters = new List<AdviceLetter>();
+
+    public static void ExposeData()
+    {
+        if (Scribe.mode == LoadSaveMode.Saving) letters.RemoveAll(static letter => letter.until <= Now || letter.patient is null or { Dead: true } or { Discarded: true });
+        Scribe_Collections.Look(ref letters, "PhobosRadioAdviceLetters", LookMode.Deep);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        letters ??= new List<AdviceLetter>();
+        letters.RemoveAll(static letter => letter?.patient == null);
+    }
+
+    // ---- Whose readings there are ----
+
+    /// <summary>Whether a patient lies in a bed with a vitals monitor that has power.</summary>
+    static bool Monitored(Pawn patient) => patient.CurrentBed()?.TryGetComp<CompAffectedByFacilities>() is { } bed
+        && bed.LinkedFacilitiesListForReading.Any(static facility => facility.def == ThingDefOf.VitalsMonitor && (facility.TryGetComp<CompPowerTrader>()?.PowerOn ?? true));
+
+    /// <summary>The patients at a home whose readings could go: lying under a monitor with something a doctor could help with.</summary>
+    internal static List<SatelliteMailChoice> Patients(Map home) => home.mapPawns.AllPawnsSpawned
+        .Where(pawn => pawn.RaceProps.Humanlike && (pawn.Faction == Faction.OfPlayer || pawn.HostFaction == Faction.OfPlayer) && Monitored(pawn) && Worst(pawn) != null)
+        .OrderBy(static pawn => pawn.LabelShort).Select(pawn => new SatelliteMailChoice("PhobosRadioAway_Patient".Translate(pawn.LabelShortCap.Named("PATIENT"), Worst(pawn)!.Label.Named("CONDITION")).Resolve(), pawn)).ToList();
+
+    /// <summary>What is worst about a patient: what threatens life first, then bleeding, then whatever still needs tending, then any other illness that can be seen.</summary>
+    static Hediff? Worst(Pawn patient)
+    {
+        Hediff? worst = null;
+        float most = 0f;
+        foreach (Hediff hediff in patient.health.hediffSet.hediffs)
+        {
+            if (!hediff.Visible || hediff is Hediff_Addiction or Hediff_AddedPart or Hediff_MissingPart || !hediff.def.isBad) continue;
+            float weight = (hediff.IsCurrentlyLifeThreatening ? 100f : 0f) + (ConditionDanger.DangerSeverity(hediff.def) < ConditionDangerRule.NoDanger ? 20f * hediff.Severity : 0f)
+                + 40f * hediff.BleedRate + (hediff.TendableNow(ignoreTimer: true) ? 5f : 0f) + (hediff.def.makesSickThought ? 2f : 0f);
+            if (weight <= most) continue;
+            (worst, most) = (hediff, weight);
+        }
+        return worst;
+    }
+
+    // ---- The answer ----
+
+    /// <summary>The skill of whoever would read it at a town; nought where they have no doctor who would.</summary>
+    internal static int LevelAt(Settlement town) => town.Faction is { } faction && FactionDoctors.On ? FactionDoctors.Counted(faction, FactionDoctors.LevelOf(faction), SkillDefOf.Medicine) : 0;
+
+    /// <summary>The best doctor at another home, or null.</summary>
+    internal static Pawn? DoctorAt(Map home) => home.mapPawns.FreeColonistsSpawned.Where(static pawn => RoadPost.Able(pawn) && pawn.skills?.GetSkill(SkillDefOf.Medicine) is { TotallyDisabled: false })
+        .OrderByDescending(static pawn => pawn.skills.GetSkill(SkillDefOf.Medicine).Level).FirstOrDefault();
+
+    /// <summary>The best level at home: a doctor who knows no more has nothing to write.</summary>
+    internal static int LevelAt(Map home) => DoctorAt(home)?.skills.GetSkill(SkillDefOf.Medicine).Level ?? 0;
+
+    internal static void Answered(SatelliteMailItem item, Map home, MapParent from, string doctor, int level)
+    {
+        if (item.about is not Pawn patient) return;
+        NamedArgument who = patient.LabelShortCap.Named("PATIENT");
+        bool late = patient.Dead || patient.MapHeld is not { } at || !at.IsPlayerHome;
+        Hediff? worst = patient.Dead ? null : Worst(patient);
+        string words = patient.Dead ? "PhobosRadioAway_AdviceLate".Translate(who).Resolve() : Words(patient, worst);
+        PhobosMessage message = new PhobosMessage(RoadDefOf.PhobosRadio_DoctorsAdvice, item.grade, "PhobosRadioAway_AdviceSubject".Translate(who).Resolve(), words)
+        {
+            signed = doctor, kilobytes = (float)(item.ReplyBits / 8000.0), marks = item.marks.ToList(), thing = patient.Dead ? null : patient,
+        }.From(from).To(home.Parent);
+        if (!late)
+        {
+            float days = RadioRulesDef.Current.mailedAdviceDays;
+            letters.RemoveAll(letter => letter.patient == patient);
+            letters.Add(new AdviceLetter { patient = patient, doctor = doctor, place = from.LabelCap, level = level, until = Now + (long)(days * GenDate.TicksPerDay) });
+            message.note = "PhobosRadioAway_AdviceNote".Translate(who, level.Named("LEVEL"), days.ToString("0.#").Named("DAYS")).Resolve();
+        }
+        PhobosMail.Deliver(message);
+        RadioLog.Add(RadioLogKind.FactionHelp, "PhobosRadioAway_AdviceLog".Translate(doctor.Named("DOCTOR"), from.LabelCap.Named("PLACE"), who).Resolve());
+        if (Seen.Wants("radio.mailed-advice", patient, item.town != null ? "town" : "home")) Seen.Note("radio.mailed-advice", patient, doctor + ", level " + level, item.town != null ? "town" : "home");
+    }
+
+    /// <summary>What a doctor writes from the figures alone: one paragraph on what is worst, in the order they would ask about it.</summary>
+    static string Words(Pawn patient, Hediff? worst)
+    {
+        NamedArgument who = patient.LabelShortCap.Named("PATIENT");
+        if (worst == null) return "PhobosRadioAway_AdviceWell".Translate(who).Resolve();
+        NamedArgument what = worst.Label.Named("CONDITION");
+        var lines = new List<string> { "PhobosRadioAway_AdviceOpening".Translate(who, what).Resolve() };
+        if (patient.health.hediffSet.BleedRateTotal > 0.1f) lines.Add("PhobosRadioAway_AdviceBleeding".Translate(who).Resolve());
+        if (worst is HediffWithComps withComps && withComps.TryGetComp<HediffComp_Immunizable>() is { } immune)
+            lines.Add((immune.Immunity >= worst.Severity ? "PhobosRadioAway_AdviceAhead" : "PhobosRadioAway_AdviceBehind").Translate(who, what, immune.Immunity.ToStringPercent().Named("IMMUNITY"), worst.Severity.ToStringPercent().Named("SEVERITY")).Resolve());
+        else if (worst.IsCurrentlyLifeThreatening) lines.Add("PhobosRadioAway_AdviceGrave".Translate(who, what).Resolve());
+        else lines.Add("PhobosRadioAway_AdviceRest".Translate(who, what).Resolve());
+        if (patient.health.hediffSet.PainTotal > 0.4f) lines.Add("PhobosRadioAway_AdvicePain".Translate(who).Resolve());
+        return string.Join(" ", lines);
+    }
+
+    // ---- What it is worth ----
+
+    sealed class LetterLiftSource : ISkillLiftSource
+    {
+        public SkillLift? Lift(Pawn pawn, SkillDef skill, string act)
+        {
+            if (letters.Count == 0 || skill != SkillDefOf.Medicine || act is not (SkillActs.Tend or SkillActs.Surgery) || pawn.CurJob?.targetA.Thing is not Pawn patient) return null;
+            foreach (AdviceLetter letter in letters)
+            {
+                if (letter.patient != patient || letter.until <= Now) continue;
+                int level = AdviceRule.EffectiveLevel(SkillLifts.OwnLevel(pawn, skill), letter.level, RadioRulesDef.Current.mailedAdviceShare);
+                return new SkillLift(level, 1f, "PhobosRadioAway_AdviceReason".Translate(letter.doctor.Named("DOCTOR"), letter.place.Named("PLACE"), patient.LabelShortCap.Named("PATIENT")).Resolve(), Source, false, letter);
+            }
+            return null;
+        }
+
+        public void Used(Pawn pawn, SkillDef skill, string act, SkillLift lift)
+        {
+            if (lift.Token is AdviceLetter letter && Seen.Wants("radio.mailed-advice-used", pawn, act)) Seen.Note("radio.mailed-advice-used", pawn, lift.Reason + " (" + lift.Level + ", " + letter.doctor + ")", act);
+        }
+    }
+}
+
+/// <summary>A patient's readings to a town's doctor, on the terms a call would have: an ally's help is free, any other's costs goodwill.</summary>
+public sealed class SatelliteMailReadings : SatelliteMailWorker
+{
+    public override bool ChoiceStays => true;
+    public override List<SatelliteMailChoice> Choices(Map home) => MailedAdvice.Patients(home);
+    public override string NothingToSend => "PhobosRadioAway_NoPatient".Translate().Resolve();
+
+    public override string? Refusal(Map home, MapParent far)
+    {
+        if (base.Refusal(home, far) is { } none) return none;
+        if (far is not Settlement { Faction: { } faction } town)
+            return MailedAdvice.LevelAt(far.Map) > MailedAdvice.LevelAt(home) ? null : "PhobosRadioAway_NoBetterDoctor".Translate(far.LabelCap.Named("PLACE")).Resolve();
+        if (!FactionDoctors.On) return "PhobosRadioAway_DoctorsOff".Translate().Resolve();
+        if (FactionDoctors.TermsOf(faction) == FactionTerms.Refused) return "PhobosRadioAway_DoctorRefuses".Translate(faction.Name.Named("FACTION")).Resolve();
+        return MailedAdvice.LevelAt(town) > MailedAdvice.LevelAt(home) ? null : "PhobosRadioAway_NoBetterDoctor".Translate(town.LabelCap.Named("PLACE")).Resolve();
+    }
+
+    public override void Sent(Map home, Settlement town)
+    {
+        if (town.Faction is not { } faction || FactionDoctors.TermsOf(faction) != FactionTerms.Goodwill) return;
+        faction.TryAffectGoodwillWith(Faction.OfPlayer, -RadioRulesDef.Current.factionNeutralGoodwillCost, canSendMessage: true, canSendHostilityLetter: false, reason: RadioAdviceDefOf.PhobosRadio_DoctorByRadio);
+    }
+
+    public override void Answered(SatelliteMailItem item, Map home, Settlement town)
+    {
+        string doctor = (town.Faction is { } faction ? FactionDoctors.HelperOf(faction, SkillDefOf.Medicine)?.LabelShort : null) ?? "PhobosRadioAway_SomeDoctor".Translate().Resolve();
+        MailedAdvice.Answered(item, home, town, doctor, MailedAdvice.LevelAt(town));
+    }
+
+    public override void AnsweredHome(SatelliteMailItem item, Map home, Map there)
+    {
+        if (MailedAdvice.DoctorAt(there) is { } doctor) MailedAdvice.Answered(item, home, there.Parent, doctor.LabelShort, doctor.skills.GetSkill(SkillDefOf.Medicine).Level);
+    }
+}

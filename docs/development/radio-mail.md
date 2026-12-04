@@ -1,6 +1,6 @@
 # Radio mail: letters that wait, travel and arrive (4 Dec 2026)
 
-**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slices 3 to 6 are not built, and each waits for the owner's word.
+**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slice 3, your own people (ML12, ML15 to ML21), is built in Radio 0.189.0 with Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0, and not yet tested in game ([as built](#slice-3-as-built)). Slices 4 to 6 are not built, and each waits for the owner's word.
 
 **Where it came from:** asked what could come next for the radio, the agent listed slices. The owner: "Perhaps we can configure some of these (where appropriate and where it would make sense of
 course) to work with our email system? Maybe other things too outside of the scope mentioned here ^ ^". The agent found that our mail has no inbox, and named Winlink, email over amateur radio, as the
@@ -269,7 +269,7 @@ On the owner's word of 4 Dec 2026: "Go with Slice 1, please! ^ ^" [O]. Framework
 - **Grades for researchers' letters**: notes are Routine; a project finished, a doubt, and a town's question are Priority.
 - **What a letter brings comes whether or not it is kept.** Blocking costs only the words.
 - **At the limit the player is told once a day at most** that a letter was turned away.
-- **"How often"** for each sender waits for slice 3: until somebody reports by the clock there is nothing to set.
+- **"How often"** for each sender waited for [slice 3](#slice-3-as-built): until somebody reports by the clock there is nothing to set.
 - **The station's pane and the world map** are as they were; the radio strip is slice 2's.
 - **The map's picture and the lamp are not yet measured in play** with `scripts/perf.py`: that asks the owner first.
 
@@ -306,6 +306,40 @@ On the owner's word of 4 Dec 2026: "Go with Slice 2, please! ^ ^" [O]. Radio 0.1
 - **The falling picture is drawn for the look of it.** It measures nothing, and its tip says so.
 - **Not yet measured in play** with `scripts/perf.py`: that asks the owner first.
 
+## Slice 3 as built
+
+On the owner's word of 4 Dec 2026: "Before proceeding with Slice #3, just make sure any other sessions aren't working on it already, or already have finished it" [O]; none was. Radio 0.189.0, Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0; test rows 1297 to 1315. **Not yet tested
+in game.** No setting is new or changed. No picture was bought.
+
+| Part | Where | What it is |
+| --- | --- | --- |
+| Where they are (ML15) | `Services/LastHeard.cs`, `Physics/OverdueRule.cs`, `PhobosRadio.Vehicles/RoadSource.cs` | One look an hour at each caravan, convoy and aircraft, by the way home its pane already keeps. 96 places of a trail are kept |
+| Mail for the road (ML12) and a trip's report (ML16) | `Services/RoadPost.cs` | Letters to them, read out or fetched; what they have for home, sent by radio or left at a place that holds mail |
+| Far places (ML17) | `Services/FarPlaces.cs` | Relay masts and posts with data gear, and depots, garages and other outposts on their tile or beside it |
+| The other home (ML18, ML19) | `Services/HomeReports.cs`, `Physics/StoresRule.cs` | Stores, what runs low, what has happened, and the button that loads it |
+| The door for any mod's news | `PhobosFramework/Mail/PhobosReports.cs`, `Rules/MailReportRule.cs` | What happened is posted, what stays wrong is asked for. Crops and works (Framework), fields (Farming) and care (Medical) use it |
+| Letters in somebody's own hand (ML20) | `Services/RoadLetters.cs`, `Defs/Radio/Road.xml` | Eight manners by trait over one shared pack. `tests/test_road_letters.py` proves each can be put together in every state |
+| A patient's readings (ML21) | `Services/MailedAdvice.cs` | A kind of mail to towns and one to homes; the advice is a lift to one patient's carers |
+| How it goes home | `Services/OwnPost.cs` | One road for all of it: microwave or data radio at once, else by steps, as any mail |
+| What is seen | `UI/Window_RadioMail.Road.cs`, `UI/MailMap.cs`, `PhobosRadio.Vehicles/ReachDrawing.cs` | Blue diamonds, the trail, **Away from home** under **Write**, and how often under **Who writes** |
+
+**What differs from the design, or was settled while building [A]:**
+
+- **Overdue** is 12 hours after the hour they gave, and never within 6 hours of their last word. With no hour given it is 24 hours on the move and 72 standing. One message a silence, and a routine one when they are heard again. One never heard cannot be missed. After 30 days they are forgotten.
+- **It opens by itself (Immediate)** and does not pause as Flash would: silence is usually only a hill.
+- **Reports of a trip are daily, at a halt, by somebody able to write.** None comes from a crewless or flying one. The vehicles' own logbooks say what happened.
+- **A letter to the road needs no modem there.** Home reads it out by voice, or a place that holds mail keeps a copy. The design asked for a modem in the convoy.
+- **One letter at a time to each, every three days.** The colony gets a letter home every three days at most, and from one person every eight.
+- **A reader answers by themself.** The player never has to keep up a correspondence.
+- **Colonists lent by a quest** write from that faction's nearest town. The game does not say where they really are [simplification], so they get no answer.
+- **One home takes the reports** and writes none: the one with most colonists until the player chooses. A report is due weekly, and the same day when something is wrong; what stays wrong is said again after three days.
+- **"Send 200 steel" opens the game's own caravan window.** Sending it by a supply run of ours was not built.
+- **A far place tells of what we model**: condition, keepers, links, mailbox, fuel, an outpost's own line of work. **An outpost's battery and a dish knocked askew are not modelled**, and nothing is made up for them. Garages and other outposts never count as trouble.
+- **A place that is gone is not missed**: the player took it down, or its loss has a letter already.
+- **The far doctor sees what a vitals monitor sees**, so the patient must lie beside a powered one. The advice closes half the gap between the two doctors' levels for three days, for that patient only. A call does the same at its best, and slows the carer.
+- **Letters to and from the road do not count against the eight pieces** a home may have under way.
+- **Not yet measured in play** with `scripts/perf.py`: that asks the owner first. By reading, it is one look an hour for each who is away, and one a day for each place and home.
+
 ## The mock-up page
 
 [Radio Mail Mock-up](https://claude.ai/artifact/47U22VnN3J82PFhAAYDUny), one file, made on 4 Dec 2026 and checked in a browser on a wide and a narrow screen.
@@ -334,7 +368,7 @@ On the owner's word of 4 Dec 2026: "Go with Slice 2, please! ^ ^" [O]. Radio 0.1
 - **[Data over the radio](radio-data-links.md)**: this record takes over DL48 (a mailbox station) and DL51 (data carried by road), and gives DL33, DL34, DL36, DL39 to DL41 and DL49 a place to arrive.
 - **[Radio advice and relays](radio-advice-and-relays.md#relays)**: a relay mast or post gains a mailbox; data relays and their channels are used as they are.
 - **[HF](radio-hf.md)** and **[HF across the planet](radio-hf-planet.md)**: the forecast and the bands.
-- **[The fleet on the air](radio-fleet-ideas.md)**: beacons (its idea 1), and listeners who wait on the road for what they heard (its idea 2) meet ML27.
+- **[The fleet on the air](radio-fleet-ideas.md)**: beacons (its idea 1, built in slice 3), and listeners who wait on the road for what they heard (its idea 2) meet ML27.
 - **[The weather station](weather-station.md)**: the chart and the frost warning can be had by mail.
 
 ## Who chose what

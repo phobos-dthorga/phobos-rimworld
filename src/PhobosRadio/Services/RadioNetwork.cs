@@ -218,6 +218,8 @@ public class Alert_PhobosRadioNotHeardFrom : Alert
                 ? "PhobosRadioRollCall_AlertNever".Translate(pawn.LabelShort.Named("NAME")).Resolve()
                 : "PhobosRadioRollCall_AlertLast".Translate(pawn.LabelShort.Named("NAME"), last.text.Named("REPORT"),
                     (Find.TickManager.TicksGame - last.tick).ToStringTicksToPeriod().Named("AGO")).Resolve());
+            // Radio 0.189.0: their radio's own position reports, which come by the hour and may be newer than any roll call.
+            if (LastHeard.Line(LastHeard.Of(pawn)) is { } heard) lines[lines.Count - 1] += "\n    " + heard;
         }
         return "PhobosRadioRollCall_AlertText".Translate(string.Join("\n", lines).Named("LINES"));
     }

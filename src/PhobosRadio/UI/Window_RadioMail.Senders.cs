@@ -25,7 +25,7 @@ public sealed partial class Window_RadioMail
     {
         senders.Clear();
         Dictionary<string, int> counts = PhobosMail.Messages.GroupBy(message => message.sender).ToDictionary(group => group.Key, group => group.Count());
-        senders.AddRange(PhobosMail.Senders.OrderBy(sender => sender.blocked).ThenBy(sender => sender.name).Select(sender => new SenderRow(sender, counts.GetValueOrDefault(sender.key))));
+        senders.AddRange(PhobosMail.Senders.OrderBy(sender => sender.blocked).ThenByDescending(sender => sender.ours).ThenBy(sender => sender.name).Select(sender => new SenderRow(sender, counts.GetValueOrDefault(sender.key))));
     }
 
     static string TellingText(MailTelling? telling) => telling switch
@@ -58,6 +58,7 @@ public sealed partial class Window_RadioMail
             Widgets.Label(new Rect(rect.x + 4f, y, rect.width - 10f, high), about);
             y += high + 8f;
         }
+        y = ReportsTo(rect, y);
         if (senders.Count == 0)
         {
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(rect.x + 4f, y, rect.width, 30f), "PhobosRadioPost_SendersNone".Translate());
@@ -77,7 +78,8 @@ public sealed partial class Window_RadioMail
         Widgets.DrawBoxSolid(row, RowFill);
         PhobosRows.Edge(row, sender.blocked ? PhobosWidgets.Bad : sender.known ? PhobosWidgets.Good : PhobosWidgets.Caution);
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, sender.blocked ? Soft : Color.white)) Widgets.Label(new Rect(row.x + 10f, row.y, 250f, row.height), sender.name.Truncate(248f));
-        PhobosRows.Pill(row.x + 264f, row.y + 7f, (sender.blocked ? "PhobosRadioPost_IsBlocked" : sender.known ? "PhobosRadioPost_IsKnown" : "PhobosRadioPost_Stranger").Translate().Resolve(),
+        if (sender is { ours: true, blocked: false }) Often(new Rect(row.x + 262f, row.y + 3f, 80f, row.height - 6f), sender);
+        else PhobosRows.Pill(row.x + 264f, row.y + 7f, (sender.blocked ? "PhobosRadioPost_IsBlocked" : sender.known ? "PhobosRadioPost_IsKnown" : "PhobosRadioPost_Stranger").Translate().Resolve(),
             sender.blocked ? PhobosWidgets.Bad : sender.known ? PhobosWidgets.Good : PhobosWidgets.Caution);
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(row.x + 346f, row.y, 90f, row.height), "PhobosRadioPost_Letters".Translate(each.Letters.Named("COUNT")));
         var block = new Rect(row.xMax - 96f, row.y + 1f, 92f, row.height - 2f);

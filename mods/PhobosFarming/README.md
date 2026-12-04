@@ -5,13 +5,13 @@ harvester cuts it, row by row by themselves.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.9.1, built 4 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.10.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.**
 
 ## Read this first (gotchas)
 
 - **Not yet tested in game.** The owner has not passed any of it yet: it is built and checked offline, and read from the game's
   and the mods' code.
-- **Needs Vehicle Framework and D'thorga Framework** (0.434.0 or later). Load it after both; its About file asks for that order,
+- **Needs Vehicle Framework and D'thorga Framework** (0.442.0 or later). Load it after both; its About file asks for that order,
   so RimSort sorts it for you.
 - **RimWorld 1.7 only.**
 - **Mark the field first**: select a growing zone and press **Machine-worked**. Colonists then keep off it, unless **Hands may

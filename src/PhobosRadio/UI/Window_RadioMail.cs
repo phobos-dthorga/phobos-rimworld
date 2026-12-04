@@ -16,6 +16,7 @@ namespace Phobos.Radio.UI;
 /// The colony's mail (Radio 0.184.0; docs/development/radio-mail.md, slice 1; before that the mail and data window of Radio 0.144.0): the map across the top, with every piece on
 /// its way, and beneath it one of five panes. <b>Inbox</b>: what has come, as a list and a letter on paper. <b>Under way</b>: what has been sent, what it waits for, and the satellites
 /// that carry it. <b>Write</b>: to whom, what, and how urgent. <b>Who writes</b>: how each sender's letters make themselves known, and whose are thrown away.
+/// Those of the colony who are away are in a part of their own (Radio 0.189.0, Window_RadioMail.Road.cs).
 /// <b>Places and hours</b> (Radio 0.188.0): who holds the colony's mail on its way, and when its stations connect. A home with HF's modem has the radio strip along the bottom (<see cref="MailStrip"/>).
 /// Presentation only: <see cref="PhobosMail"/> keeps the mail, <see cref="SatelliteMail"/> carries it, and a letter's own buttons are its kind's worker's.
 /// <para>Cost: nothing while shut. Open, what it shows is read again every <see cref="ReadTicks"/> ticks or when something has changed (the towns every game hour), the rest is
@@ -37,6 +38,7 @@ public sealed partial class Window_RadioMail : Window
     MailMap? map;
     readonly List<MailMapPlace> mapPlaces = new();
     readonly List<MailMapWay> mapWays = new();
+    readonly List<PlanetTile> trail = new();
     MailMapWay? shownWay;
     readonly MailStrip strip = new();
 
@@ -143,7 +145,7 @@ public sealed partial class Window_RadioMail : Window
             placesVersion = MailPlaces.Version;
             ReadAll();
         }
-        bool changed = mailVersion != PhobosMail.Version || carriedVersion != SatelliteMail.Version;
+        bool changed = mailVersion != PhobosMail.Version || carriedVersion != SatelliteMail.Version || roadVersion != LastHeard.Version;
         if (now - readTick < ReadTicks && now >= readTick && !changed) return;
         readTick = now;
         (mailVersion, carriedVersion) = (PhobosMail.Version, SatelliteMail.Version);
@@ -164,6 +166,7 @@ public sealed partial class Window_RadioMail : Window
         }
         // A kind's time is a sum over many passes: worked out again less often, and whenever another town is chosen or something is sent.
         if (now - kindsTick >= KindsTicks || now < kindsTick) ReadKinds(now);
+        ReadRoad();
         ReadPieces();
         ReadInbox();
         if (pane == Pane.Senders) ReadSenders();
@@ -197,8 +200,11 @@ public sealed partial class Window_RadioMail : Window
         }
         shownWay = pane == Pane.Inbox && selected is { marks.Count: > 1 } letter ? new MailMapWay(MailMap.LegsOf(letter.marks), null, letter.kind?.Icon ?? SatelliteTextures.Mail, MailRoutes.Text(letter.marks)) : null;
         if (pane == Pane.Inbox && selected?.place is Settlement writer) Town(writer, places.Contains(writer));
+        // Radio 0.189.0: those of the colony who are away, where home last heard them.
+        ReadRoadMap();
         // In view: the homes, whatever is under way or looked at, and the towns in reach, but not so many of those that nothing can be told apart.
-        var tiles = new List<PlanetTile>(mapPlaces.Where(each => each.Ours).Select(each => each.Place.Tile));
+        var tiles = new List<PlanetTile>(mapPlaces.Where(each => each.Ours || each.Road != null).Select(each => each.Tile));
+        tiles.AddRange(trail);
         tiles.AddRange(mapWays.SelectMany(way => way.Legs).Concat(shownWay?.Legs ?? new List<MailMapLeg>()).SelectMany(leg => new[] { leg.From, leg.To }));
         if (pane == Pane.Write && place != null) tiles.Add(place.Tile);
         tiles.AddRange(MailPlaces.Holders.Where(static held => !held.Destroyed).Select(static held => held.Tile));
@@ -223,7 +229,7 @@ public sealed partial class Window_RadioMail : Window
         using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 260f, 34f), "PhobosRadioMail_Title".Translate(home.Parent.LabelCap.Named("HOME")));
         HomeButton(new Rect(inRect.xMax - 250f, inRect.y + 2f, 215f, 28f));
         var top = new Rect(inRect.x, inRect.y + TitleHigh, inRect.width, mapHigh);
-        if (map.Draw(top, mapPlaces, mapWays, pane == Pane.Write ? place : pane == Pane.Inbox ? selected?.place : null, shownWay) is { } clicked) Clicked(clicked);
+        if (map.Draw(top, mapPlaces, mapWays, pane == Pane.Write && roadKey == null ? place : pane == Pane.Inbox ? selected?.place : null, shownWay, trail, pane == Pane.Write ? roadKey : null) is { } clicked) Clicked(clicked);
         var tabs = new Rect(inRect.x, top.yMax + Gap, inRect.width, TabsHigh);
         Tabs(tabs);
         float bottom = inRect.yMax;
@@ -280,9 +286,14 @@ public sealed partial class Window_RadioMail : Window
     }
 
     /// <summary>A place on the map: one that can be written to is chosen to write to; a home's own is whose desk this is.</summary>
-    void Clicked(WorldObject clicked)
+    void Clicked(MailMapPlace clicked)
     {
-        if (clicked is not MapParent at) return;
+        if (clicked.Road is { } key)
+        {
+            WriteTo(key);
+            return;
+        }
+        if (clicked.Place is not MapParent at) return;
         if (places.Contains(at)) WriteTo(at, MailGrade.Routine);
         else if (at is { HasMap: true } && at.Map.IsPlayerHome) SetHome(at.Map);
         else Messages.Message("PhobosRadioMail_NoneServesBoth".Translate(at.LabelCap.Named("TOWN")), at, MessageTypeDefOf.RejectInput, historical: false);

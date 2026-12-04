@@ -167,5 +167,12 @@ public class WorldObjectComp_PhobosFlightHf : WorldObjectComp
         foreach (Gizmo gizmo in FlightRadio.Gizmos(flight)) yield return gizmo;
     }
 
-    public override string? CompInspectStringExtra() => parent is AerialVehicleInFlight flight ? FlightRadio.Of(flight)?.Line : null;
+    public override string? CompInspectStringExtra()
+    {
+        if (parent is not AerialVehicleInFlight flight) return null;
+        string? reach = FlightRadio.Of(flight)?.Line;
+        // Radio 0.189.0: when home last heard it.
+        string heard = string.Join("\n", LastHeard.Lines(flight));
+        return heard.Length == 0 ? reach : reach == null ? heard : reach + "\n" + heard;
+    }
 }

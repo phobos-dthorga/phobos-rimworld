@@ -21,6 +21,14 @@ entry says the owner tested it.
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.46.0] - 2026-12-04 - Draft
+
+For the reports between your homes. Needs D'thorga Framework 0.442.0, and D'thorga Radio Framework 0.189.0 to carry them. Not yet tested in game (row 1310).
+
+### Added
+
+- **Another home's report tells what its care lacks**, and for whom, as the alert there does.
+
 ## [0.45.0] - 2026-12-03 - Draft
 
 The owner's answer of 3 December 2026 on replacement parts

@@ -131,6 +131,9 @@
   <PhobosFarming_SoilNoOrders>No orders: turn on feeding or liming above.</PhobosFarming_SoilNoOrders>
 
   <PhobosFarming_SoilTested>{PAWN} tested the soil of {ZONE}: {ACIDITY}, pH {PH}. The Soil tab has the rest.</PhobosFarming_SoilTested>
+  <!-- In a report from another of your homes (Farming 0.10.0), as the people there would write it. -->
+  <PhobosFarming_NewsTested>{PAWN} tested the soil of {ZONE}: {ACIDITY}, pH {PH}.</PhobosFarming_NewsTested>
+  <PhobosFarming_NewsLacks>Fields that wait for {GOODS}, of which we have none: {COUNT}.</PhobosFarming_NewsLacks>
   <PhobosFarming_NoneToSpread>no {GOODS} to spread</PhobosFarming_NoneToSpread>
   <PhobosFarming_NoKit>no soil test kit</PhobosFarming_NoKit>
   <PhobosFarming_SpreadingReport>spreading {GOODS} on {ZONE}.</PhobosFarming_SpreadingReport>

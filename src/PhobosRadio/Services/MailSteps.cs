@@ -238,6 +238,14 @@ public static class MailSteps
         return plan;
     }
 
+    /// <summary>The tick something of a size left at one place now would be at another, by whatever there is (Radio 0.189.0); and whether a day of HF it might need is still being worked out.</summary>
+    internal static (double? At, bool Thinking) Due(WorldObject from, WorldObject to, double bits)
+    {
+        thinking = false;
+        List<MailStep>? plan = Plan(from, to, TicksAbs, bits, 0, underWay: true);
+        return (plan is { Count: > 0 } way ? way[way.Count - 1].ends : null, thinking);
+    }
+
     static List<MailStep>? PlanFor(SatelliteMailItem item) => PlaceOf(item) is { } place && EndOf(item) is { } end
         ? Plan(place, end, TicksAbs, MailRule.Bits(item, item.Stage), item.stops, item.held != null) : null;
 

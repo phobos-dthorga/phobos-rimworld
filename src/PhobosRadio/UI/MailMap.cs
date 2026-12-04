@@ -11,8 +11,15 @@ using Verse;
 
 namespace Phobos.Radio.UI;
 
-/// <summary>A place on the mail's map: a home of the colony's, a town, or a relay a letter has passed.</summary>
-public sealed record MailMapPlace(WorldObject Place, string Label, Color Colour, bool Ours, int Unread, string Tip);
+/// <summary>
+/// A place on the mail's map: a home of the colony's, a town, or a relay a letter has passed. Since Radio 0.189.0 also one of the colony's own who are away, at the place home last heard
+/// them: that has no <paramref name="Place"/>, and <see cref="Road"/> says who.
+/// </summary>
+public sealed record MailMapPlace(WorldObject? Place, string Label, Color Colour, bool Ours, int Unread, string Tip)
+{
+    public PlanetTile Tile { get; init; } = Place?.Tile ?? PlanetTile.Invalid;
+    public string? Road { get; init; }
+}
 
 /// <summary>
 /// One stretch of a letter's way between two tiles, in the colour of how it was covered; <see cref="High"/> where it went over the top, by a satellite. One that is shut now is drawn
@@ -119,13 +126,13 @@ public sealed class MailMap
         };
     }
 
-    /// <summary>Draws it all. The place the player has clicked, or null.</summary>
-    public WorldObject? Draw(Rect rect, IReadOnlyList<MailMapPlace> places, IReadOnlyList<MailMapWay> ways, WorldObject? chosen, MailMapWay? shown)
+    /// <summary>Draws it all; <paramref name="trail"/> is where somebody who is away was heard from, in order. The place the player has clicked, or null.</summary>
+    public MailMapPlace? Draw(Rect rect, IReadOnlyList<MailMapPlace> places, IReadOnlyList<MailMapWay> ways, WorldObject? chosen, MailMapWay? shown, IReadOnlyList<PlanetTile> trail, string? road)
     {
         Widgets.DrawBoxSolid(rect, new Color(0.035f, 0.047f, 0.063f));
         picture.Draw(rect);
         var inside = new Rect(0f, 0f, rect.width, rect.height);
-        WorldObject? clicked = null;
+        MailMapPlace? clicked = null;
         Widgets.BeginGroup(rect);
         try
         {
@@ -134,8 +141,9 @@ public sealed class MailMap
                 foreach (MailMapWay way in ways)
                     if (way != shown) Line(way, inside, shown == null ? 0.75f : 0.35f);
                 if (shown != null) Line(shown, inside, 1f);
+                Trail(trail, inside);
             }
-            clicked = Places(inside, places, chosen, shown);
+            clicked = Places(inside, places, chosen, shown, road);
             foreach (MailMapWay way in ways) Opens(way, inside);
             foreach (MailMapWay way in ways)
                 if (way != shown) Envelope(way, inside, shown == null ? 1f : 0.6f);
@@ -181,6 +189,21 @@ public sealed class MailMap
         }
     }
 
+    /// <summary>Where somebody was heard from, hour by hour: a thin line with a dot at each place.</summary>
+    void Trail(IReadOnlyList<PlanetTile> trail, Rect inside)
+    {
+        Vector2? last = null;
+        foreach (PlanetTile tile in trail)
+        {
+            if (picture.At(tile, inside) is not { } at) continue;
+            if (last is { } from) Widgets.DrawLine(from, at, new Color(0.55f, 0.78f, 1f, 0.7f), 1.2f);
+            GUI.color = new Color(0.55f, 0.78f, 1f);
+            GUI.DrawTexture(new Rect(at.x - 2f, at.y - 2f, 4f, 4f), MailPaper.Disc);
+            GUI.color = Color.white;
+            last = at;
+        }
+    }
+
     /// <summary>On each stretch that is shut now, when it opens.</summary>
     void Opens(MailMapWay way, Rect inside)
     {
@@ -223,22 +246,31 @@ public sealed class MailMap
 
     // ---- Places ----
 
-    WorldObject? Places(Rect inside, IReadOnlyList<MailMapPlace> places, WorldObject? chosen, MailMapWay? shown)
+    MailMapPlace? Places(Rect inside, IReadOnlyList<MailMapPlace> places, WorldObject? chosen, MailMapWay? shown, string? road)
     {
-        WorldObject? clicked = null;
+        MailMapPlace? clicked = null;
         taken.Clear();
         // The colony's own and what is looked at have their names first; the rest where there is room left.
         for (int turn = 0; turn < 2; turn++)
         {
             foreach (MailMapPlace place in places)
             {
-                bool on = place.Place == chosen || shown != null && shown.Legs.Any(leg => leg.From == place.Place.Tile || leg.To == place.Place.Tile);
-                if (turn == 0 != (place.Ours || on) || picture.At(place.Place.Tile, inside) is not { } at) continue;
+                bool looked = place.Road != null ? place.Road == road : place.Place == chosen;
+                bool on = looked || shown != null && shown.Legs.Any(leg => leg.From == place.Tile || leg.To == place.Tile);
+                if (turn == 0 != (place.Ours || on) || picture.At(place.Tile, inside) is not { } at) continue;
+                // Beside a home or a town on the same spot, not on it.
+                if (place.Road != null) at.y -= 9f;
                 var box = new Rect(at.x - 11f, at.y - 11f, 22f, 22f);
                 bool over = Mouse.IsOver(box);
                 if (place.Ours) Home(at, place);
+                else if (place.Road != null)
+                {
+                    MailPaper.Diamond(at, looked || over ? 12f : 10f, new Color(0.03f, 0.04f, 0.05f));
+                    MailPaper.Diamond(at, looked || over ? 9f : 7f, place.Colour);
+                    GUI.color = Color.white;
+                }
                 else Town(at, place, on || over);
-                if (place.Place == chosen || over)
+                if (looked || over)
                 {
                     GUI.color = over ? Color.white : Lit;
                     Widgets.DrawBox(box);
@@ -246,7 +278,7 @@ public sealed class MailMap
                 }
                 Name(at, place.Label, inside, on || over || place.Ours);
                 if (over) TooltipHandler.TipRegion(box, place.Tip);
-                if (Widgets.ButtonInvisible(box)) clicked = place.Place;
+                if (Widgets.ButtonInvisible(box)) clicked = place;
             }
         }
         return clicked;

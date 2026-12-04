@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Your own people by mail (Radio 0.189.0; docs/development/radio-mail.md, slice 3). {PLACE} in what is written from the road comes with its own little word: "at Hollow Creek",
+       "60 km north of Hollow Creek", "in the tundra". -->
+
+  <!-- Last heard, overdue and the trail (ML15) -->
+  <PhobosRadioAway_Where>{KM} km {BEARING} of {PLACE}</PhobosRadioAway_Where>
+  <PhobosRadioAway_DayHour>{DAY}, {HOUR}h</PhobosRadioAway_DayHour>
+  <PhobosRadioAway_BackSubject>Heard again: {NAME}</PhobosRadioAway_BackSubject>
+  <PhobosRadioAway_BackWords>{NAME} has been heard again, {PLACE}. {HOME} has them on the air.</PhobosRadioAway_BackWords>
+  <PhobosRadioAway_OverdueSubject>Overdue: {NAME}</PhobosRadioAway_OverdueSubject>
+  <PhobosRadioAway_OverdueWords>{NAME} is overdue. Last heard {TIME}, {PLACE}.</PhobosRadioAway_OverdueWords>
+  <PhobosRadioAway_OverdueDue>They ought to have been {PLACE} by {TIME}.</PhobosRadioAway_OverdueDue>
+  <PhobosRadioAway_OverdueNote>Their radio may only be out of reach, or without power. The map shows where they were last heard.</PhobosRadioAway_OverdueNote>
+  <PhobosRadioAway_LineOverdue>Overdue: home last heard them {TIME} ago, {PLACE}</PhobosRadioAway_LineOverdue>
+  <PhobosRadioAway_LineNow>Home heard their position within the hour</PhobosRadioAway_LineNow>
+  <PhobosRadioAway_LineHeard>Home last heard them {TIME} ago, {PLACE}</PhobosRadioAway_LineHeard>
+  <PhobosRadioAway_LineMail>Mail: {THERE} on its way to them, {BACK} waiting to go home</PhobosRadioAway_LineMail>
+  <PhobosRadioAway_Ours>ours</PhobosRadioAway_Ours>
+
+  <!-- Mail for the road, and what they write of the journey (ML12, ML16) -->
+  <PhobosRadioAway_Left>{NAME} left mail ({COUNT}) at {PLACE}. It goes home from there.</PhobosRadioAway_Left>
+  <PhobosRadioAway_ReportSubject>{NAME}, {PLACE}</PhobosRadioAway_ReportSubject>
+  <PhobosRadioAway_ReportTrouble>Trouble: {NAME}, {PLACE}</PhobosRadioAway_ReportTrouble>
+  <PhobosRadioAway_ReportStuck>Cannot go on: {NAME}, {PLACE}</PhobosRadioAway_ReportStuck>
+  <PhobosRadioAway_At>We are {PLACE}, {KM} km since we set out.</PhobosRadioAway_At>
+  <PhobosRadioAway_AtOnly>We are {PLACE}.</PhobosRadioAway_AtOnly>
+  <PhobosRadioAway_Bound>We should be {PLACE} by {TIME}.</PhobosRadioAway_Bound>
+  <PhobosRadioAway_Stuck>We cannot go on: {WHY}</PhobosRadioAway_Stuck>
+  <PhobosRadioAway_Quiet>Nothing out of the way has happened.</PhobosRadioAway_Quiet>
+  <PhobosRadioAway_AndMore>And {COUNT} more like it.</PhobosRadioAway_AndMore>
+  <PhobosRadioAway_HurtOne>{NAMES} is hurt or sick.</PhobosRadioAway_HurtOne>
+  <PhobosRadioAway_Hurt>{NAMES} are hurt or sick.</PhobosRadioAway_Hurt>
+  <PhobosRadioAway_Well>Everybody is well.</PhobosRadioAway_Well>
+  <PhobosRadioAway_Fuel>Fuel: {FUEL} left in {VEHICLE}, the emptiest of us.</PhobosRadioAway_Fuel>
+  <PhobosRadioAway_Food>Food for {DAYS} days.</PhobosRadioAway_Food>
+  <PhobosRadioAway_NobodyReads>{NAME} has nobody aboard to read a letter.</PhobosRadioAway_NobodyReads>
+  <PhobosRadioAway_OneWaits>A letter is already on its way to {NAME}. Write again once they have read it.</PhobosRadioAway_OneWaits>
+  <PhobosRadioAway_TooSoon>You wrote to {NAME} a short while ago. Write again in {TIME}.</PhobosRadioAway_TooSoon>
+  <PhobosRadioAway_NobodyWrites>Nobody at {HOME} is able to sit down and write.</PhobosRadioAway_NobodyWrites>
+  <PhobosRadioAway_Written>{WRITER} has written to {NAME}. {WAY}</PhobosRadioAway_Written>
+  <PhobosRadioAway_WayRadio>It will be read out to them when their radio gets through clearly.</PhobosRadioAway_WayRadio>
+  <PhobosRadioAway_WayBoth>It will be read out when their radio gets through clearly, or they can fetch it where the colony's mail is held: {PLACES}.</PhobosRadioAway_WayBoth>
+  <PhobosRadioAway_CopyThere>{PLACE} (there now)</PhobosRadioAway_CopyThere>
+  <PhobosRadioAway_CopyDue>{PLACE} (in {TIME})</PhobosRadioAway_CopyDue>
+  <PhobosRadioAway_ReadOut>{NAME} heard {WRITER}'s letter read out over the radio.</PhobosRadioAway_ReadOut>
+  <PhobosRadioAway_Fetched>{NAME} fetched {WRITER}'s letter at {PLACE}.</PhobosRadioAway_Fetched>
+  <PhobosRadioAway_Dear>It means most to those who miss the writer ({COUNT}).</PhobosRadioAway_Dear>
+
+  <!-- Letters in somebody's own hand (ML20) -->
+  <PhobosRadioAway_LetterAll>A letter to everybody</PhobosRadioAway_LetterAll>
+  <PhobosRadioAway_LetterTo>A letter to {READER}</PhobosRadioAway_LetterTo>
+  <PhobosRadioAway_GladOne>{READER} has read it, and is the happier for it.</PhobosRadioAway_GladOne>
+  <PhobosRadioAway_Answers>{READER} has written back.</PhobosRadioAway_Answers>
+  <PhobosRadioAway_GladAll>It was read out at {HOME}. Colonists who heard it: {COUNT}.</PhobosRadioAway_GladAll>
+
+  <!-- What another home writes (ML18, ML19) -->
+  <PhobosRadioAway_MainSet>Your other homes now send their reports to {HOME}.</PhobosRadioAway_MainSet>
+  <PhobosRadioAway_StoresFood>{PEOPLE} of us here, with food for {DAYS} days.</PhobosRadioAway_StoresFood>
+  <PhobosRadioAway_StoresHungry>{PEOPLE} of us here, and food for only {DAYS} days. Please send some.</PhobosRadioAway_StoresHungry>
+  <PhobosRadioAway_StoresHave>In store: {LIST}.</PhobosRadioAway_StoresHave>
+  <PhobosRadioAway_StoresLow>{THING} is low: {COUNT} left. Please send {ASK}.</PhobosRadioAway_StoresLow>
+  <PhobosRadioAway_StoresLowGoing>{THING} is low: {COUNT} left, and we use {ADAY} a day. Please send {ASK}.</PhobosRadioAway_StoresLowGoing>
+  <PhobosRadioAway_HomeSubject>How we are doing at {HOME}</PhobosRadioAway_HomeSubject>
+  <PhobosRadioAway_HomeTrouble>{HOME} needs something</PhobosRadioAway_HomeTrouble>
+  <PhobosRadioAway_LoadedSome>Only {COUNT} {THING} could be put in the load for {HOME}. Choose who goes, and change anything you like.</PhobosRadioAway_LoadedSome>
+  <PhobosRadioAway_Loaded>{COUNT} {THING} is in the load for {HOME}. Choose who goes, and change anything you like.</PhobosRadioAway_Loaded>
+
+  <!-- What a far place says (ML17) -->
+  <PhobosRadioAway_PlaceCondition>Condition {CONDITION}.</PhobosRadioAway_PlaceCondition>
+  <PhobosRadioAway_PlaceManned>People keeping it: {PEOPLE}.</PhobosRadioAway_PlaceManned>
+  <PhobosRadioAway_PlaceWorks>Everything works.</PhobosRadioAway_PlaceWorks>
+  <PhobosRadioAway_PlaceSubject>{PLACE}: as usual</PhobosRadioAway_PlaceSubject>
+  <PhobosRadioAway_PlaceTrouble>{PLACE}: something is wrong</PhobosRadioAway_PlaceTrouble>
+  <PhobosRadioAway_PlaceSilent>Nothing heard from {PLACE}</PhobosRadioAway_PlaceSilent>
+  <PhobosRadioAway_PlaceSilentWords>{PLACE} has not been heard since {TIME}. The last it said:\n\n{WORDS}</PhobosRadioAway_PlaceSilentWords>
+
+  <!-- A patient's readings (ML21) -->
+  <PhobosRadioAway_Patient>{PATIENT}: {CONDITION}</PhobosRadioAway_Patient>
+  <PhobosRadioAway_AdviceSubject>About {PATIENT}</PhobosRadioAway_AdviceSubject>
+  <PhobosRadioAway_AdviceLate>Your readings of {PATIENT} came with your other news, and we are sorry. There was nothing in them that you could have done differently from what you did.</PhobosRadioAway_AdviceLate>
+  <PhobosRadioAway_AdviceWell>I have been through the figures for {PATIENT} twice, and there is nothing left here for a doctor. Let them up when they ask to be let up.</PhobosRadioAway_AdviceWell>
+  <PhobosRadioAway_AdviceOpening>I have your readings of {PATIENT}. What I would attend to first is this: {CONDITION}.</PhobosRadioAway_AdviceOpening>
+  <PhobosRadioAway_AdviceBleeding>But stop the bleeding before anything else, and then look at it again.</PhobosRadioAway_AdviceBleeding>
+  <PhobosRadioAway_AdviceAhead>{PATIENT} is ahead of it: immunity {IMMUNITY}, against {SEVERITY} for the illness. Keep them lying down and go on as you are.</PhobosRadioAway_AdviceAhead>
+  <PhobosRadioAway_AdviceBehind>It is ahead of {PATIENT} for now: {SEVERITY}, against {IMMUNITY} for immunity. Do not miss a single tending, use the best medicine you have, and keep them in bed.</PhobosRadioAway_AdviceBehind>
+  <PhobosRadioAway_AdviceGrave>It is as serious as you fear. Do not leave {PATIENT} alone tonight, and do not wait for my next letter to act.</PhobosRadioAway_AdviceGrave>
+  <PhobosRadioAway_AdviceRest>Keep it clean, look at it twice a day, and let {PATIENT} sleep as much as they will.</PhobosRadioAway_AdviceRest>
+  <PhobosRadioAway_AdvicePain>The pain is doing {PATIENT} harm of its own. Give them something for it, if you have it.</PhobosRadioAway_AdvicePain>
+  <PhobosRadioAway_AdviceNote>Whoever tends or operates on {PATIENT} works as if a doctor of level {LEVEL} had talked them through it, for {DAYS} days.</PhobosRadioAway_AdviceNote>
+  <PhobosRadioAway_AdviceLog>Advice on {PATIENT} came from {PLACE}, written by {DOCTOR}.</PhobosRadioAway_AdviceLog>
+  <PhobosRadioAway_AdviceReason>{DOCTOR}'s letter from {PLACE} about {PATIENT}</PhobosRadioAway_AdviceReason>
+  <PhobosRadioAway_NoPatient>Nobody here lies in a bed with a powered vitals monitor and something a doctor could help with.</PhobosRadioAway_NoPatient>
+  <PhobosRadioAway_NoBetterDoctor>{PLACE} has no doctor better than your own.</PhobosRadioAway_NoBetterDoctor>
+  <PhobosRadioAway_DoctorsOff>Advice from other factions' doctors is turned off in the radio's settings.</PhobosRadioAway_DoctorsOff>
+  <PhobosRadioAway_DoctorRefuses>{FACTION} will not help you with a patient.</PhobosRadioAway_DoctorRefuses>
+  <PhobosRadioAway_SomeDoctor>their doctor</PhobosRadioAway_SomeDoctor>
+
+  <!-- In the mail window: those who are away, on the map and under Write; what is under way; how often each of your own reports. -->
+  <PhobosRadioAway_SectionRoad>Away from home</PhobosRadioAway_SectionRoad>
+  <PhobosRadioAway_NeverHeard>Home has not heard them since they set out</PhobosRadioAway_NeverHeard>
+  <PhobosRadioAway_MapTip>{NAME}
+{HEARD}
+
+Click to write to them and to see their trail.</PhobosRadioAway_MapTip>
+  <PhobosRadioAway_PageGoing>When last heard they meant to be {PLACE} by {TIME}.</PhobosRadioAway_PageGoing>
+  <PhobosRadioAway_PageAbout>Whoever here has most to do with one of them writes a page. It is read out once their radio gets through clearly, or they fetch it by stopping at a place that holds your mail. It lifts everybody there, those who miss the writer most, and somebody writes back in the evening.</PhobosRadioAway_PageAbout>
+  <PhobosRadioAway_PageWaits>{WRITER}'s letter is on its way. {WAY}</PhobosRadioAway_PageWaits>
+  <PhobosRadioAway_WriteLabel>Write to them</PhobosRadioAway_WriteLabel>
+  <PhobosRadioAway_WriteTip>Somebody here writes a letter to {NAME} now.</PhobosRadioAway_WriteTip>
+  <PhobosRadioAway_WriteBackLabel>Write to them</PhobosRadioAway_WriteBackLabel>
+  <PhobosRadioAway_WriteBackTip>Open the desk at {NAME}: where they are, and a letter to them.</PhobosRadioAway_WriteBackTip>
+  <PhobosRadioAway_ShowLabel>Show on the map</PhobosRadioAway_ShowLabel>
+  <PhobosRadioAway_ShowTip>Go to {NAME} on the world map. The thin blue line behind them is where home has heard them from.</PhobosRadioAway_ShowTip>
+  <PhobosRadioAway_ShowLastLabel>Show where last heard</PhobosRadioAway_ShowLastLabel>
+  <PhobosRadioAway_ShowLastTip>Go to the place on the world map that home last heard them from.</PhobosRadioAway_ShowLastTip>
+  <PhobosRadioAway_PieceTo>{WRITER}'s letter to {NAME}</PhobosRadioAway_PieceTo>
+  <PhobosRadioAway_Piece>{FROM}: {SUBJECT}, by {CALL}</PhobosRadioAway_Piece>
+  <PhobosRadioAway_SendLabel>Send {COUNT} {THING}</PhobosRadioAway_SendLabel>
+  <PhobosRadioAway_SendTip>Form a caravan at {HOME} with this already in its load. In store at {HOME}: {HERE} {THING}. Choose who goes, and their way to {ASKS}. Nothing leaves until you say so.</PhobosRadioAway_SendTip>
+  <PhobosRadioAway_SendNone>{HOME} has no {THING} in store.</PhobosRadioAway_SendNone>
+  <PhobosRadioAway_OftenTrouble>trouble only</PhobosRadioAway_OftenTrouble>
+  <PhobosRadioAway_OftenDaily>daily</PhobosRadioAway_OftenDaily>
+  <PhobosRadioAway_OftenWeekly>weekly</PhobosRadioAway_OftenWeekly>
+  <PhobosRadioAway_OftenTroubleLong>Only when something is wrong</PhobosRadioAway_OftenTroubleLong>
+  <PhobosRadioAway_OftenDailyLong>Every day</PhobosRadioAway_OftenDailyLong>
+  <PhobosRadioAway_OftenWeeklyLong>Every week</PhobosRadioAway_OftenWeeklyLong>
+  <PhobosRadioAway_OftenTip>How often {FROM} reports: {OFTEN}. When something is wrong they always write.
+
+Click to choose.</PhobosRadioAway_OftenTip>
+  <PhobosRadioAway_ReportsTo>Your homes report to: {HOME}</PhobosRadioAway_ReportsTo>
+  <PhobosRadioAway_ReportsToTip>Your other homes write to this one how their stores are, what runs low and what has happened there. Far places report here too. Click to choose another.</PhobosRadioAway_ReportsToTip>
+</LanguageData>

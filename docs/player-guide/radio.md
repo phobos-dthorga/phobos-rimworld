@@ -1354,7 +1354,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 | **Inbox** | Read what has come. Search it, show only the unread or the pinned, answer, pin, throw away |
 | **Under way** | What is on its way and the one thing each piece waits for. Anything that has not left yet can be called back |
 | **Write** | Send from this home |
-| **Who writes** | Every sender: how their mail makes itself known, and whom you take none from |
+| **Who writes** | Every sender: how their mail makes itself known, whom you take none from, and (from 0.189.0) [how often your own report](#your-own-people-by-mail-from-01890) |
 | **Places and hours** (from 0.188.0) | Who holds your mail on its way, and when your stations connect by [HF](#mail-across-the-planet-by-hf-from-01880) |
 
 **How urgent mail is, and what it does:**
@@ -1408,6 +1408,51 @@ it in the radio log, and a small good mood for a day.
 - **The strip along the bottom** of the window shows each crossing: the signal on a falling picture, and the letter block by block. Click a line at its right to see one again.
 - **On the map**, HF is amber. A dotted line is a way that is still shut; point at it to see when it opens.
 - A town that turns hostile keeps what it holds until you are friends again.
+- Not yet tested in game.
+
+### Your own people by mail (from 0.189.0)
+
+**Caravans, convoys, aircraft, your other homes and your far places now tell you how they are**, and people who are apart write to each other. **Nothing to build.** It needs a radio station at home, and a radio with whoever is away.
+
+**Gotchas first:**
+
+- **Only what your radio hears is known.** Out of reach, the marks stay where you last heard somebody. Relays, HF and satellites on the road all help.
+- **Overdue does not mean lost.** Their radio may only be out of reach or without power. The message says where they were last heard.
+- **Reports from another home need a way for mail between the two**: a satellite, microwave, data radio or HF.
+- **A place that holds your mail lets a caravan fetch and leave letters far beyond its radio.** Choose some under **Places and hours** before a long journey.
+
+| Who | What comes, until you choose otherwise | Grade |
+| --- | --- | --- |
+| A convoy, caravan or aircraft | Its place by the hour, kept on the map. No letter for it | |
+| The same, **overdue** | One message: when and where last heard, and where they ought to be | Immediate: it opens by itself |
+| A convoy or caravan at a halt | A report each day: the road, what happened, wounds, fuel, food | Routine. With trouble, Priority. If they cannot go on, Immediate |
+| Another home | A report each week: people, food, stores, what runs low, fields and works in trouble | Routine. With trouble, Priority |
+| A relay mast or post with data gear, and a depot or outpost on its tile or beside it | Only when something is wrong, or after two and a half days of silence | Priority |
+
+**Set how often.** Under **Who writes** your own come first. The button beside each says **trouble only**, **daily** or **weekly**. Whatever you choose, they write when something is wrong, and say it again after three days if it still is.
+
+**With more than one home**, the others report to the one with the most colonists. Above the list, **Your homes report to** changes that. Reports are written at the first of your hours under **Places and hours**.
+
+**When are they overdue?** Twelve hours after the hour they said they would arrive. If they gave none: after a day of silence on the move, or three days standing still.
+
+**Write to them.** In **Write**, the list **Away from home** stands above the towns, or click their blue diamond on the map.
+
+1. Press **Write to them**. Whoever at home has most to do with one of them writes.
+2. It is read out when their radio gets through clearly. Out of reach, they fetch it by stopping at a place that holds your mail.
+3. Everybody there is a little happier for four days, and those close to the writer more. Somebody writes back in the evening.
+
+One letter at a time to each, every three days at most.
+
+**Letters in somebody's own hand.** Away for a day or more, somebody may write home in the evening: to their partner, family or a friend, or else to everybody. **There is nothing to press.** Each writes in a manner that fits their traits, about where they really are. The reader is happier for four days (+6 from
+someone they love, +4 from a friend, +2 read out to all) and answers by themself. A colonist you have **lent to another faction** writes too, from that faction's nearest town, if mail gets through from there. You cannot write back to them.
+
+**When a home runs low** its report has a button for each thing, such as **Send 200 steel**. It opens the game's caravan window at your home with that much chosen. Add who goes, and change what you like.
+
+**A patient's readings.** With a patient in a bed beside a powered **vitals monitor**, choose **a patient's readings** under **Write**. A friendly town's doctor, or a better doctor at another home of yours, answers some hours later. **For three days whoever tends or operates on that patient works
+as if that doctor had talked them through it**, and no slower. A town asks what it would for [advice by radio](#advice-by-radio): nothing from an ally, goodwill from others. A call helps at once and needs a good line; a letter needs only that mail gets through.
+
+**On the world map**, a selected caravan shows a thin blue line through the places home heard it from. Amber marks in the mail window are those overdue.
+
 - Not yet tested in game.
 
 ### A far ground station (from 0.179.0)

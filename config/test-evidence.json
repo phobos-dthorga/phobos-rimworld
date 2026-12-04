@@ -3,6 +3,59 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "1297": [{"key": "radio.beacon", "variant": "convoy"}],
+    "1298": {"parts": {
+      "on foot": [{"key": "radio.beacon", "variant": "foot"}],
+      "in the air": [{"key": "radio.beacon", "variant": "flight"}]
+    }},
+    "1299": ["radio.trail-drawn"],
+    "1300": {"parts": {
+      "overdue": [{"key": "radio.overdue", "expect": {"silentHours": ">= 6"}}],
+      "heard again": ["radio.heard-again"]
+    }},
+    "1301": {"parts": {
+      "written": [{"key": "radio.road-report", "variant": "ordinary"}],
+      "home": [{"key": "radio.own-post", "variant": "PhobosRadio_RoadReport"}]
+    }},
+    "1302": [{"key": "radio.road-report", "variant": "trouble"}],
+    "1303": {"parts": {
+      "written": ["radio.road-written"],
+      "read out by radio": [{"key": "radio.road-read", "variant": "radio", "expect": {"people": "> 0"}}]
+    }},
+    "1304": {"parts": {
+      "fetched": [{"key": "radio.road-read", "variant": "fetched", "expect": {"people": "> 0"}}],
+      "left there": [{"key": "radio.road-left", "expect": {"letters": "> 0"}}]
+    }},
+    "1305": {"parts": {
+      "written home": ["radio.letter-home"],
+      "read at home": ["radio.letter-read"]
+    }},
+    "1306": {"parts": {
+      "read out to all": [{"key": "radio.letter-read", "variant": "all"}],
+      "from one who is lent": ["radio.letter-lent"]
+    }},
+    "1308": {"parts": {
+      "reported": ["radio.home-report"],
+      "how often": ["framework.mail-often"],
+      "another home chosen": ["radio.reports-to"]
+    }},
+    "1309": [{"key": "radio.stores-sent", "expect": {"packed": "> 0"}}],
+    "1310": {"parts": {
+      "something happened there": ["framework.news-posted"],
+      "a field lacks something": ["farming.news-lacks"],
+      "care lacks something": ["medical.news-lacking"]
+    }},
+    "1311": {"parts": {
+      "as usual": [{"key": "radio.place-report", "variant": "ordinary"}],
+      "something wrong": [{"key": "radio.place-report", "variant": "trouble"}],
+      "a depot or outpost": [{"key": "radio.place-report", "variant": "beside"}]
+    }},
+    "1312": ["radio.place-silent"],
+    "1313": {"parts": {
+      "the answer": [{"key": "radio.mailed-advice", "variant": "town"}],
+      "used": ["radio.mailed-advice-used"]
+    }},
+    "1314": [{"key": "radio.mailed-advice", "variant": "home"}],
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],

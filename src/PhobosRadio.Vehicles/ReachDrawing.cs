@@ -26,6 +26,8 @@ public static class ReachDrawing
 
     static readonly Dictionary<object, List<(PlanetTile From, PlanetTile To, double MarginDb)>?> chains = new();
     static Material? hopMaterial, weakMaterial, ringMaterial;
+    static Material? trailMaterial;
+    static Material TrailMaterial => trailMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(0.55f, 0.78f, 1f, 0.6f), 3588);
     static Material RingMaterial => ringMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(1f, 1f, 1f, 0.35f), 3589);
     static Material HopMaterial => hopMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(0.45f, 0.9f, 0.55f, 0.75f), 3590);
     static Material WeakMaterial => weakMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(1f, 0.7f, 0.25f, 0.9f), 3591);
@@ -48,6 +50,7 @@ public static class ReachDrawing
             {
                 // Radio 0.44.0: a caravan on foot too, by its hand-held.
                 case Caravan convoy when convoy.Faction == Faction.OfPlayer:
+                    Trail(convoy);
                     IReadOnlyList<RelayNode> ends = ConvoyReachSource.ConvoyEnds(convoy);
                     if (ends.Count == 0) break;
                     Ring(convoy.Tile, ends.MaxBy(end => end.End.AntennaHeightMetres)!);
@@ -57,12 +60,25 @@ public static class ReachDrawing
                     break;
                 // Radio 0.139.0: an aircraft in flight, its hops from where it is.
                 case AerialVehicleInFlight { Vehicle: { } vehicle } flight when FlightRadio.HasRadio(flight):
+                    Trail(flight);
                     _ = FlightRadio.Of(flight);
                     if (FlightRadio.VoiceEnds(flight) is { Count: > 0 } aloft) FlightRing(flight, aloft[0]);
                     Hops(vehicle, flight.DrawPos);
                     break;
             }
         }
+    }
+
+    /// <summary>
+    /// Where home has heard it from, place by place (Radio 0.189.0; docs/development/radio-mail.md, ML15). At most the
+    /// rules' own number of short lines a frame, for what is selected only.
+    /// </summary>
+    static void Trail(WorldObject selected)
+    {
+        if (LastHeard.Of(selected) is not { places: { Count: > 0 } places } track) return;
+        for (int i = 1; i < places.Count; i++)
+            if (places[i - 1].tile.Layer == places[i].tile.Layer) Arc(Find.WorldGrid.GetTileCenter(places[i - 1].tile), Find.WorldGrid.GetTileCenter(places[i].tile), TrailMaterial, 0.6f);
+        if (Seen.Wants("radio.trail-drawn", track.lead) && places.Count > 1) Seen.Note("radio.trail-drawn", track.lead, track.name + ", " + places.Count + " places");
     }
 
     /// <summary>The kept chain of a caller, its weakest hop in amber; the first from <paramref name="from"/> when the caller is between tiles.</summary>

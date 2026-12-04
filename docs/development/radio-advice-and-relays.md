@@ -263,10 +263,12 @@ a colonist's station or caravan radio reaches a town's radio, or a truck's at it
 **And by driving a truck from a convoy** ([step 13](autonomous-vehicles.md#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026)): one call's room at each relay, and a clean signal on every hop.
 **And by sending crewless trucks by hand** ([step 12](autonomous-vehicles.md#step-12-sending-crewless-trucks-by-hand-3-dec-2026)): the same relays to the truck, and the map's
 repeaters from a colonist's hand-held to the station, so nobody walks; it needs nothing new of them.
-**Leaned on by the fleet's position beacons** (an idea, [the fleet on the air](radio-fleet-ideas.md#1-position-beacons-as-aprs-does-o-picked-the-agents-first-recommendation)):
-relays would carry vehicles' beacons as APRS digipeaters do.
+**Leaned on by the fleet's position beacons** ([the fleet on the air](radio-fleet-ideas.md#1-position-beacons-as-aprs-does-o-picked-the-agents-first-recommendation), built in Radio 0.189.0):
+relays carry them home as APRS digipeaters do, by the way home each convoy already keeps. They book no channel.
 **Leaned on by radio mail** ([its slice 2](radio-mail.md#slice-2-as-built), built in Radio 0.188.0): a relay mast, relay post or ground station takes
 a mailbox in its cabinet, holds mail and sends it on by microwave, data radio or satellite; data relays and their channels are used as they are.
+**And by its slice 3** ([your own people](radio-mail.md#slice-3-as-built), Radio 0.189.0): a mast or post with data gear tells home once a day how it is, and speaks for a depot or an outpost beside it. A far doctor's written advice on
+one patient stands beside advice by call, by the same rule.
 **Leaned on by HF across the planet** ([how a call finds its way](radio-hf-planet.md#how-a-call-finds-its-way)): a call tries relays
 near home first, now from every antenna at once, then HF straight; it needs nothing new of them.
 **Leaned on by every radio counts** ([how a call finds its way](radio-everywhere.md#how-a-call-finds-its-way)): a vehicle's repeater kit passes

@@ -1,6 +1,6 @@
 # The fleet on the air: ideas after trading by radio (1 Dec 2026)
 
-**Status (1 Dec 2026):** ideas only, nothing built. The owner picked four to keep for design later ("Just document these for now but OMG DO
+**Status (4 Dec 2026):** idea 1, position beacons, is built in Radio 0.189.0 and not yet tested in game ([as built](radio-mail.md#slice-3-as-built)). The rest are ideas only. The owner picked four to keep for design later ("Just document these for now but OMG DO
 I LOVE THEM"); each is designed with question cards before anything is built, the radio's rules first (its cost stated, performance first).
 
 Written after [trading by radio](autonomous-vehicles.md#step-11-trading-by-radio-designed-1-dec-2026) (Framework 0.400.0, Radio 0.136.0),
@@ -17,7 +17,7 @@ short position packets on a shared VHF frequency, and digipeaters (relays) pass 
 world map shows each one's last-heard spot and how long ago ("last heard 3 h ago, 12 km north of Hollow Creek"). Out of reach is no
 longer out of mind, and a lost vehicle leaves a trail to follow.
 
-**Since 4 Dec 2026** it is ML15 of [radio mail](radio-mail.md#c-your-own-people-report), which adds the message an overdue vehicle's silence becomes.
+**Built on 4 Dec 2026** in Radio 0.189.0, as ML15 of [radio mail](radio-mail.md#slice-3-as-built), which adds the message an overdue vehicle's silence becomes. Not yet tested in game.
 
 **Leans on**: relays and repeaters ([radio advice and relays](radio-advice-and-relays.md#relays)); convoy reach home
 (`ConvoyReachSource`); a new ledger kind for beacons (channels are capacity, never physics).

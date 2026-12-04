@@ -941,6 +941,7 @@ public static class RoadWork
     public static IEnumerable<string> FleetDetail(Caravan convoy)
     {
         if (ConvoyRadio.Of(convoy) is { } reach) yield return reach.Line;
+        foreach (string heard in ConvoyRadio.HeardLines(convoy)) yield return heard;
         if (Reading(convoy) is { } reading) yield return "PhobosRoadWork_InspectReading".Translate(ReadingText(reading).Named("READING")).Resolve();
         if (WorldComponent_PhobosRoadWork.Current?.Gritted(convoy.Tile) == true) yield return "PhobosGround_InspectGritted".Translate().Resolve();
     }
@@ -972,6 +973,7 @@ public static class RoadWork
         if (work.Gritted(caravan.Tile)) yield return "PhobosGround_InspectGritted".Translate().Resolve();
         // Framework 0.325.0 (EM33): the convoy's radio reach home, with the Radio Framework installed and a radio aboard.
         if (ConvoyRadio.Of(caravan) is { } reach) yield return reach.Line;
+        foreach (string heard in ConvoyRadio.HeardLines(caravan)) yield return heard;
     }
 }
 

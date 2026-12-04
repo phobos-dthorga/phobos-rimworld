@@ -845,6 +845,11 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioSstv.Clear();
         RadioPropaganda.Clear();
         ShipTalk.Clear();
+        // Radio 0.189.0: our own people write home.
+        LastHeard.Clear();
+        HomeReports.Clear();
+        FarPlaces.Clear();
+        MailedAdvice.Clear();
     }
 
     public override void ExposeData()
@@ -873,6 +878,11 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioPropaganda.ExposeData();
         // Radio 0.182.0 (SG15): the ships overhead that children have asked.
         ShipTalk.ExposeData();
+        // Radio 0.189.0: where our own were last heard, what they write, and what far doctors have written.
+        LastHeard.ExposeData();
+        HomeReports.ExposeData();
+        FarPlaces.ExposeData();
+        MailedAdvice.ExposeData();
     }
 
     public override void GameComponentTick()
@@ -949,6 +959,11 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioPenFriends.Hourly();
             // Radio 0.82.0 (RN3): the roll call, at its two hours of each colony's day.
             RadioRollCall.Hourly();
+            // Radio 0.189.0 (docs/development/radio-mail.md, slice 3): caravans heard and missed, their post, and reports from homes and far places.
+            LastHeard.Hourly();
+            RoadLetters.Lent();
+            HomeReports.Hourly();
+            FarPlaces.Hourly();
         }
     }
 
@@ -959,5 +974,11 @@ public class GameComponent_RadioAdvice : GameComponent
 [StaticConstructorOnStartup]
 public static class RadioAdviceStartup
 {
-    static RadioAdviceStartup() => RadioAdvice.Init();
+    static RadioAdviceStartup()
+    {
+        RadioAdvice.Init();
+        // Radio 0.189.0: advice that came by mail, and the news any mod posts.
+        SkillLifts.Register(MailedAdvice.Source);
+        Phobos.Framework.Mail.PhobosReports.Carrier = HomeReports.Carrier;
+    }
 }

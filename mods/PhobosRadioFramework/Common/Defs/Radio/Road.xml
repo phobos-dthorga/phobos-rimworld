@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Your own people by mail (Radio 0.189.0; docs/development/radio-mail.md, slice 3): what caravans, far places and other homes write, a far doctor's advice on one patient, and letters
+    in somebody's own hand. The figures are in the radio's rules Def (overdue, storesWatched and the road* fields). Every word and figure here is agent-authored, for the owner's review.
+
+    How a letter is made: r_home is somebody away writing home, r_road somebody at home writing to a caravan. Both are put together from the shared parts in PhobosRadio_OwnLetter and
+    from the writer's own manner, which brings greeting, mind and closing and is chosen by their traits. What is really so is given as [writer] [reader] [home] [place] [days] [weather],
+    and as questions a line may ask in brackets before its arrow:
+
+      kin        partner, family, friend, or all (a letter to everybody, which has no one reader)
+      cold, hot  the weather where the writer is
+      away       two days or more since they set out; long, eight or more
+      hungry     hurt      low (close to breaking)      answers (it answers a letter)
+      hasCompanion, hasVehicle     only a line that asks for these may use [companion] or [vehicle]
+      lent       the writer is lent to a town; only such a line may use [town]
+      camp       they stand on a map of their own rather than on the road
+
+    [place] comes with its own little word: "at Hollow Creek", "60 km north of Hollow Creek", "in the tundra". A line is not used again until every other that fits has been.
+    A letter to everybody may not use [reader] in r_home, and a manner's lines serve both ways, so they must not say who is at home and who is away, nor ask the weather.
+    Add lines freely; a new manner is a LetterMannerDef with a rule pack of its own.
+  -->
+
+  <!-- What carries all of it, as a piece of mail: never chosen by hand, and it has no answer of its own. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_OwnPost</defName>
+    <label>letter from your own people</label>
+    <description>What your own people write: a letter home, or a report from another home or a far place.</description>
+    <betweenHomes>true</betweenHomes>
+    <oneWay>true</oneWay>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <order>95</order>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <!-- A patient's readings to a far doctor (ML21): a page of figures and one of advice. At a town it is on the terms a call to their doctor would have. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_MailReadings</defName>
+    <label>a patient's readings</label>
+    <description>Send what the vitals monitor says of one patient to their doctor, who writes back with advice. Whoever here tends or operates on that patient then does it better for some days. It costs what asking their doctor by radio costs: nothing with an ally, goodwill with others.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailReadings</workerClass>
+    <order>15</order>
+    <iconThing>MedicineIndustrial</iconThing>
+    <requestKilobytes>4</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <answerHours>2~6</answerHours>
+    <everyDays>1</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeReadings</defName>
+    <label>a patient's readings</label>
+    <description>Send what the vitals monitor says of one patient to the better doctor at your other home, who writes back with advice. Whoever here tends or operates on that patient then does it better for some days.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailReadings</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <order>15</order>
+    <iconThing>MedicineIndustrial</iconThing>
+    <requestKilobytes>4</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <answerHours>1~4</answerHours>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <!-- The kinds of message, each with its picture: the game's own and the radio's, so nothing here waits for new art. -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Overdue</defName>
+    <label>last heard</label>
+    <workerClass>Phobos.Radio.UI.RadioMailRoad</workerClass>
+    <iconPath>Phobos/Radio/UI/SignalNone</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_RoadReport</defName>
+    <label>from the road</label>
+    <workerClass>Phobos.Radio.UI.RadioMailRoad</workerClass>
+    <iconPath>UI/Commands/FormCaravan</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_PlaceReport</defName>
+    <label>far place</label>
+    <iconPath>Phobos/Radio/UI/Signal</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_HomeReport</defName>
+    <label>home report</label>
+    <workerClass>Phobos.Radio.UI.RadioMailHomeReport</workerClass>
+    <iconPath>UI/Commands/Trade</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_LetterHome</defName>
+    <label>letter home</label>
+    <workerClass>Phobos.Radio.UI.RadioMailLetterHome</workerClass>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_DoctorsAdvice</defName>
+    <label>doctor's advice</label>
+    <iconThing>MedicineIndustrial</iconThing>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_LetterFromAway</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>a letter was read out</label>
+        <description>One of ours wrote to all of us, and somebody read it out. They are still out there, and they still think of us.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a letter from a friend</label>
+        <description>A whole page, and it was for me. It even sounded like them.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>a letter from someone I love</label>
+        <description>I know every word of it by now. I keep it where I can reach it in the dark.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_OwnLetter</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_home->[greeting]\n\n[news] [detail]\n\n[mind] [dear]\n\n[closing]</li>
+        <li>r_road(answers==true)->[greeting] [thanks]\n\n[homenews] [outside]\n\n[mind] [dear]\n\n[closing]</li>
+        <li>r_road(answers==false)->[greeting]\n\n[homenews] [outside]\n\n[mind] [wait]\n\n[closing]</li>
+
+        <!-- Where they are. -->
+        <li>news(lent==false,camp==false)->We have stopped for the night [place].</li>
+        <li>news(lent==false,camp==false)->I am writing this [place], by what light there is.</li>
+        <li>news(lent==false,camp==false)->Tonight we sleep [place]. I had to ask where that was.</li>
+        <li>news(lent==false,camp==false)->Find us on the map [place], and then imagine it with more mud.</li>
+        <li>news(lent==false,camp==false,away==true)->It is [days] days now, and we are [place].</li>
+        <li>news(lent==false,camp==false,away==true)->After [days] days of this we have come to a halt [place].</li>
+        <li>news(lent==false,camp==false,hasVehicle==true)->The [vehicle] is cooling beside me, ticking like an old clock. We are [place].</li>
+        <li>news(lent==false,camp==false,hasVehicle==true)->I have the seat of the [vehicle] for a desk tonight. We have halted [place].</li>
+        <li>news(lent==false,camp==true)->We have made a camp of sorts [place].</li>
+        <li>news(lent==false,camp==true)->There are walls here, and some of them even meet. We are [place].</li>
+        <li>news(lent==false,camp==true)->We are still [place], and I know every stone of it by now.</li>
+        <li>news(lent==false,camp==true)->Camp is quiet tonight. If you want to point at us on the map, we are [place].</li>
+        <li>news(lent==true)->They have given me a bed here at [town], and a peg for my coat.</li>
+        <li>news(lent==true)->[town] is stranger than I was told, and kinder than I had feared.</li>
+        <li>news(lent==true)->I have learnt most of the names here at [town], and they have learnt to say mine almost right.</li>
+        <li>news(lent==true)->They work us fairly at [town]. At night there is a table, and I am let sit at it.</li>
+        <li>news(lent==true)->Nobody here at [town] knows any of my stories yet, so I am thought quite interesting.</li>
+
+        <!-- How they are: what is wrong goes before anything else. -->
+        <li>detail(hurt==true)->I have been hurt. It is being looked after, and it hurts less when I write.</li>
+        <li>detail(hurt==true)->Do not make a fuss, but I took a knock, and I am slower than I was.</li>
+        <li>detail(hurt==true)->I would rather you heard it from me: I am hurt. I can still hold a pencil, as you see.</li>
+        <li>detail(hurt==true)->The bandage itches, which I am told is a good sign.</li>
+        <li>detail(hurt==false,hungry==true)->We are short of food. I say it plainly so that you will not have to guess.</li>
+        <li>detail(hurt==false,hungry==true)->Supper was mostly conversation. If there is anything to send, send something to eat.</li>
+        <li>detail(hurt==false,hungry==true)->I have thought about your cooking more than I have thought about the road.</li>
+        <li>detail(hurt==false,hungry==false,cold==true)->It is so cold that I keep the pencil in my sleeve between lines.</li>
+        <li>detail(hurt==false,hungry==false,cold==true)->Everything is frozen that can freeze, and I wear all I own at once.</li>
+        <li>detail(hurt==false,hungry==false,cold==true)->You could hear a twig break from here to the hills. It is that cold and that still.</li>
+        <li>detail(hurt==false,hungry==false,hot==true)->The heat does not go when the sun does. I am writing this with my boots off.</li>
+        <li>detail(hurt==false,hungry==false,hot==true)->Even the shade is hot here. We drink, and we wait for evening.</li>
+        <li>detail(hurt==false,hungry==false,hot==true)->If this page is stained, that is sweat and not tears. Mostly.</li>
+        <li>detail(hurt==false,hungry==false,hasCompanion==true)->[companion] is well, and sends word, and has eaten the last of the good biscuits.</li>
+        <li>detail(hurt==false,hungry==false,hasCompanion==true)->[companion] snores. You never hear about that sort of thing in the stories.</li>
+        <li>detail(hurt==false,hungry==false,hasCompanion==true)->[companion] and I have run out of things to argue about, so we have begun again from the start.</li>
+        <li>detail(hurt==false,hungry==false,hasCompanion==true)->I am glad it is [companion] who is here with me. I have not said so to their face.</li>
+        <li>detail(hurt==false,hungry==false,hasVehicle==true)->The [vehicle] goes well, if you do not listen too closely.</li>
+        <li>detail(hurt==false,hungry==false,hasVehicle==true)->I have found out where every draught in the [vehicle] comes from.</li>
+        <li>detail(hurt==false,hungry==false,long==true)->I have been gone so long that I have stopped counting meals and begun counting boots.</li>
+        <li>detail(hurt==false,hungry==false,long==true)->It has been [days] days. My hair has opinions of its own now.</li>
+        <li>detail(hurt==false,hungry==false)->I am well. I eat, I sleep and I complain, so nothing has changed.</li>
+        <li>detail(hurt==false,hungry==false)->There is not much to tell, and that is the best sort of news.</li>
+        <li>detail(hurt==false,hungry==false)->I saw a whole herd go by at dusk. It took so long that we stopped talking.</li>
+        <li>detail(hurt==false,hungry==false)->The stars are very close tonight. I looked for the ones we can see from [home].</li>
+        <li>detail(hurt==false,hungry==false)->I have picked up a small stone for the windowsill. It is nothing special. It is only from here.</li>
+
+        <!-- What they are to each other. -->
+        <li>dear(kin==partner)->The bed is too wide or too narrow everywhere you are not.</li>
+        <li>dear(kin==partner)->I talk to you in my head all day. You answer more politely there than you do in person.</li>
+        <li>dear(kin==partner)->I love you. I thought I would put that in the middle, where nobody reading over your shoulder would look.</li>
+        <li>dear(kin==partner)->Every night I tell you the whole day before I sleep. This is only the short form.</li>
+        <li>dear(kin==partner)->When I am asked what I miss, I say the stove. It is not the stove.</li>
+        <li>dear(kin==family)->There are things about me that only family will put up with, and I have missed being put up with.</li>
+        <li>dear(kin==family)->I heard myself laugh today, and it was your laugh. It must run in us.</li>
+        <li>dear(kin==family)->I have told everybody here about you. Some of it was even true.</li>
+        <li>dear(kin==family)->We never were any good at saying it in our family, so I will write it: I miss you.</li>
+        <li>dear(kin==family)->Look after yourself. Somebody has to carry on this nose of ours.</li>
+        <li>dear(kin==friend)->I keep saving things up to tell you. This page will not hold half of them.</li>
+        <li>dear(kin==friend)->There is a joke here that only you would see. I had to laugh at it alone.</li>
+        <li>dear(kin==friend)->Keep my chair for me. Nobody else is to sit in it, unless they are very tired.</li>
+        <li>dear(kin==friend)->You would have hated today, and I would have enjoyed watching you hate it.</li>
+        <li>dear(kin==friend)->I am a better listener than I used to be. You will have to talk to me to find out.</li>
+        <li>dear(kin==all)->I think of all of you round the table, and I put myself in the empty place.</li>
+        <li>dear(kin==all)->Tell whoever does the cooking that they are the subject of long and respectful talk.</li>
+        <li>dear(kin==all)->I had not known how much noise you all make until I could not hear it.</li>
+        <li>dear(kin==all)->Share this round. I have only the one pencil, and it is getting short.</li>
+        <li>dear(kin==all)->You are a good lot. I say it from a safe distance.</li>
+
+        <!-- From home. -->
+        <li>thanks->Your letter came, and it has been read more often than it was written for.</li>
+        <li>thanks->Your letter came. I read it standing up, and then I sat down and read it again.</li>
+        <li>thanks->We had your letter. I answered it in my head at once, and this is me catching up.</li>
+        <li>thanks->So you are alive, and you can still spell. Both were a relief.</li>
+        <li>thanks->Your letter is on the wall now, and I have worn a path to it.</li>
+        <li>homenews->All is well at [home], or well enough.</li>
+        <li>homenews->[home] is still standing, and somebody is always mending some part of it.</li>
+        <li>homenews->Things are quiet at [home]. I have looked over my shoulder twice while writing that.</li>
+        <li>homenews->Nothing has burnt down at [home] since you left. We are quite proud of it.</li>
+        <li>homenews->We still set out one plate too many here at [home], and nobody says anything about it.</li>
+        <li>homenews->The work at [home] goes on. It misses you. So do those of us who do your share of it.</li>
+        <li>homenews(long==true)->It is [days] days since you went, and [home] has not got used to it.</li>
+        <li>outside->Outside: [weather].</li>
+        <li>outside->Through the window just now: [weather]. I wonder what you have.</li>
+        <li>outside(cold==true)->It is bitterly cold, and we are burning things I would rather have kept.</li>
+        <li>outside(cold==true)->There is ice on the inside of my window, so think of me with a hat on.</li>
+        <li>outside(hot==true)->It is too hot to work after noon, so we sit and say that it is too hot.</li>
+        <li>outside(hot==true)->The heat has made everybody here polite and slow.</li>
+        <li>outside->I will not tell you about the weather. You have your own, and more of it.</li>
+        <li>wait->There is no need to answer. But do.</li>
+        <li>wait->If somebody there can hold a pencil, we should like a line back.</li>
+        <li>wait->Come back with all your fingers, please, and the same number of people.</li>
+        <li>wait->Whenever the radio speaks, half of us stand up. It would be kind to make it you.</li>
+        <li>wait->Take the long way if it is the safe one.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ===== Manners ===== -->
+
+  <Phobos.Radio.LetterMannerDef>
+    <defName>PhobosRadio_LetterPlain</defName>
+    <label>plain</label>
+    <description>Says what there is to say and signs it.</description>
+    <words>PhobosRadio_LetterWordsPlain</words>
+  </Phobos.Radio.LetterMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_LetterWordsPlain</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>greeting(kin!=all)->Dear [reader],</li>
+        <li>greeting(kin!=all)->[reader], a few lines so that you know how things are.</li>
+        <li>greeting(kin!=all)->Hello, [reader]. It is only me.</li>
+        <li>greeting(kin!=all)->To [reader], with good wishes.</li>
+        <li>greeting(kin==all)->Hello, all of you.</li>
+        <li>greeting(kin==all)->To everybody, with good wishes.</li>
+        <li>greeting(kin==all)->Dear all, a few lines so that you know how things are.</li>
+        <li>mind->I am no great hand at letters, so take this as a longer one than it is.</li>
+        <li>mind->I never know what to put. One begins, and then it is all weather and meals.</li>
+        <li>mind->I have thought of you today, which is the main thing I wanted to say.</li>
+        <li>mind->Days go by one after another, and most of them are all right.</li>
+        <li>mind->I keep meaning to write down what happens, and then nothing does, and I am glad.</li>
+        <li>mind(low==true)->I have been a bit down, to be honest. It helps to write it to somebody.</li>
+        <li>closing->That is all for now. Keep well.</li>
+        <li>closing->I will stop here, as the light is going.</li>
+        <li>closing->Look after yourselves and each other.</li>
+        <li>closing->More when there is more.</li>
+        <li>closing->With love, or near enough to it that you would not notice.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.LetterMannerDef>
+    <defName>PhobosRadio_LetterWry</defName>
+    <label>wry</label>
+    <description>Makes light of it, so that nobody worries.</description>
+    <words>PhobosRadio_LetterWordsWry</words>
+  </Phobos.Radio.LetterMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_LetterWordsWry</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>greeting(kin!=all)->[reader], you will be sorry to hear that I am still alive.</li>
+        <li>greeting(kin!=all)->Dear [reader], sit down. There is no bad news, I only like to think of you sitting down.</li>
+        <li>greeting(kin!=all)->[reader]. Put the kettle on. This will take a minute.</li>
+        <li>greeting(kin!=all)->My dear [reader], I have found a pencil, and you are the one who suffers for it.</li>
+        <li>greeting(kin==all)->Dear everybody, and I use the word loosely,</li>
+        <li>greeting(kin==all)->To whoever can read among you,</li>
+        <li>greeting(kin==all)->Greetings, all. Draw lots for who reads this out.</li>
+        <li>mind->I have decided to be brave and good-tempered. It has lasted since breakfast.</li>
+        <li>mind->If I do not come out of this wiser, I shall at least come out of it with a story, and I have begun to improve it already.</li>
+        <li>mind->I have had two good ideas this week and have been talked out of both.</li>
+        <li>mind->Somebody told me that hardship builds character. I have asked to see their character.</li>
+        <li>mind->My knees have sent in a complaint. I have passed it on to the proper place and heard nothing.</li>
+        <li>mind(low==true)->I joke, you know how I am. It has not been the best of weeks.</li>
+        <li>closing->Yours, and nobody else would have me.</li>
+        <li>closing->Burn this, or have it framed.</li>
+        <li>closing->I remain, against all advice, the same as ever.</li>
+        <li>closing->Laugh at this, please. I worked on it.</li>
+        <li>closing->Until the next one, which will be worse.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.LetterMannerDef>
+    <defName>PhobosRadio_LetterTender</defName>
+    <label>tender</label>
+    <description>Asks after everybody, and means it.</description>
+    <words>PhobosRadio_LetterWordsTender</words>
+    <traits>
+      <Kind />
+    </traits>
+  </Phobos.Radio.LetterMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_LetterWordsTender</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>greeting(kin!=all)->My dear [reader], I hope you have slept, and eaten, and been spoken to kindly today.</li>
+        <li>greeting(kin!=all)->Dearest [reader], first of all: how are you? Do not say "fine".</li>
+        <li>greeting(kin!=all)->[reader], my dear, I have been looking forward to this all day.</li>
+        <li>greeting(kin!=all)->Dear [reader], I hope this finds you warm.</li>
+        <li>greeting(kin==all)->My dears, I hope you are being good to one another.</li>
+        <li>greeting(kin==all)->Dear all of you, every one, the quiet ones too,</li>
+        <li>greeting(kin==all)->Dear friends, I hope this finds you warm.</li>
+        <li>mind->Is everybody eating enough? I worry about the ones who never say.</li>
+        <li>mind->If somebody has been sharp with you, they were tired. I say it because I have been sharp myself.</li>
+        <li>mind->I put a little of my supper out for a bird today. It looked at me as if it had known me for years.</li>
+        <li>mind->Please sit with whoever is having the hardest time of it, and tell them that I asked.</li>
+        <li>mind->People are so much better than they think they are. I see it every day, and I tell them.</li>
+        <li>mind(low==true)->I have cried a little, and then I felt better, and I recommend it.</li>
+        <li>closing->Be gentle with yourselves. I will know if you are not.</li>
+        <li>closing->I hold all of you in my thoughts, one at a time, so that nobody is crowded.</li>
+        <li>closing->With all my love, and there is plenty.</li>
+        <li>closing->Sleep well. I mean it as an order.</li>
+        <li>closing->A kiss on the forehead for anybody who will stand still for it.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.LetterMannerDef>
+    <defName>PhobosRadio_LetterGruff</defName>
+    <label>gruff</label>
+    <description>Few words, and some of them hard. It is affection, if you know how to read it.</description>
+    <words>PhobosRadio_LetterWordsGruff</words>
+    <traits>
+      <Abrasive />
+      <Brawler />
+      <Tough />
+    </traits>
+  </Phobos.Radio.LetterMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_LetterWordsGruff</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>greeting(kin!=all)->[reader].</li>
+        <li>greeting(kin!=all)->[reader]. Not dead. Thought you would want to know.</li>
+        <li>greeting(kin!=all)->Right, [reader]. They gave me paper, so here it is.</li>
+        <li>greeting(kin!=all)->[reader]. I do not write letters. This is one.</li>
+        <li>greeting(kin==all)->You lot.</li>
+        <li>greeting(kin==all)->All of you. Not dead. Thought you would want to know.</li>
+        <li>greeting(kin==all)->Right. They gave me paper, so here it is.</li>
+        <li>mind->Somebody here asked me how I felt. I told them where they could put it.</li>
+        <li>mind->If my tools have been moved, they had better have been moved back.</li>
+        <li>mind->No complaints. None that I will write down.</li>
+        <li>mind->I have seen worse. I say that every day, and it is nearly always true.</li>
+        <li>mind->Do not go soft. I have enough of that round me already.</li>
+        <li>mind(low==true)->Bad week. Leave it at that.</li>
+        <li>closing->That is it. Back to work, the lot of you.</li>
+        <li>closing->Do not make me come and check.</li>
+        <li>closing->Right. Pencil is blunt.</li>
+        <li>closing->You know what I mean. I am not going to write it.</li>
+        <li>closing->Mind yourselves.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.LetterMannerDef>
+    <defName>PhobosRadio_LetterSunny</defName>
+    <label>sunny</label>
+    <description>Everything is an adventure, the rain included.</description>
+    <words>PhobosRadio_LetterWordsSunny</words>
+    <traits>
+      <NaturalMood>1</NaturalMood>
+      <NaturalMood>2</NaturalMood>
+    </traits>
+  </Phobos.Radio.LetterMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_LetterWordsSunny</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>greeting(kin!=all)->[reader]! You will never guess. Nothing at all has gone wrong, and I had to tell somebody.</li>
+        <li>greeting(kin!=all)->Dear [reader], what a day, what a place, what a supper!</li>
+        <li>greeting(kin!=all)->Hello, hello, [reader]! It is me, with a whole page to myself.</li>
+        <li>greeting(kin!=all)->[reader], you lucky thing, you have a letter!</li>
+        <li>greeting(kin==all)->Hello, hello, everybody!</li>
+        <li>greeting(kin==all)->Dear all, gather round, it is a good one!</li>
+        <li>greeting(kin==all)->Everybody! You have a letter! I have a pencil! What a world.</li>
+        <li>mind->I learnt a new song, and I sing it all day. The others are getting used to it, I think.</li>
+        <li>mind->It rained on us, and then there were two rainbows, so I count that as a profit.</li>
+        <li>mind->I made a friend today. They had four legs and no interest in me, but it is a start.</li>
+        <li>mind->I woke up early and had the whole sky to myself for an hour. I recommend it to anybody.</li>
+        <li>mind->Every time I think that I have seen the best of it, there is another hill.</li>
+        <li>mind(low==true)->I have not been quite my sunny self. It will come back. It always knows the way.</li>
+        <li>closing->Must run! There is something over there, and I want to see what it is.</li>
+        <li>closing->Big hug. Pass it on until it has been right round.</li>
+        <li>closing->Here is to tomorrow. I have a good feeling about it.</li>
+        <li>closing->Happily yours, in whatever weather.</li>
+        <li>closing->Smile when you read this. I did when I wrote it.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.LetterMannerDef>
+    <defName>PhobosRadio_LetterAnxious</defName>
+    <label>anxious</label>
+    <description>Has thought of everything that could go wrong, and lists some of it.</description>
+    <words>PhobosRadio_LetterWordsAnxious</words>
+    <traits>
+      <NaturalMood>-1</NaturalMood>
+      <NaturalMood>-2</NaturalMood>
+      <Nerves>-1</Nerves>
+      <Nerves>-2</Nerves>
+      <Neurotic />
+      <Wimp />
+    </traits>
+  </Phobos.Radio.LetterMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_LetterWordsAnxious</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>greeting(kin!=all)->Dear [reader], please do not be alarmed. I find that is what people write before something alarming, but there is nothing.</li>
+        <li>greeting(kin!=all)->[reader], did you get the last one? There may not have been a last one. I cannot remember.</li>
+        <li>greeting(kin!=all)->Dear [reader], I have begun this three times. Here is the fourth.</li>
+        <li>greeting(kin!=all)->[reader], are you well? I had a dream about you, and you were not.</li>
+        <li>greeting(kin==all)->Dear everybody, is everybody there? Please count.</li>
+        <li>greeting(kin==all)->Dear all, please do not be alarmed.</li>
+        <li>greeting(kin==all)->To all of you. I have begun this three times. Here is the fourth.</li>
+        <li>mind->I heard a noise last night. It was the wind. I have written down the time in case it was not.</li>
+        <li>mind->Has somebody checked the stove? I keep thinking of the stove.</li>
+        <li>mind->Nothing has happened for three days, and I do not like it.</li>
+        <li>mind->I counted the matches, and then I counted them again, and there was one more. I do not know what to do with that.</li>
+        <li>mind->I know that it will very likely be all right. I have done the sum. It is the rest of the sum that keeps me up.</li>
+        <li>mind(low==true)->It has been bad this week, inside my head I mean. I tell you because you do not laugh.</li>
+        <li>closing->Please write back, even a word, so that I know this got there.</li>
+        <li>closing->Keep the door shut at night. Both doors.</li>
+        <li>closing->I will stop, or I will think of something else.</li>
+        <li>closing->Be careful. I know that you are. Be more careful.</li>
+        <li>closing->I feel better for writing this. I shall feel worse once it is sent.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.LetterMannerDef>
+    <defName>PhobosRadio_LetterLearned</defName>
+    <label>learned</label>
+    <description>Notices things, and cannot leave a fact where it lies.</description>
+    <words>PhobosRadio_LetterWordsLearned</words>
+    <traits>
+      <TooSmart />
+      <GreatMemory />
+      <FastLearner />
+      <TorturedArtist />
+    </traits>
+  </Phobos.Radio.LetterMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_LetterWordsLearned</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>greeting(kin!=all)->My dear [reader], I have made some observations, and you are the only person who will read to the end of them.</li>
+        <li>greeting(kin!=all)->Dear [reader], a letter is a conversation in which one of us cannot interrupt. I intend to enjoy it.</li>
+        <li>greeting(kin!=all)->[reader], I have a question for you, and I shall think of it before the end of the page.</li>
+        <li>greeting(kin!=all)->Dear [reader], I write by the light of a lamp that I have improved.</li>
+        <li>greeting(kin==all)->Dear all, I have made some observations, and I number them in my head.</li>
+        <li>greeting(kin==all)->To the assembled company,</li>
+        <li>greeting(kin==all)->Dear everybody, please save your questions for the end.</li>
+        <li>mind->I have been thinking about moss. It asks for almost nothing, and there is more of it than there is of us.</li>
+        <li>mind->There are marks on the rocks that show how high the water stood once. Nobody else would look up.</li>
+        <li>mind->I worked out how long light takes to come from the nearest star, and then I could not sleep, which serves me right.</li>
+        <li>mind->I have read the label on every tin. One of them contains an error of grammar and, I believe, fish.</li>
+        <li>mind->A mind is a poor traveller. Mine is always three days behind me, going over something that somebody said.</li>
+        <li>mind(low==true)->I find that thinking does not help this week, and I have nothing else to help with.</li>
+        <li>closing->There is a second page, but I have kept it, as it was mostly corrections to the first.</li>
+        <li>closing->I remain your curious, and at times tiresome, correspondent.</li>
+        <li>closing->I have remembered the question. It can wait until I see your face.</li>
+        <li>closing->Keep this letter. I should like to check it later.</li>
+        <li>closing->With respect, affection, and a footnote that I have thought better of.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.LetterMannerDef>
+    <defName>PhobosRadio_LetterBusy</defName>
+    <label>busy</label>
+    <description>Writes with one hand and mends something with the other.</description>
+    <words>PhobosRadio_LetterWordsBusy</words>
+    <traits>
+      <Industriousness>1</Industriousness>
+      <Industriousness>2</Industriousness>
+      <Nerves>1</Nerves>
+      <Nerves>2</Nerves>
+    </traits>
+  </Phobos.Radio.LetterMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_LetterWordsBusy</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>greeting(kin!=all)->[reader], quickly, while the glue dries.</li>
+        <li>greeting(kin!=all)->Dear [reader], I have ten minutes, and they are yours.</li>
+        <li>greeting(kin!=all)->[reader], I shall write this as I eat.</li>
+        <li>greeting(kin!=all)->Dear [reader], the list for today is done, so here I am.</li>
+        <li>greeting(kin==all)->All, quickly, while the glue dries.</li>
+        <li>greeting(kin==all)->Dear all, I have ten minutes, and they are yours.</li>
+        <li>greeting(kin==all)->Everybody, the list for today is done, so here I am.</li>
+        <li>mind->I have mended two things that were broken and one that was not.</li>
+        <li>mind->There is always something to do, thank goodness. I am no good at sitting.</li>
+        <li>mind->I made a shelf out of nothing much. There is nothing to put on it. It is a fine shelf.</li>
+        <li>mind->I was told to rest. I rested until the kettle boiled.</li>
+        <li>mind->I have a plan for the store room. It came to me in my sleep, with measurements.</li>
+        <li>mind(low==true)->I have kept busy, so as not to notice how I am. It works until the evening.</li>
+        <li>closing->The glue is dry. Yours.</li>
+        <li>closing->Ten minutes are up. I have enjoyed them.</li>
+        <li>closing->Back to it. So should you be, whatever it is.</li>
+        <li>closing->I shall finish this letter properly when I have a free hand.</li>
+        <li>closing->Leave the hard jobs for me. I look forward to them.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>
