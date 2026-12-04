@@ -1,0 +1,297 @@
+# Radio mail: letters that wait, travel and arrive (4 Dec 2026)
+
+**Status (4 Dec 2026):** design only. The owner has answered its eight cards; each slice waits for the owner's word. Nothing here is built or tested in game.
+
+**Where it came from:** asked what could come next for the radio, the agent listed slices. The owner: "Perhaps we can configure some of these (where appropriate and where it would make sense of
+course) to work with our email system? Maybe other things too outside of the scope mentioned here ^ ^". The agent found that our mail has no inbox, and named Winlink, email over amateur radio, as the
+real thing to follow. The owner: **"Yes, let's absolutely go with a Winlink-like system! Make it look visually striking too ^,==,^ Proceed with the question cards and design record."** [O]
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code; **[S1] to [S5]** a [source](#sources) read for
+this record; **[unverified]** a real-world claim with no source read.
+
+**A working mock-up** of the window, with its four looks: [Radio Mail Mock-up](https://claude.ai/artifact/47U22VnN3J82PFhAAYDUny) (the owner's, private). [What it runs](#the-mock-up-page) is below.
+
+## Read this first
+
+- **A message arrives only if something really carried it.** No link, no news. A report that stops coming is itself a message.
+- **Mail waits.** A station holds it until you can reach that station, so two places that are never on the air together can still write to each other. Today both ends must be joined all at once, or
+  share a satellite [C].
+- **Every letter shows the road it took**, with a postmark from each place it passed through.
+- **HF carries mail for the first time.** The waiting is for the band to open, not for the bits: a letter crosses in seconds of game time.
+- **Alarms never go by mail.** Raid warnings, calls for help, the road camera and talk stay as they are. Mail is for what can wait.
+- **It is quiet by default.** Only urgent mail interrupts ([how it tells you](#how-it-tells-you)).
+- **In the game it is called radio mail.** Winlink is a registered mark [S5, seen in a search summary], and text in play never names real products.
+
+## What exists today [C]
+
+| Exists | Where | What mail takes from it |
+| --- | --- | --- |
+| Letters, pictures and books to towns and the colony's other homes | `SatelliteMailDef`, `SatelliteMail`, `Window_SatelliteMail` | The pieces, their sizes and their worker classes. They become kinds of radio mail |
+| Four ways to carry them: satellite, far ground station, microwave, data radio through relays | `SatelliteMail.Way`, `RadioWay`; `DataWays`; `GroundStations` | Every hop but HF's |
+| The speed rule, and one setting that decides how deeply it is worked out | `DataSpeed`, `dataSpeed` | Unchanged. The HF modem is one more `ModeDef` |
+| HF by forecast: which band is open to where, at each hour | `HfForecast`, `HfService.Ahead`, `HfOutlook` | When a hop opens |
+| Who is listening, and who sits at the desk | `RadioWatch` | Who works the mail |
+| Letters written by the game's grammar and fed what really happened | `JointLetters`, `JointLetter` | How people write. These letters move into the inbox |
+| The station's log, picture album and QSL cards | `RadioLog`, `Dialog_SstvAlbum`, `Dialog_QslAlbum` | Cards drawn in code from a faction's colour and sign: the stamps |
+
+**What is missing:** a place where messages are kept; anyone but a researcher writing first; a mailbox between the two ends; data by HF (a data modem's channel is four times too wide for it).
+
+## The real thing
+
+| Fact | Source |
+| --- | --- |
+| Winlink is run by volunteers. Licensed amateurs the world over use it, above all where there is no internet: yachts at sea, aid and emergency groups. Besides email with attachments it has position reports and weather bulletins | [S1] |
+| A radio station passes mail on to mail servers on the internet. **Where the internet fails**, some stations pass messages to each other by radio alone | [S2] |
+| In that mode your mail waits at a **message pick-up station** you chose. You may name **three**; one guide says to pick two, outside your own area, **one you can reach by day and one by night** | [S3] |
+| A message may be passed through other stations on the way. Each works out the best next step from **the HF forecast, the hour, the speed and the size**, and goes round a station that is busy or gone | [S3] |
+| A test message comes back with its path printed on it: which stations, and at what time. One writer's went through three stations in under two hours | [S3] |
+| Four grades: **Flash, Immediate, Priority, Routine.** A higher one is passed on first | [S2] |
+| A message may be **120,000 bytes** at most, compressed. One nobody reads is kept **21 days** | [S2] |
+| About **90% of what arrived from the internet was junk**, so mail is taken only from addresses you have accepted or written to | [S2] |
+| Messages must be in plain language, and most can be read by anybody | [S2] |
+| An HF modem measured on a simulator carried **44,400 bytes a minute** (5,920 bit/s) at 30 dB over the noise, and in steady noise every mode tested still worked at 5 dB under it | Tom Whiteside, N5TW [S4] |
+| APRS, the amateurs' position network, sends short packets at 1,200 bit/s on one shared frequency. Relay stations repeat them | Bob Bruninga, WB4APR; read in [S5] |
+
+## The owner's choices
+
+Answered by card on 4 Dec 2026, after the mock-up page.
+
+| # | Question | Options offered | Answer |
+| --- | --- | --- | --- |
+| 1 | Which look? | **All three, each in its place** (the lean) · The map leads · The letters lead · The radio leads | **All three, each in its place** |
+| 2 | Where may mail wait? | **Friendly towns and your own places** (the lean) · Only your own places · Chosen for you | **Friendly towns and your own places** |
+| 3 | Who sends and collects? | **The machine, better with a person** (the lean) · Always a person · Always the machine | **The machine, better with a person** |
+| 4 | Can others read it? | **Raiders may act on it, off at first** (the lean) · The same, on from the start · Nobody reads it | **Raiders may act on it, off at first** |
+| 5 | How does it tell you? | **Pop-ups for urgent mail only** (the lean) · Inbox and lamp only · Everything pops up | In their own words: **"Pop-ups for urgent mail, letters for important, and anything else gets an alert and a lamp on the station as it waits in the inbox."** |
+| 6 | Junk mail and strangers? | **Mostly jokes, rarely true** (the lean) · Only jokes · Jokes, truths and traps · No junk mail | **Jokes, truths and traps** |
+| 7 | How long is mail held? | **15 days** (the lean) · 21 days, as the real one · Until collected | In their own words: **"Until collected though there should be a limit still, so save files don't get *too bloated*. Set it to something quite reasonably high."** |
+| 8 | What is built first, after the inbox? | **Mail across the planet** (the lean) · Your own reports · The world writes to you | **Mail across the planet** |
+
+## How it tells you
+
+The owner's card 5, fitted to the four grades. The fitting is the agent's [A].
+
+| Grade | What it is for | How it tells you |
+| --- | --- | --- |
+| **Flash** | Somebody will die or a convoy is lost | **Pop-up**: the message opens by itself. If the player's own game options pause on a big threat, it pauses too |
+| **Immediate** | Overdue, stranded, "tonight or not at all" | **Pop-up**, with no pause |
+| **Priority** | Important, and can wait a day: a town's request, stores running low | **A letter** at the side of the screen, as the game's own |
+| **Routine** | Everything else | **An alert** ("3 new in the mail at Amber Eyrie") and **a lamp on the station**, until read |
+
+- **Every sender can be set apart** in the window: pop-up, letter, alert and lamp, inbox only, or off. And how often: only when something is wrong, daily, weekly.
+- **The sender writes the grade, and the player's choice wins.** Strangers never get above Routine.
+- **The alert is one line for the whole colony**, never one a message.
+
+## How much is kept
+
+- **Mail waits until it is collected** [O]. It has no time limit, wherever it is held.
+- **The limit is 1,000 messages in all** [A], for "quite reasonably high" [O]: in the inbox, waiting and kept. At about 2 kB each in the save that is about **2 MB**. The owner's own save is 364 MB, so
+  a full mailbox would add about half of one per cent. [The 2 kB is an estimate, to be measured when built.]
+- **At the limit, the oldest read Routine message goes first**, then the oldest read of any grade. What is unread, kept with a pin or still waiting somewhere never goes to make room. When nothing may go,
+  a new Routine message is turned away and its sender is told.
+- **A setting**, "Most mail kept": 250, 500, **1,000**, 2,500.
+
+## The rows
+
+Each says what it lets the player do, what it stops, how it changes play, and who else notices.
+
+### A. The mailbox
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| ML1 | **The inbox** | Every message is kept: who, when, grade, size, route, words. Read and unread, a pin to keep, search by sender. Today's towns' letters, letters from home, notes from research partners and answered pictures all come here | **Lets** the player reread and answer. **Changes** mail from a button into a correspondence. **Noticed by** the alert and the lamp | A saved list. Nothing runs | None |
+| ML2 | **Postmarks and the route** | Each hop stamps the place, the time and the way: "Kestrel Point, 13th 23h, HF". The route is a line on the map | **Lets** the player see why one letter took an hour and another four days. **Changes** a mast from a figure into a postmark | A few words a hop, kept with the message | None |
+| ML3 | **Four grades** | Flash, Immediate, Priority, Routine: the order on the air and [how it tells you](#how-it-tells-you). Answers take the grade of what they answer | **Lets** a short urgent word pass a long book on a slow link. **Stops** nothing | The mail's own order; data stays below every call [C] | None |
+| ML4 | **Answer, and do it** | A letter that asks for something has the button that does it: load 200 steel, send medicine, show the last place. The same choices the game's own letters give | **Lets** the inbox be a place of work. **Noticed by** whoever asked | Each kind's worker offers its own | None |
+| ML5 | **Whom you take mail from** | People you know get through. A stranger's first letter is marked as one, with Accept and Block | **Lets** the player shut somebody up. **Noticed by** nobody: a blocked sender is never told | A small list, saved | None |
+| ML6 | **The outbox** | What waits to go, what for, and how long: "Waits for the band, 7 h". It can be called back until it has left | **Lets** the player write by day and send by night | As today's "Under way" | None |
+
+### B. Carrying it across the planet
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| ML7 | **The HF modem** | Data in HF's own 3 kHz channel, fitted inside the HF station, the terminal and a desk with the all-mode set. [Its figures](#the-hf-modem) | **Lets** a colony with no satellite write across the world. **Stops** nothing. **Changes** HF, which carried talk, Morse and pictures. **Noticed by** every town with an HF set | One `ModeDef`, one upgrade, one research row. Inside the case, so nothing to draw | None |
+| ML8 | **Places that hold your mail** | Up to three: friendly towns with a station, your other homes, your own masts and posts with a mailbox fitted. The window shows the hours each can be reached, so one can be chosen for the day and one for the night [O, after S3] | **Lets** mail reach you while you are off the air. **Changes** friendship: a town worth befriending for its place on the map. **Noticed by** that town | Chosen, saved. The hours come from the HF forecast, once a day a pair | **Low**: a town that turns on you keeps what it holds, until you are friends again |
+| ML9 | **The mailbox on a mast** | A small computer in the cabinet of a relay mast, relay post or ground station. It holds mail, and sends it on by any way that place has | **Lets** a chain of masts carry mail that is never joined end to end. **Changes** a mast's worth. **Noticed by** raiders, as any mast: what it held is lost with it, and you are told what | An upgrade; inside the cabinet | **Low** |
+| ML10 | **Step by step, and the best next step** | A message goes to the place from which it would arrive soonest, by HF, satellite, microwave or data radio, and is thought about afresh there. Three held stops at most [A] | **Lets** a letter take HF by night, then microwave. **Changes** nothing the player must do | [The cost](#cost) | None |
+| ML11 | **Set hours, and a person at the desk** | The machine connects by itself four times a day, at the hours the player sets. **A colonist at the station connects at once**, tries every band, and works 3 dB weaker signals [A]. A new piece of radio watch work, "work the mail" | **Lets** a good operator matter. **Stops** nothing when everybody is busy [O]. **Noticed by** the operator, who reads the subjects as they come in, and has a word about it | One look at each set hour; a job | None |
+| ML12 | **Mail for the road** | A convoy or aircraft with a modem collects and sends at any station that holds mail, and by its own HF set at a halt. A letter can be sent to a convoy | **Lets** news reach people who are away. **Noticed by** the crew: a letter from someone dear lifts them for days [C, as letters between homes do] | The vehicle's own reach, asked when a session starts | None |
+| ML13 | **The mailbag** | What is too big for the air (a book on HF) can be written to a case and go by road, boat or drop pod. This is DL51 of [data over the radio](radio-data-links.md) | **Lets** the truck win where it should. **Noticed by** whoever robs it | An item, saved with its pieces. Its picture is bought | **Low** |
+| ML14 | **Echo** | Send an empty message to a place; it returns with the path it took | **Lets** a player test a route before trusting it with a plea | One small message | None |
+
+### C. Your own people report
+
+The reports come from any of our mods, through one door ([where it goes](#where-it-would-go)). Each report is graded, and only goes if the place it comes from can send it.
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| ML15 | **Where they are** | Position beacons: DL39 and the owner's own pick of 26 Nov ([the fleet on the air](radio-fleet-ideas.md#1-position-beacons-as-aprs-does-o-picked-the-agents-first-recommendation)). The beacon stays a tiny signal and a mark on the map. Mail brings what it means: **"Overdue: the tanker. Last heard 13th, 22h, 12 km north of Hollow Creek"** | **Lets** a lost vehicle leave a trail. **Noticed by** the fleet board, the roll call | One reach a vehicle a game hour, settled when sent | None by itself; see ML27 |
+| ML16 | **A trip's report** | At a halt, a convoy writes what happened: the road, fuel, wounds, what was met | **Lets** home follow along. **Noticed by** those who love someone aboard | Written from the trip record vehicles keep [not read] | None |
+| ML17 | **Far places** | A depot's fuel, an outpost's battery, a mast's dish knocked askew. DL40 | **Lets** far things be watched. A figure is as old as its last report | One small message a chosen time | None |
+| ML18 | **The other home** | Stores each week, what runs low, and "please send 200 steel" with the button that loads it. DL49 | **Lets** two homes be run as one by people who write to each other. **Noticed by** both | The stores the game already counts | None |
+| ML19 | **The works and the fields** | At another home: the soil test is done, the fertiliser works is out of sulphur, the first frost took the beans | **Lets** a home that is off screen speak up. **Changes** nothing on the map you are looking at: there, our alerts do this already | Each mod hands over a line where it has an event already | None |
+| ML20 | **Someone far away writes home** | A colonist with a convoy, at a camp or lent to a town writes to their partner, friend or parent, in their own manner | **Lets** the player see who misses whom. **Noticed by** the one who gets it, whose mood it lifts, and by the writer when it is answered | The letters' grammar. A few a season | None |
+| ML21 | **A patient's readings** | Sent to a far doctor, who answers with advice that counts as a call would, some hours later. DL41 | **Lets** a colony with a weak signal and no doctor still get help. **Noticed by** the patient | The advice rule that exists [C] | None |
+
+### D. Ask, and it comes
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| ML22 | **The list of what can be asked for** | A page of things with sizes: prices, weather, HF openings, regional news, a lead, a book. Tick them once or have them each week. A request is 200 bytes; the answer is what costs | **Lets** information be something you order. **Changes** an evening's session: what is worth the air? **Noticed by** the town that answers: a little goodwill for a big favour | Each is a `SatelliteMailDef` with a worker, so others can add more in XML | None |
+| ML23 | **Prices** | What the towns in reach buy, sell and pay. DL34 | **Lets** a caravan be planned. Old prices go stale | The trade net's own figures [C] | None |
+| ML24 | **The weather chart** | DL33, feeding [the weather station](weather-station.md)'s forecast. Waits for that record's first slice | **Lets** a forecast come from afar | That record's rule | None |
+| ML25 | **HF openings** | A week's forecast from a town with a better sounder than yours | **Lets** a small station plan its nights | `HfForecast` | None |
+| ML26 | **A lead** | Where somebody saw a wreck, a ruin or a camp, with a sketch map. DL36 | **Lets** exploring start at the desk. **Noticed by** the world map | The game's own sites [not read] | None |
+
+### E. The world writes, and what can go wrong
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| ML27 | **Others may read it** [O: off at first] | With the setting on, an enemy within reach of any hop on the air may read plain mail: silver on the road, a home with few guards, a convoy's trail. They act on what they read and nothing else | **Lets** raiders be clever for a reason the player can see. **Changes** what is written in the clear, and which way it goes: microwave is narrow and hard to overhear. **Noticed by** them | One roll a hop, when it crosses, over the enemies in reach | **High**: a convoy or an empty home. Its setting starts off |
+| ML28 | **Code books** | A pair of books made at a desk and **carried by hand** to the other home or town. Mail between the two is then sealed. Lose one with a caravan, and it is read again until a new pair is made | **Lets** care be rewarded. **Changes** the first visit to a friend: bring the book. **Noticed by** whoever takes it off a body | An item that looks like the game's own book [A] | None beyond ML27 |
+| ML29 | **Towns write first** | A request, an invitation, thanks, a wedding, a death, a quarrel with a neighbour, news of a raid that went past them. The research partners do this already [C] | **Lets** friendships go on between visits. **Noticed by** the town: an answer counts, and silence is remembered a little | One chance a game hour, as far calls [C] | None |
+| ML30 | **People you have met** | A guest you healed, a prisoner you let go, a child who moved away, a trader who liked you | **Lets** a kindness come back as a letter, years later. **Noticed by** whoever knew them | The game's own people of the world | None |
+| ML31 | **Junk** | A prince of the Empire with silver to move; knee oil; a newsletter nobody signed up for. **Silver is lost only if the player sends it**, and everyone who saw it will bring it up | **Lets** the player laugh. **Noticed by** the colony, for days, if they paid | Word lists in XML | None unless you pay |
+| ML32 | **Not meant for you** | A letter for somebody else arrives. Send it on and two strangers owe you one; or read it, and know something | **Lets** small decency or small mischief. **Noticed by** both, if sent on | One message, two outcomes | None |
+| ML33 | **The stranger who tells the truth** | One letter in many: the silver is real, the wreck is there, the child does need a doctor. It reads just like the junk | **Changes** how quickly junk is thrown away. **Noticed by** whoever wrote it, if nobody came | The junk's own path, with a true end | **Low** |
+| ML34 | **False letters** [O: traps, with their own setting] | A letter in a town's name, sent by an enemy: meet us at the ford. **It can be seen through**: the postmarks are wrong for that town, the wording is off, the stamp is an old one, and a sealed letter cannot be forged | **Lets** the careful reader win by reading. **Changes** the postmarks from decoration into evidence. **Noticed by** the real town, if asked | The ambush the game already has for caravans | **High**: people may be lost. Its setting starts off |
+| ML35 | **The last letter** | A town that is wiped out may have mail still waiting somewhere. It arrives as if nothing had happened | **Lets** the world be sad. **Noticed by** whoever wrote to them | Nothing: mail waits until collected | None |
+
+## How it looks
+
+The owner's card 1: the three looks, each in its own place. One window, over the station's **Mail and data** button.
+
+- **The world, on top.** The planet laid flat in its hexes, with day and night where they are now. Homes are lit diamonds, towns are dots in their faction's colour. Letters travel as small envelopes on
+  arcs coloured by the way: **amber HF, blue satellite, pink microwave, green data radio**. A hop that is shut is dotted, and says when it opens.
+- **The letter, on paper.** Typed words on ruled paper, a stamp and a ring of postmarks. **The stamp is drawn in code** from the faction's colour and sign, as QSL cards are [C]. A postmark's tilt and ink
+  differ a little each time, from the message's own number, so it never changes between looks.
+- **The radio, along the bottom.** A falling picture of the signal, blocks that fill as they cross, and the operator's log. At rest, a thin line of noise.
+- **On the map outside**, the station has a small lamp that blinks while something is unread; on the world map a thin amber line runs along an HF hop while mail crosses, under the setting the microwave
+  beams have.
+- **Text is never only in colour**: every grade, way and state has its word beside it. The map's motion stops with the game's pause.
+
+**Pictures to buy:** only the mailbag (ML13). Everything else is drawn by the game from its own data, or is inside a case.
+
+## The HF modem
+
+| Figure | Value | From |
+| --- | --- | --- |
+| Width | 2,400 Hz, inside one 3 kHz HF channel | [A], near the wide HF modes tested in [S4] |
+| Least signal over noise | −5 dB | The lowest tested in [S4] |
+| Top speed | 5,900 bit/s | 44,400 bytes a minute at 30 dB [S4] |
+| Short of Shannon's limit by | 6 dB | [A], as our other data modems have |
+| With the fixed-speed setting | 600 bit/s | [A]. The limit at −5 dB is 950 |
+| With the steps setting | 300 bit/s at −5 dB, 1,200 at 0, 2,400 at 5, 3,600 at 10, 4,800 at 15, 5,900 at 20 | [A], each under the limit there |
+| Largest message by HF | 120 kB | [S2] |
+
+| What | Size | On the air at 12 dB | Waiting |
+| --- | --- | --- | --- |
+| Position report | 100 bytes | under a second | For the band |
+| Letter | 2 kB | 3 seconds | For the band |
+| Prices | 4 kB | 6 seconds | For the band |
+| Weather chart, picture | 30 kB | 43 seconds | For the band |
+| Book | 24 MB | 9½ hours | **Not by HF**: satellite, microwave, or the mailbag |
+
+**The speeds are for a steady signal.** [S4] measured its modes slower over a fading HF path. Whether our HF link sum should take some decibels off for that is [open](#limits-and-unknowns).
+
+## Cost
+
+Performance first, as the radio's rules ask. **Every figure here is a reading of the code, not a measurement**; each slice is recorded with `scripts/perf.py` when built, asking the owner first.
+
+- **A kept message costs nothing.** It is words in a list. Only the open window draws it.
+- **What waits is looked at once a game hour**, and at the set hours. With nothing waiting, one comparison.
+- **Finding the next step** is asked when a message is posted or held, and then once a game hour while it waits. It looks at few places: this one, the end, and up to three holding places for each.
+  That is 16 pairs at most. Each pair's HF hours are worked out **once a game day** and kept: 12 looks ahead a pair, 192 link sums for a far letter in all, done a pair at a time. `HfOutlook` does 144 in one
+  go today, and its note says a few milliseconds [C].
+- **Crossing** is settled when a hop starts and when it ends, never by the tick.
+- **The map picture** is drawn once to a texture and kept; day and night is one strip over it, redrawn a few times a minute. The falling signal runs only while the window is open.
+- **The lamp** is one small glow that is drawn with the station, only while something is unread.
+- **Reports** are made where an event already happens. No mod looks for something to say.
+
+## Settings
+
+| Setting | Default | Why |
+| --- | --- | --- |
+| Most mail kept | 1,000 | Card 7 |
+| Enemies may read plain mail | **Off** | Card 4; risk **high** |
+| False letters | **Off** | Card 6; risk **high** |
+| Strangers write to you | On | Junk and truths cost nothing unless the player acts |
+
+How each sender tells you, and how often, belongs to the colony and is kept in the save, not in the mod's settings. **How fast a data link runs** stays the one setting that changes the physics.
+
+## Where it would go
+
+- **The inbox is D'thorga Framework's** [A]: a message, its grade, its route and a list, with one call any mod can make ("this place reports this"). **Nothing in it knows about radio.** D'thorga Radio
+  Framework says whether and when a report can travel. Without the Radio Framework no report is made, and the mods' alerts and letters stay as they are today.
+- **In the Radio Framework:** the HF modem, the places that hold mail, the next step, the session, the window. `SatelliteMail` becomes one of the ways a piece travels.
+- **Game-free rules, with tests:** the grade order, what goes first at the limit, the next step over a table of hours, who can read a hop. Nothing in them touches the game.
+- **Words are in XML**: rule packs for each kind of writer, as the research partners' are, so other writers can add to them.
+- **Stable from the first version:** the kinds' defNames and the saved keys of a message. A kind that is gone leaves its message readable: the words are saved as written.
+- **Removing the mod** takes the mailbox with it, and nothing else.
+
+## An order of slices
+
+The owner chose that mail across the planet follows the inbox. The cutting, and the order after that, are the agent's [A].
+
+| Slice | Rows | What you would see |
+| --- | --- | --- |
+| **1. The inbox** | ML1 to ML6; the window without the radio strip; the alert and the lamp | Today's mail is kept, on paper, with the postmarks of the ways it has now. You can answer |
+| **2. Across the planet** | ML7 to ML11, ML14; the radio strip, HF's arcs on the map | A letter waits for the night and crosses the world |
+| **3. Your own people** | ML12, ML15 to ML21 | Beacons, overdue convoys, the other home's stores, letters from the road |
+| **4. Ask, and it comes** | ML22, ML23, ML25, ML26; ML24 once the weather station is there | Things ordered by size |
+| **5. The world writes** | ML29 to ML33, ML35 | Friends, strangers and princes |
+| **6. Eyes on the mail** | ML27, ML28, ML34, and the mailbag ML13 | Code books, and a reason to read postmarks |
+
+**It stands on work that is not yet tested in game**: satellite mail, data radio, microwave and HF data all shipped in the last few days. Slice 1 touches `SatelliteMail`'s answers and its window only. A round
+of testing of the mail there is today, before slice 2, would find faults while they are cheap.
+
+## The mock-up page
+
+[Radio Mail Mock-up](https://claude.ai/artifact/47U22VnN3J82PFhAAYDUny), one file, made on 4 Dec 2026 and checked in a browser on a wide and a narrow screen.
+
+- **It runs** the mod's speed rule (Shannon's limit less a shortfall, capped) on the figures above, with the signal on a slider.
+- **It invents** its planet, places, letters and sizes, and opens an HF path when its middle is dark. The game has a real forecast.
+- **It draws slower than it is**: an envelope takes over a second to cross, where a letter takes three seconds of game time.
+
+**What it found:**
+
+1. **HF's speed hardly matters for letters.** A letter takes 21 seconds at 0 dB and 3 at 20. What matters is whether the band opens. So an operator's worth is in finding an opening, not in speed (ML11).
+2. **The 120 kB limit does real work.** It sends the book to the satellite or the truck without a rule written for books.
+3. **The route has to be in words too.** On a small map two near places lie on top of each other, so the letter says "Route: Kestrel Point > Saltmarsh > Amber Eyrie" in a line.
+
+## Limits and unknowns
+
+- **How much a fading HF path slows the modem** is not decided. The study's charts show it, and only its text was read [S4].
+- **A town that holds your mail** is taken to keep its set on at all hours [A], as faction towns are for calls [C].
+- **Towns' own post**, between two towns that are not yours, is not worked out. Their letters start at the town that writes.
+- **Trade ships and people in orbit** as writers: talking to orbit is being built by itself ([gear for talking to orbit](radio-orbit-gear.md)), and its people could write later.
+- **Whether old letters in a save move into the inbox.** Research partners' letters are saved with their partner [C]; the plan is to show them there without moving them.
+- **Amateurs may not hide their meaning** [S2]. Code books would not be allowed on real amateur bands. The rim has no such office [A].
+
+## Links with other records
+
+- **[Data over the radio](radio-data-links.md)**: this record takes over DL48 (a mailbox station) and DL51 (data carried by road), and gives DL33, DL34, DL36, DL39 to DL41 and DL49 a place to arrive.
+- **[Radio advice and relays](radio-advice-and-relays.md#relays)**: a relay mast or post gains a mailbox; data relays and their channels are used as they are.
+- **[HF](radio-hf.md)** and **[HF across the planet](radio-hf-planet.md)**: the forecast and the bands.
+- **[The fleet on the air](radio-fleet-ideas.md)**: beacons (its idea 1), and listeners who wait on the road for what they heard (its idea 2) meet ML27.
+- **[The weather station](weather-station.md)**: the chart and the frost warning can be had by mail.
+
+## Who chose what
+
+- **[O]** A system like Winlink, strikingly visual; the eight answers above.
+- **[A]** Every row, figure, size, default and setting name; the fitting of the four grades to the owner's card 5; the limit of 1,000; the order of slices after the second; the mock-up and its letters.
+
+## Sources
+
+Read on 4 Dec 2026. Figures are the authors'; how they are used here is ours, and none of them has any part in this mod.
+
+- **[S1] Wikipedia**, ["Winlink"](https://en.wikipedia.org/wiki/Winlink) (secondary): who runs it, who uses it, what it carries.
+- **[S2] K7BFL and contributors**, ["Frequently Asked Questions (FAQ) about Winlink 2000"](https://winlink.org/sites/default/files/download/wl2k_faq_7.pdf), revised 10 Apr 2020: the hybrid network (Q164), limits
+  (Q360), junk and the accept list (Q630 to Q670), grades (Q690), plain language.
+- **[S3] "Configuring RMS Express For Radio Only"**, a guide kept at [qsl.net, W7OWO](https://qsl.net/w/w7owo/NewsletterArticles/RadioOnlyConfigurationAndTest.pdf), about Sept 2020, author not named in the text: pick-up
+  stations, how a message is passed on, the printed path.
+- **[S4] Tom Whiteside, N5TW**, ["A comparison of Winlink digital mode performance based on simulation results using the Teensy IONOS Simulator, Take
+  Two"](https://winlink.org/sites/default/files/a_winlink_digital_mode_performance_comparison_based_on_the_ionis_sim_hf_vhf_channel_simulator_-_july_5_2020_0.pdf), 5 July 2020. Its text was read, not its charts. Signal to
+  noise is over the simulator's 3 kHz. Simulator by Rick Muething, KN6KB, and Tom Lafleur, KA6IQA.
+- **[S5] Wikipedia**, ["Automatic Packet Reporting System"](https://en.wikipedia.org/wiki/Automatic_Packet_Reporting_System) (secondary): Bob Bruninga, WB4APR, its speed and its relays. That Winlink is a registered mark was seen
+  in a search summary only.

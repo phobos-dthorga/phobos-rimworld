@@ -17,6 +17,8 @@ short position packets on a shared VHF frequency, and digipeaters (relays) pass 
 world map shows each one's last-heard spot and how long ago ("last heard 3 h ago, 12 km north of Hollow Creek"). Out of reach is no
 longer out of mind, and a lost vehicle leaves a trail to follow.
 
+**Since 4 Dec 2026** it is ML15 of [radio mail](radio-mail.md#c-your-own-people-report), which adds the message an overdue vehicle's silence becomes.
+
 **Leans on**: relays and repeaters ([radio advice and relays](radio-advice-and-relays.md#relays)); convoy reach home
 (`ConvoyReachSource`); a new ledger kind for beacons (channels are capacity, never physics).
 
