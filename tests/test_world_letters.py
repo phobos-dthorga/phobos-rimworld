@@ -51,7 +51,7 @@ class WorldLetters(Grammar):
     def setUpClass(cls):
         root = ET.parse(DEFS).getroot()
         cls.own, cls.packs = packs(root)
-        cls.code = ''.join((SERVICES / name).read_text(encoding='utf-8') for name in ('WorldLetters.cs', 'WorldPost.cs', 'WorldMeetings.cs'))
+        cls.code = ''.join((SERVICES / name).read_text(encoding='utf-8') for name in ('WorldLetters.cs', 'WorldPost.cs', 'WorldMeetings.cs', 'OverHorizon/RadarNoise.cs'))
         cls.letters = []
         for each in root.iter('Phobos.Radio.WorldLetterDef'):
             worker = each.findtext('workerClass').rsplit('.', 1)[-1]

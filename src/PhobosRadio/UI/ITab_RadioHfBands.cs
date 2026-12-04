@@ -80,6 +80,8 @@ public class ITab_RadioHfBands : StationTab
             else
             {
                 y = Board(page, width, y);
+                // Radio 0.202.0: a radar that is heard on these bands, and whose it is.
+                y = RadarNoiseView.Panel(station, page.Bands, width, y);
                 y = Day(station.Map, page, width, y);
             }
             if (page.Works) y = Heard(page, width, y, scroll.y, scroll.y + outer.height);
@@ -205,6 +207,7 @@ public class ITab_RadioHfBands : StationTab
         PhobosRows.Edge(rect, colour);
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, has ? Color.white : new Color(1f, 1f, 1f, 0.42f)))
             Widgets.Label(new Rect(rect.x + 8f, rect.y, rect.width - 8f, rect.height), band.Band.ShortLabel.Truncate(rect.width - 8f));
+        RadarNoiseView.Mark(rect, band.Radar);
         if (!Mouse.IsOver(rect)) return;
         var tip = new StringBuilder();
         tip.Append(band.Band.LabelCap.Resolve().Colorize(ColoredText.TipSectionTitleColor)).Append('\n').Append(band.Band.description);
@@ -214,7 +217,7 @@ public class ITab_RadioHfBands : StationTab
         if (!plain && !double.IsNaN(band.Outlook.NoiseDbm))
             tip.Append("\n\n").Append("PhobosRadioHf_TipNoise".Translate(StationPanel.ReadingText(SMeter.Read(band.Outlook.NoiseDbm, band.Band.centreMHz)).Named("READING"),
                 band.Outlook.NoiseDbm.ToString("0").Named("NOISE"), (band.Outlook.BandwidthHz / 1000.0).ToString("0.#").Named("KHZ")).Resolve());
-        TooltipHandler.TipRegion(rect, tip.ToString());
+        TooltipHandler.TipRegion(rect, tip + RadarNoiseView.Tip(band.Radar));
     }
 
     private static string CellTip(BandDef band, HfForecast.Reach reach)

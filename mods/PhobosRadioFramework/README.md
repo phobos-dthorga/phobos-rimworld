@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.201.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.202.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -173,6 +173,7 @@ figures are here.
   **Two dangers are there if you want them, and off at first**: enemies who read plain reports, and letters that are not from whom they say ([the guide](../../docs/player-guide/radio.md#sealed-letters-false-ones-and-mailbags-from-01970)).
 - **A radar that sees over the horizon (0.200.0)**: two far sites, founded by caravans and fed by radioisotope generators, that see aircraft, pods and shuttles **17 to 100 tiles away** on one side and warn of drop and air raids **up to a day ahead**.
   **It sees nothing nearer than 17 tiles**, so it watches over a home best from behind it ([the guide](../../docs/player-guide/radio.md#seeing-over-the-horizon-from-02000)).
+  **Its noise (0.202.0)**: let it send on any frequency and it sees its best, while HF buzzes with it far away. Friends complain, some send dots back, and rust makes it worse.
 - **The far future (0.194.0)**, behind spacer research: a ring of antennas that beams at everyone, coils that lose nothing, a cooled preamplifier, microwave links on light, and **a small machine mind that keeps the radio watch while everyone sleeps**.
   What stands at an antenna takes its power up the coax. **Light stops in rain, snow, fog and smoke**, and the link falls back by itself ([the guide](../../docs/player-guide/radio.md#radio-watch-and-standing-orders-from-0730)).
 - **Radar upgrades (0.192.0)**: a camera and hopping against jammers, a rack of missiles beside each launcher, a bell on the radar console, and **passive radar**, which sees a raid coming by a town's broadcast with no radar at all.
@@ -378,6 +379,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Radio advice during surgery | A more skilled colonist in radio touch can talk a surgeon through an operation, raising its chance of success; a dropped call leaves the surgeon at their own skill | On |
 | Which machines make radio noise | How far the radio guesses: **only machines it knows by name**, **and machines by what they do** (solar panels, lamps, workbenches, heaters, turrets, consoles), **and machines by their build menu**, or **every powered machine**, the rest counted by power alone at a low level. A narrower choice makes a busy colony quieter to its radios | Every powered machine |
 | Gentler machine noise on HF | Machines are far noisier on HF than on VHF and UHF (about 36 dB on 40 m, as measured in real towns); on, that difference is halved | Off |
+| Over-the-horizon radar fills HF with noise | An over-the-horizon radar of yours has a switch: on clear channels it sees a little less; on any frequency it sees its best and makes far HF calls and mail harder, for others and **for you**, and people may complain. Off, nobody hears it, there is no switch and it sees its best | On |
 | Jamming reaches radios | A jammer switched to radios (the Busbar's jammer mast, with D'thorga Vehicles) drowns every radio for a long way around, **your own included**: talk, remote-driven vehicles and radio-linked turrets fail, while a radio close to its station, a strong one or Morse gets through. Off, jammers blind radar only | On |
 | Strong signals spoil nearby television | While a station sends 100 W or more, a colonist watching a television within 15 cells of one of its antennas gets a small mood hit | On |
 | Station batteries wear | A lead-acid station battery slowly loses what it holds when drawn deep or left run down, with a message when it is worn. Lithium does not wear | On |

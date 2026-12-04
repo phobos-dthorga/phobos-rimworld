@@ -86,4 +86,32 @@
   <PhobosRadarSite_WarningGaps>It was seen over the horizon. That radar should lose sight of it for about {UNSEEN} hours on its way, and find it again.</PhobosRadarSite_WarningGaps>
   <PhobosRadarSite_WarningLost>It was seen over the horizon. That radar should lose sight of it about {LAST} hours before it lands. From then on, until another radar finds it, its mark on the world map stands only where it should be by now.</PhobosRadarSite_WarningLost>
   <PhobosRadarSite_ContactUnseen>Out of sight of every radar: it should be about here by now.</PhobosRadarSite_ContactUnseen>
+
+  <!-- Its noise on HF (Radio 0.202.0). -->
+  <PhobosRadarNoise_Switch>Any frequency</PhobosRadarNoise_Switch>
+  <PhobosRadarNoise_SwitchDesc>Off, the radar keeps to clear channels: it sees a little less ({DB} dB), and only HF sets within {TILES} tiles of its sender hear it.\n\nOn, it sends on whatever frequency is best. It sees its farthest, and the HF bands it works by fill with noise wherever the sky brings them down: {INVIEW} dB on the side it looks at, {ELSEWHERE} dB elsewhere, your own sets included. People will write to complain, and somebody may send dots back at it.</PhobosRadarNoise_SwitchDesc>
+  <PhobosRadarNoise_Any>It sends on any frequency, and is heard far away on {BANDS}.</PhobosRadarNoise_Any>
+  <PhobosRadarNoise_Clear>It keeps to clear channels: only HF sets within {TILES} tiles of it hear it.</PhobosRadarNoise_Clear>
+  <PhobosRadarNoise_MovedOff>Somebody has sent dots back at it, so it keeps to clear channels for another {TIME}.</PhobosRadarNoise_MovedOff>
+  <PhobosRadarNoise_Worn>Worn joints in its masts spread it over {BANDS} as well. A service, or people who stay here, would cure that.</PhobosRadarNoise_Worn>
+  <PhobosRadarNoise_Mote>Radar noise on {BAND}</PhobosRadarNoise_Mote>
+  <PhobosRadarNoise_Tip>Radar noise: {DB} dB more than there would be.</PhobosRadarNoise_Tip>
+  <PhobosRadarNoise_Panel>Radar is heard here now, on {BANDS}. Calls and mail on those need that much more signal.</PhobosRadarNoise_Panel>
+  <PhobosRadarNoise_PanelBand>{BAND} (+{DB} dB)</PhobosRadarNoise_PanelBand>
+  <PhobosRadarNoise_PictureTip>The sound as a receiver shows it: one stroke for each sweep of the radar, twelve in a second. Here it goes by more slowly.</PhobosRadarNoise_PictureTip>
+  <PhobosRadarNoise_Listen>Listen to it</PhobosRadarNoise_Listen>
+  <PhobosRadarNoise_ByBeside>The {SENDER} keeps to clear channels, but stands close by.</PhobosRadarNoise_ByBeside>
+  <PhobosRadarNoise_ByLeaks>The {SENDER} is worn, and leaks into the bands beside its own.</PhobosRadarNoise_ByLeaks>
+  <PhobosRadarNoise_ByDoubled>The {SENDER} is badly worn, and is heard at twice its frequency too.</PhobosRadarNoise_ByDoubled>
+  <PhobosRadarNoise_ByOnIt>The {SENDER} sends on any frequency.</PhobosRadarNoise_ByOnIt>
+  <PhobosRadarNoise_DotsMoved>Somebody at {TOWN} has had enough of the {SENDER}, and sent dots back at its own rate on {BAND}. It took them for echoes and has moved off: for {HOURS} hours it keeps to clear channels, and sees a little less.</PhobosRadarNoise_DotsMoved>
+  <PhobosRadarNoise_DotsStayed>Somebody at {TOWN} has had enough of the {SENDER}, and sent dots back at its own rate on {BAND}. It took no notice.</PhobosRadarNoise_DotsStayed>
+  <PhobosRadarNoise_AnswerQuiet>We will keep to clear channels</PhobosRadarNoise_AnswerQuiet>
+  <PhobosRadarNoise_AnswerQuietTip>The radar keeps to clear channels from now on, and sees a little less. It counts with them if it is still so when the answer reaches them.</PhobosRadarNoise_AnswerQuietTip>
+  <PhobosRadarNoise_AnswerGoesOn>We need it as it is</PhobosRadarNoise_AnswerGoesOn>
+  <PhobosRadarNoise_AnswerGoesOnTip>Tell them honestly that it stays on any frequency.</PhobosRadarNoise_AnswerGoesOnTip>
+  <PhobosRadarNoise_AnswerThanks>Thank you for telling us</PhobosRadarNoise_AnswerThanks>
+  <PhobosRadarNoise_AnswerThanksTip>Nothing else comes of it. The noise stops when a caravan services the sender, or when people stay there.</PhobosRadarNoise_AnswerThanksTip>
+  <PhobosRadio_SettingRadarNoiseOnHf>Over-the-horizon radar fills HF with noise</PhobosRadio_SettingRadarNoiseOnHf>
+  <PhobosRadio_SettingRadarNoiseOnHfDesc>On by default. An over-the-horizon radar of yours has a switch: on clear channels it sees a little less and only HF sets near it hear it; on any frequency it sees its best, and makes far calls and mail by HF harder on the bands it uses, for others and for you. They may write to complain. Where its masts can wear, a worn one spreads over more bands. Off: nobody ever hears it, there is no switch, and it always sees its best.</PhobosRadio_SettingRadarNoiseOnHfDesc>
 </LanguageData>

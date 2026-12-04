@@ -1245,7 +1245,22 @@ colony's heart.
 
 **With Vanilla Outposts Expanded: Power Grid**, an outpost of it that feeds no home gives its power to a site its towers reach.
 
-**Its noise on HF is not in yet**: for now it keeps to clear channels and bothers nobody.
+#### Its noise on HF (from 0.202.0)
+
+**The radar sends where HF radio lives, so you choose who pays for what it sees.** Select the sender or the receiver and use **Any frequency**. Not yet tested in game.
+
+| Any frequency | What the radar sees | Who hears it |
+| --- | --- | --- |
+| **Off** (as it starts) | A little less | Only HF sets within 3 tiles of the **sender** |
+| **On** | Its best | Everybody on the bands it works by, wherever the sky brings them down: **12 dB more noise on the side it looks at, 4 dB elsewhere**. Your own HF too |
+
+- **What 12 dB does**: far voice calls fail, and mail and data by HF are slower. Morse often still gets through.
+- **The bands change by the hour**, as it uses those that see farthest. **The HF bands tab** of a station marks them, says which radar it is and why, draws the sound and lets you hear it.
+- **As a call begins on such a band**, the buzz comes from the set, and the words **Radar noise on 20 m** stand over the caller.
+- **Towns that hear it write.** Promise to keep to clear channels, which turns the switch off and pleases them, or say that it goes on, which does not. **They mind a broken promise.**
+- **Somebody may send dots back at its own rate.** Half the time it moves off, and keeps to clear channels for 8 hours.
+- **Rust makes it worse**, if sites can wear in your game (**Relay masts and radar sites wear and can be raided**, off by default). Under 60% it leaks into the bands beside its own, and under 30% to twice its frequency as well, **even with the switch off**. A service or people there cure it.
+- Setting: **Over-the-horizon radar fills HF with noise**, on by default. Off, nobody ever hears it, there is no switch, and it sees its best.
 
 ### Missile batteries (from 0.91.0)
 

@@ -223,8 +223,8 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Every radio counts](radio-everywhere.md) (3 Dec 2026): vehicles, aircraft and satellites on the radio, RV1 to RV6, all built.
 - [Electronic warfare](electronic-warfare.md) (27 Nov 2026): jamming as radio noise for every aircraft and vehicle, EW1 to EW25. Slices 1 to 4 built, untested.
 - [Every machine is radio noise](radio-machine-noise.md) (30 Nov 2026): the owner's four layers of machine noise. MN1, MN2, MN4 to MN8 built, untested.
-- [The over-the-horizon radar](radio-over-the-horizon.md) (4 Dec 2026): two far sites that see 17 to 100 tiles off; OH1 to OH16. Slices 1 and 2 built.
-- [Power for far places](remote-power.md) (4 Dec 2026): power lines across the world map, after Australia's one-wire lines, RP1 to RP12. Design only.
+- [The over-the-horizon radar](radio-over-the-horizon.md) (4 Dec 2026): two far sites that see 17 to 100 tiles off; OH1 to OH16. Slices 1 to 3 built.
+- [Power for far places](remote-power.md) (4 Dec 2026): power lines across the world map, RP1 to RP12. The owner chose every part; not built yet.
 - [Radar and air defence](radar-and-air-defence.md) (28 Nov 2026): radar, our own SAM sites, countermeasures beyond missiles, RD1 to RD32. Research.
 - [The analyser bench in the wider world](analyser-bench.md) (29 Nov 2026): the Crawler's lab part made, sold and used in colonies and vehicles. Design.
 - [Life on the air](radio-life-on-the-air.md) (28 Nov 2026): colonists who talk and act on the radio by themselves, RN1 to RN43; slices 1 to 6 built.
@@ -263,7 +263,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The AGENTS.md split](agents-split-2026-11-21.md) (21 Nov 2026): where each of the 99 rules went; the root 56 to 14 KB. Built.
 - [Smoke run on a lean profile](smoke-run-design.md) (18 Nov 2026): our mods alone on the quick-test map, spawned and ticked before an install. Design.
 - [Finding: patch XML kept in memory](patch-xml-kept-alive-2026-11-21.md) (21 Nov 2026): 453 MB held via VEF's settings code. Found; nothing changed.
-- [Performance savings](performance-savings.md) (4 Dec 2026): figures before, what changed, the game's lock, what was left. Built, not measured after.
+- [Performance savings](performance-savings.md) (4 Dec 2026): figures before and after, what changed, the game's lock, what was left. Built, measured.
 - [Desktop front end for the Phobos tools](tools-desktop-research.md) (9 Nov 2026): the research behind D'thorga Companion. Research.
 
 ## Archive

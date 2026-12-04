@@ -20,7 +20,8 @@ A real recording (assets/AGENTS.md, 19 Nov 2026: a real machine may sound like i
 recording set ("recording": "osprey"), and its master is the cut scripts/art/recordings.py made in the art tools' working folder
 (<artWorkPath>/recordings/<set>/candidates/), whose record carries the source, its credit and its licence. Its record here credits it
 by name, with DVIDS's line that the appearance of US Department of Defense visual information does not imply or constitute DoD
-endorsement, in place of the model and prompt a generated sound's record gives.
+endorsement, in place of the model and prompt a generated sound's record gives. A sound worked out by a script of ours (its master's
+record says "kind": "synthesis") names the script and what it was modelled on instead.
 
     python scripts/art/export_sound.py assets/phobos-sounds/exports.json
     python scripts/art/export_sound.py assets/phobos-sounds/exports.json --only ConcentratorHum
@@ -57,6 +58,7 @@ GAME_DISTANCE = (25.0, 70.0)
 
 
 # What a recording's record says beside its credit (DVIDS asks for it on every public-domain video it hosts).
+SYNTHESIS_KEYS = ('kind', 'script', 'how', 'after')
 NO_ENDORSEMENT = ('The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement.')
 RECORDING_KEYS = ('kind', 'source_page', 'source_title', 'credit', 'licence', 'source_sha256', 'start', 'seconds')
 
@@ -207,6 +209,8 @@ def record_text(spec, entry):
     source = entry['source']
     if source.get('kind') == 'recording':
         return recording_record_text(spec, entry)
+    if source.get('kind') == 'synthesis':
+        return synthesis_record_text(spec, entry)
     lines = [f'# {Path(spec["target"]).name}', '',
              f'**{spec.get("use", spec["name"])}.** Made with generative AI: {source.get("generator", "a Stable Audio 3 model")}, run locally, '
              'prompted by the Phobos art scripts, then prepared by scripts/art/export_sound.py. The model\'s outputs belong to their '
@@ -241,6 +245,28 @@ def recording_record_text(spec, entry):
              f'| Picked by | {spec.get("picked_by", "the owner")}, {spec.get("picked", "")} |',
              f'| Master | the art tools\' working folder, recordings/{spec["recording"]}/candidates/{spec["candidate"]} '
              f'(sha256 {entry["master_sha256"]}); the source video sha256 {source.get("source_sha256", "")} |',
+             f'| Made into | {spec["kind"]}, mono, {RATE} Hz, Ogg Vorbis quality {OGG_QUALITY}; '
+             + ', '.join(f'{key} {value}' for key, value in entry['processing'].items()) + ' |',
+             f'| Levelled against | the game\'s {spec["reference"]} (effective {entry["reference"]["effective"]}) {spec.get("offset_db", 0):+g} dB, '
+             f'through volume {spec["volume"]} |',
+             f'| Result | {entry["result"]["lufs"]} LUFS, true peak {entry["result"]["true_peak"]} dBTP, {entry["result"]["seconds"]} s; '
+             f'flags: {", ".join(entry["result"]["flags"]) or "none"} |',
+             f'| File | sha256 {entry["sha256"]}, made {entry["date"]} with {entry["ffmpeg"]} |', '',
+             'Not yet tested in game.']
+    return '\n'.join(lines) + '\n'
+
+
+def synthesis_record_text(spec, entry):
+    """The record of a sound worked out by a script of ours: no model made it, and it is cut from nothing."""
+    source = entry['source']
+    lines = [f'# {Path(spec["target"]).name}', '',
+             f'**{spec.get("use", spec["name"])}.** Made by arithmetic, by `{source.get("script", "")}` with ffmpeg, then prepared by scripts/art/export_sound.py. '
+             'No model made it, and it holds no part of any recording.', '',
+             '| | |', '| --- | --- |',
+             f'| Picked by | {spec.get("picked_by", "the owner")}, {spec.get("picked", "")} |',
+             f'| Master | assets/phobos-sounds/generated/{spec["candidate"]} (sha256 {entry["master_sha256"]}); run the script to make it again |',
+             f'| How | {source.get("how", "")} |',
+             f'| Modelled on | {source.get("after", "")} |',
              f'| Made into | {spec["kind"]}, mono, {RATE} Hz, Ogg Vorbis quality {OGG_QUALITY}; '
              + ', '.join(f'{key} {value}' for key, value in entry['processing'].items()) + ' |',
              f'| Levelled against | the game\'s {spec["reference"]} (effective {entry["reference"]["effective"]}) {spec.get("offset_db", 0):+g} dB, '
@@ -287,6 +313,7 @@ def export_one(exe, spec, generated, game):
              'reference': {key: reference[key] for key in ('defName', 'effective', 'volume', 'distance', 'channels')},
              'result': {key: result.get(key) for key in ('lufs', 'true_peak', 'seconds', 'flags', 'seam_dip_db', 'loop_gap_s')},
              'source': ({key: source.get(key) for key in RECORDING_KEYS} if source.get('kind') == 'recording'
+                        else {key: source.get(key) for key in SYNTHESIS_KEYS} if source.get('kind') == 'synthesis'
                         else {key: source.get(key) for key in ('generator', 'model', 'model_sha256', 'seed', 'steps', 'cfg', 'prompt')})}
     art_paths.record_path(target.with_name(target.name + '.record.md')).write_text(record_text(spec, entry), encoding='utf-8')
     return entry

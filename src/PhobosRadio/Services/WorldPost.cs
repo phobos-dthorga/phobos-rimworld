@@ -632,6 +632,7 @@ public static class WorldDefOf
     public static WorldLetterDef PhobosRadio_TownThanks = null!;
     public static WorldLetterDef PhobosRadio_LastLetter = null!;
     public static WorldLetterDef PhobosRadio_TownMeeting = null!;
+    public static WorldLetterDef PhobosRadio_TownRadarNoise = null!;
     public static ThoughtDef PhobosRadio_KindnessRemembered = null!;
 
     static WorldDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(WorldDefOf));

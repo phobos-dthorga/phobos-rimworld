@@ -41,10 +41,24 @@ public class OverHorizonRulesDef : Def
     /// <summary>What a shuttle between places shows a radar, in square metres.</summary>
     public float shuttleSquareMetres = 20f;
 
+    /// <summary>How far it raises the noise of a band it sends on, in dB: in the quarter it looks at, and wherever else the sky brings it down (Radio 0.202.0, OH10).</summary>
+    public float noiseInViewDb = 12f;
+    public float noiseElsewhereDb = 4f;
+    /// <summary>What a set close by hears of one that keeps to clear channels, in dB, and how many tiles close by is.</summary>
+    public float noiseNearDb = 6f;
+    public float noiseNearTiles = 3f;
+    /// <summary>How often somebody writes about the noise, and how often somebody sends dots back at one on any frequency, in days; nought for never.</summary>
+    public float complaintDays = 6f;
+    public float dotsDays = 8f;
+    /// <summary>The chance that it moves off when they do, and for how many hours it then keeps to clear channels.</summary>
+    public float movesOffChance = 0.5f;
+    public int movedOffHours = 8;
+
     static OverHorizonRulesDef? current;
     public static OverHorizonRulesDef Current => current ??= DefDatabase<OverHorizonRulesDef>.AllDefsListForReading is { Count: > 0 } all ? all[0] : new OverHorizonRulesDef();
 
     public OverHorizonFigures Figures => new(powerDbw, sendDbi, receiveDbi, dwellSeconds, lossDb, wantedDb);
+    public RadarNoiseFigures Noise => new(noiseInViewDb, noiseElsewhereDb, noiseNearDb, noiseNearTiles);
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -52,6 +66,8 @@ public class OverHorizonRulesDef : Def
         if (nearestKm <= 0f || farthestKm <= nearestKm) yield return "needs farthestKm above nearestKm above 0";
         if (quarterDegrees is <= 0f or > 360f || patchDegrees <= 0f || patchKm <= 0f) yield return "needs quarterDegrees (to 360), patchDegrees and patchKm above 0";
         if (leastTilesApart < 1f || mostTilesApart < leastTilesApart) yield return "needs mostTilesApart of at least leastTilesApart, which is 1 or more";
+        if (noiseInViewDb < 0f || noiseElsewhereDb < 0f || noiseNearDb < 0f || noiseNearTiles < 0f) yield return "needs its noise figures to be 0 or more";
+        if (movesOffChance is < 0f or > 1f || movedOffHours < 0) yield return "movesOffChance is a share from 0 to 1, and movedOffHours 0 or more";
         if (dwellSeconds <= 0f || keepersFaster < 1f || mostWarningHours < 1) yield return "needs dwellSeconds above 0, and keepersFaster and mostWarningHours of 1 or more";
     }
 }

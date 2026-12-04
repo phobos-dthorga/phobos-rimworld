@@ -326,6 +326,12 @@ what was done about what had been measured on it.
 | S185 | Gas holder's bell moving, now and then | Try 223 | A narrow tone near 10.5 kHz, 15 dB above the sound round it, taken out with a low pass; sharp attacks |
 | S186 | Works machine breaking down or cutting out | Try 223 | |
 
+## The over-the-horizon radar (D'thorga Radio Framework)
+
+| ID | Sound | Hook | Note |
+| --- | --- | --- | --- |
+| S187 | The radar heard on HF: twelve falling sweeps a second, as a receiver has them | Code (`RadarNoise.Calling`, as a spoilt HF call begins) and the HF bands tab's **Listen** button | **In, Radio 0.202.0, not yet heard in the game.** The owner chose a made sound modelled on their own recording (4 Dec 2026); the shape is the agent's. Made by arithmetic with `assets/phobos-sounds/make_radar_sweeps.py`; nothing of the recording is in it. Words stand over the caller, and the tab draws it |
+
 ## Planned, not built (sounds wait for the feature)
 
 | ID | Sound | For | Source |

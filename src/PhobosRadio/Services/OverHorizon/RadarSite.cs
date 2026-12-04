@@ -29,6 +29,9 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     /// <summary>The way a receiver looks, in degrees clockwise from north.</summary>
     float facing;
     ThingOwner<Thing>? generators;
+    /// <summary>For a sender: whether it may send on any frequency, and until when it keeps to clear channels all the same, as somebody has sent dots back at it.</summary>
+    bool anyFrequency;
+    int movedOffUntil;
 
     readonly List<Pawn> people = new();
     int peopleTick = -999999;
@@ -234,6 +237,27 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         return packed;
     }
 
+    // ---- Its noise (Radio 0.202.0; OH10) ----
+
+    public bool AnyFrequency => anyFrequency;
+    public int MovedOffTicks => Mathf.Max(0, movedOffUntil - Find.TickManager.TicksGame);
+
+    /// <summary>Whether it sends on whatever frequency is best now. With its noise switched off in the settings it always does, and nobody hears it.</summary>
+    public bool Loud => !RadarNoise.On || anyFrequency && MovedOffTicks == 0;
+
+    public void SendOnAny(bool any)
+    {
+        if (anyFrequency == any) return;
+        (anyFrequency, movedOffUntil) = (any, 0);
+        OverHorizon.Changed();
+    }
+
+    internal void MoveOff(int ticks)
+    {
+        movedOffUntil = Find.TickManager.TicksGame + ticks;
+        OverHorizon.Changed();
+    }
+
     // ---- How it stands ----
 
     /// <summary>Why it does not do its part now, or null while it does.</summary>
@@ -266,6 +290,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         {
             var lines = new List<string> { Silent ?? OverHorizon.Doing(this) };
             if (Finished && Silent == null && OverHorizon.PartnerText(this) is { } partner) lines.Add(partner);
+            if (Role == RadarSiteRole.Sender && Finished && Silent == null && RadarNoise.Line(this) is { } noise) lines.Add(noise);
             if (Powers.Count > 0)
                 lines.Add("PhobosRadarSite_Power".Translate(Watts.ToString("0").Named("WATTS"), Powers.Select(static power => power.Label + " (" + power.Watts.ToString("0") + " W)").ToCommaList().Named("FROM")).Resolve());
             if (People.Count > 0) lines.Add("PhobosRadarSite_Kept".Translate(People.Count.Named("COUNT")).Resolve());
@@ -325,8 +350,16 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     public override IEnumerable<Gizmo> GetGizmos()
     {
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
+        if (UI.RadarNoiseView.Switch(this) is { } noisy) yield return noisy;
         if (!DebugSettings.ShowDevGizmos) yield break;
         if (!Finished) yield return new Command_Action { defaultLabel = "DEV: Finish this stage", action = () => FinishStage() };
+        if (Role == RadarSiteRole.Sender && Finished)
+        {
+            foreach (float worn in new[] { 0.5f, 0.2f })
+                yield return new Command_Action { defaultLabel = "DEV: Worn to " + worn.ToStringPercent(), action = () => DevWear(worn) };
+            yield return new Command_Action { defaultLabel = "DEV: Somebody writes of its noise", action = () => Messages.Message(RadarNoise.DevLetter(), this, MessageTypeDefOf.NeutralEvent, historical: false) };
+            yield return new Command_Action { defaultLabel = "DEV: Dots sent back", action = () => Messages.Message(RadarNoise.DevDots(this), this, MessageTypeDefOf.NeutralEvent, historical: false) };
+        }
         yield return new Command_Action { defaultLabel = "DEV: Full power", action = () => RadarSites.DevPower(this) };
         if (Role == RadarSiteRole.Receiver)
             yield return new Command_Action { defaultLabel = "DEV: A drop raid from there", action = () => Messages.Message(RadarSites.DevRaid(this), this, MessageTypeDefOf.NeutralEvent, historical: false) };
@@ -362,6 +395,8 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         Scribe_Values.Look(ref facing, "PhobosRadarSite_Facing");
         Scribe_Collections.Look(ref brought, "PhobosRadarSite_Brought", LookMode.Deep);
         Scribe_Deep.Look(ref generators, "PhobosRadarSite_Generators", this);
+        Scribe_Values.Look(ref anyFrequency, "PhobosRadarSite_AnyFrequency");
+        Scribe_Values.Look(ref movedOffUntil, "PhobosRadarSite_MovedOffUntil");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         brought ??= new List<ThingDefCountClass>();
         brought.RemoveAll(static pile => pile?.thingDef == null);
