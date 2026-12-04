@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using Verse;
 
@@ -30,6 +31,8 @@ public sealed class DispatchOrder : IExposable
     public List<ThingDefCountClass> goods = new();
     /// <summary>The goodwill paid, returned if they cannot find the place.</summary>
     public int goodwill;
+    /// <summary>What a favour they owed paid of the price, in goodwill (Framework 0.453.0), remembered by them again if they cannot find the place.</summary>
+    public int favour;
     public int asked;
     public int due;
     /// <summary>When they first found the place not to be reached, or -1.</summary>
@@ -46,6 +49,7 @@ public sealed class DispatchOrder : IExposable
         Scribe_Values.Look(ref key, "key", "");
         Scribe_Collections.Look(ref goods, "goods", LookMode.Deep);
         Scribe_Values.Look(ref goodwill, "goodwill");
+        Scribe_Values.Look(ref favour, "favour");
         Scribe_Values.Look(ref asked, "asked");
         Scribe_Values.Look(ref due, "due");
         Scribe_Values.Look(ref waitingSince, "waitingSince", -1);
@@ -112,10 +116,11 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
     }
 
     /// <summary>
-    /// Takes up an offer: the goodwill is spent now, and it comes in its time. <paramref name="goodwill"/> is the price where the way of asking changes it (a clear radio line).
+    /// Takes up an offer: the goodwill is spent now, and it comes in its time. <paramref name="goodwill"/> is the price where the way of asking changes it (a clear radio line),
+    /// and <paramref name="favour"/> what a favour they owe has paid besides; whoever keeps the favours takes it off.
     /// False, with the player told why, when it cannot be asked for any more.
     /// </summary>
-    public bool Ask(DispatchOffer offer, int? goodwill = null)
+    public bool Ask(DispatchOffer offer, int? goodwill = null, int favour = 0)
     {
         DispatchAsk ask = offer.Ask;
         int price = goodwill ?? offer.Goodwill;
@@ -129,7 +134,7 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
         NoteAsked(offer.Def, ask.Sender, now);
         Add(new DispatchOrder
         {
-            def = offer.Def, sender = ask.Sender, receiver = ask.Receiver, target = offer.Target, key = offer.Key, goods = offer.Goods, goodwill = price,
+            def = offer.Def, sender = ask.Sender, receiver = ask.Receiver, target = offer.Target, key = offer.Key, goods = offer.Goods, goodwill = price, favour = favour,
             asked = now, due = now + offer.DelayTicks,
         });
         if (Seen.Wants("dispatch.asked", null, offer.Key)) Seen.Note("dispatch.asked", null, offer.Def.defName + " of " + ask.Sender.Name, offer.Key);
@@ -176,10 +181,19 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
         if (order.waitingSince < 0) order.waitingSince = now;
         if (!order.target.Gone && !DispatchRule.GivesUp(order.waitingSince, now)) return;
         bool gone = order.target.Gone;
-        int back = DispatchRule.Back(order.goodwill, gone ? order.def.refundIfGone : 1f);
-        if (order.receiver.IsPlayer && back > 0) order.receiver.TryAffectGoodwillWith(order.sender, back, canSendMessage: false, canSendHostilityLetter: false);
-        TurnBack(order, "PhobosDispatch_NotFound".Translate(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT"), back.Named("GOODWILL")).Resolve(),
-            gone ? "gone" : "not-found");
+        float share = gone ? order.def.refundIfGone : 1f;
+        int back = DispatchRule.Back(order.goodwill, share), favour = DispatchRule.Back(order.favour, share);
+        string text = "PhobosDispatch_NotFound".Translate(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT"), back.Named("GOODWILL")).Resolve();
+        if (order.receiver.IsPlayer)
+        {
+            if (back > 0) order.receiver.TryAffectGoodwillWith(order.sender, back, canSendMessage: false, canSendHostilityLetter: false);
+            if (favour > 0)
+            {
+                FactionThanks.GiveBack(order.sender, favour);
+                text += " " + "PhobosDispatch_FavourBack".Translate(favour.Named("GOODWILL")).Resolve();
+            }
+        }
+        TurnBack(order, text, gone ? "gone" : "not-found");
     }
 
     static bool Deliver(DispatchOrder order, DispatchPlace place)

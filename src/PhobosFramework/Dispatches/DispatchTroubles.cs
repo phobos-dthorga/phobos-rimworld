@@ -131,7 +131,5 @@ public sealed class DispatchWorker_Rescue : DispatchWorker
     }
 
     /// <summary>The parts themselves, not the choice's name.</summary>
-    public override string What(DispatchOrder order) => Say(order.goods).ToCommaList(useAnd: true);
-
-    static IEnumerable<string> Say(List<ThingDefCountClass> goods) => goods.Select(g => g.LabelCap.ToString());
+    public override string What(string key, List<ThingDefCountClass> goods) => Say(goods).ToCommaList(useAnd: true);
 }

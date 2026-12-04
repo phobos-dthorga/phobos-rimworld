@@ -24,6 +24,25 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.204.0] - 2026-12-05 - Draft
+
+What other factions send can be asked for by radio. It needs D'thorga Framework 0.453.0. Not yet tested in game (rows 731 and 1621 to 1625 of the test pass). **No setting is new or changed.**
+
+### Added
+
+- **Ask for help with a breakdown on any radio call**: parts or fuel for a gravship, a vehicle, an aircraft or a convoy that cannot go on, as a comms console offers. On a clear line it costs two thirds of the console's price, and they set out from the town you are talking to. It works by voice, by Morse and by digital.
+- **They read back what they wrote down, on a weak voice line.** One thing on the list may be missing, or only half of it, or a supply drop may be of another kind. They send what they wrote, so read it first; having it said again costs nothing.
+- **A favour they owe you pays up to 12 goodwill** of anything they send: the second line under each offer. If they find nobody to bring it to, they remember the favour again, as far as the goodwill would have come back.
+
+### Changed
+
+- **A supply drop by radio no longer needs Vehicle Framework**, and a digital line offers it too.
+- **A misheard supply drop no longer costs its goodwill for nothing**: they read it back instead. A trader or soldiers misheard are lost as before.
+
+### For modders
+
+- **Anything another mod lets a faction send is on the radio call by itself** (a PhobosDispatchDef). radioSupplyGoodwillClean in the rules Def became radioDispatchCleanShare, a share of the console's price.
+
 ## [0.202.1] - 2026-12-05 - Draft
 
 A joke of the owner's. Not yet tested in game (row 1596 shows such letters). **No setting is new or changed.**

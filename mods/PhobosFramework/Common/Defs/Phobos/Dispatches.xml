@@ -2,7 +2,7 @@
 <Defs>
   <!--
     What other factions send when they are asked (Framework 0.448.0; docs/development/faction-dispatches.md). A PhobosDispatchDef is a kind of dispatch: whom one may ask, its price in goodwill, how
-    long it takes, what there is to choose from, and its words. Another mod adds a kind with a Def like the supply drop's; it then shows on every comms console. Prices and times are authored.
+    long it takes, what there is to choose from, and its words. Another mod adds a kind with a Def like the supply drop's; it then shows on every comms console, and on a radio call. Prices and times are authored.
   -->
   <Phobos.Framework.Dispatches.PhobosDispatchDef>
     <defName>PhobosDispatch_SupplyDrop</defName>

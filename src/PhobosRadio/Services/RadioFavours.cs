@@ -9,14 +9,18 @@ namespace Phobos.Radio.Services;
 /// <summary>
 /// Favours other factions owe the colony (Radio 0.159.0; docs/development/radio-help-and-favours.md, the owner's choice of 3 Dec 2026: "with the
 /// free trader caravan please"). Helping a faction gives goodwill through <see cref="Thank"/>; what has no room under the game's limit of 100 is
-/// remembered, and enough of it is a trader caravan for nothing, asked for by radio or of a visiting trader.
+/// remembered, and enough of it is a trader caravan for nothing, asked for by radio or of a visiting trader, or part of the price of something they send (0.204.0).
 /// <para>Cost: nothing until a faction is helped or asked; a number a faction, saved.</para>
 /// </summary>
 [StaticConstructorOnStartup]
 public static class RadioFavours
 {
     /// <summary>Radio 0.166.0: what other parts of D'thorga's mods earn (a contract met for a settlement) counts towards a favour too.</summary>
-    static RadioFavours() => FactionThanks.Register(Thank);
+    static RadioFavours()
+    {
+        FactionThanks.Register(Thank);
+        FactionThanks.RegisterGiveBack(Restore);
+    }
 
     private static Dictionary<Faction, int> remembered = new();
     private static List<Faction>? keys;
@@ -35,7 +39,7 @@ public static class RadioFavours
     /// <summary>The goodwill of ours this faction remembers, towards a favour.</summary>
     public static int Remembered(Faction faction) => remembered.TryGetValue(faction, out int held) ? held : 0;
 
-    /// <summary>How many trader caravans this faction owes.</summary>
+    /// <summary>How many favours this faction owes.</summary>
     public static int Owed(Faction faction) => FavourRule.Owed(Remembered(faction));
 
     /// <summary>
@@ -65,7 +69,14 @@ public static class RadioFavours
         if (Seen.Wants("radio.favour", null, variant)) Seen.Note("radio.favour", null, faction.Name + ", " + now, variant);
     }
 
-    /// <summary>A trader caravan is asked for as a favour: one fewer is owed.</summary>
+    /// <summary>What a favour paid for never came (Radio 0.204.0): that much is remembered again.</summary>
+    public static void Restore(Faction faction, int goodwill)
+    {
+        remembered[faction] = FavourRule.Add(Remembered(faction), goodwill);
+        if (Seen.Wants("radio.favour", null, "restored")) Seen.Note("radio.favour", null, faction.Name + ", " + Remembered(faction), "restored");
+    }
+
+    /// <summary>Something is asked for as a favour, a trader caravan or a dispatch: one fewer is owed.</summary>
     public static void Spend(Faction faction)
     {
         int left = FavourRule.Spend(Remembered(faction));

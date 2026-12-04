@@ -1,7 +1,7 @@
 # Help from other factions
 
 **D'thorga Framework** lets you ask other factions for goods at a comms console: a supply drop from an ally, and parts or fuel for a
-gravship, a vehicle, an aircraft or a convoy that cannot go on. [Back to the guide](README.md).
+gravship, a vehicle, an aircraft or a convoy that cannot go on. With **D'thorga Radio Framework** you can ask by radio too, for less. [Back to the guide](README.md).
 
 ## Read this first (gotchas)
 
@@ -61,6 +61,19 @@ something they can bring would help.
 - **A request is refused if its price would make them your enemy.**
 - **It goes to the ship or vehicle**, wherever that is when they get there. If it is in the air they wait for it.
 - **If it is lost before they come**, half the goodwill returns. If they find nowhere to bring it for two days, all of it does.
+
+## By radio
+
+Needs **D'thorga Radio Framework**. Any radio that [reaches a faction's town](radio.md#calling-other-factions-on-the-radio-from-0530) can ask, from a desk, a
+vehicle's radio, a hand-held or a convoy on the road. The same lines are on the call.
+
+- **Cheaper on a clear line**: about two thirds of the prices above, rising to the full price as the line gets worse.
+- **They set out from the town you are talking to**, so a near town is quicker.
+- **On a weak voice line they read back what they wrote down. Read it before you say yes: they send what they wrote.** One thing may be
+  missing, or only half of it, or a supply drop may be of another kind. **No, say it again** costs nothing.
+- **Morse and digital are never misheard**, and neither is the comms console.
+- **A [favour they owe you](radio.md#favours-owed-to-you) pays up to 12 goodwill**: it is the second line under each offer. The comms
+  console does not know of favours.
 
 ## How it comes down
 

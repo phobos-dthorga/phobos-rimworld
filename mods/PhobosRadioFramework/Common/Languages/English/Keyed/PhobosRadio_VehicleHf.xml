@@ -23,5 +23,5 @@
   <PhobosRadioParked_Missing>Its radio is gone. Fit one on the Fittings tab.</PhobosRadioParked_Missing>
   <PhobosRadioParked_Moving>it must stand still</PhobosRadioParked_Moving>
   <PhobosRadioParked_Busy>{PAWN} is already calling on the HF antenna of {VEHICLE}.</PhobosRadioParked_Busy>
-  <PhobosRadioCall_FromTheRoad>You are calling from away. A trader or help you ask for goes to {HOME}.</PhobosRadioCall_FromTheRoad>
+  <PhobosRadioCall_FromTheRoad>You are calling from away. A trader, soldiers or supplies you ask for go to {HOME}; help for something that is stuck goes to it.</PhobosRadioCall_FromTheRoad>
 </LanguageData>

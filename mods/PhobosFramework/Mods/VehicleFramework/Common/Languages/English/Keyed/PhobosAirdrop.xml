@@ -111,11 +111,6 @@
   <PhobosHold_InspectEmpty>Hold: empty (up to {KILOGRAMS} kg)</PhobosHold_InspectEmpty>
   <PhobosHold_Inspect>Hold: {VEHICLES} ({KILOGRAMS} of {LIMIT} kg)</PhobosHold_Inspect>
 
-  <!-- Allied supply drops. Since Framework 0.448.0 the console's words are in the supply drop's Def; these are the radio call's. -->
-  <PhobosSupply_Option>Request a supply drop ({GOODWILL} goodwill)</PhobosSupply_Option>
-  <PhobosSupply_Choose>{FACTION} can drop about {VALUE} silver's worth of supplies by parachute within a few hours. What do you need?</PhobosSupply_Choose>
-  <PhobosSupply_Sent>{FACTION} will drop the supplies within a few hours. Lay a drop zone marker if you want them on a particular spot.</PhobosSupply_Sent>
-
   <!-- What another faction sends (Framework 0.448.0) -->
   <PhobosDispatch_HintMarker>Lay a drop zone marker if you want it on a particular spot.</PhobosDispatch_HintMarker>
 </LanguageData>
