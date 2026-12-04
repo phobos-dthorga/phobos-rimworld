@@ -1,0 +1,51 @@
+{
+  "file": "mailbag-1.png",
+  "sha256": "bc8bf86665969999a97b311f34c57285bba53c07cefa89a25c763617d4ee48ef",
+  "date": "2026-12-04T23:19:53",
+  "prompt": "Camera directly above, looking straight down at one object lying flat on the ground. Show its upper face only, upright on the canvas, not turned and not in perspective.\n\nCreate an ORIGINAL game item sprite: a full canvas mail sack lying on its back. Image 1 is our approved canvas pack: match its outline weight, flat shading, canvas and finish ONLY, and none of its shapes: no radio, no knobs, no shoulder straps, no pouches.\n\nSquare canvas. The sack is centred and fills about 88 percent of the canvas height on a plain pure white background. It is a plump, soft bag, a little taller than it is wide, wider and rounded at the bottom, with a few lumps where hard square things press against the cloth from inside. The cloth is sturdy natural canvas, pale sand-brown, with one broad dark green stripe running down the middle. Near the top the cloth is gathered tightly into a narrow neck by a thick brown leather strap with a brass buckle, and above the neck the loose mouth of the sack fans out in short pleats. A blank cream paper luggage label hangs from the neck on a short string and lies on the sack, with nothing written on it. The corner of one cream envelope sticks out of the pleated mouth. One small square patch is sewn on near the bottom with big stitches.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details that still read when the picture is very small, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no horn symbol, no people, no shadow on the ground.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/mailbag-codebook-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 439,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 375
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2195
+  },
+  "cost_usd": 0.0551,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 27.8,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Manpack.png",
+      "sha256": "f533c814d5067863be8a086bd45fb168dfc3bf801dfe66f62bf33cb5cd984c32",
+      "role": "our approved canvas pack radio, the owner's pick: match its outline weight, flat shading, canvas and finish only; none of its shapes"
+    }
+  ]
+}
