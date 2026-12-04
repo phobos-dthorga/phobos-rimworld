@@ -148,10 +148,10 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 
 ## Builds, installation and checks
 
-- Install to the game's `Mods` folder only through `scripts/deploy.py`, with RimWorld closed:
-  `python scripts/deploy.py --build --apply --all` builds every project and installs every mod (owner, 4
-  November 2026); name mods instead of `--all` for one; deploy also encodes our textures to DDS with RimSort's todds, so RimSort's
-  texture step is not needed for our mods. Never edit `ModsConfig.xml` or the owner's RimSort
+- **The owner builds and installs every mod in D'thorga Companion** (the shared rule). Only when they ask an agent for an install:
+  `scripts/deploy.py` and nothing else, with RimWorld closed. `python scripts/deploy.py --build --apply --all` builds every project
+  and installs every mod; name mods instead of `--all` for one. The Companion runs the same script, which also encodes our textures
+  to DDS with RimSort's todds, so RimSort's texture step is not needed for our mods. Never edit `ModsConfig.xml` or the owner's RimSort
   lists unless the owner asks, and back them up first.
 - **This repository's gate is `python scripts/check-all.py`** (the shared rule: chain the commit on it, `python
   scripts/check-all.py && git commit ...`). **The commit guard enforces it**: after cloning, run `git config core.hooksPath
