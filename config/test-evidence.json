@@ -167,6 +167,22 @@
     "1579": [{"key": "radio.town-past-told", "variant": "friend"}],
     "1580": [{"key": "radio.town-past-told", "variant": "call"}],
     "1581": [{"key": "radio.town-past-told", "variant": "visit"}],
+    "1591": {"parts": {
+      "any frequency": [{"key": "radio.radar-any-frequency", "variant": "any"}],
+      "clear channels": [{"key": "radio.radar-any-frequency", "variant": "clear"}]
+    }},
+    "1592": [{"key": "radio.radar-noise-band", "variant": "OnIt", "expect": {"db": "> 0"}}],
+    "1593": ["radio.radar-noise-listen"],
+    "1594": [{"key": "radio.radar-noise-call", "variant": "OnIt", "expect": {"db": "> 0"}}],
+    "1596": {"parts": {
+      "they wrote": [{"key": "radio.world-letter", "variant": "PhobosRadio_TownRadarNoise"}],
+      "answered": [{"key": "radio.world-answer", "variant": "PhobosRadio_TownRadarNoise"}]
+    }},
+    "1597": {"parts": {
+      "it moved off": [{"key": "radio.radar-dots", "variant": "moved"}],
+      "it took no notice": [{"key": "radio.radar-dots", "variant": "stayed"}]
+    }},
+    "1598": [{"key": "radio.radar-noise-band", "variant": "Leaks", "expect": {"db": "> 0"}}, {"key": "radio.radar-noise-band", "variant": "Doubled", "expect": {"db": "> 0"}}],
     "1600": {"parts": {"by Morse": [{"key": "radio.call-progress", "variant": "Keying"}]}},
     "1601": {"parts": {
       "the beam turns": [{"key": "radio.call-progress", "variant": "TurningBeam"}],

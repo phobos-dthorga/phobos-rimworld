@@ -390,6 +390,50 @@
     </rulePack>
   </RulePackDef>
 
+  <!-- The colony's own over-the-horizon radar is heard there on HF (Radio 0.202.0; docs/development/radio-over-the-horizon.md, OH10 and OH11). "loud": it sends on any frequency;
+       "worn": it keeps to clear channels, and leaks. -->
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownRadarNoise</defName>
+    <label>about the noise</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterRadarNoise</workerClass>
+    <from>Town</from>
+    <weight>0</weight>
+    <everyDays>0</everyDays>
+    <kind>PhobosRadio_TownWrites</kind>
+    <words>PhobosRadio_TownRadarNoiseWords</words>
+    <facts><li>band</li><li>side</li><li>who</li></facts>
+    <topics><li>loud</li><li>worn</li></topics>
+    <answerDays>8</answerDays>
+    <goodwill>3</goodwill>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownRadarNoiseWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject(topic==loud)->That noise on [band]</li>
+        <li>r_subject(topic==loud)->Is this yours?</li>
+        <li>r_subject(topic==worn)->Do you know that it leaks?</li>
+        <li>r_subject(topic==worn)->A kind word about your masts</li>
+        <li>r_letter->[hello]\n\n[noise] [meaning]\n\n[bye]</li>
+
+        <li>noise(topic==loud)->There is something on [band] that goes like a stick along a fence, twelve times a second, day and night. Our beam says [side]. Everybody says you.</li>
+        <li>noise(topic==loud)->Since some days nobody here can work [band]. It sounds like a very large insect with a grudge, and it comes from the [side].</li>
+        <li>noise(topic==loud)->Our operator has taken off the headphones and put them in a drawer. It is the buzzing on [band], from the [side], and we are told it is a radar of yours.</li>
+        <li>meaning(topic==loud)->We have people far away whom we hear only there. Could it go somewhere else?</li>
+        <li>meaning(topic==loud)->I am sure it does something clever. Could it do it on a frequency that nobody uses?</li>
+        <li>meaning(topic==loud)->[who] has threatened to send dots back at it until it goes away. I would like to say that I have stopped them.</li>
+
+        <li>noise(topic==worn)->We can tell that you take care to keep off the bands, and we thank you. But something of your radar comes through on [band] all the same, from the [side].</li>
+        <li>noise(topic==worn)->There is a ghost of your radar on [band], where you surely never meant it to be. It is worse when the wind shakes things.</li>
+        <li>noise(topic==worn)->Our operator says that the rattle on [band], from the [side], is rust. I did not know that one can hear rust.</li>
+        <li>meaning(topic==worn)->A bad joint in a mast will do that. Somebody with a spanner might have a look, when somebody has the time.</li>
+        <li>meaning(topic==worn)->We had the same once with a gutter. It is nothing to be ashamed of.</li>
+        <li>meaning(topic==worn)->We thought you would rather know.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
   <Phobos.Radio.WorldLetterDef>
     <defName>PhobosRadio_TownLeader</defName>
     <label>a new leader</label>

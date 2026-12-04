@@ -247,4 +247,47 @@
       <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
     </modExtensions>
   </SoundDef>
+
+  <!-- S187 (Radio 0.202.0): an over-the-horizon radar heard on HF, twelve sweeps a second, as a call it spoils begins (RadarNoise.Calling). Made by arithmetic after a recording
+       of the owner's (assets/phobos-sounds/make_radar_sweeps.py). -->
+  <SoundDef>
+    <defName>PhobosRadio_RadarSweepsCall</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/RadarSweeps</clipPath>
+          </li>
+        </grains>
+        <volumeRange>14~14</volumeRange>
+        <distRange>5~20</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- The same, from the HF bands tab's Listen button. -->
+  <SoundDef>
+    <defName>PhobosRadio_RadarSweepsListen</defName>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/RadarSweeps</clipPath>
+          </li>
+        </grains>
+        <volumeRange>14~14</volumeRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
 </Defs>

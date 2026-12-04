@@ -20,6 +20,9 @@ public static class RadioSoundDefOf
     public static SoundDef PhobosRadio_RepeaterCourtesy = null!;
     public static SoundDef PhobosRadio_ChannelKnob = null!;
     public static SoundDef PhobosRadio_CoaxConnector = null!;
+    // Radio 0.202.0: an over-the-horizon radar heard on HF, as a call that it spoils begins and from the HF bands tab.
+    public static SoundDef PhobosRadio_RadarSweepsCall = null!;
+    public static SoundDef PhobosRadio_RadarSweepsListen = null!;
 
     static RadioSoundDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioSoundDefOf));
 }

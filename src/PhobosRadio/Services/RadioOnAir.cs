@@ -24,6 +24,7 @@ public static class RadioOnAir
         if (band is not { path: BandPath.Hf } || end == null || end.Thing.MapHeld is not { } map || UserOf(map, end, who) != null) return;
         if (who.MapHeld != map && RadioCallsOnTheGo.Of(who)?.carrier?.MapHeld != map) return;
         held.Set((map, end.Cell), (who, Find.TickManager.TicksGame + ticks));
+        RadarNoise.Calling(who, band);
     }
 
     /// <summary>This colonist is off the air: whatever antenna they held is free.</summary>

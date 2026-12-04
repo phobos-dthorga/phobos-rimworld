@@ -463,6 +463,16 @@ class ExportLevelTests(unittest.TestCase):
         self.assertIn(export_sound.NO_ENDORSEMENT, text)
         self.assertNotIn('generative AI', text)
 
+    def test_a_sound_worked_out_by_a_script_names_it_and_no_model(self):
+        entry = {'source': {'kind': 'synthesis', 'script': 'assets/x/make.py', 'how': 'twelve chirps a second', 'after': 'a measured rate'},
+                 'master_sha256': 'def', 'processing': {'gain_db': -2}, 'reference': {'effective': '-30 LUFS'},
+                 'result': {'lufs': -20, 'true_peak': -3, 'seconds': 3, 'flags': []}, 'sha256': '123', 'date': '2026-12-05', 'ffmpeg': 'ffmpeg 9'}
+        spec = {'name': 'Sweeps', 'target': 'mods/X/Sounds/Sweeps.ogg', 'candidate': 's/s.flac', 'kind': 'oneshot', 'reference': 'Ref', 'volume': 14}
+        text = export_sound.record_text(spec, entry)
+        for wanted in ('assets/x/make.py', 'twelve chirps a second', 'a measured rate'):
+            self.assertIn(wanted, text)
+        self.assertNotIn('generative AI', text)
+
     def test_the_shipped_sounds_match_their_records(self):
         exports = Path(ROOT, 'assets', 'phobos-sounds', 'exports.json')
         specs = json.loads(exports.read_text(encoding='utf-8'))['exports']

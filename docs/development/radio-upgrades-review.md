@@ -7,7 +7,7 @@ rows 1105 to 1111, not yet tested). **Slice 3 is built in Radio 0.186.0** (RU19 
 word of 4 Dec 2026, "Yes please, start on slice 3 and 4". **Slice 4 is built in Radio 0.187.0** (RU2, RU12 and RU13; [as built](#slice-4-as-built-radio-01870); rows 1263 to 1270, not yet
 tested). **Slice 5 is built in Radio 0.192.0** (RU23, RU26 to RU29 and RU31; [as built](#slice-5-as-built-radio-01920); rows 1391 to 1401, not yet tested), on the owner's word of
 4 Dec 2026, "Yes please, start on radio upgrades slice 5". **Slice 6 is built in Radio 0.194.0** (RU3, RU8, RU11, RU14 and RU22; [as built](#slice-6-as-built-radio-01940);
-rows 1451 to 1461, not yet tested), on the owner's word of the same day, "start on slice 6 as well". **RU30 has its own record** ([the over-the-horizon radar](radio-over-the-horizon.md), 4 Dec 2026), and its slices 1 and 2 are built in Radio 0.200.0 (rows 1536 to 1552, not yet tested). Left: RU24 (later, if at all), and the carried gear RU32 to RU34, which waits for pictures.
+rows 1451 to 1461, not yet tested), on the owner's word of the same day, "start on slice 6 as well". **RU30 has its own record** ([the over-the-horizon radar](radio-over-the-horizon.md), 4 Dec 2026), and its slices 1 to 3 are built in Radio 0.200.0 and 0.202.0 (rows 1536 to 1552 and 1591 to 1599, not yet tested). Left: RU24 (later, if at all), and the carried gear RU32 to RU34, which waits for pictures.
 
 **The owner's request**, 3 Dec 2026, on the offer of a noise canceller: "Yes, that would be a good station upgrade though, let's use this opportunity to reassess all upgrades,
 for stations, antennae, RADARs, and what other things remain. I feel for some objects, antennae especially, the upgrades available are not suitable for some in particular and
@@ -230,7 +230,7 @@ One version a slice, so each can be installed and tested alone.
 | 4, **built** (0.187.0) | RU2, RU12, RU13 (RU10 was built before) | Beams and dishes: the link beam, the dishes' tower and radio, troposcatter |
 | 5, **built** (0.192.0) | RU26 to RU29, RU31, RU23 | Radar: moving-target filter, frequency agility, the watch alarm, the optical tracker, the ready rack, passive radar |
 | 6, **built** (0.194.0) | RU3, RU8, RU11, RU14, RU22 | The far future: adaptive array, superconducting coils, cooled preamplifier, laser head, subpersona operator, behind spacer research of their own |
-| Records first, **both written** | RU30, the RTG building | [The over-the-horizon radar](radio-over-the-horizon.md) (slices 1 and 2 built, 0.200.0) and [the RTG generator](rtg.md) (built) |
+| Records first, **both written** | RU30, the RTG building | [The over-the-horizon radar](radio-over-the-horizon.md) (slices 1 to 3 built, 0.200.0 and 0.202.0) and [the RTG generator](rtg.md) (built) |
 | With pictures | RU32 to RU34 | The carried gear, when its pictures can be paid for and picked |
 
 ## Slice 1 as built (Radio 0.164.0)
