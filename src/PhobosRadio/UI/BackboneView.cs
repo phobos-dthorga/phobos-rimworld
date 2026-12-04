@@ -155,7 +155,7 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
     const int Dashes = 9;
     /// <summary>How many seconds a light takes along a link, and the share of the link it covers (authored, for looks).</summary>
     const float LightSeconds = 2.4f, LightShare = 0.09f;
-    static readonly Color Beam = new(0.36f, 0.88f, 1f), Wet = new(1f, 0.72f, 0.28f), Down = new(0.95f, 0.36f, 0.30f), Light = new(1f, 1f, 1f, 0.95f), Data = new(0.45f, 1f, 0.66f, 0.7f);
+    static readonly Color Beam = new(0.36f, 0.88f, 1f), Wet = new(1f, 0.72f, 0.28f), Down = new(0.95f, 0.36f, 0.30f), Light = new(1f, 1f, 1f, 0.95f), Data = new(0.45f, 1f, 0.66f, 0.7f), Hf = new(0.95f, 0.65f, 0.35f, 0.7f);
     static readonly Dictionary<Color, Material> materials = new();
 
     public WorldComponent_PhobosBackboneView(World world) : base(world) { }
@@ -187,9 +187,15 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
         {
             // Radio 0.181.0: a road camera's picture may go by a satellite.
             WorldObject_PhobosSatellite? up = hop.A.Owner as WorldObject_PhobosSatellite, down = hop.B.Owner as WorldObject_PhobosSatellite;
-            if (up == null && down == null) DrawData(Find.WorldGrid.GetTileCenter(hop.A.Tile), Find.WorldGrid.GetTileCenter(hop.B.Tile));
+            if (up == null && down == null) DrawData(Find.WorldGrid.GetTileCenter(hop.A.Tile), Find.WorldGrid.GetTileCenter(hop.B.Tile), Data);
             else if (up != null && down != null) GenDraw.DrawWorldLineBetween(up.DrawPos, down.DrawPos, For(Data), 0.45f);
             else DrawSky(Find.WorldGrid.GetTileCenter(up == null ? hop.A.Tile : hop.B.Tile), (up ?? down)!.DrawPos, mail: false);
+        }
+        // Radio 0.188.0: mail crossing by HF, the whole way over the planet.
+        foreach ((PlanetTile a, PlanetTile b) in MailSteps.Carrying())
+        {
+            DrawData(Find.WorldGrid.GetTileCenter(a), Find.WorldGrid.GetTileCenter(b), Hf);
+            if (Seen.Wants("radio.mail-hf-drawn")) Seen.Note("radio.mail-hf-drawn");
         }
         // Radio 0.179.0: satellite mail going up and coming down, at whichever place it does.
         foreach ((WorldObject_PhobosSatellite satellite, PlanetTile tile) in SatelliteSky.Carrying()) DrawSky(Find.WorldGrid.GetTileCenter(tile), satellite.DrawPos, mail: true);
@@ -223,9 +229,9 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
         else NoteSeen(link, "up");
     }
 
-    static void DrawData(Vector3 from, Vector3 to)
+    static void DrawData(Vector3 from, Vector3 to, Color colour)
     {
-        WorldArcs.Arc(from, to, For(Data), 0.45f);
+        WorldArcs.Arc(from, to, For(colour), 0.45f);
         float at = Time.realtimeSinceStartup / LightSeconds % 1f;
         RunLight(from, to, at, 0.6f);
         RunLight(to, from, (at + 0.5f) % 1f, 0.6f);

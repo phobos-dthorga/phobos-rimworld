@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.187.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.188.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -156,6 +156,9 @@ figures are here.
 - **An inbox for all of it (0.184.0)**: everything that comes by mail is kept, on paper, with its stamp, its postmarks and the way it came. Four grades of urgency decide what goes on the air first and how a letter makes itself known: by itself,
   as a letter at the side, or by one alert and an amber lamp on your stations. Choose otherwise for each sender, or block them
   ([the guide](../../docs/player-guide/radio.md#the-inbox-from-01840)).
+- **Mail across the planet by HF (0.188.0)**: with an **HF modem**, letters and pictures cross the world with no satellite and no relays, whenever a band opens. Friendly towns, your other homes and **mailboxes** on your masts and posts hold mail
+  until it can go on. **Nothing over 120 kB goes by HF, and a station connects by itself only at the four hours you set**; somebody on radio watch is sooner
+  ([the guide](../../docs/player-guide/radio.md#mail-across-the-planet-by-hf-from-01880)).
 - **Research together with friendly towns (0.160.0)**: share a project by mail (satellite, or data radio from 0.175.0) with a town's named researcher. They add to the bench work your
   people do and write letters as they go; in return they ask for something small (from 0.165.0 also a log, a picture or samples). Works with any mod's bench research
   ([the guide](../../docs/player-guide/radio.md#research-together-with-a-town-from-01600)). From 0.161.0 each town is good at two or three fields and helps more with those, and
@@ -300,6 +303,7 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Lithium station battery (0.87.0) | Radio desk, terminal, HF station | About 13.5 hours on HF, down to a tenth; never wears or freezes, but takes no charge below 0 °C. After Microelectronics | 10 steel, 4 components |
 | Cross-band link (0.141.0) | Radio desk, terminal | Passes the calls of the hand-helds it serves to every station of yours on the map, not only those in its room | 15 steel, 2 components |
 | Digital interface (0.89.0) | HF station, terminal; the desk after the all-mode transceiver | Weak-signal digital: about 31 dB further than speech, short messages only (in touch, requests, the logbook) | 10 steel, 3 components |
+| HF modem (0.188.0) | HF station, terminal; the desk after the all-mode transceiver | Letters and pictures by HF across the planet, up to 120 kB, at the four hours you set. After HF data | 15 steel, 3 components |
 | All-mode transceiver (0.89.0) | Radio desk | Single sideband and Morse on VHF and UHF; the desk then takes a digital interface | 40 steel, 6 components |
 | Beacon monitor (0.89.0) | HF station, terminal, desk | Hears the planet's beacon chain (0.112.0): each beacon on 20 to 10 m with the weakest of its 100 to 0.1 W dashes heard; on the lower bands the towns each is open to; keeps the clock right for digital (else 3 dB worse) | 10 steel, 2 components |
 | Ferrite chokes (0.89.0) | HF station, terminal, desk | Stops RF from a near antenna locking up the digital computer at 100 W or more; from 0.164.0 also 3 dB less of the colony's noise on HF, along its coax | 5 steel |
@@ -348,7 +352,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Run-down station batteries freeze | A lead-acid station battery left run down in a freezing room freezes, cracks over about half a day and is lost, with a warning as it starts | On |
 | The comms console needs radio reach | On, the comms console lists only the factions your stations reach by radio (through relays and, with HF, by the sky) | Off |
 | Rain weakens microwave links (0.151.0) | Rain over either end slows a link, and on the higher bands can cut it until it stops: 6 GHz hardly notices, 24 GHz most. Off, every link runs as if dry | On |
-| Show microwave links and data on the world map (0.151.0) | A beam along each link: blue at full speed, amber as rain slows it, broken red while down, with lights running along it while it carries a call. From 0.174.0 also a thin green line where mail crosses by data radio, from 0.179.0 up to a satellite while its mail crosses, and from 0.180.0 where a road camera's picture crosses | On |
+| Show microwave links and data on the world map (0.151.0) | A beam along each link: blue at full speed, amber as rain slows it, broken red while down, with lights running along it while it carries a call. From 0.174.0 also a thin green line where mail crosses by data radio, from 0.179.0 up to a satellite while its mail crosses, from 0.180.0 where a road camera's picture crosses, and from 0.188.0 a thin amber line where mail crosses by HF | On |
 | Show the grey line on the world map | The day and night edge round the globe while your colony is selected; HF often opens along it at dawn and dusk | Off |
 | Show HF skip zones on the world map | A ring round your colony for each HF band, where the sky first brings it back down this hour | Off |
 | Show a solar flare's reach on the world map | During a solar flare, amber rings over the sunlit half of the planet, where HF is blacked out | Off |

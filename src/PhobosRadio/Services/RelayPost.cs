@@ -24,8 +24,13 @@ public class PhobosRelayPostExtension : OutpostExtension
 /// produces nothing and passes radio calls on from its tile. Its relay radio is made from its Def when first asked for and never saved,
 /// since nothing about it changes (derived state). A post relays while anyone is there to keep it.
 /// </summary>
-public class Outpost_PhobosRelayPost : Outpost, IGroundSite, IDataRelaySite
+public class Outpost_PhobosRelayPost : Outpost, IGroundSite, IDataRelaySite, IMailboxSite
 {
+    // Radio 0.188.0 (docs/development/radio-mail.md, ML9): a mailbox that holds the colony's mail and sends it on.
+    bool mailbox;
+    public bool Mailbox => mailbox;
+    public void FitMailbox() => mailbox = true;
+
     // Radio 0.174.0 (docs/development/radio-data-links.md, DL27): a data relay stays with the post.
     bool dataRelay;
     public bool CarriesData => dataRelay && Figures.dataRadio != null;
@@ -41,6 +46,7 @@ public class Outpost_PhobosRelayPost : Outpost, IGroundSite, IDataRelaySite
         base.ExposeData();
         Scribe_Values.Look(ref dataRelay, "PhobosRadio_DataRelay");
         Scribe_Values.Look(ref groundRadio, "PhobosRadio_GroundRadio");
+        Scribe_Values.Look(ref mailbox, "PhobosRadio_Mailbox");
     }
 
     // Radio 0.179.0 (docs/development/radio-data-links.md, DL24): a satellite radio stays with the post; its sky antenna is among its own things, as its dishes are.
@@ -76,6 +82,7 @@ public class Outpost_PhobosRelayPost : Outpost, IGroundSite, IDataRelaySite
         foreach (Gizmo gizmo in UI.BackboneButtons.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in DataRelays.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in GroundStations.ForCaravan(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in Mailboxes.ForCaravan(caravan, this)) yield return gizmo;
     }
 
     static readonly PhobosRelayPostExtension Defaults = new();
@@ -111,6 +118,7 @@ public class Outpost_PhobosRelayPost : Outpost, IGroundSite, IDataRelaySite
             Figures.channels.Named("CHANNELS")).Resolve();
         line += "\n" + DataRelays.Line(this);
         if (GroundStations.InspectLine(this) is { } ground) line += "\n" + ground;
+        if (Mailboxes.Line(this) is { } post) line += "\n" + post;
         if (RelayNodes.UseLine(this, Figures.channels) is { } use) line += "\n" + use;
         return UI.BackboneText.Lines(this) is { } beams ? line + "\n" + beams : line;
     }

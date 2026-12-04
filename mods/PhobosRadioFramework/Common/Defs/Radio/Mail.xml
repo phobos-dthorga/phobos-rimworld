@@ -24,6 +24,14 @@
     <colour>(143, 208, 130)</colour>
   </Phobos.Framework.Mail.PhobosMailWayDef>
 
+  <!-- HF (Radio 0.188.0; docs/development/radio-mail.md, slice 2): off the sky and down again, so its arc on the map is a high one. -->
+  <Phobos.Framework.Mail.PhobosMailWayDef>
+    <defName>PhobosRadio_ByHF</defName>
+    <label>HF</label>
+    <colour>(242, 166, 90)</colour>
+    <high>true</high>
+  </Phobos.Framework.Mail.PhobosMailWayDef>
+
   <!-- A researcher's letter that one of the colony's own people read out over the radio, from the town. -->
   <Phobos.Framework.Mail.PhobosMailWayDef>
     <defName>PhobosRadio_ByVoice</defName>
@@ -76,4 +84,39 @@
     <workerClass>Phobos.Radio.UI.RadioMailOffer</workerClass>
     <iconPath>Things/Item/Book/Schematic/Schematic</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <!-- Working the mail at an HF station (Radio 0.188.0, ML11): Radio watch work, before keeping watch, as it is short and only offered while mail waits that a person
+       could pass sooner than the machine. Priority, mood and words are agent defaults, authored. -->
+  <JobDef>
+    <defName>PhobosRadio_WorkMail</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosWorkMail</driverClass>
+    <reportString>working the mail at TargetA.</reportString>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_WorkMail</defName>
+    <label>work the mail by HF</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosWorkMail</giverClass>
+    <workType>PhobosRadio_RadioWatch</workType>
+    <verb>work the mail at</verb>
+    <gerund>working the mail at</gerund>
+    <priorityInType>55</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Hearing</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_WorkedMail</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>got the mail through</label>
+        <description>A faint signal and a lot of patience, and the letter went through. Half the world away, and they have it now.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

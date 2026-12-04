@@ -370,8 +370,13 @@ public sealed class RelayMastSource : IRelaySource
 /// mast with a relay radio, built by a convoy at a halt, passing calls on until it is taken down. Its radio is a thing it holds (never on a
 /// map), so a hop to it goes through the one link budget like any other. No power, weather or wear: a simplification of this first slice.
 /// </summary>
-public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSite, IDataRelaySite
+public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSite, IDataRelaySite, IMailboxSite
 {
+    // Radio 0.188.0 (docs/development/radio-mail.md, ML9): a mailbox that holds the colony's mail and sends it on.
+    bool mailbox;
+    public bool Mailbox => mailbox;
+    public void FitMailbox() => mailbox = true;
+
     // Radio 0.174.0 (docs/development/radio-data-links.md, DL27): with a data relay fitted it holds a radio of another Def, the same but with a modem.
     public bool CarriesData => Radio is { Props.relayOnly: false };
 
@@ -483,6 +488,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         foreach (Gizmo gizmo in UI.BackboneButtons.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in DataRelays.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in GroundStations.ForCaravan(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in Mailboxes.ForCaravan(caravan, this)) yield return gizmo;
         if (!RelayMastLosses.On || caravan.Faction != Faction.OfPlayer) yield break;
         var service = new Command_Action
         {
@@ -535,6 +541,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         // Radio 0.151.0: never with dishes on it, which nobody there could bring home.
         if (DishesHeld.Count > 0) takeDown.Disable("PhobosRadioMw_MastHoldsDishes".Translate(DishesHeld.Count.Named("COUNT")));
         else if (PackedSky is { } antenna) takeDown.Disable("PhobosRadioGround_MastHolds".Translate(antenna.LabelNoCount.Named("ANTENNA")));
+        else if (MailSteps.HeldAt(this) is > 0 and var mail) takeDown.Disable("PhobosRadioSteps_MastHoldsMail".Translate(mail.Named("COUNT")));
         yield return takeDown;
     }
 
@@ -544,6 +551,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         string line = "PhobosRadio_RelayInspect".Translate((Radio?.Props.antennaHeightMetres ?? 0f).ToString("0").Named("METRES")).Resolve();
         line += "\n" + DataRelays.Line(this);
         if (GroundStations.InspectLine(this) is { } ground) line += "\n" + ground;
+        if (Mailboxes.Line(this) is { } post) line += "\n" + post;
         if (RelayMastLosses.On)
             line += "\n" + (Works ? "PhobosRadio_RelayCondition" : "PhobosRadio_RelayConditionWornOut").Translate(condition.ToStringPercent().Named("CONDITION")).Resolve();
         if (RelayNodes.UseLine(this, RadioRulesDef.Current.repeaterChannels) is { } use) line += "\n" + use;
@@ -568,6 +576,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         Scribe_Deep.Look(ref dishes, "PhobosRadio_RelayDishes", this);
         Scribe_Deep.Look(ref sky, "PhobosRadio_RelaySky", this);
         Scribe_Values.Look(ref groundRadio, "PhobosRadio_GroundRadio");
+        Scribe_Values.Look(ref mailbox, "PhobosRadio_Mailbox");
     }
 }
 

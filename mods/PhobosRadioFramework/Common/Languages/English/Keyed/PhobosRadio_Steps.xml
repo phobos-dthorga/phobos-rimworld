@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Mail across the planet: by HF, and in steps from one place that holds it to the next (Radio 0.188.0; docs/development/radio-mail.md, slice 2). Agent-authored, for the owner's review. -->
+
+  <!-- The places that hold mail, and the hours. -->
+  <PhobosRadioSteps_Tab>Places and hours</PhobosRadioSteps_Tab>
+  <PhobosRadioSteps_TabTip>Who holds your mail on its way, and at which hours your stations connect by HF.</PhobosRadioSteps_TabTip>
+  <PhobosRadioSteps_SectionHours>When your stations connect by themselves</PhobosRadioSteps_SectionHours>
+  <PhobosRadioSteps_HoursText>Click an hour to set it or clear it. The clock is this home's own, and every home keeps the same hours. The framed hour is now.</PhobosRadioSteps_HoursText>
+  <PhobosRadioSteps_HourTip>{HOUR}:00. Click for your stations to connect by HF in this hour every day. At most {MOST} hours.</PhobosRadioSteps_HourTip>
+  <PhobosRadioSteps_HourSetTip>{HOUR}:00. Your stations connect by HF in this hour every day. Click to clear it.</PhobosRadioSteps_HourSetTip>
+  <PhobosRadioSteps_HoursFull>Your stations connect at {MOST} hours a day at most. Clear one of them first.</PhobosRadioSteps_HoursFull>
+  <PhobosRadioSteps_SectionPlaces>Who holds your mail on its way</PhobosRadioSteps_SectionPlaces>
+  <PhobosRadioSteps_PlaceTip>A place that holds your mail keeps it until it can go on, so mail can cross a long way in shorter steps. Choose one that is in touch with you at some hours and with the far side at others.\n\nThe boxes are the hours of the day at this home: lit while HF reaches from here to there, brighter and with a taller bar the faster it is.</PhobosRadioSteps_PlaceTip>
+  <PhobosRadioSteps_NoPlaces>Nowhere yet. A friendly town with an HF station can hold your mail from {GOODWILL} goodwill. So can another home of yours with a station, and a relay mast or a relay post that a caravan has fitted with a mailbox.</PhobosRadioSteps_NoPlaces>
+  <PhobosRadioSteps_KindMailbox>Your mailbox.</PhobosRadioSteps_KindMailbox>
+  <PhobosRadioSteps_KindHome>Your home.</PhobosRadioSteps_KindHome>
+  <PhobosRadioSteps_KindTown>{FACTION}, goodwill {GOODWILL}.</PhobosRadioSteps_KindTown>
+  <PhobosRadioSteps_Holds>Holds pieces of mail: {COUNT}.</PhobosRadioSteps_Holds>
+  <PhobosRadioSteps_NotNow>Passes nothing on now.</PhobosRadioSteps_NotNow>
+  <PhobosRadioSteps_Add>Choose</PhobosRadioSteps_Add>
+  <PhobosRadioSteps_Remove>Remove</PhobosRadioSteps_Remove>
+  <PhobosRadioSteps_ThisHome>This home.</PhobosRadioSteps_ThisHome>
+  <PhobosRadioSteps_WorkingOut>Working out the hours...</PhobosRadioSteps_WorkingOut>
+  <PhobosRadioSteps_JoinedBy>No HF between you. Joined by {WAYS}.</PhobosRadioSteps_JoinedBy>
+  <PhobosRadioSteps_NotJoined>Nothing joins it to this home now.</PhobosRadioSteps_NotJoined>
+  <PhobosRadioSteps_DayOpen>{HOUR}:00. HF reaches there on {BAND}, at about {SPEED}.</PhobosRadioSteps_DayOpen>
+  <PhobosRadioSteps_DayShut>{HOUR}:00. HF does not reach there.</PhobosRadioSteps_DayShut>
+  <PhobosRadioSteps_MapHolderTip>{PLACE} holds your mail on its way. Pieces there now: {COUNT}.</PhobosRadioSteps_MapHolderTip>
+  <PhobosRadioSteps_HolderAdded>{PLACE} will hold your mail on its way.</PhobosRadioSteps_HolderAdded>
+  <PhobosRadioSteps_HolderRemoved>{PLACE} will hold no more of your mail. What is there already still goes on.</PhobosRadioSteps_HolderRemoved>
+  <PhobosRadioSteps_HoldersFull>{MOST} places at most hold your mail. Remove one of them first.</PhobosRadioSteps_HoldersFull>
+  <PhobosRadioSteps_HolderNoStation>{PLACE} has no radio station with power, so it cannot hold your mail.</PhobosRadioSteps_HolderNoStation>
+  <PhobosRadioSteps_HolderNoMailbox>{PLACE} has no mailbox. A caravan there can fit one.</PhobosRadioSteps_HolderNoMailbox>
+  <PhobosRadioSteps_HolderGoodwill>{TOWN} holds your mail from {GOODWILL} goodwill.</PhobosRadioSteps_HolderGoodwill>
+  <PhobosRadioSteps_HolderNoSet>{TOWN} has no HF station, so it cannot hold your mail.</PhobosRadioSteps_HolderNoSet>
+
+  <!-- The mailbox a caravan fits. -->
+  <PhobosRadioSteps_MailboxFit>Fit mailbox</PhobosRadioSteps_MailboxFit>
+  <PhobosRadioSteps_MailboxFitDesc>Fit a mailbox at {PLACE}. It holds your mail there until it can go on, by whatever joins {PLACE} to the next place: microwave, data radio or a satellite. If {PLACE} is destroyed, the mail it holds is lost.\n\nTakes {COST}.</PhobosRadioSteps_MailboxFitDesc>
+  <PhobosRadioSteps_MailboxFitted>{PLACE} has a mailbox.</PhobosRadioSteps_MailboxFitted>
+  <PhobosRadioSteps_MailboxFittedAlready>It already has a mailbox.</PhobosRadioSteps_MailboxFittedAlready>
+  <PhobosRadioSteps_MailboxEmpty>Mailbox: empty</PhobosRadioSteps_MailboxEmpty>
+  <PhobosRadioSteps_MailboxHolds>Mailbox: holds pieces of mail: {COUNT}</PhobosRadioSteps_MailboxHolds>
+  <PhobosRadioSteps_MastHoldsMail>Its mailbox still holds pieces of mail: {COUNT}. Taking the mast down would lose them. Wait until they have gone on.</PhobosRadioSteps_MastHoldsMail>
+
+  <!-- What a piece is doing, or waits for. -->
+  <PhobosRadioSteps_GoingUp>From {FROM} to {TO}: going up to {CALL}, there in {TIME}.</PhobosRadioSteps_GoingUp>
+  <PhobosRadioSteps_Aboard>From {FROM} to {TO}: aboard {CALL}, there in {TIME}.</PhobosRadioSteps_Aboard>
+  <PhobosRadioSteps_CrossingHf>Crossing from {FROM} to {TO} by HF on {BAND}, at {SPEED}.</PhobosRadioSteps_CrossingHf>
+  <PhobosRadioSteps_Crossing>Crossing from {FROM} to {TO} by {WAY}, at {SPEED}.</PhobosRadioSteps_Crossing>
+  <PhobosRadioSteps_HeldBroken>Held at {HELD}, whose relay is not working. It goes on once that does.</PhobosRadioSteps_HeldBroken>
+  <PhobosRadioSteps_HeldNoStation>Held at {HELD}, where no station has power.</PhobosRadioSteps_HeldNoStation>
+  <PhobosRadioSteps_HeldUnfriendly>Held at {HELD}, which will not talk to you now. It goes on once they will.</PhobosRadioSteps_HeldUnfriendly>
+  <PhobosRadioSteps_Thinking>At {HELD}. Working out the best way on.</PhobosRadioSteps_Thinking>
+  <PhobosRadioSteps_NoWayOn>At {HELD}. Nothing reaches {END} from there now.</PhobosRadioSteps_NoWayOn>
+  <PhobosRadioSteps_WaitPass>At {HELD}. Goes on to {TO} when {CALL} passes over, in {TIME}.</PhobosRadioSteps_WaitPass>
+  <PhobosRadioSteps_WaitOther>At {HELD}. Goes on to {TO} next, by {WAY}.</PhobosRadioSteps_WaitOther>
+  <PhobosRadioSteps_WaitHour>At {HELD}. {BAND} to {TO} is open; the machine connects in {TIME}. Somebody at the station could send it now.</PhobosRadioSteps_WaitHour>
+  <PhobosRadioSteps_WaitBand>At {HELD}. Goes on to {TO} when {BAND} opens, in {TIME}.</PhobosRadioSteps_WaitBand>
+  <PhobosRadioSteps_Opens>{FROM} to {TO} by {WAY}: opens in {TIME}.</PhobosRadioSteps_Opens>
+  <PhobosRadioSteps_ByStep>in steps</PhobosRadioSteps_ByStep>
+  <PhobosRadioSteps_TooBig>Too big for HF, which carries {MOST} at most. It needs a mail satellite, data radio or microwave.</PhobosRadioSteps_TooBig>
+  <PhobosRadioSteps_ThinkingFirst>Working out when HF is open. A moment.</PhobosRadioSteps_ThinkingFirst>
+  <PhobosRadioSteps_NeverOpen>HF does not open to {TOWN} in the next two days at the hours set. Set other hours, or choose a place between you to hold your mail.</PhobosRadioSteps_NeverOpen>
+  <PhobosRadioSteps_Sent>For {TOWN}: {KIND}. {DOING}</PhobosRadioSteps_Sent>
+  <PhobosRadioSteps_LostLabel>Mail lost</PhobosRadioSteps_LostLabel>
+  <PhobosRadioSteps_Lost>{PLACE} is gone, and the mail it held for you with it:\n\n{LIST}\n\nYou can send again at once.</PhobosRadioSteps_Lost>
+  <PhobosRadioSteps_LostLog>{PLACE} is gone with mail in its mailbox; pieces lost: {COUNT}.</PhobosRadioSteps_LostLog>
+
+  <!-- Sessions: in the log, and on the strip along the bottom of the window. -->
+  <PhobosRadioSteps_SessionOut>{KIND} sent to {PLACE} on {BAND}, {SPEED}, {DB} dB</PhobosRadioSteps_SessionOut>
+  <PhobosRadioSteps_SessionIn>{KIND} taken from {PLACE} on {BAND}, {SPEED}, {DB} dB</PhobosRadioSteps_SessionIn>
+  <PhobosRadioSteps_RemarkOut1>{PAWN} sat with the headphones on until {PLACE} had every word.</PhobosRadioSteps_RemarkOut1>
+  <PhobosRadioSteps_RemarkOut2>{PAWN} raised {PLACE} on a band the machine had given up on.</PhobosRadioSteps_RemarkOut2>
+  <PhobosRadioSteps_RemarkOut3>{PAWN} sent it to {PLACE} twice over, and was right to.</PhobosRadioSteps_RemarkOut3>
+  <PhobosRadioSteps_RemarkIn1>{PAWN} pulled it out of the noise from {PLACE}, a line at a time.</PhobosRadioSteps_RemarkIn1>
+  <PhobosRadioSteps_RemarkIn2>{PAWN} heard {PLACE} calling under the static and would not let go.</PhobosRadioSteps_RemarkIn2>
+  <PhobosRadioSteps_RemarkIn3>{PAWN} has the mail from {PLACE}, and a cold cup of tea.</PhobosRadioSteps_RemarkIn3>
+  <PhobosRadioSteps_StripFallTip>The modem's 3 kHz of HF, newest at the top. The bright column is mail crossing. Drawn for the look of it, and no measurement.</PhobosRadioSteps_StripFallTip>
+  <PhobosRadioSteps_StripFrom>Mail coming from {PLACE}</PhobosRadioSteps_StripFrom>
+  <PhobosRadioSteps_StripTo>Mail going to {PLACE}</PhobosRadioSteps_StripTo>
+  <PhobosRadioSteps_StripOperator>{PAWN} is at the station</PhobosRadioSteps_StripOperator>
+  <PhobosRadioSteps_StripRest>HF modem listening</PhobosRadioSteps_StripRest>
+  <PhobosRadioSteps_StripNone>No HF modem with power here</PhobosRadioSteps_StripNone>
+  <PhobosRadioSteps_StripFigures>{KIND}, {SIZE}\n{BAND}, {SPEED}, {DB} dB over the noise</PhobosRadioSteps_StripFigures>
+  <PhobosRadioSteps_StripNoLog>No mail by HF yet. What crosses is listed here.</PhobosRadioSteps_StripNoLog>
+  <PhobosRadioSteps_StripAgain>Click to see it cross again.</PhobosRadioSteps_StripAgain>
+
+  <!-- The echo. -->
+  <PhobosRadioSteps_EchoSubject>Echo from {PLACE}</PhobosRadioSteps_EchoSubject>
+  <PhobosRadioSteps_EchoWords>It is empty, as you sent it.\n\nThere: {THERE}\n\nBack: {BACK}\n\nAway for {TIME}.</PhobosRadioSteps_EchoWords>
+  <PhobosRadioSteps_EchoLog>Our echo is back from {PLACE}, away for {TIME}.</PhobosRadioSteps_EchoLog>
+</LanguageData>

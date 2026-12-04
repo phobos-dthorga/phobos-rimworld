@@ -24,6 +24,30 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.188.0] - 2026-12-04 - Draft
+
+Mail across the planet, the second slice of radio mail. Every figure not sourced in the docs is authored. Not yet tested in game. **No setting is new or changed.**
+
+### Added
+
+- **An HF modem** for the HF station, the radio terminal, and a radio desk with the all-mode transceiver. Letters and pictures then cross the world with no satellite and no relays, whenever a band opens. Nothing over 120 kB goes by HF. It needs the new
+  research **HF data**. Every town with an HF set has a modem already.
+- **Places that hold your mail**: up to three friendly towns and places of your own. A letter goes to the one from which it arrives soonest, waits there for a band, a satellite or a link, and goes on. Its postmarks name each place.
+- **A mailbox for relay masts and relay posts**, fitted by a caravan for 25 steel and 3 components. If the place is destroyed, the mail it held is lost, and you are told what.
+- **A tab, Places and hours, in the mail window**: the four hours a day at which your stations connect by themselves, who holds your mail, and at which hours of the day HF reaches each.
+- **Working the mail**, new radio watch work: somebody at the station connects at once, and with a weaker signal than the machine needs. They have a word about it in the log.
+- **An echo**: an empty message that comes straight back and says which way it went and how long it took.
+- **A radio strip along the bottom of the mail window**: each crossing by HF as it happens, on a falling picture and block by block. Click one in the list to see it again.
+
+### Changed
+
+- **The map in the mail window draws HF in amber**, and a way that is still shut as a dotted line that says when it opens.
+- **The setting Show microwave links and data on the world map** also draws a thin amber line where mail crosses by HF. Its default is as it was: on.
+
+### For modders
+
+- A mode's modem may have hfOnly, fadingDb and largestKilobytes. A world object that implements IMailboxSite can hold the colony's mail. The way PhobosRadio_ByHF is there for postmarks. The modders' page for the radio has the rest.
+
 ## [0.187.0] - 2026-12-04 - Draft
 
 Beams and dishes: four upgrades for the mast and the microwave dishes. Every figure not sourced in the docs is authored. Not yet tested in game. **No setting is new or changed.**

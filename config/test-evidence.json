@@ -3,6 +3,27 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
+    "1274": {"parts": {
+      "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],
+      "shown on the strip": ["radio.mail-strip"],
+      "the answer home": [{"key": "radio.mail-across", "variant": "PhobosRadio_MailLetter", "expect": {"hours": "> 0"}}]
+    }},
+    "1275": {"parts": {
+      "a town chosen": [{"key": "radio.mail-holder", "variant": "town"}],
+      "other hours set": [{"key": "radio.mail-set-hours", "expect": {"hours": "<= 4"}}]
+    }},
+    "1276": [{"key": "radio.mail-held", "variant": "town", "expect": {"stops": "1..3"}}],
+    "1277": {"parts": {
+      "fitted at a mast": [{"key": "radio.mailbox", "variant": "mast"}],
+      "fitted at a post": [{"key": "radio.mailbox", "variant": "post"}],
+      "a letter held there": [{"key": "radio.mail-held", "variant": "mailbox"}]
+    }},
+    "1278": ["radio.mail-operator"],
+    "1279": ["radio.mail-echo"],
+    "1281": ["radio.mail-held-lost"],
+    "1282": ["radio.mail-hf-drawn"],
+    "1283": [{"key": "radio.home-data-way", "variant": "steps"}],
     "1263": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeLinkBeam"}],
     "1264": [{"key": "radio.link-beam", "expect": {"moreDb": "> 0"}}],
     "1265": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeDishTower"}],
