@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The other factions' air defences (Framework 0.458.0; docs/development/faction-dispatches.md, FD24; the owner's cards of 5 Dec 2026). A PhobosSkySiteDef is a kind of them; another mod adds one with a Def.
+    Reaches are world tiles of about 30 km, against something the size of a helicopter at the height it flies. They stand for the real classes: 40 km for the early Hawk and 45 km for the S-75, about 100 km for
+    the medium systems of today, and 150 km and more for the long-range ones. Every chance is authored.
+  -->
+  <Phobos.Framework.Skies.PhobosSkySiteDef>
+    <defName>PhobosSky_ShortRange</defName>
+    <label>short-range missiles</label>
+    <description>A few launchers about a town. They reach little further than the fields around it.</description>
+    <missileTiles>1.4</missileTiles>
+    <radarTiles>3</radarTiles>
+    <hitChance>0.25</hitChance>
+    <townSizes>
+      <li>Town</li>
+      <li>LargeTown</li>
+    </townSizes>
+    <townChance>0.4</townChance>
+  </Phobos.Framework.Skies.PhobosSkySiteDef>
+
+  <Phobos.Framework.Skies.PhobosSkySiteDef>
+    <defName>PhobosSky_MediumRange</defName>
+    <label>medium-range missiles</label>
+    <description>A battery with a radar of its own, at a large town.</description>
+    <missileTiles>3</missileTiles>
+    <radarTiles>5</radarTiles>
+    <hitChance>0.35</hitChance>
+    <townSizes>
+      <li>LargeTown</li>
+      <li>City</li>
+    </townSizes>
+    <townChance>0.35</townChance>
+  </Phobos.Framework.Skies.PhobosSkySiteDef>
+
+  <Phobos.Framework.Skies.PhobosSkySiteDef>
+    <defName>PhobosSky_LongRange</defName>
+    <label>long-range missiles</label>
+    <description>A city's batteries. They reach what flies past far off.</description>
+    <missileTiles>5</missileTiles>
+    <radarTiles>9</radarTiles>
+    <hitChance>0.45</hitChance>
+    <townSizes>
+      <li>City</li>
+    </townSizes>
+    <townChance>0.5</townChance>
+  </Phobos.Framework.Skies.PhobosSkySiteDef>
+
+  <Phobos.Framework.Skies.PhobosSkySiteDef>
+    <defName>PhobosSky_WatchStation</defName>
+    <label>radar station</label>
+    <description>A radar on high ground, away from any town. It warns its side's missiles of what comes.</description>
+    <warnsTiles>10</warnsTiles>
+    <radarTiles>10</radarTiles>
+    <townsForOne>8</townsForOne>
+    <factionShare>0.6</factionShare>
+    <mostForFaction>3</mostForFaction>
+    <fromTown>3~7</fromTown>
+    <rebuildDays>60</rebuildDays>
+    <worldObject>PhobosSky_WatchStation</worldObject>
+    <sitePart>PhobosSky_WatchStation</sitePart>
+  </Phobos.Framework.Skies.PhobosSkySiteDef>
+
+  <!-- What endangers a flight (FD20). Another mod adds one with a class of its own. -->
+  <Phobos.Framework.Skies.PhobosSkyDangerDef>
+    <defName>PhobosSkyDanger_Sites</defName>
+    <label>air defences</label>
+    <description>The missiles of towns, warned by radar stations.</description>
+    <workerClass>Phobos.Framework.Skies.SkyDanger_Sites</workerClass>
+  </Phobos.Framework.Skies.PhobosSkyDangerDef>
+
+  <Phobos.Framework.Skies.PhobosSkyDangerDef>
+    <defName>PhobosSkyDanger_Camps</defName>
+    <label>armed camps</label>
+    <description>Camps and outposts of enemies close under the way.</description>
+    <workerClass>Phobos.Framework.Skies.SkyDanger_Camps</workerClass>
+    <reachTiles>1.2</reachTiles>
+    <chance>0.1</chance>
+  </Phobos.Framework.Skies.PhobosSkyDangerDef>
+
+  <!-- A radar station that the player knows of: the game's own guarded outpost, and a radar beside it. -->
+  <WorldObjectDef ParentName="Site">
+    <defName>PhobosSky_WatchStation</defName>
+    <label>radar station</label>
+    <worldObjectClass>Phobos.Framework.Skies.WorldObject_PhobosWatchStation</worldObjectClass>
+  </WorldObjectDef>
+
+  <SitePartDef>
+    <defName>PhobosSky_WatchStation</defName>
+    <label>radar station</label>
+    <description>A faction's radar on high ground, with people to guard it. While it stands, that faction's missiles for a long way around are warned of what flies there.</description>
+    <workerClass>SitePartWorker_Outpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>Phobos/Framework/World/RadarStation</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>Attack {0}</approachOrderString>
+    <approachingReportString>Attacking {0}.</approachingReportString>
+    <arrivedLetter>A radar stands beside the buildings. Destroy it, and the missiles it warns see far less.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <minThreatPoints>300</minThreatPoints>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>PhobosSky_WatchStation</defName>
+    <linkWithSite>PhobosSky_WatchStation</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_Outpost"/>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>PhobosSky_WatchStationPower</defName>
+    <linkWithSite>PhobosSky_WatchStation</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power"/>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>PhobosSky_WatchStationRadar</defName>
+    <linkWithSite>PhobosSky_WatchStation</linkWithSite>
+    <order>402</order>
+    <genStep Class="Phobos.Framework.Skies.GenStep_PhobosWatchRadar">
+      <radar>PhobosSky_WatchRadar</radar>
+    </genStep>
+  </GenStepDef>
+
+  <!-- The radar itself. Its picture is the game's own long-range scanner, so it needs no expansion and no picture of ours. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosSky_WatchRadar</defName>
+    <label>watch radar</label>
+    <description>A radar that looks far out and warns its side's missiles. Nobody but its own people can use it.</description>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <size>(3,3)</size>
+    <rotatable>true</rotatable>
+    <canOverlapZones>false</canOverlapZones>
+    <graphicData>
+      <texPath>Things/Building/Misc/LongRangeMineralScanner</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(4,4)</drawSize>
+      <shadowData>
+        <volume>(1.4, 0.4, 1.4)</volume>
+        <offset>(0, 0, -0.1)</offset>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <killedLeavings>
+      <ChunkSlagSteel>2</ChunkSlagSteel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </killedLeavings>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <comps>
+      <li Class="Phobos.Framework.Skies.CompProperties_PhobosWatchRadar"/>
+    </comps>
+  </ThingDef>
+</Defs>

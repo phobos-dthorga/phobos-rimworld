@@ -24,6 +24,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.211.0] - 2026-12-05 - Draft
+
+Needs Framework 0.458.0. Not yet tested in game (rows 1754 and 1755).
+
+### Added
+
+- **By radio too, they say who may shoot at them on the way**, and you choose whether they go straight or round, before they read your list back. It is there only with D'thorga Framework's new setting on, **Help from other factions can be shot down on its way**, which is off to start. It counts from the town you are talking to, so another town may have a clear way.
+
 ## [0.210.0] - 2026-12-05 - Draft
 
 What a power line means to the radio. Needs D'thorga Framework 0.457.0. Not yet tested in game (rows 1691 to 1695 of the test pass). **No setting is new or changed.**

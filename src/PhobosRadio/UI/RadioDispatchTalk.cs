@@ -28,11 +28,11 @@ public sealed class RadioDispatchTalk : DispatchTalk
 
     protected override IEnumerable<DiaOption> Lines(DispatchPage page, DispatchOffer offer, Func<DiaNode> back)
     {
-        yield return new DiaOption(offer.Option(Price(offer.Goodwill))) { linkLateBind = () => Answer(page, offer, false, back) };
+        yield return new DiaOption(offer.Option(Price(offer.Goodwill))) { linkLateBind = () => ByWay(offer, back, chosen => Answer(page, chosen, false, back)) };
         if (RadioFavours.Owed(faction) is > 0 and var owed)
             yield return new DiaOption("PhobosRadioDispatch_AsFavour".Translate(offer.Says.Named("WHAT"),
                 RadioDispatches.PriceWithFavour(link, offer.Goodwill).Named("GOODWILL"), owed.Named("OWED")).Resolve())
-            { linkLateBind = () => Answer(page, offer, true, back) };
+            { linkLateBind = () => ByWay(offer, back, chosen => Answer(page, chosen, true, back)) };
     }
 
     /// <summary>On a good line, by Morse and by digital they have it as it was asked; on a weak voice line they read it back first.</summary>

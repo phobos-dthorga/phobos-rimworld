@@ -21,6 +21,9 @@ public static class DispatchRule
     /// <summary>Ticks to make ready before they set out: a game hour (authored).</summary>
     public const int SetOutTicks = 2500;
 
+    /// <summary>Ticks a tile where a kind of dispatch names none of its own (authored): about 720 km/h at the game's own hour, a fast transport.</summary>
+    public const int UsualTicksPerTile = 100;
+
     /// <summary>
     /// The goodwill for goods worth <paramref name="silver"/>: a point for every <paramref name="silverPerPoint"/>, never under <paramref name="least"/> nor over
     /// <paramref name="most"/>, and then the share this faction asks (an ally less), one point at the least.

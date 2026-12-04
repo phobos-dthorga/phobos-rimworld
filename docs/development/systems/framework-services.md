@@ -217,6 +217,9 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   towns' contracts, and settles who gets what (`PowerFlowRule`, game-free) when something changed and once a game hour. **`CaravanTravel`** answers whether a
   caravan or a convoy stands or travels, and sends either on. From 0.457.0: **`SiteBuild`** (`WorldMap/`), a place on the world map built in stages from what caravans
   bring, for the power places and the radio's radar sites; `PowerStations` and `PowerLineDangers`.
+- **The dangers of the air** (0.458.0, `Skies/`, [the record](../faction-dispatches.md#the-way-there-and-what-is-on-it)): `SkyWay` is a way across the world map, `Skies.Along` says what threatens
+  it, and `WorldComponent_PhobosSkies` holds the factions' radar stations and what the player knows of. `SkyRule` is the sum, game-free. **`StoryMercy`** (0.458.0, `Incidents/`) is the
+  storyteller's share in any chance of trouble that is not on its own list.
 - **`ItemFinder`** finds a tool a job needs, on the map or aboard a caravan; **`PackedThings`** lets a list of supplies name a
   building that packs up, found packed in storage or cargo. **`PawnGear`** (0.381.0) lists a comp's kind on what a pawn wears, then
   carries in their inventory (where a Combat Extended loadout puts kit), and names who carries a thing; **`PawnCommands`** adds a

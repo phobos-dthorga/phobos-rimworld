@@ -1,8 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Incidents;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Skies;
 using Phobos.Framework.WorldMap;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Phobos.Framework.Dispatches;
@@ -16,6 +19,8 @@ public enum DispatchFate
     LostOnWay,
     /// <summary>Somebody who came is at work there (Framework 0.454.0).</summary>
     Working,
+    /// <summary>They have done their work and are on their way home (Framework 0.458.0).</summary>
+    GoingHome,
 }
 
 /// <summary>
@@ -43,6 +48,9 @@ public sealed class DispatchOrder : IExposable
     /// <summary>Who comes to do the work, where somebody does (Framework 0.454.0); else only the goods come.</summary>
     public DispatchVisit? visit;
 
+    /// <summary>How they fly there and home, where they can be shot down on the way (Framework 0.458.0); null for one that gets through whatever is there.</summary>
+    public DispatchWay? way;
+
     /// <summary>What was asked for, in words.</summary>
     public string Says => def.Worker.What(key, goods);
 
@@ -63,6 +71,7 @@ public sealed class DispatchOrder : IExposable
         Scribe_Values.Look(ref fate, "fate");
         Scribe_Deep.Look(ref visit, "visit");
         visit?.Of(this);
+        Scribe_Deep.Look(ref way, "way");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         goods ??= new List<ThingDefCountClass>();
         goods.RemoveAll(g => g?.thingDef == null);
@@ -145,7 +154,7 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
         {
             visit = offer.Visit is { } plan ? new DispatchVisit(plan.Tasks, DispatchRule.Share(plan.Goodwill, offer.Goodwill), plan.LandAnyway) : null,
             def = offer.Def, sender = ask.Sender, receiver = ask.Receiver, target = offer.Target, key = offer.Key, goods = offer.Goods, goodwill = price, favour = favour,
-            asked = now, due = now + offer.DelayTicks,
+            asked = now, due = now + offer.DelayTicks, way = offer.Way ?? DispatchWays.Plain(offer),
         });
         if (Seen.Wants("dispatch.asked", null, offer.Key)) Seen.Note("dispatch.asked", null, offer.Def.defName + " of " + ask.Sender.Name, offer.Key);
         return true;
@@ -174,11 +183,48 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
         if (orders.Count == 0 || Find.TickManager.TicksGame is var now && now % LookTicks != 0) return;
         foreach (DispatchOrder order in orders.ToList())
         {
-            if (order.due > now) continue;
-            if (order.fate != DispatchFate.Working) Arrive(order, now);
-            else if (order.visit?.Look() != false) order.fate = DispatchFate.Arrived;
-            if (order.fate is not (DispatchFate.OnItsWay or DispatchFate.Working)) orders.Remove(order);
+            if (order.fate == DispatchFate.GoingHome)
+            {
+                if (order.way!.Home(order, now, out var onTheWayHome)) order.fate = DispatchFate.Arrived;
+                if (onTheWayHome is { } homeward) Lost(order, homeward.Threat, homeward.Way);
+            }
+            else if (order.fate == DispatchFate.OnItsWay && order.way?.Out(order, now) is { } outward) Lost(order, outward.Threat, outward.Way);
+            else if (order.due > now) continue;
+            else if (order.fate != DispatchFate.Working) Arrive(order, now);
+            else if (order.visit?.Look() != false) Leave(order, now);
+            if (order.fate is not (DispatchFate.OnItsWay or DispatchFate.Working or DispatchFate.GoingHome)) orders.Remove(order);
         }
+    }
+
+    /// <summary>A visit is over: they are on their way home, if anything is left of it.</summary>
+    static void Leave(DispatchOrder order, int now)
+    {
+        order.fate = DispatchFate.Arrived;
+        if (order.way == null || order.visit is not { WentHome: true } || order.target.Tile is not { Valid: true } tile || !WorldPlaces.OnSurface(tile)) return;
+        order.fate = DispatchFate.GoingHome;
+        order.way.SetOff(order, tile, now);
+    }
+
+    /// <summary>Shot down on the way there, or home (Framework 0.458.0, FD20). What was paid is gone with it; where the player knew of the danger and sent them straight, it is held against them.</summary>
+    static void Lost(DispatchOrder order, SkyThreat threat, SkyWay way)
+    {
+        bool homeward = order.fate != DispatchFate.OnItsWay;
+        order.fate = DispatchFate.LostOnWay;
+        if (threat.Site is { } site) WorldComponent_PhobosSkies.Current?.Learn(site, "fired");
+        if (!order.receiver.IsPlayer) return;
+        StoryMercy.Note();
+        PlanetTile tile = way.TileAt(threat.Share);
+        string text = (homeward ? "PhobosDispatch_LostHomeward" : "PhobosDispatch_LostOnWay").Translate(order.sender.Name.Named("FACTION"), order.Says.Named("WHAT"),
+            WorldPlaces.Describe(tile).Named("PLACE"), threat.Says.Named("SITE")).Resolve();
+        if (threat.Mistake) text += " " + "PhobosDispatch_LostByMistake".Translate().Resolve();
+        int loss = order.way is { Knew: true } ? order.def.lostRideGoodwill : 0;
+        if (loss > 0 && !order.sender.HostileTo(order.receiver))
+        {
+            order.receiver.TryAffectGoodwillWith(order.sender, -loss, canSendMessage: false, canSendHostilityLetter: true);
+            text += "\n\n" + "PhobosDispatch_LostBlame".Translate(loss.Named("GOODWILL")).Resolve();
+        }
+        Find.LetterStack.ReceiveLetter("PhobosDispatch_LostLabel".Translate(), text, LetterDefOf.NegativeEvent, new LookTargets(new GlobalTargetInfo(tile)), order.sender);
+        Seen.Note("dispatch.lost-on-way", null, order.Says, homeward ? "home" : "out");
     }
 
     static void Arrive(DispatchOrder order, int now)
@@ -295,6 +341,20 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
         Seen.Note("dispatch.turned-back", null, order.def.defName, variant);
     }
 
+    /// <summary>For trying it: every flight on its way is shot down by the site nearest its way, whatever the settings and the chances. Returns how many.</summary>
+    internal int DevShootDown()
+    {
+        int lost = 0;
+        foreach (DispatchOrder order in orders.ToList())
+        {
+            if (order.fate is not (DispatchFate.OnItsWay or DispatchFate.GoingHome) || DispatchWays.DevLoss(order) is not { } loss) continue;
+            Lost(order, loss.Threat, loss.Way);
+            orders.Remove(order);
+            lost++;
+        }
+        return lost;
+    }
+
     public override void ExposeData()
     {
         Scribe_Collections.Look(ref orders, "PhobosDispatch_Orders", LookMode.Deep);
@@ -303,7 +363,7 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         orders ??= new List<DispatchOrder>();
         // A kind or a target whose mod is gone, or a faction that is: nothing can come of it.
-        orders.RemoveAll(o => o?.def == null || o.sender == null || o.receiver == null || o.target == null);
+        orders.RemoveAll(o => o?.def == null || o.sender == null || o.receiver == null || o.target == null || o.fate == DispatchFate.GoingHome && o.way == null);
         asked ??= new List<DispatchAsked>();
         asked.RemoveAll(a => a?.def == null || a.faction == null);
     }

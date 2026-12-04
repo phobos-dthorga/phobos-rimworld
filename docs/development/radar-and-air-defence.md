@@ -165,7 +165,7 @@ rain at the radar's tile. A contact on a map is checked in cells, where only wal
 
 **Other factions' ordinary flights and their missiles at each other**, for RD8 and RD9 to show, are designed in [a living region](living-region.md#b-traffic-in-the-air) (4 Dec 2026). Our own air defence must then leave the ones that mean no harm alone.
 
-**Helpers on their way to you**, whom RD14's enemy batteries could shoot down, are designed in [dispatches](faction-dispatches.md#designed-not-built) (FD20, FD22; 4 Dec 2026; not built).
+**Helpers on their way to you** can be shot down by enemies of theirs, with a setting that is off to start: the sites on the world map are built in D'thorga Framework 0.458.0 ([the way there](faction-dispatches.md#the-way-there-and-what-is-on-it), FD20 and FD24). **RD14's batteries on the world map are these same sites**; what they do to your own aircraft comes next.
 
 ## Part 3: our own air defence
 

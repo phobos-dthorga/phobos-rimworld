@@ -238,7 +238,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Radio mail](radio-mail.md) (4 Dec 2026): inbox, postmarks, mail that waits and crosses by HF. All 6 slices built (0.197.0), untested.
 - [A laptop, a pocket terminal and a phone](radio-pocket-computers.md) (4 Dec 2026): mail in the wild, text for people, cells. Design only.
 - [A radio station for music and talk](radio-broadcast-station.md) (4 Dec 2026): hosts, tapes, fans, crews, towns; BR1 to BR49. Design only.
-- [Dispatches](faction-dispatches.md) (4 Dec 2026): help and goods from other factions, rescue from a breakdown; FD1 to FD24. The rescue is built, untested.
+- [Dispatches](faction-dispatches.md) (5 Dec 2026): help from other factions, and dangers on its way; FD1 to FD24. Built but for FD21, half FD22.
 - [A living region](living-region.md) (4 Dec 2026): towns' own radios, air traffic, crossfire, the storyteller. Slices 1 and 2 built (0.208.0), untested.
 
 ## Art and sound

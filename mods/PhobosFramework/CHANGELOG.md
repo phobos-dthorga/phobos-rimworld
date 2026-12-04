@@ -20,6 +20,24 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.458.0] - 2026-12-05 - Draft
+
+Help from other factions can be shot down on its way, on the owner's word ("Go ahead and build FD20 to FD24"): the first of three steps. Every reach, chance and time is authored by the agent, for the owner to revise. Not yet tested in game (rows 1751 to 1761 of the test pass). **Two settings are new, both off to start**, on the General page under **Flights over the world map**: **Help from other factions can be shot down on its way**, and under it **Air defences sometimes fire at friends by mistake**. With both off nothing changes.
+
+### Added
+
+- **Other factions have air defences on the world map**: missiles at some of their larger towns, reaching about 40, 90 or 150 km, and radar stations on high ground that warn them. Their enemies' flights are what they shoot at, so whom you ask for help, and from where, now matters.
+- **You are told before you pay.** Whoever you ask names who may shoot at them and the chance that they are lost. Where it helps much, they offer to **go round**, which takes longer. Anybody you can ask for anything has this, at a console and by radio: supply drops, parts and mechanics, who can be lost on their way home as well.
+- **If they are lost**, a letter says where, and who fired. What you paid is gone, and if you knew of the danger and sent them straight it costs 15 goodwill more.
+- **You find out where the sites are**: when somebody names one, when a caravan or colony of yours is within two tiles, or when it fires. A town's missiles are then in its text, with a ring for their reach.
+- **A radar station can be attacked.** Destroy its radar, and that faction's missiles around it reach less far and hit half as often, until they put up another somewhere else in about 60 days.
+- **The storyteller has its say.** A loss is followed by some days without another, the chance falls for a colony that has had a bad time, and a difficulty without large threats has none of it.
+- **Factions that are no enemy can shoot by mistake**, with the second setting on: a twentieth of the chance.
+
+### For modders
+
+- **A new kind of air defence is a Def** (PhobosSkySiteDef), and a new sort of danger to what flies a Def and a class (PhobosSkyDangerDef, SkyDanger). Skies answers for any way across the world map, and StoryMercy gives the storyteller's share for any trouble that is not an incident. They are on the dispatches page of the modders' documentation (docs/modding/dispatches.md).
+
 ## [0.457.0] - 2026-12-05 - Draft
 
 Power lines across the world map: the second of two parts, on the owner's word. Every price, output, distance and chance is authored by the agent, for the owner to revise. Not yet tested in game (rows 1678 to 1690 of the test pass). **Three settings are new, all off to start**, on the General page under **Power lines**: **Fallen power lines start fires**, **Enemies cut power lines** and **Enemies tap power lines**. **Power lines wear, and storms bring them down** now also covers power places and the hum on distant radio.

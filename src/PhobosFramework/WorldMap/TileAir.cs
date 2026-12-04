@@ -89,6 +89,21 @@ public static class TileAir
         return next;
     }
 
+    /// <summary>The surface tile beneath a direction from the planet's middle (Framework 0.458.0), walked to from a surface tile near it or on the way there: the game's own search measures
+    /// every tile of the planet.</summary>
+    public static PlanetTile Beneath(PlanetTile from, Vector3 direction)
+    {
+        WorldGrid grid = Find.WorldGrid;
+        Vector3 ground = direction.normalized * grid.Surface.Radius;
+        for (int step = 0; step < MaxWalkTiles; step++)
+        {
+            PlanetTile next = StepToward(grid, from, ground, neighbours);
+            if (next == from) break;
+            from = next;
+        }
+        return from;
+    }
+
     /// <summary>The highest ground among tiles <paramref name="first"/> to <paramref name="last"/> of a walk, both included: of any kind, and
     /// mountainous (NaN for none).</summary>
     public static void Highest(IReadOnlyList<PlanetTile> tiles, int first, int last, out float highestMetres, out float highestMountainousMetres)

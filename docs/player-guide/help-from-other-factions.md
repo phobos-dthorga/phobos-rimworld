@@ -98,6 +98,32 @@ vehicle's radio, a hand-held or a convoy on the road. The same lines are on the 
 - **A [favour they owe you](radio.md#favours-owed-to-you) pays up to 12 goodwill**: it is the second line under each offer. The comms
   console does not know of favours.
 
+## If somebody on the way shoots at them
+
+**Off to start: turn on Help from other factions can be shot down on its way** if you want it. Then enemies *of those who help you* may hit
+them on the way to you, and a mechanic on the way home as well.
+
+- **They tell you before anything is paid**: who may shoot, where, and the chance that they are lost.
+- **You choose the way.** **Go round** takes longer and is safer; it is offered only where it helps much. **Go straight there** is quicker.
+- **If they are lost, so is what you paid.** If you knew and sent them straight, it costs 15 goodwill more.
+- **Whom you ask matters**: their enemies are not yours, and another faction may have a clear way. By radio it counts from the town you talk to.
+- **It does not pile up.** After a loss there is some days' peace, and the storyteller is kinder to a colony that has had a bad time. A peaceful
+  difficulty has none of it.
+
+### Missiles and radar stations on the world map
+
+| What | Where | What it does |
+| --- | --- | --- |
+| **Short-range missiles** | Some towns | Reach about 40 km |
+| **Medium-range missiles** | Some large towns and cities | Reach about 90 km |
+| **Long-range missiles** | Half the cities | Reach about 150 km |
+| **Radar station** | On high ground away from towns; not every faction has one | No missiles. It **warns its faction's missiles** within about 300 km: they reach further and hit more often |
+
+- **You find out about them**: when somebody you ask names one, when a caravan or a colony is within 2 tiles, or when it fires. A town's missiles
+  are then in the town's own text with a ring for their reach, and a radar station comes onto the map.
+- **A radar station can be attacked.** Destroy the radar that stands by the buildings. If you leave it standing, the station is still there
+  afterwards. They put up another somewhere else in about 60 days.
+
 ## How it comes down
 
 | Where it is | With Vehicle Framework | Without it |
@@ -116,12 +142,14 @@ goodwill, once a day for each ally. How it comes down is the same as above, but 
 
 ## The settings
 
-Both are on the General page of **D'thorga Framework**'s settings, under **Other factions**.
+They are on the General page of **D'thorga Framework**'s settings, under **Other factions** and **Flights over the world map**.
 
 | Setting | What it does | To start |
 | --- | --- | --- |
 | **Other factions can be asked to help with a breakdown** | Off, the offer does not appear, and help already on its way still comes. Supply drops are not part of it | On |
 | **A mechanic may land and work beside it** (under it) | Off, they only bring the parts. Somebody already here finishes | On |
+| **Help from other factions can be shot down on its way** | Enemies of those who help you may hit them on the way. Off, everything you ask for gets through | **Off** |
+| **Air defences sometimes fire at friends by mistake** (under it) | Factions that are no enemy of a flight have a small chance of shooting at it all the same | **Off** |
 
 ## Tested in game
 

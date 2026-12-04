@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -13,7 +14,23 @@ namespace Phobos.Framework.Dispatches;
 /// <param name="Home">The colony it is for, or null with none: something of theirs that is stuck can still be helped (Framework 0.453.0).</param>
 /// <param name="Receiver">Whose colony it is.</param>
 /// <param name="From">Where they would set out from, or null for the nearest place of theirs.</param>
-public sealed record DispatchAsk(Faction Sender, Pawn? Asker, Map? Home, Faction Receiver, PlanetTile? From = null);
+public sealed record DispatchAsk(Faction Sender, Pawn? Asker, Map? Home, Faction Receiver, PlanetTile? From = null)
+{
+    /// <summary>Where they set out for a place: the town that was asked, or the nearest of theirs; Invalid with none on the same layer of the world.</summary>
+    public PlanetTile StartFor(PlanetTile to)
+    {
+        if (From is { } from) return from;
+        PlanetTile nearest = PlanetTile.Invalid;
+        float least = float.PositiveInfinity;
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (town.Faction != Sender || WorldPlaces.TilesApart(town.Tile, to) is var tiles && tiles >= least) continue;
+            nearest = town.Tile;
+            least = tiles;
+        }
+        return nearest;
+    }
+}
 
 /// <summary>One thing a faction would send, with its price: plain data, shown by a console, a radio call or anything else in its own way.</summary>
 public sealed record DispatchOffer(PhobosDispatchDef Def, DispatchAsk Ask, string Key, string Label, int Goodwill, List<ThingDefCountClass> Goods,
@@ -24,6 +41,9 @@ public sealed record DispatchOffer(PhobosDispatchDef Def, DispatchAsk Ask, strin
 
     /// <summary>Who would come to do the work, where somebody would (Framework 0.454.0).</summary>
     public DispatchVisitPlan? Visit { get; init; }
+
+    /// <summary>How they fly there, once that is chosen (Framework 0.458.0); null for straight there with nothing said.</summary>
+    public DispatchWay? Way { get; init; }
 
     /// <summary>What it would bring, in words (Framework 0.453.0): as it is asked for, and as it is read back.</summary>
     public string Says => Def.Worker.What(Key, Goods);

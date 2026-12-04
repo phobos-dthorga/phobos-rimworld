@@ -1,6 +1,6 @@
 # Dispatches: help and goods sent by another faction (4 Dec 2026)
 
-**Status (5 Dec 2026):** designed, with the owner's answers in, and built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. The core and supply drops on it (FD2 to FD4, FD6, FD7) are built in Framework 0.448.0, not yet tested in game (rows 543 and 1603 to 1607). Parts and fuel for a grounded gravship (FD5, and FD8 for gravships) are built in Framework 0.449.0, not yet tested in game (rows 1608 to 1614). The same for vehicles, aircraft and convoys (FD8) is built in Framework 0.452.0, not yet tested in game (rows 1615 to 1620). Asking by radio (FD9) is built in Radio Framework 0.204.0 with Framework 0.453.0, not yet tested in game (rows 731 and 1621 to 1625). The mechanic who comes, and danger (FD10, FD11), are built in Framework 0.454.0, not yet tested in game (rows 1619 and 1626 to 1637). Work for a convoy on the road (FD12) is built in Framework 0.456.0, not yet tested in game (rows 1638 to 1640). **The rescue is whole; FD20 to FD24 are designed only.**
+**Status (5 Dec 2026):** designed, with the owner's answers in, and built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. The core and supply drops on it (FD2 to FD4, FD6, FD7) are built in Framework 0.448.0, not yet tested in game (rows 543 and 1603 to 1607). Parts and fuel for a grounded gravship (FD5, and FD8 for gravships) are built in Framework 0.449.0, not yet tested in game (rows 1608 to 1614). The same for vehicles, aircraft and convoys (FD8) is built in Framework 0.452.0, not yet tested in game (rows 1615 to 1620). Asking by radio (FD9) is built in Radio Framework 0.204.0 with Framework 0.453.0, not yet tested in game (rows 731 and 1621 to 1625). The mechanic who comes, and danger (FD10, FD11), are built in Framework 0.454.0, not yet tested in game (rows 1619 and 1626 to 1637). Work for a convoy on the road (FD12) is built in Framework 0.456.0, not yet tested in game (rows 1638 to 1640). **The way there (FD20, FD23, FD24, and the other factions' half of FD22) is built in Framework 0.458.0 with Radio Framework 0.211.0**, not yet tested in game (rows 1751 to 1761); the crash site (FD21) and the rest of FD22 are next.
 
 **Where it came from.** A colonist beside a broken-down Hind looked stuck on the radio. He was keying a call by Morse, and nothing showed it. The owner then asked: "when you have a broken down vehicle, aircraft, etc. and no option for fixing it any other way and therefore getting back home, is that you request help from a friendly faction for maybe at the cost of some goodwill", who "come in with their own vehicle, aircraft, etc. with the needed replacement parts that have been communicated over said radio line, and either you or the friendly then does the fix". [O]
 
@@ -13,7 +13,7 @@
 - **Any comms console can ask, a gravship's too, and any radio call.** The owner: "this opens up opportunities for those wanting to just work with Gravships and these features." [O] So it works with the game and Odyssey alone.
 - **It costs goodwill, by what the parts are worth.** No silver. A clear radio line is cheaper, and a favour owed pays. [O]
 - **If enemies are near, they say so and you choose**: they land anyway, dearer, or drop the parts instead. [O]
-- **Helpers shot down on the way, friendly fire, the storyteller's part and other factions' radar sites are designed here and not built.** [O, "Record all, build rescue whole"]
+- **Helpers can be shot down on the way**, by enemies of theirs, where you turn that on. They tell you first, and can go round. [O; see [the way there](#the-way-there-and-what-is-on-it)]
 
 ## The owner's answers (question cards, 4 Dec 2026)
 
@@ -169,7 +169,7 @@ Read in the game, 4 Dec 2026 [C]:
 
 - **The same visit and the same tasks, with nobody to be seen**: a `PhobosCarrierDef` that goes to the road, and the order's own look every 250 ticks in place of a walking person. The convoy is stopped as they meet it, and its own text says what they do and how long it still takes.
 - **Moving on ends it**, or being caught up in something on a map. What is done stays done, and a letter says what is left.
-- **No danger is asked of the road**: nothing there is known to be near until FD20.
+- **No danger is asked of the road**: what may wait on the way there is [its own question](#the-way-there-and-what-is-on-it) (FD20).
 
 ## The price
 
@@ -186,13 +186,77 @@ All [A], for the owner to revise.
 
 **Who can be asked:** any faction that is not hostile, of industrial level or later.
 
+## The way there, and what is on it
+
+**As built in Framework 0.458.0 with Radio Framework 0.211.0** (FD20, FD23, FD24, and FD22 for other factions' mistakes). Not yet tested in game.
+
+### The owner's answers (question cards and messages, 5 Dec 2026)
+
+| Question | Options offered | Answer |
+| --- | --- | --- |
+| Where do radar sites stand? | Towns and own stations · Towns only · Own stations only | **Towns and own stations**: bigger towns have radar and missiles, some factions also keep lone stations on high ground. Knocking one out makes that faction's missiles see far less there |
+| How do you come to know of them? | You find out · All shown at once · You find out, with a setting | **You find out**: a faction names it when asked for help, your radar or aircraft picks it up, you travel close by, or it fires at somebody |
+| Are they a danger to your own aircraft? | Yes, own setting, off · Only friendly mistakes · Not yet, only helpers | **Yes, with its own setting, off** (the third step below) |
+| Do enemies go to a crash site too? | Sometimes, own setting · Never · Always | **Sometimes, with its own setting, off** (the second step below) |
+
+- **"They should probably have a more simplified version of their sim code ... for performance reasons."** [O] So a site is a few figures, asked only when a flight is looked at.
+- **"Perhaps we can have the full sim code for an NPC RADAR come in effect as you approach them?"** [O] Agreed: the simple sum for everybody's flights, and the radio's own radar sum for your aircraft near a site (the third step below).
+
+### The parts
+
+| Part | What it is | How something new joins |
+| --- | --- | --- |
+| `SkyWay` | A way across the world map, straight or round by one place, with who flies it, how high, and how large a radar sees it | Anything may make one and ask |
+| `PhobosSkySiteDef` | A kind of air defence: missiles at towns, or a station on its own | **A Def, no code** |
+| `PhobosSkyDangerDef` with a `SkyDanger` | A sort of danger to what flies; every one is asked about every way | A Def and a class |
+| `Skies` | What threatens a way, the chance it has, flying it once, and the safest way round | |
+| `DispatchWay` | A dispatch's way, saved with its order. **Any kind of dispatch has it**, another mod's too | `flightMetres` and `flightSquareMetres` on its Def |
+| `StoryMercy` | The storyteller's say in trouble that does not come from its own list | Ask `Share()`, tell `Note()` |
+
+### What the player meets
+
+1. **You ask for something, and they know of a danger.** They name each site with its chance, and the chance altogether. Then: **go round** (safer, longer), **go straight**, or go back.
+2. **Going round is offered only where it is clearly safer** [A]: at least a third less, and at least 3 in 100.
+3. **A loss is looked at once on the way there, and once on the way home** for somebody who came to work. A letter says where, and who fired.
+4. **What was paid is gone.** Where you knew and sent them straight, it costs the same goodwill as a ride lost among enemies, 15.
+5. **The chance you are told is the one they have.** The storyteller's share is saved with the order.
+
+### The sums, and the figures [A, for the owner to revise]
+
+| Site | Where | Missiles reach | Own radar | Chance straight over it |
+| --- | --- | --- | --- | --- |
+| Short-range missiles | Two in five of small and large towns | 1.4 tiles, 42 km | 3 tiles | 25% |
+| Medium-range missiles | About one in three large towns and cities | 3 tiles, 90 km | 5 tiles | 35% |
+| Long-range missiles | Half the cities | 5 tiles, 150 km | 9 tiles | 45% |
+| Radar station | Three factions in five keep one for each 8 towns, 3 at the most, on the highest ground 3 to 7 tiles from a town | None | 10 tiles, 300 km | Warns its side's missiles |
+| An enemy camp or outpost | Wherever the game or a mod puts one | 1.2 tiles | None | 10% |
+
+- **Seen:** by the fourth root of size, as the radar equation has it, and never past the radar horizon, 4.12 times the two heights' square roots in metres, in kilometres. A dispatch flies at 1,000 m and is as large as a helicopter, 10 m².
+- **Not warned by a station:** three quarters of the reach, and half the chance.
+- **The chance falls** to half of it at the edge of the reach. All together never more than 80%.
+- **Where towns have what** is drawn from each town's own number, so nothing is saved for it, and the same town keeps the same.
+- **A mistake by a faction that is no enemy** has a twentieth of the chance, with its own setting on.
+- **The storyteller:** nothing where the difficulty has no large threats, and nothing within the storyteller's own least days between two of them (2 where it says none). The chance is multiplied by the difficulty's scale of threats, 1.25 at the most, and by the game's own figure for how the colony has fared, which falls after losses. A long peace never raises it.
+
+### What a station is
+
+- **You cannot see it until you know of it.** Then it stands on the world map with a ring for how far it warns, and you can attack it: the game's own guarded outpost with a radar beside it.
+- **The radar is what counts.** Destroyed, a letter says so, and that faction's missiles there are no longer warned by it. They put up another somewhere else in 60 days [A], and you find out again.
+- **A town's missiles** are in the town's own text once known, with a ring for their reach.
+
+### What it costs to run
+
+- **Every setting off: nothing.** No site is worked out or put down.
+- **On:** one look each game hour at the sites the player's caravans and colonies are near. A way is one sum for each site, some hundreds in a full world; the list is made again at most once an hour. Nothing runs for a site between flights.
+
 ## Risk and settings
 
 | Behaviour | What can be lost | Grade | Setting |
 | --- | --- | --- | --- |
 | Asking for a rescue at all | Goodwill, by your own choice, with the price shown | Low | **On** |
 | A mechanic lands and works beside it | Goodwill, their people and their aircraft, by your own choice and with a warning | Moderate | **On** |
-| Helpers shot down on the way (not built) | The help you paid for, and lives you asked for | High | Off, when built |
+| Help from other factions can be shot down on its way | The help you paid for, and lives you asked for; told first, with a way round where there is one | High | **Off** |
+| Air defences sometimes fire at friends by mistake | The same, by nobody's choice | High | **Off** |
 
 **Cost to run:** nothing with no order; one short list every 250 ticks with one. What is stuck, the danger and a landing spot are worked out only when an offer opens or on arrival.
 
@@ -200,15 +264,15 @@ All [A], for the owner to revise.
 
 The rescuers' aircraft is another faction's vehicle, crewed by its people, as a raid's or a supply drop's is. The core never asks whose a target is, so a dispatch between two other factions is only an order with a start, an end and two times. Offers to the player cover what the player owns.
 
-## Designed, not built
+## The dangers of the way, row by row
 
-| Row | What | Answers |
-| --- | --- | --- |
-| FD20 | **Shot down on the way** [O]: each leg of any dispatch asks whoever listens whether it gets through: enemy batteries ([RD14](radar-and-air-defence.md)), raiders near the spot. So it holds for supply drops, doctors and other factions' flights alike | **Lets** your own radar and air defence clear a path for them. **Changes** whom you ask, and from which side they come. **Noticed by** the faction that lost people. High risk: off |
-| FD21 | **The mirror** [A]: a helper who comes down is a flight in trouble (LR10), and you can be the one who comes | **Lets** you repay it in kind. **Noticed by** that faction, warmly |
-| FD22 | **Friendly fire** [O, "a small chance"]: both ways, less with identification gear and with somebody at the radio | **Changes** what your guns may do by themselves while friends are due |
-| FD23 | **The storyteller's part** [O]: it decides when trouble on the way is allowed, and is kinder after a disaster (LR17, LR18) | **Stops** it from piling on |
-| FD24 | **Other factions' radar sites** [O, "if performance allows"]: places on the world map, asked only when a flight passes; nothing runs in between | **Lets** a route round them be worth planning |
+| Row | What | Answers | State |
+| --- | --- | --- | --- |
+| FD20 | **Shot down on the way** [O]: each leg of any dispatch asks every sort of danger whether it gets through, so it holds for supply drops, doctors and other factions' flights alike | **Lets** you choose whom you ask, and by which way they come. **Changes** which friends are worth having. **Noticed by** the faction that lost people. High risk: off | **Built**, 0.458.0 |
+| FD21 | **The mirror** [A]: a helper who comes down is a flight in trouble (LR10), and you can be the one who comes | **Lets** you repay it in kind. **Noticed by** that faction, warmly | Not built |
+| FD22 | **Friendly fire** [O, "a small chance"]: both ways, less with identification gear and with somebody at the radio | **Changes** what your guns may do by themselves while friends are due | **Other factions' mistakes are built**, 0.458.0; your own batteries' are not |
+| FD23 | **The storyteller's part** [O]: it decides when trouble on the way is allowed, and is kinder after a disaster (LR17, LR18) | **Stops** it from piling on | **Built**, 0.458.0 (`StoryMercy`) |
+| FD24 | **Other factions' radar sites** [O, "if performance allows"]: places on the world map, asked only when a flight passes; nothing runs in between | **Lets** a route round them be worth planning, and a station be worth attacking | **Built**, 0.458.0; the radio's full sum near your own aircraft is not |
 
 ## The order it is built in
 
@@ -222,6 +286,9 @@ The rescuers' aircraft is another faction's vehicle, crewed by its people, as a 
 | 6 | By radio (FD9), and the player guide | Built, Radio 0.204.0 with Framework 0.453.0 |
 | 7 | The visitor and danger (FD10, FD11), and the second setting | Built, Framework 0.454.0 |
 | 8 | A convoy on the road (FD12), and [the page for other modders](../modding/dispatches.md) | Built, Framework 0.456.0 |
+| 9 | The way there: dangers, sites, the storyteller's part, the way round (FD20, FD23, FD24, and other factions' mistakes of FD22) | Built, Framework 0.458.0 with Radio 0.211.0 |
+| 10 | The crash site, and enemies who may go there (FD21) | Next |
+| 11 | Your own aircraft over enemy sites, the full radar sum near them, and your own batteries' mistakes (RD14's enemy batteries, FD22) | After it |
 
 ## Related records
 

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The other factions' air defences (Framework 0.458.0). {SITE} is what it is ("medium-range missiles"), or the whole of PhobosSky_SiteAtTown; {DISTANCE} a distance with its unit. -->
+  <PhobosFramework_SectionSkies>Flights over the world map</PhobosFramework_SectionSkies>
+  <PhobosFramework_SettingHelpersShotDown>Help from other factions can be shot down on its way</PhobosFramework_SettingHelpersShotDown>
+  <PhobosFramework_SettingHelpersShotDownDesc>Enemies of those who help you have missiles at their larger towns, and radar stations that warn them. Supply drops, parts and mechanics you ask for may then be lost on the way, with what you paid. You are told the danger first, and can have them go round it, which takes longer. The storyteller keeps it from piling up, and is kinder after losses. Off, everything you ask for gets through.</PhobosFramework_SettingHelpersShotDownDesc>
+  <PhobosFramework_SettingFriendlyFire>Air defences sometimes fire at friends by mistake</PhobosFramework_SettingFriendlyFire>
+  <PhobosFramework_SettingFriendlyFireDesc>Factions that are no enemy of a flight have a small chance of shooting at it all the same.</PhobosFramework_SettingFriendlyFireDesc>
+
+  <PhobosSky_SiteAtTown>{FACTION}'s {SITE} at {PLACE}</PhobosSky_SiteAtTown>
+  <PhobosSky_SiteAlone>{FACTION}'s {SITE} {PLACE}</PhobosSky_SiteAlone>
+  <PhobosSky_Learnt>You have found {SITE}.</PhobosSky_Learnt>
+  <PhobosSky_TownInspect>{SITE}, reaching {DISTANCE}</PhobosSky_TownInspect>
+  <PhobosSky_StationInspect>Its radar warns {FACTION}'s missiles within {DISTANCE}.</PhobosSky_StationInspect>
+  <PhobosSky_StationInspectDown>Its radar is destroyed, and {FACTION}'s missiles here are no longer warned.</PhobosSky_StationInspectDown>
+  <PhobosSky_StationDownLabel>Radar station destroyed</PhobosSky_StationDownLabel>
+  <PhobosSky_StationDown>{FACTION}'s radar is destroyed. Their missiles within {DISTANCE} of here are no longer warned by it: they reach less far and miss more often.\n\nThey will put up another somewhere else in about {TIME}.</PhobosSky_StationDown>
+</LanguageData>

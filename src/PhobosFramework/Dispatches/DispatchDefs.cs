@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Patching;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Skies;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -41,6 +42,9 @@ public class PhobosDispatchDef : Def
     /// <summary>What it costs more to have them land among enemies, and what is lost besides if what they came in is destroyed.</summary>
     public int dangerGoodwill = 10;
     public int lostRideGoodwill = 15;
+    /// <summary>How high it flies on its way, metres above the ground, and how large a radar sees it, square metres (Framework 0.458.0): what enemies of theirs on the way have to shoot at.</summary>
+    public float flightMetres = 1000f;
+    public float flightSquareMetres = 10f;
     /// <summary>The player's setting that keeps visitors away, as <see cref="setting"/>.</summary>
     public string visitorSetting = "";
     /// <summary>The player's setting that switches it off, by the name it is registered under (PatchFlags), read as a call opens. Empty for none.</summary>
@@ -93,11 +97,19 @@ public class PhobosDispatchDef : Def
     public int DelayFor(DispatchAsk ask, PlanetTile to)
     {
         if (ticksPerTile <= 0) return delayTicks.RandomInRange;
-        float tiles = ask.From is { } from
-            ? WorldPlaces.TilesApart(from, to)
-            : Find.WorldObjects.Settlements.Where(s => s.Faction == ask.Sender).Select(s => WorldPlaces.TilesApart(s.Tile, to)).DefaultIfEmpty(float.PositiveInfinity).Min();
-        return DispatchRule.JourneyTicks(tiles, ticksPerTile, delayTicks.min, delayTicks.max);
+        return DispatchRule.JourneyTicks(WorldPlaces.TilesApart(ask.StartFor(to), to), ticksPerTile, delayTicks.min, delayTicks.max);
     }
+
+    /// <summary>How long they are under way over so many tiles, in ticks: for the way home, which nobody waits for.</summary>
+    public int Journey(double tiles) => DispatchRule.JourneyTicks(tiles, TicksPerTile, delayTicks.min, delayTicks.max);
+
+    /// <summary>How much longer the way round takes than the straight one, both in tiles, in ticks (Framework 0.458.0).</summary>
+    public int Longer(double straight, double round) => (int)(Math.Max(0.0, round - straight) * TicksPerTile);
+
+    int TicksPerTile => ticksPerTile > 0 ? ticksPerTile : DispatchRule.UsualTicksPerTile;
+
+    /// <summary>What flies, as anybody on the way sees it.</summary>
+    public SkyTraveller Traveller(Faction sender) => new(sender, flightMetres, flightSquareMetres);
 
     public DispatchChoice? Choice(string key) => choices.Find(c => c.key == key);
 
@@ -105,6 +117,7 @@ public class PhobosDispatchDef : Def
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (!typeof(DispatchWorker).IsAssignableFrom(workerClass) || workerClass.IsAbstract) yield return "workerClass is not a DispatchWorker that can be made";
+        if (flightMetres <= 0f || flightSquareMetres <= 0f) yield return "flightMetres and flightSquareMetres must be above 0";
         if (goodwill < 0) yield return "goodwill must not be below 0";
         if (silverPerGoodwill > 0f && mostGoodwill < goodwill) yield return "mostGoodwill is below goodwill, the least it costs";
         if (workerClass == typeof(DispatchWorker_Choices) && choices.Count == 0) yield return "it offers nothing: it has no choices";

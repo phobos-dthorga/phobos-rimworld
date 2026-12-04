@@ -108,6 +108,9 @@ public sealed class DispatchVisit : IExposable
     /// <summary>How they come, for the letter.</summary>
     public string ArrivalText => carrier?.arrivalText ?? "";
 
+    /// <summary>Whether they set off home again by air (Framework 0.458.0).</summary>
+    public bool WentHome { get; private set; }
+
     /// <summary>What they came in, where it waits for them; null for one who walked.</summary>
     public Thing? Ride => ride;
 
@@ -278,6 +281,7 @@ public sealed class DispatchVisit : IExposable
             return false;
         }
         if (!stands) Seen.Note("dispatch.road-left", null, order.sender.Name);
+        WentHome = true;
         Finish(stands ? "" : "PhobosDispatch_VisitRoadLeft".Translate(order.sender.Name.Named("FACTION"), (order.target.Label ?? "").Named("THING")).Resolve() + "\n\n");
         stage = VisitStage.Over;
         return true;
@@ -333,6 +337,7 @@ public sealed class DispatchVisit : IExposable
     internal void Board()
     {
         if (ride == null || carrier == null || !carrier.Worker.Board(this)) return;
+        WentHome = true;
         stage = VisitStage.Over;
     }
 
@@ -450,6 +455,9 @@ public sealed class DispatchVisit : IExposable
         Scribe_Values.Look(ref downedSince, "downedSince", -1);
         Scribe_Values.Look(ref strandedSince, "strandedSince", -1);
         Scribe_Values.Look(ref worked, "worked");
+        bool wentHome = WentHome;
+        Scribe_Values.Look(ref wentHome, "wentHome");
+        WentHome = wentHome;
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         tasks ??= new List<DispatchTask>();
         tasks.RemoveAll(t => t == null);

@@ -25,7 +25,18 @@ public class DispatchTalk
     /// <summary>The lines an offer has on its page.</summary>
     protected virtual IEnumerable<DiaOption> Lines(DispatchPage page, DispatchOffer offer, Func<DiaNode> back)
     {
-        yield return new DiaOption(offer.Option(Price(offer.Goodwill))) { linkLateBind = () => Ask(page, offer) };
+        yield return new DiaOption(offer.Option(Price(offer.Goodwill))) { linkLateBind = () => ByWay(offer, back, chosen => Ask(page, chosen)) };
+    }
+
+    /// <summary>Where somebody on the way may shoot them down, they say so, and the player chooses the way (Framework 0.458.0); else it goes on at once.</summary>
+    protected DiaNode ByWay(DispatchOffer offer, Func<DiaNode> back, Func<DispatchOffer, DiaNode> next)
+    {
+        if (DispatchWays.For(offer) is not { } choice) return next(offer);
+        var node = new DiaNode(choice.Text);
+        if (choice.Round is { } round) node.options.Add(new DiaOption(choice.RoundLabel) { linkLateBind = () => next(round) });
+        node.options.Add(new DiaOption(choice.StraightLabel) { linkLateBind = () => next(choice.Straight) });
+        node.options.Add(GoBack(back));
+        return node;
     }
 
     /// <summary>Asks for it, and what they say to that.</summary>

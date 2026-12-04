@@ -87,6 +87,11 @@ public class FrameworkSettings : ModSettings
     public bool rescues = true;
     /// <summary>Whether a faction asked to help with a breakdown may send somebody who lands and works beside it (0.454.0).</summary>
     public bool rescueMechanics = true;
+    /// <summary>What other factions send when asked can be shot down on the way (Skies/; the owner, 4 and 5 Dec 2026; docs/development/faction-dispatches.md, FD20). Off by default: graded
+    /// high, as the help paid for and the lives of those who bring it can be lost.</summary>
+    public bool helpersShotDown;
+    /// <summary>Air defences fire now and then at somebody who is no enemy of theirs (Skies/; FD22, the owner's "a small chance"). Off by default: graded high, as it takes lives by nobody's choice.</summary>
+    public bool friendlyFire;
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
@@ -180,6 +185,8 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref quickCompLookups, "PhobosFramework_QuickCompLookups", true);
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
         Scribe_Values.Look(ref rescueMechanics, "PhobosFramework_RescueMechanics", true);
+        Scribe_Values.Look(ref helpersShotDown, "PhobosFramework_HelpersShotDown", false);
+        Scribe_Values.Look(ref friendlyFire, "PhobosFramework_FriendlyFire", false);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
@@ -204,7 +211,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.457.0";
+    public const string ModVersion = "0.458.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -333,6 +340,11 @@ public class FrameworkMod : SettingsBookMod
         const string mechanics = "a mechanic may land and work beside a breakdown";
         if (Settings.rescues && Settings.rescueMechanics) report.On(mechanics);
         else report.Off(mechanics, "setting");
+        const string shotDown = "what other factions send can be shot down on the way", mistakes = "air defences sometimes fire at friends";
+        if (Settings.helpersShotDown) report.On(shotDown);
+        else report.Off(shotDown, "setting");
+        if (Settings.friendlyFire && Skies.WorldComponent_PhobosSkies.InUse) report.On(mistakes);
+        else report.Off(mistakes, "setting");
         const string callHome = "drones called home while their power covers the walk";
         if (Settings.recallInTime) report.On(callHome + ": " + drones);
         else report.Off(callHome, "setting");
@@ -431,6 +443,15 @@ public class FrameworkMod : SettingsBookMod
         {
             list.Indent();
             list.Check("PhobosFramework_SettingRescueMechanics".Translate(), ref s.rescueMechanics, Defaults.rescueMechanics, "PhobosFramework_SettingRescueMechanicsDesc".Translate());
+            list.Outdent();
+        }
+
+        list.Section("PhobosFramework_SectionSkies".Translate());
+        list.Check("PhobosFramework_SettingHelpersShotDown".Translate(), ref s.helpersShotDown, Defaults.helpersShotDown, "PhobosFramework_SettingHelpersShotDownDesc".Translate());
+        if (s.helpersShotDown)
+        {
+            list.Indent();
+            list.Check("PhobosFramework_SettingFriendlyFire".Translate(), ref s.friendlyFire, Defaults.friendlyFire, "PhobosFramework_SettingFriendlyFireDesc".Translate());
             list.Outdent();
         }
 

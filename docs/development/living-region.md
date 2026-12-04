@@ -373,7 +373,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 
 ## Links with other records
 
-- **[Dispatches](faction-dispatches.md)** (4 Dec 2026): help and goods one faction sends another, with or without you at either end. What may happen to them on the way (FD20 to FD24) waits for the sky (LR6), a flight in trouble (LR10) and the storyteller (LR17, LR18) here.
+- **[Dispatches](faction-dispatches.md)** (4 Dec 2026): help and goods one faction sends another, with or without you at either end. What may happen to them on the way (FD20 to FD24) is built in part in Framework 0.458.0, for anything here that flies: the sites and the sums (`Skies`), and **the storyteller's say in trouble that is not on its own list (`StoryMercy`), which LR17 and LR18 should use**. [The way there](faction-dispatches.md#the-way-there-and-what-is-on-it).
 - **[The radio station](radio-broadcast-station.md)**: what towns hear, and who rings in.
 - **[Life on the air](radio-life-on-the-air.md#rn32-each-settlements-own-kit-built-radio-0770)** (RN32): towns' kits as they are.
 - **[Radar and air defence](radar-and-air-defence.md#part-2-what-a-radar-tells-the-colony)** (RD8, RD9): contacts, and friend or foe. Our own air defence, when it comes, must not shoot down the Thursday shuttle.

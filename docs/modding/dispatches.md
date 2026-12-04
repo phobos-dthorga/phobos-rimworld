@@ -121,6 +121,35 @@ public sealed class Task_ChargeWalker : DispatchTask
 Give it in `Tasks` of your `DispatchTrouble`, with the component in `WorkGoods`. How the visitor comes, walks, works, is shot at and leaves is not
 yours to write.
 
+## Dangers on the way
+
+**Anything that flies across the world map can ask whether it gets through** (0.458.0), and every kind of dispatch does: a kind of yours needs nothing
+for it. It happens only where the player has turned it on. The types are in `Phobos.Framework.Skies`.
+
+| Use | What it does |
+| --- | --- |
+| `flightMetres`, `flightSquareMetres` on a `PhobosDispatchDef` | How high it flies (1,000) and how large a radar sees it (10 m², a helicopter). Low or small is hit less |
+| `PhobosSkySiteDef` | **A kind of air defence, with no code**: `missileTiles`, `radarTiles`, `hitChance`, the tech levels, and either `townSizes` with `townChance`, or `townsForOne` for stations on their own. `warnsTiles` helps its side's missiles |
+| `PhobosSkyDangerDef` with a `SkyDanger` worker | A danger of your own (a storm, a blockade, a dragon): `Along(way)` gives a `SkyThreat` for each that the way passes, with its chance. `way.TilesFrom(tile, out share)` is how near it passes |
+| `Skies.Along(way, share)`, `Skies.Chance`, `Skies.Fly`, `Skies.Round` | For a flight of yours: what threatens it, the chance, flying it once, and the safest way round |
+| `StoryMercy.Share()` and `StoryMercy.Note()` (`Phobos.Framework.Incidents`) | The storyteller's say. Multiply any chance of trouble that is not an incident by the first; tell the second when it came to the player |
+
+A missile of your own at cities, whole:
+
+```xml
+<Phobos.Framework.Skies.PhobosSkySiteDef>
+  <defName>MyMod_HeavyMissiles</defName>
+  <label>heavy missiles</label>
+  <description>A spacer city's batteries.</description>
+  <minTechLevel>Spacer</minTechLevel>
+  <missileTiles>7</missileTiles>   <!-- about 210 km -->
+  <radarTiles>12</radarTiles>
+  <hitChance>0.5</hitChance>       <!-- straight over it, warned by a radar station -->
+  <townSizes><li>City</li></townSizes>
+  <townChance>0.25</townChance>
+</Phobos.Framework.Skies.PhobosSkySiteDef>
+```
+
 ## What you can rely on
 
 - **An order that finds no place, or no courier, waits two days** and then gives up: the goodwill returns and a letter says so.

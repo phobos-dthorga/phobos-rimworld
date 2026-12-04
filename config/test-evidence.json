@@ -5,6 +5,13 @@
   "rows": {
     "1702": ["patching.comp-lookups-checked"],
     "1704": ["patches.repair-stations-asked"],
+    "1753": [{"key": "sky.learnt", "variant": "dev"}],
+    "1754": {"parts": {"they warn you": ["dispatch.way-danger"], "a way round": ["dispatch.way-round"]}},
+    "1756": [{"key": "dispatch.lost-on-way", "variant": "out"}],
+    "1757": [{"key": "dispatch.lost-on-way", "variant": "home"}],
+    "1758": [{"key": "sky.learnt", "variant": "near"}],
+    "1761": ["sky.flown"],
+    "1759": {"parts": {"the radar stands there": ["sky.station-map"], "it is destroyed": ["sky.station-down"]}},
     "1661": [{"key": "framework.power-line", "variant": "planned"}],
     "1662": [{"key": "framework.power-line", "variant": "Lay"}],
     "1664": {"parts": {"agreed": [{"key": "framework.power-contract", "variant": "agreed"}], "it arrives": [{"key": "framework.power-contract", "variant": "started"}], "it is carried": [{"key": "framework.power-line", "variant": "carries", "expect": {"sent": "> 0", "arrives": "> 0"}}]}},

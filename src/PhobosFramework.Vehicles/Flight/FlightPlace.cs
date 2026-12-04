@@ -19,22 +19,14 @@ public static class FlightPlace
     const int MostKept = 64;
 
     static readonly Dictionary<AerialVehicleInFlight, PlanetTile> last = new();
-    static readonly List<PlanetTile> neighbours = new();
 
     /// <summary>The tile an aircraft is over now; invalid when there is none.</summary>
     public static PlanetTile TileUnder(AerialVehicleInFlight flight)
     {
-        WorldGrid grid = Find.WorldGrid;
         Vector3 over = flight.DrawPos;
         if (!last.TryGetValue(flight, out PlanetTile here)) here = flight.Tile;
         if (!WorldPlaces.OnSurface(here)) return WorldHelper.GetNearestTile(over);
-        Vector3 ground = over.normalized * grid.Surface.Radius;
-        for (int step = 0; step < TileAir.MaxWalkTiles; step++)
-        {
-            PlanetTile next = TileAir.StepToward(grid, here, ground, neighbours);
-            if (next == here) break;
-            here = next;
-        }
+        here = TileAir.Beneath(here, over);
         if (last.Count >= MostKept && !last.ContainsKey(flight)) last.Clear();
         last[flight] = here;
         return here;

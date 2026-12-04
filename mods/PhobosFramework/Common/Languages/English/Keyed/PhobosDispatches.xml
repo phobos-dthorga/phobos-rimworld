@@ -55,4 +55,19 @@
   <PhobosDispatch_GravshipVisitor>Somebody who came to help is still aboard, and would be carried off:</PhobosDispatch_GravshipVisitor>
   <PhobosDispatch_TaskBreakdown>Repair the {PART}</PhobosDispatch_TaskBreakdown>
   <PhobosDispatch_TaskFuel>Fill the tanks with {FUEL}</PhobosDispatch_TaskFuel>
+
+  <!-- What threatens the way there (0.458.0). {THREATS} is a list, {SITE} one of them: "Iron Pact's medium-range missiles at Harrow"; {CHANCE} a whole number of percent; {PLACE} "near Harrow". -->
+  <PhobosDispatch_WayDanger>There are those on the way who may shoot {FACTION}'s flight down:\n{THREATS}\n\nStraight there, the chance that it is lost is {CHANCE}%.</PhobosDispatch_WayDanger>
+  <PhobosDispatch_WayBothWays>That counts their way home too.</PhobosDispatch_WayBothWays>
+  <PhobosDispatch_WayBlame>If you send them straight and they are lost, it costs you another {GOODWILL} goodwill.</PhobosDispatch_WayBlame>
+  <PhobosDispatch_WayNoRound>They know of no way round that is much safer.</PhobosDispatch_WayNoRound>
+  <PhobosDispatch_WayThreat>{SITE}: {CHANCE}%</PhobosDispatch_WayThreat>
+  <PhobosDispatch_WayThreatMistake>{SITE}: {CHANCE}%, by mistake</PhobosDispatch_WayThreatMistake>
+  <PhobosDispatch_WayStraight>Go straight there ({CHANCE}% chance of losing them)</PhobosDispatch_WayStraight>
+  <PhobosDispatch_WayRound>Go round ({CHANCE}% chance of losing them, {TIME} longer)</PhobosDispatch_WayRound>
+  <PhobosDispatch_LostLabel>Shot down on the way</PhobosDispatch_LostLabel>
+  <PhobosDispatch_LostOnWay>{FACTION}'s flight to you with {WHAT} was shot down {PLACE}. It was hit by {SITE}.</PhobosDispatch_LostOnWay>
+  <PhobosDispatch_LostHomeward>{FACTION}'s flight, on its way home from helping you, was shot down {PLACE}. It was hit by {SITE}.</PhobosDispatch_LostHomeward>
+  <PhobosDispatch_LostByMistake>They are no enemies: it was a mistake.</PhobosDispatch_LostByMistake>
+  <PhobosDispatch_LostBlame>You knew of the danger and sent them straight into it. It costs you {GOODWILL} goodwill.</PhobosDispatch_LostBlame>
 </LanguageData>

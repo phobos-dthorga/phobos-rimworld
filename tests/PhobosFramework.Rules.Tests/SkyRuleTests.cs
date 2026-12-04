@@ -1,0 +1,130 @@
+using System;
+using Phobos.Framework.Rules;
+using Xunit;
+
+namespace Phobos.Framework.Rules.Tests;
+
+public class SkyRuleTests
+{
+    static GlobePoint At(double latitude, double longitude)
+    {
+        double up = latitude * Math.PI / 180.0, round = longitude * Math.PI / 180.0;
+        return new GlobePoint(Math.Cos(up) * Math.Cos(round), Math.Sin(up), Math.Cos(up) * Math.Sin(round));
+    }
+
+    const double Degree = Math.PI / 180.0;
+
+    [Fact]
+    public void ASiteBesideAWayIsAsFarAsItsOffset()
+    {
+        double off = SkyRule.FromStretch(At(5, 10), At(0, 0), At(0, 20), out double share);
+        Assert.Equal(5 * Degree, off, 6);
+        Assert.Equal(0.5, share, 6);
+    }
+
+    [Theory]
+    [InlineData(-7, 0.0)]
+    [InlineData(27, 1.0)]
+    public void ASitePastAnEndIsMeasuredFromThatEnd(double longitude, double at)
+    {
+        Assert.Equal(7 * Degree, SkyRule.FromStretch(At(0, longitude), At(0, 0), At(0, 20), out double share), 6);
+        Assert.Equal(at, share);
+    }
+
+    [Fact]
+    public void TheFarSideOfTheWorldIsNotNear() => Assert.True(SkyRule.FromStretch(At(0, 190), At(0, 0), At(0, 20), out _) > 2.5);
+
+    [Fact]
+    public void AWayToWhereItBeganIsOnePlace() => Assert.Equal(3 * Degree, SkyRule.FromStretch(At(3, 0), At(0, 0), At(0, 0), out _), 6);
+
+    [Fact]
+    public void AlongGoesByTheShare() => Assert.Equal(5 * Degree, SkyRule.Angle(At(0, 0), SkyRule.Along(At(0, 0), At(0, 20), 0.25)), 6);
+
+    [Theory]
+    [InlineData(6)]
+    [InlineData(-6)]
+    public void APlaceBesideIsThatFarFromTheMiddle(double degrees)
+    {
+        GlobePoint beside = SkyRule.Beside(At(0, 0), At(0, 20), degrees * Degree);
+        Assert.Equal(6 * Degree, SkyRule.Angle(beside, At(0, 10)), 6);
+        Assert.Equal(1.0, beside.Length, 6);
+        Assert.Equal(SkyRule.Angle(beside, At(0, 0)), SkyRule.Angle(beside, At(0, 20)), 6);
+    }
+
+    [Fact]
+    public void TheTwoSidesAreNotTheSame() => Assert.Equal(12 * Degree, SkyRule.Angle(SkyRule.Beside(At(0, 0), At(0, 20), 6 * Degree), SkyRule.Beside(At(0, 0), At(0, 20), -6 * Degree)), 6);
+
+    [Fact]
+    public void LowFlightIsHiddenByTheHorizon()
+    {
+        // About 2 tiles (60 km) at 100 m, and the radar's own 8 at 5,000 m.
+        Assert.InRange(SkyRule.SeesTiles(8, 100, 10), 1.5, 2.2);
+        Assert.Equal(8, SkyRule.SeesTiles(8, 5000, 10), 6);
+    }
+
+    [Fact]
+    public void ASixteenthOfTheSizeIsSeenHalfAsFar() => Assert.Equal(4, SkyRule.SeesTiles(8, 10000, 10.0 / 16.0), 6);
+
+    [Fact]
+    public void AMissileReachesNoFurtherThanItsRadarSees()
+    {
+        Assert.Equal(3, SkyRule.ReachTiles(3, 6, 5000, 10, warned: true), 6);
+        Assert.Equal(2.25, SkyRule.ReachTiles(3, 6, 5000, 10, warned: false), 6);
+        Assert.True(SkyRule.ReachTiles(5, 10, 50, 10, warned: true) < 2);
+    }
+
+    [Fact]
+    public void TheChanceFallsToTheEdgeAndIsNoneBeyondIt()
+    {
+        Assert.Equal(0.4, SkyRule.Chance(0.4, 0, 3, warned: true), 6);
+        Assert.Equal(0.2, SkyRule.Chance(0.4, 3, 3, warned: true), 6);
+        Assert.Equal(0.1, SkyRule.Chance(0.4, 3, 3, warned: false), 6);
+        Assert.Equal(0.0, SkyRule.Chance(0.4, 3.01, 3, warned: true));
+        Assert.Equal(0.0, SkyRule.Chance(0.4, 0, 0, warned: true));
+    }
+
+    [Fact]
+    public void ChancesTogetherNeverMakeItHopeless()
+    {
+        Assert.Equal(0.0, SkyRule.Together(Array.Empty<double>()));
+        Assert.Equal(0.28, SkyRule.Together(new[] { 0.2, 0.1 }), 6);
+        Assert.Equal(SkyRule.MostChance, SkyRule.Together(new[] { 0.9, 0.9, 0.9 }));
+    }
+
+    [Theory]
+    [InlineData(0.30, 0.05, true)]
+    [InlineData(0.30, 0.25, false)]
+    [InlineData(0.03, 0.01, false)] // too little to be worth the time
+    [InlineData(0.0, 0.0, false)]
+    public void GoingRoundIsOfferedWhereItHelps(double straight, double round, bool offered) => Assert.Equal(offered, SkyRule.WorthGoingRound(straight, round));
+
+    [Theory]
+    [InlineData(0.0, 0)]
+    [InlineData(0.001, 1)]
+    [InlineData(0.126, 13)]
+    public void ASmallChanceIsNeverCalledNone(double chance, int percent) => Assert.Equal(percent, SkyRule.Percent(chance));
+
+    [Fact]
+    public void TheStorytellerLetsNothingBeInPeace() => Assert.Equal(0.0, StoryMercyRule.Share(false, 1, 1, double.PositiveInfinity, 2));
+
+    [Fact]
+    public void ThereIsAPauseAfterTrouble()
+    {
+        Assert.Equal(0.0, StoryMercyRule.Share(true, 1, 1, 1.5, 2));
+        Assert.Equal(1.0, StoryMercyRule.Share(true, 1, 1, 2, 2));
+    }
+
+    [Fact]
+    public void ADisasterMakesItKinderAndAPeaceNotHarder()
+    {
+        Assert.Equal(0.4, StoryMercyRule.Share(true, 1, 0.4, 9, 2), 6);
+        Assert.Equal(1.0, StoryMercyRule.Share(true, 1, 1.6, 9, 2), 6);
+    }
+
+    [Fact]
+    public void AHardDifficultyRaisesItOnlySoFar()
+    {
+        Assert.Equal(StoryMercyRule.MostShare, StoryMercyRule.Share(true, 2.2, 1, 9, 2));
+        Assert.Equal(0.3, StoryMercyRule.Share(true, 0.3, 1, 9, 2), 6);
+    }
+}
