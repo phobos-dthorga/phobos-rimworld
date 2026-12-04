@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.222.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.223.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -162,6 +162,7 @@ figures are here.
 - **A quiet Care folder (0.220.0)**: what a far doctor writes back about a patient waits in its own folder beside the inbox, with no lamp or alert unless it is grave ([the guide](../../docs/player-guide/care-and-tapes.md#the-care-folder)).
 - **Tapes for a bad day (0.221.0)**: colonists record a tape for each other, and it is played in a breakdown, over the listener's own radio where they wear one, so that nobody has to go near. A wallet holds 24 tapes in one place on a shelf ([the guide](../../docs/player-guide/care-and-tapes.md#tapes-for-a-bad-day)).
 - **A counsellor by mail (0.222.0)**: write about somebody who is low, broken down or unconscious, to a friendly town or your other home. The same person answers each time, by letter, voice or video, whichever your link brings in time, and their words may end a breakdown ([the guide](../../docs/player-guide/care-and-tapes.md#somebodys-troubles-to-a-counsellor)). **One new setting**: the most a counsellor sends back.
+- **A tape shelf, a tape recorder and its camera (0.223.0)**: the shelf keeps 240 tapes or wallets on two cells, and looks as full as it is. The recorder records and plays with no radio and no power, and keeps four tapes by somebody's bed. With its camera, what is recorded has pictures ([the guide](../../docs/player-guide/care-and-tapes.md#the-shelf-the-recorder-and-its-camera)).
 - **Mail across the planet by HF (0.188.0)**: with an **HF modem**, letters and pictures cross the world with no satellite and no relays, whenever a band opens. Friendly towns, your other homes and **mailboxes** on your masts and posts hold mail
   until it can go on. **Nothing over 120 kB goes by HF, and a station connects by itself only at the four hours you set**; somebody on radio watch is sooner
   ([the guide](../../docs/player-guide/radio-mail.md#by-hf-across-the-planet)).

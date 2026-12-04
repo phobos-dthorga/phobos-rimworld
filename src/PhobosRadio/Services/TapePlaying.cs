@@ -268,7 +268,6 @@ public static class TapePlaying
             defaultLabel = "PhobosRadioTapes_PlayGizmo".Translate(),
             defaultDesc = "PhobosRadioTapes_PlayGizmoDesc".Translate(pawn.LabelShortCap.Named("LISTENER")),
             icon = TapeDefOf.Phobos_Tape.uiIcon,
-            defaultIconColor = CareDefOf.PhobosRadio_TapeFromHome.color,
             action = () =>
             {
                 List<FloatMenuOption> options = Options(pawn);

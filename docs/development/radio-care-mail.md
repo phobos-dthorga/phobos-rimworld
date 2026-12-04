@@ -1,6 +1,6 @@
 # Care, friends and frenemies by radio mail, with tapes and a recorder (5 Dec 2026)
 
-**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). The recorder, the camera, the tape shelf and steps 3 and 4 are designed here and wait to be built.
+**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). **The recorder, the camera and the tape shelf are built too** (CL13, CL14, CL17 to CL19; Framework 0.468.0 and Radio 0.223.0; [as built](#the-shelf-the-recorder-and-the-camera-as-built)), so step 2 is whole. Steps 3 and 4 are designed here and wait to be built.
 
 **Where it came from:** the owner, on 4 Dec 2026: "I think one feature we can provide when it comes to mail and data, and a very useful one at this, also in addition to a patient's medical readings, is psychological therapy! And the value of what is given in reply can be adjusted by what the storyteller feels worthwhile at any given time. This will go towards potentially even breaking a pawn out of a mental state or even coma, instantaneously. I think too we could potentially open the door to having colonists manage some of these things to themselves, gated behind a setting [...] We'll also get to see the emails that are sent back and forth. I'm just wondering though, whether we should categorize such emails in their own folder" [O].
 
@@ -227,7 +227,7 @@ All authored by the agent [A], for the owner to revise.
 | **Letters' words** | Made once, when the letter is written | Never |
 | **Moods** | Memories only: given once, and they end by themselves. No thought the game asks about all day | Never |
 | **Shelves, rooms, links** | Searched only when a breakdown starts, a letter comes or a button is opened | Those |
-| **240 tapes on one shelf** | **Read, and too dear as loose tapes** ([what was found](#what-240-loose-tapes-on-one-shelf-would-cost)). A wallet's 24 are not on the map, so they cost as one | The shelf's contents |
+| **240 tapes on one shelf** | **Nothing while they stand there**: the shelf leaves the game's round of places to haul from ([how](#what-240-loose-tapes-on-one-shelf-would-cost)). A wallet's 24 are one thing to it | The shelf's contents |
 | **The shelf's picture** | A few steps of fullness | Its contents |
 | **Far people kept** | A healthy far person is put to rest by the game within 15,000 ticks and then hardly looked at; one with a condition to follow is looked at every tick [G, `WorldPawns.WorldPawnsTick`]. So the caps stand | The game's own |
 | **Patches** | One new patch in all, a single test of a thing's type | How often the game calls it is read first |
@@ -304,7 +304,30 @@ Framework 0.466.0 with Radio 0.221.0, 5 Dec 2026; test rows 1841 to 1852. **Not 
 - **A bookcase draws each book in it, every frame it is in view.**
 - **So 240 loose tapes would be exactly the constant cost this design must not have.** A wallet of 24 is one book to both.
 
-**What follows** [A], by the plan's own clause: the shelf holds **wallets and far fewer loose tapes**. The figure is settled when the shelf is built, which waits for its picture anyway. Until then the game's bookcases hold 10 wallets each, 240 tapes, with nothing to build.
+**What was first made of it** [A]: that the shelf would have to hold wallets and far fewer loose tapes. **That was wrong, and the plan's 240 stand.** Read further the same day [G]: the game's own outfit stand can say that nothing is to be hauled from it (`IHaulSource.HaulSourceEnabled`), and then `ListerHaulables.ShouldBeHaulable` refuses at its first question. And what is not in `HaulDestinationManager`'s list of such places is not gone through at all. So our shelf does both, and is drawn into the map's mesh.
+
+### The shelf, the recorder and the camera as built
+
+Framework 0.468.0 with Radio 0.223.0, 5 Dec 2026; test rows 1867 to 1875. **Not yet tested in game.** No setting is new.
+
+- **One class for the shelf and the recorder** (`Building_PhobosTapeShelf`, a `Building_Bookcase`, in the Framework). What differs is data: places, pictures, what it takes. Both Defs are the Radio Framework's, as their research is.
+- **How full it looks** is a game-free rule (`TapeShelfRule.Step`): empty, then six steps, the first from one tape on. The map's mesh is made again only when the step changes.
+- **Its tab** draws only the lines in sight; the game's draws them all, each frame. **Its right-click menu** leaves tapes out once there are more than 12 things on it.
+
+**Differences from the plan, and details it left open, all the agent's [A]:**
+
+- **Haulers never take from a shelf**, which is what makes it free. So two ways out were needed: **Take down** (in the tapes window and its own tab, as the game's bookcase does, forbidden so that it is not put straight back), and **Put in a shelf or recorder**.
+- **The recorder takes nothing by itself.** The plan gave it four places; which four is the player's to say, or the place by somebody's bed fills with a stranger's tapes. Its Storage tab can be ticked to change that.
+- **A new tape is laid beside the recorder**, as at a station, and hauled to where tapes are kept.
+- **Taken down, more than eight loose tapes are put in wallets first**, each person's together. **Broken by a blow it does the same; burnt, everything goes** (CL17), and a message says how many.
+- **The recorder's batteries never run out** [simplification]. A colony would only be asked to carry batteries about.
+- **The camera's picture turns with the recorder**, so a look of an upgrade can now say that it turns.
+- **Another home sends a video once it has a camera.** A town is taken to have one.
+- **A room's reading bonus counts a tape shelf as a bookcase** [G]: it goes by the share of its places taken, so 240 tapes do what 10 books would. Left as the game has it.
+
+**The QSL wall took every book**, found on the way: the bookcase it is made from names the whole category of books, and a Def's own list is added to that. Its Def now leaves the category out.
+
+**What it costs** [C], not measured: a shelf or a recorder has no ticking of its own, is in none of the lists the game goes through by itself, and looks at one count when something is put in or taken out. Each person who looks for a book to read still goes through every bookcase's books once, ours too; a tape is refused at the first question.
 
 | Question | Answer |
 | --- | --- |
@@ -394,12 +417,14 @@ The game's grammar puts them together from `PhobosRadio_CounselWords`, with each
 
 ## Pictures
 
-Six are needed, all paid art: the recorder, the camera part, the tape shelf (from each side it can face), the wallet, a cassette and its spine. **None is bought before the owner says go by card, with the price.** Until then tapes and wallets use the game's textbook picture in colours of their own, as the manila folder does. The favourite star of step 1 is drawn in code and needs none.
+**Seven were bought on 5 Dec 2026, one try of each, for US$0.38**, after the owner's card "Buy all 8, one try (Recommended)" (about US$0.50, never over 1.20). Offered beside it: the three sides of the shelf first, two tries each, or no pictures yet. They are the shelf from its front, back and end, the recorder, the camera, the wallet and a cassette. **The eighth, a tape's spine, was drawn by script for nothing** [A], and so are the rows of spines on the shelf and the tape and the wallet as they stand in a bookcase.
+
+`assets/phobos-framework/compose_tapes.py` cuts them out and puts them together. The requests are `assets/phobos-framework/requests/tapes-paid.json` and `tapes-2-paid.json`. **The owner has not yet picked or refused them** (they wait on the Companion's Picks page). The favourite star of step 1 is drawn in code and needs none.
 
 ## Limits and unknowns
 
 - **Not tested in game.** Nothing here is.
-- **How many loose tapes the shelf may hold is not settled.** What they cost is read ([below](#what-240-loose-tapes-on-one-shelf-would-cost)); the figure is, when the shelf is built.
+- **That 240 loose tapes cost nothing while they stand is read in the game's code, not measured.** The dev action **Tapes: fill to 240** fills a shelf for a recording.
 - **Whether the game's romance check can be asked for two people who have never stood on one map** is not read yet [unverified]. If it cannot, CL39 is narrowed and the owner is told.
 - **A hostile faction's person reached by a neutral town** needs a town that talks to both. Where there is none, such a pen pal cannot begin.
 - **No source on therapy by letter was read.** The figures are for play, not a model of any real treatment.
@@ -422,5 +447,6 @@ No source outside the game and our own code was read for this record. Read on 4 
 
 - **[G] The game's code** (Ludeon Studios, RimWorld 1.7): `Widgets.Checkbox` and its painting, read; `WorldPawns.WorldPawnsTick`, read; `JobDriver_VisitSickPawn`, read for its chair and facing; the catatonic breakdown, read as far as that it only adds a condition. `RelationsUtility.RomanceEligible` is named from memory and not read yet.
 - **[G] For tapes**, read on 5 Dec 2026: `Book`, `Building_Bookcase`, `BookUtility.IsValidBook` and its callers, `ListerHaulables.HaulSourcesCheckTick`, `MentalState` (`causedByMood`, `RecoverFromState`) and `HediffComp_Disappears`.
+- **[G] For the shelf**, read on 5 Dec 2026: `ListerHaulables` and `HaulDestinationManager` whole, `Building_OutfitStand` as far as how it refuses haulers, `ITab_ContentsBooks`, `RoomStatWorker_ReadingBonus` and `Graphic_Multi.Init`.
 - **[G] For therapy**, read on 5 Dec 2026: `JobGiver_Work` as far as how it asks a work giver with no thing of its own, `MentalState.RecoverFromState`, `Thought_Memory.permanent`, and the thoughts on the game's `PawnRelationDef`s.
 - **[C] Our code**: `MailedAdvice`, `SatelliteMail`, `PhobosMail`, `MailboxRule`, `PaperFolder`, `JointPapers`, `RadioFriends`, `RadioPenFriends`, `PeopleMet`, `HfMail`, read where this record names them.

@@ -2,8 +2,7 @@
 <Defs>
   <!--
     Tapes, the wallet that holds them, and what counts as a screen (Framework 0.466.0; docs/development/radio-care-mail.md, CL11, CL12 and CL20). Every figure and every word
-    here is agent-authored, for the owner's review. The pictures are the game's own textbook, used in place and tinted, until a cassette and its case are drawn (the owner's
-    go by card first: they are paid art).
+    here is agent-authored, for the owner's review. The pictures are ours since Framework 0.468.0 (assets/phobos-framework/compose_tapes.py says how they were made).
 
     A tape is a book to the game, so the game's shelves take it and haulers shelve it. Nobody reads one: Tapes/TapeReading.cs. Neither ticks: a tape lying about costs
     the game nothing.
@@ -20,11 +19,13 @@
     <burnableByRecipe>false</burnableByRecipe>
     <possessionCount>0</possessionCount>
     <graphicData>
-      <texPath>Things/Item/Book/Textbook/Textbook</texPath>
+      <texPath>Phobos/Framework/Tapes/Tape</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <!-- Its mask (Tape_m) keeps the colour of its kind to its label. -->
+      <shaderType>CutoutComplex</shaderType>
       <drawSize>0.6</drawSize>
     </graphicData>
-    <uiIconPath>Things/Item/Book/Textbook/Textbook</uiIconPath>
+    <uiIconPath>Phobos/Framework/Tapes/Tape</uiIconPath>
     <thingSetMakerTags Inherit="False" />
     <statBases>
       <MaxHitPoints>40</MaxHitPoints>
@@ -44,7 +45,7 @@
           <drawSize>0.6</drawSize>
         </openGraphic>
         <verticalGraphic>
-          <texPath>Things/Item/Book/Textbook/Textbook_Vertical</texPath>
+          <texPath>Phobos/Framework/Tapes/TapeStanding</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <addTopAltitudeBias>true</addTopAltitudeBias>
         </verticalGraphic>
@@ -63,12 +64,11 @@
     <burnableByRecipe>false</burnableByRecipe>
     <possessionCount>0</possessionCount>
     <graphicData>
-      <texPath>Things/Item/Book/Textbook/Textbook</texPath>
+      <texPath>Phobos/Framework/Tapes/TapeWallet</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(58, 62, 74)</color>
       <drawSize>0.8</drawSize>
     </graphicData>
-    <uiIconPath>Things/Item/Book/Textbook/Textbook</uiIconPath>
+    <uiIconPath>Phobos/Framework/Tapes/TapeWallet</uiIconPath>
     <thingSetMakerTags Inherit="False" />
     <statBases>
       <Mass>0.6</Mass>
@@ -88,9 +88,8 @@
           <drawSize>0.7</drawSize>
         </openGraphic>
         <verticalGraphic>
-          <texPath>Things/Item/Book/Textbook/Textbook_Vertical</texPath>
+          <texPath>Phobos/Framework/Tapes/WalletStanding</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <color>(58, 62, 74)</color>
           <addTopAltitudeBias>true</addTopAltitudeBias>
         </verticalGraphic>
       </li>

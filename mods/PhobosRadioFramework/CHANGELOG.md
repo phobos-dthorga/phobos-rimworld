@@ -29,6 +29,25 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.223.0] - 2026-12-05 - Draft
+
+Somewhere to keep every voice, and something to record them on with no radio. Not yet tested in game (rows 1867 to 1875). No setting is new. It needs D'thorga Framework 0.468.0.
+
+### Added
+
+- **Tape shelf** (60 steel, 20 wood, Construction 4, the local radio research): two cells, 240 places for tapes, tape wallets and recorded lessons. It looks as full as it is. Haulers fill it and leave it alone.
+- **Tape recorder** (25 steel, 2 components, Construction 3, the local radio research): one cell, on its own batteries. A colonist records a tape at it, and it plays any tape to the room it stands in, in a power cut too. It keeps four tapes that you choose.
+- **Recorder's camera** (20 steel, 3 components, Construction 4, the software radio research): what is recorded at it has pictures, which do more good where there is a screen in the room.
+- **Another home of yours can answer by video** once it has a recorder with its camera. Until then a counsellor there sends at most their voice.
+
+### Fixed
+
+- **The QSL wall takes only QSL cards.** It also took every other book, and tapes, and showed none of them. Any other book on one is hauled to a bookcase.
+
+### Save compatibility
+
+- **Safe to add to any save.** Before removing the mod, take the shelves and recorders down.
+
 ## [0.222.0] - 2026-12-05 - Draft
 
 Somebody's troubles by mail, to a counsellor who comes to know them. Not yet tested in game (rows 1853 to 1866). One setting is new. It needs D'thorga Framework 0.467.0.

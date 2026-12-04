@@ -251,6 +251,13 @@ public class Window_PhobosTapes : Window
         return high;
     }
 
+    /// <summary>A shelf or a recorder in a menu: what it is, whose bedroom or what room it is in, and how full it is.</summary>
+    static string KeeperLine(Building_PhobosTapeShelf keeper)
+    {
+        string room = keeper.GetRoom() is { ProperRoom: true, PsychologicallyOutdoors: false } inside ? inside.GetRoomRoleLabel().CapitalizeFirst() : "PhobosTapes_Outside".Translate().Resolve();
+        return "PhobosTapes_KeeperLine".Translate(keeper.LabelCap.Named("SHELF"), room.Named("PLACE"), keeper.HeldBooks.Count.Named("COUNT"), keeper.MaximumBooks.Named("ROOM")).Resolve();
+    }
+
     /// <summary>The Framework's own buttons: into a new wallet, into one there is, out of wallets, all of one person's together, and a wallet's name.</summary>
     IEnumerable<TapeAction> Own(IReadOnlyList<TapeRow> shown)
     {
@@ -278,6 +285,21 @@ public class Window_PhobosTapes : Window
             foreach (IGrouping<PhobosTapeWallet, TapeRow> each in inside) TapeArchive.TakeOut(each.Key, each.Select(static row => row.Tape).ToList());
             ticked.Clear();
         });
+        List<Building_PhobosTapeShelf> keepers = TapeArchive.Keepers(home);
+        yield return new TapeAction("PhobosTapes_PutIn".Translate(count.Named("COUNT")),
+            count == 0 ? "PhobosTapes_TickOne".Translate().Resolve() : keepers.Count == 0 ? "PhobosTapes_NoKeeper".Translate().Resolve() : null,
+            () => Find.WindowStack.Add(new FloatMenu(keepers.Select(keeper => new FloatMenuOption(KeeperLine(keeper), () =>
+            {
+                TapeArchive.PutIn(chosen, keeper);
+                ticked.Clear();
+                tickedVersion++;
+            }, MenuOptionPriority.Default, _ => TargetHighlighter.Highlight(keeper))).ToList())), "PhobosTapes_PutInTip".Translate());
+        List<TapePlace> standing = picked.Where(static row => row.Place.Wallet == null && row.Place.Shelf != null).Select(static row => row.Place).ToList();
+        yield return new TapeAction("PhobosTapes_TakeDown".Translate(standing.Count.Named("COUNT")), standing.Count > 0 ? null : "PhobosTapes_TickOnShelf".Translate().Resolve(), () =>
+        {
+            foreach (TapePlace place in standing) BookHolders.TakeDown(place.Tape, place.Shelf!);
+            ticked.Clear();
+        }, "PhobosTapes_TakeDownTip".Translate());
         List<(string Id, string Name, int Count)> people = tapes.Where(static row => row.Tape.ListenerId.Length > 0).GroupBy(static row => row.Tape.ListenerId)
             .Select(static each => (each.Key, each.First().Tape.ListenerName, each.Count())).Where(static each => each.Item3 >= 2).OrderBy(static each => each.Item2).ToList();
         yield return new TapeAction("PhobosTapes_Gather".Translate(), people.Count > 0 ? null : "PhobosTapes_NobodyToGather".Translate().Resolve(),

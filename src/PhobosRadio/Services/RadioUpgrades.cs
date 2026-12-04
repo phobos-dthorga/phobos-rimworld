@@ -75,6 +75,8 @@ public static class RadioUpgrades
     public const string JamSpreadDb = "jamSpreadDb";
     /// <summary>1 when a radar console rings for what nobody is there to see (Radio 0.192.0, RU28; <see cref="RadarOnTheNet.WatchAlarms"/>).</summary>
     public const string WatchAlarm = "watchAlarm";
+    /// <summary>1 with a camera on a tape recorder (Radio 0.223.0): what is recorded at it has pictures.</summary>
+    public const string TapeCamera = "tapeCamera";
     /// <summary>1 with a camera that tracks beside a fire-control radar (Radio 0.192.0, RU29).</summary>
     public const string OpticalTracker = "opticalTracker";
     /// <summary>1 when a flat array steers a fire-control radar's beam, so nothing turns (Radio 0.192.0).</summary>

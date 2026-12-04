@@ -7,11 +7,11 @@
 
 - **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Look in the Care folder now and then.** Its own number is the only sign of new mail there.
-- **Keep a hand-held radio on anybody who breaks down often**, and their tapes beside a station. Then a tape reaches them with nobody going near.
+- **Keep a hand-held radio on anybody who breaks down often**, and their tapes beside a station. Or put a **tape recorder** in their room, with their tapes in it. Then a tape reaches them with nobody going near.
 - **A violent person hurts whoever comes into the room.** The tape list says who it is first.
 - **Your own people's tapes never play by themselves.** A message tells you when somebody with one breaks down. A counsellor's answer does find its own way to them.
 - **Leave Patient work on for everybody.** It is how they go and read or hear their own answer.
-- **If a wallet burns, its tapes burn with it.** Send a copy of the one you could not bear to lose to another home.
+- **If a wallet, a tape shelf or a recorder burns, its tapes burn with it.** Send a copy of the one you could not bear to lose to another home.
 
 ## The Care folder
 
@@ -51,7 +51,7 @@
 | --- | --- | --- | --- |
 | **A letter** | 2 kB | Anything that carries mail | Mood +2 to +6 |
 | **Their voice** | 90 kB | The same; HF just manages | A quarter more |
-| **A video** | 22 MB | A satellite, microwave or a fast data radio. Towns only | Three quarters more, **where there is a screen in the room** |
+| **A video** | 22 MB | A satellite, microwave or a fast data radio. From your other home, only if it has a recorder with its camera | Three quarters more, **where there is a screen in the room** |
 
 **It helps once it has been read or heard to the end:**
 
@@ -77,7 +77,7 @@
 
 ### To record one
 
-1. Right-click a radio station with a colonist and pick **Record a tape for...**, then who it is for.
+1. Right-click a radio station or a tape recorder with a colonist and pick **Record a tape for...**, then who it is for.
 2. It takes **an hour**. If they are called away, right-click again and it goes on.
 
 - **Who speaks matters.** A tape is worth more the more the listener thinks of the speaker, then the better the speaker's **Social**. Somebody they do not care for is greyed out.
@@ -90,10 +90,10 @@
 
 | Who they are | How it reaches them |
 | --- | --- |
-| **Somebody well** | They fetch it and listen at a station, half an hour |
-| **Broken down, or unconscious** | It plays **in their room** if a station there has the tape. Else **over the radio they wear**. Nobody goes near |
+| **Somebody well** | They fetch it and listen at a station or a recorder, half an hour |
+| **Broken down, or unconscious** | It plays **in their room** if a station or a recorder is there, and the tape too. Else **over the radio they wear**. Nobody goes near |
 | **The same, with the tape elsewhere** | Somebody takes it to the station, then it goes over their radio |
-| **A station in their room, the tape elsewhere, no radio on them** | Somebody goes in with it. **Look at who it is first** |
+| **A station or a recorder in their room, the tape elsewhere, no radio on them** | Somebody goes in with it. **Look at who it is first** |
 
 | What it does | How much |
 | --- | --- |
@@ -105,6 +105,20 @@
 - **A tape goes stale** a quarter each time it plays. Half of that is gone after ten days, and it never falls below a fifth. **Copies share the wear.**
 - **Four hours** between one tape and the next for the same person.
 - **The voice of somebody who has died asks first**, and says what is likely to come of it. Dear to them and lost over 15 days ago, it is a comfort (+5). Sooner, it hurts (−6). It never ends a breakdown.
+
+### The shelf, the recorder and its camera
+
+All three are built or fitted from the radio's own build menu.
+
+| What | Cost | What it does |
+| --- | --- | --- |
+| **Tape shelf**, 2 cells | 60 steel, 20 wood. Construction 4, the local radio research | **240 places** for tapes, tape wallets and recorded lessons. It looks as full as it is |
+| **Tape recorder**, 1 cell | 25 steel, 2 components. Construction 3, the local radio research | Records a tape, and plays any tape to its room. It needs no power and no radio, and **keeps four tapes** |
+| **Recorder's camera**, an upgrade | 20 steel, 3 components. Construction 4, the software radio research | What is recorded there has **pictures**: up to three quarters more help, where there is a screen in the room |
+
+- **The recorder takes only what you put in it.** In the tapes window, tick up to four and press **Put in a shelf or recorder**. Then they play in that room with nobody going in.
+- **Haulers fill the shelf and never empty it.** To take something down, use its **Contents** tab, or **Take down** in the tapes window. It lies beside the shelf, forbidden, until you allow it. **A caravan can pack it from there.**
+- **Taken apart or moved, a shelf puts its loose tapes in wallets first.** Burnt, it takes them all with it.
 
 ### Keeping tapes
 

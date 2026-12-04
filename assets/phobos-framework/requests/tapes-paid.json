@@ -1,0 +1,117 @@
+[
+ {
+  "name": "tape-shelf-front",
+  "title": "Tape shelf, from the front (empty)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/QslWall.png",
+    "role": "our approved wooden wall board from the same game: match its wood, outline weight, flat shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_TapeShelf, 2 by 1, facing south (docs/development/radio-care-mail.md, CL13 and CL14)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Tapes/TapeShelf/Shelf0_south.png",
+   "size": "a building 2 cells wide drawn about 1.5 cells high, so about 256 by 192 px; requested at 1536 by 1024",
+   "why": "stands in the game world, so the paid service; the owner, 5 Dec 2026, by card: \"Buy all 8, one try\", about US$0.50 in all and never over US$1.20. The pilot of its three sides. Empty: the spines are laid on by script, in steps of fullness"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND IN FRONT, as the game RimWorld draws its furniture: the piece faces us squarely, its foot at the BOTTOM of the canvas, its flat top seen as a narrow band along the upper edge, its whole front face below that. No isometric angle, no tilt, left and right exactly symmetrical, all edges exactly horizontal or vertical.\n\nCreate an ORIGINAL game building sprite: a low, wide, empty cabinet for storing hundreds of small tape cassettes. Image 1 is our approved wooden board from the same game: match its dark brown wood, outline weight, flat shading and finish ONLY.\n\nThe cabinet is about one and a half times as wide as it is tall and fills about 92 percent of the canvas width. Its top is a plain board with rounded corners. Its front is an open frame of dark brown wood holding FOUR long shallow shelves, one above the other, all four exactly the same height, each running the full width, divided by ONE upright board in the exact middle: eight equal empty openings in all. Inside every opening is only a plain very dark brown back. Along the front edge of each shelf runs a thin dull brass rail. At each lower corner is a short dark grey metal foot. Nothing stands on the shelves and nothing stands on top: the cabinet is completely empty.\n\nPlain pure white background.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no wood grain noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo books, no tapes, no boxes, no doors, no drawers, no text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ },
+ {
+  "name": "recorder",
+  "title": "Tape recorder",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/BaseStation.png",
+    "role": "our approved radio desk from the same game, seen from straight above: match its camera, outline weight, shading, finish and the look of its microphone only; draw a different object with no desk under it"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_TapeRecorder, 1 by 1 (docs/development/radio-care-mail.md, CL18)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Tapes/Recorder.png",
+   "size": "a small set on a table or the floor, one cell, 192 px; requested at 1024",
+   "why": "as the tape shelf's"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite: a sturdy portable cassette tape recorder lying flat on its back, with a small microphone in front of it. Image 1 is our approved radio desk from the same game: match its camera, outline weight, shading and finish ONLY. There is no desk, no board and no tray under the recorder.\n\nSquare canvas. The recorder is a wide box with rounded corners, dark olive green metal with dark grey edges, filling about 88 percent of the canvas width and about the MIDDLE HALF of its height; the top fifth of the canvas is left empty white. On the left two fifths of its top is a round speaker behind a grille of plain concentric slots. On the right is a large dark window with rounded corners, and behind it a pale cassette with its two round hubs. Below the window is a row of six chunky cream-coloured keys, the last one dull red. A folded dark carrying handle lies along the upper edge. Below the recorder, in the middle of the lower part of the canvas, stands a small round-based table microphone seen from above, joined to the recorder by a short coiled dark cord.\n\nPlain pure white background.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo lamps that are lit, no glowing screens, no text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ },
+ {
+  "name": "camera-part",
+  "title": "The recorder's camera",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfStation.png",
+    "role": "our approved radio desk from the same game, seen from straight above: match its camera, outline weight, dark grey metal, shading and finish only; draw a different object"
+   }
+  ],
+  "art_plan": {
+   "item": "the recorder's camera upgrade, laid on the recorder's picture by script (docs/development/radio-care-mail.md, CL19)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Tapes/RecorderCamera.png",
+   "size": "about 0.45 cells on the recorder's one, drawn over its upper edge; requested at 1024",
+   "why": "as the tape shelf's"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of one small part: a chunky little video camera on a short clamp, seen from straight above. Image 1 is our approved radio desk from the same game: match its camera angle, outline weight, dark grey metal, shading and finish ONLY.\n\nSquare canvas. The video camera is centred and fills about 86 percent of the canvas. Its body is a dark grey box with rounded corners, taller than it is wide, pointing straight DOWN the canvas. At its lower end is a thick round lens barrel with a wide black rubber hood, the rim of the lens a dull blue-grey. On the top of the body are a pale folded-out viewfinder at the upper left, one dull red button, and a short carrying strap along the right side. From under the body two short thick metal clamp arms reach out to the left and to the right, each ending in a small round knob.\n\nPlain pure white background.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, very few, large, simple shapes, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo tripod, no lamps that are lit, no glowing screens, no text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ },
+ {
+  "name": "tape-wallet",
+  "title": "Tape wallet",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mail/CodeBook.png",
+    "role": "our approved code book from the same game: match its camera, outline weight, flat shading and finish only; none of its shapes or colours"
+   }
+  ],
+  "art_plan": {
+   "item": "Phobos_TapeWallet (docs/development/radio-care-mail.md, CL12)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Tapes/TapeWallet.png",
+   "size": "an item drawn at 0.8 cells, 128 px; requested at 1024",
+   "why": "as the tape shelf's"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at one object lying flat. Show its upper face only, upright on the canvas, not turned and not in perspective.\n\nCreate an ORIGINAL game item sprite: a closed zip-up carrying case for two dozen tape cassettes, like the zip-up wallets people once kept their CDs in. Image 1 is one of our approved items: match its outline weight, flat shading and finish ONLY, and none of its shapes or colours.\n\nSquare canvas. The case is centred and fills about 86 percent of the canvas. It is a plump, soft, square case with well rounded corners, of dark slate-blue padded cloth. A chunky dull brass zip runs round its edge along the top, the right side and the bottom, with one big zip pull hanging from it at the lower right. The left side is a broad ribbed spine of black rubber. Two simple stitched seams make a large plain square panel on its front. In the middle of the panel is a clear plastic pocket holding a blank cream paper card with one broad muted orange stripe across its top and nothing written on it. A short black carrying strap is sewn to the spine and lies beside it.\n\nPlain pure white background.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ },
+ {
+  "name": "cassette",
+  "title": "Tape in its case",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mail/CodeBook.png",
+    "role": "our approved code book from the same game: match its camera, outline weight, flat shading and finish only; none of its shapes or colours"
+   }
+  ],
+  "art_plan": {
+   "item": "Phobos_Tape (docs/development/radio-care-mail.md, CL11)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Tapes/Tape.png, with a mask by script so that its label takes the colour of its kind",
+   "size": "an item drawn at 0.6 cells, 128 px; requested at 1024",
+   "why": "as the tape shelf's"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at one object lying flat. Show its upper face only, upright on the canvas, not turned and not in perspective.\n\nCreate an ORIGINAL game item sprite: one tape cassette lying flat. Image 1 is one of our approved items: match its outline weight, flat shading and finish ONLY, and none of its shapes or colours.\n\nSquare canvas. The cassette is centred, wider than it is tall, and fills about 90 percent of the canvas width. Its shell is dark charcoal grey plastic with rounded corners and one small screw in each corner. Across the upper two thirds of it is ONE large plain label, pale cream, with rounded corners, clearly outlined. In the middle of the label is a wide dark window with two round cream-coloured hubs, each a simple ring with a few thick teeth, and between them the dark brown edge of the wound tape. Above the window the cream label is completely blank. Along the bottom edge of the shell is the usual wider trapezoid part with two simple round holes.\n\nPlain pure white background.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, very few, large, simple shapes, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, lines for writing, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ }
+]

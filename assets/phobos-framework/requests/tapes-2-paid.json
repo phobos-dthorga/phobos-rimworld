@@ -1,0 +1,48 @@
+[
+ {
+  "name": "tape-shelf-back",
+  "title": "Tape shelf, from behind",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1],
+  "references": [
+   {
+    "image": "assets/phobos-framework/generated/tape-shelf-front/tape-shelf-front-1.png",
+    "role": "the same cabinet seen from its front: keep its exact outline, size, place on the canvas, top board, feet, wood, outline weight and shading; only its face changes"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_TapeShelf, 2 by 1, facing north (docs/development/radio-care-mail.md, CL13)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Tapes/TapeShelf/Shelf0_north.png",
+   "size": "as the front's",
+   "why": "the second of the shelf's three sides, after its pilot; the owner, 5 Dec 2026, by card: \"Buy all 8, one try\""
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND IN FRONT, as the game RimWorld draws its furniture. No isometric angle, no tilt, all edges exactly horizontal or vertical.\n\nImage 1 is a wide wooden tape cabinet seen from its front. Draw the SAME cabinet turned round, so that we see its BACK. Keep exactly the same outline, the same size and place on the canvas, the same top board, the same two dark grey metal feet, the same dark brown wood, outline weight and flat shading.\n\nThe back is closed: in place of the eight openings there is one plain flat back board of the same dark brown wood, a little darker than the frame around it, divided into THREE equal upright panels by two thin dark seams, with one small dull brass screw in each corner of the back board. There are no openings, no shelves and no rails.\n\nPlain pure white background.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline, soft flat cel shading, muted colours, no wood grain noise. Not a photograph, not a 3D render, not pixel art.\n\nNo books, no tapes, no text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ },
+ {
+  "name": "tape-shelf-side",
+  "title": "Tape shelf, from its end",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [1],
+  "references": [
+   {
+    "image": "assets/phobos-framework/generated/tape-shelf-front/tape-shelf-front-1.png",
+    "role": "the same cabinet seen from its front: match its wood, top board, brass, feet, outline weight and shading; it is turned a quarter here"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_TapeShelf, 2 by 1, facing east; west is the same picture turned over (docs/development/radio-care-mail.md, CL13)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Tapes/TapeShelf/Shelf0_east.png",
+   "size": "1 cell wide and about 2.4 cells high with its end panel, so about 128 by 307 px; requested at 1024 by 1536",
+   "why": "the third of the shelf's three sides"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE, as the game RimWorld draws its furniture: we look down mostly on the TOP of the piece, and at the bottom of the canvas we see its near END as a short upright panel. No isometric angle, no tilt, all edges exactly horizontal or vertical.\n\nImage 1 is a wide wooden tape cabinet seen from its front. Draw the SAME cabinet turned a QUARTER, so that its long side runs from the TOP to the BOTTOM of the canvas and its open front faces to the RIGHT. Match its dark brown wood, outline weight and flat shading.\n\nThe whole piece is a narrow upright rectangle, about two and a half times as tall as it is wide, centred, filling about 90 percent of the canvas height. The upper four fifths of it is the top of the cabinet: a plain flat dark brown board with rounded corners on the left four fifths of the width, and along its whole right side a narrow, dark, empty, straight slot running from top to bottom, where one looks down past the edge of the board at the fronts of the empty shelves, closed on its outer side by one thin dull brass rail. The lowest fifth is the near end of the cabinet, a plain upright panel of the same wood, a little darker than the top, with a small empty dull brass card holder in its middle and two short dark grey metal feet below it.\n\nPlain pure white background.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline, soft flat cel shading with two or three tones per material, muted colours, no wood grain noise. Not a photograph, not a 3D render, not pixel art.\n\nNo books, no tapes, nothing on top, no text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ }
+]

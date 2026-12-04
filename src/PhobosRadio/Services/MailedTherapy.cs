@@ -110,8 +110,8 @@ public static class MailedTherapy
     /// <summary>The best a counsellor can send that will be there in time, within what the player allows.</summary>
     internal static TherapyForm FormFor(SatelliteMailItem item, Pawn patient, bool forBadDay)
     {
-        // No home of the colony's has a camera yet.
-        TherapyForm most = item.otherHome != null && RadioMod.Settings.mostTherapy > TherapyForm.Voice ? TherapyForm.Voice : RadioMod.Settings.mostTherapy;
+        // Another home of the colony's films only with a recorder that has its camera (Radio 0.223.0); a town is taken to have one.
+        TherapyForm most = item.otherHome != null && !CompTapeRecorder.FilmsAt(item.FarMap) && RadioMod.Settings.mostTherapy > TherapyForm.Voice ? TherapyForm.Voice : RadioMod.Settings.mostTherapy;
         double? Hours(TherapyForm form) => most >= form && SatelliteMail.EstimateBack(item, SizeOf(form)) is { } ticks ? ticks / (double)GenDate.TicksPerHour : null;
         return forBadDay ? TherapyFormRule.Choose(most, TherapyForm.Voice, Hours(TherapyForm.Voice), Hours(TherapyForm.Video), false, null)
             : TherapyFormRule.Choose(most, TherapyForm.Letter, Hours(TherapyForm.Voice), Hours(TherapyForm.Video), MindCare.BrokenDown(patient), MindCare.HoursLeft(patient));

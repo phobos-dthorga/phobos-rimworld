@@ -20,6 +20,24 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.468.0] - 2026-12-05 - Draft
+
+What keeps tapes, for D'thorga Radio Framework 0.223.0. Not yet tested in game (rows 1867 to 1875). No setting is new.
+
+### Added
+
+- **Tapes and tape wallets have pictures of their own**, lying about and standing in a bookcase. A tape's label is the colour of its kind.
+- **The tapes window puts tapes in a shelf or a recorder you choose**: somebody is sent with them, and they stay there. **Take down** puts a tape beside its shelf, where a caravan can pack it.
+
+### For modders
+
+- **A shelf that holds hundreds of books at no constant cost** (Building_PhobosTapeShelf), drawn by steps of fullness: docs/modding/mail-and-data.md.
+- **A fitted upgrade's picture can turn with its building** (turns, on a look).
+
+### Save compatibility
+
+- **Safe to add to any save.**
+
 ## [0.467.0] - 2026-12-05 - Draft
 
 Two people who write to each other, for D'thorga Radio Framework 0.222.0. Not yet tested in game (rows 1853, 1859 and 1865). No setting is new. Nothing changes in play by itself.

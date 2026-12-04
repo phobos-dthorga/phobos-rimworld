@@ -138,8 +138,10 @@
       <isEdifice>false</isEdifice>
       <isAttachment>true</isAttachment>
       <maxItemsInCell>6</maxItemsInCell>
+      <!-- Radio 0.223.0: the bookcase's own category of every book is taken out, so cards are all it takes. -->
       <fixedStorageSettings>
         <filter>
+          <categories Inherit="False" />
           <thingDefs>
             <li>PhobosRadio_QslCard</li>
           </thingDefs>
@@ -147,6 +149,7 @@
       </fixedStorageSettings>
       <defaultStorageSettings>
         <filter>
+          <categories Inherit="False" />
           <thingDefs>
             <li>PhobosRadio_QslCard</li>
           </thingDefs>

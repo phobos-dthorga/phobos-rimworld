@@ -48,6 +48,19 @@
   <PhobosTapes_NewWalletTip>Puts the ticked tapes in a new wallet. Those on one shelf, or lying together, go in at once; the others are brought by somebody who hauls.</PhobosTapes_NewWalletTip>
   <PhobosTapes_IntoWallet>Into a wallet ({COUNT})</PhobosTapes_IntoWallet>
   <PhobosTapes_TakeOut>Take out ({COUNT})</PhobosTapes_TakeOut>
+  <PhobosTapes_PutIn>Put in a shelf or recorder ({COUNT})</PhobosTapes_PutIn>
+  <PhobosTapes_PutInTip>Sends the nearest person who can to put the ticked tapes in one tape shelf or recorder. They stay there until you have them moved again: a recorder in somebody's own room can play them with nobody going in.</PhobosTapes_PutInTip>
+  <PhobosTapes_KeeperLine>{SHELF}, {PLACE} ({COUNT} / {ROOM})</PhobosTapes_KeeperLine>
+  <PhobosTapes_Outside>outside</PhobosTapes_Outside>
+  <PhobosTapes_NoKeeper>There is no tape shelf or recorder here with room in it.</PhobosTapes_NoKeeper>
+  <PhobosTapes_NobodyToPutIn>Nobody free can carry them there now.</PhobosTapes_NobodyToPutIn>
+  <PhobosTapes_PuttingIn>{CARRIER} is going to put {COUNT} in the {SHELF}.</PhobosTapes_PuttingIn>
+  <PhobosTapes_TakeDown>Take down ({COUNT})</PhobosTapes_TakeDown>
+  <PhobosTapes_TakeDownTip>Puts it on the floor beside the shelf, forbidden, so that nobody puts it back. Allow it, and somebody will. A caravan can pack it from there.</PhobosTapes_TakeDownTip>
+  <PhobosTapes_TickOnShelf>Tick a tape that is loose on a shelf.</PhobosTapes_TickOnShelf>
+  <PhobosTapes_ShelfTab>{COUNT} of {ROOM} places taken, {TAPES} tapes in all</PhobosTapes_ShelfTab>
+  <PhobosTapes_ShelfHolds>Tapes, with those in wallets: {COUNT}</PhobosTapes_ShelfHolds>
+  <PhobosTapes_ShelfBurnt>The {SHELF} has burnt, and {COUNT} tapes with it.</PhobosTapes_ShelfBurnt>
   <PhobosTapes_Gather>All of one person's together</PhobosTapes_Gather>
   <PhobosTapes_GatherFor>{NAME} ({COUNT} tapes)</PhobosTapes_GatherFor>
   <PhobosTapes_GatherTip>Puts every tape made for one person in one wallet: theirs if they have one, else a new one.</PhobosTapes_GatherTip>

@@ -216,9 +216,10 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork
         foreach (PhobosUpgradeLook look in looks)
         {
             if (!look.Shows(now)) continue;
-            Vector3 at = parent.DrawPos + look.drawOffset;
+            float turn = look.turns ? parent.Rotation.AsAngle : 0f;
+            Vector3 at = parent.DrawPos + (turn == 0f ? look.drawOffset : look.drawOffset.RotatedBy(turn));
             at.y = parent.DrawPos.y + look.altitude;
-            Printer_Plane.PrintPlane(layer, at, look.drawSize, look.Material);
+            Printer_Plane.PrintPlane(layer, at, look.drawSize, look.Material, turn);
             if (Seen.Wants("framework.upgrade-look", parent, look.with[0].defName)) Seen.Note("framework.upgrade-look", parent, look.texPath, look.with[0].defName);
         }
     }

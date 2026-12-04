@@ -206,3 +206,41 @@ public class TapeRulesTests
         Assert.Equal(2, told);
     }
 }
+
+/// <summary>How full a tape shelf looks, and how its loose tapes are packed when it is taken down (Framework 0.468.0).</summary>
+public class TapeShelfRuleTests
+{
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(1, 1)]
+    [InlineData(40, 1)]
+    [InlineData(41, 2)]
+    [InlineData(200, 5)]
+    [InlineData(201, 6)]
+    [InlineData(240, 6)]
+    [InlineData(500, 6)]
+    public void EmptyLooksEmpty_OneShows_AndOnlyTheLastSixthLooksFull(int held, int step) => Assert.Equal(step, TapeShelfRule.Step(held, 240, 6));
+
+    [Fact]
+    public void AShelfWithNoPicturesOrNoPlacesHasNoSteps()
+    {
+        Assert.Equal(0, TapeShelfRule.Step(3, 4, 0));
+        Assert.Equal(0, TapeShelfRule.Step(3, 0, 6));
+    }
+
+    [Fact]
+    public void EveryTapeIsPackedOnce_AndNoWalletIsOverfull()
+    {
+        var listeners = new System.Collections.Generic.List<string>();
+        for (int i = 0; i < 240; i++) listeners.Add("person " + i % 7);
+        System.Collections.Generic.List<System.Collections.Generic.List<int>> wallets = TapeShelfRule.Pack(listeners, 24);
+        Assert.Equal(10, wallets.Count);
+        Assert.All(wallets, wallet => Assert.InRange(wallet.Count, 1, 24));
+        var all = new System.Collections.Generic.List<int>();
+        foreach (System.Collections.Generic.List<int> wallet in wallets) all.AddRange(wallet);
+        all.Sort();
+        Assert.Equal(System.Linq.Enumerable.Range(0, 240), all);
+        // A wallet that is full of one person's is only theirs.
+        Assert.All(wallets.GetRange(0, 7), wallet => Assert.Single(System.Linq.Enumerable.Distinct(System.Linq.Enumerable.Select(wallet, at => listeners[at]))));
+    }
+}

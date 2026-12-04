@@ -213,6 +213,17 @@ PhobosTape tape = PhobosTape.Make(MyDefOf.MyMod_Sermon, "MyMod|" + speaker.Thing
 - **A giver that throws** is named once in the log and not asked again. The rest of the window goes on.
 - **The voice of somebody who has died** (`tape.SpeakerDied`) is never played by itself unless your worker's `PlaysByItself` says otherwise. Please leave it so.
 
+### A shelf for hundreds of books (Framework 0.468.0)
+
+Give your `ThingDef`, made from the game's `BookcaseBase`, the class `Phobos.Framework.Tapes.Building_PhobosTapeShelf`, and set `drawerType` to `MapMeshOnly`. `maxItemsInCell` is how many places a
+cell has. D'thorga Radio Framework's `TapeHardware.xml` is a whole example.
+
+- **It costs nothing while it stands, however full.** The game asks of each thing in a bookcase, again and again, whether it should be hauled away; this one is left out of that.
+- **So haulers only bring.** Things leave by the tapes window, `ITab_PhobosTapeShelf` (put it in `inspectorTabs` in place of the game's) or a job of yours.
+- **Gotcha:** `BookcaseBase` takes the whole category of books. Write `<categories Inherit="False" />` in both filters to take only your own.
+- **Pictures by fullness**: the extension `PhobosTapeShelfExtension` names them without their step (`Shelf` for `Shelf1_south` and `Shelf1_east`), and how many steps there are. Only the empty one
+  needs a picture from behind. Leave it out, and the Def's own picture serves.
+
 ### A thing that holds books, as a folder or a wallet does
 
 The manila folder for research papers and the tape wallet share one base, `PhobosBookHolder<T>` in `Phobos.Framework.Items`. Give it how many it holds, its saved names and

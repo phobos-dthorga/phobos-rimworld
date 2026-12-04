@@ -26,7 +26,7 @@ public static class CareDebugActions
         foreach (Pawn listener in Selected)
             foreach (Pawn speaker in listener.Map.mapPawns.FreeColonistsSpawned.Where(other => other != listener).ToList())
             {
-                GenPlace.TryPlaceThing(Work.RecordTapeMenu.Make(speaker, listener, listener.Map), listener.Position, listener.Map, ThingPlaceMode.Near);
+                GenPlace.TryPlaceThing(Work.RecordTapeMenu.Make(speaker, listener, listener.Map, pictures: made % 2 == 1), listener.Position, listener.Map, ThingPlaceMode.Near);
                 made++;
             }
         Say(made == 0 ? "Select a colonist first, with others at this home." : "Tapes made: " + made);
@@ -39,11 +39,14 @@ public static class CareDebugActions
         Map map = Find.CurrentMap;
         List<Pawn> people = map.mapPawns.FreeColonistsSpawned.ToList();
         if (people.Count < 2) { Say("Two colonists are needed."); return; }
+        // Into a tape shelf where there is one, so that what is measured is how they are meant to be kept.
+        Building_PhobosTapeShelf? shelf = TapeArchive.Keepers(map).OrderByDescending(static keeper => keeper.RoomLeft).FirstOrDefault();
         int made = 0;
         for (int i = TapeRegistry.Count; i < 240; i++, made++)
         {
             Pawn speaker = people[i % people.Count], listener = people[(i + 1 + i / people.Count % (people.Count - 1)) % people.Count];
-            GenPlace.TryPlaceThing(Work.RecordTapeMenu.Make(speaker, listener == speaker ? people[(i + 1) % people.Count] : listener, map), Verse.UI.MouseCell(), map, ThingPlaceMode.Near);
+            PhobosTape tape = Work.RecordTapeMenu.Make(speaker, listener == speaker ? people[(i + 1) % people.Count] : listener, map, pictures: i % 4 == 0);
+            if (shelf is not { RoomLeft: > 0 } || !shelf.GetDirectlyHeldThings().TryAdd(tape, canMergeWithExistingStacks: false)) GenPlace.TryPlaceThing(tape, Verse.UI.MouseCell(), map, ThingPlaceMode.Near);
         }
         Say("Tapes made: " + made + "; in the game: " + TapeRegistry.Count);
     }

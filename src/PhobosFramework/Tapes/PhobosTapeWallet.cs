@@ -1,8 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Items;
+using Phobos.Framework.Work;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace Phobos.Framework.Tapes;
 
@@ -144,6 +147,36 @@ public static class TapeArchive
         Messages.Message(text, wallet, put.NoRoom > 0 ? MessageTypeDefOf.CautionInput : MessageTypeDefOf.TaskCompletion, historical: false);
         if (put.Now > 0 && Seen.Wants("framework.tape-wallet", wallet)) Seen.Note("framework.tape-wallet", wallet, wallet.Title, null, new[] { new KeyValuePair<string, double>("tapes", wallet.Tapes.Count) });
         return wallet;
+    }
+
+    /// <summary>Everything at a home that keeps tapes as ours do and has room for one more: tape shelves and recorders (Framework 0.468.0).</summary>
+    public static List<Building_PhobosTapeShelf> Keepers(Map map) => map.listerThings.GetThingsOfType<Building_PhobosTapeShelf>().Where(static keeper => keeper is { RoomLeft: > 0, Faction.IsPlayer: true } && !keeper.Fogged()).ToList();
+
+    /// <summary>
+    /// Sends somebody to put tapes in one shelf or recorder, one after another, and tells the player who goes (Framework 0.468.0). They stay there until somebody is sent for them
+    /// again, so a recorder in somebody's room keeps the tapes that are meant for them.
+    /// </summary>
+    public static void PutIn(IReadOnlyList<PhobosTape> tapes, Building_PhobosTapeShelf into)
+    {
+        List<PhobosTape> left = tapes.Where(tape => tape.ParentHolder != into && BookHolders.Reachable(tape)).ToList();
+        int noRoom = Math.Max(0, left.Count - into.RoomLeft);
+        if (noRoom > 0) left.RemoveRange(left.Count - noRoom, noRoom);
+        Pawn? goes = left.Count == 0 ? null : SendNearest.Find(into, pawn => pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) && !pawn.WorkTagIsDisabled(WorkTags.Hauling)
+            && left.All(tape => tape.SpawnedParentOrMe is { } at && pawn.CanReach(at, PathEndMode.Touch, Danger.Some)));
+        if (goes == null)
+        {
+            Messages.Message((left.Count == 0 ? "PhobosTapes_NotNow" : "PhobosTapes_NobodyToPutIn").Translate(), into, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        for (int i = 0; i < left.Count; i++)
+        {
+            Job job = JobMaker.MakeJob(BookHolderDefOf.Phobos_FileBook, left[i], into);
+            job.count = 1;
+            goes.jobs.TryTakeOrderedJob(job, JobTag.Misc, requestQueueing: i > 0);
+        }
+        string text = "PhobosTapes_PuttingIn".Translate(goes.LabelShortCap.Named("CARRIER"), left.Count.Named("COUNT"), into.LabelShort.Named("SHELF")).Resolve();
+        if (noRoom > 0) text += " " + "PhobosTapes_NoRoom".Translate(noRoom.Named("COUNT"), into.MaximumBooks.Named("ROOM")).Resolve();
+        Messages.Message(text, into, noRoom > 0 ? MessageTypeDefOf.CautionInput : MessageTypeDefOf.TaskCompletion, historical: false);
     }
 
     /// <summary>Takes tapes out of a wallet, back to its shelf while there is room and else beside it.</summary>

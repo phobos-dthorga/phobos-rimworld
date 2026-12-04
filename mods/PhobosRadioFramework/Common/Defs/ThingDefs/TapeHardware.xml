@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The tape shelf, the tape recorder and its camera (Radio 0.223.0; docs/development/radio-care-mail.md, CL13, CL14, CL18 and CL19). The tape and its wallet are
+    D'thorga Framework's. Costs, work, skills and places are the owner's approved plan's, all authored. Not yet tested in game.
+
+    Both are the game's own bookcase underneath (Phobos.Framework.Tapes.Building_PhobosTapeShelf), so tapes are put away in them as books are. Neither ticks, and both are
+    drawn into the map's mesh, so a full one costs no more than an empty one.
+  -->
+
+  <!-- Two cells, 240 places. Its picture is one of seven by how full it is (assets/phobos-framework/compose_tapes.py), never a tape at a time. -->
+  <ThingDef ParentName="BookcaseBase">
+    <defName>PhobosRadio_TapeShelf</defName>
+    <label>tape shelf</label>
+    <description>A low cabinet with eight narrow shelves, made for tapes: 240 places, for tapes, tape wallets and recorded lessons. A wallet takes one place and holds two dozen tapes, so one cabinet can keep a lifetime of voices.\n\nHaulers fill it and leave it alone. To take something down, open its Contents tab or the tapes window. Taken apart or moved, it puts its loose tapes in wallets first. If it burns down, everything in it is lost, so keep a copy of a voice you could not do without in another room.</description>
+    <thingClass>Phobos.Framework.Tapes.Building_PhobosTapeShelf</thingClass>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Tapes/TapeShelf/Shelf0</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,2)</drawSize>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/Things/Tapes/TapeShelf/ShelfIcon</uiIconPath>
+    <size>(2,1)</size>
+    <stuffCategories IsNull="True" />
+    <costList>
+      <Steel>60</Steel>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <Mass>30</Mass>
+      <WorkToBuild>1800</WorkToBuild>
+      <Flammability>0.8</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <building>
+      <paintable>false</paintable>
+      <!-- A group of its own: linked with a bookcase, each would take the other's settings. -->
+      <storageGroupTag>PhobosTapeShelf</storageGroupTag>
+      <!-- 120 a cell, so 240 in all. -->
+      <maxItemsInCell>120</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <categories Inherit="False" />
+          <thingDefs>
+            <li>Phobos_Tape</li>
+            <li>Phobos_TapeWallet</li>
+            <li>PhobosRadio_RecordedLesson</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <!-- Over a bookcase, so that tapes go here where there is one. -->
+      <defaultStorageSettings>
+        <priority>Critical</priority>
+        <filter>
+          <categories Inherit="False" />
+          <thingDefs>
+            <li>Phobos_Tape</li>
+            <li>Phobos_TapeWallet</li>
+            <li>PhobosRadio_RecordedLesson</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <placeWorkers Inherit="False" />
+    <inspectorTabs Inherit="False">
+      <li>ITab_Storage</li>
+      <li>Phobos.Framework.Interface.ITab_PhobosTapeShelf</li>
+    </inspectorTabs>
+    <comps Inherit="False" />
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <uiOrder>2141</uiOrder>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosRadio_LocalRadio</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Tapes.PhobosTapeShelfExtension">
+        <texPath>Phobos/Radio/Things/Tapes/TapeShelf/Shelf</texPath>
+        <steps>6</steps>
+        <looseDropped>8</looseDropped>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- One cell, worked from its own spot by whoever speaks. It takes no power: its batteries last (a simplification), so it works in a power cut. -->
+  <ThingDef ParentName="BookcaseBase">
+    <defName>PhobosRadio_TapeRecorder</defName>
+    <label>tape recorder</label>
+    <description>A sturdy cassette recorder with a microphone on a cord. A colonist sits down at it and records a tape for somebody dear, and it plays any tape aloud to the room it stands in. It runs on its own batteries, so it works in a power cut.\n\nIt holds four tapes, which you choose in the tapes window. With one in a patient's room, and their tapes in it, nobody has to go in for them to hear a voice they know.\n\nFitted with its camera, it records pictures as well as a voice, which do more good where there is a screen in the room. If it burns, the tapes in it are lost.</description>
+    <thingClass>Phobos.Framework.Tapes.Building_PhobosTapeShelf</thingClass>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Tapes/Recorder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0.15</staticSunShadowHeight>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <stuffCategories IsNull="True" />
+    <costList>
+      <Steel>25</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>6</Mass>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0.6</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <building>
+      <paintable>false</paintable>
+      <storageGroupTag>PhobosTapeRecorder</storageGroupTag>
+      <maxItemsInCell>4</maxItemsInCell>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <fixedStorageSettings>
+        <filter>
+          <categories Inherit="False" />
+          <thingDefs>
+            <li>Phobos_Tape</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <!-- Nothing is hauled to it by itself unless the player ticks tapes in its Storage tab: whose tapes are in whose room is theirs to say, in the tapes window. -->
+      <defaultStorageSettings>
+        <priority>Low</priority>
+        <filter>
+          <categories Inherit="False" />
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <placeWorkers Inherit="False" />
+    <inspectorTabs Inherit="False">
+      <li>ITab_Storage</li>
+      <li>Phobos.Framework.Interface.ITab_PhobosTapeShelf</li>
+    </inspectorTabs>
+    <comps Inherit="False">
+      <li Class="Phobos.Framework.Tapes.CompProperties_PhobosTapePlayer" />
+      <li Class="Phobos.Radio.CompProperties_TapeRecorder" />
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <uiOrder>2142</uiOrder>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosRadio_LocalRadio</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeTapeCamera</li></with>
+            <texPath>Phobos/Radio/Things/Tapes/RecorderCamera</texPath>
+            <drawSize>(1,1)</drawSize>
+            <turns>true</turns>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeTapeCamera</defName>
+    <label>recorder's camera</label>
+    <description>A small video camera clamped to the recorder. What is recorded at it has pictures as well as a voice, and does more good where there is a screen in the room it is played in. With one at another home of yours, a counsellor there can answer by video.</description>
+    <buildings>
+      <li>PhobosRadio_TapeRecorder</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+    <figures>
+      <!-- 1: what is recorded at it has pictures (Phobos.Radio.Services.RadioUpgrades.TapeCamera). -->
+      <li><name>tapeCamera</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

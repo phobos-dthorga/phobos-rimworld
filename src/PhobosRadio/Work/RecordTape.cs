@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+
 using Phobos.Framework.Rules;
 using Phobos.Framework.Tapes;
 using Phobos.Radio.Services;
@@ -35,20 +36,20 @@ public class JobDriver_PhobosRecordTape : JobDriver_PhobosLongDeskWork
 
     protected override void Finish()
     {
-        PhobosTape tape = RecordTapeMenu.Make(pawn, Listener!, Desk.Map);
+        PhobosTape tape = RecordTapeMenu.Make(pawn, Listener!, Desk.Map, CompTapeRecorder.Films(Desk));
         Place(tape);
         TapePlaying.Recorded(pawn, Listener!);
         Messages.Message("PhobosRadioTapes_Recorded".Translate(pawn.LabelShortCap.Named("SPEAKER"), Listener!.LabelShort.Named("LISTENER")).Resolve(), tape, MessageTypeDefOf.TaskCompletion, historical: false);
-        if (Seen.Wants("radio.tape-recorded", pawn)) Seen.Note("radio.tape-recorded", pawn, tape.Title, null, new[] { new KeyValuePair<string, double>("strength", tape.Strength) });
+        string form = tape.Pictures ? "pictures" : "voice";
+        if (Seen.Wants("radio.tape-recorded", pawn, form)) Seen.Note("radio.tape-recorded", pawn, tape.Title, form, new[] { new KeyValuePair<string, double>("strength", tape.Strength) });
     }
 }
 
 /// <summary>A station's right-click option to record a tape for somebody, with everybody it could be for; and the making of one.</summary>
 public static class RecordTapeMenu
 {
-    public static IEnumerable<FloatMenuOption> For(CompRadio station, Pawn pawn)
+    public static IEnumerable<FloatMenuOption> For(Thing desk, Pawn pawn)
     {
-        Thing desk = station.parent;
         if (!pawn.IsColonistPlayerControlled || desk.Map != pawn.Map || desk.TryGetComp<CompPhobosTapePlayer>() is not { Props.records: true } || !RadioFlare.Works(desk) || pawn.DevelopmentalStage.Baby()) yield break;
         string label = "PhobosRadioTapes_MenuRecord".Translate().Resolve();
         string? why = !RadioUsers.Talks(pawn) ? "PhobosRadioTapes_CannotTalk".Translate(pawn.LabelShortCap.Named("SPEAKER")).Resolve()
@@ -78,12 +79,12 @@ public static class RecordTapeMenu
         : TapePlaying.RecordWait(speaker, listener) is > 0 and var wait ? "PhobosRadioTapes_RecordTooSoon".Translate(wait.ToStringTicksToPeriod().Named("TIME")).Resolve() : null;
 
     /// <summary>The tape one colonist makes for another. What is kept as its strength is how well they speak: what the listener thinks of them is asked when it is played.</summary>
-    internal static PhobosTape Make(Pawn speaker, Pawn listener, Map home)
+    internal static PhobosTape Make(Pawn speaker, Pawn listener, Map home, bool pictures)
     {
         float speaks = (speaker.skills?.GetSkill(SkillDefOf.Social) is { TotallyDisabled: false } social ? social.Level : 0) / 20f;
         string title = "PhobosRadioTapes_Title".Translate(speaker.LabelShortCap.Named("SPEAKER"), listener.LabelShort.Named("LISTENER"), GenDate.DateShortStringAt(GenTicks.TicksAbs, Find.WorldGrid.LongLatOf(home.Tile)).Named("DATE")).Resolve();
         return PhobosTape.Make(CareDefOf.PhobosRadio_TapeFromHome, "home|" + speaker.ThingID + "|" + listener.ThingID + "|" + GenTicks.TicksAbs, speaker, speaker.LabelShortCap, listener, listener.LabelShortCap,
-            title, Words(speaker, listener, home), pictures: false, speaks);
+            title, Words(speaker, listener, home), pictures, speaks);
     }
 
     /// <summary>What is said on it, put together once from the lines in XML.</summary>

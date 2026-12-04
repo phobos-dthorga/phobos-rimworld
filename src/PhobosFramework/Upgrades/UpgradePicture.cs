@@ -25,6 +25,8 @@ public class PhobosUpgradeLook
     public float altitude = 0.02f;
     /// <summary>It takes the place of the building's own picture rather than being added to it.</summary>
     public bool replaces;
+    /// <summary>It turns with the building, for one whose own picture does (0.468.0); else it lies as it was drawn whichever way the building faces.</summary>
+    public bool turns;
 
     [Unsaved] Material? material;
 
