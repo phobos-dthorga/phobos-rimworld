@@ -11,6 +11,7 @@ owner before recording their running game**, and ask them to save first. Paths c
     python scripts/perf.py report                          the newest recording again
     python scripts/perf.py mod "D'thorga Medical"          one mod: its busiest methods and where its time went
     python scripts/perf.py callers GenTypes.IsSealedWithCache   which code and mods lead to one method, and when
+    python scripts/perf.py savings                         where our own code could cost less, with its file and line
     python scripts/perf.py compare                         the last two recordings: what each was of, shares, ms a tick
     python scripts/perf.py trend                           our own mods' share of ticking in every recording kept
     python scripts/perf.py reindex --all                   recordings from before kit 1.151.0, rebuilt with their timelines
@@ -23,7 +24,7 @@ owner before recording their running game**, and ask them to save first. Paths c
 
 Ask the owner before stack and heap too: heap takes a Windows snapshot (a pause of about half a second), and heap --gcdump forces a
 full garbage collection, so the game pauses until it is done. With D'thorga Framework 0.380.0 on, a recording also has the game's own
-ticks and frames a second. reindex, callers, trend, report and compare only read files.
+ticks and frames a second. reindex, callers, savings, trend, report and compare only read files.
 """
 from pathlib import Path
 import sys

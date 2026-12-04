@@ -1,0 +1,12 @@
+{
+  "notes": [
+    {
+      "method": "SeenInPlay.Wants",
+      "note": "Only with \"Note what is seen in play\" on in D'thorga Framework's settings (a testing setting, off by default; the owner has it on)."
+    },
+    {
+      "method": "Phobos.LocalFixes.*",
+      "note": "A fix for the owner's own game, kept in .local and not shipped; its code is in no public repository."
+    }
+  ]
+}

@@ -176,6 +176,10 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   recording** and its mods' settings prints, so `compare` says when settings changed. The owner reads all of this on D'thorga
   Companion's **Performance** page (Shift+F; Ctrl+Alt+P records from inside the game), with every mod, method and log message
   linked: point them there rather than pasting tables.
+- **Find what our own code could save with `python scripts/perf.py savings`** (kit 1.174.0; the owner, 4 Dec 2026: "Yes, build the
+  savings report first"), before reading code or any other table: each piece of work once, what it waits on, its file and line now, and
+  whether it changed after the version recorded, so a recording from an older install still answers. **A cost kept on purpose, or there
+  only with a testing setting on, gets a line in `config/performance-notes.json`**, so it is not worked out again.
 - **A frozen or stuck game: `python scripts/perf.py stack`** (owner's go-ahead, 18 Nov 2026), before guessing from code.
 - **Memory: start with `watch`** (owner, 19 Nov 2026), which follows the game without pausing it (`--no-counters` attaches
   nothing). Then `heap`, and **`heap-compare`** for what grew: **take three over minutes before calling it a leak**. **Ask the
