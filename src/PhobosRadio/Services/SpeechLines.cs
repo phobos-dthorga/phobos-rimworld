@@ -13,6 +13,9 @@ public static class SpeechLines
     /// <summary>A talk that runs over by less than this, in ticks, is not worth waiting for (authored: a second at normal speed).</summary>
     const int LeastExtraTicks = 60;
 
+    /// <summary>A chance of being misheard under this is neither said nor read back (authored: one request in a hundred).</summary>
+    public const double WorthSaying = 0.01;
+
     /// <summary>Whether voice lines are worked out by the words that get through.</summary>
     public static bool ByWords => RadioMod.Settings.dataSpeed == DataSpeedChoice.Shannon;
 

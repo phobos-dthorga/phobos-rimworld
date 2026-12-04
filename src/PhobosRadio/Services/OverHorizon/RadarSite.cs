@@ -205,7 +205,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         }
     }
 
-    /// <summary>What a power line brings it now (Radio 0.203.0; docs/development/remote-power.md, RP4).</summary>
+    /// <summary>What a power line brings it now (Radio 0.206.0; docs/development/remote-power.md, RP4).</summary>
     float LineWatts => WorldComponent_PhobosPowerLines.Current?.At(Tile)?.Gets ?? 0f;
 
     /// <summary>What it would take from a power line: what its own generators leave it short of its best.</summary>

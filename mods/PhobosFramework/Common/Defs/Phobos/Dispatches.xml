@@ -2,7 +2,7 @@
 <Defs>
   <!--
     What other factions send when they are asked (Framework 0.448.0; docs/development/faction-dispatches.md). A PhobosDispatchDef is a kind of dispatch: whom one may ask, its price in goodwill, how
-    long it takes, what there is to choose from, and its words. Another mod adds a kind with a Def like the supply drop's; it then shows on every comms console. Prices and times are authored.
+    long it takes, what there is to choose from, and its words. Another mod adds a kind with a Def like the supply drop's; it then shows on every comms console, and on a radio call. Prices and times are authored.
   -->
   <Phobos.Framework.Dispatches.PhobosDispatchDef>
     <defName>PhobosDispatch_SupplyDrop</defName>
@@ -90,6 +90,17 @@
   </Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
 
   <!-- How it gets there: the lowest order that can go first. The vehicle part adds an aircraft and parachutes before this one. -->
+  <Phobos.Framework.Dispatches.PhobosCourierDef>
+    <defName>PhobosCourier_Road</defName>
+    <label>to the road</label>
+    <description>Brought to a convoy on the road, straight into what it carries.</description>
+    <workerClass>Phobos.Framework.Dispatches.DispatchCourier_Road</workerClass>
+    <order>100</order>
+    <ground>false</ground>
+    <road>true</road>
+    <arrivalText>It was dropped beside the road, and your people have loaded it.</arrivalText>
+  </Phobos.Framework.Dispatches.PhobosCourierDef>
+
   <Phobos.Framework.Dispatches.PhobosCourierDef>
     <defName>PhobosCourier_DropPods</defName>
     <label>drop pods</label>

@@ -1,6 +1,6 @@
 # Power for far places: lines, towers and what feeds them (4 Dec 2026)
 
-**Status (5 Dec 2026):** **part 1 is built** (Framework 0.450.0 and Radio 0.203.0, [as built](#part-1-as-built)): RP1 to RP6, RP12 and the first half of RP9. Not yet tested in game: rows 1661 to 1677 of [the test pass](in-game-test-pass.md). **Part 2 is not built**: data on the wire, the hum on HF, fires, enemies who cut and tap, and the places that make power.
+**Status (5 Dec 2026):** **part 1 is built** (Framework 0.455.0 and Radio 0.206.0, [as built](#part-1-as-built)): RP1 to RP6, RP12 and the first half of RP9. Not yet tested in game: rows 1661 to 1677 of [the test pass](in-game-test-pass.md). **Part 2 is not built**: data on the wire, the hum on HF, fires, enemies who cut and tap, and the places that make power.
 
 **Where it came from:** the owner, 4 Dec 2026, asked what powers that radar's two sites: "Perhaps we can use our RTG design? It might need a few, but yeah. Or alternatively (or even as well), we can design a remote power solution and transmission towers. We can look to that Outpost mod and its code for inspiration."
 
@@ -16,7 +16,7 @@
 
 ## Part 1 as built
 
-Framework 0.450.0 and Radio 0.203.0, 5 Dec 2026. **Everything here that is not marked [O] is the agent's choice, for the owner to revise.** Every figure is in one Def, `Defs/Phobos/Framework/PowerLines.xml`.
+Framework 0.455.0 and Radio 0.206.0, 5 Dec 2026. **Everything here that is not marked [O] is the agent's choice, for the owner to revise.** Every figure is in one Def, `Defs/Phobos/Framework/PowerLines.xml`.
 
 ### What differs from the design
 

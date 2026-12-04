@@ -3,7 +3,7 @@ using System;
 namespace Phobos.Framework.Rules;
 
 /// <summary>
-/// One wire across the country with the ground as the way back (Framework 0.450.0; docs/development/remote-power.md, RP3 and RP9). Game-free.
+/// One wire across the country with the ground as the way back (Framework 0.455.0; docs/development/remote-power.md, RP3 and RP9). Game-free.
 /// <para>The loss is the real sum: a current of watts ÷ volts through the wire's ohms turns current² × ohms into heat. The voltage is taken to be held up along the way, as real long lines of
 /// this kind do with regulators, so the sum is added up over the length: what arrives = sent ÷ (1 + sent × ohms ÷ volts²). Little power goes very far; however much is sent, no more than
 /// volts² ÷ ohms ever arrives.</para>
@@ -37,7 +37,7 @@ public static class PowerLineRule
     public static double WorkFactor(int steepness) => steepness <= 0 ? 1 : steepness == 1 ? 1.15 : steepness == 2 ? 1.4 : 1.8;
 }
 
-/// <summary>A town's contract for power (Framework 0.450.0; RP6): what it wants, what it pays, and how it takes being left in the dark. Game-free.</summary>
+/// <summary>A town's contract for power (Framework 0.455.0; RP6): what it wants, what it pays, and how it takes being left in the dark. Game-free.</summary>
 public static class PowerContractRule
 {
     /// <summary>What a town of so many people would take, in watts, to the nearest 500.</summary>

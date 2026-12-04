@@ -619,8 +619,8 @@ Two kinds of place on the world map, founded by a caravan. Everything is in XML;
 
 - **`SitePowers.Register(place => ...)`** gives a far place electricity from something of yours: return a `SitePower(label, watts)` for each source. It is asked at most once every 250 ticks for each site. One that throws is switched off with one warning.
 - **`RadarTargets.Register(IRadarTargetSource)`**, as for every radar, makes a thing of yours in flight visible to this one too. Its size in square metres decides how far.
-- **A convoy's crew counts as people at the site** by D'thorga Framework's `CaravanHands.All` and `CaravanTravel` (from 0.203.0; `RadarSites.Aboard` and `RadarSites.Driving` before).
-- **A finished site takes from a [power line](../framework-modding.md#power-lines-across-the-world-map-framework-04500)** what every other source leaves it short of `fullWatts` (from 0.203.0).
+- **A convoy's crew counts as people at the site** by D'thorga Framework's `CaravanHands.All` and `CaravanTravel` (from 0.206.0; `RadarSites.Aboard` and `RadarSites.Driving` before).
+- **A finished site takes from a [power line](../framework-modding.md#power-lines-across-the-world-map-framework-04550)** what every other source leaves it short of `fullWatts` (from 0.206.0).
 
 ## Dev actions
 

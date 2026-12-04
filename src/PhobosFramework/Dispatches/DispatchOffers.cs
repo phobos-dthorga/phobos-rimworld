@@ -10,10 +10,10 @@ namespace Phobos.Framework.Dispatches;
 /// <summary>Somebody asking a faction for something.</summary>
 /// <param name="Sender">The faction asked.</param>
 /// <param name="Asker">Who asks, or null.</param>
-/// <param name="Home">The colony it is for.</param>
+/// <param name="Home">The colony it is for, or null with none: something of theirs that is stuck can still be helped (Framework 0.453.0).</param>
 /// <param name="Receiver">Whose colony it is.</param>
 /// <param name="From">Where they would set out from, or null for the nearest place of theirs.</param>
-public sealed record DispatchAsk(Faction Sender, Pawn? Asker, Map Home, Faction Receiver, PlanetTile? From = null);
+public sealed record DispatchAsk(Faction Sender, Pawn? Asker, Map? Home, Faction Receiver, PlanetTile? From = null);
 
 /// <summary>One thing a faction would send, with its price: plain data, shown by a console, a radio call or anything else in its own way.</summary>
 public sealed record DispatchOffer(PhobosDispatchDef Def, DispatchAsk Ask, string Key, string Label, int Goodwill, List<ThingDefCountClass> Goods,
@@ -21,6 +21,9 @@ public sealed record DispatchOffer(PhobosDispatchDef Def, DispatchAsk Ask, strin
 {
     /// <summary>The line to choose, with this price where it names one.</summary>
     public string Option(int goodwill) => Label.Formatted(goodwill.Named("GOODWILL")).Resolve();
+
+    /// <summary>What it would bring, in words (Framework 0.453.0): as it is asked for, and as it is read back.</summary>
+    public string Says => Def.Worker.What(Key, Goods);
 }
 
 /// <summary>A page of a call: what the line that opens it says, why it is refused, or null; and what it says and offers, or the pages it leads on to.</summary>
@@ -63,17 +66,34 @@ public abstract class DispatchWorker
     /// <summary>Its page for this call, or null when there is nothing to say of it.</summary>
     public abstract DispatchPage? Page(DispatchAsk ask);
 
-    /// <summary>What was sent, for the letter: a choice's name, or a list.</summary>
-    public virtual string What(DispatchOrder order) =>
-        def.Choice(order.key)?.label ?? order.goods.Select(g => g.LabelCap.ToString()).ToCommaList();
+    /// <summary>What it brings, in words: a choice's name, or a list.</summary>
+    public virtual string What(string key, List<ThingDefCountClass> goods) => def.Choice(key)?.label ?? Say(goods).ToCommaList(useAnd: true);
+
+    public string What(DispatchOrder order) => What(order.key, order.goods);
+
+    /// <summary>
+    /// The offer as somebody on a bad line takes it down (Framework 0.453.0): one thing on the list lost, or half of it, and the price by what they heard. The same offer when nothing in it
+    /// could be lost.
+    /// </summary>
+    public virtual DispatchOffer Misheard(DispatchOffer offer)
+    {
+        int[] counts = offer.Goods.Select(g => g.count).ToArray();
+        int[] heard = DispatchRule.Misheard(counts, Rand.Value, Rand.Value);
+        if (heard.SequenceEqual(counts)) return offer;
+        List<ThingDefCountClass> goods = offer.Goods.Select((g, i) => new ThingDefCountClass(g.thingDef, heard[i]) { stuff = g.stuff }).Where(g => g.count > 0).ToList();
+        return offer with { Goods = goods, Goodwill = def.Price(goods, offer.Ask.Sender, offer.Ask.Receiver) };
+    }
+
+    protected static IEnumerable<string> Say(List<ThingDefCountClass> goods) => goods.Select(g => g.LabelCap.ToString());
 }
 
 /// <summary>A choice of loads, each written in the Def.</summary>
 public sealed class DispatchWorker_Choices : DispatchWorker
 {
-    public override DispatchPage Page(DispatchAsk ask)
+    public override DispatchPage? Page(DispatchAsk ask)
     {
-        var target = new DispatchTarget_Colony(ask.Home, ask.Asker);
+        if (ask.Home is not { } home) return null;
+        var target = new DispatchTarget_Colony(home, ask.Asker);
         string? refusal = GameComponent_PhobosDispatches.Current?.Refusal(def, ask.Sender, ask.Receiver, def.goodwill)
             ?? (target.Find() is { } place ? DispatchCouriers.Refusal(ask.Sender, place) : null);
         string text = def.askText.Formatted(ask.Sender.Name.Named("FACTION"), def.choices.Max(c => c.valueSilver).ToString("0").Named("VALUE")).Resolve();
@@ -81,6 +101,12 @@ public sealed class DispatchWorker_Choices : DispatchWorker
             new DispatchOffer(def, ask, c.key, c.label.CapitalizeFirst(), def.goodwill, Goods(c), target, def.DelayFor(ask, target.Tile))).ToList();
         return new DispatchPage(def, ask) { Goodwill = def.goodwill, Refusal = refusal, Text = text, Offers = offers };
     }
+
+    /// <summary>They take down another of the loads.</summary>
+    public override DispatchOffer Misheard(DispatchOffer offer) =>
+        def.choices.Where(c => c.key != offer.Key).TryRandomElement(out DispatchChoice other)
+            ? offer with { Key = other.key, Label = other.label.CapitalizeFirst(), Goods = Goods(other) }
+            : offer;
 
     /// <summary>The load's things: each its share of the value, in whole numbers.</summary>
     public static List<ThingDefCountClass> Goods(DispatchChoice choice)

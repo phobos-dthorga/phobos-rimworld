@@ -208,6 +208,10 @@
       "asked for the parts": [{"key": "dispatch.asked", "variant": "Parts"}]
     }},
     "1611": [{"key": "dispatch.turned-back", "variant": "gone"}],
+    "1617": [{"key": "dispatch.arrived", "variant": "PhobosCourier_Road"}],
+    "1622": ["radio.dispatch-misheard"],
+    "1623": ["radio.dispatch-favour"],
+    "1624": [{"key": "radio.favour", "variant": "restored"}],
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],
@@ -1434,7 +1438,7 @@
     "728": ["radio.raid-warning"],
     "729": ["radio.contact-arcs"],
     "730": ["radio.radiotalk-at-station"],
-    "731": [{"key": "radio.faction-call", "variant": "supply"}],
+    "731": [{"key": "radio.faction-call", "variant": "dispatch"}],
     "749": [{"key": "radio.qsl-card-drawn"}],
     "750": [{"key": "radio.qsl-card-front"}],
     "764": [{"key": "radio.qsl-card-band"}],

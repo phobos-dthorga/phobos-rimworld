@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Phobos.Framework.Rules.Tests;
 
-/// <summary>Power lines across the world map (Framework 0.450.0): what is lost, who gets what on a network, towns' contracts, and the way a line takes.</summary>
+/// <summary>Power lines across the world map (Framework 0.455.0): what is lost, who gets what on a network, towns' contracts, and the way a line takes.</summary>
 public class PowerLineRuleTests
 {
     const double Volts = 12700, Steel = 11;

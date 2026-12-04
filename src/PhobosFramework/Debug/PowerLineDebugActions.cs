@@ -7,7 +7,7 @@ using Verse;
 
 namespace Phobos.Framework.Debug;
 
-/// <summary>For trying power lines without the weeks of work (Framework 0.450.0). Each changes the running game, as its name says.</summary>
+/// <summary>For trying power lines without the weeks of work (Framework 0.455.0). Each changes the running game, as its name says.</summary>
 public static class PowerLineDebugActions
 {
     static void Say(string text) => Messages.Message(text, MessageTypeDefOf.TaskCompletion, historical: false);

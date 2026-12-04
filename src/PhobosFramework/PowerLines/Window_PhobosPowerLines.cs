@@ -12,7 +12,7 @@ using Verse;
 namespace Phobos.Framework.PowerLines;
 
 /// <summary>
-/// Every power line of the colony's in one window (Framework 0.450.0; docs/development/remote-power.md): what each home sends or takes, each line with what goes into it and what is lost, the towns that buy power or
+/// Every power line of the colony's in one window (Framework 0.455.0; docs/development/remote-power.md): what each home sends or takes, each line with what goes into it and what is lost, the towns that buy power or
 /// would, and those to be asked for leave. Presentation only. Read again when something changes, and at most every 250 ticks.
 /// </summary>
 public class Window_PhobosPowerLines : Window
@@ -247,7 +247,7 @@ public class Window_PhobosPowerLines : Window
     }
 }
 
-/// <summary>Says which stretches are down, and which towns sit in the dark, until somebody sees to them (Framework 0.450.0).</summary>
+/// <summary>Says which stretches are down, and which towns sit in the dark, until somebody sees to them (Framework 0.455.0).</summary>
 public class Alert_PhobosPowerLines : Alert
 {
     readonly List<GlobalTargetInfo> where = new();

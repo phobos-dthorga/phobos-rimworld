@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Phobos.Framework.Rules;
 
 /// <summary>
-/// The cheapest way between two places of a net, such as the tiles of a world (Framework 0.450.0). <paramref name="guess"/> must never be more than the true cost still to go. Game-free.
+/// The cheapest way between two places of a net, such as the tiles of a world (Framework 0.455.0). <paramref name="guess"/> must never be more than the true cost still to go. Game-free.
 /// </summary>
 public static class TileRouteRule
 {

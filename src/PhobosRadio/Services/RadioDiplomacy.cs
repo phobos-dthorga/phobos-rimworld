@@ -206,9 +206,6 @@ public static class RadioDiplomacy
     // ---- The pieces ----
 
     /// <summary>A supply drop over this line (Radio 0.54.0, B2): cheaper on a clean one, the console's price otherwise.</summary>
-    public static int SupplyGoodwill(FactionDoctorLink link, int consolePrice) =>
-        SpeechLines.Goodwill(link, RadioRulesDef.Current.radioSupplyGoodwillClean, consolePrice);
-
     /// <summary>Whether a request over this line is misheard: the named roll at the line's chance (<see cref="SpeechLines.MishearChance"/>).</summary>
     public static bool Misheard(FactionDoctorLink link)
     {
@@ -219,7 +216,7 @@ public static class RadioDiplomacy
     }
 
     /// <summary>A voice line's figures for a sighting: what it has to spare, the share of words that get through, and the chance a request is misheard.</summary>
-    static KeyValuePair<string, double>[] Figures(FactionDoctorLink link, double chance) => new[]
+    internal static KeyValuePair<string, double>[] Figures(FactionDoctorLink link, double chance) => new[]
     {
         new KeyValuePair<string, double>("marginDb", link.MarginDb), new KeyValuePair<string, double>("words", SpeechRule.Words(link.MarginDb)),
         new KeyValuePair<string, double>("chance", chance),

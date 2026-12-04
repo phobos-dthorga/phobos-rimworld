@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- Power lines across the world map (Framework 0.450.0). A "stretch" is the line from one tile to the next. -->
+  <!-- Power lines across the world map (Framework 0.455.0). A "stretch" is the line from one tile to the next. -->
   <PhobosFramework_SettingPowerLinesWear>Power lines wear, and storms bring them down</PhobosFramework_SettingPowerLinesWear>
   <PhobosFramework_SettingPowerLinesWearDesc>A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Off: no line falls by itself. One that is down stays down until it is mended.</PhobosFramework_SettingPowerLinesWearDesc>
 

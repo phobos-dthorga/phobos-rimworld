@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Power lines across the world map (Framework 0.450.0; docs/development/remote-power.md, RP1 to RP6; the owner's cards of 4 Dec 2026). One wire with the ground as the way back, as far farms in Australia
+  <!-- Power lines across the world map (Framework 0.455.0; docs/development/remote-power.md, RP1 to RP6; the owner's cards of 4 Dec 2026). One wire with the ground as the way back, as far farms in Australia
        are fed: 12,700 volts, and steel wire of three strands of 2.75 mm at 11 ohms a kilometre (Olex, Aerial catalogue, galvanised steel conductor 3/2.75, 20 degrees C; read 5 Dec 2026). Every price, time,
        chance and goodwill is authored. -->
   <Phobos.Framework.PowerLines.PhobosPowerLineRulesDef>

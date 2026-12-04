@@ -7,7 +7,7 @@ using Verse;
 
 namespace Phobos.Framework.PowerLines;
 
-/// <summary>A kind of wire a line across the world map can be strung with (Framework 0.450.0; docs/development/remote-power.md, RP3). Data, so another mod's metal can be one.</summary>
+/// <summary>A kind of wire a line across the world map can be strung with (Framework 0.455.0; docs/development/remote-power.md, RP3). Data, so another mod's metal can be one.</summary>
 public class PhobosPowerWireDef : Def
 {
     public float ohmsPerKilometre = 11f;
@@ -35,7 +35,7 @@ public class PhobosPowerWireDef : Def
     }
 }
 
-/// <summary>The starting figures for power lines (Framework 0.450.0). One Def; the first loaded wins.</summary>
+/// <summary>The starting figures for power lines (Framework 0.455.0). One Def; the first loaded wins.</summary>
 public class PhobosPowerLineRulesDef : PhobosRulesDef
 {
     /// <summary>From the wire to the ground.</summary>

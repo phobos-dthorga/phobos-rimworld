@@ -36,7 +36,7 @@ public sealed class FlowUser
 }
 
 /// <summary>
-/// Who gets what on a network of lines (Framework 0.450.0; docs/development/remote-power.md, RP3). Each user is fed from the nearest feeder that has power left, "near" being the least ohms; the
+/// Who gets what on a network of lines (Framework 0.455.0; docs/development/remote-power.md, RP3). Each user is fed from the nearest feeder that has power left, "near" being the least ohms; the
 /// rest of what it wants comes from the next nearest. Branches share their wire, so what one user draws makes the others' losses larger. Where two feeders use the same stretch, each feeder's loss on
 /// it is worked out for itself (a simplification). Game-free.
 /// <para>Cost: one shortest-way search for each feeder, and some twenty walks over its tree for each rank of users that does not get all it wants. A hundred stretches take well under a

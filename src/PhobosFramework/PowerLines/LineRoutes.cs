@@ -11,7 +11,7 @@ namespace Phobos.Framework.PowerLines;
 /// <summary>What a planned route would take: told before anything is decided.</summary>
 public sealed record RouteFigures(int Tiles, List<ThingDefCountClass> Cost, float Hours, double Ohms, List<Settlement> Neutral, List<Settlement> Hostile);
 
-/// <summary>Where a line can go (Framework 0.450.0; RP1): as straight as it can, a little out of its way for easier ground, along lines that are there already for nothing, and never over open water or
+/// <summary>Where a line can go (Framework 0.455.0; RP1): as straight as it can, a little out of its way for easier ground, along lines that are there already for nothing, and never over open water or
 /// mountains nobody can cross.</summary>
 public static class LineRoutes
 {

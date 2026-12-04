@@ -13,7 +13,7 @@ public class WorldObjectCompProperties_PhobosPowerLines : WorldObjectCompPropert
     public WorldObjectCompProperties_PhobosPowerLines() => compClass = typeof(WorldObjectComp_PhobosPowerLines);
 }
 
-/// <summary>Puts the lines' buttons on a caravan and on a home, and a caravan's work on its line of text (Framework 0.450.0). It saves nothing and does nothing each tick.</summary>
+/// <summary>Puts the lines' buttons on a caravan and on a home, and a caravan's work on its line of text (Framework 0.455.0). It saves nothing and does nothing each tick.</summary>
 public class WorldObjectComp_PhobosPowerLines : WorldObjectComp
 {
     public override IEnumerable<Gizmo> GetGizmos()
@@ -133,7 +133,7 @@ public static class LineButtons
 }
 
 /// <summary>
-/// Planning a line on the world map (Framework 0.450.0; RP1; the owner's card: "Plan a route, then lay it"): the route to the tile under the mouse is drawn with what it takes; a click says the whole of it, with
+/// Planning a line on the world map (Framework 0.455.0; RP1; the owner's card: "Plan a route, then lay it"): the route to the tile under the mouse is drawn with what it takes; a click says the whole of it, with
 /// each kind of wire, and lets the player plan it, or go on from there to steer it. Presentation only.
 /// </summary>
 public static class LinePlanner

@@ -57,7 +57,7 @@ public sealed class PowerContract : IExposable
 }
 
 /// <summary>
-/// The towns along the lines (Framework 0.450.0; docs/development/remote-power.md, RP1 and RP6; the owner's words: "other factions where they pay appropriately and are mad if you suddenly cut their
+/// The towns along the lines (Framework 0.455.0; docs/development/remote-power.md, RP1 and RP6; the owner's words: "other factions where they pay appropriately and are mad if you suddenly cut their
 /// connection"). Near a town its leave is asked: free from an ally, silver from a neutral one, and nobody asks an enemy. A town of industry that is not hostile buys power by contract.
 /// </summary>
 public static class PowerTowns

@@ -11,7 +11,7 @@ using Verse;
 namespace Phobos.Framework.PowerLines;
 
 /// <summary>
-/// Power lines across the world map (Framework 0.450.0; docs/development/remote-power.md, RP1 to RP6; the owner's cards of 4 Dec 2026): every stretch, the caravans at work on them, the towns' leave and their
+/// Power lines across the world map (Framework 0.455.0; docs/development/remote-power.md, RP1 to RP6; the owner's cards of 4 Dec 2026): every stretch, the caravans at work on them, the towns' leave and their
 /// contracts, and what each place sends and gets. The sums are <see cref="PowerFlowRule"/>'s; the work is <see cref="LineWork"/>'s; the towns are <see cref="PowerTowns"/>'.
 /// <para>Cost: nothing while there is no line. Otherwise a step of 250 ticks for the caravans at work and the batteries' levels; the whole sum when something has changed (at most once in those
 /// 250 ticks) and once a game hour; and a chance for each stretch once a day.</para>

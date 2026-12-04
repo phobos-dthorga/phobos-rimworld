@@ -51,7 +51,7 @@ public sealed class LineJob : IExposable
 }
 
 /// <summary>
-/// Laying, mending, going over and taking down a line (Framework 0.450.0; RP1 and RP9; the owner's card: "Plan a route, then lay it": a caravan works along it by itself, and can stop and go on later). A
+/// Laying, mending, going over and taking down a line (Framework 0.455.0; RP1 and RP9; the owner's card: "Plan a route, then lay it": a caravan works along it by itself, and can stop and go on later). A
 /// caravan takes the nearest stretch that wants its work, along the line where it stands on one; works while it is halted and awake; and is sent on to the next. Sent anywhere else, it has left the work.
 /// </summary>
 public static class LineWork

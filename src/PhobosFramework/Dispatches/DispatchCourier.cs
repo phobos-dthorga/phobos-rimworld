@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Phobos.Framework.Dispatches;
@@ -25,7 +26,7 @@ public static class DispatchCouriers
     static List<PhobosCourierDef> Ordered =>
         ordered ??= DefDatabase<PhobosCourierDef>.AllDefsListForReading.OrderBy(d => d.order).ThenBy(d => d.defName).ToList();
 
-    static bool Goes(PhobosCourierDef courier, DispatchPlace place) => place.Space ? courier.space : courier.ground;
+    static bool Goes(PhobosCourierDef courier, DispatchPlace place) => place.Road != null ? courier.road : place.Space ? courier.space : courier.ground;
 
     /// <summary>Those that can bring goods to this place now, the first choice first.</summary>
     public static IEnumerable<PhobosCourierDef> For(Faction sender, DispatchPlace place) =>
@@ -43,6 +44,16 @@ public static class DispatchCouriers
             if (why.NullOrEmpty()) why = refused;
         }
         return why.NullOrEmpty() ? "PhobosDispatch_RefuseNoWay".Translate(sender.Name.Named("FACTION")).Resolve() : why;
+    }
+}
+
+/// <summary>To a convoy on the road, where there is no map for it to come down on: straight into what the convoy carries (Framework 0.452.0).</summary>
+public sealed class DispatchCourier_Road : DispatchCourier
+{
+    public override bool Deliver(Faction sender, DispatchPlace place, List<Thing> goods)
+    {
+        foreach (Thing thing in goods) CaravanInventoryUtility.GiveThing(place.Road!, thing);
+        return true;
     }
 }
 

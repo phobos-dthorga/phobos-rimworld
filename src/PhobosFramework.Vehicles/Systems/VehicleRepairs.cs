@@ -417,6 +417,9 @@ public sealed class VehicleRepairs
 
     List<(ThingDef def, int count)>? AffordableOption(RepairWork repair) => repair.Options.FirstOrDefault(Affordable);
 
+    /// <summary>Whether something aboard pays for this in place of our own supplies: another mod's part (Framework 0.452.0).</summary>
+    public bool PaidBySubstitute(RepairWork repair) => repair.Options.Skip(1).Any(Affordable);
+
     /// <summary>Whether this work could start now: paid for, and within reach of a tuning rig if it needs one.</summary>
     bool Workable(RepairWork repair) => AffordableOption(repair) != null && (!repair.NeedsRig || comp.Fittings.AtRig());
 

@@ -101,7 +101,7 @@ public sealed record PowerRun(List<PowerSpan> Spans, PlanetTile From, PlanetTile
 }
 
 /// <summary>
-/// The far places that take power from a line (Framework 0.450.0; docs/development/remote-power.md, RP4). A mod says what its own places want with <see cref="Register"/>; what one gets is
+/// The far places that take power from a line (Framework 0.455.0; docs/development/remote-power.md, RP4). A mod says what its own places want with <see cref="Register"/>; what one gets is
 /// <see cref="WorldComponent_PhobosPowerLines.At"/> its tile.
 /// </summary>
 public static class PowerLinePlaces

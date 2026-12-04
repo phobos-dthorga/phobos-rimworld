@@ -25,7 +25,7 @@ public static class CaravanHands
         .OrderByDescending(p => skill == null ? 0 : p.skills!.GetSkill(skill).Level)
         .FirstOrDefault();
 
-    /// <summary>Everybody with a caravan who can be put to work, on foot or in a vehicle (Framework 0.450.0; D'thorga Radio Framework's radar sites had it to themselves).</summary>
+    /// <summary>Everybody with a caravan who can be put to work, on foot or in a vehicle (Framework 0.455.0; D'thorga Radio Framework's radar sites had it to themselves).</summary>
     public static IEnumerable<Pawn> All(Caravan caravan) =>
         (CaravanTravel.Aboard is { } aboard ? caravan.PawnsListForReading.Concat(aboard(caravan)) : caravan.PawnsListForReading).Where(CanWork).Distinct();
 
@@ -35,7 +35,7 @@ public static class CaravanHands
 }
 
 /// <summary>
-/// Whether a caravan stands or travels, and sending it on (Framework 0.450.0). The game's own caravan does it by its pather; a convoy has another of its own, which the vehicles part says here.
+/// Whether a caravan stands or travels, and sending it on (Framework 0.455.0). The game's own caravan does it by its pather; a convoy has another of its own, which the vehicles part says here.
 /// </summary>
 public static class CaravanTravel
 {

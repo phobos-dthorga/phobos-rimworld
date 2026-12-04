@@ -7,7 +7,7 @@ using Verse;
 
 namespace Phobos.Framework.PowerLines;
 
-/// <summary>Power lines' pictures (Framework 0.450.0), each with a plain one of the game's behind it.</summary>
+/// <summary>Power lines' pictures (Framework 0.455.0), each with a plain one of the game's behind it.</summary>
 [StaticConstructorOnStartup]
 public static class LineTextures
 {
@@ -42,7 +42,7 @@ public static class LineTextures
 }
 
 /// <summary>
-/// The lines on the world map (Framework 0.450.0; RP12): a wire with three poles from each tile to the next, in one mesh. Planned ones are dashed and blue, fallen ones red, and those asked to be taken down
+/// The lines on the world map (Framework 0.455.0; RP12): a wire with three poles from each tile to the next, in one mesh. Planned ones are dashed and blue, fallen ones red, and those asked to be taken down
 /// orange.
 /// <para>Cost: the mesh is made again only when a stretch changes; after that one draw for each colour in use.</para>
 /// </summary>

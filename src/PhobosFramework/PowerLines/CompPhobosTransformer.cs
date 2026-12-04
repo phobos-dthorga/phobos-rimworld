@@ -17,7 +17,7 @@ public enum TransformerMode
     Take,
 }
 
-/// <summary>The end of a power line at a home: it sends the home's power out along the line, or takes in what arrives (Framework 0.450.0). It has no fields beyond the game's own for power; basePowerConsumption must be below 0.</summary>
+/// <summary>The end of a power line at a home: it sends the home's power out along the line, or takes in what arrives (Framework 0.455.0). It has no fields beyond the game's own for power; basePowerConsumption must be below 0.</summary>
 public class CompProperties_PhobosTransformer : CompProperties_Power
 {
     public CompProperties_PhobosTransformer() => compClass = typeof(CompPhobosTransformer);
@@ -31,7 +31,7 @@ public class CompProperties_PhobosTransformer : CompProperties_Power
 }
 
 /// <summary>
-/// A line's end at home (Framework 0.450.0; docs/development/remote-power.md, RP2): it draws from the home's net what the line takes, up to what it is set to, or gives the net what arrives. Whether the home
+/// A line's end at home (Framework 0.455.0; docs/development/remote-power.md, RP2): it draws from the home's net what the line takes, up to what it is set to, or gives the net what arrives. Whether the home
 /// comes first is said here: it stops sending while the batteries hold less than it is set to leave (the owner's card: "You set it for each line").
 /// <para>It works nothing out itself: <see cref="WorldComponent_PhobosPowerLines"/> says what it draws or gives.</para>
 /// </summary>

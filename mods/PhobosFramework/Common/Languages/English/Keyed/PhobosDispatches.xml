@@ -7,6 +7,7 @@
   <PhobosDispatch_RefuseNoDeck>No open deck to land drop pods on: every spot is roofed, taken or out of your reach. A pod through the roof would let the air out.</PhobosDispatch_RefuseNoDeck>
   <PhobosDispatch_NotComingLabel>It is not coming</PhobosDispatch_NotComingLabel>
   <PhobosDispatch_NotFound>{FACTION} could not bring you what you asked for ({WHAT}): there was nowhere to bring it. They take it home, and {GOODWILL} goodwill is yours again.</PhobosDispatch_NotFound>
+  <PhobosDispatch_FavourBack>They also remember the favour you used, {GOODWILL} goodwill's worth of it.</PhobosDispatch_FavourBack>
   <PhobosDispatch_CalledOff>{FACTION} has called off what you asked for ({WHAT}). They will not fly to an enemy.</PhobosDispatch_CalledOff>
 
   <!-- Help with a breakdown (0.449.0). {THING} is the name of the ship or vehicle. -->

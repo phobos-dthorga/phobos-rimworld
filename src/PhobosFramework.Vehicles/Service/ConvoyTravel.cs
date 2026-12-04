@@ -7,7 +7,7 @@ using Verse;
 namespace Phobos.VehicleSystems;
 
 /// <summary>
-/// Tells the Framework's caravan rules about convoys (Framework 0.450.0): who rides in the vehicles, whether they drive, and how they are sent on, as Vehicle Framework moves them by a pather
+/// Tells the Framework's caravan rules about convoys (Framework 0.455.0): who rides in the vehicles, whether they drive, and how they are sent on, as Vehicle Framework moves them by a pather
 /// of its own. Filled once, at start-up.
 /// </summary>
 [StaticConstructorOnStartup]
