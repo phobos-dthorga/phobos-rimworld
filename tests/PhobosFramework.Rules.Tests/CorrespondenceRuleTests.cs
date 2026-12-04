@@ -31,6 +31,16 @@ public class CorrespondenceRuleTests
     }
 
     [Fact]
+    public void ByThemselves_OnlyWhereItIsOnAndChosen()
+    {
+        Assert.True(CorrespondenceRule.MayByThemselves(true, WritersChoice.Follow, outsider: true));
+        Assert.True(CorrespondenceRule.MayByThemselves(true, WritersChoice.OwnPeople, outsider: false));
+        Assert.False(CorrespondenceRule.MayByThemselves(true, WritersChoice.OwnPeople, outsider: true));
+        Assert.False(CorrespondenceRule.MayByThemselves(true, WritersChoice.Never, outsider: false));
+        foreach (WritersChoice choice in System.Enum.GetValues<WritersChoice>()) Assert.False(CorrespondenceRule.MayByThemselves(false, choice, outsider: false));
+    }
+
+    [Fact]
     public void FewerThanBeforeBeginsAgain()
     {
         int next = 38;

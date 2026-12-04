@@ -20,6 +20,22 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.469.0] - 2026-12-05 - Draft
+
+Kinds of writing that people take up by themselves, for D'thorga Radio Framework 0.224.0. Not yet tested in game (rows 1876 to 1880 and 1883 to 1887). The setting it keeps is shown with the radio's mail settings.
+
+### Added
+
+- **The window of who writes**: your people, each kind of writing they take up by themselves, what it is doing at that home, and a choice for each person or for everybody at once.
+
+### For modders
+
+- **A kind of correspondence can be taken up with nobody asking** (byThemselves). It gets its own switch in the settings, its own column in the window of who writes, and a look at each home once an hour, from its Def alone: docs/modding/mail-and-data.md.
+
+### Save compatibility
+
+- **Safe to add to any save.**
+
 ## [0.468.0] - 2026-12-05 - Draft
 
 What keeps tapes, for D'thorga Radio Framework 0.223.0. Not yet tested in game (rows 1867 to 1875). No setting is new.

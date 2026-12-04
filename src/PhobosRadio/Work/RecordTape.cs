@@ -24,6 +24,14 @@ public class JobDriver_PhobosRecordTape : JobDriver_PhobosLongDeskWork
     protected override float Hours => CareRulesDef.Current.recordHours;
     /// <summary>The same two may make another later.</summary>
     protected override bool Once => false;
+    /// <summary>Whether it was taken up in their own time, as recreation (Radio 0.224.0). What was begun one way can be finished the other.</summary>
+    bool AtLeisure => job.def.joyKind != null;
+
+    protected override void Worked(int delta)
+    {
+        // Full of recreation or not, they finish what they have to say, while their own time lasts.
+        if (AtLeisure) JoyUtility.JoyTickCheckEnd(pawn, delta, JoyTickFullJoyAction.None);
+    }
 
     public override string GetReport() => "PhobosRadioTapes_RecordReport".Translate((Listener?.LabelShort ?? "?").Named("LISTENER")).Resolve();
 
@@ -40,8 +48,35 @@ public class JobDriver_PhobosRecordTape : JobDriver_PhobosLongDeskWork
         Place(tape);
         TapePlaying.Recorded(pawn, Listener!);
         Messages.Message("PhobosRadioTapes_Recorded".Translate(pawn.LabelShortCap.Named("SPEAKER"), Listener!.LabelShort.Named("LISTENER")).Resolve(), tape, MessageTypeDefOf.TaskCompletion, historical: false);
+        if (AtLeisure && Seen.Wants("radio.tape-at-leisure", pawn)) Seen.Note("radio.tape-at-leisure", pawn, tape.Title);
         string form = tape.Pictures ? "pictures" : "voice";
         if (Seen.Wants("radio.tape-recorded", pawn, form)) Seen.Note("radio.tape-recorded", pawn, tape.Title, form, new[] { new KeyValuePair<string, double>("strength", tape.Strength) });
+    }
+}
+
+/// <summary>
+/// Recording a tape in one's own time (Radio 0.224.0; docs/development/radio-care-mail.md, CL34): for a partner, one of the family or a friend at this home who has no fresh tape from
+/// anybody, on a calm day. Their dearest first.
+/// <para>Cost: asked only when somebody with time off looks for something to do. Then a look at who is here, and where somebody is dear to them, at the tapes there are.</para>
+/// </summary>
+public class JoyGiver_PhobosRecordTape : JoyGiver
+{
+    public override Job? TryGiveJob(Pawn pawn)
+    {
+        if (!pawn.Spawned || !pawn.IsColonist || pawn.Map is not { IsPlayerHome: true } map || pawn.DevelopmentalStage.Baby() || !CareWriters.May(pawn) || !RadioUsers.Talks(pawn) || RecordTapeMenu.NotCalm(pawn) != null) return null;
+        Pawn? best = null;
+        (LetterKin, int) most = default;
+        HashSet<Pawn>? provided = null;
+        foreach (Pawn other in map.mapPawns.FreeColonistsSpawned)
+        {
+            if (other == pawn || other.DevelopmentalStage.Baby() || !CareWriters.May(other)) continue;
+            LetterKin kin = RoadLetters.Kin(pawn, other);
+            if (kin == LetterKin.None) continue;
+            if ((provided ??= TapePlaying.Provided()).Contains(other) || RecordTapeMenu.Refusal(pawn, other) != null) continue;
+            (LetterKin, int) worth = (kin, other.relations.OpinionOf(pawn));
+            if (best == null || worth.CompareTo(most) > 0) (best, most) = (other, worth);
+        }
+        return best != null && RecordTapeMenu.NearestRecorder(pawn) is { } desk ? JobMaker.MakeJob(def.jobDef, desk, best) : null;
     }
 }
 
@@ -64,6 +99,11 @@ public static class RecordTapeMenu
             Find.WindowStack.Add(new FloatMenu(options));
         });
     }
+
+    /// <summary>The nearest thing a tape can be recorded at that somebody can get to and sit at, or null.</summary>
+    internal static Thing? NearestRecorder(Pawn speaker) => TapePlayers.On(speaker.Map).Where(static player => player.Props.records && player.parent.Faction is { IsPlayer: true } && TapePlaying.Goes(player.parent))
+        .Select(static player => (Thing)player.parent).OrderBy(thing => thing.Position.DistanceToSquared(speaker.Position))
+        .FirstOrDefault(thing => !thing.IsForbidden(speaker) && speaker.CanReach(thing, PathEndMode.Touch, Danger.None) && RadioSeats.CanSit(speaker, thing));
 
     /// <summary>Why this is no day to record anything, or null: danger about, or a speaker who is low themself.</summary>
     internal static string? NotCalm(Pawn speaker) => speaker.Map.dangerWatcher.DangerRating != StoryDanger.None ? "PhobosRadioTapes_DangerAbout".Translate().Resolve()

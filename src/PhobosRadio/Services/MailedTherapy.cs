@@ -77,7 +77,7 @@ public static class MailedTherapy
     // ---- Who writes ----
 
     /// <summary>Whether somebody has written already and has had no answer, or not heard it yet.</summary>
-    static bool Open(Pawn patient)
+    internal static bool Open(Pawn patient)
     {
         foreach (SatelliteMailItem item in SatelliteMail.Items)
             if (item.about == patient && item.def?.Worker is SatelliteMailTherapy) return true;
@@ -198,7 +198,7 @@ public static class MailedTherapy
     }
 
     /// <summary>Whether somebody other than this one is bringing it already.</summary>
-    static bool BeingBrought(Pawn patient, Pawn besides)
+    internal static bool BeingBrought(Pawn patient, Pawn besides)
     {
         foreach (Pawn other in patient.Map.mapPawns.FreeColonistsSpawned)
             if (other != besides && other.CurJob is { } job && (job.def == CareDefOf.PhobosRadio_BringReply && job.targetB.Thing == patient || job.def == CareDefOf.PhobosRadio_PlayTape && job.targetC.Thing == patient)) return true;
@@ -359,6 +359,8 @@ public sealed class SatelliteMailTherapy : SatelliteMailWorker
     static void Begin(SatelliteMailItem item)
     {
         if (item.about is not Pawn patient) return;
+        // A tape asked for ahead of time is no letter about how it is with them now.
+        if (item.def?.GetModExtension<TherapyMailExtension>() is not { forBadDay: true }) CareWriters.Wrote(patient, itsReadings: false);
         item.data = CareWritten.Now(patient).ToString();
         if (MindCare.BrokenDown(patient)) item.answerTicks = Math.Min(item.answerTicks, CareRulesDef.Current.crisisAnswerHours.RandomInRange * GenDate.TicksPerHour);
     }

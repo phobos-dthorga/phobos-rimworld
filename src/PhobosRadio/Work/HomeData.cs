@@ -19,6 +19,8 @@ public abstract class JobDriver_PhobosLongDeskWork : JobDriver_PhobosAtDesk
     protected abstract void Finish();
     /// <summary>Whether it is made once and never again; otherwise it can be begun afresh.</summary>
     protected virtual bool Once => true;
+    /// <summary>What else a tick of it does: for one done as recreation (Radio 0.224.0), the recreation it gives.</summary>
+    protected virtual void Worked(int delta) { }
 
     float Ticks => Math.Max(1f, Hours * GenDate.TicksPerHour);
 
@@ -26,7 +28,11 @@ public abstract class JobDriver_PhobosLongDeskWork : JobDriver_PhobosAtDesk
     {
         Toil toil = Seated(name, tick: delta =>
         {
-            if (DeskWork.Work(Key, delta) < Ticks) return;
+            if (DeskWork.Work(Key, delta) < Ticks)
+            {
+                Worked(delta);
+                return;
+            }
             DeskWork.Finished(Key, Once);
             Finish();
             EndJobWith(JobCondition.Succeeded);

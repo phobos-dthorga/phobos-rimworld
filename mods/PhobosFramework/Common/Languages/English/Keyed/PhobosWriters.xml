@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Who writes by themself (Framework 0.469.0; docs/development/radio-care-mail.md, CL35). -->
+  <PhobosWriters_Title>Who writes by themself</PhobosWriters_Title>
+  <PhobosWriters_Button>Who writes</PhobosWriters_Button>
+  <PhobosWriters_ButtonTip>Choose who may write with nobody asking them to, and see what is being written now.</PhobosWriters_ButtonTip>
+  <PhobosWriters_Everybody>Choose for everybody</PhobosWriters_Everybody>
+  <PhobosWriters_FollowOn>As in the settings (on)</PhobosWriters_FollowOn>
+  <PhobosWriters_FollowOff>As in the settings (off)</PhobosWriters_FollowOff>
+  <PhobosWriters_OwnPeople>Only to our own people</PhobosWriters_OwnPeople>
+  <PhobosWriters_Never>Never by themself</PhobosWriters_Never>
+  <PhobosWriters_SwitchedOff>Switched off in the settings, so nobody does this by themself.</PhobosWriters_SwitchedOff>
+</LanguageData>

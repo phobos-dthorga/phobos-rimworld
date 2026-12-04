@@ -1,6 +1,6 @@
 # Care, friends and frenemies by radio mail, with tapes and a recorder (5 Dec 2026)
 
-**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). **The recorder, the camera and the tape shelf are built too** (CL13, CL14, CL17 to CL19; Framework 0.468.0 and Radio 0.223.0; [as built](#the-shelf-the-recorder-and-the-camera-as-built)), so step 2 is whole. Steps 3 and 4 are designed here and wait to be built.
+**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). **The recorder, the camera and the tape shelf are built too** (CL13, CL14, CL17 to CL19; Framework 0.468.0 and Radio 0.223.0; [as built](#the-shelf-the-recorder-and-the-camera-as-built)), so step 2 is whole. **Step 3 is built** and not tested (CL10 and CL31 to CL35; Framework 0.469.0 and Radio 0.224.0; [as built](#by-themselves-as-built)). Step 4 is designed here and waits to be built.
 
 **Where it came from:** the owner, on 4 Dec 2026: "I think one feature we can provide when it comes to mail and data, and a very useful one at this, also in addition to a patient's medical readings, is psychological therapy! And the value of what is given in reply can be adjusted by what the storyteller feels worthwhile at any given time. This will go towards potentially even breaking a pawn out of a mental state or even coma, instantaneously. I think too we could potentially open the door to having colonists manage some of these things to themselves, gated behind a setting [...] We'll also get to see the emails that are sent back and forth. I'm just wondering though, whether we should categorize such emails in their own folder" [O].
 
@@ -223,7 +223,7 @@ All authored by the agent [A], for the owner to revise.
 | **Lists** (built) | The rows are put in order only on a change; only rows on screen are drawn; a row's words are made once | A new row, a search, an order, a tick |
 | **"Quickest answer now"** (built) | A few towns a frame, for 1.5 ms at most, only while that order is chosen and the window is open | The order chosen; an answer a game hour old |
 | **Noticing a breakdown** | Only people who have a tape or an unread reply waiting, every 250 ticks. Nobody when there is none | A tape made, a reply come |
-| **The hourly look** | A fixed 4 pairs each time, in turn, under a time limit. On a slow computer letters come a little later | The game hour |
+| **The hourly look** | A fixed 4 pairs each time, in turn. At each home, a few reads for each colonist, and 4 places asked about at most (built, Radio 0.224.0) | The game hour |
 | **Letters' words** | Made once, when the letter is written | Never |
 | **Moods** | Memories only: given once, and they end by themselves. No thought the game asks about all day | Never |
 | **Shelves, rooms, links** | Searched only when a breakdown starts, a letter comes or a button is opened | Those |
@@ -244,9 +244,9 @@ All authored by the agent [A], for the owner to revise.
 
 | Setting | Default | Step | Why |
 | --- | --- | --- | --- |
-| People look after each other by mail | On | 3 | Risk low |
-| The lowest goodwill they may spend down to | 20 | 3 | Card 1 |
-| A switch for each kind of correspondence (therapy, friendship, frenemies) | On | 2 to 4 | Card 5; made from each kind's Def |
+| **People look after each other by mail** (built, Radio 0.224.0) | On | 3 | Risk low. It is the switch of the counselling kind, made from its Def |
+| **The lowest goodwill they may spend down to** (built, Radio 0.224.0) | 20, of 0, 20, 40, 60 and never any | 3 | Card 1 |
+| A switch for each kind of correspondence (friendship, frenemies) | On | 4 | Card 5; made from each kind's Def |
 | How busy the mail is | Normal, of Quiet, Normal, Lively | 4 | Card 6. Quiet is about half the pen pals and letters, Lively about double |
 | **The most a counsellor sends back** (built, Radio 0.222.0) | A video, of A letter, Their voice, A video | 2 | Card 2: "the best the link carries in time; you can cap it" |
 
@@ -414,6 +414,61 @@ The game's grammar puts them together from `PhobosRadio_CounselWords`, with each
 | What outside it notices | The breakdown, the mood, the coma, the town's goodwill, the Care folder, the radio log, doctors and haulers, the storyteller's pace |
 
 **Differences from the plan** [A]: therapy's worker is an ordinary kind of mail with the correspondence beneath it, so there is no `TherapyCorrespondence.cs`; the words are read out where there is nothing to play a tape on; and somebody with patient work switched off does not go for their own answer.
+
+## By themselves as built
+
+Framework 0.469.0 with Radio 0.224.0, 5 Dec 2026; test rows 1876 to 1880 and 1883 to 1887. **Not yet tested in game.** Two settings are new: **People look after each other by mail**, on, and **The lowest goodwill they may spend down to**, 20.
+
+### The shared half (CL10, CL35)
+
+- **A kind says in its Def that people take it up by themselves** (`byThemselves`), with its switch's label and tip and whether it starts on. From that alone it gets a switch, a column in the window of who writes, and its worker's `Look` at each home, once a game hour, only while it is on.
+- **The switches are kept by the Framework**, for every mod's kinds in one place, and **shown with the radio's mail settings** where the radio is there [A]. Without it they stand on the Framework's own page.
+- **Each person's choice** is saved, and only where it differs: as in the settings, only to our own people, never. It holds for what they do and for what is done for them [A].
+- **The window says what each kind is doing at that home**, or what keeps it from doing anything (`Doing`). So a feature that acts by itself never fails without a word.
+
+### Who writes (CL31)
+
+- **The hour's look finds the one person most in need** [A]: a breakdown, then a patient in danger, then somebody low. It picks where to, and leaves a letter **to be written**. Somebody then sits down at a station for half an hour and writes it, and it goes as the same mail the player sends, on the same terms.
+- **At most one waits at each home**, so at most one is written an hour. It is dropped when it is needed no more, and after 8 hours [A].
+- **Low** is under the game's own line for a small breakdown, and not on the way back over it. **In danger** is an illness their body is losing to, or any other condition that threatens life now; never wounds or lost blood, which a letter is too slow for [A].
+- **Five days between two letters for one person**, counted apart for a mind and a body, whoever sent the last [A]. One called back counts too.
+- **Not asked for**: a tape for a bad day, and a letter about somebody in a harmless coma. Those stay the player's.
+
+### Where to, and what it costs (CL32)
+
+- **Whoever has answered this person before**, then another home of ours, then allies, then others; the nearest first (`CareMailRule.Order`).
+- **Whether mail gets there is the one dear question**, so four places at most are asked about in a look. Where none of the four can be reached, the next four have their turn an hour later. A world here has about 465 towns.
+- **Goodwill** is spent only where it stays at the chosen limit or above. Allies and our own homes ask nothing.
+
+### Tapes (CL33, CL34)
+
+- **As somebody breaks down**, the freshest tape made for them that they have not heard plays at once, where it can reach them. Otherwise it waits as work: for any doctor, and for friends who haul. Looked at again each hour while the breakdown lasts, as they may hear another after four hours.
+- **Never by itself**: a dead person's voice; somebody the listener does not care for; a tape worth under half, which is left to rest [A]; and no way that takes anybody near a violent person.
+- **Recording in recreation time** for a partner, then family, then friends, only for somebody with **no fresh tape from anybody** [A]. So each person ends up with one or two, and a shelf does not fill by itself. It counts as social recreation.
+
+### What it costs to run
+
+[C], not measured.
+
+| When | What |
+| --- | --- |
+| **Each tick** | One modulo, as before |
+| **Each game hour, for each home, switched on** | A few reads for each colonist |
+| **Only where somebody needs a letter** | The towns put in order once, each faction's terms asked once, and four estimates at most |
+| **Somebody looks for work** | A count of nought, where nothing waits |
+| **Somebody looks for recreation** | Who is here, and the tapes there are, only where somebody dear is here |
+| **Switched off** | Nothing at all |
+
+Counting tests: `ALookAsksAboutAFewPlaces_HoweverManyThereAre_AndComesToAllInTurn` and `AnHoursLookTouchesNoMoreThanItsFew_HoweverManyThereAre`.
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Leave a hard week to the people living it, and see that they do |
+| What it stops them doing | Nothing. Any part of it is turned off for one person, or for all |
+| How it changes what they do | Friends are worth something beyond their own mood, and so is a station with a chair, a recorder in a bedroom, and goodwill kept above a limit |
+| What outside it notices | Whoever writes, records or reads; the town's goodwill; the Care folder; the radio log |
+
+**Differences from the plan** [A]: it is the worker's `Look` at a home, and not its `Due` for a pair, as somebody who has never written has no pair; and a letter is **written by somebody at a desk**, not sent by itself.
 
 ## Pictures
 

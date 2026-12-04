@@ -52,6 +52,21 @@ public sealed class PhobosCorrespondence : IExposable
     }
 }
 
+/// <summary>What was chosen for one person and one kind, where it is not simply as the settings say. Saved.</summary>
+public sealed class PhobosWritersChoice : IExposable
+{
+    public Pawn? pawn;
+    public PhobosCorrespondenceDef? def;
+    public WritersChoice choice;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref pawn, "PhobosChoice_Pawn");
+        Scribe_Defs.Look(ref def, "PhobosChoice_Def");
+        Scribe_Values.Look(ref choice, "PhobosChoice_Choice");
+    }
+}
+
 /// <summary>
 /// Who writes to whom (Framework 0.467.0; docs/development/radio-care-mail.md, CL6 to CL8), for every kind of correspondence there is. How a letter travels is not known here.
 /// <para>
@@ -135,6 +150,52 @@ public static class Correspondences
         if (pair.def is { } def) Ask(def, () => def.Worker.Ended(pair));
     }
 
+    // ---- By themselves (Framework 0.469.0; CL10 and CL35) ----
+
+    static List<PhobosCorrespondenceDef>? byThemselves;
+
+    /// <summary>The kinds people take up with nobody asking, every mod's.</summary>
+    public static IReadOnlyList<PhobosCorrespondenceDef> ByThemselves => byThemselves ??= DefDatabase<PhobosCorrespondenceDef>.AllDefsListForReading.FindAll(static def => def.byThemselves);
+
+    /// <summary>What was chosen for one person.</summary>
+    public static WritersChoice ChoiceOf(PhobosCorrespondenceDef def, Pawn pawn)
+    {
+        if (Kept is { } kept)
+            foreach (PhobosWritersChoice each in kept.choices)
+                if (each.pawn == pawn && each.def == def) return each.choice;
+        return WritersChoice.Follow;
+    }
+
+    public static void Choose(PhobosCorrespondenceDef def, Pawn pawn, WritersChoice choice)
+    {
+        if (Kept is not { } kept || ChoiceOf(def, pawn) == choice) return;
+        kept.choices.RemoveAll(each => each.pawn == pawn && each.def == def);
+        if (choice != WritersChoice.Follow) kept.choices.Add(new PhobosWritersChoice { pawn = pawn, def = def, choice = choice });
+        Version++;
+        if (Seen.Wants("framework.writers-choice", pawn, choice.ToString())) Seen.Note("framework.writers-choice", pawn, def.defName, choice.ToString());
+    }
+
+    /// <summary>Whether somebody may write by themself, or be written of with nobody asking: the kind's switch, and what was chosen for them.</summary>
+    /// <param name="outsider">It would go to somebody who is not the colony's.</param>
+    public static bool May(PhobosCorrespondenceDef def, Pawn pawn, bool outsider) => def.On && CorrespondenceRule.MayByThemselves(true, ChoiceOf(def, pawn), outsider);
+
+    /// <summary>The look at each home, once a game hour: only for kinds that are switched on. How many workers were asked.</summary>
+    internal static int LookAtHomes()
+    {
+        int asked = 0;
+        foreach (PhobosCorrespondenceDef def in ByThemselves)
+        {
+            if (!def.On) continue;
+            foreach (Map map in Find.Maps)
+            {
+                if (!map.IsPlayerHome) continue;
+                asked++;
+                Ask(def, () => def.Worker.Look(map));
+            }
+        }
+        return asked;
+    }
+
     /// <summary>Asks a kind's worker something. One that throws is named once, and its kind is left alone for the session.</summary>
     static void Ask(PhobosCorrespondenceDef def, Action what)
     {
@@ -187,21 +248,29 @@ public static class Correspondences
 public sealed class GameComponent_PhobosCorrespondences : GameComponent
 {
     internal List<PhobosCorrespondence> pairs = new();
+    internal List<PhobosWritersChoice> choices = new();
     internal int next;
 
     public GameComponent_PhobosCorrespondences(Game game) => Correspondences.Reset();
 
     public override void GameComponentTick()
     {
-        if (pairs.Count > 0 && Find.TickManager.TicksGame % GenDate.TicksPerHour == 611) Correspondences.Look(this);
+        if (Find.TickManager.TicksGame % GenDate.TicksPerHour != 611) return;
+        if (pairs.Count > 0) Correspondences.Look(this);
+        Correspondences.LookAtHomes();
     }
 
     public override void ExposeData()
     {
         Scribe_Collections.Look(ref pairs, "PhobosPairs", LookMode.Deep);
         Scribe_Values.Look(ref next, "PhobosPairs_Next");
+        if (Scribe.mode == LoadSaveMode.Saving) choices.RemoveAll(static each => each.pawn is not { Dead: false, Discarded: false });
+        Scribe_Collections.Look(ref choices, "PhobosPairs_Choices", LookMode.Deep);
         pairs ??= new List<PhobosCorrespondence>();
-        // A kind whose mod is gone takes its pairs with it.
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) pairs.RemoveAll(static pair => pair?.def == null || pair.ours == null);
+        choices ??= new List<PhobosWritersChoice>();
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        // A kind whose mod is gone takes its pairs with it, and what was chosen for it.
+        pairs.RemoveAll(static pair => pair?.def == null || pair.ours == null);
+        choices.RemoveAll(static each => each?.def == null || each.pawn == null);
     }
 }

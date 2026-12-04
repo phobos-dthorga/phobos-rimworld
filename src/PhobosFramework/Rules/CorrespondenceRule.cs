@@ -3,6 +3,17 @@ using System.Collections.Generic;
 
 namespace Phobos.Framework.Rules;
 
+/// <summary>What the player has chosen for one person, for one kind of writing that people take up by themselves. Saved by name.</summary>
+public enum WritersChoice
+{
+    /// <summary>As the kind's switch in the settings says.</summary>
+    Follow,
+    /// <summary>Only to the colony's own people, at another home.</summary>
+    OwnPeople,
+    /// <summary>Never by themselves. The player may still send what they like.</summary>
+    Never,
+}
+
 /// <summary>
 /// Two people who write to each other, game-free (Framework 0.467.0; docs/development/radio-care-mail.md, CL6 to CL8): who is looked at each hour, how their trust grows, and whether another
 /// two may begin.
@@ -45,6 +56,12 @@ public static class CorrespondenceRule
             if (trust >= from[i]) stage = i;
         return stage;
     }
+
+    /// <summary>Whether one of the colony's people may write, or be written of, with nobody asking for it.</summary>
+    /// <param name="on">The kind's own switch.</param>
+    /// <param name="choice">What was chosen for this person.</param>
+    /// <param name="outsider">It would go to somebody who is not the colony's.</param>
+    public static bool MayByThemselves(bool on, WritersChoice choice, bool outsider) => on && choice != WritersChoice.Never && !(outsider && choice == WritersChoice.OwnPeople);
 
     /// <summary>Whether another two may begin: not twice with the same one, and within the most for one person and for the colony. 0 is no limit.</summary>
     public static bool MayBegin(bool together, int own, int mostEach, int all, int mostAll) =>

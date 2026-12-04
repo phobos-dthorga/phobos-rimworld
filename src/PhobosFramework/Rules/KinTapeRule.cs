@@ -60,6 +60,15 @@ public static class KinTapeRule
     /// <summary>Whether a tape may be played with nobody ordering it: never the voice of somebody who has died.</summary>
     public static bool PlaysByItself(bool speakerDead) => !speakerDead;
 
+    /// <summary>The freshness under which a tape is left to rest rather than played, or counted on, with nobody ordering it (Framework 0.469.0).</summary>
+    public const float FreshEnough = 0.5f;
+
+    /// <summary>Whether a recording is fresh enough for that.</summary>
+    public static bool Fresh(float worth) => worth >= FreshEnough;
+
+    /// <summary>What a tape is worth choosing for somebody who has broken down, with nobody ordering it: the fresher the better, and one they have not heard before ahead of one they have. 0 for one that should rest.</summary>
+    public static float ChosenByItself(float worth, bool heardBefore) => Fresh(worth) ? worth * (heardBefore ? HardHearing : 1f) : 0f;
+
     /// <summary>How the voice of somebody who has died lands, by who they were to the listener and how long ago it was.</summary>
     public static DeadVoice Dead(int opinion, float daysSinceDeath) =>
         opinion <= Disliked ? DeadVoice.Unwelcome : opinion < Dear ? DeadVoice.Nothing : daysSinceDeath < TooSoonDays ? DeadVoice.TooSoon : DeadVoice.Comfort;

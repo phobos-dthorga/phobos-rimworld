@@ -19,28 +19,100 @@ public class WorkGiver_PhobosOwnReply : WorkGiver
 }
 
 /// <summary>
-/// Somebody brings a counsellor's reply to one who cannot come for it: in doctors' work anybody, friends first; in hauling, friends only. Which of the two it is, its own Def says by its
-/// work type.
-/// <para>Cost: a count with no reply waiting; with some, a look at those few patients.</para>
+/// Something done for one of the few people who need it: in doctors' work for any of them, in hauling for friends only. Which of the two it is, its own Def says by its work type.
+/// <para>Cost: a count with nobody in need; with some, a look at those few.</para>
 /// </summary>
-public class WorkGiver_PhobosBringReply : WorkGiver_Scanner
+public abstract class WorkGiver_PhobosCareFor : WorkGiver_Scanner
 {
-    public override PathEndMode PathEndMode => PathEndMode.Touch;
-    public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Undefined);
+    public sealed override PathEndMode PathEndMode => PathEndMode.Touch;
+    public sealed override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Undefined);
 
-    bool FriendsOnly => def.workType != WorkTypeDefOf.Doctor;
+    /// <summary>How many there are in need: with none, nothing else is asked.</summary>
+    protected abstract int Count { get; }
+    /// <summary>Those in need.</summary>
+    protected abstract IEnumerable<Pawn?> Patients { get; }
+    protected abstract Job? JobFor(Pawn pawn, Pawn patient, bool friendsOnly, bool forced);
 
-    public override bool ShouldSkip(Pawn pawn, bool forced = false) => MailedTherapy.Waiting.Count == 0;
+    public sealed override bool ShouldSkip(Pawn pawn, bool forced = false) => Count == 0;
 
-    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
+    public sealed override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
     {
-        foreach (CareReply reply in MailedTherapy.Waiting)
-            if (reply.patient is { Spawned: true } patient && patient != pawn && patient.Map == pawn.Map && MailedTherapy.MustBeBrought(patient)) yield return patient;
+        foreach (Pawn? each in Patients)
+            if (each is { Spawned: true } patient && patient != pawn && patient.Map == pawn.Map) yield return patient;
     }
 
-    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) => t is Pawn patient && MailedTherapy.BringJob(pawn, patient, FriendsOnly, forced) != null;
+    public sealed override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) => JobOnThing(pawn, t, forced) != null;
 
-    public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false) => t is Pawn patient ? MailedTherapy.BringJob(pawn, patient, FriendsOnly, forced) : null;
+    public sealed override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false) => t is Pawn patient ? JobFor(pawn, patient, def.workType != WorkTypeDefOf.Doctor, forced) : null;
+}
+
+/// <summary>Somebody brings a counsellor's reply to one who cannot come for it: friends at once, any doctor after an hour.</summary>
+public class WorkGiver_PhobosBringReply : WorkGiver_PhobosCareFor
+{
+    protected override int Count => MailedTherapy.Waiting.Count;
+
+    protected override IEnumerable<Pawn?> Patients
+    {
+        get
+        {
+            foreach (CareReply reply in MailedTherapy.Waiting)
+                if (reply.patient is { } patient && MailedTherapy.MustBeBrought(patient)) yield return patient;
+        }
+    }
+
+    protected override Job? JobFor(Pawn pawn, Pawn patient, bool friendsOnly, bool forced) => MailedTherapy.BringJob(pawn, patient, friendsOnly, forced);
+}
+
+/// <summary>Somebody sets a tape going for one who has broken down (Radio 0.224.0, CL33), with nobody asking.</summary>
+public class WorkGiver_PhobosFetchTape : WorkGiver_PhobosCareFor
+{
+    protected override int Count => TapePlaying.ToFetch.Count;
+    protected override IEnumerable<Pawn?> Patients => TapePlaying.ToFetch;
+    protected override Job? JobFor(Pawn pawn, Pawn patient, bool friendsOnly, bool forced) => TapePlaying.FetchJob(pawn, patient, friendsOnly, forced);
+}
+
+/// <summary>Somebody writes to a counsellor for another, or sends a patient's readings (Radio 0.224.0, CL31).</summary>
+public class WorkGiver_PhobosWriteFor : WorkGiver_PhobosCareFor
+{
+    protected override int Count => CareWriters.Wishes.Count;
+
+    protected override IEnumerable<Pawn?> Patients
+    {
+        get
+        {
+            foreach (CareWish wish in CareWriters.Wishes) yield return wish.Patient;
+        }
+    }
+
+    protected override Job? JobFor(Pawn pawn, Pawn patient, bool friendsOnly, bool forced) => CareWriters.JobFor(pawn, patient, friendsOnly, forced);
+}
+
+/// <summary>Somebody low writes to a counsellor for themself (Radio 0.224.0, CL31): the game's own patient work.</summary>
+public class WorkGiver_PhobosWriteOwn : WorkGiver
+{
+    public override bool ShouldSkip(Pawn pawn, bool forced = false) => CareWriters.Wishes.Count == 0;
+
+    public override Job? NonScanJob(Pawn pawn) => CareWriters.OwnJob(pawn);
+}
+
+/// <summary>Half an hour at the desk with somebody's troubles, or a patient's figures; then it goes as any mail does.</summary>
+public class JobDriver_PhobosWriteCare : JobDriver_PhobosAtDesk
+{
+    Pawn? Patient => job.GetTarget(TargetIndex.B).Pawn;
+
+    public override string GetReport() => (Patient == pawn ? "PhobosRadioCare_WriteOwnReport" : "PhobosRadioCare_WriteReport").Translate((Patient?.LabelShort ?? "?").Named("PATIENT")).Resolve();
+
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        this.FailOn(() => Patient is not { Dead: false, Spawned: true } patient || patient.Map != pawn.Map || !CareWriters.Wanted(patient) || !RadioFlare.Works(Desk));
+        yield return GoToDesk(forbiddenFails: true);
+        Toil write = Seated("PhobosRadio_WriteCare");
+        write.defaultCompleteMode = ToilCompleteMode.Delay;
+        write.defaultDuration = Mathf.Max(1, (int)(CareRulesDef.Current.writeHours * GenDate.TicksPerHour));
+        write.WithProgressBarToilDelay(TargetIndex.A);
+        yield return write;
+        yield return Toils_General.Do(() => CareWriters.Written(pawn, Patient!));
+    }
 }
 
 /// <summary>Reading a counsellor's letter at the desk it came to.</summary>

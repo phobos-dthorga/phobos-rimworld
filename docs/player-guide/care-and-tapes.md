@@ -9,9 +9,31 @@
 - **Look in the Care folder now and then.** Its own number is the only sign of new mail there.
 - **Keep a hand-held radio on anybody who breaks down often**, and their tapes beside a station. Or put a **tape recorder** in their room, with their tapes in it. Then a tape reaches them with nobody going near.
 - **A violent person hurts whoever comes into the room.** The tape list says who it is first.
-- **Your own people's tapes never play by themselves.** A message tells you when somebody with one breaks down. A counsellor's answer does find its own way to them.
+- **Your people do much of this by themselves**, and it may cost a little goodwill. [What they do, and how to stop it](#what-they-do-by-themselves).
 - **Leave Patient work on for everybody.** It is how they go and read or hear their own answer.
 - **If a wallet, a tape shelf or a recorder burns, its tapes burn with it.** Send a copy of the one you could not bear to lose to another home.
+
+## What they do by themselves
+
+**With the setting "People look after each other by mail" on, as it is at first:**
+
+| Who | What they do |
+| --- | --- |
+| **Somebody low** | Writes to a counsellor, as **Patient** work. After 4 hours a friend or a doctor does it for them |
+| **A friend of somebody broken down** | Writes to a counsellor for them, as **Hauling**. From an hour on, any **Doctor** does. Only where an answer would come in time |
+| **A doctor** | Sends the readings of a patient whose illness is winning or who is in danger of their life, if they lie under a vitals monitor and somebody far away knows more |
+| **Somebody broken down, with a tape here** | **Hears it**, with nobody ordering it. Where it cannot reach them by itself, a doctor or a friend who hauls sets it going. Another may follow some hours later |
+| **Anybody with time off** | Records a tape for their partner, family or a friend at the same home who has **no fresh tape**. It counts as recreation |
+
+- **Where they write**: first whoever has answered that person before, then your other homes, then allies, then others. The nearest first.
+- **At most one letter an hour at each home**, and one of a sort every **5 days** for each person. One you sent yourself counts, and so does one you called back.
+- **Nobody is sent near somebody violent**, and the voice of somebody who has died waits for your order.
+
+**To hold them back:**
+
+- **The lowest goodwill they may spend down to** (settings, Mail) is **20** at first. Choose **Never spend any**, and they write only to allies and your own homes.
+- **Who writes**, a button beside the Care folder, has a choice for each person: as in the settings, **only to our own people**, or **never by themself**. It is for what they do and for what is done for them.
+- **The same window says what each home is doing**, or why nothing goes.
 
 ## The Care folder
 

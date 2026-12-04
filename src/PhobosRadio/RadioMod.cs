@@ -139,6 +139,11 @@ public class RadioSettings : ModSettings
     public bool falseLetters;
     /// <summary>The most a counsellor sends back (Radio 0.222.0; docs/development/radio-care-mail.md, CL24; the owner's card: the best the link carries in time, with a cap of the player's).</summary>
     public Physics.TherapyForm mostTherapy = Physics.TherapyForm.Video;
+    /// <summary>
+    /// The lowest goodwill the colony's people may spend down to when they write for help by themselves (Radio 0.224.0; docs/development/radio-care-mail.md, CL32; the owner's card). Whether
+    /// they do at all is the switch of <c>PhobosRadio_Counselling</c>, which the Framework keeps with every other kind's.
+    /// </summary>
+    public int careGoodwillFloor = Physics.CareMailRule.DefaultFloor;
     /// <summary>Whether the colony's microwave links are drawn on the world map (Radio 0.151.0): a few lines a frame, only while it is shown, so on.</summary>
     public bool showMicrowaveBeams = true;
     /// <summary>
@@ -333,6 +338,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref enemiesReadMail, "enemiesReadMail");
         Scribe_Values.Look(ref falseLetters, "falseLetters");
         Scribe_Values.Look(ref mostTherapy, "mostTherapy", Physics.TherapyForm.Video);
+        Scribe_Values.Look(ref careGoodwillFloor, "careGoodwillFloor", Physics.CareMailRule.DefaultFloor);
         Scribe_Values.Look(ref telescopeResearch, "telescopeResearch", Services.TelescopeResearch.Strong);
         Scribe_Values.Look(ref radarSeesRocks, "radarSeesRocks", true);
         Scribe_Values.Look(ref oddSignalDanger, "oddSignalDanger", true);
@@ -507,7 +513,9 @@ public class RadioMod : SettingsBookMod
     /// </summary>
     void AddSettingsPages()
     {
-        SettingsPages.Join(this)
+        // The switches for what people write by themselves are the Framework's, and stand beside the other mail settings here (Radio 0.224.0).
+        Phobos.Framework.Correspondence.CorrespondenceSwitches.ShownElsewhere = true;
+        SettingsPages.Join(this).AlsoWrites(static () => Phobos.Framework.FrameworkMod.Instance)
             .Add(new SettingsPage("general", 0f, () => "PhobosRadio_PageGeneral".Translate(), DrawGeneral))
             .Add(new SettingsPage("colonists", 10f, () => "PhobosRadio_PageColonists".Translate(), DrawColonists))
             .Add(new SettingsPage("stations", 20f, () => "PhobosRadio_PageStations".Translate(), DrawStations))
@@ -677,6 +685,11 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingStrangersWrite".Translate(), ref s.strangersWrite, Defaults.strangersWrite, "PhobosRadio_SettingStrangersWriteDesc".Translate());
         list.Check("PhobosRadio_SettingEnemiesReadMail".Translate(), ref s.enemiesReadMail, Defaults.enemiesReadMail, "PhobosRadio_SettingEnemiesReadMailDesc".Translate());
         list.Check("PhobosRadio_SettingFalseLetters".Translate(), ref s.falseLetters, Defaults.falseLetters, "PhobosRadio_SettingFalseLettersDesc".Translate());
+        // Radio 0.224.0: what people take up by themselves, a switch for each kind there is, made from its Def; and what it may cost.
+        Phobos.Framework.Correspondence.CorrespondenceSwitches.Draw(list);
+        list.Radio("PhobosRadio_SettingCareGoodwillFloor".Translate(), ref s.careGoodwillFloor, Defaults.careGoodwillFloor, Physics.CareMailRule.Floors,
+            floor => (floor >= Physics.CareMailRule.NeverSpend ? "PhobosRadio_CareGoodwillNone".Translate() : "PhobosRadio_CareGoodwillDownTo".Translate(floor.Named("GOODWILL"))).Resolve(),
+            tip: "PhobosRadio_SettingCareGoodwillFloorDesc".Translate(RadioRulesDef.Current.factionNeutralGoodwillCost.Named("COST")));
         // Radio 0.222.0: what a counsellor sends back.
         list.Radio("PhobosRadio_SettingMostTherapy".Translate(), ref s.mostTherapy, Defaults.mostTherapy, (Physics.TherapyForm[])System.Enum.GetValues(typeof(Physics.TherapyForm)),
             x => ("PhobosRadio_MostTherapy" + x).Translate(), x => ("PhobosRadio_MostTherapy" + x + "Desc").Translate(), "PhobosRadio_SettingMostTherapyDesc".Translate());

@@ -29,6 +29,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.224.0] - 2026-12-05 - Draft
+
+Your people look after each other, with nobody telling them to. Not yet tested in game (rows 1876 to 1880 and 1883 to 1887). **Two settings are new, under Mail: People look after each other by mail (on) and The lowest goodwill they may spend down to (20).** It needs D'thorga Framework 0.469.0.
+
+### Added
+
+- **Somebody low writes to a counsellor for themself**, half an hour at a station. If they have not within 4 hours, a friend or a doctor does it for them.
+- **A friend writes for somebody who has broken down**, or a doctor from an hour on, where an answer would come before the breakdown is over.
+- **A doctor sends a patient's readings** when an illness could kill them, they lie under a vitals monitor, and somebody far away knows more.
+- **A tape made for somebody plays by itself when they break down**, the freshest first, at once where it can reach them. Otherwise a doctor, or a friend who hauls, sets it going. Nobody is sent near a violent person, and a dead person's voice still plays only on your order.
+- **People record tapes in their own time**, for a partner, one of the family or a friend at the same home who has no fresh tape. It counts as recreation.
+- **Who writes**, a button in the Care folder: what each home is doing or waiting for, and a choice for each person: as in the settings, only to our own people, or never by themself.
+
+### Changed
+
+- **Calling back a letter counts as having written.** Nobody writes of that person again by themself for five days, so that a letter you did not want is not written twice.
+
+### Save compatibility
+
+- **Safe to add to any save.** Turn the first setting off, and everything waits for your order as before.
+
 ## [0.223.0] - 2026-12-05 - Draft
 
 Somewhere to keep every voice, and something to record them on with no radio. Not yet tested in game (rows 1867 to 1875). No setting is new. It needs D'thorga Framework 0.468.0.

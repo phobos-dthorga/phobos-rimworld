@@ -15,8 +15,8 @@ public class CareRulesDef : Def
     public float recordHours = 1f, playHours = 0.5f;
     /// <summary>The fewest days between two tapes by one person for another, and the fewest hours between two tapes played to one person.</summary>
     public float daysBetweenTapes = 10f, hoursBetweenPlays = 4f;
-    /// <summary>Hours to read a counsellor's letter, or to read it out to somebody (Radio 0.222.0).</summary>
-    public float readHours = 0.5f;
+    /// <summary>Hours to read a counsellor's letter, or to read it out to somebody (Radio 0.222.0), and hours at the desk to write one with nobody asking (Radio 0.224.0).</summary>
+    public float readHours = 0.5f, writeHours = 0.5f;
     /// <summary>What a counsellor's letter, voice and video weigh, in kilobytes. A voice just fits HF, and a video needs a satellite, microwave or a fast data radio.</summary>
     public float letterKilobytes = 2f, voiceKilobytes = 90f, videoKilobytes = 22000f;
     /// <summary>Hours a counsellor takes to answer for somebody who has broken down: less than for the rest.</summary>
@@ -67,7 +67,7 @@ public class CareRulesDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (recordHours <= 0f || playHours <= 0f || readHours <= 0f) yield return "recording, playing and reading take some time";
+        if (recordHours <= 0f || playHours <= 0f || readHours <= 0f || writeHours <= 0f) yield return "recording, playing, reading and writing take some time";
         if (letterKilobytes <= 0f || voiceKilobytes < letterKilobytes || videoKilobytes < voiceKilobytes) yield return "a letter is smaller than a voice, and a voice than a video";
     }
 }
@@ -95,6 +95,12 @@ public static class CareDefOf
     public static ThoughtDef PhobosRadio_Counselled = null!;
     public static JobDef PhobosRadio_ReadReply = null!;
     public static JobDef PhobosRadio_BringReply = null!;
+
+    // Radio 0.224.0: the colony's people look after each other by themselves.
+    public static SatelliteMailDef PhobosRadio_HomeTherapy = null!;
+    public static SatelliteMailDef PhobosRadio_MailReadings = null!;
+    public static SatelliteMailDef PhobosRadio_HomeReadings = null!;
+    public static JobDef PhobosRadio_WriteCare = null!;
 
     static CareDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(CareDefOf));
 }

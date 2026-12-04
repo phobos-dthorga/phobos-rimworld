@@ -42,6 +42,34 @@
   <PhobosRadioCare_BringReport>bringing {COUNSELLOR}'s words to {PATIENT}.</PhobosRadioCare_BringReport>
 
   <!-- Setting -->
+  <!-- Radio 0.224.0: by themselves. What each home is doing is put together in code. -->
+  <PhobosRadio_SettingCareGoodwillFloor>The lowest goodwill they may spend down to</PhobosRadio_SettingCareGoodwillFloor>
+  <PhobosRadio_SettingCareGoodwillFloorDesc>When your people write for help by themselves, a faction that is not your ally asks {COST} goodwill for an answer. They only write where its goodwill would stay at this or above. What you send yourself is not held to this.
+
+Allies and your own other homes ask nothing, and are written to first.</PhobosRadio_SettingCareGoodwillFloorDesc>
+  <PhobosRadio_CareGoodwillDownTo>Down to {GOODWILL}</PhobosRadio_CareGoodwillDownTo>
+  <PhobosRadio_CareGoodwillNone>Never spend any: only allies and our own homes</PhobosRadio_CareGoodwillNone>
+
+  <PhobosRadioCare_WriteReport>writing for help for {PATIENT}.</PhobosRadioCare_WriteReport>
+  <PhobosRadioCare_WriteOwnReport>writing to a counsellor.</PhobosRadioCare_WriteOwnReport>
+  <PhobosRadioCare_WroteOwn>{WRITER} has written to a counsellor at {PLACE}.</PhobosRadioCare_WroteOwn>
+  <PhobosRadioCare_WroteFor>{WRITER} has written to a counsellor at {PLACE} for {PATIENT}.</PhobosRadioCare_WroteFor>
+  <PhobosRadioCare_WroteReadings>{WRITER} has sent {PATIENT}'s readings to the doctor at {PLACE}.</PhobosRadioCare_WroteReadings>
+  <PhobosRadioCare_WroteCost>It cost {GOODWILL} goodwill with {FACTION}.</PhobosRadioCare_WroteCost>
+  <PhobosRadioCare_NotSent>{WRITER}'s letter to {PLACE} was not sent: {WHY}</PhobosRadioCare_NotSent>
+  <PhobosRadioCare_NoLongerNeeded>{PATIENT} no longer needs it.</PhobosRadioCare_NoLongerNeeded>
+  <PhobosRadioCare_WrittenAlready>a letter about {PATIENT} is on its way already.</PhobosRadioCare_WrittenAlready>
+
+  <PhobosRadioCare_DoingNotYet>Nothing yet. It is looked at once an hour.</PhobosRadioCare_DoingNotYet>
+  <PhobosRadioCare_DoingNothing>Nobody here needs a letter now.</PhobosRadioCare_DoingNothing>
+  <PhobosRadioCare_DoingNoStation>This home has no radio station with power, so nothing can be sent.</PhobosRadioCare_DoingNoStation>
+  <PhobosRadioCare_DoingNowhere>{PATIENT} needs a letter, and there is nobody to write to: no other home of ours with somebody who could help, and no faction that would for what may be spent.</PhobosRadioCare_DoingNowhere>
+  <PhobosRadioCare_DoingNoWay>{PATIENT} needs a letter. The nearest few who would help cannot be written to now, and the next few are asked about in an hour. {WHY}</PhobosRadioCare_DoingNoWay>
+  <PhobosRadioCare_DoingTooLate>An answer from {PLACE} would come after {PATIENT}'s breakdown is over.</PhobosRadioCare_DoingTooLate>
+  <PhobosRadioCare_DoingWaitsBreakdown>A letter for {PATIENT} to {PLACE} waits to be written. A friend does it as hauling, or a doctor from an hour on.</PhobosRadioCare_DoingWaitsBreakdown>
+  <PhobosRadioCare_DoingWaitsLow>{PATIENT} means to write to {PLACE}, and does so when they are free. If they have not within {HOURS} hours, a friend or a doctor does.</PhobosRadioCare_DoingWaitsLow>
+  <PhobosRadioCare_DoingWaitsReadings>{PATIENT}'s readings wait for a doctor here to send them to {PLACE}.</PhobosRadioCare_DoingWaitsReadings>
+
   <PhobosRadio_SettingMostTherapy>The most a counsellor sends back</PhobosRadio_SettingMostTherapy>
   <PhobosRadio_SettingMostTherapyDesc>A counsellor sends the best that your link brings in time, up to this. A better one helps more, and takes longer to cross. A tape you ask for, for a bad day, is always at least a voice.</PhobosRadio_SettingMostTherapyDesc>
   <PhobosRadio_MostTherapyLetter>A letter</PhobosRadio_MostTherapyLetter>

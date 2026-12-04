@@ -154,6 +154,26 @@ It knows nothing of radio. A counsellor and a patient are the first kind; friend
 | Never to say one thing twice | `pair.told`, a saved set of words of your own |
 | To end it by a rule of yours | Override `Ends(pair)`. A death, or leaving the colony, always ends it |
 
+**For people to take it up with nobody asking** (Framework 0.469.0), add to the Def:
+
+```xml
+  <byThemselves>true</byThemselves>
+  <switchLabel>People play chess by post</switchLabel>            <!-- its switch in the settings -->
+  <switchTip>Two people with time off begin a game by letter.</switchTip>
+  <onAtFirst>true</onAtFirst>                                     <!-- whether the switch starts on -->
+  <ownPeopleToo>true</ownPeopleToo>                               <!-- offers "only to our own people" for each person -->
+  <folder>MyMod_Chess</folder>                                    <!-- the button "Who writes" stands beside this folder -->
+```
+
+| In the worker | What it is for |
+| --- | --- |
+| `Look(Map home)` | Once a game hour for each home, only while the switch is on. **Do a fixed amount of work**, however many people there are |
+| `Doing(Map home)` | What it is doing there, or what keeps it from doing anything, in a sentence. Players read it in the window of who writes |
+
+- **Ask `Correspondences.May(def, pawn, outsider)` for everybody it touches.** It answers for the switch and for what the player chose for that person. `outsider` is true where it goes to somebody who is not the colony's.
+- **The player can always do it by hand.** The switch is only for what happens by itself.
+- `CounsellingWorker` and `CareWriters` in the Radio Framework are a whole example.
+
 - **`Due` and `Ends` are asked in turn, four pairs each game hour.** With 40 pairs, one may wait ten hours. Do not count on the hour.
 - **A worker that throws** is named once in the log, and its kind rests until the game is started again.
 

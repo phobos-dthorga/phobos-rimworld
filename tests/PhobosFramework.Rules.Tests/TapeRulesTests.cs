@@ -95,6 +95,15 @@ public class TapeRulesTests
     }
 
     [Fact]
+    public void ByItselfTheFreshestPlays_OneNotHeardBeforeFirst_AndATiredOneRests()
+    {
+        Assert.True(KinTapeRule.ChosenByItself(0.6f, heardBefore: false) > KinTapeRule.ChosenByItself(1f, heardBefore: true));
+        Assert.True(KinTapeRule.ChosenByItself(0.9f, false) > KinTapeRule.ChosenByItself(0.6f, false));
+        Assert.Equal(0f, KinTapeRule.ChosenByItself(0.49f, false));
+        Assert.True(KinTapeRule.Fresh(KinTapeRule.FreshEnough));
+    }
+
+    [Fact]
     public void ADeadPersonsVoiceNeverPlaysByItselfAndLandsByWhoTheyWere()
     {
         Assert.False(KinTapeRule.PlaysByItself(speakerDead: true));

@@ -42,6 +42,7 @@
   <PhobosRadioTapes_StartedRoom>A tape from {SPEAKER} is playing in {LISTENER}'s room.</PhobosRadioTapes_StartedRoom>
   <PhobosRadioTapes_StartedRadio>A tape from {SPEAKER} is playing over {LISTENER}'s radio.</PhobosRadioTapes_StartedRadio>
   <PhobosRadioTapes_CutOff>The tape for {LISTENER} was cut off before its end.</PhobosRadioTapes_CutOff>
+  <PhobosRadioTapes_BrokenDownWaits>{LISTENER} has broken down. Tapes here that were recorded for them: {COUNT}. A doctor, or a friend who hauls, will play one to them. To choose another, select {LISTENER} and press "Play a tape".</PhobosRadioTapes_BrokenDownWaits>
   <PhobosRadioTapes_BrokenDown>{LISTENER} has broken down. Tapes here that were recorded for them: {COUNT}. Select {LISTENER} and press "Play a tape".</PhobosRadioTapes_BrokenDown>
   <PhobosRadioTapes_Heard>{LISTENER} has heard the tape from {SPEAKER}, and feels better for it.</PhobosRadioTapes_Heard>
   <PhobosRadioTapes_HeardComa>{LISTENER} lay still while the tape from {SPEAKER} played, and will wake about {HOURS} hours sooner.</PhobosRadioTapes_HeardComa>

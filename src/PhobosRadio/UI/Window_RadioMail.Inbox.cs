@@ -32,6 +32,8 @@ public sealed partial class Window_RadioMail
     /// <summary>How long a letter must be on screen to count as read, in real seconds: longer than it takes to click past it.</summary>
     const float ReadSeconds = 0.6f;
     const int ActionTicks = 120, RowWordsTicks = 250;
+    const float WritersWide = 96f;
+    string? writersWords, writersTip;
 
     /// <summary>What a row says, made once and kept until the mail changes: its names cut to fit, how long ago it came, and its marks with their widths.</summary>
     sealed class RowWords
@@ -247,6 +249,14 @@ public sealed partial class Window_RadioMail
                 break;
             }
             x += wide + 4f;
+        }
+        // Radio 0.224.0: who writes by themself, beside the folder their letters come to.
+        if (Window_PhobosWriters.Concerns(folder) && x + WritersWide <= rect.xMax)
+        {
+            var who = new Rect(rect.xMax - WritersWide, rect.y, WritersWide, FolderHigh - 2f);
+            TooltipHandler.TipRegion(who, writersTip ??= "PhobosWriters_ButtonTip".Translate());
+            using (new TextBlock(GameFont.Tiny))
+                if (Widgets.ButtonText(who, writersWords ??= "PhobosWriters_Button".Translate())) Window_PhobosWriters.Open(home);
         }
         return rect.y + FolderHigh + 2f;
     }

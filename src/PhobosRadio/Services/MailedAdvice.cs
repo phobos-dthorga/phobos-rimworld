@@ -82,6 +82,33 @@ public static class MailedAdvice
         return worst;
     }
 
+    /// <summary>
+    /// Whether a patient under a monitor has something that could kill them and that a letter is quick enough for (Radio 0.224.0): an illness their body is losing to, or any other
+    /// condition that threatens their life now. Wounds and lost blood are not: whoever waits for a letter about those has waited too long.
+    /// </summary>
+    internal static bool InDanger(Pawn patient)
+    {
+        if (patient.Dead || !Monitored(patient)) return false;
+        foreach (Hediff hediff in patient.health.hediffSet.hediffs)
+        {
+            if (!hediff.Visible || hediff is Hediff_Injury or Hediff_MissingPart or Hediff_AddedPart or Hediff_Addiction || hediff.def == HediffDefOf.BloodLoss) continue;
+            if (hediff.IsCurrentlyLifeThreatening) return true;
+            if (ConditionDanger.DangerSeverity(hediff.def) < ConditionDangerRule.NoDanger && hediff is HediffWithComps withComps && withComps.TryGetComp<HediffComp_Immunizable>() is { FullyImmune: false } immune
+                && immune.Immunity < hediff.Severity) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Whether somebody has a doctor's advice that is fresh still, or their readings are on their way.</summary>
+    internal static bool Advised(Pawn patient)
+    {
+        foreach (AdviceLetter letter in letters)
+            if (letter.patient == patient && letter.until > Now) return true;
+        foreach (SatelliteMailItem item in SatelliteMail.Items)
+            if (item.about == patient && item.def?.Worker is SatelliteMailReadings) return true;
+        return false;
+    }
+
     // ---- The answer ----
 
     /// <summary>The skill of whoever would read it at a town; nought where they have no doctor who would.</summary>
@@ -193,7 +220,18 @@ public sealed class SatelliteMailReadings : SatelliteMailWorker
         return MailedAdvice.LevelAt(town) > MailedAdvice.LevelAt(home) ? null : "PhobosRadioAway_NoBetterDoctor".Translate(town.LabelCap.Named("PLACE")).Resolve();
     }
 
-    public override void Sent(SatelliteMailItem item, Map home, Settlement town) => MailedHelpTerms.Charge(item, town);
+    public override void Sent(SatelliteMailItem item, Map home, Settlement town)
+    {
+        MailedHelpTerms.Charge(item, town);
+        Noted(item);
+    }
+
+    public override void SentHome(SatelliteMailItem item, Map home, Map there) => Noted(item);
+
+    static void Noted(SatelliteMailItem item)
+    {
+        if (item.about is Pawn patient) CareWriters.Wrote(patient, itsReadings: true);
+    }
 
     public override void Answered(SatelliteMailItem item, Map home, Settlement town)
     {

@@ -20,7 +20,21 @@
     <defName>PhobosRadio_Counselling</defName>
     <label>counselling</label>
     <description>One of the colony's people and the counsellor who answers them.</description>
+    <workerClass>Phobos.Radio.Services.CounsellingWorker</workerClass>
     <trustEachTime>0.1</trustEachTime>
+    <byThemselves>true</byThemselves>
+    <onAtFirst>true</onAtFirst>
+    <folder>PhobosRadio_Care</folder>
+    <switchLabel>People look after each other by mail</switchLabel>
+    <switchTip>Your people do by themselves what you could have them do with care by mail and tapes.
+
+- Somebody low writes to a counsellor for themself.
+- A friend or a doctor writes for somebody who has broken down.
+- A doctor sends the readings of a patient whose illness could kill them, if they lie under a vitals monitor and somebody far away knows more.
+- Somebody who has broken down is played a tape that was made for them. Nobody is sent near a violent person, and the voice of somebody who has died is never played unless you order it.
+- In their own time, people record a tape for somebody dear to them who has no fresh one.
+
+At most one letter an hour is written at each home, and one of a sort every 5 days for each person. A letter may cost goodwill, down to the limit you choose below. What each person may do can be chosen in the mail window: the Care folder, "Who writes".</switchTip>
     <stages>
       <li>
         <label>new to each other</label>
@@ -167,6 +181,85 @@
     <driverClass>Phobos.Radio.Work.JobDriver_PhobosBringReply</driverClass>
     <reportString>reading a counsellor's words to TargetB.</reportString>
   </JobDef>
+
+  <!-- Radio 0.224.0: what people take up with nobody asking (CL31, CL33 and CL34). -->
+  <JobDef>
+    <defName>PhobosRadio_WriteCare</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosWriteCare</driverClass>
+    <reportString>writing to a counsellor about TargetB.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosRadio_RecordTapeAtLeisure</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosRecordTape</driverClass>
+    <reportString>recording a tape for TargetB.</reportString>
+    <joyDuration>2500</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>Social</joyKind>
+    <joySkill>Social</joySkill>
+    <joyXpPerTick>0.002</joyXpPerTick>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>PhobosRadio_RecordTapeAtLeisure</defName>
+    <giverClass>Phobos.Radio.Work.JoyGiver_PhobosRecordTape</giverClass>
+    <baseChance>1.5</baseChance>
+    <jobDef>PhobosRadio_RecordTapeAtLeisure</jobDef>
+    <joyKind>Social</joyKind>
+    <requiredCapacities>
+      <li>Talking</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_WriteOwn</defName>
+    <label>write to a counsellor</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosWriteOwn</giverClass>
+    <workType>Patient</workType>
+    <verb>write</verb>
+    <gerund>writing</gerund>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_WriteForDoctor</defName>
+    <label>write for help for a patient</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosWriteFor</giverClass>
+    <workType>Doctor</workType>
+    <verb>write for help for</verb>
+    <gerund>writing for help for</gerund>
+    <priorityInType>24</priorityInType>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_WriteForFriend</defName>
+    <label>write for help for a friend</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosWriteFor</giverClass>
+    <workType>Hauling</workType>
+    <verb>write for help for</verb>
+    <gerund>writing for help for</gerund>
+    <priorityInType>119</priorityInType>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_FetchTapeDoctor</defName>
+    <label>play a tape to a patient</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosFetchTape</giverClass>
+    <workType>Doctor</workType>
+    <verb>play a tape to</verb>
+    <gerund>playing a tape to</gerund>
+    <priorityInType>26</priorityInType>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_FetchTapeFriend</defName>
+    <label>play a tape to a friend</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosFetchTape</giverClass>
+    <workType>Hauling</workType>
+    <verb>play a tape to</verb>
+    <gerund>playing a tape to</gerund>
+    <priorityInType>121</priorityInType>
+  </WorkGiverDef>
 
   <!-- For themself: the game's patient work, which everybody has. -->
   <WorkGiverDef>

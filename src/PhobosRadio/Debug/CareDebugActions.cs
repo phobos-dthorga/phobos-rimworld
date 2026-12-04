@@ -99,6 +99,27 @@ public static class CareDebugActions
         }
     }
 
+    /// <summary>What the hour's look does at this home, with no waits: who needs a letter, where it would go, and what keeps it.</summary>
+    [DebugAction(Category, "Care: look now who needs a letter", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void LookNow()
+    {
+        CareWriters.ForgetWaits();
+        CareWriters.Look(Find.CurrentMap);
+        Say(CareWriters.Doing(Find.CurrentMap) + (CareDefOf.PhobosRadio_Counselling.On ? "" : " (Its setting is off, so this is only for testing.)"));
+    }
+
+    /// <summary>Each selected colonist as low as they can be, for the letter somebody low writes.</summary>
+    [DebugAction(Category, "Care: make them low (selected colonists)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void MakeLow()
+    {
+        foreach (Pawn pawn in Selected)
+        {
+            for (int i = 0; i < 12; i++) pawn.needs.mood?.thoughts.memories.TryGainMemory(ThoughtDefOf.DebugBad);
+            if (pawn.needs.mood is { } mood) mood.CurLevel = 0.02f;
+        }
+        Say("Low now: " + Selected.Count);
+    }
+
     [DebugAction(Category, "Care: log sample letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     static void SampleLetters()
     {

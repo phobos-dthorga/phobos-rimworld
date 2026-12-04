@@ -131,6 +131,11 @@ public class FrameworkSettings : ModSettings
     /// <summary>The setup wizard's pages seen, by Def name, at the version seen (Setup/SetupWizard; Framework 0.362.0, the owner's cards of 28
     /// Nov 2026). Not a setting the window shows: the wizard opens again only for a page that is new or changed.</summary>
     public Dictionary<string, int> setupSeen = new();
+    /// <summary>
+    /// The switches of the kinds of writing people take up by themselves (Framework 0.469.0; docs/development/radio-care-mail.md, CL10), by the kind's defName: only those that are not as
+    /// their Def starts them. Shown by <see cref="Correspondence.CorrespondenceSwitches"/>.
+    /// </summary>
+    public Dictionary<string, bool> correspondenceSwitches = new();
     /// <summary>The logs whose detail is asked for one by one, by their keys (Logging/LogTopic.Key).</summary>
     public List<string> verboseTopics = new();
     /// <summary>The same keys for a quick look-up; replaced whole when a tick changes, so a log read on another thread never sees it half made.</summary>
@@ -208,6 +213,8 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref frostWarnings, "PhobosFramework_FrostWarnings", true);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit) setupSeen ??= new Dictionary<string, int>();
+        Scribe_Collections.Look(ref correspondenceSwitches, "PhobosFramework_CorrespondenceSwitches", LookMode.Value, LookMode.Value);
+        correspondenceSwitches ??= new Dictionary<string, bool>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) standbyPercent = Rules.StandbyPowerRule.ClampPercent(standbyPercent);
     }
 }
@@ -222,7 +229,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.468.0";
+    public const string ModVersion = "0.469.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -556,6 +563,7 @@ public class FrameworkMod : SettingsBookMod
         list.Section("PhobosFramework_SectionMail".Translate());
         list.Radio("PhobosFramework_SettingMostMailKept".Translate(), ref s.mostMailKept, Defaults.mostMailKept, MailboxRule.MostChoices,
             most => "PhobosFramework_MostMailKeptOption".Translate(most.ToString("N0").Named("MOST")), null, "PhobosFramework_SettingMostMailKeptDesc".Translate());
+        if (!Correspondence.CorrespondenceSwitches.ShownElsewhere) Correspondence.CorrespondenceSwitches.Draw(list);
 
         list.Section("PhobosFramework_SectionSound".Translate());
         if (list.Slider("PhobosFramework_SettingSoundVolume".Translate(SoundVolumeRule.Percent(s.soundVolume).Named("PERCENT")), ref s.soundVolume,

@@ -58,6 +58,10 @@ public static class TapePlaying
     static Dictionary<string, int> played = new(), recorded = new();
     /// <summary>Who the player has been told of in this breakdown. Not saved: after a load they are told once more.</summary>
     static readonly WatchRule<Pawn> watch = new();
+    /// <summary>Those broken down now who are played a tape with nobody ordering it (Radio 0.224.0), and the tapes somebody has to set going for them. Neither is saved: the next look finds them again.</summary>
+    static readonly HashSet<Pawn> sought = new();
+    static readonly Dictionary<Pawn, TapePlace> toFetch = new();
+    static int soughtAt = -99999;
 
     static int Now => Find.TickManager.TicksGame;
     static int PlayTicks => (int)(CareRulesDef.Current.playHours * GenDate.TicksPerHour);
@@ -70,6 +74,9 @@ public static class TapePlaying
         played = new Dictionary<string, int>();
         recorded = new Dictionary<string, int>();
         watch.Clear();
+        sought.Clear();
+        toFetch.Clear();
+        soughtAt = -99999;
     }
 
     public static void ExposeData()
@@ -96,7 +103,10 @@ public static class TapePlaying
 
     // ---- Which way ----
 
-    static bool PlaysTapes(Thing? thing) => thing.TryGetComp<CompPhobosTapePlayer>() is { Props.plays: true, Works: true } && (thing.TryGetComp<CompRadio>() == null || RadioFlare.Works(thing!));
+    static bool PlaysTapes(Thing? thing) => thing.TryGetComp<CompPhobosTapePlayer>() is { Props.plays: true } && Goes(thing!);
+
+    /// <summary>Whether something that plays or records tapes could now: it has power if it takes any, is not broken, and is no radio that a flare has silenced.</summary>
+    internal static bool Goes(Thing thing) => thing.TryGetComp<CompPhobosTapePlayer>() is { Works: true } && (thing.TryGetComp<CompRadio>() == null || RadioFlare.Works(thing));
 
     static IEnumerable<Thing> Players(Map map) => TapePlayers.On(map).Where(static player => player.parent.Faction is { IsPlayer: true } && PlaysTapes(player.parent)).Select(static player => player.parent);
 
@@ -192,6 +202,7 @@ public static class TapePlaying
     internal static void Begin(PhobosTape tape, Pawn listener, Thing player, bool overRadio, bool ordered)
     {
         if (runs.Any(run => run.listener == listener)) return;
+        if (toFetch.Remove(listener) && !ordered) NoteByItself(listener, tape, "set going");
         runs.Add(new TapeRun { tape = tape, listener = listener, player = player, overRadio = overRadio, ordered = ordered, until = Now + PlayTicks });
         Messages.Message((overRadio ? "PhobosRadioTapes_StartedRadio" : "PhobosRadioTapes_StartedRoom").Translate(listener.LabelShortCap.Named("LISTENER"), tape.SpeakerName.Named("SPEAKER")).Resolve(), listener,
             MessageTypeDefOf.NeutralEvent, historical: false);
@@ -209,6 +220,79 @@ public static class TapePlaying
             Seen.Note("radio.tape-heard", listener, tape.Title, where == null ? "radio" : "room", new[] { new KeyValuePair<string, double>("worth", hearing.Worth) });
     }
 
+    // ---- By themselves (Radio 0.224.0; CL33) ----
+
+    /// <summary>Those a tape has been chosen for that somebody has to set going, for whoever looks for work.</summary>
+    internal static IReadOnlyCollection<Pawn> ToFetch => toFetch.Keys;
+
+    /// <summary>
+    /// Plays somebody who has broken down the best tape they have here, with nobody ordering it: at once where it can reach them, else it waits for somebody to set it going, in the same
+    /// way. A dead person's voice, one they do not care for, and a tape that should rest are never chosen; and nobody is sent near somebody violent.
+    /// </summary>
+    /// <returns>Whether it plays now.</returns>
+    static bool SeekFor(Pawn listener)
+    {
+        toFetch.Remove(listener);
+        foreach (TapePlace place in TapeArchive.For(listener, listener.Map).Where(place => place.Tape.Kind?.Worker.PlaysByItself(place.Tape, listener) == true)
+            .Select(place => (Place: place, Value: KinTapeRule.ChosenByItself(TapeWear.Worth(place.Tape.Key), TapeWear.HeardBy(place.Tape.Key, listener)))).Where(static each => each.Value > 0f)
+            .OrderByDescending(static each => each.Value).Take(MostTried).Select(static each => each.Place).ToList())
+        {
+            TapePlan plan = Plan(place, listener, ordered: false);
+            if (plan.Route is TapeRoute.PlayerInRoom or TapeRoute.OwnRadio)
+            {
+                Begin(place.Tape, listener, plan.Player!, plan.Route == TapeRoute.OwnRadio, ordered: false);
+                NoteByItself(listener, place.Tape, "nobody sent");
+                return true;
+            }
+            if (plan.Route is TapeRoute.FetchedThenRadio or TapeRoute.Brought)
+            {
+                toFetch[listener] = place;
+                return false;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>Everybody with a tape that is fresh and would be played to them by itself, whoever it is from: nobody records another for them unasked.</summary>
+    internal static HashSet<Pawn> Provided()
+    {
+        var provided = new HashSet<Pawn>();
+        foreach (PhobosTape tape in TapeRegistry.All)
+            if (tape.Listener is { } listener && !provided.Contains(listener) && KinTapeRule.Fresh(TapeWear.Worth(tape.Key)) && tape.Kind?.Worker.PlaysByItself(tape, listener) == true) provided.Add(listener);
+        return provided;
+    }
+
+    /// <summary>The most tapes asked about for one person in one look.</summary>
+    const int MostTried = 3;
+
+    static void NoteByItself(Pawn listener, PhobosTape tape, string how)
+    {
+        if (Seen.Wants("radio.tape-by-itself", listener, how)) Seen.Note("radio.tape-by-itself", listener, tape.Title, how);
+    }
+
+    /// <summary>Once an hour while somebody who may be played one is broken down: another tape, as soon as they may hear one.</summary>
+    static void SeekAgain()
+    {
+        if (sought.Count == 0 || Now - soughtAt < GenDate.TicksPerHour) return;
+        soughtAt = Now;
+        sought.RemoveWhere(static listener =>
+        {
+            if (listener is { Dead: false, Spawned: true } && MindCare.BrokenDown(listener)) return false;
+            toFetch.Remove(listener);
+            return true;
+        });
+        foreach (Pawn listener in sought) SeekFor(listener);
+    }
+
+    /// <summary>What somebody looking for work would do to set such a tape going: any doctor, and friends who haul.</summary>
+    internal static Job? FetchJob(Pawn pawn, Pawn listener, bool friendsOnly, bool forced)
+    {
+        if (pawn == listener || !toFetch.TryGetValue(listener, out TapePlace? chosen) || !listener.Spawned || listener.Map != pawn.Map || !MindCare.BrokenDown(listener)) return null;
+        if (friendsOnly && !forced && RoadLetters.Kin(pawn, listener) == LetterKin.None || MailedTherapy.BeingBrought(listener, pawn) || TapeArchive.PlaceOf(chosen.Tape) is not { } place) return null;
+        TapePlan plan = Plan(place, listener, ordered: forced, by: pawn);
+        return plan.Route is TapeRoute.FetchedThenRadio or TapeRoute.Brought ? JobFor(place, listener, plan) : null;
+    }
+
     /// <summary>The look every 250 ticks: at the tapes playing, and at only those who have a tape made for them. With neither, two counts are read.</summary>
     internal static void Look()
     {
@@ -224,15 +308,22 @@ public static class TapePlaying
         }
         if (TapeRegistry.Listeners.Count == 0) return;
         watch.Look(TapeRegistry.Listeners.Keys, static listener => listener.Spawned && MindCare.BrokenDown(listener), Tell);
+        SeekAgain();
     }
 
-    /// <summary>The player is told that somebody who has broken down has a tape here.</summary>
+    /// <summary>Somebody with a tape here has broken down: one is played to them by itself where that may be, and the player is told.</summary>
     static void Tell(Pawn listener)
     {
         if (!listener.Map.IsPlayerHome || !listener.IsColonist) return;
         int here = TapeArchive.For(listener, listener.Map).Count;
         if (here == 0) return;
-        Messages.Message("PhobosRadioTapes_BrokenDown".Translate(listener.LabelShortCap.Named("LISTENER"), here.Named("COUNT")).Resolve(), listener, MessageTypeDefOf.CautionInput, historical: false);
+        if (CareWriters.May(listener))
+        {
+            sought.Add(listener);
+            // That it plays is told as it begins.
+            if (SeekFor(listener)) return;
+        }
+        Messages.Message((toFetch.ContainsKey(listener) ? "PhobosRadioTapes_BrokenDownWaits" : "PhobosRadioTapes_BrokenDown").Translate(listener.LabelShortCap.Named("LISTENER"), here.Named("COUNT")).Resolve(), listener, MessageTypeDefOf.CautionInput, historical: false);
         if (Seen.Wants("radio.tape-breakdown-told", listener)) Seen.Note("radio.tape-breakdown-told", listener, here + " tapes");
     }
 
@@ -314,6 +405,9 @@ public sealed class HomeTape : PhobosTapeWorker
 
     public override string? Refusal(PhobosTape tape, Pawn listener) => tape.IsFor(listener) ? null : "PhobosRadioTapes_NotForThem".Translate(tape.ListenerName.Named("LISTENER")).Resolve();
 
+    /// <summary>Never the voice of somebody they do not care for, as it would say nothing to them.</summary>
+    public override bool PlaysByItself(PhobosTape tape, Pawn listener) => base.PlaysByItself(tape, listener) && Opinion(tape, listener) > 0;
+
     /// <summary>What the voice of somebody who has died does, whatever the tape was made for: a comfort or a hurt, and nothing else. Whether the speaker had died.</summary>
     internal static bool PlayedDead(PhobosTape tape, Pawn listener)
     {
@@ -365,6 +459,7 @@ public class GameComponent_PhobosCare : GameComponent
     {
         TapePlaying.Clear();
         MailedTherapy.Clear();
+        CareWriters.Clear();
     }
 
     public override void GameComponentTick()
@@ -378,5 +473,6 @@ public class GameComponent_PhobosCare : GameComponent
     {
         TapePlaying.ExposeData();
         MailedTherapy.ExposeData();
+        CareWriters.ExposeData();
     }
 }
