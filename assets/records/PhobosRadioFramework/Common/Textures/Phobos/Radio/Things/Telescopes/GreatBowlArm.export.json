@@ -1,0 +1,24 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Telescopes/GreatBowlArm.png",
+  "source": "assets/phobos-radio/generated/telescope-parts/GreatBowlArm.png",
+  "source_sha256": "5f7daf459b26a9df787f992a5ff586b140722afa067d73d9fde504555a4f8201",
+  "target_sha256": "14ba7d4b36d29608e83438e992c43477eb721546480b19739f1f2008ac9f3339",
+  "size": [
+    128,
+    896
+  ],
+  "white_threshold": 205,
+  "soft_edge": 70,
+  "all_white": true,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "centre": [
+    52,
+    370
+  ],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-04T19:58:10",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -1,0 +1,24 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Telescopes/GreatDishTower.png",
+  "source": "assets/phobos-radio/generated/telescope-parts/GreatDishTower.png",
+  "source_sha256": "ebebfbc09c02c3fa99fab9140783ee9c861e27f296dfa8356da7e50024a61b63",
+  "target_sha256": "4973c7a324b4efa4f5b11b1e4976b22677b095aacf05e952369ce33284279be6",
+  "size": [
+    512,
+    512
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "centre": [
+    512,
+    512
+  ],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-04T19:57:58",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

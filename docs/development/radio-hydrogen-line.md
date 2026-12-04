@@ -1,8 +1,8 @@
 # The hydrogen line: radio astronomy in D'thorga Radio Framework (3 Dec 2026)
 
 **Status (4 Dec 2026):** **a telescope in orbit is built** in Radio Framework 0.185.0 ([as built](#the-telescope-in-orbit-as-built-radio-framework-01850-4-dec-2026)): rows HL16 to HL20, and with them HL1, HL4, HL5, HL7 to HL9 and
-most of HL6. **The ground waits for the owner's word**: the horn (HL2), the dish (HL3), recreation (HL10), quiet hours (HL11) and the rest. Nothing here is tested in game.
-**Larger telescopes on the ground** (a 13 m dish, a 25 m bowl, a 300 m valley) have their own design, [huge radio telescopes](radio-huge-telescopes.md), which would take in HL3, HL11, HL12, HL14 and HL15.
+most of HL6. Nothing here is tested in game.
+**Larger telescopes on the ground** (a 13 m dish, a 25 m bowl, a 300 m valley) are built in Radio Framework 0.193.0: [huge radio telescopes](radio-huge-telescopes.md), which takes in HL3, HL10, HL11, HL14 and HL15. The small horn (HL2) waits for the owner's word.
 
 **Where it came from:** the owner's own interest, recorded since the first radio design ("Radio astronomy", its Phase 4), then as RN41 of [life on the air](radio-life-on-the-air.md), RV20 of
 [radio visuals](radio-visuals.md) and DL37 of [data over the radio](radio-data-links.md). The agent offered it as new ground on 3 Dec 2026; the owner: "Do the design records for other new ground you

@@ -137,7 +137,7 @@ public static class RadioPropaganda
             if (station.Pirate && !sites.ContainsKey(station.Faction) && map.listerBuildings.allBuildingsColonist.Any(b => b.TryGetComp<CompYagi>() != null))
             {
                 nights[station.Faction] = (nights.TryGetValue(station.Faction, out int n) ? n : 0) + 1;
-                if (nights[station.Faction] >= rules.propagandaFixNights) Fix(station, rules);
+                if (nights[station.Faction] >= PulsarClock.Nights(rules.propagandaFixNights)) Fix(station, rules);
             }
         }
     }

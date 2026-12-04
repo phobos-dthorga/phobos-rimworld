@@ -18,6 +18,8 @@ public enum SstvKind
     Portrait,
     /// <summary>A small picture of our colony from the screen when we sent it; its pixels are saved, small, capped.</summary>
     MapShot,
+    /// <summary>Something a radio telescope found, painted again from its numbers (Radio 0.193.0). Ours, so never spoiled.</summary>
+    Find,
 }
 
 /// <summary>One picture in the album, sent or received. Saved.</summary>
@@ -41,6 +43,11 @@ public sealed class SstvPicture : IExposable
     public string Png = "";
     /// <summary>Marked by the player to be printed and framed.</summary>
     public bool ToPrint;
+    /// <summary>What a telescope's find shows: which kind, which one, its molecule or stuff, and its words.</summary>
+    public TelescopeFindKind FindKind;
+    public int FindNumber = -1;
+    public string FindWhat = "";
+    public string FindLabel = "";
 
     public SstvPicture Copy() => (SstvPicture)MemberwiseClone();
 
@@ -58,9 +65,15 @@ public sealed class SstvPicture : IExposable
         Scribe_Values.Look(ref MarginDb, "marginDb", 30f);
         Scribe_Values.Look(ref Png, "png", "");
         Scribe_Values.Look(ref ToPrint, "toPrint");
+        Scribe_Values.Look(ref FindKind, "findKind");
+        Scribe_Values.Look(ref FindNumber, "findNumber", -1);
+        Scribe_Values.Look(ref FindWhat, "findWhat", "");
+        Scribe_Values.Look(ref FindLabel, "findLabel", "");
         From ??= "";
         Call ??= "";
         Png ??= "";
+        FindWhat ??= "";
+        FindLabel ??= "";
     }
 }
 
@@ -227,6 +240,14 @@ public static class RadioSstv
         return picture;
     }
 
+    /// <summary>A telescope's find goes in the album, marked to be printed and framed (Radio 0.193.0). One that waits to be printed already is not asked for twice.</summary>
+    public static bool PrintFind(TelescopeFind find, string call)
+    {
+        if (album.Any(p => p.ToPrint && p.Kind == SstvKind.Find && p.FindKind == find.kind && p.FindNumber == find.number && p.FindWhat == find.what)) return false;
+        Add(new SstvPicture { Kind = SstvKind.Find, Sent = true, From = find.finder, Call = call, FindKind = find.kind, FindNumber = find.number, FindWhat = find.what, FindLabel = find.Label, ToPrint = true });
+        return true;
+    }
+
     /// <summary>A margin at which a picture shows no noise at all.</summary>
     private const float CleanMarginDb = 60f;
 
@@ -307,10 +328,15 @@ public static class RadioSstv
         if (print.TryGetComp<CompSstvPrint>() is { } comp) comp.Picture = picture.Copy();
         Thing packed = MinifyUtility.MakeMinified(print);
         GenPlace.TryPlaceThing(packed, desk.Position, desk.Map, ThingPlaceMode.Near);
-        string text = "PhobosRadioSstv_Printed".Translate(printer.LabelShort.Named("NAME"), picture.From.Named("FROM")).Resolve();
+        string text = picture.Kind == SstvKind.Find ? "PhobosRadioTelescope_Printed".Translate(printer.LabelShort.Named("NAME"), picture.FindLabel.Named("FIND")).Resolve()
+            : "PhobosRadioSstv_Printed".Translate(printer.LabelShort.Named("NAME"), picture.From.Named("FROM")).Resolve();
         Messages.Message(text, new LookTargets(packed), MessageTypeDefOf.PositiveEvent, historical: false);
         RadioLog.Add(RadioLogKind.Friend, text);
-        if (Seen.Wants("radio.sstv-print", printer)) Seen.Note("radio.sstv-print", printer, picture.From);
+        if (picture.Kind == SstvKind.Find)
+        {
+            if (Seen.Wants("radio.telescope-print", printer)) Seen.Note("radio.telescope-print", printer, picture.FindLabel);
+        }
+        else if (Seen.Wants("radio.sstv-print", printer)) Seen.Note("radio.sstv-print", printer, picture.From);
     }
 }
 
@@ -337,7 +363,8 @@ public class CompSstvPrint : ThingComp
     }
 
     public override string CompInspectStringExtra() =>
-        Picture == null ? "" : "PhobosRadioSstv_PrintInspect".Translate(Picture.From.Named("FROM"), Picture.Call.Named("CALL")).Resolve();
+        Picture == null ? "" : Picture.Kind == SstvKind.Find ? "PhobosRadioTelescope_PrintInspect".Translate(Picture.FindLabel.Named("FIND"), Picture.From.Named("PAWN")).Resolve()
+        : "PhobosRadioSstv_PrintInspect".Translate(Picture.From.Named("FROM"), Picture.Call.Named("CALL")).Resolve();
 }
 
 [DefOf]

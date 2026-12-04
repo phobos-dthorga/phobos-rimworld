@@ -278,6 +278,8 @@ public class CompRadio : ThingComp
             if (!Services.SatelliteMail.Offered && Services.JointJourneys.TownInReach(parent.Map)) yield return Phobos.Radio.UI.Window_JointResearch.Button(parent.Map);
             // Radio 0.185.0: the map of the sky, once a telescope is up.
             if (SkySurvey.Offered) yield return Phobos.Radio.UI.Window_SkyMap.Button();
+            // Radio 0.193.0: what the huge telescopes found, also when none stands any more.
+            if (Telescopes.Offered) yield return Phobos.Radio.UI.Window_Telescope.Button();
             // Radio 0.70.0: call a rare station on the air, from an HF station.
             if (RareStations.OnAir is { } rare && Bands.Any(b => b.path == BandPath.Hf))
                 yield return new Command_Action
@@ -341,7 +343,9 @@ public class CompRadio : ThingComp
         var sb = new StringBuilder();
         // Radio 0.132.0 (EM4): bounces open off objects in orbit, from this station.
         if (System.Linq.Enumerable.ToList(RadioEme.From(parent)) is { Count: > 0 } bounces)
-            sb.AppendLine("PhobosRadioEme_Inspect".Translate(bounces.Count.Named("COUNT"), bounces[0].Reflector.Label.Named("OBJECT")).Resolve());
+            sb.AppendLine((bounces[0].ByValley is { } valley
+                ? "PhobosRadioTelescope_BounceInspect".Translate(bounces.Count.Named("COUNT"), bounces[0].Reflector.Label.Named("OBJECT"), valley.LabelCap.Named("VALLEY"))
+                : "PhobosRadioEme_Inspect".Translate(bounces.Count.Named("COUNT"), bounces[0].Reflector.Label.Named("OBJECT"))).Resolve());
         // Radio 0.130.0 (RE10): a tune-up holding.
         if (Tuned)
             sb.AppendLine("PhobosRadioTinker_Inspect".Translate((tunedBy ?? "?").Named("NAME"), RadioRulesDef.Current.tuneGainDb.ToString("0.#").Named("DB"),

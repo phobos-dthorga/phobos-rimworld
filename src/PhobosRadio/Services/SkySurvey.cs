@@ -362,27 +362,38 @@ public static class SkySurvey
     public static void Chart(SkyStrip strip, Pawn reader)
     {
         if (!waiting.Remove(strip)) return;
-        var rules = RadioRulesDef.Current;
-        bool first = weights.All(weight => weight <= 0f);
         int looks = Mathf.RoundToInt(weights[strip.row] / Mathf.Max(strip.weight, 1e-9f));
-        weights[strip.row] += strip.weight;
         // A second look at the same strip shows less that is new, a third less again.
-        float points = rules.skyStripPoints / (looks + 1);
+        float points = RadioRulesDef.Current.skyStripPoints / (looks + 1);
+        Learn(strip.row, strip.weight, reader, points);
         if (Seen.Wants("radio.sky-strip", reader, "charted"))
             Seen.Note("radio.sky-strip", reader, HeightText(strip.row), "charted",
                 new[] { new KeyValuePair<string, double>("strips", weights.Count(weight => weight > 0f)), new KeyValuePair<string, double>("points", points) });
+    }
+
+    /// <summary>
+    /// A strip is known so much better, whoever heard it: what it shows now is found. Looks by different telescopes add (Radio 0.193.0: the huge ones on the ground too, whose own points
+    /// <see cref="TelescopeFinds"/> gives). <paramref name="points"/> are for the look itself, <paramref name="share"/> is of what its findings give. Whether it showed anything new.
+    /// </summary>
+    public static bool Learn(int row, float weight, Pawn reader, float points = 0f, float share = 1f)
+    {
+        var rules = RadioRulesDef.Current;
+        bool first = !Found(SkyFindingKind.FirstStrip), news = weights[row] <= 0f;
+        weights[row] += weight;
         var clouds = new List<int>();
         for (int i = 0; i < Galaxy.Clouds.Count; i++)
-            if (SkySurveyRule.RowOf(Galaxy.Clouds[i].Direction) == strip.row && !FoundCloud(i) && SkySurveyRule.Shows(Galaxy.Clouds[i], weights[strip.row])) clouds.Add(i);
-        double plane = Found(SkyFindingKind.Arms) && Found(SkyFindingKind.Curve) ? 0 : SkySurveyRule.PlaneKnown(Galaxy, weights.ConvertAll(static weight => (double)weight));
+            if (SkySurveyRule.RowOf(Galaxy.Clouds[i].Direction) == row && !FoundCloud(i) && SkySurveyRule.Shows(Galaxy.Clouds[i], weights[row])) clouds.Add(i);
+        double plane = Found(SkyFindingKind.Arms) && Found(SkyFindingKind.Curve) ? 0 : SkySurveyRule.PlaneKnown(Galaxy, weights.ConvertAll(static known => (double)known));
         bool arms = plane >= rules.skyArmsShare && !Found(SkyFindingKind.Arms), curve = plane >= rules.skyCurveShare && !Found(SkyFindingKind.Curve);
-        points += clouds.Count * rules.skyCloudPoints + (arms ? rules.skyFindingPoints : 0f) + (curve ? rules.skyFindingPoints : 0f);
-        string given = Give(points, reader);
+        bool whole = !Found(SkyFindingKind.Whole) && weights.All(known => known > 0f);
+        points += share * (clouds.Count * rules.skyCloudPoints + (arms ? rules.skyFindingPoints : 0f) + (curve ? rules.skyFindingPoints : 0f));
+        string given = points > 0f ? Give(points, reader) : "";
         if (first) Announce(SkyFindingKind.FirstStrip, reader, "PhobosRadioSky_LetterFirst", given);
         foreach (int cloud in clouds) Announce(SkyFindingKind.Cloud, reader, "PhobosRadioSky_LetterCloud", given, cloud);
         if (arms) Announce(SkyFindingKind.Arms, reader, "PhobosRadioSky_LetterArms", given);
         if (curve) Announce(SkyFindingKind.Curve, reader, "PhobosRadioSky_LetterCurve", given);
-        if (!Found(SkyFindingKind.Whole) && weights.All(weight => weight > 0f)) Announce(SkyFindingKind.Whole, reader, "PhobosRadioSky_LetterWhole", given);
+        if (whole) Announce(SkyFindingKind.Whole, reader, "PhobosRadioSky_LetterWhole", given);
+        return news || first || clouds.Count > 0 || arms || curve || whole;
     }
 
     static bool FoundCloud(int cloud)

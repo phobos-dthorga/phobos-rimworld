@@ -32,7 +32,8 @@ public static class SkyMounts
     {
         foreach (EmeLink link in RadioEme.Open(home))
         {
-            if (link.Reflector.Owner.Destroyed) continue;
+            // One from a valley telescope goes out from there, not from an antenna here.
+            if (link.Reflector.Owner.Destroyed || link.ByValley != null) continue;
             var target = new SkyTarget(link.Reflector.Owner, link.Reflector.Label, link.Reflector.HeightMetres, Still: !link.Reflector.Moves, Up: true, RisesInTicks: 0,
                 BounceTo: link.Far.Label);
             if (AimAt(home.Tile, target).Elevation >= RadioRulesDef.Current.orbitMinElevationDegrees) return target;

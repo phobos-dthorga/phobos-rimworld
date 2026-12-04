@@ -12,7 +12,11 @@ namespace Phobos.Radio.Services;
 public sealed record EmeReflector(WorldObject Owner, string Label, Vector3 Direction, double HeightMetres, double SquareMetres, bool Moves);
 
 /// <summary>A bounce open now: off which object, from which of our ends to which far end (a settlement, or another colony), and how well.</summary>
-public sealed record EmeLink(EmeReflector Reflector, RelayNode Near, RelayNode Far, LinkEvaluation Link, Settlement? Settlement, Map? Colony);
+public sealed record EmeLink(EmeReflector Reflector, RelayNode Near, RelayNode Far, LinkEvaluation Link, Settlement? Settlement, Map? Colony)
+{
+    /// <summary>The valley telescope whose dish it goes out from, or null for one from home (Radio 0.193.0).</summary>
+    public Outpost_PhobosValley? ByValley => Near.Owner as Outpost_PhobosValley;
+}
 
 /// <summary>
 /// The orbit bounce (Radio 0.132.0; docs/development/radio-eme-sstv-propaganda.md, EM2 to EM6; the owner's card of 1 Dec 2026: "contacts,
@@ -64,7 +68,7 @@ public static class RadioEme
     public static List<RelayNode> NearEnds(Map map, RadioRulesDef rules) =>
         FactionDoctors.StationEnds(map).Where(node => RadioDigital.Can(node.End) && node.End.Bands.Any(band => SpacePath.Crosses(band, rules))).ToList();
 
-    /// <summary>The bounces open from a home map now, the best a far end, worked out once a game hour.</summary>
+    /// <summary>The bounces open from a home map now, the best a far end from home and from a valley telescope, worked out once a game hour.</summary>
     public static List<EmeLink> Open(Map map)
     {
         int hour = Find.TickManager.TicksGame / GenDate.TicksPerHour;
@@ -77,9 +81,11 @@ public static class RadioEme
 
     private static List<EmeLink> Work(Map map, RadioRulesDef rules)
     {
-        var best = new Dictionary<object, EmeLink>();
+        var best = new Dictionary<(object Far, bool FromHome), EmeLink>();
         if (!map.IsPlayerHome || RadioDigital.Mode is not { } digital) return new List<EmeLink>();
         List<RelayNode> nears = NearEnds(map, rules);
+        // Radio 0.193.0 (HT12): a valley's dish, worked from home over its link, from where it stands itself.
+        nears.AddRange(Outpost_PhobosValley.BounceEnds(map));
         if (nears.Count == 0) return new List<EmeLink>();
         PlanetTile home = map.Tile;
         var fars = new List<(RelayNode End, Settlement? Settlement, Map? Colony)>();
@@ -97,22 +103,29 @@ public static class RadioEme
         }
         foreach (EmeReflector reflector in Reflectors(rules))
         {
-            if (!Sees(home, reflector, rules, out double nearRange, out double nearHigh)) continue;
+            bool homeSees = Sees(home, reflector, rules, out double homeRange, out double homeHigh);
+            if (!homeSees && nears.All(near => near.Tile == home)) continue;
             foreach (var far in fars)
             {
                 if (!Sees(far.End.Tile, reflector, rules, out double farRange, out double farHigh)) continue;
                 object key = (object?)far.Settlement ?? far.Colony!;
                 foreach (RelayNode near in nears)
                 {
+                    // The best from home and the best from a valley are kept side by side: the valley's is no use to an antenna at home.
+                    var ends = (key, near.Tile == home);
+                    (double nearRange, double nearHigh) = (homeRange, homeHigh);
+                    if (near.Tile == home ? !homeSees : !Sees(near.Tile, reflector, rules, out nearRange, out nearHigh)) continue;
                     if (LinkBudgetService.EvaluateBounce(near, far.End, nearRange, farRange, reflector.SquareMetres, rules, digital, nearHigh, farHigh) is not { InTouch: true } link) continue;
-                    if (best.TryGetValue(key, out var had) && had.Link.MarginDb >= link.MarginDb) continue;
-                    best[key] = new EmeLink(reflector, near, far.End, link, far.Settlement, far.Colony);
+                    if (best.TryGetValue(ends, out var had) && had.Link.MarginDb >= link.MarginDb) continue;
+                    best[ends] = new EmeLink(reflector, near, far.End, link, far.Settlement, far.Colony);
                 }
             }
         }
         var links = best.Values.OrderByDescending(l => l.Link.MarginDb).ToList();
         if (links.FirstOrDefault(link => link.Settlement != null && link.Far.End.LooksUp) is { } beam && Seen.Wants("radio.bounce-town-beam", null))
             Seen.Note("radio.bounce-town-beam", null, beam.Far.Label, null, new[] { new KeyValuePair<string, double>("marginDb", beam.Link.MarginDb) });
+        if (links.FirstOrDefault(link => link.ByValley != null) is { } valley && Seen.Wants("radio.telescope-valley", null, "bounce"))
+            Seen.Note("radio.telescope-valley", null, valley.Far.Label, "bounce", new[] { new KeyValuePair<string, double>("marginDb", valley.Link.MarginDb) });
         if (links.Count > 0 && Seen.Wants("radio.bounce-open", null))
             Seen.Note("radio.bounce-open", null, links.Count + " open from " + map.Parent.LabelCap, links.Any(l => l.Colony != null) ? "colony" : "settlement",
                 new[] { new KeyValuePair<string, double>("marginDb", links[0].Link.MarginDb) });
@@ -130,10 +143,15 @@ public static class RadioEme
     }
 
     /// <summary>Whether two colonies share an open bounce (EM6).</summary>
-    public static bool Linked(Map a, Map b) => Open(a).Any(l => l.Colony == b);
+    public static bool Linked(Map a, Map b) => Open(a).Any(l => l.Colony == b) || Open(b).Any(l => l.Colony == a);
 
-    /// <summary>The bounces open from this station's own ends, for its pane and the menu.</summary>
-    public static IEnumerable<EmeLink> From(Thing station) => station.Spawned ? Open(station.Map).Where(l => l.Near.End.Thing == station) : Enumerable.Empty<EmeLink>();
+    /// <summary>The bounces somebody at this station can work, the best for each far end, for its pane and the menu: from its own ends, and from a valley telescope in touch with this home (Radio
+    /// 0.193.0), whose transmitter any working station here sends with over the valley's link.</summary>
+    public static IEnumerable<EmeLink> From(Thing station)
+    {
+        if (!station.Spawned) return Enumerable.Empty<EmeLink>();
+        return Open(station.Map).Where(l => l.Near.End.Thing == station || l.ByValley != null && RadioFlare.Works(station)).DistinctBy(l => (object?)l.Settlement ?? l.Colony);
+    }
 
     /// <summary>
     /// A colonist at a station works a bounce (EM4): the best open one to a settlement not yet worked by bounce, its card earned; or, every one

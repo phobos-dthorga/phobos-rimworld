@@ -21,6 +21,8 @@
     <!-- Radio 0.170.0: the satellite manpack (Radio 0.169.0) and, with Vehicle Framework below, the satellite dome, loaded once their pictures, the
          owner's picks of 3 Dec 2026, were shipped. -->
     <li>RoadSky</li>
+    <!-- Radio 0.193.0: the huge radio telescopes, the valley telescope and what there is for them to hear, whose pictures were made with them (4 Dec 2026). -->
+    <li>Telescopes</li>
     <!-- Radio 0.96.0: the long-range radar's space surveillance upgrade and its research, only with Odyssey, which has the orbit. -->
     <li IfModActive="Ludeon.RimWorld.Odyssey">Mods/Odyssey</li>
     <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework/Common</li>

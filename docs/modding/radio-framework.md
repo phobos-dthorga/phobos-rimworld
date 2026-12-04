@@ -148,6 +148,15 @@ Everything is a Def:
   then serve its strips, and it carries no mail (`CarriesData` and not `CarriesMail`). Looks by different telescopes add, each worth its time over its noise squared (`Phobos.Radio.Physics.SkySurveyRule`). **Half the noise is
   a quarter of the time**, and a quieter telescope finds clouds ours never does. The names finders give are the `RulePackDef` `PhobosRadio_SkyNames` (roots `r_cloud` and `r_galaxy`, with the fact `[finder]`); points and bench
   time are `sky...` figures on the rules Def. Dev actions: **Sky map: put a telescope in orbit**, **bring 10 strips home**, **work out every strip (selected colonist)**.
+- **A huge telescope** (0.193.0) is any building with `Phobos.Radio.CompProperties_Telescope` and `tickerType` Rare: `figures` (`litMetres`, `reachDegrees`, `topMHz`, `shieldDb`, `radarWatts`, `stowsAtKmh`), `clearSquare`, `sweeps` (it turns low, so nothing
+  tall may stand in that square) and `radarDraw`. Give it the place worker `Phobos.Radio.PlaceWorker_Telescope`. What it hears follows from those figures (`Phobos.Radio.Physics.TelescopeRule`). Beside it a `CompProperties_SkyMount` points where it listens, and
+  `CompProperties_BowlReceiver` draws a receiver hung over a bowl. With a `CompProperties_Antenna` it serves satellites too.
+- **A valley of your own** is a `WorldObjectDef` on Vanilla Expanded Framework's `OutpostBase` with `Phobos.Radio.Services.PhobosValleyExtension`: the same `figures`, and `stages`, each with a `label`, a `cost`, `personDays` and a `picture`. **The code asks for the Def `PhobosRadio_ValleyTelescope`**, so patch that one.
+- **A molecule of your own** is a `Phobos.Radio.SkyMoleculeDef`: its `notes` in MHz with how warm each stands in kelvin (below 0 for a dark one), its `chance` in a cloud, its `atoms` and `bonds` for the model, and `needles`, `five`, `thermometer` or `hands` where they fit. Which clouds hold it comes from the
+  world's seed and its defName, so it moves none of the others.
+- **Something else that falls** is a `Phobos.Radio.SkyFallDef`: `incidents` by defName, `namesWith` for parts of names, and `squareMetres`, what it shows a radar. A name that is not loaded is no error.
+- **The figures of play** are on the `Phobos.Radio.TelescopeRulesDef` `PhobosRadio_TelescopeRules`: points, hours, how many pulsars make a clock, the oven, the signal, guests. The names finders give are the `RulePackDef` `PhobosRadio_TelescopeNames` (roots `r_rock` and `r_odd`, with the fact `[finder]`).
+  Dev buttons are on a selected telescope: **Fill tapes**, **Work out all tapes**, **Rock**, **Odd signal**, **Somebody asks for hours**.
 - `Phobos.Radio.CompProperties_SkyMount` (0.155.0) beside it turns and tilts the antenna across the sky: `headTexPath` (a picture pointing up, turned about its middle),
   `headDrawSize`, `headOffset` and `degreesPerTick`. With a power comp, it needs power to hear the sky. `tickerType` Rare.
 - **A head drawn as a solid thing** (0.172.0): `parts` in place of `headTexPath`, a list of discs and rods the game turns, tilts and lays over each other. A place is `(right, up, ahead)` of where

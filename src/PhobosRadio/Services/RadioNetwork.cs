@@ -330,8 +330,8 @@ public static class RadioOverheardRaiders
         if (madeOut)
         {
             int count = Mathf.Max(1, Mathf.RoundToInt(fi.parms.points / Mathf.Max(1f, rules.radarPointsPerRaider)));
-            int low = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur)));
-            int high = Mathf.Max(low, Mathf.CeilToInt(count * (1f + rules.radarCountBlur)));
+            int low = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur * PulsarClock.BlurShare)));
+            int high = Mathf.Max(low, Mathf.CeilToInt(count * (1f + rules.radarCountBlur * PulsarClock.BlurShare)));
             text = "PhobosRadioOverheard_Text".Translate(listener.LabelShort.Named("LISTENER"), faction.Name.Named("FACTION"),
                 (low + "-" + high).Named("COUNT"), RadarWarning.CompassOf(bearing).Named("BEARING"), delay.ToStringTicksToPeriod().Named("TIME"),
                 map.Parent.LabelCap.Named("COLONY")).Resolve();

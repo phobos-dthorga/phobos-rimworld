@@ -1,0 +1,74 @@
+[
+ {
+  "name": "valley-stage-3",
+  "title": "The valley telescope, stage 3: panels laid",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 864,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-radio/generated/valley-finished/valley-finished-1.png",
+    "role": "our own bought picture of the finished telescope: keep its camera, land, sky, light and camp exactly, change only the telescope"
+   }
+  ],
+  "art_plan": {
+   "item": "The valley telescope's picture in its window, stage 3 of 4 (docs/development/radio-huge-telescopes.md, slice 5)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Telescopes/Valley3.png",
+   "size": "as the finished one",
+   "why": "as the finished one: a painted scene, made from it so the four line up"
+  },
+  "prompt": "Edit Image 1, our own painted picture of a finished valley telescope, to show THE SAME PLACE EARLIER, while it was being built. Keep the camera, the framing, the hills, the trees, the sky, the clouds, the light, the camp of red-roofed huts, the mast, the water tank and the dirt road EXACTLY where and as they are. Change only what is said here.\n\nThe receiver is not hung yet: remove the small white cabin over the middle and every one of the steel cables that run from the towers. The six white towers, the ring and the whole dish of panels stay as they are, but a wedge of about one eighth of the dish, at the front right, has no panels yet: there the fine net of steel cables shows with bare brown earth under it, with two small stacks of panels lying beside the ring.\n\nThe same painted style, the same colours and the same evening light as Image 1. No text, no letters, no numbers, no people, no animals, no frame."
+ },
+ {
+  "name": "valley-stage-2",
+  "title": "The valley telescope, stage 2: ring and cables",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 864,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-radio/generated/valley-finished/valley-finished-1.png",
+    "role": "our own bought picture of the finished telescope: keep its camera, land, sky, light and camp exactly, change only the telescope"
+   }
+  ],
+  "art_plan": {
+   "item": "The valley telescope's picture in its window, stage 2 of 4 (docs/development/radio-huge-telescopes.md, slice 5)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Telescopes/Valley2.png",
+   "size": "as the finished one",
+   "why": "as the finished one: a painted scene, made from it so the four line up"
+  },
+  "prompt": "Edit Image 1, our own painted picture of a finished valley telescope, to show THE SAME PLACE EARLIER, while it was being built. Keep the camera, the framing, the hills, the trees, the sky, the clouds, the light, the camp of red-roofed huts, the mast, the water tank and the dirt road EXACTLY where and as they are. Change only what is said here.\n\nThere are no panels yet. Inside the ring, in place of the grey panels, show the bare brown earth of the round hollow, smoothly dug, with a very fine, regular net of thin steel cables stretched over it from side to side. The white ring beam on its legs stays complete. Of the six white towers only the two on the left and the one at the front left are finished; the other three are only half as high, their tops open. Remove the small white cabin and every long cable that runs from the towers.\n\nThe same painted style, the same colours and the same evening light as Image 1. No text, no letters, no numbers, no people, no animals, no frame."
+ },
+ {
+  "name": "valley-stage-1",
+  "title": "The valley telescope, stage 1: camp and earthworks",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 864,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-radio/generated/valley-finished/valley-finished-1.png",
+    "role": "our own bought picture of the finished telescope: keep its camera, land, sky, light and camp exactly, change only the telescope"
+   }
+  ],
+  "art_plan": {
+   "item": "The valley telescope's picture in its window, stage 1 of 4 (docs/development/radio-huge-telescopes.md, slice 5)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Telescopes/Valley1.png",
+   "size": "as the finished one",
+   "why": "as the finished one: a painted scene, made from it so the four line up"
+  },
+  "prompt": "Edit Image 1, our own painted picture of a finished valley telescope, to show THE SAME PLACE EARLIER, while it was being built. Keep the camera, the framing, the hills, the trees, the sky, the clouds, the light, the camp of red-roofed huts, the mast, the water tank and the dirt road EXACTLY where and as they are. Change only what is said here.\n\nNothing of the telescope is built yet. Remove all six towers, the ring beam and its legs, the cabin, the cables and all the panels. In their place, show a wide round hollow dug smoothly into the valley floor, of the same size and at the same slant as the dish was: bare reddish brown earth and pale gravel, with terraces part-way up its sides, a spiral haul road going down into it, some heaps of spoil outside its rim, and a ring of small white survey stakes around it.\n\nThe same painted style, the same colours and the same evening light as Image 1. No text, no letters, no numbers, no people, no animals, no frame."
+ }
+]

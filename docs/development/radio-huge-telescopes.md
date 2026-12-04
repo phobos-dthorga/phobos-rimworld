@@ -1,6 +1,6 @@
 # Huge radio telescopes: a dish, a bowl and a valley (4 Dec 2026)
 
-**Status (4 Dec 2026): design only, shown to the owner before anything is made.** Nothing is built and no picture is bought. The owner chose the three shapes, the benefits and the strength of the research by card; the rest is proposed here.
+**Status (4 Dec 2026): built whole** in Radio Framework 0.193.0, its pictures with it, and **not yet tested in game**. [As built](#as-built-radio-framework-01930-4-dec-2026) says what differs from the design below, which is kept as it was shown to the owner. The owner chose the three shapes, the benefits and the strength of the research by card.
 
 **Where it came from.** The owner, after [a telescope in orbit](radio-hydrogen-line.md#the-telescope-in-orbit-as-built-radio-framework-01850-4-dec-2026) was built: "Maybe we can implement a really huge radio telescope with enhanced
 research results and benefits?" Then, on its shape: "How about: A bowl in the ground, a giant dish that turns, a whole valley, off the map. And we can perhaps implement our radio sim code with these too". And on its screens: "This too should be
@@ -10,6 +10,35 @@ visually striking with its UIs as well, perhaps in more ways than one".
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[code]** read in our code or the game's; **[Def]** read from the installed mods' Defs; **[S]** a source read for
 this work, listed at the end; **[W]** worked out here; **[C]** general knowledge, unsourced.
+
+## As built (Radio Framework 0.193.0, 4 Dec 2026)
+
+**The owner's go, 4 Dec 2026**: "go ahead with all three, pictures included!", with three answers on the Decisions page: **all three, then one test**; a great find finishes **half the project in hand, to 2,000 points**; **danger may follow** an answered signal by default, with a warning first.
+
+**All of HT1 to HT17 is in, with these differences from the design above. Each is the agent's, for the owner to revise.**
+
+| Where | As built | Why |
+| --- | --- | --- |
+| **The desk** (HT1) | Any powered research bench, as the orbit telescope's strips use | One more building would do nothing a bench does not |
+| **Stone in the dish and bowl** | Steel in its place: 700 and 1,300 | Stuff would tint the picture and change the building's work and health by stone |
+| **A rock's way down** (HT10) | It closes at an even pace | Its page and its time left stay easy to read |
+| **Where a rock lands** (HT10) | **Said exactly**, for the game's own meteorite: its landing place is chosen when it is seen. What other mods drop is held back with when and what, and no place | Only the game's own could be chosen early without touching another author's code |
+| **What is seen falling** | The `SkyFallDef`s in `TelescopeSky.xml`, by name and by part of a name | So another author's meteorite is seen with nothing done for it |
+| **The clock** (HT5, HT6) | The radar's doubt about numbers is halved, a pirate or propaganda station is found a night sooner, and a caravan in touch by radio travels 6% faster | Our satellites' orbits and a gravship's place have no such rule in play to change |
+| **Ships** (HT11) | The dish doubles the longest warning of a ship | |
+| **Quiet hours** (HL11) | Powered workbenches only: they are switched off, each once whoever is at it has finished | Switching generators and freezers by the clock would do harm |
+| **Guests** (HT17) | A friendly faction asks for 12 hours, for 8 goodwill | |
+| **The pulsars' lamp and sound** | Nothing beats more than twice a second on the screen; faster ones are shown and heard slowed, and it says by how much | Fast flashing can bring on a seizure |
+| **Losing the valley** | **Nothing built is lost.** If its people leave or die, a deserted valley stays on the tile, and a new founding goes on with it | It is the greatest work a colony can do; an outpost ends when the last one leaves, and that would take all of it |
+| **The valley's bounce** (HT12) | It needs the valley's data link home, and a kilowatt of its own | Somebody at home works it |
+
+**Where things are**: the sums in `src/PhobosRadio/Physics` (`TelescopeRule`, `PulsarRule`, `SkyChemistryRule`, `FarGalaxyRule`, `SkyRockRule`, `OddMessageRule`, each with tests); what happens in `Services` (`Telescopes`, `TelescopeSky`, `TelescopeFinds`, `SkyRocks`, `OddSignal`, `QuietHours`, `TelescopeGuests`, `PulsarClock`, `ValleyTelescope`); the window in `UI/Window_Telescope*.cs`, its painters in `UI/SkyPainter.cs`; the Defs in the mod's `Telescopes` folder. Every figure of play is on one Def, `PhobosRadio_TelescopeRules`.
+
+**The pictures**: eight bought from OpenAI gpt-image-2 at medium quality for **US$0.448** in all, against the US$0.30 to 0.60 asked for; each was good at its first try, so no second was bought. Their requests are `assets/phobos-radio/requests/huge-telescopes-paid.json` and `huge-telescopes-2-paid.json`, the originals are on the `art-masters` branch (`phobos-radio/huge-telescopes`), and `assets/phobos-radio/compose_telescopes.py` cuts them. The buttons, the tape case and the world icons are drawn by `assets/phobos-radio/draw_telescope_icons.py`.
+
+**Still open from slice 7**: InterRim Ballistic Missile's relays, Vanilla Gravship Expanded's visibility and gravdata, Research Commission, the astrology rite, Real Ruins, expertise, Vanilla Trading Expanded's prices, RimTalk, achievements and newspapers. Each is small and separate. **In already**: any quest tagged for Odyssey's orbital scanner, and what Vanilla Gravship Expanded, Vanilla Psycasts Expanded and Vanilla Events Expanded drop from the sky.
+
+**Not established**: nothing has been run in the game. Rows 1331 to 1362 of the test list.
 
 ## Read this first
 
@@ -76,7 +105,7 @@ flowchart LR
 | # | Row | What the player gets | Lets · Stops · Changes · Who notices | Best with |
 | --- | --- | --- | --- | --- |
 | HT1 | **Tapes and the astronomer's desk** | A listening telescope fills a tape every 6 hours; somebody works it out at the desk, half an hour or so. About 100 research points a tape, so **about 400 a day**, against about 200 for one good researcher [W]. Research speed and Intellectual both count | **Lets** one person do the work of three. **Changes** what your best mind does all day. **Noticed by** the research tab | All |
-| HT2 | **Great finds** | A first of its kind finishes **a quarter of the project in hand at once**, to 1,000 points [A]. Rare: perhaps eight to twelve in a colony's life, as each is a first | **Lets** a letter change the afternoon. **Noticed by** everybody: the finder's name, a mood, a print | All |
+| HT2 | **Great finds** | A first of its kind finishes **half of the project in hand at once**, to 2,000 points [O]. Rare: perhaps eight to twelve in a colony's life, as each is a first | **Lets** a letter change the afternoon. **Noticed by** everybody: the finder's name, a mood, a print | All |
 | HT3 | **Hydrogen, deeper** | It joins the map the orbit telescope began: weights add [code]. The faintest clouds, beyond the satellite for good, come in | **Lets** the map be finished | Dish, bowl |
 | HT4 | **Pulsars** | Fifty a world, from the seed, each with its own beat, pulse and distance. Found by their ridge | See HT5 and HT6 | Bowl, valley |
 | HT5 | **A clock nobody can jam** | Four pulsars timed: our satellites keep their orbits without ground help, radar and locating by radio measure finer, and jamming the colony's satellite time does nothing | **Stops** one kind of attack. **Changes** what electronic war costs you | Bowl, valley |
@@ -101,7 +130,7 @@ flowchart LR
 
 | Piece | What happens |
 | --- | --- |
-| **Gain** | 65% of the perfect figure. The dish gives about 44 dBi at hydrogen, the bowl 47, the valley 67 [W] |
+| **Gain** | 65% of the perfect figure. The dish gives about 44 dBi at hydrogen, the bowl 47, the valley 68 [W] |
 | **Noise** | The receiver's 25 K, plus the colony's own noise at the telescope's cell. **The colony's falls 27.7 dB a decade** by ITU-R P.372, which is given only to 250 MHz; we would carry it on up [A]. An ordinary home (−116 dBm on 2 metres) is then 26 K at hydrogen and **doubles the dish's noise**; a loud one (−106 dBm) is 263 K and makes it over ten times worse [W] |
 | **The pit** | 10 dB off everything that comes from the side [A] |
 | **The sky** | The tile's latitude and the hour. A target is in reach when it is within the telescope's circle |
@@ -205,7 +234,7 @@ Found by a research agent on 4 Dec 2026, from installed Defs, decompiled code an
 | --- | --- | --- |
 | Great telescopes' research: off, a trickle, strong | 1, balance | Strong [O] |
 | Rocks held back by radar (when off, they fall as the game has it) | 1 | On |
-| Something may come after the odd one is answered | 3, dangerous | **Off** [A] |
+| Something may come after the odd one is answered | 3, dangerous | **On** [O], with a warning before the answer |
 
 **Removing the mod** takes the telescopes, the valley and the finds with it. Research done stays.
 
@@ -239,9 +268,9 @@ Found by a research agent on 4 Dec 2026, from installed Defs, decompiled code an
 **Pictures to buy** [A]: the dish's tower and base; the bowl with its towers; its platform and arm; the four stages of the valley, which can be one picture worked over. Seven or eight at about US$0.04 to 0.07 each, with a second try for some: **US$0.30 to
 0.60 in all**. Nothing is bought before the owner says so. The dish's head is drawn by the sky mounts' own method.
 
-## Questions for the owner
+## The owner's answers
 
-Each is in `config/decisions.json`, so it can be answered on the Companion's Decisions page or in conversation.
+Given on the Companion's Decisions page on 4 Dec 2026: **all three, then one test; half, to 2,000 points; danger may follow, on by default.** What was asked:
 
 | Question | Options | The agent's lean |
 | --- | --- | --- |

@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.192.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.193.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -192,6 +192,9 @@ figures are here.
   sticks for some days. A **flat satellite antenna** serves it from any vehicle with a dual-band radio ([the guide](../../docs/player-guide/radio.md#satellites-from-01010-no-dlc-needed)).
 - **A radio telescope in orbit (0.185.0)**: maps the galaxy by its hydrogen, strip by strip. Every world has a galaxy of its own, with arms, clouds nobody has listed, and names your finders give. **It needs a station with a data
   modem and a researcher at a powered research bench**; each strip gives a few research points ([the guide](../../docs/player-guide/radio.md#a-radio-telescope-in-orbit-from-01850)).
+- **Huge radio telescopes (0.193.0)**: a dish of 13 m, a bowl in the ground, and a whole valley on its own world tile. They find pulsars, molecules between the stars and other galaxies, and **their radar sees a meteorite hours or days before
+  it lands, and where**. Each tape gives research, and a first of its kind finishes half of the project in hand. **Build one far from your machines, and have a researcher and a powered research bench**
+  ([the guide](../../docs/player-guide/radio.md#huge-radio-telescopes-from-01930)).
 - **The satellite dish and the bounce array (0.172.0)**: a 3 m dish, the strongest antenna on 70 cm, and four long beams on one mount for bouncing signals off things in orbit, on 2 m only.
 - **Satellites on the road (0.169.0 and 0.170.0)**: a satellite manpack, a satellite dome for vehicles and boats, and a hand-pointed beam for a hand-held. **The manpack and the beam
   work only at rest, and home needs a tracking beam to meet them at a geostationary satellite** ([the guide](../../docs/player-guide/radio.md#satellites-on-the-road-from-01690)).
@@ -373,6 +376,9 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Time for a satellite to go round the planet | How long each of your satellites takes for one lap: 1½ hours as in real life (passes of about ten minutes), 3, 6 or 12 hours. Longer laps give longer passes | 6 hours |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. A big dish may stick for some days after launch. Off: satellites never age, and dishes open at once | On |
 | How fast a data link runs | How the link sheet's data speeds are worked out: **as clear as the signal is** (smoothly, by Shannon's limit less what a modem falls short of it), **in steps** (each modem shifts between a few speeds), or **one speed** (a link carries data at it, or none). The first also covers picture swaps, other colonies' radar pictures, remote guns' cameras and, from 0.177.0, speech by the words that get through, faint lines included; the other two leave those simple | As clear as the signal is |
+| Research from huge telescopes | How much a tape and a find help the project in hand. **Strong**: 100 points a tape, and a first of its kind finishes half of the project, to 2,000 points. **A trickle**: a quarter of that. **None**: finds, and no points | Strong |
+| Telescope radar sees what falls | While a huge telescope's radar watches, meteorites and other things that fall are held back until their warning has run. Off, they fall without a word | On |
+| Answering a signal from the stars may bring visitors | Some days after the colony answers a signal that is not natural, somebody may come, **friendly or not**; the letter warns before you answer. Off, nobody ever comes | On |
 | DX expeditions a year | How often a radio expedition goes on the air from a far place for a few days, announced by a letter days ahead: none, 1, 2 or 4 a year | 1 |
 | Contest weekends a year | How often a radio contest runs, announced a few days ahead: none, 2, 4 or 8 a year | 4 |
 | Contests crowd the HF bands | While a contest runs, its bands carry about 3 dB more noise, so far calls on them are harder that weekend | On |

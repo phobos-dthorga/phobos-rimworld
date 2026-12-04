@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The huge radio telescopes that stand on a map (Radio 0.193.0; docs/development/radio-huge-telescopes.md; the owner's go of 4 Dec 2026, "go ahead with all three, pictures included").
+
+    What each hears follows from its size and its place (Phobos.Radio.Physics.TelescopeRule): how much of it is lit at once, how far from straight up it looks and how high its receivers go are
+    after the real ones (Parkes at 59.5 degrees, Arecibo at 20). Costs, work, power, weight and health are authored, for the owner to revise.
+
+    The sizes are measured on the pictures (assets/phobos-radio/compose_telescopes.py): the thing in each fills about 0.88 of its canvas. The head of the dish is drawn as a solid thing
+    (CompSkyMount), as the satellite dish's is; what hangs over the bowl by CompBowlReceiver, its places in cells from the middle.
+  -->
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_GreatTelescopes</defName>
+    <label>great telescopes</label>
+    <description>Build a radio telescope bigger than a house: a dish thirteen metres across that follows anything in the sky, or a bowl in the ground twice as wide that hears deeper into the little that passes over it. With one, a colony can find pulsars, the chemistry between the stars and other galaxies, and see a rock on its way down long before it lands.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_OrbitTelescope</li>
+    </prerequisites>
+    <researchViewX>15.00</researchViewX>
+    <researchViewY>5.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_ValleyTelescope</defName>
+    <label>the valley telescope</label>
+    <description>Line a whole valley with panels and hang a receiver over it from cables. Nothing a colony could ever build hears as far. It stands on its own place in the world, among hills, and is built in four stages by the people who live there and the caravans that supply them.</description>
+    <baseCost>5000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_GreatTelescopes</li>
+    </prerequisites>
+    <researchViewX>16.00</researchViewX>
+    <researchViewY>5.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BuildingBase" Name="PhobosRadio_GreatTelescopeBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <tickerType>Rare</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <rotatable>false</rotatable>
+    <blockWind>true</blockWind>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <statBases>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <building>
+      <joyKind>Telescope</joyKind>
+    </building>
+    <placeWorkers>
+      <li>Phobos.Radio.PlaceWorker_Telescope</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>PhobosRadio_GreatTelescopes</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_GreatTelescopeBase">
+    <defName>PhobosRadio_GreatDish</defName>
+    <label>great dish telescope</label>
+    <description>A dish thirteen metres across on a round tower, which turns and tilts to follow anything in the sky. It sees nearly all of the sky that ever rises here, and its receivers go higher than any other telescope's, so it is the best there is at chemistry between the stars. It is also a satellite antenna without equal: connect it to a station with coax.
+
+It fills a tape in six hours, and somebody who researches works the tape out at a research bench. Every tape helps the project in hand, and a first of its kind finishes half of one at once.
+
+The colony's own machines drown what it listens for, so build it well away from them. In a strong wind it lies face up and waits. The square of thirteen by thirteen it turns over must stay free of roofs and of anything tall.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Telescopes/GreatDishTower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(7.86,7.86)</drawSize>
+      <shadowData>
+        <volume>(6,2.4,6)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/Things/Telescopes/GreatDishIcon</uiIconPath>
+    <uiOrder>2113.7</uiOrder>
+    <size>(7,7)</size>
+    <fillPercent>0.75</fillPercent>
+    <!-- Its head is wider than the building: it is drawn while any of that is on screen. -->
+    <drawOffscreen>true</drawOffscreen>
+    <statBases>
+      <MaxHitPoints>2400</MaxHitPoints>
+      <WorkToBuild>75000</WorkToBuild>
+      <Beauty>4</Beauty>
+    </statBases>
+    <costList>
+      <Steel>700</Steel>
+      <Plasteel>120</Plasteel>
+      <Gold>20</Gold>
+      <ComponentIndustrial>20</ComponentIndustrial>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+    <building>
+      <watchBuildingStandDistanceRange>6~9</watchBuildingStandDistanceRange>
+      <watchBuildingStandRectWidth>9</watchBuildingStandRectWidth>
+      <watchBuildingInSameRoom>false</watchBuildingInSameRoom>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>600</basePowerConsumption>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_Telescope">
+        <figures>
+          <litMetres>13</litMetres>
+          <reachDegrees>59.5</reachDegrees>
+          <topMHz>24500</topMHz>
+          <radarWatts>20000</radarWatts>
+          <stowsAtKmh>35</stowsAtKmh>
+        </figures>
+        <clearSquare>13</clearSquare>
+        <sweeps>true</sweeps>
+        <radarDraw>1200</radarDraw>
+      </li>
+      <!-- 65% of what falls on 13 m: 33.7 dBi at 440 MHz, 24.0 at 146. -->
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <gainDbi>-6</gainDbi>
+        <heightMetres>12</heightMetres>
+        <skyGainDbi>33.7</skyGainDbi>
+        <skyGainByBand>
+          <li><band>PhobosRadio_VHF</band><gainDbi>24.0</gainDbi></li>
+        </skyGainByBand>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SkyMount">
+        <headOffset>(0,0,1.2)</headOffset>
+        <degreesPerTick>0.04</degreesPerTick>
+        <parts>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>2</width>
+            <from>(0,0,-2.4)</from>
+            <to>(0,0,-0.2)</to>
+          </li>
+          <li>
+            <kind>Disc</kind>
+            <texPath>Phobos/Radio/Things/Telescopes/GreatDishFace</texPath>
+            <backTexPath>Phobos/Radio/Things/Telescopes/GreatDishBack</backTexPath>
+            <width>14.7</width>
+            <at>(0,0,0)</at>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.3</width>
+            <from>(0,6.24,0)</from>
+            <to>(0,0,5.2)</to>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.3</width>
+            <from>(-5.45,-2.96,0)</from>
+            <to>(0,0,5.2)</to>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.3</width>
+            <from>(5.45,-2.96,0)</from>
+            <to>(0,0,5.2)</to>
+          </li>
+          <li>
+            <kind>Disc</kind>
+            <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishFeed</texPath>
+            <width>1.9</width>
+            <at>(0,0,5.2)</at>
+          </li>
+        </parts>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_GreatTelescopeBase">
+    <defName>PhobosRadio_GreatBowl</defName>
+    <label>great bowl telescope</label>
+    <description>A bowl of mesh twenty-five metres across, sunk in the ground, with a receiver hung over it from three towers. The bowl never moves: the receiver does, so it sees only what passes nearly overhead, but that it hears better than any dish. It finds pulsars best, its radar sees a rock on its way down farthest of any on the map, and no wind stops it.
+
+It fills a tape in six hours, and somebody who researches works the tape out at a research bench. Every tape helps the project in hand, and a first of its kind finishes half of one at once.
+
+Its walls keep out most of the colony's own noise, which a telescope in the open hears all of. It needs open sky over all of it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Telescopes/GreatBowl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(28.5,28.5)</drawSize>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/Things/Telescopes/GreatBowlIcon</uiIconPath>
+    <uiOrder>2113.8</uiOrder>
+    <size>(25,25)</size>
+    <fillPercent>0.4</fillPercent>
+    <blockWind>false</blockWind>
+    <drawOffscreen>true</drawOffscreen>
+    <statBases>
+      <MaxHitPoints>6000</MaxHitPoints>
+      <WorkToBuild>140000</WorkToBuild>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>1300</Steel>
+      <Plasteel>250</Plasteel>
+      <Gold>40</Gold>
+      <ComponentIndustrial>30</ComponentIndustrial>
+      <ComponentSpacer>10</ComponentSpacer>
+    </costList>
+    <constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+    <building>
+      <watchBuildingStandDistanceRange>13~16</watchBuildingStandDistanceRange>
+      <watchBuildingStandRectWidth>19</watchBuildingStandRectWidth>
+      <watchBuildingInSameRoom>false</watchBuildingInSameRoom>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>800</basePowerConsumption>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_Telescope">
+        <figures>
+          <litMetres>20</litMetres>
+          <reachDegrees>20</reachDegrees>
+          <topMHz>5000</topMHz>
+          <shieldDb>10</shieldDb>
+          <radarWatts>100000</radarWatts>
+        </figures>
+        <clearSquare>25</clearSquare>
+        <radarDraw>2200</radarDraw>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_BowlReceiver">
+        <platform>Phobos/Radio/Things/Telescopes/GreatBowlPlatform</platform>
+        <arm>Phobos/Radio/Things/Telescopes/GreatBowlArm</arm>
+        <dome>Phobos/Radio/Things/Telescopes/GreatBowlDome</dome>
+        <cable>Phobos/Radio/Things/Telescopes/BowlCable</cable>
+        <glow>Phobos/Radio/Things/Telescopes/LampGlow</glow>
+        <ring>Phobos/Radio/Things/Telescopes/InUseRing</ring>
+        <towers>
+          <li>(0,11.7)</li>
+          <li>(-9.83,-5.91)</li>
+          <li>(9.79,-5.91)</li>
+        </towers>
+        <lamps>
+          <li>(-4.13,10.47)</li>
+          <li>(-7.69,8.02)</li>
+          <li>(-9.87,4.96)</li>
+          <li>(-10.92,1.48)</li>
+          <li>(4.05,10.45)</li>
+          <li>(7.61,8.03)</li>
+          <li>(9.82,4.96)</li>
+          <li>(10.85,1.48)</li>
+          <li>(-7.7,-7.87)</li>
+          <li>(-4.73,-10.06)</li>
+          <li>(4.66,-10.06)</li>
+          <li>(7.67,-7.87)</li>
+        </lamps>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Full tapes on their way home from the valley with a caravan. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_TapeCase</defName>
+    <label>case of telescope tapes</label>
+    <description>A padded steel case of full tapes from a telescope far away. At any home of the colony's it is unpacked by itself, and its tapes wait there to be worked out.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Telescopes/TapeCase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>12</Mass>
+      <MarketValue>20</MarketValue>
+      <Flammability>0.3</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="Phobos.Radio.Services.CompProperties_TapeCase" />
+    </comps>
+  </ThingDef>
+
+  <!-- Recreation: sitting by one and watching the sky go over it, as the game's own telescope gives. -->
+  <JobDef>
+    <defName>PhobosRadio_WatchTelescope</defName>
+    <driverClass>JobDriver_WatchBuilding</driverClass>
+    <reportString>watching TargetA listen to the sky.</reportString>
+    <joyDuration>4000</joyDuration>
+    <joyMaxParticipants>4</joyMaxParticipants>
+    <joySkill>Intellectual</joySkill>
+    <joyXpPerTick>0.004</joyXpPerTick>
+    <joyKind>Telescope</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>PhobosRadio_WatchTelescope</defName>
+    <giverClass>JoyGiver_WatchBuilding</giverClass>
+    <baseChance>1</baseChance>
+    <jobDef>PhobosRadio_WatchTelescope</jobDef>
+    <joyKind>Telescope</joyKind>
+    <thingDefs>
+      <li>PhobosRadio_GreatDish</li>
+      <li>PhobosRadio_GreatBowl</li>
+    </thingDefs>
+    <requiredCapacities>
+      <li>Sight</li>
+    </requiredCapacities>
+    <unroofedOnly>true</unroofedOnly>
+  </JoyGiverDef>
+
+  <!-- Above the game's own research (100), beside the strips of the telescopes in orbit (104): a tape takes about half an hour, and its points go to the project in hand. -->
+  <JobDef>
+    <defName>PhobosRadio_ReadTape</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosReadTape</driverClass>
+    <reportString>working out a telescope's tape.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_ReadTape</defName>
+    <label>work out telescope tapes</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosReadTape</giverClass>
+    <workType>Research</workType>
+    <verb>work out a telescope's tape at</verb>
+    <gerund>working out a telescope's tape at</gerund>
+    <priorityInType>103</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_OddSignalLetter</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosOddSignal</letterClass>
+  </LetterDef>
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_TelescopeGuestLetter</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosTelescopeGuest</letterClass>
+  </LetterDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_FoundGreat</defName>
+    <durationDays>12</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a great find</label>
+        <description>For one hour I was the only person alive who knew. Now it has my name beside it.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_WasTheOven</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>it was the oven</label>
+        <description>Half an hour of work on the strangest signal I ever saw. It was somebody's lunch.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_SomebodyThere</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>somebody is out there</label>
+        <description>They drew themselves, and their home, and sent it to nobody in particular. We are not alone.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- The names finders give. [finder] is the finder's short name. The player can change every one. -->
+  <RulePackDef>
+    <defName>PhobosRadio_TelescopeNames</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_rock(p=3)->[finder]'s [rock]</li>
+        <li>r_rock(p=3)->the [manner] [rock]</li>
+        <li>r_rock(p=2)->the [thing]</li>
+        <li>r_rock->[finder]'s [thing]</li>
+
+        <li>r_odd(p=3)->the Letter</li>
+        <li>r_odd(p=2)->[finder]'s Letter</li>
+        <li>r_odd(p=2)->the [manner] Voice</li>
+        <li>r_odd->the Postcard</li>
+        <li>r_odd->the Open Hand</li>
+        <li>r_odd->the First Hello</li>
+
+        <li>rock(p=2)->Rock</li>
+        <li>rock->Stone</li>
+        <li>rock->Pebble</li>
+        <li>rock->Lump</li>
+        <li>rock->Boulder</li>
+        <li>rock->Wanderer</li>
+
+        <li>manner->Uninvited</li>
+        <li>manner->Punctual</li>
+        <li>manner->Tumbling</li>
+        <li>manner->Stubborn</li>
+        <li>manner->Grumpy</li>
+        <li>manner->Distant</li>
+        <li>manner->Patient</li>
+        <li>manner->Cold</li>
+        <li>manner->Homeless</li>
+        <li>manner->Quiet</li>
+
+        <li>thing->Potato</li>
+        <li>thing->Flying Potato</li>
+        <li>thing->Crooked Loaf</li>
+        <li>thing->Boot</li>
+        <li>thing->Anvil</li>
+        <li>thing->Doorknocker</li>
+        <li>thing->Turkey</li>
+        <li>thing->Dragon's Egg</li>
+        <li>thing->Lost Tooth</li>
+        <li>thing->Paperweight</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

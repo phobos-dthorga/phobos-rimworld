@@ -68,8 +68,8 @@ public static class RadarWarning
             fireTick = fireTick,
             bearing = bearing,
             metres = metres,
-            countLow = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur))),
-            countHigh = Mathf.CeilToInt(count * (1f + rules.radarCountBlur)),
+            countLow = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur * PulsarClock.BlurShare))),
+            countHigh = Mathf.CeilToInt(count * (1f + rules.radarCountBlur * PulsarClock.BlurShare)),
             air = air,
             remote = best.Map != map,
         };
@@ -139,8 +139,8 @@ public static class RadarWarning
         left = Mathf.Max(left, least);
         if (!RaidHolds.SetPoints(fi, left)) fi.parms.points = left;
         int count = Mathf.Max(1, Mathf.RoundToInt(left / Mathf.Max(1f, rules.radarPointsPerRaider)));
-        raid.countLow = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur)));
-        raid.countHigh = Mathf.CeilToInt(count * (1f + rules.radarCountBlur));
+        raid.countLow = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur * PulsarClock.BlurShare)));
+        raid.countHigh = Mathf.CeilToInt(count * (1f + rules.radarCountBlur * PulsarClock.BlurShare));
         Messages.Message("PhobosAirDefence_InboundHit".Translate(raid.map.Parent.LabelCap.Named("COLONY"), raid.CountText.Named("COUNT")),
             raid.marker is { Destroyed: false } ? new LookTargets(new GlobalTargetInfo(raid.marker)) : new LookTargets(raid.map.Parent),
             MessageTypeDefOf.PositiveEvent, false);

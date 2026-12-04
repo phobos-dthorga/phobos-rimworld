@@ -72,6 +72,7 @@ public static class SstvArt
                 }
                 Object.Destroy(shot);
             }
+            if (picture.Kind == SstvKind.Find) return System.Array.ConvertAll(SkyPainter.Print(picture.FindKind, picture.FindNumber, picture.FindWhat, Width, Height), static point => (Color)point);
             if (picture.Kind == SstvKind.Portrait && picture.Subject is { Destroyed: false } subject)
             {
                 RenderTexture rt = PortraitsCache.Get(subject, new Vector2(Width, Height), Rot4.South, default, 1.4f);

@@ -1,0 +1,24 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Telescopes/GreatDishBack.png",
+  "source": "assets/phobos-radio/generated/telescope-parts/GreatDishBack.png",
+  "source_sha256": "35f3d2c3add387bf3be308b0d5d7e1bff014d840f815453610c3872ebd587eda",
+  "target_sha256": "a11f7df7ce5c651d7085b97fa735deb79100f5ba52512d72822e493fd06b0636",
+  "size": [
+    1024,
+    1024
+  ],
+  "white_threshold": 205,
+  "soft_edge": 70,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "centre": [
+    566,
+    566
+  ],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-04T19:58:03",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -1,0 +1,24 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Telescopes/GreatBowlDome.png",
+  "source": "assets/phobos-radio/generated/telescope-parts/GreatBowlDome.png",
+  "source_sha256": "1c799d811f1be98c6bb5c6d9ba7ac351a3e28b8f35b68e38f02cf10780bb9f69",
+  "target_sha256": "600818d992e3cab99ef3cd4c4ea06af6767cc428daa6bd103b61b745036c9238",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "centre": [
+    276,
+    276
+  ],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-04T19:58:11",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

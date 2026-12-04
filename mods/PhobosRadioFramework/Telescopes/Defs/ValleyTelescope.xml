@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The valley telescope (Radio 0.193.0; docs/development/radio-huge-telescopes.md): a place on the world map like the relay post, founded from Vanilla Expanded Framework's own "create outpost"
+    window, built in four stages by those who live there. Its size, its 40 degrees and its 3.1 GHz are after China's FAST, its radar's megawatt after Arecibo's. Costs and work are authored.
+  -->
+
+  <WorldObjectDef ParentName="OutpostBase">
+    <defName>PhobosRadio_ValleyTelescope</defName>
+    <label>valley telescope</label>
+    <description>A whole valley made into a radio telescope, three hundred metres across. It is built in four stages by the people who live there, with what caravans bring them. Once it stands it hears the faintest and farthest things of any telescope, its radar sees a rock days before it lands, and it can reach the far side of the planet off the moon. It needs at least one person to run it, and a radio link or a caravan to bring its tapes home.</description>
+    <worldObjectClass>Phobos.Radio.Services.Outpost_PhobosValley</worldObjectClass>
+    <expandingIconTexture>Phobos/Radio/World/ValleyTelescope</expandingIconTexture>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.PhobosValleyExtension">
+        <MinPawns>2</MinPawns>
+        <DisplaySkills>
+          <li>Construction</li>
+          <li>Intellectual</li>
+        </DisplaySkills>
+        <!-- To found it: the camp's own radio and power. What the telescope is built of comes by stage. -->
+        <CostToMake>
+          <Steel>120</Steel>
+          <ComponentIndustrial>8</ComponentIndustrial>
+        </CostToMake>
+        <!-- It makes nothing; a long cycle keeps the outposts code's production timer from doing anything often. -->
+        <TicksPerProduction>3600000</TicksPerProduction>
+        <radio>PhobosRadio_RelayPostUnit</radio>
+        <dataRadio>PhobosRadio_DataRelayPostUnit</dataRadio>
+        <channels>4</channels>
+        <research>PhobosRadio_ValleyTelescope</research>
+        <bounceRadio>PhobosRadio_ValleyBounceUnit</bounceRadio>
+        <finishedPicture>Phobos/Radio/Telescopes/Valley4</finishedPicture>
+        <figures>
+          <litMetres>200</litMetres>
+          <reachDegrees>40</reachDegrees>
+          <topMHz>3100</topMHz>
+          <radarWatts>1000000</radarWatts>
+        </figures>
+        <stages>
+          <li>
+            <label>camp and earthworks</label>
+            <picture>Phobos/Radio/Telescopes/Valley1</picture>
+            <cost>
+              <Steel>300</Steel>
+              <BlocksGranite>400</BlocksGranite>
+            </cost>
+          </li>
+          <li>
+            <label>ring and cables</label>
+            <picture>Phobos/Radio/Telescopes/Valley2</picture>
+            <cost>
+              <Steel>800</Steel>
+              <ComponentIndustrial>30</ComponentIndustrial>
+              <ComponentSpacer>6</ComponentSpacer>
+            </cost>
+          </li>
+          <li>
+            <label>panels</label>
+            <picture>Phobos/Radio/Telescopes/Valley3</picture>
+            <cost>
+              <Steel>1000</Steel>
+              <Plasteel>300</Plasteel>
+            </cost>
+          </li>
+          <li>
+            <label>the receiver</label>
+            <picture>Phobos/Radio/Telescopes/Valley3</picture>
+            <cost>
+              <Steel>200</Steel>
+              <Plasteel>200</Plasteel>
+              <Gold>80</Gold>
+              <ComponentIndustrial>30</ComponentIndustrial>
+              <ComponentSpacer>14</ComponentSpacer>
+            </cost>
+          </li>
+        </stages>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+
+  <WorldObjectDef>
+    <defName>PhobosRadio_LeftValley</defName>
+    <label>deserted valley telescope</label>
+    <description>A valley telescope with nobody in it. What was built of it stands, and waits for people to come back.</description>
+    <worldObjectClass>Phobos.Radio.Services.WorldObject_PhobosLeftValley</worldObjectClass>
+    <texture>World/WorldObjects/Ambush</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>Phobos/Radio/World/LeftValley</expandingIconTexture>
+    <expandingIconPriority>60</expandingIconPriority>
+  </WorldObjectDef>
+
+  <!-- The set its dish sends a bounce with: a kilowatt, as the record sums, worked from home over the valley's data link. Its antenna is the valley's own (TelescopeRulesDef, valleyBounceDbi). -->
+  <ThingDef>
+    <defName>PhobosRadio_ValleyBounceUnit</defName>
+    <label>valley transmitter</label>
+    <description>The transmitter inside a valley telescope. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <transmitPowerWatts>1000</transmitPowerWatts>
+        <noiseFigureDb>1</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>10</antennaHeightMetres>
+        <channels>1</channels>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

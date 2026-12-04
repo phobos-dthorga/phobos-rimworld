@@ -303,6 +303,26 @@ public sealed class NoiseService
         return nextMachine != null && next > kept ? (nextMachine, next / total) : (machine, kept / total);
     }
 
+    /// <summary>The machines that lift the noise at a cell the most, the loudest first, each with its merged source's share of all of it (Radio 0.193.0, a telescope's quiet hours).</summary>
+    public void LoudestFew(IntVec3 cell, float metresPerCell, double mhz, int most, List<(Building Machine, double Share)> into)
+    {
+        into.Clear();
+        NoiseSlopes slopes = Slopes;
+        double hash = slopes.Weight(NoiseKind.SteadyHash, mhz, default), clicks = slopes.Weight(NoiseKind.Clicks, mhz, default), whistles = slopes.Weight(NoiseKind.Whistles, mhz, default), total = 0;
+        foreach (var source in sources)
+        {
+            double heard = source.At(cell, metresPerCell, fadeStartFraction) * (source.Kind == NoiseKind.Clicks ? clicks : source.Kind == NoiseKind.Whistles ? whistles : hash);
+            if (heard <= 0) continue;
+            total += heard;
+            if (source.Loudest is not { Spawned: true } machine) continue;
+            int at = into.Count;
+            while (at > 0 && into[at - 1].Share < heard) at--;
+            if (at < most) into.Insert(at, (machine, heard));
+            if (into.Count > most) into.RemoveAt(most);
+        }
+        for (int i = 0; i < into.Count; i++) into[i] = (into[i].Machine, into[i].Share / total);
+    }
+
     /// <summary>Each kind's slope by band now, with the player's setting (Radio 0.117.0, row MN5).</summary>
     public static NoiseSlopes Slopes => RadioMachineNoiseDef.Current.Slopes(RadioMod.Settings.gentlerMachineNoiseOnHf);
 

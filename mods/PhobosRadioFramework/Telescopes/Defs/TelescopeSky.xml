@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What there is for a huge telescope to hear (Radio 0.193.0; docs/development/radio-huge-telescopes.md, HT7 and HT10). A mod may add its own Phobos.Radio.SkyMoleculeDef or
+    Phobos.Radio.SkyFallDef, and change the figures of play in the Phobos.Radio.TelescopeRulesDef; docs/modding/radio.md says how.
+
+    Frequencies, in MHz: hydroxyl, methylidyne, formaldehyde, methanol, water and ammonia from the ITU's table of the lines that matter most to astronomy (Recommendation ITU-R RA.314-11);
+    cyanoacetylene and propylene oxide from the 2021 census of molecules in space (McGuire 2022). How warm each stands, in kelvin, how many clouds hold it and the models' measures are authored
+    round the real ones, so that each can be heard by the telescopes the record says.
+  -->
+
+  <Phobos.Radio.TelescopeRulesDef>
+    <defName>PhobosRadio_TelescopeRules</defName>
+  </Phobos.Radio.TelescopeRulesDef>
+
+  <Phobos.Radio.SkyMoleculeDef>
+    <defName>PhobosRadio_SkyHydroxyl</defName>
+    <label>hydroxyl</label>
+    <formula>OH</formula>
+    <words>Half of water: what is left when starlight splits it. The first molecule ever found between the stars by radio.</words>
+    <chance>0.75</chance>
+    <notes>
+      <li><mhz>1612.231</mhz><kelvin>0.22</kelvin></li>
+      <li><mhz>1665.402</mhz><kelvin>0.55</kelvin></li>
+      <li><mhz>1667.359</mhz><kelvin>0.95</kelvin></li>
+      <li><mhz>1720.53</mhz><kelvin>0.2</kelvin></li>
+    </notes>
+    <atoms>
+      <li><element>O</element><at>(-0.5,0,0)</at></li>
+      <li><element>H</element><at>(0.5,0,0)</at></li>
+    </atoms>
+    <bonds>
+      <li>(0,1)</li>
+    </bonds>
+  </Phobos.Radio.SkyMoleculeDef>
+
+  <Phobos.Radio.SkyMoleculeDef>
+    <defName>PhobosRadio_SkyMethylidyne</defName>
+    <label>methylidyne</label>
+    <formula>CH</formula>
+    <words>Carbon with a single hydrogen. In a flask it would last no time at all. Out there nothing comes by for years.</words>
+    <chance>0.6</chance>
+    <notes>
+      <li><mhz>3263.794</mhz><kelvin>0.12</kelvin></li>
+      <li><mhz>3335.481</mhz><kelvin>0.24</kelvin></li>
+      <li><mhz>3349.193</mhz><kelvin>0.12</kelvin></li>
+    </notes>
+    <atoms>
+      <li><element>C</element><at>(-0.5,0,0)</at></li>
+      <li><element>H</element><at>(0.55,0,0)</at></li>
+    </atoms>
+    <bonds>
+      <li>(0,1)</li>
+    </bonds>
+  </Phobos.Radio.SkyMoleculeDef>
+
+  <Phobos.Radio.SkyMoleculeDef>
+    <defName>PhobosRadio_SkyFormaldehyde</defName>
+    <label>formaldehyde</label>
+    <formula>H2CO</formula>
+    <words>Its notes are dark. It is colder than the glow the Big Bang left behind, and drinks from it.</words>
+    <chance>0.55</chance>
+    <notes>
+      <li><mhz>4829.66</mhz><kelvin>-0.35</kelvin></li>
+      <li><mhz>14488.48</mhz><kelvin>-0.2</kelvin></li>
+    </notes>
+    <atoms>
+      <li><element>C</element><at>(0,0,0)</at></li>
+      <li><element>O</element><at>(1.2,0,0)</at></li>
+      <li><element>H</element><at>(-0.6,0.93,0)</at></li>
+      <li><element>H</element><at>(-0.6,-0.93,0)</at></li>
+    </atoms>
+    <bonds>
+      <li>(0,1)</li>
+      <li>(0,2)</li>
+      <li>(0,3)</li>
+    </bonds>
+  </Phobos.Radio.SkyMoleculeDef>
+
+  <Phobos.Radio.SkyMoleculeDef>
+    <defName>PhobosRadio_SkyMethanol</defName>
+    <label>methanol</label>
+    <formula>CH3OH</formula>
+    <words>A maser: nature's own laser, in radio. It shines by itself, and only where heavy stars are being born.</words>
+    <chance>0.4</chance>
+    <needles>3</needles>
+    <notes>
+      <li><mhz>6668.518</mhz><kelvin>3.4</kelvin></li>
+      <li><mhz>12178.593</mhz><kelvin>1.5</kelvin></li>
+    </notes>
+    <atoms>
+      <li><element>C</element><at>(-0.7,0,0)</at></li>
+      <li><element>O</element><at>(0.7,0.1,0)</at></li>
+      <li><element>H</element><at>(1.05,-0.8,0)</at></li>
+      <li><element>H</element><at>(-1.1,1,0)</at></li>
+      <li><element>H</element><at>(-1.05,-0.5,0.88)</at></li>
+      <li><element>H</element><at>(-1.05,-0.5,-0.88)</at></li>
+    </atoms>
+    <bonds>
+      <li>(0,1)</li>
+      <li>(1,2)</li>
+      <li>(0,3)</li>
+      <li>(0,4)</li>
+      <li>(0,5)</li>
+    </bonds>
+  </Phobos.Radio.SkyMoleculeDef>
+
+  <Phobos.Radio.SkyMoleculeDef>
+    <defName>PhobosRadio_SkyCyanoacetylene</defName>
+    <label>cyanoacetylene</label>
+    <formula>HC3N</formula>
+    <words>A thin rod of carbon with nitrogen on one end. Chains like it grow in the dark, one atom at a time.</words>
+    <chance>0.4</chance>
+    <notes>
+      <li><mhz>9098.332</mhz><kelvin>0.4</kelvin></li>
+    </notes>
+    <atoms>
+      <li><element>H</element><at>(-2.9,0,0)</at></li>
+      <li><element>C</element><at>(-1.85,0,0)</at></li>
+      <li><element>C</element><at>(-0.65,0,0)</at></li>
+      <li><element>C</element><at>(0.7,0,0)</at></li>
+      <li><element>N</element><at>(1.85,0,0)</at></li>
+    </atoms>
+    <bonds>
+      <li>(0,1)</li>
+      <li>(1,2)</li>
+      <li>(2,3)</li>
+      <li>(3,4)</li>
+    </bonds>
+  </Phobos.Radio.SkyMoleculeDef>
+
+  <Phobos.Radio.SkyMoleculeDef>
+    <defName>PhobosRadio_SkyPropyleneOxide</defName>
+    <label>propylene oxide</label>
+    <formula>CH3CHCH2O</formula>
+    <words>It comes in a left hand and a right, as all the stuff of life does. Nobody knows why life took only one of the two. Perhaps the choice was made out here.</words>
+    <chance>0.2</chance>
+    <hands>true</hands>
+    <notes>
+      <li><mhz>12072.4</mhz><kelvin>-0.03</kelvin></li>
+      <li><mhz>12837.3</mhz><kelvin>-0.035</kelvin></li>
+      <li><mhz>14047.8</mhz><kelvin>-0.03</kelvin></li>
+    </notes>
+    <atoms>
+      <li><element>C</element><at>(-0.75,-0.35,0)</at></li>
+      <li><element>C</element><at>(0.7,-0.35,0.1)</at></li>
+      <li><element>O</element><at>(0,0.85,0)</at></li>
+      <li><element>C</element><at>(1.75,-0.95,-0.95)</at></li>
+      <li><element>H</element><at>(-1.3,-0.7,0.9)</at></li>
+      <li><element>H</element><at>(-1.35,-0.6,-0.88)</at></li>
+      <li><element>H</element><at>(1,-0.7,1.1)</at></li>
+      <li><element>H</element><at>(2.7,-0.5,-0.75)</at></li>
+      <li><element>H</element><at>(1.85,-2.03,-0.8)</at></li>
+      <li><element>H</element><at>(1.4,-0.75,-1.97)</at></li>
+    </atoms>
+    <bonds>
+      <li>(0,1)</li>
+      <li>(0,2)</li>
+      <li>(1,2)</li>
+      <li>(1,3)</li>
+      <li>(0,4)</li>
+      <li>(0,5)</li>
+      <li>(1,6)</li>
+      <li>(3,7)</li>
+      <li>(3,8)</li>
+      <li>(3,9)</li>
+    </bonds>
+  </Phobos.Radio.SkyMoleculeDef>
+
+  <Phobos.Radio.SkyMoleculeDef>
+    <defName>PhobosRadio_SkyWater</defName>
+    <label>water</label>
+    <formula>H2O</formula>
+    <words>A maser, as bright as anything in the sky: a handful of needles, and each one is a separate jet of gas.</words>
+    <chance>0.35</chance>
+    <needles>4</needles>
+    <notes>
+      <li><mhz>22235.08</mhz><kelvin>22</kelvin></li>
+    </notes>
+    <atoms>
+      <li><element>O</element><at>(0,0.25,0)</at></li>
+      <li><element>H</element><at>(0.76,-0.35,0)</at></li>
+      <li><element>H</element><at>(-0.76,-0.35,0)</at></li>
+    </atoms>
+    <bonds>
+      <li>(0,1)</li>
+      <li>(0,2)</li>
+    </bonds>
+  </Phobos.Radio.SkyMoleculeDef>
+
+  <Phobos.Radio.SkyMoleculeDef>
+    <defName>PhobosRadio_SkyAmmonia</defName>
+    <label>ammonia</label>
+    <formula>NH3</formula>
+    <words>A thermometer. How high its first note stands over its second gives the warmth of the whole cloud.</words>
+    <chance>0.5</chance>
+    <five>true</five>
+    <thermometer>true</thermometer>
+    <notes>
+      <li><mhz>23694.506</mhz><kelvin>1.7</kelvin></li>
+      <li><mhz>23722.634</mhz><kelvin>0.8</kelvin></li>
+      <li><mhz>23870.13</mhz><kelvin>0.42</kelvin></li>
+    </notes>
+    <atoms>
+      <li><element>N</element><at>(0,0.3,0)</at></li>
+      <li><element>H</element><at>(0.94,-0.1,0)</at></li>
+      <li><element>H</element><at>(-0.47,-0.1,0.81)</at></li>
+      <li><element>H</element><at>(-0.47,-0.1,-0.81)</at></li>
+    </atoms>
+    <bonds>
+      <li>(0,1)</li>
+      <li>(0,2)</li>
+      <li>(0,3)</li>
+    </bonds>
+  </Phobos.Radio.SkyMoleculeDef>
+
+  <!-- Other things that fall, seen coming while a telescope's radar watches: by name, so one from a mod that is not there is no error. The meteorite itself is drawn as a rock of its own
+       (SkyRocks). How much each shows a radar, in square metres, is authored. -->
+  <Phobos.Radio.SkyFallDef>
+    <defName>PhobosRadio_FallLarge</defName>
+    <squareMetres>20</squareMetres>
+    <incidents>
+      <li>ShipChunkDrop</li>
+      <li>OrbitalDebris</li>
+      <li>VGE_Comet</li>
+      <li>VGE_SpaceDebris</li>
+    </incidents>
+  </Phobos.Radio.SkyFallDef>
+
+  <Phobos.Radio.SkyFallDef>
+    <defName>PhobosRadio_FallSmall</defName>
+    <squareMetres>2</squareMetres>
+    <incidents>
+      <li>ResourcePodCrash</li>
+      <li>VME_JunkChunkDrop</li>
+      <li>VGE_MicrometeorStorm</li>
+    </incidents>
+  </Phobos.Radio.SkyFallDef>
+
+  <Phobos.Radio.SkyFallDef>
+    <defName>PhobosRadio_FallRock</defName>
+    <squareMetres>1</squareMetres>
+    <incidents>
+      <li>VPE_EltexMeteorite</li>
+      <li>VGE_AsteroidShower</li>
+    </incidents>
+    <namesWith>
+      <li>Meteor</li>
+      <li>Asteroid</li>
+    </namesWith>
+  </Phobos.Radio.SkyFallDef>
+</Defs>

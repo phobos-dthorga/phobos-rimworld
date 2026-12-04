@@ -118,6 +118,12 @@ public class RadioSettings : ModSettings
     /// offered, "Shannon's Limit will [be] the default for now, subject to change as I test out the new features").
     /// </summary>
     public Physics.DataSpeedChoice dataSpeed = Physics.DataSpeedChoice.Shannon;
+    /// <summary>How much research the huge telescopes give (Radio 0.193.0; docs/development/radio-huge-telescopes.md; the owner's card of 4 Dec 2026: strong, with breakthroughs).</summary>
+    public Services.TelescopeResearch telescopeResearch = Services.TelescopeResearch.Strong;
+    /// <summary>Whether a telescope's radar holds back what falls until its warning has run (HT10). Low risk, as nothing falls that would not have, so on.</summary>
+    public bool radarSeesRocks = true;
+    /// <summary>Whether somebody may come once the signal that is not natural is answered (HT14; the owner's answer of 4 Dec 2026: "Danger may follow, on by default", with a warning first).</summary>
+    public bool oddSignalDanger = true;
     /// <summary>
     /// Whether rain weakens microwave links (Radio 0.151.0; docs/development/radio-data-links.md, DL25; the owner's card of 3 Dec 2026, "Three bands, real
     /// rain", with a switch). Low risk (a link slows or drops for a few hours, and the window says so beforehand), so on.
@@ -295,6 +301,9 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
         Scribe_Values.Look(ref dataSpeed, "dataSpeed", Physics.DataSpeedChoice.Shannon);
         Scribe_Values.Look(ref rainFadesMicrowave, "rainFadesMicrowave", true);
+        Scribe_Values.Look(ref telescopeResearch, "telescopeResearch", Services.TelescopeResearch.Strong);
+        Scribe_Values.Look(ref radarSeesRocks, "radarSeesRocks", true);
+        Scribe_Values.Look(ref oddSignalDanger, "oddSignalDanger", true);
         Scribe_Values.Look(ref showMicrowaveBeams, "showMicrowaveBeams", true);
         Scribe_Values.Look(ref jointResearch, "jointResearch", true);
         Scribe_Values.Look(ref jointGoingQuiet, "jointGoingQuiet", true);
@@ -418,6 +427,11 @@ public class RadioMod : SettingsBookMod
         Tick("radio.propagandaOnAir", "PhobosRadio_SettingPropaganda", () => Settings.propagandaOnAir, x => Settings.propagandaOnAir = x,
             defaults.propagandaOnAir);
         Tick("radio.prisonerCalls", "PhobosRadio_SettingPrisonerCalls", () => Settings.prisonerCalls, x => Settings.prisonerCalls = x, defaults.prisonerCalls);
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.telescopeResearch", this, () => "PhobosRadio_SettingTelescopeResearch".Translate(),
+            () => "PhobosRadio_SettingTelescopeResearchDesc".Translate(), () => Settings.telescopeResearch, x => Settings.telescopeResearch = x, defaults.telescopeResearch,
+            (Services.TelescopeResearch[])System.Enum.GetValues(typeof(Services.TelescopeResearch)), x => ("PhobosRadio_TelescopeResearch" + x).Translate());
+        Tick("radio.radarSeesRocks", "PhobosRadio_SettingRadarSeesRocks", () => Settings.radarSeesRocks, x => Settings.radarSeesRocks = x, defaults.radarSeesRocks);
+        Tick("radio.oddSignalDanger", "PhobosRadio_SettingOddSignalDanger", () => Settings.oddSignalDanger, x => Settings.oddSignalDanger = x, defaults.oddSignalDanger);
         Tick("radio.strangeSignals", "PhobosRadio_SettingStrangeSignals", () => Settings.strangeSignals, x => Settings.strangeSignals = x, defaults.strangeSignals);
     }
 
@@ -624,6 +638,13 @@ public class RadioMod : SettingsBookMod
         // Radio 0.151.0: rain on microwave links.
         list.Check("PhobosRadio_SettingRainFadesMicrowave".Translate(), ref s.rainFadesMicrowave, Defaults.rainFadesMicrowave,
             "PhobosRadio_SettingRainFadesMicrowaveDesc".Translate());
+        // Radio 0.193.0: the huge radio telescopes.
+        list.Section("PhobosRadio_SectionTelescopes".Translate());
+        list.Radio("PhobosRadio_SettingTelescopeResearch".Translate(), ref s.telescopeResearch, Defaults.telescopeResearch,
+            (Services.TelescopeResearch[])System.Enum.GetValues(typeof(Services.TelescopeResearch)), r => ("PhobosRadio_TelescopeResearch" + r).Translate(),
+            tip: "PhobosRadio_SettingTelescopeResearchDesc".Translate());
+        list.Check("PhobosRadio_SettingRadarSeesRocks".Translate(), ref s.radarSeesRocks, Defaults.radarSeesRocks, "PhobosRadio_SettingRadarSeesRocksDesc".Translate());
+        list.Check("PhobosRadio_SettingOddSignalDanger".Translate(), ref s.oddSignalDanger, Defaults.oddSignalDanger, "PhobosRadio_SettingOddSignalDangerDesc".Translate());
         // Radio 0.118.0: DX expeditions, by preset (docs/development/radio-contests-and-expeditions.md).
         list.Section("PhobosRadio_SectionOnTheAir".Translate());
         list.Radio("PhobosRadio_SettingExpeditions".Translate(), ref s.expeditionsPerYear, Defaults.expeditionsPerYear,

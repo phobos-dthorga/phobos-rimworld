@@ -1312,6 +1312,94 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **Gotcha:** if its pane says it cannot send, it says why; the table under [satellite mail](#satellite-mail-from-01440) says what helps. With its memory full it stops listening, and nothing is lost.
 - Not yet tested in game.
 
+### Huge radio telescopes (from 0.193.0)
+
+**Three telescopes, each best at something. You need only one, and none replaces another.** They listen for what nobody on this planet has heard: the beat of dead stars, the chemistry between the stars, other galaxies. Their radar sees a falling rock long before it lands.
+
+| | **Great dish** | **Great bowl** | **Valley telescope** |
+| --- | --- | --- | --- |
+| **Best at** | Chemistry, and nearly all of the sky. It is also the best satellite antenna there is | Pulsars, and the longest warning of any on a map | Everything faint or far, and days of warning |
+| **Weak at** | Wind: above 35 km/h it lies face up and waits | Sees only what passes nearly overhead | A journey away. It needs people there |
+| **Size** | 7 by 7, and the 13 by 13 round it must stay clear of roofs, trees and walls | 25 by 25, with open sky over all of it | A place of its own on the world map |
+| **Costs** | 700 steel, 120 plasteel, 20 gold, 20 components, 6 advanced | 1,300 steel, 250 plasteel, 40 gold, 30 components, 10 advanced | 120 steel and 8 components to found, then four stages (below) |
+| **Power** | 600 W, or 1,800 W with its radar | 800 W, or 3,000 W with its radar | Its own |
+| **Research** | **Great telescopes**, 3,000 points, after radio telescopes in orbit | The same | **The valley telescope**, 5,000 points |
+
+Both buildings need Construction 10 and firm ground.
+
+#### Read this first
+
+- **Your own colony is the enemy.** Every powered machine makes radio noise, and a telescope hears it all. **Build the dish far from home**; the bowl's walls keep most of it out. While you place one, the mouse shows the noise there: **below 60 K is good, above 400 K it hears little but you**. Its window names the loudest machines.
+- **Somebody has to work the tapes out.** A telescope fills one every 6 hours. A colonist who does **research** works it out at a powered **research bench** in about half an hour, before their ordinary research. With **12 tapes waiting it stops listening**.
+- **Where you live decides which sky you see.** Near a pole some of it never rises, and the bowl sees only the ring of sky that passes overhead.
+
+#### What it gives
+
+- **Each tape: 100 research points** for the project in hand, half for one that shows nothing new. That is about 400 a day for each telescope while somebody keeps up.
+- **A great find finishes half of the project in hand at once, up to 2,000 points.** Each is the first of its kind: the first pulsar, the first fast one, the first molecule, the first maser, the first one with two hands, a cloud's warmth, another galaxy and its arms, the pulsar clock, the first rock, and one more. **Choose a dear project while you wait for one.**
+- **Any other find: 60 points**, a page in the book and a good mood for the finder. Chemistry goes to a drug, medicine or chemistry project first, if one is open.
+
+#### Its window
+
+Press **Telescope** on it, or on any radio station, where the book of finds stays in reach even with no telescope left. **The telescope chooses by itself what is worth most**, so you never have to; pick something and press **Listen to this** if you want to. Number keys change pages, up and down pick a dial, left and right turn it.
+
+| Page | What it shows |
+| --- | --- |
+| **Sky now** | The sky over you at this hour, with what is found in it, and which part of the whole sky it can reach |
+| **Pulsars** | Its beats one under another. Turn the dials until they stand straight. **The lamp shows the beat as light**, and **Hear it** plays it. Nothing flashes more than twice a second: fast ones are shown slowed, and it says by how much |
+| **Chemistry** | Slide the comb until every tooth meets a note, and you know what is there. The molecule turns beside it |
+| **Rocks** | The echo of one that is coming, its shape as it grows clearer, where it lands, and how long ahead each of your telescopes sees one |
+| **Galaxies** | Another galaxy at each speed of its gas: blue comes towards you, red goes away |
+| **Book of finds** | A page for each find. Rename it, or **print it and hang it on a wall** |
+
+**Show me** sets a page's dials right. There is nothing to win by doing it yourself but the fun of it.
+
+#### Rocks and other falling things
+
+1. Press **Watch for falling rocks** on a telescope. It costs power and a quarter of its listening time.
+2. A meteorite is then **held back until its warning has run**: a bit over an hour with the dish, about 3 hours with the bowl, about 2 days with the valley, longer for a large one.
+3. The letter says when, **where on the map**, and what it is made of. Move your people, and take away what you would miss.
+
+Ship chunks, pods and what other mods drop from the sky are seen coming too, with the time and no place. While a telescope works, a solar flare is heard about 5 hours early.
+
+#### Quiet hours, and the oven
+
+In the window, **Quiet hours** switches off every powered workbench on that map in the hours you choose, and on again afterwards. Whoever is at work at one finishes first. The telescope hears better. With no telescope left on the map, they stay on. Without them, now and then, somebody cooks near a telescope that listens, and half an hour of work on a strange signal ends at the oven.
+
+#### The pulsar clock
+
+Listen to a pulsar for a few tapes and its beat is known exactly. **Four of them make a clock.** While a telescope works, radars tell better how many raiders are coming, a pirate or propaganda station is found a night sooner, and a caravan in touch by radio travels 6% faster.
+
+#### The valley, step by step
+
+1. Research **the valley telescope**, and send a caravan with at least two people, 120 steel and 8 components to a tile of **large hills or mountains**. With Odyssey, a basin or hollow will do on any land, and **saves the first stage**.
+2. Press **Create outpost** and choose it. Hold the mouse over it there to read what each stage will take.
+3. Bring each stage's materials by caravan and leave them there. Everybody there who can build works on it; four people take about six days a stage.
+
+| Stage | Takes |
+| --- | --- |
+| Camp and earthworks | 300 steel, 400 stone blocks of any kind |
+| Ring and cables | 800 steel, 30 components, 6 advanced |
+| Panels | 1,000 steel, 300 plasteel |
+| The receiver | 200 steel, 200 plasteel, 80 gold, 30 components, 14 advanced |
+
+- **Its tapes come home over a radio data link**, as a relay post's data does. With no link a caravan fetches them: **Take tapes**, then walk home.
+- **With a link home it also bounces calls off things in orbit**, far better than any station of yours: see [bouncing](#bouncing-off-objects-in-orbit-from-01320).
+- **If everybody leaves, what is built stays.** Found one again on the same tile and go on.
+
+#### The signal nobody can explain
+
+Some time after sixteen tapes, one may hold a note far too thin for nature. The telescope rules out home first, then gathers its pulses, and in the end they are a picture. Each world has its own. It may also name a place, as one of the game's own quests.
+
+Then you are asked whether to answer. **Answering may bring visitors some days later, friendly or not, and the letter says so first.** Staying silent costs nothing, and you can still answer later in the window.
+
+#### Settings and the rest
+
+- **Mod settings, Radar page, Huge telescopes**: how much research they give, whether their radar holds falling things back, and whether answering may bring visitors.
+- **Friendly factions may ask for 12 hours** on your telescope, for 8 goodwill.
+- Colonists sit by one for **recreation**, as they do at the game's own telescope.
+- Not yet tested in game.
+
 ### Satellite mail (from 0.144.0)
 
 **Near towns need no satellite** (from 0.175.0): see [towns by data radio](#towns-by-data-radio-from-01750). For the rest:

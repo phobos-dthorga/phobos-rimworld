@@ -1,0 +1,127 @@
+[
+ {
+  "name": "great-dish-tower",
+  "title": "The great dish's tower, from above (PhobosRadio_GreatDish)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+    "role": "our approved satellite dish's stand: match its camera, outline weight, shading, materials and finish; draw a much larger BUILDING, not this stand"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_GreatDish, the tower of the dish of 13 metres (docs/development/radio-huge-telescopes.md, slice 1)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Telescopes/GreatDishTower.png",
+   "size": "7 by 7 cells, 448 px at the closest zoom; requested at 1024, 2.3 times",
+   "why": "a building in the world, so the paid service; approved by the owner on 4 Dec 2026 (the decision 'All three, then one test', which says its pictures are about US$0.30 to 0.60 in all; 'go ahead with all three, pictures included!')"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite: the round tower that carries a huge radio telescope dish, seen from directly above, WITHOUT the dish. Image 1 is our approved small dish stand: match its camera, outline weight, shading and finish, but draw a much larger building.\n\nSquare canvas. The building is a perfect circle that fills about 94 percent of the canvas, centred, on a plain pure white background. From the outside in: a wide ring of pale concrete apron made of large slabs with thin joints; a round flat roof of pale grey concrete with four small roof hatches and two vents on it and a narrow walkway with a thin handrail around its edge; on the roof a big circular steel rail track; at the centre a large round dark steel turntable with a toothed ring around it, two heavy parallel bearing cheeks standing on it and a thick bundle of cables going down through its middle. A single grey steel door hood on the apron at the bottom, with two steps. Three small orange marks on the turntable's edge.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No dish, no antenna, no text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ },
+ {
+  "name": "great-dish-views",
+  "title": "The great dish's face and back (PhobosRadio_GreatDish)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 2560,
+  "height": 1280,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFace.png",
+    "role": "our approved small dish from the front: match its outline weight, shading and cream finish; the new dish is far larger, made of many panels"
+   },
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishBack.png",
+    "role": "our approved small dish from behind: match its steel and its finish; the new dish has a much finer lattice of beams"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_GreatDish, its head (docs/development/radio-huge-telescopes.md, slice 1), cut into two by script as the satellite dish's was",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Telescopes/GreatDishFace.png",
+   "ships_tries": {},
+   "size": "13 cells across, 832 px at the closest zoom; each half requested at 1280, 1.5 times",
+   "why": "as the tower"
+  },
+  "prompt": "FLAT FRONT VIEW AND FLAT BACK VIEW of one object, side by side, with no perspective and no tilt: both are perfect circles of exactly the same size.\n\nCreate ORIGINAL game art of one huge radio telescope dish, 13 metres across. Left half of the canvas: the dish seen straight from the FRONT. Right half: the same dish seen straight from BEHIND. Each circle fills about 94 percent of its square half and is centred in it, on a plain pure white background, with a clear white gap between them.\n\nFront: a shallow round bowl made of many cream-white wedge-shaped panels in seven rings and forty spokes, each with a hairline grey joint. The inner four rings are solid and nearly white, the outer three are of fine perforated metal and a little darker and cooler. A soft even shading is darker towards the middle. A slim dark steel rim. A round grey hub cap at the middle, and three small dark steel mounts, evenly spaced, a third of the way in from the rim. Nothing stands in front of the dish: no legs, no feed, no receiver.\n\nBack: an open steel lattice. Thirty radial trusses run from a heavy round hub to the rim, joined by five rings of thinner beams, over the grey underside of the panels. A big round dark bearing plate at the hub with a thin orange ring around it, and two heavy counterweight blocks beside it.\n\nImage 1 and Image 2 are our approved small dish from the front and from behind: match their outline weight, shading and finish.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around the whole shape, thinner dark lines inside, soft flat cel shading, muted colours, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow."
+ },
+ {
+  "name": "great-bowl",
+  "title": "The bowl in the ground, from above (PhobosRadio_GreatBowl)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 2048,
+  "height": 2048,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+    "role": "our approved satellite dish's stand: match its camera, outline weight, shading, concrete and steel"
+   },
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFace.png",
+    "role": "our approved dish face: match its cream panels and soft shading"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_GreatBowl (docs/development/radio-huge-telescopes.md, slice 3)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Telescopes/GreatBowl.png",
+   "size": "25 by 25 cells, 1,600 px at the closest zoom; requested at 2048, 1.28 times: under the usual 1.5, as the budget for all the pictures is US$0.60",
+   "why": "as the tower"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down. Every ring is a perfect circle. Show no vertical front or side faces, no horizon, no tilt.\n\nCreate an ORIGINAL game building sprite: a gigantic radio telescope bowl sunk into the ground, 25 metres across, seen from directly above. Image 1 and Image 2 are our approved dish stand and dish face: match their camera, outline weight, shading, concrete, steel and cream panels.\n\nSquare canvas. The bowl is a perfect circle that fills 98 percent of the canvas, centred, on a plain pure white background. From the outside in: a narrow ring of packed earth and gravel; a ring-shaped concrete walkway of large slabs with a thin steel handrail and twelve small lamp posts evenly spaced round it; a thin dark steel rim; then the bowl itself, a huge smooth shallow hollow lined with hundreds of pale grey-cream metal panels laid in eleven neat rings and fifty-six spokes with hairline joints. The panels are lightest near the rim and shade softly darker and cooler towards the deep middle, so it clearly reads as a deep round hollow, not a dome. A few panels differ very slightly in tone. At the very middle a small round drain grate. On the walkway, at the top, at the lower left and at the lower right, evenly spaced, stand three square concrete tower footings, each with the square top of a slim steel lattice tower seen from straight above.\n\nThe hollow itself is completely empty: no receiver, no platform, no cables, no water, no plants.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around the whole shape, thinner dark lines inside, soft flat cel shading, muted colours, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground outside."
+ },
+ {
+  "name": "great-bowl-platform",
+  "title": "The bowl's platform, its arm and its receiver dome (PhobosRadio_GreatBowl)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+    "role": "our approved satellite dish's stand: match its camera, outline weight, shading and steel"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_GreatBowl, what hangs over it: the platform, the arm that turns under it and the dome that slides along the arm, cut apart by script",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Telescopes/GreatBowlPlatform.png",
+   "ships_tries": {},
+   "size": "the platform 5.4 cells across, the arm 10 long, the dome 2.2 across: at most 640 px at the closest zoom",
+   "why": "as the tower"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the TOP SURFACES ONLY. Show no vertical front or side faces.\n\nCreate ORIGINAL game art of three separate steel parts of a hanging radio telescope receiver, laid out with wide white gaps between them on a plain pure white background. Image 1 is our approved dish stand: match its camera, outline weight, shading and steel.\n\nPart one, filling the left half of the canvas: a hanging platform, an equilateral triangle of pale grey steel beams with one corner pointing straight up, built as an open lattice of girders through which the white background shows, with a solid round hub plate in its middle, a cable clamp on each of the three corners, and a narrow walkway along each side.\n\nPart two, along the top of the right half: a long, slim, straight steel girder lying exactly horizontal, its upper side a ladder of cross braces with two rails along it, both ends square, ten times as long as it is wide.\n\nPart three, in the lower right: a round receiver dome seen from straight above, a perfect circle, cream white, made of eight curved segments meeting in a small round cap in its middle, with a thin dark steel ring round it, a small rose-pink ring at its cap and a small red lamp.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every part, soft flat cel shading with two or three tones per material, muted colours, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadows on the ground."
+ },
+ {
+  "name": "valley-finished",
+  "title": "The valley telescope, finished",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 864,
+  "seeds": [
+   1
+  ],
+  "references": [],
+  "art_plan": {
+   "item": "The valley telescope's picture in its own window, its fourth stage (docs/development/radio-huge-telescopes.md, slice 5)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Telescopes/Valley4.png",
+   "size": "a picture about 830 by 467 px in its window; requested at 1536 by 864, 1.85 times",
+   "why": "a painted scene, so the paid service; the three earlier stages are made from the pick"
+  },
+  "prompt": "A wide painted landscape, seen from high on a hillside, looking down into a natural round valley among steep forested hills.\n\nThe whole floor of the valley is a single enormous shallow dish, 300 metres across, lined with thousands of small pale grey triangular metal panels that form one smooth round hollow, circular but seen at a slant as a wide ellipse. It fills the middle third of the picture and dwarfs everything. A slim white ring beam on thin concrete legs runs all round its edge. Six tall slender white lattice towers stand evenly round it, higher than the nearest hills, and from their tops six thin steel cables run inward to one small cream-white receiver cabin that hangs high over the middle of the dish. On the left shoulder of the valley stands a small camp: five simple wooden and steel huts with rust-red roofs, a water tank, a short radio mast and a dirt road that winds down to the ring. Distant blue ridges behind, a wide calm evening sky with a few thin clouds, warm low light from the left.\n\nThe frontier of a thinly settled planet far from Earth, with rough, practical, hand-built things beside very fine engineering.\n\nStyle: a clean painted illustration in the manner of the RimWorld game's own loading pictures: simplified shapes, soft flat brushwork, dark thin outlines only on built things, muted earthy colours. Not a photograph, not a 3D render. No text, no letters, no numbers, no logos, no people, no animals, no vehicles, no frame."
+ }
+]

@@ -88,6 +88,7 @@ public class CompSkyMount : ThingComp
     const float PartStep = 0.004f;
 
     CompPowerTrader? power;
+    ISkyAim? aim;
     Material? headMat;
     readonly TurningPart bearing = new(), elevation = new();
 
@@ -176,6 +177,9 @@ public class CompSkyMount : ThingComp
     /// <summary>Where it points as drawn now: turned and tilted toward what it follows, its bearing and its height in degrees.</summary>
     (float Bearing, float Elevation) Turn()
     {
+        // Radio 0.193.0: a huge telescope looks where its work is.
+        if (HasPower && (aim ??= parent.GetComp<CompTelescope>()) is { Aim: var looks })
+            return (bearing.Follow(parent, looks.Bearing, Props.degreesPerTick), elevation.Follow(parent, looks.Elevation, Props.degreesPerTick));
         // One that never had anything to follow rests where its own number says, so a row of them does not stand in step.
         if (!HasPower || SkyMounts.Target(this) is not { } target) return (bearing.Rest(parent.thingIDNumber * 37f), elevation.Rest(WaitingDegrees));
         (float at, float high) = target.Up ? SkyMounts.AimAt(parent.Map.Tile, target) : (SkyMounts.RisesAt(parent.Map.Tile, target), WaitingDegrees);
@@ -184,7 +188,7 @@ public class CompSkyMount : ThingComp
 
     public override string CompInspectStringExtra()
     {
-        if (!parent.Spawned || parent.Faction is not { IsPlayer: true } || !HasPower) return string.Empty;
+        if (!parent.Spawned || parent.Faction is not { IsPlayer: true } || !HasPower || parent.GetComp<CompTelescope>() != null) return string.Empty;
         if (SkyMounts.Target(this) is not { } target)
             return (Props.followsBounces ? "PhobosRadioSky_NoBounce" : "PhobosRadioSky_NothingPasses").Translate().Resolve();
         NamedArgument call = target.Label.Named("CALL");

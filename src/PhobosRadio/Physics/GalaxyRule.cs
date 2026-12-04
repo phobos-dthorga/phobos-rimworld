@@ -54,7 +54,7 @@ public sealed class Galaxy
 
     public Galaxy(int seed, int clouds = 9)
     {
-        var dice = new Dice(seed);
+        var dice = new SkyDice(seed);
         salt = (uint)(dice.Between(0, 1) * uint.MaxValue);
         Arms = 2 + (int)dice.Between(0, 3.999);
         PitchDegrees = dice.Between(10, 20);
@@ -144,6 +144,9 @@ public sealed class Galaxy
     /// <summary>The direction of a place in the galaxy's plane, by its longitude in radians.</summary>
     public Vec3 OnPlane(double longitude) => toMiddle * Math.Cos(longitude) + ahead * Math.Sin(longitude);
 
+    /// <summary>The direction at a longitude from the middle and a latitude from the plane, in radians: <see cref="Place"/> the other way round.</summary>
+    public Vec3 Toward(double longitude, double latitude) => (OnPlane(longitude) * Math.Cos(latitude) + pole * Math.Sin(latitude)).Normalized;
+
     /// <summary>The line heard in a direction, in kelvin for each channel (<see cref="SpeedOf"/>), with nothing but the gas itself in it. The caller's array of <see cref="Channels"/> is filled.</summary>
     public void Line(Vec3 direction, double[] kelvin, double[] scratch)
     {
@@ -221,20 +224,5 @@ public sealed class Galaxy
         for (int k = -Reach; k <= Reach; k++) all += made[k + Reach] = Math.Exp(-0.5 * Math.Pow(k * ChannelKms / SpreadKms, 2));
         for (int i = 0; i < made.Length; i++) made[i] /= all;
         return made;
-    }
-
-    /// <summary>A small dice of our own (SplitMix64), so a world's galaxy never changes with the .NET it runs on.</summary>
-    struct Dice(int seed)
-    {
-        ulong state = unchecked((ulong)seed * 0x9E3779B97F4A7C15UL + 0x1420405751UL);
-
-        public double Between(double least, double most)
-        {
-            ulong z = state += 0x9E3779B97F4A7C15UL;
-            z = (z ^ z >> 30) * 0xBF58476D1CE4E5B9UL;
-            z = (z ^ z >> 27) * 0x94D049BB133111EBUL;
-            z ^= z >> 31;
-            return least + (most - least) * ((z >> 11) / (double)(1UL << 53));
-        }
     }
 }

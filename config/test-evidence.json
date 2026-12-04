@@ -686,6 +686,58 @@
       "something done with a researcher's letter": [{"key": "radio.mail-action", "variant": "PhobosRadio_Research"}],
       "something done with a researcher's question": [{"key": "radio.mail-action", "variant": "PhobosRadio_ResearchOffer"}]
     }},
+    "1332": [{"key": "radio.telescope-wind"}],
+    "1334": {"parts": {
+      "a tape filled": [{"key": "radio.telescope-tape"}],
+      "a tape worked out": [{"key": "radio.telescope-read", "expect": {"points": ">= 1"}}]
+    }},
+    "1336": [{"key": "radio.telescope-window", "variant": "Sky"}],
+    "1337": [{"key": "radio.telescope-find", "variant": "Pulsar first"}],
+    "1338": [{"key": "radio.telescope-window", "variant": "Pulsars"}],
+    "1339": {"parts": {
+      "the page": [{"key": "radio.telescope-window", "variant": "Chemistry"}],
+      "a molecule": [{"key": "radio.telescope-find", "variant": "Molecule first"}]
+    }},
+    "1342": {"parts": {
+      "the page": [{"key": "radio.telescope-window", "variant": "Galaxy"}],
+      "a galaxy": [{"key": "radio.telescope-find", "variant": "Galaxy first"}]
+    }},
+    "1343": {"parts": {
+      "seen coming": [{"key": "radio.telescope-rock", "variant": "meteorite"}],
+      "landed": [{"key": "radio.telescope-rock", "variant": "landed"}],
+      "the page": [{"key": "radio.telescope-window", "variant": "Rocks"}]
+    }},
+    "1344": [{"key": "radio.telescope-rock", "variant": "other"}],
+    "1345": [{"key": "radio.telescope-flare"}],
+    "1346": [{"key": "radio.telescope-quiet"}],
+    "1347": [{"key": "radio.telescope-oven"}],
+    "1348": {"parts": {
+      "the clock": [{"key": "radio.telescope-find", "variant": "Clock first"}],
+      "a caravan travels by it": [{"key": "radio.pulsar-clock", "variant": "caravan"}]
+    }},
+    "1349": {"parts": {
+      "the book": [{"key": "radio.telescope-window", "variant": "Book"}],
+      "a print": [{"key": "radio.telescope-print"}]
+    }},
+    "1350": [{"key": "radio.telescope-guest"}],
+    "1353": [{"key": "radio.telescope-valley", "variant": "founded"}],
+    "1354": {"parts": {
+      "a stage": [{"key": "radio.telescope-valley", "variant": "stage"}],
+      "finished": [{"key": "radio.telescope-valley", "variant": "finished"}],
+      "the page": [{"key": "radio.telescope-window", "variant": "Valley"}]
+    }},
+    "1355": [{"key": "radio.telescope-valley", "variant": "carried"}],
+    "1356": [{"key": "radio.telescope-valley", "variant": "bounce"}],
+    "1358": {"parts": {
+      "heard": [{"key": "radio.odd-signal", "variant": "heard"}],
+      "sure": [{"key": "radio.odd-signal", "variant": "sure"}],
+      "read": [{"key": "radio.odd-signal", "variant": "read"}],
+      "the page": [{"key": "radio.telescope-window", "variant": "Odd"}]
+    }},
+    "1359": {"parts": {
+      "answered": [{"key": "radio.odd-signal", "variant": "answered"}],
+      "somebody came": [{"key": "radio.odd-signal", "variant": "came"}]
+    }},
     "1226": {"parts": {
       "the telescope launched": [{"key": "radio.satellite-kind", "variant": "telescope"}],
       "its first strip heard": [{"key": "radio.sky-strip", "variant": "heard"}]

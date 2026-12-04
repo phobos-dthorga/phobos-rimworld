@@ -43,7 +43,9 @@ public static class WorkBounceMenu
         var open = RadioEme.From(station.parent).Where(l => l.Settlement != null).ToList();
         if (open.Count == 0) yield break;
         EmeLink best = open[0];
-        string label = "PhobosRadioEme_Menu".Translate(best.Reflector.Label.Named("OBJECT"), open.Count.Named("COUNT")).Resolve();
+        string label = (best.ByValley is { } valley
+            ? "PhobosRadioTelescope_BounceMenu".Translate(best.Reflector.Label.Named("OBJECT"), open.Count.Named("COUNT"), valley.LabelCap.Named("VALLEY"))
+            : "PhobosRadioEme_Menu".Translate(best.Reflector.Label.Named("OBJECT"), open.Count.Named("COUNT"))).Resolve();
         // Radio 0.135.0: the route's answer, as every desk menu gives it.
         string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Bounce);
         if (refused != null)

@@ -106,7 +106,9 @@ public static class OrbitShips
         RadioRulesDef rules = RadioRulesDef.Current;
         if (BestHearing(map) is not { } heard) return "no working station hears a ship overhead";
         double spare = SpareDb(heard.Link);
-        double hours = PassingShipRule.HoursAhead(spare, rules.orbitHeightMetres, rules.shipApproachMetresPerSecond, rules.shipHeardLeastHours, rules.shipHeardMostHours);
+        // Radio 0.193.0 (docs/development/radio-huge-telescopes.md, HT11): a great dish picks a ship up from twice as far out as any other antenna may.
+        bool dish = Telescopes.All.Any(telescope => telescope.TelescopeMap == map && telescope.Stopped == null && telescope.State.guestHours <= 0f && telescope is CompTelescope { Props.sweeps: true });
+        double hours = PassingShipRule.HoursAhead(spare, rules.orbitHeightMetres, rules.shipApproachMetresPerSecond, rules.shipHeardLeastHours, rules.shipHeardMostHours * (dish ? 2f : 1f));
         if (hours <= 0) return "a ship overhead is heard with " + spare.ToString("0") + " dB to spare, too little to hear her coming";
         if (RadioWatch.Of(map, fresh: true).FirstListener is not { } listener) return "nobody is listening";
         if (!incident.Worker.CanFireNow(parms)) return "the game sends no ship now";

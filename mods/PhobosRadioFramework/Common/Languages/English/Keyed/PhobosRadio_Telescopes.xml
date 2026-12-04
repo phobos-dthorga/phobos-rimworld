@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The huge radio telescopes (Radio 0.193.0; docs/development/radio-huge-telescopes.md). Agent-authored words. -->
+
+  <!-- What one is doing, and why it is not -->
+  <PhobosRadioTelescope_Telescope>telescope</PhobosRadioTelescope_Telescope>
+  <PhobosRadioTelescope_Open>Telescope</PhobosRadioTelescope_Open>
+  <PhobosRadioTelescope_OpenDesc>The sky as this telescope sees it now: what it listens to, what it has found, and the colony's book of finds.</PhobosRadioTelescope_OpenDesc>
+  <PhobosRadioTelescope_Radar>Watch for falling rocks</PhobosRadioTelescope_Radar>
+  <PhobosRadioTelescope_RadarDesc>Sends radar into space, so a rock on its way down is seen hours before it lands, and where it will land.\n\nIt uses {WATTS} W more, and {SHARE} of the telescope's listening time.</PhobosRadioTelescope_RadarDesc>
+  <PhobosRadioTelescope_RadarWatches>Its radar watches the sky: an ordinary rock is seen {TIME} ahead.</PhobosRadioTelescope_RadarWatches>
+  <PhobosRadioTelescope_Turning>Turning to something new.</PhobosRadioTelescope_Turning>
+  <PhobosRadioTelescope_Doing>Listening to {WHAT}: the tape is {DONE} full.</PhobosRadioTelescope_Doing>
+  <PhobosRadioTelescope_Full>Not listening: {COUNT} tapes wait to be worked out, and there is no room for more. Somebody who researches works them out at a research bench.</PhobosRadioTelescope_Full>
+  <PhobosRadioTelescope_ForGuest>Listening for {FACTION}: {HOURS} hours left.</PhobosRadioTelescope_ForGuest>
+  <PhobosRadioTelescope_Kept>Tapes aboard that have not come home: {COUNT}.</PhobosRadioTelescope_Kept>
+  <PhobosRadioTelescope_Waiting>Tapes that wait for a researcher at a research bench: {COUNT}.</PhobosRadioTelescope_Waiting>
+  <PhobosRadioTelescope_NoPower>Not listening: no power.</PhobosRadioTelescope_NoPower>
+  <PhobosRadioTelescope_Broken>Not listening: it has broken down.</PhobosRadioTelescope_Broken>
+  <PhobosRadioTelescope_Roofed>A roof is over part of it. It needs open sky over its whole square.</PhobosRadioTelescope_Roofed>
+  <PhobosRadioTelescope_InTheWay>It cannot turn: {THING} stands in its square.</PhobosRadioTelescope_InTheWay>
+  <PhobosRadioTelescope_Stowed>Not listening: the wind blows at {WIND} km/h, and above {MOST} km/h the dish lies face up and waits.</PhobosRadioTelescope_Stowed>
+  <PhobosRadioTelescope_NoSky>A radio telescope listens through open sky, from the ground.</PhobosRadioTelescope_NoSky>
+  <PhobosRadioTelescope_NeedsRoom>Too near the edge of the map: it needs a square of {CELLS} by {CELLS} cells round its middle.</PhobosRadioTelescope_NeedsRoom>
+  <PhobosRadioTelescope_Hears>Noise in what it hears: {KELVIN} K.</PhobosRadioTelescope_Hears>
+  <PhobosRadioTelescope_SiteNoise>Noise here: {KELVIN} K. Below 60 K is a good place.</PhobosRadioTelescope_SiteNoise>
+  <PhobosRadioTelescope_SiteLoudest>Most of it comes from the {MACHINE}.</PhobosRadioTelescope_SiteLoudest>
+
+  <!-- What it listens to, as the rest of a sentence -->
+  <PhobosRadioTelescope_JobSurvey>the strip of sky {STRIP}</PhobosRadioTelescope_JobSurvey>
+  <PhobosRadioTelescope_JobChemistry>{CLOUD}, for {MOLECULE}</PhobosRadioTelescope_JobChemistry>
+  <PhobosRadioTelescope_JobGalaxy>{GALAXY}</PhobosRadioTelescope_JobGalaxy>
+  <PhobosRadioTelescope_JobPulsar>the pulsar {PULSAR}</PhobosRadioTelescope_JobPulsar>
+  <PhobosRadioTelescope_JobOdd>the signal nobody can explain</PhobosRadioTelescope_JobOdd>
+  <PhobosRadioTelescope_JobAstronomer>whatever is worth most now</PhobosRadioTelescope_JobAstronomer>
+  <PhobosRadioTelescope_Cloud>cloud {NUMBER}</PhobosRadioTelescope_Cloud>
+  <PhobosRadioTelescope_FarGalaxy>galaxy {NUMBER}</PhobosRadioTelescope_FarGalaxy>
+  <PhobosRadioTelescope_Reading>working out a telescope's tape: {WHAT}.</PhobosRadioTelescope_Reading>
+
+  <!-- Finds, as their page is called -->
+  <PhobosRadioTelescope_FoundPulsar>Pulsar {NAME}</PhobosRadioTelescope_FoundPulsar>
+  <PhobosRadioTelescope_FoundClock>The pulsar clock</PhobosRadioTelescope_FoundClock>
+  <PhobosRadioTelescope_FoundMolecule>{MOLECULE} in {CLOUD}</PhobosRadioTelescope_FoundMolecule>
+  <PhobosRadioTelescope_FoundWarmth>{CLOUD} is at {WARMTH}</PhobosRadioTelescope_FoundWarmth>
+  <PhobosRadioTelescope_FoundGalaxy>The galaxy {NAME}</PhobosRadioTelescope_FoundGalaxy>
+  <PhobosRadioTelescope_FoundArms>{NAME} has {COUNT} arms</PhobosRadioTelescope_FoundArms>
+  <PhobosRadioTelescope_FoundRock>{NAME}, a rock {METRES} m wide</PhobosRadioTelescope_FoundRock>
+  <PhobosRadioTelescope_FoundOdd>The message: {NAME}</PhobosRadioTelescope_FoundOdd>
+  <PhobosRadioTelescope_Kelvin>{KELVIN} K ({DEGREES})</PhobosRadioTelescope_Kelvin>
+  <PhobosRadioTelescope_BeatFast>{TIMES} beats a second</PhobosRadioTelescope_BeatFast>
+  <PhobosRadioTelescope_BeatSlow>a beat every {SECONDS} seconds</PhobosRadioTelescope_BeatSlow>
+
+  <!-- Tapes at home -->
+  <PhobosRadioTelescope_FirstTapeLabel>The first tape</PhobosRadioTelescope_FirstTapeLabel>
+  <PhobosRadioTelescope_FirstTape>The {TELESCOPE} has filled its first tape, and it waits at {HOME}.\n\nSomebody who researches works it out at a research bench, in about half an hour. Every tape helps the project in hand, and a first of its kind finishes half of one at once.\n\nThe telescope picks for itself what to listen to next. Its window, by the "Telescope" button, shows the sky over it and lets you pick instead.</PhobosRadioTelescope_FirstTape>
+  <PhobosRadioTelescope_TapeDone>{PAWN} has worked out a tape: {WHAT}.</PhobosRadioTelescope_TapeDone>
+  <PhobosRadioTelescope_FoundMessage>{PAWN} found something in a tape. {FIND}.</PhobosRadioTelescope_FoundMessage>
+  <PhobosRadioTelescope_PulsarTimed>The beat of {PULSAR} is now known exactly. Pulsars timed for the clock: {DONE} of {ALL}.</PhobosRadioTelescope_PulsarTimed>
+  <PhobosRadioTelescope_Unpacked>Telescope tapes unpacked at {HOME}: {COUNT}.</PhobosRadioTelescope_Unpacked>
+  <PhobosRadioTelescope_InCase>Tapes inside: {COUNT}. They are unpacked by themselves at any home of the colony's.</PhobosRadioTelescope_InCase>
+  <PhobosRadioTelescope_OvenLabel>It was the oven</PhobosRadioTelescope_OvenLabel>
+  <PhobosRadioTelescope_Oven>{PAWN} found something very strange in a tape from the {TELESCOPE}. It was short, bright and like nothing in the sky.\n\nIt came at lunchtime. It was the oven.</PhobosRadioTelescope_Oven>
+  <PhobosRadioTelescope_OvenQuiet>Quiet hours keep this from happening: in the telescope's window, pick the hours when no powered workbench is used.</PhobosRadioTelescope_OvenQuiet>
+
+  <!-- Great finds -->
+  <PhobosRadioTelescope_GreatLabel>Great find: {FIND}</PhobosRadioTelescope_GreatLabel>
+  <PhobosRadioTelescope_GreatGiven>A great find. Research: {POINTS} points for {PROJECT}, all at once.</PhobosRadioTelescope_GreatGiven>
+  <PhobosRadioTelescope_GreatWaits>A great find. No project is in hand: it will finish part of the next one you pick.</PhobosRadioTelescope_GreatWaits>
+  <PhobosRadioTelescope_LetterPulsar>There is a beat in the tape from the {TELESCOPE}. {PAWN} thought of a faulty pump at first. But the beat keeps better time than anything in the colony, and it goes round the sky with the stars.\n\nIt is a pulsar: {A}. The core of a dead star, heavier than a sun and no wider than a small town, and its beam sweeps past us at every turn. This one is about {B} light-years away. {PAWN} has called it {NAME}.\n\nThe telescope's window shows its beats, and can make them heard.</PhobosRadioTelescope_LetterPulsar>
+  <PhobosRadioTelescope_LetterFast>{PAWN} thought the recorder was humming. It was not. The hum comes from the sky, about {B} light-years away, and it is a star.\n\nThe pulsar {NAME} makes {A}. Something as heavy as a sun turns on itself that often, every second, and loses less time than any clock people have made.\n\nFast pulsars make the best clocks. Time enough of them and the colony has a clock of its own in the sky.</PhobosRadioTelescope_LetterFast>
+  <PhobosRadioTelescope_LetterMolecule>One note in {PAWN}'s tape is where no noise should be, and then another stands exactly where it should. They belong together. They are {A}, {C}, and they come from {B}.\n\nSo there is chemistry out there, in the cold and the dark between the stars, with nobody to do it. {D}\n\nThe telescope's window shows the notes and the molecule.</PhobosRadioTelescope_LetterMolecule>
+  <PhobosRadioTelescope_LetterMaser>{PAWN} turned the gain down, and then down again. {B} does not whisper like the others. It shines: a few thin, bright needles, each at a speed of its own.\n\nThey are {A}, {C}. {D}</PhobosRadioTelescope_LetterMaser>
+  <PhobosRadioTelescope_LetterHands>Three notes, all darker than the sky behind them, and so faint that {PAWN} worked the tape out twice. They are {A}, {C}, in {B}.\n\n{D}</PhobosRadioTelescope_LetterHands>
+  <PhobosRadioTelescope_LetterWarmth>The notes of {A} do not all stand equally high, and how much they differ depends on one thing only: how warm the gas is. {PAWN} has taken the temperature of {B} from here. It is {C} kelvin.\n\nNobody has ever been there. It is a thermometer {C} degrees above the coldest anything can be, and far too far away to see.</PhobosRadioTelescope_LetterWarmth>
+  <PhobosRadioTelescope_LetterGalaxy>What {PAWN} has found is not in our galaxy. It is another one: {A} million light-years away, turning at {B} kilometres a second, and going away from us at {C}.\n\nWhen this left it, there were no people anywhere.\n\nWhoever finds a galaxy names it. {PAWN} calls it {NAME}. The telescope's window shows it at each speed of its gas, and you can change the name there.</PhobosRadioTelescope_LetterGalaxy>
+  <PhobosRadioTelescope_LetterArms>With enough tapes laid over each other, {A} has come into view. {PAWN} can count its arms: {B}.\n\nThe telescope's window shows it whole.</PhobosRadioTelescope_LetterArms>
+  <PhobosRadioTelescope_LetterClock>{PAWN} knows the beats of {A} pulsars exactly. Together they make a clock, and nothing on this planet keeps better time. It needs no power, it cannot break, and nobody can take it away.\n\nWhile one of the colony's telescopes works, its time goes out by radio. The radars tell better how many are coming. A station that hides among the numbers is found a night sooner. And a caravan in touch by radio always knows where it is, and travels a little faster for it.</PhobosRadioTelescope_LetterClock>
+  <PhobosRadioTelescope_LetterRock>For the first time the colony's radar has drawn something in space: a rock {A} m wide, mostly {B}, turning over as it comes. {PAWN} has called it {NAME}.\n\nThe telescope's window shows its echo, and its shape grows clearer as it nears.</PhobosRadioTelescope_LetterRock>
+
+  <!-- The Sun, guests and prints -->
+  <PhobosRadioTelescope_FlareLabel>The Sun is stirring</PhobosRadioTelescope_FlareLabel>
+  <PhobosRadioTelescope_Flare>The {TELESCOPE} hears the Sun roar. A solar flare is on its way, and will be here in {TIME}.\n\nThere is time to charge batteries, to bring people out of cold rooms and to land what flies.</PhobosRadioTelescope_Flare>
+  <PhobosRadioTelescope_GuestLabel>Telescope time: {FACTION}</PhobosRadioTelescope_GuestLabel>
+  <PhobosRadioTelescope_GuestText>{FACTION} has heard of the {TELESCOPE}. It has an astronomer of its own, and asks for {HOURS} hours of its time.\n\nUntil they are over it fills no tapes of ours. Relations with {FACTION} improve by {GOODWILL} once they are.</PhobosRadioTelescope_GuestText>
+  <PhobosRadioTelescope_GuestYes>Let them listen</PhobosRadioTelescope_GuestYes>
+  <PhobosRadioTelescope_GuestNo>Not now</PhobosRadioTelescope_GuestNo>
+  <PhobosRadioTelescope_GuestGone>no telescope is free for them, or they are no friends of ours any more</PhobosRadioTelescope_GuestGone>
+  <PhobosRadioTelescope_Printed>{NAME} has printed a picture: {FIND}.</PhobosRadioTelescope_Printed>
+  <PhobosRadioTelescope_PrintInspect>{FIND}. Found by {PAWN}.</PhobosRadioTelescope_PrintInspect>
+  <PhobosRadioTelescope_ClockPace>The pulsar clock, by radio</PhobosRadioTelescope_ClockPace>
+  <PhobosRadioTelescope_QuietNone>none</PhobosRadioTelescope_QuietNone>
+  <PhobosRadioTelescope_QuietAlways>all day</PhobosRadioTelescope_QuietAlways>
+  <PhobosRadioTelescope_QuietFromTo>{FROM} h to {TO} h</PhobosRadioTelescope_QuietFromTo>
+
+  <!-- The valley -->
+  <PhobosRadioTelescope_ValleyResearch>Needs the research project {PROJECT}.</PhobosRadioTelescope_ValleyResearch>
+  <PhobosRadioTelescope_BounceInspect>Bounce open off {OBJECT}, sent by {VALLEY}: {COUNT} far stations in reach.</PhobosRadioTelescope_BounceInspect>
+  <PhobosRadioTelescope_BounceMenu>Work a bounce off {OBJECT}, sent by {VALLEY} ({COUNT} far stations open)</PhobosRadioTelescope_BounceMenu>
+  <PhobosRadioTelescope_ValleyHills>Needs a valley: large hills or mountains, or a place that is a hollow by nature.</PhobosRadioTelescope_ValleyHills>
+  <PhobosRadioTelescope_ValleyNeeds>Built in four stages by those who live there. What each stage takes is brought by caravan:</PhobosRadioTelescope_ValleyNeeds>
+  <PhobosRadioTelescope_ValleyNatural>{PLACE} is a hollow already: nature has done the first stage.</PhobosRadioTelescope_ValleyNatural>
+  <PhobosRadioTelescope_ValleyUnmanned>Not listening: nobody is here to run it.</PhobosRadioTelescope_ValleyUnmanned>
+  <PhobosRadioTelescope_ValleyLacks>Stage {NUMBER} of {ALL}, {STAGE}, waits for {MISSING}.</PhobosRadioTelescope_ValleyLacks>
+  <PhobosRadioTelescope_ValleyBuilding>Stage {NUMBER} of {ALL}, {STAGE}: {DONE} done.</PhobosRadioTelescope_ValleyBuilding>
+  <PhobosRadioTelescope_ValleyStageDoneLabel>{VALLEY}: a stage done</PhobosRadioTelescope_ValleyStageDoneLabel>
+  <PhobosRadioTelescope_ValleyStageDone>At {VALLEY} a stage of the telescope is done: {STAGE}.\n\nNext: {NEXT}. It takes {COST}. Send a caravan there with it; what is there already counts.</PhobosRadioTelescope_ValleyStageDone>
+  <PhobosRadioTelescope_ValleyDoneLabel>{VALLEY} stands</PhobosRadioTelescope_ValleyDoneLabel>
+  <PhobosRadioTelescope_ValleyDone>The last bolt is in. The receiver hangs over a whole valley of panels, and {VALLEY} listens.\n\nNothing the colony has hears as far. Its tapes come home over a radio data link, and without one a caravan can fetch them. Its radar sees a rock days before it lands. With a data link home, its transmitter also reaches the far side of the planet off the moon.</PhobosRadioTelescope_ValleyDone>
+  <PhobosRadioTelescope_ValleyLinked>Its tapes go to {HOME} by radio.</PhobosRadioTelescope_ValleyLinked>
+  <PhobosRadioTelescope_ValleyNoLink>No data link to any home: its tapes stay here until a caravan fetches them.</PhobosRadioTelescope_ValleyNoLink>
+  <PhobosRadioTelescope_StoneBlocks>stone blocks</PhobosRadioTelescope_StoneBlocks>
+  <PhobosRadioTelescope_TakeTapes>Take {COUNT} tapes</PhobosRadioTelescope_TakeTapes>
+  <PhobosRadioTelescope_TakeTapesDesc>The caravan packs the full tapes into a case and carries them. At any home of the colony's they are unpacked by themselves and wait to be worked out.</PhobosRadioTelescope_TakeTapesDesc>
+  <PhobosRadioTelescope_LeftValley>{VALLEY}, deserted</PhobosRadioTelescope_LeftValley>
+  <PhobosRadioTelescope_LeftStands>Stages that stand: {DONE} of {ALL}. Whoever founds a valley telescope here goes on from them.</PhobosRadioTelescope_LeftStands>
+
+  <!-- The signal that is not natural -->
+  <PhobosRadioOdd_HeardLabel>Something odd</PhobosRadioOdd_HeardLabel>
+  <PhobosRadioOdd_Heard>{PAWN} stopped halfway through a tape from the {TELESCOPE}. One line in it is far too thin. Nothing in nature is that thin: gas and stars smear their radio over a wide band, and this is a single clean note.\n\nIt is most likely a machine of ours, or something in orbit. The telescope will listen there again to be sure.</PhobosRadioOdd_Heard>
+  <PhobosRadioOdd_LogHeard>{PAWN} heard a note too thin for nature.</PhobosRadioOdd_LogHeard>
+  <PhobosRadioOdd_SureLabel>It is not ours</PhobosRadioOdd_SureLabel>
+  <PhobosRadioOdd_Sure>The thin note is still there. It goes round the sky with the stars, so it is not on this planet and not in orbit. It drifts a little, as it would from a world that turns. And it goes on and off.\n\n{PAWN} has started to write down the ons and offs. It will take {COUNT} more tapes to have them all.</PhobosRadioOdd_Sure>
+  <PhobosRadioOdd_ReadLabel>Somebody is out there</PhobosRadioOdd_ReadLabel>
+  <PhobosRadioOdd_Read>The pulses repeat after {PULSES}. {PAWN} tried what anybody would who had nothing but numbers to talk with: {PULSES} is {WIDTH} times {HEIGHT}, and nothing else. Laid out in rows of {WIDTH}, they are a picture.\n\nIt shows a sun and {PLANETS} planets. One, number {THEIRS}, is raised above the others. Under it stands somebody with {LEGS} legs.\n\nThey did not know who would hear it. They said hello anyway.</PhobosRadioOdd_Read>
+  <PhobosRadioOdd_ReadQuest>And there is more in it than a picture. Some of the numbers are a place, and the place is not far.</PhobosRadioOdd_ReadQuest>
+  <PhobosRadioOdd_QuestFrom>{PAWN} found this in the message from the stars.</PhobosRadioOdd_QuestFrom>
+  <PhobosRadioOdd_Warning>Answering may bring visitors, and they may not be friendly. Some will have heard that message long before us, and an answer tells them where we are. Nobody has to answer.</PhobosRadioOdd_Warning>
+  <PhobosRadioOdd_NoWarning>They are very far away. Nobody alive today will hear what they say back.</PhobosRadioOdd_NoWarning>
+  <PhobosRadioOdd_Look>Look at the picture</PhobosRadioOdd_Look>
+  <PhobosRadioOdd_YesAnswer>Answer them</PhobosRadioOdd_YesAnswer>
+  <PhobosRadioOdd_NoAnswer>Stay silent</PhobosRadioOdd_NoAnswer>
+  <PhobosRadioOdd_Answered>The answer is on its way: our sun, our planet, and somebody with two legs.</PhobosRadioOdd_Answered>
+  <PhobosRadioOdd_LogAnswered>We answered.</PhobosRadioOdd_LogAnswered>
+  <PhobosRadioOdd_FriendsLabel>They heard</PhobosRadioOdd_FriendsLabel>
+  <PhobosRadioOdd_Friends>Something passed over tonight, very high and very fast, and made no sound. It did not stop. It left a few things near the colony, wrapped with care: {GIFTS}.\n\nOn each of them is the same small picture: a sun, its planets, and two figures side by side.</PhobosRadioOdd_Friends>
+  <PhobosRadioOdd_FoesLabel>Others heard</PhobosRadioOdd_FoesLabel>
+  <PhobosRadioOdd_Foes>The answer was heard, and not by those it was meant for. Something has followed it back to where it came from.</PhobosRadioOdd_Foes>
+
+  <!-- What falls -->
+  <PhobosRadioRock_FallLabel>Something is coming down</PhobosRadioRock_FallLabel>
+  <PhobosRadioRock_Fall>The radar of the {TELESCOPE} sees something on its way down to {COLONY}: {WHAT}. It will be here in {TIME}.</PhobosRadioRock_Fall>
+  <PhobosRadioRock_Unnamed>The rock</PhobosRadioRock_Unnamed>
+  <PhobosRadioRock_Label>Falling rock: {NAME}</PhobosRadioRock_Label>
+  <PhobosRadioRock_Text>The radar of the {TELESCOPE} sees a rock on its way down to {COLONY}: {NAME}, {METRES} m wide, mostly {STUFF}, and still {KM} away.\n\nIt lands in {TIME}, in the {WHERE} of the map. The place is marked: keep people away from it, and take away what you would miss.\n\nThe telescope's window shows it coming.</PhobosRadioRock_Text>
+  <PhobosRadioRock_LandedLabel>{NAME} has landed</PhobosRadioRock_LandedLabel>
+  <PhobosRadioRock_Landed>{NAME} came down where the radar said it would. It is mostly {STUFF}.</PhobosRadioRock_Landed>
+
+  <!-- The window -->
+  <PhobosRadioTelescopeUi_Keys>Keys: 1 to 8 for the pages. Up and down pick a dial; left and right turn it, and with Shift ten steps at once.</PhobosRadioTelescopeUi_Keys>
+  <PhobosRadioTelescopeUi_NoTelescope>No telescope</PhobosRadioTelescopeUi_NoTelescope>
+  <PhobosRadioTelescopeUi_NoTelescopeText>The colony has no huge radio telescope now. What was found is still here.</PhobosRadioTelescopeUi_NoTelescopeText>
+  <PhobosRadioTelescopeUi_Another>Another</PhobosRadioTelescopeUi_Another>
+  <PhobosRadioTelescopeUi_TabSky>Sky now</PhobosRadioTelescopeUi_TabSky>
+  <PhobosRadioTelescopeUi_TabPulsars>Pulsars</PhobosRadioTelescopeUi_TabPulsars>
+  <PhobosRadioTelescopeUi_TabChemistry>Chemistry</PhobosRadioTelescopeUi_TabChemistry>
+  <PhobosRadioTelescopeUi_TabRocks>Rocks</PhobosRadioTelescopeUi_TabRocks>
+  <PhobosRadioTelescopeUi_TabGalaxy>Galaxies</PhobosRadioTelescopeUi_TabGalaxy>
+  <PhobosRadioTelescopeUi_TabOdd>The signal</PhobosRadioTelescopeUi_TabOdd>
+  <PhobosRadioTelescopeUi_TabBook>Book of finds</PhobosRadioTelescopeUi_TabBook>
+  <PhobosRadioTelescopeUi_TabValley>The valley</PhobosRadioTelescopeUi_TabValley>
+  <PhobosRadioTelescopeUi_Listen>Listen to this</PhobosRadioTelescopeUi_Listen>
+  <PhobosRadioTelescopeUi_ListenTip>From its next tape on, this telescope listens to {WHAT}, until there is nothing new to hear there.</PhobosRadioTelescopeUi_ListenTip>
+  <PhobosRadioTelescopeUi_ListenAsked>It is asked to listen to this already.</PhobosRadioTelescopeUi_ListenAsked>
+  <PhobosRadioTelescopeUi_Leave>Leave it to the astronomer</PhobosRadioTelescopeUi_Leave>
+  <PhobosRadioTelescopeUi_LeaveTip>The telescope picks for itself again, whatever is worth most at the time.</PhobosRadioTelescopeUi_LeaveTip>
+  <PhobosRadioTelescopeUi_NeverUp>It never comes within this telescope's reach. A dish that tilts farther, or one nearer the equator or nearer the pole, would see it.</PhobosRadioTelescopeUi_NeverUp>
+  <PhobosRadioTelescopeUi_TooHigh>Its lowest note is at {NOTE} GHz, and this telescope hears up to {MOST} GHz.</PhobosRadioTelescopeUi_TooHigh>
+  <PhobosRadioTelescopeUi_EnoughWait>Enough tapes of it wait to be worked out at a research bench.</PhobosRadioTelescopeUi_EnoughWait>
+  <PhobosRadioTelescopeUi_NothingNew>This telescope would hear nothing new there.</PhobosRadioTelescopeUi_NothingNew>
+  <PhobosRadioTelescopeUi_Telescope>This telescope</PhobosRadioTelescopeUi_Telescope>
+  <PhobosRadioTelescopeUi_NoTapes>No tape waits to be worked out.</PhobosRadioTelescopeUi_NoTapes>
+  <PhobosRadioTelescopeUi_Noise>Noise</PhobosRadioTelescopeUi_Noise>
+  <PhobosRadioTelescopeUi_Kelvin>{KELVIN} K</PhobosRadioTelescopeUi_Kelvin>
+  <PhobosRadioTelescopeUi_NoiseTip>How much hiss is in what it hears: its own, the sky's and the colony's. Half the noise does as much as four times the listening. Below 60 K is good, above 400 K it hears little but the colony.</PhobosRadioTelescopeUi_NoiseTip>
+  <PhobosRadioTelescopeUi_LoudestNone>Nothing at home is in its way.</PhobosRadioTelescopeUi_LoudestNone>
+  <PhobosRadioTelescopeUi_Loudest>From home, most of all: {MACHINES}.</PhobosRadioTelescopeUi_Loudest>
+  <PhobosRadioTelescopeUi_LoudestTip>The machines that spoil its hearing most, each with its share of the colony's noise. Turn them off, move them away, or hold them still with quiet hours.</PhobosRadioTelescopeUi_LoudestTip>
+  <PhobosRadioTelescopeUi_Quiet>Quiet hours: {HOURS}</PhobosRadioTelescopeUi_Quiet>
+  <PhobosRadioTelescopeUi_QuietTip>In these hours nobody on this map starts work at a powered workbench, so the telescope hears better and no oven spoils a tape. Work that has been started is finished first.</PhobosRadioTelescopeUi_QuietTip>
+  <PhobosRadioTelescopeUi_RadarOn>Radar: watching</PhobosRadioTelescopeUi_RadarOn>
+  <PhobosRadioTelescopeUi_RadarOff>Radar: off</PhobosRadioTelescopeUi_RadarOff>
+  <PhobosRadioTelescopeUi_RadarTip>Sends radar into space to see what is on its way down. It takes {SHARE} of the listening time, and more power.</PhobosRadioTelescopeUi_RadarTip>
+  <PhobosRadioTelescopeUi_WishNone>It picks for itself what to listen to.</PhobosRadioTelescopeUi_WishNone>
+  <PhobosRadioTelescopeUi_Wish>You asked for {WHAT}.</PhobosRadioTelescopeUi_Wish>
+
+  <!-- The sky now -->
+  <PhobosRadioTelescopeUi_North>N</PhobosRadioTelescopeUi_North>
+  <PhobosRadioTelescopeUi_South>S</PhobosRadioTelescopeUi_South>
+  <PhobosRadioTelescopeUi_East>E</PhobosRadioTelescopeUi_East>
+  <PhobosRadioTelescopeUi_West>W</PhobosRadioTelescopeUi_West>
+  <PhobosRadioTelescopeUi_DomeCaption>The sky over the telescope, now</PhobosRadioTelescopeUi_DomeCaption>
+  <PhobosRadioTelescopeUi_WholeCaption>The whole sky, and what this telescope can reach of it</PhobosRadioTelescopeUi_WholeCaption>
+  <PhobosRadioTelescopeUi_WholeTip>All directions there are, laid flat. The bright part comes within this telescope's reach at some hour of the day, and the rest never does. Click a place to pick its strip.</PhobosRadioTelescopeUi_WholeTip>
+  <PhobosRadioTelescopeUi_TileLit>In use at once</PhobosRadioTelescopeUi_TileLit>
+  <PhobosRadioTelescopeUi_TileLitTip>How much of it gathers radio at one time. Twice as wide gathers four times as much.</PhobosRadioTelescopeUi_TileLitTip>
+  <PhobosRadioTelescopeUi_Metres>{METRES} m</PhobosRadioTelescopeUi_Metres>
+  <PhobosRadioTelescopeUi_TileSharp>Its sharpness</PhobosRadioTelescopeUi_TileSharp>
+  <PhobosRadioTelescopeUi_TileSharpTip>The width of the spot of sky it hears at 1,420 MHz. The moon is half a degree wide.</PhobosRadioTelescopeUi_TileSharpTip>
+  <PhobosRadioTelescopeUi_Degrees>{DEGREES}°</PhobosRadioTelescopeUi_Degrees>
+  <PhobosRadioTelescopeUi_TileSky>Sky in reach</PhobosRadioTelescopeUi_TileSky>
+  <PhobosRadioTelescopeUi_TileSkyTip>How much of the whole sky it can hear over a day, from where it stands.</PhobosRadioTelescopeUi_TileSkyTip>
+  <PhobosRadioTelescopeUi_TileTop>Hears up to</PhobosRadioTelescopeUi_TileTop>
+  <PhobosRadioTelescopeUi_TileTopTip>The highest note its receivers take. Most of the chemistry between the stars is high.</PhobosRadioTelescopeUi_TileTopTip>
+  <PhobosRadioTelescopeUi_GHz>{GHZ} GHz</PhobosRadioTelescopeUi_GHz>
+  <PhobosRadioTelescopeUi_LegendPulsar>pulsar</PhobosRadioTelescopeUi_LegendPulsar>
+  <PhobosRadioTelescopeUi_LegendCloud>cloud</PhobosRadioTelescopeUi_LegendCloud>
+  <PhobosRadioTelescopeUi_LegendGalaxy>galaxy</PhobosRadioTelescopeUi_LegendGalaxy>
+  <PhobosRadioTelescopeUi_LegendOdd>the signal</PhobosRadioTelescopeUi_LegendOdd>
+  <PhobosRadioTelescopeUi_PickTitle>Pick something</PhobosRadioTelescopeUi_PickTitle>
+  <PhobosRadioTelescopeUi_Pick>Click a mark in the sky, or a place on the map below it, to see what it is and to have the telescope listen there.</PhobosRadioTelescopeUi_Pick>
+  <PhobosRadioTelescopeUi_StripPulsars>Pulsars found in this strip: {COUNT}. Listening longer may show fainter ones.</PhobosRadioTelescopeUi_StripPulsars>
+  <PhobosRadioTelescopeUi_PulsarShort>It makes {BEAT}, about {FAR} light-years away.</PhobosRadioTelescopeUi_PulsarShort>
+  <PhobosRadioTelescopeUi_ShowPage>Show its page</PhobosRadioTelescopeUi_ShowPage>
+  <PhobosRadioTelescopeUi_StripUp>Part of it is always in this telescope's reach.</PhobosRadioTelescopeUi_StripUp>
+  <PhobosRadioTelescopeUi_UpNow>In reach now, and for {HOURS} hours of each day.</PhobosRadioTelescopeUi_UpNow>
+  <PhobosRadioTelescopeUi_UpIn>In reach in {IN} hours, and for {HOURS} hours of each day.</PhobosRadioTelescopeUi_UpIn>
+  <PhobosRadioTelescopeUi_CloudNothing>Nothing found in it yet.</PhobosRadioTelescopeUi_CloudNothing>
+  <PhobosRadioTelescopeUi_CloudHolds>It holds {MOLECULES}.</PhobosRadioTelescopeUi_CloudHolds>
+
+  <!-- Pulsars -->
+  <PhobosRadioTelescopeUi_Astronomer>Show me</PhobosRadioTelescopeUi_Astronomer>
+  <PhobosRadioTelescopeUi_AstronomerTip>The colony's astronomer sets the dials right.</PhobosRadioTelescopeUi_AstronomerTip>
+  <PhobosRadioTelescopeUi_PulsarNone>No pulsar found yet</PhobosRadioTelescopeUi_PulsarNone>
+  <PhobosRadioTelescopeUi_PulsarNoneSide>Each strip of sky may hide one or more. Tapes of the sky show them once enough of them lie over each other: the bowl is best at it.</PhobosRadioTelescopeUi_PulsarNoneSide>
+  <PhobosRadioTelescopeUi_RidgeCaption>Its beats, one under another</PhobosRadioTelescopeUi_RidgeCaption>
+  <PhobosRadioTelescopeUi_RidgeTip>Each line is a small piece of the tape, cut at the length the beat dial says. With the right length the pulses stand straight under one another; a little off, and they lean.</PhobosRadioTelescopeUi_RidgeTip>
+  <PhobosRadioTelescopeUi_SumCaption>All of them added up</PhobosRadioTelescopeUi_SumCaption>
+  <PhobosRadioTelescopeUi_SweepCaption>The pulse, from high notes to low</PhobosRadioTelescopeUi_SweepCaption>
+  <PhobosRadioTelescopeUi_SweepTip>The thin gas between the stars holds low notes back a little more than high ones, so a pulse arrives smeared. With the right amount taken out it stands upright. How much it takes tells how far the pulsar is.</PhobosRadioTelescopeUi_SweepTip>
+  <PhobosRadioTelescopeUi_LampTip>Its beat as light, at its own speed.</PhobosRadioTelescopeUi_LampTip>
+  <PhobosRadioTelescopeUi_LampSlowedTip>Its beat as light, shown {TIMES} times slower than it is, so that nothing here flashes fast.</PhobosRadioTelescopeUi_LampSlowedTip>
+  <PhobosRadioTelescopeUi_DialFold>Length of a beat</PhobosRadioTelescopeUi_DialFold>
+  <PhobosRadioTelescopeUi_Milliseconds>{MS} ms</PhobosRadioTelescopeUi_Milliseconds>
+  <PhobosRadioTelescopeUi_DialFoldTip>Turn until the pulses stand straight under one another. Then the length is exact.</PhobosRadioTelescopeUi_DialFoldTip>
+  <PhobosRadioTelescopeUi_DialSmear>Smear taken out</PhobosRadioTelescopeUi_DialSmear>
+  <PhobosRadioTelescopeUi_DialSmearTip>Turn until the pulse below stands upright. The figure is the dispersion measure, which astronomers give in parsecs per cubic centimetre: how much thin gas lies between here and there.</PhobosRadioTelescopeUi_DialSmearTip>
+  <PhobosRadioTelescopeUi_Hear>Hear it</PhobosRadioTelescopeUi_Hear>
+  <PhobosRadioTelescopeUi_HearStop>Stop the sound</PhobosRadioTelescopeUi_HearStop>
+  <PhobosRadioTelescopeUi_HearTip>Its beat as sound. The lamp shows the same beat as light.</PhobosRadioTelescopeUi_HearTip>
+  <PhobosRadioTelescopeUi_ClockRuns>The pulsar clock runs. While a telescope works, radars tell numbers better, and caravans in touch by radio travel a little faster.</PhobosRadioTelescopeUi_ClockRuns>
+  <PhobosRadioTelescopeUi_ClockStands>The pulsar clock waits: it needs one telescope that works.</PhobosRadioTelescopeUi_ClockStands>
+  <PhobosRadioTelescopeUi_ClockSoFar>Timed for the pulsar clock: {DONE} of {ALL}. Listen to a pulsar for a few tapes to time it.</PhobosRadioTelescopeUi_ClockSoFar>
+  <PhobosRadioTelescopeUi_TimedTip>How exactly its beat is known: {DONE}.</PhobosRadioTelescopeUi_TimedTip>
+
+  <!-- Chemistry -->
+  <PhobosRadioTelescopeUi_CloudNone>No cloud known yet</PhobosRadioTelescopeUi_CloudNone>
+  <PhobosRadioTelescopeUi_CloudNoneSide>Chemistry is done in the clouds of gas between the stars. Map the sky first, and its clouds appear here.</PhobosRadioTelescopeUi_CloudNoneSide>
+  <PhobosRadioTelescopeUi_CombMet>Every note in its place: it is in {CLOUD}.</PhobosRadioTelescopeUi_CombMet>
+  <PhobosRadioTelescopeUi_NotListened>Nobody has listened to {CLOUD} for {MOLECULE} yet.</PhobosRadioTelescopeUi_NotListened>
+  <PhobosRadioTelescopeUi_NoteAt>{MHZ} MHz</PhobosRadioTelescopeUi_NoteAt>
+  <PhobosRadioTelescopeUi_NotesAxis>coming towards us at {MOST} km/s at the left, going away at the same at the right</PhobosRadioTelescopeUi_NotesAxis>
+  <PhobosRadioTelescopeUi_InCloud>{MOLECULE}, {CLOUD}</PhobosRadioTelescopeUi_InCloud>
+  <PhobosRadioTelescopeUi_ItIsThere>It is there. Slide the comb until all its teeth meet a note: then you know how fast the cloud moves, and what it is.</PhobosRadioTelescopeUi_ItIsThere>
+  <PhobosRadioTelescopeUi_ItIsNotThere>It is not in this cloud. That is worth knowing too.</PhobosRadioTelescopeUi_ItIsNotThere>
+  <PhobosRadioTelescopeUi_ItMayBeThere>Too faint to say. A bigger telescope, less noise or more tapes would settle it.</PhobosRadioTelescopeUi_ItMayBeThere>
+  <PhobosRadioTelescopeUi_NobodyKnows>Nobody knows whether it is there.</PhobosRadioTelescopeUi_NobodyKnows>
+  <PhobosRadioTelescopeUi_DialComb>The comb</PhobosRadioTelescopeUi_DialComb>
+  <PhobosRadioTelescopeUi_DialCombTip>Its teeth are where the molecule's notes stand when it is at rest. A cloud that moves shifts them all together, so slide the comb until every tooth meets a note. One note can be chance. All of them cannot.</PhobosRadioTelescopeUi_DialCombTip>
+  <PhobosRadioTelescopeUi_Coming>coming at {SPEED} km/s</PhobosRadioTelescopeUi_Coming>
+  <PhobosRadioTelescopeUi_Going>going at {SPEED} km/s</PhobosRadioTelescopeUi_Going>
+  <PhobosRadioTelescopeUi_Standing>standing still</PhobosRadioTelescopeUi_Standing>
+  <PhobosRadioTelescopeUi_OneHand>Show the first hand</PhobosRadioTelescopeUi_OneHand>
+  <PhobosRadioTelescopeUi_OtherHand>Show the other hand</PhobosRadioTelescopeUi_OtherHand>
+  <PhobosRadioTelescopeUi_OtherHandTip>The same atoms with the same bonds, as they look in a mirror. However you turn the one, it never becomes the other. By radio both sound the same.</PhobosRadioTelescopeUi_OtherHandTip>
+
+  <!-- Rocks -->
+  <PhobosRadioTelescopeUi_RockNone>No rock seen yet</PhobosRadioTelescopeUi_RockNone>
+  <PhobosRadioTelescopeUi_RockNoneSide>With its radar on, a telescope sees a rock on its way down hours or days before it lands, and where. Each one gets a page here.</PhobosRadioTelescopeUi_RockNoneSide>
+  <PhobosRadioTelescopeUi_EchoCaption>Its echo</PhobosRadioTelescopeUi_EchoCaption>
+  <PhobosRadioTelescopeUi_EchoTip>From top to bottom: how late the echo comes back, so the nearest of the rock is at the top. From left to right: the side that turns away from us and the side that turns towards us. This is how radar draws a rock too small to see.</PhobosRadioTelescopeUi_EchoTip>
+  <PhobosRadioTelescopeUi_ShapeCaption>Its shape, so far as the echo tells</PhobosRadioTelescopeUi_ShapeCaption>
+  <PhobosRadioTelescopeUi_RockLandsIn>Lands in {TIME}</PhobosRadioTelescopeUi_RockLandsIn>
+  <PhobosRadioTelescopeUi_BarsCaption>How long ahead each telescope sees one</PhobosRadioTelescopeUi_BarsCaption>
+  <PhobosRadioTelescopeUi_BarsTip>Three bars for each telescope: a small rock, an ordinary one and a large one. The time is for the ordinary one. Longer is better, and the bars are drawn so that an hour can be told from six.</PhobosRadioTelescopeUi_BarsTip>
+  <PhobosRadioTelescopeUi_BarOff>radar off</PhobosRadioTelescopeUi_BarOff>
+  <PhobosRadioTelescopeUi_RockWide>Width</PhobosRadioTelescopeUi_RockWide>
+  <PhobosRadioTelescopeUi_RockFar>Still away</PhobosRadioTelescopeUi_RockFar>
+  <PhobosRadioTelescopeUi_Km>{KM} km</PhobosRadioTelescopeUi_Km>
+  <PhobosRadioTelescopeUi_RockStuff>Mostly</PhobosRadioTelescopeUi_RockStuff>
+  <PhobosRadioTelescopeUi_RockShape>Shape known</PhobosRadioTelescopeUi_RockShape>
+  <PhobosRadioTelescopeUi_RockShapeTip>An echo grows sixteen times stronger each time the distance halves, so the picture gets clearer as it comes.</PhobosRadioTelescopeUi_RockShapeTip>
+  <PhobosRadioTelescopeUi_RockWhere>Show where it lands</PhobosRadioTelescopeUi_RockWhere>
+  <PhobosRadioTelescopeUi_RockWhereTip>Moves the view to the place it will come down on.</PhobosRadioTelescopeUi_RockWhereTip>
+
+  <!-- Galaxies -->
+  <PhobosRadioTelescopeUi_GalaxyNone>No other galaxy known yet</PhobosRadioTelescopeUi_GalaxyNone>
+  <PhobosRadioTelescopeUi_GalaxyNoneSide>Each is a faint smudge on the map of the sky until somebody listens to it for long enough. Map more of the sky, and they appear here.</PhobosRadioTelescopeUi_GalaxyNoneSide>
+  <PhobosRadioTelescopeUi_GalaxyNotListened>Only a smudge so far. Have a telescope listen to it.</PhobosRadioTelescopeUi_GalaxyNotListened>
+  <PhobosRadioTelescopeUi_GalaxyWorking>Drawing it from the tapes</PhobosRadioTelescopeUi_GalaxyWorking>
+  <PhobosRadioTelescopeUi_GalaxyOne>Only the gas that is {SPEED}</PhobosRadioTelescopeUi_GalaxyOne>
+  <PhobosRadioTelescopeUi_GalaxyTurning>Blue comes towards us, red goes away: it turns</PhobosRadioTelescopeUi_GalaxyTurning>
+  <PhobosRadioTelescopeUi_GalaxyAll>All its gas at once</PhobosRadioTelescopeUi_GalaxyAll>
+  <PhobosRadioTelescopeUi_BySpeed>How much gas there is at each speed. Click one to see it alone</PhobosRadioTelescopeUi_BySpeed>
+  <PhobosRadioTelescopeUi_TurningCaption>How fast it turns, from its middle to its edge</PhobosRadioTelescopeUi_TurningCaption>
+  <PhobosRadioTelescopeUi_TurningTip>If its stars were all there is to it, the edge would turn slowly, as the broken line does. It does not. Something nobody can see holds it together, in this galaxy as in ours.</PhobosRadioTelescopeUi_TurningTip>
+  <PhobosRadioTelescopeUi_TurningHeard>as heard</PhobosRadioTelescopeUi_TurningHeard>
+  <PhobosRadioTelescopeUi_TurningStars>if its stars were all</PhobosRadioTelescopeUi_TurningStars>
+  <PhobosRadioTelescopeUi_GalaxyFar>Distance</PhobosRadioTelescopeUi_GalaxyFar>
+  <PhobosRadioTelescopeUi_MillionLightYears>{FAR} million light-years</PhobosRadioTelescopeUi_MillionLightYears>
+  <PhobosRadioTelescopeUi_GalaxySpin>It turns at</PhobosRadioTelescopeUi_GalaxySpin>
+  <PhobosRadioTelescopeUi_GalaxyAway>It goes away at</PhobosRadioTelescopeUi_GalaxyAway>
+  <PhobosRadioTelescopeUi_GalaxyArms>Arms</PhobosRadioTelescopeUi_GalaxyArms>
+  <PhobosRadioTelescopeUi_GalaxyArmsTip>Not clear enough to count them yet. More tapes of it will show.</PhobosRadioTelescopeUi_GalaxyArmsTip>
+  <PhobosRadioTelescopeUi_ViewOne>One speed</PhobosRadioTelescopeUi_ViewOne>
+  <PhobosRadioTelescopeUi_ViewOneTip>Only the gas at one speed. Turn the dial, and the galaxy passes before you slice by slice.</PhobosRadioTelescopeUi_ViewOneTip>
+  <PhobosRadioTelescopeUi_ViewTurning>Turning</PhobosRadioTelescopeUi_ViewTurning>
+  <PhobosRadioTelescopeUi_ViewTurningTip>Coloured by speed: blue for what comes towards us, red for what goes away.</PhobosRadioTelescopeUi_ViewTurningTip>
+  <PhobosRadioTelescopeUi_ViewAll>Whole</PhobosRadioTelescopeUi_ViewAll>
+  <PhobosRadioTelescopeUi_ViewAllTip>All of its gas, whatever its speed.</PhobosRadioTelescopeUi_ViewAllTip>
+  <PhobosRadioTelescopeUi_DialSpeed>Speed of the gas</PhobosRadioTelescopeUi_DialSpeed>
+  <PhobosRadioTelescopeUi_DialSpeedTip>How fast the gas shown moves, against the middle of the galaxy.</PhobosRadioTelescopeUi_DialSpeedTip>
+
+  <!-- The signal -->
+  <PhobosRadioTelescopeUi_OddNone>Nothing here that nature does not explain</PhobosRadioTelescopeUi_OddNone>
+  <PhobosRadioTelescopeUi_OddNoneSide>If a tape ever holds something that nobody can explain, it will be here.</PhobosRadioTelescopeUi_OddNoneSide>
+  <PhobosRadioTelescopeUi_FallCaption>What comes in, newest at the top</PhobosRadioTelescopeUi_FallCaption>
+  <PhobosRadioTelescopeUi_OddHeard>A single clean note, far too thin for gas or a star. Most such notes turn out to be a machine at home. One more look will tell.</PhobosRadioTelescopeUi_OddHeard>
+  <PhobosRadioTelescopeUi_OddSure>It goes round with the stars, it drifts as if from a world that turns, and it goes on and off. The telescope gathers its pulses.</PhobosRadioTelescopeUi_OddSure>
+  <PhobosRadioTelescopeUi_OddTapes>Tapes of it: {DONE} of {ALL}.</PhobosRadioTelescopeUi_OddTapes>
+  <PhobosRadioTelescopeUi_OddCaption>{PULSES} pulses, in rows of {WIDTH}</PhobosRadioTelescopeUi_OddCaption>
+  <PhobosRadioTelescopeUi_DialWidth>Pulses in a row</PhobosRadioTelescopeUi_DialWidth>
+  <PhobosRadioTelescopeUi_DialWidthTip>The same {PULSES} pulses, laid out in rows of this many. Only one way makes sense of them.</PhobosRadioTelescopeUi_DialWidthTip>
+  <PhobosRadioTelescopeUi_OddScrambled>On and off, on and off, and no sense in it. Perhaps it is not a line but a picture: try how long its rows are.</PhobosRadioTelescopeUi_OddScrambled>
+  <PhobosRadioTelescopeUi_OddRead>{WIDTH} across and {HEIGHT} down. A sun and {PLANETS} planets; number {THEIRS} is raised, so it is theirs. Under it somebody with {LEGS} legs, and beside them how they count.</PhobosRadioTelescopeUi_OddRead>
+  <PhobosRadioTelescopeUi_OddConfirm>Answer them?\n\n{WARNING}</PhobosRadioTelescopeUi_OddConfirm>
+  <PhobosRadioTelescopeUi_OddAnswered>We answered. It cannot be taken back.</PhobosRadioTelescopeUi_OddAnswered>
+
+  <!-- The book of finds, and the valley -->
+  <PhobosRadioTelescopeUi_BookNone>The first page is still empty</PhobosRadioTelescopeUi_BookNone>
+  <PhobosRadioTelescopeUi_FoundBy>Found by {PAWN} with the {TELESCOPE}, {DATE}</PhobosRadioTelescopeUi_FoundBy>
+  <PhobosRadioTelescopeUi_BookTapes>Tapes worked out</PhobosRadioTelescopeUi_BookTapes>
+  <PhobosRadioTelescopeUi_BookGreat>Great finds</PhobosRadioTelescopeUi_BookGreat>
+  <PhobosRadioTelescopeUi_BookGreatTip>Each was the first of its kind, and finished half of the project in hand, up to 2,000 points.</PhobosRadioTelescopeUi_BookGreatTip>
+  <PhobosRadioTelescopeUi_PrintTip>Somebody prints this page at a radio desk, as a picture for a wall.</PhobosRadioTelescopeUi_PrintTip>
+  <PhobosRadioTelescopeUi_PrintAsked>It will be printed at the next radio desk that is free.</PhobosRadioTelescopeUi_PrintAsked>
+  <PhobosRadioTelescopeUi_ValleyStands>The telescope stands</PhobosRadioTelescopeUi_ValleyStands>
+  <PhobosRadioTelescopeUi_ValleyWorks>Everything for this stage is here, and the work goes on.</PhobosRadioTelescopeUi_ValleyWorks>
+  <PhobosRadioTelescopeUi_ValleyLacks>It waits for {MISSING}. Send a caravan with it.</PhobosRadioTelescopeUi_ValleyLacks>
+  <PhobosRadioTelescopeUi_ValleyTakes>This stage takes {COST}.</PhobosRadioTelescopeUi_ValleyTakes>
+  <PhobosRadioTelescopeUi_ValleyHow>Everybody there who can build works on it, and the better their hands, the faster. More people, more speed. If they leave, what stands stays.</PhobosRadioTelescopeUi_ValleyHow>
+  <PhobosRadioTelescopeUi_ValleyFinished>Two hundred metres of it are in use at once. It needs one person to run it, and a data link to a home for its tapes and its bounces off the moon.</PhobosRadioTelescopeUi_ValleyFinished>
+
+  <!-- Settings -->
+  <PhobosRadio_SectionTelescopes>Huge telescopes</PhobosRadio_SectionTelescopes>
+  <PhobosRadio_SettingTelescopeResearch>Research from huge telescopes</PhobosRadio_SettingTelescopeResearch>
+  <PhobosRadio_SettingTelescopeResearchDesc>How much a tape and a find help the project in hand.\n\nStrong: 100 points for a tape, and a first of its kind finishes half of the project, up to 2,000 points.\n\nA trickle: a quarter of that.\n\nNone: the telescopes still find things, and the project in hand gets nothing.</PhobosRadio_SettingTelescopeResearchDesc>
+  <PhobosRadio_TelescopeResearchOff>None</PhobosRadio_TelescopeResearchOff>
+  <PhobosRadio_TelescopeResearchTrickle>A trickle</PhobosRadio_TelescopeResearchTrickle>
+  <PhobosRadio_TelescopeResearchStrong>Strong</PhobosRadio_TelescopeResearchStrong>
+  <PhobosRadio_SettingRadarSeesRocks>Telescope radar sees what falls</PhobosRadio_SettingRadarSeesRocks>
+  <PhobosRadio_SettingRadarSeesRocksDesc>While a huge telescope's radar watches, meteorites and other things that fall from the sky are held back until their warning has run. Off: they fall without a word, as they always did.</PhobosRadio_SettingRadarSeesRocksDesc>
+  <PhobosRadio_SettingOddSignalDanger>Answering a signal from the stars may bring visitors</PhobosRadio_SettingOddSignalDanger>
+  <PhobosRadio_SettingOddSignalDangerDesc>Somebody may come, friendly or not, some days after the colony answers a signal that is not natural. A warning says so before you answer. Off: nobody ever comes.</PhobosRadio_SettingOddSignalDangerDesc>
+</LanguageData>

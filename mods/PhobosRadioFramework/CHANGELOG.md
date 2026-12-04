@@ -24,6 +24,28 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.193.0] - 2026-12-04 - Draft
+
+Huge radio telescopes: a dish, a bowl and a whole valley, all three to be tested as one. The owner's go of 4 Dec 2026: "go ahead with all three, pictures included!". Every figure is authored unless its note says otherwise. Not yet tested in game (rows 1331 to 1362). **Three settings are new**, all on the Radar page under Huge telescopes.
+
+### Added
+
+- **The great dish telescope**, 13 m across, on a tower of 7 by 7. It turns to follow nearly all of the sky, hears the highest notes, and is the best satellite antenna there is. In a strong wind it lies face up and waits.
+- **The great bowl telescope**, 25 by 25, sunk in the ground. Its receiver slides over it on three cables. It finds pulsars best, and no wind stops it.
+- **The valley telescope**, on its own place in the world, built in four stages by those who live there and the caravans that supply them. What is built stays if they leave.
+- **Tapes**: a telescope fills one every 6 hours, and a researcher works it out at a research bench for 100 points. Noise from your own machines makes it deaf.
+- **Great finds**: a first of its kind finishes half of the project in hand at once, to 2,000 points. Each world has its own fifty pulsars, its own chemistry in its clouds, and its own other galaxies.
+- **The telescope window**, with eight pages drawn from the numbers themselves: the sky over you now, pulsars, chemistry, rocks, galaxies, the signal, the book of finds and the valley. Beats are shown as light as well as sound, and nothing flashes fast.
+- **Radar for rocks**: a meteorite is seen hours or days before it lands, with where, when and what it is made of. Other things that fall are seen coming too, and a solar flare is heard about 5 hours early.
+- **The pulsar clock**: four pulsars timed make radars tell numbers better, find a pirate station a night sooner, and let a caravan in touch by radio travel 6% faster.
+- **A signal that is not natural**, once in a long while, with a picture of its own for each world. Answering it may bring visitors, friendly or not, and a warning says so first.
+- **Quiet hours, the oven, telescope time for friendly factions, recreation beside a telescope, and prints of any find** for a wall.
+- **Settings: Research from huge telescopes** (Strong), **Telescope radar sees what falls** (on), **Answering a signal from the stars may bring visitors** (on).
+
+### Save compatibility
+
+- Safe to add to a colony. Removing the mod takes the telescopes, the valley and the finds with it; research done stays.
+
 ## [0.192.0] - 2026-12-04 - Draft
 
 The radar slice of the upgrades the owner chose on 3 December. Every figure is authored unless the record gives its source. Not yet tested in game (rows 1391 to 1401). **No setting is new or changed.**
