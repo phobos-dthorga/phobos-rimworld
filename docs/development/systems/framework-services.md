@@ -161,6 +161,10 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
 - **Help with a breakdown** (0.449.0) is a dispatch whose goods are worked out: each `PhobosTroubleSourceDef` says which of the player's things
   cannot go on and what they lack (`DispatchTroubles`), asked only as a call opens. The gravship's is in the core;
   the vehicles' (0.452.0) reads `VehicleStoppage`: every refusal to start, move or take off now in force, what puts each right, and the destroyed parts.
+- **Somebody who comes to work** (0.454.0): a `DispatchVisit` on the order holds their `DispatchTask`s, what they brought, who they are and what they came
+  in, and is looked at every 250 ticks. The first `PhobosCarrierDef` that can go there brings them. The vehicles' tasks and the helicopter are in the vehicle
+  part (`VehicleTasks`, `DispatchCarrier_Aircraft`). On the road (0.456.0) there is no visitor on a map: the look itself does the work. `PlaceDanger` says whether a faction's people would be in danger at a spot.
+- **`GravshipLaunchNotes`** (0.454.0) is the one patch of the window before a gravship launches; whatever should be said there registers with it.
 - **`JobWait`**: a wait inside a colonist's job as the game's bar at any zoom and a job line with the time left; the share never falls (`WaitRule`).
 - **`MapProgressBar`**: the game's own work bar for work with no pawn's job to carry it (a tank filling, a load tipped), drawn
   directly at the same size and colours, only at the closest zoom and never in screenshot mode. `IDrawsOwnWorkBar` marks a job

@@ -1,0 +1,128 @@
+# Dispatches for modders
+
+How to add to what other factions send when they are asked: a load of goods in XML, and in C# your own things that can be stuck, work that a
+visitor does, or a way to get there. It is part of D'thorga Framework (also spelt dthorga). Players start at
+[the player guide](../player-guide/help-from-other-factions.md); the design and its reasons are in
+[the record](../development/faction-dispatches.md). **Not yet tested in game.**
+
+## Read this first (gotchas)
+
+- **A new kind of load needs no code**, only a `PhobosDispatchDef`. It shows on every comms console's call by itself, and on a radio call with
+  D'thorga Radio Framework.
+- **Neither end has to be the player.** A `DispatchOrder` between two other factions is an order with a start, an end and two times.
+- **Nothing is worked out until a call opens or somebody arrives.** Keep it so in your own classes: `Find()` and `Wanted` should read, never search
+  a map again and again.
+- **Classes of yours that are saved** (tasks, targets) need a constructor with nothing in it, and keep their names once a save can hold them.
+
+## A kind of dispatch
+
+**A dispatch is one faction sending goods, or somebody who works, to a place.** A `PhobosDispatchDef` is a kind of dispatch. It shows on every comms console's call to a faction that is not hostile, and on a radio call with D'thorga Radio Framework (0.453.0), refused with its reason where it does not apply. From `mods/PhobosFramework/Common/Defs/Phobos/Dispatches.xml`, trimmed to one choice:
+
+```xml
+<Phobos.Framework.Dispatches.PhobosDispatchDef>
+  <defName>PhobosDispatch_SupplyDrop</defName>
+  <label>supply drop</label>
+  <alliesOnly>true</alliesOnly>
+  <minTechLevel>Industrial</minTechLevel>
+  <goodwill>15</goodwill>              <!-- what asking costs -->
+  <cooldownTicks>60000</cooldownTicks> <!-- before the same faction may be asked again -->
+  <delayTicks>5000~10000</delayTicks>  <!-- how long it takes to come -->
+  <optionText>Request a supply drop ({GOODWILL} goodwill)</optionText>
+  <askText>{FACTION} can send about {VALUE} silver's worth of supplies by air within a few hours. What do you need?</askText>
+  <sentText>{FACTION} will send the supplies within a few hours.</sentText>
+  <letterLabel>Supply drop</letterLabel>
+  <letterText>{FACTION} is sending the {WHAT} you asked for.</letterText>
+  <choices>
+    <li>
+      <key>Materials</key>             <!-- saved, never shown: do not change it -->
+      <label>materials (steel and components)</label>
+      <valueSilver>800</valueSilver>   <!-- shared out among the goods by their shares -->
+      <goods>
+        <li><thing>Steel</thing><share>0.5</share></li>
+        <li><thing>ComponentIndustrial</thing><share>0.5</share></li>
+      </goods>
+    </li>
+  </choices>
+</Phobos.Framework.Dispatches.PhobosDispatchDef>
+```
+
+### From C#
+
+| Use | What it does |
+| --- | --- |
+| `workerClass` on the Def | A `DispatchWorker` of yours that works out what to offer. Its `Page(ask)` gives the text, the refusal and the offers, or null to say nothing |
+| `DispatchWorker.Misheard(offer)` | What somebody on a bad line takes down instead (0.453.0). By default one thing on the list is lost or halved; `What(key, goods)` says it in words |
+| `DispatchTalk` | Lays the pages out in the game's negotiation window (0.453.0). Override `Price`, `Lines` or `Ask` for a way of asking of your own |
+| `DispatchOffers.For(ask)` | Every kind's page for a call, as plain data, to show in a window of your own |
+| `GameComponent_PhobosDispatches.Current.Ask(offer, goodwill, favour)` | Takes an offer up: pays, and it is on its way. `goodwill` is your own price, or leave it out; `favour` is what something else paid besides, given back through `FactionThanks.GiveBack` if they never find the place |
+| `GameComponent_PhobosDispatches.Current.Add(order)` | Sends a `DispatchOrder` as it is, nothing asked or paid. **Neither its sender nor its receiver need be the player** |
+| `PhobosCourierDef` with a `DispatchCourier` worker | A way to bring goods, for every kind of dispatch: `order` (the lowest goes first), `ground`, `space`, and `road` (0.452.0) for a convoy with no map, whose `DispatchPlace` has a `Road` and no `Map`. `Refusal` says why not now, an empty text for a reason not worth saying |
+| `DispatchTarget` | Where it goes, found as it arrives. `DispatchTarget_Colony` follows a gravship, and `DispatchTarget_Thing` (0.449.0) any thing that can be referred to in a save; a class of yours can follow anything. It is saved with the order |
+| `DispatchAim.Register(at, hint)` | A marker of yours that goods should come down by, and how the player is told of it |
+
+### More a Def can say (0.449.0)
+
+| Field | What it does |
+| --- | --- |
+| `silverPerGoodwill`, `mostGoodwill`, `allyShare` | The price goes by what is sent: a point for so much silver's worth, between `goodwill` and `mostGoodwill`, and an ally pays this share. For a worker that calls `def.Price(goods, sender, receiver)` |
+| `ticksPerTile` | The time goes by the distance: an hour to set out and so many ticks a world tile, kept within `delayTicks`. Another layer of the world takes the longest |
+| `refundIfGone` | The share of the goodwill that returns when what it was for no longer exists |
+| `setting` | The name of a `PatchFlags` flag that switches the kind off, read each time a call opens |
+
+## Something of yours that can be stuck
+
+It joins the offer of help (0.449.0) with one Def and one class:
+
+```xml
+<Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
+  <defName>MyMod_StrandedWalkers</defName>
+  <label>stranded walkers</label>
+  <workerClass>MyMod.TroubleSource_Walkers</workerClass>
+</Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
+```
+
+The class is a `DispatchTroubleSource`, whose `Find()` gives a `DispatchTrouble` for each of the player's things that cannot go on: the thing, its name, what is wrong in whole sentences, the goods that would mend it, and what nobody can bring. `DispatchTroubles.Lacking(map, needs)` takes off what the player has there. With no goods and no work there is no offer. It is asked only as a call opens, so it keeps nothing. The price, the journey and the letters are the rescue's own.
+
+## Somebody who comes and works
+
+The same for every kind of dispatch (0.454.0):
+
+| From C# or XML | What it does |
+| --- | --- |
+| `DispatchTask` | One piece of work at a thing: `Label`, `WorkTicks`, `Wanted` (whether it still needs doing) and `Do(visit)`. A class of yours needs a constructor with nothing in it, as it is saved. `visit.Use(def, count)` takes what it needs from what was brought |
+| `DispatchTrouble.Tasks`, `WorkGoods`, `OnlyWork` | What a mechanic could do for a thing of yours, in order; what they bring for it; and what goods alone would not mend, said where nobody can come |
+| `DispatchOffer.Visit` | For an offer of your own worker: the tasks, the visitor's part of the price, and whether they land among enemies. `def.VisitorPrice(sender, receiver, danger)` is the price |
+| `visitorGoodwill`, `dangerGoodwill`, `lostRideGoodwill`, `visitorSetting` on a `PhobosDispatchDef` | What a visitor costs, what landing among enemies adds, what their lost ride costs, and the flag that switches them off |
+| `PhobosCarrierDef` with a `DispatchCarrier` worker | A way for people to come and go, as a courier is for goods: `Arrive`, `Board`, `Leave`, and `Fetch` for somebody whose own ride is gone. With `road` (0.456.0) it goes to a convoy with no map: `Arrive` calls `visit.OutOnRoad(convoy)`, and `Stands` says whether the work can go on |
+| `PlaceDanger.To(faction, place)` | The nearest enemy of a faction that could reach a spot, or null. For any use |
+| `GravshipLaunchNotes.Register(heading, names)` | A paragraph of yours in the window before a gravship launches, when you have something to name |
+
+A task of your own, whole:
+
+```csharp
+public sealed class Task_ChargeWalker : DispatchTask
+{
+    public Task_ChargeWalker() { }                          // a save needs it
+    public Task_ChargeWalker(Thing walker) => thing = walker;
+
+    public override string Label => "MyMod_TaskCharge".Translate();
+    public override int WorkTicks => 2500;
+    public override bool Wanted => base.Wanted && thing.TryGetComp<CompWalker>()?.Flat == true;
+
+    public override bool Do(DispatchVisit visit)
+    {
+        if (!visit.Use(ThingDefOf.ComponentIndustrial, 1)) return false;   // false: tried, and said so in the letter
+        thing.TryGetComp<CompWalker>()!.Charge();
+        return true;
+    }
+}
+```
+
+Give it in `Tasks` of your `DispatchTrouble`, with the component in `WorkGoods`. How the visitor comes, walks, works, is shot at and leaves is not
+yours to write.
+
+## What you can rely on
+
+- **An order that finds no place, or no courier, waits two days** and then gives up: the goodwill returns and a letter says so.
+- **Save-safe:** an order whose Def, faction or target class is gone is dropped when the save loads.
+- The sums are in `Phobos.Framework.Rules.DispatchRule` and do not touch the game.

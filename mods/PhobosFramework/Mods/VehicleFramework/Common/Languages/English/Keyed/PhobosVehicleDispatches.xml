@@ -5,4 +5,7 @@
   <PhobosDispatch_VehiclePart>The {PART} is destroyed.</PhobosDispatch_VehiclePart>
   <PhobosDispatch_VehicleCannotFly>It is too damaged to fly.</PhobosDispatch_VehicleCannotFly>
   <PhobosDispatch_VehicleBattery>The battery is too weak to start the engine: it still needs a jump-start or a charge.</PhobosDispatch_VehicleBattery>
+  <!-- What their mechanic does at one (Framework 0.454.0), beside the repairs' and services' own names. -->
+  <PhobosDispatch_TaskMend>Mend the damaged parts</PhobosDispatch_TaskMend>
+  <PhobosDispatch_TaskStart>Start the engine from their charger</PhobosDispatch_TaskStart>
 </LanguageData>

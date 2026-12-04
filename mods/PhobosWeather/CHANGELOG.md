@@ -7,7 +7,7 @@ tested in game unless an entry says the owner tested it.
 
 ## [0.1.0] - 2026-12-05 - Draft
 
-The first whole mod: a weather station of two instruments that tells the days ahead with honest odds. Not yet tested in game (rows 1641 to 1645 of the test pass). Needs D'thorga Framework 0.455.2, which does the work.
+The first whole mod: a weather station of two instruments that tells the days ahead with honest odds. Not yet tested in game (rows 1641 to 1645 of the test pass). Needs D'thorga Framework 0.456.2, which does the work.
 
 ### Added
 

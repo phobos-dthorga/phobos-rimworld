@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Dispatches;
 using Phobos.Framework.Rules;
 using RimWorld;
 using Vehicles;
@@ -28,7 +29,14 @@ public sealed class VehicleStoppage
     /// <summary>What no supplies would mend, a whole sentence each.</summary>
     public readonly List<string> Beyond = new();
 
+    /// <summary>What only work mends, a whole sentence each (Framework 0.454.0).</summary>
+    public readonly List<string> OnlyWork = new();
+
+    /// <summary>The work that gets it going, in the order it is best done (Framework 0.454.0). Nothing that needs a tuning rig.</summary>
+    public readonly List<DispatchTask> Tasks = new();
+
     readonly List<IEnumerable<(ThingDef thingDef, int count)>> needs = new();
+    readonly HashSet<string> work = new();
     readonly VehiclePawn vehicle;
     readonly CompPhobosVehicleSystems? systems;
 
@@ -59,12 +67,25 @@ public sealed class VehicleStoppage
             bool stopped = Mobility.Line(vehicle, systems.Props) is { } line && Cause(line);
             bool grounded = vehicle.CompVehicleLauncher is { } launcher && launcher.FlightSpeed <= 0f && Cause("PhobosDispatch_VehicleCannotFly".Translate().Resolve());
             if (Causes.Count > 0) DestroyedParts(stopped, grounded);
-            if (Causes.Count > 0 && systems.StartRefusal != null && systems.JumpStartNeed() != null) Beyond.Add("PhobosDispatch_VehicleBattery".Translate().Resolve());
+            // Last, what they fitted included: in the field it goes in roughly.
+            if (Causes.Count > 0 && (Tasks.OfType<DispatchTask_VehicleRepair>().Any() || DispatchTask_VehicleMend.Damaged(vehicle).Any())) Tasks.Add(new DispatchTask_VehicleMend(vehicle));
+            if (Causes.Count > 0 && systems.StartRefusal != null && systems.JumpStartNeed() != null)
+            {
+                OnlyWork.Add("PhobosDispatch_VehicleBattery".Translate().Resolve());
+                Tasks.Add(new DispatchTask_VehicleStart(vehicle));
+            }
         }
+        Fuel();
+    }
+
+    void Fuel()
+    {
         if (vehicle.CompFueledTravel is not { } fuel || !CargoRefuel.Burns(vehicle)) return;
         if (!fuel.EmptyTank && (vehicle.CompVehicleLauncher == null || fuel.Fuel > fuel.FuelCapacity * AircraftLeast)) return;
         Cause("PhobosDispatch_VehicleFuel".Translate(fuel.Props.fuelType.label.Named("FUEL")).Resolve());
         needs.Add(new[] { (fuel.Props.fuelType, UnityEngine.Mathf.CeilToInt(fuel.FuelCapacity * TankShare - fuel.Fuel)) });
+        // First: their other tasks put what they brought aboard.
+        Tasks.Insert(0, new DispatchTask_VehicleFuel(vehicle));
     }
 
     bool Cause(string text)
@@ -81,6 +102,7 @@ public sealed class VehicleStoppage
         {
             if (systems.Repairs.Pending.FirstOrDefault(r => r.Kind == RepairKind.ConditionService && r.Condition == condition) is not { } repair) return;
             if (repair.NeedsRig) Beyond.Add(systems.Repairs.NeedsLine(repair));
+            Repair(repair);
             needs.Add(repair.Options[0].Select(line => (line.def, line.count)));
             return;
         }
@@ -91,7 +113,14 @@ public sealed class VehicleStoppage
                 && System.Math.Abs(now - r.value) > FarOff)).MinBy(Worth);
         if (service == null) return;
         if (service.needsRig) Beyond.Add("PhobosVehicleSystems_RepairNeedsRig".Translate(service.label.CapitalizeFirst().Named("WORK"), VehicleFittings.RigReach.Named("CELLS")).Resolve());
+        else if (systems.States.FirstOrDefault(s => s.Def.service == service) is { } state && work.Add("service/" + state.Def.defName)) Tasks.Add(new DispatchTask_VehicleService(vehicle, state.Def, service));
         needs.Add(service.SuppliesNow.Select(supply => (supply.thingDef, supply.count)));
+    }
+
+    /// <summary>A repair a mechanic could do here.</summary>
+    void Repair(RepairWork repair)
+    {
+        if (!repair.NeedsRig && FittingRule.SkilledEnough(DispatchRule.VisitorSkill, repair.MinSkill) && work.Add(repair.Key)) Tasks.Add(new DispatchTask_VehicleRepair(vehicle, repair));
     }
 
     IEnumerable<ServiceSpec> Services() => systems!.States.Where(systems.IsEnabled).Select(s => s.Def.service).OfType<ServiceSpec>();
@@ -106,7 +135,9 @@ public sealed class VehicleStoppage
             if (repair.Kind != RepairKind.ReplacePart || repair.Part is not { } part) continue;
             bool needed = systems.Repairs.NoteFor(part) != null || stopped && Serves(part, VehicleStatDefOf.MoveSpeed)
                 || vehicle.CompVehicleLauncher != null && (grounded && Serves(part, VehicleStatDefOf.FlightSpeed) || Serves(part, VehicleStatDefOf.FlightControl));
-            if (!needed || systems.Repairs.PaidBySubstitute(repair)) continue;
+            if (!needed) continue;
+            Repair(repair);
+            if (systems.Repairs.PaidBySubstitute(repair)) continue;
             Cause("PhobosDispatch_VehiclePart".Translate(part.props.label.Named("PART")).Resolve());
             needs.Add(repair.Options[0].Select(line => (line.def, line.count)));
         }

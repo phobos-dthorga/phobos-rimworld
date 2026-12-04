@@ -38,6 +38,27 @@ public sealed class JobWait
 
 public static class JobWaitToils
 {
+    /// <summary>The game's bar over whoever does this step, of any faction (Framework 0.454.0): its own toil draws one over the player's people alone. It shows however far out the camera is.</summary>
+    public static Toil WithBarForAnyone(this Toil toil, System.Func<float> progress)
+    {
+        Effecter? bar = null;
+        toil.AddPreTickIntervalAction(_ =>
+        {
+            bar ??= EffecterDefOf.ProgressBar.Spawn();
+            bar.EffectTick(toil.actor, TargetInfo.Invalid);
+            if (((SubEffecter_ProgressBar)bar.children[0]).mote is not { } mote) return;
+            mote.progress = UnityEngine.Mathf.Clamp01(progress());
+            mote.offsetZ = -0.5f;
+            mote.alwaysShow = true;
+        });
+        toil.AddFinishAction(() =>
+        {
+            bar?.Cleanup();
+            bar = null;
+        });
+        return toil;
+    }
+
     /// <summary>The game's bar over the colonist while this step waits. It shows however far out the camera is: a wait is what a player looks
     /// for from far away, where the game's bars for ordinary work show only up close.</summary>
     public static Toil WithWaitBar(this Toil toil, JobWait wait) => toil.WithProgressBar(TargetIndex.None, () => wait.Share, alwaysShow: true);

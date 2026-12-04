@@ -22,9 +22,15 @@ public sealed record DispatchOffer(PhobosDispatchDef Def, DispatchAsk Ask, strin
     /// <summary>The line to choose, with this price where it names one.</summary>
     public string Option(int goodwill) => Label.Formatted(goodwill.Named("GOODWILL")).Resolve();
 
+    /// <summary>Who would come to do the work, where somebody would (Framework 0.454.0).</summary>
+    public DispatchVisitPlan? Visit { get; init; }
+
     /// <summary>What it would bring, in words (Framework 0.453.0): as it is asked for, and as it is read back.</summary>
     public string Says => Def.Worker.What(Key, Goods);
 }
+
+/// <summary>Somebody who would come to do the work: what they would do, their part of the price, and whether they would land among enemies.</summary>
+public sealed record DispatchVisitPlan(List<DispatchTask> Tasks, int Goodwill, bool LandAnyway);
 
 /// <summary>A page of a call: what the line that opens it says, why it is refused, or null; and what it says and offers, or the pages it leads on to.</summary>
 public sealed record DispatchPage(PhobosDispatchDef Def, DispatchAsk Ask)
@@ -43,7 +49,9 @@ public sealed record DispatchPage(PhobosDispatchDef Def, DispatchAsk Ask)
 
     /// <summary>What they say once it is asked for.</summary>
     public string Sent(DispatchOffer offer) =>
-        Def.sentText.Formatted(Ask.Sender.Name.Named("FACTION"), (offer.Target.Label ?? "").Named("THING")).Resolve() + offer.Target.Hint();
+        (offer.Visit != null
+            ? "PhobosDispatch_VisitSent".Translate(Ask.Sender.Name.Named("FACTION"), (offer.Target.Label ?? "").Named("THING")).Resolve()
+            : Def.sentText.Formatted(Ask.Sender.Name.Named("FACTION"), (offer.Target.Label ?? "").Named("THING")).Resolve()) + offer.Target.Hint();
 }
 
 /// <summary>What each faction would send, for whatever shows it (Framework 0.448.0). Worked out only as it is asked for; nothing is kept.</summary>
@@ -81,7 +89,8 @@ public abstract class DispatchWorker
         int[] heard = DispatchRule.Misheard(counts, Rand.Value, Rand.Value);
         if (heard.SequenceEqual(counts)) return offer;
         List<ThingDefCountClass> goods = offer.Goods.Select((g, i) => new ThingDefCountClass(g.thingDef, heard[i]) { stuff = g.stuff }).Where(g => g.count > 0).ToList();
-        return offer with { Goods = goods, Goodwill = def.Price(goods, offer.Ask.Sender, offer.Ask.Receiver) };
+        int less = def.Price(offer.Goods, offer.Ask.Sender, offer.Ask.Receiver) - def.Price(goods, offer.Ask.Sender, offer.Ask.Receiver);
+        return offer with { Goods = goods, Goodwill = offer.Goodwill - less };
     }
 
     protected static IEnumerable<string> Say(List<ThingDefCountClass> goods) => goods.Select(g => g.LabelCap.ToString());

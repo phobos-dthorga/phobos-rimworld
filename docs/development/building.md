@@ -130,9 +130,9 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 22 | 4 | 1 | 0 |
+| `PhobosFramework` | 23 | 4 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 126 | 18 | 0 | 0 |
+| `PhobosFramework.Vehicles` | 125 | 18 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -209,7 +209,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 22 patched methods, 4 by name</summary>
+<details><summary><code>PhobosFramework</code>: 23 patched methods, 4 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -221,6 +221,7 @@ Every HarmonyPatch attribute was read.
 | `Dialog_Trade.SetupPlayerCaravanVariables` | prefix | `Trade/RemoteTrader.cs` |
 | `FactionDialogMaker.FactionDialogFor` | postfix | `Dispatches/DispatchConsole.cs` |
 | `FireUtility.GetEffectiveVacuumForFire` | postfix | `Gases/BadAirPatches.cs` |
+| `GravshipUtility.PreLaunchConfirmation` | postfix | `Dispatches/GravshipLaunchNotes.cs` |
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
 | `MusicManagerPlay.ChooseNextSong` | prefix | `Sounds/SongChoiceGuard.cs` |
 | `Pawn_ApparelTracker.Wear` | prefix | `Items/StackedApparel.cs` |
@@ -240,7 +241,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 126 patched methods, 18 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 125 patched methods, 18 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -288,7 +289,6 @@ Every HarmonyPatch attribute was read.
 | `GenLeaving.DoLeavingsFor` | prefix | `Service/UnderlayRefunds.cs` |
 | `GenRecipe.MakeRecipeProducts` | postfix | `SetOut/PasteBake.cs` |
 | `GravshipPlacementUtility.PlaceGravshipInMap` | postfix | `Service/GravshipLandingAlignment.cs` |
-| `GravshipUtility.PreLaunchConfirmation` | postfix | `Service/GravshipLaunchWarning.cs` |
 | `IncidentWorker_Ambush.TryExecuteWorker` | prefix | `Service/RoadDangers.cs` |
 | `ITab_Vehicle_Upgrades.DrawButtons` | prefix | `Service/UpgradeResearch.cs` |
 | `ITab_Vehicle_Upgrades.DrawGrid` | prefix | `Presentation/UpgradeTabScroll.cs` |

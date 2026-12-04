@@ -3674,11 +3674,24 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     public bool CompleteService(Pawn mechanic)
     {
         SystemState? state = ReadyService();
-        ServiceSpec? service = state?.Def.service;
-        if (state == null || service == null) return false;
+        if (state?.Def.service == null) return false;
         float water = ServiceWater(state);
         if (water > 0f && !VehicleWater.TryDraw(Vehicle, water)) return false;
-        ThingOwner cargo = Vehicle.inventory.innerContainer;
+        return FinishService(state, mechanic, mechanic.LabelShort);
+    }
+
+    /// <summary>One system's service by somebody another faction sent (Framework 0.454.0), due or not, with its supplies aboard. They bring their own water. False when it cannot be done
+    /// here.</summary>
+    public bool CompleteServiceByHelper(string system, string helper)
+    {
+        UpdateNow();
+        SystemState? state = states?.Find(s => s.Def.defName == system && Enabled(s));
+        return state?.Def.service != null && SuppliesAboard(state) && !WaitsForRig(state) && FinishService(state, null, helper);
+    }
+
+    bool FinishService(SystemState state, Pawn? mechanic, string name)
+    {
+        ServiceSpec service = state.Def.service!;
         foreach (ThingDefCountClass supply in service.SuppliesNow) TakeFromCargo(supply.thingDef, supply.count);
         // Seen in play (Framework 0.301.0, row 37): a service that takes kits or raw materials, done with whichever the colony's choice says.
         if (service.rawSupplies.Count > 0) Seen.Note("vehicles.service-kit-used", Vehicle, service.label, GameComponent_PhobosServiceKits.RawAccepted ? "raw" : "kit");
@@ -3704,7 +3717,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         Conditions.ClearBy(service);
         servicedThisRequest.Add(state.Def.defName);
         RecordEvent(VehicleEventKind.Service, state.Def.defName);
-        VehicleStory.Repaired(this, mechanic, mechanic.LabelShort, service.label, service: true);
+        VehicleStory.Repaired(this, mechanic, name, service.label, service: true);
         if (service.needsRig) Seen.Note("vehicles.rig-service-done", Vehicle, service.label);
         if (serviceRequested && !Props.systems.Any(s => s.def.service != null && !servicedThisRequest.Contains(s.def.defName)
                                                          && !VehicleSystemsMod.Settings.disabledSystems.Contains(s.def.defName)))
@@ -3715,7 +3728,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         UpdateNow();
         if (Vehicle.Faction == Faction.OfPlayer)
         {
-            Messages.Message("PhobosVehicleSystems_Serviced".Translate(mechanic.LabelShort.Named("MECHANIC"), Vehicle.LabelShort.Named("VEHICLE"),
+            Messages.Message("PhobosVehicleSystems_Serviced".Translate(name.Named("MECHANIC"), Vehicle.LabelShort.Named("VEHICLE"),
                 service.label.Named("SERVICE")), Vehicle, MessageTypeDefOf.TaskCompletion);
         }
         return true;

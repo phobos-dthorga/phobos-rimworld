@@ -20,13 +20,25 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
-## [0.455.2] - 2026-12-05 - Draft
+## [0.456.2] - 2026-12-05 - Draft
 
 A weather screen minds a heater beside it. Not yet tested in game (row 1642 of the test pass). The small mod with the two instruments, D'thorga Weather 0.1.0, is now whole, so the weather station of 0.451.0 now shows in a game that has it, with its two settings.
 
 ### Fixed
 
 - **A heater or a cooler near a weather screen spoils what it reads**, as a campfire, a torch or a stove does. They warm the air by another part of the game and were not noticed.
+
+## [0.456.0] - 2026-12-05 - Draft
+
+The mechanic another faction sends can come to a convoy on the road. Not yet tested in game (rows 1638 to 1640 of the test pass). **No setting is new or changed.**
+
+### Added
+
+- **Send a mechanic to a convoy on the road**: they meet it where it stands and do one thing after another, for the same price as anywhere else. The convoy's own text names the work in hand and the time left. If the convoy moves on first, what is done stays done, and a letter says what is left.
+
+### For modders
+
+- **What other factions send has a page of its own**, with a whole example of a task: docs/modding/dispatches.md. A PhobosCarrierDef can go to the road.
 
 ## [0.455.1] - 2026-12-05 - Draft
 
@@ -61,6 +73,23 @@ Power lines across the world map: the first of two parts, on the owner's word. E
 ### For modders
 
 - **Your own far places can take power from a line**, and another wire is a few lines of XML. Whether a caravan stands or travels, and sending it on, is asked in one place for caravans on foot and convoys alike. See docs/framework-modding.md.
+
+## [0.454.0] - 2026-12-05 - Draft
+
+A faction can send a mechanic to something of yours that is stuck. Not yet tested in game (rows 1619 and 1626 to 1637 of the test pass). **One setting is new**: **A mechanic may land and work beside it** (General page, under **Other factions can be asked to help with a breakdown**), on to start.
+
+### Added
+
+- **Send a mechanic**, beside **Send the parts**, on a call for help: somebody lands near, gets out, walks over, does the work with a bar over them, and leaves. It costs 10 goodwill more. They mend breakdowns and fill the tanks of a gravship; on a vehicle or aircraft they fill the tank, replace destroyed parts, do a service that stops it, mend badly damaged parts and start a flat battery.
+- **What lacks no parts, only work, can be helped too**: a flat battery, or damage that stops a vehicle.
+- **They come in their faction's own helicopter**, or a shuttle, or on foot where nothing can land. The shuttle needs no expansion, and goes to a ship's open deck in orbit.
+- **They are real visitors**: they can be shot, fall and be treated. If what they came in is destroyed, it costs 15 goodwill more.
+- **With enemies near, the call warns you and you choose**: they land all the same for more goodwill, or only the parts come. If the enemies come later, the parts come alone and the mechanic's part of the price returns.
+- **A gravship's launch window names a mechanic who is still aboard.**
+
+### For modders
+
+- **Work for a visitor is one class**, a DispatchTask, and a way for people to come is a PhobosCarrierDef. PlaceDanger says whether a spot is dangerous for a faction, and GravshipLaunchNotes adds a paragraph to the window before a gravship launches. See docs/framework-modding.md.
 
 ## [0.453.0] - 2026-12-05 - Draft
 

@@ -7,7 +7,8 @@ gravship, a vehicle, an aircraft or a convoy that cannot go on. With **D'thorga 
 
 - **Any comms console will do**, a gravship's own too. A gravship needs no vehicles and no radio of ours.
 - **It costs goodwill, never silver.** The price is shown before you choose.
-- **They bring the parts; your people do the work.** Keep somebody who can do construction work for a breakdown, and a hauler for fuel.
+- **Two ways to be helped.** They send the parts and your people do the work, or they **send a mechanic**, who costs more and does it for you.
+- **With the parts alone**, keep somebody who can do construction work for a breakdown, and a hauler for fuel.
 - **Parts you already have on that map are not brought.** Parts you have **forbidden** do not count as yours, so unforbid them first.
 - **Everything in this chapter is not yet tested in game.**
 
@@ -39,8 +40,8 @@ something they can bring would help.
 | **A destroyed part** of its machinery, such as an engine, a starter or a fuel pump | What replacing it costs: the part, or its materials |
 | **A blocked or run-down system** that a service puts right | What that service takes |
 | **No fuel**; for an aircraft, a tenth of a tank or less | Half a tank |
-| **A battery too weak to start the engine** | Nothing: it needs a **jump-start** or a charge. The call says so |
-| **Parts that are only damaged** | Nothing: your people repair those for free |
+| **A battery too weak to start the engine** | Nothing: a [mechanic](#a-mechanic-who-comes-and-does-it) starts it, or it needs a **jump-start** or a charge |
+| **Parts that are only damaged** | Nothing: your people repair those for free, or a mechanic does |
 | **Work for the dyno bay** | The parts, and the call says that the work waits for the bay |
 
 - **They bring what stops it, and the destroyed parts with it.** Worn tyres and other work that can wait are left out.
@@ -49,12 +50,34 @@ something they can bring would help.
 - **On the road they go straight into the convoy's cargo**, and its people repair there as they do with supplies of their own.
 - **Parts cost what they are worth.** A gas turbine is about 31 goodwill, and two reach the most there is, 40.
 
+## A mechanic who comes and does it
+
+**Send a mechanic** is the dearer offer on the same page, which lists what they would do. They bring what the work takes, land near, get
+out, walk over and work through it one thing at a time, then leave the way they came. A letter says what was done and what was not.
+
+- **They come** in their own helicopter (with Vehicle Framework), or a shuttle. **Keep some open ground within about 20 cells.** With none, they walk in
+  from the map's edge.
+- **They mend what stops it, and nothing else**: breakdowns and fuel on a gravship; on a vehicle the tank, destroyed and badly damaged parts, a
+  service, and a flat battery. Work for the dyno bay still waits for the bay.
+- **If only work is needed**, they are the only offer.
+- **They can be shot, fall, and be treated** like any visitor. Treated in time, they go on. Their ride waits about six hours for somebody who
+  fell, then leaves without them.
+- **With enemies near, the page warns you first.** **Send a mechanic all the same** costs more, and they land among them. If the enemies come
+  only after the call, they do not land: the parts come down alone, and the mechanic's part of the price returns.
+- **If what they came in is destroyed, it costs you 15 goodwill more.**
+- **In orbit** they need open deck for the shuttle, 5 by 3 cells, that your people can walk to.
+- **Before you launch a gravship**, the window names a mechanic who is still aboard, so you don't carry them off by accident.
+- **If you mend it first**, they turn back and half the goodwill returns.
+- **For a convoy on the road** nobody is seen: they meet it, and the convoy's own text names the work and the time left. **Keep it where it is** until
+  they are done; if it moves on, what is done stays done.
+
 ## What it costs, and how long it takes
 
 | | |
 | --- | --- |
 | **Price** | A point of goodwill for each 50 silver the parts are worth: 5 at the least, 40 at the most |
-| **From an ally** | Three quarters of that |
+| **A mechanic** | 10 more than what they bring; 20 more to land among enemies |
+| **From an ally** | Three quarters of all that |
 | **Time** | An hour to set out and a while for the distance from their nearest town: 2 hours at the least, 12 at the most. A ship in orbit always takes 12 |
 | **How often** | Once a day for each faction, apart from supply drops, and one help at a time for each ship or vehicle |
 
@@ -91,10 +114,14 @@ vehicle's radio, a hand-held or a convoy on the road. The same lines are on the 
 goodwill, once a day for each ally. How it comes down is the same as above, but at your drop zone marker or trade drop spot. More is in
 [aircraft and sling loads](aircraft-and-sling-loads.md#supply-drops-from-allies).
 
-## The setting
+## The settings
 
-**Other factions can be asked to help with a breakdown** is on the General page of **D'thorga Framework**'s settings, under **Other
-factions**, and starts **on**. Off, the offer does not appear, and help already on its way still comes. Supply drops are not part of it.
+Both are on the General page of **D'thorga Framework**'s settings, under **Other factions**.
+
+| Setting | What it does | To start |
+| --- | --- | --- |
+| **Other factions can be asked to help with a breakdown** | Off, the offer does not appear, and help already on its way still comes. Supply drops are not part of it | On |
+| **A mechanic may land and work beside it** (under it) | Off, they only bring the parts. Somebody already here finishes | On |
 
 ## Tested in game
 

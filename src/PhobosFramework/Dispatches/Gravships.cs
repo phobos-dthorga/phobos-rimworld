@@ -51,18 +51,26 @@ public sealed class DispatchTroubleSource_Gravship : DispatchTroubleSource
         }
         foreach (Building part in broken) causes.Add("PhobosDispatch_GravshipBroken".Translate(part.LabelNoCount.Named("PART")).Resolve());
         if (broken.Count > 0) needs.Add(new ThingDefCountClass(ThingDefOf.ComponentIndustrial, broken.Count + SpareComponents));
-        Fuel(engine, parts, causes, needs);
+        var tasks = new List<DispatchTask>();
+        (ThingDef Fuel, int Count)? fuel = Fuel(engine, parts, causes, needs);
+        if (fuel is { } wanted) tasks.Add(new DispatchTask_GravshipFuel(engine, wanted.Fuel, wanted.Count));
+        tasks.AddRange(broken.Select(b => new DispatchTask_Breakdown(b)));
         foreach (Thing part in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
         {
             if (part.Faction != Faction.OfPlayer && OnShip(engine, part))
                 beyond.Add("PhobosDispatch_GravshipUnclaimed".Translate(part.LabelNoCount.Named("PART")).Resolve());
         }
         if (causes.Count == 0) return null;
-        return new DispatchTrouble(engine, DispatchTarget_Thing.NameOf(engine), causes, DispatchTroubles.Lacking(map, needs), beyond);
+        return new DispatchTrouble(engine, DispatchTarget_Thing.NameOf(engine), causes, DispatchTroubles.Lacking(map, needs), beyond)
+        {
+            Tasks = tasks,
+            // Somebody who knows the work needs no component to spare.
+            WorkGoods = needs.Select(n => n.thingDef == ThingDefOf.ComponentIndustrial && broken.Count > 0 ? new ThingDefCountClass(n.thingDef, broken.Count) : new ThingDefCountClass(n.thingDef, n.count)).ToList(),
+        };
     }
 
     /// <summary>Whether it is a ship's part on this ship, by the game's own rule: some need only a deck that reaches the engine's.</summary>
-    static bool OnShip(Building_GravEngine engine, Thing part) =>
+    internal static bool OnShip(Building_GravEngine engine, Thing part) =>
         part.DefComp<CompGravshipFacility>() is { } facility
         && (engine.OnValidSubstructure(part) || facility.Props.onlyRequiresLooseConnection && engine.LooselyConnectedToGravEngine(part));
 
@@ -73,18 +81,89 @@ public sealed class DispatchTroubleSource_Gravship : DispatchTroubleSource
     static bool Blocked(Building part) => part.DefComp<CompGravshipThruster>() is { Blocked: true };
 
     /// <summary>Fuel for a ship with less than any flight costs: what brings its tanks up to a short flight, and no more than goes into them.</summary>
-    static void Fuel(Building_GravEngine engine, List<Building> parts, List<string> causes, List<ThingDefCountClass> needs)
+    static (ThingDef Fuel, int Count)? Fuel(Building_GravEngine engine, List<Building> parts, List<string> causes, List<ThingDefCountClass> needs)
     {
         List<GravshipTank> tanks = parts.Select(GravshipTank.Of).Where(t => t != null).Select(t => t!.Value).ToList();
-        if (tanks.Count == 0) return;
+        if (tanks.Count == 0) return null;
         float use = engine.FuelUseageFactor;
         float tiles = tanks.Sum(t => t.Held / (t.PerTile * use));
-        if (tiles >= LeastTiles) return;
+        if (tiles >= LeastTiles) return null;
         // A ship with tanks of more than one fuel is brought the one it has most room for.
         IGrouping<ThingDef, GravshipTank> kind = tanks.GroupBy(t => t.Fuel).MaxBy(g => g.Sum(t => t.Room / t.PerTile))!;
         float units = Mathf.Min((BringTiles - tiles) * kind.First().PerTile * use, kind.Sum(t => t.Room));
         int count = Mathf.CeilToInt(units / kind.First().PerItem);
         causes.Add("PhobosDispatch_GravshipFuel".Translate(Mathf.FloorToInt(tiles).Named("TILES"), kind.Key.label.Named("FUEL")).Resolve());
-        if (count > 0) needs.Add(new ThingDefCountClass(kind.Key, count));
+        if (count <= 0) return null;
+        needs.Add(new ThingDefCountClass(kind.Key, count));
+        return (kind.Key, count);
+    }
+}
+
+/// <summary>A building that broke down is put right with a component (Framework 0.454.0), as the game's own repair does, without its chance to fail.</summary>
+public sealed class DispatchTask_Breakdown : DispatchTask
+{
+    public DispatchTask_Breakdown() { }
+
+    public DispatchTask_Breakdown(Thing part) => thing = part;
+
+    CompBreakdownable? Comp => thing is ThingWithComps with ? with.DefComp<CompBreakdownable>() : null;
+
+    public override string Label => "PhobosDispatch_TaskBreakdown".Translate((thing?.LabelNoCount ?? "").Named("PART")).Resolve();
+
+    public override bool Wanted => thing is { Spawned: true } && Comp is { BrokenDown: true };
+
+    public override bool Do(DispatchVisit visit)
+    {
+        if (!visit.Use(ThingDefOf.ComponentIndustrial, 1)) return false;
+        Comp!.Notify_Repaired();
+        return true;
+    }
+}
+
+/// <summary>Fuel they brought goes into a gravship's tanks (Framework 0.454.0).</summary>
+public sealed class DispatchTask_GravshipFuel : DispatchTask
+{
+    ThingDef? fuel;
+    int count;
+
+    public DispatchTask_GravshipFuel() { }
+
+    public DispatchTask_GravshipFuel(Building_GravEngine engine, ThingDef fuel, int count)
+    {
+        thing = engine;
+        this.fuel = fuel;
+        this.count = count;
+    }
+
+    public override string Label => "PhobosDispatch_TaskFuel".Translate((fuel?.label ?? "").Named("FUEL")).Resolve();
+
+    public override bool Wanted => thing is { Spawned: true } && fuel != null && Tanks().Any();
+
+    IEnumerable<(ThingWithComps Thing, GravshipTank Tank)> Tanks()
+    {
+        if (thing is not Building_GravEngine { Map: { } map } engine) yield break;
+        foreach (Building building in map.listerBuildings.allBuildingsColonist)
+            if (DispatchTroubleSource_Gravship.OnShip(engine, building) && GravshipTank.Of(building) is { Room: >= 1f } tank && tank.Fuel == fuel) yield return (building, tank);
+    }
+
+    /// <summary>As much as was brought and goes in: what the tanks took meanwhile from somebody else stays over, and is put down.</summary>
+    public override bool Do(DispatchVisit visit)
+    {
+        int left = Mathf.Min(count, visit.Goods.Where(g => g.thingDef == fuel).Sum(g => g.count)), poured = 0;
+        foreach ((ThingWithComps at, GravshipTank tank) in Tanks().ToList())
+        {
+            int items = Mathf.Min(left - poured, Mathf.CeilToInt(tank.Room / tank.PerItem));
+            if (items <= 0) continue;
+            GravshipTank.Fill(at, Mathf.Min(tank.Room, items * tank.PerItem));
+            poured += items;
+        }
+        return poured > 0 && visit.Use(fuel!, poured);
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Defs.Look(ref fuel, "fuel");
+        Scribe_Values.Look(ref count, "count");
     }
 }

@@ -32,7 +32,12 @@ public sealed class DispatchTroubleSource_Vehicles : DispatchTroubleSource
     {
         if (VehicleStoppage.Of(vehicle) is not { } stoppage) return null;
         // Less what is aboard already; on a map, less what lies there too.
-        IEnumerable<ThingDefCountClass> lacking = stoppage.Lacking().Select(n => new ThingDefCountClass(n.def, n.count));
-        return new DispatchTrouble(vehicle, DispatchTarget_Thing.NameOf(vehicle), stoppage.Causes, DispatchTroubles.Lacking(vehicle.Spawned ? vehicle.Map : null, lacking), stoppage.Beyond);
+        List<ThingDefCountClass> lacking = stoppage.Lacking().Select(n => new ThingDefCountClass(n.def, n.count)).ToList();
+        return new DispatchTrouble(vehicle, DispatchTarget_Thing.NameOf(vehicle), stoppage.Causes, DispatchTroubles.Lacking(vehicle.Spawned ? vehicle.Map : null, lacking), stoppage.Beyond)
+        {
+            Tasks = stoppage.Tasks,
+            WorkGoods = lacking,
+            OnlyWork = stoppage.OnlyWork,
+        };
     }
 }

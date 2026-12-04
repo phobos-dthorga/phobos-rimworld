@@ -1,4 +1,5 @@
 using Phobos.Framework.Debug;
+using Phobos.Framework.Dispatches;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Skills;
@@ -118,6 +119,8 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
             if (goal.Valid && goal != caravan.Tile && Phobos.Framework.WorldMap.WorldSeasons.ForecastLine(goal) is { } there) lines.Add(there);
             // Framework 0.317.0 (EM30, EM34): the running survey and the water bore, each on its own line.
             lines.AddRange(RoadWork.InspectLines(caravan));
+            // Framework 0.456.0: the people another faction sent, at work on it.
+            if (DispatchVisits.On(caravan)?.RoadLine is { } helping) lines.Add(helping);
         }
         // Framework 0.407.0: waiting for its order by radio, or driving by one.
         if (RoadOrders.InspectLine(this) is { } order) lines.Add(order);

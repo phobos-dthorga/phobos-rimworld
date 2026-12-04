@@ -85,6 +85,8 @@ public class FrameworkSettings : ModSettings
     /// <summary>Other factions can be asked to help with a breakdown (Dispatches/; the owner's wish of 4 Dec 2026, docs/development/faction-dispatches.md). On by default: graded
     /// low, as it costs goodwill only by the player's own choice with the price shown.</summary>
     public bool rescues = true;
+    /// <summary>Whether a faction asked to help with a breakdown may send somebody who lands and works beside it (0.454.0).</summary>
+    public bool rescueMechanics = true;
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
@@ -171,6 +173,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref flareUps, "PhobosFramework_FlareUps", true);
         Scribe_Values.Look(ref quickCompLookups, "PhobosFramework_QuickCompLookups", true);
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
+        Scribe_Values.Look(ref rescueMechanics, "PhobosFramework_RescueMechanics", true);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
@@ -192,7 +195,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.455.2";
+    public const string ModVersion = "0.456.2";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -207,6 +210,7 @@ public class FrameworkMod : SettingsBookMod
         AddSettingsPages();
         Settings = GetSettings<FrameworkSettings>();
         Patching.PatchFlags.Register("PhobosFramework.rescues", () => Settings.rescues);
+        Patching.PatchFlags.Register("PhobosFramework.rescueMechanics", () => Settings.rescueMechanics);
         // Framework 0.205.0: the core's own patches, each standing down by itself where it is not wanted (the Architect's sub-tabs when
         // another mod lists them; the loop watch while its setting is off).
         HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(FrameworkMod).Assembly, LogPrefix);
@@ -317,6 +321,9 @@ public class FrameworkMod : SettingsBookMod
         const string rescues = "other factions can be asked to help with a breakdown";
         if (Settings.rescues) report.On(rescues);
         else report.Off(rescues, "setting");
+        const string mechanics = "a mechanic may land and work beside a breakdown";
+        if (Settings.rescues && Settings.rescueMechanics) report.On(mechanics);
+        else report.Off(mechanics, "setting");
         const string callHome = "drones called home while their power covers the walk";
         if (Settings.recallInTime) report.On(callHome + ": " + drones);
         else report.Off(callHome, "setting");
@@ -405,6 +412,12 @@ public class FrameworkMod : SettingsBookMod
 
         list.Section("PhobosFramework_SectionDispatches".Translate());
         list.Check("PhobosFramework_SettingRescues".Translate(), ref s.rescues, Defaults.rescues, "PhobosFramework_SettingRescuesDesc".Translate());
+        if (s.rescues)
+        {
+            list.Indent();
+            list.Check("PhobosFramework_SettingRescueMechanics".Translate(), ref s.rescueMechanics, Defaults.rescueMechanics, "PhobosFramework_SettingRescueMechanicsDesc".Translate());
+            list.Outdent();
+        }
 
         list.Section("PhobosFramework_SectionPowerLines".Translate());
         list.Check("PhobosFramework_SettingPowerLinesWear".Translate(), ref s.powerLinesWear, Defaults.powerLinesWear, "PhobosFramework_SettingPowerLinesWearDesc".Translate());

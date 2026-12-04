@@ -222,6 +222,26 @@
     "1622": ["radio.dispatch-misheard"],
     "1623": ["radio.dispatch-favour"],
     "1624": [{"key": "radio.favour", "variant": "restored"}],
+    "1626": {"parts": {
+      "they came": ["dispatch.visit"],
+      "one piece of work done": [{"key": "dispatch.task", "variant": "DispatchTask_VehicleRepair"}]
+    }},
+    "1627": {"parts": {
+      "a breakdown mended": [{"key": "dispatch.task", "variant": "DispatchTask_Breakdown"}],
+      "the tanks filled": [{"key": "dispatch.task", "variant": "DispatchTask_GravshipFuel"}]
+    }},
+    "1628": {"parts": {
+      "started from their charger": [{"key": "dispatch.task", "variant": "DispatchTask_VehicleStart"}],
+      "damage mended": [{"key": "dispatch.task", "variant": "DispatchTask_VehicleMend"}]
+    }},
+    "1630": [{"key": "dispatch.asked", "variant": "MechanicAnyway"}],
+    "1631": {"parts": {"the parts came alone": [{"key": "dispatch.goods-instead", "variant": "danger"}]}},
+    "1632": [{"key": "dispatch.visit", "variant": "PhobosCarrier_OnFoot"}],
+    "1633": {"parts": {"their ride destroyed": ["dispatch.ride-lost"]}},
+    "1634": {"parts": {"named as the ship launches": ["dispatch.visitor-aboard"]}},
+    "1635": [{"key": "dispatch.turned-back", "variant": "not-needed"}],
+    "1638": [{"key": "dispatch.visit", "variant": "PhobosCarrier_Road"}],
+    "1639": ["dispatch.road-left"],
     "1705": [{"key": "radio.radar-job", "variant": "Bands"}],
     "1706": [{"key": "radio.radar-bands-page", "expect": {"places": ">= 1"}}],
     "1709": [{"key": "radio.radar-bands-map", "expect": {"lines": ">= 1"}}],

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Somebody a faction sends to work at a place (Framework 0.454.0; docs/development/faction-dispatches.md, FD10): how they come and go, and what keeps them at it.
+  -->
+  <Phobos.Framework.Dispatches.PhobosCarrierDef>
+    <defName>PhobosCarrier_Shuttle</defName>
+    <label>shuttle</label>
+    <description>A shuttle that lands near the work, waits, and leaves with whoever came in it. It goes to a ship's open deck in orbit too.</description>
+    <workerClass>Phobos.Framework.Dispatches.DispatchCarrier_Shuttle</workerClass>
+    <order>500</order>
+    <ground>true</ground>
+    <space>true</space>
+    <arrivalText>Their shuttle is coming in to land.</arrivalText>
+  </Phobos.Framework.Dispatches.PhobosCarrierDef>
+
+  <Phobos.Framework.Dispatches.PhobosCarrierDef>
+    <defName>PhobosCarrier_OnFoot</defName>
+    <label>on foot</label>
+    <description>From the map's edge on foot, where nothing can land near the work.</description>
+    <workerClass>Phobos.Framework.Dispatches.DispatchCarrier_OnFoot</workerClass>
+    <order>900</order>
+    <ground>true</ground>
+    <arrivalText>There is no room to land, so they are walking in.</arrivalText>
+  </Phobos.Framework.Dispatches.PhobosCarrierDef>
+
+  <JobDef>
+    <defName>PhobosDispatch_Work</defName>
+    <driverClass>Phobos.Framework.Dispatches.JobDriver_PhobosDispatchWork</driverClass>
+    <reportString>helping with TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosDispatch_Board</defName>
+    <driverClass>Phobos.Framework.Dispatches.JobDriver_PhobosDispatchBoard</driverClass>
+    <reportString>going back to TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <DutyDef>
+    <defName>PhobosDispatch_Visit</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="Phobos.Framework.Dispatches.JobGiver_PhobosDispatchVisit" />
+        <!-- With no way to their work or their ride for now. -->
+        <li Class="JobGiver_WanderAnywhere">
+          <maxDanger>Deadly</maxDanger>
+          <locomotionUrgency>Walk</locomotionUrgency>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- The base game's shuttle picture and sounds, with none of the machinery of the one that needs an expansion. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosDispatch_Shuttle</defName>
+    <label>helpers' shuttle</label>
+    <description>A small shuttle that brought somebody here to help. It waits for them, and leaves when they are done.</description>
+    <thingClass>Phobos.Framework.Dispatches.Building_PhobosDispatchShuttle</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <pathCost>50</pathCost>
+    <blockWind>true</blockWind>
+    <fillPercent>1</fillPercent>
+    <size>(5,3)</size>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Misc/Shuttle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6,3)</drawSize>
+      <color>(162,164,149)</color>
+      <shadowData>
+        <volume>(4.1, 1.0, 1.8)</volume>
+        <offset>(0, 0, -0.1)</offset>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <canOverlapZones>true</canOverlapZones>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <killedLeavings>
+      <ChunkSlagSteel>4</ChunkSlagSteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </killedLeavings>
+    <bringAlongOnGravship>false</bringAlongOnGravship>
+    <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <repairEffect>ConstructMetal</repairEffect>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="ShuttleSkyfallerBase">
+    <defName>PhobosDispatch_ShuttleIncoming</defName>
+    <label>helpers' shuttle (incoming)</label>
+    <skyfaller>
+      <anticipationSound>Shuttle_Landing</anticipationSound>
+      <anticipationSoundTicks>250</anticipationSoundTicks>
+      <ticksToImpactRange>200~250</ticksToImpactRange>
+      <angleCurve>
+        <points>
+          <li>(0,-60)</li>
+          <li>(1,-90)</li>
+        </points>
+      </angleCurve>
+      <rotationCurve>
+        <points>
+          <li>(0,30)</li>
+          <li>(0.5,5)</li>
+          <li>(0.9,-5)</li>
+          <li>(0.95,0)</li>
+        </points>
+      </rotationCurve>
+      <zPositionCurve>
+        <points>
+          <li>(0.95,2.5)</li>
+          <li>(1,0)</li>
+        </points>
+      </zPositionCurve>
+      <speedCurve>
+        <points>
+          <li>(0.6,0.6)</li>
+          <li>(0.95,0.1)</li>
+        </points>
+      </speedCurve>
+    </skyfaller>
+  </ThingDef>
+
+  <ThingDef ParentName="ShuttleSkyfallerBase">
+    <defName>PhobosDispatch_ShuttleLeaving</defName>
+    <label>helpers' shuttle (leaving)</label>
+    <skyfaller>
+      <reversed>true</reversed>
+      <anticipationSound>Shuttle_Leaving</anticipationSound>
+      <anticipationSoundTicks>-10</anticipationSoundTicks>
+      <ticksToImpactRange>-40~-15</ticksToImpactRange>
+      <moteSpawnTime>0.05</moteSpawnTime>
+      <angleCurve>
+        <points>
+          <li>(0,90)</li>
+          <li>(1,70)</li>
+        </points>
+      </angleCurve>
+      <rotationCurve>
+        <points>
+          <li>(0,0)</li>
+          <li>(0.15,10)</li>
+          <li>(0.5,-5)</li>
+        </points>
+      </rotationCurve>
+      <zPositionCurve>
+        <points>
+          <li>(0,0)</li>
+          <li>(0.08,2)</li>
+        </points>
+      </zPositionCurve>
+      <speedCurve>
+        <points>
+          <li>(0,0.2)</li>
+          <li>(0.4,0.7)</li>
+        </points>
+      </speedCurve>
+    </skyfaller>
+  </ThingDef>
+</Defs>
