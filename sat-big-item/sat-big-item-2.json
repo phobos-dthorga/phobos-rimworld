@@ -1,0 +1,51 @@
+{
+  "file": "sat-big-item-2.png",
+  "sha256": "7964c2f3b43a8f3297586a748e40edc79a60d1a8d6f4f8b7af1be3670320ca65",
+  "date": "2026-12-04T16:10:43",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite for a very large communications satellite packed for launch, seen from directly above. Image 1 is our approved geostationary satellite on its cradle: match its camera, cradle, outline weight, shading and finish, but draw a LONGER, DIFFERENT satellite.\n\nSquare canvas. The object stands upright on the canvas, longer than it is wide, and fills about 90 percent of the canvas height, centred, on a plain pure white background. Seen from above, from the top of the canvas to the bottom: the upper half is a huge dish antenna folded shut like a closed umbrella, a long tapering bundle of about ten slim dark grey ribs lying side by side with pleated pale gold mesh tucked between them, held closed by two orange straps, its narrow tip at the top. Below it a square satellite body wrapped in crinkled gold foil with a white panel and a small round sensor on it. Long folded dark blue solar panel wings are packed flat along both sides of the body, and a small round engine nozzle is at the bottom end. All of it is strapped onto a long olive-grey steel transport cradle with six lifting eyes, whose rails show along both sides.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No open dish, no text, no letters, no numbers, no logos, no people, no shadow on the ground.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/orbit-gear-5-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 637,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 381
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2393
+  },
+  "cost_usd": 0.0566,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 28.8,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteGeo.png",
+      "sha256": "283fee89f1e229f26791aca01cbdc852d01a82c792b721761b508370a01e40b8",
+      "role": "our approved geostationary satellite on its cradle, the owner's pick: match its camera, cradle, outline weight, shading and finish; draw a LONGER, DIFFERENT satellite, with a folded umbrella dish in place of the round one"
+    }
+  ]
+}
