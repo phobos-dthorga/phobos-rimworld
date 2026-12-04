@@ -401,6 +401,7 @@ On the owner's word of 4 Dec 2026: "go with Slice 4, please!" [O]. Radio 0.191.0
 - **[Radio advice and relays](radio-advice-and-relays.md#relays)**: a relay mast or post gains a mailbox; data relays and their channels are used as they are.
 - **[HF](radio-hf.md)** and **[HF across the planet](radio-hf-planet.md)**: the forecast and the bands.
 - **[The fleet on the air](radio-fleet-ideas.md)**: beacons (its idea 1, built in slice 3), and listeners who wait on the road for what they heard (its idea 2) meet ML27.
+- **[A laptop, a pocket terminal and a phone](radio-pocket-computers.md)** (design only): this mail on other screens, and away from a desk.
 - **[The weather station](weather-station.md)**: the chart and the frost warning can be had by mail.
 
 ## Who chose what

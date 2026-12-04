@@ -1,4 +1,119 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "pocket-first",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-pocket-computers.md, choice 1",
+      "question": "Laptop, pocket terminal or mobile phone: which comes first?",
+      "context": "You were mulling over a laptop, a mobile phone or a PDA for the game. They are three different things: a desk you can carry, a screen for the radio you wear, and a network of masts. Nothing is built, and each needs a picture bought on your go.",
+      "options": [
+        {
+          "id": "laptop",
+          "label": "The laptop",
+          "detail": "With a portable radio, a caravan reads, writes and asks for prices from a halt."
+        },
+        {
+          "id": "terminal",
+          "label": "The pocket terminal (PDA)",
+          "detail": "A small screen in the pack that uses the hand-held radio: messages to one person, and text for those who cannot hear or speak."
+        },
+        {
+          "id": "phone",
+          "label": "The phone and its masts",
+          "detail": "The largest: base stations, coverage to build, towns with their own network."
+        },
+        {
+          "id": "all",
+          "label": "All three together",
+          "detail": "One long piece of work, and one first test."
+        }
+      ],
+      "lean": "laptop",
+      "why": "It gives the mail you already have a use on the road, and asks for one item and no network."
+    },
+    {
+      "id": "phone-network",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-pocket-computers.md, choice 2",
+      "question": "What is a mobile phone in the game?",
+      "context": "A real phone works only where a mast gives it a cell.",
+      "options": [
+        {
+          "id": "cells",
+          "label": "A real network of masts",
+          "detail": "You build base stations and fill in the coverage. When the masts fail, the phones are silent."
+        },
+        {
+          "id": "relays",
+          "label": "Carried by the relays you have",
+          "detail": "Simple, but close to a second hand-held radio with another picture."
+        },
+        {
+          "id": "satellite",
+          "label": "Only a satellite phone",
+          "detail": "One dear set that works under the open sky with your own satellite. Close to the satellite manpack you have."
+        },
+        {
+          "id": "none",
+          "label": "No phone",
+          "detail": "The laptop and the pocket terminal are enough."
+        }
+      ],
+      "lean": "cells",
+      "why": "It is the only one of them that plays differently from the radios we have. It would come last of the three."
+    },
+    {
+      "id": "pocket-terminal-carried",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-pocket-computers.md, choice 3",
+      "question": "How is a pocket terminal carried?",
+      "context": "The hand-held radio is worn on the belt, and the terminal uses that radio.",
+      "options": [
+        {
+          "id": "pack",
+          "label": "In the pack, beside the radio",
+          "detail": "Colonists fetch one and keep it, as they do a hand-held in the pack."
+        },
+        {
+          "id": "belt",
+          "label": "On the belt",
+          "detail": "It would take the place of the hand-held it needs."
+        },
+        {
+          "id": "upgrade",
+          "label": "Built into the hand-held",
+          "detail": "An upgrade with no thing of its own to carry."
+        }
+      ],
+      "lean": "pack",
+      "why": "The belt is taken by the radio, and a thing of its own can be given, lost and traded."
+    },
+    {
+      "id": "pocket-charging",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-pocket-computers.md, choice 4",
+      "question": "Do the laptop and the pocket terminal need charging?",
+      "context": "A battery makes long journeys a question of what you pack. It is also one more thing to watch.",
+      "options": [
+        {
+          "id": "both",
+          "label": "Yes, both",
+          "detail": "About a day and a half of use, charged at a powered table, in a running vehicle or by a folding solar panel."
+        },
+        {
+          "id": "laptop",
+          "label": "Only the laptop",
+          "detail": "The pocket terminal just works."
+        },
+        {
+          "id": "none",
+          "label": "No",
+          "detail": "Neither ever runs down."
+        }
+      ],
+      "lean": "laptop",
+      "why": "A laptop is packed on purpose for a journey. A small battery for every colonist would be a chore."
+    }
+  ]
 }
