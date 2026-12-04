@@ -70,4 +70,69 @@
   <PhobosFarming_SectionOtherMods>Other mods</PhobosFarming_SectionOtherMods>
   <PhobosFarming_SettingFrameHay>Agricultural Frame: hay only from straw crops</PhobosFarming_SettingFrameHay>
   <PhobosFarming_SettingFrameHayDesc>The Dead Man's Switch - Legion's Agricultural Frame drops extra hay with every plant it harvests. On, for realism: only crops that leave straw or forage behind give it (grains, peas, chickpeas, canola, corn, sunflowers and haygrass), as the hay stands for their baled straw. Vegetables, fruit, root crops, cotton, flowers and herbs give none, nor do crops of other mods with no crop class. Off: hay from every plant, as its author made it. Takes effect at once.</PhobosFarming_SettingFrameHayDesc>
+
+  <!-- Field care (Farming 0.9.0; docs/development/farming-soil.md). -->
+  <PhobosFarming_SectionSoil>Field care</PhobosFarming_SectionSoil>
+  <PhobosFarming_SettingSoilRules>Soil rules</PhobosFarming_SettingSoilRules>
+  <PhobosFarming_SettingSoilRulesDesc>Whether a field's soil can be cared for: ploughed, fed, limed and tested for a bigger harvest. What a field already holds is kept in your save either way.</PhobosFarming_SettingSoilRulesDesc>
+  <PhobosFarming_SoilRulesOff>Off</PhobosFarming_SoilRulesOff>
+  <PhobosFarming_SoilRulesOffDesc>The game's own fertility and nothing more.</PhobosFarming_SoilRulesOffDesc>
+  <PhobosFarming_SoilRulesFieldCare>Field care</PhobosFarming_SoilRulesFieldCare>
+  <PhobosFarming_SoilRulesFieldCareDesc>Each step of care adds to a harvest: nearly a third more with all of them. A field nobody cares for gives what it does in the plain game, or a little more where the land is neither sour nor chalky, and never less.</PhobosFarming_SoilRulesFieldCareDesc>
+  <PhobosFarming_SettingSoilEverywhere>Every growing zone, not paddocks alone</PhobosFarming_SettingSoilEverywhere>
+  <PhobosFarming_SettingSoilEverywhereDesc>Off by default: only growing zones marked Machine-worked have a soil to care for. On: every growing zone has one, so a colony with no machines can feed and lime its fields too.</PhobosFarming_SettingSoilEverywhereDesc>
+
+  <PhobosFarming_GizmoFeed>Feed the crop</PhobosFarming_GizmoFeed>
+  <PhobosFarming_GizmoFeedDesc>Growers spread fertiliser here once the crop is up, and again when it has used what they spread. They take what the Soil tab allows from your stockpiles.\n\nA little goes a long way: 20 kg of urea feeds a thousand squares of rice. Feeding with urea slowly sours the soil.</PhobosFarming_GizmoFeedDesc>
+  <PhobosFarming_GizmoLime>Lime the soil</PhobosFarming_GizmoLime>
+  <PhobosFarming_GizmoLimeDesc>Growers test this soil every {DAYS} days, and spread lime when the test finds it sour. It needs a soil test kit and quicklime in your stockpiles.\n\nLime works slowly: give it some days before testing again.</PhobosFarming_GizmoLimeDesc>
+  <PhobosFarming_GizmoTest>Test the soil</PhobosFarming_GizmoTest>
+  <PhobosFarming_GizmoTestDesc>A grower takes a soil test kit here once and reads how sour the soil is and how much food lies in it. The Soil tab shows what they found.</PhobosFarming_GizmoTestDesc>
+
+  <PhobosFarming_SoilTab>Soil</PhobosFarming_SoilTab>
+  <PhobosFarming_SoilAdds>Care adds {SHARE} to a harvest of {CROP}</PhobosFarming_SoilAdds>
+  <PhobosFarming_SoilOutOf>{NOW} of {MOST}</PhobosFarming_SoilOutOf>
+  <PhobosFarming_SoilTilled>Worked ground</PhobosFarming_SoilTilled>
+  <PhobosFarming_SoilTilledDesc>A plough behind a tractor earns all of this and a cultivator half, until the next harvest. Ploughing also burns off some humus.</PhobosFarming_SoilTilledDesc>
+  <PhobosFarming_SoilNitrogen>Nitrogen</PhobosFarming_SoilNitrogen>
+  <PhobosFarming_SoilNitrogenDesc>What leaves and grain are built from. Urea gives it at once, and rain washes it away within weeks. Treated sewage frees it slowly. Humus holds on to it.</PhobosFarming_SoilNitrogenDesc>
+  <PhobosFarming_SoilLegume>takes its own from the air</PhobosFarming_SoilLegume>
+  <PhobosFarming_SoilPhosphorus>Phosphorus</PhobosFarming_SoilPhosphorus>
+  <PhobosFarming_SoilPhosphorusDesc>What roots and seed are made with. It stays where it is put until a crop takes it. Treated sewage, sold as biosolids, holds plenty.</PhobosFarming_SoilPhosphorusDesc>
+  <PhobosFarming_SoilPotassium>Potassium</PhobosFarming_SoilPotassium>
+  <PhobosFarming_SoilPotassiumDesc>What keeps stems strong and leaves full of water. It stays where it is put until a crop takes it. Potash, boiled down from wood ash, is full of it.</PhobosFarming_SoilPotassiumDesc>
+  <PhobosFarming_SoilAcidity>Acidity</PhobosFarming_SoilAcidity>
+  <PhobosFarming_SoilAcidityDesc>A crop does best in soil that is neither sour nor chalky. Wet country is sour, dry country chalky. Lime sweetens sour soil. Every harvest, and urea, sours it a little.</PhobosFarming_SoilAcidityDesc>
+  <PhobosFarming_SoilHumus>Humus</PhobosFarming_SoilHumus>
+  <PhobosFarming_SoilHumusDesc>Old roots, straw and dung, long rotted: the carbon in the soil. It comes back by itself very slowly, and treated sewage adds to it. The plough burns it off.</PhobosFarming_SoilHumusDesc>
+
+  <PhobosFarming_SoilUntested>Nobody has tested this soil</PhobosFarming_SoilUntested>
+  <PhobosFarming_SoilUntestedWords>A grower with a soil test kit can tell you how sour it is, and how much food lies in it.</PhobosFarming_SoilUntestedWords>
+  <PhobosFarming_SoilTestedAgo>What the test found {AGO} ago</PhobosFarming_SoilTestedAgo>
+  <PhobosFarming_SoilPh>pH {PH}: {ACIDITY}</PhobosFarming_SoilPh>
+  <PhobosFarming_SoilPhDesc>The colours the drops turn, from sour on the left to chalky on the right. The white line is this field. The green line under the colours is where crops do best.</PhobosFarming_SoilPhDesc>
+  <PhobosFarming_SoilVerySour>very sour</PhobosFarming_SoilVerySour>
+  <PhobosFarming_SoilSour>sour</PhobosFarming_SoilSour>
+  <PhobosFarming_SoilSweet>right for crops</PhobosFarming_SoilSweet>
+  <PhobosFarming_SoilChalky>chalky</PhobosFarming_SoilChalky>
+  <PhobosFarming_SoilGrams>{N} g</PhobosFarming_SoilGrams>
+  <PhobosFarming_SoilGramsDesc>{N} grams lay in each square when the soil was tested. One crop of {CROP} wants {WANTS}.</PhobosFarming_SoilGramsDesc>
+  <PhobosFarming_SoilPerCent>{N}%</PhobosFarming_SoilPerCent>
+  <PhobosFarming_SoilHumusFound>The carbon in the soil, by weight. It holds nitrogen against the rain, and keeps the soil from souring fast.</PhobosFarming_SoilHumusFound>
+
+  <PhobosFarming_SoilCareHeading>What growers do here</PhobosFarming_SoilCareHeading>
+  <PhobosFarming_SoilMaySpread>May spread {GOODS} ({COUNT} in stock)</PhobosFarming_SoilMaySpread>
+  <PhobosFarming_SoilHolds>Nitrogen {N}, phosphorus {P}, potassium {K}</PhobosFarming_SoilHolds>
+  <PhobosFarming_SoilLimes>Takes up {TIMES} times as much acid as limestone</PhobosFarming_SoilLimes>
+  <PhobosFarming_SoilDoing>Spreading {KG} kg of {GOODS}: {DONE} done.</PhobosFarming_SoilDoing>
+  <PhobosFarming_SoilAwaitsTest>Waiting for a grower with a soil test kit.</PhobosFarming_SoilAwaitsTest>
+  <PhobosFarming_SoilLacks>It wants {GOODS}, and you have none.</PhobosFarming_SoilLacks>
+  <PhobosFarming_SoilContent>It wants nothing now. A crop is fed once half of the field is up.</PhobosFarming_SoilContent>
+  <PhobosFarming_SoilNoOrders>No orders: turn on feeding or liming above.</PhobosFarming_SoilNoOrders>
+
+  <PhobosFarming_SoilTested>{PAWN} tested the soil of {ZONE}: {ACIDITY}, pH {PH}. The Soil tab has the rest.</PhobosFarming_SoilTested>
+  <PhobosFarming_NoneToSpread>no {GOODS} to spread</PhobosFarming_NoneToSpread>
+  <PhobosFarming_NoKit>no soil test kit</PhobosFarming_NoKit>
+  <PhobosFarming_SpreadingReport>spreading {GOODS} on {ZONE}.</PhobosFarming_SpreadingReport>
+  <PhobosFarming_KitUsedUp>{PAWN} has used up a soil test kit.</PhobosFarming_KitUsedUp>
 </LanguageData>

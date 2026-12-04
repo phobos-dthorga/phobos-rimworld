@@ -19,6 +19,10 @@ public class FarmingSettings : ModSettings
     /// <summary>The Dead Man's Switch - Legion's Agricultural Frame drops its hay only for crops that leave straw or forage (owner, 20 Nov
     /// 2026: on by default, a setting to turn it off). Off: as its author made it. AgriculturalFrameHay.</summary>
     public bool frameHayFromStrawCrops = true;
+    /// <summary>How deep the soil rules go (owner's cards of 20 Nov 2026: Field care is the default). Farming 0.9.0, <see cref="SoilCare"/>.</summary>
+    public SoilRules soilRules = SoilRules.FieldCare;
+    /// <summary>Whether every growing zone has a soil to care for, not paddocks alone (owner: off by default).</summary>
+    public bool soilEverywhere;
 
     public override void ExposeData()
     {
@@ -27,6 +31,8 @@ public class FarmingSettings : ModSettings
         Scribe_Values.Look(ref driverCanFail, "driverCanFail", true);
         Scribe_Values.Look(ref handsUseSeed, "handsUseSeed");
         Scribe_Values.Look(ref frameHayFromStrawCrops, "frameHayFromStrawCrops", true);
+        Scribe_Values.Look(ref soilRules, "soilRules", SoilRules.FieldCare);
+        Scribe_Values.Look(ref soilEverywhere, "soilEverywhere");
     }
 }
 
@@ -42,7 +48,7 @@ public class FarmingMod : SettingsBookMod
     const string DmsLegionPackageId = "srxf.deadmanswitch.legion";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.8.1";
+    public const string ModVersion = "0.9.0";
     public const string LogPrefix = "[D'thorga Farming]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Farming");
@@ -58,7 +64,7 @@ public class FarmingMod : SettingsBookMod
         Settings = GetSettings<FarmingSettings>();
         HarmonyPatchApplier.ApplyEach(new Harmony(HarmonyId), typeof(FarmingMod).Assembly, LogPrefix);
         LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion)
-            .On("paddocks").On("combine harvester").On("bulk bins").Log());
+            .On("paddocks").On("combine harvester").On("bulk bins").On("field care").Log());
         LongEventHandler.ExecuteWhenFinished(AgriculturalFrameHay.Apply);
         RegisterSetup();
     }
@@ -73,6 +79,11 @@ public class FarmingMod : SettingsBookMod
             d.driverCanFail);
         Tick("farming.handsUseSeed", "PhobosFarming_SettingHandsUseSeed", () => Settings.handsUseSeed, x => Settings.handsUseSeed = x,
             d.handsUseSeed);
+        Framework.Setup.SetupSettings.Choice("farming.soilRules", this, () => "PhobosFarming_SettingSoilRules".Translate(),
+            () => "PhobosFarming_SettingSoilRulesDesc".Translate(), () => Settings.soilRules, x => Settings.soilRules = x, d.soilRules,
+            (SoilRules[])System.Enum.GetValues(typeof(SoilRules)), x => ("PhobosFarming_SoilRules" + x).Translate());
+        Tick("farming.soilEverywhere", "PhobosFarming_SettingSoilEverywhere", () => Settings.soilEverywhere, x => Settings.soilEverywhere = x,
+            d.soilEverywhere);
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>
@@ -94,6 +105,11 @@ public class FarmingMod : SettingsBookMod
         list.Check("PhobosFarming_SettingDriverCanFail".Translate(), ref s.driverCanFail, true, "PhobosFarming_SettingDriverCanFailDesc".Translate());
         list.Section("PhobosFarming_SectionSeed".Translate());
         list.Check("PhobosFarming_SettingHandsUseSeed".Translate(), ref s.handsUseSeed, false, "PhobosFarming_SettingHandsUseSeedDesc".Translate());
+        list.Section("PhobosFarming_SectionSoil".Translate());
+        list.Radio("PhobosFarming_SettingSoilRules".Translate(), ref s.soilRules, SoilRules.FieldCare, (SoilRules[])System.Enum.GetValues(typeof(SoilRules)),
+            x => ("PhobosFarming_SoilRules" + x).Translate(), x => ("PhobosFarming_SoilRules" + x + "Desc").Translate(), "PhobosFarming_SettingSoilRulesDesc".Translate());
+        list.Check("PhobosFarming_SettingSoilEverywhere".Translate(), ref s.soilEverywhere, false, "PhobosFarming_SettingSoilEverywhereDesc".Translate(),
+            enabled: s.soilRules != SoilRules.Off);
         if (ModsConfig.IsActive(DmsLegionPackageId))
         {
             list.Section("PhobosFarming_SectionOtherMods".Translate());

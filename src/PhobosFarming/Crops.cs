@@ -18,6 +18,11 @@ public class PhobosCropClassDef : Def
     /// itself), which the game's hay stands for; false where it does not (root crops, cotton). Read by the Agricultural Frame's hay
     /// (AgriculturalFrameHay). Farming, the release after 0.6.0; the agent's reading, held for the owner's review.</summary>
     public bool leavesStraw;
+    /// <summary>What a kilogram of the harvest holds, in grams, and so carries off the field (Farming 0.9.0; docs/development/farming-soil.md has the sources).
+    /// A class that says nothing is taken for a watery vegetable.</summary>
+    public float nitrogen = 3f, phosphorus = 1f, potassium = 4f;
+    /// <summary>Whether it takes its nitrogen from the air, wants none spread, and leaves some behind for the next crop: peas, beans, clover.</summary>
+    public bool legume;
 }
 
 /// <summary>

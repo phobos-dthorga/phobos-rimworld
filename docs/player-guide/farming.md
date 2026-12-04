@@ -16,6 +16,8 @@ combine harvester cuts it, row by row by themselves, emptying its grain into a c
 - **The Thane T400 is built in two halves: leave room behind its blueprint** for the rear half.
 - **A drill needs seed in its hopper**: some of the crop's own grain, or **seed grain** bought from bulk goods traders. Haul the stacks
   next to the drill and press **Load from the ground**, or pour it in from a bin or cart.
+- **Field care is on by default and never takes anything away.** A paddock nobody cares for gives what the plain game does. Lime, fertiliser and a soil test each want goods in a
+  stockpile and growers with time: nothing happens until you press a field's **Feed the crop**, **Lime the soil** or **Test the soil**.
 - **Hands use seed too** (a setting, off by default): with it on, a colonist sowing grain, peas, oilseeds or corn by hand first takes a
   handful from a stockpile, and will not sow that crop without it. Keep some of each harvest back.
 - **With The Dead Man's Switch - Legion, its Agricultural Frame's extra hay comes only from crops that leave straw** (a setting, on by
@@ -70,6 +72,25 @@ combine harvester cuts it, row by row by themselves, emptying its grain into a c
 | Grain silo | A building, 4 by 4 cells, needs 300 W | 60 tonnes; keeps grain four times as long while powered |
 | Thane T60, T130, T400 | Tractors, small to large; the T400 bends in the middle | Implements on the linkage, carts on the drawbar |
 | Sillion plough, Tillman cultivators, Coulter drill | Implements, 1 to 4 cells wide, wider with wing extensions | The drill holds 1.5 tonnes of seed |
+
+**Caring for the soil** (up to three tenths more from a harvest)
+
+1. **Select a paddock and open its Soil tab.** It shows what each step adds to the crop you are growing, and, in each row's tooltip, how to earn it. With the setting **Every growing
+   zone, not paddocks alone** on, every growing zone has one.
+2. **Get a soil test kit**: make one at a drug lab or machining table, or buy one from a bulk goods trader. One does about twenty tests. Press **Test the soil**.
+3. **If it is sour, press Lime the soil.** Growers spread quicklime and test again every 15 days. About 10 kg does a hundred squares. Burn it from limestone blocks at a fuelled
+   smithy or an electric smelter, or buy it. Wet country is sour; dry country never needs it.
+4. **Press Feed the crop.** Growers spread once half of the field is up. The ticks on the Soil tab say which goods they may use:
+
+| Goods | What it feeds | Good to know |
+| --- | --- | --- |
+| **Urea** (bought) | Nitrogen, at once | 20 kg feeds a thousand squares of rice. Rain washes away what is left over, and it slowly sours the soil |
+| **Potash** (from wood, at a stove) | Potassium | It stays until a crop takes it, and sweetens a little |
+| **Biosolids** (Dubs Bad Hygiene) | Nitrogen slowly, plenty of phosphorus, and humus | Dubs' own work spreads them, and its faster growth still counts. Humus holds on to nitrogen |
+
+Without Dubs Bad Hygiene nothing feeds phosphorus yet.
+
+5. **Plough between crops** for a little more. Ploughing also burns off some humus. **Peas and chickpeas** need no nitrogen and leave some for the next crop.
 
 **Straw**, where a crop leaves any, lies in heaps where each row ends, as a combine leaves it; fit the **straw chopper** to chop it
 into the field instead. Only straw is chopped: a second product people can eat is always kept.

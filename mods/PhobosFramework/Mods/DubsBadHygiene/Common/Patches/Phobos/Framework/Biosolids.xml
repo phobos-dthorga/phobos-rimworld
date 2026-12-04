@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Biosolids have their own nitrogen, phosphorus and potassium, and carbon (the owner's words of 4 Dec 2026; docs/development/farming-soil.md). As they leave Dubs'
+       composter, as they are and not dried: Penn State Extension's medians for dry biosolids are nitrogen 4.6 to 4.9 %, phosphorus 2.1 to 2.4 %, potassium 0.4 to 0.5 %,
+       about a quarter of the nitrogen ready in the first season. Carbon is authored, low for compost. Dubs' own work spreads them, so byHand is off; what it lays on a
+       square reaches the soil by Phobos.Framework.Hygiene.BiosolidsInSoil. PatchOperationConditional, because another mod may give them an extension first. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Biosolids"]/modExtensions</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Biosolids"]</xpath>
+      <value>
+        <modExtensions />
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Biosolids"]/modExtensions</xpath>
+    <value>
+      <li Class="Phobos.Framework.Soil.PhobosSoilGoodExtension">
+        <byHand>false</byHand>
+        <gives>
+          <nitrogen>0.012</nitrogen>
+          <slowNitrogen>0.034</slowNitrogen>
+          <phosphorus>0.021</phosphorus>
+          <potassium>0.005</potassium>
+          <carbon>0.1</carbon>
+        </gives>
+      </li>
+    </value>
+  </Operation>
+</Patch>

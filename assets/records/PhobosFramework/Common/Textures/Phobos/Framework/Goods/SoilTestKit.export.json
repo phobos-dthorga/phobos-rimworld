@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/SoilTestKit.png",
+  "source": "assets/phobos-vehicles/generated/farming-soil/farming-soil-2.png",
+  "source_sha256": "f95ce7f8ec2ec466c52e856bf250f001df42e3344e4968e5e74cfdeb495462b6",
+  "target_sha256": "4cfc0c53fbd045d7817ee583e52ab37533293b99f042cb8ddecce435bd5f3ed9",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-04T13:56:01",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

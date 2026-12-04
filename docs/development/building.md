@@ -127,8 +127,9 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | --- | --- | --- | --- | --- |
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
-| `PhobosFarming` | 5 | 0 | 0 | 0 |
+| `PhobosFarming` | 8 | 0 | 0 | 0 |
 | `PhobosFramework` | 18 | 4 | 1 | 0 |
+| `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 127 | 18 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
@@ -154,7 +155,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-235 patched methods named in attributes, 33 patch classes that find their target by name (`TargetMethod`), and 28 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+238 patched methods named in attributes, 33 patch classes that find their target by name (`TargetMethod`), and 29 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -190,14 +191,17 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFarming</code>: 5 patched methods</summary>
+<details><summary><code>PhobosFarming</code>: 8 patched methods</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFarming/`) |
 | --- | --- | --- |
 | `Pawn_RecordsTracker.Increment` | postfix | `HandSeed.cs` |
+| `Plant.PlantCollected` | prefix | `Soil/SoilPatches.cs` |
+| `Plant.YieldNow` | postfix | `Soil/SoilPatches.cs` |
 | `WorkGiver_Grower.ExtraRequirements` | postfix | `PaddockPatches.cs` |
 | `WorkGiver_GrowerHarvest.HasJobOnCell` | postfix | `PaddockPatches.cs` |
 | `WorkGiver_GrowerSow.JobOnCell` | postfix | `HandSeed.cs` |
+| `Zone.GetInspectTabs` | postfix | `Soil/SoilPatches.cs` |
 | `Zone_Growing.GetGizmos` | postfix | `PaddockPatches.cs` |
 
 </details>

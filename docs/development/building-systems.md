@@ -334,7 +334,7 @@ BS11, built in Framework 0.433.0 and not yet seen in the game. All of it is work
 | **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Mending, goods and lighting are [built](#what-people-do-at-one) (0.426.0). The log and the alert are [built](#what-it-tells-the-player) (0.427.0) | **Built** |
 | **4. The window** | BS9, BS10 | **Built** (0.424.0), and live for all five machines (0.428.0) |
 | **5. Pipes** | BS12 ([as CH2](chemistry.md#our-own-gas-pipes-ch2)) | **Built** (0.425.0): the pipe, the pipe under the floor, four gases and the five plants' ports; the [gas holder and the valve](chemistry.md#the-gas-holder-and-the-valve) (0.432.0) |
-| **6. The five buildings** | Their pictures, upgrades, costs and research are **written** (with 0.431.0), and they are [alive on the map](#what-a-machine-shows-on-the-map) (0.433.0). Left: sounds, guides and the test list, as one install with the [care steps in Farming](chemistry.md#an-order-of-slices-agents-default) | One test list for the owner |
+| **6. The five buildings** | Their pictures, upgrades, costs and research are **written** (with 0.431.0), and they are [alive on the map](#what-a-machine-shows-on-the-map) (0.433.0). The [care steps in Farming](farming-soil.md#field-care-as-built-sl3-4-dec-2026) are built (Farming 0.9.0). Left: sounds, guides and the test list, as one install with them | One test list for the owner |
 
 **Room heat** [A]: what a plant loses warms its room as the game's own electric smelter does (700 W, 9 a second), not as its little heater does, which is nearly ten times as
 strong for its power. **Gas let out into a room** waits for the leaks (CH17): it needs gases of our own with harm of their own.

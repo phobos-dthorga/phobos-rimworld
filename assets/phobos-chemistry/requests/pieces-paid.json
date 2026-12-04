@@ -161,7 +161,7 @@
     "references": [],
     "art_plan": {
       "item": "the two goods of the fertiliser works (Goods.xml), each with a small, a middling and a full stack",
-      "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods",
+      "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods",
       "size": "items about 64 px in game; each is near 500 px here",
       "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 4 Dec 2026 by card (\"Up to US$5, all of them\")",
       "note": "six on one sheet, to spend less; exported as _a, _b and _c for a stack",
@@ -173,37 +173,37 @@
       "pieces": [
         {
           "name": "Quicklime/Quicklime_a",
-          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Quicklime/Quicklime_a.png",
+          "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Quicklime/Quicklime_a.png",
           "size": 128,
           "square": true
         },
         {
           "name": "Quicklime/Quicklime_b",
-          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Quicklime/Quicklime_b.png",
+          "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Quicklime/Quicklime_b.png",
           "size": 128,
           "square": true
         },
         {
           "name": "Quicklime/Quicklime_c",
-          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Quicklime/Quicklime_c.png",
+          "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Quicklime/Quicklime_c.png",
           "size": 128,
           "square": true
         },
         {
           "name": "Urea/Urea_a",
-          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Urea/Urea_a.png",
+          "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Urea/Urea_a.png",
           "size": 128,
           "square": true
         },
         {
           "name": "Urea/Urea_b",
-          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Urea/Urea_b.png",
+          "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Urea/Urea_b.png",
           "size": 128,
           "square": true
         },
         {
           "name": "Urea/Urea_c",
-          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Urea/Urea_c.png",
+          "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Urea/Urea_c.png",
           "size": 128,
           "square": true
         }

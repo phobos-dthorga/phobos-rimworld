@@ -1,13 +1,13 @@
 {
-  "target": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Urea/Urea_b.png",
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/Urea/Urea_a.png",
   "source": "assets/phobos-chemistry/generated/goods/goods-1.png",
   "source_sha256": "8ee95dd6ea2a3a69affc2bcdbb0853daef547a5602493de393c2372f6aa81ebb",
-  "target_sha256": "15f9413d2f209aac93eb06bead9bc5036be1b649c9e82e0876e92d4044004d79",
+  "target_sha256": "ccc0937946dac670b50641836710b68332b93f673999fe3742c073d018e164b1",
   "size": [
     128,
     128
   ],
-  "square": 5,
+  "square": 4,
   "date": "2026-12-04T02:05:32",
   "tool": "cut_sheet.py: one object of a sheet, by colour alone"
 }

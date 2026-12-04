@@ -17,6 +17,33 @@ tested in game unless an entry says the owner tested it.
   another mod's crop in a class moved to the repository's modders' page for farming, which the Workshop draft now links.
   Nothing in play changes.
 
+## [0.9.0] - 2026-12-04 - Draft
+
+Field care: a soil to test, lime and feed. Not yet tested in game. Needs D'thorga Framework 0.434.0.
+
+### Added
+
+- **Every paddock has a soil of its own**: its acidity, its humus, and the nitrogen, phosphorus and potassium in it. It starts as the land is: sour where much rain falls, chalky where little does,
+  sweeter over limestone. Care adds to a harvest, by up to three tenths with all of it; a field nobody cares for gives what the plain game does, and never less.
+- **Three buttons on a field**: Feed the crop, Lime the soil and Test the soil. Growers fetch urea, potash or quicklime from your stockpiles and spread it, several people sharing a large field. A crop is fed
+  once half of it is up, and lime goes only where a test found sour soil.
+- **A Soil tab**: what each step adds to the crop you grow, with how to earn it; what the last test found, with its colours; which goods may be spread; and what growers are doing or waiting for.
+- **The soil test kit**, made at a drug lab or machining table: about twenty tests.
+- **Burning lime** from limestone blocks at a fuelled smithy or an electric smelter.
+- **Bulk goods traders** sell urea, quicklime and now and then a kit.
+- **Peas and chickpeas** take their nitrogen from the air and leave some for the next crop. Ploughing earns a share and burns off a little humus.
+- **Biosolids from Dubs Bad Hygiene** feed the soil with nitrogen, phosphorus, potassium and carbon of their own, as the owner asked, beside the faster growth Dubs gives them.
+- **Two settings**, under Field care: Soil rules (Field care by default, or Off) and Every growing zone, not paddocks alone (off by default). The setup wizard offers both.
+
+### For modders
+
+- A crop class says what is in a kilogram of its harvest (nitrogen, phosphorus, potassium) and whether it is a legume.
+- Anything can be spread on a field with one extension from D'thorga Framework; the modders' page for farming shows it.
+
+### Save compatibility
+
+Safe to add to a running colony: each field starts as its land is. Turned off, its soil is kept in the save.
+
 ## [0.8.1] - 2026-11-28 - Draft
 
 A Workshop picture of its own

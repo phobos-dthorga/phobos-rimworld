@@ -235,7 +235,7 @@ public class CompProperties_PhobosTillage : CompProperties_PhobosImplement
 /// <summary>
 /// A plough or a cultivator on the linkage (docs/development/farming-batch-two.md): it clears weeds, stubble and wild plants from the cells
 /// it passes over, never a sown crop and never a tree, and marks the paddock ploughed or cultivated once a run has worked most of it. The
-/// mark is for the soil rules to come; until then it shows in the end message and does nothing else.
+/// mark shows in the end message, and field care turns the soil by it (<see cref="SoilCare.Tilled"/>, Farming 0.9.0).
 /// </summary>
 public class CompPhobosTillage : CompPhobosImplement, IVehicleLookSwitch
 {
@@ -343,6 +343,7 @@ public class CompPhobosTillage : CompPhobosImplement, IVehicleLookSwitch
         {
             state.lastTilled = Props.mark;
             state.lastTilledTick = Find.TickManager.TicksGame;
+            if (area is Zone_Growing field) SoilCare.Tilled(field, deeply: Ploughs);
             words += " " + "PhobosFarming_PaddockMarkedTilled".Translate(area.label.Named("ZONE"), MarkWords.Named("MARK")).Resolve();
         }
         if (Seen.Wants("farming.tillage.end", Vehicle, Props.mark))

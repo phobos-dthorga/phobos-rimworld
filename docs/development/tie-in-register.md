@@ -8,7 +8,7 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 ## Read this first
 
 - **102 tie-in folders across eight mods** (recounted 3 Dec 2026: Vehicles 32, Patches 29, Factory Additions 16, Framework 10,
-  Medical 7, Farming 1, Radio Framework 6, Water Tap 1; 122 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+  Medical 7, Farming 1, Radio Framework 6, Water Tap 1; 123 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -38,7 +38,7 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 | --- | --- | --- | --- |
 | Custom Base Framework (`evileyeguy.custombaseframework`) | Its reserve's people are put back on the map before a blast (0.364.0; a `PhobosHeldPawnsDef` row naming its own method, read by name) | XML, by name | `Common/Defs/Phobos/HeldPawns.xml` |
 | Vehicle Framework (`SmashPhil.VehicleFramework`) | Every vehicle system: loadouts on any of its vehicles, parts, health, fittings, tunes, the sling, the fleet board, research gates; its caravan world objects | C# + XML | `Mods/VehicleFramework` |
-| Dubs Bad Hygiene (`Dubwise.DubsBadHygiene`) | The shared plumbing reader and the plumbing laid beneath our things | C# | `Mods/DubsBadHygiene/1.7` |
+| Dubs Bad Hygiene (`Dubwise.DubsBadHygiene`) | The shared plumbing reader and the plumbing laid beneath our things; its biosolids feed a field's soil (0.434.0) | C# + XML | `Mods/DubsBadHygiene/1.7`, `Mods/DubsBadHygiene/Common` |
 | Vehicle Framework + Dubs Bad Hygiene | Vehicles take water from plumbing; tanker ports for plumbing and septic tanks; the survey truck's groundwater sensor; hidden plumbing beneath a parked trailer that takes water (0.111.0) | C# | `Mods/VehiclesHygiene/1.7` |
 | Vehicle Framework + Rimefeller (`dubwise.rimefeller`) | The drill rig's oil-well job; the parked tanker lays Rimefeller's hidden pipeline and pumps crude and chemfuel through it (0.109.0, SD4) | C# | `Mods/VehiclesRimefeller/1.7` |
 | Vehicle Framework + Vanilla Expanded Framework (`OskarPotocki.VanillaFactionsExpanded.Core`) | Parked tankers and rigs join its pipe networks; vehicles refuel from a chemfuel line | C# | `Mods/VehiclesPipes/1.7` |

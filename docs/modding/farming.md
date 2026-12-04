@@ -53,6 +53,9 @@ From `mods/PhobosFarming/Common/Defs/Phobos/Farming/CropClasses.xml`:
 <Phobos.Farming.PhobosCropClassDef>
   <defName>PhobosCrop_Cereal</defName>
   <harvestIsSeed>true</harvestIsSeed>
+  <nitrogen>23</nitrogen>
+  <phosphorus>3</phosphorus>
+  <potassium>4</potassium>
   <leavesStraw>true</leavesStraw>
   <label>cereal</label>
   <description>Small grains cut whole and threshed: rice, wheat, barley, oats, rye, sorghum, buckwheat. A combine's grain front takes them.</description>
@@ -76,8 +79,42 @@ To let one of our fronts take a new class, add it to that front's list. A sketch
 | --- | --- |
 | `harvestIsSeed` | The crop's harvest is its own seed (grain, pulses, oilseeds, corn kernels), so it can be kept back and sown again. False where it is not (hay, cotton lint), which then sows only from bought seed (false). |
 | `leavesStraw` | Cutting the crop leaves straw or forage worth baling as feed (cereal and pulse straw, corn stover, grass), which the game's hay stands for. False for root crops and cotton (false). |
+| `nitrogen`, `phosphorus`, `potassium` | Grams of the element in a kilogram of the harvest: what field care asks of the soil for it. The elements, not the oxides a fertiliser sack counts in (3, 1, 4: a watery vegetable). |
+| `legume` | It takes its nitrogen from the air, wants none spread, and leaves some behind for the next crop (false). |
 
 Which crop goes in which class, and both flags on our classes, are the agent's reading of real farming, held for the owner's review.
+
+## Something to spread on a field
+
+Growers spread anything that carries D'thorga Framework's `Phobos.Framework.Soil.PhobosSoilGoodExtension`. A sketch, not shipped XML, for a mod's bone meal:
+
+```xml
+<Operation Class="PatchOperationAddModExtension">
+  <xpath>Defs/ThingDef[defName="YourMod_BoneMeal"]</xpath>
+  <value>
+    <li Class="Phobos.Framework.Soil.PhobosSoilGoodExtension">
+      <gives>
+        <nitrogen>0.01</nitrogen>
+        <slowNitrogen>0.03</slowNitrogen>
+        <phosphorus>0.1</phosphorus>
+        <lime>0.3</lime>
+      </gives>
+    </li>
+  </value>
+</Operation>
+```
+
+| Field of `gives` | What it is: grams in each gram of the goods (all 0) |
+| --- | --- |
+| `nitrogen` | Nitrogen a crop can take at once. It sours the soil, and rain washes it away |
+| `slowNitrogen` | Nitrogen bound in living matter, freed over weeks |
+| `phosphorus`, `potassium` | The elements, not their oxides: multiply a sack's P2O5 by 0.436 and its K2O by 0.83 |
+| `carbon` | Humus: holds nitrogen, slows every change of pH, earns a share of its own |
+| `lime` | Acid it takes up, against pure limestone as 1 |
+
+- **Goods with `lime` and no nutrient are lime**: spread only where a test found sour soil. Anything with a nutrient is fertiliser, spread for the one it holds most of.
+- **`byHand` (true)**: turn it off if your own mod's work spreads the goods, and call `Phobos.Framework.Soil.SoilGoods.Lay(map, cell, def, kilograms)` when it does.
+- **Without D'thorga Farming it does nothing**, and costs nothing.
 
 ## A combine of your own
 

@@ -25,8 +25,7 @@ chemist, to check**.
 - **You cannot see it until you look.** The ground holds the truth; the player learns it from samples and the [analyser bench](analyser-bench.md).
 - **Safe to start with.** Urea does not explode. Anything that could kill or level a building comes later, behind a setting that starts off.
 - **Nothing sweeps the map.** A plume in the ground is a few saved numbers, worked out at a place when someone asks, as our fallout is.
-- **It needs a fertiliser to be useful first**: D'thorga Farming's care steps ([soil rules](farming-soil.md), SL3 and SL6) are still only a record, so
-  a small part of them is slice 1 here.
+- **It needs a fertiliser to be useful first**: D'thorga Farming's care steps, part of slice 1 here, are [built](farming-soil.md#field-care-as-built-sl3-4-dec-2026) (Farming 0.9.0).
 
 ## What is there already
 
@@ -302,7 +301,8 @@ another to be fun, and every link switches on only when both sides are there.
   Radio, Rimefeller and Dubs Bad Hygiene are optional [A]. The 7 Nov 2026 rule is "fewer, broader mods"; this one is broad, and the owner has planned it as a
   mod since 11 Nov.
 - **Farming owns the goods it uses.** Lime, urea and the rest are D'thorga **Framework** Defs [A], so Farming alone can buy them from traders and make a little
-  by simple bench recipes (as [SL6](farming-soil.md#fertiliser-and-the-chemistry-sl6) says), and Chemistry alone can sell them. With both, the simple recipes stand down.
+  by simple bench recipes (as [SL6](farming-soil.md#fertiliser-and-the-chemistry-sl6) says), and Chemistry alone can sell them. **Built** (Framework 0.434.0, Farming 0.9.0); burning lime
+  by hand [stays beside the kiln](farming-soil.md#agents-choices-to-revise).
 - **What any works shares is D'thorga Framework's** (the owner, 3 Dec 2026): the sums, parts and wear, the window, the pipes. Chemistry holds the substances, the
   reactions, the buildings and their pictures ([building systems](building-systems.md)).
 - **Rules are game-free** (`ReactionRule`, `PlumeRule`, `CleanUpRule`), so another game of ours starts with the sums done: it would need its own buildings, its own

@@ -18,6 +18,9 @@ public class PaddockState : IExposable
     /// <summary>When it was last tilled, in ticks; -1 for never.</summary>
     public int lastTilledTick = -1;
 
+    /// <summary>The field's soil and what is to be done for it (Farming 0.9.0); null where the soil rules have not been asked about it.</summary>
+    public FieldSoil? soil;
+
     public bool MachineOnly => machineWorked && !handsMayHelp;
 
     public void ExposeData()
@@ -28,6 +31,7 @@ public class PaddockState : IExposable
         Scribe_Values.Look(ref sowWasAllowed, "sowWasAllowed", true);
         Scribe_Values.Look(ref lastTilled, "lastTilled", "");
         Scribe_Values.Look(ref lastTilledTick, "lastTilledTick", -1);
+        Scribe_Deep.Look(ref soil, "soil");
     }
 }
 
@@ -213,6 +217,8 @@ public static class Paddocks
         if (on)
         {
             PaddockState state = paddocks.Ensure(zone);
+            // A field whose soil was known before it was marked has a state already, so how it was sown is noted now.
+            if (!state.machineWorked) state.sowWasAllowed = zone.allowSow;
             state.machineWorked = true;
             state.handsMayHelp = FarmingMod.Settings.handsMayHelpOnNew;
             Apply(zone, state);
@@ -223,8 +229,13 @@ public static class Paddocks
             }
             return;
         }
-        if (paddocks.For(zone) is { } old) zone.allowSow = old.sowWasAllowed;
-        paddocks.Remove(zone);
+        if (paddocks.For(zone) is { } old)
+        {
+            zone.allowSow = old.sowWasAllowed;
+            // What was spread and what was found stay in the ground, for the day it is marked again.
+            if (old.soil == null) paddocks.Remove(zone);
+            else old.machineWorked = old.handsMayHelp = false;
+        }
         Messages.Message("PhobosFarming_PaddockUnmarked".Translate(zone.label.Named("ZONE")).Resolve(), MessageTypeDefOf.SilentInput, historical: false);
     }
 

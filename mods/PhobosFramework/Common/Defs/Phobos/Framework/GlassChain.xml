@@ -47,6 +47,15 @@
     <thingCategories>
       <li>ResourcesRaw</li>
     </thingCategories>
+    <modExtensions>
+      <!-- It feeds a field too (Framework 0.434.0, Soil.xml): K2CO3 is 78.20 g of potassium in 138.21, and takes up as much acid as 0.72 of its weight in limestone. -->
+      <li Class="Phobos.Framework.Soil.PhobosSoilGoodExtension">
+        <gives>
+          <potassium>0.566</potassium>
+          <lime>0.724</lime>
+        </gives>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="ResourceBase">

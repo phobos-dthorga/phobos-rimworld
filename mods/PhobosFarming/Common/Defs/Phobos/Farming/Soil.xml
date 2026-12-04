@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Field care (Farming 0.9.0; docs/development/farming-soil.md): making the soil test kit, burning lime by hand, and the two jobs. The kit and what is spread are
+       D'thorga Framework's (Soil.xml there). Costs, times and prices are authored. Not yet tested in game. -->
+  <RecipeDef>
+    <defName>PhobosFarming_MakeSoilTestKit</defName>
+    <label>make soil test kit</label>
+    <description>Makes a case of drops, tubes and a colour card that reads how sour a field is and how much food lies in it.</description>
+    <jobString>Making a soil test kit.</jobString>
+    <workAmount>1800</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Drug</soundWorking>
+    <recipeUsers>
+      <li>DrugLab</li>
+      <li>TableMachining</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosSoilTestKit>1</PhobosSoilTestKit>
+    </products>
+  </RecipeDef>
+
+  <!-- Lime burned at a forge or a smelter, for a colony with no works. Limestone loses 44 % of its weight; this loses half, as a small hot fire burns some of it dead.
+       D'thorga Chemistry's kiln wastes none and asks for nobody's hands. -->
+  <RecipeDef>
+    <defName>PhobosFarming_BurnLime</defName>
+    <label>burn lime from limestone</label>
+    <description>Roasts broken limestone until its gas has gone and white quicklime is left, to sweeten sour soil with.</description>
+    <jobString>Burning lime.</jobString>
+    <workAmount>2400</workAmount>
+    <workSpeedStat>SmeltingSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <recipeUsers>
+      <li>FueledSmithy</li>
+      <li>ElectricSmelter</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>BlocksLimestone</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>BlocksLimestone</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PhobosQuicklime>10</PhobosQuicklime>
+    </products>
+  </RecipeDef>
+
+  <!-- The people spreading and testing hold their spots in a layer of their own, so nobody sowing or cutting there is in the way. -->
+  <ReservationLayerDef>
+    <defName>PhobosFarming_SoilCare</defName>
+  </ReservationLayerDef>
+
+  <JobDef>
+    <defName>PhobosFarming_SpreadOnField</defName>
+    <driverClass>Phobos.Farming.JobDriver_PhobosSpreadOnField</driverClass>
+    <reportString>feeding a field.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosFarming_TestSoil</defName>
+    <driverClass>Phobos.Farming.JobDriver_PhobosTestSoil</driverClass>
+    <reportString>testing a field's soil.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <!-- Growing work, between the game's own harvesting (100) and sowing (50), so a crop that is up is fed before the next field is begun. Testing comes first: lime waits
+       for it. -->
+  <WorkGiverDef>
+    <defName>PhobosFarming_TestSoil</defName>
+    <label>test soil</label>
+    <giverClass>Phobos.Farming.WorkGiver_PhobosTestSoil</giverClass>
+    <workType>Growing</workType>
+    <verb>test the soil of</verb>
+    <gerund>testing the soil of</gerund>
+    <priorityInType>80</priorityInType>
+    <scanThings>false</scanThings>
+    <scanCells>true</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosFarming_SpreadOnField</defName>
+    <label>feed and lime fields</label>
+    <giverClass>Phobos.Farming.WorkGiver_PhobosSpreadOnField</giverClass>
+    <workType>Growing</workType>
+    <verb>spread on</verb>
+    <gerund>spreading on</gerund>
+    <priorityInType>70</priorityInType>
+    <scanThings>false</scanThings>
+    <scanCells>true</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

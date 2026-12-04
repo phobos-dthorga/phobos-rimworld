@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/SoilLime.png",
+  "source": "assets/phobos-vehicles/generated/farming-soil/farming-soil-2.png",
+  "source_sha256": "f95ce7f8ec2ec466c52e856bf250f001df42e3344e4968e5e74cfdeb495462b6",
+  "target_sha256": "81941b224bd0d6177d1bcabe2985da0ca7963ee7d406ca4f952eab829a1bdef9",
+  "size": [
+    128,
+    128
+  ],
+  "square": 3,
+  "date": "2026-12-04T13:56:01",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

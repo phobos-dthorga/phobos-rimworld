@@ -1,12 +1,12 @@
 # Farming
 
-**Status (24 Nov 2026):** living; written from the code at D'thorga Farming 0.7.9 and D'thorga Framework 0.273.2. Built: paddocks,
+**Status (4 Dec 2026):** living; written from the code at D'thorga Farming 0.9.0 and D'thorga Framework 0.434.0. Built: paddocks,
 the field run, the combine with three fronts, the chaser bin, the field bin and the silo, crop classes, the Thane tractors (T60,
 T130 and the articulated T400, two models each), the turnover plough, two cultivators, the seed drill, bought seed, "Hands use
-seed too", the Agricultural Frame's hay limit, research and parts bills. **Passed in game by the owner:** row 298 (tall upgrade
+seed too", field care, the Agricultural Frame's hay limit, research and parts bills. **Passed in game by the owner:** row 298 (tall upgrade
 trees scroll, Farming's among them); row 301 in part (the D'thorga tab). **Seen in play, no verdict yet:** row 283 (the
 Agricultural Frame's hay). **Not yet tested in game:** everything else, including rows 272 to 274 (paddocks and the combine), 276
-and 277 (tillage and sowing), 280, 281, 285, 291 to 293 and 379. The side industries, soil rules, other harvesters, sprayers and
+and 277 (tillage and sowing), 280, 281, 285, 291 to 293 and 379. The side industries, the Realistic soil rules, other harvesters, sprayers and
 farms on other tiles are designs only.
 
 This page says how D'thorga Farming works now: machine-worked paddocks and the machines that work them. Three Framework pieces it
@@ -54,7 +54,7 @@ because the harvest job gathers up to forty ripe cells around its first one by t
 beside a paddock took its plants too. Sowing already honours the zone's own "Allow sowing", so it needs no patch.
 
 A paddock remembers when it was last ploughed or cultivated (once a run has worked 90 % of it). The mark is shown in the end
-message and is kept for the soil rules to come; it does nothing else yet.
+message, and tells [field care](#field-care) that the ground has been worked.
 
 A gravship carries its growing zones with their IDs. A paddock's mark follows: a map asked about a zone it has never seen takes
 the mark from the map the zone left, or from a game component that keeps the marks of maps that are gone for a quadrum.
@@ -199,6 +199,20 @@ for 20 cells into their inventory and uses it cell by cell at the drill's rate; 
 refused with the reason shown. Other crops are sown free, as the game does. With Combat Extended, the handful is registered with
 its hold tracker so a loadout does not drop it.
 
+### Field care
+
+Every paddock has a soil: its acidity, humus, nitrogen, phosphorus and potassium, as averages over its squares, in grams a square. A harvest is multiplied by what
+care has earned, 1 at least and 1.3 at most. Growers lime, feed and test it by hand on three buttons; a **Soil tab** on the zone shows what each step adds, what the last test
+found, and what may be spread. With **Every growing zone, not paddocks alone** (off) a colony with no machines has it too. The sums, figures and sources are in
+[the soil record](../farming-soil.md#field-care-as-built-sl3-4-dec-2026).
+
+- **`SoilCare` is the one place that decides**: which zones have a soil, what it gives a crop, what a harvest takes, what is spread next. The buttons, the tab, the jobs
+  and the patches only ask and tell it. The sums are D'thorga Framework's `SoilRule`.
+- **A zone is worked in blocks of three squares by three** (`FieldBlocks`), each from one spot, held in a reservation layer of its own.
+- **Goods join by XML**: a `PhobosSoilGoodExtension` says what a gram of something gives. D'thorga Framework's Dubs Bad Hygiene tie-in gives biosolids theirs and reports what
+  Dubs' own job lays (`SoilGoods.Lay`).
+- **Three patches** (`SoilPatches.cs`): a postfix on `Plant.YieldNow`, a prefix on `Plant.PlantCollected` that never stops it, a postfix on `Zone.GetInspectTabs`.
+
 ### The Agricultural Frame's hay
 
 With The Dead Man's Switch - Legion, its Agricultural Frame drops extra hay with every plant it harvests. With **Agricultural
@@ -261,6 +275,9 @@ with nowhere to pour, no way to a row (four failed rows in a row), orders taken 
 the area gone, the worker gone (unhitched or lost), out of seed, or stopped by the player; a sweep that leaves rows unreached ends
 "partly". A drive standing still for 600 ticks counts as stuck. These figures are authored on `CompProperties_PhobosFieldRun`.
 
+**Field care** brings a field's soil up to now when somebody asks: a harvest (its factor is kept for an hour), an order, a test, the tab, or a grower's work scan, which looks
+at each field at most every 500 ticks.
+
 **Daily** a map drops paddock marks whose zones no longer exist.
 
 **On demand**: the paddock postfixes, once per growing zone a colonist's work scan asks about (the last map's component is
@@ -278,7 +295,7 @@ Under `src/PhobosFarming/` unless named.
 
 | File | What it holds |
 | --- | --- |
-| `FarmingMod.cs` | `FarmingSettings` (four settings), the mod, its one settings page, its load line, Harmony |
+| `FarmingMod.cs` | `FarmingSettings` (six settings), the mod, its one settings page, its load line, Harmony |
 | `Paddocks.cs` | `PaddockState`, `MapComponent_PhobosPaddocks`, `GameComponent_PhobosPaddocksAdrift`, the `Paddocks` service and its buttons |
 | `PaddockPatches.cs` | The three postfixes: the zone's buttons, the grower giver's requirements, the harvest giver's cell test |
 | `Crops.cs` | `PhobosCropClassDef`, `PhobosCropExtension`, `Crops.ClassOf` and `OwnSeed` |
@@ -287,7 +304,14 @@ Under `src/PhobosFarming/` unless named.
 | `Implements.cs` | `CompPhobosImplement` (draught, lowering by hand), `CompPhobosTillage`, `CompPhobosSeedDrill` |
 | `HandSeed.cs` | `SeedRates`, "Hands use seed too" and its two postfixes, Combat Extended's hold tracker |
 | `AgriculturalFrameHay.cs` | The frame's hay list, set and restored |
+| `Soil/SoilCare.cs` | `SoilRules` (the preset) and the field care service |
+| `Soil/FieldSoil.cs` | A field's soil, orders, last test and work under way; its blocks |
+| `Soil/SoilJobs.cs` | The two growing jobs: spreading and testing |
+| `Soil/SoilButtons.cs`, `Soil/ITab_PhobosSoil.cs`, `Soil/SoilWords.cs` | The buttons, the Soil tab, the words for acidity |
+| `Soil/SoilPatches.cs` | Field care's three patches |
 | `Seen.cs` | Seen-in-play notes |
+| `src/PhobosFramework/Rules/SoilRule.cs`, `src/PhobosFramework/Soil/SoilGoods.cs` | The soil's sums and figures (game-free); goods that may be spread |
+| `src/PhobosFramework.Hygiene/BiosolidsInSoil.cs` | Dubs' spreading, reported to the soil |
 | `src/PhobosFramework.Vehicles/Field/CompPhobosFieldRun.cs` | The field run: rows, sweep, pouring trips, ends |
 | `src/PhobosFramework.Vehicles/Field/IVehicleFieldWorker.cs`, `Implements.cs` | The worker contract; held, driven and lowered |
 | `src/PhobosFramework.Vehicles/Field/FieldConditions.cs`, `FieldMachinePaths.cs` | Engine-load conditions; straight rows |
@@ -299,7 +323,7 @@ Under `src/PhobosFarming/` unless named.
 The modders' types, linked to [the reference site](https://phobos-dthorga.github.io/phobos-rimworld/) (pages are
 `api/<Namespace>.<Type>.html`):
 
-- **[`PhobosCropClassDef`][r1]** (`harvestIsSeed`, `leavesStraw`) and **[`PhobosCropExtension`][r2]** (`cropClass`) on a plant.
+- **[`PhobosCropClassDef`][r1]** (`harvestIsSeed`, `leavesStraw`, `nitrogen`, `phosphorus`, `potassium`, `legume`) and **[`PhobosCropExtension`][r2]** (`cropClass`) on a plant.
   Placing another mod's crop takes one conditional patch, shown in
   [Farming for modders](../../modding/farming.md).
 - **[`CompProperties_PhobosHarvester`][r3]**: `fronts` (each a [`PhobosHarvestFront`][r4]: `node`, `width`, `takes`, `label`),
@@ -313,7 +337,8 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
 - **[`PhobosVehicleShaftLoadDef`][r12]**: the threshing drum and front take 40 % of the rated power while a row is driven, the
   unloading auger 5 % while pouring (`ShaftLoads.xml`, authored, to tune). Only the vehicle carrying the work pays: a tractor pays
   its implement's draught, never a drum; a towed bin's auger is free.
-- `Common/Patches/Crops.xml` (the classes) and `Traders_Seed.xml` (bought seed); `Mods/CombatExtended/Patches/Machines_Armour.xml`
+- **`PhobosSoilGoodExtension`** on anything that may be spread, and **`PhobosSoilRulesDef`** (the soil's figures, and the rock that sweetens land): D'thorga Framework's `Soil.xml`.
+- `Common/Patches/Crops.xml` (the classes), `Traders_Seed.xml` (bought seed) and `Traders_Soil.xml` (urea, quicklime, kits); `Mods/CombatExtended/Patches/Machines_Armour.xml`
   gives the combine's parts Combat Extended's Skin figures (2 mm, 4 MPa). `python scripts/check-vehicle-armour.py` holds it to the
   Def.
 
@@ -340,6 +365,8 @@ reference](../settings-reference.md#dthorga-farming).
 | Hands may help on new paddocks | Off | Paddocks |
 | A machine's driver can fail a harvest, as by hand | On | Harvest |
 | Hands use seed too | Off | Seed |
+| Soil rules | Field care | Field care |
+| Every growing zone, not paddocks alone | Off | Field care |
 | Agricultural Frame: hay only from straw crops (only while The Dead Man's Switch - Legion is active) | On | Other mods |
 
 Every one takes effect at once; the hay setting is applied when the window closes. D'thorga Framework's **Rain soaks open fields**
@@ -348,7 +375,7 @@ Every one takes effect at once; the hay setting is applied when the window close
 ## Saved data and removal
 
 - **Paddocks**: on each map, `PhobosPaddocks` (per zone: its ID, machine-worked, hands may help, the "Allow sowing" it had, last
-  tilled and when). Marks of a map that is gone wait on the game under `PhobosPaddocksAdrift` for a quadrum.
+  tilled and when, and its soil: figures, orders, last test, spreading under way and opened sacks). Marks of a map that is gone wait on the game under `PhobosPaddocksAdrift` for a quadrum.
 - **The combine**: what a row has cut and not yet poured, its second products and the run's totals (`PhobosHarvestRow`,
   `PhobosHarvestSecond`, `PhobosHarvestTotals`), its paddock, plants cut and failed. Saved because plants are destroyed as they
   are cut; a product whose Def is gone is dropped on load.
@@ -376,7 +403,8 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
   postfixes settled on.
 - **Vanilla Gravship Expanded**: the Farming sub-tab nests under its Architect category too; the game's gravship carries paddock
   marks with their zones.
-- **Dubs Bad Hygiene**: through the Framework, its irrigation is the soil's water when rain soaks the fields.
+- **Dubs Bad Hygiene**: through the Framework, its irrigation is the soil's water when rain soaks the fields, and its biosolids feed the soil. Its own faster growth is
+  left as it is.
 - **Other mods' parts** fill the machines' parts bills where installed.
 
 ## Performance
@@ -392,7 +420,8 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **Only grain, pulses, oilseeds and row crops have a machine.** Haygrass, cotton and root crops wait for harvesters that do not
   exist yet, and stay for hands. Sprayers, balers, mowers and pickers are designs only.
 - **The flour cereals** of Vanilla Cooking Expanded are never machine-harvested; a drill still sows them from bought seed.
-- **The tilled mark does nothing yet**: the soil rules, presets and field care are not built.
+- **Field care has no machines**: lime and fertiliser are spread by hand, on a paddock too. Weeds, rolling and mulching are not built, and nor is the Realistic preset.
+  Without Dubs Bad Hygiene nothing yet feeds phosphorus.
 - **Farms on other tiles** and the farming side industries (feed mill and the like) are designs only.
 - **The chaser bin, tractors and implements have no Combat Extended armour figures**; only the combine does.
 - **A towed bin's or drill's auger takes no engine power** from anyone.
@@ -413,7 +442,8 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 
 None of these is a test in game.
 
-- **Rule tests** (`tests/PhobosFramework.Rules.Tests`): `HarvestRuleTests`, `FieldWorkRuleTests`, `RowPlanRuleTests`;
+- **Rule tests** (`tests/PhobosFramework.Rules.Tests`): `HarvestRuleTests`, `FieldWorkRuleTests`, `RowPlanRuleTests`,
+  `SoilRuleTests`;
   (`tests/PhobosFramework.Vehicles.Rules.Tests`): `CouplingRuleTests`.
 - **Python**: `tests/test_trailer_hitch_reach.py`, `tests/test_check_vehicle_armour.py`, `tests/test_check_research.py`,
   `tests/test_parts_bills.py`, `tests/test_check_upgrade_trees.py`.

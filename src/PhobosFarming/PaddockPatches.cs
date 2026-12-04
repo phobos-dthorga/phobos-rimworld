@@ -26,6 +26,7 @@ public static class Patch_ZoneGrowing_GetGizmos
             yield return gizmo;
         }
         foreach (Gizmo gizmo in Paddocks.Gizmos(zone)) yield return gizmo;
+        foreach (Gizmo gizmo in SoilButtons.For(zone)) yield return gizmo;
     }
 }
 

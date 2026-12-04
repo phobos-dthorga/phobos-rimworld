@@ -5,13 +5,13 @@ harvester cuts it, row by row by themselves.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.8.1, built 28 November 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.9.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.**
 
 ## Read this first (gotchas)
 
 - **Not yet tested in game.** The owner has not passed any of it yet: it is built and checked offline, and read from the game's
   and the mods' code.
-- **Needs Vehicle Framework and D'thorga Framework** (0.202.0 or later). Load it after both; its About file asks for that order,
+- **Needs Vehicle Framework and D'thorga Framework** (0.434.0 or later). Load it after both; its About file asks for that order,
   so RimSort sorts it for you.
 - **RimWorld 1.7 only.**
 - **Mark the field first**: select a growing zone and press **Machine-worked**. Colonists then keep off it, unless **Hands may
@@ -33,7 +33,7 @@ Version 0.8.1, built 28 November 2026 for House D'thorga. **Not yet tested in ga
   four times as long only while its fan has power.** **Empty a bin or silo before taking it down**: full, at most 40 heaps are
   saved, and it warns you first.
 - **Settings to decide before you start**: **Hands may help on new paddocks** (off), **A machine's driver can fail a harvest, as
-  by hand** (on) and **Hands use seed too** (off), and, with The Dead Man's Switch - Legion, **Agricultural Frame: hay only from
+  by hand** (on), **Hands use seed too** (off), **Soil rules** (Field care) and **Every growing zone, not paddocks alone** (off), and, with The Dead Man's Switch - Legion, **Agricultural Frame: hay only from
   straw crops** (on). What each does is under [Settings](#settings).
 - **Safe to add to a running colony.**
 - **Removing it**: paddocks become plain growing zones, and every combine, tractor, implement, chaser bin, field bin and silo
@@ -52,6 +52,8 @@ How to plough, sow and harvest, step by step, is in the player guide's [Farming 
   bin or silo with room.
 - **Grain held by weight**, as one amount, in a chaser bin, field bin or grain silo. Pour it onto the ground, where colonists haul
   it as usual. It goes off as it would in the open.
+- **Field care**: each paddock has a soil with its own acidity, humus and plant food. Growers test it, lime it and feed it by hand for up to three tenths more
+  harvest; left alone it gives what the plain game does.
 - **Upgrades** on every machine (below).
 
 | Machine | What it is | Holds |
@@ -83,6 +85,8 @@ In **Options > Mod settings > D'thorga Farming**.
 | Hands may help on new paddocks | On: colonists may still sow and harvest a paddock by hand. Off: machines alone work a new paddock until you turn **Hands may help** on for it | Off |
 | A machine's driver can fail a harvest, as by hand | A combine's driver loses some plants to a failed harvest by the same chance a colonist harvesting by hand would: a skilled driver loses fewer | On |
 | Hands use seed too | On: a colonist sowing a crop whose harvest is its own seed (grains, peas, oilseeds, corn) first takes a handful of that crop from a stockpile, about 3% of what each cell will yield, and won't sow it without one. Off: sowing by hand is free, as in the game. Cotton, hay and potatoes are always free | Off |
+| Soil rules | **Field care**: ploughing, feeding, liming and testing a field each add to its harvest; neglect takes nothing away. **Off**: the game's own fertility and nothing more. What a field holds is kept in your save either way | Field care |
+| Every growing zone, not paddocks alone | On: every growing zone has a soil to care for, so a colony with no machines can feed and lime its fields too. Off: only paddocks | Off |
 | Agricultural Frame: hay only from straw crops | With The Dead Man's Switch - Legion. On: its Agricultural Frame's extra hay comes only from crops that leave straw (grains, peas, chickpeas, canola, corn, sunflowers, haygrass). Off: hay from every plant, as its author made it | On |
 
 **Rain soaks open fields**, which helps any outdoor growing zone, is a D'thorga Framework setting (under **Fields**, off by

@@ -16,6 +16,26 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.434.0] - 2026-12-04 - Draft
+
+The soil behind D'thorga Farming's field care, and the goods it uses. Not yet tested in game.
+
+### Added
+
+- **Quicklime, urea and the soil test kit**: goods that D'thorga Farming uses and D'thorga Chemistry, which is being built, will make. Without Farming nothing sells or uses them.
+- **Potash feeds a field** with potassium, as well as melting glass.
+- **Biosolids from Dubs Bad Hygiene** hold nitrogen, phosphorus, potassium and carbon, which a field's soil counts with D'thorga Farming. What Dubs does with them is unchanged.
+
+### For modders
+
+- **A soil's sums** (SoilRule): acidity, humus and three plant foods through weather, lime, fertiliser, ploughing and harvest, worked out in one step over any time. Every figure is in one place and XML may
+  change it.
+- **Goods to spread** (PhobosSoilGoodExtension): what a gram of something gives the soil. A mod whose own work spreads them says so with one call.
+
+### Save compatibility
+
+Safe to add. Nothing new is saved here.
+
 ## [0.433.0] - 2026-12-04 - Draft
 
 A machine of D'thorga Chemistry, which is being built, now shows on the map what goes on inside it. No building uses this yet. Not yet tested in game.

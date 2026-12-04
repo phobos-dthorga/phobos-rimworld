@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What feeds and sweetens a field (Framework 0.434.0; docs/development/farming-soil.md). D'thorga Farming spreads them and D'thorga Chemistry makes them, so they
+       are here, where both find them. Anything else that is spread on land joins with one patch: add a PhobosSoilGoodExtension to it (docs/modding/farming.md).
+       gives is grams in each gram: the elements themselves, not the oxides a sack's label counts in; lime is against pure limestone, 1. Prices are authored. -->
+  <Phobos.Framework.Soil.PhobosSoilRulesDef>
+    <defName>PhobosFramework_SoilRules</defName>
+    <label>soil rules</label>
+    <!-- The figures stand in the code (Phobos.Framework.Rules.SoilFigures), each with its source or its reason. A patch adds a figures node
+         here with the ones it changes, by the same names. -->
+    <sweetRocks>
+      <li>Limestone</li>
+      <li>Marble</li>
+    </sweetRocks>
+  </Phobos.Framework.Soil.PhobosSoilRulesDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosQuicklime</defName>
+    <label>quicklime</label>
+    <description>Limestone with its gas burned out of it, in white lumps. It sweetens sour soil. It also takes up water fiercely and grows hot as it does, so keep it dry.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Goods/Quicklime</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Stone_Drop</soundInteract>
+    <soundDrop>Stone_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>2.5</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Framework.Soil.PhobosSoilGoodExtension">
+        <gives>
+          <!-- Calcium oxide, 56.08 g a mole against limestone's 100.09. -->
+          <lime>1.78</lime>
+        </gives>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosUrea</defName>
+    <label>urea</label>
+    <description>White pellets, nearly half of them nitrogen by weight. The strongest solid feed there is for a crop, and safe to keep: it does not explode. Rain washes it away.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Goods/Urea</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>6</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>6</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Framework.Soil.PhobosSoilGoodExtension">
+        <gives>
+          <!-- CO(NH2)2: 28.01 g of nitrogen in 60.06. -->
+          <nitrogen>0.466</nitrogen>
+        </gives>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- One kit for a field's soil and, later, for samples from the ground round a works (chemistry.md, CH24). D'thorga Farming has its recipe. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosSoilTestKit</defName>
+    <label>soil test kit</label>
+    <description>A case of small bottles, a rack of tubes and a colour card. Shaken up with a little soil, the drops turn red for sour ground and blue for chalky, and others show how much food a crop would find in it. One kit does about twenty fields.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Goods/SoilTestKit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>60</MarketValue>
+      <Mass>1.5</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+</Defs>

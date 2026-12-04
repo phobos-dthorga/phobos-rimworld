@@ -1,0 +1,63 @@
+[
+  {
+    "name": "farming-soil",
+    "title": "The soil test kit, and the three field care buttons",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/Harvest.png",
+        "role": "our approved button for harvesting a field: match its square field seen from straight above, its outline weight and its flat colours"
+      },
+      {
+        "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/Paddock.png",
+        "role": "our approved button for marking a field: match its square field of green crop and its thick outline"
+      }
+    ],
+    "art_plan": {
+      "item": "the soil test kit (D'thorga Framework's Soil.xml) and D'thorga Farming's buttons Feed the crop, Lime the soil and Test the soil",
+      "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming",
+      "size": "the kit about 64 px in game, the buttons 75; each is near 500 px here",
+      "why": "seen in the game, so the paid service; approved by the owner on 4 Dec 2026 by card (\"Yes, up to US$1 (Recommended)\")",
+      "note": "four on one sheet, to spend less, and so that the three buttons are one family",
+      "sheet": [
+        2,
+        2
+      ],
+      "white_goods": true,
+      "pieces": [
+        {
+          "name": "SoilTestKit",
+          "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Goods/SoilTestKit.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "SoilFeed",
+          "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/SoilFeed.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "SoilLime",
+          "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/SoilLime.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "SoilTest",
+          "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/SoilTest.png",
+          "size": 128,
+          "square": true
+        }
+      ]
+    },
+    "prompt": "Create ORIGINAL sprites for a farming mod of the game RimWorld. Images 1 and 2 are our approved buttons: match their square field seen from straight above, their thick near-black outline and their flat colours only.\n\nSquare canvas, plain pure white background, holding a SHEET OF 4 SEPARATE OBJECTS in 2 equal columns and 2 equal rows. Each object is centred in its own quarter of the sheet, fills about 78 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them.\n\nTOP LEFT, an item lying on the ground, seen from a high three-quarter view: a SOIL TEST KIT. An open hard case of dark green painted steel with a carrying handle, its lid standing up behind. In the case stand three small square bottles with black caps, one holding red liquid, one amber and one blue, beside a short rack of four glass test tubes whose liquids run red, orange, green and blue. Inside the lid, one plain strip of colour squares from red through yellow and green to blue.\n\nTOP RIGHT, a button, FEED THE CROP: a square field seen from straight above, with rows of rich green crop on dark brown soil, and lying large over its middle a plain undyed woven sack, tipped over towards the lower left, pouring a fan of small round pure white pellets over the rows.\n\nBOTTOM LEFT, a button, LIME THE SOIL: a square field seen from straight above, of bare brown ploughed soil in straight furrows with NO crop at all, its lower half dusted white, and lying large over its middle a steel hand scoop with a wooden handle, heaped with rough chalky white lumps and powder.\n\nBOTTOM RIGHT, a button, TEST THE SOIL: a square field seen from straight above, of bare brown soil in straight furrows, and standing large over its middle one big glass test tube with a round bottom, tilted a little, the lower third of it full of brown soil and the rest full of clear bright green liquid.\n\nThe three buttons are one family: the same square field of the same size with the same thick outline and slightly rounded corners. Each must be told from the others at once when drawn only 64 pixels wide: the sack and green rows, the white heap on a scoop, the green glass tube.\n\nStyle: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo people, hands, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, frame, grid lines or shadow outside the objects."
+  }
+]

@@ -235,6 +235,13 @@ for when they are.
 | 23 Nov | Fallback: fertility 1 to 1.8 when soaked | agent default | DBH's own default strength | [fs], Rain that soaks the fields (SL10, built 23 Nov 2026) |
 | 23 Nov | Off takes the patches out, no restart | agent choice | Owner's worry: performance | [fs], Rain that soaks the fields (SL10, built 23 Nov 2026) |
 | 23 Nov | DBH rain irrigation off: nothing happens | agent choice | Player turned it off in Dubs | [fs], Rain that soaks the fields (SL10, built 23 Nov 2026) |
+| 4 Dec | Field care by hand first, so lime and urea have a use | owner | — | [fs], Field care as built (SL3, 4 Dec 2026) |
+| 4 Dec | Biosolids have their own N, P and K, beside Dubs' effect | owner | — | [fs], Field care as built (SL3, 4 Dec 2026) |
+| 4 Dec | Biosolids add carbon too | owner | — | [fs], Field care as built (SL3, 4 Dec 2026) |
+| 4 Dec | Shares add up to 30 %; none is ever taken away | agent default | Field care never punishes | [fs], Field care as built (SL3, 4 Dec 2026) |
+| 4 Dec | A square's soil is a ninth of a real one's | agent default | Real soil changes too slowly to see | [fs], Field care as built (SL3, 4 Dec 2026) |
+| 4 Dec | Goods and kit live in D'thorga Framework | agent choice | Chemistry uses them without Farming | [fs], Field care as built (SL3, 4 Dec 2026) |
+| 4 Dec | Hand lime recipe stays beside the kiln (overturns SL6) | agent choice | Standing down would break a bill | [fs], Field care as built (SL3, 4 Dec 2026) |
 
 [fm]: ../farming-machines.md
 [b1]: ../farming-batch-one.md

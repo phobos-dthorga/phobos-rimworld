@@ -1,0 +1,296 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Soil;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+namespace Phobos.Farming;
+
+/// <summary>How deep the soil rules go. Saved by name: never rename one.</summary>
+public enum SoilRules
+{
+    /// <summary>The game's own fertility and nothing more.</summary>
+    Off,
+    /// <summary>Care adds to a harvest; neglect takes nothing away.</summary>
+    FieldCare,
+}
+
+/// <summary>
+/// Field care (Farming 0.9.0; docs/development/farming-soil.md, SL3): the one place that knows which fields have a soil, what it gives a crop, what a harvest takes,
+/// and what is to be spread or tested next. Buttons, the Soil tab, jobs and patches ask and tell it; none of them reckons anything itself.
+/// </summary>
+[StaticConstructorOnStartup]
+public static class SoilCare
+{
+    /// <summary>How often a field is looked at for work, ticks.</summary>
+    const int LookTicks = 500;
+    /// <summary>A field being limed is tested again after this many days. Authored [A].</summary>
+    public const int RetestDays = 15;
+    /// <summary>Spreading that has got no further for this long is ended as it is: the last of it lies where nobody can get to. Authored [A].</summary>
+    const int StuckTicks = 2 * GenDate.TicksPerDay;
+    /// <summary>How much of a field must have its crop up before it is fed, so fertiliser is not washed out of bare ground. Authored [A].</summary>
+    const float CropUpShare = 0.5f;
+    /// <summary>What a crop in no class takes, grams in a kilogram of harvest: a watery vegetable (tomatoes, North Carolina State Extension AG-439-16).</summary>
+    const float OtherNitrogen = 3f, OtherPhosphorus = 1f, OtherPotassium = 4f;
+
+    static readonly Dictionary<ThingDef, SoilNeed> needs = new();
+
+    static SoilCare() => SoilGoods.Laid += Laid;
+
+    static SoilFigures Figures => PhobosSoilRulesDef.Current.figures;
+
+    public static bool On => FarmingMod.Settings.soilRules != SoilRules.Off;
+
+    /// <summary>Whether this zone's soil is cared for: every paddock, and any other growing zone where the player has said so.</summary>
+    public static bool Covers(Zone_Growing zone) => On && zone.Cells.Count > 0 && (FarmingMod.Settings.soilEverywhere || Paddocks.IsPaddock(zone));
+
+    /// <summary>The soil of a field, made as the land was found the first time it is asked for; null for a zone the rules do not cover.</summary>
+    public static FieldSoil? Of(Zone? zone)
+    {
+        if (zone is not Zone_Growing growing || growing.Map is not { } map || !Covers(growing)) return null;
+        PaddockState state = map.GetComponent<MapComponent_PhobosPaddocks>().Ensure(growing);
+        if (state.soil != null) return state.soil;
+        IntVec3 first = growing.Cells[0];
+        float differs = Rand.ValueSeeded(Gen.HashCombineInt(Gen.HashCombineInt(map.Tile.GetHashCode(), first.x / 25), first.z / 25)) * 2f - 1f;
+        return state.soil = new FieldSoil(Land(map, differs), differs, growing.Cells.Count);
+    }
+
+    /// <summary>The soil under one square, and its zone.</summary>
+    public static FieldSoil? At(Map? map, IntVec3 cell, out Zone_Growing? zone)
+    {
+        zone = null;
+        if (!On || map == null || !cell.InBounds(map)) return null;
+        zone = map.zoneManager.ZoneAt(cell) as Zone_Growing;
+        return zone == null ? null : Of(zone);
+    }
+
+    // ---- The land ----
+
+    static Map? landMap;
+    static double landRain, landWarmth;
+    static bool landSweet;
+
+    /// <summary>The land a field was made on: the world map's rain and warmth there, and whether limestone lies under it.</summary>
+    static SoilSite Land(Map map, float differs)
+    {
+        if (map != landMap)
+        {
+            landRain = map.TileInfo.rainfall;
+            landWarmth = map.TileInfo.temperature;
+            landSweet = map.Tile.Valid && Find.World.NaturalRockTypesIn(map.Tile).Any(rock => PhobosSoilRulesDef.Current.sweetRocks.Contains(rock.defName));
+            landMap = map;
+        }
+        return SoilRule.Site(Figures, landRain, landWarmth, landSweet, differs);
+    }
+
+    public static SoilSite SiteOf(Zone_Growing zone, FieldSoil soil) => Land(zone.Map, soil.Differs);
+
+    public static SoilState Now(Zone_Growing zone, FieldSoil soil) => soil.Now(SiteOf(zone, soil), zone.Cells.Count);
+
+    // ---- The crop ----
+
+    /// <summary>What this crop wants under each square, from the weight of its harvest and what its class says is in it.</summary>
+    public static SoilNeed NeedOf(ThingDef crop)
+    {
+        if (needs.TryGetValue(crop, out SoilNeed need)) return need;
+        double kilograms = crop.plant?.harvestedThingDef is { } product ? Mathf.Max(0f, crop.plant.harvestYield) * product.BaseMass : 0;
+        PhobosCropClassDef? kind = Crops.ClassOf(crop);
+        need = kind == null ? SoilRule.Need(Figures, kilograms, OtherNitrogen, OtherPhosphorus, OtherPotassium, legume: false)
+            : SoilRule.Need(Figures, kilograms, kind.nitrogen, kind.phosphorus, kind.potassium, kind.legume);
+        needs[crop] = need;
+        return need;
+    }
+
+    public static SoilShares SharesOf(Zone_Growing zone, FieldSoil soil, ThingDef crop) =>
+        SoilRule.Shares(Figures, SiteOf(zone, soil), Now(zone, soil), NeedOf(crop));
+
+    /// <summary>What a plant's harvest is multiplied by: 1 where nothing is cared for, never less.</summary>
+    public static float FactorFor(Plant plant)
+    {
+        if (!On || !plant.sown || !plant.Spawned || At(plant.Map, plant.Position, out Zone_Growing? zone) is not { } soil) return 1f;
+        return soil.FactorFor(plant.def, () => (float)SharesOf(zone!, soil, plant.def).Factor);
+    }
+
+    /// <summary>A ripe plant is being harvested, by hand or machine: it has used what lay under it.</summary>
+    public static void Harvested(Plant plant)
+    {
+        if (!On || !plant.sown || !plant.Spawned || At(plant.Map, plant.Position, out Zone_Growing? zone) is not { } soil || !plant.CanYieldNow()) return;
+        SoilRule.Cut(Figures, Now(zone!, soil), NeedOf(plant.def), zone!.Cells.Count);
+    }
+
+    /// <summary>A machine has worked most of a field with its plough or cultivator.</summary>
+    public static void Tilled(Zone_Growing zone, bool deeply)
+    {
+        if (Of(zone) is not { } soil) return;
+        SoilRule.Till(Figures, Now(zone, soil), deeply);
+        soil.Changed();
+    }
+
+    /// <summary>Another mod's own work laid something on a square.</summary>
+    static void Laid(Map map, IntVec3 cell, ThingDef what, double kilograms)
+    {
+        if (At(map, cell, out Zone_Growing? zone) is not { } soil || SoilGoods.Of(what) is not { } good) return;
+        SoilRule.Spread(Figures, Now(zone!, soil), good, kilograms * 1000 / zone!.Cells.Count);
+        soil.Changed();
+    }
+
+    // ---- Orders (the buttons and the Soil tab call these) ----
+
+    public static void SetFeed(Zone_Growing zone, bool on)
+    {
+        if (Of(zone) is not { } soil) return;
+        soil.feed = on;
+        if (!on && soil.work is { } work && SoilGoods.Of(work.what) is { Feeds: true }) soil.work = null;
+        soil.Changed();
+    }
+
+    public static void SetLime(Zone_Growing zone, bool on)
+    {
+        if (Of(zone) is not { } soil) return;
+        soil.lime = on;
+        if (!on && soil.work is { } work && SoilGoods.Of(work.what) is { Sweetens: true }) soil.work = null;
+        soil.Changed();
+    }
+
+    public static void SetTestNow(Zone_Growing zone, bool on)
+    {
+        if (Of(zone) is { } soil) soil.testNow = on;
+    }
+
+    public static void SetBarred(Zone_Growing zone, ThingDef what, bool barred)
+    {
+        if (Of(zone) is not { } soil) return;
+        soil.barred.Remove(what);
+        if (barred) soil.barred.Add(what);
+        if (barred && soil.work?.what == what) soil.work = null;
+        soil.Changed();
+    }
+
+    // ---- The work ----
+
+    /// <summary>What is being spread on this field, or is to be: looked at afresh now and then, and left alone while it is under way.</summary>
+    public static SpreadWork? WorkOn(Zone_Growing zone, FieldSoil soil)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now < soil.nextLook) return soil.work;
+        soil.nextLook = now + LookTicks;
+        soil.lacks = null;
+        if (soil.work is { what: { } under } doing)
+        {
+            if (now < soil.heldUntil) return doing;
+            if (now - doing.lastTick > StuckTicks)
+            {
+                Finish(soil, doing);
+                return null;
+            }
+            return Has(zone.Map, soil, under) ? doing : soil.work = null;
+        }
+        if (!soil.feed && !soil.lime) return null;
+        SoilState state = Now(zone, soil);
+        // Lime by the test alone: the last one found the field sour, and it has had none since.
+        if (soil.lime && soil.reading is { } reading && reading.tick > soil.limedTick && reading.ph < Figures.goodFromPh
+            && Choose(zone, soil, good => SoilRule.LimeWanted(Figures, state, good)) is { } sweeten) return soil.work = sweeten;
+        if (soil.feed && zone.GetPlantDefToGrow() is { } crop && CropUp(zone, crop))
+        {
+            SoilNeed need = NeedOf(crop);
+            if (Choose(zone, soil, good => SoilRule.FeedWanted(Figures, state, need, good)) is { } food) return soil.work = food;
+        }
+        return null;
+    }
+
+    static SpreadWork? Choose(Zone_Growing zone, FieldSoil soil, System.Func<SoilGood, double> grams)
+    {
+        foreach (ThingDef what in SoilGoods.ByHand)
+        {
+            if (soil.barred.Contains(what) || grams(SoilGoods.Of(what)!) is not (> 0 and var wanted)) continue;
+            if (Has(zone.Map, soil, what)) return new SpreadWork { what = what, grams = (float)wanted, lastTick = Find.TickManager.TicksGame };
+            soil.lacks ??= what;
+        }
+        return null;
+    }
+
+    static bool Has(Map map, FieldSoil soil, ThingDef what) => soil.Opened(what) > 0f || map.listerThings.ThingsOfDef(what).Count > 0;
+
+    static bool CropUp(Zone_Growing zone, ThingDef crop)
+    {
+        int up = 0, wanted = Mathf.CeilToInt(zone.Cells.Count * CropUpShare);
+        foreach (IntVec3 cell in zone.Cells)
+        {
+            if (cell.GetPlant(zone.Map)?.def == crop && ++up >= wanted) return true;
+        }
+        return false;
+    }
+
+    /// <summary>The blocks still to be spread that somebody can stand in.</summary>
+    public static IEnumerable<FieldBlocks.Block> Left(Zone_Growing zone, FieldSoil soil, SpreadWork work) =>
+        soil.BlocksOf(zone, zone.Map).All.Where(block => block.Spot.IsValid && !work.done.Contains(block.Key));
+
+    public static float KilogramsFor(FieldBlocks.Block block, SpreadWork work) => block.Squares * work.grams / 1000f;
+
+    /// <summary>Whole units to open for this weight, beside what is open already. A hair less than a unit is not worth opening another for.</summary>
+    public static int UnitsFor(float kilograms, float opened, ThingDef what) =>
+        Mathf.Max(0, Mathf.CeilToInt((kilograms - opened) / Mathf.Max(what.BaseMass, 0.001f) - 0.001f));
+
+    /// <summary>Somebody has spread one block. What they carry is used up by whole units, the rest of the last one staying opened at the field. False when there was not
+    /// enough, and nothing was spread.</summary>
+    public static bool SpreadBlock(Pawn pawn, Zone_Growing zone, FieldSoil soil, SpreadWork work, FieldBlocks.Block block)
+    {
+        ThingDef what = work.what!;
+        if (SoilGoods.Of(what) is not { } good || work.done.Contains(block.Key)) return false;
+        float wanted = KilogramsFor(block, work), there = soil.Opened(what);
+        int units = UnitsFor(wanted, there, what);
+        Thing? carried = pawn.carryTracker.CarriedThing;
+        if (units > 0)
+        {
+            if (carried?.def != what || carried.stackCount < units) return false;
+            carried.SplitOff(units).Destroy();
+        }
+        soil.SetOpened(what, there + units * what.BaseMass - wanted);
+        SoilRule.Spread(Figures, Now(zone, soil), good, (double)work.grams * block.Squares / zone.Cells.Count);
+        work.done.Add(block.Key);
+        work.lastTick = Find.TickManager.TicksGame;
+        if (!Left(zone, soil, work).Any()) Finish(soil, work);
+        return true;
+    }
+
+    static void Finish(FieldSoil soil, SpreadWork work)
+    {
+        soil.work = null;
+        if (SoilGoods.Of(work.what) is { Sweetens: true }) soil.limedTick = Find.TickManager.TicksGame;
+        soil.Changed();
+    }
+
+    /// <summary>How much of the work under way is done, 0 to 1.</summary>
+    public static float DoneShare(Zone_Growing zone, FieldSoil soil, SpreadWork work)
+    {
+        int all = soil.BlocksOf(zone, zone.Map).All.Count;
+        return all == 0 ? 1f : Mathf.Clamp01((float)work.done.Count / all);
+    }
+
+    // ---- The test ----
+
+    public static bool WantsTest(FieldSoil soil) => soil.testNow
+        || (soil.lime && (soil.reading == null || Find.TickManager.TicksGame - soil.reading.tick > RetestDays * GenDate.TicksPerDay));
+
+    /// <summary>Somebody has tested the field: what they found is written down and said.</summary>
+    public static void Tested(Pawn pawn, Zone_Growing zone, FieldSoil soil)
+    {
+        SoilState state = Now(zone, soil);
+        soil.reading = new SoilReading
+        {
+            tick = Find.TickManager.TicksGame,
+            ph = (float)state.ph,
+            carbon = (float)state.carbon,
+            nitrogen = (float)state.All(SoilNutrient.Nitrogen),
+            phosphorus = (float)state.All(SoilNutrient.Phosphorus),
+            potassium = (float)state.All(SoilNutrient.Potassium),
+        };
+        soil.testNow = false;
+        soil.nextLook = 0;
+        Messages.Message("PhobosFarming_SoilTested".Translate(pawn.LabelShort.Named("PAWN"), zone.label.Named("ZONE"), SoilWords.Acidity(soil.reading.ph).Named("ACIDITY"),
+            soil.reading.ph.ToString("0.0").Named("PH")).Resolve(), new TargetInfo(zone.Cells[0], zone.Map), MessageTypeDefOf.TaskCompletion, historical: false);
+    }
+}

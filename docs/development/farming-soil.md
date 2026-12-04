@@ -1,6 +1,6 @@
 # Soil rules for D'thorga Farming: research and design (19 Nov 2026)
 
-**Status (23 Nov 2026):** mostly research and record: the presets, field care, the Realistic rules and the moisture ledger are not built (seed use is, in D'thorga Farming's [farm machines](farming-machines.md)). Nothing here is tested in game. The owner set its direction and answered every question it raised on 19 Nov 2026 (below). **One part is built**: [rain that soaks the fields](#rain-that-soaks-the-fields-sl10-built-23-nov-2026) (SL10), in D'thorga Framework 0.269.0, a setting off by default, not yet tested in game.
+**Status (4 Dec 2026):** [field care](#field-care-as-built-sl3-4-dec-2026) is built, in D'thorga Farming 0.9.0, all but its weeds; the Realistic rules and the moisture ledger are not (seed use is, in D'thorga Farming's [farm machines](farming-machines.md)). Nothing here is tested in game. The owner set its direction and answered every question it raised on 19 Nov 2026 (below). **Also built**: [rain that soaks the fields](#rain-that-soaks-the-fields-sl10-built-23-nov-2026) (SL10), in D'thorga Framework 0.269.0, a setting off by default, not yet tested in game.
 
 The owner's words, 19 Nov 2026, asked how deep the soil and crop rules should go: "We offer configurable settings for the player to
 choose from. I'm honest in saying that I tend to be weird one out in enjoying soil chemistry, realistic farming, etc." On moisture:
@@ -191,6 +191,98 @@ The model is Farming Simulator 25 (GIANTS Software): a field has states the play
 - **Nothing here runs down the soil**: skip every step and the paddock yields what the plain game gives.
 - **Weeds return each season** and are cleared by ploughing, cultivating or spraying; left alone they only remove the weeding share.
 
+## Field care as built (SL3, 4 Dec 2026)
+
+**Built in D'thorga Farming 0.9.0 and D'thorga Framework 0.434.0**: the presets Off and Field care, acidity, nitrogen, phosphorus, potassium and humus for each field, lime and fertiliser spread by hand, and
+the hand soil test. **Not yet tested in game.** Weeds, rolling, mulching and the Realistic preset are not built. It came first so that D'thorga Chemistry's lime and urea have a use.
+
+**The owner's words**: "Go, start on the Farming jobs please ^,==,^".
+
+| Card (4 Dec 2026) | Options offered | The owner's answer |
+| --- | --- | --- |
+| What urea does where Dubs Bad Hygiene has its own fertiliser | Bigger harvest (recommended) · Dubs' faster growth · Both at once | **"Can the biosolids have their own NPK ratio?"** |
+| Nitrogen, phosphorus and potassium | Yes: one N-P-K soil (recommended) · Nutrients only, no faster growth · Biosolids for nitrogen only | **"On top of their own NPK, they should also add some carbon. How does that affect the outcome once more?"** |
+| Pictures for the kit and three buttons | Yes, up to US$1 (recommended) · The kit only · Not yet | **Yes, up to US$1** (US$0.43 spent) |
+
+So biosolids keep Dubs' own effect, a square that grows faster, exactly as it is, **and** their nitrogen, phosphorus, potassium and carbon count in our soil. The answer to the second card, as built:
+
+| | Urea | Biosolids |
+| --- | --- | --- |
+| **Nitrogen** | All at once; rain has half of it in weeks | A quarter at once, the rest freed slowly |
+| **Phosphorus, potassium** | None | Plenty of the first, a little of the second; both stay until a crop takes them |
+| **Carbon** | None | Adds humus, which holds nitrogen against the rain and slows every change of pH |
+| **Sourness** | Sours at once | Sours as its nitrogen is freed, more slowly and from a firmer soil |
+| **In a word** | Food for this crop | Food for this crop and the next ones |
+
+### What it lets, stops, changes, and who notices
+
+- **Lets**: a player earn up to three tenths more from a field by knowing it: test, lime, feed with what it is short of, plough, build humus.
+- **Stops**: nothing. A field nobody cares for gives what the plain game gives, and a little more where the land is neither sour nor chalky. A feed spread on sour soil still pays.
+- **Changes**: wet country wants lime and dry country never does; a legume before rice saves urea; ploughing every season costs humus; wood ash, limestone and sewage all have a use on the land.
+- **Who notices**: growers (the work), traders (stock), D'thorga Chemistry (its goods), Dubs Bad Hygiene's composters, and any mod that yields through the game's own harvest.
+
+### What each step adds
+
+Shares of the plain game's harvest, added together, all authored [A]: ploughing 4 % (cultivating 2 %), nitrogen 10 %, phosphorus 4 %, potassium 3 %, acidity 6 %, humus 3 %; 30 % with all of them.
+Each but tillage is earned in proportion. **A nutrient is not lost by being the scarcest**: Liebig's law belongs to Realistic.
+
+### The soil's own sums
+
+Game-free, in `SoilRule` (Framework), every figure in `SoilFigures` with its reason, and XML may change any of them.
+
+- **The land it was found as**: below the evaporation that its warmth could drive (58.93 mm a year for each °C, Holdridge), limestone stays in the ground and holds it near pH 8.2; above it, the rain
+  washes it out and aluminium holds it near 5.1 (Slessarev and others, *Nature*, 2016: the climate explains 42 % of the spread, and soils in between are few) [S]. Shown as calcium chloride reads it, 0.6
+  lower, the Australian way. Limestone or marble on the tile lifts it by up to 0.9 [A]. Carbon is 0.8 % in dry land, 2 % in wet, and up to 1.5 more in cold [A].
+- **A soil a ninth of a real one's weight** [A]: 32 kg a square. A crop grows in days here and a colony lives a few years, so a real soil would never be seen to change. What a crop takes and what a sack
+  holds are real weights; the soil sours, sweetens and gathers humus nine times as fast.
+- **What a crop takes** is the weight of its harvest by what is in a kilogram of it (the table below). Half of the nitrogen in the ground reaches the harvest [A], so it wants twice what it takes.
+- **Urea**: 46.6 % nitrogen, and the acid from each gram is undone by 1.8 g of limestone (Limestone Coast Landscape Board, 2021) [S]. **Quicklime**: 1.78 times limestone by weight, from the two
+  formula weights [C], as the University of Delaware's liming table has it (179 %) [S]. **Potash** (potassium carbonate): 56.6 % potassium, 0.72 of limestone's reach [C].
+- **Biosolids**, as Dubs' composter gives them: nitrogen 4.6 %, a quarter of it at once; phosphorus 2.1 %; potassium 0.5 % (Penn State Extension's medians for dry biosolids) [S]; carbon 10 % [A]. Ten are
+  laid on a square, 0.5 kg.
+- **Time** is solved exactly over any stretch, a day at a time at most: nitrogen washes away by half in 20 days at a metre of rain, faster in wetter land and slower in humus; bound nitrogen is freed by
+  half in 20 days; lime acts by half in 4; the land draws pH back by half in 360 days and humus in 240 [A].
+- **Lime** is spread when a test has found the field below pH 5.5, to bring it to 6.2. A field below 4.8 earns nothing for acidity, and so does one above 8: there can be too much lime.
+- **A harvest counts plant by plant**: what lies under the uncut squares is kept apart from what is left under the cut ones, so the last plant is fed as well as the first.
+
+**Grams of each element in a kilogram of harvest**:
+
+| Crop class | N | P | K | From |
+| --- | --- | --- | --- | --- |
+| Cereal | 23 | 3 | 4 | Wheat, Summit Fertilizers (below) |
+| Pulse (its nitrogen comes from the air, and it leaves half as much in the ground [A]) | 35 | 3.9 | 8.5 | Between its field peas and chickpeas |
+| Oilseed | 40 | 6.5 | 9.2 | Its canola |
+| Row crop | 13.1 | 2.3 | 3.3 | Corn, North Carolina State Extension AG-439-16, from its oxides in pounds a bushel |
+| Forage | 19.3 | 2.6 | 22.8 | Its fescue hay |
+| Fibre | 24 | 9.6 | 11.6 | Its cotton, seed and lint |
+| Root crop | 3 | 1.6 | 5.3 | Its potatoes |
+| Anything in no class | 3 | 1 | 4 | Its tomatoes |
+
+### What people do
+
+- **Three buttons on a field** and the same switches on its **Soil tab**: Feed the crop, Lime the soil, Test the soil. All start off.
+- **Growing work**, between harvesting and sowing. Spreading goes over the field in blocks of three squares by three, sixteen at a time; several people share it, and it can be left and taken up again. A
+  paddock that machines alone work is fed by hand too: no spreader of ours exists yet, and the button asked for it.
+- **A crop is fed once half of the field is up**, when less than 0.6 of what it wants is there, to 1.15 of it. Goods may be barred field by field.
+- **The test** takes four samples and one kit, and a kit does twenty tests. A field being limed is tested every 15 days. Without a test the tab shows what care adds, and never the soil's own figures.
+- **A thousand squares of rice want about 20 kg of urea; a hundred squares of sour temperate land want about 10 kg of quicklime.**
+- **Where it comes from**: bulk goods traders sell urea, quicklime and now and then a kit; a drug lab or machining table makes a kit; a fuelled smithy or an electric smelter burns 20 limestone blocks to
+  10 quicklime. Potash is boiled from wood at a stove, as it was. D'thorga Chemistry's works make lime and urea in quantity.
+
+### Agent's choices to revise
+
+- **The lime recipe stays when D'thorga Chemistry is there** [A]: [SL6](#fertiliser-and-the-chemistry-sl6) had it stand down, and that would break a bill in a running colony. The kiln wastes none, needs
+  nobody's hands and does far more.
+- **The goods and the kit are D'thorga Framework's**, so that Chemistry's later samples use the same kit and neither mod needs the other.
+- **Phosphorus comes only from biosolids so far**, so without Dubs Bad Hygiene its 4 % waits for a phosphate of our own (superphosphate, or bone meal) or another mod's goods.
+- **Not modelled**: quicklime burning a crop it lies on, straw that ties up nitrogen as it rots, a tester's skill, weeds.
+- **What a next game would need**: `SoilRule` and its tests are game-free. Weather, harvest weights, the jobs and the tab are RimWorld's.
+
+### Saves
+
+Each field's soil is saved with the paddock's mark. Added to a running colony, a field starts as its land was found. Turned off, the figures are kept; unmarked, a field keeps them too. Removed, the goods vanish
+and the zones stay.
+
 ## Realistic (SL4)
 
 **What it means, written so it is not softened again.**
@@ -352,6 +444,10 @@ flowchart LR
 
 ## Sources
 
+- **Field care as built**, read on 4 Dec 2026: Slessarev and others, "Water balance creates a threshold in soil pH at the global scale", *Nature* 540, 2016 ([the authors'
+  copy](https://escholarship.org/uc/item/30f631wk)); Penn State Extension, [Use of Biosolids in Crop Production](https://extension.psu.edu/use-of-biosolids-in-crop-production); University of Delaware, [Liming
+  Materials and Management](https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/liming-materials-and-management/); North Carolina State Extension, [Nutrient Removal by Crops in
+  North Carolina](https://content.ces.ncsu.edu/nutrient-removal-by-crops-in-north-carolina) (AG-439-16).
 - **Dubs Bad Hygiene** (Dubwise): its 1.7 build, decompiled into the ignored `.local/` and summarised in our own words.
 - **Public mod source**: Crop Rotation and Farming Expansion (Mlie, MIT).
 - **Farming Simulator 25** (GIANTS Software), read in full on 19 Nov 2026: the Precision Farming add-on's

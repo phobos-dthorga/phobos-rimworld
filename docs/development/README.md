@@ -110,7 +110,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Farming](systems/farming.md) (24 Nov 2026): how paddocks, the combine, bins, tractors, implements and seed work now. Living.
 - [Farm machines](farming-machines.md) (19 Nov 2026): D'thorga Farming: paddocks, tractors, drills, harvesters, sprayers. Record only.
 - [Farms on other tiles](farming-remote-farms.md) (19 Nov 2026): a ledger farm the player can open and watch; 29 hazards. Record only.
-- [Soil rules](farming-soil.md) (19 Nov 2026): three presets, moisture as a bonus, a punishing Realistic mode, seed. Record only.
+- [Soil rules](farming-soil.md) (19 Nov 2026): field care is built (Farming 0.9.0); Realistic, weeds and moisture are records.
 - [Farming batch one](farming-batch-one.md) (19 Nov 2026): build design for paddocks, combine, chaser bin, bins; art plan. Built: Farming 0.1.0 to 0.3.3.
 - [Farming batch two](farming-batch-two.md) (20 Nov 2026): build design for tractors, the linkage, plough, cultivator, drill and seed. Record only.
 - [Tractor recordings](farming-tractor-recordings.md) (20 Nov 2026): openly licensed tractor recordings by size. Research only.

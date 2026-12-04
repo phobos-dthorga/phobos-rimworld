@@ -31,9 +31,11 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 | Hands may help on new paddocks | When you mark a growing zone for machines, colonists may still sow and harvest it by hand. Off: machines alone work a new paddock until you turn "Hands may help" on for it. | Off | Paddocks |
 | A machine's driver can fail a harvest, as by hand | A combine's driver loses some plants to a failed harvest by the same chance a colonist harvesting by hand would: a skilled driver loses fewer. | On | Harvest |
 | Hands use seed too | Off by default: colonists sow by hand for free, as the game does. On, for more realism: a colonist sowing a crop whose harvest is its own seed (grains, peas, oilseeds, corn) first takes a handful of that crop from a stockpile and uses it up as they sow, about three per cent of what each cell will yield. With none they can reach, they will not sow it, and say why. Cotton, hay, potatoes and crops of other mods with no crop class are still sown free. | Off | Seed |
+| Soil rules | Whether a field's soil can be cared for: ploughed, fed, limed and tested for a bigger harvest. What a field already holds is kept in your save either way. | Field care | Field care |
+| Every growing zone, not paddocks alone | Off by default: only growing zones marked Machine-worked have a soil to care for. On: every growing zone has one, so a colony with no machines can feed and lime its fields too. | Off | Field care |
 | Agricultural Frame: hay only from straw crops | The Dead Man's Switch - Legion's Agricultural Frame drops extra hay with every plant it harvests. On, for realism: only crops that leave straw or forage behind give it (grains, peas, chickpeas, canola, corn, sunflowers and haygrass), as the hay stands for their baled straw. Vegetables, fruit, root crops, cotton, flowers and herbs give none, nor do crops of other mods with no crop class. Off: hay from every plant, as its author made it. Takes effect at once. | On | Other mods |
 
-4 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
+6 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
 <!-- end generated -->
 
 ## D'thorga Framework (and D'thorga Vehicle Systems)
