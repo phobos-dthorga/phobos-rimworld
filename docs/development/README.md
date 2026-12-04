@@ -233,6 +233,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The hydrogen line](radio-hydrogen-line.md) (3 Dec 2026): radio astronomy, HL1 to HL20. A telescope in orbit built (0.185.0), untested.
 - [Huge radio telescopes](radio-huge-telescopes.md) (4 Dec 2026): a dish, a bowl, a valley off the map; HT1 to HT17, a mock-up. Design only.
 - [Radio mail](radio-mail.md) (4 Dec 2026): inbox, postmarks, mail that waits and crosses by HF. Slices 1-4 built (0.191.0), untested.
+- [A laptop, a pocket terminal and a phone](radio-pocket-computers.md) (4 Dec 2026): mail in the wild, text for people, cells. Design only.
 
 ## Art and sound
 
