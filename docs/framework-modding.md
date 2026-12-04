@@ -1264,6 +1264,25 @@ The class is a `DispatchTroubleSource`, whose `Find()` gives a `DispatchTrouble`
 - **Save-safe:** an order whose Def, faction or target class is gone is dropped when the save loads.
 - The sums are in `Phobos.Framework.Rules.DispatchRule` and do not touch the game.
 
+## Weather instruments (Framework 0.451.0)
+
+**A building that carries the instrument comp is part of its map's weather station.** There are two kinds, and a map uses the best of each. Needs no code:
+
+```xml
+<comps>
+  <li Class="Phobos.Framework.Forecasts.CompProperties_PhobosWeatherInstrument">
+    <instrument>Screen</instrument>      <!-- or Barometer -->
+    <openRadius>3.9</openRadius>         <!-- a screen wants open ground this far round it -->
+    <hotRadius>5.9</hotRadius>           <!-- anything that heats its room within this makes it read too warm -->
+  </li>
+</comps>
+```
+
+- **Add the placement helper** `Phobos.Framework.Forecasts.PlaceWorker_PhobosWeatherScreen` to a screen: it shows the ring, says how truly it would read there, and refuses a roof.
+- **Any mod's weather is told by what it does**, not by its name: thunder where it makes lightning, then snow, rain and sand by their rates, then fog by how far one sees.
+- **From C#**, `MapComponent_PhobosForecast.For(map)?.Current` is the colony's forecast: chances hour by hour, days, temperatures and tonight's low. It is null with no instrument, and is made again every hour. Read it, and never the weathers that are held: those are the truth, which no colonist knows.
+- **The odds are `Rules/ForecastRule`**, free of the game and tested: `SkyPlace` (a place's weathers), `SkyView` (what a station sees), `Play` (the days ahead played many times).
+
 ## Pictures, fades and progress bars
 
 | Helper | What it does |

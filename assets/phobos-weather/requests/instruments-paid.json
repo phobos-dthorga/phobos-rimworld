@@ -1,0 +1,54 @@
+[
+ {
+  "name": "weather-screen",
+  "title": "Weather screen (PhobosWeather_Screen)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+    "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the weather screen, a one-cell building drawn 1.6 cells wide",
+   "ships_as": "mods-in-progress/PhobosWeather/Common/Textures/Phobos/Weather/Things/Screen.png",
+   "pixels": 192,
+   "style": "upright",
+   "why": "part of D'thorga Weather's first slice, seen in the game, so the paid service; left for the owner to run or to say go (docs/development/weather-station.md)"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of: a WEATHER SCREEN, the white slatted box of a weather station. The largest shape, in the middle: a WHITE PAINTED WOODEN BOX, a little wider than it is high, its whole front made of five broad horizontal slats with dark gaps between them, with a flat white roof board that overhangs it on every side. The box stands on FOUR TALL THIN WOODEN LEGS in plain brown wood, joined by one cross bar, about as long as the box is high. To the LEFT of the legs, standing on its own short brown post, a small open COPPER CYLINDER, the rain gauge. On the RIGHT, on one thin dark metal pole that rises a little above the roof, a simple dark metal ARROW pointing left, the wind vane. The white box is by far the brightest and biggest part.\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ },
+ {
+  "name": "barometer",
+  "title": "Barometer on its stand (PhobosWeather_Barometer)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+    "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the barometer, a one-cell piece of furniture",
+   "ships_as": "mods-in-progress/PhobosWeather/Common/Textures/Phobos/Weather/Things/Barometer.png",
+   "pixels": 128,
+   "style": "upright",
+   "why": "part of D'thorga Weather's first slice, seen in the game, so the paid service; left for the owner to run or to say go (docs/development/weather-station.md)"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of: a BAROMETER on a small wooden stand. The largest shape, in the upper two thirds: a ROUND DIAL seen squarely from in front, with a thick polished BRASS RING, a plain cream face divided into three plain coloured parts along its upper edge (dull red at the left, grey at the top, warm yellow at the right), and ONE thick dark needle pointing to the upper right. No numbers and no marks on the face. It is set in a rounded plaque of dark reddish-brown wood, which stands on a short turned wooden post with a round wooden foot at the bottom.\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object."
+ }
+]

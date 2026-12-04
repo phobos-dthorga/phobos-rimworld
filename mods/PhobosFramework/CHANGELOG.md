@@ -64,6 +64,21 @@ A faction can bring parts and fuel to a vehicle, an aircraft or a convoy that is
 ### For modders
 
 - **A way to bring goods can go to a convoy on the road**: road on a PhobosCourierDef. See docs/framework-modding.md.
+## [0.451.0] - 2026-12-05 - Draft
+
+The weather a few days ahead, told with honest odds. It is the working half of D'thorga Weather, a small mod to come: until that mod's two instruments are there, **nothing here shows or runs in your game**. Not yet tested in game (rows 1641 to 1645 of the test pass). **Two settings are new**, and show only with such an instrument in the game: **Weather card** (top right to start) and **Warn of frost** (on to start), both on the General page under **Weather station**.
+
+### Added
+
+- **A forecast whose odds are true.** Where a barometer or a weather screen stands, the next few weathers are chosen early, by the game's own odds. The station sees them rightly up to a point, plays the days ahead two hundred times from there, and counts how often it rains: what it calls 70% comes about seven times in ten. A fire, a forced weather or a sudden cold still changes the sky at once, and the station says that nobody saw it coming. Droughts stay dry, a colony's first eight days have no storms, as ever, and taking the instruments down and setting them up again changes no weather. While something unnatural holds the sky, the station says that nobody can tell.
+- **The morning's reading**: somebody who does research walks out to the weather screen once, between eight and noon. Three mornings make a full record, and a morning missed costs one.
+- **The weather card**: three days as pictures with the chance of rain or snow, and tonight's low with a frost mark. A click opens the station's page.
+- **The station's page**: the chances hour by hour as bands of colour, the temperature to come, the glass as a dial, and the last thirty days' forecasts against what came.
+- **A frost warning the evening before**: which crops would die, about how many, and which are safe. Trees and healroot only drop their leaves, so they bring no letter.
+
+### For modders
+
+- **Instruments of your own, in XML**: give any building the weather instrument comp, as a barometer or as a screen. See docs/framework-modding.md.
 
 ## [0.449.0] - 2026-12-05 - Draft
 

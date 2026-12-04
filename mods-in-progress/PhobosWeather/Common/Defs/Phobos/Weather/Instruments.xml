@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The instruments of a weather station (docs/development/weather-station.md, WX2 and WX3). Costs, work, beauty and hit points are authored. Neither needs power or research
+    of its own: a tribe may hang a barometer, and a screen is joinery. What they do is D'thorga Framework's (CompPhobosWeatherInstrument), so another mod's instrument works
+    the same with the same comp.
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosWeather_Barometer</defName>
+    <label>barometer</label>
+    <description>A round glass-fronted dial on a small wooden stand. Its needle follows the weight of the air and says whether the weather will stay fair, change or turn stormy, and how soon.\n\nIt needs no power and nobody's help, and works as well indoors as out. With a weather screen that is read each morning, the two see days ahead.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Phobos/Weather/Things/Barometer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <designationCategory>PhobosDthorga</designationCategory>
+    <uiOrder>2910</uiOrder>
+    <tickerType>Never</tickerType>
+    <statBases>
+      <WorkToBuild>1200</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Mass>3</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>15</WoodLog>
+      <Steel>10</Steel>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructWood</constructEffect>
+    <comps>
+      <li Class="Phobos.Framework.Forecasts.CompProperties_PhobosWeatherInstrument">
+        <instrument>Barometer</instrument>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosWeather_Screen</defName>
+    <label>weather screen</label>
+    <description>A white box with slatted sides on tall legs, so that the air blows through and the sun never shines in. Inside hang thermometers, and beside it stand a rain gauge and a wind vane.\n\nSomebody who does research reads it once each morning, between eight and noon, and writes the figures down. After three mornings it sees as far as it can: the chance of rain for three days, the temperature hour by hour, and frost the evening before.\n\nIt must stand under the open sky with open ground round it. Walls, roofs and hot machines near it spoil what it reads.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Phobos/Weather/Things/Screen</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+      <shadowData>
+        <volume>(0.6, 0.5, 0.4)</volume>
+      </shadowData>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <designationCategory>PhobosDthorga</designationCategory>
+    <uiOrder>2911</uiOrder>
+    <tickerType>Never</tickerType>
+    <placeWorkers>
+      <li>Phobos.Framework.Forecasts.PlaceWorker_PhobosWeatherScreen</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+    <statBases>
+      <WorkToBuild>3000</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>15</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>60</WoodLog>
+      <Steel>20</Steel>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructWood</constructEffect>
+    <comps>
+      <li Class="Phobos.Framework.Forecasts.CompProperties_PhobosWeatherInstrument">
+        <instrument>Screen</instrument>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

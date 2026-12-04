@@ -6,7 +6,9 @@
     "assets",
     "mods"
   ],
-  "waiting": [],
+  "waiting": [
+    "assets/phobos-weather/requests/instruments-paid.json"
+  ],
   "sets": [
     {
       "id": "phobos-radio",
