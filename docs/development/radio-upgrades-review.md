@@ -312,7 +312,7 @@ With D'thorga Framework 0.440.0. Everything here sits inside a case, so by the s
   The station's pane names the bands it hears on two, or says it has none yet.
 - **RU25, the harmonic filter** on both linear amplifiers and the HF station. The signal is clean only when **every amplifier it goes through** has one, or, with none, the station has [C: `RadioEndpoint.Filtered`].
   The amplifiers gained the Upgrades button with it.
-- **RU21, the radioisotope cell**: 70 W and not 60, with its reasons and the generator's design in [radioisotope power](rtg.md).
+- **RU21, the radioisotope cell**: 70 W and not 60, with its reasons, and the generators built after it (Framework 0.441.0), in [radioisotope power](rtg.md).
 - **Cost** [not measured]: two numbers more on an antenna's end of a link, and the list of doubled bands worked out when the net is.
 
 | Upgrade | Fits | Cost | Work and skill | After |

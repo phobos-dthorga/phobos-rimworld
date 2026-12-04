@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **104 tie-in folders across nine mods** (recounted 4 Dec 2026: Vehicles 32, Patches 29, Factory Additions 16, Framework 10,
-  Medical 7, Farming 1, Chemistry 1, Radio Framework 7, Water Tap 1; 125 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **105 tie-in folders across nine mods** (recounted 4 Dec 2026: Vehicles 32, Patches 29, Factory Additions 16, Framework 11,
+  Medical 7, Farming 1, Chemistry 1, Radio Framework 7, Water Tap 1; 126 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -50,6 +50,7 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 | RimThunder (`rimthunder.core`, `aoba.rimthunder.roca`, `rimthunderteams.rimthunder.desertsabre`) | Its vehicles are never stalled by EMP, as its authors chose, but still take the military effect (0.109.0, SD9) | XML list read by C# | `Rules_VehicleSystems.xml` |
 | Combat Extended (`CETeam.CombatExtended`) | Its smoke inhalation and smoke sensitivity read by our gas rules; vehicle hit weights and blast penetration under its armour; its ammunition system setting and which ammunition cooks off, read for ammunition cooking off in a burning vehicle's cargo (Framework 0.113.0, cross-links G13); its public list of hit boxes, joined so it shoots at an armoured vehicle's full width (Framework 0.154.0) | C#, by name | `src/PhobosFramework/Gases/CombatExtendedSmoke.cs`, `MaskFactor.cs`, `CombatExtendedRules`, `src/PhobosFramework/CombatExtendedAmmo.cs`, `src/PhobosFramework.Vehicles/Armour/CombatExtendedHitWidth.cs` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | One hold per raid (0.383.0): its ATOM radar never holds a raid already held, and a raid it lets go is held by nothing else (two patches on `RimatomicsResearch`, by name) | C#, by name | `src/PhobosFramework/Incidents/RaidHolds.cs` |
+| Dubs Rimatomics (`Dubwise.Rimatomics`) | The radioisotope generators (0.441.0) are made with its plutonium in place of uranium, and weigh less ([radioisotope power](rtg.md)) | XML | `Mods/Rimatomics` |
 | Fortified Features Framework (`AOBA.Framework`) | One hold per raid (0.383.0): its radars catch no drop pods of a raid already held (a postfix on `MapComponent_AirDefense.ResolveDefender`, by name) | C#, by name | `src/PhobosFramework/Incidents/RaidHolds.cs` |
 | Any mod with a cough sound | Our coughs stand down when another mod sounds one (the list is empty today) | C# | `src/PhobosFramework/Sounds/PhobosSounds.cs` |
 

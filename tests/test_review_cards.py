@@ -48,6 +48,12 @@ class ReviewCardTests(unittest.TestCase):
         found = review_cards.attempts(requests / 'retry.json', {'name': 'pane', 'seeds': [3, 4]})
         self.assertEqual([p.name for p in found], ['pane-3.png', 'pane-4.png'])
 
+    def test_a_try_the_background_ai_spoils_is_cut_as_it_will_ship(self):
+        entry = {'name': 'pane', 'art_plan': {'ai_off': [2]}}
+        self.assertFalse(review_cards.ai_off(entry, Path('pane-1.png')))
+        self.assertTrue(review_cards.ai_off(entry, Path('pane-2.png')))
+        self.assertFalse(review_cards.ai_off({'name': 'pane'}, Path('pane-2.png')))
+
     def test_a_try_flagged_against_others_art_is_left_out(self):
         requests, generated = self.folder / 'requests', self.folder / 'generated' / 'pane'
         requests.mkdir()

@@ -1,0 +1,37 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Watts600.png",
+  "source": "assets/phobos-framework/generated/radioisotope-large/radioisotope-large-2.png",
+  "source_sha256": "a2bbdcb339efe96c277b710fc17edc9a4c07ce924f5064a97bcb79b55327fab6",
+  "target_sha256": "bc1a43c0482044b464e6dec7163e3df6a1cd0e0876f4f89451db46b9566b7769",
+  "size": [
+    288,
+    288
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [
+    [
+      90,
+      87
+    ],
+    [
+      930,
+      86
+    ],
+    [
+      90,
+      926
+    ],
+    [
+      931,
+      926
+    ]
+  ],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-04T18:25:49",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The radioisotope generators with Dubs Rimatomics (Framework 0.441.0; docs/development/rtg.md; the owner, 3 Dec 2026: "we could still use their plutonium as a
+       soft-dep and fallback to uranium which is vanilla"). 120 for 1,200 W, as their own generator takes, and as much a watt for the rest; and lighter, as they need far less of it. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[@Name="PhobosFramework_RadioisotopeBase"]/building/forcedCostLeavings/li[text()="Uranium"]</xpath>
+    <value><li>Plutonium</li></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="PhobosFramework_Radioisotope150W"]/costList/Uranium</xpath>
+    <value><Plutonium>15</Plutonium></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="PhobosFramework_Radioisotope150W"]/statBases/Mass</xpath>
+    <value><Mass>50</Mass></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="PhobosFramework_Radioisotope300W"]/costList/Uranium</xpath>
+    <value><Plutonium>30</Plutonium></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="PhobosFramework_Radioisotope300W"]/statBases/Mass</xpath>
+    <value><Mass>80</Mass></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="PhobosFramework_Radioisotope600W"]/costList/Uranium</xpath>
+    <value><Plutonium>60</Plutonium></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="PhobosFramework_Radioisotope600W"]/statBases/Mass</xpath>
+    <value><Mass>170</Mass></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="PhobosFramework_Radioisotope1200W"]/costList/Uranium</xpath>
+    <value><Plutonium>120</Plutonium></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="PhobosFramework_Radioisotope1200W"]/statBases/Mass</xpath>
+    <value><Mass>290</Mass></value>
+  </Operation>
+</Patch>

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Radioisotope generators (Framework 0.441.0; docs/development/rtg.md; the owner's request of 3 Dec 2026 and cards of 4 Dec 2026: both sizes, weakening as real
+       ones do; and four of them, since the owner kept both pictures of each size and saw that one has twice the fins of the other). Each is twice the last in power, fuel and heat. Built with their fuel inside: whatever forcedCostLeavings names comes back whole when one is taken down or destroyed, unless its capsule cracked. Uranium as
+       the fuel is a game simplification, so that only the game is needed; with Dubs Rimatomics it is plutonium (Mods/Rimatomics), which the real ones use. No switch, no
+       breakdowns and no EMP: nothing in one moves. Costs, work, weights and heat are authored; 1,200 W for 120 plutonium is Rimatomics' own generator's figure. The pictures are
+       painted from straight above, so they are not turned. -->
+  <ThingDef ParentName="BuildingBase" Name="PhobosFramework_RadioisotopeBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <designationCategory>PhobosDthorga</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsPower</li>
+    </thingCategories>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+      <forcedCostLeavings>
+        <li>Uranium</li>
+      </forcedCostLeavings>
+    </building>
+    <constructEffect>ConstructMetal</constructEffect>
+    <modExtensions>
+      <!-- No moving part, no inverter and no spark: the one power source that belongs beside an antenna. -->
+      <li Class="Phobos.Radio.RadioNoiseExtension" MayRequire="PhobosDthorga.RadioFramework"><silent>true</silent></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosFramework_RadioisotopeBase">
+    <defName>PhobosFramework_Radioisotope150W</defName>
+    <label>small radioisotope generator (150 W)</label>
+    <description>A sealed capsule of something that keeps itself hot, in a drum with a few cooling fins. Its heat becomes a trickle of power, day and night, with no fuel to bring and nothing that moves. It takes the chill off a small room, summer and winter alike, and weakens a little each year.\n\nThe fuel is built in and comes back when it is taken down. Keep it away from fighting: a capsule is strong, but a blast can open it.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Radioisotope/Watts150</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05,1.05)</drawSize>
+      <damageData><rect>(0.1,0.1,0.8,0.8)</rect></damageData>
+    </graphicData>
+    <size>(1,1)</size>
+    <fillPercent>0.4</fillPercent>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+      <Mass>120</Mass>
+      <Beauty>-6</Beauty>
+    </statBases>
+    <costList><Steel>40</Steel><Plasteel>10</Plasteel><Uranium>85</Uranium><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>Fabrication</li></researchPrerequisites>
+    <uiOrder>2010</uiOrder>
+    <comps>
+      <li Class="Phobos.Framework.Power.CompProperties_PhobosRadioisotope">
+        <basePowerConsumption>-150</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <heatPerSecond>10.5</heatPerSecond>
+        <dustCells>3</dustCells>
+        <dust>PhobosFramework_Filth_RadioisotopeDust</dust>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosFramework_RadioisotopeBase">
+    <defName>PhobosFramework_Radioisotope300W</defName>
+    <label>small radioisotope generator (300 W)</label>
+    <description>A sealed capsule of something that keeps itself hot, in a drum ringed with cooling fins. Its heat becomes a steady trickle of power, day and night, with no fuel to bring and nothing that moves. It warms the room it stands in as a heater does, summer and winter alike, and weakens a little each year.\n\nThe fuel is built in and comes back when it is taken down. Keep it away from fighting: a capsule is strong, but a blast can open it.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Radioisotope/Watts300</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+      <damageData><rect>(0.1,0.1,0.8,0.8)</rect></damageData>
+    </graphicData>
+    <size>(1,1)</size>
+    <fillPercent>0.4</fillPercent>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Mass>220</Mass>
+      <Beauty>-8</Beauty>
+    </statBases>
+    <costList><Steel>60</Steel><Plasteel>15</Plasteel><Uranium>170</Uranium><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    <researchPrerequisites><li>Fabrication</li></researchPrerequisites>
+    <uiOrder>2020</uiOrder>
+    <comps>
+      <li Class="Phobos.Framework.Power.CompProperties_PhobosRadioisotope">
+        <basePowerConsumption>-300</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <heatPerSecond>21</heatPerSecond>
+        <dustCells>5</dustCells>
+        <dust>PhobosFramework_Filth_RadioisotopeDust</dust>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosFramework_RadioisotopeBase">
+    <defName>PhobosFramework_Radioisotope600W</defName>
+    <label>large radioisotope generator (600 W)</label>
+    <description>Two sealed capsules of something that keeps itself hot, lying in cooling fins on a steel skid. Their heat becomes steady power, day and night, with no fuel to bring and nothing that moves. They warm the room as two heaters do, summer and winter alike, and weaken a little each year.\n\nThe fuel is built in and comes back when it is taken down. Keep it away from fighting: a capsule is strong, but a blast can open it.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Radioisotope/Watts600</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.05,2.05)</drawSize>
+      <damageData><rect>(0.15,0.15,1.7,1.7)</rect></damageData>
+    </graphicData>
+    <size>(2,2)</size>
+    <fillPercent>0.5</fillPercent>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>14000</WorkToBuild>
+      <Mass>450</Mass>
+      <Beauty>-12</Beauty>
+    </statBases>
+    <costList><Steel>120</Steel><Plasteel>35</Plasteel><Uranium>340</Uranium><ComponentIndustrial>3</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>AdvancedFabrication</li></researchPrerequisites>
+    <uiOrder>2030</uiOrder>
+    <comps>
+      <li Class="Phobos.Framework.Power.CompProperties_PhobosRadioisotope">
+        <basePowerConsumption>-600</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <heatPerSecond>42</heatPerSecond>
+        <dustCells>8</dustCells>
+        <dust>PhobosFramework_Filth_RadioisotopeDust</dust>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosFramework_RadioisotopeBase">
+    <defName>PhobosFramework_Radioisotope1200W</defName>
+    <label>large radioisotope generator (1,200 W)</label>
+    <description>Two long sealed capsules of something that keeps itself hot, lying in deep cooling fins on a heavy skid. Their heat becomes a good supply of power, day and night, with no fuel to bring and nothing that moves. They warm the room as four heaters do, summer and winter alike: good in a frozen hall, bad in a cold store. They weaken a little each year.\n\nThe fuel is built in and comes back when it is taken down. Keep it away from fighting: a capsule is strong, but a blast can open it.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Radioisotope/Watts1200</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+      <damageData><rect>(0.15,0.15,1.7,1.7)</rect></damageData>
+    </graphicData>
+    <size>(2,2)</size>
+    <fillPercent>0.5</fillPercent>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>22000</WorkToBuild>
+      <Mass>850</Mass>
+      <Beauty>-15</Beauty>
+    </statBases>
+    <costList><Steel>200</Steel><Plasteel>60</Plasteel><Uranium>680</Uranium><ComponentIndustrial>4</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></costList>
+    <constructionSkillPrerequisite>9</constructionSkillPrerequisite>
+    <researchPrerequisites><li>AdvancedFabrication</li></researchPrerequisites>
+    <uiOrder>2040</uiOrder>
+    <comps>
+      <li Class="Phobos.Framework.Power.CompProperties_PhobosRadioisotope">
+        <basePowerConsumption>-1200</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <heatPerSecond>84</heatPerSecond>
+        <dustCells>12</dustCells>
+        <dust>PhobosFramework_Filth_RadioisotopeDust</dust>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- What a cracked capsule leaves: heavy dust that rain does not wash off and time does not fade, slow to clean. Who stands in it without a mask takes a dose
+       (MapComponent_PhobosHotDust). Drawn with the game's own ash, tinted. -->
+  <ThingDef ParentName="BaseFilth">
+    <defName>PhobosFramework_Filth_RadioisotopeDust</defName>
+    <label>radioactive dust</label>
+    <description>Fine grey-green dust from a capsule that broke open. Breathing it in harms whoever lingers: clean it up in a gas mask, and keep everyone else away until it is gone.</description>
+    <graphicData>
+      <texPath>Things/Filth/Ash</texPath>
+      <graphicClass>Graphic_Cluster</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <color>(150,175,120,230)</color>
+    </graphicData>
+    <statBases>
+      <Beauty>-20</Beauty>
+      <Cleanliness>-15</Cleanliness>
+    </statBases>
+    <filth>
+      <cleaningSound>Interact_CleanFilth</cleaningSound>
+      <ignoreFilthMultiplierStat>true</ignoreFilthMultiplierStat>
+      <canFilthAttach>false</canFilthAttach>
+      <rainWashes>false</rainWashes>
+      <allowsFire>false</allowsFire>
+      <maxThickness>3</maxThickness>
+      <cleaningWorkToReduceThickness>300</cleaningWorkToReduceThickness>
+    </filth>
+  </ThingDef>
+</Defs>

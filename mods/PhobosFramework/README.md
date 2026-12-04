@@ -7,7 +7,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.440.0, built 4 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
+Version 0.441.0, built 4 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
 oxygen working (5 November 2026) and a handful of vehicle features (listed at the end of each [vehicle chapter](../../docs/player-guide/vehicle-systems.md)).
 **Everything else, the health layer and most of the vehicle systems included, is not yet tested in game.**
 
@@ -128,6 +128,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Rain soaks open fields | Rain wets the soil crops grow in outdoors within the hour, as it wets the ground under vehicles, and wet soil only ever helps crops. With Dubs Bad Hygiene it fills Dubs' own irrigation (needs its Rain irrigation option on), which Dubs dries; without it, soaked open ground is up to 1.8 times as fertile, falling back as the ground dries. Changes at once | Off |
 | General | Radiation from nuclear blasts | Small nuclear weapons from other mods (InterRim Ballistic Missile's mini-nuke, the nuclear boiler) give a radiation dose at the flash, falling with distance and cut by roofs, stone and rock, with a letter naming who took one; some leave fallout on the ground round the blast and downwind, fading slowly, shown by the fallout overlay (bottom right; with Dubs Rimatomics, once its radiation detectors are researched). Needs D'thorga Medical's radiation model | On |
 | General | Radiation from antimatter blasts | Antigrain shells, traps, charges and warheads give a radiation dose at the flash, with no fallout. Needs D'thorga Medical's radiation model | On |
+| General | When a radioisotope generator is broken | What may happen when one is destroyed or damaged below a third of its health. **Mild**: the capsule always holds. **Realistic**: only an explosion or a fire over 1,000 °C can crack it, one time in ten. **Harsh**: breaking it always cracks it. A cracked one leaves radioactive dust and no fuel | Realistic |
 | General | Notice when a colonist keeps fetching and putting away the same thing | Tells you once, by name, when a colonist fetches the same thing and hauls it away again several times within a couple of hours: usually two orders disagree, such as their sidearms and their loadout. It never stops a job | On |
 | General | D'thorga sounds volume | Every D'thorga mod's sounds, from 0% (silent) to 200%; at 100% each matches a comparable game sound. Changes at once | 100% |
 | General | Most mail kept | How many letters the colony's mail keeps, in all its homes together: 250, 500, 1,000 or 2,500. At the limit the oldest read routine letter goes first; one that is unread or pinned never goes. Shown where a mod posts mail, as D'thorga Radio Framework does | 1,000 |

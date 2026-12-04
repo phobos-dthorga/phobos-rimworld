@@ -16,6 +16,27 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.441.0] - 2026-12-04 - Draft
+
+Radioisotope generators: power and warmth for a lifetime, with nothing to bring. Not yet tested in game (rows 1291 to 1296).
+
+### Added
+
+- **Four radioisotope generators**, of 150, 300, 600 and 1,200 W, in the Architect's D'thorga tab: no fuel to bring, no switch, no breakdowns and no radio noise. The guide's Getting started chapter says how they work.
+- **They warm their room** winter and summer, the 300 W one as much as a heater, and weaken by 0.8% a year, as real ones do.
+- **Their fuel is built in and comes back whole** when one is taken down, or destroyed with its capsule whole. Packed up and moved, one keeps its age.
+- **A broken capsule can leave radioactive dust**, which harms whoever lingers in it without a gas mask (needs D'thorga Medical's radiation model).
+- **A setting, When a radioisotope generator is broken** (General, Radiation): Mild, Realistic (the default) or Harsh.
+
+### Changed
+
+- **The settings section Radiation from blasts is now Radiation**, as it holds the new setting too.
+
+### Compatibility and limits
+
+- **With Dubs Rimatomics the fuel is its plutonium**, as much a watt as in its own generator; otherwise uranium, a game simplification.
+- **Take the generators down before removing the mod**: they go with it, fuel and all.
+
 ## [0.440.0] - 2026-12-04 - Draft
 
 What the radio stations' radioisotope cell needs. Nothing in play changes by itself. Not yet tested in game.

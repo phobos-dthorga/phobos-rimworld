@@ -1,7 +1,7 @@
-# Radioisotope power: a station's cell, and a generator of our own (4 Dec 2026)
+# Radioisotope power: a station's cell, and generators of our own (4 Dec 2026)
 
 **Status (4 Dec 2026):** the **cell for radio stations is built** in Radio 0.186.0 and D'thorga Framework 0.440.0 ([as built](#the-cell-as-built), rows 1255 to 1258, not yet tested in game).
-**The generator building is not built**: it is designed here, and waits for the owner's answers to [the questions](#questions-for-the-owner) and their word to build.
+**Four generators are built** in Framework 0.441.0 ([as built](#the-generators-as-built), rows 1291 to 1296, not yet tested in game).
 
 **The owner's request**, 3 Dec 2026, on RU21 of [the radio's upgrades](radio-upgrades-review.md): "Perhaps we can make our own RTG that is similar to the one found in Rimatomics? I was going to
 suggest that we use the Rimatomics RTG as a soft-dep but if we make our own, there are no dependencies plus we can improve on it, use our own radiation modelling all the way, etc. ^ ^ Although...
@@ -15,8 +15,8 @@ label. **RTG** is a radioisotope thermoelectric generator: something radioactive
 - **The real fuel is not uranium.** Uranium's own decay heat is about a ten-millionth of a watt a gram: 70 W by that would take thousands of tonnes
   [from memory, unverified; a rough sum]. **Uranium as the fuel is a game simplification** [O],
   there so that nothing but the game is needed. With Dubs Rimatomics, plutonium takes its place, which is what the real ones use.
-- **The cell never wears and never runs down** [A]. A real one loses about 0.8% a year.
-- **The cell gives no radiation** [A]: sealed, plutonium's alpha particles stop in its own case. What happens when one is broken open is the generator's question, and the cell will follow its answer.
+- **The station's cell never wears and never runs down** [A]. A real one loses about 0.8% a year, and so do the generators [O].
+- **The cell gives no radiation** [A]: sealed, plutonium's alpha particles stop in its own case. A generator broken open can leave dust [O]; whether the cell may too is [still asked](#questions-for-the-owner).
 
 ## What the real ones are
 
@@ -66,61 +66,77 @@ picture. Every figure is authored [A].
 | What does it change nearby? | It warms its room, winter and summer |
 | Who notices outside? | Whoever calls in a blackout, and is answered |
 
-## The generator building (design, not built)
+## The generators, as built
 
-**In D'thorga Framework** [O], so that no mod is needed for it, and useful to everything that takes power.
+**D'thorga Framework 0.441.0** [O: in the Framework, so that no mod is needed for it], rows 1291 to 1296, not yet tested in game. How to use them is in the
+[player guide](../player-guide/getting-started.md#radioisotope-generators).
 
-### What it would be [A]
+### What the owner chose, 4 Dec 2026
 
-| | Ours, small | Ours, large | Rimatomics' |
-| --- | --- | --- | --- |
-| Power | 300 W | 1,200 W | 1,200 W |
-| Size | 1 by 1, can be packed up | 2 by 2, can be packed up | 1 by 1 |
-| Fuel in it | 170 uranium, or 30 plutonium | 680 uranium, or 120 plutonium | 120 plutonium |
-| Heat | 21 a second, as one heater | 84 a second, as four | Not read |
-| Falls by | 0.8% a year, or nothing | The same | Not read |
+| Asked by card | Answer |
+| --- | --- |
+| Which sizes? | Both: one by one, and two by two |
+| Does it weaken with the years? | Yes, as real ones do |
+| What when it is broken, by default? | Realistic, with Mild and Harsh on the setting |
+| Which picture of each size, of two? | **Both of each.** "#2 has less fins and the other, #1, has many more, almost double"; "#2 feels much smaller while #1 feels much larger. Do with that information as you feel like" |
 
-- **What ours would add over Rimatomics'**: it warms a room, so it heats a freezing hut or spoils a cold store; it weakens with the years; its dose is our own; and it is drawn with fins that show
-  where the heat goes.
-- **It keeps no fuel to fill.** It is built with its fuel inside. Taken down, the fuel comes back whole [A], as it has hardly been used.
-- **Heat is the use of it, as much as power.** Beside a vehicle's bay in winter, in a greenhouse, or at a relay on a mountain.
+**So there are four** [A, on the owner's remark about the fins]: fins are what sheds the heat, so twice the fins is twice the power. The owner, when told: "That works".
 
-### When one is broken [A], a risk
+### The four [authored, but for Rimatomics' figure of 120 plutonium for 1,200 W]
 
-By the shared rule a risk has a grade and a setting. Whole, it gives nothing: the case stops it. **Destroyed, or knocked below a third of its health, the capsule may crack**:
+| | 150 W | 300 W | 600 W | 1,200 W |
+| --- | --- | --- | --- | --- |
+| Size | 1 by 1 | 1 by 1 | 2 by 2 | 2 by 2 |
+| Fuel: uranium, or plutonium with Rimatomics | 85 or 15 | 170 or 30 | 340 or 60 | 680 or 120 |
+| Steel, plasteel | 40, 10 | 60, 15 | 120, 35 | 200, 60 |
+| Components, advanced components | 1, 0 | 2, 0 | 3, 1 | 4, 1 |
+| Heat, in the game's units a second (a heater is 21) | 10.5 | 21 | 42 | 84 |
+| Work, skill | 5,000, 6 | 8,000, 7 | 14,000, 8 | 22,000, 9 |
+| Weight with uranium, with plutonium | 120, 50 kg | 220, 80 kg | 450, 170 kg | 850, 290 kg |
+| After | Fabrication | Fabrication | Advanced fabrication | Advanced fabrication |
+
+- **Power and heat fall by half in 87.7 years**, plutonium-238's half-life, about 0.8% a year [C: `RadioisotopeRule.Left`]. The age is worked out from the tick it was built, so nothing is counted.
+- **Packed up it goes on ageing and warms nothing** [simplification].
+- **No switch, no breakdowns, no short circuit in rain and no EMP** [A]: nothing in one moves, and nobody can turn decay off.
+- **No radio noise** [A]: no inverter and no spark. It carries the Radio Framework's own mark for that, read only where that mod is ([machine noise](radio-machine-noise.md)).
+- **It warms its room up to 150 degrees** [A], so an airtight closet does become an oven.
+- **They stand in the Architect's D'thorga tab itself**, in no sub-tab [A], as they serve every other.
+
+### The fuel, and a change from the design
+
+**The design had a sealed hot capsule left lying to be picked up. It is the fuel itself instead** [A]: the building names its fuel under the game's own `forcedCostLeavings`, so it comes back whole
+when one is taken down or destroyed with its capsule whole, and no new item or picture is needed. **Built anew from old fuel, one starts afresh** [simplification]: uranium in a stockpile has no age.
+
+### When one is broken, a risk
 
 | Grade | What happens |
 | --- | --- |
-| Mild | The capsule always holds, as the real ones are built to. The fuel lies there as a sealed hot capsule, to be picked up and built in again |
-| Realistic, the agent's lean | It nearly always holds. A blast or a fire of more than 1,000 degrees cracks one in ten: contaminated dust in a few cells, and a dose to whoever stands there unmasked |
-| Harsh | Any destruction cracks it |
+| Mild | The capsule always holds |
+| **Realistic, the default** [O] | Only an explosion, or a fire of 1,000 degrees or more round it, can open it, and then one time in ten |
+| Harsh | Breaking it always opens it |
 
-- **The dose comes in by the Framework's one door** (`RadiationDoses`) and is worked out by D'thorga Medical ([radiation](systems/medical-radiation.md)). With Medical absent or its model off, a
-  cracked one leaves its dust and does no harm.
-- **Cleaning up is the colony's work already**: suits, masks and the radiation control line are built.
-- **Raiders who know what it is** may go for it, or take it [A, an idea for later].
-
-### Its picture, its save and its cost
-
-- **A picture of its own is needed**, and a turned and packed one. Paid pictures need the owner's word and credit.
-- **Save**: when it was built, so that its power is worked out and not counted down. Removing the mod removes the building, as with any other.
-- **Cost**: nothing every tick. Its power changes once a day; its heat goes out on the rare tick, as a heater's does.
+- **It may crack twice over**: once as it falls below a third of its health, and once as it is destroyed [A]. Each bullet after that is no new chance.
+- **Cracked**, it gives no power or heat, says so, and has no fuel to give back. A letter tells the player what to do.
+- **The dust** lies in 3, 5, 8 or 12 cells, up to three layers in the middle. Rain does not wash it off, it does not fade, and each layer takes about four times the work of ash to clean [authored].
+  It is drawn with the game's own ash, tinted.
+- **The dose**: 0.1 Gy an hour in the thickest dust, less where it is thin, times the share of the air a mask lets through [authored]. Real plutonium dust harms by what stays in the lungs for years,
+  not by a dose in the hour. One kind of dose is what the model has, so this is a simplification. It goes through the Framework's one door (`RadiationDoses`) to
+  [D'thorga Medical's model](systems/medical-radiation.md). Without that, the dust is only dirt.
+- **Nobody keeps out of it by themselves** yet: an allowed area does that.
 
 | The four questions | |
 | --- | --- |
 | What does it let the colony do? | Power and warmth anywhere, for a lifetime, with nothing brought to it |
-| What does it stop? | Much uranium or plutonium held in one place |
-| What does it change nearby? | The room's warmth always; the ground round it if it is ever broken open |
-| Who notices outside? | Raiders, if the owner wants that; nobody on the radio, as it makes no noise at all |
+| What does it stop? | Much uranium or plutonium stands in one place, and is not armour or a warhead |
+| What does it change nearby? | The room's warmth always, summer too; the ground round it if it is ever broken open |
+| Who notices outside? | Nobody on the radio, as it makes no noise. A raider's explosion may open it. Raiders who come for it are an idea for later [A] |
 
-**That last line is worth something of its own** [C]: a generator with no moving part, no inverter and no spark makes no radio noise, so it is the one power source that belongs beside an antenna
-([machine noise](radio-machine-noise.md)). Noise there comes by layer, and this building would say it makes none.
+- **Saves**: two values on each, the tick it was built and whether it cracked. Removing the mod removes the buildings and their fuel, as with any other.
+- **Cost** [not measured]: a power and a heat sum on the rare tick; for the dust, one look at the game's own list four times an hour, and a walk of its cells only where there is some.
+- **Code**: `Rules/RadioisotopeRule.cs` (tested), `Power/CompPhobosRadioisotope.cs`, `Power/MapComponent_PhobosHotDust.cs`.
 
 ## Questions for the owner
 
-Asked by card; none is answered yet.
+The first three are answered above. One is open, on the Decisions page (`config/decisions.json`, `station-cell-can-crack`):
 
-1. **Which generators?** Both sizes (the agent's lean), the large alone, or the small alone.
-2. **Does it weaken with the years?** 0.8% a year as a real one does (the lean: after 20 years a 1,200 W one gives about 1,020 W), or never.
-3. **What when it is broken?** Mild, Realistic (the lean) or Harsh as the default, with the other two on the setting.
-4. **Should the stations' cell follow it?** Then a station destroyed with a cell in it runs the same small risk, under the same setting.
+- **Should the stations' cell follow the same setting?** Then a station destroyed with a cell in it runs the same small risk. The agent's lean is yes.

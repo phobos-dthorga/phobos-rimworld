@@ -71,6 +71,9 @@ public class FrameworkSettings : ModSettings
     public bool radiationFromNuclear = true;
     /// <summary>The same for antimatter blasts (owner, 27 Nov 2026: a prompt dose, no fallout). On by default, as above.</summary>
     public bool radiationFromAntimatter = true;
+    /// <summary>What happens when a radioisotope generator's capsule is broken (Power/CompPhobosRadioisotope; the owner's card of 4 Dec 2026:
+    /// Realistic, docs/development/rtg.md).</summary>
+    public Rules.CapsuleGrade capsuleGrade = Rules.CapsuleGrade.Realistic;
     /// <summary>People keep out of smoke and carbon monoxide by themselves (Gases/BadAir; the owner's report of 2 Dec 2026). On by default: it
     /// only keeps people from harm, agent default.</summary>
     public bool keepOutOfBadAir = true;
@@ -150,6 +153,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref rainSoaksFields, "PhobosFramework_RainSoaksFields", false);
         Scribe_Values.Look(ref radiationFromNuclear, "PhobosFramework_RadiationFromNuclear", true);
         Scribe_Values.Look(ref radiationFromAntimatter, "PhobosFramework_RadiationFromAntimatter", true);
+        Scribe_Values.Look(ref capsuleGrade, "PhobosFramework_CapsuleGrade", Rules.CapsuleGrade.Realistic);
         Scribe_Values.Look(ref keepOutOfBadAir, "PhobosFramework_KeepOutOfBadAir", true);
         Scribe_Values.Look(ref firesNeedAir, "PhobosFramework_FiresNeedAir", true);
         Scribe_Values.Look(ref flareUps, "PhobosFramework_FlareUps", true);
@@ -171,7 +175,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.440.0";
+    public const string ModVersion = "0.441.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -401,6 +405,11 @@ public class FrameworkMod : SettingsBookMod
             "PhobosFramework_SettingRadiationFromNuclearDesc".Translate());
         list.Check("PhobosFramework_SettingRadiationFromAntimatter".Translate(), ref s.radiationFromAntimatter, Defaults.radiationFromAntimatter,
             "PhobosFramework_SettingRadiationFromAntimatterDesc".Translate());
+        list.Radio("PhobosFramework_SettingCapsuleGrade".Translate(), ref s.capsuleGrade, Defaults.capsuleGrade,
+            (Rules.CapsuleGrade[])System.Enum.GetValues(typeof(Rules.CapsuleGrade)), grade => ("PhobosFramework_CapsuleGrade" + grade).Translate(),
+            grade => ("PhobosFramework_CapsuleGrade" + grade + "Desc").Translate(
+                Rules.RadioisotopeRule.VeryHotCelsius.ToString("#,0").Named("DEGREES"), ((float)Rules.RadioisotopeRule.RealisticChance).ToStringPercent().Named("CHANCE")),
+            "PhobosFramework_SettingCapsuleGradeDesc".Translate());
 
         list.Section("PhobosFramework_SectionColonists".Translate());
         list.Check("PhobosFramework_SettingNoticePickUpLoops".Translate(), ref s.noticePickUpLoops, Defaults.noticePickUpLoops,

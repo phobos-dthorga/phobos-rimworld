@@ -51,12 +51,24 @@
   <PhobosFramework_SettingNoticePickUpLoops>Notice when a colonist keeps fetching and putting away the same thing</PhobosFramework_SettingNoticePickUpLoops>
   <PhobosFramework_SettingNoticePickUpLoopsDesc>On (the default): when a colonist fetches the same thing and hauls it away again {TURNS} times within a couple of hours, you are told once, by name, then not again for a day. It is usually two orders that disagree, such as a colonist's sidearms and what their loadout lets them carry. It only tells: it never stops a job.</PhobosFramework_SettingNoticePickUpLoopsDesc>
   <PhobosFramework_SectionFields>Fields</PhobosFramework_SectionFields>
-  <PhobosFramework_SectionRadiation>Radiation from blasts</PhobosFramework_SectionRadiation>
-  <PhobosFramework_RadiationNeedsModel>These need D'thorga Medical's radiation model, which is not on: until it is, these weapons give no dose.</PhobosFramework_RadiationNeedsModel>
+  <PhobosFramework_SectionRadiation>Radiation</PhobosFramework_SectionRadiation>
+  <PhobosFramework_RadiationNeedsModel>These need D'thorga Medical's radiation model, which is not on: until it is, these weapons and the dust of a broken capsule give no dose.</PhobosFramework_RadiationNeedsModel>
   <PhobosFramework_SettingRadiationFromNuclear>Radiation from nuclear blasts</PhobosFramework_SettingRadiationFromNuclear>
   <PhobosFramework_SettingRadiationFromNuclearDesc>On (the default): small nuclear weapons from other mods, such as InterRim Ballistic Missile's mini-nuke and the nuclear boiler, give everyone nearby a dose of radiation at the flash, falling away with distance and cut by roofs, stone walls and rock; some leave a few days of Dubs Rimatomics' fallout. Their radiation reaches further than their blast. The player's people who took a dose are told in a letter. Off: those weapons only blast, as their authors made them. The big strikes have their own settings in D'thorga Patches.</PhobosFramework_SettingRadiationFromNuclearDesc>
   <PhobosFramework_SettingRadiationFromAntimatter>Radiation from antimatter blasts</PhobosFramework_SettingRadiationFromAntimatter>
   <PhobosFramework_SettingRadiationFromAntimatterDesc>On (the default): antigrain shells, traps, charges and warheads give a dose of radiation at the flash, as annihilation gives off a burst of gamma rays, and leave no fallout. A guess at a weapon no one has built. Off: they only blast, as in the base game.</PhobosFramework_SettingRadiationFromAntimatterDesc>
+  <PhobosFramework_SettingCapsuleGrade>When a radioisotope generator is broken</PhobosFramework_SettingCapsuleGrade>
+  <PhobosFramework_SettingCapsuleGradeDesc>Whole, a radioisotope generator gives no radiation. This is what may happen when one is destroyed, or damaged below a third of its health. A capsule that cracks leaves radioactive dust round it and no fuel to take back. Rain does not wash the dust off and it does not fade; whoever lingers in it without a gas mask takes a dose of radiation.</PhobosFramework_SettingCapsuleGradeDesc>
+  <PhobosFramework_CapsuleGradeMild>Mild</PhobosFramework_CapsuleGradeMild>
+  <PhobosFramework_CapsuleGradeMildDesc>The capsule always holds. Its fuel lies in the wreck, whole.</PhobosFramework_CapsuleGradeMildDesc>
+  <PhobosFramework_CapsuleGradeRealistic>Realistic</PhobosFramework_CapsuleGradeRealistic>
+  <PhobosFramework_CapsuleGradeRealisticDesc>The capsule nearly always holds. Only an explosion, or a fire hotter than {DEGREES} °C round it, can open it, and then {CHANCE} of the time.</PhobosFramework_CapsuleGradeRealisticDesc>
+  <PhobosFramework_CapsuleGradeHarsh>Harsh</PhobosFramework_CapsuleGradeHarsh>
+  <PhobosFramework_CapsuleGradeHarshDesc>Breaking one always opens it, however it was broken.</PhobosFramework_CapsuleGradeHarshDesc>
+  <PhobosFramework_RadioisotopeLeft>Heat left in its fuel: {SHARE} after {YEARS} years</PhobosFramework_RadioisotopeLeft>
+  <PhobosFramework_RadioisotopeCracked>Cracked open: it gives no power or heat, and its fuel is lost. Take it down and build another.</PhobosFramework_RadioisotopeCracked>
+  <PhobosFramework_CapsuleCracked>Capsule cracked</PhobosFramework_CapsuleCracked>
+  <PhobosFramework_CapsuleCrackedText>{THING} has cracked open, and radioactive dust lies round it.\n\nKeep everyone away from it. Rain will not wash it off and it will not fade: send somebody in a gas mask to clean it up, and put the place in the home area so that they do. Its fuel is lost.</PhobosFramework_CapsuleCrackedText>
   <PhobosFramework_BurstDoseLetterLabel>Radiation from the blast</PhobosFramework_BurstDoseLetterLabel>
   <PhobosFramework_DoseLetterText>Where they stood when the flash came tells a doctor roughly what each took:{LIST}\n\nGet the worst into hospital beds before the sickness comes; walls, earth and distance would have helped, a mask would not.</PhobosFramework_DoseLetterText>
   <PhobosFramework_DoseLine>{PAWN_labelShort}: {BAND}, about {GRAYS} Gy</PhobosFramework_DoseLine>

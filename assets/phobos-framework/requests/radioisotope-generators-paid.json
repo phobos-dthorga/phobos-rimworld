@@ -1,0 +1,104 @@
+[
+ {
+  "name": "radioisotope-small",
+  "title": "Radioisotope generators, 1 by 1: 150 W and 300 W",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+    "role": "our approved outdoor machine stand from the same game, seen from above: match its camera, outline weight, shading and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosFramework_Radioisotope300W (try 1) and PhobosFramework_Radioisotope150W (try 2), 1 by 1, each can be packed up (docs/development/rtg.md)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Watts300.png",
+   "size": "a 1 by 1 building drawn about 1.2 cells wide, 160 px; requested at 1024",
+   "why": "stands in the game world, so the paid service; the owner's card of 4 Dec 2026 (\"Both sizes\"), which said each needs a picture of its own that costs paid credit",
+   "ships_tries": {
+    "1": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Watts300.png",
+    "2": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Watts150.png"
+   },
+   "owner": "kept both tries, 4 Dec 2026: the one with fewer fins is the generator of half the power"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a small sealed heat generator standing upright on the ground, seen from straight above. Image 1 is our approved machine stand from the same game: match its camera, outline weight, shading and finish only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the object filling about 90 percent of it, centred and round. THREE dominant shapes, all sharing one centre: (1) the middle, a thick round domed steel lid, dark gunmetal, held down by eight large bolts in a ring, with one sturdy lifting eye across its centre. (2) Around the lid a narrow ring of warm copper metal. (3) Around that, sixteen long straight flat cooling fins standing out like the rays of a sun, dull pale aluminium grey, every fin the same length and evenly spaced, with clear dark gaps between them and a thin steel hoop joining their outer ends. At the lower right two fins are shorter, to make room for a small square olive-green power box with one short thick black cable socket.\n\nMaterials: gunmetal steel, pale aluminium, warm copper, a little olive-green paint, and one narrow faded safety-yellow band painted round the lid.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo glow, steam, flame, people, text, letters, numbers, warning signs, logos, dials, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "radioisotope-large",
+  "title": "Radioisotope generators, 2 by 2: 600 W and 1200 W",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+    "role": "our approved outdoor machine stand from the same game, seen from above: match its camera, outline weight, shading and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosFramework_Radioisotope1200W (try 1) and PhobosFramework_Radioisotope600W (try 2), 2 by 2, each can be packed up (docs/development/rtg.md)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Watts1200.png",
+   "size": "a 2 by 2 building drawn about 2.2 cells wide, 288 px; requested at 1024",
+   "why": "stands in the game world, so the paid service; the owner's card of 4 Dec 2026 (\"Both sizes\"), which said each needs a picture of its own that costs paid credit",
+   "ai_off": [
+    1,
+    2
+   ],
+   "ships_tries": {
+    "1": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Watts1200.png",
+    "2": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radioisotope/Watts600.png"
+   },
+   "owner": "kept both tries, 4 Dec 2026: the one with fewer fins is the generator of half the power"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a large sealed heat generator, seen from straight above. Image 1 is our approved machine stand from the same game: match its camera, outline weight, shading and finish only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the object filling about 92 percent of it, squarish. THREE dominant shapes: (1) two identical long thick cylinders lying side by side, each running from near the top of the canvas to near the bottom, seen from above. Each is dark gunmetal steel with a bolted round end cap at both ends, a narrow warm copper band near each end, and a full-length row of flat pale aluminium cooling fins sticking out to its left and to its right, evenly spaced like the teeth of a comb, with clear dark gaps between them. (2) A heavy olive-green steel skid frame under both cylinders, its straight rails showing along all four edges, with a sturdy lifting eye at each corner. (3) At the bottom edge, in the middle between the two cylinders, a square olive-green power box with a flat bolted lid and two short thick black cable sockets at its lower edge.\n\nMaterials: gunmetal steel, pale aluminium, warm copper, worn olive-green paint, and one narrow faded safety-yellow band painted round the middle of each cylinder.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo glow, steam, flame, people, text, letters, numbers, warning signs, logos, dials, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "holes": {
+   "1": [
+    [
+     92,
+     87
+    ],
+    [
+     929,
+     87
+    ],
+    [
+     92,
+     923
+    ],
+    [
+     929,
+     922
+    ]
+   ],
+   "2": [
+    [
+     90,
+     87
+    ],
+    [
+     930,
+     86
+    ],
+    [
+     90,
+     926
+    ],
+    [
+     931,
+     926
+    ]
+   ]
+  }
+ }
+]

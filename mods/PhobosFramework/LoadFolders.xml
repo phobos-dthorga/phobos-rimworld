@@ -10,6 +10,8 @@
     <li>1.7</li>
     <li IfModActive="Dubwise.DubsBadHygiene">Mods/DubsBadHygiene/Common</li>
     <li IfModActive="Dubwise.DubsBadHygiene">Mods/DubsBadHygiene/1.7</li>
+    <!-- 0.441.0: the radioisotope generators made with Dubs Rimatomics' plutonium. -->
+    <li IfModActive="Dubwise.Rimatomics">Mods/Rimatomics</li>
     <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework/Common</li>
     <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework/1.7</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,Dubwise.DubsBadHygiene">Mods/VehiclesHygiene/Common</li>

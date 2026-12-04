@@ -24,6 +24,14 @@
     "1281": ["radio.mail-held-lost"],
     "1282": ["radio.mail-hf-drawn"],
     "1283": [{"key": "radio.home-data-way", "variant": "steps"}],
+    "1291": {"parts": {
+      "150 W": [{"key": "framework.radioisotope.gives", "variant": "PhobosFramework_Radioisotope150W", "expect": {"watts": "> 140"}}],
+      "300 W": [{"key": "framework.radioisotope.gives", "variant": "PhobosFramework_Radioisotope300W", "expect": {"watts": "> 280"}}],
+      "600 W": [{"key": "framework.radioisotope.gives", "variant": "PhobosFramework_Radioisotope600W", "expect": {"watts": "> 560"}}],
+      "1,200 W": [{"key": "framework.radioisotope.gives", "variant": "PhobosFramework_Radioisotope1200W", "expect": {"watts": "> 1100"}}]
+    }},
+    "1294": [{"key": "framework.radioisotope.cracked", "expect": {"cells": "> 0"}}],
+    "1295": [{"key": "framework.radioisotope.dose"}],
     "1263": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeLinkBeam"}],
     "1264": [{"key": "radio.link-beam", "expect": {"moreDb": "> 0"}}],
     "1265": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeDishTower"}],

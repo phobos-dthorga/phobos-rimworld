@@ -75,19 +75,25 @@ def left_out(request_file: Path, entry: dict) -> list[str]:
     return out
 
 
-def export(original: Path, out: Path, size: int, aspect: str, holes=()) -> Path:
+def export(original: Path, out: Path, size: int, aspect: str, holes=(), ai_off=False) -> Path:
     """holes: points of the original in white the object encloses that is background (a ring's open middle), cleared as the sprite
-    exporter's --hole does. A request names them per try under "holes" (the owner's note of 25 Nov 2026: white left in a ring's centre)."""
+    exporter's --hole does. A request names them per try under "holes" (the owner's note of 25 Nov 2026: white left in a ring's centre).
+    ai_off: cut by the white alone, as ship_picks.py will."""
     out.parent.mkdir(parents=True, exist_ok=True)
     hole_args = [part for x, y in holes for part in ('--hole', f'{x},{y}')]
     subprocess.run([sys.executable, str(ROOT / 'scripts' / 'art' / 'export_sprite.py'), str(original), str(out), '--size', str(size),
-                    '--aspect', aspect, *hole_args], check=True, stdout=subprocess.DEVNULL)
+                    '--aspect', aspect, *hole_args, *(['--ai-off'] if ai_off else [])], check=True, stdout=subprocess.DEVNULL)
     return out
 
 
 def holes_of(entry: dict, original: Path) -> list:
     """The request's holes for one try, by its seed: {"holes": {"2": [[x, y], ...]}}."""
     return entry.get('holes', {}).get(original.stem.rsplit('-', 1)[-1], [])
+
+
+def ai_off(entry: dict, original: Path) -> bool:
+    """Whether the request says the background AI spoils this try's cut-out (art_plan.ai_off, as ship_picks.py reads it), so its card shows it as it ships."""
+    return original.stem.rsplit('-', 1)[-1] in map(str, (entry.get('art_plan') or {}).get('ai_off', []))
 
 
 def edge_note(path: Path) -> str:
@@ -144,7 +150,8 @@ def sprites(args) -> int:
         made = attempts(request_file, entry)
         if not made:
             continue
-        exports = [(p.stem.rsplit('-', 1)[-1], export(p, folder / 'export' / p.name, args.size, args.aspect, holes_of(entry, p)))
+        exports = [(p.stem.rsplit('-', 1)[-1], export(p, folder / 'export' / p.name, args.size, args.aspect, holes_of(entry, p),
+                                                          ai_off(entry, p)))
                    for p in made]
         out = folder / f"{n:02d}-{entry['name']}.png"
         sprite_card(f"{entry['name']}: {' or '.join(l for l, _ in exports)} (x3 above, actual size below; soil and stone)", exports, out)
