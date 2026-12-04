@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The world writes (Radio 0.196.0; docs/development/radio-mail.md, slice 5). The letters themselves are rule packs, in Defs/Radio/WorldMail.xml. -->
+  <PhobosRadio_SectionMail>Mail</PhobosRadio_SectionMail>
+  <PhobosRadio_SettingStrangersWrite>Strangers write to you</PhobosRadio_SettingStrangersWrite>
+  <PhobosRadio_SettingStrangersWriteDesc>Now and then somebody you have never heard of writes: a prince with silver to move, a seller of oil for the knees, a newsletter, a parent whose child is ill. Most of it is nonsense, and some of it is true, and it reads the same. Silver is lost only if you send it. Off, only towns, your own people's families and people you have met write to you.</PhobosRadio_SettingStrangersWriteDesc>
+
+  <PhobosRadioWorldPost_HandedInAt>handed in at {TOWN}</PhobosRadioWorldPost_HandedInAt>
+  <PhobosRadioWorldPost_LivesAt>living at {TOWN}</PhobosRadioWorldPost_LivesAt>
+  <PhobosRadioWorldPost_Log>{FROM} ({WHERE}) wrote: {SUBJECT}</PhobosRadioWorldPost_Log>
+  <PhobosRadioWorldPost_TownGone>That town is no more.</PhobosRadioWorldPost_TownGone>
+  <PhobosRadioWorldPost_Sent>Your answer to {TOWN} is with the mail. It counts once it is there.</PhobosRadioWorldPost_Sent>
+  <PhobosRadioWorldPost_Answered>Answered.</PhobosRadioWorldPost_Answered>
+  <PhobosRadioWorldPost_AnsweredSilver>Answered, with {SILVER} silver.</PhobosRadioWorldPost_AnsweredSilver>
+  <PhobosRadioWorldPost_AnswerLost>Your answer was lost on the way, or called back. It can be answered again for a few days.</PhobosRadioWorldPost_AnswerLost>
+  <PhobosRadioWorldPost_GoodwillTip>Goodwill with {FACTION}: {GOODWILL}, once your answer is there.</PhobosRadioWorldPost_GoodwillTip>
+  <PhobosRadioWorldPost_Wishes>Send good wishes</PhobosRadioWorldPost_Wishes>
+  <PhobosRadioWorldPost_WeLive>We are alive</PhobosRadioWorldPost_WeLive>
+
+  <PhobosRadioWorldPost_Load>Load a caravan</PhobosRadioWorldPost_Load>
+  <PhobosRadioWorldPost_LoadTip>Opens the caravan window with {GOODS} chosen, and the way to {TOWN} begun. You add whoever goes. In store at this home: {HAVE}.
+
+Once the caravan stands at the town it has a button to hand them over. A gift by drop pod or supply run with all of them in it does as well.</PhobosRadioWorldPost_LoadTip>
+  <PhobosRadioWorldPost_LoadNone>There is no {THING} in store at this home.</PhobosRadioWorldPost_LoadNone>
+  <PhobosRadioWorldPost_HandOver>Hand over {GOODS}</PhobosRadioWorldPost_HandOver>
+  <PhobosRadioWorldPost_HandOverDesc>{WRITER} at {TOWN} wrote to you about {GOODS}. Hand them over here.</PhobosRadioWorldPost_HandOverDesc>
+  <PhobosRadioWorldPost_HandOverFew>It takes {GOODS}; this caravan has {HAVE}.</PhobosRadioWorldPost_HandOverFew>
+
+  <PhobosRadioWorldPost_RequestNote>{TOWN} waits {TIME} for {GOODS}. A caravan that hands them over there is paid {SILVER} silver; a gift that has them in it is not paid for. Either way it is worth {GOODWILL} goodwill.</PhobosRadioWorldPost_RequestNote>
+  <PhobosRadioWorldPost_CannotHelp>We cannot help</PhobosRadioWorldPost_CannotHelp>
+  <PhobosRadioWorldPost_CannotHelpTip>They are told, and do not wait for you. It costs nothing. A town that is never answered writes less often.</PhobosRadioWorldPost_CannotHelpTip>
+  <PhobosRadioWorldPost_BroughtPaid>{TOWN} has its {GOODS}, and has paid {SILVER} silver.</PhobosRadioWorldPost_BroughtPaid>
+  <PhobosRadioWorldPost_BroughtGift>{TOWN} has its {GOODS}, as a gift from you.</PhobosRadioWorldPost_BroughtGift>
+
+  <PhobosRadioWorldPost_FeastNote>The feast at {TOWN} is on {DAY}, {TIME} from now. Any caravan of yours that stands at the town then is their guest, whether or not you answered: a better mood for some days, rest from worry, and {GOODWILL} goodwill.</PhobosRadioWorldPost_FeastNote>
+  <PhobosRadioWorldPost_FeastLate>The day had gone by before this came.</PhobosRadioWorldPost_FeastLate>
+  <PhobosRadioWorldPost_WeCome>We will come</PhobosRadioWorldPost_WeCome>
+  <PhobosRadioWorldPost_WeComeTip>They lay places for you. If nobody comes, it costs goodwill: {GOODWILL}.</PhobosRadioWorldPost_WeComeTip>
+  <PhobosRadioWorldPost_WeStay>We cannot come</PhobosRadioWorldPost_WeStay>
+  <PhobosRadioWorldPost_WeStayTip>They are told. It costs nothing.</PhobosRadioWorldPost_WeStayTip>
+  <PhobosRadioWorldPost_Feast>{CARAVAN} was at the feast at {TOWN}.</PhobosRadioWorldPost_Feast>
+  <PhobosRadioWorldPost_FeastMissed>{TOWN} had laid places for you, and nobody came.</PhobosRadioWorldPost_FeastMissed>
+
+  <PhobosRadioWorldPost_Back>Stand by {TOWN}</PhobosRadioWorldPost_Back>
+  <PhobosRadioWorldPost_BackTip>Goodwill with {FACTION}: {GOODWILL}. With {OTHER}: {LOSS}.</PhobosRadioWorldPost_BackTip>
+  <PhobosRadioWorldPost_Peace>Urge peace</PhobosRadioWorldPost_Peace>
+  <PhobosRadioWorldPost_PeaceTip>{SPEAKER} writes to both, and the chance that they listen is {CHANCE} (by Social skill). If they do: {GOODWILL} goodwill with this town's faction and with that of {OTHER}. If not: {LOSS} with both.</PhobosRadioWorldPost_PeaceTip>
+  <PhobosRadioWorldPost_StayOut>Stay out of it</PhobosRadioWorldPost_StayOut>
+  <PhobosRadioWorldPost_StayOutTip>You say that it is no business of yours. Nothing is gained or lost.</PhobosRadioWorldPost_StayOutTip>
+
+  <PhobosRadioWorldPost_Remembered>{HELPER} is glad that {WRITER} has not forgotten.</PhobosRadioWorldPost_Remembered>
+  <PhobosRadioWorldPost_Present>{GOODS} came with it, and lie where traders' goods are set down.</PhobosRadioWorldPost_Present>
+  <PhobosRadioWorldPost_LookAt>Who is {WRITER}?</PhobosRadioWorldPost_LookAt>
+  <PhobosRadioWorldPost_JoinNote>{WRITER}, aged {AGE}, would leave everything there and join you: the same person who was here. Best at: {SKILLS}. The question stands for {DAYS} days.</PhobosRadioWorldPost_JoinNote>
+  <PhobosRadioWorldPost_JoinYes>Yes, come</PhobosRadioWorldPost_JoinYes>
+  <PhobosRadioWorldPost_JoinYesTip>{WRITER} sets out when your answer is there, and walks in at the edge of the map some days later.</PhobosRadioWorldPost_JoinYesTip>
+  <PhobosRadioWorldPost_JoinNo>There is no room</PhobosRadioWorldPost_JoinNo>
+  <PhobosRadioWorldPost_JoinNoTip>They are told. It costs nothing.</PhobosRadioWorldPost_JoinNoTip>
+  <PhobosRadioWorldPost_JoinedLabel>{WRITER} is here</PhobosRadioWorldPost_JoinedLabel>
+  <PhobosRadioWorldPost_Joined>{WRITER} has come from {TOWN}, as was written, and has joined you.</PhobosRadioWorldPost_Joined>
+
+  <PhobosRadioWorldPost_Pay>Send {SILVER} silver</PhobosRadioWorldPost_Pay>
+  <PhobosRadioWorldPost_PayTip>{SILVER} silver goes at once, from by your trade beacons, and is not coming back unless {WRITER} is honest. Nothing here can tell you whether they are.
+
+To do nothing, do nothing.</PhobosRadioWorldPost_PayTip>
+  <PhobosRadioWorldPost_SilverBack>It was true. {SILVER} silver came with this letter, for the {PAID} you had sent.</PhobosRadioWorldPost_SilverBack>
+  <PhobosRadioWorldPost_NeverAgain>Nothing more was ever heard of {WRITER}, or of the {SILVER} silver. Everybody who saw the letters has brought it up.</PhobosRadioWorldPost_NeverAgain>
+  <PhobosRadioWorldPost_SaleTrue>There are {GOODS} in the crate, and they are good.</PhobosRadioWorldPost_SaleTrue>
+  <PhobosRadioWorldPost_SaleFalse>There are {GOODS} in the crate. It can be used, though not on knees.</PhobosRadioWorldPost_SaleFalse>
+  <PhobosRadioWorldPost_MapFalse>There is no such place. The river on this map runs uphill.</PhobosRadioWorldPost_MapFalse>
+  <PhobosRadioWorldPost_MapTrue>The place is there. It is among your quests: {QUEST}.</PhobosRadioWorldPost_MapTrue>
+  <PhobosRadioWorldPost_MapNone>Somebody had been there first, and it was said so openly: your {SILVER} silver came back with this letter.</PhobosRadioWorldPost_MapNone>
+  <PhobosRadioWorldPost_MapFrom>{WRITER}, a stranger, sold you a map.</PhobosRadioWorldPost_MapFrom>
+  <PhobosRadioWorldPost_Cancel>Cancel it</PhobosRadioWorldPost_Cancel>
+  <PhobosRadioWorldPost_CancelTip>You write and say that you would rather not.</PhobosRadioWorldPost_CancelTip>
+  <PhobosRadioWorldPost_PassOn>Send it on</PhobosRadioWorldPost_PassOn>
+  <PhobosRadioWorldPost_PassOnTip>It goes on to {TOWNS}. It amuses people here for some days. Over there it does not: {GOODWILL} goodwill with each of their factions.</PhobosRadioWorldPost_PassOnTip>
+
+  <PhobosRadioWorldPost_ChildNote>They ask for {GOODS}, at {TOWN}, within {TIME}; or for a doctor's letter. Nothing here can tell you whether there is a child.</PhobosRadioWorldPost_ChildNote>
+  <PhobosRadioWorldPost_Advice>A doctor writes back</PhobosRadioWorldPost_Advice>
+  <PhobosRadioWorldPost_AdviceTip>{DOCTOR} writes down what to do. The chance that this is enough is {CHANCE} (by Medical skill). If it is not, the medicine can still be brought.</PhobosRadioWorldPost_AdviceTip>
+  <PhobosRadioWorldPost_NoDoctor>There is nobody at this home who could.</PhobosRadioWorldPost_NoDoctor>
+  <PhobosRadioWorldPost_AdviceFew>Your doctor's letter is there, and {CHILD} is no better. The medicine would still help, for another {TIME}.</PhobosRadioWorldPost_AdviceFew>
+  <PhobosRadioWorldPost_NoChild>Nobody at {TOWN} has ever heard of {WRITER}, or of a child called {CHILD}. The medicine stays with your people.</PhobosRadioWorldPost_NoChild>
+  <PhobosRadioWorldPost_ChildHelped>There was a child. {WRITER} at {TOWN} has the {GOODS}.</PhobosRadioWorldPost_ChildHelped>
+
+  <PhobosRadioWorldPost_AstrayNote>This is for somebody at {OTHER}, from {TOWN}, and has come to you by mistake.</PhobosRadioWorldPost_AstrayNote>
+  <PhobosRadioWorldPost_SendOn>Send it on to {OTHER}</PhobosRadioWorldPost_SendOn>
+  <PhobosRadioWorldPost_SendOnTip>Goodwill with both of their factions: {GOODWILL}, once it is there. You never learn what was in it.</PhobosRadioWorldPost_SendOnTip>
+  <PhobosRadioWorldPost_SendOnOpenedTip>The chance that they notice it was opened is {CHANCE}. If they do, it costs goodwill with both: {LOSS}. If not, it brings some: {GOODWILL}.</PhobosRadioWorldPost_SendOnOpenedTip>
+  <PhobosRadioWorldPost_OpenIt>Open it</PhobosRadioWorldPost_OpenIt>
+  <PhobosRadioWorldPost_OpenItTip>You read what is in it. It can still be sent on afterwards, and they may notice.</PhobosRadioWorldPost_OpenItTip>
+  <PhobosRadioWorldPost_OpenedPrices>It held the price list of {TOWN}. It is among those you can compare, in the mail's Ask part.</PhobosRadioWorldPost_OpenedPrices>
+  <PhobosRadioWorldPost_OpenedFrom>It was in a letter from {TOWN} that was not meant for you.</PhobosRadioWorldPost_OpenedFrom>
+  <PhobosRadioWorldPost_SentOn>The letter from {TOWN} has reached {OTHER}, and both have heard who sent it on.</PhobosRadioWorldPost_SentOn>
+  <PhobosRadioWorldPost_SentOnNoticed>The letter from {TOWN} has reached {OTHER}, and both know that it was opened on the way.</PhobosRadioWorldPost_SentOnNoticed>
+
+  <PhobosRadioWorldPost_LastNote>{TOWN} is no more. This was written before, and somebody had carried it as far as the next town.</PhobosRadioWorldPost_LastNote>
+</LanguageData>

@@ -24,6 +24,26 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.196.0] - 2026-12-04 - Draft
+
+Radio mail, slice 5 of 6: the world writes to you, on the owner's word. Every figure is authored, and every line of the letters is ours. Not yet tested in game (rows 1491 to 1506). **One setting is new: Strangers write to you, on.**
+
+### Added
+
+- **Towns write to you by themselves**: news, thanks for a favour, a new leader, or whether you are alive after a raid. They come as any mail does, and **an answer counts when it gets there**.
+- **Towns ask for things**, and pay a fifth over their worth. The letter has a button that loads a caravan; at the town the caravan has one to hand them over. A gift with all of it inside counts too.
+- **Towns invite you to a feast** on a day to come. Whoever of yours stands there then is a guest, with a good mood for days and 8 goodwill.
+- **Two towns fall out, and ask what you think**: stand by one, urge peace, or stay out of it.
+- **People you have met write, weeks later**: a guest you healed, a prisoner you let go, a trader you dealt with. Some send a present. Some ask to come and live with you, and it is the same person who walks in.
+- **A colonist's family writes** to them from wherever they are.
+- **Strangers write**: a prince with silver to move, oil for the knees, a map, a newsletter, a chain letter, a child who is ill. Most are having you on, a few are not, and the letters read the same. Silver is lost only if you send it.
+- **A letter that is not for you**: send it on and two towns thank you, or open it and learn what is in it.
+- **The last letter**: a town you wrote with is wiped out, and what they wrote before still comes.
+
+### Dev actions
+
+- **Mail: one of everything the world writes**, **Mail: what comes of the world's letters, now**, **Mail: everybody met writes** and **Mail: log the world's letters**.
+
 ## [0.194.0] - 2026-12-04 - Draft
 
 The last slice of the upgrades the owner chose on 3 December: the far future, behind four new spacer research projects. Every figure is authored unless the record gives its source. Not yet tested in game (rows 1451 to 1461). **No setting is new**; the description of "Rain weakens microwave links" now covers the laser too.

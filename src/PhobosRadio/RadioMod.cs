@@ -129,6 +129,8 @@ public class RadioSettings : ModSettings
     /// rain", with a switch). Low risk (a link slows or drops for a few hours, and the window says so beforehand), so on.
     /// </summary>
     public bool rainFadesMicrowave = true;
+    /// <summary>Whether strangers write to the colony (Radio 0.196.0): offers, newsletters and chain letters, most of them nonsense. Silver is lost only if the player sends it.</summary>
+    public bool strangersWrite = true;
     /// <summary>Whether the colony's microwave links are drawn on the world map (Radio 0.151.0): a few lines a frame, only while it is shown, so on.</summary>
     public bool showMicrowaveBeams = true;
     /// <summary>
@@ -301,6 +303,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
         Scribe_Values.Look(ref dataSpeed, "dataSpeed", Physics.DataSpeedChoice.Shannon);
         Scribe_Values.Look(ref rainFadesMicrowave, "rainFadesMicrowave", true);
+        Scribe_Values.Look(ref strangersWrite, "strangersWrite", true);
         Scribe_Values.Look(ref telescopeResearch, "telescopeResearch", Services.TelescopeResearch.Strong);
         Scribe_Values.Look(ref radarSeesRocks, "radarSeesRocks", true);
         Scribe_Values.Look(ref oddSignalDanger, "oddSignalDanger", true);
@@ -399,6 +402,7 @@ public class RadioMod : SettingsBookMod
             x => Settings.airDefenceEngagesInbound = x, defaults.airDefenceEngagesInbound);
         Tick("radio.airDefenceFiresAtUnidentified", "PhobosRadio_SettingAirDefenceFiresAtUnidentified", () => Settings.airDefenceFiresAtUnidentified,
             x => Settings.airDefenceFiresAtUnidentified = x, defaults.airDefenceFiresAtUnidentified);
+        Tick("radio.strangersWrite", "PhobosRadio_SettingStrangersWrite", () => Settings.strangersWrite, x => Settings.strangersWrite = x, defaults.strangersWrite);
         Tick("radio.rainFadesMicrowave", "PhobosRadio_SettingRainFadesMicrowave", () => Settings.rainFadesMicrowave, x => Settings.rainFadesMicrowave = x,
             defaults.rainFadesMicrowave);
         Tick("radio.jointResearch", "PhobosRadio_SettingJointResearch", () => Settings.jointResearch, x => Settings.jointResearch = x, defaults.jointResearch);
@@ -603,6 +607,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.64.0: the comms console needs the radio's reach (S3), off until turned on.
         list.Check("PhobosRadio_SettingConsoleNeedsReach".Translate(), ref s.consoleNeedsReach, Defaults.consoleNeedsReach,
             "PhobosRadio_SettingConsoleNeedsReachDesc".Translate());
+        // Radio 0.196.0 (docs/development/radio-mail.md, slice 5): who writes.
+        list.Section("PhobosRadio_SectionMail".Translate());
+        list.Check("PhobosRadio_SettingStrangersWrite".Translate(), ref s.strangersWrite, Defaults.strangersWrite, "PhobosRadio_SettingStrangersWriteDesc".Translate());
     }
 
     static void DrawRadar(SettingsList list)

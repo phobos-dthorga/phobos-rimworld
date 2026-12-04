@@ -18,5 +18,7 @@ public static class JointSamplesGiftPatch
     {
         JointAsks.FromGift(pods, giveTo);
         JointJourneys.FromGift(pods, giveTo);
+        // Radio 0.196.0 (docs/development/radio-mail.md, ML29 and ML33): goods somebody there wrote for. They stay in the gift.
+        WorldPost.FromGift(pods, giveTo);
     }
 }

@@ -21,7 +21,7 @@ public static class TownLeads
     internal static void Answered(SatelliteMailItem item, Map home, Settlement town, string words)
     {
         string discovered = "PhobosRadioAsk_LeadDiscovered".Translate(town.LabelCap.Named("TOWN")).Resolve();
-        if (item.def is not { } def || Make(def, home, town, discovered) is not { } quest)
+        if (item.def is not { } def || Make(def.leads, home, town, discovered) is not { } quest)
         {
             // Nothing was told, so nothing is owed.
             SatelliteMail.Forgive(item);
@@ -42,10 +42,11 @@ public static class TownLeads
                 new[] { new KeyValuePair<string, double>("tiles", SiteOf(quest) is { } site ? Find.WorldGrid.ApproxDistanceInTiles(home.Tile, site.Tile) : -1) });
     }
 
-    static Quest? Make(SatelliteMailDef def, Map home, Settlement town, string discovered)
+    /// <summary>Makes one of the game's own quests, told of by a town's people: one that traders pass on, or of <paramref name="leads"/> where the game has none. Null where none can be made now.</summary>
+    internal static Quest? Make(List<QuestScriptDef> leads, Map home, Settlement town, string discovered)
     {
         List<QuestScriptDef> scripts = QuestUtility.GetGiverQuests(QuestGiverTag.Traders).ToList();
-        if (scripts.Count == 0) scripts = def.leads.Where(static script => script != null).ToList();
+        if (scripts.Count == 0) scripts = leads.Where(static script => script != null).ToList();
         while (scripts.Count > 0)
         {
             QuestScriptDef script = scripts.RandomElementByWeight(static script => Math.Max(0.01f, script.rootSelectionWeight));

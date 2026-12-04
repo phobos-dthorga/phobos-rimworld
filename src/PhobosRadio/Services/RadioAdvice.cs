@@ -964,6 +964,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RoadLetters.Lent();
             HomeReports.Hourly();
             FarPlaces.Hourly();
+            // Radio 0.196.0 (slice 5): towns, people the colony has met, and strangers.
+            WorldPost.Hourly();
         }
     }
 

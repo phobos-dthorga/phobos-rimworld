@@ -270,6 +270,7 @@ a mailbox in its cabinet, holds mail and sends it on by microwave, data radio or
 **And by its slice 3** ([your own people](radio-mail.md#slice-3-as-built), Radio 0.189.0): a mast or post with data gear tells home once a day how it is, and speaks for a depot or an outpost beside it. A far doctor's written advice on
 one patient stands beside advice by call, by the same rule.
 **And by its slice 4** ([ask, and it comes](radio-mail.md#slice-4-as-built), Radio 0.191.0): a question to a town and its answer go by the same relays and mailboxes as any letter; it needs nothing new of them.
+**And by its slice 5** ([the world writes](radio-mail.md#slice-5-as-built), Radio 0.196.0): what towns, people you have met and strangers write comes by the same, and so do your answers.
 **Would be leaned on by a pocket terminal and a mobile phone** ([design only](radio-pocket-computers.md)): text to one person by the relays that carry data, and phone masts beside them.
 **Would be leaned on by a radio station** ([design only](radio-broadcast-station.md#callers-come-back-on-the-radios-you-already-have)): a relay repeats the programme onward, for a channel while it is on, and carries a caller home.
 **And by a living region** ([design only](living-region.md#a-each-town-its-own-mix)): with each town on bands of its own, a relay that changes bands is worth more; it needs nothing new of them.

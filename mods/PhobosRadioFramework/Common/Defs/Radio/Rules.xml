@@ -354,6 +354,11 @@
     <!-- A far doctor's written advice on one patient closes half the gap between the two doctors' levels, as a call's does at its best, and serves for three days. -->
     <mailedAdviceDays>3</mailedAdviceDays>
     <mailedAdviceShare>0.5</mailedAdviceShare>
+    <!-- The world writes (Radio 0.196.0; docs/development/radio-mail.md, ML29 to ML35). Agent defaults, authored: a letter from a town or somebody's family every six days or so, and
+         from a stranger every nine, never two within a day. Of the favours a faction thanks the colony for, about one in three is also written about. -->
+    <worldTownDays>6</worldTownDays>
+    <worldStrangerDays>9</worldStrangerDays>
+    <worldThanksChance>0.35</worldThanksChance>
     <sstvAlbumMax>60</sstvAlbumMax>
     <sstvMapShotsMax>12</sstvMapShotsMax>
     <!-- Pirate and propaganda stations (Radio 0.134.0; Ideology; PP1 to PP5). Agent defaults, authored: heard within 40 tiles, 19:00 to

@@ -233,7 +233,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Built: slices 1 to 7, J1-J5.
 - [The hydrogen line](radio-hydrogen-line.md) (3 Dec 2026): radio astronomy, HL1 to HL20. A telescope in orbit built (0.185.0), untested.
 - [Huge radio telescopes](radio-huge-telescopes.md) (4 Dec 2026): a dish, a bowl, a valley off the map; HT1 to HT17. Built (0.193.0), untested.
-- [Radio mail](radio-mail.md) (4 Dec 2026): inbox, postmarks, mail that waits and crosses by HF. Slices 1-4 built (0.191.0), untested.
+- [Radio mail](radio-mail.md) (4 Dec 2026): inbox, postmarks, mail that waits and crosses by HF. Slices 1-5 built (0.196.0), untested.
 - [A laptop, a pocket terminal and a phone](radio-pocket-computers.md) (4 Dec 2026): mail in the wild, text for people, cells. Design only.
 - [A radio station for music and talk](radio-broadcast-station.md) (4 Dec 2026): hosts, tapes, fans, crews, towns; BR1 to BR49. Design only.
 - [A living region](living-region.md) (4 Dec 2026): towns' own radio mixes, air traffic, crossfire, the storyteller; LR1 to LR30. Design only.

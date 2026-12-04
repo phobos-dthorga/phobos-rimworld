@@ -73,6 +73,37 @@
       "ordered": [{"key": "radio.mail-order", "variant": "set"}],
       "sent by itself": [{"key": "radio.mail-order", "variant": "sent"}]
     }},
+    "1491": [{"key": "radio.world-letter"}],
+    "1493": [{"key": "radio.world-answer"}],
+    "1494": [{"key": "radio.world-goods", "variant": "caravan"}],
+    "1495": [{"key": "radio.world-goods", "variant": "gift"}],
+    "1496": [{"key": "radio.world-feast", "expect": {"guests": "> 0"}}],
+    "1497": [{"key": "radio.world-answer", "variant": "PhobosRadio_TownQuarrel"}],
+    "1498": {"parts": {
+      "somebody remembered": [{"key": "radio.world-person"}],
+      "they wrote": [{"key": "radio.world-met", "variant": "healed"}, {"key": "radio.world-met", "variant": "freed"}, {"key": "radio.world-met", "variant": "traded"}]
+    }},
+    "1499": ["radio.world-joined"],
+    "1500": [{"key": "radio.world-met", "variant": "kin"}],
+    "1501": {"parts": {
+      "it was nonsense": [{"key": "radio.world-stranger", "variant": "PhobosRadio_Prince false"}],
+      "it was true": [{"key": "radio.world-stranger", "variant": "PhobosRadio_Prince true"}]
+    }},
+    "1502": {"parts": {
+      "the oil": [{"key": "radio.world-stranger", "variant": "PhobosRadio_KneeOilLetter false"}, {"key": "radio.world-stranger", "variant": "PhobosRadio_KneeOilLetter true"}],
+      "the map": [{"key": "radio.world-stranger", "variant": "PhobosRadio_MapLetter false"}, {"key": "radio.world-stranger", "variant": "PhobosRadio_MapLetter true"}],
+      "the chain letter": [{"key": "radio.world-stranger", "variant": "PhobosRadio_ChainLetter"}]
+    }},
+    "1503": {"parts": {
+      "a doctor's letter was enough": [{"key": "radio.world-child", "variant": "advice"}],
+      "medicine was brought": [{"key": "radio.world-child", "variant": "medicine"}],
+      "there was no child": [{"key": "radio.world-child", "variant": "nobody"}]
+    }},
+    "1504": {"parts": {
+      "opened": [{"key": "radio.world-astray", "variant": "opened"}],
+      "sent on": [{"key": "radio.world-astray", "variant": "sent on"}, {"key": "radio.world-astray", "variant": "noticed"}]
+    }},
+    "1505": ["radio.world-last"],
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],

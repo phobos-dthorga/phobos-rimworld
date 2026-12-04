@@ -108,6 +108,23 @@ public static class RadioDebugActions
     [DebugAction(Category, "Mail: standing orders due now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void OrdersDue() => Log.Message($"[PhobosRadio] {MailOrders.AllDue()} standing order(s) looked at as if they were due. One that still waits says why in the mail's Ask part.");
 
+    /// <summary>Radio 0.196.0: one of every letter the world writes of its own accord comes now, with nothing on the air.</summary>
+    [DebugAction(Category, "Mail: one of everything the world writes", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void WorldWrites() =>
+        Log.Message(Find.AnyPlayerHomeMap is { } home ? $"[PhobosRadio] Come to {home.Parent.Label}:\n" + WorldPost.OneOfEach(home) : "[PhobosRadio] No home to write to.");
+
+    /// <summary>Radio 0.196.0: answers to the world's letters count now, and what is to come of them comes now. A further letter still has to travel.</summary>
+    [DebugAction(Category, "Mail: what comes of the world's letters, now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void WorldMovesOn() => Log.Message($"[PhobosRadio] {WorldPost.MoveOn()} matter(s) between the world and the colony are open.");
+
+    /// <summary>Radio 0.196.0: everybody the colony has met and is remembered by writes at the next hour's look, where a town can send it.</summary>
+    [DebugAction(Category, "Mail: everybody met writes", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void MetWrite() => Log.Message($"[PhobosRadio] {PeopleMet.AllDue()} people the colony has met would write at the next hours' looks, one a day.");
+
+    /// <summary>Radio 0.196.0: some words of every letter the world writes, in the log.</summary>
+    [DebugAction(Category, "Mail: log the world's letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void WorldWords() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] What the world might write:\n" + WorldPost.Samples(home) : "[PhobosRadio] No home to write to.");
+
     /// <summary>Radio 0.189.0: everyone away who was heard is made to have been silent for four days, so that home misses them.</summary>
     [DebugAction(Category, "Away: make all overdue", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void MakeOverdue() => Log.Message($"[PhobosRadio] {LastHeard.MakeOverdue()} of {LastHeard.Tracks.Count} who are away are now overdue. The next hour's look hears them again if their radio gets home.");

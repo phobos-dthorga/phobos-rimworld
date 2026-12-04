@@ -71,6 +71,8 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     public PhobosMessage? letter;
     /// <summary>Who or what it is about and what stays at home: the patient whose readings went.</summary>
     public Thing? about;
+    /// <summary>Whatever else its kind needs to know it by (Radio 0.196.0): which letter it answers, and how.</summary>
+    public string data = "";
 
     public double RequestBits => (kilobytes > 0f ? kilobytes * 8000.0 : def?.RequestBits ?? 0) + attached * 8000.0;
     public double ReplyBits => kilobytes > 0f ? kilobytes * 8000.0 : def?.ReplyBits ?? 0;
@@ -123,6 +125,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
         Scribe_Deep.Look(ref letter, "PhobosMailLetter");
         if (Scribe.mode == LoadSaveMode.Saving && about is { Discarded: true }) about = null;
         Scribe_References.Look(ref about, "PhobosMailIsAbout", saveDestroyedThings: true);
+        Scribe_Values.Look(ref data, "PhobosMailData", "");
     }
 }
 
@@ -236,6 +239,7 @@ public static class SatelliteMail
         MailSteps.Clear();
         MailOrders.Clear();
         TownPrices.Clear();
+        WorldPost.Clear();
     }
 
     public static void ExposeData()
@@ -246,6 +250,7 @@ public static class SatelliteMail
         MailSteps.ExposeData();
         MailOrders.ExposeData();
         TownPrices.ExposeData();
+        WorldPost.ExposeData();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         items ??= new List<SatelliteMailItem>();
         turns ??= new List<SatelliteMailTurn>();

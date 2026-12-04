@@ -64,6 +64,12 @@ public sealed class RadioMailRoad : PhobosMailWorker
     }
 }
 
+/// <summary>What the world writes of its own accord (Radio 0.196.0): its answers, while it waits for one.</summary>
+public sealed class RadioMailWorld : PhobosMailWorker
+{
+    public override IEnumerable<MailAction> Actions(PhobosMessage message) => WorldPost.Choices(message).Concat(base.Actions(message));
+}
+
 /// <summary>A letter in somebody's own hand, from wherever they are (Radio 0.189.0).</summary>
 public sealed class RadioMailLetterHome : PhobosMailWorker
 {

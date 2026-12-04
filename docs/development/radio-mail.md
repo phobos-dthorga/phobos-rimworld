@@ -1,6 +1,6 @@
 # Radio mail: letters that wait, travel and arrive (4 Dec 2026)
 
-**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slice 3, your own people (ML12, ML15 to ML21), is built in Radio 0.189.0 with Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0, and not yet tested in game ([as built](#slice-3-as-built)). Slice 4, ask and it comes (ML22, ML23, ML25, ML26), is built in Radio 0.191.0, and not yet tested in game ([as built](#slice-4-as-built)); ML24 waits for the weather station. Slices 5 and 6 are not built, and each waits for the owner's word.
+**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slice 3, your own people (ML12, ML15 to ML21), is built in Radio 0.189.0 with Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0, and not yet tested in game ([as built](#slice-3-as-built)). Slice 4, ask and it comes (ML22, ML23, ML25, ML26), is built in Radio 0.191.0, and not yet tested in game ([as built](#slice-4-as-built)); ML24 waits for the weather station. Slice 5, the world writes (ML29 to ML33, ML35), is built in Radio 0.196.0, and not yet tested in game ([as built](#slice-5-as-built)). Slice 6 follows on the owner's word.
 
 **Where it came from:** asked what could come next for the radio, the agent listed slices. The owner: "Perhaps we can configure some of these (where appropriate and where it would make sense of
 course) to work with our email system? Maybe other things too outside of the scope mentioned here ^ ^". The agent found that our mail has no inbox, and named Winlink, email over amateur radio, as the
@@ -371,6 +371,52 @@ On the owner's word of 4 Dec 2026: "go with Slice 4, please!" [O]. Radio 0.191.0
 - **If no quest can be made**, the letter says so, the goodwill comes back, and they can be asked again at once.
 - **ML24, the weather chart, is not built**: [the weather station](weather-station.md) has no slice yet.
 - **Not yet measured in play** with `scripts/perf.py`: that asks the owner first. By reading, it is nothing with no orders; one price list is about a hundred price sums when it comes; a sketch is 2 ms a frame for some ten frames, once.
+
+## Slice 5 as built
+
+On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]. Radio 0.196.0; test rows 1491 to 1506. **Not yet tested in game.** One new setting, **Strangers write to you**, on. No picture was bought. The Framework did not change.
+
+| Part | Where | What it is |
+| --- | --- | --- |
+| Who writes, when | `Services/WorldPost.cs`, `Physics/WorldPostRule.cs` | One look a game hour. A letter is handed in at a real town and comes by whatever carries mail |
+| One matter, from its first letter to its end | `Services/WorldAffair.cs` | Saved: who, what about, what was answered, what is still to come of it |
+| The letters | `Defs/Radio/WorldMail.xml`, `Defs/WorldLetterDef.cs` | 18 Defs with their words, figures and moods. Anybody can add more |
+| What each means | `Services/WorldLetters.cs` | A worker for each sort: news, thanks, alive?, a new leader, a request, a feast, a quarrel, the met, kin, a prince, a sale, a map, a newsletter, a chain letter, a sick child, not for you, the last letter |
+| People you have met (ML30) | `Services/PeopleMet.cs` | Who was tended, let go or traded with, kept by the game until they have written |
+| The last letter (ML35) | `Services/PeopleMet.cs`, `LastLetters` | The towns you write with, as they were last seen |
+| The answers | `UI/RadioMailWorkers.cs`, `RadioMailWorld` | Buttons under the letter, each with what it does and what it costs |
+
+**What is so, and what is made up:**
+
+| Letter | What of it is so in the game |
+| --- | --- |
+| Are you alive? | A raid really came, and the name is the raiders' |
+| A new leader | Their faction's leader really changed |
+| Thanks | You really did their faction a favour: about one favour in three is written about |
+| A request | Any caravan can bring it and is paid; a gift that holds it counts too. Nothing dearer than their people know |
+| A feast | It is on that day, at that town. Whoever of yours stands there is a guest |
+| A quarrel | Two real towns within 45 tiles of each other, and your word changes what both factions think of you |
+| People you have met, and kin | The same person as in the game, and the same one walks in if they ask to come and you say yes |
+| Not for you | Opened, it holds that town's real prices or one of the game's own quests; or only that somebody misses somebody |
+| **Everyday news** | **Made up** [simplification]: towns have no weddings or harvests of their own in the game |
+
+**What differs from the design, or was settled while building [A]:**
+
+- **How often:** a letter from a town, kin or a stray one about every 6 days, and one from a stranger about every 9, taken over a long time, and never two such within a day. Rules Def, `worldTownDays` and `worldStrangerDays`.
+- **An answer is mail, and counts when it is there.** It can be lost or called back, and the question then stands again for three days.
+- **Silence costs nothing by itself** but that the same town writes less, until you answer it once.
+- **Whether a stranger is honest is settled when they write, and their letter reads the same either way.** A test holds the words to that. One prince in six, one seller of oil in six, one map in five and two sick children in five are true. A prince asks three times at most, for half as much again each time.
+- **A child who was real and whom nobody helped dies**, and one letter says so. No goodwill is lost; everybody at home feels it for six days.
+- **A doctor's letter may be enough**: 4 % for each level of Medical, 70 % at most. If it is not, the medicine can still be brought.
+- **Goods that come with a letter are set down where traders' goods land** [simplification]: whoever carried them is not seen.
+- **Who was good to a guest** is whoever the game remembers as their rescuer, and otherwise the home's best doctor; for a prisoner, the best talker [simplification].
+- **At most 12 people you have met are kept**, and each writes twice at most. The game is asked to keep them, and told when that is over. **If the mod is removed while some are kept, those few stay among the world's people** and nothing else comes of it.
+- **They write from a town of their own faction**, whichever can reach you, and not from where they really are: the game does not say where its people live.
+- **The last letter** comes only from a town you have written with, by way of the next town that still talks to you. Its first postmark is the town that is gone.
+- **Related things by voice and by road stay as they are**: [a radio friend's news](radio-life-on-the-air.md#rn24-friends-with-lives-0800), [runners with a request](radio-life-on-the-air.md#rn46-a-runner-with-a-request) and [pen friends by caravan](radio-life-on-the-air.md#rn47-pen-friends-by-caravan). They serve who has no
+  mail. This asks for a station that can take mail in.
+- **One Harmony patch**: a look at whoever walks off a home's map, before the game forgets how often they were tended. It changes nothing.
+- **Not yet measured in play** with `scripts/perf.py`: that asks the owner first. By reading, it is one look an hour at 12 matters and 12 people at most, and one walk over the settlements a day.
 
 ## The mock-up page
 
