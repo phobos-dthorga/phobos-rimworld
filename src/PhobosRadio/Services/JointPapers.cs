@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Phobos.Framework.Items;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -65,14 +66,11 @@ public static class JointPapers
     /// <summary>Which papers each project has had, by its name in code: each is written once a game, however often the project is shared or let go.</summary>
     static Dictionary<string, int> written = new();
     static bool storageTaught;
-    /// <summary>Folders that papers are to be brought to. Not saved: each says so itself when it is loaded.</summary>
-    static readonly List<PaperFolder> waiting = new();
 
     public static void Clear()
     {
         written = new Dictionary<string, int>();
         storageTaught = false;
-        waiting.Clear();
     }
 
     public static void ExposeData()
@@ -149,179 +147,60 @@ public static class JointPapers
     // ---- What there is at a home ----
 
     /// <summary>The shelf a book stands on; null when it lies about or is carried.</summary>
-    public static Building_Bookcase? ShelfOf(Thing book) => book.ParentHolder as Building_Bookcase;
+    public static Building_Bookcase? ShelfOf(Thing book) => BookHolders.ShelfOf(book);
 
     /// <summary>Whether a book is where it can be taken from: lying on the map or on a shelf, and not in anybody's hands.</summary>
-    public static bool InPlace(Thing? book) => book is { Destroyed: false } && (book.Spawned || ShelfOf(book) is { Spawned: true });
-
-    /// <summary>The same for a paper, which may also be in a folder that is.</summary>
-    static bool Reachable(JointPaper? paper) => InPlace(paper) || paper is { Destroyed: false, ParentHolder: PaperFolder folder } && InPlace(folder);
-
-    static IEnumerable<T> At<T>(Map map, ThingDef def) where T : Book =>
-        map.listerThings.ThingsOfDef(def).OfType<T>().Concat(map.listerThings.GetThingsOfType<Building_Bookcase>().SelectMany(shelf => shelf.HeldBooks).OfType<T>()).Where(book => !book.Fogged());
+    public static bool InPlace(Thing? book) => BookHolders.InPlace(book);
 
     /// <summary>The papers at a home that are in no folder: on its shelves, or lying about.</summary>
-    public static List<JointPaper> Papers(Map map) => At<JointPaper>(map, JointResearchDefOf.PhobosRadio_JointPaper).ToList();
+    public static List<JointPaper> Papers(Map map) => BookHolders.At<JointPaper>(map, JointResearchDefOf.PhobosRadio_JointPaper).ToList();
 
     /// <summary>The folders at a home. One found empty, as when a save was made just as its last paper was carried off, is cleared away.</summary>
     public static List<PaperFolder> Folders(Map map)
     {
-        List<PaperFolder> folders = At<PaperFolder>(map, JointResearchDefOf.PhobosRadio_PaperFolder).ToList();
-        foreach (PaperFolder folder in folders) Tidy(folder);
+        List<PaperFolder> folders = BookHolders.At<PaperFolder>(map, JointResearchDefOf.PhobosRadio_PaperFolder).ToList();
+        foreach (PaperFolder folder in folders) BookHolders.Tidy(folder);
         folders.RemoveAll(folder => folder.Destroyed);
         return folders;
     }
 
     /// <summary>The folder a paper is to be brought to; null with none.</summary>
-    public static PaperFolder? WaitedForBy(JointPaper paper)
-    {
-        foreach (PaperFolder folder in waiting)
-            if (folder.Wanted.Contains(paper)) return folder;
-        return null;
-    }
+    public static PaperFolder? WaitedForBy(JointPaper paper) => BookHolders.WaitedForBy(paper) as PaperFolder;
 
     // ---- Putting together, and taking out ----
 
-    static bool Together(Thing one, Thing other) =>
-        ShelfOf(one) is { } shelf && ShelfOf(other) == shelf || one.MapHeld == other.MapHeld && one.PositionHeld.InHorDistOf(other.PositionHeld, RadioRulesDef.Current.paperReachCells);
-
-    /// <summary>Puts a book on a shelf if it has room and takes such things, else on the ground there.</summary>
-    static void Place(Book book, Building_Bookcase? shelf, IntVec3 cell, Map map)
-    {
-        if (shelf is { Spawned: true } && shelf.Accepts(book) && shelf.GetDirectlyHeldThings().TryAdd(book)) return;
-        GenPlace.TryPlaceThing(book, cell, map, ThingPlaceMode.Near);
-    }
-
-    static void LiftOut(Thing book)
-    {
-        if (book.Spawned) book.DeSpawn();
-        else book.holdingOwner?.Remove(book);
-    }
-
     /// <summary>
     /// Puts papers in a folder, a new one when none is given: those that are together with it at once, and the others when somebody has brought them. A new folder is
-    /// where most of them are.
+    /// where most of them are. The doing is the Framework's, shared with every other book that holds books (Radio 0.221.0); the words are ours.
     /// </summary>
     public static PaperFolder? PutTogether(List<JointPaper> papers, PaperFolder? into)
     {
-        List<JointPaper> left = papers.Where(Reachable).ToList();
-        if (into != null && !InPlace(into) || into == null && left.Count < 2 || left.Count == 0)
+        BooksPut put = BookHolders.PutTogether(papers, into, static () => (PaperFolder)ThingMaker.MakeThing(JointResearchDefOf.PhobosRadio_PaperFolder), RadioRulesDef.Current.paperReachCells);
+        if (put.Holder is not PaperFolder folder)
         {
             Messages.Message("PhobosRadioPapers_NotNow".Translate(), MessageTypeDefOf.RejectInput, historical: false);
             return null;
         }
-        PaperFolder folder = into ?? Begin(left);
-        int before = folder.Papers.Count, later = 0, noRoom = 0;
-        foreach (JointPaper paper in left)
-        {
-            if (paper.ParentHolder == folder) continue;
-            if (folder.RoomLeft <= 0 && !folder.Wanted.Contains(paper)) noRoom++;
-            else if (Together(paper, folder)) Move(paper, folder);
-            else if (!folder.Wanted.Contains(paper))
-            {
-                foreach (PaperFolder other in waiting) other.Wanted.Remove(paper);
-                folder.Wanted.Add(paper);
-                Waits(folder);
-                later++;
-            }
-        }
-        int now = into == null ? folder.Papers.Count : folder.Papers.Count - before;
         NamedArgument name = folder.RenamableLabel.Named("FOLDER");
-        string text = "PhobosRadioPapers_Put".Translate(now.Named("COUNT"), name).Resolve();
-        if (later > 0) text += " " + "PhobosRadioPapers_ToBring".Translate(later.Named("COUNT")).Resolve();
-        if (noRoom > 0) text += " " + "PhobosRadioPapers_NoRoom".Translate(noRoom.Named("COUNT"), folder.Holds.Named("ROOM")).Resolve();
-        Messages.Message(text, folder, noRoom > 0 ? MessageTypeDefOf.CautionInput : MessageTypeDefOf.TaskCompletion, historical: false);
-        if (now > 0 && Seen.Wants("radio.joint-folder", folder)) Seen.Note("radio.joint-folder", folder, folder.Title, null, new[] { new KeyValuePair<string, double>("papers", folder.Papers.Count) });
+        string text = "PhobosRadioPapers_Put".Translate(put.Now.Named("COUNT"), name).Resolve();
+        if (put.Later > 0) text += " " + "PhobosRadioPapers_ToBring".Translate(put.Later.Named("COUNT")).Resolve();
+        if (put.NoRoom > 0) text += " " + "PhobosRadioPapers_NoRoom".Translate(put.NoRoom.Named("COUNT"), folder.Holds.Named("ROOM")).Resolve();
+        Messages.Message(text, folder, put.NoRoom > 0 ? MessageTypeDefOf.CautionInput : MessageTypeDefOf.TaskCompletion, historical: false);
+        if (put.Now > 0 && Seen.Wants("radio.joint-folder", folder)) Seen.Note("radio.joint-folder", folder, folder.Title, null, new[] { new KeyValuePair<string, double>("papers", folder.Papers.Count) });
         return folder;
-    }
-
-    /// <summary>A new folder with the first paper in it, in that paper's own place.</summary>
-    static PaperFolder Begin(List<JointPaper> papers)
-    {
-        JointPaper first = papers.MaxBy(paper => papers.Count(other => Together(paper, other)))!;
-        (Map map, IntVec3 cell, Building_Bookcase? shelf) = (first.MapHeld, first.PositionHeld, ShelfOf(first));
-        var folder = (PaperFolder)ThingMaker.MakeThing(JointResearchDefOf.PhobosRadio_PaperFolder);
-        LiftOut(first);
-        folder.GetDirectlyHeldThings().TryAdd(first, canMergeWithExistingStacks: false);
-        Place(folder, shelf, cell, map);
-        return folder;
-    }
-
-    static void Move(JointPaper paper, PaperFolder folder)
-    {
-        var from = paper.ParentHolder as PaperFolder;
-        LiftOut(paper);
-        folder.GetDirectlyHeldThings().TryAdd(paper, canMergeWithExistingStacks: false);
-        Tidy(from);
-    }
-
-    /// <summary>A folder with nothing left in it is gone, with whatever was still to be brought to it.</summary>
-    internal static void Tidy(PaperFolder? folder)
-    {
-        if (folder is not { Destroyed: false, Papers.Count: 0 }) return;
-        waiting.Remove(folder);
-        folder.Destroy();
     }
 
     /// <summary>Takes papers out of a folder, back to its shelf while there is room and else beside it.</summary>
     public static void TakeOut(PaperFolder folder, List<JointPaper> papers)
     {
-        if (!InPlace(folder) || folder.MapHeld is not { } map)
-        {
-            Messages.Message("PhobosRadioPapers_NotNow".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-        (IntVec3 cell, Building_Bookcase? shelf) = (folder.PositionHeld, ShelfOf(folder));
-        List<JointPaper> out_ = papers.Where(paper => paper.ParentHolder == folder).ToList();
-        foreach (JointPaper paper in out_) LiftOut(paper);
-        // The folder goes first, if it is empty, so that its place on the shelf is free for a paper.
-        Tidy(folder);
-        foreach (JointPaper paper in out_) Place(paper, shelf, cell, map);
-        if (out_.Count > 0 && Seen.Wants("radio.joint-paper-out")) Seen.Note("radio.joint-paper-out", null, folder.Title, null, new[] { new KeyValuePair<string, double>("papers", out_.Count) });
-    }
-
-    // ---- Papers to be brought ----
-
-    /// <summary>A folder has papers on their way to it.</summary>
-    internal static void Waits(PaperFolder folder)
-    {
-        if (!waiting.Contains(folder)) waiting.Add(folder);
+        string title = folder.Title;
+        int out_ = BookHolders.TakeOut(folder, papers);
+        if (out_ < 0) Messages.Message("PhobosRadioPapers_NotNow".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+        else if (out_ > 0 && Seen.Wants("radio.joint-paper-out")) Seen.Note("radio.joint-paper-out", null, title, null, new[] { new KeyValuePair<string, double>("papers", out_) });
     }
 
     /// <summary>A paper need not be brought after all.</summary>
-    public static void NotWanted(JointPaper paper)
-    {
-        foreach (PaperFolder folder in waiting) folder.Wanted.Remove(paper);
-    }
-
-    public static bool AnyWaiting => waiting.Count > 0;
-
-    /// <summary>Every paper on a map that is to be brought to a folder there, with the folder. What can no longer be brought is let go.</summary>
-    public static IEnumerable<(JointPaper Paper, PaperFolder Folder)> ToBring(Map map)
-    {
-        for (int i = waiting.Count - 1; i >= 0; i--)
-        {
-            PaperFolder folder = waiting[i];
-            folder.Wanted.RemoveAll(paper => paper is not { Destroyed: false } || paper.MapHeld != folder.MapHeld && paper.MapHeld != null);
-            if (folder.Destroyed || folder.Wanted.Count == 0)
-            {
-                waiting.RemoveAt(i);
-                continue;
-            }
-            if (folder.MapHeld != map || !InPlace(folder)) continue;
-            foreach (JointPaper paper in folder.Wanted)
-                if (Reachable(paper)) yield return (paper, folder);
-        }
-    }
-
-    /// <summary>A colonist has brought a paper to its folder.</summary>
-    internal static bool Brought(Pawn pawn, JointPaper paper, PaperFolder folder)
-    {
-        if (!InPlace(folder) || pawn.carryTracker.CarriedThing != paper || folder.Papers.Count >= folder.Holds) return false;
-        if (!pawn.carryTracker.innerContainer.TryTransferToContainer(paper, folder.GetDirectlyHeldThings(), canMergeWithExistingStacks: false)) return false;
-        if (Seen.Wants("radio.joint-paper-brought", pawn)) Seen.Note("radio.joint-paper-brought", pawn, paper.Title);
-        return true;
-    }
+    public static void NotWanted(JointPaper paper) => BookHolders.NotWanted(paper);
 
     // ---- Words ----
 

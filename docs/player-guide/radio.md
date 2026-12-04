@@ -2312,6 +2312,7 @@ last letter.
 | **Copy of a book** | 24 MB | The same book, **one quality lower**. Yours stays | 30 cloth or 20 wood to print it |
 | **Recorded lesson** | 60 MB | Colonists there learn a skill from yours | 15 cloth or 10 wood to print it |
 | **Worked drawings** | 8 MB | A better chance of good quality on one piece | 5 cloth or 3 wood, and **the drawings go** |
+| **A tape** (from 0.221.0) | 90 kB | [A colonist's voice](#tapes-for-a-bad-day-from-02210), for one person there | Nothing: it needs no printing. Yours stays |
 
 **Printing.** A book, a lesson or drawings wait at the other home until someone with **Radio watch** work prints them at a station: an hour, and the cloth or wood **in one stack**.
 
@@ -2334,6 +2335,52 @@ last letter.
 - **Gotcha: in a game already begun**, tick lessons, printed copies and worked drawings in your bookcases and stockpiles. Reading policies are changed for you, once.
 - **Gotcha: what is aboard a satellite when its battery fails is gone**, and for drawings that is the only set.
 - **Copies, lessons and drawings sell for next to nothing.** They are for your own people.
+- Not yet tested in game.
+
+### Tapes for a bad day (from 0.221.0)
+
+**A colonist can record a tape for another on a calm day. Played on a bad one, it lifts their mood, and now and then it ends a breakdown at once.**
+
+**To record one:** right-click a radio station with a colonist, pick **Record a tape for...**, then who it is for. It takes **an hour**. If they are called away, right-click again later and it goes on from where it was.
+
+- **Who speaks matters.** A tape is worth more the more the listener thinks of the speaker, and then the better the speaker's **Social** skill. Somebody they do not care for is greyed out.
+- **It needs a calm day**: no danger about, and a speaker who is not low themself.
+- **The same two can make another after 10 days.**
+
+**To play one:** select the person it is for and press **Play a tape**. Each tape in the list says how fresh it is and which way it would take:
+
+| Who they are | How the tape reaches them |
+| --- | --- |
+| **Somebody well** | They fetch it and listen at a station, half an hour |
+| **Somebody who has broken down, or lies unconscious** | It plays **in their room**, if a station there has the tape in the same room. Else **over the radio they wear**, if a station serves it. Nobody goes near them either way |
+| **The same, with the tape elsewhere** | Somebody takes it to the station first, and then it goes over their radio |
+| **A station in their room, the tape elsewhere, no radio on them** | Somebody goes into the room with it. **Look at who it is first**: the list says so, and a violent person hurts whoever comes |
+
+**So keep a hand-held radio on anybody who breaks down often**, and their tapes beside the station.
+
+| What it does | How much |
+| --- | --- |
+| **Mood** | From about +2 to +7, for three days. One at a time: the stronger stands |
+| **Ends a breakdown at once** | At most 1 in 10. **Half that** if they have heard the tape before, or are violent |
+| **A harmless coma** | Up to about a sixth of what is left is taken off |
+
+- **A breakdown means one from their own mood**, a catatonic one too. A state put on them by a psychic power, a drug or a creature is left alone, and so are comas the body needs.
+- **A tape goes stale when played often**: a quarter staler each time. Half of that is gone after ten days, and it is never worth less than a fifth. **Copies share the wear.**
+- **Four hours must pass** between one tape and the next for the same person.
+- **When somebody with a tape breaks down, a message says so.** Nothing plays by itself.
+- **The voice of somebody who has died asks first**, and says what is likely to come of it. Dear to them and lost more than 15 days ago, it is a comfort (+5). Sooner than that it hurts (−6). It never ends a breakdown.
+
+#### Keeping tapes, and the tape wallet
+
+**A tape stands on any bookcase**, and nobody picks it up to read. Press **Tapes** on a tape, a wallet, a station or a bookcase with tapes in it to see every tape at that home, wherever it is.
+
+- **Search, order and filter** them by who it is for, who speaks, how fresh it is, and where it is.
+- **A tape wallet holds 24 tapes and takes one place on a shelf.** It costs nothing: tick two tapes or more and press **New wallet**. It names itself, you can rename it, and an empty one is gone.
+- **All of one person's together** puts every tape made for them in one wallet. Tapes on one shelf, or lying within three cells of each other, go in at once. The others are brought by somebody who hauls.
+- **A tape in a wallet is played like any other.** Nobody takes it out first.
+- **The keyboard does it all**: Up and Down move along the list, Home and End jump, Space ticks.
+- **Gotcha: if a wallet burns, its tapes burn with it.** For a tape you could not bear to lose, send a copy to another home (**Mail and data**, then your home, then **A tape**).
+- In a game already begun, bookcases and stockpiles that take all the game's own books take tapes too. You change that as for any other thing.
 - Not yet tested in game.
 
 ### Ships passing overhead (from 0.182.0)

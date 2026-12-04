@@ -78,6 +78,8 @@
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
+      <!-- Radio 0.221.0 (docs/development/radio-care-mail.md, CL18): a tape can be recorded at it and played on it. -->
+      <li Class="Phobos.Framework.Tapes.CompProperties_PhobosTapePlayer" />
       <li Class="Phobos.Radio.CompProperties_Radio">
         <isStation>true</isStation>
         <bands>

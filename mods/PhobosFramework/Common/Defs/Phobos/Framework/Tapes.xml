@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Tapes, the wallet that holds them, and what counts as a screen (Framework 0.466.0; docs/development/radio-care-mail.md, CL11, CL12 and CL20). Every figure and every word
+    here is agent-authored, for the owner's review. The pictures are the game's own textbook, used in place and tinted, until a cassette and its case are drawn (the owner's
+    go by card first: they are paid art).
+
+    A tape is a book to the game, so the game's shelves take it and haulers shelve it. Nobody reads one: Tapes/TapeReading.cs. Neither ticks: a tape lying about costs
+    the game nothing.
+  -->
+
+  <!-- No quality and no worth: a tape is somebody's own, and cannot be sold. Its colour is its kind's. -->
+  <ThingDef ParentName="BookBase">
+    <defName>Phobos_Tape</defName>
+    <label>tape</label>
+    <description>A tape in its case: somebody's voice, or their voice and moving pictures, recorded for one person. It is played, never read, on anything that plays tapes. It stands on a shelf like a book, and many can be kept together in a tape wallet.\n\nA tape goes stale when it is played often and freshens with rest. Every copy of one recording shares the wear. Fire and weather destroy it as they would a book.</description>
+    <thingClass>Phobos.Framework.Tapes.PhobosTape</thingClass>
+    <tickerType>Never</tickerType>
+    <tradeability>None</tradeability>
+    <burnableByRecipe>false</burnableByRecipe>
+    <possessionCount>0</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Book/Textbook/Textbook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Textbook/Textbook</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Mass>0.1</Mass>
+      <MarketValue>0</MarketValue>
+      <Beauty>0</Beauty>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Book">
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_TextBook</nameMaker>
+        <descriptionMaker>Description_SkillBook</descriptionMaker>
+        <openGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.6</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- It exists only with tapes in it: it has no worth of its own, and cannot be bought, made or burnt at a bench. Its weight is fixed, a simplification. -->
+  <ThingDef ParentName="BookBase">
+    <defName>Phobos_TapeWallet</defName>
+    <label>tape wallet</label>
+    <description>A zip-up case with sleeves, with tapes in it. It takes one place on a shelf however many it holds, and a tape in it can be played like any other. Any tape can be taken out again, and the wallet is gone when the last one is.\n\nWhat becomes of the wallet becomes of the tapes in it.</description>
+    <thingClass>Phobos.Framework.Tapes.PhobosTapeWallet</thingClass>
+    <tickerType>Never</tickerType>
+    <tradeability>None</tradeability>
+    <burnableByRecipe>false</burnableByRecipe>
+    <possessionCount>0</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Book/Textbook/Textbook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(58, 62, 74)</color>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Textbook/Textbook</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
+    <statBases>
+      <Mass>0.6</Mass>
+      <MarketValue>0</MarketValue>
+      <Beauty>0</Beauty>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Book">
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_TextBook</nameMaker>
+        <descriptionMaker>Description_SkillBook</descriptionMaker>
+        <openGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(58, 62, 74)</color>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(58, 62, 74)</color>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Tapes.PhobosTapeWalletExtension">
+        <room>24</room>
+        <reachCells>3</reachCells>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ==================== Bringing a book to what holds it ==================== -->
+  <!-- For every book that holds books: the tape wallet here, the research papers' folder in the Radio Framework. -->
+  <JobDef>
+    <defName>Phobos_FileBook</defName>
+    <driverClass>Phobos.Framework.Items.JobDriver_PhobosFileBook</driverClass>
+    <reportString>bringing TargetA to TargetB.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- Above ordinary hauling (15): the player asked for these by hand. -->
+  <WorkGiverDef>
+    <defName>Phobos_FileBooks</defName>
+    <label>bring papers and tapes to what they are kept in</label>
+    <giverClass>Phobos.Framework.Items.WorkGiver_PhobosFileBooks</giverClass>
+    <workType>Hauling</workType>
+    <verb>bring to its folder or wallet what is at</verb>
+    <gerund>bringing to its folder or wallet what is at</gerund>
+    <priorityInType>40</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- ==================== What counts as a screen ==================== -->
+  <!--
+    A recording with pictures is worth more than a voice only where there is a screen in the room, with its power on. Each line names things by their recreation kind, by
+    their class, or by their own names; names are plain words, so a line for something that is not installed is no error. Another mod adds lines with a Def of its own,
+    or gives one thing the extension Phobos.Framework.Tapes.PhobosScreenExtension, which wins over every line here. A kind that takes no power is never a screen by a
+    line (the simple research bench is a research bench, and is no screen).
+  -->
+  <Phobos.Framework.Tapes.PhobosScreensDef>
+    <defName>Phobos_Screens</defName>
+    <screens>
+      <li>
+        <joyKind>Television</joyKind>
+      </li>
+      <li>
+        <joyKind>VFE_ComputerUsage</joyKind>
+      </li>
+      <li>
+        <thingClass>Building_CommsConsole</thingClass>
+      </li>
+      <li>
+        <thingClass>Building_ResearchBench</thingClass>
+      </li>
+    </screens>
+  </Phobos.Framework.Tapes.PhobosScreensDef>
+</Defs>

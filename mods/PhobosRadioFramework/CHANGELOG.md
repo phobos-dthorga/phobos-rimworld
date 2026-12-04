@@ -29,6 +29,29 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.221.0] - 2026-12-05 - Draft
+
+Tapes for a bad day. Not yet tested in game (rows 1841 to 1852). No setting is new. It needs D'thorga Framework 0.466.0.
+
+### Added
+
+- **A colonist can record a tape for another**: right-click a radio station, **Record a tape for...**, an hour on a calm day. It is worth more the more the listener thinks of the speaker, and the better the speaker talks.
+- **Play a tape** on whoever it is for. It lifts their mood for three days, takes a little off a harmless coma, and ends a breakdown at once at most 1 time in 10.
+- **In a breakdown nobody has to go near.** The tape plays in their room, or over the radio they wear, and somebody takes it to the station first where needed. The list says which way each tape would take.
+- **A message says so when somebody who has a tape breaks down.** Nothing plays by itself.
+- **The voice of somebody who has died** asks first and says what is likely: a comfort, too soon, or unwelcome.
+- **A tape can be sent to your other home** as 90 kB, small enough for HF. It needs no printing.
+
+### For modders
+
+- **Tapes, what plays them and what counts as a screen are open to other mods**, by XML alone or with a worker: docs/modding/mail-and-data.md.
+- **PaperFolder, JointPapers and the paper-filing job now stand on D'thorga Framework's book holders.** The work giver PhobosRadio_FilePapers is gone; Phobos_FileBooks does its work. BookWords moved to Phobos.Framework.Items.
+
+### Save compatibility
+
+- **Manila folders in your save stay as they are**, with their papers and names.
+- **Going back to an earlier version loses the tapes in the save.**
+
 ## [0.220.1] - 2026-12-05 - Draft
 
 Mail that came dozens of times comes once. Not yet tested in game (rows 1881 and 1882). No setting is new. It works best with D'thorga Framework 0.465.1, which clears the copies already in your inbox.

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Tapes colonists record for each other, and playing them (Radio 0.221.0). -->
+  <PhobosRadioTapes_MenuRecord>Record a tape for...</PhobosRadioTapes_MenuRecord>
+  <PhobosRadioTapes_RecordReport>recording a tape for {LISTENER}.</PhobosRadioTapes_RecordReport>
+  <PhobosRadioTapes_ListenReport>listening to a tape from {SPEAKER}.</PhobosRadioTapes_ListenReport>
+  <PhobosRadioTapes_PlayReport>playing a tape for {LISTENER}.</PhobosRadioTapes_PlayReport>
+  <PhobosRadioTapes_Title>{SPEAKER} to {LISTENER}, {DATE}</PhobosRadioTapes_Title>
+  <PhobosRadioTapes_Recorded>{SPEAKER} has recorded a tape for {LISTENER}. Keep it for a bad day.</PhobosRadioTapes_Recorded>
+  <PhobosRadioTapes_CannotTalk>{SPEAKER} cannot talk</PhobosRadioTapes_CannotTalk>
+  <PhobosRadioTapes_DangerAbout>not while there is danger about: it needs a calm day</PhobosRadioTapes_DangerAbout>
+  <PhobosRadioTapes_SpeakerLow>{SPEAKER} is too low to cheer anybody now</PhobosRadioTapes_SpeakerLow>
+  <PhobosRadioTapes_NobodyToRecordFor>There is nobody else to record one for</PhobosRadioTapes_NobodyToRecordFor>
+  <PhobosRadioTapes_WouldMeanNothing>{SPEAKER}'s voice would mean nothing to them</PhobosRadioTapes_WouldMeanNothing>
+  <PhobosRadioTapes_RecordTooSoon>has one from them already: another in {TIME}</PhobosRadioTapes_RecordTooSoon>
+
+  <PhobosRadioTapes_PlayGizmo>Play a tape</PhobosRadioTapes_PlayGizmo>
+  <PhobosRadioTapes_PlayGizmoDesc>Play {LISTENER} a tape that was recorded for them. It lifts their mood for a few days, and it may end a breakdown at once.\n\nSomebody well goes and hears it at a radio station. For somebody who has broken down, the tape plays in their room or over the radio they wear, so that nobody has to go near. The list says which way each tape would take.</PhobosRadioTapes_PlayGizmoDesc>
+  <PhobosRadioTapes_Play>Play it</PhobosRadioTapes_Play>
+  <PhobosRadioTapes_TickOne>Tick one tape.</PhobosRadioTapes_TickOne>
+  <PhobosRadioTapes_ListenerGone>{LISTENER} is no longer here to hear it.</PhobosRadioTapes_ListenerGone>
+  <PhobosRadioTapes_NoneHere>There is no tape for {LISTENER} at this home</PhobosRadioTapes_NoneHere>
+  <PhobosRadioTapes_NoTape>There is no tape here to copy. To record one, right-click a station with a colonist.</PhobosRadioTapes_NoTape>
+
+  <PhobosRadioTapes_NotHere>{LISTENER} and the tape are not at the same home.</PhobosRadioTapes_NotHere>
+  <PhobosRadioTapes_NotForThem>It was recorded for {LISTENER}.</PhobosRadioTapes_NotForThem>
+  <PhobosRadioTapes_PlayingNow>{LISTENER} is being played a tape now.</PhobosRadioTapes_PlayingNow>
+  <PhobosRadioTapes_TooSoon>{LISTENER} has just heard a tape: another in {TIME}.</PhobosRadioTapes_TooSoon>
+  <PhobosRadioTapes_Deaf>{LISTENER} cannot hear it.</PhobosRadioTapes_Deaf>
+  <PhobosRadioTapes_NoWayThere>{LISTENER} cannot get to the tape, or to a station with a free seat.</PhobosRadioTapes_NoWayThere>
+  <PhobosRadioTapes_NobodyToBringIt>Nobody is free to take the tape there.</PhobosRadioTapes_NobodyToBringIt>
+  <PhobosRadioTapes_WouldMeanGoingNear>Somebody would have to go near {LISTENER}, who is violent.</PhobosRadioTapes_WouldMeanGoingNear>
+  <PhobosRadioTapes_NothingToPlayItOn>There is nothing to play it on near {LISTENER}. They need a radio station in their room, or a radio on them that a station serves.</PhobosRadioTapes_NothingToPlayItOn>
+
+  <PhobosRadioTapes_WayGoesThemself>{LISTENER} goes and listens</PhobosRadioTapes_WayGoesThemself>
+  <PhobosRadioTapes_WayPlayerInRoom>plays in their room, nobody goes near</PhobosRadioTapes_WayPlayerInRoom>
+  <PhobosRadioTapes_WayOwnRadio>over their radio, nobody goes near</PhobosRadioTapes_WayOwnRadio>
+  <PhobosRadioTapes_WayFetchedThenRadio>{CARRIER} takes it to the station, then over their radio</PhobosRadioTapes_WayFetchedThenRadio>
+  <PhobosRadioTapes_WayBrought>{CARRIER} goes into their room with it</PhobosRadioTapes_WayBrought>
+
+  <PhobosRadioTapes_StartedRoom>A tape from {SPEAKER} is playing in {LISTENER}'s room.</PhobosRadioTapes_StartedRoom>
+  <PhobosRadioTapes_StartedRadio>A tape from {SPEAKER} is playing over {LISTENER}'s radio.</PhobosRadioTapes_StartedRadio>
+  <PhobosRadioTapes_CutOff>The tape for {LISTENER} was cut off before its end.</PhobosRadioTapes_CutOff>
+  <PhobosRadioTapes_BrokenDown>{LISTENER} has broken down. Tapes here that were recorded for them: {COUNT}. Select {LISTENER} and press "Play a tape".</PhobosRadioTapes_BrokenDown>
+  <PhobosRadioTapes_Heard>{LISTENER} has heard the tape from {SPEAKER}, and feels better for it.</PhobosRadioTapes_Heard>
+  <PhobosRadioTapes_HeardComa>{LISTENER} lay still while the tape from {SPEAKER} played, and will wake about {HOURS} hours sooner.</PhobosRadioTapes_HeardComa>
+  <PhobosRadioTapes_HeardNothing>{LISTENER} has heard the tape from {SPEAKER}. It meant nothing to them.</PhobosRadioTapes_HeardNothing>
+  <PhobosRadioTapes_Ended>{SPEAKER}'s voice reached {LISTENER}, and the breakdown is over.</PhobosRadioTapes_Ended>
+
+  <PhobosRadioTapes_AskDead>{SPEAKER} has died. Play their voice to {LISTENER}?\n\n{EXPECTED}</PhobosRadioTapes_AskDead>
+  <PhobosRadioTapes_DeadNothing>{LISTENER} hardly knew them, and little will come of it.</PhobosRadioTapes_DeadNothing>
+  <PhobosRadioTapes_DeadComfort>They were dear to {LISTENER}, and some time has passed. It should be a comfort.</PhobosRadioTapes_DeadComfort>
+  <PhobosRadioTapes_DeadTooSoon>They were dear to {LISTENER}, and it is too soon. It will hurt.</PhobosRadioTapes_DeadTooSoon>
+  <PhobosRadioTapes_DeadUnwelcome>{LISTENER} could not stand them, and will not thank you.</PhobosRadioTapes_DeadUnwelcome>
+  <PhobosRadioTapes_HeardDeadNothing>{LISTENER} has heard the voice of {SPEAKER}, whom they hardly knew.</PhobosRadioTapes_HeardDeadNothing>
+  <PhobosRadioTapes_HeardDeadComfort>{LISTENER} has heard {SPEAKER}'s voice again. It was a comfort.</PhobosRadioTapes_HeardDeadComfort>
+  <PhobosRadioTapes_HeardDeadTooSoon>{LISTENER} has heard {SPEAKER}'s voice again. It was too soon.</PhobosRadioTapes_HeardDeadTooSoon>
+  <PhobosRadioTapes_HeardDeadUnwelcome>{LISTENER} has heard {SPEAKER}'s voice again, and wishes they had not.</PhobosRadioTapes_HeardDeadUnwelcome>
+</LanguageData>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Tapes colonists record for each other, and what hearing one does (Radio 0.221.0; docs/development/radio-care-mail.md, CL18, CL22, CL28 and CL29). The tape, its wallet
+    and the list of screens are D'thorga Framework's (Tapes.xml there). Every figure and every word here is agent-authored, for the owner's review.
+
+    How a tape's words are made: r_tape is put together from the lines below. What it is about is given as [speaker], [listener], [home] and [weather], and as questions a
+    line may ask in brackets before its arrow: kin (partner, family, friend or all: who the listener is to the speaker) and skilled (whether the speaker talks well).
+    Add lines freely.
+  -->
+  <Phobos.Radio.CareRulesDef>
+    <defName>PhobosRadio_CareRules</defName>
+    <label>care rules</label>
+    <recordHours>1</recordHours>
+    <playHours>0.5</playHours>
+    <daysBetweenTapes>10</daysBetweenTapes>
+    <hoursBetweenPlays>4</hoursBetweenPlays>
+    <!-- A breakdown that lays somebody flat. A state of mind that walks about needs no line: any the game says came of their own mood can end. -->
+    <breakdowns>
+      <li>CatatonicBreakdown</li>
+    </breakdowns>
+    <!-- Harmless comas that run for a set time. Organ failure, new genes settling in, regeneration and every other coma the body needs are left out on purpose. -->
+    <comas>
+      <li>PsychicComa</li>
+    </comas>
+  </Phobos.Radio.CareRulesDef>
+
+  <Phobos.Framework.Tapes.PhobosTapeKindDef>
+    <defName>PhobosRadio_TapeFromHome</defName>
+    <label>from home</label>
+    <description>One colonist's voice, recorded for another.</description>
+    <workerClass>Phobos.Radio.Services.HomeTape</workerClass>
+    <color>(196, 120, 92)</color>
+  </Phobos.Framework.Tapes.PhobosTapeKindDef>
+
+  <!-- ==================== Screens ==================== -->
+  <!-- Ours, and one of another mod's whose class is its own. The general kinds are in D'thorga Framework's list. -->
+  <Phobos.Framework.Tapes.PhobosScreensDef>
+    <defName>PhobosRadio_Screens</defName>
+    <screens>
+      <li>
+        <things>
+          <li>PhobosRadio_RadioTerminal</li>
+          <li>PhobosRadio_RadarConsole</li>
+          <li>NuclearResearchBench</li>
+        </things>
+      </li>
+    </screens>
+  </Phobos.Framework.Tapes.PhobosScreensDef>
+
+  <!-- ==================== Moods ==================== -->
+  <!-- Its size is worked out when the tape is heard (2 to about 10), so the one here is 1. One at a time: the stronger stands. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_HeardTape</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a dear voice on a tape</label>
+        <description>Somebody sat down on a good day and thought of me on a bad one. I could hear them breathe between the words.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_HeardTheDead</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>their voice again</label>
+        <description>They are gone, and for half an hour they were in the room. I had forgotten how they laughed.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>their voice, too soon</label>
+        <description>They sounded so alive. I kept waiting for them to come in and turn the thing off.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>that voice again</label>
+        <description>I thought at least that voice was over.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ==================== Work ==================== -->
+  <JobDef>
+    <defName>PhobosRadio_RecordTape</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosRecordTape</driverClass>
+    <reportString>recording a tape for TargetB.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosRadio_PlayTape</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosPlayTape</driverClass>
+    <reportString>playing a tape for TargetC.</reportString>
+  </JobDef>
+
+  <!-- ==================== To another home ==================== -->
+  <!-- Half an hour of speech at a telephone's quality, packed small: 90 kB fits HF, where a recorded lesson does not. It needs no printing, only a blank tape. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeTape</defName>
+    <label>a tape</label>
+    <description>Send a copy of a tape to your other home, for whoever it was recorded for. The tape itself stays here. The copy wears together with it: what is played often there goes stale here too.</description>
+    <workerClass>Phobos.Radio.Services.HomeDataTape</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <oneWay>true</oneWay>
+    <order>42</order>
+    <iconThing>Phobos_Tape</iconThing>
+    <requestKilobytes>90</requestKilobytes>
+    <everyDays>0</everyDays>
+    <writes>
+      <li>This is for one person at {HOME}, and they will know who. Everybody else, look busy.</li>
+      <li>From {TOWN}, with love and a good deal of background noise.</li>
+    </writes>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <!-- ==================== What is said on a tape ==================== -->
+  <RulePackDef>
+    <defName>PhobosRadio_TapeWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_tape->[opening] [middle] [closing]</li>
+
+        <li>opening(kin==partner)->"[listener], it's me. Stop whatever you are doing and sit down."</li>
+        <li>opening(kin==partner)->"Hello, love. If you are hearing this, it has been one of those days."</li>
+        <li>opening(kin==family)->"[listener]? It's [speaker]. No, nothing is wrong. I only wanted you to have this."</li>
+        <li>opening(kin==family)->"This is [speaker], talking to my own family through a box, like a fool."</li>
+        <li>opening(kin==friend)->"[listener], you old nuisance. [speaker] here."</li>
+        <li>opening(kin==friend)->"Right. Is it running? [listener], this one is yours."</li>
+        <li>opening->"[speaker] speaking, at [home], for [listener]."</li>
+        <li>opening->"[listener], this is [speaker]. I was told to speak slowly, so I shall."</li>
+        <li>opening->A click, a cough, and then [speaker]: "[listener]. Good. Let me start again."</li>
+
+        <li>middle(kin==partner)->"You will be telling yourself it is all your fault. It isn't. I was there, and I have a better memory than you."</li>
+        <li>middle(kin==partner)->"I have kept your side of the bed warm in spirit. In practice I have taken the whole of it."</li>
+        <li>middle(kin==family)->"You were always the one who held on longest. I used to brag about it when you were out of the room."</li>
+        <li>middle(kin==family)->"We do not say these things in our family, so I am saying it to a machine. I am proud of you."</li>
+        <li>middle(kin==friend)->"I still owe you for that one time. You know the one. I intend to go on owing you for years, so you had better be around."</li>
+        <li>middle(kin==friend)->"Whatever you broke, we have all broken worse. Ask them about my first week here."</li>
+        <li>middle(skilled==true)->"Breathe in while I count four. Now out, slowly. Again. I am in no hurry, and nor are you."</li>
+        <li>middle(skilled==true)->"You need not be brave about it. You only have to be here a little longer than it is."</li>
+        <li>middle(skilled==false)->"I am no good at this. I wrote it all down and then I sat on the paper."</li>
+        <li>middle->"It is [weather] as I say this, and I thought of you, so here I am."</li>
+        <li>middle->"Bad days end. I have checked. Not one of mine has lasted."</li>
+        <li>middle->"People here are glad of you. They will not say so, as they are people. I asked around."</li>
+
+        <li>closing(kin==partner)->"Come and find me when it stops. I'll be where I always am."</li>
+        <li>closing(kin==family)->"That is all. Eat something."</li>
+        <li>closing(kin==friend)->"Now put this thing down and come and be annoying in person."</li>
+        <li>closing->"That is all I have. Play it again if you like. I shall say the same."</li>
+        <li>closing->A long pause, some rustling, and then, farther off: "How do I stop it?"</li>
+        <li>closing->"I'll leave it running a little, so that you have the company."</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

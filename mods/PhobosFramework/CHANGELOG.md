@@ -20,6 +20,28 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.466.0] - 2026-12-05 - Draft
+
+Tapes and the tape wallet, for D'thorga Radio Framework 0.221.0. Not yet tested in game (rows 1841 to 1852). No setting is new.
+
+### Added
+
+- **Tapes.** A tape stands on any bookcase, and nobody picks it up to read. It goes stale when played often and freshens with rest, and copies of one recording share the wear.
+- **A tape wallet holds 24 tapes in one place on a shelf.** It costs nothing, names itself and can be renamed, and a tape in it plays like any other.
+- **A window with every tape at a home**: searched, ordered and filtered, with buttons to put tapes in a wallet, take them out, and gather all of one person's. The keyboard does everything on the list.
+
+### Changed
+
+- **Bookcases and stockpiles that take all the game's own books take tapes too**, once, in a game already begun. Your own changes after that stand.
+
+### For modders
+
+- **Tapes, tape players, screens and books that hold books** are documented in docs/modding/mail-and-data.md.
+
+### Save compatibility
+
+- **Safe to add to any save.**
+
 ## [0.465.1] - 2026-12-05 - Draft
 
 Copies of letters are cleared from the mail. Not yet tested in game (row 1881). No setting is new.

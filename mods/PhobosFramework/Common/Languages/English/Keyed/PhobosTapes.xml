@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Tapes, the wallet and the tapes window (Framework 0.466.0). -->
+  <PhobosTapes_InspectFreshness>Freshness: {WORTH} (it goes stale when played often, and freshens with rest)</PhobosTapes_InspectFreshness>
+  <PhobosTapes_Wallet>tape wallet</PhobosTapes_Wallet>
+  <PhobosTapes_WalletFor>tapes for {NAME}</PhobosTapes_WalletFor>
+  <PhobosTapes_WalletTitle>Wallet: {NAME} ({COUNT} of {ROOM})</PhobosTapes_WalletTitle>
+  <PhobosTapes_WhereWallet>in the wallet "{WALLET}"</PhobosTapes_WhereWallet>
+  <PhobosTapes_WhereWalletOnShelf>in the wallet "{WALLET}", {SHELF}</PhobosTapes_WhereWalletOnShelf>
+  <PhobosTapes_WhereLyingAbout>lying about</PhobosTapes_WhereLyingAbout>
+  <PhobosTapes_NotNow>That cannot be done now: the tapes, or the wallet, are not on a shelf or lying where they can be taken from.</PhobosTapes_NotNow>
+  <PhobosTapes_Put>Tapes put in the wallet "{WALLET}": {COUNT}.</PhobosTapes_Put>
+  <PhobosTapes_ToBring>Still to be brought to it by somebody who hauls: {COUNT}.</PhobosTapes_ToBring>
+  <PhobosTapes_NoRoom>It holds {ROOM}, so this many are left out: {COUNT}.</PhobosTapes_NoRoom>
+  <PhobosTapes_GatheredAlready>Their tapes are in one wallet already.</PhobosTapes_GatheredAlready>
+  <PhobosTapes_TooFewToGather>There are fewer than two tapes to put together.</PhobosTapes_TooFewToGather>
+  <PhobosTapes_Gizmo>Tapes</PhobosTapes_Gizmo>
+  <PhobosTapes_GizmoDesc>See every tape at this home, wherever it is: search them, put them in order, put several in a wallet, and take them out again.</PhobosTapes_GizmoDesc>
+
+  <PhobosTapes_Title>Tapes</PhobosTapes_Title>
+  <PhobosTapes_Intro>Every tape at this home. Tick tapes to put them in a wallet, take them out or play them. Up and Down move along the list and Space ticks, so nothing needs the mouse. A click on a tape shows where it is.</PhobosTapes_Intro>
+  <PhobosTapes_None>There are no tapes at this home yet.</PhobosTapes_None>
+  <PhobosTapes_NoneShown>No tape passes the search and the filters. Untick a filter, or clear the search.</PhobosTapes_NoneShown>
+  <PhobosTapes_RowLine>For {LISTENER}, by {SPEAKER}. {WHERE}. Freshness {WORTH}.</PhobosTapes_RowLine>
+  <PhobosTapes_PillPictures>pictures</PhobosTapes_PillPictures>
+  <PhobosTapes_DiedTip>{SPEAKER} has died. This tape is never played unless you order it.</PhobosTapes_DiedTip>
+
+  <PhobosTapes_ByListener>Who it is for</PhobosTapes_ByListener>
+  <PhobosTapes_BySpeaker>Who speaks</PhobosTapes_BySpeaker>
+  <PhobosTapes_ByFreshness>Freshest first</PhobosTapes_ByFreshness>
+  <PhobosTapes_ByDate>Newest first</PhobosTapes_ByDate>
+  <PhobosTapes_ByWhere>Where it is</PhobosTapes_ByWhere>
+  <PhobosTapes_GroupForm>Voice or pictures</PhobosTapes_GroupForm>
+  <PhobosTapes_FormPictures>With pictures</PhobosTapes_FormPictures>
+  <PhobosTapes_FormVoice>Voice only</PhobosTapes_FormVoice>
+  <PhobosTapes_GroupDied>The speaker</PhobosTapes_GroupDied>
+  <PhobosTapes_SpeakerDied>Has died</PhobosTapes_SpeakerDied>
+  <PhobosTapes_SpeakerAlive>Has not died</PhobosTapes_SpeakerAlive>
+  <PhobosTapes_GroupWhere>Where it is</PhobosTapes_GroupWhere>
+  <PhobosTapes_InWallet>In a wallet</PhobosTapes_InWallet>
+  <PhobosTapes_OnShelf>Loose on a shelf</PhobosTapes_OnShelf>
+  <PhobosTapes_LyingAbout>Lying about</PhobosTapes_LyingAbout>
+  <PhobosTapes_GroupListener>Who it is for</PhobosTapes_GroupListener>
+  <PhobosTapes_GroupSpeaker>Who speaks</PhobosTapes_GroupSpeaker>
+  <PhobosTapes_GroupKind>Kind of tape</PhobosTapes_GroupKind>
+
+  <PhobosTapes_NewWallet>New wallet ({COUNT})</PhobosTapes_NewWallet>
+  <PhobosTapes_NewWalletTip>Puts the ticked tapes in a new wallet. Those on one shelf, or lying together, go in at once; the others are brought by somebody who hauls.</PhobosTapes_NewWalletTip>
+  <PhobosTapes_IntoWallet>Into a wallet ({COUNT})</PhobosTapes_IntoWallet>
+  <PhobosTapes_TakeOut>Take out ({COUNT})</PhobosTapes_TakeOut>
+  <PhobosTapes_Gather>All of one person's together</PhobosTapes_Gather>
+  <PhobosTapes_GatherFor>{NAME} ({COUNT} tapes)</PhobosTapes_GatherFor>
+  <PhobosTapes_GatherTip>Puts every tape made for one person in one wallet: theirs if they have one, else a new one.</PhobosTapes_GatherTip>
+  <PhobosTapes_Rename>Name a wallet</PhobosTapes_Rename>
+  <PhobosTapes_TickTwo>Tick two tapes or more.</PhobosTapes_TickTwo>
+  <PhobosTapes_TickOne>Tick a tape first.</PhobosTapes_TickOne>
+  <PhobosTapes_TickInWallet>Tick a tape that is in a wallet.</PhobosTapes_TickInWallet>
+  <PhobosTapes_NoWallet>There is no wallet here yet. Tick two tapes or more and make one.</PhobosTapes_NoWallet>
+  <PhobosTapes_NobodyToGather>Nobody has two tapes or more here.</PhobosTapes_NobodyToGather>
+</LanguageData>

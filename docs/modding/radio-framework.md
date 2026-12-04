@@ -639,6 +639,8 @@ town that waits for the colony tire of it (once to ask, once more to close the f
 also: have the research net now, where a town asks for somebody to work with if one could.
 From 0.200.0 also: **Over-the-horizon radar: both sites behind this home** (finished, with full power, looking at the nearest enemy town). With dev mode on a site has buttons of its own: finish this stage, full power, a drop
 raid from there, and raiders find it. From 0.202.0 a sender also has: worn to 50% or 20%, somebody writes of its noise, and dots sent back. From 0.205.0 a receiver that changes its job also has: job changed now.
+From 0.221.0 also: **Tapes: one from everybody** (for the selected colonists), **Tapes: fill to 240** (a test colony only: for a recording of the worst case), **Care: break down now**, **Tapes: finish those playing,
+forget waits**, and **Tapes: rest them 10 days**.
 
 ## Rebuilding
 

@@ -1,9 +1,12 @@
 using HarmonyLib;
 using Verse;
 
-namespace Phobos.Radio;
+namespace Phobos.Framework.Items;
 
-/// <summary>Gives a book a title and words of its own (Radio 0.161.0): the game keeps both to itself, and writes them only with its own namer.</summary>
+/// <summary>
+/// Gives a book a title and words of its own (Radio 0.161.0; in the Framework from 0.466.0, when tapes needed it too): the game keeps both to itself, and writes them only with its own
+/// namer.
+/// </summary>
 public static class BookWords
 {
     static readonly AccessTools.FieldRef<Book, string> TitleRef = AccessTools.FieldRefAccess<Book, string>("title");

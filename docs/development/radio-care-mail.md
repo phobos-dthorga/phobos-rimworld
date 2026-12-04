@@ -1,6 +1,6 @@
 # Care, friends and frenemies by radio mail, with tapes and a recorder (5 Dec 2026)
 
-**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). Steps 2 to 4 (CL6 to CL44) are designed here and wait to be built.
+**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)). The shared correspondence, therapy, the recorder, the camera, the tape shelf and steps 3 and 4 are designed here and wait to be built.
 
 **Where it came from:** the owner, on 4 Dec 2026: "I think one feature we can provide when it comes to mail and data, and a very useful one at this, also in addition to a patient's medical readings, is psychological therapy! And the value of what is given in reply can be adjusted by what the storyteller feels worthwhile at any given time. This will go towards potentially even breaking a pawn out of a mental state or even coma, instantaneously. I think too we could potentially open the door to having colonists manage some of these things to themselves, gated behind a setting [...] We'll also get to see the emails that are sent back and forth. I'm just wondering though, whether we should categorize such emails in their own folder" [O].
 
@@ -227,7 +227,7 @@ All authored by the agent [A], for the owner to revise.
 | **Letters' words** | Made once, when the letter is written | Never |
 | **Moods** | Memories only: given once, and they end by themselves. No thought the game asks about all day | Never |
 | **Shelves, rooms, links** | Searched only when a breakdown starts, a letter comes or a button is opened | Those |
-| **240 tapes on one shelf** | Each loose tape is a thing the map keeps. A wallet's 24 are not on the map, so they cost as one. What 240 loose things cost is read in the game's code before the figure is settled | The shelf's contents |
+| **240 tapes on one shelf** | **Read, and too dear as loose tapes** ([what was found](#what-240-loose-tapes-on-one-shelf-would-cost)). A wallet's 24 are not on the map, so they cost as one | The shelf's contents |
 | **The shelf's picture** | A few steps of fullness | Its contents |
 | **Far people kept** | A healthy far person is put to rest by the game within 15,000 ticks and then hardly looked at; one with a condition to follow is looked at every tick [G, `WorldPawns.WorldPawnsTick`]. So the caps stand | The game's own |
 | **Patches** | One new patch in all, a single test of a thing's type | How often the game calls it is read first |
@@ -273,6 +273,45 @@ Radio 0.220.0 with Framework 0.465.0, 5 Dec 2026; test rows 1839 and 1840. **Not
 | How it changes what they do | Routine care mail is read in one sitting, not letter by letter as it comes |
 | What outside it notices | The alert, the lamp and the letter stack no longer show quiet mail; the mailbox's limit lets it go first |
 
+## Tapes as built
+
+Framework 0.466.0 with Radio 0.221.0, 5 Dec 2026; test rows 1841 to 1852. **Not yet tested in game.** No setting is new. Step 2 became two commits, as either half could ship without the other: tapes first, then the correspondence and therapy.
+
+- **The Framework keeps tapes; the Radio Framework records and plays them.** `Tapes/` in the Framework knows nothing of radio or therapy, so the radio station for music and talk can use it as it is.
+- **Recording works at the three radio stations**, as the plan says it would until the recorder has its picture: right-click, **Record a tape for...**, an hour. It shares the recorded lesson's code, so being called away loses nothing.
+- **The words are put together from what is true**: who the two are to each other, whether the speaker talks well, the home and the weather. They are kept with the tape and never made again.
+- **The ways a tape takes** are a game-free rule (`TapeRouteRule`), tried in an order that keeps people away: their own room, their own radio, their radio once somebody has fetched the tape, and only then somebody going in. By itself nobody is ever sent into a violent person's room; the player's own order may, and the list says so.
+- **The wallet and the manila folder share one base** (`PhobosBookHolder<T>`, `BookHolders`). The folder keeps its class, its Def and its three saved names, held by a test. The hauling work that fills folders moved to the Framework and serves both.
+- **One new patch**, on the game's check for a book to read. It is put in when the first tape of a session is made or loaded, so a game with no tape in it is as the game wrote it. It refuses before the game works out a path, so it costs a search less than a book does.
+
+**Differences from the plan, all the agent's [A]:**
+
+- **A tape is not carried when it is played.** Whoever fetches it walks to where it is kept, and it stays there. Nothing can be lost by being called away, and it is back in its place by itself [simplification].
+- **Four hours between two tapes for one person, and ten days between two by one person for the same other.** The plan's wear alone let a colony play five in an hour.
+- **Only breakdowns the game says came of the person's own mood can end.** A state put on them by a psychic power, a drug or a creature is none of a voice's business.
+- **The dead**: opinion 20 or more is dear, −20 or less unwelcome. Dear and lost 15 days or more ago: +5. Sooner: −6. Unwelcome: −3. Between the two, nothing. It asks first and says which is likely.
+- **A tape's mood lasts three days**, a day less than a counsellor's reply will.
+- **Only a colonist's home plays tapes**: nobody is played one in a caravan or on a visit.
+
+**What it costs** [C], not measured: with no tape in the game, two counts are read every 250 ticks. With some, only those who have one made for them are looked at, in the same beat (`WatchRule`, with a counting test). A tape has no ticking of its own, and one in a wallet is not on the map at all. Shelves and rooms are searched when a button is pressed or a breakdown starts.
+
+### What 240 loose tapes on one shelf would cost
+
+[G], read on 5 Dec 2026 in the game's 1.7 code; nothing measured:
+
+- **A bookcase is somewhere things are hauled from as well as to.** `ListerHaulables.HaulSourcesCheckTick` goes through up to four such places **every tick**, and asks of **every book in each** whether a better place for it exists. With few bookcases the same ones come round each tick, so 240 loose tapes would be asked about in every tick of the game.
+- **A bookcase draws each book in it, every frame it is in view.**
+- **So 240 loose tapes would be exactly the constant cost this design must not have.** A wallet of 24 is one book to both.
+
+**What follows** [A], by the plan's own clause: the shelf holds **wallets and far fewer loose tapes**. The figure is settled when the shelf is built, which waits for its picture anyway. Until then the game's bookcases hold 10 wallets each, 240 tapes, with nothing to build.
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Prepare on a calm day for a bad one, and answer a breakdown instead of waiting it out |
+| What it stops them doing | Nothing. An hour of somebody's day is the price |
+| How it changes what they do | Who wears a radio, and where tapes are kept, comes to matter. A friendship is worth something at the worst moment |
+| What outside it notices | The breakdown itself, the listener's mood, the radio log, the mail between homes, the haulers |
+
 ## Pictures
 
 Six are needed, all paid art: the recorder, the camera part, the tape shelf (from each side it can face), the wallet, a cassette and its spine. **None is bought before the owner says go by card, with the price.** Until then tapes and wallets use the game's textbook picture in colours of their own, as the manila folder does. The favourite star of step 1 is drawn in code and needs none.
@@ -280,7 +319,7 @@ Six are needed, all paid art: the recorder, the camera part, the tape shelf (fro
 ## Limits and unknowns
 
 - **Not tested in game.** Nothing here is.
-- **What 240 loose things on one shelf cost the game is not read yet.** If it is too much, the shelf holds wallets and fewer loose tapes.
+- **How many loose tapes the shelf may hold is not settled.** What they cost is read ([below](#what-240-loose-tapes-on-one-shelf-would-cost)); the figure is, when the shelf is built.
 - **Whether the game's romance check can be asked for two people who have never stood on one map** is not read yet [unverified]. If it cannot, CL39 is narrowed and the owner is told.
 - **A hostile faction's person reached by a neutral town** needs a town that talks to both. Where there is none, such a pen pal cannot begin.
 - **No source on therapy by letter was read.** The figures are for play, not a model of any real treatment.
@@ -302,4 +341,5 @@ Six are needed, all paid art: the recorder, the camera part, the tape shelf (fro
 No source outside the game and our own code was read for this record. Read on 4 and 5 Dec 2026, by `scripts/query-code.py` and `scripts/query-patches.py`:
 
 - **[G] The game's code** (Ludeon Studios, RimWorld 1.7): `Widgets.Checkbox` and its painting, read; `WorldPawns.WorldPawnsTick`, read; `JobDriver_VisitSickPawn`, read for its chair and facing; the catatonic breakdown, read as far as that it only adds a condition. `RelationsUtility.RomanceEligible` is named from memory and not read yet.
+- **[G] For tapes**, read on 5 Dec 2026: `Book`, `Building_Bookcase`, `BookUtility.IsValidBook` and its callers, `ListerHaulables.HaulSourcesCheckTick`, `MentalState` (`causedByMood`, `RecoverFromState`) and `HediffComp_Disappears`.
 - **[C] Our code**: `MailedAdvice`, `SatelliteMail`, `PhobosMail`, `MailboxRule`, `PaperFolder`, `JointPapers`, `RadioFriends`, `RadioPenFriends`, `PeopleMet`, `HfMail`, read where this record names them.

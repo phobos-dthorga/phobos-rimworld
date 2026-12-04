@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Tapes;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -111,4 +112,23 @@ public static class HomeDataDefOf
     public static JobDef PhobosRadio_PrintHomeData = null!;
 
     static HomeDataDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(HomeDataDefOf));
+}
+
+/// <summary>A copy of a tape to another home (Radio 0.221.0; docs/development/radio-care-mail.md, CL22): a voice, for whoever it was recorded for. The copy shares the tape's wear.</summary>
+public sealed class HomeDataTape : SatelliteMailWorker
+{
+    public override List<SatelliteMailChoice> Choices(Map home) => TapeArchive.At(home).Where(static place => !place.Tape.Pictures && !(place.Tape.Spawned && place.Tape.IsForbidden(Faction.OfPlayer)))
+        .GroupBy(static place => place.Tape.Key).Select(static same => same.First().Tape).OrderBy(static tape => tape.ListenerName).ThenBy(static tape => tape.Title)
+        .Select(static tape => new SatelliteMailChoice(tape.Title, tape)).ToList();
+
+    public override string NothingToSend => "PhobosRadioTapes_NoTape".Translate().Resolve();
+
+    public override Thing? Pack(Thing chosen, Map home) => chosen is PhobosTape { Destroyed: false } tape && tape.MapHeld == home ? tape.Copy() : null;
+
+    public override void Reached(SatelliteMailItem item, Map there)
+    {
+        string title = (item.content as PhobosTape)?.Title ?? "?";
+        HomePrinting.Take(item, there, Covering(item, there));
+        if (Seen.Wants("radio.tape-sent-home")) Seen.Note("radio.tape-sent-home", null, title + " to " + there.Parent.Label);
+    }
 }

@@ -118,26 +118,14 @@
     </stages>
   </ThoughtDef>
 
+  <!-- Kept only so that a save made while somebody was carrying a paper still loads: the work itself is the Framework's from Radio 0.221.0 (its Phobos_FileBooks), for
+       every book that holds books. -->
   <JobDef>
     <defName>PhobosRadio_FilePaper</defName>
     <driverClass>Phobos.Radio.Work.JobDriver_PhobosFilePaper</driverClass>
     <reportString>bringing TargetA to its folder.</reportString>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
-
-  <!-- Above ordinary hauling (15): the player asked for these by hand. -->
-  <WorkGiverDef>
-    <defName>PhobosRadio_FilePapers</defName>
-    <label>bring papers to their folder</label>
-    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosFilePapers</giverClass>
-    <workType>Hauling</workType>
-    <verb>bring to their folder the papers at</verb>
-    <gerund>bringing papers to their folder from</gerund>
-    <priorityInType>40</priorityInType>
-    <requiredCapacities>
-      <li>Manipulation</li>
-    </requiredCapacities>
-  </WorkGiverDef>
 
   <!-- ==================== What every paper is made of ==================== -->
   <RulePackDef>

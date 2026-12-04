@@ -51,7 +51,6 @@ public static class JointResearchDefOf
     /// <summary>A case of papers on its way to a town, or of its notes on their way home (Radio 0.168.0), and the mood of whoever sat with a researcher in their own town.</summary>
     public static ThingDef PhobosRadio_JointCase = null!;
     public static ThoughtDef PhobosRadio_SatWithResearcher = null!;
-    public static JobDef PhobosRadio_FilePaper = null!;
     public static JobDef PhobosRadio_ReadJointNotes = null!;
     public static JobDef PhobosRadio_WorkOnTownsProblem = null!;
     public static JobDef PhobosRadio_TakeJointPicture = null!;

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Radio.Physics;
+using Phobos.Framework.Items;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
 using RimWorld;
