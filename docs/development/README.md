@@ -170,8 +170,8 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 
 ## New ground
 
-- [D'thorga Chemistry](chemistry.md) (3 Dec 2026): lime and urea, plumes in the ground, clean-up, CH1 to CH39. Its sums are built, no buildings yet.
-- [Building systems](building-systems.md) (3 Dec 2026): works with parts, heat and real reactions. Buildings and upgrades written; not installed.
+- [D'thorga Chemistry](chemistry.md) (3 Dec 2026): lime and urea, plumes in the ground, clean-up, CH1 to CH39. Slice 1 built (0.1.0), untested.
+- [Building systems](building-systems.md) (3 Dec 2026): works with parts, heat and real reactions. Built (Framework 0.438.0), untested.
 - [The weather station](weather-station.md) (3 Dec 2026): forecasts with honest odds, frost warnings, balloons, WX1 to WX17. Design only.
 
 ## D'thorga Patches

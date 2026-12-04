@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The ammonia converter's loop: gas goes round a hot iron bed and a cold separator, a little turning to ammonia each time. The two make-up compressors keep the
+       three parts of hydrogen to one of nitrogen. They may take more than one hydrogen cell makes, so a second cell needs nothing changed here. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_AmmoniaConverter</defName>
+    <label>ammonia converter</label>
+    <description>Hydrogen and nitrogen go round a hot iron bed. A little turns to ammonia each pass; the cold side drains it and sends the rest round again.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Nitrogen</li>
+        <li>PhobosMatter_Hydrogen</li>
+        <li>PhobosMatter_Ammonia</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_Argon</li>
+        <li>PhobosMatter_LiquidAmmonia</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_Ammonia</li>
+        <li>PhobosReaction_AmmoniaBoiling</li>
+      </reactions>
+      <vessels>
+        <li><key>hydrogen</key><label>hydrogen inlet</label><litres>250</litres><store>true</store><room>120</room><fullBar>12</fullBar></li>
+        <li><key>nitrogen</key><label>nitrogen inlet</label><litres>180</litres><store>true</store><room>60</room><fullBar>8</fullBar></li>
+        <li><key>ammonia</key><label>ammonia outlet</label><litres>25</litres><store>true</store><room>800</room></li>
+        <li><key>bed</key><label>iron bed</label><litres>8</litres><wallKj>40</wallKj><catalystKg>2</catalystKg><catalystPerHour>0.0000166667</catalystPerHour><catalystCelsius>450</catalystCelsius><catalystActivationKj>180</catalystActivationKj></li>
+        <li><key>cold</key><label>cold separator</label><litres>8</litres><wallKj>20</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>hydrogenFeed</key><kind>Mover</kind><from>hydrogen</from><to>bed</to><rating>60</rating><together>1</together><mostBar>150</mostBar><efficiency>0.55</efficiency></li>
+        <li><key>nitrogenFeed</key><kind>Mover</kind><from>nitrogen</from><to>bed</to><rating>20.24</rating><together>1</together><mostBar>150</mostBar><efficiency>0.55</efficiency></li>
+        <li><key>circulator</key><kind>Mover</kind><from>bed</from><to>cold</to><rating>300</rating><kilowattHoursPerMole>0.0003</kilowattHoursPerMole></li>
+        <li><key>back</key><kind>Valve</kind><from>cold</from><to>bed</to><rating>5000</rating></li>
+        <li><key>exchanger</key><kind>Wall</kind><from>bed</from><to>cold</to><rating>0.0002</rating></li>
+        <li><key>starter</key><kind>Heater</kind><to>bed</to><rating>3</rating><setCelsius>450</setCelsius></li>
+        <li><key>bedCooler</key><kind>Wall</kind><from>bed</from><rating>0.02</rating><setCelsius>460</setCelsius></li>
+        <li><key>lagging</key><kind>Wall</kind><from>bed</from><rating>0.0008</rating></li>
+        <li><key>coil</key><kind>Wall</kind><from>cold</from><rating>0.5</rating></li>
+        <li><key>refrigerator</key><kind>Chiller</kind><from>cold</from><rating>1.5</rating><working>0</working><setCelsius>-25</setCelsius><efficiency>0.4</efficiency></li>
+        <li><key>drain</key><kind>Mover</kind><from>cold</from><to>ammonia</to><rating>400</rating><only><li>PhobosMatter_LiquidAmmonia</li></only></li>
+        <li><key>purge</key><kind>Mover</kind><from>cold</from><rating>0.8</rating><holdsBack><li>PhobosMatter_Hydrogen</li></holdsBack></li>
+        <li><key>leak</key><kind>Valve</kind><from>bed</from><rating>0.06</rating></li>
+      </devices>
+      <parts>
+        <li>
+          <key>compressor</key><label>make-up compressor</label><description>Squeezes the fresh gas to 150 times the air's pressure.</description>
+          <wear><perDay>0.009</perDay><device>hydrogenFeed</device></wear>
+          <does>
+            <li><at>hydrogenFeed</at><figure>Working</figure></li>
+            <li><at>nitrogenFeed</at><figure>Working</figure></li>
+          </does>
+        </li>
+        <li>
+          <key>circulator</key><label>circulating pump</label><description>Drives the gas round the loop.</description>
+          <wear><perDay>0.007</perDay><device>circulator</device></wear>
+          <does><li><at>circulator</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>coil</key><label>cooling coil</label><description>Turns the ammonia to liquid, so that it can be drained.</description>
+          <wear><perDay>0.004</perDay></wear>
+          <does>
+            <li><at>coil</at><figure>Rating</figure><failed>0.002</failed></li>
+            <li><at>refrigerator</at><figure>Working</figure></li>
+          </does>
+        </li>
+        <li>
+          <key>seals</key><label>high-pressure seals</label><description>Leak gas when they go. Worse the hotter the bed is run.</description>
+          <wear><perDay>0.006</perDay><vessel>bed</vessel><hardAbove>460</hardAbove><doublesEvery>40</doublesEvery></wear>
+          <does><li><at>leak</at><figure>Working</figure><from>0.6</from><to>0</to><sound>0</sound><failed>1</failed></li></does>
+        </li>
+        <li>
+          <key>iron</key><label>iron catalyst</label><description>Dies slowly, and fast above 500 °C. It is changed for fresh, not mended.</description>
+          <catalyst>bed</catalyst>
+        </li>
+        <li>
+          <key>adjustment</key><label>adjustment</label><description>How fast the gas is sent round, against what the iron can take. Badly set, less of it passes the bed in a day, and less is made. It drifts as the machine works.</description>
+          <wear><perDay>0.2</perDay><device>circulator</device></wear>
+          <does><li><at>circulator</at><figure>Rating</figure><from>0.7</from><to>0</to><failed>0.75</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>heat</key><label>bed heat</label><description>Hotter is quicker, makes less of what goes in, and kills the iron.</description><start>c450</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off><changes><li><at>starter</at><figure>Working</figure><set>0</set></li><li><at>hydrogenFeed</at><figure>Working</figure><set>0</set></li><li><at>nitrogenFeed</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>c400</key><label>400 °C</label><changes><li><at>starter</at><figure>SetCelsius</figure><set>400</set></li><li><at>bedCooler</at><figure>SetCelsius</figure><set>410</set></li></changes></li>
+            <li><key>c450</key><label>450 °C</label></li>
+            <li><key>c500</key><label>500 °C</label><changes><li><at>starter</at><figure>SetCelsius</figure><set>500</set></li><li><at>bedCooler</at><figure>SetCelsius</figure><set>510</set></li></changes></li>
+            <li><key>c550</key><label>550 °C</label><changes><li><at>starter</at><figure>SetCelsius</figure><set>550</set></li><li><at>bedCooler</at><figure>SetCelsius</figure><set>560</set></li></changes></li>
+          </options>
+        </li>
+        <li>
+          <key>purge</key><label>purge</label><description>Lets a little of the loop's gas go, and the argon with it. Shut, the argon gathers; wide, good gas is lost.</description><start>little</start>
+          <options>
+            <li><key>shut</key><label>shut</label><changes><li><at>purge</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>little</key><label>a little</label></li>
+            <li><key>wide</key><label>wide</label><changes><li><at>purge</at><figure>Rating</figure><set>3</set></li></changes></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>bed</key><label>iron bed</label><kind>Celsius</kind><vessel>bed</vessel><least>-50</least><most>650</most>
+          <stages>
+            <li><to>340</to><label>cold</label><entered>The iron bed has gone cold. Almost nothing turns to ammonia.</entered></li>
+            <li><from>340</from><to>515</to><label>working</label><entered>The iron bed is at working heat.</entered></li>
+            <li><from>515</from><label>too hot</label><level>Watch</level><entered>The iron bed is far over 500 °C. It works fast now, and it is dying.</entered></li>
+          </stages>
+        </li>
+        <li><key>pressure</key><label>loop pressure</label><kind>Bar</kind><vessel>bed</vessel><least>0</least><most>200</most></li>
+        <li><key>share</key><label>ammonia leaving the bed</label><kind>GasShare</kind><vessel>bed</vessel><substance>PhobosMatter_Ammonia</substance><decimals>1</decimals><least>0</least><most>50</most></li>
+        <li><key>mostShare</key><label>the most there could be</label><kind>MostGasShare</kind><vessel>bed</vessel><reaction>PhobosReaction_Ammonia</reaction><substance>PhobosMatter_Ammonia</substance><decimals>1</decimals><least>0</least><most>50</most></li>
+        <li>
+          <key>argon</key><label>argon in the loop</label><kind>GasShare</kind><vessel>bed</vessel><substance>PhobosMatter_Argon</substance><decimals>1</decimals><least>0</least><most>60</most>
+          <stages>
+            <li><to>15</to><label>little</label><entered>The loop's argon is down again.</entered></li>
+            <li><from>15</from><label>crowding the bed</label><level>Watch</level><entered>Argon has gathered in the loop and takes the room of useful gas. Open the purge wider.</entered></li>
+          </stages>
+        </li>
+        <li>
+          <key>oxygen</key><label>oxygen in the loop</label><kind>GasShare</kind><vessel>bed</vessel><substance>PhobosMatter_Oxygen</substance><decimals>3</decimals><least>0</least><most>2</most>
+          <stages>
+            <li><to>0.02</to><label>clean</label><entered>The oxygen has been purged from the bed.</entered></li>
+            <li><from>0.02</from><label>blocking the iron</label><level>Trouble</level><entered>Oxygen has reached the iron bed and is blocking it.</entered></li>
+          </stages>
+        </li>
+        <li><key>made</key><label>ammonia made</label><kind>MadePerDay</kind><vessel>bed</vessel><reaction>PhobosReaction_Ammonia</reaction><substance>PhobosMatter_Ammonia</substance><decimals>1</decimals><least>0</least><most>20</most></li>
+      </readings>
+    </plant>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <looks>
+        <li><kind>Frost</kind><vessel>cold</vessel><box><x>310</x><y>66</y><w>158</w><h>158</h></box></li>
+        <li><kind>Fan</kind><device>refrigerator</device><with>PhobosChemistry_UpgradeRefrigerator</with><box><x>400</x><y>385</y><w>46</w><h>46</h></box></li>
+      </looks>
+    </map>
+    <sounds>
+      <li><kind>Works</kind><devices><li>circulator</li></devices><sound>PhobosChemistry_AmmoniaConverter</sound></li>
+      <li><kind>Works</kind><devices><li>leak</li></devices><sound>PhobosChemistry_GasLeak</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <ports>
+      <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role><cell>(-1,1)</cell><side>West</side><flange>(-1.57,0.64)</flange></li>
+      <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side><flange>(-1.57,-0.61)</flange></li>
+      <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Gives</role><cell>(1,1)</cell><side>East</side><flange>(1.6,0.66)</flange></li>
+    </ports>
+    <services>
+      <li>
+        <part>compressor</part><costList><Steel>40</Steel><ComponentIndustrial>3</ComponentIndustrial></costList><work>2400</work><constructionSkill>8</constructionSkill>
+      </li>
+      <li>
+        <part>circulator</part><costList><Steel>20</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1500</work><constructionSkill>7</constructionSkill>
+      </li>
+      <li>
+        <part>coil</part><costList><Steel>30</Steel></costList><work>1500</work><constructionSkill>6</constructionSkill>
+      </li>
+      <li>
+        <part>seals</part><costList><Steel>10</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1800</work><constructionSkill>8</constructionSkill><coolVessel>bed</coolVessel>
+      </li>
+      <li>
+        <part>iron</part><costList><Steel>60</Steel></costList><work>2400</work><constructionSkill>7</constructionSkill><coolVessel>bed</coolVessel><whole>true</whole><givesBack>0.75</givesBack>
+      </li>
+    </services>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/AmmoniaConverter</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>bed</vessel><box><x>663</x><y>174</y><w>232</w><h>694</h></box></li>
+        <li><kind>Grains</kind><vessel>bed</vessel><grain>26</grain><without>PhobosChemistry_UpgradeIronBed</without><box><x>667</x><y>380</y><w>224</w><h>484</h></box></li>
+        <li><kind>Grains</kind><vessel>bed</vessel><grain>26</grain><with>PhobosChemistry_UpgradeIronBed</with><box><x>667</x><y>236</y><w>224</w><h>628</h></box></li>
+        <li><kind>Space</kind><vessel>cold</vessel><box><x>1184</x><y>296</y><w>104</w><h>60</h></box></li>
+        <li><kind>Space</kind><vessel>cold</vessel><box><x>1148</x><y>340</y><w>182</w><h>472</h></box></li>
+        <li><kind>Drips</kind><vessel>cold</vessel><reaction>PhobosReaction_AmmoniaBoiling</reaction><substance>PhobosMatter_LiquidAmmonia</substance><box><x>1166</x><y>390</y><w>146</w><h>400</h></box></li>
+        <li><kind>Liquid</kind><vessel>cold</vessel><reaction>PhobosReaction_AmmoniaBoiling</reaction><fullMoles>20</fullMoles><box><x>1148</x><y>530</y><w>182</w><h>282</h></box></li>
+        <li><kind>Frost</kind><vessel>cold</vessel><over>true</over><box><x>1112</x><y>366</y><w>236</w><h>172</h></box></li>
+        <li>
+          <kind>Flow</kind><device>hydrogenFeed</device><substance>PhobosMatter_Hydrogen</substance><over>true</over>
+          <path><li><x>0</x><y>692</y></li><li><x>112</x><y>692</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>nitrogenFeed</device><substance>PhobosMatter_Nitrogen</substance><over>true</over>
+          <path><li><x>0</x><y>756</y></li><li><x>112</x><y>756</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>hydrogenFeed</device><substance>PhobosMatter_Hydrogen</substance><over>true</over>
+          <path><li><x>524</x><y>790</y></li><li><x>640</x><y>790</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>circulator</device><over>true</over>
+          <path><li><x>780</x><y>170</y></li><li><x>780</x><y>66</y></li><li><x>808</x><y>32</y></li><li><x>1200</x><y>32</y></li><li><x>1234</x><y>66</y></li><li><x>1234</x><y>276</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>circulator</device><over>true</over>
+          <path><li><x>1112</x><y>742</y></li><li><x>888</x><y>742</y></li></path>
+        </li>
+        <li><kind>Smoke</kind><device>purge</device><without>PhobosChemistry_UpgradeGasRecovery</without><over>true</over><box><x>1350</x><y>124</y><w>56</w><h>92</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/GasRecovery</picture><with>PhobosChemistry_UpgradeGasRecovery</with><over>true</over><box><x>1316</x><y>18</y><w>123</w><h>196</h></box></li>
+        <li><kind>Space</kind><vessel>cold</vessel><with>PhobosChemistry_UpgradeRefrigerator</with><over>true</over><box><x>1398</x><y>460</y><w>72</w><h>72</h></box></li>
+        <li><kind>Wheel</kind><device>refrigerator</device><pale>true</pale><with>PhobosChemistry_UpgradeRefrigerator</with><over>true</over><box><x>1400</x><y>462</y><w>68</w><h>68</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/Refrigerator</picture><with>PhobosChemistry_UpgradeRefrigerator</with><over>true</over><box><x>1351</x><y>432</y><w>184</w><h>195</h></box></li>
+        <li>
+          <kind>Flow</kind><device>drain</device><substance>PhobosMatter_LiquidAmmonia</substance><over>true</over>
+          <path><li><x>1352</x><y>830</y></li><li><x>1466</x><y>830</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>780</x><y>960</y></at><reading>bed</reading></li>
+        <li><at><x>780</x><y>290</y></at><reading>pressure</reading></li>
+        <li><at><x>1006</x><y>32</y></at><reading>share</reading></li>
+        <li><at><x>1420</x><y>700</y></at><reading>argon</reading></li>
+        <li><at><x>1006</x><y>620</y></at><reading>oxygen</reading></li>
+        <li><at><x>1420</x><y>900</y></at><reading>made</reading></li>
+        <li><at><x>320</x><y>400</y></at><part>compressor</part></li>
+        <li><at><x>1030</x><y>900</y></at><part>circulator</part></li>
+        <li><at><x>1234</x><y>250</y></at><part>coil</part></li>
+        <li><at><x>560</x><y>90</y></at><part>seals</part></li>
+        <li><at><x>780</x><y>560</y></at><part>iron</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>bed</vessel><label>iron bed</label></li>
+        <li><vessel>cold</vessel><label>cold separator</label></li>
+      </portholes>
+    </view>
+    <care><part>adjustment</part></care>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

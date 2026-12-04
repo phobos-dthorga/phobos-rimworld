@@ -1,0 +1,38 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LimeKiln.png",
+  "source": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+  "source_sha256": "94722ba4c2d15089a0833c34678b0ad6497ef1d5b5fd083a38844428f42b6f22",
+  "target_sha256": "c7b4a276ce02c86f55b50ed96215754cee557a58ed8dfe6e3e166a35f082d298",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.0983,
+      0.0156,
+      0.2852,
+      0.7773
+    ],
+    [
+      0.0983,
+      0.8057,
+      0.2845,
+      0.0566
+    ],
+    [
+      0.4505,
+      0.1846,
+      0.1569,
+      0.6201
+    ],
+    [
+      0.4668,
+      0.8506,
+      0.1237,
+      0.0498
+    ]
+  ],
+  "date": "2026-12-03T14:29:37",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

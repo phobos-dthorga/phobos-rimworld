@@ -9,6 +9,8 @@ the game tints their painted parts.
 
 ## How they are made
 
+- **`chemistry-converter-inside.png`** is the one not in `figures.json`: the ammonia converter's live window, drawn by `scripts/art/draw_plant_view.py` with `--state working`
+  from the pieces the game itself draws. Its figures carry the parts' short keys; in the game they are full words.
 - [figures.json](figures.json) lists each figure: its kind, its labels, and the textures it uses (paths under the repository,
   shortened by the `roots` table at its top).
 - **Layers** figures lay a vehicle's or building's pictures on top of each other (a vehicle and its upgrades) and scale each to the

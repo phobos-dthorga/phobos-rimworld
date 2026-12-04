@@ -4,7 +4,7 @@
 
 Start here. House D'thorga's mods for RimWorld 1.7 (also spelt **dthorga**, without the apostrophe) add vehicles that need looking
 after, working trucks and trailers, burns and smoke that matter, doctors who act on their own, factory automation,
-machines that work your fields, a water tap, fixes for other authors' mods, and radio. This guide says what each mod does, what to
+machines that work your fields, a fertiliser works, a water tap, fixes for other authors' mods, and radio. This guide says what each mod does, what to
 build first, what to press and what goes wrong if you forget something, a chapter per mod. Each mod's README holds its
 requirements and every setting and figure; its changelog says what changed and when.
 
@@ -28,7 +28,7 @@ requirements and every setting and figure; its changelog says what changed and w
 
 ## The mods
 
-Eight mods. **Needs** is what must be switched on with it, or the mod does not work.
+Nine mods. **Needs** is what must be switched on with it, or the mod does not work.
 
 | Mod | What it does | Needs | Chapter |
 | --- | --- | --- | --- |
@@ -38,6 +38,7 @@ Eight mods. **Needs** is what must be switched on with it, or the mod does not w
 | [D'thorga Factory Additions] | Belts from any storage, an automated fabrication bay, new bills | Harmony, D'thorga Framework, VEF, VFE - Factory | [Factory] |
 | [D'thorga Patches] | Fixes and honest costs for other authors' mods, each only while that mod is on | Harmony, D'thorga Framework | [Patches] |
 | [D'thorga Farming] | Paddocks that tractors plough and sow, a combine that harvests them, a chaser bin for the grain | VF, D'thorga Framework | [Farming] |
+| [D'thorga Chemistry] | A works that makes lime and fertiliser from stone, wood, water and air, by the real chemistry | D'thorga Framework | [Chemistry] |
 | [D'thorga Water Tap] | Bottled water kept ready, refilled from your water towers | D'thorga Framework, Dubs Bad Hygiene | [Water tap] |
 | [D'thorga Radio Framework] | Hand-held radios and a base station; distance, walls and hills decide if calls get through | D'thorga Framework, VEF | [Radio] |
 
@@ -56,6 +57,7 @@ flowchart LR
         Vehicles["D'thorga Vehicles"]
         Factory["Factory Additions"]
         Farming["D'thorga Farming"]
+        Chemistry["D'thorga Chemistry"]
         Tap["Water Tap"]
         Radio["Radio Framework"]
     end
@@ -72,6 +74,7 @@ flowchart LR
     Framework -. "vehicle systems" .-> VF
     Farming --> Framework
     Farming --> VF
+    Chemistry --> Framework
     Tap --> Framework
     Medical --> Framework
     Patches --> Framework
@@ -89,6 +92,7 @@ flowchart LR
     Vehicles -. "tie-in" .-> DBH
     Medical -. "tie-in" .-> DBH
     Factory -. "tie-in" .-> DBH
+    Chemistry -. "tie-in" .-> DBH
     Vehicles -. "tie-in" .-> VEF
     Patches -. "tie-in" .-> VF
     Tap -. "tie-in" .-> VFEF
@@ -104,6 +108,7 @@ the same way; each mod's README lists its own.
 [D'thorga Factory Additions]: ../../mods/PhobosFactoryAdditions/README.md
 [D'thorga Patches]: ../../mods/PhobosPatches/README.md
 [D'thorga Farming]: ../../mods/PhobosFarming/README.md
+[D'thorga Chemistry]: ../../mods/PhobosChemistry/README.md
 [D'thorga Water Tap]: ../../mods/PhobosWaterTap/README.md
 [D'thorga Radio Framework]: ../../mods/PhobosRadioFramework/README.md
 [Vehicles]: vehicle-systems.md
@@ -113,6 +118,7 @@ the same way; each mod's README lists its own.
 [Factory]: factory.md
 [Patches]: patches.md
 [Farming]: farming.md
+[Chemistry]: chemistry.md
 [Water tap]: water-tap.md
 [Radio]: radio.md
 
@@ -133,6 +139,7 @@ the same way; each mod's README lists its own.
 | [Medical](medical.md) | D'thorga Medical | Keeping burned, gassed or badly hurt colonists alive, triage and hospital equipment |
 | [Factory](factory.md) | D'thorga Factory Additions | Feeding factory machines from any storage and making bionics automatically |
 | [Farming](farming.md) | D'thorga Farming | A combine that harvests a paddock row by row, and a chaser bin for its grain |
+| [Chemistry](chemistry.md) | D'thorga Chemistry | Building a fertiliser works, what each machine needs, and reading its window |
 | [Water tap](water-tap.md) | D'thorga Water Tap | Bottled water kept ready, so nobody queues at the basin |
 | [Patches](patches.md) | D'thorga Patches | What we fixed in other authors' mods, and what it changes for you |
 | [Radio](radio.md) | D'thorga Radio Framework | Talking on the radio across the map |

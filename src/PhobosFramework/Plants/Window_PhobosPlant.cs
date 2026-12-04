@@ -64,6 +64,7 @@ public sealed class Window_PhobosPlant : Window
         }
         if (comp.Run is not { } run) return;
         Find.WindowStack.Add(new Window_PhobosPlant(comp, run));
+        if (Seen.Wants("framework.plant-window", comp.parent)) Seen.Note("framework.plant-window", comp.parent, null, comp.parent.def.defName);
     }
 
     public override void DoWindowContents(Rect inRect)
@@ -327,13 +328,18 @@ public sealed class Window_PhobosPlant : Window
 
     void DrawPart(ref float y, float width, PartSpec part, float health)
     {
+        bool tended = comp.Tending.Is(part.key);
         string? line = comp.Mending.PartLine(part.key, health);
         var row = new Rect(0f, y, width, (line == null ? PartHeight : PartHeight + 16f) - 2f);
         Widgets.DrawHighlightIfMouseover(row);
         Color colour = PhobosWidgets.HealthColour(health);
         bool wanted = comp.Mending.IsWanted(part.key, health);
         var button = new Rect(width - MendWidth - 6f, row.y, MendWidth, 20f);
-        if (health < 1f && PhobosRows.Switch(button, (wanted ? "PhobosPlant_MendLeave" : "PhobosPlant_Mend").Translate(), wanted))
+        if (tended)
+        {
+            if (PhobosRows.Switch(button, "PhobosPlant_CareKept".Translate(), comp.Tending.Kept, "PhobosPlant_CareKeptTip".Translate())) comp.Tending.SwitchKeeping();
+        }
+        else if (health < 1f && PhobosRows.Switch(button, (wanted ? "PhobosPlant_MendLeave" : "PhobosPlant_Mend").Translate(), wanted))
         {
             if (wanted) comp.Mending.Leave(part.key);
             else comp.Mending.Ask(part.key);
@@ -345,7 +351,7 @@ public sealed class Window_PhobosPlant : Window
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faint)) Widgets.Label(new Rect(8f, row.y + PartHeight - 4f, width - 14f, 18f), line.Truncate(width - 14f));
         if (Mouse.IsOver(row))
         {
-            string tip = PartTip(part, health) + "\n\n" + comp.Mending.CostLine(part.key, health);
+            string tip = PartTip(part, health) + "\n\n" + (tended ? "PhobosPlant_CareTip".Translate().Resolve() : comp.Mending.CostLine(part.key, health));
             TooltipHandler.TipRegion(row, line == null ? tip : line + "\n\n" + tip);
         }
         y += row.height + 2f;

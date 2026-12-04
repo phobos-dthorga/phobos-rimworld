@@ -56,6 +56,7 @@ public sealed class Window_PhobosPorthole : Window
     {
         if (Shows(comp, porthole.vessel)) return;
         Find.WindowStack.Add(new Window_PhobosPorthole(comp, run, porthole));
+        if (Seen.Wants("framework.plant-porthole", comp.parent)) Seen.Note("framework.plant-porthole", comp.parent, porthole.vessel, comp.parent.def.defName);
     }
 
     public override void DoWindowContents(Rect inRect)

@@ -26,6 +26,13 @@
     <casualInterruptible>true</casualInterruptible>
   </JobDef>
 
+  <JobDef>
+    <defName>PhobosFramework_TendPlant</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosTendPlant</driverClass>
+    <reportString>adjusting TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
   <WorkGiverDef>
     <defName>PhobosFramework_FeedPlant</defName>
     <label>bring goods to working machines</label>
@@ -63,5 +70,20 @@
     <requiredCapacities>
       <li>Manipulation</li>
     </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- Before research at a bench (100): a few minutes every day or two, and the bench is there all day. -->
+  <WorkGiverDef>
+    <defName>PhobosFramework_TendPlant</defName>
+    <label>adjust working machines</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosTendPlant</giverClass>
+    <workType>Research</workType>
+    <verb>adjust</verb>
+    <gerund>adjusting</gerund>
+    <priorityInType>110</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
   </WorkGiverDef>
 </Defs>

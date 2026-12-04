@@ -78,6 +78,8 @@ public class PhobosPlantDef : Def
     public List<PlantWell> wells = new();
     /// <summary>What mending each part takes. A part with none could never be mended, so every one has it.</summary>
     public List<PlantPartService> services = new();
+    /// <summary>The part that is an adjustment, which somebody sees to with their head (Framework 0.438.0); none, and it needs nobody.</summary>
+    public PlantCare? care;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -89,9 +91,10 @@ public class PhobosPlantDef : Def
         foreach (string problem in hatches.SelectMany(hatch => hatch.ConfigErrors(plant))) yield return problem;
         foreach (string problem in wells.SelectMany(well => well.ConfigErrors(plant))) yield return problem;
         foreach (string problem in services.SelectMany(service => service.ConfigErrors(plant))) yield return problem;
+        foreach (string problem in care?.ConfigErrors(plant) ?? Enumerable.Empty<string>()) yield return problem;
         foreach (PartSpec part in plant.parts)
         {
-            if (!services.Any(service => service.part == part.key)) yield return "nothing says what mending the part " + part.key + " takes";
+            if (part.key != care?.part && !services.Any(service => service.part == part.key)) yield return "nothing says what mending the part " + part.key + " takes";
         }
         foreach (PlantPort port in ports)
         {

@@ -228,6 +228,7 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
             }
             if (PipeRunRule.Share(sharing) <= 0) continue;
             foreach (int i in run.Ports) ports[i].machine.Run?.Touch();
+            if (Seen.Wants("framework.gas-shared", null, run.Gas)) Seen.Note("framework.gas-shared", null, run.Ports.Count + " ports, " + run.Cells.Count + " pipes", run.Gas);
         }
         // A holder that was empty is now for the gas that came, or the other way round.
         foreach (CompPhobosPlant machine in machines)

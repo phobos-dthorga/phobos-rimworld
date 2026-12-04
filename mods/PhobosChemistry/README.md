@@ -1,0 +1,93 @@
+# D'thorga Chemistry
+
+Make fertiliser from stone, wood, water and air, in machines worked out from the real chemistry that you can look inside.
+
+One of House D'thorga's mods (also spelt dthorga).
+
+Version 0.1.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.**
+
+## Read this first (gotchas)
+
+- **Not yet tested in game.** It is built and checked offline: tests run all five machines together, from the files the mod ships,
+  but nobody has seen one in a colony yet.
+- **Needs D'thorga Framework** (0.438.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
+- **The kiln's carbon dioxide is the urea works' feed**, and only its blower draws it off, which does need electricity. A works
+  with no working kiln makes no urea.
+- **A cold works takes about half a day to come to its best.** Switching it off each night wastes it: use **banked** and
+  **idling**.
+- **The hydrogen cell sets the pace.** More of the others gains nothing until it has its second stack.
+- **The hottest parts can be mended only once they are cold.** The machine's window says which, and an alert names a machine that
+  is badly worn and still hot.
+- **A pipe carries one gas.** A piece that would join two cannot be placed, and says which two.
+- **Parts wear** by default. To play without it, switch off **Parts of working machines wear** (D'thorga Framework's settings,
+  General page).
+- **Quicklime and urea are for D'thorga Farming's fields.** Without that mod they are goods to sell. Rain spoils both: store them
+  under a roof.
+- **With Dubs Bad Hygiene, the hydrogen cell needs plumbing** joined to a water tower. Without it, it has a shallow well of its
+  own.
+- **Safe to add to a running colony.**
+- **Removing it** takes its machines, pipes and holders and all that is in them. Quicklime and urea stay, as they are D'thorga
+  Framework's. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
+
+## What it adds
+
+How to build a works and what each reading means is in the player guide's [Chemistry chapter](../../docs/player-guide/chemistry.md).
+
+| Building | What it does | Size | Costs | Research |
+| --- | --- | --- | --- | --- |
+| **Lime kiln** | Limestone or marble and wood to quicklime; carbon dioxide to its pipe | 3 by 3 | 200 stone blocks, 80 steel | Lime burning |
+| **Hydrogen cell** | Water and electricity to hydrogen; its oxygen goes into the air | 3 by 2 | 160 steel, 5 components | Nitrogen fixing |
+| **Air separator** | Nitrogen out of the air | 3 by 2 | 140 steel, 4 components | Nitrogen fixing |
+| **Ammonia converter** | Hydrogen and nitrogen to ammonia, over hot iron at 150 times the air's pressure | 3 by 3 | 280 steel, 8 components | Nitrogen fixing |
+| **Urea works** | Ammonia and carbon dioxide to urea | 3 by 3 | 260 steel, 7 components | Nitrogen fixing |
+| **Gas holder** | Keeps one gas for later: about three days of one hydrogen cell | 3 by 3 | 220 steel, 1 component | Nitrogen fixing |
+| **Gas pipe**, and one **under the floor** | Joins the machines; one kind serves for every gas | 1 | 2 or 3 steel | Nitrogen fixing |
+| **Gas valve** | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |
+
+| Upgrade | For | What it is worth | Research |
+| --- | --- | --- | --- |
+| **Firebrick coat** | Lime kiln | A third less wood for the same lime | Lime burning |
+| **Flue heater** | Lime kiln | Half the wood; little over a third with both | Lime burning |
+| **Second cell stack** | Hydrogen cell | Twice the hydrogen for twice the power | Works refinement |
+| **Cold separator refrigerator** | Ammonia converter | A third more ammonia, where there is hydrogen to spare | Works refinement |
+| **Longer iron bed** | Ammonia converter | A seventh more, under the same condition | Works refinement |
+| **Gas recovery pack** | Ammonia converter | A fifth more with the purge wide open and one cell; little otherwise | Works refinement |
+
+**A whole works makes about 10 kg of urea a day on 5.3 kW**, and some 15 kg of quicklime from a kiln kept at full fire. The gains
+above come out of the sums; they were not set by hand.
+
+## Where the chemistry comes from
+
+Heats and entropies of forming, and the pressure of carbon dioxide over hot limestone, are published figures (CODATA, NIST-JANAF,
+the US Bureau of Mines), and so is the speed of making ammonia over iron. The sizes of everything, how fast parts wear, the costs
+and a few speeds with no published figure are ours. Every one is named, with its source or the word "authored", in
+[the design record](../../docs/development/building-systems.md#where-the-figures-come-from).
+
+**What we made simpler:** each vessel has one heat all through, gases are ideal, gas flows down a pipe at once, and a hydrogen or
+ammonia leak harms nobody yet.
+
+## Settings
+
+This mod has none of its own. Two in **Options > Mod settings > D'thorga Framework > General**, under **Machines with working
+parts**, are for it:
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Parts of working machines wear | On: parts wear as they work, catalysts age, and a machine's adjustment drifts, so colonists mend and set them. Off: nothing wears, ages or drifts, and a blow to a machine spares its parts. What is worn already stays so until it is mended once | On |
+| How fast they wear | Slow is half as fast as usual, and fast is twice. Shown while the one above is on | Normal |
+
+## More
+
+- [The player guide's Chemistry chapter](../../docs/player-guide/chemistry.md): building a works step by step, and what each
+  machine needs.
+- [The changelog](CHANGELOG.md): what changed in each version.
+- [For modders](../../docs/modding/chemistry.md): substances, reactions and machines of your own, in XML.
+
+## Credits and licence
+
+The machines' pictures, and those of the goods, are AI-generated (OpenAI gpt-image-2) and picked by the owner. The sounds are
+AI-generated too, each picked by the owner. The live parts of the window are drawn by the mod as you watch. The record of how each
+was made is kept in the repository. Code under the repository's licence.
+
+Community-created content. Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.

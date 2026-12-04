@@ -17,6 +17,15 @@ tested in game unless an entry says the owner tested it.
   another mod's crop in a class moved to the repository's modders' page for farming, which the Workshop draft now links.
   Nothing in play changes.
 
+## [0.9.1] - 2026-12-04 - Draft
+
+For testing only; nothing in play changes. Not yet tested in game.
+
+### Changed
+
+- **Field care notes itself for the test list**: a field tested, something spread on it, and a harvest its soil added to, with the Framework's Note features as they are seen working on.
+- **The guide says where lime and urea can be made in bulk**: D'thorga Chemistry's works.
+
 ## [0.9.0] - 2026-12-04 - Draft
 
 Field care: a soil to test, lime and feed. Not yet tested in game. Needs D'thorga Framework 0.434.0.

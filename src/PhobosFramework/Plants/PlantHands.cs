@@ -90,6 +90,7 @@ public static class PlantHands
                 if (!used.Destroyed) used.Destroy();
                 run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), moved * kind.Kilograms);
                 PlantSounds.Play(hatch.sound ?? kind.thing!.soundDrop, comp.parent);
+                if (Seen.Wants("framework.plant-fed", comp.parent)) Seen.Note("framework.plant-fed", comp.parent, moved + " " + kind.thing!.label, comp.parent.def.defName);
                 break;
             }
         }
@@ -119,6 +120,7 @@ public static class PlantHands
         int count = Math.Min(PlantGoodsRule.Whole(Stock(comp, hatch).held, good.Kilograms), good.thing!.stackLimit);
         run.Shovel(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), count * good.Kilograms);
         PlantSounds.Play(hatch.sound ?? good.thing.soundDrop, comp.parent);
+        if (Seen.Wants("framework.plant-emptied", comp.parent)) Seen.Note("framework.plant-emptied", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);
         Thing made = ThingMaker.MakeThing(good.thing);
         made.stackCount = count;
         if (!GenPlace.TryPlaceThing(made, pawn.Position, pawn.Map, ThingPlaceMode.Near, out Thing placed) || placed == null) return;
@@ -131,6 +133,7 @@ public static class PlantHands
     public static void Light(CompPhobosPlant comp)
     {
         comp.Run?.Light();
+        Seen.Note("framework.plant-lit", comp.parent);
         PlantSounds.Play(comp.Props.plant?.lightSound, comp.parent);
     }
 }

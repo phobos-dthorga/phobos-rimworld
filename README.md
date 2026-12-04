@@ -9,7 +9,7 @@ your fields, fixes for other mods, plumbing, and a radio framework in which a re
 **Playing? Start with the [player guide](docs/player-guide/README.md)**: what each mod does and needs, how to install, what to
 build first and what to press, with pictures, a chapter per mod.
 
-**No mod is published on the Steam Workshop yet.** All eight mods are built and install from source
+**No mod is published on the Steam Workshop yet.** All nine mods are built and install from source
 ([getting started](docs/player-guide/getting-started.md)). Several are partly tested in game by the owner; the rest is not yet
 tested in game. **Code → Download ZIP** gives you source, not a built mod.
 
@@ -18,6 +18,7 @@ tested in game. **Code → Download ZIP** gives you source, not a built mod.
 [D'thorga Framework](mods/PhobosFramework/README.md), [D'thorga Vehicles](mods/PhobosVehicles/README.md),
 [D'thorga Medical](mods/PhobosMedical/README.md), [D'thorga Factory Additions](mods/PhobosFactoryAdditions/README.md),
 [D'thorga Patches](mods/PhobosPatches/README.md), [D'thorga Farming](mods/PhobosFarming/README.md),
+[D'thorga Chemistry](mods/PhobosChemistry/README.md),
 [D'thorga Water Tap](mods/PhobosWaterTap/README.md) and [D'thorga Radio Framework](mods/PhobosRadioFramework/README.md).
 What each one does, what it needs and how they depend on one another is in
 [the player guide's table and diagram](docs/player-guide/README.md#the-mods).

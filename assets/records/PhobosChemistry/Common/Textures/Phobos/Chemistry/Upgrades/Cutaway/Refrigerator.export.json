@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/Refrigerator.png",
+  "source": "assets/phobos-chemistry/generated/upgrade-pieces-cutaway/upgrade-pieces-cutaway-1.png",
+  "source_sha256": "01b4c03480b7585b9eb5c186a452f6e58fe5d5a9793578b48c043d85064784fe",
+  "target_sha256": "882375b788640560546b01f9a8d5b3bce6302487e4cc38730efe7427b64a08a9",
+  "size": [
+    370,
+    393
+  ],
+  "square": 4,
+  "date": "2026-12-04T02:05:31",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

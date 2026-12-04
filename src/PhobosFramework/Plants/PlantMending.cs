@@ -40,7 +40,7 @@ public sealed class PlantMending : IBuildingWork
     public bool IsCurrent(string part) => current == part;
     public bool IsAsked(string part) => asked.Contains(part);
     /// <summary>It will be mended when its turn comes, or is being mended.</summary>
-    public bool IsWanted(string part, double health) => current == part || asked.Contains(part) || (health < keepAbove && !left.Contains(part));
+    public bool IsWanted(string part, double health) => current == part || asked.Contains(part) || (health < keepAbove && !left.Contains(part) && ServiceOf(part) != null);
 
     public void Ask(string part)
     {
@@ -130,6 +130,7 @@ public sealed class PlantMending : IBuildingWork
     {
         PlantPartService service = Service!;
         comp.Run!.SetHealth(Spec.Part(service.part), 1);
+        if (Seen.Wants("framework.plant-mended", comp.parent)) Seen.Note("framework.plant-mended", comp.parent, service.part + " from " + begunHealth.ToStringPercent(), service.whole ? "changed whole" : service.coolVessel == "" ? "at work" : "cooled");
         asked.Remove(service.part);
         left.Remove(service.part);
         delivered.Clear();

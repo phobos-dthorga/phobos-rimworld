@@ -1,0 +1,150 @@
+# Chemistry
+
+**D'thorga Chemistry** adds a works that makes lime and fertiliser from stone, wood, water and air. Each machine is worked out from the real chemistry, and you can
+look inside and watch. [Back to the guide](README.md).
+
+![A lime kiln cut open and burning, with the molecules of the stone giving up their gas in a round window beside it](../../mods/PhobosChemistry/About/Preview.png)
+
+![The six buildings seen from above: lime kiln, hydrogen cell, air separator, ammonia converter, urea works and gas holder](images/chemistry-machines.png)
+
+## Read this first (gotchas)
+
+- **Needs D'thorga Framework.** With **D'thorga Farming** your fields use what it makes; without it, quicklime and urea are goods to sell.
+- **Build the lime kiln first, and alone if you like.** It needs no electricity and little research. The other four machines only pay as a whole.
+- **The urea works needs the kiln's gas**, and the kiln's blower needs electricity to draw it off. No burning kiln, no urea.
+- **A cold works takes about half a day to come to its best.** For the night, set the kiln's fire to **banked** and the urea works to **idling**. Do not switch them off.
+- **The hydrogen cell sets the pace.** A second kiln, separator or converter gains nothing until the cell has its **second stack**.
+- **Keep wood and limestone in a stockpile.** An alert, **Machine needs seeing to**, names a machine that will not come right by itself.
+- **The hottest parts are mended only once they are cold**: the kiln's grate and firebrick, the cell's plates, the converter's seals and iron, the urea works' let-down valve.
+  Put the machine out, let builders do all of it in one go, and light it again.
+- **Parts wear, and a machine's adjustment drifts.** To play without either, switch off **Parts of working machines wear** (Options > Mod settings > D'thorga Framework >
+  General).
+- **With Dubs Bad Hygiene, the hydrogen cell must be on your plumbing**, with a water tower. Without it, the cell has a shallow well of its own.
+- **Rain spoils quicklime and urea.** Store them under a roof.
+
+## Burning lime
+
+1. **Research lime burning** (D'thorga tab, after stonecutting).
+2. **Build a lime kiln**: Architect > D'thorga > Chemistry. 200 blocks of any stone and 80 steel.
+3. **Have limestone and wood in store.** Haulers fill the kiln by themselves, with limestone chunks or blocks. **Marble** burns as well: switch it on in the kiln's window.
+4. **Somebody lights it** (Basic work) once it has wood. After some hours the shaft is hot enough, and lime comes out of the tray and is hauled away.
+
+Kept at full fire it burns some **20 logs and a chunk and a quarter of limestone a day, for about 15 kg of quicklime**. What it is for is in
+[Caring for the soil](farming.md#using-it): about 10 kg sweetens a hundred sour squares.
+
+**Indoors it warms the room** it stands in, and at night it lights its yard.
+
+## Making fertiliser
+
+**Research nitrogen fixing** (after lime burning and microelectronics basics), and have about **5.3 kW** to spare. Then build the other four and join them with **gas pipe**:
+
+```mermaid
+flowchart LR
+  W[Water] --> H[Hydrogen cell]
+  A[Air] --> S[Air separator]
+  L[Limestone and wood] --> K[Lime kiln]
+  H -->|hydrogen| C[Ammonia converter]
+  S -->|nitrogen| C
+  C -->|ammonia| U[Urea works]
+  K -->|carbon dioxide| U
+  K --> Q[Quicklime]
+  U --> P[Urea]
+```
+
+| Machine | Takes | Gives | Costs |
+| --- | --- | --- | --- |
+| **Hydrogen cell** | Water, and most of the electricity | Hydrogen; its oxygen goes into the air | 160 steel, 5 components |
+| **Air separator** | Air | Nitrogen, with a little argon | 140 steel, 4 components |
+| **Ammonia converter** | Hydrogen and nitrogen | Ammonia | 280 steel, 8 components |
+| **Urea works** | Ammonia, and the kiln's carbon dioxide | **Urea**, about 10 kg a day | 260 steel, 7 components |
+
+- **Where the pipes go** shows as coloured marks while you place a pipe or a machine. The machines are not turned: plan their places by those marks.
+- **One kind of pipe serves for every gas** and takes the colour of what is in it. A piece that would join two gases cannot be placed, and says which two.
+- **Pipe goes under walls and doors.** **Gas pipe under the floor** is hidden, and shows only while you are placing pipes or machines.
+- **A pipe holds nothing**, so breaking one lets nothing out.
+
+**20 kg of urea feeds a thousand squares of rice**: one works feeds several large fields, with some to sell.
+
+### A gas holder and a valve
+
+- **A gas holder** keeps one gas for later: about three days of one cell's hydrogen. The first gas that comes is the gas it is for, until it is empty or you press **Let the gas
+  out**. It fills while the machine that uses the gas rests. Then that machine can go on while the other is mended.
+- **A gas valve** has a lever somebody goes and turns. Shut, it parts the pipe in two, and keeps a store for later.
+
+## Looking inside
+
+Select a machine and press **Look inside**.
+
+![The ammonia converter cut open and at work: its compressor, the hot iron, the cold coil with ammonia dripping off it, and the figures beside each part](images/chemistry-converter-inside.png)
+
+- **The picture is alive.** What glows is hot, what drips is being made, and arrows show what flows. It is worked out from the machine as it is now.
+- **The controls** are round choices: how hard the fire burns, how hot the iron is kept, how much gas is let go.
+- **Readings**: click one for its last two days. A coloured word beside it says when it is not as it should be.
+- **Parts**: each has its health, a **Mend** button, and what mending it takes in its tooltip.
+- **Goods**: what haulers bring and take, each with a switch.
+- **Porthole**: the molecules. A few dozen stand for them all, in their true shares, and move faster the hotter it is. Each ring is a reaction: **orange gives heat, blue takes
+  it**.
+
+### The choices that matter
+
+| Machine | Choice | What it costs you |
+| --- | --- | --- |
+| **Lime kiln** | Fire: out, **banked**, full | Each lighting from cold cracks the firebrick a little. Banked keeps it warm for half the wood |
+| **Hydrogen cell** | Current: off, **half**, full | Half makes half, for a little less power a kilogram. Good for a night on batteries |
+| **Ammonia converter** | Bed heat: 400 to 550 °C | Hotter is quicker, turns less of the gas, and kills the iron, fast above 500. **450 is a good place to stay** |
+| | Purge: shut, **a little**, wide | Shut, argon gathers until it crowds out the rest. Wide, good gas is lost |
+| **Urea works** | Off, **idling**, on | Idling keeps the pans hot |
+
+### What to do when it makes less
+
+| What you see | Why | What to do |
+| --- | --- | --- |
+| **Argon crowding the bed** (converter) | The purge has been shut | Set it to a little. It takes days to clear |
+| **Oxygen in the nitrogen** (separator), **blocking the iron** (converter) | The separator's charcoal sieve is worn | Mend the sieve, **at the separator**, not the converter. The iron then recovers |
+| **Near boiling** (cell) | Its lye cooler is worn | Mend it |
+| **Too cool to burn lime** (kiln) | Little wood, a banked fire, or a worn grate | Wood first |
+| Less in hot weather | The converter's cold side cannot drain its ammonia so well | The refrigerator cures it |
+| **Badly adjusted** | Nobody has seen to it for days | See below |
+
+## Who does what
+
+| Work | Who | When |
+| --- | --- | --- |
+| **Bringing and taking goods** | Haulers | By themselves |
+| **Lighting the fire** | Basic work | When it is out, has wood, and is not set to out |
+| **Mending parts** | Construction, at the level each part asks | By themselves below half health. Choose another level, or **when told**, in the window |
+| **Seeing to the machine** | Research | By themselves once its **adjustment** has drifted to 70%, about every day and a half of work |
+
+**Seeing to a machine takes no materials, only a head for it.** From Intellectual 10 somebody sets it perfectly, and a beginner comes three quarters of the way. Left alone for
+days, a machine makes a tenth to a fifth less, or wants that much more wood or power. Switch **Keep set** off in its window to send people only by hand: right-click the machine.
+
+**Mending takes the share that is worn**, so mending early is never dearer by much. The converter's **iron** and the separator's **sieve** are changed whole; the old iron gives
+three quarters of its steel back.
+
+**A blow to a machine lands on one of its parts**, so a raid can stop a works without destroying it.
+
+## Upgrades
+
+Each is seen on the machine and cut open in its window.
+
+| Upgrade | Worth it when | What it gives |
+| --- | --- | --- |
+| **Firebrick coat** (kiln) | Always | A third less wood for the same lime |
+| **Flue heater** (kiln) | Always | Half the wood; with the coat, little over a third |
+| **Second cell stack** (cell) | **First of the rest**, with 2.4 kW more to give | Twice the hydrogen |
+| **Cold separator refrigerator** (converter) | Once there is hydrogen to spare, or in a hot country | A third more ammonia |
+| **Longer iron bed** (converter) | Once there is hydrogen to spare | A seventh more |
+| **Gas recovery pack** (converter) | With the purge wide and one cell | A fifth more; little otherwise |
+
+The kiln's two need lime burning; the others need **works refinement**.
+
+## Honest exaggerations
+
+The sums are real; what you see is helped a little. Iron at 450 °C does not glow to the eye, and ours does. One tower's turn at the separator takes a minute, and ours nine
+seconds. A hydrogen or ammonia leak harms nobody yet. Where each figure comes from is in [the design record](../development/building-systems.md#where-the-figures-come-from).
+
+## Tested in game
+
+The owner has not yet passed anything in this chapter ([the test list](../development/in-game-test-pass.md), rows 1238 to 1250 and 1254).
+
+Everything in this chapter is not yet tested in game.

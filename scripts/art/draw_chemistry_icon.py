@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE))
 import art_paths  # noqa: E402
 import icon_shapes as shapes  # noqa: E402
 
-OUT = HERE.parents[1] / 'mods-in-progress' / 'PhobosChemistry' / 'Common' / 'Textures' / 'Phobos' / 'Chemistry' / 'UI' / 'Category.png'
+OUT = HERE.parents[1] / 'mods' / 'PhobosChemistry' / 'Common' / 'Textures' / 'Phobos' / 'Chemistry' / 'UI' / 'Category.png'
 GLASS, LIQUID, SURFACE, LIGHT = (196, 214, 220, 255), (74, 160, 148, 255), (138, 212, 196, 255), (240, 250, 250, 255)
 NECK, BODY = (50, 78, 20, 48), ((50, 46), (78, 46), (112, 108), (104, 119), (24, 119), (16, 108))
 

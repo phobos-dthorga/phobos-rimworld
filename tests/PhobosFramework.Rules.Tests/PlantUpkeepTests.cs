@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Xunit;
 
@@ -104,7 +106,7 @@ public class PlantUpkeepTests
     {
         Assert.All(ShippedPlants.Plants, plant =>
         {
-            Assert.Equal(plant.Value.parts.Select(part => part.key).OrderBy(key => key), ShippedPlants.Services[plant.Key].Select(service => service.part).OrderBy(key => key));
+            Assert.Equal(plant.Value.parts.Select(part => part.key).OrderBy(key => key), ShippedPlants.Services[plant.Key].Select(service => service.part).Concat(ShippedPlants.Cares.Where(care => care.Key == plant.Key).Select(care => care.Value)).OrderBy(key => key));
             Assert.All(ShippedPlants.Services[plant.Key], service => Assert.True(service.cools == "" || plant.Value.Vessel(service.cools) >= 0, plant.Key + " waits for " + service.cools));
             // A catalyst is changed, never mended, and is in the heat of its vessel.
             Assert.All(plant.Value.parts.Where(part => part.catalyst != ""), part =>
@@ -165,6 +167,7 @@ public class PlantUpkeepTests
                 kiln.Light();
                 lit++;
             }
+            if (look % 360 == 0) ShippedPlants.Tend(kiln);
             kiln.Advance(0.1, PlantSpec.Kelvin(15), true);
             // The pipe takes the gas away.
             kiln.VesselOf("gas").Moles[kiln.SubstanceOf("PhobosMatter_CarbonDioxide")] = 0;
@@ -185,5 +188,98 @@ public class PlantUpkeepTests
                 (held, room) = kiln.Stock(vessel, substance);
             }
         }
+    }
+
+    public static TheoryData<string> Tended => new(ShippedPlants.Cares.Keys.ToArray());
+
+    /// <summary>For each machine, the device and the good that show what it makes, and what it makes it from: a fuel, or electricity.</summary>
+    static readonly Dictionary<string, (string device, string makes, string burner)> Makes = new()
+    {
+        ["PhobosPlant_LimeKiln"] = ("draw", "PhobosMatter_Quicklime", "burner"),
+        ["PhobosPlant_HydrogenCell"] = ("stack", "PhobosMatter_Hydrogen", ""),
+        ["PhobosPlant_AirSeparator"] = ("beds", "PhobosMatter_Nitrogen", ""),
+        ["PhobosPlant_AmmoniaConverter"] = ("drain", "PhobosMatter_LiquidAmmonia", ""),
+        ["PhobosPlant_UreaWorks"] = ("pour", "PhobosMatter_Urea", ""),
+    };
+
+    static (double made, double used) ADay(string plant, double setting)
+    {
+        (string device, string makes, string burner) = Makes[plant];
+        PlantRun run = ShippedPlants.Make(plant);
+        run.WearFactor = 0;
+        run.SetHealth(run.Spec.Part(ShippedPlants.Cares[plant]), setting);
+        double made = 0, used = 0;
+        for (int look = 0; look < 1440; look++)
+        {
+            ShippedPlants.Feed(plant, run);
+            if (plant == "PhobosPlant_LimeKiln") Array.Clear(run.VesselOf("lime").Moles);
+            if (run.WantsLighting()) run.Light();
+            run.Advance(0.1, PlantSpec.Kelvin(15), true);
+            if (look < 720) continue;
+            made += PlantReading.FlowPerDay(run, run.Spec.Device(device), run.SubstanceOf(makes)) / 720;
+            used += burner == "" ? run.Plant.Kilowatts() / 720 : run.DeviceOf(burner).Flow / 720;
+        }
+        return (made, used);
+    }
+
+    [Theory]
+    [MemberData(nameof(Tended))]
+    public void A_machine_nobody_sees_to_costs_a_little_more_and_never_stops(string plant)
+    {
+        (double made, double used) well = ADay(plant, 1), badly = ADay(plant, 0);
+        double costs = badly.used / badly.made / (well.used / well.made), makes = badly.made / well.made;
+        string told = $"{plant}: {costs:0.000} times the cost, {makes:0.000} of what it makes";
+        Assert.True(costs > 1.05 || makes < 0.95, told);
+        Assert.True(costs < 1.35 && makes > 0.75, told);
+    }
+
+    [Fact]
+    public void An_adjustment_drifts_for_days_and_is_put_right_by_whoever_knows_better()
+    {
+        PlantRun cell = ShippedPlants.Make("PhobosPlant_HydrogenCell");
+        int part = cell.Spec.Part("adjustment");
+        for (int look = 0; look < 240; look++)
+        {
+            ShippedPlants.Feed("PhobosPlant_HydrogenCell", cell);
+            cell.Advance(0.1, PlantSpec.Kelvin(15), true);
+        }
+        double drifted = cell.HealthOf(part);
+        Assert.InRange(drifted, 0.75, 0.85);
+        Assert.Equal(1, PlantCareRule.Set(10));
+        Assert.Equal(1, PlantCareRule.Set(20));
+        Assert.Equal(0.75, PlantCareRule.Set(0));
+        Assert.False(PlantCareRule.Betters(drifted, 0));
+        Assert.True(PlantCareRule.Betters(drifted, 10));
+        // Nobody makes it worse.
+        Assert.Equal(0.9, PlantCareRule.After(0.9, 0));
+    }
+
+    [Fact]
+    public void With_wear_off_nothing_wears_ages_or_drifts()
+    {
+        Assert.Equal(0, PlantWearRule.Factor(on: false, pace: 2));
+        Assert.Equal(new[] { 0.5, 1, 2 }, PlantWearRule.Paces.Select(pace => PlantWearRule.Factor(true, pace)));
+        Assert.Equal(1, PlantWearRule.Factor(true, 0));
+        Assert.Equal(2, PlantWearRule.Factor(true, 50));
+        foreach (string plant in ShippedPlants.Cares.Keys)
+        {
+            double[] off = Worn(plant, 0), slow = Worn(plant, 0.5), normal = Worn(plant, 1), fast = Worn(plant, 2);
+            Assert.All(off, health => Assert.Equal(1, health));
+            Assert.Contains(normal, health => health < 0.95);
+            for (int part = 0; part < off.Length; part++) Assert.True(off[part] >= slow[part] && slow[part] >= normal[part] && normal[part] >= fast[part], plant + " part " + part);
+        }
+    }
+
+    static double[] Worn(string plant, double factor)
+    {
+        PlantRun run = ShippedPlants.Make(plant);
+        run.WearFactor = factor;
+        for (int look = 0; look < 720; look++)
+        {
+            ShippedPlants.Feed(plant, run);
+            if (run.WantsLighting()) run.Light();
+            run.Advance(0.1, PlantSpec.Kelvin(15), true);
+        }
+        return Enumerable.Range(0, run.Spec.parts.Count).Select(run.HealthOf).ToArray();
     }
 }

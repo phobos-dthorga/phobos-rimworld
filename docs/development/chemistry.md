@@ -1,7 +1,7 @@
 # D'thorga Chemistry: making things, and living with it (3 Dec 2026)
 
-**Status (3 Dec 2026):** slice 1 is being built, on the owner's word. The reaction sums are done (D'thorga Framework 0.421.0), checked against published figures;
-no building is in the game yet. How the buildings work is in [building systems](building-systems.md). Later slices each wait for the owner's word.
+**Status (4 Dec 2026):** slice 1 is built, as D'thorga Chemistry 0.1.0 (CH1 to CH8, and six upgrades of CH9). Not installed yet and not tested in game. How the buildings work is in
+[building systems](building-systems.md). Later slices each wait for the owner's word.
 
 **The owner's words**, 3 Dec 2026, on the agent's suggestion: "Oooh, and we could have the tie-in of Chemistry with our Farming, at least, for
 the start? Yes, write the design record for D'thorga Chemistry please! ^ ^" The mod itself has been planned since 11 Nov 2026, when the parts
@@ -94,7 +94,7 @@ button: **Slow and thorough**, **Balanced** or **Fast and wasteful**, never a sl
 | CH5 | **Air separator** (called an air still at first) | Power → nitrogen out of the air (and a little argon, for later) | As CH4 | Comp | None |
 | CH6 | **Ammonia converter** | Hydrogen and nitrogen, hot and pressed, over an iron catalyst that tires over years and is spoiled by dirty feed | **Lets** the rest of the nitrogen chain exist. **Stops** feeding it dirty gas for nothing. **Changes**: the heart of the works, worth guarding and keeping running. **Noticed by** raiders, the room, the chemist | Comp, its catalyst a part to replace | **Moderate**: a leak (CH17) |
 | CH7 | **Urea reactor** | Ammonia and carbon dioxide → **urea** prills in sacks: a 46% nitrogen fertiliser that keeps and does not explode | **Lets** nitrogen be stored, carted and sold. **Noticed by** Farming, traders, towns | Comp | Low |
-| CH8 | **The working chemist** | Someone sets the plant's pace, loads catalyst, takes samples, mends leaks. Runs alone between visits, worse the longer nobody looks [A]. Skill: Intellectual for running, Crafting for mending [A] | **Lets** a clever colonist matter outside the laboratory. **Changes** who is worth recruiting. **Noticed by** the chemist's log and records | One job giver; a look once a rare tick a plant | Low |
+| CH8 | **The working chemist** | **Built** (Framework 0.438.0) as [somebody who sees to a machine](building-systems.md#who-sees-to-a-machine): they keep it adjusted; loading and mending are haulers' and builders' work. As first written: Someone sets the plant's pace, loads catalyst, takes samples, mends leaks. Runs alone between visits, worse the longer nobody looks [A]. Skill: Intellectual for running, Crafting for mending [A] | **Lets** a clever colonist matter outside the laboratory. **Changes** who is worth recruiting. **Noticed by** the chemist's log and records | One job giver; a look once a rare tick a plant | Low |
 | CH9 | **Upgrades** | A second converter bed; purge recovery (92% to 98%, as real plants have [S]); a heat exchanger that saves power; gas alarms; a bund, the low wall that holds a spill. **Six are built**: [building systems](building-systems.md#the-six-upgrades) | **Lets** an old works get better. **Changes** what to spend on. **Noticed by** its picture, which must show them | Our building upgrades, as they are | None |
 
 ### Our own gas pipes (CH2)

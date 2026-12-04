@@ -121,6 +121,8 @@ public sealed class ProcessPlant
     public readonly IReadOnlyList<ProcessVessel> Vessels;
     public readonly IReadOnlyList<ProcessDevice> Devices;
     public double AirKelvin = Substance.Standard;
+    /// <summary>How fast catalysts age, against their own rate; 0 for never.</summary>
+    public double CatalystAging = 1;
     public double AirBar = 1.01325;
     /// <summary>The open air's make-up, by substance, as shares.</summary>
     public readonly double[] Air;
@@ -173,7 +175,7 @@ public sealed class ProcessPlant
                 ProcessVessel vessel = Vessels[v];
                 if (vessel.Store) continue;
                 for (int r = 0; r < Reactions.Count; r++) Speeds[v, r] += ReactionRule.Run(Reactions[r], vessel, dt);
-                if (vessel.Catalyst != null) vessel.CatalystActivity *= vessel.Catalyst.Left(vessel.Kelvin, dt);
+                if (vessel.Catalyst != null) vessel.CatalystActivity *= vessel.Catalyst.Left(vessel.Kelvin, dt * CatalystAging);
             }
         }
         for (int v = 0; v < Vessels.Count; v++)

@@ -1,0 +1,50 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/AirSeparator.png",
+  "source": "assets/phobos-chemistry/generated/air-separator-cutaway/air-separator-cutaway-1.png",
+  "source_sha256": "7f9922cdd7b6cb5bdeff7ce7dfbf18a96162016e9a1bc997c286e4772d2c5ed8",
+  "target_sha256": "c0196f58aaadd4653b09c3d1c572351fa8e69ed40ca08b9c473ba4dc917b884f",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.3132,
+      0.1191,
+      0.1022,
+      0.0479
+    ],
+    [
+      0.3132,
+      0.1855,
+      0.1022,
+      0.5303
+    ],
+    [
+      0.3132,
+      0.7334,
+      0.1022,
+      0.042
+    ],
+    [
+      0.5645,
+      0.1191,
+      0.1022,
+      0.0479
+    ],
+    [
+      0.5645,
+      0.1855,
+      0.1022,
+      0.5303
+    ],
+    [
+      0.5645,
+      0.7334,
+      0.1022,
+      0.041
+    ]
+  ],
+  "date": "2026-12-04T00:20:19",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

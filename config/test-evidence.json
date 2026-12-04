@@ -3,6 +3,54 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "1238": {"parts": {
+      "fed": [{"key": "framework.plant-fed", "variant": "PhobosChemistry_LimeKiln"}],
+      "lit": [{"key": "framework.plant-lit"}],
+      "quicklime taken out": [{"key": "framework.plant-emptied", "variant": "PhobosChemistry_LimeKiln"}]
+    }},
+    "1239": {"parts": {
+      "lime kiln": [{"key": "framework.plant-window", "variant": "PhobosChemistry_LimeKiln"}],
+      "hydrogen cell": [{"key": "framework.plant-window", "variant": "PhobosChemistry_HydrogenCell"}],
+      "air separator": [{"key": "framework.plant-window", "variant": "PhobosChemistry_AirSeparator"}],
+      "ammonia converter": [{"key": "framework.plant-window", "variant": "PhobosChemistry_AmmoniaConverter"}],
+      "urea works": [{"key": "framework.plant-window", "variant": "PhobosChemistry_UreaWorks"}],
+      "a porthole": [{"key": "framework.plant-porthole"}]
+    }},
+    "1241": {"parts": {
+      "carbon dioxide": [{"key": "framework.gas-shared", "variant": "PhobosGas_CarbonDioxide"}],
+      "hydrogen": [{"key": "framework.gas-shared", "variant": "PhobosGas_Hydrogen"}],
+      "nitrogen": [{"key": "framework.gas-shared", "variant": "PhobosGas_Nitrogen"}],
+      "ammonia": [{"key": "framework.gas-shared", "variant": "PhobosGas_Ammonia"}]
+    }},
+    "1242": [{"key": "framework.plant-emptied", "variant": "PhobosChemistry_UreaWorks"}],
+    "1243": {"parts": {
+      "at work": [{"key": "framework.plant-mended", "variant": "at work"}],
+      "once cooled": [{"key": "framework.plant-mended", "variant": "cooled"}],
+      "changed whole": [{"key": "framework.plant-mended", "variant": "changed whole"}]
+    }},
+    "1244": [{"key": "framework.plant-tended"}],
+    "1245": {"parts": {
+      "firebrick coat": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosChemistry_UpgradeKilnBrick"}],
+      "flue heater": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosChemistry_UpgradeFlueHeater"}],
+      "second cell stack": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosChemistry_UpgradeSecondStack"}],
+      "refrigerator": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosChemistry_UpgradeRefrigerator"}],
+      "longer iron bed": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosChemistry_UpgradeIronBed"}],
+      "gas recovery pack": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosChemistry_UpgradeGasRecovery"}]
+    }},
+    "1246": {"parts": {
+      "the holder takes a gas": [{"key": "framework.gas-holder", "variant": "takes a gas"}],
+      "the gas let out": [{"key": "framework.gas-holder", "variant": "let out"}],
+      "the valve shut": [{"key": "framework.gas-valve", "variant": "shut"}],
+      "the valve opened": [{"key": "framework.gas-valve", "variant": "opened"}]
+    }},
+    "1247": [{"key": "framework.plant-power-lost"}],
+    "1249": [{"key": "hygiene.plant-water"}],
+    "1251": [{"key": "farming.soil-tested"}],
+    "1252": {"parts": {
+      "lime": [{"key": "farming.soil-spread", "variant": "PhobosQuicklime"}],
+      "fertiliser": [{"key": "farming.soil-spread", "variant": "PhobosUrea"}, {"key": "farming.soil-spread", "variant": "PhobosPotash"}]
+    }},
+    "1253": [{"key": "farming.soil-harvest"}],
     "886": {"parts": {
       "launch": [{"key": "radio.satellite-launch"}]
     }},

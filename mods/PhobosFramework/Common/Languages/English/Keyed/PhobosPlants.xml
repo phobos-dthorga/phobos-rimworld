@@ -55,6 +55,20 @@
   <PhobosPlant_AlertTroubleDesc>These machines will not come right by themselves:</PhobosPlant_AlertTroubleDesc>
   <PhobosPlant_AlertTroubleLine>  - {BUILDING}. {TROUBLE}</PhobosPlant_AlertTroubleLine>
 
+  <!-- A machine's adjustment, and who sees to it (Framework 0.438.0). -->
+  <PhobosPlant_CareKept>Keep set</PhobosPlant_CareKept>
+  <PhobosPlant_CareKeptTip>Researchers see to it by themselves whenever it has drifted. Off, they come only when told: right-click the machine with one of them chosen.</PhobosPlant_CareKeptTip>
+  <PhobosPlant_CareTip>It takes no materials, only somebody with a head for it. From Intellectual level 10 they set it perfectly; a beginner comes three quarters of the way.</PhobosPlant_CareTip>
+  <PhobosPlant_CareNoBetter>could not set it any better than it is</PhobosPlant_CareNoBetter>
+  <PhobosPlant_CareLongLeft>Badly adjusted: nobody has seen to it for days</PhobosPlant_CareLongLeft>
+  <PhobosPlant_LogTended>Somebody saw to its {PART}.</PhobosPlant_LogTended>
+
+  <!-- A machine filled from the plumbing (Framework 0.438.0, with Dubs Bad Hygiene). -->
+  <PhobosPlantWater_Connected>Water: connected</PhobosPlantWater_Connected>
+  <PhobosPlantWater_NoPlumbing>Water: no plumbing with a water tower reaches it</PhobosPlantWater_NoPlumbing>
+  <PhobosPlantWater_TowersEmpty>Water: the towers are empty</PhobosPlantWater_TowersEmpty>
+  <PhobosPlantWater_OwnWell>Water: from its own shallow well</PhobosPlantWater_OwnWell>
+
   <!-- The porthole: the molecules in one space. -->
   <PhobosPlant_PortholeButton>Porthole: {VESSEL}</PhobosPlant_PortholeButton>
   <PhobosPlant_PortholeTip>See the molecules in there. There are far too many to show, so a few dozen stand for them all, in their true shares. The hotter it is, the faster they move.</PhobosPlant_PortholeTip>

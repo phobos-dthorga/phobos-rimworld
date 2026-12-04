@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import art_paths  # noqa: E402
 
-OUT = HERE.parents[1] / 'mods-in-progress' / 'PhobosChemistry' / 'Common' / 'Textures' / 'Phobos' / 'Chemistry' / 'Things' / 'UreaWorks_Urea.png'
+OUT = HERE.parents[1] / 'mods' / 'PhobosChemistry' / 'Common' / 'Textures' / 'Phobos' / 'Chemistry' / 'Things' / 'UreaWorks_Urea.png'
 SIZE, SCALE = 512, 4
 BOX = (306, 394, 374, 468)  # The bin's floor and walls, in the building's picture.
 PELLET, STEP, ROUGH = 4.7, 6.0, 9

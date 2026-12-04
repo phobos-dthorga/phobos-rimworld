@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GasHolder.png",
+  "source": "assets/phobos-chemistry/generated/gas-holder-map/gas-holder-map-2.png",
+  "source_sha256": "bed2a3843f34650edd1aff2ce06ab3ffe7363398b097710bd848f3d173462ec1",
+  "target_sha256": "efaafbf1b153320ba3f249e827562be82a77b6d704b883df005c4b4cc59df47a",
+  "size": [
+    512,
+    512
+  ],
+  "spaces": [
+    [
+      0.3037,
+      0.6445,
+      0.3877,
+      0.0273
+    ]
+  ],
+  "date": "2026-12-04T02:05:33",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

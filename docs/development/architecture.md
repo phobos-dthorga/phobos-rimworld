@@ -66,6 +66,7 @@ flowchart TB
   WT[PhobosWaterTap]
   RAD["PhobosRadio<br/>(no project references)"]
   VEH["D'thorga Vehicles<br/>(no C#: Defs only)"]
+  CHE["D'thorga Chemistry<br/>(no C#: Defs only)"]
 
   PFH --> PF
   PFV --> PF
@@ -85,6 +86,7 @@ flowchart TB
   PPP --> PF & PFV
   PP11 --> PF
   VEH -.->|About.xml dependency| FW
+  CHE -.->|About.xml dependency| FW
 ```
 
 - **The 11 D'thorga Patches tie-ins that reference only the Framework**: AircraftRearm, Biotech, Classical, CloseAirSupport,

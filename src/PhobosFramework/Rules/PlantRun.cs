@@ -40,8 +40,8 @@ public sealed class PlantRun
     public readonly double[] Health;
     /// <summary>For each control, the option in use.</summary>
     public readonly int[] Chosen;
-    /// <summary>How fast parts wear, as a setting: 0 not at all, 1 as written.</summary>
-    public double WearFactor = 1;
+    /// <summary>How fast parts wear and catalysts age, as a setting: 0 not at all, 1 as written.</summary>
+    public double WearFactor { get => Plant.CatalystAging; set => Plant.CatalystAging = value; }
     /// <summary>The joules given to the surroundings over the last <see cref="Advance"/>: walls, coolers and motors, not what went up a flue.</summary>
     public double GivenOff { get; private set; }
     /// <summary>Nothing is hot, moving or changing: it costs nothing until something is.</summary>

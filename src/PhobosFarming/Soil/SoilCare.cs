@@ -118,6 +118,8 @@ public static class SoilCare
     public static void Harvested(Plant plant)
     {
         if (!On || !plant.sown || !plant.Spawned || At(plant.Map, plant.Position, out Zone_Growing? zone) is not { } soil || !plant.CanYieldNow()) return;
+        if (Seen.Wants("farming.soil-harvest", null, plant.def.defName) && FactorFor(plant) is > 1.02f and var factor)
+            Seen.Note("farming.soil-harvest", null, zone!.label + ", " + factor.ToString("0.00") + " times the harvest", plant.def.defName);
         SoilRule.Cut(Figures, Now(zone!, soil), NeedOf(plant.def), zone!.Cells.Count);
     }
 
@@ -252,7 +254,11 @@ public static class SoilCare
         SoilRule.Spread(Figures, Now(zone, soil), good, (double)work.grams * block.Squares / zone.Cells.Count);
         work.done.Add(block.Key);
         work.lastTick = Find.TickManager.TicksGame;
-        if (!Left(zone, soil, work).Any()) Finish(soil, work);
+        if (!Left(zone, soil, work).Any())
+        {
+            if (Seen.Wants("farming.soil-spread", pawn, what.defName)) Seen.Note("farming.soil-spread", pawn, zone.label + ", " + work.done.Count + " blocks", what.defName);
+            Finish(soil, work);
+        }
         return true;
     }
 
@@ -290,6 +296,7 @@ public static class SoilCare
         };
         soil.testNow = false;
         soil.nextLook = 0;
+        if (Seen.Wants("farming.soil-tested", pawn)) Seen.Note("farming.soil-tested", pawn, zone.label + ", pH " + soil.reading.ph.ToString("0.0"));
         Messages.Message("PhobosFarming_SoilTested".Translate(pawn.LabelShort.Named("PAWN"), zone.label.Named("ZONE"), SoilWords.Acidity(soil.reading.ph).Named("ACIDITY"),
             soil.reading.ph.ToString("0.0").Named("PH")).Resolve(), new TargetInfo(zone.Cells[0], zone.Map), MessageTypeDefOf.TaskCompletion, historical: false);
     }

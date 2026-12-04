@@ -1,8 +1,7 @@
 # Building systems: works with parts, heat and real reactions (3 Dec 2026)
 
-**Status (3 Dec 2026):** the sums are built (D'thorga Framework 0.421.0), so are the plants, their parts' wear and the comp that runs one on a building (0.423.0),
-so is the building's window, with the kiln's live picture (0.424.0) and the other four machines' (0.428.0), so are the gas pipes between them (0.425.0), so is the work of people's hands at them (0.426.0), so are their upgrades (0.431.0), so are the gas holder and the valve (0.432.0), and so is what the machines show on the map (0.433.0). D'thorga Chemistry's buildings are written, with their plants, research and upgrades, and **wait in `mods-in-progress`**: nothing is installed, and nothing is tested in game. The owner chose how the window
-looks ([below](#the-owners-choices)).
+**Status (4 Dec 2026):** built whole, as D'thorga Chemistry 0.1.0 on D'thorga Framework 0.438.0. Not installed yet and not tested in game: rows 1238 to 1250 and 1254 of [the test
+list](in-game-test-pass.md). What each version brought is in the two changelogs. Later machines wait for the owner's word.
 
 **The owner's words**, 3 Dec 2026: "While working with the chemistry side-of-things, I want buildings to act similarly to our vehicles and their sub-systems so we
 can model reactions, etc. in fine detail and in visually striking detail at that. It might be best to create a separate, own, Chemistry mod for this, actually,
@@ -277,8 +276,28 @@ below 35% [A] that waits for the plant to be let go cold. What colonists do by t
   more: mend it in one go.
 - **A blow to the building lands on one of its parts** (BS4's third way): twice the share of hit points it took [A]. A catalyst is safe in its vessel.
 - **The same jobs fit upgrades and mend parts.** Both are one kind of work on a standing building (`IBuildingWork`), so the next such thing needs no new job.
-- **The hydrogen cell has its own shallow well** [A], 60 kg of water a day at most, where it splits about five, so it works on any ground. Dubs Bad Hygiene's pipes instead of it, where that
-  mod is there, are left for later.
+- **The hydrogen cell has its own shallow well** [A], 60 kg of water a day at most, where it splits about ten, so it works on any ground. **With Dubs Bad Hygiene it is on the plumbing instead** [A]
+  (0.438.0), as our oxygen electrolyser is; in Dubs' lite mode, which has no plumbing, it keeps a well.
+
+### Who sees to a machine
+
+**Built** (Framework 0.438.0, [chemistry's CH8](chemistry.md)) [code], and not yet seen in the game. Every machine has one part that is no piece of metal: its **adjustment**. It drifts by a fifth of itself in a
+day of full work, begins to matter below 70%, and is put right by somebody's head, with no materials.
+
+- **It is Research work** [A], just before the bench, for anybody with Intellectual. 1,500 units of work, about 25 seconds at the usual speed, once every day and a half.
+- **How well they set it** [A]: three quarters for a beginner, rising to all of it at level 10. Somebody who could not better it is not sent, and the right-click menu says so.
+- **What neglect costs follows from the sums** [run]: each machine's adjustment moves one real figure.
+
+| Machine | What drifts | Left for a week |
+| --- | --- | --- |
+| Lime kiln | The air let into the fire, 10% more | 1.21 times the wood, or 0.83 of the lime |
+| Hydrogen cell | Power for each litre, 15% more | 0.87 of the hydrogen |
+| Air separator | Power for each litre, 25% more | A quarter more power |
+| Ammonia converter | How fast the gas goes round, 25% less | 0.87 of the ammonia |
+| Urea works | How fast the gas is fed, 15% less | 0.87 of what it could |
+
+**The whole works left alone makes 8.5 kg of urea a day for 9.8.** Larger figures were tried and set aside: a kiln given 40% more air burned 2.4 times the wood, and the urea works' own feeds have cliffs that
+stop it. Switched off in the window, nobody comes but by hand; the machine says so once nobody has for days.
 
 **What a kiln eats in a day, kept so** [run, in the tests]: about 20 logs and a chunk and a quarter of limestone, for about 15 kg of quicklime. **A log stands for 1.5 kg of dry
 wood** [A], more than the game's own weight for it; by the game's weight it would be 75 logs.
@@ -298,9 +317,15 @@ saved by its Def's name, so **a shipped name never changes**. **Removing the mod
 
 ## Settings
 
+**The owner's words**, 4 Dec 2026: "When it comes to the wearing of parts, it might be good to put that behind a gated setting for the players who might not appreciate such. By default, parts should
+wear though".
+
+Both are in D'thorga Framework, on the General page under **Machines with working parts**, shown only while some mod has such a machine. The first is in the setup wizard too.
+
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Parts wear** | Normal | Off, slow, normal, fast [A] |
+| **Parts of working machines wear** [O] | On | Off: no part wears, no catalyst ages, no adjustment drifts, and a blow spares the parts. What is worn already stays so until it is mended once [A] |
+| **How fast they wear** [A] | Normal | Slow is half as fast, fast is twice. Shown while the first is on |
 | **Chemical leaks** | On, from the slice that brings leaks (CH17) | As the chemistry record says |
 
 ## What a next game would need
@@ -357,14 +382,13 @@ When each is heard is the agent's choice [A].
 | **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Mending, goods and lighting are [built](#what-people-do-at-one) (0.426.0). The log and the alert are [built](#what-it-tells-the-player) (0.427.0) | **Built** |
 | **4. The window** | BS9, BS10 | **Built** (0.424.0), and live for all five machines (0.428.0) |
 | **5. Pipes** | BS12 ([as CH2](chemistry.md#our-own-gas-pipes-ch2)) | **Built** (0.425.0): the pipe, the pipe under the floor, four gases and the five plants' ports; the [gas holder and the valve](chemistry.md#the-gas-holder-and-the-valve) (0.432.0) |
-| **6. The five buildings** | Their pictures, upgrades, costs and research are **written** (with 0.431.0), and they are [alive on the map](#what-a-machine-shows-on-the-map) (0.433.0). The [care steps in Farming](farming-soil.md#field-care-as-built-sl3-4-dec-2026) are built (Farming 0.9.0). They have [sounds](#what-a-machine-sounds-like) (0.435.0). Left: guides and the test list, as one install with them | One test list for the owner |
+| **6. The five buildings** | Their pictures, upgrades, costs and research are **written** (with 0.431.0), and they are [alive on the map](#what-a-machine-shows-on-the-map) (0.433.0). The [care steps in Farming](farming-soil.md#field-care-as-built-sl3-4-dec-2026) are built (Farming 0.9.0). They have [sounds](#what-a-machine-sounds-like) (0.435.0), somebody to [see to them](#who-sees-to-a-machine), the wear setting, Dubs' water, their guide and their test rows (0.438.0) | **Built** |
 
 **Room heat** [A]: what a plant loses warms its room as the game's own electric smelter does (700 W, 9 a second), not as its little heater does, which is nearly ten times as
 strong for its power. **Gas let out into a room** waits for the leaks (CH17): it needs gases of our own with harm of their own.
 
-**Where it waits:** D'thorga Chemistry's files are in [`mods-in-progress`](../../mods-in-progress/README.md), where no installer looks, and move to `mods` at step 6.
-
-The owner prefers a whole to a part for a first test, so **nothing is installed until step 6** [A].
+**Where it is:** [`mods/PhobosChemistry`](../../mods/PhobosChemistry/README.md), since 4 Dec 2026. It has no code of its own. The owner prefers a whole to a part for a first test, so nothing was
+installed before [A].
 
 ## Where the figures come from
 

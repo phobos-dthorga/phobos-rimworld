@@ -24,11 +24,13 @@ public class ShippedPlantTests
     static void Set(PlantRun run, string control, string option) =>
         run.Choose(run.Spec.Control(control), run.Spec.controls[run.Spec.Control(control)].options.FindIndex(o => o.key == option));
 
+    /// <summary>With somebody who sees to its adjustment, as a well-run colony has.</summary>
     static void Run(PlantRun run, double hours, bool power = true, Action<PlantRun>? each = null)
     {
         for (int i = 0; i < Math.Round(hours / Look); i++)
         {
             each?.Invoke(run);
+            if (i % 240 == 0) ShippedPlants.Tend(run);
             run.Advance(Look, PlantSpec.Kelvin(15), power);
         }
     }
@@ -362,6 +364,16 @@ public class ShippedPlantTests
     [Fact]
     public void Five_buildings_and_their_pipes_make_fertiliser_from_stone_wood_water_and_air()
     {
+        (double made, double power) = TheWholeWorks(tended: true);
+        Assert.InRange(made, 8, 14);
+        Assert.InRange(power, 4, 7);
+        // With nobody who has a head for it, it goes on, and makes less.
+        (double left, _) = TheWholeWorks(tended: false);
+        Assert.True(left / made is > 0.8 and < 0.95, $"{left:0.00} of {made:0.00} kg a day, {power:0.00} kW");
+    }
+
+    static (double made, double power) TheWholeWorks(bool tended)
+    {
         PlantRun kiln = LitKiln(), cell = ShippedPlants.Make(Cell), separator = ShippedPlants.Make(Separator), converter = ShippedPlants.Make(Converter), urea = ShippedPlants.Make(Urea);
         PlantRun[] works = { kiln, cell, separator, converter, urea };
         // One pipe for each gas, joined to the ports the buildings ship with.
@@ -377,6 +389,7 @@ public class ShippedPlantTests
             Fill(kiln, "wood", "PhobosMatter_Wood", 380);
             Array.Clear(kiln.VesselOf("lime").Moles);
             Fill(cell, "water", "PhobosMatter_Water", 5500);
+            if (tended && look % 360 == 0) Array.ForEach(works, ShippedPlants.Tend);
             foreach (PlantRun one in works) one.Advance(Look, PlantSpec.Kelvin(15), true);
             foreach ((ProcessVessel, PortRole)[] pipe in pipes) PipeRunRule.Share(pipe);
             if (look < (Days - Counted) * 24 / Look)
@@ -388,8 +401,7 @@ public class ShippedPlantTests
             power += works.Sum(one => one.Plant.Kilowatts()) * Look / 24 / Counted;
             Array.Clear(urea.VesselOf("sacks").Moles);
         }
-        Assert.InRange(made, 8, 14);
-        Assert.InRange(power, 4, 7);
+        return (made, power);
     }
 
     /// <summary>

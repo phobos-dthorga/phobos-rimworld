@@ -16,6 +16,24 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.438.0] - 2026-12-04 - Draft
+
+What D'thorga Chemistry 0.1.0 needed to be whole. Without it nothing here shows. Not yet tested in game.
+
+### Added
+
+- **Parts of working machines wear** (Options, Mod settings, D'thorga Framework, General, Machines with working parts): on by default, as the owner asked, and off for anybody who would rather not look after them.
+  Off, no part wears, no catalyst ages, no adjustment drifts, and damage to a machine spares its parts. What is worn already stays so until it is mended once.
+- **How fast they wear**, beside it: slow (half), normal or fast (twice).
+- **Researchers keep a machine adjusted**, by themselves, once every day and a half of its work. How well depends on their Intellectual, up to level 10. A switch in the machine's window, Keep set, leaves it to you.
+
+### For modders
+
+- A plant may name one part as its adjustment (care), which is put right by work alone.
+- With Dubs Bad Hygiene, a machine may fill a store from the plumbing (CompProperties_PhobosPlantWater).
+- The modders' page for chemistry shows a reaction, a whole machine, an upgrade and a pipe's port.
+- What happens at a works is noted for the test list, with Note features as they are seen working on.
+
 ## [0.436.0] - 2026-12-04 - Draft
 
 For modders only; nothing in play changes by itself. Not yet tested in game.

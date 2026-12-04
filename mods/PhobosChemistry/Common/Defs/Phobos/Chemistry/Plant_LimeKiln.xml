@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The lime kiln's works: a wood fire in its own box, a sealed shaft of limestone beside it, and a blower that draws off the gas. With no power the blower stops
+       and the gas blows off by its own relief, so lime can be burned without electricity. Sizes and wear are authored; the rest follows from the substances. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_LimeKiln</defName>
+    <label>lime kiln</label>
+    <description>Burns limestone to quicklime in a sealed shaft, with the fire in its own box beside it. What leaves the shaft is pure carbon dioxide.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Nitrogen</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_CarbonDioxide</li>
+        <li>PhobosMatter_Steam</li>
+        <li>PhobosMatter_Limestone</li>
+        <li>PhobosMatter_Quicklime</li>
+        <li>PhobosMatter_Wood</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_LimeBurning</li>
+        <li>PhobosReaction_WoodBurning</li>
+      </reactions>
+      <vessels>
+        <li><key>stone</key><label>limestone hopper</label><litres>60</litres><store>true</store><room>1000</room></li>
+        <li><key>wood</key><label>wood store</label><litres>160</litres><store>true</store><room>400</room></li>
+        <li><key>lime</key><label>lime bin</label><litres>60</litres><store>true</store><room>1000</room></li>
+        <li><key>gas</key><label>carbon dioxide outlet</label><litres>350</litres><store>true</store><room>120</room><fullBar>8</fullBar></li>
+        <li><key>fire</key><label>fire box</label><litres>90</litres><wallKj>60</wallKj></li>
+        <li><key>shaft</key><label>shaft</label><litres>60</litres><wallKj>35</wallKj></li>
+      </vessels>
+      <devices>
+        <li>
+          <key>burner</key><kind>Burner</kind><from>wood</from><to>fire</to><rating>5.5</rating><reaction>PhobosReaction_WoodBurning</reaction>
+          <excessAir>1.5</excessAir><watch>fire</watch><watchBelow>1065</watchBelow>
+        </li>
+        <li><key>wall</key><kind>Wall</kind><from>fire</from><to>shaft</to><rating>0.014</rating></li>
+        <li><key>fireLining</key><kind>Wall</kind><from>fire</from><rating>0.0006</rating></li>
+        <li><key>shaftLining</key><kind>Wall</kind><from>shaft</from><rating>0.0007</rating></li>
+        <li><key>charge</key><kind>Mover</kind><from>stone</from><to>shaft</to><rating>30</rating><unpowered>true</unpowered><only><li>PhobosMatter_Limestone</li></only><mostMoles>60</mostMoles><mostFull>0.06</mostFull></li>
+        <li><key>draw</key><kind>Mover</kind><from>shaft</from><to>lime</to><rating>20</rating><unpowered>true</unpowered><only><li>PhobosMatter_Quicklime</li></only><leastMoles>30</leastMoles><watch>shaft</watch><watchAbove>730</watchAbove></li>
+        <li><key>blower</key><kind>Mover</kind><from>shaft</from><to>gas</to><rating>60</rating><only><li>PhobosMatter_CarbonDioxide</li></only><inletBar>1</inletBar><efficiency>0.5</efficiency></li>
+        <li><key>relief</key><kind>Valve</kind><from>shaft</from><rating>200</rating><opensAtBar>1.15</opensAtBar></li>
+      </devices>
+      <parts>
+        <li>
+          <key>grate</key><label>fire grate</label><description>Burns less wood as it clogs and sags.</description>
+          <wear><perDay>0.008</perDay><device>burner</device></wear>
+          <does><li><at>burner</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>lining</key><label>firebrick lining</label><description>Lets more heat out as it cracks. Every heating from cold cracks it a little more.</description>
+          <wear><perDay>0.002</perDay><vessel>fire</vessel><hardAbove>950</hardAbove><doublesEvery>60</doublesEvery><perStart>0.01</perStart><startAbove>500</startAbove></wear>
+          <does>
+            <li><at>fireLining</at><figure>Rating</figure><from>1</from><to>0</to><sound>1</sound><failed>4</failed></li>
+            <li><at>shaftLining</at><figure>Rating</figure><from>1</from><to>0</to><sound>1</sound><failed>4</failed></li>
+          </does>
+        </li>
+        <li>
+          <key>blower</key><label>gas blower</label><description>Draws off the carbon dioxide. Without it the gas blows off by itself.</description>
+          <wear><perDay>0.006</perDay></wear>
+          <does><li><at>blower</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>gate</key><label>draw gate</label><description>Lets the finished lime out of the shaft, so that more stone can go in.</description>
+          <wear><perDay>0.004</perDay><device>draw</device></wear>
+          <does><li><at>draw</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>adjustment</key><label>adjustment</label><description>How far the damper stands open. Badly set, more of the fire's heat goes up the flue with air it did not need. It drifts as the machine works.</description>
+          <wear><perDay>0.2</perDay><device>burner</device></wear>
+          <does><li><at>burner</at><figure>ExcessAir</figure><from>0.7</from><to>0</to><failed>1.1</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>fire</key><label>fire</label><description>How hard the fire is kept.</description><start>full</start>
+          <options>
+            <li><key>out</key><label>out</label><off>true</off><changes><li><at>burner</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>banked</key><label>banked</label><changes><li><at>burner</at><figure>Rating</figure><set>3</set></li></changes></li>
+            <li><key>full</key><label>full</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>fireBox</key><label>fire box</label><kind>Celsius</kind><vessel>fire</vessel><least>-50</least><most>1200</most>
+          <stages>
+            <li><to>400</to><label>cold</label></li>
+            <li><from>400</from><to>850</to><label>heating</label></li>
+            <li><from>850</from><label>hot</label></li>
+          </stages>
+        </li>
+        <li>
+          <key>shaft</key><label>shaft</label><kind>Celsius</kind><vessel>shaft</vessel><least>-50</least><most>1200</most>
+          <stages>
+            <li><to>800</to><label>too cool to burn lime</label><entered>The shaft has cooled below burning heat. No more gas comes from the stone.</entered></li>
+            <li><from>800</from><label>burning</label><entered>The shaft is hot enough. The limestone begins to give up its gas.</entered></li>
+          </stages>
+        </li>
+        <li><key>holds</key><label>gas pressure the hot stone can hold</label><kind>HoldsBar</kind><vessel>shaft</vessel><reaction>PhobosReaction_LimeBurning</reaction><decimals>2</decimals><least>0</least><most>10</most></li>
+        <li><key>lime</key><label>quicklime made</label><kind>FlowPerDay</kind><device>draw</device><substance>PhobosMatter_Quicklime</substance><decimals>1</decimals><least>0</least><most>15</most></li>
+        <li><key>gas</key><label>carbon dioxide drawn off</label><kind>FlowPerDay</kind><device>blower</device><substance>PhobosMatter_CarbonDioxide</substance><decimals>1</decimals><least>0</least><most>15</most></li>
+        <li><key>heatKept</key><label>share of the fire's heat kept</label><kind>HeatKept</kind><device>burner</device></li>
+        <li>
+          <key>wood</key><label>wood left</label><kind>Kilograms</kind><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><least>0</least><most>70</most>
+          <stages>
+            <li><to>0.1</to><label>none</label><level>Trouble</level></li>
+            <li><from>0.1</from><to>8</to><label>low</label><level>Watch</level></li>
+          </stages>
+        </li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/LimeKiln</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/KilnBrick</picture><with>PhobosChemistry_UpgradeKilnBrick</with><box><x>1004</x><y>306</y><w>117</w><h>600</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/KilnBrick</picture><with>PhobosChemistry_UpgradeKilnBrick</with><flip>true</flip><box><x>14</x><y>536</y><w>73</w><h>372</h></box></li>
+        <li><kind>Space</kind><vessel>fire</vessel><box><x>190</x><y>14</y><w>112</w><h>612</h></box></li>
+        <li><kind>Space</kind><vessel>fire</vessel><box><x>146</x><y>616</y><w>448</w><h>272</h></box></li>
+        <li><kind>Smoke</kind><device>burner</device><box><x>200</x><y>0</y><w>92</w><h>640</h></box></li>
+        <li><kind>Fire</kind><device>burner</device><box><x>156</x><y>624</y><w>428</w><h>194</h></box></li>
+        <li><kind>Space</kind><vessel>shaft</vessel><box><x>686</x><y>182</y><w>252</w><h>648</h></box></li>
+        <li><kind>Lumps</kind><vessel>shaft</vessel><device>draw</device><fullMoles>125</fullMoles><box><x>690</x><y>190</y><w>244</w><h>634</h></box></li>
+        <li><kind>Space</kind><vessel>lime</vessel><box><x>708</x><y>866</y><w>208</w><h>60</h></box></li>
+        <li><kind>Lumps</kind><vessel>lime</vessel><device>draw</device><fullMoles>60</fullMoles><box><x>722</x><y>864</y><w>180</w><h>58</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>shaft</vessel><over>true</over><box><x>936</x><y>190</y><w>34</w><h>620</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>fire</vessel><over>true</over><box><x>592</x><y>620</y><w>28</w><h>264</h></box></li>
+        <li>
+          <kind>Flow</kind><device>blower</device><substance>PhobosMatter_CarbonDioxide</substance><over>true</over>
+          <path><li><x>980</x><y>262</y></li><li><x>1246</x><y>262</y></li><li><x>1290</x><y>282</y></li><li><x>1306</x><y>322</y></li><li><x>1306</x><y>604</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>blower</device><substance>PhobosMatter_CarbonDioxide</substance><over>true</over>
+          <path><li><x>1398</x><y>654</y></li><li><x>1478</x><y>654</y></li></path>
+        </li>
+        <li><kind>Wheel</kind><device>blower</device><over>true</over><box><x>1226</x><y>644</y><w>160</w><h>160</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/FlueHeater</picture><with>PhobosChemistry_UpgradeFlueHeater</with><over>true</over><box><x>130</x><y>66</y><w>192</w><h>452</h></box></li>
+      </layers>
+      <tags>
+        <li><at><x>370</x><y>572</y></at><reading>fireBox</reading></li>
+        <li><at><x>812</x><y>118</y></at><reading>shaft</reading></li>
+        <li><at><x>812</x><y>968</y></at><reading>lime</reading></li>
+        <li><at><x>1150</x><y>330</y></at><reading>gas</reading></li>
+        <li><at><x>112</x><y>822</y></at><part>grate</part></li>
+        <li><at><x>1003</x><y>520</y></at><part>lining</part></li>
+        <li><at><x>960</x><y>848</y></at><part>gate</part></li>
+        <li><at><x>1306</x><y>890</y></at><part>blower</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>shaft</vessel><label>shaft</label></li>
+        <li><vessel>fire</vessel><label>fire box</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <looks>
+        <li><kind>Heap</kind><vessel>lime</vessel><picture>Phobos/Chemistry/Things/LimeKiln_Lime</picture><box><x>323</x><y>391</y><w>66</w><h>86</h></box></li>
+        <li><kind>Glow</kind><vessel>shaft</vessel><box><x>237</x><y>92</y><w>132</w><h>132</h></box></li>
+        <li><kind>Glow</kind><vessel>fire</vessel><box><x>61</x><y>126</y><w>60</w><h>60</h></box></li>
+        <li><kind>Glow</kind><vessel>fire</vessel><box><x>96</x><y>449</y><w>142</w><h>14</h></box></li>
+        <li><kind>Smoke</kind><device>burner</device><vessel>fire</vessel><puffs>240</puffs><box><x>64</x><y>129</y><w>54</w><h>54</h></box></li>
+      </looks>
+    </map>
+    <sounds>
+      <li><kind>Works</kind><devices><li>burner</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
+      <li><kind>Begins</kind><devices><li>relief</li></devices><restHours>6</restHours><sound>PhobosChemistry_GasLetOut</sound></li>
+    </sounds>
+    <lightSound>PhobosChemistry_KilnLight</lightSound>
+    <ports>
+      <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Gives</role><cell>(1,0)</cell><side>East</side><flange>(1.71,0.44)</flange></li>
+    </ports>
+    <!-- A log stands for 1.5 kg of dry wood, not the game's 0.4 (authored): a whole tree weighs more than the game's logs from it. Marble is limestone that has been
+         squeezed and baked, and burns to the same lime. -->
+    <hatches>
+      <li><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><goods><li><thing>WoodLog</thing><kilograms>1.5</kilograms></li></goods></li>
+      <li>
+        <vessel>stone</vessel><substance>PhobosMatter_Limestone</substance><sound>PhobosChemistry_KilnCharge</sound>
+        <goods>
+          <li><thing>ChunkLimestone</thing></li>
+          <li><thing>BlocksLimestone</thing></li>
+          <li><thing>ChunkMarble</thing><startOff>true</startOff></li>
+          <li><thing>BlocksMarble</thing><startOff>true</startOff></li>
+        </goods>
+      </li>
+      <li><vessel>lime</vessel><substance>PhobosMatter_Quicklime</substance><gives>true</gives><sound>PhobosChemistry_KilnDraw</sound><goods><li><thing>PhobosQuicklime</thing></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>grate</part><costList><Steel>25</Steel></costList><work>1200</work><constructionSkill>4</constructionSkill><coolVessel>fire</coolVessel>
+      </li>
+      <li>
+        <part>lining</part><costList><PhobosGlassSand>40</PhobosGlassSand></costList><work>3000</work><constructionSkill>5</constructionSkill><coolVessel>fire</coolVessel>
+      </li>
+      <li>
+        <part>blower</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+      <li>
+        <part>gate</part><costList><Steel>20</Steel></costList><work>900</work><constructionSkill>4</constructionSkill>
+      </li>
+    </services>
+    <care><part>adjustment</part></care>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

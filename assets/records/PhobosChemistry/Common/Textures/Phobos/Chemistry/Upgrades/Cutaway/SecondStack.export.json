@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/SecondStack.png",
+  "source": "assets/phobos-chemistry/generated/upgrade-pieces-cutaway/upgrade-pieces-cutaway-1.png",
+  "source_sha256": "01b4c03480b7585b9eb5c186a452f6e58fe5d5a9793578b48c043d85064784fe",
+  "target_sha256": "5db87f22942a359c2c41ecd65544ccb223a1c173adaaf2cc537457bdde88fdfb",
+  "size": [
+    333,
+    400
+  ],
+  "square": 3,
+  "date": "2026-12-04T02:05:31",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

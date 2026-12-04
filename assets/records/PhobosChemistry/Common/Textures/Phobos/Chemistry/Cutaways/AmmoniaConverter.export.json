@@ -1,0 +1,56 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/AmmoniaConverter.png",
+  "source": "assets/phobos-chemistry/generated/ammonia-converter-cutaway/ammonia-converter-cutaway-2.png",
+  "source_sha256": "19c9f67441a02414da4b97d535a28147eda9c070e7864a305fd57aad9dbac20b",
+  "target_sha256": "df548815f5c0818809d6f468c8e3e85b7a3406f9715301485cf9f516199a2892",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.4355,
+      0.1758,
+      0.1432,
+      0.666
+    ],
+    [
+      0.752,
+      0.3008,
+      0.1094,
+      0.0723
+    ],
+    [
+      0.752,
+      0.4111,
+      0.1087,
+      0.0107
+    ],
+    [
+      0.752,
+      0.4365,
+      0.1087,
+      0.0098
+    ],
+    [
+      0.752,
+      0.4609,
+      0.1087,
+      0.0098
+    ],
+    [
+      0.752,
+      0.4854,
+      0.1087,
+      0.0107
+    ],
+    [
+      0.752,
+      0.5107,
+      0.1094,
+      0.2764
+    ]
+  ],
+  "date": "2026-12-04T00:20:21",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

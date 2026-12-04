@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/KilnBrick.png",
+  "source": "assets/phobos-chemistry/generated/upgrade-pieces-cutaway/upgrade-pieces-cutaway-1.png",
+  "source_sha256": "01b4c03480b7585b9eb5c186a452f6e58fe5d5a9793578b48c043d85064784fe",
+  "target_sha256": "fd2524a54a5aa1137bd8328c2c9c0490e631fdbaedc96876ef9f75e67e2eb01c",
+  "size": [
+    89,
+    456
+  ],
+  "square": 1,
+  "date": "2026-12-04T02:05:31",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

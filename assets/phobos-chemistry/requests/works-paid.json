@@ -18,7 +18,7 @@
   ],
   "art_plan": {
    "item": "the hydrogen cell, a 3 by 2 building; what moves and shines is drawn live by the game (docs/development/building-systems.md, BS11)",
-   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/HydrogenCell.png",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/HydrogenCell.png",
    "size": "a 3 by 2 building, about 400 px on its long side in game",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "an upgrade goes on the empty square, or over the part it changes",
@@ -47,7 +47,7 @@
   ],
   "art_plan": {
    "item": "the hydrogen cell's cutaway, shown large in its window; levels, heat, bubbles and flow are drawn live in its hollow spaces (BS9)",
-   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/HydrogenCell.png",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/HydrogenCell.png",
    "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
@@ -74,7 +74,7 @@
   ],
   "art_plan": {
    "item": "the air separator, a 3 by 2 building; what moves and shines is drawn live by the game (docs/development/building-systems.md, BS11)",
-   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AirSeparator.png",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AirSeparator.png",
    "size": "a 3 by 2 building, about 400 px on its long side in game",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "an upgrade goes on the empty square, or over the part it changes"
@@ -100,7 +100,7 @@
   ],
   "art_plan": {
    "item": "the air separator's cutaway, shown large in its window; levels, heat, bubbles and flow are drawn live in its hollow spaces (BS9)",
-   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/AirSeparator.png",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/AirSeparator.png",
    "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
@@ -127,7 +127,7 @@
   ],
   "art_plan": {
    "item": "the ammonia converter, a 3 by 3 building; what moves and shines is drawn live by the game (docs/development/building-systems.md, BS11)",
-   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AmmoniaConverter.png",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AmmoniaConverter.png",
    "size": "a 3 by 3 building, about 400 px on its long side in game",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "an upgrade goes on the empty square, or over the part it changes"
@@ -153,7 +153,7 @@
   ],
   "art_plan": {
    "item": "the ammonia converter's cutaway, shown large in its window; levels, heat, bubbles and flow are drawn live in its hollow spaces (BS9)",
-   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/AmmoniaConverter.png",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/AmmoniaConverter.png",
    "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
@@ -180,7 +180,7 @@
   ],
   "art_plan": {
    "item": "the urea works, a 3 by 3 building; what moves and shines is drawn live by the game (docs/development/building-systems.md, BS11)",
-   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/UreaWorks.png",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/UreaWorks.png",
    "size": "a 3 by 3 building, about 400 px on its long side in game",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "an upgrade goes on the empty square, or over the part it changes"
@@ -207,7 +207,7 @@
   ],
   "art_plan": {
    "item": "the urea works's cutaway, shown large in its window; levels, heat, bubbles and flow are drawn live in its hollow spaces (BS9)",
-   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/UreaWorks.png",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/UreaWorks.png",
    "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"

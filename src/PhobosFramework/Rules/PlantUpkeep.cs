@@ -29,6 +29,35 @@ public static class PlantGoodsRule
 }
 
 /// <summary>
+/// Keeping a plant well set (Framework 0.438.0, CH8): its adjustment is a part whose health is how well it is set, put right by somebody's head and not by materials.
+/// Every figure is authored.
+/// </summary>
+public static class PlantCareRule
+{
+    /// <summary>How well somebody who knows nothing sets it, what each level of the skill adds, and the least betterment worth the walk.</summary>
+    const double Unskilled = 0.75, PerLevel = 0.025, WorthIt = 0.05;
+    /// <summary>The setting below which the machine plainly wants somebody.</summary>
+    public const double LongLeft = 0.35;
+
+    /// <summary>How well it is set by somebody of this skill: perfectly from level 10.</summary>
+    public static double Set(int level) => Math.Min(1, Unskilled + PerLevel * Math.Max(0, level));
+
+    public static double After(double health, int level) => Math.Max(health, Set(level));
+
+    public static bool Betters(double health, int level) => Set(level) - health >= WorthIt;
+}
+
+/// <summary>
+/// How fast a plant's parts wear and its adjustment drifts, as the player set it (Framework 0.438.0).
+/// </summary>
+public static class PlantWearRule
+{
+    public static readonly double[] Paces = { 0.5, 1, 2 };
+
+    public static double Factor(bool on, double pace) => !on ? 0 : pace <= 0 || double.IsNaN(pace) ? 1 : Math.Min(pace, Paces[^1]);
+}
+
+/// <summary>
 /// Mending a plant's parts (Framework 0.426.0, BS5): a worn part takes the share of its materials it has lost, and a part that is changed whole, such as a catalyst,
 /// takes them all and gives some metal back. Every figure is authored.
 /// </summary>

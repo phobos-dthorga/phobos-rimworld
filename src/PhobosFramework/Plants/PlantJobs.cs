@@ -12,6 +12,7 @@ public static class PlantJobDefOf
     public static JobDef PhobosFramework_FeedPlant = null!;
     public static JobDef PhobosFramework_EmptyPlant = null!;
     public static JobDef PhobosFramework_LightPlant = null!;
+    public static JobDef PhobosFramework_TendPlant = null!;
 
     static PlantJobDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(PlantJobDefOf));
 }
@@ -52,6 +53,12 @@ public class WorkGiver_PhobosLightPlant : WorkGiver_PhobosPlant
 {
     protected override Job? JobAt(Pawn pawn, CompPhobosPlant comp, bool forced) =>
         !comp.Run!.WantsLighting() ? null : Hold(pawn, comp, PlantJobDefOf.PhobosFramework_LightPlant, forced);
+}
+
+/// <summary>Research work, before the bench: puts right a machine whose adjustment has drifted.</summary>
+public class WorkGiver_PhobosTendPlant : WorkGiver_PhobosPlant
+{
+    protected override Job? JobAt(Pawn pawn, CompPhobosPlant comp, bool forced) => comp.Tending.JobFor(pawn, forced);
 }
 
 /// <summary>Fetches one stack and puts it into the plant.</summary>
@@ -118,4 +125,38 @@ public class JobDriver_PhobosLightPlant : JobDriver_PhobosAtPlant
     protected override int Ticks => 240;
     protected override bool Wanted(CompPhobosPlant comp) => comp.Run!.WantsLighting();
     protected override void Do(CompPhobosPlant comp) => PlantHands.Light(comp);
+}
+
+/// <summary>Reads a machine's gauges and sets its valves and feeds right, at the colonist's research speed. Work begun and left is gone on with by whoever comes next.</summary>
+public class JobDriver_PhobosTendPlant : JobDriver
+{
+    /// <summary>Intellectual experience a tick, as the game's research gives.</summary>
+    const float LearnPerTick = 0.1f;
+
+    CompPhobosPlant? Comp => TargetA.Thing?.TryGetComp<CompPhobosPlant>();
+
+    public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(TargetA, job, 1, -1, null, errorOnFailed);
+
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+        this.FailOnBurningImmobile(TargetIndex.A);
+        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+        Toil tend = ToilMaker.MakeToil("PhobosTendPlant");
+        bool finished = false;
+        tend.tickIntervalAction = delta =>
+        {
+            if (Comp is not { Run: not null } comp) return;
+            tend.actor.rotationTracker.FaceTarget(TargetA);
+            tend.actor.skills?.Learn(SkillDefOf.Intellectual, LearnPerTick * delta);
+            if (!comp.Tending.Work(tend.actor, tend.actor.GetStatValue(StatDefOf.ResearchSpeed) * delta)) return;
+            finished = true;
+            ReadyForNextToil();
+        };
+        tend.FailOn(() => !finished && Comp?.Tending.WantedBy(pawn) != true);
+        tend.defaultCompleteMode = ToilCompleteMode.Never;
+        tend.WithProgressBar(TargetIndex.A, () => Comp?.Tending.Progress ?? 1f);
+        tend.activeSkill = () => SkillDefOf.Intellectual;
+        yield return tend;
+    }
 }

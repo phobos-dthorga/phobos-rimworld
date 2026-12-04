@@ -1,0 +1,38 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/UreaWorks.png",
+  "source": "assets/phobos-chemistry/generated/urea-works-cutaway/urea-works-cutaway-2-mended.png",
+  "source_sha256": "cbab1b401b839fd8e7213272e2af3d4b3a9a0342edb95daef8e709c64535e7da",
+  "target_sha256": "e4fc84d71c5c4c7dc3dd43cc0889afc81ebfcf53b1c0eb429207d9b981d873f5",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.2194,
+      0.1025,
+      0.0905,
+      0.6934
+    ],
+    [
+      0.4225,
+      0.4199,
+      0.0859,
+      0.3594
+    ],
+    [
+      0.6133,
+      0.626,
+      0.3047,
+      0.0693
+    ],
+    [
+      0.8516,
+      0.7656,
+      0.0762,
+      0.1289
+    ]
+  ],
+  "date": "2026-12-04T00:20:23",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

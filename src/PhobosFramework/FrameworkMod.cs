@@ -76,6 +76,11 @@ public class FrameworkSettings : ModSettings
     /// <summary>Opening the door on a starved, hot room can make it flare up (Gases/MapComponent_PhobosFlareUps). On by default: the owner's
     /// answer of 3 Dec 2026, over the same thing off by default, though it can badly burn whoever opens the door.</summary>
     public bool flareUps = true;
+    /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
+    /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
+    public bool plantPartsWear = true;
+    /// <summary>How fast, against what is written for each part (agent default: as written).</summary>
+    public float plantWearPace = 1f;
     /// <summary>"Seen in play" notes for testing (Framework 0.118.0; owner, 17 Nov 2026: off by default): Debug/SeenInPlay.cs.</summary>
     public bool noteSeenInPlay;
     /// <summary>With dev mode on, a message when a note stands for a test row still waiting (Framework 0.138.0; owner, 18 Nov 2026; off by
@@ -144,6 +149,8 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref keepOutOfBadAir, "PhobosFramework_KeepOutOfBadAir", true);
         Scribe_Values.Look(ref firesNeedAir, "PhobosFramework_FiresNeedAir", true);
         Scribe_Values.Look(ref flareUps, "PhobosFramework_FlareUps", true);
+        Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
+        Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit) setupSeen ??= new Dictionary<string, int>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) standbyPercent = Rules.StandbyPowerRule.ClampPercent(standbyPercent);
@@ -160,7 +167,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.436.0";
+    public const string ModVersion = "0.438.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -208,6 +215,8 @@ public class FrameworkMod : SettingsBookMod
                 Settings.rainSoaksFields = v;
                 Environment.RainSoakedFields.Apply();
             }, Defaults.rainSoaksFields);
+        Setup.SetupSettings.Tick("framework.plantPartsWear", this, () => "PhobosFramework_SettingPlantPartsWear".Translate(),
+            () => "PhobosFramework_SettingPlantPartsWearDesc".Translate(), () => Settings.plantPartsWear, v => Settings.plantPartsWear = v, Defaults.plantPartsWear);
         Setup.SetupSettings.Tick("framework.keepGameLogAlive", this, () => "PhobosFramework_SettingKeepGameLogAlive".Translate(),
             () => "PhobosFramework_SettingKeepGameLogAliveDesc".Translate(Rules.GameLogRule.MaxRevivals.Named("COUNT")),
             () => Settings.keepGameLogAlive, v => Settings.keepGameLogAlive = v, Defaults.keepGameLogAlive);
@@ -286,6 +295,8 @@ public class FrameworkMod : SettingsBookMod
     /// <summary>Every setting at its default, for the settings pages' changed marks and their reset.</summary>
     static readonly FrameworkSettings Defaults = new();
 
+    static readonly float[] PlantWearPaces = System.Array.ConvertAll(PlantWearRule.Paces, pace => (float)pace);
+
     protected override SettingsBook Book => SettingsPages;
 
     /// <summary>The settings window's pages (owner's choice of 20 Nov 2026: pages with search, docs/development/settings-pages.md).</summary>
@@ -334,6 +345,21 @@ public class FrameworkMod : SettingsBookMod
         }
         list.Check("PhobosFramework_SettingRecallInTime".Translate(), ref s.recallInTime, Defaults.recallInTime, "PhobosFramework_SettingRecallInTimeDesc".Translate());
         list.Check("PhobosFramework_SettingReclaimWrecks".Translate(), ref s.reclaimWrecks, Defaults.reclaimWrecks, "PhobosFramework_SettingReclaimWrecksDesc".Translate());
+
+        // Only where some mod brings such machines (D'thorga Chemistry).
+        if (DefDatabase<Plants.PhobosPlantDef>.DefCount > 0)
+        {
+            list.Section("PhobosFramework_SectionPlants".Translate());
+            list.Check("PhobosFramework_SettingPlantPartsWear".Translate(), ref s.plantPartsWear, Defaults.plantPartsWear, "PhobosFramework_SettingPlantPartsWearDesc".Translate());
+            if (s.plantPartsWear)
+            {
+                list.Indent();
+                list.Radio("PhobosFramework_SettingPlantWearPace".Translate(), ref s.plantWearPace, Defaults.plantWearPace, PlantWearPaces,
+                    pace => (pace < 1f ? "PhobosFramework_PlantWearSlow" : pace > 1f ? "PhobosFramework_PlantWearFast" : "PhobosFramework_PlantWearNormal").Translate(),
+                    null, "PhobosFramework_SettingPlantWearPaceDesc".Translate());
+                list.Outdent();
+            }
+        }
 
         list.Section("PhobosFramework_SectionStandby".Translate());
         if (Power.StandbyKinds.OtherModActive != null) list.Note("PhobosFramework_StandbyOtherMod".Translate(Power.StandbyKinds.OtherModActive.Named("MOD")));

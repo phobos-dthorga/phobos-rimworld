@@ -304,6 +304,11 @@ public override void ReceiveCompSignal(string signal)
 `modExtensions` adds its `cells` to the allowance of a service yard it stands beside; `required` marks the kind a yard cannot be without
 (our dyno bay).
 
+## Machines that work by real chemistry (Framework 0.438.0)
+
+A building of yours may have vessels, heat, reactions, parts that wear, gas pipes and a window that shows it cut open, all from XML. The code is here and the data is D'thorga
+Chemistry's: [D'thorga Chemistry for modders](modding/chemistry.md) shows how.
+
 ## Linking like another building (Framework 0.257.0)
 
 Many mods add their bedside facilities to the game's hospital bed by its name, so a new bed built on it misses them all. Give your

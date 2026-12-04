@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/FlueHeater.png",
+  "source": "assets/phobos-chemistry/generated/upgrade-pieces-map/upgrade-pieces-map-2.png",
+  "source_sha256": "ca52a6029f9a599379ef95300765563490ff0dc040bcc85475686cbb18575cd3",
+  "target_sha256": "3437f4d601691a935cf26a7cc9d1e44f078cb57e2ff2ba678494e17d0b500392",
+  "size": [
+    132,
+    160
+  ],
+  "square": 2,
+  "date": "2026-12-04T02:05:30",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

@@ -79,12 +79,12 @@ combine harvester cuts it, row by row by themselves, emptying its grain into a c
    zone, not paddocks alone** on, every growing zone has one.
 2. **Get a soil test kit**: make one at a drug lab or machining table, or buy one from a bulk goods trader. One does about twenty tests. Press **Test the soil**.
 3. **If it is sour, press Lime the soil.** Growers spread quicklime and test again every 15 days. About 10 kg does a hundred squares. Burn it from limestone blocks at a fuelled
-   smithy or an electric smelter, or buy it. Wet country is sour; dry country never needs it.
+   smithy or an electric smelter, or a lot of it in [D'thorga Chemistry's lime kiln](chemistry.md#burning-lime), or buy it. Wet country is sour; dry country never needs it.
 4. **Press Feed the crop.** Growers spread once half of the field is up. The ticks on the Soil tab say which goods they may use:
 
 | Goods | What it feeds | Good to know |
 | --- | --- | --- |
-| **Urea** (bought) | Nitrogen, at once | 20 kg feeds a thousand squares of rice. Rain washes away what is left over, and it slowly sours the soil |
+| **Urea** (bought, or [made from air and water](chemistry.md#making-fertiliser) with D'thorga Chemistry) | Nitrogen, at once | 20 kg feeds a thousand squares of rice. Rain washes away what is left over, and it slowly sours the soil |
 | **Potash** (from wood, at a stove) | Potassium | It stays until a crop takes it, and sweetens a little |
 | **Biosolids** (Dubs Bad Hygiene) | Nitrogen slowly, plenty of phosphorus, and humus | Dubs' own work spreads them, and its faster growth still counts. Humus holds on to nitrogen |
 
@@ -97,6 +97,6 @@ into the field instead. Only straw is chopped: a second product people can eat i
 
 ## Tested in game
 
-The owner has not yet passed anything in this chapter ([the test list](../development/in-game-test-pass.md)).
+The owner has not yet passed anything in this chapter ([the test list](../development/in-game-test-pass.md); field care is rows 1251 to 1253).
 
 Everything in this chapter is not yet tested in game.

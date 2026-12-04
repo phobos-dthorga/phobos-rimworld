@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- With Dubs Bad Hygiene the hydrogen cell takes its water from the plumbing in place of its own shallow well, as our oxygen electrolyser does. It splits about ten litres a day. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_HydrogenCell"]/wells</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_HydrogenCell"]/description</xpath>
+    <value>
+      <description>A stack of metal plates in hot lye. A strong current parts water into hydrogen, which goes down the pipe, and oxygen, which goes into the air. It takes its water from the plumbing it is joined to. Give it all the power you can spare: it sets the pace of the whole works.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_HydrogenCell"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPlantWater">
+        <vessel>water</vessel>
+        <substance>PhobosMatter_Water</substance>
+      </li>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+    </value>
+  </Operation>
+</Patch>

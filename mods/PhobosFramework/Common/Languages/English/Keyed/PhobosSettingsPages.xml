@@ -28,6 +28,7 @@
   <PhobosFramework_SectionGases>Gases</PhobosFramework_SectionGases>
   <PhobosFramework_SectionBuildCosts>What things are built from</PhobosFramework_SectionBuildCosts>
   <PhobosFramework_SectionTopUp>Topping up</PhobosFramework_SectionTopUp>
+  <PhobosFramework_SectionPlants>Machines with working parts</PhobosFramework_SectionPlants>
   <PhobosFramework_SectionSound>Sound</PhobosFramework_SectionSound>
   <PhobosFramework_SectionDeveloper>Developer (shown in dev mode only)</PhobosFramework_SectionDeveloper>
   <PhobosFramework_SectionSetup>Setup</PhobosFramework_SectionSetup>

@@ -73,8 +73,17 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     public CompProperties_PhobosPlant Props => (CompProperties_PhobosPlant)props;
     /// <summary>The mending of its parts.</summary>
     public readonly PlantMending Mending;
+    /// <summary>The seeing to its adjustment.</summary>
+    public readonly PlantTending Tending;
 
-    public CompPhobosPlant() => Mending = new PlantMending(this);
+    public CompPhobosPlant()
+    {
+        Mending = new PlantMending(this);
+        Tending = new PlantTending(this);
+    }
+
+    /// <summary>How fast parts wear, as the player has it (Framework 0.438.0).</summary>
+    static double WearFactor => PlantWearRule.Factor(FrameworkMod.Settings.plantPartsWear, FrameworkMod.Settings.plantWearPace);
 
     /// <summary>The plant at work, or null where its Def is wrong (the log says how at startup).</summary>
     public PlantRun? Run
@@ -118,6 +127,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         PhobosGasDef? now = GasAt(Ports[0]);
         if (now == held) return false;
         held = now;
+        if (now != null && Seen.Wants("framework.gas-holder", parent, "takes a gas")) Seen.Note("framework.gas-holder", parent, now.label, "takes a gas");
         return true;
     }
 
@@ -131,6 +141,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         }
         plant.Touch();
         sounds?.Moment(PlantSoundKind.LetOut);
+        Seen.Note("framework.gas-holder", parent, null, "let out");
         if (parent.Spawned && HeldGasChanged()) parent.Map.GetComponent<MapComponent_PhobosGasPipes>().GasChanged();
     }
 
@@ -244,6 +255,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         {
             if (hasPower || well.unpowered) plant.Put(plant.Spec.Vessel(well.vessel), plant.SubstanceOf(well.substance), well.kilogramsPerDay * hours / 24);
         }
+        plant.WearFactor = WearFactor;
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
         if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
@@ -256,11 +268,11 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (glower is { } light && light.Glows != Shines) light.UpdateLit(parent.Map);
     }
 
-    /// <summary>A blow to the building lands on one of its parts; a catalyst is safe in its vessel.</summary>
+    /// <summary>A blow to the building lands on one of its parts; a catalyst is safe in its vessel. Where parts do not wear, blows spare them too.</summary>
     public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
     {
         base.PostPostApplyDamage(dinfo, totalDamageDealt);
-        if (totalDamageDealt <= 0f || dinfo.Def == DamageDefOf.Deterioration || Run is not { } plant) return;
+        if (totalDamageDealt <= 0f || dinfo.Def == DamageDefOf.Deterioration || !FrameworkMod.Settings.plantPartsWear || Run is not { } plant) return;
         List<PartSpec> parts = plant.Spec.parts;
         int hit = Rand.Range(0, parts.Count);
         if (parts.Count > 0 && parts[hit].catalyst == "") plant.SetHealth(hit, PlantMendRule.AfterHit(plant.HealthOf(hit), totalDamageDealt, parent.MaxHitPoints));
@@ -314,7 +326,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
             return reading >= 0 && line.Stage < spec.readings[reading].stages.Count ? spec.readings[reading].stages[line.Stage].entered : null;
         }
         int part = spec.Part(line.Key);
-        return part < 0 ? null : "PhobosPlant_LogMended".Translate(spec.parts[part].label.Named("PART")).Resolve();
+        return part < 0 ? null : (Tending.Is(line.Key) ? "PhobosPlant_LogTended" : "PhobosPlant_LogMended").Translate(spec.parts[part].label.Named("PART")).Resolve();
     }
 
     public override void PostPrintOnto(SectionLayer layer)
@@ -388,6 +400,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         }
         if (plant.WantsLighting()) text.AppendLine("PhobosPlant_WantsLighting".Translate().Resolve());
         if (Mending.InspectLine() is { } mending) text.AppendLine(mending);
+        if (Tending.InspectLine() is { } tending) text.AppendLine(tending);
         if (parent.Spawned && Ports.Count > 0)
         {
             MapComponent_PhobosGasPipes pipes = parent.Map.GetComponent<MapComponent_PhobosGasPipes>();
@@ -414,6 +427,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         Scribe_Collections.Look(ref switched, "PhobosPlant_switched", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) switched ??= new List<string>();
         Mending.ExposeData();
+        Tending.ExposeData();
         List<string>? log = Scribe.mode == LoadSaveMode.Saving ? Log.Write() : null;
         Scribe_Collections.Look(ref log, "PhobosPlant_log", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.LoadingVars && log != null) Log.Read(log);

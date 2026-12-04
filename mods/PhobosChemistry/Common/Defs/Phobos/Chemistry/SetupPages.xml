@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The setup wizard's page for this mod (docs/development/first-load-setup-wizard.md). Raise version when its choices change, so players see it again. -->
+  <Phobos.Framework.Setup.PhobosSetupPageDef>
+    <defName>PhobosSetup_Chemistry</defName>
+    <label>D'thorga Chemistry</label>
+    <description>A fertiliser works: a lime kiln that needs no electricity, and four machines that make urea out of water, air and the kiln's gas. Each is worked out from the real chemistry, and you can look inside and watch.</description>
+    <order>45</order>
+    <version>1</version>
+    <otherMods>With D'thorga Farming, quicklime and urea go on your fields. With Dubs Bad Hygiene, the hydrogen cell takes its water from the plumbing.</otherMods>
+    <settings>
+      <li>framework.plantPartsWear</li>
+    </settings>
+    <moreSettings>How fast the parts wear is in Options &gt; Mod settings &gt; D'thorga Framework, on the General page.</moreSettings>
+    <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/chemistry.md</guideUrl>
+  </Phobos.Framework.Setup.PhobosSetupPageDef>
+</Defs>

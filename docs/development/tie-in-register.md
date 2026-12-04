@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **102 tie-in folders across eight mods** (recounted 3 Dec 2026: Vehicles 32, Patches 29, Factory Additions 16, Framework 10,
-  Medical 7, Farming 1, Radio Framework 6, Water Tap 1; 123 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **103 tie-in folders across nine mods** (recounted 4 Dec 2026: Vehicles 32, Patches 29, Factory Additions 16, Framework 10,
+  Medical 7, Farming 1, Chemistry 1, Radio Framework 6, Water Tap 1; 124 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -110,6 +110,16 @@ All XML; the code is in the Framework.
 | Other mod (packageId) | What the tie-in does | Where |
 | --- | --- | --- |
 | Combat Extended (`ceteam.combatextended`) | The combine's armour in Combat Extended's figures (2 mm, 4 MPa; farm machines stop no bullet) | `Mods/CombatExtended` |
+
+## D'thorga Chemistry
+
+The mod needs D'thorga Framework alone. Its code is there.
+
+| With | What it does | Where |
+| --- | --- | --- |
+| Dubs Bad Hygiene | The hydrogen cell takes its water from the plumbing in place of its own shallow well, as Medical's oxygen electrolyser does: about ten litres a day. In Dubs' lite mode, which has no plumbing, it keeps a well | `Mods/DubsBadHygiene`; `PlantWater.cs` in `src/PhobosFramework.Hygiene` |
+
+**With D'thorga Farming** nothing switches on: quicklime and urea are D'thorga Framework's goods, and Farming spreads them whoever made them.
 
 ## D'thorga Factory Additions
 

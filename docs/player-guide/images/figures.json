@@ -6,9 +6,24 @@
     "parts": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Vehicles/Parts/",
     "med": "mods/PhobosMedical/Common/Textures/Phobos/",
     "rad": "mods/PhobosMedical/Mods/Rimatomics/Textures/Phobos/Medical/Protection/",
-    "radio": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/"
+    "radio": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/",
+    "chem": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/"
   },
   "figures": [
+    {
+      "name": "chemistry-machines",
+      "kind": "layers",
+      "pixelsPerCell": 72,
+      "columns": 3,
+      "items": [
+        {"label": "Lime kiln (3 x 3)", "cells": [3.3, 3.3], "layers": ["chem:Things/LimeKiln.png"]},
+        {"label": "Hydrogen cell (3 x 2)", "cells": [3.26, 2.17], "layers": ["chem:Things/HydrogenCell.png"]},
+        {"label": "Air separator (3 x 2)", "cells": [3.27, 2.18], "layers": ["chem:Things/AirSeparator.png"]},
+        {"label": "Ammonia converter (3 x 3)", "cells": [3.3, 3.3], "layers": ["chem:Things/AmmoniaConverter.png"]},
+        {"label": "Urea works (3 x 3)", "cells": [3.45, 3.45], "layers": ["chem:Things/UreaWorks.png"]},
+        {"label": "Gas holder (3 x 3)", "cells": [3.36, 3.36], "layers": ["chem:Things/GasHolder.png"]}
+      ]
+    },
     {
       "name": "vehicles-family",
       "kind": "layers",

@@ -18,7 +18,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import art_paths  # noqa: E402
 
-OUT = ROOT / 'mods-in-progress' / 'PhobosChemistry' / 'Common' / 'Textures' / 'Phobos' / 'Chemistry'
+OUT = ROOT / 'mods' / 'PhobosChemistry' / 'Common' / 'Textures' / 'Phobos' / 'Chemistry'
 PIECES = ROOT / 'mods' / 'PhobosFramework' / 'Common' / 'Textures' / 'Phobos' / 'Plants'
 TILE, S = 128, 4
 EDGE = TILE // 8  # The game shows a tile from an eighth to seven eighths.

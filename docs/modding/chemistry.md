@@ -1,0 +1,172 @@
+# D'thorga Chemistry for modders
+
+How your own mod can add substances, reactions and whole machines that are worked out by real chemistry. Players start at [the mod's
+README](../../mods/PhobosChemistry/README.md) and [the player guide](../player-guide/chemistry.md). **Not yet tested in game.**
+
+**All of the code is in D'thorga Framework**, and D'thorga Chemistry is data. A mod of yours needs only the Framework to make a machine of its own kind, and Chemistry as well to
+use its substances or join its pipes. Every field of every class is on the reference site's [XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page.
+
+## Read this first (gotchas)
+
+- **Everything wrong is said when the game starts**, as red config errors with the Def's name: a reaction whose atoms do not balance, a port on no vessel, a part nobody can
+  mend. Read the log once before testing.
+- **Never write a heat of reaction, a yield or a ceiling.** They are worked out from the substances' own figures. If yours comes out wrong, a substance's figure is wrong.
+- **A shipped name never changes.** Saves hold a substance's defName and the keys of vessels, parts, controls and readings.
+- **Every figure says where it comes from** (`source`), or the Def is an error. "authored" is a fair answer.
+- **Temperatures are written in °C**; only a substance's `heat` ranges are in kelvin, as the NIST WebBook prints them.
+- **The plant ticks by itself**: it is looked at once every 250 ticks, whatever the building's `tickerType`.
+- **All that can come along a pipe must be in the plant's `substances`**, argon with the nitrogen, or the port is an error.
+
+## The pieces
+
+| Def or class (`Phobos.Framework.Plants.`) | What it is |
+| --- | --- |
+| `PhobosSubstanceDef` | One state of one compound: formula, heat and entropy of forming, heat capacity, density. Water and steam are two |
+| `PhobosReactionDef` | What goes in, what comes out, how fast at one heat, and how that changes with heat |
+| `PhobosPlantDef` | One building's works: vessels, devices, parts, controls, readings, and its window, map looks, sounds, ports, hatches and services |
+| `CompProperties_PhobosPlant` | On the building: names its plant. Uses the building's own power comp, switch and upgrades where it has them |
+| `PhobosGasDef` | One gas our pipes carry: its colour, and all that may come along in it |
+| `PhobosPlantChangesExtension` | On a `PhobosBuildingUpgradeDef`: which figures of which plants it changes while fitted |
+| `CompProperties_PhobosPlantWater` (`Phobos.Framework.Hygiene.`) | With Dubs Bad Hygiene: fills one store from the plumbing |
+
+## A reaction
+
+From `mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/Reactions.xml`:
+
+```xml
+<Phobos.Framework.Plants.PhobosReactionDef>
+  <defName>PhobosReaction_LimeBurning</defName>
+  <label>burning lime</label>
+  <source>Silcox's law, by the review of Stanmore and Gilot, ...</source>
+  <figures>
+    <uses><li><substance>PhobosMatter_Limestone</substance></li></uses>
+    <makes>
+      <li><substance>PhobosMatter_Quicklime</substance></li>
+      <li><substance>PhobosMatter_CarbonDioxide</substance></li>
+    </makes>
+    <basis>Moles</basis>             <!-- the rate is for each mole of what is used up -->
+    <rate>1.2</rate>                 <!-- moles of reaction an hour, at rateCelsius and 1 bar -->
+    <rateCelsius>900</rateCelsius>
+    <activationKj>33.4</activationKj>
+    <rateOfReverse>true</rateOfReverse>
+  </figures>
+</Phobos.Framework.Plants.PhobosReactionDef>
+```
+
+An `<amount>` beside a substance is its number in the equation (1 when left out). `leansOn` gives the power of each pressure its speed follows; `blockedBy` names what poisons its
+catalyst.
+
+## A machine
+
+A sketch, not shipped XML: an electric kiln, the smallest whole plant there is.
+
+```xml
+<Phobos.Framework.Plants.PhobosPlantDef>
+  <defName>YourMod_Plant_ElectricKiln</defName>
+  <label>electric kiln</label>
+  <plant>
+    <substances>
+      <li>PhobosMatter_Limestone</li><li>PhobosMatter_Quicklime</li><li>PhobosMatter_CarbonDioxide</li>
+      <li>PhobosMatter_Nitrogen</li><li>PhobosMatter_Oxygen</li>
+    </substances>
+    <reactions><li>PhobosReaction_LimeBurning</li></reactions>
+    <vessels>
+      <li><key>stone</key><label>hopper</label><store>true</store><room>1000</room></li>   <!-- a store: at the weather's heat, nothing reacts -->
+      <li><key>lime</key><label>lime bin</label><store>true</store><room>1000</room></li>
+      <li><key>shaft</key><label>shaft</label><litres>60</litres><wallKj>35</wallKj></li>
+    </vessels>
+    <devices>
+      <li><key>heater</key><kind>Heater</kind><to>shaft</to><rating>3</rating><setCelsius>950</setCelsius></li>
+      <li><key>lining</key><kind>Wall</kind><from>shaft</from><rating>0.0007</rating></li>
+      <li><key>charge</key><kind>Mover</kind><from>stone</from><to>shaft</to><rating>30</rating><mostMoles>60</mostMoles>
+          <only><li>PhobosMatter_Limestone</li></only></li>
+      <li><key>draw</key><kind>Mover</kind><from>shaft</from><to>lime</to><rating>20</rating><leastMoles>30</leastMoles>
+          <only><li>PhobosMatter_Quicklime</li></only></li>
+      <li><key>relief</key><kind>Valve</kind><from>shaft</from><rating>200</rating><opensAtBar>1.15</opensAtBar></li>
+    </devices>
+    <parts>
+      <li><key>heater</key><label>heating coils</label><wear><perDay>0.01</perDay><device>heater</device></wear>
+          <does><li><at>heater</at><figure>Rating</figure></li></does></li>
+    </parts>
+    <readings>
+      <li><key>shaft</key><label>shaft</label><kind>Celsius</kind><vessel>shaft</vessel><most>1200</most></li>
+    </readings>
+  </plant>
+  <hatches>
+    <li><vessel>stone</vessel><substance>PhobosMatter_Limestone</substance><goods><li><thing>BlocksLimestone</thing></li></goods></li>
+    <li><vessel>lime</vessel><substance>PhobosMatter_Quicklime</substance><gives>true</gives><goods><li><thing>PhobosQuicklime</thing></li></goods></li>
+  </hatches>
+  <services>
+    <li><part>heater</part><costList><Steel>20</Steel></costList><work>1200</work><constructionSkill>5</constructionSkill></li>
+  </services>
+</Phobos.Framework.Plants.PhobosPlantDef>
+```
+
+On the building:
+
+```xml
+<li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>YourMod_Plant_ElectricKiln</plant></li>
+```
+
+- **With no `<view>` the window has its figures alone.** The kiln's `<view>` shows the rest: a painting with clear spaces, and layers laid behind it by their place in its pixels.
+- **A `from` or `to` left empty is the open air**, as the relief's `to` is.
+- **`parts`**: what a part `does` multiplies a figure, from `sound` (1) at health `from` (0.6) to `failed` (0) at health `to` (0.05). Never write what a worn part costs: it follows.
+- **`controls`** are rows of buttons. An option with `<off>true</off>` means the machine is meant to stand still, so nobody is called about it.
+
+## Looking after it
+
+- **`services`**: what mending each part takes. `whole` for what is changed and never mended; `coolVessel` for a part in the heat.
+- **`care`** names one part that is an adjustment and no piece of metal: researchers put it right, with no materials. It needs no service.
+
+```xml
+<care><part>adjustment</part></care>   <!-- work 1500 and askBelow 0.7 when left out -->
+```
+
+- **The player may stop all wear** (D'thorga Framework's settings). Nothing in your XML need know.
+
+## An upgrade
+
+On a `Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef` ([building upgrades](../framework-modding.md#building-upgrades)):
+
+```xml
+<li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+  <plants><li>PhobosPlant_HydrogenCell</li></plants>
+  <changes>
+    <li><at>stack</at><figure>Rating</figure><times>2</times></li>
+    <li><at>cooler</at><figure>Rating</figure><times>2</times></li>
+  </changes>
+</li>
+```
+
+All that `set` a figure come first, and then all that multiply it.
+
+## Pipes
+
+- **A port** joins one store to a pipe: `vessel`, `gas`, `role` (`Gives`, `Takes` or `Holds`), the `cell` of the building counted from its middle, and the `side` it looks out at.
+  `flange` draws a short leg where the painting's flange is off the middle of that cell.
+- **Show the marks while it is placed**: give the building the place worker `Phobos.Framework.Plants.PlaceWorker_PhobosPlantPorts`.
+- **A gas of your own** is a `PhobosGasDef`. It goes down the same pipes.
+
+## Water from Dubs' plumbing
+
+In a folder that loads only with Dubs Bad Hygiene, as `mods/PhobosChemistry/Mods/DubsBadHygiene` does: take the plant's `wells` away, and add to the building
+
+```xml
+<li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPlantWater">
+  <vessel>water</vessel>
+  <substance>PhobosMatter_Water</substance>
+</li>
+<li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+```
+
+## Looking at it with the game closed
+
+- `dotnet test tests/PhobosFramework.Rules.Tests` reads every plant under `mods/`, runs it, and holds it to losing no atom and no joule.
+- `python scripts/art/draw_plant_view.py PAINTING PLANT OUT` draws its window as the game would.
+
+---
+
+## Checks done
+
+What each version was checked by is in [the changelog](../../mods/PhobosChemistry/CHANGELOG.md), and how the sums work, with their sources, in
+[building systems](../development/building-systems.md). **Nothing is tested in game yet.**

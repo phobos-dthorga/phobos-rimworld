@@ -64,7 +64,11 @@ public sealed class PlantSounds
     /// <summary>The electricity has gone: what needs it falls silent at once, not at the next look. Switched off by hand, it only stops.</summary>
     public void PowerLost()
     {
-        if (run.PoweredWork() && parent.GetComp<CompFlickable>() is not { SwitchIsOn: false }) Moment(PlantSoundKind.Trips);
+        if (run.PoweredWork() && parent.GetComp<CompFlickable>() is not { SwitchIsOn: false })
+        {
+            Moment(PlantSoundKind.Trips);
+            Seen.Note("framework.plant-power-lost", parent);
+        }
         for (int i = 0; i < going.Length; i++)
         {
             if (run.StopsWithPower(i)) going[i]?.End();

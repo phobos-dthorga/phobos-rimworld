@@ -6,6 +6,7 @@ changelog.
 
 | Mod | Page |
 | --- | --- |
+| D'thorga Chemistry | [PhobosChemistry/page.bbcode](PhobosChemistry/page.bbcode) |
 | D'thorga Factory Additions | [PhobosFactoryAdditions/page.bbcode](PhobosFactoryAdditions/page.bbcode) |
 | D'thorga Farming | [PhobosFarming/page.bbcode](PhobosFarming/page.bbcode) |
 | D'thorga Framework | [PhobosFramework/page.bbcode](PhobosFramework/page.bbcode) |

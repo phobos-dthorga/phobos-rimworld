@@ -35,6 +35,8 @@ public static class ShippedPlants
     public static readonly Dictionary<string, List<(string vessel, string substance, bool gives)>> Hatches = new();
     /// <summary>For each plant, the parts that can be mended and the vessel each waits for to cool, or none.</summary>
     public static readonly Dictionary<string, List<(string part, string cools, bool whole)>> Services = new();
+    /// <summary>For each plant that needs a head for it, the part that is its adjustment.</summary>
+    public static readonly Dictionary<string, string> Cares = new();
     /// <summary>For each upgrade, the plants it fits and what it changes.</summary>
     public static readonly Dictionary<string, (List<string> plants, List<PlantChange> changes)> Upgrades = new();
     /// <summary>What each named Def says its figures come from.</summary>
@@ -77,6 +79,7 @@ public static class ShippedPlants
                 if (def.Element("view") is { } view) Views[name] = Read<PlantViewSpec>(view);
                 if (def.Element("map") is { } map) Maps[name] = Read<PlantMapSpec>(map);
                 Sound(name, def);
+                if (def.Element("care")?.Element("part") is { } care) Cares[name] = care.Value;
                 break;
             case "SoundDef":
                 SoundDefs.Add(name);
@@ -142,6 +145,12 @@ public static class ShippedPlants
             default:
                 throw new InvalidOperationException("nobody has said how to feed " + plant);
         }
+    }
+
+    /// <summary>Somebody who knows their work sees to its adjustment, where it has one.</summary>
+    public static void Tend(PlantRun run)
+    {
+        if (Cares.GetValueOrDefault(Plants.First(plant => plant.Value == run.Spec).Key) is { } part) run.SetHealth(run.Spec.Part(part), PlantCareRule.After(run.HealthOf(run.Spec.Part(part)), 10));
     }
 
     static T Read<T>(XElement element) => (T)Read(typeof(T), element);
