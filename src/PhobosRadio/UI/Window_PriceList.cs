@@ -23,7 +23,7 @@ public sealed class Window_PriceList : Window
     const float NameWide = 250f, TownWide = 122f, RowHigh = 34f, HeadHigh = 78f;
     static readonly Color Soft = new(0.74f, 0.77f, 0.79f), RowFill = new(1f, 1f, 1f, 0.03f);
 
-    sealed record Row(ThingDef Thing, int Have, PriceLine?[] Lines, int Best);
+    sealed record Row(ThingDef Thing, int Have, PriceLine?[] Lines, int Best, PriceTurn[] Turns);
 
     readonly Map home;
     readonly QuickSearchWidget search = new();
@@ -33,6 +33,9 @@ public sealed class Window_PriceList : Window
     int readTick = -99999, version = -1;
     string searched = "";
     Vector2 scroll;
+    /// <summary>The thing whose earlier lists are shown below (Radio 0.216.0); null for none.</summary>
+    ThingDef? picked;
+    readonly PricePastView pastView = new();
 
     Window_PriceList(Map home)
     {
@@ -76,7 +79,8 @@ public sealed class Window_PriceList : Window
         {
             if (looked.Length > 0 && thing.label.IndexOf(looked, StringComparison.CurrentCultureIgnoreCase) < 0) continue;
             PriceLine?[] lines = towns.Select(sheet => sheet.Lines(buying).Find(line => line.thing == thing)).ToArray();
-            rows.Add(new Row(thing, HomeReports.InStore(home, thing), lines, AskedRule.Best(lines.Select(static line => line?.price ?? 0f).ToList(), buying)));
+            rows.Add(new Row(thing, HomeReports.InStore(home, thing), lines, AskedRule.Best(lines.Select(static line => line?.price ?? 0f).ToList(), buying),
+                towns.Select(sheet => TownPrices.PastOf(sheet.town!, buying)?.Turn(thing.defName) ?? PriceTurn.Same).ToArray()));
         }
         // What can be compared first, and of that by name.
         rows.SortBy(static row => -row.Lines.Count(static line => line != null), static row => row.Thing.label);
@@ -108,8 +112,15 @@ public sealed class Window_PriceList : Window
         Side(false, "PhobosRadioAsk_SidePay".Translate().Resolve(), "PhobosRadioAsk_SidePayTip".Translate().Resolve());
         search.OnGUI(new Rect(inRect.xMax - 220f, y, 220f, QuickSearchWidget.WidgetHeight), () => readTick = -99999);
         y += 34f;
-        var body = new Rect(inRect.x, y, inRect.width, inRect.yMax - CloseButSize.y - 34f - y);
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(inRect.x, body.yMax + 4f, inRect.width, 20f), "PhobosRadioAsk_PriceListFoot".Translate());
+        float below = picked != null ? PricePastView.Height + 6f : 0f;
+        var body = new Rect(inRect.x, y, inRect.width, inRect.yMax - CloseButSize.y - 34f - y - below);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(inRect.x, body.yMax + below + 4f, inRect.width, 20f), "PhobosRadioAsk_PriceListFoot".Translate());
+        if (picked is { } thing)
+        {
+            var past = new Rect(inRect.x, body.yMax + 6f, inRect.width, PricePastView.Height);
+            pastView.Draw(past, thing, buying, towns);
+            if (Widgets.CloseButtonFor(past)) picked = null;
+        }
         if (towns.Count == 0)
         {
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, Soft)) Widgets.Label(body.ContractedBy(40f), "PhobosRadioAsk_PriceListEmpty".Translate());
@@ -155,17 +166,20 @@ public sealed class Window_PriceList : Window
         }
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, old ? PhobosWidgets.Caution : Soft))
             Widgets.Label(new Rect(rect.x + 5f, rect.y + 54f, rect.width - 8f, 18f), (old ? "PhobosRadioAsk_TownOld" : "PhobosRadioAsk_TownAge").Translate(age.Named("TIME")));
-        if (Mouse.IsOver(rect)) TooltipHandler.TipRegion(rect, (old ? "PhobosRadioAsk_TownOldTip" : "PhobosRadioAsk_TownTip").Translate(town.LabelCap.Named("TOWN"), age.Named("TIME")));
+        if (Mouse.IsOver(rect)) TooltipHandler.TipRegion(rect, (old ? "PhobosRadioAsk_TownOldTip" : "PhobosRadioAsk_TownTip").Translate(town.LabelCap.Named("TOWN"), age.Named("TIME")) + SilverSoFar(town));
         if (Widgets.ButtonInvisible(rect)) CameraJumper.TryJumpAndSelect(town);
     }
 
     void Thing(Rect rect, Row row)
     {
         Widgets.DrawBoxSolid(rect, RowFill);
+        if (row.Thing == picked) Widgets.DrawHighlightSelected(rect);
+        Widgets.DrawHighlightIfMouseover(rect);
         Widgets.DefIcon(new Rect(rect.x + 4f, rect.y + 3f, 26f, 26f), row.Thing);
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(rect.x + 36f, rect.y - 1f, rect.width - 40f, 22f), row.Thing.LabelCap.Resolve().Truncate(rect.width - 42f));
         using (new TextBlock(GameFont.Tiny, TextAnchor.LowerLeft, Soft)) Widgets.Label(new Rect(rect.x + 36f, rect.yMax - 17f, rect.width - 40f, 18f), "PhobosRadioAsk_YouHave".Translate(row.Have.ToString("N0").Named("COUNT")));
-        if (Mouse.IsOver(rect)) TooltipHandler.TipRegion(rect, row.Thing.DescriptionDetailed);
+        if (Mouse.IsOver(rect)) TooltipHandler.TipRegion(rect, row.Thing.DescriptionDetailed + "\n\n" + "PhobosRadioPast_PickTip".Translate().Resolve());
+        if (Widgets.ButtonInvisible(rect)) picked = picked == row.Thing ? null : row.Thing;
     }
 
     void Cell(Rect rect, Row row, int town)
@@ -176,10 +190,27 @@ public sealed class Window_PriceList : Window
         using (new TextBlock(GameFont.Small, TextAnchor.UpperCenter, old ? Soft : best ? PhobosWidgets.Good : Color.white)) Widgets.Label(new Rect(rect.x, rect.y - 1f, rect.width, 22f), best ? "<b>" + price + "</b>" : price);
         if (buying)
             using (new TextBlock(GameFont.Tiny, TextAnchor.LowerCenter, Soft)) Widgets.Label(new Rect(rect.x, rect.yMax - 17f, rect.width, 18f), "x" + line.count.ToString("N0"));
+        Turned(rect, row.Turns[town]);
         if (!best) return;
         GUI.color = PhobosWidgets.Good;
         Widgets.DrawBox(rect);
         GUI.color = Color.white;
         TooltipHandler.TipRegion(rect, (buying ? "PhobosRadioAsk_BestBuyTip" : "PhobosRadioAsk_BestSellTip").Translate());
+    }
+
+    /// <summary>The silver a town had on each list so far, the last first.</summary>
+    static string SilverSoFar(Settlement town) => TownPrices.PastOf(town, buying: true) is { Lists.Count: > 1 } past
+        ? "\n\n" + "PhobosRadioPast_Silver".Translate(string.Join(", ", past.Lists.Reverse().Select(static list => list.Price.ToString("N0"))).Named("SILVER")).Resolve() : "";
+
+    /// <summary>An arrow where a price is well off what it was on the lists before, green where that is good for the colony (Radio 0.216.0).</summary>
+    void Turned(Rect rect, PriceTurn turn)
+    {
+        if (turn == PriceTurn.Same) return;
+        bool up = turn == PriceTurn.Dearer;
+        var mark = new Rect(rect.xMax - 17f, rect.y + 3f, 13f, 13f);
+        GUI.color = up == buying ? PhobosWidgets.Caution : PhobosWidgets.Good;
+        GUI.DrawTexture(mark, up ? TexButton.ReorderUp : TexButton.ReorderDown);
+        GUI.color = Color.white;
+        TooltipHandler.TipRegion(mark.ExpandedBy(4f), (up ? "PhobosRadioPast_Dearer" : "PhobosRadioPast_Cheaper").Translate());
     }
 }

@@ -69,6 +69,8 @@ public static class TownPrices
     const int MostLines = 40, MostPriced = 70;
 
     static List<PriceSheet> sheets = new();
+    /// <summary>Each town's earlier lists (Radio 0.216.0; docs/development/history-views.md, HV5), by its number with "s" for what it sells or "p" for what it pays.</summary>
+    static Dictionary<string, PricePast> past = new();
 
     public static IReadOnlyList<PriceSheet> Sheets => sheets;
     public static int Version { get; private set; }
@@ -76,6 +78,7 @@ public static class TownPrices
     public static void Clear()
     {
         sheets = new List<PriceSheet>();
+        past = new Dictionary<string, PricePast>();
         Version++;
     }
 
@@ -83,9 +86,13 @@ public static class TownPrices
     {
         if (Scribe.mode == LoadSaveMode.Saving) sheets.RemoveAll(static sheet => sheet.town is not { Destroyed: false });
         Scribe_Collections.Look(ref sheets, "PhobosRadioPriceSheets", LookMode.Deep);
+        PastExposeData();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         sheets ??= new List<PriceSheet>();
         sheets.RemoveAll(static sheet => sheet?.town == null);
+        // A save from before has the last list of each town, and that is a beginning.
+        foreach (PriceSheet sheet in sheets)
+            if (PastOf(sheet.town!, buying: true) == null) Remember(sheet);
     }
 
     public static PriceAge AgeOf(PriceSheet sheet) => AskedRule.AgeOf(sheet.restockAt, Find.TickManager.TicksAbs);
@@ -114,8 +121,57 @@ public static class TownPrices
             Seen.Note("radio.mail-prices", null, town.LabelCap, null, new[] { new KeyValuePair<string, double>("sells", sheet.sells.Count), new KeyValuePair<string, double>("pays", sheet.pays.Count) });
     }
 
+    static string KeyOf(Settlement town, bool buying) => town.ID + (buying ? "s" : "p");
+
+    /// <summary>A town's earlier lists of what it sells, or of what it pays; null where it never sent one.</summary>
+    public static PricePast? PastOf(Settlement town, bool buying) => past.TryGetValue(KeyOf(town, buying), out PricePast? held) ? held : null;
+
+    static void Remember(PriceSheet sheet)
+    {
+        foreach (bool buying in new[] { true, false })
+        {
+            string key = KeyOf(sheet.town!, buying);
+            if (!past.TryGetValue(key, out PricePast? held)) past[key] = held = new PricePast();
+            held.Add((int)(sheet.at / RimWorld.GenDate.TicksPerHour), sheet.silver, sheet.Lines(buying).Select(static line => (line.thing!.defName, (double)line.price, line.count)));
+        }
+    }
+
+    static void PastExposeData()
+    {
+        Dictionary<string, string>? texts = null;
+        if (Scribe.mode == LoadSaveMode.Saving)
+        {
+            var there = new HashSet<string>(sheets.SelectMany(static sheet => new[] { KeyOf(sheet.town!, true), KeyOf(sheet.town!, false) }));
+            foreach (string gone in past.Keys.Where(key => !there.Contains(key)).ToList()) past.Remove(gone);
+            texts = past.ToDictionary(static each => each.Key, static each => each.Value.Write());
+        }
+        Scribe_Collections.Look(ref texts, "PhobosRadioPricePast", LookMode.Value, LookMode.Value);
+        if (Scribe.mode != LoadSaveMode.LoadingVars) return;
+        past = texts == null ? new Dictionary<string, PricePast>() : texts.ToDictionary(static each => each.Key, static each => PricePast.Read(each.Value));
+    }
+
+    /// <summary>For testing: earlier lists for every town that sent one, made up from its last.</summary>
+    internal static int MakeUpPast()
+    {
+        foreach (PriceSheet sheet in sheets)
+        {
+            long at = sheet.at;
+            foreach (bool buying in new[] { true, false }) past.Remove(KeyOf(sheet.town!, buying));
+            for (int i = 8; i >= 1; i--)
+            {
+                PriceLine Earlier(PriceLine line) => new() { thing = line.thing, from = line.from, price = line.price * Rand.Range(0.85f, 1.15f), count = Mathf.RoundToInt(line.count * Rand.Range(0.2f, 1.8f)) };
+                Remember(new PriceSheet { town = sheet.town, at = at - i * 12L * RimWorld.GenDate.TicksPerDay, silver = Mathf.RoundToInt(sheet.silver * Rand.Range(0.3f, 1.7f)),
+                    sells = sheet.sells.Where(static _ => Rand.Chance(0.7f)).Select(Earlier).ToList(), pays = sheet.pays.Select(Earlier).ToList() });
+            }
+            Remember(sheet);
+        }
+        Version++;
+        return sheets.Count;
+    }
+
     static void Keep(PriceSheet sheet)
     {
+        Remember(sheet);
         sheets.RemoveAll(other => other.town == sheet.town);
         sheets.Add(sheet);
         Version++;

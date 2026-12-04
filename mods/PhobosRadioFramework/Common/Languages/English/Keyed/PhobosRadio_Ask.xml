@@ -50,7 +50,7 @@
   <PhobosRadioAsk_CompareTip>The last prices each town has sent you, side by side.</PhobosRadioAsk_CompareTip>
   <PhobosRadioAsk_PriceListTitle>Prices, town by town</PhobosRadioAsk_PriceListTitle>
   <PhobosRadioAsk_PriceListEmpty>No town has sent you its prices yet. Ask one for them in the Ask part of your mail.</PhobosRadioAsk_PriceListEmpty>
-  <PhobosRadioAsk_PriceListFoot>In silver, each. A frame marks the best price in a row. "From" is the least they ask for a thing that comes in better and worse. The nearest town stands first.</PhobosRadioAsk_PriceListFoot>
+  <PhobosRadioAsk_PriceListFoot>In silver, each. A frame marks the best price in a row. "From" is the least they ask for a thing that comes in better and worse. The nearest town stands first. Click a thing for their earlier lists.</PhobosRadioAsk_PriceListFoot>
   <PhobosRadioAsk_SideSell>What they sell</PhobosRadioAsk_SideSell>
   <PhobosRadioAsk_SideSellTip>What each town had for sale, and what it asks for it.</PhobosRadioAsk_SideSellTip>
   <PhobosRadioAsk_SidePay>What they pay</PhobosRadioAsk_SidePay>

@@ -59,6 +59,8 @@
       "on the road": [{"key": "radio.signal-past", "variant": "road"}],
       "a microwave link": [{"key": "radio.signal-past", "variant": "microwave"}]
     }},
+    "1820": [{"key": "radio.price-past", "variant": "sell", "expect": {"lists": ">= 2"}}],
+    "1821": [{"key": "radio.price-past", "variant": "pay", "expect": {"lists": ">= 2"}}],
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],
     "1777": ["radio.own-battery-mistake"],

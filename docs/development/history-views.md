@@ -1,6 +1,6 @@
 # How things changed: history where the player already looks
 
-**Status (5 Dec 2026):** HV1, HV2 and HV6 are built, with the sky (Framework 0.461.0, Radio Framework 0.213.0), and HV3, a town's years (0.462.0, 0.214.0), and HV4, links and signals (Radio 0.215.0), all not yet tested in game. **HV5 and HV7 are designed only**, in the order the owner chose: prices by mail, the station log. The owner's go for these, 5 Dec 2026: "Implement a few slices, step-wise if necessary".
+**Status (5 Dec 2026):** HV1, HV2 and HV6 are built, with the sky (Framework 0.461.0, Radio Framework 0.213.0), and HV3, a town's years (0.462.0, 0.214.0), and HV4, links and signals (Radio 0.215.0), and HV5, prices by mail (0.216.0), all not yet tested in game. **HV7, the station log, is designed only.** The owner's go for these, 5 Dec 2026: "Implement a few slices, step-wise if necessary".
 
 **Where it came from:** with the go for [the sky](living-region.md#slice-4-the-sky-as-built-radio-02130), the owner wrote: "Although one thing I worry is that we are not providing the player with enough visual aids to track the history of things as they change over time. We are rich in information as it stands *currently* but not with how it has changed over time. What are your thoughts regarding this?" [O]
 
@@ -40,7 +40,7 @@ Three cards. Every option that was offered is here; what was chosen is bold.
 | **HV2** Built | **Trails, rewind and the strip** [O] on the radar scope; the trails and the wound-back moment on the world map too | **Lets** the player see where something came from, and what they missed while asleep. **Stops** an absence from being invisible: a regular flight that did not come is a question mark. **Noticed by** whoever opens the scope | Only while the scope is open or the world map shown | None |
 | **HV3** Built | **A town's years** [O] on its Radio tab: a strip of years with silences as bars, new radios and new owners as marks; and a line for its savings | **Lets** the player see that their gifts did something. **Changes** a town from a state into a story | As built: one short entry when something happens, 60 a town at most, and one figure of the savings every fifth day, 72 at most: about 1 KB of the save for a busy town, nothing for one nobody knows | None |
 | **HV4** Built | **Links and signals** [O]: how well each town, home and convoy was heard, over days; HF by the hour of the day | **Lets** the player see what a new mast did, and when the band opens. **Noticed by** the operator | As built: one letter an hour for each link already worked out, 360 at most, and none worked out for this. With 30 links about 11 KB of the save | None |
-| **HV5** Design | **Prices by mail** [O]: a town's older sheets are kept, with a small graph for each thing | **Lets** the player sell in the dear month | A sheet is a few hundred bytes; the last 12 of each town | None |
+| **HV5** Built | **Prices by mail** [O]: a town's older sheets are kept, with a small graph for each thing | **Lets** the player see who always has what, who has silver, and where a price has turned | As built: the last 12 lists of each town, about 10 KB of the save for a town asked 12 times, nothing for one never asked | None |
 | **HV6** Built, two places | **What is new** [O]: a small yellow dot on a row that says something else than when the player last looked, with what it said before. On the scope's strip and the towns' Radio tabs. **Other windows join by one line of code each** | **Lets** a glance do what reading did. **Stops** the player from comparing by memory | One look-up for each marked row of an open window | None. **Setting, on** |
 | **HV7** Design | **The station log as a strip** [O]: the same lines, a row for each kind, above the list; a click goes to the line | **Lets** a busy week be seen as one | Laid out when the log changes, while its tab is open | None |
 
@@ -94,6 +94,23 @@ Three cards. Every option that was offered is here; what was chosen is bold.
 | Homes among themselves | Their microwave links have the picture. A voice link between two homes is not worked out by the hour, so it has none |
 | A caravan that comes home | Its line goes with it, as its trail does |
 
+## HV5 as built (Radio 0.216.0)
+
+**Where it is.** `Physics/PricePast.cs` (what is kept, game-free, with tests), `Services/TownPrices.cs` (`PastOf`, `Remember`), `UI/PricePastView.cs` (the graph), and the arrows in `UI/Window_PriceList.cs`.
+
+**"The dear month" was wrong** [A]: the design said a town's prices would show when to sell. In the game's own sums a settlement's price for a thing is its market value, a fixed factor of the trader's kind, the difficulty, and the
+negotiator [C]. None of them has a season, and of the owner's active mods only Combat Extended patches either of the two sums through Harmony [C, `query-patches.py who`]. **What changes is what a town has, and its silver**, with each new stock. So the graph shows how many as well as how much.
+
+| What | How, and why [A] |
+| --- | --- |
+| Where | Below the price list, by a click on a thing. A table of towns has no room for a graph in each box |
+| A line a town | In the list's order, nearest first, with a key at the right. The key's tooltip says on how many of its lists the thing was |
+| A list without the thing | A nought on the line of how many. The line of prices goes on: it is what they ask when they have it |
+| A list asked again within 12 hours | Takes the place of the last, as it says the same |
+| The arrow | 3% off the mean of the earlier lists; green where it is good for the colony, amber where not |
+| An older save | Its last list of each town is the beginning |
+| A thing whose mod is gone | Stays in the text, and is never shown |
+
 ## Cost
 
 | Part | When | What |
@@ -104,6 +121,7 @@ Three cards. Every option that was offered is here; what was chosen is bold.
 | The dots | While a marked window is open | One look-up a row. **Nothing with the setting off** |
 | The save | | A line for each track. 500 of them are about 60 KB at most |
 | Signals (HV4) | An hour | A letter for each link there is, and a look through the microwave links. A picture is painted once an hour while it is looked at |
+| Earlier prices (HV5) | When a list comes | One point for each of its lines. A graph is laid out when a thing is picked |
 
 Not measured yet. It is to be recorded with `python scripts/perf.py` before it is called cheap, and that asks the owner first.
 

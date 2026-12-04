@@ -1892,6 +1892,13 @@ as if that doctor had talked them through it**, and no slower. A town asks what 
 
 **Compare prices.** This button, on a price letter and in **Ask**, shows the last list from each town side by side, the nearest first. A green frame marks the best price in a row. **What they sell** and **What they pay** change the table over. Click a town to see it on the world map.
 
+**What was on their earlier lists?** (0.216.0) **Click a thing** at the left of that table. Below it opens a graph with a line for each town: what they asked or paid, and how many they had. Their last 12 lists are kept.
+
+- **How many they had is what changes most.** A town has a new stock every month or so. A thing that was on one list of five is luck; one on all of them is worth a caravan.
+- **Prices move little by themselves.** They are the game's own, and get better with your negotiator. An arrow in the table marks one that has turned by 3% or more, green where that is good for you.
+- **Hold the mouse over a town's name** for the silver it had on its lists so far.
+- **Set prices to every 7 days** (below) for each town you trade with, and it fills by itself.
+
 **Read a week of HF.** Each row is a day and each box is two hours, by your home's clock. **A full box means speech gets through. A low bar means only Morse does. Empty means shut.** The number is the band in metres, and the red frame is now. The line above each picture says when it is open longest. It tells of the
 town you asked, whoever [holds your mail](#mail-across-the-planet-by-hf-from-01880), your other homes and the nearest towns, four places at most. It is worked out for a plain wire antenna at each end.
 

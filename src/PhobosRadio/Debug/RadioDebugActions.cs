@@ -356,6 +356,10 @@ public static class RadioDebugActions
     [DebugAction(Category, "Signals: make up fifteen days here", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void SignalsMakeUp() => Log.Message("[PhobosRadio] " + SignalBook.MakeUp(Find.CurrentMap) + " signals have fifteen days of it, made up.");
 
+    /// <summary>Radio 0.216.0: the last list of each town gets eight made-up ones before it.</summary>
+    [DebugAction(Category, "Prices: make up earlier lists", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void PricesMakeUp() => Log.Message("[PhobosRadio] " + TownPrices.MakeUpPast() + " towns have earlier lists, made up. With none, ask a town for its prices first.");
+
     /// <summary>Radio 0.208.0: the selected town goes to another faction, as a conquest by another mod would do it. The next day's look notices.</summary>
     [DebugAction(Category, "Towns: hand the selected one to...", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void TownHandOver()

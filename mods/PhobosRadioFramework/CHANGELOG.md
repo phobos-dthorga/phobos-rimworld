@@ -29,6 +29,20 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.216.0] - 2026-12-05 - Draft
+
+What towns had, asked and paid on their earlier price lists. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1820 to 1822). No setting is new.
+
+### Added
+
+- **A town's last 12 price lists are kept.** Click a thing in the price list and a graph opens below it: what each town asked or paid for it, and how many they had on each list. The lists of a town that you ask every few days by itself fill it without any work.
+- **A small arrow where a price has turned** by 3% or more from that town's earlier lists: green where that is good for you. With no other mod that moves prices, it is mostly your own negotiator who got better.
+- **How much silver a town had on its lists so far** stands in the tooltip at its name, so you can see who can afford a big sale.
+
+### For modders
+
+- **TownPrices.PastOf gives a town's earlier lists**, as PricePast, a game-free rule with tests.
+
 ## [0.215.0] - 2026-12-05 - Draft
 
 How well you heard everybody, over the last fifteen days. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1815 to 1819). No setting is new.

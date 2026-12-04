@@ -47,4 +47,21 @@
   <PhobosRadioSignal_HourNone>{BAND} at {HOUR}: nobody has listened at this hour yet.</PhobosRadioSignal_HourNone>
   <PhobosRadioSignal_HourHeard>{BAND} at {HOUR}: beacons heard on {HEARD} of the {LOOKED} days somebody listened.</PhobosRadioSignal_HourHeard>
   <PhobosRadioSignal_HourMargin>On those days the best had {DB} dB to spare.</PhobosRadioSignal_HourMargin>
+
+  <!-- A town's earlier price lists (Radio 0.216.0), below the price list -->
+  <PhobosRadioPast_PickTip>Click to see it on their earlier lists.</PhobosRadioPast_PickTip>
+  <PhobosRadioPast_TitleSell>{THING}: what they asked, and how many they had</PhobosRadioPast_TitleSell>
+  <PhobosRadioPast_TitlePay>{THING}: what they paid</PhobosRadioPast_TitlePay>
+  <PhobosRadioPast_None>It is on none of their lists.</PhobosRadioPast_None>
+  <PhobosRadioPast_Price>{LEAST} to {MOST}</PhobosRadioPast_Price>
+  <PhobosRadioPast_PriceTip>Silver for one. Their prices are those for your best negotiator at the time, so a better one shows here too.</PhobosRadioPast_PriceTip>
+  <PhobosRadioPast_Count>0 to {MOST} there</PhobosRadioPast_Count>
+  <PhobosRadioPast_CountTip>How many they had on each list. It changes with each new stock. At the bottom it was not on the list.</PhobosRadioPast_CountTip>
+  <PhobosRadioPast_PointPrice>{TOWN}, {WHEN}: {PRICE} silver</PhobosRadioPast_PointPrice>
+  <PhobosRadioPast_PointCount>{TOWN}, {WHEN}: {COUNT}</PhobosRadioPast_PointCount>
+  <PhobosRadioPast_PointNone>{TOWN}, {WHEN}: not on the list</PhobosRadioPast_PointNone>
+  <PhobosRadioPast_OnLists>{TOWN}: on {ON} of their last {LISTS} lists.</PhobosRadioPast_OnLists>
+  <PhobosRadioPast_Dearer>Dearer than on their earlier lists.</PhobosRadioPast_Dearer>
+  <PhobosRadioPast_Cheaper>Cheaper than on their earlier lists.</PhobosRadioPast_Cheaper>
+  <PhobosRadioPast_Silver>Silver on their lists so far: {SILVER}.</PhobosRadioPast_Silver>
 </LanguageData>
