@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Phobos.Framework.Rules;
 
@@ -21,6 +23,28 @@ public static class StoryMercyRule
         !bigThreats || daysSince < spacingDays ? 0.0 : Math.Min(MostShare, Math.Max(0.0, threatScale)) 
             * Math.Clamp(1.0 + (adaptation - 1.0) * Math.Clamp(adaptationEffect, 0.0, 1.0), 0.0, 1.0);
 
-    /// <summary>The least days one cycle of threats keeps between two of them: what it says itself, or the quiet half of the cycle where it brings no more than one each time.</summary>
-    public static double SpacingDays(double leastDays, double quietDays, double mostEachTime) => Math.Max(Math.Max(0.0, leastDays), mostEachTime <= 1.0 ? quietDays : 0.0);
+    /// <summary>How many gaps between large threats are kept, the newest, and how many it takes to know a storyteller by them (authored).</summary>
+    public const int GapsKept = 12, GapsToKnow = 3;
+
+    /// <summary>The days after which a storyteller who has never sent a large threat is taken for one who sends none (authored).</summary>
+    public const double PeacefulDays = 60.0;
+
+    /// <summary>
+    /// The least days a storyteller leaves between two large threats: the shortest gap they have shown, once there are enough to go by, or what is written of them where that is shorter or all there is.
+    /// 0 for one of whom nothing is known, as a kindness has to be theirs.
+    /// </summary>
+    /// <param name="written">What their own file says, or null where it says nothing that can be read.</param>
+    /// <param name="gaps">The gaps they have left, in days.</param>
+    public static double SpacingDays(double? written, IReadOnlyCollection<float> gaps)
+    {
+        double? shown = gaps.Count >= GapsToKnow ? gaps.Min() : null;
+        return Math.Max(0.0, shown is { } seen && written is { } said ? Math.Min(seen, said) : shown ?? written ?? 0.0);
+    }
+
+    /// <summary>What one of the game's own cycles of threats says: its least days, or its quiet half where it brings no more than one each time. Null where it says nothing.</summary>
+    public static double? CycleDays(double leastDays, double quietDays, double mostEachTime) =>
+        Math.Max(leastDays, mostEachTime <= 1.0 ? quietDays : 0.0) is > 0.0 and var days ? days : null;
+
+    /// <summary>Whether this is a storyteller who sends no large threats at all, as some do not.</summary>
+    public static bool Peaceful(int largeThreats, double daysPassed) => largeThreats == 0 && daysPassed > PeacefulDays;
 }

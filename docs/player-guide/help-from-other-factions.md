@@ -107,8 +107,8 @@ them on the way to you, and a mechanic on the way home as well.
 - **You choose the way.** **Go round** takes longer and is safer; it is offered only where it helps much. **Go straight there** is quicker.
 - **If they are lost, so is what you paid.** If you knew and sent them straight, it costs 15 goodwill more.
 - **Whom you ask matters**: their enemies are not yours, and another faction may have a clear way. By radio it counts from the town you talk to.
-- **How kind it is depends on your storyteller.** After a loss **Cassandra** leaves you about 2 days' peace and **Phoebe** 8. **Randy** leaves you none, and
-  it can happen again at once. Other storytellers do as they do with raids.
+- **How kind it is depends on your storyteller.** After a loss there is as much peace as yours leaves between two large threats, whoever they are and
+  whichever mod they come from. Some leave days. Some leave none, and it can happen again at once. One who sends no large threats brings none of this.
 - **After a bad time the chances are lower**, as raids are smaller; the harder your difficulty, the less so. A peaceful difficulty has none of it.
 
 ### Your own missiles

@@ -237,15 +237,13 @@ All [A], for the owner to revise.
 - **Where towns have what** is drawn from each town's own number, so nothing is saved for it, and the same town keeps the same.
 - **A mistake by a faction that is no enemy** has a twentieth of the chance, with its own setting on.
 - **The storyteller:** nothing where the difficulty has no large threats, and nothing within **the chosen storyteller's own** least days between two of them. The chance is multiplied by the difficulty's scale of threats, 1.25 at the most, and by the game's own figure for how the colony has fared, which falls after losses, **as far as the difficulty lets it count**. A long peace never raises it.
-- **Not every storyteller is kind** [O, 5 Dec 2026: "some storytellers ARE NOT kinder afterwards"], so this takes each at their word (0.460.1), other mods' included [C for the figures]:
-
-  | Storyteller | Peace after a hit |
-  | --- | --- |
-  | Cassandra Classic | 1.9 days, her least between two threats |
-  | Phoebe Chillax | 8 days, the quiet half of her cycle, as she brings one threat each time |
-  | Randy Random, and those built like him | None. It can happen again at once |
-
-  After losses the game makes threats smaller with all three, by the same curve: the difficulty decides how much of it counts (40% on Losing is Fun, 70% on Blood and Dust, 90% on Strive to Survive, all of it below).
+- **Not every storyteller is kind, and a player may have any of them** [O, 5 Dec 2026: "some storytellers ARE NOT kinder afterwards", and "you can't design for a storyteller. You have to read for what a player might potentially have, which is anything"]. So none is known by name (0.460.1):
+  - **They are known by what they do.** Every storyteller's large threats to a colony pass one place in the game [C]. The last 12 gaps between them are kept, and **the shortest is the peace after a hit**, once there are 3 [A]. Quests' raids don't count, and a new storyteller starts afresh.
+  - **Until then, by what is written of them**, where they use the game's own cycle of threats: its least days between two, or its quiet half where it brings one each time. A shorter gap shown later wins.
+  - **Where nothing is known, there is no peace**, as a kindness has to be theirs.
+  - **One who has sent no large threat in 60 days [A] brings none of this either.**
+  - **After losses** it goes by the storyteller's own curve for the size of threats, as far as the difficulty lets it count (40% on Losing is Fun, 70% on Blood and Dust, 90% on Strive to Survive, all of it below) [C].
+  - **Not read:** a mod that changes the size of raids by its own code and not by the storyteller's file.
 
 ### What a station is
 

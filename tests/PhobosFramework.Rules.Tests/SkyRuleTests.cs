@@ -134,9 +134,27 @@ public class SkyRuleTests
     /// <summary>Cassandra's cycle, Phoebe's, and one that says nothing and may bring several.</summary>
     [Theory]
     [InlineData(1.9, 6, 2, 1.9)]
-    [InlineData(0, 8, 1, 8)]
-    [InlineData(0, 6, 2, 0)]
-    public void APeaceIsAsLongAsTheStorytellersOwn(double least, double quiet, double most, double days) => Assert.Equal(days, StoryMercyRule.SpacingDays(least, quiet, most));
+    [InlineData(0.0, 8, 1, 8.0)]
+    [InlineData(0.0, 6, 2, null)]
+    public void ACycleSaysHowLongItsPeaceIs(double least, double quiet, double most, double? days) => Assert.Equal(days, StoryMercyRule.CycleDays(least, quiet, most));
+
+    [Fact]
+    public void AnyStorytellerIsKnownByWhatTheyDo()
+    {
+        Assert.Equal(0.0, StoryMercyRule.SpacingDays(null, [5f, 6f]));
+        Assert.Equal(5.0, StoryMercyRule.SpacingDays(null, [5f, 6f, 9f]));
+        Assert.Equal(0.5, StoryMercyRule.SpacingDays(1.9, [5f, 0.5f, 9f]));
+        Assert.Equal(1.9, StoryMercyRule.SpacingDays(1.9, [5f, 6f, 9f]));
+        Assert.Equal(1.9, StoryMercyRule.SpacingDays(1.9, []));
+    }
+
+    [Fact]
+    public void OneWhoSendsNoLargeThreatsBringsNoneOfThisEither()
+    {
+        Assert.True(StoryMercyRule.Peaceful(0, 61));
+        Assert.False(StoryMercyRule.Peaceful(0, 20));
+        Assert.False(StoryMercyRule.Peaceful(1, 500));
+    }
 
     [Fact]
     public void AHardDifficultyRaisesItOnlySoFar()

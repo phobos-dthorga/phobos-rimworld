@@ -22,16 +22,16 @@ tested in game unless an entry says the owner tested it.
 
 ## [0.460.1] - 2026-12-05 - Draft
 
-Found by the owner's question whether the dangers to flights follow the storyteller the player chose, "because some storytellers ARE NOT kinder afterwards". They did, but were kinder than some of them. Not yet tested in game (rows 1752 and 1761). No setting is new; three descriptions on the General page now say it.
+The owner, on whether the dangers to flights follow the storyteller the player chose: "some storytellers ARE NOT kinder afterwards", and "you have to read for what a player might potentially have, which is anything". They did, but were kinder than some. Not yet tested in game (rows 1752 and 1761). No setting is new; three descriptions on the General page now say it.
 
 ### Fixed
 
-- **Randy Random is no longer gentler than he is**: after a helper or an aircraft was hit, two days' peace was given even by storytellers who keep no distance between their threats. Now those give none. Phoebe Chillax gives 8 days, from her own cycle, and Cassandra Classic 1.9 as before. Other mods' storytellers are read the same way.
+- **Any storyteller is taken as they are, a mod's as well**: the peace after a helper or an aircraft was hit is the shortest gap yours has lately left between two large threats, and what is written of them counts until they have sent a few. One who leaves none gives none, where two days were given before. One who sends no large threats brings none of this.
 - **A hard difficulty takes back the kindness after losses**, as it does for raids: on Losing is Fun only 40% of it counts, where all of it did.
 
 ### Changed
 
-- **The dev action that lists air defences names your storyteller** and the days they leave between two.
+- **The dev action that lists air defences names your storyteller**, the days they leave between two, and how many gaps that goes by.
 
 ## [0.460.0] - 2026-12-05 - Draft
 
