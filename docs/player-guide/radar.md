@@ -5,6 +5,7 @@
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Any roof over a radar, a launcher or a dish stops it.** An alert says so.
 - **Raids that walk in are not seen or held.**
 - **The radar console needs no cable.** It sees every working radar on its map.
@@ -203,7 +204,3 @@ Setting: **Jamming reaches radios**, on. Off, jammers blind radar only.
 ## With other mods
 
 InterRim Ballistic Missile's enemy missiles and Combat Extended's long-range shells show on the scope and warn you by letter. Fortified Features Framework's missiles and radars, and a Rimatomics radar dish, are listed too.
-
-## Tested in game
-
-Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

@@ -21,5 +21,5 @@ figures for other mods' vehicles are in [the real figures record](../development
 ## Checks done
 
 Each version's checks (builds, unit tests, readings of Vehicle Framework's and the other mods' code), and what it leaves untested,
-are in [the changelog](../../mods/PhobosVehicles/CHANGELOG.md). What the owner has passed in game ends the guide's [Working
-vehicles chapter](../player-guide/working-vehicles.md#tested-in-game).
+are in [the changelog](../../mods/PhobosVehicles/CHANGELOG.md). What the owner has passed in game is on the guide's [Tested in game
+page](../player-guide/tested-in-game.md#working-vehicles).

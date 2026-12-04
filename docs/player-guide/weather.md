@@ -12,7 +12,7 @@
 - **The weather screen wants open ground.** Look at the words at your mouse before you click: they say how truly it would read there.
 - **Put somebody on Research work.** They read the screen between eight and noon, once a day. Each missed morning takes one off its record of three.
 - **It tells of weather only.** Raids, flashstorms, eclipses and solar flares come as they always did.
-- **Nothing in this chapter is tested in game yet.**
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 
 ## Setting it up
 
@@ -67,7 +67,3 @@ It needs a weather screen that has been read. Switch it off with the setting **W
 a colony's first eight days still have no storms. Taking an instrument down and setting it up again does not change what comes.
 
 **Something unnatural holds the weather as it is** means that something forces the sky, such as a weather controller. There is no forecast until it lets go.
-
-## Tested in game
-
-The owner has not yet passed anything in this chapter ([the test list](../development/in-game-test-pass.md)).

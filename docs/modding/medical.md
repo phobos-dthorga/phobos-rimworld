@@ -944,6 +944,6 @@ Its fields, in groups (defaults in brackets; every figure authored unless it nam
 
 What was checked for each version is in the [changelog](../../mods/PhobosMedical/CHANGELOG.md). In short: every version builds for
 RimWorld 1.7 and passes the repository's gate (the game-free rules' unit tests, the Defs, the text keys and the layout checks).
-What the owner has passed in game, on the five former mods and on D'thorga Medical, ends [the guide's Medical
-chapter](../player-guide/medical.md#tested-in-game). **Not yet tested in game:** everything else, including triage, the ventilator
+What the owner has passed in game, on the five former mods and on D'thorga Medical, is on [the guide's Tested in game
+page](../player-guide/tested-in-game.md#medical). **Not yet tested in game:** everything else, including triage, the ventilator
 and the second set of equipment, tox gas and acid, self-medication, and the field responders' use of the kits.

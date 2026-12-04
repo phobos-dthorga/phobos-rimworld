@@ -8,6 +8,7 @@ berths, camp gear, the kitchen, water, lights and life aboard. It applies to **e
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **A vehicle cannot drive off while its camp is set up, or while anyone is in its deck tent.** Pack up first.
 - **Driving through the night is off by default** (D'thorga Framework's vehicle systems settings, page Cabs, camps and caravans). **Put two drivers in every
   vehicle** if you turn it on: one vehicle with nobody to take over stops the whole caravan for the night.
@@ -245,9 +246,3 @@ in flight too. Details are in [the Osprey's section](working-vehicles.md#v-22-os
 
 Every setting, with its default, is listed in [D'thorga Framework's README](../../mods/PhobosFramework/README.md#settings); what changed
 in each version is in [its changelog](../../mods/PhobosFramework/CHANGELOG.md).
-
-## Tested in game
-
-The owner has not yet passed anything in this chapter ([the test list](../development/in-game-test-pass.md)).
-
-Everything in this chapter is not yet tested in game.

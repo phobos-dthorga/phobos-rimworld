@@ -19,6 +19,7 @@ The rest of looking after vehicles has chapters of its own:
 
 ## Read this first
 
+- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#vehicle-systems-and-how-they-fail) lists for this chapter.
 1. **It changes every Vehicle Framework vehicle you have**, unless you narrow **Which vehicles** in the settings (**D'thorga
    Vehicle Systems**). That needs a restart, so **decide before you load a colony**. Switching vehicles off later is safe.
 2. **Build a vehicle parts bench early**: research **vehicle parts**, then find it in the Architect's **D'thorga** tab, under
@@ -401,23 +402,3 @@ stops draw from water towers with Dubs Bad Hygiene.
 How the systems work underneath, for the curious, is in the reference pages: [engines and
 drivetrain](../development/systems/engines-and-drivetrain.md), [power and machines](../development/systems/power-and-machines.md)
 and [vehicle damage](../development/systems/vehicle-damage.md).
-
-## Tested in game
-
-What the owner has passed, by row of [the test list](../development/in-game-test-pass.md). A row passed **in part** says which part.
-A row marked — is a verdict the owner gave outside the test list, most before it existed, with where it is recorded.
-
-| Row | What the owner passed | Date |
-| --- | --- | --- |
-| — | With dev mode, the vehicle self-test passes on a throwaway vehicle (76 passed, none failed), and the cost reading finds the vehicle model within its budget (the owner, not on the test list; source: [Framework changelog](../../mods/PhobosFramework/CHANGELOG.md), 0.42.0) | 9 Nov 2026 |
-| 36 | **In part:** **Diagnose**: the report lists every part and reading (a part fitted at the dyno bay not yet) | 11 Nov 2026 |
-| 66 | Work lamps light the work round a parked vehicle | 13 Nov 2026 |
-| 69 | **In part:** headlights light the ground; the battery's warnings (a turbine's warning: seen on aircraft, not yet on the Abrams) | 18 and 20 Nov 2026 |
-| 74 | Low air on a heavy truck | 18 Nov 2026 |
-| 130 | You cannot lay your own conduit under a parked vehicle | 18 Nov 2026 |
-| 131 | The Systems tab's weapons, running gear and electrical loads cards, and **Only what needs attention** | 18 Nov 2026 |
-| 160 | Wet brakes after a ford, and dust clogging the air filter | 18 Nov 2026 |
-| 181 | A flat battery puts the lights out | 19 Nov 2026 |
-| 231 | Lights switch themselves | 19 Nov 2026 |
-
-Everything else in this chapter is not yet tested in game.

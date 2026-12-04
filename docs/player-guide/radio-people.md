@@ -5,6 +5,7 @@
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **A call from outside is heard only while somebody listens.** Give somebody **Radio watch**, or fit the **selective call**.
 - **Two things colonists do by themselves are on from the start**: they go to a call for help, and those who do not fight take cover on a sighting. Each has a setting and a standing order.
 - **Nobody is reached through a full station.** If people read **net busy**, add channels.
@@ -187,7 +188,3 @@ town of theirs. If somebody is listening, you are warned.
 **Strange signals at night** (needs Anomaly; a setting, off): now and then at 02:00 somebody who listens hears what should not be there. Mood only: **-3** for a day, or **-8** for three for the voice of one of your own dead.
 
 **Found radios**: about one map in four with ruins holds an old hand-held by a wall. Whoever picks it up reads its last log, and that leads to a stash.
-
-## Tested in game
-
-Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

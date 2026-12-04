@@ -5,6 +5,7 @@
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Home needs a powered station with a mast.** That is what reaches furthest.
 - **High ground between you blocks the call.** The convoy's line says so. Raise a mast, halt on a hill, put a relay on the high ground, or go round.
 - **A relay has few channels.** A full one is passed over.
@@ -154,7 +155,3 @@ goes back to its loop. Once a day for each colonist. Setting: **Colonists call a
 - **Beyond its own reach, a [geostationary satellite](radio-satellites.md#which-satellite-to-launch) carries it home.**
 
 With these fittings you also hear [other factions' pilots](radar.md#what-flies-over-your-part-of-the-world).
-
-## Tested in game
-
-Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

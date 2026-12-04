@@ -19,7 +19,7 @@ the fuel bowser and flatbed sitting on their drawbars. Everything else is not ye
 - **Partly tested in game.** Besides the survey truck and the Busbar's size and look, the owner has passed the tanker's electric
   pump, its upgrade tree and its load counting as weight, the Talus gathering by itself, a truck with nobody aboard calling for a
   driver, the trucks' upgrade trees, and the fuel bowser and flatbed sitting on their drawbars. The list, with dates and what
-  passed only in part, ends the guide's [Working vehicles chapter](../../docs/player-guide/working-vehicles.md#tested-in-game).
+  passed only in part, is on the guide's [Tested in game](../../docs/player-guide/tested-in-game.md#working-vehicles) page.
   **Everything else is not yet tested in game.**
 - **Needs Vehicle Framework and D'thorga Framework 0.169.0 or later.** Load it after both; its About file asks for that order, so
   RimSort sorts it for you. Vanilla Expanded Framework is optional: it brings the garages.

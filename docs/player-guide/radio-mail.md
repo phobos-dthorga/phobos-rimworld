@@ -5,6 +5,7 @@
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Mail needs a way between the two places**: data radio, a satellite, microwave, HF or a power line. The window picks the soonest and says how long it takes.
 - **Ordinary mail is quiet**: one alert, and an amber lamp on your stations. Letters in **Care** give no sign at all but the number on their folder.
 - **Your calls come first.** On a busy desk mail crawls. The **radio terminal**, with four channels, is the better home for it.
@@ -289,7 +290,3 @@ A town that gets one is 4 goodwill happier, once. **It works only once it is the
 - **To another home** (in **Write**): the bag is packed beside your station. Take it there. **Unpack** takes it all out again while still at home.
 
 **A mailbag that is lost is lost with what is in it.**
-
-## Tested in game
-
-Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

@@ -9,6 +9,7 @@ workshop](vehicle-workshop.md). [Back to the guide](README.md).
 
 ## Read this first
 
+- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#vehicle-damage-and-repairs) lists for this chapter.
 1. **A destroyed part needs replacing before the vehicle is whole again.** At 0% it waits for supplies in the vehicle's cargo and
    a mechanic. **An engine or transmission costs the whole part**, made at the vehicle parts bench, and **a vehicle whose engine
    is destroyed cannot move** until it has a new one.
@@ -253,17 +254,3 @@ message says when it reaches the crew.
   road](vehicles-on-the-road.md#recovering-a-stuck-vehicle).
 
 How damage works underneath is in the reference page on [vehicle damage](../development/systems/vehicle-damage.md).
-
-## Tested in game
-
-What the owner has passed, by row of [the test list](../development/in-game-test-pass.md). A row passed **in part** says which part.
-
-| Row | What the owner passed | Date |
-| --- | --- | --- |
-| 19 | **In part:** a damaged oil pump wears the engine down, and a damaged gearbox slows the vehicle (the cracked sump not reported on) | 10 Nov 2026 |
-| 123 | A damaged weapon mount, and a hurt gunner, slow the weapon | 18 Nov 2026 |
-| 158 | A shot-through fuel tank leaks, and a hit to the wiring kills a circuit | 21 Nov 2026 |
-| 256 | A fault says what caused it | 21 Nov 2026 |
-| 376 | Glass cracks and breaks: the Health tab, the alert, the logbook, the Windows button and the open cab | 23 Nov 2026 |
-
-Everything else in this chapter is not yet tested in game.

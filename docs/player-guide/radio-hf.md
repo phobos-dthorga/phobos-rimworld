@@ -4,6 +4,7 @@
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Put HF antennas far from machines.** Noise is far worse on HF than on VHF ([cures](radio.md#noise-and-how-to-cure-it)).
 - **Bands open and shut with the hour, the season and the sun.** Look at the **HF bands** tab before you blame the antenna.
 - **A wire antenna needs its whole length clear**, and turns as you place it.
@@ -139,7 +140,3 @@ beacons heard**.
 - **It carries only a few words**: a convoy with an HF manpack or compact set stays in touch, and a far town takes a request or a check-in. No advice or chats.
 
 For letters, see [mail by HF](radio-mail.md#by-hf-across-the-planet).
-
-## Tested in game
-
-Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

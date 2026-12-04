@@ -5,6 +5,7 @@
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Your own colony is the enemy.** Every powered machine makes radio noise. While you place a telescope the mouse shows the noise there: **below 60 K is good, above 400 K it hears little but you**.
 - **Somebody has to work the tapes out.** A colonist who does **research** does one in about half an hour at a powered **research bench**, before their ordinary research. With **12 tapes waiting it stops listening**.
 - **You need only one of the three great telescopes.** Each is best at something, and none replaces another.
@@ -118,7 +119,3 @@ Friendly factions may ask for 12 hours on your telescope, for 8 goodwill. Coloni
 | **Vanilla Ideology Expanded - Memes and Structures** | The rite to read the stars, even under cloud, within 30 cells of a working telescope |
 | **Real Ruins** | Now and then a tape leads to a ruin |
 | **Vanilla Skills Expanded** | An expertise in radio astronomy: 10% faster with tapes for each level |
-
-## Tested in game
-
-Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

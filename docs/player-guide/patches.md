@@ -7,6 +7,7 @@ from it; without the mods it patches, it does nothing. [Back to the guide](READM
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#patches) lists for this chapter.
 - **Needs Harmony and D'thorga Framework. Load it after the mods it patches**; RimSort does this from its About file. **Switch it on
   yourself**: nothing else requires it.
 - **Switching from D'thorga Vehicle Patches or D'thorga Missile Patches**: both off, this one on, in the same change.
@@ -559,23 +560,3 @@ a uca); what does not fit is set down beside it.
 ## Where to read more
 
 The settings and the links for modders are in [D'thorga Patches' README](../../mods/PhobosPatches/README.md).
-
-## Tested in game
-
-What the owner has passed, by row of [the test list](../development/in-game-test-pass.md). A row passed **in part** says which part.
-A row marked — is a verdict the owner gave outside the test list, most before it existed, with where it is recorded.
-
-| Row | What the owner passed | Date |
-| --- | --- | --- |
-| — | **In part:** InterRim Ballistic Missile: a strategic warhead's blast no longer froze the game, on an earlier version (a blast on an enemy town still ran for 14 minutes; the strike's later rework not yet) (the owner, before the test list; source: [Patches changelog](../../mods/PhobosPatches/CHANGELOG.md), Missile Patches 0.1.0) | 7 Nov 2026 |
-| 23 | The Prison Labor guard | 10 Nov 2026 |
-| 24 | Stuck fires on a Vehicle Framework vehicle go out | 10 Nov 2026 |
-| 190 | Drone platforms are kept topped up | 18 Nov 2026 |
-| 241 | Soldiers go back to their own guns | 23 Nov 2026 |
-| 287 | Mech rechargers draw power by the size of the mech | 21 Nov 2026 |
-| 302 | Sidearms that loop are stopped | 21 Nov 2026 |
-| 382 | Nice Research Tab: the research tab opens every time | 23 Nov 2026 |
-| 383 | Drone platforms are topped up with full loads, even while a drone walks home | 23 Nov 2026 |
-| 384 | Drones are called home while they can still get there | 23 Nov 2026 |
-
-Everything else in this chapter is not yet tested in game.

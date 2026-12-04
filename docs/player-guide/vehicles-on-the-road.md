@@ -9,6 +9,7 @@ and life on the road](camping.md). [Back to the guide](README.md).
 
 ## Read this first
 
+- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#vehicles-on-the-road) lists for this chapter.
 1. **Loaded vehicles slow on soft ground.** A heavy truck in sand, mud or snow labours, and **crawls with "Wheels spinning"**
    where it has no grip (never below 15% of its speed). **Drivetrain shown, speeds unchanged** in the settings keeps every vehicle
    at its author's speeds.
@@ -698,22 +699,3 @@ of their own: [camping and life on the road](camping.md).
 How it works underneath is in the reference pages on [engines and drivetrain](../development/systems/engines-and-drivetrain.md),
 [hitches and trailers](../development/systems/hitches-and-trailers.md) and [stations, the yard and
 depots](../development/systems/stations-yard-and-depots.md).
-
-## Tested in game
-
-What the owner has passed, by row of [the test list](../development/in-game-test-pass.md). A row passed **in part** says which part.
-
-| Row | What the owner passed | Date |
-| --- | --- | --- |
-| 56 | **In part:** hitching a trailer, towing it through turns and unhitching (the stop at a wall and the engine load not yet) | 23 Nov 2026 |
-| 76 | Driving in the dark without lights is slower | 19 Nov 2026 |
-| 85 | **In part:** refuelling from a chemfuel pipe: the message with the engine on (filling with it off not yet) | 23 Nov 2026 |
-| 184 | What the engine drives costs fuel, listed on the Systems tab | 18 Nov 2026 |
-| 257 | Journeys in the logbook | 20 Nov 2026 |
-| 271 | The fleet board | 21 Nov 2026 |
-| 294 | Vehicles taken to a dyno bay by themselves | 21 Nov 2026 |
-| 310 | The service yard and its size | 21 Nov 2026 |
-| 318 | Your vehicles pass over your traps when you did not send them | 21 Nov 2026 |
-| 441 | A trailer sits on its drawbar through a curve and after stopping | 23 Nov 2026 |
-
-Everything else in this chapter is not yet tested in game.

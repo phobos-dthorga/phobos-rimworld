@@ -15,7 +15,7 @@ stacks of output. Two of these passed only in part. Everything else is not yet t
 ## Read this first (gotchas)
 
 - **Partly tested in game**: the five items on the version line above, a deep hopper taking four stacks of output among them.
-  Two passed only in part; the list, with dates, ends the guide's [Factory chapter](../../docs/player-guide/factory.md#tested-in-game).
+  Two passed only in part; the list, with dates, is on the guide's [Tested in game](../../docs/player-guide/tested-in-game.md#factory) page.
   **Everything else is not yet tested in game.**
 - **Needs Harmony, D'thorga Framework, Vanilla Expanded Framework and Vanilla Furniture Expanded - Factory.** Load it after all
   four, and after every mod it adds bills for. Its About file asks for that order, so RimSort sorts it for you.

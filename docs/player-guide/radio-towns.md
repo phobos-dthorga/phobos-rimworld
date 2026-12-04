@@ -4,6 +4,7 @@
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **You need what they have.** A town with only HF does not hear your VHF mast, however near it is.
 - **Tribes and medieval towns keep no radio**, until [you bring one](#how-a-town-gets-a-new-radio).
 - **What you know of a town is on its Radio tab**: select it on the world map.
@@ -134,7 +135,3 @@ Setting: **Neighbours ask for help (by radio, or by runner)**, on.
 - **Pen friends**: a colonist who gets on with a visitor gets a **letter** with their people's next caravan (**+3**), or the **friend in person** (**+5**).
 - **Ask a caravan to send another**: select a colonist and **right-click the trader**. An ally, 15 goodwill, about two days.
 - **A visiting healer**: right-click a visitor with Medicine 6 or more and ask them to **stay by your doctors**. They then give advice as another faction's doctor does, free for an ally once a day.
-
-## Tested in game
-
-Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

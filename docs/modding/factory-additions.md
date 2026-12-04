@@ -140,6 +140,6 @@ Each version was read in VFE Factory's, Pipe System's and the game's code, built
 where it has rules, and checked against the owner's installation with `scripts/check-factory-patches.py`. Each version's checks
 are in the [changelog](../../mods/PhobosFactoryAdditions/CHANGELOG.md), and the dated list the README kept until 17 November 2026
 is in [the design record](../development/archive/vfe-factory-additions.md#checks-moved-from-the-readme-17-nov-2026). What the
-owner has passed in game is listed at the end of [the guide's Factory chapter](../player-guide/factory.md#tested-in-game). **Not
+owner has passed in game is listed on [the guide's Tested in game page](../player-guide/tested-in-game.md#factory). **Not
 yet tested in game:** everything else, starting with each new bill run to the end, the corner input cells, a belt taking from a
 chemfuel tap or the corpse fridge, and removal.

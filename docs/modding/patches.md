@@ -30,4 +30,4 @@ Every part was read in the patched mods' code and files and checked offline (bui
 the recipe patches). Each version's checks are in the [changelog](../../mods/PhobosPatches/CHANGELOG.md), and the dated list the
 README kept until 17 November 2026 is in [Vehicle
 patches](../development/archive/vehicle-patches.md#checks-moved-from-the-readme-17-nov-2026). What the owner has passed in game
-ends [the guide's Patches chapter](../player-guide/patches.md#tested-in-game); everything else is **not yet tested in game**.
+is on [the guide's Tested in game page](../player-guide/tested-in-game.md#patches); everything else is **not yet tested in game**.

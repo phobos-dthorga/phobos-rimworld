@@ -5,6 +5,7 @@ gravship, a vehicle, an aircraft or a convoy that cannot go on. With **D'thorga 
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Any comms console will do**, a gravship's own too. A gravship needs no vehicles and no radio of ours.
 - **It costs goodwill, never silver.** The price is shown before you choose.
 - **Two ways to be helped.** They send the parts and your people do the work, or they **send a mechanic**, who costs more and does it for you.
@@ -169,7 +170,3 @@ They are on the General page of **D'thorga Framework**'s settings, under **Other
 | **Air defences sometimes fire at friends by mistake** | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and your own missile batteries too. Shown with one of the others on | **Off** |
 | **Enemy air defences fire at your aircraft** | The same missiles fire at [your own aircraft](aircraft-and-sling-loads.md#air-defence-chaff-and-flares). Needs Vehicle Framework | **Off** |
 | **Enemies may go after those who came down** (under it) | Whoever shot them down sometimes sends people to the crash site, some hours after you get there | **Off** |
-
-## Tested in game
-
-The owner has not yet passed anything in this chapter ([the test list](../development/in-game-test-pass.md)).

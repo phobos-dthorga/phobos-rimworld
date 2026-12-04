@@ -10,6 +10,7 @@ vehicles](working-vehicles.md). [Back to the guide](README.md).
 
 ## Read this first
 
+- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#aircraft-and-sling-loads) lists for this chapter.
 1. **Aircraft are checked before they lift off.** Too heavy for the day's heat, with engines or thrusters out, with flight
    controls wrecked, or blind at night or in fog, **the launch button refuses and says why**: unload, repair, or wait for cooler
    air or daylight.
@@ -481,23 +482,3 @@ With **The Dead Man's Switch - Expedition**:
   one you capture keeps what is left.
 
 How flight works underneath is in the reference page on [flight](../development/systems/flight.md).
-
-## Tested in game
-
-What the owner has passed, by row of [the test list](../development/in-game-test-pass.md). A row passed **in part** says which part.
-
-| Row | What the owner passed | Date |
-| --- | --- | --- |
-| 49 | A sling lift with the Cherokee, landing with the load | 18 Nov 2026 |
-| 55 | The slung load seen from take-off to landing, and set down where you choose | 18 Nov 2026 |
-| 57 | **In part:** the load's place at landing, by hand or picked for you (emergency release and the weather warning not yet) | 18 Nov 2026 |
-| 103 | A turbine held at take-off power too long wears its hot section faster | 18 Nov 2026 |
-| 140 | The warning receiver's messages | 19 Nov 2026 |
-| 147 | Aircraft systems keep running in flight | 18 Nov 2026 |
-| 187 | Aircraft burn fuel by what their engines do | 18 Nov 2026 |
-| 197 | An aircraft sets down on a journey to refuel from its cargo | 18 Nov 2026 |
-| 199 | Each stretch of a flight has a height of its own | 21 Nov 2026 |
-| 254 | Chaff and flares are loaded into the dispensers, not the cargo | 23 Nov 2026 |
-| 282 | An aircraft's fuel upgrade counts over a map | 21 Nov 2026 |
-
-Everything else in this chapter is not yet tested in game.

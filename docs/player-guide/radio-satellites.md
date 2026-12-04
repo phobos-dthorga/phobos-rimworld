@@ -5,6 +5,7 @@
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **A tall mast hears worst straight overhead.** Build one antenna for the ground and one for the sky, on the same coax.
 - **A geostationary satellite needs a tracking beam or a dish at home**, not a mast, a whip or a sky antenna.
 - **A satellite must be over both ends at that moment.** Press **Show passes**.
@@ -102,7 +103,3 @@
 
 - **VHF and UHF work**, and HF only on **20 m and up**.
 - It calls factions on the ground beneath it, and convoys there reach it. Far HF stations are heard only on the ground.
-
-## Tested in game
-
-Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

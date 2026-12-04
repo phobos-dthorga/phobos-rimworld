@@ -25,8 +25,8 @@ in the [changelog](CHANGELOG.md).
 - **Partly tested in game.** Besides the stuck vehicle fires and one missile strike on an earlier version (the version line
   above), the owner has passed the Prison Labor guard, drone platforms kept topped up and drones called home in time, soldiers
   going back to their own guns, sidearms that loop being stopped, mech rechargers drawing real power, and the Nice Research Tab
-  guard. The list, with dates and what passed only in part, ends the guide's [Patches
-  chapter](../../docs/player-guide/patches.md#tested-in-game). **Everything else is not yet tested in game.**
+  guard. The list, with dates and what passed only in part, is on the guide's [Tested in
+  game](../../docs/player-guide/tested-in-game.md#patches) page. **Everything else is not yet tested in game.**
 - **Needs Harmony and D'thorga Framework 0.420.0 or later.** **Load it after the mods it patches**: its About file asks for that
   order, so RimSort sorts it for you. **Switch it on yourself**: nothing else requires it.
 - **RimWorld 1.7 only.**

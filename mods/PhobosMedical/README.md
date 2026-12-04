@@ -17,8 +17,8 @@ in game, nor is the merged mod as a whole.
 
 - **Partly tested in game.** Besides the items on the version line above, the owner has passed doctors' work with many wounded,
   field care giving way to the carry, and, with Rimatomics, radiation sickness running its real course and converting once, all on
-  D'thorga Medical itself. The list, with dates and what passed only in part, ends the guide's [Medical
-  chapter](../../docs/player-guide/medical.md#tested-in-game). **Everything else is not yet tested in game.**
+  D'thorga Medical itself. The list, with dates and what passed only in part, is on the guide's [Tested in
+  game](../../docs/player-guide/tested-in-game.md#medical) page. **Everything else is not yet tested in game.**
 - **Needs Harmony, D'thorga Framework 0.442.0 or later and Vanilla Expanded Framework, loaded before it.** Its About file asks for
   that order, so RimSort and the game's sorter get it right.
 - **RimWorld 1.7 only.**

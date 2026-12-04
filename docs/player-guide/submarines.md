@@ -10,6 +10,7 @@ upgrades let it rest on the bottom, listen, ping, and carry a laboratory. The di
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Set aside for now** (20 November 2026): submarines are on the back burner. **The Fathom is not on the build menu**, and its upgrade parts are made at no bench. **The D'thorga: Submarines
   research tab shows only in a colony that has already put research into it**; elsewhere it is out of sight. **A boat already built
   keeps working**, with everything below. What follows is how it works when it is in play.
@@ -107,9 +108,3 @@ trying out diving, in deep or chest-deep water. It wears the Crawler's bare hull
 ## Where to read more
 
 What changed in each version is in [D'thorga Vehicles' changelog](../../mods/PhobosVehicles/CHANGELOG.md).
-
-## Tested in game
-
-The owner has not yet passed anything in this chapter ([the test list](../development/in-game-test-pass.md)).
-
-Everything in this chapter is not yet tested in game.

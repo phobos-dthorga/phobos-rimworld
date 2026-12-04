@@ -7,6 +7,7 @@ the sea, and five trailers any of them can tow: a flatbed, two bowsers, the Bill
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#working-vehicles) lists for this chapter.
 - **Needs Vehicle Framework and D'thorga Framework**, loaded before it. RimWorld 1.7 only.
 - **Each vehicle has its own research on the D'thorga tab**, after **vehicle parts** (the trailers after **towing and trailers**), and
   is built from the Architect's **motor pool** tab. Its upgrades need the research they name.
@@ -736,21 +737,3 @@ the Harrier, and others ([the real figures record](../development/vehicle-real-f
 ## Where to read more
 
 What changed in each version is in [D'thorga Vehicles' changelog](../../mods/PhobosVehicles/CHANGELOG.md).
-
-## Tested in game
-
-What the owner has passed, by row of [the test list](../development/in-game-test-pass.md). A row passed **in part** says which part.
-
-| Row | What the owner passed | Date |
-| --- | --- | --- |
-| 13 | The survey truck surveys, and its boom swings out and folds (its upgrades not reported on) | 9 Nov 2026 |
-| 84 | **In part:** the Busbar's size and look (its output and conduits not yet) | 13 Nov 2026 |
-| 128 | The tanker's electric pump | 23 Nov 2026 |
-| 176 | The tanker's upgrades branch from its tanks, and its quieter inspect pane | 18 Nov 2026 |
-| 201 | The Talus gathers by itself | 21 Nov 2026 |
-| 251 | A truck with nobody aboard calls for a driver | 21 Nov 2026 |
-| 298 | A tall upgrade tree scrolls, and the trucks' trees fit | 21 Nov 2026 |
-| 433 | A tanker's load counts as weight | 23 Nov 2026 |
-| 441 | The fuel bowser and the flatbed sit on their drawbars through a curve and after stopping | 23 Nov 2026 |
-
-Everything else in this chapter is not yet tested in game.

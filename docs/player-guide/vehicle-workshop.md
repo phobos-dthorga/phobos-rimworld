@@ -10,6 +10,7 @@ road](vehicles-on-the-road.md). [Back to the guide](README.md).
 
 ## Read this first
 
+- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#the-vehicle-workshop) lists for this chapter.
 1. **Build a vehicle parts bench early**: research **vehicle parts**, then find it in the Architect's **D'thorga** tab, under
    **Motor pool**. Every part, service kit, booster pack and refill of ours is made only there.
 2. **Tick Vehicle parts in at least one stockpile or shelf.** Kits and parts have a storage category of their own, and stockpiles
@@ -363,18 +364,3 @@ still be fitted on its own below.
 How fittings and upgrades work underneath is in the reference page on [upgrades and
 fittings](../development/systems/upgrades-and-fittings.md), and the buildings in [stations, the yard and
 depots](../development/systems/stations-yard-and-depots.md).
-
-## Tested in game
-
-What the owner has passed, by row of [the test list](../development/in-game-test-pass.md). A row passed **in part** says which part.
-
-| Row | What the owner passed | Date |
-| --- | --- | --- |
-| 8 | Fittings and tunes: materials hauled, the work done, and a mechanic below the skill refused and told why | 18 Nov 2026 |
-| 64 | **In part:** families and tunes ordered several at once queue as they should | 13 Nov 2026 |
-| 161 | The cold-weather pack's fittings, ordered as a family | 23 Nov 2026 |
-| 165 | Serious work waits for the dyno bay, and is done there | 18 Nov 2026 |
-| 195 | An upgrade waiting for research refuses, and names the project | 19 Nov 2026 |
-| 451 | **In part:** work materials laid out beside the vehicle, and an aircraft's engines fitted (what is left over set down beside it not yet) | 23 Nov 2026 |
-
-Everything else in this chapter is not yet tested in game.

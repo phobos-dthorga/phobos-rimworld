@@ -12,9 +12,9 @@ requirements and every setting and figure; its changelog says what changed and w
 
 ## Read this first (gotchas)
 
-- **Everything in this guide is not yet tested in game, unless the "Tested in game" table at the end of its chapter says the
-  owner passed it.** Not yet tested means built and checked offline (builds, unit tests, reading the game's code), but not yet
-  seen working in a real colony. Treat it as "should work".
+- **Everything in this guide is not yet tested in game, except what [Tested in game](tested-in-game.md) lists.** Not yet
+  tested means built and checked offline (builds, unit tests, reading the game's code), but not yet seen working in a real
+  colony. Treat it as "should work".
 - **Nothing is on the Steam Workshop yet.** Every mod installs from source today: see [getting started](getting-started.md).
 - **RimWorld 1.7 only.** No mod here supports 1.6.
 - **D'thorga Framework goes first.** Every other D'thorga mod needs it, loaded above them. Each mod's About file asks for the
@@ -131,6 +131,7 @@ the same way; each mod's README lists its own.
 
 | Chapter | Mod or area | What it covers |
 | --- | --- | --- |
+| [Tested in game](tested-in-game.md) | Every mod | What the owner has passed in a real colony, chapter by chapter |
 | [Getting started](getting-started.md) | Every mod | Installing, load order, settings to decide first, research, adding and removing a mod |
 | [Vehicle systems](vehicle-systems.md) | D'thorga Framework, with VF | Any mod's vehicles: the tabs, lamps, wear, services, batteries and jump-starts |
 | [Vehicle damage and repairs](vehicle-damage-and-repairs.md) | D'thorga Framework, with VF | Hits, knocked-out weapons, glass, fire, replacing parts, hulls |

@@ -10,7 +10,7 @@ for it. [Back to the guide](README.md).
 - **Ask a neutral town before you build within 3 tiles of it.** Built without a word, it costs 8 goodwill, once.
 - **The steel goes with the caravan.** About 50 for each tile, so 500 for 10 tiles: 250 kg.
 - **A new line does not switch anything on by itself.** The far end wants a transformer too, set to **Takes power in**, if it is a home of yours. Towns and far sites need nothing.
-- **Nothing in this chapter is tested in game yet.**
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 
 ## Your first line
 
@@ -126,7 +126,3 @@ On the world map a line that stands is drawn with its poles, a planned one broke
 
 - **D'thorga Radio Framework**: the [over-the-horizon radar's sites](radar.md#seeing-over-the-horizon) run on a line. Each takes what its own generators leave it short of. **The line carries data too** ([mail and radar pictures](radio-mail.md#along-a-power-line)), and **an old one hums on HF**.
 - **Vehicle Framework**: a convoy lays a line as a caravan on foot does, and its crews do the work.
-
-## Tested in game
-
-The owner has not yet passed anything in this chapter ([the test list](../development/in-game-test-pass.md)).
