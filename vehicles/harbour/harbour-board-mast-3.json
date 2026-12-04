@@ -1,0 +1,51 @@
+{
+  "file": "harbour-board-mast-3.png",
+  "sha256": "1457d0c378d36e2ffff5aa656164201156a394db52839c3a4a1bfbe3b320773f",
+  "date": "2026-12-04T20:22:54",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a harbour signal station mast, rigged like the signal mast of an old steamship. Image 1 is our approved mast from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nPortrait canvas, plain pure white background, the object centred, its height filling about 94 percent of the canvas. The mast must NOT look like a cross. It is made of two overlapping poles, as a ship's mast is: a thick varnished brown lower pole, and a thinner white upper pole fixed in front of it, the two overlapping for a short way between two black iron bands. At that overlap sits a small square wooden lookout platform with a low rail. From just under the platform ONE long slanting spar, a gaff, rises up and out to the RIGHT at forty-five degrees. Near the top of the upper pole are TWO short thin crossarms, one above the other, the lower one wider. Dark rope stays run from the platform down to the ground on both sides, spread wide like a narrow tent, with rope ladder rungs between the two stays on the left. Two thin bare signal lines hang from the lower crossarm to the platform rail. NOTHING hangs on the lines: no flags, balls, cones or lamps.\n\nAt the foot, in front of the lower pole, a wide LOW open blackboard in a plain thick wooden frame leans back on two short legs: no roof, no case, no box. It shows three simple white chalk wave lines and nothing else. Beside it, at the right, one round brass barometer with a plain pale blank face on a short post.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object.",
+  "seed": 3,
+  "size": [
+    1024,
+    1536
+  ],
+  "request_file": "assets/phobos-vehicles/requests/harbour-mast-fix-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1228,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 524
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2600
+  },
+  "cost_usd": 0.0494,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1536
+  ],
+  "seconds": 23.8,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+      "sha256": "bd538397cac78e79d5c6897307349910f249fdeca835e425794503268d867bb6",
+      "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+    }
+  ]
+}

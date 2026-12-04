@@ -1,0 +1,51 @@
+{
+  "file": "harbour-board-mast-2.png",
+  "sha256": "a48f3a3cfa2f3162e4d0887898a981c560a3a43abc6c3698f346813dc253fcda",
+  "date": "2026-12-04T20:04:34",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a harbour signal mast with a notice board at its foot. Image 1 is our approved mast from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nPortrait canvas, plain pure white background, the object centred, its height filling about 94 percent of the canvas. A tall white-painted timber pole with a small round ball cap, and, two thirds of the way up, one horizontal crossarm as wide as half the canvas. Two thin bare signal lines run from each end of the crossarm straight down to cleats at the foot. NOTHING hangs on the lines: no flags, balls, cones or lamps. At the foot, in front of the pole, a wide low wooden notice board on two stout timber posts with a small shingle roof, holding a dark slate chalkboard with three simple white chalk wave lines, and two round brass instruments with plain pale blank faces on its right.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1024,
+    1536
+  ],
+  "request_file": "assets/phobos-vehicles/requests/harbour-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1082,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 378
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2454
+  },
+  "cost_usd": 0.0487,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1536
+  ],
+  "seconds": 22.1,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+      "sha256": "bd538397cac78e79d5c6897307349910f249fdeca835e425794503268d867bb6",
+      "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+    }
+  ]
+}
