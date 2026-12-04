@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mail/Mailbag.png",
+  "source": "assets/phobos-radio/generated/mailbag/mailbag-1.png",
+  "source_sha256": "bc8bf86665969999a97b311f34c57285bba53c07cefa89a25c763617d4ee48ef",
+  "target_sha256": "7f59b4d5aaa39f0223560bcb33cf05b51085f98ada200ac55935223e645d165c",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "bc8bf86665969999a97b311f34c57285bba53c07cefa89a25c763617d4ee48ef",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-04T23:42:59",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -4,8 +4,6 @@
     Eyes on the mail (Radio 0.197.0; docs/development/radio-mail.md, slice 6): code books that seal letters, mailbags for what is too big for the air, the place where somebody is to be
     met, and the ambush that follows a letter an enemy read or wrote. Words and figures are agent-authored, for the owner's review. How long a code book takes is in the radio's rules
     Def (codeBookHours); the chances are in src/PhobosRadio/Physics/MailEyesRule.cs.
-
-    Both things use pictures of the game's own in a colour of their own, for now.
   -->
 
   <ThingDef>
@@ -27,9 +25,8 @@ Take it to the place it is for with a caravan, or send it to a town in a gift. O
     <tradeability>None</tradeability>
     <burnableByRecipe>false</burnableByRecipe>
     <graphicData>
-      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+      <texPath>Phobos/Radio/Things/Mail/CodeBook</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(168, 48, 48)</color>
       <drawSize>0.75</drawSize>
     </graphicData>
     <thingCategories>
@@ -67,9 +64,8 @@ It is opened by itself once it lies at the home it is for. If it is lost, what w
     <tradeability>None</tradeability>
     <burnableByRecipe>false</burnableByRecipe>
     <graphicData>
-      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+      <texPath>Phobos/Radio/Things/Mail/Mailbag</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(122, 128, 84)</color>
       <drawSize>1.05</drawSize>
     </graphicData>
     <thingCategories>

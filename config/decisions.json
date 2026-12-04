@@ -2,32 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "mailbag-picture",
-      "asked": "2026-12-04",
-      "from": "docs/development/radio-mail.md, slice 6 as built",
-      "question": "Shall the mailbag and the code book get pictures of their own?",
-      "context": "Radio Framework 0.197.0 has two new items that colonists carry. The design has the mailbag's picture bought, but no sum was agreed, so both now use the game's own schematic picture: olive for the bag, red for the book. An item of this sort has cost about US$0.12 for two tries.",
-      "options": [
-        {
-          "id": "bag",
-          "label": "The mailbag only",
-          "detail": "A canvas mailbag with a label, as the design has it. Two tries, about US$0.12."
-        },
-        {
-          "id": "both",
-          "label": "The mailbag and the code book",
-          "detail": "Two tries of each, about US$0.24. The book would look like a code book, not a tinted schematic."
-        },
-        {
-          "id": "neither",
-          "label": "Neither: the tinted pictures stay",
-          "detail": "Nothing is spent. A bag that looks like a rolled-up drawing is the weaker of the two."
-        }
-      ],
-      "lean": "bag",
-      "why": "A red book already reads as a book; a bag that looks like papers does not read as a bag."
-    },
-    {
       "id": "power-lines-when",
       "asked": "2026-12-04",
       "from": "docs/development/remote-power.md, still open 1",

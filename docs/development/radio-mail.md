@@ -420,7 +420,7 @@ On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]
 
 ## Slice 6 as built
 
-On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]. Radio 0.197.0 with Framework 0.444.1; test rows 1507 to 1521. **Not yet tested in game.** Two new settings, both **off**: **Enemies may read plain mail** and **False letters**. No picture was bought.
+On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]. Radio 0.197.0 with Framework 0.444.1; test rows 1507 to 1521. **Not yet tested in game.** Two new settings, both **off**: **Enemies may read plain mail** and **False letters**. Its two pictures came a little later, in Radio 0.200.1.
 
 | Part | Where | What it is |
 | --- | --- | --- |
@@ -473,7 +473,7 @@ Each who hears it has 15 % to have somebody listening, three of them at most. [A
 - **Mailbags are offered only where nothing on the air would take it** and it is too big for HF: that is the only place where the design's "let the truck win" was missing, as a satellite or microwave is quicker than a caravan. A town is asked by a small letter, packs it in the time it would take to answer, and keeps it
   until it is fetched.
 - **A bag between homes opens at the home it is for**, or at another if that one is no more. A town's bag opens at any home.
-- **Pictures:** the book and the bag have the game's own picture of a schematic in a colour of their own, and the place on the world map has the game's picture of peace talks. The design has the mailbag's picture **bought**; no money was spent on it, as no sum has been agreed. **It waits for the owner's word.**
+- **Pictures:** the book and the bag had the game's own picture of a schematic in a colour of their own at first. Since Radio 0.200.1 each has its own, bought on the owner's word of 4 Dec 2026 ("Go with pictures for both, please!") and picked by them: try 1 of both. Four tries cost US$0.22. The place on the world map has the game's picture of peace talks.
 - **If the mod is removed**, code books, mailbags and the place on the map go with it, as any mod's things do.
 - **Not yet measured in play** with `scripts/perf.py`: that asks the owner first. By reading, with both settings off it is nothing but one look an hour at whatever books, bags and meetings there are; with the first on, one evaluation of the links from a few enemy towns when a plain report crosses, which is some times a day.
 

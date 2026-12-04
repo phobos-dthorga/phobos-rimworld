@@ -24,6 +24,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.200.1] - 2026-12-04 - Draft
+
+Pictures for the two things radio mail is carried in, picked by the owner. Not yet tested in game (rows 1507 and 1518 show them). **No setting is new or changed.**
+
+### Changed
+
+- **The mailbag and the code book have pictures of their own**: a canvas sack with a green stripe, and a red book with index tabs and a wax seal. They were the game's schematic in a colour of ours. Both are AI-generated (OpenAI gpt-image-2).
+
 ## [0.200.0] - 2026-12-04 - Draft
 
 A radar that sees over the horizon, slices 1 and 2 of 5, on the owner's word. It needs D'thorga Framework 0.447.0. Costs and figures are authored; the radar's power and gains are the Australian Jindalee's. Not yet tested in game (rows 1536 to 1552). **No setting is new, and no default changed. Two have new words**, under Changed.

@@ -1,0 +1,54 @@
+[
+ {
+  "name": "mailbag",
+  "title": "Mailbag (PhobosRadio_Mailbag)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Manpack.png",
+    "role": "our approved canvas pack radio, the owner's pick: match its outline weight, flat shading, canvas and finish only; none of its shapes"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_Mailbag, the mailbag a caravan carries (docs/development/radio-mail.md, ML13)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mail/Mailbag.png",
+   "size": "an item drawn at about 1.05 cells, so about 134 px; requested at 1024",
+   "why": "an item lying in stockpiles, so the paid service; the owner, 4 Dec 2026: \"Go with pictures for both, please! ^ ^\", about US$0.24 for four tries. gpt-image-2 is named because its cost is known, and the sum agreed was its"
+  },
+  "prompt": "Camera directly above, looking straight down at one object lying flat on the ground. Show its upper face only, upright on the canvas, not turned and not in perspective.\n\nCreate an ORIGINAL game item sprite: a full canvas mail sack lying on its back. Image 1 is our approved canvas pack: match its outline weight, flat shading, canvas and finish ONLY, and none of its shapes: no radio, no knobs, no shoulder straps, no pouches.\n\nSquare canvas. The sack is centred and fills about 88 percent of the canvas height on a plain pure white background. It is a plump, soft bag, a little taller than it is wide, wider and rounded at the bottom, with a few lumps where hard square things press against the cloth from inside. The cloth is sturdy natural canvas, pale sand-brown, with one broad dark green stripe running down the middle. Near the top the cloth is gathered tightly into a narrow neck by a thick brown leather strap with a brass buckle, and above the neck the loose mouth of the sack fans out in short pleats. A blank cream paper luggage label hangs from the neck on a short string and lies on the sack, with nothing written on it. The corner of one cream envelope sticks out of the pleated mouth. One small square patch is sewn on near the bottom with big stitches.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details that still read when the picture is very small, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no horn symbol, no people, no shadow on the ground."
+ },
+ {
+  "name": "code-book",
+  "title": "Code book (PhobosRadio_CodeBook)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Manpack.png",
+    "role": "our approved canvas pack radio, the owner's pick: match its outline weight, flat shading and finish only; none of its shapes or colours"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_CodeBook, the code book that seals letters (docs/development/radio-mail.md, ML28)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mail/CodeBook.png",
+   "size": "an item drawn at about 0.75 cells, so about 96 px; requested at 1024",
+   "why": "as the mailbag's"
+  },
+  "prompt": "Camera directly above, looking straight down at one object lying flat on the ground. Show its upper face only, upright on the canvas, not turned and not in perspective.\n\nCreate an ORIGINAL game item sprite: a small thick handmade code book, closed, lying on its back cover. Image 1 is one of our approved items: match its outline weight, flat shading and finish ONLY, and none of its shapes or colours.\n\nSquare canvas. The book is centred, taller than it is wide, and fills about 86 percent of the canvas height on a plain pure white background. Its cover is deep red cloth with worn dark grey metal corners at all four corners and a dark brown leather spine down the left side with two raised bands. Along the right edge a narrow strip of cream pages shows beyond the cover, cut into five stepped index tabs, each a different muted colour. In the middle of the cover is a raised square plate of dull brass holding a grid of four by four small round holes, some dark and some showing cream paper behind. A dark leather strap goes across the lower part of the book from side to side, closed in the middle with a round blob of dark red sealing wax pressed with a plain ring and nothing else.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details that still read when the picture is very small, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no skulls, no magic symbols, no people, no shadow on the ground."
+ }
+]
