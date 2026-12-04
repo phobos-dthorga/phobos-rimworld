@@ -7,7 +7,8 @@ IfModActiveAll, IfModNotActive) through phobos-modkit's RimWorld adapter (loadin
 
 - each mod's section of the register names every one of them as `Mods/<Folder>` (a tie-in's 1.7 assembly folder or Common folder is
   part of its Mods/<Folder>, so naming that, or any path under it, is enough);
-- every `Mods/...` path a section names is a conditional folder of that mod and exists on disk;
+- every `Mods/...` path a section names is a conditional folder of that mod, and is on disk or is where one of our projects builds its
+  assembly: a folder that holds only a built assembly is not in git, so a fresh clone (GitHub's check) has none;
 - the counts in "Read this first" (folders, entries and the folders of each mod) match what LoadFolders.xml lists.
 
 C# tie-ins that look for a mod by name, and MayRequire entries, are not checked: nothing lists them but the code.
@@ -66,6 +67,17 @@ def loaded_conditionally(mod_folder):
     return [folder for folder, _ in found]
 
 
+def built_folders():
+    """{(mod folder, 'Mods/<Folder>')}: where our projects' assemblies go, as Directory.Build.targets reads the two properties."""
+    found = set()
+    for project in sorted((ROOT / 'src').glob('*/*.csproj')):
+        text = project.read_text(encoding='utf-8')
+        mod, tie_in = (re.search('<' + name + '>([^<]+)</' + name + '>', text) for name in ('ModFolder', 'TieInFolder'))
+        if mod and tie_in:
+            found.add((mod.group(1), tie_in.group(1).strip('/')))
+    return found
+
+
 class TieInRegisterTests(unittest.TestCase):
     def setUp(self):
         self.text = REGISTER.read_text(encoding='utf-8')
@@ -85,6 +97,8 @@ class TieInRegisterTests(unittest.TestCase):
                                  'name these LoadFolders.xml folders in the register\'s row for the tie-in (its Where column)')
 
     def test_every_folder_the_register_names_still_loads(self):
+        built = built_folders()
+        self.assertTrue(built, 'no project names a TieInFolder: has the property been renamed?')
         for title, folder in self.mods.items():
             if title not in self.sections:
                 continue
@@ -92,7 +106,8 @@ class TieInRegisterTests(unittest.TestCase):
             for path in self.sections[title]:
                 with self.subTest(mod=title, path=path):
                     self.assertIn(top(path), tops, 'not a conditional folder in this mod\'s LoadFolders.xml: remove or correct it')
-                    self.assertTrue((folder / path).is_dir(), 'no such folder in mods/' + folder.name)
+                    made = (folder.name, top(path)) in built and path.count('/') == 2 and path.endswith('/1.7')
+                    self.assertTrue(made or (folder / path).is_dir(), 'no such folder in mods/' + folder.name + ', and no project builds into it')
 
     def test_the_counts_match(self):
         match = COUNTS.search(self.text)
