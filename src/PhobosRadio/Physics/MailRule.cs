@@ -33,6 +33,8 @@ public interface IMailPiece
     double At { get; set; }
     /// <summary>Whether it is done once it is there, with no answer coming back (Radio 0.153.0: a copy of something sent to another home).</summary>
     bool OneWay => false;
+    /// <summary>A leg of its way is behind it (Radio 0.184.0): it is at <see cref="Stage"/> now, and <see cref="At"/> is when that was.</summary>
+    void Crossed(MailStage leg) { }
 }
 
 /// <summary>A place and its satellite as the mail uses them: the figures (null: no link there now), and the tick their one link is busy up to.</summary>
@@ -146,8 +148,10 @@ public static class MailRule
 
     internal static void Next(IMailPiece piece)
     {
-        piece.Stage = After(piece, piece.Stage);
+        MailStage leg = piece.Stage;
+        piece.Stage = After(piece, leg);
         piece.Done = 0;
+        piece.Crossed(leg);
     }
 
     /// <summary>The tick its answer would be home, were nothing in its way, or null when a leg never gets through.</summary>

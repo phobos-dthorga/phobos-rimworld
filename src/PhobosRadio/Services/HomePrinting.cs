@@ -48,8 +48,8 @@ public static class HomePrinting
         if (Scribe.mode == LoadSaveMode.PostLoadInit) waiting.RemoveAll(print => print?.content == null || print.def == null);
     }
 
-    /// <summary>Takes in what a piece of mail brought: printed at once where its kind needs no materials, else it waits for someone to print it.</summary>
-    public static void Take(SatelliteMailItem item, Map there)
+    /// <summary>Takes in what a piece of mail brought: printed at once where its kind needs no materials, else it waits for someone to print it. <paramref name="words"/> came with it.</summary>
+    public static void Take(SatelliteMailItem item, Map there, string words = "")
     {
         if (item.content is not { } content || item.def is not { } def) return;
         item.content = null;
@@ -58,17 +58,20 @@ public static class HomePrinting
         if (def.printCosts.Count == 0)
         {
             Place(content, there);
-            Messages.Message(text, content, MessageTypeDefOf.PositiveEvent, historical: false);
+            RadioMail.Parcel(item, there, content, words, text);
             return;
         }
-        Wait(def, content, there, from, text);
+        waiting.Add(new PrintWaiting { def = def, content = content, home = there.Parent, from = from });
+        RadioMail.Parcel(item, there, content, words, ToPrint(def, text));
     }
+
+    static string ToPrint(SatelliteMailDef def, string text) => text + " " + "PhobosRadioHomes_ToPrint".Translate(CostText(def).Named("COST")).Resolve();
 
     /// <summary>Something to be printed at a home with its kind's materials, and what is said of it.</summary>
     public static void Wait(SatelliteMailDef def, Thing content, Map there, string from, string text)
     {
         waiting.Add(new PrintWaiting { def = def, content = content, home = there.Parent, from = from });
-        Messages.Message(text + " " + "PhobosRadioHomes_ToPrint".Translate(CostText(def).Named("COST")).Resolve(), there.Parent, MessageTypeDefOf.PositiveEvent, historical: false);
+        Messages.Message(ToPrint(def, text), there.Parent, MessageTypeDefOf.PositiveEvent, historical: false);
     }
 
     /// <summary>The next thing to print at a home, or null.</summary>

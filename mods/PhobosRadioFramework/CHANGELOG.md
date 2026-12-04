@@ -24,6 +24,30 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.184.0] - 2026-12-04 - Draft
+
+Radio mail, slice 1: the inbox. Needs D'thorga Framework 0.439.0, which keeps the mail and has its one new setting, **Most mail kept**. Not yet tested in game.
+
+### Added
+
+- **An inbox.** Everything that comes by mail is kept: towns' answers, pictures, books, what your other homes send, and all that researchers write. Press **Mail and data** on any station. You can search it, pin a letter, mark it
+  unread or throw it away.
+- **Letters on paper**, with a stamp in the sender's colours, a signature, and a **postmark for where it was written and where it came to**. Under it stands the way it really came, place by place, with the times.
+- **A world map across the top of the mail window**: the land round your places, the night moving over it, and everything under way on its line. Click a town to write to it.
+- **Four grades of urgency**: Routine, Priority, Immediate and Flash. The more urgent goes on the air first, ahead of what still waits, and an answer comes back as urgent as your letter. Nothing already crossing is broken off.
+- **Each grade makes itself known in its own way** (the owner's card, 4 December 2026): Immediate and Flash open by themselves, Priority comes as a letter at the side of the screen, and Routine lights one alert and **an amber lamp on your
+  radio stations** while it waits.
+- **Who writes**: for every sender, choose how their mail makes itself known, or block them. They are never told. A stranger's first letters only ever count as routine, whatever they write on them.
+- **Answer**, and buttons that do what a letter is about: open the picture album or the joint research, say yes or no to a town's question, show the book that came.
+- **Dev actions**: Mail: a letter of each grade; Mail: fill the box.
+
+### Changed
+
+- **What came as one of the game's own letters, or as a line at the top of the screen, now comes as mail**: answers from towns, letters and pictures between homes, books, data waiting to be printed, and researchers' notes. Losses and refusals still come
+  as they did. What a letter brings (goodwill, mood, notes, a book) comes whether or not you keep the letter.
+- **The mail window is bigger and has four panes**: Inbox, Under way, Write, and Who writes. All that it did before is under Under way and Write.
+- **A researcher you have blocked does not write first.**
+
 ## [0.183.0] - 2026-12-04 - Draft
 
 The big satellite. Needs D'thorga Framework 0.436.0. Not yet tested in game.

@@ -1234,7 +1234,8 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 
 1. Make a **mail satellite** at the fabrication bench (the same research as the first satellite) and launch it. The **geostationary satellite** carries
    mail too.
-2. Press **Mail and data** on any radio station. Pick a town, then **Send**. Nobody has to sit at the desk.
+2. Press **Mail and data** on any radio station, then **Write**. Pick a town, say how urgent it is, then **Send**. Nobody has to sit at the desk.
+3. The answer comes into [the inbox](#the-inbox-from-01840).
 
 | What you send | Size | What you get | How often |
 | --- | --- | --- | --- |
@@ -1273,6 +1274,37 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **Show passes** (on the silo, on any satellite, or in the mail window) draws each satellite crossing your sky: the arc it takes, the speed of its data
   beneath, and what the pass carries down and up. **Carries most first** puts the best passes at the top.
 - Mail goes to other factions' towns that are willing to talk, and [between your own homes](#data-between-your-own-homes-from-01530).
+- Not yet tested in game.
+
+### The inbox (from 0.184.0)
+
+**Press Mail and data on any radio station.** Everything that comes by mail is kept there, for all your homes together: towns' answers, pictures, books, what your other homes send, and what researchers write.
+
+| Pane | What it is for |
+| --- | --- |
+| **Inbox** | Read what has come. Search it, show only the unread or the pinned, answer, pin, throw away |
+| **Under way** | What is on its way and the one thing each piece waits for. Anything that has not left yet can be called back |
+| **Write** | Send from this home |
+| **Who writes** | Every sender: how their mail makes itself known, and whom you take none from |
+
+**How urgent mail is, and what it does:**
+
+| Grade | How it makes itself known | On the air |
+| --- | --- | --- |
+| **Flash** | Opens by itself, and pauses the game if your own options pause it for a major threat | Before all else that waits |
+| **Immediate** | Opens by itself | Before Priority and Routine |
+| **Priority** | A letter at the side of the screen | Before Routine |
+| **Routine** | One alert, and **an amber lamp winking on your radio stations** | In turn |
+
+- **You choose the grade when you write**, and the answer comes back with the same one. Urgent mail goes ahead of what waits; it does not break off what is already crossing.
+- **Want it otherwise for somebody?** Under **Who writes**, pick how all their mail comes: by its grade, opens, letter, lamp, silent, or not kept.
+- **A stranger's letters only ever count as routine**, whatever they write on them. **Accept** takes them in as anyone you know; **Block** keeps nothing more from them, and they are never told.
+- **Blocking costs you only the words.** Goodwill, notes, pictures and books still come.
+- **Every letter says the way it came**: the round postmarks on the paper, and under it each place in order with its time.
+- **The map across the top** shows your homes, the towns mail reaches, where it is night, and everything under way. **Click a town to write to it.**
+- **How much is kept:** 1,000 letters, by the setting **Most mail kept** (D'thorga Framework's settings, General, Mail). At the limit the oldest read routine letter goes first. **An unread or pinned letter never goes to make room**, so pin what you want to keep.
+- **Gotcha: if all that is kept is unread or pinned, new routine letters are turned away**, and you are told.
+- Letters that researchers wrote before this version are listed too, without postmarks. They cannot be pinned or thrown away.
 - Not yet tested in game.
 
 ### A far ground station (from 0.179.0)
@@ -1341,7 +1373,7 @@ machines' noise reaches it.
   [more in their own fields](#towns-with-no-radio-and-papers-by-road-from-01680)). Anomaly's knowledge projects cannot be shared.
 - **Only your own bench work counts.** Progress from a techprint, or research bought some other way, is never sent.
 - **Choose when to send**: untick **Send rounds without asking**, and press **Send a round now** when it suits you.
-- **The letters stay in the window**, up to 40 from each researcher.
+- **The letters stay in the window**, up to 40 from each researcher. From 0.184.0 they come into [the inbox](#the-inbox-from-01840) as well.
 - **A town you keep waiting for long closes the file** (from 0.171.0): see [If you keep a town waiting](#if-you-keep-a-town-waiting-from-01710).
 - Turn it off in mod settings (Calling page, **Research together with friendly towns**). What was under way is kept.
 - Not yet tested in game.

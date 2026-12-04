@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The letter at the side of the screen for an important message in the colony's mail (Framework 0.439.0; docs/development/radio-mail.md). The game's own picture
+       of a letter, in the paper's colour. A click opens the mail at the message. -->
+  <LetterDef>
+    <defName>PhobosFramework_Mail</defName>
+    <letterClass>Phobos.Framework.Mail.Letter_PhobosMail</letterClass>
+    <color>(232, 211, 150)</color>
+    <flashColor>(232, 211, 150)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive_Good</arriveSound>
+  </LetterDef>
+</Defs>

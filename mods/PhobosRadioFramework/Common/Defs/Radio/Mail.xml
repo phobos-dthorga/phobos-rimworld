@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Radio mail, the inbox (Radio 0.184.0; docs/development/radio-mail.md, slice 1): the ways mail comes by, with the word on the postmark and the colour of its line on
+    the mail's map, and the kinds of message the radio puts in the colony's mail. Both Def types are D'thorga Framework's, so any mod may add its own.
+    A way's word stands at the foot of a postmark, so keep it short.
+  -->
+  <Phobos.Framework.Mail.PhobosMailWayDef>
+    <defName>PhobosRadio_BySatellite</defName>
+    <label>satellite</label>
+    <colour>(99, 199, 232)</colour>
+    <high>true</high>
+  </Phobos.Framework.Mail.PhobosMailWayDef>
+
+  <Phobos.Framework.Mail.PhobosMailWayDef>
+    <defName>PhobosRadio_ByMicrowave</defName>
+    <label>microwave</label>
+    <colour>(233, 131, 180)</colour>
+  </Phobos.Framework.Mail.PhobosMailWayDef>
+
+  <Phobos.Framework.Mail.PhobosMailWayDef>
+    <defName>PhobosRadio_ByDataRadio</defName>
+    <label>data radio</label>
+    <colour>(143, 208, 130)</colour>
+  </Phobos.Framework.Mail.PhobosMailWayDef>
+
+  <!-- A researcher's letter that one of the colony's own people read out over the radio, from the town. -->
+  <Phobos.Framework.Mail.PhobosMailWayDef>
+    <defName>PhobosRadio_ByVoice</defName>
+    <label>read out</label>
+    <colour>(201, 182, 242)</colour>
+  </Phobos.Framework.Mail.PhobosMailWayDef>
+
+  <!-- Carried by somebody: a traveller, or a caravan with a case of papers. -->
+  <Phobos.Framework.Mail.PhobosMailWayDef>
+    <defName>PhobosRadio_ByHand</defName>
+    <label>by hand</label>
+    <colour>(204, 170, 122)</colour>
+  </Phobos.Framework.Mail.PhobosMailWayDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Letter</defName>
+    <label>letter</label>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Picture</defName>
+    <label>picture</label>
+    <workerClass>Phobos.Radio.UI.RadioMailPicture</workerClass>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Book</defName>
+    <label>book</label>
+    <iconPath>Things/Item/Book/Novel/Novel</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_ToPrint</defName>
+    <label>to print</label>
+    <iconPath>Things/Item/Book/Novel/Novel</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Research</defName>
+    <label>research</label>
+    <workerClass>Phobos.Radio.UI.RadioMailResearch</workerClass>
+    <iconPath>Things/Item/Book/Schematic/Schematic</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_ResearchOffer</defName>
+    <label>question</label>
+    <workerClass>Phobos.Radio.UI.RadioMailOffer</workerClass>
+    <iconPath>Things/Item/Book/Schematic/Schematic</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+</Defs>

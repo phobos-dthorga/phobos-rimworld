@@ -199,6 +199,14 @@
       <li>We have planted a tree by the door at {TOWN}, for when you visit. It is a very small tree. There is no hurry.</li>
       <li>Nothing broke this week. We are as surprised as you are. Love to everyone at {HOME}.</li>
     </replies>
+    <!-- What goes there, as they read it: {TOWN} is the home that writes, {HOME} the one that reads. -->
+    <writes>
+      <li>Everyone at {TOWN} has put a line in, and some have put in two. The long one about the soup is not to be read out at supper.</li>
+      <li>Nothing happened here this week, which we report with great pride. How is everybody at {HOME}? Be honest. We will know.</li>
+      <li>We are sending this before anybody can think better of it. We miss you. The place is too tidy, and somebody has to say so.</li>
+      <li>The kettle still whistles flat. The third step still creaks. We thought {HOME} should know that some things can be relied on.</li>
+      <li>If this reaches you in good order, the radio is working. If it does not, please disregard it.</li>
+    </writes>
   </Phobos.Radio.SatelliteMailDef>
 
   <Phobos.Radio.SatelliteMailDef>
@@ -230,6 +238,10 @@
       <Cloth>30</Cloth>
       <WoodLog>20</WoodLog>
     </printCosts>
+    <writes>
+      <li>Scanned at {TOWN}, every page, in the right order as far as anybody can tell. Ours stays here, so there is no hurry to give it back.</li>
+      <li>Somebody here cried at the last chapter and will not say who. Print it and find out why.</li>
+    </writes>
   </Phobos.Radio.SatelliteMailDef>
 
   <Phobos.Radio.SatelliteMailDef>
@@ -247,6 +259,10 @@
       <Cloth>15</Cloth>
       <WoodLog>10</WoodLog>
     </printCosts>
+    <writes>
+      <li>Please play it somewhere quiet. It was recorded somewhere that was not.</li>
+      <li>Copied from our tape at {TOWN}. Whoever learns it best at {HOME} owes us a lesson back.</li>
+    </writes>
   </Phobos.Radio.SatelliteMailDef>
 
   <Phobos.Radio.SatelliteMailDef>
@@ -265,5 +281,9 @@
       <Cloth>5</Cloth>
       <WoodLog>3</WoodLog>
     </printCosts>
+    <writes>
+      <li>Every measurement was taken twice. Where the two did not agree, we took it a third time and went with the one we liked.</li>
+      <li>This is the best thing we have made at {TOWN}. Make a better one, if you can. We dare you.</li>
+    </writes>
   </Phobos.Radio.SatelliteMailDef>
 </Defs>

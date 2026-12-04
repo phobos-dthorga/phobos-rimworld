@@ -23,6 +23,8 @@
        antenna of its own (a stub, -20 dBi, authored): it needs a dipole or a whip on its coax. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_HfStation</defName>
+    <!-- Drawn each frame too, for its mail lamp (Radio 0.184.0). -->
+    <drawerType>MapMeshAndRealTime</drawerType>
     <label>HF station</label>
     <description>A high-frequency transceiver of a hundred watts, its power supply and an antenna tuner, for single-sideband voice on every HF band from 80 m to 10 m. Its own stub antenna is almost useless: run coax to a dipole outside. Along the ground HF reaches tens of kilometres from an upright antenna; from a flat dipole it reaches little that way, as the dipole's strength is the sky.</description>
     <thingClass>Building</thingClass>
@@ -99,6 +101,12 @@
              power is lost (docs/development/radio-hf-upgrades.md, the tuner and the SWR meter). -->
         <tunerMaxSwr>3</tunerMaxSwr>
         <engageSound>PhobosRadio_SquelchStation</engageSound>
+      </li>
+      <!-- Radio 0.184.0: its mail lamp, the little light on the front of the power supply; measured from the picture. -->
+      <li Class="Phobos.Radio.CompProperties_RadioMarks">
+        <marks>
+          <li><kind>MailLamp</kind><offset>(0.617,0,0.164)</offset><size>0.05</size></li>
+        </marks>
       </li>
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>

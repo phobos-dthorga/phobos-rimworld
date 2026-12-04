@@ -1,16 +1,19 @@
 using System.Collections.Generic;
+using Phobos.Framework.Mail;
 using Phobos.Framework.Upgrades;
 using UnityEngine;
 using Verse;
 
 namespace Phobos.Radio;
 
-/// <summary>What a mark shows: a transmit lamp, a meter's needle, or an aviation warning light.</summary>
+/// <summary>What a mark shows: a transmit lamp, a meter's needle, an aviation warning light, or that there is mail.</summary>
 public enum RadioMarkKind
 {
     TransmitLamp,
     Needle,
     WarningLight,
+    /// <summary>It winks while there is mail at the place that nobody has read (Radio 0.184.0).</summary>
+    MailLamp,
 }
 
 /// <summary>An upgrade that lifts a mark, and by how many cells.</summary>
@@ -59,12 +62,16 @@ public class CompRadioMarks : ThingComp
     private const int FlashOnTicks = 30;
     /// <summary>Below this glow of the sky, the warning light shows (authored: dusk to dawn).</summary>
     private const float NightGlow = 0.35f;
+    /// <summary>The mail lamp's two short winks, then a rest: two seconds at normal speed (authored).</summary>
+    private const int WinkTicks = 120;
     private const float NeedleRestDegrees = -50f;
     private const float NeedleSweepDegrees = 100f;
     private const float NeedleThickness = 0.012f;
 
     private static readonly Color LampColour = new(1f, 0.32f, 0.18f);
     private static readonly Color NeedleColour = new(0.08f, 0.08f, 0.09f);
+    private static readonly Color MailColour = new(1f, 0.78f, 0.30f);
+    private static readonly Color MailGlowColour = new(1f, 0.72f, 0.24f, 0.30f);
     private static readonly Color WarningColour = new(1f, 0.12f, 0.1f);
     private static readonly Color WarningGlowColour = new(1f, 0.15f, 0.1f, 0.28f);
 
@@ -94,9 +101,15 @@ public class CompRadioMarks : ThingComp
                 case RadioMarkKind.WarningLight:
                     if (parent.Map.skyManager.CurSkyGlow < NightGlow && (Find.TickManager.TicksGame + Seed) % FlashTicks < FlashOnTicks)
                     {
-                        Square(at + new Vector3(0f, 0.001f, 0f), mark.size * 3f,
-                            MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Transparent, WarningGlowColour), 45f);
-                        Square(at + new Vector3(0f, 0.002f, 0f), mark.size, SolidColorMaterials.SimpleSolidColorMaterial(WarningColour), 45f);
+                        Light(at, mark.size, WarningColour, WarningGlowColour);
+                    }
+                    break;
+                case RadioMarkKind.MailLamp:
+                    // A look at a count kept until the mail changes; only with something to read is the station's power asked after.
+                    if (PhobosMail.UnreadAt(parent.Map.Parent) > 0 && Winks() && Services.RadioFlare.Works(parent))
+                    {
+                        Light(at, mark.size, MailColour, MailGlowColour);
+                        if (Seen.Wants("radio.mail-lamp", parent)) Seen.Note("radio.mail-lamp", parent, parent.LabelNoCount);
                     }
                     break;
             }
@@ -159,6 +172,14 @@ public class CompRadioMarks : ThingComp
         }
         // A voice signal's power swings with the speech: a gentle flutter about three quarters.
         return 0.75f + 0.08f * Mathf.Sin((Find.TickManager.TicksGame + Seed) * 0.35f);
+    }
+
+    private bool Winks() => ((Find.TickManager.TicksGame + Seed) % WinkTicks) is < 16 or >= 28 and < 44;
+
+    private static void Light(Vector3 at, float size, Color colour, Color glow)
+    {
+        Square(at + new Vector3(0f, 0.001f, 0f), size * 3f, MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Transparent, glow), 45f);
+        Square(at + new Vector3(0f, 0.002f, 0f), size, SolidColorMaterials.SimpleSolidColorMaterial(colour), 45f);
     }
 
     private static void Square(Vector3 at, float size, Material material, float degrees) =>

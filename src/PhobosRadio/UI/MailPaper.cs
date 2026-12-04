@@ -1,0 +1,271 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Mail;
+using Phobos.Radio.Services;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.UI;
+
+/// <summary>
+/// A letter as it lies on the desk (Radio 0.184.0; docs/development/radio-mail.md, "How it looks"): typed on the stock its sender's people write on, with their stamp in their
+/// colour, and a postmark for where it was written and where it came to. Stamp, postmarks and ink are drawn here, in code; how each lies, and how well it was inked, comes from
+/// the message's own number, so a letter looks the same whenever it is opened.
+/// <para>Cost: five small pictures made once a session. A letter on screen is some eighty labels, most of them the postmarks' single letters.</para>
+/// </summary>
+public static class MailPaper
+{
+    const float StampWide = 62f, StampHigh = 76f, MarkSize = 88f, Pad = 18f;
+    /// <summary>The longest name round a postmark, in letters: more would meet itself.</summary>
+    const int MarkLetters = 17;
+
+    static readonly Color[] Inks = { new(0.10f, 0.12f, 0.26f), new(0.34f, 0.07f, 0.09f), new(0.07f, 0.07f, 0.08f) };
+    static readonly Color Cream = new(0.95f, 0.93f, 0.87f);
+    /// <summary>What another home of the colony's writes on, and anybody whose people have no stock of their own: typing paper.</summary>
+    static readonly (Color Paper, Color Ink, Color Edge, int EdgeWidth) Typing = (new Color(0.914f, 0.875f, 0.776f), new Color(0.169f, 0.149f, 0.125f), new Color(0.70f, 0.64f, 0.52f), 1);
+
+    static Texture2D? ring, waves, perforated, disc;
+
+    /// <summary>The whole letter; it scrolls when it is long.</summary>
+    public static void Draw(Rect rect, PhobosMessage message, ref Vector2 scroll)
+    {
+        (Color paper, Color ink, Color edge, int edgeWidth) = message.stamp is { isPlayer: false } people ? PaperStock.Of(people.techLevel, message.stampColour, gilt: false) : Typing;
+        Widgets.DrawBoxSolid(new Rect(rect.x + 3f, rect.y + 4f, rect.width, rect.height), new Color(0f, 0f, 0f, 0.35f));
+        Widgets.DrawBoxSolid(rect, paper);
+        GUI.color = edge;
+        Widgets.DrawBox(rect, edgeWidth);
+        GUI.color = Color.white;
+
+        Texture? picture = message.kind?.Worker.Picture(message);
+        float wide = rect.width - Pad * 2f - 16f, pictureHigh = picture == null ? 0f : Mathf.Min(wide, 360f) * picture.height / picture.width;
+        float headHigh = MarkSize + 16f, wordsHigh, signHigh = message.signed.Length > 0 ? 52f : 0f;
+        using (new TextBlock(GameFont.Small)) wordsHigh = message.words.Length > 0 ? Text.CalcHeight(message.words, wide) : 0f;
+        var view = new Rect(0f, 0f, rect.width - 16f, Mathf.Max(rect.height - 4f, headHigh + wordsHigh + pictureHigh + signHigh + 48f));
+        Widgets.BeginScrollView(rect, ref scroll, view);
+        try
+        {
+            Heading(view.width, message, ink, paper);
+            float y = headHigh;
+            Widgets.DrawBoxSolid(new Rect(Pad, y - 4f, view.width - Pad * 2f, 1f), Faded(ink, 0.35f));
+            y += 8f;
+            if (picture != null)
+            {
+                var box = new Rect(Pad, y, Mathf.Min(wide, 360f), pictureHigh);
+                Widgets.DrawBoxSolid(box.ExpandedBy(4f), Cream);
+                GUI.DrawTexture(box, picture);
+                y = box.yMax + 14f;
+            }
+            if (message.words.Length > 0)
+            {
+                using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(Pad, y, wide, wordsHigh + 4f), message.words);
+                y += wordsHigh + 8f;
+            }
+            if (message.signed.Length > 0)
+            {
+                PenSignature.Draw(new Rect(Pad + 4f, y, 150f, 26f), message.signed, Faded(Inks[0], 0.85f));
+                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faded(ink, 0.75f))) Widgets.Label(new Rect(Pad, y + 28f, 260f, 20f), message.signed);
+            }
+        }
+        finally
+        {
+            Widgets.EndScrollView();
+        }
+    }
+
+    static Color Faded(Color colour, float share) => new(colour.r, colour.g, colour.b, share);
+
+    static void Heading(float wide, PhobosMessage message, Color ink, Color paper)
+    {
+        var stamp = new Rect(wide - Pad - StampWide, 12f, StampWide, StampHigh);
+        // How many of its places there is room for: where it was written is stamped on the stamp itself, where it came to beside it.
+        float left = Mathf.Max(200f, stamp.x - MarkSize * 1.5f - 4f) - Pad;
+        using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(Pad, 10f, left, 32f), message.from.Truncate(left));
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faded(ink, 0.8f)))
+        {
+            Widgets.Label(new Rect(Pad, 40f, left, 20f), message.fromWhere.Truncate(left));
+            Widgets.Label(new Rect(Pad, 57f, left, 20f), "PhobosRadioPost_To".Translate(message.homeName.Named("HOME"), DateAt(message.arrivedAt, message.home?.Tile ?? PlanetTile.Invalid).Named("DATE")).Resolve().Truncate(left));
+        }
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(Pad, 75f, left, 26f), ("<b>" + message.subject + "</b>").Truncate(left));
+        if (Event.current.type != EventType.Repaint) return;
+        Stamp(stamp, message, paper);
+        if (message.marks.Count == 0) return;
+        int seed = Gen.HashCombineInt(message.id, 40503);
+        Mark(new Vector2(stamp.x + 3f, stamp.center.y + 9f), message.marks[0], seed, withWaves: true);
+        if (message.marks.Count > 1) Mark(new Vector2(stamp.x - MarkSize * 0.94f, stamp.center.y - 1f), message.marks[^1], seed + 7, withWaves: false);
+    }
+
+    // ---- The stamp ----
+
+    static void Stamp(Rect rect, PhobosMessage message, Color paper)
+    {
+        float tilt = (Gen.HashCombineInt(message.id, 911) & 7) - 3.5f;
+        Turned(rect.center, tilt * 0.6f, () =>
+        {
+            GUI.color = new Color(0f, 0f, 0f, 0.25f);
+            GUI.DrawTexture(new Rect(rect.x + 1f, rect.y + 2f, rect.width, rect.height), perforated ??= Perforated());
+            GUI.color = Cream;
+            GUI.DrawTexture(rect, perforated);
+            GUI.color = Color.white;
+            Rect face = rect.ContractedBy(6f);
+            Color own = message.stampColour;
+            Color.RGBToHSV(own, out float hue, out float strong, out float bright);
+            Widgets.DrawBoxSolid(face, Color.HSVToRGB(hue, strong * 0.85f, Mathf.Clamp(bright, 0.25f, 0.58f)));
+            GUI.color = Faded(Cream, 0.7f);
+            Widgets.DrawBox(face.ContractedBy(2f));
+            if ((message.stamp?.FactionIcon ?? message.kind?.Icon) is { } sign)
+            {
+                GUI.color = Cream;
+                GUI.DrawTexture(new Rect(face.center.x - 17f, face.y + 6f, 34f, 34f), sign, ScaleMode.ScaleToFit);
+            }
+            GUI.color = Color.white;
+            // Its value is what it cost to carry: how big it was.
+            string worth = message.kilobytes > 0f ? RadioData.Size(message.kilobytes * 8000.0) : message.kind?.label ?? "";
+            using (new TextBlock(GameFont.Tiny, TextAnchor.LowerCenter, Cream)) Widgets.Label(new Rect(face.x, face.yMax - 20f, face.width, 20f), worth);
+        });
+    }
+
+    // ---- Postmarks ----
+
+    static void Mark(Vector2 centre, MailPostmark mark, int seed, bool withWaves)
+    {
+        int roll = Gen.HashCombineInt(seed, 7907) & 0xffff;
+        float tilt = roll % 41 - 20f;
+        Color ink = Faded(Inks[(seed & 0xff) % Inks.Length], 0.62f + roll % 23 / 100f);
+        var box = new Rect(centre.x - MarkSize / 2f, centre.y - MarkSize / 2f, MarkSize, MarkSize);
+        Turned(centre, tilt, () =>
+        {
+            GUI.color = ink;
+            if (withWaves) GUI.DrawTexture(new Rect(box.xMax - 5f, centre.y - 17f, 64f, 34f), waves ??= Waves());
+            GUI.DrawTexture(box, ring ??= Ring());
+            GUI.color = Color.white;
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, ink))
+            {
+                Widgets.Label(new Rect(box.x, centre.y - 17f, box.width, 18f), DayAt(mark.at, mark.tile));
+                Widgets.Label(new Rect(box.x, centre.y - 4f, box.width, 18f), HourAt(mark.at, mark.tile));
+            }
+        });
+        Round(centre, MarkSize / 2f - 10f, tilt, Short(mark.place), ink, below: false);
+        if (mark.WayLabel.Length > 0) Round(centre, MarkSize / 2f - 10f, tilt, Short(mark.WayLabel), ink, below: true);
+    }
+
+    static string Short(string name) => (name.Length > MarkLetters ? name.Substring(0, MarkLetters - 1).TrimEnd() + "." : name).ToUpperInvariant();
+
+    static readonly Dictionary<char, float> widths = new();
+
+    static float WidthOf(char letter)
+    {
+        if (!widths.TryGetValue(letter, out float wide)) widths[letter] = wide = Mathf.Max(3f, Text.CalcSize(letter.ToString()).x);
+        return wide;
+    }
+
+    /// <summary>Words round a circle, letter by letter: over its top, or under its foot and still read from left to right.</summary>
+    static void Round(Vector2 centre, float radius, float tilt, string words, Color ink, bool below)
+    {
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, ink))
+        {
+            float whole = words.Sum(WidthOf), along = -whole / 2f;
+            // A name too long for its half of the ring is set closer.
+            float closer = Mathf.Min(1f, radius * 2.5f / Mathf.Max(1f, whole));
+            foreach (char letter in words)
+            {
+                float wide = WidthOf(letter), angle = (along + wide / 2f) * closer / radius * Mathf.Rad2Deg;
+                along += wide;
+                float turn = tilt + (below ? -angle : angle), up = below ? radius : -radius;
+                string one = letter.ToString();
+                Turned(centre, turn, () => Widgets.Label(new Rect(centre.x - 10f, centre.y + up - 10f, 20f, 20f), one));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Draws something turned about a point. The game's own turning (UI.RotateAroundPivot) takes the point for one on the bare screen, and misses it inside a window or a
+    /// scrolled view as soon as the player's UI scale is not 1; this turns first and scales after, so it is right at every scale.
+    /// </summary>
+    static void Turned(Vector2 about, float degrees, Action draw)
+    {
+        Matrix4x4 was = GUI.matrix;
+        GUI.matrix = Matrix4x4.identity;
+        GUIUtility.RotateAroundPivot(degrees, about);
+        GUI.matrix = was * GUI.matrix;
+        try
+        {
+            draw();
+        }
+        finally
+        {
+            GUI.matrix = was;
+        }
+    }
+
+    // ---- Dates ----
+
+    static float LongitudeOf(PlanetTile tile) => tile.Valid ? Find.WorldGrid.LongLatOf(tile).x : Find.AnyPlayerHomeMap is { } home ? Find.WorldGrid.LongLatOf(home.Tile).x : 0f;
+
+    static string DayAt(long at, PlanetTile tile)
+    {
+        float longitude = LongitudeOf(tile);
+        return "PhobosRadioPost_MarkDay".Translate((GenDate.DayOfQuadrum(at, longitude) + 1).Named("DAY"), GenDate.Quadrum(at, longitude).LabelShort().Named("QUADRUM")).Resolve();
+    }
+
+    static string HourAt(long at, PlanetTile tile) => "PhobosRadioPost_MarkHour".Translate(GenDate.HourOfDay(at, LongitudeOf(tile)).Named("HOUR")).Resolve();
+
+    /// <summary>A day and hour in one line, as a place's own clock had it.</summary>
+    public static string DateAt(long at, PlanetTile tile) => DayAt(at, tile) + " " + GenDate.Year(at, LongitudeOf(tile)) + ", " + HourAt(at, tile);
+
+    // ---- Pictures made once ----
+
+    static Texture2D Make(int wide, int high, Func<int, int, float> alpha)
+    {
+        var made = new Texture2D(wide, high, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "PhobosMailPaper" };
+        var pixels = new Color32[wide * high];
+        for (int y = 0; y < high; y++)
+            for (int x = 0; x < wide; x++) pixels[y * wide + x] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(alpha(x, y)) * 255f));
+        made.SetPixels32(pixels);
+        made.Apply();
+        return made;
+    }
+
+    /// <summary>Ink that did not take everywhere: a share of each small patch is thin.</summary>
+    static float Worn(int x, int y) => 0.72f + 0.28f * Mathf.PerlinNoise(x * 0.11f, y * 0.11f) - ((Gen.HashCombineInt(x, y) & 15) == 0 ? 0.3f : 0f);
+
+    static Texture2D Ring()
+    {
+        const int Size = 192;
+        return Make(Size, Size, (x, y) =>
+        {
+            float off = Mathf.Sqrt((x - Size / 2f + 0.5f) * (x - Size / 2f + 0.5f) + (y - Size / 2f + 0.5f) * (y - Size / 2f + 0.5f));
+            float outer = 1.6f - Mathf.Abs(off - Size * 0.485f), inner = 1.2f - Mathf.Abs(off - Size * 0.30f);
+            return Mathf.Max(outer, inner) * Worn(x, y);
+        });
+    }
+
+    static Texture2D Waves() => Make(128, 68, (x, y) =>
+    {
+        float line = 0f;
+        for (int i = 0; i < 4; i++) line = Mathf.Max(line, 1.7f - Mathf.Abs(y - (10f + i * 16f + 3.6f * Mathf.Sin(x * 0.17f))));
+        return line * Worn(x + 40, y) * Mathf.Clamp01((128 - x) / 24f + 0.25f);
+    });
+
+    /// <summary>A stamp's sheet, with half a hole bitten out of it every few pixels all round.</summary>
+    static Texture2D Perforated()
+    {
+        const int Wide = 124, High = 152;
+        const float Every = 12.4f, Bite = 4.2f;
+        return Make(Wide, High, (x, y) =>
+        {
+            float nearX = Mathf.Abs(Mathf.Repeat(x + 0.5f, Every) - Every / 2f), nearY = Mathf.Abs(Mathf.Repeat(y + 0.5f, High / 12f) - High / 24f);
+            float edgeX = Mathf.Min(x + 0.5f, Wide - x - 0.5f), edgeY = Mathf.Min(y + 0.5f, High - y - 0.5f);
+            return Mathf.Min(Mathf.Sqrt(nearX * nearX + edgeY * edgeY), Mathf.Sqrt(nearY * nearY + edgeX * edgeX)) - Bite;
+        });
+    }
+
+    /// <summary>A square stood on its corner.</summary>
+    public static void Diamond(Vector2 centre, float size, Color colour) =>
+        Turned(centre, 45f, () => Widgets.DrawBoxSolid(new Rect(centre.x - size / 2f, centre.y - size / 2f, size, size), colour));
+
+    /// <summary>A soft round dot, for the map's places and lights.</summary>
+    public static Texture2D Disc => disc ??= Make(64, 64, (x, y) => (31f - Mathf.Sqrt((x - 31.5f) * (x - 31.5f) + (y - 31.5f) * (y - 31.5f))) / 2f);
+}

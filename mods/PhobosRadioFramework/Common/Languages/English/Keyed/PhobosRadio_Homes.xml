@@ -34,9 +34,6 @@
   <PhobosRadioHomes_ToPrint>Someone on radio watch will print it, with {COST}.</PhobosRadioHomes_ToPrint>
   <PhobosRadioHomes_Printed>{PAWN} has printed {THING}, sent from {FROM}.</PhobosRadioHomes_Printed>
   <PhobosRadioHomes_NoPaper>needs {COST} in one stack</PhobosRadioHomes_NoPaper>
-  <PhobosRadioHomes_LetterThere>The letter from {FROM} has been read out at {HOME}. People there with someone dear at {FROM}: {COUNT}.</PhobosRadioHomes_LetterThere>
-  <PhobosRadioHomes_LetterBackLabel>Letter from {FROM}</PhobosRadioHomes_LetterBackLabel>
-  <PhobosRadioHomes_LetterBack>Your people at {FROM} have written back:\n\n"{REPLY}"</PhobosRadioHomes_LetterBack>
   <PhobosRadioHomes_LetterLog>Our people at {FROM} wrote back.</PhobosRadioHomes_LetterLog>
   <PhobosRadioHomes_PictureBack>A picture of {FROM} has come. It is in the station's picture album.</PhobosRadioHomes_PictureBack>
 

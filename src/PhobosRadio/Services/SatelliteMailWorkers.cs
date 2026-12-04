@@ -47,26 +47,34 @@ public class SatelliteMailWorker
     /// <summary>It was handed to the station, for another home.</summary>
     public virtual void SentHome(Map home, Map there) { }
 
+    /// <summary>The line that goes with a thing sent to another home; "" where whoever sent it is gone.</summary>
+    protected string Covering(SatelliteMailItem item, Map there) => item.HomeMap is { } home ? Writes(home, there) : "";
+
     /// <summary>It has reached the other home whole, with what it brought in <see cref="SatelliteMailItem.content"/>.</summary>
     public virtual void Reached(SatelliteMailItem item, Map there) { }
 
     /// <summary>The other home's answer is here.</summary>
     public virtual void AnsweredHome(Map home, Map there) { }
 
+    /// <summary>The same with the piece itself (Radio 0.184.0), for what comes in the mail with its postmarks.</summary>
+    public virtual void AnsweredHome(SatelliteMailItem item, Map home, Map there) => AnsweredHome(home, there);
+
     /// <summary>A line they write back, of its Def's own; empty with none. <paramref name="bySatellite"/>: one about the satellite will do as well.</summary>
-    protected string Reply(Map home, MapParent town, bool bySatellite = false) =>
-        (bySatellite ? Def.replies.Concat(Def.repliesBySatellite) : Def.replies).ToList() is not { Count: > 0 } lines ? "" : lines.RandomElement().Formatted(town.Label.Named("TOWN"), home.Parent.Label.Named("HOME"),
-            (town.Faction?.Name ?? "").Named("FACTION")).Resolve();
+    protected string Reply(Map home, MapParent town, bool bySatellite = false) => Line(bySatellite ? Def.replies.Concat(Def.repliesBySatellite).ToList() : Def.replies, home, town);
+
+    /// <summary>A line that goes with what a home sends another (Radio 0.184.0), as the other home reads it: {TOWN} is whoever writes, {HOME} whoever reads.</summary>
+    protected string Writes(Map from, Map to) => Line(Def.writes, to, from.Parent);
+
+    static string Line(List<string> lines, Map home, MapParent writer) => lines.Count == 0 ? "" : lines.RandomElement()
+        .Formatted(writer.Label.Named("TOWN"), home.Parent.Label.Named("HOME"), (writer.Faction?.Name ?? "").Named("FACTION")).Resolve();
 }
 
-/// <summary>A letter to a town and its answer: the words come as one of the game's letters, and goodwill with them.</summary>
+/// <summary>A letter to a town and its answer: the words come in the mail (Radio 0.184.0), and goodwill with them.</summary>
 public sealed class SatelliteMailLetter : SatelliteMailWorker
 {
     public override void Answered(SatelliteMailItem item, Map home, Settlement town)
     {
-        string text = "PhobosRadioMail_LetterHome".Translate(town.Label.Named("TOWN"), (town.Faction?.Name ?? "").Named("FACTION"),
-            Reply(home, town, item.satellite != null).Named("REPLY")).Resolve();
-        Find.LetterStack.ReceiveLetter("PhobosRadioMail_LetterHomeLabel".Translate(town.Label.Named("TOWN")), text, LetterDefOf.PositiveEvent, new GlobalTargetInfo(town), town.Faction);
+        RadioMail.Letter(item, home, town, Reply(home, town, item.satellite != null));
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioMail_LetterLog".Translate(town.Label.Named("TOWN")).Resolve());
     }
 }
@@ -76,26 +84,23 @@ public sealed class SatelliteMailPicture : SatelliteMailWorker
 {
     public override void Sent(Map home, Settlement town) => RadioSstv.MailedOut(home);
 
-    public override void Answered(Map home, Settlement town)
+    public override void Answered(SatelliteMailItem item, Map home, Settlement town)
     {
-        RadioSstv.MailedBack(town);
-        string text = "PhobosRadioMail_PictureHome".Translate(town.Label.Named("TOWN")).Resolve();
-        RadioLog.Add(RadioLogKind.Friend, text);
-        Messages.Message(text, new GlobalTargetInfo(town), MessageTypeDefOf.PositiveEvent, historical: false);
+        RadioMail.Picture(item, home, town, RadioSstv.MailedBack(town));
+        RadioLog.Add(RadioLogKind.Friend, "PhobosRadioMail_PictureHome".Translate(town.Label.Named("TOWN")).Resolve());
     }
 }
 
 /// <summary>A book the town scanned and sent page by page: one of its Def's kinds, printed beside a powered station.</summary>
 public sealed class SatelliteMailBook : SatelliteMailWorker
 {
-    public override void Answered(Map home, Settlement town)
+    public override void Answered(SatelliteMailItem item, Map home, Settlement town)
     {
         if (Def.books.Where(book => book != null).RandomElementWithFallback() is not { } kind) return;
         if (BookUtility.MakeBook(kind, ArtGenerationContext.Outsider, QualityGenerator.Trader) is not { } book) return;
         Thing? station = FactionDoctors.StationEnds(home).FirstOrDefault()?.End.Thing;
         GenPlace.TryPlaceThing(book, station?.Position ?? DropCellFinder.TradeDropSpot(home), home, ThingPlaceMode.Near);
-        string text = "PhobosRadioMail_BookHome".Translate(town.Label.Named("TOWN"), book.LabelCap.Named("BOOK"), Reply(home, town).Named("REPLY")).Resolve();
-        Find.LetterStack.ReceiveLetter("PhobosRadioMail_BookHomeLabel".Translate(), text, LetterDefOf.PositiveEvent, new LookTargets(book), town.Faction);
+        RadioMail.Book(item, home, town, book, Reply(home, town));
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioMail_BookLog".Translate(town.Label.Named("TOWN"), book.LabelCap.Named("BOOK")).Resolve());
     }
 }

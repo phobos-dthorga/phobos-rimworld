@@ -16,6 +16,21 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.439.0] - 2026-12-04 - Draft
+
+A mailbox any mod can post to. Not yet tested in game.
+
+### Added
+
+- **The colony's mail**: one list of letters for all your homes, kept until you throw them away. D'thorga Radio Framework 0.184.0 fills it and has the window for it; with no mod that posts there, nothing of it shows.
+- **A setting, Most mail kept** (General, Mail; 1,000 by default; 250, 500, 1,000 or 2,500). At the limit the oldest read routine letter goes first. One that is unread or pinned never goes to make room.
+- **One alert for all unread mail**, with who wrote and what about. A click opens the mail.
+
+### For modders
+
+- **Any mod can post to the mail** (PhobosMail.Deliver), with kinds of message that bring their own buttons and ways of travel that give the postmarks their words. The modders' page has a section on it, The colony's mail.
+- **A piece of the planet laid out flat** (FlatMapRule), for a map in a window.
+
 ## [0.438.0] - 2026-12-04 - Draft
 
 What D'thorga Chemistry 0.1.0 needed to be whole. Without it nothing here shows. Not yet tested in game.

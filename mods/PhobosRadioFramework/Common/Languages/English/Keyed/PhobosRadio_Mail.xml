@@ -42,7 +42,7 @@
 
   <!-- The mail window. -->
   <PhobosRadioMail_Button>Mail and data</PhobosRadioMail_Button>
-  <PhobosRadioMail_ButtonDesc>Send letters, swap pictures and ask for books, with towns that will talk to you.\n\nA mail satellite reaches any town it passes over: it takes your mail up as it flies over, carries it round the world, and brings the answer back. Towns in range of data radio need no satellite: your station needs a data modem, and so does every relay on the way. Whichever is sooner is used.\n\nBetween your own homes, send copies of books, recorded lessons and worked drawings as well: by microwave at once where your links join them, else by data radio or by satellite, whichever is sooner. Nobody needs to sit at the desk.</PhobosRadioMail_ButtonDesc>
+  <PhobosRadioMail_ButtonDesc>Read the mail that has come, and send some: letters, pictures and books, with towns that will talk to you. Everything that comes is kept in the inbox until you throw it away.\n\nA mail satellite reaches any town it passes over: it takes your mail up as it flies over, carries it round the world, and brings the answer back. Towns in range of data radio need no satellite: your station needs a data modem, and so does every relay on the way. Whichever is sooner is used.\n\nBetween your own homes, send copies of books, recorded lessons and worked drawings as well: by microwave at once where your links join them, else by data radio or by satellite, whichever is sooner. Nobody needs to sit at the desk.</PhobosRadioMail_ButtonDesc>
   <PhobosRadioMail_Title>Mail and data from {HOME}</PhobosRadioMail_Title>
   <PhobosRadioMail_SectionSatellites>Satellites that carry mail</PhobosRadioMail_SectionSatellites>
   <PhobosRadioMail_SectionTowns>Homes and towns</PhobosRadioMail_SectionTowns>
@@ -116,12 +116,8 @@
   <PhobosRadioMail_Lost>{CALL} has fallen silent with mail aboard, and what its memory held is gone:\n\n{LIST}\n\nYou can send again by another satellite.</PhobosRadioMail_Lost>
   <PhobosRadioMail_LostOne>{KIND} with {TOWN}</PhobosRadioMail_LostOne>
   <PhobosRadioMail_LostLog>{CALL} fell silent with mail aboard; pieces lost: {COUNT}.</PhobosRadioMail_LostLog>
-  <PhobosRadioMail_LetterHomeLabel>Letter from {TOWN}</PhobosRadioMail_LetterHomeLabel>
-  <PhobosRadioMail_LetterHome>A letter from {TOWN} of {FACTION} has come:\n\n"{REPLY}"</PhobosRadioMail_LetterHome>
   <PhobosRadioMail_LetterLog>{TOWN} answered our letter.</PhobosRadioMail_LetterLog>
   <PhobosRadioMail_PictureHome>A picture from {TOWN} has come. It is in the station's picture album.</PhobosRadioMail_PictureHome>
-  <PhobosRadioMail_BookHomeLabel>Book from a town</PhobosRadioMail_BookHomeLabel>
-  <PhobosRadioMail_BookHome>The last page is here. {TOWN} scanned {BOOK} for us, and it has been printed and bound beside the station.\n\nWith it came a note:\n\n"{REPLY}"</PhobosRadioMail_BookHome>
   <PhobosRadioMail_BookLog>{TOWN} sent us {BOOK}.</PhobosRadioMail_BookLog>
 
   <!-- Far ground stations (Radio 0.179.0; docs/development/radio-data-links.md, DL24) -->

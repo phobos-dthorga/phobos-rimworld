@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The colony's mail (Framework 0.439.0; docs/development/radio-mail.md): its grades, its letter and alert at the side of the screen, and its setting.
+       The window it is read in is D'thorga Radio Framework's, with its own words. -->
+  <PhobosMail_GradeRoutine>Routine</PhobosMail_GradeRoutine>
+  <PhobosMail_GradePriority>Priority</PhobosMail_GradePriority>
+  <PhobosMail_GradeImmediate>Immediate</PhobosMail_GradeImmediate>
+  <PhobosMail_GradeFlash>Flash</PhobosMail_GradeFlash>
+
+  <PhobosMail_Alert>{COUNT} new in the mail</PhobosMail_Alert>
+  <PhobosMail_AlertAt>{COUNT} new in the mail at {HOME}</PhobosMail_AlertAt>
+  <PhobosMail_AlertDesc>Letters nobody has read yet. They wait in the mail for as long as you like.</PhobosMail_AlertDesc>
+  <PhobosMail_AlertLine>{FROM}: {SUBJECT} ({GRADE})</PhobosMail_AlertLine>
+  <PhobosMail_AlertMore>And {COUNT} more.</PhobosMail_AlertMore>
+  <PhobosMail_AlertClick>Click to open the mail</PhobosMail_AlertClick>
+  <PhobosMail_LetterLabel>Mail: {FROM}</PhobosMail_LetterLabel>
+
+  <PhobosMail_Full>The mail is full: a routine letter from {FROM} was turned away, and they were told so. Nothing could make room for it, as each of the {MOST} letters kept is unread or pinned. Read some, unpin some, or throw some away. More can be kept: see Mail in D'thorga Framework's settings.</PhobosMail_Full>
+
+  <PhobosMail_PersonAt>{PLACE}, {FACTION}</PhobosMail_PersonAt>
+  <PhobosMail_ShowPlace>Show {PLACE}</PhobosMail_ShowPlace>
+  <PhobosMail_ShowThing>Show the {THING}</PhobosMail_ShowThing>
+
+  <PhobosFramework_SettingMostMailKept>Most mail kept</PhobosFramework_SettingMostMailKept>
+  <PhobosFramework_SettingMostMailKeptDesc>How many letters the colony's mail keeps, in all its homes together. They stay until you throw them away. At this limit the oldest read routine letter goes first, then the oldest read letter of any grade. A letter that is unread or pinned never goes to make room; when nothing else can go, a new routine letter is turned away and you are told.
+
+Each letter takes about 2 to 3 kB in the save, so 1,000 of them are 2 to 3 MB.</PhobosFramework_SettingMostMailKeptDesc>
+  <PhobosFramework_MostMailKeptOption>{MOST} letters</PhobosFramework_MostMailKeptOption>
+</LanguageData>

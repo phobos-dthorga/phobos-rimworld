@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.183.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.184.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -153,6 +153,9 @@ figures are here.
   back; a transfer pauses when it sets and goes on at its next pass. **What is aboard when a satellite dies is lost.** The passes window shows each
   satellite crossing your sky and what the pass carries. From 0.150.0 mail uses the channels your calls leave free, or the pauses between them; **calls
   always come first**.
+- **An inbox for all of it (0.184.0)**: everything that comes by mail is kept, on paper, with its stamp, its postmarks and the way it came. Four grades of urgency decide what goes on the air first and how a letter makes itself known: by itself,
+  as a letter at the side, or by one alert and an amber lamp on your stations. Choose otherwise for each sender, or block them
+  ([the guide](../../docs/player-guide/radio.md#the-inbox-from-01840)).
 - **Research together with friendly towns (0.160.0)**: share a project by mail (satellite, or data radio from 0.175.0) with a town's named researcher. They add to the bench work your
   people do and write letters as they go; in return they ask for something small (from 0.165.0 also a log, a picture or samples). Works with any mod's bench research
   ([the guide](../../docs/player-guide/radio.md#research-together-with-a-town-from-01600)). From 0.161.0 each town is good at two or three fields and helps more with those, and

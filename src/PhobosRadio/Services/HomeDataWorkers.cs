@@ -18,7 +18,7 @@ public sealed class HomeDataBook : SatelliteMailWorker
 
     public override Thing? Pack(Thing chosen, Map home) => chosen is Book { Destroyed: false } book && book.MapHeld == home ? BookCopy.Of(book) : null;
 
-    public override void Reached(SatelliteMailItem item, Map there) => HomePrinting.Take(item, there);
+    public override void Reached(SatelliteMailItem item, Map there) => HomePrinting.Take(item, there, Covering(item, there));
 }
 
 /// <summary>A copy of a lesson recorded at a station; the tape stays.</summary>
@@ -33,7 +33,7 @@ public sealed class HomeDataLesson : SatelliteMailWorker
 
     public override Thing? Pack(Thing chosen, Map home) => chosen is RecordedLesson { Destroyed: false } lesson && lesson.MapHeld == home ? lesson.Copy() : null;
 
-    public override void Reached(SatelliteMailItem item, Map there) => HomePrinting.Take(item, there);
+    public override void Reached(SatelliteMailItem item, Map there) => HomePrinting.Take(item, there, Covering(item, there));
 }
 
 /// <summary>Drawings worked up from a masterwork: the set itself goes, so that one piece drawn helps with one piece made.</summary>
@@ -52,7 +52,7 @@ public sealed class HomeDataDrawings : SatelliteMailWorker
         return chosen;
     }
 
-    public override void Reached(SatelliteMailItem item, Map there) => HomePrinting.Take(item, there);
+    public override void Reached(SatelliteMailItem item, Map there) => HomePrinting.Take(item, there, Covering(item, there));
 }
 
 /// <summary>A letter to the people of another home and their answer: everyone there hears the news, and those with family or a friend here most of all.</summary>
@@ -61,16 +61,12 @@ public sealed class HomeDataLetter : SatelliteMailWorker
     public override void Reached(SatelliteMailItem item, Map there)
     {
         if (item.HomeMap is not { } home) return;
-        int glad = News(there, home);
-        Messages.Message("PhobosRadioHomes_LetterThere".Translate(home.Parent.LabelCap.Named("FROM"), there.Parent.LabelCap.Named("HOME"), glad.Named("COUNT")), there.Parent,
-            MessageTypeDefOf.PositiveEvent, historical: false);
+        RadioMail.HomeLetter(item, home, there, Writes(home, there), News(there, home), answer: false);
     }
 
-    public override void AnsweredHome(Map home, Map there)
+    public override void AnsweredHome(SatelliteMailItem item, Map home, Map there)
     {
-        News(home, there);
-        string text = "PhobosRadioHomes_LetterBack".Translate(there.Parent.LabelCap.Named("FROM"), Reply(home, there.Parent).Named("REPLY")).Resolve();
-        Find.LetterStack.ReceiveLetter("PhobosRadioHomes_LetterBackLabel".Translate(there.Parent.LabelCap.Named("FROM")), text, LetterDefOf.PositiveEvent, new GlobalTargetInfo(there.Parent));
+        RadioMail.HomeLetter(item, there, home, Reply(home, there.Parent), News(home, there), answer: true);
         RadioLog.Add(RadioLogKind.Talk, "PhobosRadioHomes_LetterLog".Translate(there.Parent.LabelCap.Named("FROM")).Resolve());
     }
 
@@ -96,12 +92,10 @@ public sealed class HomeDataPicture : SatelliteMailWorker
 {
     public override void SentHome(Map home, Map there) => RadioSstv.MailedOut(home);
 
-    public override void AnsweredHome(Map home, Map there)
+    public override void AnsweredHome(SatelliteMailItem item, Map home, Map there)
     {
-        RadioSstv.MailedFrom(there);
-        string text = "PhobosRadioHomes_PictureBack".Translate(there.Parent.LabelCap.Named("FROM")).Resolve();
-        RadioLog.Add(RadioLogKind.Talk, text);
-        Messages.Message(text, there.Parent, MessageTypeDefOf.PositiveEvent, historical: false);
+        RadioMail.Picture(item, home, there.Parent, RadioSstv.MailedFrom(there));
+        RadioLog.Add(RadioLogKind.Talk, "PhobosRadioHomes_PictureBack".Translate(there.Parent.LabelCap.Named("FROM")).Resolve());
     }
 }
 

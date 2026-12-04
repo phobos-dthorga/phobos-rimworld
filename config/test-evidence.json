@@ -530,6 +530,28 @@
       "the dish opened": [{"key": "radio.satellite-dish", "variant": "opened"}]
     }},
     "1213": [{"key": "radio.sky-road", "variant": "flat"}],
+    "1215": {"parts": {
+      "one waits with the lamp": [{"key": "framework.mail-told", "variant": "Lamp"}],
+      "one comes as a letter at the side": [{"key": "framework.mail-told", "variant": "Letter"}],
+      "one opens by itself": [{"key": "framework.mail-told", "variant": "PopUp"}]
+    }},
+    "1216": ["radio.mail-lamp"],
+    "1217": {"parts": {
+      "read, having come by satellite": [{"key": "radio.mail-read", "variant": "high", "expect": {"marks": ">= 3"}}],
+      "read, having come by the ground": [{"key": "radio.mail-read", "variant": "ground", "expect": {"marks": ">= 2"}}]
+    }},
+    "1218": ["radio.mail-map"],
+    "1219": {"parts": {
+      "something done with a letter": [{"key": "radio.mail-action", "variant": "PhobosRadio_Letter"}],
+      "something done with a picture": [{"key": "radio.mail-action", "variant": "PhobosRadio_Picture"}]
+    }},
+    "1220": ["framework.mail-blocked"],
+    "1221": ["framework.mail-let-go"],
+    "1222": ["radio.mail-called-back"],
+    "1223": {"parts": {
+      "something done with a researcher's letter": [{"key": "radio.mail-action", "variant": "PhobosRadio_Research"}],
+      "something done with a researcher's question": [{"key": "radio.mail-action", "variant": "PhobosRadio_ResearchOffer"}]
+    }},
     "1208": {"parts": {
       "a child asks alone": [{"key": "radio.ship-talk", "variant": "alone"}],
       "others listen": [{"key": "radio.ship-talk", "variant": "together", "expect": {"listeners": ">= 1"}}]

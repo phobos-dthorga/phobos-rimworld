@@ -198,7 +198,6 @@
   <PhobosRadioJoint_ReadIn>{PAWN} has read in {RESEARCHER}'s notes: {PROJECT} gains {POINTS} points.</PhobosRadioJoint_ReadIn>
   <PhobosRadioJoint_Finished>{PROJECT} is finished, worked on together with {RESEARCHER} of {TOWN}, who did {POINTS} points of it.</PhobosRadioJoint_Finished>
   <PhobosRadioJoint_TownGone>{RESEARCHER} can no longer be reached: {TOWN} is not what it was. Your own work is kept.</PhobosRadioJoint_TownGone>
-  <PhobosRadioJoint_LetterLabel>From {RESEARCHER}</PhobosRadioJoint_LetterLabel>
   <PhobosRadioJoint_LetterNotes>Worked notes on {PROJECT} have come from {RESEARCHER} of {TOWN}. Once a researcher has read them in at a bench, your project gains up to {POINTS} points. With them is a letter.</PhobosRadioJoint_LetterNotes>
   <PhobosRadioJoint_LetterHeld>Worked notes on {PROJECT} have come from {RESEARCHER} of {TOWN}. You have no project with them now, so the {POINTS} points in them are kept for the next one you share. With them is a letter.</PhobosRadioJoint_LetterHeld>
   <PhobosRadioJoint_LetterLast>{PROJECT} is done, and {RESEARCHER} of {TOWN} has written about it.</PhobosRadioJoint_LetterLast>

@@ -1,0 +1,104 @@
+using System;
+using System.Collections.Generic;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>How urgent a message is, the least first (Framework 0.439.0; docs/development/radio-mail.md, ML3). Saved by name.</summary>
+public enum MailGrade
+{
+    Routine,
+    Priority,
+    Immediate,
+    Flash,
+}
+
+/// <summary>How a message makes itself known. Saved by name.</summary>
+public enum MailTelling
+{
+    /// <summary>It opens by itself.</summary>
+    PopUp,
+    /// <summary>A letter at the side of the screen, as the game's own.</summary>
+    Letter,
+    /// <summary>The colony's one mail alert, and a lamp where its mail comes in.</summary>
+    Lamp,
+    /// <summary>It is in the inbox, and nothing says so.</summary>
+    InboxOnly,
+    /// <summary>It is not kept.</summary>
+    Off,
+}
+
+/// <summary>What the limit needs to know of a kept message.</summary>
+public readonly record struct MailKept(MailGrade Grade, bool Read, bool Pinned, long At);
+
+/// <summary>
+/// The mailbox's rules (Framework 0.439.0; docs/development/radio-mail.md, "How it tells you" and "How much is kept"): how a grade tells the player, what goes first
+/// when the mailbox is full, and which of two pieces goes on the air first. Game-free.
+/// </summary>
+public static class MailboxRule
+{
+    /// <summary>The most messages kept: the owner's "quite reasonably high" (4 Dec 2026), as a figure of the agent's.</summary>
+    public const int DefaultMost = 1000;
+
+    /// <summary>What the setting offers.</summary>
+    public static readonly IReadOnlyList<int> MostChoices = new[] { 250, 500, DefaultMost, 2500 };
+
+    /// <summary>The grade a message counts as: a stranger may write what they like on it, and it is still only routine.</summary>
+    public static MailGrade GradeOf(MailGrade written, bool known) => known ? written : MailGrade.Routine;
+
+    /// <summary>How a message tells the player: as its grade says, or as the player has chosen for that sender.</summary>
+    public static MailTelling Telling(MailGrade grade, MailTelling? chosen) => chosen ?? grade switch
+    {
+        MailGrade.Flash or MailGrade.Immediate => MailTelling.PopUp,
+        MailGrade.Priority => MailTelling.Letter,
+        _ => MailTelling.Lamp,
+    };
+
+    /// <summary>Whether a message that opens by itself may pause the game too, where the player's own options pause it for a big threat.</summary>
+    public static bool MayPause(MailGrade grade) => grade == MailGrade.Flash;
+
+    /// <summary>
+    /// Which messages go so that one more fits: the oldest read routine ones first, then the oldest read of any grade. One unread or pinned never goes. The list may be
+    /// shorter than is needed, and is empty while there is room.
+    /// </summary>
+    public static List<int> ToLetGo(IReadOnlyList<MailKept> kept, int most)
+    {
+        var go = new List<int>();
+        int over = kept.Count + 1 - Math.Max(1, most);
+        if (over <= 0) return go;
+        for (int i = 0; i < kept.Count; i++)
+            if (kept[i].Read && !kept[i].Pinned) go.Add(i);
+        go.Sort((a, b) =>
+        {
+            int routine = (kept[a].Grade == MailGrade.Routine ? 0 : 1).CompareTo(kept[b].Grade == MailGrade.Routine ? 0 : 1);
+            if (routine != 0) return routine;
+            int age = kept[a].At.CompareTo(kept[b].At);
+            return age != 0 ? age : a.CompareTo(b);
+        });
+        if (go.Count > over) go.RemoveRange(over, go.Count - over);
+        return go;
+    }
+
+    /// <summary>Whether a new message is taken in once all that may go has gone: a routine one only where there is room, any other always.</summary>
+    public static bool Takes(MailGrade grade, int left, int most) => grade != MailGrade.Routine || left < Math.Max(1, most);
+
+    /// <summary>Where a piece joins those waiting to go: behind all of its own grade and above, before the rest.</summary>
+    public static int PlaceOf(IReadOnlyList<MailGrade> waiting, MailGrade grade)
+    {
+        int place = waiting.Count;
+        while (place > 0 && waiting[place - 1] < grade) place--;
+        return place;
+    }
+
+    /// <summary>Whether every word looked for is somewhere in what is given, large and small letters alike.</summary>
+    public static bool Matches(string looked, params string?[] texts)
+    {
+        foreach (string word in looked.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            bool found = false;
+            foreach (string? text in texts)
+                if (text != null && text.IndexOf(word, StringComparison.CurrentCultureIgnoreCase) >= 0) { found = true; break; }
+            if (!found) return false;
+        }
+        return true;
+    }
+}

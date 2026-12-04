@@ -1,0 +1,195 @@
+using System.Collections.Generic;
+using Phobos.Framework.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.Mail;
+
+/// <summary>
+/// One postmark: a place a message was at, when, and by which way it came there (Framework 0.439.0; docs/development/radio-mail.md, ML2). The first is where it was
+/// written, and came by no way. Its words are saved as they were, so it stays readable when the place or the way is no more.
+/// </summary>
+public sealed class MailPostmark : IExposable
+{
+    public string place = "?";
+    /// <summary>Where that is; not valid for one that moves, as a satellite does.</summary>
+    public PlanetTile tile = PlanetTile.Invalid;
+    /// <summary>When it was there, in ticks since the year nought.</summary>
+    public long at;
+    public PhobosMailWayDef? way;
+    string wayLabel = "";
+
+    public MailPostmark() { }
+
+    public MailPostmark(string place, PlanetTile tile, double at, PhobosMailWayDef? way = null)
+    {
+        this.place = place;
+        this.tile = tile;
+        this.at = (long)at;
+        this.way = way;
+        wayLabel = way?.label ?? "";
+    }
+
+    /// <summary>By which way it came, in words: "satellite"; "" for where it was written.</summary>
+    public string WayLabel => way?.label ?? wayLabel;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref place, "PhobosPlace", "?");
+        Scribe_Values.Look(ref tile, "PhobosTile", PlanetTile.Invalid);
+        Scribe_Values.Look(ref at, "PhobosAt");
+        if (Scribe.mode == LoadSaveMode.Saving) wayLabel = WayLabel;
+        Scribe_Defs.Look(ref way, "PhobosWay");
+        Scribe_Values.Look(ref wayLabel, "PhobosWayLabel", "");
+    }
+}
+
+/// <summary>
+/// One message in the colony's mail (Framework 0.439.0; docs/development/radio-mail.md, ML1). Everything it says is saved as it was written: if its sender, its faction or
+/// its kind is gone, it still reads as it did. Made by whoever has something to say, and handed to <see cref="PhobosMail.Deliver"/>.
+/// </summary>
+public sealed class PhobosMessage : IExposable
+{
+    public int id;
+    /// <summary>What it is, and what can be done about it; null leaves only its words.</summary>
+    public PhobosMailKindDef? kind;
+    public MailGrade grade;
+    /// <summary>Who it is from, for the player's choices about them: one and the same for all they write (<see cref="PhobosMail.KeyOf"/> for a place).</summary>
+    public string sender = "";
+    /// <summary>Who it is from, in words, and what stands under that: "Ada Voss"; "Saltmarsh, the Blue Union".</summary>
+    public string from = "?";
+    public string fromWhere = "";
+    /// <summary>Whose signature stands under it; "" for none.</summary>
+    public string signed = "";
+    /// <summary>The colony's place whose mail it is, and what that was called.</summary>
+    public MapParent? home;
+    public string homeName = "?";
+    /// <summary>The place it is from, while there is one.</summary>
+    public WorldObject? place;
+    /// <summary>Its stamp: whose sign, in what colour.</summary>
+    public FactionDef? stamp;
+    public Color stampColour = Color.grey;
+
+    public string subject = "";
+    /// <summary>The letter itself.</summary>
+    public string words = "";
+    /// <summary>What it means for the colony, in the game's own plain words: shown beside the letter, not as part of it.</summary>
+    public string note = "";
+    public float kilobytes;
+    /// <summary>When it came, in ticks since the year nought.</summary>
+    public long arrivedAt;
+    /// <summary>The places it passed, in order: where it was written first, and home last.</summary>
+    public List<MailPostmark> marks = new();
+    /// <summary>A thing that came with it.</summary>
+    public Thing? thing;
+    /// <summary>Whatever else its kind needs to know it by, as it wishes.</summary>
+    public string data = "";
+
+    public bool read, pinned;
+    /// <summary>The first from somebody the colony does not know.</summary>
+    public bool stranger;
+    /// <summary>How it made itself known.</summary>
+    public MailTelling told = MailTelling.Lamp;
+
+    public PhobosMessage() { }
+
+    public PhobosMessage(PhobosMailKindDef? kind, MailGrade grade, string subject, string words)
+    {
+        this.kind = kind;
+        this.grade = grade;
+        this.subject = subject;
+        this.words = words;
+    }
+
+    /// <summary>It is from a place, with that place's faction on the stamp.</summary>
+    public PhobosMessage From(WorldObject place, string? who = null)
+    {
+        this.place = place;
+        sender = PhobosMail.KeyOf(place);
+        from = who ?? place.LabelCap;
+        Faction? faction = place.Faction;
+        if (faction is { IsPlayer: false }) fromWhere = who == null ? faction.Name : "PhobosMail_PersonAt".Translate(place.Label.Named("PLACE"), faction.Name.Named("FACTION")).Resolve();
+        stamp = faction?.def;
+        stampColour = faction?.Color ?? Color.grey;
+        return this;
+    }
+
+    /// <summary>Whose mail it is.</summary>
+    public PhobosMessage To(MapParent home)
+    {
+        this.home = home;
+        homeName = home.LabelCap;
+        return this;
+    }
+
+    public void ExposeData()
+    {
+        // A place that is no more could not be found again when the save is loaded; its name is in the words.
+        if (Scribe.mode == LoadSaveMode.Saving && place is { Destroyed: true }) place = null;
+        if (Scribe.mode == LoadSaveMode.Saving && home is { Destroyed: true }) home = null;
+        Scribe_Values.Look(ref id, "PhobosId");
+        Scribe_Defs.Look(ref kind, "PhobosKind");
+        Scribe_Values.Look(ref grade, "PhobosGrade");
+        Scribe_Values.Look(ref sender, "PhobosSender", "");
+        Scribe_Values.Look(ref from, "PhobosFrom", "?");
+        Scribe_Values.Look(ref fromWhere, "PhobosFromWhere", "");
+        Scribe_Values.Look(ref signed, "PhobosSigned", "");
+        Scribe_References.Look(ref home, "PhobosHome");
+        Scribe_Values.Look(ref homeName, "PhobosHomeName", "?");
+        Scribe_References.Look(ref place, "PhobosFromPlace");
+        Scribe_Defs.Look(ref stamp, "PhobosStamp");
+        Scribe_Values.Look(ref stampColour, "PhobosStampColour", Color.grey);
+        Scribe_Values.Look(ref subject, "PhobosSubject", "");
+        Scribe_Values.Look(ref words, "PhobosWords", "");
+        Scribe_Values.Look(ref note, "PhobosNote", "");
+        Scribe_Values.Look(ref kilobytes, "PhobosKilobytes");
+        Scribe_Values.Look(ref arrivedAt, "PhobosArrived");
+        Scribe_Collections.Look(ref marks, "PhobosMarks", LookMode.Deep);
+        Scribe_References.Look(ref thing, "PhobosThing");
+        Scribe_Values.Look(ref data, "PhobosData", "");
+        Scribe_Values.Look(ref read, "PhobosRead");
+        Scribe_Values.Look(ref pinned, "PhobosPinned");
+        Scribe_Values.Look(ref stranger, "PhobosStranger");
+        Scribe_Values.Look(ref told, "PhobosTold", MailTelling.Lamp);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        marks ??= new List<MailPostmark>();
+        marks.RemoveAll(mark => mark == null);
+    }
+}
+
+/// <summary>Somebody who writes, and what the player has settled about them (Framework 0.439.0, ML5). Saved.</summary>
+public sealed class MailSender : IExposable
+{
+    public string key = "";
+    /// <summary>What they were called when last heard of.</summary>
+    public string name = "?";
+    /// <summary>The colony has written to them, or has let them in: their letters count for what they are marked.</summary>
+    public bool known;
+    /// <summary>What they send is thrown away unread. They are never told.</summary>
+    public bool blocked;
+    bool chosen;
+    MailTelling telling = MailTelling.Lamp;
+
+    /// <summary>How all they send makes itself known; null for as its grade says.</summary>
+    public MailTelling? Telling
+    {
+        get => chosen ? telling : null;
+        internal set
+        {
+            chosen = value != null;
+            telling = value ?? MailTelling.Lamp;
+        }
+    }
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref key, "PhobosKey", "");
+        Scribe_Values.Look(ref name, "PhobosName", "?");
+        Scribe_Values.Look(ref known, "PhobosKnown");
+        Scribe_Values.Look(ref blocked, "PhobosBlocked");
+        Scribe_Values.Look(ref chosen, "PhobosChosen");
+        Scribe_Values.Look(ref telling, "PhobosTelling", MailTelling.Lamp);
+    }
+}

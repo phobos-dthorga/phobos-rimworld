@@ -1,0 +1,86 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.Mail;
+
+/// <summary>
+/// A way mail travels by (Framework 0.439.0; docs/development/radio-mail.md, ML2): the word on its postmark and the colour of its line on the map. The Framework has none
+/// of its own; whoever carries mail brings them.
+/// </summary>
+public class PhobosMailWayDef : Def
+{
+    public Color colour = Color.white;
+    /// <summary>It goes over the top, as by a satellite: its line on the map bows up, where the others lie nearly straight.</summary>
+    public bool high;
+}
+
+/// <summary>Something the player can do about a message: a button under it.</summary>
+public sealed record MailAction(string Label, Action Do, string? Refusal = null, string? Tip = null);
+
+/// <summary>A kind of message (Framework 0.439.0, ML1 and ML4): its picture in the list, and, by its worker, what can be done about one.</summary>
+public class PhobosMailKindDef : Def
+{
+    public Type workerClass = typeof(PhobosMailWorker);
+    public string? iconPath;
+
+    [Unsaved] PhobosMailWorker? worker;
+    [Unsaved] Texture2D? icon;
+
+    public PhobosMailWorker Worker
+    {
+        get
+        {
+            if (worker != null) return worker;
+            worker = (PhobosMailWorker)Activator.CreateInstance(workerClass)!;
+            worker.Def = this;
+            return worker;
+        }
+    }
+
+    /// <summary>Its picture; the game's own letter when it has none.</summary>
+    public Texture2D Icon => icon ??= (iconPath.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(iconPath, reportFailure: false))
+        ?? ContentFinder<Texture2D>.Get("UI/Letters/LetterUnopened", reportFailure: false) ?? BaseContent.BadTex;
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (!typeof(PhobosMailWorker).IsAssignableFrom(workerClass)) yield return $"{workerClass} is not a PhobosMailWorker";
+    }
+}
+
+/// <summary>What can be done about a message, and what picture came with it. On its own: where it came from, and the thing that came with it.</summary>
+public class PhobosMailWorker
+{
+    public PhobosMailKindDef Def { get; internal set; } = null!;
+
+    /// <summary>The buttons under a message, worked out when it is opened and now and then while it is.</summary>
+    public virtual IEnumerable<MailAction> Actions(PhobosMessage message)
+    {
+        foreach (MailAction action in Shows(message)) yield return action;
+    }
+
+    /// <summary>A picture that came in it, or null.</summary>
+    public virtual Texture? Picture(PhobosMessage message) => null;
+
+    /// <summary>Where a message came from, and the thing that came with it.</summary>
+    public static IEnumerable<MailAction> Shows(PhobosMessage message)
+    {
+        if (message.thing is { Destroyed: false } thing && CameraJumper.CanJump(thing))
+            yield return new MailAction("PhobosMail_ShowThing".Translate(thing.LabelNoCount.Named("THING")).Resolve(), () => CameraJumper.TryJumpAndSelect(thing));
+        if (message.place is { Destroyed: false } place)
+            yield return new MailAction("PhobosMail_ShowPlace".Translate(place.Label.Named("PLACE")).Resolve(), () => CameraJumper.TryJumpAndSelect(place));
+    }
+}
+
+[DefOf]
+public static class PhobosMailDefOf
+{
+    /// <summary>The letter at the side of the screen that stands for an important message.</summary>
+    public static LetterDef PhobosFramework_Mail = null!;
+
+    static PhobosMailDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(PhobosMailDefOf));
+}

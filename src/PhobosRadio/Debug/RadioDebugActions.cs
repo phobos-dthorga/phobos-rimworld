@@ -89,6 +89,16 @@ public static class RadioDebugActions
     [DebugAction(Category, "Satellite mail: finish this leg", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void FinishMailLegs() => Log.Message($"[PhobosRadio] Satellite mail moved on one leg; {SatelliteMail.FinishLegs()} piece(s) still under way.");
 
+    /// <summary>Radio 0.184.0: a letter of each grade, each by another way, and one from a stranger.</summary>
+    [DebugAction(Category, "Mail: a letter of each grade", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void PostSampleMail() =>
+        Log.Message(Find.AnyPlayerHomeMap is { } home ? $"[PhobosRadio] {RadioMail.PostSamples(home)} letter(s) posted to {home.Parent.Label}." : "[PhobosRadio] No home to post to.");
+
+    /// <summary>Radio 0.184.0: fills the mail to the limit, for testing what goes first and how the window bears it. Throw them away after, or load the save again.</summary>
+    [DebugAction(Category, "Mail: fill the box", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void FillMail() =>
+        Log.Message(Find.AnyPlayerHomeMap is { } home ? $"[PhobosRadio] {RadioMail.FillBox(home)} letter(s) posted; the mail holds {Phobos.Framework.Mail.PhobosMail.Messages.Count}." : "[PhobosRadio] No home to post to.");
+
     /// <summary>Radio 0.183.0: sticks the dish of every big-dish satellite whose dish is open, or opens every stuck one, for testing.</summary>
     [DebugAction(Category, "Satellites: stick or open big dishes", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void StickOrOpenDishes()

@@ -45,6 +45,10 @@ Everything is a Def:
 - **A kind of mail sent from a window of its own** (0.160.0) is the same Def with `fromItsOwnWindow`: the mail window does not offer it, and code sends it with
   `SatelliteMail.SendSized`, each piece of a size of its own. Its worker may act when an answer is home (`Answered` with the piece, the home and the town) and when a piece will not
   come back (`Lost`). Shipped one: `SatelliteMailJointResearch`.
+- **What a kind of mail leaves in the inbox** (0.184.0): a worker posts with `Phobos.Framework.Mail.PhobosMail.Deliver` ([the colony's mail](../framework-modding.md#the-colonys-mail-framework-04390)), never with a game letter. The piece has its `grade`, and its
+  `marks`: the postmarks of the legs it has crossed, for the message's own. `writes` on a `SatelliteMailDef` is a list of lines, one of which stands on the paper where what was sent has no words of its own (a picture, a book, a lesson).
+  The radio's ways (`PhobosRadio_BySatellite`, `_ByMicrowave`, `_ByDataRadio`, `_ByVoice`, `_ByHand`) are there for anyone's postmarks. A mod that carries mail of its own over the radio's rules hears of each leg by `IMailPiece.Crossed`.
+- **A lamp for unread mail on a station of your own** (0.184.0): a mark of kind `MailLamp` in its `CompProperties_RadioMarks`, as the three stations in `Stations.xml` and `HF.xml` have. The building must draw in real time (`drawerType` `MapMeshAndRealTime`).
 - **How a town's researcher writes** (0.160.0) is a `Phobos.Radio.JointMannerDef`: a `label`, a `commonality`, and `words`, a rule pack with their `opening`, `remark` and `closing`. The
   lines may use the round's facts (`[project]`, `[colonist]` and others) and ask about them (`trust==2`, `slow==true`); the Def's summary in the source lists both. Give six openings and six
   closings for each trust. `elder` (0.168.0) keeps a manner to towns with no radio, whose researchers have no other. A line may also ask `way==mail`, `way==voice` or `way==road` (how the round

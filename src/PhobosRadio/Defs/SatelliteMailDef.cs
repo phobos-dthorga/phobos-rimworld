@@ -48,6 +48,8 @@ public class SatelliteMailDef : Def
     [MustTranslate] public List<string> replies = new();
     /// <summary>The same, only where the answer came by satellite (Radio 0.175.0): lines that speak of one.</summary>
     [MustTranslate] public List<string> repliesBySatellite = new();
+    /// <summary>What a home of the colony's writes itself to another, with what it sends (Radio 0.184.0): read there. {TOWN} is whoever writes, {HOME} whoever reads.</summary>
+    [MustTranslate] public List<string> writes = new();
     /// <summary>The books it may print, for a kind that brings one.</summary>
     public List<ThingDef> books = new();
 

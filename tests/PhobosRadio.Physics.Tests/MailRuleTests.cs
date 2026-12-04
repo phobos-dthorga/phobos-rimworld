@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Phobos.Radio.Physics;
 using Xunit;
 
@@ -20,6 +22,8 @@ public class MailRuleTests
         public double Done { get; set; }
         public double At { get; set; } = Launched;
         public bool OneWay { get; init; }
+        public List<(MailStage Leg, MailStage Now, double At)> Marks { get; } = new();
+        public void Crossed(MailStage leg) => Marks.Add((leg, Stage, At));
     }
 
     static SkyFigures Over(double alongRadians)
@@ -98,6 +102,37 @@ public class MailRuleTests
         // Up over home and down a third of a lap on: never an answer, so never the second way.
         Assert.InRange(piece.At - said, -5, 255);
         Assert.InRange(said - Launched, 0, Lap);
+    }
+
+    [Fact]
+    public void EveryLegIsMarkedOnceInOrderAndAtItsOwnTime()
+    {
+        SkyFigures home = Over(0), town = Over(2);
+        var piece = new Piece();
+        Assert.NotNull(MailRule.Finish(piece, Launched, home, town));
+        // Asking how long it would take marks nothing.
+        Assert.Empty(piece.Marks);
+        Run(piece, home, town, 10 * Lap);
+        Assert.Equal(new[] { MailStage.UpFromHome, MailStage.DownToTown, MailStage.Answering, MailStage.UpFromTown, MailStage.DownToHome }, piece.Marks.Select(mark => mark.Leg));
+        Assert.Equal(new[] { MailStage.DownToTown, MailStage.Answering, MailStage.UpFromTown, MailStage.DownToHome, MailStage.Home }, piece.Marks.Select(mark => mark.Now));
+        for (int i = 1; i < piece.Marks.Count; i++) Assert.True(piece.Marks[i].At > piece.Marks[i - 1].At);
+        Assert.Equal(piece.AnswerTicks, piece.Marks[2].At - piece.Marks[1].At, 3);
+        // The mark is the moment itself; the piece's own clock has gone on to the end of the step it came home in.
+        Assert.InRange(piece.At - piece.Marks[^1].At, 0, 250);
+    }
+
+    [Fact]
+    public void ByRadioAndOneWayTheLegsAreMarkedToo()
+    {
+        var there = new Piece { OneWay = true };
+        MailRule.AdvanceDirect(there, Launched + 10 * Lap, 4);
+        Assert.Equal(MailStage.Home, there.Stage);
+        Assert.Equal(MailStage.Home, there.Marks[^1].Now);
+        Assert.DoesNotContain(there.Marks, mark => mark.Leg == MailStage.Answering);
+        var back = new Piece();
+        MailRule.AdvanceDirect(back, Launched + 10 * Lap, 4);
+        Assert.Single(back.Marks, mark => mark.Leg == MailStage.Answering);
+        Assert.Equal(back.Marks.OrderBy(mark => mark.At), back.Marks);
     }
 
     [Fact]

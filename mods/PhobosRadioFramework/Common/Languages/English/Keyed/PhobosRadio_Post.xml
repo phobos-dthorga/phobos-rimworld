@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The mail window: its inbox, the letter on paper, the map, and what each letter means for the colony (Radio 0.184.0; docs/development/radio-mail.md, slice 1).
+       What is sent, and what it waits for on its way, is in PhobosRadio_Mail.xml. Agent-authored, for the owner's review. -->
+
+  <!-- What a letter is about, and what it means for you. -->
+  <PhobosRadioPost_SubjectAnswer>Your letter</PhobosRadioPost_SubjectAnswer>
+  <PhobosRadioPost_SubjectNews>News from us</PhobosRadioPost_SubjectNews>
+  <PhobosRadioPost_SubjectPicture>A picture of {PLACE}</PhobosRadioPost_SubjectPicture>
+  <PhobosRadioPost_SubjectNotes>Notes on {PROJECT}</PhobosRadioPost_SubjectNotes>
+  <PhobosRadioPost_SubjectDone>{PROJECT} is done</PhobosRadioPost_SubjectDone>
+  <PhobosRadioPost_SubjectThanks>With thanks</PhobosRadioPost_SubjectThanks>
+  <PhobosRadioPost_Goodwill>{FACTION} thinks better of you for writing: {GOODWILL} goodwill.</PhobosRadioPost_Goodwill>
+  <PhobosRadioPost_InAlbum>It is in the station's picture album as well.</PhobosRadioPost_InAlbum>
+  <PhobosRadioPost_BookNote>The last page is here. {TOWN} scanned {BOOK} for you, and it has been printed and bound beside the station.</PhobosRadioPost_BookNote>
+  <PhobosRadioPost_ReadOut>Read out to everyone at {HOME}.</PhobosRadioPost_ReadOut>
+  <PhobosRadioPost_Glad>Read out to everyone at {HOME}. People there with someone dear at {FROM}: {COUNT}.</PhobosRadioPost_Glad>
+  <PhobosRadioPost_OpenAlbum>Picture album</PhobosRadioPost_OpenAlbum>
+  <PhobosRadioPost_NotInAlbum>The album no longer keeps this picture.</PhobosRadioPost_NotInAlbum>
+
+  <!-- On the paper: whom it is to, and the ring of a postmark. A ring has room for very little: keep these short. -->
+  <PhobosRadioPost_To>To {HOME}, {DATE}</PhobosRadioPost_To>
+  <PhobosRadioPost_MarkDay>{DAY} {QUADRUM}</PhobosRadioPost_MarkDay>
+  <PhobosRadioPost_MarkHour>{HOUR} h</PhobosRadioPost_MarkHour>
+
+  <!-- The button and the window. -->
+  <PhobosRadioPost_ButtonUnread>Mail and data ({COUNT} new)</PhobosRadioPost_ButtonUnread>
+  <PhobosRadioPost_AtHome>At {HOME}</PhobosRadioPost_AtHome>
+  <PhobosRadioPost_MapHomeTip>{HOME}, your home. A ring and a number show letters nobody has read yet.
+
+Click to see the mail from here.</PhobosRadioPost_MapHomeTip>
+  <PhobosRadioPost_MapTownTip>{TOWN} of {FACTION}. Mail reaches it now.
+
+Click to write to it.</PhobosRadioPost_MapTownTip>
+  <PhobosRadioPost_MapFarTip>{TOWN} of {FACTION}. Mail cannot reach it from this home now.</PhobosRadioPost_MapFarTip>
+  <PhobosRadioPost_TabInbox>Inbox</PhobosRadioPost_TabInbox>
+  <PhobosRadioPost_TabInboxUnread>Inbox ({COUNT} new)</PhobosRadioPost_TabInboxUnread>
+  <PhobosRadioPost_TabInboxTip>What has come, for all your homes together.</PhobosRadioPost_TabInboxTip>
+  <PhobosRadioPost_TabUnderWay>Under way</PhobosRadioPost_TabUnderWay>
+  <PhobosRadioPost_TabUnderWayCount>Under way ({COUNT})</PhobosRadioPost_TabUnderWayCount>
+  <PhobosRadioPost_TabUnderWayTip>What is on its way, there or back, and the one thing each piece waits for. Anything that has not left yet can still be called back.</PhobosRadioPost_TabUnderWayTip>
+  <PhobosRadioPost_TabWrite>Write</PhobosRadioPost_TabWrite>
+  <PhobosRadioPost_TabWriteTip>Send letters, pictures, books and more from this home.</PhobosRadioPost_TabWriteTip>
+  <PhobosRadioPost_TabSenders>Who writes</PhobosRadioPost_TabSenders>
+  <PhobosRadioPost_TabSendersTip>Everyone who has written: how their mail makes itself known, and whom you take none from.</PhobosRadioPost_TabSendersTip>
+
+  <!-- The inbox. -->
+  <PhobosRadioPost_Empty>No mail yet. Write to somebody, and what they answer is kept here.</PhobosRadioPost_Empty>
+  <PhobosRadioPost_PickOne>Pick a letter on the left to read it.</PhobosRadioPost_PickOne>
+  <PhobosRadioPost_FilterAll>All</PhobosRadioPost_FilterAll>
+  <PhobosRadioPost_FilterUnread>Unread</PhobosRadioPost_FilterUnread>
+  <PhobosRadioPost_FilterPinned>Pinned</PhobosRadioPost_FilterPinned>
+  <PhobosRadioPost_FilterHere>Only here</PhobosRadioPost_FilterHere>
+  <PhobosRadioPost_FilterHereTip>Show only what was sent to {HOME}.</PhobosRadioPost_FilterHereTip>
+  <PhobosRadioPost_Kept>{COUNT} of {MOST} letters kept</PhobosRadioPost_Kept>
+  <PhobosRadioPost_KeptTip>At this limit the oldest read letter goes first, routine ones before any other. One that is unread or pinned never goes. How many are kept is a setting: Most mail kept, in D'thorga Framework's settings.</PhobosRadioPost_KeptTip>
+  <PhobosRadioPost_Pinned>pinned</PhobosRadioPost_Pinned>
+  <PhobosRadioPost_Stranger>stranger</PhobosRadioPost_Stranger>
+  <PhobosRadioPost_Route>How it came</PhobosRadioPost_Route>
+  <PhobosRadioPost_RouteUnknown>Nothing on it says how it came.</PhobosRadioPost_RouteUnknown>
+  <PhobosRadioPost_RouteLine>{DATE}: {PLACE}</PhobosRadioPost_RouteLine>
+  <PhobosRadioPost_RouteLineBy>{DATE}: {PLACE}, {WAY}</PhobosRadioPost_RouteLineBy>
+
+  <!-- What can be done with a letter. -->
+  <PhobosRadioPost_Accept>Accept</PhobosRadioPost_Accept>
+  <PhobosRadioPost_AcceptTip>Take mail from {FROM} as from anyone you know. Until then all they send counts as routine, however urgent they call it.</PhobosRadioPost_AcceptTip>
+  <PhobosRadioPost_Block>Block</PhobosRadioPost_Block>
+  <PhobosRadioPost_BlockTip>Keep nothing more that {FROM} sends. They are not told. What has already come stays, and you can undo this under Who writes.</PhobosRadioPost_BlockTip>
+  <PhobosRadioPost_Blocked>No more mail from {FROM} will be kept. They are not told.</PhobosRadioPost_Blocked>
+  <PhobosRadioPost_Answer>Answer</PhobosRadioPost_Answer>
+  <PhobosRadioPost_AnswerTip>Write to {PLACE}, as urgent as this was. You can change that before it goes.</PhobosRadioPost_AnswerTip>
+  <PhobosRadioPost_Pin>Pin</PhobosRadioPost_Pin>
+  <PhobosRadioPost_Unpin>Unpin</PhobosRadioPost_Unpin>
+  <PhobosRadioPost_PinTip>A pinned letter never goes to make room for another.</PhobosRadioPost_PinTip>
+  <PhobosRadioPost_MarkUnread>Mark unread</PhobosRadioPost_MarkUnread>
+  <PhobosRadioPost_MarkUnreadTip>Keep it as one still to be read. The lamp on your stations winks for it again.</PhobosRadioPost_MarkUnreadTip>
+  <PhobosRadioPost_Throw>Throw away</PhobosRadioPost_Throw>
+  <PhobosRadioPost_ThrowTip>Gone for good.</PhobosRadioPost_ThrowTip>
+
+  <!-- Writing. -->
+  <PhobosRadioPost_HowUrgent>How urgent</PhobosRadioPost_HowUrgent>
+  <PhobosRadioPost_HowUrgentTip>The more urgent goes on the air first, ahead of any less urgent mail of yours that waits. Nothing already crossing is broken off. An answer comes back as urgent as your letter.</PhobosRadioPost_HowUrgentTip>
+
+  <!-- Who writes: how each sender's mail makes itself known. These are small buttons in one row: keep them to one or two short words. -->
+  <PhobosRadioPost_SendersAbout>Mail makes itself known by how urgent it is: Flash and Immediate open by themselves, Priority comes as a letter at the side of the screen, and Routine lights the lamp on your stations and one alert. You can choose otherwise for anyone here.</PhobosRadioPost_SendersAbout>
+  <PhobosRadioPost_SendersNone>Nobody has written yet.</PhobosRadioPost_SendersNone>
+  <PhobosRadioPost_TellGrade>By grade</PhobosRadioPost_TellGrade>
+  <PhobosRadioPost_TellGradeTip>As urgent as each letter is: Flash and Immediate open by themselves, Priority comes as a letter at the side, Routine lights the lamp.</PhobosRadioPost_TellGradeTip>
+  <PhobosRadioPost_TellPopUp>Opens</PhobosRadioPost_TellPopUp>
+  <PhobosRadioPost_TellPopUpTip>Every letter from them opens by itself.</PhobosRadioPost_TellPopUpTip>
+  <PhobosRadioPost_TellLetter>Letter</PhobosRadioPost_TellLetter>
+  <PhobosRadioPost_TellLetterTip>Every letter from them comes as one at the side of the screen.</PhobosRadioPost_TellLetterTip>
+  <PhobosRadioPost_TellLamp>Lamp</PhobosRadioPost_TellLamp>
+  <PhobosRadioPost_TellLampTip>Every letter from them waits in the inbox, with the lamp on your stations and the one alert to say so.</PhobosRadioPost_TellLampTip>
+  <PhobosRadioPost_TellInbox>Silent</PhobosRadioPost_TellInbox>
+  <PhobosRadioPost_TellInboxTip>Every letter from them waits in the inbox, and nothing says so.</PhobosRadioPost_TellInboxTip>
+  <PhobosRadioPost_TellOff>Not kept</PhobosRadioPost_TellOff>
+  <PhobosRadioPost_TellOffTip>Nothing they send is kept.</PhobosRadioPost_TellOffTip>
+  <PhobosRadioPost_IsBlocked>blocked</PhobosRadioPost_IsBlocked>
+  <PhobosRadioPost_IsKnown>known</PhobosRadioPost_IsKnown>
+  <PhobosRadioPost_Letters>{COUNT} kept</PhobosRadioPost_Letters>
+  <PhobosRadioPost_Unblock>Unblock</PhobosRadioPost_Unblock>
+  <PhobosRadioPost_UnblockTip>Take mail from {FROM} again.</PhobosRadioPost_UnblockTip>
+</LanguageData>

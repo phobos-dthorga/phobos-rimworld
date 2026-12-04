@@ -1114,6 +1114,38 @@ Phobos.Framework.Setup.SetupSettings.Tick("farming.handsMayHelp", this, () => "P
 - Finishing writes each mod's settings file and asks for a restart where a registered setting says it needs one; skipping puts every
   setting back as it was.
 
+## The colony's mail (Framework 0.439.0)
+
+One mailbox for all the colony's homes, that **any mod can post to**: something a person or a place has written, that the player may read when they like. It knows nothing about how a message travelled. D'thorga Radio
+Framework has the window for it; without a window a message opens in a plain box.
+
+**Use it for what can wait.** A raid, a call for help or anything that needs the player at once stays a letter or an alert of the game's own.
+
+```csharp
+using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
+
+var message = new PhobosMessage(MyDefOf.MyMod_Report, MailGrade.Routine, subject, words) { note = whatItMeans }.From(settlement).To(home.Parent);
+message.marks.Add(new MailPostmark(settlement.LabelCap, settlement.Tile, leftTick));          // where it was written
+message.marks.Add(new MailPostmark(home.Parent.LabelCap, home.Tile, nowTick, MyDefOf.MyWay)); // where it came to, and by which way
+PhobosMail.Deliver(message);
+```
+
+| What | What it does |
+| --- | --- |
+| `PhobosMail.Deliver(message, letter)` | Keeps it and tells the player. **False when it is not kept** (a blocked sender, a full box): whatever it stands for is still yours to do. `letter` makes a letter with choices of its own, used where the message shows as one |
+| `MailGrade` | `Routine` lights the alert, `Priority` is a letter at the side, `Immediate` and `Flash` open by themselves. The player may choose otherwise for any sender |
+| `PhobosMail.Know(key, name)` | The colony knows them. **Until then all they send counts as Routine.** `PhobosMail.KeyOf(place)` is the key `From(place)` uses; give a person who writes in their own name a `sender` key of their own |
+| `PhobosMail.Blocked(key)` | The player takes nothing from them: do not have them write first |
+| `PhobosMailKindDef` | A kind: `iconPath`, and a `workerClass` (a `PhobosMailWorker`) whose `Actions` are the buttons under the letter and whose `Picture` is shown in it. `data` on the message is yours to find your own thing by |
+| `PhobosMailWayDef` | A way to travel: its `label` is the word on the postmark, so keep it short; `colour` is its line on the map, and `high` bows that line up |
+| `PhobosMail.Reader` | Set it to show the mail in a window of your own |
+
+- **Everything is saved as it was written.** If the sender, the faction, the kind or the way is gone when a save is loaded, the letter still reads as it did. A kind that is gone has no buttons.
+- **Words are the player's language when it was written**, so translate before you post.
+- A message takes about 2 to 3 kB in the save. The player's setting **Most mail kept** limits how many.
+- `Phobos.Framework.Rules.MailboxRule` has the grades, what goes first at the limit and what goes on the air first; `FlatMapRule` lays a piece of the planet out flat, for a map in a window. Neither touches the game.
+
 ## Pictures, fades and progress bars
 
 | Helper | What it does |

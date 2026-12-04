@@ -1,0 +1,273 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+using Verse.Sound;
+
+namespace Phobos.Framework.Mail;
+
+/// <summary>
+/// The colony's mail (Framework 0.439.0; docs/development/radio-mail.md, slice 1): one list of messages for all its homes, kept until the player throws them away or the
+/// limit lets the oldest go. <b>Any mod can post here</b>: make a <see cref="PhobosMessage"/> and hand it to <see cref="Deliver"/>. Nothing here knows how it travelled;
+/// whoever carries mail decides whether and when it comes, and puts the postmarks on.
+/// <para>How a message makes itself known is the owner's card of 4 Dec 2026 (<see cref="MailboxRule.Telling"/>), or what the player has chosen for that sender. The window it
+/// is read in is whoever sets <see cref="Reader"/>; with none, a plain box shows it.</para>
+/// <para>Cost: nothing while nothing comes. A kept message is words in a list. One coming in is a look through the senders, and through the messages only when the box is full.</para>
+/// </summary>
+public static class PhobosMail
+{
+    static List<PhobosMessage> messages = new();
+    static List<MailSender> senders = new();
+    static int nextId = 1;
+    static int toldFullTick = -99999;
+
+    // What the alert and the lamps ask every frame or so, counted again only when something has changed.
+    static readonly Dictionary<MapParent, int> unreadAt = new();
+    static int unread, unreadAnywhere;
+    static int counted = -1;
+
+    /// <summary>Goes up whenever a message or what is settled about a sender changes: whoever shows them reads them again.</summary>
+    public static int Version { get; private set; }
+
+    /// <summary>Every message kept, the oldest first.</summary>
+    public static IReadOnlyList<PhobosMessage> Messages => messages;
+
+    public static IReadOnlyList<MailSender> Senders => senders;
+
+    /// <summary>Opens the mail at a message, or at what is new with none given. Set by whoever has a window for it.</summary>
+    public static Action<PhobosMessage?>? Reader { get; set; }
+
+    internal static void Clear()
+    {
+        messages = new List<PhobosMessage>();
+        senders = new List<MailSender>();
+        nextId = 1;
+        toldFullTick = -99999;
+        Changed();
+    }
+
+    internal static void ExposeData()
+    {
+        Scribe_Collections.Look(ref messages, "PhobosMailMessages", LookMode.Deep);
+        Scribe_Collections.Look(ref senders, "PhobosMailSenders", LookMode.Deep);
+        Scribe_Values.Look(ref nextId, "PhobosMailNextId", 1);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        messages ??= new List<PhobosMessage>();
+        senders ??= new List<MailSender>();
+        messages.RemoveAll(message => message == null);
+        senders.RemoveAll(sender => sender == null || sender.key.NullOrEmpty());
+        Changed();
+    }
+
+    static void Changed() => Version++;
+
+    // ---- Coming in ----
+
+    /// <summary>
+    /// Puts a message in the mail and tells the player, as its grade says or as they have chosen. False when it is not kept: its sender is blocked or set to be off, or the
+    /// box is full. What it stands for has happened all the same, and is the caller's to do.
+    /// </summary>
+    /// <param name="letter">The letter it shows as where it shows as one, for a message that has one of its own (with choices in it); otherwise it gets a plain one.</param>
+    public static bool Deliver(PhobosMessage message, Func<Letter>? letter = null)
+    {
+        MailSender sender = SenderOf(message.sender, message.from);
+        if (sender.blocked) return false;
+        message.stranger = !sender.known && !messages.Any(other => other.sender == message.sender);
+        message.grade = MailboxRule.GradeOf(message.grade, sender.known);
+        message.told = MailboxRule.Telling(message.grade, sender.Telling);
+        if (message.told == MailTelling.Off) return false;
+        if (!MakeRoom(message)) return false;
+        message.id = nextId++;
+        message.arrivedAt = Find.TickManager.TicksAbs;
+        messages.Add(message);
+        Changed();
+        Tell(message, letter);
+        if (Seen.Wants("framework.mail-told", null, message.told.ToString())) Seen.Note("framework.mail-told", null, message.grade + ": " + message.from + ", " + message.subject, message.told.ToString());
+        return true;
+    }
+
+    /// <summary>Lets go of what may go until there is room; whether the message may come in.</summary>
+    static bool MakeRoom(PhobosMessage message)
+    {
+        int most = FrameworkMod.Settings.mostMailKept;
+        if (messages.Count < most) return true;
+        List<int> go = MailboxRule.ToLetGo(messages.Select(kept => new MailKept(kept.grade, kept.read, kept.pinned, kept.arrivedAt)).ToList(), most);
+        if (go.Count > 0)
+        {
+            var gone = go.Select(index => messages[index]).ToHashSet();
+            messages.RemoveAll(gone.Contains);
+            Changed();
+            if (Seen.Wants("framework.mail-let-go")) Seen.Note("framework.mail-let-go", null, gone.Count + " of " + (messages.Count + gone.Count), null, new[] { new KeyValuePair<string, double>("kept", messages.Count) });
+        }
+        if (MailboxRule.Takes(message.grade, messages.Count, most)) return true;
+        int now = Find.TickManager.TicksGame;
+        if (now - toldFullTick < GenDate.TicksPerDay && now >= toldFullTick) return false;
+        toldFullTick = now;
+        Verse.Messages.Message("PhobosMail_Full".Translate(message.from.Named("FROM"), most.Named("MOST")), MessageTypeDefOf.NegativeEvent, historical: false);
+        return false;
+    }
+
+    static void Tell(PhobosMessage message, Func<Letter>? letter)
+    {
+        switch (message.told)
+        {
+            case MailTelling.PopUp:
+                PhobosMailDefOf.PhobosFramework_Mail.arriveSound?.PlayOneShotOnCamera();
+                if (MailboxRule.MayPause(message.grade) && Prefs.AutomaticPauseMode >= AutomaticPauseMode.MajorThreat) Find.TickManager.Pause();
+                Open(message);
+                break;
+            case MailTelling.Letter:
+                Find.LetterStack.ReceiveLetter(letter?.Invoke() ?? Letter_PhobosMail.For(message));
+                break;
+        }
+    }
+
+    // ---- Reading ----
+
+    /// <summary>Opens the mail at a message, or at what is new.</summary>
+    public static void Open(PhobosMessage? message = null)
+    {
+        message ??= FirstNew();
+        if (Reader is { } reader)
+        {
+            reader(message);
+            return;
+        }
+        if (message == null) return;
+        Find.WindowStack.Add(new Dialog_MessageBox(message.words + (message.note.Length > 0 ? "\n\n" + message.note : ""), title: message.from + ": " + message.subject));
+        SetRead(message);
+    }
+
+    /// <summary>The most urgent message not yet read, the oldest of those first; null with none.</summary>
+    public static PhobosMessage? FirstNew()
+    {
+        PhobosMessage? first = null;
+        foreach (PhobosMessage message in messages)
+            if (!message.read && message.told != MailTelling.InboxOnly && (first == null || message.grade > first.grade)) first = message;
+        return first;
+    }
+
+    public static PhobosMessage? WithId(int id) => messages.FirstOrDefault(message => message.id == id);
+
+    public static void SetRead(PhobosMessage message, bool read = true)
+    {
+        if (message.read == read) return;
+        message.read = read;
+        Changed();
+        // Its letter has nothing more to say.
+        if (read) Letter_PhobosMail.Drop(message);
+    }
+
+    public static void SetPinned(PhobosMessage message, bool pinned)
+    {
+        if (message.pinned == pinned) return;
+        message.pinned = pinned;
+        Changed();
+    }
+
+    /// <summary>Throws a message away.</summary>
+    public static void Discard(PhobosMessage message)
+    {
+        if (!messages.Remove(message)) return;
+        Changed();
+        Letter_PhobosMail.Drop(message);
+    }
+
+    /// <summary>How many messages are new in all the colony's mail; one whose sender is set to the inbox only does not count.</summary>
+    public static int Unread
+    {
+        get
+        {
+            Count();
+            return unread;
+        }
+    }
+
+    /// <summary>The same at one of the colony's places. What came for a place that is no more is everybody's.</summary>
+    public static int UnreadAt(MapParent? home)
+    {
+        if (messages.Count == 0 || home == null) return 0;
+        Count();
+        return unreadAnywhere + unreadAt.GetValueOrDefault(home);
+    }
+
+    static void Count()
+    {
+        if (counted == Version) return;
+        counted = Version;
+        unreadAt.Clear();
+        unread = unreadAnywhere = 0;
+        foreach (PhobosMessage message in messages)
+        {
+            if (message.read || message.told == MailTelling.InboxOnly) continue;
+            unread++;
+            if (message.home is { Destroyed: false } home) unreadAt[home] = unreadAt.GetValueOrDefault(home) + 1;
+            else unreadAnywhere++;
+        }
+    }
+
+    // ---- Who writes ----
+
+    /// <summary>The key of a place that writes.</summary>
+    public static string KeyOf(WorldObject place) => "Place_" + place.ID;
+
+    static MailSender SenderOf(string key, string name)
+    {
+        MailSender? sender = senders.FirstOrDefault(each => each.key == key);
+        if (sender == null)
+        {
+            senders.Add(sender = new MailSender { key = key });
+            Changed();
+        }
+        sender.name = name;
+        return sender;
+    }
+
+    public static MailSender? SenderOf(string key)
+    {
+        foreach (MailSender sender in senders)
+            if (sender.key == key) return sender;
+        return null;
+    }
+
+    /// <summary>The colony knows them: it has written to them, works with them, or the player has let them in. Whoever was blocked no longer is.</summary>
+    public static void Know(string key, string name)
+    {
+        MailSender sender = SenderOf(key, name);
+        if (sender is { known: true, blocked: false }) return;
+        sender.known = true;
+        sender.blocked = false;
+        Changed();
+    }
+
+    public static bool Blocked(string key) => SenderOf(key) is { blocked: true };
+
+    /// <summary>Whether what they send is thrown away unread. What has come already stays.</summary>
+    public static void SetBlocked(MailSender sender, bool blocked)
+    {
+        if (sender.blocked == blocked) return;
+        sender.blocked = blocked;
+        Changed();
+        if (blocked && Seen.Wants("framework.mail-blocked")) Seen.Note("framework.mail-blocked", null, sender.name);
+    }
+
+    /// <summary>How all that somebody sends makes itself known from now on; null for as each message's grade says.</summary>
+    public static void SetTelling(MailSender sender, MailTelling? telling)
+    {
+        if (sender.Telling == telling) return;
+        sender.Telling = telling;
+        Changed();
+    }
+}
+
+/// <summary>Saves the colony's mail (Framework 0.439.0). Nothing is done in play.</summary>
+public sealed class GameComponent_PhobosMail : GameComponent
+{
+    // Made once for each game, new or loaded: nothing of another game's mail stays, even in a save from before this existed.
+    public GameComponent_PhobosMail(Game game) => PhobosMail.Clear();
+
+    public override void ExposeData() => PhobosMail.ExposeData();
+}

@@ -52,6 +52,8 @@ public static class JointInitiative
     {
         if (partner.ask is not { offered: true } ask) return;
         ask.offered = false;
+        RadioMail.Settled(partner);
+        RadioMail.Know(partner);
         partner.Heard();
         Messages.Message(JointAsks.WaitText(partner), new GlobalTargetInfo(partner.town!), MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.joint-offer", null, "taken")) Seen.Note("radio.joint-offer", null, partner.townName + ": " + (ask.def?.label ?? "?"), "taken");
@@ -61,6 +63,7 @@ public static class JointInitiative
     internal static void Decline(JointPartner partner, bool lapsed = false)
     {
         if (partner.ask is not { } ask) return;
+        RadioMail.Settled(partner);
         partner.ask = null;
         NamedArgument researcher = partner.researcher.Named("RESEARCHER"), town = partner.townName.Named("TOWN");
         if (IsCheck(ask))
@@ -77,12 +80,12 @@ public static class JointInitiative
         if (Seen.Wants("radio.joint-offer", null, how)) Seen.Note("radio.joint-offer", null, partner.townName + ": " + (ask.def?.label ?? "?"), how);
     }
 
-    /// <summary>The letter that puts an offer to the player.</summary>
-    internal static void SendOffer(JointPartner partner, string label, string text)
+    /// <summary>The letter at the side of the screen that puts an offer to the player; the mail has it as well (Radio 0.184.0).</summary>
+    internal static Letter OfferLetter(JointPartner partner, string label, string text)
     {
         var letter = (ChoiceLetter_PhobosJointOffer)LetterMaker.MakeLetter(JointResearchDefOf.PhobosRadio_JointOffer);
         letter.Set(partner, label, text);
-        Find.LetterStack.ReceiveLetter(letter);
+        return letter;
     }
 
     // ---- They write first (DL72) ----
@@ -120,8 +123,8 @@ public static class JointInitiative
         return false;
     }
 
-    /// <summary>Whether there is nothing between a town and the colony just now.</summary>
-    static bool Idle(Settlement town) => JointResearch.PartnerOf(town) is null or { project: null, ask: null, met: null, round: null, lastWord: null };
+    /// <summary>Whether there is nothing between a town and the colony just now, and the player has not shut the mail to its researcher (Radio 0.184.0).</summary>
+    static bool Idle(Settlement town) => !RadioMail.Blocked(town) && JointResearch.PartnerOf(town) is null or { project: null, ask: null, met: null, round: null, lastWord: null };
 
     /// <summary>A letter is small: data radio or a satellite that serves both brings it at once, and a traveller does from a town that people could walk from.</summary>
     static JointWay? HowTheyWrite(Map home, Settlement town) =>
@@ -136,8 +139,8 @@ public static class JointInitiative
         NamedArgument researcher = partner.researcher.Named("RESEARCHER"), place = partner.townName.Named("TOWN");
         string facts = (way == JointWay.Mail ? "PhobosRadioJoint_FirstMail" : "PhobosRadioJoint_FirstRoad").Translate(researcher, place).Resolve();
         string gives = "PhobosRadioJoint_FirstGives".Translate(researcher, Figures.nextShare.ToString("P0").Named("MORE"), RadioRulesDef.Current.jointFavourGoodwill.Named("GOODWILL")).Resolve();
-        SendOffer(partner, "PhobosRadioJoint_FirstLabel".Translate(researcher).Resolve(), facts + " " + JointAsks.AsksText(partner) + "\n\n" + gives
-            + RadioFavours.LetterNote(partner.faction!, RadioRulesDef.Current.jointFavourGoodwill) + "\n\n" + written);
+        RadioMail.Research(partner, home, MailGrade.Priority, "PhobosRadioJoint_FirstLabel".Translate(researcher).Resolve(), written, facts + " " + JointAsks.AsksText(partner) + "\n\n" + gives
+            + RadioFavours.LetterNote(partner.faction!, RadioRulesDef.Current.jointFavourGoodwill), null, way, Find.TickManager.TicksAbs, offer: true);
         RadioLog.Add(RadioLogKind.Diplomacy, facts);
         string variant = way == JointWay.Mail ? "mail" : "road";
         if (Seen.Wants("radio.joint-first", null, variant)) Seen.Note("radio.joint-first", null, partner.researcher + ", " + partner.townName + ": " + (partner.ask.def?.label ?? "?"), variant);
@@ -253,6 +256,13 @@ public static class JointInitiative
     static string WaitsFor(JointPartner partner) =>
         partner.ask is { offered: false } && partner.round is null or { stage: JointRoundStage.Home } ? JointAsks.WaitText(partner) : JointResearch.WaitText(partner);
 
+    /// <summary>A small letter by whichever way one gets through now: worth a letter at the side of the screen.</summary>
+    static void Post(JointPartner partner, string subject, string written, string facts)
+    {
+        if (partner is not { HomeMap: { } home, town: { } town }) return;
+        RadioMail.Research(partner, home, MailGrade.Priority, subject, written, facts, null, HowTheyWrite(home, town) ?? JointWay.Road, Find.TickManager.TicksAbs);
+    }
+
     static void Ask(JointPartner partner)
     {
         int silent = Find.TickManager.TicksGame - partner.heard;
@@ -261,8 +271,7 @@ public static class JointInitiative
         JointResearch.Keep(partner, "PhobosRadioJoint_AboutQuiet".Translate().Resolve(), written);
         string facts = "PhobosRadioJoint_QuietAsks".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), silent.ToStringTicksToPeriod().Named("TIME"), LeftText(partner).Named("LEFT"),
             RadioRulesDef.Current.jointQuietGoodwill.Named("GOODWILL")).Resolve();
-        Find.LetterStack.ReceiveLetter("PhobosRadioJoint_QuietAsksLabel".Translate(partner.researcher.Named("RESEARCHER")), facts + "\n\n" + WaitsFor(partner) + "\n\n" + written, LetterDefOf.NeutralEvent,
-            new GlobalTargetInfo(partner.town!), partner.faction);
+        Post(partner, "PhobosRadioJoint_QuietAsksLabel".Translate(partner.researcher.Named("RESEARCHER")).Resolve(), written, facts + "\n\n" + WaitsFor(partner));
         RadioLog.Add(RadioLogKind.Diplomacy, facts);
         if (Seen.Wants("radio.joint-quiet", null, "asked")) Seen.Note("radio.joint-quiet", null, partner.researcher + ", " + partner.townName, "asked", new[] { new KeyValuePair<string, double>("days", Days(silent)) });
     }
@@ -279,7 +288,7 @@ public static class JointInitiative
         JointResearch.Keep(partner, "PhobosRadioJoint_AboutClosed".Translate().Resolve(), written);
         if (goodwill > 0) partner.faction?.TryAffectGoodwillWith(Faction.OfPlayer, -goodwill, canSendMessage: false, canSendHostilityLetter: false, reason: JointResearchDefOf.PhobosRadio_JointResearch);
         string facts = "PhobosRadioJoint_QuietCloses".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), goodwill.Named("GOODWILL")).Resolve();
-        Find.LetterStack.ReceiveLetter("PhobosRadioJoint_QuietClosesLabel".Translate(partner.researcher.Named("RESEARCHER")), facts + "\n\n" + written, LetterDefOf.NegativeEvent, new GlobalTargetInfo(partner.town!), partner.faction);
+        Post(partner, "PhobosRadioJoint_QuietClosesLabel".Translate(partner.researcher.Named("RESEARCHER")).Resolve(), written, facts);
         RadioLog.Add(RadioLogKind.Diplomacy, facts);
         if (Seen.Wants("radio.joint-quiet", null, "closed")) Seen.Note("radio.joint-quiet", null, partner.researcher + ", " + partner.townName, "closed", new[] { new KeyValuePair<string, double>("days", Days(silent)) });
     }

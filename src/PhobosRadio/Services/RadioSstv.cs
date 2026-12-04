@@ -216,14 +216,15 @@ public static class RadioSstv
         Add(new SstvPicture { Kind = SstvKind.Place, Sent = true, From = home.Parent.Label, Call = QslCalls.Home(home.Tile), TileId = home.Tile.tileId });
 
     /// <summary>Another home's picture came as data (Radio 0.153.0), as clean as it was taken.</summary>
-    public static void MailedFrom(Map there) =>
+    public static SstvPicture MailedFrom(Map there) =>
         Add(new SstvPicture { Kind = SstvKind.Place, From = there.Parent.Label, Call = QslCalls.Home(there.Tile), TileId = there.Tile.tileId, MarginDb = CleanMarginDb });
 
     /// <summary>A town's picture came by satellite (Radio 0.144.0): sent as data, it is as clean as it was taken.</summary>
-    public static void MailedBack(Settlement town)
+    public static SstvPicture MailedBack(Settlement town)
     {
-        Add(new SstvPicture { Kind = SstvKind.Place, From = town.Label, Call = QslCalls.Of(town), Settlement = town, TileId = town.Tile.tileId, MarginDb = CleanMarginDb });
+        SstvPicture picture = Add(new SstvPicture { Kind = SstvKind.Place, From = town.Label, Call = QslCalls.Of(town), Settlement = town, TileId = town.Tile.tileId, MarginDb = CleanMarginDb });
         SwapGoodwill(town);
+        return picture;
     }
 
     /// <summary>A margin at which a picture shows no noise at all.</summary>

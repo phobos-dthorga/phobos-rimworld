@@ -1,6 +1,6 @@
 # Radio mail: letters that wait, travel and arrive (4 Dec 2026)
 
-**Status (4 Dec 2026):** design only. The owner has answered its eight cards; each slice waits for the owner's word. Nothing here is built or tested in game.
+**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slices 2 to 6 are not built, and each waits for the owner's word.
 
 **Where it came from:** asked what could come next for the radio, the agent listed slices. The owner: "Perhaps we can configure some of these (where appropriate and where it would make sense of
 course) to work with our email system? Maybe other things too outside of the scope mentioned here ^ ^". The agent found that our mail has no inbox, and named Winlink, email over amateur radio, as the
@@ -26,7 +26,7 @@ this record; **[unverified]** a real-world claim with no source read.
 
 | Exists | Where | What mail takes from it |
 | --- | --- | --- |
-| Letters, pictures and books to towns and the colony's other homes | `SatelliteMailDef`, `SatelliteMail`, `Window_SatelliteMail` | The pieces, their sizes and their worker classes. They become kinds of radio mail |
+| Letters, pictures and books to towns and the colony's other homes | `SatelliteMailDef`, `SatelliteMail`, `Window_RadioMail` (then `Window_SatelliteMail`) | The pieces, their sizes and their worker classes. They become kinds of radio mail |
 | Four ways to carry them: satellite, far ground station, microwave, data radio through relays | `SatelliteMail.Way`, `RadioWay`; `DataWays`; `GroundStations` | Every hop but HF's |
 | The speed rule, and one setting that decides how deeply it is worked out | `DataSpeed`, `dataSpeed` | Unchanged. The HF modem is one more `ModeDef` |
 | HF by forecast: which band is open to where, at each hour | `HfForecast`, `HfService.Ahead`, `HfOutlook` | When a hop opens |
@@ -86,7 +86,8 @@ The owner's card 5, fitted to the four grades. The fitting is the agent's [A].
 
 - **Mail waits until it is collected** [O]. It has no time limit, wherever it is held.
 - **The limit is 1,000 messages in all** [A], for "quite reasonably high" [O]: in the inbox, waiting and kept. At about 2 kB each in the save that is about **2 MB**. The owner's own save is 364 MB, so
-  a full mailbox would add about half of one per cent. [The 2 kB is an estimate, to be measured when built.]
+  a full mailbox would add about half of one per cent. [Worked out from the saved fields when built: 1.9 to 3.6 kB, by the length of the words and the number
+  of postmarks. So 1,000 are 2 to 3 MB. A real save is still to be weighed: row 1221.]
 - **At the limit, the oldest read Routine message goes first**, then the oldest read of any grade. What is unread, kept with a pin or still waiting somewhere never goes to make room. When nothing may go,
   a new Routine message is turned away and its sender is told.
 - **A setting**, "Most mail kept": 250, 500, **1,000**, 2,500.
@@ -245,6 +246,33 @@ The owner chose that mail across the planet follows the inbox. The cutting, and 
 **It stands on work that is not yet tested in game**: satellite mail, data radio, microwave and HF data all shipped in the last few days. Slice 1 touches `SatelliteMail`'s answers and its window only. A round
 of testing of the mail there is today, before slice 2, would find faults while they are cheap.
 
+## Slice 1 as built
+
+On the owner's word of 4 Dec 2026: "Go with Slice 1, please! ^ ^" [O]. Framework 0.439.0 and Radio 0.184.0; test rows 1214 to 1224. **Not yet tested in game.**
+
+| Part | Where | What it is |
+| --- | --- | --- |
+| The mail itself | `PhobosFramework/Mail/PhobosMail.cs`, `PhobosMessage.cs` | One saved list for all homes, the senders and what is settled about each. Any mod can post |
+| Its rules | `PhobosFramework/Rules/MailboxRule.cs` | Grades, how each tells, what goes at the limit, what goes on the air first. Tested without the game |
+| Postmarks | `PhobosRadio/Services/MailRoutes.cs`, `IMailPiece.Crossed` | A piece notes each place as it crosses a leg: towers, relays, far ground stations and satellites by name. Nothing looks for them in between |
+| What the radio posts | `PhobosRadio/Services/RadioMail.cs` | Answers, pictures, books, what other homes send, and researchers' letters |
+| The window | `PhobosRadio/UI/Window_RadioMail*.cs` | Inbox, Under way, Write, Who writes |
+| The paper | `PhobosRadio/UI/MailPaper.cs` | Stamp, postmarks and signature, all drawn in code: no bought pictures |
+| The map | `PhobosRadio/UI/MailMap.cs`, `MailMapPicture.cs`, `Rules/FlatMapRule.cs` | The ground painted once to a picture, at most 2 ms in a frame; night laid over it afresh every quarter of a game hour or so |
+| The lamp | `CompRadioMarks`, mark `MailLamp` | Amber, two winks every two seconds of play, on the desk, the terminal and the HF station |
+
+**What differs from the design, or was settled while building [A]:**
+
+- **A stranger's letter only ever counts as Routine**, so a town that writes first out of the blue lights the lamp, and does not come as a letter at the side. One you work with does.
+- **Flash pauses the game only if the player's own options pause it for a major threat.** Immediate never does.
+- **Researchers write in their own names**: what is settled about one is not about their town.
+- **Grades for researchers' letters**: notes are Routine; a project finished, a doubt, and a town's question are Priority.
+- **What a letter brings comes whether or not it is kept.** Blocking costs only the words.
+- **At the limit the player is told once a day at most** that a letter was turned away.
+- **"How often"** for each sender waits for slice 3: until somebody reports by the clock there is nothing to set.
+- **The station's pane and the world map** are as they were; the radio strip is slice 2's.
+- **The map's picture and the lamp are not yet measured in play** with `scripts/perf.py`: that asks the owner first.
+
 ## The mock-up page
 
 [Radio Mail Mock-up](https://claude.ai/artifact/47U22VnN3J82PFhAAYDUny), one file, made on 4 Dec 2026 and checked in a browser on a wide and a narrow screen.
@@ -265,7 +293,7 @@ of testing of the mail there is today, before slice 2, would find faults while t
 - **A town that holds your mail** is taken to keep its set on at all hours [A], as faction towns are for calls [C].
 - **Towns' own post**, between two towns that are not yours, is not worked out. Their letters start at the town that writes.
 - **Trade ships and people in orbit** as writers: talking to orbit is being built by itself ([gear for talking to orbit](radio-orbit-gear.md)), and its people could write later.
-- **Whether old letters in a save move into the inbox.** Research partners' letters are saved with their partner [C]; the plan is to show them there without moving them.
+- **Whether old letters in a save move into the inbox.** Settled in slice 1: they are shown there, read and without postmarks, and stay with their partner.
 - **Amateurs may not hide their meaning** [S2]. Code books would not be allowed on real amateur bands. The rim has no such office [A].
 
 ## Links with other records

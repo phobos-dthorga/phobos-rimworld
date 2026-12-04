@@ -39,6 +39,9 @@ public class FrameworkSettings : ModSettings
     public bool topUpMachines = true;
     /// <summary>How full topping up fills a store (Framework 0.136.0; owner, 18 Nov 2026: a setting; agent default: the machine's own level).</summary>
     public TopUpLevel topUpLevel = TopUpLevel.OwnLevel;
+    /// <summary>The most messages kept in the colony's mail (Mail/PhobosMail, Framework 0.439.0; the owner's card of 4 Dec 2026: a limit, "quite reasonably high"; the
+    /// figure is an agent default).</summary>
+    public int mostMailKept = MailboxRule.DefaultMost;
     /// <summary>Drones named by a PhobosRecallDef are called home while their power still covers the walk (Recall/Recalls; the owner's go-ahead of
     /// 23 Nov 2026; on by default: it only makes losses rarer, graded low, agent default).</summary>
     public bool recallInTime = true;
@@ -134,6 +137,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref sayWhenTestHappens, "PhobosFramework_SayWhenTestHappens", false);
         Scribe_Values.Look(ref topUpMachines, "PhobosFramework_TopUpMachines", true);
         Scribe_Values.Look(ref topUpLevel, "PhobosFramework_TopUpLevel", TopUpLevel.OwnLevel);
+        Scribe_Values.Look(ref mostMailKept, "PhobosFramework_MostMailKept", MailboxRule.DefaultMost);
         Scribe_Values.Look(ref recallInTime, "PhobosFramework_RecallInTime", true);
         Scribe_Values.Look(ref reclaimWrecks, "PhobosFramework_ReclaimWrecks", true);
         Scribe_Values.Look(ref standbyPower, "PhobosFramework_StandbyPower", true);
@@ -167,7 +171,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.438.0";
+    public const string ModVersion = "0.439.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -401,6 +405,10 @@ public class FrameworkMod : SettingsBookMod
         list.Section("PhobosFramework_SectionColonists".Translate());
         list.Check("PhobosFramework_SettingNoticePickUpLoops".Translate(), ref s.noticePickUpLoops, Defaults.noticePickUpLoops,
             "PhobosFramework_SettingNoticePickUpLoopsDesc".Translate(Rules.LoopWatchRule.TurnsForLoop.Named("TURNS")));
+
+        list.Section("PhobosFramework_SectionMail".Translate());
+        list.Radio("PhobosFramework_SettingMostMailKept".Translate(), ref s.mostMailKept, Defaults.mostMailKept, MailboxRule.MostChoices,
+            most => "PhobosFramework_MostMailKeptOption".Translate(most.ToString("N0").Named("MOST")), null, "PhobosFramework_SettingMostMailKeptDesc".Translate());
 
         list.Section("PhobosFramework_SectionSound".Translate());
         if (list.Slider("PhobosFramework_SettingSoundVolume".Translate(SoundVolumeRule.Percent(s.soundVolume).Named("PERCENT")), ref s.soundVolume,

@@ -1,0 +1,179 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Interface;
+using Phobos.Framework.Rules;
+using Phobos.Radio.Physics;
+using Phobos.Radio.Services;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.UI;
+
+/// <summary>
+/// What is under way (Radio 0.144.0, a pane since 0.184.0; the record's ML6, the outbox): every piece with the one thing it waits for, what has come and waits to be printed, and the
+/// satellites that carry mail with what they hold. A piece can be called back until it has left.
+/// </summary>
+public sealed partial class Window_RadioMail
+{
+    const float SatelliteHeight = 40f, PieceHeight = 50f;
+
+    sealed record SatelliteRow(WorldObject_PhobosSatellite Satellite, double Held, string Pass, bool Serves);
+    sealed record PieceRow(SatelliteMailItem? Item, SatelliteMailDef? Def, string Title, string Doing, string Left);
+
+    static readonly Color Writing = BudgetSteps.Needed;
+
+    readonly List<SatelliteRow> satellites = new();
+    readonly List<PieceRow> pieces = new();
+    Vector2 piecesScroll, satellitesScroll;
+
+    void ReadPieces()
+    {
+        satellites.Clear();
+        if (pane == Pane.UnderWay)
+            foreach (WorldObject_PhobosSatellite satellite in SatelliteMail.Carriers())
+            {
+                SkyGround? ground = SatelliteSky.Next(satellite, home, down: true)?.Ground;
+                satellites.Add(new SatelliteRow(satellite, SatelliteMail.Held(satellite), PassOf(satellite, ground), ground != null && !satellite.Silent));
+            }
+        pieces.Clear();
+        foreach (SatelliteMailItem item in SatelliteMail.Items)
+            if (item.HomeMap == home)
+                pieces.Add(new PieceRow(item, item.def, TitleOf(item), SatelliteMail.WaitText(item), SatelliteMail.LeftTicks(item) is { } left
+                    ? (item.OneWay ? "PhobosRadioHomes_Left" : "PhobosRadioMail_Left").Translate(left.ToStringTicksToPeriod().Named("TIME")).Resolve() : ""));
+        foreach (PrintWaiting print in HomePrinting.All)
+            if (print is { def: { } def, content: { } content } && print.HomeMap == home)
+                pieces.Add(new PieceRow(null, def, "PhobosRadioHomes_PrintTitle".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), print.from.Named("FROM")).Resolve(),
+                    "PhobosRadioHomes_PrintWaits".Translate(HomePrinting.CostText(def).Named("COST")).Resolve(), ""));
+    }
+
+    static string TitleOf(SatelliteMailItem item)
+    {
+        string by = item.byMicrowave ? "PhobosRadioHomes_ByMicrowave".Translate().Resolve() : item.byRadio ? "PhobosRadioHomes_ByRadio".Translate().Resolve() : item.satellite?.Label ?? "PhobosRadioMail_NoneYet".Translate().Resolve();
+        return item.content is { } content
+            ? "PhobosRadioHomes_PieceThing".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), item.townName.Named("HOME"), by.Named("CALL")).Resolve()
+            : "PhobosRadioMail_Piece".Translate((item.def?.LabelCap ?? "?").Named("KIND"), item.townName.Named("TOWN"), by.Named("CALL")).Resolve();
+    }
+
+    string PassOf(WorldObject_PhobosSatellite satellite, SkyGround? ground)
+    {
+        if (satellite.Dead) return "PhobosRadioMail_RowDead".Translate().Resolve();
+        if (satellite.Silent) return "PhobosRadioMail_RowSilent".Translate().Resolve();
+        if (ground == null) return SatelliteMail.WhyText(satellite, home);
+        // Radio 0.179.0: over whichever of the home's grounds it is now, or comes to next.
+        return (ground.Site == null ? "" : "PhobosRadioGround_RowOver".Translate(ground.Label.Named("PLACE")).Resolve() + " ") + PassText(satellite, ground.Sky);
+    }
+
+    static string PassText(WorldObject_PhobosSatellite satellite, SkyFigures sky)
+    {
+        NamedArgument down = RadioData.Size(sky.DownBits).Named("DOWN"), up = RadioData.Size(sky.UpBits).Named("UP");
+        if (sky.Track.Always) return "PhobosRadioMail_RowAlways".Translate(down, up).Resolve();
+        double clock = SatelliteSky.Clock(satellite);
+        (double rises, double sets) = sky.Track.PassAt(clock);
+        return rises <= clock ? "PhobosRadioMail_RowNow".Translate(((int)(sets - clock)).ToStringTicksToPeriod().Named("TIME"), down, up).Resolve()
+            : "PhobosRadioMail_RowNext".Translate(((int)(rises - clock)).ToStringTicksToPeriod().Named("TIME"), down, up).Resolve();
+    }
+
+    void UnderWay(Rect rect)
+    {
+        float under = Mathf.Min(rect.height * 0.42f, PhobosRows.SectionHeight + 8f + Mathf.Max(1, satellites.Count) * SatelliteHeight + (refusal != null ? 44f : 0f));
+        Pieces(new Rect(rect.x, rect.y, rect.width, rect.height - under - Gap));
+        Widgets.BeginGroup(new Rect(rect.x, rect.yMax - under, rect.width, under));
+        try
+        {
+            Satellites(rect.width, under);
+        }
+        finally
+        {
+            Widgets.EndGroup();
+        }
+    }
+
+    void Satellites(float width, float high)
+    {
+        float y = PhobosRows.SectionBar(0f, width, SatelliteTextures.Satellite, "PhobosRadioMail_SectionSatellites".Translate(), satellites.Count.ToString(), rightReserve: 130f);
+        if (satellites.Count > 0 && Widgets.ButtonText(new Rect(width - 150f, 1f, 118f, 23f), "PhobosRadioSat_PassesLabel".Translate())) Window_SatellitePasses.Open();
+        if (refusal != null)
+            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, PhobosWidgets.Caution))
+            {
+                float tall = Mathf.Min(high - y, Text.CalcHeight(refusal, width - 12f));
+                Widgets.Label(new Rect(6f, y, width - 12f, tall), refusal);
+                y += tall + 4f;
+            }
+        var outer = new Rect(0f, y, width, Mathf.Max(0f, high - y));
+        var view = new Rect(0f, 0f, width - 16f, satellites.Count * SatelliteHeight);
+        Widgets.BeginScrollView(outer, ref satellitesScroll, view);
+        width = view.width;
+        y = 0f;
+        foreach (SatelliteRow row in satellites)
+        {
+            var rect = new Rect(0f, y, width, SatelliteHeight - 4f);
+            Widgets.DrawBoxSolid(rect, new Color(1f, 1f, 1f, 0.03f));
+            PhobosRows.Edge(rect, row.Serves ? PhobosWidgets.Good : PhobosWidgets.Off);
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(10f, y, 90f, rect.height), row.Satellite.Label);
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(100f, y, width - 340f, rect.height), row.Pass);
+            double all = row.Satellite.Payload.MemoryBits;
+            PhobosRows.ThinBar(new Rect(width - 230f, y + 22f, 220f, 6f), (float)(row.Held / all), row.Held > all * 0.8 ? PhobosWidgets.Caution : SkyArc.DownColour);
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, Soft)) Widgets.Label(new Rect(width - 230f, y + 2f, 220f, 18f), SatelliteMail.MemoryText(row.Satellite));
+            TooltipHandler.TipRegion(rect, "PhobosRadioMail_RowTip".Translate());
+            y += SatelliteHeight;
+        }
+        Widgets.EndScrollView();
+    }
+
+    void Pieces(Rect rect)
+    {
+        Widgets.BeginGroup(rect);
+        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioMail_SectionUnderWay".Translate(), pieces.Count(piece => piece.Item != null) + " / " + SatelliteMail.MostUnderWay);
+        var outer = new Rect(0f, y, rect.width, rect.height - y);
+        if (pieces.Count == 0)
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioMail_NoneUnderWay".Translate());
+        var view = new Rect(0f, 0f, rect.width - 16f, pieces.Count * PieceHeight);
+        Widgets.BeginScrollView(outer, ref piecesScroll, view);
+        for (int i = 0; i < pieces.Count; i++)
+        {
+            PieceRow piece = pieces[i];
+            var row = new Rect(0f, i * PieceHeight, view.width, PieceHeight - 4f);
+            Widgets.DrawBoxSolid(row, new Color(1f, 1f, 1f, 0.03f));
+            if (piece.Def is { } def) GUI.DrawTexture(new Rect(6f, row.y + 8f, 28f, 28f), def.Icon, ScaleMode.ScaleToFit);
+            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(42f, row.y + 2f, row.width - 300f, 24f), piece.Title.Truncate(row.width - 302f));
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(42f, row.y + 25f, row.width - 300f, 20f), piece.Doing.Truncate(row.width - 302f));
+            if (piece.Item is { grade: > MailGrade.Routine } urgent)
+            {
+                PhobosRows.Edge(row, GradeColour(urgent.grade));
+                PhobosRows.Pill(row.xMax - 330f, row.y + 6f, GradeText(urgent.grade), GradeColour(urgent.grade));
+            }
+            if (piece.Item is not { } item)
+            {
+                TooltipHandler.TipRegion(row, piece.Title + "\n\n" + piece.Doing);
+                continue;
+            }
+            Legs(new Rect(row.xMax - 250f, row.y + 8f, 210f, 10f), item);
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(row.xMax - 250f, row.y + 23f, 210f, 20f), piece.Left);
+            TooltipHandler.TipRegion(new Rect(0f, row.y, row.width - 36f, row.height), piece.Title + "\n\n" + piece.Doing + "\n\n" + (item.OneWay ? "PhobosRadioHomes_LegsTip" : "PhobosRadioMail_LegsTip").Translate().Resolve());
+            if (!SatelliteMail.CanCancel(item)) continue;
+            var cancel = new Rect(row.xMax - 30f, row.y + 10f, 24f, 24f);
+            TooltipHandler.TipRegion(cancel, "PhobosRadioMail_CancelTip".Translate());
+            if (!Widgets.ButtonImage(cancel, TexButton.CloseXSmall)) continue;
+            SatelliteMail.Cancel(item);
+            ReadAll();
+            break;
+        }
+        Widgets.EndScrollView();
+        Widgets.EndGroup();
+    }
+
+    /// <summary>The way there and back as five bars: up, down, the town's answer, up, down. With no answer, the first two.</summary>
+    static void Legs(Rect rect, SatelliteMailItem item)
+    {
+        const float Gap = 4f;
+        int legs = item.OneWay ? 2 : 5;
+        float wide = (rect.width - Gap * (legs - 1)) / legs;
+        for (int leg = 0; leg < legs; leg++)
+        {
+            var stage = (MailStage)leg;
+            Color colour = stage == MailStage.Answering ? Writing : MailRule.GoesUp(stage) ? SkyArc.UpColour : SkyArc.DownColour;
+            PhobosRows.ThinBar(new Rect(rect.x + leg * (wide + Gap), rect.y, wide, rect.height), stage < item.Stage ? 1f : stage == item.Stage ? SatelliteMail.LegShare(item) : 0f, colour);
+        }
+    }
+}

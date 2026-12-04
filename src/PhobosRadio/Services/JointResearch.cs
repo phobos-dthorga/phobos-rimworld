@@ -106,9 +106,12 @@ public sealed class JointLetter : IExposable
     /// <summary>The project it was about, as it was called then.</summary>
     public string about = "";
     public string text = "";
+    /// <summary>It came since there has been mail (Radio 0.184.0), which has it as well; one from before is shown there from here.</summary>
+    public bool mailed;
 
     public void ExposeData()
     {
+        Scribe_Values.Look(ref mailed, "PhobosJointMailed");
         Scribe_Values.Look(ref at, "PhobosJointAt");
         Scribe_Values.Look(ref about, "PhobosJointAbout", "");
         Scribe_Values.Look(ref text, "PhobosJointText", "");
@@ -363,6 +366,7 @@ public static class JointResearch
         partner.project = project;
         partner.given = 0f;
         partner.counted = Find.ResearchManager.GetProgress(project);
+        RadioMail.Know(partner);
         string text = "PhobosRadioJoint_Started".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), project.label.Named("PROJECT")).Resolve()
             + JointNet.Begun(partner, project);
         RadioLog.Add(RadioLogKind.Diplomacy, text);
@@ -388,7 +392,7 @@ public static class JointResearch
     /// <summary>Keeps a letter of theirs, as it was written.</summary>
     internal static void Keep(JointPartner partner, string about, string written)
     {
-        partner.letters.Add(new JointLetter { at = Find.TickManager.TicksAbs, about = about, text = written });
+        partner.letters.Add(new JointLetter { at = Find.TickManager.TicksAbs, about = about, text = written, mailed = true });
         if (partner.letters.Count > MostLetters) partner.letters.RemoveAt(0);
     }
 
@@ -762,11 +766,11 @@ public static class JointResearch
         if (Carrying(item) is not { round: { } round } partner) return;
         // One sent before Radio 0.168.0 knows only from its mail when it went.
         if (round.sentAt == 0) round.sentAt = item.sentAt;
-        Answered(partner, round, home, item.satellite);
+        Answered(partner, round, home, item.satellite, item);
     }
 
     /// <summary>The notes are home, with a letter and what they ask for.</summary>
-    internal static void Answered(JointPartner partner, JointRound round, Map home, WorldObject_PhobosSatellite? satellite)
+    internal static void Answered(JointPartner partner, JointRound round, Map home, WorldObject_PhobosSatellite? satellite, SatelliteMailItem? item = null)
     {
         ResearchProjectDef? about = round.project;
         float cost = Math.Max(1f, about?.Cost ?? 1f);
@@ -796,9 +800,11 @@ public static class JointResearch
             : (partner.project != null ? "PhobosRadioJoint_LetterNotes" : "PhobosRadioJoint_LetterHeld").Translate(researcher, town, project, (round.worth + partner.held).ToString("N0").Named("POINTS")).Resolve();
         if (round.worth > 0f && JointAsks.AsksText(partner) is { Length: > 0 } asks) facts += "\n\n" + asks;
         if (round.brought is { first: true } favour) facts += "\n\n" + JointInitiative.Repaid(partner, favour);
-        string label = "PhobosRadioJoint_LetterLabel".Translate(researcher).Resolve();
-        if (round.worth > 0f && !again && partner.ask is { offered: true }) JointInitiative.SendOffer(partner, "PhobosRadioJoint_DoubtLabel".Translate(researcher).Resolve(), facts + "\n\n" + written);
-        else Find.LetterStack.ReceiveLetter(label, facts + "\n\n" + written, LetterDefOf.PositiveEvent, new GlobalTargetInfo(partner.town!), partner.faction);
+        // Radio 0.184.0: in the mail. A question they put, and a project that is done, are worth a letter at the side of the screen; notes wait for whoever next looks.
+        bool asking = round.worth > 0f && !again && partner.ask is { offered: true };
+        RadioMail.Research(partner, home, asking || done ? MailGrade.Priority : MailGrade.Routine, asking ? "PhobosRadioJoint_DoubtLabel".Translate(researcher).Resolve()
+            : round.Own ? "PhobosRadioPost_SubjectThanks".Translate().Resolve() : (round.worth > 0f ? "PhobosRadioPost_SubjectNotes" : "PhobosRadioPost_SubjectDone").Translate(project).Resolve(),
+            written, facts, item, round.way, round.sentAt, offer: asking);
         RadioLog.Add(RadioLogKind.Diplomacy, round.Own ? facts : "PhobosRadioJoint_LetterLog".Translate(researcher, town, project).Resolve());
         if (Seen.Wants("radio.joint-letter", null, partner.manner?.defName)) Seen.Note("radio.joint-letter", null, partner.researcher + ", " + partner.townName, partner.manner?.defName);
         if (round.brought?.def is { } thanked && Seen.Wants("radio.joint-thanked", null, thanked.defName)) Seen.Note("radio.joint-thanked", null, partner.researcher + ", " + partner.townName, thanked.defName);

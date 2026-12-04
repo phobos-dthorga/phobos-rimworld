@@ -809,7 +809,7 @@ DL2 and DL3 (for satellite mail), DL6, DL10 to DL13, DL17 to DL19, DL53 and DL57
 | Over a home or a town | `Services/SatelliteSky.cs` | The home's best powered antenna; a town's own set through the small beam it points at the sky. The mail, the passes window and the satellite's panel read the same figures |
 | The mail | `Services/SatelliteMail.cs`, `SatelliteMailWorkers.cs`; `SatelliteMailDef`; `Defs/Radio/SatelliteMail.xml` | Letter, picture, scanned book. The satellite that would have the answer home first is chosen by the sum, again once a game hour while a piece waits on the ground |
 | What carries it | `PhobosSatellitePayload`: `mailRadio`, `memoryMegabytes`, `relaysCalls` | A mail satellite (64 MB, low orbit, no calls); the geostationary satellite as well (256 MB). Voice satellites carry none (DL18) |
-| How it looks | `UI/SkyArc.cs`, `Window_SatellitePasses`, `Window_SatelliteMail` | The sky over each home by its own daylight, the arc with the satellite moving by the clock, marks running down and up the beam by speed, the speeds beneath with what has gone by filled in |
+| How it looks | `UI/SkyArc.cs`, `Window_SatellitePasses`, `Window_RadioMail` | The sky over each home by its own daylight, the arc with the satellite moving by the clock, marks running down and up the beam by speed, the speeds beneath with what has gone by filled in |
 
 **It agrees with the mock-up** ([what it found](#what-it-found)), held by tests (`SkyPassTests`, `MailRuleTests`): an overhead pass to a base station carries about 6.6 MB
 down, 10.5 MB with tracking and 11 MB with a beam; 2.2 MB by the one-speed rule and 8.8 MB in steps. A test compares the exact passes with the sampled
@@ -913,7 +913,7 @@ links and the mail satellites carry it.
 | Worked drawings | `Things/WorkedDrawings.cs` | Three Harmony patches: the two places the game finishes a piece say what is being made, and the quality roll is made twice. The game's letter about a masterwork then tells the truth |
 | What is made once, and unfinished work | `Services/DeskWork.cs` | Saved keys; a job broken off goes on from where it was |
 | Printing | `Services/HomePrinting.cs` | Radio watch work: the materials fetched, an hour at the desk |
-| The window | `UI/Window_SatelliteMail.cs` | Homes above towns; a kind that sends a thing opens the list of what there is; what waits to be printed stands under what is under way |
+| The window | `UI/Window_RadioMail.cs` (its Write and Under way panes since 0.184.0) | Homes above towns; a kind that sends a thing opens the list of what there is; what waits to be printed stands under what is under way |
 
 **The figures, all authored** [A]: a letter 2 kB, a picture 30 kB, drawings 8 MB, a book 24 MB, a lesson 60 MB (a mail satellite's memory is 64 MB, so a lesson fills it: a reason to aim
 dishes). A lesson gives 500 experience an hour, what the game's legendary textbook does, for ten hours in all.

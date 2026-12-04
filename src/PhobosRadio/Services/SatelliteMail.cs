@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -43,6 +45,11 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     /// <summary>What goes with it on the way there only, in kilobytes (Radio 0.165.0: a log or a picture a town asked for).</summary>
     public float attached;
 
+    /// <summary>How urgent it is (Radio 0.184.0): the higher goes first on the air, and its answer is as urgent.</summary>
+    public MailGrade grade;
+    /// <summary>Where the way it is on has led so far: there, and from the answer on, back (Radio 0.184.0). Kept by <see cref="MailRoutes"/>.</summary>
+    public List<MailPostmark> marks = new();
+
     public double RequestBits => (kilobytes > 0f ? kilobytes * 8000.0 : def?.RequestBits ?? 0) + attached * 8000.0;
     public double ReplyBits => kilobytes > 0f ? kilobytes * 8000.0 : def?.ReplyBits ?? 0;
     public double AnswerTicks => answerTicks;
@@ -50,6 +57,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     public MailStage Stage { get => stage; set => stage = value; }
     public double Done { get => done; set => done = value; }
     public double At { get => at; set => at = value; }
+    public void Crossed(MailStage leg) => MailRoutes.Crossed(this, leg);
 
     /// <summary>Where it goes: the town, or the other home.</summary>
     public MapParent? Far => otherHome ?? town;
@@ -81,6 +89,9 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
         Scribe_Values.Look(ref stage, "PhobosMailStage");
         Scribe_Values.Look(ref done, "PhobosMailDone");
         Scribe_Values.Look(ref at, "PhobosMailAt");
+        Scribe_Values.Look(ref grade, "PhobosMailGrade");
+        Scribe_Collections.Look(ref marks, "PhobosMailMarks", LookMode.Deep);
+        marks ??= new List<MailPostmark>();
     }
 }
 
@@ -124,6 +135,9 @@ sealed class HomeMailLink(WorldObject_PhobosSatellite satellite, Map home) : Mai
             return sky;
         }
     }
+
+    /// <summary>The far ground station it goes by in this look; null for the home's own antennas.</summary>
+    public SkyGround? Far => far;
 
     /// <summary>Once something has crossed it in this look, its channels are held until the next.</summary>
     public void NoteIfUsed()
@@ -170,6 +184,9 @@ public static class SatelliteMail
     static List<SatelliteMailTurn> turns = new();
     static int nextId = 1;
     static List<SatelliteMailDef>? kinds;
+
+    /// <summary>Goes up whenever a piece starts, moves on to its next leg or is gone, for whoever shows them (Radio 0.184.0).</summary>
+    public static int Version { get; private set; }
 
     public static IReadOnlyList<SatelliteMailItem> Items => items;
 
@@ -442,7 +459,7 @@ public static class SatelliteMail
     /// Hands a piece to the station: it goes up at the next pass, with nobody at the desk, or by microwave at once. <paramref name="chosen"/> is what is sent,
     /// for a kind that has a choice of things (<see cref="SatelliteMailWorker.Choices"/>).
     /// </summary>
-    public static void Send(SatelliteMailDef def, Map home, MapParent far, Thing? chosen = null)
+    public static void Send(SatelliteMailDef def, Map home, MapParent far, Thing? chosen = null, MailGrade grade = MailGrade.Routine)
     {
         if (Refusal(def, home, far) is { } why)
         {
@@ -452,6 +469,7 @@ public static class SatelliteMail
         bool ours = OwnHome(far);
         Faction? faction = ours ? null : far.Faction;
         SatelliteMailItem item = Draft(def, home, far, def.answerHours.RandomInRange);
+        item.grade = grade;
         // What was chosen may have burned or left since the list was drawn: then there is nothing to send.
         if (chosen != null && (item.content = def.Worker.Pack(chosen, home)) == null) return;
         HandOver(item, home, far);
@@ -474,7 +492,11 @@ public static class SatelliteMail
     static void HandOver(SatelliteMailItem item, Map home, MapParent far)
     {
         item.id = nextId++;
-        items.Add(item);
+        // The order on the air (Radio 0.184.0): the more urgent before the less, and of one grade whoever came first.
+        items.Insert(MailboxRule.PlaceOf(items.ConvertAll(static other => other.grade), item.grade), item);
+        // Whoever the colony writes to may write back, and is no stranger.
+        RadioMail.Know(far);
+        Version++;
         item.byMicrowave = Way(home, far) != null;
         if (!item.byMicrowave && !ByRadio(item, home)) Choose(item, home, far);
     }
@@ -539,6 +561,7 @@ public static class SatelliteMail
     {
         if (!CanCancel(item)) return;
         items.Remove(item);
+        Version++;
         GiveBack(item);
         item.def?.Worker.Lost(item);
         // Nothing was asked of them, so nothing is owed: the goodwill comes back and they may be written to at once.
@@ -547,6 +570,7 @@ public static class SatelliteMail
             faction.TryAffectGoodwillWith(Faction.OfPlayer, def.goodwillCost, canSendMessage: false, canSendHostilityLetter: false,
                 reason: SatelliteMailDefOf.PhobosRadio_MailBySatellite);
         Messages.Message("PhobosRadioMail_Cancelled".Translate().Resolve(), MessageTypeDefOf.TaskCompletion, historical: false);
+        if (Seen.Wants("radio.mail-called-back")) Seen.Note("radio.mail-called-back", null, item.def?.label + ", " + item.townName);
     }
 
     /// <summary>What was made to be sent, for a piece that will not be: back at home if its kind took the thing itself, else gone.</summary>
@@ -579,6 +603,7 @@ public static class SatelliteMail
             // While the answer is not aboard, the town must still be there and still talk; another home must stand until it is done.
             if (item.def is { betweenHomes: true } ? item.FarMap != null || item.Stage >= MailStage.DownToHome : item.town != null && (item.Stage >= MailStage.DownToHome || item.town is { Destroyed: false, Faction: { } faction } && FactionDoctors.Talks(faction))) continue;
             items.RemoveAt(i);
+            Version++;
             GiveBack(item);
             item.def?.Worker.Lost(item);
             string text = (item.def is { betweenHomes: true } ? "PhobosRadioHomes_Gone" : "PhobosRadioMail_TownGone")
@@ -706,6 +731,7 @@ public static class SatelliteMail
     /// <summary>What a piece's new stage brings: at the other home, what was sent there; at this one, that it is done.</summary>
     static void Came(SatelliteMailItem item, MailStage before)
     {
+        if (item.Stage != before) Version++;
         if (item.otherHome != null && before < MailStage.Answering && item.Stage >= MailStage.Answering && item.FarMap is { } there) Reached(item, there);
         if (item.Stage == MailStage.Home) finished.Add(item);
     }
@@ -720,6 +746,10 @@ public static class SatelliteMail
         string how = item.byMicrowave ? "microwave" : item.byRadio ? "radio" : "satellite";
         if (Seen.Wants("radio.home-data-way", null, how)) Seen.Note("radio.home-data-way", null, def.label + " to " + item.townName, how);
     }
+
+    /// <summary>The far ground station a satellite's mail for a home went by in this look, or null for its own antennas.</summary>
+    internal static SkyGround? GroundUsed(WorldObject_PhobosSatellite satellite, Map? home) =>
+        home != null && links.TryGetValue((satellite.ID, home.Tile), out MailLink? link) ? (link as HomeMailLink)?.Far : null;
 
     static bool OnGround(SatelliteMailItem item) => MailRule.GoesUp(item.Stage) && item.Done <= 0;
 
@@ -765,6 +795,7 @@ public static class SatelliteMail
             foreach (SatelliteMailItem item in with)
             {
                 items.Remove(item);
+                Version++;
                 item.def?.Worker.Lost(item);
                 // They may be written to again at once: it was not their doing.
                 turns.RemoveAll(turn => SameTurn(turn, item.def, item.Far));
@@ -788,7 +819,7 @@ public static class SatelliteMail
         }
         if (def.betweenHomes)
         {
-            if (!item.OneWay && item.FarMap is { } there) def.Worker.AnsweredHome(home, there);
+            if (!item.OneWay && item.FarMap is { } there) def.Worker.AnsweredHome(item, home, there);
             return;
         }
         if (item.town is not { } town)
@@ -902,7 +933,7 @@ public static class SatelliteMail
     }
 
     /// <summary>The far ground station a piece at one of the colony's homes goes by now, or next; null for that home's own station, or at a town.</summary>
-    static SkyGround? FarGround(SatelliteMailItem item)
+    internal static SkyGround? FarGround(SatelliteMailItem item)
     {
         if (item.satellite is not { } satellite || (MailRule.AtHome(item.Stage) ? item.HomeMap : item.FarMap) is not { } ground) return null;
         SkyNow now = SatelliteSky.Now(satellite, ground, besidesData: true);
