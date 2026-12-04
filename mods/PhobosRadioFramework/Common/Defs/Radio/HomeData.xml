@@ -186,7 +186,7 @@
     <workerClass>Phobos.Radio.Services.HomeDataLetter</workerClass>
     <betweenHomes>true</betweenHomes>
     <order>10</order>
-    <iconPath>UI/Letters/LetterUnopened</iconPath>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
     <requestKilobytes>2</requestKilobytes>
     <replyKilobytes>2</replyKilobytes>
     <answerHours>3~10</answerHours>

@@ -16,7 +16,7 @@
     <description>A page of news and good wishes. Small enough for any station with a modem, even the slow one every set has.</description>
     <workerClass>Phobos.Radio.Services.SatelliteMailLetter</workerClass>
     <order>10</order>
-    <iconPath>UI/Letters/LetterUnopened</iconPath>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
     <requestKilobytes>2</requestKilobytes>
     <replyKilobytes>2</replyKilobytes>
     <answerHours>4~16</answerHours>

@@ -16,6 +16,14 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.434.1] - 2026-12-04 - Draft
+
+A depot has its own icon on the world map. Not yet seen in game.
+
+### Fixed
+
+- **A depot's world map icon is a red drum and a crate under a canvas roof**, where it borrowed the dashboard's fuel lamp. AI-generated on the owner's graphics card and picked by the owner on 4 December 2026.
+
 ## [0.434.0] - 2026-12-04 - Draft
 
 The soil behind D'thorga Farming's field care, and the goods it uses. Not yet tested in game.

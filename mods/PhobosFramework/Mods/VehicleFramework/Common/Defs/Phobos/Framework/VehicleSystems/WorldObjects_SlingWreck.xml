@@ -41,7 +41,7 @@
     <worldObjectClass>Phobos.VehicleSystems.PhobosSlingWreck</worldObjectClass>
     <texture>World/WorldObjects/Ambush</texture>
     <expandingIcon>true</expandingIcon>
-    <expandingIconTexture>Phobos/VehicleSystems/Dash/Fuel</expandingIconTexture>
+    <expandingIconTexture>Phobos/VehicleSystems/SupplyRun/Depot</expandingIconTexture>
     <expandingIconPriority>80</expandingIconPriority>
     <expandMore>true</expandMore>
     <canHaveFaction>false</canHaveFaction>

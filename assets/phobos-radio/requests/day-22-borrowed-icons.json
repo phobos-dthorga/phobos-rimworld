@@ -1,0 +1,140 @@
+[
+ {
+  "name": "n22-road-camera",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A chunky dashboard video camera with a big round lens on a short bracket, a small square screen beside it showing a straight road running to the horizon. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a chunky dashboard video camera with a big round lens on a short bracket, a small square screen beside it showing a straight road running to the horizon",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Hitch/Hitch.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   601,
+   602,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/UI/RoadCamera.png",
+   "why": "the button that opens a convoy's road camera at home (Radio 0.180.0), which borrows the slow-scan camera kit's picture. An icon, made locally (assets/AGENTS.md). Candidates only, 4 Dec 2026: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n22-data-relay-fit",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small grey metal radio box with two stubby aerials and a thick cable plugged into its side, a bright screwdriver lying across its front corner. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small grey metal radio box with two stubby aerials and a thick cable plugged into its side, a bright screwdriver lying across its front corner",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Hitch/Hitch.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   603,
+   604,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/FitDataRelay.png",
+   "why": "a caravan's button to fit data gear to a relay (src/PhobosRadio/Services/DataRelays.cs), which borrows the general Signal picture. An icon, made locally (assets/AGENTS.md). Candidates only, 4 Dec 2026: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n22-slow-scan-console",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A squat metal control box with a small thick square monitor on top showing a simple picture of hills made of broad horizontal stripes, one large round knob on its front. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a squat metal control box with a small thick square monitor on top showing a simple picture of hills made of broad horizontal stripes, one large round knob on its front",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Hitch/Hitch.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   605,
+   606,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png",
+   "why": "the slow-scan console vehicle fitting (Radio 0.149.0), which uses the camera kit's picture although it is a monitor and control box. An icon, made locally (assets/AGENTS.md). Candidates only, 4 Dec 2026: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n22-firebox-warmth",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A steam locomotive's round-topped iron firebox door standing open, bright orange coals glowing inside, three wavy lines of warmth rising above it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a steam locomotive's round-topped iron firebox door standing open, bright orange coals glowing inside, three wavy lines of warmth rising above it",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Hitch/Hitch.png",
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/CabHeater.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   607,
+   608,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosVehicles/Mods/TrainsOfTheRim/Textures/Phobos/Vehicles/TrainsOfTheRim/FireboxWarmth.png",
+   "why": "the locomotives' firebox warmth switch, which borrows the cab heater's picture. An icon, made locally (assets/AGENTS.md). Candidates only, 4 Dec 2026: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n22-satellite-letter",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A sealed cream paper envelope with a red wax seal, three curved radio wave arcs rising from its top corner. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a sealed cream paper envelope with a red wax seal, three curved radio wave arcs rising from its top corner",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Hitch/Hitch.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   609,
+   610,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+   "why": "a letter sent by radio or satellite (SatelliteMail.xml and HomeData.xml), which borrows the game's unopened letter. An icon, made locally (assets/AGENTS.md). Candidates only, 4 Dec 2026: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n22-depot",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small supply depot: one red fuel drum standing beside a wooden crate under a low green canvas sheet held by a short pole. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small supply depot: one red fuel drum standing beside a wooden crate under a low green canvas sheet held by a short pole",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Hitch/Hitch.png",
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/CabHeater.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   611,
+   612,
+   11
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "why": "a depot's icon on the world map, which borrows the dashboard's fuel lamp. An icon, made locally (assets/AGENTS.md). Candidates only, 4 Dec 2026: nothing is wired until the owner picks"
+  }
+ }
+]

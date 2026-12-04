@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/UI/RoadCamera.png",
+  "source": "assets/phobos-radio/generated/n22-road-camera/n22-road-camera-601.png",
+  "source_sha256": "d38c7fa61f8e1149cf90f9b210752592e360c701d09232dcbf7ce3e80e171663",
+  "target_sha256": "262cb441a1823a28472ec73469ad3de4ec3b86726cd93f55211dae27d480d294",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "d38c7fa61f8e1149cf90f9b210752592e360c701d09232dcbf7ce3e80e171663",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-04T15:41:27",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

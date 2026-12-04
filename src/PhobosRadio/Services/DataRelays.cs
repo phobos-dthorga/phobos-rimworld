@@ -63,7 +63,7 @@ public static class DataRelays
         {
             defaultLabel = "PhobosRadio_DataRelayFit".Translate(),
             defaultDesc = "PhobosRadio_DataRelayFitDesc".Translate(((WorldObject)site).LabelCap.Named("PLACE"), Kit.CostText.Named("COST")),
-            icon = UI.RadioTextures.Signal,
+            icon = UI.RadioTextures.FitDataRelay,
             action = () => Fit(caravan, site),
         };
         if (Refusal(caravan, site) is { } why) fit.Disable(why);

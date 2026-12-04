@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/FitDataRelay.png",
+  "source": "assets/phobos-radio/generated/n22-data-relay-fit/n22-data-relay-fit-604.png",
+  "source_sha256": "e96ad10a6856cbe7eb5f63ec4a332779a666f05a9b869f2c78eddee966ffc99e",
+  "target_sha256": "d875c1e947b435efa5f2ac7af8315924f0b1c02d17a92211a3b1effbd3580ea6",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "e96ad10a6856cbe7eb5f63ec4a332779a666f05a9b869f2c78eddee966ffc99e",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-04T15:41:29",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -4,11 +4,11 @@
        fitting for vehicles that would be the primary, passing requirement for this kind of thing in a caravan [...] It'll piggyback on the SSTV
        craftable we have now"). Built around the slow-scan camera kit, in the slow-scan bay every land vehicle has (Loadouts_Default.xml). With
        it working, a passenger drives a truck with nobody aboard from a convoy; and its camera serves as the kit does for advice by radio.
-       Weight is the kit's 4 kg and its bracket and wiring. Cost beside the kit, load, work and skill are agent defaults. Its picture is the kit's
-       own. Not yet tested in game. -->
+       Weight is the kit's 4 kg and its bracket and wiring. Cost beside the kit, load, work and skill are agent defaults. Its picture was the kit's
+       until Radio 0.180.1, and is its own now (the owner's pick, 4 Dec 2026). Not yet tested in game. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_SlowScanConsole</defName>
-    <iconPath>Phobos/Radio/Things/SSTVKit</iconPath>
+    <iconPath>Phobos/Radio/Fittings/SlowScanConsole</iconPath>
     <label>slow-scan console</label>
     <description>A slow-scan camera kit bolted in beside a passenger's seat, with a control box, wired to the vehicle's voice radio. Still pictures from another vehicle's remote control kit come in over a voice channel, about one a minute, so a passenger can drive that vehicle from the road while somebody else drives this one. The pictures need a clean signal. Its own camera also serves for advice by radio, as a carried kit does. It draws on the battery.</description>
     <roles><li>SlowScanMount</li></roles>
@@ -28,7 +28,7 @@
         <description>The slow-scan console's monitor and scan converter. With power, a passenger can drive a vehicle with nobody aboard by radio.</description>
         <amps>1.5</amps>
         <shedOrder>4</shedOrder>
-        <iconPath>Phobos/Radio/Things/SSTVKit</iconPath>
+        <iconPath>Phobos/Radio/Fittings/SlowScanConsole</iconPath>
         <ampsInputs>
           <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
         </ampsInputs>

@@ -24,6 +24,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.180.1] - 2026-12-04 - Draft
+
+Own pictures for the road camera, data relays, the slow-scan console and letters. Not yet seen in game. No setting is new or changed.
+
+### Fixed
+
+- **Four buttons and fittings had borrowed another's picture, and have their own now**: the convoy's Road camera button and the slow-scan console (both showed the slow-scan camera kit), a caravan's button to fit a relay for data (the signal icon), and letters sent by satellite or between your homes (the game's unopened letter). AI-generated on the owner's graphics card and picked by the owner on 4 December 2026.
+
 ## [0.180.0] - 2026-12-04 - Draft
 
 Road cameras: see the road through a convoy's own camera, from home (slice 6, part 2, on the owner's "Go with Slice 6, please! ^ ^"). **Needs D'thorga Framework 0.430.0: install both together.** Not yet tested in game. No setting is new or changed.

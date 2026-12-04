@@ -13,11 +13,11 @@ using Verse;
 
 namespace Phobos.Radio.Vehicles;
 
-/// <summary>The road camera's pictures: the slow-scan camera kit's own for its button, else the signal bars (never the red X).</summary>
+/// <summary>The road camera button's picture (Radio 0.180.1, the owner's pick of 4 Dec 2026), else the signal bars (never the red X).</summary>
 [StaticConstructorOnStartup]
 public static class RoadCameraTextures
 {
-    public static readonly Texture2D Camera = ContentFinder<Texture2D>.Get("Phobos/Radio/Things/SSTVKit", false) ?? Phobos.Radio.UI.RadioTextures.Signal;
+    public static readonly Texture2D Camera = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/RoadCamera", false) ?? Phobos.Radio.UI.RadioTextures.Signal;
 }
 
 /// <summary>
