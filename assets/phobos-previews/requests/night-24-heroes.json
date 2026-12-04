@@ -1,0 +1,138 @@
+[
+  {
+    "name": "hero-weather-screen",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A person in a worn parka stands on an open grassy rise and opens the little door of a white wooden box with slatted sides, which stands on four tall wooden legs, to look at what is inside. Behind them a huge dark storm cloud with grey curtains of rain and one fork of lightning comes over a valley of fields and a small settlement with lit windows, while the other half of the sky still glows amber. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosWeather/About/Preview.png, then docs/player-guide/weather.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "its preview is drawn by script from the mod's sprites (draw_weather_preview.py); every other mod opens with a painted scene (owner, 5 Dec 2026)"
+    }
+  },
+  {
+    "name": "hero-weather-screen-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A person in a worn parka stands on an open grassy rise and opens the little door of a white wooden box with slatted sides, which stands on four tall wooden legs, to look at what is inside. Behind them a huge dark storm cloud with grey curtains of rain and one fork of lightning comes over a valley of fields and a small settlement with lit windows, while the other half of the sky still glows amber. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosWeather/About/Preview.png, then docs/player-guide/weather.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "its preview is drawn by script from the mod's sprites (draw_weather_preview.py); every other mod opens with a painted scene (owner, 5 Dec 2026)"
+    }
+  },
+  {
+    "name": "hero-weather-barometer",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: Inside a lamplit wooden cabin a person in a worn jumper leans close to a round brass dial instrument with a single needle, standing on a table by a wide window. Outside the window a wall of dark storm cloud with slanting rain comes over golden fields, and a white wooden box with slatted sides stands on tall legs in the grass. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosWeather/About/Preview.png, then docs/player-guide/weather.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the second wording for the same place: the indoor instrument, with the storm seen through the window"
+    }
+  },
+  {
+    "name": "hero-weather-barometer-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: Inside a lamplit wooden cabin a person in a worn jumper leans close to a round brass dial instrument with a single needle, standing on a table by a wide window. Outside the window a wall of dark storm cloud with slanting rain comes over golden fields, and a white wooden box with slatted sides stands on tall legs in the grass. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosWeather/About/Preview.png, then docs/player-guide/weather.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the second wording for the same place: the indoor instrument, with the storm seen through the window"
+    }
+  },
+  {
+    "name": "hero-chemistry-yard",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A small works yard on the frontier at dusk: a short round red brick furnace tower with iron bands, orange fire glowing in its open door, and a worker in a leather apron feeding it split logs. Beside it two tall dark steel cylinders with bolted lids and a wide round cream-coloured gas tank are joined by grey pipes, a little white steam drifts up, and a heap of white powder and a pile of pale stones lie on the ground. Ploughed fields stretch away behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosChemistry/About/Preview.png, then docs/player-guide/chemistry.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "its preview is drawn by script from the kiln's cutaway (draw_chemistry_preview.py); every other mod opens with a painted scene (owner, 5 Dec 2026)"
+    }
+  },
+  {
+    "name": "hero-chemistry-yard-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A small works yard on the frontier at dusk: a short round red brick furnace tower with iron bands, orange fire glowing in its open door, and a worker in a leather apron feeding it split logs. Beside it two tall dark steel cylinders with bolted lids and a wide round cream-coloured gas tank are joined by grey pipes, a little white steam drifts up, and a heap of white powder and a pile of pale stones lie on the ground. Ploughed fields stretch away behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosChemistry/About/Preview.png, then docs/player-guide/chemistry.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "its preview is drawn by script from the kiln's cutaway (draw_chemistry_preview.py); every other mod opens with a painted scene (owner, 5 Dec 2026)"
+    }
+  },
+  {
+    "name": "hero-chemistry-window",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: Inside a brick works at night a person with goggles pushed up on their forehead bends to look through a small round glass window in a tall dark steel cylinder with a bolted lid, and the orange glow from inside lights their face. Thick grey pipes run along the wall, one of them white with frost, with round dials on them, and a mound of white grains lies under a metal chute. Through the open door a ploughed field under the evening sky. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosChemistry/About/Preview.png, then docs/player-guide/chemistry.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the second wording for the same place: looking inside a machine, which is what the mod is about"
+    }
+  },
+  {
+    "name": "hero-chemistry-window-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: Inside a brick works at night a person with goggles pushed up on their forehead bends to look through a small round glass window in a tall dark steel cylinder with a bolted lid, and the orange glow from inside lights their face. Thick grey pipes run along the wall, one of them white with frost, with round dials on them, and a mound of white grains lies under a metal chute. Through the open door a ploughed field under the evening sky. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosChemistry/About/Preview.png, then docs/player-guide/chemistry.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the second wording for the same place: looking inside a machine, which is what the mod is about"
+    }
+  }
+]
