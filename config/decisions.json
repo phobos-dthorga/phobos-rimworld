@@ -1,4 +1,88 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "huge-telescopes-order",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-huge-telescopes.md",
+      "question": "How should the huge radio telescopes be made?",
+      "context": "A dish that turns, a bowl in the ground and a whole valley, designed and shown in a mock-up. Nothing is built or bought yet. Saying yes to any of the first three also says yes to its pictures: about US$0.30 to 0.60 for all three telescopes.",
+      "options": [
+        {
+          "id": "all-three",
+          "label": "All three, then one test",
+          "detail": "Built in the record's order, the dish first, and tested by you as one finished thing."
+        },
+        {
+          "id": "slices",
+          "label": "Slice by slice",
+          "detail": "The dish and its desk first, for you to play with while the rest is made."
+        },
+        {
+          "id": "dish-only",
+          "label": "Only the dish, then decide",
+          "detail": "The smallest start: the dish, the sky, the desk and the chemistry."
+        },
+        {
+          "id": "change",
+          "label": "Change the design first",
+          "detail": "Say what, in words."
+        }
+      ],
+      "lean": "all-three",
+      "why": "You prefer a whole thing before its first test, and each telescope makes the others worth more."
+    },
+    {
+      "id": "great-find-size",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-huge-telescopes.md, HT2",
+      "question": "How much of the research in hand should a great find finish?",
+      "context": "You chose strong research with breakthroughs. A great find is a first of its kind (the first pulsar, the first molecule, another galaxy), perhaps eight to twelve in a colony's life. The telescope also gives about 400 points a day while an astronomer keeps up with it.",
+      "options": [
+        {
+          "id": "quarter",
+          "label": "A quarter, to 1,000 points",
+          "detail": "Two and a half days of the telescope's own work, in a moment."
+        },
+        {
+          "id": "half",
+          "label": "Half, to 2,000 points",
+          "detail": "Five days of it. Large projects jump."
+        },
+        {
+          "id": "whole",
+          "label": "The whole project",
+          "detail": "The most dramatic. The player will save the dearest project for it."
+        }
+      ],
+      "lean": "quarter",
+      "why": "It is felt every time, and no single find decides the research tree."
+    },
+    {
+      "id": "odd-signal-danger",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-huge-telescopes.md, HT14",
+      "question": "What can come of the signal that is not natural?",
+      "context": "Once in a long while the telescope hears something made by somebody. Working it out leads to one of the game's own quest sites (a lost satellite, a wreck, an asteroid).",
+      "options": [
+        {
+          "id": "wonder",
+          "label": "Wonder and a quest; danger is a setting, off",
+          "detail": "Those who want something to come looking can switch it on."
+        },
+        {
+          "id": "danger",
+          "label": "Danger may follow, on by default",
+          "detail": "Answering it may bring visitors, friendly or not. A warning says so first."
+        },
+        {
+          "id": "picture",
+          "label": "Only the picture",
+          "detail": "The message, named and framed. No quest."
+        }
+      ],
+      "lean": "wonder",
+      "why": "It keeps the telescope a happy thing, and the dark version is one switch away."
+    }
+  ]
 }

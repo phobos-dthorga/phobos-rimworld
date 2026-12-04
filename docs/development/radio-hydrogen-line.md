@@ -2,6 +2,7 @@
 
 **Status (4 Dec 2026):** **a telescope in orbit is built** in Radio Framework 0.185.0 ([as built](#the-telescope-in-orbit-as-built-radio-framework-01850-4-dec-2026)): rows HL16 to HL20, and with them HL1, HL4, HL5, HL7 to HL9 and
 most of HL6. **The ground waits for the owner's word**: the horn (HL2), the dish (HL3), recreation (HL10), quiet hours (HL11) and the rest. Nothing here is tested in game.
+**Larger telescopes on the ground** (a 13 m dish, a 25 m bowl, a 300 m valley) have their own design, [huge radio telescopes](radio-huge-telescopes.md), which would take in HL3, HL11, HL12, HL14 and HL15.
 
 **Where it came from:** the owner's own interest, recorded since the first radio design ("Radio astronomy", its Phase 4), then as RN41 of [life on the air](radio-life-on-the-air.md), RV20 of
 [radio visuals](radio-visuals.md) and DL37 of [data over the radio](radio-data-links.md). The agent offered it as new ground on 3 Dec 2026; the owner: "Do the design records for other new ground you
@@ -69,7 +70,7 @@ motor's sparks reach high, a transformer's hum does not [C]).
 | HL14 | **The Sun's voice** | By day the same horn hears the Sun; a burst comes before some solar flares, so a telescope listening by day gives **an hour or two's warning** [A] | **Lets** the listeners save the freezer. **Noticed by** the space-weather bulletin, which neighbours give today | Rides on the radio's existing hold of a coming flare | None |
 | HL15 | **The thing that was not hydrogen** | Once in a long while, a narrow line where nothing natural is narrow, on a band where everyone is forbidden to send. It comes round with the stars, or it does not | **Lets** a mystery begin: a strange signal of a new kind ([RN43](radio-life-on-the-air.md) has four). Three more nights tell which: a dead ship's beacon, a satellite of someone's, your own microwave oven, or **nobody ever knows** | **Noticed by** everyone who hears of it. Writing, in XML, and a world-map site for the ship | Low: a site to visit or not |
 
-**HL15 in the owner's spirit:** one of the answers really should be the microwave oven. It happened at Parkes [C, to source before it is told as fact].
+**HL15 in the owner's spirit:** one of the answers really should be the microwave oven. It happened at Parkes ([Petroff and others, 2015](https://arxiv.org/abs/1504.02165)) [S].
 
 | **HL16** | **The telescope in orbit** (0.185.0) | A satellite with a folding dish of 5 metres, above every machine's noise. It hears a strip in 6 hours and sends it down as data when it passes over a home that hears it | **Lets** a noisy colony do the quietest science. **Changes** what satellites are for. **Noticed by** the station, the researchers | A payload of the launch silo; its data goes the mail's way | None |
 | **HL17** | **The sky map** (0.185.0) | One window: strength, speed, the line at any place, and the galaxy from above | **Lets** the player explore a galaxy with the mouse | Drawn only while open | None |
