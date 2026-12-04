@@ -13,6 +13,14 @@ tested in game unless an entry says the owner tested it.
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.140.1] - 2026-12-04 - Draft
+
+The steam locomotives' firebox warmth has its own picture. Not yet seen in game.
+
+### Fixed
+
+- **The firebox warmth switch on Trains of the Rim's steam locomotives shows an open firebox with a fire in it**, where it borrowed the cab heater's picture. AI-generated on the owner's graphics card and picked by the owner on 4 December 2026.
+
 ## [0.140.0] - 2026-12-03 - Draft
 
 A satellite dome mount on the Busbar and the Goat DE2 (D'thorga Radio Framework 0.169.0). Needs D'thorga Framework 0.418.0. Not yet tested in game.

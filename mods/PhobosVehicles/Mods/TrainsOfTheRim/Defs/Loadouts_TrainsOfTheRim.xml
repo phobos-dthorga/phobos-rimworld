@@ -167,7 +167,7 @@
         <description>The firebox keeps the cab warm below 5 °C while the fire is lit and the locomotive is in steam.</description>
         <amps>0</amps>
         <toggle>true</toggle>
-        <iconPath>Phobos/VehicleSystems/CabHeater</iconPath>
+        <iconPath>Phobos/Vehicles/TrainsOfTheRim/FireboxWarmth</iconPath>
         <when Class="Phobos.VehicleSystems.When_All">
           <conditions>
             <li Class="Phobos.VehicleSystems.When_AmbientBelow">
@@ -346,7 +346,7 @@
         <description>The firebox keeps the cab warm below 5 °C while the fire is lit and the locomotive is in steam.</description>
         <amps>0</amps>
         <toggle>true</toggle>
-        <iconPath>Phobos/VehicleSystems/CabHeater</iconPath>
+        <iconPath>Phobos/Vehicles/TrainsOfTheRim/FireboxWarmth</iconPath>
         <when Class="Phobos.VehicleSystems.When_All">
           <conditions>
             <li Class="Phobos.VehicleSystems.When_AmbientBelow">

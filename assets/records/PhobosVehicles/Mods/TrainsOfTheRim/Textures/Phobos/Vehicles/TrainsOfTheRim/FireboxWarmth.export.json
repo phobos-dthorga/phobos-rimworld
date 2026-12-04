@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Mods/TrainsOfTheRim/Textures/Phobos/Vehicles/TrainsOfTheRim/FireboxWarmth.png",
+  "source": "assets/phobos-radio/generated/n23-firebox-oven/n23-firebox-oven-621.png",
+  "source_sha256": "14ed3a4b11976d6d07b7dc9248d6e03632e91c44d5eddd9017af4b2ec3fb1fbf",
+  "target_sha256": "f187ee3cd8bbc3ed946ed02a49b104bf6dd0b3c519ff0ea2485e0ce458fe0204",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "14ed3a4b11976d6d07b7dc9248d6e03632e91c44d5eddd9017af4b2ec3fb1fbf",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-04T16:06:18",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
