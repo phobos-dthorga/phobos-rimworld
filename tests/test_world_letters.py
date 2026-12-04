@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFS = ROOT / 'mods' / 'PhobosRadioFramework' / 'Common' / 'Defs' / 'Radio' / 'WorldMail.xml'
 SERVICES = ROOT / 'src' / 'PhobosRadio' / 'Services'
 COMMON = 'PhobosRadio_WorldLetter'
+# How often a line is taken beside its fellows, which is no question.
+WEIGHT = re.compile(r'^\s*p=\d+(\.\d+)?\s*$')
 # What WorldPost.Words tells every letter, and what it may be asked.
 FACTS = {'writer', 'home', 'town', 'faction', 'season'}
 QUESTIONS = {'topic', 'outcome', 'friend', 'helped'}
@@ -38,6 +40,8 @@ def packs(root):
             assert match, 'not a rule: ' + line.text
             asks = []
             for part in filter(None, (match['asks'] or '').split(',')):
+                if WEIGHT.match(part):
+                    continue
                 asked = ASK.match(part)
                 assert asked, 'not a question: ' + line.text
                 asks.append(asked.groups())
