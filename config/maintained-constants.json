@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.456.0",
+      "value": "0.456.2",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -453,6 +453,34 @@
       "review": [
         "Write the version's entry in mods/PhobosFarming/CHANGELOG.md (an Unreleased section, then a dated Draft entry).",
         "Change the built date on the Version line of mods/PhobosFarming/README.md."
+      ]
+    },
+    "PhobosWeather.version": {
+      "type": "version",
+      "parts": 3,
+      "value": "0.1.0",
+      "description": "D'thorga Weather's version: About.xml, both READMEs and its Workshop page (the mod has no project of its own)",
+      "targets": [
+        {
+          "path": "mods/PhobosWeather/About/About.xml",
+          "pattern": "<modVersion>(?P<value>[0-9.]+)</modVersion>"
+        },
+        {
+          "path": "docs/README.md",
+          "pattern": "\\| \\*\\*D'thorga\\ Weather\\*\\* \\| (?P<value>[0-9.]+) \\|"
+        },
+        {
+          "path": "mods/PhobosWeather/README.md",
+          "pattern": "^Version (?P<value>[0-9.]+), built"
+        },
+        {
+          "path": "workshop/PhobosWeather/page.bbcode",
+          "pattern": "^\\[b\\]Version:\\[/b\\] (?P<value>[0-9.]+)$"
+        }
+      ],
+      "review": [
+        "Write the version's entry in mods/PhobosWeather/CHANGELOG.md (an Unreleased section, then a dated Draft entry).",
+        "Change the built date on the Version line of mods/PhobosWeather/README.md."
       ]
     },
     "PhobosChemistry.version": {

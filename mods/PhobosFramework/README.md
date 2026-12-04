@@ -7,7 +7,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.456.0, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
+Version 0.456.2, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
 oxygen working (5 November 2026) and a handful of vehicle features (listed at the end of each [vehicle chapter](../../docs/player-guide/vehicle-systems.md)).
 **Everything else, the health layer and most of the vehicle systems included, is not yet tested in game.**
 
@@ -132,6 +132,8 @@ offers to restart). RimWorld saves only what you change.
 | General | Power lines wear, and storms bring them down | A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Off: no line falls by itself | On |
 | General | Parts of working machines wear | The parts of a lime kiln, a hydrogen cell and the like wear as they work, catalysts age and the machine's adjustment drifts, for builders and researchers to see to. Off: none of it happens. Shown while a mod has such a machine | On |
 | General | How fast they wear (under the one above) | Slow (half), normal or fast (twice) | Normal |
+| General | Weather card | Where the small card with the days ahead stands: top right, top left beside the list of goods, the right edge, or off. Shown while a mod has a weather instrument (D'thorga Weather) | Top right |
+| General | Warn of frost (shown with the one above) | The evening before a night cold enough to cost you crops, a letter says which, about how many, and which are safe | On |
 | General | Rain soaks open fields | Rain wets the soil crops grow in outdoors within the hour, as it wets the ground under vehicles, and wet soil only ever helps crops. With Dubs Bad Hygiene it fills Dubs' own irrigation (needs its Rain irrigation option on), which Dubs dries; without it, soaked open ground is up to 1.8 times as fertile, falling back as the ground dries. Changes at once | Off |
 | General | Radiation from nuclear blasts | Small nuclear weapons from other mods (InterRim Ballistic Missile's mini-nuke, the nuclear boiler) give a radiation dose at the flash, falling with distance and cut by roofs, stone and rock, with a letter naming who took one; some leave fallout on the ground round the blast and downwind, fading slowly, shown by the fallout overlay (bottom right; with Dubs Rimatomics, once its radiation detectors are researched). Needs D'thorga Medical's radiation model | On |
 | General | Radiation from antimatter blasts | Antigrain shells, traps, charges and warheads give a radiation dose at the flash, with no fallout. Needs D'thorga Medical's radiation model | On |

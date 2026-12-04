@@ -72,6 +72,10 @@ public sealed class CompPhobosWeatherInstrument : ThingComp
         else (quality, hotNear, roofed) = SiteAt(parent.Position, parent.Map, Props, parent);
     }
 
+    /// <summary>Fires, torches, stoves and machines push heat out by one part of the game, and heaters and coolers by another. A cooler's hot side warms the air too.</summary>
+    static bool Warms(Building building) =>
+        building.TryGetComp<CompHeatPusher>() is { Props.heatPerSecond: > 0f } || building.TryGetComp<CompTempControl>() is { Props.energyPerSecond: not 0f };
+
     /// <summary>How a screen would read at a place, for the one standing there and for one about to be placed.</summary>
     public static (float Quality, bool HotNear, bool Roofed) SiteAt(IntVec3 cell, Map? map, CompProperties_PhobosWeatherInstrument props, Thing? self)
     {
@@ -90,7 +94,7 @@ public sealed class CompPhobosWeatherInstrument : ThingComp
         for (int i = 1; i < hotCells && !hot; i++)
         {
             IntVec3 near = cell + GenRadial.RadialPattern[i];
-            if (near.InBounds(map) && near.GetEdifice(map) is { } building && building != self && building.TryGetComp<CompHeatPusher>() is { Props.heatPerSecond: > 0f }) hot = true;
+            if (near.InBounds(map) && near.GetEdifice(map) is { } building && building != self && Warms(building)) hot = true;
         }
         return ((float)ForecastRule.Siting(seen == 0 ? 0 : open / (double)seen, hot), hot, false);
     }

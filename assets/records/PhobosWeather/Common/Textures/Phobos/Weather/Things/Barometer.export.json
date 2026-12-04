@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosWeather/Common/Textures/Phobos/Weather/Things/Barometer.png",
+  "source": "assets/phobos-weather/generated/barometer/barometer-1.png",
+  "source_sha256": "7a55b43a93abd1bee41093b92a337311d7ab5342d133a0785b0f740d01455f97",
+  "target_sha256": "67dc219195b106c0d220c7fd2fca93017b49f8d08eadede0aa56cf7e36e1f4ac",
+  "size": [
+    192,
+    192
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "7a55b43a93abd1bee41093b92a337311d7ab5342d133a0785b0f740d01455f97",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-05T01:49:10",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

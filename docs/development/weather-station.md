@@ -1,6 +1,6 @@
 # The weather station: a forecast with honest odds (3 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1 is coded in D'thorga Framework 0.451.0, with its rule tested outside the game. Its small mod waits for two pictures. Not tested in game: rows 1641 to 1645
+**Status (5 Dec 2026):** slice 1 is coded in D'thorga Framework 0.451.0, with its rule tested outside the game. Its small mod, D'thorga Weather 0.1.0, is whole. Not tested in game: rows 1641 to 1645
 of [the test pass](in-game-test-pass.md). Slices 2 to 4 are not built. The owner, 5 Dec 2026: "do the weather as well, all step-wise if necessary ^ ^".
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, as new ground after the radio. The owner: "Do the design records for other new ground you
@@ -176,8 +176,8 @@ Agent choices, for the owner to revise.
 
 **Not in it:** the automatic recorder (an upgrade, which must show in the picture), and the weather-wise colonist's good eye. Both wait for a later slice.
 
-**Pictures:** two, left for the owner to run in D'thorga Companion's art plugin, or to say go: the screen and the barometer, two tries each, at most US$1.85 by the tool's own ceiling. The forecast's
-nine small pictures are drawn by script.
+**Pictures:** the screen and the barometer, run on the owner's word on 5 Dec 2026 (two tries each, US$0.20 in all). They picked the **second screen** and the **first barometer**. The forecast's nine small
+pictures are drawn by script, and so is the mod's preview, from the two picks.
 
 ## An order of slices (agent's default)
 

@@ -18,7 +18,7 @@
   ],
   "art_plan": {
    "item": "the weather screen, a one-cell building drawn 1.6 cells wide",
-   "ships_as": "mods-in-progress/PhobosWeather/Common/Textures/Phobos/Weather/Things/Screen.png",
+   "ships_as": "mods/PhobosWeather/Common/Textures/Phobos/Weather/Things/Screen.png",
    "pixels": 192,
    "style": "upright",
    "why": "part of D'thorga Weather's first slice, seen in the game, so the paid service; left for the owner to run or to say go (docs/development/weather-station.md)"
@@ -44,7 +44,7 @@
   ],
   "art_plan": {
    "item": "the barometer, a one-cell piece of furniture",
-   "ships_as": "mods-in-progress/PhobosWeather/Common/Textures/Phobos/Weather/Things/Barometer.png",
+   "ships_as": "mods/PhobosWeather/Common/Textures/Phobos/Weather/Things/Barometer.png",
    "pixels": 128,
    "style": "upright",
    "why": "part of D'thorga Weather's first slice, seen in the game, so the paid service; left for the owner to run or to say go (docs/development/weather-station.md)"
