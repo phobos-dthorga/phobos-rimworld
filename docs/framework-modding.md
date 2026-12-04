@@ -1221,7 +1221,7 @@ PhobosReports.AddStanding("my mod's kilns", home => KilnsOutOfLime(home).Select(
 | `DispatchOffers.For(ask)` | Every kind's page for a call, as plain data, to show in a window of your own |
 | `GameComponent_PhobosDispatches.Current.Ask(offer, goodwill)` | Takes an offer up: pays, and it is on its way. `goodwill` is your own price, or leave it out |
 | `GameComponent_PhobosDispatches.Current.Add(order)` | Sends a `DispatchOrder` as it is, nothing asked or paid. **Neither its sender nor its receiver need be the player** |
-| `PhobosCourierDef` with a `DispatchCourier` worker | A way to bring goods, for every kind of dispatch: `order` (the lowest goes first), `ground`, `space`. `Refusal` says why not now, an empty text for a reason not worth saying |
+| `PhobosCourierDef` with a `DispatchCourier` worker | A way to bring goods, for every kind of dispatch: `order` (the lowest goes first), `ground`, `space`, and `road` (0.452.0) for a convoy with no map, whose `DispatchPlace` has a `Road` and no `Map`. `Refusal` says why not now, an empty text for a reason not worth saying |
 | `DispatchTarget` | Where it goes, found as it arrives. `DispatchTarget_Colony` follows a gravship, and `DispatchTarget_Thing` (0.449.0) any thing that can be referred to in a save; a class of yours can follow anything. It is saved with the order |
 | `DispatchAim.Register(at, hint)` | A marker of yours that goods should come down by, and how the player is told of it |
 

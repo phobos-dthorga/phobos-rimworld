@@ -91,6 +91,17 @@
 
   <!-- How it gets there: the lowest order that can go first. The vehicle part adds an aircraft and parachutes before this one. -->
   <Phobos.Framework.Dispatches.PhobosCourierDef>
+    <defName>PhobosCourier_Road</defName>
+    <label>to the road</label>
+    <description>Brought to a convoy on the road, straight into what it carries.</description>
+    <workerClass>Phobos.Framework.Dispatches.DispatchCourier_Road</workerClass>
+    <order>100</order>
+    <ground>false</ground>
+    <road>true</road>
+    <arrivalText>It was dropped beside the road, and your people have loaded it.</arrivalText>
+  </Phobos.Framework.Dispatches.PhobosCourierDef>
+
+  <Phobos.Framework.Dispatches.PhobosCourierDef>
     <defName>PhobosCourier_DropPods</defName>
     <label>drop pods</label>
     <description>The game's own drop pods, to the ground or onto an open deck in orbit.</description>

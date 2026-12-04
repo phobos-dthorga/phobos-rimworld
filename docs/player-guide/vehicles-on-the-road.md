@@ -295,6 +295,8 @@ world map's terrain tab shows each tile's elevation; a map is as high as its til
 - **A stranded convoy raises an alert**: **Convoy stranded** names the vehicle, why it cannot go on, what
   could fix it there with what the convoy carries, and how far home is. **Your choices are yours**: fix it where it stands, camp
   and wait, send for parts or a tow, or leave it behind.
+- **A friendly faction can bring the parts or the fuel to it**, for goodwill: call one at a comms console
+  ([help from other factions](help-from-other-factions.md#a-vehicle-or-an-aircraft-that-is-stuck)).
 - **A vehicle parked in the wild is lost after a while**; a letter warns you three days ahead.
 - **A lost convoy stays where it stopped** (the setting **Lost convoys stay where they stopped**, on by default): when the last colonist of a convoy dies on the road, its vehicles, cargo and anyone else aboard wait on the world map as
   a **lost convoy**. **Right-click it with a caravan to Recover it**, then drive, tow or lift the vehicles home.

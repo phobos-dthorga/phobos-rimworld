@@ -20,6 +20,21 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.452.0] - 2026-12-05 - Draft
+
+A faction can bring parts and fuel to a vehicle, an aircraft or a convoy that is stuck, as it does for a gravship. Not yet tested in game (rows 1615 to 1620 of the test pass). **No setting is new**: it goes with **Other factions can be asked to help with a breakdown** (General page), whose text now names vehicles.
+
+### Added
+
+- **Ask for help with a stuck vehicle or aircraft**, at any comms console: one that cannot start, move or take off. They bring what its destroyed parts cost to replace, what a service needs where that is what stops it, and half a tank of fuel for a dry one. Parts already aboard are left out, and so are parts lying on that map.
+- **Help reaches a convoy on the road too**, with no map open: the goods go straight into what the convoy carries, and its people can repair there.
+- **An aircraft with a tenth of a tank or less counts as out of fuel.**
+- **A battery too weak to start the engine is named as beyond them**: it still needs a jump-start or a charge. With nothing else wrong there is nothing to bring, so there is no offer.
+
+### For modders
+
+- **A way to bring goods can go to a convoy on the road**: road on a PhobosCourierDef. See docs/framework-modding.md.
+
 ## [0.449.0] - 2026-12-05 - Draft
 
 A friendly faction can bring what a grounded gravship lacks. Not yet tested in game (rows 1608 to 1614 of the test pass). **One setting is new**: **Other factions can be asked to help with a breakdown** (General page, under **Other factions**), on to start.

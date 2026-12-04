@@ -1,11 +1,11 @@
 # Help from other factions
 
 **D'thorga Framework** lets you ask other factions for goods at a comms console: a supply drop from an ally, and parts or fuel for a
-gravship that cannot lift off. [Back to the guide](README.md).
+gravship, a vehicle, an aircraft or a convoy that cannot go on. [Back to the guide](README.md).
 
 ## Read this first (gotchas)
 
-- **Any comms console will do**, a gravship's own too. You need no vehicles and no radio of ours.
+- **Any comms console will do**, a gravship's own too. A gravship needs no vehicles and no radio of ours.
 - **It costs goodwill, never silver.** The price is shown before you choose.
 - **They bring the parts; your people do the work.** Keep somebody who can do construction work for a breakdown, and a hauler for fuel.
 - **Parts you already have on that map are not brought.** Parts you have **forbidden** do not count as yours, so unforbid them first.
@@ -29,25 +29,46 @@ offers **Ask for help with** it, by its name. With several in trouble it opens a
 - **A ship still being built is left alone**: it needs a pilot console and a thruster on its deck before anybody can be called out to it.
 - **With Vanilla Gravship Expanded they bring its own fuel**, astrofuel, which your people put into the tanks by hand.
 
-### What it costs, and how long it takes
+## A vehicle or an aircraft that is stuck
+
+Needs **Vehicle Framework**. It is offered on the same call, for any vehicle of yours on any map or **in a convoy on the road**, as long as
+something they can bring would help.
+
+| What stops it | What they bring |
+| --- | --- |
+| **A destroyed part** of its machinery, such as an engine, a starter or a fuel pump | What replacing it costs: the part, or its materials |
+| **A blocked or run-down system** that a service puts right | What that service takes |
+| **No fuel**; for an aircraft, a tenth of a tank or less | Half a tank |
+| **A battery too weak to start the engine** | Nothing: it needs a **jump-start** or a charge. The call says so |
+| **Parts that are only damaged** | Nothing: your people repair those for free |
+| **Work for the dyno bay** | The parts, and the call says that the work waits for the bay |
+
+- **They bring what stops it, and the destroyed parts with it.** Worn tyres and other work that can wait are left out.
+- **The goods do not go into the vehicle by themselves** on a map: haulers load the supplies and a mechanic fits them, as for any repair
+  ([vehicle damage and repairs](vehicle-damage-and-repairs.md)).
+- **On the road they go straight into the convoy's cargo**, and its people repair there as they do with supplies of their own.
+- **Parts cost what they are worth.** A gas turbine is about 31 goodwill, and two reach the most there is, 40.
+
+## What it costs, and how long it takes
 
 | | |
 | --- | --- |
 | **Price** | A point of goodwill for each 50 silver the parts are worth: 5 at the least, 40 at the most |
 | **From an ally** | Three quarters of that |
 | **Time** | An hour to set out and a while for the distance from their nearest town: 2 hours at the least, 12 at the most. A ship in orbit always takes 12 |
-| **How often** | Once a day for each faction, apart from supply drops, and one help at a time for each ship |
+| **How often** | Once a day for each faction, apart from supply drops, and one help at a time for each ship or vehicle |
 
 - **A request is refused if its price would make them your enemy.**
-- **It goes to the ship**, wherever the ship is when they get there. If the ship is in the air they wait for it.
-- **If the ship is lost before they come**, half the goodwill returns. If they find nowhere to bring it for two days, all of it does.
+- **It goes to the ship or vehicle**, wherever that is when they get there. If it is in the air they wait for it.
+- **If it is lost before they come**, half the goodwill returns. If they find nowhere to bring it for two days, all of it does.
 
-### How it comes down
+## How it comes down
 
-| Where the ship is | With Vehicle Framework | Without it |
+| Where it is | With Vehicle Framework | Without it |
 | --- | --- | --- |
-| On the ground | Their aircraft, or one too high to see, drops bundles by parachute beside the ship | The game's drop pods, beside the ship |
+| On the ground | Their aircraft, or one too high to see, drops bundles by parachute beside it | The game's drop pods, beside it |
 | In orbit | The game's drop pods, **only onto open deck that your people can walk to** | The same |
+| In a convoy on the road | Straight into what the convoy carries | |
 
 **In orbit, keep a bit of deck without a roof.** A pod through the roof would let your air out, so with no such spot the offer is greyed out.
 

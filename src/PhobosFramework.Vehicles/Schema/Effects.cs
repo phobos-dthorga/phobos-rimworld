@@ -119,6 +119,9 @@ public class Effect_RefuseLaunch : VehicleSystemEffect, Phobos.Framework.Defs.IC
     bool WarnOnly => warnOnlySetting != null && VehicleSystemsMod.Settings.FlagOn(warnOnlySetting);
     public string? ConfigError() => VehicleSystemsSettings.UnknownFlag(warnOnlySetting, "Effect_RefuseLaunch's warnOnlySetting");
 
+    /// <summary>The refusal as it stands, with no take-off tried.</summary>
+    public string? Standing(SystemContext context) => WarnOnly ? null : Reason(context);
+
     public override string? LaunchRefusal(SystemContext context)
     {
         if (WarnOnly) return null;

@@ -128,9 +128,10 @@ public class PhobosCourierDef : Def
 {
     public Type workerClass = typeof(DispatchCourier_DropPods);
     public int order = 100;
-    /// <summary>Whether it goes to places on the planet's ground, and to places in space.</summary>
+    /// <summary>Whether it goes to maps on the planet's ground, to maps in space, and to a convoy on the road, which has no map.</summary>
     public bool ground = true;
     public bool space;
+    public bool road;
     /// <summary>How it comes down, a whole sentence for the letter.</summary>
     [MustTranslate] public string arrivalText = "";
 
@@ -151,6 +152,6 @@ public class PhobosCourierDef : Def
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (!typeof(DispatchCourier).IsAssignableFrom(workerClass) || workerClass.IsAbstract) yield return "workerClass is not a DispatchCourier that can be made";
-        if (!ground && !space) yield return "it goes nowhere: neither ground nor space";
+        if (!ground && !space && !road) yield return "it goes nowhere: neither ground, space nor the road";
     }
 }

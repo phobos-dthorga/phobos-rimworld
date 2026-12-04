@@ -8,11 +8,40 @@ using Verse;
 
 namespace Phobos.Framework.Dispatches;
 
-/// <summary>Where a dispatch is to come down, found at one moment: a map, and the cell to come near.</summary>
-public readonly record struct DispatchPlace(Map Map, IntVec3 Near)
+/// <summary>Where a dispatch is to come down, found at one moment: a map, and the cell to come near; or a convoy on the road, where there is no map (Framework 0.452.0).</summary>
+public readonly record struct DispatchPlace
 {
+    readonly Map? map;
+
+    public DispatchPlace(Map map, IntVec3 near)
+    {
+        this.map = map;
+        Near = near;
+        Road = null;
+    }
+
+    public DispatchPlace(Caravan road)
+    {
+        map = null;
+        Near = IntVec3.Invalid;
+        Road = road;
+    }
+
+    /// <summary>The map. A courier that goes to the ground or to space is only ever given a place that has one.</summary>
+    public Map Map => map ?? throw new InvalidOperationException("A dispatch to a convoy on the road has no map.");
+
+    public IntVec3 Near { get; }
+
+    /// <summary>The convoy on the road, or null on a map.</summary>
+    public Caravan? Road { get; }
+
     /// <summary>Whether the place is in space (Odyssey's orbit), where a hole in a roof lets the air out.</summary>
-    public bool Space => IsSpace(Map);
+    public bool Space => map != null && IsSpace(map);
+
+    public PlanetTile Tile => Road?.Tile ?? Map.Tile;
+
+    /// <summary>What a letter about it points to.</summary>
+    public LookTargets Look => Road != null ? new LookTargets(Road) : new LookTargets(new TargetInfo(Near, Map));
 
     public static bool IsSpace(Map map) => map.Tile.Valid && !WorldPlaces.OnSurface(map.Tile);
 }
@@ -36,7 +65,7 @@ public abstract class DispatchTarget : IExposable
     public virtual string? Label => null;
 
     /// <summary>Where it is on the world map now; Invalid when that is not known.</summary>
-    public virtual PlanetTile Tile => Find()?.Map.Tile ?? PlanetTile.Invalid;
+    public virtual PlanetTile Tile => Find()?.Tile ?? PlanetTile.Invalid;
 
     /// <summary>What to tell the player of where it will come down, beginning with a space; empty for nothing.</summary>
     public virtual string Hint() => "";
@@ -123,7 +152,9 @@ public sealed class DispatchTarget_Thing : DispatchTarget
 
     public override DispatchPlace? Find()
     {
-        if (thing is not { Destroyed: false } || thing.SpawnedParentOrMe is not { } there) return null;
+        if (thing is not { Destroyed: false }) return null;
+        if (thing is Pawn pawn && pawn.GetCaravan() is { } road) return new DispatchPlace(road);
+        if (thing.SpawnedParentOrMe is not { } there) return null;
         Map map = there.Map;
         IntVec3 near = there.Position;
         // Open ground beside it, not its own roof. In space a courier looks for open deck itself.

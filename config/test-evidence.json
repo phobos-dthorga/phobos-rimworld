@@ -196,6 +196,7 @@
       "asked for the parts": [{"key": "dispatch.asked", "variant": "Parts"}]
     }},
     "1611": [{"key": "dispatch.turned-back", "variant": "gone"}],
+    "1617": [{"key": "dispatch.arrived", "variant": "PhobosCourier_Road"}],
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],

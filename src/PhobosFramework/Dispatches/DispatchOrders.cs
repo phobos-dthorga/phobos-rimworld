@@ -198,7 +198,7 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
             if (order.waitingSince >= 0 && Seen.Wants("dispatch.waited")) Seen.Note("dispatch.waited", null, order.def.Worker.What(order));
             if (!order.receiver.IsPlayer) return true;
             string text = order.def.letterText.Formatted(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT"), (order.target.Label ?? "").Named("THING")).Resolve() + " " + courier.arrivalText;
-            Find.LetterStack.ReceiveLetter(order.def.letterLabel, text, LetterDefOf.PositiveEvent, new TargetInfo(place.Near, place.Map), order.sender);
+            Find.LetterStack.ReceiveLetter(order.def.letterLabel, text, LetterDefOf.PositiveEvent, place.Look, order.sender);
             return true;
         }
         return false;
