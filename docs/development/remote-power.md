@@ -1,6 +1,6 @@
 # Power for far places: lines, towers and what feeds them (4 Dec 2026)
 
-**Status (4 Dec 2026):** design only. **No line and no tower is built.** One small part exists already: the place in the code where such a line would plug in, and a tie with another author's power grid outposts, both made for [the over-the-horizon radar](radio-over-the-horizon.md#slices-1-and-2-as-built) (Radio 0.200.0). Building the rest waits for the owner's word.
+**Status (4 Dec 2026):** design only. **No line and no tower is built.** One small part exists already: the place in the code where such a line would plug in, and a tie with another author's power grid outposts, both made for [the over-the-horizon radar](radio-over-the-horizon.md#slices-1-and-2-as-built) (Radio 0.200.0). **The owner chose to build it** (4 Dec 2026, [every card](#the-owners-choices)): after the radar's noise, in two parts.
 
 **Where it came from:** the owner, 4 Dec 2026, asked what powers that radar's two sites: "Perhaps we can use our RTG design? It might need a few, but yeah. Or alternatively (or even as well), we can design a remote power solution and transmission towers. We can look to that Outpost mod and its code for inspiration."
 
@@ -9,7 +9,7 @@
 ## Read this first
 
 - **The generators came first** [O]. Our radioisotope generators, packed and carried to the sites, are built, and the radar needs nothing more.
-- **A power line is worth building only if it feeds more than the radar.** For two sites of 3,600 W and 500 W alone, a caravan with four generators is cheaper and cannot be cut. **The agent's advice: build it when a second home, a mine, a harbour or a town would use it too.**
+- **A power line earns its keep by feeding more than the radar.** For two sites of 3,600 W and 500 W alone, a caravan with four generators is cheaper and cannot be cut. The agent advised waiting for another use; **the owner chose to build it now, and to feed homes, towns and other factions too** [O], which is that use.
 - **Australia already has the right kind of line**: one thin steel wire, with the ground itself as the way back. About 200,000 km of it feeds far farms [S].
 - **The loss is honest arithmetic and it makes the game**: little power goes very far; much power does not.
 - **It would be the first thing of yours that runs across the map.** That is what makes it interesting, and what an enemy can cut.
@@ -29,6 +29,40 @@
 - **What it leaves open:** nothing is drawn along the way, so nothing can be seen, met or cut; it runs one way, to a home; and nothing but a home can use it.
 - **It lists the game to version 1.5.** Whether it runs in 1.7 is not known.
 - **What is tied already** (Radio 0.200.0): one of its outposts that feeds no home, whose towers reach a radar site, gives that site what it makes, less its own loss. Two sites in reach share it.
+
+## The owner's choices
+
+All on 4 Dec 2026. Three were answered on the Decisions page, the rest as cards. Every option is recorded; **the first in each list was the agent's lean**.
+
+| # | Question | Options, as put | Answer |
+| --- | --- | --- | --- |
+| 1 | Shall they be built, and when? | With the next thing that would use one · Now, for the radar's sites · Not at all | **Now, for the radar's sites** |
+| 2 | Is a line really on the map? | Laid tile by tile · Towers as a reach, a number | **Laid tile by tile** |
+| 3 | What may it feed? | Homes and towns · Far sites only · Your homes too | In their words: "Homes, towns, far sites, and other factions where they pay appropriately and are mad if you suddenly cut their connection ^ ^" |
+| 4 | How is it laid? | Plan a route, then lay it · One tile at a time · Lay it while travelling (a switch on the caravan) | **Plan a route, then lay it**: the route shows its cost, its loss and whose land it crosses; a caravan works along it by itself, about half a day a tile for three people, and can stop and go on later |
+| 5 | How does a town pay? | A contract, paid by the day · Silver dropped to you every quadrum · Goods or silver, your choice · Goodwill only | **A contract, paid by the day**: watts and price agreed by radio or on a visit; silver adds up at the town, for a caravan to collect or for them to send now and then. Cut off without notice costs goodwill; with notice it does not |
+| 6 | Which dangers? (several) | Wear and storms (on) · Bushfire from a fallen wire (off) · Enemies cut it (off) · Enemies tap it (off) | **All four**, each with its own setting, and those defaults |
+| 7 | Which extras? (several) | The wire carries data · An old line hums on HF · Places that only make power · Better wire (aluminium) | **All four** |
+| 8 | What if home runs short? | You set it for each line · Home always comes first · It keeps sending | **You set it for each line**: "home first" lets go below a battery level you set, "always send" goes on until they are flat. Contracts start on "always send" |
+| 9 | What does it take to cross land near a town? | Ask towns close by · Free everywhere · Rent by the year | **Ask towns close by**: within about 3 tiles, free from an ally, some silver from a neutral town, never from an enemy. It may be built without asking, and the town minds |
+| 10 | Which places make power? (several) | Dam on a river · Wind ridge · Geothermal field · Solar field | **All four**, and in their words: "Many of these, if not all, can be provided for as geographical features that appear as landmarks on the world map we can use to state whether something can or should be there." See [RP11](#where-power-places-may-stand) |
+| 11 | In what order? | Two parts, one after the other · Everything, then test once · Radar noise first, then the lines | **Radar noise first, then the lines** in two parts |
+
+**Asked by the owner after the cards:** "We'll need to provide for players without Odyssey then, or simply disable this kind of thing for those without the right DLCs?" **Provide for them** [A]: the table below does, at little cost.
+
+### Where power places may stand
+
+**The landmarks are the game's own, from Odyssey** [C]: `LandmarkDef` names a place on the world map, and each tile may have features (`TileMutatorDef`), landmark or not. `WorldLandmarks` gives a tile's landmark and `Tile.Mutators` its features. Vanilla's base game has only a few features (river, coast, mountain, caves).
+
+| Place | Every player: from the base game's own tile | With Odyssey, better ground |
+| --- | --- | --- |
+| **Dam** | A river tile in hills; stronger on a larger river and with more rain | Headwater, river confluence, valley, chasm |
+| **Wind ridge** | Hills or mountains beside open land | **Windy** (`WindyMutator`), cliffs, plateau |
+| **Geothermal field** | About 1 tile in 100, set by the tile's own number and found by a survey or on the spot: as rare as Odyssey's | **High geothermal activity** (`SteamGeysers_Increased`), hot springs, lava crater, lava flow, lava lake. Seen on the map without a survey |
+| **Solar field** | Flat land with little rain; by latitude and season | **Sunny** (`SunnyMutator`), dry lake, dunes |
+
+- **Which features count, and by how much, is data in our Defs**, by defName, so another mod's landmark is one line and a missing DLC is nothing.
+- **Nothing is switched off without Odyssey.** Only the better ground is missing, and the map's marks for it.
 
 ## What a real one is
 
@@ -57,17 +91,17 @@
 
 | Row | What | Lets, stops, changes; who notices | Risk |
 | --- | --- | --- | --- |
-| RP1 | **A line across the world map**, tile by tile, laid by a caravan or a convoy as roads are. Drawn as a thin line with poles. About 50 steel a tile and 1 component for every 5 [A]; half a day's work a tile for three people [A]. Not over deep water or impassable mountains | **Lets** power go where no generator is. **Changes** the world map: something of yours is on it. **Noticed by** every faction whose land it crosses | None by itself |
+| RP1 | **A line across the world map**, tile by tile, along a route planned first and then laid by a caravan or a convoy by itself [O]. Near a town, its leave is asked [O]. Drawn as a thin line with poles. About 50 steel a tile and 1 component for every 5 [A]; half a day's work a tile for three people [A]. Not over deep water or impassable mountains | **Lets** power go where no generator is. **Changes** the world map: something of yours is on it. **Noticed by** every faction whose land it crosses | None by itself |
 | RP2 | **The line's end at home**: a transformer building of 2 by 2 that takes a set number of watts from the grid, or gives it. Its button says what arrives at the other end after the loss | **Lets** a colony with power to spare use it elsewhere. **Stops** nothing. **Changes** what surplus is for | Low: it takes no more than it is set to |
-| RP3 | **The loss, by the real sum above**, for the wire chosen: steel, or aluminium at twice the price and a quarter of the loss [A]. Branches share what is sent | **Changes** where a line is worth it | None |
+| RP3 | **The loss, by the real sum above**, for the wire chosen: steel, or aluminium at twice the price and a quarter of the loss [A]. Branches share what is sent. **Each line says whether home comes first** when the batteries run low, or it sends on [O] | **Changes** where a line is worth it | None |
 | RP4 | **Radar sites, relay posts and other far places take power from it.** The code has the place for this already: `SitePowers.Register` | **Lets** the sites do without generators, which go home again | None |
 | RP5 | **Home to home**: one home's reactor feeds another's freezers | **Lets** a small outpost colony be small. **Changes** what it means to lose a home | Medium: cut, the far home goes dark. It gets what it can make itself |
-| RP6 | **Towns buy power.** A friendly town the line reaches pays silver by the day, and thanks you. Cut off without a word, it is cross | **Lets** a reactor earn. **Noticed by** the town, every day | Low |
+| RP6 | **Towns buy power**, by a contract [O]: watts and price agreed by radio or on a visit, silver by the day, kept at the town until fetched or sent. Cut off without notice, they are angry [O]: goodwill falls, more the longer they relied on it [A] | **Lets** a reactor earn. **Noticed by** the town, every day | Low |
 | RP7 | **The line carries a signal too.** Real ones do: a telephone and slow data on the same wire [unverified]. It counts as a slow data link between its ends that no weather touches and nobody overhears | **Lets** mail, books and radar pictures go by it | None |
 | RP8 | **It hums on HF.** An old line is a well-known misery of radio amateurs [A, the owner will know]. A worn one adds noise to HF at every home and site it passes, until somebody sees to it | **Changes** where the HF station stands. **Noticed by** the radio watch | Low |
 | RP9 | **Storms, age and fire.** Lightning or wind brings a span down: the line is dead until a caravan mends that tile. **In a hot dry summer a fallen wire may start a fire** on the tile or near a home, as they truly have | **Stops** the line being forgotten. **Changes** what a dry summer is. **Noticed by** whoever lives there, and they remember whose line it was | Medium: goodwill, and a fire |
 | RP10 | **Enemies cut it, and may tap it.** A hostile town near it cuts a span now and then, or takes part of what it carries, which shows as a loss the sum does not explain | **Stops** a line across enemy land being free. **Changes** its route. **Noticed by** you, in the figures | High where a home depends on it: behind a setting, **off at first** |
-| RP11 | **A place that only makes power**: a dam, a wind ridge, a geothermal field, found by a survey and built in stages as the radar's sites are | **Lets** good ground be worth holding | As the radar's sites |
+| RP11 | **Places that only make power**: a dam, a wind ridge, a geothermal field, a solar field [O], built in stages as the radar's sites are, [where the land allows](#where-power-places-may-stand) | **Lets** good ground be worth holding | As the radar's sites |
 | RP12 | **Pictures**: poles along the line, the transformer, the buttons. Poles and buttons drawn by script; the transformer stands in the world, so it is bought, on the owner's word, with the price | | |
 
 ## What each lets, stops and changes, in short
@@ -83,19 +117,19 @@
 
 | Behaviour | What can be lost | Grade | Setting |
 | --- | --- | --- | --- |
-| A span falls or wears | Power at the far end until it is mended | Low to medium | **Power lines wear and storms bring them down**, new, on [A] |
-| A fallen wire starts a fire | Part of a map, goodwill | Medium | The same one, with the fire as its own tick, on [A] |
-| Enemies cut or tap it | Power at the far end, at the worst time | High | **Enemies find power lines**, new, **off** [A] |
+| A span falls or wears | Power at the far end until it is mended | Low to medium | **Power lines wear and storms bring them down**, new, on [O] |
+| A fallen wire starts a fire | Part of a map, goodwill | Medium | **Fallen power lines start fires**, new, **off** [O] |
+| Enemies cut it | Power at the far end, at the worst time | High | **Enemies cut power lines**, new, **off** [O] |
+| Enemies tap it | Part of what is sent | Medium | **Enemies tap power lines**, new, **off** [O] |
 
 ## What it costs to make
 
-| Slice | Rows | Size |
+**The order is the owner's** [O]: the over-the-horizon radar's noise first, then these two parts, the first playable while the second is built.
+
+| Part | Rows | Size |
 | --- | --- | --- |
-| **1. A line that works** | RP1 to RP4, RP12 | Large: a thing that lies across tiles is new for us. Roads in the Framework are the nearest ([road work](vehicle-road-work.md) lays them) |
-| 2. Homes and towns | RP5, RP6 | Medium |
-| 3. The wire talks and hums | RP7, RP8 | Small to medium |
-| 4. What can happen to it | RP9, RP10 | Medium |
-| 5. Places that make power | RP11 | Medium, with what the radar's sites already are |
+| **1. The lines**: planned and laid, the loss, both wires, radar sites and posts, homes, towns with contracts, leave to cross, wear and storms | RP1 to RP6, RP12, the first half of RP9 | Large: a thing that lies across tiles is new for us. Roads in the Framework are the nearest ([road work](vehicle-road-work.md) lays them) |
+| **2. What lives along them**: data on the wire, the hum, fires, enemies who cut and tap, the places that make power | RP7, RP8, the rest of RP9, RP10, RP11 | Large |
 
 **Cost in play:** the lines are a list of tiles. What each carries is worked out when something changes and once a game hour, never each tick. Drawing is one mesh, made again only when a line changes.
 
@@ -108,18 +142,13 @@
 
 ## Still open
 
-On D'thorga Companion's **Decisions** page (`config/decisions.json`).
-
-| | Question | The options | The agent's lean |
-| --- | --- | --- | --- |
-| 1 | Shall the lines be built, and when? | With the next thing that would use one · Now, for the radar's sites · Not at all: generators are enough | **With the next thing that would use one** |
-| 2 | Is the line on the map, or only a figure? | Laid tile by tile, seen and cut · Towers bought as a reach, as the outposts mod does | **Laid tile by tile**: it is most of what makes it worth having |
-| 3 | What may it feed? | Far sites only · Homes too · Homes and towns | **Homes and towns** |
+Nothing: the three questions of the Decisions page and eight cards [are answered](#the-owners-choices). Prices, watts and distances are the agent's, to be revised in play.
 
 ## Who chose what
 
 - **[O]** Radioisotope generators for the radar's sites; that a remote power solution with transmission towers be designed, with the outposts mod for inspiration.
-- **[A]** Everything else here: the kind of line, the rows, every price, the settings and their defaults, the order, the three leans.
+- **[O]** Everything in [the owner's choices](#the-owners-choices), the landmarks as ground for power places among them.
+- **[A]** The kind of line, every price, watt and distance, which of the game's features suit which place, and that players without Odyssey lose nothing but the better ground.
 
 ## Sources
 
