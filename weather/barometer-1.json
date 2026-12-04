@@ -1,0 +1,51 @@
+{
+  "file": "barometer-1.png",
+  "sha256": "7a55b43a93abd1bee41093b92a337311d7ab5342d133a0785b0f740d01455f97",
+  "date": "2026-12-05T01:42:46",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of: a BAROMETER on a small wooden stand. The largest shape, in the upper two thirds: a ROUND DIAL seen squarely from in front, with a thick polished BRASS RING, a plain cream face divided into three plain coloured parts along its upper edge (dull red at the left, grey at the top, warm yellow at the right), and ONE thick dark needle pointing to the upper right. No numbers and no marks on the face. It is set in a rounded plaque of dark reddish-brown wood, which stands on a short turned wooden post with a round wooden foot at the bottom.\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-weather/requests/instruments-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1035,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 331
+    },
+    "output_tokens": 1449,
+    "output_tokens_details": {
+      "image_tokens": 1449,
+      "text_tokens": 0
+    },
+    "total_tokens": 2484
+  },
+  "cost_usd": 0.0508,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 21.9,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+      "sha256": "bd538397cac78e79d5c6897307349910f249fdeca835e425794503268d867bb6",
+      "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+    }
+  ]
+}
