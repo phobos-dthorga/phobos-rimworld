@@ -1,0 +1,51 @@
+{
+  "file": "code-book-2.png",
+  "sha256": "0c9b7b027b07d9426c3b13b4813b0e3361865953e359b428d1a9a02bffbb5e73",
+  "date": "2026-12-04T23:21:22",
+  "prompt": "Camera directly above, looking straight down at one object lying flat on the ground. Show its upper face only, upright on the canvas, not turned and not in perspective.\n\nCreate an ORIGINAL game item sprite: a small thick handmade code book, closed, lying on its back cover. Image 1 is one of our approved items: match its outline weight, flat shading and finish ONLY, and none of its shapes or colours.\n\nSquare canvas. The book is centred, taller than it is wide, and fills about 86 percent of the canvas height on a plain pure white background. Its cover is deep red cloth with worn dark grey metal corners at all four corners and a dark brown leather spine down the left side with two raised bands. Along the right edge a narrow strip of cream pages shows beyond the cover, cut into five stepped index tabs, each a different muted colour. In the middle of the cover is a raised square plate of dull brass holding a grid of four by four small round holes, some dark and some showing cream paper behind. A dark leather strap goes across the lower part of the book from side to side, closed in the middle with a round blob of dark red sealing wax pressed with a plain ring and nothing else.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details that still read when the picture is very small, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no skulls, no magic symbols, no people, no shadow on the ground.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/mailbag-codebook-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 418,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 354
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2174
+  },
+  "cost_usd": 0.055,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 30.3,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Manpack.png",
+      "sha256": "f533c814d5067863be8a086bd45fb168dfc3bf801dfe66f62bf33cb5cd984c32",
+      "role": "our approved canvas pack radio, the owner's pick: match its outline weight, flat shading and finish only; none of its shapes or colours"
+    }
+  ]
+}
