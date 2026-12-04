@@ -20,6 +20,29 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.448.0] - 2026-12-05 - Draft
+
+What an ally sends when you ask now runs on one shared core, the ground for the rescues to come. Not yet tested in game (rows 543 and 1603 to 1607 of the test pass). **No setting is new or changed.**
+
+### Added
+
+- **Supply drops without Vehicle Framework**: an ally's offer at the comms console, at the same price, by the game's drop pods.
+- **Supply drops in orbit**: drop pods land on a gravship's open deck, never through a roof. With no open deck the offer is greyed out and says why.
+
+### Fixed
+
+- **A supply drop follows your gravship.** Flying off before it came lost both the drop and the goodwill. If they can find no place to bring it for two days, a letter says so and the goodwill returns.
+- **An ally who has turned on you says that the drop is off**, in a letter; it used to just not come.
+
+### Changed
+
+- **A drop already on its way in your save still comes**, and the day's wait between two requests carries over.
+
+### For modders
+
+- **What other factions send is a Def**: PhobosDispatchDef is a kind of dispatch, with its price, its wait, its choices and its words; a new one shows on every comms console. PhobosCourierDef is a way to get there, used by every kind. A dispatch of your own can be sent from C#, between any two factions.
+- **GameComponent_PhobosSupplyDrops works as before**, but GoodwillCost and ValueSilver are now read from the Def, not constants, and CooldownTicks is gone.
+
 ## [0.447.1] - 2026-12-04 - Draft
 
 A shared way for a job to show that it is waiting, for D'thorga Radio Framework 0.200.2. Without it nothing in play changes. **No setting is new or changed.**

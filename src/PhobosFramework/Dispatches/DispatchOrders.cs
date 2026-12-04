@@ -1,0 +1,237 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Rules;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Framework.Dispatches;
+
+/// <summary>What became of a dispatch. Whole from the start, with what is only designed (docs/development/faction-dispatches.md, FD20), so no save needs converting for it.</summary>
+public enum DispatchFate
+{
+    OnItsWay,
+    Arrived,
+    TurnedBack,
+    LostOnWay,
+}
+
+/// <summary>
+/// A dispatch on its way (Framework 0.448.0): who sends what to whom, and when it is due. Neither end need be the player's: between two other factions it is only this, with two times.
+/// </summary>
+public sealed class DispatchOrder : IExposable
+{
+    public int id;
+    public PhobosDispatchDef def = null!;
+    public Faction sender = null!;
+    public Faction receiver = null!;
+    public DispatchTarget target = null!;
+    /// <summary>Which of the kind's choices, by its key.</summary>
+    public string key = "";
+    public List<ThingDefCountClass> goods = new();
+    /// <summary>The goodwill paid, returned if they cannot find the place.</summary>
+    public int goodwill;
+    public int asked;
+    public int due;
+    /// <summary>When they first found the place not to be reached, or -1.</summary>
+    public int waitingSince = -1;
+    public DispatchFate fate;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref id, "id");
+        Scribe_Defs.Look(ref def, "def");
+        Scribe_References.Look(ref sender, "sender");
+        Scribe_References.Look(ref receiver, "receiver");
+        Scribe_Deep.Look(ref target, "target");
+        Scribe_Values.Look(ref key, "key", "");
+        Scribe_Collections.Look(ref goods, "goods", LookMode.Deep);
+        Scribe_Values.Look(ref goodwill, "goodwill");
+        Scribe_Values.Look(ref asked, "asked");
+        Scribe_Values.Look(ref due, "due");
+        Scribe_Values.Look(ref waitingSince, "waitingSince", -1);
+        Scribe_Values.Look(ref fate, "fate");
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        goods ??= new List<ThingDefCountClass>();
+        goods.RemoveAll(g => g?.thingDef == null);
+        key ??= "";
+    }
+}
+
+/// <summary>When one faction was last asked for one kind of dispatch.</summary>
+public sealed class DispatchAsked : IExposable
+{
+    public PhobosDispatchDef? def;
+    public Faction? faction;
+    public int tick;
+
+    public void ExposeData()
+    {
+        Scribe_Defs.Look(ref def, "def");
+        Scribe_References.Look(ref faction, "faction");
+        Scribe_Values.Look(ref tick, "tick");
+    }
+}
+
+/// <summary>
+/// The dispatches on their way, and who was asked when (Framework 0.448.0; docs/development/faction-dispatches.md). Every way of asking comes through <see cref="Ask"/>.
+/// <para>Cost: nothing with none on its way; a walk through a handful every 250 ticks with any.</para>
+/// </summary>
+public sealed class GameComponent_PhobosDispatches : GameComponent
+{
+    const int LookTicks = 250;
+
+    List<DispatchOrder> orders = new();
+    List<DispatchAsked> asked = new();
+    int nextId = 1;
+
+    public GameComponent_PhobosDispatches(Game game) { }
+
+    public static GameComponent_PhobosDispatches? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosDispatches>();
+
+    public IReadOnlyList<DispatchOrder> Orders => orders;
+
+    // ---- Asking ----
+
+    /// <summary>Why this faction will not be asked for this now, or null: who they are to the receiver, what they can do, and how lately they were asked.</summary>
+    public string? Refusal(PhobosDispatchDef def, Faction sender, Faction receiver)
+    {
+        if (def.alliesOnly && sender.RelationKindWith(receiver) != FactionRelationKind.Ally) return "MustBeAlly".Translate().Resolve();
+        if (sender.def.techLevel < def.minTechLevel) return "PhobosDispatch_RefuseTech".Translate(sender.Name.Named("FACTION")).Resolve();
+        // Before the wait: while one is on its way, that is the reason that helps.
+        if (orders.Any(o => o.def == def && o.sender == sender && o.receiver == receiver))
+            return "PhobosDispatch_RefuseOnItsWay".Translate(sender.Name.Named("FACTION")).Resolve();
+        if (asked.Find(a => a.def == def && a.faction == sender) is not { } last) return null;
+        int wait = last.tick + def.cooldownTicks - Find.TickManager.TicksGame;
+        return wait > 0 ? "WaitTime".Translate(wait.ToStringTicksToPeriod()).Resolve() : null;
+    }
+
+    /// <summary>
+    /// Takes up an offer: the goodwill is spent now, and it comes in its time. <paramref name="goodwill"/> is the price where the way of asking changes it (a clear radio line).
+    /// False, with the player told why, when it cannot be asked for any more.
+    /// </summary>
+    public bool Ask(DispatchOffer offer, int? goodwill = null)
+    {
+        DispatchAsk ask = offer.Ask;
+        if (Refusal(offer.Def, ask.Sender, ask.Receiver) is { } refused)
+        {
+            Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+            return false;
+        }
+        int price = goodwill ?? offer.Goodwill;
+        if (ask.Receiver.IsPlayer && price > 0) ask.Receiver.TryAffectGoodwillWith(ask.Sender, -price, canSendMessage: false, canSendHostilityLetter: true);
+        int now = Find.TickManager.TicksGame;
+        NoteAsked(offer.Def, ask.Sender, now);
+        Add(new DispatchOrder
+        {
+            def = offer.Def, sender = ask.Sender, receiver = ask.Receiver, target = offer.Target, key = offer.Key, goods = offer.Goods, goodwill = price,
+            asked = now, due = now + offer.DelayTicks,
+        });
+        if (Seen.Wants("dispatch.asked", null, offer.Key)) Seen.Note("dispatch.asked", null, offer.Def.defName + " of " + ask.Sender.Name, offer.Key);
+        return true;
+    }
+
+    /// <summary>Takes an order on as it is, with nothing asked or paid: one between two other factions, or one saved by an earlier version.</summary>
+    public void Add(DispatchOrder order)
+    {
+        order.id = nextId++;
+        orders.Add(order);
+    }
+
+    /// <summary>Notes that a faction was asked for this at a tick; the latest stands.</summary>
+    public void NoteAsked(PhobosDispatchDef def, Faction faction, int tick)
+    {
+        DispatchAsked? last = asked.Find(a => a.def == def && a.faction == faction);
+        if (last == null) asked.Add(new DispatchAsked { def = def, faction = faction, tick = tick });
+        else if (tick > last.tick) last.tick = tick;
+    }
+
+    // ---- Arriving ----
+
+    public override void GameComponentTick()
+    {
+        if (orders.Count == 0 || Find.TickManager.TicksGame is var now && now % LookTicks != 0) return;
+        foreach (DispatchOrder order in orders.ToList())
+        {
+            if (order.due > now) continue;
+            Arrive(order, now);
+            if (order.fate != DispatchFate.OnItsWay) orders.Remove(order);
+        }
+    }
+
+    static void Arrive(DispatchOrder order, int now)
+    {
+        if (order.sender.defeated || order.sender.HostileTo(order.receiver))
+        {
+            TurnBack(order, "PhobosDispatch_CalledOff".Translate(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT")).Resolve(), "called-off");
+            return;
+        }
+        if (order.target.Find() is { } place && Deliver(order, place)) return;
+        // A ship in flight, a map not open, a deck with no open spot: they wait, and then give up.
+        if (order.waitingSince < 0) order.waitingSince = now;
+        if (!order.target.Gone && !DispatchRule.GivesUp(order.waitingSince, now)) return;
+        if (order.receiver.IsPlayer && order.goodwill > 0)
+            order.receiver.TryAffectGoodwillWith(order.sender, order.goodwill, canSendMessage: false, canSendHostilityLetter: false);
+        TurnBack(order, "PhobosDispatch_NotFound".Translate(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT"), order.goodwill.Named("GOODWILL")).Resolve(),
+            "not-found");
+    }
+
+    static bool Deliver(DispatchOrder order, DispatchPlace place)
+    {
+        foreach (PhobosCourierDef courier in DispatchCouriers.For(order.sender, place))
+        {
+            List<Thing> goods = Make(order.goods);
+            if (!courier.Worker.Deliver(order.sender, place, goods))
+            {
+                foreach (Thing thing in goods)
+                    if (!thing.Destroyed) thing.Destroy();
+                continue;
+            }
+            order.fate = DispatchFate.Arrived;
+            if (Seen.Wants("dispatch.arrived", null, courier.defName)) Seen.Note("dispatch.arrived", null, order.def.Worker.What(order), courier.defName);
+            if (order.waitingSince >= 0 && Seen.Wants("dispatch.waited")) Seen.Note("dispatch.waited", null, order.def.Worker.What(order));
+            if (!order.receiver.IsPlayer) return true;
+            string text = order.def.letterText.Formatted(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT")).Resolve() + " " + courier.arrivalText;
+            Find.LetterStack.ReceiveLetter(order.def.letterLabel, text, LetterDefOf.PositiveEvent, new TargetInfo(place.Near, place.Map), order.sender);
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>The goods as things, in stacks of their own size.</summary>
+    static List<Thing> Make(List<ThingDefCountClass> goods)
+    {
+        var made = new List<Thing>();
+        foreach (ThingDefCountClass good in goods)
+        {
+            for (int left = good.count; left > 0; left -= good.thingDef.stackLimit)
+            {
+                Thing thing = ThingMaker.MakeThing(good.thingDef, good.stuff ?? GenStuff.DefaultStuffFor(good.thingDef));
+                thing.stackCount = System.Math.Min(left, good.thingDef.stackLimit);
+                made.Add(thing);
+            }
+        }
+        return made;
+    }
+
+    /// <summary>It will not come, and the player is told why.</summary>
+    static void TurnBack(DispatchOrder order, string text, string variant)
+    {
+        order.fate = DispatchFate.TurnedBack;
+        if (!order.receiver.IsPlayer) return;
+        Find.LetterStack.ReceiveLetter("PhobosDispatch_NotComingLabel".Translate(), text, LetterDefOf.NeutralEvent, LookTargets.Invalid, order.sender);
+        Seen.Note("dispatch.turned-back", null, order.def.defName, variant);
+    }
+
+    public override void ExposeData()
+    {
+        Scribe_Collections.Look(ref orders, "PhobosDispatch_Orders", LookMode.Deep);
+        Scribe_Collections.Look(ref asked, "PhobosDispatch_Asked", LookMode.Deep);
+        Scribe_Values.Look(ref nextId, "PhobosDispatch_NextId", 1);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        orders ??= new List<DispatchOrder>();
+        // A kind or a target whose mod is gone, or a faction that is: nothing can come of it.
+        orders.RemoveAll(o => o?.def == null || o.sender == null || o.receiver == null || o.target == null);
+        asked ??= new List<DispatchAsked>();
+        asked.RemoveAll(a => a?.def == null || a.faction == null);
+    }
+}

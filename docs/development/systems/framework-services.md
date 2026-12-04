@@ -20,8 +20,8 @@ built](../architecture.md). Why it is this way is in the [decision log](../decis
 - **Every service is generic.** Nothing here names a mod of ours or another author's, bar the tie-ins it reads by name (Vanilla
   Gravship Expanded's marker, Combat Extended's settings). A service another mod might need goes here in the change that first
   needs it.
-- **The core has two Harmony patches only** (since 0.205.0): the Architect's sub-tabs and the loop watch. Each stands down by
-  itself when it is not wanted. Everything else uses the game's own hooks.
+- **The core has few Harmony patches**: the Architect's sub-tabs and the loop watch (0.205.0), each standing down by itself when it
+  is not wanted, and the dispatches' options on a comms console's call (0.448.0); `building.md` lists them all. Everything else uses the game's own hooks.
 - **Logs go through phobos-log**, a sibling repository compiled into this assembly: `Logs.For(mod, part)` in a static field named
   `Logger`, never `Log` (a field named `Log` hides the game's class). Each mod has one line budget, 200 warnings and 50 errors in
   ten minutes, however many parts it has.
@@ -149,6 +149,10 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
 
 ### Pictures, progress bars and tabs
 
+- **Dispatches** (0.448.0): what other factions send when asked. A `PhobosDispatchDef` is a kind; `DispatchOffers.For` gives its offers as
+  plain data to whatever shows them; `GameComponent_PhobosDispatches` keeps the orders on their way, looks at them every 250 ticks, and has the
+  first `PhobosCourierDef` that can go there bring the goods. A target is looked for on arrival, so a gravship is followed. The design is
+  [dispatches](../faction-dispatches.md).
 - **`JobWait`**: a wait inside a colonist's job as the game's bar at any zoom and a job line with the time left; the share never falls (`WaitRule`).
 - **`MapProgressBar`**: the game's own work bar for work with no pawn's job to carry it (a tank filling, a load tipped), drawn
   directly at the same size and colours, only at the closest zoom and never in screenshot mode. `IDrawsOwnWorkBar` marks a job

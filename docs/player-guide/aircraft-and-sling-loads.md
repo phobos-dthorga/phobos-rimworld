@@ -359,10 +359,6 @@ fly, without landing. The design and its sources: [parachute airdrops](../develo
 closer together, the drop targeter opens on it, and allies' supply drops come down on it. By day it puts up violet smoke while an aircraft
 drops on it, showing the crew the wind, so loads land closer still; by night its small lights show the spot.
 
-**Supply drops from allies:** on the comms console, an industrial-or-better ally offers **Request a supply drop** (15 goodwill, once a
-day): choose food, medicine or materials. A few hours later their aircraft crosses the map and the bundles drift down onto your marker,
-or near your trade drop spot; colonists de-rig them.
-
 **The hold:** an aircraft with a hold (the Osprey takes one vehicle up to 2 by 4 cells and 3,500 kg, and can drop it by parachute) takes a vehicle of yours aboard
 with **Load into hold**: park it inside the cyan area drawn behind the ramp when the aircraft is selected. Its crew rides in the passenger seats. **Unload hold** drives it out of the
 ramp. No aircraft, and nothing carrying, towing or holding another vehicle.
@@ -370,6 +366,20 @@ ramp. No aircraft, and nothing carrying, towing or holding another vehicle.
 **Settings** (Aircraft page, Airdrops): **Airdrop landings can hurt and damage** (on); **Vehicles may drop with their crew inside**
 (off: high risk, after the Soviet drops of 1973 and 1976); **Packers' skill decides whether canopies fail** (off); **Other authors' aircraft use D'thorga airdrops** (off: the C-17's own
 airdrop is replaced by ours while it is on).
+
+## Supply drops from allies
+
+**On any comms console, an ally of industrial level or later offers Request a supply drop**: 15 goodwill, once a day for each ally. Choose
+food, medicine or materials, about 800 silver's worth. It comes a few hours later.
+
+| Where you are | How it comes |
+| --- | --- |
+| On the ground, with Vehicle Framework | Their aircraft crosses the map, or one too high to see, and bundles drift down onto your drop zone marker, or near your trade drop spot. Colonists de-rig them |
+| On the ground, without it | The game's own drop pods, near your trade drop spot |
+| A gravship in orbit | Drop pods, **only onto open deck that your people can walk to**: one through the roof would let your air out. With no such spot the offer is greyed out |
+
+- **Asked for aboard a gravship, it follows the ship**, so you may fly on before it comes.
+- **If they can find nowhere to bring it for two days**, a letter says so and your goodwill comes back.
 
 ## Fighting a fire from the air
 

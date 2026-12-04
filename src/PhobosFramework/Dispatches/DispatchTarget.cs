@@ -1,0 +1,108 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Framework.Dispatches;
+
+/// <summary>Where a dispatch is to come down, found at one moment: a map, and the cell to come near.</summary>
+public readonly record struct DispatchPlace(Map Map, IntVec3 Near)
+{
+    /// <summary>Whether the place is in space (Odyssey's orbit), where a hole in a roof lets the air out.</summary>
+    public bool Space => IsSpace(Map);
+
+    public static bool IsSpace(Map map) => map.Tile.Valid && !WorldPlaces.OnSurface(map.Tile);
+}
+
+/// <summary>
+/// What a dispatch is for (Framework 0.448.0): saved with its order, and looked for when they get there, so something that moved meanwhile is still found. A new sort of target
+/// is one class.
+/// </summary>
+public abstract class DispatchTarget : IExposable
+{
+    /// <summary>Where it is now, or null while it cannot be reached (in flight, its map not open).</summary>
+    public abstract DispatchPlace? Find();
+
+    /// <summary>Whether it will never be found again.</summary>
+    public virtual bool Gone => false;
+
+    public abstract void ExposeData();
+}
+
+/// <summary>
+/// The colony that asked: its usual spot for goods from the air. One that asked from aboard a gravship is followed wherever the ship goes; one on the ground stays where it is, and the
+/// ship that stood there is looked for only when the place itself is gone.
+/// </summary>
+public sealed class DispatchTarget_Colony : DispatchTarget
+{
+    int mapId = -1;
+    Thing? ship;
+    bool aboard;
+
+    public DispatchTarget_Colony() { }
+
+    /// <param name="map">The colony's map; from a cave or a vault, the map above it.</param>
+    /// <param name="asker">Who asks, or null: standing on a ship's deck, they ask for the ship.</param>
+    public DispatchTarget_Colony(Map map, Pawn? asker)
+    {
+        Map home = map.PocketMapParent?.sourceMap ?? map;
+        mapId = home.uniqueID;
+        if (!ModsConfig.OdysseyActive) return;
+        foreach (Building_GravEngine engine in home.listerBuildings.AllBuildingsColonistOfClass<Building_GravEngine>())
+        {
+            ship ??= engine;
+            if (asker is not { Spawned: true } || asker.Map != home || !engine.OnValidSubstructure(asker)) continue;
+            ship = engine;
+            aboard = true;
+            break;
+        }
+    }
+
+    /// <summary>For a drop asked for before Framework 0.448.0, which knew only its map's number.</summary>
+    public static DispatchTarget_Colony ForSavedMap(int mapId) =>
+        MapOf(mapId) is { } map ? new DispatchTarget_Colony(map, null) : new DispatchTarget_Colony { mapId = mapId };
+
+    static Map? MapOf(int id) => Verse.Find.Maps.FirstOrDefault(m => m.uniqueID == id);
+
+    Map? ShipMap => ship is { Spawned: true } ? ship.Map : null;
+
+    public override bool Gone => ship is null or { Destroyed: true } && MapOf(mapId) == null;
+
+    public override DispatchPlace? Find()
+    {
+        Map? map = aboard && ship is { Destroyed: false } ? ShipMap : MapOf(mapId) ?? ShipMap;
+        if (map == null) return null;
+        if (DispatchAim.On(map) is { } aimed) return new DispatchPlace(map, aimed);
+        // In space, the ship's own heart: the game's search for a trading spot expects open ground round a colony, and errors where there is none.
+        IntVec3 near = !DispatchPlace.IsSpace(map) ? DropCellFinder.TradeDropSpot(map) : ShipMap == map ? ship!.Position : map.Center;
+        return new DispatchPlace(map, near);
+    }
+
+    public override void ExposeData()
+    {
+        Scribe_Values.Look(ref mapId, "mapId", -1);
+        Scribe_References.Look(ref ship, "ship");
+        Scribe_Values.Look(ref aboard, "aboard");
+    }
+}
+
+/// <summary>Spots the player has marked for goods from the air (Framework 0.448.0). A mod or part with markers of its own says where they are, and how to use them.</summary>
+public static class DispatchAim
+{
+    static readonly List<(Func<Map, IntVec3?> At, Func<string> Hint)> sources = new();
+
+    /// <param name="at">The marked cell on a map, or null.</param>
+    /// <param name="hint">A whole sentence telling a player how to mark a spot, read as they ask.</param>
+    public static void Register(Func<Map, IntVec3?> at, Func<string> hint) => sources.Add((at, hint));
+
+    public static IntVec3? On(Map map)
+    {
+        foreach ((Func<Map, IntVec3?> at, _) in sources)
+            if (at(map) is { } cell) return cell;
+        return null;
+    }
+
+    public static string Hint() => string.Concat(sources.Select(s => " " + s.Hint()));
+}

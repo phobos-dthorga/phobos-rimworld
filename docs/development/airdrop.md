@@ -326,7 +326,7 @@ at half. A raid's crew gains nothing from our markers.
 
 ### Allied supply drops
 
-**They are to move onto the shared core of [dispatches](faction-dispatches.md)** (4 Dec 2026; FD7): the same offer, price and goods, and for players without Vehicle Framework too.
+**Since Framework 0.448.0 they run on the shared core of [dispatches](faction-dispatches.md)** (FD7): the same offer, price and goods, now without Vehicle Framework and in orbit too, by drop pods. Their figures and words are in `Common/Defs/Phobos/Dispatches.xml`. Not yet tested in game (rows 543 and 1603 to 1607).
 
 **Owner's cards: a comms console request, and the player chooses the kind.** An industrial-or-better ally (the game's own "must be an
 ally") offers **Request a supply drop** for 15 goodwill (military aid costs 25), once a day per faction **[A]**: food (survival packs, or
