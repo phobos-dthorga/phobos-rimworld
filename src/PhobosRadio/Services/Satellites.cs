@@ -22,6 +22,21 @@ public interface ISpaceNode
 }
 
 /// <summary>
+/// A dish that is folded for launch and opens in orbit (Radio 0.183.0; docs/development/radio-orbit-gear.md, SG12 and SG13): how often it sticks, for how long, and what the
+/// satellite works with until it opens. It always opens in the end.
+/// </summary>
+public class UnfoldingDish
+{
+    public float stuckChance = 0.1f;
+    /// <summary>How many days a stuck dish takes to open.</summary>
+    public FloatRange opensDays = new(3f, 15f);
+    /// <summary>What stands in for the payload's own, until the dish opens.</summary>
+    public ThingDef? transponder;
+    public ThingDef? mailRadio;
+    public int channels = 1;
+}
+
+/// <summary>
 /// What a satellite item carries into orbit (Radio 0.106.0; docs/development/radio-orbit-and-satellites.md, slice 4): its repeater, its
 /// height (0 for the rules' low orbit), whether it is geostationary (fixed over the equator), and how many conversations it carries at once, each
 /// a channel in and a channel out (Radio 0.139.0: the number was taken as single channels before, so the first satellite, with one, carried nothing).
@@ -38,6 +53,8 @@ public class PhobosSatellitePayload : DefModExtension
     public ThingDef? mailRadio;
     /// <summary>How much mail its memory holds, in megabytes (1,000,000 bytes).</summary>
     public float memoryMegabytes;
+    /// <summary>The dish it opens in orbit, which may stick at first (Radio 0.183.0); none: its antennas work from the start.</summary>
+    public UnfoldingDish? dish;
 
     public bool CarriesMail => mailRadio != null && memoryMegabytes > 0f;
     public double MemoryBits => memoryMegabytes * 8e6;
@@ -48,6 +65,9 @@ public class PhobosSatellitePayload : DefModExtension
         if (mailRadio != null && mailRadio.GetCompProperties<CompProperties_Radio>() == null) yield return $"mailRadio {mailRadio.defName} has no radio comp";
         if (mailRadio != null && memoryMegabytes <= 0f) yield return "a mailRadio needs memoryMegabytes";
         if (mailRadio == null && !relaysCalls) yield return "a satellite that neither passes calls on nor carries mail does nothing";
+        if (dish is { opensDays.min: <= 0f }) yield return "a dish that sticks needs opensDays above 0";
+        if (dish != null && (relaysCalls && dish.transponder == null || mailRadio != null && dish.mailRadio == null))
+            yield return "a dish that sticks needs the transponder and the mailRadio that work until it opens";
     }
 
     /// <summary>The payload of an item Def, or the first satellite's (an FM repeater in a low orbit) when it carries none.</summary>
@@ -74,6 +94,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     /// <summary>Its battery's health, 1 new (Radio 0.107.0, slice 5): it wears while the aging setting is on.</summary>
     float battery = 1f;
     SatelliteLife life = SatelliteLife.Sound;
+    /// <summary>When its stuck dish opens, in absolute ticks (Radio 0.183.0, SG13); -1: it is open, or it has none to open.</summary>
+    long dishOpensTick = -1;
 
     /// <summary>How its life goes (Radio 0.107.0): sound, dead (its battery shorted), or back from the dead in sunlight only, as AO-7.</summary>
     public enum SatelliteLife { Sound, Dead, Revived }
@@ -92,6 +114,13 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     /// <summary>What it carries; a satellite from before Radio 0.106.0 is the first kind, an FM repeater.</summary>
     public PhobosSatellitePayload Payload => PhobosSatellitePayload.Of(payloadDef);
     public ThingDef? PayloadDef => payloadDef;
+
+    /// <summary>Whether its big dish has stuck and is not open yet (Radio 0.183.0, SG13).</summary>
+    public bool DishStuck => dishOpensTick >= 0 && Payload.dish != null;
+    /// <summary>The repeater that works now: its own, or what stands in while its dish is stuck.</summary>
+    public ThingDef Transponder => (DishStuck ? Payload.dish!.transponder : Payload.transponder) ?? RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder;
+    /// <summary>The radio that carries its mail now, or null for none.</summary>
+    public ThingDef? MailRadio => DishStuck && Payload.mailRadio != null ? Payload.dish!.mailRadio : Payload.mailRadio;
     public bool Geostationary => Payload.geostationary;
     public bool Moves => !Geostationary;
 
@@ -133,6 +162,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         base.Tick();
         if ((Find.TickManager.TicksGame + ID) % LookTicks != 0) return;
         if (RadioMod.Settings.satellitesAge) Age();
+        if (DishStuck && (Find.TickManager.TicksAbs >= dishOpensTick || !RadioMod.Settings.satellitesAge)) OpenDish();
         // Walk to the surface tile beneath it: a few degrees each look, so a short walk.
         Vector3 target = Direction * Find.WorldGrid.Surface.Radius;
         PlanetTile here = Tile;
@@ -173,12 +203,35 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
             Seen.Note("radio.satellite-age", null, Label + ", battery " + battery.ToStringPercent(), "worn");
     }
 
+    /// <summary>Its dish sticks as it opens: it works as an ordinary satellite until it is free, and a letter says so (Radio 0.183.0, SG13). False: it has none that could.</summary>
+    internal bool StickDish()
+    {
+        if (Payload.dish is not { } dish || DishStuck) return false;
+        dishOpensTick = Find.TickManager.TicksAbs + Mathf.RoundToInt(dish.opensDays.RandomInRange * GenDate.TicksPerDay);
+        Find.LetterStack.ReceiveLetter("PhobosRadioSat_DishStuckLabel".Translate(Label.Named("CALL")), "PhobosRadioSat_DishStuck".Translate(Label.Named("CALL"),
+            Mathf.CeilToInt(dish.opensDays.max).Named("DAYS")), LetterDefOf.NeutralEvent, new GlobalTargetInfo(this));
+        if (Seen.Wants("radio.satellite-dish", null, "stuck"))
+            Seen.Note("radio.satellite-dish", null, Label, "stuck", new[] { new KeyValuePair<string, double>("days", (dishOpensTick - Find.TickManager.TicksAbs) / (double)GenDate.TicksPerDay) });
+        return true;
+    }
+
+    /// <summary>Its stuck dish comes free. Nobody hears of it from a satellite whose battery has failed.</summary>
+    internal void OpenDish()
+    {
+        if (!DishStuck) return;
+        dishOpensTick = -1;
+        if (Dead) return;
+        Find.LetterStack.ReceiveLetter("PhobosRadioSat_DishOpenLabel".Translate(Label.Named("CALL")), "PhobosRadioSat_DishOpen".Translate(Label.Named("CALL")),
+            LetterDefOf.PositiveEvent, new GlobalTargetInfo(this));
+        if (Seen.Wants("radio.satellite-dish", null, "opened")) Seen.Note("radio.satellite-dish", null, Label, "opened");
+    }
+
     /// <summary>The channels its conversations take, in and out.</summary>
-    public int RelayChannels => Payload.channels * RelayLedger.PerUse;
+    public int RelayChannels => (DishStuck ? Payload.dish!.channels : Payload.channels) * RelayLedger.PerUse;
 
     /// <summary>Its relay node: a repeater at its exact place, its transponder the hop's far end; none while it is silent.</summary>
     public RelayNode? Node() => Silent || !Payload.relaysCalls ? null :
-        SettlementRadios.EndFor(Payload.transponder ?? RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder) is { } end
+        SettlementRadios.EndFor(Transponder) is { } end
             ? new RelayNode(end, Tile, Label, this, Repeater: true, Channels: RelayChannels, Airborne: true, Moving: Moves)
             : null;
 
@@ -203,6 +256,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         if (text.Length > 0) text.AppendLine();
         if (payloadDef != null) text.AppendLine(payloadDef.LabelCap);
         text.AppendLine(LifeText());
+        if (DishStuck && !Dead) text.AppendLine("PhobosRadioSat_DishWaits".Translate().Resolve());
         // Radio 0.139.0 (RV5): who it hears, and the calls through it.
         if (!Silent && Payload.relaysCalls) text.AppendLine(SatelliteUsers.Text(this));
         // Radio 0.144.0: what its memory holds, for one that carries mail.
@@ -221,6 +275,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         Scribe_Defs.Look(ref payloadDef, "PhobosSatPayload");
         Scribe_Values.Look(ref battery, "PhobosSatBattery", 1f);
         Scribe_Values.Look(ref life, "PhobosSatLife", SatelliteLife.Sound);
+        Scribe_Values.Look(ref dishOpensTick, "PhobosSatDishOpens", -1L);
     }
 
     /// <summary>Its life and battery in words, for its inspect text.</summary>
@@ -275,6 +330,19 @@ public static class Satellites
             if (thing is WorldObject_PhobosSatellite satellite) yield return satellite;
     }
 
+    static readonly Phobos.Framework.Persistence.TickCache<bool, List<BandDef>> handheldBands = new(WorldObject_PhobosSatellite.LookTicks, 1);
+
+    /// <summary>The bands on which a satellite with a great dish hears a radio held in the hand (Radio 0.183.0, SG12): those of every such satellite that works now, its
+    /// dish open. Empty with none, which is nearly always. Whether one stands over a place, the link budget says. Kept 250 ticks.</summary>
+    public static List<BandDef> HandheldBands => handheldBands.Get(true, static _ =>
+    {
+        var bands = new List<BandDef>();
+        foreach (WorldObject_PhobosSatellite satellite in InOrbit())
+            if (satellite is { Payload: { dish: not null, relaysCalls: true }, DishStuck: false, Silent: false } && satellite.Transponder.GetCompProperties<CompProperties_Radio>() is { } radio)
+                bands.AddRange(radio.bands.Where(band => !bands.Contains(band)));
+        return bands;
+    });
+
     /// <summary>The lap presets the settings offer, in in-game minutes: a real low orbit, then longer laps for play (Radio 0.102.0).</summary>
     public static readonly int[] LapPresetMinutes = { 90, 180, 360, 720 };
 
@@ -313,9 +381,12 @@ public static class Satellites
         for (int i = 0; i < 12; i++) FleckMaker.ThrowSmoke(silo.TrueCenter() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1.5f, 1.5f)), map, 2.5f);
         FleckMaker.ThrowLightningGlow(silo.TrueCenter(), map, 3f);
         Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
-            "PhobosRadioSat_Launched".Translate(sat.Label.Named("CALL")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
+            (sat.Payload.dish != null ? "PhobosRadioSat_LaunchedDish" : sat.Geostationary ? "PhobosRadioSat_LaunchedGeo" : "PhobosRadioSat_Launched")
+                .Translate(sat.Label.Named("CALL")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
         if (Seen.Wants("radio.satellite-launch", silo)) Seen.Note("radio.satellite-launch", silo, sat.Label);
-        string kind = sat.Geostationary ? "geostationary" : !sat.Payload.relaysCalls ? "mail" : sat.Payload.channels > 1 ? "linear" : "fm";
+        // Radio 0.183.0 (SG13): a big dish sticks now and then, while satellites age.
+        if (RadioMod.Settings.satellitesAge && sat.Payload.dish is { } dish && Rand.Chance(dish.stuckChance)) sat.StickDish();
+        string kind = sat.Payload.dish != null ? "bigDish" : sat.Geostationary ? "geostationary" : !sat.Payload.relaysCalls ? "mail" : sat.Payload.channels > 1 ? "linear" : "fm";
         if (kind != "fm" && Seen.Wants("radio.satellite-kind", silo, kind)) Seen.Note("radio.satellite-kind", silo, sat.Label + ", " + payload.label, kind);
     }
 

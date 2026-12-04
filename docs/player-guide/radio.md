@@ -1175,6 +1175,8 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 | What | For | Works | Reaches a geostationary satellite |
 | --- | --- | --- | --- |
 | **Satellite manpack** (50 steel, 5 components, after **software radio**) | Anyone on foot; worn on the belt or packed in the caravan | **Only at rest**: the caravan has stopped, or the wearer stands or works in one place | **Yes**, at any hour |
+| **A plain UHF hand-held** (from 0.183.0) | Anybody | Always, in the open | **Only the [big-dish satellite](#satellites-from-01010-no-dlc-needed)**, with nothing to point |
+| **Flat satellite antenna** (15 steel, 2 components, after **software radio**; from 0.183.0) | Any land vehicle or boat, **beside a working dual-band radio** | On the move too. About 1 A | **Only the big-dish satellite**. It also helps with low satellites overhead |
 | **Satellite dome** (40 steel, 4 components, after **software radio**) | Land vehicles and boats of 2,000 kg and up, **beside a working dual-band radio** | On the move too. About 5 A on the battery | **Yes** |
 | **Hand-pointed beam** (20 steel, after **local radio**) | A VHF or UHF hand-held | **Only at rest, with both hands free**: somebody at work cannot point it | No: low satellites only |
 
@@ -1184,7 +1186,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
   it says what the antenna waits for, or which home it reaches.
 - **The beam goes in the inventory**, or in the caravan's goods, beside a hand-held. One beam serves one hand-held.
 - **The manpack on the move** is an ordinary 70 cm radio on a short whip.
-- **The dome goes on the satellite dome mount**, a row of its own in [Fittings and tunes](vehicle-workshop.md). The vehicle's pane says so when it lacks its radio. The dome shows on
+- **The dome or the flat antenna goes on the satellite dome mount**, a row of its own in [Fittings and tunes](vehicle-workshop.md). The vehicle's pane says so when it lacks its radio. It shows on
   the vehicle: on its roof, its foredeck, or behind its turret.
 - **A caravan now calls with every kind of radio it carries**, so a hand-held still reaches a nearby mast when somebody also has an HF manpack.
 - Not yet tested in game.
@@ -1207,16 +1209,20 @@ or set **How fast a data link runs** to **One speed** to have it as before.
   names the satellite. It is used where no nearer way gives a clean line. **A satellite over both you and the town is needed at that
   moment**: look again after the next pass.
 - **Satellites in sight of each other pass calls on**, so several on different headings can carry a call round the world.
-- **Four kinds of satellite**: the first (an FM repeater: **one conversation at a time**, shared by up to five calls), the **linear-transponder** satellite (**8
+- **Five kinds of satellite**: the first (an FM repeater: **one conversation at a time**, shared by up to five calls), the **linear-transponder** satellite (**8
   conversations at once**), and, after its own research, the **geostationary** satellite: it hangs still over the equator and is **always up** for
   about a third of the world, but it is so far away that a **hand-held cannot reach it**; use a tracking beam at home, and a
   [satellite manpack or dome](#satellites-on-the-road-from-01690) away from it. **An
   aircraft in flight reaches it with its own radio** (from 0.139.0), and so home from far beyond its own reach, as long as a UHF
   station at home reaches the satellite. The fourth, the **mail satellite** (from 0.144.0), passes no calls on: it carries [mail](#satellite-mail-from-01440). The
   silo launches whichever kind it was loaded with (its inspect text says which).
+- **The big-dish satellite** (from 0.183.0) is the fifth, for the late game: a geostationary one whose ten-metre dish opens in orbit like an umbrella. **A plain UHF hand-held reaches it**, with nothing to point,
+  from about a third of the world: in a caravan on the move, or at a camp **in the open**. A VHF hand-held does not. It carries 12 conversations at once, aircraft in flight, and mail. Research **unfolding dishes** (after
+  geostationary satellites), then 250 plasteel, 60 gold, 16 components, 12 advanced components and 900 chemfuel at the fabrication bench, Crafting 14.
+  **About one launch in ten its dish sticks** for 3 to 15 days; a letter says so, and another when it opens. Until then it works as an ordinary geostationary satellite.
 - **Satellites age** (a setting, on by default): batteries wear out over about a year. A worn satellite goes **quiet over the night
   side**; one may go **silent for good**, and very rarely a silent one **comes back**, working in sunlight only. Launch
-  replacements as yours wear out. Turn it off in mod settings (Radar page, Satellites).
+  replacements as yours wear out. A big dish may stick at launch, too. Turn it off in mod settings (Radar page, Satellites).
 - **Satellite tracking** (an upgrade for the VHF desk and radio terminal): a satellite's signal slides off frequency as it rises and
   sets (the Doppler shift), so without the upgrade it is heard a few decibels worse low in the sky. With it, the whole pass is clean.
 - **Gotcha:** the planet does not turn under a satellite, so a place far from its path never sees it. Launch more on other headings.

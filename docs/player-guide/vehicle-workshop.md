@@ -230,7 +230,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | Fitting | Look for the row | Read more |
 | --- | --- | --- |
 | **Dual-band radio**, **marine radio** | voice radio bay | [Convoys](radio.md#convoys-on-the-world-map) |
-| **Satellite dome** | satellite dome mount (land vehicles and boats) | [Satellites on the road](radio.md#satellites-on-the-road-from-01690) |
+| **Satellite dome**, **flat satellite antenna** | satellite dome mount (land vehicles and boats) | [Satellites on the road](radio.md#satellites-on-the-road-from-01690) |
 | **HF rack set**, **HF mobile set**, **HF compact all-mode set** | HF radio bay | [HF in a vehicle](radio.md#hf-in-a-vehicle-from-0900) |
 | **HF whip**, **motorised HF whip**, **HF halt wire** | HF antenna mount (land vehicles and boats) | [HF in a vehicle](radio.md#hf-in-a-vehicle-from-0900) |
 | **HF wire aerial** | HF aerial mount (aircraft) | [HF in a vehicle](radio.md#hf-in-a-vehicle-from-0900) |

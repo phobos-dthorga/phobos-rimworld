@@ -93,7 +93,7 @@ public sealed class RadioEndpoint
         return SkyGainDbi;
     }
     /// <summary>How much less a sky antenna hears at the horizon than overhead, in dB.</summary>
-    public float SkyEdgeLossDb { get; init; }
+    public float SkyEdgeLossDb { get; internal set; }
     /// <summary>Whether its antenna sends and hears round waves, as satellites do, rather than straight ones.</summary>
     public bool Circular { get; internal set; }
     /// <summary>Whether its antenna looks up, and so hears the cold sky rather than the warm ground.</summary>
@@ -114,7 +114,8 @@ public sealed class RadioEndpoint
         SkyGainDbi = antenna.GainDbi;
         Circular = antenna.Circular;
         SkyNoiseFigureDb = antenna.NoiseFigureDb;
-        SkyShape = Physics.SkyShape.Even;
+        SkyShape = antenna.Shape;
+        SkyEdgeLossDb = antenna.EdgeLossDb;
         LooksUp = true;
         return this;
     }

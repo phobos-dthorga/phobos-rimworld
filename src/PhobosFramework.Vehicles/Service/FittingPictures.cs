@@ -28,11 +28,19 @@ public class PhobosFittingPictureExtension : DefModExtension
     public GraphicDataOverlay? look;
     /// <summary>Where it sits. A vehicle nobody placed it on has it on its middle line (<see cref="FittingPictureRule.DefaultFront"/>).</summary>
     public List<FittingPicturePlace> places = new();
+    /// <summary>Another fitting whose places this one's picture takes too, on the vehicles it names none for itself (Framework 0.436.0): two that go on one mount.</summary>
+    public PhobosVehicleFittingDef? placesOf;
+
+    /// <summary>Where it sits on a vehicle somebody placed it on, or null.</summary>
+    public Vector2? PlaceOn(string vehicle) =>
+        (places.FirstOrDefault(place => place.vehicles.Contains(vehicle))
+            ?? placesOf?.GetModExtension<PhobosFittingPictureExtension>()?.places.FirstOrDefault(place => place.vehicles.Contains(vehicle)))?.at;
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (look?.graphicData == null) yield return "PhobosFittingPictureExtension needs a look with a graphicData";
+        if (placesOf != null && placesOf.GetModExtension<PhobosFittingPictureExtension>() == null) yield return $"PhobosFittingPictureExtension: placesOf {placesOf.defName} has no picture of its own";
         foreach (string name in places.SelectMany(p => p.vehicles).GroupBy(name => name).Where(g => g.Count() > 1).Select(g => g.Key))
             yield return $"PhobosFittingPictureExtension places {name} more than once";
     }
@@ -63,7 +71,7 @@ public static class FittingPictures
 
     static GraphicDataOverlay Placed(VehicleDef def, PhobosFittingPictureExtension picture)
     {
-        Vector2 at = picture.places.FirstOrDefault(place => place.vehicles.Contains(def.defName))?.at
+        Vector2 at = picture.PlaceOn(def.defName)
             ?? new Vector2(0f, FittingPictureRule.DefaultFront(def.size.z, def.comps.Any(comp => comp is CompProperties_VehicleTurrets { turrets.Count: > 0 })));
         var data = new GraphicDataRGB();
         data.CopyFrom(picture.look!.graphicData);

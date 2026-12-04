@@ -44,9 +44,7 @@ public static class SkyMounts
     static bool Works(WorldObject_PhobosSatellite satellite, List<BandDef>? bands)
     {
         if (bands == null) return true;
-        PhobosSatellitePayload payload = satellite.Payload;
-        ThingDef? repeater = payload.relaysCalls ? payload.transponder ?? RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder : null;
-        return On(repeater) || On(payload.mailRadio);
+        return On(satellite.Payload.relaysCalls ? satellite.Transponder : null) || On(satellite.MailRadio);
 
         bool On(ThingDef? radio) => radio?.GetCompProperties<CompProperties_Radio>()?.bands.Exists(bands.Contains) == true;
     }

@@ -89,6 +89,21 @@ public static class RadioDebugActions
     [DebugAction(Category, "Satellite mail: finish this leg", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void FinishMailLegs() => Log.Message($"[PhobosRadio] Satellite mail moved on one leg; {SatelliteMail.FinishLegs()} piece(s) still under way.");
 
+    /// <summary>Radio 0.183.0: sticks the dish of every big-dish satellite whose dish is open, or opens every stuck one, for testing.</summary>
+    [DebugAction(Category, "Satellites: stick or open big dishes", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void StickOrOpenDishes()
+    {
+        var dishes = Satellites.InOrbit().Where(satellite => satellite.Payload.dish != null).ToList();
+        bool open = dishes.Exists(satellite => satellite.DishStuck);
+        foreach (WorldObject_PhobosSatellite satellite in dishes)
+        {
+            if (open) satellite.OpenDish();
+            else satellite.StickDish();
+        }
+        Log.Message(dishes.Count == 0 ? "[PhobosRadio] No big-dish satellite is in orbit." : $"[PhobosRadio] {(open ? "Opened" : "Stuck")} the dish of {dishes.Count} satellite(s)."
+            + (open || RadioMod.Settings.satellitesAge ? "" : " Satellites do not age by your settings, so it opens again at once."));
+    }
+
     /// <summary>Radio 0.160.0: gives every joint project the bench work its next round needs, for testing.</summary>
     [DebugAction(Category, "Joint research: gather a round", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void GatherJointRound() => Log.Message($"[PhobosRadio] Work for a round gathered in {JointResearch.GatherNow()} joint project(s).");

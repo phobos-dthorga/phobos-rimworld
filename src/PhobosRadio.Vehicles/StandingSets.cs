@@ -18,6 +18,8 @@ public enum SkySetFault
     UnderRoof,
     /// <summary>A hand-pointed beam takes both hands, and they are at work.</summary>
     HandsBusy,
+    /// <summary>They carry an ordinary hand-held that a great satellite would hear, but a roof is over them.</summary>
+    HandheldUnderRoof,
 }
 
 /// <summary>
@@ -25,6 +27,7 @@ public enum SkySetFault
 /// docs/development/radio-orbit-gear.md, SG6 and SG8): a satellite manpack, its antenna set up beside them while they stand or work in one place, or a
 /// hand-pointed beam on a hand-held, which takes both hands. Never under a roof. Such a colonist is a gateway of their own, as a dual-band vehicle is one for
 /// others (<see cref="CrossBand"/>); <see cref="ConvoyRemoteReach.GatewayOf"/> chooses between the two.
+/// Since Radio 0.183.0 (SG12) an ordinary hand-held is one too while a satellite with a great dish works: in the open, walking or at work, with nothing to point.
 /// <para>Cost: nothing runs on its own but <see cref="Refresh"/>, every 250 ticks on a map that is not a home: a look over each colonist's gear, and for one
 /// who has any, the relay search from their radio, kept as a vehicle's is. Saves nothing.</para>
 /// </summary>
@@ -46,7 +49,7 @@ public static class StandingSets
     public static bool AnyOn(Map map)
     {
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
-            if (Carried(pawn, out _) != null) return true;
+            if (Carried(pawn, out _) != null || Plain(pawn) != null) return true;
         return false;
     }
 
@@ -73,13 +76,30 @@ public static class StandingSets
         return handheld;
     }
 
-    /// <summary>What keeps this person from pointing it now: they walk, a roof is over them, or a hand-pointed beam finds their hands busy.</summary>
-    public static SkySetFault Fault(Pawn pawn)
+    /// <summary>The most powerful hand-held this person has that a satellite with a great dish hears as it is, or null: none, or no such satellite works now.</summary>
+    static CompRadio? Plain(Pawn pawn)
     {
-        if (Carried(pawn, out _) is not { } radio) return SkySetFault.NoGear;
-        if (pawn.pather is { Moving: true }) return SkySetFault.Walking;
-        if (pawn.Position.Roofed(pawn.Map)) return SkySetFault.UnderRoof;
-        return radio.Props.skyAtRest || Idle(pawn) ? SkySetFault.None : SkySetFault.HandsBusy;
+        if (Satellites.HandheldBands is not { Count: > 0 } bands) return null;
+        CompRadio? best = null;
+        found.Clear();
+        PawnGear.CompsOn(pawn, found);
+        foreach (CompRadio radio in found)
+            if (HandSkyGear.TakesBeam(radio.Props) && radio.Props.bands.Exists(bands.Contains) && (best == null || radio.Props.transmitPowerWatts > best.Props.transmitPowerWatts)) best = radio;
+        found.Clear();
+        return best;
+    }
+
+    /// <summary>The radio this person calls by now and what they point with it, nothing for an ordinary hand-held; or no radio, and what keeps them from it: they walk, a
+    /// roof is over them, or a hand-pointed beam finds their hands busy.</summary>
+    static (CompRadio? Radio, SkyGear? Gear, SkySetFault Fault) Use(Pawn pawn)
+    {
+        CompRadio? radio = Carried(pawn, out SkyGear gear);
+        bool roofed = pawn.Position.Roofed(pawn.Map);
+        SkySetFault fault = radio == null ? SkySetFault.NoGear : pawn.pather is { Moving: true } ? SkySetFault.Walking : roofed ? SkySetFault.UnderRoof
+            : radio.Props.skyAtRest || Idle(pawn) ? SkySetFault.None : SkySetFault.HandsBusy;
+        if (fault == SkySetFault.None) return (radio, gear, fault);
+        if (Plain(pawn) is not { } plain) return (null, null, fault);
+        return roofed ? (null, null, radio == null ? SkySetFault.HandheldUnderRoof : SkySetFault.UnderRoof) : (plain, null, SkySetFault.None);
     }
 
     /// <summary>Standing with nothing to do, drafted or not.</summary>
@@ -88,8 +108,7 @@ public static class StandingSets
 
     static CrossBand.Gateway? Search(Pawn pawn)
     {
-        if (!pawn.Spawned || !RadioUsers.Able(pawn, hear: false) || Fault(pawn) != SkySetFault.None || RadioNet.For(pawn.Map).ServedBy(pawn) != null
-            || Carried(pawn, out SkyGear gear) is not { } radio) return null;
+        if (!pawn.Spawned || !RadioUsers.Able(pawn, hear: false) || Use(pawn) is not { Radio: { } radio, Gear: var gear } || RadioNet.For(pawn.Map).ServedBy(pawn) != null) return null;
         RadioEndpoint end = RadioEndpoint.BuiltIn(radio.parent, pawn.Position, radio).PointAtSky(gear);
         // Their own radio: nothing stands between them and it, so the whole margin is the way home's.
         return new CrossBand.Gateway(pawn, double.PositiveInfinity,
@@ -102,8 +121,8 @@ public static class StandingSets
         if (map.IsPlayerHome) return;
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
-            if (Carried(pawn, out _) is not { } radio || For(pawn) is not { } gateway || ConvoyRemoteReach.FirstHome(gateway) is not { } home) continue;
-            string how = radio.Props.skyAtRest ? "manpack" : "beam";
+            if (Use(pawn) is not { Radio: { } radio, Gear: var gear } || For(pawn) is not { } gateway || ConvoyRemoteReach.FirstHome(gateway) is not { } home) continue;
+            string how = gear == null ? "handheld" : radio.Props.skyAtRest ? "manpack" : "beam";
             if (Seen.Wants("radio.sky-standing", pawn, how)) Seen.Note("radio.sky-standing", pawn, home.MarginDb.ToString("0") + " dB", how);
         }
     }
@@ -113,13 +132,21 @@ public static class StandingSets
     public static string? Line(Pawn pawn)
     {
         if (!pawn.Spawned || pawn.Map.IsPlayerHome) return null;
-        switch (Fault(pawn))
+        (CompRadio? radio, SkyGear? gear, SkySetFault fault) = Use(pawn);
+        switch (fault)
         {
             case SkySetFault.NoGear: return null;
             case SkySetFault.Walking: return "PhobosRadioSky_StandStill".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
             case SkySetFault.UnderRoof: return "PhobosRadioSky_PersonUnderRoof".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
             case SkySetFault.HandsBusy: return "PhobosRadioSky_HandsBusy".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
+            case SkySetFault.HandheldUnderRoof: return "PhobosRadioSky_HandheldUnderRoof".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         }
+        // An ordinary hand-held: nothing is pointed, and where it reaches nobody the radio's own line says enough.
+        if (radio != null && gear == null)
+            return Kept(pawn) is { } own && ConvoyRemoteReach.KeptFirstHome(own) is { } heard
+                ? "PhobosRadioSky_HandheldReaches".Translate(pawn.LabelShort.Named("PAWN"), heard.Home.Parent.LabelCap.Named("HOME"),
+                    LinkText.OutcomeLabel(RadioRulesDef.Current.MarginBands.Classify(heard.MarginDb)).Named("OUTCOME")).Resolve()
+                : null;
         if (Kept(pawn) is not { } gateway) return "PhobosRadioSky_SettingUp".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         return ConvoyRemoteReach.KeptFirstHome(gateway) is { } home
             ? "PhobosRadioSky_ReachesHome".Translate(home.Home.Parent.LabelCap.Named("HOME"),

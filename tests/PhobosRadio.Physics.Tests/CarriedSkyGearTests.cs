@@ -26,12 +26,12 @@ public class CarriedSkyGearTests
     }
 
     /// <summary>The geostationary satellite 40 degrees up.</summary>
-    internal static double Geostationary(double watts, double gain, double noiseFigure, bool circular)
+    internal static double Geostationary(double watts, double gain, double noiseFigure, bool circular, string transponder = "PhobosRadio_SatelliteTransponderGeo")
     {
         const double height = 35_786_000;
         double angle = 0;
         while (OrbitRule.ElevationRadians(angle, Earth, height) > 40 * Math.PI / 180) angle += 0.0005;
-        return Spare(watts, gain, noiseFigure, circular, OrbitRule.SlantMetres(angle, Earth, height), "PhobosRadio_SatelliteTransponderGeo");
+        return Spare(watts, gain, noiseFigure, circular, OrbitRule.SlantMetres(angle, Earth, height), transponder);
     }
 
     static XElement Dome => ShippedDefs.Def(ShippedDefs.Load("Mods", "VehicleFramework", "RoadSky", "Defs", "SatelliteDome.xml"), "PhobosFitting_SatelliteDome");
@@ -65,5 +65,51 @@ public class CarriedSkyGearTests
         double watts = ShippedDefs.Figure(handheld, "transmitPowerWatts"), hears = ShippedDefs.Figure(handheld, "noiseFigureDb"), gain = ShippedDefs.Figure(beam, "gainDbi");
         Assert.True(Geostationary(watts, gain, hears, false) < InTouch);
         Assert.Equal(gain, Geostationary(watts, gain, hears, false) - Geostationary(watts, 0, hears, false), 6);
+    }
+
+    // ---- The big-dish satellite (Radio 0.183.0, SG12 and SG13) ----
+
+    const string BigDish = "PhobosRadio_SatelliteTransponderBigDish";
+
+    [Fact]
+    public void AnOrdinaryHandheldReachesTheBigDishSatelliteAndNotTheFirstOne()
+    {
+        XElement handheld = ShippedDefs.Def(ShippedDefs.Load("Common", "Defs", "ThingDefs", "Handhelds.xml"), "PhobosRadio_HandheldUHF");
+        XElement beam = ShippedDefs.Def(ShippedDefs.Load("SkyGear", "Defs", "HandSkyGear.xml"), "PhobosRadio_HandBeam");
+        double watts = ShippedDefs.Figure(handheld, "transmitPowerWatts"), hears = ShippedDefs.Figure(handheld, "noiseFigureDb"), gain = ShippedDefs.Figure(handheld, "antennaGainDbi");
+        Assert.InRange(Geostationary(watts, gain, hears, false, BigDish), InTouch, 8);
+        Assert.InRange(Geostationary(watts, ShippedDefs.Figure(beam, "gainDbi"), hears, false, BigDish), 15, 18);
+        Assert.True(Geostationary(watts, gain, hears, false) < 0);
+    }
+
+    [Fact]
+    public void TheFlatAntennaHoldsTheBigDishSatelliteAndFallsShortOfTheFirstOne()
+    {
+        XElement flat = ShippedDefs.Def(ShippedDefs.Load("Mods", "VehicleFramework", "RoadSky", "Defs", "FlatAntenna.xml"), "PhobosFitting_SatelliteFlat");
+        XElement radio = ShippedDefs.Load("Mods", "VehicleFramework", "Common", "Defs", "CrossBand.xml");
+        double gain = ShippedDefs.Figure(flat, "gainDbi"), edge = ShippedDefs.Figure(flat, "edgeLossDb"), watts = ShippedDefs.Figure(radio, "transmitPowerWatts");
+        double hears = ShippedDefs.Figure(flat, "noiseFigureDb");
+        // A real one for vehicles on the move: 3 dBi straight up, -0.5 at 45 degrees and -3.5 at 20 (the record's S6).
+        var pattern = new SkyPattern(SkyShape.Flat, gain, edge);
+        Assert.Equal(3, pattern.GainAt(90), 6);
+        Assert.InRange(pattern.GainAt(45), -1.1, 0.1);
+        Assert.InRange(pattern.GainAt(20), -4.1, -2.9);
+        double at40 = pattern.GainAt(40);
+        Assert.InRange(Geostationary(watts, at40, hears, true, BigDish), 12, 18);
+        Assert.True(Geostationary(watts, at40, hears, true) < InTouch);
+    }
+
+    [Fact]
+    public void AStuckDishLeavesAnOrdinaryGeostationarySatellite()
+    {
+        XElement defs = ShippedDefs.Load("Common", "Defs", "Satellites.xml");
+        XElement Payload(string name) => ShippedDefs.Def(defs, name).Descendants("modExtensions").Single().Element("li")!;
+        XElement first = Payload("PhobosRadio_SatelliteGeo"), big = Payload("PhobosRadio_SatelliteBigDish"), dish = big.Element("dish")!;
+        foreach (string same in new[] { "transponder", "mailRadio", "channels" }) Assert.Equal(first.Element(same)!.Value, dish.Element(same)!.Value);
+        Assert.Equal(first.Element("heightMetres")!.Value, big.Element("heightMetres")!.Value);
+        Assert.Equal("0.1", dish.Element("stuckChance")!.Value);
+        Assert.EndsWith("~15", dish.Element("opensDays")!.Value);
+        // The silo takes it.
+        Assert.Contains(ShippedDefs.Def(defs, "PhobosRadio_LaunchSilo").Descendants("thingDefs").Elements("li"), li => li.Value == "PhobosRadio_SatelliteBigDish");
     }
 }

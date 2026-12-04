@@ -16,7 +16,7 @@
 
   <!-- Where an antenna that looks along the ground is what costs the most. -->
   <PhobosRadioSky_LooksAlong>Its antenna looks along the ground. One that looks up, such as a sky antenna or a tracking beam, would hear it better.</PhobosRadioSky_LooksAlong>
-  <PhobosRadioSky_ReasonOverhead>The antenna looks along the ground, and is weak toward something so high. A sky antenna or a tracking beam is not, nor a satellite dome on a vehicle.</PhobosRadioSky_ReasonOverhead>
+  <PhobosRadioSky_ReasonOverhead>The antenna looks along the ground, and is weak toward something so high. A sky antenna or a tracking beam is not, nor a satellite dome or a flat satellite antenna on a vehicle.</PhobosRadioSky_ReasonOverhead>
   <PhobosRadioSky_TermTransmitAntenna>Transmitting antenna gain, toward the other end's height</PhobosRadioSky_TermTransmitAntenna>
   <PhobosRadioSky_TermReceiveAntenna>Receiving antenna gain, toward the other end's height</PhobosRadioSky_TermReceiveAntenna>
 
@@ -27,9 +27,11 @@
   <PhobosRadioSky_SettingUp>{PAWN} is pointing the antenna at the sky.</PhobosRadioSky_SettingUp>
   <PhobosRadioSky_NobodyUp>The antenna is pointed at the sky, but nothing up there that hears it reaches a home of yours now.</PhobosRadioSky_NobodyUp>
   <PhobosRadioSky_ReachesHome>The antenna is pointed at the sky. Through it, {HOME} is in reach: {OUTCOME}.</PhobosRadioSky_ReachesHome>
+  <PhobosRadioSky_HandheldUnderRoof>A roof is over {PAWN}: in the open, the satellite with the great dish could hear the hand-held.</PhobosRadioSky_HandheldUnderRoof>
+  <PhobosRadioSky_HandheldReaches>The satellite with the great dish hears {PAWN}'s hand-held as it is. Through it, {HOME} is in reach: {OUTCOME}.</PhobosRadioSky_HandheldReaches>
   <PhobosRadioSky_StopToSetUp>You carry an antenna for the sky: stop to set it up.</PhobosRadioSky_StopToSetUp>
-  <!-- The satellite dome, on a vehicle's own line. -->
-  <PhobosRadioSky_DomeWorks>Satellite dome: pointed at the sky for the dual-band radio.</PhobosRadioSky_DomeWorks>
-  <PhobosRadioSky_DomeNeedsRadio>Satellite dome: waits for a working dual-band radio on this vehicle.</PhobosRadioSky_DomeNeedsRadio>
+  <!-- The satellite dome or the flat satellite antenna, on a vehicle's own line. -->
+  <PhobosRadioSky_DomeWorks>{ANTENNA}: looks at the sky for the dual-band radio.</PhobosRadioSky_DomeWorks>
+  <PhobosRadioSky_DomeNeedsRadio>{ANTENNA}: waits for a working dual-band radio on this vehicle.</PhobosRadioSky_DomeNeedsRadio>
 
 </LanguageData>

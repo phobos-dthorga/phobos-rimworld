@@ -16,6 +16,14 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.436.0] - 2026-12-04 - Draft
+
+For modders only; nothing in play changes by itself. Not yet tested in game.
+
+### For modders
+
+- **A fitting's picture may take another fitting's places** (placesOf on PhobosFittingPictureExtension), so two that go on one mount share one list. D'thorga Radio Framework's flat satellite antenna uses it.
+
 ## [0.435.0] - 2026-12-04 - Draft
 
 The sounds of D'thorga Chemistry's machines, which is being built. Nothing else changes in play. Not yet heard in game.

@@ -40,25 +40,31 @@ public static class VehicleVoice
 
     /// <summary>
     /// The convoy's vehicles' voice radios as ends, the strongest first: one of each kind of radio, since they all stand on one tile, on a
-    /// vehicle with the repeater kit where one has it. Since Radio 0.169.0 a radio beside a satellite dome is a kind of its own. Empty with none.
+    /// vehicle with the repeater kit where one has it. Since Radio 0.169.0 a radio beside a satellite dome, or another antenna for the sky, is a kind of its own. Empty with none.
     /// </summary>
     public static List<RelayNode> ConvoyNodes(Caravan convoy, float mastMetres)
     {
         var nodes = new List<RelayNode>();
         if (convoy is not VehicleCaravan vehicles) return nodes;
-        var best = new Dictionary<(CompProperties_Radio Kind, bool Dome), (VehiclePawn Vehicle, CompRadio Radio, bool Repeats)>();
+        var best = new Dictionary<(CompProperties_Radio Kind, SkyGear? Sky), (VehiclePawn Vehicle, CompRadio Radio, bool Repeats)>();
         foreach (VehiclePawn vehicle in vehicles.VehiclesListForReading)
         {
             bool repeats = VehicleRadios.Repeats(vehicle);
             foreach (CompRadio radio in Of(vehicle))
             {
-                var kind = (radio.Props, radio == CrossBand.Voice && SatelliteDome.On(vehicle) != null);
+                var kind = (radio.Props, radio == CrossBand.Voice ? SatelliteDome.On(vehicle) : null);
                 if (!best.TryGetValue(kind, out var held) || repeats && !held.Repeats) best[kind] = (vehicle, radio, repeats);
             }
         }
-        // With a dome in the convoy, the same radio without one adds nothing, unless it alone has the repeater kit.
-        foreach (var kind in new List<(CompProperties_Radio Kind, bool Dome)>(best.Keys))
-            if (!kind.Dome && best.TryGetValue((kind.Kind, true), out var domed) && (domed.Repeats || !best[kind].Repeats)) best.Remove(kind);
+        // With a dome in the convoy, the same radio without one, or with a weaker antenna for the sky, adds nothing, unless it alone has the repeater kit.
+        foreach (var kind in new List<(CompProperties_Radio Kind, SkyGear? Sky)>(best.Keys))
+            foreach (var other in best)
+                if (other.Key.Kind == kind.Kind && other.Key.Sky is { } better && (kind.Sky == null || better.GainDbi > kind.Sky.Value.GainDbi)
+                    && (other.Value.Repeats || !best[kind].Repeats))
+                {
+                    best.Remove(kind);
+                    break;
+                }
         if (best.Count == 0) return nodes;
         double site = RelayNode.SiteOf(convoy.Tile);
         foreach (var (vehicle, radio, repeats) in best.Values)

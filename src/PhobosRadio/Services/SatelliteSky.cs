@@ -136,7 +136,7 @@ public static class SatelliteSky
     /// <summary>What it can carry over a far ground station, at no more than the microwave way home passes on; null when it never passes or they cannot hear each other.</summary>
     public static SkyFigures? Over(WorldObject_PhobosSatellite satellite, IGroundSite site, BackboneWay way)
     {
-        if (satellite.Payload.mailRadio is not { } radio) return null;
+        if (satellite.MailRadio is not { } radio) return null;
         SkyLink? link = siteLinks.Get((site, radio, satellite.HeightMetres), static key =>
             GroundStations.EndOf(key.Site) is { } end && SettlementRadios.EndFor(key.Radio) is { } far ? Of(end, far, key.Height) : null);
         return link == null ? null : Figures(satellite, ((WorldObject)site).Tile, link with { CapBps = way.Worth }, DataRoom.Unlimited, null);
@@ -224,7 +224,7 @@ public static class SatelliteSky
 
     /// <summary>Every antenna of a home that could pass data to a satellite of this kind, each link worked out once as if it stood overhead.</summary>
     static List<HomeSky> HomeLinks(WorldObject_PhobosSatellite satellite, Map home) =>
-        satellite.Payload.mailRadio is not { } radio ? new List<HomeSky>() : homeLinks.Get((home, radio, satellite.HeightMetres), static key =>
+        satellite.MailRadio is not { } radio ? new List<HomeSky>() : homeLinks.Get((home, radio, satellite.HeightMetres), static key =>
         {
             var links = new List<HomeSky>();
             if (SettlementRadios.EndFor(key.Radio) is not { } far) return links;
@@ -254,7 +254,7 @@ public static class SatelliteSky
 
     static SkyWhy? WorkOutWhy(WorldObject_PhobosSatellite satellite, Map home)
     {
-        if (satellite.Payload.mailRadio == null || Track(satellite, home.Tile) is not { } track) return null;
+        if (satellite.MailRadio == null || Track(satellite, home.Tile) is not { } track) return null;
         var choice = RadioMod.Settings.dataSpeed;
         SkyWhy? best = null;
         double nearest = double.PositiveInfinity;
@@ -275,11 +275,11 @@ public static class SatelliteSky
 
     /// <summary>The bands a satellite carries data on, for the player.</summary>
     public static string BandsText(WorldObject_PhobosSatellite satellite) =>
-        satellite.Payload.mailRadio is { } radio && SettlementRadios.EndFor(radio) is { } end ? end.Bands.Select(band => band.label).ToCommaListOr() : "?";
+        satellite.MailRadio is { } radio && SettlementRadios.EndFor(radio) is { } end ? end.Bands.Select(band => band.label).ToCommaListOr() : "?";
 
     static SkyLink? TownLink(WorldObject_PhobosSatellite satellite, Settlement town)
     {
-        if (satellite.Payload.mailRadio is not { } radio || SettlementRadios.EndTowardSky(town) is not { } end) return null;
+        if (satellite.MailRadio is not { } radio || SettlementRadios.EndTowardSky(town) is not { } end) return null;
         var key = (end.End.Thing.def, radio, satellite.HeightMetres);
         if (townLinks.TryGet(key, out SkyLink? held)) return held;
         SkyLink? link = SettlementRadios.EndFor(radio) is { } far ? Of(end, far, satellite.HeightMetres) : null;

@@ -24,6 +24,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.183.0] - 2026-12-04 - Draft
+
+The big satellite. Needs D'thorga Framework 0.436.0. Not yet tested in game.
+**No setting is new.** Satellites age now also decides whether a big dish may stick; its default, on, is unchanged.
+
+### Added
+
+- **The big-dish satellite**, for the late game: a geostationary satellite whose ten-metre dish opens in orbit like an umbrella. **A plain UHF hand-held reaches it**, with nothing to point, from about a third of the world. It
+  carries 12 conversations at once, aircraft on military UHF, and mail. Its research is unfolding dishes, after geostationary satellites. Its picture is AI-generated (OpenAI), picked by the owner on 4 December 2026.
+- **At a camp or a site, a UHF hand-held in the open calls home through it**, standing, walking or at work, with no vehicle there. The radio button says so.
+- **Now and then its dish sticks**: about one launch in ten, for 3 to 15 days, with a letter each way. Until it opens it works as an ordinary geostationary satellite. Turn Satellites age off and none ever sticks.
+- **The flat satellite antenna**, a fitting for any land vehicle or boat with a dual-band radio. It is small, cheap and never turned. It reaches the big-dish satellite on the move, and is too weak for an ordinary geostationary
+  one. Its picture is drawn by script.
+
+### Fixed
+
+- **A geostationary satellite's launch letter is true of it.** It said the satellite comes back over the same places every lap; such a satellite never moves in the sky. The launch button says so too.
+
 ## [0.182.0] - 2026-12-04 - Draft
 
 People in orbit: trade ships, by your own radio. Every line said by a crew or a child is agent-authored, for the owner's review.

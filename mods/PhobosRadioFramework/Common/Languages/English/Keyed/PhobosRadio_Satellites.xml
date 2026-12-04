@@ -2,7 +2,7 @@
 <LanguageData>
   <!-- Satellites (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md). -->
   <PhobosRadioSat_LaunchLabel>Launch satellite</PhobosRadioSat_LaunchLabel>
-  <PhobosRadioSat_LaunchDesc>Put the loaded satellite in orbit. It rises straight over this place and circles the planet heading a random way, coming back over the same places every lap as a radio repeater.</PhobosRadioSat_LaunchDesc>
+  <PhobosRadioSat_LaunchDesc>Put the loaded satellite in orbit. It rises straight over this place and circles the planet heading a random way, coming back over the same places every lap. A geostationary one climbs on to a fixed place over the equator instead, as far east or west as this silo, and stays there.</PhobosRadioSat_LaunchDesc>
   <PhobosRadioSat_NoMap>The silo is not standing anywhere.</PhobosRadioSat_NoMap>
   <PhobosRadioSat_NotOnGround>A satellite must be launched from the ground.</PhobosRadioSat_NotOnGround>
   <PhobosRadioSat_NotLoaded>No satellite is loaded. Colonists load one when one is in stock.</PhobosRadioSat_NotLoaded>
@@ -11,6 +11,13 @@
   <PhobosRadioSat_CallSign>DO-{NUMBER}</PhobosRadioSat_CallSign>
   <PhobosRadioSat_LaunchedLabel>{CALL} in orbit</PhobosRadioSat_LaunchedLabel>
   <PhobosRadioSat_Launched>The satellite {CALL} is in orbit. It comes over the same places every lap; select it on the world map to see when it next passes over your homes. If it passes calls on, two stations it is over can talk through it, and satellites in sight of each other pass calls on. If it carries mail, a station's Mail and data button sends some.</PhobosRadioSat_Launched>
+  <PhobosRadioSat_LaunchedGeo>The satellite {CALL} is in its place, far out over the equator. It never moves in the sky: wherever it is up, it is up at every hour. Select it on the world map to see which of your homes it stands over, and whom it hears.</PhobosRadioSat_LaunchedGeo>
+  <PhobosRadioSat_LaunchedDish>The satellite {CALL} is in its place, far out over the equator, and its great dish is opening. It never moves in the sky: wherever it is up, it is up at every hour, and an ordinary 70 cm hand-held radio reaches it. Select it on the world map to see which of your homes it stands over, and whom it hears.</PhobosRadioSat_LaunchedDish>
+  <PhobosRadioSat_DishStuckLabel>{CALL}: dish stuck</PhobosRadioSat_DishStuckLabel>
+  <PhobosRadioSat_DishStuck>The great dish of {CALL} has stuck half open: some of its ribs have not let go. The ground is turning the satellite in and out of the sun and rocking it gently to work them loose.\n\nThe dish will open within {DAYS} days. Until then {CALL} works as an ordinary geostationary satellite: a station with a good antenna for the sky reaches it, and a hand-held does not.</PhobosRadioSat_DishStuck>
+  <PhobosRadioSat_DishOpenLabel>{CALL}: dish open</PhobosRadioSat_DishOpenLabel>
+  <PhobosRadioSat_DishOpen>The last ribs have let go, and the great dish of {CALL} is open, ten metres across. From now on an ordinary 70 cm hand-held radio reaches it, wherever it is up.</PhobosRadioSat_DishOpen>
+  <PhobosRadioSat_DishWaits>Dish stuck half open: it works as an ordinary geostationary satellite until it comes free.</PhobosRadioSat_DishWaits>
   <PhobosRadioSat_Hears>Hears now: {PLACES}.</PhobosRadioSat_Hears>
   <PhobosRadioSat_HearsOne>{PLACE} on {BAND} ({MARGIN} dB to spare)</PhobosRadioSat_HearsOne>
   <PhobosRadioSat_HearsMore>and {COUNT} more</PhobosRadioSat_HearsMore>
@@ -36,7 +43,7 @@
   <PhobosRadioSat_PassNeverLow>Never over {HOME}: it stands too low in the sky there, or below the horizon.</PhobosRadioSat_PassNeverLow>
   <PhobosRadioSat_LoadedKind>Loaded: {KIND}</PhobosRadioSat_LoadedKind>
   <PhobosRadio_SettingSatellitesAge>Satellites age</PhobosRadio_SettingSatellitesAge>
-  <PhobosRadio_SettingSatellitesAgeDesc>A satellite's battery wears out over about a year. Once worn, the satellite goes quiet whenever it is in the planet's shadow; now and then a worn one goes dead for good, and very rarely a dead one comes back to life, working in sunlight only, as a real satellite did after 21 years. Off: satellites never age.</PhobosRadio_SettingSatellitesAgeDesc>
+  <PhobosRadio_SettingSatellitesAgeDesc>A satellite's battery wears out over about a year. Once worn, the satellite goes quiet whenever it is in the planet's shadow; now and then a worn one goes dead for good, and very rarely a dead one comes back to life, working in sunlight only, as a real satellite did after 21 years. The dish of a big-dish satellite may also stick for some days before it opens. Off: satellites never age, and dishes open at once.</PhobosRadio_SettingSatellitesAgeDesc>
   <PhobosRadioSat_LifeSound>Battery: {BATTERY}.</PhobosRadioSat_LifeSound>
   <PhobosRadioSat_LifeWorn>Battery worn ({BATTERY}): it goes quiet in the planet's shadow.</PhobosRadioSat_LifeWorn>
   <PhobosRadioSat_LifeDead>Silent: its battery has failed.</PhobosRadioSat_LifeDead>

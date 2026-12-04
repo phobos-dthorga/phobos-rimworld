@@ -247,6 +247,86 @@
     </modExtensions>
   </ThingDef>
 
+  <!-- Radio 0.183.0 (docs/development/radio-orbit-gear.md, SG12 and SG13): the late game's satellite, after the ones that serve telephones held in the
+       hand. Its dish of about 10 m opens in orbit like an umbrella: 30 dBi on 70 cm by the aperture formula, where the first geostationary one has 13. A
+       dish that size lights only a small spot, so real ones throw many spots at once; ours covers the same third of the world [a simplification]. Every
+       figure, the cost, the work and the research are authored, for the owner to revise. Now and then the dish sticks (the dish node below). -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_BigDishSatellites</defName>
+    <label>unfolding dishes</label>
+    <description>Fold a dish ten metres across into the nose of a rocket, and open it like an umbrella far above the equator. So big an ear hears a radio held in the hand from a third of the world away.</description>
+    <baseCost>6000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_GeoSatellites</li>
+    </prerequisites>
+    <researchViewX>15.00</researchViewX>
+    <researchViewY>4.80</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_SatelliteBigDish</defName>
+    <label>big-dish satellite</label>
+    <description>A very large geostationary satellite on a long transport cradle, its dish of about ten metres folded shut like an umbrella. Once it opens, over the equator, an ordinary 70 cm hand-held radio reaches the satellite from a third of the world, with no antenna pointed at it. It carries twelve conversations at once, aircraft on military UHF, and mail. Now and then such a dish sticks for some days before it opens. Load it into a launch silo to put it in orbit.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Satellites/SatelliteBigDish</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Mass>240</Mass>
+      <Flammability>0.3</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>90000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>250</Plasteel>
+      <Gold>60</Gold>
+      <ComponentIndustrial>16</ComponentIndustrial>
+      <ComponentSpacer>12</ComponentSpacer>
+      <Chemfuel>900</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>PhobosRadio_BigDishSatellites</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>14</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <transponder>PhobosRadio_SatelliteTransponderBigDish</transponder>
+        <heightMetres>35786000</heightMetres>
+        <geostationary>true</geostationary>
+        <channels>12</channels>
+        <mailRadio>PhobosRadio_SatelliteMailRadioBigDish</mailRadio>
+        <memoryMegabytes>1024</memoryMegabytes>
+        <!-- SG13: after SkyTerra 1 (2010), whose 22 m dish did not open fully at first, and then did. Until it opens the satellite works as the first
+             geostationary one, through its feed and what part of the dish is open [authored]. Only while the setting "Satellites age" is on. -->
+        <dish>
+          <stuckChance>0.1</stuckChance>
+          <opensDays>3~15</opensDays>
+          <transponder>PhobosRadio_SatelliteTransponderGeo</transponder>
+          <mailRadio>PhobosRadio_SatelliteMailRadioGeo</mailRadio>
+          <channels>4</channels>
+        </dish>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <!-- A satellite's repeater as the far end of a hop: never on a map, like a settlement's radio. A few watts and small aerials, after
        AO-91's class of FM satellite [authored]. -->
   <ThingDef Name="PhobosRadio_SatelliteTransponderBase">
@@ -310,6 +390,30 @@
     </comps>
   </ThingDef>
 
+  <!-- Radio 0.183.0 (SG12): the big dish's repeater. The dish is the same on military UHF, whose waves are longer, so it gains less there: 27 dBi at 300 MHz
+       by the same formula. -->
+  <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
+    <defName>PhobosRadio_SatelliteTransponderBigDish</defName>
+    <label>big-dish repeater</label>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_UHF</li>
+          <li>PhobosRadio_MilitaryUHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <relayOnly>true</relayOnly>
+        <transmitPowerWatts>50</transmitPowerWatts>
+        <noiseFigureDb>2</noiseFigureDb>
+        <antennaGainDbi>30</antennaGainDbi>
+        <antennaHeightMetres>0</antennaHeightMetres>
+        <gainByBand>
+          <li><band>PhobosRadio_MilitaryUHF</band><gainDbi>27</gainDbi></li>
+        </gainByBand>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- Radio 0.144.0: the mail radios aboard, never on a map: the low repeater's 5 W and 2 dBi, and the geostationary one's 50 W and 13 dBi, each with both
        data modems. -->
   <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
@@ -351,6 +455,28 @@
         <transmitPowerWatts>50</transmitPowerWatts>
         <noiseFigureDb>2</noiseFigureDb>
         <antennaGainDbi>13</antennaGainDbi>
+        <antennaHeightMetres>0</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
+    <defName>PhobosRadio_SatelliteMailRadioBigDish</defName>
+    <label>big-dish mail radio</label>
+    <description>The radio, modems and memory aboard a big-dish satellite, for its mail. It never stands on a map.</description>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+          <li>PhobosRadio_DataWide</li>
+        </modems>
+        <transmitPowerWatts>50</transmitPowerWatts>
+        <noiseFigureDb>2</noiseFigureDb>
+        <antennaGainDbi>30</antennaGainDbi>
         <antennaHeightMetres>0</antennaHeightMetres>
       </li>
     </comps>
@@ -407,6 +533,7 @@
             <li>PhobosRadio_SatelliteLinear</li>
             <li>PhobosRadio_SatelliteMail</li>
             <li>PhobosRadio_SatelliteGeo</li>
+            <li>PhobosRadio_SatelliteBigDish</li>
           </thingDefs>
         </fuelFilter>
         <fuelCapacity>1</fuelCapacity>

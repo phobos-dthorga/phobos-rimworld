@@ -1,9 +1,9 @@
 # Talking to orbit: antennas, sets and satellites (3 Dec 2026)
 
-**Status (3 Dec 2026):** slice 1 (SG1 to SG5) is **in the game since Radio Framework 0.163.0**
+**Status (4 Dec 2026):** all five slices are built. slice 1 (SG1 to SG5) is **in the game since Radio Framework 0.163.0**
 ([as built](#slice-1-as-built-radio-framework-01550-and-01630-3-dec-2026)), with the sky antenna and the tracking beam in two models each. **Slice 2 (SG6 to SG8) is built in 0.169.0**, the manpack and the dome in the game since 0.170.0 ([as built](#slice-2-as-built-radio-framework-01690-framework-04180-vehicles-01400-3-dec-2026)).
 **Slice 3 (SG9 and SG11) is in the game since 0.172.0** ([as built](#slice-3-as-built-radio-framework-01720-3-dec-2026)); SG10, better coax, was built in 0.157.0 in three grades
-([machine noise](radio-machine-noise.md)). **Slice 4 (SG14 and SG15), the people in orbit, is built in 0.182.0** ([as built](#slice-4-as-built-radio-framework-01820-4-dec-2026)). SG12 and SG13 are designed and wanted soon; neither is built. Nothing is tested in game.
+([machine noise](radio-machine-noise.md)). **Slice 4 (SG14 and SG15), the people in orbit, is built in 0.182.0** ([as built](#slice-4-as-built-radio-framework-01820-4-dec-2026)). **Slice 5 (SG12 and SG13), the big-dish satellite, with the flat vehicle antenna, is built in 0.183.0** ([as built](#slice-5-as-built-radio-framework-01830-framework-04360-4-dec-2026)). Nothing is tested in game.
 
 The owner, 3 Dec 2026: **"We need gear/upgrades/equipment/etc that makes it easier to talk with orbital bodies!"** Then, to the agent's ten
 suggestions and its question whether antennas should hear differently overhead: **"I want all of these built! Regarding your question on
@@ -308,6 +308,35 @@ ships, nearly always empty. **Nothing runs every tick.** Saved: which of the shi
 
 **Pictures**: none; the cards are painted by script in the game. **Risk**: none. **No setting was added.**
 
+## Slice 5 as built (Radio Framework 0.183.0, Framework 0.436.0, 4 Dec 2026)
+
+**SG12, SG13 and the flat vehicle antenna.** The owner, 4 Dec 2026: "Go ahead with the big satellite, picture included!" [O]. Test rows 1210 to 1213. **Not yet tested in game.**
+
+| Part | Where | How it works |
+| --- | --- | --- |
+| The satellite (SG12) | `PhobosRadio_SatelliteBigDish`, with a repeater and a mail radio of its own | 50 W, 30 dBi on 70 cm, 12 conversations, 1,024 MB of mail. Military UHF for aircraft at 27 dBi, as the same dish gains less on longer waves (the aperture formula at 55%, 10 m) |
+| A hand-held on the road | `CaravanRadios.Ends`, unchanged | The link budget alone decides. **6 to 8 dB to spare on a plain UHF hand-held, 15 to 18 through the hand-pointed beam**, by a test on the shipped Defs with the satellite 40° up |
+| A hand-held at a camp | `StandingSets`, asked only while `Satellites.HandheldBands` has a band | On a map no station serves, somebody with a UHF hand-held is a gateway of their own in the open: standing, walking or at work. A vehicle with the dual-band radio that gets home comes first, then a manpack or a beam that can be used now |
+| The dish sticks (SG13) | `UnfoldingDish` on the payload; `WorldObject_PhobosSatellite.StickDish` and `OpenDish` | One launch in ten, for 3 to 15 days. Meanwhile it has the first geostationary satellite's repeater, mail radio and 4 conversations (`Transponder`, `MailRadio`, `RelayChannels`, which every reader asks now). A letter each way. After SkyTerra 1 [S7] |
+| The flat antenna | `PhobosFitting_SatelliteFlat`, on the satellite dome mount; `SkyShape.Flat` | 3 dBi straight up, 8 dB less at the horizon, so much a degree: within 0.6 dB of the real one at its three measured heights [S6]. **12 to 18 dB to spare to the big dish, and too little for the first geostationary one**, by the same test |
+| Where it is drawn | `placesOf` on D'thorga Framework's `PhobosFittingPictureExtension` (0.436.0) | It takes the dome's places on the vehicles the dome has one on, so the list is written once |
+
+**Choices** [A], for the owner to revise: the name; the research (**unfolding dishes**, 6,000, after geostationary satellites); 250 plasteel, 60 gold, 16 components, 12 advanced components, 900 chemfuel,
+Crafting 14; 12 conversations and 1,024 MB; 3 days as the soonest a stuck dish opens; nothing the player can do to free it sooner; the flat antenna's 15 steel, 2 components, 6 kg, 1 A, skill 4, software radio
+and no least weight; one convoy with both antennas calling by the better one; a roof stopping a hand-held toward a satellite.
+
+**Risk**: some days of a satellite's best, seen coming by letter: **low**. Under the built setting **Satellites age**: with it off a dish never sticks, and a stuck one opens at once. **No setting was added.**
+
+**Cost to run** (by reading the code; not measured): a comparison for each satellite every 250 ticks. Which bands a great dish hears is looked up at most every 250 ticks, and only where somebody asks. While one
+works, each colonist with a UHF hand-held on a map that is no home is asked as one with a manpack is. **Nothing runs every tick.**
+
+**Put right on the way**: the launch letter and the launch button told of a satellite that comes back every lap, for geostationary ones too, which never move.
+
+**Pictures**: `assets/phobos-radio/requests/orbit-gear-5-paid.json`, two tries, **US$0.113**. Which one, by card? **Try 1 (the agent's lean)**; try 2; neither. The owner, 4 Dec 2026: "#1? Though maybe we can still
+use the other for something else." [O]. **Try 2 is kept for that** on the `art-references` branch as `sat-big-item-2`. The agent's idea for it [A]: a small radio telescope in orbit for the
+[hydrogen line](radio-hydrogen-line.md), above every machine's noise; a dish folded for launch is just what one needs. The flat antenna's picture is drawn by script
+(`assets/phobos-radio/draw_flat_antenna.py`), to match the dome's, for nothing.
+
 ## Where it goes in the code
 
 | Part | Where | Note |
@@ -343,7 +372,7 @@ ships, nearly always empty. **Nothing runs every tick.** Saved: which of the shi
 ## Art
 
 **The tracking beam's and the sky antenna's pictures are made and in the game** (0.163.0). In-world art is paid, on the owner's word. The manpack's and the dome's are made
-(slice 2). The dish's and the array's are made (slice 3). **The big satellite (SG12) still needs one**, at about US$0.12 for two tries, not yet approved.
+(slice 2). The dish's and the array's are made (slice 3). The big satellite's is made (slice 5).
 
 ## Choices
 

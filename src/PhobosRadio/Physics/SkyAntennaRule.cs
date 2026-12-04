@@ -11,6 +11,8 @@ public enum SkyShape
     Even,
     /// <summary>Over the whole sky alike, but for a fall towards the horizon: a sky antenna.</summary>
     Domed,
+    /// <summary>A flat plate that looks straight up and is not turned (Radio 0.183.0): its gain falls evenly from overhead to the horizon.</summary>
+    Flat,
     /// <summary>A flat wire on HF, its ground's reflection in it.</summary>
     HfFlat,
     /// <summary>An upright on HF.</summary>
@@ -19,7 +21,7 @@ public enum SkyShape
 
 /// <summary>
 /// One antenna's gain by how high the other end stands (Radio 0.155.0; docs/development/radio-orbit-gear.md, SG1). Game-free.
-/// <paramref name="EdgeLossDb"/> is a domed antenna's fall at the horizon; <paramref name="BeamWidthDegrees"/> an HF beam's half-power width, 0 for none.
+/// <paramref name="EdgeLossDb"/> is a domed or flat antenna's fall at the horizon; <paramref name="BeamWidthDegrees"/> an HF beam's half-power width, 0 for none.
 /// </summary>
 public readonly record struct SkyPattern(SkyShape Shape, double GainDbi, double EdgeLossDb = 0, double HeightMetres = 0, double MHz = 0, double BeamWidthDegrees = 0,
     double FrontToBackDb = 0, double OverheadDb = 0)
@@ -29,6 +31,7 @@ public readonly record struct SkyPattern(SkyShape Shape, double GainDbi, double 
     {
         SkyShape.Upright => SkyAntennaRule.UprightGainDbi(GainDbi, elevationDegrees),
         SkyShape.Domed => SkyAntennaRule.DomedGainDbi(GainDbi, EdgeLossDb, elevationDegrees),
+        SkyShape.Flat => SkyAntennaRule.FlatGainDbi(GainDbi, EdgeLossDb, elevationDegrees),
         SkyShape.HfFlat => (BeamWidthDegrees > 0 ? BeamRule.GainDbi(GainDbi, 0, elevationDegrees, BeamWidthDegrees, FrontToBackDb) : GainDbi)
             + Skywave.ElevationDb(true, HeightMetres, MHz, elevationDegrees) + WireAntennaRule.TowardDb(OverheadDb, elevationDegrees),
         SkyShape.HfUpright => GainDbi + Skywave.ElevationDb(false, HeightMetres, MHz, elevationDegrees),
@@ -69,6 +72,11 @@ public static class SkyAntennaRule
         double low = 1.0 - Math.Sin(Math.Clamp(elevationDegrees, 0.0, 90.0) * Math.PI / 180.0);
         return gainDbi - edgeLossDb * low * low;
     }
+
+    /// <summary>A flat antenna's gain: its own overhead, and <paramref name="edgeLossDb"/> less at the horizon, so much for each degree between. Within 0.6 dB of a
+    /// real one for vehicles on the move, measured at three heights (docs/development/radio-orbit-gear.md, S6).</summary>
+    public static double FlatGainDbi(double gainDbi, double edgeLossDb, double elevationDegrees) =>
+        gainDbi - edgeLossDb * (1.0 - Math.Clamp(elevationDegrees, 0.0, 90.0) / 90.0);
 
     /// <summary>
     /// How hot the sky is to an antenna that looks up, in kelvin: the Galaxy's noise, falling as the frequency to the power 2.75 from what it is at

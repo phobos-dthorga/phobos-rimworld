@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.182.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.183.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -175,6 +175,8 @@ figures are here.
   tracking beam or a satellite dish holds a geostationary satellite**, unless **How fast a data link runs** is on **One speed**.
 - **Ships passing overhead (0.182.0)**: hail a trade ship from your own station, with no comms console, and hear one coming up to 6 hours early with a tracking beam. With Biotech, children can ask the crew questions, once for each ship.
   **Trading needs a powered orbital trade beacon, and the early word somebody listening at a radio** ([the guide](../../docs/player-guide/radio.md#ships-passing-overhead-from-01820)).
+- **The big-dish satellite (0.183.0)**: the late game's satellite. **A plain UHF hand-held reaches it** from a third of the world, with nothing to point, in a caravan or at a camp in the open. About one launch in ten its dish
+  sticks for some days. A **flat satellite antenna** serves it from any vehicle with a dual-band radio ([the guide](../../docs/player-guide/radio.md#satellites-from-01010-no-dlc-needed)).
 - **The satellite dish and the bounce array (0.172.0)**: a 3 m dish, the strongest antenna on 70 cm, and four long beams on one mount for bouncing signals off things in orbit, on 2 m only.
 - **Satellites on the road (0.169.0 and 0.170.0)**: a satellite manpack, a satellite dome for vehicles and boats, and a hand-pointed beam for a hand-held. **The manpack and the beam
   work only at rest, and home needs a tracking beam to meet them at a geostationary satellite** ([the guide](../../docs/player-guide/radio.md#satellites-on-the-road-from-01690)).
@@ -225,6 +227,7 @@ figures are here.
 | Satellite manpack (0.170.0) | Machining table, 50 steel + 5 components, after software radio | 20 W on 70 cm, 7 kg; 12 dBi toward the sky, at rest only |
 | Hand-pointed beam (0.169.0) | Machining table, 20 steel, after local radio | 10 dBi toward the sky for a VHF or UHF hand-held, at rest and with both hands free |
 | Satellite dome (0.170.0) | Fitting, 40 steel + 4 components, after software radio | 9 dBi toward the sky for a vehicle's dual-band radio, on the move; 30 kg, 5 A; vehicles of 2,000 kg and up |
+| Flat satellite antenna (0.183.0) | Fitting, 15 steel + 2 components, after software radio | 3 dBi straight up for a vehicle's dual-band radio, on the move; 6 kg, 1 A; any vehicle. Too weak for an ordinary geostationary satellite |
 | Radio base station | Architect → D'thorga → Radio, 100 steel + 3 components | 2 × 2, needs power (60 W idle, more while in use), both bands, built-in whip, 25 W |
 | Coax feedline | Architect → D'thorga → Radio, 2 steel per cell | Laid like power conduit, from the station to an antenna. Runs under walls |
 | Low-loss coax (0.157.0) | Architect → D'thorga → Radio, 4 steel per cell | 4.8 dB per 100 m at 146 MHz. Lay it straight over old coax |
@@ -338,7 +341,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Show a solar flare's reach on the world map | During a solar flare, amber rings over the sunlit half of the planet, where HF is blacked out | Off |
 | Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. | On |
 | Time for a satellite to go round the planet | How long each of your satellites takes for one lap: 1½ hours as in real life (passes of about ten minutes), 3, 6 or 12 hours. Longer laps give longer passes | 6 hours |
-| Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. Off: satellites never age | On |
+| Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. A big dish may stick for some days after launch. Off: satellites never age, and dishes open at once | On |
 | How fast a data link runs | How the link sheet's data speeds are worked out: **as clear as the signal is** (smoothly, by Shannon's limit less what a modem falls short of it), **in steps** (each modem shifts between a few speeds), or **one speed** (a link carries data at it, or none). The first also covers picture swaps, other colonies' radar pictures, remote guns' cameras and, from 0.177.0, speech by the words that get through, faint lines included; the other two leave those simple | As clear as the signal is |
 | DX expeditions a year | How often a radio expedition goes on the air from a far place for a few days, announced by a letter days ahead: none, 1, 2 or 4 a year | 1 |
 | Contest weekends a year | How often a radio contest runs, announced a few days ahead: none, 2, 4 or 8 a year | 4 |

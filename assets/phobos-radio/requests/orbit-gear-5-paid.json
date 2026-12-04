@@ -1,0 +1,27 @@
+[
+ {
+  "name": "sat-big-item",
+  "title": "Big-dish satellite, packed (PhobosRadio_SatelliteBigDish)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteGeo.png",
+    "role": "our approved geostationary satellite on its cradle, the owner's pick: match its camera, cradle, outline weight, shading and finish; draw a LONGER, DIFFERENT satellite, with a folded umbrella dish in place of the round one"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_SatelliteBigDish, the big-antenna geostationary satellite ready for launch (docs/development/radio-orbit-gear.md, SG12)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteBigDish.png",
+   "size": "an item drawn at about 1.9 cells; requested at 1024",
+   "why": "an item lying in stockpiles, so the paid service; approved by the owner on 4 Dec 2026 (\"Go ahead with the big satellite, picture included!\"), about US$0.12 for two tries"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite for a very large communications satellite packed for launch, seen from directly above. Image 1 is our approved geostationary satellite on its cradle: match its camera, cradle, outline weight, shading and finish, but draw a LONGER, DIFFERENT satellite.\n\nSquare canvas. The object stands upright on the canvas, longer than it is wide, and fills about 90 percent of the canvas height, centred, on a plain pure white background. Seen from above, from the top of the canvas to the bottom: the upper half is a huge dish antenna folded shut like a closed umbrella, a long tapering bundle of about ten slim dark grey ribs lying side by side with pleated pale gold mesh tucked between them, held closed by two orange straps, its narrow tip at the top. Below it a square satellite body wrapped in crinkled gold foil with a white panel and a small round sensor on it. Long folded dark blue solar panel wings are packed flat along both sides of the body, and a small round engine nozzle is at the bottom end. All of it is strapped onto a long olive-grey steel transport cradle with six lifting eyes, whose rails show along both sides.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No open dish, no text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ }
+]

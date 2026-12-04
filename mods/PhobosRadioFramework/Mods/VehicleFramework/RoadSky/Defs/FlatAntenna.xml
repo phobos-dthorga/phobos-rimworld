@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The flat satellite antenna (Radio 0.183.0; docs/development/radio-orbit-gear.md, with SG12): for vehicles too small for the satellite dome, on the same
+       mount. It lies flat and is never turned, so it hears less the lower its satellite stands: 3 dBi straight up, about -1 at 45 degrees and -3 at 20, after a
+       real one for vehicles on the move (the record's S6), within 0.6 dB. By the same sums it falls short of the first geostationary satellite and holds the
+       big-dish one. Read by Phobos.Radio.Vehicles.SatelliteDome.
+
+       Authored, for the owner to revise: 3 dB of noise figure in its receiving amplifier, 1 A at 12 V for that, 6 kg, cost, work, skill and research. No least
+       weight of vehicle. Not yet tested in game. -->
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_SatelliteFlat</defName>
+    <iconPath>Phobos/Radio/Fittings/SatelliteFlat</iconPath>
+    <label>flat satellite antenna</label>
+    <description>A flat antenna half a metre across that lies on the vehicle and looks straight up. It has no motors, weighs little and fits any vehicle. It serves the vehicle's dual-band radio and does nothing without one. With it the vehicle calls through a big-dish satellite at any hour and on the move, and hears low satellites better as they pass overhead. It is too weak for an ordinary geostationary satellite, which needs the satellite dome. It draws a little on the battery.</description>
+    <roles><li>SatelliteDomeMount</li></roles>
+    <materials><Steel>15</Steel><ComponentIndustrial>2</ComponentIndustrial></materials>
+    <kilograms>6</kilograms>
+    <work>1000</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>4</minSkill>
+    <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+    <grants><li>RadioSatelliteDome</li></grants>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.SkyGearExtension">
+        <gainDbi>3</gainDbi>
+        <circular>true</circular>
+        <noiseFigureDb>3</noiseFigureDb>
+        <edgeLossDb>8</edgeLossDb>
+      </li>
+      <!-- Drawn where the dome is on each vehicle the dome has a place on; any other vehicle has it where the Framework puts it. -->
+      <li Class="Phobos.VehicleSystems.PhobosFittingPictureExtension">
+        <look>
+          <graphicData>
+            <texPath>Phobos/Radio/Fittings/SatelliteFlat</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(0.55, 0.55)</drawSize>
+            <shaderType>Cutout</shaderType>
+            <layer>4</layer>
+          </graphicData>
+        </look>
+        <placesOf>PhobosFitting_SatelliteDome</placesOf>
+      </li>
+    </modExtensions>
+    <loads>
+      <li>
+        <!-- A receiving amplifier: about 12 W, 1 A at 12 V (authored), the same watts on a 24 V vehicle. Shed early, as the dome is. -->
+        <name>satelliteFlat</name>
+        <label>flat satellite antenna</label>
+        <description>The flat satellite antenna's receiving amplifier. With power, the dual-band radio reaches satellites on the move.</description>
+        <amps>1</amps>
+        <shedOrder>3</shedOrder>
+        <iconPath>Phobos/Radio/Fittings/SatelliteFlat</iconPath>
+        <ampsInputs>
+          <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
+        </ampsInputs>
+      </li>
+    </loads>
+    <feed>
+      <load>satelliteFlat</load>
+    </feed>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+</Defs>

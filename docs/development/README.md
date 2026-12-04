@@ -212,7 +212,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Contests and DX expeditions](radio-contests-and-expeditions.md) (1 Dec 2026): the owner's five cards; DX expeditions (0.118.0) and contests (0.119.0) built.
 - [HF station upgrades, new antennas and three more bands](radio-hf-upgrades.md) (30 Nov 2026): the owner's 12 cards; slice A built (0.86.0), B to G designed.
 - [Radio to orbit and satellites](radio-orbit-and-satellites.md) (30 Nov 2026): links to orbit (0.100.0), satellites and crosslinks (0.101.0).
-- [Talking to orbit: gear](radio-orbit-gear.md) (3 Dec 2026): sky antennas, sets, satellites. Slices 1 to 4 built (0.163.0 to 0.182.0), untested.
+- [Talking to orbit: gear](radio-orbit-gear.md) (3 Dec 2026): sky antennas, sets, satellites. All five slices built (0.163.0 to 0.183.0), untested.
 - [The radio's upgrades, reassessed](radio-upgrades-review.md) (3 Dec 2026): 34 upgrades. Slices 1 and 2 built (0.164.0, 0.167.0), untested.
 - [HF in vehicles](radio-vehicle-hf.md) (30 Nov 2026): the owner's 4 cards; sets, antennas and bays built (Radio 0.90.0), slice 2 designed.
 - [Radio stations](radio-stations.md) (24 Nov 2026): the radio desk, a radio terminal and amplifier, and upgrades. Partly built.

@@ -472,6 +472,16 @@
       "hailed from a hand-held": [{"key": "radio.ship-hailed", "variant": "handheld"}]
     }},
     "1207": [{"key": "radio.ship-card"}],
+    "1210": {"parts": {
+      "the big-dish satellite launched": [{"key": "radio.satellite-kind", "variant": "bigDish"}],
+      "a plain hand-held gets home by it": [{"key": "radio.sky-road", "variant": "handheld"}]
+    }},
+    "1211": [{"key": "radio.sky-standing", "variant": "handheld"}],
+    "1212": {"parts": {
+      "the dish stuck": [{"key": "radio.satellite-dish", "variant": "stuck", "expect": {"days": "3..15"}}],
+      "the dish opened": [{"key": "radio.satellite-dish", "variant": "opened"}]
+    }},
+    "1213": [{"key": "radio.sky-road", "variant": "flat"}],
     "1208": {"parts": {
       "a child asks alone": [{"key": "radio.ship-talk", "variant": "alone"}],
       "others listen": [{"key": "radio.ship-talk", "variant": "together", "expect": {"listeners": ">= 1"}}]

@@ -173,8 +173,9 @@ public class CompPhobosCrossBand : ThingComp
     {
         if (parent is not VehiclePawn vehicle || !vehicle.Spawned) return null;
         bool radio = CrossBand.Fitted(vehicle);
-        // Radio 0.169.0 (SG7): its satellite dome, or the one thing it waits for.
-        string? dome = SatelliteDome.On(vehicle) == null ? null : (radio ? "PhobosRadioSky_DomeWorks" : "PhobosRadioSky_DomeNeedsRadio").Translate().Resolve();
+        // Radio 0.169.0 (SG7): its satellite dome, or since 0.183.0 its flat antenna, or the one thing it waits for.
+        string? dome = SatelliteDome.Fitted(vehicle) is not { } up ? null
+            : (radio ? "PhobosRadioSky_DomeWorks" : "PhobosRadioSky_DomeNeedsRadio").Translate(up.Fitting.LabelCap.Named("ANTENNA")).Resolve();
         if (!radio) return dome;
         var serving = CrossBand.Serving(vehicle).Select(p => p.LabelShort).ToList();
         if (serving.Count == 0) return dome;

@@ -88,7 +88,7 @@ public class DataWayRuleTests
         HashSet<string> List(XElement defs, string name, string list) =>
             ShippedDefs.Def(defs, name).Element("comps")!.Element("li")!.Element(list)!.Elements("li").Select(li => li.Value).ToHashSet();
         XElement ground = ShippedDefs.Load("Common", "Defs", "Radio", "Relays.xml"), satellites = ShippedDefs.Load("Common", "Defs", "Satellites.xml");
-        foreach (string mail in new[] { "PhobosRadio_SatelliteMailRadio", "PhobosRadio_SatelliteMailRadioGeo" })
+        foreach (string mail in new[] { "PhobosRadio_SatelliteMailRadio", "PhobosRadio_SatelliteMailRadioGeo", "PhobosRadio_SatelliteMailRadioBigDish" })
             foreach (string list in new[] { "bands", "modems" })
                 Assert.Subset(List(ground, "PhobosRadio_GroundStationUnit", list), List(satellites, mail, list));
     }
