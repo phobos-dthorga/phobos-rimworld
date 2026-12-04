@@ -482,7 +482,7 @@ public class CompPhobosVehicleHf : ThingComp
         return "PhobosRadioVehicleHf_Inspect".Translate(named, VehicleHf.AntennaOf(vehicle)!.label.Named("ANTENNA")).Resolve();
     }
 
-    /// <summary>Calls to other factions by whoever is aboard, through its HF set or dual-band radio (Radio 0.139.0, RV6).</summary>
+    /// <summary>Calls to other factions by whoever is aboard, through its HF set or voice radios (Radio 0.139.0, RV6).</summary>
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;

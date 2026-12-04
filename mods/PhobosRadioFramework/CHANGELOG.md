@@ -24,6 +24,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.196.1] - 2026-12-04 - Draft
+
+A vehicle's radio is there to see and to use, or says it is gone. Not yet tested in game (rows 1533 to 1535). **No setting is new or changed.**
+
+### Fixed
+
+- **An aircraft over a map calls factions on its aviation radio, and a boat on its marine radio**, as they already did on the road and in flight. Until now only a dual-band radio or an HF set gave a vehicle on a map its Call a faction button. Few towns have those bands, so a dual-band radio still reaches more of them.
+- **A vehicle that came with a radio and has none now says so**: Call a faction is there with people aboard, greyed out, saying its radio is gone, and its Comms system shows an amber "radio: missing". A civilian truck that never had one shows neither.
+
+### Dependencies
+
+- With Vehicle Framework, needs D'thorga Framework 0.444.0 or later.
+
 ## [0.196.0] - 2026-12-04 - Draft
 
 Radio mail, slice 5 of 6: the world writes to you, on the owner's word. Every figure is authored, and every line of the letters is ours. Not yet tested in game (rows 1491 to 1506). **One setting is new: Strangers write to you, on.**

@@ -16,10 +16,10 @@
       <li>
         <name>commsRadio</name>
         <label>radio</label>
-        <description>Whether the vehicle carries a radio that works: none fitted, fitted but dead (no power, or its bay shot away), or working.</description>
+        <description>Whether the vehicle carries a radio that works: none fitted, fitted but dead (no power, or its bay shot away), working, or missing: the vehicle left the factory with one and has none now.</description>
         <unit>Plain</unit>
         <min>0</min>
-        <max>2</max>
+        <max>3</max>
         <derivedFrom>
           <li Class="Phobos.VehicleSystems.Input_Comms">
             <reading>Radio</reading>
@@ -38,7 +38,14 @@
           </li>
           <li>
             <from>1.5</from>
+            <to>2.5</to>
             <label>working</label>
+          </li>
+          <!-- Radio 0.196.1 (the owner's Mongoose, 4 Dec 2026): a radio lost in a fight was never mentioned again. -->
+          <li>
+            <from>2.5</from>
+            <label>missing</label>
+            <notable>true</notable>
           </li>
         </stages>
       </li>

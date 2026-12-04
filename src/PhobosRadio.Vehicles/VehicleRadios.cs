@@ -168,6 +168,18 @@ public static class VehicleRadios
     /// net it stands by, its links worked out and shown on its Comms system; only the kit's radio can be driven from a station.
     /// </summary>
     public static bool OnNet(VehiclePawn vehicle) => Fitted(vehicle) || AviationFitted(vehicle) || MarineFitted(vehicle);
+
+    /// <summary>What every radio fitting grants: the kit's, the dual-band, the aviation, the marine and the HF sets.</summary>
+    internal static readonly string[] Grants = { KitGrant, CrossBand.Grant, AviationGrant, MarineGrant, VehicleHf.Grant };
+
+    /// <summary>Whether this vehicle carries any radio, working or not.</summary>
+    internal static bool CarriesAny(VehiclePawn vehicle) =>
+        Fitted(vehicle) || vehicle.GetComp<CompPhobosVehicleSystems>() is { } systems && System.Array.Exists(Grants, systems.Fittings.Carries);
+
+    /// <summary>Whether this vehicle left the factory with a radio and carries none now (Radio 0.196.1).</summary>
+    internal static bool Missing(VehiclePawn vehicle) =>
+        !CarriesAny(vehicle) && vehicle.GetComp<CompPhobosVehicleSystems>() is { } systems && systems.Fittings.FactoryGave(Grants);
+
     /// <summary>What the remote control kit fitting grants (Radio 0.15.0; RemoteControlKit.xml).</summary>
     public const string KitGrant = "RemoteControl";
     /// <summary>The load's name, kept so other authors' C# still compiles (the owner's card of 28 Nov 2026, "Unread feed"): the fitting's feed now says what powers it.</summary>
@@ -261,18 +273,18 @@ public static class VehicleRadios
 /// </summary>
 public sealed class RadioComms : IVehicleCommsSource
 {
-    private static readonly string[] Radios = { VehicleRadios.KitGrant, CrossBand.Grant, VehicleRadios.AviationGrant, VehicleRadios.MarineGrant, VehicleHf.Grant };
-
     public CommsRadio RadioOf(VehiclePawn vehicle)
     {
         if (vehicle.GetComp<CompPhobosVehicleSystems>() is not { } systems) return CommsRadio.None;
         var carried = false;
-        foreach (var grant in Radios)
+        foreach (var grant in VehicleRadios.Grants)
         {
             if (Feeds.Works(systems, grant)) return CommsRadio.Working;
             carried |= systems.Fittings.Carries(grant);
         }
-        return carried || VehicleRadios.Fitted(vehicle) ? CommsRadio.Dead : CommsRadio.None;
+        if (carried || VehicleRadios.Fitted(vehicle)) return CommsRadio.Dead;
+        // Radio 0.196.1: gone from a vehicle that left the factory with one (its bay was shot away, or it was taken off): worth an amber light.
+        return systems.Fittings.FactoryGave(VehicleRadios.Grants) ? CommsRadio.Missing : CommsRadio.None;
     }
 
     public CommsLink LinkOf(VehiclePawn vehicle)

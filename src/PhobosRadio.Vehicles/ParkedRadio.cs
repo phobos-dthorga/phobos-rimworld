@@ -12,8 +12,9 @@ namespace Phobos.Radio.Vehicles;
 
 /// <summary>
 /// A vehicle standing on a map as a small radio station (Radio 0.139.0; docs/development/radio-everywhere.md, RV6; the owner's card of 2 Dec 2026,
-/// "Aboard and beside it"): whoever is aboard, or a colonist who walks up to it, calls other factions through its HF set or its dual-band radio, at
-/// home as anywhere. The vehicle's own battery powers it, so it works in a power cut. It is no station: nobody listens to it, it carries no
+/// "Aboard and beside it"): whoever is aboard, or a colonist who walks up to it, calls other factions through its HF set or any of its voice radios, at
+/// home as anywhere. Since Radio 0.196.1 those are every voice radio, an aircraft's aviation and a boat's marine radio among them, as on the road and in
+/// flight (the owner's report of 4 Dec 2026: a Mongoose over a map had no radio button; agent choice, where the card had named the two). The vehicle's own battery powers it, so it works in a power cut. It is no station: nobody listens to it, it carries no
 /// hand-held's call for this, and no regular call is agreed over it.
 /// <para>Cost: the button, a look at two fittings and the people aboard while the vehicle is selected; the search, only once a menu is opened, kept
 /// as a convoy's is.</para>
@@ -21,19 +22,19 @@ namespace Phobos.Radio.Vehicles;
 public static class ParkedRadio
 {
     /// <summary>What a vehicle's searches keep their answers under: another map, set, antenna or a vehicle that has stopped is asked afresh.</summary>
-    sealed record Origin(VehiclePawn Vehicle, Map Map, VehicleHfSetDef? Set, VehicleHfAntennaDef? Antenna, bool DualBand, SkyGear? Dome, bool Moving);
+    sealed record Origin(VehiclePawn Vehicle, Map Map, VehicleHfSetDef? Set, VehicleHfAntennaDef? Antenna, int Voices, SkyGear? Dome, bool Moving);
 
     /// <summary>Whether this vehicle carries a radio that calls factions from where it stands, working or not.</summary>
     public static bool Offered(VehiclePawn vehicle) =>
         vehicle is { Spawned: true } && vehicle.Faction == Faction.OfPlayer
-        && (VehicleHf.Carries(vehicle) || vehicle.GetComp<CompPhobosVehicleSystems>() is { } systems && systems.Fittings.Carries(CrossBand.Grant));
+        && (VehicleHf.Carries(vehicle) || VehicleRadios.CarriesAny(vehicle));
 
-    /// <summary>Its dual-band radio and its HF set as ends, each that works now, the HF set with nobody aboard too: whoever calls is at its key.</summary>
+    /// <summary>Its voice radios and its HF set as ends, each that works now, the HF set with nobody aboard too: whoever calls is at its key.</summary>
     public static List<RelayNode> Ends(VehiclePawn vehicle)
     {
         var ends = new List<RelayNode>();
         if (!vehicle.Spawned) return ends;
-        if (CrossBand.Fitted(vehicle) && CrossBand.Voice is { } voice)
+        foreach (CompRadio voice in VehicleVoice.Of(vehicle))
             ends.Add(new RelayNode(VehicleVoice.EndOf(vehicle, voice), vehicle.Map.Tile, vehicle.LabelShort, vehicle, SiteMetres: RelayNode.SiteOf(vehicle.Map.Tile)));
         if (VehicleHf.StandingNode(vehicle) is { } hf) ends.Add(hf);
         return ends;
@@ -48,16 +49,23 @@ public static class ParkedRadio
     static CallSite Site(CallFrom from, VehiclePawn vehicle, IEnumerable<Pawn> people)
     {
         VehicleHfSetDef? set = VehicleHf.SetOf(vehicle);
-        var origin = new Origin(vehicle, vehicle.Map, set, set == null ? null : VehicleHf.AntennaOf(vehicle), CrossBand.Fitted(vehicle), SatelliteDome.On(vehicle),
+        var origin = new Origin(vehicle, vehicle.Map, set, set == null ? null : VehicleHf.AntennaOf(vehicle), Voices(vehicle), SatelliteDome.On(vehicle),
             VehicleHf.Moving(vehicle));
         return new CallSite(from, origin, vehicle.Map.Tile, vehicle, () => Ends(vehicle), people) { Home = vehicle.Map.IsPlayerHome ? vehicle.Map : null };
     }
 
-    /// <summary>The vehicle's button, while somebody aboard could call: the same as a convoy's. Null with no such radio, or nobody aboard.</summary>
+    /// <summary>Which voice radios work now, as bits: the kit's, the dual-band, the aviation and the marine.</summary>
+    static int Voices(VehiclePawn vehicle) => (VehicleRadios.Fitted(vehicle) ? 1 : 0) | (CrossBand.Fitted(vehicle) ? 2 : 0)
+        | (VehicleRadios.AviationFitted(vehicle) ? 4 : 0) | (VehicleRadios.MarineFitted(vehicle) ? 8 : 0);
+
+    /// <summary>The vehicle's button, while somebody aboard could call: the same as a convoy's. Null with nobody aboard, or no radio; a vehicle that
+    /// left the factory with a radio and has none now shows it greyed out, saying so (Radio 0.196.1).</summary>
     public static Gizmo? Button(VehiclePawn vehicle)
     {
-        if (!Offered(vehicle) || !vehicle.AllPawnsAboard.Any(VehicleHf.Able)) return null;
+        bool missing = vehicle is { Spawned: true } && vehicle.Faction == Faction.OfPlayer && VehicleRadios.Missing(vehicle);
+        if (!missing && !Offered(vehicle) || !vehicle.AllPawnsAboard.Any(VehicleHf.Able)) return null;
         Gizmo button = AwayCalls.Button(Aboard(vehicle));
+        if (missing && button is Command gone) gone.Disable("PhobosRadioParked_Missing".Translate().Resolve());
         // Several vehicles selected: each has its own list, so the buttons are not made one.
         if (button is Command command) command.groupable = false;
         return button;
@@ -73,7 +81,7 @@ public static class ParkedRadioDefOf
 }
 
 /// <summary>
-/// The right-click order on a vehicle with an HF set or a dual-band radio (Radio 0.139.0, RV6): the factions it reaches, each a job for the selected
+/// The right-click order on a vehicle with a radio (Radio 0.139.0, RV6): the factions it reaches, each a job for the selected
 /// colonist. Nothing is searched until the order is clicked. Presentation only.
 /// </summary>
 public class FloatMenuOptionProvider_PhobosCallAtVehicle : FloatMenuOptionProvider

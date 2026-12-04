@@ -294,7 +294,6 @@
           <label>dispenser racks</label>
           <health>15</health>
           <hitWeight>0.08</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine1</cellsOf>
         </add>
       </li>

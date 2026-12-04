@@ -178,7 +178,6 @@
           <label>auxiliary tank cradle</label>
           <health>30</health>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>6</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -372,7 +371,6 @@
           <health>20</health>
           <depth>Internal</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -404,7 +402,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -421,7 +418,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>
@@ -452,7 +448,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -468,7 +463,6 @@
           <health>10</health>
           <depth>Internal</depth>
           <hitWeight>0.03</hitWeight>
-          <hitWeightCE>1</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -484,7 +478,6 @@
           <health>20</health>
           <depth>Internal</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -499,7 +492,6 @@
           <health>25</health>
           <depth>Internal</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -516,7 +508,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -529,7 +520,6 @@
           <health>10</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -542,7 +532,6 @@
           <health>25</health>
           <depth>Internal</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -558,7 +547,6 @@
           <health>20</health>
           <depth>External</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -571,7 +559,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.08</hitWeight>
-          <hitWeightCE>3</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -589,7 +576,6 @@
           <health>30</health>
           <depth>External</depth>
           <hitWeight>0.12</hitWeight>
-          <hitWeightCE>5</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -604,7 +590,6 @@
           <health>25</health>
           <depth>External</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>5</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -620,7 +605,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>
@@ -1035,7 +1019,6 @@
           <health>25</health>
           <depth>Internal</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1572,7 +1555,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1590,7 +1572,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>
@@ -1621,7 +1602,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1636,7 +1616,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1841,7 +1820,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.08</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1857,7 +1835,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.08</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1869,7 +1846,6 @@
           <label>sensor station</label>
           <health>20</health>
           <hitWeight>0.08</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1888,7 +1864,6 @@
           <health>20</health>
           <depth>Internal</depth>
           <hitWeight>0.08</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1903,7 +1878,6 @@
           <health>30</health>
           <depth>External</depth>
           <hitWeight>0.08</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1917,7 +1891,6 @@
           <label>ferry tank tie-downs</label>
           <health>25</health>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>6</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1933,7 +1906,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.08</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1980,7 +1952,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -1994,7 +1965,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -2011,7 +1981,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>
@@ -2040,7 +2009,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.05</hitWeight>
-          <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
@@ -2072,7 +2040,6 @@
           <health>10</health>
           <depth>External</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>5</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>
@@ -2090,7 +2057,6 @@
           <health>20</health>
           <depth>External</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>5</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>

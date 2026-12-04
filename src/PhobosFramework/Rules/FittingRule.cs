@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Phobos.Framework.Rules;
 
@@ -8,6 +9,29 @@ namespace Phobos.Framework.Rules;
 /// </summary>
 public static class FittingRule
 {
+    /// <summary>
+    /// Which fitting a vehicle's logbook last says was put on a part (Framework 0.444.0: the radios a wrong hit weight cost), read from the
+    /// latest entry back: its index in <paramref name="fitted"/>, <see cref="TakenOff"/> when the last thing done was taking one off, or
+    /// <see cref="NotLogged"/>. Each text is how an entry of that work begins; the two lists go together, a fitting to a place.
+    /// </summary>
+    public static int LastLogged(IReadOnlyList<string> entries, IReadOnlyList<string> fitted, IReadOnlyList<string> removed)
+    {
+        for (int i = entries.Count - 1; i >= 0; i--)
+        {
+            string entry = entries[i];
+            if (string.IsNullOrEmpty(entry)) continue;
+            for (int f = 0; f < fitted.Count; f++)
+            {
+                if (entry.StartsWith(removed[f], StringComparison.Ordinal)) return TakenOff;
+                if (entry.StartsWith(fitted[f], StringComparison.Ordinal)) return f;
+            }
+        }
+        return NotLogged;
+    }
+
+    public const int NotLogged = -1;
+    public const int TakenOff = -2;
+
     /// <summary>The factor one fitted part gives, among this many parts of its role.</summary>
     public static double PartShare(double factor, int partsOfRole)
     {

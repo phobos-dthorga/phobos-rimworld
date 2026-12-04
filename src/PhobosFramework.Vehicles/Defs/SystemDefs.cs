@@ -503,7 +503,8 @@ public class PartToAdd
     public int health = 20;
     public VehicleComponent.VehiclePartDepth depth = VehicleComponent.VehiclePartDepth.Internal;
     public float hitWeight = 0.3f;
-    /// <summary>The hit weight under Combat Extended, which sorts the other way (a smaller weight is hit more); NaN inverts hitWeight.</summary>
+    /// <summary>The hit weight under Combat Extended, which sorts the other way (a smaller weight is hit more); NaN inverts hitWeight.
+    /// Leave it out unless the part is to be hit less under Combat Extended: one under the inverse makes a rarely hit part a favourite (Framework 0.444.0).</summary>
     public float hitWeightCE = float.NaN;
     public float efficiencyWeight = 1f;
     public List<IntVec2>? cells;

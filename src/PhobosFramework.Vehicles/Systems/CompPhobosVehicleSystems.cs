@@ -844,6 +844,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (Usable) Fittings.GiveForRetiredUpgrades();
         // Framework 0.356.0: what it left the factory with (a radio on aircraft, military vehicles and boats), once per fitting.
         if (Usable) Fittings.GiveFactoryFittings();
+        // Framework 0.444.0: what a wrong hit weight cost a vehicle in an older save, given back once.
+        if (Usable) Fittings.ReturnLostFittings();
         // Raiders arrive with the journey behind them (Framework 0.192.0, EM5): set once, on another faction's first spawn.
         if (!respawningAfterLoad) RaidFuel.SetOnArrival(this);
         powertrain?.ForgetGround();

@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (4 Dec 2026):** design only. **Nothing is built.** The owner's three answers are in (4 Dec 2026, [below](#the-owners-answers)), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (4 Dec 2026):** design only. **Nothing is built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -14,7 +14,8 @@ approaching completely new territory." [O]
 - **The idea in one line** [A]: **you know the world only through what you have built to hear and see it.** A war is tracks crossing on your scope, then a town you used to talk to that does not answer.
 - **Each town would have radios of its own mix** [O]. Today every town of one kind has the same.
 - **Towns have a kind and a size already, in the owner's game** [O, C]: "metropolis", "large town", "modern village", "vicus". All of them come from one mod, Custom Base Framework. We read it where it is installed, and have sizes of our own where it is not.
-- **Towns change hands by default where a mod does that** [O], and keep their radio, their voices and your fans. **Wiped off the map is strictly off** [O] in anything of ours.
+- **Towns change hands by default where a mod does that** [O], and keep their radio, their voices and your fans. **Nothing of ours ever wipes a town off the map, not even a nuclear strike** [O]: it would cheat the player.
+- **A nuked town stays, too** [O, seen in play]: it usually passes to the owner's side or an ally's, with the ground polluted and radioactive. [Why, in the code](#what-becomes-of-a-beaten-or-a-nuked-town).
 - **The radar is ready for other factions' aircraft.** The sky is empty because nobody sends any.
 - **Missiles between factions are there with the ballistic missile mod, but only in a nuclear war at its default settings**, which are the owner's today. So a small, ordinary crossfire would be new.
 - **Your storyteller sets the pace** [O]. Nothing here is a second storyteller.
@@ -36,7 +37,7 @@ approaching completely new territory." [O]
 
 **InterRim Ballistic Missile**, read in its 1.6 build of 18 Oct 2026:
 
-- **Strategic strikes pick any faction with the means, and a town of one of *its* enemies**, the player's or not. The town is destroyed, and a letter says who did it.
+- **Strategic strikes pick any faction with the means, and a town of one of *its* enemies**, the player's or not, and a letter says who did it. What becomes of the town is [below](#what-becomes-of-a-beaten-or-a-nuked-town).
 - **At the mod's defaults these happen only in its nuclear war** (`strategicMissilesOnlyInNuclearWar` is on). The owner plays with every setting of it at its default (read 4 Dec 2026).
 - **It keeps its own time**, not the storyteller's: it looks once a day in peace and every hour in war, after 60 days, and only for a rich colony.
 - **Our radar already takes in every other faction's missile**, and tells that mod what it sees, so its own "missile passing by" alert should work from our radar too. Not seen in game.
@@ -44,7 +45,20 @@ approaching completely new territory." [O]
 **RimPacts**, read in its build of 16 Nov 2026, keeps a list of which factions are at war with which. Crossfire can follow its real wars. Without it, the game's own "hostile to each other" decides. Two things in how it ends a battle matter here:
 
 - **A town taken is the same town with another owner**: it calls the game's own `SetFaction` on it, and the town keeps its number. So everything we keep for a town by that number goes on.
-- **It also razes towns, by chance**, after some battles, and then the town is gone. Its settings have no switch for that that was found. [Decision 4](#the-choices-still-open) asks what we do about it.
+- **It razes nothing in the owner's game.** Its rule is a chance of razing after a battle, and that chance is **nought in its strategy mode and in a World War**. The owner's world runs in strategy mode, and its list of razed places is empty (read in the save of 4 Dec 2026). "I've never seen
+  this happen, to be honest!" [O] Outside that mode it can raze: always when pirates win (with an exception in coalition wars), about a third of the time for others.
+
+### What becomes of a beaten or a nuked town
+
+The owner, 4 Dec 2026: "But it doesn't remove it from the map? If it's an enemy town, usually it converts over to either my faction or an allied one. There's a tonne of pollution and radiation, but yeah XD" **This is what is seen in play, and it corrected an earlier reading of the code in this record**, which said that a
+strategic strike removes the town.
+
+| When | What the code does [C] | What is left |
+| --- | --- | --- |
+| A strategic warhead arrives **while the town's map is open** | The missile mod plays the strike out on that map, and leaves the town itself alone | The town, with the ground polluted and (by [our own fallout](radiation-bursts.md#the-boomursh-repair-28-nov-2026)) radioactive |
+| The last defender on that map then falls, by the strike or by an assault | RimPacts steps in before the game's own defeat. **The player's client state takes the town**; in a World War, the fall is booked to the side that won | The same town, with a new owner |
+| The last defender falls, and there is neither a client state nor a World War | The game's own defeat | Ruins. Not what the owner sees |
+| A strategic warhead arrives **while no map is open** there | The missile mod removes the town. Read in its 1.6 build only, and **not seen in play** | To be looked at before the tie-in is written |
 
 ### Where "metropolis" and "vicus" come from [C]
 
@@ -127,7 +141,7 @@ So **traffic has to pass near you to be seen**. Flights are drawn for the region
 | LR11 | **Missiles and air strikes between enemies** [O]. You see the tracks: one goes up, one comes to meet it, one of them is gone | **Lets** a war nearby be watched. **Stops** peace on your map from meaning peace. **Changes** where you send a caravan this week. **Noticed by** the radar crew; everyone, if it is close enough to hear | Two or three light tracks for some minutes of play | Low to you. A setting, on |
 | LR12 | **Whose missiles they are.** With the missile mod, its own, when it fires them. Besides, small exchanges of **our own light tracks**, which never destroy a town and which only radar and radio notice [A] | **Stops** two wars being run side by side | A tie-in that reads, and one source of ours | None. **Both, by [the owner's answer](#the-owners-answers)** |
 | LR13 | **Then the radio tells you what it meant.** A town goes silent. A plea for medicine. People on the road. A boast from the other side. Nobody tells you everything, and two of them do not agree | **Lets** the player piece it together. **Changes** goodwill on both sides by whom you help. **Noticed by** friends in both places | Letters and calls, with what we have | None |
-| LR14 | **A fate for towns.** Hurt, silent, mending. In our own events **a town is never wiped off the map** [O], unless the player says so. Our events do not hand a town to another owner either [A]: that comes from a mod that runs conquests, and LR30 follows it | **Lets** your help matter. **Changes** the map over years. **Noticed by** everybody who traded there | A small state for each town hurt | **High** where towns can be wiped out: friends, traders and partners go with them. **Its own setting, strictly off by default** [O]. Other mods' own rules: [decision 4](#the-choices-still-open) |
+| LR14 | **A fate for towns.** Hurt, silent, mending. In our own events **a town is never wiped off the map, not even by a nuclear strike** [O]. **A town struck by one** [A]: it is silent at once, its masts down; few are left, and they ask for medicine and clean water; its people on the roads can be heard, and some come to you; its ground stays poisoned for years, so flights go round it; and the first voice back on the air, weeks later, may be the new owner's. Our events do not hand a town to another owner either [A]: that comes from a mod that runs conquests, and LR30 follows it | **Lets** your help matter. **Changes** the map over years. **Noticed by** everybody who traded there | A small state for each town hurt | Low to moderate: a friend may be hurt or silent for a season, never gone with the town. **No setting wipes towns out** [A, from the owner's words: "I feel we're cheating players especially if we do that"]. Other mods' own rules are theirs |
 | LR15 | **Something falls near you**, rarely: a stage, a wreck, a dud. Salvage, and somebody who wants it back | **Lets** a far war leave a thing in your field. **Noticed by** the owner of the missile | The game's own falling wrecks | Moderate. Never on a building of yours [A]. A setting, on |
 
 ### D. In tune with the storyteller
@@ -198,13 +212,15 @@ Given on D'thorga Companion's Decisions page on 4 Dec 2026, with every option as
 | From the station's questions: which part comes first? | On the air, small (the agent's lean) · The studio at once · Tapes first · **The region's towns first** | **The region's towns first** → [the order](#an-order-of-slices) |
 | From the station's questions: what does one fan stand for? | **One person in a town** (the agent's lean) · A share of each town · Points | **One person in a town**, and: "I have a feeling this might be due to mods I have, but on my global map and when you enter the settlements too, you have things like the following: * Metropolis (industrial) * Modern village (industrial) * Vicus (VFE Classical) * Large Town (industrial) And so on and so forth. We should absolutely take advantage of this, even as a soft-dependency." → LR28 |
 
-## The choices still open
+### The question that was withdrawn
 
-On D'thorga Companion's **Decisions** page.
+Asked the same day, and taken back when the owner's play showed that its first half does not happen in their game.
 
-| | Question | The options | The agent's lean |
-| --- | --- | --- | --- |
-| 4 | Other mods wipe towns out by their own rules. RimPacts razes some after a battle, and the missile mod's strategic strikes destroy one. What do we do? | Leave them alone, and tell the story · A setting that turns RimPacts' razing into a change of hands · The same, and the missiles' strikes too | **The setting for RimPacts' razing, and it starts off**: it changes another author's balance, so the player should ask for it. A warhead on a town is a thing the player can see coming |
+| Question | Offered | What the owner said |
+| --- | --- | --- |
+| Other mods wipe out towns by their own rules. What should we do about it? | Leave them alone, and tell the story · A setting for RimPacts' razing, off (the agent's lean) · The same setting, on · A setting for razing and for missiles | "Like, not even strategic nukes wipe towns off the map. I feel we're cheating players especially if we do that." Then, on nukes and on razing, the words quoted [above](#what-becomes-of-a-beaten-or-a-nuked-town). → LR14, and **nothing to build against other mods** |
+
+If a town is ever seen to vanish in play, that is the time to ask again, with the case in hand.
 
 ## An order of slices
 
@@ -249,6 +265,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 
 - **Every figure is the agent's** and stands for revising in play.
 - **The missile mod was read in its 1.6 build** of October. The owner plays 1.7, where it runs without declaring it. Read it again before a tie-in.
+- **A strike on a town with no map open** has not been seen by the owner. By the missile mod's 1.6 code the town goes. If so, it is that mod's rule, and our radio would tell of it as any silence.
 - **RimPacts changes often.** Its list of wars is public in its code today, which is not a promise.
 - **Custom Base Framework's method was read in an older build** than the one installed; only its name was found in the new one. Keep the mod's files in the assembly archive when the tie-in is written.
 - **A town's kind may be drawn again** when its faction's level changes, or its owner. So the kind is asked for, and what is ours (savings, radios, fans) is kept by us. Fans above the people of a smaller town would leave slowly.
@@ -268,8 +285,8 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 ## Who chose what
 
 - **[O]** Being in tune with the storytellers; towns with mixes of their own; local aircraft traffic by the radar you have; missiles between enemies; the feel, and that it is wanted soon. From the answers: towns first; radios that change by events and by the player, with trade and gifts; crossfire from both sources; towns changing
-  hands by default and never wiped out by default; the kinds of towns the mods give, as a soft tie.
-- **[A]** A record of its own; every row's shape, figure and default; finding out by listening; what is in use never being cut; light tracks; beats as world incidents; the speculative rows; the order after the first slice; how many people each kind of town has; savings towards a radio; what becomes of a conquered town's voice; the question still open and its lean.
+  hands by default and never wiped out, not even by a nuclear strike; what becomes of a nuked town, as seen in play; the kinds of towns the mods give, as a soft tie.
+- **[A]** A record of its own; every row's shape, figure and default; finding out by listening; what is in use never being cut; light tracks; beats as world incidents; the speculative rows; the order after the first slice; how many people each kind of town has; savings towards a radio; what becomes of a conquered town's voice; what a nuked town is like on the air; no setting that wipes towns out.
 
 ## Commands to run again
 
@@ -280,5 +297,6 @@ python scripts/query-defs.py show IRBM_AIFactionStrategicMissileStrike
 python scripts/mod-settings.py --mod "*irbm*"
 python scripts/query-defs.py sql "SELECT def_name,label,load_folder FROM def_view WHERE wins AND def_type LIKE '%SettlementPlanDef'"
 python scripts/query-defs.py show CBF_Plan_Metropolis
+python scripts/query-patches.py who "SettlementDefeatUtility.IsDefeated"
 grep -rn "SettlementRadios\." src --include=*.cs
 ```

@@ -2,37 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "region-others-razing",
-      "asked": "2026-12-04",
-      "from": "docs/development/living-region.md, decision 4",
-      "question": "Other mods wipe out towns by their own rules. What should we do about it?",
-      "context": "You want towns to change hands by default, and being wiped off the map to be strictly off. Our own events will keep to that. But RimPacts razes some towns after a battle, by chance, and the missile mod's strategic strikes destroy the town they hit. Those are their authors' rules, and they happen in your game.",
-      "options": [
-        {
-          "id": "leave",
-          "label": "Leave them alone, and tell the story",
-          "detail": "The town is gone, and your radio tells you how you heard of it."
-        },
-        {
-          "id": "rimpacts",
-          "label": "A setting for RimPacts' razing",
-          "detail": "When it is on, a town RimPacts would raze changes hands instead. It starts off, and you can switch it on for your game."
-        },
-        {
-          "id": "rimpacts-on",
-          "label": "The same setting, and it starts on",
-          "detail": "Nobody's towns are razed by RimPacts unless they ask for it. It changes another author's balance for every player."
-        },
-        {
-          "id": "both",
-          "label": "A setting for razing and for missiles",
-          "detail": "Towns also survive strategic warheads, badly hurt and silent. A nuclear war would then end fewer towns."
-        }
-      ],
-      "lean": "rimpacts",
-      "why": "It gives you what you asked for with one switch, and does not change another author's rules for players who never asked."
-    },
-    {
       "id": "oth-sound",
       "asked": "2026-12-04",
       "from": "docs/development/radio-over-the-horizon.md, still open 1",

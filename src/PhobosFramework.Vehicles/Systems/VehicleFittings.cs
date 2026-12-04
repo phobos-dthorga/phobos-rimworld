@@ -147,6 +147,14 @@ public sealed class VehicleFittings
     List<string>? olderSaveGiven;
     /// <summary>The factory fittings this vehicle has been given, or found no room for, by Def name (Framework 0.356.0): each is given once.</summary>
     List<string> factoryGiven = new();
+    /// <summary>
+    /// Fittings lost with their parts (Framework 0.444.0; the owner's report of 4 Dec 2026: a Mongoose flew on for days with no radio at all):
+    /// each is ordered again once its part is whole, at its usual cost. The player's vehicles only.
+    /// </summary>
+    List<FittedPart> lost = new();
+    /// <summary>Whether what this vehicle lost before that record was looked for (<see cref="ReturnLostFittings"/>): true for one made in this
+    /// version, false for one loaded from a save with no entry for it.</summary>
+    bool lostSettled = true;
 
     Dictionary<VehicleStatDef, float>? statFactors;
     Dictionary<(string system, string name), float>? parameterFactors;
@@ -237,6 +245,9 @@ public sealed class VehicleFittings
         Scribe_Collections.Look(ref olderSaveGiven, "PhobosVehicleSystems_OlderSaveGiven", LookMode.Value);
         Scribe_Collections.Look(ref factoryGiven, "PhobosVehicleSystems_FactoryGiven", LookMode.Value);
         factoryGiven ??= new List<string>();
+        Scribe_Collections.Look(ref lost, "PhobosVehicleSystems_FitLost", LookMode.Deep);
+        lost ??= new List<FittedPart>();
+        Scribe_Values.Look(ref lostSettled, "PhobosVehicleSystems_FitLostSettled", false);
         // A save from before fittings existed has no entry for them, and the loader then leaves the lists null, not empty. The
         // stats are read before loading ends (Vehicle Framework spawns the vehicle first), so they are made whole in every mode,
         // never only at the end (0.40.0 left every vehicle unspawnable on an older save; 0.40.2).
@@ -249,6 +260,7 @@ public sealed class VehicleFittings
         // A Def another mod took away: the fitting goes with it, and the rest of the vehicle is untouched. Not left to the end of
         // loading: Vehicle Framework runs PostLoad, and with it our powertrain, before a comp's own last pass.
         fitted.RemoveAll(f => f == null || f.def == null || f.partKey.NullOrEmpty());
+        lost.RemoveAll(f => f == null || f.def == null || f.partKey.NullOrEmpty());
         tunes.RemoveAll(t => t == null);
         orders.RemoveAll(o => o == null || !o.Valid);
         statFactors = null;
@@ -261,6 +273,7 @@ public sealed class VehicleFittings
         foreach (GradedPart part in graded) comp.Vehicle.statHandler?.GetComponent(part.partKey)?.AddHealthModifiers.Remove(GradeHealthKey);
         graded.Clear();
         fitted.Clear();
+        lost.Clear();
         tunes.Clear();
         orders.Clear();
         DropDisplayCaches();
@@ -725,6 +738,11 @@ public sealed class VehicleFittings
         PhobosVehiclePartGradeDef grade = GradeOf(part.props.key);
         return grade.holdsFitting ? null : "PhobosVehicleSystems_FitGradeHoldsNone".Translate(grade.label.Named("GRADE")).Resolve();
     }
+
+    /// <summary>Whether this vehicle left the factory with a fitting granting any of these, still on it or not (Framework 0.444.0): what the Comms
+    /// system reads to say a radio is missing, not merely absent.</summary>
+    public bool FactoryGave(IEnumerable<string> grants) =>
+        factoryGiven.Any(name => DefDatabase<PhobosVehicleFittingDef>.GetNamedSilentFail(name) is { } def && def.grants.Any(grants.Contains));
 
     /// <summary>Whether this fitting is fitted on any part, working or not (its picture shows either way, as a destroyed part's would).</summary>
     public bool Has(PhobosVehicleFittingDef def) => fitted.Any(f => f.def == def);
@@ -1511,10 +1529,11 @@ public sealed class VehicleFittings
 
     // ---- What happens to them ----
 
-    /// <summary>A fitting is lost with its part (owner), and work ordered on that part goes with it. Both say so on a player's vehicle.</summary>
+    /// <summary>A fitting is lost with its part (owner), and work ordered on that part goes with it. Both say so on a player's vehicle, and the
+    /// fitting is ordered again once the part is whole (Framework 0.444.0).</summary>
     public void Sweep()
     {
-        if (fitted.Count == 0 && orders.Count == 0) return;
+        if (fitted.Count == 0 && orders.Count == 0 && lost.Count == 0) return;
         VehicleStatHandler? handler = comp.Vehicle.statHandler;
         if (handler == null) return;
         bool player = comp.Vehicle.Faction == Faction.OfPlayer;
@@ -1526,6 +1545,7 @@ public sealed class VehicleFittings
             if (player && part != null)
             {
                 TellLost(fitted[i].def!, part);
+                RememberLost(fitted[i].partKey, fitted[i].def!);
             }
             fitted.RemoveAt(i);
             changed = true;
@@ -1541,12 +1561,53 @@ public sealed class VehicleFittings
             if (player)
             {
                 VehicleNotices.Send("PhobosVehicleSystems_FitOrderLost".Translate(LabelOf(order).CapitalizeFirst().Named("WORK"), comp.Vehicle.LabelShort.Named("VEHICLE")), Where, MessageTypeDefOf.NegativeEvent);
+                if (order.fitting != null) RememberLost(order.partKey, order.fitting);
             }
             orders.RemoveAt(i);
             orderLost = true;
         }
         if (changed) Changed(FuelExcess.Lose);
         else if (orderLost) comp.Repairs.Invalidate();
+        if (lost.Count > 0) OrderLostAgain(handler, player);
+    }
+
+    void RememberLost(string partKey, PhobosVehicleFittingDef def)
+    {
+        lost.RemoveAll(l => l.partKey == partKey);
+        lost.Add(new FittedPart { partKey = partKey, def = def });
+    }
+
+    /// <summary>
+    /// Orders each lost fitting again once its part is whole, as the player would on the Fittings tab: the same materials, work and research, and
+    /// it can be cancelled there. One whose part now carries something else, or has work of its own ordered, is forgotten.
+    /// </summary>
+    void OrderLostAgain(VehicleStatHandler handler, bool player)
+    {
+        if (!player)
+        {
+            lost.Clear();
+            return;
+        }
+        List<string>? ordered = null;
+        for (int i = lost.Count - 1; i >= 0; i--)
+        {
+            string key = lost[i].partKey;
+            PhobosVehicleFittingDef def = lost[i].def!;
+            VehicleComponent? part = handler.GetComponent(key);
+            if (part is { Health: <= 0f }) continue;
+            if (part != null && FittedOn(key) == null && OrderOn(key) == null && PartKeysFor(def).Contains(key) && Suits(def) && GradeOf(key).holdsFitting)
+            {
+                if (Refusal(def, part) != null) continue;    // not researched yet, or another part of its set still broken: it waits
+                OrderFitting(part, def, quiet: true);
+                (ordered ??= new List<string>()).Add(def.label);
+            }
+            lost.RemoveAt(i);
+        }
+        if (ordered == null) return;
+        string fittings = ordered.ToCommaList(useAnd: true);
+        if (Seen.Wants("vehicles.lost-fitting-ordered", comp.Vehicle)) Seen.Note("vehicles.lost-fitting-ordered", comp.Vehicle, fittings);
+        VehicleNotices.Send("PhobosVehicleSystems_FitLostOrdered".Translate(comp.Vehicle.LabelShort.Named("VEHICLE"), fittings.Named("FITTINGS")).Resolve(),
+            Where, MessageTypeDefOf.NeutralEvent);
     }
 
     /// <summary>Where a message about this vehicle points: nowhere, while it is in a caravan or a garage.</summary>
@@ -1558,10 +1619,14 @@ public sealed class VehicleFittings
     /// <summary>A destroyed part mended somewhere no sweep saw it destroyed (a garage): the fitting went with the old one.</summary>
     public void LoseWith(VehicleComponent part)
     {
-        PhobosVehicleFittingDef? lost = FittedOn(part.props.key);
-        if (lost == null) return;
+        PhobosVehicleFittingDef? gone = FittedOn(part.props.key);
+        if (gone == null) return;
         fitted.RemoveAll(f => f.partKey == part.props.key);
-        if (comp.Vehicle.Faction == Faction.OfPlayer) TellLost(lost, part);
+        if (comp.Vehicle.Faction == Faction.OfPlayer)
+        {
+            TellLost(gone, part);
+            RememberLost(part.props.key, gone);
+        }
         Changed(FuelExcess.Lose);
     }
 
@@ -1601,6 +1666,56 @@ public sealed class VehicleFittings
             fitted.Add(new FittedPart { partKey = key, def = def });
             (given ??= new List<string>()).Add(def.label);
         }
+    }
+
+    /// <summary>
+    /// Gives a vehicle saved before Framework 0.444.0 back what our own mistake cost it, once and free: until then Combat Extended hit the small
+    /// bays (radios, pumps, racks) among the first parts inside, where they were meant to be hit rarely. For every such bay of ours that stands
+    /// empty: the fitting its logbook last says was put there, unless it was then taken off, or else the one it left the factory with. A bay still
+    /// broken gets it ordered once it is whole. The player's vehicles only. Runs at spawn and changes only this vehicle's lists.
+    /// <para>What it cannot know: a logbook keeps 200 entries, so a fitting put on or taken off before them is judged by the rest alone.</para>
+    /// </summary>
+    public void ReturnLostFittings()
+    {
+        if (lostSettled || !PartsReady()) return;
+        lostSettled = true;
+        VehicleStatHandler? handler = comp.Vehicle.statHandler;
+        if (comp.Vehicle.Faction != Faction.OfPlayer || handler == null) return;
+        List<string> entries = comp.Book.Entries.Where(entry => entry.def == VehicleStoryDefOf.PhobosLog_Repaired).Select(entry => entry.detail).ToList();
+        var returned = new List<string>();
+        foreach (string key in comp.Props.uncountedKeys.Where(comp.Props.addedKeys.Contains).ToList())
+        {
+            if (FittedOn(key) != null || OrderOn(key) != null || handler.GetComponent(key) is not { } part) continue;
+            PhobosVehicleFittingDef? def = LastOn(part, entries);
+            if (def == null) continue;
+            if (part.Health <= 0f)
+            {
+                RememberLost(key, def);
+                continue;
+            }
+            fitted.Add(new FittedPart { partKey = key, def = def });
+            returned.Add(def.label);
+        }
+        if (returned.Count == 0) return;
+        Changed();
+        string labels = returned.ToCommaList(useAnd: true);
+        if (Seen.Wants("vehicles.lost-fitting-returned", comp.Vehicle)) Seen.Note("vehicles.lost-fitting-returned", comp.Vehicle, labels);
+        VehicleNotices.Send("PhobosVehicleSystems_FitLostReturned".Translate(comp.Vehicle.LabelShort.Named("VEHICLE"), labels.Named("FITTINGS")).Resolve(),
+            Where, MessageTypeDefOf.PositiveEvent);
+    }
+
+    /// <summary>What this empty bay last carried, by the logbook, or by what the vehicle left the factory with; null with nothing to go on.</summary>
+    PhobosVehicleFittingDef? LastOn(VehicleComponent part, List<string> entries)
+    {
+        List<PhobosVehicleFittingDef> options = OptionsFor(part).Where(def => !def.matchedSet).ToList();
+        if (options.Count == 0) return null;
+        NamedArgument label = PartLabel(part.props.key).Named("PART");
+        int last = FittingRule.LastLogged(entries,
+            options.ConvertAll(def => "PhobosVehicleSystems_FitWork".Translate(def.label.Named("FITTING"), label).Resolve()),
+            options.ConvertAll(def => "PhobosVehicleSystems_FitRemoveWork".Translate(def.label.Named("FITTING"), label).Resolve()));
+        return last >= 0 ? options[last]
+            : last == FittingRule.TakenOff ? null
+            : options.FirstOrDefault(def => factoryGiven.Contains(def.defName) && !Has(def));
     }
 
     bool CountsAsMilitary(PhobosVehicleLoadoutDef loadout) => VehicleClasses.CountsAsMilitary(comp.Vehicle.VehicleDef, loadout);

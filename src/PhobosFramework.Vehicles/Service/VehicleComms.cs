@@ -2,12 +2,14 @@ using Vehicles;
 
 namespace Phobos.VehicleSystems;
 
-/// <summary>What a vehicle's radios read as on its Comms system: none fitted, fitted but dead (no power, its bay shot away), or working.</summary>
+/// <summary>What a vehicle's radios read as on its Comms system: none fitted, fitted but dead (no power, its bay shot away), working, or
+/// missing (Framework 0.444.0): none fitted on a vehicle that left the factory with one.</summary>
 public enum CommsRadio
 {
     None = 0,
     Dead = 1,
     Working = 2,
+    Missing = 3,
 }
 
 /// <summary>A vehicle's link home, as its Comms system reads it: no working radio, jammed, out of touch, faint, or in touch.</summary>

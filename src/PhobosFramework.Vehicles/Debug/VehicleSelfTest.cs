@@ -291,6 +291,15 @@ public static class VehicleSelfTest
             test.Skip("Replacing the destroyed part", "destroyed parts are set to mend for free");
         }
         part.SetHealth(part.MaxHealth);
+        if (comp.Vehicle.Faction == Faction.OfPlayer)
+        {
+            fittings.Sweep();
+            FitOrder? again = fittings.OrderOn(key);
+            test.Expect("A lost fitting is ordered again once its part is whole", again?.fitting == def);
+            if (again != null) fittings.Cancel(again);
+            fittings.Sweep();
+            test.Expect("A cancelled one is not ordered a second time", fittings.OrderOn(key) == null);
+        }
     }
 
     static void Tunes(SelfTest test, CompPhobosVehicleSystems comp, Pawn mechanic)
