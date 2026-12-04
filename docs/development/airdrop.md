@@ -326,6 +326,8 @@ at half. A raid's crew gains nothing from our markers.
 
 ### Allied supply drops
 
+**They are to move onto the shared core of [dispatches](faction-dispatches.md)** (4 Dec 2026; FD7): the same offer, price and goods, and for players without Vehicle Framework too.
+
 **Owner's cards: a comms console request, and the player chooses the kind.** An industrial-or-better ally (the game's own "must be an
 ally") offers **Request a supply drop** for 15 goodwill (military aid costs 25), once a day per faction **[A]**: food (survival packs, or
 pemmican from a lower-tech ally), medicine (industrial) or materials (steel and components), about 800 silver's worth **[A]**. Two to four

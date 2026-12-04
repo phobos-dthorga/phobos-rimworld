@@ -1,0 +1,186 @@
+# Dispatches: help and goods sent by another faction (4 Dec 2026)
+
+**Status (4 Dec 2026):** designed, with the owner's answers in; being built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. Of the rest, only what the order marks as built is in a mod.
+
+**Where it came from.** A colonist beside a broken-down Hind looked stuck on the radio. He was keying a call by Morse, and nothing showed it. The owner then asked: "when you have a broken down vehicle, aircraft, etc. and no option for fixing it any other way and therefore getting back home, is that you request help from a friendly faction for maybe at the cost of some goodwill", who "come in with their own vehicle, aircraft, etc. with the needed replacement parts that have been communicated over said radio line, and either you or the friendly then does the fix". [O]
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in the game's code, our code or the Defs, in our own words.
+
+## Read this first
+
+- **A dispatch is one faction sending goods, a person, or both to a place, and coming back.** It knows nothing of vehicles, gravships or radios. The owner: "Genericize this where you can so it can be used in a multitude of ways, planned and unplanned." [O]
+- **The rescue is its first big use**: a vehicle, an aircraft, a convoy on the road or a gravship that cannot go on. **Send the parts**, or **send a mechanic**, who costs more and does the work in front of you. [O]
+- **Any comms console can ask, a gravship's too, and any radio call.** The owner: "this opens up opportunities for those wanting to just work with Gravships and these features." [O] So it works with the game and Odyssey alone.
+- **It costs goodwill, by what the parts are worth.** No silver. A clear radio line is cheaper, and a favour owed pays. [O]
+- **If enemies are near, they say so and you choose**: they land anyway, dearer, or drop the parts instead. [O]
+- **Helpers shot down on the way, friendly fire, the storyteller's part and other factions' radar sites are designed here and not built.** [O, "Record all, build rescue whole"]
+
+## The owner's answers (question cards, 4 Dec 2026)
+
+| Question | Answer |
+| --- | --- |
+| How does the help arrive? | **Both, two prices**: parts your people fit, or a mechanic, dearer |
+| What does it cost? | **Goodwill by the parts' worth**; cheaper on a clear line; a favour owed pays; no silver |
+| How much is built now? | **Record everything, build the rescue whole** |
+| What does the mechanic do? | **Gets out and works**, visibly; can be shot, downed or treated |
+| What if enemies are near? | **They warn, then you choose**; a lost aircraft costs more goodwill |
+| Who can ask? | **Any radio call to that faction**, for anything of yours that is stuck, **and any comms console** |
+| A gravship that cannot lift off? | **A mechanic too**: fuel and parts, and their mechanic mends what broke down |
+
+## The four questions
+
+- **What it lets you do:** get home from a breakdown you have no parts for, by talking to somebody.
+- **What it stops you doing:** being careless with friends. Each call spends goodwill, a faction comes once a day, and a lost aircraft is remembered.
+- **How it changes things:** a radio and a friendly town along the way become part of planning a journey. What breaks, and what is in the cargo, matter less than whom you can reach.
+- **Who notices:** the faction (goodwill, its own people and aircraft), raiders near the spot, whoever tends a hurt mechanic, the letters, and later the region's other factions.
+
+## Its pieces
+
+| Row | What | Marks |
+| --- | --- | --- |
+| FD1 | **A call shows what it waits for**: the game's bar over the caller, and the step and time left in their job's line | [O, "a vanilla progress bar"] **Built**, Radio 0.200.2 |
+| FD2 | **A kind of dispatch is a Def** (`PhobosDispatchDef`): its words, who may be asked, price figures, how long it takes, which couriers, the setting that switches it off. A new kind is often XML alone | [O, A] |
+| FD3 | **An order is one saved shape** (`DispatchOrder`): sender, receiver, from, target, goods as asked and as heard, tasks, price, times, courier and fate. **Neither end has to be the player** | [A] |
+| FD4 | **A target is a thing, a cell on a map, or a place on the world map.** A thing is followed when it moves, so a ship that flies on is still found | [A] |
+| FD5 | **What is wrong, and what would it take** (`DispatchNeeds`): goods, tasks, hours, and what is beyond help. A mod registers a source for its own things | [A] |
+| FD6 | **Couriers, in order of preference** (`PhobosCourierDef`): our aircraft, the game's shuttle, unseen parachutes, the game's drop pods, on foot. Each says where it can go and whether it carries goods, people or both | [A] |
+| FD7 | **Supply drops become a dispatch.** The same offer, price and goods, on the new core. Players without Vehicle Framework get them too, by drop pods | [A] |
+| FD8 | **The rescue by parts**: gravships first, then vehicles, aircraft and convoys | [O] |
+| FD9 | **By radio**: the line's price, mishearing, favours | [O] |
+| FD10 | **The visitor**: a mechanic who gets out, walks over, works through the tasks and leaves. Any dispatch with tasks uses the same behaviour | [O] |
+| FD11 | **Danger** (`PlaceDanger`): how dangerous a spot is *for a given faction*. A plain question any feature may ask | [O, A] |
+| FD12 | **Work for a convoy with no map**: a halt on the road, repairs finishing one by one | [A] |
+
+**The asking is separate from the dispatch.** The choices, prices and refusals are plain data (`DispatchOffers`); the console, a radio call, a quest or a button each show them their own way.
+
+### What it should fit without changing the core
+
+| Built here | Planned elsewhere, could use it | Not planned |
+| --- | --- | --- |
+| Supply drops; rescue of a vehicle, aircraft, convoy or gravship | A faction doctor who comes in person; a research partner's visit; other factions' flights ([LR6](living-region.md)); a flight in trouble (LR10); towns helping each other after a strike (LR14) | You sending the dispatch, to rescue **them**; hired guards for a convoy; fuel ordered to a camp; another mod's own kinds, by XML |
+
+**Where the line is drawn** [A]: nothing is added that no use here needs. A use in the last two columns may need one more courier or task, never a new order, journey, price or visitor.
+
+## The rescue, from your side
+
+1. Call a friendly faction, by radio or at any comms console. If something of yours is stuck, the call offers **Ask for help with ...**: a list when there are several.
+2. The next page says what stops it and what they would bring, with the offers and their prices. **If nothing but work is needed (a shorted wire, a flat battery), only the mechanic is offered, and it says why.**
+3. By radio they read the list back as they heard it. On a faint voice line one item may be wrong. Morse, digital lines and the console never mishear.
+4. They arrive after the flight. A letter says what came, or what went wrong.
+
+### What they bring for a vehicle or an aircraft
+
+| Cause | What comes | Who can fix it |
+| --- | --- | --- |
+| A destroyed part, a worn-out condition, oil, coolant | Our own part items, less what is aboard | Either |
+| An empty tank | Half a tank [A] | Either |
+| A flat battery | A start, as a town gives | The mechanic |
+| Shorted wiring or battery, damaged parts | Nothing but work | Either; your people can already do it free |
+| Needs a tuning rig | The parts; the rest is named as beyond them | Nobody in the field |
+
+Fittings and services that don't stop it are left out. With "destroyed parts need supplies" off, destroyed parts are work only. A vehicle without our systems gets fuel, and repair of its own broken movement parts.
+
+### What they bring for a gravship
+
+From the game's own check before a launch [C]:
+
+| What holds it | What they can do |
+| --- | --- |
+| The pilot console, a thruster, a fuel tank or the engine has **broken down** | One component each, the game's own cost; the mechanic ends the breakdown |
+| **Not enough fuel** | Enough for the least launch and a short jump [A], less what is aboard |
+| A part **badly damaged** | Work only, as the game's own repair |
+| No thrusters, a blocked thruster, no floor, cooling down, or parts **not claimed** | Nothing they can bring. The call says which it is, and that unclaimed parts need **Claim** first |
+
+## The journey
+
+- **Time** [A]: 1 game hour and 100 ticks a tile, between 2 and 12 hours. By radio it counts from the town on the line; by console, from their nearest town.
+- **It goes to where the thing is when they get there.** Destroyed or sold: they turn back and half the price returns. Already mended: parts still come, and a mechanic turns back for half. A map that closed, or an aircraft aloft, makes them wait a while first; after two days a letter says so and the goodwill returns.
+- **One rescue a thing at a time, and one day between requests to a faction**, separate from supply drops.
+- **The order has a fate, with "lost on the way" in it from the start**, so the shoot-downs below need no conversion of saves.
+
+### Where each courier can go
+
+| Where | Parts | A mechanic |
+| --- | --- | --- |
+| A map on the ground | Our aircraft drops them beside it; else parachutes from one unseen, or the game's drop pods | Lands within 15 cells in our hovering aircraft; else a shuttle; else walks in from the edge with the parts |
+| A ship in orbit | The game's drop pods, **on an open deck only** | A shuttle, on open deck with room. With no room, only the parts are offered |
+| A convoy with no map | Straight into its cargo | A halt on the road |
+
+Read in the game, 4 Dec 2026 [C]:
+
+- **Drop pods refuse cells open to space, and go through a thin roof by default.** On a ship in orbit that would let the air out, so there we never allow it: with no open deck the offer is refused, saying why.
+- **The shuttle itself is in the base game, but its landing and leaving come with Royalty**; Odyssey has only the player's own passenger shuttle. The helpers' shuttle is therefore a Def of ours, over the base game's shuttle, for any player with an expansion.
+- **The game draws a work bar only over the player's own people**, so the mechanic's is drawn by our own copy of it.
+
+## The mechanic
+
+- Gets out with the parts, walks over, works one line at a time, then goes back aboard. **Finished lines stay finished.**
+- **Downed or killed:** the work stops; their transport waits a while, then leaves. One left behind walks off the map when able.
+- **Their aircraft lost:** the message there is today, and more goodwill lost.
+- **The thing moved, flew or was lost while they worked:** they pack up, and say what was done and what was not.
+- **The gravship's launch warning names a mechanic still aboard**, so nobody is carried off by accident.
+- **Nowhere to land:** said at the call where it can be known; otherwise the parts are dropped and the mechanic's share returns.
+
+## The price
+
+All [A], for the owner to revise.
+
+| Part | Goodwill |
+| --- | --- |
+| Parts and fuel | 1 for each 50 silver of market value (the supply drop's 800 for 15 is about that), at least 5, at most 40 |
+| A mechanic | +10 |
+| Landing in danger | +10, and another 15 if the aircraft is lost |
+| An ally | Three quarters |
+| A clear radio line | Two thirds; the console pays the plain price |
+| A favour owed | By radio: pays up to what a favour is worth (12); goodwill pays the rest |
+
+**Who can be asked:** any faction that is not hostile, of industrial level or later.
+
+## Risk and settings
+
+| Behaviour | What can be lost | Grade | Setting |
+| --- | --- | --- | --- |
+| Asking for a rescue at all | Goodwill, by your own choice, with the price shown | Low | **On** |
+| A mechanic lands and works beside it | Goodwill, their people and their aircraft, by your own choice and with a warning | Moderate | **On** |
+| Helpers shot down on the way (not built) | The help you paid for, and lives you asked for | High | Off, when built |
+
+**Cost to run:** nothing with no order; one short list every 250 ticks with one. What is stuck, the danger and a landing spot are worked out only when an offer opens or on arrival.
+
+## Other factions' vehicles
+
+The rescuers' aircraft is another faction's vehicle, crewed by its people, as a raid's or a supply drop's is. The core never asks whose a target is, so a dispatch between two other factions is only an order with a start, an end and two times. Offers to the player cover what the player owns.
+
+## Designed, not built
+
+| Row | What | Answers |
+| --- | --- | --- |
+| FD20 | **Shot down on the way** [O]: each leg of any dispatch asks whoever listens whether it gets through: enemy batteries ([RD14](radar-and-air-defence.md)), raiders near the spot. So it holds for supply drops, doctors and other factions' flights alike | **Lets** your own radar and air defence clear a path for them. **Changes** whom you ask, and from which side they come. **Noticed by** the faction that lost people. High risk: off |
+| FD21 | **The mirror** [A]: a helper who comes down is a flight in trouble (LR10), and you can be the one who comes | **Lets** you repay it in kind. **Noticed by** that faction, warmly |
+| FD22 | **Friendly fire** [O, "a small chance"]: both ways, less with identification gear and with somebody at the radio | **Changes** what your guns may do by themselves while friends are due |
+| FD23 | **The storyteller's part** [O]: it decides when trouble on the way is allowed, and is kinder after a disaster (LR17, LR18) | **Stops** it from piling on |
+| FD24 | **Other factions' radar sites** [O, "if performance allows"]: places on the world map, asked only when a flight passes; nothing runs in between | **Lets** a route round them be worth planning |
+
+## The order it is built in
+
+| # | What | State |
+| --- | --- | --- |
+| 1 | The call shows what it waits for (FD1) | Built, Radio 0.200.2 |
+| 2 | This record | Written 4 Dec 2026 |
+| 3 | The core, with supply drops moved onto it (FD2 to FD4, FD6, FD7) | Next |
+| 4 | Rescue by parts, for gravships (FD5, FD8), and the first setting | |
+| 5 | Rescue by parts, for vehicles, aircraft and convoys (FD8) | |
+| 6 | By radio (FD9), and the player guide | |
+| 7 | The visitor and danger (FD10, FD11), and the second setting | |
+| 8 | A convoy on the road (FD12), and the page for other modders | |
+
+## Still to find out
+
+| Question | If the answer is bad |
+| --- | --- |
+| How fuel reaches a ship running Vanilla Gravship Expanded's astrofuel | Send what the ship can convert, or name fuel as beyond them |
+| Which of the Hind's own refusals stop it from flying, beside our systems' | Read those as well |
+| What the part items are worth, so the price's cap is fair | The cap moves |
+
+## Related records
+
+[A living region](living-region.md) · [Radar and air defence](radar-and-air-defence.md) · [Parachute airdrops](airdrop.md) · [Help by radio, and favours](radio-help-and-favours.md) · [Friendly towns by radio](town-help-by-radio.md) · [Radio advice and relays](radio-advice-and-relays.md)
