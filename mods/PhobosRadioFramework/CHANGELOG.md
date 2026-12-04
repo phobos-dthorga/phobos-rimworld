@@ -29,6 +29,26 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.226.0] - 2026-12-05 - Draft
+
+Some of your people cannot stand each other, and cannot leave each other alone. Not yet tested in game (rows 1901 to 1909). **One setting is new, under Mail: People have their frenemies (on).** It needs D'thorga Framework 0.470.0.
+
+### Added
+
+- **Frenemies.** Two who think both well and badly of each other leave each other notes, about every 3 days. At one home it needs no radio. Apart, the notes go by mail.
+- **A note stings a little (mood -2 for a day), makes both laugh, dares, or is kind and will not admit it.** The words are written by the agent and wait for the owner's review.
+- **When one lies hurt, the other fetches them at once**, if Hauling is among their work, and complains about it later.
+- **In a breakdown a frenemy helps as a friend does**: they write to a counsellor, bring the answer and play a tape.
+- **Some become friends in time, and some enemies.** When one dies, the other has nobody left to be rude to.
+
+### Changed
+
+- **Two pen pals who fall out for good may go on all the same**, to have the last word. About half of them do.
+
+### Save compatibility
+
+- **Safe to add to any save.** Turned off, nobody begins or writes any more, and the notes you have stay.
+
 ## [0.225.0] - 2026-12-05 - Draft
 
 Your people make friends by letter, with anybody in the world. Not yet tested in game (rows 1888 to 1900). **Two settings are new, under Mail: People make friends by letter (on) and How busy the mail is (Normal).** It needs D'thorga Framework 0.470.0.

@@ -288,7 +288,7 @@ public static class TapePlaying
     internal static Job? FetchJob(Pawn pawn, Pawn listener, bool friendsOnly, bool forced)
     {
         if (pawn == listener || !toFetch.TryGetValue(listener, out TapePlace? chosen) || !listener.Spawned || listener.Map != pawn.Map || !MindCare.BrokenDown(listener)) return null;
-        if (friendsOnly && !forced && RoadLetters.Kin(pawn, listener) == LetterKin.None || MailedTherapy.BeingBrought(listener, pawn) || TapeArchive.PlaceOf(chosen.Tape) is not { } place) return null;
+        if (friendsOnly && !forced && !Frenemies.CaresFor(pawn, listener) || MailedTherapy.BeingBrought(listener, pawn) || TapeArchive.PlaceOf(chosen.Tape) is not { } place) return null;
         TapePlan plan = Plan(place, listener, ordered: forced, by: pawn);
         return plan.Route is TapeRoute.FetchedThenRadio or TapeRoute.Brought ? JobFor(place, listener, plan) : null;
     }

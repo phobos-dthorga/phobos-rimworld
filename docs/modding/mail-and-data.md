@@ -215,6 +215,9 @@ public class OldComrades : PenPalWorker
 }
 ```
 
+**Frenemies of your own** (Radio 0.226.0) are the same again with `Phobos.Radio.Services.FrenemyWorker` and a `Phobos.Radio.FrenemyExtension`, which adds `noteDays`, `interaction` (what the social log has of a note that was left) and `friends` (what two who have made it up go on as).
+`PhobosRadio_Frenemies` in `Frenemies.xml` is the example. **The mood of a note needs one stage for each sort**, in this order: Barb, Good, Dare, Kind, Grumble, Thanks. On a friendship, `fallsTo` names the kind that some who part go on as.
+
 ## Tapes (Framework 0.466.0)
 
 Tapes are D'thorga Framework's, in `Phobos.Framework.Tapes`, with nothing about radio in them. The Radio Framework brings the recording and the playing, through the

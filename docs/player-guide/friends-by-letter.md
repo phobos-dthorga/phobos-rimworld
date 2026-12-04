@@ -1,6 +1,6 @@
 # Friends by letter
 
-**Your people make friends out in the world and write to them in their own time.** You read along, and now and then something comes of it: a gift, a visit, a quarrel, a love, somebody who wants to live with you. Part of D'thorga Radio Framework, with D'thorga Framework.
+**Your people make friends out in the world and write to them in their own time.** You read along, and now and then something comes of it: a gift, a visit, a quarrel, a love, somebody who wants to live with you. At home, two who cannot stand each other may [leave each other notes](#frenemies). Part of D'thorga Radio Framework, with D'thorga Framework.
 [Back to Radio](radio.md).
 
 ## Read this first (gotchas)
@@ -9,7 +9,9 @@
 - **You need a station that carries mail** ([radio mail](radio-mail.md)), and **recreation time**. Writing is recreation, half an hour at a desk.
 - **It is slow on purpose.** One letter goes each way about every 6 days.
 - **Their letters come to the Personal folder**, which is quiet. Only somebody who asks to live with you is told of loudly, with 15 days to answer.
-- **To hold it back**: the settings **People make friends by letter** and **How busy the mail is** (settings, Mail), or **Who writes** beside the Personal folder for one person.
+- **Frenemies need no station**, but you read their notes in the mail window, and that needs one.
+- **A frenemy fetches the other when they lie hurt, as Hauling work.** Somebody who may not haul does not.
+- **To hold it back**: the settings **People make friends by letter**, **People have their frenemies** and **How busy the mail is** (settings, Mail), or **Who writes** beside the Personal folder for one person.
 
 ## Who writes to whom
 
@@ -59,6 +61,34 @@
 
 - **Only somebody dear to one of yours asks**, and at most one in 60 days for the whole colony.
 
+## Frenemies
+
+**Two who think both well and badly of each other tease each other with notes.** They need no radio for it at one home. Each person has one frenemy at most.
+
+**How it begins**: by itself, when each of two thinks at least 10 good and at least 10 bad of the other. Both are in the social tab, under what one thinks of the other. A couple is never a pair of frenemies, and the young have only the young.
+
+| A note | What it does |
+| --- | --- |
+| **A barb** | Whoever reads it has mood -2 for a day, and thinks a little less of the other |
+| **A very good one** | Both laugh: mood +2 for a day. A good talker (Social) has more of them |
+| **A dare** | +1 for a day |
+| **Something kind, in disguise** | +3 for a day. Whoever thinks better of the other writes more of them |
+
+A note comes about every 3 days. Two who are apart write as friends do, at a desk, and the mail carries it.
+
+**When it matters they turn up.**
+
+- **One lies hurt**: the other fetches them at once, before other work. Later comes a note that complains about it, and an answer that will not say thank you. Both of them are worth +3.
+- **One breaks down**: the other writes to a counsellor, brings the answer or plays a tape, [as a friend does](care-and-tapes.md).
+
+**How it ends**, after 6 notes or more:
+
+- **They are friends**, when they think very well of each other, or little of the bad is left. Two who live apart go on as friends by letter.
+- **They are enemies**, when both think far worse than well of each other. The notes stop.
+- **One dies.** The other has mood -7 for 15 days.
+
+Two pen pals who fall out for good may become frenemies instead. About half of them must have the last word.
+
 ## How busy the mail is
 
 | Choice | Friends for each person | In all |
@@ -73,7 +103,7 @@
 
 - **Two people**: on one of their letters, **Stop their letters**. They do not begin again.
 - **One person**: the Personal folder, **Who writes**, then **never by themself** or **only to our own people**.
-- **Everybody**: the setting.
+- **Everybody**: the settings, one for friends and one for frenemies.
 
 Two who come to live at one home stop writing after 5 days, as they can talk.
 

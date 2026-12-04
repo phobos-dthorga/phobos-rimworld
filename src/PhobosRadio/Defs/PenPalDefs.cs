@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Correspondence;
 using Phobos.Framework.Mail;
+using Phobos.Radio.Physics;
 using RimWorld;
 using Verse;
 
@@ -53,6 +55,9 @@ public class PenPalExtension : DefModExtension
     /// <summary>Whether people find somebody they have never met; whether two may be more than friends; whether anybody asks to come and live here.</summary>
     public bool strangers = true, love = true, joins = true;
 
+    /// <summary>What two who part may become instead, when they cannot leave it at that (Radio 0.226.0); null where it simply ends.</summary>
+    public PhobosCorrespondenceDef? fallsTo;
+
     [Unsaved] Dictionary<string, string>? byTale;
 
     /// <summary>What a tale is to write about; null for nothing.</summary>
@@ -71,9 +76,27 @@ public class PenPalExtension : DefModExtension
 public static class PenDefOf
 {
     public static PhobosCorrespondenceDef PhobosRadio_PenPals = null!;
+    public static PhobosCorrespondenceDef PhobosRadio_Frenemies = null!;
     /// <summary>A letter from one of the colony's on its way to somebody out in the world.</summary>
     public static SatelliteMailDef PhobosRadio_PenLetter = null!;
     public static JobDef PhobosRadio_WriteToFriend = null!;
 
     static PenDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(PenDefOf));
+}
+
+/// <summary>What frenemies go by, besides what friends by letter do (Radio 0.226.0). Every figure is authored, for the owner's review.</summary>
+public class FrenemyExtension : PenPalExtension
+{
+    /// <summary>Days between two notes at one home.</summary>
+    public FloatRange noteDays = new(2f, 4f);
+    /// <summary>What the social log has of a note that was left.</summary>
+    public InteractionDef? interaction;
+    /// <summary>What two who have become friends go on as, where they are apart.</summary>
+    public PhobosCorrespondenceDef? friends;
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (letterThought != null && letterThought.stages.Count != Enum.GetValues(typeof(FrenemyNote)).Length) yield return "the mood of a note needs a stage for each sort: " + string.Join(", ", Enum.GetNames(typeof(FrenemyNote)));
+    }
 }

@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Frenemies (Radio 0.226.0; docs/development/radio-care-mail.md, CL40): two who think much and little of each other at once. What they leave each other, what it does to them, and the words. Every
+    figure and every word here is agent-authored, for the owner's review.
+
+    A note begins at r_note. It is told [reader], [writer], and what the READER has done lately: [thing] (only where hasthing==true) and [whom] (only where haswhom==true). A line may ask
+      note     Barb (it stings), Good (both laugh), Dare, Kind (something kind, dressed as something else), Grumble (they have helped, and now complain) or Thanks (they were helped, and will not say it)
+      before   what the other's last one was, or None
+      near     whether it is left at the same home, and not sent
+      about    what the reader has done: a topic of the friends' own list in PenPals.xml, or quiet
+    Add lines freely. Every note must keep at least one line that asks nothing else.
+  -->
+  <Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+    <defName>PhobosRadio_Frenemies</defName>
+    <label>frenemies</label>
+    <description>Two people who cannot stand each other, and cannot leave each other alone.</description>
+    <workerClass>Phobos.Radio.Services.FrenemyWorker</workerClass>
+    <mutual>true</mutual>
+    <mostEach>1</mostEach>
+    <mostInAll>20</mostInAll>
+    <trustEachTime>0.04</trustEachTime>
+    <byThemselves>true</byThemselves>
+    <onAtFirst>true</onAtFirst>
+    <folder>PhobosRadio_Personal</folder>
+    <switchLabel>People have their frenemies</switchLabel>
+    <switchTip>Two who think both well and badly of each other tease each other with notes, about every 3 days. At one home they need no radio for it. Apart, the notes go by mail.
+
+- A note stings a little (mood -2 for a day), makes both laugh, dares, or is kind and will not admit it.
+- When one lies hurt, the other fetches them at once if Hauling is among their work, and complains about it later.
+- They help each other in a breakdown as friends do.
+- Some become friends in time, and some enemies.
+
+Everybody has one at most. The notes are in the mail window, in the Personal folder, and "Who writes" has a choice for each person.</switchTip>
+    <stages>
+      <li>
+        <label>on each other's nerves</label>
+        <trust>0</trust>
+      </li>
+      <li>
+        <label>well matched</label>
+        <trust>0.3</trust>
+      </li>
+      <li>
+        <label>lost without each other</label>
+        <trust>0.7</trust>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="Phobos.Radio.FrenemyExtension">
+        <words>PhobosRadio_FrenemyWords</words>
+        <mail>PhobosRadio_FrenemysNote</mail>
+        <letterThought>PhobosRadio_FrenemyNoteRead</letterThought>
+        <opinionThought>PhobosRadio_FrenemyWell</opinionThought>
+        <quarrelOpinion>PhobosRadio_FrenemyIll</quarrelOpinion>
+        <lostThought>PhobosRadio_FrenemyLost</lostThought>
+        <kilobytes>1</kilobytes>
+        <writeHours>0.25</writeHours>
+        <noteDays>2~4</noteDays>
+        <interaction>PhobosRadio_LeftNote</interaction>
+        <friends>PhobosRadio_PenPals</friends>
+        <strangers>false</strangers>
+        <love>false</love>
+        <joins>false</joins>
+        <topicDays>10</topicDays>
+        <topics>
+          <li>
+            <name>fight</name>
+            <tales>
+              <li>KilledMajorThreat</li>
+              <li>KilledLongRange</li>
+              <li>KilledMelee</li>
+              <li>KilledMortar</li>
+              <li>KilledCapacity</li>
+              <li>DefeatedHostileFactionLeader</li>
+              <li>CaravanAmbushDefeated</li>
+              <li>CaravanAssaultSuccessful</li>
+            </tales>
+          </li>
+          <li>
+            <name>hurt</name>
+            <tales>
+              <li>Wounded</li>
+              <li>Downed</li>
+            </tales>
+          </li>
+          <li>
+            <name>love</name>
+            <tales>
+              <li>BecameLover</li>
+              <li>Marriage</li>
+            </tales>
+          </li>
+          <li>
+            <name>beast</name>
+            <tales>
+              <li>TamedAnimal</li>
+              <li>BondedWithAnimal</li>
+              <li>TrainedAnimal</li>
+            </tales>
+          </li>
+          <li>
+            <name>made</name>
+            <tales>
+              <li>CompletedLongCraftingProject</li>
+              <li>CraftedArt</li>
+              <li>CompletedLongConstructionProject</li>
+            </tales>
+          </li>
+          <li>
+            <name>found</name>
+            <tales>
+              <li>MinedValuable</li>
+              <li>StruckMineable</li>
+            </tales>
+          </li>
+          <li>
+            <name>learnt</name>
+            <tales>
+              <li>FinishedResearchProject</li>
+              <li>GainedMasterSkillWithPassion</li>
+              <li>GainedMasterSkillWithoutPassion</li>
+            </tales>
+          </li>
+          <li>
+            <name>trade</name>
+            <tales>
+              <li>TradedWith</li>
+            </tales>
+          </li>
+          <li>
+            <name>snow</name>
+            <tales>
+              <li>BuiltSnowman</li>
+            </tales>
+          </li>
+          <li>
+            <name>surgery</name>
+            <tales>
+              <li>DidSurgery</li>
+            </tales>
+          </li>
+        </topics>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_FrenemysNote</defName>
+    <label>a frenemy's note</label>
+    <workerClass>Phobos.Radio.UI.RadioMailPenPal</workerClass>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <folder>PhobosRadio_Personal</folder>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <!-- What the social log has of it. Nobody picks it in a chat, and it starts no fight. -->
+  <InteractionDef>
+    <defName>PhobosRadio_LeftNote</defName>
+    <label>note</label>
+    <symbol>Things/Mote/SpeechSymbols/Insult</symbol>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] left [RECIPIENT_nameDef] a note.</li>
+        <li>r_logentry->[INITIATOR_nameDef] pinned a note where [RECIPIENT_nameDef] would find it.</li>
+        <li>r_logentry->[INITIATOR_nameDef] put a note under a plate, for [RECIPIENT_nameDef].</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ==================== What it does to them ==================== -->
+  <!-- One stage for each sort of note, in the code's own order: Barb, Good, Dare, Kind, Grumble, Thanks. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_FrenemyNoteRead</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a note that stung</label>
+        <description>I have thought of nine answers to it, and all of them too late.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a very good insult</label>
+        <description>I laughed until I had to sit down. I would never admit it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a dare</label>
+        <description>They think that I cannot do it. They are about to be very surprised.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>a kind word in disguise</label>
+        <description>If you read it twice, it was nearly nice. I have read it four times.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>they complain that they had to save me</label>
+        <description>They came for me, of all people, and now I shall never hear the end of it. I have been told that I am heavy.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>no word of thanks</label>
+        <description>They used a whole page so as not to say thank you. It was the nicest thing that anybody has written to me.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_FrenemyWell</defName>
+    <thoughtClass>Thought_MemorySocialCumulative</thoughtClass>
+    <stackLimit>300</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <maxCumulatedOpinionOffset>40</maxCumulatedOpinionOffset>
+    <stages>
+      <li>
+        <label>has a way with words</label>
+        <baseOpinionOffset>5</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_FrenemyIll</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>12</durationDays>
+    <stackLimit>300</stackLimit>
+    <stackLimitForSameOtherPawn>4</stackLimitForSameOtherPawn>
+    <stackedEffectMultiplier>0.9</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>left me a nasty note</label>
+        <baseOpinionOffset>-6</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_FrenemyLost</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>nobody left to be rude to</label>
+        <description>I had the perfect answer ready. I went to leave it there, and then I remembered.</description>
+        <baseMoodEffect>-7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ==================== When one lies hurt ==================== -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_FrenemyRescue</defName>
+    <label>fetch a frenemy</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosFrenemyRescue</giverClass>
+    <workType>Hauling</workType>
+    <verb>rescue</verb>
+    <gerund>rescuing</gerund>
+    <emergency>true</emergency>
+    <priorityInType>200</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- ==================== The words ==================== -->
+  <RulePackDef>
+    <defName>PhobosRadio_FrenemyWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_note(note==Barb)->[opening] [barb] [writer]</li>
+        <li>r_note(note==Good)->[opening] [good] [writer]</li>
+        <li>r_note(note==Dare)->[opening] [dare] [writer]</li>
+        <li>r_note(note==Kind)->[opening] [kind] [writer]</li>
+        <li>r_note(note==Grumble)->[grumble] [writer]</li>
+        <li>r_note(note==Thanks)->[thanks] [writer]</li>
+
+        <!-- ===== What the other's last one was ===== -->
+        <li>opening(before==None)->[reader]. You will wonder why I write. I had a pen, and you were on my mind, like a stone in a shoe.</li>
+        <li>opening(before==None)->To [reader], whom it concerns, whatever it is.</li>
+        <li>opening(before==Barb)->[reader]. I have had your note. I used it under the short leg of the table, and it did well there.</li>
+        <li>opening(before==Barb)->Dear [reader], and I use the word loosely.</li>
+        <li>opening(before==Barb)->[reader]. Was that the best you had? I waited all day for a second page.</li>
+        <li>opening(before==Good)->[reader]. Fine. That one was good. Do not let it go to your head, there is so much room there.</li>
+        <li>opening(before==Good)->[reader], I did not laugh. Somebody else in the room laughed, and it was I.</li>
+        <li>opening(before==Dare)->[reader]. So I could never do it, could I? Watch me.</li>
+        <li>opening(before==Dare)->[reader], I have taken note of your dare, and of your face when I win.</li>
+        <li>opening(before==Kind)->[reader]. Your last note was nearly friendly. Are you ill?</li>
+        <li>opening(before==Kind)->[reader], be careful. Another note like that, and people will think that we get on.</li>
+        <li>opening(before==Grumble)->[reader]. Yes, yes. I heard you the first time.</li>
+        <li>opening(before==Thanks)->[reader]. You are welcome. You did not say it, so I shall not either.</li>
+
+        <!-- ===== It stings ===== -->
+        <li>barb->I have been asked what you do here, and I said that I would find out.</li>
+        <li>barb->You have a gift for being in the way. Other people have to practise.</li>
+        <li>barb->I heard you singing at work. I went to look whether something had been caught in a door.</li>
+        <li>barb->They say that everybody is good for something. I have been thinking about you since breakfast.</li>
+        <li>barb(near==false)->It has been so peaceful since we are apart that people here have begun to whistle. I shall not say why.</li>
+        <li>barb(about==fight)->They are all talking of how well you fought. I was told that you were mostly standing where they ran into you.</li>
+        <li>barb(about==hurt)->I hear that you have been hurt. Try it next time with your head up and your eyes open.</li>
+        <li>barb(about==love)->So somebody has said yes to you. I have sent them my condolences, and the name of a good doctor for the eyes.</li>
+        <li>barb(about==beast,hasthing==true)->They tell me about you and [thing]. One of you is said to be clever.</li>
+        <li>barb(about==beast)->I see that you get on with the animals. Good. It is nice to be among one's own.</li>
+        <li>barb(about==made,hasthing==true)->About that thing of yours, the [thing]. I am sure that it was meant to be like that.</li>
+        <li>barb(about==made)->You have finished your great work, I hear. Was it meant to lean?</li>
+        <li>barb(about==found)->You hit a rock long enough, and there was something in it. So that is how you do your thinking, too.</li>
+        <li>barb(about==learnt)->They tell me that you have understood something at last. I have had it written down in the book of wonders.</li>
+        <li>barb(about==trade)->You did the trading, I hear. Have we still got a roof?</li>
+        <li>barb(about==snow)->They told me about your snowman. It has your figure and twice your charm, and it will be missed when it goes.</li>
+        <li>barb(about==surgery)->I hear that they let you near somebody with a knife. They lived, I am told. Strong people, our lot.</li>
+
+        <!-- ===== So good that both laugh ===== -->
+        <li>good->I have drawn up a list of your good qualities. It is on the back of this. If the back is empty, it has been raining.</li>
+        <li>good->I dreamt last night that you had said something sensible. I woke up bathed in sweat, and had to be calmed.</li>
+        <li>good->If I ever go missing, please lead the search yourself. I would like to have some time to myself.</li>
+        <li>good->I told a joke at supper, and nobody laughed. Then I said your name, and it went very well.</li>
+        <li>good->I have put in a good word for you. It was "unfortunately".</li>
+        <li>good(near==true)->You were missed at table today. The potato that hit the wall had been meant for you.</li>
+        <li>good(near==false)->We have hung up your picture here. It keeps the rats out of the stores, and two of the cats.</li>
+        <li>good(about==fight)->I heard how you charged. I am told that it was very moving, and that everybody behind you moved at once, to the left.</li>
+        <li>good(about==made)->I have thought about your work for a long time. One has to, as it stands in front of the door.</li>
+        <li>good(about==beast)->I should like to ask that animal of yours what it sees in you. I have heard that it is still working on it.</li>
+        <li>good(about==love)->I am to make a speech about the two of you. I have got as far as "Dear survivors".</li>
+
+        <!-- ===== A dare ===== -->
+        <li>dare->I say that I get more done tomorrow before noon than you do all day. The loser is nice to the other for an hour. Think well about it.</li>
+        <li>dare->You could not keep your mouth shut from one sunrise to the next. I have put a good supper on it.</li>
+        <li>dare->I bet that you cannot read this without writing back. You are holding the pen already, are you not?</li>
+        <li>dare->They asked me who of us two works harder. I said that they should ask you, as you would have the time.</li>
+        <li>dare(about==fight)->Next time there is a fight, we both count, and afterwards we both tell the truth, if you can still remember how that goes.</li>
+        <li>dare(about==found)->You found something in the hill? Give me one day and a blunt pick, and I shall find something better.</li>
+        <li>dare(about==made)->I can make a finer one than that, and I have never made one. You may hold the lamp.</li>
+        <li>dare(about==learnt)->Very well, you know it now. Explain it to me so that I understand it, and I shall eat my hat. I have a small hat ready.</li>
+
+        <!-- ===== Kind, and it will not say so ===== -->
+        <li>kind->Somebody had mislaid a good pair of socks, and they are your size, and I have no use for them. It has nothing to do with the cold.</li>
+        <li>kind->There was something left over at supper, and I have put it by for you. The dog would not have it.</li>
+        <li>kind->They say that you look tired. It does not suit you. Sleep, or I shall have nobody to quarrel with who is worth it.</li>
+        <li>kind->Somebody said something bad about you today. I told them that this was my work, and that they had better leave it alone.</li>
+        <li>kind(near==false)->It is duller without you than I had thought. That is all. Nothing follows from it.</li>
+        <li>kind(about==hurt)->They say that it will heal well. I only happened to ask. All three times.</li>
+        <li>kind(about==fight)->You did not do that badly in the fight. If you show this to anybody, I shall say that you wrote it yourself.</li>
+        <li>kind(about==made,hasthing==true)->About that thing of yours, the [thing]. It is good work. I have asked twice whether it was really you.</li>
+        <li>kind(about==made)->What you made is good, they say. I was as surprised as you are.</li>
+        <li>kind(about==surgery)->I would let you cut me open, too, if there were nobody else. Or even if there were. Forget it.</li>
+
+        <!-- ===== They helped, and complain ===== -->
+        <li>grumble->[reader]. I have carried you to a bed. My back hurts, my good shirt is ruined, and you weigh as much as two people who are worth it. Next time lie down nearer to the door.</li>
+        <li>grumble->So there you lay, of all places, and of course it had to be me who came by. I had things to do, [reader]. I had a warm drink. It is cold now. Get well, you owe me one.</li>
+        <li>grumble->I want to make one thing clear, [reader]. I ran because I was cold. That I ran to where you lay was chance. Do not do that again. I mean it. Do not do that again.</li>
+        <li>grumble->They asked me why I dropped everything and went for you, [reader]. I said that somebody has to go on losing to me at cards. You dribbled on my sleeve, by the way.</li>
+
+        <!-- ===== They were helped, and will not say it ===== -->
+        <li>thanks->[reader]. People here seem to think that I have to say something to you. I have nothing to say. I only wanted you to have that in writing, and the drink that goes with it.</li>
+        <li>thanks->I have been told who it was that carried me, [reader]. You held me all wrong, and you were out of breath, and you talked the whole way. I heard all of it. That is all that I have to say about it.</li>
+        <li>thanks->[reader], I do not owe you anything. I have thought it over in bed, and that is the result. I have put your boots in order. They were in my way.</li>
+        <li>thanks->Do not imagine, [reader], that anything has changed. You are still the most annoying person I know. I am only very glad that I still know you.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

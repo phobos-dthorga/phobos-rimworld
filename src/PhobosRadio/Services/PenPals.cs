@@ -65,16 +65,16 @@ public static class PenPals
     /// <summary>The friend by letter one of the colony's has among a faction's people, for a talk by radio; or null.</summary>
     internal static Pawn? FriendOf(Pawn colonist, Faction faction)
     {
-        foreach ((PhobosCorrespondence pair, _) in All)
-            if (pair.ours == colonist && pair.other is { Dead: false, Destroyed: false } other && other.Faction == faction) return other;
+        foreach ((PhobosCorrespondence pair, PenPalWorker worker) in All)
+            if (worker.AreFriends && pair.ours == colonist && pair.other is { Dead: false, Destroyed: false } other && other.Faction == faction) return other;
         return null;
     }
 
     /// <summary>Two who talk by radio write to each other too: an hour's talk is worth a little of a letter.</summary>
     internal static void Talked(Pawn colonist, Pawn friend, float hours)
     {
-        foreach ((PhobosCorrespondence pair, _) in All)
-            if (pair.ours == colonist && pair.other == friend)
+        foreach ((PhobosCorrespondence pair, PenPalWorker worker) in All)
+            if (worker.AreFriends && pair.ours == colonist && pair.other == friend)
             {
                 Correspondences.Closer(pair, PenPalRule.TrustPerHour * hours);
                 return;

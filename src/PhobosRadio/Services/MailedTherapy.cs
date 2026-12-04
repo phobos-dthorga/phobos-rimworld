@@ -213,7 +213,7 @@ public static class MailedTherapy
     internal static Job? BringJob(Pawn pawn, Pawn patient, bool friendsOnly, bool forced)
     {
         if (pawn == patient || For(patient) is not { } reply || !patient.Spawned || patient.Map != pawn.Map || !MustBeBrought(patient)) return null;
-        if (!forced && (friendsOnly || Now - reply.at < GenDate.TicksPerHour) && RoadLetters.Kin(pawn, patient) == LetterKin.None || BeingBrought(patient, pawn)) return null;
+        if (!forced && (friendsOnly || Now - reply.at < GenDate.TicksPerHour) && !Frenemies.CaresFor(pawn, patient) || BeingBrought(patient, pawn)) return null;
         if (reply.tape != null && TapeOf(reply, patient) is { } place)
         {
             TapePlan plan = TapePlaying.Plan(place, patient, ordered: forced, by: pawn);

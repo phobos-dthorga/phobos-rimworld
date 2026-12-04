@@ -227,7 +227,7 @@ public static class CareWriters
         else if (!forced)
         {
             if (wish.Errand == CareErrand.Low && !MailedTherapy.MustBeBrought(patient) && Now - wish.At < OwnHours * GenDate.TicksPerHour) return null;
-            if ((friendsOnly || Now - wish.At < GenDate.TicksPerHour) && RoadLetters.Kin(writer, patient) == LetterKin.None) return null;
+            if ((friendsOnly || Now - wish.At < GenDate.TicksPerHour) && !Frenemies.CaresFor(writer, patient)) return null;
         }
         return BeingWritten(patient, writer) ? null : JobAtDesk(writer, wish);
     }

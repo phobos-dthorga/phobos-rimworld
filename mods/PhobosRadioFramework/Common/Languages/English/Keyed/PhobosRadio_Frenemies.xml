@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.226.0: frenemies (docs/development/radio-care-mail.md). Agent-authored, for the owner's review. -->
+  <PhobosRadioFrenemy_Began>{OURS} and {OTHER} cannot stand each other, and cannot leave each other alone. They have begun to leave each other notes.</PhobosRadioFrenemy_Began>
+  <PhobosRadioFrenemy_LastWord>{OURS} and {OTHER} wanted to write no more, but each must have the last word. They go on.</PhobosRadioFrenemy_LastWord>
+  <PhobosRadioFrenemy_Friends>{OURS} and {OTHER} have run out of insults. They are friends now, and both deny it.</PhobosRadioFrenemy_Friends>
+  <PhobosRadioFrenemy_Enemies>It is no joke any more between {OURS} and {OTHER}. They have stopped leaving each other notes.</PhobosRadioFrenemy_Enemies>
+  <PhobosRadioFrenemy_Died>{OURS} could never stand {OTHER}. Now {OTHER} is dead, and {OURS} cannot stand that either.</PhobosRadioFrenemy_Died>
+  <PhobosRadioFrenemy_Subject>{WRITER} to {READER}, a note</PhobosRadioFrenemy_Subject>
+  <PhobosRadioFrenemy_DoingNobody>Nobody here has a frenemy. It takes two who think both well and badly of each other.</PhobosRadioFrenemy_DoingNobody>
+  <PhobosRadioFrenemy_Doing>Pairs here who cannot leave each other alone: {PAIRS}.</PhobosRadioFrenemy_Doing>
+</LanguageData>

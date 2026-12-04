@@ -81,4 +81,42 @@ public static class PenPalDebugActions
             for (int i = 0; i < PenPalRule.LettersKept; i++, letters++) Worker.ComesNow(pair, PenPalEvent.News, home);
         Say("Friendships: " + PenPals.All.Count() + " of " + Worker.Def.mostInAll + ". Letters written: " + letters + ". More colonists have room for more friends.");
     }
+
+    // ---- Frenemies (Radio 0.226.0) ----
+
+    static FrenemyWorker Frenemy => (FrenemyWorker)PenDefOf.PhobosRadio_Frenemies.Worker;
+
+    /// <summary>Two selected colonists, whatever they think of each other.</summary>
+    [DebugAction(Category, "Frenemies: two selected colonists", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void MakeFrenemies()
+    {
+        List<Pawn> people = Selected;
+        Say(people.Count != 2 ? "Select two colonists." : Frenemy.BeginHere(people[0], people[1]) != null ? "They are frenemies now." : "One of them has a frenemy already.");
+    }
+
+    [DebugAction(Category, "Frenemies: a note now, which is...", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void NoteNow()
+    {
+        List<PhobosCorrespondence> pairs = PenPals.All.Where(static each => each.Worker == Frenemy).Select(static each => each.Pair).ToList();
+        if (pairs.Count == 0) { Say("Nobody has a frenemy."); return; }
+        Find.WindowStack.Add(new Dialog_DebugOptionListLister(((FrenemyNote[])Enum.GetValues(typeof(FrenemyNote)))
+            .Select(note => new DebugMenuOption(note.ToString(), DebugMenuOptionMode.Action, () => Say(string.Join("\n", pairs.Select(pair => Frenemy.NoteNow(pair, note))))))));
+    }
+
+    /// <summary>What each of two selected colonists thinks of the other, the good and the bad apart, and whether that makes them frenemies.</summary>
+    [DebugAction(Category, "Frenemies: what two selected think", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void Regards()
+    {
+        List<Pawn> people = Selected;
+        if (people.Count != 2) { Say("Select two colonists."); return; }
+        (Regard one, Regard other) = (Frenemies.RegardOf(people[0], people[1]), Frenemies.RegardOf(people[1], people[0]));
+        Say(people[0].LabelShort + ": +" + one.Well + ", -" + one.Ill + ". " + people[1].LabelShort + ": +" + other.Well + ", -" + other.Ill + ". It takes " + FrenemyRule.Much + " of both, from both.");
+    }
+
+    [DebugAction(Category, "Frenemies: log sample notes", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void SampleNotes()
+    {
+        RadioMod.Logger.Info("Sample notes between frenemies:\n" + FrenemyLetters.Samples(Frenemy.Rules));
+        Say("Notes of every sort are in the log.");
+    }
 }

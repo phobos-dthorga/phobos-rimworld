@@ -1,6 +1,6 @@
 # Care, friends and frenemies by radio mail, with tapes and a recorder (5 Dec 2026)
 
-**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). **The recorder, the camera and the tape shelf are built too** (CL13, CL14, CL17 to CL19; Framework 0.468.0 and Radio 0.223.0; [as built](#the-shelf-the-recorder-and-the-camera-as-built)), so step 2 is whole. **Step 3 is built** and not tested (CL10 and CL31 to CL35; Framework 0.469.0 and Radio 0.224.0; [as built](#by-themselves-as-built)). **Of step 4, friends and sweethearts are built** and not tested (CL9, CL36 to CL39 and the setting of card 6; Framework 0.470.0 and Radio 0.225.0; [as built](#friends-and-sweethearts-as-built)). Frenemies (CL40) and the last of what is opened to other modders (CL43, CL44) come next.
+**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). **The recorder, the camera and the tape shelf are built too** (CL13, CL14, CL17 to CL19; Framework 0.468.0 and Radio 0.223.0; [as built](#the-shelf-the-recorder-and-the-camera-as-built)), so step 2 is whole. **Step 3 is built** and not tested (CL10 and CL31 to CL35; Framework 0.469.0 and Radio 0.224.0; [as built](#by-themselves-as-built)). **Of step 4, friends and sweethearts are built** and not tested (CL9, CL36 to CL39 and the setting of card 6; Framework 0.470.0 and Radio 0.225.0; [as built](#friends-and-sweethearts-as-built)). **Frenemies are built** and not tested (CL40; Radio 0.226.0; [as built](#frenemies-as-built)). The last of what is opened to other modders (CL43, CL44) comes next.
 
 **Where it came from:** the owner, on 4 Dec 2026: "I think one feature we can provide when it comes to mail and data, and a very useful one at this, also in addition to a patient's medical readings, is psychological therapy! And the value of what is given in reply can be adjusted by what the storyteller feels worthwhile at any given time. This will go towards potentially even breaking a pawn out of a mental state or even coma, instantaneously. I think too we could potentially open the door to having colonists manage some of these things to themselves, gated behind a setting [...] We'll also get to see the emails that are sent back and forth. I'm just wondering though, whether we should categorize such emails in their own folder" [O].
 
@@ -247,7 +247,7 @@ All authored by the agent [A], for the owner to revise.
 | **People look after each other by mail** (built, Radio 0.224.0) | On | 3 | Risk low. It is the switch of the counselling kind, made from its Def |
 | **The lowest goodwill they may spend down to** (built, Radio 0.224.0) | 20, of 0, 20, 40, 60 and never any | 3 | Card 1 |
 | **People make friends by letter** (built, Radio 0.225.0) | On | 4 | Card 5; made from the kind's Def |
-| A switch for frenemies | On | 4 | Card 5; made from the kind's Def |
+| **People have their frenemies** (built, Radio 0.226.0) | On | 4 | Card 5; made from the kind's Def |
 | **How busy the mail is** (built, Radio 0.225.0) | Normal, of Quiet, Normal, Lively | 4 | Card 6. Quiet is about half the pen pals and letters, Lively about double |
 | **The most a counsellor sends back** (built, Radio 0.222.0) | A video, of A letter, Their voice, A video | 2 | Card 2: "the best the link carries in time; you can cap it" |
 
@@ -541,6 +541,64 @@ Dev action **Friends by letter: fill to the caps**, for a recording at the worst
 | What outside it notices | Moods and opinions, the friend's own person in the world, caravans, guests, the colony's numbers, the radio log |
 
 **Differences from the plan** [A]: lively or quiet changes how many friends there are and how often people look for one, not how fast a letter is answered, as half the friends are half the letters already.
+
+## Frenemies as built
+
+Radio 0.226.0, 5 Dec 2026; test rows 1901 to 1909. **Not yet tested in game.** One setting is new: **People have their frenemies**, on. Every figure is authored by the agent [A], for the owner to revise.
+
+### Who (CL40)
+
+- **The game's own opinion, the good and the bad apart** (`Frenemies.RegardOf`): what each social thought and each relation adds or takes. Two who are nothing to each other and two who think much of both have the same sum, so the sum alone cannot tell.
+- **At least 10 good and 10 bad, from both**, and neither's sum at -30 or less. Never a couple. The young only with the young, which is our own rule of 18 again.
+- **One look an hour for each home**: one colonist by chance, compared with at most 8 others. One frenemy each, 20 pairs in all.
+- **Somebody far away** becomes one in one way only: a friendship by letter that is over goes on as this, at 50 in 100, where the two were at least friends. Nobody begins with a stranger.
+
+### The notes
+
+| Kind | When | Mood of whoever reads it, 1 day |
+| --- | --- | --- |
+| **Barb** | What is left when it is none of the others | -2, and an opinion of -6 for 12 days |
+| **Good** | 15 in 100 of the rest, and 3 more for each level of Social | +2, for both |
+| **Dare** | 15 in 100 | +1 |
+| **Kind** | Up to 40 in 100, by how much of what they think is good | +3 |
+| **Grumble** | After they have carried the other to a bed | +3 |
+| **Thanks** | The answer to a grumble, always | +3 |
+
+- **At one home a note is left by hand**: no walk, no desk and no radio, when both are awake and able. The social log has it. The next is 2 to 4 days later.
+- **Apart, it goes as a friend's letter does**, by the same carriers and at the same pace.
+- **What it is about** is what the reader has done of late, from the game's own tales, or nothing in particular.
+- **The words are one pack in XML**, and `tests/test_frenemy_notes.py` puts every state together.
+
+### When one is in trouble
+
+- **They fetch the other** (`WorkGiver_PhobosFrenemyRescue`): the game's own rescue on its own terms, as an emergency, under Hauling. Doctors already rescue as their own work, and this is for everybody else.
+- **The complaint follows the game's own memory of being rescued**, so it comes whoever gave the order. Once in two days at most.
+- **For care letters and tapes a frenemy counts as a friend** (`Frenemies.CaresFor`, one place, asked by the three that asked for friends before).
+
+### What becomes of them
+
+After 6 notes: **friends** where each has a sum of 40, or at least 10 good with no more than 5 bad left; **enemies** where both sums are -30 or less. Friends who live apart go on as friends by letter. **A death** leaves the other with -7 for 15 days, and it counts as a loss when somebody asks what weighs on them.
+
+### What it costs to run
+
+[C], not measured.
+
+| When | What |
+| --- | --- |
+| **Each tick** | Nothing |
+| **Each game hour, for each home** | One colonist's opinions of at most 8 others, and theirs of them. For each pair there, a walk over two people's memories |
+| **A note** | One run of the grammar and one walk over the game's tales, about every 3 days for each pair |
+| **Somebody looks for work while one of ours lies hurt out of bed** | A walk over the pairs. The game asks first whether anybody lies so at all |
+| **Switched off** | Nobody looks and nobody writes |
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | See two people who quarrel as more than a number, and count on them when it matters |
+| What it stops them doing | Nothing |
+| How it changes what they do | Two who get on badly are not always worth keeping apart |
+| What outside it notices | Moods and opinions, the social log, the game's rescue, care letters and tapes |
+
+**Differences from the plan** [A]: they do not send back each other's gifts, as frenemies give none; the complaint stands in its place.
 
 ## Pictures
 

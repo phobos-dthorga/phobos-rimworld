@@ -27,31 +27,34 @@ public class PenPalWorker : PhobosCorrespondenceWorker
 {
     /// <summary>What is kept with a pair, by name.</summary>
     internal const string WriteAt = "writeAt", Over = "over";
-    const string TurnIs = "turn", How = "how", Heard = "heard", Wrote = "wrote", LoveIs = "love", Brought = "event", Hurt = "hurt", Refused = "refused", Wants = "asks", OursWrote = "oursWrote", TheirsWrote = "theirsWrote";
+    private protected const string TurnIs = "turn", How = "how", Heard = "heard", Wrote = "wrote", Brought = "event";
+    const string LoveIs = "love", Hurt = "hurt", Refused = "refused", Wants = "asks", OursWrote = "oursWrote", TheirsWrote = "theirsWrote";
     /// <summary>The moments something is due at, each asked about when its time has come.</summary>
-    const string StepAt = "stepAt", ReadAt = "readAt", VisitAt = "visitAt", JoinAt = "joinAt", AskUntil = "askUntil", PartAt = "partAt";
-    static readonly string[] Agenda = { StepAt, ReadAt, VisitAt, JoinAt, AskUntil, PartAt };
+    private protected const string StepAt = "stepAt", ReadAt = "readAt", NoteAt = "noteAt";
+    const string VisitAt = "visitAt", JoinAt = "joinAt", AskUntil = "askUntil", PartAt = "partAt";
+    static readonly string[] Agenda = { StepAt, ReadAt, NoteAt, VisitAt, JoinAt, AskUntil, PartAt };
     /// <summary>Moments that are only looked back at.</summary>
     const string GiftAt = "giftAt", MeetAt = "meetAt", MetAt = "metAt", InvitedUntil = "invitedUntil";
     /// <summary>Days until two who have come to live at one home no longer count as writing to each other, days between two meetings that are felt, and days to wait where nothing takes a letter (authored).</summary>
-    const double PartDays = 5.0, MeetDays = 10.0, TryDays = 0.25;
+    const double PartDays = 5.0, MeetDays = 10.0;
+    private protected const double TryDays = 0.25;
     /// <summary>How often somebody who could write to people they know looks for a stranger all the same (authored).</summary>
     const float StrangerChance = 0.15f;
 
-    static long Now => Find.TickManager.TicksAbs;
-    static long In(double days) => Now + (long)(days * GenDate.TicksPerDay);
+    private protected static long Now => Find.TickManager.TicksAbs;
+    private protected static long In(double days) => Now + (long)(days * GenDate.TicksPerDay);
 
     PenPalExtension? rules;
 
     /// <summary>The figures, words and thoughts of this kind.</summary>
     protected internal PenPalExtension Rules => rules ??= Def.GetModExtension<PenPalExtension>() ?? new PenPalExtension();
 
-    static PenPalTurn TurnOf(PhobosCorrespondence pair) => Enum.TryParse(pair.Fact(TurnIs), out PenPalTurn turn) ? turn : PenPalTurn.Ours;
+    private protected static PenPalTurn TurnOf(PhobosCorrespondence pair) => Enum.TryParse(pair.Fact(TurnIs), out PenPalTurn turn) ? turn : PenPalTurn.Ours;
     static PenPalLove LoveOf(PhobosCorrespondence pair) => Enum.TryParse(pair.Fact(LoveIs), out PenPalLove love) ? love : PenPalLove.None;
     static PenPalEvent EventOf(PhobosCorrespondence pair) => Enum.TryParse(pair.Fact(Brought), out PenPalEvent what) ? what : PenPalEvent.News;
 
     /// <summary>When the soonest of what is due is due.</summary>
-    static void Plan(PhobosCorrespondence pair)
+    private protected static void Plan(PhobosCorrespondence pair)
     {
         long next = -1;
         foreach (string name in Agenda)
@@ -59,19 +62,22 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         pair.dueAt = next;
     }
 
-    static void Set(PhobosCorrespondence pair, string name, double days)
+    private protected static void Set(PhobosCorrespondence pair, string name, double days)
     {
         pair.SetWhen(name, In(days));
         Plan(pair);
     }
 
     /// <summary>Whether a moment has come; it is asked about once.</summary>
-    static bool Came(PhobosCorrespondence pair, string name)
+    private protected static bool Came(PhobosCorrespondence pair, string name)
     {
         if (pair.When(name) is not (>= 0 and var at) || at > Now) return false;
         pair.SetWhen(name, -1);
         return true;
     }
+
+    /// <summary>Whether two who write by this kind are friends: whom one would call by radio, and whose talks count for the letters.</summary>
+    internal virtual bool AreFriends => true;
 
     // ---- Who ----
 
@@ -80,7 +86,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     /// <summary>Somebody who likes talking, or is kind, has room for one more.</summary>
     static bool Sociable(Pawn pawn) => pawn.skills?.GetSkill(SkillDefOf.Social) is { TotallyDisabled: false, passion: not Passion.None } || pawn.story?.traits?.HasTrait(TraitDefOf.Kind) == true;
 
-    static float AgeOf(Pawn pawn) => pawn.ageTracker.AgeBiologicalYearsFloat;
+    private protected static float AgeOf(Pawn pawn) => pawn.ageTracker.AgeBiologicalYearsFloat;
 
     /// <summary>
     /// Whom somebody of the colony's knows and could begin to write to (open to other mods' kinds): radio friends and friends from caravans, family and lovers out in the world, people who were here,
@@ -133,7 +139,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     }
 
     /// <summary>Where somebody out in the world lives, as far as anybody can say: the nearest of their people's towns.</summary>
-    static Settlement? PlaceOf(Pawn far, Map home) => Find.WorldObjects.Settlements.Where(town => town.Faction == far.Faction && WorldPlaces.SameLayer(town.Tile, home.Tile)).OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).FirstOrDefault();
+    private protected static Settlement? PlaceOf(Pawn far, Map home) => Find.WorldObjects.Settlements.Where(town => town.Faction == far.Faction && WorldPlaces.SameLayer(town.Tile, home.Tile)).OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).FirstOrDefault();
 
     // ---- The look ----
 
@@ -151,7 +157,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     }
 
     /// <summary>One of the colony's looks for somebody to write to, and begins where there is somebody.</summary>
-    internal PhobosCorrespondence? Seek(Pawn ours, Map home)
+    internal virtual PhobosCorrespondence? Seek(Pawn ours, Map home)
     {
         bool outside = Correspondences.May(Def, ours, outsider: true);
         List<PenPalPerson> people = Partners(ours, home).Where(person => (outside || person.Pawn.IsColonist) && Fits(ours, person.Pawn, home, person.How is "family" or "partner", stranger: false)).ToList();
@@ -191,7 +197,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     }
 
     /// <summary>They are at one place now, and have no need of letters.</summary>
-    static bool Near(Pawn one, Pawn other) => one.MapHeld != null && one.MapHeld == other.MapHeld || one.GetCaravan() is { } caravan && caravan == other.GetCaravan();
+    private protected static bool Near(Pawn one, Pawn other) => one.MapHeld != null && one.MapHeld == other.MapHeld || one.GetCaravan() is { } caravan && caravan == other.GetCaravan();
 
     /// <summary>Whether something would take the letter now. Where nothing would, it is asked again only after some hours.</summary>
     internal bool WouldGo(PhobosCorrespondence pair, Pawn writer)
@@ -202,7 +208,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     }
 
     /// <summary>It is written, and goes. False where nothing takes it after all: it is written again later.</summary>
-    internal bool Written(PhobosCorrespondence pair, Pawn writer)
+    internal virtual bool Written(PhobosCorrespondence pair, Pawn writer)
     {
         if (!WritesNow(pair, writer) || pair is not { ours: { } ours, other: { } other } || Rules.words is not { } words) return false;
         bool fromOurs = writer == ours;
@@ -226,7 +232,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     }
 
     /// <summary>Hands a letter to whatever takes it. Nothing has changed where nothing does.</summary>
-    static bool Sends(PhobosCorrespondence pair, PhobosMessage letter, bool fromOurs)
+    private protected static bool Sends(PhobosCorrespondence pair, PhobosMessage letter, bool fromOurs)
     {
         (string turn, long step) = (pair.Fact(TurnIs), pair.When(StepAt));
         pair.SetFact(TurnIs, PenPalRule.Sent(TurnOf(pair)).ToString());
@@ -263,9 +269,12 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         return (Rand.Chance(0.3f) ? RadioFriends.FriendNews(ref nobody, faction, tile) : RadioWorldNews.Everyday()).Text;
     }
 
-    PhobosMessage Compose(PhobosCorrespondence pair, Pawn writer, Pawn reader, PenPalEvent what, string words)
+    PhobosMessage Compose(PhobosCorrespondence pair, Pawn writer, Pawn reader, PenPalEvent what, string words) =>
+        Compose(pair, writer, ("PhobosRadioPen_Subject" + what).Translate(writer.LabelShortCap.Named("WRITER"), reader.LabelShort.Named("READER")).Resolve(), words);
+
+    private protected PhobosMessage Compose(PhobosCorrespondence pair, Pawn writer, string subject, string words)
     {
-        string subject = ("PhobosRadioPen_Subject" + what).Translate(writer.LabelShortCap.Named("WRITER"), reader.LabelShort.Named("READER")).Resolve(), key = WorldPost.KeyOf(writer);
+        string key = WorldPost.KeyOf(writer);
         var letter = new PhobosMessage(Rules.mail, MailGrade.Routine, subject, words) { signed = writer.LabelShortCap, kilobytes = Rules.kilobytes };
         if (writer.IsColonist) return OwnPost.From(letter, key, writer.LabelShortCap);
         if (pair.place is { Destroyed: false } place) letter.From(place);
@@ -329,7 +338,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     }
 
     /// <summary>They answer. False where nothing takes it now, or nobody is at home to have it.</summary>
-    bool FarWrites(PhobosCorrespondence pair)
+    private protected virtual bool FarWrites(PhobosCorrespondence pair)
     {
         if (pair is not { ours: { } ours, other: { Spawned: false } other } || RadioCarrier.HomeOf(ours) is not { } home || Rules.words is not { } words) return false;
         if (pair.place is not { Destroyed: false } at || at.Faction != other.Faction) pair.place = PlaceOf(other, home);
@@ -345,10 +354,13 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         return true;
     }
 
+    string TheirWords(PhobosCorrespondence pair, Pawn ours, Pawn other, PenPalEvent what, RulePackDef words) =>
+        WithOurs(pair, ours, PenPalLetters.Write(words, FactsOf(pair, other, ours, false, new PenPalStory(PenPalStory.Quiet), what), PenPalLetters.Theirs));
+
     /// <summary>Their letter, and under it the one it answers, so that one message holds both.</summary>
-    string TheirWords(PhobosCorrespondence pair, Pawn ours, Pawn other, PenPalEvent what, RulePackDef words)
+    private protected static string WithOurs(PhobosCorrespondence pair, Pawn ours, string text)
     {
-        string text = PenPalLetters.Write(words, FactsOf(pair, other, ours, false, new PenPalStory(PenPalStory.Quiet), what), PenPalLetters.Theirs), wrote = pair.Fact(Wrote);
+        string wrote = pair.Fact(Wrote);
         return wrote.Length == 0 ? text : text + "\n\n" + "PhobosRadioPen_Quoted".Translate(ours.LabelShortCap.Named("OURS")).Resolve() + "\n" + wrote;
     }
 
@@ -422,7 +434,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         Plan(pair);
     }
 
-    double AnswerIn => PenPalRule.AnswerDays(Rules.answerDays.min, Rules.answerDays.max, Rand.Value, 1f);
+    private protected double AnswerIn => PenPalRule.AnswerDays(Rules.answerDays.min, Rules.answerDays.max, Rand.Value, 1f);
 
     /// <summary>What comes with a letter or of it is settled, and said beside it in plain words.</summary>
     void Brings(PhobosCorrespondence pair, PhobosMessage letter, PenPalEvent what, Map home)
@@ -464,7 +476,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     // ---- It is read ----
 
     /// <summary>Whoever it is for reads it: at once at home, and when they are back where they are away.</summary>
-    void Reads(PhobosCorrespondence pair)
+    private protected virtual void Reads(PhobosCorrespondence pair)
     {
         if (pair is not { ours: { } ours, other: { } other }) return;
         (Pawn reader, Pawn writer) = pair.BothOurs && TurnOf(pair) == PenPalTurn.Theirs ? (other, ours) : (ours, other);
@@ -496,14 +508,32 @@ public class PenPalWorker : PhobosCorrespondenceWorker
                 Forgives(reader, writer);
                 Forgives(writer, reader);
                 break;
-            case PenPalEvent.Parts:
+            case PenPalEvent.Parts when !GoesOnAs(pair, reader):
                 pair.SetFact(Over, "parted");
                 Correspondences.End(pair);
                 break;
         }
     }
 
-    static void Feels(Pawn pawn, ThoughtDef? thought, int stage, Pawn about)
+    /// <summary>Some who have said that they will not write again cannot leave it at that: from then on they write to have the last word (CL40).</summary>
+    bool GoesOnAs(PhobosCorrespondence pair, Pawn reader)
+    {
+        if (Rules.fallsTo is not { Worker: PenPalWorker worker } def || pair.Stage < 1 || !Rand.Chance(PenPalRule.LastWordChance) || !Correspondences.May(def, reader, outsider: !pair.BothOurs) || !Correspondences.Become(pair, def)) return false;
+        worker.Takes(pair);
+        return true;
+    }
+
+    internal void Takes(PhobosCorrespondence pair) => Taken(pair);
+
+    /// <summary>Two who wrote by another kind write by this one from now on.</summary>
+    private protected virtual void Taken(PhobosCorrespondence pair)
+    {
+        pair.SetFact(Brought, "");
+        pair.SetFact(Hurt, "");
+        pair.SetFact(Heard, "");
+    }
+
+    private protected static void Feels(Pawn pawn, ThoughtDef? thought, int stage, Pawn about)
     {
         if (thought != null) pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(ThoughtMaker.MakeThought(thought, Math.Clamp(stage, 0, thought.stages.Count - 1)), about);
     }

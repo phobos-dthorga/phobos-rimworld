@@ -86,6 +86,9 @@ public static class PenPalRule
     /// <summary>The trust a letter that hurt takes, and what seeing each other gives.</summary>
     public const float QuarrelTrust = 0.15f, MeetingTrust = 0.1f;
 
+    /// <summary>How often two who part go on writing all the same, to have the last word.</summary>
+    public const float LastWordChance = 0.5f;
+
     const double QuarrelChance = 0.04, JoinChance = 0.08, VisitChance = 0.07, InviteChance = 0.08, GiftChance = 0.12;
 
     /// <summary>How many letters and friends there are, as a share of the usual.</summary>

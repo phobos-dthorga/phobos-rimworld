@@ -77,6 +77,7 @@ It costs no goodwill. It needs a radio that carries mail. What each person may d
         <quarrelOpinion>PhobosRadio_PenQuarrel</quarrelOpinion>
         <metThought>PhobosRadio_PenMet</metThought>
         <lostThought>PhobosRadio_PenLost</lostThought>
+        <fallsTo>PhobosRadio_Frenemies</fallsTo>
         <gifts>
           <Chocolate>4~10</Chocolate>
           <Pemmican>10~20</Pemmican>
