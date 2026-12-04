@@ -1,0 +1,51 @@
+{
+  "file": "great-bowl-platform-1.png",
+  "sha256": "bb4491d90ddcf3637668601d187384b62a60f65d259e34335f6cc2a6647f1fe7",
+  "date": "2026-12-04T18:54:05",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the TOP SURFACES ONLY. Show no vertical front or side faces.\n\nCreate ORIGINAL game art of three separate steel parts of a hanging radio telescope receiver, laid out with wide white gaps between them on a plain pure white background. Image 1 is our approved dish stand: match its camera, outline weight, shading and steel.\n\nPart one, filling the left half of the canvas: a hanging platform, an equilateral triangle of pale grey steel beams with one corner pointing straight up, built as an open lattice of girders through which the white background shows, with a solid round hub plate in its middle, a cable clamp on each of the three corners, and a narrow walkway along each side.\n\nPart two, along the top of the right half: a long, slim, straight steel girder lying exactly horizontal, its upper side a ladder of cross braces with two rails along it, both ends square, ten times as long as it is wide.\n\nPart three, in the lower right: a round receiver dome seen from straight above, a perfect circle, cream white, made of eight curved segments meeting in a small round cap in its middle, with a thin dark steel ring round it, a small rose-pink ring at its cap and a small red lamp.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every part, soft flat cel shading with two or three tones per material, muted colours, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadows on the ground.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/huge-telescopes-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 931,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 355
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2303
+  },
+  "cost_usd": 0.0475,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 24.1,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+      "sha256": "291e2a747e1e8084c345a096287ed98103c8bc2a7a1b4b92fd7b645120445831",
+      "role": "our approved satellite dish's stand: match its camera, outline weight, shading and steel"
+    }
+  ]
+}

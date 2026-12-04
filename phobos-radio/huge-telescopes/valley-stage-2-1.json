@@ -1,0 +1,51 @@
+{
+  "file": "valley-stage-2-1.png",
+  "sha256": "79a04460efef4e648facba51fa609a18787e3c98a9f908b93e94f0ad4cf3fe35",
+  "date": "2026-12-04T18:57:34",
+  "prompt": "Edit Image 1, our own painted picture of a finished valley telescope, to show THE SAME PLACE EARLIER, while it was being built. Keep the camera, the framing, the hills, the trees, the sky, the clouds, the light, the camp of red-roofed huts, the mast, the water tank and the dirt road EXACTLY where and as they are. Change only what is said here.\n\nThere are no panels yet. Inside the ring, in place of the grey panels, show the bare brown earth of the round hollow, smoothly dug, with a very fine, regular net of thin steel cables stretched over it from side to side. The white ring beam on its legs stays complete. Of the six white towers only the two on the left and the one at the front left are finished; the other three are only half as high, their tops open. Remove the small white cabin and every long cable that runs from the towers.\n\nThe same painted style, the same colours and the same evening light as Image 1. No text, no letters, no numbers, no people, no animals, no frame.",
+  "seed": 1,
+  "size": [
+    1536,
+    864
+  ],
+  "request_file": "assets/phobos-radio/requests/huge-telescopes-2-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1532,
+    "input_tokens_details": {
+      "image_tokens": 1296,
+      "text_tokens": 236
+    },
+    "output_tokens": 1078,
+    "output_tokens_details": {
+      "image_tokens": 1078,
+      "text_tokens": 0
+    },
+    "total_tokens": 2610
+  },
+  "cost_usd": 0.0439,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x864",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    864
+  ],
+  "seconds": 23.4,
+  "references": [
+    {
+      "image": "assets/phobos-radio/generated/valley-finished/valley-finished-1.png",
+      "sha256": "0d93d1c02922fa07b7a2251b755e8ed9f2cd8af883fc195c384a7563193dd836",
+      "role": "our own bought picture of the finished telescope: keep its camera, land, sky, light and camp exactly, change only the telescope"
+    }
+  ]
+}

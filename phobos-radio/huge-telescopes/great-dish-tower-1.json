@@ -1,0 +1,51 @@
+{
+  "file": "great-dish-tower-1.png",
+  "sha256": "537b4314b6f1d55a376509911e265dc58606d0ccca44afce28fb410a8ae32b81",
+  "date": "2026-12-04T18:52:21",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite: the round tower that carries a huge radio telescope dish, seen from directly above, WITHOUT the dish. Image 1 is our approved small dish stand: match its camera, outline weight, shading and finish, but draw a much larger building.\n\nSquare canvas. The building is a perfect circle that fills about 94 percent of the canvas, centred, on a plain pure white background. From the outside in: a wide ring of pale concrete apron made of large slabs with thin joints; a round flat roof of pale grey concrete with four small roof hatches and two vents on it and a narrow walkway with a thin handrail around its edge; on the roof a big circular steel rail track; at the centre a large round dark steel turntable with a toothed ring around it, two heavy parallel bearing cheeks standing on it and a thick bundle of cables going down through its middle. A single grey steel door hood on the apron at the bottom, with two steps. Three small orange marks on the turntable's edge.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No dish, no antenna, no text, no letters, no numbers, no logos, no people, no shadow on the ground.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/huge-telescopes-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 911,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 335
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2667
+  },
+  "cost_usd": 0.059,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 32.5,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+      "sha256": "291e2a747e1e8084c345a096287ed98103c8bc2a7a1b4b92fd7b645120445831",
+      "role": "our approved satellite dish's stand: match its camera, outline weight, shading, materials and finish; draw a much larger BUILDING, not this stand"
+    }
+  ]
+}

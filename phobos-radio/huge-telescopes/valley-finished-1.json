@@ -1,0 +1,44 @@
+{
+  "file": "valley-finished-1.png",
+  "sha256": "0d93d1c02922fa07b7a2251b755e8ed9f2cd8af883fc195c384a7563193dd836",
+  "date": "2026-12-04T18:54:32",
+  "prompt": "A wide painted landscape, seen from high on a hillside, looking down into a natural round valley among steep forested hills.\n\nThe whole floor of the valley is a single enormous shallow dish, 300 metres across, lined with thousands of small pale grey triangular metal panels that form one smooth round hollow, circular but seen at a slant as a wide ellipse. It fills the middle third of the picture and dwarfs everything. A slim white ring beam on thin concrete legs runs all round its edge. Six tall slender white lattice towers stand evenly round it, higher than the nearest hills, and from their tops six thin steel cables run inward to one small cream-white receiver cabin that hangs high over the middle of the dish. On the left shoulder of the valley stands a small camp: five simple wooden and steel huts with rust-red roofs, a water tank, a short radio mast and a dirt road that winds down to the ring. Distant blue ridges behind, a wide calm evening sky with a few thin clouds, warm low light from the left.\n\nThe frontier of a thinly settled planet far from Earth, with rough, practical, hand-built things beside very fine engineering.\n\nStyle: a clean painted illustration in the manner of the RimWorld game's own loading pictures: simplified shapes, soft flat brushwork, dark thin outlines only on built things, muted earthy colours. Not a photograph, not a 3D render. No text, no letters, no numbers, no logos, no people, no animals, no vehicles, no frame.",
+  "seed": 1,
+  "size": [
+    1536,
+    864
+  ],
+  "request_file": "assets/phobos-radio/requests/huge-telescopes-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/generations",
+  "usage": {
+    "input_tokens": 315,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 315
+    },
+    "output_tokens": 1078,
+    "output_tokens_details": {
+      "image_tokens": 1078,
+      "text_tokens": 0
+    },
+    "total_tokens": 1393
+  },
+  "cost_usd": 0.0339,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x864",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    864
+  ],
+  "seconds": 25.8
+}

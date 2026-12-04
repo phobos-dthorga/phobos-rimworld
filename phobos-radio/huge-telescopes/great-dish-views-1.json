@@ -1,0 +1,56 @@
+{
+  "file": "great-dish-views-1.png",
+  "sha256": "e1f6673fe17707ef5799ab591da65e38b22bcf9840fecd127fa4a7cb9d3da35d",
+  "date": "2026-12-04T18:52:56",
+  "prompt": "FLAT FRONT VIEW AND FLAT BACK VIEW of one object, side by side, with no perspective and no tilt: both are perfect circles of exactly the same size.\n\nCreate ORIGINAL game art of one huge radio telescope dish, 13 metres across. Left half of the canvas: the dish seen straight from the FRONT. Right half: the same dish seen straight from BEHIND. Each circle fills about 94 percent of its square half and is centred in it, on a plain pure white background, with a clear white gap between them.\n\nFront: a shallow round bowl made of many cream-white wedge-shaped panels in seven rings and forty spokes, each with a hairline grey joint. The inner four rings are solid and nearly white, the outer three are of fine perforated metal and a little darker and cooler. A soft even shading is darker towards the middle. A slim dark steel rim. A round grey hub cap at the middle, and three small dark steel mounts, evenly spaced, a third of the way in from the rim. Nothing stands in front of the dish: no legs, no feed, no receiver.\n\nBack: an open steel lattice. Thirty radial trusses run from a heavy round hub to the rim, joined by five rings of thinner beams, over the grey underside of the panels. A big round dark bearing plate at the hub with a thin orange ring around it, and two heavy counterweight blocks beside it.\n\nImage 1 and Image 2 are our approved small dish from the front and from behind: match their outline weight, shading and finish.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around the whole shape, thinner dark lines inside, soft flat cel shading, muted colours, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow.",
+  "seed": 1,
+  "size": [
+    2560,
+    1280
+  ],
+  "request_file": "assets/phobos-radio/requests/huge-telescopes-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1548,
+    "input_tokens_details": {
+      "image_tokens": 1152,
+      "text_tokens": 396
+    },
+    "output_tokens": 1520,
+    "output_tokens_details": {
+      "image_tokens": 1520,
+      "text_tokens": 0
+    },
+    "total_tokens": 3068
+  },
+  "cost_usd": 0.0568,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "2560x1280",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    2560,
+    1280
+  ],
+  "seconds": 25.8,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFace.png",
+      "sha256": "eb999635886af0cb0c20de96f62df270e7a106a5daaf6a634c9164c07d5720e6",
+      "role": "our approved small dish from the front: match its outline weight, shading and cream finish; the new dish is far larger, made of many panels"
+    },
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishBack.png",
+      "sha256": "1c59751d8072156c71ee20d0cad59f33587ba94aa2ff240f9222859745211cb3",
+      "role": "our approved small dish from behind: match its steel and its finish; the new dish has a much finer lattice of beams"
+    }
+  ]
+}
