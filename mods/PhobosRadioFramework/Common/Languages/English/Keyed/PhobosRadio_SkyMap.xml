@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The map of the sky in hydrogen (Radio 0.185.0; docs/development/radio-hydrogen-line.md, HL16 to HL20). Agent-authored words. -->
+  <PhobosRadioSky_Button>Sky map</PhobosRadioSky_Button>
+  <PhobosRadioSky_ButtonDesc>The galaxy's hydrogen, as your radio telescopes have mapped it so far: the map, the line at any place on it, and everything found.</PhobosRadioSky_ButtonDesc>
+  <PhobosRadioSky_Title>The sky in hydrogen</PhobosRadioSky_Title>
+  <PhobosRadioSky_ViewStrength>Strength</PhobosRadioSky_ViewStrength>
+  <PhobosRadioSky_ViewStrengthTip>How much hydrogen there is in each direction: deep blue for hardly any, gold for the most. The bright band is the galaxy's own flat disc, seen from inside.</PhobosRadioSky_ViewStrengthTip>
+  <PhobosRadioSky_ViewSpeed>Speed</PhobosRadioSky_ViewSpeed>
+  <PhobosRadioSky_ViewSpeedTip>How the gas moves: blue comes towards us, red goes away from us, and pale does neither.</PhobosRadioSky_ViewSpeedTip>
+  <PhobosRadioSky_ViewAbove>From above</PhobosRadioSky_ViewAbove>
+  <PhobosRadioSky_ViewAboveTip>The galaxy as somebody far above it would see it, worked out from how its gas moves.</PhobosRadioSky_ViewAboveTip>
+  <PhobosRadioSky_ViewAboveNot>Not known yet. It needs nearly the whole bright band on the map, so that somebody can work out how the galaxy turns.</PhobosRadioSky_ViewAboveNot>
+  <PhobosRadioSky_WantNotKnown>That strip is known as well as your telescopes can make it.</PhobosRadioSky_WantNotKnown>
+  <PhobosRadioSky_WantNoTelescope>No radio telescope of yours is listening now.</PhobosRadioSky_WantNoTelescope>
+  <PhobosRadioSky_StripTip>The strip {STRIP}</PhobosRadioSky_StripTip>
+  <PhobosRadioSky_StripUnknown>Not heard yet.</PhobosRadioSky_StripUnknown>
+  <PhobosRadioSky_StripKnown>Known down to {KELVIN} K in each channel. Another look makes it clearer.</PhobosRadioSky_StripKnown>
+  <PhobosRadioSky_StripWant>Click to have a telescope listen here next.</PhobosRadioSky_StripWant>
+  <PhobosRadioSky_StripWanted>Next in line for a telescope. Click to take that back.</PhobosRadioSky_StripWanted>
+  <PhobosRadioSky_North>{DEGREES}° north</PhobosRadioSky_North>
+  <PhobosRadioSky_South>{DEGREES}° south</PhobosRadioSky_South>
+  <PhobosRadioSky_Us>we are here</PhobosRadioSky_Us>
+  <PhobosRadioSky_TileArms>Arms</PhobosRadioSky_TileArms>
+  <PhobosRadioSky_TileArmsTip>How many arms the galaxy has. They wind outwards at about {DEGREES} degrees.</PhobosRadioSky_TileArmsTip>
+  <PhobosRadioSky_TileFar>To the middle</PhobosRadioSky_TileFar>
+  <PhobosRadioSky_TileFarTip>How far this planet's star is from the middle of the galaxy.</PhobosRadioSky_TileFarTip>
+  <PhobosRadioSky_LightYears>{FAR} light-years</PhobosRadioSky_LightYears>
+  <PhobosRadioSky_TileSpeed>Our speed</PhobosRadioSky_TileSpeed>
+  <PhobosRadioSky_TileSpeedTip>How fast this planet's star goes round the middle of the galaxy.</PhobosRadioSky_TileSpeedTip>
+  <PhobosRadioSky_Kms>{SPEED} km/s</PhobosRadioSky_Kms>
+  <PhobosRadioSky_TileYear>One turn</PhobosRadioSky_TileYear>
+  <PhobosRadioSky_TileYearTip>How long this planet's star takes to go round the galaxy once.</PhobosRadioSky_TileYearTip>
+  <PhobosRadioSky_MillionYears>{YEAR} million years</PhobosRadioSky_MillionYears>
+  <PhobosRadioSky_AboveText>Far from the middle, where there are hardly any stars, the gas goes round as fast as it does here. It should be slower. Most of this galaxy is something nobody can see.</PhobosRadioSky_AboveText>
+  <PhobosRadioSky_LineNone>The line: move the mouse over a strip that is known</PhobosRadioSky_LineNone>
+  <PhobosRadioSky_LineAt>The line at {STRIP}, {ROUND}° round</PhobosRadioSky_LineAt>
+  <PhobosRadioSky_AxisComing>coming towards us</PhobosRadioSky_AxisComing>
+  <PhobosRadioSky_AxisGoing>going away from us</PhobosRadioSky_AxisGoing>
+  <PhobosRadioSky_LineTip>How much radio comes from here at each speed of the gas, in km/s. Each bump is gas at a speed of its own: one arm of the galaxy, or a cloud by itself.\n\nThe thin blue-green line is the same drawn {TIMES} times larger, to show faint things.\n\nIn the Engineer display the scale shows the frequency in MHz.</PhobosRadioSky_LineTip>
+  <PhobosRadioSky_Telescopes>Telescopes</PhobosRadioSky_Telescopes>
+  <PhobosRadioSky_Progress>{DONE} of {ALL} strips on the map</PhobosRadioSky_Progress>
+  <PhobosRadioSky_WaitingText>Strips at home that wait for a researcher at a research bench: {COUNT}.</PhobosRadioSky_WaitingText>
+  <PhobosRadioSky_NoTelescope>No radio telescope is in orbit.</PhobosRadioSky_NoTelescope>
+  <PhobosRadioSky_Findings>Found</PhobosRadioSky_Findings>
+  <PhobosRadioSky_NoFindings>Nothing yet. The first strip a researcher works out will be the first finding.</PhobosRadioSky_NoFindings>
+  <PhobosRadioSky_FoundBy>by {PAWN}</PhobosRadioSky_FoundBy>
+  <PhobosRadioSky_Rename>Rename</PhobosRadioSky_Rename>
+  <PhobosRadioSky_FoundFirst>The first strip of the sky</PhobosRadioSky_FoundFirst>
+  <PhobosRadioSky_FoundArms>The galaxy has {COUNT} arms</PhobosRadioSky_FoundArms>
+  <PhobosRadioSky_FoundCurve>How the galaxy turns</PhobosRadioSky_FoundCurve>
+  <PhobosRadioSky_FoundWhole>The whole sky: {NAME}</PhobosRadioSky_FoundWhole>
+  <PhobosRadioSky_Coming>coming towards us</PhobosRadioSky_Coming>
+  <PhobosRadioSky_Going>going away from us</PhobosRadioSky_Going>
+  <PhobosRadioSky_LetterFirst>{PAWN} has worked out the first strip of the sky. There is a small, steady bump in the noise, and the bump is hydrogen: cold gas between the stars, giving off its own faint radio line at 1,420 megahertz.\n\nNobody has mapped this galaxy before, and the rest of the map is still dark. The "Sky map" button on a telescope and on your radio stations shows it as it grows.</PhobosRadioSky_LetterFirst>
+  <PhobosRadioSky_LetterCloud>Out on its own in the sky, {PAWN} has found a cloud of gas that is on no list. It is {WAY} at {FAST} kilometres a second, and it belongs to no arm of the galaxy.\n\nWhoever finds a cloud names it. {PAWN} calls it {NAME}. You can change the name on the sky map.</PhobosRadioSky_LetterCloud>
+  <PhobosRadioSky_LetterArms>The bright band across the sky has come apart on {PAWN}'s paper. The line there is not one bump but several, each moving at its own speed, and each of them is an arm of the galaxy. {PAWN} has counted {COUNT} arms.</PhobosRadioSky_LetterArms>
+  <PhobosRadioSky_LetterCurve>{PAWN} has worked out how the galaxy turns. This planet's star is about {FAR} light-years from the middle. It goes round at {SPEED} kilometres a second, and one turn takes about {YEAR} million years.\n\nOne thing does not fit. Far out, where there are hardly any stars, the gas should go round more slowly. It does not. {PAWN} has done the sum three times, and there is only one answer: most of this galaxy is something that gives off no light and no radio at all.\n\nThe sky map can now show the galaxy from above.</PhobosRadioSky_LetterCurve>
+  <PhobosRadioSky_LetterWhole>The last dark strip is filled in. The whole sky is on the map, and it is one galaxy, seen from inside.\n\n{PAWN} worked out the last strip, and has named the galaxy {NAME}. You can change the name on the sky map.\n\nThe telescopes go on listening. Each new look at a strip makes it clearer, and the faintest clouds may still be hiding in the noise.</PhobosRadioSky_LetterWhole>
+  <PhobosRadioSky_PointsGiven>Research: {POINTS} points for {PROJECT}.</PhobosRadioSky_PointsGiven>
+  <PhobosRadioSky_PointsWait>No research project is chosen, so the research points wait until one is.</PhobosRadioSky_PointsWait>
+  <PhobosRadioSky_Log>{PAWN} found something in the sky: {FINDING}</PhobosRadioSky_Log>
+  <PhobosRadioSky_Crossing>Strips of the sky from {CALL}</PhobosRadioSky_Crossing>
+  <PhobosRadioSky_FirstHomeLabel>The first strip of the sky</PhobosRadioSky_FirstHomeLabel>
+  <PhobosRadioSky_FirstHome>{CALL} has sent its first strip of the sky down to {HOME}. So far it is only numbers.\n\nAnybody who does research will work it out at a powered research bench, in about half an hour. The map, and a few research points, come from that.</PhobosRadioSky_FirstHome>
+  <PhobosRadioSky_DoingSilent>Silent: it hears nothing now.</PhobosRadioSky_DoingSilent>
+  <PhobosRadioSky_DoingFull>Its memory is full, so it has stopped listening until a home takes some strips down.</PhobosRadioSky_DoingFull>
+  <PhobosRadioSky_DoingStrip>Listening along the strip {STRIP}: {DONE} done.</PhobosRadioSky_DoingStrip>
+  <PhobosRadioSky_DoingDone>Every strip is known as well as it can make it.</PhobosRadioSky_DoingDone>
+  <PhobosRadioSky_DoingTurning>Turning to its next strip.</PhobosRadioSky_DoingTurning>
+  <PhobosRadioSky_Aboard>Strips aboard: {COUNT}.</PhobosRadioSky_Aboard>
+  <PhobosRadioSky_DownNow>It can send to {HOME} now.</PhobosRadioSky_DownNow>
+  <PhobosRadioSky_DownIn>It can next send to {HOME} in {TIME}.</PhobosRadioSky_DownIn>
+  <PhobosRadioSky_DownNever>It cannot send to {HOME}. {WHY}</PhobosRadioSky_DownNever>
+  <PhobosRadioSky_Launched>The radio telescope {CALL} is in orbit, and its dish has opened. It listens to the hydrogen between the stars, one strip of the sky after another, and sends the strips down when it passes over a home of yours whose station has a data modem.\n\nA researcher works each strip out at a research bench. The "Sky map" button on the telescope and on your radio stations shows what is known.</PhobosRadioSky_Launched>
+  <PhobosRadioSky_PassNote>A radio telescope. It sends down the strips of the sky it has heard.</PhobosRadioSky_PassNote>
+</LanguageData>

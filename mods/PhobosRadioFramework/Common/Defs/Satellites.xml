@@ -327,6 +327,82 @@
     </modExtensions>
   </ThingDef>
 
+  <!-- Radio 0.185.0 (docs/development/radio-hydrogen-line.md, HL16): a radio telescope in a low orbit, for the hydrogen line at 1,420.4 MHz, far from every
+       machine on the ground. After the real ones whose dish unfolded in orbit, smaller [authored: 5 m, 60 K in all]. It listens along one strip of the
+       sky at a time and sends the strips home as data, by the radio the mail satellite has. Cost, work and research are authored, for the owner to revise. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_OrbitTelescope</defName>
+    <label>radio telescopes in orbit</label>
+    <description>Put a folding dish and a very quiet receiver in orbit, far above the radio noise of every machine on the ground, and map the cold hydrogen between the stars. Nobody has ever mapped this galaxy.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_Satellites</li>
+    </prerequisites>
+    <researchViewX>14.00</researchViewX>
+    <researchViewY>5.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_SatelliteTelescope</defName>
+    <label>radio telescope satellite</label>
+    <description>A radio telescope on its transport cradle, its dish of five metres folded shut. In orbit it listens to the cold hydrogen between the stars, along one strip of the sky after another, and sends each strip down as data when it passes over a home whose radio station has a data modem. A researcher works the strips out at a research bench, and a map of the galaxy grows, with now and then something nobody has seen before. It passes on no calls and no mail. Load it into a launch silo to put it in orbit.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Satellites/SatelliteTelescope</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>110</Mass>
+      <Flammability>0.3</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>40000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>80</Plasteel>
+      <Gold>30</Gold>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>4</ComponentSpacer>
+      <Chemfuel>200</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>PhobosRadio_OrbitTelescope</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <relaysCalls>false</relaysCalls>
+        <mailRadio>PhobosRadio_SatelliteMailRadio</mailRadio>
+        <!-- Some 43 strips: about eleven days of listening with nobody to send them to. -->
+        <memoryMegabytes>16</memoryMegabytes>
+        <telescope>
+          <dishMetres>5</dishMetres>
+          <systemNoiseK>60</systemNoiseK>
+          <shareSeen>0.4</shareSeen>
+          <hoursPerStrip>6</hoursPerStrip>
+          <mostLooks>4</mostLooks>
+          <kilobytesPerStrip>369</kilobytesPerStrip>
+        </telescope>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <!-- A satellite's repeater as the far end of a hop: never on a map, like a settlement's radio. A few watts and small aerials, after
        AO-91's class of FM satellite [authored]. -->
   <ThingDef Name="PhobosRadio_SatelliteTransponderBase">
@@ -486,7 +562,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_LaunchSilo</defName>
     <label>satellite launch silo</label>
-    <description>A reinforced concrete silo with blast doors, for putting communications satellites in orbit. Colonists load one satellite at a time; launch it from the silo with open sky above. Each satellite circles the planet as a radio repeater and comes over the same places again and again.</description>
+    <description>A reinforced concrete silo with blast doors, for putting satellites in orbit. Colonists load one satellite at a time; launch it from the silo with open sky above. Some satellites pass calls on, some carry mail, and one listens to the stars.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Satellites/LaunchSilo</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -534,6 +610,7 @@
             <li>PhobosRadio_SatelliteMail</li>
             <li>PhobosRadio_SatelliteGeo</li>
             <li>PhobosRadio_SatelliteBigDish</li>
+            <li>PhobosRadio_SatelliteTelescope</li>
           </thingDefs>
         </fuelFilter>
         <fuelCapacity>1</fuelCapacity>
@@ -607,7 +684,7 @@
   <WorldObjectDef>
     <defName>PhobosRadio_SatelliteInOrbit</defName>
     <label>satellite</label>
-    <description>A communications satellite of yours in orbit. One with a repeater lets the stations it passes over talk through it, and passes calls on to other satellites in its sight. One that carries mail takes it up over one place and gives it down over another.</description>
+    <description>A satellite of yours in orbit. One with a repeater lets the stations it passes over talk through it, and passes calls on to other satellites in its sight. One that carries mail takes it up over one place and gives it down over another. A radio telescope listens to the sky, and sends down what it hears.</description>
     <worldObjectClass>Phobos.Radio.Services.WorldObject_PhobosSatellite</worldObjectClass>
     <texture>World/WorldObjects/Ambush</texture>
     <expandingIcon>true</expandingIcon>

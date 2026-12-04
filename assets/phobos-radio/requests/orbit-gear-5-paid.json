@@ -19,6 +19,9 @@
   "art_plan": {
    "item": "PhobosRadio_SatelliteBigDish, the big-antenna geostationary satellite ready for launch (docs/development/radio-orbit-gear.md, SG12)",
    "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteBigDish.png",
+   "ships_tries": {
+    "2": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteTelescope.png"
+   },
    "size": "an item drawn at about 1.9 cells; requested at 1024",
    "why": "an item lying in stockpiles, so the paid service; approved by the owner on 4 Dec 2026 (\"Go ahead with the big satellite, picture included!\"), about US$0.12 for two tries"
   },

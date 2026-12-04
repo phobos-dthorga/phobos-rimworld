@@ -24,6 +24,28 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.185.0] - 2026-12-04 - Draft
+
+A radio telescope in orbit. Every letter, name and text of it is agent-authored, for the owner's review.
+Not yet tested in game. **No setting is new or changed.**
+
+### Added
+
+- **The radio telescope satellite**, after its own research, radio telescopes in orbit. It listens to the cold hydrogen between the stars, one strip of the sky every 6 hours, far above the noise of your machines. Its picture is
+  AI-generated (OpenAI): the second try of the big-dish satellite, which the owner wanted kept for another use.
+- **Every world has a galaxy of its own**, made from the world's seed: how many arms, how tightly wound, where you sit in it, how fast it turns, and nine clouds nobody has listed.
+- **The sky map**, a button on the telescope and on radio stations: the sky by strength or by speed, the line at the place under the mouse, and the galaxy from above once somebody knows how it turns. Click a strip to have it heard
+  next. The button's picture is drawn by script.
+- **Strips come down as data** when the telescope passes over a home whose station has a data modem, or a far ground station. A researcher then works each out at a powered research bench, in about half an hour, for 20
+  research points.
+- **Findings, with who made them**: clouds, how many arms there are, how the galaxy turns, and the whole sky, each with a letter. The great ones give 250 research points and a cloud 60. Finders are glad of them, and the whole colony
+  is when the sky is complete.
+- **Finders name the clouds and the galaxy**, and you can rename both on the map.
+
+### Changed
+
+- **The launch silo and satellites on the world map say what they are for more fully**, as not every satellite passes calls on.
+
 ## [0.184.0] - 2026-12-04 - Draft
 
 Radio mail, slice 1: the inbox. Needs D'thorga Framework 0.439.0, which keeps the mail and has its one new setting, **Most mail kept**. Not yet tested in game.

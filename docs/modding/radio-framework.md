@@ -124,6 +124,10 @@ Everything is a Def:
 - **A satellite whose dish opens in orbit** (0.183.0): `dish` on `Phobos.Radio.Services.PhobosSatellitePayload`, with `stuckChance`, `opensDays` (a range) and the `transponder`, `mailRadio` and `channels` that work
   until it opens. **Such a satellite is also what makes a plain hand-held on its bands count at a camp.** A new satellite item must be listed in the launch silo's `fuelFilter`. C# that reads a satellite asks
   `WorldObject_PhobosSatellite.Transponder`, `MailRadio` and `RelayChannels`, never its payload's own.
+- **A satellite that maps the sky** (0.185.0): `telescope` on the same payload, with `dishMetres`, `systemNoiseK`, `shareSeen`, `hoursPerStrip`, `mostLooks` and `kilobytesPerStrip`. Its `mailRadio` and `memoryMegabytes`
+  then serve its strips, and it carries no mail (`CarriesData` and not `CarriesMail`). Looks by different telescopes add, each worth its time over its noise squared (`Phobos.Radio.Physics.SkySurveyRule`). **Half the noise is
+  a quarter of the time**, and a quieter telescope finds clouds ours never does. The names finders give are the `RulePackDef` `PhobosRadio_SkyNames` (roots `r_cloud` and `r_galaxy`, with the fact `[finder]`); points and bench
+  time are `sky...` figures on the rules Def. Dev actions: **Sky map: put a telescope in orbit**, **bring 10 strips home**, **work out every strip (selected colonist)**.
 - `Phobos.Radio.CompProperties_SkyMount` (0.155.0) beside it turns and tilts the antenna across the sky: `headTexPath` (a picture pointing up, turned about its middle),
   `headDrawSize`, `headOffset` and `degreesPerTick`. With a power comp, it needs power to hear the sky. `tickerType` Rare.
 - **A head drawn as a solid thing** (0.172.0): `parts` in place of `headTexPath`, a list of discs and rods the game turns, tilts and lays over each other. A place is `(right, up, ahead)` of where

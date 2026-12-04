@@ -66,7 +66,7 @@ public class Window_SatellitePasses : Window
             foreach (Map map in Find.Maps)
                 if (map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile)) Add(new SkyCard(satellite, map));
             // Radio 0.179.0: over each far ground station, for those that carry mail.
-            if (satellite.Payload.CarriesMail)
+            if (satellite.Payload.CarriesData)
                 foreach (IGroundSite site in sites) Add(new SkyCard(satellite, site));
         }
         Sort();
@@ -201,7 +201,7 @@ public class Window_SatellitePasses : Window
             }
         }
         string note = card.Why is { } why ? "PhobosRadioSat_NoteNoLink".Translate(why.Named("WHY")).Resolve()
-            : (card.Satellite.Payload.CarriesMail ? "PhobosRadioSat_NoteMail" : "PhobosRadioSat_NoteVoice").Translate().Resolve();
+            : (card.Satellite.Payload.telescope != null ? "PhobosRadioSky_PassNote" : card.Satellite.Payload.CarriesMail ? "PhobosRadioSat_NoteMail" : "PhobosRadioSat_NoteVoice").Translate().Resolve();
         if (card.OnBy != null) note = card.OnBy;
         if (card.AlongGround) note += " " + "PhobosRadioSky_LooksAlong".Translate().Resolve();
         float top = rect.y + (at + 1) / 2 * (High + Gap) + 2f;

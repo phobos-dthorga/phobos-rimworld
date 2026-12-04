@@ -51,7 +51,7 @@ public sealed class SkyCard
     /// <summary>Over a far ground station, at no more than its best microwave way home passes on.</summary>
     public SkyCard(WorldObject_PhobosSatellite satellite, IGroundSite site) : this(satellite, ((WorldObject)site).Tile, ((WorldObject)site).LabelCap)
     {
-        if (Track == null || !satellite.Payload.CarriesMail) return;
+        if (Track == null || !satellite.Payload.CarriesData) return;
         (Map? home, BackboneWay? way) = GroundStations.HomeOf(site);
         if (home == null || way == null) Why = "PhobosRadioGround_WhyNoWay".Translate().Resolve();
         else if (!SatelliteMail.HasStation(home)) Why = "PhobosRadioMail_NoStation".Translate().Resolve();
@@ -67,8 +67,8 @@ public sealed class SkyCard
     public SkyCard(WorldObject_PhobosSatellite satellite, Map home) : this(satellite, home.Tile, home.Parent.LabelCap)
     {
         if (Track == null) return;
-        Figures = satellite.Payload.CarriesMail ? SatelliteSky.Over(satellite, home) : null;
-        if (satellite.Payload.CarriesMail && Figures is not { DownBits: > 0, UpBits: > 0 }) Why = SatelliteMail.WhyText(satellite, home);
+        Figures = satellite.Payload.CarriesData ? SatelliteSky.Over(satellite, home) : null;
+        if (satellite.Payload.CarriesData && Figures is not { DownBits: > 0, UpBits: > 0 }) Why = SatelliteMail.WhyText(satellite, home);
         AlongGround = Why == null && Figures != null && SatelliteSky.AlongGround(satellite, home);
         Draw();
     }

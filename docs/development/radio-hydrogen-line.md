@@ -1,6 +1,7 @@
 # The hydrogen line: radio astronomy in D'thorga Radio Framework (3 Dec 2026)
 
-**Status (3 Dec 2026):** design only, for the owner to steer; each slice waits for the owner's word. Nothing here is tested in game.
+**Status (4 Dec 2026):** **a telescope in orbit is built** in Radio Framework 0.185.0 ([as built](#the-telescope-in-orbit-as-built-radio-framework-01850-4-dec-2026)): rows HL16 to HL20, and with them HL1, HL4, HL5, HL7 to HL9 and
+most of HL6. **The ground waits for the owner's word**: the horn (HL2), the dish (HL3), recreation (HL10), quiet hours (HL11) and the rest. Nothing here is tested in game.
 
 **Where it came from:** the owner's own interest, recorded since the first radio design ("Radio astronomy", its Phase 4), then as RN41 of [life on the air](radio-life-on-the-air.md), RV20 of
 [radio visuals](radio-visuals.md) and DL37 of [data over the radio](radio-data-links.md). The agent offered it as new ground on 3 Dec 2026; the owner: "Do the design records for other new ground you
@@ -70,6 +71,48 @@ motor's sparks reach high, a transformer's hum does not [C]).
 
 **HL15 in the owner's spirit:** one of the answers really should be the microwave oven. It happened at Parkes [C, to source before it is told as fact].
 
+| **HL16** | **The telescope in orbit** (0.185.0) | A satellite with a folding dish of 5 metres, above every machine's noise. It hears a strip in 6 hours and sends it down as data when it passes over a home that hears it | **Lets** a noisy colony do the quietest science. **Changes** what satellites are for. **Noticed by** the station, the researchers | A payload of the launch silo; its data goes the mail's way | None |
+| **HL17** | **The sky map** (0.185.0) | One window: strength, speed, the line at any place, and the galaxy from above | **Lets** the player explore a galaxy with the mouse | Drawn only while open | None |
+| **HL18** | **Worked out by hand** (0.185.0) | A strip at home is only numbers until a researcher has worked it out at a bench | **Lets** a colonist be the finder. **Stops** nothing. **Noticed by** whoever does research | A job of half an hour a strip | None |
+| **HL19** | **What a finding gives** (0.185.0) | 20 points a strip, 60 a cloud, 250 for the arms and for the turning; a good memory for the finder, and for everyone when the sky is whole | **Changes** little: a trickle, as the owner chose (card 2) | The game's own research call | None |
+| **HL20** | **Names** (0.185.0) | The finder names each cloud, and whoever works out the last strip names the galaxy. The player can change any of them | **Lets** a name outlive its colonist | A grammar of names, in XML | None |
+
+## The telescope in orbit, as built (Radio Framework 0.185.0, 4 Dec 2026)
+
+**Why it came first.** The big-dish satellite's second picture was left over, and the owner wanted it used: "Though maybe we can still use the other for something else." The agent offered this; the owner: "I also like your idea, let's go ahead with that ^ ^" [O].
+Test rows 1226 to 1229. **Not yet tested in game.** Everything below not marked [O] is the agent's choice or figure [A], for the owner to revise.
+
+| Part | What it is | Figures |
+| --- | --- | --- |
+| The satellite (HL16) | `PhobosRadio_SatelliteTelescope`, in a low orbit as the mail satellite is, with the mail satellite's radio | 5 m dish, whose beam is about 3° wide and so is a strip; 60 K of noise in all; 16 MB, about 43 strips. 80 plasteel, 30 gold, 8 components, 4 advanced, 200 chemfuel |
+| Its research | `PhobosRadio_OrbitTelescope`, after communications satellites | 3,000 points |
+| A strip | 180 places round the sky, 1,024 channels, 2 bytes each | 369 kB. A fair pass carries several |
+| How long | 6 hours a strip; a place on it is in view 0.4 of the time, as the planet hides nearly half the sky | The whole sky in 15 days, four looks at all of it in 60 |
+| The map's order | The least known strip first, from the sky's middle outwards, or the one the player clicks | 60 strips of 3° |
+| Working out (HL18) | A research job before ordinary research, at any powered bench | Half an hour at the ordinary research speed |
+| Arms, and the turning | Found once 60% and 97% of the galaxy's plane lies in known strips | 250 points each |
+| Clouds | Nine, off the plane, each about two thirds as bright as the one before; found at five times the noise | The first look shows five to seven. **The faintest are often beyond this telescope for good**: a quieter one would find them, a reason for HL3 |
+
+**The sums are the real ones.** The radiometer equation says how grainy a strip is, and every strip remembers one number: the time spent on a place over the noise squared. Looks by any telescopes add, so a horn or a dish on the ground joins the same map
+later. The galaxy is a disc of gas with arms, clumps, a warp and a flat rotation curve; each point of the map is a walk along the line of sight through it, with the gas's own speed setting the channel. `Galaxy`, `SkySurveyRule` and
+`SkyMapArt` are game-free and tested (`SkySurveyTests`).
+
+**Simplifications** [A]: the gas is at one temperature (125 K); the planet goes round nothing and spins nothing as far as the line knows; a beam is one place of the map, with no neighbours in it; the arms and the turning are found from how much of the plane is
+known, not from how well.
+
+**The four questions.** **Lets** the player map a galaxy nobody has seen, and leave names in it. **Stops** nothing. **Changes** what the silo and a data modem are for, and gives researchers something of their own. **Noticed by** the researchers, the whole
+colony when the sky is whole, and the radio log. **Risk: none**, so there is no setting.
+
+**Cost to run** (by reading the code; not measured). With no telescope up: one flag read every 250 ticks. With one: a walk over the world's objects and a few sums every 250 ticks, and, only with strips aboard and while it is over a home, what any satellite's
+data costs. The galaxy is asked only where the map is open or a strip is worked out: a strip of the map is a few thousandths of a second, and the window spends at most 3 ms a frame on it. **Saved**: 60 numbers, the strips on their way and the findings. The seed
+makes the rest again, so **the galaxy's rule must never change its answer** for a world already begun; a test pins it.
+
+**What other mods can do**: a satellite of their own with `telescope` on its payload ([the modding guide](../modding/radio-framework.md)).
+
+**Picture**: `sat-big-item`, try 2, already paid for with the big-dish satellite (`assets/phobos-radio/requests/orbit-gear-5-paid.json`). The button is drawn by script (`assets/phobos-radio/draw_sky_map_icon.py`). **Nothing was spent.**
+
+**Not built**: the live spectrum (the rest of HL6), the map as a picture on the wall (HL5), and everything on the ground.
+
 ## How it looks
 
 - **The map** is the thing: deep blue to gold, the player's own galaxy growing strip by strip, north at the top. Hung as a picture, its strips as they stood that day.
@@ -107,8 +150,9 @@ The radio's first rule is performance, so this is stated before anything else; n
 
 | Slice | Rows | Why |
 | --- | --- | --- |
-| **1. The horn** | HL1, HL2, HL4 to HL7, HL10 | A horn, a sky and a picture: the whole idea, small |
-| **2. Findings** | HL8, HL9, HL11 | It matters to the colony, and quiet can be arranged |
+| **Built: in orbit** | HL16 to HL20, with HL1, HL4, HL5, HL7 to HL9 | The spare picture; and it needs no noise at 1,420 MHz worked out, which the ground does |
+| **1. The horn** | HL2, HL6's live spectrum, HL10, and the noise of machines at 1,420 MHz | A horn anybody can build, adding to the same map |
+| **2. Quiet** | HL11, and the map on the wall (HL5) | Quiet can be arranged, and everybody sees what came of it |
 | **3. Further out** | HL3, HL12, HL14 | The dish, the quiet place, the Sun |
 | **4. Company** | HL13, HL15 | The town's ear, and the thing that was not hydrogen |
 

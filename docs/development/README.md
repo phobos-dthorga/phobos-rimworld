@@ -229,7 +229,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Code tidy, vehicles and Framework](code-tidy-2026-12-01.md) (1 Dec 2026): ten repeated rules and the owner's cards; first group built.
 - [Radio on the go](radio-on-the-go.md) (1 Dec 2026): hand-held calls while working, and one route for every call (OG1 to OG11); building in 0.135.0.
 - [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Built: slices 1 to 7, J1-J5.
-- [The hydrogen line](radio-hydrogen-line.md) (3 Dec 2026): radio astronomy with a horn, a galaxy from the world's seed, HL1 to HL15. Design only.
+- [The hydrogen line](radio-hydrogen-line.md) (3 Dec 2026): radio astronomy, HL1 to HL20. A telescope in orbit built (0.185.0), untested.
 - [Radio mail](radio-mail.md) (4 Dec 2026): inbox, postmarks, mail that waits and crosses by HF. Slice 1 built (0.184.0), untested.
 
 ## Art and sound

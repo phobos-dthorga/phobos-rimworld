@@ -114,6 +114,26 @@ public static class RadioDebugActions
             + (open || RadioMod.Settings.satellitesAge ? "" : " Satellites do not age by your settings, so it opens again at once."));
     }
 
+    /// <summary>Radio 0.185.0: puts a radio telescope in orbit over the first home, as a silo would, for testing.</summary>
+    [DebugAction(Category, "Sky map: put a telescope in orbit", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void LaunchTelescope()
+    {
+        if (Find.CurrentMap is not { } map || DefDatabase<ThingDef>.GetNamedSilentFail("PhobosRadio_SatelliteTelescope") is not { } item) return;
+        Log.Message($"[PhobosRadio] {Satellites.PutInOrbit(map.Tile, item).Label} is in orbit.");
+    }
+
+    /// <summary>Radio 0.185.0: every telescope in orbit hears 10 strips and has them at home at once, for testing.</summary>
+    [DebugAction(Category, "Sky map: bring 10 strips home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void BringStripsHome() => Log.Message($"[PhobosRadio] {SkySurvey.BringHome(10)} strip(s) of the sky came home. With none: no telescope is in orbit, or each strip is known.");
+
+    /// <summary>Radio 0.185.0: the selected colonist works out every strip at home at once, for testing.</summary>
+    [DebugAction(Category, "Sky map: work out every strip (selected colonist)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void ChartStrips()
+    {
+        if (Find.Selector.SingleSelectedThing is Pawn { IsColonist: true } reader) Log.Message($"[PhobosRadio] {SkySurvey.ChartAll(reader)} strip(s) of the sky worked out.");
+        else Log.Message("[PhobosRadio] Select a colonist first.");
+    }
+
     /// <summary>Radio 0.160.0: gives every joint project the bench work its next round needs, for testing.</summary>
     [DebugAction(Category, "Joint research: gather a round", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void GatherJointRound() => Log.Message($"[PhobosRadio] Work for a round gathered in {JointResearch.GatherNow()} joint project(s).");

@@ -1147,6 +1147,17 @@ public class RadioRulesDef : Def
     /// <summary>The sun's glow on the ground beneath, below which a satellite counts as in the planet's shadow [approximation].</summary>
     public float satelliteShadowGlow = 0.05f;
 
+    // The map of the sky in hydrogen (Radio 0.185.0; docs/development/radio-hydrogen-line.md, HL16 to HL20): every figure authored.
+    /// <summary>How long a strip takes to work out at a research bench, in hours, for somebody who researches at the ordinary speed.</summary>
+    public float skyChartHours = 0.5f;
+    /// <summary>The points a strip gives the project in hand the first time it is seen, a cloud's, and each great finding's.</summary>
+    public float skyStripPoints = 20f;
+    public float skyCloudPoints = 60f;
+    public float skyFindingPoints = 250f;
+    /// <summary>How much of the galaxy's plane must be mapped before its arms, and before how it turns, can be made out.</summary>
+    public float skyArmsShare = 0.6f;
+    public float skyCurveShare = 0.97f;
+
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 
     private static RadioRulesDef? current;

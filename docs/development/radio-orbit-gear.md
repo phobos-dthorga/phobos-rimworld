@@ -334,7 +334,8 @@ works, each colonist with a UHF hand-held on a map that is no home is asked as o
 
 **Pictures**: `assets/phobos-radio/requests/orbit-gear-5-paid.json`, two tries, **US$0.113**. Which one, by card? **Try 1 (the agent's lean)**; try 2; neither. The owner, 4 Dec 2026: "#1? Though maybe we can still
 use the other for something else." [O]. **Try 2 is kept for that** on the `art-references` branch as `sat-big-item-2`. The agent's idea for it [A]: a small radio telescope in orbit for the
-[hydrogen line](radio-hydrogen-line.md), above every machine's noise; a dish folded for launch is just what one needs. The flat antenna's picture is drawn by script
+[hydrogen line](radio-hydrogen-line.md#the-telescope-in-orbit-as-built-radio-framework-01850-4-dec-2026), above every machine's noise; a dish folded for launch is just what one needs. **Built in 0.185.0**, on the owner's "I also
+like your idea, let's go ahead with that" [O]. The flat antenna's picture is drawn by script
 (`assets/phobos-radio/draw_flat_antenna.py`), to match the dome's, for nothing.
 
 ## Where it goes in the code

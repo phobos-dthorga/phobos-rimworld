@@ -1209,7 +1209,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
   names the satellite. It is used where no nearer way gives a clean line. **A satellite over both you and the town is needed at that
   moment**: look again after the next pass.
 - **Satellites in sight of each other pass calls on**, so several on different headings can carry a call round the world.
-- **Five kinds of satellite**: the first (an FM repeater: **one conversation at a time**, shared by up to five calls), the **linear-transponder** satellite (**8
+- **Five kinds of satellite for calls and mail**: the first (an FM repeater: **one conversation at a time**, shared by up to five calls), the **linear-transponder** satellite (**8
   conversations at once**), and, after its own research, the **geostationary** satellite: it hangs still over the equator and is **always up** for
   about a third of the world, but it is so far away that a **hand-held cannot reach it**; use a tracking beam at home, and a
   [satellite manpack or dome](#satellites-on-the-road-from-01690) away from it. **An
@@ -1226,6 +1226,37 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **Satellite tracking** (an upgrade for the VHF desk and radio terminal): a satellite's signal slides off frequency as it rises and
   sets (the Doppler shift), so without the upgrade it is heard a few decibels worse low in the sky. With it, the whole pass is clean.
 - **Gotcha:** the planet does not turn under a satellite, so a place far from its path never sees it. Launch more on other headings.
+- Not yet tested in game.
+
+### A radio telescope in orbit (from 0.185.0)
+
+**It maps the galaxy by its cold hydrogen**, one strip of the sky at a time, and every world has a galaxy of its own. High above the planet it hears none of your machines.
+
+1. Research **radio telescopes in orbit** (after communications satellites).
+2. Make a **radio telescope satellite** at the fabrication bench: 80 plasteel, 30 gold, 8 components, 4 advanced components and 200 chemfuel, Crafting 10. Load it into the launch silo and launch it.
+3. **At home you need two things**: a radio station with a **data modem** and an antenna that hears the satellite, as for [satellite mail](#satellite-mail-from-01440), and a **powered research bench** with somebody who does
+   research.
+4. Press **Sky map** on the telescope or on any radio station to see what is known.
+
+- **A strip takes it 6 hours.** It keeps about 43 strips aboard (eleven days of them) and sends them down whenever it passes a home that hears it. Mail and calls go on as before.
+- **A researcher works each strip out** in about half an hour, before their ordinary research. It adds the strip to the map and gives **20 research points** to the project in hand, less for a strip looked at before. With no
+  project chosen the points wait.
+- **The whole sky is 60 strips: about 15 days for one telescope.** It then goes over it all three times more, which makes the map clearer and brings out faint things. Two telescopes are twice as quick.
+- **Things are found, and whoever works out that strip is the finder**: clouds nobody has listed (60 points each), how many arms the galaxy has, and how it turns (250 points each). The finder names the clouds, and the
+  galaxy once the sky is whole. **You can rename them** on the map.
+
+**On the map:**
+
+| Where | What it shows |
+| --- | --- |
+| **Strength** | How much hydrogen there is: deep blue for little, gold for most. The bright wave is the galaxy's own disc, seen from inside |
+| **Speed** | Blue gas comes towards you, red gas goes away |
+| **From above** | The galaxy as it would look from far above, with a ring where you are. **It opens once somebody has worked out how the galaxy turns** |
+| **The line**, under the map | How much comes from the place under the mouse, at each speed. In the bright band each bump is an arm of the galaxy |
+
+- **Click a strip** to have a telescope listen there next.
+- **There is no danger in it, and no setting.** A telescope ages as other satellites do.
+- **Gotcha:** if its pane says it cannot send, it says why; the table under [satellite mail](#satellite-mail-from-01440) says what helps. With its memory full it stops listening, and nothing is lost.
 - Not yet tested in game.
 
 ### Satellite mail (from 0.144.0)

@@ -1012,12 +1012,18 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
         JointResearch.Clear();
         HomePrinting.Clear();
         DeskWork.Clear();
+        SkySurvey.Clear();
     }
 
     public override void GameComponentTick()
     {
         int now = Find.TickManager.TicksGame;
-        if (now % SatelliteMail.LookTicks == 131) SatelliteMail.Look();
+        if (now % SatelliteMail.LookTicks == 131)
+        {
+            SatelliteMail.Look();
+            // Radio 0.185.0: the telescopes in orbit, after the mail, as both count the same stations' channels.
+            SkySurvey.Look();
+        }
         if (now % JointResearch.LookTicks == 407) JointResearch.Look();
     }
 
@@ -1027,6 +1033,7 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
         JointResearch.ExposeData();
         HomePrinting.ExposeData();
         DeskWork.ExposeData();
+        SkySurvey.ExposeData();
     }
 
     public override void FinalizeInit()

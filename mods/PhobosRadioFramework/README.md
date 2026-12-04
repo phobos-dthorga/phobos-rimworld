@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.184.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.185.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -180,6 +180,8 @@ figures are here.
   **Trading needs a powered orbital trade beacon, and the early word somebody listening at a radio** ([the guide](../../docs/player-guide/radio.md#ships-passing-overhead-from-01820)).
 - **The big-dish satellite (0.183.0)**: the late game's satellite. **A plain UHF hand-held reaches it** from a third of the world, with nothing to point, in a caravan or at a camp in the open. About one launch in ten its dish
   sticks for some days. A **flat satellite antenna** serves it from any vehicle with a dual-band radio ([the guide](../../docs/player-guide/radio.md#satellites-from-01010-no-dlc-needed)).
+- **A radio telescope in orbit (0.185.0)**: maps the galaxy by its hydrogen, strip by strip. Every world has a galaxy of its own, with arms, clouds nobody has listed, and names your finders give. **It needs a station with a data
+  modem and a researcher at a powered research bench**; each strip gives a few research points ([the guide](../../docs/player-guide/radio.md#a-radio-telescope-in-orbit-from-01850)).
 - **The satellite dish and the bounce array (0.172.0)**: a 3 m dish, the strongest antenna on 70 cm, and four long beams on one mount for bouncing signals off things in orbit, on 2 m only.
 - **Satellites on the road (0.169.0 and 0.170.0)**: a satellite manpack, a satellite dome for vehicles and boats, and a hand-pointed beam for a hand-held. **The manpack and the beam
   work only at rest, and home needs a tracking beam to meet them at a geostationary satellite** ([the guide](../../docs/player-guide/radio.md#satellites-on-the-road-from-01690)).

@@ -198,7 +198,7 @@ All **[A]**. The phases are the design's own; an idea needs its phase to exist f
 | RV17 | Antenna lobes | 3 | A directional antenna's pattern as a petal that turns with its rotator |
 | RV18 | QSL card wall | 4 | Cards as art items, and a world map that fills in as each biome is worked |
 | RV19 | Moonbounce echo | 4 | A pulse leaving and returning about 2.5 seconds later |
-| RV20 | Hydrogen-line strip chart ([the hydrogen line](radio-hydrogen-line.md)) | 4 | A bump at 1420 MHz built up over several nights |
+| RV20 | Hydrogen-line strip chart ([the hydrogen line](radio-hydrogen-line.md); its sky map and line are built, 0.185.0) | 4 | A bump at 1420 MHz built up over several nights |
 
 ## Cautions
 

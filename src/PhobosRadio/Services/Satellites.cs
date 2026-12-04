@@ -55,8 +55,12 @@ public class PhobosSatellitePayload : DefModExtension
     public float memoryMegabytes;
     /// <summary>The dish it opens in orbit, which may stick at first (Radio 0.183.0); none: its antennas work from the start.</summary>
     public UnfoldingDish? dish;
+    /// <summary>A radio telescope (Radio 0.185.0; docs/development/radio-hydrogen-line.md, HL16): it listens to the sky, and its <see cref="mailRadio"/> and memory serve what it hears, never mail.</summary>
+    public SkyTelescope? telescope;
 
-    public bool CarriesMail => mailRadio != null && memoryMegabytes > 0f;
+    /// <summary>Whether it passes data at all: mail, or a telescope's strips of the sky.</summary>
+    public bool CarriesData => mailRadio != null && memoryMegabytes > 0f;
+    public bool CarriesMail => CarriesData && telescope == null;
     public double MemoryBits => memoryMegabytes * 8e6;
 
     public override IEnumerable<string> ConfigErrors()
@@ -65,6 +69,11 @@ public class PhobosSatellitePayload : DefModExtension
         if (mailRadio != null && mailRadio.GetCompProperties<CompProperties_Radio>() == null) yield return $"mailRadio {mailRadio.defName} has no radio comp";
         if (mailRadio != null && memoryMegabytes <= 0f) yield return "a mailRadio needs memoryMegabytes";
         if (mailRadio == null && !relaysCalls) yield return "a satellite that neither passes calls on nor carries mail does nothing";
+        if (telescope != null)
+        {
+            foreach (string error in telescope.ConfigErrors()) yield return error;
+            if (mailRadio == null || telescope.StripBits > MemoryBits) yield return "a telescope needs a mailRadio to send by, and memoryMegabytes for one strip at least";
+        }
         if (dish is { opensDays.min: <= 0f }) yield return "a dish that sticks needs opensDays above 0";
         if (dish != null && (relaysCalls && dish.transponder == null || mailRadio != null && dish.mailRadio == null))
             yield return "a dish that sticks needs the transponder and the mailRadio that work until it opens";
@@ -96,6 +105,16 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     SatelliteLife life = SatelliteLife.Sound;
     /// <summary>When its stuck dish opens, in absolute ticks (Radio 0.183.0, SG13); -1: it is open, or it has none to open.</summary>
     long dishOpensTick = -1;
+    SkyListening? listening;
+
+    /// <summary>What a telescope is at (Radio 0.185.0); saved only for one.</summary>
+    public SkyListening Listening => listening ??= new SkyListening();
+
+    public override void SpawnSetup()
+    {
+        base.SpawnSetup();
+        if (Payload.telescope != null) SkySurvey.Flies();
+    }
 
     /// <summary>How its life goes (Radio 0.107.0): sound, dead (its battery shorted), or back from the dead in sunlight only, as AO-7.</summary>
     public enum SatelliteLife { Sound, Dead, Revived }
@@ -240,6 +259,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
         // Radio 0.103.0: every satellite's passes in one window.
         yield return UI.Window_SatellitePasses.Button();
+        // Radio 0.185.0: the map a telescope makes.
+        if (Payload.telescope != null) yield return UI.Window_SkyMap.Button();
         // Radio 0.139.0 (RV5): the radio's button, to the home it hears best.
         if (Payload.relaysCalls) yield return SatelliteUsers.Button(this);
     }
@@ -261,6 +282,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         if (!Silent && Payload.relaysCalls) text.AppendLine(SatelliteUsers.Text(this));
         // Radio 0.144.0: what its memory holds, for one that carries mail.
         if (Payload.CarriesMail) text.AppendLine(SatelliteMail.MemoryText(this));
+        // Radio 0.185.0: what a telescope listens to, and when that comes down.
+        if (Payload.telescope != null) text.AppendLine(SkySurvey.InspectText(this));
         text.Append(passCache);
         return text.ToString();
     }
@@ -276,6 +299,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         Scribe_Values.Look(ref battery, "PhobosSatBattery", 1f);
         Scribe_Values.Look(ref life, "PhobosSatLife", SatelliteLife.Sound);
         Scribe_Values.Look(ref dishOpensTick, "PhobosSatDishOpens", -1L);
+        if (Payload.telescope != null) Scribe_Deep.Look(ref listening, "PhobosSatListening");
     }
 
     /// <summary>Its life and battery in words, for its inspect text.</summary>
@@ -360,6 +384,16 @@ public static class Satellites
         return null;
     }
 
+    /// <summary>A new satellite over a place, heading a random way, with the next call sign.</summary>
+    internal static WorldObject_PhobosSatellite PutInOrbit(PlanetTile from, ThingDef payload)
+    {
+        int number = InOrbit().Count() + 1;
+        var sat = (WorldObject_PhobosSatellite)WorldObjectMaker.MakeWorldObject(RadioSatelliteDefOf.PhobosRadio_SatelliteInOrbit);
+        sat.Launch(from, Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve(), payload);
+        Find.WorldObjects.Add(sat);
+        return sat;
+    }
+
     /// <summary>Launches the loaded satellite: it is spent from the silo and circles the planet over it, heading a random way.</summary>
     public static void Launch(Building silo)
     {
@@ -372,21 +406,18 @@ public static class Satellites
         silo.GetComp<CompRefuelable>().ConsumeFuel(1f);
         // Radio 0.106.0: the kind of satellite the silo was loaded with.
         ThingDef payload = silo.GetComp<CompSatelliteSilo>()?.TakeLoaded() ?? RadioSatelliteDefOf.PhobosRadio_Satellite;
-        int number = InOrbit().Count() + 1;
-        var sat = (WorldObject_PhobosSatellite)WorldObjectMaker.MakeWorldObject(RadioSatelliteDefOf.PhobosRadio_SatelliteInOrbit);
-        sat.Launch(map.Tile, Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve(), payload);
-        Find.WorldObjects.Add(sat);
+        WorldObject_PhobosSatellite sat = PutInOrbit(map.Tile, payload);
         // Radio 0.104.0: the rocket rises out of the silo, straight up.
         SkyfallerMaker.SpawnSkyfaller(RadioSatelliteDefOf.PhobosRadio_RocketLeaving, silo.Position, map);
         for (int i = 0; i < 12; i++) FleckMaker.ThrowSmoke(silo.TrueCenter() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1.5f, 1.5f)), map, 2.5f);
         FleckMaker.ThrowLightningGlow(silo.TrueCenter(), map, 3f);
         Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
-            (sat.Payload.dish != null ? "PhobosRadioSat_LaunchedDish" : sat.Geostationary ? "PhobosRadioSat_LaunchedGeo" : "PhobosRadioSat_Launched")
+            (sat.Payload.telescope != null ? "PhobosRadioSky_Launched" : sat.Payload.dish != null ? "PhobosRadioSat_LaunchedDish" : sat.Geostationary ? "PhobosRadioSat_LaunchedGeo" : "PhobosRadioSat_Launched")
                 .Translate(sat.Label.Named("CALL")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
         if (Seen.Wants("radio.satellite-launch", silo)) Seen.Note("radio.satellite-launch", silo, sat.Label);
         // Radio 0.183.0 (SG13): a big dish sticks now and then, while satellites age.
         if (RadioMod.Settings.satellitesAge && sat.Payload.dish is { } dish && Rand.Chance(dish.stuckChance)) sat.StickDish();
-        string kind = sat.Payload.dish != null ? "bigDish" : sat.Geostationary ? "geostationary" : !sat.Payload.relaysCalls ? "mail" : sat.Payload.channels > 1 ? "linear" : "fm";
+        string kind = sat.Payload.telescope != null ? "telescope" : sat.Payload.dish != null ? "bigDish" : sat.Geostationary ? "geostationary" : !sat.Payload.relaysCalls ? "mail" : sat.Payload.channels > 1 ? "linear" : "fm";
         if (kind != "fm" && Seen.Wants("radio.satellite-kind", silo, kind)) Seen.Note("radio.satellite-kind", silo, sat.Label + ", " + payload.label, kind);
     }
 

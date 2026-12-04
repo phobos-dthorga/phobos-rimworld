@@ -39,4 +39,4 @@ Every mod is RimWorld 1.7 only. These numbers are kept in step with each mod's A
 | **D'thorga Farming** | 0.9.1 | [README](../mods/PhobosFarming/README.md) |
 | **D'thorga Chemistry** | 0.1.0 | [README](../mods/PhobosChemistry/README.md) |
 | **D'thorga Water Tap** | 0.3.0 | [README](../mods/PhobosWaterTap/README.md) |
-| **D'thorga Radio Framework** | 0.184.0 | [README](../mods/PhobosRadioFramework/README.md) |
+| **D'thorga Radio Framework** | 0.185.0 | [README](../mods/PhobosRadioFramework/README.md) |

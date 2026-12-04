@@ -78,6 +78,65 @@ public abstract class JobDriver_PhobosAtResearchBench : JobDriver
     }
 }
 
+/// <summary>
+/// The strips of the sky a telescope in orbit has sent down, worked out at a bench (Radio 0.185.0; docs/development/radio-hydrogen-line.md, HL18).
+/// <para>Cost: with no strip at home, one count read when a researcher looks for work.</para>
+/// </summary>
+public class WorkGiver_PhobosChartSky : WorkGiver_Scanner
+{
+    public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.ResearchBench);
+    public override bool Prioritized => true;
+
+    public override bool ShouldSkip(Pawn pawn, bool forced = false) => SkySurvey.Waiting.Count == 0 || SkySurvey.Strip(pawn.Map) == null;
+
+    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
+    {
+        if (t is not Building_ResearchBench bench || bench.GetComp<CompPowerTrader>() is { PowerOn: false } || SkySurvey.Strip(bench.Map) == null) return false;
+        if (!pawn.CanReserve(t, 1, -1, null, forced) || t.def.hasInteractionCell && !pawn.CanReserveSittableOrSpot(t.InteractionCell, forced)) return false;
+        return new HistoryEvent(HistoryEventDefOf.Researching, pawn.Named(HistoryEventArgsNames.Doer)).Notify_PawnAboutToDo_Job();
+    }
+
+    public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false)
+    {
+        if (SkySurvey.Strip(pawn.Map) is not { } strip) return null;
+        Job job = JobMaker.MakeJob(SkySurveyDefOf.PhobosRadio_ChartSky, t);
+        // Which strip it is: the job carries the number it is kept under.
+        job.count = strip.id;
+        return job;
+    }
+
+    public override float GetPriority(Pawn pawn, TargetInfo t) => t.Thing.GetStatValue(StatDefOf.ResearchSpeedFactor);
+}
+
+/// <summary>Working one strip out: half an hour or so at a bench, sooner for a quick researcher at a good one.</summary>
+public class JobDriver_PhobosChartSky : JobDriver_PhobosAtResearchBench
+{
+    float done;
+
+    static float Ticks => Math.Max(1f, RadioRulesDef.Current.skyChartHours * GenDate.TicksPerHour);
+
+    public override string GetReport() => job.def.reportString;
+
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.InteractionCell);
+        yield return AtBench("PhobosRadio_ChartSky", () => SkySurvey.ById(job.count) == null || Bench?.GetComp<CompPowerTrader>() is { PowerOn: false }, delta =>
+        {
+            done += delta * pawn.GetStatValue(StatDefOf.ResearchSpeed) * (Bench?.GetStatValue(StatDefOf.ResearchSpeedFactor) ?? 1f);
+            if (done < Ticks || SkySurvey.ById(job.count) is not { } strip) return;
+            SkySurvey.Chart(strip, pawn);
+            EndJobWith(JobCondition.Succeeded);
+        }, () => done / Ticks);
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref done, "PhobosRadio_StripWorked");
+    }
+}
+
 /// <summary>Reading a town's notes in: half an hour at a bench that can research the project, and it gains their points.</summary>
 public class JobDriver_PhobosReadJointNotes : JobDriver_PhobosAtResearchBench
 {

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The map of the sky in hydrogen (Radio 0.185.0; docs/development/radio-hydrogen-line.md, HL16 to HL20). The telescope itself is in Defs/Satellites.xml; how much a strip and a
+       finding give, and how long a strip takes at the bench, are figures in Rules.xml's Def (sky...). -->
+
+  <JobDef>
+    <defName>PhobosRadio_ChartSky</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosChartSky</driverClass>
+    <reportString>working out a strip of the sky.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- Above the game's own research (100) and below joint research (105): a strip takes about half an hour, and its points go to the project in hand. -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_ChartSky</defName>
+    <label>work out strips of the sky</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosChartSky</giverClass>
+    <workType>Research</workType>
+    <verb>work out a strip of the sky at</verb>
+    <gerund>working out a strip of the sky at</gerund>
+    <priorityInType>104</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_FoundInSky</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>found something in the sky</label>
+        <description>It was there all along, and nobody had ever seen it. I was the first.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_SkyMapped</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>we mapped the whole sky</label>
+        <description>I keep going back to look at that map. There is a whole galaxy on it, and one small mark that says we are here.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- The names finders give (HL20). [finder] is the finder's short name. The player can change every one on the sky map. -->
+  <RulePackDef>
+    <defName>PhobosRadio_SkyNames</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_cloud(p=3)->[finder]'s [cloudword]</li>
+        <li>r_cloud(p=3)->the [look] [cloudword]</li>
+        <li>r_cloud(p=3)->the [shape]</li>
+        <li>r_cloud(p=2)->[finder]'s [shape]</li>
+        <li>r_cloud->the [look] [shape]</li>
+
+        <li>r_galaxy(p=3)->the [look] [wheel]</li>
+        <li>r_galaxy(p=2)->[finder]'s [wheel]</li>
+        <li>r_galaxy(p=2)->the [wheel] of [of]</li>
+        <li>r_galaxy->the Great [shape]</li>
+
+        <li>cloudword(p=3)->Cloud</li>
+        <li>cloudword->Drift</li>
+        <li>cloudword->Veil</li>
+        <li>cloudword->Wisp</li>
+        <li>cloudword->Smoke</li>
+        <li>cloudword->Stream</li>
+        <li>cloudword->Haze</li>
+        <li>cloudword->Breath</li>
+
+        <li>look->Quiet</li>
+        <li>look->Lonely</li>
+        <li>look->Slow</li>
+        <li>look->Cold</li>
+        <li>look->Patient</li>
+        <li>look->Wandering</li>
+        <li>look->Golden</li>
+        <li>look->Silver</li>
+        <li>look->Long</li>
+        <li>look->Hidden</li>
+        <li>look->Sleeping</li>
+        <li>look->Late</li>
+        <li>look->Northern</li>
+        <li>look->Stray</li>
+        <li>look->Old</li>
+
+        <li>shape->Feather</li>
+        <li>shape->Dragon's Tail</li>
+        <li>shape->Dragon's Wing</li>
+        <li>shape->Muffalo</li>
+        <li>shape->Swimming Cat</li>
+        <li>shape->Lantern</li>
+        <li>shape->Teacup</li>
+        <li>shape->Anchor</li>
+        <li>shape->Open Hand</li>
+        <li>shape->Fishhook</li>
+        <li>shape->Ladder</li>
+        <li>shape->Sail</li>
+        <li>shape->Lost Boot</li>
+        <li>shape->Albatross</li>
+        <li>shape->Bent Spoon</li>
+        <li>shape->Footprint</li>
+        <li>shape->Candle</li>
+        <li>shape->Boomalope</li>
+        <li>shape->Harp</li>
+        <li>shape->Crooked Key</li>
+
+        <li>wheel->Wheel</li>
+        <li>wheel->River</li>
+        <li>wheel->Whirlpool</li>
+        <li>wheel->Spiral</li>
+        <li>wheel->Shore</li>
+        <li>wheel->Garland</li>
+        <li>wheel->Hearth</li>
+
+        <li>of->Embers</li>
+        <li>of->Lamps</li>
+        <li>of->Quiet Water</li>
+        <li>of->Gold Dust</li>
+        <li>of->Small Fires</li>
+        <li>of->Salt</li>
+        <li>of->Long Nights</li>
+        <li>of->Everyone</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>
