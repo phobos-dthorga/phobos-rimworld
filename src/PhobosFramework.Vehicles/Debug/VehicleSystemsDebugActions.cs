@@ -17,6 +17,10 @@ namespace Phobos.VehicleSystems;
 /// <summary>Dev-mode actions on the selected vehicles, under the one D'thorga category.</summary>
 public static class VehicleSystemsDebugActions
 {
+    /// <summary>A missile at every aircraft of the player's in flight, without waiting for one to pass a site (Framework 0.460.0).</summary>
+    [DebugAction(DebugCategory.Name, "Skies: the nearest missiles hit your aircraft in flight", allowedGameStates = AllowedGameStates.Playing)]
+    static void EnemySkyFires() => Messages.Message(EnemySkies.DevFire() + " hit.", MessageTypeDefOf.TaskCompletion, historical: false);
+
     static IEnumerable<CompPhobosVehicleSystems> Selected() =>
         Find.Selector.SelectedObjects.OfType<VehiclePawn>().Select(v => v.GetComp<CompPhobosVehicleSystems>()).Where(c => c != null && c.Usable);
 

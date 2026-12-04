@@ -20,6 +20,21 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.460.0] - 2026-12-05 - Draft
+
+Enemy air defences and your own aircraft: the third of three steps. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1769 to 1777 of the test pass). **One setting is new, off to start**, on the General page under **Flights over the world map**, shown with Vehicle Framework: **Enemy air defences fire at your aircraft**. **Air defences sometimes fire at friends by mistake** now shows with either that or the helpers' setting on, and also covers your own missile batteries.
+
+### Added
+
+- **Enemy missiles fire at your aircraft in flight on the world map**, with the new setting on. Warning receivers, flares, jammers, size and flying low count, and a hit does what any missile in flight does. The storyteller keeps hits from piling up.
+- **You are asked before an aircraft goes** where you know of such missiles, with the chance that it is hit. A stop on the way can take it round.
+- **A warning receiver that hears a radar, and a working radar at home, find sites for you** that you did not know of.
+- **Your own missile batteries can take a friend for an enemy**, with the setting for mistakes on and D'thorga Radio Framework 0.212.0. The page that tells you of dangers names them, and Hold fire rules it out.
+
+### For modders
+
+- **A radar sum of your own** can join for the player's aircraft near a site (SkySight), and a danger of yours can show what is seen when it fires (SkyThreat.Fires).
+
 ## [0.459.0] - 2026-12-05 - Draft
 
 A crash site to go to, where a helper was shot down: the second of three steps. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1762 to 1768 of the test pass). **One setting is new, off to start**, on the General page under **Flights over the world map**, shown once **Help from other factions can be shot down on its way** is on: **Enemies may go after those who came down**.

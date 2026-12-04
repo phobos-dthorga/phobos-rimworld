@@ -1355,7 +1355,8 @@ way in.** Research **surface-to-air missiles** (after radar). A battery is three
 - **It fires only at what the radar has identified as hostile.** A colonist on radar watch makes that sooner. Pods that fall with
   no warning are not fired on, unless you turn on **Air defence fires at unidentified contacts** (mod settings, Radar page). It
   never fires at friends or neutrals.
-- **Hold fire** on a fire-control radar stops its launchers, to save missiles.
+- **Hold fire** on a fire-control radar stops its launchers, to save missiles, or while a friend flies in: with D'thorga Framework's setting for
+  [mistakes](help-from-other-factions.md#your-own-missiles) on, a battery may take them for an enemy.
 - **The ready rack** (from 0.192.0, the launchers' Upgrades button): a rack beside the rails. The launcher **holds twice as many missiles** (8, 6 and 2) and takes half as long between launches. Taken off, what the rails cannot hold
   is put down beside it.
 - **The optical tracker** (from 0.192.0, on a fire-control radar): a camera that follows a target when jamming hides it, day or night, to 3.4, 12.5 or 17.5 km. **Rain, snow and fog blind it.** It helps against what is over the

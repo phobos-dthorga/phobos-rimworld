@@ -60,6 +60,7 @@
   <PhobosDispatch_WayDanger>There are those on the way who may shoot {FACTION}'s flight down:\n{THREATS}\n\nStraight there, the chance that it is lost is {CHANCE}%.</PhobosDispatch_WayDanger>
   <PhobosDispatch_WayBothWays>That counts their way home too.</PhobosDispatch_WayBothWays>
   <PhobosDispatch_WayBlame>If you send them straight and they are lost, it costs you another {GOODWILL} goodwill.</PhobosDispatch_WayBlame>
+  <PhobosDispatch_WayOwn>Your own missiles may take them for enemies. Put your batteries on Hold fire until they have come, and they will not.</PhobosDispatch_WayOwn>
   <PhobosDispatch_WayNoRound>They know of no way round that is much safer.</PhobosDispatch_WayNoRound>
   <PhobosDispatch_WayThreat>{SITE}: {CHANCE}%</PhobosDispatch_WayThreat>
   <PhobosDispatch_WayThreatMistake>{SITE}: {CHANCE}%, by mistake</PhobosDispatch_WayThreatMistake>
@@ -70,4 +71,6 @@
   <PhobosDispatch_LostHomeward>{FACTION}'s flight, on its way home from helping you, was shot down {PLACE}. It was hit by {SITE}.</PhobosDispatch_LostHomeward>
   <PhobosDispatch_LostByMistake>They are no enemies: it was a mistake.</PhobosDispatch_LostByMistake>
   <PhobosDispatch_LostBlame>You knew of the danger and sent them straight into it. It costs you {GOODWILL} goodwill.</PhobosDispatch_LostBlame>
+  <PhobosDispatch_LostByYou>Your own battery took them for enemies.</PhobosDispatch_LostByYou>
+  <PhobosDispatch_LostOurBlame>They know whose missile it was. It costs you {GOODWILL} goodwill.</PhobosDispatch_LostOurBlame>
 </LanguageData>

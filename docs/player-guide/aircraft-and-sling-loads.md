@@ -456,6 +456,15 @@ With **The Dead Man's Switch - Expedition**:
 - **A closed sky**: attacking a base whose alarm closes its airspace, your aircraft there cannot take off until the alert ends.
 - **To fly as before**, untick **The Dead Man's Switch - Expedition's air defence sees aircraft**.
 
+**Enemy factions' own missiles**, with **Enemy air defences fire at your aircraft** on (D'thorga Framework's settings, **General**, **Flights over the world map**; off to start):
+
+- **Missiles at some larger towns of your enemies fire at your aircraft** that fly within their reach, about 40, 90 or 150 km. A hit does what is said above.
+  Where they are, and how you find out, is in [help from other factions](help-from-other-factions.md#missiles-and-radar-stations-on-the-world-map).
+- **You are asked before it goes** where you know of some, with the chance altogether. **Add a stop on the way to fly round them.** Sites you don't know of are not counted.
+- **Fly low and use the hills**: the horizon hides a low aircraft, and with D'thorga Radio Framework so does high ground between.
+- **A warning receiver** tells you that a radar has found you, and you then know of that site. Flares, jammers and pods make a hit less likely.
+- **Destroy the radar station** that warns them, and their missiles there reach less far and hit half as often.
+
 **Chaff and flares:**
 
 - **Make countermeasure cartridges** at the vehicle parts bench: ten for 10 steel and 20 chemfuel, after the turbines research.

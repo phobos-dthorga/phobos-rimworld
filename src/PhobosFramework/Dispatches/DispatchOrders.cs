@@ -216,12 +216,14 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
         PlanetTile tile = way.TileAt(threat.Share);
         string text = (homeward ? "PhobosDispatch_LostHomeward" : "PhobosDispatch_LostOnWay").Translate(order.sender.Name.Named("FACTION"), order.Says.Named("WHAT"),
             WorldPlaces.Describe(tile).Named("PLACE"), threat.Says.Named("SITE")).Resolve();
-        if (threat.Mistake) text += " " + "PhobosDispatch_LostByMistake".Translate().Resolve();
-        int loss = order.way is { Knew: true } ? order.def.lostRideGoodwill : 0;
+        bool ours = threat.By is { IsPlayer: true };
+        if (threat.Mistake) text += " " + (ours ? "PhobosDispatch_LostByYou" : "PhobosDispatch_LostByMistake").Translate().Resolve();
+        threat.Fires?.Invoke();
+        int loss = ours || order.way is { Knew: true } ? order.def.lostRideGoodwill : 0;
         if (loss > 0 && !order.sender.HostileTo(order.receiver))
         {
             order.receiver.TryAffectGoodwillWith(order.sender, -loss, canSendMessage: false, canSendHostilityLetter: true);
-            text += "\n\n" + "PhobosDispatch_LostBlame".Translate(loss.Named("GOODWILL")).Resolve();
+            text += "\n\n" + (ours ? "PhobosDispatch_LostOurBlame" : "PhobosDispatch_LostBlame").Translate(loss.Named("GOODWILL")).Resolve();
         }
         // Those who come with parts are one or two; a mechanic has gone home with a pilot.
         WorldObject_PhobosCrashSite? crash = CrashSites.Make(new CrashNews(order.sender, tile, order.visit != null ? 2 : Rand.RangeInclusive(1, 2), homeward ? null : order.goods,

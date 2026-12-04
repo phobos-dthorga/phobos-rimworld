@@ -132,7 +132,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
 | `PhobosFramework` | 23 | 4 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 125 | 18 | 0 | 0 |
+| `PhobosFramework.Vehicles` | 127 | 18 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -158,7 +158,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-246 patched methods named in attributes, 36 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+248 patched methods named in attributes, 36 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -241,7 +241,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 125 patched methods, 18 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 127 patched methods, 18 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -249,6 +249,7 @@ Every HarmonyPatch attribute was read.
 | `AerialVehicleArrivalModeWorker_EdgeDrop.VehicleArrived` | prefix | `Flight/FlightJourneys.cs` |
 | `AerialVehicleArrivalModeWorker_TargetedDrop.VehicleArrived` | prefix | `Flight/FlightJourneys.cs` |
 | `AerialVehicleInFlight.InitiateCrashEvent` | prefix | `Sling/SlingPatches.cs` |
+| `AerialVehicleInFlight.Launch` | prefix | `Flight/EnemySkies.cs` |
 | `AerialVehicleInFlight.Vehicles (getter)` | postfix | `Sling/SlingPatches.cs` |
 | `Alert_PasteDispenserNeedsHopper.BadDispensers (getter)` | postfix | `Tanks/PasteTapAlertPatch.cs` |
 | `ArrivalAction_LandToCell.SpawnSkyfaller` | prefix | `Flight/FlightJourneys.cs` |
@@ -271,7 +272,7 @@ Every HarmonyPatch attribute was read.
 | `CompVehicleLauncher.CanLaunchWithCargoCapacity` | postfix | `Flight/FlightJourneys.cs`, `Service/Patches.cs`, `Sling/SlingPatches.cs` |
 | `CompVehicleLauncher.FlightSpeed (getter)` | postfix | `Flight/FlightJourneys.cs`, `Service/CruiseHeightPatches.cs`, `Sling/SlingPatches.cs` |
 | `CompVehicleLauncher.FuelConsumptionWorldMultiplier (getter)` | postfix | `Service/CruiseHeightPatches.cs`, `Sling/SlingPatches.cs` |
-| `CompVehicleLauncher.Launch` | prefix | `Flight/FlightJourneys.cs` |
+| `CompVehicleLauncher.Launch` | prefix | `Flight/EnemySkies.cs`, `Flight/FlightJourneys.cs` |
 | `DaysUntilRotCalculator.ApproxDaysUntilRot` | postfix | `Hitch/TowedLarder.cs` |
 | `DaysWorthOfFoodCalculator.ApproxDaysWorthOfFood` | postfix | `Hitch/TowedLarder.cs` |
 | `DeepResourceGrid.AnyActiveDeepScannersOnMap` | postfix | `Service/Patches.cs` |
@@ -321,6 +322,7 @@ Every HarmonyPatch attribute was read.
 | `Toils_LayDown.ApplyBedThoughts` | postfix | `Camp/CampJobs.cs` |
 | `TransferableVehicleWidget.CanCaravan` | postfix | `Hitch/CaravanForming.cs` |
 | `TurretShotReport.HitReportFor` | postfix | `Service/TurretPacePatches.cs` |
+| `VehicleCaravan.Launch` | prefix | `Flight/EnemySkies.cs` |
 | `VehicleCaravan.Notify_MemberDied` | prefix | `Service/LostConvoys.cs` |
 | `VehicleCaravan_PathFollower.StartPath` | prefix, postfix | `Remote/RoadOrders.cs` |
 | `VehicleCaravanPathingHelper.EstimatedTicksToArrive` | prefix, postfix, finalizer | `Camp/NightDriving.cs` |

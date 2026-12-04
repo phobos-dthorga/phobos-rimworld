@@ -131,6 +131,7 @@ public static class DispatchWays
                 SkyRule.Percent(chance).Named("CHANCE")).Resolve(),
         };
         if (offer.Visit != null) text.Add("PhobosDispatch_WayBothWays".Translate().Resolve());
+        if (threats.Exists(static t => t.By is { IsPlayer: true })) text.Add("PhobosDispatch_WayOwn".Translate().Resolve());
         if (offer.Def.lostRideGoodwill > 0) text.Add("PhobosDispatch_WayBlame".Translate(offer.Def.lostRideGoodwill.Named("GOODWILL")).Resolve());
         DispatchOffer? roundOffer = null;
         string roundLabel = "";

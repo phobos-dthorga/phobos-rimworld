@@ -110,6 +110,12 @@ them on the way to you, and a mechanic on the way home as well.
 - **It does not pile up.** After a loss there is some days' peace, and the storyteller is kinder to a colony that has had a bad time. A peaceful
   difficulty has none of it.
 
+### Your own missiles
+
+With **D'thorga Radio Framework**'s missile batteries and **Air defences sometimes fire at friends by mistake** on, **a battery of yours may take a friend for
+an enemy** as they fly in: about 6 times in 100. **A working search radar makes it a quarter of that, and somebody at its console half again.** Put the
+batteries on **Hold fire** until they have come, and it can't happen. If it does, it costs 15 goodwill.
+
 ### Where they came down
 
 **The letter takes you to a crash site**, if it came down on land. You have **about 4 days** before their own people get there.
@@ -129,7 +135,7 @@ them on the way to you, and a mechanic on the way home as well.
 | **Long-range missiles** | Half the cities | Reach about 150 km |
 | **Radar station** | On high ground away from towns; not every faction has one | No missiles. It **warns its faction's missiles** within about 300 km: they reach further and hit more often |
 
-- **You find out about them**: when somebody you ask names one, when a caravan or a colony is within 2 tiles, or when it fires. A town's missiles
+- **You find out about them**: when somebody you ask names one, when a caravan or a colony is within 2 tiles, when a working radar of yours or an aircraft's warning receiver hears it, or when it fires. A town's missiles
   are then in the town's own text with a ring for their reach, and a radar station comes onto the map.
 - **A radar station can be attacked.** Destroy the radar that stands by the buildings. If you leave it standing, the station is still there
   afterwards. They put up another somewhere else in about 60 days.
@@ -159,7 +165,8 @@ They are on the General page of **D'thorga Framework**'s settings, under **Other
 | **Other factions can be asked to help with a breakdown** | Off, the offer does not appear, and help already on its way still comes. Supply drops are not part of it | On |
 | **A mechanic may land and work beside it** (under it) | Off, they only bring the parts. Somebody already here finishes | On |
 | **Help from other factions can be shot down on its way** | Enemies of those who help you may hit them on the way. Off, everything you ask for gets through | **Off** |
-| **Air defences sometimes fire at friends by mistake** (under it) | Factions that are no enemy of a flight have a small chance of shooting at it all the same | **Off** |
+| **Air defences sometimes fire at friends by mistake** | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and your own missile batteries too. Shown with one of the others on | **Off** |
+| **Enemy air defences fire at your aircraft** | The same missiles fire at [your own aircraft](aircraft-and-sling-loads.md#air-defence-chaff-and-flares). Needs Vehicle Framework | **Off** |
 | **Enemies may go after those who came down** (under it) | Whoever shot them down sometimes sends people to the crash site, some hours after you get there | **Off** |
 
 ## Tested in game

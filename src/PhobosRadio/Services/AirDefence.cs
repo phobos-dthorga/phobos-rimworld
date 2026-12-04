@@ -247,6 +247,30 @@ public class MapComponent_PhobosAirDefence : MapComponent
         return any;
     }
 
+    /// <summary>A battery that is free to fire at something this high, with a missile to fire, or null (Radio 0.212.0, FD22).</summary>
+    public (CompFireControlRadar Control, CompSamLauncher Launcher)? ReadyFor(double heightMetres)
+    {
+        foreach (CompFireControlRadar control in controls)
+        {
+            if (!control.Working || control.HoldFire) continue;
+            foreach (CompSamLauncher launcher in launchers)
+                if (launcher.Working && launcher.Missiles > 0 && Linked(control, launcher) && heightMetres >= launcher.Props.minHeightMetres && heightMetres <= launcher.Props.maxHeightMetres) return (control, launcher);
+        }
+        return null;
+    }
+
+    /// <summary>It has taken a friend for an enemy: the missile leaves for somewhere off the map (Radio 0.212.0, FD22).</summary>
+    public void FireByMistake(double heightMetres)
+    {
+        if (ReadyFor(heightMetres) is not { } battery) return;
+        int now = Find.TickManager.TicksGame;
+        float bearing = Rand.Range(0f, 360f);
+        if (PhobosSamMissile.LaunchAway(battery.Launcher, bearing) == null) return;
+        battery.Control.AimAt(bearing, now + battery.Launcher.Props.cycleTicks);
+        battery.Launcher.Launched(now, bearing);
+        Seen.Note("radio.own-battery-mistake", battery.Launcher.parent);
+    }
+
     public override void MapComponentTick()
     {
         if (launchers.Count == 0 || controls.Count == 0) return;

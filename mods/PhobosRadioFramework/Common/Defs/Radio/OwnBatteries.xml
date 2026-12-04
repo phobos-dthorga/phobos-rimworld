@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The player's own missile batteries as a danger to friends who fly in (Radio 0.212.0; docs/development/faction-dispatches.md, FD22; the owner: "a small chance for friendly fire too"). Asked by D'thorga
+    Framework for every way that ends at a colony, and only with its setting for mistakes on. The chance is for a battery with no working search radar and nobody on watch [authored].
+  -->
+  <Phobos.Framework.Skies.PhobosSkyDangerDef>
+    <defName>PhobosSkyDanger_OwnBatteries</defName>
+    <label>your own missiles</label>
+    <description>Missile batteries of the colony that a flight comes to.</description>
+    <workerClass>Phobos.Radio.Services.SkyDanger_OwnBatteries</workerClass>
+    <reachTiles>0.5</reachTiles>
+    <chance>0.06</chance>
+  </Phobos.Framework.Skies.PhobosSkyDangerDef>
+</Defs>

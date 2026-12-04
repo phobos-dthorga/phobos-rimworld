@@ -24,6 +24,16 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.212.0] - 2026-12-05 - Draft
+
+Needs Framework 0.460.0, whose settings for flights over the world map switch all of it on; they are off to start. Not yet tested in game (rows 1774 to 1777).
+
+### Added
+
+- **High ground hides your aircraft from other factions' radars**, as it does from yours: near an enemy's missiles the radar's full sum is asked, with the hills between, the horizon and the ground's own echo.
+- **A working radar at home hears other factions' radars**, and so finds their missiles and radar stations for you, as far as those look out themselves and with no high ground between.
+- **Your missile batteries may take a friend for an enemy** as they fly in with what you asked for: 6 times in 100, a quarter of that while a search radar works, and half again with somebody on watch. On **Hold fire** never.
+
 ## [0.211.0] - 2026-12-05 - Draft
 
 Needs Framework 0.458.0. Not yet tested in game (rows 1754 and 1755).

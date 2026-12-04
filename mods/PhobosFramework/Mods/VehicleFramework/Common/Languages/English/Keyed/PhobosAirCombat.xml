@@ -77,4 +77,8 @@ Radar and radios: each at half strength, the radar reaching about seven tenths a
   <!-- Inside a hostile jamming field (Framework 0.225.0). -->
   <PhobosJam_Jammed>The {VEHICLE} is being jammed: its radar shows only noise and its warning receiver is swamped. Both come back once it is out of the jamming.</PhobosJam_Jammed>
   <PhobosAirCombat_SkyClosed>The sky here is closed: the defenders' air defence is on alert, and the {VEHICLE} would be shot down on take-off. It opens again once their alert ends.</PhobosAirCombat_SkyClosed>
+  <!-- The other factions' air defences (Framework 0.460.0). {SITE} is "Iron Pact's medium-range missiles at Harrow"; {THREATS} a list of those with their chances. -->
+  <PhobosEnemySky_Confirm>The {VEHICLE} would come within reach of:\n{THREATS}\n\nAltogether the chance that it is hit is {CHANCE}%, and there may be others that you do not know of. A stop on the way can take it round.\n\nSend it all the same?</PhobosEnemySky_Confirm>
+  <PhobosEnemySky_Hit>The {VEHICLE} was hit by {SITE}.</PhobosEnemySky_Hit>
+  <PhobosEnemySky_Missed>{SITE} fired at the {VEHICLE} and missed.</PhobosEnemySky_Missed>
 </LanguageData>

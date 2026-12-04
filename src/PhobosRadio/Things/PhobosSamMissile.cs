@@ -59,6 +59,16 @@ public class PhobosSamMissile : Thing
         return Spawn(missile, launcher);
     }
 
+    /// <summary>Launches a missile off the map at something that is settled already (Radio 0.212.0): it only leaves.</summary>
+    public static PhobosSamMissile? LaunchAway(CompSamLauncher launcher, float bearing)
+    {
+        PhobosSamMissile? missile = Make(launcher, 0f);
+        if (missile == null) return null;
+        missile.away = true;
+        missile.heading = Quaternion.AngleAxis(bearing, Vector3.up) * Vector3.forward;
+        return Spawn(missile, launcher);
+    }
+
     private static PhobosSamMissile? Make(CompSamLauncher launcher, float chance)
     {
         CompProperties_SamLauncher props = launcher.Props;

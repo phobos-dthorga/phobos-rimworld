@@ -17,7 +17,11 @@ namespace Phobos.Framework.Skies;
 /// <param name="Share">Where on the way, as a share of it.</param>
 /// <param name="Mistake">Whether it is no enemy, and would fire only by mistake.</param>
 /// <param name="Site">The site, where it is one the player can learn of.</param>
-public sealed record SkyThreat(PhobosSkyDangerDef Source, string Says, Faction? By, double Chance, double Share, bool Mistake, SkySite? Site = null);
+public sealed record SkyThreat(PhobosSkyDangerDef Source, string Says, Faction? By, double Chance, double Share, bool Mistake, SkySite? Site = null)
+{
+    /// <summary>What is seen of it when this is what brought a flight down (Framework 0.460.0): a missile leaving its launcher, where that is somewhere the player can see.</summary>
+    public Action? Fires { get; init; }
+}
 
 /// <summary>One sort of danger to what flies. It answers for one way at a time, and only when asked.</summary>
 public abstract class SkyDanger

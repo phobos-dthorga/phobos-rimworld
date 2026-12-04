@@ -61,7 +61,7 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
     public static WorldComponent_PhobosSkies? Current => Find.World?.GetComponent<WorldComponent_PhobosSkies>();
 
     /// <summary>Whether the player has anything on that uses them.</summary>
-    public static bool InUse => FrameworkMod.Settings.helpersShotDown;
+    public static bool InUse => FrameworkMod.Settings.helpersShotDown || FrameworkMod.Settings.aircraftShotAt && OptionalMods.IsActive(OptionalMods.VehicleFramework);
 
     public IReadOnlyList<SkyStation> Stations => stations;
 
@@ -210,7 +210,7 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
         sites = null;
     }
 
-    /// <summary>What the player's caravans and colonies are near enough to see.</summary>
+    /// <summary>What the player's caravans and colonies are near enough to see, and what their radars hear.</summary>
     void LookAbout()
     {
         foreach (SkySite site in Sites)
@@ -219,6 +219,7 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
             PlanetTile tile = site.Tile;
             if (Find.WorldObjects.Caravans.Any(c => c.IsPlayerControlled && WorldPlaces.TilesApart(c.Tile, tile) <= SeenFromTiles) || Find.Maps.Any(m => m.IsPlayerHome && WorldPlaces.TilesApart(m.Tile, tile) <= SeenFromTiles))
                 Learn(site, "near", say: true);
+            else if (SkySight.Hears(site)) Learn(site, "radar", say: true);
         }
     }
 

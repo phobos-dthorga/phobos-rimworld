@@ -379,6 +379,18 @@ public class MapComponent_PhobosRadar : MapComponent
 
     public void ForgetOverHorizon() => overHorizonTick = -999999;
 
+    /// <summary>How high the highest working radar of this map stands, in metres; 0 with none (Radio 0.212.0).</summary>
+    public double HighestWorkingMetres
+    {
+        get
+        {
+            double highest = 0.0;
+            foreach (CompRadar radar in radars)
+                if (radar.Working) highest = Math.Max(highest, radar.HeightMetres);
+            return highest;
+        }
+    }
+
     /// <summary>The radars that watch this colony's sky: its own that work, and those of other colonies its data link reaches.</summary>
     public List<CompRadar> Watching()
     {

@@ -238,8 +238,33 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     VehiclePawn? cachedFor;
     CompPhobosVehicleSystems? cached;
 
+    /// <summary>The sites this flight has met, and the tile it was over at the last look (Framework 0.460.0, EnemySkies).</summary>
+    List<SkyContact>? skyContacts;
+    PlanetTile skyFrom = PlanetTile.Invalid;
+
+    void LookAtSkies()
+    {
+        if (parent is not AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } flight || vehicle.Faction != Faction.OfPlayer)
+        {
+            skyFrom = PlanetTile.Invalid;
+            return;
+        }
+        PlanetTile here = FlightPlace.TileUnder(flight);
+        if (!skyFrom.Valid) skyFrom = here;
+        using (PhobosTiming.Measure("aircraft enemy skies")) EnemySkies.Look(flight, vehicle, skyFrom, skyContacts ??= new List<SkyContact>());
+        skyFrom = here;
+    }
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Collections.Look(ref skyContacts, "PhobosFlight_SkyContacts", LookMode.Deep);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) skyContacts?.RemoveAll(static c => c == null);
+    }
+
     public override void CompTick()
     {
+        if (EnemySkies.On && (Find.TickManager.TicksGame + parent.ID) % EnemySkies.LookTicks == 0) LookAtSkies();
         // Framework 0.139.0: an aircraft down on its journey to refuel is watched every tick, so it lifts off on time (one field read
         // and a reference check for every other flight).
         if (Systems() is { LandedRefuelUntil: > 0 } holding && parent is AerialVehicleInFlight held)

@@ -95,6 +95,9 @@ public class FrameworkSettings : ModSettings
     /// <summary>Whoever shoots a helper down may send people to where it fell (Skies/CrashSite; FD21; the owner's card of 5 Dec 2026: "Sometimes, own setting"). Off by default: graded high, as a
     /// small party far from home can be caught.</summary>
     public bool crashEnemies;
+    /// <summary>The same air defences fire at the player's own aircraft in flight on the world map (Vehicle Framework's part, Flight/EnemySkies; RD14; the owner's card of 5 Dec 2026: "Yes, own setting,
+    /// off"). Graded high: an aircraft and its crew can be lost at once.</summary>
+    public bool aircraftShotAt;
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
@@ -191,6 +194,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref helpersShotDown, "PhobosFramework_HelpersShotDown", false);
         Scribe_Values.Look(ref friendlyFire, "PhobosFramework_FriendlyFire", false);
         Scribe_Values.Look(ref crashEnemies, "PhobosFramework_CrashEnemies", false);
+        Scribe_Values.Look(ref aircraftShotAt, "PhobosFramework_AircraftShotAt", false);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
@@ -215,7 +219,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.459.0";
+    public const string ModVersion = "0.460.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -349,6 +353,12 @@ public class FrameworkMod : SettingsBookMod
         else report.Off(shotDown, "setting");
         if (Settings.friendlyFire && Skies.WorldComponent_PhobosSkies.InUse) report.On(mistakes);
         else report.Off(mistakes, "setting");
+        if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
+        {
+            const string shotAt = "other factions' air defences fire at the player's aircraft";
+            if (Settings.aircraftShotAt) report.On(shotAt);
+            else report.Off(shotAt, "setting");
+        }
         const string hunted = "enemies may go to where a helper came down";
         if (Settings.crashEnemies && Settings.helpersShotDown) report.On(hunted);
         else report.Off(hunted, "setting");
@@ -458,10 +468,13 @@ public class FrameworkMod : SettingsBookMod
         if (s.helpersShotDown)
         {
             list.Indent();
-            list.Check("PhobosFramework_SettingFriendlyFire".Translate(), ref s.friendlyFire, Defaults.friendlyFire, "PhobosFramework_SettingFriendlyFireDesc".Translate());
             list.Check("PhobosFramework_SettingCrashEnemies".Translate(), ref s.crashEnemies, Defaults.crashEnemies, "PhobosFramework_SettingCrashEnemiesDesc".Translate());
             list.Outdent();
         }
+        if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
+            list.Check("PhobosFramework_SettingAircraftShotAt".Translate(), ref s.aircraftShotAt, Defaults.aircraftShotAt, "PhobosFramework_SettingAircraftShotAtDesc".Translate());
+        if (Skies.WorldComponent_PhobosSkies.InUse)
+            list.Check("PhobosFramework_SettingFriendlyFire".Translate(), ref s.friendlyFire, Defaults.friendlyFire, "PhobosFramework_SettingFriendlyFireDesc".Translate());
 
         list.Section("PhobosFramework_SectionPowerLines".Translate());
         list.Check("PhobosFramework_SettingPowerLinesWear".Translate(), ref s.powerLinesWear, Defaults.powerLinesWear, "PhobosFramework_SettingPowerLinesWearDesc".Translate());
