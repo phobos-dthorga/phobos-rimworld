@@ -24,6 +24,11 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+### Dependencies
+
+- **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
+  Framework under Required items from the next version's upload. Nothing changes in play.
+
 ## [0.213.0] - 2026-12-05 - Draft
 
 The sky over your part of the world, and a radar that remembers. Needs Framework 0.461.0. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1791 to 1809). **Two settings are new**, on the Radar page under **The sky over the region**: **Other factions' flights** (Some) and **Enemies of each other exchange missiles** (on).

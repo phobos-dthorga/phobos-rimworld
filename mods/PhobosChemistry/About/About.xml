@@ -25,6 +25,7 @@ Community-created content by House D'thorga (also spelt dthorga). Portions of th
     <li>
       <packageId>PhobosDthorga.Framework</packageId>
       <displayName>D'thorga Framework</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3850683950</steamWorkshopUrl>
       <downloadUrl>https://github.com/phobos-dthorga/phobos-rimworld</downloadUrl>
     </li>
   </modDependencies>

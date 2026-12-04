@@ -20,6 +20,13 @@ yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds, its figures and links. The notes for modders and
   the checks done moved to the repository's modders' page for the tap. Nothing in play changes.
 
+## [0.3.1] - 2026-12-05 - Draft
+
+### Dependencies
+
+- **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
+  Framework under Required items from this version's upload. Nothing changes in play.
+
 ## [0.3.0] - 2026-11-28 - Draft
 
 A setup wizard page
