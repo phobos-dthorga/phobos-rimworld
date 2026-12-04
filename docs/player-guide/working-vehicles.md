@@ -512,7 +512,7 @@ goes when it drives off.
   pay for. **Untreated water fetches 75% and contaminated water 40%** of the price (with Dubs Bad Hygiene). Once a town has bought or sold
   a fluid with you, it deals in it again after the same 15 days. The fluid becomes goods in the town's stock.
 - **With nobody aboard**, the colonist on the radio to that town negotiates bulk orders and sales: press **Call**, with the town's name, on the
-  convoy, or let its supply run ask (with D'thorga Radio Framework; see [Trading by radio](radio.md#trading-by-radio-from-0136)).
+  convoy, or let its supply run ask (with D'thorga Radio Framework; see [Trading by radio](radio-people.md#trading-by-radio)).
 - **At a friendly town its people pump from one tanker to another** (from Framework 0.404.0), with no one of yours there:
   [help from a friendly town](vehicles-on-the-road.md#help-from-a-friendly-town).
 - **Reverse-osmosis kit** (Dubs Bad Hygiene only; an upgrade, drawn as a cabinet on the Ullage behind the cab; it needs a liquid tank): **Treat water** passes the tank's untreated water (from a river, a bore or a well) through its membrane, **about 470 litres an hour**, and it comes out **clean to drink**. **A quarter of what passes runs off as reject**, so you end with less than you started with. It draws **1,500 W**: from the truck's own electrics, about 62 A, alongside the electric pump; with the engine off it runs the battery down. Its membrane wears: **a mechanic fits a new membrane cartridge** (made at the vehicle parts bench) when it is spent. The button says how much is left to treat and how much membrane is left.
@@ -568,7 +568,7 @@ The **jammer mast** (after **microelectronics basics**) floods the air with nois
 - **Radar**: for 18 cells around, other factions' aircraft and vehicles lose their radar and their warning of attack.
 - **Radios**: 400 W of noise across the radio bands drowns every radio for a long way around, **the colony's own as well**. Remote-driven
   trucks and radio-linked turrets lose their link, the video link first; a radio close to its station still gets through, and Morse
-  lasts longest. Turrets linked by cable are untouched. How it works: the [Radio chapter](radio.md#jamming).
+  lasts longest. Turrets linked by cable are untouched. How it works: the [Radio chapter](radar.md#jamming).
 - **Radar and radios**: each at half strength (radar for about 13 cells).
 - It takes **800 W** of the set's output while it jams, so less reaches the grid; **off**, it takes nothing.
 

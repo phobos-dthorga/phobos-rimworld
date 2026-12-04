@@ -231,15 +231,15 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 
 | Fitting | Look for the row | Read more |
 | --- | --- | --- |
-| **Dual-band radio**, **marine radio** | voice radio bay | [Convoys](radio.md#convoys-on-the-world-map) |
-| **Satellite dome**, **flat satellite antenna** | satellite dome mount (land vehicles and boats) | [Satellites on the road](radio.md#satellites-on-the-road-from-01690) |
-| **HF rack set**, **HF mobile set**, **HF compact all-mode set** | HF radio bay | [HF in a vehicle](radio.md#hf-in-a-vehicle-from-0900) |
-| **HF whip**, **motorised HF whip**, **HF halt wire** | HF antenna mount (land vehicles and boats) | [HF in a vehicle](radio.md#hf-in-a-vehicle-from-0900) |
-| **HF wire aerial** | HF aerial mount (aircraft) | [HF in a vehicle](radio.md#hf-in-a-vehicle-from-0900) |
-| **Morse key** | Morse key (Morse key bay on some vehicles) | [Morse](radio.md#morse) |
-| **Repeater kit** | repeater bay | [Convoys](radio.md#convoys-on-the-world-map) |
-| **Slow-scan console** | slow-scan bay (land vehicles) | [The slow-scan console](radio.md#the-slow-scan-console) |
-| **Aviation radio** | aviation radio bay (aircraft) | [Convoys](radio.md#convoys-on-the-world-map) |
+| **Dual-band radio**, **marine radio** | voice radio bay | [Convoys](radio-convoys.md#how-far-it-reaches) |
+| **Satellite dome**, **flat satellite antenna** | satellite dome mount (land vehicles and boats) | [Satellites on the road](radio-satellites.md#on-the-road) |
+| **HF rack set**, **HF mobile set**, **HF compact all-mode set** | HF radio bay | [HF in a vehicle](radio-hf.md#hf-in-a-vehicle) |
+| **HF whip**, **motorised HF whip**, **HF halt wire** | HF antenna mount (land vehicles and boats) | [HF in a vehicle](radio-hf.md#hf-in-a-vehicle) |
+| **HF wire aerial** | HF aerial mount (aircraft) | [HF in a vehicle](radio-hf.md#hf-in-a-vehicle) |
+| **Morse key** | Morse key (Morse key bay on some vehicles) | [Morse](radio-hf.md#morse) |
+| **Repeater kit** | repeater bay | [Convoys](radio-convoys.md#how-far-it-reaches) |
+| **Slow-scan console** | slow-scan bay (land vehicles) | [The slow-scan console](radio-convoys.md#the-slow-scan-console) |
+| **Aviation radio** | aviation radio bay (aircraft) | [Convoys](radio-convoys.md#how-far-it-reaches) |
 
 #### Working with nobody aboard
 

@@ -1,0 +1,108 @@
+# Satellites and orbit
+
+**Launch satellites that pass on calls and mail round the world, hail trade ships from your own station, and bounce signals off what circles overhead.** Part of D'thorga Radio Framework. No DLC is needed unless it says so.
+[Back to Radio](radio.md).
+
+## Read this first (gotchas)
+
+- **A tall mast hears worst straight overhead.** Build one antenna for the ground and one for the sky, on the same coax.
+- **A geostationary satellite needs a tracking beam or a dish at home**, not a mast, a whip or a sky antenna.
+- **A satellite must be over both ends at that moment.** Press **Show passes**.
+- **The planet does not turn under a satellite**: a place far from its path never sees it. Launch more on other headings.
+- **Satellites age**, and what one holds when its battery fails is lost (a setting, on).
+- **Without power or under a roof**, a beam or dish hears next to nothing.
+
+## Your first satellite
+
+1. Research **communications satellites** (after HF radio and advanced fabrication).
+2. Build a **satellite launch silo** (3 x 3, power, **open sky**) and a [sky antenna](#antennas-for-the-sky) on your station's coax.
+3. Make a satellite at the **fabrication bench**. Colonists load it into the silo.
+4. Press **Launch satellite**. It comes back over the same places every lap: 6 hours at first (mod settings, Radar page, Satellites: 1½, 3, 6 or 12).
+
+**Select it on the world map** to see whom it hears now and when it next passes your homes. **Show passes** lists them all.
+
+**While a satellite is over two stations, they talk through it**, however far apart. That includes a convoy beyond every horizon, and [a call to a far town](radio-people.md#calling-other-factions). Satellites in sight of each other pass calls on.
+
+### Which satellite to launch
+
+| Satellite | Channels | What it is for |
+| --- | --- | --- |
+| **Communications** (the first) | 1, shared by up to five calls | A start |
+| **Linear-transponder** | 8 | Many calls at once, and [road pictures](radio-convoys.md#road-cameras) |
+| **Mail** | None | Carries [mail](radio-mail.md#by-satellite) in its memory |
+| **Geostationary** (its own research) | 4 | **Always up** for about a third of the world. Calls, mail, and **aircraft in flight with their own radio**. Too far for a hand-held |
+| **Big-dish** (research **unfolding dishes**) | 12 | Geostationary, and **a plain UHF hand-held reaches it**, with nothing to point. 250 plasteel, 60 gold, 16 components, 12 advanced, 900 chemfuel, Crafting 14. **One launch in ten, its dish sticks** for 3 to 15 days |
+| **Radio telescope** | None | [Maps the galaxy](radio-telescopes.md#a-telescope-in-orbit) |
+
+- **Batteries last about a year.** A worn satellite is quiet over the night side, and may go silent for good. Launch another in time.
+- **Satellite tracking** (an upgrade for the desk and terminal) keeps the whole pass clean; without it a satellite low in the sky is a few decibels worse.
+
+## Antennas for the sky
+
+**All six are in the radio tab and pack up as other antennas do.** A station uses whichever antenna is best for each call.
+
+| Antenna | Needs | Good for |
+| --- | --- | --- |
+| **Sky antenna** | Local radio. No power | Every low satellite high in the sky. Very cheap |
+| **Large sky antenna** | Local radio. No power | Low satellites from soon after they rise: more mail in each pass |
+| **Tracking beam** (2 x 2, 30 W) | Software radio | Follows each satellite from horizon to horizon. **Just holds a geostationary one** |
+| **Heavy tracking beam** (3 x 3, 60 W) | Communications satellites | A geostationary one with strength to spare, and [bounces](#bouncing-off-objects-in-orbit). **The one to have if it must do both bands** |
+| **Satellite dish** (3 x 3, 60 W) | Communications satellites | **The best on 70 cm**: geostationary cleanly, with no amplifier; the most mail in each pass |
+| **Bounce array** (3 x 3, 80 W) | Communications satellites | **The best on 2 m, and nothing on 70 cm** |
+
+- **Along the ground they reach very little.** A whip on a short pole does a little of both.
+- **With the light beam, keep the cable short**, or fit an antenna preamplifier and an amplifier.
+- **The antenna preamplifier** boosts what arrives before the cable weakens it, so the antenna can stand far from your machines. It takes the place of the desk's own, and gains nothing beside a loud machine. **Fit the dish one.**
+- **The preamplifier cooler** (spacer research **superconducting radio**; 80 W): 2 dB more on 70 cm. Hardly worth having on 2 m.
+- **They follow the satellite that carries your mail first**, then the highest.
+- **To have every antenna alike**, set **How fast a data link runs** to **One speed**. Data gets simpler and slower too.
+
+## On the road
+
+**A traveller with the right antenna calls home by satellite, from far beyond any mast.** Nothing to press: the caravan's line says when home is in reach. **Home must reach the satellite too.**
+
+| What | For | Works | Reaches a geostationary one |
+| --- | --- | --- | --- |
+| **Satellite manpack** (50 steel, 5 components; software radio) | Anyone on foot; worn or packed | **Only at rest** | **Yes** |
+| **Hand-pointed beam** (20 steel; local radio) | A hand-held, VHF or UHF | **Only at rest, with both hands free** | No: low satellites only |
+| **A plain UHF hand-held** | Anybody | In the open | **Only the big-dish satellite** |
+| **Flat satellite antenna** (15 steel, 2 components; software radio) | Any land vehicle or boat **with a dual-band radio** | On the move. 1 A | **Only the big-dish satellite** |
+| **Satellite dome** (40 steel, 4 components; software radio) | Land vehicles and boats of 2,000 kg and up **with a dual-band radio** | On the move. 5 A | **Yes** |
+
+- **The dome and the flat antenna go on the satellite dome mount** in [Fittings and tunes](vehicle-workshop.md).
+- **At a camp**, somebody with a manpack in the open reaches home by themselves. **A roof overhead stops it.** Their Radio button says what it waits for.
+
+## Ships passing overhead
+
+**Your own station hails a trade ship, with no comms console.**
+
+1. Have a **powered orbital trade beacon** with your goods and silver round it.
+2. **Right-click the station** with a good negotiator and choose **Hail** and the ship's name. From a hand-held, use its **Radio calls**.
+3. The trade window opens after a few seconds, or longer on a weak line.
+
+**The station needs an antenna on 2 m or 70 cm.** Select it while a ship is there: it says whether the ship is in reach.
+
+**A better antenna hears one before it comes**, and the letter says **what kind of trader it is**. A mast usually does not; a sky antenna gives 1 to 3 hours, a tracking beam 3 to 6, a heavy one 6. **Somebody must be listening.**
+
+- **The first contact with each ship** brings a QSL card and an award.
+- **Children can talk to the crew** (needs Biotech), once for each ship, for an hour. The one who asks learns a great deal, **others in the same room half as much**. It needs no beacon.
+
+## Bouncing off objects in orbit
+
+**A station can bounce its signal off something overhead and reach the far side of the world.** So little comes back that you need a lot of signal.
+
+- **You need** the **digital interface**, a band of VHF or up, and strength: the **400 W heavy amplifier** and a short cable, with a **tracking beam** or better. The **bounce array** is built for it. The Yagi does not help.
+- **You bounce off** asteroids, stations and wrecks (with **Odyssey**; they stay put), or your own satellites (short passes, and only with very good kit). Both ends must see it at least 5° up.
+- **The station's pane says when one is open**, and off what. Right-click it: **Work a bounce**. An hour, then a contact with a far town, a QSL card of its own and an award.
+- **While it is open** you can also ask a faction there for a trader, aid or a check-in. Homes of yours that share one count as linked.
+
+## A home in orbit
+
+**Needs Odyssey.** A home on an orbital platform and the ground beneath it talk **straight up through open space**. It must stand at least 5° above the horizon.
+
+- **VHF and UHF work**, and HF only on **20 m and up**.
+- It calls factions on the ground beneath it, and convoys there reach it. Far HF stations are heard only on the ground.
+
+## Tested in game
+
+Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

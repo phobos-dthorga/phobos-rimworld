@@ -87,7 +87,7 @@ out, walk over and work through it one thing at a time, then leave the way they 
 
 ## By radio
 
-Needs **D'thorga Radio Framework**. Any radio that [reaches a faction's town](radio.md#calling-other-factions-on-the-radio-from-0530) can ask, from a desk, a
+Needs **D'thorga Radio Framework**. Any radio that [reaches a faction's town](radio-people.md#calling-other-factions) can ask, from a desk, a
 vehicle's radio, a hand-held or a convoy on the road. The same lines are on the call.
 
 - **Cheaper on a clear line**: about two thirds of the prices above, rising to the full price as the line gets worse.
@@ -95,7 +95,7 @@ vehicle's radio, a hand-held or a convoy on the road. The same lines are on the 
 - **On a weak voice line they read back what they wrote down. Read it before you say yes: they send what they wrote.** One thing may be
   missing, or only half of it, or a supply drop may be of another kind. **No, say it again** costs nothing.
 - **Morse and digital are never misheard**, and neither is the comms console.
-- **A [favour they owe you](radio.md#favours-owed-to-you) pays up to 12 goodwill**: it is the second line under each offer. The comms
+- **A [favour they owe you](radio-towns.md#favours-owed-to-you) pays up to 12 goodwill**: it is the second line under each offer. The comms
   console does not know of favours.
 
 ## If somebody on the way shoots at them

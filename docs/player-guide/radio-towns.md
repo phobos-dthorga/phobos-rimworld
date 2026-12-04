@@ -1,0 +1,140 @@
+# Towns and neighbours
+
+**Every town has its own radios, its own past and its own troubles. What you give, mend and answer comes back as goodwill, favours and calls.** Part of D'thorga Radio Framework. [Back to Radio](radio.md).
+
+## Read this first (gotchas)
+
+- **You need what they have.** A town with only HF does not hear your VHF mast, however near it is.
+- **Tribes and medieval towns keep no radio**, until [you bring one](#how-a-town-gets-a-new-radio).
+- **What you know of a town is on its Radio tab**: select it on the world map.
+- **At 100 goodwill, further help is not wasted**: they [owe you a favour](#favours-owed-to-you).
+
+## Which radios a town has
+
+| Faction | What its towns keep |
+| --- | --- |
+| **Tribal, medieval** | None |
+| **Industrial** | A station on a 20 m mast; VHF, UHF and HF |
+| **Spacer and beyond** | A stronger, quieter set on a 30 m mast |
+| **The Empire** (Royalty) | The strongest of all, and every town alike |
+
+**Within that, each town differs, and always stays the same:**
+
+| What decides | How |
+| --- | --- |
+| **How many live there** | A village of about 180 often has one set, or only a receiver. A city of 4,000 has nearly everything, on a taller mast |
+| **The land** | Hills and mountains: more HF, fewer VHF. Only towns by the sea have marine VHF |
+| **Neighbours** | A town with nobody within 5 tiles more often has HF |
+| **Beliefs** (Ideology) | Those who love machines have more, those who love wild nature less, and those who preach have HF |
+
+- **A faction's oldest town is its main station.** It has everything, and a far stronger HF signal than the rest. If it falls, the next oldest takes over.
+- **The Radio tab fills in as you go**, by what you hear on the air, from visitors and radio friends, and at once when your own people are in the town.
+- **Towns you already work with keep their whole set** when you add this to a colony already under way.
+- **Settings** (Calling other people, under Other factions): **How much towns' radios differ** (Mixed at first) and **All towns' radios known from the start** (off).
+
+## What a town remembers
+
+**Every town has a past, and you hear it one thing at a time.** One story usually says why it has the radios it has.
+
+| Who tells you | When |
+| --- | --- |
+| **Visitors** at your home | Each group tells of one town of theirs |
+| **A radio friend** | Now and then, after an hour's chat |
+| **Anybody you call** who is not an enemy | About one call in three, one story a day at most |
+| **Your own people in the town** | One story a day |
+
+The **Radio** tab lists them by year, and the station's Log keeps them. These old stories change nothing in play.
+
+## Towns that change
+
+**Towns fall silent and come back, save up for radios and change hands.** You can help, or watch.
+
+| What happens | What it does |
+| --- | --- |
+| **A storm, or a burnt-out set** | One of their radios is silent: about four days for a city's mast, three weeks for a small village's, half that for a burnt-out set |
+| **Raiders**, where an enemy of theirs is within 40 tiles | Everything they send on is silent, and some savings are gone |
+| **A good year for trade** | Their next radio is a good deal nearer |
+
+- **You are told a day or two later**, if you have heard them on it before, and again when they are back.
+- **Nothing is lost for good.** A town you work with is silent 7 days at most. One with your research or mail under way is never struck. Main towns and the Empire's do not change.
+
+**To help a silent town**, do one of these:
+
+- **Give it something.** A gift pays for the mending first.
+- **Call its faction** with someone good at **Construction** at home, and talk them through it for an hour. They are back within a day.
+- **Go there with 2 components** and someone good at Construction, and press the button on the **Radio** tab. They are back at once, for up to 8 goodwill.
+
+### How a town gets a new radio
+
+- **It saves up.** The tab says for what, and how far along it is. **A gift counts for all its worth**; a twentieth of your trade there counts too. Once you have helped, **Gifts are for** chooses what.
+- **Or bring it a set**, by caravan, pods or airdrop. It is on the air at once.
+
+| You bring | They have from then on |
+| --- | --- |
+| A **base station** or **radio terminal** | VHF and UHF |
+| An **HF station** or **HF manpack** | HF |
+| A **satellite manpack** | Satellites, where they have VHF or UHF |
+
+- **This works for tribal and medieval towns too.** For those, choose what your silver is for, or it buys no radio.
+- **Hand-helds bring nothing.**
+
+### When a town changes hands
+
+RimPacts and other mods let factions take each other's towns. **Nothing of ours takes or wipes out a town.**
+
+- **The radios, the people and what you know of it stay.** Conquerors may take the best radio home, never the last one.
+- **The voice you knew** is there as before, or gone, or **careful**. A careful voice speaks freely only between 22:00 and 04:00.
+- **If the new owners are your enemies**, a careful voice may still **whisper** to you at night, for about a year and a half. What it tells is true.
+
+### How it went over the years
+
+**A strip of time at the foot of the tab**, with now at the right: when they were **silent**, which **radios** came (blue bought, green with your help, red lost), their **owners**, what fell on them **from the air**, what came
+**from you**, and their **savings** as a line. Hold the mouse over a mark to read it. Only what you know is there.
+
+**Settings** (Calling other people, under Other factions): **How often towns' radios change by themselves** (Sometimes at first) and **Follow towns that change hands** (on). With Never, your gifts still count.
+
+## When a town asks for help
+
+**By radio, about once a fortnight:** a friendly neighbour asks for your best doctor or mechanic for an hour. It needs Medicine or Construction 6 or more.
+
+- **Yes** is **5 goodwill** once the hour is done, and a little skill for whoever did it. If they are busy, the button offers the best who is free.
+- **No**, or no answer within 6 hours, costs nothing.
+
+**When their healer or builder is gone**, they ask for somebody to come. Your three answers:
+
+| Answer | What it costs | What it earns |
+| --- | --- | --- |
+| **Tell them we will come** | A colonist away, by caravan or vehicle, within **10 days** | **12 goodwill** when they arrive |
+| **Have ... talk them through it by radio** | About an hour of your best free colonist | **5 goodwill**, and a little of the skill |
+| **We cannot spare anyone** | Nothing | Nothing |
+
+- **After the radio you can still go**, for the other 7.
+- **Said you would come, and cannot?** Call that faction before the ten days are up and talk them through it.
+- **A town your radio cannot reach**, within 12 tiles, sends a **runner** to ask instead.
+
+**Passing a message on:** when your stations reach two neighbours who cannot hear each other, one may ask you to. Half an hour at the radio is **2 goodwill with both**.
+
+Setting: **Neighbours ask for help (by radio, or by runner)**, on.
+
+### Favours owed to you
+
+**A faction at 100 goodwill cannot think better of you, so it owes you instead.** Every 12 goodwill that had no room is one favour: **a trader caravan for nothing, or up to 12 goodwill off what they send you**.
+
+- **What counts**: going to a town that asked, an hour on the radio, messages passed on, [research](joint-research.md) finished together, [contracts](vehicles-on-the-road.md#contracts-from-settlements) done. Chats and
+  check-ins do not.
+- **To use one**: call them and ask for a trader (**free, as a favour**) or for supplies or help (**as a favour they owe us**). Where your radio cannot reach, ask a visiting trader. They must still be an ally.
+- **Three at most are owed.** The comms console does not know of favours.
+
+## Where the radio cannot reach
+
+**Neighbours with no radio, or out of reach, still help, more slowly and in person.** A relay that brings them into reach is quicker and surer.
+
+- **Raids**: about one time in three, visitors, or a town within 8 tiles, saw the raiders coming and warn you. Setting: **Travellers and neighbours warn of raids in person** (on).
+- **News**: traders, visitors and travellers tell it, and warn of a hostile town close by. It goes in the Log.
+- **Pen friends**: a colonist who gets on with a visitor gets a **letter** with their people's next caravan (**+3**), or the **friend in person** (**+5**).
+- **Ask a caravan to send another**: select a colonist and **right-click the trader**. An ally, 15 goodwill, about two days.
+- **A visiting healer**: right-click a visitor with Medicine 6 or more and ask them to **stay by your doctors**. They then give advice as another faction's doctor does, free for an ally once a day.
+
+## Tested in game
+
+Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

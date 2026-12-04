@@ -1,6 +1,6 @@
 # Player docs refresh, with new pictures (5 Dec 2026)
 
-**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. The writing has not begun.
+**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them); the rest is next.
 
 The owner, 5 Dec 2026: queue hero pictures for **D'thorga Chemistry** and **D'thorga Weather**, then bring the player docs up to date:
 "more concise, relevant, and in-line with where we stand today". **"Don't begin this until the GPU queue actually runs, because I'm
@@ -95,3 +95,16 @@ A first look on 5 Dec 2026, to be done again when it begins. The guide is 21 pag
 | W6 | The guide says that nothing is on the Steam Workshop yet, and that installing is from source | True until the items are public. Check it then, with getting started |
 | W7 | No mod README opens with a picture, and working vehicles has no scene (D4 and D1 of the last audit, still open) | Each mod's `About/Preview.png` at the top of its README; the Vehicles one at the top of working vehicles |
 | W8 | Chapters have few figures from the mods' own textures, and few diagrams of a chain of events (D2 and D3 of the last audit, still open) | Decide page by page while writing |
+
+## Done so far
+
+- **Radio split (W1)**, 5 Dec 2026: the one page of about 42,000 words is now twelve, about 25,000 words in all, each with its gotchas first and no
+  version history: [the first station](../player-guide/radio.md), [talking](../player-guide/radio-people.md), [towns](../player-guide/radio-towns.md),
+  [on the road](../player-guide/radio-convoys.md), [HF](../player-guide/radio-hf.md), [radar](../player-guide/radar.md),
+  [satellites](../player-guide/radio-satellites.md), [telescopes](../player-guide/radio-telescopes.md), [mail](../player-guide/radio-mail.md),
+  [research together](../player-guide/joint-research.md), [care letters and tapes](../player-guide/care-and-tapes.md) and
+  [the logbook](../player-guide/radio-log.md). `radio.md` stays the front page, as the setup wizard's guide link names it. Every old
+  `radio.md#...` link in the docs and the Radio README points at its new page. Figures that few players need (each antenna upgrade's weight,
+  each step of a relay's channel sums) were cut short; the README keeps the full figures. The care-mail work going on beside this adds to
+  `care-and-tapes.md` and `radio-mail.md` from now on.
+- **Pictures for the radio pages** wait for the owner's picks from night 24's guide scenes.

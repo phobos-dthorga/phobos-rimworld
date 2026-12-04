@@ -1,0 +1,295 @@
+# Mail and data
+
+**Write to towns, caravans and your other homes. Ask for prices, news and leads. Send books, lessons and drawings.** Press **Mail and data** on any radio station. Nobody has to sit at the desk. Part of D'thorga Radio Framework.
+[Back to Radio](radio.md).
+
+## Read this first (gotchas)
+
+- **Mail needs a way between the two places**: data radio, a satellite, microwave, HF or a power line. The window picks the soonest and says how long it takes.
+- **Ordinary mail is quiet**: one alert, and an amber lamp on your stations. Letters in **Care** give no sign at all but the number on their folder.
+- **Your calls come first.** On a busy desk mail crawls. The **radio terminal**, with four channels, is the better home for it.
+- **What a satellite or a far mailbox holds is lost** if it fails or is destroyed.
+- **The inbox keeps 1,000 letters.** The oldest read one goes first. **Pin what you want to keep.**
+- **A list that looks short may have a filter on it.** Look for tags above it.
+
+## Which way does mail go
+
+| Way | You need | Reaches | Good for |
+| --- | --- | --- | --- |
+| [**Data radio**](#how-fast-data-runs) | A **data modem** on your station | Towns and homes in VHF or UHF reach, through two data relays | Near towns. A book in about an hour |
+| [**Satellite**](#by-satellite) | A mail or geostationary satellite, and an antenna for the sky | Towns the satellite also passes over | Far towns, and big things |
+| [**HF**](#by-hf-across-the-planet) | Research **HF data**, and an **HF modem** | Anywhere, when a band is open | Letters. **Nothing over 120 kB** |
+| [**Microwave**](radio-convoys.md#microwave-links) | Dishes at both ends | Your own places | Everything, at once |
+| [**Power line**](power-lines.md) | Only the line | Its ends, and relays on its way | Letters in seconds, books slowly. Nobody overhears it |
+| [**By hand**](#mailbags) | A caravan | Anywhere | What is too big for HF |
+
+**Tribes and medieval towns have no radio**, so no mail reaches them.
+
+## The inbox
+
+| Pane | What it is for |
+| --- | --- |
+| **Inbox** | Read, answer, pin and throw away. The folders above it are **Inbox** and [**Care**](care-and-tapes.md#the-care-folder) |
+| **Under way** | What is on its way, and the one thing each piece waits for. What has not left can be called back |
+| **Write** | Send from this home |
+| **Ask** | [Ask a town for something](#ask-a-town-for-something) |
+| **Who writes** | Every sender: how their mail makes itself known, whom you take none from, and how often your own report |
+| **Places and hours** | Who holds your mail on its way, and when your stations connect by HF |
+
+**You choose the grade when you write, and the answer comes back with the same one:**
+
+| Grade | How it makes itself known |
+| --- | --- |
+| **Flash** | Opens by itself, and pauses the game if your options pause it for a major threat |
+| **Immediate** | Opens by itself |
+| **Priority** | A letter at the side of the screen |
+| **Routine** | One alert, and an amber lamp winking on your stations |
+
+- **For all mail from one sender**, choose under **Who writes**: by its grade, opens, letter, lamp, silent, or not kept.
+- **A stranger's letters only ever count as routine.** **Accept** takes them in as anyone you know. **Block** keeps nothing more, and costs you only the words.
+- **The postmarks say the way a letter came**, with the time at each place.
+
+**The map across the top** shows your homes, the towns mail reaches, and what is under way. **Click a town to write to it.**
+
+| Do this | And |
+| --- | --- |
+| Click empty ground, or drag | The map moves |
+| Mouse wheel, or **+** and **-** | It comes closer, or shows more |
+| Press **Fit** | It goes back to showing your homes and mail by itself |
+
+**If a box says it is still painting, pause the game for a moment**: it goes much faster.
+
+### Search, order and filter any list
+
+**Every list of the radio station has the same bar**: mail, prices, research towns, the Log, the QSL and picture albums, papers.
+
+| On the bar | What it does |
+| --- | --- |
+| **The search box** | Rows that hold every word you type |
+| **Order: ...** | What the list is ordered by. The small button beside it turns it round |
+| **Filter** | Tick boxes. **Ticks under one heading widen the list; headings narrow each other** |
+| **A tag** | Something that is ticked. Click it to untick it |
+| **12 hidden**, **Show all** | What your ticks keep out of sight, and one press to see it |
+
+- **Each list remembers its order and ticks.**
+- **Give a town a star** at the right of its row, then tick **With a star**.
+- **Towns to write to** can be ordered by nearest, goodwill, last written to or **quickest answer now**.
+
+**Many letters at once:** tick them (**Shift with a click** ticks every one between two; the box above ticks all that are shown), then press **Read**, **Unread**, **Pin**, **Unpin** or **Throw away**. It asks first, and pinned letters stay.
+
+## Write to a town
+
+| What you send | Size | What you get | How often |
+| --- | --- | --- | --- |
+| **Letter** | 2 kB each way | A letter back, and 2 goodwill | Every 4 days, each faction |
+| **Picture** | 30 kB each way | A view of their place for the album; a little goodwill, once a day at most | Every 2 days |
+| **An echo** | Tiny | It comes straight back, and tells you which way your mail goes and how long it takes. Free | Any time |
+| [**A patient's readings**](care-and-tapes.md#a-patients-readings) | | Their doctor's advice, for three days | |
+
+### Ask a town for something
+
+Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
+
+| Ask for | Size back | What comes | Costs | How often |
+| --- | --- | --- | --- | --- |
+| **Prices** | 4 kB | What they sell, what they pay, their silver, and when new stock comes | Nothing | Daily |
+| **News** | 2 kB | The weather, their trader, whom they are at war with | Nothing | Daily |
+| **HF openings** | 3 kB | The next seven days of HF. Both of you need an HF set | Nothing | Daily |
+| **A lead** | 30 kB | Somewhere near you worth a journey, with a sketch map. It becomes a quest | **8 goodwill**, back if they know of nowhere | Every 10 days |
+| **Scanned book** | **24 MB** | A novel, textbook or schematic, printed beside the station | **12 goodwill** | Every 15 days |
+
+- **Every few days by itself**: the button beside prices, news and HF openings. 12 of these at most, and no goodwill.
+- **Prices go old.** When a town gets new stock its list is marked **old**. Ask again before a caravan sets out. They are for your best negotiator, and only for goods your colony counts as resources.
+- **Compare prices** puts the last list of each town side by side, with the best framed in green. **Click a thing** for a graph of their last 12 lists. **What they have in stock changes most**: on every list is worth a caravan, on one of five
+  is luck.
+- **Reading a week of HF**: each row is a day, each box two hours. **Full: speech. Low bar: only Morse. Empty: shut.** The number is the band, the red frame is now. It knows nothing of solar flares.
+
+### The world writes to you
+
+**Towns, people you have met and strangers write of their own accord**, every few days.
+
+- **You never have to answer.** A town never answered writes less.
+- **Your answer counts when it is there**, not when you press the button.
+- **Most strangers are having you on. A few are telling the truth, and their letters read just the same.** Silver is lost only if you send it. **The sick child may be real**, and dies if nobody helps.
+
+| Who | What they write | What you can do |
+| --- | --- | --- |
+| **A town** | News, thanks, a new leader | Send good wishes: a little goodwill |
+| **A town, after a raid on you** | Are you alive? | Say so: 2 goodwill |
+| **A town** | It needs something, and pays a fifth over its worth | **Load a caravan**, then **Hand over** there: 7 goodwill. A gift by pod counts too, unpaid |
+| **A town** | Come to our feast, 11 to 16 days off | Have a caravan there that day: 8 goodwill and a good mood. **Said yes and nobody came: -3** |
+| **A town** | It has fallen out with another | Stand by it, urge peace, or stay out |
+| **Somebody you healed, let go or traded with** | What became of them. Perhaps a present, or: may I come and live with you? | **Yes** brings that very person. **Who is ...?** shows what they can do |
+| **A colonist's family** | A letter to them | Nothing. They are glad |
+| **Strangers** | Silver to move, oil for the knees, a newsletter, a chain letter | Pay, cancel, send on, or throw it away |
+| **A stranger** | My child is ill | Bring medicine, or let a doctor of yours write what to do |
+| **Nobody you know** | A letter meant for somebody else | **Send it on** for goodwill with both towns, or **open it**. Do both and they may notice |
+
+**Too many strangers?** Block one, or turn **Strangers write to you** off (Calling page, under Mail).
+
+## Your own people by mail
+
+**Caravans, convoys, aircraft, other homes and far places tell you how they are.** Nothing to build: a station at home, and a radio with whoever is away.
+
+| Who | What comes at first | Grade |
+| --- | --- | --- |
+| A convoy, caravan or aircraft | Its place by the hour, kept on the map | No letter |
+| The same, **overdue** by 12 hours, or silent a day on the move or three at a halt | When and where last heard | Immediate |
+| A convoy or caravan at a halt | A report each day: road, wounds, fuel, food | Routine; Priority with trouble; Immediate if they cannot go on |
+| Another home | A report each week: people, food, what runs low | Routine; Priority with trouble |
+| A relay with data gear, and a depot or outpost beside it | Only when something is wrong, or after two and a half days of silence | Priority |
+
+- **Overdue does not mean lost.** Their radio may be out of reach or without power.
+- **Set how often** under **Who writes**: trouble only, daily or weekly. Trouble is always written.
+- **When a home runs low**, its report has a button such as **Send 200 steel**, which opens the caravan window with that chosen.
+- **With more than one home**, they report to the one with the most colonists. **Your homes report to** changes that.
+
+**Write to them**: under **Write**, the list **Away from home**. It is read out when their radio gets through, or fetched at a [place that holds your mail](#places-that-hold-your-mail). Everybody there is happier for four days. One every three days.
+
+**They write home themselves** after a day or more away, to a partner, family, a friend or everybody: +6, +4 or +2 for four days. Somebody **lent to another faction** writes too.
+
+## How fast data runs
+
+**The link window's "Data, sending" and "Data, receiving" say how fast files would move, each way.** A clearer signal is faster.
+
+| Upgrade | Speed | On |
+| --- | --- | --- |
+| Every FM radio's own modem | 1,200 bit/s | |
+| **Data modem** (15 steel, 2 components) | Up to 48 kbit/s | Desk, terminal |
+| **Wide data modem** (after it) | Up to 400 kbit/s on a strong signal. Best on the terminal, with four channels side by side | Desk, terminal |
+
+- **Both ends need the same kind.** Industrial towns have the first, spacer towns and the Empire both.
+- **Relays need a data relay**: with a caravan on a relay mast's or post's tile, press **Fit data relay** (15 steel, 2 components). Up to two on the way. A station of yours needs the **repeater** and a **data modem**.
+- **The whole way runs at its slowest hop.** Put a relay on a hill half way.
+- **If the radio falls out of touch**, what has crossed stays across.
+- **At the top speed** a book takes about an hour of game time and a lesson about 3. A weak link can take days.
+
+**How fast a data link runs** (mod settings, Radar page, Data links) sets how real it is: **As clear as the signal is** (at first), **In steps**, or **One speed**. It decides speech, pictures and antennas for the sky too.
+
+## By satellite
+
+1. Make and launch a **mail satellite** ([how](radio-satellites.md#your-first-satellite)). The geostationary and big-dish ones carry mail too.
+2. Write. The satellite takes it up over your home, gives it down over the town, and brings the answer back on a later pass.
+
+- **It must pass over both you and the town.** Only such towns are listed.
+- **To carry more in a pass**: a data modem, a better antenna, satellite tracking, and a path nearly overhead.
+- **What does not fit goes at the next pass.**
+- **Show passes** draws each one across your sky. **Carries most first** puts the best at the top.
+- **Two are safer than one.** A worn satellite carries nothing over the night side.
+
+| If its line says | Do this |
+| --- | --- |
+| **Drowned out by your colony's machines** | Move the antenna further from its noisiest neighbour, or fit the [cure](radio.md#noise-and-how-to-cure-it) |
+| **Drowned out by jamming** | Wait for the jammer to go, or switch yours off |
+| **Too weak, even with no noise here** | An antenna with more gain, or a shorter cable |
+| **No antenna for its bands** | Build a VHF or UHF one on a powered station's coax |
+
+### A far ground station
+
+**Make a relay mast or post a second place where satellites pick up and bring down your mail, and pass on calls.** It has passes of its own, and none of your noise.
+
+1. Join it to a home by [microwave links](radio-convoys.md#microwave-links).
+2. At home, uninstall a **sky antenna**, **tracking beam** or **satellite dish**.
+3. Send a caravan with it, **20 steel, 3 components and 1 advanced component**. On the tile, press **Set up ground station**.
+
+- **Where**: far from home along the satellite's path. For a geostationary one, where it stands higher in the sky.
+- **Home still needs a powered station**, and every link on the way must be up.
+- **A call takes two of that relay's channels**, and a mast has only two. Mail takes none.
+
+## By HF, across the planet
+
+**Letters cross the world with no satellite and no relays.** They wait for a band to open, then go in seconds.
+
+1. Research **HF data** (after HF radio).
+2. Fit the **HF modem** (15 steel, 3 components) on an **HF station** or **terminal**, or on a **desk** after its all-mode transceiver. It needs an HF antenna.
+3. Write. Every town with an HF set is in the list.
+
+- **Your station connects only at the hours you set**: 2, 8, 14 and 20 at first, four at most. Change them under **Places and hours** to hours when your places are open.
+- **Somebody with Radio watch is sooner than the machine.** They work the mail at once, with a signal 3 dB weaker.
+- **The strip along the bottom** shows each crossing, block by block.
+
+### Places that hold your mail
+
+**They make a long way into shorter steps.** Choose up to three under **Places and hours**.
+
+| Who can hold it | What it needs |
+| --- | --- |
+| A friendly town | 20 goodwill, and an HF set |
+| Another home of yours | A powered station |
+| A **relay mast** or **post** | A **mailbox**: a caravan on its tile presses **Fit mailbox** (25 steel, 3 components). It has no HF |
+
+- **The 24 boxes beside each are the hours HF reaches there. Pick one that is open when the others are not.**
+- **A caravan far beyond its radio can stop there** to fetch and leave letters.
+
+### Along a power line
+
+**A [power line](power-lines.md) is a slow data link too**, 1,200 bits a second at any length, for a home with a transformer, a radar site, a relay on its way and a town that takes your power.
+
+**An old line hums on HF** where it ends or passes: 3 dB more each year nobody has seen to it, 12 at most. A caravan's **Go over this line** silences it. It never hums with **Power lines wear, and storms bring them down** off.
+
+## Between your own homes
+
+**Your other homes are at the top of the list, marked ours.** Both need a powered station.
+
+| What you send | Size | What it does there | What it costs |
+| --- | --- | --- | --- |
+| **Letter home** | 2 kB each way | Mood for everyone: +3 for three days, **+6 for family and friends**. The answer does the same for you | Once in 4 days |
+| **Picture of home** | 30 kB each way | A view of each home for the album | Once in 2 days |
+| **Copy of a book** | 24 MB | The same book, **one quality lower** | 30 cloth or 20 wood |
+| **Recorded lesson** | 60 MB | Colonists learn a skill from yours | 15 cloth or 10 wood |
+| **Worked drawings** | 8 MB | A better chance of good quality on one piece | 5 cloth or 3 wood, and **the drawings go** |
+| [**A tape**](care-and-tapes.md#tapes-for-a-bad-day) | 90 kB | A colonist's voice, for one person there | Nothing |
+
+**Someone with Radio watch prints** books, lessons and drawings at the other end: an hour, with the cloth or wood **in one stack**.
+
+**A lesson**: right-click a station with a colonist who has a skill at **8 or more**, and pick **Record a lesson...** Four hours at the desk. Colonists read it in their leisure, up to one level below the teacher and ten hours each. The teacher can record
+that skill again after gaining a level.
+
+**Drawings**: right-click with **Crafting or Construction 8 or more**, and pick **Draw up a masterwork...** Each masterwork or legendary piece can be drawn once, ever, works of art aside. **They do nothing where they were drawn.** At another home, whoever
+next makes such a piece has its quality **rolled twice and the better kept**.
+
+**In a game already begun**, tick lessons, printed copies and drawings in your bookcases and stockpiles.
+
+## Sealed letters and false ones
+
+**Two settings are off until you turn them on** (Calling page, under Mail): **Enemies may read plain mail** and **False letters**. Without them a code book is worth a little goodwill and a red seal.
+
+**Code books:**
+
+1. Right-click a station: **Write a code book...** About 4 hours.
+2. **Take the copy there**: **Hand over code book** with a caravan at the town, or a gift by pod. At your other home it only has to lie there. **For the road** goes with a convoy and seals what it writes.
+
+A town that gets one is 4 goodwill happier, once. **It works only once it is there**, and a lost one is no use to anybody.
+
+**With Enemies may read plain mail on:**
+
+| It goes by | Who may read it |
+| --- | --- |
+| VHF or UHF data radio | Enemy towns that hear it |
+| HF | A few enemy towns, even far off |
+| Satellite | Enemy towns near either end, half as often |
+| **Microwave, light, power line, by hand, or anything sealed** | **Nobody** |
+
+- **Only reports tell them anything.** A convoy may then be **ambushed** some hours later, and a home with few people **raided** a day or more later. At most one ambush in 8 days and one raid in 20.
+- **Go another way than you wrote**, and you are not found.
+
+**Meet us half-way**: a town may ask you to meet its people on the way, until a day it names. A caravan there presses **Meet them** and trades as at the town. 4 goodwill the first time. **With False letters on, two in five are an enemy's trap.** Each has
+**two** things wrong:
+
+- **The first postmark is from another town**, always.
+- **One more**: the stamp's colour, who signed it, or the season.
+
+**Look at it closely** has your cleverest reader go over it, once. Finding nothing proves nothing. **Ask them whether they wrote** is sure, but takes the mail both ways. **A town with your code book never writes without it.**
+
+## Mailbags
+
+**For what is too big for HF**, when there is no other way:
+
+- **From a town** (in **Ask**): a small letter asks them to pack it. When **Under way** says it is ready, send a caravan and press **Fetch the mailbag**. It opens at home.
+- **To another home** (in **Write**): the bag is packed beside your station. Take it there. **Unpack** takes it all out again while still at home.
+
+**A mailbag that is lost is lost with what is in it.**
+
+## Tested in game
+
+Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

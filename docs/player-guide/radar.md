@@ -1,0 +1,209 @@
+# Radar, missiles and jamming
+
+**A radar sees drop pods and aircraft long before they land, and holds the raid back so that you have time to prepare.** Missile batteries shoot at what it sees; jammers blind it. Part of D'thorga Radio Framework.
+[Back to Radio](radio.md).
+
+## Read this first (gotchas)
+
+- **Any roof over a radar, a launcher or a dish stops it.** An alert says so.
+- **Raids that walk in are not seen or held.**
+- **The radar console needs no cable.** It sees every working radar on its map.
+- **A battery fires only at what the radar has identified as hostile.** Give somebody **Radar watch**.
+- **Put jammers off while your own trucks or aircraft are out.** They drown your radios too.
+- **Radars make noise on the radio**, which a noise blanker cuts.
+
+## Your first radar
+
+1. Research **radar** (after local radio).
+2. Build a station **under open sky**, with power. A hill or a tower lets it see further.
+3. Build a **radar console** indoors. Press **Scope** to look.
+4. **Radar watch** is a work of its own, and starts ticked for everyone once at the lowest priority.
+
+| Station | Size | Sees a ten-pod drop | Warning | Power |
+| --- | --- | --- | --- | --- |
+| **Gap-filler radar** | 3 x 3 | about 14 km | about 20 minutes | 600 W |
+| **Air-search radar** | 5 x 5 | about 71 km | about an hour and a half | 2,000 W |
+| **Long-range warning radar** (research long-range radar) | 9 x 9 | about 300 km | up to four hours | 6,000 W |
+
+**When a raid comes by air**, a letter says how many (a range), from which side and how long until it lands. A second says who they are. The alert **Inbound** counts down, and **whoever listens calls it on the net**, so those who do not
+fight take cover. People who heard it feel **ready** (+3); those caught outdoors without a radio **caught unawares** (-2).
+
+**The scope**: north is up, rings are kilometres. **Yellow unknown, blue friend, white neutral, red hostile.** **Over the colony** shows aircraft and falling pods over your map. It also shows pods and shuttles crossing the world.
+
+- **Nobody need sit there.** The radar warns by itself, only slower to say who. Somebody with a good Intellectual skill is quicker, and learns faster beside a better one.
+- **The last track**: something that falls alone is followed down, and a message says where.
+- **Rain shortens a small radar's reach** and hardly touches the large one. Snow does not. A hostile jammer blinds it beyond a certain range, shorter the nearer the jammer.
+
+Setting: **Radar warns of drop and air raids**, on. Off, raids come as usual.
+
+### Upgrades
+
+| Upgrade | What it does |
+| --- | --- |
+| **Lattice tower**, **tall tower** | Sees further. The window says how much, at that very station |
+| **Automatic plot extractor** | Identifies as a skilled watch would |
+| **Frequency agility** | Sees 1.4 times as far through a jammer. Fire-control radars take it too |
+| **Moving-target filter** | Sees aircraft below 100 m. **Little flies that low, so buy it last** |
+| **Radar data link** | Shares its picture with another colony your stations reach |
+| **Watch alarm** (on the console) | Wakes whoever has Radar watch highest for an unidentified aircraft, missile or shell. **Held raids ring without it** |
+
+**A picture from another colony is as fresh as its link**: every 3 minutes over clean VHF, 23 over weak HF, half a minute between data modems, all but live by microwave, hourly by a bounce. Between two pictures a contact stands still and fades.
+
+### Passive radar
+
+**Seeing with no radar at all.** Fit it to a **radio terminal**, after the radar research. It listens for other people's broadcasts coming back off aircraft, out to about 100 km, and **no radar jammer touches it**.
+
+- **It needs a broadcast**: a town with a radio within 12 tiles, friend or enemy, or your own evening programme from another station.
+- **It needs a quiet VHF antenna** that hears all round, well away from your machines. Its pane says what the noise costs it.
+- It sees a drop's carrier far off, and a low air raid only near a town.
+
+## What flies over your part of the world
+
+**Other factions fly: trade, patrols, doctors, survey flights, and now and then somebody who is lost.** They land nowhere near you and attack nobody.
+
+| You have | You notice |
+| --- | --- |
+| **A radar** | Each flight near you, as far as its height allows |
+| **An [air band radio](radio-convoys.md#aircraft-and-boats)** and somebody listening | Their pilots, within about 40 tiles |
+| **Both** | Who it is, where from and where to |
+
+- **Some come again and again.** After three sightings you know a flight by its route. **When it does not come, you are told.**
+- **A lost pilot** may ask the way. Somebody at a radio talks them home, for goodwill. **A radar that sees them makes it certain.**
+- **Two factions at war** may send missiles or an air strike at each other's towns, **never at you**. You hear what each side says of it, and the two do not agree. A town that is hit may ask for **5 medicine of any kind within 10 days**,
+  as a gift. No town is wiped out by it.
+
+**Settings** (Radar, under The sky over the region): **Other factions' flights** (Some at first) and **Enemies of each other exchange missiles** (on).
+
+### Looking back
+
+- **A trail** behind each contact is its last three hours.
+- **The slider below the scope winds the sky back, up to a day.** The world map shows the same moment.
+- **The strip at the bottom is the last 15 days**: regular flights, with a **?** where one did not come, then other aircraft, missiles and raids. Click a mark of the last day to go back to it.
+- **Only what your radars saw is there.** A day without power is a gap.
+- **A small yellow dot** beside a row means it changed since you last looked. D'thorga Framework's setting **Mark what changed since you last looked** turns it off.
+
+## Missile batteries
+
+**Research surface-to-air missiles** (after radar). A battery is three things, all **under open sky** with power:
+
+1. **A radar station**, which finds the targets.
+2. **A fire-control radar**, which guides the missiles: **one target at a time**, two with the **second tracker**, four with the **phased-array antenna**.
+3. **Launchers of the same system** within its ring. Select it to see the ring and the links.
+
+Make **missiles** at the fabrication bench. Colonists haul them to the launcher.
+
+| System | Reaches | Height | Holds | Fires at |
+| --- | --- | --- | --- | --- |
+| **Short-range** | 400 m to 6.8 km | Up to 3 km | 4 | Aircraft and pods **over the colony**; air raids in their last kilometres |
+| **Medium-range** | 1.5 to 25 km | 60 m to 13.7 km | 3 | Drop and air raids **on their way in** |
+| **Long-range** | 7 to 35 km | 450 m to 27 km | 1 | A drop's carrier on its way in; never a low air raid |
+
+- **Only the short-range system fires over the colony itself.** The others thin out a raid while the radar holds it. Cut down far enough, it turns back.
+- **A pod that is hit still lands**, with everyone inside downed.
+- **Pods that fall with no warning are not fired on**, unless you turn on **Air defence fires at unidentified contacts**. Friends and neutrals are never fired at on purpose.
+- **Hold fire** stops its launchers. Use it when a friend flies in, if [mistakes](help-from-other-factions.md#your-own-missiles) are on.
+- **Gun turrets within a fire-control radar's ring aim better** at aircraft and falling pods.
+
+| Upgrade | What it does |
+| --- | --- |
+| **Ready rack** (launcher) | Holds twice as many missiles, and half the time between launches |
+| **Optical tracker** (fire-control radar) | Follows a target when jammed, to 3.4, 12.5 or 17.5 km. **Rain, snow and fog blind it** |
+
+The figures are approximate, after the Rapier, the Hawk and the S-75.
+
+## Seeing over the horizon
+
+**A radar that bounces its beam off the sky.** It sees aircraft, pods and shuttles **17 to 100 tiles away** on one side, and warns of drop and air raids **up to a day ahead**.
+
+- **It is two places away from home**, a **sender** and a **receiver**, 3 to 6 tiles apart. Caravans build them.
+- **It sees nothing nearer than 17 tiles.** Stand the receiver **about 17 tiles behind your home, looking over it**, and raids are followed almost to your door.
+- **It looks one way for good.** You choose when you found the receiver; the menu says how many enemy towns lie there.
+- **It never sees raiders on foot.**
+- **The sky decides how far it sees.** Dusk is best; summer noon and the sun's quiet years are poor; a solar flare shuts it by day.
+
+**To build one:**
+
+1. Research **over-the-horizon radar** (4,000 points), after long-range radar and HF radio.
+2. Stop a caravan on open land and press **Found a radar site**. The window says what every stage takes before you pay.
+3. **Leave people there.** Each of three stages is about 2 days' work for three; the last two need **Construction 6**. Bring more with **Hand over materials**.
+4. **Bring electricity**: packed **radioisotope generators** (ours or Rimatomics') with **Set up a generator**, or a [power line](power-lines.md) from home.
+5. Have a working **radar console** at home.
+
+| | The sender | The receiver |
+| --- | --- | --- |
+| 1. Camp, clearing and ground wires | 150 steel, 8 components | 150 steel, 8 components |
+| 2. Masts | 600 steel, 10 components | 500 steel, 10 components |
+| 3. The set | 200 steel, 25 components, 6 advanced | 100 steel, 15 components, 4 advanced |
+| Electricity | **1,000 W at least, 3,600 W at its best** | **500 W** |
+| Room for generators | 12 | 6 |
+
+- **Its picture comes home** by the fastest there is: microwave, data radio, a power line, or the **HF set it has by itself** (home then needs an HF station with the HF modem). With no way home, the scope keeps the last for 12 hours.
+- **A raid seen far out** comes with a letter that says whether this radar will follow it in, or lose it and when.
+- **It runs by itself.** People on the receiver's tile identify contacts twice as fast.
+- **With Relay masts and radar sites wear and can be raided** on (it starts **off**), a site wears out in about a year unless somebody stays or services it (2 components), and raiders may take its generators, dishes and masts.
+- **With Vanilla Outposts Expanded: Power Grid**, such an outpost that feeds no home can power it.
+
+### Its job: the air, or the HF bands
+
+**It does one thing at a time.** Use **Radar's job** at the receiver, a console, or beside its line on the scope. A change takes an hour.
+
+| Job | What you get | What you give up |
+| --- | --- | --- |
+| **The air** (as it starts) | Far aircraft and early raid warnings | |
+| **The HF bands** | The true HF sky for the next 12 hours, and HF 3 dB better through it | **All far warnings.** Ordinary radars go on |
+
+- **Give it the bands for 3 or 6 hours** and it goes back by itself.
+- **Read it on the HF bands tab**, under **The true sky, by radar**. **Filled: speech. Outlined: only Morse.** The number is for how many hours yet; a grey **+3** opens in three hours.
+- **Only places whose way goes through the sky it looks at** are there. Select the receiver to see that sky in blue.
+
+### Its noise on HF
+
+**You choose who pays for what it sees.** Use **Any frequency** at the sender or receiver.
+
+| Any frequency | What the radar sees | Who hears it |
+| --- | --- | --- |
+| **Off** (as it starts) | A little less | Only HF sets within 3 tiles of the sender |
+| **On** | Its best | Everybody on the bands it uses: **12 dB more noise on the side it looks at, 4 dB elsewhere**. Yours too |
+
+- **12 dB makes far voice calls fail** and HF mail slow. Morse often still gets through. The **HF bands** tab marks the bands and lets you hear it.
+- **Towns that hear it write.** Promise to keep to clear channels, which turns it off and pleases them, or say no. **They mind a broken promise.**
+- **If sites can wear**, a rusty one leaks noise even when off. A service or people there cure it.
+
+Setting: **Over-the-horizon radar fills HF with noise**, on. Off, nobody ever hears it and it sees its best.
+
+## Finding things in orbit
+
+**Needs Odyssey, and is off until you turn it on** (mod settings, Radar page).
+
+- **Orbital objects are found only by radar**: asteroids, stations and wrecks stay hidden until found. Research **space surveillance** and fit the upgrade to a **long-range radar**. It finds what circles within about 30 tiles of overhead.
+  **In a colony under way, this hides everything not yet found.**
+- **Orbital objects show only while a radar covers them.**
+
+Your own things, places you have a map on and quest sites always show.
+
+## Jamming
+
+**A jammer switched to radios floods the bands with noise for a long way around, yours as well.**
+
+| Jammer | How to switch it to radios | What it covers |
+| --- | --- | --- |
+| The Busbar generator set's **jammer mast** | Its **Jammer** button ([working vehicles](working-vehicles.md#busbar-generator-set)) | Every band |
+| A **radio jamming pod** on an aircraft, in place of the self-protection pod | Its own switch, **off** at first. Only in the air | VHF and UHF, never HF |
+| The **EA-6B Prowler** (with D'thorga Patches) | Its **Jams** button. On radios alone, its turret, shield and power jamming stops; the **ICAP III** suite keeps radar at full strength beside radios | 2 m, the air band, 70 cm |
+
+- **What fails, in order**: a remote vehicle's picture (its guns fall silent), speech, then its control link. **Morse lasts longest.** A turret joined **by coax** is untouched.
+- **What still gets through**: a radio close to its station, or nearer it than the jammer is, and a strong one.
+- **Jamming has no edge.** It falls off with distance, and walls do not shield from it.
+- **Calls between places fail too**, from a map with a jammer on, or under an aircraft with its pod on. A relay outside it is the way round.
+- **How to tell**: the radio's reason reads **jamming drowns the signal**.
+- **With The Dead Man's Switch**, jam the call: at its bases an uplink cannot call reinforcements or mortar fire while a Busbar's mast is on radios. **The call goes out once jamming stops**, so destroy the uplink or keep on.
+
+Setting: **Jamming reaches radios**, on. Off, jammers blind radar only.
+
+## With other mods
+
+InterRim Ballistic Missile's enemy missiles and Combat Extended's long-range shells show on the scope and warn you by letter. Fortified Features Framework's missiles and radars, and a Rimatomics radar dish, are listed too.
+
+## Tested in game
+
+Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

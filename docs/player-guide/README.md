@@ -41,7 +41,7 @@ Ten mods. **Needs** is what must be switched on with it, or the mod does not wor
 | [D'thorga Chemistry] | A works that makes lime and fertiliser from stone, wood, water and air, by the real chemistry | D'thorga Framework | [Chemistry] |
 | [D'thorga Weather] | A barometer and a weather screen that tell the days ahead with honest odds, and frost the evening before | D'thorga Framework | [Weather] |
 | [D'thorga Water Tap] | Bottled water kept ready, refilled from your water towers | D'thorga Framework, Dubs Bad Hygiene | [Water tap] |
-| [D'thorga Radio Framework] | Hand-held radios and a base station; distance, walls and hills decide if calls get through | D'thorga Framework, VEF | [Radio] |
+| [D'thorga Radio Framework] | Hand-held radios and a base station; distance, walls and hills decide if calls get through | D'thorga Framework, VEF | [Radio] (twelve chapters) |
 
 VF is Vehicle Framework, VEF Vanilla Expanded Framework and VFE - Factory Vanilla Furniture Expanded - Factory. **The full
 list of what each mod needs, loads after and works with** is [in getting started](getting-started.md#what-each-mod-needs), made
@@ -150,7 +150,18 @@ the same way; each mod's README lists its own.
 | [Weather](weather.md) | D'thorga Weather | Setting up a weather station, reading its card and page, and frost |
 | [Water tap](water-tap.md) | D'thorga Water Tap | Bottled water kept ready, so nobody queues at the basin |
 | [Patches](patches.md) | D'thorga Patches | What we fixed in other authors' mods, and what it changes for you |
-| [Radio](radio.md) | D'thorga Radio Framework | Talking on the radio across the map |
+| [Radio](radio.md) | D'thorga Radio Framework | The first station: what to build, noise, antennas and reach |
+| [Talking on the radio](radio-people.md) | D'thorga Radio Framework | Calls to factions, advice, radio watch, calls for help, chats and school |
+| [Towns and neighbours](radio-towns.md) | D'thorga Radio Framework | Which radios each town has, what it remembers, how it changes, favours |
+| [Radio on the road](radio-convoys.md) | D'thorga Radio Framework | Caravans, convoys, aircraft and boats; relays, microwave links, road cameras |
+| [HF radio](radio-hf.md) | D'thorga Radio Framework | Round the world: antennas, bands, HF in vehicles, Morse and digital |
+| [Radar, missiles and jamming](radar.md) | D'thorga Radio Framework | Early warning, missile batteries, the over-the-horizon radar, jammers |
+| [Satellites and orbit](radio-satellites.md) | D'thorga Radio Framework | Satellites, antennas for the sky, ships overhead, bouncing off orbit |
+| [Radio telescopes](radio-telescopes.md) | D'thorga Radio Framework | The great telescopes and the one in orbit: research, finds, falling rocks |
+| [Mail and data](radio-mail.md) | D'thorga Radio Framework | The inbox, writing and asking, reports from your own people, code books |
+| [Research together](joint-research.md) | D'thorga Radio Framework | Sharing research projects with towns' researchers |
+| [Care letters and tapes](care-and-tapes.md) | D'thorga Radio Framework | A far doctor's letter, and tapes for a bad day |
+| [The logbook, cards and pictures](radio-log.md) | D'thorga Radio Framework | The Log tab, QSL cards, awards, contests and SSTV |
 
 ## Words this guide uses
 

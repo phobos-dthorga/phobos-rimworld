@@ -73,7 +73,7 @@ figures are here.
 - **Hand-held radios**, VHF and UHF, a **base station** with a built-in whip, **coax feedline**, and **whip and mast antennas**,
   after the **Local radio** research.
 - **A station you can move (0.154.0, 0.156.0)**: every antenna, station and amplifier packs up with its upgrades, for a quieter spot, a camp or a gravship
-  ([the guide](../../docs/player-guide/radio.md#moving-antennas-and-stations-from-01540)).
+  ([the guide](../../docs/player-guide/radio.md#moving-a-station-or-an-antenna)).
 - **A radio terminal**, **linear amplifiers** of 100 W and 400 W for the coax, and a **full-size ground-plane** (0.5.0), after
   **Software radio**, **Linear amplifiers** and **High-power amplifiers**.
 - **A remote gun turret** (0.18.0), after **Remote turrets**: a .50 on a pedestal, connected to a station by coax or, from 0.20.0, in its own radio's reach, firing while a colonist
@@ -89,32 +89,32 @@ figures are here.
 - **Jamming (0.45.0)**: a jammer switched to radios (the Busbar's jammer mast, with D'thorga Vehicles) drowns every radio for a long
   way around, **your own included**; Morse and a radio close to its station hold out longest. **From 0.46.0, with The Dead Man's
   Switch**, it also stops an enemy base's reinforcement uplink and fire support uplink calling for help when the alarm trips
-  ([the guide](../../docs/player-guide/radio.md#jamming)).
+  ([the guide](../../docs/player-guide/radar.md#jamming)).
 - **HF in vehicles (0.90.0, with Vehicle Framework)**: three **HF sets** for a vehicle's HF radio bay and four **HF antennas** for
   its antenna mount, so a convoy far beyond its ordinary radio's reach still gets home, and passes a hand-held's call on
-  ([the guide](../../docs/player-guide/radio.md#hf-in-a-vehicle-from-0900)).
+  ([the guide](../../docs/player-guide/radio-hf.md#hf-in-a-vehicle)).
 - **Radios in every vehicle (0.49.0, with Vehicle Framework)**: a **Comms** system on every powered vehicle's Systems tab (radio fitted?
   in touch?), radio bays on aircraft and boats, and radios from the factory: an **aviation radio** in every aircraft, a **dual-band radio**
   in military vehicles, and (0.57.0) a **marine radio** in every new boat, on the **marine band**: a station needs the **marine
-  transceiver** and a mast's **marine antenna** to hear boats ([the guide](../../docs/player-guide/radio.md#talking-to-boats)). Aircraft talk on the **air band and military UHF**: a station needs the **aviation transceiver** and a
-  mast's **aviation antennas** to hear them ([the guide](../../docs/player-guide/radio.md#talking-to-aircraft)).
+  transceiver** and a mast's **marine antenna** to hear boats ([the guide](../../docs/player-guide/radio-convoys.md#aircraft-and-boats)). Aircraft talk on the **air band and military UHF**: a station needs the **aviation transceiver** and a
+  mast's **aviation antennas** to hear them ([the guide](../../docs/player-guide/radio-convoys.md#aircraft-and-boats)).
 - **Advice by radio (0.23.0)**: a more skilled colonist in touch talks another through tending, an operation, a vehicle repair or
   trade talks, at home or from a convoy in reach: half the skill gap closed, less as words are lost on a weak link, a little slower
-  ([the guide](../../docs/player-guide/radio.md#advice-by-radio)). A **numbered medical chest** closes a sixth more for medicine.
+  ([the guide](../../docs/player-guide/radio-people.md#advice-by-radio)). A **numbered medical chest** closes a sixth more for medicine.
   **From 0.26.0** the carer learns the skill half again as fast while talked through, and when none of your colonists can help, an
   allied or neutral faction's doctor in radio reach may (its mechanic too, for vehicle repairs, from 0.27.0): allies free once a day,
   neutral factions for 3 goodwill.
 - **A radio friend (0.29.0)**: a colonist with a radio chats as recreation with a named friend at another faction's settlement in reach,
-  for a mood lift that grows with the friendship and a little goodwill ([the guide](../../docs/player-guide/radio.md#a-radio-friend)).
+  for a mood lift that grows with the friendship and a little goodwill ([the guide](../../docs/player-guide/radio-people.md#a-radio-friend)).
 - **School of the Air (0.35.0, needs Biotech)**: children learn at radio school, at a station's desk or on a hand-held, and take
-  lessons from a teacher in radio touch, even one away with a convoy ([the guide](../../docs/player-guide/radio.md#school-of-the-air)).
+  lessons from a teacher in radio touch, even one away with a convoy ([the guide](../../docs/player-guide/radio-people.md#school-of-the-air)).
 - **Neighbours ask for yours (0.36.0)**: now and then a friendly neighbour in radio reach asks for your best doctor or mechanic on the
-  radio for an hour, for 5 goodwill ([the guide](../../docs/player-guide/radio.md#neighbours-ask-for-yours)). From 0.159.0 a town that
+  radio for an hour, for 5 goodwill ([the guide](../../docs/player-guide/radio-towns.md#when-a-town-asks-for-help)). From 0.159.0 a town that
   asks for someone to come can be **talked through it by radio** instead, and a faction at 100 goodwill **owes you a free trader caravan**
-  for your help ([favours](../../docs/player-guide/radio.md#favours-owed-to-you)).
+  for your help ([favours](../../docs/player-guide/radio-towns.md#favours-owed-to-you)).
 - **The station logbook (0.38.0)**: a Log tab on the station with radio friends, settlements in reach, every call, and QSL cards
   drawn in each faction's colours; awards for sets of cards lift the mood of those who work the radio
-  ([the guide](../../docs/player-guide/radio.md#the-logbook-and-qsl-cards)).
+  ([the guide](../../docs/player-guide/radio-log.md)).
 - **DX expeditions (0.118.0)**: about once a year, announced days ahead, a far expedition on the air for days on every HF band;
   right-click an HF station with a colonist to call it through the pile-up, for a card, an award and a happy operator.
 - **Radio contests (0.119.0)**: announced a few days ahead; enter from an HF station's right-click menu for a score, a placing and a
@@ -155,52 +155,52 @@ figures are here.
   always come first**.
 - **An inbox for all of it (0.184.0)**: everything that comes by mail is kept, on paper, with its stamp, its postmarks and the way it came. Four grades of urgency decide what goes on the air first and how a letter makes itself known: by itself,
   as a letter at the side, or by one alert and an amber lamp on your stations. Choose otherwise for each sender, or block them
-  ([the guide](../../docs/player-guide/radio.md#the-inbox-from-01840)).
-- **The mail's map moves (0.218.0)**: click empty ground, drag, or use the wheel or the buttons under it; **Fit** puts it back ([the guide](../../docs/player-guide/radio.md#the-inbox-from-01840)).
+  ([the guide](../../docs/player-guide/radio-mail.md#the-inbox)).
+- **The mail's map moves (0.218.0)**: click empty ground, drag, or use the wheel or the buttons under it; **Fit** puts it back ([the guide](../../docs/player-guide/radio-mail.md#the-inbox)).
 - **Every list can be searched, ordered and filtered (0.219.0)**: one bar over the mail's lists, Compare prices, joint research, the Log, both albums and the papers. Each list remembers its choice with your game, and **many letters can be ticked and dealt with at once**
-  ([the guide](../../docs/player-guide/radio.md#search-order-and-filter-any-list-from-02190)).
-- **A quiet Care folder (0.220.0)**: what a far doctor writes back about a patient waits in its own folder beside the inbox, with no lamp or alert unless it is grave ([the guide](../../docs/player-guide/radio.md#folders-from-02200)).
-- **Tapes for a bad day (0.221.0)**: colonists record a tape for each other, and it is played in a breakdown, over the listener's own radio where they wear one, so that nobody has to go near. A wallet holds 24 tapes in one place on a shelf ([the guide](../../docs/player-guide/radio.md#tapes-for-a-bad-day-from-02210)).
+  ([the guide](../../docs/player-guide/radio-mail.md#search-order-and-filter-any-list)).
+- **A quiet Care folder (0.220.0)**: what a far doctor writes back about a patient waits in its own folder beside the inbox, with no lamp or alert unless it is grave ([the guide](../../docs/player-guide/care-and-tapes.md#the-care-folder)).
+- **Tapes for a bad day (0.221.0)**: colonists record a tape for each other, and it is played in a breakdown, over the listener's own radio where they wear one, so that nobody has to go near. A wallet holds 24 tapes in one place on a shelf ([the guide](../../docs/player-guide/care-and-tapes.md#tapes-for-a-bad-day)).
 - **Mail across the planet by HF (0.188.0)**: with an **HF modem**, letters and pictures cross the world with no satellite and no relays, whenever a band opens. Friendly towns, your other homes and **mailboxes** on your masts and posts hold mail
   until it can go on. **Nothing over 120 kB goes by HF, and a station connects by itself only at the four hours you set**; somebody on radio watch is sooner
-  ([the guide](../../docs/player-guide/radio.md#mail-across-the-planet-by-hf-from-01880)).
+  ([the guide](../../docs/player-guide/radio-mail.md#by-hf-across-the-planet)).
 - **Your own people by mail (0.189.0)**: who is away is marked on the mail's map where you last heard them, with their trail, and **one that is overdue opens a message by itself**. Convoys report from a halt, your other homes tell what runs low, and far places say when something is wrong.
   People who are apart write to each other in their own manner. A far doctor can advise on one patient by letter. **It needs a radio with whoever is away, and a way for mail between homes**
-  ([the guide](../../docs/player-guide/radio.md#your-own-people-by-mail-from-01890)).
+  ([the guide](../../docs/player-guide/radio-mail.md#your-own-people-by-mail)).
 - **Ask a town for something by mail (0.191.0)**: its prices, its news, a week of HF openings, a lead with a sketch map, or a book. Once, or every few days by itself. Prices from several towns stand side by side. **The scanned book has moved from Write to Ask, and a lead costs 8 goodwill**
-  ([the guide](../../docs/player-guide/radio.md#ask-a-town-for-something-from-01910)).
+  ([the guide](../../docs/player-guide/radio-mail.md#ask-a-town-for-something)).
 - **The world writes to you (0.196.0)**: towns with news, requests, quarrels and invitations; people you healed, freed or traded with, weeks later; a colonist's family; and strangers. **Most strangers are having you on, a few are not, and their letters read the same. An answer counts when it gets there**
-  ([the guide](../../docs/player-guide/radio.md#the-world-writes-to-you-from-01960)).
+  ([the guide](../../docs/player-guide/radio-mail.md#the-world-writes-to-you)).
 - **Towns of their own (0.199.0)**: each town has its own mix of radios, by its size, land and beliefs, and a **Radio** tab on the world map that fills in as you hear it
-  ([the guide](../../docs/player-guide/radio.md#each-town-has-its-own-mix-from-01990)). **In a colony from before, the towns you have worked keep all they had.**
-- **What towns remember (0.201.0)**: each town has a past, told one thing at a time by visitors, friends on the radio, calls and your own people there, and kept on its **Radio** tab. It often says why they have the radios they have ([the guide](../../docs/player-guide/radio.md#what-a-town-remembers-from-02010)).
+  ([the guide](../../docs/player-guide/radio-towns.md#which-radios-a-town-has)). **In a colony from before, the towns you have worked keep all they had.**
+- **What towns remember (0.201.0)**: each town has a past, told one thing at a time by visitors, friends on the radio, calls and your own people there, and kept on its **Radio** tab. It often says why they have the radios they have ([the guide](../../docs/player-guide/radio-towns.md#what-a-town-remembers)).
 - **Towns that change (0.208.0)**: masts fall and are mended, towns save up for their next radio, and your trade and gifts help them along. Bring a set to a town that lacks it, a tribal one too. A town that another mod hands to new owners still answers, differently
-  ([the guide](../../docs/player-guide/radio.md#towns-that-change-from-02080)). **Two new settings**: how often they change by themselves (Sometimes at first), and following towns that change hands (on).
+  ([the guide](../../docs/player-guide/radio-towns.md#towns-that-change)). **Two new settings**: how often they change by themselves (Sometimes at first), and following towns that change hands (on).
 - **Code books, meetings and mailbags (0.197.0)**: write a code book at a station, carry it to a town or another home, and what goes between you is **sealed**, with red wax. A town may ask to be met half-way to trade. What is too big for the air goes **by mailbag**, with a caravan.
-  **Two dangers are there if you want them, and off at first**: enemies who read plain reports, and letters that are not from whom they say ([the guide](../../docs/player-guide/radio.md#sealed-letters-false-ones-and-mailbags-from-01970)).
+  **Two dangers are there if you want them, and off at first**: enemies who read plain reports, and letters that are not from whom they say ([the guide](../../docs/player-guide/radio-mail.md#sealed-letters-and-false-ones)).
 - **What flies over the region (0.213.0)**: other factions' trade flights, patrols, doctors and lost pilots, for your radar to see and an air band radio to hear. Some come by timetable, and you are told when one does not. Two factions at war exchange missiles now and then, **never at you**, and each tells it its own way
-  ([the guide](../../docs/player-guide/radio.md#what-flies-over-your-part-of-the-world-from-02130)). **Two new settings**: how much flies (Some at first), and the exchanges (on).
+  ([the guide](../../docs/player-guide/radar.md#what-flies-over-your-part-of-the-world)). **Two new settings**: how much flies (Some at first), and the exchanges (on).
 - **A town's years (0.214.0)**: a strip of time on its Radio tab, with its silences, its sets, its owners and what you did for it, and its savings as a line below
-  ([the guide](../../docs/player-guide/radio.md#towns-that-change-from-02080)).
+  ([the guide](../../docs/player-guide/radio-towns.md#towns-that-change)).
 - **How well you heard everybody (0.215.0)**: the last 15 days of each settlement in reach, each microwave link and each caravan's radio as a small picture, and HF by the hour of the day as it really was
-  ([the guide](../../docs/player-guide/radio.md#how-well-you-heard-them-from-02150)).
+  ([the guide](../../docs/player-guide/radio-log.md#how-well-you-heard-them)).
 - **Earlier price lists (0.216.0)**: click a thing in the price list for what each town asked, paid and had on its last 12 lists
-  ([the guide](../../docs/player-guide/radio.md#ask-a-town-for-something-from-01910)).
-- **The log at a glance (0.217.0)**: a strip of time above a station's log, a row for each kind of entry; a click goes to the line ([the guide](../../docs/player-guide/radio.md#the-logbook-and-qsl-cards)).
+  ([the guide](../../docs/player-guide/radio-mail.md#ask-a-town-for-something)).
+- **The log at a glance (0.217.0)**: a strip of time above a station's log, a row for each kind of entry; a click goes to the line ([the guide](../../docs/player-guide/radio-log.md)).
 - **The radar remembers (0.213.0)**: trails on the scope and the world map, the last day wound back with a slider, and a strip of the last 15 days with a question mark where a regular flight did not come
-  ([the guide](../../docs/player-guide/radio.md#looking-back)).
+  ([the guide](../../docs/player-guide/radar.md#looking-back)).
 - **A radar that sees over the horizon (0.200.0)**: two far sites, founded by caravans and fed by radioisotope generators, that see aircraft, pods and shuttles **17 to 100 tiles away** on one side and warn of drop and air raids **up to a day ahead**.
-  **It sees nothing nearer than 17 tiles**, so it watches over a home best from behind it ([the guide](../../docs/player-guide/radio.md#seeing-over-the-horizon-from-02000)).
+  **It sees nothing nearer than 17 tiles**, so it watches over a home best from behind it ([the guide](../../docs/player-guide/radar.md#seeing-over-the-horizon)).
   A [power line](../../docs/player-guide/power-lines.md) from home can run its sites, and **carries data too (0.210.0)**: mail, and the radar's picture. Left alone for years, it hums on HF.
   **Its noise (0.202.0)**: let it send on any frequency and it sees its best, while HF buzzes with it far away. Friends complain, some send dots back, and rust makes it worse.
   **Its job (0.205.0)**: the air, or the HF bands. On the bands it shows which are truly open today, to whom and for how long, and your HF there is 3 dB better; **meanwhile it warns of no raids**.
 - **The far future (0.194.0)**, behind spacer research: a ring of antennas that beams at everyone, coils that lose nothing, a cooled preamplifier, microwave links on light, and **a small machine mind that keeps the radio watch while everyone sleeps**.
-  What stands at an antenna takes its power up the coax. **Light stops in rain, snow, fog and smoke**, and the link falls back by itself ([the guide](../../docs/player-guide/radio.md#radio-watch-and-standing-orders-from-0730)).
+  What stands at an antenna takes its power up the coax. **Light stops in rain, snow, fog and smoke**, and the link falls back by itself ([the guide](../../docs/player-guide/radio-people.md#radio-watch)).
 - **Radar upgrades (0.192.0)**: a camera and hopping against jammers, a rack of missiles beside each launcher, a bell on the radar console, and **passive radar**, which sees a raid coming by a town's broadcast with no radar at all.
-  Towers and phased arrays are now drawn on the radars that have them. **Passive radar is deaf beside your machines**: give it an antenna well away from them ([the guide](../../docs/player-guide/radio.md#radar)).
+  Towers and phased arrays are now drawn on the radars that have them. **Passive radar is deaf beside your machines**: give it an antenna well away from them ([the guide](../../docs/player-guide/radar.md)).
 - **Research together with friendly towns (0.160.0)**: share a project by mail (satellite, or data radio from 0.175.0) with a town's named researcher. They add to the bench work your
   people do and write letters as they go; in return they ask for something small (from 0.165.0 also a log, a picture or samples). Works with any mod's bench research
-  ([the guide](../../docs/player-guide/radio.md#research-together-with-a-town-from-01600)). From 0.161.0 each town is good at two or three fields and helps more with those, and
+  ([the guide](../../docs/player-guide/joint-research.md)). From 0.161.0 each town is good at two or three fields and helps more with those, and
   you write **papers** together, to print, shelve, read and keep in folders. **What becomes of a folder becomes of the papers in it.**
   From 0.165.0 that faction's doctor or mechanic by radio gets better too, after a project in their field finished together.
   From 0.168.0 it needs no satellite: a colonist who stays in the town can read the papers out over the caravan's radio, or a case of papers goes by road. So **tribes and medieval
@@ -219,17 +219,17 @@ figures are here.
 - **Antennas for the sky (0.163.0)**: two sky antennas, and two tracking beams that turn and tilt to follow your satellites. **Masts hear poorly overhead, and only a
   tracking beam or a satellite dish holds a geostationary satellite**, unless **How fast a data link runs** is on **One speed**.
 - **Ships passing overhead (0.182.0)**: hail a trade ship from your own station, with no comms console, and hear one coming up to 6 hours early with a tracking beam. With Biotech, children can ask the crew questions, once for each ship.
-  **Trading needs a powered orbital trade beacon, and the early word somebody listening at a radio** ([the guide](../../docs/player-guide/radio.md#ships-passing-overhead-from-01820)).
+  **Trading needs a powered orbital trade beacon, and the early word somebody listening at a radio** ([the guide](../../docs/player-guide/radio-satellites.md#ships-passing-overhead)).
 - **The big-dish satellite (0.183.0)**: the late game's satellite. **A plain UHF hand-held reaches it** from a third of the world, with nothing to point, in a caravan or at a camp in the open. About one launch in ten its dish
-  sticks for some days. A **flat satellite antenna** serves it from any vehicle with a dual-band radio ([the guide](../../docs/player-guide/radio.md#satellites-from-01010-no-dlc-needed)).
+  sticks for some days. A **flat satellite antenna** serves it from any vehicle with a dual-band radio ([the guide](../../docs/player-guide/radio-satellites.md#your-first-satellite)).
 - **A radio telescope in orbit (0.185.0)**: maps the galaxy by its hydrogen, strip by strip. Every world has a galaxy of its own, with arms, clouds nobody has listed, and names your finders give. **It needs a station with a data
-  modem and a researcher at a powered research bench**; each strip gives a few research points ([the guide](../../docs/player-guide/radio.md#a-radio-telescope-in-orbit-from-01850)).
+  modem and a researcher at a powered research bench**; each strip gives a few research points ([the guide](../../docs/player-guide/radio-telescopes.md#a-telescope-in-orbit)).
 - **Huge radio telescopes (0.193.0)**: a dish of 13 m, a bowl in the ground, and a whole valley on its own world tile. They find pulsars, molecules between the stars and other galaxies, and **their radar sees a meteorite hours or days before
   it lands, and where**. Each tape gives research, and a first of its kind finishes half of the project in hand. **Build one far from your machines, and have a researcher and a powered research bench**
-  ([the guide](../../docs/player-guide/radio.md#huge-radio-telescopes-from-01930)). **They work with twelve other mods (0.195.0)** where you have them: [what each adds](../../docs/player-guide/radio.md#with-other-mods-from-01950).
+  ([the guide](../../docs/player-guide/radio-telescopes.md)). **They work with twelve other mods (0.195.0)** where you have them: [what each adds](../../docs/player-guide/radio-telescopes.md#with-other-mods).
 - **The satellite dish and the bounce array (0.172.0)**: a 3 m dish, the strongest antenna on 70 cm, and four long beams on one mount for bouncing signals off things in orbit, on 2 m only.
 - **Satellites on the road (0.169.0 and 0.170.0)**: a satellite manpack, a satellite dome for vehicles and boats, and a hand-pointed beam for a hand-held. **The manpack and the beam
-  work only at rest, and home needs a tracking beam to meet them at a geostationary satellite** ([the guide](../../docs/player-guide/radio.md#satellites-on-the-road-from-01690)).
+  work only at rest, and home needs a tracking beam to meet them at a geostationary satellite** ([the guide](../../docs/player-guide/radio-satellites.md#on-the-road)).
 - **SSTV pictures (0.133.0)**: swap pictures with radio friends and settlements: their place or portrait, yours or a shot of your colony,
   spoiled by a weak link; an album, and prints to frame.
 - **Orbit bounce (0.132.0)**: with the digital interface and good kit, bounce off asteroids, stations and your satellites to reach far
@@ -259,12 +259,12 @@ figures are here.
 - **Radio coverage on the world map (0.42.0)**: select a colony with a station, a relay mast, a relay post or a convoy with a radio,
   press **Radio coverage** and pick the far-end radio; the globe is coloured by signal to spare. From 0.43.0 **Home, through
   relays** paints everywhere a call could get home from. **Off until you pick one**
-  ([the guide](../../docs/player-guide/radio.md#convoys-on-the-world-map)).
+  ([the guide](../../docs/player-guide/radio-convoys.md#how-far-it-reaches)).
 - **High ground blocks radio between tiles (0.41.0)**: hills and mountains on the way between a convoy and home cost signal. **A
   convoy that reached home over hills before may not now**; a higher aerial, a relay on the high ground or a way round gets through
-  ([the guide](../../docs/player-guide/radio.md#convoys-on-the-world-map)).
+  ([the guide](../../docs/player-guide/radio-convoys.md#how-far-it-reaches)).
 - **The Morse key (0.40.0)**: a station upgrade and a vehicle fitting that keep a convoy in touch by Morse three to four times as far as
-  voice, with advice at a quarter of the gap ([the guide](../../docs/player-guide/radio.md#morse)).
+  voice, with advice at a quarter of the gap ([the guide](../../docs/player-guide/radio-hf.md#morse)).
 - **HF radio (0.62.0)**, after **HF radio**: an HF station (100 W, SSB voice; 40 m and 20 m, with 80 m, 15 m and 10 m from 0.88.0 30 m, 17 m and 12 m from 0.108.0, and 160 m from 0.111.0),
   dipoles for each band (three kinds on 160, 80, 40 and 20 m; flat and inverted V on the others; fan wires from 0.88.0), an inverted L for 160 m and 80 m and a manpack (its whip far weaker on the low bands, from 0.113.0). Between tiles HF goes by the ground wave over each end's ground (ITU-R P.368, by NTIA's LF/MF model), with the
   sky's noise by the sun's cycle, season and hour (VOACAP's predictions). **Masts (0.64.0)**: a dipole's Upgrades button raises

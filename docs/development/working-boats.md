@@ -97,7 +97,7 @@ shore** [code].
 | What | Where | What it means here |
 | --- | --- | --- |
 | **The boat loadout**: raw-water cooling, navigation lights, heater, radio bays; the Trawler's fridge, water tank, outlets and galley | [Vehicle standard](vehicle-standard.md) | Engine failure at sea already has causes, signs and repairs |
-| **The marine band**, 156 to 162 MHz: a marine radio in every new boat, a transceiver and mast antenna ashore | [Radio guide](../player-guide/radio.md#talking-to-boats) | The distress call needs a listener, not a radio |
+| **The marine band**, 156 to 162 MHz: a marine radio in every new boat, a transceiver and mast antenna ashore | [Radio guide](../player-guide/radio-convoys.md#aircraft-and-boats) | The distress call needs a listener, not a radio |
 | **Ships on the air**: rare stations far out at sea, with `/MM` after their call signs | `RareStations` in the radio framework [code] | Some of them could be **met** (WB23) |
 | **Halt jobs**: a stopped convoy works, a step each tenth of a game hour | [Road work](vehicle-road-work.md#the-shared-piece-halt-jobs) | Salvage, repairs, nets |
 | **A held convoy** that counts down and then drives on by itself | [Bogging](vehicle-road-work.md#bogging-em43) | Going aground, and riding out a gale |

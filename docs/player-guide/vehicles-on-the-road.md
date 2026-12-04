@@ -372,7 +372,7 @@ only while you own a vehicle that can do it.
    (except for power); the truck burns its own fuel; the better the hand's skill, the faster it goes, and they learn as they work.
    **Leaving stops the work and keeps what is done.**
 4. The quest pays the game's usual rewards into the caravan, and the settlement's faction likes you better by **12 goodwill**. At 100
-   goodwill, with D'thorga Radio Framework, it [owes you a favour](radio.md#favours-owed-to-you) instead.
+   goodwill, with D'thorga Radio Framework, it [owes you a favour](radio-towns.md#favours-owed-to-you) instead.
 
 **How often** is the setting **How often settlements offer contracts** (Crews page, **Contracts**): from never to three times as often
 as trade requests, in quarters; as often as trade requests by default.
@@ -427,7 +427,7 @@ as trade requests, in quarters; as often as trade requests by default.
 
 - **Raise the mast** (a Datum, at a halt, **with D'thorga Radio Framework**): the boom goes up as a 10 m radio mast, so a convoy with a
   radio fitted reaches home from further out. In reach of home, ambushes come with a warning and an aircraft can **airdrop to the
-  convoy** ([radio](radio.md#convoys-on-the-world-map)). Driving on lowers it.
+  convoy** ([radio](radio-convoys.md#how-far-it-reaches)). Driving on lowers it.
 
 ### Supply runs
 
@@ -455,7 +455,7 @@ load as a gift** or only waits. **Start the run** and it goes round and round.
   reaches the town's radio or the truck's takes the call (on a hand-held, at a station or from a caravan), and a **letter** opens the game's
   trade window. **What you sell comes out of the truck; what you buy goes into it**, and anything that does not fit waits in a **depot at
   the town**, taken back on the next visit. People and animals are not traded this way. If nobody trades during its wait, it goes on and
-  says why. More in the radio chapter, [Trading by radio](radio.md#trading-by-radio-from-0136).
+  says why. More in the radio chapter, [Trading by radio](radio-people.md#trading-by-radio).
 - **Any convoy at a friendly town can call it** (from Framework 0.404.0, with D'thorga Radio Framework), not only one on a run: select it on the
   world map and press **Call**, with the town's name.
 
@@ -471,7 +471,7 @@ load as a gift** or only waits. **Start the run** and it goes round and round.
   can drive two at once. Fit a route kit to spare them. They do it from:
   - **a radio station** that reaches the truck, or
   - **a convoy, as a passenger** (from 0.409.0): their vehicle needs the **slow-scan console** fitting and a voice radio, with a **clean signal** to the truck, straight or
-    through relays. The driver cannot do it, so bring a second person. More in [the slow-scan console](radio.md#the-slow-scan-console).
+    through relays. The driver cannot do it, so bring a second person. More in [the slow-scan console](radio-convoys.md#the-slow-scan-console).
 - **If nobody drives it any more**, it stands still, and after a game hour does what its button **If the link is lost** says: **hold** (the default), **come
   back** to where it set off, or **carry on**. Select it on the world map to choose.
 - **Without D'thorga Radio Framework, or with its setting off**, a truck with a route kit goes by itself (with the mod, only in radio reach of home).
@@ -520,7 +520,7 @@ world map and press **Ask the townsfolk**.
   chance fails, the ambush goes ahead.** With a vehicle that cannot move you can do neither. **Getting through costs a few hits** on each
   vehicle, much lighter with armour kits.
 - **With D'thorga Radio Framework** both chances are **10 points better** when home is in radio reach to warn you, and from 0.430.0 **10 more** when home sees the road through the convoy's
-  [road camera](radio.md#road-cameras-from-01800). No chance goes over 90%.
+  [road camera](radio-convoys.md#road-cameras). No chance goes over 90%.
 - **Pay them to let you pass** (from 0.415.0), when they are people: **3 silver for each point of their strength, at least 200**, from what
   the convoy and its trailers carry. The chance they agree is about **60%** with an ordinary speaker aboard, and better with a good one.
   **If they refuse, you keep the silver** and the ambush goes ahead. A convoy with a broken-down vehicle can pay too. Animals, insects and
