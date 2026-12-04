@@ -34,4 +34,17 @@
 {DATE}</PhobosRadioTown_DidTrade>
   <PhobosRadioTown_DidMended>{WHO} helped to put their radio right
 {DATE}</PhobosRadioTown_DidMended>
+
+  <!-- Links and signals (Radio 0.215.0): how well somebody was heard over the last fifteen days, as one small picture, and HF by the hour of the day -->
+  <PhobosRadioSignal_NotLooked>nobody listened</PhobosRadioSignal_NotLooked>
+  <PhobosRadioSignal_Nothing>nothing got through</PhobosRadioSignal_Nothing>
+  <PhobosRadioSignal_Margin>{HOW}, {DB} dB to spare</PhobosRadioSignal_Margin>
+  <PhobosRadioSignal_Tip>In touch in {SHARE} of the hours somebody listened, over the last {TIME}. The higher, the more signal there was to spare. Red: nothing got through. Empty: nobody listened.</PhobosRadioSignal_Tip>
+  <PhobosRadioSignal_TipTown>Contact by satellite is not counted.</PhobosRadioSignal_TipTown>
+  <PhobosRadioSignal_ByHour>What your beacon monitors heard</PhobosRadioSignal_ByHour>
+  <PhobosRadioSignal_ByHourKey>The same hours of the day, as they were over the last 15 days. Brighter: beacons were heard on more of the days. An outline: nobody listened. On the right: the best hour.</PhobosRadioSignal_ByHourKey>
+  <PhobosRadioSignal_BestHour>best {HOUR}:00</PhobosRadioSignal_BestHour>
+  <PhobosRadioSignal_HourNone>{BAND} at {HOUR}: nobody has listened at this hour yet.</PhobosRadioSignal_HourNone>
+  <PhobosRadioSignal_HourHeard>{BAND} at {HOUR}: beacons heard on {HEARD} of the {LOOKED} days somebody listened.</PhobosRadioSignal_HourHeard>
+  <PhobosRadioSignal_HourMargin>On those days the best had {DB} dB to spare.</PhobosRadioSignal_HourMargin>
 </LanguageData>

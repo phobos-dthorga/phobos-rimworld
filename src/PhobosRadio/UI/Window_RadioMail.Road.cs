@@ -23,7 +23,7 @@ public sealed partial class Window_RadioMail
     static readonly Color OnTheRoad = new(0.55f, 0.78f, 1f);
 
     sealed record RoadRow(string Key, string Name, string Heard, bool Missed);
-    sealed record RoadPage(string Key, string Name, string Heard, string Going, string? Waits, string? WaitsWords, string? Refusal, bool Missed, WorldObject? About, PlanetTile Last);
+    sealed record RoadPage(string Key, string Name, string Heard, string Going, string? Waits, string? WaitsWords, string? Refusal, bool Missed, WorldObject? About, PlanetTile Last, string Signal);
 
     readonly List<RoadRow> road = new();
     /// <summary>Whom of them the Write pane is open at; null while it is at a place.</summary>
@@ -70,7 +70,7 @@ public sealed partial class Window_RadioMail
             ? "PhobosRadioAway_PageGoing".Translate(WorldDistance.Where(shown.going).Named("PLACE"), LastHeard.DayAndHour(shown.expectedAt, home.Tile).Named("TIME")).Resolve() : "";
         roadPage = new RoadPage(shown.key, shown.name, LastHeard.Line(shown) ?? "PhobosRadioAway_NeverHeard".Translate().Resolve(), going,
             letter == null ? null : "PhobosRadioAway_PageWaits".Translate(letter.signed.Named("WRITER"), RoadPost.Way(letter).Named("WAY")).Resolve(), letter?.words,
-            RoadPost.Refusal(shown, home), shown.Missed, shown.about is { Destroyed: false } about ? about : null, shown.Last?.tile ?? PlanetTile.Invalid);
+            RoadPost.Refusal(shown, home), shown.Missed, shown.about is { Destroyed: false } about ? about : null, shown.Last?.tile ?? PlanetTile.Invalid, SignalBook.Road(shown));
     }
 
     /// <summary>The marks of those who are away, and the trail of the one that is looked at.</summary>
@@ -134,6 +134,8 @@ public sealed partial class Window_RadioMail
         }
         Line(page.Heard, page.Missed ? PhobosWidgets.Caution : Color.white);
         Line(page.Going, Soft);
+        // Radio 0.215.0 (docs/development/history-views.md, HV4): how well its radio got home, over its whole way.
+        if (SignalPicture.Draw(new Rect(6f, y, Mathf.Min(rect.width - 12f, 460f), SignalPicture.Height), page.Signal)) y += SignalPicture.Height + 8f;
         Line("PhobosRadioAway_PageAbout".Translate().Resolve(), Soft);
         if (page.Refusal != null && page.Waits == null) Line(page.Refusal, PhobosWidgets.Caution);
         float x = 6f;

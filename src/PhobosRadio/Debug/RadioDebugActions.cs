@@ -352,6 +352,10 @@ public static class RadioDebugActions
         Log.Message("[PhobosRadio] A year has gone by for the towns, and for nobody else.");
     }
 
+    /// <summary>Radio 0.215.0: what the small pictures of signals show, made up.</summary>
+    [DebugAction(Category, "Signals: make up fifteen days here", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void SignalsMakeUp() => Log.Message("[PhobosRadio] " + SignalBook.MakeUp(Find.CurrentMap) + " signals have fifteen days of it, made up.");
+
     /// <summary>Radio 0.208.0: the selected town goes to another faction, as a conquest by another mod would do it. The next day's look notices.</summary>
     [DebugAction(Category, "Towns: hand the selected one to...", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void TownHandOver()

@@ -90,7 +90,7 @@ public sealed class RoadSource : IRoadSource
             RelayNode relay = hops[i].B;
             passed.Add((relay.Label, relay.Moving ? PlanetTile.Invalid : relay.Tile));
         }
-        return road with { Home = home, Faint = reach.Faint, Way = way, Passed = passed, Radio = hops.Count > 0 ? hops[0].A : null };
+        return road with { Home = home, Faint = reach.Faint, MarginDb = reach.MarginDb, Way = way, Passed = passed, Radio = hops.Count > 0 ? hops[0].A : null };
     }
 
     // ---- What has happened ----

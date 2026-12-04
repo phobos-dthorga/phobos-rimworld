@@ -217,7 +217,10 @@ public class ITab_RadioLog : StationTab
             ReachRow reach = rows[i];
             FactionDoctorLink link = reach.Link;
             Faction faction = link.Faction;
-            var row = new Rect(0f, y, width, ReachRowHeight);
+            // Radio 0.215.0 (docs/development/history-views.md, HV4): under it, how well they were heard over the last fifteen days.
+            string past = SignalBook.Town(map, faction);
+            float high = ReachRowHeight + (SignalPicture.Has(past) ? SignalPicture.Height + 5f : 0f);
+            var row = new Rect(0f, y, width, high);
             if (i % 2 == 1) Widgets.DrawAltRect(row);
             Widgets.DrawHighlightIfMouseover(row);
             PhobosRows.Edge(row, faction.Color);
@@ -254,9 +257,11 @@ public class ITab_RadioLog : StationTab
                 PhobosRows.Tag(tagX, lineY, "PhobosRadioLog_SentAt".Translate(StationPanel.Watts(link.TransmitWatts).Named("WATTS")));
 
             Meter(new Rect(width - StationPanel.MeterWidth - 10f, y + 6f, StationPanel.MeterWidth, 30f), link);
-            if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, ReachTip(link));
+            var signal = new Rect(x, y + ReachRowHeight, width - x - 10f, SignalPicture.Height);
+            if (high > ReachRowHeight) SignalPicture.Draw(signal, past);
+            if (Mouse.IsOver(row) && !(high > ReachRowHeight && Mouse.IsOver(signal))) TooltipHandler.TipRegion(row, ReachTip(link));
             if (Widgets.ButtonInvisible(row)) CameraJumper.TryJumpAndSelect(link.Settlement);
-            y += ReachRowHeight;
+            y += high;
         }
         return y + 6f;
     }

@@ -427,6 +427,7 @@ public static class RadioQsl
         postedBy.Clear();
         RareStations.Clear();
         RadioBeacons.Clear();
+        SignalBook.Clear();
         RadioExpeditions.Clear();
         RadioContests.Clear();
         QslCalls.Clear();
@@ -448,6 +449,8 @@ public static class RadioQsl
         RareStations.ExposeData();
         // Radio 0.112.0: the beacon chain and the beacons logged.
         RadioBeacons.ExposeData();
+        // Radio 0.215.0: how well everybody was heard.
+        SignalBook.ExposeData();
         // Radio 0.117.0: a DX expedition announced or on the air.
         RadioExpeditions.ExposeData();
         // Radio 0.119.0: a contest announced or running, and the colony's entry.

@@ -188,7 +188,12 @@ public static class RadioBeacons
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {
                 if (RadioUpgrades.Figure(station.parent, RadioDigital.BeaconMonitor, 0f) < 1f) continue;
-                foreach (BeaconHeard h in Heard(station))
+                IReadOnlyList<BeaconHeard> heard = Heard(station);
+                // Radio 0.215.0 (docs/development/history-views.md, HV4): each band's best, or that it was silent, while somebody's monitor listened.
+                if (RadioFlare.Works(station.parent))
+                    foreach (BandDef band in Bands)
+                        SignalBook.Note(SignalBook.Band(map, band), heard.Any(h => h.Band == band) ? heard.Where(h => h.Band == band).Max(h => h.MarginDb) : null);
+                foreach (BeaconHeard h in heard)
                 {
                     if (logged.Contains(h.Settlement.ID)) continue;
                     logged.Add(h.Settlement.ID);

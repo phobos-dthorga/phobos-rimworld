@@ -53,6 +53,12 @@
     }},
     "1805": [{"key": "radio.sky-war-news", "variant": "road"}],
     "1810": [{"key": "radio.town-years", "expect": {"marks": ">= 1"}}],
+    "1815": [{"key": "radio.signal-past", "variant": "town", "expect": {"hours": ">= 3"}}],
+    "1817": [{"key": "radio.heard-by-hour", "expect": {"bands": ">= 1"}}],
+    "1818": {"parts": {
+      "on the road": [{"key": "radio.signal-past", "variant": "road"}],
+      "a microwave link": [{"key": "radio.signal-past", "variant": "microwave"}]
+    }},
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],
     "1777": ["radio.own-battery-mistake"],
