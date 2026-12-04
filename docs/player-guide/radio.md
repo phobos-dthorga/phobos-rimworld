@@ -1554,6 +1554,39 @@ last letter.
 - **Copies, lessons and drawings sell for next to nothing.** They are for your own people.
 - Not yet tested in game.
 
+### Ships passing overhead (from 0.182.0)
+
+**Your own radio station can hail a passing trade ship, with no comms console.** The console works as before. No DLC is needed, except Biotech for the children.
+
+**To trade**
+1. Have a **powered orbital trade beacon** with your goods and silver round it, as for the console.
+2. Select a colonist (a good negotiator), **right-click the radio station** and choose **Hail** and the ship's name. From a worn hand-held radio, use its list of calls; the station passes it on.
+3. After a few seconds the trade window opens. A weak line takes longer.
+
+**What you need**: a station with power and an antenna on **2 m or 70 cm**. Ships are straight overhead, where a mast hears worst, so an
+[antenna for the sky](#antennas-for-the-sky-from-01630) helps. Select the station while a ship is there: it says whether the ship is in reach, or only heard, and how long it stays.
+
+**Hearing one before it comes**
+
+| Your best antenna | How early |
+| --- | --- |
+| A mast | Usually not at all |
+| A sky antenna | 1 to 3 hours |
+| A tracking beam | 3 to 6 hours |
+| A heavy tracking beam | 6 hours |
+
+- **Somebody must be listening at a radio.** Nobody is woken for it, and a ship that nobody hears still comes, with no early word.
+- The letter says **what kind of trader it is**, so you can bring the right goods to the beacon. It is the ship that then comes.
+- With no comms console, whoever listens also tells you that a ship has come, within an hour, and when it leaves.
+
+**The first contact with each ship** is in the station's Log tab and brings a **QSL card** from its operator, with a picture of the ship and an award of its own.
+
+**Children can talk to the crew** (needs Biotech), **once for each ship**. Select a child and right-click the station, or leave them free to learn: they choose it by themselves, as radio school.
+It takes an hour, and the ship must stay that long. The child who asks learns a great deal; **other children in the same room learn about half as much**, so let them gather first. All of them remember it
+fondly, and a letter has what was said. It needs no trade beacon.
+
+Not yet tested in game.
+
 ## Bouncing off objects in orbit (from 0.132.0)
 
 **A station can bounce its signal off something in orbit and reach the far side of the world.** It works as real "moonbounce" does,

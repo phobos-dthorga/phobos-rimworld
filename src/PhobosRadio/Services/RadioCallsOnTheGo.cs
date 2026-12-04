@@ -267,6 +267,9 @@ public static class RadioCallNeeds
             ? "CannotPrioritizeWorkTypeDisabled".Translate(SkillDefOf.Social.LabelCap).Resolve() : null,
     };
 
+    /// <summary>A call to a ship overhead (Radio 0.182.0, SG14 and SG15): a station whose antennas reach her.</summary>
+    public static readonly CallNeeds Ship = new() { Afar = true, TakesChannel = true, Carrier = OrbitShips.Refusal };
+
     /// <summary>Going on the air for the colony (RN12).</summary>
     public static readonly CallNeeds Broadcast = new() { Afar = true, ThroughHome = true, TakesChannel = true };
 
@@ -446,6 +449,38 @@ public sealed class FactionCallOnTheGo : RadioCallOnTheGo
         base.ExposeData();
         Scribe_References.Look(ref faction, "PhobosRadio_Faction");
         Scribe_Values.Look(ref opened, "PhobosRadio_Opened", true);
+    }
+}
+
+/// <summary>Hailing a ship overhead from a hand-held (Radio 0.182.0, SG14), through a station that reaches her: the trade opens once she has answered, as at the desk.</summary>
+public sealed class HailShipOnTheGo : RadioCallOnTheGo
+{
+    public PassingShip? ship;
+    public bool opened;
+
+    public override CallNeeds Needs => RadioCallNeeds.Ship;
+    public override int StepTicks => RadioCallsOnTheGo.LookTicks;
+    public override int OrderedLength => RadioCallSetup.MostTicks;
+    public override string Label => "PhobosRadioShips_LabelGo".Translate((ship?.name ?? "?").Named("SHIP")).Resolve();
+
+    protected internal override string? Holds() => opened ? null
+        : ship == null ? "PhobosRadioShips_Gone".Translate().Resolve() : OrbitShips.TradeRefusal(ship, caller);
+
+    protected internal override void Step()
+    {
+        if (opened || ship == null || carrier == null || Find.TickManager.TicksGame - start < Work.JobDriver_PhobosHailShip.HailTicks + OrbitShips.WaitTicks(carrier)) return;
+        opened = true;
+        end = Find.TickManager.TicksGame + FactionCallOnTheGo.OnTheLineTicks;
+        OrbitShips.Open(ship, caller, carrier, handheld: true);
+    }
+
+    protected internal override void Ended(bool done) { }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_References.Look(ref ship, "PhobosRadio_Ship");
+        Scribe_Values.Look(ref opened, "PhobosRadio_Opened");
     }
 }
 

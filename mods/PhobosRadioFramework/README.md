@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.181.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.182.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -173,6 +173,8 @@ figures are here.
   satellite. What arrives as data is printed by Radio watch work, with cloth or wood.
 - **Antennas for the sky (0.163.0)**: two sky antennas, and two tracking beams that turn and tilt to follow your satellites. **Masts hear poorly overhead, and only a
   tracking beam or a satellite dish holds a geostationary satellite**, unless **How fast a data link runs** is on **One speed**.
+- **Ships passing overhead (0.182.0)**: hail a trade ship from your own station, with no comms console, and hear one coming up to 6 hours early with a tracking beam. With Biotech, children can ask the crew questions, once for each ship.
+  **Trading needs a powered orbital trade beacon, and the early word somebody listening at a radio** ([the guide](../../docs/player-guide/radio.md#ships-passing-overhead-from-01820)).
 - **The satellite dish and the bounce array (0.172.0)**: a 3 m dish, the strongest antenna on 70 cm, and four long beams on one mount for bouncing signals off things in orbit, on 2 m only.
 - **Satellites on the road (0.169.0 and 0.170.0)**: a satellite manpack, a satellite dome for vehicles and boats, and a hand-pointed beam for a hand-held. **The manpack and the beam
   work only at rest, and home needs a tracking beam to meet them at a geostationary satellite** ([the guide](../../docs/player-guide/radio.md#satellites-on-the-road-from-01690)).

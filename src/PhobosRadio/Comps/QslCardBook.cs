@@ -37,7 +37,7 @@ public class QslCardBook : Book
         string call = Card.Call.Length > 0 ? Card.Call : Card.Place;
         TitleRef(this) = "PhobosRadioQsl_ItemTitle".Translate(call.Named("CALL"), Card.Place.Named("PLACE")).Resolve();
         DescriptionRef(this) = "PhobosRadioQsl_ItemDescription".Translate(Card.Operator.Named("OPERATOR"), call.Named("CALL"),
-            Card.Place.Named("PLACE"), (Card.Faction?.Name ?? "?").Named("FACTION"), Card.Report.Named("REPORT"), WorldDistance.Text(WorldDistance.KmOfTiles(Card.Tiles)).Named("KM")).Resolve();
+            Card.Place.Named("PLACE"), Card.From.Named("FACTION"), Card.Report.Named("REPORT"), WorldDistance.Text(Card.Kilometres).Named("KM")).Resolve();
     }
 
     public override void ExposeData()
@@ -52,7 +52,7 @@ public class QslCardBook : Book
 public class BookOutcomeProperties_QslMemory : BookOutcomeProperties
 {
     public ThoughtDef? thought;
-    /// <summary>A card from this far or further (tiles) leaves the memory's second stage.</summary>
+    /// <summary>A card from this far or further (tiles), and one from a ship in orbit, leaves the memory's second stage.</summary>
     public int farTiles = 50;
 
     public override System.Type DoerClass => typeof(ReadingOutcomeDoerQslMemory);
@@ -68,7 +68,7 @@ public class ReadingOutcomeDoerQslMemory : BookOutcomeDoer
     {
         if (Props.thought is not { } def || reader.needs?.mood?.thoughts?.memories is not { } memories) return;
         if (memories.GetFirstMemoryOfDef(def) != null) return;
-        bool far = Book is QslCardBook { Card: { } card } && (card.Tiles >= Props.farTiles || card.Kind is QslContact.Rare or QslContact.Expedition);
+        bool far = Book is QslCardBook { Card: { } card } && (card.Tiles >= Props.farTiles || card.Kind is QslContact.Rare or QslContact.Expedition or QslContact.Ship);
         memories.TryGainMemory((Thought_Memory)ThoughtMaker.MakeThought(def, far ? 1 : 0));
         if (Seen.Wants("radio.qsl-card-read", reader)) Seen.Note("radio.qsl-card-read", reader, Book.Label, far ? "far" : "near");
     }

@@ -568,8 +568,8 @@ public class ITab_RadioLog : StationTab
         else if (card.Relays > 1) worked += "PhobosRadioQsl_ViaMany".Translate(card.Relays.Named("COUNT")).Resolve();
         string own = Phobos.Radio.Physics.QslRule.CleanCallsign(RadioMod.Settings.ownCallsign);
         string ourCall = own.Length > 0 ? own : card.OurCall.Length > 0 ? card.OurCall : "?";
-        string lines = "PhobosRadioQsl_CardText".Translate(card.Operator.Named("OPERATOR"), card.Report.Named("REPORT"), WorldDistance.Text(WorldDistance.KmOfTiles(card.Tiles)).Named("KM"),
-            date.Named("DATE"), (card.Faction?.Name ?? "?").Named("FACTION"), ourCall.Named("OURCALL"),
+        string lines = (card.Kind == QslContact.Ship ? "PhobosRadioQsl_CardTextShip" : "PhobosRadioQsl_CardText").Translate(card.Operator.Named("OPERATOR"), card.Report.Named("REPORT"), WorldDistance.Text(card.Kilometres).Named("KM"),
+            date.Named("DATE"), card.From.Named("FACTION"), ourCall.Named("OURCALL"),
             time.Named("UTC"), (card.Grid.Length > 0 ? card.Grid : "?").Named("GRID"), note.Named("NOTE"), worked.Named("WORKED")).Resolve();
         if (card.Band != null && Seen.Wants("radio.qsl-card-band", variant: card.Mode?.defName))
             Seen.Note("radio.qsl-card-band", null, card.Call + ": " + worked + card.Report, card.Mode?.defName);

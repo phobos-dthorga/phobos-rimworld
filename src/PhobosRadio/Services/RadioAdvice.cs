@@ -844,6 +844,7 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioEme.Clear();
         RadioSstv.Clear();
         RadioPropaganda.Clear();
+        ShipTalk.Clear();
     }
 
     public override void ExposeData()
@@ -870,6 +871,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioSstv.ExposeData();
         // Radio 0.134.0 (PP5): the nights logged, the sites found, the stations silenced.
         RadioPropaganda.ExposeData();
+        // Radio 0.182.0 (SG15): the ships overhead that children have asked.
+        ShipTalk.ExposeData();
     }
 
     public override void GameComponentTick()
@@ -917,6 +920,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioSstv.Hourly();
             // Radio 0.134.0 (PP1 to PP5): foreign stations in the evening hours, and their sites.
             RadioPropaganda.Hourly();
+            // Radio 0.182.0 (SG14): ships overhead that no comms console announced.
+            OrbitShips.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

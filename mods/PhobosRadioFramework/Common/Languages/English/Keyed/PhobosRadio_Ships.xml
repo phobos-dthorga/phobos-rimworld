@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Ships passing overhead, by radio (Radio 0.182.0; docs/development/radio-orbit-gear.md, slice 4: SG14). Agent-authored, for the owner's review. -->
+  <PhobosRadioShips_ComingLabel>Ship heard coming</PhobosRadioShips_ComingLabel>
+  <PhobosRadioShips_Coming>{LISTENER} hears a ship calling ahead, at {STATION}: {KIND}, still {KM} km out.\n\nIt should pass over {COLONY} in about {TIME}. That leaves time to bring goods to a trade beacon.</PhobosRadioShips_Coming>
+  <PhobosRadioShips_Children>While it is overhead, a child could ask the crew questions by radio: select the child and right-click a radio station.</PhobosRadioShips_Children>
+  <PhobosRadioShips_HeardHere>{LISTENER} heard the call at {STATION}. Somebody can hail the ship from there, with no comms console: select them and right-click the station.</PhobosRadioShips_HeardHere>
+  <PhobosRadioShips_HeardOnly>{LISTENER} heard the call at {STATION}, but the ship does not hear us. An antenna that looks up, or more power, would reach it.</PhobosRadioShips_HeardOnly>
+  <PhobosRadioShips_Left>{SHIP} has passed over the horizon, and the radio hears it no more.</PhobosRadioShips_Left>
+
+  <!-- Hailing one, from a station or a hand-held radio. -->
+  <PhobosRadioShips_MenuHail>Hail {SHIP}</PhobosRadioShips_MenuHail>
+  <PhobosRadioShips_LabelGo>a hail to {SHIP}</PhobosRadioShips_LabelGo>
+  <PhobosRadioShips_NoAntenna>no antenna here works a band that ships use (2 m or 70 cm)</PhobosRadioShips_NoAntenna>
+  <PhobosRadioShips_TooWeak>too weak from here. An antenna that looks up would hear it better</PhobosRadioShips_TooWeak>
+  <PhobosRadioShips_TheyCannotHear>we hear the ship, but it does not hear us. An antenna that looks up, or more power, would reach it</PhobosRadioShips_TheyCannotHear>
+  <PhobosRadioShips_Gone>the ship has gone</PhobosRadioShips_Gone>
+  <PhobosRadioShips_WillNotDeal>they will not trade with {PAWN}</PhobosRadioShips_WillNotDeal>
+  <PhobosRadioShips_HailLost>{PAWN}'s call to the ship came to nothing: {WHY}.</PhobosRadioShips_HailLost>
+  <PhobosRadioShips_InspectHail>Overhead, in reach: {SHIPS}</PhobosRadioShips_InspectHail>
+  <PhobosRadioShips_InspectHeard>Overhead, heard but not in reach: {SHIPS}</PhobosRadioShips_InspectHeard>
+  <PhobosRadioShips_InspectShip>{SHIP}, {TIME} more</PhobosRadioShips_InspectShip>
+
+  <!-- The Log. -->
+  <PhobosRadioShips_LogComing>{LISTENER} heard a ship calling ahead ({KIND}), {TIME} before it was due.</PhobosRadioShips_LogComing>
+  <PhobosRadioShips_LogHeard>{LISTENER} heard {SHIP} overhead.</PhobosRadioShips_LogHeard>
+  <PhobosRadioShips_LogHailed>{PAWN} spoke with {SHIP}.</PhobosRadioShips_LogHailed>
+
+  <!-- Children ask her crew (SG15). What is said itself is in Defs/Radio/Ships.xml. -->
+  <PhobosRadioShips_MenuAsk>Ask the crew of {SHIP} questions</PhobosRadioShips_MenuAsk>
+  <PhobosRadioShips_AskReport>asking the crew of {SHIP} questions.</PhobosRadioShips_AskReport>
+  <PhobosRadioShips_AlreadyAsked>a child has talked with this crew already</PhobosRadioShips_AlreadyAsked>
+  <PhobosRadioShips_LeavingSoon>the ship will be gone before they are done</PhobosRadioShips_LeavingSoon>
+  <PhobosRadioShips_OtherChild>{CHILD} is asking them now</PhobosRadioShips_OtherChild>
+  <PhobosRadioShips_TalkLabel>A talk with {SHIP}</PhobosRadioShips_TalkLabel>
+  <PhobosRadioShips_TalkAlone>{CHILD} sat at the radio and asked the crew of {SHIP} everything there was time for.</PhobosRadioShips_TalkAlone>
+  <PhobosRadioShips_TalkWith>{CHILD} sat at the radio and asked the crew of {SHIP} everything there was time for. {LISTENERS} sat round and had questions too.</PhobosRadioShips_TalkWith>
+  <PhobosRadioShips_Said>{WHO}: {WORDS}</PhobosRadioShips_Said>
+  <PhobosRadioShips_LogTalk>{CHILD} talked with the crew of {SHIP}, and asked first: {QUESTION}</PhobosRadioShips_LogTalk>
+
+  <!-- Her QSL card. -->
+  <PhobosRadioQsl_EarnedShip>A QSL card is on its way from {PLACE}, {CALL}, in orbit: {OPERATOR} worked the ship, report {REPORT}.</PhobosRadioQsl_EarnedShip>
+  <PhobosRadioQsl_CardTextShip>To {OURCALL}, operator {OPERATOR}.\n{DATE}, {UTC} UTC. In orbit, no grid square.\n{WORKED}Your signal {REPORT}, {KM} km straight up.\n{NOTE}\n73, {FACTION}.</PhobosRadioQsl_CardTextShip>
+  <PhobosRadioQsl_AwardShip>Worked a ship in orbit</PhobosRadioQsl_AwardShip>
+  <PhobosRadioQsl_NoteShip0>Nobody down there ever calls us to say hello. Come again.</PhobosRadioQsl_NoteShip0>
+  <PhobosRadioQsl_NoteShip1>Written over the sea, posted over the desert. Tnx for the contact.</PhobosRadioQsl_NoteShip1>
+  <PhobosRadioQsl_NoteShip2>Worked you between two sunrises. That is an hour and a half here.</PhobosRadioQsl_NoteShip2>
+</LanguageData>

@@ -33,6 +33,9 @@ Everything is a Def:
 - **A road camera** (0.180.0): `Phobos.Radio.Physics.RoadView` paints what a camera on a road sees from a `RoadScene` (hills, ground, road, light, weather) into plain bytes, with nothing of the game in it.
   Roads are read by the words in their Def's name: rail, asphalt, highway, glitter, concrete, stone; anything else is dirt. `BackboneWeather.Falling` says what falls at a tile. A relay of your own sends a convoy's picture on if it is an `IDataRelaySite`, and by microwave if it is an `IDishSite` too.
   `PictureWayRule` (0.181.0) finds the way through relays, and counts the channels each must have free.
+- **Ships overhead** (0.182.0): the rules Def's `shipSet` is the radio every passing ship has, and `shipApproachMetresPerSecond`, `shipHeardLeastHours` and `shipHeardMostHours` say how early a station hears a
+  trade ship coming. Any orbital `TraderKindDef` counts, and any `PassingShip` can be hailed. **To add a subject children ask about**, patch its name into `shipTalkTopics` and add `q_<name>` and `a_<name>` lines to the rule pack
+  `PhobosRadio_ShipTalk`. Lines may use `[child]`, `[ship]`, `[crew]`, `[home]`, `[weather]`, `[land]`, and `[cargo]` behind `hasCargo==true`; `dark` and `space` are true or false.
 - **A far ground station** (0.179.0): a world object that implements `Phobos.Radio.Services.IGroundSite` (an `IDishSite` that can hold one packed antenna with `skyGainDbi`, and says whether its satellite
   radio is fitted) and offers `GroundStations.ForCaravan`'s buttons hears mail satellites for any home its microwave links reach. Its `Node()` (0.181.0) is the place as a relay: calls through it to a satellite then go by the ground station's radio. Any antenna of yours that looks up and can be packed will do.
 - **A kind of mail** (0.144.0), which goes by satellite or by data radio (0.175.0), is a `Phobos.Radio.SatelliteMailDef`: `requestKilobytes` and `replyKilobytes`, `answerHours`, `goodwillGain` or

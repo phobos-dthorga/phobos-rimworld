@@ -148,6 +148,9 @@ Each card as put, the chosen option first and marked.
   least faintly, adds a one-in-four chance [A] that a requested caravan is ambushed; ambushed, it is lost or arrives hurt, half and half
   [A]. Hurt: about half its people take a cut or two [A]. Setting "Hostile listeners can ambush a trader you ask for", on by default.
 
+**From 0.182.0 the same hook holds a trade ship too**, when a home's own station hears her coming, and a station can hail a passing ship in place of the console
+([talking to orbit](radio-orbit-gear.md#slice-4-as-built-radio-framework-01820-4-dec-2026)).
+
 ## Encryption, for later [O, recorded]
 
 The owner's idea, recorded for a later slice, not built: an **encryption fitting** for stations and vehicles, so a listener hears a call

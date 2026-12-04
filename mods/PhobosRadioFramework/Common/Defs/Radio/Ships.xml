@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Ships passing overhead, by radio (Radio 0.182.0; docs/development/radio-orbit-gear.md, slice 4: SG14 and SG15). The figures of when one is heard and what a
+       child learns are in Rules.xml's Def (ship...). -->
+
+  <!-- The radio aboard, never on a map. 50 W and 6 dBi with round waves, on 2 m and 70 cm [authored]. -->
+  <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
+    <defName>PhobosRadio_ShipSet</defName>
+    <label>ship's radio</label>
+    <description>The radio aboard a ship passing overhead. It never stands on a map.</description>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <transmitPowerWatts>50</transmitPowerWatts>
+        <noiseFigureDb>2</noiseFigureDb>
+        <antennaGainDbi>6</antennaGainDbi>
+        <antennaHeightMetres>0</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <JobDef>
+    <defName>PhobosRadio_HailShip</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosHailShip</driverClass>
+    <reportString>hailing a ship.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosRadio_AskShip</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosAskShip</driverClass>
+    <reportString>asking a ship's crew questions.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_TalkedToShip</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>talked to a ship in orbit</label>
+        <description>I asked, and somebody up there answered me. By my name!</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+      <li>
+        <label>heard a ship in orbit</label>
+        <description>We all sat round the radio, and a voice from a ship talked to us.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- What children ask and what a crew answers. Agent-authored, for the owner's review.
+
+       The talk takes a few subjects from Rules.xml's <shipTalkTopics>: for the subject "food" a question is put together from q_food and its answer from a_food.
+       So another mod adds a subject with a q_ and an a_ line here, and its name to that list. hello is what the crew says first, and bye last.
+       A line may use: [child] who asks, [ship], [crew] who answers, [home], [weather] and [land] at home, always; [cargo], something that is really in her hold, only
+       if hasCargo==true. A line may ask: hasCargo, dark (it is night at home), space (home is itself in orbit).
+       Never "a" or "an" before [cargo], [land] or [weather], whose words may need the other, or neither. tests/test_ship_talk.py checks all of this. -->
+  <RulePackDef>
+    <defName>PhobosRadio_ShipTalk</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>hello->Hello, [child]! This is [crew] aboard the [ship]. We hear you very well. Ask away.</li>
+        <li>hello->[child], this is the [ship], [crew] speaking. The whole watch has stopped work to listen. What would you like to know?</li>
+        <li>hello->Good to hear you, [home]. My name is [crew]. Is that [child]? Go ahead, we have about ten minutes before you are behind us.</li>
+        <li>hello->[ship] here. They told me somebody called [child] has questions for us. I am [crew], and I have answers for most things.</li>
+        <li>hello->This is [crew] on the [ship]. I have been looking forward to this all day, [child]. You first.</li>
+
+        <li>bye->You are getting faint, [child], so this is goodbye from [crew] and all of us. Look up now and then. One of those lights may be us.</li>
+        <li>bye->That is our time. Thank you, [child]. Those were better questions than the captain asks.</li>
+        <li>bye->We are nearly over your horizon. Goodbye, [home]! Keep asking.</li>
+        <li>bye->We have to go now. If you ever come up here, [child], ask for [crew]. I will show you the window I told the others not to lean on.</li>
+        <li>bye->Goodbye, [child]. Everybody here is waving. You cannot see it, but they are.</li>
+
+        <!-- food -->
+        <li>q_food->What do you eat up there?</li>
+        <li>q_food->Do you have proper dinners?</li>
+        <li>q_food->Is the food any good?</li>
+        <li>a_food->Out of packets, mostly. Everything tastes a little of packet. On Sundays somebody finds the pepper.</li>
+        <li>a_food->Soup, in a bag, through a straw. You would be surprised how far soup can go if you let it.</li>
+        <li>a_food->Survival meals, and one tomato plant that everybody is in love with. It has given us four tomatoes so far.</li>
+        <li>a_food->Better than you would think and worse than you have there. Never take a fresh egg for granted.</li>
+
+        <!-- sleep -->
+        <li>q_sleep->How do you sleep?</li>
+        <li>q_sleep->Do you have beds?</li>
+        <li>q_sleep->When is your bedtime?</li>
+        <li>a_sleep->In a bag, strapped to the wall, so that nobody drifts off. Into the air vent, I mean.</li>
+        <li>a_sleep->There are six beds and nine of us, so a bed is always warm when you get to it.</li>
+        <li>a_sleep->The sun comes up every hour and a half here. We pull the shutters down and agree that it is night.</li>
+        <li>a_sleep->Very well, until somebody snores. There is nowhere for a snore to go on a ship.</li>
+
+        <!-- window -->
+        <li>q_window->What can you see out of the window?</li>
+        <li>q_window->Can you see us?</li>
+        <li>q_window->What do we look like from there?</li>
+        <li>a_window(space==false)->I have you on the chart as [land], and the weather screen says [weather]. Is it right?</li>
+        <li>a_window(space==false,dark==true)->It is dark where you are, so I am looking for lights. There is a small one. I shall say that it is yours.</li>
+        <li>a_window(space==false,dark==false)->Your side is in the sun. I can cover your whole valley with my thumb, and I am being careful not to.</li>
+        <li>a_window(space==true)->You, as it happens! You are the bright one that is not a star. Wave, and I will pretend I saw it.</li>
+        <li>a_window->The edge of the world, with a thin blue line along it. All the air there is is in that line. I look at it every day.</li>
+
+        <!-- hold -->
+        <li>q_hold->What have you got in your hold?</li>
+        <li>q_hold->What do you carry?</li>
+        <li>q_hold->What is the best thing you have on board?</li>
+        <li>a_hold(hasCargo==true)->I have the list here. It says: [cargo]. Then it goes on for nine pages, and then it says: do not touch.</li>
+        <li>a_hold(hasCargo==true)->You will like this. [cargo], among other things. I know because I had to count it, twice.</li>
+        <li>a_hold->Other people's things, mostly. That is all that trading is, [child]: we look after something until it meets the person who wants it.</li>
+        <li>a_hold->More boxes than I can count. One of them hums, and nobody will tell me which.</li>
+
+        <!-- home -->
+        <li>q_home->Do you miss home?</li>
+        <li>q_home->Where do you live when you are not on the ship?</li>
+        <li>q_home->Do you ever go back?</li>
+        <li>a_home->Yes. I miss rain the most. If it rains tonight, stand in it a little for me.</li>
+        <li>a_home->This is home. I was born two ships ago. Ground makes me dizzy, as it happens: it does not hum.</li>
+        <li>a_home->Sometimes. Then somebody calls from a place like [home], and it helps.</li>
+        <li>a_home->My mother thinks that I work in an office. Please do not tell her.</li>
+
+        <!-- dark -->
+        <li>q_dark->Is it dark in space?</li>
+        <li>q_dark->Are you ever scared of the dark?</li>
+        <li>q_dark->What is outside?</li>
+        <li>a_dark->Very dark, and full of stars, both at once. They do not twinkle here. It is your air that does that.</li>
+        <li>a_dark->The first week, yes. Then I learnt what each noise was, and it became an ordinary dark. Yours will do that too.</li>
+        <li>a_dark->Nothing at all is outside, and a great deal of it. That is why we are so fond of the inside.</li>
+
+        <!-- water -->
+        <li>q_water->How do you wash?</li>
+        <li>q_water->Where does your water come from?</li>
+        <li>q_water->Do you have a bath?</li>
+        <li>a_water->With one wet cloth and a good deal of hope.</li>
+        <li>a_water->We use the same water again and again. The machine cleans it. We do not think about where it was yesterday, and nor should you.</li>
+        <li>a_water->No bath. Water will not stay down in one. We tried it, once, and were still finding it in the spring.</li>
+
+        <!-- animals -->
+        <li>q_animals->Are there any animals on the ship?</li>
+        <li>q_animals->Do you have a cat?</li>
+        <li>q_animals->Can you have pets up there?</li>
+        <li>a_animals->One cat. She walked on the ceiling once and has expected it ever since.</li>
+        <li>a_animals->A hen. She came with a cargo and would not leave with it. Her eggs are perfectly round, we have no idea why.</li>
+        <li>a_animals->Officially no. Unofficially, his name is Biscuit, and he is asleep on the radio at this moment.</li>
+        <li>a_animals->Only a spider in the third cabin. She has worked out how to make a web in every direction at once.</li>
+
+        <!-- scared -->
+        <li>q_scared->Have you ever been in danger?</li>
+        <li>q_scared->What is the scariest thing that ever happened?</li>
+        <li>q_scared->What do you do if something breaks?</li>
+        <li>a_scared->A stone no bigger than a pea came through the wall once. We put a patch on it and then we all ate pudding. It was the right thing to do.</li>
+        <li>a_scared->When something breaks, everybody has one job, and you do yours and trust the rest. It is less scary when your hands are busy.</li>
+        <li>a_scared->The worst was the day the kettle failed.</li>
+        <li>a_scared->Being lost. Then we heard a radio, a small one, from a place about the size of yours, and knew where we were. So keep yours on.</li>
+
+        <!-- work -->
+        <li>q_work->What do you do all day?</li>
+        <li>q_work->How do you get to work on a ship?</li>
+        <li>q_work->Is it hard?</li>
+        <li>a_work->I watch dials that never move, so that I am there on the day that one does.</li>
+        <li>a_work->I mend things, and then I mend the thing that I mended them with.</li>
+        <li>a_work->Sums. I know, I am sorry. But they are sums that say where we shall be on Thursday, and I like to know that.</li>
+        <li>a_work->Ask a great many questions, [child], and do not stop when people sigh. That is how you get to work on a ship.</li>
+
+        <!-- float -->
+        <li>q_float->Do you float about?</li>
+        <li>q_float->What is it like with no weight?</li>
+        <li>q_float->Can you fly?</li>
+        <li>a_float->When the engines are off, yes. You push with one finger and cross the room. You also have to stop, which takes longer to learn.</li>
+        <li>a_float->Yes, and so does everything else. I lost a spoon in the summer, and it came past again this morning.</li>
+        <li>a_float->It is like the very top of a swing, but it does not end.</li>
+
+        <!-- fast -->
+        <li>q_fast->How fast are you going?</li>
+        <li>q_fast->How high up are you?</li>
+        <li>q_fast->Are you going to fall down?</li>
+        <li>a_fast->Nearly eight kilometres every second. While I was saying that, we crossed your whole valley and the next three.</li>
+        <li>a_fast->About four hundred kilometres up. If there were a road, it would be a long day in a truck, all of it uphill.</li>
+        <li>a_fast->We are falling. We have been the whole time! But we go sideways so fast that we keep missing the ground. That is all an orbit is.</li>
+
+        <!-- radio -->
+        <li>q_radio->How can you hear me from so far away?</li>
+        <li>q_radio->Is your radio like ours?</li>
+        <li>q_radio->Does it take long for my voice to get there?</li>
+        <li>a_radio->There is nothing in between us but a little air, so your voice gets here almost whole. It is the hills at home that stop it, not the distance.</li>
+        <li>a_radio->Much like yours, and about as old. Somebody has carved their name on it, and I have never found out who.</li>
+        <li>a_radio->A little over a thousandth of a second. You have hardly begun the word before I hear it.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

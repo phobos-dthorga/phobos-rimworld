@@ -57,10 +57,13 @@ public static class SpeechLines
         : RadioDiplomacy.Line(link) == LinkOutcome.Clean ? Mathf.Min(console, Mathf.RoundToInt(clean)) : console;
 
     /// <summary>How long a request takes to get across beyond saying it once, in ticks.</summary>
-    public static int RequestTicks(FactionDoctorLink link)
+    public static int RequestTicks(FactionDoctorLink link) => RequestTicks(link.Mode, link.MarginDb);
+
+    /// <summary>The same for any line in this mode with this much to spare (Radio 0.182.0: a ship overhead).</summary>
+    public static int RequestTicks(ModeDef? mode, double marginDb)
     {
-        if (!Counts(link)) return 0;
-        int ticks = SpeechRule.ExtraTicks(link.MarginDb, RadioRulesDef.Current.requestTalkTicks);
+        if (!ByWords || !Speech(mode)) return 0;
+        int ticks = SpeechRule.ExtraTicks(marginDb, RadioRulesDef.Current.requestTalkTicks);
         return ticks < LeastExtraTicks ? 0 : ticks;
     }
 

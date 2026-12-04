@@ -49,6 +49,15 @@ public static class HandheldCalls
             Faction called = faction;
             yield return Option(pawn, label, RadioCallNeeds.FactionCall, () => new FactionCallOnTheGo { faction = called });
         }
+        // Radio 0.182.0 (SG14): a ship overhead that the colony knows of.
+        foreach (PassingShip passing in OrbitShips.Over(map))
+        {
+            if (passing is TradeShip { WasAnnounced: false }) continue;
+            any = true;
+            PassingShip ship = passing;
+            yield return OrbitShips.TradeRefusal(ship, pawn) is { } no ? new FloatMenuOption(HailShipMenu.Label(ship) + ": " + no, null)
+                : Option(pawn, HailShipMenu.Label(ship), RadioCallNeeds.Ship, () => new HailShipOnTheGo { ship = ship });
+        }
         if (RadioBroadcast.Live(calling) == null)
         {
             any = true;

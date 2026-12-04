@@ -148,6 +148,8 @@ public class LearningGiver_PhobosRadioSchool : LearningGiver
 
     public override Job? TryGiveJob(Pawn pawn)
     {
+        // Radio 0.182.0 (SG15): a ship overhead that no child has asked yet comes before any lesson.
+        if (ShipTalk.JobFor(pawn) is { } talk) return talk;
         bool handHeld = RadioAdvice.InTouch(pawn);
         Thing? desk = handHeld ? null : RadioAdvice.NearestDesk(pawn, RadioNet.For(pawn.Map));
         if (!handHeld && desk == null) return null;

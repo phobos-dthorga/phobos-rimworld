@@ -3,7 +3,7 @@
 **Status (3 Dec 2026):** slice 1 (SG1 to SG5) is **in the game since Radio Framework 0.163.0**
 ([as built](#slice-1-as-built-radio-framework-01550-and-01630-3-dec-2026)), with the sky antenna and the tracking beam in two models each. **Slice 2 (SG6 to SG8) is built in 0.169.0**, the manpack and the dome in the game since 0.170.0 ([as built](#slice-2-as-built-radio-framework-01690-framework-04180-vehicles-01400-3-dec-2026)).
 **Slice 3 (SG9 and SG11) is in the game since 0.172.0** ([as built](#slice-3-as-built-radio-framework-01720-3-dec-2026)); SG10, better coax, was built in 0.157.0 in three grades
-([machine noise](radio-machine-noise.md)). SG12 to SG15 are designed and wanted soon; none is built. Nothing is tested in game.
+([machine noise](radio-machine-noise.md)). **Slice 4 (SG14 and SG15), the people in orbit, is built in 0.182.0** ([as built](#slice-4-as-built-radio-framework-01820-4-dec-2026)). SG12 and SG13 are designed and wanted soon; neither is built. Nothing is tested in game.
 
 The owner, 3 Dec 2026: **"We need gear/upgrades/equipment/etc that makes it easier to talk with orbital bodies!"** Then, to the agent's ten
 suggestions and its question whether antennas should hear differently overhead: **"I want all of these built! Regarding your question on
@@ -279,6 +279,35 @@ US$0.06 more; a note on the Picks page.
 
 **Tests in game**: rows 1161 to 1163 of the [test pass](in-game-test-pass.md).
 
+## Slice 4 as built (Radio Framework 0.182.0, 4 Dec 2026)
+
+**SG14 and SG15.** The owner, 4 Dec 2026: "Go ahead with people in orbit, please!" [O]. Test rows 1204 to 1209. **Not yet tested in game.**
+
+**What the game does** [G]: the storyteller fires `IncidentWorker_OrbitalTraderArrival`, which picks a kind of trader and adds a `TradeShip` to the map's list. A letter comes, and later a message
+that it is leaving, only where a comms console stands. `TradeShip.TryOpenComms` opens the trade window and asks nothing of a console; what it asks of the colonist is `CanCommunicateWith`.
+
+| Part | As built | Note |
+| --- | --- | --- |
+| The ship's radio | `PhobosRadio_ShipSet` (50 W, 6 dBi, 2 m and 70 cm) | Circular and straight overhead, by `LinkBudgetService.EvaluateOverhead`, as a satellite is. The best of each station's antennas, kept a rare tick (`OrbitShips.Links`) |
+| How early she is heard | `PassingShipRule`, game-free and tested on the shipped Defs | A signal falls with the square of the distance, so what a station has to spare says how far out it first hears her; she comes in at 10 km/s |
+| Holding her back | The last in the chain of `Storyteller.TryFire`, with the raid warnings ([comms console](radio-comms-console.md)) | Her kind is picked by the game's own rule when she is heard, and kept, so **the ship announced is the ship that comes**. Never a quest's, a forced or an already queued one |
+| No console | Once a game hour, a ship nobody announced, if somebody listens at a station that hears her | The game's own words. A prefix on `PassingShip.Depart` says that she left; it never skips the original |
+| Hailing | `JobDriver_PhobosHailShip`, and `HailShipOnTheGo` from a hand-held on the same map | About 3 seconds, and more on a weak line by the words that get through. **A powered orbital trade beacon is needed**, as at the console |
+| Proof | The Log, and one card a ship, with a picture from her name (`QslShipArt`), a callsign ending in /S and an award of its own | She has no tile, so her card counts toward no grid or distance award |
+| Children | `ShipTalk`: an hour at the desk, 4 questions of 13 subjects, put together by the game's grammar (`PhobosRadio_ShipTalk`) | Once a ship. The child learns 0.6 of the whole need, each child listening in the room 0.3; a memory of +8 or +4 for 8 days. They choose it by themselves in place of radio school |
+| Turning mounts | `SkyMounts`, when no satellite is up | Looks, and the pane names the ship |
+
+**With the shipped figures** (worked out by tests, not in play): a ground mast gives no early word; a sky antenna 1 to 3 hours; the tracking beam 3 to 6; the heavy beam the full 6.
+
+**Choices** [A], for the owner to revise: her 10 km/s (about what a craft from another planet has); at least an hour's notice or nothing is said; somebody must be listening and **nobody is woken**, and a
+ship nobody hears comes as the game sends her; a home in orbit is as far from her as one on the ground; a hand-held reaches her only on the station's own map, not from a convoy; the trade beacon for
+trade but not for the children; every word said, her callsign, card and award, and the children's figures.
+
+**Cost to run** (by reading the code; not measured): one link for each station antenna when a ship comes and when somebody asks or looks, kept a rare tick. Once a game hour a look at each home's list of
+ships, nearly always empty. **Nothing runs every tick.** Saved: which of the ships still overhead children have asked.
+
+**Pictures**: none; the cards are painted by script in the game. **Risk**: none. **No setting was added.**
+
 ## Where it goes in the code
 
 | Part | Where | Note |
@@ -299,7 +328,7 @@ US$0.06 more; a note on the Picks page.
 | A pass's take (SG1) | As now: once, and again when the link, the lap or the setting changes | About twice today's few hundred sums |
 | The turning mounts | The aim once a rare tick, from the clock; drawn each frame only while on screen | One sum and one picture, as the HF Yagi |
 | SG6 to SG8 | When a caravan's or a vehicle's reach is asked, as now | One more set to weigh |
-| SG14 | When a ship comes, and when somebody asks | One link budget for each station antenna |
+| SG14, SG15 | When a ship comes, and when somebody asks | One link budget for each station antenna |
 
 **Nothing runs every tick.** Slice 1 is measured with `python scripts/perf.py` before and after (ask the owner first).
 

@@ -64,6 +64,14 @@ public static class QslCardArt
     /// place starts from them, as the texture is not kept readable).</summary>
     public static Color[] Pixels(QslCard card)
     {
+        // Radio 0.182.0: a ship's card shows her, not a place.
+        if (card.Kind == QslContact.Ship)
+        {
+            float[] ship = QslShipArt.Paint(GenText.StableStringHash(card.Call), Width, Height);
+            var painted = new Color[Width * Height];
+            for (int i = 0; i < painted.Length; i++) painted[i] = new Color(ship[i * 3], ship[i * 3 + 1], ship[i * 3 + 2]);
+            return painted;
+        }
         int seed = card.Settlement?.ID ?? card.Tick;
         // Radio 0.70.0: a rare station has no settlement; its card keeps its tile.
         PlanetTile tile = card.Settlement?.Tile ?? (card.TileId >= 0 ? new PlanetTile(card.TileId, Find.WorldGrid.Surface) : PlanetTile.Invalid);

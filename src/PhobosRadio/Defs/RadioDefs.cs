@@ -1105,6 +1105,24 @@ public class RadioRulesDef : Def
     /// <summary>An antenna preamplifier's noise figure, in dB [authored]: 1, a good one's.</summary>
     public float antennaPreampNoiseFigureDb = 1f;
 
+    // Ships passing overhead (Radio 0.182.0; docs/development/radio-orbit-gear.md, SG14 and SG15). Every figure authored, for the owner to revise.
+    /// <summary>The radio aboard a passing ship.</summary>
+    public ThingDef? shipSet;
+    /// <summary>How fast a ship comes in from far out, in m/s: 10 km/s, about what a craft from another planet has as it arrives.</summary>
+    public float shipApproachMetresPerSecond = 10000f;
+    /// <summary>How long before it is overhead a ship heard coming is told of, in hours: at most (the owner's pick of 3 Dec 2026), and the least worth saying.</summary>
+    public float shipHeardMostHours = 6f;
+    public float shipHeardLeastHours = 1f;
+    /// <summary>A child's talk with a ship's crew: how long it lasts, in ticks, how many questions are asked, about what (see PhobosRadio_ShipTalk), and the share of the
+    /// learning need it fills for the child who asks and for one who listens beside them.</summary>
+    public int shipTalkTicks = 2500;
+    public int shipTalkQuestions = 4;
+    public List<string> shipTalkTopics = new();
+    public float shipTalkLearning = 0.6f;
+    public float shipTalkListenerLearning = 0.3f;
+    /// <summary>How far from the radio children sit and listen, in cells, in the same room.</summary>
+    public int shipTalkListenCells = 12;
+
     // Satellites (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md, steps 2 and 3).
 
     /// <summary>How far above the globe a satellite is drawn on the world map, as a share of its radius [authored, looks only].</summary>

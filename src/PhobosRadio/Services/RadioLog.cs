@@ -155,6 +155,12 @@ public sealed class QslCard : IExposable
     public string Biome = "";
     public int TileId = -1;
 
+    /// <summary>How far off the sender was, in km: a ship overhead by the orbit's height (Radio 0.182.0).</summary>
+    public double Kilometres => Kind == QslContact.Ship ? RadioRulesDef.Current.orbitHeightMetres / 1000.0 : WorldDistance.KmOfTiles(Tiles);
+
+    /// <summary>Whom it is from: the sender's faction, or a ship of none by her name (Radio 0.182.0).</summary>
+    public string From => Faction?.Name ?? (Kind == QslContact.Ship ? Place : "?");
+
     public void ExposeData()
     {
         Scribe_Values.Look(ref Biome, "PhobosQslBiome", "");
@@ -215,6 +221,8 @@ public enum QslContact
     Expedition,
     /// <summary>A settlement worked by a bounce off an object in orbit (Radio 0.132.0); its own card, beside any other of that settlement.</summary>
     Bounce,
+    /// <summary>A ship passing overhead (Radio 0.182.0): a station with no tile. Counts toward no award but its own.</summary>
+    Ship,
 }
 
 /// <summary>
@@ -380,6 +388,8 @@ public enum QslAward
     Expedition,
     /// <summary>A settlement worked by a bounce off an object in orbit (Radio 0.132.0).</summary>
     Bounce,
+    /// <summary>A ship worked as it passed overhead (Radio 0.182.0).</summary>
+    Ship,
 }
 
 /// <summary>
@@ -663,7 +673,7 @@ public static class RadioQsl
     public static void Earn(QslCard card, Pawn? op)
     {
         cards.Add(card);
-        string text = (card.Kind switch { QslContact.Rare => "PhobosRadioQsl_EarnedRare", QslContact.Expedition => "PhobosRadioQsl_EarnedExpedition", _ => "PhobosRadioQsl_EarnedListener" }).Translate(card.Call.Named("CALL"),
+        string text = (card.Kind switch { QslContact.Rare => "PhobosRadioQsl_EarnedRare", QslContact.Expedition => "PhobosRadioQsl_EarnedExpedition", QslContact.Ship => "PhobosRadioQsl_EarnedShip", _ => "PhobosRadioQsl_EarnedListener" }).Translate(card.Call.Named("CALL"),
             card.Place.Named("PLACE"), (op?.LabelShort ?? "?").Named("OPERATOR"), card.Report.Named("REPORT")).Resolve();
         Messages.Message(text, MessageTypeDefOf.PositiveEvent, historical: false);
         RadioLog.Add(RadioLogKind.Qsl, text, new RadioLogContact(card.Call, card.Band, card.Mode, card.Report, 0f, card.Faction));
@@ -672,8 +682,10 @@ public static class RadioQsl
 
     private static void CountAwards()
     {
+        // Radio 0.182.0: a ship is no settlement, and has an award of her own.
+        if (RadioQsl.cards.Any(card => card.Kind == QslContact.Ship)) Give(QslAward.Ship);
         // Radio 0.70.0: a listener's card is heard, not worked, and counts toward no award.
-        List<QslCard> cards = RadioQsl.cards.Where(card => card.Kind != QslContact.Listener).ToList();
+        List<QslCard> cards = RadioQsl.cards.Where(card => card.Kind is not (QslContact.Listener or QslContact.Ship)).ToList();
         if (cards.Any(card => card.Kind == QslContact.Rare)) Give(QslAward.RareStation);
         if (cards.Any(card => card.Kind == QslContact.Expedition)) Give(QslAward.Expedition);
         if (cards.Any(card => card.Kind == QslContact.Bounce)) Give(QslAward.Bounce);
@@ -721,6 +733,7 @@ public static class RadioQsl
         QslAward.RareStation => "PhobosRadioQsl_AwardRareStation".Translate().Resolve(),
         QslAward.Expedition => "PhobosRadioQsl_AwardExpedition".Translate().Resolve(),
         QslAward.Bounce => "PhobosRadioQsl_AwardBounce".Translate().Resolve(),
+        QslAward.Ship => "PhobosRadioQsl_AwardShip".Translate().Resolve(),
         _ => "PhobosRadioQsl_AwardTenSettlements".Translate(ManySettlements.Named("COUNT")).Resolve(),
     };
 

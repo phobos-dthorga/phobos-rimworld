@@ -372,5 +372,24 @@
     <radarReferencePeakWatts>10000</radarReferencePeakWatts>
     <radarReferenceGainDbi>30</radarReferenceGainDbi>
     <radarJamReachRadii>3</radarJamReachRadii>
+
+    <!-- Ships passing overhead (Radio 0.182.0; docs/development/radio-orbit-gear.md, SG14 and SG15). Authored. A subject of the children's talk needs its questions (q_)
+         and answers (a_) in PhobosRadio_ShipTalk (Ships.xml). -->
+    <shipSet>PhobosRadio_ShipSet</shipSet>
+    <shipTalkTopics>
+      <li>food</li>
+      <li>sleep</li>
+      <li>window</li>
+      <li>hold</li>
+      <li>home</li>
+      <li>dark</li>
+      <li>water</li>
+      <li>animals</li>
+      <li>scared</li>
+      <li>work</li>
+      <li>float</li>
+      <li>fast</li>
+      <li>radio</li>
+    </shipTalkTopics>
   </Phobos.Radio.RadioRulesDef>
 </Defs>

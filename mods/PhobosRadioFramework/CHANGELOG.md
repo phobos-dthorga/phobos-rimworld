@@ -24,6 +24,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.182.0] - 2026-12-04 - Draft
+
+People in orbit: trade ships, by your own radio. Every line said by a crew or a child is agent-authored, for the owner's review.
+Not yet tested in game. No setting is new or changed.
+
+### Added
+
+- **Hail a passing trade ship from your own radio station**, with no comms console. Right-click the station and choose Hail, or use a worn hand-held radio. It needs a powered orbital trade beacon, as at the console, and a
+  signal that reaches the ship. The console works as before.
+- **Hear a trade ship coming**: up to 6 hours early, with what kind of trader it is. A sky antenna gives 1 to 3 hours, a tracking beam 3 to 6, a mast usually none. Somebody must be listening at a radio; nobody is woken.
+- **With no comms console, your radio tells you of ships**: whoever listens says that one has come, within an hour, and when it leaves.
+- **A QSL card from each ship**, with a picture of the ship over the planet, and an award for the first ship you work.
+- **Children can ask a ship's crew questions** (needs Biotech), once for each ship. The child who asks learns a great deal, and other children in the same room about half as much. All of them remember it fondly, and a letter
+  has what was said. Children free to learn choose it by themselves.
+- **The station lists the ships it hears** and how long they stay, and tracking beams and dishes stand straight up at one when no satellite is up.
+
 ## [0.181.0] - 2026-12-04 - Draft
 
 Calls by far ground stations, and more ways home for a road camera: the owner's answers to four cards on 0.179.0 and 0.180.0 ("Voice calls too", "Add both", "The picture holds its channels", and nobody needed at the radio for the ambush bonus, which stays as it was).

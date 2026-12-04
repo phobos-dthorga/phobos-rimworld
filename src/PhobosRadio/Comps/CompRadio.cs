@@ -300,6 +300,8 @@ public class CompRadio : ThingComp
     {
         foreach (FloatMenuOption option in base.CompFloatMenuOptions(selPawn)) yield return option;
         if (!Props.isStation || !parent.Spawned || parent.Faction != Faction.OfPlayer) yield break;
+        // Radio 0.182.0 (SG14, SG15): hail a ship overhead, or a child asks her crew questions.
+        foreach (FloatMenuOption option in Work.HailShipMenu.For(parent, selPawn)) yield return option;
         foreach (FloatMenuOption option in Work.CallFactionMenu.For(parent, selPawn)) yield return option;
         // Radio 0.117.0: call a DX expedition through its pile-up, from an HF station.
         if (Bands.Any(b => b.path == BandPath.Hf))
@@ -362,6 +364,12 @@ public class CompRadio : ThingComp
         {
             sb.AppendLine();
             sb.Append(mail);
+        }
+        // Radio 0.182.0 (SG14): the ships it hears overhead, and how long they stay.
+        if (OrbitShips.InspectLine(parent) is { } ships)
+        {
+            sb.AppendLine();
+            sb.Append(ships);
         }
         // Radio 0.97.0: the SWR meter, for a set with a tuner of its own (the HF station).
         if (Services.RadioTuner.MeterText(this) is { } meter)

@@ -21,7 +21,11 @@ public static class SkyMounts
     /// </summary>
     public static SkyTarget? Target(CompSkyMount mount) => targets.Get((mount.parent.Map, mount.parent.def), static key =>
         (key.Mount.GetCompProperties<CompProperties_SkyMount>() is { followsBounces: true } ? Bounce(key.Home) : null)
-        ?? Satellite(key.Home, key.Mount.GetCompProperties<CompProperties_Antenna>()?.bands));
+        ?? Passing(key.Home, key.Mount.GetCompProperties<CompProperties_Antenna>()?.bands));
+
+    /// <summary>A satellite that is up, then a ship overhead that the home knows of (Radio 0.182.0, SG14), then the satellite that rises next.</summary>
+    static SkyTarget? Passing(Map map, List<BandDef>? bands) =>
+        Satellite(map, bands) is var satellite && satellite is { Up: true } ? satellite : OrbitShips.Target(map, bands) ?? satellite;
 
     /// <summary>What the best open bounce from a home comes off, while it is still up.</summary>
     static SkyTarget? Bounce(Map home)

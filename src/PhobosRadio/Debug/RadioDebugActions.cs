@@ -228,6 +228,19 @@ public static class RadioDebugActions
                 + (link.Settlement?.LabelCap ?? link.Colony?.Parent.LabelCap ?? "?") + ": " + link.Link.Band.label + ", margin " + link.Link.MarginDb.ToString("0.0") + " dB");
     }
 
+    /// <summary>Radio 0.182.0 (SG14): a trade ship is heard coming now, as if the storyteller sent one, or why none is.</summary>
+    [DebugAction(Category, "Ships: one heard coming", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void ShipHeardComing()
+    {
+        IncidentDef incident = IncidentDefOf.OrbitalTraderArrival;
+        if (OrbitShips.Hold(Find.CurrentMap, incident, StorytellerUtility.DefaultParmsNow(incident.category, Find.CurrentMap)) is { } why)
+            Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+    }
+
+    /// <summary>Radio 0.182.0 (SG14): ships overhead that nobody announced are announced by the radio now, rather than at the hour.</summary>
+    [DebugAction(Category, "Ships: announce those overhead", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void AnnounceShips() => OrbitShips.Announce(Find.CurrentMap);
+
     /// <summary>Radio 0.122.0 (RN26): the trade net on this map, now.</summary>
     [DebugAction(Category, "Trade net now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void TradeNetNow()
