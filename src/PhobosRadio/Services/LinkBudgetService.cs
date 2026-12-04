@@ -247,6 +247,8 @@ public static class LinkBudgetService
                 // Radio 0.64.0: the skywave too, when the band is open on this path today; the stronger of the two carries the call.
                 double? skywave = HfService.SkywaveDb(band, ta, tb, km, a.AntennaHeightMetres, b.AntennaHeightMetres, a.Horizontal, b.Horizontal,
                     a.OverheadDb, b.OverheadDb);
+                // Radio 0.205.0 (docs/development/radio-over-the-horizon.md, OH9): on the clearest channel, as a radar that listens to this sky hears it.
+                if (skywave != null) skywave -= RadarBands.ClearChannelDb(ta, tb);
                 if (groundWave is null && skywave is null) continue;
                 pathLoss = System.Math.Min(groundWave ?? double.PositiveInfinity, skywave ?? double.PositiveInfinity);
                 bool bySky = skywave is { } skyLoss && skyLoss < (groundWave ?? double.PositiveInfinity);

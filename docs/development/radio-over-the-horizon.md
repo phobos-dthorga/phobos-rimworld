@@ -1,6 +1,6 @@
 # The over-the-horizon radar (4 Dec 2026)
 
-**Status (4 Dec 2026):** slices 1 and 2 are built, in Radio Framework 0.200.0 with D'thorga Framework 0.447.0: the two sites, what flies far off, and raids up to a day ahead ([as built](#slices-1-and-2-as-built); rows 1536 to 1552, **not yet tested in game**). Slice 3, its noise on HF, is built in Radio Framework 0.202.0 ([as built](#slice-3-as-built); rows 1591 to 1599, **not yet tested in game**). Slices 4 and 5 (the bands, the sea and ships) are designed and wait for the owner's word.
+**Status (4 Dec 2026):** slices 1 and 2 are built, in Radio Framework 0.200.0 with D'thorga Framework 0.447.0: the two sites, what flies far off, and raids up to a day ahead ([as built](#slices-1-and-2-as-built); rows 1536 to 1552, **not yet tested in game**). Slice 3, its noise on HF, is built in Radio Framework 0.202.0 ([as built](#slice-3-as-built); rows 1591 to 1599, **not yet tested in game**). Slice 4, the HF bands as they truly are, is built in 0.205.0 ([as built](#slice-4-as-built); rows 1705 to 1713, **not yet tested in game**). Slice 5 (the sea and ships) is designed, and waits until the boats have been tried.
 
 **Where it came from:** row RU30 of [the radio's upgrades](radio-upgrades-review.md) and row RD32 of [radar and air defence](radar-and-air-defence.md#part-7-over-the-horizon) are the same radar. The owner chose both, and RU30 was to have a record of its own first. The owner, 4 Dec 2026: "Let's write the over-the-horizon radar design record next". While it was being planned they added: "As it loses maintenance, it could perhaps get noisier across the bands?" That is now [OH11](#c-its-noise).
 
@@ -240,7 +240,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap. That asks
 | **1. The sites, the sum and air**: [built](#slices-1-and-2-as-built), 0.200.0 | OH1 to OH5, OH12 to OH16 | Two places on the map, and far contacts |
 | **2. Raids**: [built](#slices-1-and-2-as-built), 0.200.0 | OH6 | A day's warning. **Test with slice 1** |
 | **3. Noise and wear**: [built](#slice-3-as-built), 0.202.0 | OH10, OH11 | The switch, the complaints, the dots, the rust |
-| **4. The bands** | OH9 | Where HF truly comes down today |
+| **4. The bands**: [built](#slice-4-as-built), 0.205.0 | OH9, OH4 | Where HF truly comes down today |
 | **5. The sea and ships** | OH7, OH8 | After the boats have been tried |
 
 ## Slices 1 and 2 as built
@@ -255,7 +255,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap. That asks
 | --- | --- | --- |
 | Electricity | Open | **Radioisotope generators** [O], packed and carried there. The sender works from 1,000 W and is at its best with 3,600; the receiver needs 500. Room for 12 and for 6. They can be taken back. Rimatomics' own generator is taken too |
 | OH2 | The sender offers tiles that fit | Two rings show where the other half may stand, for a site without one. Either half may come first. A tile that would not work is said before paying, and still allowed |
-| OH4 | One job at a time, chosen at the console | **There is one job yet: air and raids.** The choice comes with the second job. The sender needs no link to be told |
+| OH4 | One job at a time, chosen at the console | **There was one job: air and raids.** The choice came with [the second](#slice-4-as-built). The sender needs no link to be told |
 | OH5 | A heading and a rough speed | Neither: a place to about a tile, and no height. **Drop pods and shuttles in flight are now seen by every radar**, not only by this one |
 | OH6 | A raid is seen at the first hour it can be | As designed. The letter says whether it is followed all the way, lost and found again, or lost for the last hours. **A raid more than 4 hours out has an ordinary alert, and wakes nobody** |
 | OH10 | A switch | [With slice 3](#slice-3-as-built). Until then it was polite: 3 dB less, and no noise for anybody |
@@ -306,9 +306,34 @@ It is to be measured with `scripts/perf.py` before it is called cheap. That asks
 - **The sound** (S187 of [the catalogue](sound-catalogue.md)) is made by `assets/phobos-sounds/make_radar_sweeps.py`: falling sweeps, 12.0 a second, through an SSB receiver's passband, with a little fading and hiss. Nothing of the recording is in it.
 - **The pictures**: two buttons, by the script that drew the others.
 
+## Slice 4 as built
+
+**Radio Framework 0.205.0, 5 Dec 2026**, on the owner's word: "Let's start on Slice #4, the bands". **Not yet tested in game** (rows 1705 to 1713 of [the test pass](in-game-test-pass.md)).
+
+**What is there:** the radar's job, given at the receiver, a radar console, its scope or the HF bands tab; and on the job of the HF bands, a page of the true sky on that tab, lines on the world map, and better HF through the sky it listens to.
+
+| Row | As designed | As built [A] |
+| --- | --- | --- |
+| OH4 | One job at a time, set at the console; a change takes an hour | As designed, and **for 3 or 6 hours and then back to the air by itself**, so that nobody forgets it there. The job is the receiver's: two receivers of one sender may do different work. It can be given while a home reaches it or people are there |
+| OH9, which paths | The places you know, in its quarter | **Those whose way is bent in the sky it looks through.** A radar hears its own signal come back by way of a stretch of sky half as far out as the ground it sees: 8 to 50 tiles. A path between two others goes through the sky at its middle, so if that lies there, the radar knows it. **Both ends may be anywhere** |
+| OH9, what it tells | Which bands are open now, and where they come down | For each place and band: **open now for speech or Morse, for how many hours yet, or in how many it opens**, for 12 hours ahead. No flare is in it beforehand |
+| OH9, whom it tells of | The places you know | Your other homes and caravans with HF first, then the nearest towns that have HF and talk to you: 24 at most |
+| OH9, who notices | The radio watch, calls, mail by HF | **3 dB better on every HF link by the sky between that home and anybody through that sky**: the radar hears which channel is the clearest. The Australian one has such a part of its own, which listens across HF every two minutes and says which channels are clear [FM]. The 3 dB is ours [A] |
+| Where it is seen | Not said | The HF bands tab, under the day's forecast. On the world map with the receiver selected: the sky it listens to in blue, and from home a line to each place open now in its band's colour |
+
+**What it adds to what there was.** The beacon monitor tells what is open now to the beacons, and a letter from a town tells a week to four places. The radar tells twelve hours to everybody through its sky, every hour, with nobody to ask. **The price is the watch on the air.**
+
+### In code
+
+- **`Physics/SkyOpeningRule.cs`**: which paths go through the sky it hears, and what the hours say. Game-free, with tests.
+- **`Services/OverHorizon/RadarJobs.cs`** has the jobs in words; `WorldObject_PhobosRadarSite.Take` gives one. **`RadarBands.cs`** has the page and the 3 dB, asked once in `LinkBudgetService` where a link goes by the sky.
+- **`UI/RadarJobView.cs`**: the button, the page and the map's lines.
+- **A picture that `Reaches` home** is one that works and gets there; one that is `Coming` also watches the air, and everything that looks for aircraft and raids asks for that.
+- **Cost:** the page is worked out one place a frame while it is looked at, once an hour. The 3 dB is one sum for each link by the sky to or from that home, and only with a radar on this job.
+
 ### Not done yet
 
-Slice 4 (the bands) and slice 5 (the sea and ships).
+Slice 5 (the sea and ships), after the boats have been tried. **Each is one more job** in `RadarJob`.
 
 ## Still open
 
@@ -339,7 +364,7 @@ Nothing. **Both questions were answered by the owner on 4 Dec 2026:**
 ## Who chose what
 
 - **[O]** Both halves away, by caravan; the relay setting covering them; the three ways home; a day's warning; all four jobs, one at a time; the switch; people or nobody; wear that makes noise; the noise setting that starts on; radioisotope generators for its electricity; a made sound modelled on the recording.
-- **[A]** The quarter and its width; stages and costs; the sum's losses and threshold; the grid; every noise and wear figure; keepers by way of outposts and halted caravans; foundations left after a loss; which boats are seen; the order; the two questions and their leans; everything in [what differs](#what-differs-from-the-rows-and-why), the watts and the room for generators among them; and of [slice 3](#slice-3-as-built) every figure, the letters' words, and that the setting takes the switch away.
+- **[A]** The quarter and its width; stages and costs; the sum's losses and threshold; the grid; every noise and wear figure; keepers by way of outposts and halted caravans; foundations left after a loss; which boats are seen; the order; the two questions and their leans; everything in [what differs](#what-differs-from-the-rows-and-why), the watts and the room for generators among them; and of [slice 3](#slice-3-as-built) every figure, the letters' words, and that the setting takes the switch away; and of [slice 4](#slice-4-as-built) the rule of the sky in the middle, the 12 hours, the 24 places, the 3 dB, and the hours after which it goes back to the air.
 
 ## Sources
 
@@ -356,6 +381,7 @@ Nothing. **Both questions were answered by the owner on 4 Dec 2026:**
 | [BoM] | Australian Bureau of Meteorology, [space weather for Defence](https://www.sws.bom.gov.au/Category/Educational/Pamphlets/Overview%20of%20space%20weather%20and%20potential%20impacts%20and%20mitigation%20for%20Defence.pdf) | The passages on HF radar |
 | [RS] | Rohde & Schwarz, slides on over-the-horizon radar, 2023. A maker's own material | Mostly |
 | [BR] | The waves' echo: strongest from waves half the radar's wavelength long, shifted by √(g/πλ) Hz. [Coastal Wiki on ground-based radar](https://www.marinespecies.org/introduced/wiki/Use_of_ground_based_radar_in_hydrography) | The formula as a search summary; the 4 m/s at 15 MHz is our own sum |
+| [FM] | The Australian radar's frequency management: Earl and Ward, [*Radio Science* 22, 1987](https://zendy.io/title/10.1029/rs022i002p00275), and an Australian defence report on clear channels at Alice Springs, [ADA419439](https://apps.dtic.mil/sti/pdfs/ADA419439.pdf) | As a search summary; the report itself refused to open |
 | [RB] | Wikipedia, [Rusty bolt effect](https://en.wikipedia.org/wiki/Rusty_bolt_effect) | As a search summary |
 | [W] | Wikipedia on the Duga radar, on JORN and on over-the-horizon radar | In part |
 | [ARRL] | ARRL, ["Surfin': Remembering the Woodpecker"](https://www.arrl.org/news/surfin-remembering-the-woodpecker) | As a search summary |
