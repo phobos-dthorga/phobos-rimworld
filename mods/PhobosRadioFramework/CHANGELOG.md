@@ -24,6 +24,28 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.194.0] - 2026-12-04 - Draft
+
+The last slice of the upgrades the owner chose on 3 December: the far future, behind four new spacer research projects. Every figure is authored unless the record gives its source. Not yet tested in game (rows 1451 to 1461). **No setting is new**; the description of "Rain weakens microwave links" now covers the laser too.
+
+### Added
+
+- **Subpersona operator, for every station**: it keeps radio watch by itself, so no call is missed and nobody need sit there. It wakes somebody only for raiders, other danger on its way, or a colonist calling for help. Chats, pictures and strange signals still wait for a person.
+- **Adaptive array, for the mast**: a ring of eight small antennas that beams at everyone it talks to on 2 m and 70 cm, and makes your machines' noise and any jammer a tenth as strong.
+- **Laser head, for both microwave dishes**: with one at both ends, a link runs at up to 10 Gbit/s in clear air. Rain, snow, fog, blown sand and smoke stop the light, and the link goes back to its own band by itself.
+- **Superconducting coils, for the four shortened dipoles**: the short wire is as good as a full-size one. Capacity hats then add nothing.
+- **Preamplifier cooler, for the six antennas that look up**: about 2 dB more on 70 cm toward a quiet sky, hardly anything on 2 m.
+- **The kettle**: a station that has sent data for over an hour says that somebody has put the kettle on it. Nothing comes of it.
+
+### Changed
+
+- **The antenna preamplifier is drawn on the antennas that look up**: a small box on the pole or strut, also on those already built.
+- **What stands at an antenna takes its power up the coax**: the first working station on the cable draws it, and no conduit is needed.
+
+### Save compatibility
+
+- Safe to add to a colony. Nothing changes until an upgrade is fitted.
+
 ## [0.193.0] - 2026-12-04 - Draft
 
 Huge radio telescopes: a dish, a bowl and a whole valley, all three to be tested as one. The owner's go of 4 Dec 2026: "go ahead with all three, pictures included!". Every figure is authored unless its note says otherwise. Not yet tested in game (rows 1331 to 1362). **Three settings are new**, all on the Radar page under Huge telescopes.

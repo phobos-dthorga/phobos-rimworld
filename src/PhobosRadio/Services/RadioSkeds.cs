@@ -108,7 +108,7 @@ public static class RadioSkeds
         }
         RadioRulesDef rules = RadioRulesDef.Current;
         // Who would take it first, as a practised one may work it by Morse; then whether anything carries it now.
-        if (RadioDiplomacy.RequestReach(map, faction, RadioWatch.Of(map, fresh: true).FirstListener) is not { } link)
+        if (RadioDiplomacy.RequestReach(map, faction, RadioWatch.Reaches(map)) is not { } link)
         {
             if (++sked.tried <= rules.skedTryHours) return;
             RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioSked_Shut".Translate(faction.Name.Named("FACTION")).Resolve());
@@ -124,7 +124,8 @@ public static class RadioSkeds
         int gain = Mathf.Min(rules.skedGoodwill, Mathf.Max(0, rules.radioCheckInGoodwillCap - faction.PlayerGoodwill));
         if (gain > 0)
             Faction.OfPlayer.TryAffectGoodwillWith(faction, gain, canSendMessage: false, canSendHostilityLetter: false, RadioDiplomacyDefOf.PhobosRadio_CheckedInByRadio);
-        listener.skills?.Learn(SkillDefOf.Social, rules.radioCheckInSocialXp);
+        // Where the station answered by itself, whoever it leaves word for learns nothing in their sleep (Radio 0.194.0).
+        if (listener.Awake()) listener.skills?.Learn(SkillDefOf.Social, rules.radioCheckInSocialXp);
         sked.kept++;
         sked.missed = 0;
         RadioCallSetup.Answer(listener, link, rules.callBeamTicks);

@@ -53,8 +53,24 @@ public sealed class RadioEndpoint
     public float BeamWidthDegrees { get; init; }
     public float FrontToBackDb { get; init; }
 
-    /// <summary>Its antenna's gain on a band, in dBi.</summary>
-    public float GainOn(BandDef band) => (GainByBand != null && GainByBand.TryGetValue(band, out var gain) ? gain : AntennaGainDbi) + TunedDb;
+    /// <summary>Its antenna's gain on a band along the ground, in dBi: its own, or an adaptive array's beam where that is more (Radio 0.194.0).</summary>
+    public float GainOn(BandDef band) => ArrayOn(band) ? Math.Max(OwnGainOn(band), ArrayDbi + TunedDb) : OwnGainOn(band);
+
+    /// <summary>The same without any array: what it has toward the sky, and toward a jammer.</summary>
+    float OwnGainOn(BandDef band) => (GainByBand != null && GainByBand.TryGetValue(band, out var gain) ? gain : AntennaGainDbi) + TunedDb;
+
+    /// <summary>
+    /// An adaptive array round its antenna (Radio 0.194.0, RU3): what it gains toward whoever it listens to or sends to, and how far down it turns the loudest noise; 0
+    /// for none. It beams along the ground; toward the sky the antenna is as it was [simplification].
+    /// </summary>
+    public float ArrayDbi { get; init; }
+    public float ArrayNullDb { get; init; }
+
+    /// <summary>Whether the array works a band: the antenna's own from VHF up, not those an aviation or a marine antenna beside it brings.</summary>
+    public bool ArrayOn(BandDef band) => ArrayDbi > 0f && band.path != BandPath.Hf && band.upgradeFigure.NullOrEmpty();
+
+    /// <summary>How much less jamming comes in than its gain would bring, in dB: the array beams at the caller, never at the jammer, and turns its null on it.</summary>
+    double JamRejectDb(BandDef band) => ArrayOn(band) ? GainOn(band) - OwnGainOn(band) + ArrayNullDb : 0.0;
 
     /// <summary>Radio 0.130.0 (RE10): what a station's last tune-up adds at its antennas, in dB, while it lasts; 0 otherwise.</summary>
     public float TunedDb { get; internal set; }
@@ -127,12 +143,18 @@ public sealed class RadioEndpoint
     }
     /// <summary>The gain of a preamplifier at its antenna, in dB; 0 for none.</summary>
     public float AntennaPreampDb { get; init; }
+    /// <summary>That preamplifier's own noise figure, in dB: the rules', or less in a cooler (Radio 0.194.0, RU11).</summary>
+    public float PreampNoiseFigureDb { get; init; } = RadioRulesDef.Current.antennaPreampNoiseFigureDb;
+
+    /// <summary>The noise figure of a preamplifier at this antenna, in dB, with what a cooler takes off it.</summary>
+    internal static float PreampFigureOf(Thing antenna) =>
+        Math.Max(0f, RadioRulesDef.Current.antennaPreampNoiseFigureDb - RadioUpgrades.Figure(antenna, RadioUpgrades.PreampCoolingDb, 0f));
 
     /// <summary>Its antenna's gain by height, on a band.</summary>
     public Physics.SkyPattern PatternOn(BandDef band) => band.path == BandPath.Hf
         ? new Physics.SkyPattern(Horizontal ? Physics.SkyShape.HfFlat : Physics.SkyShape.HfUpright, GainOn(band), 0, AntennaHeightMetres, band.centreMHz,
             BeamWidthDegrees, FrontToBackDb, OverheadDb)
-        : new Physics.SkyPattern(SkyShape, SkyGainOn(band) is { } up ? up + TunedDb : GainOn(band), SkyEdgeLossDb);
+        : new Physics.SkyPattern(SkyShape, SkyGainOn(band) is { } up ? up + TunedDb : OwnGainOn(band), SkyEdgeLossDb);
 
     /// <summary>
     /// What this end's gear spares it of the colony's noise (Radio 0.164.0): a noise blanker (Radio 0.86.0) cuts the clicks, a software radio
@@ -164,7 +186,8 @@ public sealed class RadioEndpoint
     /// as it reaches the receiver, through the antenna and cable of this side of the link (<see cref="NoiseToInputDb"/>).
     /// </summary>
     public double HeardNoiseDbm(in Physics.LocalNoise noiseAtAntenna, BandDef band, in EndSide side) =>
-        noiseAtAntenna.HeardDbm(NoiseService.Slopes, band.centreMHz, AntennaNoiseExtraDb + NoiseToInputDb(band, side) - ChokedDb(band), NoiseCuts);
+        noiseAtAntenna.HeardDbm(NoiseService.Slopes, band.centreMHz, AntennaNoiseExtraDb + NoiseToInputDb(band, side) - ChokedDb(band)
+            - (ArrayOn(band) ? ArrayNullDb : 0.0), NoiseCuts);
 
     /// <summary>
     /// What its ferrite chokes take off the colony's noise on a band, in dB (Radio 0.164.0, RU17): on HF, where the outside of a long coax picks noise up and
@@ -215,7 +238,8 @@ public sealed class RadioEndpoint
     public EndSide Side(BandDef band)
     {
         float feed = FeedLossDb(band) + MatchLossOn(band);
-        return new EndSide(Physics.Decibels.FromWatts(TransmitPowerWatts), GainOn(band), feed, PreampOn(band) ? -feed : ReceiveThroughAmplifiersDb);
+        return new EndSide(Physics.Decibels.FromWatts(TransmitPowerWatts), GainOn(band), feed, PreampOn(band) ? -feed : ReceiveThroughAmplifiersDb,
+            JamRejectDb: JamRejectDb(band));
     }
 
     /// <summary>Whether a preamplifier at its antenna works on a band: from VHF up, as on HF the sky's own noise is far above any receiver's.</summary>
@@ -227,7 +251,7 @@ public sealed class RadioEndpoint
     /// </summary>
     public double NoiseFigureOn(BandDef band) => !PreampOn(band) ? NoiseFigureDb
         : Physics.SkyAntennaRule.NoiseFigureDb(Radio.Props.noiseFigureDb, FeedLossDb(band) + MatchLossOn(band) + ReceiveThroughAmplifiersDb,
-            Physics.SkyAntennaRule.GroundKelvin, AntennaPreampDb, RadioRulesDef.Current.antennaPreampNoiseFigureDb);
+            Physics.SkyAntennaRule.GroundKelvin, AntennaPreampDb, PreampNoiseFigureDb);
 
     /// <summary>What the antenna's match adds to the cable's loss on a band, in dB (Radio 0.97.0).</summary>
     public float MatchLossOn(BandDef band) => MatchLossByBand != null && MatchLossByBand.TryGetValue(band, out var loss) ? loss : 0f;
@@ -321,7 +345,8 @@ public sealed class RadioEndpoint
             // One that looks up and cannot (no power, a roof over it) hears the sky by its sides, as it hears along the ground.
             SkyShape = !antenna.Props.LooksUp ? Physics.SkyShape.Upright
                 : skyGain != null && antenna.Props.skyEdgeLossDb > 0 ? Physics.SkyShape.Domed : Physics.SkyShape.Even,
-            AntennaPreampDb = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.AntennaPreampDb, 0f),
+            AntennaPreampDb = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.AntennaPreampDb, 0f), PreampNoiseFigureDb = PreampFigureOf(antenna.parent),
+            ArrayDbi = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.ArrayDbi, 0f), ArrayNullDb = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.ArrayNullDb, 0f),
         };
     }
 

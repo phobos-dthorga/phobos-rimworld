@@ -51,6 +51,24 @@
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeAntennaPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyAntennaPreamp</texPath>
+            <drawSize>(1.3,1.95)</drawSize>
+            <drawOffset>(0,0,0.55)</drawOffset>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeCooledPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyAntennaCooler</texPath>
+            <drawSize>(1.3,1.95)</drawSize>
+            <drawOffset>(0,0,0.55)</drawOffset>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
@@ -92,6 +110,24 @@
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeAntennaPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyAntennaLargePreamp</texPath>
+            <drawSize>(1.9,2.85)</drawSize>
+            <drawOffset>(0,0,0.85)</drawOffset>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeCooledPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyAntennaLargeCooler</texPath>
+            <drawSize>(1.9,2.85)</drawSize>
+            <drawOffset>(0,0,0.85)</drawOffset>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- The stand is the building's picture and the beams are drawn over it, turned and foreshortened each frame while on screen (CompSkyMount). -->
@@ -158,6 +194,22 @@
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeAntennaPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamPreamp</texPath>
+            <drawSize>(2,2)</drawSize>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeCooledPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamCooler</texPath>
+            <drawSize>(2,2)</drawSize>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
@@ -224,6 +276,22 @@
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeAntennaPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamHeavyPreamp</texPath>
+            <drawSize>(3,3)</drawSize>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeCooledPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamHeavyCooler</texPath>
+            <drawSize>(3,3)</drawSize>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!--
@@ -342,6 +410,22 @@
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeAntennaPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishPreamp</texPath>
+            <drawSize>(3,3)</drawSize>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeCooledPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishCooler</texPath>
+            <drawSize>(3,3)</drawSize>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
@@ -460,6 +544,22 @@
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeAntennaPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishPreamp</texPath>
+            <drawSize>(3,3)</drawSize>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeCooledPreamp</li></with>
+            <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishCooler</texPath>
+            <drawSize>(3,3)</drawSize>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
@@ -484,6 +584,35 @@
     <figures>
       <!-- 20 dB of gain and the rules' 1 dB noise figure, authored as a good one's (Phobos.Radio.Services.RadioUpgrades.AntennaPreampDb). -->
       <li><name>antennaPreampDb</name><value>20</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU11 (Radio 0.194.0; docs/development/radio-upgrades-review.md): 0.8 dB off the preamplifier's 1 dB leaves 0.2, some 14 K, as cooled ones of that band have
+       [authored, unverified]. What it is worth is the sums' (FarFutureRuleTests): about 2.2 dB on 70 cm toward a quiet sky, 0.6 dB on 2 m. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeCooledPreamp</defName>
+    <label>preamplifier cooler</label>
+    <description>A small cryogenic cooler round the antenna's preamplifier, which then adds hardly any noise of its own. Toward a quiet sky on 70 cm it hears about two decibels more; on 2 m the sky itself is the louder, and it is hardly worth having. The cooler draws 80 W up the coax from the station.</description>
+    <buildings>
+      <li>PhobosRadio_SkyAntenna</li>
+      <li>PhobosRadio_SkyAntennaLarge</li>
+      <li>PhobosRadio_TrackingBeam</li>
+      <li>PhobosRadio_TrackingBeamHeavy</li>
+      <li>PhobosRadio_SatelliteDish</li>
+      <li>PhobosRadio_BounceArray</li>
+    </buildings>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <work>2500</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_Superconducting</researchPrerequisite>
+    <prerequisite>PhobosRadio_UpgradeAntennaPreamp</prerequisite>
+    <figures>
+      <li><name>preampCoolingDb</name><value>0.8</value></li>
+      <li><name>extraWatts</name><value>80</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 </Defs>

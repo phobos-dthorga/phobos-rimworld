@@ -30,7 +30,7 @@ public static class RadioNews
         if (!fi.def.Worker.CanFireNow(fi.parms)) return false;
         if (WarningAlly(map) is not { } ally) return false;
         // Radio 0.73.0 (RN4b; docs/development/radio-life-on-the-air.md): an ally's warning is heard only if someone listens; one nobody hears is missed (logged), and the raid comes as the game sends it.
-        if (RadioWatch.Hear(map, ally.Faction.Name, "PhobosRadioWatch_WhatRaid".Translate().Resolve(), "raid warning") == null) return false;
+        if (RadioWatch.Hear(map, ally.Faction.Name, "PhobosRadioWatch_WhatRaid".Translate().Resolve(), "raid warning", matters: true) == null) return false;
         int delay = Mathf.RoundToInt(RadioRulesDef.Current.radioRaidWarningHours * GenDate.TicksPerHour);
         // Queued, it fires through the storyteller again, then as any raid does; RetryDurationTicks as the game queues its own.
         int fireTick = Find.TickManager.TicksGame + delay;

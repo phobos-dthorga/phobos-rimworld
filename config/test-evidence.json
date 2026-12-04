@@ -124,6 +124,23 @@
       "a raid held": [{"key": "radio.passive-radar", "variant": "raid"}]
     }},
     "1401": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeRadarMovingTarget"}],
+    "1451": {"parts": {
+      "the array on the mast": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeAdaptiveArray"}],
+      "a cooler on an antenna for the sky": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeCooledPreamp"}],
+      "cold coils": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeColdCoils"}],
+      "a laser": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeDishLaser"}]
+    }},
+    "1452": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeAntennaPreamp"}],
+    "1454": [{"key": "radio.adaptive-array", "expect": {"gainDbi": "> 9"}}],
+    "1457": {"parts": {
+      "on light": [{"key": "radio.laser-link", "variant": "on", "expect": {"megabits": "> 600"}}],
+      "back to the radio in bad weather or smoke": [{"key": "radio.laser-link", "variant": "back to the radio"}]
+    }},
+    "1458": {"parts": {
+      "a call answered, and nobody woken": [{"key": "radio.watch-heard", "variant": "operator"}],
+      "somebody woken for danger": [{"key": "radio.watch-heard", "variant": "operator woke"}]
+    }},
+    "1460": ["radio.kettle"],
     "1371": [{"key": "framework.radioisotope.cracked", "variant": "cell", "expect": {"cells": "> 0"}}],
     "1295": [{"key": "framework.radioisotope.dose"}],
     "1263": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeLinkBeam"}],

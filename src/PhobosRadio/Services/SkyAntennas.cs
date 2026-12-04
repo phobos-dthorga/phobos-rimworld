@@ -61,7 +61,7 @@ public static class SkyAntennas
         // With a preamplifier at the antenna the desk's own adds nothing, so its radio's figure as built is taken.
         // The side of an end with a preamplifier at its antenna already leaves the cable out, so the cable is counted from its parts.
         double cable = side.FeedLossDb + end.ReceiveThroughAmplifiersDb, receiver = end.AntennaPreampDb > 0 ? end.Radio.Props.noiseFigureDb : end.NoiseFigureTowardSkyDb;
-        double figure = SkyAntennaRule.NoiseFigureDb(receiver, cable, kelvin, end.AntennaPreampDb, rules.antennaPreampNoiseFigureDb);
+        double figure = SkyAntennaRule.NoiseFigureDb(receiver, cable, kelvin, end.AntennaPreampDb, end.PreampNoiseFigureDb);
         // The figure is then stated at the antenna: what arrives is not weakened by the cable as well. Sending is.
         return (end.AntennaPreampDb > 0 ? toward with { ReceiveOnlyLossDb = -side.FeedLossDb } : toward, figure);
     }

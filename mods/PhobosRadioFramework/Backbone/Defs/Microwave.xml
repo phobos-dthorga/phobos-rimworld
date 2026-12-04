@@ -29,6 +29,20 @@
     <researchViewY>4.00</researchViewY>
   </ResearchProjectDef>
 
+  <ResearchProjectDef>
+    <defName>PhobosRadio_LaserLinks</defName>
+    <label>laser links</label>
+    <description>A beam of light in place of a beam of radio, aimed to a hair and held there. Nothing carries data faster through air, for as long as the air is clear. Unlocks the laser for the microwave dishes.</description>
+    <baseCost>4000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_Microwave</li>
+      <li>AdvancedFabrication</li>
+    </prerequisites>
+    <researchViewX>15.00</researchViewX>
+    <researchViewY>4.00</researchViewY>
+  </ResearchProjectDef>
+
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_Microwave6</defName>
     <label>6 GHz</label>
@@ -309,6 +323,7 @@
         <diameterMetres>0.6</diameterMetres>
         <heightMetres>6</heightMetres>
         <headTexPath>Phobos/Radio/Things/Microwave/DishHead</headTexPath>
+        <laserTexPath>Phobos/Radio/Things/Microwave/DishLaser</laserTexPath>
         <headDrawSize>(1.9,1.9)</headDrawSize>
         <headOffset>(0,0,0.04)</headOffset>
         <towerHeadOffset>(0,0,4.484)</towerHeadOffset>
@@ -374,6 +389,7 @@
         <diameterMetres>1.2</diameterMetres>
         <heightMetres>8</heightMetres>
         <headTexPath>Phobos/Radio/Things/Microwave/DishHead</headTexPath>
+        <laserTexPath>Phobos/Radio/Things/Microwave/DishLaser</laserTexPath>
         <headDrawSize>(2.8,2.8)</headDrawSize>
         <headOffset>(0,0,0.13)</headOffset>
         <towerHeadOffset>(0,0,4.484)</towerHeadOffset>
@@ -443,6 +459,29 @@
     <researchPrerequisite>PhobosRadio_HighPowerAmplifiers</researchPrerequisite>
     <figures>
       <li><name>scatterSet</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU14 (Radio 0.194.0): the sums are ITU-R P.1814-1's (Phobos.Radio.Physics.LaserRule); the laser's own figures are the rules Def's. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeDishLaser</defName>
+    <label>laser head</label>
+    <description>A laser and its telescope on the dish's head, beside its radio. With one at both ends of a link, the link runs on light while the two see each other through clear air: ten gigabits a second, some thirty times the fastest microwave band. Rain, snow, fog, blown sand and smoke stop light, and the link goes back to its radio by itself until they clear. It draws 60 W, and goes with the dish to a relay mast or a relay post.</description>
+    <buildings>
+      <li>PhobosRadio_MicrowaveDish</li>
+      <li>PhobosRadio_MicrowaveDishLarge</li>
+    </buildings>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <work>3500</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LaserLinks</researchPrerequisite>
+    <figures>
+      <li><name>laserHead</name><value>1</value></li>
+      <li><name>extraWatts</name><value>60</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 </Defs>

@@ -21,7 +21,8 @@ public enum DipoleShape
 
 /// <summary>What a wire antenna's upgrades add to its picture (Radio 0.167.0): spokes at a shortened dipole's wire ends, wires laid on the ground beneath it,
 /// a feed line run as an upright to a tuner and its radials, more radials under an inverted L, and a long wire's counterpoise.</summary>
-public readonly record struct DipoleExtras(bool Hats = false, bool Reflector = false, bool UprightFeed = false, bool Radials = false, bool Counterpoise = false);
+public readonly record struct DipoleExtras(bool Hats = false, bool Reflector = false, bool UprightFeed = false, bool Radials = false, bool Counterpoise = false,
+    bool Cooler = false);
 
 /// <summary>One piece of a dipole's picture: which part, its centre and size in cells from the building's centre (x east, z north), its
 /// turn in degrees anticlockwise, and its order (higher drawn over lower).</summary>
@@ -40,6 +41,8 @@ public static class DipoleLayout
     public const double TowerFoot = 0.97;
     public const double WireCells = 0.05;
     public const double CoaxCells = 0.04;
+    /// <summary>How wide and high the cold coils' cooler is drawn (Radio 0.194.0), in cells.</summary>
+    public const double CoolerCells = 0.5;
     /// <summary>How much lower each fan wire's end hangs than the last, as a share of the mast picture's height (authored), and the least
     /// height of a fan wire's end above the ground, in cells.</summary>
     public const double FanDropShare = 0.12, FanLeastHeight = 0.4;
@@ -217,6 +220,12 @@ public static class DipoleLayout
         {
             On("coil", coil, wire, 0.3, 4);
             On("coil", coil, wire, 0.7, 4);
+            // Radio 0.194.0: the coils' cooler stands where the coax comes down, and a thin line of its own goes up beside it.
+            if (extras.Cooler)
+            {
+                pieces.Add(Segment("coax", (mid.x + 0.08, mid.z), (centre.x + 0.12, centre.z), CoaxCells, 1));
+                pieces.Add(new DipolePiece("cooler", centre.x + 0.22, centre.z + 0.05, CoolerCells, CoolerCells, 0, 5));
+            }
             // Radio 0.167.0: four spokes round each end of the wire, just in from its insulator.
             if (extras.Hats)
             {

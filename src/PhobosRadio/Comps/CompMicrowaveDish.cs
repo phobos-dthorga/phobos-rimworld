@@ -24,6 +24,8 @@ public class CompProperties_MicrowaveDish : CompProperties
     /// <summary>The turning head's picture, drawn over the mount; none draws nothing. It faces north as drawn.</summary>
     public string? headTexPath;
     public Vector2 headDrawSize = new(2f, 2f);
+    /// <summary>The laser beside the head (Radio 0.194.0), drawn over the head's picture at the same size and turning with it.</summary>
+    public string? laserTexPath;
     /// <summary>Where the head turns, from the dish's centre, in cells.</summary>
     public Vector3 headOffset = Vector3.zero;
     /// <summary>Where the head turns once it stands on a taller tower (Radio 0.187.0), from the dish's centre, in cells.</summary>
@@ -53,7 +55,7 @@ public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgrad
 
     CompPowerTrader? power;
     bool roofed;
-    Material? headMat;
+    Material? headMat, laserMat;
     readonly TurningPart turning = new();
 
     public CompProperties_MicrowaveDish Props => (CompProperties_MicrowaveDish)props;
@@ -83,11 +85,12 @@ public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgrad
         LookAtPower();
     }
 
-    /// <summary>A troposcatter set asks for its power for as long as a link is set to its band, whether or not anything crosses.</summary>
+    /// <summary>A troposcatter set asks for its power for as long as a link is set to its band, whether or not anything crosses; a laser for as long as it is fitted.</summary>
     void LookAtPower()
     {
         if (power is not { PowerOn: true }) return;
-        float output = -power.Props.PowerConsumption - (Backbone.LinkOf(parent)?.band is { scatter: true } ? Props.scatterDrawWatts : 0f);
+        float output = -power.Props.PowerConsumption - (Backbone.LinkOf(parent)?.band is { scatter: true } ? Props.scatterDrawWatts : 0f)
+            - RadioUpgrades.Figure(parent, RadioUpgrades.ExtraWatts, 0f);
         if (power.PowerOutput != output) power.PowerOutput = output;
     }
 
@@ -122,11 +125,23 @@ public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgrad
         headMat ??= MaterialPool.MatFrom(Props.headTexPath, ShaderDatabase.Cutout);
         // A free dish rests where its own number says, so a row of them does not stand in step.
         float shown = Bearing is { } wanted ? turning.Follow(parent, wanted, TurnDegreesPerTick) : turning.Rest(parent.thingIDNumber * 37f);
-        bool tower = OnTower(UpgradeView.Now(parent));
+        UpgradeView view = UpgradeView.Now(parent);
+        bool tower = OnTower(view);
         Vector3 pos = parent.DrawPos + (tower ? Props.towerHeadOffset : Props.headOffset);
         pos.y = tower ? AltitudeLayer.MetaOverlays.AltitudeFor() - 0.01f : AltitudeLayer.BuildingOnTop.AltitudeFor();
-        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.AngleAxis(shown, Vector3.up), new Vector3(Props.headDrawSize.x, 1f, Props.headDrawSize.y)), headMat, 0);
+        Draw(headMat);
+        if (LaserOn(view) is { } laser)
+        {
+            pos.y += 0.005f;
+            Draw(laser);
+        }
+        void Draw(Material picture) => Graphics.DrawMesh(MeshPool.plane10,
+            Matrix4x4.TRS(pos, Quaternion.AngleAxis(shown, Vector3.up), new Vector3(Props.headDrawSize.x, 1f, Props.headDrawSize.y)), picture, 0);
     }
+
+    /// <summary>The laser's picture with a set of upgrades, or null without one.</summary>
+    Material? LaserOn(UpgradeView view) => Props.laserTexPath.NullOrEmpty() || view.Figure(RadioUpgrades.LaserHead, 0f) < 1f ? null
+        : laserMat ??= MaterialPool.MatFrom(Props.laserTexPath, ShaderDatabase.Cutout);
 
     bool OnTower(UpgradeView view) => view.Figure(RadioUpgrades.HeightMetres, Props.heightMetres) > Props.heightMetres;
 
@@ -137,6 +152,7 @@ public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgrad
         headMat ??= MaterialPool.MatFrom(Props.headTexPath, ShaderDatabase.Cutout);
         Vector3 at = OnTower(view) ? Props.towerHeadOffset : Props.headOffset;
         pieces.Add(new UpgradePiece(headMat.mainTexture, new Vector2(at.x, at.z), Props.headDrawSize, 0f, Color.white));
+        if (LaserOn(view) is { } laser) pieces.Add(new UpgradePiece(laser.mainTexture, new Vector2(at.x, at.z), Props.headDrawSize, 0f, Color.white));
         return false;
     }
 

@@ -332,7 +332,8 @@ public static class RadioDebugActions
         RadioWatchState state = RadioWatch.Of(Find.CurrentMap, fresh: true);
         Log.Message($"[PhobosRadio] Radio watch: station {state.HasStation}; at desks [{string.Join(", ", state.AtDesks.ConvertAll(p => p.LabelShort))}]; " +
             $"on hand-helds [{string.Join(", ", state.OnHandhelds.ConvertAll(p => p.LabelShort))}]; on watch [{string.Join(", ", state.Watchers.ConvertAll(p => p.LabelShort))}]; " +
-            $"selective call {(state.SelectiveCallStation?.LabelShort ?? "none")}, would wake {(state.OnCall?.LabelShort ?? "nobody")}.");
+            $"selective call {(state.SelectiveCallStation?.LabelShort ?? "none")}, would wake {(state.OnCall?.LabelShort ?? "nobody")}; " +
+            $"subpersona {(state.Operator?.LabelShort ?? "none")}, up {(state.Up?.LabelShort ?? "nobody")}, what it hears reaches {(state.Reached?.LabelShort ?? "nobody")}.");
     }
 
     /// <summary>Radio 0.73.0 (RN5): the standing order to ask a trader in, now rather than at its hour, for testing; says why when it does not.</summary>

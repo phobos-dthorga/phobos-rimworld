@@ -29,7 +29,7 @@ public static class RadioRegion
         var rules = RadioRulesDef.Current;
         foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
         {
-            if (RadioWatch.Of(map, fresh: true).FirstListener is not { } listener) continue;
+            if (RadioWatch.Reaches(map) is not { } listener) continue;
             IReadOnlyList<FactionDoctorLink> reach = RadioDiplomacy.InReach(map);
             var helps = reach.Where(link => WordOfMouth.Friendly(link.Faction) && !RadioRunners.WaitingFor(link.Faction)).ToList();
             var traders = reach.Where(link => !link.Faction.HostileTo(Faction.OfPlayer) && link.Faction.def.caravanTraderKinds.Any(kind => kind.requestable)).ToList();

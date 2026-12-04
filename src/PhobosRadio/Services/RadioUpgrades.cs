@@ -88,6 +88,20 @@ public static class RadioUpgrades
     /// <summary>The gain of a preamplifier at an antenna that looks up, in dB (Radio 0.155.0, SG3): what arrives is boosted before the cable weakens it. Its
     /// noise figure is the rules' <see cref="RadioRulesDef.antennaPreampNoiseFigureDb"/>.</summary>
     public const string AntennaPreampDb = "antennaPreampDb";
+    /// <summary>How much of an antenna preamplifier's own noise figure a cooler takes off, in dB (Radio 0.194.0, RU11).</summary>
+    public const string PreampCoolingDb = "preampCoolingDb";
+    /// <summary>1 when a shortened dipole's coils are superconducting (Radio 0.194.0, RU8): they lose nothing, so hats at the wire's ends have nothing to save.</summary>
+    public const string ColdCoils = "coldCoils";
+    /// <summary>An adaptive array round a mast (Radio 0.194.0, RU3): the gain of the beam it forms on each caller, in dBi, and how far down it turns the loudest noise,
+    /// in dB (<see cref="RadioEndpoint.ArrayOn"/>).</summary>
+    public const string ArrayDbi = "arrayDbi", ArrayNullDb = "arrayNullDb";
+    /// <summary>1 when a microwave dish has a laser beside it (Radio 0.194.0, RU14; <see cref="BackboneLight"/>).</summary>
+    public const string LaserHead = "laserHead";
+    /// <summary>1 when a station keeps radio watch by itself (Radio 0.194.0, RU22; <see cref="RadioWatch"/>).</summary>
+    public const string SubpersonaOperator = "subpersonaOperator";
+    /// <summary>What a fitted upgrade draws, in watts, for as long as it is fitted (Radio 0.194.0): from a station or a dish itself, or up the coax from the station for
+    /// one at an antenna (<see cref="FeedlineService.CoaxWatts"/>).</summary>
+    public const string ExtraWatts = "extraWatts";
     /// <summary>
     /// What each band a fan dipole's extra wires add gives up against a dipole of its own, in dB (Radio 0.88.0; docs/development/
     /// radio-hf-upgrades.md): the wires' interaction, authored at 0.5 dB.

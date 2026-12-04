@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The far future (Radio 0.194.0; docs/development/radio-upgrades-review.md, slice 6: RU3, RU8, RU11 and RU22; the owner's card of 3 Dec 2026, "behind spacer
+       research of their own"). The cooled preamplifier is with the sky antennas (SkyGear) and the laser with the dishes (Backbone). What an upgrade draws
+       (extraWatts) comes from the station itself, or up the coax from it for one at an antenna (Phobos.Radio.Services.FeedlineService.CoaxWatts). Costs, work,
+       skills, research and watts are authored. -->
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_Superconducting</defName>
+    <label>superconducting radio</label>
+    <description>Coils and amplifiers kept so cold that metal stops resisting. A short antenna then loses nothing in its coils, and a receiver adds almost no noise of its own. Unlocks superconducting coils for the shortened dipoles, and a cooler for the preamplifier at a sky antenna.</description>
+    <baseCost>4000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_HfRadio</li>
+      <li>AdvancedFabrication</li>
+    </prerequisites>
+    <researchViewX>15.00</researchViewX>
+    <researchViewY>5.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_AdaptiveArrays</defName>
+    <label>adaptive arrays</label>
+    <description>A ring of small antennas and a computer that weighs what each one hears. Together they form a beam on whoever is talking and turn a deaf side to whatever is loudest. Unlocks the adaptive array for the mast antenna.</description>
+    <baseCost>4000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_SoftwareRadio</li>
+      <li>AdvancedFabrication</li>
+    </prerequisites>
+    <researchViewX>13.00</researchViewX>
+    <researchViewY>2.40</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_SubpersonaOperators</defName>
+    <label>subpersona operators</label>
+    <description>A small machine mind, far short of a persona, that can do one job for ever without growing tired of it: sit at a radio and listen. Unlocks the subpersona operator for the stations.</description>
+    <baseCost>5000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_AdaptiveArrays</li>
+    </prerequisites>
+    <researchViewX>14.00</researchViewX>
+    <researchViewY>2.40</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- RU8. A short dipole that loses nothing has 1.76 dBi against a full-size one's 2.15 [textbook]; 1.8 here. Coils wound of superconductor are so narrow in band
+       that a real one would be retuned as it moved; left out [simplification]. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeColdCoils</defName>
+    <label>superconducting coils</label>
+    <description>Its two coils wound again in superconductor and sealed in flasks, with a small cooler at the antenna's foot. They turn none of the signal to heat, so the short wire is as good as a full-size dipole. Capacity hats then add nothing. The cooler draws 80 W up the coax from the station.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole160Short</li>
+      <li>PhobosRadio_Dipole80Short</li>
+      <li>PhobosRadio_Dipole40Short</li>
+      <li>PhobosRadio_Dipole20Short</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <Gold>10</Gold>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <work>4000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_Superconducting</researchPrerequisite>
+    <figures>
+      <li><name>gainDbi</name><value>1.8</value></li>
+      <li><name>coldCoils</name><value>1</value></li>
+      <li><name>extraWatts</name><value>80</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU3. Eight elements gain at most 9 dB over one of them (10 log 8) [textbook]; with an element's own 2 dBi and what the computer loses, 10 dBi. The null is
+       shallower than real ones reach [authored]. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeAdaptiveArray</defName>
+    <label>adaptive array</label>
+    <description>A ring of eight small antennas round the mast, and a computer that adds them up. On 2 m and 70 cm it points a beam at everyone it talks to, whichever way they are, and turns a deaf side to the loudest noise: the colony's machines and any jammer are a tenth as strong. Toward satellites the mast is as it was. It draws 150 W up the coax from the station.</description>
+    <buildings>
+      <li>PhobosRadio_Mast</li>
+    </buildings>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <work>8000</work>
+    <constructionSkill>10</constructionSkill>
+    <researchPrerequisite>PhobosRadio_AdaptiveArrays</researchPrerequisite>
+    <figures>
+      <li><name>arrayDbi</name><value>10</value></li>
+      <li><name>arrayNullDb</name><value>10</value></li>
+      <li><name>extraWatts</name><value>150</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU22. Inside the station's case, so nothing new shows on it. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeSubpersonaOperator</defName>
+    <label>subpersona operator</label>
+    <description>A small machine mind inside the set that keeps radio watch by itself, day and night. It answers calls, writes them in the log and leaves word of them, or tells whoever is up. It wakes somebody only for raiders, other danger on its way, or a colonist calling for help. Nobody need sit at the desk any more, except in a fight; you can still send someone. What takes a person, such as a chat, a picture or a strange signal, still waits for one who listens. It draws 60 W.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <work>5000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_SubpersonaOperators</researchPrerequisite>
+    <figures>
+      <li><name>subpersonaOperator</name><value>1</value></li>
+      <li><name>extraWatts</name><value>60</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

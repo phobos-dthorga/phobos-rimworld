@@ -101,13 +101,15 @@ public class Building_PhobosDipole : Building, IPhobosUpgradePicture
         Texture tex = mast.mainTexture;
         double mastWidth = tex == null ? mastCells / 3 : mastCells * tex.width / tex.height;
         int length = def.size.x;
-        Material feed = Mat("HfFeed"), coil = Mat("HfCoil"), insulator = Mat("HfInsulator"), peg = Mat("HfPeg"), tuner = Mat("HfAutoTuner");
+        // Radio 0.194.0 (RU8): superconducting coils in their flasks, and the cooler at the antenna's foot.
+        bool cold = view.Figure(RadioUpgrades.ColdCoils, 0f) >= 1f;
+        Material feed = Mat("HfFeed"), coil = Mat(cold ? "HfColdCoil" : "HfCoil"), insulator = Mat("HfInsulator"), peg = Mat("HfPeg"), tuner = Mat("HfAutoTuner");
         double foot = kind == 2 ? DipoleLayout.TowerFoot : DipoleLayout.Foot;
         bool upright = this.TryGetComp<CompAntenna>() is { } antenna && AntennaFigures.With(antenna, view).FedUpright;
         bool more = view.Figure(RadioUpgrades.GainAddedDb, 0f) > 0f;
         var extras = new DipoleExtras(Hats: more && ext.shape == DipoleShape.Short, Reflector: view.Figure(RadioUpgrades.ReflectorWires, 0f) >= 1f, UprightFeed: upright,
-            Radials: more && ext.shape == DipoleShape.InvertedL, Counterpoise: more && ext.shape == DipoleShape.LongWire);
-        List<DipolePiece> pieces = DipoleLayout.Pieces(ext.shape, length, mastCells, mastWidth, foot, Rotation.IsHorizontal, SizeOf(feed, 0.32), SizeOf(coil, 0.42),
+            Radials: more && ext.shape == DipoleShape.InvertedL, Counterpoise: more && ext.shape == DipoleShape.LongWire, Cooler: cold && ext.shape == DipoleShape.Short);
+        List<DipolePiece> pieces = DipoleLayout.Pieces(ext.shape, length, mastCells, mastWidth, foot, Rotation.IsHorizontal, SizeOf(feed, 0.32), SizeOf(coil, cold ? 0.62 : 0.42),
             SizeOf(insulator, 0.26), TallAs(peg, 0.32), FanLengths(length, view),
             upright || ext.shape is DipoleShape.LongWire or DipoleShape.InvertedL ? TallAs(tuner, TunerCells) : null, extras);
         var drawn = new List<Drawn>(pieces.Count);
@@ -121,6 +123,7 @@ public class Building_PhobosDipole : Building, IPhobosUpgradePicture
                 "insulator" => (insulator, Color.white),
                 "peg" => (peg, Color.white),
                 "tuner" => (tuner, Color.white),
+                "cooler" => (Mat("HfCooler"), Color.white),
                 "coax" => (Tinted("coax", Coax), Coax),
                 "ground" => (Tinted("ground", Copper), Copper),
                 _ => (Tinted("wireDark", WireDark), WireDark),

@@ -100,7 +100,7 @@ public static class RadioRollCall
     {
         RadioWatchState state = RadioWatch.Of(map, fresh: true);
         if (!state.HasStation) return "PhobosRadioRollCall_NoStation".Translate().Resolve();
-        Pawn? op = state.FirstListener;
+        Pawn? op = state.Reached;
         List<FactionDoctorLink> allies = RadioDiplomacy.InReach(map).Where(link => link.Faction.PlayerRelationKind == FactionRelationKind.Ally).ToList();
         if (op == null)
         {
@@ -254,7 +254,7 @@ public static class RadioForewarnings
         float hours = NetworkRule.AheadHours(warners, def.firstHours, def.perMoreHours, def.mostHours);
         if (hours <= 0f) return false;
         string what = fi.def.label;
-        if (RadioWatch.Hear(map, who, what, "forewarning " + def.defName) is not { } listener) return false;
+        if (RadioWatch.Hear(map, who, what, "forewarning " + def.defName, matters: true) is not { } listener) return false;
         int delay = Mathf.RoundToInt(hours * GenDate.TicksPerHour);
         Find.Storyteller.incidentQueue.Add(fi.def, Find.TickManager.TicksGame + delay, fi.parms, GenDate.TicksPerDay);
         string text = def.letterText.Formatted(who.Named("WHO"), what.Named("WHAT"), delay.ToStringTicksToPeriod().Named("TIME"),
@@ -319,7 +319,7 @@ public static class RadioOverheardRaiders
             if (LinkBudgetService.EvaluateWorld(station, net, rules) is { } link && link.Outcome > best) best = link.Outcome;
         if (!NetworkRule.Heard(best)) return false;
         // Nobody on watch: nobody heard, and nothing is logged; the raid comes as the game sends it.
-        if (RadioWatch.Of(map, fresh: true).FirstListener is not { } listener) return false;
+        if (RadioWatch.Reaches(map, matters: true) is not { } listener) return false;
 
         int delay = Mathf.RoundToInt(rules.overheardRaidHours * GenDate.TicksPerHour);
         int fireTick = Find.TickManager.TicksGame + delay;

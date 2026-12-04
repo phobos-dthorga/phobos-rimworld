@@ -194,7 +194,10 @@ public class CompRadio : ThingComp
     public float TransmitDrawWatts => Props.transmitPowerWatts / Mode.transmitEfficiency * Mode.dutyCycle;
 
     /// <summary>The most a station ever draws, in watts (Radio 0.186.0): what it stands by on, and what sending takes.</summary>
-    public float MostDrawWatts => (parent.TryGetComp<CompPowerTrader>()?.props is CompProperties_Power own ? own.PowerConsumption : 0f) + TransmitDrawWatts;
+    public float MostDrawWatts => (parent.TryGetComp<CompPowerTrader>()?.props is CompProperties_Power own ? own.PowerConsumption : 0f) + TransmitDrawWatts + FittedWatts;
+
+    /// <summary>What is fitted to it, and at its antennas, draws all the time, in watts (Radio 0.194.0): looked at on its rare tick.</summary>
+    float FittedWatts { get; set; }
 
     public float WasteHeatWatts => (Props.transmitPowerWatts / Mode.transmitEfficiency - Props.transmitPowerWatts) * Mode.dutyCycle;
 
@@ -218,7 +221,8 @@ public class CompRadio : ThingComp
         if (powerComp != null)
         {
             var basePower = ((CompProperties_Power)powerComp.props).PowerConsumption;
-            var draw = basePower + (inUse ? TransmitDrawWatts : 0f);
+            FittedWatts = Services.RadioUpgrades.Figure(parent, Services.RadioUpgrades.ExtraWatts, 0f) + Services.FeedlineService.CoaxWatts(this);
+            var draw = basePower + (inUse ? TransmitDrawWatts : 0f) + FittedWatts;
             // Radio 0.87.0 (docs/development/radio-hf-upgrades.md): its standby battery carries that draw while the grid is down, and its
             // charger adds to the draw while the grid is up. Written only when it changes.
             var battery = Phobos.Framework.Power.CompPhobosStandbyBattery.For(parent);
@@ -394,6 +398,13 @@ public class CompRadio : ThingComp
         {
             sb.AppendLine();
             sb.Append(passive);
+        }
+        // Radio 0.194.0: data for hours on end, which would cook a real set. Nothing comes of it but tea.
+        if (DataChannels.KettleOn(parent))
+        {
+            sb.AppendLine();
+            sb.Append("PhobosRadio_KettleOn".Translate());
+            if (Seen.Wants("radio.kettle", parent)) Seen.Note("radio.kettle", parent);
         }
         // Radio 0.97.0: the SWR meter, for a set with a tuner of its own (the HF station).
         if (Services.RadioTuner.MeterText(this) is { } meter)

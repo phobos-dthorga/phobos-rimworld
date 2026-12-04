@@ -6,7 +6,8 @@ cures; [as built](#slice-1-as-built-radio-01640); rows 1093 to 1096, not yet tes
 rows 1105 to 1111, not yet tested). **Slice 3 is built in Radio 0.186.0** (RU19 to RU21 and RU25; [as built](#slice-3-as-built-radio-01860); rows 1255 to 1262, not yet tested), on the owner's
 word of 4 Dec 2026, "Yes please, start on slice 3 and 4". **Slice 4 is built in Radio 0.187.0** (RU2, RU12 and RU13; [as built](#slice-4-as-built-radio-01870); rows 1263 to 1270, not yet
 tested). **Slice 5 is built in Radio 0.192.0** (RU23, RU26 to RU29 and RU31; [as built](#slice-5-as-built-radio-01920); rows 1391 to 1401, not yet tested), on the owner's word of
-4 Dec 2026, "Yes please, start on radio upgrades slice 5". Slice 6 is not built, and waits for the owner's word.
+4 Dec 2026, "Yes please, start on radio upgrades slice 5". **Slice 6 is built in Radio 0.194.0** (RU3, RU8, RU11, RU14 and RU22; [as built](#slice-6-as-built-radio-01940);
+rows 1451 to 1461, not yet tested), on the owner's word of the same day, "start on slice 6 as well". Left: a record for RU30, RU24 (later, if at all), and the carried gear RU32 to RU34, which waits for pictures.
 
 **The owner's request**, 3 Dec 2026, on the offer of a noise canceller: "Yes, that would be a good station upgrade though, let's use this opportunity to reassess all upgrades,
 for stations, antennae, RADARs, and what other things remain. I feel for some objects, antennae especially, the upgrades available are not suitable for some in particular and
@@ -20,7 +21,7 @@ unless it says the page itself was opened; **each figure is read at its source b
 
 ## Read this first
 
-- **Slices 1 to 5 are built, and none of it is tested in game.**
+- **All six slices are built, and none of it is tested in game.**
 - **Every row is chosen, and each slice is built when the owner says so** ([build order](#build-order-a-each-slice-on-the-owners-word)).
 - **An upgrade that would be seen on the building is drawn on it**, and one that is not seen is not offered as if it were (the owner, 3 Dec 2026; a shared rule for every game since the same day, `rules/designs.md` in phobos-modkit). New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
 - **No row puts the player's people or things at risk**, so none needs a setting of its own by the shared rule. Each only adds or helps, except RU17, which changes what a built
@@ -226,7 +227,7 @@ One version a slice, so each can be installed and tested alone.
 | 3, **built** (0.186.0) | RU19, RU20, RU25, then RU21 | Station and amplifier extras: speech processor, diversity, the harmonic filter; the stations' RTG cell, with the RTG's own record |
 | 4, **built** (0.187.0) | RU2, RU12, RU13 (RU10 was built before) | Beams and dishes: the link beam, the dishes' tower and radio, troposcatter |
 | 5, **built** (0.192.0) | RU26 to RU29, RU31, RU23 | Radar: moving-target filter, frequency agility, the watch alarm, the optical tracker, the ready rack, passive radar |
-| 6 | RU3, RU8, RU11, RU14, RU22 | The far future: adaptive array, superconducting coils, cooled preamplifier, laser head, subpersona operator, behind spacer research of their own |
+| 6, **built** (0.194.0) | RU3, RU8, RU11, RU14, RU22 | The far future: adaptive array, superconducting coils, cooled preamplifier, laser head, subpersona operator, behind spacer research of their own |
 | Records first | RU30, the RTG building | The over-the-horizon radar and the RTG generator, each a design record with cards of its own |
 | With pictures | RU32 to RU34 | The carried gear, when its pictures can be paid for and picked |
 
@@ -297,8 +298,7 @@ With D'thorga Framework 0.416.0. Costs and work are authored [A], and so is ever
 - **Pictures**: all put together from our own shipped ones by `assets/phobos-radio/compose_upgrades.py`; nothing was generated.
 - **Cost** [not measured]: the pictures are in the map's mesh; a figure more is read when a link is worked out; the window works its pictures out only while open.
 
-**Still to match, by the same rule** [C]: the preamplifier's box on the sky antennas and tracking beams is named by its upgrade and not drawn. It needs a small picture, and nothing stops it
-going sooner. The radars' taller towers and the larger fire-control radars' phased array were on this list too, and are drawn since slice 5.
+**Nothing is left to match, by the same rule** [C]: the radars' taller towers and the larger fire-control radars' phased array are drawn since slice 5, and the preamplifier's box on the six antennas that look up since slice 6.
 
 ## Slice 3 as built (Radio 0.186.0)
 
@@ -405,3 +405,43 @@ Costs, work and the figures not sourced below are authored [A], for the owner to
 | Passive radar | Radio terminal | 20 steel, 6 components, 1 advanced component | 3,000, 8 | Radar |
 | Optical tracker | The three fire-control radars | 40 steel, 5 components, 1 advanced component | 4,000, 8 | Surface-to-air missiles |
 | Ready rack | The three launchers | 100 steel, 2 components | 3,000, 6 | Surface-to-air missiles |
+
+## Slice 6 as built (Radio 0.194.0)
+
+Costs, work, watts, research and the figures not sourced below are authored [A], for the owner to revise. What shows from outside is drawn on the building by
+`assets/phobos-radio/compose_far_future.py`, by script and from our own pictures; nothing was generated or paid for. The subpersona is inside the case and has no picture.
+
+- **Research**: four spacer projects [A]. *Superconducting radio* (4,000) after HF radio; *adaptive arrays* (4,000) after software radio; *subpersona operators* (5,000) after those; *laser links* (4,000) after microwave links.
+  The first two and the last also want the game's advanced fabrication.
+- **Power** [A]: gear at an antenna draws it **up the coax from the station**, as real masthead preamplifiers do, so no conduit goes to a mast. The first working station on a cable pays [C: `FeedlineService.CoaxWatts`].
+- **RU3, the adaptive array**: a beam of 10 dBi on whoever it talks to, on 2 m and 70 cm, along the ground, and 10 dB less of the colony's noise and of any jammer. Eight elements gain at most 9 dB over one [textbook], so 10 dBi with the
+  element's own is near the most there is; a null of 10 dB is shallow beside real ones [A]. The better of array and antenna counts, as for the link beam. **Left out**: the aviation and marine antennas, and the sky, where the
+  mast is as it was.
+- **RU8, superconducting coils**: 1.8 dBi. A short dipole that loses nothing has 1.76 against a full-size one's 2.15 [textbook]. **Capacity hats then add nothing**, as they only spare the coils' loss. Real ones would be so narrow in band that
+  each change of frequency meant tuning again; left out [simplification].
+- **RU11, the cooled preamplifier**: 0.8 dB off its 1 dB [A]. Toward a quiet sky that is **about 2.2 dB on 70 cm and 0.6 dB on 2 m** [run], as the row guessed. It wants the ordinary antenna preamplifier first.
+- **RU14, the laser head**. The sums are **ITU-R P.1814-1 (September 2025)**, equations 2, 8, 9 and 11 ([the recommendation](https://www.itu.int/rec/R-REC-P.1814-1-202509-I/en), **read**) [C: `LaserRule`]:
+  the beam's spreading, what hangs in the air by how far one sees, and what falls. **It states them for paths up to 5 km**; ours are longer, by the same sums.
+  - *The set* [A]: 1 W at 1,550 nm through 20 cm of glass, spread over a tenth of a milliradian, 9 dB lost besides; 10 Gbit/s, 2.5 or 622 Mbit/s as less light arrives. A real link of both kinds, light with radio behind it, is described at 10 Gbit/s
+    (the abstract of a 2020 SPIE paper, search summary only).
+  - *Light rides on the link and never makes one* [A]. The band behind it decides whether there is a link at all, so weather only slows it. Light needs a clear straight line, where radio bends a little past the horizon.
+  - *The weather* is each end's own map's, read from the game: how far one sees by what the weather does to aim. Where no map is loaded, rain is the one the links already had and fog is a roll by the land's yearly rainfall, a tenth of the time at most [A].
+    Smoke counts round a dish at home.
+  - **Honest finding: the row's other two gains were there already.** Nothing in the game jams a microwave link and no machine noise reaches one, so light adds speed alone: 10 Gbit/s for at most 336 Mbit/s. Little that crosses a link today needs it.
+  - [run] **45 km of clear air carries the full 10 Gbit/s, and light rain or fog over 20 km stops it.** One kilometre in steady rain still runs at full speed.
+- **RU22, the subpersona operator**: every call that reaches the station is heard. It answers what is routine, writes it in the log and leaves word, or tells whoever is up. **It wakes somebody only for raiders, other danger on its way, and a colonist's call for
+  help** [A]. Nobody goes to keep watch by themselves any more, but in a fight; whoever the player sends still does. **What takes a person still takes one** [A]: a chat, a picture, a strange signal, ships' talk, a digital contact.
+- **The kettle** (not a row; the owner, 4 Dec 2026: "Just something harmless and non-consequential beyond a mere mention"). A station that has sent data for an unbroken game hour says: "The set is too hot to touch. Somebody has put the
+  kettle on it." Nothing is saved and nothing comes of it. The duty cycle that would burn a real set out is left out, on the owner's word.
+- **The four questions**: the array **lets** one mast do what a ring of beams would; the subpersona **stops** calls being missed and nights being lost to the watch; light **changes** what a clear day is worth; **the watch roster and whoever slept** notice.
+- **Cost** [not measured]: the array, the coils and the cooler are one figure more where a link is worked out already. A station looks at its cable's upgrades every 250 ticks. A link with two lasers reads the weather at both ends when the links are looked at,
+  and weighs light only when something changed. The subpersona is one figure more at the watch's own look. The pictures are in the map's mesh, but for the laser, which turns with its dish.
+- **Risk**: none to people or things, and no setting. *Rain weakens microwave links* now speaks for light as well: off, the air is taken as dry and clear.
+
+| Upgrade | Fits | Cost | Work and skill | Draws | After |
+| --- | --- | --- | --- | --- | --- |
+| Adaptive array | Mast | 80 steel, 8 components, 3 advanced components | 8,000, 10 | 150 W | Adaptive arrays |
+| Superconducting coils | The four shortened dipoles | 20 steel, 10 gold, 2 advanced components | 4,000, 8 | 80 W | Superconducting radio |
+| Preamplifier cooler | The six antennas that look up | 15 steel, 2 components, 1 advanced component | 2,500, 8 | 80 W | Superconducting radio |
+| Laser head | Both microwave dishes | 15 steel, 3 components, 2 advanced components | 3,500, 8 | 60 W | Laser links |
+| Subpersona operator | Radio desk, terminal, HF station | 10 steel, 4 components, 3 advanced components | 5,000, 8 | 60 W | Subpersona operators |

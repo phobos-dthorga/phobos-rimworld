@@ -207,6 +207,36 @@
             <replaces>true</replaces>
           </li>
           <li>
+            <with><li>PhobosRadio_UpgradeAdaptiveArray</li></with>
+            <without><li>PhobosRadio_UpgradeMastExtension</li></without>
+            <texPath>Phobos/Radio/Things/MastArrayBehind</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,1.07)</drawOffset>
+            <altitude>-0.02</altitude>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeAdaptiveArray</li></with>
+            <without><li>PhobosRadio_UpgradeMastExtension</li></without>
+            <texPath>Phobos/Radio/Things/MastArray</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,1.07)</drawOffset>
+            <altitude>0.025</altitude>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeAdaptiveArray</li><li>PhobosRadio_UpgradeMastExtension</li></with>
+            <texPath>Phobos/Radio/Things/MastArrayBehind</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,2.57)</drawOffset>
+            <altitude>-0.02</altitude>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeAdaptiveArray</li><li>PhobosRadio_UpgradeMastExtension</li></with>
+            <texPath>Phobos/Radio/Things/MastArray</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,2.57)</drawOffset>
+            <altitude>0.025</altitude>
+          </li>
+          <li>
             <with><li>PhobosRadio_UpgradeAviationAntennas</li></with>
             <without><li>PhobosRadio_UpgradeMastExtension</li></without>
             <texPath>Phobos/Radio/Things/MastAviation</texPath>

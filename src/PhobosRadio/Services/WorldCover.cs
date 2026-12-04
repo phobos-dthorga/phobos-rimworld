@@ -445,6 +445,8 @@ public static class WorldCover
         hash = Gen.HashCombineInt(hash, Mathf.RoundToInt(end.End.AntennaGainDbi * 10f));
         hash = Gen.HashCombineInt(hash, Mathf.RoundToInt(end.End.NoiseFigureDb * 10f));
         hash = Gen.HashCombineInt(hash, Mathf.RoundToInt(end.End.AntennaPreampDb * 10f));
+        hash = Gen.HashCombineInt(hash, Mathf.RoundToInt(end.End.PreampNoiseFigureDb * 10f));
+        hash = Gen.HashCombineInt(hash, Mathf.RoundToInt((end.End.ArrayDbi + end.End.ArrayNullDb * 100f) * 10f));
         hash = Gen.HashCombineInt(hash, WorldCoverSite.HasKey(end) ? 1 : 0);
         foreach (BandDef band in end.End.Bands)
             hash = Gen.HashCombineInt(hash, Gen.HashCombineInt(band.shortHash, Mathf.RoundToInt(end.End.FeedLossDb(band) * 10f)));

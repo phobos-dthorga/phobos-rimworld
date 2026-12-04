@@ -12,6 +12,7 @@
 
   <PhobosRadio_SpeedPlain>{SPEED} bit/s</PhobosRadio_SpeedPlain>
   <PhobosRadio_SpeedKilo>{SPEED} kbit/s</PhobosRadio_SpeedKilo>
+  <PhobosRadio_SpeedGiga>{SPEED} Gbit/s</PhobosRadio_SpeedGiga>
   <PhobosRadio_SpeedMega>{SPEED} Mbit/s</PhobosRadio_SpeedMega>
 
   <!-- The link sheets. -->
@@ -36,4 +37,7 @@
   <PhobosRadio_DataRelayFitted>{PLACE} now sends data on.</PhobosRadio_DataRelayFitted>
   <PhobosRadio_DataRelayLine>Sends on speech and data.</PhobosRadio_DataRelayLine>
   <PhobosRadio_DataRelayNone>Sends on speech only. A caravan here can fit a data relay.</PhobosRadio_DataRelayNone>
+
+  <!-- A station that has sent data for hours (0.194.0). Agent-authored; the owner liked the line and asked for it, 4 Dec 2026. Nothing comes of it. -->
+  <PhobosRadio_KettleOn>The set is too hot to touch. Somebody has put the kettle on it.</PhobosRadio_KettleOn>
 </LanguageData>

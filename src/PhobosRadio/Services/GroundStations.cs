@@ -75,7 +75,7 @@ public static class GroundStations
         {
             SkyGainDbi = figures.skyGainDbi, SkyGainByBand = figures.skyGainByBand.Count > 0 ? figures.skyGainByBand : null, SkyEdgeLossDb = figures.skyEdgeLossDb,
             Circular = true, LooksUp = true, SkyShape = figures.skyEdgeLossDb > 0 ? SkyShape.Domed : SkyShape.Even, TracksDoppler = true,
-            AntennaPreampDb = RadioUpgrades.Figure(antenna, RadioUpgrades.AntennaPreampDb, 0f),
+            AntennaPreampDb = RadioUpgrades.Figure(antenna, RadioUpgrades.AntennaPreampDb, 0f), PreampNoiseFigureDb = RadioEndpoint.PreampFigureOf(antenna),
         };
         return new RelayNode(end, place.Tile, place.LabelCap, place, SiteMetres: RelayNode.SiteOf(place.Tile));
     }

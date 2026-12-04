@@ -72,6 +72,21 @@ public static class FeedlineService
         return null;
     }
 
+    /// <summary>
+    /// What gear at a station's antennas draws up its coax, in watts (Radio 0.194.0): a cooler's, an array's computer's. As the cable brings the power, such an antenna
+    /// needs no conduit. Of several stations on one cable the first that works pays for all of it.
+    /// </summary>
+    public static float CoaxWatts(CompRadio station)
+    {
+        if (station.parent.GetComp<CompFeedlinePort>() is not { PipeNet: { } net } port) return 0f;
+        float watts = 0f;
+        foreach (CompAntenna antenna in AntennasOn(port)) watts += RadioUpgrades.Figure(antenna.parent, RadioUpgrades.ExtraWatts, 0f);
+        if (watts <= 0f) return 0f;
+        foreach (var connector in net.connectors)
+            if (connector.parent.TryGetComp<CompRadio>() is { Props.isStation: true } other && (other == station || RadioFlare.Works(other.parent))) return other == station ? watts : 0f;
+        return 0f;
+    }
+
     /// <summary>Whether this amplifier stands in the cable from the station to any antenna on its coax (Radio 0.137.0): the cable is the
     /// shortest way, so an amplifier on a longer loop is never in it. Reads the kept routes.</summary>
     public static bool Carries(CompAmplifier amplifier, CompRadio station)

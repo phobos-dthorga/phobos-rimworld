@@ -27,6 +27,9 @@ Everything is a Def:
   - **A radar of your own**: `towerAntennaOffset` on `CompProperties_Radar` is where its antenna turns once a tower lifts it. A **fire-control radar** has `cameraMetres`, `cameraTexPath`, `cameraDrawSize` and `cameraOffset`; the array's own
     picture is the upgrade's look. A **launcher** has `rackOffsets`, `rackAngle`, `rackMissileDrawSize` and `rackMissilesAPlace`, where the missiles on its rack are drawn. `readyRack` doubles the `fuelCapacity` of that one launcher.
   - **What a passive radar hears** is in the rules Def: `passiveRadarTownWatts`, `passiveRadarTownMastMetres`, `passiveRadarTownTiles`, `passiveRadarTownsMost` and `passiveRadarFarthestMetres`. `radarAlarmQuietTicks` is the least time between two bells.
+- **The far future's upgrades** (0.194.0) are figures too: `arrayDbi` and `arrayNullDb` (a beam on every caller, and how far down noise and jammers go, on an antenna with ordinary VHF or UHF bands), `coldCoils` (1, a shortened dipole; give it `gainDbi` too),
+  `preampCoolingDb` (off an antenna preamplifier's noise figure), `laserHead` (1, a microwave dish), `subpersonaOperator` (1, a station), and **`extraWatts`** on any of our stations, dishes or antennas: what it draws while fitted. An antenna's comes up the coax from its station.
+  - **A call of your own**: `RadioWatch.Hear(..., matters: true)` lets a subpersona wake somebody for it. `RadioWatch.Reaches(map, matters)` is for what no one calls in person.
 - **The radar data link's modem** (0.173.0) is the mode `radarPictureMode` names in the rules Def (`PhobosRadio_RadarPicture`): keep it as narrow as
   a voice channel, since relays pass it as speech. `radarPictureKilobytes` is a whole picture's size, and `radarPictureSlowestTicks` how often the plots
   alone come where no picture fits. `pictureShortfallDb`, `pictureLeastShare` and `pictureWorstAim` say how a remote gun's picture goes coarse.
@@ -221,6 +224,8 @@ From 0.151.0. Both are XML only; `Phobos.Radio.Services.Backbone` finds them by 
   post theirs counts), and `headTexPath`, `headDrawSize` and `headOffset` for the turning head, drawn facing north. It must have a `minifiedDef`, as caravans carry it packed.
 - **A dish's upgrades** (0.187.0) are the framework's, on a dish with `CompProperties_PhobosBuildingUpgrades`: `heightMetres` (at home only; the head then turns at `towerHeadOffset`), `microwaveWatts`
   in place of every ordinary band's own power, and `scatterSet` 1, which lets it work a band with `scatter`.
+- **A laser on a dish** (0.194.0): an upgrade with `laserHead` 1, and `laserTexPath` on `CompProperties_MicrowaveDish`, a picture on the head's own canvas that is drawn over it and turns with it. The rules Def has `laserWatts`, `laserGlassMetres`,
+  `laserSpreadMilliradians` and `laserOtherLossDb`. A link's `Light` says how it stands, and its speed is the light's while that is on.
 - **A band past the horizon** (0.187.0) is a band with `microwaveRadio` and `<scatter>true</scatter>`. Its loss is the better of the direct way and ITU-R P.617-6's, both dishes need a `scatterSet`,
   and a dish at home draws `scatterDrawWatts` more while a link is set to it.
 - **A place away from a map** that holds dishes implements `Phobos.Radio.Services.IDishSite`. Since 0.187.0 `TakeDish` takes the packed dish itself, and `PowersScatter` says whether it can run a troposcatter set.

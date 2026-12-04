@@ -61,11 +61,19 @@ public static class BackboneText
     /// <summary>A speed, or that nothing crosses.</summary>
     public static string Speed(double bitsPerSecond) => bitsPerSecond > 0 ? RadioData.Speed(bitsPerSecond) : "PhobosRadio_DataNone".Translate().Resolve();
 
+    /// <summary>How the lasers beside a link's dishes stand, in a word or two, and as a sentence; null with none (Radio 0.194.0).</summary>
+    public static (string Word, string Why, Color Colour)? Light(BackboneLink link) => link.Light == LightState.None || !link.Up ? null
+        : (("PhobosRadioMw_Light" + link.Light).Translate().Resolve(),
+            ("PhobosRadioMw_Light" + link.Light + "Tip").Translate(link.band!.LabelCap.Named("BAND")).Resolve(),
+            link.OnLight ? PhobosWidgets.Good : PhobosWidgets.Caution);
+
     /// <summary>A link in one line for an inspect pane, from one of its ends.</summary>
     public static string Line(BackboneLink link, WorldObject here)
     {
         string there = link.Other(here).Label;
-        return link.Up
+        return link.OnLight
+            ? "PhobosRadioMw_LineLight".Translate(there.Named("PLACE"), link.band!.LabelCap.Named("BAND"), Speed(link.SlowerWay).Named("SPEED")).Resolve()
+            : link.Up
             ? "PhobosRadioMw_LineUp".Translate(there.Named("PLACE"), link.band!.LabelCap.Named("BAND"), Speed(link.SlowerWay).Named("SPEED")).Resolve()
             : "PhobosRadioMw_LineDown".Translate(there.Named("PLACE"), Reason(link).Named("REASON")).Resolve();
     }

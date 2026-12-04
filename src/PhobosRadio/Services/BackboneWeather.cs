@@ -43,12 +43,18 @@ public static class BackboneWeather
                 return (Math.Max(map.weatherManager.SnowRate, map.weatherManager.RainRate) * rules.backboneRainMmPerRainRate, snows);
             }
         bool freezing = GenTemperature.GetTemperatureFromSeasonAtTile(GenTicks.TicksAbs, tile) <= 0f;
+        return (BackboneRule.RainElsewhere(Find.WorldGrid[tile]?.rainfall ?? 0f, Roll(tile, Salt)), freezing);
+    }
+
+    /// <summary>A roll from 0 to 1 for the made-up weather round a tile, the same for everyone until the next quarter of a day.</summary>
+    internal static float Roll(PlanetTile tile, int salt)
+    {
         var place = Find.WorldGrid.LongLatOf(tile);
-        int seed = Gen.HashCombineInt(Find.World.ConstantRandSeed, Salt);
+        int seed = Gen.HashCombineInt(Find.World.ConstantRandSeed, salt);
         seed = Gen.HashCombineInt(seed, (int)Math.Floor(place.x / CellDegrees));
         seed = Gen.HashCombineInt(seed, (int)Math.Floor(place.y / CellDegrees));
         seed = Gen.HashCombineInt(seed, GenTicks.TicksAbs / HoldsTicks);
-        return (BackboneRule.RainElsewhere(Find.WorldGrid[tile]?.rainfall ?? 0f, Rand.ValueSeeded(seed)), freezing);
+        return Rand.ValueSeeded(seed);
     }
 
     /// <summary>The rain that counts on a hop: the wetter end's, in mm an hour.</summary>

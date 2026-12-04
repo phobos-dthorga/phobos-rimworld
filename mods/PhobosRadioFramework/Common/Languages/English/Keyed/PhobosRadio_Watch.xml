@@ -5,6 +5,7 @@
   <!-- Radio watch: the station's inspect line. -->
   <PhobosRadioWatch_InspectDesk>Radio watch: {NAME} at the desk; {COUNT} listening in all.</PhobosRadioWatch_InspectDesk>
   <PhobosRadioWatch_InspectHandhelds>Radio watch: {NAME} on a hand-held; {COUNT} listening in all.</PhobosRadioWatch_InspectHandhelds>
+  <PhobosRadioWatch_InspectOperator>Radio watch: the subpersona is listening. It answers calls by itself, and wakes somebody only for danger or a call for help.</PhobosRadioWatch_InspectOperator>
   <PhobosRadioWatch_InspectOnCall>Radio watch: nobody awake is listening. A call will ring the selective call and wake {NAME}.</PhobosRadioWatch_InspectOnCall>
   <PhobosRadioWatch_InspectNoOnCall>Radio watch: nobody is listening, and nobody asleep has radio watch in their work for the selective call to wake. Calls will be missed.</PhobosRadioWatch_InspectNoOnCall>
   <PhobosRadioWatch_InspectNobody>Radio watch: nobody is listening. Calls will be missed until someone keeps watch at a desk or carries a hand-held in touch.</PhobosRadioWatch_InspectNobody>
@@ -18,6 +19,8 @@
   <PhobosRadioLog_CallMissed>Missed call: {CALLER} called about {WHAT}, and nobody was listening.</PhobosRadioLog_CallMissed>
   <PhobosRadioLog_CallHeardDesk>{LISTENER} took a call at the desk from {CALLER}, about {WHAT}.</PhobosRadioLog_CallHeardDesk>
   <PhobosRadioLog_CallHeardHandheld>{LISTENER} heard {CALLER} on a hand-held, about {WHAT}.</PhobosRadioLog_CallHeardHandheld>
+  <PhobosRadioLog_CallHeardOperator>The station's subpersona took a call from {CALLER}, about {WHAT}, and left word for {LISTENER}.</PhobosRadioLog_CallHeardOperator>
+  <PhobosRadioLog_CallHeardOperatorWoke>The station's subpersona took a call from {CALLER}, about {WHAT}, and woke {LISTENER}.</PhobosRadioLog_CallHeardOperatorWoke>
   <PhobosRadioLog_CallHeardSelectiveCall>The selective call rang and woke {LISTENER} to take a call from {CALLER}, about {WHAT}.</PhobosRadioLog_CallHeardSelectiveCall>
 
   <!-- Standing orders: the station's button and window. -->

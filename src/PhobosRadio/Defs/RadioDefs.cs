@@ -516,6 +516,12 @@ public class RadioRulesDef : Def
     public float backboneRainMmPerRainRate = 25f;
     /// <summary>How much of a hop one shower covers, in km [authored].</summary>
     public float backboneRainCellKm = 10f;
+    /// <summary>The laser beside a dish (Radio 0.194.0, RU14) [authored, with figures real ones are near; unverified]: its power in watts, how wide its glass is in
+    /// metres, how far its beam spreads in thousandths of a radian, and what aim, glass and shimmering air lose, in dB.</summary>
+    public float laserWatts = 1f;
+    public float laserGlassMetres = 0.2f;
+    public float laserSpreadMilliradians = 0.1f;
+    public float laserOtherLossDb = 9f;
     /// <summary>How long two dishes take to find each other, and how long changing a link's band takes, in game hours [authored].</summary>
     public float backboneAimHours = 1f;
     public float backboneRefitHours = 4f;

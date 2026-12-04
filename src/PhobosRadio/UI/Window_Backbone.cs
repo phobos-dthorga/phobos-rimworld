@@ -152,6 +152,12 @@ public class Window_Backbone : Window
             x += Mathf.Min(520f, Text.CalcSize(title).x) + 12f;
         }
         x += PhobosRows.Pill(x, y + (HeaderHeight - PhobosRows.PillHeight) / 2f, BackboneText.Word(link.State), colour) + 6f;
+        if (BackboneText.Light(link) is { } light)
+        {
+            float wideAs = PhobosRows.Pill(x, y + (HeaderHeight - PhobosRows.PillHeight) / 2f, light.Word, light.Colour);
+            TooltipHandler.TipRegion(new Rect(x, y, wideAs, HeaderHeight), light.Why);
+            x += wideAs + 6f;
+        }
         if (link.Carrying) PhobosRows.Pill(x, y + (HeaderHeight - PhobosRows.PillHeight) / 2f, "PhobosRadioMw_WordCarrying".Translate(), PhobosWidgets.Good);
         float at = y + HeaderHeight;
         if (path != null)

@@ -26,7 +26,7 @@ public class WorkGiver_RadioWatch : WorkGiver_Scanner
 
     public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Undefined);
 
-    public override bool ShouldSkip(Pawn pawn, bool forced = false) => !pawn.Spawned || !RadioWatch.WantsWatcher(pawn.Map, pawn);
+    public override bool ShouldSkip(Pawn pawn, bool forced = false) => !pawn.Spawned || !RadioWatch.WantsWatcher(pawn.Map, pawn, forced);
 
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => RadioNet.For(pawn.Map).Stations.Select(station => (Thing)station.parent);
 
@@ -76,7 +76,7 @@ public class JobDriver_PhobosRadioWatch : JobDriver_PhobosAtDesk
         }, delta =>
         {
             if (!pawn.IsHashIntervalTick(LookTicks, delta)) return;
-            if (RadioNet.For(pawn.Map).WantsOperator(job.targetA.Thing) || !RadioWatch.WantsWatcher(pawn.Map, pawn)) EndJobWith(JobCondition.Succeeded);
+            if (RadioNet.For(pawn.Map).WantsOperator(job.targetA.Thing) || !RadioWatch.WantsWatcher(pawn.Map, pawn, job.playerForced)) EndJobWith(JobCondition.Succeeded);
         });
         watch.defaultCompleteMode = ToilCompleteMode.Never;
         watch.socialMode = RandomSocialMode.Normal;

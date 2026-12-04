@@ -43,7 +43,8 @@ public readonly struct AntennaFigures
         OverheadDb = Horizontal && view.Figure(RadioUpgrades.ReflectorWires, 0f) >= 1f
             ? (float)WireAntennaRule.ReflectorDb(antenna.parent.MapHeld?.Tile is { Valid: true } tile ? HfService.GroundAt(tile) : HfGround.Medium) : 0f;
         gain = FedUpright ? UprightGainDbi : view.Figure(RadioUpgrades.GainDbi, props.gainDbi);
-        added = view.Figure(RadioUpgrades.GainAddedDb, 0f);
+        // Radio 0.194.0 (RU8): coils that lose nothing leave the hats nothing to save.
+        added = view.Figure(RadioUpgrades.ColdCoils, 0f) >= 1f ? 0f : view.Figure(RadioUpgrades.GainAddedDb, 0f);
         fanLoss = view.Figure(RadioUpgrades.FanBandLossDb, 0f);
         CompProperties_Yagi? beam = antenna.parent.GetComp<CompYagi>()?.Props;
         BeamWidthDegrees = beam == null ? 0f : view.Figure(RadioUpgrades.BeamWidthDegrees, beam.halfPowerWidthDegrees);

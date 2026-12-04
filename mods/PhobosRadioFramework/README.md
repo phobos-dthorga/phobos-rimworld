@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.193.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.194.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -164,6 +164,8 @@ figures are here.
   ([the guide](../../docs/player-guide/radio.md#your-own-people-by-mail-from-01890)).
 - **Ask a town for something by mail (0.191.0)**: its prices, its news, a week of HF openings, a lead with a sketch map, or a book. Once, or every few days by itself. Prices from several towns stand side by side. **The scanned book has moved from Write to Ask, and a lead costs 8 goodwill**
   ([the guide](../../docs/player-guide/radio.md#ask-a-town-for-something-from-01910)).
+- **The far future (0.194.0)**, behind spacer research: a ring of antennas that beams at everyone, coils that lose nothing, a cooled preamplifier, microwave links on light, and **a small machine mind that keeps the radio watch while everyone sleeps**.
+  What stands at an antenna takes its power up the coax. **Light stops in rain, snow, fog and smoke**, and the link falls back by itself ([the guide](../../docs/player-guide/radio.md#radio-watch-and-standing-orders-from-0730)).
 - **Radar upgrades (0.192.0)**: a camera and hopping against jammers, a rack of missiles beside each launcher, a bell on the radar console, and **passive radar**, which sees a raid coming by a town's broadcast with no radar at all.
   Towers and phased arrays are now drawn on the radars that have them. **Passive radar is deaf beside your machines**: give it an antenna well away from them ([the guide](../../docs/player-guide/radio.md#radar)).
 - **Research together with friendly towns (0.160.0)**: share a project by mail (satellite, or data radio from 0.175.0) with a town's named researcher. They add to the bench work your
@@ -302,6 +304,11 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Dish tower (0.187.0) | Both microwave dishes | 6 m or 8 m to 20 m up; counts at home only | 120 steel, 1 component |
 | One-watt dish radio (0.187.0) | Both microwave dishes | 0.1 W to 1 W, 10 dB, on every band | 10 steel, 3 components |
 | Troposcatter set (0.187.0) | Large microwave dish | Links past the horizon, about 120 tiles on flat ground, up to 6 Mbit/s; both dishes need one; 1,000 W more; homes and relay posts. After high-power amplifiers | 60 steel, 8 components, 2 advanced components |
+| Adaptive array (0.194.0) | Mast | 10 dBi toward everyone it talks to on 2 m and 70 cm, and 10 dB less noise and jamming; nothing toward satellites. 150 W up the coax. After adaptive arrays | 80 steel, 8 components, 3 advanced components |
+| Superconducting coils (0.194.0) | The four shortened dipoles | As good as a full-size dipole; capacity hats then add nothing. 80 W up the coax. After superconducting radio | 20 steel, 10 gold, 2 advanced components |
+| Preamplifier cooler (0.194.0) | The six antennas that look up, after the antenna preamplifier | About 2 dB more on 70 cm toward a quiet sky, half a decibel on 2 m. 80 W up the coax. After superconducting radio | 15 steel, 2 components, 1 advanced component |
+| Laser head (0.194.0) | Both microwave dishes | Up to 10 Gbit/s in clear air, with one at both ends; in rain, snow, fog, sand or smoke the link is as it was. 60 W. After laser links | 15 steel, 3 components, 2 advanced components |
+| Subpersona operator (0.194.0) | Radio desk, terminal, HF station | Keeps radio watch by itself; wakes somebody only for danger or a call for help. 60 W. After subpersona operators | 10 steel, 4 components, 3 advanced components |
 | Frequency agility (0.192.0) | Radars, fire-control radars | Sees about 1.4 times as far through a jammer | 30 steel, 6 components, 1 advanced component |
 | Moving-target filter (0.192.0) | Radars | An aircraft below 100 m is seen as well as one in clear sky; little flies that low | 20 steel, 5 components |
 | Watch alarm (0.192.0) | Radar console | A bell for an unknown aircraft, missile or shell with nobody at the scope | 10 steel, 1 component |

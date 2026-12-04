@@ -33,8 +33,23 @@
   <!-- Inspect panes -->
   <PhobosRadioMw_InspectFree>Not aimed at any other dish yet.</PhobosRadioMw_InspectFree>
   <PhobosRadioMw_LineUp>Microwave to {PLACE}: {SPEED} on {BAND}.</PhobosRadioMw_LineUp>
+  <PhobosRadioMw_LineLight>Microwave to {PLACE}: {SPEED} on light, with {BAND} behind it.</PhobosRadioMw_LineLight>
   <PhobosRadioMw_LineDown>Microwave to {PLACE}: {REASON}</PhobosRadioMw_LineDown>
   <PhobosRadioMw_DishesFree>Microwave dishes not aimed yet: {COUNT}.</PhobosRadioMw_DishesFree>
+
+  <!-- The lasers beside its dishes (0.194.0) -->
+  <PhobosRadioMw_LightOn>on light</PhobosRadioMw_LightOn>
+  <PhobosRadioMw_LightOnTip>The two lasers see each other, and everything crosses on light. If the weather closes in, the link goes back to {BAND} by itself.</PhobosRadioMw_LightOnTip>
+  <PhobosRadioMw_LightOneEnd>one laser</PhobosRadioMw_LightOneEnd>
+  <PhobosRadioMw_LightOneEndTip>Only one of its dishes has a laser head. Fit one at the other end too, and the link can run on light.</PhobosRadioMw_LightOneEndTip>
+  <PhobosRadioMw_LightWeather>no light: weather</PhobosRadioMw_LightWeather>
+  <PhobosRadioMw_LightWeatherTip>Rain, snow, fog or blown sand stands between the lasers. The link runs on {BAND}, and goes back to light by itself when the air clears.</PhobosRadioMw_LightWeatherTip>
+  <PhobosRadioMw_LightSmoke>no light: smoke</PhobosRadioMw_LightSmoke>
+  <PhobosRadioMw_LightSmokeTip>Smoke lies round one of its dishes. The link runs on {BAND}, and goes back to light by itself when the smoke clears.</PhobosRadioMw_LightSmokeTip>
+  <PhobosRadioMw_LightNoSight>no light: no clear line</PhobosRadioMw_LightNoSight>
+  <PhobosRadioMw_LightNoSightTip>The lasers do not see each other: high ground or the curve of the planet stands over the straight line. Radio bends past a little of that; light does not. The link runs on {BAND}.</PhobosRadioMw_LightNoSightTip>
+  <PhobosRadioMw_LightFar>no light: too far</PhobosRadioMw_LightFar>
+  <PhobosRadioMw_LightFarTip>The lasers are too far apart for enough light to arrive, even through clear air. The link runs on {BAND}.</PhobosRadioMw_LightFarTip>
 
   <!-- Buttons -->
   <PhobosRadioMw_Open>Microwave links</PhobosRadioMw_Open>
@@ -106,7 +121,7 @@
 
   <!-- Settings -->
   <PhobosRadio_SettingRainFadesMicrowave>Rain weakens microwave links</PhobosRadio_SettingRainFadesMicrowave>
-  <PhobosRadio_SettingRainFadesMicrowaveDesc>Rain over either end of a microwave link slows it, and on the higher bands can cut it until the rain stops. 6 GHz hardly notices; 24 GHz notices most. Off, every link runs as if it were dry.</PhobosRadio_SettingRainFadesMicrowaveDesc>
+  <PhobosRadio_SettingRainFadesMicrowaveDesc>Rain over either end of a microwave link slows it, and on the higher bands can cut it until the rain stops. 6 GHz hardly notices; 24 GHz notices most. A laser head is stopped by rain, snow, fog and blown sand alike. Off, every link runs as if the air were dry and clear.</PhobosRadio_SettingRainFadesMicrowaveDesc>
   <PhobosRadio_SettingShowMicrowaveBeams>Show microwave links and data on the world map</PhobosRadio_SettingShowMicrowaveBeams>
   <PhobosRadio_SettingShowMicrowaveBeamsDesc>Draws a beam along each of your microwave links: blue at full speed, amber as rain slows it, and broken red while it is down. Lights run along it while it carries a call. While mail crosses by data radio, between your homes or to a town, a thin green line with lights shows its way. While it crosses by HF, the line is amber.</PhobosRadio_SettingShowMicrowaveBeamsDesc>
 </LanguageData>

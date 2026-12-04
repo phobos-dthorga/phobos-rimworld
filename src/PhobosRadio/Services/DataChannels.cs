@@ -20,6 +20,15 @@ public static class DataChannels
 
     static readonly Dictionary<Thing, DataUse> uses = new();
 
+    /// <summary>How long a station has sent data without a break, for the kettle: when it began and when it was last heard of. Never saved.</summary>
+    static readonly Dictionary<Thing, (int From, int Last)> busy = new();
+    /// <summary>A game hour of it [authored].</summary>
+    const int KettleTicks = RimWorld.GenDate.TicksPerHour;
+
+    /// <summary>Whether a station has sent data for so long that somebody has put a kettle on it (Radio 0.194.0; the owner, 4 Dec 2026: "Just something harmless and
+    /// non-consequential beyond a mere mention"). A real set would not last minutes of it; here it costs nothing.</summary>
+    public static bool KettleOn(Thing station) => At(station) != null && busy.TryGetValue(station, out var span) && Find.TickManager.TicksGame - span.From >= KettleTicks;
+
     /// <summary>Starts the count again: at every look of the mover's, and at a new game.</summary>
     public static void Begin() => uses.Clear();
 
@@ -56,6 +65,9 @@ public static class DataChannels
     {
         int takes = DataRoomRule.Takes(RadioMod.Settings.dataSpeed, modemWidthHz, WidthHz(station), room);
         DataUse? before = At(station);
+        int now = Find.TickManager.TicksGame;
+        if (busy.Count > 64) busy.Clear();
+        busy[station] = (busy.TryGetValue(station, out var span) && now - span.Last is >= 0 and <= StandsTicks ? span.From : now, now);
         uses[station] = new DataUse(takes + (before?.Channels ?? 0), room.Pauses || before is { Pauses: true }, before == null ? what : before.What + "\n" + what,
             Find.TickManager.TicksGame);
         string how = room.Pauses ? "pauses" : takes > 0 ? "channels" : "uncounted";

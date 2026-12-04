@@ -64,16 +64,16 @@ standing orders too. Radar does not pack up.
 | Antenna | Weighs | Upgrades add |
 | --- | --- | --- |
 | Compact ground-plane, full-size ground-plane | 7.5 kg, 12.5 kg | Taller pole 10 kg; antenna preamplifier 6 kg |
-| Mast | 31 kg | Mast extension 20 kg; longer collinear 11 kg; aviation antennas 13 kg; marine antenna 8 kg; antenna preamplifier 6 kg; link beam 11 kg |
+| Mast | 31 kg | Mast extension 20 kg; longer collinear 11 kg; aviation antennas 13 kg; marine antenna 8 kg; antenna preamplifier 6 kg; link beam 11 kg; adaptive array 47 kg |
 | Trap vertical | 24 kg | Full radial field 20 kg |
 | Wire antennas | 11 kg (12 m inverted V) to 81 kg (160 m dipole) | Telescopic mast 15 kg and lattice tower 101 kg, twice that where there are two; fan wires 3 to 20 kg; the rest 5 to 20 kg each |
 | Yagi beam | 113 kg | Taller tower 61 kg; longer boom 41 kg |
 | Radio desk, radio terminal, HF station | 52 kg, 64 kg, 63 kg | Batteries 7 to 11 kg; solar panel 8 kg; radioisotope cell 45 kg; the rest 3 to 24 kg each |
 | Linear amplifier, heavy linear amplifier | 21 kg, 43 kg | Harmonic filter 6 kg |
-| Sky antenna, large sky antenna | 8 kg, 21 kg | Antenna preamplifier 6 kg |
-| Tracking beam, heavy tracking beam | 52 kg, 124 kg | Antenna preamplifier 6 kg |
-| Satellite dish, bounce array | 136 kg, 166 kg | Antenna preamplifier 6 kg |
-| Microwave dish, large microwave dish | 25 kg, 80 kg | Dish tower 61 kg; one-watt radio 7 kg; troposcatter set 36 kg |
+| Sky antenna, large sky antenna | 8 kg, 21 kg | Antenna preamplifier 6 kg; its cooler 9 kg |
+| Tracking beam, heavy tracking beam | 52 kg, 124 kg | Antenna preamplifier 6 kg; its cooler 9 kg |
+| Satellite dish, bounce array | 136 kg, 166 kg | Antenna preamplifier 6 kg; its cooler 9 kg |
+| Microwave dish, large microwave dish | 25 kg, 80 kg | Dish tower 61 kg; one-watt radio 7 kg; laser head 11 kg; troposcatter set 36 kg |
 
 ### Which coax to lay (from 0.157.0)
 
@@ -235,6 +235,13 @@ station is sending. The **full-size ground-plane** is a slightly better whip.
 - **It does not bend over the horizon**: where the curve of the planet or high ground is in the way, height helps more.
 - **It is about 50 degrees wide**, so a place 25 degrees off its way still has half of it.
 
+**The adaptive array** (from 0.194.0; spacer research **adaptive arrays**) is a ring of eight small antennas round the mast, with a computer. On **2 m and 70 cm** it points a beam at everyone it talks to, whichever way they are (10 dBi),
+and makes your own machines' noise and any jammer a tenth as strong.
+
+- **Nothing to aim.** It draws 150 W **up the coax from the station**: no conduit to the mast.
+- **It does nothing for satellites, or for the aviation and marine bands.** For those the mast is as it was.
+- With it, the link beam and the longer collinear add little along the ground.
+
 **Channels.** Each station has channels, 25 kHz each, as a trunked radio system does: the desk one, the terminal four. Radios
 share a channel by taking turns, five to a channel for voice. The station's text and **Net** tab say how many are in use and who is
 on which channel; a colonist with no free channel reads **no free channel** there, and
@@ -304,6 +311,7 @@ picture](#radar) and [satellite mail](#satellite-mail-from-01440).
   steps, or one speed for each modem. From 0.173.0 the default also decides how [picture swaps](#sstv-pictures-from-01330) are sent, how fresh
   [another colony's radar picture](#radar) is, and how sharp a remote gun's picture is; from 0.177.0 it decides
   [how speech gets through](#speech-by-the-words-that-get-through-from-01770) as well. The other two leave those as they were.
+- **If the station's pane says somebody has put the kettle on the set** (from 0.194.0), it has been sending for over an hour. Nothing is wrong, and nothing comes of it.
 - Not yet tested in game.
 
 ### Speech by the words that get through (from 0.177.0)
@@ -441,6 +449,13 @@ Nobody needs to power it.
 | **Dish tower** | Both dishes | Stands it 20 m up. Two small dishes on towers see about **37 tiles** over flat ground, where two without see 20. **Only at home**: on a relay mast or post that place's own height counts | 120 steel, 1 component |
 | **One-watt radio** | Both dishes | Ten times as strong on every band: faster on a long link, and far better in rain. **It helps what this dish sends, so fit one at both ends** | 10 steel, 3 components |
 | **Troposcatter set** (after high-power amplifiers) | Large dish | Works **past the horizon, with nothing between** | 60 steel, 8 components, 2 advanced components |
+
+**Links on light** (from 0.194.0; spacer research **laser links**): fit a **laser head** (15 steel, 3 components, 2 advanced components; 60 W) to **both** dishes of a working link.
+
+- **In clear air it runs at up to 10 Gbit/s**, some thirty times the fastest band. The window says **on light**.
+- **Rain, snow, fog, blown sand and smoke round a dish stop light.** The link goes back to its own band by itself, and to light again when the air clears. **It is never worse than it was without.**
+- **The dishes must truly see each other.** Radio bends a little past the horizon and light does not; the window says **no clear line**.
+- **Is it worth it?** For calls and mail, no: the bands carry those already. It is for the pleasure of it, and for whatever a colony sends by the gigabit one day.
 
 **Links past the horizon, by troposcatter:**
 
@@ -702,6 +717,11 @@ station's Log says so, and a neighbour tries once more about three hours later. 
   outlook in plain words: each band open (how far, which way) or closed. In the station's **Log**, with a quiet message.
 - **The selective call** is a cheap upgrade for the base station or the terminal (5 steel, 1 component). With it, a call nobody hears
   rings and **wakes the colonist asleep with Radio watch highest in their work**, who wakes with the game's "disturbed sleep".
+- **The subpersona operator** (from 0.194.0; spacer research **subpersona operators**; 10 steel, 4 components, 3 advanced components; 60 W) keeps the watch by itself, on any station. **No call is missed, and nobody need sit there.**
+  - Routine calls, the trade net and the band report it takes by itself. The **Log** says who it left word for. Nobody is woken.
+  - **It wakes somebody for raiders, other danger on its way, and a colonist calling for help**, and only when nobody is up.
+  - In a fight somebody still goes to the desk, and you can always send someone.
+  - **What takes a person still takes one**: chats, pictures, strange signals, ships' talk and digital contacts wait for somebody who listens.
 - **Standing orders**: a button on each station opens a list of what whoever is listening may do without asking you. An order ticked
   on any working station of the colony counts, and the Log says who carried it out.
   - **Answer neighbours who ask for help** (on): your best doctor or mechanic goes on the radio at once, as if you had said yes, with
@@ -933,6 +953,7 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   | **Upright feed** | 160 m and 80 m dipoles, flat and V | The feed line becomes the antenna: low and far by night, better along the ground, and it hears more of the colony's noise. **A switch on the antenna changes it back** for the region close by; fan wires work only then | 30 steel, 2 components |
   | **Reflector wires** | 160 m and 80 m dipoles, flat and V | Stronger for the region close by: a little over wet ground, more over dry. They do nothing while it is fed as an upright | 40 steel |
   | **Capacity hats** | The four shortened dipoles | Less signal lost in its coils, on its band | 10 steel |
+  | **Superconducting coils** (from 0.194.0; spacer research **superconducting radio**) | The four shortened dipoles | As good as a full-size dipole, in half the room. **Hats then add nothing.** Draws 80 W up the coax | 20 steel, 10 gold, 2 advanced components |
   | **Full radial field** | Trap vertical, inverted L | Stronger on every band: an upright antenna works against the ground | 40 steel |
   | **Counterpoise wires** | Long wire | Stronger on every band | 15 steel |
   | **Taller tower** (27 m) | Yagi beam | Lower and further | 120 steel, 1 component |
@@ -1216,7 +1237,9 @@ or set **How fast a data link runs** to **One speed** to have it as before.
   Without power, or under a roof, it hears next to nothing.
 - **The antenna preamplifier** (an upgrade for all six, and from 0.167.0 for both ground-planes and the mast too) boosts what arrives before the cable weakens it, so the antenna can stand
   far from your machines. It helps most on 70 cm. It takes the place of the desk's preamplifier; the two do not add up. **It gains nothing beside a loud machine**, whose noise arrives
-  with the signal, and sending still loses what the cable takes.
+  with the signal, and sending still loses what the cable takes. From 0.194.0 its box is drawn on the antenna.
+- **The preamplifier cooler** (from 0.194.0; spacer research **superconducting radio**; after the antenna preamplifier, on all six): about **2 dB more on 70 cm** toward a quiet sky, enough for a faster pass or a steadier bounce. **On 2 m it is
+  hardly worth having**, as the sky itself is louder there. It draws 80 W up the coax.
 - **Hand-helds lose little**: whoever holds one tilts it at the satellite. Aircraft have an antenna of their own for it.
 - **Away from home** there are three more: see [satellites on the road](#satellites-on-the-road-from-01690).
 - **Would you rather keep every antenna alike?** Set **How fast a data link runs** to **One speed**. It also makes data simpler and slower.

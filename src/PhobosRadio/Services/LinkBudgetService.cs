@@ -122,6 +122,13 @@ public static class LinkBudgetService
             Seen.Note("radio.speech-processor", station.Thing, link.Band.label, null, Db("helpDb", db));
     }
 
+    /// <summary>An adaptive array's beam at work (Radio 0.194.0, RU3).</summary>
+    private static void NoteArray(RadioEndpoint station, LinkEvaluation link)
+    {
+        if (station.ArrayOn(link.Band) && link.InTouch && Seen.Wants("radio.adaptive-array", station.Thing))
+            Seen.Note("radio.adaptive-array", station.Thing, link.Band.label + ", " + station.AntennaLabel, null, Db("gainDbi", station.GainOn(link.Band)));
+    }
+
     private static KeyValuePair<string, double>[] Db(string figure, double db) => new[] { new KeyValuePair<string, double>(figure, db) };
 
     public static LinkEvaluation? Evaluate(Map map, RadioEndpoint a, RadioEndpoint b, NoiseService noise, RadioRulesDef rules,
@@ -313,6 +320,8 @@ public static class LinkBudgetService
             b.LinkBeam?.NoteUse(best.Band, bearingBA, b.GainOn(best.Band));
             NoteProcessor(a, best);
             NoteProcessor(b, best);
+            NoteArray(a, best);
+            NoteArray(b, best);
         }
         if (best != null && localAtA is { } nearNoise) NoteCures(a, nearNoise, best.Band);
         if (best != null && localAtB is { } farNoise) NoteCures(b, farNoise, best.Band);
@@ -505,7 +514,7 @@ public static class LinkBudgetService
     /// anything only in its receive path (amplifiers switched out of the line). The coverage picture uses the same, so it cannot disagree.
     /// </summary>
     public static double JammingAtInputDbm(double atAntennaDbm, in EndSide receiver) =>
-        Jamming.AtInputDbm(atAntennaDbm, receiver.AntennaGainDbi, receiver.FeedLossDb + receiver.ReceiveOnlyLossDb);
+        Jamming.AtInputDbm(atAntennaDbm, receiver.AntennaGainDbi - receiver.JamRejectDb, receiver.FeedLossDb + receiver.ReceiveOnlyLossDb);
 
     /// <summary>Distance on a band: free space, the only path model on one map.</summary>
     public static double PathLossDb(double distanceMetres, BandDef band) =>
@@ -536,5 +545,6 @@ public static class LinkBudgetService
 /// </summary>
 /// <para>Radio 0.89.0: <paramref name="NeedShiftDb"/> is what this end needs more (or less, below 0) when it receives in a mode: its operator's
 /// ear for Morse and SSB voice, its clock for digital (<see cref="RadioDigital.NeedShiftDb"/>). Set only on links between tiles.</para>
+/// <para>Radio 0.194.0: <paramref name="JamRejectDb"/> is how much less jamming comes in than its gain would bring: an adaptive array's.</para>
 public readonly record struct EndSide(double TransmitPowerDbm, double AntennaGainDbi, double FeedLossDb, double ReceiveOnlyLossDb = 0,
-    double NeedShiftDb = 0);
+    double NeedShiftDb = 0, double JamRejectDb = 0);

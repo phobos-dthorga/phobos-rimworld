@@ -39,7 +39,7 @@ public static class RadioWeatherNet
 
     private static void Call(Map map, GameCondition condition, RadioRulesDef rules)
     {
-        if (RadioNet.For(map).Stations.Count == 0 || RadioWatch.Of(map, fresh: true).FirstListener is not { } caller) return;
+        if (RadioNet.For(map).Stations.Count == 0 || RadioWatch.Reaches(map) is not { } caller) return;
         string text = "PhobosRadioWeather_Call".Translate(RadioOperators.Name(caller).Named("CALLER"), condition.LabelCap.Named("CONDITION")).Resolve();
         int went = RadioUrgent.GoIndoors(map, RadioNet.For(map), rules);
         if (went > 0) text += " " + "PhobosRadioWeather_WentIn".Translate(went.Named("COUNT")).Resolve();

@@ -192,6 +192,7 @@ public static class RadioData
     /// <summary>A speed as the player reads it: bit/s, kbit/s or Mbit/s, two or three figures.</summary>
     public static string Speed(double bitsPerSecond)
     {
+        if (bitsPerSecond >= 1e9) return "PhobosRadio_SpeedGiga".Translate(Short(bitsPerSecond / 1e9).Named("SPEED")).Resolve();
         if (bitsPerSecond >= 1e6) return "PhobosRadio_SpeedMega".Translate(Short(bitsPerSecond / 1e6).Named("SPEED")).Resolve();
         if (bitsPerSecond >= 1e3) return "PhobosRadio_SpeedKilo".Translate(Short(bitsPerSecond / 1e3).Named("SPEED")).Resolve();
         return "PhobosRadio_SpeedPlain".Translate(Short(bitsPerSecond).Named("SPEED")).Resolve();

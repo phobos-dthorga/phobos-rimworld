@@ -243,7 +243,7 @@ public static class RadioUrgent
         calling.Remove(pawn);
         nextCall[pawn] = (now + rules.helpRetryTicks, call.Trouble);
         string what = call.Garbled ? "PhobosRadioRelay_TroubleGarbled".Translate().Resolve() : TroubleText(call.Trouble);
-        Pawn? listener = RadioWatch.Hear(map, name, what, "help", notThis: speaker);
+        Pawn? listener = RadioWatch.Hear(map, name, what, "help", notThis: speaker, matters: true);
         if (listener == null) return;
         string heard = call.Relay is { } passer
             ? "PhobosRadioRelay_HelpHeard".Translate(name.Named("CALLER"), what.Named("WHAT"), RadioOperators.Name(passer).Named("RELAY"),

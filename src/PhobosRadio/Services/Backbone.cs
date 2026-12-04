@@ -114,13 +114,27 @@ public sealed class BackboneLink : IExposable
     public bool Up => State == BackboneState.Up;
     public bool Carrying => Up && Find.TickManager.TicksGame < CarriesUntil;
 
-    /// <summary>Its speed from the first end to the second and back, in bits a second, as it stands; nothing while it is down.</summary>
-    public (double There, double Back) Speed => Up && Evaluation is { } link && RadioData.Of(link) is { } data ? (data.Forward.Bps, data.Reverse.Bps) : (0, 0);
+    /// <summary>How the lasers beside its dishes stand, and its speed on them, in bits a second (Radio 0.194.0).</summary>
+    public LightState Light { get; internal set; }
+    public double LightBps { get; internal set; }
+    public bool OnLight => Up && Light == LightState.On;
+
+    /// <summary>Its speed from the first end to the second and back, in bits a second, as it stands: on light while that gets through; nothing while it is down.</summary>
+    public (double There, double Back) Speed
+    {
+        get
+        {
+            (double there, double back) = RadioSpeed;
+            return OnLight ? (Math.Max(there, LightBps), Math.Max(back, LightBps)) : (there, back);
+        }
+    }
+
+    (double There, double Back) RadioSpeed => Up && Evaluation is { } link && RadioData.Of(link) is { } data ? (data.Forward.Bps, data.Reverse.Bps) : (0, 0);
 
     /// <summary>The slower of its two ways: what a chain through it may count on.</summary>
     public double SlowerWay => Math.Min(Speed.There, Speed.Back);
 
-    /// <summary>Its speeds in other rain than now, for the figure a player plans by; both 0 where it would drop.</summary>
+    /// <summary>Its speeds by radio in other rain than now, for the figure a player plans by; both 0 where it would drop. Such rain stops its light.</summary>
     public (double There, double Back) SpeedIn(double mmPerHour, RadioRulesDef rules) => Evaluation is { } link && band != null
         ? Backbone.SpeedWith(link, RainDb - BackboneWeather.FadeDb(band, mmPerHour, link.DistanceMetres, rules))
         : (0, 0);
@@ -160,10 +174,12 @@ public sealed record BackboneDish(WorldObject Place, Thing? Building, ThingDef K
 /// <param name="HeightMetres">Its tower's height, or 0 for its own.</param>
 /// <param name="Watts">What its radio sends with, or 0 for its band's own.</param>
 /// <param name="Scatter">Whether it has a troposcatter set.</param>
-public readonly record struct DishFit(float HeightMetres, float Watts, bool Scatter)
+/// <param name="Laser">Whether it has a laser beside it (Radio 0.194.0, RU14).</param>
+public readonly record struct DishFit(float HeightMetres, float Watts, bool Scatter, bool Laser = false)
 {
     public static DishFit Of(Thing? dish) => Backbone.Inner(dish)?.TryGetComp<CompPhobosBuildingUpgrades>() is { } upgrades
-        ? new DishFit(upgrades.Figure(RadioUpgrades.HeightMetres, 0f), upgrades.Figure(RadioUpgrades.MicrowaveWatts, 0f), upgrades.Figure(RadioUpgrades.ScatterSet, 0f) >= 1f)
+        ? new DishFit(upgrades.Figure(RadioUpgrades.HeightMetres, 0f), upgrades.Figure(RadioUpgrades.MicrowaveWatts, 0f), upgrades.Figure(RadioUpgrades.ScatterSet, 0f) >= 1f,
+            upgrades.Figure(RadioUpgrades.LaserHead, 0f) >= 1f)
         : default;
 }
 
@@ -276,7 +292,7 @@ public static class Backbone
         List<BackboneLink> aimed = links.Where(link => link.Has(place)).OrderByDescending(link => link.band!.scatter).ToList();
         var shared = new List<(Thing, BackboneLink?)>();
         foreach (Thing packed in site.PackedDishes.Where(thing => KindOf(thing) != null)
-            .OrderByDescending(thing => DishFit.Of(thing).Scatter).ThenByDescending(thing => DishFit.Of(thing).Watts))
+            .OrderByDescending(thing => DishFit.Of(thing).Scatter).ThenByDescending(thing => DishFit.Of(thing).Laser).ThenByDescending(thing => DishFit.Of(thing).Watts))
         {
             ThingDef kind = KindOf(packed)!;
             BackboneLink? link = aimed.FirstOrDefault(l => l.At(place).kind == kind);
@@ -394,10 +410,12 @@ public static class Backbone
             if (was != link.State) Version++;
             return;
         }
+        LightState light = link.Light;
         bool weighed = Weigh(link, rules);
         link.State = Find.TickManager.TicksGame < link.readyTick ? BackboneState.Aiming : StateOf(link, rules);
         if (weighed || was != link.State) Version++;
         if (link.Up && was != BackboneState.Up) NoteUp(link);
+        if (link.Up) BackboneLight.Note(link, light);
         if (was == BackboneState.Up && link.State == BackboneState.Rain && Seen.Wants("radio.backbone-rain", null, "cut"))
             Seen.Note("radio.backbone-rain", null, Names(link) + ", " + link.band!.label, "cut", new[] { new KeyValuePair<string, double>("rainMm", link.RainMm) });
     }
@@ -413,7 +431,9 @@ public static class Backbone
         signature = Gen.HashCombineInt(signature, (int)Math.Round(rain * 2.0));
         signature = Gen.HashCombineInt(signature, (int)RadioMod.Settings.dataSpeed);
         Thing? dishA = DishOf(link.a, link), dishB = DishOf(link.b, link);
-        signature = Gen.HashCombineInt(signature, Gen.HashCombineInt(DishFit.Of(dishA).GetHashCode(), DishFit.Of(dishB).GetHashCode()));
+        DishFit fitA = DishFit.Of(dishA), fitB = DishFit.Of(dishB);
+        signature = Gen.HashCombineInt(signature, Gen.HashCombineInt(fitA.GetHashCode(), fitB.GetHashCode()));
+        signature = Gen.HashCombineInt(signature, BackboneLight.SignatureOf(link, fitA, fitB, rules));
         if (signature == link.Signature && link.Evaluation != null) return false;
         link.Signature = signature;
         RelayNode a = NodeOf(link.a.place, dishA, link.a.kind, link.band), b = NodeOf(link.b.place, dishB, link.b.kind, link.band);
@@ -421,6 +441,7 @@ public static class Backbone
         link.Evaluation = WorldPlaces.SameLayer(tileA, tileB) ? LinkBudgetService.EvaluateWorld(a, b, rules) : null;
         link.RainMm = rain;
         link.RainDb = link.Evaluation is { } link2 ? BackboneWeather.FadeDb(link.band, rain, link2.DistanceMetres, rules) : 0.0;
+        (link.Light, link.LightBps) = BackboneLight.Weigh(link, fitA, fitB, rules);
         return true;
     }
 
@@ -583,7 +604,8 @@ public static class Backbone
             // Radio 0.187.0: one with a troposcatter set goes to another with one, and else is kept back.
             bool scatters = from.Fit.Scatter;
             BackboneDish? free = Dishes(place).Where(dish => dish.Link == null).OrderByDescending(dish => scatters && dish.Fit.Scatter)
-                .ThenByDescending(dish => dish.Figures.diameterMetres).ThenBy(dish => dish.Fit.Scatter).ThenByDescending(dish => dish.Fit.Watts).FirstOrDefault();
+                .ThenByDescending(dish => dish.Figures.diameterMetres).ThenBy(dish => dish.Fit.Scatter).ThenByDescending(dish => dish.Fit.Laser && from.Fit.Laser)
+                .ThenByDescending(dish => dish.Fit.Watts).FirstOrDefault();
             if (free != null) targets.Add(free);
         }
         return targets.OrderBy(dish => WorldPlaces.TilesApart(from.Place.Tile, dish.Place.Tile)).ToList();
