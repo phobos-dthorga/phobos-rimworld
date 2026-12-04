@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "note": "How this repository's pictures and sounds are made from D'thorga Companion's art and sound plugin (phobos-companion, docs/art-and-sound.md). 'send' is every folder whose pictures may go to a paid service: our own art only. 'waiting' is the request files a session left for the owner to run; a request leaves the list once its tries are made. A style's words go round the owner's own.",
+  "program": "scripts/art/bench.py",
+  "send": [
+    "assets",
+    "mods"
+  ],
+  "waiting": [],
+  "sets": [
+    {
+      "id": "phobos-radio",
+      "title": "Radio",
+      "assets": "assets/phobos-radio",
+      "textures": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Own"
+    },
+    {
+      "id": "phobos-vehicles",
+      "title": "Vehicles",
+      "assets": "assets/phobos-vehicles",
+      "textures": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Own"
+    },
+    {
+      "id": "phobos-medical",
+      "title": "Medical",
+      "assets": "assets/phobos-medical",
+      "textures": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Own"
+    },
+    {
+      "id": "phobos-chemistry",
+      "title": "Chemistry",
+      "assets": "assets/phobos-chemistry",
+      "textures": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Own"
+    },
+    {
+      "id": "phobos-framework",
+      "title": "Framework",
+      "assets": "assets/phobos-framework",
+      "textures": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Own"
+    }
+  ],
+  "styles": [
+    {
+      "id": "machine",
+      "title": "A machine or building",
+      "help": "Seen from straight above, as most of the game's machines are.",
+      "kind": "picture",
+      "with": "openai/gpt-image-2.6-sunburst",
+      "quality": "medium",
+      "width": 1024,
+      "height": 1024,
+      "tries": 2,
+      "pixels": 192,
+      "before": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of: ",
+      "after": "\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object.",
+      "go_by": [
+        {
+          "path": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+          "role": "our approved outdoor machine stand from the same game, seen from above: match its camera, outline weight, shading and finish only; draw a completely different object"
+        }
+      ]
+    },
+    {
+      "id": "upright",
+      "title": "Something that stands up",
+      "help": "A mast, a lamp, a sign: seen from in front and a little above.",
+      "kind": "picture",
+      "with": "openai/gpt-image-2.6-sunburst",
+      "quality": "medium",
+      "width": 1024,
+      "height": 1024,
+      "tries": 2,
+      "pixels": 160,
+      "before": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of: ",
+      "after": "\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object.",
+      "go_by": [
+        {
+          "path": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+          "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+        }
+      ]
+    },
+    {
+      "id": "item",
+      "title": "A thing that lies about",
+      "help": "A kit, a tool, a crate: what lies in a stockpile or is carried.",
+      "kind": "picture",
+      "with": "openai/gpt-image-2.6-sunburst",
+      "quality": "medium",
+      "width": 1024,
+      "height": 1024,
+      "tries": 2,
+      "pixels": 128,
+      "before": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: ",
+      "after": "\n\nSquare canvas, plain pure white background, the object centred and filling about 90 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object.",
+      "go_by": [
+        {
+          "path": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteGeo.png",
+          "role": "our approved satellite on its cradle from the same game: match its outline weight, shading and finish only; draw a completely different object"
+        }
+      ]
+    },
+    {
+      "id": "icon",
+      "title": "A button or an icon",
+      "kind": "picture",
+      "tries": 3,
+      "help": "Drawn on your own graphics card.",
+      "waits": "Your icons are drawn on your graphics card in a night run, which the plugin can't start yet. Ask a session for one."
+    },
+    {
+      "id": "once",
+      "title": "A sound heard once",
+      "help": "A click, a thud, a pump starting. Made on your processor, at no cost.",
+      "kind": "sound",
+      "seconds": 3,
+      "loop": false,
+      "tries": 3,
+      "before": "",
+      "after": " Dry and clean, mellow, no high whistle, no voices, no music. Not loud, not alarming. Length: {seconds} seconds"
+    },
+    {
+      "id": "round",
+      "title": "A sound that goes round and round",
+      "help": "A hum, a fire, an engine. Made on your processor, at no cost.",
+      "kind": "sound",
+      "seconds": 10,
+      "loop": true,
+      "tries": 3,
+      "before": "",
+      "after": " Low pitched, steady, even and unbroken, no high whine, no beeps, no voices, no music. Not loud, not alarming. Length: {seconds} seconds"
+    }
+  ]
+}

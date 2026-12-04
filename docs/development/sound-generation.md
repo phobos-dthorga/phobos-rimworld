@@ -38,6 +38,7 @@ How Framework services works now: [systems/framework-services.md](systems/framew
 | ffmpeg for all processing, not Python audio libraries | Owner, 10 Nov 2026 |
 | A lowered listening copy with the high frequencies moved down | Owner, 10 Nov 2026 ("just for the moment") |
 | Go for the tools and the pilot | Owner, 10 Nov 2026 |
+| Sounds asked for from D'thorga Companion's art and sound plugin are made here too, never by a paid service | Owner, 4 Dec 2026: "My own system, it's cheap and easy enough to do". `scripts/art/bench.py` runs `sa3-sfx` on the processor; two sounds took 58 seconds ([art pipeline](art-pipeline.md#asked-for-from-the-companion)) |
 | Running small models on the processor beside the game | Owner, 10 Nov 2026 (asked whether it could share the PC with RimWorld) |
 | **The distilled model (`sa3-sfx`) by default, 3 seeds per sound** | Owner, 10 Nov 2026, after the pilot: all four picks were distilled, none of its 8 sounds clipped against 4 of 8 at full steps, and it is 7 times faster. Full steps (perhaps at a lower guidance than the template's 7, untested) and Medium stay fallbacks for a sound that will not come right |
 | Which processors, the priority, the thread count and the free-memory floor | Agent choices |

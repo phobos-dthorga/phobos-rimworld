@@ -38,6 +38,7 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
 | What updating or going back would change | `installs.py` | `installs.md` |
 | The code behind a changelog entry | `changes.py` | `changes.md` |
 | What happened to our mods over time | `history.py` | `history.md` |
+| What D'thorga Companion's art and sound plugin would ask, show or put in (`look`, `ready`: a question as JSON on standard input) | `art/bench.py` | `docs/development/art-pipeline.md` (this repository) |
 | What is safely copied; copying what cannot be made again | `safe-copies.py` | `safe-copies.md` |
 | The paths and settings a script reads | `settings.py` | `settings.md` |
 | Whether textures need encoding | `textures.py` | `rimworld-textures.md` |

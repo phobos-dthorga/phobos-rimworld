@@ -60,6 +60,16 @@ standing rules for every picture and sound the mods ship or the tools generate. 
   its own colours and repainted. Never show the owner a card from a raw original or a smoothed enlargement alone. **Its tries are
   offered on D'thorga Companion's Picks page too** (the owner's choice of 23 Nov 2026), as are a listening page's sounds with
   `sound_review.py --offer`: the owner picks there, and a session applies the pick and settles it (`docs/development/art-pipeline.md`).
+- **The owner can have art made and put in without a session** (owner, 4 Dec 2026: D'thorga Companion's plugin, "Let's go ahead with Steps
+  #1 through #3"). `config/art.json` says how, and `scripts/art/bench.py` is the program the plugin asks
+  (`docs/development/art-pipeline.md`, "Asked for from the Companion"). So:
+  - **Leave a paid request or a sound for the owner to run by adding its request file to `waiting` in `config/art.json`**, in the commit
+    that writes it; give each entry a `title`, and `art_plan.item`, `ships_as` and, for a sound, `export` (its whole line for
+    `exports.json`) or `replaces`, so their pick can go in by a press. Take the file out of `waiting` once its tries are made.
+  - **Look for what the owner made before making art**: uncommitted files under `assets/*/generated`, `assets/*/requests/own-*.json` and
+    the mods' `Textures/.../Own` folders are theirs. Commit them, take the originals to the art branches, and wire up a new picture they
+    put in.
+  - **A style's wording or reference learnt to be better goes into `config/art.json`** in the same change, as into these rules.
 - **`python scripts/art/edge_check.py check` finds loose specks, loose strokes and pale fringes round shipped pictures** (part of the
   gate; `scan PATH` for any picture): crumbs, ghost outlines and white background left on by a cut-out. A flagged picture is fixed,
   or, when its marks are drawn on purpose (damage marks, frost, spilled seeds, a white icon), listed under `accepted` in

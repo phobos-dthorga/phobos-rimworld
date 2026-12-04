@@ -1,4 +1,4 @@
-"""The OpenAI image API (gpt-image-2) as a paid art engine: request checks, cost, the spending cap and the call itself.
+"""The OpenAI image API as a paid art engine: request checks, cost, the spending cap and the call itself.
 
 Used by scripts/generate-art.py for requests with "engine": "openai". Nothing here runs on the graphics card: every image is
 made on OpenAI's servers and **paid for per image** from the owner's prepaid credit. The key comes from the OPENAI_API_KEY
@@ -15,7 +15,8 @@ that name the files; running the same attempt again gives a different picture.
 
 Figures and sources (read 8 November 2026; they move, so re-read before trusting a cost):
 - Request fields, sizes and response: OpenAI's API reference, https://developers.openai.com/api/reference/resources/images
-- Token prices: OpenAI's pricing page, https://developers.openai.com/api/docs/pricing (standard tier, gpt-image-2).
+- Token prices: OpenAI's pricing page, https://developers.openai.com/api/docs/pricing (standard tier; read again on 4 December 2026,
+  the same for all three models).
 - Per-image estimates: OpenAI's image generation guide, https://developers.openai.com/api/docs/guides/image-generation,
   read through a summary rather than the page's own words, so unverified. They are only the cap's look-ahead; the cost
   recorded for each image is worked out from the token counts the API returns.
@@ -31,7 +32,12 @@ import urllib.request
 import uuid
 
 API = 'https://api.openai.com/v1'
-MODEL = 'gpt-image-2'
+# The model since 4 December 2026 ("Whichever one you suggest we should migrate towards", the owner): OpenAI ends gpt-image-2 on
+# 10 February 2027 and names two equal replacements at the same prices, Sunburst "where editing precision matters most". Ours are
+# nearly always drawn after references, so it is the agent's choice, for the owner's eye to confirm on its first pictures. A request may
+# name another of these as its "model".
+MODEL = 'gpt-image-2.6-sunburst'
+MODELS = (MODEL, 'gpt-image-2.6-flare', 'gpt-image-2')
 KEY_VARIABLE = 'OPENAI_API_KEY'
 SERVICE = 'OpenAI'
 TERMS_READ = '2026-11-08'
@@ -41,7 +47,7 @@ TERMS_NOTE = ('OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in t
               'automated reads, so the owner confirms the current text.')
 
 QUALITIES = ('low', 'medium', 'high')
-BACKGROUNDS = ('auto', 'opaque', 'transparent')  # transparent is a preview feature on gpt-image-2 (API reference).
+BACKGROUNDS = ('auto', 'opaque', 'transparent')  # transparent was a preview feature on gpt-image-2 (API reference).
 MODERATION = ('auto', 'low')
 MAX_REFERENCES = 16      # "For GPT image models, you can provide up to 16 images" (API reference).
 SIZE_STEP = 16           # Width and height must both be divisible by 16 (API reference, and the API's own refusal).
@@ -58,7 +64,11 @@ PRICE_PER_MILLION = {'text_input': 5.00, 'image_input': 8.00, 'image_output': 30
 # high 0.211 at 1024x1024, and less at 1024x1536. The highest per quality is used, scaled up for anything larger than
 # 1024x1536. Each reference adds an authored allowance of 6,000 image-input tokens (US$0.048), an overstatement on purpose:
 # the guide gives no reference-token figure for gpt-image-2.
-ESTIMATE_PER_IMAGE = {'low': 0.006, 'medium': 0.053, 'high': 0.211}
+# OpenAI doesn't say how many tokens its 2.6 models write at each quality (read 4 December 2026), so every quality is counted as
+# D'thorga Companion counts its dearest: 96 by 96 tokens for 1024 by 1024, US$0.28, and half as much again for 1024 by 1536. What a
+# picture really cost is in its record, from the API's own counts; put the real figures here once there are some.
+ESTIMATE_PER_IMAGE = {'low': 0.415, 'medium': 0.415, 'high': 0.415}
+ESTIMATE_GPT_IMAGE_2 = {'low': 0.006, 'medium': 0.053, 'high': 0.211}
 ESTIMATE_BASE_PIXELS = 1024 * 1536
 REFERENCE_TOKEN_ALLOWANCE = 6000
 
@@ -84,6 +94,11 @@ class ApiError(RuntimeError):
 def redact(text):
     """Blank out anything shaped like an API key, so an error message can be printed and saved safely."""
     return KEY_PATTERN.sub('sk-[hidden]', str(text))
+
+
+def model_of(req):
+    """The OpenAI model a request is for: its own, or the one in use."""
+    return req.get('model', MODEL)
 
 
 def settings(req):
@@ -148,7 +163,9 @@ def request_problems(req, allowed_roots=None, root=None):
             if outside_own_art(path, allowed_roots):
                 problems.append(f'{name}: reference {ref} is outside our own art, so it may not be sent to a paid service '
                                 "(the game's textures and other authors' art stay on this PC)")
-    for unused in ('init', 'lora', 'steps', 'cfg', 'model'):
+    if model_of(req) not in MODELS:
+        problems.append(f'{name}: model {model_of(req)!r} is not one of {", ".join(MODELS)}')
+    for unused in ('init', 'lora', 'steps', 'cfg'):
         if unused in req:
             problems.append(f'{name}: {unused!r} is a local-engine setting the OpenAI engine cannot use')
     if not req.get('prompt'):
@@ -161,7 +178,8 @@ def estimate_usd(req):
     quality = settings(req)['quality']
     scale = max(1.0, req['width'] * req['height'] / ESTIMATE_BASE_PIXELS)
     references = len(reference_paths(req))
-    return ESTIMATE_PER_IMAGE.get(quality, ESTIMATE_PER_IMAGE['high']) * scale + \
+    per_image = ESTIMATE_GPT_IMAGE_2 if model_of(req) == 'gpt-image-2' else ESTIMATE_PER_IMAGE
+    return per_image.get(quality, per_image['high']) * scale + \
         references * REFERENCE_TOKEN_ALLOWANCE * PRICE_PER_MILLION['image_input'] / 1e6
 
 
@@ -205,7 +223,7 @@ class Budget:
 def generation_body(req):
     """The JSON body for a plain generation."""
     chosen = settings(req)
-    body = {'model': MODEL, 'prompt': req['prompt'], 'size': f'{req["width"]}x{req["height"]}', 'quality': chosen['quality'],
+    body = {'model': model_of(req), 'prompt': req['prompt'], 'size': f'{req["width"]}x{req["height"]}', 'quality': chosen['quality'],
             'n': 1, 'output_format': 'png'}
     for key in ('background', 'moderation'):
         if chosen[key] is not None:
@@ -277,12 +295,12 @@ def png_size(data):
 def record_fields(req):
     """What the record of an OpenAI image says about how it was made."""
     fields = {
-        'generator': f'OpenAI {MODEL} through the OpenAI image API (paid per image)',
+        'generator': f'OpenAI {model_of(req)} through the OpenAI image API (paid per image)',
         'engine': 'openai',
-        'model': MODEL,
+        'model': model_of(req),
         'seed_note': 'an attempt number naming the file; the API takes no seed, so a rerun gives a different image',
         'quality': settings(req)['quality'],
-        'ai_disclosure': f'Made with generative AI: OpenAI {MODEL}, prompted by the Phobos art scripts.',
+        'ai_disclosure': f'Made with generative AI: OpenAI {model_of(req)}, prompted by the Phobos art scripts.',
         'terms': TERMS_NOTE,
     }
     for key in ('background', 'moderation'):

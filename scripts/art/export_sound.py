@@ -277,10 +277,11 @@ def export_one(exe, spec, generated, game):
             reference['effective'] = f'{reference["effective_lufs"]} LUFS'
             processing['levelled_by'] = f'loudness, to {target_lufs} LUFS'
         processing['gain_db'] = gain
-        target.parent.mkdir(parents=True, exist_ok=True)
-        sound_review.run_ffmpeg(exe, ['-i', str(work), '-af', f'volume={gain}dB', '-c:a', 'libvorbis', '-q:a', OGG_QUALITY, str(target)])
-    result = review(exe, target, spec['kind'] == 'loop')
-    entry = {'name': spec['name'], 'target': spec['target'], 'sha256': sha256(target), 'master_sha256': sha256(master),
+        landed = art_paths.landing(target)
+        landed.parent.mkdir(parents=True, exist_ok=True)
+        sound_review.run_ffmpeg(exe, ['-i', str(work), '-af', f'volume={gain}dB', '-c:a', 'libvorbis', '-q:a', OGG_QUALITY, str(landed)])
+    result = review(exe, landed, spec['kind'] == 'loop')
+    entry = {'name': spec['name'], 'target': spec['target'], 'sha256': sha256(landed), 'master_sha256': sha256(master),
              'fingerprint': fingerprint(spec, master),
              'date': _dt.date.today().isoformat(), 'ffmpeg': sound_review.ffmpeg_version(exe), 'processing': processing,
              'reference': {key: reference[key] for key in ('defName', 'effective', 'volume', 'distance', 'channels')},
@@ -289,6 +290,12 @@ def export_one(exe, spec, generated, game):
                         else {key: source.get(key) for key in ('generator', 'model', 'model_sha256', 'seed', 'steps', 'cfg', 'prompt')})}
     art_paths.record_path(target.with_name(target.name + '.record.md')).write_text(record_text(spec, entry), encoding='utf-8')
     return entry
+
+
+def refusals(spec, entry):
+    """Why an exported sound may not ship: its serious flags, and a loop that is too short."""
+    short = too_short(spec, entry['result'].get('seconds'))
+    return [flag for flag in entry['result']['flags'] if flag in EXPORT_FLAGS_TO_REFUSE] + ([short] if short else [])
 
 
 def check(specs, records):
@@ -375,10 +382,7 @@ def main(argv=None):
             print(f'{spec["name"]}: unchanged, left as it is')
             continue
         entry = export_one(exe, spec, generated, game)
-        bad = [flag for flag in entry['result']['flags'] if flag in EXPORT_FLAGS_TO_REFUSE]
-        short = too_short(spec, entry['result'].get('seconds'))
-        if short:
-            bad.append(short)
+        bad = refusals(spec, entry)
         if bad and not args.force:
             (ROOT / spec['target']).unlink()
             art_paths.record_path((ROOT / spec['target']).with_name(Path(spec['target']).name + '.record.md'), make=False).unlink()

@@ -38,7 +38,7 @@ Verified against the records on 17 Nov 2026 (the engine named in each texture's 
 | What | Route | Engine in a request | Since | Where it is recorded |
 | --- | --- | --- | --- | --- |
 | Machines, furniture, items and button icons | Local: ComfyUI on the owner's graphics card, **FLUX.2 Klein 4B base with references** (our stand-in drawings and picks, and the game's sprites, which never leave the PC), with **house-v2**, the style model trained on our own picks (owner, 1 Dec 2026; [Style training](#style-training)) | `klein-base` | 5 Nov 2026 | [Models](#models), [art backlog](art-backlog.md) |
-| Vehicle bodies, their overlays, fittings and parts, and some vehicle icons | Paid: **the OpenAI image API** (gpt-image-2), with only our own art as references | `openai` | 8 Nov 2026, the owner's pick | [Paid generation rules](paid-image-generation-rules.md) |
+| Vehicle bodies, their overlays, fittings and parts, and some vehicle icons | Paid: **the OpenAI image API** (GPT Image 2.6 Sunburst since 4 Dec 2026; gpt-image-2 before, [why](paid-image-generation-rules.md#the-model)), with only our own art as references | `openai` | 8 Nov 2026, the owner's pick | [Paid generation rules](paid-image-generation-rules.md) |
 | Vehicle east and south facings, paint masks and the 64 px icon | Code, from the north body: `scripts/art/export_vehicle.py` turns it, so the facings never drift | none | 8 Nov 2026 | [Vehicle paint masks](vehicle-paint-masks.md) |
 | Workshop preview backgrounds | Local: **Flux.1-schnell**; the names are added by `scripts/art/make_preview.py`. Z-Image (`zimage`) was tried for backgrounds; all seven shipped previews are Flux.1-schnell | `schnell` | 19 Oct 2026 | [Preview backgrounds](../../assets/phobos-previews/README.md) |
 | Linked atlases (the radio's coax), stand-in drawings and placeholders | **Code**: `assets/phobos-radio/make_textures.py`, `assets/phobos-medical/draw_placeholders.py` | none | 19 Oct 2026 | [Radio art](../../assets/phobos-radio/README.md) |
@@ -48,6 +48,24 @@ Verified against the records on 17 Nov 2026 (the engine named in each texture's 
 
 The other routes weighed (Gemini, fal.ai, Midjourney and others, the view-angle models) are in the
 [image routes research](image-routes-research.md).
+
+## Asked for from the Companion
+
+**Since 4 Dec 2026 the owner can do the whole way without a session**, with D'thorga Companion's plugin **D'thorga Art and Sound**
+([its design](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/art-and-sound.md)). **Not tested on screen.** The plugin knows
+no game: it asks `scripts/art/bench.py`, which uses the same tools as below.
+
+| Step | What does it |
+| --- | --- |
+| What is asked | The owner's words in a style of `config/art.json`, or a request file a session listed there under `waiting` |
+| A picture | The Companion asks the paid service after the owner's yes, with the owner's key. The original, its record and the request land where a session's would |
+| A sound | `art-run.py generate --cpu`: `sa3-sfx` on the processor, beside the game, as [sound generation](sound-generation.md) allows |
+| The tries | `review_cards.py`'s export and edge check, or `sound_review.py`'s levelled, lowered and drawn copies, on the Picks page |
+| The pick, put in | `ship_picks.py` or `export_sound.py`, writing under the folder `PHOBOS_ART_OUT` names; the Companion then puts the files in place. **A picture must come out as the very one picked**, pixel by pixel |
+
+**It commits nothing and knows nothing of Defs.** A session commits what is there, archives the originals, and makes something use a new
+picture. **What it leaves to a session, and says so**: vehicle bodies and anything with several views, what needs a paint mask, icons (they
+wait for night runs from the plugin), a try whose original is not on this PC, and a sound refused by the export's own checks.
 
 ## The steps, in order
 

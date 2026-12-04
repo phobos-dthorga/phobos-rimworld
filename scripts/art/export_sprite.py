@@ -328,13 +328,14 @@ def export(source, target, size, aspect, threshold, soft, all_white=False, as_si
     # Shrunk premultiplied, so the clear background's white never bleeds into the edge (12 Nov 2026: it left a pale rim on every icon).
     sprite = sprite.convert('RGBa').resize((size * aspect_w // min(aspect_w, aspect_h), size * aspect_h // min(aspect_w, aspect_h)),
                                            Image.LANCZOS).convert('RGBA')
-    target.parent.mkdir(parents=True, exist_ok=True)
-    sprite.save(target, optimize=True)
+    landed = art_paths.landing(target)
+    landed.parent.mkdir(parents=True, exist_ok=True)
+    sprite.save(landed, optimize=True)
     record = {
         'target': repo_path(target),
         'source': repo_path(source),
         'source_sha256': file_sha256(source),
-        'target_sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
+        'target_sha256': hashlib.sha256(landed.read_bytes()).hexdigest(),
         'size': list(sprite.size),
         'white_threshold': threshold,
         'soft_edge': soft,
