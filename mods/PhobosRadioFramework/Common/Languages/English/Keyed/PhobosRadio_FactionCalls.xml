@@ -36,7 +36,7 @@
 
   <PhobosRadioCall_Greeting>{SETTLEMENT} of {FACTION} answers on the radio. The line is {LINE}.</PhobosRadioCall_Greeting>
   <PhobosRadioCall_MarginalWarning>It is a poor line: a request may be misheard (about {CHANCE} of the time), the goodwill spent all the same.</PhobosRadioCall_MarginalWarning>
-  <PhobosRadioCall_DigitalOnly>Only digital messages get through to them from here, a few words at a time: requests and a check-in, nothing more.</PhobosRadioCall_DigitalOnly>
+  <PhobosRadioCall_DigitalOnly>Only digital messages get through to them from here, a few words at a time: requests and a check-in, nothing more. What they read is what you sent.</PhobosRadioCall_DigitalOnly>
   <PhobosRadioCall_ByMorse>You are talking by Morse, a letter at a time: slow, but everything gets through.</PhobosRadioCall_ByMorse>
   <PhobosRadioCall_CleanLine>It is a clean line: requests cost a little less than over the comms console.</PhobosRadioCall_CleanLine>
   <PhobosRadioCall_Trader>Request a trader caravan from here (cost: {GOODWILL} goodwill; about {TIME} on the way)</PhobosRadioCall_Trader>
@@ -60,12 +60,18 @@
   <PhobosRadioNews_RaidWarning>{FACTION} calls from {SETTLEMENT}: raiders are heading for {COLONY}. They should arrive in about {TIME}. Get ready.</PhobosRadioNews_RaidWarning>
 
   <!-- Favours owed (Radio 0.159.0). Agent-authored, for the owner's review. -->
-  <PhobosRadioFavour_LetterNote>{FACTION} can hardly think better of us than it does. Goodwill there is no room for is not lost: every {WORTH} of it is a favour owed to us, a trader caravan sent for nothing when we ask.</PhobosRadioFavour_LetterNote>
-  <PhobosRadioFavour_Owed>{FACTION} cannot think better of us, and owes us a favour: a trader caravan for nothing. Call them by radio when you want it, or ask one of their traders.</PhobosRadioFavour_Owed>
+  <PhobosRadioFavour_LetterNote>{FACTION} can hardly think better of us than it does. Goodwill there is no room for is not lost: every {WORTH} of it is a favour owed to us: a trader caravan sent for nothing when we ask, or part of the price of something else they send.</PhobosRadioFavour_LetterNote>
+  <PhobosRadioFavour_Owed>{FACTION} cannot think better of us, and owes us a favour: a trader caravan for nothing, or part of the price of something they send. Call them by radio when you want it, or ask one of their traders for the caravan.</PhobosRadioFavour_Owed>
   <PhobosRadioFavour_Towards>{FACTION} cannot think better of us, but will remember this ({HELD} of {WORTH} towards a trader caravan sent for nothing).</PhobosRadioFavour_Towards>
   <PhobosRadioFavour_Greeting>{FACTION} remembers what we have done for them: {HELD} of {WORTH} towards a trader caravan sent for nothing.</PhobosRadioFavour_Greeting>
   <PhobosRadioFavour_Trader>Request a trader caravan from here (free, as a favour; favours owed to us: {OWED}; about {TIME} on the way)</PhobosRadioFavour_Trader>
   <PhobosRadioFavour_Misheard>The line breaks up. {FACTION} heard only part of it and nothing will come of it. They still owe us the favour.</PhobosRadioFavour_Misheard>
+  <!-- What they send, asked for by radio (Radio 0.204.0). {WHAT}: "medicine", or a list, "Component x2 and Steel x40". -->
+  <PhobosRadioDispatch_AsFavour>As a favour they owe us: {WHAT} ({GOODWILL} goodwill; favours owed to us: {OWED})</PhobosRadioDispatch_AsFavour>
+  <PhobosRadioDispatch_ReadBack>The line is weak, so {FACTION} reads back what they wrote down:\n\n  {WHAT}\n\nIs that right? They send what they wrote down.</PhobosRadioDispatch_ReadBack>
+  <PhobosRadioDispatch_Right>Yes, send that ({GOODWILL} goodwill)</PhobosRadioDispatch_Right>
+  <PhobosRadioDispatch_SayAgain>No, say it again</PhobosRadioDispatch_SayAgain>
+
   <PhobosRadioFavour_CaravanOption>Ask {TRADER} to have another caravan sent (free: they owe us a favour)</PhobosRadioFavour_CaravanOption>
   <PhobosRadioFavour_CaravanAsked>{COLONIST} asked {TRADER} of {FACTION} to have another caravan sent: {KIND}. Word goes home with them, and the caravan should come in about {TIME}. It costs us nothing: they owed us a favour.</PhobosRadioFavour_CaravanAsked>
 

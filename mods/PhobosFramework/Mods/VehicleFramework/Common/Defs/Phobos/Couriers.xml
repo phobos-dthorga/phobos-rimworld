@@ -18,4 +18,12 @@
     <order>200</order>
     <arrivalText>The bundles come down under parachutes, drifting with the wind; colonists will de-rig them where they land.</arrivalText>
   </Phobos.Framework.Dispatches.PhobosCourierDef>
+
+  <!-- Vehicles, aircraft and convoys that cannot go on, for a faction to be asked about (Framework 0.452.0). -->
+  <Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
+    <defName>PhobosTrouble_Vehicles</defName>
+    <label>stuck vehicles</label>
+    <description>Vehicles and aircraft that cannot start, move or take off, on a map or in a convoy.</description>
+    <workerClass>Phobos.VehicleSystems.DispatchTroubleSource_Vehicles</workerClass>
+  </Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
 </Defs>

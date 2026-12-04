@@ -223,7 +223,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Every radio counts](radio-everywhere.md) (3 Dec 2026): vehicles, aircraft and satellites on the radio, RV1 to RV6, all built.
 - [Electronic warfare](electronic-warfare.md) (27 Nov 2026): jamming as radio noise for every aircraft and vehicle, EW1 to EW25. Slices 1 to 4 built, untested.
 - [Every machine is radio noise](radio-machine-noise.md) (30 Nov 2026): the owner's four layers of machine noise. MN1, MN2, MN4 to MN8 built, untested.
-- [The over-the-horizon radar](radio-over-the-horizon.md) (4 Dec 2026): two far sites that see 17 to 100 tiles off; OH1 to OH16. Slices 1 to 3 built.
+- [The over-the-horizon radar](radio-over-the-horizon.md) (4 Dec 2026): two far sites that see 17 to 100 tiles off; OH1 to OH16. Slices 1 to 4 built.
 - [Power for far places](remote-power.md) (4 Dec 2026): power lines across the world map, RP1 to RP12. The owner chose every part; not built yet.
 - [Radar and air defence](radar-and-air-defence.md) (28 Nov 2026): radar, our own SAM sites, countermeasures beyond missiles, RD1 to RD32. Research.
 - [The analyser bench in the wider world](analyser-bench.md) (29 Nov 2026): the Crawler's lab part made, sold and used in colonies and vehicles. Design.
@@ -238,7 +238,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Radio mail](radio-mail.md) (4 Dec 2026): inbox, postmarks, mail that waits and crosses by HF. All 6 slices built (0.197.0), untested.
 - [A laptop, a pocket terminal and a phone](radio-pocket-computers.md) (4 Dec 2026): mail in the wild, text for people, cells. Design only.
 - [A radio station for music and talk](radio-broadcast-station.md) (4 Dec 2026): hosts, tapes, fans, crews, towns; BR1 to BR49. Design only.
-- [Dispatches](faction-dispatches.md) (4 Dec 2026): help and goods from other factions, rescue from a breakdown; FD1 to FD24. Core, gravships built, untested.
+- [Dispatches](faction-dispatches.md) (4 Dec 2026): help and goods from other factions, rescue from a breakdown; FD1 to FD24. Built to radio, untested.
 - [A living region](living-region.md) (4 Dec 2026): towns' own radios, air traffic, crossfire, the storyteller. Radios and pasts built (0.201.0), untested.
 
 ## Art and sound

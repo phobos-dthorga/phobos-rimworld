@@ -140,8 +140,10 @@ standing orders too. Radar does not pack up.
 - **Allies warn of raids**: with an ally's settlement in reach, raiders heading your way are reported by radio, and the raid comes
   about three hours later. A setting switches this off.
 - **A first call to a settlement earns its QSL card**, and every call goes in the station's logbook.
-- **A supply drop by radio** (from 0.54.0): an ally on a radio call can drop supplies by parachute, as the console offers, at 10
-  goodwill over a clean line instead of 15.
+- **What they send, by radio** (from 0.204.0): everything a comms console offers of
+  [help from other factions](help-from-other-factions.md), a supply drop from an ally and help with a breakdown, at **two thirds of the
+  console's price on a clean line**. On a weak voice line **they read back what they wrote down, and it may be wrong**:
+  [read it before you say yes](help-from-other-factions.md#by-radio).
 - **See who you can call** (from 0.54.0): select your colony on the world map, and a line runs to each faction settlement your radio
   reaches, in the colour of how good the line is.
 
@@ -906,7 +908,7 @@ When a town's healer or builder is gone and they ask for someone to come, the le
 ### Favours owed to you
 
 **A faction at 100 goodwill cannot think better of you, so it owes you instead** (from 0.159.0). Goodwill you earn by helping them that has
-no room is remembered, and **every 12 is one favour: a trader caravan for nothing**.
+no room is remembered, and **every 12 is one favour: a trader caravan for nothing, or up to 12 goodwill off what they send you**.
 
 - **What counts**: going to a town that asked, an hour on the radio for a neighbour, messages passed on, and (from 0.160.0) a
   [research project](#research-together-with-a-town-from-01600) finished together, and (from 0.166.0)
@@ -914,6 +916,7 @@ no room is remembered, and **every 12 is one favour: a trader caravan for nothin
   a whole favour; hours on the radio add up to one. Chats and check-ins do not count.
 - **To use it**: call them by radio and ask for a trader caravan, which says **free, as a favour**; or ask a visiting trader, where your
   radio cannot reach the faction. They must still be an ally, and the usual wait between caravans stands.
+- **For supplies or help with a breakdown** (from 0.204.0): on a radio call each offer has a second line, **as a favour they owe us**.
 - **At most 3** are owed at once. The **comms console** does not know of favours and still charges goodwill.
 - **A poor line that garbles the request** leaves the favour owed. A caravan ambushed on its way is gone, and the favour with it.
 
@@ -1066,7 +1069,7 @@ inspect text says so. You need an **HF station at home** with an antenna on a ba
 - **Call another faction from the road** (from 0.92.0): select the convoy on the world map and press **Call a faction**. It lists
   the settlements the convoy's radios reach now (its ordinary radio through any relay, or a vehicle's HF set); the convoy's best
   talker makes the call. **A check-in** is the convoy's own, **a first call earns a QSL card worked from the road**, and **a trader
-  or help you ask for goes to your nearest colony**, and so does an **allied supply drop**. Where no voice reaches a town, a convoy with the **compact set** still gets a request or a check-in through by **digital** (from 0.95.0).
+  or help you ask for goes to your nearest colony**, and so does an **allied supply drop**; **help with a breakdown goes to whatever is stuck**, the convoy itself too. Where no voice reaches a town, a convoy with the **compact set** still gets a request or a check-in through by **digital** (from 0.95.0).
 - **A parked vehicle is a small radio station** (from 0.139.0). With an HF set, a **dual-band radio**, an aircraft's **aviation radio** or a boat's **marine radio** (these two from 0.196.1; few towns have their bands), on any map, home included:
   **people aboard** use its **Call a faction** button; or **select a colonist and right-click the vehicle** to send them to its radio. It runs
   on the vehicle's battery, so **keep one such truck for a power cut**. **Park it away from machinery**: its noise drowns weak signals.
@@ -1244,6 +1247,25 @@ colony's heart.
 **If you ask for danger**: with **Relay masts and radar sites wear and can be raided** on (it starts **off**), a site wears out in about a year unless somebody stays or services it (2 components), and an enemy town within 12 tiles may find it. **Raiders take its generators, dishes and masts**, and leave the first stage standing.
 
 **With Vanilla Outposts Expanded: Power Grid**, an outpost of it that feeds no home gives its power to a site its towers reach.
+
+#### Its job: the air, or the HF bands (from 0.205.0)
+
+**The radar does one thing at a time.** Use **Radar's job** at the receiver, at a radar console, or beside its line on the radar scope. Not yet tested in game.
+
+| Job | What you get | What you give up |
+| --- | --- | --- |
+| **The air** (as it starts) | Far aircraft, pods and shuttles, and raids by air up to a day ahead | |
+| **The HF bands** | The true HF sky of today, and HF that is 3 dB better through it | **No far aircraft and no early raid warnings.** Ordinary radars go on as ever |
+
+- **A change takes an hour**, in which it watches nothing.
+- **Give it the bands for 3 or 6 hours** and it goes back to the air by itself. That is the safe way to have a look before an evening of calls.
+- **Look at the HF bands tab** of an HF station at home, under the day's forecast: **The true sky, by radar**. The home needs a working radar console, as for the radar's picture.
+    - A row for each place and a box for each band. **Filled: speech gets through now. Outlined: only Morse.**
+    - **The number is for how many hours yet.** A grey **+3** says that it opens in three hours.
+- **The forecast above it gives chances. This is today as it is**, for 12 hours ahead. Only a solar flare can spoil it.
+- **Only some places are there**: those where the way from home goes through the sky that the radar looks at, about halfway. Select the receiver on the world map to see that sky in blue, and a line from home to everybody open now in the colour of the best band.
+- **Your own HF on those ways is 3 dB better**: calls, mail and data, as the radar hears which channel is the clearest.
+- **If the radar sends on any frequency, its own noise is still there**, whatever its job. For the quietest bands, turn that off too.
 
 #### Its noise on HF (from 0.202.0)
 

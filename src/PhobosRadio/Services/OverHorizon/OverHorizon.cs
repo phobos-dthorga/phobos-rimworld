@@ -29,8 +29,11 @@ public sealed class OverHorizonPicture : SentPicture
 
     public OverHorizonPicture(WorldObject_PhobosRadarSite receiver) => Receiver = receiver;
 
-    /// <summary>Whether it works and comes home now. One that does not keeps what it last held, which grows old.</summary>
-    public override bool Coming => LossDb != null && By != RadarWayHome.None;
+    /// <summary>Whether it works and comes home now, whatever it watches.</summary>
+    public bool Reaches => LossDb != null && By != RadarWayHome.None;
+
+    /// <summary>Whether it shows what flies now. One that does not keeps what it last held, which grows old.</summary>
+    public override bool Coming => Reaches && Receiver.Does(RadarJob.Air);
 
     /// <summary>It places a thing to about a tile, and tells nothing of its height.</summary>
     public override bool Rough => true;
@@ -80,6 +83,7 @@ public static class OverHorizon
         patches.Empty();
         ways.Empty();
         RadarNoise.Forget();
+        RadarBands.Forget();
     }
 
     /// <summary>A site was founded, built on, powered or lost: the next look works out again what works.</summary>
@@ -88,6 +92,7 @@ public static class OverHorizon
         senders.Empty();
         ways.Empty();
         RadarNoise.Forget();
+        RadarBands.Forget();
         foreach (Map map in Find.Maps ?? new List<Map>()) map.GetComponent<MapComponent_PhobosRadar>()?.ForgetOverHorizon();
     }
 
@@ -138,6 +143,14 @@ public static class OverHorizon
         var rules = OverHorizonRulesDef.Current;
         Vector3 from = Find.WorldGrid.GetTileCenter(radar);
         return OverHorizonRule.InView(KmBetween(from, at), Find.WorldGrid.GetHeadingFromTo(from, at), facing, rules.quarterDegrees, rules.nearestKm, rules.farthestKm);
+    }
+
+    /// <summary>Whether a receiver looks through a stretch of sky, given the place under it (Radio 0.205.0, OH9).</summary>
+    internal static bool LooksThrough(WorldObject_PhobosRadarSite receiver, Vector3 under)
+    {
+        var rules = OverHorizonRulesDef.Current;
+        Vector3 from = Find.WorldGrid.GetTileCenter(receiver.Tile);
+        return SkyOpeningRule.Through(KmBetween(from, under), Find.WorldGrid.GetHeadingFromTo(from, under), receiver.Facing, rules.quarterDegrees, rules.nearestKm, rules.farthestKm);
     }
 
     // ---- What it sees ----
@@ -279,6 +292,7 @@ public static class OverHorizon
         NamedArgument side = RadarWarning.CompassOf(site.Facing).Named("SIDE");
         if (SenderOf(site) is not { } sender) return "PhobosRadarSite_NoSender".Translate(least, most).Resolve();
         if (LossOf(site) == null) return "PhobosRadarSite_SenderSilent".Translate(sender.Label.Named("SENDER")).Resolve();
+        if (RadarJobs.Instead(site) is { } instead) return instead;
         (float big, int kHz) = Reach(site, AirlinerSquareMetres);
         if (big <= 0f) return "PhobosRadarSite_Blind".Translate(side).Resolve();
         float raid = Reach(site, 10.0 * RadioRulesDef.Current.radarDropPodSquareMetres).Km;

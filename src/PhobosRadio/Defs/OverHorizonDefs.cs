@@ -54,6 +54,13 @@ public class OverHorizonRulesDef : Def
     public float movesOffChance = 0.5f;
     public int movedOffHours = 8;
 
+    /// <summary>How long a change of job takes, in hours: it watches nothing meanwhile (Radio 0.205.0, OH4).</summary>
+    public float jobChangeHours = 1f;
+    /// <summary>On the HF bands (OH9): what a clear channel is worth to a call through the sky it listens to, in dB; how many hours ahead it knows that sky; and the most places it tells of.</summary>
+    public float clearChannelDb = 3f;
+    public int bandsHoursAhead = 12;
+    public int bandsMostPlaces = 24;
+
     static OverHorizonRulesDef? current;
     public static OverHorizonRulesDef Current => current ??= DefDatabase<OverHorizonRulesDef>.AllDefsListForReading is { Count: > 0 } all ? all[0] : new OverHorizonRulesDef();
 
@@ -68,6 +75,7 @@ public class OverHorizonRulesDef : Def
         if (leastTilesApart < 1f || mostTilesApart < leastTilesApart) yield return "needs mostTilesApart of at least leastTilesApart, which is 1 or more";
         if (noiseInViewDb < 0f || noiseElsewhereDb < 0f || noiseNearDb < 0f || noiseNearTiles < 0f) yield return "needs its noise figures to be 0 or more";
         if (movesOffChance is < 0f or > 1f || movedOffHours < 0) yield return "movesOffChance is a share from 0 to 1, and movedOffHours 0 or more";
+        if (jobChangeHours < 0f || clearChannelDb < 0f || bandsHoursAhead < 1 || bandsMostPlaces < 1) yield return "needs jobChangeHours and clearChannelDb of 0 or more, and bandsHoursAhead and bandsMostPlaces of 1 or more";
         if (dwellSeconds <= 0f || keepersFaster < 1f || mostWarningHours < 1) yield return "needs dwellSeconds above 0, and keepersFaster and mostWarningHours of 1 or more";
     }
 }

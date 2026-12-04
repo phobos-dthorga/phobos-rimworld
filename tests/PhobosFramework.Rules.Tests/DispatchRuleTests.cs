@@ -35,6 +35,22 @@ public class DispatchRuleTests
         Assert.Equal(0, DispatchRule.Back(0, 0.5));
     }
 
+    [Theory]
+    [InlineData(0.0, 0.0, 10, 1, 4)] // half of the first
+    [InlineData(0.0, 0.9, 0, 1, 4)] // the first not heard at all
+    [InlineData(0.5, 0.0, 20, 0, 4)] // a single one cannot be halved
+    [InlineData(1.0, 0.0, 20, 1, 2)] // the last, at the end of the roll
+    public void OneThingOnAListIsMisheard(double which, double how, int first, int second, int third) =>
+        Assert.Equal(new[] { first, second, third }, DispatchRule.Misheard(new[] { 20, 1, 4 }, which, how));
+
+    [Fact]
+    public void TheOnlyThingAskedForIsNeverLost()
+    {
+        Assert.Equal(new[] { 1 }, DispatchRule.Misheard(new[] { 1 }, 0.3, 0.9));
+        Assert.Equal(new[] { 37 }, DispatchRule.Misheard(new[] { 75 }, 0.3, 0.9));
+        Assert.Empty(DispatchRule.Misheard(new int[0], 0.3, 0.9));
+    }
+
     [Fact]
     public void AskingNeverMakesAnEnemy()
     {

@@ -33,6 +33,12 @@ public class FavourRuleTests
     public void NoMoreThanTheMostAreOwed() => Assert.Equal(FavourRule.MostOwed, FavourRule.Owed(FavourRule.Add(FavourRule.Add(0, 30), 30)));
 
     [Theory]
+    [InlineData(5, 0)]
+    [InlineData(12, 0)]
+    [InlineData(40, 28)]
+    public void AFavourPaysWhatItIsWorth(int price, int left) => Assert.Equal(left, FavourRule.LeftToPay(price));
+
+    [Theory]
     [InlineData(0, 12)]
     [InlineData(5, 7)]
     [InlineData(20, 0)]
