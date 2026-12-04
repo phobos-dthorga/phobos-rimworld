@@ -10,7 +10,7 @@
     "PhobosFactoryAdditions.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.16.0",
+      "value": "0.16.1",
       "description": "D'thorga Factory Additions's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -110,7 +110,7 @@
     "PhobosMedical.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.46.1",
+      "value": "0.46.2",
       "description": "D'thorga Medical's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -154,7 +154,7 @@
     "PhobosPatches.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.57.1",
+      "value": "0.57.2",
       "description": "D'thorga Patches's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -362,7 +362,7 @@
     "PhobosVehicles.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.140.2",
+      "value": "0.140.3",
       "description": "D'thorga Vehicles's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -390,7 +390,7 @@
     "PhobosWaterTap.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.3.0",
+      "value": "0.3.1",
       "description": "D'thorga Water Tap's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -422,7 +422,7 @@
     "PhobosFarming.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.10.0",
+      "value": "0.10.1",
       "description": "D'thorga Farming's version: About.xml, its project, its ModVersion constant and both READMEs and its Workshop page",
       "targets": [
         {
@@ -458,7 +458,7 @@
     "PhobosWeather.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.1.0",
+      "value": "0.1.1",
       "description": "D'thorga Weather's version: About.xml, both READMEs and its Workshop page (the mod has no project of its own)",
       "targets": [
         {

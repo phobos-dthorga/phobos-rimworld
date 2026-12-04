@@ -24,6 +24,11 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+### Dependencies
+
+- **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
+  Framework under Required items from the next upload. Nothing changes in play.
+
 ## [0.214.0] - 2026-12-05 - Draft
 
 A town's years, to see at a glance. Needs Framework 0.462.0. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1810 to 1814). No setting is new.

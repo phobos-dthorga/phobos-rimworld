@@ -5,6 +5,13 @@ tested in game unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-05 - Draft
+
+### Dependencies
+
+- **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
+  Framework under Required items from this version's upload. Nothing changes in play.
+
 ## [0.1.0] - 2026-12-05 - Draft
 
 The first whole mod: a weather station of two instruments that tells the days ahead with honest odds. Not yet tested in game (rows 1641 to 1645 of the test pass). Needs D'thorga Framework 0.456.2, which does the work.

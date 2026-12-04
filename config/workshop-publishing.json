@@ -75,7 +75,9 @@
     },
     "PhobosRadioFramework": {
       "itemId": "3850686152",
-      "requires": [],
+      "requires": [
+        "PhobosFramework"
+      ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
       "uploadedVersion": "0.213.0",
       "uploadedVisibility": "private"
