@@ -1,12 +1,22 @@
 # Listening to the ground: seismographs and geophones (5 Dec 2026)
 
-**Status (5 Dec 2026):** design only, nothing built. The questions left open are in `config/decisions.json`, for the owner to answer on the Decisions page.
+**Status (5 Dec 2026):** design only, nothing built. The owner has answered its three questions, below. The weather station's first slice, which this was to follow, is built and not yet tested in game.
 
 **Where it came from:** the agent's suggestion of brand new ground, after the huge telescopes. The owner: "write the ground-listening design for now and do the weather as
 well, all step-wise if necessary ^ ^".
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[code]** read in RimWorld 1.7's code, the
 mods' Defs or ours on 5 Dec 2026; **[S]** a source read for this record; **[S, summary]** read only as a search summary; **[C]** general knowledge, unsourced.
+
+## What the owner chose
+
+On Companion's Decisions page, 5 Dec 2026. The agent's lean is marked.
+
+| Question | Offered | Chosen [O] |
+| --- | --- | --- |
+| **Where do the instruments live?** | A small mod, D'thorga Underground (the lean); in D'thorga Weather; in D'thorga Radio Framework | **In D'thorga Weather.** "I feel it's still a part of forecasting in general plus a lot of these sciences are quite related in real life. If necessary later on, we can make certain settings available for players who wish to tune things more precisely." |
+| **How long are insects heard digging?** | 6 to 24 hours; 2 to 6 hours; a setting, starting at 6 to 24 (the lean) | **A setting, starting at 6 to 24** |
+| **When is the first slice built?** | After the weather station's first slice (the lean); later; not at all | **After the weather station's first slice** |
 
 ## Read this first
 
@@ -70,7 +80,7 @@ truck's geophone array, machines that make radio noise by how they are built, an
 
 | # | What | How it works | The four questions, in short |
 | --- | --- | --- | --- |
-| GL5 | **Digging below** | While a string listens, an infestation the storyteller sends is **held**. Its place is picked at once by the game's own method. The insects then dig for 6 to 24 hours [A], by their number and how deep they start. Nearer is louder, and the strings hear it once it is louder than the base's own noise | **Lets** the player wall off, arm or empty the place, or wake everybody. **Stops** nothing. **Changes** an ambush into a siege. **Noticed** by the insects: see GL8 |
+| GL5 | **Digging below** | While a string listens, an infestation the storyteller sends is **held**. Its place is picked at once by the game's own method. The insects then dig for 6 to 24 hours at first, or as the setting says [O], by their number and how deep they start. Nearer is louder, and the strings hear it once it is louder than the base's own noise | **Lets** the player wall off, arm or empty the place, or wake everybody. **Stops** nothing. **Changes** an ambush into a siege. **Noticed** by the insects: see GL8 |
 | GL6 | **Where it is** | One string: a circle, "within 40 cells". Two: two places. Three or more: one ring that tightens as they come nearer, from about 15 cells across to 4 [A]. The ring is honest: the true place is inside it nine times in ten, and a test must show that | **Lets** the guns go in the right hall. **Stops** nothing. **Changes** where strings are laid: spread out, not in a row. **Noticed** by nobody |
 | GL7 | **Holding still** | A button on the recorder: for ten minutes, nobody walks near the strings and the heavy machines stand idle. Hearing is at its best | **Lets** one last look be had. **Stops** work nearby while it runs. **Changes** a noisy evening to a silent one. **Noticed** by the whole base, some of whom find it frightening |
 | GL8 | **Meeting them underground** | A bore hole and a charge, as the tunnellers did. Well placed, it kills a share of the insects before they come up. Badly placed, it does nothing, or brings the roof down on one's own people | **Lets** a fight be thinned. **Stops** nothing. **Changes** what the ring is worth. **Noticed** by the insects: those left come up early, and angry. **High risk: its own setting, off at first** |
@@ -114,6 +124,7 @@ flowchart LR
 | Setting | Grade | At first |
 | --- | --- | --- |
 | **Insects are heard digging** (GL5, GL6): held for some hours while a string listens. With no string, they come as the game sends them | None: it only helps | On |
+| **How long insects are heard digging** (GL5): a few preset lengths, such as 2 to 6 hours [A] and 6 to 24 hours [O] | None: it only helps | 6 to 24 hours [O] |
 | **Far shakes are told of** (GL10, GL11) | None | On |
 | **Charges underground** (GL8) | **High**: a roof can fall on one's own people, and the insects left come early | Off |
 | **Earthquakes** (GL15): none, mild or harsh | **High** at harsh: walls and roofs | None |
@@ -123,12 +134,13 @@ flowchart LR
 ## Where it lives
 
 - **The rule, the rings and the holding** go into D'thorga Framework, beside the other held events. A far shake told by a radar, a telescope or a missile then has one place to go.
-- **The instruments** want a home. The agent leans to **a small mod of its own, D'thorga Underground** [A], needing only D'thorga Framework, as D'thorga Weather does. Whether that name is free is not checked yet.
-- **Ties, all optional:** D'thorga Radio Framework for the sites that send by radio and for talking about it; D'thorga Weather for the sea's drumming; D'thorga Vehicles for the survey truck's geophones as a string on wheels.
+- **The instruments** go into **D'thorga Weather** [O], beside the barometer and the weather screen. It still needs only D'thorga Framework. Its About, README and Workshop draft then say that it listens to the ground too.
+- **Finer settings** for players who want to tune it come later, if they prove to be wanted [O].
+- **Ties, all optional:** D'thorga Radio Framework for the sites that send by radio and for talking about it; D'thorga Vehicles for the survey truck's geophones as a string on wheels.
 
 ## Cost to run
 
-- **Holding:** one look each time the storyteller fires an incident, as the radar does today.
+- **Holding:** one look each time the storyteller fires an incident, as the radar does today. Any storyteller's: only what it sends is read, never which one it is.
 - **Listening:** once an hour for each string, and once every few seconds only while something digs or walks near. Never each tick, and never over every pawn: feet are looked for near a string, among those not of the colony.
 - **The drum** is drawn only when seen, from a few hundred numbers kept for the day. Its faint tremble is drawn from the clock and not stored.
 
