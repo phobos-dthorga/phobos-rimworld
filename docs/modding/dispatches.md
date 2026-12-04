@@ -135,7 +135,7 @@ for it. It happens only where the player has turned it on. The types are in `Pho
 | `SkyThreat.Fires` (0.460.0) | What is seen of a danger of yours when it is what brought a flight down |
 | `SkySight.Register(sum)` (0.460.0) | A radar sum of your own, asked besides the simple one for the player's aircraft near a site |
 | `CrashSites.Make(new CrashNews(faction, tile, people, goods))` (0.459.0) | Puts a crash site on the world map, with people to save and goods to find, or gives null over open sea. `ShotBy` is who may send people after them. You tell the player of it |
-| `StoryMercy.Share()` and `StoryMercy.Note()` (`Phobos.Framework.Incidents`) | The storyteller's say. Multiply any chance of trouble that is not an incident by the first; tell the second when it came to the player |
+| `StoryMercy.Share()` and `StoryMercy.Note()` (`Phobos.Framework.Incidents`) | The chosen storyteller's say, from their own Def and the difficulty; some leave no peace at all. Multiply any chance of trouble that is not an incident by the first; tell the second when it came to the player |
 
 A missile of your own at cities, whole:
 

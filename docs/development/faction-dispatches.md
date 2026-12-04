@@ -236,7 +236,16 @@ All [A], for the owner to revise.
 - **The chance falls** to half of it at the edge of the reach. All together never more than 80%.
 - **Where towns have what** is drawn from each town's own number, so nothing is saved for it, and the same town keeps the same.
 - **A mistake by a faction that is no enemy** has a twentieth of the chance, with its own setting on.
-- **The storyteller:** nothing where the difficulty has no large threats, and nothing within the storyteller's own least days between two of them (2 where it says none). The chance is multiplied by the difficulty's scale of threats, 1.25 at the most, and by the game's own figure for how the colony has fared, which falls after losses. A long peace never raises it.
+- **The storyteller:** nothing where the difficulty has no large threats, and nothing within **the chosen storyteller's own** least days between two of them. The chance is multiplied by the difficulty's scale of threats, 1.25 at the most, and by the game's own figure for how the colony has fared, which falls after losses, **as far as the difficulty lets it count**. A long peace never raises it.
+- **Not every storyteller is kind** [O, 5 Dec 2026: "some storytellers ARE NOT kinder afterwards"], so this takes each at their word (0.460.1), other mods' included [C for the figures]:
+
+  | Storyteller | Peace after a hit |
+  | --- | --- |
+  | Cassandra Classic | 1.9 days, her least between two threats |
+  | Phoebe Chillax | 8 days, the quiet half of her cycle, as she brings one threat each time |
+  | Randy Random, and those built like him | None. It can happen again at once |
+
+  After losses the game makes threats smaller with all three, by the same curve: the difficulty decides how much of it counts (40% on Losing is Fun, 70% on Blood and Dust, 90% on Strive to Survive, all of it below).
 
 ### What a station is
 
@@ -299,7 +308,7 @@ The rescuers' aircraft is another faction's vehicle, crewed by its people, as a 
 | FD20 | **Shot down on the way** [O]: each leg of any dispatch asks every sort of danger whether it gets through, so it holds for supply drops, doctors and other factions' flights alike | **Lets** you choose whom you ask, and by which way they come. **Changes** which friends are worth having. **Noticed by** the faction that lost people. High risk: off | **Built**, 0.458.0 |
 | FD21 | **The mirror** [A]: a helper who comes down is a flight in trouble (LR10), and you can be the one who comes | **Lets** you repay it in kind. **Noticed by** that faction, warmly | **Built**, 0.459.0 (`CrashSites`) |
 | FD22 | **Friendly fire** [O, "a small chance"]: both ways, less with identification gear and with somebody at the radio | **Changes** what your guns may do by themselves while friends are due | **Built**: other factions' mistakes 0.458.0, your own batteries' Radio 0.212.0 |
-| FD23 | **The storyteller's part** [O]: it decides when trouble on the way is allowed, and is kinder after a disaster (LR17, LR18) | **Stops** it from piling on | **Built**, 0.458.0 (`StoryMercy`) |
+| FD23 | **The storyteller's part** [O]: it decides when trouble on the way is allowed, and is kinder after a disaster if it is a kind one (LR17, LR18) | **Stops** it from piling on, with those who would | **Built**, 0.458.0 (`StoryMercy`), each storyteller at their own word from 0.460.1 |
 | FD24 | **Other factions' radar sites** [O, "if performance allows"]: places on the world map, asked only when a flight passes; nothing runs in between | **Lets** a route round them be worth planning, and a station be worth attacking | **Built**, 0.458.0; your own aircraft and the full sum near them, 0.460.0 |
 
 ## The order it is built in

@@ -20,7 +20,7 @@ public static class StoryMercy
         if (Find.Storyteller is not { difficulty: { } difficulty } teller) return 0f;
         GameComponent_PhobosStoryMercy? kept = RememberedPart.Of<GameComponent_PhobosStoryMercy>(Current.Game);
         double since = kept is { Last: >= 0 } ? (Find.TickManager.TicksGame - kept.Last) / (double)GenDate.TicksPerDay : double.PositiveInfinity;
-        return (float)StoryMercyRule.Share(difficulty.allowBigThreats, difficulty.threatScale, Find.StoryWatcher.watcherAdaptation.TotalThreatPointsFactor, since, SpacingDays(teller));
+        return (float)StoryMercyRule.Share(difficulty.allowBigThreats, difficulty.threatScale, Find.StoryWatcher.watcherAdaptation.TotalThreatPointsFactor, difficulty.adaptationEffectFactor, since, SpacingDays(teller));
     }
 
     /// <summary>Trouble has just come to the player by way of one of these chances.</summary>
@@ -29,13 +29,17 @@ public static class StoryMercy
         if (RememberedPart.Of<GameComponent_PhobosStoryMercy>(Current.Game) is { } kept) kept.Last = Find.TickManager.TicksGame;
     }
 
-    /// <summary>The least days this storyteller leaves between two large threats, from its own Def, so another mod's storyteller is asked the same way.</summary>
-    static double SpacingDays(Storyteller teller)
+    /// <summary>
+    /// The least days this storyteller leaves between two large threats, from its own Def, so another mod's storyteller is asked the same way. One that keeps no distance between its threats (Randy
+    /// Random, and others' after him) gives 0, and so no peace here either (the owner, 5 Dec 2026: "some storytellers ARE NOT kinder afterwards").
+    /// </summary>
+    public static double SpacingDays(Storyteller teller)
     {
         double least = double.PositiveInfinity;
         foreach (StorytellerCompProperties props in teller.def.comps)
-            if (props is StorytellerCompProperties_OnOffCycle { minSpacingDays: > 0f } cycle && cycle.IncidentCategory == IncidentCategoryDefOf.ThreatBig) least = Math.Min(least, cycle.minSpacingDays);
-        return double.IsInfinity(least) ? StoryMercyRule.UsualSpacingDays : least;
+            if (props is StorytellerCompProperties_OnOffCycle cycle && cycle.IncidentCategory == IncidentCategoryDefOf.ThreatBig)
+                least = Math.Min(least, StoryMercyRule.SpacingDays(cycle.minSpacingDays, cycle.offDays, cycle.numIncidentsRange.max));
+        return double.IsInfinity(least) ? 0.0 : least;
     }
 }
 

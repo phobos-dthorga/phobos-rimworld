@@ -20,6 +20,19 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.460.1] - 2026-12-05 - Draft
+
+Found by the owner's question whether the dangers to flights follow the storyteller the player chose, "because some storytellers ARE NOT kinder afterwards". They did, but were kinder than some of them. Not yet tested in game (rows 1752 and 1761). No setting is new; three descriptions on the General page now say it.
+
+### Fixed
+
+- **Randy Random is no longer gentler than he is**: after a helper or an aircraft was hit, two days' peace was given even by storytellers who keep no distance between their threats. Now those give none. Phoebe Chillax gives 8 days, from her own cycle, and Cassandra Classic 1.9 as before. Other mods' storytellers are read the same way.
+- **A hard difficulty takes back the kindness after losses**, as it does for raids: on Losing is Fun only 40% of it counts, where all of it did.
+
+### Changed
+
+- **The dev action that lists air defences names your storyteller** and the days they leave between two.
+
 ## [0.460.0] - 2026-12-05 - Draft
 
 Enemy air defences and your own aircraft: the third of three steps. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1769 to 1777 of the test pass). **One setting is new, off to start**, on the General page under **Flights over the world map**, shown with Vehicle Framework: **Enemy air defences fire at your aircraft**. **Air defences sometimes fire at friends by mistake** now shows with either that or the helpers' setting on, and also covers your own missile batteries.

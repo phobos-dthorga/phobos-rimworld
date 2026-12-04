@@ -18,7 +18,7 @@ public static class SkyDebugActions
     public static void ListSites()
     {
         if (WorldComponent_PhobosSkies.Current is not { } skies) return;
-        Log.Message("[Phobos] The storyteller's share of a chance is " + StoryMercy.Share().ToString("0.00") + ". " + skies.Sites.Count + " sites:\n"
+        Log.Message("[Phobos] The storyteller's share of a chance is " + StoryMercy.Share().ToString("0.00") + " (" + Find.Storyteller.def.label + ", who leaves " + StoryMercy.SpacingDays(Find.Storyteller).ToString("0.0") + " days between two). " + skies.Sites.Count + " sites:\n"
             + string.Join("\n", skies.Sites.OrderBy(static s => s.Faction.Name).Select(static s => s.Says + (s.Known ? " (known)" : "") + (s.Faction.HostileTo(Faction.OfPlayer) ? " (enemy)" : ""))));
     }
 

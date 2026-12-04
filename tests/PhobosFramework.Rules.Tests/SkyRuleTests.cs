@@ -105,26 +105,43 @@ public class SkyRuleTests
     public void ASmallChanceIsNeverCalledNone(double chance, int percent) => Assert.Equal(percent, SkyRule.Percent(chance));
 
     [Fact]
-    public void TheStorytellerLetsNothingBeInPeace() => Assert.Equal(0.0, StoryMercyRule.Share(false, 1, 1, double.PositiveInfinity, 2));
+    public void TheStorytellerLetsNothingBeInPeace() => Assert.Equal(0.0, StoryMercyRule.Share(false, 1, 1, 1, double.PositiveInfinity, 2));
 
     [Fact]
     public void ThereIsAPauseAfterTrouble()
     {
-        Assert.Equal(0.0, StoryMercyRule.Share(true, 1, 1, 1.5, 2));
-        Assert.Equal(1.0, StoryMercyRule.Share(true, 1, 1, 2, 2));
+        Assert.Equal(0.0, StoryMercyRule.Share(true, 1, 1, 1, 1.5, 2));
+        Assert.Equal(1.0, StoryMercyRule.Share(true, 1, 1, 1, 2, 2));
     }
 
     [Fact]
     public void ADisasterMakesItKinderAndAPeaceNotHarder()
     {
-        Assert.Equal(0.4, StoryMercyRule.Share(true, 1, 0.4, 9, 2), 6);
-        Assert.Equal(1.0, StoryMercyRule.Share(true, 1, 1.6, 9, 2), 6);
+        Assert.Equal(0.4, StoryMercyRule.Share(true, 1, 0.4, 1, 9, 2), 6);
+        Assert.Equal(1.0, StoryMercyRule.Share(true, 1, 1.6, 1, 9, 2), 6);
     }
+
+    [Fact]
+    public void AHardDifficultyTakesTheKindnessBack()
+    {
+        Assert.Equal(0.76, StoryMercyRule.Share(true, 1, 0.4, 0.4, 9, 2), 6);
+        Assert.Equal(1.0, StoryMercyRule.Share(true, 1, 0.4, 0, 9, 2), 6);
+    }
+
+    [Fact]
+    public void AStorytellerWhoKeepsNoDistanceGivesNoPeace() => Assert.Equal(1.0, StoryMercyRule.Share(true, 1, 1, 1, 0, 0));
+
+    /// <summary>Cassandra's cycle, Phoebe's, and one that says nothing and may bring several.</summary>
+    [Theory]
+    [InlineData(1.9, 6, 2, 1.9)]
+    [InlineData(0, 8, 1, 8)]
+    [InlineData(0, 6, 2, 0)]
+    public void APeaceIsAsLongAsTheStorytellersOwn(double least, double quiet, double most, double days) => Assert.Equal(days, StoryMercyRule.SpacingDays(least, quiet, most));
 
     [Fact]
     public void AHardDifficultyRaisesItOnlySoFar()
     {
-        Assert.Equal(StoryMercyRule.MostShare, StoryMercyRule.Share(true, 2.2, 1, 9, 2));
-        Assert.Equal(0.3, StoryMercyRule.Share(true, 0.3, 1, 9, 2), 6);
+        Assert.Equal(StoryMercyRule.MostShare, StoryMercyRule.Share(true, 2.2, 1, 1, 9, 2));
+        Assert.Equal(0.3, StoryMercyRule.Share(true, 0.3, 1, 1, 9, 2), 6);
     }
 }
