@@ -12,7 +12,8 @@ namespace Phobos.Radio.UI;
 
 /// <summary>
 /// A town's card on the world map (Radio 0.199.0; docs/development/living-region.md, LR2): what kind of town it is, and each thing it may have on the air as far as the colony
-/// knows; and beside it, what it was told of the town's past (Radio 0.201.0, LR31); what is silent, what they save for and what gifts are for (0.208.0). Presentation only; what is known is <see cref="TownRadios"/>', the rest
+/// knows; and beside it, what it was told of the town's past (Radio 0.201.0, LR31); what is silent, what they save for and what gifts are for (0.208.0); and below, its years
+/// as a strip (0.214.0). Presentation only; what is known is <see cref="TownRadios"/>', the rest
 /// <see cref="TownSavings"/>' and <see cref="TownHappenings"/>'. Added at start-up to every kind of settlement, other mods' as well as the game's.
 /// <para>Cost: nothing unless the tab is open; then a look at the town's parts and the caravans each frame, and the rows as <see cref="TownRadios.CardOf"/> keeps them.</para>
 /// </summary>
@@ -42,13 +43,15 @@ public class WITab_PhobosTownRadio : WITab
         if (Buttons(town)) left += Button + Gap;
         float right = 34f + Text.CalcHeight(PastHint(card), RightWidth);
         foreach ((int _, string words) in card.Past) right += Text.CalcHeight(words, RightWidth - YearWidth) + Gap;
-        size.y = Pad * 2f + Mathf.Max(left, right);
+        size.y = Pad * 2f + Mathf.Max(left, right) + TownYearsView.HeightFor(town);
     }
 
     protected override void FillTab()
     {
         if (Town is not { } town) return;
-        var area = new Rect(Pad, Pad, LeftWidth, size.y - Pad * 2f);
+        // What happened to it over the years goes right across, below both halves (Radio 0.214.0).
+        float years = TownYearsView.HeightFor(town);
+        var area = new Rect(Pad, Pad, LeftWidth, size.y - Pad * 2f - years);
         Text.Font = GameFont.Medium;
         Widgets.Label(new Rect(area.x, area.y, area.width, 32f), town.LabelCap.Truncate(area.width));
         Text.Font = GameFont.Small;
@@ -93,6 +96,7 @@ public class WITab_PhobosTownRadio : WITab
         Paragraph(Hint(town), area, ref y);
         GUI.color = Color.white;
         DrawPast(town, TownRadios.CardOf(town), new Rect(area.xMax + Between, area.y, RightWidth, area.height));
+        if (years > 0f) TownYearsView.Draw(town, new Rect(Pad, area.yMax, size.x - Pad * 2f, years));
     }
 
     // ---- What the player may do (Radio 0.208.0) ----

@@ -344,6 +344,14 @@ public static class RadioDebugActions
         Log.Message("[PhobosRadio] " + TownRadios.Everything());
     }
 
+    /// <summary>Radio 0.214.0: sixty days go by for the towns, one after the other, so their strips of years fill.</summary>
+    [DebugAction(Category, "Towns: a year passes for their radios", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TownsYear()
+    {
+        for (int i = 0; i < GenDate.DaysPerYear; i++) TownRadios.DaysPass(1);
+        Log.Message("[PhobosRadio] A year has gone by for the towns, and for nobody else.");
+    }
+
     /// <summary>Radio 0.208.0: the selected town goes to another faction, as a conquest by another mod would do it. The next day's look notices.</summary>
     [DebugAction(Category, "Towns: hand the selected one to...", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void TownHandOver()

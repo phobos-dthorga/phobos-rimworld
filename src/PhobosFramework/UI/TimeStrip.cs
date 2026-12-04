@@ -26,6 +26,13 @@ public readonly record struct StripMark(int Tick, Color Colour, StripShape Shape
 /// <param name="State">How it stands now, in the player's words: a dot shows when it has changed. Empty for a row that is never marked.</param>
 public sealed record StripRow(string Key, string Label, string State, IReadOnlyList<StripMark> Marks);
 
+/// <summary>How much of something there was at a tick; not a number where nobody knew, which breaks the line.</summary>
+public readonly record struct StripPoint(int Tick, float Value);
+
+/// <summary>An amount over time, on the same times as a strip's rows (Framework 0.462.0).</summary>
+/// <param name="Says">What a point says under the mouse.</param>
+public sealed record StripLine(Color Colour, IReadOnlyList<StripPoint> Points, Func<StripPoint, string> Says);
+
 /// <summary>
 /// A strip of time (Framework 0.461.0; docs/development/history-views.md): a row for each kind of thing and a mark where each happened, with now at the right. For what happens; an amount is a graph
 /// (<see cref="PhobosWidgets.HistoryGraph"/>). It draws what it is given and keeps nothing.
@@ -95,6 +102,58 @@ public static class TimeStrip
         }
         Widgets.EndScrollView();
         return clicked;
+    }
+
+    /// <summary>
+    /// One or more amounts over the same time as a strip (Framework 0.462.0): drawn under it with the same <paramref name="from"/>, <paramref name="to"/> and <paramref name="labels"/>, a line's rise
+    /// stands right below what caused it. Unlike <see cref="PhobosWidgets.HistoryGraph"/> its figures may be any time apart. It draws what it is given and keeps nothing.
+    /// </summary>
+    /// <param name="labels">The width of its name at the left; 0 for a line with none.</param>
+    /// <param name="every">As for the strip's upright lines; 0 for none.</param>
+    /// <param name="least">What stands at the bottom; <paramref name="most"/> is at the top.</param>
+    public static void Line(Rect rect, string label, string tip, IReadOnlyList<StripLine> lines, int from, int to, float labels, int every, float least, float most)
+    {
+        var plot = new Rect(rect.x + labels, rect.y, rect.width - labels - (labels > 0f ? 4f : 0f), rect.height);
+        if (labels > 0f)
+        {
+            var name = new Rect(rect.x + WhatIsNew.Size + 4f, rect.y, labels - WhatIsNew.Size - 8f, rect.height);
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft)) Widgets.Label(name, label);
+            if (tip.Length > 0) TooltipHandler.TipRegion(name, tip);
+        }
+        bool over = Mouse.IsOver(plot);
+        (StripLine Line, StripPoint Point, Vector2 At)? under = null;
+        float nearest = 14f;
+        Widgets.DrawBoxSolid(plot, Ground);
+        if (every > 0)
+            for (int tick = to; tick >= from; tick -= every) Widgets.DrawBoxSolid(new Rect(plot.x + plot.width * Mathf.InverseLerp(from, to, tick), plot.y, 1f, plot.height), Grid);
+        foreach (StripLine line in lines)
+        {
+            Vector2? before = null;
+            foreach (StripPoint point in line.Points)
+            {
+                if (float.IsNaN(point.Value) || point.Tick < from || point.Tick > to)
+                {
+                    before = null;
+                    continue;
+                }
+                var at = new Vector2(plot.x + plot.width * Mathf.InverseLerp(from, to, point.Tick), plot.yMax - 3f - (plot.height - 6f) * Mathf.InverseLerp(least, most, point.Value));
+                if (Event.current.type == EventType.Repaint)
+                {
+                    if (before is { } last) Widgets.DrawLine(last, at, line.Colour, 1.5f);
+                    // So that one figure alone is seen too.
+                    else Widgets.DrawBoxSolid(new Rect(at.x - 1f, at.y - 1f, 3f, 3f), line.Colour);
+                }
+                before = at;
+                // Of two lines at one time, the one nearer to the mouse.
+                float off = !over ? nearest : Mathf.Abs(Event.current.mousePosition.x - at.x) + Mathf.Abs(Event.current.mousePosition.y - at.y) * 0.1f;
+                if (off >= nearest) continue;
+                nearest = off;
+                under = (line, point, at);
+            }
+        }
+        if (under is not { } hit) return;
+        Widgets.DrawBoxSolid(new Rect(hit.At.x - 2f, hit.At.y - 2f, 5f, 5f), Color.white);
+        TooltipHandler.TipRegion(plot, hit.Line.Says(hit.Point));
     }
 
     static void Draw(StripMark mark, float x, float end, Rect of)

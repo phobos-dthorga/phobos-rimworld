@@ -27,7 +27,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 ### Dependencies
 
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
-  Framework under Required items from the next version's upload. Nothing changes in play.
+  Framework under Required items from the next upload. Nothing changes in play.
+
+## [0.214.0] - 2026-12-05 - Draft
+
+A town's years, to see at a glance. Needs Framework 0.462.0. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1810 to 1814). No setting is new.
+
+### Added
+
+- **A strip of years on a town's Radio tab**: when its radio was silent, which sets came and went, who took it over, what came down on it, and what you gave, traded or put right there. The mouse on a mark says what it was and the day.
+- **Their savings as a line right below**, on the same times: it rises with your gifts and drops when they buy.
+- **Only what you know is there.** What you find out later shows on the day it happened. It begins with this version: a save from before has only what is silent now.
+
+### For modders
+
+- **TownYears.Note puts something on a town's strip**, and the town's line of the save has two more fields, did and curve.
 
 ## [0.213.0] - 2026-12-05 - Draft
 

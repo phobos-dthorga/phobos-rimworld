@@ -122,6 +122,7 @@ public static class TownHappenings
         List<TownDown> back = held.down.Where(static each => each.until <= TownRadios.Today).ToList();
         if (back.Count == 0) return;
         held.down.RemoveAll(back.Contains);
+        TownYears.Over(held, back);
         TownRadios.Changed(held);
         if (Seen.Wants("radio.town-silent", null, "back")) Seen.Note("radio.town-silent", null, town.LabelCap + ": " + NamesOf(back), "back");
         if (back.Exists(static each => each.known))
@@ -191,6 +192,7 @@ public static class TownHappenings
         if (colonist.MapHeld is not { } map || Broken(faction, map.Tile) is not { } town || TownRadios.HeldOf(town) is not { } held) return;
         int tomorrow = TownRadios.Today + 1;
         foreach (TownDown each in held.down) (each.until, each.known) = (System.Math.Min(each.until, tomorrow), true);
+        TownYears.Note(held, TownDid.Mended, colonist.LabelShort);
         TownRadios.Changed();
         TownRadios.Say("PhobosRadioTown_TalkedThrough".Translate(colonist.LabelShort.Named("COLONIST"), town.LabelCap.Named("TOWN"), NamesOf(held.down).Named("PARTS")).Resolve(), town, MessageTypeDefOf.PositiveEvent);
         if (Seen.Wants("radio.town-mended", colonist, "by radio")) Seen.Note("radio.town-mended", colonist, town.LabelCap, "by radio");
@@ -235,6 +237,9 @@ public static class TownHappenings
     {
         if (TownRadios.HeldOf(town) is not { down.Count: > 0 } held) return;
         string parts = NamesOf(held.down);
+        foreach (TownDown each in held.down) each.known = true;
+        TownYears.Over(held, held.down);
+        TownYears.Note(held, TownDid.Mended, who.LabelShort);
         held.down.Clear();
         TownRadios.Changed(held);
         TownRadios.Say("PhobosRadioTown_MendedBy".Translate(who.LabelShort.Named("COLONIST"), town.LabelCap.Named("TOWN"), parts.Named("PARTS")).Resolve(), town, MessageTypeDefOf.PositiveEvent);

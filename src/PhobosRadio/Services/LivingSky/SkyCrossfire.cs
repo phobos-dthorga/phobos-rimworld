@@ -28,6 +28,16 @@ public sealed class SkyExchange : IExposable
     /// <summary>Until when medicine is wanted there, and how much has come.</summary>
     public int pleaUntil = -1, medicine;
     public bool helped;
+    /// <summary>Whether the colony knows that the town was hit, so that its strip of years shows it (Radio 0.214.0).</summary>
+    public bool told;
+
+    /// <summary>The colony has seen or heard that something came down there.</summary>
+    internal void Told()
+    {
+        if (told || hits == 0 || target is not { Destroyed: false } town) return;
+        told = true;
+        TownYears.Note(TownRadios.Held(town), TownDid.Struck, attacker.Name, day: over / GenDate.TicksPerDay);
+    }
 
     internal static bool Comes(SkyFlight flight) => flight.def.reason is SkyReason.Missile or SkyReason.Strike;
 
@@ -68,6 +78,7 @@ public sealed class SkyExchange : IExposable
         Scribe_Values.Look(ref pleaUntil, "pleaUntil", -1);
         Scribe_Values.Look(ref medicine, "medicine");
         Scribe_Values.Look(ref helped, "helped");
+        Scribe_Values.Look(ref told, "told");
     }
 }
 
@@ -169,6 +180,8 @@ public static class SkyCrossfire
         int now = exchange.over = Find.TickManager.TicksGame;
         if (exchange.hits > 0 && exchange.target is { Destroyed: false } town && RadioMod.Settings.townChanges != TownChanging.Never && TownRadios.MayChange(town)
             && TownHappenings.Happen(town, SkyTrafficDefOf.PhobosRadio_PastPlayStruck) == null) TownHappenings.Happen(town, SkyTrafficDefOf.PhobosRadio_PastPlayStruckNear);
+        // One that the radars followed and did not see stopped came down.
+        if (exchange.followed > exchange.stopped) exchange.Told();
         if (exchange.followed > 0)
             RadioLog.Add(RadioLogKind.World, "PhobosSkyWar_RadarCount".Translate(exchange.followed.Named("SEEN"), exchange.targetName.Named("TARGET"), exchange.stopped.Named("STOPPED")).Resolve());
         exchange.boastAt = now + Rand.RangeInclusive(1, 4) * GenDate.TicksPerHour;
@@ -213,6 +226,7 @@ public static class SkyCrossfire
     static void Says(SkyExchange exchange, Faction faction, Settlement? first, int count, string how)
     {
         if (Heard(faction, first) is not { } heard) return;
+        if (count > 0) exchange.Told();
         NamedArgument who = heard.Listener.LabelShort.Named("LISTENER"), where = heard.Town.Label.Named("TOWN"), whose = faction.Name.Named("FACTION"), target = exchange.targetName.Named("TARGET");
         TownRadios.Say((count == 0 ? "PhobosSkyWar_SaysNone".Translate(who, where, whose, target, exchange.sent.Named("SENT"))
             : "PhobosSkyWar_Says".Translate(who, where, whose, target, count.Named("COUNT"), exchange.sent.Named("SENT"))).Resolve(), heard.Town);
@@ -223,6 +237,7 @@ public static class SkyCrossfire
     static void Plea(SkyExchange exchange, int now)
     {
         if (exchange.target is not { Destroyed: false } town || town.Faction != exchange.defender || exchange.defender.HostileTo(Faction.OfPlayer) || Heard(exchange.defender, town) is not { } heard) return;
+        exchange.Told();
         exchange.pleaUntil = now + PleaDays * GenDate.TicksPerDay;
         string text = "PhobosSkyWar_Plea".Translate(heard.Listener.LabelShort.Named("LISTENER"), town.Label.Named("TOWN"), heard.Town.Label.Named("FROM"), PleaMedicine.Named("COUNT"), PleaDays.Named("DAYS"),
             PleaGoodwill.Named("GOODWILL"), exchange.defender.Name.Named("FACTION")).Resolve();

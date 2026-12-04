@@ -77,6 +77,9 @@ public sealed class TownRadio : IExposable
     /// <summary>The number of the faction that held it when last looked at.</summary>
     public int owner = -1;
     public TownVoice? voice;
+    /// <summary>What its strip of years shows, and how its savings went (Radio 0.214.0): <see cref="TownYears"/>.</summary>
+    public List<TownLineDid> did = new();
+    public TownLineCurve? curve;
     /// <summary>Where it stood and what it was called when last looked at, to know it again should another mod put a new one in its place. Not saved.</summary>
     internal PlanetTile tile = PlanetTile.Invalid;
     internal string name = "";
@@ -96,6 +99,7 @@ public sealed class TownRadio : IExposable
     {
         Given = given, Full = full, Down = down.ConvertAll(static each => new TownLineDown(each.part.defName, each.from, each.until, each.known)), Saved = (int)saved, SavedOn = savedOn, Helped = (int)helped,
         Wish = wish?.defName ?? "", Owner = owner, Voice = voice == null ? null : new TownLineVoice(voice.fate.ToString(), voice.day, voice.met, voice.name),
+        Did = did, Curve = curve,
     });
 
     /// <summary>The town a line is of. What is of a mod no longer there is left out.</summary>
@@ -112,6 +116,7 @@ public sealed class TownRadio : IExposable
             given = line.Given, full = line.Full, saved = line.Saved, savedOn = line.SavedOn, helped = line.Helped, owner = line.Owner,
             wish = line.Wish.Length > 0 ? DefDatabase<PhobosTownRadioPartDef>.GetNamedSilentFail(line.Wish) : null,
             voice = line.Voice is { } voice && System.Enum.TryParse(voice.How, out TownVoiceFate fate) ? new TownVoice { fate = fate, day = voice.Day, met = voice.Met, name = voice.Name } : null,
+            did = line.Did.ToList(), curve = line.Curve,
         };
         foreach (TownLineDown each in line.Down)
             if (DefDatabase<PhobosTownRadioPartDef>.GetNamedSilentFail(each.Name) is { } part) town.down.Add(new TownDown { part = part, from = each.From, until = each.Until, known = each.Known });
@@ -471,6 +476,7 @@ public static class TownRadios
     {
         if (part == null || towns.TryGetValue(town.ID, out TownRadio? held) && held.heard.Contains(part) || !PartsOf(town).Contains(part)) return;
         Held(town).heard.Add(part);
+        TownYearsRule.Learn(Held(town).did, part.defName);
         Version++;
         if (Seen.Wants("radio.town-heard", null, part.defName)) Seen.Note("radio.town-heard", null, town.LabelCap + " on " + part.label, part.defName);
     }
@@ -489,6 +495,7 @@ public static class TownRadios
         if (AllKnown(town)) return false;
         Held(town).told = true;
         foreach (TownDown each in Held(town).down) each.known = true;
+        TownYearsRule.Learn(Held(town).did, null);
         Version++;
         if (Seen.Wants("radio.town-told", null, how)) Seen.Note("radio.town-told", null, town.LabelCap + ": " + NamesOf(OwnedBy(town)), how);
         return true;
@@ -577,6 +584,7 @@ public static class TownRadios
         TownOwners.Daily(towns);
         TownHappenings.Daily(towns);
         TownSavings.Daily(towns);
+        TownYears.Daily(towns);
     }
 
     // ---- Testing ----
@@ -588,6 +596,7 @@ public static class TownRadios
         {
             foreach (TownDown each in held.down) (each.from, each.until) = (each.from - days, each.until - days);
             if (held.savedOn >= 0) held.savedOn = System.Math.Max(0, held.savedOn - days);
+            TownYears.DaysPass(held, days);
         }
         DayNow();
     }

@@ -20,6 +20,14 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.462.0] - 2026-12-05 - Draft
+
+A line under a strip of time, for D'thorga Radio Framework 0.214.0. Nothing in play changes by itself. No setting is new.
+
+### For modders
+
+- **TimeStrip.Line draws an amount over the same times as a strip's rows**, so a rise stands right below what caused it. Its figures may be any time apart, and a gap stays a gap.
+
 ## [0.461.1] - 2026-12-05 - Draft
 
 The line transformer's own picture, picked by the owner. Not yet tested in game (row 1661 of the test pass shows it). **No setting is new or changed.**
