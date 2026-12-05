@@ -1,6 +1,6 @@
 # Player docs refresh, with new pictures (5 Dec 2026)
 
-**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road, patches and medical into four each, aircraft into two (W4 done); the READMEs (W5) are next.
+**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road, patches and medical into four each, aircraft into two (W4 done); of the READMEs (W5), Radio's is done and Framework's is next.
 
 The owner, 5 Dec 2026: queue hero pictures for **D'thorga Chemistry** and **D'thorga Weather**, then bring the player docs up to date:
 "more concise, relevant, and in-line with where we stand today". **"Don't begin this until the GPU queue actually runs, because I'm
@@ -135,4 +135,8 @@ A first look on 5 Dec 2026, to be done again when it begins. The guide is 21 pag
   [doctors who dose](../player-guide/medical-doses.md) and [radiation](../player-guide/medical-radiation.md). Its old text said both that
   mechanoid doctors dose and that they give no drugs; the code (`DoseService`) shows they dose, so the guide says that. Two recent
   changes were added: another home's report says what its care lacks, and bedside machines leave a no-care patient alone.
+- **W5, Radio's README** went from 12,138 words to about 8,300. Its gotchas lost their version history; what it adds is one line
+  for each of the twelve guide chapters, with care letters, tapes and friends by letter first (session 5d asked for that, as the
+  owner calls them the biggest hero feature); a few small things no chapter covers keep a line each. Its figures and settings stay,
+  and a check of its settings table against the code found fifteen settings with no row, now added.
 - **Pictures for the radio pages** wait for the owner's picks from night 24's guide scenes.

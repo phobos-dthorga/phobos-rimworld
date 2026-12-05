@@ -12,6 +12,10 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **The README is a third shorter, and lists every setting** (the player docs refresh, 5 Dec 2026). The version history is gone from
+  its gotchas, figures and settings, and what the mod adds is one line for each of the twelve guide chapters, with care letters,
+  tapes and friends by letter first. Fifteen settings it had missed now have rows, among them *Radio terminals make radio noise*,
+  *Research together with friendly towns* and the air defence and orbit settings. Nothing in play changes.
 - **The all-mode transceiver stays an uncommon, dearer upgrade for the VHF desk** (the owner confirmed it on 30 Nov 2026, as
   built in 0.89.0). Nothing in play changes.
 - **The art and sound records no longer ship in the mod's folder** (the owner's choice of 23 Nov 2026, in the docs rewrite).
