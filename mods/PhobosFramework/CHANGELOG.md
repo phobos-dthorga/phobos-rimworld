@@ -12,6 +12,11 @@ tested in game unless an entry says the owner tested it.
 
 ### Added
 
+- **The game can check itself at start-up, for the tools** (GR1, the owner's go of 6 Dec 2026; docs/development/game-runs.md):
+  started with -dthorga-run=startup:FOLDER, the game loads, waits at the main menu, writes FOLDER/run.json (the game and Framework
+  versions, and the mods it loaded) and closes itself; phobos-modkit's game-runs reads the log for what went wrong on the way.
+  The UI kit's picture run is a kind of run too (kit-pictures), and still answers its own argument. Started without the argument,
+  nothing happens, so players never meet it. For modders and the tools.
 - **A vehicle's hydraulic pump can be heard under its hydraulic work** (S110, 5 Dec 2026): a vehicle's Def names a Hydraulics
   sound, the work loops its hydraulics drive (`hydraulicLoops`) and how long the pump runs as it sets up or packs up
   (`hydraulicSetUpSeconds`), and the pump plays while any of that work is under way. D'thorga Vehicles' tipper, drill rig and

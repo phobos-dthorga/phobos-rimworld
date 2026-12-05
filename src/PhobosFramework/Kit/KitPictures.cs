@@ -1,7 +1,8 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
-using System.Text;
+using Phobos.Framework.Rules;
 using UnityEngine;
 using Verse;
 
@@ -86,10 +87,28 @@ public static class KitPictures
 
     static IEnumerator Run(string folder)
     {
-        Directory.CreateDirectory(folder);
+        yield return SettleAtMainMenu();
+        yield return Take(folder, closeAfter: true);
+    }
+
+    /// <summary>
+    /// Waits until loading has finished and the main menu has been up for a moment: every run the tools start begins here, the run
+    /// harness's too (<c>Phobos.Framework.Runs.GameRuns</c>), so the wait is written once, in the kit, which may reach nothing else.
+    /// </summary>
+    public static IEnumerator SettleAtMainMenu()
+    {
         for (int i = 0; i < SettleFrames || Current.ProgramState != ProgramState.Entry || LongEventHandler.AnyEventNowOrWaiting; i++)
             yield return null;
-        var taken = new StringBuilder();
+    }
+
+    /// <summary>
+    /// Takes every gallery piece's picture into <paramref name="folder"/> with pictures.json beside them, from the settled main menu;
+    /// also the run harness's <c>kit-pictures</c> kind (GR1, 6 Dec 2026), which closes the game itself after writing run.json.
+    /// </summary>
+    public static IEnumerator Take(string folder, bool closeAfter)
+    {
+        Directory.CreateDirectory(folder);
+        var taken = new List<string>();
         foreach (KitGalleryPiece piece in KitGallery.Pieces)
         {
             var window = new Window_KitPicture(piece);
@@ -100,8 +119,7 @@ public static class KitPictures
             try
             {
                 Save(window.windowRect, Path.Combine(folder, piece.Key + ".png"));
-                if (taken.Length > 0) taken.Append(", ");
-                taken.Append('"').Append(piece.Key).Append('"');
+                taken.Add(piece.Key);
             }
             catch (Exception e)
             {
@@ -111,10 +129,10 @@ public static class KitPictures
             yield return null;
         }
         File.WriteAllText(Path.Combine(folder, "pictures.json"),
-            "{\n  \"taken\": \"" + DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ") + "\",\n  \"framework\": \"" + typeof(KitPictures).Assembly.GetName().Version +
-            "\",\n  \"pieces\": [" + taken + "]\n}\n");
-        Logger.Info("The kit's pictures are saved in " + folder + "; the game closes now.");
-        Root.Shutdown();
+            "{\n  \"taken\": " + GameRunRule.Quote(DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ")) + ",\n  \"framework\": " +
+            GameRunRule.Quote(typeof(KitPictures).Assembly.GetName().Version?.ToString() ?? "") + ",\n  \"pieces\": " + GameRunRule.List(taken) + "\n}\n");
+        Logger.Info("The kit's pictures are saved in " + folder + ".");
+        if (closeAfter) Root.Shutdown();
     }
 
     /// <summary>Saves what is on the screen under <paramref name="rect"/> (in the interface's units) as a picture.</summary>
