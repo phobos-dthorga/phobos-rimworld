@@ -1,7 +1,8 @@
 # Radio menus made clear (5 Dec 2026)
 
 **Status (5 Dec 2026):** research and record only (the owner: "strictly a research and record purview"); nothing in it is built. The
-owner's four cards are answered below; the two questions still open are in `config/decisions.json` for the owner.
+owner's four cards and two later questions are answered below: rare stations and DX expeditions become quests with a marker, and the
+rare station is the first slice, built on the owner's word.
 
 Labels: **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code;
 **[G]** read in the game's code (RimWorld 1.7, decompiled for research, in the ignored `.local/`); **[unverified]** not yet checked.
@@ -112,6 +113,13 @@ tab's new look ([its record](radio-visuals.md#the-net-tabs-new-look-3-dec-2026))
 | How should a colonist work a rare station? | **Both**: a desk job on both menus that keeps calling while it is on the air until a band opens, *and* the instant button kept for a quick try | Like a DX expedition only (R): one way for every far station; keep the button but say more (the letter names it, the refusal says which band opens next and when) |
 | Should temporary stations get a world marker? | **A timed marker**, with the owner's addition: "maybe they could even work like a quest? If that's fitting/appropriate?" (looked into in MC5) | No marker, and a better letter instead (distance, bearing, what to press) |
 
+Two later questions, answered by the owner on the Decisions page the same day ("Agreed ^ ^", "Agreed here too"):
+
+| Question | The owner's answer | Other options offered |
+| --- | --- | --- |
+| Should a rare station (and a DX expedition) be an auto-accepted quest, or only a timed marker? | **A quest, with the marker as its target** (R): rare stations and DX expeditions in the Quests tab with a countdown and an alert while on the air; contests stay as they are | Only the timed marker, with its inspect text, a better letter and the On the air now list; a quest for contests too, with no place on the map |
+| Which slice is built first, on the owner's word? | **The rare station first** (R): MC1 to MC5 | The short menus first; the calls window first |
+
 ## Proposals
 
 Each row answers what it lets the player do, what it stops, how it changes play, what outside it notices, and its cost (the radio's
@@ -178,9 +186,9 @@ arc from home while the calls window is open (`WorldArcs`).
   **[unverified]**: to read in the game's code before building, and report in the README's removal note either way.
 - Contests have no place on the map; they could still be a quest with no look target, or stay as they are.
 
-**Lean [A]: yes, for the rare station and the DX expedition**: an auto-accepted quest built from the game's own parts, with MC4's marker
-as its target and the delay part's alert as its reminder. Contests stay as they are for now. **Open for the owner**
-(`config/decisions.json`, `radio-rare-station-as-quest`).
+**Chosen [O]: yes, for the rare station and the DX expedition** (the agent's lean, agreed 5 Dec 2026): an auto-accepted quest built from
+the game's own parts, with MC4's marker as its target and the delay part's alert as its reminder. Contests stay as they are for now.
+**Before building, read what the game does on load with a quest whose root Def is missing**, and say it in the README's removal note.
 
 ### Group B: one place for what is on the air
 
@@ -305,10 +313,10 @@ setting** (the radio's rule of 28 Nov 2026). It needs nothing new of the relays:
 gives (`FactionCallText.Unreached`), which already include relays and satellites. Cross-linked from
 [radio advice and relays](radio-advice-and-relays.md#relays).
 
-## Order of building [A]
+## Order of building
 
-To be picked by the owner (`config/decisions.json`, `radio-menus-clear-first-slice`):
-1. **The rare station** (MC1 to MC5): the owner's own problem, and the smallest.
+The order is the agent's [A]; **the rare station first is the owner's choice** [O] (5 Dec 2026). Each slice is built on the owner's word:
+1. **The rare station** (MC1 to MC5), as a quest with its marker: the owner's own problem, and the smallest.
 2. **The short menus** (MC7, MC9 to MC13), with MC11's fault fixed first.
 3. **The window and On the air now** (MC6, MC8), with its icons.
 4. **Letters, buttons** (MC14, MC15).
@@ -318,10 +326,10 @@ The guide (MC16) is updated with each slice.
 ## Who chose what
 
 - **[O]**: the record's scope (every radio menu); a short menu and a window; both ways of working a rare station; a timed marker, and
-  the quest idea; that the new menus and windows look striking like the rest of our UIs.
+  the quest idea; that the new menus and windows look striking like the rest of our UIs; rare stations and DX expeditions as quests (the
+  agent's lean, agreed); the rare station as the first slice (the agent's lean, agreed).
 - **[A]**:
   - Every proposal's detail.
-  - The lean for the quest (MC5).
   - The outcome words (MC12).
   - The window's layout.
   - The order of building.

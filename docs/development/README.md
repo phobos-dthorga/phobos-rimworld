@@ -244,7 +244,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Dispatches](faction-dispatches.md) (5 Dec 2026): help from other factions, and dangers on its way; FD1 to FD24. All built, untested.
 - [A living region](living-region.md) (4 Dec 2026): towns' own radios, air traffic, crossfire, the storyteller. Slices 1, 2, 4 built, untested.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
-- [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations found and worked, short call menus, a calls window; MC1 to MC16. Design only.
+- [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short call menus, a calls window; MC1 to MC16. Design only.
 
 ## Art and sound
 
