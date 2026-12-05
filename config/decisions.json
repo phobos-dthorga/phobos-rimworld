@@ -78,6 +78,58 @@
       "why": "Each failed on its wording rather than its style, which is what a new wording fixes; it costs only electricity",
       "from": "docs/development/docs-refresh.md",
       "asked": "2026-12-05"
+    },
+    {
+      "id": "identity-duplicate-tell",
+      "question": "May a duplicate's Identity card show a hidden fault the game keeps hidden (DU3)?",
+      "context": "Anomaly's corrupted obelisk sometimes gives a duplicate an undiagnosed crumbling mind or organ decay, hidden until it shows in the body. The design paints a duplicate's card as a mirror image of the original's; this asks whether fine cracks may also appear across it while such a fault is hidden.",
+      "options": [
+        {
+          "id": "cracks",
+          "label": "Yes, fine cracks on the card",
+          "detail": "Growing as the fault does. Nothing announces it: only a player who opens the tab and looks sees that something is wrong, before the body shows it"
+        },
+        {
+          "id": "mirror-only",
+          "label": "No, the mirror image only",
+          "detail": "The card shows it is a copy, never what is wrong with it; the game's surprise is kept"
+        },
+        {
+          "id": "setting",
+          "label": "A setting, off by default",
+          "detail": "The player chooses whether papers may give the game's secrets away"
+        }
+      ],
+      "lean": "cracks",
+      "why": "Noticing the uncanny is what Anomaly is about, and it rewards looking without telling anyone; it changes no odds and reveals nothing unasked",
+      "from": "docs/development/identity-keepsakes-and-duplicates.md",
+      "asked": "2026-12-05"
+    },
+    {
+      "id": "identity-keepsake-goodwill",
+      "question": "Should sending a stranger's personal effects home to their faction give goodwill (KS7)?",
+      "context": "A keepsake is made only on request. A stranger's effects can be sent back to their own people by caravan or, with D'thorga Radio Framework, by mail parcel, and their faction writes back either way. Goodwill for it must not become a way to profit from killing raiders.",
+      "options": [
+        {
+          "id": "not-our-kills",
+          "label": "Only where the colony did not kill them",
+          "detail": "+3 for a trader, visitor or ally who died here, at most +10 a year from each faction; nothing for an enemy the colony killed"
+        },
+        {
+          "id": "never",
+          "label": "Never: only their letter back",
+          "detail": "A story, with no effect on relations"
+        },
+        {
+          "id": "always-small",
+          "label": "Always, a little",
+          "detail": "+1 each, enemies too, at most +5 a year from each faction: even an enemy is glad of their dead's things"
+        }
+      ],
+      "lean": "not-our-kills",
+      "why": "It honours the custom without a loop: no raid can be turned into goodwill, and the cap keeps it small",
+      "from": "docs/development/identity-keepsakes-and-duplicates.md",
+      "asked": "2026-12-05"
     }
   ]
 }

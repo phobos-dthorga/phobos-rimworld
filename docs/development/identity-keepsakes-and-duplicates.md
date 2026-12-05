@@ -1,0 +1,173 @@
+# Identity: keepsakes, and people who exist twice (5 Dec 2026)
+
+**Status (5 Dec 2026):** design only; nothing is built. A follow-up to [Identity](identity-cards.md) (ID1 to ID16, built in D'thorga
+Framework 0.472.0). Its open questions are in `config/decisions.json` for the owner.
+
+**Where it came from:** the owner, on 5 Dec 2026, asked what happens to the cards when somebody "is sent to the crematorium, or made
+into pink mist ... no longer of the corporeal realm", then: "design the keepsake idea ^ ^ But it's something that is available only
+upon request, similar to the 'Extract Stack' gizmo from the Altered Carbon 2 mod, so that way there's not all this unwanted rubbish
+piling up everywhere", and: "when it comes to Anomaly duplicates, we could do some interesting things here when it comes to
+gameplay."
+
+Labels: **[O]** the owner's choice, **[A]** the agent's default or proposal for the owner to revise, **[C]** confirmed in the game's or
+our code.
+
+## Read this first
+
+- **Today a destroyed body takes its cards with it** [C]. Cremated, butchered or burnt to ash, a body leaves nothing to select, so
+  there is no tab. Nothing breaks: everything the Identity cards save is by ID number, never a reference to the person. Only a pen pal's
+  letters card outlives them, on the living colonist's tab (`Correspondences.Past`).
+- **A keepsake is made only when the player asks** [O]. No body drops one by itself. The player marks a body, or a living colonist in
+  advance, and a colonist does the rest, like Altered Carbon 2's Extract Stack.
+- **Altered Carbon 2's Extract Stack is a designation** [C]: `AC_ExtractStackDesignation` (Defs/Misc/Designations), one mark on a body
+  that a colonist's work carries out later. The keepsake follows the same pattern, and is our own code, not a tie-in.
+- **The keepsake is the one exception to "tab only"** [A]. The owner chose cards with no item (identity-item, 5 Dec 2026), so nothing
+  needs hauling. A keepsake is an item, but only on request, one for each person at most, so it stays rare.
+- **Anomaly's duplicates share one number with their original** [C]. `GameComponent_PawnDuplicator.Duplicate` sets
+  `pawn.duplicate.duplicateOf` on both to the first original's `thingIDNumber`, so the original is whoever still holds that number. A
+  duplicate gets the same name and age, but **no family relations, no royal title and no gear** (`canGeneratePawnRelations: false`,
+  `forbidAnyTitle: true`, `forceNoGear: true`).
+- **A duplicate already has a tell, by accident** [C]. The identity card seeds its picture with the person's own ID number, so a
+  duplicate's card shows different land from the original's. DU1 makes that a choice instead.
+- **Every figure here is the agent's**, for the owner to revise. Nothing here is tested.
+
+## The four questions
+
+### Keepsakes
+
+- **What it lets the player do:** keep somebody's cards after the body is gone; give them to someone who loved that person; send a
+  stranger's back to their own people.
+- **What it stops them doing:** nothing new is taken away. A body is still cremated, butchered or buried as before.
+- **How it changes the way they play:** before cremating or butchering a body, there is a choice worth a moment: keep something of
+  them first? For a colonist, the player can ask ahead of time, before any danger.
+- **What outside notices:**
+  - **The colonist given it**: a mood, for a while.
+  - **The dead person's faction**, sent their effects: a letter back, and sometimes goodwill (KS7).
+  - **The cremation bill** waits for a body still marked (KS4).
+  - **History**: the keepsake's tab says when it was gathered, and whom it was given to.
+
+### Duplicates
+
+- **What it lets the player do:** tell the original from the copy at a glance; give a duplicate papers and a name of their own; see a
+  hidden flaw in a duplicate's papers before it shows in the body.
+- **What it stops them doing:** a duplicate no longer passes as the original on paper.
+- **How it changes the way they play:** a duplicate becomes a question of who they are. Do they keep the name, or become their own
+  person? Who writes to the original's pen pal?
+- **What outside notices:** the duplicate and the original (moods), the original's pen pals (a letter, with D'thorga Radio
+  Framework), the radio licence authority (a callsign of their own), and the duplicate's hidden fault (a mark on the card, DU3).
+
+## The design: keepsakes [A]
+
+### Asking for one (KS1 to KS4)
+
+- **KS1. A button on a body: Gather their effects.** On a dead person's body lying unburied, on the map. It marks the body, like the game's
+  strip or Altered Carbon 2's Extract Stack; pressing it again takes the mark off. Nothing happens until a colonist does the work.
+- **KS2. The work.** A colonist doing Hauling (the same work as stripping a body) walks to the body and takes a few seconds. They leave a
+  **personal effects** item beside the body and the mark is gone. One for each person, ever: the button is gone once their effects
+  exist anywhere.
+- **KS3. A standing order on a living colonist: Keep their effects.** In their Identity tab, a tick box. If they die, their effects are
+  kept even if the body is destroyed in the same moment: an explosion, a fall into lava, a fire. The effects drop where they died, and
+  can still burn like any other item. **This is the answer to "pink mist"**: asked for beforehand, never by itself. Off for everyone
+  until ticked.
+- **KS4. The crematorium waits.** A cremation or butchering bill skips a body still marked by KS1 until its effects are gathered, so the
+  mark is never lost to a bill that ran first. Unmarking lets the bill take it.
+
+Not on graves or sarcophagi [A]: a buried body is left in peace. Dig it up first, as the game already lets you.
+
+### The item (KS5)
+
+- **KS5. Personal effects**: a small item, one per person, that never stacks. It is not sold by traders (no market value, so it cannot
+  become a trade good). It carries an **Identity tab of its own**, showing the cards as they were when gathered, with a line saying when
+  and where.
+- **It keeps the cards as plain values**, never the person: each card's titles, back lines and what its front is painted from (seed,
+  tile, hour, paper, tint). The picture is painted again when the tab opens. A person discarded by the game later loses nothing here.
+- **For modders**: a card kept in a keepsake is painted from its saved fields alone. `IdentityCard.Data` is not kept, so a worker's own
+  `Paint` must work without it, and is told so in a new note on the modders' page. A mark keeps the Def it came from (a xenotype, an
+  ideology), where it has one; other marks are dropped.
+
+### What you can do with it (KS6 to KS8)
+
+- **KS6. Give it to someone.** Select a colonist, right-click the effects: **Give to them**. Somebody close to the dead (family, a
+  lover, a friend by opinion, a pen pal) gets a mood, **Has something of NAME's**, +4 for 30 days. Anybody else just carries it.
+- **KS7. Send it home.** A stranger's effects can go back to their own people: by caravan to one of their faction's towns, or, with
+  D'thorga Radio Framework, in a parcel by mail. Their faction writes back. **Goodwill only where the colony did not kill them**: +3
+  for a trader, visitor or ally who died here, at most +10 a year from each faction. Nothing for an enemy the colony killed, so a raid
+  never becomes a way to buy goodwill (the balance rule: no loops that create value from nothing). Their letter still comes.
+- **KS8. Keep it.** On a shelf, in a room, anywhere. Its tab stays readable for as long as it exists.
+
+### The cards it shows (KS9)
+
+- **KS9. The keepsake's identity card says the person is gone**: a line "Died" with the date, where the identity card already has one,
+  and the front painted in muted colours. The letters cards keep reading `Correspondences.Past`, as on the pen pal's own tab.
+
+## The design: people who exist twice [A]
+
+Anomaly's corrupted obelisk (`WarpedObelisk_Duplicator`) copies a person. The game gives the copy duplicate sickness, or a hidden
+fault (`CrumblingMindUndiagnosedDuplication`, `OrganDecayUndiagnosedDuplicaton`), or makes it a hostile entity [C]. Every idea below
+works from `duplicateOf` and the person's own ID number, both read off the person: nothing new to save except DU4's choice.
+
+- **DU1. The copy's papers are a copy.** A duplicate's identity card is painted from the original's number, so its front is the same
+  land under the same sky, **mirrored left to right**. Its back says **Issued** with the day it was made, though it is as old as the
+  original. The original's card is unchanged. With the two side by side, the player sees at once which is which.
+- **DU2. A licence of their own.** A duplicate remembers its hours on the air (the game copies its skills), so with D'thorga Radio
+  Framework it is **issued a licence at once, with a callsign of its own**. A callsign belongs to one person, as with a real licensing
+  authority. The QSL cards earned before stay with the original.
+- **DU3. A hidden fault shows in the papers.** A duplicate carrying an undiagnosed crumbling mind or organ decay has **fine cracks across
+  its card's picture**, growing as the fault does. Nothing announces it: an observant player who opens the tab sees that something is
+  wrong before the body shows it. Whether to show this at all is the owner's call (decision `identity-duplicate-tell`).
+- **DU4. Papers of their own.** On a duplicate's Identity tab: **Become their own person**. The player gives them a new name, and the
+  card is issued again under it: its own land and sky (from its own number), no longer mirrored. The duplicate gets **Papers of my own**,
+  +5 for 15 days. Saved: one ID number, in the identity game component. It cannot be taken back.
+- **DU5. Two letters in the same hand** (with D'thorga Radio Framework). When a colonist is duplicated, each of their pen pals is
+  remembered by the copy. One letter asks the player: **let the copy write to them too**, and the pen pal writes back to both, puzzled at
+  first; or **leave the letters to the original**. Agent-authored words, for the owner's review.
+- **DU6. A hostile copy's papers.** A duplicate turned entity carries a perfect copy of the original's cards. When a colonist looks
+  through its body (the existing search), the original, if alive and a colonist, gets **Saw my own papers on a monster**, -3 for 10 days.
+- **DU7. When one of them dies.** The others of the same number who are colonists get **Lost myself**, -6 for 20 days, in place of the
+  game's usual thought for a friend's death where both would come. Its effects (KS) can be given to the other, with KS6's mood.
+
+## Tie-ins worth a look later [A]
+
+- **Altered Carbon 2: ReSleeved** (in the owner's list). It has its own copying, `AC_DuplicateNeuralStack`, with belief moods
+  (`AC_StackDuplicating_*`). Its copies could be read as DU1 to DU7 read Anomaly's. **Unverified**: whether a resleeved person is a new
+  pawn with a new ID number. If so, their radio licence and searched mark would not follow them into the new body, and a tie-in would
+  need to follow the stack. Worth reading its public source before any build.
+
+## Risk and settings
+
+- **Keepsakes put nothing at risk**: they are made only on request, and no one loses anything. No setting.
+- **The moods** (KS6 +4, DU4 +5, DU6 -3, DU7 -6) are each one colonist's mood, seen as they come: graded **low** [A]. One setting covers
+  the duplicates' moods and letters, **Duplicates notice who they are**, starting on, under the risk rule.
+- **DU3 reveals what the game hides**: no risk, but a spoiler. It is the owner's decision, not a risk setting.
+
+## Performance
+
+- Nothing per tick. A keepsake costs a few hundred bytes in the save, and its picture is painted when its tab opens, like any card's.
+- KS3's standing order is read once, when a colonist dies. KS4 adds one check to the cremation and butchering bills' body filter.
+- DU1 to DU7 read two numbers off the person when cards are gathered. DU2, DU5 and DU7 happen once, when a duplicate is made or dies:
+  one patch on the game's duplication (`AnomalyUtility.TryDuplicatePawn`) and one on death, never a timer.
+
+## Slices [A]
+
+| Slice | What | Mod |
+| --- | --- | --- |
+| **KS-A** | KS1, KS2, KS5, KS8, KS9: gather a body's effects, the item and its tab | Framework |
+| **KS-B** | KS3, KS4: the standing order, and the bills that wait | Framework |
+| **KS-C** | KS6, KS7: give it, send it home (the mail parcel with Radio) | Framework, Radio |
+| **DU-A** | DU1, DU3, DU4, DU6, DU7: the copy's papers, its tell, its own name, the moods | Framework |
+| **DU-B** | DU2, DU5: the licence and the two letters | Radio |
+
+## Open questions
+
+In `config/decisions.json`, for the owner:
+
+- **identity-duplicate-tell** (DU3): may a duplicate's papers show a hidden fault the game keeps hidden? The lean: yes, subtly, since
+  noticing the uncanny is what Anomaly is about.
+- **identity-keepsake-goodwill** (KS7): goodwill for returning a stranger's effects only where the colony did not kill them, or never?
+  The lean: only where the colony did not kill them, capped each year.
+
+## For a next game
+
+The keepsake is a snapshot of a person's cards as plain values, made on request, and the duplicate rules need only "who copied whom".
+Another game would need a way to mark a body for work (a designation), an item that carries the snapshot, and its own source for
+copies, if it has any.
