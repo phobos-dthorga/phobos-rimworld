@@ -4023,7 +4023,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             var salvo = new Command_Action
             {
                 defaultLabel = "PhobosAirCombat_SalvoGizmo".Translate(),
-                defaultDesc = "PhobosAirCombat_SalvoGizmoDesc".Translate(AirCombat.CartridgesPerSalvo.Named("COUNT"), AirCombat.Cartridges(Vehicle).Named("LEFT"),
+                defaultDesc = "PhobosAirCombat_SalvoGizmoDesc".Translate(AirCombat.SalvoCartridges(Vehicle).Named("COUNT"), AirCombat.Cartridges(Vehicle).Named("LEFT"),
                     AirCombat.SalvoSeconds.Named("SECONDS")),
                 icon = AirCombat.CartridgeIcon,
                 action = () => AirCombat.MapSalvoNow(Vehicle, When_Airborne.Airborne(this, live: true)),

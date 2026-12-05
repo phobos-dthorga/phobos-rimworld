@@ -143,16 +143,33 @@ public static class AirCombat
 
     /// <summary>Whether the dispensers would fire a salvo now: they work and a salvo's cartridges are aboard.</summary>
     public static bool CanDispense(VehiclePawn? vehicle) =>
-        Works(vehicle, CountermeasuresQuantity) && Cartridges(vehicle) >= Math.Max(1, Rules.cartridgesPerSalvo);
+        Works(vehicle, CountermeasuresQuantity) && Cartridges(vehicle) >= SalvoCartridges(vehicle);
+
+    /// <summary>Whether this aircraft's salvo is the long programme (its avionics say so).</summary>
+    public static bool LongProgramme(VehiclePawn? vehicle) =>
+        vehicle != null && (vehicle.GetComp<CompPhobosDispensers>()?.Props.longProgramme == true || Rules.longProgrammeVehicles.Contains(vehicle.def.defName));
+
+    /// <summary>The cartridges one salvo of this aircraft's programme uses (Framework 0.479.0): one cartridge, one flare or chaff bundle.</summary>
+    public static int SalvoCartridges(VehiclePawn? vehicle) =>
+        Math.Max(1, LongProgramme(vehicle) ? Rules.longProgrammeCartridges : Rules.shortProgrammeCartridges);
+
+    /// <summary>How long this aircraft's programme takes to release, seconds.</summary>
+    public static float SalvoProgrammeSeconds(VehiclePawn? vehicle) =>
+        Math.Max(0f, LongProgramme(vehicle) ? Rules.longProgrammeSeconds : Rules.shortProgrammeSeconds);
+
+    /// <summary>How many of a salvo's cartridges are flares, the rest chaff.</summary>
+    public static int SalvoFlares(VehiclePawn? vehicle) => FlareRule.Flares(SalvoCartridges(vehicle), Rules.programmeFlareShare);
 
     /// <summary>Fires one salvo: takes its cartridges from the magazine. False, and nothing taken, when it cannot.</summary>
     public static bool SpendSalvo(VehiclePawn vehicle)
     {
         if (!CanDispense(vehicle) || Magazine(vehicle) is not { } magazine) return false;
-        if (!magazine.Spend(Math.Max(1, Rules.cartridgesPerSalvo))) return false;
+        if (!magazine.Spend(SalvoCartridges(vehicle))) return false;
         Seen.Note("aircraft.countermeasures-salvo", vehicle);
-        // Framework 0.326.0: fired over a map, the salvo is seen, flares and chaff (on the world map nothing is drawn).
+        // Framework 0.326.0: fired over a map, the salvo is seen, flares and chaff. Framework 0.479.0 (ACM8): over the world map, a brief
+        // flash on the aircraft's world icon.
         if (vehicle.Spawned) VehicleMotionFx.Salvo(vehicle);
+        else VehicleMotionFx.WorldSalvo(vehicle);
         return true;
     }
 
@@ -172,7 +189,7 @@ public static class AirCombat
         bool jammer = JammerWorks(vehicle);
         if (jammer) Seen.Note("aircraft.jammer-cover", vehicle);
         float factor = (float)AirCombatRule.HitChanceFactor(Works(vehicle, CountermeasuresQuantity) || jammer,
-            Cartridges(vehicle) >= Math.Max(1, rules.cartridgesPerSalvo) || jammer,
+            Cartridges(vehicle) >= SalvoCartridges(vehicle) || jammer,
             Works(vehicle, WarningQuantity), rules.hitChanceFactorCued, rules.hitChanceFactorLate);
         // A self-protection jamming pod deceives the defence's radar as well (Framework 0.226.0).
         return EcmPod.Works(vehicle) ? factor * rules.ecmPodHitChanceFactor : factor;
@@ -182,7 +199,7 @@ public static class AirCombat
     public static float LockTimeFactor(VehiclePawn vehicle)
     {
         PhobosAirCombatRulesDef rules = Rules;
-        float factor = (float)AirCombatRule.LockTimeFactor(Works(vehicle, CountermeasuresQuantity), Cartridges(vehicle) >= Math.Max(1, rules.cartridgesPerSalvo),
+        float factor = (float)AirCombatRule.LockTimeFactor(Works(vehicle, CountermeasuresQuantity), Cartridges(vehicle) >= SalvoCartridges(vehicle),
             Works(vehicle, WarningQuantity), rules.lockTimeFactorCued);
         // A self-protection jamming pod makes the lock take longer (Framework 0.226.0).
         return EcmPod.Works(vehicle) ? factor * rules.ecmPodLockTimeFactor : factor;
@@ -347,8 +364,6 @@ public static class AirCombat
     public static bool SalvoActive(VehiclePawn vehicle) =>
         salvoUntil.TryGetValue(vehicle, out StrongBox<int>? until) && Find.TickManager.TicksGame < until.Value;
 
-    /// <summary>The cartridges one salvo uses.</summary>
-    public static int CartridgesPerSalvo => Math.Max(1, Rules.cartridgesPerSalvo);
 
     /// <summary>How long a salvo fired from the map lasts, in seconds at normal speed, for its button's text (from the rules' ticks).</summary>
     public static int SalvoSeconds => Math.Max(1, (int)Math.Round(Rules.mapSalvoTicks / (double)GenTicks.TicksPerRealSecond));
@@ -384,7 +399,7 @@ public static class AirCombat
     {
         if (!airborne) return "PhobosAirCombat_SalvoNotAirborne".Translate(vehicle.LabelShort.Named("VEHICLE"));
         if (!Works(vehicle, CountermeasuresQuantity)) return "PhobosAirCombat_SalvoDispensersOut".Translate(vehicle.LabelShort.Named("VEHICLE"));
-        if (Cartridges(vehicle) < Math.Max(1, Rules.cartridgesPerSalvo)) return "PhobosAirCombat_SalvoNoCartridges".Translate(vehicle.LabelShort.Named("VEHICLE"));
+        if (Cartridges(vehicle) < SalvoCartridges(vehicle)) return "PhobosAirCombat_SalvoNoCartridges".Translate(vehicle.LabelShort.Named("VEHICLE"));
         if (SalvoActive(vehicle)) return "PhobosAirCombat_SalvoAlready".Translate(vehicle.LabelShort.Named("VEHICLE"));
         return null;
     }

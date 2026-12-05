@@ -27,15 +27,8 @@ public sealed partial class VehicleMotionFx : IFxDrawn
     int brakeUntil = -1;
     float lastSpeed;
 
-    struct Flare
-    {
-        public Vector3 pos;
-        public Vector3 vel;
-        public int born;
-    }
-
-    readonly List<Flare> flares = new();
-    int flaresMovedAt;
+    /// <summary>Its speed over the ground at the last pass, cells a second (Framework 0.479.0: a salvo's flares keep some of it).</summary>
+    float airSpeed;
 
     static FleckDef? shimmer;
     static FleckDef Shimmer => shimmer ??= DefDatabase<FleckDef>.GetNamedSilentFail("PhobosFleck_HeatShimmer") ?? FleckDefOf.HeatGlow;
@@ -89,7 +82,6 @@ public sealed partial class VehicleMotionFx : IFxDrawn
         int now = Find.TickManager.TicksGame;
         bool braking = now < brakeUntil;
         if (anyLampLit || braking) DrawLamps(v, now, braking);
-        if (flares.Count > 0) DrawFlares(now);
     }
 
     void DrawLamps(VehiclePawn v, int now, bool braking)
@@ -126,87 +118,81 @@ public sealed partial class VehicleMotionFx : IFxDrawn
 
     // ---- Flares and chaff ----
 
-    /// <summary>A salvo fired from an aircraft on a map (AirCombat.SpendSalvo): its flares thrown out behind and to both sides, and a glitter
-    /// of chaff. Nothing off a map, with the setting off, or for an aircraft with no source of ours.</summary>
+    /// <summary>
+    /// A salvo fired from an aircraft on a map (AirCombat.SpendSalvo; Framework 0.479.0, ACM1 to ACM7): its programme's cartridges leave one by
+    /// one, flares thrown out to both sides and falling from the aircraft's drawn height, chaff blooming behind, each with its pop. Handed to
+    /// the map's flares, which keep them going on their own. Nothing with the setting off.
+    /// </summary>
     public static void Salvo(VehiclePawn vehicle)
     {
-        if (VehicleFx.Level == FxLevel.Off || !vehicle.Spawned) return;
-        if (MapComponent_PhobosFx.For(vehicle.Map) is not { } fx || fx.SourceOf(vehicle) is not VehicleMotionFx source) return;
-        source.Launch(fx);
-    }
-
-    void Launch(MapComponent_PhobosFx fx)
-    {
-        VehiclePawn v = comp.Vehicle;
+        if (VehicleFx.Level == FxLevel.Off || !vehicle.Spawned || MapComponent_PhobosFlares.For(vehicle.Map) is not { } flares) return;
         PhobosVehicleFxRulesDef r = Rules;
-        float heading = MapComponent_PhobosFx.HeadingOf(v);
-        (float drawnLength, _) = DrawnHalf(v);
+        float heading = MapComponent_PhobosFx.HeadingOf(vehicle);
+        (float drawnLength, _) = DrawnHalf(vehicle);
         (double sx, double sz) = FxRule.Offset(heading, -drawnLength * 0.3, 0);
-        Vector3 start = v.DrawPos + new Vector3((float)sx, 0f, (float)sz);
-        int now = Find.TickManager.TicksGame;
-        if (flares.Count == 0) flaresMovedAt = now;
-        for (int i = 0; i < r.flaresPerSalvo; i++)
+        Vector3 from = vehicle.DrawPos + new Vector3((float)sx, 0f, (float)sz);
+        float speed = MapComponent_PhobosFx.For(vehicle.Map)?.SourceOf(vehicle) is VehicleMotionFx source ? source.airSpeed : 0f;
+        int cartridges = AirCombat.SalvoCartridges(vehicle);
+        int flareCount = AirCombat.SalvoFlares(vehicle);
+        flares.Launch(new FlareSalvo
         {
-            float side = i % 2 == 0 ? 1f : -1f;
-            float angle = heading + side * Rand.Range(110f, 160f);
-            (double vx, double vz) = FxRule.Offset(angle, r.flareSpeed * Rand.Range(0.8f, 1.2f), 0);
-            // A pair at a time, a few ticks apart, as a dispenser fires its cartridges in sequence.
-            flares.Add(new Flare { pos = start, vel = new Vector3((float)vx, 0f, (float)vz), born = now + i / 2 * 8 });
-        }
-        FxEmission chaff = FxEmission.Of(FleckDefOf.MicroSparks, 0f, 0.6f);
-        chaff.colour = r.chaff;
-        chaff.forward = -drawnLength * 0.4f;
-        chaff.spread = 0.8f;
-        chaff.towards = 180f;
-        chaff.speed = 1.2f;
-        fx.Burst(v, chaff, r.chaffSparks);
-        if (Seen.Wants("aircraft.fx-flares", v)) Seen.Note("aircraft.fx-flares", v, r.flaresPerSalvo + " flares");
+            from = from,
+            drop = DropOf(vehicle, r),
+            heading = heading,
+            speed = speed,
+            cartridges = cartridges,
+            flares = flareCount,
+            seconds = AirCombat.SalvoProgrammeSeconds(vehicle),
+        }, LookOf(r));
+        if (Seen.Wants("aircraft.fx-flares", vehicle)) Seen.Note("aircraft.fx-flares", vehicle, flareCount + " flares", AirCombat.LongProgramme(vehicle) ? "long" : "short");
     }
 
-    /// <summary>Moves the burning flares on and lays their smoke, each pass; burnt-out ones go.</summary>
-    void MoveFlares(MapComponent_PhobosFx fx, float density)
+    /// <summary>From the ground beneath to the aircraft as drawn: on our flight, the way its shadow slides; on another mod's, the same rule with
+    /// the rules' height; on the ground, nothing.</summary>
+    static Vector3 DropOf(VehiclePawn vehicle, PhobosVehicleFxRulesDef r)
     {
-        if (flares.Count == 0) return;
-        PhobosVehicleFxRulesDef r = Rules;
-        int now = Find.TickManager.TicksGame;
-        float lifeTicks = r.flareSeconds * GenTicks.TicksPerRealSecond;
-        FxEmission smoke = FxEmission.Of(FleckDefOf.Smoke, 0f, 0.7f);
-        smoke.colour = r.flareSmoke;
-        smoke.drift = true;
-        for (int i = flares.Count - 1; i >= 0; i--)
-        {
-            Flare flare = flares[i];
-            if (now - flare.born > lifeTicks)
-            {
-                flares.RemoveAt(i);
-                continue;
-            }
-            if (now < flare.born) continue;
-            float seconds = (now - Mathf.Max(flaresMovedAt, flare.born)) / (float)GenTicks.TicksPerRealSecond;
-            flare.pos += flare.vel * seconds;
-            flare.vel *= (float)FxRule.Drag(seconds, r.flareDragSeconds);
-            flares[i] = flare;
-            if (Rand.Value < density) fx.MakeAt(flare.pos, 0f, smoke);
-        }
-        flaresMovedAt = now;
+        (double x, double z) offset;
+        if (FlightRegistry.Get(vehicle) is { } flight) offset = FlightPathRule.ShadowOffset(flight.Climb, flight.Props.flightHeightMetres / FlightRules.MetresPerCell);
+        else if (OnMapFlight.Airborne(vehicle)) offset = FlightPathRule.ShadowOffset(OnMapFlight.Climb(vehicle), r.flareFallCells / 0.25f);
+        else return Vector3.zero;
+        // The shadow lies where the ground beneath is drawn, so the drop runs from there back up to the aircraft.
+        return new Vector3(-(float)offset.x, 0f, -(float)offset.z);
     }
 
-    void DrawFlares(int now)
+    static FlareLook LookOf(PhobosVehicleFxRulesDef r) => new()
     {
-        PhobosVehicleFxRulesDef r = Rules;
-        float lifeTicks = r.flareSeconds * GenTicks.TicksPerRealSecond;
-        float since = (now - flaresMovedAt) / (float)GenTicks.TicksPerRealSecond;
-        for (int i = 0; i < flares.Count; i++)
-        {
-            Flare flare = flares[i];
-            if (now < flare.born) continue;
-            float age = now - flare.born;
-            Color colour = r.flareGlow;
-            // Burning out over its last half second; a flicker from noise, never the game's random numbers, which drawing must not move.
-            colour.a *= Mathf.Clamp01((lifeTicks - age) / (0.5f * GenTicks.TicksPerRealSecond));
-            float flicker = 0.85f + 0.3f * Mathf.PerlinNoise(Time.realtimeSinceStartup * 12f, i * 3.7f);
-            PhobosGlow.Draw(flare.pos + flare.vel * since, r.flareSize * flicker, colour);
-        }
+        lifeSeconds = r.flareSeconds,
+        fallSeconds = r.flareFallSeconds,
+        throwSpeed = r.flareSpeed,
+        dragSeconds = r.flareDragSeconds,
+        carryShare = r.flareCarryShare,
+        coreSize = r.flareCoreSize,
+        haloSize = r.flareSize,
+        leastSizeShare = r.flareLeastSize,
+        core = r.flareCore,
+        halo = r.flareGlow,
+        smoke = r.flareSmoke,
+        smokeSize = r.flareSmokeSize,
+        smokeShare = (float)FxRule.Density(VehicleFx.Level, false, r.lightShare),
+        lightRadius = r.flareLightRadius,
+        light = r.flareLight,
+        chaffSeconds = r.chaffSeconds,
+        chaffBloomSeconds = r.chaffBloomSeconds,
+        chaffWidth = r.chaffWidth,
+        chaff = r.chaff,
+        chaffDrift = r.chaffDrift,
+        pop = r.flarePop,
+        popVolume = r.flarePopVolume,
+    };
+
+    /// <summary>The flash an aircraft's world icon gives as it dispenses over the world map (Framework 0.479.0, ACM8): the flares' warm colour.</summary>
+    public static void WorldSalvo(VehiclePawn vehicle)
+    {
+        if (VehicleFx.Level == FxLevel.Off || vehicle.GetAerialVehicle() is not { } flight) return;
+        Color colour = Rules.flareGlow;
+        colour.a = 1f;
+        Phobos.Framework.Kit.KitGlobe.Flash(() => flight.DrawPos, colour);
+        if (Seen.Wants("aircraft.fx-world-flash", vehicle)) Seen.Note("aircraft.fx-world-flash", vehicle);
     }
 
     // ---- Heat shimmer ----

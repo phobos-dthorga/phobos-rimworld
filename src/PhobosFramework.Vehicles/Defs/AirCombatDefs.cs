@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Phobos.Framework.Defs;
 using RimWorld;
 using Verse;
@@ -60,8 +61,19 @@ public class PhobosAirCombatRulesDef : PhobosRulesDef
 
     /// <summary>The cartridges the dispensers fire; loaded into their magazine (Framework 0.180.0; cargo before).</summary>
     public ThingDef? cartridgeDef;
-    /// <summary>The cartridges one salvo uses: a chaff and a flare.</summary>
-    public int cartridgesPerSalvo = 2;
+    /// <summary>
+    /// A salvo is a programme (Framework 0.479.0; docs/development/aircraft-countermeasures.md): one cartridge is one flare or one chaff
+    /// bundle, released evenly over the programme's seconds. The short programme is most aircraft's; the long one a big transport's
+    /// (its avionics' <c>longProgramme</c>). <see cref="programmeFlareShare"/> of each are flares, the rest chaff, at least one of each.
+    /// </summary>
+    public int shortProgrammeCartridges = 4;
+    public float shortProgrammeSeconds = 1f;
+    public int longProgrammeCartridges = 8;
+    public float longProgrammeSeconds = 2f;
+    public float programmeFlareShare = 0.75f;
+    /// <summary>Aircraft whose salvo is the long programme, by vehicle defName (names, so an aircraft from a mod not loaded is no error); a
+    /// loadout's avionics may say so too (<c>longProgramme</c>).</summary>
+    public List<string> longProgrammeVehicles = new();
     /// <summary>How many cartridges a magazine must be short before a hauler walks out to top it up (Framework 0.180.0). An order by hand
     /// ignores it.</summary>
     public int magazineLeastLoad = 10;

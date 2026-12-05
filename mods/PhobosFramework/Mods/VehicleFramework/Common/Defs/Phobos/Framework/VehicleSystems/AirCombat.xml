@@ -45,11 +45,22 @@
     <!-- The warning receiver (AD2): a warning of one kind about one aircraft is not repeated within an hour. A launch is always told. -->
     <warningCooldownHours>1</warningCooldownHours>
 
-    <!-- Countermeasures (A16). Real dispensers fire chaff against radar and flares against heat seekers; one salvo here is one of each. Fired on
+    <!-- Countermeasures (A16). Real dispensers fire chaff against radar and flares against heat seekers. Fired on
          the receiver's cue, a shot hits 0.6 as often; fired late, by eye, with the receiver out, 0.85 as often; and chaff on the cue makes a
          lock take half as long again. On a map, the Harrier's button adds 0.25 to its dodge chance for ten seconds (600 ticks). Authored. -->
     <cartridgeDef>PhobosVehicleSystems_CountermeasureCartridge</cartridgeDef>
-    <cartridgesPerSalvo>2</cartridgesPerSalvo>
+    <!-- A salvo is a programme (Framework 0.479.0): one cartridge is one flare or one chaff bundle. The short programme, most aircraft's, is
+         four cartridges over a second; the long one, a big transport's, eight over two seconds; three in four are flares. Authored. -->
+    <shortProgrammeCartridges>4</shortProgrammeCartridges>
+    <shortProgrammeSeconds>1</shortProgrammeSeconds>
+    <longProgrammeCartridges>8</longProgrammeCartridges>
+    <longProgrammeSeconds>2</longProgrammeSeconds>
+    <programmeFlareShare>0.75</programmeFlareShare>
+    <!-- The big transports fire the long programme: D'thorga Vehicles' C-27J Spartan and the C-17 Globemaster III's mod. -->
+    <longProgrammeVehicles>
+      <li>Phobos_C27J</li>
+      <li>C17_Globemaster</li>
+    </longProgrammeVehicles>
     <!-- The dispensers' magazine (Framework 0.180.0; owner, 20 Nov 2026: handled as ammunition, not cargo). Each aircraft's size is in its
          loadout's avionics block. Haulers top one up once it is ten short (one batch from the parts bench). Another faction's aircraft
          arrives with a quarter to three-quarters of its magazine (owner: "partly full"; the share is authored), whole salvos only. -->

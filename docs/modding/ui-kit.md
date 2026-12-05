@@ -323,4 +323,5 @@ Every word is keyed, with named blanks, so a translator can change it.
   while the mouse is over it. A click selects its `Real` thing or world object if it has one; otherwise the kit's one selected-mark
   object stands in for it, follows it by its key, and shows your `IKitGlobeSelection`'s inspect text and buttons in the game's own info
   pane. That object is never saved. Draw lines with `KitGlobe.Arc`, `Ring` and `Line` from the same update, in a material from
-  `KitGlobe.LineMaterial(colour)`. Any screen can go somewhere with `KitGlobe.JumpTo` (a point, a tile, or a `GlobalTargetInfo`).
+  `KitGlobe.LineMaterial(colour)`. Any screen can go somewhere with `KitGlobe.JumpTo` (a point, a tile, or a `GlobalTargetInfo`). A brief flash at a place that may move
+  (`KitGlobe.Flash(() => worldObject.DrawPos, colour)`) swells a little and fades over about a second; nothing is saved.

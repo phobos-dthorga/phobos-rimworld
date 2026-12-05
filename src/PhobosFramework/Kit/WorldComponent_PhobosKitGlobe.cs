@@ -68,6 +68,7 @@ public class WorldComponent_PhobosKitGlobe : WorldComponent
     public override void WorldComponentOnGUI()
     {
         if (!WorldRendererUtility.WorldSelected) return;
+        if (Event.current.type == EventType.Repaint) DrawFlashes();
         List<KitGlobeMark> marks = KitGlobe.ThisFrame();
         if (marks.Count == 0) return;
         Event current = Event.current;
@@ -99,6 +100,29 @@ public class WorldComponent_PhobosKitGlobe : WorldComponent
                 if (over && mark.Hover != null) TooltipHandler.TipRegion(area, new TipSignal(mark.Hover, mark.Key.GetHashCode()));
             }
         }
+    }
+
+    /// <summary>The kit's flashes (<see cref="KitGlobe.Flash"/>): a soft dot that swells a little and fades.</summary>
+    private static void DrawFlashes()
+    {
+        List<KitGlobe.GlobeFlash> flashes = KitGlobe.Flashes();
+        if (flashes.Count == 0) return;
+        float now = Time.realtimeSinceStartup;
+        foreach (KitGlobe.GlobeFlash flash in flashes)
+        {
+            Vector3 at;
+            try { at = flash.At(); }
+            catch { continue; }
+            if (WorldRendererUtility.HiddenBehindTerrainNow(at)) continue;
+            float t = Mathf.Clamp01((now - flash.Born) / flash.Seconds);
+            float size = flash.Pixels * (0.6f + 0.6f * t);
+            Vector2 ui = GenWorldUI.WorldToUIPosition(at);
+            Color colour = flash.Colour;
+            colour.a *= 1f - t;
+            GUI.color = colour;
+            GUI.DrawTexture(new Rect(ui.x - size / 2f, ui.y - size / 2f, size, size), KitGlobe.SoftDot);
+        }
+        GUI.color = Color.white;
     }
 
     /// <summary>Which marks shown always get their label this frame: the lowest order first, up to the kit's limit.</summary>

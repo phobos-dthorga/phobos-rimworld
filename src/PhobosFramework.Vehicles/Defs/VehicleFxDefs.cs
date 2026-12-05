@@ -126,17 +126,40 @@ public class PhobosVehicleFxRulesDef : PhobosRulesDef
     /// <summary>How far out across the drawn width the outermost engine of several sits, as a share of half the width.</summary>
     public float shimmerSpreadShare = 0.5f;
 
-    /// <summary>A salvo's flares: how many, thrown out behind and to both sides at <see cref="flareSpeed"/> cells a second, slowed by the
-    /// air (<see cref="flareDragSeconds"/>), burning <see cref="flareSeconds"/> seconds with a trail of white smoke.</summary>
-    public int flaresPerSalvo = 6;
-    public float flareSeconds = 4f;
-    public float flareSpeed = 4f;
+    /// <summary>
+    /// A salvo's flares (Framework 0.479.0; ACM1 to ACM7 in docs/development/aircraft-countermeasures.md): thrown out to both sides at
+    /// <see cref="flareSpeed"/> cells a second, keeping <see cref="flareCarryShare"/> of the aircraft's speed, slowed by the air
+    /// (<see cref="flareDragSeconds"/>), falling from the aircraft's drawn height over <see cref="flareFallSeconds"/>, burning
+    /// <see cref="flareSeconds"/> seconds: a white-hot core on a warm halo, shrinking to <see cref="flareLeastSize"/> of its size, with a trail of
+    /// white smoke and a light on the ground beneath (<see cref="flareLightRadius"/> cells). The number of flares is the salvo's programme
+    /// (the air combat rules).
+    /// </summary>
+    public float flareSeconds = 5f;
+    public float flareFallSeconds = 5f;
+    public float flareSpeed = 3f;
+    public float flareCarryShare = 0.7f;
     public float flareDragSeconds = 1.2f;
-    public float flareSize = 1.3f;
-    public Color flareGlow = new(1f, 0.95f, 0.8f, 1f);
-    public Color flareSmoke = new(1f, 1f, 1f, 0.6f);
-    /// <summary>A salvo's chaff: a glitter of this many sparks behind the aircraft.</summary>
-    public int chaffSparks = 14;
+    public float flareCoreSize = 0.45f;
+    public float flareSize = 2f;
+    public float flareLeastSize = 0.4f;
+    public Color flareCore = new(1f, 1f, 1f, 1f);
+    public Color flareGlow = new(1f, 0.82f, 0.55f, 0.9f);
+    public Color flareSmoke = new(1f, 1f, 1f, 0.55f);
+    public float flareSmokeSize = 0.7f;
+    public float flareLightRadius = 7f;
+    public Color flareLight = new(1f, 0.9f, 0.75f, 1f);
+    /// <summary>The pop of each cartridge as it leaves, and how loud as a share of the sound's own; none when unset.</summary>
+    public SoundDef? flarePop;
+    public float flarePopVolume = 0.6f;
+    /// <summary>A salvo's falling flares, when the aircraft flies on another mod's flight and its height cannot be read: cells to the ground at
+    /// full climb.</summary>
+    public float flareFallCells = 6f;
+    /// <summary>A chaff bundle's cloud: blooms over <see cref="chaffBloomSeconds"/> to <see cref="chaffWidth"/> cells, then hangs, spreading
+    /// thinner, for <see cref="chaffSeconds"/>, drifting on the wind at <see cref="chaffDrift"/> cells a second.</summary>
+    public float chaffSeconds = 8f;
+    public float chaffBloomSeconds = 1f;
+    public float chaffWidth = 3f;
+    public float chaffDrift = 0.4f;
     public Color chaff = new(0.85f, 0.88f, 0.95f, 0.9f);
 }
 

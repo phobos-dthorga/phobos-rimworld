@@ -15,6 +15,8 @@ public sealed class CompProperties_PhobosDispensers : CompProperties
 {
     /// <summary>How many cartridges the magazine holds: the loadout's avionics figure.</summary>
     public int capacity = 30;
+    /// <summary>Whether its salvo is the long programme (Framework 0.479.0): the loadout's avionics figure.</summary>
+    public bool longProgramme;
 
     public CompProperties_PhobosDispensers() => compClass = typeof(CompPhobosDispensers);
 }
@@ -120,7 +122,7 @@ public sealed class CompPhobosDispensers : VehicleComp, IThingHolder
             PhobosAirCombatRulesDef rules = Rules;
             // One roll per aircraft, from its ID, so a reload gives the same answer.
             float roll = Rand.ValueSeeded(Vehicle.thingIDNumber ^ 0x5C0FFEE);
-            int stock = AirCombatRule.OtherFactionStock(Capacity, rules.cartridgesPerSalvo, rules.otherFactionsFillMin, rules.otherFactionsFillMax, roll);
+            int stock = AirCombatRule.OtherFactionStock(Capacity, AirCombat.SalvoCartridges(Vehicle), rules.otherFactionsFillMin, rules.otherFactionsFillMax, roll);
             Add(cartridge, stock);
             if (stock > 0 && Seen.Wants("aircraft.magazine-stocked", Vehicle))
             {

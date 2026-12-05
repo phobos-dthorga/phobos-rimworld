@@ -60,6 +60,23 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.479.0] - 2026-12-06 - Draft
+
+Aircraft flares and chaff are bright, fall, smoke, light the ground and pop. Not yet tested in game (row 1952). No setting is new: they follow the Vehicle effects setting, as before. The design is docs/development/aircraft-countermeasures.md (ACM1 to ACM8).
+
+### Changed
+
+- **Flares and chaff worth seeing** (ACM1 to ACM8, the owner's "way too dim" of 6 Dec 2026): each flare is a small white-hot core on a warm halo, thrown out to the side, keeping some of the aircraft's speed, falling from the aircraft's height to the ground over about five seconds as it burns down, with a smoke trail on the wind. Each side's flares light the ground beneath them, about seven cells round, never under a roof. Chaff blooms into a glinting cloud that hangs and drifts for about eight seconds. Each cartridge pops as it leaves (the game's incendiary launcher's report, quieter). Once out, they live on their own, so they keep falling when the aircraft flies on or leaves the view. Over the world map, an aircraft's icon flashes when it dispenses. Our own art and code, drawn in code; nothing of another author's.
+
+### Balance
+
+- **A salvo is a programme of cartridges, one flare or one chaff bundle each** (ACM, the record's "one cartridge, one flare"): four over a second for most aircraft, eight over two seconds for the C-27J Spartan and the C-17, three in four of them flares. A salvo took two cartridges before, so a magazine lasts half as many salvos (a quarter as many for the two transports); another faction's aircraft is still stocked in whole salvos. The salvo button says how many it takes.
+
+### For modders
+
+- **A map's flares and chaff, for anything that fires them** (Framework core, Effects): MapComponent_PhobosFlares.Launch takes a FlareSalvo (where from, the drop to the ground, heading, speed and the programme) and a FlareLook (every figure of the looks), and keeps them going on its own; FlareRule in Rules holds the programme, the fall, the shrink and the chaff's bloom, with tests. PhobosGlow has a white-hot core and a soft halo of its own (DrawCore, DrawHalo). The air combat rules' cartridgesPerSalvo is gone: shortProgrammeCartridges, shortProgrammeSeconds, longProgrammeCartridges, longProgrammeSeconds, programmeFlareShare and longProgrammeVehicles replace it, and a loadout's avionics may say longProgramme. The vehicle effects rules' flaresPerSalvo and chaffSparks are gone, for the new flare and chaff figures.
+- **The world map kit flashes** (KitGlobe.Flash): a brief flash at a place that may move, fading over about a second.
+
 ## [0.478.0] - 2026-12-06 - Draft
 
 The world map kit draws its first marks: the radio's radar contacts. Not yet tested in game (row 1951). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT1, GAT2).

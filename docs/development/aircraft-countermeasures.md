@@ -1,7 +1,10 @@
 # Aircraft countermeasures: flares and chaff worth seeing, and worth having (6 Dec 2026)
 
 **Status (6 Dec 2026):** what exists is built by earlier records (the magazine in Framework 0.180.0, today's flares and chaff in
-Framework 0.326.0, untested); **none of this record's rows (ACM1 to ACM18) is built**. Each slice waits for the owner's word.
+Framework 0.326.0, untested). **ACM1 to ACM8 are built** (Framework 0.479.0, on the owner's go of 6 Dec 2026 for the whole research
+round): not yet tested in game, test row 1952; **a `perf.py` recording before and after is owed** (the owner was asleep). Two parts of them
+wait for later slices: chaff on the colony's radar scope (ACM6) and the missile-warning tone (ACM7), which belong with luring (ACM9 to ACM13).
+The other rows are not built, and their slices come in the round's order.
 
 The owner, 6 Dec 2026 [O]: **"The countermeasures on aircraft are way too dim. Perhaps we can garner inspiration from the modder,
 potemkinvillager? I don't know what his countermeasures are like but I know anything military-styled by him is top-notch,
@@ -71,14 +74,14 @@ All under the existing "Vehicle effects" setting, which already thins or switche
 
 | Row | What | Notes |
 | --- | --- | --- |
-| ACM1 | **A white-hot core on a halo** | Two glow textures of our own, drawn by a script as soft radial gradients (no paid art): a small saturated white core (about 0.4 cells) over a warm halo (about 1.6 to 2 cells), with a flicker |
-| ACM2 | **Light on the ground** | An invisible light per dispenser side, moved to the middle of that side's flares at most every 15 ticks, cleared on load, never under a roof, never spawned from `PostSpawnSetup` (our rule). Radius about 7, as his; Fortified's illumination shell (14) is the upper yardstick |
-| ACM3 | **They fall away** | A flare keeps most of the aircraft's speed, is thrown out to the side, fans away from the others, then falls from the aircraft's **drawn** height (raised and scaled for a flying aircraft) towards the ground, shrinking as it burns, about 5 seconds |
-| ACM4 | **A continuous trail** | A smoke puff every 2 to 3 ticks per flare, curving with the fall and drifting on the wind |
-| ACM5 | **They live on their own** | Once out, flares move every tick from a list on the map and are drawn by their own place, not the aircraft's, so they keep going when the aircraft leaves the view |
-| ACM6 | **Chaff that hangs** | A glinting cloud that blooms, hangs and drifts on the wind for some seconds, spreading thinner; and **on the radar**: a chaff cloud shows on the colony's scope (over the map) as a short-lived cluttered patch, which is what it is for |
-| ACM7 | **Sound** | A launch pop for each cartridge; for the player's own aircraft, **a missile-warning tone** when a guided missile is launched at it. Made by script as the over-the-horizon radar's sweep was, or a game sound where one fits [A]; no paid sound |
-| ACM8 | **On the world map** | A brief flash on an aircraft's world icon when it dispenses, so a fight seen from the world map shows |
+| ACM1 | **A white-hot core on a halo** | Two glow textures of our own, drawn by a script as soft radial gradients (no paid art): a small saturated white core (about 0.4 cells) over a warm halo (about 1.6 to 2 cells), with a flicker **Built (Framework 0.479.0): `PhobosGlow.DrawCore` (0.45 cells) on `DrawHalo` (2 cells), radial gradients drawn in code, a flicker from noise.** |
+| ACM2 | **Light on the ground** | An invisible light per dispenser side, moved to the middle of that side's flares at most every 15 ticks, cleared on load, never under a roof, never spawned from `PostSpawnSetup` (our rule). Radius about 7, as his; Fortified's illumination shell (14) is the upper yardstick **Built: one custom light a side (`GlowGrid.RegisterCustomGlower`), radius 7, moved every 15 ticks, none under a roof; the game saves none, so a load starts dark.** |
+| ACM3 | **They fall away** | A flare keeps most of the aircraft's speed, is thrown out to the side, fans away from the others, then falls from the aircraft's **drawn** height (raised and scaled for a flying aircraft) towards the ground, shrinking as it burns, about 5 seconds **Built: thrown at 3 cells a second, 0.7 of the aircraft's speed kept, falling over 5 seconds from the drop our shadow uses (`FlightPathRule.ShadowOffset`; another flight mod's by its climb and 6 cells), shrinking to 0.4.** |
+| ACM4 | **A continuous trail** | A smoke puff every 2 to 3 ticks per flare, curving with the fall and drifting on the wind **Built: a puff every 2 or 3 ticks per flare on screen, thinned by the effects level, drifting downwind.** |
+| ACM5 | **They live on their own** | Once out, flares move every tick from a list on the map and are drawn by their own place, not the aircraft's, so they keep going when the aircraft leaves the view **Built: `MapComponent_PhobosFlares`, which does nothing while none are out.** |
+| ACM6 | **Chaff that hangs** | A glinting cloud that blooms, hangs and drifts on the wind for some seconds, spreading thinner; and **on the radar**: a chaff cloud shows on the colony's scope (over the map) as a short-lived cluttered patch, which is what it is for **Built in part: the cloud (blooms over 1 second to 3 cells, hangs 8, drifts 0.4 cells a second, 12 glints). The radar scope's clutter waits for luring (ACM9 to ACM13).** |
+| ACM7 | **Sound** | A launch pop for each cartridge; for the player's own aircraft, **a missile-warning tone** when a guided missile is launched at it. Made by script as the over-the-horizon radar's sweep was, or a game sound where one fits [A]; no paid sound **Built in part: each cartridge's pop, the game's `Shot_IncendiaryLauncher` at 0.6 [A]. The missile-warning tone waits for luring, where a missile launched at the aircraft is known.** |
+| ACM8 | **On the world map** | A brief flash on an aircraft's world icon when it dispenses, so a fight seen from the world map shows **Built: `KitGlobe.Flash` on the aircraft's world object when it dispenses in flight.** |
 
 **One cartridge, one flare or one chaff bundle** [A]: today 2 cartridges draw 6 flares, which does not square with the magazines (the
 A-10's 240 are meant as real cartridges). A salvo becomes a **programme**: a short one (a few cartridges over about a second) and a
@@ -133,7 +136,8 @@ About.xml files name potemkinvillager. Corrected when that page is next touched 
 - **Luring**: only projectiles launched at an aircraft are looked at (at launch); only a lured one is re-aimed, each tick until it
   hits or its flare burns out.
 - **World map**: one roll per missile launched, as today's events.
-- **Owed before building**: a `python scripts/perf.py` recording during a busy air fight, before and after (ask the owner first).
+- **Owed**: a `python scripts/perf.py` recording during a busy air fight, before and after (ask the owner first): the looks were built
+  without one, on the owner's go of 6 Dec 2026, so the recording is owed after the fact.
 
 ## An order of slices [A]
 

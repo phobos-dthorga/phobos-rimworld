@@ -690,6 +690,10 @@ public class AvionicsFit
     /// <summary>How many cartridges the dispensers' magazine holds (Framework 0.180.0; owner, 20 Nov 2026: countermeasures handled as
     /// ammunition, loaded into the dispensers, not carried as cargo). Read only where <see cref="countermeasures"/> is carried.</summary>
     public int countermeasureCartridges = 30;
+    /// <summary>Its salvo is the long programme, more cartridges over longer (Framework 0.479.0; ACM in
+    /// docs/development/aircraft-countermeasures.md: the big transports); the short one otherwise. Read only where <see cref="countermeasures"/>
+    /// is carried.</summary>
+    public bool longProgramme;
     /// <summary>
     /// Its dispensers come only with an upgrade node, aircraft by aircraft (Framework 0.316.0; the owner's card of 26 Nov 2026 for the C-27J's
     /// defensive aids): the node raises <c>Phobos_Countermeasures</c>; until then the aircraft carries no chaff or flares and its magazine

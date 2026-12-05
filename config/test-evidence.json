@@ -143,6 +143,10 @@
       "from the scope": ["radio.radar-scope-goto"],
       "its pane": ["radio.radar-mark-selected"]
     }},
+    "1952": {"parts": {
+      "a salvo": [{"key": "aircraft.fx-flares", "variant": "short"}, {"key": "aircraft.fx-flares", "variant": "long"}],
+      "on the world map": ["aircraft.fx-world-flash"]
+    }},
     "1829": ["radio.mail-many"],
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],

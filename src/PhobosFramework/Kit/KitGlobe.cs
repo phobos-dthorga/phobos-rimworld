@@ -100,6 +100,38 @@ public static class KitGlobe
         frame.Add(mark);
     }
 
+    /// <summary>A brief flash on the globe (Framework 0.479.0; ACM8 in docs/development/aircraft-countermeasures.md).</summary>
+    internal sealed class GlobeFlash
+    {
+        public System.Func<Vector3> At = null!;
+        public Color Colour;
+        public float Born, Seconds;
+        public float Pixels;
+    }
+
+    private static readonly List<GlobeFlash> flashes = new();
+
+    /// <summary>The most flashes kept at once; the oldest go first (authored).</summary>
+    public const int MostFlashes = 32;
+
+    /// <summary>
+    /// A brief flash on the globe at a place that may move (a world object's <c>DrawPos</c>), fading over <paramref name="seconds"/> of real time
+    /// (Framework 0.479.0; ACM8: an aircraft dispensing flares over the world map). Drawn only while the planet is shown; nothing is saved.
+    /// </summary>
+    public static void Flash(System.Func<Vector3> at, Color colour, float seconds = 1.2f, float pixels = 28f)
+    {
+        if (flashes.Count >= MostFlashes) flashes.RemoveAt(0);
+        flashes.Add(new GlobeFlash { At = at, Colour = colour, Born = Time.realtimeSinceStartup, Seconds = Mathf.Max(0.1f, seconds), Pixels = pixels });
+    }
+
+    /// <summary>The flashes still burning; spent ones are dropped here.</summary>
+    internal static List<GlobeFlash> Flashes()
+    {
+        float now = Time.realtimeSinceStartup;
+        flashes.RemoveAll(f => now - f.Born >= f.Seconds);
+        return flashes;
+    }
+
     /// <summary>The marks handed over this frame.</summary>
     internal static List<KitGlobeMark> ThisFrame()
     {

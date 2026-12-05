@@ -73,12 +73,48 @@ public static class PhobosGlow
     static Material Material => material ??= MaterialPool.MatFrom("Things/Mote/FireGlow", ShaderDatabase.MoteGlow, Color.white);
 
     /// <summary>Draws one glow of <paramref name="size"/> cells across at this place on the map, in this colour (its alpha the brightness).</summary>
-    public static void Draw(Vector3 at, float size, Color colour)
+    public static void Draw(Vector3 at, float size, Color colour) => Draw(at, size, colour, Material);
+
+    static void Draw(Vector3 at, float size, Color colour, Material with)
     {
         if (size <= 0f || colour.a <= 0f) return;
         block.SetColor(ColourId, colour);
         Matrix4x4 matrix = Matrix4x4.TRS(new Vector3(at.x, Altitude, at.z), Quaternion.identity, new Vector3(size, 1f, size));
-        Graphics.DrawMesh(MeshPool.plane10, matrix, Material, 0, null, 0, block);
+        Graphics.DrawMesh(MeshPool.plane10, matrix, with, 0, null, 0, block);
+    }
+
+    static Material? core, halo;
+
+    /// <summary>
+    /// A small, hard, white-hot centre (Framework 0.479.0, ACM1 in docs/development/aircraft-countermeasures.md): a radial gradient of our own,
+    /// drawn once in code, flat at its middle and falling away sharply at its edge, through the same additive glow shader.
+    /// </summary>
+    public static void DrawCore(Vector3 at, float size, Color colour) => Draw(at, size, colour, core ??= Radial("PhobosGlowCore", 0.35f, 3f));
+
+    /// <summary>A wide, soft halo (Framework 0.479.0, ACM1): a radial gradient of our own that fades gently from the middle to its edge.</summary>
+    public static void DrawHalo(Vector3 at, float size, Color colour) => Draw(at, size, colour, halo ??= Radial("PhobosGlowHalo", 0f, 1.6f));
+
+    /// <summary>A white radial gradient: full out to <paramref name="flat"/> of the radius, then falling with the given power to nothing at the edge.</summary>
+    static Material Radial(string name, float flat, float power)
+    {
+        const int size = 64;
+        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, name = name, wrapMode = TextureWrapMode.Clamp };
+        var pixels = new Color32[size * size];
+        float centre = (size - 1) / 2f;
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float r = Mathf.Sqrt((x - centre) * (x - centre) + (y - centre) * (y - centre)) / centre;
+                float fall = r <= flat ? 1f : Mathf.Clamp01(1f - (r - flat) / (1f - flat));
+                // Premultiplied: an additive shader may read the colour alone, so the colour fades with the alpha.
+                float v = Mathf.Pow(fall, power);
+                pixels[y * size + x] = new Color(v, v, v, v);
+            }
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply(false, true);
+        return MaterialPool.MatFrom(texture, ShaderDatabase.MoteGlow, Color.white);
     }
 }
 

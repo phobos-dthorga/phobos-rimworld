@@ -68,7 +68,7 @@ public sealed partial class VehicleMotionFx : IFxSource
         // Braking is judged only between two looks on the ground in a row; a jump or a return to the screen starts afresh.
         LookAtLamps(v, speed, !aircraft && kind != "Boat" && !airborne && !jumped && !fresh);
         HeatShimmer(fx, v, density, ticks, aircraft);
-        MoveFlares(fx, density);
+        airSpeed = jumped ? 0f : speed;
         if (aircraft)
         {
             Downwash(fx, map, v, density, ticks);

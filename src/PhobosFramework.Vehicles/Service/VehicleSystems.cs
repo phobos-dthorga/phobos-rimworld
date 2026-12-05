@@ -278,7 +278,7 @@ public static class VehicleSystems
         // top up, instead of firing cartridges from its cargo.
         if (loadout.avionics is { countermeasures: true } fit && !def.comps.Any(c => c is CompProperties_PhobosDispensers))
         {
-            def.comps.Add(new CompProperties_PhobosDispensers { capacity = fit.countermeasureCartridges });
+            def.comps.Add(new CompProperties_PhobosDispensers { capacity = fit.countermeasureCartridges, longProgramme = fit.longProgramme });
         }
         // The litter kit (Framework 0.101.0): a loadout that names a cabin gives the vehicle its litters, used once the kit is fitted there.
         if (props.roleKeys.ContainsKey(LitterRoles.Cabin) && !def.comps.Any(c => c is CompProperties_PhobosLitter)) def.comps.Add(new CompProperties_PhobosLitter());
