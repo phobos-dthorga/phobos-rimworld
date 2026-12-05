@@ -1,7 +1,8 @@
 # Three frameworks to gather, after the UI kit (6 Dec 2026)
 
 **Status (6 Dec 2026):** research and record only: nothing here is built. Each part waits for the owner's word, and each is built
-before the features that lean on it (GAT1 to GAT11 below).
+before the features that lean on it (GAT1 to GAT11 below). **Building any slice of the 6 Dec 2026 research round? Start at
+[the whole round in one order](#the-whole-round-in-one-order-for-the-sessions-that-build-it)**: 34 slices across six records.
 
 During a research round on radar, jammers, satellites and fittings, the owner asked: **"Is there anywhere worth unifying under one
 Framework, like what we've just done with the UI kit?"** [O] The same round's five feature records lean on what is gathered here:
@@ -106,3 +107,61 @@ and jammers behave the same everywhere.
 
 The radar and jamming sums are game-free C# in the Framework's `Rules/`, with tests. A next game (Ostranauts is also C# on Unity)
 would need only its own place source and its own drawing; the world map kit and the vehicle adapter are RimWorld's alone.
+
+## The whole round in one order, for the sessions that build it
+
+The research round of 6 Dec 2026 wrote six records. This section is the **one build order across all of them** (the owner asked for it
+here, 6 Dec 2026, "for other sessions to follow"). The order is the agent's lean [A]; the owner may reorder it. Each record keeps its own
+"order of slices"; this list interleaves them, because several records wait on the same foundations.
+
+### Before building any slice
+
+- **Every slice waits for the owner's word**, given for that slice. A go for one is not a go for the next.
+- **Read the slice's record first**, then the rules beside the work: `src/AGENTS.md` (C#), `src/PhobosRadio/AGENTS.md` (anything in the
+  radio: performance first, cost written before building), `src/PhobosFramework.Vehicles/AGENTS.md` (vehicles), `mods/AGENTS.md` (Defs,
+  language files, changelogs), `assets/AGENTS.md` (any picture or sound).
+- **Take claims** for the version numbers, test rows and files you will use (`python -m phobos_modkit claims take ... --by <session>`, from
+  `external/phobos-modkit/python`), and release them once committed.
+- **Ask the owner before any `python scripts/perf.py` recording** (it attaches to their game; they save first). Slices marked "perf" owe a
+  recording before and after, kept in the record.
+- **Ask before any paid art**, with its cost stated first. Slices marked "art" need it.
+- **When a slice is built**: its record's status line says so (`**Status (date):**`), its rows are marked built, its changelog entry goes in
+  the same commit, a test row is added with a `Seen.Note` where the behaviour happens (`config/test-evidence.json`), and any setting added
+  or changed is reported to the owner (`python scripts/mod-settings.py changes --since REV`). Nothing counts as tested until the owner says so.
+- **The gate**: `python scripts/check-all.py && git commit ...` with named paths, then push. Leave other sessions' files alone.
+
+### The order
+
+| # | Slice | Rows | Record | Needs first | Marks |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The radar's maths into the Framework core, behaviour unchanged | GAT6 | this record | — | rule tests give the same figures before and after |
+| 2 | The world map kit, and the one selected mark (never saved) | GAT1, GAT2 | this record | — | code guard "world-kit" |
+| 3 | Clickable, labelled contacts on the world map | RMV10 to RMV15 | [radar on the move](radar-on-the-move.md) | 2 | answers test row 1795 (passed in part) |
+| 4 | Flares and chaff worth seeing: core and halo, light on the ground, falling arcs, trails, chaff clouds, sound, salvo programmes | ACM1 to ACM8 | [aircraft countermeasures](aircraft-countermeasures.md) | — | perf |
+| 5 | One flare stock where Potemkin Villager's suite is fitted; the Griffon into the tie-in | ACM16, ACM17 | [aircraft countermeasures](aircraft-countermeasures.md) | — | by-name reads guarded by `check-targets.py` |
+| 6 | The planet turns under orbits; a day's passes kept; older saves carried over with a letter | SPL1 to SPL4 | [satellite planner](satellite-planner.md) | — | **changes built behaviour: build it alone, so it is tested alone** |
+| 7 | The 8 world-map drawers moved onto the kit, looking the same | GAT3 | this record | 2 | one commit each |
+| 8 | One jammer shape | GAT7 | this record | 1 | perf; behaviour unchanged |
+| 9 | One way to register an emitter | GAT5 | this record | 8 | perf; behaviour unchanged |
+| 10 | Devices on vehicles: place, power, fuel, battery, wear by running hours | GAT9 | this record | — | — |
+| 11 | Vehicle radars made real: nose and weather radar, their own scope, running costs, being heard | RMV1, RMV2, RMV6 to RMV9 | [radar on the move](radar-on-the-move.md) | 1, 9, 10 | perf; new setting (being heard, on) |
+| 12 | Automatic dispensing (off by default), seekers, luring, the world map by the same rule, every aircraft fires on a map, flare fires (setting, off) | ACM9 to ACM13, ACM15, ACM18 | [aircraft countermeasures](aircraft-countermeasures.md) | 4 | perf; new settings |
+| 13 | Our own SAMs honour countermeasures | ACM14 | [aircraft countermeasures](aircraft-countermeasures.md) | 9, 12 | new setting (on) |
+| 14 | Barrage and band jammers, the console's first form, the allies' setting | JAM1, JAM2, JAM12 | [radio jammers](radio-jammers.md) | 9; GAT11 with it | art; perf |
+| 15 | The planner's globe, cover over a day, fleet health | SPL5, SPL7, SPL10 | [satellite planner](satellite-planner.md) | 2, 6; GAT11 with it | perf |
+| 16 | The needs board, a trial satellite | SPL6, SPL8 | [satellite planner](satellite-planner.md) | 15 | — |
+| 17 | Launch windows, saved plans, choosing the heading, geostationary slots | SPL9, SPL11 to SPL13 | [satellite planner](satellite-planner.md) | 16 | — |
+| 18 | Places inside a band, the pirate's own band, the spot jammer | JAM8, JAM9, JAM3 | [radio jammers](radio-jammers.md) | 14 | changes how jamming is shared out |
+| 19 | The follower jammer | JAM4 | [radio jammers](radio-jammers.md) | 18, and direction finding (EW12 in [electronic warfare](electronic-warfare.md), not built) | — |
+| 20 | The protected gap, over-printing, aimed antennas, the radar jammer | JAM5, JAM10, JAM6, JAM7 | [radio jammers](radio-jammers.md) | 18 | — |
+| 21 | The early-warning dome and the ground radar mast | RMV3, RMV4 | [radar on the move](radar-on-the-move.md) | 11 | art |
+| 22 | The marine radar | RMV5 | [radar on the move](radar-on-the-move.md) | 11, and the boats tested in game | never on submarines |
+| 23 to 34 | The fittings' deepenings, one slice each, in their order | FDP3 to FDP14 | [how deep each fitting runs](vehicle-fittings-depth.md) | FDP3 and FDP10 need 1; FDP6 needs 8; FDP7 and FDP8 need 10; FDP14 needs 11 | FDP5 is a tool, not game code |
+
+**Slices 3 to 6 do not depend on one another**: any of them may go first, on the owner's word. GAT4 (the 27 camera jumps) is never a
+slice: each moves when its file is next touched. GAT11 (the kit's picture pieces) is built with the first screen that uses them (slice
+14 or 15). GAT10 is not a slice: its devices are slices 11, 14 and FDP7 and FDP8.
+
+**Outside the order**: the marine radio can be fitted to land vehicles (`MarineRadio.xml` has no vehicle-kind limit); a fix on the
+owner's word, recorded in [how deep each fitting runs](vehicle-fittings-depth.md). Fitting descriptions that promise more than their code
+stay as they are until the behaviour is built (the owner's card, same record).
