@@ -26,6 +26,58 @@
       "why": "It is a smooth working sound, not a strain, so it fits a pump doing its job; a stall is better told by the work stopping and the message",
       "from": "docs/development/sound-catalogue.md",
       "asked": "2026-12-05"
+    },
+    {
+      "id": "paid-telescope-feats",
+      "question": "Buy two paid tries each for the five telescope achievement pictures, about US$0.55 in all?",
+      "context": "You turned down every local try for five of the telescope achievements (Vanilla Achievements Expanded): Chemistry between the stars (finding a molecule in a cloud between the stars), It was the oven (a strange signal that turned out to be a microwave oven at the telescope, after the real Parkes story), A valley that listens (finishing a valley telescope), Time from dead stars (a clock made of pulsars) and Somebody is out there (a message no star could have sent). Until then they show the telescope window's buttons. The price is from the tape pictures (US$0.38 for seven, OpenAI gpt-image-2, 5 Dec 2026), with --dry-run first and --max-usd on the real run.",
+      "options": [
+        {
+          "id": "buy",
+          "label": "Buy them",
+          "detail": "Ten pictures on the paid route, as icons in the house style, on the Picks page after"
+        },
+        {
+          "id": "local-again",
+          "label": "Try locally again first",
+          "detail": "New plain-shape wording and references in a night run, free, but these failed once already"
+        },
+        {
+          "id": "keep",
+          "label": "Keep the window's buttons",
+          "detail": "No new pictures for these five"
+        }
+      ],
+      "lean": "buy",
+      "why": "Every local try failed to say what the feat is, and the rules send a subject that fails the same way twice to the paid route; it is a small price for five pictures players see as a set",
+      "from": "assets/phobos-radio/requests/night-24-icons.json",
+      "asked": "2026-12-05"
+    },
+    {
+      "id": "night-24-refusals-again",
+      "question": "Redraw the three other refused pictures with new wording in the next night run?",
+      "context": "The satellites' guide scene (the dish far too small, and the person seemed to eat out of it), the 'from the road' letter icon (not clear enough) and the 'request' letter icon (looked like a road cone, not a bell). New wording: a big dish on a truck with the person standing beside it, reading a screen; a letter with a small truck and a road on it; a brass hand bell with a wooden handle beside a letter.",
+      "options": [
+        {
+          "id": "next-night",
+          "label": "Yes, in the next night run",
+          "detail": "Local and free, on your go for the graphics card, then on the Picks page"
+        },
+        {
+          "id": "paid",
+          "label": "Paid instead",
+          "detail": "Two tries each, about US$0.17 for the two icons and more for the scene"
+        },
+        {
+          "id": "leave",
+          "label": "Leave them",
+          "detail": "The guide keeps no satellites scene, the two letters keep the game's pictures"
+        }
+      ],
+      "lean": "next-night",
+      "why": "Each failed on its wording rather than its style, which is what a new wording fixes; it costs only electricity",
+      "from": "docs/development/docs-refresh.md",
+      "asked": "2026-12-05"
     }
   ]
 }
