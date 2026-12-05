@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The world map kit's one selected-mark object (GAT2, docs/development/frameworks-to-gather-2026-12-06.md): it stands where a
+       selected mark is, so the game's info pane works for things with no world object of their own. Never saved: the game leaves an
+       object whose Def has saved false out of the save. It draws nothing itself; the kit draws the mark. -->
+  <WorldObjectDef>
+    <defName>PhobosKitSelectedMark</defName>
+    <label>mark</label>
+    <description>Something seen on the world map.</description>
+    <worldObjectClass>Phobos.Framework.Kit.WorldObject_PhobosKitMark</worldObjectClass>
+    <texture>World/WorldObjects/Caravan</texture>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <expandingIcon>false</expandingIcon>
+    <canHaveFaction>false</canHaveFaction>
+    <selectable>true</selectable>
+    <saved>false</saved>
+  </WorldObjectDef>
+
+</Defs>

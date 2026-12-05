@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -42,7 +43,7 @@ public class WorldComponent_PhobosRadarView : WorldComponent
             if (then == null && !picture.AnyEyes) continue;
             List<RadarContact> contacts = then is { } past ? tracks.Then(past) : picture.Contacts();
             foreach (RadarTrail trail in tracks.Trails(then ?? Find.TickManager.TicksGame, then == null ? contacts : null))
-                WorldArcs.Arc(trail.From, trail.To, RadarSymbols.TrailMaterial(trail.Identity, trail.Age), TrailWidth);
+                KitGlobe.Arc(trail.From, trail.To, RadarSymbols.TrailMaterial(trail.Identity, trail.Age), TrailWidth);
             foreach (RadarContact contact in contacts)
                 // What stands on the map as a thing of its own is drawn by the game.
                 if (contact.At is { } at && keys.Add(contact.Key)) shown.Add((contact, at, map));
@@ -66,8 +67,8 @@ public class WorldComponent_PhobosRadarView : WorldComponent
         foreach (RadarContact contact in contacts)
         {
             // Radio 0.173.0: what only another colony's last picture holds is where it was then.
-            if (contact.AgeTicks > 0 && contact.Tile.Valid) WorldArcs.Arc(home, Find.WorldGrid.GetTileCenter(contact.Tile), lineMat, 0.25f);
-            else if (contact.Key is WorldObject { Destroyed: false } || contact.At != null) WorldArcs.Arc(home, RadarPlaces.Of(contact, map), lineMat, 0.5f);
+            if (contact.AgeTicks > 0 && contact.Tile.Valid) KitGlobe.Arc(home, Find.WorldGrid.GetTileCenter(contact.Tile), lineMat, 0.25f);
+            else if (contact.Key is WorldObject { Destroyed: false } || contact.At != null) KitGlobe.Arc(home, RadarPlaces.Of(contact, map), lineMat, 0.5f);
         }
     }
 

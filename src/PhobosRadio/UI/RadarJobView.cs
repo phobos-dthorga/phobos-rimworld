@@ -193,7 +193,7 @@ public static class RadarBandsView
             {
                 int best = SkyOpeningRule.Best(place.Openings);
                 if (best < 0 || !place.Place.Tile.Valid) continue;
-                WorldArcs.Arc(from, Find.WorldGrid.GetTileCenter(place.Place.Tile), HfRose.ColourFor(best), place.Openings[best].Now == HfCarry.Speech ? 1f : 0.6f);
+                KitGlobe.Arc(from, Find.WorldGrid.GetTileCenter(place.Place.Tile), HfRose.ColourFor(best), place.Openings[best].Now == HfCarry.Speech ? 1f : 0.6f);
                 lines++;
             }
         }

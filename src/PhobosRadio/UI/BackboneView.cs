@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Interface;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -220,13 +221,13 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
         if (!link.Up)
         {
             for (int i = 0; i < Dashes; i++)
-                WorldArcs.Arc(Vector3.Slerp(from, to, (i + 0.2f) / Dashes), Vector3.Slerp(from, to, (i + 0.7f) / Dashes), material, 0.6f);
+                KitGlobe.Arc(Vector3.Slerp(from, to, (i + 0.2f) / Dashes), Vector3.Slerp(from, to, (i + 0.7f) / Dashes), material, 0.6f);
             NoteSeen(link, "down");
             return;
         }
         // Wider the faster: from 1 Mbit/s up, a step a tenfold.
         float width = Mathf.Clamp(0.7f + 0.25f * Mathf.Log10(Mathf.Max(1f, (float)(link.SlowerWay / 1e6))), 0.7f, 1.4f);
-        WorldArcs.Arc(from, to, material, width);
+        KitGlobe.Arc(from, to, material, width);
         if (link.Carrying)
         {
             float at = Time.realtimeSinceStartup / LightSeconds % 1f;
@@ -239,7 +240,7 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
 
     static void DrawData(Vector3 from, Vector3 to, Color colour)
     {
-        WorldArcs.Arc(from, to, For(colour), 0.45f);
+        KitGlobe.Arc(from, to, For(colour), 0.45f);
         float at = Time.realtimeSinceStartup / LightSeconds % 1f;
         RunLight(from, to, at, 0.6f);
         RunLight(to, from, (at + 0.5f) % 1f, 0.6f);
@@ -261,7 +262,7 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
     }
 
     static void RunLight(Vector3 from, Vector3 to, float at, float width) =>
-        WorldArcs.Arc(Vector3.Slerp(from, to, at * (1f - LightShare)), Vector3.Slerp(from, to, at * (1f - LightShare) + LightShare), For(Light), width * 1.5f);
+        KitGlobe.Arc(Vector3.Slerp(from, to, at * (1f - LightShare)), Vector3.Slerp(from, to, at * (1f - LightShare) + LightShare), For(Light), width * 1.5f);
 
     static void NoteSeen(BackboneLink link, string how)
     {

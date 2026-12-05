@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.VehicleSystems;
@@ -100,7 +101,7 @@ public static class ReachDrawing
         double metres = Propagation.RadioHorizonMetres(end.End.AntennaHeightMetres + end.SiteMetres, HomeMastMetres);
         float tilesPerRadian = Find.WorldGrid.Surface.ApproxDistanceInTiles(1f);
         float degrees = (float)(metres / RadioRulesDef.Current.metresPerWorldTile) / tilesPerRadian * Mathf.Rad2Deg;
-        Phobos.Radio.UI.WorldArcs.Ring(flight.DrawPos, degrees, Find.WorldGrid.Surface.Radius, RingMaterial, 0.6f);
+        KitGlobe.Ring(flight.DrawPos, degrees, Find.WorldGrid.Surface.Radius, RingMaterial, 0.6f);
     }
 
     /// <summary>A ring at the radio horizon between this end and a home station's mast on level ground, in world tiles.</summary>
@@ -112,7 +113,7 @@ public static class ReachDrawing
     }
 
     /// <summary>A line along the globe's surface: the radio's shared arc (Radio 0.54.0).</summary>
-    static void Arc(Vector3 a, Vector3 b, Material material, float width) => Phobos.Radio.UI.WorldArcs.Arc(a, b, material, width);
+    static void Arc(Vector3 a, Vector3 b, Material material, float width) => KitGlobe.Arc(a, b, material, width);
 }
 
 /// <summary>Draws radio reach on the world map each frame it is shown (Radio 0.37.0). Saves nothing.</summary>

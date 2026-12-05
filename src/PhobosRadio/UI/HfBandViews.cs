@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Services;
 using RimWorld;
 using UnityEngine;
@@ -54,7 +55,7 @@ public static class HfRose
             {
                 if (farthest[b] <= 0) continue;
                 float bearing = b * 360f / farthest.Count + offset;
-                WorldArcs.Arc(home, HfForecast.WorldPointAlong(map.Tile, bearing, farthest[b]), ColourOf(band), 0.6f);
+                KitGlobe.Arc(home, HfForecast.WorldPointAlong(map.Tile, bearing, farthest[b]), ColourOf(band), 0.6f);
             }
         }
         if (Phobos.Radio.Seen.Wants("radio.hf-band-rose", null)) Phobos.Radio.Seen.Note("radio.hf-band-rose", null, roses.Count + " bands");
@@ -100,7 +101,7 @@ public static class HfPictures
             for (int i = 1; i <= BeaconPieces; i++)
             {
                 Vector3 point = HfForecast.WorldPointAlong(heard.Settlement.Tile, i * 360f / BeaconPieces, km);
-                WorldArcs.Arc(previous, point, colour, 0.9f);
+                KitGlobe.Arc(previous, point, colour, 0.9f);
                 previous = point;
             }
             count++;
@@ -133,7 +134,7 @@ public static class HfPictures
             {
                 float a = i * 2f * Mathf.PI / RingPieces;
                 Vector3 point = (sun * Mathf.Cos(r) + (u * Mathf.Cos(a) + v * Mathf.Sin(a)) * Mathf.Sin(r)) * radius;
-                WorldArcs.Arc(previous, point, wash, ring == 6 ? 1.4f : 0.7f);
+                KitGlobe.Arc(previous, point, wash, ring == 6 ? 1.4f : 0.7f);
                 previous = point;
             }
         }
@@ -152,7 +153,7 @@ public static class HfPictures
         {
             float a = i * 2f * Mathf.PI / GreyLinePieces;
             Vector3 point = (u * Mathf.Cos(a) + v * Mathf.Sin(a)) * radius;
-            WorldArcs.Arc(previous, point, greyLine, 1.2f);
+            KitGlobe.Arc(previous, point, greyLine, 1.2f);
             previous = point;
         }
         if (Phobos.Radio.Seen.Wants("radio.hf-grey-line", null)) Phobos.Radio.Seen.Note("radio.hf-grey-line");
@@ -171,7 +172,7 @@ public static class HfPictures
             for (int i = 1; i <= RingPieces; i++)
             {
                 Vector3 point = HfForecast.WorldPointAlong(map.Tile, i * 360f / RingPieces, skip);
-                WorldArcs.Arc(previous, point, HfRose.ColourFor(band), 0.8f);
+                KitGlobe.Arc(previous, point, HfRose.ColourFor(band), 0.8f);
                 previous = point;
             }
         }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Outposts;
+using Phobos.Framework.Kit;
 using Phobos.Framework.PowerLines;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
@@ -173,7 +174,7 @@ public class WorldComponent_PhobosRadarSiteView : WorldComponent
         Vector3 centre = grid.GetTileCenter(tile);
         Material line = Line(ref between, new Color(1f, 0.85f, 0.35f, 0.8f));
         foreach (float tiles in new[] { rules.leastTilesApart, rules.mostTilesApart })
-            WorldArcs.Ring(centre, tiles * grid.AverageTileSize / centre.magnitude * Mathf.Rad2Deg, centre.magnitude, line, 0.4f);
+            KitGlobe.Ring(centre, tiles * grid.AverageTileSize / centre.magnitude * Mathf.Rad2Deg, centre.magnitude, line, 0.4f);
     }
 
     static void Watched(PlanetTile tile, float facing)
@@ -188,7 +189,7 @@ public class WorldComponent_PhobosRadarSiteView : WorldComponent
         var rules = OverHorizonRulesDef.Current;
         Vector3 from = Find.WorldGrid.GetTileCenter(tile);
         float left = facing - rules.quarterDegrees / 2f, right = facing + rules.quarterDegrees / 2f;
-        foreach (float side in new[] { left, right }) WorldArcs.Arc(OverHorizon.PointAt(from, side, nearKm), OverHorizon.PointAt(from, side, farKm), line, 0.8f);
+        foreach (float side in new[] { left, right }) KitGlobe.Arc(OverHorizon.PointAt(from, side, nearKm), OverHorizon.PointAt(from, side, farKm), line, 0.8f);
         foreach (float km in new[] { nearKm, farKm })
         {
             const int Pieces = 18;
@@ -196,7 +197,7 @@ public class WorldComponent_PhobosRadarSiteView : WorldComponent
             for (int i = 1; i <= Pieces; i++)
             {
                 Vector3 next = OverHorizon.PointAt(from, Mathf.Lerp(left, right, i / (float)Pieces), km);
-                WorldArcs.Arc(last, next, line, 0.8f);
+                KitGlobe.Arc(last, next, line, 0.8f);
                 last = next;
             }
         }

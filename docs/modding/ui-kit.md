@@ -42,6 +42,7 @@ yet tested in game.** The design is [docs/development/ui-kit-2026-12-06.md](../d
 | `KitIcons` | Picture lookups that show our mark, never the game's red X, when a file is missing |
 | `KitGuard` | The guard the bases use, for a screen of another kind |
 | `ChoiceLetter_PhobosOffer` | A letter that asks the player something, with the game's own countdown |
+| `KitGlobe`, `KitGlobeMark` | The world map: arcs, rings and lines on the globe; blips and rough patches with labels, hover cards and a click that selects them; jumps to a thing, a world object, a tile or a point (see "Marks on the globe" below) |
 
 ## 1. Copy the example
 
@@ -316,3 +317,10 @@ Every word is keyed, with named blanks, so a translator can change it.
   guards its own side.
 - **A letter that asks**: `ChoiceLetter_PhobosOffer`, with the game's countdown in its title.
 - **The gallery's pieces**: `KitGallery.Pieces` lists them, and `KitGallery.DrawPiece` draws one, so your own screen can show a sample.
+- **Marks on the globe**: from your own `WorldComponent`'s `WorldComponentUpdate`, while the planet is shown, hand the kit a
+  `KitGlobeMark` for each thing (`KitGlobe.Mark`): its `Key` (the same object each frame), its point and tile, a `Blip` or a rough
+  `Patch` a few tiles wide, its colour, a `Label` shown always, on hover or while its `Home` is selected, and a `Hover` card built only
+  while the mouse is over it. A click selects its `Real` thing or world object if it has one; otherwise the kit's one selected-mark
+  object stands in for it, follows it by its key, and shows your `IKitGlobeSelection`'s inspect text and buttons in the game's own info
+  pane. That object is never saved. Draw lines with `KitGlobe.Arc`, `Ring` and `Line` from the same update, in a material from
+  `KitGlobe.LineMaterial(colour)`. Any screen can go somewhere with `KitGlobe.JumpTo` (a point, a tile, or a `GlobalTargetInfo`).

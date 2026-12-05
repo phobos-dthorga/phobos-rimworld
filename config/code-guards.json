@@ -509,6 +509,26 @@
         {"path": "src/PhobosFramework/Rules/RadarRule.cs", "why": "the shared radar sum itself"},
         {"path": "src/PhobosFramework/Rules/PathLossRule.cs", "why": "the shared free-space loss itself"}
       ]
+    },
+    {
+      "id": "world-kit",
+      "rule": "New drawing on the globe (lines, rings, marks and labels placed on the world map) goes through the world map kit, so every mark looks, labels, hovers and clicks the same way (GAT1 to GAT3, docs/development/frameworks-to-gather-2026-12-06.md). The drawers below move onto the kit one commit each (slice 7, GAT3) and leave this list as they do.",
+      "use": "KitGlobe (src/PhobosFramework/Kit/KitGlobe.cs): Arc, Ring, Line, Mark, JumpTo, Select",
+      "pattern": "GenDraw\\.DrawWorld(?:LineBetween|RadiusRing)\\s*\\(|GenWorldUI\\.WorldToUIPosition\\s*\\(",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {"path": "src/PhobosFramework/Kit/KitGlobe.cs", "why": "the shared place itself"},
+        {"path": "src/PhobosFramework/Kit/WorldComponent_PhobosKitGlobe.cs", "why": "the shared place itself"},
+        {"path": "src/PhobosFramework/PowerLines/LineButtons.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"},
+        {"path": "src/PhobosFramework/Skies/WatchStation.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"},
+        {"path": "src/PhobosFramework.Vehicles/Flight/Rounds.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"},
+        {"path": "src/PhobosFramework.Vehicles/Presentation/WorldComponent_PhobosCaravanReach.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"},
+        {"path": "src/PhobosRadio/Services/TelescopeTies/TelescopeSenders.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"},
+        {"path": "src/PhobosRadio/UI/BackboneView.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"},
+        {"path": "src/PhobosRadio/UI/RadarWorldView.cs", "why": "built before the kit: moves onto it in slice 3 (RMV10 to RMV15) and slice 7"},
+        {"path": "src/PhobosRadio/UI/WorldCoverView.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"},
+        {"path": "src/PhobosRadio.Vehicles/ReachDrawing.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"}
+      ]
     }
   ]
 }

@@ -46,6 +46,10 @@ tested in game unless an entry says the owner tested it.
 
 ### For modders
 
+- **The world map kit** (GAT1 and GAT2, the owner's go of 6 Dec 2026; docs/modding/ui-kit.md): one way to draw on the globe, as part
+  of the UI kit. Arcs, rings and lines; blips and rough patches with labels, hover cards and a click that selects them; jumps to a
+  thing, a world object, a tile or a point. A mark with no world object of its own is selected through one stand-in object that
+  follows it and is never saved. Nothing draws through it yet, so nothing in play changes.
 - **The radar sum is in the Framework core** (GAT6, the owner's go of 6 Dec 2026; docs/development/frameworks-to-gather-2026-12-06.md):
   the two-way radar sum, rain's loss and the free-space loss under them moved from the Radio Framework into the Framework's rules, so a
   vehicle's radar can use the same sum as the colony's. Every figure is the same as before, checked by the rule tests. Nothing in play
