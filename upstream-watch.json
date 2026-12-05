@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04T23:14:06Z",
+ "checked": "2026-12-05T22:42:16Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -12,26 +12,6 @@
    "ours": "src/PhobosFramework.Vehicles/Service/AirborneEvasion.cs:95",
    "repository": "https://github.com/CombatExtended-Continued/CombatExtended",
    "subject": "add core changes from vge patch"
-  },
-  {
-   "commit": "b6365b36e",
-   "date": "2026-11-05",
-   "link": "https://github.com/CombatExtended-Continued/CombatExtended/commit/b6365b36e",
-   "member": "Loadout.GetSlotsFor",
-   "mod": "Combat Extended",
-   "ours": "src/PhobosPatches.CombatExtended/KeepGuns/SidearmLoopGuard.cs:110",
-   "repository": "https://github.com/CombatExtended-Continued/CombatExtended",
-   "subject": "Fix divide by zero in ad hoc loadouts with magazineless weapons"
-  },
-  {
-   "commit": "239044326",
-   "date": "2026-11-05",
-   "link": "https://github.com/CombatExtended-Continued/CombatExtended/commit/239044326",
-   "member": "Loadout.GetSlotsFor",
-   "mod": "Combat Extended",
-   "ours": "src/PhobosPatches.CombatExtended/KeepGuns/SidearmLoopGuard.cs:110",
-   "repository": "https://github.com/CombatExtended-Continued/CombatExtended",
-   "subject": "Use ammo gen per mag override for ad hoc mag size"
   },
   {
    "commit": "f44e40b",
@@ -182,26 +162,6 @@
    "ours": "src/PhobosFramework/Dispatches/GravshipTank.cs:49",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "Add configurable pipe net strings"
-  },
-  {
-   "commit": "e38a1b01",
-   "date": "2026-11-05",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/e38a1b01",
-   "member": "CompAdvancedResourceProcessor.PostSpawnSetup",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Patches/BillRepairPatches.cs:32",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "Progress bar tweaks"
-  },
-  {
-   "commit": "35dfb713",
-   "date": "2026-11-05",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/35dfb713",
-   "member": "CompAdvancedResourceProcessor.PostSpawnSetup",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Patches/BillRepairPatches.cs:32",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "Progress bar configurable via xml"
   },
   {
    "commit": "e88d090e",
