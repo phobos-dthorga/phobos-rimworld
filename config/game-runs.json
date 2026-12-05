@@ -9,7 +9,7 @@
     "namespace": ["Phobos"],
     "caller": ["Phobos"],
     "source": ["D'thorga *", "Phobos*"],
-    "headline": ["[D'thorga *"],
+    "headline": ["[D'thorga *", "*PhobosDthorga.*"],
     "category": ["D'thorga *"]
   },
   "kinds": [
