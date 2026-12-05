@@ -12,6 +12,9 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **Two settings rows in the README use the window's own words** (5 Dec 2026): *How much of the maths to show* (it said Display
+  mode) and *"In touch with home" mood for colonists whose radio reaches a base station*. A check now fails while the README
+  leaves out a setting the window shows. Nothing in play changes.
 - **A new picture, and scenes at the top of seven guide chapters** (the owner's picks, 5 Dec 2026): a colonist calling on a
   hand-held beside an old truck at sunset, and painted scenes for care letters and tapes, talking on the radio, HF, radar,
   telescopes and mail. Nothing in play changes.

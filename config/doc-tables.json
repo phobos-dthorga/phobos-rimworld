@@ -118,7 +118,8 @@
           "src/PhobosFactory",
           "src/PhobosFactory.*"
         ],
-        "mod": "mods/PhobosFactoryAdditions"
+        "mod": "mods/PhobosFactoryAdditions",
+        "listedIn": "mods/PhobosFactoryAdditions/README.md"
       },
       "name": "settings-PhobosFactoryAdditions"
     },
@@ -130,7 +131,8 @@
         "sources": [
           "src/PhobosFarming"
         ],
-        "mod": "mods/PhobosFarming"
+        "mod": "mods/PhobosFarming",
+        "listedIn": "mods/PhobosFarming/README.md"
       },
       "name": "settings-PhobosFarming"
     },
@@ -143,7 +145,8 @@
           "src/PhobosFramework",
           "src/PhobosFramework.*"
         ],
-        "mod": "mods/PhobosFramework"
+        "mod": "mods/PhobosFramework",
+        "listedIn": "mods/PhobosFramework/README.md"
       },
       "name": "settings-PhobosFramework"
     },
@@ -156,7 +159,8 @@
           "src/PhobosMedical",
           "src/PhobosMedical.*"
         ],
-        "mod": "mods/PhobosMedical"
+        "mod": "mods/PhobosMedical",
+        "listedIn": "mods/PhobosMedical/README.md"
       },
       "name": "settings-PhobosMedical"
     },
@@ -168,7 +172,8 @@
         "sources": [
           "src/PhobosPatches.*"
         ],
-        "mod": "mods/PhobosPatches"
+        "mod": "mods/PhobosPatches",
+        "listedIn": "mods/PhobosPatches/README.md"
       },
       "name": "settings-PhobosPatches"
     },
@@ -180,7 +185,8 @@
         "sources": [
           "src/PhobosRadio"
         ],
-        "mod": "mods/PhobosRadioFramework"
+        "mod": "mods/PhobosRadioFramework",
+        "listedIn": "mods/PhobosRadioFramework/README.md"
       },
       "name": "settings-PhobosRadioFramework"
     }
