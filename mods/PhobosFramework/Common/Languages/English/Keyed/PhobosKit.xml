@@ -5,12 +5,12 @@
   <PhobosKit_GalleryTitle>The D'thorga UI kit</PhobosKit_GalleryTitle>
   <PhobosKit_PiecePalette>The colours: two greys, then good, caution and bad</PhobosKit_PiecePalette>
   <PhobosKit_PieceText>A title, a quiet line and an empty list</PhobosKit_PieceText>
-  <PhobosKit_PieceRows>A section bar and rows: every other one shaded, one selected, one edged; pills and a tag</PhobosKit_PieceRows>
-  <PhobosKit_PieceButtons>Buttons: one that works, and one refused with its reason beside it</PhobosKit_PieceButtons>
+  <PhobosKit_PieceRows>A section bar, and rows with pills and tags</PhobosKit_PieceRows>
+  <PhobosKit_PieceButtons>Buttons, and one refused with its reason</PhobosKit_PieceButtons>
   <PhobosKit_PieceViews>A strip of views, remembered until the game closes</PhobosKit_PieceViews>
   <PhobosKit_PieceTiles>A grid of figure tiles</PhobosKit_PieceTiles>
   <PhobosKit_PieceMeters>A segment meter, a thin bar, toggles and a switch</PhobosKit_PieceMeters>
-  <PhobosKit_PieceIcons>The mark shown where a picture is missing, never the game's red X</PhobosKit_PieceIcons>
+  <PhobosKit_PieceIcons>The mark shown where a picture is missing</PhobosKit_PieceIcons>
   <PhobosKit_ColourQuiet>Quiet</PhobosKit_ColourQuiet>
   <PhobosKit_ColourDim>Dim</PhobosKit_ColourDim>
   <PhobosKit_ColourGood>Good</PhobosKit_ColourGood>

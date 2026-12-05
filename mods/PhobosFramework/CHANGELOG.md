@@ -5,6 +5,11 @@ tested in game unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Three of the UI kit gallery's titles fit their window** (seen in night 26's pictures, 6 Dec 2026): the rows, buttons and
+  missing-picture titles were cut off with "...". Each is shorter now; the samples below them already show the rest. For modders.
+
 ### Added
 
 - **A vehicle's hydraulic pump can be heard under its hydraulic work** (S110, 5 Dec 2026): a vehicle's Def names a Hydraulics
