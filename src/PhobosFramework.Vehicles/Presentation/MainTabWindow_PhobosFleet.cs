@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using UnityEngine;
@@ -25,7 +26,7 @@ public class MainButtonWorker_PhobosFleet : MainButtonWorker_ToggleTab
 /// shows the chosen vehicle's damage, faults with their causes, journey and newest logbook lines. The arrow keys move the choice and
 /// Enter goes to it, so the page works from the keyboard.
 /// </summary>
-public class MainTabWindow_PhobosFleet : MainTabWindow
+public class MainTabWindow_PhobosFleet : KitMainTab
 {
     enum Column
     {
@@ -117,7 +118,8 @@ public class MainTabWindow_PhobosFleet : MainTabWindow
     Column sortBy = Column.Name;
     bool descending;
     string filter = "";
-    Vector2 scroll, detailScroll;
+    Vector2 scroll;
+    readonly KitScroll detailScroll = new();
     bool grouped = true;
     bool attentionOnly;
     /// <summary>The yard filter (Framework 0.210.0): every row, or only those standing so with the yards.</summary>
@@ -126,11 +128,10 @@ public class MainTabWindow_PhobosFleet : MainTabWindow
     int selectedId = -1;
     FleetDetail? detail;
     bool showSelected;
-    float detailHeight = 400f;
 
     (Column column, string key, float share)[] Columns => grouped ? GroupedColumns : FlatColumns;
 
-    public override Vector2 RequestedTabSize => new(Mathf.Min(1340f, UI.screenWidth - 40f), 680f);
+    protected override Vector2 WantedSize => new(1340f, 680f);
 
     /// <summary>The arrow keys move through the list here, so they do not also move the map behind the page.</summary>
     public MainTabWindow_PhobosFleet() => preventCameraMotion = true;
@@ -227,17 +228,7 @@ public class MainTabWindow_PhobosFleet : MainTabWindow
         return lines;
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        // Guarded: a throw is logged once and the window rests, where the game would log it every frame (UiGuard).
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { Contents(inRect); }
-        catch (Exception e) { UiGuard.Report(GuardKey, e); }
-    }
-
-    const string GuardKey = "The fleet board";
-
-    void Contents(Rect inRect)
+    protected override void DrawBody(Rect inRect)
     {
         using Phobos.Framework.Debug.PhobosTiming.Scope timing = Phobos.Framework.Debug.PhobosTiming.Measure("fleet board");
         if (Find.TickManager.TicksGame - builtAtTick >= RefreshTicks) Rebuild();
@@ -309,7 +300,7 @@ public class MainTabWindow_PhobosFleet : MainTabWindow
         if (selectedId == entry.Id) return;
         selectedId = entry.Id;
         detail = null;
-        detailScroll = Vector2.zero;
+        detailScroll.ToTop();
     }
 
     void DrawList(Rect outer, List<Line> lines)
@@ -395,9 +386,7 @@ public class MainTabWindow_PhobosFleet : MainTabWindow
     void DrawRow(Rect row, FleetEntry entry, int index, bool indented)
     {
         sheetShown = false;
-        if (entry.Id == selectedId) Widgets.DrawHighlightSelected(row);
-        else if (index % 2 == 1) Widgets.DrawLightHighlight(row);
-        Widgets.DrawHighlightIfMouseover(row);
+        KitRows.Row(row, index, selected: entry.Id == selectedId);
         float x = row.x;
         foreach ((Column column, string _, float share) in Columns)
         {
@@ -574,8 +563,7 @@ public class MainTabWindow_PhobosFleet : MainTabWindow
         TooltipHandler.TipRegion(go, "PhobosFleet_DetailGoToTip".Translate());
 
         var outer = new Rect(inner.x, inner.y, inner.width, go.y - inner.y - 6f);
-        var view = new Rect(0f, 0f, outer.width - 16f, detailHeight);
-        Widgets.BeginScrollView(outer, ref detailScroll, view);
+        Rect view = detailScroll.Begin(outer);
         float width = view.width;
         float y = 0f;
         using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft))
@@ -645,8 +633,7 @@ public class MainTabWindow_PhobosFleet : MainTabWindow
             if (detail.LogTotal > detail.Log.Count) y += Small(6f, y, width - 12f, "PhobosFleet_DetailLogMore".Translate());
             PhobosWidgets.CardEnd(logTop, ref y, 0f, width);
         }
-        Widgets.EndScrollView();
-        detailHeight = y + 4f;
+        detailScroll.End(y + 4f);
     }
 
     static string YardFilterLabel(FleetYard? choice) => (choice switch

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -16,7 +17,7 @@ namespace Phobos.VehicleSystems;
 /// of one convoy or several, or one and the depot there, with what each carries and the game's own count box and arrows; goods go both ways in one
 /// order. It shows each vehicle's load after it and how long it takes. Presentation only: TownHelp decides.
 /// </summary>
-public class Dialog_PhobosTownCargo : Window
+public class Dialog_PhobosTownCargo : KitDialog
 {
     const float PickHeight = 32f;
     const float LineHeight = 24f;
@@ -29,14 +30,13 @@ public class Dialog_PhobosTownCargo : Window
     Vector2 scroll;
     float viewHeight = 400f;
 
-    public override Vector2 InitialSize => new(Mathf.Min(760f, UI.screenWidth - 40f), Mathf.Min(760f, UI.screenHeight - 40f));
+    protected override Vector2 WantedSize => new(760f, 760f);
+
+    protected override string Title => "PhobosTownHelp_CargoTitle".Translate(town.LabelCap.Named("PLACE"));
 
     public Dialog_PhobosTownCargo(VehicleCaravan convoy, Settlement town)
     {
         this.town = town;
-        doCloseX = true;
-        forcePause = true;
-        absorbInputAroundWindow = true;
         first = convoy.VehiclesListForReading.First();
         second = TownHelp.VehiclesAt(town).FirstOrDefault(v => v != first);
         Fill();
@@ -54,20 +54,13 @@ public class Dialog_PhobosTownCargo : Window
         foreach (Thing thing in second != null ? TownHelp.CargoOf(second) : Depot?.Items ?? Enumerable.Empty<Thing>()) TransferRows.Add(back, thing);
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { Contents(inRect); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
+    protected override void DrawBody(Rect inRect, Rect whole) => Contents(inRect);
 
-    const string GuardKey = "The townsfolk's cargo window";
 
     void Contents(Rect inRect)
     {
-        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 30f, 34f), "PhobosTownHelp_CargoTitle".Translate(town.LabelCap.Named("PLACE")));
-        float top = inRect.y + 38f;
-        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ColoredText.SubtleGrayColor))
+        float top = inRect.y;
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, KitColours.Quiet))
         {
             string hint = "PhobosTownHelp_CargoHint".Translate().Resolve();
             float h = Text.CalcHeight(hint, inRect.width);

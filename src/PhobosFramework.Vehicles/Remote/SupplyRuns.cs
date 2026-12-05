@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
@@ -1014,23 +1015,24 @@ public static class SupplyRunPlanner
 /// A colony stop's loading list (Framework 0.332.0): every kind of thing the colony has counted, and anything already on the list, each with
 /// how many the colony has and how many to load, set by preset buttons. Presentation only: the run's comp keeps the list.
 /// </summary>
-public sealed class Dialog_PhobosSupplyLoad : Window
+public sealed class Dialog_PhobosSupplyLoad : KitDialog
 {
     const float Row = 30f;
     readonly CompPhobosSupplyRun run;
     readonly int index;
-    Vector2 scroll;
+    readonly KitScroll scroll = new();
 
     public Dialog_PhobosSupplyLoad(CompPhobosSupplyRun run, int index)
     {
         this.run = run;
         this.index = index;
-        doCloseX = true;
         doCloseButton = true;
-        absorbInputAroundWindow = true;
     }
 
-    public override Vector2 InitialSize => new(620f, 640f);
+    protected override Vector2 WantedSize => new(620f, 640f);
+
+    protected override string? Title =>
+        index < run.Stops.Count ? "PhobosSupplyRun_LoadTitle".Translate(run.Stops[index].Label.Named("PLACE")).Resolve() : null;
 
     List<(ThingDef def, int have)> Rows()
     {
@@ -1042,7 +1044,7 @@ public sealed class Dialog_PhobosSupplyLoad : Window
         return counted.Select(p => (p.Key, p.Value)).OrderByDescending(r => stop.LoadOf(r.Key) > 0).ThenBy(r => r.Key.label).ToList();
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         if (index >= run.Stops.Count)
         {
@@ -1050,27 +1052,23 @@ public sealed class Dialog_PhobosSupplyLoad : Window
             return;
         }
         SupplyStop stop = run.Stops[index];
-        Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "PhobosSupplyRun_LoadTitle".Translate(stop.Label.Named("PLACE")));
-        Text.Font = GameFont.Small;
-        Widgets.Label(new Rect(inRect.x, inRect.y + 36f, inRect.width, 44f), "PhobosSupplyRun_LoadExplain".Translate());
+        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 44f), "PhobosSupplyRun_LoadExplain".Translate());
         List<(ThingDef def, int have)> rows = Rows();
-        var outer = new Rect(inRect.x, inRect.y + 84f, inRect.width, inRect.height - 84f - CloseButSize.y - 10f);
-        var view = new Rect(0f, 0f, outer.width - 16f, rows.Count * Row);
-        Widgets.BeginScrollView(outer, ref scroll, view);
+        Rect view = scroll.Begin(new Rect(inRect.x, inRect.y + 48f, inRect.width, inRect.height - 48f - CloseButSize.y - 10f));
         for (int i = 0; i < rows.Count; i++)
         {
-            (ThingDef def, int have) = rows[i];
             var rect = new Rect(0f, i * Row, view.width, Row);
-            if (i % 2 == 1) Widgets.DrawLightHighlight(rect);
+            if (!scroll.InView(rect.y, Row)) continue;
+            (ThingDef def, int have) = rows[i];
+            KitRows.Row(rect, i);
             Widgets.ThingIcon(new Rect(rect.x, rect.y + 3f, 24f, 24f), def);
             int want = stop.LoadOf(def);
-            Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(new Rect(rect.x + 30f, rect.y, 200f, Row), def.LabelCap.Truncate(200f));
-            Widgets.Label(new Rect(rect.x + 232f, rect.y, 90f, Row), "PhobosSupplyRun_LoadHave".Translate(have.Named("COUNT")));
-            Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(new Rect(rect.x + 322f, rect.y, 60f, Row), want.ToString());
-            Text.Anchor = TextAnchor.UpperLeft;
+            using (new TextBlock(TextAnchor.MiddleLeft))
+            {
+                Widgets.Label(new Rect(rect.x + 30f, rect.y, 200f, Row), def.LabelCap.Truncate(200f));
+                Widgets.Label(new Rect(rect.x + 232f, rect.y, 90f, Row), "PhobosSupplyRun_LoadHave".Translate(have.Named("COUNT")));
+            }
+            using (new TextBlock(TextAnchor.MiddleCenter)) Widgets.Label(new Rect(rect.x + 322f, rect.y, 60f, Row), want.ToString());
             float x = rect.x + 386f;
             foreach (int step in CompPhobosSupplyRun.LoadSteps.Reverse())
             {
@@ -1083,7 +1081,7 @@ public sealed class Dialog_PhobosSupplyLoad : Window
                 x += 46f;
             }
         }
-        Widgets.EndScrollView();
+        scroll.End(rows.Count * Row);
     }
 }
 

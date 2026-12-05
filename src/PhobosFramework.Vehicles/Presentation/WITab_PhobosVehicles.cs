@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -18,20 +19,19 @@ namespace Phobos.VehicleSystems;
 /// drawing is the map tabs' own (their static Draw), so the two cannot drift apart. Added to Vehicle Framework's world object Defs by
 /// an XML patch. Presentation only.
 /// </summary>
-public abstract class WITab_PhobosVehicles : WITab
+public abstract class WITab_PhobosVehicles : KitWorldTab
 {
-    const float Margin = 10f;
     const float ListWidth = 160f;
     const float Row = 26f;
 
     sealed class Selection
     {
         public int VehicleId = -1;
-        public Vector2 Scroll;
+        public readonly KitScroll Scroll = new();
     }
 
     /// <summary>The chosen vehicle per world object (by its ID); cleared when the tab closes.</summary>
-    static readonly TabState<Selection> selections = new();
+    static readonly KitTabState<Selection> selections = new();
 
     /// <summary>The vehicles with systems in a caravan or an aircraft in flight, in their order.</summary>
     public static List<CompPhobosVehicleSystems> Comps(WorldObject? selected)
@@ -55,11 +55,10 @@ public abstract class WITab_PhobosVehicles : WITab
 
     public override bool IsVisible => Comps(SelObject).Count > 0;
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect outer)
     {
         List<CompPhobosVehicleSystems> comps = Comps(SelObject);
         if (comps.Count == 0 || SelObject == null) return;
-        var outer = new Rect(0f, 0f, size.x, size.y).ContractedBy(Margin);
         CompPhobosVehicleSystems shown = comps[0];
         if (comps.Count > 1)
         {
@@ -75,14 +74,13 @@ public abstract class WITab_PhobosVehicles : WITab
 
     static void DrawList(Rect rect, List<CompPhobosVehicleSystems> comps, CompPhobosVehicleSystems shown, Selection selection)
     {
-        var view = new Rect(0f, 0f, rect.width - 16f, comps.Count * Row);
-        Widgets.BeginScrollView(rect, ref selection.Scroll, view);
+        Rect view = selection.Scroll.Begin(rect);
         float y = 0f;
-        foreach (CompPhobosVehicleSystems comp in comps)
+        for (int index = 0; index < comps.Count; index++)
         {
+            CompPhobosVehicleSystems comp = comps[index];
             var row = new Rect(0f, y, view.width, Row);
-            if (comp == shown) Widgets.DrawHighlightSelected(row);
-            else if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
+            KitRows.Row(row, index, selected: comp == shown);
             var light = new Rect(4f, y + (Row - 12f) / 2f, 12f, 12f);
             Widgets.DrawBoxSolid(light, Light(comp));
             Widgets.DrawBox(light);
@@ -95,7 +93,7 @@ public abstract class WITab_PhobosVehicles : WITab
             if (Widgets.ButtonInvisible(row)) selection.VehicleId = comp.Vehicle.thingIDNumber;
             y += Row;
         }
-        Widgets.EndScrollView();
+        selection.Scroll.End(y);
     }
 
     /// <summary>Red when the vehicle will not move or a stage refuses or damages; amber when any stage is notable; green otherwise.</summary>
@@ -126,11 +124,13 @@ public abstract class WITab_PhobosVehicles : WITab
 /// <summary>The logbook on the world map (Framework 0.181.0, EM23): the map tab's own drawing, for a convoy's or an aircraft's vehicles.</summary>
 public class WITab_PhobosVehicleLogbook : WITab_PhobosVehicles
 {
+    protected override float Width => 640f;
+    protected override float WantedHeight => 430f;
+
     Vector2 scroll;
 
     public WITab_PhobosVehicleLogbook()
     {
-        size = new Vector2(640f, 430f);
         labelKey = "PhobosLogbook_Tab";
     }
 
@@ -139,9 +139,11 @@ public class WITab_PhobosVehicleLogbook : WITab_PhobosVehicles
 
 public class WITab_PhobosVehicleDashboard : WITab_PhobosVehicles
 {
+    protected override float Width => 630f;
+    protected override float WantedHeight => 318f;
+
     public WITab_PhobosVehicleDashboard()
     {
-        size = new Vector2(630f, 318f);
         labelKey = "PhobosVehicleSystems_TabDashboard";
     }
 
@@ -150,9 +152,11 @@ public class WITab_PhobosVehicleDashboard : WITab_PhobosVehicles
 
 public class WITab_PhobosVehicleSystems : WITab_PhobosVehicles
 {
+    protected override float Width => 730f;
+    protected override float WantedHeight => 450f;
+
     public WITab_PhobosVehicleSystems()
     {
-        size = new Vector2(730f, 450f);
         labelKey = "PhobosVehicleSystems_TabSystems";
     }
 
@@ -169,9 +173,11 @@ public class WITab_PhobosVehicleSystems : WITab_PhobosVehicles
 
 public class WITab_PhobosVehicleHealth : WITab_PhobosVehicles
 {
+    protected override float Width => 1080f;
+    protected override float WantedHeight => 430f;
+
     public WITab_PhobosVehicleHealth()
     {
-        size = new Vector2(1080f, 430f);
         // "Vehicle" on the world map (owner, 16 Nov 2026), where the crew's own Health tab sits beside it; the game's tab buttons are 72 px
         // wide, so the owner's first choice, "Vehicle health", does not fit.
         labelKey = "PhobosVehicleSystems_TabVehicle";

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Phobos.Framework;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
@@ -23,9 +24,8 @@ namespace Phobos.VehicleSystems;
 /// setting keeps that one). Presentation only: the row model is rebuilt only when the comp says something changed, and nothing
 /// here changes the game.
 /// </summary>
-public class ITab_PhobosVehicleHealth : ITab
+public class ITab_PhobosVehicleHealth : KitTab
 {
-    const float Margin = 10f;
     const float Row = 22f;
     const float ConditionHeight = 20f;
     const float Header = 26f;
@@ -43,21 +43,18 @@ public class ITab_PhobosVehicleHealth : ITab
     /// <summary>The gap between a wear row's reading and what it is coming to.</summary>
     const float WearGap = 6f;
 
-    public ITab_PhobosVehicleHealth()
-    {
-        size = new Vector2(910f, 430f);
-        labelKey = "PhobosVehicleSystems_TabHealth";
-    }
+    public ITab_PhobosVehicleHealth() => labelKey = "PhobosVehicleSystems_TabHealth";
+
+    protected override float Width => 910f;
+    protected override float WantedHeight => 430f;
 
     static CompPhobosVehicleSystems? CompOf(Thing? thing) => thing is VehiclePawn vehicle ? vehicle.GetComp<CompPhobosVehicleSystems>() : null;
 
     public override bool IsVisible => CompOf(SelThing)?.Usable == true;
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect rect)
     {
-        CompPhobosVehicleSystems? comp = CompOf(SelThing);
-        if (comp == null || !comp.Usable) return;
-        Draw(comp, new Rect(0f, 0f, size.x, size.y).ContractedBy(Margin), onWorld: false);
+        if (CompOf(SelThing) is { Usable: true } comp) Draw(comp, rect, onWorld: false);
     }
 
     protected override void CloseTab()
@@ -79,18 +76,12 @@ public class ITab_PhobosVehicleHealth : ITab
     /// <summary>Throws the views away, so the next draw rebuilds them (dev action).</summary>
     public static void Invalidate() => views.Clear();
 
-    static readonly TabState<HealthView> views = new();
+    static readonly KitTabState<HealthView> views = new();
 
     /// <summary>Draws one vehicle's health in <paramref name="outer"/>: for this tab on a map, and for the world map's tab.</summary>
     public static void Draw(CompPhobosVehicleSystems comp, Rect outer, bool onWorld)
-    {
-        // Guarded: a throw is logged once and the tab rests, where the game would log it every frame (UiGuard).
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(outer); return; }
-        try { DrawInner(comp, outer, onWorld); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
-
-    const string GuardKey = "The vehicle Health tab";
+        // Unguarded here: the map tab's and the world tab's kit bases each guard their own side (Framework 0.475.0).
+        => DrawInner(comp, outer, onWorld);
 
     static void DrawInner(CompPhobosVehicleSystems comp, Rect outer, bool onWorld)
     {

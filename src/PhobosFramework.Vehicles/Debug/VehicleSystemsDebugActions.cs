@@ -498,10 +498,10 @@ public static class VehicleSystemsDebugActions
     [DebugAction(DebugCategory.Name, "Vehicle systems: test the screen guard on the Systems tab", allowedGameStates = AllowedGameStates.Playing)]
     static void TestScreenGuard()
     {
-        Phobos.Framework.Interface.UiGuard.Report(ITab_VehicleSystems.GuardKey, new System.InvalidOperationException("A test fault, asked for by the dev action. Nothing is wrong."));
-        (int screens, int faults) = Phobos.Framework.Interface.UiGuard.Tally();
+        Phobos.Framework.Kit.KitGuard.Report(Phobos.Framework.Kit.KitGuard.KeyOf(typeof(ITab_VehicleSystems)), new System.InvalidOperationException("A test fault, asked for by the dev action. Nothing is wrong."));
+        (int screens, int faults) = Phobos.Framework.Kit.KitGuard.Tally();
         Log.Message(VehicleSystemsMod.LogPrefix + " Screen guard: " + screens + " screen(s) have failed " + faults + " time(s) this session. Open the Systems tab now: it shows one line for "
-                    + Phobos.Framework.Interface.UiGuard.RestSeconds + " seconds, then draws again.");
+                    + Phobos.Framework.Kit.KitGuard.RestSeconds + " seconds, then draws again.");
     }
 
     /// <summary>Logs how many vehicles the Systems tab and the Health tab hold state for. Reads only.</summary>

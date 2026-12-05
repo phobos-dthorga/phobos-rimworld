@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace Phobos.VehicleSystems;
 /// leaves there and takes from the depot already there. Vehicles to leave are ticked; items to leave and to take use the game's own count
 /// box and arrows, as the trade window does. Presentation only: the button hands the lists to Depots.Exchange, which decides.
 /// </summary>
-public class Dialog_PhobosDepot : Window
+public class Dialog_PhobosDepot : KitDialog
 {
     const float RowHeight = TransferRows.RowHeight;
 
@@ -27,35 +28,26 @@ public class Dialog_PhobosDepot : Window
     Vector2 scroll;
     float viewHeight = 400f;
 
-    public override Vector2 InitialSize => new(Mathf.Min(760f, UI.screenWidth - 40f), Mathf.Min(720f, UI.screenHeight - 40f));
+    protected override Vector2 WantedSize => new(760f, 720f);
+
+    protected override string Title =>
+        (Depots.At(caravan.Tile) != null ? "PhobosDepot_WindowTitleAt" : "PhobosDepot_WindowTitleNew").Translate(caravan.LabelShort.Named("CONVOY"));
 
     public Dialog_PhobosDepot(VehicleCaravan caravan)
     {
         this.caravan = caravan;
         vehicles = Depots.Leavable(caravan);
-        doCloseX = true;
-        forcePause = true;
-        absorbInputAroundWindow = true;
         foreach (Thing thing in CaravanInventoryUtility.AllInventoryItems(caravan)) TransferRows.Add(leaveItems, thing);
         if (Depots.At(caravan.Tile) is { } depot) foreach (Thing thing in depot.Items) TransferRows.Add(takeItems, thing);
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { Contents(inRect); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
-
-    const string GuardKey = "The depot window";
+    protected override void DrawBody(Rect inRect, Rect whole) => Contents(inRect);
 
     void Contents(Rect inRect)
     {
         bool hasDepot = Depots.At(caravan.Tile) != null;
-        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f),
-            (hasDepot ? "PhobosDepot_WindowTitleAt" : "PhobosDepot_WindowTitleNew").Translate(caravan.LabelShort.Named("CONVOY")));
-        float top = inRect.y + 38f;
-        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ColoredText.SubtleGrayColor))
+        float top = inRect.y;
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, KitColours.Quiet))
         {
             string hint = "PhobosDepot_WindowHint".Translate().Resolve();
             float h = Text.CalcHeight(hint, inRect.width);

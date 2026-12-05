@@ -19,7 +19,7 @@ public abstract class KitTab : ITab
     public const float TopRoom = 40f;
 
     /// <summary>The name the screen guard logs a fault under; the tab's type by default.</summary>
-    protected virtual string GuardKey => GetType().FullName ?? GetType().Name;
+    protected virtual string GuardKey => KitGuard.KeyOf(GetType());
 
     /// <summary>How wide the tab is.</summary>
     protected abstract float Width { get; }

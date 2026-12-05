@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace Phobos.VehicleSystems;
 /// Fittings and tunes for one vehicle: what is on it, what it can take, and why not yet. Presentation only: every click is one call on
 /// the vehicle's <see cref="VehicleFittings"/>, and a mechanic does the work.
 /// </summary>
-public class Dialog_PhobosVehicleFittings : Window
+public class Dialog_PhobosVehicleFittings : KitPanel
 {
     const float RowHeight = 54f;
     /// <summary>A tune's row: icon buttons, and a line under them (Framework 0.87.0).</summary>
@@ -43,12 +44,11 @@ public class Dialog_PhobosVehicleFittings : Window
     public Dialog_PhobosVehicleFittings(CompPhobosVehicleSystems comp)
     {
         this.comp = comp;
-        doCloseX = true;
-        draggable = true;
-        closeOnClickedOutside = true;
     }
 
-    public override Vector2 InitialSize => new(640f, 660f);
+    protected override Vector2 WantedSize => new(640f, 660f);
+
+    protected override string Title => "PhobosVehicleSystems_FitWindowTitle".Translate(comp.Vehicle.LabelShortCap.Named("VEHICLE"));
 
     /// <summary>
     /// The details strip along the window's foot (Framework 0.90.1; owner, 11 Nov 2026: a choice's tooltip covered the "If chosen" line under
@@ -137,15 +137,8 @@ public class Dialog_PhobosVehicleFittings : Window
         }
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        // Guarded: a throw is logged once and the window rests, where the game would log it every frame (UiGuard).
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { Contents(inRect); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
+    protected override void DrawBody(Rect inRect, Rect whole) => Contents(inRect);
 
-    const string GuardKey = "The fittings and tunes window";
 
     void Contents(Rect inRect)
     {
@@ -154,11 +147,6 @@ public class Dialog_PhobosVehicleFittings : Window
         hoverDetails = null;
         EnsureRows();
         float y = inRect.y;
-        using (new TextBlock(GameFont.Medium))
-        {
-            Widgets.Label(new Rect(inRect.x, y, inRect.width, 34f), "PhobosVehicleSystems_FitWindowTitle".Translate(comp.Vehicle.LabelShortCap.Named("VEHICLE")));
-        }
-        y += 36f;
         string intro = "PhobosVehicleSystems_FitWindowIntro".Translate();
         if (Fittings.RigMissing) intro += " " + "PhobosVehicleSystems_FitNoRigNote".Translate(VehicleFittings.RigReach.Named("CELLS")).Resolve();
         using (new TextBlock(GameFont.Tiny))

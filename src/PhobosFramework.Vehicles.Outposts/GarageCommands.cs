@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Outposts;
+using Phobos.Framework.Kit;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -90,7 +91,7 @@ public class WorldObjectComp_PhobosGarageFounder : WorldObjectComp
 }
 
 /// <summary>A small window for choosing from a list of pawns or vehicles; what the choice means and whether it is allowed come from the caller.</summary>
-public sealed class Dialog_PhobosGaragePick : Window
+public sealed class Dialog_PhobosGaragePick : KitDialog
 {
     const float Row = 28f;
     const float ButtonHeight = 36f;
@@ -103,7 +104,7 @@ public sealed class Dialog_PhobosGaragePick : Window
     readonly Func<List<Pawn>, string?> refusal;
     readonly Action<List<Pawn>> accept;
     readonly HashSet<Pawn> chosen = new();
-    Vector2 scroll;
+    readonly KitScroll scroll = new();
 
     public Dialog_PhobosGaragePick(string title, string acceptLabel, List<Pawn> options, Func<Pawn, string> describe,
         Func<List<Pawn>, string?> refusal, Action<List<Pawn>> accept)
@@ -114,22 +115,16 @@ public sealed class Dialog_PhobosGaragePick : Window
         this.describe = describe;
         this.refusal = refusal;
         this.accept = accept;
-        doCloseX = true;
-        absorbInputAroundWindow = true;
     }
 
-    public override Vector2 InitialSize => new(440f, 520f);
+    protected override Vector2 WantedSize => new(440f, 520f);
 
-    public override void DoWindowContents(Rect inRect)
+    protected override string Title => title;
+
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
-        Text.Font = GameFont.Medium;
-        var titleRect = new Rect(inRect.x, inRect.y, inRect.width, 36f);
-        Widgets.Label(titleRect, title);
-        Text.Font = GameFont.Small;
-
-        var outer = new Rect(inRect.x, titleRect.yMax + 6f, inRect.width, inRect.height - titleRect.height - ReasonHeight - ButtonHeight - 16f);
-        var view = new Rect(0f, 0f, outer.width - 16f, options.Count * Row);
-        Widgets.BeginScrollView(outer, ref scroll, view);
+        var outer = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - ReasonHeight - ButtonHeight - 10f);
+        Rect view = scroll.Begin(outer);
         for (int i = 0; i < options.Count; i++)
         {
             Pawn option = options[i];
@@ -140,16 +135,12 @@ public sealed class Dialog_PhobosGaragePick : Window
             if (on) chosen.Add(option);
             else chosen.Remove(option);
         }
-        Widgets.EndScrollView();
+        scroll.End(options.Count * Row);
 
         List<Pawn> picked = options.Where(chosen.Contains).ToList();
         string? reason = refusal(picked);
         if (reason != null)
-        {
-            GUI.color = Phobos.Framework.SettingsUi.WarningColor;
-            Widgets.Label(new Rect(inRect.x, outer.yMax + 4f, inRect.width, ReasonHeight), reason);
-            GUI.color = Color.white;
-        }
+            using (new TextBlock(KitColours.Caution)) Widgets.Label(new Rect(inRect.x, outer.yMax + 4f, inRect.width, ReasonHeight), reason);
         var button = new Rect(inRect.x, inRect.yMax - ButtonHeight, inRect.width, ButtonHeight);
         if (Widgets.ButtonText(button, acceptLabel, active: reason == null) && reason == null)
         {

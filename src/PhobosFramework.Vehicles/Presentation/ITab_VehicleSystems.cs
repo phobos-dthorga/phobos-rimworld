@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Vehicles.Rules;
@@ -18,7 +19,7 @@ namespace Phobos.VehicleSystems;
 /// hovering one lights it up on the vehicle. A filter leaves only what needs attention. Engineer mode adds the hidden readings and the
 /// figures. Hidden in Plain mode. Presentation only.
 /// </summary>
-public partial class ITab_VehicleSystems : ITab
+public partial class ITab_VehicleSystems : KitTab
 {
     public sealed class State
     {
@@ -30,7 +31,6 @@ public partial class ITab_VehicleSystems : ITab
         public float DrawnHeight;
     }
 
-    const float Margin = 10f;
     const float Row = 24f;
     const float Graph = 64f;
     const float FilterHeight = 24f;
@@ -42,13 +42,12 @@ public partial class ITab_VehicleSystems : ITab
 
     /// <summary>Only what needs attention: kept while the game runs, for every vehicle.</summary>
     static bool attentionOnly;
-    static readonly TabState<State> states = new();
+    static readonly KitTabState<State> states = new();
 
-    public ITab_VehicleSystems()
-    {
-        size = new Vector2(560f, 450f);
-        labelKey = "PhobosVehicleSystems_TabSystems";
-    }
+    public ITab_VehicleSystems() => labelKey = "PhobosVehicleSystems_TabSystems";
+
+    protected override float Width => 560f;
+    protected override float WantedHeight => 450f;
 
     static CompPhobosVehicleSystems? CompOf(Thing? thing) => thing is VehiclePawn vehicle ? vehicle.GetComp<CompPhobosVehicleSystems>() : null;
 
@@ -73,11 +72,9 @@ public partial class ITab_VehicleSystems : ITab
         VehicleHighlight.Clear();
     }
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect rect)
     {
-        CompPhobosVehicleSystems? comp = CompOf(SelThing);
-        if (comp == null || !comp.Usable) return;
-        Draw(comp, new Rect(0f, 0f, size.x, size.y).ContractedBy(Margin), onWorld: false);
+        if (CompOf(SelThing) is { Usable: true } comp) Draw(comp, rect, onWorld: false);
     }
 
     /// <summary>
@@ -85,14 +82,8 @@ public partial class ITab_VehicleSystems : ITab
     /// or an aircraft in flight (<paramref name="onWorld"/>), where nothing is lit up on the vehicle (it is not on a map).
     /// </summary>
     public static void Draw(CompPhobosVehicleSystems comp, Rect outer, bool onWorld)
-    {
-        // Guarded: a throw is logged once and the tab rests, where the game would log it every frame (UiGuard).
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(outer); return; }
-        try { DrawInner(comp, outer, onWorld); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
-
-    internal const string GuardKey = "The vehicle Systems tab";
+        // Unguarded here: the map tab's and the world tab's kit bases each guard their own side (Framework 0.475.0).
+        => DrawInner(comp, outer, onWorld);
 
     /// <summary>A class's label and what it means, from the English Keyed file (Framework 0.369.0).</summary>
     static (string Label, string Desc) ClassText(Phobos.Framework.Vehicles.Rules.VehicleClass vehicleClass) => vehicleClass switch

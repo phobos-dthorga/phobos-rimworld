@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using Phobos.Framework.Sounds;
@@ -18,9 +19,8 @@ namespace Phobos.VehicleSystems;
 /// what the vehicle waits for, the switches, and (Operator and Engineer) the tachometer and gear. A gauge click opens the Systems tab
 /// at that system. Presentation only: every click delegates to the comp.
 /// </summary>
-public class ITab_VehicleDashboard : ITab
+public class ITab_VehicleDashboard : KitTab
 {
-    const float Margin = 10f;
     const float GaugeHeight = 36f;
     const float LightHeight = 18f;
     const float SwitchSize = 32f;
@@ -31,21 +31,18 @@ public class ITab_VehicleDashboard : ITab
     const string CheckEngineIcon = "Phobos/VehicleSystems/Dash/CheckEngine";
     const string EngineKeyIcon = "Phobos/VehicleSystems/Dash/EngineKey";
 
-    public ITab_VehicleDashboard()
-    {
-        size = new Vector2(460f, 368f);
-        labelKey = "PhobosVehicleSystems_TabDashboard";
-    }
+    public ITab_VehicleDashboard() => labelKey = "PhobosVehicleSystems_TabDashboard";
+
+    protected override float Width => 460f;
+    protected override float WantedHeight => 368f;
 
     static CompPhobosVehicleSystems? CompOf(Thing? thing) => thing is VehiclePawn vehicle ? vehicle.GetComp<CompPhobosVehicleSystems>() : null;
 
     public override bool IsVisible => CompOf(SelThing)?.Usable == true;
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect rect)
     {
-        CompPhobosVehicleSystems? comp = CompOf(SelThing);
-        if (comp == null || !comp.Usable) return;
-        Draw(comp, new Rect(0f, 0f, size.x, size.y).ContractedBy(Margin), onWorld: false);
+        if (CompOf(SelThing) is { Usable: true } comp) Draw(comp, rect, onWorld: false);
     }
 
     /// <summary>
@@ -53,14 +50,8 @@ public class ITab_VehicleDashboard : ITab
     /// aircraft in flight (<paramref name="onWorld"/>), where a gauge click opens the world's Systems tab instead.
     /// </summary>
     public static void Draw(CompPhobosVehicleSystems comp, Rect outer, bool onWorld)
-    {
-        // Guarded: a throw is logged once and the tab rests, where the game would log it every frame (UiGuard).
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(outer); return; }
-        try { DrawInner(comp, outer, onWorld); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
-
-    const string GuardKey = "The vehicle Dashboard tab";
+        // Unguarded here: the map tab's and the world tab's kit bases each guard their own side (Framework 0.475.0).
+        => DrawInner(comp, outer, onWorld);
 
     static void DrawInner(CompPhobosVehicleSystems comp, Rect outer, bool onWorld)
     {

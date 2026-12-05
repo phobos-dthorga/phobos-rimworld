@@ -25,6 +25,9 @@ public static class KitGuard
     /// <summary>A screen that keeps failing is mentioned again every this many faults (authored: about every five minutes).</summary>
     public const int RemindEvery = 60;
 
+    /// <summary>The name a kit screen's guard logs a fault under, unless the screen names its own: its type's full name.</summary>
+    public static string KeyOf(Type type) => type.FullName ?? type.Name;
+
     static readonly Dictionary<string, FaultLatch> latches = new();
     static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework", "Screens");
 

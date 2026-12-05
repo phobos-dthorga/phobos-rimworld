@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -15,7 +16,7 @@ namespace Phobos.VehicleSystems;
 /// outlines its cells on the picture, and hovering the picture lights the part's row. Draws the saved finding only; its buttons delegate to
 /// the letter.
 /// </summary>
-public class Dialog_PhobosDiagnosis : Window
+public class Dialog_PhobosDiagnosis : KitPanel
 {
     const float LeftWidth = 320f;
     const float Gap = 12f;
@@ -59,10 +60,6 @@ public class Dialog_PhobosDiagnosis : Window
     {
         this.letter = letter;
         this.report = report;
-        doCloseX = true;
-        draggable = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = false;
         sheetParts = report.parts.Select(p => new DamageSheet.SheetPart(p.key, p.label, p.share)).ToList();
         date = GenDate.DateFullStringAt(report.ticksAbs, report.longLat);
 
@@ -100,27 +97,18 @@ public class Dialog_PhobosDiagnosis : Window
         temperatureMax = temperatures.Count > 0 ? Mathf.Ceil(high / 10f) * 10f + 10f : 100f;
     }
 
-    public override Vector2 InitialSize => new(900f, 620f);
+    protected override Vector2 WantedSize => new(900f, 620f);
+
+    protected override string Title => letter.Label;
 
     static bool Figures => VehicleSystemsMod.Settings.displayMode != DisplayMode.Plain;
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        // Guarded: a throw is logged once and the window rests, where the game would log it every frame (UiGuard).
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { Contents(inRect); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
+    protected override void DrawBody(Rect inRect, Rect whole) => Contents(inRect);
 
-    const string GuardKey = "The diagnosis report";
 
     void Contents(Rect inRect)
     {
-        using (new TextBlock(GameFont.Medium))
-        {
-            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 30f, 34f), letter.Label);
-        }
-        float top = inRect.y + 40f;
+        float top = inRect.y;
         var left = new Rect(inRect.x, top, LeftWidth, inRect.yMax - top);
         var right = new Rect(left.xMax + Gap, top, inRect.width - LeftWidth - Gap, inRect.yMax - top);
         DrawLeft(left);

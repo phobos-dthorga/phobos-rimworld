@@ -1,5 +1,6 @@
 using Phobos.Framework.Interface;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Kit;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -44,7 +45,7 @@ public sealed class BulkOrderCount : Transferable
 
 /// <summary>How much of a fluid to buy, with the number box and arrows of the game's trade window. Presentation only: it reads the offer and
 /// hands the order to BulkOrders.</summary>
-public sealed class Dialog_PhobosBulkOrder : Window
+public sealed class Dialog_PhobosBulkOrder : KitDialog
 {
     const float RowHeight = 30f;
     const float ButtonHeight = 35f;
@@ -62,30 +63,18 @@ public sealed class Dialog_PhobosBulkOrder : Window
         this.settlement = settlement;
         this.offer = offer;
         count = new BulkOrderCount(offer.Sample, BulkOrderRule.MaxItems(tank.Space, offer.Port.unitsPerItem));
-        forcePause = true;
-        absorbInputAroundWindow = true;
-        closeOnClickedOutside = true;
-        doCloseX = true;
     }
 
-    public override Vector2 InitialSize => new(460f, 240f);
+    protected override Vector2 WantedSize => new(460f, 240f);
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        // Guarded: a throw is logged once and the window rests, where the game would log it every frame (UiGuard).
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { Contents(inRect); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
+    protected override string Title => "PhobosVehicleSystems_TankBulkWindowTitle".Translate(offer.Fluid.LabelCap.Named("CONTENTS"), settlement.LabelCap.Named("SETTLEMENT"));
 
-    const string GuardKey = "The bulk order window";
+    protected override void DrawBody(Rect inRect, Rect whole) => Contents(inRect);
+
 
     void Contents(Rect inRect)
     {
-        Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 35f), "PhobosVehicleSystems_TankBulkWindowTitle".Translate(offer.Fluid.LabelCap.Named("CONTENTS"), settlement.LabelCap.Named("SETTLEMENT")));
-        Text.Font = GameFont.Small;
-        float y = inRect.y + 45f;
+        float y = inRect.y + 4f;
 
         Text.Anchor = TextAnchor.MiddleLeft;
         Widgets.Label(new Rect(inRect.x, y, inRect.width - CountWidth - 10f, RowHeight), offer.Sample.def.LabelCap);
@@ -113,13 +102,12 @@ public sealed class Dialog_PhobosBulkOrder : Window
 
 /// <summary>How much of the selected compartment to sell (Framework 0.401.0), with the number box and arrows of the game's trade window, up to
 /// what the load holds and the town's silver pays. Presentation only: it reads the offer and hands the sale to BulkOrders.</summary>
-public sealed class Dialog_PhobosBulkSale : Window
+public sealed class Dialog_PhobosBulkSale : KitDialog
 {
     const float RowHeight = 30f;
     const float ButtonHeight = 35f;
     const float ButtonWidth = 140f;
     const float CountWidth = 240f;
-    const string GuardKey = "The bulk sale window";
 
     readonly CompPhobosTank tank;
     readonly Settlement settlement;
@@ -132,27 +120,17 @@ public sealed class Dialog_PhobosBulkSale : Window
         this.settlement = settlement;
         this.offer = offer;
         count = new BulkOrderCount(offer.Sample, BulkOrders.MaxSaleItems(tank, settlement, offer));
-        forcePause = true;
-        absorbInputAroundWindow = true;
-        closeOnClickedOutside = true;
-        doCloseX = true;
     }
 
-    public override Vector2 InitialSize => new(460f, 240f);
+    protected override Vector2 WantedSize => new(460f, 240f);
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { Contents(inRect); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
+    protected override string Title => "PhobosVehicleSystems_TankBulkSaleTitle".Translate(offer.Fluid.LabelCap.Named("CONTENTS"), settlement.LabelCap.Named("SETTLEMENT"));
+
+    protected override void DrawBody(Rect inRect, Rect whole) => Contents(inRect);
 
     void Contents(Rect inRect)
     {
-        Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 35f), "PhobosVehicleSystems_TankBulkSaleTitle".Translate(offer.Fluid.LabelCap.Named("CONTENTS"), settlement.LabelCap.Named("SETTLEMENT")));
-        Text.Font = GameFont.Small;
-        float y = inRect.y + 45f;
+        float y = inRect.y + 4f;
         Text.Anchor = TextAnchor.MiddleLeft;
         Widgets.Label(new Rect(inRect.x, y, inRect.width - CountWidth - 10f, RowHeight), offer.Sample.def.LabelCap);
         Text.Anchor = TextAnchor.UpperLeft;

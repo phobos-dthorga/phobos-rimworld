@@ -1,5 +1,5 @@
 using Phobos.Framework;
-using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
@@ -14,21 +14,18 @@ namespace Phobos.VehicleSystems;
 /// opens the window. Shown where the vehicle has a page (its kind's, on a player's vehicle followed in full, in Operator or Engineer mode).
 /// Presentation only.
 /// </summary>
-public class ITab_PhobosVehicleSchematic : ITab
+public class ITab_PhobosVehicleSchematic : KitTab
 {
-    const float Margin = 10f;
     const float TitleHeight = 28f;
     const float ButtonWidth = 150f;
-    const string GuardKey = "The vehicle Schematic tab";
 
     /// <summary>The panel for the vehicle last shown; built again when the selection changes, so its view never shows another vehicle.</summary>
     SchematicPanel? panel;
 
-    public ITab_PhobosVehicleSchematic()
-    {
-        size = new Vector2(600f, 400f);
-        labelKey = "PhobosVehicleSystems_TabSchematic";
-    }
+    public ITab_PhobosVehicleSchematic() => labelKey = "PhobosVehicleSystems_TabSchematic";
+
+    protected override float Width => 600f;
+    protected override float WantedHeight => 400f;
 
     static CompPhobosVehicleSystems? CompOf(Thing? thing) => thing is VehiclePawn vehicle ? vehicle.GetComp<CompPhobosVehicleSystems>() : null;
 
@@ -40,13 +37,7 @@ public class ITab_PhobosVehicleSchematic : ITab
         panel?.ClearHighlight();
     }
 
-    protected override void FillTab()
-    {
-        Rect inner = new Rect(0f, 0f, size.x, size.y).ContractedBy(Margin);
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inner); return; }
-        try { DrawInner(inner); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
+    protected override void DrawTab(Rect inner) => DrawInner(inner);
 
     void DrawInner(Rect inner)
     {

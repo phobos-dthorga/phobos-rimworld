@@ -1,6 +1,7 @@
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
@@ -15,25 +16,19 @@ namespace Phobos.VehicleSystems;
 /// button, the Dashboard's button, the Schematic tab and, since Framework 0.378.0, a warning lamp, which outlines the part it names.
 /// Presentation only.
 /// </summary>
-public class Window_PhobosVehicleSchematic : Window
+public class Window_PhobosVehicleSchematic : KitPanel
 {
     const float TitleHeight = 30f;
     const float Gap = 8f;
-    const string GuardKey = "The vehicle systems schematic";
 
     readonly SchematicPanel panel;
 
-    public override Vector2 InitialSize => new(820f, 520f);
+    protected override Vector2 WantedSize => new(820f, 520f);
 
     public Window_PhobosVehicleSchematic(CompPhobosVehicleSystems comp, PhobosVehicleSchematicDef page)
     {
         panel = new SchematicPanel(comp, page);
-        doCloseX = true;
-        draggable = true;
         resizeable = true;
-        preventCameraMotion = false;
-        absorbInputAroundWindow = false;
-        closeOnClickedOutside = false;
     }
 
     /// <summary>The page this vehicle's buttons open, or null for none: a page for its kind, on a player's vehicle followed in full, in the
@@ -103,12 +98,8 @@ public class Window_PhobosVehicleSchematic : Window
         panel.ClearHighlight();
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { DrawInner(inRect); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
+    /// <summary>Its title line also shows what is running, so it draws it itself.</summary>
+    protected override void DrawBody(Rect body, Rect inRect) => DrawInner(inRect);
 
     void DrawInner(Rect inRect)
     {

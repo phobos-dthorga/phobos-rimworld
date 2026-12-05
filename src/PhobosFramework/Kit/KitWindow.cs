@@ -29,7 +29,7 @@ public abstract class KitWindow : Window
     }
 
     /// <summary>The name the screen guard logs a fault under; the window's type by default.</summary>
-    protected virtual string GuardKey => GetType().FullName ?? GetType().Name;
+    protected virtual string GuardKey => KitGuard.KeyOf(GetType());
 
     /// <summary>The title drawn across the top, or null for none (a window that draws its own).</summary>
     protected virtual string? Title => null;
