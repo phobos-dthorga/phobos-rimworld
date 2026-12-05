@@ -9,7 +9,9 @@ picked pictures (paid art, about US$1.13 in all, 29 Nov 2026). One rule was buil
 as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). **Slice 4, part 1 is built** (RD10 and RD11: three missile batteries; Radio Framework 0.85.0,
 D'thorga Framework 0.388.0, test rows 845 to 849, not yet tested in game, **buildable from Radio Framework 0.91.0**, with the owner's picked pictures (paid art, about US$1.66 in all, 30 Nov 2026);
 [as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882, not yet tested in game). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
-owner's word ([order of slices](#an-order-of-slices-agents-default)).
+owner's word ([order of slices](#an-order-of-slices-agents-default)). **Amended 6 Dec 2026** ([radar on the move](radar-on-the-move.md)):
+RD8's contacts on the world map become clickable, labelled marks with one selected object (the owner's card), not a world object each;
+radars carried by vehicles, aircraft and boats (with RD30's marine radar) are designed there.
 
 **A research record.** The owner, 28 November 2026, asked "what would things like RADAR, ECM, etc. add to the game outside of that than
 just missiles? And perhaps disabling turrets, mechs, etc. as well?", then asked for "a strict research and record purview for this

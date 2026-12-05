@@ -12,6 +12,9 @@ jamming pod for any aircraft), EW4 (the Prowler's choice of radar, radios or bot
 Framework 0.75.0, D'thorga Framework 0.385.0, D'thorga Patches 0.51.0 and D'thorga Vehicles 0.135.1 ([as built](#slice-4-as-built));
 not yet tested in game (rows 814 to 816). Every other row is a
 proposal; the radar simulation is a sketch only. The owner answered seven questions by card ([below](#questions-for-the-owner)).
+**Amended 6 Dec 2026** ([radio jammers](radio-jammers.md)): EW5's "noise is noise" now holds below the top tier of jammer, which may leave
+a gap for our own nets (the owner's card); and an all-bands jammer spreads over about 227.5 MHz since the aviation, military and marine
+bands came, not EW1's 24 MHz.
 
 **A research record.** The owner, 27 November 2026: "I would especially like to make the Prowler aircraft and any knock on effects
 that come from it a part of all other aircraft and perhaps vehicles too", as "strictly a research and record purview"; and, on

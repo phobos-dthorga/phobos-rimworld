@@ -103,6 +103,8 @@ research or design with nothing built; **living** means kept current by every ch
 - [Camping and life aboard](systems/camping-and-life-aboard.md) (23 Nov 2026): how camps, berths, cabins, the cab and life aboard work now. Living.
 - [The house battery, made honest](house-battery.md) (27 Nov 2026): charge with the battery, two on 24 V, lead-acid and lithium, frost. Built, untested.
 - [The fittings audit](fittings-audit.md) (27 Nov 2026): which fittings' promises were only partly modelled; four fixed. Built, untested.
+- [How deep each vehicle fitting runs](vehicle-fittings-depth.md) (6 Dec 2026): flat, partial or full, and what to deepen next; FDP1 to FDP14. Research.
+- [Aircraft countermeasures](aircraft-countermeasures.md) (6 Dec 2026): flares and chaff that look and work like the real thing; ACM1 to ACM18. Research.
 - [Crew machines](vehicle-crew-machines.md) (23 Nov 2026): sleep and medical machines on vehicles, CM1 to CM5. Partly built.
 - [Nutrient paste on vehicles](vehicle-nutrient-paste.md) (23 Nov 2026): paste in tanks, on pipes, on the road, NP1 to NP5. Record only.
 - [People use parked vehicles](vehicle-parked-use.md) (25 Nov 2026): colonists use a parked vehicle by themselves. Built, untested.
@@ -234,6 +236,10 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Orbit bounce, SSTV, propaganda](radio-eme-sstv-propaganda.md) (1 Dec 2026): the owner's three of 1 Dec; all built (0.132.0 to 0.134.0).
 - [Code tidy, vehicles and Framework](code-tidy-2026-12-01.md) (1 Dec 2026): ten repeated rules and the owner's cards; first group built.
 - [The UI kit, and a third code tidy](ui-kit-2026-12-06.md) (6 Dec 2026): the kit opened to modders, every screen on it. Built, untested.
+- [Three frameworks to gather](frameworks-to-gather-2026-12-06.md) (6 Dec 2026): world map kit, one emitter model, devices on vehicles; GAT1 to GAT11. Research.
+- [Radar on the move](radar-on-the-move.md) (6 Dec 2026): radars carried by vehicles, and every contact clickable on the world map; RMV1 to RMV16. Research.
+- [Radio jammers](radio-jammers.md) (6 Dec 2026): jammer buildings from barrage to a slice of a band, their console; JAM1 to JAM12. Research.
+- [A satellite planner](satellite-planner.md) (6 Dec 2026): the planet turns under orbits; needs, cover, launch windows; SPL1 to SPL13. Research.
 - [The game running itself](game-runs.md) (6 Dec 2026): start-up checks, text fit, screen pictures and speed, overnight; GR1 to GR8. Design.
 - [Radio on the go](radio-on-the-go.md) (1 Dec 2026): hand-held calls while working, and one route for every call (OG1 to OG11); building in 0.135.0.
 - [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Built: slices 1 to 7, J1-J5.

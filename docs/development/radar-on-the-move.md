@@ -1,0 +1,144 @@
+# Radar on the move, and every contact on the world map (6 Dec 2026)
+
+**Status (6 Dec 2026):** research and record only: nothing here is built. Both parts wait for the owner's word, and lean on
+[three frameworks to gather](frameworks-to-gather-2026-12-06.md) (the world map kit, one emitter model, devices on vehicles).
+
+The owner, 6 Dec 2026 [O]:
+
+- "The RADAR fitting on vehicles/aircraft/etc. should act just like the ones you setup within your colony and on the world map. The
+  performance penalty shouldn't be too bad given that they'd only be active when said vehicles are travelling on the world map, or at
+  least, that's how I envision. If you have pushback, thoughts/suggestions of your own, etc. then I'd love to hear them!"
+- "The contacts you see on your RADAR scope should all be viewable on the world map as well, and there should be someway of clicking
+  what you see in the scope UI and be able to be taken to where said contact is on the world map. I was disappointed to find that
+  after seeing a friendly aircraft on the scope, I could not find them anywhere on the world map."
+
+Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [S] a figure from a named source;
+[authored] a gameplay figure of ours.
+
+## Before you start
+
+- **The vehicle radar fitting does one thing today**: it gives back half the aim an aircraft's guns lose to weather and dark, on a map,
+  while airborne (`PhobosFitting_Radar`, `Fittings_AvionicsKits.xml:83`; read only by `TurretPace.RadarForTarget`,
+  `src/PhobosFramework.Vehicles/Service/TurretPace.cs:47`). **Nothing on the world map reads it, and no vehicle carries a radar
+  picture.** The Osprey's terrain radar only draws power (`UpgradeTree_Osprey.xml:152`).
+- **Why it is flat**: the radar sum lives in the Radio Framework, which D'thorga Framework's vehicle code cannot reach. Moving the sum
+  to the Framework core is GAT6 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md), and comes first.
+- **The scope has no click handling at all** (`src/PhobosRadio/UI/Dialog_RadarScope.cs`): blips have no hit test, list rows only a
+  tooltip.
+- **On the world map, contacts are 16-pixel blips with no label** unless the mouse is on one or the colony is selected
+  (`src/PhobosRadio/UI/RadarWorldView.cs:81-93`), and there is nothing to click. Over-the-horizon contacts are not drawn at all
+  (only a contact with an exact place is, `:48`).
+- **A "friendly aircraft" on the scope is one of four things**, and two of them have nothing on the world map to find:
+
+  | What it is | Backed by | On the world map today |
+  | --- | --- | --- |
+  | A player's or ally's aircraft in flight | Vehicle Framework's own flight object (`AircraftRadarTargets.cs:26-38`) | The game's own icon; our blip is skipped |
+  | An ally's background flight (living region, LR7) | `SkyFlight`, simulated, no world object (`LivingSky/SkyFlight.cs:18`) | Our unlabelled blip only |
+  | An ally's help on its way (faction dispatches) | `DispatchOrder`, no world object (`Dispatches/DispatchOrders.cs:29`) | Our unlabelled blip only |
+  | The player's drop pods or shuttle | The game's travelling transporters | The game's own icon |
+
+## The owner's cards (6 Dec 2026)
+
+Each card as put: the chosen option first, then the others.
+
+| Card | Chosen | Not chosen |
+| --- | --- | --- |
+| **Where a vehicle's radar works.** The agent's pushback: the cost is kept low by working a picture out only while someone looks at it, as the colony's is, not by where the vehicle is | **World map and parked**: in flight, in a vehicle convoy, and parked or deployed on any map. A parked aircraft sees little (a low antenna, ground clutter); a radar truck with a mast sees well. An on and standby switch, since a radar that transmits can be heard. And [O]: "I think player's will be discouraged from running RADAR sets in their vehicles while parked because not only will it cause wear and tear for their vehicles, but likely consume fuel and battery as well." | **World map only**: active only while travelling or flying on the world map; parked vehicles add nothing. **Aircraft in flight only**: no radar trucks or boats in this record |
+| **How a contact exists on the world map** | **Marks you can click, one selected**: every contact drawn with its label, rough ones as a patch about a tile wide; a click on the scope or its list jumps there; a click on a mark selects it through **one reusable world object** that follows the selected contact, so the game's info pane and buttons work. Nothing extra is saved | **A world object per contact** (RD8's first design in [radar and air defence](radar-and-air-defence.md)): simplest to select, but each is saved, and other mods walk the world-object list, so cost and risk grow with air traffic. **Clickable marks only**: jump and open the scope, but no info pane and no buttons |
+| **Which radar showed the friendly aircraft the owner could not find** | **An ordinary colony radar** (a gap-filler, air-search or long-range station, the contact inside its ring) | Not sure; the over-the-horizon radar; a picture sent from elsewhere |
+
+So the likeliest cause is the unlabelled 16-pixel blip, most likely an ally's background flight, which has no world object to select. A
+line-by-line read of `RadarWorldView.cs` (6 Dec 2026) found no fault in the code; that read is not a test in game. **Test row 1795**
+("The world map", Radio Framework 0.213.0) is where this shows; the owner's report is offered to them as a verdict on it.
+
+## Part A: radar carried by vehicles (RMV1 to RMV9)
+
+### The kinds of carried radar
+
+A fighter's nose radar is not a search radar, so the fitting splits into honest kinds [A]. Every figure is [authored] until a source
+is found, sized against the colony's three radars (gap-filler: X band 9,400 MHz, 25 kW peak, 28 dBi, 8 m mast; air search: S band
+3,000 MHz, 100 kW, 33 dBi, 15 m; long range: L band 1,300 MHz, 1 MW, 38 dBi, 30 m; `mods/PhobosRadioFramework/Radar/Defs/Radar.xml`).
+
+| Row | Kind | Carried by | What it sees | Notes |
+| --- | --- | --- | --- | --- |
+| RMV1 | **Nose radar** | Fighters and attack jets that have one (the Harrier's; not the A-10 or Su-25, which have none in life) | Aircraft in a forward sector (about 120 degrees), out to well short of a gap-filler | Keeps today's aim help. On the world map, it finds aircraft ahead |
+| RMV2 | **Weather and navigation radar** | Transports and helicopters | Rain ahead (the radar's rain model, RD4) and high ground; aircraft only close | Lets a flight see a storm cell and go round it; the Osprey's terrain-following radar becomes this kind made real (RMV9) |
+| RMV3 | **Airborne early warning** | Big transports, as a refit (a dome on the back): real aircraft of the kind are transport and airliner conversions, such as the E-3 on a Boeing 707 and the Erieye on Embraer jets [S, general knowledge, not re-checked this session] | All around, far: the best radar a player can fly | Height is its gift: at cruise height it sees over the terrain shadow that blinds a ground radar. Pairs with the flying relay's "hold station" order (EW7 in [electronic warfare](electronic-warfare.md)) for patrols |
+| RMV4 | **Ground surveillance mast** | Trucks (a mast raised when deployed, like the generator set's) | Aircraft low over the hills around it, and **moving things on the ground**: caravans and vehicle convoys on the world map, which no radar of ours sees today | A forward picket for an outpost or a camp |
+| RMV5 | **Marine radar** | Surface boats (RD30; never submarines, which stay on the back burner) | Other vessels and the coast; aircraft low | X band in life [S, RD30's own sourcing] |
+
+### How it works
+
+| Row | What | Notes |
+| --- | --- | --- |
+| RMV6 | **One physics** | The same two-way sum as the colony's radars (GAT6), with the antenna at cruise height, convoy height or mast height. Looking down from height costs ground clutter (RD4's clutter rule), so an aircraft sees far but not everything below |
+| RMV7 | **Its own picture and scope** | A third kind of radar picture beside the far picture and the over-the-horizon picture (`SentPicture`, `src/PhobosRadio/Services/RadarPicture.cs:116`), opened from a button on the vehicle and on its world-map object. **It reaches home only over a data link** (the radar data link upgrade, through relays: `RelayNodes.BestChain`), so a patrol far away is a picture you go and look at, or link home |
+| RMV8 | **What it costs to run** [O] | A device on a vehicle (GAT9): a switchable electrical load with real amps (today's 20 A is a stand-in, and the fittings audit's 24 V question applies), so fuel through the alternator while the engine runs and the battery when it is off come from the existing model; wear on the radar's part by running hours (new). **On, standby and short bursts** (RD17): standby is silent and sees nothing |
+| RMV9 | **Being heard** | A transmitting radar is an emitter (GAT5): other factions' stations hear it (`EnemyRadars.Hears`, which today only listens for home radars) and their aircraft come looking, where the enemy skies setting allows. A message when one hears you, so it can be seen coming |
+
+**RMV9's risk** [A]: moderate. What can be lost is a vehicle or aircraft found and attacked; the player is told when they are heard, and
+standby avoids it. So **a setting, on by default**: "Other factions hear our carried radars" (proposed; the label and its place in the
+Radio Framework's settings are decided when built).
+
+### The four questions (part A)
+
+- **Lets the player** see the sky, and with a mast the ground, around a convoy, an aircraft, a boat or a camp far from home; fly
+  early-warning patrols; watch over an outpost; send the picture home over a data link.
+- **Stops them** running a radar for free: it burns fuel or battery, wears its part, and gives the vehicle away while it transmits.
+- **Changes** how convoys and flights are planned: a radar truck goes ahead as a picket, an aircraft holds station on a patrol, a storm
+  cell is flown round, and the radar goes to standby when it should not be heard.
+- **What outside notices**: other factions' radar stations (they hear it); their aircraft (they come looking); the world map (the
+  vehicle's own contacts drawn there); the colony, when the picture is linked home (its scope and warnings).
+
+### Cost (part A)
+
+- A carried radar's picture is worked out only while someone looks at its scope or its world-map marks, at most every 30 ticks
+  (`radarLookTicks`), as a home's is. Its targets come from the shared list gathered once a tick for every radar
+  (`RadarTargets.InFlight`).
+- A radar on standby, or whose vehicle is not looked at, costs nothing but its electrical load, which the vehicle model already counts.
+- Being heard (RMV9) is one check per enemy station on the existing 250-tick look, only while a carried radar transmits.
+- **Owed before building**: a `python scripts/perf.py` recording before and after, on the owner's colony (ask first).
+
+## Part B: every contact on the world map (RMV10 to RMV16)
+
+Built on the world map kit (GAT1, GAT2).
+
+| Row | What | Notes |
+| --- | --- | --- |
+| RMV10 | **Every contact has a label** | Friends and hostiles labelled always, up to a number in view [A] (the nearest first, so a busy sky does not drown the map); the rest on hover. The colours stay the scope's |
+| RMV11 | **Rough contacts drawn too** | An over-the-horizon contact as a patch about a tile wide, in its colour, with its label; never a precise blip, because it is not known precisely |
+| RMV12 | **From the scope to the map** | A click on a blip on the scope, or on a contact's row in the list beside it, switches to the world map, moves the camera there and selects the contact |
+| RMV13 | **A contact you can select** | One reusable "selected mark" world object follows the selected contact (GAT2; never saved, by the game's own rule for a Def with `saved` false). Its info pane: what it is, friend or foe, height, speed and heading, which radar sees it, since when. Its buttons: **follow** (the camera stays with it) and **open the scope on it** |
+| RMV14 | **Real objects stay the game's** | Where the contact is a real object (a Vehicle Framework flight, the player's pods), the jump selects that object itself, so its own buttons work; our label is drawn beside the game's icon |
+| RMV15 | **Lost contacts** | A contact that leaves every radar's sight keeps a fading "last seen" mark for as long as its trail lasts, so it can still be found and clicked |
+| RMV16 | **The fault read** | Done 6 Dec 2026 (above): no fault found in `RadarWorldView.cs`. If row 1795 still fails once RMV10 to RMV15 are in, the next step is a look inside the running game while it happens (ask the owner first) |
+
+### The four questions (part B)
+
+- **Lets the player** find on the world map anything the scope shows, by a click, and follow it.
+- **Stops** nothing.
+- **Changes** the scope from a picture to look at into a way to act: find an ally's aircraft, meet help on its way, watch a raid's path.
+- **What outside notices**: nothing new outside the player's view; it shows what the radars already see.
+
+### Cost (part B)
+
+- Labels and marks are drawn only while the planet is shown and a home or vehicle has a radar picture, from the picture's contacts,
+  which are worked out at most every 30 ticks (as today).
+- The selected mark moves once a frame, only while a contact is selected.
+- A click on the scope is one hit test per click.
+
+## An order of slices [A]
+
+1. GAT6, then GAT1 and GAT2 from [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
+2. **Part B** (RMV10 to RMV15): it answers the owner's disappointment first, and needs no new physics.
+3. GAT9 and GAT5, then **part A**: RMV6 to RMV9 with the nose radar (RMV1) and the weather radar (RMV2), since those fittings already
+   exist; then the early-warning dome (RMV3) and the ground mast (RMV4), which need new parts and pictures (art cost stated when
+   offered); then the marine radar (RMV5) with the boats.
+
+## Links
+
+- [Radar and air defence](radar-and-air-defence.md): RD4 (rain and clutter), RD8 (contacts on the world map; this record's part B
+  replaces its "a world object per contact"), RD16 (the warning receiver), RD17 (being found, and switching off), RD29, RD30.
+- [The over-the-horizon radar](radio-over-the-horizon.md): rough contacts.
+- [A living region](living-region.md): the background flights a radar sees.
+- [The depth of vehicle fittings](vehicle-fittings-depth.md): the radar kit is its first example.

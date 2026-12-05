@@ -1,0 +1,98 @@
+# A satellite planner: when to launch, and what the colony needs (6 Dec 2026)
+
+**Status (6 Dec 2026):** research and record only: nothing here is built. Each slice waits for the owner's word. The planner's map
+leans on the world map kit in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
+
+The owner, 6 Dec 2026 [O]: **"I would like to make a planner of some kind for the satellite viewer so that the player can have an easier
+time of when to plan launches, outline what their needs are currently and in the future, etc. those sorts of things."**
+
+Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [S] a figure from a named source;
+[authored] a gameplay figure of ours.
+
+## Before you start
+
+- **The satellite viewer today is the passes window** (`Window_SatellitePasses`, `src/PhobosRadio/UI/Window_SatellitePasses.cs`): a
+  card per satellite and place with a sky arc, the pass's height and length, and data per pass and per day. **No map, no track over the
+  ground, no footprint, no choice of orbit.**
+- **The launch heading is random** (`Satellites.PutInOrbit`, `src/PhobosRadio/Services/Satellites.cs:388-395`), though the satellite's
+  own `Launch` already takes a heading.
+- **The planet does not turn under an orbit today** (`SatelliteOrbitRule`, `src/PhobosRadio/Physics/SatelliteOrbitRule.cs:24-28`): a
+  satellite's track over the ground is fixed for ever, so a place gets a pass every lap or never. With fixed tracks, *when* you launch
+  barely matters (only the spacing of two satellites on one track); *where the rocket happens to head* decides everything, and the
+  player has no say.
+- **Nothing sums cover across satellites**: no gaps over a day, no "worn by" date, no launch window. The battery wears 1/240 a day and
+  a satellite is worn below half (`Satellites.cs:202-223`, setting `satellitesAge`), so a worn date can be worked out.
+- **The game's globe never turns on screen**: the sun goes round it. Turning the ground under an orbit is the same as turning the orbit
+  the other way about the planet's axis, so nothing on the globe moves; only the satellite's path shifts, and day and night stay as
+  they are.
+
+## The owner's cards (6 Dec 2026)
+
+Each card as put: the chosen option first, then the others.
+
+| Card | Chosen | Not chosen |
+| --- | --- | --- |
+| **Does the planet turn under an orbit** | **The planet turns**: tracks drift west each lap and repeat daily (the lap settings of 90, 180, 360 and 720 minutes all divide a day evenly). One satellite visits most of the world a few times a day; unbroken cover takes a constellation. The planner shows real launch windows. It changes how the built (untested) satellites behave; passes stay cheap because a day's passes are worked out once and kept | **Tracks stay fixed**: keep today's model; the planner lets you pick the heading, draws the track and footprint before launch and sums the cover; "when to launch" is only about spacing. **A setting, fixed by default**: both models; twice the testing, and the planner explains two behaviours |
+| **Mock-up pages** | **None** [O] (the jammer console's record has the owner's words) | A page for the planner; for the jammer console; both |
+
+## The turning planet (SPL1 to SPL4)
+
+| Row | What | Notes |
+| --- | --- | --- |
+| SPL1 | **The ground turns under each orbit** | Each lap, the track moves west by 360° × (lap ÷ day): 22.5° for a 90-minute lap, 90° for a 360-minute lap (the default). Since every lap setting divides a day, **a track repeats exactly each day**. In `SatelliteOrbitRule` (game-free, with tests): the orbit's two axes turn the other way about the planet's axis by the time since launch. A real orbit also slowly swings (the Earth's bulge turns its plane); that is left out, a labelled simplification [A] |
+| SPL2 | **A geostationary satellite stays put** | Its lap is a day, so it already turns with the ground; nothing changes for it |
+| SPL3 | **A day's passes, kept** | With the planet turning, each lap's pass over a place differs, but each day repeats. So a day's passes for each satellite and place are worked out once, kept, and read for every later day; rebuilt only when a satellite is launched, dies or revives, a place is added, or the lap setting changes |
+| SPL4 | **Satellites already in a save** | Their orbit's turning starts from the moment the new version loads [A], so each is where it was, and its track begins to move from then. A letter explains once: tracks now drift, and the planner shows what each covers |
+
+## The planner (SPL5 to SPL13)
+
+A window on the UI kit, opened from the passes window, the silo and a satellite on the world map. Its pages [A]:
+
+| Row | Page | What it shows and does |
+| --- | --- | --- |
+| SPL5 | **Globe** | The world map in planner view (world map kit, GAT1): each satellite's track for the next laps and its footprint now, coloured by kind; geostationary ones as a fixed footprint; the colony's places and needs marked. A click on a track selects its satellite |
+| SPL6 | **Needs** | Every place and use that wants a satellite: homes and outposts, far ground stations and towns the colony trades with (`SatelliteReach`), aircraft (RV4 in [every radio counts](radio-everywhere.md)), mail and data (per day), the telescope in orbit. For each: what it needs (voice, data a day, mail) and what covers it now (hours a day, the longest gap). **Future needs**: the player adds a planned place (a tile picked on the globe) and what it will need |
+| SPL7 | **Cover over a day** | A time strip per place, a bar per satellite when it is up, gaps marked; the constellation's sum on top |
+| SPL8 | **A trial satellite** | Pick a kind, a silo, a heading and a launch time: its track and cover drawn as a ghost on the globe and the strips, and what it adds to each need |
+| SPL9 | **Launch windows** | Given what the trial satellite should do (cover a place, fill a gap), the times today when a launch from that silo gives it (they come back each day); a letter before a window, and an order on the silo to launch at the window |
+| SPL10 | **The fleet** | Each satellite's battery, the day it will be worn (from the wear rule) and the rough time it may last after that (the death rule's mean, labelled as a mean), replacements due on a calendar |
+| SPL11 | **The plan** | Planned launches (kind, silo, heading, window), kept with the save (the player's own data, not derived) |
+| SPL12 | **Choosing the heading** [A] | The planner chooses it; a launch from the silo's own button, without the planner, keeps today's random heading. The inclination can never be below the silo's latitude, as in life: an orbit through the silo always has at least that tilt |
+| SPL13 | **A geostationary slot** [A] | Chosen by longitude within reach of the silo [authored reach], not only the silo's own |
+
+## The four questions
+
+- **Lets the player** see where each satellite goes, what each place needs and gets, try a satellite before building it, and launch it
+  at the moment that serves the colony best.
+- **Stops them** covering everywhere with one satellite: with the planet turning, unbroken cover takes several, well spaced.
+- **Changes** satellites from a lucky shot into a plan: a constellation built over time, replacements before the old ones wear out.
+- **What outside notices**: the colony's radios and mail (passes change through the day); far towns and ground stations reached by
+  satellite; the game's letters (launch windows, the one-time letter for older saves).
+
+## Risk
+
+The turning planet changes service in older saves: a place that had a pass every lap now has passes a few times a day. Nothing the
+player owns is lost or harmed, so no setting [A]; the letter (SPL4) and the planner explain it.
+
+## Cost
+
+- **A day's passes** (SPL3): one lap sampled 360 times (as `NextPass` does today) for each lap of the day, for each satellite and place:
+  16 laps × 360 = 5,760 samples a pair for 90-minute laps, 4 × 360 for the default. Worked out when first asked and kept; for a large
+  fleet the work is spread over ticks [A]. Never per tick.
+- **The planner** draws only while open; tracks on the globe only while its globe page is shown.
+- **Launch windows** (SPL9) are searched when asked, over one day's launch times at a coarse step, then refined [authored].
+- **Owed before building**: a `python scripts/perf.py` recording with the planner open over a fleet (ask the owner first).
+
+## An order of slices [A]
+
+1. **The turning planet** (SPL1 to SPL4), with its tests and the letter: it changes built behaviour, so it comes alone and is tested first.
+2. GAT1 (world map kit), then **the globe and cover** (SPL5, SPL7) and **the fleet** (SPL10).
+3. **Needs** (SPL6) and **the trial satellite** (SPL8).
+4. **Launch windows and the plan** (SPL9, SPL11 to SPL13).
+
+## Links
+
+- [Radio to orbit and satellites](radio-orbit-and-satellites.md): the orbit rule, the silo, ageing.
+- [Talking to orbit: gear](radio-orbit-gear.md) and [data over the radio](radio-data-links.md): what each satellite carries.
+- [Radio advice and relays](radio-advice-and-relays.md#relays): satellites are relays; this record needs nothing new from them, only
+  their cover through the day.

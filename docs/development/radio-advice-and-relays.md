@@ -249,6 +249,13 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by radar on the move** ([RMV7](radar-on-the-move.md#how-it-works), designed 6 Dec 2026, not built): a vehicle's radar
+picture reaches home only over a data link, through the relays here (`RelayNodes.BestChain`), as a colony's radar data link does; it needs
+nothing new of them.
+
+**Leaned on by the satellite planner** ([satellite planner](satellite-planner.md), designed 6 Dec 2026, not built): satellites are relays,
+and the planner shows each one's cover through the day once the planet turns under its orbit; it needs nothing new of them.
+
 **Leaned on by the research net** ([DL77](radio-data-links.md#the-research-net-as-built-radio-framework-01760-3-dec-2026), built in 0.176.0): a town these relays or a satellite bring into reach by voice
 may be among those heard; it needs nothing new of them, and takes none of their room.
 

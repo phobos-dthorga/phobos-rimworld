@@ -1,0 +1,143 @@
+# Aircraft countermeasures: flares and chaff worth seeing, and worth having (6 Dec 2026)
+
+**Status (6 Dec 2026):** what exists is built by earlier records (the magazine in Framework 0.180.0, today's flares and chaff in
+Framework 0.326.0, untested); **none of this record's rows (ACM1 to ACM18) is built**. Each slice waits for the owner's word.
+
+The owner, 6 Dec 2026 [O]: **"The countermeasures on aircraft are way too dim. Perhaps we can garner inspiration from the modder,
+potemkinvillager? I don't know what his countermeasures are like but I know anything military-styled by him is top-notch,
+regardless."** Asked which they meant, looks or play: **"Both: looks and what they do. It's like these really, REALLY, dim LED lights
+that are shoved out behind the aircraft, no trail, no smoke, nothing XD"**.
+
+Potemkin Villager's mods ship their C# source in their folders, so his flares were read from that and his XML, never run or copied; what
+follows describes them in our own words. **Everything we build is our own art and code, never his assets.**
+
+Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [authored] a gameplay figure of ours.
+
+## Before you start
+
+- **Our flares today** (`src/PhobosFramework.Vehicles/Service/VehicleMotionFx.Lights.cs:131-210`, figures in `VehicleEffects.xml:71-82`):
+  6 a salvo, each one soft layer of the game's fire glow (1.3 cells), moving flat for 4 seconds, **no light on the ground**, a smoke
+  puff at most every 15 ticks, 14 chaff sparks, **no sound**. They move only while the aircraft is on screen, so they freeze or vanish
+  when it leaves the view. **They are drawn only for a button salvo on the Harrier, Prowler, A-10 and Su-25**, and nothing is drawn on
+  the world map.
+- **What ours do today** (`src/PhobosFramework.Vehicles/Service/AirCombat.cs`): on the world map, automatic on a launch by The Dead Man's
+  Switch – Expedition's air defence or our own enemy skies, the hit chance ×0.6 (×0.85 without the warning receiver) and lock time ×1.5
+  **for as long as cartridges last**. On a map, a button only: +0.25 dodge for 10 seconds. **No automatic salvo on a map, no missile
+  ever lured, flares and chaff not told apart.** The Hind, UH-60, C-17, C-27J, Chinook and Caracal never fire ours on a map.
+- **Our own SAM batteries ignore countermeasures**: they pass a fixed 0.8 for any aircraft and a fixed 1.0 for jamming
+  (`src/PhobosRadio/Services/AirDefence.cs:343`; `samAircraftTargetFactor`, `RadioDefs.cs:1133`). A raider's flares never lower their
+  chance; jamming only shortens how far their fire-control radar sees.
+- **Two flare systems on some aircraft today**: Potemkin Villager's own flares are fitted on his Prowler, Hind, Mongoose, Chinook,
+  Caracal and Griffon (a "Self-Protection Suite" or flare dispenser upgrade). The Prowler has two flare buttons and the two dodge bonuses
+  stack; the Hind, Chinook and Caracal carry two stocks; **the Griffon is outside our tie-in altogether**.
+- **No record of ours planned better looks, luring on a map, chaff on radar or a sound.** Earlier records: `vehicle-effects.md` slice 3
+  (built in Framework 0.326.0; test row 604, not yet passed), `archive/vehicle-avionics.md` A16 (the magazine), `air-defence-tie-ins.md`
+  AD3 (The Dead Man's Switch's air defence), and RD12 and RD24 in [radar and air defence](radar-and-air-defence.md) (not built).
+
+## His flares, and ours, side by side
+
+| | Ours today | Potemkin Villager's |
+| --- | --- | --- |
+| When | World map: automatic on a launch. Map: a button, on four aircraft | Map: a button, and an "Automatic flares" switch (off for the player by default, always on for other factions): a guided missile within 40 cells, or a shot launched at the aircraft |
+| What a salvo does | Flat factors (above); nothing is lured | A guided missile coming for the aircraft is lured to a flare at 0.8 a salvo; an unguided rocket is pulled to a flare at 0.5; dodge at least 0.5 while flares are out |
+| Flares and chaff | One cartridge for both; chaff only matters to world-map lock time | Flares only |
+| Stock | 60 to 240 cartridges by aircraft, 2 a salvo, made at the parts bench, topped up by haulers | 72 (Griffon 48), loaded with chemfuel by colonists; 12 a salvo; a cooldown of 150 ticks |
+| Look | One soft glow, 1.3 cells, moving flat | A small pure-white core on a larger warm halo, both glowing; fanned out like wings |
+| Light on the ground | None | A moving light on each side (radius 7) that really lights the ground at night |
+| Motion | Flat, 4 seconds | Keeps most of the aircraft's speed, thrown sideways, then falls from the aircraft's drawn height towards the ground, shrinking, over about 5 seconds |
+| Trail | A broken puff | Thick, continuous smoke trails |
+| Sound | None | A launch sound |
+| World map | Simulated, nothing drawn | Nothing |
+| Off screen | Flares freeze or vanish | They keep going on their own |
+
+**Other countermeasures installed, for comparison**: The Dead Man's Switch – Expedition gives its *attacking* missiles chaff and decoys
+(breaking a lock on the world map; messages only, nothing drawn). Combat Extended and Fortified Features Framework have *illumination*
+flares (Fortified's shell lights a radius of 14), a useful yardstick for light. Vehicle Framework, Vanilla Vehicles Expanded, RimThunder
+and IRBM have none.
+
+## The owner's cards (6 Dec 2026)
+
+| Card | Chosen | Not chosen |
+| --- | --- | --- |
+| **"Too dim": which** | **Both: looks and what they do**, with the owner's words above | How they look (glow, light, smoke, fall; play unchanged); what they do (the looks secondary) |
+| **Two flare systems on one aircraft** | **One stock: his.** Where his suite is fitted, our dispensers are not offered; our world-map side (he has none) spends from his flare count through the tie-in, so one magazine, one button, no stacking. Our new look and sums cover the aircraft that have only ours: Harrier, A-10, Su-25, UH-60, C-17, C-27J | **Both, ours off the map**: two stocks; ours works only on the world map. **Ours replaces his**: overrides another author's working feature, which our rules avoid |
+| **An effects kit in the Framework** (in [three frameworks to gather](frameworks-to-gather-2026-12-06.md)) | Not chosen: these looks are built within today's effects code (`VehicleMotionFx`, `PhobosFx`) | |
+| **Automatic dispensing on the player's own aircraft** | **Off by default**, as his: the player presses the button or switches automatic on, per aircraft | On by default (the agent's lean: missiles come fast, cartridges are cheap; the switch turns it off per aircraft) |
+| **Flares starting fires where they land** | **A setting, off by default**: flares that reach dry ground can start a fire, only for players who switch it on | Not at all (the agent's lean): flares burn out before the ground, as his do |
+
+## The looks (ACM1 to ACM8)
+
+All under the existing "Vehicle effects" setting, which already thins or switches them off. Every figure [authored].
+
+| Row | What | Notes |
+| --- | --- | --- |
+| ACM1 | **A white-hot core on a halo** | Two glow textures of our own, drawn by a script as soft radial gradients (no paid art): a small saturated white core (about 0.4 cells) over a warm halo (about 1.6 to 2 cells), with a flicker |
+| ACM2 | **Light on the ground** | An invisible light per dispenser side, moved to the middle of that side's flares at most every 15 ticks, cleared on load, never under a roof, never spawned from `PostSpawnSetup` (our rule). Radius about 7, as his; Fortified's illumination shell (14) is the upper yardstick |
+| ACM3 | **They fall away** | A flare keeps most of the aircraft's speed, is thrown out to the side, fans away from the others, then falls from the aircraft's **drawn** height (raised and scaled for a flying aircraft) towards the ground, shrinking as it burns, about 5 seconds |
+| ACM4 | **A continuous trail** | A smoke puff every 2 to 3 ticks per flare, curving with the fall and drifting on the wind |
+| ACM5 | **They live on their own** | Once out, flares move every tick from a list on the map and are drawn by their own place, not the aircraft's, so they keep going when the aircraft leaves the view |
+| ACM6 | **Chaff that hangs** | A glinting cloud that blooms, hangs and drifts on the wind for some seconds, spreading thinner; and **on the radar**: a chaff cloud shows on the colony's scope (over the map) as a short-lived cluttered patch, which is what it is for |
+| ACM7 | **Sound** | A launch pop for each cartridge; for the player's own aircraft, **a missile-warning tone** when a guided missile is launched at it. Made by script as the over-the-horizon radar's sweep was, or a game sound where one fits [A]; no paid sound |
+| ACM8 | **On the world map** | A brief flash on an aircraft's world icon when it dispenses, so a fight seen from the world map shows |
+
+**One cartridge, one flare or one chaff bundle** [A]: today 2 cartridges draw 6 flares, which does not square with the magazines (the
+A-10's 240 are meant as real cartridges). A salvo becomes a **programme**: a short one (a few cartridges over about a second) and a
+long one (more, over about two seconds), chosen per aircraft [authored counts].
+
+## What they do (ACM9 to ACM15)
+
+| Row | What | Notes |
+| --- | --- | --- |
+| ACM9 | **Automatic dispensing on a map** | A shot or missile launched at an aircraft starts a salvo, behind a switch on each aircraft, **off by default on the player's own** [O]. Other factions' aircraft always dispense automatically, from their own stock (they are stocked with 25 to 75% of a magazine today, `CompPhobosDispensers.cs:118-131`) |
+| ACM10 | **Each guided threat has a seeker kind** | Heat-seeking, radar-guided, or neither (command-guided, laser). **Flares lure heat seekers; chaff lures radar-guided ones.** Our SAM batteries' missiles are given their kind in their Defs; The Dead Man's Switch's, Fortified's and IRBM's are mapped in their tie-ins; another author's guided projectile whose kind is unknown is treated by its class (a name with "Guided" or "Homing" counts as guided, as his do) and as heat-seeking [A] |
+| ACM11 | **Luring** | A guided projectile coming for the aircraft gets one roll per salvo, by its seeker kind against what was dispensed, better with the warning receiver's cue than "by eye" late. A lured one re-aims at the flare or chaff point and is drawn chasing it. One rule in the Framework core's `Rules/`, with tests, for map and world map alike |
+| ACM12 | **Unguided fire** | Rockets aimed at the aircraft may go for a flare instead; the dodge bonus lasts while flares are in the air, not a fixed 10 seconds |
+| ACM13 | **The world map by the same rule** | Each missile launched at an aircraft in flight is a roll by ACM11's rule, replacing the standing ×0.6, which today holds for as long as cartridges last whether or not a salvo was spent |
+| ACM14 | **Our own SAMs honour countermeasures** | Our battery's missile is a guided projectile on the map, so ACM11 applies to it directly; the fixed 0.8 and 1.0 (`AirDefence.cs:343`) give way to the seeker roll and jamming by the one emitter model (GAT5). Raiders' aircraft dispense against our batteries |
+| ACM15 | **Every aircraft with our dispensers fires them on a map** | The Harrier, A-10, Su-25, UH-60, C-17 and C-27J: button and automatic, drawn by ACM1 to ACM8 |
+| ACM18 | **Flares can start fires** [O] | A flare that reaches dry ground before it burns out may start a fire there (none in rain or snow, none on bare rock or water) [authored chance]. **Behind its own setting, off by default** |
+
+## One stock where his suite is fitted (ACM16, ACM17)
+
+| Row | What | Notes |
+| --- | --- | --- |
+| ACM16 | **His stock, our world map** [O] | On the Prowler, Hind, Mongoose, Chinook, Caracal and Griffon, once his suite is fitted: our dispensers are not offered (or come out, back to cargo, as removed parts do), our map button is hidden, his map flares stay his, and our world-map side reads and spends his flare count by name in the tie-in (guarded by `python scripts/check-targets.py`). Without his suite, our dispensers are offered as now |
+| ACM17 | **The Griffon into the tie-in** | It is in his Transport Helicopters mod and has none of our loadout today. The Prowler record (`archive/ea6b-prowler.md`) and `transport-helicopters.md` are amended in the same change |
+
+**A correction found on the way**: `docs/development/systems/flight.md:452` calls Close Air Support and the Prowler "z3nt3's"; their
+About.xml files name potemkinvillager. Corrected when that page is next touched (the C-17 and UH-60 authors were not checked).
+
+## Risk and settings
+
+- **Countermeasures fool our air defence** (ACM14): what can be lost is a colony's protection from raiders' aircraft; it is gradual and
+  seen (the scope and the battery's messages show missiles lured). Moderate [A]: **a setting, on by default**.
+- **Flares can start fires where they land** (ACM18): real flares burning on dry ground start grass fires. What can be lost is buildings
+  and crops, at once and partly unseen. High: **a setting, off by default** (the owner's card).
+
+## The four questions
+
+- **Lets the player** see a salvo as it is (bright, falling, smoking, lighting the ground), hear a missile coming, and have it fooled.
+- **Stops them** shrugging off missiles: a salvo is only as good as its kind against the seeker, and a missile without a cue may come
+  through; a magazine runs out.
+- **Changes** how aircraft are flown and fitted: chaff for radar-guided threats, flares for heat seekers, a warning receiver to fire in
+  time; and how air defence is planned, since raiders' aircraft now fight back the same way.
+- **What outside notices**: raiders' aircraft (they dispense against our batteries); the colony's radar scope (chaff clouds); the ground
+  at night (the light); the world map (the flash); the colonists below (the light, and fires where that setting is on).
+
+## Cost
+
+- **Flares and chaff**: a list on the map, moved every tick only while any are alive (a salvo's few seconds); drawn only where they are
+  in view. Smoke puffs through the game's fleck system, thinned by the Vehicle effects setting's density.
+- **Lights**: one moving light per dispenser side, moved at most every 15 ticks while flares burn; each move updates the game's light
+  over a radius of about 7 cells, the costliest part, and switched off with the effects.
+- **Luring**: only projectiles launched at an aircraft are looked at (at launch); only a lured one is re-aimed, each tick until it
+  hits or its flare burns out.
+- **World map**: one roll per missile launched, as today's events.
+- **Owed before building**: a `python scripts/perf.py` recording during a busy air fight, before and after (ask the owner first).
+
+## An order of slices [A]
+
+1. **The looks** (ACM1 to ACM8) with the programmes, on today's play: the quickest change the owner will see.
+2. **One stock** (ACM16, ACM17), before anything new reads the stocks.
+3. **Seekers and luring** (ACM9 to ACM13, ACM15, ACM18), with the rule and its tests.
+4. **Our SAMs** (ACM14), with the emitter model (GAT5, GAT7) from [three frameworks to gather](frameworks-to-gather-2026-12-06.md).

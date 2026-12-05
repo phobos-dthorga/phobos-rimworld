@@ -1,0 +1,176 @@
+# How deep each vehicle fitting runs, and which to deepen next (6 Dec 2026)
+
+**Status (6 Dec 2026):** research and record only: nothing here is built. Each deepening waits for the owner's word; most lean on
+"devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
+
+The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
+which I'm forgetting?"**
+
+Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise.
+
+## Before you start
+
+- **Read 6 Dec 2026**: 84 fittings, 9 tunes and 159 upgrade-tree nodes. The Seabed Crawler's 8 nodes and the submarine code are left out:
+  submarines are on the back burner.
+- **The main finding: almost everything electronic on aircraft is a flat number**, while the colony already has full models (radar,
+  jamming, the HF tuner, the weather station, medical oxygen) the vehicle versions could share. That sharing is "devices on vehicles"
+  (GAT9) in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
+- **The fittings audit of 27 Nov 2026** ([fittings audit](fittings-audit.md)) asked whether something reads each fitting; it found
+  nothing wholly dead. This record asks **how deeply** each is read. The gate's "declared effects" check (`config/effects.json`) still
+  asks only the first question.
+- **Countermeasures have a record of their own**: [aircraft countermeasures](aircraft-countermeasures.md). **The radar kit has one
+  too**: [radar on the move](radar-on-the-move.md).
+- **No list of fittings is generated or checked in**: this inventory was read from the Defs and code. A generated one is proposed below
+  (FDP5).
+
+How deep: **full**, its own model with state; **partial**, some model; **flat**, a factor, an offset or a flag; **nothing**, no effect
+beyond its power draw.
+
+## The inventory
+
+Paths are under `src/PhobosFramework.Vehicles/` unless they start with `src/` or `mods/`.
+
+### Sensors and electronic warfare
+
+| Fitting or node | Code | Depth | A deeper colony twin |
+| --- | --- | --- | --- |
+| Radar kit (`PhobosFitting_Radar`) | `Service/AirCombat.cs:52`, `Service/TurretPace.cs:49` | **flat**: gives back half the aim lost to weather and dark | **Yes**: `src/PhobosRadio/Physics/RadarRule.cs`, the colony radars. [Radar on the move](radar-on-the-move.md) |
+| Osprey terrain-following radar (node `TerrainRadar`) | Only its power load (`Vehicle_Osprey.xml:1098-1107`) | **nothing** | The same radar code. Its words promise more (below) |
+| Warning receiver (`warning`; the Prowler's ICAP III) | `AirCombat.cs:206`, `Flight/EnemySkies.cs:83` | **flat**: hears only The Dead Man's Switch – Expedition's events and world-map sites | The radio's one-way sum: RD16 in [radar and air defence](radar-and-air-defence.md) |
+| Night sight | `TurretPace.cs:145`, `AvionicsAimRule` | **flat** aim factor | None |
+| Navigation set, autopilot | `Systems_Avionics.xml:155-215`; `Service/RoughLandings.cs:62`, `Flight/Rounds.cs:252` | **flat** (speed ×0.85 and fuel ×1.15 in poor visibility without them) | None |
+| ECM pod | `Service/EcmPod.cs:23`, `AirCombat.cs:169`, `:182` | **flat**: 30% misses for unmanned turrets, hit ×0.8, lock ×1.4 | **Yes**: the burn-through sum (`src/PhobosFramework/Rules/BurnThroughRule.cs`) |
+| Radio jamming pod | `src/PhobosRadio.Vehicles/RadioJammerPods.cs:20` | **full**: noise in the radio's link budget | It is the radio's model |
+| Busbar jammer mast | `Systems/CompPhobosGeneratorSet.cs:484-509`, `Service/JamFields.cs` | **partial**: radios by noise, radar by burn-through; the warning receiver still a flat radius (`Rules_VehicleSystems.xml:414-417`) | No colony jammer yet: [radio jammers](radio-jammers.md) |
+| Osprey infrared jammer, C-27J defensive aids | `AirCombat.cs:164` | **flat**, never runs out | None. [Aircraft countermeasures](aircraft-countermeasures.md) |
+| Countermeasure dispensers | `Systems/CompPhobosDispensers.cs:34`, `AirCombat.SpendSalvo` | **partial**: the magazine has state, the effect is flat | [Aircraft countermeasures](aircraft-countermeasures.md) |
+| Transponder (friend or foe) | No fitting: every aircraft answers (`src/PhobosRadio.Vehicles/AircraftRadarTargets.cs:17-18`) | **flag** | — |
+
+### Radios
+
+| Fitting | Code | Depth | A deeper colony twin |
+| --- | --- | --- | --- |
+| HF sets and antennas (7) | `src/PhobosRadio.Vehicles/VehicleHf.cs`, `VehicleRadios.cs` | **full** link budget, except the tuner: a flat loss of 3 or 10 dB (`VehicleHf.cs:166`) | **Yes**: `src/PhobosRadio/Physics/TunerRule.cs` works the standing-wave loss; `radio-vehicle-hf.md` calls the vehicle figure a stand-in |
+| Dual-band, marine, aviation, Morse key, repeater, slow-scan, satellite dome and flat antenna, remote control | `src/PhobosRadio.Vehicles/` | **full** | Shared with the colony |
+
+### Lights and smoke
+
+| Fitting or node | Code | Depth | Notes |
+| --- | --- | --- | --- |
+| Searchlight | `Systems/Searchlight.cs:21` | **partial**: a fixed pool a few cells ahead, never aimed | Its words promise more (below) |
+| Work lamps; drill rig and survey work lights | `Systems/WorkLamps.cs:16` | **partial**: an 8-cell game light | — |
+| Landing lights | Read by `RoughLandings` | **flat** | — |
+| Smoke dischargers | `Service/SmokeDischargers.cs:27`, the game's smoke launcher | **partial**: smoke never hides from radar or heat sights | — |
+
+### Armour and protection
+
+| Fitting or node | Depth | Notes |
+| --- | --- | --- |
+| Armour kits (engine guards, body and cab plates, armoured cab) | **flat**: Vehicle Framework armour, carried weight | — |
+| Run-flat tyres | **flat**: armour only; a flat tyre still drags (`CompPhobosVehicleSystems.cs:3014`) | Nothing lets a vehicle drive on a flat |
+| Gun shield, gun ring | **flag** | — |
+| Ram bar | **flat** | — |
+| EMP hardening | **flat** (`Service/VehicleEmp.cs:22`) | — |
+| Spall liners (Combat Extended) | **full** (`Service/Spall.cs`) | — |
+| Extinguisher, engine and crew fire suppression | **full** (`Service/FireFighting.cs:28`) | — |
+| Ammunition locker | **partial** (`Service/AmmoLocker.cs`) | — |
+
+### Crew, medical and life aboard
+
+| Fitting or node | Code | Depth | A deeper colony twin |
+| --- | --- | --- | --- |
+| Cabin oxygen | `Service/CruiseHeight.cs` | **partial**: lets the aircraft cruise high | **Yes**: D'thorga Medical's oxygen supply (`src/PhobosMedical/Equipment/Comps/OxygenComps.cs:37`), not used on litters |
+| Litter kit, C-27J stretchers | `Litter/CompPhobosLitter.cs` | **partial**: holds and tends patients | Medical's bedside machines are not used on litters |
+| Litter vitals monitor, bunk sleep accelerator | `Camp/CrewMachines.cs` | **flat** (the game's machines' own fixed figures) | The game's are as flat |
+| 12-volt fridge | `Service/CampAccessories.cs` | **partial** | The cold box (`SetOut/Building_PhobosColdBox.cs`) |
+| Galley, field kitchen | `SetOut/CaravanCooking.cs`, `SetOut/FieldKitchen.cs` | **full** | — |
+| Crew water tank | `src/PhobosFramework.Vehicles.Hygiene/CompPhobosCrewWater.cs` | **full** | — |
+| Camp kits (tents, awning, camper, bunk) | `Camp/CompPhobosCamp.cs`, `Cabins/` | **full** | — |
+| Cab stereo, reading light | `LifeAboard/LifeAboard.cs:89-91` | **partial** | — |
+
+### Power, lifting, engines and work
+
+| Family | Depth | Notes |
+| --- | --- | --- |
+| House batteries, power outlet, generator set | **full** | Deeper than the game's own battery |
+| Solar panel | **partial** (`Schema/Inputs.cs:650`: sky glow × open sky) | As deep as the game's solar |
+| Recovery winch, cargo hooks, rescue hoist and fast rope, the tipper's grab, route kit, mech link, remote control | **full** | — |
+| Auxiliary and ferry tanks | **flat** (`fuelCapacityFactor`) | Known gap: extra fuel weighs as a share of the base tank (`upgrades-and-fittings.md:350`) |
+| Snorkel | **flat** (`Schema/Inputs.cs:407-423`: a light vehicle stops in a river without it) | No wading depth |
+| Heavy air filter | **flat** (`airFilterPerHour` ×0.4) | — |
+| Drivetrain fittings, the 9 tunes, jet engine fittings | **flat inputs to full models** | Nothing to do |
+| Tanker, survey truck, drill rig, bowsers, water treatment, farming nodes; tow hitch, airdrop and parachutes | **full** | — |
+
+**Absent altogether**: a vehicle weather kit (the colony's `src/PhobosFramework/Forecasts/CompPhobosWeatherInstrument.cs`), a mine
+roller, a dozer blade, NBC filtration, a thermal sight beyond the night sight, cargo racks beyond a capacity figure.
+
+## Words that promise more than the code does
+
+| Fitting | Its words | What the code does |
+| --- | --- | --- |
+| Osprey terrain-following radar | "lets the aircraft fly low and blind, at night and in weather" (`AircraftUpgrades.xml:52-54`) | Draws power only; the node's own comment says "the node now, its effect later" (`UpgradeTree_Osprey.xml:152-154`). The audit counted it read because its load reads it |
+| Searchlight | "shooters can see who stands in it" (`Fittings.xml:368`) | True only under Combat Extended (`Searchlight.cs:8-14`) |
+| Busbar jammer mast | enemies inside "lose their radar" (`UpgradeTree_GeneratorSet.xml:138`) | Since RD5 a radar still sees close targets through the jamming |
+| The Prowler's ICAP II and III | Their grant names are read by nothing (accepted in `config/effects.json:47-52`) | Only their radius factors work |
+| Aircraft kits' amps | Sized for 24 V while aircraft run at 12 V | Left as authored on purpose by the audit (`fittings-audit.md:49-51`) |
+
+**The owner's card (6 Dec 2026): leave the words until the behaviour is built** [O]: "Leave them until built, which they will be, and we
+haven't published anything yet anyway ^ ^". Not chosen: fix the words now (the agent's lean), each saying what it does today. So each
+deepening below that makes a promise true says so in its changelog, and these words stand as its promise until then.
+
+## The fittings newer than the audit
+
+The audit read 65 fittings on 27 Nov 2026; **19 came after it** and had their words read against the code on 6 Dec 2026 (by a reading
+agent, its claims checked against the files it named). No tune and only one upgrade node (the generator set's exhaust turbo-generator,
+whose words are true) came after it.
+
+**True to their words**: the solar panel (the lithium battery's refusal to charge below freezing is not mentioned), the aviation and
+dual-band radios, the Morse key (its "far beyond voice" holds against a direct voice link, not one carried over relays), the jamming pod
+(its 120 kg is not mentioned), the compact HF set, the plain, tuned and wire whips, and the landing lights (their 43 A not mentioned).
+
+| Fitting | What its words promise | What the code does | Verdict |
+| --- | --- | --- | --- |
+| Searchlight (`Fittings.xml:365`) | "shooters can see who stands in it"; "draws heavily on the generator" | Shooting reads light only under Combat Extended (`Searchlight.cs:12-14`); its 60 A load runs whenever it is dark, so **it drains the battery with the engines off** (`Fittings.xml:380-386`) | Over-promises; omits a cost (in the table above too) |
+| Galley (`Fittings.xml:411`) | Cooks while the caravan rests, "and a boat's cooks at sea" | Cooking on the move needs the night-driving setting, off by default, and fit drivers (`CaravanCooking.cs:120-126`, `NightDriving.cs:80-86`); no path of its own for boats | Over-promises at sea (whether Vehicle Framework rests boats at sea was not checked) |
+| Satellite dome (`SatelliteDome.xml:12`) | "turns … or rolls at sea" | It serves only the dual-band radio, and a boat's voice bay holds the marine radio from the factory, "in place of the dual-band set" (`MarineRadio.xml:3-5`) | Omits a condition: on a factory boat it does nothing |
+| Flat satellite antenna (`FlatAntenna.xml:11`) | "Fits any vehicle" | No mount on aircraft; the same boat condition as the dome | Slight over-promise |
+| **Marine radio** (`MarineRadio.xml:9`) | "The boat's radio" | It has no `kinds` limit, and every land vehicle has the mount it needs; on a truck it puts the truck's vehicle-control radio on the net, not a marine set (`VehicleRadios.cs:104-106`, `:164`, `:171`) | **A code fault, not words**: it can be fitted where it makes no sense. Reported for the owner's word; a fix to something broken |
+| HF halt wire (`HfRadio.xml:282`) | "the best of the vehicle antennas" | Worse than the motorised whip on 17 m to 10 m (`HfRadio.xml:339-342` against `:350-353`) | Slight over-promise |
+| HF rack, mobile and compact sets (`HfRadio.xml:14`, `:46`, `:78`) | "80 m to 10 m" | They carry 160 m too (`HfRadio.xml:129`, `:165`, `:202`); the rack and mobile sets lose 6 dB to engine noise on the move (`VehicleHf.cs:428-438`), not mentioned | Understated; omits a cost |
+| Slow-scan console (`SlowScanConsole.xml:10`) | A passenger drives another vehicle from the road | The passenger needs the Remote operation work type (`OrderDuty.cs:66-67`), and it serves only crewless convoys with no working route kit (`RoadOrders.cs:169-190`) | Omits conditions |
+
+Under the owner's card these words also stand until their behaviour is next touched, **except the marine radio**, which is a fault in
+what can be fitted, not in words.
+
+## What to deepen, in order [A]
+
+Cheapest first: those with a colony twin, shared through "devices on vehicles" (GAT9).
+
+| Row | Deepening | Shares | Record |
+| --- | --- | --- | --- |
+| FDP1 | **Countermeasures against our own SAMs**, then flares and chaff that look and work like the real thing | The one emitter model, a luring rule | [Aircraft countermeasures](aircraft-countermeasures.md) |
+| FDP2 | **The radar kit and the terrain-following radar made real** | `RadarRule` (moved to the Framework, GAT6) | [Radar on the move](radar-on-the-move.md) (RMV1, RMV2) |
+| FDP3 | **The warning receiver by the sum** | The radar's one-way half | RD16 in [radar and air defence](radar-and-air-defence.md) |
+| FDP4 | **The HF tuner by its standing-wave loss** | `TunerRule` | `radio-vehicle-hf.md` already plans it |
+| FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | — |
+| FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | — |
+| FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | — |
+| FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | — |
+| FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | — |
+| FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | — |
+| FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | — |
+| FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | — |
+| FDP13 | **Extra fuel weighs what it holds** | The fuel model | — |
+| FDP14 | **A transponder you can switch off**: an unknown contact to every radar, ours and theirs | The radar's friend-or-foe rule (RD9) | [Radar on the move](radar-on-the-move.md) |
+
+## The four questions
+
+Each deepening answers them in its own record when it is designed in full. For the list as a whole: it **lets** fittings do what their
+names say; **stops** a fitting being a bonus with nothing behind it; **changes** fitting choices into trade-offs (power, fuel, wear);
+and **what outside notices** is each fitting's own: radars and other factions for the electronics, colonists for the lights and the
+medical kit, the weather for the weather kit.
+
+## Cost
+
+Each row states its own cost when designed in full. A device's work runs at its colony twin's intervals and costs nothing while off
+(GAT9). FDP5 is a tool, run by hand and by the gate's report, never in the game.
