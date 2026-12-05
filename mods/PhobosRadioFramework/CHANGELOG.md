@@ -49,6 +49,38 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.230.0] - 2026-12-05 - Draft
+
+With D'thorga Framework 0.474.0: a rare station can be found and called (the owner could not work one from its letter, 5 Dec 2026).
+Not yet tested in game (rows 1933 to 1938). No setting is new. The design is docs/development/radio-menus-clear.md (MC1 to MC5).
+
+### Added
+
+- **A colonist can call a rare station**: from their Radio calls, or by right-clicking an HF station. They try at once, then every
+  half hour for up to four hours, until a band opens; with no answer, a message says when one should.
+- **A rare station or a DX expedition is a quest, with a mark on the world map** (the owner's idea). The quest is accepted by itself
+  and counts down in the Quests tab, with an alert while it is on the air; the mark says how to call it, and the letter's jump goes
+  to it. It closes as done when worked. Contests are unchanged.
+- **A rare station's letter says what to press**, and whether a band is open to it now or when one should open.
+- **Three dev actions for testing**: Rare station: on the air now, Rare station: off the air at the next hour, and DX expedition:
+  announce now.
+
+### Changed
+
+- **The HF station's rare station button comes first and shows the time left.** Pressed while no band is open, it says when one
+  should open, or that none is likely before it goes off the air.
+- **A DX expedition's letter names a colonist's Radio calls too**, beside right-clicking an HF station.
+
+### Save compatibility
+
+- **Safe to add to a running game.** A rare station or DX expedition on the air puts a mark of ours on the world map, and a quest made
+  only of the game's own parts. Removing the mod while one is on the air drops its mark with a "could not find class" error, and its
+  quest closes by itself when its time runs out.
+
+### Compatibility and limits
+
+- **The world mark borrows the rare station's button picture** until its own is painted.
+
 ## [0.229.0] - 2026-12-05 - Draft
 
 With D'thorga Framework 0.473.0 and Anomaly: a copied colonist gets a radio licence of its own, and may write to the original's pen

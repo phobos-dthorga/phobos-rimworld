@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.229.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.230.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.**
 
 ## Read this first (gotchas)
 
@@ -40,7 +40,8 @@ Version 0.229.0, built 5 December 2026 for House D'thorga. **Not yet tested in g
 - **The HF tables add about 3.3 MB** to the mod.
 - **Safe to add to a running colony.**
 - **Safe to remove once you deconstruct every radio building and drop every hand-held.** The first load afterwards shows one harmless
-  "could not find class" error. **With Vanilla Achievements Expanded**, our eight achievements leave empty cards in the save. Every
+  "could not find class" error, and one more while a rare station or DX expedition is on the air (its world mark; its quest closes by
+  itself). **With Vanilla Achievements Expanded**, our eight achievements leave empty cards in the save. Every
   mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 
 ## What it adds

@@ -151,6 +151,18 @@ public static class RadioDebugActions
     [DebugAction(Category, "Mail: a mailbag at home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void BagNow() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] " + Mailbags.SomeNow(home) : "[PhobosRadio] No home.");
 
+    /// <summary>Radio 0.230.0: a rare station comes on the air now, with its letter, mark and quest (one already on the air goes off first).</summary>
+    [DebugAction(Category, "Rare station: on the air now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void RareNow() => Log.Message("[PhobosRadio] " + RareStations.StartNow());
+
+    /// <summary>Radio 0.230.0: the rare station on the air goes off the air at the next hour's look.</summary>
+    [DebugAction(Category, "Rare station: off the air at the next hour", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void RareOff() => Log.Message("[PhobosRadio] " + RareStations.EndSoon());
+
+    /// <summary>Radio 0.230.0: a DX expedition is announced now, with its letter, mark and quest (one already planned is dropped first).</summary>
+    [DebugAction(Category, "DX expedition: announce now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void ExpeditionNow() => Log.Message("[PhobosRadio] " + RadioExpeditions.PlanNow());
+
     /// <summary>Radio 0.189.0: everyone away who was heard is made to have been silent for four days, so that home misses them.</summary>
     [DebugAction(Category, "Away: make all overdue", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void MakeOverdue() => Log.Message($"[PhobosRadio] {LastHeard.MakeOverdue()} of {LastHeard.Tracks.Count} who are away are now overdue. The next hour's look hears them again if their radio gets home.");

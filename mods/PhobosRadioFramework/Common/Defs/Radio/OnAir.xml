@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Far stations on the air (Radio 0.230.0; docs/development/radio-menus-clear.md, MC1 to MC5, the owner's cards of 5 Dec 2026): a rare
+    station or a DX expedition gets a mark on the world map and a quest that keeps its time, and a colonist can keep calling a rare station
+    until a band opens.
+  -->
+
+  <!--
+    The quest a far station on the air shows in the Quests tab. It is never chosen by the storyteller and is made in code from the game's
+    own parts; its empty steps are only there so that a scenario that names it makes nothing.
+  -->
+  <QuestScriptDef>
+    <defName>PhobosRadio_OnAirQuest</defName>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <root Class="QuestNode_Sequence">
+      <nodes />
+    </root>
+  </QuestScriptDef>
+
+  <!-- Its mark on the world map. The picture is the rare station's button until its own is painted. -->
+  <WorldObjectDef>
+    <defName>PhobosRadio_OnAirStation</defName>
+    <label>station on the air</label>
+    <description>A far radio station on the air for a while. Select it to see how long it stays on the air, whether a band is open to it, and how to call it from an HF station.</description>
+    <worldObjectClass>Phobos.Radio.Services.WorldObject_PhobosOnAir</worldObjectClass>
+    <texture>Phobos/Radio/UI/CallRareStation</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>Phobos/Radio/UI/CallRareStation</expandingIconTexture>
+    <expandingIconPriority>60</expandingIconPriority>
+  </WorldObjectDef>
+
+  <!-- Sitting at an HF station calling a rare station until a band opens. -->
+  <JobDef>
+    <defName>PhobosRadio_CallRareStation</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosCallRareStation</driverClass>
+    <reportString>calling a rare station.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

@@ -76,6 +76,12 @@ public static class HandheldCalls
             yield return Option(pawn, "PhobosRadioDx_Menu".Translate(dx.Call.Named("CALL"), dx.Place.Named("PLACE")).Resolve(), RadioCallNeeds.Expedition,
                 () => new ExpeditionOnTheGo());
         }
+        // Radio 0.230.0 (MC1): a rare station on the air, called until a band opens.
+        if (RareStations.OnAir is { } rare)
+        {
+            any = true;
+            yield return Option(pawn, RareStations.MenuLabel(rare), RadioCallNeeds.Rare, () => new RareStationOnTheGo());
+        }
         foreach (var target in SendSstvMenu.Targets(pawn, map))
         {
             any = true;

@@ -9,6 +9,8 @@
 - **Cards you can hold come by the QSL bureau**, with the next friendly trader or visitors. Keep the logbook, and after three days with no visitors the bureau sends them by drop pod.
 - **The log keeps its last 200 entries.**
 - **Rare stations, expeditions and contests are on HF.** You need an HF station and an open band.
+- **A rare station or a DX expedition is in the Quests tab and on the world map**, with the time it has left. Select its mark for whether a
+  band is open to it, and how to call it.
 
 ## The Log tab
 
@@ -56,9 +58,20 @@ Each comes as a **framed certificate** to place; colonists admire it as art. Tho
 
 | What | When | What to do |
 | --- | --- | --- |
-| **Rare stations** (a ship at sea, an expedition on the ice) | Now and then, for a few hours, by letter | Select the HF station and press **Call** while a band is open to it |
-| **DX expeditions** | About once a year, a letter days ahead; 3 to 7 days on the air | **Right-click an HF station: Call the expedition.** Up to four hours through the crowd. A strong signal and a good talker get through soonest |
+| **Rare stations** (a ship at sea, an expedition on the ice) | Now and then, for a few hours, by letter | **A colonist's Radio calls, or right-click an HF station with a colonist: Call the rare station.** They try at once, then every half hour for up to four hours, until a band opens. The HF station's button **Try** tries once, at once |
+| **DX expeditions** | About once a year, a letter days ahead; 3 to 7 days on the air | **A colonist's Radio calls, or right-click an HF station: Call the expedition.** Up to four hours through the crowd. A strong signal and a good talker get through soonest |
 | **Radio contests** | A few times a year, a day or two | **Right-click an HF station: Work the contest.** Each contact a point, each new place a multiplier. A placing and a certificate come after |
+
+### How to work a rare station
+
+1. **Read the letter.** It says how far away the station is, how long it stays on the air, and whether a band is open to it now or when one
+   should open.
+2. **Have a colonist call it**: their **Radio calls** (with a hand-held in touch), or select them and right-click the **HF station**, then
+   **Call the rare station**.
+3. **Let them keep calling.** They try every half hour, so you need not watch the bands. When one opens, the card is yours.
+4. **No answer?** The message says when a band should open. Call again then, or try a higher antenna, more power or Morse.
+
+Its mark on the world map and the Quests tab show the time left; an alert at the right counts down while it is on the air.
 
 Settings: **DX expeditions a year**, **Contest weekends a year**, and **Contests crowd the HF bands**. An HF antenna busy with a contest cannot carry another call.
 

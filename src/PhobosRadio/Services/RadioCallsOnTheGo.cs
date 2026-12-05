@@ -292,6 +292,13 @@ public static class RadioCallNeeds
         Carrier = station => station.TryGetComp<CompRadio>() is { } radio ? RadioExpeditions.Refusal(radio) : "PhobosRadioDx_NoHf".Translate().Resolve(),
     };
 
+    /// <summary>Calling a rare station (Radio 0.230.0): an HF station.</summary>
+    public static readonly CallNeeds Rare = new()
+    {
+        Afar = true,
+        Carrier = station => station.TryGetComp<CompRadio>() is { } radio ? RareStations.Refusal(radio) : "PhobosRadioDx_NoHf".Translate().Resolve(),
+    };
+
     /// <summary>Working an orbit bounce, at a desk only: weak-signal digital, typed rather than spoken.</summary>
     public static readonly CallNeeds Bounce = new() { Afar = true, Voice = false };
 
@@ -564,6 +571,41 @@ public sealed class ExpeditionOnTheGo : RadioCallOnTheGo
     {
         base.ExposeData();
         Scribe_Values.Look(ref through, "PhobosRadio_DxThrough");
+    }
+}
+
+/// <summary>Calling a rare station from a hand-held, through an HF station in reach (Radio 0.230.0): a try each half hour until a band opens and
+/// it answers, or it goes off the air.</summary>
+public sealed class RareStationOnTheGo : RadioCallOnTheGo
+{
+    public bool through;
+
+    public override CallNeeds Needs => RadioCallNeeds.Rare;
+    public override int OrderedLength => System.Math.Min(RareStations.SittingTicks, RareStations.OnAir?.TicksLeft ?? 0);
+    public override int StepTicks => RareStations.TryTicks;
+    public override string Label => "PhobosRadioGo_LabelRare".Translate().Resolve();
+
+    protected internal override string? Holds() => RareStations.OnAir == null ? "PhobosRadioRare_NoneOnAir".Translate().Resolve() : null;
+
+    // The first try at once: a band may be open now.
+    protected internal override void Began() => Step();
+
+    protected internal override void Step()
+    {
+        if (!through && carrier?.TryGetComp<CompRadio>() is { } station && RareStations.Try(station, caller, "OnTheGo")) through = true;
+    }
+
+    protected internal override bool Finished => through;
+
+    protected internal override void Ended(bool done)
+    {
+        if (!through) RareStations.NoLuck(caller);
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref through, "PhobosRadio_RareThrough");
     }
 }
 

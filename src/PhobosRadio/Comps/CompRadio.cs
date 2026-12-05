@@ -278,6 +278,16 @@ public class CompRadio : ThingComp
         if (Props.isStation)
         {
             yield return SignalGizmo.ForStation(this, net);
+            // Radio 0.70.0: try a rare station on the air at once, from an HF station; since Radio 0.230.0 (MC1, MC15) first while it lasts, with its
+            // time left, as the colonists' way to keep calling it is on the menus.
+            if (RareStations.OnAir is { } rare && Bands.Any(b => b.path == BandPath.Hf))
+                yield return new Command_Action
+                {
+                    defaultLabel = "PhobosRadioRare_Call".Translate(rare.Call.Named("CALL"), rare.TicksLeft.ToStringTicksToPeriod().Named("TIME")),
+                    defaultDesc = "PhobosRadioRare_CallDesc".Translate(rare.Call.Named("CALL")),
+                    icon = Phobos.Radio.UI.RadioTextures.CallRareStation,
+                    action = () => RareStations.Work(this),
+                };
             // Radio 0.192.0 (RU23): a passive radar's scope.
             if (PassiveRadar.ScopeButton(this) is { } scope) yield return scope;
             // Radio 0.73.0 (RN5): what the colonist listening may do unasked. Its own icon since the owner's pick of 30 Nov 2026.
@@ -296,15 +306,6 @@ public class CompRadio : ThingComp
             if (SkySurvey.Offered) yield return Phobos.Radio.UI.Window_SkyMap.Button();
             // Radio 0.193.0: what the huge telescopes found, also when none stands any more.
             if (Telescopes.Offered) yield return Phobos.Radio.UI.Window_Telescope.Button();
-            // Radio 0.70.0: call a rare station on the air, from an HF station.
-            if (RareStations.OnAir is { } rare && Bands.Any(b => b.path == BandPath.Hf))
-                yield return new Command_Action
-                {
-                    defaultLabel = "PhobosRadioRare_Call".Translate(rare.Call.Named("CALL")),
-                    defaultDesc = "PhobosRadioRare_CallDesc".Translate(rare.Call.Named("CALL")),
-                    icon = Phobos.Radio.UI.RadioTextures.CallRareStation,
-                    action = () => RareStations.Work(this),
-                };
             yield break;
         }
         // A radio built into a vehicle (Radio 0.10.0): its bars, while the net counts it (a tie-in may say it is not fitted).
@@ -333,6 +334,8 @@ public class CompRadio : ThingComp
         if (Bands.Any(b => b.path == BandPath.Hf))
         {
             foreach (FloatMenuOption option in Work.WorkExpeditionMenu.For(this, selPawn)) yield return option;
+            // Radio 0.230.0 (MC1): call a rare station on the air, until a band opens.
+            foreach (FloatMenuOption option in Work.CallRareStationMenu.For(this, selPawn)) yield return option;
             // Radio 0.119.0: work a radio contest.
             foreach (FloatMenuOption option in Work.WorkContestMenu.For(this, selPawn)) yield return option;
         }

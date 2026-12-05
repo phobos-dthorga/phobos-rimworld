@@ -12,6 +12,8 @@
 - **A wire antenna needs its whole length clear**, and turns as you place it.
 - **An HF antenna carries one call at a time.** A second is worth having if your colonists like contests.
 - **In a vehicle, a set with no antenna does nothing.**
+- **A rare station's letter or a DX expedition's**: a colonist calls it from their **Radio calls** or by right-clicking the HF station
+  ([how](radio-log.md#how-to-work-a-rare-station)).
 - **At 100 W or more**, an antenna within 10 cells of the radio room locks up the digital computer, and one within 15 cells of a television annoys whoever watches it. Move it, or fit **ferrite chokes** for the first and a
   **harmonic filter** for the second.
 

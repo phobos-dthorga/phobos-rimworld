@@ -66,13 +66,30 @@
   <PhobosRadioQsl_AwardAllLandmasses>Worked every landmass with a station on it</PhobosRadioQsl_AwardAllLandmasses>
   <!-- Radio 0.70.0: rare stations and listener cards. -->
   <PhobosRadioRare_Label>Rare station on the air</PhobosRadioRare_Label>
-  <PhobosRadioRare_Text>A rare station is on the air for a few hours: {CALL}, {KIND}, in the {AREA} area. An HF station may call it while a band is open to it, for a rare QSL card.</PhobosRadioRare_Text>
+  <PhobosRadioRare_Text>A rare station is on the air: {CALL}, {KIND} in the {AREA} area, {KM} km away, for about {HOURS} hours.\n\n{OUTLOOK}\n\nTo call it you need an HF station. Use a colonist's Radio calls, or select a colonist and right-click an HF station, and choose Call the rare station {CALL}. The colonist tries every {EVERY}, for up to {SITTING}, until a band opens and it answers. The HF station's own button tries once, at once.\n\nA contact earns a rare QSL card. The station is marked on the world map, and the Quests tab shows how long it stays on the air.</PhobosRadioRare_Text>
   <PhobosRadioRare_KindShip>a ship at sea</PhobosRadioRare_KindShip>
   <PhobosRadioRare_KindIce>an expedition on the ice</PhobosRadioRare_KindIce>
   <PhobosRadioRare_KindOutpost>a lone outpost</PhobosRadioRare_KindOutpost>
-  <PhobosRadioRare_Call>Call {CALL}</PhobosRadioRare_Call>
-  <PhobosRadioRare_CallDesc>Call the rare station {CALL} on HF. It answers only while a band is open to it; the HF bands tab shows how far each band reaches this hour.</PhobosRadioRare_CallDesc>
-  <PhobosRadioRare_NotOpen>{CALL} cannot be heard now: no band is open to it from here. Try another hour, or a higher antenna.</PhobosRadioRare_NotOpen>
+  <PhobosRadioRare_Call>Try {CALL} now ({TIME} left)</PhobosRadioRare_Call>
+  <PhobosRadioRare_CallDesc>Call the rare station {CALL} once, now, on HF. It answers only while a band is open to it. To keep calling until one opens, select a colonist and right-click this station, or use a colonist's Radio calls: Call the rare station.</PhobosRadioRare_CallDesc>
+  <PhobosRadioRare_NotOpen>{CALL} cannot be heard now: no band is open to it from here. {OUTLOOK}</PhobosRadioRare_NotOpen>
+  <PhobosRadioRare_OpenNow>{BAND} is open to it now.</PhobosRadioRare_OpenNow>
+  <PhobosRadioRare_OpensIn>No band is open to it now; one should open in about {TIME}.</PhobosRadioRare_OpensIn>
+  <PhobosRadioRare_NoneBeforeOff>No band is likely to open to it before it goes off the air, though the sky can surprise. A higher antenna, more power or Morse would help.</PhobosRadioRare_NoneBeforeOff>
+  <PhobosRadioRare_Menu>Call the rare station {CALL} ({KIND})</PhobosRadioRare_Menu>
+  <PhobosRadioRare_NoneOnAir>no rare station is on the air</PhobosRadioRare_NoneOnAir>
+  <PhobosRadioRare_NoLuck>{PAWN} stopped calling {CALL} with no answer. {OUTLOOK}</PhobosRadioRare_NoLuck>
+  <PhobosRadioRare_OffAir>The rare station {CALL} has gone off the air.</PhobosRadioRare_OffAir>
+  <PhobosRadioRare_QuestName>Rare station {CALL}</PhobosRadioRare_QuestName>
+  <PhobosRadioRare_QuestText>{CALL}, {KIND} in the {AREA} area, {KM} km away, is on the air for a few hours.\n\nTo call it, use a colonist's Radio calls, or select a colonist and right-click an HF station, then Call the rare station {CALL}. The colonist keeps calling, for up to {SITTING}, until a band opens. A contact earns a rare QSL card.</PhobosRadioRare_QuestText>
+  <PhobosRadioRare_Alert>{CALL} on the air: {TIME}</PhobosRadioRare_Alert>
+  <PhobosRadioRare_AlertText>The rare station {CALL} is on the air for {TIME} more.\n\nTo call it, use a colonist's Radio calls, or select a colonist and right-click an HF station, then Call the rare station {CALL}.</PhobosRadioRare_AlertText>
+  <PhobosRadioRare_MarkText>On the air for {TIME} more: {KIND}.</PhobosRadioRare_MarkText>
+  <PhobosRadioRare_MarkWorked>Worked: its card is in the QSL album.</PhobosRadioRare_MarkWorked>
+  <PhobosRadioRare_HowToCall>To call it, use a colonist's Radio calls, or select a colonist and right-click an HF station.</PhobosRadioRare_HowToCall>
+  <PhobosRadioOnAir_OffIn>Off the air in {TIME}</PhobosRadioOnAir_OffIn>
+  <PhobosRadioOnAir_OnIn>On the air in {TIME}</PhobosRadioOnAir_OnIn>
+  <PhobosRadioOnAir_Gone>Gone off the air.</PhobosRadioOnAir_Gone>
   <PhobosRadioRare_HaveCard>We already have {CALL}'s card.</PhobosRadioRare_HaveCard>
   <PhobosRadioQsl_EarnedRare>A rare QSL card from {CALL}, {PLACE}: {OPERATOR} worked it, report {REPORT}.</PhobosRadioQsl_EarnedRare>
   <PhobosRadioQsl_EarnedListener>{OPERATOR} heard {CALL} at {PLACE}, report {REPORT}, though they could not hear us: a listener's card.</PhobosRadioQsl_EarnedListener>

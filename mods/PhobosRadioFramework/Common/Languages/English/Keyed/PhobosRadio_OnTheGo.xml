@@ -29,6 +29,7 @@
   <PhobosRadioGo_LabelBroadcast>on the air for the colony</PhobosRadioGo_LabelBroadcast>
   <PhobosRadioGo_LabelContest>working the contest</PhobosRadioGo_LabelContest>
   <PhobosRadioGo_LabelExpedition>calling the expedition</PhobosRadioGo_LabelExpedition>
+  <PhobosRadioGo_LabelRare>calling the rare station</PhobosRadioGo_LabelRare>
   <PhobosRadioGo_LabelDuty>on the line for {VEHICLE}</PhobosRadioGo_LabelDuty>
   <PhobosRadioGo_LabelSstv>sending a picture to {OTHER}</PhobosRadioGo_LabelSstv>
 </LanguageData>

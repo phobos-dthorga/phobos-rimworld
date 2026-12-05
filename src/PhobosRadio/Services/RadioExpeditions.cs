@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Incidents;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -8,7 +9,8 @@ using Verse;
 
 namespace Phobos.Radio.Services;
 
-/// <summary>A DX expedition, announced or on the air (Radio 0.117.0): where, its callsign, the place's name, and when it starts and ends.</summary>
+/// <summary>A DX expedition, announced or on the air (Radio 0.117.0): where, its callsign, the place's name, and when it starts and ends;
+/// since Radio 0.230.0 its mark on the world map and its quest.</summary>
 public sealed class DxExpedition : IExposable
 {
     public int TileId = -1;
@@ -17,6 +19,8 @@ public sealed class DxExpedition : IExposable
     public int StartsTick;
     public int EndsTick;
     public bool StartSaid;
+    public WorldObject? Mark;
+    public Quest? Quest;
 
     public void ExposeData()
     {
@@ -26,6 +30,8 @@ public sealed class DxExpedition : IExposable
         Scribe_Values.Look(ref StartsTick, "PhobosDxStarts");
         Scribe_Values.Look(ref EndsTick, "PhobosDxEnds");
         Scribe_Values.Look(ref StartSaid, "PhobosDxStartSaid");
+        Scribe_References.Look(ref Mark, "PhobosDxMark");
+        Scribe_References.Look(ref Quest, "PhobosDxQuest");
     }
 
     public PlanetTile Tile => new(TileId, Find.WorldGrid.Surface);
@@ -69,6 +75,8 @@ public static class RadioExpeditions
             if (now >= dx.EndsTick)
             {
                 Say("PhobosRadioDx_Ended", dx);
+                OnAirMarks.Remove(dx.Mark);
+                TimedQuests.End(dx.Quest, success: false);
                 Current = null;
             }
             else if (!dx.StartSaid && now >= dx.StartsTick)
@@ -110,21 +118,61 @@ public static class RadioExpeditions
                 EndsTick = starts + days * GenDate.TicksPerDay,
             };
             int inDays = (starts - now) / GenDate.TicksPerDay;
+            // Radio 0.230.0 (docs/development/radio-menus-clear.md, MC4 and MC5): a mark on the world map, and a quest that keeps its time.
+            DxExpedition dx = Current;
+            dx.Mark = OnAirMarks.Place(tile, dx.Call, OnAirMarks.Expedition);
+            GlobalTargetInfo target = OnAirMarks.Target(dx.Mark, tile);
+            string time = TimedQuests.TimeLeft;
+            dx.Quest = TimedQuests.Make(OnAirMarks.QuestDef, "PhobosRadioDx_QuestName".Translate(dx.Call.Named("CALL")).Resolve(),
+                "PhobosRadioDx_QuestText".Translate(dx.Call.Named("CALL"), dx.Place.Named("PLACE"), days.Named("LENGTH")).Resolve(),
+                new[]
+                {
+                    new TimedQuests.Stage(starts - now, "PhobosRadioOnAir_OnIn".Translate(time.Named("TIME")).Resolve()),
+                    new TimedQuests.Stage(dx.EndsTick - starts, "PhobosRadioOnAir_OffIn".Translate(time.Named("TIME")).Resolve(),
+                        "PhobosRadioDx_Alert".Translate(dx.Call.Named("CALL"), time.Named("TIME")).Resolve(),
+                        "PhobosRadioDx_AlertText".Translate(dx.Call.Named("CALL"), dx.Place.Named("PLACE"), time.Named("TIME")).Resolve()),
+                }, target);
+            OnAirMarks.NoteQuest(dx.Quest, dx.Call, OnAirMarks.Expedition);
             string text = "PhobosRadioDx_Text".Translate(Current.Call.Named("CALL"), Current.Place.Named("PLACE"), inDays.Named("DAYS"),
                 days.Named("LENGTH")).Resolve();
             Find.LetterStack.ReceiveLetter("PhobosRadioDx_Label".Translate(Current.Call.Named("CALL")), text, LetterDefOf.PositiveEvent,
-                new LookTargets(new GlobalTargetInfo(tile)));
+                new LookTargets(target), null, dx.Quest);
             RadioLog.Add(RadioLogKind.World, text);
             if (Seen.Wants("radio.expedition-announced", null)) Seen.Note("radio.expedition-announced", null, Current.Call + " at " + Current.Place);
             return;
         }
     }
 
+    /// <summary>For the dev action: a DX expedition announced now (one already planned is dropped first). Says what was planned.</summary>
+    public static string PlanNow()
+    {
+        if (HfHome() is not { } home) return "No home with an HF station on the planet's surface.";
+        if (Current is { } old)
+        {
+            OnAirMarks.Remove(old.Mark);
+            TimedQuests.End(old.Quest, success: false);
+            Current = null;
+        }
+        Plan(home);
+        return Current is { } dx ? dx.Call + " at " + dx.Place + ", on the air in " + (dx.StartsTick - Find.TickManager.TicksGame).ToStringTicksToPeriod() + "." : "No tile was found for one; try again.";
+    }
+
     static void Say(string key, DxExpedition dx)
     {
         string text = key.Translate(dx.Call.Named("CALL"), dx.Place.Named("PLACE")).Resolve();
-        Messages.Message(text, new LookTargets(new GlobalTargetInfo(dx.Tile)), MessageTypeDefOf.NeutralEvent, historical: false);
+        Messages.Message(text, new LookTargets(OnAirMarks.Target(dx.Mark, dx.Tile)), MessageTypeDefOf.NeutralEvent, historical: false);
         RadioLog.Add(RadioLogKind.World, text);
+    }
+
+    /// <summary>The world map mark's inspect text (Radio 0.230.0): where, when, and how to call it.</summary>
+    public static string MarkText()
+    {
+        if (Current is not { } dx) return "PhobosRadioOnAir_Gone".Translate().Resolve();
+        int now = Find.TickManager.TicksGame;
+        string text = dx.OnAir
+            ? "PhobosRadioDx_MarkOnAir".Translate(dx.Place.Named("PLACE"), (dx.EndsTick - now).ToStringTicksToPeriod().Named("TIME")).Resolve()
+            : "PhobosRadioDx_MarkSoon".Translate(dx.Place.Named("PLACE"), System.Math.Max(0, dx.StartsTick - now).ToStringTicksToPeriod().Named("TIME")).Resolve();
+        return text + "\n" + (Worked(dx) ? "PhobosRadioDx_MarkWorked" : "PhobosRadioDx_HowToCall").Translate().Resolve();
     }
 
     static ThingDef? ExpeditionDef => DefDatabase<ThingDef>.GetNamedSilentFail(ExpeditionDefName);
@@ -193,6 +241,7 @@ public static class RadioExpeditions
             OurCall = QslCalls.Home(station.parent.Map.Tile),
         }, op);
         if (DefDatabase<ThoughtDef>.GetNamedSilentFail("PhobosRadio_WorkedExpedition") is { } thought) op.needs?.mood?.thoughts?.memories?.TryGainMemory(thought);
+        TimedQuests.End(dx.Quest, success: true);
         if (Seen.Wants("radio.expedition-worked", station.parent, link.Band.defName))
             Seen.Note("radio.expedition-worked", station.parent, dx.Call + ", " + link.Band.label + " by " + op.LabelShort, link.Band.defName);
         return true;

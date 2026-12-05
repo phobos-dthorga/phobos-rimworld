@@ -42,6 +42,17 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.474.0] - 2026-12-05 - Draft
+
+A quest that only keeps time, for D'thorga Radio Framework 0.230.0's rare stations and DX expeditions. Not yet tested in game (rows
+1933 and 1938). No setting is new. The design is docs/development/radio-menus-clear.md.
+
+### For modders
+
+- **A quest that only keeps time** (TimedQuests): stages that count down in the Quests tab, an optional alert that jumps to a target,
+  and an end, made only of the game's own quest parts, so a save holds no class of ours in it. Accepted by itself; it ends quietly
+  when its time runs out, and the caller ends it as done.
+
 ## [0.473.0] - 2026-12-05 - Draft
 
 Somebody's personal effects can be kept when their body is lost, and Anomaly's copies of a person have papers that show it. Not yet

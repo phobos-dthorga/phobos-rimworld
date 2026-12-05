@@ -1,8 +1,9 @@
 # Radio menus made clear (5 Dec 2026)
 
-**Status (5 Dec 2026):** research and record only (the owner: "strictly a research and record purview"); nothing in it is built. The
-owner's four cards and two later questions are answered below: rare stations and DX expeditions become quests with a marker, and the
-rare station is the first slice, built on the owner's word.
+**Status (5 Dec 2026):** the first slice, the rare station (MC1 to MC5), is built in Radio Framework 0.230.0 and D'thorga Framework
+0.474.0, not yet tested in game: rows 1933 to 1938 ([as built](#the-rare-station-as-built-radio-framework-02300-5-dec-2026)). MC6 to
+MC16 are not built yet. The owner first asked for a record ("strictly a research and record purview"); the owner's four cards
+and two later questions are answered below, and the owner gave the word to build the first slice the same day.
 
 Labels: **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code;
 **[G]** read in the game's code (RimWorld 1.7, decompiled for research, in the ignored `.local/`); **[unverified]** not yet checked.
@@ -322,6 +323,31 @@ The order is the agent's [A]; **the rare station first is the owner's choice** [
 4. **Letters, buttons** (MC14, MC15).
 
 The guide (MC16) is updated with each slice.
+
+## The rare station, as built (Radio Framework 0.230.0, 5 Dec 2026)
+
+Built on the owner's word of 5 Dec 2026 ("Start now"), not yet tested in game: rows 1933 to 1938. Where it differs from MC1 to MC5:
+
+- **The quest is built in D'thorga Framework** (`TimedQuests`, Framework 0.474.0), as any mod may want a quest that only keeps time. It is
+  made only of the game's own parts: a delay per stage (the countdown, and the alert), then a quest end. A save holds no class of ours in
+  it. **When the mod is removed while one is open, it still closes by itself**: its time runs out with an unknown outcome, which the game
+  ends without reading the quest's Def [G] (the game reads the Def, unchecked, only when a quest ends in success or failure, and when a
+  colony moves to the archonexus). Our service closes it as done when the station is worked, and quietly when it goes off the air.
+- **Its quest Def has empty steps** [A]: the scenario editor lists every quest Def, so a scenario that names it makes an empty quest
+  rather than an error.
+- **The alert jumps to the world mark**, not to the HF station: its text says what to press, and the mark lives exactly as long as the
+  station is on the air, which an HF station may not.
+- **The DX expedition has the mark and the quest too**, in two stages (until it goes on the air, then until it goes off), and its letter
+  now names Radio calls as well. Its mark says when it starts or ends, but not how the bands stand: it is on every band for days, and the
+  HF bands tab already says that [A].
+- **The outlook** (the band open now, or when one should open) is worked out for the rare station only, at most once a game hour, and only
+  when a text asks for it (the letter, the mark, a refusal, a sitting with no answer): each HF station's links now, then each hour ahead
+  until it goes off the air, through the same sums as faction calls (`HfService.Ahead`). Not measured in game yet.
+- **The mark's picture is the rare station's button** until its own is painted (paid art, the owner's go: `assets/AGENTS.md`).
+- **A colonist calling it** tries at once, then every half hour for up to four hours, or until it goes off the air; a sitting with no answer
+  ends with a message saying when a band should open. On the go it is the same, through an HF station the hand-held reaches.
+- **Three dev actions** for the test list: **Rare station: on the air now**, **Rare station: off the air at the next hour** and **DX
+  expedition: announce now**.
 
 ## Who chose what
 
