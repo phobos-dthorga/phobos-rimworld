@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -161,7 +162,7 @@ public static class TelescopeSenders
         line ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(0.55f, 0.95f, 0.95f, 0.75f), 3590);
         foreach (Ring ring in rings)
             for (int i = 0; i < ring.points.Length; i++)
-                GenDraw.DrawWorldLineBetween(ring.points[i], ring.points[(i + 1) % ring.points.Length], line, 0.6f);
+                KitGlobe.Segment(ring.points[i], ring.points[(i + 1) % ring.points.Length], line, 0.6f);
     }
 
     /// <summary>For a telescope's own text, or null.</summary>
