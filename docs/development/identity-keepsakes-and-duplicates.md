@@ -1,6 +1,7 @@
 # Identity: keepsakes, and people who exist twice (5 Dec 2026)
 
-**Status (5 Dec 2026):** design only; nothing is built. A follow-up to [Identity](identity-cards.md) (ID1 to ID16, built in D'thorga
+**Status (5 Dec 2026):** design only; nothing is built. The owner revised the keepsake the same day: its effects drop at the act of
+cremation, with nothing held back (KS1 to KS4). A follow-up to [Identity](identity-cards.md) (ID1 to ID16, built in D'thorga
 Framework 0.472.0). Its open questions are in `config/decisions.json` for the owner.
 
 **Where it came from:** the owner, on 5 Dec 2026, asked what happens to the cards when somebody "is sent to the crematorium, or made
@@ -18,9 +19,15 @@ our code.
   there is no tab. Nothing breaks: everything the Identity cards save is by ID number, never a reference to the person. Only a pen pal's
   letters card outlives them, on the living colonist's tab (`Correspondences.Past`).
 - **A keepsake is made only when the player asks** [O]. No body drops one by itself. The player marks a body, or a living colonist in
-  advance, and a colonist does the rest, like Altered Carbon 2's Extract Stack.
-- **Altered Carbon 2's Extract Stack is a designation** [C]: `AC_ExtractStackDesignation` (Defs/Misc/Designations), one mark on a body
-  that a colonist's work carries out later. The keepsake follows the same pattern, and is our own code, not a tie-in.
+  advance, like Altered Carbon 2's Extract Stack.
+- **The effects drop at the act, and nothing waits** [O] (the owner, 5 Dec 2026: a crematorium that waits "will likely lead to a buildup
+  of many dead and rotting bodies, especially in a busy colony like mine"; instead, a gizmo "activated beforehand, drops the personal
+  effects AT THE ACT of being [cremated]"). A marked body is cremated, butchered or buried as usual, and its effects drop there and
+  then. No job, no hauling, no bill held back.
+- **Altered Carbon 2's Extract Stack is a designation** [C]: `AC_ExtractStackDesignation` (Defs/Misc/Designations), one mark on a body.
+  The keepsake borrows the idea of a mark, set before, and is our own code, not a tie-in.
+- **Every way a body leaves passes one place** [C]: `Corpse.Destroy`, whether a crematorium burns it, a butcher cuts it up, fire or an
+  explosion destroys it, or something eats it. One check there covers them all.
 - **The keepsake is the one exception to "tab only"** [A]. The owner chose cards with no item (identity-item, 5 Dec 2026), so nothing
   needs hauling. A keepsake is an item, but only on request, one for each person at most, so it stays rare.
 - **Anomaly's duplicates share one number with their original** [C]. `GameComponent_PawnDuplicator.Duplicate` sets
@@ -38,13 +45,13 @@ our code.
 - **What it lets the player do:** keep somebody's cards after the body is gone; give them to someone who loved that person; send a
   stranger's back to their own people.
 - **What it stops them doing:** nothing new is taken away. A body is still cremated, butchered or buried as before.
-- **How it changes the way they play:** before cremating or butchering a body, there is a choice worth a moment: keep something of
-  them first? For a colonist, the player can ask ahead of time, before any danger.
+- **How it changes the way they play:** a click on a body before it goes to the crematorium keeps something of them, and the work goes
+  on exactly as before. For a colonist, the player can ask ahead of time, before any danger.
 - **What outside notices:**
   - **The colonist given it**: a mood, for a while.
   - **The dead person's faction**, sent their effects: a letter back, and sometimes goodwill (KS7).
-  - **The cremation bill** waits for a body still marked (KS4).
-  - **History**: the keepsake's tab says when it was gathered, and whom it was given to.
+  - **The crematorium, the butcher's table and the grave**: the effects drop there, at the act (KS2).
+  - **History**: the keepsake's tab says when and how it was kept, and whom it was given to.
 
 ### Duplicates
 
@@ -60,24 +67,24 @@ our code.
 
 ### Asking for one (KS1 to KS4)
 
-- **KS1. A button on a body: Gather their effects.** On a dead person's body lying unburied, on the map. It marks the body, like the game's
-  strip or Altered Carbon 2's Extract Stack; pressing it again takes the mark off. Nothing happens until a colonist does the work.
-- **KS2. The work.** A colonist doing Hauling (the same work as stripping a body) walks to the body and takes a few seconds. They leave a
-  **personal effects** item beside the body and the mark is gone. One for each person, ever: the button is gone once their effects
-  exist anywhere.
-- **KS3. A standing order on a living colonist: Keep their effects.** In their Identity tab, a tick box. If they die, their effects are
-  kept even if the body is destroyed in the same moment: an explosion, a fall into lava, a fire. The effects drop where they died, and
-  can still burn like any other item. **This is the answer to "pink mist"**: asked for beforehand, never by itself. Off for everyone
-  until ticked.
-- **KS4. The crematorium waits.** A cremation or butchering bill skips a body still marked by KS1 until its effects are gathered, so the
-  mark is never lost to a bill that ran first. Unmarking lets the bill take it.
-
-Not on graves or sarcophagi [A]: a buried body is left in peace. Dig it up first, as the game already lets you.
+- **KS1. A button on a body: Keep their effects** [O]. On a dead person's body, wherever it lies or is stored. It marks the body, shown
+  by a small icon over it; pressing it again takes the mark off. Nothing else happens yet, and nothing waits for it.
+- **KS2. The effects drop at the act** [O]. When a marked body is **cremated, butchered or put in a grave**, or destroyed any other way
+  (fire, an explosion, something eating it), one **personal effects** item drops where it happened: beside the crematorium or the
+  butcher's table, beside the grave, or where the body lay. A body destroyed inside something (a shelf, a casket) drops them beside that.
+  One for each person, ever. A body that leaves the map whole (in a caravan, say) keeps its mark.
+- **KS3. The same mark on a living colonist** [A]. In their Identity tab, a tick box, **Keep their effects**. If they die, their body
+  carries the mark from the first moment, so the effects drop even if the body is destroyed as they die: an explosion, a fall into lava,
+  a fire. **This is the answer to "pink mist"**: asked for beforehand, never by itself. Off for everyone until ticked. The effects can
+  still burn afterwards, like any other item.
+- **KS4. A bill can keep everyone's** [A]. A cremation or butchering bill has a tick box, **Keep their effects**, off by default: every
+  body that bill takes drops its effects, as if each were marked. In a busy colony, one tick on the crematorium's bill does the work of a
+  click on every body, and it is still asked for.
 
 ### The item (KS5)
 
 - **KS5. Personal effects**: a small item, one per person, that never stacks. It is not sold by traders (no market value, so it cannot
-  become a trade good). It carries an **Identity tab of its own**, showing the cards as they were when gathered, with a line saying when
+  become a trade good). It carries an **Identity tab of its own**, showing the cards as they were when kept, with a line saying when
   and where.
 - **It keeps the cards as plain values**, never the person: each card's titles, back lines and what its front is painted from (seed,
   tile, hour, paper, tint). The picture is painted again when the tab opens. A person discarded by the game later loses nothing here.
@@ -143,7 +150,8 @@ works from `duplicateOf` and the person's own ID number, both read off the perso
 ## Performance
 
 - Nothing per tick. A keepsake costs a few hundred bytes in the save, and its picture is painted when its tab opens, like any card's.
-- KS3's standing order is read once, when a colonist dies. KS4 adds one check to the cremation and butchering bills' body filter.
+- The mark is read once, as a body is destroyed or buried: one patch on `Corpse.Destroy`, one where a grave takes a body, and KS3's
+  order once as a colonist dies. KS4 adds one tick box to two kinds of bill. Saved: the ID numbers marked, and each bill's tick box.
 - DU1 to DU7 read two numbers off the person when cards are gathered. DU2, DU5 and DU7 happen once, when a duplicate is made or dies:
   one patch on the game's duplication (`AnomalyUtility.TryDuplicatePawn`) and one on death, never a timer.
 
@@ -151,8 +159,8 @@ works from `duplicateOf` and the person's own ID number, both read off the perso
 
 | Slice | What | Mod |
 | --- | --- | --- |
-| **KS-A** | KS1, KS2, KS5, KS8, KS9: gather a body's effects, the item and its tab | Framework |
-| **KS-B** | KS3, KS4: the standing order, and the bills that wait | Framework |
+| **KS-A** | KS1, KS2, KS5, KS8, KS9: mark a body, the effects at the act, the item and its tab | Framework |
+| **KS-B** | KS3, KS4: the mark on a living colonist, and the bills' tick box | Framework |
 | **KS-C** | KS6, KS7: give it, send it home (the mail parcel with Radio) | Framework, Radio |
 | **DU-A** | DU1, DU3, DU4, DU6, DU7: the copy's papers, its tell, its own name, the moods | Framework |
 | **DU-B** | DU2, DU5: the licence and the two letters | Radio |
