@@ -148,7 +148,7 @@ The four cards, answered on 6 Dec 2026 and taken out of `config/decisions.json`:
 | Card | The owner's answer |
 | --- | --- |
 | `lm-first-slice` | **LM1, LM2 and LM11**, built in Framework 0.476.0 and Radio Framework 0.232.0 |
-| `lm-weakened-defenders` | **"Absolutely", but probably not yet.** The owner points out we already patch in these areas, which may make the second form easier than this record says: look at our own patches on pawn generation and settlement defence before LM3 is built |
+| `lm-weakened-defenders` | **"Absolutely", but probably not yet.** The owner points out we already patch in these areas, which may make the second form easier than this record says: look at our own patches on pawn generation and settlement defence before LM3 is built. **Looked into** below ("Before LM3"); asked again as `lm-weakened-with-lm3` |
 | `lm-land-quality` | **New worlds only, unless the player chooses otherwise in a setting**, with a plain caution of what may happen (a town may shrink or grow), "not blaringly strong", so it is not unexpected |
 | `lm-storyteller-reach` | **Not at all, without a strong reason.** It is now a rule for all our RimWorld code (`src/AGENTS.md`: never override the storyteller's choices) |
 
@@ -160,6 +160,47 @@ The cards as they were asked, with the agent's lean:
 | `lm-weakened-defenders` | Does a beaten raid also mean fewer defenders when you attack its town? | **Not yet**: what you learn and the radio savings first. Fewer defenders means patching the same pawn generation that Custom Base Framework and RimPacts patch |
 | `lm-land-quality` | Should land quality shape drawn town sizes? | **New worlds only**, so no town changes size under the player |
 | `lm-storyteller-reach` | How far may we go into the storyteller's choices (LM8, LM9)? | **Not at all**: origins and consequences only |
+
+## Before LM3: where a town's defenders come from
+
+Looked into on 6 Dec 2026, at the owner's word ("look into those patches for LM3"). **Nothing here is built.** What it shows: **the
+second form (fewer defenders) is much smaller than the card said**. It needs one narrow prefix, which works with Custom Base Framework's
+patches and RimPacts' rather than against them.
+
+### What makes a town's defenders
+
+| Who builds the town | Where its defenders' size comes from | Read in |
+| --- | --- | --- |
+| The game | `GenStep_Settlement.ScatterAt` leaves `settlementPawnGroupPoints` empty, so `SymbolResolver_Settlement` takes 1150 to 1600 points | Assembly-CSharp 1.7, `RimWorld.BaseGen/SymbolResolver_Settlement.cs:10,58` |
+| Vanilla Expanded Framework's custom towns | VEF's transpiler on `ScatterAt` only swaps in the faction's own layout; `KCSG.SymbolResolver_Settlement` reads the same points | VEF source, `KCSG/SymbolResolvers/SymbolResolver_Settlement.cs:84` |
+| Custom Base Framework | Its own budget (each plan's `defenderPoints`), handed to `PawnGroupMakerUtility.GeneratePawns` with the town's tile and `inhabitants` set. **It also places a fixed garrison from its plans**, which no change to points touches | Its decompile, `Defenders.cs:211,1818-1825` (older than the installed build, whose metadata adds a prefix on `GeneratePawns`) |
+
+The defenders are made **once, when the town's map is made**, that is, when the player arrives to attack or visit.
+
+### The one place that reaches all three [A]
+
+Every one of those builders ends in **`PawnGroupMakerUtility.GeneratePawns`** with the town's faction, its tile and `inhabitants`
+set. A prefix there can lower `parms.points` by the town's recent losses. It would act **only while `MapGenerator.mapBeingGenerated`
+belongs to that same town**, and never skip the method. It changes points, not pawns removed afterwards, so each builder still picks its
+own kinds and weapons. RimPacts' four postfixes and Custom Base Framework's prefix on the same method then run as before (read with
+`query-patches.py who`, 6 Dec 2026). Its cost is one static check per call outside map generation. Not built, and not tested in game.
+
+### What our own patches give it
+
+| Our patch | What it teaches LM3 |
+| --- | --- |
+| `AmbushFactionPatch` (Framework.Vehicles, `Service/RoadDangers.cs:387`) | The shape: a prefix on the game's group-making code that answers with our value **only during our own moment**, and does nothing the rest of the time |
+| `MapComponent_PhobosBaseDefenders` (`Visits/BaseDefenders.cs`) | Needs no change. It seats whoever the generation made, so fewer defenders simply means fewer in the trucks |
+| `StrikeMemory` and `AssaultSizeRule` (Patches.Irbm) | The nearest precedent for LM3's record: a note per town in Framework's part store, kept by world object ID so removing the mod leaves no error, read within a window (15 days for a strike), with the sum in a game-free rule. LM3's record takes the same shape, in Framework. **A missile strike is a loss for a town too**: once LM3's record exists, IRBM's patches can write to it as an optional tie-in, as LM4's shot-down raiders will |
+
+### One clash to settle: RimPacts' ally assaults
+
+RimPacts sizes an ally's assault to the defenders it counts standing. After a strike the owner chose the garrison from before
+("the nuked town should face the squad it normally would", 7 Nov 2026), which is why `RimPactsAssaultSize` raises the count. A town
+weakened by beaten raids would have fewer defenders, so an ally would send a smaller squad against it. **The agent's lean:** let
+RimPacts see what stands. A smaller garrison facing a smaller squad gives the same odds, and the player's own attack still gets the
+window. This is unlike a strike, where the town's people were cut down after RimPacts had counted them. It is asked on the
+Decisions page (`lm-rimpacts-weakened`).
 
 ## Sources
 
