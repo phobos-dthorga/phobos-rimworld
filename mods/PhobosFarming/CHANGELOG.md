@@ -19,6 +19,14 @@ tested in game unless an entry says the owner tested it.
   another mod's crop in a class moved to the repository's modders' page for farming, which the Workshop draft now links.
   Nothing in play changes.
 
+## [0.11.0] - 2026-12-06 - Draft
+
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+
+### Changed
+
+- **Seen-in-play notes go through the Framework's one helper** (6 Dec 2026): sixteen copies of the same code became one. Nothing in play changes.
+
 ## [0.10.1] - 2026-12-05 - Draft
 
 ### Dependencies

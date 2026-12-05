@@ -89,7 +89,8 @@ class TestEvidenceMapTests(unittest.TestCase):
         self.assertEqual([], stale, 'keys listed under "shared" that no longer stand for more than one row')
 
     def test_every_mod_that_writes_notes_has_its_name_in_the_rows(self):
-        mods = set(re.findall(r'const string Mod = "([^"]+)"', ''.join(
+        # Each Seen.cs names its mod where it makes its SeenNotes (Framework 0.475.0): new("Name", ...) or ForAssembly("Name", ...).
+        mods = set(re.findall(r'SeenNotes Notes = (?:[\w.]*ForAssembly|new)\("([^"]+)"', ''.join(
             p.read_text(encoding='utf-8') for p in (ROOT / 'src').rglob('Seen.cs'))))
         self.assertTrue(mods)
         self.assertEqual([], sorted(mods - set(products.row_names(products.load(ROOT)))),

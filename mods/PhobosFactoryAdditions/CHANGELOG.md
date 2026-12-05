@@ -19,6 +19,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   hopper's four stacks too. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.17.0] - 2026-12-06 - Draft
+
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+
+### Changed
+
+- **Seen-in-play notes go through the Framework's one helper** (6 Dec 2026): sixteen copies of the same code became one. Nothing in play changes.
+
 ## [0.16.1] - 2026-12-05 - Draft
 
 ### Dependencies

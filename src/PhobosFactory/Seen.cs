@@ -1,25 +1,25 @@
+using System.Collections.Generic;
 using Phobos.Framework.Debug;
 using Verse;
 
 namespace Phobos.Factory;
 
 /// <summary>
-/// D'thorga Factory Additions' "seen in play" notes for testing (Phobos.Framework.Debug.SeenInPlay, behind D'thorga Framework's
-/// setting, off by default). Each key is tied to test rows by config/test-evidence.json in the repository;
-/// tests/test_test_evidence.py holds the two to each other. Reads one boolean when the setting is off, before building any text.
+/// D'thorga Factory Additions's "seen in play" notes for testing: a shell over D'thorga Framework's <see cref="SeenNotes"/>, which holds every rule a
+/// note follows (Framework 0.475.0; docs/development/ui-kit-2026-12-06.md). Behind the Framework's setting, off by default; each key is
+/// tied to test rows by config/test-evidence.json, and tests/test_test_evidence.py holds the two to each other.
 /// </summary>
 public static class Seen
 {
-    const string Mod = "D'thorga Factory Additions";
+    static readonly SeenNotes Notes = SeenNotes.ForAssembly("D'thorga Factory Additions", typeof(Seen).Assembly);
 
-    /// <summary>Whether notes are being taken, for a caller that must count something before noting it.</summary>
-    public static bool On => SeenInPlay.On;
+    /// <summary>Whether notes are being taken: check it before building a note's key at the call.</summary>
+    public static bool On => Notes.On;
 
-    /// <summary>Notes a feature seen working, with what it was seen on.</summary>
-    public static void Note(string key, Thing? on = null, string? what = null)
-    {
-        if (!SeenInPlay.On) return;
-        string? detail = on == null ? what : what == null ? on.LabelShort : on.LabelShort + ": " + what;
-        SeenInPlay.Note(Mod, typeof(Seen).Assembly.GetName().Version?.ToString(3) ?? "?", key, detail);
-    }
+    /// <summary>Whether this note would be written now: check it before building a note's text or figures at the call.</summary>
+    public static bool Wants(string key, Thing? on = null, string? variant = null) => Notes.Wants(key, on, variant);
+
+    /// <summary>Notes a feature seen working, with the thing it was seen on, which case and its figures.</summary>
+    public static void Note(string key, Thing? on = null, string? what = null, string? variant = null,
+        IReadOnlyList<KeyValuePair<string, double>>? values = null) => Notes.Note(key, on, what, variant, values);
 }

@@ -42,6 +42,14 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.475.0] - 2026-12-06 - Draft
+
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+
+### For modders
+
+- **Seen-in-play notes through one helper** (SeenNotes, 6 Dec 2026): the rules a note follows, which sixteen copies across our mods had each written, now in one place. Another mod can take notes the same way, with its own name and version.
+
 ## [0.474.0] - 2026-12-05 - Draft
 
 A quest that only keeps time, for D'thorga Radio Framework 0.230.0's rare stations and DX expeditions. Not yet tested in game (rows

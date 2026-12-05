@@ -49,6 +49,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.231.0] - 2026-12-06 - Draft
+
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+
+### Changed
+
+- **Seen-in-play notes go through the Framework's one helper** (6 Dec 2026): sixteen copies of the same code became one. Nothing in play changes.
+
 ## [0.230.0] - 2026-12-05 - Draft
 
 With D'thorga Framework 0.474.0: a rare station can be found and called (the owner could not work one from its letter, 5 Dec 2026).

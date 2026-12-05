@@ -21,7 +21,7 @@ public class StatWorker_PhobosRechargerDraw : StatWorker
         float watts = MechCharging.FiguresAt(bodySize, maxEnergy, 0f, BiotechPatchesMod.Settings.batteryScale).WallWatts;
         if (req.Thing is Pawn pawn && Seen.Wants("patches.mech-power.card", pawn))
             Seen.Note("patches.mech-power.card", pawn, "information card shows " + watts.ToString("0") + " W at body size " + bodySize.ToString("0.##"),
-                new List<KeyValuePair<string, double>> { new("watts", watts), new("bodySize", bodySize) });
+                values: new List<KeyValuePair<string, double>> { new("watts", watts), new("bodySize", bodySize) });
         return watts;
     }
 

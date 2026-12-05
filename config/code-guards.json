@@ -390,6 +390,19 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "seen-notes",
+      "rule": "A seen-in-play note is written through SeenNotes, so every mod passes the thing, the case and the figures on the same way (sixteen copies had drifted; docs/development/ui-kit-2026-12-06.md).",
+      "use": "SeenNotes, behind each project's small Seen class (src/PhobosFramework/Debug/SeenNotes.cs)",
+      "pattern": "SeenInPlay\\.Note\\s*\\(",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Debug/SeenNotes.cs",
+          "why": "the shared place itself"
+        }
+      ]
     }
   ]
 }

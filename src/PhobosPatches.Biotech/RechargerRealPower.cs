@@ -76,15 +76,15 @@ public static class RechargerRealPowerPatch
         if (Seen.Wants("patches.mech-power.draw", __instance))
             Seen.Note("patches.mech-power.draw", __instance, mech.LabelShort + " (body size " + mech.BodySize.ToString("0.##") + ") takes "
                 + figures.WallWatts.ToString("0") + " W where the recharger lists " + power.Props.PowerConsumption.ToString("0") + " W",
-                new List<KeyValuePair<string, double>> { new("watts", figures.WallWatts), new("listed", power.Props.PowerConsumption), new("bodySize", mech.BodySize) });
+                values: new List<KeyValuePair<string, double>> { new("watts", figures.WallWatts), new("listed", power.Props.PowerConsumption), new("bodySize", mech.BodySize) });
         if (figures.Taper < 1f && Seen.Wants("patches.mech-power.taper", __instance))
             Seen.Note("patches.mech-power.taper", __instance, mech.LabelShort + " at " + charge.ToStringPercent() + " charges at "
                 + figures.Taper.ToStringPercent() + " of the full rate, taking " + figures.WallWatts.ToString("0") + " W",
-                new List<KeyValuePair<string, double>> { new("rate", figures.Taper), new("charge", charge), new("watts", figures.WallWatts) });
+                values: new List<KeyValuePair<string, double>> { new("rate", figures.Taper), new("charge", charge), new("watts", figures.WallWatts) });
         if (warmed && Seen.Wants("patches.mech-power.heat", __instance))
             Seen.Note("patches.mech-power.heat", __instance, figures.LostWatts.ToString("0") + " W lost as heat into a room at "
                 + __instance.AmbientTemperature.ToString("0.#") + " C",
-                new List<KeyValuePair<string, double>> { new("heat", figures.LostWatts), new("room", __instance.AmbientTemperature) });
+                values: new List<KeyValuePair<string, double>> { new("heat", figures.LostWatts), new("room", __instance.AmbientTemperature) });
     }
 
     static void HoldStandby(Building_MechCharger charger)
@@ -96,7 +96,7 @@ public static class RechargerRealPowerPatch
         if (Seen.Wants("patches.mech-power.standby", charger))
             Seen.Note("patches.mech-power.standby", charger, "with no mech on it, set to " + watts.ToString("0.#") + " W where it lists "
                 + power.Props.PowerConsumption.ToString("0") + " W",
-                new List<KeyValuePair<string, double>> { new("watts", watts), new("listed", power.Props.PowerConsumption) });
+                values: new List<KeyValuePair<string, double>> { new("watts", watts), new("listed", power.Props.PowerConsumption) });
     }
 }
 
