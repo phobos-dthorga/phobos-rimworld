@@ -5,6 +5,11 @@ tested in game unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+### Added
+
+- **A turbocharged engine is heard on boost** (the owner's pick, 5 Dec 2026): a soft rush of air over the engine while the
+  turbocharger pushes hard, under the one sound volume setting. A whistle was tried first and turned down.
+
 ### Changed
 
 - **Three guide chapters open with a painted scene** (the owner's picks, 5 Dec 2026): power lines, help from other factions,

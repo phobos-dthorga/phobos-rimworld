@@ -8905,5 +8905,56 @@
       "how": "12 falling chirps a second (2700 to 350 Hz in 14 ms), each again 3.1 ms later, with slow fading and pink noise",
       "after": "the rate of the owner's own recording of a real radar on the 20 m band; no part of the recording is used"
     }
+  },
+  "TurboRush": {
+    "name": "TurboRush",
+    "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/TurboRush.ogg",
+    "sha256": "780a868eea34db531047bb9d9c897047533864f3b03cca9780e283353b05561a",
+    "master_sha256": "a16f96a2b640c1543a23fe546e45088d3b23726269b7dfbd121b28e2641500e0",
+    "fingerprint": "ebde3aac55eb05ca87089f96afd260e72bb5de2a13ba6207cd3d1a75f29c8c5b",
+    "date": "2026-12-05",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.7,
+        7.7431
+      ],
+      "loop_match": 0.307,
+      "loop_crossfade_s": 0.25,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -26.33 LUFS",
+      "gain_db": -7.53
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -26.4,
+      "true_peak": -8.0,
+      "seconds": 6.79,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 243,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "The soft, breathy rush of air being drawn fast into a large truck engine through a pipe, a gentle steady blowing with only a faint airy note in it. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
   }
 }

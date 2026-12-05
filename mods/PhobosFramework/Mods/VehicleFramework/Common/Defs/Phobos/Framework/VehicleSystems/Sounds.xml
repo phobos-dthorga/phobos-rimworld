@@ -635,4 +635,28 @@
       <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
     </modExtensions>
   </SoundDef>
+
+  <!-- S114 (the owner's pick of 5 Dec 2026, night 24): a turbocharger on boost, a soft rush of air over the engine, while it runs on boost
+       (Systems_Turbocharger.xml). Night 12's whistles were turned down; this is a rush, not a whistle. -->
+  <SoundDef>
+    <defName>PhobosVehicleSystems_TurboRush</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/VehicleSystems/TurboRush</clipPath>
+          </li>
+        </grains>
+        <volumeRange>11</volumeRange>
+        <distRange>15~50</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
 </Defs>

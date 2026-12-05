@@ -2406,6 +2406,18 @@
       "offset_db": -8,
       "volume": 14,
       "why": "The long-range mineral scanner's start is the game's nearest sound of some seconds from a machine that listens. 8 dB under it, as radio sounds are low and this one is a rattle (agent's choice)."
+    },
+    {
+      "name": "TurboRush",
+      "use": "S114: a turbocharger on boost, a soft rush of air over the engine",
+      "picked": "2026-12-05",
+      "candidate": "n24-turbo-rush/n24-turbo-rush-243.flac",
+      "kind": "loop",
+      "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/TurboRush.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": -9,
+      "volume": 11,
+      "why": "Engine machinery heard from outside, over the engine's own loop: 9 dB under the generator, below the exhaust brake, so it colours the engine rather than covering it (agent choice). The owner's pick on the Companion's Picks page, 5 Dec 2026, after night 12's whistles were turned down."
     }
   ]
 }

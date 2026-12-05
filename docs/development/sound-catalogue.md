@@ -336,11 +336,11 @@ what was done about what had been measured on it.
 
 | ID | Sound | For | Source |
 | --- | --- | --- | --- |
-| S110 | Hydraulic pump whine, and a line leaking | Hydraulics readers (another session is building them). Night 12's two tries were turned down by the owner (23 Nov 2026): a new wording wanted | vehicle-crosslinks-round-two.md T1 |
+| S110 | Hydraulic pump, and a line leaking | **Picked, not yet wired**: try 241 of night 24, a low growl (the owner, 5 Dec 2026). Where it plays waits for the owner's answer on the Decisions page (`s110-hydraulic-pump-sound`). Night 12's two whines were turned down (23 Nov 2026) | vehicle-crosslinks-round-two.md T1 |
 | S111 | Drive belt squeal, then a snap | **Shipped, Framework 0.270.0**: try 122, the owner's pick of 23 Nov 2026, as `BeltSnap.ogg`, played when a turning belt snaps | round two T2 |
 | S112 | Clutch slipping | **Shipped, Framework 0.270.0**: try 121, the owner's pick of 23 Nov 2026, as `ClutchSlip.ogg`, exported with the owner's override of the exporter's whine flag (the squeal is the clutch's own); played as a vehicle with a clutch worn to slipping pulls away | round two |
 | S113 | Exhaust brake | **Shipped, Framework 0.270.0**: try 121, the owner's pick of 23 Nov 2026, as `ExhaustBrake.ogg`, played as a running engine with the fitting stops | round two |
-| S114 | Turbo whistle (loop over the engine) | The turbocharger fitting, built. Night 12's two tries (both with a seam dip) were turned down by the owner (23 Nov 2026) | vehicle-tuning-and-upgrades.md |
+| S114 | Turbo rush (loop over the engine) | **Shipped, the next Framework release**: try 243 of night 24, the owner's pick of 5 Dec 2026, a soft rush of air while the turbo is on boost (`PhobosVehicleSystems_TurboRush`). Night 12's two whistles (both with a seam dip) were turned down (23 Nov 2026) | vehicle-tuning-and-upgrades.md |
 | S115 | Inspection pit and hoist | **Shipped, Framework 0.270.0**: try 122, the owner's pick of 23 Nov 2026, as `VehicleHoist.ogg`, played as work starts on a vehicle at a dyno bay | round two S1 to S4 |
 | S116 | Active sonar ping | Sonar set | vehicle-seabed-crawler.md; may reuse S2 |
 | S117 | Manipulator arm servo, a grab | Manipulator arm | vehicle-seabed-crawler.md |

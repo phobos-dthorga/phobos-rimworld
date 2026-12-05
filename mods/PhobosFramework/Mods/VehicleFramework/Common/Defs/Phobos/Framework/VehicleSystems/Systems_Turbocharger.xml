@@ -99,6 +99,11 @@
                   <tune>PhobosTune_BoostHigh</tune>
                 </when>
               </li>
+              <!-- S114 (the owner's pick of 5 Dec 2026): a soft rush of air over the engine while it is on boost. -->
+              <li Class="Phobos.VehicleSystems.Effect_SoundLoop">
+                <sound>PhobosVehicleSystems_TurboRush</sound>
+                <whileEngineRunning>true</whileEngineRunning>
+              </li>
               <!-- Framework 0.321.0: high boost runs rich on boost, a little black smoke at the exhaust. -->
               <li Class="Phobos.VehicleSystems.Effect_Fleck">
                 <fleck>Smoke</fleck>
