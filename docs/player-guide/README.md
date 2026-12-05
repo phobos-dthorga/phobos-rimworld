@@ -34,7 +34,7 @@ Ten mods. **Needs** is what must be switched on with it, or the mod does not wor
 | --- | --- | --- | --- |
 | [D'thorga Framework] | The shared library; with Vehicle Framework, every vehicle needs looking after | Harmony | [Vehicles] (five chapters), [Camping] |
 | [D'thorga Vehicles] | Working trucks, trailers and the V-22 Osprey; real figures for other mods' vehicles | VF, D'thorga Framework | [Working vehicles] (eight chapters) |
-| [D'thorga Medical] | Burns and smoke, doctors who act on their own, hospital kit, radiation control | Harmony, D'thorga Framework, VEF | [Medical] |
+| [D'thorga Medical] | Burns and smoke, doctors who act on their own, hospital kit, radiation control | Harmony, D'thorga Framework, VEF | [Medical] (four chapters) |
 | [D'thorga Factory Additions] | Belts from any storage, an automated fabrication bay, new bills | Harmony, D'thorga Framework, VEF, VFE - Factory | [Factory] |
 | [D'thorga Patches] | Fixes and honest costs for other authors' mods, each only while that mod is on | Harmony, D'thorga Framework | [Patches] (four chapters) |
 | [D'thorga Farming] | Paddocks that tractors plough and sow, a combine that harvests them, a chaser bin for the grain | VF, D'thorga Framework | [Farming] |
@@ -156,6 +156,9 @@ the same way; each mod's README lists its own.
 | [The Osprey and the Spartan](osprey-and-spartan.md) | D'thorga Vehicles | Our two aircraft: flying over the map, the cabin, ropes, hoist, drops |
 | [Submarines](submarines.md) | D'thorga Vehicles and D'thorga Framework | Running a submarine: dive, hide, listen, ping, do research at sea |
 | [Medical](medical.md) | D'thorga Medical | Keeping burned, gassed or badly hurt colonists alive, triage and hospital equipment |
+| [Burns, smoke and gas](medical-fire-and-gas.md) | D'thorga Medical | Burn shock, carbon monoxide, starved fires, tox gas, acid, toxic control |
+| [Doctors who dose](medical-doses.md) | D'thorga Medical | Painkillers, cures, preventives, vaccines and long-term care |
+| [Radiation](medical-radiation.md) | D'thorga Medical | Doses, sickness, late effects, medicines, fallout dust, radiation control |
 | [Factory](factory.md) | D'thorga Factory Additions | Feeding factory machines from any storage and making bionics automatically |
 | [Farming](farming.md) | D'thorga Farming | A combine that harvests a paddock row by row, and a chaser bin for its grain |
 | [Chemistry](chemistry.md) | D'thorga Chemistry | Building a fertiliser works, what each machine needs, and reading its window |

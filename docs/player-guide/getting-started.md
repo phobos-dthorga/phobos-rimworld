@@ -152,7 +152,7 @@ radioactive inside keeps itself hot, and a little of that heat becomes power, da
 - **Keep them away from fighting.** Whole, they give no radiation. An explosion that destroys one, or damages it below a third of its health, can crack the capsule one
   time in ten. Then radioactive dust lies round it, and its fuel is lost.
 - **To clean the dust up**: put the place in the home area, send one person **in a gas mask**, and keep everyone else out with an allowed area. It takes a while, rain does not wash it off
-  and it does not fade. Lingering in it without a mask is a small dose an hour, which adds up (needs [D'thorga Medical's radiation](medical.md#radiation); without it the dust is only dirt).
+  and it does not fade. Lingering in it without a mask is a small dose an hour, which adds up (needs [D'thorga Medical's radiation](medical-radiation.md); without it the dust is only dirt).
 - **The fuel comes back whole** when you take one down, or when one is destroyed and its capsule holds. They can be packed up and moved, and are heavy.
 - **They weaken slowly**, by 0.8% a year: after 20 years a 1,200 W one gives about 1,020 W. The pane says how much is left. One built anew from old fuel starts afresh.
 - **They make no radio noise**, so they are the one power source to put beside an [antenna](radio.md).

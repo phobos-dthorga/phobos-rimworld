@@ -70,7 +70,7 @@ oxygen working (5 November 2026) and a handful of vehicle features (listed on th
 
 - **Room gases**: what a colonist is breathing, for other mods; the game's smoke in burning roofed rooms when Combat Extended's
   smoke is not running; carbon monoxide from fires, drifting through open doors and vents. What it does to people is D'thorga
-  Medical's ([medical](../../docs/player-guide/medical.md#carbon-monoxide)).
+  Medical's ([medical](../../docs/player-guide/medical-fire-and-gas.md#carbon-monoxide)).
 - **The health layer**: who the doctors look after, how urgent each condition is, and a button per care choice on each person, for
   D'thorga Medical ([triage](../../docs/player-guide/medical.md#triage)).
 - **Standby power**: idle buildings draw a tenth of their power and lights in empty rooms go dark ([standby

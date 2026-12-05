@@ -1,6 +1,6 @@
 # Player docs refresh, with new pictures (5 Dec 2026)
 
-**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road and patches into four each, aircraft into two (W4); medical is next.
+**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road, patches and medical into four each, aircraft into two (W4 done); the READMEs (W5) are next.
 
 The owner, 5 Dec 2026: queue hero pictures for **D'thorga Chemistry** and **D'thorga Weather**, then bring the player docs up to date:
 "more concise, relevant, and in-line with where we stand today". **"Don't begin this until the GPU queue actually runs, because I'm
@@ -130,4 +130,9 @@ A first look on 5 Dec 2026, to be done again when it begins. The guide is 21 pag
   loads](../player-guide/aircraft-and-sling-loads.md) (take-off, avionics, engines, fuel and height, the world map, the sling, air
   defence) and [drops and rescue from the air](../player-guide/air-drops-and-rescue.md) (parachutes, allies' supply drops, water drops,
   the air ambulance).
+- **Medical split (W4)**, 5 Dec 2026: about 6,550 words became about 5,400 in four pages: [the front page](../player-guide/medical.md)
+  (injury to recovery, triage, equipment, More Injuries in an old colony), [burns, smoke and gas](../player-guide/medical-fire-and-gas.md),
+  [doctors who dose](../player-guide/medical-doses.md) and [radiation](../player-guide/medical-radiation.md). Its old text said both that
+  mechanoid doctors dose and that they give no drugs; the code (`DoseService`) shows they dose, so the guide says that. Two recent
+  changes were added: another home's report says what its care lacks, and bedside machines leave a no-care patient alone.
 - **Pictures for the radio pages** wait for the owner's picks from night 24's guide scenes.
