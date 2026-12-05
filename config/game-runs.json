@@ -1,0 +1,18 @@
+{
+  "description": "The game started by the tools to check itself (docs/development/game-runs.md; phobos-modkit's game-runs). D'thorga Framework's GameRuns answers the argument.",
+  "game": "rimworld",
+  "argument": "-dthorga-run={kind}:{folder}",
+  "always": ["brrainz.harmony"],
+  "fullEveryDays": 7,
+  "marks": {
+    "assembly": ["Phobos*"],
+    "namespace": ["Phobos"],
+    "caller": ["Phobos"],
+    "source": ["D'thorga *", "Phobos*"],
+    "headline": ["[D'thorga *"],
+    "category": ["D'thorga *"]
+  },
+  "kinds": [
+    {"name": "startup", "what": "GR1: the game loads with our mods and reaches its main menu; its log is read for errors and warnings of ours.", "timeout": 1800}
+  ]
+}

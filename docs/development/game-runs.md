@@ -1,9 +1,20 @@
 # The game running itself: checks and pictures overnight
 
-**Status (6 Dec 2026):** record only. Nothing here is built beyond its first seed, the UI kit's picture run (Framework 0.475.0,
-phobos-modkit 1.186.0 to 1.188.0, `docs/development/ui-kit-2026-12-06.md` item 8), queued for the first time as night 26's first
-step. All eight ideas are to be built in time (the owner, 6 Dec 2026: "All of them, I would like to eventually implement ^ ^"),
-in the order below.
+**Status (6 Dec 2026):** slice 1 built, not yet run against the real game: the run harness in D'thorga Framework (`GameRuns`,
+`-dthorga-run=KIND:FOLDER`, unreleased), phobos-modkit 1.194.0's `game-runs` with its log guard, GR1's start-up check
+(`scripts/game-runs.py`, the advisory gate step "game runs", the night step `take --kind startup --stale --apply`, and the
+Workshop upload's refusal), and the picture run on a data folder of its own under the same guard. Its first run is night 27, after
+the owner installs the Framework. **Not built yet from slice 1**: accepting a finding with a reason (until then a finding refuses
+that mod's upload until a later run of the same version is clean) and the Companion page (card 8), which reads the results the kit
+keeps. Before it, the seed was the UI kit's picture run (Framework 0.475.0, phobos-modkit 1.186.0 to 1.188.0,
+`docs/development/ui-kit-2026-12-06.md` item 8). All eight ideas are to be built in time (the owner, 6 Dec 2026: "All of them, I
+would like to eventually implement ^ ^"), in the order below.
+
+**Agent defaults in slice 1, for the owner to revise:** a run of ours loads the game, its expansions, our active mods, Harmony and
+what they need, in the owner's own order (a mod of ours not in the owner's list is left out, and said so); the run's data folder
+is a copy of the owner's mod list and settings with the sound off and "reset the mod list after a crash" off; in a run of ours any
+error counts (only ours and what they need are loaded), and in the whole-list run only errors and warnings with our marks
+(`config/game-runs.json`); a finding with no mod folder named refuses every mod's upload of the version that run loaded.
 
 ## Read this first
 

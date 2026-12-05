@@ -43,6 +43,7 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
 | The paths and settings a script reads | `settings.py` | `settings.md` |
 | Whether textures need encoding | `textures.py` | `rimworld-textures.md` |
 | Whether the game's pictures of our screens (the UI kit's gallery) are stale; taking them again, also as a night step of `art-run.py` (`take --set ui-kit --apply` starts RimWorld: the owner's word only) | `pictures.py` | `pictures.md` |
+| Whether the game starts cleanly with our mods (GR1); starting it to check, as a night step of `art-run.py` (`take --kind startup --stale --apply` starts RimWorld: the night queue or the owner's word only) | `game-runs.py` | `game-runs.md` |
 | Everything a commit needs checked (the gate) | `check-all.py` | `gate.md` |
 | The radio's HF tables, from VOACAP and NTIA's LFMF in WSL (`run`, `pack`, `show`, `ground`, `ship`) | `hf-tables.py` | `docs/development/radio-hf.md` (this repository) |
 | Whether a fitting, tune or upgrade node declares a grant, figure, mount or key nothing reads | the kit's `effects` (gate step "declared effects") | `effects.md` |
