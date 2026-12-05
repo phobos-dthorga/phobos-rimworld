@@ -24,10 +24,18 @@ public class VehicleWorkSound
 /// it stays silent. Keys the comps use: SetUp, PackUp (falls back to SetUp), Work, WorkElectric, Portion, Spent, Console, Array, Dish, Find,
 /// Hoses, Pump, Relief, Leak, Purge, Rams, Slide, Tailgate, Dive, Surface, Settle, LiftOff (falls back to Settle), Creak, Scrubber, Lab,
 /// Contact; and from our own flight (Framework 0.169.0) Landing, as a descent begins, and FastRope, as each person starts down a rope. For other modders too: any vehicle with these comps may carry it.
+/// Hydraulics is the pump under the vehicle's hydraulic work (S110), played by <see cref="VehicleWorkSounds"/> itself, as below.
 /// </summary>
 public class PhobosVehicleSoundsExtension : DefModExtension
 {
     public List<VehicleWorkSound> sounds = new();
+
+    /// <summary>The work loops (by slot: Rams, Work) its hydraulics drive: while any of them plays, the Hydraulics sound loops quietly under
+    /// them (S110; the owner's answer of 5 Dec 2026, "Quietly under every hydraulic job").</summary>
+    public List<string> hydraulicLoops = new();
+
+    /// <summary>How long the Hydraulics sound runs when it sets up or packs up, in seconds (a mast raised, a boom swung out); 0 for none.</summary>
+    public float hydraulicSetUpSeconds;
 
     /// <summary>The sound this vehicle plays for a key now, or null.</summary>
     public SoundDef? For(VehiclePawn vehicle, string key)
@@ -57,6 +65,12 @@ public static class VehicleUpgrades
 public static class VehicleWorkSounds
 {
     static readonly ConditionalWeakTable<VehiclePawn, Dictionary<string, SustainedSound>> Loops = new();
+    /// <summary>The hydraulic jobs under way on each vehicle (its hydraulic loops' slots, and SetUp while it sets up), for the pump.</summary>
+    static readonly ConditionalWeakTable<VehiclePawn, HashSet<string>> HydraulicJobs = new();
+    const string PumpSlot = "Hydraulics";
+    static readonly string[] PumpKeys = { PumpSlot };
+    /// <summary>The hydraulic job a set-up or a pack-up is, for <see cref="Hydraulics"/>.</summary>
+    public const string SetUpJob = "SetUp";
 
     /// <summary>The first of these keys this vehicle has a sound for now, or null.</summary>
     public static SoundDef? Find(VehiclePawn vehicle, params string[] keys)
@@ -88,18 +102,34 @@ public static class VehicleWorkSounds
     /// name when none are given). A change of sound, such as the rig going over to shore power, starts the new one in its place.</summary>
     public static void Loop(VehiclePawn vehicle, string slot, bool on, params string[] keys)
     {
+        SetLoop(vehicle, slot, on, keys.Length == 0 ? new[] { slot } : keys);
+        if (vehicle.def.GetModExtension<PhobosVehicleSoundsExtension>() is { } sounds && sounds.hydraulicLoops.Contains(slot)) Hydraulics(vehicle, slot, on);
+    }
+
+    static void SetLoop(VehiclePawn vehicle, string slot, bool on, string[] keys)
+    {
         Dictionary<string, SustainedSound> loops = Loops.GetOrCreateValue(vehicle);
         if (!loops.TryGetValue(slot, out SustainedSound? loop))
         {
             if (!on) return;
             loops[slot] = loop = new SustainedSound();
         }
-        loop.Set(on ? Find(vehicle, keys.Length == 0 ? new[] { slot } : keys) : null, on, vehicle);
+        loop.Set(on ? Find(vehicle, keys) : null, on, vehicle);
+    }
+
+    /// <summary>Notes a hydraulic job starting or ending, and keeps the pump's loop (the Hydraulics key) playing while any is under way.
+    /// A vehicle whose Def names no Hydraulics sound stays silent.</summary>
+    public static void Hydraulics(VehiclePawn vehicle, string job, bool on)
+    {
+        HashSet<string> jobs = HydraulicJobs.GetOrCreateValue(vehicle);
+        if (!(on ? jobs.Add(job) : jobs.Remove(job))) return;
+        SetLoop(vehicle, PumpSlot, jobs.Count > 0, PumpKeys);
     }
 
     /// <summary>Ends every work loop of this vehicle's, when it leaves the map.</summary>
     public static void EndAll(VehiclePawn vehicle)
     {
+        if (HydraulicJobs.TryGetValue(vehicle, out HashSet<string>? jobs)) jobs.Clear();
         if (!Loops.TryGetValue(vehicle, out Dictionary<string, SustainedSound>? loops)) return;
         foreach (SustainedSound loop in loops.Values) loop.End();
     }

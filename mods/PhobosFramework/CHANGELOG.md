@@ -7,6 +7,10 @@ tested in game unless an entry says the owner tested it.
 
 ### Added
 
+- **A vehicle's hydraulic pump can be heard under its hydraulic work** (S110, 5 Dec 2026): a vehicle's Def names a Hydraulics
+  sound, the work loops its hydraulics drive (`hydraulicLoops`) and how long the pump runs as it sets up or packs up
+  (`hydraulicSetUpSeconds`), and the pump plays while any of that work is under way. D'thorga Vehicles' tipper, drill rig and
+  survey truck use it. For other modders too.
 - **A turbocharged engine is heard on boost** (the owner's pick, 5 Dec 2026): a soft rush of air over the engine while the
   turbocharger pushes hard, under the one sound volume setting. A whistle was tried first and turned down.
 

@@ -525,7 +525,13 @@
           <li><key>WorkElectric</key><sound>PhobosVehicles_DrillRigElectric</sound></li>
           <li><key>Portion</key><sound>PhobosVehicles_DrillRigChute</sound></li>
           <li><key>Spent</key><sound>PhobosVehicles_DrillRigWindDown</sound></li>
+          <li><key>Hydraulics</key><sound>PhobosVehicles_HydraulicPump</sound></li>
         </sounds>
+        <!-- The pump growls under the drilling and under the mast going up or down, about as long as the set-up's own sound (S110). -->
+        <hydraulicLoops>
+          <li>Work</li>
+        </hydraulicLoops>
+        <hydraulicSetUpSeconds>8</hydraulicSetUpSeconds>
       </li>
     </modExtensions>
     <comps>

@@ -114,6 +114,35 @@
       <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
     </modExtensions>
   </SoundDef>
+  <!-- An engine-driven hydraulic pump under load (S110), under the tipper's rams, the drill rig's drilling and mast, and the survey
+       truck's boom: three takes played in turn, each whole with a 2 s overlap, beside the game's ChemfuelFiredGenerator_Ambience,
+       -12 dB. -->
+  <SoundDef>
+    <defName>PhobosVehicles_HydraulicPump</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>Phobos/Vehicles/HydraulicPump</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>13</volumeRange>
+        <distRange>25~70</distRange>
+        <sustainLoop>False</sustainLoop>
+        <sustainIntervalRange>-2~-2</sustainIntervalRange>
+        <sustainAttack>1</sustainAttack>
+        <sustainRelease>1</sustainRelease>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
   <!-- Tipper: power take-off and hydraulic rams lifting (S37): beside the game's ChemfuelFiredGenerator_Ambience, -3 dB. -->
   <SoundDef>
     <defName>PhobosVehicles_TipperRams</defName>

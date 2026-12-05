@@ -237,6 +237,7 @@ public abstract class CompPhobosSetUp : VehicleComp
         handOrder = HandSetUpOrder.None;
         HandSetUps.Note(this, false);
         VehicleWorkSounds.EndAll(Vehicle);
+        setUpPumpUntil = -1;
         motionStartTick = -1;
         sweptCells = null;
         base.PostDeSpawn(map, mode);
@@ -359,6 +360,27 @@ public abstract class CompPhobosSetUp : VehicleComp
     {
         base.CompTickRare();
         WatchEngine();
+        if (setUpPumpUntil >= 0 && Find.TickManager.TicksGame >= setUpPumpUntil) EndSetUpPump();
+    }
+
+    /// <summary>When the hydraulic pump under a set-up or pack-up stops, in game ticks; -1 when it is not running. Not saved: a load
+    /// starts with it quiet.</summary>
+    int setUpPumpUntil = -1;
+
+    /// <summary>Runs the hydraulic pump's sound under a set-up or a pack-up, for the seconds the vehicle's Def gives (S110). It is ended
+    /// on the rare tick, so it may run up to about four seconds past them: a pump running on a moment is no fault.</summary>
+    protected void RunSetUpPump()
+    {
+        float seconds = Vehicle.def.GetModExtension<PhobosVehicleSoundsExtension>()?.hydraulicSetUpSeconds ?? 0f;
+        if (seconds <= 0f || !Vehicle.Spawned) return;
+        setUpPumpUntil = Find.TickManager.TicksGame + Mathf.RoundToInt(seconds * TicksPerSecond);
+        VehicleWorkSounds.Hydraulics(Vehicle, VehicleWorkSounds.SetUpJob, true);
+    }
+
+    void EndSetUpPump()
+    {
+        setUpPumpUntil = -1;
+        VehicleWorkSounds.Hydraulics(Vehicle, VehicleWorkSounds.SetUpJob, false);
     }
 
     /// <summary>On the rare tick: stalls the work when its engine stops under it, and starts it again when someone aboard restarts the engine.</summary>

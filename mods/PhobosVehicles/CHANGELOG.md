@@ -7,6 +7,10 @@ tested in game unless an entry says the owner tested it.
 
 ### Added
 
+- **A hydraulic pump growls quietly under the hydraulic work** (the owner's pick and answer, 5 Dec 2026): under the tipper's rams
+  as it tips or grabs, under the drill rig's drilling and its mast going up or down, and under the survey truck's boom swinging
+  out or back. Three takes play in turn, as the owner asked for "a mix of all three". Under the one sound volume setting.
+
 - **Nine pictures for a harbour to come**: three mooring posts with their fenders, and a chalkboard, a signal mast and a powered display. The owner picked each on the Picks page on 4 December 2026. AI-generated, as their records say. Nothing in the game uses them yet.
 
 ### Changed

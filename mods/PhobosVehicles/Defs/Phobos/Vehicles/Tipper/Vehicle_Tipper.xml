@@ -384,7 +384,12 @@
           <li><key>Slide</key><sound>PhobosVehicles_TipperSlideBulk</sound><node>BulkBody</node></li>
           <li><key>Slide</key><sound>PhobosVehicles_TipperSlide</sound></li>
           <li><key>Tailgate</key><sound>PhobosVehicles_TipperTailgate</sound></li>
+          <li><key>Hydraulics</key><sound>PhobosVehicles_HydraulicPump</sound></li>
         </sounds>
+        <!-- The pump growls under the rams, tipping and grabbing (S110). -->
+        <hydraulicLoops>
+          <li>Rams</li>
+        </hydraulicLoops>
       </li>
     </modExtensions>
     <comps>

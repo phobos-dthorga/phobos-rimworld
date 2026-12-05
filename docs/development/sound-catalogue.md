@@ -336,7 +336,7 @@ what was done about what had been measured on it.
 
 | ID | Sound | For | Source |
 | --- | --- | --- | --- |
-| S110 | Hydraulic pump, and a line leaking | **Picked, not yet wired**: try 241 of night 24, a low growl (the owner, 5 Dec 2026). Where it plays waits for the owner's answer on the Decisions page (`s110-hydraulic-pump-sound`). Night 12's two whines were turned down (23 Nov 2026) | vehicle-crosslinks-round-two.md T1 |
+| S110 | Hydraulic pump, and a line leaking | **Shipped** (5 Dec 2026): all three of night 24's tries (241 to 243, the owner's "a mix of all three"), played in turn as `PhobosVehicles_HydraulicPump`, quietly under every hydraulic job (the owner's answer on the Decisions page): the tipper's rams, the drill rig's drilling and mast, the survey truck's boom. A leaking line has no sound yet. Night 12's two whines were turned down (23 Nov 2026) | vehicle-crosslinks-round-two.md T1 |
 | S111 | Drive belt squeal, then a snap | **Shipped, Framework 0.270.0**: try 122, the owner's pick of 23 Nov 2026, as `BeltSnap.ogg`, played when a turning belt snaps | round two T2 |
 | S112 | Clutch slipping | **Shipped, Framework 0.270.0**: try 121, the owner's pick of 23 Nov 2026, as `ClutchSlip.ogg`, exported with the owner's override of the exporter's whine flag (the squeal is the clutch's own); played as a vehicle with a clutch worn to slipping pulls away | round two |
 | S113 | Exhaust brake | **Shipped, Framework 0.270.0**: try 121, the owner's pick of 23 Nov 2026, as `ExhaustBrake.ogg`, played as a running engine with the fitting stops | round two |
@@ -418,7 +418,7 @@ everything". **Candidates only.** Nothing is wired. A session that builds a feat
    S68, S73 to S79). One shared hook design (a set-up sound and a work loop on our comps), coordinated with the session working on
    the rig, tipper and survey truck. Since Framework 0.73.0 their work runs at a hydraulic pace (`CompPhobosRigWork.WorkPace`; the
    tipper's rate times `CompPhobosVehicleSystems.HydraulicSupply`) and stops on `HydraulicRefusal()`: a work loop starts and ends with
-   that, and a stalled lift is where S110's strain belongs. The tuning rig's S81 goes on the new Diagnose job
+   that, and S110's pump runs under that work (the owner's answer of 5 Dec 2026, rather than on a stalled lift). The tuning rig's S81 goes on the new Diagnose job
    (`JobDriver_PhobosDiagnose`), and S115 on the inspection pit, both also new in 0.73.0.
 3. **Medical machines and devices** (S83 to S98), with the one device hook.
 4. **Generic vehicle systems** (S4 to S16), and the stations (S81, S82).

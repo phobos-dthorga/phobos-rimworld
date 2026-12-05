@@ -449,7 +449,11 @@
           <li><key>Array</key><sound>PhobosVehicles_SurveyTruckArray</sound></li>
           <li><key>Dish</key><sound>PhobosVehicles_SurveyTruckDish</sound></li>
           <li><key>Find</key><sound>PhobosVehicles_SurveyTruckFind</sound></li>
+          <li><key>Hydraulics</key><sound>PhobosVehicles_HydraulicPump</sound></li>
         </sounds>
+        <!-- The pump growls under the boom swinging out or back, about as long as the boom's own sound (S110); the survey itself is the
+             console's, not the hydraulics'. -->
+        <hydraulicSetUpSeconds>4</hydraulicSetUpSeconds>
       </li>
     </modExtensions>
     <comps>

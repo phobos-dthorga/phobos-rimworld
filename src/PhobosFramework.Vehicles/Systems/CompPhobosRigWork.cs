@@ -310,6 +310,7 @@ public abstract class CompPhobosRigWork : CompPhobosSetUp, IVehicleEngineDemand
         StartMotion(true);
         ShowSetUp(true);
         VehicleWorkSounds.Play(Vehicle, "SetUp");
+        RunSetUpPump();
         RunRare();
         Tell("PhobosVehicleSystems_RigSetUp".Translate(Vehicle.LabelShort.Named("VEHICLE")), MessageTypeDefOf.SilentInput);
     }
@@ -319,6 +320,7 @@ public abstract class CompPhobosRigWork : CompPhobosSetUp, IVehicleEngineDemand
         ClearSetUp();
         StartMotion(false);
         VehicleWorkSounds.Play(Vehicle, "PackUp", "SetUp");
+        RunSetUpPump();
         Tell("PhobosVehicleSystems_RigPackedUp".Translate(Vehicle.LabelShort.Named("VEHICLE")), MessageTypeDefOf.SilentInput);
     }
 

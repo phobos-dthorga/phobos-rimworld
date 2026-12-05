@@ -8956,5 +8956,134 @@
       "cfg": 1.0,
       "prompt": "The soft, breathy rush of air being drawn fast into a large truck engine through a pipe, a gentle steady blowing with only a faint airy note in it. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds"
     }
+  },
+  "HydraulicPump1": {
+    "name": "HydraulicPump1",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/HydraulicPump/Growl1.ogg",
+    "sha256": "f7bd81e84d1f2e30c910a2313ea627d8951f486acb16229495aa91b679891117",
+    "master_sha256": "ff3c3f92c7e630db4698ffe233f74650e9ed79d81fa713755229f3bfb6568bb1",
+    "fingerprint": "2d0a0071848f26caddcd77d0dd6695ff7f73dc4cab7f8ead1af66603f378224e",
+    "date": "2026-12-05",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -30.78 LUFS",
+      "gain_db": -5.08
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -30.8,
+      "true_peak": -11.3,
+      "seconds": 9.03,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 241,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A hydraulic power unit working under load in a machine shop: a deep, smooth, steady growl of gears turning in oil, with a soft rush of oil through a hose. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "HydraulicPump2": {
+    "name": "HydraulicPump2",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/HydraulicPump/Growl2.ogg",
+    "sha256": "79217e71fa23934cc62151f22ade5c52bd2196443324fc7dd21c75b1657a621f",
+    "master_sha256": "21b7d2752552923de228a3077c80201440a2b259b2c03142fbf7224fddb2739b",
+    "fingerprint": "7723b8bbcf78dcaf411123c682567bd22cfa817bf0d0e95dd085f8202f888e52",
+    "date": "2026-12-05",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -30.78 LUFS",
+      "gain_db": -6.58
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -30.8,
+      "true_peak": -12.0,
+      "seconds": 9.23,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 242,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A hydraulic power unit working under load in a machine shop: a deep, smooth, steady growl of gears turning in oil, with a soft rush of oil through a hose. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "HydraulicPump3": {
+    "name": "HydraulicPump3",
+    "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/HydraulicPump/Growl3.ogg",
+    "sha256": "455198c164d8138a0e6f8577494dae1a0102b6d8fb1a21576c1ded37713e1354",
+    "master_sha256": "ba8a0856edfffa29e471a0f0b61a700877bcb1e7e0b6ddb5cfafcd0a04461e58",
+    "fingerprint": "d909619df0944319bd5110f5f1114ec22fdfd2e163125fd066f28793dafd6627",
+    "date": "2026-12-05",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -30.78 LUFS",
+      "gain_db": -9.58
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -30.9,
+      "true_peak": -14.9,
+      "seconds": 9.25,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 243,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A hydraulic power unit working under load in a machine shop: a deep, smooth, steady growl of gears turning in oil, with a soft rush of oil through a hose. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
   }
 }

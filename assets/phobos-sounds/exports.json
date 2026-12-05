@@ -2418,6 +2418,42 @@
       "offset_db": -9,
       "volume": 11,
       "why": "Engine machinery heard from outside, over the engine's own loop: 9 dB under the generator, below the exhaust brake, so it colours the engine rather than covering it (agent choice). The owner's pick on the Companion's Picks page, 5 Dec 2026, after night 12's whistles were turned down."
+    },
+    {
+      "name": "HydraulicPump1",
+      "use": "S110: an engine-driven hydraulic pump under load, a low growl of gears in oil (one of three, played in turn)",
+      "picked": "2026-12-05",
+      "candidate": "n24-hydraulic-pump/n24-hydraulic-pump-241.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/HydraulicPump/Growl1.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": -12,
+      "volume": 13,
+      "why": "The owner's picks on the Companion's Picks page, 5 Dec 2026: \"Use a mix of all three of these, actually! I like them all\", and on the Decisions page, quietly under every hydraulic job. Played in turn by the pump's sustainer, each whole with an overlap, so their loop seams (8 to 9 dB dips on two of them) are never heard. Reference and offset are agent choices: 9 dB under the tipper's rams, so it is a bed under the work's own sounds rather than over them."
+    },
+    {
+      "name": "HydraulicPump2",
+      "use": "S110: an engine-driven hydraulic pump under load, a low growl of gears in oil (one of three, played in turn)",
+      "picked": "2026-12-05",
+      "candidate": "n24-hydraulic-pump/n24-hydraulic-pump-242.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/HydraulicPump/Growl2.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": -12,
+      "volume": 13,
+      "why": "The owner's picks on the Companion's Picks page, 5 Dec 2026: \"Use a mix of all three of these, actually! I like them all\", and on the Decisions page, quietly under every hydraulic job. Played in turn by the pump's sustainer, each whole with an overlap, so their loop seams (8 to 9 dB dips on two of them) are never heard. Reference and offset are agent choices: 9 dB under the tipper's rams, so it is a bed under the work's own sounds rather than over them."
+    },
+    {
+      "name": "HydraulicPump3",
+      "use": "S110: an engine-driven hydraulic pump under load, a low growl of gears in oil (one of three, played in turn)",
+      "picked": "2026-12-05",
+      "candidate": "n24-hydraulic-pump/n24-hydraulic-pump-243.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosVehicles/Sounds/Phobos/Vehicles/HydraulicPump/Growl3.ogg",
+      "reference": "ChemfuelFiredGenerator_Ambience",
+      "offset_db": -12,
+      "volume": 13,
+      "why": "The owner's picks on the Companion's Picks page, 5 Dec 2026: \"Use a mix of all three of these, actually! I like them all\", and on the Decisions page, quietly under every hydraulic job. Played in turn by the pump's sustainer, each whole with an overlap, so their loop seams (8 to 9 dB dips on two of them) are never heard. Reference and offset are agent choices: 9 dB under the tipper's rams, so it is a bed under the work's own sounds rather than over them."
     }
   ]
 }
