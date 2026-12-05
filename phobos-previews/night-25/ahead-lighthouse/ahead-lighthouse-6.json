@@ -1,0 +1,21 @@
+{
+  "file": "ahead-lighthouse-6.png",
+  "sha256": "73ecb40828be951326fc51c951caf405b0305fdc0442d3b193bebf0d8671628f",
+  "date": "2026-12-05T12:21:13",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A white stone lighthouse on a black rock shore at nightfall throws a broad golden beam over the sea, a keeper with a lantern climbs the steps to its door, and a small boat steers for the harbour below. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 6,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.5
+}

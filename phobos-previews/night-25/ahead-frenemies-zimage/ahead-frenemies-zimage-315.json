@@ -1,0 +1,21 @@
+{
+  "file": "ahead-frenemies-zimage-315.png",
+  "sha256": "e5871740dce551f74f61b7e69a3894cb208c5a35573332294ca7c9c55befeade",
+  "date": "2026-12-05T11:56:43",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: Two rivals in worn coats stand nose to nose across a table in a lamplit workshop, arms crossed, trying hard not to laugh, a badly wrapped present with a big bow between them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 315,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 29.1
+}

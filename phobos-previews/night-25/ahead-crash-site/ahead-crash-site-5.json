@@ -1,0 +1,21 @@
+{
+  "file": "ahead-crash-site-5.png",
+  "sha256": "2de68dc6902ffff97e0ff498de51b7fedac369e76deb3440f15831b950752bef",
+  "date": "2026-12-05T12:06:44",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A crashed transport helicopter lies on its side in tall grass at dusk, smoke curling from it, and a rescue party with lanterns and a stretcher hurries towards a survivor who sits against a wheel and waves. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 5,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 21.2
+}

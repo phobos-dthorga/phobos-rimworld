@@ -1,0 +1,21 @@
+{
+  "file": "ahead-region-scope-6.png",
+  "sha256": "a11e1ee1b44b0d1dc7fbd169aee8e27fbdcad9e8309960d704a3dd557d26e4a1",
+  "date": "2026-12-05T12:04:27",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A person leans over a large round green glowing screen in a dark hut, its light on their face, small bright marks crossing it, while through the open door two tiny aircraft with lamps cross the dusk sky above far hills and a thin trail of smoke rises. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 6,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.6
+}

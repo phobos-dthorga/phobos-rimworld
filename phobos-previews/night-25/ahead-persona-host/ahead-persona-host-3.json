@@ -1,0 +1,21 @@
+{
+  "file": "ahead-persona-host-3.png",
+  "sha256": "67609174c91d2ce18b1b3fd61849ddc3a7b87b4a1c697cbcf39f58e85805eba4",
+  "date": "2026-12-05T12:01:44",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: An empty radio studio at night: a large dark metal sphere with one softly glowing golden eye stands on the desk where a person would sit, a microphone on a bent arm before it, a record turning beside it, warm lamplight on padded walls. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 3,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.6
+}

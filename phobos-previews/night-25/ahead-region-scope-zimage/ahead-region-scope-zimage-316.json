@@ -1,0 +1,21 @@
+{
+  "file": "ahead-region-scope-zimage-316.png",
+  "sha256": "d65ce5c11175eed520f821b1ba08c5d05daa97db9b400f0bb8120895a557de95",
+  "date": "2026-12-05T12:05:16",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: A person leans over a large round green glowing screen in a dark hut, its light on their face, small bright marks crossing it, while through the open door two tiny aircraft with lamps cross the dusk sky above far hills and a thin trail of smoke rises. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 316,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 19.8
+}

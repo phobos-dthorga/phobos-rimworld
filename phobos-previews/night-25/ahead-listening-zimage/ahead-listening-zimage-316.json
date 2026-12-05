@@ -1,0 +1,21 @@
+{
+  "file": "ahead-listening-zimage-316.png",
+  "sha256": "99a71b5c9ad65a60f96a17919a5df9e2f305c3de55abb56dab28bb7e37b7cb68",
+  "date": "2026-12-05T11:59:56",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: A dozen people of all ages sit close together on benches and cushions in a timber hall at night round one big wooden radio set with a glowing dial, all leaning in to listen, snow at the dark windows and a fire in the stove. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 316,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 19.9
+}

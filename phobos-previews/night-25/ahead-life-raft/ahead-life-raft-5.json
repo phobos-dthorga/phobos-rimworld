@@ -1,0 +1,21 @@
+{
+  "file": "ahead-life-raft-5.png",
+  "sha256": "b4e834823841dae70eef592f58c6c04c804ce5601456d92762b53c867605fdfd",
+  "date": "2026-12-05T12:19:47",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: Three survivors in an orange rubber raft on a dark rolling sea, one holding up a burning red flare, and far off the searchlight of a ship turns towards them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 5,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.5
+}

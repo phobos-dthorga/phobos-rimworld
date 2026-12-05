@@ -1,0 +1,21 @@
+{
+  "file": "ahead-harvest-supper-6.png",
+  "sha256": "39033d3f8d8e5d6bd9e8266c25ff127ac776fe01e9da4163ecd9d8cf410f6497",
+  "date": "2026-12-05T12:23:50",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A long table of planks in a barn at night, hung with lanterns, people of all ages eating and laughing over loaves, pies and jugs, a big tractor standing in the shadow behind them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 6,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.6
+}

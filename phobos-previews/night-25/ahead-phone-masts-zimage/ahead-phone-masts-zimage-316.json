@@ -1,0 +1,21 @@
+{
+  "file": "ahead-phone-masts-zimage-316.png",
+  "sha256": "5263a1f2d2c1a56e0621df5e90eff793e1b759ef9a60f937dace9d173db8d48d",
+  "date": "2026-12-05T12:15:23",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: A row of slim steel masts with three flat panels at each top marches over evening hills beside a road. In front a person in a coat leans on a truck, talking into a chunky mobile phone and laughing. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 316,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 19.9
+}

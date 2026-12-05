@@ -1,0 +1,21 @@
+{
+  "file": "ahead-salvage-tow-zimage-316.png",
+  "sha256": "a3472306e98811f3acc38cc0fc35a12f7a8f0eedbc45c0ecf03d0130e331380e",
+  "date": "2026-12-05T12:19:21",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: A sturdy tug-like workboat pulls a listing rusty cargo ship on a long taut cable through a grey choppy sea under a heavy sky with one band of amber light. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 316,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 19.6
+}

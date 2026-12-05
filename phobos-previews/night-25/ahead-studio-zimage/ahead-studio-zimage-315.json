@@ -1,0 +1,21 @@
+{
+  "file": "ahead-studio-zimage-315.png",
+  "sha256": "ebce5b4da78c7a88bf198f8bd7fe291b190cf6394ec66800f443820582884af7",
+  "date": "2026-12-05T11:58:08",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: Two people with headphones sit facing each other at a desk in a small room with padded walls, each with a large microphone on a bent arm, one laughing with their head back. A red lamp glows over the door and a round record turns on a player. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 315,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 28.6
+}

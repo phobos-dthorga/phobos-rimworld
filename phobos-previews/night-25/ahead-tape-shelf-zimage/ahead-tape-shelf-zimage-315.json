@@ -1,0 +1,21 @@
+{
+  "file": "ahead-tape-shelf-zimage-315.png",
+  "sha256": "1e26b41b11026a029476e862e209ce70b1ed1f72b28e6c683ed51160bfd6350e",
+  "date": "2026-12-05T11:53:40",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: A person in a jumper stands before a tall wooden shelf packed with hundreds of small plastic tape boxes in many muted colours, lit by a hanging lamp, with an open zip-up case full of tapes in clear sleeves in their arms, choosing one. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 315,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 26.2
+}

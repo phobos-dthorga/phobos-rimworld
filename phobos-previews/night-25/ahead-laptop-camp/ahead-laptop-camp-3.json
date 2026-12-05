@@ -1,0 +1,21 @@
+{
+  "file": "ahead-laptop-camp-3.png",
+  "sha256": "9496a3ab6f9e2e5c51a7db34489ec4e3f8d8db8bd5d912abb5aebff9517c4d12",
+  "date": "2026-12-05T12:13:02",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A traveller sits on a crate by a campfire in the hills, a thick sturdy laptop computer on their knees lighting their face, a hand-held radio joined to it by a curled wire, pack animals resting behind and a folding solar panel leaning on a pack. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 3,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 7.0
+}

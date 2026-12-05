@@ -1,0 +1,21 @@
+{
+  "file": "ahead-night-voice-6.png",
+  "sha256": "522c83e08d31999d938f911b4ed5157c9d46c1eb6116d82aea2db2e95777e7ae",
+  "date": "2026-12-05T12:00:34",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A guard in a heavy coat sits alone on a wall at three in the morning with a rifle across their knees and a small radio glowing beside them, smiling a little, a wide sleeping valley and a lit mast far off behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 6,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.7
+}

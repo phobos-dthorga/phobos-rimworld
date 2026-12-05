@@ -1,0 +1,21 @@
+{
+  "file": "ahead-weather-balloon-3.png",
+  "sha256": "afe567efa8a4aedbc9a10ac081b0e8452307993853f05d360fc91bbb532f2e8b",
+  "date": "2026-12-05T12:24:56",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: Two people on a windy hilltop at first light let go of a large pale round balloon with a small box hanging under it on a string, a little shed and a white slatted box on legs behind them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 3,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-25-scenes-ahead.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.5
+}
