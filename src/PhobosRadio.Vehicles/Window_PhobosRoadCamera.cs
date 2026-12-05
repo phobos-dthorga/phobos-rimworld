@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.VehicleSystems;
@@ -27,9 +27,8 @@ public static class RoadCameraTextures
 /// <para>Cost: while it is open, up to <see cref="MostFrames"/> paintings a second of 240 by 135 pixels or fewer (one to two thousandths of a second
 /// each on the agent's bench, outside the game); with the game paused, one. The way home is looked at every <see cref="RoadCameras.KeepTicks"/> ticks.</para>
 /// </summary>
-public sealed class Window_PhobosRoadCamera : Window
+public sealed class Window_PhobosRoadCamera : KitPanel
 {
-    const string Key = "The road camera window";
     const int FullWidth = 240, FullHeight = 135;
     const float MostFrames = 12f, LeastFrames = 4f, NoPictureFrames = 8f;
     static readonly Color Bezel = new(0.09f, 0.10f, 0.11f), BezelEdge = new(0.26f, 0.28f, 0.30f), Ink = new(0.90f, 0.95f, 0.90f), Live = new(1f, 0.28f, 0.22f);
@@ -51,20 +50,13 @@ public sealed class Window_PhobosRoadCamera : Window
     {
         this.convoy = convoy;
         this.vehicle = vehicle;
-        doCloseX = true;
-        draggable = true;
-        absorbInputAroundWindow = false;
-        closeOnClickedOutside = false;
-        preventCameraMotion = false;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(676f, 520f);
+    protected override Vector2 WantedSize => new(676f, 520f);
 
     public static void Open(VehicleCaravan convoy, VehiclePawn vehicle)
     {
-        Find.WindowStack.TryRemove(typeof(Window_PhobosRoadCamera), doCloseSound: false);
-        Find.WindowStack.Add(new Window_PhobosRoadCamera(convoy, vehicle));
+        KitWindow.Open(new Window_PhobosRoadCamera(convoy, vehicle));
     }
 
     public override void PostClose()
@@ -102,11 +94,7 @@ public sealed class Window_PhobosRoadCamera : Window
         points = view.Pixels;
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
-    }
+    protected override void DrawBody(Rect inRect, Rect whole) => Draw(inRect);
 
     void Draw(Rect inRect)
     {

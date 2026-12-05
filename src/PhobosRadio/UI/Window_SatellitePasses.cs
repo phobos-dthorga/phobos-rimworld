@@ -17,9 +17,8 @@ namespace Phobos.Radio.UI;
 /// DL10, DL11 and DL53): the pass under way or the next one, how high it climbs, and for one that carries mail what the pass carries each way.
 /// Presentation only: the figures are <see cref="SatelliteSky"/>'s, read again at most every 250 ticks.
 /// </summary>
-public class Window_SatellitePasses : Window
+public class Window_SatellitePasses : KitPanel
 {
-    const string Key = "The satellite passes window";
     const float SkyWidth = 400f, SkyHeight = 176f, SpeedsHeight = 46f, HeaderHeight = 30f, CardGap = 12f, NeverHeight = 22f;
 
     Vector2 scroll;
@@ -31,15 +30,10 @@ public class Window_SatellitePasses : Window
 
     public Window_SatellitePasses()
     {
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = false;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(760f, 700f);
+    protected override Vector2 WantedSize => new(760f, 700f);
 
     /// <summary>The button that opens it, for a satellite on the world map and for the silo.</summary>
     public static Command_Action Button() => new()
@@ -79,7 +73,8 @@ public class Window_SatellitePasses : Window
     void Add(SkyCard card)
     {
         if (card.Track != null) cards.Add(card);
-        else never.Add(card.Satellite.Label + ": " + (card.Satellite.Geostationary ? "PhobosRadioSat_PassNeverLow" : "PhobosRadioSat_PassNever").Translate(card.Place.Named("HOME")).Resolve());
+        else never.Add("PhobosRadioSat_PassNeverLine".Translate(card.Satellite.Label.Named("SATELLITE"),
+            (card.Satellite.Geostationary ? "PhobosRadioSat_PassNeverLow" : "PhobosRadioSat_PassNever").Translate(card.Place.Named("HOME")).Named("WHY")).Resolve());
     }
 
     void Sort()
@@ -90,11 +85,7 @@ public class Window_SatellitePasses : Window
         cards.AddRange(sorted);
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
-    }
+    protected override void DrawBody(Rect body, Rect whole) => Draw(whole);
 
     void Draw(Rect inRect)
     {
@@ -111,12 +102,12 @@ public class Window_SatellitePasses : Window
         }
         if (cards.Count > 1)
         {
-            if (PhobosRows.Toggle(new Rect(inRect.xMax - 300f, inRect.y + 6f, 120f, 22f), "PhobosRadioSat_SortSoonest".Translate(), !byTake, "PhobosRadioSat_SortSoonestTip".Translate()))
+            if (KitRows.Toggle(new Rect(inRect.xMax - 300f, inRect.y + 6f, 120f, 22f), "PhobosRadioSat_SortSoonest".Translate(), !byTake, "PhobosRadioSat_SortSoonestTip".Translate()))
             {
                 byTake = false;
                 Sort();
             }
-            if (PhobosRows.Toggle(new Rect(inRect.xMax - 176f, inRect.y + 6f, 140f, 22f), "PhobosRadioSat_SortMost".Translate(), byTake, "PhobosRadioSat_SortMostTip".Translate()))
+            if (KitRows.Toggle(new Rect(inRect.xMax - 176f, inRect.y + 6f, 140f, 22f), "PhobosRadioSat_SortMost".Translate(), byTake, "PhobosRadioSat_SortMostTip".Translate()))
             {
                 byTake = true;
                 Sort();
@@ -149,7 +140,7 @@ public class Window_SatellitePasses : Window
     static void Card(Rect rect, SkyCard card)
     {
         Widgets.DrawBoxSolid(rect, new Color(1f, 1f, 1f, 0.03f));
-        PhobosRows.Edge(rect, card.Satellite.Silent ? PhobosWidgets.Off : card.UpNow ? PhobosWidgets.Good : SkyArc.DownColour);
+        KitRows.Edge(rect, card.Satellite.Silent ? PhobosWidgets.Off : card.UpNow ? PhobosWidgets.Good : SkyArc.DownColour);
         float x = rect.x + 10f;
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, new Color(1f, 0.85f, 0.5f)))
         {
@@ -161,7 +152,7 @@ public class Window_SatellitePasses : Window
             : card.Track!.Always ? ("PhobosRadioSat_PillAlways".Translate().Resolve(), PhobosWidgets.Good)
             : card.UpNow ? ("PhobosRadioSat_PillNow".Translate().Resolve(), PhobosWidgets.Good)
             : ("PhobosRadioSat_PillNext".Translate(card.RisesInTicks.ToStringTicksToPeriod().Named("TIME")).Resolve(), PhobosWidgets.Caution);
-        PhobosRows.Pill(x, rect.y + (HeaderHeight - PhobosRows.PillHeight) / 2f, word, colour);
+        KitRows.Pill(x, rect.y + (HeaderHeight - KitRows.PillHeight) / 2f, word, colour);
 
         var sky = new Rect(rect.x + 8f, rect.y + HeaderHeight, SkyWidth, SkyHeight);
         SkyArc.DrawSky(sky, card);
@@ -176,10 +167,10 @@ public class Window_SatellitePasses : Window
         int at = 0;
         void Tile(string label, string value, Color colour, string? tip = null)
         {
-            PhobosRows.Tile(new Rect(rect.x + at % 2 * (wide + Gap), rect.y + at / 2 * (High + Gap), wide, High), label, value, colour, tip);
+            KitRows.Tile(new Rect(rect.x + at % 2 * (wide + Gap), rect.y + at / 2 * (High + Gap), wide, High), label, value, colour, tip);
             at++;
         }
-        Tile("PhobosRadioSat_TileHighest".Translate(), (card.Track!.Highest * Mathf.Rad2Deg).ToString("0") + "°", Color.white, "PhobosRadioSat_TileHighestTip".Translate());
+        Tile("PhobosRadioSat_TileHighest".Translate(), RadioUnits.Degrees((card.Track!.Highest * Mathf.Rad2Deg).ToString("0")), Color.white, "PhobosRadioSat_TileHighestTip".Translate());
         if (card.Track.Always) Tile("PhobosRadioSat_TileLasts".Translate(), "PhobosRadioSat_Always".Translate(), Color.white);
         else if (card.UpNow) Tile("PhobosRadioSat_TileLeft".Translate(), ((int)(card.Sets - SatelliteSky.Clock(card.Satellite))).ToStringTicksToPeriod(), PhobosWidgets.Good);
         else Tile("PhobosRadioSat_TileLasts".Translate(), ((int)(card.Sets - card.Rises)).ToStringTicksToPeriod(), Color.white);

@@ -194,11 +194,20 @@ public sealed class RadarTracks : MapComponent
     (int Version, float Km) farthest = (-1, 0f);
 
     /// <summary>The tick this home's picture is wound back to, or null for now. Only what the player looks at: never saved, and it changes nothing.</summary>
-    public int? Wound
+    public int? Wound => wound is { } tick ? Math.Max(tick, Find.TickManager.TicksGame - RewindTicks) : null;
+
+    /// <summary>Winds the picture back to <paramref name="tick"/>; a moment not yet past is now. False, changing nothing, for a moment
+    /// further back than is kept (<see cref="RewindTicks"/>).</summary>
+    public bool WindTo(int tick)
     {
-        get => wound is { } tick ? Math.Max(tick, Find.TickManager.TicksGame - RewindTicks) : null;
-        set => wound = value is { } tick && tick < Find.TickManager.TicksGame ? tick : null;
+        int now = Find.TickManager.TicksGame;
+        if (tick < now - RewindTicks) return false;
+        wound = tick < now ? tick : null;
+        return true;
     }
+
+    /// <summary>Back to now.</summary>
+    public void Live() => wound = null;
 
     /// <summary>The farthest anything was seen over the last day, so that the picture keeps one scale while it is wound.</summary>
     public float FarthestKm

@@ -1,5 +1,6 @@
 using System;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -13,9 +14,8 @@ namespace Phobos.Radio.UI;
 /// town that wants somebody to work with marked, and when the next one is. Presentation only: <see cref="JointNet"/> keeps it.
 /// <para>Cost: nothing while shut. Open, the height of each text is worked out again only when the evening or the width changes.</para>
 /// </summary>
-public class Window_ResearchNet : Window
+public class Window_ResearchNet : KitPanel
 {
-    const string Key = "The research net window";
     const float Head = 24f, Pad = 8f, IconSize = 20f;
     static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Ours = new(0.36f, 0.62f, 0.82f), Theirs = new(0.85f, 0.68f, 0.23f);
 
@@ -28,35 +28,29 @@ public class Window_ResearchNet : Window
     public Window_ResearchNet(Map home)
     {
         this.home = home;
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
         resizeable = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = false;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(760f, 640f);
+    protected override Vector2 WantedSize => new(760f, 640f);
+
+    protected override string Title => "PhobosRadioResearchNet_Title".Translate();
 
     public static void Open(Map home)
     {
-        Find.WindowStack.TryRemove(typeof(Window_ResearchNet), doCloseSound: false);
-        Find.WindowStack.Add(new Window_ResearchNet(home));
+        KitWindow.Open(new Window_ResearchNet(home));
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         if (!home.IsPlayerHome || !Find.Maps.Contains(home)) { Close(); return; }
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
+        Draw(inRect);
     }
 
     void Draw(Rect inRect)
     {
         JointNetEvening? evening = JointNet.LastAt(home);
-        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 40f, 34f), "PhobosRadioResearchNet_Title".Translate());
-        float y = inRect.y + 34f;
+        float y = inRect.y;
         string when = evening == null ? "PhobosRadioResearchNet_None".Translate().Resolve()
             : (evening.Missed ? "PhobosRadioResearchNet_LastMissed" : "PhobosRadioResearchNet_LastHeard").Translate(
                 GenDate.DateFullStringAt(evening.at, Find.WorldGrid.LongLatOf(home.Tile)).Named("DATE"), evening.listener.Named("LISTENER")).Resolve();

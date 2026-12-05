@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -17,9 +18,8 @@ namespace Phobos.Radio.UI;
 /// price in a row has a frame round it; a town that has had new stock since is faded, as its prices may no longer stand. Presentation only: <see cref="TownPrices"/> keeps them.
 /// <para>Cost: nothing while shut. Open, the rows are put together again every <see cref="ReadTicks"/> ticks or when a sheet has come, and only those on screen are drawn.</para>
 /// </summary>
-public sealed class Window_PriceList : Window
+public sealed class Window_PriceList : KitPanel
 {
-    const string Key = "The price list window";
     const int ReadTicks = 250;
     const float NameWide = 250f, TownWide = 122f, RowHigh = 34f, HeadHigh = 78f;
     static readonly Color Soft = new(0.74f, 0.77f, 0.79f), RowFill = new(1f, 1f, 1f, 0.03f);
@@ -41,28 +41,23 @@ public sealed class Window_PriceList : Window
     Window_PriceList(Map home)
     {
         this.home = home;
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
         resizeable = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = false;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(Mathf.Min(980f, Verse.UI.screenWidth - 40f), Mathf.Min(720f, Verse.UI.screenHeight - 60f));
+    protected override Vector2 WantedSize => new(980f, 720f);
+
+    protected override string Title => "PhobosRadioAsk_PriceListTitle".Translate();
 
     public static void Open(Map home)
     {
-        Find.WindowStack.TryRemove(typeof(Window_PriceList), doCloseSound: false);
-        Find.WindowStack.Add(new Window_PriceList(home));
+        KitWindow.Open(new Window_PriceList(home));
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         if (!home.IsPlayerHome || !Find.Maps.Contains(home)) { Close(); return; }
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
+        Draw(inRect);
     }
 
     // ---- Reading ----
@@ -120,8 +115,7 @@ public sealed class Window_PriceList : Window
         PhobosListBar<PriceRow> things = Bar;
         things.Refresh(rows, rowsVersion);
         IReadOnlyList<PriceRow> shown = things.Shown;
-        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 40f, 34f), "PhobosRadioAsk_PriceListTitle".Translate());
-        float y = inRect.y + 38f, x = inRect.x;
+        float y = inRect.y, x = inRect.x;
         void Side(bool which, string label, string tip)
         {
             float wide;

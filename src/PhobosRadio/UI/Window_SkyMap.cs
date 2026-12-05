@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -17,9 +18,8 @@ namespace Phobos.Radio.UI;
 /// known, the line at whatever place the mouse is over, the telescopes, and everything found. Presentation only: <see cref="SkySurvey"/> holds and decides.
 /// <para>Cost: nothing while shut. Open, the pictures (<see cref="SkyMapPicture"/>), a few hundred small boxes a frame, and one line of the sky when the mouse moves to another place.</para>
 /// </summary>
-public class Window_SkyMap : Window
+public class Window_SkyMap : KitPanel
 {
-    const string Key = "The sky map window";
     const float MapHigh = 264f, LineHigh = 168f, Gap = 8f, RowHigh = 24f;
     /// <summary>What a line is drawn over again at, for the faint things beside the bright.</summary>
     const float Closer = 25f;
@@ -39,15 +39,10 @@ public class Window_SkyMap : Window
 
     public Window_SkyMap()
     {
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = false;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(860f, 780f);
+    protected override Vector2 WantedSize => new(860f, 780f);
 
     /// <summary>The button that opens it: on a telescope in orbit and on a radio station.</summary>
     public static Command_Action Button() => new()
@@ -65,11 +60,7 @@ public class Window_SkyMap : Window
         if (Seen.Wants("radio.sky-map")) Seen.Note("radio.sky-map", null, SkySurvey.Weights.Count(weight => weight > 0f) + " strips");
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
-    }
+    protected override void DrawBody(Rect body, Rect whole) => Draw(whole);
 
     void Draw(Rect inRect)
     {
@@ -102,10 +93,10 @@ public class Window_SkyMap : Window
     static void Views(Rect rect, bool turning)
     {
         float wide = (rect.width - 8f) / 3f;
-        if (PhobosRows.Toggle(new Rect(rect.x, rect.y, wide, rect.height), "PhobosRadioSky_ViewStrength".Translate(), view == View.Strength, "PhobosRadioSky_ViewStrengthTip".Translate())) view = View.Strength;
-        if (PhobosRows.Toggle(new Rect(rect.x + wide + 4f, rect.y, wide, rect.height), "PhobosRadioSky_ViewSpeed".Translate(), view == View.Speed, "PhobosRadioSky_ViewSpeedTip".Translate())) view = View.Speed;
+        if (KitRows.Toggle(new Rect(rect.x, rect.y, wide, rect.height), "PhobosRadioSky_ViewStrength".Translate(), view == View.Strength, "PhobosRadioSky_ViewStrengthTip".Translate())) view = View.Strength;
+        if (KitRows.Toggle(new Rect(rect.x + wide + 4f, rect.y, wide, rect.height), "PhobosRadioSky_ViewSpeed".Translate(), view == View.Speed, "PhobosRadioSky_ViewSpeedTip".Translate())) view = View.Speed;
         var last = new Rect(rect.x + 2f * (wide + 4f), rect.y, wide, rect.height);
-        if (PhobosRows.Toggle(last, "PhobosRadioSky_ViewAbove".Translate(), view == View.Above, (turning ? "PhobosRadioSky_ViewAboveTip" : "PhobosRadioSky_ViewAboveNot").Translate()) && turning) view = View.Above;
+        if (KitRows.Toggle(last, "PhobosRadioSky_ViewAbove".Translate(), view == View.Above, (turning ? "PhobosRadioSky_ViewAboveTip" : "PhobosRadioSky_ViewAboveNot").Translate()) && turning) view = View.Above;
         if (!turning) Widgets.DrawBoxSolid(last, new Color(0f, 0f, 0f, 0.45f));
     }
 
@@ -190,7 +181,7 @@ public class Window_SkyMap : Window
         var side = new Rect(picture.xMax + 16f, rect.y + 10f, rect.xMax - picture.xMax - 28f, rect.height - 20f);
         const float High = 42f;
         float wide = (side.width - 8f) / 2f;
-        void Tile(int at, string label, string value, string tip) => PhobosRows.Tile(new Rect(side.x + at % 2 * (wide + 8f), side.y + at / 2 * (High + 8f), wide, High), label, value, Color.white, tip);
+        void Tile(int at, string label, string value, string tip) => KitRows.Tile(new Rect(side.x + at % 2 * (wide + 8f), side.y + at / 2 * (High + 8f), wide, High), label, value, Color.white, tip);
         Tile(0, "PhobosRadioSky_TileArms".Translate(), galaxy.Arms.ToString(), "PhobosRadioSky_TileArmsTip".Translate(galaxy.PitchDegrees.ToString("0").Named("DEGREES")));
         Tile(1, "PhobosRadioSky_TileFar".Translate(), "PhobosRadioSky_LightYears".Translate(SkySurvey.LightYears(galaxy.OurKpc).Named("FAR")).Resolve(), "PhobosRadioSky_TileFarTip".Translate());
         Tile(2, "PhobosRadioSky_TileSpeed".Translate(), "PhobosRadioSky_Kms".Translate(galaxy.OurSpeedKms.ToString("0").Named("SPEED")).Resolve(), "PhobosRadioSky_TileSpeedTip".Translate());
@@ -285,14 +276,14 @@ public class Window_SkyMap : Window
 
     static void Telescopes(Rect rect)
     {
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioSky_Telescopes".Translate());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioSky_Telescopes".Translate());
         int heard = 0;
         foreach (float weight in SkySurvey.Weights)
             if (weight > 0f) heard++;
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, Color.white))
             Widgets.Label(new Rect(rect.x + 6f, y, rect.width - 12f, 22f), "PhobosRadioSky_Progress".Translate(heard.Named("DONE"), SkySurveyRule.Rows.Named("ALL")).Resolve());
         y += 22f;
-        PhobosRows.ThinBar(new Rect(rect.x + 6f, y, rect.width - 12f, 5f), heard / (float)SkySurveyRule.Rows, Ink);
+        KitRows.ThinBar(new Rect(rect.x + 6f, y, rect.width - 12f, 5f), heard / (float)SkySurveyRule.Rows, Ink);
         y += 12f;
         using var block = new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft);
         void Say(string text)
@@ -314,7 +305,7 @@ public class Window_SkyMap : Window
     void Findings(Rect rect)
     {
         IReadOnlyList<SkyFinding> findings = SkySurvey.Findings;
-        float top = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioSky_Findings".Translate(), findings.Count == 0 ? null : findings.Count.ToString());
+        float top = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioSky_Findings".Translate(), findings.Count == 0 ? null : findings.Count.ToString());
         var body = new Rect(0f, top, rect.width, rect.height - top);
         if (findings.Count == 0)
         {

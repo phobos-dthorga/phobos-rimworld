@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -16,9 +17,8 @@ namespace Phobos.Radio.UI;
 /// Presentation only: <see cref="JointPapers"/> does it.
 /// <para>Cost: nothing while shut. Open, the home's papers are looked up every 60 ticks, and after each button.</para>
 /// </summary>
-public class Window_PapersAndFolders : Window
+public class Window_PapersAndFolders : KitPanel
 {
-    const string Key = "The papers and folders window";
     const int ReadTicks = 60;
     const float RowHeight = 42f, PlaceHeight = 24f, FolderHeight = 32f, Gap = 12f, ButtonHeight = 32f;
     static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Manila = new(0.85f, 0.72f, 0.45f);
@@ -43,21 +43,17 @@ public class Window_PapersAndFolders : Window
         this.home = home;
         folder = from as PaperFolder ?? from?.ParentHolder as PaperFolder;
         if (from is JointPaper paper && folder == null) ticked.Add(paper);
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
-        closeOnClickedOutside = false;
-        absorbInputAroundWindow = false;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(980f, 700f);
+    protected override Vector2 WantedSize => new(980f, 700f);
+
+    protected override string Title => "PhobosRadioPapers_Title".Translate();
 
     /// <summary>Opens it, with the book it was asked for from: a folder chosen, or a paper ticked.</summary>
     public static void Open(Map home, Book? from = null)
     {
-        Find.WindowStack.TryRemove(typeof(Window_PapersAndFolders), doCloseSound: false);
-        Find.WindowStack.Add(new Window_PapersAndFolders(home, from));
+        KitWindow.Open(new Window_PapersAndFolders(home, from));
     }
 
     void Read()
@@ -116,20 +112,18 @@ public class Window_PapersAndFolders : Window
         if (ticked.Count > 0) ticked.RemoveWhere(paper => !list.Shown.Any(row => row.Paper == paper));
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         if (!Find.Maps.Contains(home)) { Close(); return; }
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
+        Draw(inRect);
     }
 
     void Draw(Rect inRect)
     {
         int now = Find.TickManager.TicksGame;
         if (now - readTick >= ReadTicks || now < readTick) Read();
-        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "PhobosRadioPapers_Title".Translate());
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(inRect.x, inRect.y + 34f, inRect.width, 36f), "PhobosRadioPapers_Intro".Translate());
-        var body = new Rect(inRect.x, inRect.y + 74f, inRect.width, inRect.height - 74f - CloseButSize.y - 8f);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 36f), "PhobosRadioPapers_Intro".Translate());
+        var body = new Rect(inRect.x, inRect.y + 40f, inRect.width, inRect.height - 40f - CloseButSize.y - 8f);
         float left = Mathf.Floor(body.width * 0.54f);
         bool changed = Papers(new Rect(body.x, body.y, left, body.height));
         changed |= Folders(new Rect(body.x + left + Gap, body.y, body.width - left - Gap, body.height));

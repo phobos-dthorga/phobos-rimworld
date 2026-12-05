@@ -28,7 +28,6 @@ public class ITab_RadioLog : StationTab
     internal const float CardWidth = 268f;
     internal const float CardHeight = 184f;
     private const float Gap = 8f;
-    private const string GuardKey = "The radio's Log tab";
 
     private static readonly Color Gilt = new(0.85f, 0.68f, 0.23f);
     private static readonly Color GiltFill = new(0.16f, 0.14f, 0.08f);
@@ -41,11 +40,9 @@ public class ITab_RadioLog : StationTab
 
     public ITab_RadioLog() : base(520f, "PhobosRadioLog_Tab") { }
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect outer)
     {
         if (SelThing is not { Spawned: true } station || station.TryGetComp<CompRadio>() is not { } radio) return;
-        if (UiGuard.Resting(GuardKey)) return;
-        var outer = new Rect(0f, 0f, size.x, size.y).ContractedBy(10f);
         float width = outer.width - 16f;
         Widgets.BeginScrollView(outer, ref scroll, new Rect(0f, 0f, width, viewHeight));
         try
@@ -64,7 +61,6 @@ public class ITab_RadioLog : StationTab
                 goTo = null;
             }
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
         finally
         {
             Widgets.EndScrollView();

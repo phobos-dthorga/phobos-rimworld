@@ -130,9 +130,9 @@ public static class LinkText
     public static string Db(double value, bool level)
     {
         double rounded = System.Math.Round(value, 1);
-        if (level) return (rounded == 0 ? 0.0 : rounded).ToString("0.0") + " dBm";
-        if (System.Math.Abs(rounded) < 0.05) return "0.0 dB";
-        return (rounded > 0 ? "+" : "") + rounded.ToString("0.0") + " dB";
+        if (level) return RadioUnits.Dbm((rounded == 0 ? 0.0 : rounded).ToString("0.0"));
+        if (System.Math.Abs(rounded) < 0.05) return RadioUnits.Db(0.0.ToString("0.0"));
+        return RadioUnits.Db((rounded > 0 ? "+" : "") + rounded.ToString("0.0"));
     }
 
     public static string Describe(LinkEvaluation? link, DisplayMode mode)

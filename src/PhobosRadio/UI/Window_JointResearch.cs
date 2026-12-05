@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -18,9 +19,8 @@ namespace Phobos.Radio.UI;
 /// <para>Cost: nothing while shut. Open, what it shows is read again every 60 ticks; the towns, the projects and what the chosen one would gain every game hour, or
 /// when something is chosen.</para>
 /// </summary>
-public class Window_JointResearch : Window
+public class Window_JointResearch : KitPanel
 {
-    const string Key = "The joint research window";
     const int ReadTicks = 60, ListTicks = 2500;
     const float TownsWidth = 270f, TownHeight = 46f, ProjectHeight = 30f, LettersWidth = 230f, LetterHeight = 38f, Gap = 10f;
     static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Paper = new(0.925f, 0.89f, 0.80f), Ink = new(0.15f, 0.13f, 0.11f);
@@ -54,20 +54,14 @@ public class Window_JointResearch : Window
         this.home = home;
         this.town = town;
         this.project = project;
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = false;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(980f, 760f);
+    protected override Vector2 WantedSize => new(980f, 760f);
 
     public static void Open(Map home, Settlement? town, ResearchProjectDef? project = null)
     {
-        Find.WindowStack.TryRemove(typeof(Window_JointResearch), doCloseSound: false);
-        Find.WindowStack.Add(new Window_JointResearch(home, town, project));
+        KitWindow.Open(new Window_JointResearch(home, town, project));
     }
 
     /// <summary>A station's own button, for a home that has no mail yet (Radio 0.168.0).</summary>
@@ -173,13 +167,13 @@ public class Window_JointResearch : Window
         Read();
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override void DrawBody(Rect body, Rect whole)
     {
         if (!home.IsPlayerHome || !Find.Maps.Contains(home)) { Close(); return; }
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
+        Draw(whole);
     }
 
+    /// <summary>Its title line also holds the papers and research net buttons, so it draws it itself.</summary>
     void Draw(Rect inRect)
     {
         int now = Find.TickManager.TicksGame;
@@ -318,7 +312,7 @@ public class Window_JointResearch : Window
             {
                 JointAsks.Refuse(with);
                 ReadAll();
-            }));
+            }, destructive: true));
         }
         if (offered)
         {
@@ -527,7 +521,7 @@ public class Window_JointResearch : Window
                 {
                     JointJourneys.CallOff(with);
                     ReadAll();
-                }));
+                }, destructive: true));
         }
         else
         {
@@ -542,7 +536,7 @@ public class Window_JointResearch : Window
             {
                 JointResearch.LetGo(with);
                 ReadAll();
-            }));
+            }, destructive: true));
         Widgets.EndGroup();
     }
 

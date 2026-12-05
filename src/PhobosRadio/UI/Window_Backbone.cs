@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -17,9 +18,8 @@ namespace Phobos.Radio.UI;
 /// side view, its speed each way now and in heavy rain), a free dish's choice of places, and every place the links join this one to.
 /// Presentation only: <see cref="Backbone"/> decides. Read again when a link changes, and at most every 250 ticks.
 /// </summary>
-public class Window_Backbone : Window
+public class Window_Backbone : KitPanel
 {
-    const string Key = "The microwave links window";
     const float HeaderHeight = 30f, TileHeight = 40f, Gap = 4f, CardGap = 12f, ButtonHeight = 28f, FreeHeight = 40f, JoinedHeight = 30f, NoteHeight = 22f;
 
     readonly WorldObject place;
@@ -33,28 +33,22 @@ public class Window_Backbone : Window
     Window_Backbone(WorldObject place)
     {
         this.place = place;
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
-        closeOnClickedOutside = false;
-        absorbInputAroundWindow = false;
-        forcePause = false;
-        preventCameraMotion = false;
     }
 
-    public override Vector2 InitialSize => new(760f, 700f);
+    protected override Vector2 WantedSize => new(760f, 700f);
+
+    protected override string Title => "PhobosRadioMw_Title".Translate(place.LabelCap.Named("PLACE"));
 
     public static void Open(WorldObject place)
     {
-        Find.WindowStack.TryRemove(typeof(Window_Backbone), doCloseSound: false);
-        Find.WindowStack.Add(new Window_Backbone(place));
+        KitWindow.Open(new Window_Backbone(place));
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         if (place.Destroyed) { Close(); return; }
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
+        Draw(inRect);
     }
 
     void Read()
@@ -79,10 +73,7 @@ public class Window_Backbone : Window
     void Draw(Rect inRect)
     {
         Read();
-        Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 40f, 34f), "PhobosRadioMw_Title".Translate(place.LabelCap.Named("PLACE")));
-        Text.Font = GameFont.Small;
-        var body = new Rect(inRect.x, inRect.y + 40f, inRect.width, inRect.height - 40f - CloseButSize.y - 8f);
+        var body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - CloseButSize.y - 8f);
         var view = new Rect(0f, 0f, body.width - 16f, viewHeight);
         Widgets.BeginScrollView(body, ref scroll, view);
         float y = PhobosRows.SectionBar(0f, view.width, BackboneTextures.Dish, "PhobosRadioMw_SectionDishes".Translate(), dishes.Count.ToString());

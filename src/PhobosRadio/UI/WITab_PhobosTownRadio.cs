@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -17,44 +18,42 @@ namespace Phobos.Radio.UI;
 /// <see cref="TownSavings"/>' and <see cref="TownHappenings"/>'. Added at start-up to every kind of settlement, other mods' as well as the game's.
 /// <para>Cost: nothing unless the tab is open; then a look at the town's parts and the caravans each frame, and the rows as <see cref="TownRadios.CardOf"/> keeps them.</para>
 /// </summary>
-public class WITab_PhobosTownRadio : WITab
+public class WITab_PhobosTownRadio : KitWorldTab
 {
-    const float Pad = 14f, Row = 26f, Button = 30f, Gap = 8f, StateWidth = 150f, LeftWidth = 402f, RightWidth = 360f, Between = 20f, YearWidth = 52f;
+    const float Row = 26f, Button = 30f, Gap = 8f, StateWidth = 150f, LeftWidth = 402f, RightWidth = 360f, Between = 20f, YearWidth = 52f;
 
-    public WITab_PhobosTownRadio()
-    {
-        size = new Vector2(Pad * 2f + LeftWidth + Between + RightWidth, 380f);
-        labelKey = "PhobosRadioTown_Tab";
-    }
+    public WITab_PhobosTownRadio() => labelKey = "PhobosRadioTown_Tab";
+
+    protected override float Width => KitTab.Margin * 2f + LeftWidth + Between + RightWidth;
 
     Settlement? Town => SelObject is Settlement { Faction.IsPlayer: false } town && TownKinds.Of(town) != null ? town : null;
 
     public override bool IsVisible => Town != null;
 
-    protected override void UpdateSize()
+    protected override float WantedHeight
     {
-        base.UpdateSize();
-        if (Town is not { } town) return;
-        Text.Font = GameFont.Small;
-        TownRadios.Card card = TownRadios.CardOf(town);
+        get
+        {
+            if (Town is not { } town) return 380f;
+            using var small = new TextBlock(GameFont.Small);
+            TownRadios.Card card = TownRadios.CardOf(town);
         float left = 34f + Text.CalcHeight(About(town), LeftWidth) + Gap + Text.CalcHeight(Hint(town), LeftWidth);
-        if (SettlementRadios.KitOf(town) != null) left += card.Parts.Count * Row + Gap;
-        if (!card.State.NullOrEmpty()) left += Text.CalcHeight(card.State, LeftWidth) + Gap;
-        if (Buttons(town)) left += Button + Gap;
-        float right = 34f + Text.CalcHeight(PastHint(card), RightWidth);
-        foreach ((int _, string words) in card.Past) right += Text.CalcHeight(words, RightWidth - YearWidth) + Gap;
-        size.y = Pad * 2f + Mathf.Max(left, right) + TownYearsView.HeightFor(town);
+            if (SettlementRadios.KitOf(town) != null) left += card.Parts.Count * Row + Gap;
+            if (!card.State.NullOrEmpty()) left += Text.CalcHeight(card.State, LeftWidth) + Gap;
+            if (Buttons(town)) left += Button + Gap;
+            float right = 34f + Text.CalcHeight(PastHint(card), RightWidth);
+            foreach ((int _, string words) in card.Past) right += Text.CalcHeight(words, RightWidth - YearWidth) + Gap;
+            return KitTab.Margin * 2f + Mathf.Max(left, right) + TownYearsView.HeightFor(town);
+        }
     }
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect rect)
     {
         if (Town is not { } town) return;
         // What happened to it over the years goes right across, below both halves (Radio 0.214.0).
         float years = TownYearsView.HeightFor(town);
-        var area = new Rect(Pad, Pad, LeftWidth, size.y - Pad * 2f - years);
-        Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(area.x, area.y, area.width, 32f), town.LabelCap.Truncate(area.width));
-        Text.Font = GameFont.Small;
+        var area = new Rect(rect.x, rect.y, LeftWidth, rect.height - years);
+        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(area.x, area.y, area.width, 32f), town.LabelCap.Truncate(area.width));
         float y = area.y + 34f;
         Paragraph(About(town), area, ref y);
         y += Gap;
@@ -64,18 +63,13 @@ public class WITab_PhobosTownRadio : WITab
             for (int i = 0; i < parts.Count; i++)
             {
                 var row = new Rect(area.x, y, area.width, Row);
-                if (i % 2 == 1) Widgets.DrawLightHighlight(row);
-                Widgets.DrawHighlightIfMouseover(row);
+                KitRows.Row(row, i);
                 TooltipHandler.TipRegion(row, parts[i].Part.description);
-                Text.Anchor = TextAnchor.MiddleLeft;
                 // Radio 0.213.0 (docs/development/history-views.md, HV6): a dot where a row says something else than when the player last had this tab open.
                 WhatIsNew.Mark(new Vector2(row.x - WhatIsNew.Size / 2f - 1f, row.center.y), row, ViewOf(town), parts[i].Part.defName, TextOf(parts[i].Known));
-                Widgets.Label(new Rect(row.x + 4f, row.y, row.width - StateWidth - 4f, row.height), parts[i].Part.LabelCap);
-                Text.Anchor = TextAnchor.MiddleRight;
-                GUI.color = ColourOf(parts[i].Known);
-                Widgets.Label(new Rect(row.xMax - StateWidth, row.y, StateWidth - 4f, row.height), TextOf(parts[i].Known));
-                GUI.color = Color.white;
-                Text.Anchor = TextAnchor.UpperLeft;
+                using (new TextBlock(TextAnchor.MiddleLeft)) Widgets.Label(new Rect(row.x + 4f, row.y, row.width - StateWidth - 4f, row.height), parts[i].Part.LabelCap);
+                using (new TextBlock(GameFont.Small, TextAnchor.MiddleRight, ColourOf(parts[i].Known)))
+                    Widgets.Label(new Rect(row.xMax - StateWidth, row.y, StateWidth - 4f, row.height), TextOf(parts[i].Known));
                 y += Row;
             }
             y += Gap;
@@ -92,11 +86,9 @@ public class WITab_PhobosTownRadio : WITab
             DrawButtons(town, new Rect(area.x, y, area.width, Button));
             y += Button + Gap;
         }
-        GUI.color = ColoredText.SubtleGrayColor;
-        Paragraph(Hint(town), area, ref y);
-        GUI.color = Color.white;
+        using (new TextBlock(KitColours.Quiet)) Paragraph(Hint(town), area, ref y);
         DrawPast(town, TownRadios.CardOf(town), new Rect(area.xMax + Between, area.y, RightWidth, area.height));
-        if (years > 0f) TownYearsView.Draw(town, new Rect(Pad, area.yMax, size.x - Pad * 2f, years));
+        if (years > 0f) TownYearsView.Draw(town, new Rect(rect.x, area.yMax, rect.width, years));
     }
 
     // ---- What the player may do (Radio 0.208.0) ----
@@ -122,11 +114,10 @@ public class WITab_PhobosTownRadio : WITab
         if (!mend) return;
         (Caravan? _, Pawn? who, string? refused) = TownHappenings.MendingIn(town);
         TooltipHandler.TipRegion(row, refused ?? "PhobosRadioTown_MendTip".Translate(PhobosTownRadioRulesDef.Only.mendComponents.Named("COUNT"), PhobosTownRadioRulesDef.Only.mendGoodwill.Named("GOODWILL")).Resolve());
-        GUI.color = refused == null ? Color.white : ColoredText.SubtleGrayColor;
         string label = who == null ? "PhobosRadioTown_Mend".Translate().Resolve() : "PhobosRadioTown_MendWho".Translate(who.LabelShort.Named("COLONIST")).Resolve();
         // Pressed all the same, it says why not.
-        if (Widgets.ButtonText(row, label.Truncate(row.width - 8f))) TownHappenings.Mend(town);
-        GUI.color = Color.white;
+        using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
+            if (Widgets.ButtonText(row, label.Truncate(row.width - 8f))) TownHappenings.Mend(town);
     }
 
     static string ViewOf(Settlement town) => "town:" + town.ID;
@@ -134,23 +125,17 @@ public class WITab_PhobosTownRadio : WITab
     static void DrawPast(Settlement town, TownRadios.Card card, Rect area)
     {
         Widgets.DrawLineVertical(area.x - Between / 2f, area.y, area.height);
-        Text.Anchor = TextAnchor.LowerLeft;
         // Clear of the tab's own close button.
-        Widgets.Label(new Rect(area.x, area.y, area.width - 24f, 28f), "PhobosRadioTown_PastTitle".Translate());
-        Text.Anchor = TextAnchor.UpperLeft;
+        using (new TextBlock(TextAnchor.LowerLeft)) Widgets.Label(new Rect(area.x, area.y, area.width - 24f, 28f), "PhobosRadioTown_PastTitle".Translate());
         float y = area.y + 34f;
         foreach ((int year, string words) in card.Past)
         {
-            GUI.color = ColoredText.DateTimeColor;
-            Widgets.Label(new Rect(area.x, y, YearWidth, Row), year.ToString());
-            GUI.color = Color.white;
+            using (new TextBlock(ColoredText.DateTimeColor)) Widgets.Label(new Rect(area.x, y, YearWidth, Row), year.ToString());
             WhatIsNew.Mark(new Vector2(area.x - WhatIsNew.Size / 2f - 1f, y + 11f), new Rect(area.x, y, YearWidth, Row), ViewOf(town), "past" + year + "." + GenText.StableStringHash(words), year.ToString());
             Paragraph(words, new Rect(area.x + YearWidth, area.y, area.width - YearWidth, area.height), ref y);
             y += Gap;
         }
-        GUI.color = ColoredText.SubtleGrayColor;
-        Paragraph(PastHint(card), area, ref y);
-        GUI.color = Color.white;
+        using (new TextBlock(KitColours.Quiet)) Paragraph(PastHint(card), area, ref y);
     }
 
     static string PastHint(TownRadios.Card card) =>

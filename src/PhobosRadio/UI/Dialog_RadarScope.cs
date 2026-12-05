@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Services;
 using RimWorld;
 using UnityEngine;
@@ -17,11 +18,11 @@ namespace Phobos.Radio.UI;
 /// a strip of the last fifteen days below. The world map shows the same moment while this is open.</para>
 /// <para>Cost: nothing while closed. Open, it asks the picture for its contacts, which works them out at most every 30 ticks, and the trails with them.</para>
 /// </summary>
-public class Dialog_RadarScope : Window
+public class Dialog_RadarScope : KitPanel
 {
     private const float SweepDegreesPerSecond = 90f;
     private const float LargestScope = 460f, SideWidth = 330f;
-    private const float TitleHeight = 36f, ButtonsHeight = 34f, WindHeight = 28f, StripHeight = 146f, Gap = 8f;
+    private const float ButtonsHeight = 34f, WindHeight = 28f, StripHeight = 146f, Gap = 8f;
 
     /// <summary>How much of the past goes by in a second of real time while it plays (authored).</summary>
     private const float PlayTicksPerSecond = GenDate.TicksPerHour;
@@ -52,25 +53,21 @@ public class Dialog_RadarScope : Window
     {
         this.map = map;
         strip = new RadarStrip(map);
-        doCloseX = true;
-        draggable = true;
-        forcePause = false;
-        absorbInputAroundWindow = false;
-        preventCameraMotion = false;
-        closeOnClickedOutside = false;
     }
 
     /// <summary>All of it, or as much as the screen has room for: the scope itself gives way.</summary>
-    public override Vector2 InitialSize => new(LargestScope + SideWidth, Mathf.Min(Verse.UI.screenHeight - 40f, Margin * 2f + TitleHeight + ButtonsHeight + LargestScope + Gap + WindHeight + Gap + StripHeight));
+    protected override Vector2 WantedSize => new(LargestScope + SideWidth, Margin * 2f + KitText.TitleHeight + KitText.TitleGap + ButtonsHeight + LargestScope + Gap + WindHeight + Gap + StripHeight);
+
+    protected override string? Title => Find.Maps.Contains(map) ? "PhobosRadar_ScopeTitle".Translate(map.Parent.LabelCap.Named("COLONY")).Resolve() : null;
 
     /// <summary>The world map shows now again once nobody looks at the scope.</summary>
     public override void PostClose()
     {
         base.PostClose();
-        if (map != null && Find.Maps.Contains(map) && RadarTracks.Of(map) is { } tracks) tracks.Wound = null;
+        if (map != null && Find.Maps.Contains(map) && RadarTracks.Of(map) is { } tracks) tracks.Live();
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         if (map == null || !Find.Maps.Contains(map))
         {
@@ -80,12 +77,8 @@ public class Dialog_RadarScope : Window
         var picture = MapComponent_PhobosRadar.For(map);
         RadarTracks? tracks = RadarTracks.Of(map);
         int? then = overColony ? null : tracks?.Wound;
-        Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 30f, 32f), "PhobosRadar_ScopeTitle".Translate(map.Parent.LabelCap.Named("COLONY")));
-        Text.Font = GameFont.Small;
-
-        float size = Mathf.Min(LargestScope, inRect.height - TitleHeight - ButtonsHeight - Gap - WindHeight - Gap - StripHeight);
-        Rect buttons = new(inRect.x, inRect.y + TitleHeight, size, 28f);
+        float size = Mathf.Min(LargestScope, inRect.height - ButtonsHeight - Gap - WindHeight - Gap - StripHeight);
+        Rect buttons = new(inRect.x, inRect.y, size, 28f);
         if (Widgets.ButtonText(buttons.LeftHalf().ContractedBy(2f, 0f), "PhobosRadar_ScaleSky".Translate(), active: overColony)) overColony = false;
         if (Widgets.ButtonText(buttons.RightHalf().ContractedBy(2f, 0f), "PhobosRadar_ScaleColony".Translate(), active: !overColony)) overColony = true;
 
@@ -100,9 +93,7 @@ public class Dialog_RadarScope : Window
         Rect wind = new(inRect.x, scope.yMax + Gap, inRect.width, WindHeight);
         if (overColony)
         {
-            GUI.color = ColoredText.SubtleGrayColor;
-            Widgets.Label(wind, "PhobosRadar_WindSkyOnly".Translate());
-            GUI.color = Color.white;
+            using (new TextBlock(KitColours.Quiet)) Widgets.Label(wind, "PhobosRadar_WindSkyOnly".Translate());
         }
         else DrawWind(wind, tracks, then);
         if (strip.Draw(new Rect(inRect.x, wind.yMax + Gap, inRect.width, inRect.yMax - wind.yMax - Gap), tracks) is { } clicked) WindTo(tracks, clicked);
@@ -113,13 +104,12 @@ public class Dialog_RadarScope : Window
     private void WindTo(RadarTracks tracks, int tick)
     {
         playing = false;
-        if (tick < Find.TickManager.TicksGame - RadarTracks.RewindTicks)
+        if (!tracks.WindTo(tick))
         {
             Messages.Message("PhobosRadar_WindTooFar".Translate(), MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
         overColony = false;
-        tracks.Wound = tick;
         if (Seen.Wants("radio.radar-rewind")) Seen.Note("radio.radar-rewind", null, Ago(tick));
     }
 
@@ -134,7 +124,8 @@ public class Dialog_RadarScope : Window
         if (playing && Event.current.type == EventType.Repaint)
         {
             played += Time.deltaTime * PlayTicksPerSecond;
-            tracks.Wound = at += (int)played;
+            at += (int)played;
+            tracks.WindTo(at);
             played -= (int)played;
         }
         if (Widgets.ButtonText(new Rect(row.x, row.y, step, row.height), "PhobosRadar_WindBack".Translate())) WindTo(tracks, Mathf.Max(at - GenDate.TicksPerHour, now - RadarTracks.RewindTicks));
@@ -153,7 +144,7 @@ public class Dialog_RadarScope : Window
         if (Widgets.ButtonImage(live, TexButton.SpeedButtonTextures[3]))
         {
             playing = false;
-            tracks.Wound = null;
+            tracks.Live();
         }
         Rect slide = new(row.x + step + 6f, row.y, onward.x - row.x - step - 12f, row.height);
         TooltipHandler.TipRegion(slide, "PhobosRadar_WindTip".Translate());
@@ -161,7 +152,7 @@ public class Dialog_RadarScope : Window
         float to = Widgets.HorizontalSlider(slide, hours, least, 0f, middleAlignment: false, then is { } tick ? "PhobosRadar_WindAgo".Translate(Ago(tick).Named("TIME")).Resolve() : "PhobosRadar_WindLive".Translate().Resolve(), null, null, 0.1f);
         if (Mathf.Abs(to - hours) < 0.06f) return;
         playing = false;
-        if (to > -0.05f) tracks.Wound = null;
+        if (to > -0.05f) tracks.Live();
         else WindTo(tracks, now + Mathf.RoundToInt(to * GenDate.TicksPerHour));
     }
 
@@ -194,7 +185,7 @@ public class Dialog_RadarScope : Window
         for (int i = 1; i <= 4; i++)
         {
             float km = maxKm * i / 4f;
-            Widgets.Label(new Rect(centre.x + 3f, centre.y - radius * i / 4f, 80f, 18f), km < 1f ? (km * 1000f).ToString("0") + " m" : km.ToString("0") + " km");
+            Widgets.Label(new Rect(centre.x + 3f, centre.y - radius * i / 4f, 80f, 18f), RadioUnits.Distance(km * 1000.0));
         }
         Widgets.Label(new Rect(centre.x - 6f, rect.y + 2f, 20f, 18f), "PhobosRadar_North".Translate());
         GUI.color = Color.white;
@@ -357,7 +348,7 @@ public class Dialog_RadarScope : Window
     /// <summary>Ticks as minutes of the game's day.</summary>
     private static int Minutes(int ticks) => Mathf.RoundToInt(ticks * 60f / GenDate.TicksPerHour);
 
-    private static string Distance(double metres) => metres < 1000.0 ? metres.ToString("0") + " m" : (metres / 1000.0).ToString("0") + " km";
+    private static string Distance(double metres) => RadioUnits.Distance(metres);
 
     /// <summary>A screen direction for a bearing: north up, clockwise.</summary>
     private static Vector2 Direction(float bearing)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
@@ -22,11 +23,10 @@ namespace Phobos.Radio.UI;
 /// <para>Cost: nothing while shut. Open, what it shows is read again every <see cref="ReadTicks"/> ticks or when something has changed (the towns every game hour), the rest is
 /// drawing: the map (<see cref="MailMap"/>), the rows on screen and one letter (<see cref="MailPaper"/>).</para>
 /// </summary>
-public sealed partial class Window_RadioMail : Window
+public sealed partial class Window_RadioMail : KitPanel
 {
     enum Pane { Inbox, UnderWay, Write, Ask, Senders, Places }
 
-    const string Key = "The mail window";
     const int ReadTicks = 60, KindsTicks = 250, TownsTicks = 2500;
     const float TitleHigh = 36f, TabsHigh = 28f, Gap = 8f;
 
@@ -55,14 +55,9 @@ public sealed partial class Window_RadioMail : Window
         this.home = home;
         isOpen = message => selected != null && message.id == selected.id;
         isChosen = row => row.Town == place;
-        doCloseX = true;
-        draggable = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = false;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(Mathf.Min(1200f, Verse.UI.screenWidth - 30f), Mathf.Min(940f, Verse.UI.screenHeight - 50f));
+    protected override Vector2 WantedSize => new(1200f, 940f);
 
     /// <summary>The station's button.</summary>
     public static Command_Action Button(Map home) => new()
@@ -222,11 +217,10 @@ public sealed partial class Window_RadioMail : Window
 
     // ---- Drawing ----
 
-    public override void DoWindowContents(Rect inRect)
+    protected override void DrawBody(Rect body, Rect whole)
     {
         if (!home.IsPlayerHome || !Find.Maps.Contains(home)) { Close(); return; }
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
+        Draw(whole);
     }
 
     void Draw(Rect inRect)

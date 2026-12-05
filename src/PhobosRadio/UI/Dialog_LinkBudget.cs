@@ -1,5 +1,5 @@
 using System;
-using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Services;
 using UnityEngine;
 using Verse;
@@ -12,9 +12,8 @@ namespace Phobos.Radio.UI;
 /// Nov 2026: "needs similar treatment" to the station Log tab), and Plain, Operator and Engineer are a set of toggles in place of Show more
 /// and Show less.
 /// </summary>
-public class Dialog_LinkBudget : Window
+public class Dialog_LinkBudget : KitPanel
 {
-    private const float ToggleWidth = 96f;
     private const float ButtonHeight = 32f;
 
     private readonly string title;
@@ -28,25 +27,17 @@ public class Dialog_LinkBudget : Window
         this.title = title;
         this.link = link;
         depth = RadioMod.Settings.displayMode;
-        doCloseX = true;
-        draggable = true;
-        forcePause = false;
-        absorbInputAroundWindow = false;
-        closeOnClickedOutside = false;
-        preventCameraMotion = false;
     }
 
     /// <summary>Wide enough for Engineer's two step charts and two tables side by side; the sheet below the charts scrolls.</summary>
-    public override Vector2 InitialSize => new(660f, 480f + PathProfile.Height + BudgetSteps.Height + 20f);
+    protected override Vector2 WantedSize => new(660f, 480f + PathProfile.Height + BudgetSteps.Height + 20f);
 
-    public override void DoWindowContents(Rect inRect)
+    protected override string Title => title;
+
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
-        Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(0f, 0f, inRect.width - 40f, 36f), title);
-        Text.Font = GameFont.Small;
-
         var current = link();
-        var top = 40f;
+        var top = inRect.y;
         // The side view of the path (Radio 0.3.0); its station's map is the map the path crosses.
         if (current != null && current.B.Thing.MapHeld is { } map)
         {
@@ -60,7 +51,7 @@ public class Dialog_LinkBudget : Window
             top += BudgetSteps.Height + 10f;
         }
 
-        var body = new Rect(0f, top, inRect.width, inRect.height - top - ButtonHeight - 8f);
+        var body = new Rect(0f, top, inRect.width, inRect.yMax - top - ButtonHeight - 8f);
         float width = body.width - 16f;
         Widgets.BeginScrollView(body, ref scroll, new Rect(0f, 0f, width, viewHeight));
         try { viewHeight = LinkSheetView.Draw(current, depth, width, 0f) + 4f; }
@@ -73,18 +64,9 @@ public class Dialog_LinkBudget : Window
         }
 
         // The depth, one toggle each; the display mode setting picks the one the window opens at.
-        float y = inRect.height - ButtonHeight;
-        DepthToggle(new Rect(0f, y + 4f, ToggleWidth, ButtonHeight - 8f), DisplayMode.Plain, "PhobosRadio_DisplayModePlain".Translate(),
-            "PhobosRadio_DisplayModePlainDesc".Translate());
-        DepthToggle(new Rect(ToggleWidth + 4f, y + 4f, ToggleWidth, ButtonHeight - 8f), DisplayMode.Operator, "PhobosRadio_DisplayModeOperator".Translate(),
-            "PhobosRadio_DisplayModeOperatorDesc".Translate());
-        DepthToggle(new Rect(2f * (ToggleWidth + 4f), y + 4f, ToggleWidth, ButtonHeight - 8f), DisplayMode.Engineer, "PhobosRadio_DisplayModeEngineer".Translate(),
-            "PhobosRadio_DisplayModeEngineerDesc".Translate());
+        float y = inRect.yMax - ButtonHeight;
+        DepthToggles.Draw(0f, y + 4f, ButtonHeight - 8f, ref depth);
         if (Widgets.ButtonText(new Rect(inRect.width - 120f, y, 120f, ButtonHeight), "CloseButton".Translate())) Close();
     }
 
-    private void DepthToggle(Rect rect, DisplayMode mode, string label, string tip)
-    {
-        if (PhobosRows.Toggle(rect, label, depth == mode, tip)) depth = mode;
-    }
 }

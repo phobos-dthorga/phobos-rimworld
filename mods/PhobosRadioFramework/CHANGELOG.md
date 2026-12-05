@@ -51,21 +51,28 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ## [0.231.0] - 2026-12-06 - Draft
 
-The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game (row 1939). No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game (rows 1939 and 1942). No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
 
 ### Changed
 
 - **Seen-in-play notes go through the Framework's one helper** (6 Dec 2026): sixteen copies of the same code became one. Nothing in play changes.
 - **The radio's questions count down, as the game's own offers do** (6 Dec 2026): a neighbour's call, a passed-on call, a trader to divert, a runner, a telescope guest, a lost pilot, a trade on the line and a town's joint research offer show the hours left in their title, and open by themselves on their last hour. The odd signal and the two letters in the same hand still wait until settled. All nine are built one way, on the Framework's new offer letter.
+- **The radio's windows and tabs are built on the UI kit** (6 Dec 2026): the link budget and the path across the world, the microwave links, joint research, papers and folders, a joint paper, the price list, the research net, radio mail, satellite passes, the sky map, the telescope, the radar scope, the road camera, the QSL and SSTV albums, standing orders, the station's Log, Net, HF bands and Waterfall tabs, and a town's radio tab on the world map. What changes on screen: windows you work beside (joint research, the price list, the research net, radio mail, satellite passes, the sky map, a joint paper) now stay open when you click the map, and the two albums and standing orders pause the game until they are closed. Titles sit at the top clear of the close X, and the town tab's parts list shades every other row the same way as the other lists. The link budget, the albums, standing orders and the radar scope could break without a word; now they rest and say so, as the others do.
+- **Joint research warns before it throws something away** (6 Dec 2026): refusing an ask, calling off a journey and letting go of a joint project now confirm with the game's warning look, as its own destructive questions do.
 
 ### Fixed
 
 - **A worker class that cannot be made is named at load** (6 Dec 2026): a Def naming one now says so in the game's config errors and falls back to its default worker, where some failed with a bare error in play. Only another mod's or a broken Def is affected.
 - **A missing picture shows a mark of ours, never the game's red X** (6 Dec 2026): the link beam's and the Yagi's buttons, the relay buttons, the satellite pass buttons and the convoy's relay mast now show a dark tile with an amber frame if their picture cannot be found. Nothing changes where the picture is there.
+- **Units are in the language files** (6 Dec 2026): metres, kilometres, degrees, dB and dBm on the radar scope, the satellite passes and every link sheet, and the line for a satellite that never comes over, were written in code, so a translation could not change them. They read the same in English.
 
 ### Save compatibility
 
 - **A question already in a save keeps its end** (6 Dec 2026): its old end time is carried over to the countdown when the save is loaded.
+
+### For modders
+
+- **RadioUnits and DepthToggles** (6 Dec 2026): a figure with its unit from the language files, read once per language rather than translated per figure (the link sheets draw dozens every frame); and the Plain, Operator and Engineer toggles under the link windows, which had a copy in each. RadarTracks.WindTo and Live now set the radar scope's wound-back moment, which the window had set itself.
 
 ## [0.230.0] - 2026-12-05 - Draft
 

@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -13,11 +14,8 @@ namespace Phobos.Radio.UI;
 /// A station's own tab (Radio 0.143.0): as tall as it asks to be, but never taller than the room above the inspect pane, so its top and its
 /// close button stay on the screen with a large interface scale or a tall pane.
 /// </summary>
-public abstract class StationTab : ITab
+public abstract class StationTab : KitTab
 {
-    /// <summary>The row of tab buttons between a tab and the pane (the game's own figure, InspectTabBase.TabRect).</summary>
-    private const float TabButtonsHeight = 30f;
-    private const float Width = 500f;
     /// <summary>However little room there is, a tab is at least this tall, so a little of its list always shows.</summary>
     private const float Least = 300f;
 
@@ -26,16 +24,18 @@ public abstract class StationTab : ITab
     protected StationTab(float tall, string labelKey)
     {
         this.tall = tall;
-        size = new Vector2(Width, tall);
         this.labelKey = labelKey;
     }
+
+    protected override float Width => 500f;
+    protected override float WantedHeight => tall;
 
     public override bool IsVisible => SelThing?.TryGetComp<CompRadio>()?.Props.isStation == true;
 
     protected override void UpdateSize()
     {
         base.UpdateSize();
-        size.y = Mathf.Clamp(PaneTopY - TabButtonsHeight - 2f, Least, tall);
+        size.y = Mathf.Max(size.y, Mathf.Min(Least, tall));
     }
 }
 

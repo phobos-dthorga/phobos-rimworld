@@ -21,7 +21,6 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public class ITab_RadioNet : StationTab
 {
-    private const string GuardKey = "The radio's Net tab";
     private const float ShareBarHeight = 5f;
 
     /// <summary>The lamp's red, light enough to read on the red a sending row is washed in.</summary>
@@ -36,15 +35,9 @@ public class ITab_RadioNet : StationTab
 
     public ITab_RadioNet() : base(560f, "PhobosRadio_TabNet") { }
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect outer)
     {
         if (SelThing is not { Spawned: true } station || station.TryGetComp<CompRadio>() is not { } radio) return;
-        var outer = new Rect(0f, 0f, size.x, size.y).ContractedBy(10f);
-        if (UiGuard.Resting(GuardKey))
-        {
-            UiGuard.Fallback(outer);
-            return;
-        }
         float width = outer.width - 16f;
         Widgets.BeginScrollView(outer, ref scroll, new Rect(0f, 0f, width, viewHeight));
         try
@@ -63,7 +56,6 @@ public class ITab_RadioNet : StationTab
                 Seen.Note("radio.net-tab-look", station, page.Places[(int)NetPlace.OnChannel] + " of " + page.Rows.Count + " on a channel",
                     RadioMod.Settings.displayMode.ToString());
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
         finally
         {
             Widgets.EndScrollView();

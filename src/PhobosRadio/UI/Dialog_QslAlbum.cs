@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -17,7 +18,7 @@ namespace Phobos.Radio.UI;
 /// <para>Cost: while open, the cards in view drawn each frame, each front painted once and kept (part B's). The cards are put in order only when a
 /// card comes or the choice changes; before 0.219.0 they were sorted again every frame.</para>
 /// </summary>
-public class Dialog_QslAlbum : Window
+public class Dialog_QslAlbum : KitDialog
 {
     /// <summary>The name of the album's list, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="QslCard"/>.</summary>
     public const string CardsList = "PhobosRadio.Station.QslCards";
@@ -27,13 +28,12 @@ public class Dialog_QslAlbum : Window
     int filtersFor = -1;
     const float Gap = 8f;
 
-    public override Vector2 InitialSize => new(3 * ITab_RadioLog.CardWidth + 4 * Gap + 40f, 720f);
+    protected override Vector2 WantedSize => new(3 * ITab_RadioLog.CardWidth + 4 * Gap + 40f, 720f);
+
+    protected override string Title => "PhobosRadioQsl_AlbumTitle".Translate(RadioQsl.Cards.Count.Named("COUNT"));
 
     public Dialog_QslAlbum()
     {
-        doCloseX = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = true;
     }
 
     PhobosListBar<QslCard> Bar => bar ??= new PhobosListBar<QslCard>(CardsList, new[]
@@ -76,11 +76,8 @@ public class Dialog_QslAlbum : Window
         _ => "PhobosRadioList_QslShip".Translate(),
     };
 
-    public override void DoWindowContents(Rect inRect)
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
-        Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "PhobosRadioQsl_AlbumTitle".Translate(RadioQsl.Cards.Count.Named("COUNT")));
-        Text.Font = GameFont.Small;
         PhobosListBar<QslCard> album = Bar;
         int version = VersionOf(RadioQsl.Cards);
         if (filtersFor != version)
@@ -90,11 +87,11 @@ public class Dialog_QslAlbum : Window
         }
         album.Refresh(RadioQsl.Cards, version);
         IReadOnlyList<QslCard> cards = album.Shown;
-        float top = inRect.y + 38f + album.Draw(new Rect(inRect.x, inRect.y + 38f, Mathf.Min(inRect.width - 16f, 560f), 0f)) + 4f;
+        float top = inRect.y + album.Draw(new Rect(inRect.x, inRect.y, Mathf.Min(inRect.width - 16f, 560f), 0f)) + 4f;
         var outer = new Rect(inRect.x, top, inRect.width, inRect.yMax - top);
         if (cards.Count == 0)
         {
-            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ColoredText.SubtleGrayColor)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioList_NoneShownRows".Translate());
+            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, KitColours.Quiet)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioList_NoneShownRows".Translate());
             return;
         }
         int perRow = Mathf.Max(1, (int)((outer.width - 16f + Gap) / (ITab_RadioLog.CardWidth + Gap)));

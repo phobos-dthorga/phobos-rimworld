@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -305,9 +306,8 @@ public static class WorldLinkView
 /// display mode (one level deeper on request, as the map's sheet), and a button that shows the ground in the way on the globe. It reads
 /// what its opener hands it each frame, so it follows the caravan. Presentation only.
 /// </summary>
-public class Dialog_WorldLink : Window
+public class Dialog_WorldLink : KitPanel
 {
-    const string GuardKey = "The radio path window";
     const float HopGap = 14f;
 
     readonly string title;
@@ -321,32 +321,18 @@ public class Dialog_WorldLink : Window
         this.title = title;
         this.hops = hops;
         depth = RadioMod.Settings.displayMode;
-        doCloseX = true;
-        draggable = true;
-        forcePause = false;
-        absorbInputAroundWindow = false;
-        closeOnClickedOutside = false;
-        preventCameraMotion = false;
     }
 
-    public override Vector2 InitialSize => new(700f, 640f);
+    protected override Vector2 WantedSize => new(700f, 640f);
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        // Guarded: a throw is logged once and the window rests, where the game would log it every frame (UiGuard).
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { Contents(inRect); }
-        catch (Exception e) { UiGuard.Report(GuardKey, e); }
-    }
+    protected override string Title => title;
+
+    protected override void DrawBody(Rect inRect, Rect whole) => Contents(inRect);
 
     void Contents(Rect inRect)
     {
-        Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(0f, 0f, inRect.width - 40f, 36f), title);
-        Text.Font = GameFont.Small;
-
         IReadOnlyList<WorldLinkPath> current = hops();
-        var body = new Rect(0f, 40f, inRect.width, inRect.height - 40f - 40f);
+        var body = new Rect(0f, inRect.y, inRect.width, inRect.height - 40f);
         var view = new Rect(0f, 0f, body.width - 20f, viewHeight);
         Widgets.BeginScrollView(body, ref scroll, view);
         float y = 0f;
@@ -360,7 +346,7 @@ public class Dialog_WorldLink : Window
             WorldLinkPath hop = current[i];
             // Radio 0.99.0: a heading bar with the hop's signal bars, its side view, then the sheet in the map window's look.
             string heading = "PhobosRadioWorld_HopTitle".Translate(hop.A.Label.Named("FROM"), hop.B.Label.Named("TO"));
-            y = PhobosRows.SectionBar(y, view.width, RadioTextures.SignalFor(hop.Outcome), heading,
+            y = KitRows.SectionBar(y, view.width, RadioTextures.SignalFor(hop.Outcome), heading,
                 current.Count > 1 ? "PhobosRadioWorld_HopCount".Translate((i + 1).Named("HOP"), current.Count.Named("HOPS")).Resolve() : null);
             // Radio 0.107.4: a hop from one satellite to another (a crosslink) says so, with its own picture.
             if (hop.A.Owner is Services.ISpaceNode && hop.B.Owner is Services.ISpaceNode)
@@ -392,22 +378,11 @@ public class Dialog_WorldLink : Window
         GUI.color = Color.white;
 
         // Radio 0.99.0: the depth, one toggle each, as the map's link window has them.
-        float buttonsY = inRect.height - 32f;
-        DepthToggle(new Rect(0f, buttonsY + 4f, ToggleWidth, 24f), DisplayMode.Plain, "PhobosRadio_DisplayModePlain".Translate(),
-            "PhobosRadio_DisplayModePlainDesc".Translate());
-        DepthToggle(new Rect(ToggleWidth + 4f, buttonsY + 4f, ToggleWidth, 24f), DisplayMode.Operator, "PhobosRadio_DisplayModeOperator".Translate(),
-            "PhobosRadio_DisplayModeOperatorDesc".Translate());
-        DepthToggle(new Rect(2f * (ToggleWidth + 4f), buttonsY + 4f, ToggleWidth, 24f), DisplayMode.Engineer, "PhobosRadio_DisplayModeEngineer".Translate(),
-            "PhobosRadio_DisplayModeEngineerDesc".Translate());
+        float buttonsY = inRect.yMax - 32f;
+        DepthToggles.Draw(0f, buttonsY + 4f, 24f, ref depth);
         if (Widgets.ButtonText(new Rect(inRect.width - 120f, buttonsY, 120f, 32f), "CloseButton".Translate())) Close();
     }
 
-    const float ToggleWidth = 96f;
-
-    void DepthToggle(Rect rect, DisplayMode mode, string label, string tip)
-    {
-        if (PhobosRows.Toggle(rect, label, depth == mode, tip)) depth = mode;
-    }
 }
 
 /// <summary>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -21,9 +22,8 @@ public enum TelescopeScreen { Sky, Pulsars, Chemistry, Rocks, Galaxy, Odd, Book,
 /// <para>Cost: nothing while shut. Open, only the screen that is looked at is worked out, and its moving pictures 12 times a second at the most; the one heavy sum, another galaxy's gas, runs
 /// beside the game and is thrown away on closing.</para>
 /// </summary>
-public partial class Window_Telescope : Window
+public partial class Window_Telescope : KitPanel
 {
-    const string Key = "The telescope window";
     const float SideWide = 290f, Gap = 10f, PictureGap = 8f;
     static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Ink = new(1f, 0.85f, 0.5f), Back = new(0.016f, 0.024f, 0.055f), Edge = new(1f, 1f, 1f, 0.16f), Mark = new(0.55f, 0.95f, 0.95f);
 
@@ -41,15 +41,10 @@ public partial class Window_Telescope : Window
 
     public Window_Telescope()
     {
-        doCloseX = true;
-        draggable = true;
-        closeOnClickedOutside = false;
-        absorbInputAroundWindow = false;
         preventCameraMotion = true;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(Mathf.Min(1090f, Verse.UI.screenWidth - 10f), Mathf.Min(790f, Verse.UI.screenHeight - 40f));
+    protected override Vector2 WantedSize => new(1090f, 790f);
 
     public static void Open(ITelescope telescope) =>
         Open(telescope, telescope is Outpost_PhobosValley { Finished: false } ? TelescopeScreen.Valley : screen == TelescopeScreen.Valley ? TelescopeScreen.Sky : screen);
@@ -116,11 +111,7 @@ public partial class Window_Telescope : Window
 
     // ---- The window itself ----
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
-    }
+    protected override void DrawBody(Rect body, Rect whole) => Draw(whole);
 
     void Draw(Rect inRect)
     {
@@ -222,7 +213,7 @@ public partial class Window_Telescope : Window
         int count = TabCount;
         float wide = (rect.width - (count - 1) * 4f) / count;
         for (int i = 0; i < count; i++)
-            if (PhobosRows.Toggle(new Rect(rect.x + i * (wide + 4f), rect.y, wide, rect.height), (i + 1) + "  " + TabLabel((TelescopeScreen)i), (int)screen == i)) Go((TelescopeScreen)i);
+            if (KitRows.Toggle(new Rect(rect.x + i * (wide + 4f), rect.y, wide, rect.height), (i + 1) + "  " + TabLabel((TelescopeScreen)i), (int)screen == i)) Go((TelescopeScreen)i);
     }
 
     void Go(TelescopeScreen to)
@@ -378,10 +369,10 @@ public partial class Window_Telescope : Window
 
     void Status(Rect rect, ITelescope one)
     {
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_Telescope".Translate());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_Telescope".Translate());
         if (one.State.now is { } tape && one.Stopped == null)
         {
-            PhobosRows.ThinBar(new Rect(4f, y, rect.width - 8f, 5f), tape.hours / TelescopeRulesDef.Current.tapeHours, Ink);
+            KitRows.ThinBar(new Rect(4f, y, rect.width - 8f, 5f), tape.hours / TelescopeRulesDef.Current.tapeHours, Ink);
             y += 9f;
         }
         Say(ref y, rect.width, Telescopes.TapesText(one) ?? "PhobosRadioTelescopeUi_NoTapes".Translate().Resolve(), Soft, GameFont.Tiny);
@@ -409,7 +400,7 @@ public partial class Window_Telescope : Window
         }
         if (one is not Outpost_PhobosValley { Finished: false })
         {
-            if (PhobosRows.Switch(new Rect(4f, y, rect.width - 8f, 26f), (one.State.radar ? "PhobosRadioTelescopeUi_RadarOn" : "PhobosRadioTelescopeUi_RadarOff").Translate(), one.State.radar,
+            if (KitRows.Switch(new Rect(4f, y, rect.width - 8f, 26f), (one.State.radar ? "PhobosRadioTelescopeUi_RadarOn" : "PhobosRadioTelescopeUi_RadarOff").Translate(), one.State.radar,
                     "PhobosRadioTelescopeUi_RadarTip".Translate(TelescopeRulesDef.Current.radarShare.ToStringPercent().Named("SHARE")).Resolve()))
             {
                 Telescopes.SetRadar(one, !one.State.radar);

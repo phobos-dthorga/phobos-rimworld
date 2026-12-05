@@ -31,7 +31,6 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public class ITab_RadioWaterfall : StationTab
 {
-    private const string GuardKey = "The radio's Waterfall tab";
     private const int Bins = 256;
     private const int Rows = 128;
     private const int CurveRows = 96;
@@ -79,21 +78,14 @@ public class ITab_RadioWaterfall : StationTab
     /// <summary>Always on a software radio's station; on any other only while the desk waterfall setting is on (Radio 0.6.0).</summary>
     public override bool IsVisible => Station is { } station && (station.Props.waterfallBuiltIn || RadioMod.Settings.deskWaterfall);
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect outer)
     {
         if (Station is not { parent.Spawned: true } station) return;
-        var outer = new Rect(0f, 0f, size.x, size.y).ContractedBy(10f);
-        if (UiGuard.Resting(GuardKey))
-        {
-            UiGuard.Fallback(outer);
-            return;
-        }
         Widgets.BeginGroup(outer);
         try
         {
             Draw(station, outer.width, outer.height);
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
         finally
         {
             Widgets.EndGroup();

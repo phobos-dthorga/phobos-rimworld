@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -15,7 +16,7 @@ namespace Phobos.Radio.UI;
 /// who sent it and their callsign laid on as real SSTV senders do; click one to see it large and mark it to be printed and framed.
 /// Presentation only: marking goes through <see cref="RadioSstv.MarkToPrint"/>.
 /// </summary>
-public class Dialog_SstvAlbum : Window
+public class Dialog_SstvAlbum : KitDialog
 {
     /// <summary>The name of the album's list, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="SstvPicture"/>.</summary>
     public const string PicturesList = "PhobosRadio.Station.Pictures";
@@ -60,21 +61,19 @@ public class Dialog_SstvAlbum : Window
 
     public Dialog_SstvAlbum()
     {
-        doCloseX = true;
         doCloseButton = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = true;
     }
 
-    public override Vector2 InitialSize => new(860f, 640f);
+    protected override Vector2 WantedSize => new(860f, 640f);
 
-    public override void DoWindowContents(Rect inRect)
+    protected override string Title => "PhobosRadioSstv_AlbumTitle".Translate();
+
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
-        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "PhobosRadioSstv_AlbumTitle".Translate());
-        Rect body = new(0f, 40f, inRect.width, inRect.height - 40f - CloseButSize.y - 10f);
+        Rect body = new(0f, inRect.y, inRect.width, inRect.height - CloseButSize.y - 10f);
         if (RadioSstv.Album.Count == 0)
         {
-            using (new TextBlock(TextAnchor.MiddleCenter, ColoredText.SubtleGrayColor)) Widgets.Label(body, "PhobosRadioSstv_AlbumEmpty".Translate());
+            using (new TextBlock(TextAnchor.MiddleCenter, KitColours.Quiet)) Widgets.Label(body, "PhobosRadioSstv_AlbumEmpty".Translate());
             return;
         }
         if (shown != null)
@@ -94,7 +93,7 @@ public class Dialog_SstvAlbum : Window
         body.yMin += album.Draw(new Rect(0f, body.y, Mathf.Min(inRect.width - 16f, 560f), 0f)) + 4f;
         if (pictures.Count == 0)
         {
-            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ColoredText.SubtleGrayColor)) Widgets.Label(body.ContractedBy(6f), "PhobosRadioList_NoneShownRows".Translate());
+            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, KitColours.Quiet)) Widgets.Label(body.ContractedBy(6f), "PhobosRadioList_NoneShownRows".Translate());
             return;
         }
         int perRow = Mathf.Max(1, (int)((body.width - 16f + Gap) / (Thumb + Gap)));

@@ -44,4 +44,10 @@
   <PhobosRadio_SheetAntennasLabel>Antennas</PhobosRadio_SheetAntennasLabel>
   <PhobosRadio_SheetAntennasTo>to</PhobosRadio_SheetAntennasTo>
   <PhobosRadio_SheetLimitsPill>limits the link</PhobosRadio_SheetLimitsPill>
+  <!-- A figure with its unit (Radio 0.231.0). The figure is already written, with its sign where it has one. -->
+  <PhobosRadio_UnitMetres>{METRES} m</PhobosRadio_UnitMetres>
+  <PhobosRadio_UnitKilometres>{KM} km</PhobosRadio_UnitKilometres>
+  <PhobosRadio_UnitDegrees>{DEGREES}°</PhobosRadio_UnitDegrees>
+  <PhobosRadio_UnitDb>{DB} dB</PhobosRadio_UnitDb>
+  <PhobosRadio_UnitDbm>{DBM} dBm</PhobosRadio_UnitDbm>
 </LanguageData>

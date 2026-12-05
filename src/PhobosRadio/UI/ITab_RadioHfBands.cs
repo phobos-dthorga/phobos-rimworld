@@ -23,7 +23,6 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public class ITab_RadioHfBands : StationTab
 {
-    private const string GuardKey = "The radio's HF bands tab";
     private const float NameWidth = 58f;
     private const float HoursWidth = 72f;
     private const float CellHeight = 22f;
@@ -58,15 +57,9 @@ public class ITab_RadioHfBands : StationTab
     public override bool IsVisible =>
         SelThing?.TryGetComp<CompRadio>() is { Props.isStation: true } radio && radio.Bands.Any(b => b.path == BandPath.Hf);
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect outer)
     {
         if (SelThing is not { Spawned: true } station || station.TryGetComp<CompRadio>() is not { } radio) return;
-        var outer = new Rect(0f, 0f, size.x, size.y).ContractedBy(10f);
-        if (UiGuard.Resting(GuardKey))
-        {
-            UiGuard.Fallback(outer);
-            return;
-        }
         float width = outer.width - 16f;
         Widgets.BeginScrollView(outer, ref scroll, new Rect(0f, 0f, width, viewHeight));
         try
@@ -94,7 +87,6 @@ public class ITab_RadioHfBands : StationTab
             viewHeight = y + 10f;
             Note(station, page);
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
         finally
         {
             Widgets.EndScrollView();

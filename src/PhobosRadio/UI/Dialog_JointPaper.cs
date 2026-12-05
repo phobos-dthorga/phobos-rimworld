@@ -1,5 +1,6 @@
 using System;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -12,9 +13,8 @@ namespace Phobos.Radio.UI;
 /// A joint paper, open (Radio 0.161.0; docs/development/radio-data-links.md, DL68): its title, both its authors, its summary, its figure and their signatures, on the
 /// stock of the town it was written with. Presentation only.
 /// </summary>
-public class Dialog_JointPaper : Window
+public class Dialog_JointPaper : KitPanel
 {
-    const string Key = "A joint paper";
     const float FigureHeight = 220f;
 
     readonly JointPaper paper;
@@ -23,27 +23,20 @@ public class Dialog_JointPaper : Window
     Dialog_JointPaper(JointPaper paper)
     {
         this.paper = paper;
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = false;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(620f, 800f);
+    protected override Vector2 WantedSize => new(620f, 800f);
 
     public static void Open(JointPaper paper)
     {
-        Find.WindowStack.TryRemove(typeof(Dialog_JointPaper), doCloseSound: false);
-        Find.WindowStack.Add(new Dialog_JointPaper(paper));
+        KitWindow.Open(new Dialog_JointPaper(paper));
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         if (paper.Destroyed) { Close(); return; }
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(new Rect(inRect.x, inRect.y + 24f, inRect.width, inRect.height - 24f - CloseButSize.y - 8f)); } catch (Exception e) { UiGuard.Report(Key, e); }
+        Draw(new Rect(inRect.x, inRect.y + 24f, inRect.width, inRect.height - 24f - CloseButSize.y - 8f));
     }
 
     void Draw(Rect sheet)

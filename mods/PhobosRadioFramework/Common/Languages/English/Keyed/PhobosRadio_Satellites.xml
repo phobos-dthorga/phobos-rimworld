@@ -41,6 +41,8 @@
   <PhobosRadioSat_PassesNone>No satellite of yours is in orbit yet. Launch one from a launch silo.</PhobosRadioSat_PassesNone>
   <PhobosRadioSat_PassAlways>Always over {HOME}: it never moves in the sky.</PhobosRadioSat_PassAlways>
   <PhobosRadioSat_PassNeverLow>Never over {HOME}: it stands too low in the sky there, or below the horizon.</PhobosRadioSat_PassNeverLow>
+  <!-- A satellite that never comes over, in the passes window's list (Radio 0.231.0): {SATELLITE} its name, {WHY} PhobosRadioSat_PassNever or PhobosRadioSat_PassNeverLow. -->
+  <PhobosRadioSat_PassNeverLine>{SATELLITE}: {WHY}</PhobosRadioSat_PassNeverLine>
   <PhobosRadioSat_LoadedKind>Loaded: {KIND}</PhobosRadioSat_LoadedKind>
   <PhobosRadio_SettingSatellitesAge>Satellites age</PhobosRadio_SettingSatellitesAge>
   <PhobosRadio_SettingSatellitesAgeDesc>A satellite's battery wears out over about a year. Once worn, the satellite goes quiet whenever it is in the planet's shadow; now and then a worn one goes dead for good, and very rarely a dead one comes back to life, working in sunlight only, as a real satellite did after 21 years. The dish of a big-dish satellite may also stick for some days before it opens. Off: satellites never age, and dishes open at once.</PhobosRadio_SettingSatellitesAgeDesc>
