@@ -7,18 +7,13 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.471.0, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
-oxygen working (5 November 2026) and a handful of vehicle features (listed on the guide's [Tested in game](../../docs/player-guide/tested-in-game.md) page).
-**Everything else, the health layer and most of the vehicle systems included, is not yet tested in game.**
+Version 0.471.0, built 5 December 2026 for House D'thorga. **Partly tested in game.**
 
 ## Read this first (gotchas)
 
-- **Partly tested in game.** The owner has passed the gas layer and supplied oxygen (through D'thorga Medical, 5 November 2026),
-  standby power, the settings pages, and about forty vehicle features, among them lights, low air, wet brakes, fittings and tunes,
-  glass, fuel use, towing, trips to the dyno bay, the service yard, the fleet board, sling loads and aircraft fuel. The lists,
-  with dates and what passed only in part, are on the guide's [Tested in game](../../docs/player-guide/tested-in-game.md) page,
-  from [Getting started](../../docs/player-guide/tested-in-game.md#getting-started) to the vehicle chapters. **Everything else, the
-  health layer and most of the vehicle systems included, is not yet tested in game.**
+- **Partly tested in game.** The owner has passed the gas layer and supplied oxygen, standby power, the settings pages and about
+  forty vehicle features; [Tested in game](../../docs/player-guide/tested-in-game.md) lists them. **Everything else, the health
+  layer and most of the vehicle systems included, is not yet tested in game.**
 - **Needs Harmony**, which nearly every mod list already has.
 - **Load it before any D'thorga mod, and after The Dead Man's Switch - Expedition, Rimefeller and Vanilla Expanded Framework**
   where you have them. Its About file asks for that order, so RimSort sorts it for you; loaded before one of them, its tie-in with
@@ -27,7 +22,7 @@ oxygen working (5 November 2026) and a handful of vehicle features (listed on th
   Expanded Framework** as well.
 - **The vehicle systems change every Vehicle Framework vehicle you have, from any mod.** To narrow that, set **Which vehicles** in
   **D'thorga Vehicle Systems**' settings **before you load a colony**: it needs a restart. Switching vehicles off later is safe.
-- **A setup wizard opens on the main menu the first time** (0.362.0): a page for each active D'thorga mod, what it does, what it
+- **A setup wizard opens on the main menu the first time**: a page for each active D'thorga mod, what it does, what it
   changes in other mods, and its settings to decide before a colony, presets first. **Skip setup** keeps your settings; **Setup and
   introduction**, on the General page of this mod's settings, opens it again.
 - **Settings to decide before a colony**: **Which vehicles** and **Parts for building** (both need a restart); **How engines and
@@ -58,8 +53,7 @@ oxygen working (5 November 2026) and a handful of vehicle features (listed on th
 - **Carbon monoxide ignores gas masks.** Only sealed headgear with its own air (Combat Extended's power and recon helmets) keeps
   it out. It lingers in a shut room for hours after a fire: open a door or a vent.
 - **Without Combat Extended, burning rooms fill with the game's smoke**, which spoils aim and sight. With it, its **smoke
-  effects** setting decides: on, its smoke is what colonists breathe; off, the game's smoke takes over. Gas does not travel with a
-  gravship.
+  effects** setting decides which smoke colonists breathe. Gas does not travel with a gravship.
 - **With Dubs Bad Hygiene, a coolant top-up and the Harrier's injection water need a plumbing pipe with water** beside the parked
   vehicle. Without it, the top-up takes chemfuel and the Harrier's water is free.
 - **Standby power stands down by itself while LightsOut or Turn It On and Off - RePowered is active**: switch them off to use it.
@@ -205,6 +199,8 @@ offers to restart). RimWorld saves only what you change.
 | Aircraft and sling loads | Aircraft may pull vehicles out low over a strip (LAPES) | An aircraft built for it (the C-27J) flies a few feet over a clear strip and an extraction chute pulls a vehicle out of its ramp to slide to a stop: no drift, a harder landing, and now and then the aircraft strikes the ground. Off: the order is not offered | On |
 | Aircraft and sling loads | Other authors' aircraft use D'thorga airdrops (the C-17) | The C-17 Globemaster III drops with real parachutes, wind and landings in place of its own airdrop. Any fault while it flies a drop on D'thorga's flight is D'thorga's. Off: it works exactly as its author made it | Off |
 | Aircraft and sling loads | The Dead Man's Switch - Expedition's air defence sees aircraft (shown with that mod) | Its radars track aircraft in flight on the world map and may fire; a launch towards a defence asks first | On |
+| Aircraft and sling loads | Chinook and Caracal: whose cargo hook (shown with Transport Helicopters: Chinook & Caracal) | Ours lifts a vehicle on a sling (11,793 kg on the Chinook, 4,750 kg on the Caracal); their author's carries a cargo net of goods or downed people. Ours only, theirs only, or both. **Set down any net before switching theirs off.** Needs a restart | Ours only |
+| Aircraft and sling loads | Chinook and Caracal: whose searchlight (the same) | Ours is a searchlight fitting under the nose, switched by hand, drawing on the battery; their author's is aimed by the co-pilot and dazzles. Ours only, theirs only, or both. Needs a restart | Ours only |
 | Aircraft and sling loads | Hot days lift less / A ground crew hooks the load up / Weather can ground a lift / Slung loads fly slower and burn more / Emergency release and drops | Each sling rule on its own | All on |
 | Steam and electric | Realistic feed water | Off: a water stop draws a tenth of the real tender | Off |
 | Steam and electric | Boiler explosions | A boiler without a fusible plug explodes when run dry | Off |
@@ -255,6 +251,7 @@ offers to restart). RimWorld saves only what you change.
 | Cabs, camps and caravans | Trailers on wrecked gear crawl | A vehicle towing a trailer on a wrecked axle or tyres keeps a quarter of its speed, and the damaged gear wears further | On |
 | Cabs, camps and caravans | Insects in test holes | A drill rig's test hole on the road can break into insect tunnels, as the game's deep drills can; on, a test hole brings up 4 portions, off 3 | Off |
 | Cabs, camps and caravans | Heavy vehicles bog on soft ground | A vehicle over 12 tonnes laden sinks on swampy or very wet flat tiles and sticks in time; a winch, a tow, waiting or 10 stone chunks free it | On |
+| Cabs, camps and caravans | Litters collect downed enemies as prisoners | With **Take casualties aboard** on, a vehicle's litters also take downed enemies who could be captured, and each becomes your prisoner as they are put aboard: their faction thinks less of you. Off: an enemy is taken only when you order it | On |
 | Remote control | Crewless supply runs need radio reach | With the radio framework: a supply truck with nobody aboard must stay in reach of home all the way, or only to set off and at stops | All the way |
 | Remote control | A crewless supply truck out of reach | It holds where it is, carries on, or turns back to its last stop | Holds |
 | Cabs, camps and caravans | Warn before a parked vehicle is lost | Days of warning; 0 turns it off | 3 days |

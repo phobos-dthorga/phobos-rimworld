@@ -7,6 +7,9 @@ tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **The README lists every setting** (the player docs refresh, 5 Dec 2026). Three it had missed now have rows: the Chinook and
+  Caracal's cargo hook and searchlight choices (with Transport Helicopters), and **Litters collect downed enemies as prisoners**. Its
+  opening and gotchas are shorter, and point to the Tested in game page instead of listing what passed. Nothing in play changes.
 - **The player guide says which part takes which fitting**: the vehicle workshop chapter lists all 81 fittings, grouped by what
   they are for, with the part row to look for in Fittings and tunes (the route kit under sensor bar, the remote control kit under
   control radio bay). A test keeps every new fitting on the list. Docs only.

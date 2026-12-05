@@ -1,6 +1,6 @@
 # Player docs refresh, with new pictures (5 Dec 2026)
 
-**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road, patches and medical into four each, aircraft into two (W4 done); of the READMEs (W5), Radio's is done and Framework's is next.
+**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road, patches and medical into four each, aircraft into two (W4 done); the READMEs of Radio and Framework (W5 done); getting started and W6 are next.
 
 The owner, 5 Dec 2026: queue hero pictures for **D'thorga Chemistry** and **D'thorga Weather**, then bring the player docs up to date:
 "more concise, relevant, and in-line with where we stand today". **"Don't begin this until the GPU queue actually runs, because I'm
@@ -139,4 +139,8 @@ A first look on 5 Dec 2026, to be done again when it begins. The guide is 21 pag
   for each of the twelve guide chapters, with care letters, tapes and friends by letter first (session 5d asked for that, as the
   owner calls them the biggest hero feature); a few small things no chapter covers keep a line each. Its figures and settings stay,
   and a check of its settings table against the code found fifteen settings with no row, now added.
+- **W5, Framework's README** was already mostly its settings (about 7,000 of its 8,600 words), with little history and a short
+  list of what it adds linking the guide; it stays so. Its opening and first gotcha now point to Tested in game instead of listing
+  what passed, and the same check against the code found three settings with no row, now added. A check that every setting has a
+  README row would catch these in the gate: a tool to build, if the owner wants it.
 - **Pictures for the radio pages** wait for the owner's picks from night 24's guide scenes.
