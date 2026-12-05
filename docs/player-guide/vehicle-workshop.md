@@ -75,11 +75,14 @@ whatever was brought.
 **A building that can be packed up keeps its fitted upgrades**, and weighs them too: its information card lists them
 under Mass. **Packing one up while an upgrade is being fitted cancels that work** and leaves what was brought on the ground.
 
+<!-- generated: table yard-building-upgrades -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Needs column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Building | Upgrade | Needs | What it does |
 | --- | --- | --- | --- |
 | Fuel pump | **Charging cable** | Electricity | Charges the yard's electric vehicles from the colony's power, one at a time, the flattest first |
 | Dyno bay | **Second roller set** | Vehicle tuning | Takes two vehicles at once from its yard's dyno line |
-| Depot bay | **Faster pump** | | Fills its vehicle at 60 an hour, where it fills at 30 |
+| Depot bay | **Faster pump** | none | Fills its vehicle at 60 an hour, where it fills at 30 |
+<!-- end generated -->
 
 The charging cable shows on the pump, and the grid pays for what it gives. D'thorga Radio Framework's desk and antennas use the
 same upgrades window: see [radio](radio.md).

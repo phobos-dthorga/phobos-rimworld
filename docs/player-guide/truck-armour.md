@@ -14,6 +14,8 @@ it. Kits make them harder to stop, a gun ring puts a gunner on the roof, and smo
 
 ## Kits
 
+<!-- generated: table truck-armour-kits -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Weight column, cells in the rows Heavy cab plates. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Kit | Trucks | What it does | Weight |
 | --- | --- | --- | --- |
 | **Engine and tank guards** | All five | Engine and fuel tank rifle-proof. Once finally holed, a tank still leaks and an engine still burns | 300 kg |
@@ -22,9 +24,10 @@ it. Kits make them harder to stop, a gun ring puts a gunner on the roof, and smo
 | **Armoured cab** | All five | Bolted plates, rifle-proof. Shows on the truck | 1,000 kg |
 | **Heavy cab plates** | All five, over the armoured cab | Stop armour-piercing rifle and heavy machine-gun fire. After **heavy truck armour** | 850 kg more |
 | **Ram bar** | All five | Running into people, animals or walls harms the truck half as much, and what it hits more | 150 kg |
-| **Body plates** | Talus, Ullage, Kelly | Side skirts make the tipping body, tank or deck rifle-proof | |
-| **Spall liner** | All five, over the armoured cab (Combat Extended) | Catches [spall](#spall) inside the cab. Four **spall liner panels**, made at the parts bench | 200 kg |
+| **Body plates** | Talus, Ullage, Kelly | Side skirts make the tipping body, tank or deck rifle-proof | 900 to 1,400 kg |
+| **Spall liner** | All five, over the armoured cab (Combat Extended) | Catches [spall](#spall) inside the cab. Four **spall liner panels**, made at the parts bench | 150 to 200 kg |
 | **Engine** and **crew fire suppression** | All five, over the armoured cab, after **Firefoam** | Each puts out a fire in its own part of the truck, once, by itself; a mechanic recharges it with a suppressant bottle ([fire](vehicle-damage-and-repairs.md#putting-it-out)) | 30 kg each |
+<!-- end generated -->
 
 **With its armoured cab, the Talus may keep gathering under fire**: in **Gather what**, set **When enemies come** to **keep
 working** (it starts on stop). Whoever drives it is still in the fight.

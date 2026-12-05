@@ -1,5 +1,5 @@
 {
-  "about": "Names the player guide's filled cells use for things the repository's own files do not label: vanilla RimWorld's and other mods' Defs, by defName, as the owner's installed game labels them (read from the kit's Def index on 5 Dec 2026). A label, or [one, many] for a thing counted in units. Read by fact-cells tables in config/doc-tables.json.",
+  "about": "Names the player guide's filled cells use for things the repository's own files do not label: vanilla RimWorld's and other mods' Defs, by defName, as the owner's installed game labels them (read from the kit's Def index on 5 Dec 2026). A label, or [one, many] for a thing counted in units. Read by fact-cells tables in config/doc-tables.json. Thing categories are named as a bill's ingredients read: PlantFoodRaw, \"vegetarian\" in the game's own label, is \"plant food\" here. Human meat is made by the game from each race, so has no Def of its own to read.",
   "names": {
     "AdvancedFabrication": "advanced fabrication",
     "AdvancedFirstAid": "advanced first aid",
@@ -116,6 +116,29 @@
       "toxic wastepack",
       "toxic wastepacks"
     ],
-    "WoodLog": "wood"
+    "WoodLog": "wood",
+    "WatermillGenerator": "watermill generator",
+    "GeothermalPower": "geothermal power",
+    "SolarPanels": "solar panel",
+    "Meat_Human": "human meat",
+    "Neutroaleaves": "neutroaleaves",
+    "VCE_CookedSoupSimple": [
+      "simple soup",
+      "simple soups"
+    ],
+    "MeatRaw": "meat",
+    "PlantFoodRaw": "plant food",
+    "BiofuelRefining": "biofuel refining",
+    "VFE_BasicFactories": "basic factories",
+    "SterileMaterials": "sterile materials",
+    "USH_MalariaSample": [
+      "malaria parasite sample",
+      "malaria parasite samples"
+    ],
+    "USH_SleepingSicknessSample": [
+      "sleeping sickness parasite sample",
+      "sleeping sickness parasite samples"
+    ],
+    "USH_PathogenProductionRes": "pathogen production"
   }
 }

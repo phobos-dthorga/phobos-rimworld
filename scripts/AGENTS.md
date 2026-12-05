@@ -288,15 +288,17 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   naming a setting the window shows, by the window's label. **A new or relabelled setting gets its README row in the same
   commit**, worded as the window words it. A new mod with settings gets its own `listedIn`.
 - **The fact columns of the player guide's hand-written tables are filled from the Defs** (kit 1.183.0's `fact-cells`, the owner's
-  "Go, implement all of it" of 5 Dec 2026): costs, power, research, ingredients, work and settings' defaults in 24 tables, each
-  named in `config/doc-tables.json` with the columns it fills. The table sits between `<!-- generated: table NAME -->` and
+  "Go, implement all of it" of 5 Dec 2026, and "Script the rest of the hand-written tables too" of 6 Dec, kit 1.184.0): costs,
+  power, research, ingredients, work, weights, sizes, ranges and settings' defaults in 39 tables, each named in
+  `config/doc-tables.json` with the columns, or single cells of a "Fact | Figure" table, it fills. The table sits between `<!-- generated: table NAME -->` and
   `<!-- end generated -->`, and the rest of it (its rows, its grouping, its other columns) stays hand-written. **Run
   `python scripts/doc-tables.py --write` after changing a Def's cost, power, research, recipe or a setting's default**, and commit
   the guide with it: the gate fails while a filled cell is out of date. **Never type a fact into a filled cell**; a note of your own
   goes after `"; "` in it, and is kept. **A new row is matched by its first column's words to a Def's label**; where they differ,
   give it in the table's `rows`, or `skip` it with the reason in the commit. A thing from vanilla or another mod with no label in
-  our files gets its name, with its plural, in `config/doc-names.json`. A table whose facts are not Defs (an upgrade tree's nodes,
-  rounded figures) stays wholly hand-written; the kit's `docs/doc-tables.md` says how the options work.
+  our files gets its name, with its plural, in `config/doc-names.json`. An upgrade tree's node is read as a thing of type `UpgradeNode`.
+  A table whose facts are not in any Def (C# constants, figures worked out from several, prose) stays wholly hand-written; the kit's
+  `docs/doc-tables.md` says how the options work.
 - **Every grant, figure, mount, carried store and upgrade-node key our fittings, tunes and upgrade trees declare must be read by
   something** (the owner's choice of 27 Nov 2026, after the fittings audit: "yes, as a gate check"): the gate's "declared effects" step,
   phobos-modkit's `effects check`, by this repository's `config/effects.json`. **A new fitting or node that fails it is finished, not

@@ -52,12 +52,15 @@ flowchart LR
   U --> P[Urea]
 ```
 
+<!-- generated: table chemistry-machines -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Costs column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Machine | Takes | Gives | Costs |
 | --- | --- | --- | --- |
 | **Hydrogen cell** | Water, and most of the electricity | Hydrogen; its oxygen goes into the air | 160 steel, 5 components |
 | **Air separator** | Air | Nitrogen, with a little argon | 140 steel, 4 components |
 | **Ammonia converter** | Hydrogen and nitrogen | Ammonia | 280 steel, 8 components |
 | **Urea works** | Ammonia, and the kiln's carbon dioxide | **Urea**, about 10 kg a day | 260 steel, 7 components |
+<!-- end generated -->
 
 - **Where the pipes go** shows as coloured marks while you place a pipe or a machine. The machines are not turned: plan their places by those marks.
 - **One kind of pipe serves for every gas** and takes the colour of what is in it. A piece that would join two gases cannot be placed, and says which two.

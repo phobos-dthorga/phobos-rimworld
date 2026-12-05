@@ -42,14 +42,17 @@
 
 **All six are in the radio tab and pack up as other antennas do.** A station uses whichever antenna is best for each call.
 
+<!-- generated: table satellite-antennas -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Needs column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Antenna | Needs | Good for |
 | --- | --- | --- |
-| **Sky antenna** | Local radio. No power | Every low satellite high in the sky. Very cheap |
-| **Large sky antenna** | Local radio. No power | Low satellites from soon after they rise: more mail in each pass |
+| **Sky antenna** | Local radio; no power | Every low satellite high in the sky. Very cheap |
+| **Large sky antenna** | Local radio; no power | Low satellites from soon after they rise: more mail in each pass |
 | **Tracking beam** (2 x 2, 30 W) | Software radio | Follows each satellite from horizon to horizon. **Just holds a geostationary one** |
 | **Heavy tracking beam** (3 x 3, 60 W) | Communications satellites | A geostationary one with strength to spare, and [bounces](#bouncing-off-objects-in-orbit). **The one to have if it must do both bands** |
 | **Satellite dish** (3 x 3, 60 W) | Communications satellites | **The best on 70 cm**: geostationary cleanly, with no amplifier; the most mail in each pass |
 | **Bounce array** (3 x 3, 80 W) | Communications satellites | **The best on 2 m, and nothing on 70 cm** |
+<!-- end generated -->
 
 - **Along the ground they reach very little.** A whip on a short pole does a little of both.
 - **With the light beam, keep the cable short**, or fit an antenna preamplifier and an amplifier.

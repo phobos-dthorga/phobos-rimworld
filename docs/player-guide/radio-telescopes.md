@@ -15,14 +15,17 @@
 
 ## The three great telescopes
 
+<!-- generated: table great-telescopes -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Size, Costs, Power. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | | **Great dish** | **Great bowl** | **Valley telescope** |
 | --- | --- | --- | --- |
 | **Best at** | Chemistry, and nearly all of the sky. Also the best satellite antenna there is | Pulsars, and the longest warning on a map | Everything faint or far, and days of warning |
 | **Weak at** | Wind above 35 km/h: it lies face up and waits | Sees only what passes nearly overhead | A journey away, and it needs people |
-| **Size** | 7 x 7, and 13 x 13 clear of roofs, trees and walls | 25 x 25 of open sky. Its walls keep most of your noise out | A place of its own on the world map |
-| **Costs** | 700 steel, 120 plasteel, 20 gold, 20 components, 6 advanced | 1,300 steel, 250 plasteel, 40 gold, 30 components, 10 advanced | 120 steel and 8 components to found, then [four stages](#the-valley-step-by-step) |
-| **Power** | 600 W, or 1,800 W with its radar | 800 W, or 3,000 W with its radar | Its own |
+| **Size** | 7 x 7; and 13 x 13 clear of roofs, trees and walls | 25 x 25; all open sky. Its walls keep most of your noise out | A place of its own on the world map |
+| **Costs** | 700 steel, 120 plasteel, 20 gold, 20 components, 6 advanced components | 1,300 steel, 250 plasteel, 40 gold, 30 components, 10 advanced components | 120 steel and 8 components to found, then [four stages](#the-valley-step-by-step) |
+| **Power** | 600 W; or 1,800 W with its radar | 800 W; or 3,000 W with its radar | Its own |
 | **Research** | **Great telescopes**, 3,000 points, after radio telescopes in orbit | The same | **The valley telescope**, 5,000 points |
+<!-- end generated -->
 
 Both buildings need Construction 10 and firm ground. **Build the dish far from home.**
 

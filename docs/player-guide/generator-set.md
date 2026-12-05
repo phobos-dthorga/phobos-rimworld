@@ -20,12 +20,15 @@ Part of D'thorga Vehicles. [Back to working vehicles](working-vehicles.md).
    - **Run the cable out**: a **cable end** appears where you choose; wire things to it, or touch a conduit to it.
    - **Join through conduits beneath it**: hidden conduits are laid under the truck, so any conduit touching it is on its power.
 
+<!-- generated: table generator-set-figures -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Output at full health. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Fact | Figure |
 | --- | --- |
-| Output at full health | 2,000 W (2,650 W with the uprated alternator) |
+| Output at full health | 2,000 W; 2,650 W with the uprated alternator |
 | Fuel | Follows what the grid draws: 2 chemfuel a day doing nothing, 15 a day flat out or while the grid's batteries have room |
 | Economy | 60% of the game's chemfuel generator: you pay for being able to drive it away |
 | Stops when | The tank runs dry, the engine or traction generator is destroyed, or damage takes it under 400 W. The inspect pane says which |
+<!-- end generated -->
 
 **A vehicle of ours parked beside the cable end, or beside a conduit on its grid, counts as plugged in.** Vehicle Framework's own
 electric vehicles need a battery on the grid to charge.

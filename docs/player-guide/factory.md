@@ -201,13 +201,16 @@ a **batch of four**, four times the lab's work per unit, no skill.
 
 ### Neutroamine
 
+<!-- generated: table neutroamine-bills -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Inputs column, the Output column, the Time column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Bill | Inputs | Output | Time | Who adds it |
 | --- | --- | --- | --- | --- |
-| Synthesize neutroamine | 20 raw **animal** meat + 3 chemfuel | 5 | 4,800 ticks | VFE Factory; **this mod stops it taking human meat** |
-| **Synthesize neutroamine from human meat** | 20 human meat + 3 chemfuel | **6** | 4,800 ticks | **This mod** |
-| Synthesize neutroamine from insect meat | 30 insect meat + 5 chemfuel | 10 | 4,800 ticks | Kimoju's "VFE Factories: Buffs and tweaks" |
-| Synthesize neutroamine from fish meat | 4 fish + 3 chemfuel | 5 | 4,800 ticks | Kimoju's mod, with Odyssey |
+| Synthesize neutroamine | 20 raw **animal** meat, 3 chemfuel | 5 | 4,800 ticks | VFE Factory; **this mod stops it taking human meat** |
+| **Synthesize neutroamine from human meat** | 3 chemfuel, 20 human meat | 6 | 4,800 ticks | **This mod** |
+| Synthesize neutroamine from insect meat | 30 insect meat, 5 chemfuel | 10 | 4,800 ticks | Kimoju's "VFE Factories: Buffs and tweaks" |
+| Synthesize neutroamine from fish meat | 4 fish, 3 chemfuel | 5 | 4,800 ticks | Kimoju's mod, with Odyssey |
 | **Synthesize neutroamine from neutroaleaves** | 25 neutroaleaves | 5 | 5,000 ticks | **This mod**, with Farmable Neutroamine |
+<!-- end generated -->
 
 Human meat comes from VFE Factory's automated mincer ("Mince human corpses") or a butcher table. **No Ideology thought fires**:
 rendering fat for chemistry is not eating. The yield of 6 is an authored nod to how much fattier a human body is than lean game meat.
@@ -234,13 +237,16 @@ neutroamine and herbal medicine**.
 needs **Soup cooking** and **Basic factories**. **Tick "simple soup" in the filter of any storage a belt carries it into**, or the
 belt waits for ever, and clear any uncooked soup out of the output hopper first.
 
+<!-- generated: table soup-bill -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Cook simple soup (this bill). Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Route | Raw food | Makes | Nutrition out | Time |
 | --- | --- | --- | --- | --- |
-| Cook simple soup (this bill) | 20 meat, 20 plant food | 5 soups | 4.0 | 6,000 ticks |
+| Cook simple soup (this bill) | 20 meat, 20 plant food | 5 simple soups | 4.0 | 6,000 ticks |
 | Mass-produced meals, for comparison | 20 meat, 20 plant food | 4 meals | 3.6 | 4,800 ticks |
 | Bench and pot, by hand | about 80 units (4 nutrition) | 10 soups | 8.0 | 2 days in the pot |
 | Stock oven bill and pot | 40 meat, 40 plant food | 10 soups | 8.0 | 4,800 ticks, then 2 days in the pot |
 | Stock oven bill and cannery | 40 meat, 40 plant food, 1 steel | 10 canned soups | 9.0 | 4,800 ticks, then 15,200 ticks |
+<!-- end generated -->
 
 **The stock Prepare simple soup makes 1 uncooked soup a batch** (VFE Factory's formula gave 8, sixteen times the food in), and a pot
 still turns it into 10. **A cannery needs about three ovens to stay busy**, and steel.
@@ -275,11 +281,15 @@ infusion (32 opium poppies to 8 opium), thorn weed infusion (32 thorns of weed t
 
 **Ushankas Biological Warfare** (16 bills, for flu, wound infection, malaria, necroa, plague, scaria and sleeping sickness):
 
+<!-- generated: table pathogen-bills -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Inputs column, the Output column, the Time (ticks) column, the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Bill | Inputs | Output | Time (ticks) | Research |
 | --- | --- | --- | --- | --- |
 | each vaccine | 100 pathogen, 32 neutroamine, 4 penoxycyline | 4 | 41600 | that disease's vaccine project |
 | each antiserum | 100 pathogen, 24 neutroamine, 4 glitterworld medicine | 4 | 28800 | that disease's vaccine project |
-| malaria pills, sleeping sickness pills | 1 sample, 6 neutroamine | 1 | 2400 | Pathogen production |
+| malaria pills | 6 neutroamine, 1 malaria parasite sample | 1 | 2,400 | Pathogen production, Complex factories |
+| sleeping sickness pills | 6 neutroamine, 1 sleeping sickness parasite sample | 1 | 2,400 | Pathogen production, Complex factories |
+<!-- end generated -->
 
 Pathogen samples, the disease sampler and flesh-breaker stay at the drug lab.
 
@@ -301,11 +311,14 @@ With Vanilla Races Expanded - Android, the granulator bills that take neutroamin
 
 ### Chemistry on the automated biofuel refinery
 
+<!-- generated: table factory-other-mods-bills -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Inputs column, the Output column, the Time (ticks) column, the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Bill | Mod | Inputs | Output | Time (ticks) | Research |
 | --- | --- | --- | --- | --- | --- |
-| polyamide | Passive Exoskeletons | 75 chemfuel, 8 plasteel | 25 | 24000 | Biofuel refining, Drug production |
-| laundry detergent | Simple Washing Machine | 100 chemfuel, 4 neutroamine | 12 | 24000 | Sterile materials |
-| heavy-duty laundry detergent | Simple Washing Machine | 100 chemfuel, 12 neutroamine | 12 | 32000 | Sterile materials |
+| polyamide | Passive Exoskeletons | 75 chemfuel, 8 plasteel | 25 | 24,000 | Biofuel refining, Drug production, Basic factories |
+| laundry detergent | Simple Washing Machine | 100 chemfuel, 4 neutroamine | 12 | 24,000 | Sterile materials, Basic factories |
+| heavy-duty laundry detergent | Simple Washing Machine | 100 chemfuel, 12 neutroamine | 12 | 32,000 | Sterile materials, Basic factories |
+<!-- end generated -->
 
 With Vanilla Chemfuel Expanded these draw their chemfuel from the pipes, as the refinery's stock bills do.
 

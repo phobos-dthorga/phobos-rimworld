@@ -659,6 +659,462 @@
           "Cost": "cost"
         }
       }
+    },
+    {
+      "doc": "docs/player-guide/chemistry.md",
+      "kind": "fact-cells",
+      "name": "chemistry-machines",
+      "options": {
+        "game": "rimworld",
+        "find": "Machine | Takes | Gives | Costs",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Costs": "cost"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio-satellites.md",
+      "kind": "fact-cells",
+      "name": "satellite-antennas",
+      "options": {
+        "game": "rimworld",
+        "find": "Antenna | Needs | Good for",
+        "with": [
+          "*"
+        ],
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Needs": "research"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/vehicle-workshop.md",
+      "kind": "fact-cells",
+      "name": "yard-building-upgrades",
+      "options": {
+        "game": "rimworld",
+        "find": "Building | Upgrade | Needs",
+        "key": "Upgrade",
+        "with": [
+          "SmashPhil.VehicleFramework"
+        ],
+        "types": [
+          "PhobosBuildingUpgradeDef"
+        ],
+        "columns": {
+          "Needs": "research"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/factory.md",
+      "kind": "fact-cells",
+      "name": "factory-other-mods-bills",
+      "options": {
+        "game": "rimworld",
+        "find": "Bill | Mod | Inputs",
+        "with": [
+          "*"
+        ],
+        "types": [
+          "ProcessDef"
+        ],
+        "labels": [
+          "make {}"
+        ],
+        "columns": {
+          "Inputs": "ingredients",
+          "Output": "count",
+          "Time (ticks)": "time",
+          "Research": "research"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/factory.md",
+      "kind": "fact-cells",
+      "name": "pathogen-bills",
+      "options": {
+        "game": "rimworld",
+        "find": "Bill | Inputs | Output | Time (ticks) | Research",
+        "with": [
+          "*"
+        ],
+        "types": [
+          "ProcessDef"
+        ],
+        "skip": [
+          "each vaccine",
+          "each antiserum"
+        ],
+        "columns": {
+          "Inputs": "ingredients",
+          "Output": "count",
+          "Time (ticks)": "time",
+          "Research": "research"
+        },
+        "labels": [
+          "synthesize {}"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/factory.md",
+      "kind": "fact-cells",
+      "name": "neutroamine-bills",
+      "options": {
+        "game": "rimworld",
+        "find": "Bill | Inputs | Output | Time | Who adds it",
+        "with": [
+          "*"
+        ],
+        "types": [
+          "ProcessDef"
+        ],
+        "skip": [
+          "Synthesize neutroamine",
+          "Synthesize neutroamine from insect meat",
+          "Synthesize neutroamine from fish meat"
+        ],
+        "columns": {
+          "Inputs": "ingredients",
+          "Output": "count",
+          "Time": {
+            "fact": "time",
+            "format": "{} ticks"
+          }
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/factory.md",
+      "kind": "fact-cells",
+      "name": "soup-bill",
+      "options": {
+        "game": "rimworld",
+        "find": "Route | Raw food | Makes",
+        "with": [
+          "*"
+        ],
+        "types": [
+          "ProcessDef"
+        ],
+        "cells": {
+          "Cook simple soup (this bill)": {
+            "Raw food": {
+              "thing": "PhobosFactory_CookSimpleSoup",
+              "fact": "ingredients"
+            },
+            "Makes": {
+              "thing": "PhobosFactory_CookSimpleSoup",
+              "fact": "products"
+            },
+            "Time": {
+              "thing": "PhobosFactory_CookSimpleSoup",
+              "fact": "time",
+              "format": "{} ticks"
+            }
+          }
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/working-vehicles.md",
+      "kind": "fact-cells",
+      "name": "working-vehicle-sizes",
+      "options": {
+        "game": "rimworld",
+        "find": "Vehicle | Size (cells)",
+        "with": [
+          "*"
+        ],
+        "types": [
+          "VehicleDef"
+        ],
+        "rows": {
+          "Pintle water, fuel and paste bowsers": [
+            "Phobos_WaterBowser",
+            "Phobos_FuelBowser",
+            "Phobos_PasteBowser"
+          ]
+        },
+        "together": true,
+        "skip": [
+          "Fathom seabed crawler"
+        ],
+        "columns": {
+          "Size (cells)": "size"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/truck-armour.md",
+      "kind": "fact-cells",
+      "name": "truck-armour-kits",
+      "options": {
+        "game": "rimworld",
+        "find": "Kit | Trucks | What it does | Weight",
+        "with": [
+          "*"
+        ],
+        "types": [
+          "UpgradeNode"
+        ],
+        "together": true,
+        "labels": [
+          "{} fire suppression"
+        ],
+        "columns": {
+          "Weight": {
+            "fact": "field:upgrades/li/vehicleStats/li[def='Phobos_KitKilograms']/value|kg",
+            "missing": "keep"
+          }
+        },
+        "cells": {
+          "Heavy cab plates": {
+            "Weight": {
+              "things": [
+                "Phobos_DrillRig_UpgradeTree.PhobosHeavyCabPlates",
+                "Phobos_GeneratorSet_UpgradeTree.PhobosHeavyCabPlates",
+                "Phobos_SurveyTruck_UpgradeTree.PhobosHeavyCabPlates",
+                "Phobos_Tanker_UpgradeTree.PhobosHeavyCabPlates",
+                "Phobos_Tipper_UpgradeTree.PhobosHeavyCabPlates"
+              ],
+              "fact": "field:upgrades/li/vehicleStats/li[def='Phobos_KitKilograms']/value|kg",
+              "format": "{} more"
+            }
+          }
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio-telescopes.md",
+      "kind": "fact-cells",
+      "name": "great-telescopes",
+      "options": {
+        "game": "rimworld",
+        "find": "**Great dish** | **Great bowl**",
+        "with": [
+          "*"
+        ],
+        "cells": {
+          "Size": {
+            "Great dish": {
+              "thing": "PhobosRadio_GreatDish",
+              "fact": "size"
+            },
+            "Great bowl": {
+              "thing": "PhobosRadio_GreatBowl",
+              "fact": "size"
+            }
+          },
+          "Costs": {
+            "Great dish": {
+              "thing": "PhobosRadio_GreatDish",
+              "fact": "cost"
+            },
+            "Great bowl": {
+              "thing": "PhobosRadio_GreatBowl",
+              "fact": "cost"
+            }
+          },
+          "Power": {
+            "Great dish": {
+              "thing": "PhobosRadio_GreatDish",
+              "fact": "power"
+            },
+            "Great bowl": {
+              "thing": "PhobosRadio_GreatBowl",
+              "fact": "power"
+            }
+          }
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/osprey-and-spartan.md",
+      "kind": "fact-cells",
+      "name": "osprey-figures",
+      "options": {
+        "game": "rimworld",
+        "find": "Fact | Figure",
+        "cells": {
+          "Cargo": {
+            "Figure": {
+              "thing": "Phobos_Osprey",
+              "fact": "field:vehicleStats/CargoCapacity|kg"
+            }
+          },
+          "Fuel": {
+            "Figure": {
+              "thing": "Phobos_Osprey",
+              "facts": [
+                "field:comps/li/fuelCapacity|",
+                "field:comps/li/fuelConsumptionRate|"
+              ],
+              "format": "{} chemfuel tank, {} a day"
+            }
+          }
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/generator-set.md",
+      "kind": "fact-cells",
+      "name": "generator-set-figures",
+      "options": {
+        "game": "rimworld",
+        "find": "Fact | Figure",
+        "cells": {
+          "Output at full health": {
+            "Figure": {
+              "thing": "Phobos_GeneratorSet",
+              "fact": "field:vehicleStats/Phobos_GeneratorOutput|W"
+            }
+          }
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/power-lines.md",
+      "kind": "fact-cells",
+      "name": "power-places",
+      "options": {
+        "game": "rimworld",
+        "find": "Place | Makes | Where",
+        "types": [
+          "WorldObjectDef"
+        ],
+        "columns": {
+          "Research": "refs:modExtensions/li/research"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/radar.md",
+      "kind": "fact-cells",
+      "name": "air-defence-systems",
+      "options": {
+        "game": "rimworld",
+        "find": "System | Reaches | Height | Holds",
+        "with": [
+          "*"
+        ],
+        "cells": {
+          "Short-range": {
+            "Reaches": {
+              "thing": "PhobosRadio_LauncherShortRange",
+              "facts": [
+                "field:.//minRangeMetres|m",
+                "field:.//maxRangeMetres|km/1000"
+              ],
+              "format": "{} to {}"
+            },
+            "Height": {
+              "thing": "PhobosRadio_LauncherShortRange",
+              "facts": [
+                "field:.//maxHeightMetres|km/1000"
+              ],
+              "format": "Up to {}"
+            },
+            "Holds": {
+              "thing": "PhobosRadio_LauncherShortRange",
+              "fact": "field:comps/li/fuelCapacity|"
+            }
+          },
+          "Medium-range": {
+            "Reaches": {
+              "thing": "PhobosRadio_LauncherMediumRange",
+              "facts": [
+                "field:.//minRangeMetres|/1000",
+                "field:.//maxRangeMetres|km/1000"
+              ],
+              "format": "{} to {}"
+            },
+            "Height": {
+              "thing": "PhobosRadio_LauncherMediumRange",
+              "facts": [
+                "field:.//minHeightMetres|m",
+                "field:.//maxHeightMetres|km/1000"
+              ],
+              "format": "{} to {}"
+            },
+            "Holds": {
+              "thing": "PhobosRadio_LauncherMediumRange",
+              "fact": "field:comps/li/fuelCapacity|"
+            }
+          },
+          "Long-range": {
+            "Reaches": {
+              "thing": "PhobosRadio_LauncherLongRange",
+              "facts": [
+                "field:.//minRangeMetres|/1000",
+                "field:.//maxRangeMetres|km/1000"
+              ],
+              "format": "{} to {}"
+            },
+            "Height": {
+              "thing": "PhobosRadio_LauncherLongRange",
+              "facts": [
+                "field:.//minHeightMetres|m",
+                "field:.//maxHeightMetres|km/1000"
+              ],
+              "format": "{} to {}"
+            },
+            "Holds": {
+              "thing": "PhobosRadio_LauncherLongRange",
+              "fact": "field:comps/li/fuelCapacity|"
+            }
+          }
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio.md",
+      "kind": "fact-cells",
+      "name": "station-weights",
+      "options": {
+        "game": "rimworld",
+        "find": "What | Weighs | Its upgrades add",
+        "with": [
+          "*"
+        ],
+        "types": [
+          "ThingDef"
+        ],
+        "rows": {
+          "Compact, full-size ground-plane": [
+            "PhobosRadio_Whip",
+            "PhobosRadio_WhipFullSize"
+          ],
+          "Mast": "PhobosRadio_Mast",
+          "Desk, terminal, HF station": [
+            "PhobosRadio_BaseStation",
+            "PhobosRadio_RadioTerminal",
+            "PhobosRadio_HfStation"
+          ],
+          "Linear, heavy linear amplifier": [
+            "PhobosRadio_LinearAmplifier",
+            "PhobosRadio_HeavyLinearAmplifier"
+          ]
+        },
+        "together": true,
+        "skip": [
+          "Wire antennas"
+        ],
+        "columns": {
+          "Weighs": {
+            "fact": "mass",
+            "each": true
+          }
+        }
+      }
     }
   ]
 }

@@ -107,12 +107,15 @@ Three settings beside it, all **off** until you turn them on:
 3. **Leave people there to build**, as a halted caravan. Bring more with **Hand over materials**. Later parts need **Construction 4 to 8**.
 4. **Plan a line** from the place's own button, and lay it. A home takes the power with a transformer set to **Takes power in**.
 
+<!-- generated: table power-places -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Place | Makes | Where | With Odyssey, better ground | Research |
 | --- | --- | --- | --- | --- |
 | **Dam** | Up to **12,000 W**, day and night. A creek makes a quarter of a huge river. Less in hard frost | A river in hills | Headwater, river confluence, valley, chasm | Watermill generator |
 | **Wind ridge** | Up to **10,000 W**, about a third of it on average. It changes every few hours | Hills or mountains beside flat land or water | Windy, cliffs, plateau | Electricity |
 | **Geothermal field** | **8,000 W**, always | Hot ground: about 1 tile in 100 | High geothermal activity, hot springs, lava | Geothermal power |
-| **Solar field** | Up to **10,000 W** at noon, nothing at night. Less in cloudy lands | Flat land | Sunny, dry lake, dunes | Solar panels |
+| **Solar field** | Up to **10,000 W** at noon, nothing at night. Less in cloudy lands | Flat land | Sunny, dry lake, dunes | Solar panel |
+<!-- end generated -->
 
 - **The wind ridge and the solar field make a third after their first part.** The other two make nothing until they are finished.
 - **Wind and sun want batteries at home.** A dam or hot ground does not.

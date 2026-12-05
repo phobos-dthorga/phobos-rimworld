@@ -98,11 +98,14 @@ Setting: **Radar warns of drop and air raids**, on. Off, raids come as usual.
 
 Make **missiles** at the fabrication bench. Colonists haul them to the launcher.
 
+<!-- generated: table air-defence-systems -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Short-range, Medium-range, Long-range. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | System | Reaches | Height | Holds | Fires at |
 | --- | --- | --- | --- | --- |
 | **Short-range** | 400 m to 6.8 km | Up to 3 km | 4 | Aircraft and pods **over the colony**; air raids in their last kilometres |
 | **Medium-range** | 1.5 to 25 km | 60 m to 13.7 km | 3 | Drop and air raids **on their way in** |
 | **Long-range** | 7 to 35 km | 450 m to 27 km | 1 | A drop's carrier on its way in; never a low air raid |
+<!-- end generated -->
 
 - **Only the short-range system fires over the colony itself.** The others thin out a raid while the radar holds it. Cut down far enough, it turns back.
 - **A pod that is hit still lands**, with everyone inside downed.

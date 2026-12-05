@@ -29,6 +29,8 @@ counterparts have. Looking after any vehicle starts at [vehicle systems](vehicle
 
 Each name is a real word from engineering or earth science that says something true about the job.
 
+<!-- generated: table working-vehicle-sizes -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Size (cells) column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Vehicle | Size (cells) | Job | Its page |
 | --- | --- | --- | --- |
 | **Datum survey truck** (D1) | 3 x 7 | Finds ore anywhere you can drive | [Ore trucks](ore-trucks.md#datum-survey-truck) |
@@ -43,6 +45,7 @@ Each name is a real word from engineering or earth science that says something t
 | **V-22 Osprey** | 5 x 9 | A tiltrotor: lifts off like a helicopter, crosses the world like an aeroplane | [Osprey and Spartan](osprey-and-spartan.md#v-22-osprey) |
 | **C-27J Spartan** | 5 x 11 | A turboprop transport from rough strips, with parachute drops | [Osprey and Spartan](osprey-and-spartan.md#c-27j-spartan) |
 | **Fathom seabed crawler** (F1) | 4 x 9 | A small submarine, set aside for now and off the build menu | [Submarines](submarines.md) |
+<!-- end generated -->
 
 Armour, gun rings and smoke for the trucks: [truck armour](truck-armour.md).
 

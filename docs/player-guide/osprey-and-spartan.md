@@ -22,6 +22,8 @@ Research **tiltrotor aircraft** (after turbine engines) and build it at the moto
 gearboxes, four flight computers and three hydraulic actuators, with steel, plasteel and components. RimThunder's turbines stand in
 for ours, and Rimefeller's composite for the blades' plasteel.
 
+<!-- generated: table osprey-figures -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Cargo, Fuel. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Fact | Figure |
 | --- | --- |
 | Crew | Two pilots, a crew chief at the ramp, 24 seats in the cabin |
@@ -29,6 +31,7 @@ for ours, and Rimefeller's composite for the blades' plasteel.
 | Speed between places | 17.5, twice as fast as any helicopter |
 | Fuel | 1,500 chemfuel tank, 200 a day |
 | Paint | The grey takes your main colour, the orange bands your second |
+<!-- end generated -->
 
 **Its weights and engines are the real machine's**, so it lifts less on a hot day or high up, and with a full cabin flies below the
 height where its passengers would need oxygen.

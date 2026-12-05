@@ -182,19 +182,22 @@ It is about 50 degrees wide, and does not see over the horizon: height helps mor
 - **Run coax to the new spot first**, and **let an upgrade finish before you move it**, or that work is cancelled.
 - **A camp that needs no generator**: a station with a **station battery** and **solar panel**, a mast and a few cells of coax. About 100 kg, so take a vehicle or a pack animal.
 
+<!-- generated: table station-weights -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Weighs column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | What | Weighs | Its upgrades add |
 | --- | --- | --- |
 | Compact, full-size ground-plane | 7.5 kg, 12.5 kg | 6 to 10 kg each |
-| Mast | 31 kg | 6 to 20 kg each; adaptive array 47 kg |
-| Trap vertical | 24 kg | Full radial field 20 kg |
+| Mast | 30.6 kg | 6 to 20 kg each; adaptive array 47 kg |
+| Trap vertical | 23.7 kg | Full radial field 20 kg |
 | Wire antennas | 11 kg (12 m inverted V) to 81 kg (160 m dipole) | Telescopic mast 15 kg, lattice tower 101 kg; the rest 3 to 20 kg |
 | Yagi beam | 113 kg | Taller tower 61 kg; longer boom 41 kg |
-| Desk, terminal, HF station | 52 kg, 64 kg, 63 kg | Batteries 7 to 11 kg; solar panel 8 kg; radioisotope cell 45 kg; the rest 3 to 24 kg |
-| Linear, heavy linear amplifier | 21 kg, 43 kg | Harmonic filter 6 kg |
-| Sky antenna, large sky antenna | 8 kg, 21 kg | 6 and 9 kg |
-| Tracking beam, heavy tracking beam | 52 kg, 124 kg | 6 and 9 kg |
+| Desk, terminal, HF station | 51.8 kg, 64.2 kg, 63 kg | Batteries 7 to 11 kg; solar panel 8 kg; radioisotope cell 45 kg; the rest 3 to 24 kg |
+| Linear, heavy linear amplifier | 21.2 kg, 43 kg | Harmonic filter 6 kg |
+| Sky antenna, large sky antenna | 8.1 kg, 21.2 kg | 6 and 9 kg |
+| Tracking beam, heavy tracking beam | 52.4 kg, 124 kg | 6 and 9 kg |
 | Satellite dish, bounce array | 136 kg, 166 kg | 6 and 9 kg |
 | Microwave dish, large microwave dish | 25 kg, 80 kg | Dish tower 61 kg; one-watt radio 7 kg; laser head 11 kg; troposcatter set 36 kg |
+<!-- end generated -->
 
 ## Channels, and the station's tabs
 
@@ -231,7 +234,7 @@ It is about 50 degrees wide, and does not see over the horizon: height helps mor
 | --- | --- | --- |
 | **Lead-acid station battery** | About 7.5 hours on the HF station, 10 on the desk | Wears when drawn deep or left run down. **Run down in a freezing room, it cracks** |
 | **Lithium station battery** (after Microelectronics) | About 13.5 hours on HF | **Takes no charge in a room below 0 °C** |
-| **Station solar panel** (after Solar panels) | Charges the battery by day, with no power line | Does nothing without a battery |
+| **Station solar panel** (after Solar panel) | Charges the battery by day, with no power line | Does nothing without a battery |
 | **Radioisotope cell** (after Fabrication) | 70 watts for good: **a desk needs nothing else, ever** | 15 plasteel, 40 uranium and 2 components (7 plutonium in place of the uranium with Dubs Rimatomics). It warms its room. **A blast that wrecks the station can crack it** and leave [radioactive dust](getting-started.md#radioisotope-generators) |
 
 - **Battery and solar together need no generator**, so a far repeater passes calls on all night.
