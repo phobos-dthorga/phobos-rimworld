@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -232,7 +233,7 @@ public static class LinePlanner
         for (int i = 1; i < way.Count; i++)
         {
             Vector3 a = Find.WorldGrid.GetTileCenter(way[i - 1]), b = Find.WorldGrid.GetTileCenter(way[i]);
-            GenDraw.DrawWorldLineBetween(a + a.normalized * 0.08f, b + b.normalized * 0.08f, LineTextures.Choosing, 1.2f);
+            KitGlobe.Segment(a + a.normalized * 0.08f, b + b.normalized * 0.08f, LineTextures.Choosing, 1.2f);
         }
     }
 

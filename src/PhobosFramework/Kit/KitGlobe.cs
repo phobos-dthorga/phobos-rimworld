@@ -52,10 +52,13 @@ public static class KitGlobe
         return lineMaterials[colour] = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, colour, LineRenderQueue);
     }
 
-    /// <summary>A line along the globe's surface between two points, in short straight pieces (moved here from the radio's WorldArcs).</summary>
-    public static void Arc(Vector3 a, Vector3 b, Material material, float width)
+    /// <summary>
+    /// A line along the globe's surface between two points, in short straight pieces (moved here from the radio's WorldArcs), <paramref name="lift"/>
+    /// above it.
+    /// </summary>
+    public static void Arc(Vector3 a, Vector3 b, Material material, float width, float lift = Lift)
     {
-        float radius = a.magnitude + Lift;
+        float radius = a.magnitude + lift;
         float degrees = Vector3.Angle(a, b);
         int pieces = Mathf.Max(1, Mathf.CeilToInt(degrees / DegreesPerPiece));
         Vector3 previous = a.normalized * radius;
@@ -88,6 +91,21 @@ public static class KitGlobe
             edge = next;
         }
     }
+
+    /// <summary>
+    /// One straight piece between two points (GAT3): for a line its caller has already cut into pieces, or one that runs straight through space,
+    /// such as up to a satellite. Drawn at once, as <see cref="Arc"/> is.
+    /// </summary>
+    public static void Segment(Vector3 a, Vector3 b, Material material, float width) => GenDraw.DrawWorldLineBetween(a, b, material, width);
+
+    /// <summary>
+    /// The game's own ring of tiles round a tile, as its selection overlays draw (GAT3). It floods every tile inside it each time its middle moves
+    /// to another tile, so it is for a place that stays put; a moving one takes <see cref="Ring"/>.
+    /// </summary>
+    public static void TileRing(PlanetTile centre, int radiusTiles) => GenDraw.DrawWorldRadiusRing(centre, radiusTiles);
+
+    /// <summary>Where a point on the globe stands on the screen, in GUI coordinates, for a label or a box drawn beside it (GAT3).</summary>
+    public static Vector2 ScreenAt(Vector3 point) => GenWorldUI.WorldToUIPosition(point);
 
     /// <summary>
     /// Hands the kit a mark to draw this frame, with its label, hover card and click. Call it from a world component's update while the planet
