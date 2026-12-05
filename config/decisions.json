@@ -1,4 +1,104 @@
 {
-  "schemaVersion": 1,
-  "decisions": []
+    "schemaVersion": 1,
+    "decisions": [
+        {
+            "id": "lm-first-slice",
+            "question": "Which Location Matters ideas should be built first?",
+            "context": "Rows LM1 to LM11 in the record. LM1 gives each storyteller raid a home town; LM2 points the radar at it; LM11 fixes our raid warnings leaving a raid's faction set when they don't hold it.",
+            "options": [
+                {
+                    "id": "home-bearing-fix",
+                    "label": "LM1, LM2 and LM11",
+                    "detail": "The home town, the true radar bearing and our fix, as one slice"
+                },
+                {
+                    "id": "through-lm5",
+                    "label": "LM1 to LM5 together",
+                    "detail": "Also beaten raids weaken their town, shot-down raiders count, and it is heard on the radio"
+                },
+                {
+                    "id": "record-only",
+                    "label": "Keep it as a record for now",
+                    "detail": "Nothing built yet"
+                }
+            ],
+            "lean": "home-bearing-fix",
+            "why": "Every later row stands on the home town, and LM11 is a fix to our own code",
+            "from": "docs/development/location-matters-lessons.md",
+            "asked": "2026-12-06"
+        },
+        {
+            "id": "lm-weakened-defenders",
+            "question": "Should a beaten raid also mean fewer defenders when you attack its home town?",
+            "context": "LM3's first form only changes what you learn and the town's radio savings. Fewer defenders means patching the pawn generation that Custom Base Framework and RimPacts also patch.",
+            "options": [
+                {
+                    "id": "not-yet",
+                    "label": "Not yet",
+                    "detail": "What you learn and the radio savings first"
+                },
+                {
+                    "id": "yes",
+                    "label": "Yes, fewer defenders too",
+                    "detail": "Attacking soon after a beaten raid is easier; one more patch beside two other mods'"
+                }
+            ],
+            "lean": "not-yet",
+            "why": "It works without touching other mods' pawn generation, and can be added later",
+            "from": "docs/development/location-matters-lessons.md",
+            "asked": "2026-12-06"
+        },
+        {
+            "id": "lm-land-quality",
+            "question": "Should land quality (LM7) shape the sizes of towns we draw?",
+            "context": "Only towns that no mod gives a plan. In a running world, drawn sizes would change, so a trade partner could shrink.",
+            "options": [
+                {
+                    "id": "new-worlds",
+                    "label": "New worlds only",
+                    "detail": "No town changes size under the player"
+                },
+                {
+                    "id": "all-worlds",
+                    "label": "Every world, now",
+                    "detail": "Running worlds redraw their towns once"
+                },
+                {
+                    "id": "not-now",
+                    "label": "Not now",
+                    "detail": "Drawn sizes stay as they are"
+                }
+            ],
+            "lean": "new-worlds",
+            "why": "Good land grows big towns, without surprising a running game",
+            "from": "docs/development/location-matters-lessons.md",
+            "asked": "2026-12-06"
+        },
+        {
+            "id": "lm-storyteller-reach",
+            "question": "How far may our mods go into the storyteller's own choices of raid size and frequency?",
+            "context": "Location Matters limits raid size to nearby towns' strength (LM8) and changes how often threats come by how many enemies are near (LM9). Both override the storyteller; CE, Fortified and RimPacts already change raid points in your game.",
+            "options": [
+                {
+                    "id": "none",
+                    "label": "Not at all",
+                    "detail": "Origins and consequences only; the storyteller decides when, who and how big"
+                },
+                {
+                    "id": "size-off",
+                    "label": "Raid size by home town, off by default",
+                    "detail": "LM8 as a setting players choose; high risk"
+                },
+                {
+                    "id": "size-and-frequency",
+                    "label": "Size and frequency",
+                    "detail": "LM8 and LM9, both settings"
+                }
+            ],
+            "lean": "none",
+            "why": "Taking over the storyteller is where the mod's clashes with other mods come from",
+            "from": "docs/development/location-matters-lessons.md",
+            "asked": "2026-12-06"
+        }
+    ]
 }

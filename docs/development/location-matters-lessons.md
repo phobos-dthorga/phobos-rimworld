@@ -1,0 +1,158 @@
+# Location Matters: what we learn from it (6 Dec 2026)
+
+**Status (6 Dec 2026):** design only. Nothing here is built; rows LM1 to LM11 wait for the owner's word, slice by slice. Not tested in game.
+
+**Read this first:**
+
+- **The owner will not run the mod** (6 Dec 2026: "more interested in using this mod for inspiration"). It is subscribed and switched
+  off, for study. So nothing here depends on it, and no row ties into it.
+- **Our town sizes already exist.** Its biggest feature, towns of levels 1 to 5, is mostly what [A living region](living-region.md)
+  built as LR28 (Framework 0.446.0: every town has a kind and a number of people, read from Custom Base Framework where it is there).
+  The new ideas here are **where a raid comes from**, and **what a raid costs the town that sent it**.
+- **The agent's main lean [A]: add origins and consequences, never take over the storyteller.** The storyteller still decides when a
+  raid comes, who sends it and how big it is. We decide which town it came from, and what follows from that. The mod does the
+  opposite, and that is where its faults with other mods come from ([Lessons](#lessons-what-not-to-copy)).
+- **Radio work, so performance first** ([the radio's rules](../../src/PhobosRadio/AGENTS.md)): every row states its cost
+  ([Its cost](#its-cost)).
+
+How to read it:
+
+- **The mod**: [Location Matters](https://steamcommunity.com/sharedfiles/filedetails/?id=3840582600) by Black Phoenix
+  (`BlackPhoenix.locationmatters`), RimWorld 1.7, last updated 28 Nov 2026, 11,582 subscribers when read. Authorship is theirs; Steam
+  only hosts it.
+- **[code]** was read on 6 Dec 2026 from the C# source the mod ships in its own Workshop folder (`Source/`, 3,309 lines), with
+  `scripts/query-patches.py` for what else in the owner's list patches the same methods. Its licence allows anything ("Copy them
+  uncredited, reupload them [...] update, patch and fork anything"). We still copy no code: every row is our own design, and the mod
+  is named here as the source of the idea.
+- **[page]** is its Workshop description and the 50 newest of its 80 comments, read with `scripts/workshop-research.py` on 6 Dec 2026.
+  The author had replied to none of those 50.
+- **[A]** is the agent's choice or figure, for the owner to revise; **[I]** is our inference; **[O]** is the owner's.
+
+## What the mod does
+
+| Its feature | How [code, page] |
+| --- | --- |
+| **Land quality** for every world tile, about 0 to 100 | Biome, terrain, growing season, temperature, rain, rivers, coast, caves, landmarks, pollution |
+| **Town levels 1 to 5** (×0.1 to ×10) | Good land grows big towns. Trade stock, defenders and loot scale with the level |
+| **Raids come from towns in reach** (66 tiles, a transport pod's range) | Each town in reach adds to its faction's raid strength, by size and closeness. Raid points are held between a minimum and that strength |
+| **Raids use up the sender** | A raid's points come off the towns that sent it, and grow back over 40 days. Attacking them soon after meets fewer defenders |
+| **It chooses who sends each threat** | Hostile factions, manhunters and insects, weighted by local strength. One strong enemy means half as many threats, four equal ones double |
+| A ring and a land-quality card on the world map | Select a tile to see its reach and its threats |
+
+## What we already have
+
+| Its idea | Ours, built |
+| --- | --- |
+| Town levels | **Town kinds and people** (LR28, `WorldMap/TownKinds.cs`): from Custom Base Framework's plans ("metropolis", "vicus") where present, else drawn by the faction's level |
+| Big towns have more | A town's radio kit follows its size (LR1, LR28); towns save towards their next radio (LR29) |
+| Raids come from somewhere | **Only as an approximation**: the radar's bearing is the raiding faction's nearest town (RD7, marked [A] in [Radar and air defence](radar-and-air-defence.md)) |
+| Trade stock by town | Radio trade already reads the town's own stock list (`RadioTradeNet.cs`), so any mod that scales stock shows through |
+| Factions fighting each other | Crossfire between enemy factions (living region, slice 4) |
+
+## The rows
+
+Each row says what it **lets** the player do, what it **stops** and how it **changes** play (the shared design rule), and who else
+notices ([The four questions](#the-four-questions)). Kinds: **C#** or **XML**.
+
+```mermaid
+flowchart LR
+    LM1["LM1 A raid's home town"] --> LM2["LM2 Radar bearing from it"]
+    LM1 --> LM3["LM3 A beaten raid weakens it"]
+    LM1 --> LM5["LM5 Heard on the radio"]
+    LM3 --> LM4["LM4 Shot-down raiders count"]
+    LM3 --> LM5
+    LM1 --> LM6["LM6 Who can reach you"]
+    LM7["LM7 Land quality"] -.-> LM1
+    LM11["LM11 A raid we don't hold leaves as it came"]
+```
+
+| Row | What | Lets / stops / changes | Kind |
+| --- | --- | --- | --- |
+| **LM1** | **A raid's home town.** When a storyteller raid by a faction with towns reaches a colony, one of that faction's towns becomes its home, weighted by the town's people (LR28) and how close it is [A: weight = people ÷ distance in tiles]. Kept in a new, small record of each colony's recent raids (a held raid's record, `RaidHolds`, carries it too). A faction with no town (pirates at sea, mechanoids) has no home town, as now | **Lets** the player know where a raid came from. **Stops** nothing. **Changes** where a counter-attack goes | C# |
+| **LM2** | **The radar's bearing comes from the home town** instead of the nearest town, and over-the-horizon radar sees it on that line. Replaces RD7's approximation | **Lets** the bearing be true. **Stops** nothing. **Changes** which sites see a raid first, so where a far radar is worth building | C# |
+| **LM3** | **A beaten raid weakens its home town** for a while [A: back to full over 30 days]: its losses (killed, captured, fled) are noted against it. **First form [A]: what you learn and what the town can afford.** Its card says "lost 12 fighters lately", and its radio savings (LR29) take a share. **A second form is a choice for the owner**: fewer defenders when you attack it (see the decision card) | **Lets** the player strike while a town is weak. **Stops** nothing. **Changes** timing: a counter-attack has a window | C# |
+| **LM4** | **Raiders shot down on the way in count as losses** for the home town (air defence, RD10). Today they cost their faction nothing | **Lets** air defence hurt the sender, not only the raid. **Stops** nothing. **Changes** what a missile battery is worth | C# |
+| **LM5** | **Heard on the radio.** A town's own radio (LR1) and overheard raider traffic (RN30) can carry it: "the Red Cut camp sent thirty; few came back". A town with no radio says nothing, and what you hear can be late or vague, as other news is | **Lets** a watch at the radio find the window. **Stops** nothing. **Changes** listening from nice-to-have into a reason to keep someone at the set | C#, XML |
+| **LM6** | **Who can reach you.** Select one of your colonies on the world map: our world-map tab lists hostile towns near enough to raid it, with their size and any recent losses, nearest first. A ring is drawn only while the colony is selected [A: reach = the same figure LM1 uses] | **Lets** the player see the neighbourhood at a glance. **Stops** nothing. **Changes** settling and moving decisions, gravship landings included | C# |
+| **LM7** | **Land quality for every tile**, a Framework service built from what we already read (`BiomeGround`, `WorldSeasons`, rivers, coast, caves, pollution). It feeds **drawn** town sizes (good land, bigger towns) where no mod gives the town a plan. **Sizes in a running world would change**, so this is a choice for the owner (see the decision card) | **Lets** the world map look like it makes sense. **Stops** nothing. **Changes** which towns are worth trading with or fearing | C#, XML |
+| **LM8** | **Raid size held to the home town's strength.** The mod's core idea. **Set aside [A]**: it overrides the storyteller's points, which Combat Extended, Fortified and RimPacts also change in the owner's list, and it makes the first raids next to a big town large. Revived only if the owner wants it; then off by default (risk high) | Would **let** remote colonies be quiet, and **stop** big raids from small towns | C# |
+| **LM9** | **Threats more or less often, by how many enemies are near.** **Set aside [A]**: it replaces the storyteller's own choices, and the shared rule is never to design for one storyteller. The mod's version is also what clashes with our raid warnings | — | — |
+| **LM10** | **More to trade at big towns.** **Set aside [A]**: RimPacts already tops up and specialises town stock in the owner's game (two postfixes on the same method), and radio trade sees whatever it does | — | — |
+| **LM11** | **A raid we don't hold leaves as it came.** A fix to our own code, found by this read: the raid warnings set the raid's faction, plan and way in to decide whether to hold it ([RadarWarning.cs:176](../../src/PhobosRadio/Services/RadarWarning.cs#L176)), and leave them set when they don't hold it. Any mod that reads "faction already chosen" as "a scripted raid" then treats every raid on a colony with a radar as scripted. Put back what we set when we decline | **Lets** other mods' raid rules work beside our radar. **Stops** nothing. **Changes** nothing the player sees with our mods alone | C# |
+
+## The four questions
+
+Who or what outside the thing notices (the shared rule's fourth question):
+
+| Row | Who notices |
+| --- | --- |
+| LM1 | The raid letter ("from Red Cut"), the colony's record of recent raids, every later row |
+| LM2 | The radar scope, the warning letter, the over-the-horizon picture |
+| LM3 | The town's card, its radio savings (LR29), so its radio kit grows more slowly |
+| LM4 | The same as LM3, and the air-defence letter ("12 shot down; Red Cut will feel it") |
+| LM5 | The radio log, the people on watch, news between towns |
+| LM6 | Nobody else: a view for the player, by choice |
+| LM7 | Town kinds (LR28), and through them every town's radio kit and trade |
+| LM11 | Other authors' raid rules |
+
+## Risks, and their settings
+
+The shared rule: a behaviour that puts the player's things or people at risk has its own setting, on by default unless its risk is
+high. Grades are the agent's proposals [A].
+
+| Row | Risk to the player | Grade | Setting |
+| --- | --- | --- | --- |
+| LM1, LM2, LM5, LM6, LM11 | None: they inform | None | None needed |
+| LM3, LM4 (first form) | None to the player; towns' radios grow more slowly | None | One setting for both, "Beaten raids weaken their town", **on** |
+| LM3 (second form: fewer defenders) | None to the player: it makes attacks easier | Low | The same setting |
+| LM7 | Town sizes change in a running world: a trade partner may shrink | Low | "Land shapes town sizes", **off in a running world** until chosen |
+| LM8 (set aside) | Big early raids near big towns | High | Would start **off** |
+
+## Its cost
+
+The radio's rule: what it touches, how often, and what makes it run again.
+
+| Row | Cost [A, to be measured with `scripts/perf.py` once built] |
+| --- | --- |
+| LM1 | **Once per raid**: a pass over one faction's towns (a few dozen at most). Nothing per tick |
+| LM2 | Nothing new: the bearing is worked out once when the raid is held, as now |
+| LM3, LM4 | One small record per town that lost fighters, read when its card opens; recovery worked out from the time, never ticked |
+| LM5 | Rides on the radio news already sent; no new tick |
+| LM6 | **Only while a colony is selected**, and kept until the towns change. The mod draws its level numbers on every frame, and one comment reports stutter; ours draws nothing when nothing is selected |
+| LM7 | Once per tile when first asked, cached like town kinds; nothing saved |
+| LM11 | Three fields saved and put back, on raids already being looked at |
+
+## Lessons: what not to copy
+
+What the mod's code and its comments show, for every design of ours that touches raids or the world map:
+
+1. **Don't read "faction already chosen" as "scripted"** [code]. Its raid hook steps aside whenever a raid's faction is set, so any mod
+   that looks ahead (our radar, among others) switches part of it off without anyone knowing. Mark our own raids explicitly instead.
+2. **Don't clamp other mods' changes back** [code]. Its minimum raid size, applied when the raid lands, lifts a raid our air defence
+   thinned on the way in. A rule applied late should know what earlier rules meant.
+3. **Scale stacks, not items** [page]. Multiplying loot made 40 T-shirts in one storeroom. Anything we multiply that does not stack must
+   be counted in whole things, or not multiplied.
+4. **Space needs its own rule** [page]. Orbital towns scored as wasteland, so the Traders Guild's bases came out tiny, and its numbers
+   were drawn over the map in orbit. Our world rows must say what they do on each planet layer.
+5. **Nothing drawn every frame for the whole world** [page, code]. Its labels are drawn on every frame of the world map; our radio rule
+   already forbids that.
+6. **Ask before replacing another mod's map generation** [page]. Players report its small-town map replacing Insectors' and insect
+   hives' own base generation.
+
+## Decision cards
+
+Four questions for the owner, in `config/decisions.json` with the agent's lean:
+
+| Card | Question | Lean [A] |
+| --- | --- | --- |
+| `lm-first-slice` | Which rows first? | **LM1, LM2 and LM11**: the home town, the true bearing and our fix, one slice |
+| `lm-weakened-defenders` | Does a beaten raid also mean fewer defenders when you attack its town? | **Not yet**: what you learn and the radio savings first. Fewer defenders means patching the same pawn generation that Custom Base Framework and RimPacts patch |
+| `lm-land-quality` | Should land quality shape drawn town sizes? | **New worlds only**, so no town changes size under the player |
+| `lm-storyteller-reach` | How far may we go into the storyteller's choices (LM8, LM9)? | **Not at all**: origins and consequences only |
+
+## Sources
+
+- [Location Matters](https://steamcommunity.com/sharedfiles/filedetails/?id=3840582600), Black Phoenix, Steam Workshop; description and
+  comments read 6 Dec 2026. Its shipped source, read the same day; nothing copied.
+- Our own records: [A living region](living-region.md) (LR1, LR28, LR29, slice 4), [Radar and air defence](radar-and-air-defence.md)
+  (RD7, RD10), [The over-the-horizon radar](radio-over-the-horizon.md).
