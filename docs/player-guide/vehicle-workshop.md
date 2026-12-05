@@ -156,7 +156,7 @@ part is whole.
 | **Cargo hook** | A helicopter's hook mount | Lifts a vehicle on a sling |
 | **Fast-rope bar**, **rescue hoist** | The Osprey | See [the Osprey](osprey-and-spartan.md#v-22-osprey) |
 | **Cabin oxygen** | An aircraft's oxygen panel | Oxygen for everyone aboard while the engine runs |
-| **Litter kit** | An aircraft's cabin, or the Humvee, MaxxPro, M113, Land Cruiser J70 or Wiesel, which had ambulance versions | Up to 4 casualties lying down: see [aircraft](aircraft-and-sling-loads.md#an-air-ambulance) |
+| **Litter kit** | An aircraft's cabin, or the Humvee, MaxxPro, M113, Land Cruiser J70 or Wiesel, which had ambulance versions | Up to 4 casualties lying down: see [aircraft](air-drops-and-rescue.md#an-air-ambulance) |
 | **Navigation set**, **autopilot**, **night sight**, **radar** | An aircraft | Avionics it lacks: see [aircraft](aircraft-and-sling-loads.md#avionics) |
 | **Optionally piloted kit** | An aircraft with the autopilot | Flies its round with nobody aboard: see [an aircraft's round](convoys-and-remote.md#an-aircrafts-round) |
 | **Vehicle extinguisher** | Any vehicle | Three charges against a fire on it; taken off, the kit keeps the charges it has left |
@@ -258,7 +258,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | **Cargo hook** | hook mount (helicopters) | [Aircraft](aircraft-and-sling-loads.md) |
 | **Fast-rope bar**, **rescue hoist** | fast-rope bar mount, hoist mount (the Osprey) | [The Osprey](osprey-and-spartan.md#v-22-osprey) |
 | **Cabin oxygen** | cabin oxygen panel | [Aircraft](aircraft-and-sling-loads.md) |
-| **Litter kit**, **litter kit with vitals monitor** | cabin (aircraft, and the land vehicles in the table above) | [An air ambulance](aircraft-and-sling-loads.md#an-air-ambulance) |
+| **Litter kit**, **litter kit with vitals monitor** | cabin (aircraft, and the land vehicles in the table above) | [An air ambulance](air-drops-and-rescue.md#an-air-ambulance) |
 | **Navigation set** | avionics bay | [Avionics](aircraft-and-sling-loads.md#avionics) |
 | **Autopilot** | autopilot servos | [Avionics](aircraft-and-sling-loads.md#avionics) |
 | **Night sight** | sensor station | [Avionics](aircraft-and-sling-loads.md#avionics) |

@@ -105,7 +105,7 @@ aircraft parts.
   fuel bar's target down**, as the real aircraft trades fuel for payload.
 - **Its hold takes one vehicle** up to 2 by 5 cells and 8,600 kg, up the ramp.
 - **It drops by parachute**: people from two doors, bundles two a second, and up to two vehicles on platforms of up to 6,000 kg
-  ([dropping by parachute](aircraft-and-sling-loads.md#dropping-by-parachute)).
+  ([dropping by parachute](air-drops-and-rescue.md#dropping-by-parachute)).
 - **Low extraction (LAPES)**: press **Low extraction**, pick where the load should touch down and the way it slides, on a clear
   level strip. It comes down to a few feet and pulls one empty vehicle of up to 5,000 kg out on its platform, to slide about 6
   cells and stop where you put it. It needs a heavy-drop rig in its cargo. **The load lands hard more often than by parachute, and

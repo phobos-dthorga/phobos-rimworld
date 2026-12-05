@@ -156,7 +156,7 @@ batteries on **Hold fire** until they have come, and it can't happen. If it does
 
 **An ally of industrial level or later offers Request a supply drop**: about 800 silver's worth of food, medicine or materials, for 15
 goodwill, once a day for each ally. How it comes down is the same as above, but at your drop zone marker or trade drop spot. More is in
-[aircraft and sling loads](aircraft-and-sling-loads.md#supply-drops-from-allies).
+[aircraft and sling loads](air-drops-and-rescue.md#supply-drops-from-allies).
 
 ## The settings
 

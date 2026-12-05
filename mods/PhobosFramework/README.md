@@ -84,7 +84,7 @@ oxygen working (5 November 2026) and a handful of vehicle features (listed on th
 - **A glass chain**, from glass sand to armoured panes, for our vehicles' glass ([the glass
   chain](../../docs/player-guide/vehicle-damage-and-repairs.md#the-glass-chain)).
 - **Supply drops from allies**: at any comms console, a gravship's too, an ally of industrial level or later sends food, medicine or
-  materials for goodwill ([supply drops](../../docs/player-guide/aircraft-and-sling-loads.md#supply-drops-from-allies)).
+  materials for goodwill ([supply drops](../../docs/player-guide/air-drops-and-rescue.md#supply-drops-from-allies)).
 - **Sounds**: one **D'thorga sounds volume** for every D'thorga mod. The sounds were made with generative AI on the owner's PC and
   picked by the owner ([how](../../docs/development/sound-generation.md)).
 - **Help with faults**: the game's log turned back on when it stops itself at 10,000 messages, a line when D'thorga code was part

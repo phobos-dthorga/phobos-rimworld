@@ -1897,7 +1897,7 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/Osprey/Vehicle_Osprey.xml`, trimm
 ### Fire-fighting tank
 
 `CompProperties_PhobosFireTank` gives an aircraft a roll-on tank: on the ground, a colonist pumps it full from open water within reach; in the air, a water drop pass
-empties it along a line and puts out the fires beneath. In play: [Fighting a fire from the air](player-guide/aircraft-and-sling-loads.md#fighting-a-fire-from-the-air).
+empties it along a line and puts out the fires beneath. In play: [Fighting a fire from the air](player-guide/air-drops-and-rescue.md#fighting-a-fire-from-the-air).
 
 - **Its size is the stat `Phobos_FireTankLitres`**, which an upgrade node raises; at 0 (the start) the comp does nothing.
 - **The drop pass is our flight's**: the aircraft needs `CompProperties_PhobosFlight`.

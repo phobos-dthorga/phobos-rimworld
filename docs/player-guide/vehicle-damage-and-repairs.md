@@ -204,7 +204,7 @@ message says when it reaches the crew.
 - **Firefoam works on a burning vehicle with Combat Extended**: foam that lands on the vehicle shrinks the fire on it, as it does
   without Combat Extended.
 - **A helicopter can drop water on a fire**: see [aircraft and sling
-  loads](aircraft-and-sling-loads.md#fighting-a-fire-from-the-air).
+  loads](air-drops-and-rescue.md#fighting-a-fire-from-the-air).
 
 ### What fire can set off
 
@@ -237,7 +237,7 @@ message says when it reaches the crew.
   materials Vehicle Framework drops where it is destroyed.
 - **A vehicle that dies burning leaves a burnt-out hull**, named so, which gives **half** the salvaged parts.
 - **Salvaged parts pay for salvaged-grade parts**: see [a destroyed part](#a-destroyed-part).
-- **A helicopter can carry a hull home** on its sling: see [aircraft and sling loads](aircraft-and-sling-loads.md#lifting-a-hull).
+- **A helicopter can carry a hull home** on its sling: see [aircraft and sling loads](aircraft-and-sling-loads.md#hulls-packed-buildings-stacks-and-cargo-nets).
 - **Hulls waiting to be taken apart are listed at the bottom of the Fleet board**, with other factions' vehicles standing
   unguarded.
 
