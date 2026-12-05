@@ -81,7 +81,7 @@ public static class CareDefOf
     public static RulePackDef PhobosRadio_TapeWords = null!;
     public static ThoughtDef PhobosRadio_HeardTape = null!;
     /// <summary>The voice of somebody who has died: a comfort, too soon, or unwelcome, in that order.</summary>
-    public static ThoughtDef PhobosRadio_HeardTheDead = null!;
+    public static ThoughtDef PhobosRadio_HeardTheDeadOnTape = null!;
     public static JobDef PhobosRadio_RecordTape = null!;
     public static JobDef PhobosRadio_PlayTape = null!;
 

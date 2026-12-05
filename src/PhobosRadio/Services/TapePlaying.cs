@@ -414,7 +414,7 @@ public sealed class HomeTape : PhobosTapeWorker
         if (!tape.SpeakerDied) return false;
         DeadVoice lands = DeadVoiceOf(tape, listener);
         if (lands != DeadVoice.Nothing && listener.needs?.mood?.thoughts?.memories is { } memories)
-            memories.TryGainMemory(ThoughtMaker.MakeThought(CareDefOf.PhobosRadio_HeardTheDead, (int)lands - 1));
+            memories.TryGainMemory(ThoughtMaker.MakeThought(CareDefOf.PhobosRadio_HeardTheDeadOnTape, (int)lands - 1));
         Messages.Message(("PhobosRadioTapes_HeardDead" + lands).Translate(listener.LabelShortCap.Named("LISTENER"), tape.SpeakerName.Named("SPEAKER")).Resolve(), listener,
             lands == DeadVoice.Comfort ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, historical: false);
         if (Seen.Wants("radio.tape-dead-voice", listener, lands.ToString())) Seen.Note("radio.tape-dead-voice", listener, tape.Title, lands.ToString());

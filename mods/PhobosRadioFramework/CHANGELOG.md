@@ -7,6 +7,10 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Fixed
 
+- **A tape of somebody who has died gives its own thought again** (found by the first night's start-up check, 6 Dec 2026): it shared
+  its name with the thought for a dead friend's voice on the air, so the game kept only that one. A tape gave "heard the dead on the
+  radio" (-8) instead of "their voice again" (+5), "their voice, too soon" (-6) or "that voice again" (-3), and the last two could
+  raise an error. For modders: the tape's ThoughtDef is now PhobosRadio_HeardTheDeadOnTape.
 - **The radar console says it needs no cable** (the owner tried to connect one with coax, 1 Dec 2026). Its description and the
   player guide now say it sees every working radar on its map by itself. Nothing in play changes.
 

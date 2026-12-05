@@ -125,7 +125,7 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>PhobosRadio_HeardTheDead</defName>
+    <defName>PhobosRadio_HeardTheDeadOnTape</defName>
     <durationDays>4</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
