@@ -1,0 +1,51 @@
+{
+  "file": "feat-molecule-paid-1.png",
+  "sha256": "925fc09898631ea5fbfc71782875de223ae46eb69128e4314c7b06ac57a560e3",
+  "date": "2026-12-05T21:25:40",
+  "prompt": "FLAT, FRONT-ON GAME ICON, seen straight on, no perspective tilt of the badge itself.\n\nCreate an ORIGINAL achievement badge for a game. Image 1 is our approved badge from the same set: match its round shape, its thick near-black rim, its dark navy night sky dotted with a few small white stars, its outline weight and flat shading ONLY, and none of its subject: no galaxy, no spiral.\n\nSquare canvas. One round badge, centred, filling about 94 percent of the canvas, on a plain pure white background outside it. Inside the rim, on the dark navy night sky: a big chunky ball-and-stick model of a molecule, one large black ball in the middle joined by short thick grey rods to two red balls and two white balls, floating inside a soft glowing cloud of pink and violet gas that drifts across the night sky.\n\nThe subject is big and simple, fills most of the badge, and reads at once when the badge is shrunk to the size of a thumbnail.\n\nStyle: a small icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours with one or two bright accents, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no hands.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/telescope-feats-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 360,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 296
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2116
+  },
+  "cost_usd": 0.0547,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 28.7,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Galaxy.png",
+      "sha256": "ae5a8c4993aeb68daf68e049419fbffd3370e5bbcdf0e24f120ac1a7618f4446",
+      "role": "our approved achievement badge from the same set, the owner's pick: match its round badge shape, its thick near-black rim, its dark navy night sky with a few small white stars, its outline weight and flat shading ONLY; draw a different subject inside"
+    }
+  ]
+}
