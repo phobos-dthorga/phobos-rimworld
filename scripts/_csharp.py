@@ -7,6 +7,7 @@ C# parser: what they cannot read they leave out rather than guess.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import functools
 import re
 
 NAMESPACE = re.compile(r'^\s*namespace\s+([\w.]+)\s*[;{]', re.MULTILINE)
@@ -39,48 +40,30 @@ def read_constants(sources):
     return constants
 
 
+# What strip_comments looks for, earliest first and, at one place, in this order: a line comment, a block comment (to the end
+# when unclosed), a verbatim string ("" inside it is a quote), a string and a character literal (a backslash keeps the next
+# character, so an escaped quote never ends one). Strings and literals run to the end when unclosed, as the compiler would read on.
+_COMMENT_OR_LITERAL = re.compile(r'''//[^\n]*|/\*.*?(?:\*/|\Z)|@"(?:[^"]|"")*"?|"(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?''', re.S)
+_NOT_NEWLINE = re.compile(r'[^\n]')
+
+
+def _blank(found):
+    text = found.group()
+    if text.startswith('//'):
+        return ' ' * len(text)
+    if text.startswith('/*'):
+        return _NOT_NEWLINE.sub(' ', text)
+    return text
+
+
+@functools.lru_cache(maxsize=8192)
 def strip_comments(text):
     """The source with every // and /* */ comment blanked to spaces (newlines kept, so line numbers hold), strings left
-    alone: an apostrophe in a comment ("the owner's rule") would otherwise read as the start of a character literal."""
-    out, index, quote = [], 0, None
-    while index < len(text):
-        char = text[index]
-        if quote:
-            out.append(char)
-            if char == '\\' and quote != 'verbatim' and index + 1 < len(text):
-                out.append(text[index + 1])
-                index += 1
-            elif quote == 'verbatim' and char == '"':
-                if text[index + 1:index + 2] == '"':
-                    out.append('"')
-                    index += 1
-                else:
-                    quote = None
-            elif char == quote:
-                quote = None
-        elif text.startswith('//', index):
-            end = text.find('\n', index)
-            end = len(text) if end < 0 else end
-            out.append(' ' * (end - index))
-            index = end
-            continue
-        elif text.startswith('/*', index):
-            end = text.find('*/', index + 2)
-            end = len(text) if end < 0 else end + 2
-            out.append(re.sub(r'[^\n]', ' ', text[index:end]))
-            index = end
-            continue
-        elif char == '@' and text[index + 1:index + 2] == '"':
-            out.append('@"')
-            quote = 'verbatim'
-            index += 1
-        elif char in '"\'':
-            out.append(char)
-            quote = char
-        else:
-            out.append(char)
-        index += 1
-    return ''.join(out)
+    alone: an apostrophe in a comment ("the owner's rule") would otherwise read as the start of a character literal.
+
+    One regular expression and a cache of each text seen (D'thorga Companion's speed round, 28 Nov 2026): reading the settings
+    history stripped every C# file four times, a character at a time, and took most of its nine seconds doing so."""
+    return _COMMENT_OR_LITERAL.sub(_blank, text)
 
 
 def call_arguments(text, start):

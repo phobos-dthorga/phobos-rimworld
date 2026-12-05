@@ -54,6 +54,19 @@ class Readers(unittest.TestCase):
         self.assertNotIn("it's", stripped)
         self.assertTrue(stripped.rstrip().endswith('c'))
 
+    def test_every_kind_of_literal_survives_and_unclosed_ones_run_to_the_end(self):
+        """D'thorga Companion's speed round (28 Nov 2026): one expression in place of a character-at-a-time loop, same output."""
+        cases = {
+            '@"a ""//"" b" // x': '@"a ""//"" b"     ',
+            "c = '\\'' // x": "c = '\\''     ",
+            'd = "esc \\" // still" /* y': 'd = "esc \\" // still"     ',
+            '"open // to the end': '"open // to the end',
+            'e /* a\r\nb */ f': 'e      \n     f',   # only newlines stay inside a block comment, so lines still count
+            '//only\nx': '      \nx',
+        }
+        for text, expected in cases.items():
+            self.assertEqual(cs.strip_comments(text), expected, text)
+
     def test_arguments_split_outside_brackets_and_strings(self):
         text = 'Call(a, Fmt("x, y"), new[] { 1, 2 }, (b, c))'
         self.assertEqual(cs.top_level_arguments(cs.call_arguments(text, text.index('('))),
