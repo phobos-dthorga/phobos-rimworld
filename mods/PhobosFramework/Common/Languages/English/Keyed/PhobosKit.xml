@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The D'thorga UI kit's gallery (Framework 0.475.0): every piece of the kit drawn as a sample, for modders. The samples' words are
+       placeholders that show what each piece is for; nothing here is a real colony's figure. -->
+  <PhobosKit_GalleryTitle>The D'thorga UI kit</PhobosKit_GalleryTitle>
+  <PhobosKit_PiecePalette>The colours: two greys, then good, caution and bad</PhobosKit_PiecePalette>
+  <PhobosKit_PieceText>A title, a quiet line and an empty list</PhobosKit_PieceText>
+  <PhobosKit_PieceRows>A section bar and rows: every other one shaded, one selected, one edged; pills and a tag</PhobosKit_PieceRows>
+  <PhobosKit_PieceButtons>Buttons: one that works, and one refused with its reason beside it</PhobosKit_PieceButtons>
+  <PhobosKit_PieceViews>A strip of views, remembered until the game closes</PhobosKit_PieceViews>
+  <PhobosKit_PieceTiles>A grid of figure tiles</PhobosKit_PieceTiles>
+  <PhobosKit_PieceMeters>A segment meter, a thin bar, toggles and a switch</PhobosKit_PieceMeters>
+  <PhobosKit_PieceIcons>The mark shown where a picture is missing, never the game's red X</PhobosKit_PieceIcons>
+  <PhobosKit_ColourQuiet>Quiet</PhobosKit_ColourQuiet>
+  <PhobosKit_ColourDim>Dim</PhobosKit_ColourDim>
+  <PhobosKit_ColourGood>Good</PhobosKit_ColourGood>
+  <PhobosKit_ColourCaution>Caution</PhobosKit_ColourCaution>
+  <PhobosKit_ColourBad>Bad</PhobosKit_ColourBad>
+  <PhobosKit_SampleTitle>A window's title</PhobosKit_SampleTitle>
+  <PhobosKit_SampleQuiet>A quiet line says what the window is for, in the softer grey.</PhobosKit_SampleQuiet>
+  <PhobosKit_SampleEmpty>Nothing here yet.</PhobosKit_SampleEmpty>
+  <PhobosKit_SampleSection>A section</PhobosKit_SampleSection>
+  <PhobosKit_SampleRow>Row {NUMBER}</PhobosKit_SampleRow>
+  <PhobosKit_SamplePill>ready</PhobosKit_SamplePill>
+  <PhobosKit_SampleTag>a tag</PhobosKit_SampleTag>
+  <PhobosKit_SampleAct>Fit</PhobosKit_SampleAct>
+  <PhobosKit_SampleRefused>Needs a spare part first.</PhobosKit_SampleRefused>
+  <PhobosKit_SampleViewPlain>Plain</PhobosKit_SampleViewPlain>
+  <PhobosKit_SampleViewOperator>Operator</PhobosKit_SampleViewOperator>
+  <PhobosKit_SampleViewEngineer>Engineer</PhobosKit_SampleViewEngineer>
+  <PhobosKit_SampleTileReach>Reach</PhobosKit_SampleTileReach>
+  <PhobosKit_SampleTileReachValue>12 km</PhobosKit_SampleTileReachValue>
+  <PhobosKit_SampleTileSpare>To spare</PhobosKit_SampleTileSpare>
+  <PhobosKit_SampleTileSpareValue>+3.0 dB</PhobosKit_SampleTileSpareValue>
+  <PhobosKit_SampleTileLoad>Load</PhobosKit_SampleTileLoad>
+  <PhobosKit_SampleTileLoadValue>84%</PhobosKit_SampleTileLoadValue>
+  <PhobosKit_SampleTileCrew>Crew</PhobosKit_SampleTileCrew>
+  <PhobosKit_SampleTileCrewValue>4</PhobosKit_SampleTileCrewValue>
+  <PhobosKit_SampleToggleOn>Lit</PhobosKit_SampleToggleOn>
+  <PhobosKit_SampleToggleOff>Unlit</PhobosKit_SampleToggleOff>
+  <PhobosKit_SampleSwitch>A switch</PhobosKit_SampleSwitch>
+  <PhobosKit_SampleMissing>A picture that cannot be found shows this mark, so a missing file is seen and named, not hidden.</PhobosKit_SampleMissing>
+</LanguageData>

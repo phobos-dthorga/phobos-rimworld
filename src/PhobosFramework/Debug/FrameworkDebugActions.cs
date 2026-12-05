@@ -24,6 +24,11 @@ public static class FrameworkDebugActions
             + PatchedDefsDump.OutputPath + " (the request then turns itself off).");
     }
 
+    /// <summary>Opens the D'thorga UI kit's gallery: every piece of the kit drawn as a sample (docs/framework-modding.md, "The UI
+    /// kit").</summary>
+    [DebugAction(DebugCategory.Name, "Framework: open the UI kit gallery", allowedGameStates = AllowedGameStates.Entry | AllowedGameStates.Playing)]
+    public static void OpenKitGallery() => Kit.KitWindow.Open(new Kit.Window_KitGallery());
+
     /// <summary>Writes every parts bill to the log: each thing's whole cost, and each role with what filled it and whose part that is.
     /// Reads only.</summary>
     [DebugAction(DebugCategory.Name, "Framework: list every parts bill", allowedGameStates = AllowedGameStates.Entry | AllowedGameStates.Playing)]

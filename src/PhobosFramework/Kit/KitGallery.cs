@@ -1,0 +1,153 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.Kit;
+
+/// <summary>One piece of the UI kit as the gallery shows it: a sample drawn by the kit's own calls.</summary>
+/// <param name="Key">The piece's name, also its picture's file name (docs/modding/images/kit/KEY.png).</param>
+/// <param name="LabelKey">The language key of its heading.</param>
+/// <param name="Height">How tall its sample is.</param>
+/// <param name="Draw">Draws the sample in a rect whose corner is (0, 0).</param>
+public readonly record struct KitGalleryPiece(string Key, string LabelKey, float Height, Action<Rect> Draw);
+
+/// <summary>
+/// The UI kit's pieces, each drawn as a sample (Framework 0.475.0; docs/development/ui-kit-2026-12-06.md, the owner's card "a gallery
+/// window"). The gallery window shows them all, and the picture run (<see cref="KitPictures"/>) saves each as a picture for the modders'
+/// guide, so what the guide shows is what the kit draws. Every sample uses only the kit's public calls: a modder can copy one as it is.
+/// </summary>
+public static class KitGallery
+{
+    /// <summary>How wide every sample is drawn.</summary>
+    public const float Width = 520f;
+
+    const float RowHeight = 28f;
+
+    static readonly KitView[] Views =
+    {
+        new("plain", "PhobosKit_SampleViewPlain"),
+        new("operator", "PhobosKit_SampleViewOperator"),
+        new("engineer", "PhobosKit_SampleViewEngineer"),
+    };
+
+    static readonly List<KitGalleryPiece> pieces = new()
+    {
+        new("palette", "PhobosKit_PiecePalette", 64f, Palette),
+        new("text", "PhobosKit_PieceText", 112f, Words),
+        new("rows", "PhobosKit_PieceRows", 26f + 4f * RowHeight, Rows),
+        new("buttons", "PhobosKit_PieceButtons", 2f * RowHeight + 50f, Buttons),
+        new("views", "PhobosKit_PieceViews", KitViews.Height, ViewStrip),
+        new("tiles", "PhobosKit_PieceTiles", KitTiles.HeightOf(4, 4), Tiles),
+        new("meters", "PhobosKit_PieceMeters", 84f, Meters),
+        new("icons", "PhobosKit_PieceIcons", 72f, Icons),
+    };
+
+    /// <summary>Every piece, in the gallery's order.</summary>
+    public static IReadOnlyList<KitGalleryPiece> Pieces => pieces;
+
+    /// <summary>Draws <paramref name="piece"/> in <paramref name="rect"/>, from its own corner.</summary>
+    public static void DrawPiece(Rect rect, KitGalleryPiece piece)
+    {
+        Widgets.BeginGroup(rect);
+        try
+        {
+            piece.Draw(new Rect(0f, 0f, rect.width, rect.height));
+        }
+        finally
+        {
+            Widgets.EndGroup();
+        }
+    }
+
+    static void Palette(Rect rect)
+    {
+        (Color colour, string key)[] swatches =
+        {
+            (KitColours.Quiet, "PhobosKit_ColourQuiet"), (KitColours.Dim, "PhobosKit_ColourDim"), (KitColours.Good, "PhobosKit_ColourGood"),
+            (KitColours.Caution, "PhobosKit_ColourCaution"), (KitColours.Bad, "PhobosKit_ColourBad"),
+        };
+        float wide = rect.width / swatches.Length;
+        for (int i = 0; i < swatches.Length; i++)
+        {
+            var cell = new Rect(rect.x + i * wide, rect.y, wide - 6f, 36f);
+            Widgets.DrawBoxSolid(cell, swatches[i].colour);
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperCenter, swatches[i].colour))
+                Widgets.Label(new Rect(cell.x, cell.yMax + 4f, cell.width, 20f), swatches[i].key.Translate());
+        }
+    }
+
+    static void Words(Rect rect)
+    {
+        Rect under = KitText.Title(rect, "PhobosKit_SampleTitle".Translate());
+        float y = under.y;
+        y += KitText.Quiet(new Rect(rect.x, y, rect.width, 40f), "PhobosKit_SampleQuiet".Translate()) + 4f;
+        KitText.Empty(new Rect(rect.x, y, rect.width, 30f), "PhobosKit_SampleEmpty".Translate());
+    }
+
+    static void Rows(Rect rect)
+    {
+        float y = KitRows.SectionBar(rect.y, rect.width, null, "PhobosKit_SampleSection".Translate(), "4");
+        for (int i = 0; i < 4; i++)
+        {
+            var row = new Rect(rect.x, y, rect.width, RowHeight);
+            KitRows.Row(row, i, selected: i == 1);
+            if (i == 2) KitRows.Edge(row, KitColours.Caution);
+            using (new TextBlock(TextAnchor.MiddleLeft))
+                Widgets.Label(new Rect(row.x + 10f, row.y, 220f, row.height), "PhobosKit_SampleRow".Translate((i + 1).Named("NUMBER")));
+            float x = row.x + 240f;
+            x += KitRows.Pill(x, row.y + (RowHeight - KitRows.PillHeight) / 2f, "PhobosKit_SamplePill".Translate(), i == 3 ? KitColours.Bad : KitColours.Good) + 6f;
+            KitRows.Tag(x, row.y + (RowHeight - KitRows.PillHeight) / 2f, "PhobosKit_SampleTag".Translate());
+            y += RowHeight;
+        }
+    }
+
+    static void Buttons(Rect rect)
+    {
+        var row = new Rect(rect.x, rect.y, rect.width, RowHeight);
+        KitRows.Row(row, 0);
+        using (new TextBlock(TextAnchor.MiddleLeft)) Widgets.Label(new Rect(row.x + 10f, row.y, 200f, row.height), "PhobosKit_SampleRow".Translate(1.Named("NUMBER")));
+        KitButtons.ActInRow(row, 110f, "PhobosKit_SampleAct".Translate(), null);
+        row.y += RowHeight;
+        KitRows.Row(row, 1);
+        using (new TextBlock(TextAnchor.MiddleLeft)) Widgets.Label(new Rect(row.x + 10f, row.y, 200f, row.height), "PhobosKit_SampleRow".Translate(2.Named("NUMBER")));
+        KitButtons.ActInRow(row, 110f, "PhobosKit_SampleAct".Translate(), "PhobosKit_SampleRefused".Translate());
+        var button = new Rect(rect.x, row.yMax + 10f, 160f, 32f);
+        KitButtons.Act(button, "PhobosKit_SampleAct".Translate(), "PhobosKit_SampleRefused".Translate());
+        KitButtons.Reason(new Rect(button.xMax + KitButtons.ReasonGap, button.y, rect.width - button.width - KitButtons.ReasonGap, button.height),
+            "PhobosKit_SampleRefused".Translate());
+    }
+
+    static void ViewStrip(Rect rect) => KitViews.Strip(rect, "kit-gallery", TranslatedViews());
+
+    static IReadOnlyList<KitView> TranslatedViews()
+    {
+        var views = new KitView[Views.Length];
+        for (int i = 0; i < Views.Length; i++) views[i] = Views[i] with { Label = Views[i].Label.Translate() };
+        return views;
+    }
+
+    static void Tiles(Rect rect) => KitTiles.Grid(rect, new KitTile[]
+    {
+        new("PhobosKit_SampleTileReach".Translate(), "PhobosKit_SampleTileReachValue".Translate(), KitColours.Good),
+        new("PhobosKit_SampleTileSpare".Translate(), "PhobosKit_SampleTileSpareValue".Translate(), KitColours.Caution),
+        new("PhobosKit_SampleTileLoad".Translate(), "PhobosKit_SampleTileLoadValue".Translate(), KitColours.Bad),
+        new("PhobosKit_SampleTileCrew".Translate(), "PhobosKit_SampleTileCrewValue".Translate(), Color.white),
+    }, 4);
+
+    static void Meters(Rect rect)
+    {
+        KitRows.SegmentMeter(new Rect(rect.x, rect.y, 200f, 16f), 7, 10, 8, KitColours.Good, KitColours.Caution, KitColours.Dim);
+        KitRows.ThinBar(new Rect(rect.x, rect.y + 26f, 200f, 6f), 0.6f, KitColours.Good);
+        KitRows.Toggle(new Rect(rect.x, rect.y + 44f, 110f, 26f), "PhobosKit_SampleToggleOn".Translate(), true);
+        KitRows.Toggle(new Rect(rect.x + 116f, rect.y + 44f, 110f, 26f), "PhobosKit_SampleToggleOff".Translate(), false);
+        KitRows.Switch(new Rect(rect.x + 240f, rect.y + 44f, 110f, 26f), "PhobosKit_SampleSwitch".Translate(), true);
+    }
+
+    static void Icons(Rect rect)
+    {
+        GUI.DrawTexture(new Rect(rect.x, rect.y, 64f, 64f), KitIcons.Missing);
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, KitColours.Quiet))
+            Widgets.Label(new Rect(rect.x + 76f, rect.y, rect.width - 76f, 64f), "PhobosKit_SampleMissing".Translate());
+    }
+}
