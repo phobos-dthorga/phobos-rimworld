@@ -46,6 +46,10 @@ tested in game unless an entry says the owner tested it.
 
 ### For modders
 
+- **The radar sum is in the Framework core** (GAT6, the owner's go of 6 Dec 2026; docs/development/frameworks-to-gather-2026-12-06.md):
+  the two-way radar sum, rain's loss and the free-space loss under them moved from the Radio Framework into the Framework's rules, so a
+  vehicle's radar can use the same sum as the colony's. Every figure is the same as before, checked by the rule tests. Nothing in play
+  changes.
 - **A getting-started guide for Identity cards, with an example mod** (the owner's request, 5 Dec 2026): docs/modding/identity-cards.md
   now walks from nothing to two cards of your own, step by step, and is on the modders' reference site. Its code is taken word for word
   from examples/DthorgaIdentityExample (a guild card on the usual front, and a travel pass with a front of its own), which the checks

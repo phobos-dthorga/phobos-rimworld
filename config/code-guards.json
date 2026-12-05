@@ -498,6 +498,17 @@
         {"path": "src/PhobosRadio/UI/Window_Telescope.cs", "why": "the telescope's arrow keys move its own view, so the map behind stays still"},
         {"path": "src/PhobosFramework.Vehicles/Presentation/MainTabWindow_PhobosFleet.cs", "why": "the fleet board's arrow keys move through its list, so the map behind stays still"}
       ]
+    },
+    {
+      "id": "radar-sum",
+      "rule": "The two-way radar sum and the free-space loss under it are worked out once, in the Framework core, so the colony's radars, other factions' stations, the SAM batteries and a vehicle's radar all ask the same sum (GAT6, docs/development/frameworks-to-gather-2026-12-06.md).",
+      "use": "RadarRule and PathLossRule (src/PhobosFramework/Rules/RadarRule.cs, PathLossRule.cs)",
+      "pattern": "\\b(?:38\\.54|32\\.4[45])\\b",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {"path": "src/PhobosFramework/Rules/RadarRule.cs", "why": "the shared radar sum itself"},
+        {"path": "src/PhobosFramework/Rules/PathLossRule.cs", "why": "the shared free-space loss itself"}
+      ]
     }
   ]
 }

@@ -1,12 +1,13 @@
 using System;
 
-namespace Phobos.Radio.Physics;
+namespace Phobos.Framework.Rules;
 
 /// <summary>
-/// The two-way radar sum (Radio 0.74.0; docs/development/radar-and-air-defence.md, row RD1). A radar is a radio whose signal goes out and
+/// The two-way radar sum (Radio 0.74.0; docs/development/radar-and-air-defence.md, row RD1; in the Framework core since GAT6 of
+/// docs/development/frameworks-to-gather-2026-12-06.md, so the vehicles' radars can use it too). A radar is a radio whose signal goes out and
 /// comes back: the echo crosses the radio's one-way free-space loss twice, with the target's radar size in between as a "gain" of its own.
 /// In the US Navy's Electronic Warfare and Radar Systems Engineering Handbook form (NAWCWD TP 8347, sections 4-3 and 4-4):
-/// <c>Pr = Pt + Gt + Gr − 2α + Gσ</c>, with α the one-way loss (<see cref="Propagation.FreeSpacePathLossDb"/>) and
+/// <c>Pr = Pt + Gt + Gr − 2α + Gσ</c>, with α the one-way loss (<see cref="PathLossRule.FreeSpaceDb"/>) and
 /// <c>Gσ = 10 log σ + 20 log f(MHz) − 38.54</c>. So the echo falls with the fourth power of distance: doubling the range costs 12 dB.
 /// <para>Game-free arithmetic, so a next game could take it as it stands; it needs only its own targets' sizes and its own scale.</para>
 /// </summary>
@@ -40,7 +41,7 @@ public static class RadarRule
     /// loss twice, and the target's gain.
     /// </summary>
     public static double EchoDbm(double peakDbm, double gainDbi, double megahertz, double squareMetres, double metres) =>
-        peakDbm + 2.0 * gainDbi - 2.0 * Propagation.FreeSpacePathLossDb(metres, megahertz) + TargetGainDb(squareMetres, megahertz);
+        peakDbm + 2.0 * gainDbi - 2.0 * PathLossRule.FreeSpaceDb(metres, megahertz) + TargetGainDb(squareMetres, megahertz);
 
     /// <summary>
     /// How far the sum sees a target, in metres: the range at which its echo stands <paramref name="neededSnrDb"/> above
@@ -49,17 +50,17 @@ public static class RadarRule
     public static double DetectionRangeMetres(double peakDbm, double gainDbi, double megahertz, double squareMetres, double floorDbm, double neededSnrDb)
     {
         // peak + 2G + Gσ − 2(20 log km + 20 log f + 32.45) = floor + needed, solved for km.
-        var budget = peakDbm + 2.0 * gainDbi + TargetGainDb(squareMetres, megahertz) - 2.0 * (20.0 * Math.Log10(megahertz) + Propagation.FreeSpaceConstantDb)
+        var budget = peakDbm + 2.0 * gainDbi + TargetGainDb(squareMetres, megahertz) - 2.0 * (20.0 * Math.Log10(megahertz) + PathLossRule.FreeSpaceConstantDb)
             - floorDbm - neededSnrDb;
         return 1000.0 * Math.Pow(10.0, budget / 40.0);
     }
 
     /// <summary>
     /// How far a radar actually sees a target, in metres: the sum's range, cut at the radio horizon between the radar's height and the
-    /// target's (the radio's own four-thirds Earth rule, <see cref="Propagation.RadioHorizonMetres"/>).
+    /// target's (the four-thirds Earth rule, <see cref="PathLossRule.RadioHorizonMetres"/>).
     /// </summary>
     public static double SeenRangeMetres(double sumRangeMetres, double radarHeightMetres, double targetHeightMetres) =>
-        Math.Min(sumRangeMetres, Propagation.RadioHorizonMetres(radarHeightMetres, targetHeightMetres));
+        Math.Min(sumRangeMetres, PathLossRule.RadioHorizonMetres(radarHeightMetres, targetHeightMetres));
 
     /// <summary>The needed echo above noise for a target: <see cref="FluctuatingTargetSnrDb"/> unless it is steady.</summary>
     public static double NeededSnrDb(bool fluctuating) => fluctuating ? FluctuatingTargetSnrDb : SteadyTargetSnrDb;

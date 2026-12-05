@@ -12,6 +12,9 @@
   <ItemGroup>
     <Compile Include="../../src/PhobosRadio/Physics/*.cs" Link="Physics/%(Filename)%(Extension)" />
     <!-- The Framework's game-free draws, which the towns' past is drawn by. -->
+    <!-- The radar sum and the free-space loss under it, in the Framework core since GAT6. -->
+    <Compile Include="../../src/PhobosFramework/Rules/PathLossRule.cs" Link="Rules/PathLossRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/RadarRule.cs" Link="Rules/RadarRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CardArtRule.cs" Link="Rules/CardArtRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CorrespondenceRule.cs" Link="Rules/CorrespondenceRule.cs" />

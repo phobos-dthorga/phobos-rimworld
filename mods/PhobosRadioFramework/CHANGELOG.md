@@ -12,6 +12,8 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **The radar sum moved into D'thorga Framework** (GAT6, 6 Dec 2026): radars, other factions' stations and the SAM batteries ask
+  the Framework's copy now, which gives every figure as before. Nothing in play changes.
 - **Five more telescope achievements have badges of their own** (the owner's picks, 5 Dec 2026), with Vanilla Achievements
   Expanded: Chemistry between the stars, It was the oven, A valley that listens, Time from dead stars and Somebody is out there,
   in the same round night-sky badge as Somewhere else entirely. They showed the telescope window's buttons. Nothing else in play

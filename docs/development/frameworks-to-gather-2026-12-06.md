@@ -1,6 +1,7 @@
 # Three frameworks to gather, after the UI kit (6 Dec 2026)
 
-**Status (6 Dec 2026):** research and record only: nothing here is built. Each part waits for the owner's word, and each is built
+**Status (6 Dec 2026):** the round is being built in its order, on the owner's go of 6 Dec 2026 for the whole round; what each slice
+delivered is in [the order](#the-order)'s Built column. Rows not marked built are still research and record only. Each part waits for the owner's word, and each is built
 before the features that lean on it (GAT1 to GAT11 below; GAT12 to GAT14 are realism for the over-the-horizon radar, added on the
 owner's word). **Building any slice of the 6 Dec 2026 research round? Start at
 [the whole round in one order](#the-whole-round-in-one-order-for-the-sessions-that-build-it)**: 36 slices across six records.
@@ -18,7 +19,7 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
 - **The emitter model (GAT5 to GAT8) rewires built code that is not yet tested in game**: jamming as radio noise, radar by the sum,
   burn-through. Every step keeps behaviour exactly as it was, proved by the rule tests giving the same figures before and after, and is
   measured with `python scripts/perf.py` before and after (ask the owner first, as for every recording).
-- **The radar sum lives in the radio** (`src/PhobosRadio/Physics/RadarRule.cs`), so the vehicles cannot reach it: D'thorga Framework's
+- **The radar sum lived in the radio** (`src/PhobosRadio/Physics/RadarRule.cs`, until GAT6 moved it to the Framework core on 6 Dec 2026), so the vehicles cannot reach it: D'thorga Framework's
   vehicle code does not depend on the Radio Framework. That is why the aircraft radar is a flat factor today. Moving the sum to the
   Framework core (`src/PhobosFramework/Rules/`, beside `BurnThroughRule` and `OrbitRule`, which are already there) is the first step.
 - **What every vehicle device's running costs need already exists**: the electrical model burns engine fuel through the alternator
@@ -71,7 +72,7 @@ moved once a frame only while selected. Marks are drawn only while the planet is
 | Row | What | Notes |
 | --- | --- | --- |
 | GAT5 | **An emitter**: anything that transmits or senses, with its place (a cell on a map, or a world tile and a height), owner, what it does (talks, radar, jams, listens), its band span (a list of MHz ranges), radiated watts, antenna gain, and on or standby | The seam in the Framework core, so vehicles, buildings, world sites and other authors' things all register the same way; the physics stays where it is [A]. One registration call replaces today's three |
-| GAT6 | **One radar sum in the Framework core**: `RadarRule`'s two-way sum moves to `src/PhobosFramework/Rules/` with its tests, beside `BurnThroughRule` | The four places that ask "does a radar see it" call it; each keeps only what is its own (a building's roof, an aircraft's height) |
+| GAT6 | **One radar sum in the Framework core**: `RadarRule`'s two-way sum moves to `src/PhobosFramework/Rules/` with its tests, beside `BurnThroughRule` | The four places that ask "does a radar see it" call it; each keeps only what is its own (a building's roof, an aircraft's height). **Built 6 Dec 2026** (Framework and Radio, unreleased): `RadarRule` and the free-space loss and horizon under it (`PathLossRule`, which the radio's `Propagation` forwards to) are in the Framework's `Rules/`; its 12 tests moved to `tests/PhobosFramework.Rules.Tests`. **Same figures before and after**: 14 figures (echoes, ranges, rain, horizon, free-space loss) captured to full precision from the radio's copy before the move and from the Framework's after were identical. Code guard `radar-sum` holds the constants to the two files. The aircraft's flat check (`AirCombat.RadarSeesAt`) is not yet on the sum: that changes behaviour, so it comes with the vehicle radars (slice 11). No test row: nothing new happens in play |
 | GAT7 | **One jammer shape**: `JamField`, `RadioJammer`, `WorldRadioJammer` and the radar's jam fields become emitters that jam | The radio's noise snapshot (`NoiseService.SnapshotJammers`, about once a second) and the radar's burn-through read the one list |
 | GAT8 | **The order of the move** [A]: the sum first (GAT6, pure rules with tests); then jammers (GAT7); then registration (GAT5); each a commit that changes no behaviour | The record keeps the before and after figures from `perf.py` |
 
@@ -164,33 +165,33 @@ here, 6 Dec 2026, "for other sessions to follow"). The order is the agent's lean
 
 ### The order
 
-| # | Slice | Rows | Record | Needs first | Marks |
-| --- | --- | --- | --- | --- | --- |
-| 1 | The radar's maths into the Framework core, behaviour unchanged | GAT6 | this record | — | rule tests give the same figures before and after |
-| 2 | The world map kit, and the one selected mark (never saved) | GAT1, GAT2 | this record | — | code guard "world-kit" |
-| 3 | Clickable, labelled contacts on the world map | RMV10 to RMV15 | [radar on the move](radar-on-the-move.md) | 2 | answers test row 1795 (passed in part) |
-| 4 | Flares and chaff worth seeing: core and halo, light on the ground, falling arcs, trails, chaff clouds, sound, salvo programmes | ACM1 to ACM8 | [aircraft countermeasures](aircraft-countermeasures.md) | — | perf |
-| 5 | One flare stock where Potemkin Villager's suite is fitted; the Griffon into the tie-in | ACM16, ACM17 | [aircraft countermeasures](aircraft-countermeasures.md) | — | by-name reads guarded by `check-targets.py` |
-| 6 | The planet turns under orbits; a day's passes kept; older saves carried over with a letter | SPL1 to SPL4 | [satellite planner](satellite-planner.md) | — | **changes built behaviour: build it alone, so it is tested alone** |
-| 7 | The 8 world-map drawers moved onto the kit, looking the same | GAT3 | this record | 2 | one commit each |
-| 8 | One jammer shape | GAT7 | this record | 1 | perf; behaviour unchanged |
-| 9 | One way to register an emitter | GAT5 | this record | 8 | perf; behaviour unchanged |
-| 10 | Devices on vehicles: place, power, fuel, battery, wear by running hours | GAT9 | this record | — | — |
-| 11 | Vehicle radars made real: nose and weather radar, their own scope, running costs, being heard | RMV1, RMV2, RMV6 to RMV9 | [radar on the move](radar-on-the-move.md) | 1, 9, 10 | perf; new setting (being heard, on) |
-| 12 | Automatic dispensing (off by default), seekers, luring, the world map by the same rule, every aircraft fires on a map, flare fires (setting, off) | ACM9 to ACM13, ACM15, ACM18 | [aircraft countermeasures](aircraft-countermeasures.md) | 4 | perf; new settings |
-| 13 | Our own SAMs honour countermeasures | ACM14 | [aircraft countermeasures](aircraft-countermeasures.md) | 9, 12 | new setting (on) |
-| 14 | Barrage and band jammers, the console's first form, the allies' setting | JAM1, JAM2, JAM12 | [radio jammers](radio-jammers.md) | 9; GAT11 with it | art; perf |
-| 15 | The planner's globe, cover over a day, fleet health | SPL5, SPL7, SPL10 | [satellite planner](satellite-planner.md) | 2, 6; GAT11 with it | perf |
-| 16 | The needs board, a trial satellite | SPL6, SPL8 | [satellite planner](satellite-planner.md) | 15 | — |
-| 17 | Launch windows, saved plans, choosing the heading, geostationary slots | SPL9, SPL11 to SPL13 | [satellite planner](satellite-planner.md) | 16 | — |
-| 18 | Places inside a band, the pirate's own band, the spot jammer | JAM8, JAM9, JAM3 | [radio jammers](radio-jammers.md) | 14 | changes how jamming is shared out |
-| 19 | The follower jammer | JAM4 | [radio jammers](radio-jammers.md) | 18, and direction finding (EW12 in [electronic warfare](electronic-warfare.md), not built) | — |
-| 20 | The protected gap, over-printing, aimed antennas, the radar jammer | JAM5, JAM10, JAM6, JAM7 | [radio jammers](radio-jammers.md) | 18 | — |
-| 21 | The early-warning dome and the ground radar mast | RMV3, RMV4 | [radar on the move](radar-on-the-move.md) | 11 | art |
-| 22 | The marine radar | RMV5 | [radar on the move](radar-on-the-move.md) | 11, and the boats tested in game | never on submarines |
-| 23 to 34 | The fittings' deepenings, one slice each, in their order | FDP3 to FDP14 | [how deep each fitting runs](vehicle-fittings-depth.md) | FDP3 and FDP10 need 1; FDP6 needs 8; FDP7 and FDP8 need 10; FDP14 needs 11 | FDP5 is a tool, not game code |
-| 35 | An over-the-horizon receiver hears the towns beside it | GAT12 | this record | — | **changes built behaviour: its own commit, tested alone**; new setting (on); outposts stay quiet (the owner) |
-| 36 | The sea in front of an over-the-horizon array | GAT13 | this record | — | **changes built behaviour: its own commit, tested alone**; only adds |
+| # | Slice | Rows | Record | Needs first | Marks | Built |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | The radar's maths into the Framework core, behaviour unchanged | GAT6 | this record | — | rule tests give the same figures before and after | Framework and Radio, unreleased (6 Dec 2026): behaviour unchanged, figures proved the same |
+| 2 | The world map kit, and the one selected mark (never saved) | GAT1, GAT2 | this record | — | code guard "world-kit" | |
+| 3 | Clickable, labelled contacts on the world map | RMV10 to RMV15 | [radar on the move](radar-on-the-move.md) | 2 | answers test row 1795 (passed in part) | |
+| 4 | Flares and chaff worth seeing: core and halo, light on the ground, falling arcs, trails, chaff clouds, sound, salvo programmes | ACM1 to ACM8 | [aircraft countermeasures](aircraft-countermeasures.md) | — | perf | |
+| 5 | One flare stock where Potemkin Villager's suite is fitted; the Griffon into the tie-in | ACM16, ACM17 | [aircraft countermeasures](aircraft-countermeasures.md) | — | by-name reads guarded by `check-targets.py` | |
+| 6 | The planet turns under orbits; a day's passes kept; older saves carried over with a letter | SPL1 to SPL4 | [satellite planner](satellite-planner.md) | — | **changes built behaviour: build it alone, so it is tested alone** | |
+| 7 | The 8 world-map drawers moved onto the kit, looking the same | GAT3 | this record | 2 | one commit each | |
+| 8 | One jammer shape | GAT7 | this record | 1 | perf; behaviour unchanged | |
+| 9 | One way to register an emitter | GAT5 | this record | 8 | perf; behaviour unchanged | |
+| 10 | Devices on vehicles: place, power, fuel, battery, wear by running hours | GAT9 | this record | — | — | |
+| 11 | Vehicle radars made real: nose and weather radar, their own scope, running costs, being heard | RMV1, RMV2, RMV6 to RMV9 | [radar on the move](radar-on-the-move.md) | 1, 9, 10 | perf; new setting (being heard, on) | |
+| 12 | Automatic dispensing (off by default), seekers, luring, the world map by the same rule, every aircraft fires on a map, flare fires (setting, off) | ACM9 to ACM13, ACM15, ACM18 | [aircraft countermeasures](aircraft-countermeasures.md) | 4 | perf; new settings | |
+| 13 | Our own SAMs honour countermeasures | ACM14 | [aircraft countermeasures](aircraft-countermeasures.md) | 9, 12 | new setting (on) | |
+| 14 | Barrage and band jammers, the console's first form, the allies' setting | JAM1, JAM2, JAM12 | [radio jammers](radio-jammers.md) | 9; GAT11 with it | art; perf | |
+| 15 | The planner's globe, cover over a day, fleet health | SPL5, SPL7, SPL10 | [satellite planner](satellite-planner.md) | 2, 6; GAT11 with it | perf | |
+| 16 | The needs board, a trial satellite | SPL6, SPL8 | [satellite planner](satellite-planner.md) | 15 | — | |
+| 17 | Launch windows, saved plans, choosing the heading, geostationary slots | SPL9, SPL11 to SPL13 | [satellite planner](satellite-planner.md) | 16 | — | |
+| 18 | Places inside a band, the pirate's own band, the spot jammer | JAM8, JAM9, JAM3 | [radio jammers](radio-jammers.md) | 14 | changes how jamming is shared out | |
+| 19 | The follower jammer | JAM4 | [radio jammers](radio-jammers.md) | 18, and direction finding (EW12 in [electronic warfare](electronic-warfare.md), not built) | — | |
+| 20 | The protected gap, over-printing, aimed antennas, the radar jammer | JAM5, JAM10, JAM6, JAM7 | [radio jammers](radio-jammers.md) | 18 | — | |
+| 21 | The early-warning dome and the ground radar mast | RMV3, RMV4 | [radar on the move](radar-on-the-move.md) | 11 | art | |
+| 22 | The marine radar | RMV5 | [radar on the move](radar-on-the-move.md) | 11, and the boats tested in game | never on submarines | |
+| 23 to 34 | The fittings' deepenings, one slice each, in their order | FDP3 to FDP14 | [how deep each fitting runs](vehicle-fittings-depth.md) | FDP3 and FDP10 need 1; FDP6 needs 8; FDP7 and FDP8 need 10; FDP14 needs 11 | FDP5 is a tool, not game code | |
+| 35 | An over-the-horizon receiver hears the towns beside it | GAT12 | this record | — | **changes built behaviour: its own commit, tested alone**; new setting (on); outposts stay quiet (the owner) | |
+| 36 | The sea in front of an over-the-horizon array | GAT13 | this record | — | **changes built behaviour: its own commit, tested alone**; only adds | |
 
 **Slices 3 to 6 do not depend on one another**: any of them may go first, on the owner's word. GAT4 (the 27 camera jumps) is never a
 slice: each moves when its file is next touched. GAT11 (the kit's picture pieces) is built with the first screen that uses them (slice

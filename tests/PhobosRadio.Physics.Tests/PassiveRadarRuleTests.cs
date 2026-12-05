@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Xunit;
 

@@ -1,13 +1,16 @@
-using Phobos.Radio.Physics;
+using Phobos.Framework.Rules;
 using Xunit;
 
-namespace Phobos.Radio.Physics.Tests;
+namespace Phobos.Framework.Rules.Tests;
 
 /// <summary>
 /// The two-way radar sum against the handbook's own example and the worked example in docs/development/radar-and-air-defence.md.
 /// </summary>
 public class RadarRuleTests
 {
+    /// <summary>The worked example's noise floor: thermal noise, −174 dBm a hertz, over 1 MHz with a 5 dB noise figure.</summary>
+    private const double WorkedExampleFloorDbm = -174.0 + 60.0 + 5.0;
+
     /// <summary>
     /// NAWCWD TP 8347, section 4-4: 70 dBm out, 40 dB of antenna each way (45 dB less 5 dB of line loss), 5 GHz, a 9 m² target at 31 km
     /// gives −77.52 dBm. Our constants give −77.53.
@@ -34,7 +37,7 @@ public class RadarRuleTests
     [InlineData(0.01, true, 10.0)]    // a mortar bomb
     public void TheWorkedExampleRadarSeesEachTargetAtItsRange(double squareMetres, bool fluctuating, double km)
     {
-        var floor = NoiseFloor.ThermalDbm(1e6, 5);
+        var floor = WorkedExampleFloorDbm;
         var metres = RadarRule.DetectionRangeMetres(80, 33, 3000, squareMetres, floor, RadarRule.NeededSnrDb(fluctuating));
         // The record's figures came from exact constants (c and 4π); the handbook's rounded ones differ by under 1 %.
         Assert.InRange(metres / 1000.0, km - 1.0, km + 1.0);
@@ -43,7 +46,7 @@ public class RadarRuleTests
     [Fact]
     public void AtTheDetectionRangeTheEchoStandsTheNeededMarginAboveTheFloor()
     {
-        var floor = NoiseFloor.ThermalDbm(1e6, 5);
+        var floor = WorkedExampleFloorDbm;
         var metres = RadarRule.DetectionRangeMetres(80, 33, 3000, 5, floor, RadarRule.FluctuatingTargetSnrDb);
         Assert.Equal(floor + RadarRule.FluctuatingTargetSnrDb, RadarRule.EchoDbm(80, 33, 3000, 5, metres), 6);
     }

@@ -1,4 +1,5 @@
 using System;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Radio.Physics;
 
@@ -8,33 +9,20 @@ namespace Phobos.Radio.Physics;
 /// </summary>
 public static class Propagation
 {
-    /// <summary>
-    /// 20 log10(4π × 10⁹ / c) for distance in km and frequency in MHz: 32.45 dB. The design quotes 32.44;
-    /// both are in common use (radio-reference-checks.md).
-    /// </summary>
-    public const double FreeSpaceConstantDb = 32.45;
+    /// <summary>32.45 dB: the free-space constant, kept once in the Framework core (<see cref="PathLossRule.FreeSpaceConstantDb"/>).</summary>
+    public const double FreeSpaceConstantDb = PathLossRule.FreeSpaceConstantDb;
+
+    /// <summary>The nearest distance the far-field formula counts (<see cref="PathLossRule.MinimumDistanceMetres"/>).</summary>
+    public const double MinimumDistanceMetres = PathLossRule.MinimumDistanceMetres;
+
+    /// <summary>Free-space path loss in dB: 20 log10 d(km) + 20 log10 f(MHz) + 32.45 (<see cref="PathLossRule.FreeSpaceDb"/>).</summary>
+    public static double FreeSpacePathLossDb(double metres, double megahertz) => PathLossRule.FreeSpaceDb(metres, megahertz);
 
     /// <summary>
-    /// Below this distance the far-field formula is meaningless; the loss is clamped to the 1 m value so
-    /// two radios on neighbouring cells never show a negative path loss.
+    /// The radio horizon between two antennas over smooth ground, in metres (<see cref="PathLossRule.RadioHorizonMetres"/>). Past it a VHF
+    /// link fails (Radio 0.21.0): diffraction beyond the horizon is left out, a labelled simplification.
     /// </summary>
-    public const double MinimumDistanceMetres = 1.0;
-
-    /// <summary>Free-space path loss in dB: 20 log10 d(km) + 20 log10 f(MHz) + 32.45.</summary>
-    public static double FreeSpacePathLossDb(double metres, double megahertz)
-    {
-        if (megahertz <= 0) throw new ArgumentOutOfRangeException(nameof(megahertz), "Frequency must be positive.");
-        var km = Math.Max(metres, MinimumDistanceMetres) / 1000.0;
-        return 20.0 * Math.Log10(km) + 20.0 * Math.Log10(megahertz) + FreeSpaceConstantDb;
-    }
-
-    /// <summary>
-    /// The radio horizon between two antennas over smooth ground, in metres: 4.12 (sqrt h1 + sqrt h2) km with the heights in metres, the
-    /// line of sight under the usual four-thirds Earth radius for VHF and UHF (the design's VHF/UHF row; ITU-R P.526 treats the same smooth
-    /// Earth). Past it a VHF link fails (Radio 0.21.0): diffraction beyond the horizon is left out, a labelled simplification.
-    /// </summary>
-    public static double RadioHorizonMetres(double heightAMetres, double heightBMetres) =>
-        4120.0 * (Math.Sqrt(Math.Max(0.0, heightAMetres)) + Math.Sqrt(Math.Max(0.0, heightBMetres)));
+    public static double RadioHorizonMetres(double heightAMetres, double heightBMetres) => PathLossRule.RadioHorizonMetres(heightAMetres, heightBMetres);
 
     /// <summary>
     /// Plane-earth path loss in dB: 40 log10 d(m) - 20 log10(h1 h2), heights in metres (Radio 0.22.0; the owner's card of 26 Nov 2026,
