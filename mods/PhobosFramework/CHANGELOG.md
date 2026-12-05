@@ -54,6 +54,7 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 
 - **Seen-in-play notes through one helper** (SeenNotes, 6 Dec 2026): the rules a note follows, which sixteen copies across our mods had each written, now in one place. Another mod can take notes the same way, with its own name and version.
 - **A Def's worker through one helper** (DefWorkers, 6 Dec 2026): sixteen Defs made their worker from workerClass by hand, and their load checks differed. Now every one names a missing class, an abstract one or one with no empty constructor at load, and a Def with a default worker falls back to it rather than failing in play. Another mod's Defs can use it too.
+- **A letter that asks the player something, built one way** (ChoiceLetter_PhobosOffer, 6 Dec 2026; the first piece of the D'thorga UI kit, in its own folder and namespace, Phobos.Framework.Kit): the game's own countdown, with the hours left in its title; answers that do their work and take the letter away; a refused answer greyed out with its reason; Later last; and only Close once the question is over. A question whose end can move follows it, and a letter saved before it used the countdown carries its old end over (LoadOldEnd). Another mod's letters can derive from it too.
 
 ## [0.474.0] - 2026-12-05 - Draft
 

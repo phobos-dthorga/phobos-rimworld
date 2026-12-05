@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -221,30 +222,18 @@ public static class OddSignal
 }
 
 /// <summary>The question whether to answer whoever sent the signal. It stays until it is settled.</summary>
-public class ChoiceLetter_PhobosOddSignal : ChoiceLetter
+public class ChoiceLetter_PhobosOddSignal : ChoiceLetter_PhobosOffer
 {
     public override bool CanDismissWithRightClick => false;
-    public override bool CanShowInLetterStack => base.CanShowInLetterStack && OddSignal.Stage == OddStage.Read;
+    protected override bool StillOpen => OddSignal.Stage == OddStage.Read;
 
-    public override IEnumerable<DiaOption> Choices
+    protected override IEnumerable<DiaOption> Answers
     {
         get
         {
-            if (ArchivedOnly || OddSignal.Stage != OddStage.Read)
-            {
-                yield return Option_Close;
-                yield break;
-            }
-            yield return new DiaOption("PhobosRadioOdd_Look".Translate()) { action = () => UI.Window_Telescope.Open(UI.TelescopeScreen.Odd), resolveTree = true };
-            yield return new DiaOption("PhobosRadioOdd_YesAnswer".Translate()) { action = () => Settle(OddSignal.Answer), resolveTree = true };
-            yield return new DiaOption("PhobosRadioOdd_NoAnswer".Translate()) { action = () => Settle(OddSignal.StaySilent), resolveTree = true };
-            yield return Option_Postpone;
+            yield return Answer("PhobosRadioOdd_Look".Translate(), () => UI.Window_Telescope.Open(UI.TelescopeScreen.Odd), keepsLetter: true);
+            yield return Answer("PhobosRadioOdd_YesAnswer".Translate(), OddSignal.Answer);
+            yield return Answer("PhobosRadioOdd_NoAnswer".Translate(), OddSignal.StaySilent);
         }
-    }
-
-    void Settle(System.Action how)
-    {
-        how();
-        Find.LetterStack.RemoveLetter(this);
     }
 }

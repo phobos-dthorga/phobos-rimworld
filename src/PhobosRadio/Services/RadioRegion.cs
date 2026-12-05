@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -78,13 +79,12 @@ public static class RadioRegion
 }
 
 /// <summary>A trader caravan overheard setting out (Radio 0.131.0, RE9): ask it to call here instead, or let it go.</summary>
-public class ChoiceLetter_PhobosDivertTrader : ChoiceLetter
+public class ChoiceLetter_PhobosDivertTrader : ChoiceLetter_PhobosOffer
 {
     private Faction? faction;
     private Settlement? settlement;
     private TraderKindDef? kind;
     private Map? map;
-    private int expiresAt;
 
     public void Set(Faction trader, Settlement from, TraderKindDef traderKind, Map home, Pawn listener, int expires)
     {
@@ -92,7 +92,7 @@ public class ChoiceLetter_PhobosDivertTrader : ChoiceLetter
         settlement = from;
         kind = traderKind;
         map = home;
-        expiresAt = expires;
+        EndsAt(expires);
         relatedFaction = trader;
         lookTargets = new LookTargets(from);
         Label = "PhobosRadioRegion_TraderLabel".Translate(trader.Name.Named("FACTION"));
@@ -111,36 +111,15 @@ public class ChoiceLetter_PhobosDivertTrader : ChoiceLetter
             RadioDiplomacy.TravelTicks(from.Tile, home.Tile).ToStringTicksToPeriod().Named("TIME")).Resolve();
     }
 
-    private bool Expired => Find.TickManager.TicksGame >= expiresAt;
+    protected override bool StillOpen => faction != null && settlement != null && kind != null && map != null;
 
-    public override bool CanShowInLetterStack => base.CanShowInLetterStack && !Expired;
-
-    public override IEnumerable<DiaOption> Choices
+    protected override IEnumerable<DiaOption> Answers
     {
         get
         {
-            if (ArchivedOnly || Expired || faction == null || settlement == null || kind == null || map == null)
-            {
-                yield return Option_Close;
-                yield break;
-            }
-            var yes = new DiaOption("PhobosRadioRegion_TraderYes".Translate())
-            {
-                action = () =>
-                {
-                    RadioRegion.Divert(faction, settlement, kind, map);
-                    Find.LetterStack.RemoveLetter(this);
-                },
-                resolveTree = true,
-            };
-            if (faction.HostileTo(Faction.OfPlayer) || !Find.Maps.Contains(map)) yes.Disable("PhobosRadioRegion_TraderGone".Translate());
-            yield return yes;
-            yield return new DiaOption("PhobosRadioRegion_TraderNo".Translate())
-            {
-                action = () => Find.LetterStack.RemoveLetter(this),
-                resolveTree = true,
-            };
-            yield return Option_Postpone;
+            yield return Answer("PhobosRadioRegion_TraderYes".Translate(), () => RadioRegion.Divert(faction!, settlement!, kind!, map!),
+                faction!.HostileTo(Faction.OfPlayer) || !Find.Maps.Contains(map) ? "PhobosRadioRegion_TraderGone".Translate().Resolve() : null);
+            yield return Answer("PhobosRadioRegion_TraderNo".Translate());
         }
     }
 
@@ -151,7 +130,7 @@ public class ChoiceLetter_PhobosDivertTrader : ChoiceLetter
         Scribe_References.Look(ref settlement, "PhobosRadioDivertSettlement");
         Scribe_Defs.Look(ref kind, "PhobosRadioDivertKind");
         Scribe_References.Look(ref map, "PhobosRadioDivertMap");
-        Scribe_Values.Look(ref expiresAt, "PhobosRadioDivertExpires");
+        LoadOldEnd("PhobosRadioDivertExpires");
     }
 }
 

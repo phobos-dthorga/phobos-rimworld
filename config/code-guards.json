@@ -441,6 +441,23 @@
           "why": "walking into or out of a cabin is moving oneself, not work: several at once, no hands needed (its carry order uses the base)"
         }
       ]
+    },
+    {
+      "id": "offer-letters",
+      "rule": "A letter of ours that asks the player something derives from ChoiceLetter_PhobosOffer: the game's countdown, answers that take the letter away, a refused answer that says why, and Later last, built one way (the owner's card of 6 Dec 2026, \"the game's countdown\").",
+      "use": "ChoiceLetter_PhobosOffer (src/PhobosFramework/Kit/ChoiceLetter_PhobosOffer.cs): EndsAt, StillOpen, MovingEnd, Answers, Answer, LoadOldEnd",
+      "pattern": "class \\w+\\s*:\\s*ChoiceLetter\\b",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Kit/ChoiceLetter_PhobosOffer.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosRadio/Services/JointNet.cs",
+          "why": "the research net's letter asks nothing: it opens the joint research window or the net's log, and closes"
+        }
+      ]
     }
   ]
 }

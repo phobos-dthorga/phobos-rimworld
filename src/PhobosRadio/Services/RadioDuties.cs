@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Trade;
 using RimWorld;
 using RimWorld.Planet;
@@ -425,15 +426,14 @@ public static class RadioDutiesDefOf
 /// The letter that a colonist is on the line for a vehicle at a town (Radio 0.136.0; the owner's card: "Letter, line held"): its button opens
 /// the game's own trade window while the line holds, and says why not otherwise. Presentation only: the duty list decides.
 /// </summary>
-public class ChoiceLetter_PhobosRadioTrade : ChoiceLetter
+public class ChoiceLetter_PhobosRadioTrade : ChoiceLetter_PhobosOffer
 {
     private Thing? vehicle;
-    private int untilTick;
 
     public void Set(Thing forVehicle, Settlement town, Pawn negotiator, string from, int until, bool byHand)
     {
         vehicle = forVehicle;
-        untilTick = until;
+        EndsAt(until);
         relatedFaction = town.Faction;
         lookTargets = new LookTargets(negotiator);
         radioMode = true;
@@ -447,27 +447,14 @@ public class ChoiceLetter_PhobosRadioTrade : ChoiceLetter
     }
 
     /// <summary>While its trade is on the list, the trade's own end: the stop's wait may have been changed since the letter (Radio 0.140.0).</summary>
-    private bool Expired => Find.TickManager.TicksGame >= (RadioDuties.For(vehicle)?.Ask.UntilTick ?? untilTick);
+    protected override int MovingEnd => RadioDuties.For(vehicle)?.Ask.UntilTick ?? -1;
 
-    public override bool CanShowInLetterStack => base.CanShowInLetterStack && !Expired;
-
-    public override IEnumerable<DiaOption> Choices
+    protected override IEnumerable<DiaOption> Answers
     {
         get
         {
-            if (ArchivedOnly || Expired)
-            {
-                yield return Option_Close;
-                yield break;
-            }
-            var trade = new DiaOption("PhobosRadioTrade_LetterTrade".Translate())
-            {
-                action = () => RadioDuties.OpenTrade(vehicle),
-                resolveTree = true,
-            };
-            if (RadioDuties.WhyNoTrade(vehicle) is { } why) trade.Disable(why);
-            yield return trade;
-            yield return Option_Postpone;
+            // The trade window opens and the letter stays, for as long as the line holds.
+            yield return Answer("PhobosRadioTrade_LetterTrade".Translate(), () => RadioDuties.OpenTrade(vehicle), RadioDuties.WhyNoTrade(vehicle), keepsLetter: true);
         }
     }
 
@@ -475,7 +462,7 @@ public class ChoiceLetter_PhobosRadioTrade : ChoiceLetter
     {
         base.ExposeData();
         Scribe_References.Look(ref vehicle, "PhobosRadioTrade_Vehicle");
-        Scribe_Values.Look(ref untilTick, "PhobosRadioTrade_Until");
+        LoadOldEnd("PhobosRadioTrade_Until");
     }
 }
 

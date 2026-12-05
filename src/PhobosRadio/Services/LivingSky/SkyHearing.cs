@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Skills;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -91,52 +92,35 @@ public static class LostPilot
 }
 
 /// <summary>A lost pilot's call: talk them home, or leave them to it.</summary>
-public class ChoiceLetter_PhobosLostPilot : ChoiceLetter
+public class ChoiceLetter_PhobosLostPilot : ChoiceLetter_PhobosOffer
 {
     Faction? faction;
     Map? home;
-    int flight, until;
+    int flight;
 
     public void Set(SkyFlight lost, Map map, string said)
     {
         (faction, home, flight) = (lost.faction, map, lost.id);
         // As long as they have fuel, and never so short that nobody can read it.
-        until = Math.Max(lost.Ends, Find.TickManager.TicksGame + GenDate.TicksPerHour * 2);
+        EndsAt(Math.Max(lost.Ends, Find.TickManager.TicksGame + GenDate.TicksPerHour * 2));
         relatedFaction = lost.faction;
         lookTargets = new LookTargets(map.Parent);
         Label = "PhobosSkyLost_Label".Translate();
         Text = said + "\n\n" + (LostPilot.OnRadar(map, flight) ? "PhobosSkyLost_TextRadar" : "PhobosSkyLost_Text").Translate(LostPilot.Goodwill.Named("GOODWILL"), lost.faction.Name.Named("FACTION")).Resolve();
     }
 
-    bool Over => Find.TickManager.TicksGame >= until;
+    protected override bool StillOpen => faction != null && home != null && Find.Maps.Contains(home);
 
-    public override bool CanShowInLetterStack => base.CanShowInLetterStack && !Over;
-
-    public override IEnumerable<DiaOption> Choices
+    protected override IEnumerable<DiaOption> Answers
     {
         get
         {
-            if (ArchivedOnly || Over || faction == null || home == null || !Find.Maps.Contains(home))
-            {
-                yield return Option_Close;
-                yield break;
-            }
-            Pawn? colonist = RadioWatch.Reaches(home);
-            var yes = new DiaOption(colonist == null ? "PhobosSkyLost_Yes".Translate()
-                : LostPilot.OnRadar(home, flight) ? "PhobosSkyLost_YesRadar".Translate(colonist.LabelShort.Named("COLONIST"))
-                : "PhobosSkyLost_YesChance".Translate(colonist.LabelShort.Named("COLONIST"), LostPilot.Chance(colonist).ToStringPercent().Named("CHANCE")))
-            {
-                action = () =>
-                {
-                    LostPilot.TalkHome(home, faction, flight, colonist!);
-                    Find.LetterStack.RemoveLetter(this);
-                },
-                resolveTree = true,
-            };
-            if (colonist == null) yes.Disable("PhobosSkyLost_Nobody".Translate());
-            yield return yes;
-            yield return new DiaOption("PhobosSkyLost_No".Translate()) { action = () => Find.LetterStack.RemoveLetter(this), resolveTree = true };
-            yield return Option_Postpone;
+            Pawn? colonist = RadioWatch.Reaches(home!);
+            yield return Answer(colonist == null ? "PhobosSkyLost_Yes".Translate()
+                    : LostPilot.OnRadar(home!, flight) ? "PhobosSkyLost_YesRadar".Translate(colonist.LabelShort.Named("COLONIST"))
+                    : "PhobosSkyLost_YesChance".Translate(colonist.LabelShort.Named("COLONIST"), LostPilot.Chance(colonist).ToStringPercent().Named("CHANCE")),
+                () => LostPilot.TalkHome(home!, faction!, flight, colonist!), colonist == null ? "PhobosSkyLost_Nobody".Translate().Resolve() : null);
+            yield return Answer("PhobosSkyLost_No".Translate());
         }
     }
 
@@ -146,6 +130,6 @@ public class ChoiceLetter_PhobosLostPilot : ChoiceLetter
         Scribe_References.Look(ref faction, "PhobosSkyLostFaction");
         Scribe_References.Look(ref home, "PhobosSkyLostHome");
         Scribe_Values.Look(ref flight, "PhobosSkyLostFlight");
-        Scribe_Values.Look(ref until, "PhobosSkyLostUntil");
+        LoadOldEnd("PhobosSkyLostUntil");
     }
 }

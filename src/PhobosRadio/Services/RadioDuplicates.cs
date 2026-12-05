@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Correspondence;
 using Phobos.Framework.Identity;
+using Phobos.Framework.Kit;
 using RimWorld;
 using Verse;
 
@@ -69,7 +70,7 @@ public static class RadioDuplicates
 }
 
 /// <summary>"Two letters in the same hand" (DU5): may the copy write to the original's pen pals too? Saved with the game until answered.</summary>
-public class ChoiceLetter_PhobosTwoHands : ChoiceLetter
+public class ChoiceLetter_PhobosTwoHands : ChoiceLetter_PhobosOffer
 {
     Pawn? original, copy;
     List<Pawn> pals = new();
@@ -85,36 +86,14 @@ public class ChoiceLetter_PhobosTwoHands : ChoiceLetter
         lookTargets = new LookTargets(copy);
     }
 
-    bool Open => original != null && copy is { Dead: false, IsColonist: true };
+    protected override bool StillOpen => original != null && copy is { Dead: false, IsColonist: true };
 
-    public override IEnumerable<DiaOption> Choices
+    protected override IEnumerable<DiaOption> Answers
     {
         get
         {
-            if (ArchivedOnly || !Open)
-            {
-                yield return Option_Close;
-                yield break;
-            }
-            yield return new DiaOption("PhobosRadioDup_TwoHandsWrite".Translate(copy!.LabelShort.Named("NAME")))
-            {
-                action = () =>
-                {
-                    RadioDuplicates.WriteToo(original!, copy, pals);
-                    Find.LetterStack.RemoveLetter(this);
-                },
-                resolveTree = true,
-            };
-            yield return new DiaOption("PhobosRadioDup_TwoHandsLeave".Translate(original!.LabelShort.Named("ORIGINAL")))
-            {
-                action = () =>
-                {
-                    RadioDuplicates.LeaveToOriginal(copy);
-                    Find.LetterStack.RemoveLetter(this);
-                },
-                resolveTree = true,
-            };
-            yield return Option_Postpone;
+            yield return Answer("PhobosRadioDup_TwoHandsWrite".Translate(copy!.LabelShort.Named("NAME")), () => RadioDuplicates.WriteToo(original!, copy, pals));
+            yield return Answer("PhobosRadioDup_TwoHandsLeave".Translate(original!.LabelShort.Named("ORIGINAL")), () => RadioDuplicates.LeaveToOriginal(copy));
         }
     }
 

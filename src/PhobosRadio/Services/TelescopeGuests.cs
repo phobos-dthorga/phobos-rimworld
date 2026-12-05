@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -56,10 +57,9 @@ public static class TelescopeGuests
 }
 
 /// <summary>A friendly faction asks for some hours of a telescope. The question waits two days.</summary>
-public class ChoiceLetter_PhobosTelescopeGuest : ChoiceLetter
+public class ChoiceLetter_PhobosTelescopeGuest : ChoiceLetter_PhobosOffer
 {
     Faction? faction;
-    int expiresAt;
 
     /// <summary>The telescope they asked about. Not saved: any that is free will do once the game was loaded again.</summary>
     ITelescope? asked;
@@ -67,7 +67,8 @@ public class ChoiceLetter_PhobosTelescopeGuest : ChoiceLetter
     public void Set(Faction from, ITelescope telescope)
     {
         TelescopeRulesDef rules = TelescopeRulesDef.Current;
-        (faction, asked, relatedFaction, expiresAt) = (from, telescope, from, Find.TickManager.TicksGame + 2 * GenDate.TicksPerDay);
+        (faction, asked, relatedFaction) = (from, telescope, from);
+        EndsAt(Find.TickManager.TicksGame + 2 * GenDate.TicksPerDay);
         radioMode = true;
         lookTargets = new LookTargets(telescope.Where);
         Label = "PhobosRadioTelescope_GuestLabel".Translate(from.Name.Named("FACTION"));
@@ -77,32 +78,16 @@ public class ChoiceLetter_PhobosTelescopeGuest : ChoiceLetter
             Text += "\n\n" + "PhobosRadioTelescope_GuestCommission".Translate(research.label.Named("PROJECT"), points.ToString("N0").Named("POINTS"));
     }
 
-    bool Expired => Find.TickManager.TicksGame >= expiresAt;
-    public override bool CanShowInLetterStack => base.CanShowInLetterStack && !Expired;
+    protected override bool StillOpen => faction != null;
 
-    public override IEnumerable<DiaOption> Choices
+    protected override IEnumerable<DiaOption> Answers
     {
         get
         {
-            if (ArchivedOnly || Expired || faction == null)
-            {
-                yield return Option_Close;
-                yield break;
-            }
             ITelescope? free = asked != null && TelescopeGuests.Free.Contains(asked) ? asked : TelescopeGuests.Free.FirstOrDefault();
-            var yes = new DiaOption("PhobosRadioTelescope_GuestYes".Translate())
-            {
-                action = () =>
-                {
-                    TelescopeGuests.Promise(faction, free!);
-                    Find.LetterStack.RemoveLetter(this);
-                },
-                resolveTree = true,
-            };
-            if (free == null || faction.HostileTo(Faction.OfPlayer)) yes.Disable("PhobosRadioTelescope_GuestGone".Translate());
-            yield return yes;
-            yield return new DiaOption("PhobosRadioTelescope_GuestNo".Translate()) { action = () => Find.LetterStack.RemoveLetter(this), resolveTree = true };
-            yield return Option_Postpone;
+            yield return Answer("PhobosRadioTelescope_GuestYes".Translate(), () => TelescopeGuests.Promise(faction!, free!),
+                free == null || faction!.HostileTo(Faction.OfPlayer) ? "PhobosRadioTelescope_GuestGone".Translate().Resolve() : null);
+            yield return Answer("PhobosRadioTelescope_GuestNo".Translate());
         }
     }
 
@@ -110,6 +95,6 @@ public class ChoiceLetter_PhobosTelescopeGuest : ChoiceLetter
     {
         base.ExposeData();
         Scribe_References.Look(ref faction, "PhobosTelescopeGuestFaction");
-        Scribe_Values.Look(ref expiresAt, "PhobosTelescopeGuestExpires");
+        LoadOldEnd("PhobosTelescopeGuestExpires");
     }
 }

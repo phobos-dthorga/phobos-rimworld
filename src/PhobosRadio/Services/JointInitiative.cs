@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
@@ -324,14 +325,16 @@ public static class JointInitiative
 }
 
 /// <summary>Something a town's researcher has asked, of their own accord or because the figures do not agree (Radio 0.171.0): yes, or no, which costs nothing.</summary>
-public class ChoiceLetter_PhobosJointOffer : ChoiceLetter
+public class ChoiceLetter_PhobosJointOffer : ChoiceLetter_PhobosOffer
 {
+    /// <summary>Who asked, and when their ask ends: the two together say it is still the same ask.</summary>
     int partner, until;
 
     public void Set(JointPartner from, string label, string text)
     {
         partner = from.id;
         until = from.ask?.until ?? 0;
+        if (until > 0) EndsAt(until);
         relatedFaction = from.faction;
         if (from.town is { } town) lookTargets = new LookTargets(new GlobalTargetInfo(town));
         Label = label;
@@ -341,37 +344,16 @@ public class ChoiceLetter_PhobosJointOffer : ChoiceLetter
     /// <summary>Whoever asked, while it is still the same thing they ask and it has no answer yet.</summary>
     JointPartner? Open => JointResearch.ById(partner) is { ask: { offered: true } ask } from && ask.until == until ? from : null;
 
-    public override bool CanShowInLetterStack => base.CanShowInLetterStack && Open != null;
+    protected override bool StillOpen => Open != null;
 
-    public override IEnumerable<DiaOption> Choices
+    protected override IEnumerable<DiaOption> Answers
     {
         get
         {
-            if (ArchivedOnly || Open is not { } from)
-            {
-                yield return Option_Close;
-                yield break;
-            }
+            JointPartner from = Open!;
             bool check = JointInitiative.IsCheck(from.ask);
-            yield return new DiaOption((check ? "PhobosRadioJoint_CheckYes" : "PhobosRadioJoint_OfferYes").Translate())
-            {
-                action = () =>
-                {
-                    JointInitiative.Accept(from);
-                    Find.LetterStack.RemoveLetter(this);
-                },
-                resolveTree = true,
-            };
-            yield return new DiaOption((check ? "PhobosRadioJoint_CheckNo" : "PhobosRadioJoint_OfferNo").Translate())
-            {
-                action = () =>
-                {
-                    JointAsks.Refuse(from);
-                    Find.LetterStack.RemoveLetter(this);
-                },
-                resolveTree = true,
-            };
-            yield return Option_Postpone;
+            yield return Answer((check ? "PhobosRadioJoint_CheckYes" : "PhobosRadioJoint_OfferYes").Translate(), () => JointInitiative.Accept(from));
+            yield return Answer((check ? "PhobosRadioJoint_CheckNo" : "PhobosRadioJoint_OfferNo").Translate(), () => JointAsks.Refuse(from));
         }
     }
 
@@ -380,5 +362,6 @@ public class ChoiceLetter_PhobosJointOffer : ChoiceLetter
         base.ExposeData();
         Scribe_Values.Look(ref partner, "PhobosJointOfferFrom");
         Scribe_Values.Look(ref until, "PhobosJointOfferUntil");
+        LoadOldEnd("PhobosJointOfferUntil");
     }
 }

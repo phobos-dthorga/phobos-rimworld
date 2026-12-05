@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -274,7 +275,7 @@ public static class RadioNeighbours
 }
 
 /// <summary>A neighbour's request for a colonist on the radio (Radio 0.32.0): yes or no, gone after the rules' hours.</summary>
-public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
+public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter_PhobosOffer
 {
     private Faction? faction;
     private Settlement? settlement;
@@ -282,7 +283,6 @@ public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
     /// <summary>The home that was called (Radio 0.166.0): someone else there may take the call if the one asked for is busy.</summary>
     private Map? home;
     private SkillDef? skill;
-    private int expiresAt;
     /// <summary>Radio 0.121.0 (RN25): the faction traffic is passed on to, for a call from the regional net; null for a neighbour's own call.</summary>
     private Faction? passTo;
 
@@ -293,7 +293,7 @@ public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
         colonist = asked;
         home = asked.MapHeld;
         skill = forSkill;
-        expiresAt = expires;
+        EndsAt(expires);
         relatedFaction = asking;
         lookTargets = new LookTargets(asked);
         radioMode = true;
@@ -316,7 +316,7 @@ public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
         home = asked.MapHeld;
         skill = SkillDefOf.Social;
         passTo = to;
-        expiresAt = expires;
+        EndsAt(expires);
         relatedFaction = asking;
         lookTargets = new LookTargets(asked);
         radioMode = true;
@@ -326,49 +326,27 @@ public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
             RadioRulesDef.Current.regionalGoodwill.Named("GOODWILL")).Resolve();
     }
 
-    private bool Expired => Find.TickManager.TicksGame >= expiresAt;
+    protected override bool StillOpen => faction != null && skill != null;
 
-    public override bool CanShowInLetterStack => base.CanShowInLetterStack && !Expired;
-
-    public override IEnumerable<DiaOption> Choices
+    protected override IEnumerable<DiaOption> Answers
     {
         get
         {
-            if (ArchivedOnly || Expired || faction == null || skill == null)
-            {
-                yield return Option_Close;
-                yield break;
-            }
             // Radio 0.166.0: who takes it is settled as the letter is read, not as it came: whoever is free then.
-            Pawn? who = RadioNeighbours.WhoAnswers(colonist, home, skill, passTo != null ? 0 : RadioRulesDef.Current.neighbourMinSkill);
+            Pawn? who = RadioNeighbours.WhoAnswers(colonist, home, skill!, passTo != null ? 0 : RadioRulesDef.Current.neighbourMinSkill);
             if (who == null)
-            {
-                var nobody = new DiaOption("PhobosRadioNeighbour_YesNobody".Translate());
-                nobody.Disable("PhobosRadioNeighbour_NobodyFree".Translate());
-                yield return nobody;
-            }
+                yield return Answer("PhobosRadioNeighbour_YesNobody".Translate(), refused: "PhobosRadioNeighbour_NobodyFree".Translate());
             else
-            {
-                yield return new DiaOption(who == colonist || colonist == null
-                    ? "PhobosRadioNeighbour_Yes".Translate(who.LabelShort.Named("COLONIST"))
-                    : "PhobosRadioNeighbour_YesInstead".Translate(who.LabelShort.Named("COLONIST"), colonist.LabelShort.Named("ASKED")))
-                {
-                    action = () =>
+                yield return Answer(who == colonist || colonist == null
+                        ? "PhobosRadioNeighbour_Yes".Translate(who.LabelShort.Named("COLONIST"))
+                        : "PhobosRadioNeighbour_YesInstead".Translate(who.LabelShort.Named("COLONIST"), colonist.LabelShort.Named("ASKED")),
+                    () =>
                     {
-                        RadioNeighbours.Accept(faction, settlement, who, skill, passTo);
+                        RadioNeighbours.Accept(faction!, settlement, who, skill!, passTo);
                         if (who != colonist && RadioNeighbours.OnCall(who) && Seen.Wants("radio.neighbour-call", who, "instead"))
-                            Seen.Note("radio.neighbour-call", who, faction.Name + ", instead of " + (colonist?.LabelShort ?? "one gone"), "instead");
-                        Find.LetterStack.RemoveLetter(this);
-                    },
-                    resolveTree = true,
-                };
-            }
-            yield return new DiaOption("PhobosRadioNeighbour_No".Translate())
-            {
-                action = () => Find.LetterStack.RemoveLetter(this),
-                resolveTree = true,
-            };
-            yield return Option_Postpone;
+                            Seen.Note("radio.neighbour-call", who, faction!.Name + ", instead of " + (colonist?.LabelShort ?? "one gone"), "instead");
+                    });
+            yield return Answer("PhobosRadioNeighbour_No".Translate());
         }
     }
 
@@ -380,7 +358,7 @@ public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
         Scribe_References.Look(ref colonist, "PhobosRadioNeighbourColonist");
         Scribe_References.Look(ref home, "PhobosRadioNeighbourHome");
         Scribe_Defs.Look(ref skill, "PhobosRadioNeighbourSkill");
-        Scribe_Values.Look(ref expiresAt, "PhobosRadioNeighbourExpires");
+        LoadOldEnd("PhobosRadioNeighbourExpires");
         Scribe_References.Look(ref passTo, "PhobosRadioNeighbourPassTo");
     }
 }

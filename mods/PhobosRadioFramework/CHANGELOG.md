@@ -51,15 +51,20 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ## [0.231.0] - 2026-12-06 - Draft
 
-The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game (row 1939). No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
 
 ### Changed
 
 - **Seen-in-play notes go through the Framework's one helper** (6 Dec 2026): sixteen copies of the same code became one. Nothing in play changes.
+- **The radio's questions count down, as the game's own offers do** (6 Dec 2026): a neighbour's call, a passed-on call, a trader to divert, a runner, a telescope guest, a lost pilot, a trade on the line and a town's joint research offer show the hours left in their title, and open by themselves on their last hour. The odd signal and the two letters in the same hand still wait until settled. All nine are built one way, on the Framework's new offer letter.
 
 ### Fixed
 
 - **A worker class that cannot be made is named at load** (6 Dec 2026): a Def naming one now says so in the game's config errors and falls back to its default worker, where some failed with a bare error in play. Only another mod's or a broken Def is affected.
+
+### Save compatibility
+
+- **A question already in a save keeps its end** (6 Dec 2026): its old end time is carried over to the countdown when the save is loaded.
 
 ## [0.230.0] - 2026-12-05 - Draft
 

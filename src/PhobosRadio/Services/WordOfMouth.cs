@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Incidents;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Skills;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -363,13 +364,12 @@ public static class RadioRunners
 }
 
 /// <summary>A runner's request for a colonist to come (RN46): yes or no, gone after the neighbours' calls' own hours.</summary>
-public class ChoiceLetter_PhobosRunner : ChoiceLetter
+public class ChoiceLetter_PhobosRunner : ChoiceLetter_PhobosOffer
 {
     private Faction? faction;
     private Settlement? settlement;
     private SkillDef? skill;
     private int minLevel;
-    private int expiresAt;
     /// <summary>Radio 0.131.0 (RE9): heard on the radio, not brought by a runner; only the words differ.</summary>
     private bool overheard;
 
@@ -395,7 +395,7 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter
         settlement = from;
         skill = forSkill;
         minLevel = level;
-        expiresAt = expires;
+        EndsAt(expires);
         relatedFaction = asking;
         lookTargets = new LookTargets(from);
         string role = (forSkill == SkillDefOf.Medicine ? "PhobosRadioWoM_RunnerHealer" : "PhobosRadioWoM_RunnerBuilder").Translate().Resolve();
@@ -405,50 +405,20 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter
             WorldRule.RunnerGoodwill.Named("GOODWILL")).Resolve() + RadioFavours.LetterNote(asking, WorldRule.RunnerGoodwill);
     }
 
-    private bool Expired => Find.TickManager.TicksGame >= expiresAt;
+    protected override bool StillOpen => faction != null && settlement != null && skill != null;
 
-    public override bool CanShowInLetterStack => base.CanShowInLetterStack && !Expired;
-
-    public override IEnumerable<DiaOption> Choices
+    protected override IEnumerable<DiaOption> Answers
     {
         get
         {
-            if (ArchivedOnly || Expired || faction == null || settlement == null || skill == null)
-            {
-                yield return Option_Close;
-                yield break;
-            }
-            yield return new DiaOption("PhobosRadioWoM_RunnerYes".Translate())
-            {
-                action = () =>
-                {
-                    RadioRunners.Accept(faction, settlement, skill, minLevel);
-                    Find.LetterStack.RemoveLetter(this);
-                },
-                resolveTree = true,
-            };
+            yield return Answer("PhobosRadioWoM_RunnerYes".Translate(), () => RadioRunners.Accept(faction!, settlement!, skill!, minLevel));
             // Radio 0.159.0: the middle way, for a town that can be talked to; the runner of one with no radio offers only the journey.
-            if (SettlementRadios.Talks(settlement))
+            if (SettlementRadios.Talks(settlement!))
             {
-                (Pawn? helper, string? refused) = RadioRunners.ByRadio(faction, skill, minLevel);
-                var radio = new DiaOption(UI.RadioCallDialog.TalkThroughLabel(helper))
-                {
-                    action = () =>
-                    {
-                        RadioRunners.AcceptByRadio(faction, settlement, skill, minLevel);
-                        Find.LetterStack.RemoveLetter(this);
-                    },
-                    resolveTree = true,
-                };
-                if (refused != null) radio.Disable(refused);
-                yield return radio;
+                (Pawn? helper, string? refused) = RadioRunners.ByRadio(faction!, skill!, minLevel);
+                yield return Answer(UI.RadioCallDialog.TalkThroughLabel(helper), () => RadioRunners.AcceptByRadio(faction!, settlement!, skill!, minLevel), refused);
             }
-            yield return new DiaOption("PhobosRadioWoM_RunnerNo".Translate())
-            {
-                action = () => Find.LetterStack.RemoveLetter(this),
-                resolveTree = true,
-            };
-            yield return Option_Postpone;
+            yield return Answer("PhobosRadioWoM_RunnerNo".Translate());
         }
     }
 
@@ -459,7 +429,7 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter
         Scribe_References.Look(ref settlement, "PhobosRadioRunnerSettlement");
         Scribe_Defs.Look(ref skill, "PhobosRadioRunnerSkill");
         Scribe_Values.Look(ref minLevel, "PhobosRadioRunnerMinLevel");
-        Scribe_Values.Look(ref expiresAt, "PhobosRadioRunnerExpires");
+        LoadOldEnd("PhobosRadioRunnerExpires");
         Scribe_Values.Look(ref overheard, "PhobosRadioRunnerOverheard");
     }
 }
