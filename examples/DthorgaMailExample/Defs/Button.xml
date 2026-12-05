@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A button under letters that are somebody else's (Source/ReadItOut.cs). -->
+  <Phobos.Framework.Mail.PhobosMailButtonDef>
+    <defName>DthorgaMailExample_ReadItOut</defName>
+    <label>read it out</label>
+    <description>Everybody at home hears it. It cheers them up a little for a day, and once a day is enough.</description>
+    <workerClass>DthorgaMailExample.ReadItOut</workerClass>
+    <kinds>                                                        <!-- leave the list out for every letter -->
+      <li>PhobosRadio_LetterHome</li>
+      <li>PhobosRadio_FriendsLetter</li>
+    </kinds>
+    <order>10</order>
+  </Phobos.Framework.Mail.PhobosMailButtonDef>
+
+  <ThoughtDef>
+    <defName>DthorgaMailExample_HeardALetter</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard a letter read out</label>
+        <description>We all sat round, and somebody did the voices.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

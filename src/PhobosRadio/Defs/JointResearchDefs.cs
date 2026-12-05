@@ -22,6 +22,12 @@ public class JointMannerDef : Def
     public RulePackDef? netWords;
     /// <summary>How often a researcher is like this, beside the others.</summary>
     public float commonality = 1f;
+    /// <summary>How often a certain town's researcher is like this (Radio 0.227.0: a class that inherits this one may go by the town). Asked once for each town, and always answered alike.</summary>
+    public virtual float CommonalityFor(RimWorld.Planet.Settlement town) => commonality;
+
+    /// <summary>What its own letters may use or ask beside what every letter knows (Radio 0.227.0). Not asked for what is said on the research net.</summary>
+    public virtual void Tell(Services.JointPartner partner, LetterTold told) { }
+
     /// <summary>Only for the elders of towns that keep no radio, who are never like the others (Radio 0.168.0).</summary>
     public bool elder;
 

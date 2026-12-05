@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -212,7 +213,8 @@ public static class RoadLetters
     static (Pawn? Writer, Pawn? Reader) People(PhobosMessage message) =>
         message.data.Split(':') is [{ } first, { } second] && int.TryParse(first, out int writer) && int.TryParse(second, out int reader) ? (ById(writer), ById(reader)) : (null, null);
 
-    internal static Pawn? WriterOf(PhobosMessage message) => People(message).Writer;
+    /// <summary>Whoever of the colony's wrote a letter home, while the game still knows them.</summary>
+    public static Pawn? WriterOf(PhobosMessage message) => People(message).Writer;
 
     /// <summary>A letter from somebody away is read at home: by whoever it is for, or out to everybody. Whoever it was for writes back.</summary>
     internal static void Read(PhobosMessage message, Map home)
@@ -274,7 +276,7 @@ public static class RoadLetters
         Rand.PushState(writer.thingIDNumber);
         try
         {
-            return DefDatabase<LetterMannerDef>.AllDefsListForReading.RandomElementByWeightWithFallback(manner => manner!.WeightFor(writer));
+            return DefDatabase<LetterMannerDef>.AllDefsListForReading.RandomElementByWeightWithFallback(manner => OthersCode.Ask(manner!, () => manner!.WeightFor(writer), 0f));
         }
         finally
         {
@@ -319,6 +321,8 @@ public static class RoadLetters
         Says("hurt", of.Writer.health.hediffSet.PainTotal > 0.1f);
         Says("low", of.Writer.needs?.mood is { } mood && mood.CurLevel < of.Writer.mindState.mentalBreaker.BreakThresholdMinor);
         Says("answers", of.Answers);
+        LetterMannerDef how = manner;
+        OthersCode.Run(how, () => how.Tell(of.Writer, of.Reader, new LetterTold(Fact, (name, value) => request.Constants.TryAdd(name, value))));
         request.customizer = new JointLetters.Least(said, facts);
         return GrammarResolver.Resolve(root, request, "PhobosRadio letter").Trim();
     }

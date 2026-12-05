@@ -15,8 +15,19 @@ public sealed class StoresWatched
 }
 
 /// <summary>
+/// What a manner of writing adds to what its letter's words know (Radio 0.227.0): something to say, as [name], and something a line may ask, as name==value. What the letter knows already stays.
+/// </summary>
+public sealed class LetterTold(System.Action<string, string?> fact, System.Action<string, string> asked)
+{
+    /// <summary>Words for [name]. With none, nothing is told, and a line that uses it must ask first.</summary>
+    public void Fact(string name, string? words) => fact(name, words);
+    public void Asked(string name, string value) => asked(name, value);
+    public void Asked(string name, bool is_) => asked(name, is_ ? "true" : "false");
+}
+
+/// <summary>
 /// How somebody away writes home (Radio 0.189.0; ML20): their opening, what they dwell on and how they close, for those with one of its traits; one with none is for anybody.
-/// A modder adds a manner in XML.
+/// A modder adds a manner in XML. Since Radio 0.227.0 one that goes by something other than traits, or has something of its own to tell, is a class of theirs that inherits this one.
 /// </summary>
 public class LetterMannerDef : Def
 {
@@ -26,7 +37,10 @@ public class LetterMannerDef : Def
     public float commonality = 1f;
 
     /// <summary>How well it fits somebody: one for a trait of theirs goes before one for anybody.</summary>
-    public float WeightFor(Pawn writer) => traits.Count == 0 ? commonality * 0.01f : traits.Exists(trait => trait.HasTrait(writer)) ? commonality : 0f;
+    public virtual float WeightFor(Pawn writer) => traits.Count == 0 ? commonality * 0.01f : traits.Exists(trait => trait.HasTrait(writer)) ? commonality : 0f;
+
+    /// <summary>What its own words may use or ask beside what every letter knows. <paramref name="reader"/> is null where it is to everybody.</summary>
+    public virtual void Tell(Pawn writer, Pawn? reader, LetterTold told) { }
 
     public override IEnumerable<string> ConfigErrors()
     {

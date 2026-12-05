@@ -6,12 +6,14 @@ dthorga). Players start at [the player guide](../player-guide/radio-mail.md#the-
 
 ## Read this first (gotchas)
 
-- **This guide grows with the mail.** Today it covers the lists, the folders, kinds of mail, tapes, screens and kinds of correspondence. Buttons on letters come as they are
-  built, with an example a test loads.
+- **There is a whole example mod to copy**: [`examples/DthorgaMailExample`](../../examples/DthorgaMailExample/README.md). The examples here that name a file are from it, word for word, and
+  our own checks build it and hold the two together.
+- **Your own code needs a reference to both DLLs**, `PhobosFramework.dll` and `PhobosRadio.dll`, and never ships them. The example's project file is set up so.
+- **A worker that throws is named once in the log, and rests until a save is loaded.** The rest of the mail goes on ([more](#when-something-goes-wrong)).
 - **Add an order or a filter once, at start-up**, before any window is opened. A bar reads the orders added to its list when it is first made.
 - **The type you give must be the list's row type**, from the table below. With another type your order or filter is kept and never shown, with no error.
 - **A list's name and its row type are stable once released** ([stability](stability.md)); what a row's members hold may gain members, never lose them.
-- **Your code runs while a window draws.** An order's comparison runs many times in one sort, and a filter's test once for each row, but only when the list
+- **Your lists' code runs while a window draws.** An order's comparison runs many times in one sort, and a filter's test once for each row, but only when the list
   changes. Read fields; never search the map or work out a link in them.
 - **Keys are yours to keep unique.** Start an order's key and a filter's group with your mod's name. The player's choice is saved under them.
 
@@ -40,6 +42,7 @@ Each is a constant on its window, in `Phobos.Radio.UI`.
 
 ## Add an order or a filter
 
+<!-- from examples/DthorgaMailExample/Source/MyMailLists.cs -->
 ```csharp
 using Phobos.Framework.Interface;
 using Phobos.Framework.Rules;
@@ -47,6 +50,9 @@ using Phobos.Radio.UI;
 using RimWorld;
 using Verse;
 
+namespace DthorgaMailExample;
+
+/// <summary>An order and a filter for the list of towns, added once at start-up, before any window is opened.</summary>
 [StaticConstructorOnStartup]
 public static class MyMailLists
 {
@@ -54,11 +60,11 @@ public static class MyMailLists
     {
         // An order: the label is what the order button shows. "reversedFirst" starts it with the largest first.
         PhobosLists.AddOrder(Window_RadioMail.TownsList, new ListOrder<MailTownRow>(
-            "MyMod.farthest", "MyMod_Farthest".Translate(), static (a, b) => a.Tiles.CompareTo(b.Tiles), reversedFirst: true));
+            "DthorgaMailExample.farthest", "DthorgaMailExample_Farthest".Translate(), static (a, b) => a.Tiles.CompareTo(b.Tiles), reversedFirst: true));
 
         // Something to tick: the group and its heading, then the tick and its label. Ticks in one group widen what is shown; groups narrow each other.
         PhobosLists.AddFilter(Window_RadioMail.TownsList, new ListFilter<MailTownRow>(
-            "MyMod.tech", "MyMod_TechHeading".Translate(), "industrial", "MyMod_Industrial".Translate(),
+            "DthorgaMailExample.tech", "DthorgaMailExample_TechHeading".Translate(), "industrial", "DthorgaMailExample_Industrial".Translate(),
             static row => row.Town.Faction?.def.techLevel >= TechLevel.Industrial));
     }
 }
@@ -190,33 +196,289 @@ It knows nothing of radio. A counsellor and a patient are one kind, [friends by 
 When a letter is there, call `Correspondences.Arrived(id, letter, fromOurs, home)`, or `Lost(id, fromOurs)`.
 
 - **`Due` and `Ends` are asked in turn, four pairs each game hour.** With 40 pairs, one may wait ten hours. Do not count on the hour.
-- **A worker that throws** is named once in the log, and its kind rests until the game is started again.
+- **A worker that throws** is named once in the log, and its kind rests until a save is loaded again.
 
 ## Friends by letter of your own (Radio 0.225.0)
 
-**A new kind of friendship needs no code.** Write a `PhobosCorrespondenceDef` whose `workerClass` is `Phobos.Radio.Services.PenPalWorker`, and put a `Phobos.Radio.PenPalExtension` on it with your own words, mail kind,
-thoughts and figures. `PhobosRadio_PenPals` in the Radio Framework's `PenPals.xml` is the whole example, and the comment at its top says what a line of the words may ask and use.
+**A new kind of friendship needs no code.** It is a Def with our worker, and a `PenPalExtension` with your words, your kind of mail, the moods and the figures. This one is for people who write to each other about the sky:
+
+<!-- from examples/DthorgaMailExample/Defs/Friends_NoCode.xml -->
+```xml
+<Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+  <defName>DthorgaMailExample_Watchers</defName>
+  <label>watchers of the sky</label>
+  <description>Two people who tell each other what they have seen overhead.</description>
+  <workerClass>Phobos.Radio.Services.PenPalWorker</workerClass>
+  <mutual>true</mutual>                        <!-- the same pair whichever of the two is asked about -->
+  <followsShare>true</followsShare>            <!-- the numbers follow the player's "How busy the mail is" -->
+  <mostEach>1</mostEach>
+  <mostInAll>10</mostInAll>
+  <trustEachTime>0.05</trustEachTime>
+  <byThemselves>true</byThemselves>
+  <onAtFirst>true</onAtFirst>
+  <folder>PhobosRadio_Personal</folder>
+  <switchLabel>People watch the sky by letter</switchLabel>
+  <switchTip>In their own time, some of your people write to somebody far away about what they have seen overhead.</switchTip>
+  <stages>
+    <li><label>under the same sky</label><trust>0</trust></li>
+    <li><label>fellow watchers</label><trust>0.3</trust></li>
+    <li><label>old fellow watchers</label><trust>0.6</trust></li>
+    <li><label>one pair of eyes</label><trust>0.85</trust></li>
+  </stages>
+  <modExtensions>
+    <li Class="Phobos.Radio.PenPalExtension">
+      <words>DthorgaMailExample_WatchersWords</words>
+      <mail>DthorgaMailExample_WatchersLetter</mail>
+      <letterThought>PhobosRadio_PenLetterRead</letterThought>   <!-- the radio's own moods serve; one of yours needs five stages -->
+      <opinionThought>PhobosRadio_PenFriend</opinionThought>
+      <lostThought>PhobosRadio_PenLost</lostThought>
+      <answerDays>3~6</answerDays>
+      <love>false</love>                                         <!-- they are friends, and that is all -->
+      <joins>false</joins>
+      <topicDays>30</topicDays>
+      <topics>
+        <li><name>sky</name><tales><li>Aurora</li></tales></li>
+        <li><name>beast</name><tales><li>TamedAnimal</li><li>BondedWithAnimal</li></tales></li>
+        <li><name>journey</name><tales><li>CaravanFormed</li></tales></li>
+      </topics>
+    </li>
+  </modExtensions>
+</Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+```
+
+**Its words can take in ours whole**, so that every letter can be put together from the first day, and yours are drawn among them:
+
+<!-- from examples/DthorgaMailExample/Defs/Friends_NoCode.xml -->
+```xml
+<RulePackDef>
+  <defName>DthorgaMailExample_WatchersWords</defName>
+  <include><li>PhobosRadio_PenPalWords</li></include>
+  <rulePack>
+    <rulesStrings>
+      <li>told(topic==quiet)->I counted falling stars last night, and fell asleep at nine. So there were nine, or more.</li>
+      <li>told(topic==quiet)->It has been overcast for days. I have been looking at the clouds instead, and they are not bad either.</li>
+      <li>reply(heard==quiet)->I looked up at the hour you wrote of. I like to think that we saw the same one.</li>
+      <li>fond(stage==3)->There is one star that I have come to think of as yours. Please do not move.</li>
+    </rulesStrings>
+  </rulePack>
+</RulePackDef>
+```
+
+`PhobosRadio_PenPals` in the Radio Framework's `PenPals.xml` is the kind we ship, and the comment at its top says what a line of the words may ask and use.
 
 - **`topics`** are things worth writing about, each with the game's tales that are it, by name. A tale that is not in somebody's game is no error, so tales of any mod can stand there.
 - **`strangers`, `love` and `joins`** turn those parts off for your kind. Love is always held to our own rule first: both 18 or more, and never with a counsellor.
-- **Every state needs a line.** Copy `tests/test_pen_letters.py` if you write many: the game says so only in the log when nothing fits.
+- **Every state needs a line.** With ours taken in, every state has one. With words wholly your own, copy `tests/test_pen_letters.py`: the game says so only in the log when nothing fits.
 
 **Other people to write to** take a small worker:
 
+<!-- from examples/DthorgaMailExample/Source/FellowBelievers.cs -->
 ```csharp
-public class OldComrades : PenPalWorker
+public class FellowBelievers : PenPalWorker
 {
-    // Asked seldom, for one colonist. Whoever does not fit is left out afterwards.
+    // Asked seldom, for one colonist, so a search is fine. Whoever does not fit (a child, an enemy nobody passes letters on to) is left out afterwards.
     protected override IEnumerable<PenPalPerson> Partners(Pawn ours, Map home)
     {
-        foreach (PenPalPerson person in base.Partners(ours, home)) yield return person;
-        if (MyMod.ComradeOf(ours) is { } comrade) yield return new PenPalPerson(comrade, "visitor", 10f);   // who, how they know each other, how likely
+        if (ours.Ideo is not { } belief) yield break;   // without the Ideology expansion nobody has one
+        foreach (Pawn other in Find.WorldPawns.AllPawnsAlive.Where(pawn => pawn.RaceProps.Humanlike && pawn.Ideo == belief).Take(5))
+            yield return new PenPalPerson(other, "stranger", 1f);   // who, how they know each other, how likely
     }
 }
 ```
 
+Its Def names that worker, and is otherwise as above:
+
+<!-- from examples/DthorgaMailExample/Defs/Friends_WithWorker.xml -->
+```xml
+<workerClass>DthorgaMailExample.FellowBelievers</workerClass>
+...
+<strangers>false</strangers>                               <!-- only whom the worker names -->
+```
+
+- **How they know each other** is one of `stranger`, `healed`, `freed`, `traded`, `radio`, `visitor`, `family`, `partner` and `ours`. It sets how much they trust each other at first, and how the first letter begins.
+- **To keep ours too**, give back `base.Partners(ours, home)` as well.
+- **Everything else is as ours, on purpose** ([why](#what-stays-closed)): who writes when, how a letter goes, love and its limits.
+
 **Frenemies of your own** (Radio 0.226.0) are the same again with `Phobos.Radio.Services.FrenemyWorker` and a `Phobos.Radio.FrenemyExtension`, which adds `noteDays`, `interaction` (what the social log has of a note that was left) and `friends` (what two who have made it up go on as).
 `PhobosRadio_Frenemies` in `Frenemies.xml` is the example. **The mood of a note needs one stage for each sort**, in this order: Barb, Good, Dare, Kind, Grumble, Thanks. On a friendship, `fallsTo` names the kind that some who part go on as.
+
+## A button under somebody else's letters (Framework 0.471.0)
+
+A small Def says under which kinds of letter it stands, and a worker says what it does. This one lets everybody at home hear a letter:
+
+<!-- from examples/DthorgaMailExample/Defs/Button.xml -->
+```xml
+<Phobos.Framework.Mail.PhobosMailButtonDef>
+  <defName>DthorgaMailExample_ReadItOut</defName>
+  <label>read it out</label>
+  <description>Everybody at home hears it. It cheers them up a little for a day, and once a day is enough.</description>
+  <workerClass>DthorgaMailExample.ReadItOut</workerClass>
+  <kinds>                                                        <!-- leave the list out for every letter -->
+    <li>PhobosRadio_LetterHome</li>
+    <li>PhobosRadio_FriendsLetter</li>
+  </kinds>
+  <order>10</order>
+</Phobos.Framework.Mail.PhobosMailButtonDef>
+```
+
+<!-- from examples/DthorgaMailExample/Source/ReadItOut.cs -->
+```csharp
+public class ReadItOut : PhobosMailButton
+{
+    // Not shown at all where there is nobody to read to.
+    public override bool Shown(PhobosMessage message) => message.home is { HasMap: true };
+
+    // Shown, and greyed out with the reason, where it only cannot be done now.
+    public override string? Refusal(PhobosMessage message) =>
+        message.home!.Map.mapPawns.FreeColonistsSpawned.Any(pawn => pawn.needs?.mood?.thoughts?.memories?.GetFirstMemoryOfDef(ExampleDefOf.DthorgaMailExample_HeardALetter) != null)
+            ? "DthorgaMailExample_HeardToday".Translate().Resolve() : null;
+
+    public override void Press(PhobosMessage message) => WorldPost.Everybody(message.home!.Map, ExampleDefOf.DthorgaMailExample_HeardALetter);
+}
+```
+
+- **The letter's own buttons always come first**, then the added ones by `order`.
+- **Show it and say why it cannot be pressed**, rather than hide it, wherever that can change.
+- **It is asked when a letter is opened, and now and then while it is.** Read what is at hand; never search the map.
+- **What a kind of your own can do** needs no such Def: give its `PhobosMailWorker` its `Actions`.
+
+## A letter the world writes of its own accord (Radio 0.196.0; its tools are open from 0.227.0)
+
+**New words for an old sort need no code**: a `WorldLetterDef` with one of our workers, such as `Phobos.Radio.Services.WorldLetterNews`. Every field is in [the radio's own guide](radio-framework.md).
+
+**A new sort is a Def, its words and a worker.** Here a town has lost a mule, and writes again if you promise to send it home:
+
+<!-- from examples/DthorgaMailExample/Defs/WorldLetter.xml -->
+```xml
+<Phobos.Radio.WorldLetterDef>
+  <defName>DthorgaMailExample_LostMule</defName>
+  <label>a lost mule</label>
+  <workerClass>DthorgaMailExample.LostMule</workerClass>
+  <from>Town</from>
+  <weight>1</weight>                                             <!-- the radio's own letters have about 1 to 4 -->
+  <everyDays>30</everyDays>
+  <kind>PhobosRadio_TownAsks</kind>                              <!-- a kind of your own needs the worker Phobos.Radio.UI.RadioMailWorld -->
+  <words>DthorgaMailExample_LostMuleWords</words>
+  <facts><li>who</li></facts>                                    <!-- what its worker tells its words -->
+  <answerDays>8</answerDays>
+  <thenDays>2~4</thenDays>                                       <!-- after an answer, until they write again -->
+  <goodwill>3</goodwill>
+  <things>
+    <li><thingDef>Pemmican</thingDef><countRange>10~20</countRange></li>
+  </things>
+</Phobos.Radio.WorldLetterDef>
+```
+
+<!-- from examples/DthorgaMailExample/Source/LostMule.cs -->
+```csharp
+public class LostMule : WorldLetterWorker
+{
+    // Before it is written: tell its words what they may use. False here means that nobody writes it now.
+    public override bool Begin(WorldAffair affair)
+    {
+        Say(affair, "who", WorldPost.NameFor(affair.town!.Faction));
+        return true;
+    }
+
+    // The first letter waits for an answer. The second, once there is an outcome, does not.
+    public override bool Asks(WorldAffair affair) => base.Asks(affair) && affair.outcome.Length == 0;
+
+    // The buttons under it. Each answer is a letter too, and counts when it gets there.
+    public override IEnumerable<MailAction> Choices(WorldAffair affair, PhobosMessage message, Map home)
+    {
+        yield return Choice(affair, home, "DthorgaMailExample_SendItHome".Translate().Resolve(), "home", GoodwillText(affair, Def.goodwill));
+        yield return Choice(affair, home, "DthorgaMailExample_NotSeen".Translate().Resolve(), "no", "DthorgaMailExample_NotSeenTip".Translate().Resolve());
+    }
+
+    // The answer is there. "home" is the word given above.
+    public override void Answered(WorldAffair affair, string answer)
+    {
+        if (answer != "home") return;
+        WorldPost.Goodwill(affair.town?.Faction, Def.goodwill);
+        Then(affair);   // something comes of it, after the Def's thenDays
+    }
+
+    // It has come to that: they write again. Where nothing takes a letter now, this is asked again an hour later.
+    public override void Due(WorldAffair affair)
+    {
+        affair.outcome = "back";
+        WorldPost.WriteAgain(affair, "r_thankssubject", "r_thanks");
+    }
+
+    // One of its letters is here, and about to be read.
+    public override void Came(WorldAffair affair, PhobosMessage message, Map home)
+    {
+        if (affair.outcome != "back" || affair.thing is not { } thing) return;
+        message.thing = WorldPost.Bring(home, thing, affair.count);
+        message.note = "DthorgaMailExample_CameWithIt".Translate(WorldPost.Amount(thing, affair.count).Named("THINGS")).Resolve();
+    }
+}
+```
+
+**There is one worker for the whole game.** Keep what is under way in the `WorldAffair`, which is saved, and never in the worker.
+
+| You want | Use |
+| --- | --- |
+| To tell its words a fact | `Say(affair, "name", value)`, and list the name in the Def's `facts` |
+| An answer under the letter | `Choice(affair, home, label, "word", tip)`. It goes as a letter, and `Answered(affair, "word")` is called when it is there |
+| Something to come of it later | `Then(affair)`, and override `Due`. With nothing asked any more, the affair is over by itself |
+| To write once more | `WorldPost.WriteAgain(affair, "r_mysubject", "r_mytext")`. **Throw nothing where it cannot go**: `Due` is asked again an hour later |
+| To give or take goodwill | `WorldPost.Goodwill(faction, by)` |
+| Things that come with a letter | In `Came`, `WorldPost.Bring(home, thing, count)`. Put what it gives back in `message.thing`, so the letter can show where it is |
+| A line under the letter's text | `message.note` in `Came`, or `WorldPost.Note(affair, text)` later |
+| A mood for everybody at a home | `WorldPost.Everybody(map, thought)` |
+| To send one now, from code of your own | `WorldPost.Write(def, home)`, with a faction where it must be theirs. Give it a `weight` of 0 if only your code should send it |
+| Somebody to write about something that happened | `WorldPost.Happened(def)`. It is written in a day or so, as soon as somebody can, and `Write` only now or never |
+
+**Also open**: what a town can be asked (`TownPrices.Learn`, `TownLeads.Make`), what may come to a home (`ComesHere`), and posting to the inbox in our form (`RadioMail.Letter`, `Picture`, `Book`, `Parcel`, `HomeLetter`). **Our own workers for kinds of mail are no
+longer sealed**, so yours can begin from one of them and change a part.
+
+## How somebody writes: manners (open to code from Radio 0.227.0)
+
+How our people write home is a `LetterMannerDef`, and how a town's researcher writes a `JointMannerDef`. **More manners need only XML** ([the radio's own guide](radio-framework.md)). Where XML cannot say whom a manner fits, or what its lines should know, make a class of your own from either:
+
+```csharp
+public class SailorsManner : LetterMannerDef
+{
+    // How likely it is for this writer. 0 is never.
+    public override float WeightFor(Pawn writer) => MyMod.HasBeenToSea(writer) ? 3f : 0f;
+
+    // What its own lines may use and ask, beside what every letter is told. What a letter knows already stays as it is.
+    public override void Tell(Pawn writer, Pawn? reader, LetterTold told)
+    {
+        told.Fact("ship", MyMod.ShipOf(writer));          // [ship] in a line
+        told.Asked("captain", MyMod.IsCaptain(writer));   // (captain==true) before one
+    }
+}
+```
+
+In XML it is then `<MyMod.SailorsManner>` in place of `<Phobos.Radio.LetterMannerDef>`. For a researcher they are `CommonalityFor(Settlement town)` and `Tell(JointPartner partner, LetterTold told)`.
+
+## When something goes wrong
+
+**A worker that throws is named once in the log**, with its Def and its mod, and that Def rests until a save is loaded again. Everything else goes on. What it would have answered is taken as no:
+
+| What fails | What the player sees |
+| --- | --- |
+| A kind of correspondence | Nobody of that kind writes. What they had stays |
+| A button | It is not there |
+| A letter of the world's | It is not written, or its buttons are gone |
+| A kind of mail somebody sends | It cannot be sent: **Nobody here can make sense of this kind of mail at present.** |
+| A manner | Its own lines are left out, or somebody writes in another manner |
+
+**A slow worker is named too**, in dev mode: one that takes 5 ms or more, three times. It is not stopped.
+
+- **To see it happen**, use the dev action **Mail: make one kind fail...**.
+- **The same shelter for calls of your own**: `OthersCode.Ask(def, () => ..., otherwise)` and `OthersCode.Run(def, () => ...)`, in `Phobos.Framework`. Where you give back a list, make it whole inside the call.
+
+## What stays closed
+
+Some of our code is still for one letter of ours alone. It would break for you with every change we make, so it is not offered:
+
+- **The inner steps of friends by letter** (who writes when, how a letter is made, love and its limits). A kind of your own changes the figures in XML and the people in `Partners`. **Love is held to 18 or more for both, and never with a counsellor, for every kind.**
+- **The last steps of some answers**: what a town's prices, news, leads and week of HF do when they arrive, work run again and lessons in joint research, and the empty message that comes back to say how long the way is.
+
+**Do you need one of them?** Say so in an issue, with what you want to make.
 
 ## Tapes (Framework 0.466.0)
 

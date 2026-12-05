@@ -109,9 +109,6 @@ public static class Correspondences
 {
     static GameComponent_PhobosCorrespondences? Kept => RememberedPart.Of<GameComponent_PhobosCorrespondences>(Current.Game);
 
-    /// <summary>Kinds whose worker has thrown, left alone for this session.</summary>
-    static readonly HashSet<PhobosCorrespondenceDef> faulty = new();
-
     static long Now => Find.TickManager.TicksAbs;
 
     /// <summary>Goes up whenever a pair begins, changes or ends, for whoever shows them.</summary>
@@ -170,7 +167,7 @@ public static class Correspondences
     public static PhobosCorrespondence? Begin(PhobosCorrespondenceDef def, Pawn ours, Pawn other, bool keepOther)
     {
         if (Between(def, ours, other) is { } known) return known;
-        if (Kept is not { } kept || faulty.Contains(def)) return null;
+        if (Kept is not { } kept || OthersCode.Rests(def)) return null;
         if (!HasRoom(def, ours) || def.mutual && other.IsColonist && !HasRoom(def, other)) return null;
         var begun = new PhobosCorrespondence
         {
@@ -218,7 +215,7 @@ public static class Correspondences
     public static bool Become(PhobosCorrespondence pair, PhobosCorrespondenceDef def)
     {
         if (pair.def == def) return true;
-        if (pair.ours is not { } ours || faulty.Contains(def) || !HasRoom(def, ours) || def.mutual && pair is { BothOurs: true, other: { } other } && !HasRoom(def, other)) return false;
+        if (pair.ours is not { } ours || OthersCode.Rests(def) || !HasRoom(def, ours) || def.mutual && pair is { BothOurs: true, other: { } other } && !HasRoom(def, other)) return false;
         pair.def = def;
         Version++;
         return true;
@@ -287,23 +284,11 @@ public static class Correspondences
     }
 
     /// <summary>Asks a kind's worker something. One that throws is named once, and its kind is left alone for the session.</summary>
-    static void Ask(PhobosCorrespondenceDef def, Action what)
-    {
-        if (faulty.Contains(def)) return;
-        try
-        {
-            using (PhobosTiming.Measure("Correspondence: " + def.defName)) what();
-        }
-        catch (Exception error)
-        {
-            faulty.Add(def);
-            FrameworkMod.Logger.Error("Correspondence: " + def.defName + " (from " + (def.modContentPack?.Name ?? "?") + ") has a fault and is left alone until the game is started again. The other kinds go on. " + error);
-        }
-    }
+    static void Ask(PhobosCorrespondenceDef def, Action what) => OthersCode.Run(def, what);
 
     internal static void Reset()
     {
-        faulty.Clear();
+        OthersCode.Clear();
         Version++;
     }
 

@@ -29,6 +29,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.227.0] - 2026-12-05 - Draft
+
+Other people's mods can add to the mail, and one that has a fault no longer takes the rest with it. Not yet tested in game (rows 1910 to 1912). No setting is new. It needs D'thorga Framework 0.471.0.
+
+### Changed
+
+- **A kind of mail that fails says so when you want to send it**, and the rest of the mail goes on. Before, one fault could stop all that the world writes.
+
+### For modders
+
+- **An example mod to copy**: examples/DthorgaMailExample. It has two kinds of friends by letter (one with no code), a button under letters, an order and a filter for a list, and a letter that towns write. Our checks build it and hold the guide to it.
+- **The tools for letters the world writes are open**: to write one now or soon, write again, give goodwill, bring things, and put a note under it. So are learning a town's prices, making a lead, who may visit or stay, and posting to the inbox as our letters do.
+- **Manners of writing can have code**: whom one suits, and what its own lines may use and ask. This holds for letters home and for researchers.
+- **Our workers for kinds of mail are no longer sealed**, so yours can begin from one.
+- **Every call to a worker is sheltered.** One that throws is named once in the log with its mod and rests until a save is loaded.
+- What is still closed, and why, is in docs/modding/mail-and-data.md.
+
+### Save compatibility
+
+- **Safe to add to any save.** Nothing new is saved.
+
 ## [0.226.0] - 2026-12-05 - Draft
 
 Some of your people cannot stand each other, and cannot leave each other alone. Not yet tested in game (rows 1901 to 1909). **One setting is new, under Mail: People have their frenemies (on).** It needs D'thorga Framework 0.470.0.

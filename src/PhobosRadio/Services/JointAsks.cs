@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
@@ -303,11 +304,16 @@ public static class JointAsks
     internal static JointAsk? Try(JointAskDef kind, JointPartner partner, Map home, float points)
     {
         var ask = new JointAsk { def = kind, points = points };
-        return kind.Worker.Fill(ask, partner, home) ? ask : null;
+        return OthersCode.Ask(kind, () => kind.Worker.Fill(ask, partner, home), false) ? ask : null;
     }
 
     internal static JointAsk Bench(float points, float part = 0f) =>
         new() { def = JointResearchDefOf.PhobosRadio_AskBench, points = points, need = points, done = points * part };
+
+    /// <summary>Whether it can still be met: never where its kind has a fault, and then bench work is done instead.</summary>
+    static bool StandsStill(JointAskDef def, JointAsk ask) => OthersCode.Ask(def, () => def.Worker.Stands(ask), false);
+
+    static string AmountText(JointPartner partner, JointAsk ask, float amount) => ask.def is { } def ? OthersCode.Ask(def, () => def.Worker.Amount(ask, partner, amount), "?") : "?";
 
     // ---- Every game hour ----
 
@@ -316,10 +322,10 @@ public static class JointAsks
         if (partner.ask is not { } ask || partner.HomeMap is not { } home) return;
         if (ask.offered)
         {
-            if (Find.TickManager.TicksGame >= ask.until || ask.def is not { } offered || !offered.Worker.Stands(ask)) JointInitiative.Decline(partner, lapsed: true);
+            if (Find.TickManager.TicksGame >= ask.until || ask.def is not { } offered || !StandsStill(offered, ask)) JointInitiative.Decline(partner, lapsed: true);
             return;
         }
-        if (ask.def is not { } def || !def.Worker.Stands(ask))
+        if (ask.def is not { } def || !StandsStill(def, ask))
         {
             string asked = Asked(partner, ask);
             Instead(partner);
@@ -327,7 +333,7 @@ public static class JointAsks
             return;
         }
         float before = ask.done;
-        def.Worker.Hour(ask, home);
+        OthersCode.Run(def, () => def.Worker.Hour(ask, home));
         if (ask.done > before) partner.Heard();
         if (ask.Met) Met(partner, "");
     }
@@ -342,7 +348,7 @@ public static class JointAsks
         partner.met = ask;
         partner.Heard();
         string text = Words(def.metText, partner, ask);
-        if (def.Worker.Done(ask, partner) is { Length: > 0 } more) text += " " + more;
+        if (OthersCode.Ask(def, () => def.Worker.Done(ask, partner), "") is { Length: > 0 } more) text += " " + more;
         RadioLog.Add(RadioLogKind.Diplomacy, text);
         Messages.Message(text, look ?? (LookTargets)new GlobalTargetInfo(partner.town!), MessageTypeDefOf.PositiveEvent, historical: false);
         if (Seen.Wants("radio.joint-ask-done", null, def.defName))
@@ -476,15 +482,14 @@ public static class JointAsks
 
     static string Words(string text, JointPartner partner, JointAsk ask)
     {
-        JointAskWorker? worker = ask.def?.Worker;
-        return text.Formatted(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), Asked(partner, ask).Named("ASKED"), (worker?.Amount(ask, partner, ask.need) ?? "?").Named("AMOUNT"),
-            (worker?.Amount(ask, partner, Mathf.Max(0f, ask.need - ask.done)) ?? "?").Named("LEFT"), (ask.helper.Length > 0 ? ask.helper : "PhobosRadioJoint_Somebody".Translate().Resolve()).Named("HELPER"))
+        return text.Formatted(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), Asked(partner, ask).Named("ASKED"), AmountText(partner, ask, ask.need).Named("AMOUNT"),
+            AmountText(partner, ask, Mathf.Max(0f, ask.need - ask.done)).Named("LEFT"), (ask.helper.Length > 0 ? ask.helper : "PhobosRadioJoint_Somebody".Translate().Resolve()).Named("HELPER"))
             .Resolve().CapitalizeFirst();
     }
 
-    internal static string Asked(JointPartner partner, JointAsk ask) => ask.def?.Worker.Asked(ask, partner) ?? "?";
+    internal static string Asked(JointPartner partner, JointAsk ask) => ask.def is { } def ? OthersCode.Ask(def, () => def.Worker.Asked(ask, partner), "?") : "?";
 
-    static string LeftText(JointPartner partner) => partner.ask is { def: { } def } ask ? def.Worker.Amount(ask, partner, Mathf.Max(0f, ask.need - ask.done)) : "";
+    static string LeftText(JointPartner partner) => partner.ask is { def: not null } ask ? AmountText(partner, ask, Mathf.Max(0f, ask.need - ask.done)) : "";
 
     /// <summary>What they ask for, said plainly under their letter.</summary>
     internal static string AsksText(JointPartner partner) => partner.ask is { def: { } def } ask ? Words(def.asksText, partner, ask) : "";
@@ -494,7 +499,7 @@ public static class JointAsks
     {
         if (partner.ask is not { def: { } def } ask) return "";
         if (ask.offered) return Words(def.asksText, partner, ask);
-        bool stopped = def.stoppedText.Length > 0 && (partner.HomeMap is not { } home || def.Worker.Stopped(ask, home));
+        bool stopped = def.stoppedText.Length > 0 && (partner.HomeMap is not { } home || OthersCode.Ask(def, () => def.Worker.Stopped(ask, home), false));
         return Words(stopped ? def.stoppedText : def.waitText, partner, ask);
     }
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DthorgaMailExample_SendItHome>We will send it home</DthorgaMailExample_SendItHome>
+  <DthorgaMailExample_NotSeen>We have not seen it</DthorgaMailExample_NotSeen>
+  <DthorgaMailExample_NotSeenTip>It costs nothing, and nothing comes of it.</DthorgaMailExample_NotSeenTip>
+  <DthorgaMailExample_CameWithIt>With it came {THINGS}.</DthorgaMailExample_CameWithIt>
+  <DthorgaMailExample_HeardToday>They have heard a letter read out today.</DthorgaMailExample_HeardToday>
+  <DthorgaMailExample_Farthest>Farthest</DthorgaMailExample_Farthest>
+  <DthorgaMailExample_TechHeading>Their means</DthorgaMailExample_TechHeading>
+  <DthorgaMailExample_Industrial>Industrial or later</DthorgaMailExample_Industrial>
+</LanguageData>

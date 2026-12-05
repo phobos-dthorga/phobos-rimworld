@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Phobos.Framework;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -36,7 +37,7 @@ public static class JointResearchers
             // An elder is like no other town's researcher.
             bool elder = JointJourneys.NoRadio(town);
             return known[town.ID] = new JointResearcher(NameFor(town.Faction), DefDatabase<JointMannerDef>.AllDefsListForReading.Where(manner => manner.elder == elder)
-                .RandomElementByWeightWithFallback(manner => manner!.commonality));
+                .RandomElementByWeightWithFallback(manner => OthersCode.Ask(manner!, () => manner!.CommonalityFor(town), 0f)));
         }
         finally
         {
@@ -171,6 +172,8 @@ public static class JointLetters
             Says("favour", brought is { first: true });
             Says("stood", brought is { stood: true });
             Says("ours", brought is { ours: true });
+            JointMannerDef how = partner.manner;
+            OthersCode.Run(how, () => how.Tell(partner, new LetterTold(Fact, (name, value) => request.Constants.TryAdd(name, value))));
             request.customizer = new Least(partner.used, facts);
             return GrammarResolver.Resolve(kind, request, "PhobosRadio joint letter").Trim();
         }

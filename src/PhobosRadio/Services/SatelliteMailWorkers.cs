@@ -88,7 +88,7 @@ public class SatelliteMailWorker
 }
 
 /// <summary>A letter to a town and its answer: the words come in the mail (Radio 0.184.0), and goodwill with them.</summary>
-public sealed class SatelliteMailLetter : SatelliteMailWorker
+public class SatelliteMailLetter : SatelliteMailWorker
 {
     public override void Answered(SatelliteMailItem item, Map home, Settlement town)
     {
@@ -101,14 +101,14 @@ public sealed class SatelliteMailLetter : SatelliteMailWorker
 /// An echo (Radio 0.188.0; docs/development/radio-mail.md, ML14): an empty message that comes straight back with the way it took there and the way it took home, so that a player
 /// can try a way before they trust a letter to it. To a town or to another home.
 /// </summary>
-public sealed class SatelliteMailEcho : SatelliteMailWorker
+public class SatelliteMailEcho : SatelliteMailWorker
 {
     public override void Answered(SatelliteMailItem item, Map home, Settlement town) => RadioMail.Echo(item, home, town);
     public override void AnsweredHome(SatelliteMailItem item, Map home, Map there) => RadioMail.Echo(item, home, there.Parent);
 }
 
 /// <summary>Pictures swapped by satellite: both go in the album, and theirs comes clean, as data does.</summary>
-public sealed class SatelliteMailPicture : SatelliteMailWorker
+public class SatelliteMailPicture : SatelliteMailWorker
 {
     public override void Sent(Map home, Settlement town) => RadioSstv.MailedOut(home);
 
@@ -120,7 +120,7 @@ public sealed class SatelliteMailPicture : SatelliteMailWorker
 }
 
 /// <summary>A book the town scanned and sent page by page: one of its Def's kinds, printed beside a powered station.</summary>
-public sealed class SatelliteMailBook : SatelliteMailWorker
+public class SatelliteMailBook : SatelliteMailWorker
 {
     public override void Answered(SatelliteMailItem item, Map home, Settlement town)
     {

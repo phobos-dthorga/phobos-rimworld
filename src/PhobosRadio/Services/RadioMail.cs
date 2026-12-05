@@ -20,11 +20,11 @@ public static class RadioMail
     internal static void Know(MapParent place) => PhobosMail.Know(PhobosMail.KeyOf(place), place.LabelCap);
 
     /// <summary>A message that a piece of mail has brought, with the postmarks of its way.</summary>
-    internal static PhobosMessage Brought(SatelliteMailItem item, PhobosMailKindDef kind, MapParent from, MapParent to, double bits, string subject, string words) =>
+    public static PhobosMessage Brought(SatelliteMailItem item, PhobosMailKindDef kind, MapParent from, MapParent to, double bits, string subject, string words) =>
         new PhobosMessage(kind, item.grade, subject, words) { kilobytes = (float)(bits / 8000.0), marks = item.marks.ToList(), isSealed = CodeBooks.Between(from, to) }.From(from).To(to);
 
     /// <summary>A town's answer to a letter of the colony's.</summary>
-    internal static void Letter(SatelliteMailItem item, Map home, Settlement town, string words)
+    public static void Letter(SatelliteMailItem item, Map home, Settlement town, string words)
     {
         PhobosMessage message = Brought(item, RadioMailDefOf.PhobosRadio_Letter, town, home.Parent, item.ReplyBits, "PhobosRadioPost_SubjectAnswer".Translate().Resolve(), words);
         if (item.def is { goodwillGain: > 0 } def && town.Faction is { } faction && FactionDoctors.Talks(faction))
@@ -43,7 +43,7 @@ public static class RadioMail
     }
 
     /// <summary>A picture that has come from a town or another home, and is in the album.</summary>
-    internal static void Picture(SatelliteMailItem item, Map home, MapParent from, SstvPicture picture)
+    public static void Picture(SatelliteMailItem item, Map home, MapParent from, SstvPicture picture)
     {
         PhobosMessage message = Brought(item, RadioMailDefOf.PhobosRadio_Picture, from, home.Parent, item.ReplyBits, "PhobosRadioPost_SubjectPicture".Translate(from.LabelCap.Named("PLACE")).Resolve(), "");
         message.data = picture.Id.ToString();
@@ -52,7 +52,7 @@ public static class RadioMail
     }
 
     /// <summary>A book a town has scanned, printed and bound already.</summary>
-    internal static void Book(SatelliteMailItem item, Map home, Settlement town, Book book, string words)
+    public static void Book(SatelliteMailItem item, Map home, Settlement town, Book book, string words)
     {
         PhobosMessage message = Brought(item, RadioMailDefOf.PhobosRadio_Book, town, home.Parent, item.ReplyBits, book.LabelCap, words);
         message.thing = book;
@@ -61,14 +61,14 @@ public static class RadioMail
     }
 
     /// <summary>A letter between two of the colony's homes: the first, which reaches the other home, or the answer to it.</summary>
-    internal static void HomeLetter(SatelliteMailItem item, Map from, Map to, string words, int glad, bool answer) =>
+    public static void HomeLetter(SatelliteMailItem item, Map from, Map to, string words, int glad, bool answer) =>
         PhobosMail.Deliver(WithNote(Brought(item, RadioMailDefOf.PhobosRadio_Letter, from.Parent, to.Parent, answer ? item.ReplyBits : item.RequestBits,
             (answer ? "PhobosRadioPost_SubjectAnswer" : "PhobosRadioPost_SubjectNews").Translate().Resolve(), words), glad > 0
             ? "PhobosRadioPost_Glad".Translate(to.Parent.LabelCap.Named("HOME"), from.Parent.LabelCap.Named("FROM"), glad.Named("COUNT")).Resolve()
             : "PhobosRadioPost_ReadOut".Translate(to.Parent.LabelCap.Named("HOME")).Resolve()));
 
     /// <summary>Something another home has sent as data: a copy of a book, a lesson, a set of drawings. <paramref name="text"/> says what it is and what it needs now.</summary>
-    internal static void Parcel(SatelliteMailItem item, Map to, Thing content, string words, string text)
+    public static void Parcel(SatelliteMailItem item, Map to, Thing content, string words, string text)
     {
         if (item.HomeMap is not { } from) return;
         PhobosMessage message = Brought(item, RadioMailDefOf.PhobosRadio_ToPrint, from.Parent, to.Parent, item.RequestBits, content.LabelNoCount.CapitalizeFirst(), words);
@@ -127,7 +127,7 @@ public static class RadioMail
     static string OfferData(JointPartner partner) => partner.id + ":" + (partner.ask?.until ?? 0);
 
     /// <summary>Whoever a letter puts a question from, while it is still that question and has no answer yet.</summary>
-    internal static JointPartner? Asking(PhobosMessage message) =>
+    public static JointPartner? Asking(PhobosMessage message) =>
         message.data.Split(':') is [{ } who, { } until] && int.TryParse(who, out int id) && JointResearch.ById(id) is { ask: { offered: true } ask } partner && ask.until.ToString() == until ? partner : null;
 
     /// <summary>The question has its answer, wherever it was given: its letter has nothing more to ask, and is read.</summary>

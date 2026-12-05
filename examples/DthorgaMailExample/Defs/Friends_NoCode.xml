@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A kind of friends by letter with no code at all: people who write to each other about the sky and the animals. Everything it does is D'thorga Radio Framework's worker, given other words and
+    other figures. Its switch appears in the radio's settings by itself, and "Who writes" in the mail window offers it for each person.
+  -->
+  <Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+    <defName>DthorgaMailExample_Watchers</defName>
+    <label>watchers of the sky</label>
+    <description>Two people who tell each other what they have seen overhead.</description>
+    <workerClass>Phobos.Radio.Services.PenPalWorker</workerClass>
+    <mutual>true</mutual>                        <!-- the same pair whichever of the two is asked about -->
+    <followsShare>true</followsShare>            <!-- the numbers follow the player's "How busy the mail is" -->
+    <mostEach>1</mostEach>
+    <mostInAll>10</mostInAll>
+    <trustEachTime>0.05</trustEachTime>
+    <byThemselves>true</byThemselves>
+    <onAtFirst>true</onAtFirst>
+    <folder>PhobosRadio_Personal</folder>
+    <switchLabel>People watch the sky by letter</switchLabel>
+    <switchTip>In their own time, some of your people write to somebody far away about what they have seen overhead.</switchTip>
+    <stages>
+      <li><label>under the same sky</label><trust>0</trust></li>
+      <li><label>fellow watchers</label><trust>0.3</trust></li>
+      <li><label>old fellow watchers</label><trust>0.6</trust></li>
+      <li><label>one pair of eyes</label><trust>0.85</trust></li>
+    </stages>
+    <modExtensions>
+      <li Class="Phobos.Radio.PenPalExtension">
+        <words>DthorgaMailExample_WatchersWords</words>
+        <mail>DthorgaMailExample_WatchersLetter</mail>
+        <letterThought>PhobosRadio_PenLetterRead</letterThought>   <!-- the radio's own moods serve; one of yours needs five stages -->
+        <opinionThought>PhobosRadio_PenFriend</opinionThought>
+        <lostThought>PhobosRadio_PenLost</lostThought>
+        <answerDays>3~6</answerDays>
+        <love>false</love>                                         <!-- they are friends, and that is all -->
+        <joins>false</joins>
+        <topicDays>30</topicDays>
+        <topics>
+          <li><name>sky</name><tales><li>Aurora</li></tales></li>
+          <li><name>beast</name><tales><li>TamedAnimal</li><li>BondedWithAnimal</li></tales></li>
+          <li><name>journey</name><tales><li>CaravanFormed</li></tales></li>
+        </topics>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>DthorgaMailExample_WatchersLetter</defName>
+    <label>a watcher's letter</label>
+    <workerClass>Phobos.Radio.UI.RadioMailPenPal</workerClass>     <!-- the buttons friends' letters have -->
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <folder>PhobosRadio_Personal</folder>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <!-- The radio's own words are taken in whole, so every letter can be put together already. Your lines are drawn among them. -->
+  <RulePackDef>
+    <defName>DthorgaMailExample_WatchersWords</defName>
+    <include><li>PhobosRadio_PenPalWords</li></include>
+    <rulePack>
+      <rulesStrings>
+        <li>told(topic==quiet)->I counted falling stars last night, and fell asleep at nine. So there were nine, or more.</li>
+        <li>told(topic==quiet)->It has been overcast for days. I have been looking at the clouds instead, and they are not bad either.</li>
+        <li>reply(heard==quiet)->I looked up at the hour you wrote of. I like to think that we saw the same one.</li>
+        <li>fond(stage==3)->There is one star that I have come to think of as yours. Please do not move.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

@@ -8,7 +8,7 @@ namespace Phobos.Radio.Services;
 /// Somebody the colony knows from far away comes to one of its homes, as themself (Radio 0.225.0; gathered from radio friends who flee, people met who ask to join, and friends by letter): the
 /// game's own person, taken from out in the world and set down at the map's edge.
 /// </summary>
-internal static class ComesHere
+public static class ComesHere
 {
     /// <summary>Whether somebody out in the world is free to come at all: alive, nobody's captive, and wanted by no quest.</summary>
     public static bool MayVisit(Pawn? pawn) => pawn is { Dead: false, Destroyed: false, Spawned: false } && Find.WorldPawns.Contains(pawn) && !PawnUtility.IsKidnappedPawn(pawn)

@@ -114,6 +114,7 @@
   <PhobosRadioMail_TownGone>Mail: the {KIND} with {TOWN} has been given up. The town is gone, or no longer talks to you.</PhobosRadioMail_TownGone>
   <PhobosRadioMail_LostLabel>Mail lost in orbit</PhobosRadioMail_LostLabel>
   <PhobosRadioMail_Lost>{CALL} has fallen silent with mail aboard, and what its memory held is gone:\n\n{LIST}\n\nYou can send again by another satellite.</PhobosRadioMail_Lost>
+  <PhobosRadioMail_Faulty>Nobody here can make sense of this kind of mail at present.</PhobosRadioMail_Faulty>
   <PhobosRadioMail_Spoilt>Mail: the {KIND} with {TOWN} came through garbled and cannot be read. You can send for it again.</PhobosRadioMail_Spoilt>
   <PhobosRadioMail_LostOne>{KIND} with {TOWN}</PhobosRadioMail_LostOne>
   <PhobosRadioMail_LostLog>{CALL} fell silent with mail aboard; pieces lost: {COUNT}.</PhobosRadioMail_LostLog>

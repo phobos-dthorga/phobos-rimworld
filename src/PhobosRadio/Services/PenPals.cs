@@ -45,7 +45,7 @@ public static class PenPals
     internal static bool Stopped(Pawn one, Pawn other) => stopped.Count > 0 && stopped.Contains(KeyOf(one, other));
 
     /// <summary>The player's word that these two write no more: it ends quietly, and they do not begin again.</summary>
-    internal static void Stop(PhobosCorrespondence pair)
+    public static void Stop(PhobosCorrespondence pair)
     {
         if (pair is { ours: { } ours, other: { } other }) stopped.Add(KeyOf(ours, other));
         pair.SetFact(PenPalWorker.Over, "stopped");

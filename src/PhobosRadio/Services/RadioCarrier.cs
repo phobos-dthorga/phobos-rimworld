@@ -130,7 +130,7 @@ public sealed class RadioCarrier : IMailCarrier
     }
 
     /// <summary>What the mail window's button needs: the two a message is between, while they still write.</summary>
-    internal static PhobosCorrespondence? PairOf(PhobosMessage message) => IdOf(message.data) is { } id ? Correspondences.WithId(id) : null;
+    public static PhobosCorrespondence? PairOf(PhobosMessage message) => IdOf(message.data) is { } id ? Correspondences.WithId(id) : null;
 }
 
 /// <summary>A letter from one of the colony's to somebody out in the world: it is there when it is there, and what comes back comes by itself.</summary>

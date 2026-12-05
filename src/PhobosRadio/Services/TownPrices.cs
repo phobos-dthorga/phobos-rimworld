@@ -178,7 +178,7 @@ public static class TownPrices
     }
 
     /// <summary>A town's prices have come to the colony by some other letter (Radio 0.196.0: one that was not for it). False where its trader has nothing to say.</summary>
-    internal static bool Learn(Map home, Settlement town)
+    public static bool Learn(Map home, Settlement town)
     {
         if (Read(home, town) is not { } sheet) return false;
         Keep(sheet);

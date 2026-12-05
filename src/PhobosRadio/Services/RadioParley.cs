@@ -174,7 +174,7 @@ public static class RadioParley
     }
 
     /// <summary>Why a home cannot pay this now, as anything paid for by radio is, or null.</summary>
-    internal static string? Silver(Map map, int price) =>
+    public static string? Silver(Map map, int price) =>
         TradeUtility.ColonyHasEnoughSilver(map, price) ? null : "PhobosRadioParley_NotEnoughSilver".Translate(price.Named("SILVER")).Resolve();
 
     static string Refused(Pawn negotiator, Faction faction, string what)

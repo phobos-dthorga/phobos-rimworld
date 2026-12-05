@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A letter that towns write of their own accord, with two answers and what comes of one of them (Source/LostMule.cs). -->
+  <Phobos.Radio.WorldLetterDef>
+    <defName>DthorgaMailExample_LostMule</defName>
+    <label>a lost mule</label>
+    <workerClass>DthorgaMailExample.LostMule</workerClass>
+    <from>Town</from>
+    <weight>1</weight>                                             <!-- the radio's own letters have about 1 to 4 -->
+    <everyDays>30</everyDays>
+    <kind>PhobosRadio_TownAsks</kind>                              <!-- a kind of your own needs the worker Phobos.Radio.UI.RadioMailWorld -->
+    <words>DthorgaMailExample_LostMuleWords</words>
+    <facts><li>who</li></facts>                                    <!-- what its worker tells its words -->
+    <answerDays>8</answerDays>
+    <thenDays>2~4</thenDays>                                       <!-- after an answer, until they write again -->
+    <goodwill>3</goodwill>
+    <things>
+      <li><thingDef>Pemmican</thingDef><countRange>10~20</countRange></li>
+    </things>
+  </Phobos.Radio.WorldLetterDef>
+
+  <!-- r_subject and r_letter are its first letter. The others are written by the worker, by name. [hello] and [bye] are there for every letter of the world's. -->
+  <RulePackDef>
+    <defName>DthorgaMailExample_LostMuleWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Have you seen a mule?</li>
+        <li>r_letter->[hello]\n\n[lost] If it has come your way, please send it home. It knows the road, and is only pretending not to.\n\n[bye]</li>
+        <li>lost->A mule has walked out of [town], with a pack on its back and, as [who] tells it, a smile.</li>
+        <li>lost->We are looking for a mule. It belongs to [who], though the mule sees that differently.</li>
+        <li>r_thankssubject->The mule is back</li>
+        <li>r_thanks->[hello]\n\n[back] We have put something in with this, for your trouble.\n\n[bye]</li>
+        <li>back->It walked in at supper time, as if it had only been out for some air. [who] cried, and denies it.</li>
+        <li>back->Your word was good, and so is the mule, more or less. [who] has tied it to something heavier.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

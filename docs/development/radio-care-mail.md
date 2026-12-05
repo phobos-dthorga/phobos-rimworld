@@ -1,6 +1,6 @@
 # Care, friends and frenemies by radio mail, with tapes and a recorder (5 Dec 2026)
 
-**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). **The recorder, the camera and the tape shelf are built too** (CL13, CL14, CL17 to CL19; Framework 0.468.0 and Radio 0.223.0; [as built](#the-shelf-the-recorder-and-the-camera-as-built)), so step 2 is whole. **Step 3 is built** and not tested (CL10 and CL31 to CL35; Framework 0.469.0 and Radio 0.224.0; [as built](#by-themselves-as-built)). **Of step 4, friends and sweethearts are built** and not tested (CL9, CL36 to CL39 and the setting of card 6; Framework 0.470.0 and Radio 0.225.0; [as built](#friends-and-sweethearts-as-built)). **Frenemies are built** and not tested (CL40; Radio 0.226.0; [as built](#frenemies-as-built)). The last of what is opened to other modders (CL43, CL44) comes next.
+**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). **The recorder, the camera and the tape shelf are built too** (CL13, CL14, CL17 to CL19; Framework 0.468.0 and Radio 0.223.0; [as built](#the-shelf-the-recorder-and-the-camera-as-built)), so step 2 is whole. **Step 3 is built** and not tested (CL10 and CL31 to CL35; Framework 0.469.0 and Radio 0.224.0; [as built](#by-themselves-as-built)). **Of step 4, friends and sweethearts are built** and not tested (CL9, CL36 to CL39 and the setting of card 6; Framework 0.470.0 and Radio 0.225.0; [as built](#friends-and-sweethearts-as-built)). **Frenemies are built** and not tested (CL40; Radio 0.226.0; [as built](#frenemies-as-built)). **The mail is open to other modders** (CL43, CL44; Framework 0.471.0 and Radio 0.227.0; [as built](#open-to-others-as-built)). **So all four steps are built, and nothing of them is tested in game.**
 
 **Where it came from:** the owner, on 4 Dec 2026: "I think one feature we can provide when it comes to mail and data, and a very useful one at this, also in addition to a patient's medical readings, is psychological therapy! And the value of what is given in reply can be adjusted by what the storyteller feels worthwhile at any given time. This will go towards potentially even breaking a pawn out of a mental state or even coma, instantaneously. I think too we could potentially open the door to having colonists manage some of these things to themselves, gated behind a setting [...] We'll also get to see the emails that are sent back and forth. I'm just wondering though, whether we should categorize such emails in their own folder" [O].
 
@@ -599,6 +599,56 @@ After 6 notes: **friends** where each has a sum of 40, or at least 10 good with 
 | What outside it notices | Moods and opinions, the social log, the game's rescue, care letters and tapes |
 
 **Differences from the plan** [A]: they do not send back each other's gifts, as frenemies give none; the complaint stands in its place.
+
+## Open to others as built
+
+Framework 0.471.0 and Radio 0.227.0, 5 Dec 2026; test rows 1910 to 1912. **Not yet tested in game.** No setting is new. What stays closed, and the two figures for a slow worker, are the agent's choice [A].
+
+### What somebody can add, and how (CL41 to CL43)
+
+| They want to add | By | Built in |
+| --- | --- | --- |
+| A kind of correspondence, or of friends and frenemies | A Def; a worker for whom, or for something new | Framework 0.467.0 to 0.470.0, Radio 0.225.0 and 0.226.0 |
+| A letter the world writes | `WorldLetterDef`, as before. **The tools its worker needs were closed, and are open now** | Radio 0.227.0 |
+| A button under somebody else's letters | `PhobosMailButtonDef` and `PhobosMailButton` | Framework 0.471.0 |
+| A folder; an order or a filter for a list | `PhobosMailFolderDef`; `PhobosLists` | Framework 0.464.0 and 0.465.0 |
+| A tape, a player, a screen | Their Defs and extensions | Framework 0.466.0 |
+| A way for letters to travel | `IMailCarrier` | Framework 0.470.0 |
+| A manner of writing, with code | A class from `LetterMannerDef` or `JointMannerDef` | Radio 0.227.0 |
+| A kind of mail like one of ours | A class from our worker: 23 of them are no longer sealed | Radio 0.227.0 |
+
+**How old code was gone through (CL43)**: our own workers were copied into a project outside the mod and compiled. What they could not reach was opened, or stays closed for a reason:
+
+| Still closed | Why |
+| --- | --- |
+| The inner steps of friends by letter and of frenemies | The order of the steps is what holds the limits (18 or more, never a counsellor, the caps). A kind changes its figures and its `Partners` |
+| `Answered` of prices, news, leads and the week of HF, `Checked` and `Lesson` of joint research, the echo | Each is the last step of one letter of ours, and no help to another |
+
+### A fault in somebody's worker
+
+- **`OthersCode` is the one place that asks a Def's worker** in the mail (`Rules/AskedCodeRule.cs`, tested without the game). One that throws is named once with its mod and rests until a save is loaded. Before this, a fault in one letter of the world's stopped all of them, each hour, with a red line each time [C].
+- **A slow one is named once**: 5 ms or more, three times, in dev mode only. It goes on.
+
+### The example mod (CL44)
+
+`examples/DthorgaMailExample`. **The gate builds it against our two mods as they are now**, so a change that would break other people's code fails there first. `tests/test_mail_example.py` holds every marked example in the guide to its file word for word, and checks its names, classes, texts and words.
+
+### What it costs to run
+
+[C], not measured.
+
+| When | What |
+| --- | --- |
+| **Each tick** | Nothing |
+| **Each call to a worker** | One look into a set that is empty, and in dev mode the clock twice |
+| **A letter is opened** | A walk over the added buttons, of which the mods shipped here have none |
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Have more kinds of letters and friends, from anybody's mod |
+| What it stops them doing | Nothing |
+| How it changes what they do | Not at all, by itself |
+| What outside it notices | The log, where a mod has a fault |
 
 ## Pictures
 

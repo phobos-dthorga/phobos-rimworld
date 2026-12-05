@@ -8,7 +8,7 @@ using Verse;
 namespace Phobos.Radio.Services;
 
 /// <summary>A copy of a book this home owns, printed at the other (Radio 0.153.0): the book itself stays where it is.</summary>
-public sealed class HomeDataBook : SatelliteMailWorker
+public class HomeDataBook : SatelliteMailWorker
 {
     public override List<SatelliteMailChoice> Choices(Map home) =>
         home.listerThings.ThingsInGroup(ThingRequestGroup.Book).Concat(home.listerThings.GetThingsOfType<Building_Bookcase>().SelectMany(bookcase => bookcase.HeldBooks))
@@ -23,7 +23,7 @@ public sealed class HomeDataBook : SatelliteMailWorker
 }
 
 /// <summary>A copy of a lesson recorded at a station; the tape stays.</summary>
-public sealed class HomeDataLesson : SatelliteMailWorker
+public class HomeDataLesson : SatelliteMailWorker
 {
     public override List<SatelliteMailChoice> Choices(Map home) =>
         home.listerThings.ThingsOfDef(HomeDataDefOf.PhobosRadio_RecordedLesson).Concat(home.listerThings.GetThingsOfType<Building_Bookcase>().SelectMany(bookcase => bookcase.HeldBooks))
@@ -38,7 +38,7 @@ public sealed class HomeDataLesson : SatelliteMailWorker
 }
 
 /// <summary>Drawings worked up from a masterwork: the set itself goes, so that one piece drawn helps with one piece made.</summary>
-public sealed class HomeDataDrawings : SatelliteMailWorker
+public class HomeDataDrawings : SatelliteMailWorker
 {
     public override List<SatelliteMailChoice> Choices(Map home) =>
         home.listerThings.ThingsOfDef(HomeDataDefOf.PhobosRadio_WorkedDrawings).OfType<WorkedDrawings>().Where(drawings => drawings.Piece != null && !drawings.IsForbidden(Faction.OfPlayer))
@@ -57,7 +57,7 @@ public sealed class HomeDataDrawings : SatelliteMailWorker
 }
 
 /// <summary>A letter to the people of another home and their answer: everyone there hears the news, and those with family or a friend here most of all.</summary>
-public sealed class HomeDataLetter : SatelliteMailWorker
+public class HomeDataLetter : SatelliteMailWorker
 {
     public override void Reached(SatelliteMailItem item, Map there)
     {
@@ -89,7 +89,7 @@ public sealed class HomeDataLetter : SatelliteMailWorker
 }
 
 /// <summary>Views of two homes swapped: both go in the picture album, theirs clean, as data is.</summary>
-public sealed class HomeDataPicture : SatelliteMailWorker
+public class HomeDataPicture : SatelliteMailWorker
 {
     public override void SentHome(Map home, Map there) => RadioSstv.MailedOut(home);
 

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The same again with a worker of its own (Source/FellowBelievers.cs), which says whom else somebody could write to. -->
+  <Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+    <defName>DthorgaMailExample_Believers</defName>
+    <label>fellow believers</label>
+    <description>Two people of one belief, a long way apart.</description>
+    <workerClass>DthorgaMailExample.FellowBelievers</workerClass>
+    <mutual>true</mutual>
+    <followsShare>true</followsShare>
+    <mostEach>1</mostEach>
+    <mostInAll>10</mostInAll>
+    <trustEachTime>0.08</trustEachTime>
+    <byThemselves>true</byThemselves>
+    <folder>PhobosRadio_Personal</folder>
+    <switchLabel>Believers write to each other</switchLabel>
+    <switchTip>Your people find others of their belief out in the world, and write to them.</switchTip>
+    <stages>
+      <li><label>of one belief</label><trust>0</trust></li>
+      <li><label>friends in belief</label><trust>0.3</trust></li>
+      <li><label>close in belief</label><trust>0.6</trust></li>
+      <li><label>as if of one family</label><trust>0.85</trust></li>
+    </stages>
+    <modExtensions>
+      <li Class="Phobos.Radio.PenPalExtension">
+        <words>PhobosRadio_PenPalWords</words>
+        <mail>PhobosRadio_FriendsLetter</mail>
+        <letterThought>PhobosRadio_PenLetterRead</letterThought>
+        <opinionThought>PhobosRadio_PenFriend</opinionThought>
+        <lostThought>PhobosRadio_PenLost</lostThought>
+        <strangers>false</strangers>                               <!-- only whom the worker names -->
+        <love>false</love>
+        <topics>
+          <li><name>journey</name><tales><li>CaravanFormed</li></tales></li>
+        </topics>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+</Defs>

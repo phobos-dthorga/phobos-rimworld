@@ -90,10 +90,10 @@ public static class Mailbags
     /// <summary>Why it cannot now, or null.</summary>
     public static string? Refusal(SatelliteMailDef def, Map home, MapParent far)
     {
-        if (SatelliteMail.OwnHome(far)) return SatelliteMail.HomeTurnRefusal(def, far) ?? def.Worker.Refusal(home, far);
+        if (SatelliteMail.OwnHome(far)) return SatelliteMail.HomeTurnRefusal(def, far) ?? SatelliteMail.OwnRefusal(def, home, far);
         if (far is not Settlement { Destroyed: false, Faction: { } faction } town || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(far.LabelCap.Named("TOWN")).Resolve();
         if (waiting.Exists(each => each.town == town && each.def == def)) return "PhobosRadioBag_OneWaits".Translate(town.LabelCap.Named("TOWN")).Resolve();
-        return SatelliteMail.TurnRefusal(def, town, faction) ?? def.Worker.Refusal(home, town) ?? SatelliteMail.SizedRefusal(Ask, home, town, Ask.requestKilobytes, 0f);
+        return SatelliteMail.TurnRefusal(def, town, faction) ?? SatelliteMail.OwnRefusal(def, home, town) ?? SatelliteMail.SizedRefusal(Ask, home, town, Ask.requestKilobytes, 0f);
     }
 
     static SatelliteMailDef Ask => MailEyesDefOf.PhobosRadio_BagAsk;

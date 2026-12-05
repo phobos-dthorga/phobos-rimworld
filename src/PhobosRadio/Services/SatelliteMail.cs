@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
@@ -519,6 +520,19 @@ public static class SatelliteMail
         }
     }
 
+    /// <summary>A reason of the kind's own why it cannot go, or null. One whose worker has a fault is not sent (Radio 0.227.0).</summary>
+    internal static string? OwnRefusal(SatelliteMailDef def, Map home, MapParent far)
+    {
+        string? why = OthersCode.Ask(def, () => def.Worker.Refusal(home, far), null);
+        return OthersCode.Rests(def) ? "PhobosRadioMail_Faulty".Translate().Resolve() : why;
+    }
+
+    /// <summary>Whoever waits for a piece is told that it will not come. A fault in that holds up no other mail.</summary>
+    static void TellLost(SatelliteMailItem item)
+    {
+        if (item.def is { } def) OthersCode.Run(def, () => def.Worker.Lost(item));
+    }
+
     /// <summary>Why this kind cannot go to this town, or this other home, now; or null.</summary>
     public static string? Refusal(SatelliteMailDef def, Map home, MapParent far)
     {
@@ -528,7 +542,7 @@ public static class SatelliteMail
         if (far is not Settlement town) return "PhobosRadioMail_WillNotTalk".Translate(far.LabelCap.Named("TOWN")).Resolve();
         if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (TurnRefusal(def, town, faction) is { } turn) return turn;
-        return Estimate(def, home, town) == null ? NoEstimate(def.RequestBits, def.ReplyBits, home, town) ?? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : def.Worker.Refusal(home, town);
+        return Estimate(def, home, town) == null ? NoEstimate(def.RequestBits, def.ReplyBits, home, town) ?? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : OwnRefusal(def, home, town);
     }
 
     /// <summary>Why a town's faction would not be asked for this kind now, whatever carries it: their goodwill, or that it is too soon. Or null.</summary>
@@ -559,7 +573,7 @@ public static class SatelliteMail
     {
         if (!HasStation(far.Map)) return "PhobosRadioHomes_NoStationThere".Translate(far.LabelCap.Named("HOME")).Resolve();
         if (HomeTurnRefusal(def, far) is { } turn) return turn;
-        return Estimate(def, home, far) == null ? NoEstimate(def.RequestBits, def.oneWay ? 0 : def.ReplyBits, home, far) ?? "PhobosRadioHomes_NoWay".Translate(far.LabelCap.Named("HOME")).Resolve() : def.Worker.Refusal(home, far);
+        return Estimate(def, home, far) == null ? NoEstimate(def.RequestBits, def.oneWay ? 0 : def.ReplyBits, home, far) ?? "PhobosRadioHomes_NoWay".Translate(far.LabelCap.Named("HOME")).Resolve() : OwnRefusal(def, home, far);
     }
 
     /// <summary>Why a kind cannot go to another home yet, whatever carries it, or null.</summary>
@@ -746,7 +760,7 @@ public static class SatelliteMail
         items.Remove(item);
         Version++;
         GiveBack(item);
-        item.def?.Worker.Lost(item);
+        TellLost(item);
         Forgive(item);
         Messages.Message("PhobosRadioMail_Cancelled".Translate().Resolve(), MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.mail-called-back")) Seen.Note("radio.mail-called-back", null, item.def?.label + ", " + item.townName);
@@ -804,7 +818,7 @@ public static class SatelliteMail
             items.RemoveAt(i);
             Version++;
             GiveBack(item);
-            item.def?.Worker.Lost(item);
+            TellLost(item);
             string text = (item.def is { betweenHomes: true } ? "PhobosRadioHomes_Gone" : "PhobosRadioMail_TownGone")
                 .Translate((item.def?.label ?? "?").Named("KIND"), item.townName.Named("TOWN")).Resolve();
             RadioLog.Add(LogKind(item), text);
@@ -878,14 +892,7 @@ public static class SatelliteMail
         RadioMod.Logger.Error("Mail from " + item.townName + " (" + (item.def?.defName ?? "?") + ") could not be opened and is lost; the rest of the mail goes on.", error);
         turns.RemoveAll(turn => SameTurn(turn, item.def, item.Far));
         Messages.Message("PhobosRadioMail_Spoilt".Translate((item.def?.label ?? "?").Named("KIND"), item.townName.Named("TOWN")).Resolve(), MessageTypeDefOf.NegativeEvent, historical: false);
-        try
-        {
-            item.def?.Worker.Lost(item);
-        }
-        catch (System.Exception second)
-        {
-            RadioMod.Logger.Error("What waited for that mail could not be told that it is lost.", second);
-        }
+        TellLost(item);
     }
 
     /// <summary>
@@ -1049,7 +1056,7 @@ public static class SatelliteMail
         {
             items.Remove(item);
             Version++;
-            item.def?.Worker.Lost(item);
+            TellLost(item);
             turns.RemoveAll(turn => SameTurn(turn, item.def, item.Far));
             item.content?.Destroy();
         }
@@ -1075,7 +1082,7 @@ public static class SatelliteMail
         if (item.def is not { } def) return;
         if (item.HomeMap is not { } home)
         {
-            def.Worker.Lost(item);
+            TellLost(item);
             return;
         }
         if (item.letter != null)
@@ -1090,7 +1097,7 @@ public static class SatelliteMail
         }
         if (item.town is not { } town)
         {
-            def.Worker.Lost(item);
+            TellLost(item);
             return;
         }
         Answered(item, def, home, town);

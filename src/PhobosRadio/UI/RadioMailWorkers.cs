@@ -10,7 +10,7 @@ using Verse;
 namespace Phobos.Radio.UI;
 
 /// <summary>A picture that came: shown on the paper for as long as the album keeps it.</summary>
-public sealed class RadioMailPicture : PhobosMailWorker
+public class RadioMailPicture : PhobosMailWorker
 {
     static SstvPicture? Of(PhobosMessage message) => int.TryParse(message.data, out int id) ? RadioSstv.Album.FirstOrDefault(picture => picture.Id == id) : null;
 
@@ -35,7 +35,7 @@ public class RadioMailResearch : PhobosMailWorker
 }
 
 /// <summary>A researcher asks something that the player may say yes or no to.</summary>
-public sealed class RadioMailOffer : RadioMailResearch
+public class RadioMailOffer : RadioMailResearch
 {
     public override IEnumerable<MailAction> Actions(PhobosMessage message)
     {
@@ -50,7 +50,7 @@ public sealed class RadioMailOffer : RadioMailResearch
 }
 
 /// <summary>From one of the colony's own who are away, or about them (Radio 0.189.0): where home last heard them, and a page back to them.</summary>
-public sealed class RadioMailRoad : PhobosMailWorker
+public class RadioMailRoad : PhobosMailWorker
 {
     public override IEnumerable<MailAction> Actions(PhobosMessage message)
     {
@@ -65,13 +65,13 @@ public sealed class RadioMailRoad : PhobosMailWorker
 }
 
 /// <summary>What the world writes of its own accord (Radio 0.196.0): its answers, while it waits for one.</summary>
-public sealed class RadioMailWorld : PhobosMailWorker
+public class RadioMailWorld : PhobosMailWorker
 {
     public override IEnumerable<MailAction> Actions(PhobosMessage message) => WorldPost.Choices(message).Concat(base.Actions(message));
 }
 
 /// <summary>A letter in somebody's own hand, from wherever they are (Radio 0.189.0).</summary>
-public sealed class RadioMailLetterHome : PhobosMailWorker
+public class RadioMailLetterHome : PhobosMailWorker
 {
     public override IEnumerable<MailAction> Actions(PhobosMessage message)
     {
@@ -103,7 +103,7 @@ public class RadioMailPenPal : PhobosMailWorker
 }
 
 /// <summary>Another home's report (Radio 0.189.0): a button for each thing it asks for, which puts that in a caravan's load.</summary>
-public sealed class RadioMailHomeReport : PhobosMailWorker
+public class RadioMailHomeReport : PhobosMailWorker
 {
     public override IEnumerable<MailAction> Actions(PhobosMessage message)
     {

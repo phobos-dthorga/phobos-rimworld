@@ -144,7 +144,7 @@ public static class PeopleMet
         {
             WorldLetterDef def = defs.RandomElementByWeight(static def => def.weight);
             defs.Remove(def);
-            if (WorldPost.Write(def, home, faction, met: met)) return true;
+            if (WorldPost.WriteOf(def, home, faction, "", met, null)) return true;
         }
         return false;
     }
@@ -262,7 +262,7 @@ public static class LastLetters
                 continue;
             }
             if (Now - pen.goneAt < GenDate.TicksPerDay) continue;
-            if (WorldPost.Write(WorldDefOf.PhobosRadio_LastLetter, home, gone: pen) || Now - pen.goneAt > GiveUpDays * GenDate.TicksPerDay) towns.RemoveAt(i);
+            if (WorldPost.WriteOf(WorldDefOf.PhobosRadio_LastLetter, home, null, "", null, pen) || Now - pen.goneAt > GiveUpDays * GenDate.TicksPerDay) towns.RemoveAt(i);
         }
         int now = Find.TickManager.TicksGame;
         if (now - readTick < GenDate.TicksPerDay && now >= readTick) return;

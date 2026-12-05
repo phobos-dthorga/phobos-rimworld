@@ -110,6 +110,7 @@
     "1906": [{"key": "radio.frenemy-over", "variant": "Friends"}],
     "1907": [{"key": "radio.frenemy-over", "variant": "died"}],
     "1908": [{"key": "radio.frenemy-began", "variant": "parted"}],
+    "1910": [{"key": "framework.mail-button", "variant": "DthorgaMailExample_ReadItOut"}],
     "1829": ["radio.mail-many"],
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],

@@ -20,6 +20,7 @@ each. Players start at [the player guide](../player-guide/README.md) instead.
 - [D'thorga Medical](medical.md): burns, dosing, triage, oxygen machines and patient devices, the save bridge, control lines.
 - [D'thorga Patches](patches.md): the records behind each patch of another author's mod, and the temporary ones.
 - [D'thorga Radio Framework](radio-framework.md): radios, bands, antennas and noisy machines in XML, and the dev actions.
-- [Mail and data](mail-and-data.md): add an order or a filter to the radio station's lists, or use the shared bar for a list of your own.
+- [Mail and data](mail-and-data.md): friends by letter, letters the world writes, buttons, folders, tapes, and orders and filters for the radio station's lists, with an example mod in
+  [`examples/DthorgaMailExample`](../../examples/DthorgaMailExample/README.md).
 - [D'thorga Vehicles](vehicles.md): loadouts for your own vehicles, and where the designs are.
 - [D'thorga Water Tap](water-tap.md): another building that fills bottles, in XML.

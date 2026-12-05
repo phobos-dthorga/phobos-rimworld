@@ -39,13 +39,13 @@ public abstract class RadioMailAsked : PhobosMailWorker
     protected static Color Faded(Color colour, float share) => new(colour.r, colour.g, colour.b, share);
 }
 
-public sealed class RadioMailNews : RadioMailAsked
+public class RadioMailNews : RadioMailAsked
 {
     protected override SatelliteMailDef Asks => AskedMailDefOf.PhobosRadio_AskNews;
 }
 
 /// <summary>A town's prices: the first few of what it sells and what it pays, in two columns on its paper.</summary>
-public sealed class RadioMailPrices : RadioMailAsked, IMailDrawing
+public class RadioMailPrices : RadioMailAsked, IMailDrawing
 {
     const float RowHigh = 24f, HeadHigh = 28f;
 
@@ -112,7 +112,7 @@ public sealed class RadioMailPrices : RadioMailAsked, IMailDrawing
 }
 
 /// <summary>A week of HF: for each place a row for each day and a box for each two hours, full where speech gets through and half where only Morse does, with the band in it.</summary>
-public sealed class RadioMailOpenings : RadioMailAsked, IMailDrawing
+public class RadioMailOpenings : RadioMailAsked, IMailDrawing
 {
     const float CellHigh = 18f, HeadHigh = 40f, HoursHigh = 16f, DayWide = 58f, Between = 18f, LegendHigh = 24f;
     const float BlockHigh = HeadHigh + HoursHigh + AskedRule.Days * CellHigh + 12f;
@@ -222,7 +222,7 @@ public sealed class RadioMailOpenings : RadioMailAsked, IMailDrawing
 }
 
 /// <summary>A lead: the quest is a press away, and where it is stands on a sketch.</summary>
-public sealed class RadioMailLead : RadioMailAsked, IMailDrawing
+public class RadioMailLead : RadioMailAsked, IMailDrawing
 {
     SketchMap? map;
 

@@ -20,6 +20,24 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.471.0] - 2026-12-05 - Draft
+
+Buttons that other mods put under letters, and shelter from a worker with a fault. Not yet tested in game (rows 1910 to 1912). Nothing a player does changes.
+
+### Changed
+
+- **A kind of correspondence that fails rests until a save is loaded**, and no longer until the game is started again.
+
+### For modders
+
+- **A button under letters that are somebody else's** is a small Def with a worker: which kinds, whether it shows, why not now, and what it does.
+- **Anybody's worker can be asked safely**, by one shared helper. One that throws is named once in the log with its mod and rests; one that is slow three times over is named too, in dev mode.
+- **A dev action makes one kind fail**, to see that the rest goes on: Mail: make one kind fail...
+
+### Save compatibility
+
+- **Safe to add to any save.** Nothing new is saved.
+
 ## [0.470.0] - 2026-12-05 - Draft
 
 What friends by letter need, for D'thorga Radio Framework 0.225.0. Not yet tested in game (rows 1888 to 1900). Nothing a player sees changes by itself.

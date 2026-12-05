@@ -43,7 +43,7 @@ public static class TownLeads
     }
 
     /// <summary>Makes one of the game's own quests, told of by a town's people: one that traders pass on, or of <paramref name="leads"/> where the game has none. Null where none can be made now.</summary>
-    internal static Quest? Make(List<QuestScriptDef> leads, Map home, Settlement town, string discovered)
+    public static Quest? Make(List<QuestScriptDef> leads, Map home, Settlement town, string discovered)
     {
         List<QuestScriptDef> scripts = QuestUtility.GetGiverQuests(QuestGiverTag.Traders).ToList();
         if (scripts.Count == 0) scripts = leads.Where(static script => script != null).ToList();

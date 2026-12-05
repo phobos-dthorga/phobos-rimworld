@@ -33,6 +33,14 @@ public static class FrameworkDebugActions
     [DebugAction(DebugCategory.Name, "Framework: check the quicker comp lookups", allowedGameStates = AllowedGameStates.Playing)]
     public static void CheckCompLookups() => Log.Message(FrameworkMod.LogPrefix + " " + Patching.CompLookupLock.Check());
 
+    /// <summary>One kind of mail or correspondence fails, as another mod's might: it is named once in the log and rests until a save is loaded, and the others go on.</summary>
+    [DebugAction(DebugCategory.Name, "Mail: make one kind fail...", allowedGameStates = AllowedGameStates.Playing)]
+    public static void MakeOneFail() => DebugChoices.Open(
+        DefDatabase<Correspondence.PhobosCorrespondenceDef>.AllDefsListForReading.Cast<Def>().Concat(DefDatabase<Mail.PhobosMailButtonDef>.AllDefsListForReading)
+            .Concat(DefDatabase<Mail.PhobosMailKindDef>.AllDefsListForReading)
+            .Select(static def => DebugChoices.Choice(def.defName, () => OthersCode.Run(def, static () => throw new System.InvalidOperationException("This is the fault you asked for.")))),
+        "There is no kind of mail here.");
+
     /// <summary>Click a cell on the map: logs every gas there (the game's and other mods' kinds by density, the framework's own by
     /// room) and how enclosed the cell is. Reads only.</summary>
     [DebugAction(DebugCategory.Name, "Framework: log gases at cell", actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]

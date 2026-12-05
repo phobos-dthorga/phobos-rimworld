@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework;
 using Phobos.Framework.Mail;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -42,7 +43,7 @@ public static class MailPaper
         Widgets.DrawBox(rect, edgeWidth);
         GUI.color = Color.white;
 
-        Texture? picture = message.kind?.Worker.Picture(message);
+        Texture? picture = message.kind is { } kind ? OthersCode.Ask(kind, () => kind.Worker.Picture(message), null) : null;
         float wide = rect.width - Pad * 2f - 16f, pictureHigh = picture == null ? 0f : Mathf.Min(wide, 360f) * picture.height / picture.width;
         float headHigh = MarkSize + 16f, wordsHigh, signHigh = message.isSealed ? SealSize + 8f : message.signed.Length > 0 ? 52f : 0f;
         using (new TextBlock(GameFont.Small)) wordsHigh = message.words.Length > 0 ? Text.CalcHeight(message.words, wide) : 0f;
