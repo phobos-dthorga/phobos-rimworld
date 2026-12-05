@@ -27,7 +27,7 @@ tested in game unless an entry says the owner tested it.
 ### Changed
 
 - **Every line of ours on the world map is drawn through the world map kit** (GAT3, slice 7 of the 6 Dec 2026 round;
-  docs/development/frameworks-to-gather-2026-12-06.md): so far the power line's route while you choose it, and a watch station's and a missile site's rings. The kit gains a straight piece,
+  docs/development/frameworks-to-gather-2026-12-06.md): so far the power line's route while you choose it, a watch station's and a missile site's rings, and an uncrewed aircraft's round with its numbered stops. The kit gains a straight piece,
   the game's own ring of tiles and a place on the screen, for modders. Nothing on screen changes.
 - **Three guide chapters open with a painted scene** (the owner's picks, 5 Dec 2026): power lines, help from other factions,
   and drops and rescue from the air, with a water drop on a fire lower down. Docs only.

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -748,7 +749,6 @@ public static class RoundDrawing
     static Material LegMaterial => legMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(0.55f, 0.75f, 0.95f, 0.6f), 3590);
     static Material NextMaterial => nextMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(1f, 0.8f, 0.3f, 0.95f), 3591);
     const float Lift = 0.05f;
-    const float DegreesPerPiece = 1.5f;
 
     /// <summary>The rounds to draw now.</summary>
     public static IEnumerable<CompPhobosRound> Shown()
@@ -784,20 +784,8 @@ public static class RoundDrawing
         }
     }
 
-    /// <summary>A line along the globe's surface from one point to another, in short straight pieces.</summary>
-    static void Arc(Vector3 a, Vector3 b, Material material, float width)
-    {
-        float radius = a.magnitude + Lift;
-        float degrees = Vector3.Angle(a, b);
-        int pieces = Mathf.Max(1, Mathf.CeilToInt(degrees / DegreesPerPiece));
-        Vector3 previous = a.normalized * radius;
-        for (int i = 1; i <= pieces; i++)
-        {
-            Vector3 point = Vector3.Slerp(a, b, i / (float)pieces).normalized * radius;
-            GenDraw.DrawWorldLineBetween(previous, point, material, width);
-            previous = point;
-        }
-    }
+    /// <summary>A line along the globe's surface from one point to another: the world map kit's arc, at this drawing's own lift (GAT3).</summary>
+    static void Arc(Vector3 a, Vector3 b, Material material, float width) => KitGlobe.Arc(a, b, material, width, Lift);
 
     /// <summary>Each stop's number, where it faces the camera.</summary>
     public static void DrawNumbers(CompPhobosRound round)
@@ -809,7 +797,7 @@ public static class RoundDrawing
         {
             Vector3 centre = Find.WorldGrid.GetTileCenter(stops[i].tile);
             if (WorldRendererUtility.HiddenBehindTerrainNow(centre)) continue;
-            Vector2 at = GenWorldUI.WorldToUIPosition(centre);
+            Vector2 at = KitGlobe.ScreenAt(centre);
             var rect = new Rect(at.x - 11f, at.y - 30f, 22f, 22f);
             Widgets.DrawBoxSolid(rect, round.Running && i == round.At ? new Color(0.45f, 0.32f, 0.08f, 0.9f) : new Color(0.1f, 0.1f, 0.12f, 0.85f));
             Widgets.Label(rect, (i + 1).ToString());
