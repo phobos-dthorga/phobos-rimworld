@@ -93,5 +93,8 @@ for word; the root's rules apply here too.
 - **Honest physics and chemistry**: outputs are what the inputs can realistically give; give the real
   relationship, mass balance or source in the README or design record; label authored values and
   simplifications as gameplay choices.
+- **A changed cost, recipe, research prerequisite, power draw, mass, size or setting default changes the player guide**: run
+  `python scripts/doc-tables.py --write` and commit the guide with the change (the gate's "doc tables" step fails until then; the
+  rule is in [`scripts/AGENTS.md`](../scripts/AGENTS.md)).
 - No loops that create value from nothing; building to sell must not beat the vanilla economy. Keep new
   items and research gates proportional to what they unlock.

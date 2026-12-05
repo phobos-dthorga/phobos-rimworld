@@ -17,6 +17,11 @@ for word; the root's rules apply here too.
   player builds, presses or sees updates its chapter in the same commit. Its figures are drawn from shipped textures by
   `python scripts/art/guide_figures.py` (listed in `docs/player-guide/images/figures.json`); redraw them when a texture they use
   changes. The gate checks their sources exist.
+- **In 39 of the guide's tables the facts are the script's** (kit 1.183.0 and 1.184.0, the owner's "Go" of 5 Dec 2026): a table
+  between `<!-- generated: table NAME -->` and `<!-- end generated -->` has its costs, power, research, weights or defaults filled from
+  the Defs by `python scripts/doc-tables.py --write`; its first line says which columns or cells. **Never type a fact into a filled
+  cell**: change the Def and run the script. A note of your own goes after `"; "` in the cell, and is kept. A new table with facts
+  from the Defs gets an entry in `config/doc-tables.json`; the rule in full is in [`scripts/AGENTS.md`](../scripts/AGENTS.md).
 - **A design record's status is one line at its top** (owner, 17 Nov 2026, after the documentation audit found about thirty records
   opening with "nothing is built" over a build): `**Status (date):**`, saying what is built and what is not, updated in the change that
   builds it. What a version delivered goes in its changelog; the record keeps only what differs from its design.
