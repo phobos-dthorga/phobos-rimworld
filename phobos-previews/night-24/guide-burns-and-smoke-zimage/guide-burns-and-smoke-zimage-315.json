@@ -1,0 +1,21 @@
+{
+  "file": "guide-burns-and-smoke-zimage-315.png",
+  "sha256": "f303778635d9c6c5ba11b60eb7ca4a34fd6834921f02b3a45bbeb62514ec75cc",
+  "date": "2026-12-05T08:32:41",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: A wooden house burns at night, thick black smoke rolling out under the top of the open door. A person with a wet cloth over their mouth comes out bent low, holding up a coughing friend, and another runs towards them with a blanket and a small green gas bottle with a breathing mask. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 315,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-docs.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 29.1
+}

@@ -1,0 +1,21 @@
+{
+  "file": "guide-radiation-1.png",
+  "sha256": "ea4803d9cdfa2b0c110a7488bbb428281e38461ec3a02d9989cb7f0f7cc5a707",
+  "date": "2026-12-05T08:33:14",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A person in a full yellow protective suit with a round glass face plate walks along a rope fence with small yellow lamps, holding out a hand-held box with a dial towards a ruined concrete building. Behind them a second person in the same suit is being washed down under a shower in a small tent. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 1,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-docs.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 13.2
+}

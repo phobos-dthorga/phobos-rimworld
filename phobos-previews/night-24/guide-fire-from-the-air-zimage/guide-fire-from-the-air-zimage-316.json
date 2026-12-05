@@ -1,0 +1,21 @@
+{
+  "file": "guide-fire-from-the-air-zimage-316.png",
+  "sha256": "460c002d0d719f9915b1ca82ec77bdaf8bf524beda79c3d6cdce97942eaf452e",
+  "date": "2026-12-05T08:31:33",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: A helicopter flies low over a burning pine wood and empties a big orange bucket that hangs under it on a cable, a white sheet of water falling into the flames. On the near side a few people with shovels stand by a farmhouse and watch, smoke rolling away over the hills. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 316,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-docs.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 22.1
+}

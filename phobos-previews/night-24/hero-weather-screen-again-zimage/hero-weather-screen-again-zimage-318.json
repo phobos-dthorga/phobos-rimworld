@@ -1,0 +1,21 @@
+{
+  "file": "hero-weather-screen-again-zimage-318.png",
+  "sha256": "dc1ec32b0e5bd36c00c14ad12f67c3f939ef9b053cba50f3ebf0229c9aea1108",
+  "date": "2026-12-05T08:10:50",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: A person in a worn parka stands on an open grassy rise and opens the little door of a white wooden box with slatted sides, which stands on four tall wooden legs, to look at what is inside. Behind them a huge dark storm cloud with grey curtains of rain and one fork of lightning comes over a valley of fields and a small settlement with lit windows, while the other half of the sky still glows amber. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 318,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-docs.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 19.9
+}

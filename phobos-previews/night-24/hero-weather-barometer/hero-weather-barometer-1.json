@@ -1,0 +1,21 @@
+{
+  "file": "hero-weather-barometer-1.png",
+  "sha256": "a83ee94edd0016a4eacf7b14bc94d880c5455345222a4dc45c350dcd9cf44064",
+  "date": "2026-12-05T08:02:39",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: Inside a lamplit wooden cabin a person in a worn jumper leans close to a round brass dial instrument with a single needle, standing on a table by a wide window. Outside the window a wall of dark storm cloud with slanting rain comes over golden fields, and a white wooden box with slatted sides stands on tall legs in the grass. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 1,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-heroes.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 16.8
+}

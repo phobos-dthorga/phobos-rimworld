@@ -1,0 +1,21 @@
+{
+  "file": "hero-radio-hilltop-3.png",
+  "sha256": "b84b4a781c42a46abb023fb18384eed312a5ff80b36ce538f2b8a7c27a5eb13a",
+  "date": "2026-12-05T08:06:59",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A lit wooden cabin on a hilltop under a glowing orange sunset, and through its big window a person with headphones talks into a table microphone at a desk of radio sets with amber lamps. Beside the cabin a tall steel lattice tower carries long thin rods and two small round dishes, dark against the bright sky, and a valley with a few far lights lies behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 3,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-heroes.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.6
+}

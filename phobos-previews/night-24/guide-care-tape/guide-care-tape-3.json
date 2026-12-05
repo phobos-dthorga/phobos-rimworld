@@ -1,0 +1,21 @@
+{
+  "file": "guide-care-tape-3.png",
+  "sha256": "29bb176d6a8aa1a2d886c07e609545305b8ccf1b833d77ee2e1f4e60c49548cf",
+  "date": "2026-12-05T08:14:50",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: Inside a small wooden cabin on a rainy evening a person sits on the edge of a bed wrapped in a blanket, eyes closed and a small smile on their face, listening to an old grey tape recorder with two round reels turning on the table beside them. A warm lamp and a steaming mug stand next to it, and a friend sits quietly in a chair close by. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 3,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-docs.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.6
+}

@@ -1,0 +1,21 @@
+{
+  "file": "guide-air-rescue-6.png",
+  "sha256": "8261e5f5ca6f6f78d99931b0dcc9cf1c71d9e9edd3e0e80d45fd634d1101d4c0",
+  "date": "2026-12-05T08:29:15",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A helicopter has landed on a rocky hillside with its side door open and warm light inside. Two people carry a wounded traveller on a stretcher towards it, heads bent under the turning blades, and a doctor with a bag kneels in the doorway reaching out to them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 6,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-docs.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 9.4
+}

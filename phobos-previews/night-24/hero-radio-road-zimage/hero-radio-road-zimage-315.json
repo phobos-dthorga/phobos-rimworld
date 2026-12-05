@@ -1,0 +1,21 @@
+{
+  "file": "hero-radio-road-zimage-315.png",
+  "sha256": "1364636b215158baa91554d60db0c3eefe96065a423ba4c3c2afdfe91f6da495",
+  "date": "2026-12-05T08:09:06",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: Close in front, a person in a worn parka with a warmly lit face holds a chunky hand-held radio with a short aerial to their mouth, beside an old work truck with a long whip aerial and its headlights on. Far off across a wide valley, under a bright orange and teal evening sky, a tall lattice mast with a red lamp stands by a small lit settlement. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 315,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-heroes.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 28.8
+}

@@ -1,0 +1,21 @@
+{
+  "file": "hero-chemistry-window-6.png",
+  "sha256": "6895c46dca42cfde4865c6cab56413802116a5f64c98054b6c0bdeb199c458d6",
+  "date": "2026-12-05T08:05:49",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: Inside a brick works at night a person with goggles pushed up on their forehead bends to look through a small round glass window in a tall dark steel cylinder with a bolted lid, and the orange glow from inside lights their face. Thick grey pipes run along the wall, one of them white with frost, with round dials on them, and a mound of white grains lies under a metal chute. Through the open door a ploughed field under the evening sky. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 6,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-heroes.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.7
+}

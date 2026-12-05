@@ -1,0 +1,21 @@
+{
+  "file": "hero-chemistry-yard-5.png",
+  "sha256": "b07a913e2d131d90d0bf10100d46c85a26b4d8c4264a9bac7e34b1d0e357b5d0",
+  "date": "2026-12-05T08:04:18",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A small works yard on the frontier at dusk: a short round red brick furnace tower with iron bands, orange fire glowing in its open door, and a worker in a leather apron feeding it split logs. Beside it two tall dark steel cylinders with bolted lids and a wide round cream-coloured gas tank are joined by grey pipes, a little white steam drifts up, and a heap of white powder and a pile of pale stones lie on the ground. Ploughed fields stretch away behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 5,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-heroes.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 6.6
+}

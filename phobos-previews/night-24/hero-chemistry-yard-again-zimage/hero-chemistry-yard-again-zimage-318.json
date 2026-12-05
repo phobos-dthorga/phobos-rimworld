@@ -1,0 +1,21 @@
+{
+  "file": "hero-chemistry-yard-again-zimage-318.png",
+  "sha256": "6c8ccfd972361a315b7d02a67e4fa703b21fce37dcff4237d8939fe41d733547",
+  "date": "2026-12-05T08:12:13",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: A small works yard on the frontier at dusk: a short round red brick furnace tower with iron bands, orange fire glowing in its open door, and a worker in a leather apron feeding it split logs. Beside it two tall dark steel cylinders with bolted lids and a wide round cream-coloured gas tank are joined by grey pipes, a little white steam drifts up, and a heap of white powder and a pile of pale stones lie on the ground. Ploughed fields stretch away behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "negative_prompt": "",
+  "seed": 318,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-24-docs.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 19.9
+}
