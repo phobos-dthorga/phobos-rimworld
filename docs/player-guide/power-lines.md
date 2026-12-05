@@ -3,6 +3,8 @@
 **D'thorga Framework** lets you send a home's power across the country: to another home of yours, to a far radar site, and to towns that pay
 for it. [Back to the guide](README.md).
 
+![A lineworker up a pole stringing wires across the hills at dusk, a lit settlement beyond](banners/power-lines.png)
+
 ## Read this first (gotchas)
 
 - **A line carries little power very far, and much power not far at all.** The window that plans it says what would arrive. Look before you lay.

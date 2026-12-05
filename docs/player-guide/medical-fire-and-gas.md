@@ -3,6 +3,8 @@
 **Burns add up to burn shock, smoke scars the lungs, carbon monoxide fills a shut room, and tox gas and acid burn on.** Part of D'thorga
 Medical. [Back to Medical](medical.md).
 
+![Two colonists escaping a cabin with fire and black smoke pouring from its roof](banners/medical-fire-and-gas.png)
+
 ## Read this first (gotchas)
 
 - **Not yet tested in game**, except what [Tested in game](tested-in-game.md#medical) lists for Medical.

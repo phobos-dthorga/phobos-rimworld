@@ -4,7 +4,7 @@
 noise decide who hears whom, as with real radios. From that first mast you can go on to towns, convoys, the far side of the planet, satellites, radar and mail.
 [Back to the guide](README.md).
 
-![A colonist with a hand-held radio on a hillside, a lattice mast and a lit cabin behind](../../mods/PhobosRadioFramework/About/Preview.png)
+![A colonist calling on a hand-held radio beside an old truck with a whip aerial, a lattice mast and a lit settlement far off at sunset](../../mods/PhobosRadioFramework/About/Preview.png)
 
 ## Where to go next
 

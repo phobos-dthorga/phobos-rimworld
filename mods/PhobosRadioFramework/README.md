@@ -1,6 +1,6 @@
 # D'thorga Radio Framework
 
-![A colonist with a hand-held radio on a hillside, a lattice mast and a lit cabin behind](About/Preview.png)
+![A colonist calling on a hand-held radio beside an old truck with a whip aerial, a lattice mast and a lit settlement far off at sunset](About/Preview.png)
 
 Radio that works like radio: distance, walls, rock, roofs and your own machines' noise decide every contact, by a real link budget
 (doubling the distance costs 6 dB). From a hand-held and a first mast it grows to towns, convoys, the far side of the planet,

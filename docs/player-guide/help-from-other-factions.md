@@ -3,6 +3,8 @@
 **D'thorga Framework** lets you ask other factions for goods at a comms console: a supply drop from an ally, and parts or fuel for a
 gravship, a vehicle, an aircraft or a convoy that cannot go on. With **D'thorga Radio Framework** you can ask by radio too, for less. [Back to the guide](README.md).
 
+![A colonist sitting by a broken-down truck in the desert as a helicopter lands and a man walks over with a part](banners/help-from-other-factions.png)
+
 ## Read this first (gotchas)
 
 - **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).

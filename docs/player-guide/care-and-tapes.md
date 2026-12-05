@@ -3,6 +3,8 @@
 **Help your people through hard days: a far doctor's advice, a counsellor who comes to know them, and a friend's voice on tape that lifts somebody's mood or ends a breakdown.** Part of D'thorga Radio Framework, with D'thorga Framework.
 [Back to Radio](radio.md).
 
+![A colonist wrapped in a blanket on a rainy evening, smiling as a tape plays on the recorder beside the bed](banners/care-and-tapes.png)
+
 ## Read this first (gotchas)
 
 - **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
@@ -36,6 +38,8 @@
 - **The same window says what each home is doing**, or why nothing goes.
 
 ## The Care folder
+
+![An old doctor in a cardigan at a desk by lamplight, speaking into a microphone as a tape turns, a radio mast outside](banners/care-and-tapes-counsellor.png)
 
 **Above the inbox's list are two folders: Inbox and Care.** The number beside each is how many letters there you have not read.
 

@@ -1,6 +1,6 @@
 # D'thorga Weather
 
-![A white slatted weather screen and a brass barometer at dusk, beside a card with three days' weather](About/Preview.png)
+![A colonist opening a white slatted weather screen on its tall legs as a storm with lightning comes over the valley at dusk](About/Preview.png)
 
 A small weather station that tells you the days ahead, with odds you can trust.
 

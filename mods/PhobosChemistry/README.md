@@ -1,6 +1,6 @@
 # D'thorga Chemistry
 
-![A lime kiln cut open and burning, with the molecules of the stone giving up their gas in a round window beside it](About/Preview.png)
+![A small works yard at dusk: a worker feeding logs to a red brick kiln, steel cylinders and pipes, and a round cream gas holder](About/Preview.png)
 
 Make fertiliser from stone, wood, water and air, in machines worked out from the real chemistry that you can look inside.
 

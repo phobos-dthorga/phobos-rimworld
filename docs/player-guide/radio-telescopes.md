@@ -3,6 +3,8 @@
 **Listen for what nobody on this planet has heard: the beat of dead stars, the chemistry between the stars, other galaxies. Earn research by it, and see a falling rock hours or days before it lands.** Part of D'thorga Radio Framework.
 [Back to Radio](radio.md).
 
+![A huge white radio dish on its tower under the Milky Way](banners/radio-telescopes.png)
+
 ## Read this first (gotchas)
 
 - **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).

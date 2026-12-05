@@ -7,6 +7,8 @@ tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **Three guide chapters open with a painted scene** (the owner's picks, 5 Dec 2026): power lines, help from other factions,
+  and drops and rescue from the air, with a water drop on a fire lower down. Docs only.
 - **A tanker's sale button has a picture of its own** (the owner's pick, 5 Dec 2026): a tap over a few coins, where it had
   borrowed the game's trade picture. Nothing else in play changes.
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.

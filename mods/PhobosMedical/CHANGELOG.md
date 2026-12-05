@@ -8,6 +8,7 @@ entry says the owner tested it.
 
 ### Changed
 
+- **The burns and radiation chapters open with a painted scene** (the owner's picks, 5 Dec 2026). Docs only.
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
   Nothing in play changes.
 - **The art and sound records no longer ship in the mod's folder** (the owner's choice of 23 Nov 2026, in the docs rewrite).

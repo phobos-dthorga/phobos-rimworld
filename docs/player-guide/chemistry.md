@@ -3,7 +3,7 @@
 **D'thorga Chemistry** adds a works that makes lime and fertiliser from stone, wood, water and air. Each machine is worked out from the real chemistry, and you can
 look inside and watch. [Back to the guide](README.md).
 
-![A lime kiln cut open and burning, with the molecules of the stone giving up their gas in a round window beside it](../../mods/PhobosChemistry/About/Preview.png)
+![A small works yard at dusk: a worker feeding logs to a red brick kiln, steel cylinders and pipes, and a round cream gas holder](../../mods/PhobosChemistry/About/Preview.png)
 
 ![The six buildings seen from above: lime kiln, hydrogen cell, air separator, ammonia converter, urea works and gas holder](images/chemistry-machines.png)
 

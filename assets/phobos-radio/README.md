@@ -5,7 +5,7 @@ Every image the mod ships is listed here with how it was made. Nothing is taken 
 
 | File | Made by | How | Date |
 | --- | --- | --- | --- |
-| `mods/PhobosRadioFramework/About/Preview.png` (640 × 360) | owner's pick, 7 Nov 2026 | `workshop-preview-3` (Flux.1-schnell, 19 Oct 2026), the name added by `scripts/art/make_preview.py`; see `Preview.record.md` | 7 Nov 2026 |
+| `mods/PhobosRadioFramework/About/Preview.png` (640 × 360) | owner's pick, 5 Dec 2026 | `hero-radio-road-1` (Flux.1-schnell, night 24), the name added by `scripts/art/make_preview.py`; see `Preview.record.md` | 5 Dec 2026 |
 | `Common/Textures/Phobos/Radio/Things/RadioTerminal.png` (384 x 256), `LinearAmplifier.png` and `HeavyLinearAmplifier.png` (128), `WhipFullSize.png` (192 x 288) | owner's picks, 24 Nov 2026 (Radio 0.5.0) | paid, the same batch; a record beside each | 24 Nov 2026 |
 | `Common/Textures/Phobos/Radio/Things/BaseStation.png` (256), `Whip.png` (192 x 288), `Mast.png` (384 x 576) | owner's picks, 24 Nov 2026 (Radio 0.4.0) | paid (OpenAI gpt-image-2) from [requests/paid-1.json](requests/paid-1.json) and [requests/paid-2-antennas.json](requests/paid-2-antennas.json), exported by `scripts/art/export_sprite.py`; [batch record](requests/paid-1-record.md), a record beside each | 24 Nov 2026 |
 | `Common/Textures/Phobos/Radio/Things/Handheld.png`, `UI/Signal.png`, `UI/CoaxIcon.png` | owner's picks, 7 Nov 2026 | generated, exported by `scripts/art/export_sprite.py`; a record beside each | 7 Nov 2026 |

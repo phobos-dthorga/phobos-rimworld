@@ -12,6 +12,9 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **A new picture, and scenes at the top of seven guide chapters** (the owner's picks, 5 Dec 2026): a colonist calling on a
+  hand-held beside an old truck at sunset, and painted scenes for care letters and tapes, talking on the radio, HF, radar,
+  telescopes and mail. Nothing in play changes.
 - **Eight kinds of letter have pictures of their own in the mail window** (the owner's picks, 5 Dec 2026): a picture, news, a town
   writes, somebody you know, a stranger, not for you, a letter home and a home report, where they had borrowed the sealed letter
   or the game's trade and letter pictures. From the road and a town's request keep theirs until better tries are drawn. With

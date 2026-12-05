@@ -7,6 +7,8 @@ tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **A new picture** (the owner's pick, 5 Dec 2026): a colonist opening the weather screen as a storm comes over the valley, in
+  the game's mod list and at the top of its guide chapter. Nothing in play changes.
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
   Nothing in play changes.
 

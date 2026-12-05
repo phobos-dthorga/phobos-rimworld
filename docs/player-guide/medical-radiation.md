@@ -4,6 +4,8 @@
 that keep people alive.** Part of D'thorga Medical; on by default (**Radiation sickness runs its real course**, Radiation page).
 [Back to Medical](medical.md).
 
+![A worker in a yellow suit walking away from a fenced, ruined building, a washing shower behind](banners/medical-radiation.png)
+
 ## Read this first (gotchas)
 
 - **Not yet tested in game**, except what [Tested in game](tested-in-game.md#medical) lists for Medical.

@@ -3,7 +3,7 @@
 **D'thorga Weather** adds a small weather station: a barometer, and a weather screen that somebody reads each morning. It tells you the days ahead, with odds that are true.
 [Back to the guide](README.md).
 
-![A white slatted weather screen and a brass barometer at dusk, beside a card with three days' weather](../../mods/PhobosWeather/About/Preview.png)
+![A colonist opening a white slatted weather screen on its tall legs as a storm with lightning comes over the valley at dusk](../../mods/PhobosWeather/About/Preview.png)
 
 ## Read this first (gotchas)
 

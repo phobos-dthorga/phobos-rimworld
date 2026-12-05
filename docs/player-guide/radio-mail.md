@@ -3,6 +3,8 @@
 **Write to towns, caravans and your other homes. Ask for prices, news and leads. Send books, lessons and drawings.** Press **Mail and data** on any radio station. Nobody has to sit at the desk. Part of D'thorga Radio Framework.
 [Back to Radio](radio.md).
 
+![A rider with a horse bringing a mailbag to a lit cabin door at dusk, someone reading a letter at the window](banners/radio-mail.png)
+
 ## Read this first (gotchas)
 
 - **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).

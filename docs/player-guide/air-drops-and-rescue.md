@@ -3,6 +3,8 @@
 **People, cargo and vehicles dropped by parachute, supply drops from allies, water dropped on a fire, and helicopters fitted as air
 ambulances.** Part of D'thorga Framework, on any Vehicle Framework aircraft that can do it. [Back to aircraft](aircraft-and-sling-loads.md).
 
+![Colonists carrying a casualty on a stretcher to a helicopter at night](banners/air-drops-and-rescue.png)
+
 ## Read this first (gotchas)
 
 - **Not yet tested in game**, except what [Tested in game](tested-in-game.md#aircraft-and-sling-loads) lists for aircraft.
@@ -68,6 +70,8 @@ Food, medicine or materials, about 800 silver's worth, a few hours later.
 - Everything else a faction can be asked for: [help from other factions](help-from-other-factions.md).
 
 ## Fighting a fire from the air
+
+![A helicopter dropping water from a bucket on a burning forest, people watching from the field](banners/air-drops-and-rescue-fire.png)
 
 **A helicopter with a cargo hook and a fire bucket in its cargo** (vehicle parts bench) **gets Water drop.**
 

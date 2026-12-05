@@ -1,6 +1,6 @@
 # Player docs refresh, with new pictures (5 Dec 2026)
 
-**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road, patches and medical into four each, aircraft into two (W4 done); the READMEs of Radio and Framework (W5 done); every README opens with its picture (W7 done); W6 waits for release; getting started is done; W8 (figures and diagrams, page by page) is what remains.
+**Status (5 Dec 2026):** night 24's pictures are picked and in (three heroes, thirteen guide scenes); night 25's, made ahead of their features, are archived and wait for them. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road, patches and medical into four each, aircraft into two (W4 done); the READMEs of Radio and Framework (W5 done); every README opens with its picture (W7 done); W6 waits for release; getting started is done; W8 (figures and diagrams, page by page) is what remains.
 
 The owner, 5 Dec 2026: queue hero pictures for **D'thorga Chemistry** and **D'thorga Weather**, then bring the player docs up to date:
 "more concise, relevant, and in-line with where we stand today". **"Don't begin this until the GPU queue actually runs, because I'm
@@ -152,4 +152,7 @@ A first look on 5 Dec 2026, to be done again when it begins. The guide is 21 pag
 - **Getting started** was already close to today: its settings introduction says the wizard and the search box once, "two
   settings" that listed three now says three, and the radioisotope generators lose their version tags. A sweep of the whole
   guide found six more "from 0.x" in factory, power lines, supply network and the vehicle workshop, now gone.
-- **Pictures for the radio pages** wait for the owner's picks from night 24's guide scenes.
+- **Night 24's picks are in** (5 Dec 2026): new heroes for Weather, Chemistry and Radio, and a scene at the top of eleven chapters
+  (care letters and tapes, power lines, help from other factions, talking on the radio, HF, radar, telescopes, mail, drops and rescue,
+  burns and smoke, radiation), with two more lower down (the counsellor, the water drop). The owner refused every try of the
+  satellites' scene (the dish far too small, and the person seemed to eat out of it), so radio to orbit has no picture yet.
