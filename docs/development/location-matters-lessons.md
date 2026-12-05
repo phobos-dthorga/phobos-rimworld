@@ -1,6 +1,8 @@
 # Location Matters: what we learn from it (6 Dec 2026)
 
-**Status (6 Dec 2026):** design only. Nothing here is built; rows LM1 to LM11 wait for the owner's word, slice by slice. Not tested in game.
+**Status (6 Dec 2026):** **LM1, LM2 and LM11 are built** (D'thorga Framework 0.476.0, Radio Framework 0.232.0; test rows 1943 to 1945), on the
+owner's "Go with your leans". Not tested in game. LM3 to LM7 are not built, each waiting for the owner's word; LM8 to LM10 are set aside.
+The owner's answers to the four cards are in [The owner's answers](#the-owners-answers).
 
 **Read this first:**
 
@@ -68,7 +70,7 @@ flowchart LR
 
 | Row | What | Lets / stops / changes | Kind |
 | --- | --- | --- | --- |
-| **LM1** | **A raid's home town.** When a storyteller raid by a faction with towns reaches a colony, one of that faction's towns becomes its home, weighted by the town's people (LR28) and how close it is [A: weight = people ÷ distance in tiles]. Kept in a new, small record of each colony's recent raids (a held raid's record, `RaidHolds`, carries it too). A faction with no town (pirates at sea, mechanoids) has no home town, as now | **Lets** the player know where a raid came from. **Stops** nothing. **Changes** where a counter-attack goes | C# |
+| **LM1** | **A raid's home town.** When a storyteller raid by a faction with towns reaches a colony, one of that faction's towns becomes its home, weighted by the town's people (LR28) and how close it is [A: weight = people ÷ distance in tiles]. Kept with the raid while it lives, and in a held raid's saved record (`RaidHolds`). **As built:** a saved list of each colony's recent raids waits for LM3, its first reader [A]; the raid letter names the town ("They came from Red Cut, about 240 km to the north-east.") A faction with no town (pirates at sea, mechanoids) has no home town, as now | **Lets** the player know where a raid came from. **Stops** nothing. **Changes** where a counter-attack goes | C# |
 | **LM2** | **The radar's bearing comes from the home town** instead of the nearest town, and over-the-horizon radar sees it on that line. Replaces RD7's approximation | **Lets** the bearing be true. **Stops** nothing. **Changes** which sites see a raid first, so where a far radar is worth building | C# |
 | **LM3** | **A beaten raid weakens its home town** for a while [A: back to full over 30 days]: its losses (killed, captured, fled) are noted against it. **First form [A]: what you learn and what the town can afford.** Its card says "lost 12 fighters lately", and its radio savings (LR29) take a share. **A second form is a choice for the owner**: fewer defenders when you attack it (see the decision card) | **Lets** the player strike while a town is weak. **Stops** nothing. **Changes** timing: a counter-attack has a window | C# |
 | **LM4** | **Raiders shot down on the way in count as losses** for the home town (air defence, RD10). Today they cost their faction nothing | **Lets** air defence hurt the sender, not only the raid. **Stops** nothing. **Changes** what a missile battery is worth | C# |
@@ -86,7 +88,7 @@ Who or what outside the thing notices (the shared rule's fourth question):
 
 | Row | Who notices |
 | --- | --- |
-| LM1 | The raid letter ("from Red Cut"), the colony's record of recent raids, every later row |
+| LM1 | The raid letter ("They came from Red Cut"), the radar (LM2), every later row |
 | LM2 | The radar scope, the warning letter, the over-the-horizon picture |
 | LM3 | The town's card, its radio savings (LR29), so its radio kit grows more slowly |
 | LM4 | The same as LM3, and the air-defence letter ("12 shot down; Red Cut will feel it") |
@@ -105,7 +107,7 @@ high. Grades are the agent's proposals [A].
 | LM1, LM2, LM5, LM6, LM11 | None: they inform | None | None needed |
 | LM3, LM4 (first form) | None to the player; towns' radios grow more slowly | None | One setting for both, "Beaten raids weaken their town", **on** |
 | LM3 (second form: fewer defenders) | None to the player: it makes attacks easier | Low | The same setting |
-| LM7 | Town sizes change in a running world: a trade partner may shrink | Low | "Land shapes town sizes", **off in a running world** until chosen |
+| LM7 | Town sizes change in a running world: a trade partner may shrink | Low | "Land shapes town sizes": on for new worlds; **a running world only if the player turns it on**, with a plain caution [O] |
 | LM8 (set aside) | Big early raids near big towns | High | Would start **off** |
 
 ## Its cost
@@ -139,9 +141,18 @@ What the mod's code and its comments show, for every design of ours that touches
 6. **Ask before replacing another mod's map generation** [page]. Players report its small-town map replacing Insectors' and insect
    hives' own base generation.
 
-## Decision cards
+## The owner's answers
 
-Four questions for the owner, in `config/decisions.json` with the agent's lean:
+The four cards, answered on 6 Dec 2026 and taken out of `config/decisions.json`:
+
+| Card | The owner's answer |
+| --- | --- |
+| `lm-first-slice` | **LM1, LM2 and LM11**, built in Framework 0.476.0 and Radio Framework 0.232.0 |
+| `lm-weakened-defenders` | **"Absolutely", but probably not yet.** The owner points out we already patch in these areas, which may make the second form easier than this record says: look at our own patches on pawn generation and settlement defence before LM3 is built |
+| `lm-land-quality` | **New worlds only, unless the player chooses otherwise in a setting**, with a plain caution of what may happen (a town may shrink or grow), "not blaringly strong", so it is not unexpected |
+| `lm-storyteller-reach` | **Not at all, without a strong reason.** It is now a rule for all our RimWorld code (`src/AGENTS.md`: never override the storyteller's choices) |
+
+The cards as they were asked, with the agent's lean:
 
 | Card | Question | Lean [A] |
 | --- | --- | --- |

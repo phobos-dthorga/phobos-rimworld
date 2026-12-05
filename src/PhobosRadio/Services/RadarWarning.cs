@@ -22,7 +22,8 @@ namespace Phobos.Radio.Services;
 /// rules' approach speed at play speed (the owner's card, "by the sum, at play speed"), between the rules' least and most.</para>
 /// <para>To know drop from walk-in, the raid's faction, strategy and arrival mode are chosen now, by the game's own methods, into its
 /// parms; the game keeps values already set (<c>TryGenerateRaidInfo</c>, read 28 Nov 2026), so the raid that lands is the one announced. It
-/// comes from the bearing of its faction's nearest settlement [A]: the game does not say where raiders come from.</para>
+/// comes from the bearing of its home town (Radio 0.232.0, LM2: the Framework's <c>RaidHomes</c>, which the raid letter names too); before
+/// that, of its faction's nearest settlement [A], as the game does not say where raiders come from.</para>
 /// <para>Since Radio 0.200.0 a radar that sees over the horizon may see it first, up to a day out (docs/development/radio-over-the-horizon.md, OH6; the owner's card of 4 Dec 2026), and lose it
 /// again: then its blip stands where it should be by now, and it is no contact on the scope until something sees it again.</para>
 /// <para>Cost: one look each time the storyteller fires a raid on a colony with a radar; then the held raids (a few) once a rare tick.</para>
@@ -50,7 +51,7 @@ public static class RadarWarning
         int count = Mathf.Max(1, Mathf.RoundToInt(fi.parms.points / Mathf.Max(1f, rules.radarPointsPerRaider)));
         double squareMetres = count * rules.radarDropPodSquareMetres;
         double height = air ? rules.radarAirRaidMetres : rules.radarDropCarrierMetres;
-        float bearing = BearingOf(map, fi.parms.faction, out float fromKm);
+        float bearing = BearingOf(map, fi.parms, out float fromKm);
         double metres = WarningMetres(picture, map, bearing, squareMetres, height, rules, out Thing? best);
         float hours = best == null ? 0f : Mathf.Min(rules.radarMaximumWarningHours, (float)(metres / 1000.0 / rules.radarApproachKmPerGameHour));
         // Radio 0.200.0: the longer of that and what is seen over the horizon.
@@ -183,6 +184,21 @@ public static class RadarWarning
         if (parms.raidStrategy == null) return false;
         if (parms.raidArrivalMode == null && !worker.TryResolveRaidArriveMode(parms)) return false;
         return parms.raidArrivalMode != null;
+    }
+
+    /// <summary>
+    /// The bearing a raid comes from (Radio 0.232.0, LM2): its home town's (the Framework's <see cref="RaidHomes"/>, chosen now if it has none
+    /// yet), with how far off it is in km at the radars' own scale; else, for a raid with no home town, as <see cref="BearingOf(Map, Faction, out float)"/>.
+    /// </summary>
+    public static float BearingOf(Map map, IncidentParms parms, out float km)
+    {
+        if (RaidHomes.For(parms) is { } home && home.Tile != map.Tile && WorldPlaces.SameLayer(map.Tile, home.Tile))
+        {
+            km = WorldPlaces.TilesApart(map.Tile, home.Tile) * RadioRulesDef.Current.radarMetresPerWorldTile / 1000f;
+            if (Seen.Wants("radio.radar-bearing-home", null)) Seen.Note("radio.radar-bearing-home", null, home.LabelCap + ", " + CompassOf(Find.WorldGrid.GetHeadingFromTo(map.Tile, home.Tile)));
+            return Find.WorldGrid.GetHeadingFromTo(map.Tile, home.Tile);
+        }
+        return BearingOf(map, parms.faction, out km);
     }
 
     /// <summary>The bearing the raid comes from: its faction's nearest settlement, else one of the compass's, the same for the same raid.</summary>

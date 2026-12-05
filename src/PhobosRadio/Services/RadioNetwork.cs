@@ -304,7 +304,7 @@ public static class RadioOverheardRaiders
         if (fi.parms.faction is not { } faction || !SettlementRadios.KeepsRadio(faction)) return false;
         RadioRulesDef rules = RadioRulesDef.Current;
         if (rules.fieldSet == null || SettlementRadios.EndFor(rules.fieldSet) is not { } set) return false;
-        float bearing = RadarWarning.BearingOf(map, faction);
+        float bearing = RadarWarning.BearingOf(map, fi.parms, out _);
         PlanetTile tile = map.Tile;
         for (int step = 0; step < Mathf.RoundToInt(rules.overheardRaidTiles); step++)
         {

@@ -42,6 +42,22 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.476.0] - 2026-12-06 - Draft
+
+Where a raid comes from, an idea from Location Matters by Black Phoenix. Not yet tested in game (rows 1943 to 1945). No setting is new. The design is docs/development/location-matters-lessons.md.
+
+### Added
+
+- **A raid's letter names the town it came from** (LM1, the owner's go of 6 Dec 2026): one of the raiding faction's towns, bigger and nearer ones more often, with how far off it is and in which direction. Nothing about the raid changes: when it comes, who sends it and how large it is stay the storyteller's.
+
+### For modders
+
+- **A raid's home town, and a raid's choices put back** (RaidHomes and RaidChoices, 6 Dec 2026): any mod can ask which town a raid set out from, and a mod that has the game choose a raid's faction, plan and way in early can put them back when it lets the raid go on. The compass words moved from the fallout warnings to WorldPlaces.Compass, for both.
+
+### Save compatibility
+
+- A raid held back for a warning saves its home town. A raid held before this version gets one when it comes. Safe to add mid-game.
+
 ## [0.475.0] - 2026-12-06 - Draft
 
 The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game (rows 1940 and 1941). No setting is new. The design is docs/development/ui-kit-2026-12-06.md.

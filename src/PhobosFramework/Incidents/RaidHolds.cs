@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
+using Phobos.Framework.WorldMap;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Phobos.Framework.Incidents;
@@ -65,7 +67,10 @@ public static class RaidHolds
     }
 }
 
-/// <summary>One raid one of our mods held, as the game's own queue will fire it: its incident, target, faction and points, and when.</summary>
+/// <summary>
+/// One raid one of our mods held, as the game's own queue will fire it: its incident, target, faction and points, and when; and since Framework
+/// 0.476.0 the town it set out from (<see cref="RaidHomes"/>, LM1), so the raid that comes is the one announced, across a save and load.
+/// </summary>
 public sealed class PhobosHeldRaid : IExposable
 {
     /// <summary>Raid points are saved as text and read back; two raids this close in points, of one faction on one map, are the same raid.</summary>
@@ -76,6 +81,7 @@ public sealed class PhobosHeldRaid : IExposable
     public Faction? faction;
     public float points;
     public int fireTick;
+    public Settlement? home;
 
     public PhobosHeldRaid() { }
 
@@ -86,6 +92,7 @@ public sealed class PhobosHeldRaid : IExposable
         faction = fi.parms.faction;
         points = fi.parms.points;
         this.fireTick = fireTick;
+        home = RaidHomes.Known(fi.parms);
     }
 
     public bool Matches(FiringIncident fi) =>
@@ -101,6 +108,7 @@ public sealed class PhobosHeldRaid : IExposable
         Scribe_References.Look(ref faction, "faction");
         Scribe_Values.Look(ref points, "points");
         Scribe_Values.Look(ref fireTick, "fireTick");
+        Scribe_References.Look(ref home, "PhobosHome");
     }
 }
 
@@ -163,6 +171,7 @@ internal static class Patch_Storyteller_TryFire_RaidHolds
         __state = null;
         if (!queued || fi?.def == null || GameComponent_PhobosRaidHolds.Current?.Find(fi) is not { } raid) return;
         __state = raid;
+        RaidHomes.Keep(fi.parms, raid.home);
         RaidHolds.BeginRelease();
     }
 

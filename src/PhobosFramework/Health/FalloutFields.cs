@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -276,8 +277,8 @@ public static class FalloutFields
         if (wind == null)
         {
             string text = Dosimeter.CanSeeFallout
-                ? "PhobosFramework_FalloutComingDown".Translate(Compass(heading).Named("DIRECTION"))
-                : "PhobosFramework_FalloutComingDownUnseen".Translate(Compass(heading).Named("DIRECTION"));
+                ? "PhobosFramework_FalloutComingDown".Translate(WorldPlaces.Compass(heading).Named("DIRECTION"))
+                : "PhobosFramework_FalloutComingDownUnseen".Translate(WorldPlaces.Compass(heading).Named("DIRECTION"));
             Messages.Message(text, new TargetInfo(centre.ClampInsideMap(map), map), MessageTypeDefOf.NegativeEvent);
         }
         if (Seen.Wants("health.fallout-laid", null, "ground zero"))
@@ -302,8 +303,8 @@ public static class FalloutFields
         fallout.Add(graysPerHourAtFirstHour, shape, source);
         Logged(map, graysPerHourAtFirstHour, shape, source, "drifting in at " + entry);
         string text = Dosimeter.CanSeeFallout
-            ? "PhobosFramework_FalloutDriftingIn".Translate(Compass((float)toward).Named("DIRECTION"))
-            : "PhobosFramework_FalloutDriftingInUnseen".Translate(Compass((float)toward).Named("DIRECTION"));
+            ? "PhobosFramework_FalloutDriftingIn".Translate(WorldPlaces.Compass((float)toward).Named("DIRECTION"))
+            : "PhobosFramework_FalloutDriftingInUnseen".Translate(WorldPlaces.Compass((float)toward).Named("DIRECTION"));
         Messages.Message(text, new TargetInfo(entry.ClampInsideMap(map), map), MessageTypeDefOf.NegativeEvent);
         if (Seen.Wants("health.fallout-laid", null, "drifting in"))
         {
@@ -333,17 +334,4 @@ public static class FalloutFields
             + " Gy an hour in the open at the first hour on the plume's axis, drifting " + shape.Heading.ToString("0") + " degrees, falling by the 7:10 rule"
             + " until negligible in about " + days.ToString("0") + " days.");
     }
-
-    /// <summary>The compass word for a heading, by its own key each, so the language check can read them.</summary>
-    static string Compass(float heading) => FalloutPatternRule.CompassPoint(heading) switch
-    {
-        0 => "PhobosFramework_CompassNorth".Translate(),
-        1 => "PhobosFramework_CompassNorthEast".Translate(),
-        2 => "PhobosFramework_CompassEast".Translate(),
-        3 => "PhobosFramework_CompassSouthEast".Translate(),
-        4 => "PhobosFramework_CompassSouth".Translate(),
-        5 => "PhobosFramework_CompassSouthWest".Translate(),
-        6 => "PhobosFramework_CompassWest".Translate(),
-        _ => "PhobosFramework_CompassNorthWest".Translate(),
-    };
 }

@@ -144,6 +144,13 @@ for word; the root's rules apply here too.
   kinder after losses. Trouble paced by the storyteller is an ordinary incident any of them may pick, or a chance multiplied by
   `StoryMercy.Share()` and told to `StoryMercy.Note()`, which go by what the storyteller does. **No storyteller's name or known part decides
   anything in code, none is named in a text players read, and where nothing is known of one, no kindness of ours is added.**
+- **Never override the storyteller's choices without a strong reason** (owner, 6 Dec 2026: "the storyteller should never be overridden
+  except [with] a strong exception otherwise", after Location Matters showed what doing so does to other mods;
+  `docs/development/location-matters-lessons.md`). When a threat comes, which kind it is, who sends it and how large it is stay the
+  storyteller's. Our mods may give a threat an origin, warn of it, hold it back for that warning, and deal with what follows; the
+  player's own defences may thin or turn back a raid on its way in, since that happens to the raid, not to the choice. They never
+  cancel, swap, resize or add a threat to balance the game, and **a look ahead puts back what it chose** (`RaidChoices`). An exception
+  needs a strong reason, the owner's word and a setting, and its design record says all three.
 - **Cheap to run** (design principle 8). Recalculate when something changes, not every tick; cache and
   invalidate on events (hardware built or destroyed, weather, time-of-day band); use rare or long ticks.
   The owner's mod list is large, so a fraction of a millisecond per tick matters.

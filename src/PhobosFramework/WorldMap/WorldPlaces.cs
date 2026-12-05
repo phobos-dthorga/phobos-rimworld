@@ -32,6 +32,20 @@ public static class WorldPlaces
     /// </summary>
     public static float TilesApart(PlanetTile a, PlanetTile b) => SameLayer(a, b) ? Find.WorldGrid.ApproxDistanceInTiles(a, b) : float.PositiveInfinity;
 
+    /// <summary>The compass word for a heading ("north-east"), by its own key each, so the language check can read them. Moved here from the
+    /// fallout's warnings in Framework 0.476.0, for the raid letter's line too.</summary>
+    public static string Compass(float heading) => FalloutPatternRule.CompassPoint(heading) switch
+    {
+        0 => "PhobosFramework_CompassNorth".Translate(),
+        1 => "PhobosFramework_CompassNorthEast".Translate(),
+        2 => "PhobosFramework_CompassEast".Translate(),
+        3 => "PhobosFramework_CompassSouthEast".Translate(),
+        4 => "PhobosFramework_CompassSouth".Translate(),
+        5 => "PhobosFramework_CompassSouthWest".Translate(),
+        6 => "PhobosFramework_CompassWest".Translate(),
+        _ => "PhobosFramework_CompassNorthWest".Translate(),
+    };
+
     /// <summary>
     /// A place in words, never empty: a settlement's name at the tile, "near" one within <see cref="NearSettlementTiles"/>, else the
     /// tile's biome, else "somewhere" for a tile no longer known.

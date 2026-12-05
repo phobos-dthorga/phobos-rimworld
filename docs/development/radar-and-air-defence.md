@@ -452,7 +452,9 @@ And by word on the plan: "involve a console for the scope itself that operators 
   not every 30 ticks while a radar runs; and once every 250 ticks while a missile or shell is in flight towards the player, so its letter
   is never missed. Cheaper than the design's cost line, with the same behaviour.
 - **The bearing comes from the faction's nearest settlement**, not from the raid's spawn spot: the spot is left to the game, so nothing of
-  the raid's own placement is chosen early (safer than resolving it, as the plan first proposed).
+  the raid's own placement is chosen early (safer than resolving it, as the plan first proposed). **Since Radio Framework 0.232.0 it comes
+  from the raid's home town** ([Location Matters: what we learn](location-matters-lessons.md), LM2), the town the raid letter names; the
+  nearest settlement stays for a raid with none.
 - **A radar of another colony** sees the part of a raid's way in that passes within its reach over flat ground [A]: the high ground is
   walked only from the colony's own radars.
 - **Our raiders' air assault** counts as an air raid (`PhobosAirAssault`), flying in at 300 m [authored], low under the horizon.
