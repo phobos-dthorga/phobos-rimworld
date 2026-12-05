@@ -284,7 +284,10 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   does, default, page and section, read from the settings classes, the window's drawing code and the English Keyed files. **Run it
   after adding, removing or relabelling a setting**; a fix to a label or tooltip goes in the Keyed file. The READMEs' settings
   tables for players stay hand-written (agent choice of 23 Nov 2026, owner to revise: the generated text is not yet plain enough
-  for a player's page). **They are held to the window, though** (kit 1.181.0, the owner's request of 5 Dec 2026): each mod's
+  for a player's page). **The modding reference's game version is generated too** (kit 1.189.0, the owner, 6 Dec 2026: "updated
+  alongside our own version numbers"): the build and expansions installed on the owner's PC, in a table marked advisory, so after a
+  game update the gate's "game version in the docs" step notes it, never failing, until `doc-tables.py --write` is run and committed.
+  **They are held to the window, though** (kit 1.181.0, the owner's request of 5 Dec 2026): each mod's
   settings table in `config/doc-tables.json` names its README in `listedIn`, and the gate fails while the README has no row
   naming a setting the window shows, by the window's label. **A new or relabelled setting gets its README row in the same
   commit**, worded as the window words it. A new mod with settings gets its own `listedIn`.

@@ -4,6 +4,7 @@
   "run": "python scripts/doc-tables.py --write",
   "factNames": "config/doc-names.json",
   "tables": [
+    {"doc": "docs/development/rimworld-modding-reference.md", "kind": "game-version", "advisory": true, "options": {"game": "rimworld"}},
     {
       "doc": "docs/development/building.md",
       "kind": "dotnet-projects",

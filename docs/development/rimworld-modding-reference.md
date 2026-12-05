@@ -19,9 +19,20 @@ their generic form. The community wiki is a community source, not Ludeon's.
 
 ## Versions
 
+**The owner's game**, as the tools last read it from the owner's PC (`python scripts/doc-tables.py --write` brings it up to date; after
+a game update the gate notes it, never failing). It runs on the Waylith engine: no Unity in its folder, and Unity's names reach
+Waylith through `UnityStubs` and `Waylith.UnityCompat` (observed 6 Dec 2026).
+
+<!-- generated: table game-version -->
+Generated from the game installed on the PC that last wrote it (its version and its own content) by `python scripts/doc-tables.py --write`: change those files, not this table.
+
+| Game | Version | Its own content |
+| --- | --- | --- |
+| RimWorld | 1.7.5028 rev893 | Anomaly, Biotech, Core, Ideology, Odyssey, Royalty |
+<!-- end generated -->
+
 | Fact | Source |
 | --- | --- |
-| The owner's game is **1.7.5028 rev893**, on the Waylith engine (no Unity in its folder; Unity's names reach Waylith through `UnityStubs` and `Waylith.UnityCompat`), with Royalty, Ideology, Biotech, Anomaly and Odyssey | Observed 6 Dec 2026 (`Version.txt`, `Data/`, the game's folder) |
 | **1.7 moves RimWorld from Unity to the Waylith Engine**, Ludeon's own engine. It is on the unstable beta branch; the main branch stays on 1.6 "for now", with no stable date given | [Ludeon, 12 Oct 2026](https://ludeon.com/blog/2026/10/announcing-the-waylith-engine-and-update-1-7/) |
 | Ludeon: "The vast majority of mods work on 1.7 without any changes from the authors"; a yellow "potentially unsupported" warning clears when an author tests and declares 1.7 | Ludeon, as above |
 | Saves load both ways: 1.6 saves on 1.7, and 1.7 saves back on 1.6 | Ludeon, as above |
