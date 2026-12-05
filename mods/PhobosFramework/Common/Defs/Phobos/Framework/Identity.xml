@@ -31,4 +31,113 @@
     <reportString>looking through TargetA's things.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+  <!--
+    Personal effects, kept only when the player asks (Framework 0.473.0; docs/development/identity-keepsakes-and-duplicates.md, KS1 to KS9): one for each
+    person, never stacked, never traded, worth nothing to a trader. Its picture is the game's novel's for now; paid art is asked for in
+    assets/phobos-framework/requests/keepsake-paid.json. Every figure and word here is agent-authored, for the owner's review.
+  -->
+  <ThingDef>
+    <defName>PhobosIdentity_Effects</defName>
+    <label>personal effects</label>
+    <description>What somebody carried: a worn wallet and a bundle of papers, with their cards in it, kept when their body was lost. Its Identity tab shows their cards as they were.\n\nGive it to somebody close to them, keep it, or send it home to their people by caravan or by transport pod.</description>
+    <thingClass>Phobos.Framework.Identity.PhobosPersonalEffects</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <rotatable>false</rotatable>
+    <pathCost>14</pathCost>
+    <stackLimit>1</stackLimit>
+    <tickerType>Never</tickerType>
+    <tradeability>None</tradeability>
+    <burnableByRecipe>false</burnableByRecipe>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <graphicData>
+      <texPath>Things/Item/Book/Novel/Novel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Mass>0.3</Mass>
+      <MarketValue>0</MarketValue>
+      <Flammability>1</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <Beauty>0</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+    <inspectorTabs>
+      <li>Phobos.Framework.Identity.ITab_PhobosIdentity</li>
+    </inspectorTabs>
+  </ThingDef>
+
+  <JobDef>
+    <defName>PhobosIdentity_TakeEffects</defName>
+    <driverClass>Phobos.Framework.Identity.JobDriver_PhobosTakeEffects</driverClass>
+    <reportString>taking TargetA.</reportString>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>PhobosIdentity_HasKeepsake</defName>
+    <thoughtClass>Phobos.Framework.Identity.Thought_PhobosKeepsake</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>5</stackLimit>
+    <stages>
+      <li>
+        <label>has something of {NAME}'s</label>
+        <description>I have {NAME}'s things now. It is something to hold on to.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Anomaly's copies (DU4, DU6, DU7), behind the setting "Duplicates notice who they are". -->
+  <ThoughtDef>
+    <defName>PhobosIdentity_OwnPapers</defName>
+    <durationDays>15</durationDays>
+    <stages>
+      <li>
+        <label>papers of my own</label>
+        <description>A name of my own, and papers that say so. I am not somebody's copy on paper any more.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosIdentity_SawMyPapers</defName>
+    <durationDays>10</durationDays>
+    <stages>
+      <li>
+        <label>saw my own papers on a monster</label>
+        <description>Its things had my name in them, my face, my birthday. All of it mine.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosIdentity_LostMyself</defName>
+    <durationDays>20</durationDays>
+    <stages>
+      <li>
+        <label>lost myself</label>
+        <description>One of us is dead. It had my memories, up to a point. I do not know what to call this.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HistoryEventDef>
+    <defName>PhobosIdentity_EffectsReturned</defName>
+    <label>sent one of theirs home</label>
+  </HistoryEventDef>
 </Defs>

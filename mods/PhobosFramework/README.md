@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.472.0, built 5 December 2026 for House D'thorga. **Partly tested in game.**
+Version 0.473.0, built 5 December 2026 for House D'thorga. **Partly tested in game.**
 
 ## Read this first (gotchas)
 
@@ -147,6 +147,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Radiation from antimatter blasts | Antigrain shells, traps, charges and warheads give a radiation dose at the flash, with no fallout. Needs D'thorga Medical's radiation model | On |
 | General | When a radioisotope generator or cell is broken | What may happen when a radioisotope generator, or a radio station with a radioisotope cell in it, is destroyed or damaged below a third of its health. **Mild**: the capsule always holds. **Realistic**: only an explosion or a fire over 1,000 °C can crack it, one time in ten. **Harsh**: breaking it always cracks it. A cracked one leaves radioactive dust and no fuel | Realistic |
 | General | Notice when a colonist keeps fetching and putting away the same thing | Tells you once, by name, when a colonist fetches the same thing and hauls it away again several times within a couple of hours: usually two orders disagree, such as their sidearms and their loadout. It never stops a job | On |
+| General | Duplicates notice who they are | With Anomaly: a copied person is glad of papers of their own, shaken to see their own papers on a hostile copy, and lost when another of them dies; with the Radio Framework, their pen pals may get letters from both. Off: none of these, though the cards still show who is the copy. Shown only with Anomaly | On |
 | General | Quicker checks of what things can do | The game takes a lock each time it finds that a thing lacks a feature it asked about, and then looks through all the thing has. This gives the same answer without the lock, and without the looking for each feature no mod builds on, for every mod's questions as well as the game's. Changes nothing in play but the time taken, and takes effect at once | On |
 | General | D'thorga sounds volume | Every D'thorga mod's sounds, from 0% (silent) to 200%; at 100% each matches a comparable game sound. Changes at once | 100% |
 | General | Most mail kept | How many letters the colony's mail keeps, in all its homes together: 250, 500, 1,000 or 2,500. At the limit the oldest read routine letter goes first; one that is unread or pinned never goes. Shown where a mod posts mail, as D'thorga Radio Framework does | 1,000 |

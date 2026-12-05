@@ -42,6 +42,52 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.473.0] - 2026-12-05 - Draft
+
+Somebody's personal effects can be kept when their body is lost, and Anomaly's copies of a person have papers that show it. Not yet
+tested in game (rows 1923 to 1932). One setting is new: **Duplicates notice who they are** (General, on). The design is
+docs/development/identity-keepsakes-and-duplicates.md.
+
+### Added
+
+- **Keep their effects, on a body** (the owner's design, 5 Dec 2026): a button on any person's body marks it, shown by a small mark
+  over it. When the body is cremated, butchered, buried or destroyed any other way, one **personal effects** item drops there and
+  then, with their cards in it. Nothing waits: the body goes as it would anyway. One for each person, ever, and only when asked for.
+- **Keep their effects, asked for in advance**: a tick box on a colonist's Identity tab, off until ticked. If they die, their
+  effects drop however their body is lost, an explosion or a fire included.
+- **A bench that keeps everyone's**: a crematorium or butcher's table has a **Keep their effects** button. Every person's body its
+  bills take drops its effects. Animals' bodies are not touched.
+- **The personal effects item**: never stacks, never traded, worth nothing. Its own Identity tab shows the cards as they were when
+  kept, the identity card muted and saying when they died. It borrows the game's novel picture until its own is made.
+- **Give them to someone**: right-click with a colonist selected. Somebody close to the dead (family, a friend, a lover, a pen pal)
+  gets **has something of NAME's**, +4 for 30 days.
+- **Send them home**, by caravan (**Return their effects** at their town) or in transport pods given as a gift. Where the colony did
+  not kill them, their people write their thanks and goodwill rises by 3, at most 10 a year from each faction. Where it did, the
+  storyteller's mood for trouble chooses how it is taken: slightly appreciated (+1), coldly (nothing) or a slap in the face (-1), at
+  most 3 either way a year from each faction. The owner's answer of 5 Dec 2026.
+- **A copy's papers are a copy** (with Anomaly): a duplicate's identity card shows the original's land and sky, mirrored, and says
+  when it was issued. A hidden fault shows as fine cracks on the picture, more as it grows (the owner's card, 5 Dec 2026).
+- **Papers of their own**: a copy's Identity tab can issue it a new name and a card of its own, with **papers of my own**, +5 for 15
+  days. It cannot be taken back.
+- **Two moods for copies**: the original sees **its own papers on a monster** (-3 for 10 days) when a hostile copy's body is looked
+  through, and the others of a set feel **lost myself** (-6 for 20 days) when one of them dies.
+- **New setting: Duplicates notice who they are** (General, on, shown only with Anomaly): the copies' moods and, with the Radio
+  Framework, their letters. Their cards show who is the copy either way.
+- **Two dev actions**: keep selected bodies' effects now, and duplicate the selected colonist.
+
+### For modders
+
+- **A card kept in personal effects keeps its plain values only**: IdentityCard.Data is not kept, so a worker's Paint must work
+  without it. A mark keeps the Def it shows the icon of, IdentityMark.Source; a mark without one is dropped.
+- **Every card can be mirrored, cracked or muted** (IdentityCard.Mirrored, Cracks, Muted); the tab does it after Paint.
+- **Duplicates.Made** is raised once for each copy of a person, the tick after, with the person copied and the copy; the Radio
+  Framework uses it. Practice.CopyAll gives one person another's hours of practice.
+
+### Save compatibility
+
+- Safe to add to a running game. The Identity record saves five more sets of ID numbers; the effects item saves its cards. Removing
+  the Framework still removes everything of ours, effects included.
+
 ## [0.472.0] - 2026-12-05 - Draft
 
 Everybody carries a row of cards on a new Identity tab, drawn like the radio's QSL cards. Not yet tested in game (rows 1913 to 1918). No setting is new. The design is docs/development/identity-cards.md.

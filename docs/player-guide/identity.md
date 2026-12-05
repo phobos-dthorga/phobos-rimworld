@@ -11,7 +11,10 @@ Framework. [Back to the guide](README.md).
   cards; you read them only after a colonist has looked through what they carry.
 - **You can look through somebody who is dead, lying hurt, a prisoner, or a guest who is not hostile.** An enemy still on their feet
   will not let anybody near.
-- **Cards are only on the tab.** Nothing is dropped, carried or stored, and nothing needs hauling.
+- **Cards are only on the tab, unless you ask to keep someone's effects.** Nothing else is ever dropped or needs hauling.
+- **Keeping effects is asked for before the body goes.** Press **Keep their effects** on the body (or tick it on a living colonist's
+  tab, or on a crematorium) first: the effects drop at the moment the body is cremated, butchered, buried or destroyed. Afterwards it
+  is too late.
 - **A colonist's callsign is now kept once earned.** It stays the same if you later leave the home it was issued at, such as when a
   gravship flies off.
 
@@ -50,6 +53,42 @@ What a reading can turn up:
   lie dead here, are your prisoner, or are hurt. A prisoner is then yours to decide about: let them go home, or ask them to stay. If
   they died, your colonist's grief comes as it always has when a friend by letter dies.
 
+## Keeping someone's effects
+
+**Only when you ask, one for each person, ever.** Nothing waits for it: the body is cremated or buried exactly as it would be anyway.
+
+| Where you ask | How |
+| --- | --- |
+| **A body** | Select it and press **Keep their effects**. A small mark shows over it. Press again to take it off |
+| **A living colonist** | Their Identity tab: tick **Keep their effects if they die**. Their effects drop however the body is lost, even blown apart |
+| **A crematorium or butcher's table** | Press **Keep their effects** on it. Every person's body its bills take drops its effects. Animals are not touched |
+
+The **personal effects** item drops beside the crematorium, the bench or the grave, or where the body was. Select it and open its
+**Identity** tab to read the cards as they were, the identity card faded and saying when they died. Then:
+
+- **Give them to someone**: select a colonist and right-click the effects. Family, a friend, a lover or a pen pal of the dead gets
+  **has something of NAME's** (+4 for 30 days). Anybody else just carries them.
+- **Send them home**: to the dead person's people, by caravan (**Return their effects** at their town) or in transport pods given as a
+  gift. They write back.
+  - **Somebody you did not kill** (a trader or visitor who died here): thanks, and +3 goodwill, at most +10 a year from each people.
+  - **Somebody you killed**: your storyteller's mood for trouble decides how it is taken: a little thanks (+1), coldly (nothing), or a
+    slap in the face (-1). At most 3 either way a year from each people.
+- **Keep them**: on a shelf, anywhere. They burn like anything else.
+
+## People who exist twice (with Anomaly)
+
+A person copied by the corrupted obelisk shows it on paper:
+
+- **A copy's identity card is a copy**: the original's land and sky, **mirrored**, and **Issued** with the day it was made.
+- **Fine cracks on a copy's card mean a hidden fault** the body does not show yet. They grow as it does.
+- **Become their own person**: on a copy's Identity tab, give them a new name. Their card is issued again, with land of its own, and
+  they have **papers of my own** (+5 for 15 days). It cannot be taken back.
+- **Moods** (setting **Duplicates notice who they are**, on): **saw my own papers on a monster** (-3) when a hostile copy's body is
+  looked through, and **lost myself** (-6) for the others when one of them dies.
+- **With D'thorga Radio Framework**: a copy remembers its hours on the air and gets **a licence and callsign of its own** at once. If
+  the original writes to pen pals, a letter asks whether the copy writes to them too.
+
 ## Removing it
 
-Removing D'thorga Radio Framework drops the stored licences harmlessly. The Identity tab itself is part of D'thorga Framework.
+Removing D'thorga Radio Framework drops the stored licences harmlessly. The Identity tab and personal effects are part of D'thorga
+Framework: removing it removes any effects lying about, as it removes everything of ours.

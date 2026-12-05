@@ -30,6 +30,20 @@ public sealed class GameComponent_PhobosPractice : GameComponent
         hours[key] = (hours.TryGetValue(key, out float value) ? value : 0f) + more;
     }
 
+    /// <summary>
+    /// Gives <paramref name="to"/> every hour <paramref name="from"/> has, of every kind, on top of its own: a copy of a person remembers what they
+    /// practised (Framework 0.473.0; docs/development/identity-keepsakes-and-duplicates.md, DU2). Returns how many kinds were copied.
+    /// </summary>
+    public int CopyAll(Pawn from, Pawn to)
+    {
+        string prefix = from.GetUniqueLoadID() + "|";
+        var found = new List<(string Kind, float Hours)>();
+        foreach (KeyValuePair<string, float> each in hours)
+            if (each.Key.StartsWith(prefix, System.StringComparison.Ordinal)) found.Add((each.Key.Substring(prefix.Length), each.Value));
+        foreach ((string kind, float more) in found) Add(to, kind, more);
+        return found.Count;
+    }
+
     public override void ExposeData()
     {
         Scribe_Collections.Look(ref hours, "PhobosPractice_Hours", LookMode.Value, LookMode.Value);
@@ -45,4 +59,7 @@ public static class Practice
     public static float Share(Pawn pawn, string kind) => (float)PracticeRule.Share(Hours(pawn, kind));
 
     public static void Add(Pawn pawn, string kind, float hours) => GameComponent_PhobosPractice.Current?.Add(pawn, kind, hours);
+
+    /// <summary>Gives <paramref name="to"/> all of <paramref name="from"/>'s hours, of every kind (a copy of a person, DU2).</summary>
+    public static int CopyAll(Pawn from, Pawn to) => GameComponent_PhobosPractice.Current?.CopyAll(from, to) ?? 0;
 }

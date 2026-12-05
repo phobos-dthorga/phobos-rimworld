@@ -47,4 +47,62 @@
   <PhobosIdentity_PenFoundDead>Among {OTHER}'s things are letters from {OURS}. {OTHER} is the one {OURS} has been writing to, and now lies dead here.</PhobosIdentity_PenFoundDead>
   <PhobosIdentity_PenFoundPrisoner>Among {OTHER}'s things are letters from {OURS}. Our prisoner is the one {OURS} has been writing to.\n\nWhat happens to {OTHER} now is yours to decide: let them go home, or ask them to stay.</PhobosIdentity_PenFoundPrisoner>
   <PhobosIdentity_PenFoundAlive>Among {OTHER}'s things are letters from {OURS}. {OTHER} is the one {OURS} has been writing to.</PhobosIdentity_PenFoundAlive>
+  <!-- Personal effects, kept only when asked for (Framework 0.473.0; docs/development/identity-keepsakes-and-duplicates.md, KS1 to KS9). -->
+  <PhobosIdentity_KeepCommand>Keep their effects</PhobosIdentity_KeepCommand>
+  <PhobosIdentity_KeepCommandDesc>When {NAME}'s body is cremated, butchered, buried or destroyed any other way, their personal effects drop where it happens, with their cards in them. Nothing waits for it: the body goes as it would anyway. Press again to take the mark off.</PhobosIdentity_KeepCommandDesc>
+  <PhobosIdentity_KeepMarkedBody>{NAME}'s effects will be kept when their body goes.</PhobosIdentity_KeepMarkedBody>
+  <PhobosIdentity_KeepMarkedLiving>{NAME}'s effects will be kept if they die, however their body is lost.</PhobosIdentity_KeepMarkedLiving>
+  <PhobosIdentity_KeepUnmarked>{NAME}'s effects will no longer be kept.</PhobosIdentity_KeepUnmarked>
+  <PhobosIdentity_KeepAlreadyKept>{NAME}'s effects were kept already. There is only ever one.</PhobosIdentity_KeepAlreadyKept>
+  <PhobosIdentity_KeepNotOurs>Only the colony's own people can ask for this while they live. For {NAME}, mark their body instead.</PhobosIdentity_KeepNotOurs>
+  <PhobosIdentity_KeepLiving>Keep their effects if they die</PhobosIdentity_KeepLiving>
+  <PhobosIdentity_KeepLivingTip>If {NAME} dies, their personal effects drop where their body is lost: cremated, buried, burnt or blown apart. Off until ticked.</PhobosIdentity_KeepLivingTip>
+  <PhobosIdentity_KeepAllCommand>Keep their effects</PhobosIdentity_KeepAllCommand>
+  <PhobosIdentity_KeepAllCommandDesc>Every person's body the bills here take drops its personal effects, as if each had been marked. Animals' bodies are not touched.</PhobosIdentity_KeepAllCommandDesc>
+  <PhobosIdentity_KeepAllNowOn>Every person's body the {BENCH}'s bills take now drops its effects.</PhobosIdentity_KeepAllNowOn>
+  <PhobosIdentity_KeepAllNowOff>The {BENCH}'s bills no longer keep anybody's effects.</PhobosIdentity_KeepAllNowOff>
+  <PhobosIdentity_KeepAllOn>Keeps the effects of every person's body it takes.</PhobosIdentity_KeepAllOn>
+  <PhobosIdentity_KeptCremated>{NAME} was cremated. Their personal effects were kept.</PhobosIdentity_KeptCremated>
+  <PhobosIdentity_KeptButchered>{NAME}'s body was butchered. Their personal effects were kept.</PhobosIdentity_KeptButchered>
+  <PhobosIdentity_KeptBuried>{NAME} was laid in a grave. Their personal effects were kept, beside it.</PhobosIdentity_KeptBuried>
+  <PhobosIdentity_KeptUsed>{NAME}'s body was used at a bench. Their personal effects were kept.</PhobosIdentity_KeptUsed>
+  <PhobosIdentity_KeptDestroyed>{NAME}'s body is gone. Their personal effects were kept.</PhobosIdentity_KeptDestroyed>
+  <PhobosIdentity_EffectsLabel>{NAME}'s effects</PhobosIdentity_EffectsLabel>
+  <PhobosIdentity_EffectsKept>Kept on {DATE}.</PhobosIdentity_EffectsKept>
+  <PhobosIdentity_EffectsOfPeople>One of {FACTION}.</PhobosIdentity_EffectsOfPeople>
+  <PhobosIdentity_EffectsGivenTo>Kept by {PAWN}.</PhobosIdentity_EffectsGivenTo>
+  <PhobosIdentity_KeptNoCards>Nothing of {NAME}'s cards is left to read.</PhobosIdentity_KeptNoCards>
+  <PhobosIdentity_GiveTo>Give {NAME}'s effects to {PAWN}</PhobosIdentity_GiveTo>
+  <PhobosIdentity_GiveUnreachable>{PAWN} cannot get to {NAME}'s effects.</PhobosIdentity_GiveUnreachable>
+  <PhobosIdentity_Given>{PAWN} now keeps {NAME}'s effects.</PhobosIdentity_Given>
+  <PhobosIdentity_GivenClose>{PAWN} now keeps {NAME}'s effects, and is glad to have something of them.</PhobosIdentity_GivenClose>
+  <PhobosIdentity_ReturnCommand>Return their effects</PhobosIdentity_ReturnCommand>
+  <PhobosIdentity_ReturnCommandDesc>Hand over the personal effects of {FACTION}'s people that this caravan carries, at {TOWN}. They will write back.</PhobosIdentity_ReturnCommandDesc>
+  <PhobosIdentity_ReturnNoneHere>None of the effects this caravan carries are of {TOWN}'s people.</PhobosIdentity_ReturnNoneHere>
+  <PhobosIdentity_ReturnNotTheirs>{NAME}'s effects are not of these people.</PhobosIdentity_ReturnNotTheirs>
+  <PhobosIdentity_ReturnNobody>There is nobody left to take {NAME}'s effects home.</PhobosIdentity_ReturnNobody>
+  <PhobosIdentity_ReturnLabel>{NAME}'s effects returned</PhobosIdentity_ReturnLabel>
+  <PhobosIdentity_ReturnThanks>{FACTION} write: "We have {NAME}'s things back, and we did not expect to. Thank you for bringing them home."</PhobosIdentity_ReturnThanks>
+  <PhobosIdentity_ReturnAppreciated>{FACTION} write: "You killed {NAME}, and then you sent us their things. We do not know what to make of that. But {NAME} will be remembered at home, and that much we owe to you."</PhobosIdentity_ReturnAppreciated>
+  <PhobosIdentity_ReturnColdly>{FACTION} write: "We have {NAME}'s things." Nothing more.</PhobosIdentity_ReturnColdly>
+  <PhobosIdentity_ReturnSlap>{FACTION} write: "You killed {NAME} and now you send us their things, as if we needed showing. We read it as gloating, and we will remember it."</PhobosIdentity_ReturnSlap>
+  <PhobosIdentity_ReturnGoodwill>Goodwill with {FACTION}: {GOODWILL}.</PhobosIdentity_ReturnGoodwill>
+  <PhobosIdentity_ReturnNoMore>Goodwill with {FACTION} is unchanged: sending effects home has moved it as far as it will this year.</PhobosIdentity_ReturnNoMore>
+
+  <!-- People who exist twice: Anomaly's copies (Framework 0.473.0, DU1 to DU7). -->
+  <PhobosIdentity_IssuedOn>Issued</PhobosIdentity_IssuedOn>
+  <PhobosIdentity_OwnButton>Become their own person</PhobosIdentity_OwnButton>
+  <PhobosIdentity_OwnTip>Give {NAME} a name of their own, and papers issued under it: their own land and sky, no longer a mirror of the original's. It cannot be taken back.</PhobosIdentity_OwnTip>
+  <PhobosIdentity_OwnTitle>Papers of {NAME}'s own</PhobosIdentity_OwnTitle>
+  <PhobosIdentity_OwnExplain>A new name, and papers issued under it today. It cannot be taken back.</PhobosIdentity_OwnExplain>
+  <PhobosIdentity_OwnFirst>First name</PhobosIdentity_OwnFirst>
+  <PhobosIdentity_OwnNick>Called</PhobosIdentity_OwnNick>
+  <PhobosIdentity_OwnLast>Last name</PhobosIdentity_OwnLast>
+  <PhobosIdentity_OwnConfirm>Issue the papers</PhobosIdentity_OwnConfirm>
+  <PhobosIdentity_OwnDone>{WAS} has papers of their own now, as {NAME}.</PhobosIdentity_OwnDone>
+  <PhobosIdentity_OwnNeedsName>Papers need a first name and a last name.</PhobosIdentity_OwnNeedsName>
+  <PhobosIdentity_OwnSameName>That is the name they share already: {NAME}. Give them one of their own.</PhobosIdentity_OwnSameName>
+  <PhobosIdentity_OwnNotCopy>{NAME} is nobody's copy, and has papers of their own already.</PhobosIdentity_OwnNotCopy>
+  <PhobosIdentity_OwnAlready>{NAME} has papers of their own already.</PhobosIdentity_OwnAlready>
+  <PhobosIdentity_OwnNotOurs>Only the colony's own living people can be issued papers.</PhobosIdentity_OwnNotOurs>
 </LanguageData>

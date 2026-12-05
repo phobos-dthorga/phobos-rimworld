@@ -21,6 +21,9 @@ Every example below is taken word for word from its files. **The example is not 
   colony's own people carry.
 - **Pictures are kept by `Key` for the whole session**, at most 48 of them. Start the key with your mod's name, and make it unique to the
   card and to anything its front shows (the person's ID number and a callsign, say), so a changed card is painted again.
+- **A card can be kept in somebody's personal effects** (Framework 0.473.0), after their body is gone, and painted again from its plain
+  fields alone: **`Data` is not kept**, so your `Paint` must work without it. A mark is kept by its `Source` Def (an `IdentityMark` with
+  `Source = someDef`, whose `Icon` it shows); a mark without one is dropped.
 - **Rename before you publish**: the `packageId` first, then the `DthorgaIdentityExample` prefix everywhere, the namespace too. Never
   change either once players have your mod in a save.
 
@@ -218,7 +221,10 @@ public override void FirstRead(Pawn pawn, Pawn? reader)
 - **Painting helpers** (namespace `Phobos.Framework.Interface`): `PaperStock.Of(tech, colour, gilt)` gives a people's paper, ink and edge;
   `CardLandscape` has `Pixels` (the usual landscape), `Tint`, `Border` and `Perforate`; `CardArtRule` (namespace `Phobos.Framework.Rules`)
   has the game-free ridges, skies, stocks and signatures they are drawn with.
-- **`Marks`**: an `IdentityMark(icon, colour, tip)` puts a small icon on the front's top right.
+- **`Marks`**: an `IdentityMark(icon, colour, tip)` puts a small icon on the front's top right. Give it `{ Source = def }` where the icon
+  is a Def's `Icon`, so it is kept with the card in somebody's personal effects.
+- **`Mirrored`, `Cracks` and `Muted`** are done to the front after `Paint`, for every kind of card: a copy's papers, a copy's hidden
+  fault, a dead person's card kept (Framework 0.473.0).
 - **`FirstRead(pawn, reader)`** is called once for each stranger, when a colonist first looks through their things (`reader`, or `null`
   from a dev action): write a log line, send a message or a letter there. Never for the colony's own. A kind with `strangersToo` set to
   `false` is never asked.
@@ -260,6 +266,10 @@ Every word a card shows comes from a Keyed file, so it can be translated:
 | `IdentityCardWorker.HomeOf(pawn, ours)` | The tile a person comes from, as the identity card draws it |
 | `CardPictures` | A small cache of pictures by key, the oldest let go, for your own windows |
 | `Correspondences.Past` | The last 100 correspondences that ended, by ID numbers and names, as the letters card reads them |
+| `Keepsakes.Marked(pawn)`, `Toggle`, `KeptAlready` | Whether a person's effects are to be kept, marking them, and whether they were (0.473.0) |
+| `PhobosPersonalEffects.Cards` | The cards kept in somebody's effects, made again from their values |
+| `Duplicates.IsCopy(pawn)`, `SetOf`, `OwnPapers`, `CopiedAt`, `Fault` | Anomaly's copies: who is one, of whom, and its hidden fault, 0 to 1 |
+| `Duplicates.Made` | Raised once for each copy of a person, the tick after: the person copied, then the copy |
 
 These are listed with the other promises on the [stability page](stability.md). Every field of every class is on the reference site:
 <https://phobos-dthorga.github.io/phobos-rimworld/>.

@@ -19,23 +19,32 @@ public class IdentityCardWorker : PhobosIdentityCardWorker
     public override void Cards(Pawn pawn, bool ours, List<IdentityCard> into)
     {
         Faction? faction = pawn.Faction;
+        // A copy's papers are a copy (DU1): painted from the original's number, mirrored, until it is issued papers of its own (DU4).
+        bool copy = Duplicates.IsCopy(pawn), own = copy && Duplicates.OwnPapers(pawn);
+        int seed = copy && !own ? Duplicates.SetOf(pawn) : pawn.thingIDNumber;
         var card = new IdentityCard
         {
-            Key = "identity:" + pawn.thingIDNumber,
+            Key = "identity:" + pawn.thingIDNumber + (own ? ":own" : ""),
             Title = Def.LabelCap,
             Headline = pawn.Name?.ToStringFull ?? pawn.LabelShortCap,
             Subline = faction?.Name ?? "PhobosIdentity_NoFaction".Translate().Resolve(),
-            Seed = pawn.thingIDNumber,
-            Tile = HomeOf(pawn, ours),
+            Seed = seed,
+            Tile = HomeOf(pawn, ours, seed),
             Tick = BornHour(pawn),
             Tech = faction?.def.techLevel ?? TechLevel.Neolithic,
             Gilt = pawn.royalty?.MostSeniorTitle != null,
             Tint = pawn.story?.favoriteColor?.color,
+            Mirrored = copy && !own,
+            // A copy's hidden fault shows in its papers before the body shows it (DU3, the owner's card of 5 Dec 2026).
+            Cracks = copy ? Duplicates.Fault(pawn) : 0f,
         };
+        if (copy) card.IssuedAt = own ? Duplicates.OwnPapersAt(pawn) : Duplicates.CopiedAt(pawn);
+        if (copy && Seen.Wants("framework.duplicate-card", pawn, own ? "own" : card.Cracks > 0f ? "cracked" : "mirrored"))
+            Seen.Note("framework.duplicate-card", pawn, card.Cracks.ToString("0.00"), own ? "own" : card.Cracks > 0f ? "cracked" : "mirrored");
         if (ModsConfig.BiotechActive && pawn.genes is { } genes && genes.XenotypeIcon is { } xenotypeIcon)
-            card.Marks.Add(new IdentityMark(xenotypeIcon, Color.white, genes.XenotypeLabelCap));
+            card.Marks.Add(new IdentityMark(xenotypeIcon, Color.white, genes.XenotypeLabelCap) { Source = genes.iconDef != null ? genes.iconDef : genes.CustomXenotype == null ? genes.Xenotype : null });
         if (ModsConfig.IdeologyActive && pawn.Ideo is { } ideo && ideo.Icon is { } ideoIcon)
-            card.Marks.Add(new IdentityMark(ideoIcon, ideo.Color, ideo.name.CapitalizeFirst()));
+            card.Marks.Add(new IdentityMark(ideoIcon, ideo.Color, ideo.name.CapitalizeFirst()) { Source = ideo.iconDef });
 
         List<IdentityLine> back = card.Back;
         back.Add(new IdentityLine("PhobosIdentity_Name".Translate(), card.Headline));
@@ -58,6 +67,7 @@ public class IdentityCardWorker : PhobosIdentityCardWorker
         if (ModsConfig.IdeologyActive && pawn.Ideo is { } belief) back.Add(new IdentityLine("PhobosIdentity_Ideology".Translate(), belief.name.CapitalizeFirst()));
         if (ModsConfig.RoyaltyActive && pawn.royalty?.MostSeniorTitle is { } title)
             back.Add(new IdentityLine("PhobosIdentity_Title".Translate(), title.def.GetLabelCapFor(pawn) + (title.faction != null ? ", " + title.faction.Name : "")));
+        if (card.IssuedAt >= 0) back.Add(new IdentityLine("PhobosIdentity_IssuedOn".Translate(), IdentityCards.DateAt(card.IssuedAt, card.Tile)));
         if (pawn.Dead) back.Add(new IdentityLine("PhobosIdentity_Died".Translate(), pawn.Corpse is { } corpse ? IdentityCards.DateAt(Find.TickManager.TicksAbs - corpse.Age, card.Tile) : "?"));
         into.Add(card);
     }
@@ -66,7 +76,10 @@ public class IdentityCardWorker : PhobosIdentityCardWorker
     /// Where somebody comes from: for the colony's own, its first home still standing (as the radio's callsigns go); for anybody else, one of their
     /// faction's settlements, the same one each time for the same person; else wherever they are.
     /// </summary>
-    public static PlanetTile HomeOf(Pawn pawn, bool ours)
+    public static PlanetTile HomeOf(Pawn pawn, bool ours) => HomeOf(pawn, ours, pawn.thingIDNumber);
+
+    /// <summary>As above, the town picked by <paramref name="seed"/>: a copy's card picks its original's (DU1).</summary>
+    public static PlanetTile HomeOf(Pawn pawn, bool ours, int seed)
     {
         if (ours)
         {
@@ -76,9 +89,15 @@ public class IdentityCardWorker : PhobosIdentityCardWorker
         else if (pawn.Faction is { } faction)
         {
             List<Settlement> towns = Find.WorldObjects.Settlements.FindAll(town => town.Faction == faction);
-            if (towns.Count > 0) return towns.OrderBy(static town => town.ID).ElementAt(Rules.CardArtRule.Pick(pawn.thingIDNumber, towns.Count)).Tile;
+            if (towns.Count > 0) return towns.OrderBy(static town => town.ID).ElementAt(Rules.CardArtRule.Pick(seed, towns.Count)).Tile;
         }
         return pawn.Corpse?.Tile ?? pawn.Tile;
+    }
+
+    /// <summary>A copy not of the colony has had its things looked through: its own people of the colony have seen their papers on it (DU6).</summary>
+    public override void FirstRead(Pawn pawn, Pawn? reader)
+    {
+        if (Duplicates.SetOf(pawn) != int.MinValue) Duplicates.SawPapers(pawn);
     }
 
     /// <summary>The hour they were born, as a tick within a day: their card's sky.</summary>

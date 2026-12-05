@@ -1,8 +1,8 @@
 # Identity: keepsakes, and people who exist twice (5 Dec 2026)
 
-**Status (5 Dec 2026):** design only; nothing is built. The owner revised the keepsake the same day: its effects drop at the act of
-cremation, with nothing held back (KS1 to KS4). A follow-up to [Identity](identity-cards.md) (ID1 to ID16, built in D'thorga
-Framework 0.472.0). Both its questions are answered by the owner (DU3 cracks; KS7 the storyteller chooses).
+**Status (5 Dec 2026):** all five slices built (D'thorga Framework 0.473.0, Radio Framework 0.229.0); **not yet tested in game**,
+rows 1923 to 1932. What differs from the design is under [As built](#as-built-5-dec-2026). A follow-up to [Identity](identity-cards.md)
+(ID1 to ID16, built in Framework 0.472.0). Both its questions are answered by the owner (DU3 cracks; KS7 the storyteller chooses).
 
 **Where it came from:** the owner, on 5 Dec 2026, asked what happens to the cards when somebody "is sent to the crematorium, or made
 into pink mist ... no longer of the corporeal realm", then: "design the keepsake idea ^ ^ But it's something that is available only
@@ -106,10 +106,11 @@ our code.
   - **Where the colony killed them** [O]: **the storyteller chooses how it is taken**, and it is almost nothing either way. One of
     three [A]: **slightly appreciated** (+1, "they will be remembered at home"), **taken coldly** (their letter only), or **a slap in the
     face** (-1, "they read it as gloating"). Their letter says which, in their own words.
-  - **How the storyteller chooses** [A]: each storyteller carries the odds of the three as data, a small extension on its Def. Ours give
-    Phoebe more of the appreciated, Randy even odds of all three, and Cassandra the middle; a storyteller from another mod with no odds
-    of its own takes Cassandra's, and its author or a patch can give it some. The faction's feeling for the colony leans it a little: a
-    hostile faction is likelier to take it badly. The odds are the agent's, for the owner to revise.
+  - **How the storyteller chooses** [A]: by what the storyteller does, never by its name (the owner's rule of 5 Dec 2026, "design for
+    any storyteller"): the Framework's `StoryMercy.Share()`, how much trouble it allows now, sets the odds (`KeepsakeRule.Receive`).
+    None allowed means never a slap; all of it, about two in five. A slap tells `StoryMercy.Note()`, as any trouble does. The faction's
+    feeling for the colony leans it a little: a hostile faction is likelier to take it badly. The odds are the agent's, for the owner
+    to revise. (This replaced a first draft that named storytellers, against that rule.)
   - **At most 3 goodwill either way a year from each faction** for these [A], so the effects of enemies never add up to a way to buy
     goodwill, nor to a way to lose it (the balance rule: no loops that create value from nothing).
 - **KS8. Keep it.** On a shelf, in a room, anywhere. Its tab stays readable for as long as it exists.
@@ -178,6 +179,34 @@ works from `duplicateOf` and the person's own ID number, both read off the perso
 | **KS-C** | KS6, KS7: give it, send it home (the mail parcel with Radio) | Framework, Radio |
 | **DU-A** | DU1, DU3, DU4, DU6, DU7: the copy's papers, its tell, its own name, the moods | Framework |
 | **DU-B** | DU2, DU5: the licence and the two letters | Radio |
+
+## As built (5 Dec 2026)
+
+Built in one piece: D'thorga Framework 0.473.0 (KS1 to KS9, DU1, DU3, DU4, DU6, DU7, the setting) and Radio Framework 0.229.0 (DU2,
+DU5). Not yet tested in game. What differs from the design above, each the agent's choice [A] unless marked:
+
+- **KS4 is a button on the bench, not a tick box on each bill.** A bill's own window has no place to add one without patching it, and one
+  button on the crematorium does what the design asked of a tick on its bill. Its bodies are noted as its job is made
+  (`JobDriver_DoBill.MakeNewToils`, the bodies in the job's queue), so a body the job takes is known as it is destroyed.
+- **"Killed by the colony" is read as hostile to it, or its prisoner, when the effects are kept** (`PhobosPersonalEffects.byColony`). The
+  game keeps no record of who killed a body; a trader killed in a fight that turned the traders hostile counts as killed by the colony.
+- **KS7 has no mail parcel.** The radio's mail carries words and data, not things, so the effects go home by caravan or by transport
+  pods given as a gift (a prefix on `FactionGiftUtility.GiveGift`), each with the same letter. The pods' other things are a gift as usual.
+- **The effects are put down at the next tick**, never while the game is destroying things; a save in that one tick would lose them.
+- **A body destroyed out on the world map with nobody carrying it** keeps its mark and makes nothing; one in a caravan pawn's inventory
+  puts the effects there.
+- **One mark for a body and a living colonist**: a set of ID numbers, so a colonist marked alive is marked as a body from the first
+  moment, with no death hook.
+- **DU1's land** comes from the original's number, and its town too (`IdentityCardWorker.HomeOf(pawn, ours, seed)`); **DU3's cracks** are
+  drawn from `CardArtRule.Cracks` at the fault's severity in tenths, so the picture is painted again ten times at most as it grows.
+- **DU2**: the copy is given all the original's hours of practice of every kind (`Practice.CopyAll`), the radio's hours on the air
+  among them, so its licence follows from the existing rule. A copy settled before this version has no `copiedAt`, and its card has no
+  **Issued** line.
+- **DU5's pen pals know the copy** as `how==twice`: four agent-authored lines, and first trust 0.3, as a visitor's.
+- **DU7 is added beside the game's own thoughts**, not in place of one: copies have no relations, so the game rarely gives one.
+- **Dev actions**: keep selected bodies' effects now, and duplicate the selected colonist (the game's own duplication).
+- **Art**: the item borrows the game's novel picture; its paid request is `assets/phobos-framework/requests/keepsake-paid.json`, waiting
+  in `config/art.json` for the owner to run.
 
 ## Open questions
 

@@ -23,17 +23,20 @@ public class ITab_PhobosIdentity : ITab
     const float HeadBand = 56f;
     const float MarkSize = 28f;
     const float LineHeight = 24f;
+    const float FootHeight = 34f;
+    /// <summary>How much colour a kept card of one who is gone loses (agent's figure, KS9).</summary>
+    const float MutedShare = 0.7f;
 
     static readonly CardPictures pictures = new();
     static Game? picturesOf;
-    static Pawn? shownFor;
+    static Thing? shownFor;
     static int chosen;
     static bool turned;
     Vector2 rowScroll, backScroll;
 
     public ITab_PhobosIdentity()
     {
-        size = new Vector2(CardWidth + 40f, 470f);
+        size = new Vector2(CardWidth + 40f, 520f);
         labelKey = "PhobosIdentity_Tab";
     }
 
@@ -48,7 +51,10 @@ public class ITab_PhobosIdentity : ITab
         _ => null,
     };
 
-    public override bool IsVisible => Person is { RaceProps.Humanlike: true };
+    /// <summary>Somebody's personal effects, selected: their cards as kept (Framework 0.473.0, KS5).</summary>
+    PhobosPersonalEffects? Effects => SelThing as PhobosPersonalEffects;
+
+    public override bool IsVisible => Effects != null || Person is { RaceProps.Humanlike: true };
 
     protected override void FillTab()
     {
@@ -60,14 +66,17 @@ public class ITab_PhobosIdentity : ITab
                 pictures.Clear();
                 picturesOf = Current.Game;
             }
-            if (Person is not { } person) return;
-            if (person != shownFor)
+            Thing? shown = (Thing?)Effects ?? Person;
+            if (shown == null) return;
+            if (shown != shownFor)
             {
-                shownFor = person;
+                shownFor = shown;
                 chosen = 0;
                 turned = false;
             }
-            Draw(new Rect(0f, 0f, size.x, size.y).ContractedBy(14f), person);
+            Rect rect = new Rect(0f, 0f, size.x, size.y).ContractedBy(14f);
+            if (Effects is { } effects) DrawKept(rect, effects);
+            else if (Person is { } person) Draw(rect, person);
         }
         catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
     }
@@ -85,6 +94,52 @@ public class ITab_PhobosIdentity : ITab
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ColoredText.SubtleGrayColor)) Widgets.Label(rect, "PhobosIdentity_NoCards".Translate(person.LabelShort.Named("NAME")));
             return;
         }
+        DrawCards(new Rect(rect.x, rect.y, rect.width, rect.height - FootHeight), cards);
+        DrawFoot(new Rect(rect.x, rect.yMax - FootHeight + 4f, rect.width, FootHeight - 4f), person);
+    }
+
+    /// <summary>Somebody's personal effects (KS5, KS9): their cards as kept, and when and how they were kept.</summary>
+    void DrawKept(Rect rect, PhobosPersonalEffects effects)
+    {
+        IReadOnlyList<IdentityCard> cards = effects.Cards;
+        if (cards.Count == 0)
+        {
+            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ColoredText.SubtleGrayColor)) Widgets.Label(rect, "PhobosIdentity_KeptNoCards".Translate(effects.PersonName.Named("NAME")));
+            return;
+        }
+        DrawCards(new Rect(rect.x, rect.y, rect.width, rect.height - FootHeight), cards);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, ColoredText.SubtleGrayColor))
+            Widgets.Label(new Rect(rect.x, rect.yMax - FootHeight + 4f, rect.width, FootHeight), effects.GetInspectString());
+        if (Seen.Wants("framework.keepsake-tab", null, cards.Count > 0 ? "cards" : "none")) Seen.Note("framework.keepsake-tab", null, effects.PersonName, "cards");
+    }
+
+    /// <summary>
+    /// Under a colonist's cards, what may be asked of them: to keep their effects should they die (KS3), and for a copy, papers of its own (DU4).
+    /// Presentation only: each asks <see cref="Keepsakes"/> or <see cref="Duplicates"/>.
+    /// </summary>
+    static void DrawFoot(Rect rect, Pawn person)
+    {
+        if (person.Dead || !IdentityCards.Ours(person)) return;
+        float right = rect.xMax;
+        if (Duplicates.IsCopy(person) && !Duplicates.OwnPapers(person))
+        {
+            var button = new Rect(right - 220f, rect.y, 220f, 28f);
+            AcceptanceReport may = Duplicates.MayBecomeOwn(person);
+            if (Widgets.ButtonText(button, "      " + "PhobosIdentity_OwnButton".Translate(), active: may.Accepted))
+                Find.WindowStack.Add(new Dialog_PhobosOwnPapers(person));
+            GUI.DrawTexture(new Rect(button.x + 6f, button.y + 4f, 20f, 20f), IdentityTextures.Rename);
+            TooltipHandler.TipRegion(button, may.Accepted ? "PhobosIdentity_OwnTip".Translate(person.LabelShort.Named("NAME")).Resolve() : may.Reason);
+            right = button.x - 10f;
+        }
+        bool on = Keepsakes.Marked(person), was = on;
+        var box = new Rect(rect.x, rect.y + 2f, right - rect.x, 24f);
+        Widgets.CheckboxLabeled(box, "PhobosIdentity_KeepLiving".Translate(), ref on, disabled: !Keepsakes.MayMark(person).Accepted);
+        TooltipHandler.TipRegion(box, "PhobosIdentity_KeepLivingTip".Translate(person.LabelShort.Named("NAME")));
+        if (on != was) Keepsakes.Toggle(person);
+    }
+
+    void DrawCards(Rect rect, IReadOnlyList<IdentityCard> cards)
+    {
         if (chosen >= cards.Count) chosen = 0;
 
         // The row of cards, small; the chosen one marked.
@@ -206,8 +261,11 @@ public class ITab_PhobosIdentity : ITab
         Widgets.EndScrollView();
     }
 
-    /// <summary>A card's front, painted by its worker the first time and kept; a plain card where the worker cannot paint it.</summary>
-    static Texture2D Picture(IdentityCard card) => pictures.Get(card.Key, () =>
+    /// <summary>
+    /// A card's front, painted by its worker the first time and kept; a plain card where the worker cannot paint it. Then, for every kind, what the
+    /// card itself asks (0.473.0): turned over for a copy (DU1), cracked by a hidden fault (DU3), muted for one who is gone (KS9).
+    /// </summary>
+    static Texture2D Picture(IdentityCard card) => pictures.Get(card.Key + (card.Mirrored ? "|m" : "") + (card.Muted ? "|q" : "") + (card.Cracks > 0f ? "|c" + Mathf.RoundToInt(card.Cracks * 10f) : ""), () =>
     {
         PhobosIdentityCardDef kind = card.Def;
         Color[]? pixels = OthersCode.Ask<Color[]?>(kind, () => kind.Worker.Paint(card), null);
@@ -216,6 +274,9 @@ public class ITab_PhobosIdentity : ITab
             pixels = new Color[CardLandscape.Width * CardLandscape.Height];
             for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color(0.3f, 0.3f, 0.32f);
         }
+        if (card.Mirrored) CardLandscape.Mirror(pixels);
+        if (card.Cracks > 0f) CardLandscape.Crack(pixels, card.Seed, Mathf.RoundToInt(card.Cracks * 10f) / 10f);
+        if (card.Muted) CardLandscape.Mute(pixels, MutedShare);
         return CardLandscape.Texture(pixels);
     });
 }

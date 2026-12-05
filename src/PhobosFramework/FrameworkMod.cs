@@ -27,6 +27,9 @@ public class FrameworkSettings : ModSettings
     /// <summary>Tell the player when a colonist keeps fetching and putting away the same thing (Work/LoopWatch; the owner's choice of 21 Nov
     /// 2026, "notice and tell"; on by default, agent default).</summary>
     public bool noticePickUpLoops = true;
+    /// <summary>Anomaly's duplicates have moods about who they are, and their pen pals a letter (Framework 0.473.0; docs/development/identity-keepsakes-and-duplicates.md,
+    /// DU4 to DU7, DU5 with the Radio Framework). On by default, agent default under the risk rule: each is one person's mood, seen as it comes.</summary>
+    public bool duplicatesNotice = true;
     /// <summary>Every D'thorga sound's volume, from none to twice as loud (Sounds/PhobosSoundVolume; AGENTS.md's volume setting; agent default 1).</summary>
     public float soundVolume = 1f;
     /// <summary>Whether the vehicle systems' sounds (a tyre bursting, a knock, the warning chime) also play on other mods' vehicles running them
@@ -169,6 +172,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref billPartsSource, "PhobosFramework_BillPartsSource", Bills.BillPartsSource.OthersWhereInstalled);
         Scribe_Values.Look(ref writeColonyMoodFile, "PhobosFramework_WriteColonyMoodFile", true);
         Scribe_Values.Look(ref noticePickUpLoops, "PhobosFramework_NoticePickUpLoops", true);
+        Scribe_Values.Look(ref duplicatesNotice, "PhobosFramework_DuplicatesNotice", true);
         Scribe_Values.Look(ref gasSourceMode, "PhobosFramework_GasSourceMode", GasSourceMode.Automatic);
         Scribe_Values.Look(ref showGasOverlay, "PhobosFramework_ShowGasOverlay", false);
         Scribe_Values.Look(ref writePatchedDefsOnce, "PhobosFramework_WritePatchedDefsOnce", false);
@@ -229,7 +233,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.472.0";
+    public const string ModVersion = "0.473.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -549,6 +553,9 @@ public class FrameworkMod : SettingsBookMod
         list.Section("PhobosFramework_SectionColonists".Translate());
         list.Check("PhobosFramework_SettingNoticePickUpLoops".Translate(), ref s.noticePickUpLoops, Defaults.noticePickUpLoops,
             "PhobosFramework_SettingNoticePickUpLoopsDesc".Translate(Rules.LoopWatchRule.TurnsForLoop.Named("TURNS")));
+        if (ModsConfig.AnomalyActive)
+            list.Check("PhobosFramework_SettingDuplicatesNotice".Translate(), ref s.duplicatesNotice, Defaults.duplicatesNotice,
+                "PhobosFramework_SettingDuplicatesNoticeDesc".Translate());
 
         list.Section("PhobosFramework_SectionPerformance".Translate());
         if (list.Check("PhobosFramework_SettingQuickCompLookups".Translate(), ref s.quickCompLookups, Defaults.quickCompLookups,

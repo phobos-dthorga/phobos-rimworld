@@ -57,6 +57,8 @@
   <PhobosFramework_SectionColonists>Colonists</PhobosFramework_SectionColonists>
   <PhobosFramework_SettingNoticePickUpLoops>Notice when a colonist keeps fetching and putting away the same thing</PhobosFramework_SettingNoticePickUpLoops>
   <PhobosFramework_SettingNoticePickUpLoopsDesc>On (the default): when a colonist fetches the same thing and hauls it away again {TURNS} times within a couple of hours, you are told once, by name, then not again for a day. It is usually two orders that disagree, such as a colonist's sidearms and what their loadout lets them carry. It only tells: it never stops a job.</PhobosFramework_SettingNoticePickUpLoopsDesc>
+  <PhobosFramework_SettingDuplicatesNotice>Duplicates notice who they are</PhobosFramework_SettingDuplicatesNotice>
+  <PhobosFramework_SettingDuplicatesNoticeDesc>On (the default): with Anomaly, a copied person has moods about who they are: glad of papers of their own, shaken to see their own papers on a hostile copy, and lost when another of them dies. With the Radio Framework, their pen pals may get letters from both of them. Off: none of these. Their cards still show who is the copy either way.</PhobosFramework_SettingDuplicatesNoticeDesc>
   <PhobosFramework_SectionFields>Fields</PhobosFramework_SectionFields>
   <PhobosFramework_SectionRadiation>Radiation</PhobosFramework_SectionRadiation>
   <PhobosFramework_RadiationNeedsModel>These need D'thorga Medical's radiation model, which is not on: until it is, these weapons and the dust of a broken capsule give no dose.</PhobosFramework_RadiationNeedsModel>

@@ -35,7 +35,7 @@ public static class IdentityCards
 
     static IReadOnlyList<PhobosIdentityCardDef> Kinds => kinds ??= DefDatabase<PhobosIdentityCardDef>.AllDefsListForReading.OrderBy(static def => def.order).ToList();
 
-    static GameComponent_PhobosIdentity? Kept => Current.Game?.GetComponent<GameComponent_PhobosIdentity>();
+    internal static GameComponent_PhobosIdentity? Kept => Current.Game?.GetComponent<GameComponent_PhobosIdentity>();
 
     /// <summary>Whether this person is the colony's own: a colonist, a slave, or one of them now dead.</summary>
     public static bool Ours(Pawn pawn) => pawn.Faction == Faction.OfPlayer;
@@ -96,14 +96,18 @@ public static class IdentityCards
     /// <paramref name="reader"/> has looked through this stranger's things: their cards may be read from now on, and each kind of card says what
     /// it makes of them, once (ID13, ID14). Said in a message.
     /// </summary>
-    public static void Search(Pawn pawn, Pawn? reader)
+    public static void Search(Pawn pawn, Pawn? reader) => Search(pawn, reader, quiet: false);
+
+    /// <summary>As <see cref="Search(Pawn, Pawn)"/>; <paramref name="quiet"/> says nothing of the reading itself, as when a stranger's effects are kept
+    /// (Framework 0.473.0, KS2), though each kind still says what it makes of them.</summary>
+    internal static void Search(Pawn pawn, Pawn? reader, bool quiet)
     {
         if (Kept is not { } kept || Ours(pawn) || !kept.searched.Add(pawn.thingIDNumber)) return;
         Changed();
         foreach (PhobosIdentityCardDef kind in Kinds)
             if (kind.strangersToo && !OthersCode.Rests(kind)) OthersCode.Run(kind, () => kind.Worker.FirstRead(pawn, reader));
         int count = For(pawn).Count;
-        Messages.Message("PhobosIdentity_Read".Translate((reader?.LabelShort ?? "?").Named("READER"), pawn.LabelShort.Named("NAME"), count.Named("COUNT")),
+        if (!quiet) Messages.Message("PhobosIdentity_Read".Translate((reader?.LabelShort ?? "?").Named("READER"), pawn.LabelShort.Named("NAME"), count.Named("COUNT")),
             Spot(pawn) is { Spawned: true } spot ? new LookTargets(spot) : LookTargets.Invalid, MessageTypeDefOf.NeutralEvent, historical: false);
         if (Seen.Wants("framework.identity-searched", pawn, pawn.Dead ? "dead" : pawn.IsPrisonerOfColony ? "prisoner" : "alive"))
             Seen.Note("framework.identity-searched", pawn, count + " cards", pawn.Dead ? "dead" : pawn.IsPrisonerOfColony ? "prisoner" : "alive");
@@ -178,17 +182,50 @@ public static class IdentityCards
     }
 }
 
-/// <summary>Whose things the colony has looked through (Framework 0.472.0, ID12), by their ID numbers; saved with the game.</summary>
+/// <summary>
+/// What the Identity cards keep with the game, all by ID numbers, never a reference to a person: whose things the colony has looked through
+/// (Framework 0.472.0, ID12); whose effects are to be kept, and whose have been (0.473.0, KS1 to KS3); when each copy of a person was made, and who
+/// has papers of their own (DU1, DU4); and how much goodwill sending effects home has moved with each faction this year (KS7).
+/// <para>Cost: <see cref="GameComponentTick"/> returns at once unless effects wait to be put down or a copy was just made, each for one tick.</para>
+/// </summary>
 public sealed class GameComponent_PhobosIdentity : GameComponent
 {
     internal HashSet<int> searched = new();
+    internal HashSet<int> marked = new();
+    internal HashSet<int> kept = new();
+    internal Dictionary<int, long> copiedAt = new();
+    internal Dictionary<int, long> ownPapers = new();
+    internal Dictionary<string, int> returned = new();
+
+    // Not saved: each lasts a tick, or the length of a bill's job (made again when a loaded job's toils are).
+    internal readonly List<(Thing Item, Map Map, IntVec3 At)> drops = new();
+    internal readonly List<(Pawn Original, Pawn Copy)> copies = new();
+    internal readonly Dictionary<int, (string How, bool Keep)> billBodies = new();
 
     public GameComponent_PhobosIdentity(Game game) => IdentityCards.Clear();
+
+    public override void GameComponentTick()
+    {
+        if (drops.Count == 0 && copies.Count == 0) return;
+        Keepsakes.PutDown(this);
+        Duplicates.Settle(this);
+    }
 
     public override void ExposeData()
     {
         Scribe_Collections.Look(ref searched, "PhobosIdentitySearched", LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) searched ??= new HashSet<int>();
+        Scribe_Collections.Look(ref marked, "PhobosIdentityKeepMarked", LookMode.Value);
+        Scribe_Collections.Look(ref kept, "PhobosIdentityKept", LookMode.Value);
+        Scribe_Collections.Look(ref copiedAt, "PhobosIdentityCopiedAt", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref ownPapers, "PhobosIdentityOwnPapers", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref returned, "PhobosIdentityReturned", LookMode.Value, LookMode.Value);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        searched ??= new HashSet<int>();
+        marked ??= new HashSet<int>();
+        kept ??= new HashSet<int>();
+        copiedAt ??= new Dictionary<int, long>();
+        ownPapers ??= new Dictionary<int, long>();
+        returned ??= new Dictionary<string, int>();
     }
 }
 
@@ -198,6 +235,13 @@ public static class IdentityDefOf
     public static JobDef PhobosIdentity_ReadCards = null!;
     public static PhobosIdentityCardDef PhobosIdentity_Card = null!;
     public static PhobosIdentityCardDef PhobosIdentity_Letters = null!;
+    public static ThingDef PhobosIdentity_Effects = null!;
+    public static JobDef PhobosIdentity_TakeEffects = null!;
+    public static ThoughtDef PhobosIdentity_HasKeepsake = null!;
+    public static ThoughtDef PhobosIdentity_OwnPapers = null!;
+    public static ThoughtDef PhobosIdentity_SawMyPapers = null!;
+    public static ThoughtDef PhobosIdentity_LostMyself = null!;
+    public static HistoryEventDef PhobosIdentity_EffectsReturned = null!;
 
     static IdentityDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(IdentityDefOf));
 }

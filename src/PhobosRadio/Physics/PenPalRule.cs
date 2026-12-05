@@ -162,7 +162,8 @@ public static class PenPalRule
         "partner" => 0.9f,
         "family" => 0.6f,
         "radio" => radioStage switch { 2 => 0.6f, 1 => 0.3f, _ => 0.1f },
-        "visitor" or "ours" => 0.3f,
+        // A copy of somebody they write to already (Radio 0.229.0, DU5): they know the hand, if not the person.
+        "visitor" or "ours" or "twice" => 0.3f,
         "healed" or "freed" => 0.15f,
         _ => 0f,
     };

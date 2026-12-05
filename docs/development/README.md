@@ -48,7 +48,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [A setup wizard on first load](first-load-setup-wizard.md) (9 Nov 2026): introduces our mods and sets them up. Built 28 Nov (Framework 0.362.0); untested.
 - [Alternate looks](alternate-looks.md) (19 Nov 2026): good unused pictures as choosable looks; skins and customisation. Record only.
 - [Identity](identity-cards.md) (5 Dec 2026): a tab of cards for every person, strangers too, drawn like QSL cards; ID1 to ID16. Built, not yet tested in game.
-- [Identity: keepsakes and duplicates](identity-keepsakes-and-duplicates.md) (5 Dec 2026): effects kept on request; Anomaly's duplicates. Design only.
+- [Identity: keepsakes and duplicates](identity-keepsakes-and-duplicates.md) (5 Dec 2026): effects kept on request; Anomaly's duplicates. All built, untested.
 
 ## Vehicles
 
@@ -244,7 +244,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Dispatches](faction-dispatches.md) (5 Dec 2026): help from other factions, and dangers on its way; FD1 to FD24. All built, untested.
 - [A living region](living-region.md) (4 Dec 2026): towns' own radios, air traffic, crossfire, the storyteller. Slices 1, 2, 4 built, untested.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
-- [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short call menus, a calls window; MC1 to MC16. Design only.
+- [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short call menus, a calls window; MC1-MC16. MC1-MC5 built, untested.
 
 ## Art and sound
 

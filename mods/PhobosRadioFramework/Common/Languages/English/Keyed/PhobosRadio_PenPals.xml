@@ -76,4 +76,13 @@
   <PhobosRadio_MailBusyNormalDesc>2 friends for each person, 3 for a sociable one, 40 in all.</PhobosRadio_MailBusyNormalDesc>
   <PhobosRadio_MailBusyLively>Lively</PhobosRadio_MailBusyLively>
   <PhobosRadio_MailBusyLivelyDesc>About twice as many: 4 friends for each person, 6 for a sociable one, 80 in all.</PhobosRadio_MailBusyLivelyDesc>
+  <!-- A copied person (Radio 0.229.0; docs/development/identity-keepsakes-and-duplicates.md, DU2 and DU5). -->
+  <PhobosRadioDup_Licensed>{NAME} remembers every hour on the air, and is licensed at once, under a callsign of their own: {CALLSIGN}.</PhobosRadioDup_Licensed>
+  <PhobosRadioDup_TwoHandsLabel>Two letters in the same hand</PhobosRadioDup_TwoHandsLabel>
+  <PhobosRadioDup_TwoHandsText>{ORIGINAL} writes to {PALS} by letter. {NAME}, the copy, remembers every one of those letters, and would write to them too.
+
+If {NAME} writes, they will each have two letters in the same hand, and will be puzzled at first. Or the letters can be left to {ORIGINAL}.</PhobosRadioDup_TwoHandsText>
+  <PhobosRadioDup_TwoHandsWrite>Let {NAME} write to them too</PhobosRadioDup_TwoHandsWrite>
+  <PhobosRadioDup_TwoHandsLeave>Leave the letters to {ORIGINAL}</PhobosRadioDup_TwoHandsLeave>
+  <PhobosRadioDup_WritesToo>{NAME} has begun writing to {COUNT} of the original's pen pals.</PhobosRadioDup_WritesToo>
 </LanguageData>

@@ -86,7 +86,14 @@ public class PhobosIdentityCardWorker
 public readonly record struct IdentityLine(string Label, string Value);
 
 /// <summary>A mark on a card's front: an icon, its colour, and what the mouse over it says (a xenotype, an ideology, a title).</summary>
-public readonly record struct IdentityMark(Texture2D Icon, Color Colour, string Tip);
+public readonly record struct IdentityMark(Texture2D Icon, Color Colour, string Tip)
+{
+    /// <summary>
+    /// The Def whose <c>Icon</c> it shows, where it has one (Framework 0.473.0, KS5): a card kept in somebody's personal effects keeps its marks by
+    /// this Def, and drops a mark without one.
+    /// </summary>
+    public Def? Source { get; init; }
+}
 
 /// <summary>
 /// One card in somebody's Identity tab (Framework 0.472.0): what its front shows and what its back says. Made fresh each time the tab's cards are
@@ -119,6 +126,17 @@ public sealed class IdentityCard
     public long IssuedAt = -1;
     public readonly List<IdentityMark> Marks = new();
     public readonly List<IdentityLine> Back = new();
-    /// <summary>Whatever its worker wants again when it paints the front.</summary>
+    /// <summary>
+    /// Whatever its worker wants again when it paints the front. Never kept in somebody's personal effects (Framework 0.473.0, KS5): a worker's
+    /// <see cref="PhobosIdentityCardWorker.Paint"/> must work without it.
+    /// </summary>
     public object? Data;
+    /// <summary>
+    /// Done to the front after its worker paints it, by the tab, for every kind of card (Framework 0.473.0; docs/development/identity-keepsakes-and-duplicates.md):
+    /// turned over left to right (a copy's papers, DU1), fine cracks from 0 to 1 (a copy's hidden fault, DU3), and the colour taken out (a dead
+    /// person's card kept, KS9).
+    /// </summary>
+    public bool Mirrored;
+    public float Cracks;
+    public bool Muted;
 }

@@ -35,6 +35,8 @@
         <li>ourfirst(how==partner)->My [reader], it is [writer]. They have a radio here that takes letters. I had pen and paper before the operator had finished the sentence.</li>
         <li>ourfirst(how==ours)->Dear [reader], it is [writer]. It is far too quiet at [place] since we went our two ways, so I shall bother you by mail.</li>
         <li>ourfirst(how==ours)->[reader], do they feed you over there? This is [writer], at [place]. Somebody has to ask.</li>
+        <li>ourfirst(how==twice)->Dear [reader], you will have had a letter from [writer] already this month, and here is another, in the same hand. I can explain. I cannot explain it well. I am [writer] too.</li>
+        <li>ourfirst(how==twice)->[reader], it is [writer]. Not the one you know: the other one. We remember the same letters, up to a point, and then we do not.</li>
 
         <!-- ===== The first letter, by somebody out there: always an answer ===== -->
         <li>theirfirst(how==stranger)->Dear [reader], you wrote! I had put up that notice so long ago that I had stopped looking. I am [writer]. You have my full attention, and half of [place] behind me, reading along.</li>
@@ -47,6 +49,8 @@
         <li>theirfirst(how==family)->[reader], we read it aloud at [place], and then I read it again by myself, quietly. You are well. You are well!</li>
         <li>theirfirst(how==partner)->My [reader], I knew the hand before I had it unfolded. I had to go outside with it.</li>
         <li>theirfirst(how==ours)->[reader], we are all still here, in case you wondered. And it is good to have it in your own hand.</li>
+        <li>theirfirst(how==twice)->[reader], I have two letters on my table, and one hand wrote both. I read them side by side for an hour. Whoever you are, you remember what I wrote to you, so I shall write back.</li>
+        <li>theirfirst(how==twice)->Dear [reader], I thought somebody was playing a joke on me. Then you told me the thing only you could know. I do not understand it, but I will answer.</li>
 
         <!-- ===== Later greetings ===== -->
         <li>greeting(love!=Sweethearts,stage==0)->Dear [reader],</li>

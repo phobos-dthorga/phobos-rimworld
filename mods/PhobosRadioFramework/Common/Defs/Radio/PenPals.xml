@@ -426,4 +426,9 @@ It costs no goodwill. It needs a radio that carries mail. What each person may d
       <li>Sight</li>
     </requiredCapacities>
   </JoyGiverDef>
+  <!-- A copied colonist may write to the original's pen pals too (Radio 0.229.0; docs/development/identity-keepsakes-and-duplicates.md, DU5). -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_TwoHands</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosTwoHands</letterClass>
+  </LetterDef>
 </Defs>

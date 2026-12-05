@@ -49,6 +49,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.229.0] - 2026-12-05 - Draft
+
+With D'thorga Framework 0.473.0 and Anomaly: a copied colonist gets a radio licence of its own, and may write to the original's pen
+pals. Not yet tested in game (row 1932). No setting is new; the letters follow the Framework's **Duplicates notice who they are**.
+The design is docs/development/identity-keepsakes-and-duplicates.md (DU2, DU5).
+
+### Added
+
+- **A copy is licensed at once, under a callsign of its own** (DU2): it remembers every hour on the air, so the existing rule issues it
+  a licence, with a line in the radio log. A callsign belongs to one person; the QSL cards earned before stay with the original.
+- **Two letters in the same hand** (DU5): where the original writes to pen pals, a letter asks whether the copy writes to them too, or
+  leaves the letters to the original. A pen pal who gets both is puzzled at first: four new first lines, agent-authored, for the
+  owner's review.
+
+### Save compatibility
+
+- Safe to add to a running game. The letter is saved until it is answered.
+
 ## [0.228.0] - 2026-12-05 - Draft
 
 A radio licence on the Identity tab, and a colonist's callsign that no longer changes. Not yet tested in game (rows 1917 to 1921). No setting is new. It needs D'thorga Framework 0.472.0.

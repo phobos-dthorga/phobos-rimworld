@@ -130,7 +130,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 24 | 4 | 1 | 0 |
+| `PhobosFramework` | 32 | 4 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 127 | 18 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
@@ -158,7 +158,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-249 patched methods named in attributes, 36 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+257 patched methods named in attributes, 36 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -209,27 +209,35 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 24 patched methods, 4 by name</summary>
+<details><summary><code>PhobosFramework</code>: 32 patched methods, 4 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
 | `BackCompatibility.GetBackCompatibleType` | postfix | `Persistence/ClassFamilies.cs` |
 | `Bill_Medical.ShouldDoNow` | postfix | `Health/SurgeryBars.cs` |
 | `Building_Door.GetInspectString` | postfix | `Gases/BadAirPatches.cs` |
+| `Building_Grave.TryAcceptThing` | postfix | `Identity/IdentityPatches.cs` |
 | `CompExplosive.Detonate` | prefix | `Health/RadiationBurstPatches.cs` |
+| `Corpse.Destroy` | prefix | `Identity/IdentityPatches.cs` |
+| `Corpse.DynamicDrawPhaseAt` | postfix | `Identity/IdentityPatches.cs` |
 | `DesignationCategoryDef.ResolvedAllowedDesignators (getter)` | postfix | `UI/ArchitectSubTabs.cs` |
 | `Dialog_Trade.SetupPlayerCaravanVariables` | prefix | `Trade/RemoteTrader.cs` |
 | `FactionDialogMaker.FactionDialogFor` | postfix | `Dispatches/DispatchConsole.cs` |
+| `FactionGiftUtility.GiveGift` | prefix | `Identity/IdentityPatches.cs` |
 | `FireUtility.GetEffectiveVacuumForFire` | postfix | `Gases/BadAirPatches.cs` |
+| `GameComponent_PawnDuplicator.Duplicate` | postfix | `Identity/IdentityPatches.cs` |
 | `GravshipUtility.PreLaunchConfirmation` | postfix | `Dispatches/GravshipLaunchNotes.cs` |
+| `JobDriver_DoBill.MakeNewToils` | postfix | `Identity/IdentityPatches.cs` |
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
 | `MusicManagerPlay.ChooseNextSong` | prefix | `Sounds/SongChoiceGuard.cs` |
 | `Pawn_ApparelTracker.Wear` | prefix | `Items/StackedApparel.cs` |
+| `Pawn_DuplicateTracker.Notify_PawnKilled` | prefix | `Identity/IdentityPatches.cs` |
 | `Pawn_JobTracker.StartJob` | postfix | `Work/LoopWatch.cs` |
 | `Plant.MakeLeafless` | prefix, postfix | `Mail/CropNews.cs` |
 | `PlaySettings.DoPlaySettingsGlobalControls` | postfix | `Health/FalloutOverlay.cs` |
 | `Projectile_Explosive.Explode` | prefix | `Health/RadiationBurstPatches.cs` |
 | `Region.DangerFor` | postfix | `Gases/BadAirPatches.cs` |
+| `Settlement.GetCaravanGizmos` | postfix | `Identity/IdentityPatches.cs` |
 | `SkillRecord.Learn` | prefix | `Skills/LearnWhileHelped.cs` |
 | `StoryState.Notify_IncidentFired` | postfix | `Incidents/StoryMercy.cs` |
 | `Storyteller.TryFire` | prefix, finalizer | `Incidents/RaidHolds.cs` |

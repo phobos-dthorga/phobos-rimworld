@@ -158,6 +158,32 @@ public static class CardLandscape
                 if (x < thick || y < thick || x >= width - thick || y >= height - thick) pixels[y * width + x] = edge;
     }
 
+    /// <summary>Turns the picture over left to right, as a copy's card is (Framework 0.473.0, DU1).</summary>
+    public static void Mirror(Color[] pixels, int width = Width, int height = Height)
+    {
+        for (int y = 0; y < height; y++)
+            for (int x = 0, row = y * width; x < width / 2; x++)
+                (pixels[row + x], pixels[row + width - 1 - x]) = (pixels[row + width - 1 - x], pixels[row + x]);
+    }
+
+    /// <summary>Fine dark cracks across the picture (<see cref="CardArtRule.Cracks"/>), more as <paramref name="amount"/> grows to 1 (DU3).</summary>
+    public static void Crack(Color[] pixels, int seed, float amount, int width = Width, int height = Height)
+    {
+        foreach ((int x, int y) in CardArtRule.Cracks(seed, amount, width, height))
+            pixels[y * width + x] = Color.Lerp(pixels[y * width + x], new Color(0.05f, 0.04f, 0.04f), 0.75f);
+    }
+
+    /// <summary>Takes the colour out of the picture by <paramref name="share"/> and fades it a little: a dead person's card, kept (KS9).</summary>
+    public static void Mute(Color[] pixels, float share)
+    {
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            Color c = pixels[i];
+            float grey = c.r * 0.3f + c.g * 0.59f + c.b * 0.11f;
+            pixels[i] = Color.Lerp(c, new Color(grey * 0.9f + 0.05f, grey * 0.88f + 0.05f, grey * 0.84f + 0.04f), share);
+        }
+    }
+
     static void Disc(Color[] pixels, int cx, int cy, int r, Color colour)
     {
         for (int y = -r; y <= r; y++)

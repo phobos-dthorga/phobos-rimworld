@@ -131,6 +131,44 @@ public static class CardArtRule
         return along * along + across * across <= r * r;
     }
 
+    /// <summary>
+    /// Fine cracks across a card's picture (Framework 0.473.0; docs/development/identity-keepsakes-and-duplicates.md, DU3): the pixels of a few thin
+    /// lines that wander in from the edges, seeded, so the same card cracks the same way. None at <paramref name="amount"/> 0; more and longer
+    /// cracks as it grows to 1. Every point lies on the picture.
+    /// </summary>
+    public static List<(int X, int Y)> Cracks(int seed, double amount, int width, int height)
+    {
+        var points = new List<(int X, int Y)>();
+        if (!(amount > 0) || width <= 0 || height <= 0) return points;
+        amount = Math.Min(1.0, amount);
+        int cracks = 1 + (int)(amount * 4);
+        int steps = (int)(Math.Max(width, height) * (0.15 + 0.5 * amount));
+        uint s = Mix((uint)seed ^ 0x2545F491u);
+        for (int c = 0; c < cracks; c++)
+        {
+            // Each crack starts on an edge and heads inward, turning a little at each step.
+            s = Mix(s + (uint)c + 1u);
+            double x, y, heading;
+            switch (s % 4)
+            {
+                case 0: (x, y, heading) = (s / 7 % (uint)width, 0, Math.PI / 2); break;
+                case 1: (x, y, heading) = (s / 7 % (uint)width, height - 1, -Math.PI / 2); break;
+                case 2: (x, y, heading) = (0, s / 7 % (uint)height, 0); break;
+                default: (x, y, heading) = (width - 1, s / 7 % (uint)height, Math.PI); break;
+            }
+            for (int i = 0; i < steps; i++)
+            {
+                s = Mix(s);
+                heading += (s % 1000 / 1000.0 - 0.5) * 0.9;
+                x += Math.Cos(heading);
+                y += Math.Sin(heading);
+                if (x < 0 || y < 0 || x >= width || y >= height) break;
+                points.Add(((int)x, (int)y));
+            }
+        }
+        return points;
+    }
+
     static bool Has(string text, params string[] words)
     {
         foreach (string w in words)
