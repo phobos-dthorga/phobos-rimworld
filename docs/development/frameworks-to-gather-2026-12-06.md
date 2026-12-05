@@ -1,8 +1,9 @@
 # Three frameworks to gather, after the UI kit (6 Dec 2026)
 
 **Status (6 Dec 2026):** research and record only: nothing here is built. Each part waits for the owner's word, and each is built
-before the features that lean on it (GAT1 to GAT11 below). **Building any slice of the 6 Dec 2026 research round? Start at
-[the whole round in one order](#the-whole-round-in-one-order-for-the-sessions-that-build-it)**: 34 slices across six records.
+before the features that lean on it (GAT1 to GAT11 below; GAT12 to GAT14 are realism for the over-the-horizon radar, added on the
+owner's word). **Building any slice of the 6 Dec 2026 research round? Start at
+[the whole round in one order](#the-whole-round-in-one-order-for-the-sessions-that-build-it)**: 36 slices across six records.
 
 During a research round on radar, jammers, satellites and fittings, the owner asked: **"Is there anywhere worth unifying under one
 Framework, like what we've just done with the UI kit?"** [O] The same round's five feature records lean on what is gathered here:
@@ -97,6 +98,37 @@ is added, removed or switched, never per tick.
 | --- | --- | --- |
 | GAT11 | **Picture pieces in the kit**: the waterfall and spectrum curve (from `ITab_RadioWaterfall`), the radar plan display (from `Dialog_RadarScope`), the sky arc (`SkyArc`) and the time strip, as public kit parts with gallery entries | The jammer console, both scopes and the satellite planner draw with them. Moved when the first of those is built [A] |
 
+### Realism for the over-the-horizon radar (GAT12 to GAT14)
+
+The owner, 6 Dec 2026, while founding their first receiver on a coast 64 tiles south-west of Amber Anchorage: "Add the realism ideas
+to the design record, please ... They'd work brilliantly merged here" [O]. They are not frameworks, but they change the radar sums this
+round gathers, so they are built in the same round.
+
+- **GAT12 and GAT13 change built behaviour that is not yet tested in game** (the over-the-horizon radar, Radio 0.200.0 to 0.205.0;
+  [its record](radio-over-the-horizon.md)). **Each is its own commit and changelog entry, so it is tested alone.**
+- **Nothing gets worse for a remote, inland site.** GAT12 only costs a receiver beside a town; GAT13 only adds, at the coast.
+
+**What the radar assumes today** [C]:
+
+- **Every receiver listens at the quietest site there is.** Its noise comes from our HF tables, which VOACAP made with "man-made noise
+  remote (164)" (`scripts/hf-tables.py`, the tables' manifest). That is P.372's quiet rural curve: 53.6 − 28.6 log 3 = 40.0 dB above
+  kT₀, or −164 dBW/Hz at 3 MHz [our arithmetic, from the figures below].
+- **Every array has the same gain wherever it stands**: 21 dBi sending and 32 receiving (`OverHorizonRules.xml`, `sendDbi` and
+  `receiveDbi`, fixed in `OverHorizonRule.MarginDb`). The ground in front of it makes no difference.
+
+| Row | What | Notes |
+| --- | --- | --- |
+| GAT12 | **A receiver hears the towns beside it.** Each receiver has a man-made noise class, by what stands near it [A]: a settlement of anyone's, your own homes included, on its tile or beside it, makes it **residential**; anything else leaves it **quiet rural**, as today. The class is worked out when the site is founded and again when a settlement near it appears or goes, and kept on the site. **The founding window says it before anything is paid**. **Senders are untouched**: they do not listen | **Source**: the median man-made noise figure Fam = c − d log f (f in MHz): residential c = 72.5, d = 27.7; quiet rural c = 53.6, d = 28.6. [Recommendation ITU-R P.372-18 (09/2026), "Radio noise", §6.1.1, eq. (17), Table 1](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.372-18-202609-I!!PDF-E.pdf), read in full on 1 Dec 2026 and recorded in [the reference checks](radio-reference-checks.md). **Residential stands about 20 dB above quiet rural across HF**: 19.5 dB at 5 MHz, 19.8 at 10, 20.1 at 20 [our arithmetic]. **How it is added** [A]: the residential curve is power-summed with the table's noise, so it counts most where the sky is quiet (by day, the higher bands) and little where atmospheric noise already rules (low bands at night). One more term in the noise of `OverHorizonRule.MarginDb`. **What it does**: by the radar's distance⁴ alone, 20 dB is about a third of the reach (10^(−20/40) = 0.32); less harsh than that once the sky's own losses, which shrink with distance, are counted [A]. Real receivers stand far from towns for this reason [A: our reading; no source read this round says so]. **Setting** [A]: **Over-the-horizon receivers hear towns near them**, on. **Cost**: nothing per tick; one power sum for each of the grid's looks, which run once an hour. **Outposts stay quiet** [O, 6 Dec 2026: "Going with the lean: no rural noise for outposts"]: an outpost of yours on the tile does not make it rural (P.372 rural, c = 67.2, would be 14.5 dB above quiet rural at 10 MHz). A few keepers on silent radioisotope generators are close to an empty site, and keepers are there to reward living on it |
+| GAT13 | **The sea in front of an array.** A site on the coast, by the engine's own `World.CoastDirectionAt` [C: found with `python scripts/query-code.py find "*CoastDirection*"`, 6 Dec 2026], gains on both halves' gain for the looks whose bearing goes out over the sea side (within 45° of the coast's direction) [A]. **Inland sites keep today's 21 and 32 dBi**, read as the figures for a real inland array (Jindalee's, [EA] in the radar's record), so **nothing gets worse; only coasts gain**. The founding window says "Sea in front: +N dB" for the quarter chosen | **The physics** [A: textbook, not read from a source this round]: for upright (vertically polarised) elements, the ground in front of an array, many wavelengths out, decides how much of the low-angle wave survives its reflection, and a wire mat under the array cannot reach that far. Sea water conducts far better than any land, so a sea front keeps the low angles that the far looks use. **The size is our own sum, done in the slice before any figure is written**: the Fresnel reflection coefficient for vertical polarisation, over the ground constants of [Recommendation ITU-R P.527](https://www.itu.int/rec/R-REC-P.527/en) for sea water against medium dry land (read P.527 before using its constants; `GroundWave.GroundOf` already maps biomes to grounds), at the takeoff angles of the radar's looks (`Skywave.TakeoffDegrees`). **Before using** `CoastDirectionAt`, read which side it reports with `python scripts/query-code.py show World.CoastDirectionAt`. **Setting**: none [A]: it is physics, and it only adds. **Cost**: one sum per site when it is founded, kept |
+| GAT14 | **A surface-wave radar for the coast** (design only: **outside the order**). It sends a vertically polarised ground wave along the sea itself, so it sees ships past the horizon with **no blind ring**, but only over the sea, and far nearer than the sky radar [unverified: about 200 to 400 km in real ones, from memory; read a source before using any figure] | **The hard half exists**: our ground-wave table already holds the loss over sea water (NTIA's LF/MF program behind ITU-R P.368, packed in `GroundWave`, Radio 0.62.0). **It belongs with slice 5 of the over-the-horizon radar** (the sea and ships), which waits until the boats are tried in game, as slice 22 does here. **Needs the owner's cards first**: a site of its own, a job for a coastal receiver, or a building on a harbour's map |
+
+**Where the first one stands** (save PG14, 6 Dec 2026): the owner's receiver is on the coast 64 tiles south-west of Amber Anchorage,
+with no settlement beside it, so **GAT12 leaves it as it is**. GAT13 helps it only if its quarter faces the sea (west); facing home,
+north-east, it faces inland and gains nothing.
+
+**A fifth sum**: `OverHorizonRule.MarginDb` is the same two-way radar sum as `RadarRule`, in dB, with the sky's losses. GAT6 leaves it
+where it is [A]; joining the two is for after GAT12 and GAT13, which are easier to test apart.
+
 ## The four questions
 
 These parts are frameworks, not behaviours: what each lets the player do is in the feature records that use them. **What outside
@@ -157,6 +189,8 @@ here, 6 Dec 2026, "for other sessions to follow"). The order is the agent's lean
 | 21 | The early-warning dome and the ground radar mast | RMV3, RMV4 | [radar on the move](radar-on-the-move.md) | 11 | art |
 | 22 | The marine radar | RMV5 | [radar on the move](radar-on-the-move.md) | 11, and the boats tested in game | never on submarines |
 | 23 to 34 | The fittings' deepenings, one slice each, in their order | FDP3 to FDP14 | [how deep each fitting runs](vehicle-fittings-depth.md) | FDP3 and FDP10 need 1; FDP6 needs 8; FDP7 and FDP8 need 10; FDP14 needs 11 | FDP5 is a tool, not game code |
+| 35 | An over-the-horizon receiver hears the towns beside it | GAT12 | this record | — | **changes built behaviour: its own commit, tested alone**; new setting (on); outposts stay quiet (the owner) |
+| 36 | The sea in front of an over-the-horizon array | GAT13 | this record | — | **changes built behaviour: its own commit, tested alone**; only adds |
 
 **Slices 3 to 6 do not depend on one another**: any of them may go first, on the owner's word. GAT4 (the 27 camera jumps) is never a
 slice: each moves when its file is next touched. GAT11 (the kit's picture pieces) is built with the first screen that uses them (slice
@@ -164,4 +198,5 @@ slice: each moves when its file is next touched. GAT11 (the kit's picture pieces
 
 **Outside the order**: the marine radio can be fitted to land vehicles (`MarineRadio.xml` has no vehicle-kind limit); a fix on the
 owner's word, recorded in [how deep each fitting runs](vehicle-fittings-depth.md). Fitting descriptions that promise more than their code
-stay as they are until the behaviour is built (the owner's card, same record).
+stay as they are until the behaviour is built (the owner's card, same record). **The surface-wave radar (GAT14)** is design only: it
+waits with the over-the-horizon radar's slice 5 for the boats to be tried, and for the owner's cards.

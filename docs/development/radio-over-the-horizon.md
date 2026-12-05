@@ -335,6 +335,8 @@ It is to be measured with `scripts/perf.py` before it is called cheap. That asks
 
 Slice 5 (the sea and ships), after the boats have been tried. **Each is one more job** in `RadarJob`.
 
+**Realism on top** (the owner, 6 Dec 2026): a receiver beside a town hears its noise (GAT12), a coastal site gains from the sea in front of it (GAT13), and a surface-wave radar for the coast (GAT14, design only). They are in [three frameworks to gather](frameworks-to-gather-2026-12-06.md#realism-for-the-over-the-horizon-radar-gat12-to-gat14), slices 35 and 36 of its build order.
+
 ## Still open
 
 Nothing. **Both questions were answered by the owner on 4 Dec 2026:**
