@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The radio's card on the Identity tab (Radio 0.228.0; docs/development/identity-cards.md, ID7 to ID9 and ID13). The tab and its other cards are
+    D'thorga Framework's. Order 10: after the identity card (0), before the letters (30). Agent-authored, for the owner's review.
+  -->
+  <Phobos.Framework.Identity.PhobosIdentityCardDef>
+    <defName>PhobosRadio_LicenceCard</defName>
+    <label>radio licence</label>
+    <description>A radio operator's licence: their callsign, the station it was issued at, and the contacts they have made. A colonist earns one with hours on the air; some strangers carry one from home.</description>
+    <workerClass>Phobos.Radio.Services.RadioLicenceCardWorker</workerClass>
+    <order>10</order>
+  </Phobos.Framework.Identity.PhobosIdentityCardDef>
+</Defs>

@@ -32,7 +32,7 @@ Ten mods. **Needs** is what must be switched on with it, or the mod does not wor
 
 | Mod | What it does | Needs | Chapter |
 | --- | --- | --- | --- |
-| [D'thorga Framework] | The shared library; with Vehicle Framework, every vehicle needs looking after | Harmony | [Vehicles] (five chapters), [Camping] |
+| [D'thorga Framework] | The shared library; with Vehicle Framework, every vehicle needs looking after | Harmony | [Vehicles] (five chapters), [Camping], [Identity] |
 | [D'thorga Vehicles] | Working trucks, trailers and the V-22 Osprey; real figures for other mods' vehicles | VF, D'thorga Framework | [Working vehicles] (eight chapters) |
 | [D'thorga Medical] | Burns and smoke, doctors who act on their own, hospital kit, radiation control | Harmony, D'thorga Framework, VEF | [Medical] (four chapters) |
 | [D'thorga Factory Additions] | Belts from any storage, an automated fabrication bay, new bills | Harmony, D'thorga Framework, VEF, VFE - Factory | [Factory] |
@@ -117,6 +117,7 @@ the same way; each mod's README lists its own.
 [D'thorga Radio Framework]: ../../mods/PhobosRadioFramework/README.md
 [Vehicles]: vehicle-systems.md
 [Camping]: camping.md
+[Identity]: identity.md
 [Working vehicles]: working-vehicles.md
 [Medical]: medical.md
 [Factory]: factory.md
@@ -146,6 +147,7 @@ the same way; each mod's README lists its own.
 | [Power lines](power-lines.md) | D'thorga Framework | Your power across the world map: to other homes, far radar sites and towns that pay; no vehicles needed |
 | [Setting up a supply network](supply-network.md) | D'thorga Framework and Radio Framework, with VF | A worked example: depots, supply runs, relays and radio reach, helicopter rounds with a cargo net |
 | [Camping and life on the road](camping.md) | D'thorga Framework and Vehicles | Tents, berths, camp gear, water, lights and the kitchen on a long trip |
+| [Identity](identity.md) | D'thorga Framework; Radio Framework for the licence | Everybody's cards: who they are, their radio licence, who they write to; reading a stranger's |
 | [Working vehicles](working-vehicles.md) | D'thorga Vehicles | The fleet, the buttons the trucks share, and other mods' vehicles |
 | [Ore trucks](ore-trucks.md) | D'thorga Vehicles | The survey truck, the drill rig, and the tipper that tips and gathers by itself |
 | [The bulk tanker](bulk-tanker.md) | D'thorga Vehicles | Carrying and pumping fluids, and buying and selling them in bulk |

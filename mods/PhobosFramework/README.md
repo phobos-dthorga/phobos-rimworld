@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.471.0, built 5 December 2026 for House D'thorga. **Partly tested in game.**
+Version 0.472.0, built 5 December 2026 for House D'thorga. **Partly tested in game.**
 
 ## Read this first (gotchas)
 
@@ -81,6 +81,9 @@ Version 0.471.0, built 5 December 2026 for House D'thorga. **Partly tested in ga
   chain](../../docs/player-guide/vehicle-damage-and-repairs.md#the-glass-chain)).
 - **Supply drops from allies**: at any comms console, a gravship's too, an ally of industrial level or later sends food, medicine or
   materials for goodwill ([supply drops](../../docs/player-guide/air-drops-and-rescue.md#supply-drops-from-allies)).
+- **An Identity tab on every person, body and grave**: a row of cards drawn like QSL cards (who they are, who they write to, and
+  more from other mods). A stranger's are read once a colonist has looked through their things
+  ([identity](../../docs/player-guide/identity.md)).
 - **Sounds**: one **D'thorga sounds volume** for every D'thorga mod. The sounds were made with generative AI on the owner's PC and
   picked by the owner ([how](../../docs/development/sound-generation.md)).
 - **Help with faults**: the game's log turned back on when it stops itself at 10,000 messages, a line when D'thorga code was part

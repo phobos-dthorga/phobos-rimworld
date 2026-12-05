@@ -25,6 +25,28 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.472.0] - 2026-12-05 - Draft
+
+Everybody carries a row of cards on a new Identity tab, drawn like the radio's QSL cards. Not yet tested in game (rows 1913 to 1918). No setting is new. The design is docs/development/identity-cards.md.
+
+### Added
+
+- **The Identity tab** on every person, body and grave: a row of cards, one shown large, and a click turns it over. The identity card shows the land they come from under the sky at the hour they were born, on their people's paper and in their favourite colour; its back says who they are, and lists their other cards.
+- **A stranger's cards are read only after somebody looks through their things**: the dead, those lying hurt, prisoners and guests, by right-click or the tab's button, which sends the nearest free colonist. The owner's choice. Nothing is dropped or carried: the cards are only on the tab, also the owner's choice.
+- **A letters card for each person somebody writes to**, a stamp from where the other writes from: since when, how close, how many letters. It stays when the letters end.
+- **A dead stranger who wrote to one of yours is named when looked through**, in a letter; so is a prisoner, whose fate is then yours to decide. The words are agent-authored, for the owner's review.
+- **Two dev actions**: Identity: read selected strangers now, and forget selected strangers were read.
+
+### For modders
+
+- **A card of your own** is a small Def and a worker: docs/modding/identity-cards.md. It is asked safely, like the mail's buttons.
+- **The QSL cards' painter is the Framework's now** (CardArtRule, CardLandscape, CardPictures, PaperStock), moved from the radio, so any card can draw a place. QslArtRule became CardArtRule, QslStock became CardStock and QslGround became CardGround; the pictures are the same.
+- **The last 100 correspondences that ended are remembered**, by number and name, for the cards.
+
+### Save compatibility
+
+- **Safe to add to any save.** Saves now hold whose things were looked through and the last ended correspondences; removing the mod drops them.
+
 ## [0.471.0] - 2026-12-05 - Draft
 
 Buttons that other mods put under letters, and shelter from a worker with a fault. Not yet tested in game (rows 1910 to 1912). Nothing a player does changes.

@@ -36,7 +36,7 @@ gone; a card from before 0.58.0 fills them in the first time it is drawn.
 
 ## B: how it looks (Radio 0.59.0)
 
-As built: the rules in `QslArtRule` (game-free, tested), the painting in `QslCardArt`, the card in the station's Log tab. The front is
+As built: the rules in `QslArtRule` (game-free, tested), the painting in `QslCardArt`, the card in the station's Log tab (since Radio 0.228.0 the rule is the Framework's `CardArtRule` and the painting its `CardLandscape`: [identity cards](identity-cards.md), ID15). The front is
 256 by 176 pixels (about 180 KB), painted the first time a card is shown; at most 48 are kept, the oldest let go and painted again when
 next shown [A]. The ground's kind comes from the biome's name (desert, ice, swamp, forest; grass otherwise), so other mods' biomes
 take the nearest look [A]. With Ideology, the stamp has the faction's primary ideology's symbol beside it.

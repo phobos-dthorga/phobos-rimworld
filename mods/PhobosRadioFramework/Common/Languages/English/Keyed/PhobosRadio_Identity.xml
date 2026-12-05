@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.228.0: the radio licence on the Identity tab (docs/development/identity-cards.md). Agent-authored, for the owner's review. -->
+  <PhobosRadioId_NoLicence>No radio licence yet: {HOURS} of {NEED} hours on the air.</PhobosRadioId_NoLicence>
+  <PhobosRadioId_Grid>Grid {GRID}, {AREA}</PhobosRadioId_Grid>
+  <PhobosRadioId_GridLabel>Grid square</PhobosRadioId_GridLabel>
+  <PhobosRadioId_Callsign>Callsign</PhobosRadioId_Callsign>
+  <PhobosRadioId_IssuedOn>Issued</PhobosRadioId_IssuedOn>
+  <PhobosRadioId_IssuedAt>Issued at</PhobosRadioId_IssuedAt>
+  <PhobosRadioId_Hours>Hours on the air</PhobosRadioId_Hours>
+  <PhobosRadioId_Contacts>Cards earned</PhobosRadioId_Contacts>
+  <PhobosRadioId_Places>Worked</PhobosRadioId_Places>
+  <PhobosRadioId_PlacesValue>{PLACES} stations, of {PEOPLES} peoples</PhobosRadioId_PlacesValue>
+  <PhobosRadioId_First>First card</PhobosRadioId_First>
+  <PhobosRadioId_LatestContact>Latest card</PhobosRadioId_LatestContact>
+  <PhobosRadioId_Station>Home station</PhobosRadioId_Station>
+  <PhobosRadioId_InOurLog>In our log</PhobosRadioId_InOurLog>
+  <PhobosRadioId_InOurLogYes>Yes: we have talked to their station.</PhobosRadioId_InOurLogYes>
+  <PhobosRadioId_InOurLogNo>No</PhobosRadioId_InOurLogNo>
+  <PhobosRadioId_WorkedHere>We have talked to their station.</PhobosRadioId_WorkedHere>
+  <PhobosRadioId_Found>{READER} finds a radio licence among {NAME}'s things: {CALL}, from {PLACE}.</PhobosRadioId_Found>
+  <PhobosRadioId_FoundWorked>{READER} finds a radio licence among {NAME}'s things: {CALL}, from {PLACE}. That station is in our log: we have talked to them before.</PhobosRadioId_FoundWorked>
+</LanguageData>

@@ -1,3 +1,4 @@
+using Phobos.Framework.Rules;
 using System;
 using System.Linq;
 using System.Xml.Linq;
@@ -8,7 +9,7 @@ namespace Phobos.Radio.Physics.Tests;
 /// <summary>The road camera (Radio 0.180.0; docs/development/radio-data-links.md, slice 6 part 2): what it paints, and how much of it gets home.</summary>
 public class RoadViewTests
 {
-    static RoadScene Scene(double daylight = 1, RoadSurface surface = RoadSurface.Dirt, QslGround ground = QslGround.Trees, int hills = 2) =>
+    static RoadScene Scene(double daylight = 1, RoadSurface surface = RoadSurface.Dirt, CardGround ground = CardGround.Trees, int hills = 2) =>
         new(1234, hills, ground, surface, daylight, daylight > 0.5 ? 11 : 23) { TownNear = -1, Paint = (0.35f, 0.38f, 0.25f) };
 
     static byte[] Painted(RoadScene scene, double metres = 300, double seconds = 3, int width = 120, int height = 68)
@@ -38,7 +39,7 @@ public class RoadViewTests
     [Fact]
     public void LampsLightTheRoad()
     {
-        byte[] night = Painted(Scene(0, ground: QslGround.Dunes));
+        byte[] night = Painted(Scene(0, ground: CardGround.Dunes));
         int Sum(int x, int y) => night[(y * 120 + x) * 4] + night[(y * 120 + x) * 4 + 1] + night[(y * 120 + x) * 4 + 2];
         Assert.True(Enumerable.Range(52, 16).Average(x => Sum(x, 14)) > 2 * Enumerable.Range(0, 10).Average(x => Sum(x, 24)));
     }
@@ -48,7 +49,7 @@ public class RoadViewTests
     public void EveryPlacePaints()
     {
         foreach (RoadSurface surface in Enum.GetValues<RoadSurface>())
-            foreach (QslGround ground in Enum.GetValues<QslGround>())
+            foreach (CardGround ground in Enum.GetValues<CardGround>())
                 for (int hills = 0; hills <= 5; hills++)
                 {
                     RoadScene scene = Scene(0.3, surface, ground, hills) with { RainMm = hills * 5, Freezing = hills % 2 == 0, Snowed = hills == 4, TownNear = hills / 5.0 };

@@ -225,6 +225,7 @@ public static class OrbitShips
             Faction = ship.Faction,
             Place = ship.name ?? "?",
             Operator = pawn.LabelShort,
+            OperatorId = pawn.thingIDNumber,
             Tick = Find.TickManager.TicksAbs,
             Report = report,
             Kind = QslContact.Ship,

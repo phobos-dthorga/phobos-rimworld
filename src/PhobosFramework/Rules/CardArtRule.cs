@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 
-namespace Phobos.Radio.Physics;
+namespace Phobos.Framework.Rules;
 
-/// <summary>What a card is printed on, by the sending faction's tech level (Radio 0.59.0; agent's choices).</summary>
-public enum QslStock
+/// <summary>What a card is printed on, by its faction's tech level (Radio 0.59.0; agent's choices).</summary>
+public enum CardStock
 {
     Hide,
     Parchment,
@@ -12,8 +12,8 @@ public enum QslStock
     Glossy,
 }
 
-/// <summary>The ground of a card's picture, by the station's biome (Radio 0.59.0).</summary>
-public enum QslGround
+/// <summary>The ground of a card's picture, by the place's biome (Radio 0.59.0).</summary>
+public enum CardGround
 {
     Grass,
     Trees,
@@ -23,11 +23,12 @@ public enum QslGround
 }
 
 /// <summary>
-/// The QSL card's drawn picture, game-free (Radio 0.59.0; docs/development/radio-qsl-cards.md, part B): ridgelines from the tile's hills,
-/// the sky from the hour of the contact, the stock from the faction's tech level and the operator's signature, each from a seed, so the
-/// same card always draws the same picture. Heights and positions are fractions of the picture (0 at the bottom, 1 at the top).
+/// A card's drawn picture, game-free: ridgelines from the tile's hills, the sky from the hour, the stock from the faction's tech level and a
+/// signature, each from a seed, so the same card always draws the same picture. Heights and positions are fractions of the picture (0 at the
+/// bottom, 1 at the top). Made for the radio's QSL cards (Radio 0.59.0; docs/development/radio-qsl-cards.md, part B); in the Framework since
+/// 0.472.0 (docs/development/identity-cards.md, ID15), so the Identity cards, and other modders' cards, can draw a place without the radio.
 /// </summary>
-public static class QslArtRule
+public static class CardArtRule
 {
     /// <summary>
     /// One ridgeline across the picture: <paramref name="width"/> heights. Hills from 0 (flat) to 5 (impassable) set how high and how rough;
@@ -78,17 +79,17 @@ public static class QslArtRule
     }
 
     /// <summary>The stock for a tech level, as the game numbers them (Neolithic 2, Medieval 3, Industrial 4, Spacer 5, Ultra 6, Archotech 7).</summary>
-    public static QslStock Stock(int techLevel) => techLevel <= 2 ? QslStock.Hide : techLevel == 3 ? QslStock.Parchment : techLevel == 4 ? QslStock.Card : QslStock.Glossy;
+    public static CardStock Stock(int techLevel) => techLevel <= 2 ? CardStock.Hide : techLevel == 3 ? CardStock.Parchment : techLevel == 4 ? CardStock.Card : CardStock.Glossy;
 
     /// <summary>The ground for a biome, by its name's words (mod biomes too); grass for anything else.</summary>
-    public static QslGround Ground(string biomeName)
+    public static CardGround Ground(string biomeName)
     {
         string n = biomeName.ToLowerInvariant();
-        if (Has(n, "desert", "arid", "dune", "badland")) return QslGround.Dunes;
-        if (Has(n, "ice", "tundra", "glacial", "snow", "frozen")) return QslGround.Snow;
-        if (Has(n, "swamp", "marsh", "bog", "wetland")) return QslGround.Swamp;
-        if (Has(n, "forest", "jungle", "taiga", "boreal", "wood")) return QslGround.Trees;
-        return QslGround.Grass;
+        if (Has(n, "desert", "arid", "dune", "badland")) return CardGround.Dunes;
+        if (Has(n, "ice", "tundra", "glacial", "snow", "frozen")) return CardGround.Snow;
+        if (Has(n, "swamp", "marsh", "bog", "wetland")) return CardGround.Swamp;
+        if (Has(n, "forest", "jungle", "taiga", "boreal", "wood")) return CardGround.Trees;
+        return CardGround.Grass;
     }
 
     /// <summary>
@@ -107,6 +108,27 @@ public static class QslArtRule
             line.Add(((float)(0.05 + 0.9 * t), Clamp01((float)y)));
         }
         return line;
+    }
+
+    /// <summary>Which of <paramref name="count"/> things a seed picks: the same for the same seed, spread across them. The QSL cards' own pick,
+    /// so their trees stand where they stood before the move.</summary>
+    public static int Pick(int seed, int count) => count <= 0 ? 0 : (int)(Mix((uint)seed ^ 0x85EBCA6Bu) % (uint)count);
+
+    /// <summary>
+    /// Whether a pixel of a stamp's picture is cut away by its perforations (Framework 0.472.0, ID10): round holes
+    /// <paramref name="hole"/> pixels across, along every edge, one each two holes' width.
+    /// </summary>
+    public static bool Perforated(int x, int y, int width, int height, int hole)
+    {
+        if (hole <= 1 || x < 0 || y < 0 || x >= width || y >= height) return false;
+        int r = hole / 2, step = hole * 2;
+        int fromSide = Math.Min(x, width - 1 - x), fromEnd = Math.Min(y, height - 1 - y);
+        if (fromSide > r && fromEnd > r) return false;
+        // Along a top or bottom edge the holes go by x; along a side, by y.
+        bool endEdge = fromEnd <= fromSide;
+        int along = (endEdge ? x : y) % step - r;
+        int across = endEdge ? fromEnd : fromSide;
+        return along * along + across * across <= r * r;
     }
 
     static bool Has(string text, params string[] words)

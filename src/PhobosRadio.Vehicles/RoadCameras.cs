@@ -279,7 +279,7 @@ public static class RoadCameras
         Color paint = vehicle.DrawColor;
         int now = Find.TickManager.TicksAbs;
         Settlement? town = under ? Find.WorldObjects.SettlementAt(pather!.NextTile) : null;
-        return new RoadScene(tile.tileId, read ? (int)ground.Hilliness : 1, read ? QslArtRule.Ground(ground.Biome.defName) : QslGround.Grass,
+        return new RoadScene(tile.tileId, read ? (int)ground.Hilliness : 1, read ? CardArtRule.Ground(ground.Biome.defName) : CardGround.Grass,
             SurfaceAt(tile, under ? pather!.NextTile : PlanetTile.Invalid), GenCelestial.CelestialSunGlow(tile, now), GenDate.HourFloat(now, Find.WorldGrid.LongLatOf(tile).x))
         {
             RainMm = mm,

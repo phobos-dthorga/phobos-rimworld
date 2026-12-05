@@ -589,9 +589,9 @@ public class ITab_RadioLog : StationTab
         }
         GUI.color = Color.white;
         Text.Font = GameFont.Small;
-        if (card.Call.Length > 0 && Seen.Wants("radio.qsl-card-front", variant: Phobos.Radio.Physics.QslArtRule.Stock((int)(card.Faction?.def.techLevel ?? TechLevel.Industrial)).ToString()))
+        if (card.Call.Length > 0 && Seen.Wants("radio.qsl-card-front", variant: Phobos.Framework.Rules.CardArtRule.Stock((int)(card.Faction?.def.techLevel ?? TechLevel.Industrial)).ToString()))
             Seen.Note("radio.qsl-card-front", null, card.Call + ", " + card.Place,
-                Phobos.Radio.Physics.QslArtRule.Stock((int)(card.Faction?.def.techLevel ?? TechLevel.Industrial)).ToString());
+                Phobos.Framework.Rules.CardArtRule.Stock((int)(card.Faction?.def.techLevel ?? TechLevel.Industrial)).ToString());
     }
 
     private static void Shadowed(Rect rect, string text, Color colour)
@@ -647,7 +647,7 @@ public class ITab_RadioLog : StationTab
         Widgets.Label(new Rect(rect.x + 14f, rect.y + top, rect.width - 22f, rect.height - top - 4f), lines);
         if (Seen.Wants("radio.qsl-card-km")) Seen.Note("radio.qsl-card-km", null, card.Call + ": " + card.Tiles + " tiles, " + WorldDistance.Text(WorldDistance.KmOfTiles(card.Tiles)) + " km");
         Text.Font = GameFont.Small;
-        // The operator's signature, a pen squiggle seeded by the name (QslArtRule.Signature).
+        // The operator's signature, a pen squiggle seeded by the name (CardArtRule.Signature).
         PenSignature.Draw(new Rect(rect.xMax - 96f, rect.yMax - 30f, 86f, 22f), card.Operator, new Color(ink.r, ink.g, ink.b, 0.85f));
         GUI.color = Color.white;
         if (card.Call.Length > 0 && Seen.Wants("radio.qsl-card-drawn", variant: card.Kind.ToString()))

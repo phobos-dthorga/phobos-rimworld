@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.227.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.228.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.**
 
 ## Read this first (gotchas)
 
@@ -66,6 +66,9 @@ settings.** Start at [Radio](../../docs/player-guide/radio.md).
 - **Friends by letter**: your people write to radio friends, visitors, family, their own at another home, or a stranger. Out of it
   come moods, small gifts, visits, quarrels, love, and once in a long while somebody who asks to live with you
   ([the guide](../../docs/player-guide/friends-by-letter.md)).
+- **A radio licence on the Identity tab**: a colonist's callsign, kept once earned, over the home it was issued at, with their
+  hours and cards; some strangers carry one too, and reading it tells you if you have talked to their station
+  ([identity](../../docs/player-guide/identity.md)).
 - **Frenemies**: two who think both well and badly of each other tease each other with notes; when one lies hurt, the other fetches
   them and complains later ([the guide](../../docs/player-guide/friends-by-letter.md#frenemies)).
 

@@ -35,6 +35,29 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.228.0] - 2026-12-05 - Draft
+
+A radio licence on the Identity tab, and a colonist's callsign that no longer changes. Not yet tested in game (rows 1917 to 1921). No setting is new. It needs D'thorga Framework 0.472.0.
+
+### Added
+
+- **A radio licence card**: a colonist's callsign large over the home it was issued at, with the grid square; its back has the day it was issued, hours on the air and the QSL cards they earned. Before they earn one, an empty sleeve says how many hours are still to go.
+- **Some strangers carry a licence from home**: about a quarter of an industrial people, more of a spacer one, only peoples who use radio. Reading one writes a line in the log, and says so when your log has talked to their station.
+- **Two dev actions**: Radio licence: earn one now, and take away.
+
+### Fixed
+
+- **A colonist's callsign is kept once earned.** It was worked out from the colony's first home each time, so it changed when that home was abandoned. One earned before is kept the first time it is shown.
+
+### For modders
+
+- **The QSL card painter moved to D'thorga Framework** (now CardArtRule and CardLandscape), with PaperStock. The pictures are the same.
+- **A QSL card keeps its operator's ID number**, for the licence's count.
+
+### Save compatibility
+
+- **Safe to add to any save.** Saves now hold each colonist's licence; removing the mod drops them harmlessly.
+
 ## [0.227.0] - 2026-12-05 - Draft
 
 Other people's mods can add to the mail, and one that has a fault no longer takes the rest with it. Not yet tested in game (rows 1910 to 1912). No setting is new. It needs D'thorga Framework 0.471.0.

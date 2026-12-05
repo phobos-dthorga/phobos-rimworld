@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The Identity tab and its cards (Framework 0.472.0; docs/development/identity-cards.md). Agent-authored, for the owner's review. -->
+  <PhobosIdentity_Tab>Identity</PhobosIdentity_Tab>
+  <PhobosIdentity_Hint>Click the card to turn it over.</PhobosIdentity_Hint>
+  <PhobosIdentity_TurnToBack>Turn it over to read the back.</PhobosIdentity_TurnToBack>
+  <PhobosIdentity_TurnToFront>Turn it back to the front.</PhobosIdentity_TurnToFront>
+  <PhobosIdentity_NoCards>{NAME} carries no cards.</PhobosIdentity_NoCards>
+  <PhobosIdentity_Unread>Nobody here has looked through {NAME}'s things yet, so who they are is not known.</PhobosIdentity_Unread>
+  <PhobosIdentity_SearchButton>Look through {NAME}'s things</PhobosIdentity_SearchButton>
+  <PhobosIdentity_SearchTip>Sends the nearest colonist who is free. Or select a colonist and right-click {NAME}.</PhobosIdentity_SearchTip>
+  <PhobosIdentity_ReadOrder>Look through {NAME}'s things</PhobosIdentity_ReadOrder>
+  <PhobosIdentity_AlreadyRead>{NAME}'s cards have been read already.</PhobosIdentity_AlreadyRead>
+  <PhobosIdentity_NotNow>{NAME} will not let anybody near while they can still fight. Once they are dead, lying hurt or a prisoner, their things can be looked through.</PhobosIdentity_NotNow>
+  <PhobosIdentity_NobodyFree>Nobody is free to look through {NAME}'s things: everyone is drafted, hurt, or cannot get there.</PhobosIdentity_NobodyFree>
+  <PhobosIdentity_Sent>{READER} goes to look through {NAME}'s things.</PhobosIdentity_Sent>
+  <PhobosIdentity_Read>{READER} has looked through {NAME}'s things and found {COUNT} cards. They are on the Identity tab.</PhobosIdentity_Read>
+
+  <!-- The identity card's back. -->
+  <PhobosIdentity_NoFaction>Belongs to no people</PhobosIdentity_NoFaction>
+  <PhobosIdentity_Name>Name</PhobosIdentity_Name>
+  <PhobosIdentity_Age>Age</PhobosIdentity_Age>
+  <PhobosIdentity_AgeAsleep>{BODY}, born {YEARS} years ago ({ASLEEP} years asleep in cryptosleep)</PhobosIdentity_AgeAsleep>
+  <PhobosIdentity_Faction>People</PhobosIdentity_Faction>
+  <PhobosIdentity_From>From</PhobosIdentity_From>
+  <PhobosIdentity_Childhood>Childhood</PhobosIdentity_Childhood>
+  <PhobosIdentity_Adulthood>Adulthood</PhobosIdentity_Adulthood>
+  <PhobosIdentity_Colour>Favourite colour</PhobosIdentity_Colour>
+  <PhobosIdentity_Xenotype>Xenotype</PhobosIdentity_Xenotype>
+  <PhobosIdentity_Ideology>Ideology</PhobosIdentity_Ideology>
+  <PhobosIdentity_Title>Title</PhobosIdentity_Title>
+  <PhobosIdentity_Died>Died</PhobosIdentity_Died>
+  <PhobosIdentity_Issued>since {DATE}</PhobosIdentity_Issued>
+
+  <!-- A letters card's back. -->
+  <PhobosIdentity_With>With</PhobosIdentity_With>
+  <PhobosIdentity_HowClose>How close</PhobosIdentity_HowClose>
+  <PhobosIdentity_Since>Since</PhobosIdentity_Since>
+  <PhobosIdentity_Letters>Letters</PhobosIdentity_Letters>
+  <PhobosIdentity_Latest>Latest</PhobosIdentity_Latest>
+  <PhobosIdentity_NoneYet>none yet</PhobosIdentity_NoneYet>
+  <PhobosIdentity_Ended>They write no more</PhobosIdentity_Ended>
+  <PhobosIdentity_EndedOn>Ended</PhobosIdentity_EndedOn>
+
+  <!-- A stranger who writes to somebody here is looked through. -->
+  <PhobosIdentity_PenFoundLabel>{OTHER}'s letters</PhobosIdentity_PenFoundLabel>
+  <PhobosIdentity_PenFoundDead>Among {OTHER}'s things are letters from {OURS}. {OTHER} is the one {OURS} has been writing to, and now lies dead here.</PhobosIdentity_PenFoundDead>
+  <PhobosIdentity_PenFoundPrisoner>Among {OTHER}'s things are letters from {OURS}. Our prisoner is the one {OURS} has been writing to.\n\nWhat happens to {OTHER} now is yours to decide: let them go home, or ask them to stay.</PhobosIdentity_PenFoundPrisoner>
+  <PhobosIdentity_PenFoundAlive>Among {OTHER}'s things are letters from {OURS}. {OTHER} is the one {OURS} has been writing to.</PhobosIdentity_PenFoundAlive>
+</LanguageData>

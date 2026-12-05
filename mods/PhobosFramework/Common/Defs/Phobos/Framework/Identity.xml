@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The Identity tab's cards (Framework 0.472.0; docs/development/identity-cards.md). Every person carries a row of cards, drawn like the radio's QSL
+    cards; another mod adds its own with a PhobosIdentityCardDef and a small worker (docs/modding/identity-cards.md). The order goes up in tens so
+    another mod's card can stand between two of ours. Every word here is agent-authored, for the owner's review.
+  -->
+
+  <Phobos.Framework.Identity.PhobosIdentityCardDef>
+    <defName>PhobosIdentity_Card</defName>
+    <label>identity card</label>
+    <description>Who somebody is: their name, age, people, where they come from and the life they had. Its back lists the other cards they carry.</description>
+    <workerClass>Phobos.Framework.Identity.IdentityCardWorker</workerClass>
+    <order>0</order>
+    <listsOtherCards>true</listsOtherCards>
+  </Phobos.Framework.Identity.PhobosIdentityCardDef>
+
+  <!-- One card for each correspondence: friends by letter, a counsellor, frenemies, or another mod's kind. Its title is the kind's own label. -->
+  <Phobos.Framework.Identity.PhobosIdentityCardDef>
+    <defName>PhobosIdentity_Letters</defName>
+    <label>letters</label>
+    <description>Somebody they write to, or wrote to: since when, how close they came, and how many letters went between them.</description>
+    <workerClass>Phobos.Framework.Identity.LettersCardWorker</workerClass>
+    <order>30</order>
+  </Phobos.Framework.Identity.PhobosIdentityCardDef>
+
+  <!-- Looking through a stranger's things for their cards: a few seconds beside them or their body (IdentityCards.SearchTicks). -->
+  <JobDef>
+    <defName>PhobosIdentity_ReadCards</defName>
+    <driverClass>Phobos.Framework.Identity.JobDriver_PhobosReadCards</driverClass>
+    <reportString>looking through TargetA's things.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

@@ -17,6 +17,7 @@ each. Players start at [the player guide](../player-guide/README.md) instead.
 - [D'thorga Chemistry](chemistry.md): substances, reactions and machines of your own, gas pipes, upgrades and wear, in XML.
 - [D'thorga Factory Additions](factory-additions.md): factory bills, automating a bench, storage that feeds belts, piped water.
 - [D'thorga Farming](farming.md): putting another mod's crop in a class, so a front takes it.
+- [Identity cards](identity-cards.md): a card of your own in everybody's Identity tab, a Def and a small class, with the painter the QSL cards use.
 - [D'thorga Medical](medical.md): burns, dosing, triage, oxygen machines and patient devices, the save bridge, control lines.
 - [D'thorga Patches](patches.md): the records behind each patch of another author's mod, and the temporary ones.
 - [D'thorga Radio Framework](radio-framework.md): radios, bands, antennas and noisy machines in XML, and the dev actions.

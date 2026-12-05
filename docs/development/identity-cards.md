@@ -1,7 +1,8 @@
 # Identity: a card for every person, drawn like a QSL card (5 Dec 2026)
 
-**Status (5 Dec 2026):** design only; nothing is built. The name and the idea of strangers carrying cards are the owner's; two questions
-are open in `config/decisions.json` ([open questions](#open-questions)).
+**Status (5 Dec 2026):** all four slices built, ID1 to ID16, in D'thorga Framework 0.472.0 and D'thorga Radio Framework 0.228.0, on the
+owner's word ("Slices 1 to 4"); **not yet tested in game** (rows 1913 to 1921). Both open questions are answered by the owner's cards: tab
+only, and read after a search. Where the build differs from the design is in [as built](#as-built-5-dec-2026).
 
 **Where it came from:** the owner, on 5 Dec 2026: "give everyone an in-game wallet which would have a tab of its own and when opened,
 will display a procedurally generated graphic similar to how our QSL card graphics work. It'll show off all the personal traits that
@@ -44,9 +45,10 @@ Not yet checked: whether another mod on the owner's list adds a pawn tab called 
 
 ## What exists today [C]
 
-- **The QSL card painter.** `QslArtRule` ([QslArtRule.cs](../../src/PhobosRadio/Physics/QslArtRule.cs)) has no game code: ridgelines
+- **The QSL card painter.** `QslArtRule` (in Radio's `Physics` folder then; now the Framework's
+  [CardArtRule.cs](../../src/PhobosFramework/Rules/CardArtRule.cs)) has no game code: ridgelines
   from the tile's hills, the sky by the hour, the card stock by tech level and a signature, each from a seed, so the same seed always
-  draws the same picture. `QslCardArt` ([QslCardArt.cs](../../src/PhobosRadio/UI/QslCardArt.cs)) paints a 256×176 picture (about
+  draws the same picture. `QslCardArt` ([QslCardArt.cs](../../src/PhobosRadio/UI/QslCardArt.cs), whose painting is now the Framework's `CardLandscape`) paints a 256×176 picture (about
   180 KB) the first time a card is shown, keeps up to 48, and saves nothing. Recorded in [QSL cards, worked out](radio-qsl-cards.md).
 - **Callsigns.** `RadioOperators.CallsignOf` ([RadioOperators.cs:62](../../src/PhobosRadio/Services/RadioOperators.cs#L62)) gives a
   colonist a callsign once they have `operatorCallsignHours` on the air, built by `QslRule.Callsign` from the place prefix, the
@@ -131,8 +133,9 @@ Not yet checked: whether another mod on the owner's list adds a pawn tab called 
 ## Risk and settings
 
 - **Reading cards puts nothing at risk**: no setting needed under the risk rule.
-- **ID14's sad memory is a mood loss for one colonist**, seen as it happens: graded **low** [A], so **on by default** with its own
-  setting to turn it off. The owner is told the setting's label, default and place in the reply that builds it.
+- **ID14's sad memory is a mood loss for one colonist**, seen as it happens: graded **low** [A]. As built it needs no new setting: the
+  sorrow is the one friends by letter already gave when a pen pal dies (`PenPalWorker.Mourns`), under that kind's existing switch, and
+  the Identity tab only adds the letter that says who the dead stranger was ([as built](#as-built-5-dec-2026)).
 
 ## Performance
 
@@ -151,13 +154,41 @@ Each slice is whole by itself; the owner picks when each starts.
 
 ## Open questions
 
-Both are in `config/decisions.json`:
+Both were answered by the owner's cards on 5 Dec 2026 and taken out of `config/decisions.json`:
 
-- **identity-item**: are a person's cards only on the tab, or also a real thing a body drops and a colonist can pick up? Lean: tab
-  only, because nothing needs hauling or storing and a dead colonist's cards still show on the body and a grave can keep them.
+- **identity-item**: are a person's cards only on the tab, or also a real thing a body drops and a colonist can pick up? **Tab only**
+  [O], the lean: nothing needs hauling or storing, and a dead colonist's cards still show on the body and in the grave.
 - **identity-search**: are a stranger's cards readable at once, or only after a colonist searches them (a short job on a body or a
-  prisoner)? Lean: after a search, because that makes reading a raider a small discovery rather than a list, and gives the radio log
-  and pen-pal news a moment to happen in.
+  prisoner)? **After a search** [O], the lean: reading a raider is a small discovery rather than a list, and the radio log and pen-pal
+  news have a moment to happen in.
+
+## As built (5 Dec 2026)
+
+Built on the owner's word, "I wish to implement Slices #ID1 through #ID4" [O], confirmed by card as all four slices. What differs from the
+design above, each the agent's choice [A] for the owner to revise:
+
+- **The letters card (ID10) is the Framework's, not Radio's.** Correspondence is the Framework's already (`Correspondences`), so one card
+  covers every kind: friends by letter, counsellors, frenemies and other mods' kinds. It does not count tapes recorded for the other
+  one: that would mean a walk over every tape in the world each time the tab gathers.
+- **Ended correspondences are remembered** (`Correspondences.Past`, the last 100, by ID numbers and names, holding no person). A pen pal
+  who dies leaves the list of pairs within the hour, so without it a dead raider read later would show no letters and send no letter
+  (ID14). A dead colonist's cards keep theirs too.
+- **No new setting, and no new mood (ID14).** The sorrow is the existing one; the reading adds a letter that says who it was, and a
+  prisoner's letter leaves what happens to them to the player, through the game's own prisoner choices.
+- **Who may be looked through** (ID12): the dead, those lying hurt, prisoners, and anybody not hostile (traders and visitors), by a
+  right-click order or the tab's button, which sends the nearest free colonist; 3 seconds. An enemy on their feet offers no order.
+  The colony's own (colonists, slaves, and their dead) are read at once.
+- **Where a stranger comes from** (ID5, ID13): one of their faction's settlements, picked by their ID number, the same each time.
+  Their licence (ID13): only peoples who talk by radio; a quarter of an industrial people, 35% of a spacer one, 40% above that, none
+  below [A], seeded by their ID number (`LicenceRule`).
+- **The identity card's sky is the hour they were born**, and its back adds where they are from, their favourite colour and, for the
+  dead, the day they died. The royal title gives the card a gold edge rather than a mark of its own (titles have no icon to draw).
+- **A colonist's licence counts their own QSL cards**: cards earned from 0.228.0 carry the operator's ID number; older ones are matched
+  by the operator's name.
+- **The tab is also on graves and sarcophagi**, showing the person inside.
+- **Also moved for the cards** (ID15): `PaperStock`, the papers' colours by tech level, from Radio to the Framework beside the painter.
+- **Costs as designed**: nothing per tick; the cards gathered at most once a game hour while the tab is open (or when a search or a
+  licence changes them); each picture painted once and kept, at most 48 (`CardPictures`). Not yet measured with `perf.py`.
 
 ## For a next game
 

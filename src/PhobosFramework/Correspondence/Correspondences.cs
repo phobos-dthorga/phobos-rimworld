@@ -116,6 +116,12 @@ public static class Correspondences
 
     public static IReadOnlyList<PhobosCorrespondence> All => Kept?.pairs ?? (IReadOnlyList<PhobosCorrespondence>)Array.Empty<PhobosCorrespondence>();
 
+    /// <summary>
+    /// The last pairs that ended, newest last, at most <see cref="PhobosPastCorrespondence.Kept"/> (Framework 0.472.0; docs/development/identity-cards.md,
+    /// ID14): who, by number and name, since when and how many letters, so the Identity cards of the dead and the gone still say whom they wrote to.
+    /// </summary>
+    public static IReadOnlyList<PhobosPastCorrespondence> Past => Kept?.past ?? (IReadOnlyList<PhobosPastCorrespondence>)Array.Empty<PhobosPastCorrespondence>();
+
     /// <summary>Those two, in this kind, or null.</summary>
     public static PhobosCorrespondence? Between(PhobosCorrespondenceDef def, Pawn ours, Pawn other)
     {
@@ -197,6 +203,8 @@ public static class Correspondences
     public static void End(PhobosCorrespondence pair)
     {
         if (Kept is not { } kept || !kept.pairs.Remove(pair)) return;
+        kept.past.Add(PhobosPastCorrespondence.Of(pair, Now));
+        if (kept.past.Count > PhobosPastCorrespondence.Kept) kept.past.RemoveRange(0, kept.past.Count - PhobosPastCorrespondence.Kept);
         if (pair is { kept: true, other: { } other })
         {
             // Another pair may have the same one still.
@@ -329,11 +337,50 @@ public static class Correspondences
     }
 }
 
+/// <summary>
+/// A pair that ended (Framework 0.472.0, ID14): its kind, the two by number and name, and its dates and letters. It holds no person, so nobody is kept
+/// in the world for it, and it costs a few numbers each.
+/// </summary>
+public sealed class PhobosPastCorrespondence : IExposable
+{
+    /// <summary>How many ended pairs are remembered (agent's figure).</summary>
+    public const int Kept = 100;
+
+    public PhobosCorrespondenceDef? def;
+    public int oursId, otherId;
+    public string oursName = "?", otherName = "?", stage = "";
+    public int exchanges, placeTile = -1;
+    public long begunAt, lastAt = -1, endedAt;
+
+    public static PhobosPastCorrespondence Of(PhobosCorrespondence pair, long now) => new()
+    {
+        def = pair.def, oursId = pair.ours?.thingIDNumber ?? -1, otherId = pair.other?.thingIDNumber ?? -1, oursName = pair.ours?.LabelShortCap ?? "?",
+        otherName = pair.other?.LabelShortCap ?? pair.otherName, stage = pair.StageLabel, exchanges = pair.exchanges,
+        placeTile = pair.place?.Tile.tileId ?? -1, begunAt = pair.begunAt, lastAt = pair.lastAt, endedAt = now,
+    };
+
+    public void ExposeData()
+    {
+        Scribe_Defs.Look(ref def, "PhobosPast_Def");
+        Scribe_Values.Look(ref oursId, "PhobosPast_Ours", -1);
+        Scribe_Values.Look(ref otherId, "PhobosPast_Other", -1);
+        Scribe_Values.Look(ref oursName, "PhobosPast_OursName", "?");
+        Scribe_Values.Look(ref otherName, "PhobosPast_OtherName", "?");
+        Scribe_Values.Look(ref stage, "PhobosPast_Stage", "");
+        Scribe_Values.Look(ref exchanges, "PhobosPast_Exchanges");
+        Scribe_Values.Look(ref placeTile, "PhobosPast_Place", -1);
+        Scribe_Values.Look(ref begunAt, "PhobosPast_BegunAt");
+        Scribe_Values.Look(ref lastAt, "PhobosPast_LastAt", -1);
+        Scribe_Values.Look(ref endedAt, "PhobosPast_EndedAt");
+    }
+}
+
 /// <summary>Keeps who writes to whom with the game, and looks at a few of them each game hour: a modulo a tick.</summary>
 public sealed class GameComponent_PhobosCorrespondences : GameComponent
 {
     internal List<PhobosCorrespondence> pairs = new();
     internal List<PhobosWritersChoice> choices = new();
+    internal List<PhobosPastCorrespondence> past = new();
     internal int next, nextId = 1;
 
     public GameComponent_PhobosCorrespondences(Game game) => Correspondences.Reset();
@@ -352,11 +399,15 @@ public sealed class GameComponent_PhobosCorrespondences : GameComponent
         Scribe_Values.Look(ref nextId, "PhobosPairs_NextId", 1);
         if (Scribe.mode == LoadSaveMode.Saving) choices.RemoveAll(static each => each.pawn is not { Dead: false, Discarded: false });
         Scribe_Collections.Look(ref choices, "PhobosPairs_Choices", LookMode.Deep);
+        // Framework 0.472.0: the pairs that ended, for the Identity cards.
+        Scribe_Collections.Look(ref past, "PhobosPairs_Past", LookMode.Deep);
         pairs ??= new List<PhobosCorrespondence>();
         choices ??= new List<PhobosWritersChoice>();
+        past ??= new List<PhobosPastCorrespondence>();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         // A kind whose mod is gone takes its pairs with it, and what was chosen for it.
         pairs.RemoveAll(static pair => pair?.def == null || pair.ours == null);
+        past.RemoveAll(static each => each?.def == null);
         choices.RemoveAll(static each => each?.def == null || each.pawn == null);
         // Pairs from before Framework 0.470.0 have no number yet.
         foreach (PhobosCorrespondence pair in pairs)

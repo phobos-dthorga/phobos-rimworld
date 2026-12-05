@@ -132,6 +132,8 @@ public sealed class QslCard : IExposable
     public Faction? Faction;
     public string Place = "";
     public string Operator = "";
+    /// <summary>The operator's ID number (Radio 0.228.0), so their licence card counts their contacts; -1 on a card from before, matched by name.</summary>
+    public int OperatorId = -1;
     public int Tick;
     public string Report = "";
     public int Tiles;
@@ -177,6 +179,7 @@ public sealed class QslCard : IExposable
         Scribe_References.Look(ref Faction, "PhobosQslFaction");
         Scribe_Values.Look(ref Place, "PhobosQslPlace", "");
         Scribe_Values.Look(ref Operator, "PhobosQslOperator", "");
+        Scribe_Values.Look(ref OperatorId, "PhobosQslOperatorId", -1);
         Scribe_Values.Look(ref Tick, "PhobosQslTick");
         Scribe_Values.Look(ref Report, "PhobosQslReport", "");
         Scribe_Values.Look(ref Tiles, "PhobosQslTiles");
@@ -535,6 +538,7 @@ public static class RadioQsl
             Faction = faction,
             Place = settlement.LabelCap,
             Operator = colonist.LabelShort,
+            OperatorId = colonist.thingIDNumber,
             Tick = Find.TickManager.TicksAbs,
             Report = Report(link, link.Mode?.keyed == true),
             Tiles = tiles,

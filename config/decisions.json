@@ -1,47 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "identity-item",
-      "question": "Are a person's Identity cards only on the tab, or also a real thing a body drops and colonists can pick up?",
-      "context": "Identity design (ID11): strangers and the dead carry cards. A real item could be looted, hauled, stored or lost.",
-      "options": [
-        {
-          "id": "tab-only",
-          "label": "Tab only",
-          "detail": "The cards stay with the person or body and show on its Identity tab; nothing to haul or store"
-        },
-        {
-          "id": "item",
-          "label": "Also a real item",
-          "detail": "A body drops its papers as a thing; colonists can pick them up, keep them on a shelf, or lose them"
-        }
-      ],
-      "lean": "tab-only",
-      "why": "Nothing needs hauling or storing, and a dead colonist's cards still show on the body and a grave can keep them; an item can come later",
-      "from": "docs/development/identity-cards.md",
-      "asked": "2026-12-05"
-    },
-    {
-      "id": "identity-search",
-      "question": "Are a stranger's Identity cards readable at once, or only after a colonist searches them?",
-      "context": "Identity design (ID12): a short job on a body or a prisoner before their cards show.",
-      "options": [
-        {
-          "id": "search",
-          "label": "After a search",
-          "detail": "A short job on a body or prisoner; reading a raider becomes a small discovery"
-        },
-        {
-          "id": "at-once",
-          "label": "At once",
-          "detail": "Every stranger's cards show as soon as you select them"
-        }
-      ],
-      "lean": "search",
-      "why": "Makes reading a raider a small discovery rather than a list, and gives the radio-log and pen-pal news a moment to happen in",
-      "from": "docs/development/identity-cards.md",
-      "asked": "2026-12-05"
-    }
-  ]
+  "decisions": []
 }

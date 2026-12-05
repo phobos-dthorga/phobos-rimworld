@@ -161,7 +161,7 @@ Setting: **Colonists trade for and send crewless vehicles by radio**, on.
 
 ### Getting good at it
 
-- **A callsign of their own** comes after about 12 hours on the air. It is needed to [call by Morse](radio-hf.md#morse), and a practised voice is misheard less.
+- **A callsign of their own** comes after about 12 hours on the air. It is needed to [call by Morse](radio-hf.md#morse), and a practised voice is misheard less. It is kept once earned, on their radio licence in the [Identity tab](identity.md), so it stays the same if you later leave that home.
 - **The Elmer**: a newcomer who talks with somebody who has a callsign learns twice as fast towards theirs.
 - **Tinkering**: somebody with a callsign who can craft may spend their leisure tuning a station up, for +1 dB for three days.
 - **Abrasive** people sour a chat and hog the channel. **Kind** ones smooth it over.

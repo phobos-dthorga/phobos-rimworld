@@ -95,12 +95,12 @@ sealed class SketchMap
             Hilliness.Impassable => SketchGlyph.Peak,
             Hilliness.Mountainous => SketchGlyph.Mountain,
             Hilliness.LargeHills => SketchGlyph.Hill,
-            _ => QslArtRule.Ground(ground.PrimaryBiome?.defName ?? "") switch
+            _ => CardArtRule.Ground(ground.PrimaryBiome?.defName ?? "") switch
             {
-                QslGround.Trees => SketchGlyph.Trees,
-                QslGround.Swamp => SketchGlyph.Swamp,
-                QslGround.Dunes => SketchGlyph.Dunes,
-                QslGround.Snow => SketchGlyph.Snow,
+                CardGround.Trees => SketchGlyph.Trees,
+                CardGround.Swamp => SketchGlyph.Swamp,
+                CardGround.Dunes => SketchGlyph.Dunes,
+                CardGround.Snow => SketchGlyph.Snow,
                 _ => SketchGlyph.None,
             },
         };

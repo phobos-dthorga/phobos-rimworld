@@ -178,6 +178,7 @@ public static class RadioExpeditions
         {
             Place = dx.Place,
             Operator = op.LabelShort,
+            OperatorId = op.thingIDNumber,
             Tick = Find.TickManager.TicksAbs,
             Report = RadioQsl.Report(link.MarginDb, link.Mode.keyed),
             Tiles = (int)Find.WorldGrid.ApproxDistanceInTiles(station.parent.Map.Tile, dx.Tile),

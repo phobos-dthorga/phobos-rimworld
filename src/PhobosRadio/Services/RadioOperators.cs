@@ -10,7 +10,7 @@ namespace Phobos.Radio.Services;
 /// <summary>
 /// Habits from hours on the air (Radio 0.76.0; docs/development/radio-life-on-the-air.md, RN10): each over a colonist talks or answers in
 /// adds to their hours on the air (the Framework's practice record), and at the rules' hours they go by a callsign of their own, worked out
-/// as the colony's QSL callsigns are and never saved.
+/// as the colony's QSL callsigns are, and kept in their licence since Radio 0.228.0 (<see cref="RadioLicences"/>).
 /// <para>Cost: one addition to the practice record when an over ends; a callsign is worked out only when shown.</para>
 /// </summary>
 public static class RadioOperators
@@ -57,15 +57,20 @@ public static class RadioOperators
 
     /// <summary>
     /// A colonist's own callsign once they have the rules' hours on the air, else null: the colony's place prefix and call area, and letters
-    /// from the colonist, as a QSL card's callsign is made. It follows the colony's first home [A], so it is the same each time it is shown.
+    /// from the colonist, as a QSL card's callsign is made, from the colony's first home [A]. Since Radio 0.228.0 (docs/development/identity-cards.md,
+    /// ID7) it is kept once earned, in their licence, so it stays the same when that home is left; one earned before is kept the first time it is asked for.
     /// </summary>
     public static string? CallsignOf(Pawn pawn)
     {
+        if (RadioLicences.Of(pawn) is { } held) return held.Call;
         if (Hours(pawn) < RadioRulesDef.Current.operatorCallsignHours) return null;
         Map? home = Find.Maps.Where(map => map.IsPlayerHome).OrderBy(map => map.uniqueID).FirstOrDefault();
         PlanetTile tile = home?.Tile ?? pawn.Tile;
         if (!tile.Valid) return null;
-        return QslRule.Callsign(QslCalls.PlacePrefixOf(tile), Find.WorldGrid.LongLatOf(tile).y, pawn.thingIDNumber);
+        string call = QslRule.Callsign(QslCalls.PlacePrefixOf(tile), Find.WorldGrid.LongLatOf(tile).y, pawn.thingIDNumber);
+        // Only the colony's own are licensed; a stranger asked about (a radio friend's name) is worked out as before.
+        if (pawn.Faction == Faction.OfPlayer) RadioLicences.Issue(pawn, call, tile);
+        return call;
     }
 
     /// <summary>A colonist's short name, with their callsign once they have one.</summary>

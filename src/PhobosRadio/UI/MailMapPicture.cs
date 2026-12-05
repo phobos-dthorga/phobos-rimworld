@@ -234,12 +234,12 @@ public sealed class MailMapPicture
 
     static Color ColourOf(Tile ground, int id)
     {
-        Color colour = ground.WaterCovered ? Sea : QslArtRule.Ground(ground.PrimaryBiome?.defName ?? "") switch
+        Color colour = ground.WaterCovered ? Sea : CardArtRule.Ground(ground.PrimaryBiome?.defName ?? "") switch
         {
-            QslGround.Dunes => new Color(0.31f, 0.275f, 0.19f),
-            QslGround.Snow => new Color(0.36f, 0.395f, 0.42f),
-            QslGround.Swamp => new Color(0.165f, 0.22f, 0.185f),
-            QslGround.Trees => new Color(0.135f, 0.215f, 0.155f),
+            CardGround.Dunes => new Color(0.31f, 0.275f, 0.19f),
+            CardGround.Snow => new Color(0.36f, 0.395f, 0.42f),
+            CardGround.Swamp => new Color(0.165f, 0.22f, 0.185f),
+            CardGround.Trees => new Color(0.135f, 0.215f, 0.155f),
             _ => new Color(0.215f, 0.255f, 0.165f),
         };
         if (!ground.WaterCovered)

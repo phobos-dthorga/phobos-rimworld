@@ -1,3 +1,4 @@
+using Phobos.Framework.Rules;
 using System;
 
 namespace Phobos.Radio.Physics;
@@ -21,7 +22,7 @@ public enum RoadSurface
 /// What a vehicle's camera has in front of it. Only what the world map already says about the place: its hills, its biome, its road, its light and its
 /// weather, and whether a town is the next thing on the way.
 /// </summary>
-public readonly record struct RoadScene(int Seed, int Hills, QslGround Ground, RoadSurface Surface, double Daylight, double Hour)
+public readonly record struct RoadScene(int Seed, int Hills, CardGround Ground, RoadSurface Surface, double Daylight, double Hour)
 {
     /// <summary>Rain in mm an hour, and whether it falls as snow.</summary>
     public double RainMm { get; init; }
@@ -77,7 +78,7 @@ public sealed class RoadView
         focal = width * 0.82;
         horizon = height * 0.55;
         margin = width / 4;
-        for (int layer = 0; layer < 3; layer++) ridges[layer] = QslArtRule.Ridge(scene.Seed, scene.Hills, width + margin * 2, layer);
+        for (int layer = 0; layer < 3; layer++) ridges[layer] = CardArtRule.Ridge(scene.Seed, scene.Hills, width + margin * 2, layer);
 
         double day = Math.Clamp(scene.Daylight, 0, 1);
         double wet = Math.Clamp(scene.RainMm / 12.0, 0, 1);
@@ -93,10 +94,10 @@ public sealed class RoadView
 
         ground = scene.Ground switch
         {
-            QslGround.Trees => new Rgb(0.22, 0.34, 0.16),
-            QslGround.Dunes => new Rgb(0.76, 0.62, 0.40),
-            QslGround.Snow => new Rgb(0.80, 0.84, 0.89),
-            QslGround.Swamp => new Rgb(0.26, 0.31, 0.19),
+            CardGround.Trees => new Rgb(0.22, 0.34, 0.16),
+            CardGround.Dunes => new Rgb(0.76, 0.62, 0.40),
+            CardGround.Snow => new Rgb(0.80, 0.84, 0.89),
+            CardGround.Swamp => new Rgb(0.26, 0.31, 0.19),
             _ => new Rgb(0.40, 0.49, 0.24),
         };
         rock = new Rgb(0.38, 0.39, 0.43);
@@ -166,7 +167,7 @@ public sealed class RoadView
     {
         int from = Math.Max(0, (int)line - 1);
         bool clear = scene.RainMm <= 0;
-        (float lightX, float lightY) = QslArtRule.Light(scene.Hour);
+        (float lightX, float lightY) = CardArtRule.Light(scene.Hour);
         // The sun or moon is off to one side of the way, and seen only while it is near the way.
         double lx = lightX * Width - shift, ly = line + lightY * (Height - line) * 0.85, r = Height * 0.045;
         Rgb disc = scene.Daylight > 0.1 ? new Rgb(1.0, 0.93, 0.70) : new Rgb(0.86, 0.88, 0.93);
@@ -191,7 +192,7 @@ public sealed class RoadView
         {
             Rgb far = layer switch { 0 => Rgb.Mix(rock, ground, 0.2), 1 => Rgb.Mix(rock, ground, 0.55), _ => Rgb.Mix(rock, ground, 0.85) };
             double hide = 1 - Math.Exp(-(1500.0 - layer * 450.0) / (sight * 2.2));
-            bool cap = layer == 0 && scene.Hills >= 4 || scene.Snowed || scene.Ground == QslGround.Snow;
+            bool cap = layer == 0 && scene.Hills >= 4 || scene.Snowed || scene.Ground == CardGround.Snow;
             for (int x = 0; x < Width; x++)
             {
                 double top = line + (ridges[layer][x + margin + shift] - 0.27) * Height * 0.55;
@@ -257,7 +258,7 @@ public sealed class RoadView
                     if (onRoad && across < RoadHalf + 0.7) c = Rgb.Mix(road, c, 0.35 + 0.65 * (across - RoadHalf) / 0.7);
                     else if (!onRoad && Math.Abs(across - 0.95) < 0.22 && fine > 0.2) c = c * 0.90;
                     // Standing water, with a soft edge.
-                    if (scene.Ground == QslGround.Swamp && !scene.Snowed)
+                    if (scene.Ground == CardGround.Swamp && !scene.Snowed)
                         c = Rgb.Mix(c, skyLow, 0.55 * Math.Clamp((Smooth(side / 5 + 60, at / 7) - 0.66) / 0.05, 0, 1));
                 }
                 if (scene.RainMm > 0 && !scene.Freezing && onRoad && across < RoadHalf) c = Rgb.Mix(c, skyLow, 0.16);
@@ -288,10 +289,10 @@ public sealed class RoadView
         double here = Bend(metres);
         (double trees, double bushes, double stones) = scene.Ground switch
         {
-            QslGround.Trees => (0.62, 0.16, 0.05),
-            QslGround.Swamp => (0.38, 0.30, 0.02),
-            QslGround.Dunes => (0.05, 0.10, 0.12),
-            QslGround.Snow => (0.07, 0.02, 0.14),
+            CardGround.Trees => (0.62, 0.16, 0.05),
+            CardGround.Swamp => (0.38, 0.30, 0.02),
+            CardGround.Dunes => (0.05, 0.10, 0.12),
+            CardGround.Snow => (0.07, 0.02, 0.14),
             _ => (0.12, 0.20, 0.06),
         };
         stones *= 0.6 + scene.Hills * 0.35;
@@ -323,7 +324,7 @@ public sealed class RoadView
     void Tree(double x, double foot, double size, double grow, int key, double haze, double lamp)
     {
         Rgb trunk = new(0.30, 0.22, 0.15);
-        if (scene.Ground == QslGround.Dunes)
+        if (scene.Ground == CardGround.Dunes)
         {
             // A tall cactus with an arm or two.
             Rgb green = new(0.30, 0.43, 0.24);
@@ -334,8 +335,8 @@ public sealed class RoadView
             Pillar(x + way * reach, arm, thick * 0.85, tall * 0.33, green, haze, lamp);
             return;
         }
-        bool conifer = scene.Ground == QslGround.Snow || scene.Snowed || scene.Ground == QslGround.Trees && Noise(scene.Seed, 77) > 0.5;
-        Rgb leaf = conifer ? new Rgb(0.13, 0.26, 0.16) : scene.Ground == QslGround.Swamp ? new Rgb(0.22, 0.30, 0.16) : new Rgb(0.22, 0.38, 0.15);
+        bool conifer = scene.Ground == CardGround.Snow || scene.Snowed || scene.Ground == CardGround.Trees && Noise(scene.Seed, 77) > 0.5;
+        Rgb leaf = conifer ? new Rgb(0.13, 0.26, 0.16) : scene.Ground == CardGround.Swamp ? new Rgb(0.22, 0.30, 0.16) : new Rgb(0.22, 0.38, 0.15);
         leaf = leaf * (0.8 + 0.4 * Noise(key, 11));
         if (conifer)
         {
@@ -365,8 +366,8 @@ public sealed class RoadView
     {
         Rgb leaf = scene.Ground switch
         {
-            QslGround.Dunes => new Rgb(0.52, 0.47, 0.28),
-            QslGround.Swamp => new Rgb(0.33, 0.40, 0.20),
+            CardGround.Dunes => new Rgb(0.52, 0.47, 0.28),
+            CardGround.Swamp => new Rgb(0.33, 0.40, 0.20),
             _ => new Rgb(0.29, 0.40, 0.18),
         };
         if (scene.Snowed) leaf = Rgb.Mix(leaf, White, 0.55);
@@ -379,7 +380,7 @@ public sealed class RoadView
         double wide = (0.5 + 1.1 * Noise(key, 50)) * size;
         Rgb c = rock * (0.95 + 0.35 * Noise(key, 51));
         Round(x, foot, wide, 0.7, c, key, haze, lamp, half: true);
-        if (scene.Snowed || scene.Ground == QslGround.Snow) Round(x, foot + wide * 0.35, wide * 0.72, 0.5, White, key, haze, lamp, half: true);
+        if (scene.Snowed || scene.Ground == CardGround.Snow) Round(x, foot + wide * 0.35, wide * 0.72, 0.5, White, key, haze, lamp, half: true);
     }
 
     // ---- A town ahead ----
