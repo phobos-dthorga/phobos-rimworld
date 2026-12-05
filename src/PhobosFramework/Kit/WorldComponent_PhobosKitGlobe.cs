@@ -23,6 +23,9 @@ public class WorldComponent_PhobosKitGlobe : WorldComponent
 
     public WorldComponent_PhobosKitGlobe(World world) : base(world) { }
 
+    /// <summary>Whether the camera stays with the selected mark (<see cref="KitGlobe.Following"/>).</summary>
+    public bool Following;
+
     /// <summary>The mark the selected-mark object follows, while it is selected.</summary>
     public KitGlobeMark? SelectedMark => shown is { Destroyed: false } ? shown.Mark : null;
 
@@ -41,14 +44,20 @@ public class WorldComponent_PhobosKitGlobe : WorldComponent
 
     public override void WorldComponentUpdate()
     {
-        if (shown == null) return;
+        if (shown == null)
+        {
+            Following = false;
+            return;
+        }
         if (shown.Destroyed || !Find.WorldSelector.IsSelected(shown))
         {
             // Nothing selects it any more: it goes, so the globe never holds a mark nobody is looking at.
             if (!shown.Destroyed && Find.WorldObjects.Contains(shown)) Find.WorldObjects.Remove(shown);
             shown = null;
+            Following = false;
             return;
         }
+        if (Following && WorldRendererUtility.WorldSelected) Find.WorldCameraDriver.JumpTo(shown.DrawPos);
         // It follows its mark by key; a mark not handed over this frame (the planet not shown, or the thing lost) keeps where it was last.
         object? key = shown.Mark?.Key;
         if (key == null) return;
@@ -122,6 +131,7 @@ public class WorldComponent_PhobosKitGlobe : WorldComponent
     private static void Draw(KitGlobeMark mark, Rect area)
     {
         Color colour = mark.Colour;
+        if (mark.Shape == KitMarkShape.Beside) return;
         if (mark.Shape == KitMarkShape.Patch) colour.a *= PatchAlpha;
         GUI.color = colour;
         GUI.DrawTexture(area, mark.Shape == KitMarkShape.Blip && mark.Icon != null ? mark.Icon : KitGlobe.SoftDot);

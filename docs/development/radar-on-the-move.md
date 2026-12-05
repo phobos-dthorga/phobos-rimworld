@@ -1,6 +1,8 @@
 # Radar on the move, and every contact on the world map (6 Dec 2026)
 
-**Status (6 Dec 2026):** research and record only: nothing here is built. Both parts wait for the owner's word, and lean on
+**Status (6 Dec 2026):** **part B is built** (RMV10 to RMV15, Radio Framework 0.234.0 and Framework 0.478.0, on the owner's go of 6 Dec 2026 for
+the whole research round): not yet tested in game, test row 1951; **a `perf.py` recording before and after is owed** (the owner was
+asleep). Part A is research and record only, and waits for its slices. Both parts lean on
 [three frameworks to gather](frameworks-to-gather-2026-12-06.md) (the world map kit, one emitter model, devices on vehicles).
 
 The owner, 6 Dec 2026 [O]:
@@ -105,12 +107,12 @@ Built on the world map kit (GAT1, GAT2).
 
 | Row | What | Notes |
 | --- | --- | --- |
-| RMV10 | **Every contact has a label** | Friends and hostiles labelled always, up to a number in view [A] (the nearest first, so a busy sky does not drown the map); the rest on hover. The colours stay the scope's |
-| RMV11 | **Rough contacts drawn too** | An over-the-horizon contact as a patch about a tile wide, in its colour, with its label; never a precise blip, because it is not known precisely |
-| RMV12 | **From the scope to the map** | A click on a blip on the scope, or on a contact's row in the list beside it, switches to the world map, moves the camera there and selects the contact |
-| RMV13 | **A contact you can select** | One reusable "selected mark" world object follows the selected contact (GAT2; never saved, by the game's own rule for a Def with `saved` false). Its info pane: what it is, friend or foe, height, speed and heading, which radar sees it, since when. Its buttons: **follow** (the camera stays with it) and **open the scope on it** |
-| RMV14 | **Real objects stay the game's** | Where the contact is a real object (a Vehicle Framework flight, the player's pods), the jump selects that object itself, so its own buttons work; our label is drawn beside the game's icon |
-| RMV15 | **Lost contacts** | A contact that leaves every radar's sight keeps a fading "last seen" mark for as long as its trail lasts, so it can still be found and clicked |
+| RMV10 | **Every contact has a label** | Friends and hostiles labelled always, up to a number in view [A] (the nearest first, so a busy sky does not drown the map); the rest on hover. The colours stay the scope's **Built (Radio 0.234.0): friends and hostiles `Always`, capped at the kit's 12 a frame, nearest first; others while their home is selected, and on hover.** |
+| RMV11 | **Rough contacts drawn too** | An over-the-horizon contact as a patch about a tile wide, in its colour, with its label; never a precise blip, because it is not known precisely **Built: a `Patch` one tile wide.** |
+| RMV12 | **From the scope to the map** | A click on a blip on the scope, or on a contact's row in the list beside it, switches to the world map, moves the camera there and selects the contact **Built: a click on a blip or a list row closes the scope and selects the contact on the world map (`RadarMarks.GoTo`); a thing over the colony is jumped to on its map.** |
+| RMV13 | **A contact you can select** | One reusable "selected mark" world object follows the selected contact (GAT2; never saved, by the game's own rule for a Def with `saved` false). Its info pane: what it is, friend or foe, height, speed and heading, which radar sees it, since when. Its buttons: **follow** (the camera stays with it) and **open the scope on it** **Built: `RadarContactSelection`; speed and heading from the track's last two plots (`RadarTracks.MotionOf`), "since" from its first (`FirstSeen`); the buttons are the kit's follow (`KitGlobe.Following`) and the scope.** |
+| RMV14 | **Real objects stay the game's** | Where the contact is a real object (a Vehicle Framework flight, the player's pods), the jump selects that object itself, so its own buttons work; our label is drawn beside the game's icon **Built: a `Beside` mark with `Real` set, so the click selects the object itself.** |
+| RMV15 | **Lost contacts** | A contact that leaves every radar's sight keeps a fading "last seen" mark for as long as its trail lasts, so it can still be found and clicked **Built: `RadarTracks.Lost`, recomputed only when a look changes anything; a fading mark from just lost to three hours, clickable, with a pane of its own.** |
 | RMV16 | **The fault read** | Done 6 Dec 2026 (above): no fault found in `RadarWorldView.cs`. If row 1795 still fails once RMV10 to RMV15 are in, the next step is a look inside the running game while it happens (ask the owner first) |
 
 ### The four questions (part B)

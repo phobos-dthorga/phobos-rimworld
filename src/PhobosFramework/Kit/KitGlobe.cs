@@ -120,6 +120,47 @@ public static class KitGlobe
     /// <summary>Whether the mark with this key is the one selected now.</summary>
     public static bool IsSelected(object key) => Selected is { } mark && Equals(mark.Key, key);
 
+    /// <summary>
+    /// Whether the camera stays with the selected mark (RMV13 in docs/development/radar-on-the-move.md): turned each frame to wherever it is now,
+    /// until it is turned off or nothing is selected. Only the player's view: never saved.
+    /// </summary>
+    public static bool Following
+    {
+        get => Find.World?.GetComponent<WorldComponent_PhobosKitGlobe>()?.Following ?? false;
+        set
+        {
+            if (Find.World?.GetComponent<WorldComponent_PhobosKitGlobe>() is { } globe) globe.Following = value;
+        }
+    }
+
+    private static Texture2D? followIcon;
+
+    /// <summary>A follow button's picture, drawn once: a sight's rings and cross.</summary>
+    public static Texture2D FollowIcon => followIcon ??= MakeFollowIcon();
+
+    private static Texture2D MakeFollowIcon()
+    {
+        const int size = 64;
+        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, name = "PhobosKitFollowIcon" };
+        var pixels = new Color32[size * size];
+        float centre = (size - 1) / 2f;
+        var ink = new Color(0.85f, 0.9f, 0.85f, 1f);
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float dx = x - centre, dy = y - centre, r = Mathf.Sqrt(dx * dx + dy * dy);
+                bool ring = Mathf.Abs(r - 26f) < 2.2f || Mathf.Abs(r - 12f) < 2f;
+                bool cross = (Mathf.Abs(dx) < 1.6f || Mathf.Abs(dy) < 1.6f) && r > 16f && r < 31f;
+                bool dot = r < 4f;
+                pixels[y * size + x] = ring || cross || dot ? ink : Color.clear;
+            }
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply(false, true);
+        return texture;
+    }
+
     /// <summary>Shows the world map and turns the camera to a point on the globe.</summary>
     public static void JumpTo(Vector3 point)
     {

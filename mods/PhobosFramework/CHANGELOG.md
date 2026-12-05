@@ -60,6 +60,14 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.478.0] - 2026-12-06 - Draft
+
+The world map kit draws its first marks: the radio's radar contacts. Not yet tested in game (row 1951). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT1, GAT2).
+
+### For modders
+
+- **The world map kit can follow a selected mark, and mark beside the game's own icons** (RMV13 and RMV14 in docs/development/radar-on-the-move.md): KitGlobe.Following keeps the camera on the selected mark until it is turned off or nothing is selected, with a ready picture for its button (KitGlobe.FollowIcon); a mark of shape Beside draws only its label, hover card and click, beside something the game draws itself.
+
 ## [0.477.0] - 2026-12-06 - Draft
 
 A beaten raid weakens the town it came from, an idea from Location Matters by Black Phoenix. Not yet tested in game (rows 1948 to 1950). One setting is new, on by default. The design is docs/development/location-matters-lessons.md.

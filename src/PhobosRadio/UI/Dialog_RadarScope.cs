@@ -211,6 +211,7 @@ public class Dialog_RadarScope : KitPanel
             Widgets.DrawLine(centre, centre + Direction(sweep - trail * 2.5f) * radius, new Color(0.35f, 1f, 0.45f, alpha), trail == 0 ? 2f : 3f);
         }
 
+        RadarContact? clicked = null;
         foreach (RadarContact contact in contacts)
         {
             float r = Mathf.Min(1f, (float)(contact.RangeMetres / 1000.0 / maxKm)) * radius;
@@ -220,11 +221,24 @@ public class Dialog_RadarScope : KitPanel
             float glow = (then != null ? 1f : 1f - since / 360f * 0.75f) * Mathf.Lerp(1f, 0.33f, contact.AgeTicks / (float)GenDate.TicksPerHour);
             Color colour = RadarSymbols.ColourOf(contact.Identity);
             GUI.color = new Color(colour.r, colour.g, colour.b, glow);
-            GUI.DrawTexture(new Rect(at.x - 7f, at.y - 7f, 14f, 14f), RadarSymbols.Blip(contact.Identity));
+            var blip = new Rect(at.x - 7f, at.y - 7f, 14f, 14f);
+            GUI.DrawTexture(blip, RadarSymbols.Blip(contact.Identity));
             Widgets.Label(new Rect(at.x + 8f, at.y - 8f, 140f, 18f), contact.Title.Truncate(140f));
+            // Radio 0.234.0 (RMV12): a click on a blip goes to it.
+            Rect hit = blip.ExpandedBy(4f);
+            if (Mouse.IsOver(hit)) TooltipHandler.TipRegion(hit, "PhobosRadarMark_ScopeClickTip".Translate());
+            if (Widgets.ButtonInvisible(hit)) clicked = contact;
         }
         GUI.color = Color.white;
         Text.Font = GameFont.Small;
+        if (clicked != null) GoTo(clicked);
+    }
+
+    /// <summary>From the scope to the contact (Radio 0.234.0, RMV12): on the world map, selected; the scope closes, and the contact's buttons open it again.</summary>
+    private void GoTo(RadarContact contact)
+    {
+        Close();
+        RadarMarks.GoTo(contact, map);
     }
 
     private void DrawTrails(IReadOnlyList<RadarTrail> trails, Vector2 centre, float radius, float maxKm)
@@ -312,6 +326,7 @@ public class Dialog_RadarScope : KitPanel
         Rect inner = new(0f, 0f, outer.width - 16f, contacts.Count * 46f);
         Widgets.BeginScrollView(outer, ref listScroll, inner);
         float row = 0f;
+        RadarContact? goTo = null;
         foreach (RadarContact contact in contacts.OrderBy(c => c.RangeMetres))
         {
             Rect line = new(0f, row, inner.width, 44f);
@@ -321,7 +336,11 @@ public class Dialog_RadarScope : KitPanel
             Rect name = new(line.x + 16f, line.y, line.width - 16f, 22f);
             string title = contact.Title;
             Widgets.Label(name, title.Truncate(name.width));
-            if (Mouse.IsOver(line)) TooltipHandler.TipRegion(line, title);
+            if (Mouse.IsOver(line))
+            {
+                Widgets.DrawHighlight(line);
+                TooltipHandler.TipRegion(line, title + "\n\n" + "PhobosRadarMark_ScopeClickTip".Translate());
+            }
             Text.Font = GameFont.Tiny;
             string where = (contact.Rough ? "PhobosRadar_ContactLineRough" : "PhobosRadar_ContactLine").Translate(("PhobosRadar_Identity" + contact.Identity).Translate().Named("IDENTITY"),
                 RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING"), Distance(contact.RangeMetres).Named("RANGE"),
@@ -333,8 +352,10 @@ public class Dialog_RadarScope : KitPanel
             Widgets.Label(new Rect(line.x + 16f, line.y + 20f, line.width - 16f, 22f), where);
             Text.Font = GameFont.Small;
             row += 46f;
+            if (Widgets.ButtonInvisible(line)) goTo = contact;
         }
         Widgets.EndScrollView();
+        if (goTo != null) GoTo(goTo);
     }
 
     /// <summary>How an over-the-horizon radar's picture stands, in a line.</summary>

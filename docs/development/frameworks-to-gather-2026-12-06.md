@@ -169,7 +169,7 @@ here, 6 Dec 2026, "for other sessions to follow"). The order is the agent's lean
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | The radar's maths into the Framework core, behaviour unchanged | GAT6 | this record | — | rule tests give the same figures before and after | Framework and Radio, unreleased (6 Dec 2026): behaviour unchanged, figures proved the same |
 | 2 | The world map kit, and the one selected mark (never saved) | GAT1, GAT2 | this record | — | code guard "world-kit" | Framework, unreleased (6 Dec 2026): the kit, its selected mark and the guard; nothing draws through its marks yet (slice 3 is first) |
-| 3 | Clickable, labelled contacts on the world map | RMV10 to RMV15 | [radar on the move](radar-on-the-move.md) | 2 | answers test row 1795 (passed in part) | |
+| 3 | Clickable, labelled contacts on the world map | RMV10 to RMV15 | [radar on the move](radar-on-the-move.md) | 2 | answers test row 1795 (passed in part) | Radio 0.234.0, Framework 0.478.0 (6 Dec 2026): test row 1951; perf recording owed, before and after |
 | 4 | Flares and chaff worth seeing: core and halo, light on the ground, falling arcs, trails, chaff clouds, sound, salvo programmes | ACM1 to ACM8 | [aircraft countermeasures](aircraft-countermeasures.md) | — | perf | |
 | 5 | One flare stock where Potemkin Villager's suite is fitted; the Griffon into the tie-in | ACM16, ACM17 | [aircraft countermeasures](aircraft-countermeasures.md) | — | by-name reads guarded by `check-targets.py` | |
 | 6 | The planet turns under orbits; a day's passes kept; older saves carried over with a letter | SPL1 to SPL4 | [satellite planner](satellite-planner.md) | — | **changes built behaviour: build it alone, so it is tested alone** | |

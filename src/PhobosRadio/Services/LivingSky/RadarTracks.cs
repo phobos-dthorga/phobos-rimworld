@@ -252,6 +252,52 @@ public sealed class RadarTracks : MapComponent
         return trails;
     }
 
+    /// <summary>
+    /// How fast and which way a contact was going over its last two plots (Radio 0.234.0, RMV13): km an hour and a bearing; null for a
+    /// contact seen once or not followed.
+    /// </summary>
+    public (float Kmh, float Heading)? MotionOf(object key)
+    {
+        if (!newest.TryGetValue(KeyOf(key), out RadarTrack? track) || track.line.Points.Count < 2) return null;
+        TrackPoint a = track.line.Points[track.line.Points.Count - 2], b = track.line.Points[track.line.Points.Count - 1];
+        if (b.Tick <= a.Tick) return null;
+        float radius = Find.WorldGrid.GetTileCenter(map.Tile).magnitude;
+        (float heading, float tiles) = RadarPlaces.From(RadarPlaces.Vector(a.At, radius), RadarPlaces.Vector(b.At, radius));
+        float hours = (b.Tick - a.Tick) / (float)GenDate.TicksPerHour;
+        return (tiles * RadioRulesDef.Current.radarMetresPerWorldTile / 1000f / hours, heading);
+    }
+
+    /// <summary>The tick this home's radars first saw a contact, as one track (Radio 0.234.0, RMV13); null for one not followed.</summary>
+    public int? FirstSeen(object key) => newest.TryGetValue(KeyOf(key), out RadarTrack? track) ? track.first : null;
+
+    readonly List<(RadarTrack Track, Vector3 At, float Age)> lost = new();
+    readonly HashSet<string> liveKeys = new();
+    (int Tick, int Version) lostAt = (-1, -1);
+
+    /// <summary>
+    /// What this home's radars saw and see no more (Radio 0.234.0, RMV15): where each was last seen, and how faded (0 just lost, 1 gone), for as
+    /// long as its trail lasts. Worked out again only when a look changes anything or a look's time passes.
+    /// </summary>
+    public IReadOnlyList<(RadarTrack Track, Vector3 At, float Age)> Lost(List<RadarContact> live)
+    {
+        int now = Find.TickManager.TicksGame, step = RadioRulesDef.Current.radarLookTicks;
+        int tick = now - now % step;
+        if (lostAt == (tick, Version)) return lost;
+        lostAt = (tick, Version);
+        lost.Clear();
+        liveKeys.Clear();
+        foreach (RadarContact contact in live) liveKeys.Add(KeyOf(contact.Key));
+        float radius = Find.WorldGrid.GetTileCenter(map.Tile).magnitude;
+        foreach (RadarTrack track in newest.Values)
+        {
+            if (track.burst || liveKeys.Contains(track.key) || track.line.Points.Count == 0) continue;
+            int since = now - track.line.Last;
+            if (since <= GapTicks || since > TrailTicks) continue;
+            lost.Add((track, RadarPlaces.Vector(track.line.Points[track.line.Points.Count - 1].At, radius), since / (float)TrailTicks));
+        }
+        return lost;
+    }
+
     /// <summary>The sky as this home saw it at a tick of the last day.</summary>
     public List<RadarContact> Then(int tick)
     {

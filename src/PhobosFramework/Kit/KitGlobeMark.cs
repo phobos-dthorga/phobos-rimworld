@@ -26,6 +26,8 @@ public enum KitMarkShape
     Blip,
     /// <summary>A soft patch about <see cref="KitGlobeMark.Tiles"/> tiles wide on the globe, for a place known only roughly.</summary>
     Patch,
+    /// <summary>Nothing drawn: only the label, hover card and click, beside something the game draws itself (its own icon for a real object).</summary>
+    Beside,
 }
 
 /// <summary>

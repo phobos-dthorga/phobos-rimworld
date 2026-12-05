@@ -53,6 +53,15 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.234.0] - 2026-12-06 - Draft
+
+Every radar contact can be found on the world map. Not yet tested in game (row 1951). No setting is new. Needs D'thorga Framework 0.478.0. The design is docs/development/radar-on-the-move.md (RMV10 to RMV15).
+
+### Added
+
+- **Radar contacts on the world map have names, and can be clicked** (RMV10 to RMV15, the owner's go of 6 Dec 2026, after a friendly aircraft on the scope could not be found on the map): friends and hostiles are named beside their marks without the mouse on them, the nearest twelve; a contact seen over the horizon is a soft patch about a tile wide, since it is known only roughly; a contact lost keeps a fainter "last seen" mark for as long as its trail lasts. A click selects it: an aircraft that is a world object of its own is selected itself, and anything else through one stand-in that follows it, with a pane saying what it is, friend or foe, height, speed and heading, which radar sees it and for how long, and two buttons, Follow and Open the scope.
+- **The scope takes you there** (RMV12): a click on a blip, or on a row of the list beside it, closes the scope and turns the world map to that contact, selected. A thing over the colony is jumped to on the colony's map.
+
 ## [0.233.0] - 2026-12-06 - Draft
 
 A beaten raid weakens the town it came from. Not yet tested in game (row 1950). No setting of this mod is new. Needs D'thorga Framework 0.477.0. The design is docs/development/location-matters-lessons.md.

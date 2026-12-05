@@ -139,6 +139,10 @@
     "1948": {"parts": {"its people noted": ["world.raid-watched"], "a loss counted": ["world.town-losses"], "the pane says so": ["world.town-losses-pane"]}},
     "1949": [{"key": "world.town-defenders-thinned", "expect": {"share": "0.5..0.999"}}],
     "1950": [{"key": "radio.town-savings-lost", "expect": {"silver": "> 0"}}],
+    "1951": {"parts": {
+      "from the scope": ["radio.radar-scope-goto"],
+      "its pane": ["radio.radar-mark-selected"]
+    }},
     "1829": ["radio.mail-many"],
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],
