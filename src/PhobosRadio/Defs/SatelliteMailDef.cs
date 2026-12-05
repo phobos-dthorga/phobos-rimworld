@@ -4,6 +4,7 @@ using Phobos.Radio.Services;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Radio;
 
@@ -71,7 +72,7 @@ public class SatelliteMailDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (SatelliteMailWorker)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<SatelliteMailWorker>(workerClass, typeof(SatelliteMailWorker));
             worker.Def = this;
             return worker;
         }
@@ -91,7 +92,7 @@ public class SatelliteMailDef : Def
         if (betweenHomes && (goodwillCost != 0 || goodwillGain != 0)) yield return "mail between homes has no goodwill";
         if (asked && (betweenHomes || oneWay)) yield return "only a town is asked, and it answers";
         if (repeatDays.Count > 0 && (!asked || goodwillCost > 0 || repeatDays.Exists(days => days < everyDays))) yield return "only what is asked for, costs no goodwill and may be sent that often can be ordered for good";
-        if (!typeof(SatelliteMailWorker).IsAssignableFrom(workerClass)) yield return $"{workerClass} is not a SatelliteMailWorker";
+        if (DefWorkers.Problem<SatelliteMailWorker>(workerClass) is { } workerProblem) yield return workerProblem;
     }
 }
 

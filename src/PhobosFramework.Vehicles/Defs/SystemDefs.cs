@@ -380,7 +380,7 @@ public class PhobosVehicleSystemDef : Def
 
     [Unsaved] VehicleSystemWorker? worker;
 
-    public VehicleSystemWorker Worker => worker ??= (VehicleSystemWorker)System.Activator.CreateInstance(workerClass)!;
+    public VehicleSystemWorker Worker => worker ??= DefWorkers.Make<VehicleSystemWorker>(workerClass, typeof(VehicleSystemWorker));
 
     public int QuantityIndex(string name)
     {
@@ -394,7 +394,7 @@ public class PhobosVehicleSystemDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (workerClass == null || !typeof(VehicleSystemWorker).IsAssignableFrom(workerClass)) yield return "workerClass must be a VehicleSystemWorker";
+        if (DefWorkers.Problem<VehicleSystemWorker>(workerClass) is { } workerProblem) yield return workerProblem;
         var names = new HashSet<string>();
         foreach (QuantitySpec quantity in quantities)
         {

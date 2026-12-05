@@ -7,6 +7,7 @@ using Vehicles;
 using Verse;
 using Verse.AI;
 using Phobos.Framework.Persistence;
+using Phobos.Framework.Rules;
 
 namespace Phobos.VehicleSystems;
 
@@ -33,7 +34,7 @@ public class PhobosVehicleVisitDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (VisitWorker)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<VisitWorker>(workerClass, typeof(VisitWorker));
             worker.def = this;
             return worker;
         }
@@ -43,7 +44,7 @@ public class PhobosVehicleVisitDef : Def
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (jobDef == null) yield return "has no jobDef";
-        if (workerClass == null || !typeof(VisitWorker).IsAssignableFrom(workerClass)) yield return "workerClass is not a VisitWorker";
+        if (DefWorkers.Problem<VisitWorker>(workerClass) is { } workerProblem) yield return workerProblem;
     }
 }
 

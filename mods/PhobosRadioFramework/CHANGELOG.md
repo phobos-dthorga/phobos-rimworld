@@ -57,6 +57,10 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 
 - **Seen-in-play notes go through the Framework's one helper** (6 Dec 2026): sixteen copies of the same code became one. Nothing in play changes.
 
+### Fixed
+
+- **A worker class that cannot be made is named at load** (6 Dec 2026): a Def naming one now says so in the game's config errors and falls back to its default worker, where some failed with a bare error in play. Only another mod's or a broken Def is affected.
+
 ## [0.230.0] - 2026-12-05 - Draft
 
 With D'thorga Framework 0.474.0: a rare station can be found and called (the owner could not work one from its letter, 5 Dec 2026).

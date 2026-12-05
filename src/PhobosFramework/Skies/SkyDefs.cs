@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using Verse;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Framework.Skies;
 
@@ -76,7 +77,7 @@ public class PhobosSkyDangerDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (SkyDanger)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<SkyDanger>(workerClass);
             worker.def = this;
             return worker;
         }
@@ -85,6 +86,6 @@ public class PhobosSkyDangerDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (workerClass == null || !typeof(SkyDanger).IsAssignableFrom(workerClass) || workerClass.IsAbstract) yield return "workerClass is not a SkyDanger that can be made";
+        if (DefWorkers.Problem<SkyDanger>(workerClass) is { } workerProblem) yield return workerProblem;
     }
 }

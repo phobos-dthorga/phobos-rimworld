@@ -31,6 +31,7 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 ### Fixed
 
 - **Seen-in-play notes carry what they were seen on** (6 Dec 2026): notes for testing now pass the thing, its case and its figures, as the Radio's and the vehicles' do, so each is written once per thing rather than once a session. Only with D'thorga Framework's seen-in-play setting on; nothing else in play changes.
+- **A worker class that cannot be made is named at load** (6 Dec 2026): a Def naming one now says so in the game's config errors and falls back to its default worker, where some failed with a bare error in play. Only another mod's or a broken Def is affected.
 
 ## [0.46.2] - 2026-12-05 - Draft
 

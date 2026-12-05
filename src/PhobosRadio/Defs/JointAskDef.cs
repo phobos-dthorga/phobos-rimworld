@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Radio;
 
@@ -59,7 +60,7 @@ public class JointAskDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (JointAskWorker)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<JointAskWorker>(workerClass, typeof(JointAskWatch));
             worker.Def = this;
             return worker;
         }
@@ -68,7 +69,7 @@ public class JointAskDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (!typeof(JointAskWorker).IsAssignableFrom(workerClass)) yield return "workerClass must be a JointAskWorker";
+        if (DefWorkers.Problem<JointAskWorker>(workerClass) is { } workerProblem) yield return workerProblem;
         if (words == null || thanks == null) yield return "an ask needs its words and its thanks";
         if (asksText.NullOrEmpty() || waitText.NullOrEmpty() || metText.NullOrEmpty()) yield return "an ask needs asksText, waitText and metText";
     }

@@ -403,6 +403,19 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "def-workers",
+      "rule": "A Def's worker is made from its workerClass through DefWorkers, so every Def checks it the same way at load and falls back to its default worker (sixteen copies had drifted; docs/development/ui-kit-2026-12-06.md).",
+      "use": "DefWorkers.Make and DefWorkers.Problem (src/PhobosFramework/Rules/DefWorkers.cs)",
+      "pattern": "Activator\\.CreateInstance\\(\\s*workerClass",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Rules/DefWorkers.cs",
+          "why": "the shared place itself"
+        }
+      ]
     }
   ]
 }

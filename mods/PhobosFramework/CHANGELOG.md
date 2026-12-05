@@ -49,6 +49,7 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 ### For modders
 
 - **Seen-in-play notes through one helper** (SeenNotes, 6 Dec 2026): the rules a note follows, which sixteen copies across our mods had each written, now in one place. Another mod can take notes the same way, with its own name and version.
+- **A Def's worker through one helper** (DefWorkers, 6 Dec 2026): sixteen Defs made their worker from workerClass by hand, and their load checks differed. Now every one names a missing class, an abstract one or one with no empty constructor at load, and a Def with a default worker falls back to it rather than failing in play. Another mod's Defs can use it too.
 
 ## [0.474.0] - 2026-12-05 - Draft
 

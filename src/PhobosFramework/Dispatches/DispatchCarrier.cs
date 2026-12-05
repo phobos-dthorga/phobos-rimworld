@@ -4,6 +4,7 @@ using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Framework.Dispatches;
 
@@ -29,7 +30,7 @@ public class PhobosCarrierDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (DispatchCarrier)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<DispatchCarrier>(workerClass, typeof(DispatchCarrier_Shuttle));
             worker.def = this;
             return worker;
         }
@@ -38,7 +39,7 @@ public class PhobosCarrierDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (workerClass == null || !typeof(DispatchCarrier).IsAssignableFrom(workerClass) || workerClass.IsAbstract) yield return "workerClass is not a DispatchCarrier that can be made";
+        if (DefWorkers.Problem<DispatchCarrier>(workerClass) is { } workerProblem) yield return workerProblem;
         if (!ground && !space && !road) yield return "it goes nowhere: neither ground, space nor road";
     }
 }

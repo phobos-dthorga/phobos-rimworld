@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Phobos.Dosing.Needs;
 using Phobos.Dosing.Rules;
+using Phobos.Framework.Rules;
 using Verse;
 
 namespace Phobos.Dosing.Defs;
@@ -39,7 +40,7 @@ public class PhobosCareNeedDef : Def
             if (worker == null)
             {
                 // A Def with no worker class, or one that cannot be made, gets the base worker: a need nobody has (ConfigErrors says why).
-                worker = Activator.CreateInstance(workerClass ?? typeof(CareNeedWorker)) as CareNeedWorker ?? new CareNeedWorker();
+                worker = DefWorkers.Make<CareNeedWorker>(workerClass, typeof(CareNeedWorker));
                 worker.def = this;
             }
             return worker;
@@ -49,8 +50,7 @@ public class PhobosCareNeedDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (workerClass == null) yield return "has no workerClass";
-        else if (!typeof(CareNeedWorker).IsAssignableFrom(workerClass)) yield return "workerClass " + workerClass + " is not a CareNeedWorker";
+        if (DefWorkers.Problem<CareNeedWorker>(workerClass) is { } workerProblem) yield return workerProblem;
     }
 }
 

@@ -60,7 +60,7 @@ public class WorldLetterDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (WorldLetterWorker)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<WorldLetterWorker>(workerClass, typeof(WorldLetterWorker));
             worker.Def = this;
             return worker;
         }
@@ -69,7 +69,7 @@ public class WorldLetterDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (!typeof(WorldLetterWorker).IsAssignableFrom(workerClass)) yield return $"{workerClass} is not a WorldLetterWorker";
+        if (DefWorkers.Problem<WorldLetterWorker>(workerClass) is { } workerProblem) yield return workerProblem;
         if (words == null) yield return "it has no words";
         if (kind == null) yield return "it has no kind of message";
         if (trueChance is < 0f or > 1f) yield return "trueChance is a share from 0 to 1";

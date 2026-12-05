@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Framework.Correspondence;
 
@@ -64,7 +65,7 @@ public class PhobosCorrespondenceDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (PhobosCorrespondenceWorker)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<PhobosCorrespondenceWorker>(workerClass, typeof(PhobosCorrespondenceWorker));
             worker.Def = this;
             return worker;
         }
@@ -75,7 +76,7 @@ public class PhobosCorrespondenceDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (!typeof(PhobosCorrespondenceWorker).IsAssignableFrom(workerClass)) yield return workerClass + " is not a PhobosCorrespondenceWorker";
+        if (DefWorkers.Problem<PhobosCorrespondenceWorker>(workerClass) is { } workerProblem) yield return workerProblem;
         if (trustEachTime < 0f) yield return "an exchange cannot take trust away: a worker does that where it is due";
         if (byThemselves && (switchLabel.NullOrEmpty() || switchTip.NullOrEmpty())) yield return "people take it up by themselves, so it needs a switchLabel and a switchTip for the settings";
         for (int i = 1; i < stages.Count; i++)

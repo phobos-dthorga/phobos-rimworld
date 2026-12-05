@@ -69,7 +69,7 @@ public class PhobosDispatchDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (DispatchWorker)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<DispatchWorker>(workerClass, typeof(DispatchWorker_Choices));
             worker.def = this;
             return worker;
         }
@@ -116,7 +116,7 @@ public class PhobosDispatchDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (!typeof(DispatchWorker).IsAssignableFrom(workerClass) || workerClass.IsAbstract) yield return "workerClass is not a DispatchWorker that can be made";
+        if (DefWorkers.Problem<DispatchWorker>(workerClass) is { } workerProblem) yield return workerProblem;
         if (flightMetres <= 0f || flightSquareMetres <= 0f) yield return "flightMetres and flightSquareMetres must be above 0";
         if (goodwill < 0) yield return "goodwill must not be below 0";
         if (silverPerGoodwill > 0f && mostGoodwill < goodwill) yield return "mostGoodwill is below goodwill, the least it costs";
@@ -169,7 +169,7 @@ public class PhobosCourierDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (DispatchCourier)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<DispatchCourier>(workerClass, typeof(DispatchCourier_DropPods));
             worker.def = this;
             return worker;
         }
@@ -178,7 +178,7 @@ public class PhobosCourierDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (!typeof(DispatchCourier).IsAssignableFrom(workerClass) || workerClass.IsAbstract) yield return "workerClass is not a DispatchCourier that can be made";
+        if (DefWorkers.Problem<DispatchCourier>(workerClass) is { } workerProblem) yield return workerProblem;
         if (!ground && !space && !road) yield return "it goes nowhere: neither ground, space nor the road";
     }
 }

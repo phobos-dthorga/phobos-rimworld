@@ -31,7 +31,7 @@ public class PhobosIdentityCardDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (PhobosIdentityCardWorker)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<PhobosIdentityCardWorker>(workerClass, typeof(PhobosIdentityCardWorker));
             worker.Def = this;
             return worker;
         }
@@ -40,7 +40,7 @@ public class PhobosIdentityCardDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (!typeof(PhobosIdentityCardWorker).IsAssignableFrom(workerClass)) yield return workerClass + " is not a PhobosIdentityCardWorker";
+        if (DefWorkers.Problem<PhobosIdentityCardWorker>(workerClass) is { } workerProblem) yield return workerProblem;
     }
 }
 

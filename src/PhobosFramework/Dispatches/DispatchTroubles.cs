@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Framework.Dispatches;
 
@@ -48,7 +49,7 @@ public class PhobosTroubleSourceDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (DispatchTroubleSource)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<DispatchTroubleSource>(workerClass);
             worker.def = this;
             return worker;
         }
@@ -57,8 +58,7 @@ public class PhobosTroubleSourceDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (workerClass == null || !typeof(DispatchTroubleSource).IsAssignableFrom(workerClass) || workerClass.IsAbstract)
-            yield return "workerClass is not a DispatchTroubleSource that can be made";
+        if (DefWorkers.Problem<DispatchTroubleSource>(workerClass) is { } workerProblem) yield return workerProblem;
     }
 }
 

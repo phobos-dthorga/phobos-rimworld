@@ -4,6 +4,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Framework.Mail;
 
@@ -54,7 +55,7 @@ public class PhobosMailKindDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (PhobosMailWorker)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<PhobosMailWorker>(workerClass, typeof(PhobosMailWorker));
             worker.Def = this;
             return worker;
         }
@@ -67,7 +68,7 @@ public class PhobosMailKindDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (!typeof(PhobosMailWorker).IsAssignableFrom(workerClass)) yield return $"{workerClass} is not a PhobosMailWorker";
+        if (DefWorkers.Problem<PhobosMailWorker>(workerClass) is { } workerProblem) yield return workerProblem;
     }
 }
 

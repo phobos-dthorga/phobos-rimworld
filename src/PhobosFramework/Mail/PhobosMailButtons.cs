@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Framework.Mail;
 
@@ -24,7 +25,7 @@ public class PhobosMailButtonDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (PhobosMailButton)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<PhobosMailButton>(workerClass, typeof(PhobosMailButton));
             worker.Def = this;
             return worker;
         }
@@ -35,7 +36,7 @@ public class PhobosMailButtonDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (workerClass.IsAbstract || !typeof(PhobosMailButton).IsAssignableFrom(workerClass)) yield return $"{workerClass} is not a PhobosMailButton that does something";
+        if (DefWorkers.Problem<PhobosMailButton>(workerClass) is { } workerProblem) yield return workerProblem;
         if (label.NullOrEmpty()) yield return "a button needs a label";
     }
 }

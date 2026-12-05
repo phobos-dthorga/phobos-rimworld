@@ -5,6 +5,7 @@ using Phobos.Framework.Persistence;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Rules;
 
 namespace Phobos.Framework.Tapes;
 
@@ -40,7 +41,7 @@ public class PhobosTapeKindDef : Def
         get
         {
             if (worker != null) return worker;
-            worker = (PhobosTapeWorker)Activator.CreateInstance(workerClass)!;
+            worker = DefWorkers.Make<PhobosTapeWorker>(workerClass, typeof(PhobosTapeWorker));
             worker.Def = this;
             return worker;
         }
@@ -49,7 +50,7 @@ public class PhobosTapeKindDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (!typeof(PhobosTapeWorker).IsAssignableFrom(workerClass)) yield return $"{workerClass} is not a PhobosTapeWorker";
+        if (DefWorkers.Problem<PhobosTapeWorker>(workerClass) is { } workerProblem) yield return workerProblem;
         if (thing != null && !typeof(PhobosTape).IsAssignableFrom(thing.thingClass)) yield return $"{thing.defName} is not a tape (its class is not a PhobosTape)";
     }
 }
