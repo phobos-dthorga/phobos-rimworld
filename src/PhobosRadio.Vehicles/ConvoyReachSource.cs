@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -275,7 +276,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         {
             defaultLabel = "PhobosRadio_RelayBuildGizmo".Translate(),
             defaultDesc = "PhobosRadio_RelayBuildGizmoDesc".Translate(10.Named("METRES"), MastSteel.Named("STEEL"), MastComponents.Named("COMPONENTS")),
-            icon = ContentFinder<Texture2D>.Get("Phobos/Radio/World/RelayMast", reportFailure: false) ?? BaseContent.BadTex,
+            icon = KitIcons.Get("Phobos/Radio/World/RelayMast"),
             action = () => BuildMast(convoy),
         };
         if (MastRefusal(convoy) is { } refused) build.Disable(refused);

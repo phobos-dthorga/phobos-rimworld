@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Environment;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
@@ -16,8 +17,7 @@ namespace Phobos.Framework.Upgrades;
 public static class BuildingUpgrades
 {
     /// <summary>The upgrades button's picture, drawn in code (assets/phobos-vehicles/draw_service_yard_icons.py).</summary>
-    public static readonly Texture2D Icon = ContentFinder<Texture2D>.Get("Phobos/Framework/Upgrades/BuildingUpgrades", reportFailure: false)
-        ?? BaseContent.BadTex;
+    public static readonly Texture2D Icon = KitIcons.Get("Phobos/Framework/Upgrades/BuildingUpgrades");
 
     // ---- What may be done ----
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using UnityEngine;
@@ -86,7 +87,7 @@ public class Building_PhobosCabinWayOut : Building
         {
             defaultLabel = "PhobosCabin_ViewVehicle".Translate(Vehicle.LabelShort.Named("VEHICLE")),
             defaultDesc = "PhobosCabin_ViewVehicleDesc".Translate(Vehicle.LabelShort.Named("VEHICLE")),
-            icon = Vehicle.VehicleDef.uiIcon is { } icon && icon != BaseContent.BadTex ? icon : SystemIcons.Switch,
+            icon = KitIcons.Or(Vehicle.VehicleDef.uiIcon, SystemIcons.Switch),
             action = () => CameraJumper.TryJumpAndSelect(Vehicle),
         };
         if (!Vehicle.Spawned) view.Disable("PhobosCabin_LeaveInFlight".Translate(Vehicle.LabelShort.Named("VEHICLE")));

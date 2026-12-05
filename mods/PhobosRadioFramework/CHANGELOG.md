@@ -61,6 +61,7 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 ### Fixed
 
 - **A worker class that cannot be made is named at load** (6 Dec 2026): a Def naming one now says so in the game's config errors and falls back to its default worker, where some failed with a bare error in play. Only another mod's or a broken Def is affected.
+- **A missing picture shows a mark of ours, never the game's red X** (6 Dec 2026): the link beam's and the Yagi's buttons, the relay buttons, the satellite pass buttons and the convoy's relay mast now show a dark tile with an amber frame if their picture cannot be found. Nothing changes where the picture is there.
 
 ### Save compatibility
 

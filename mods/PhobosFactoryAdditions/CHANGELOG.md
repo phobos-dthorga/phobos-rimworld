@@ -27,6 +27,10 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 
 - **Seen-in-play notes go through the Framework's one helper** (6 Dec 2026): sixteen copies of the same code became one. Nothing in play changes.
 
+### Fixed
+
+- **A missing picture shows a mark of ours, never the game's red X** (6 Dec 2026): the belt access button, when VFE Factory's conveyor has no picture. Nothing changes where it has one.
+
 ## [0.16.1] - 2026-12-05 - Draft
 
 ### Dependencies

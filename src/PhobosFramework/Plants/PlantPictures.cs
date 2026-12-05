@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using UnityEngine;
 using Verse;
@@ -11,10 +12,10 @@ namespace Phobos.Framework.Plants;
 public static class PlantPictures
 {
     /// <summary>The button that opens a plant's window.</summary>
-    public static readonly Texture2D Button = ContentFinder<Texture2D>.Get("Phobos/Plants/Button", reportFailure: false) ?? BaseContent.BadTex;
+    public static readonly Texture2D Button = KitIcons.Get("Phobos/Plants/Button");
 
     /// <summary>The button that empties a gas holder.</summary>
-    public static readonly Texture2D LetOut = ContentFinder<Texture2D>.Get("Phobos/Plants/LetOut", reportFailure: false) ?? BaseContent.BadTex;
+    public static readonly Texture2D LetOut = KitIcons.Get("Phobos/Plants/LetOut");
 
     static readonly Texture2D[] Pictures = Load();
 
@@ -37,7 +38,7 @@ public static class PlantPictures
 
     static Texture2D Painted(string path)
     {
-        if (!painted.TryGetValue(path, out Texture2D? texture)) painted[path] = texture = ContentFinder<Texture2D>.Get(path, reportFailure: false) ?? BaseContent.BadTex;
+        if (!painted.TryGetValue(path, out Texture2D? texture)) painted[path] = texture = KitIcons.Get(path);
         return texture;
     }
 

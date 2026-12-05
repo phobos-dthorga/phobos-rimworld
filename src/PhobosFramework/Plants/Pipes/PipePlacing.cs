@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
@@ -12,7 +13,7 @@ public static class PipeMarks
 {
     const float Size = 0.62f;
 
-    static readonly Texture2D Arrow = ContentFinder<Texture2D>.Get("Phobos/Plants/Port", reportFailure: false) ?? BaseContent.BadTex;
+    static readonly Texture2D Arrow = KitIcons.Get("Phobos/Plants/Port");
 
     public static void Draw(PlantPort port, IntVec3 middle, Rot4 rotation, PhobosGasDef? gas)
     {
@@ -28,8 +29,8 @@ public static class PipeMarks
 
     /// <summary>How wide the leg's pictures are, cells: the pipe's own width on the ground, with its outline.</summary>
     const float LegWidth = 28f / 96f, JointWidth = 34f / 96f;
-    static readonly Texture2D Leg = ContentFinder<Texture2D>.Get("Phobos/Plants/PipeLeg", reportFailure: false) ?? BaseContent.BadTex;
-    static readonly Texture2D Joint = ContentFinder<Texture2D>.Get("Phobos/Plants/PipeJoint", reportFailure: false) ?? BaseContent.BadTex;
+    static readonly Texture2D Leg = KitIcons.Get("Phobos/Plants/PipeLeg");
+    static readonly Texture2D Joint = KitIcons.Get("Phobos/Plants/PipeJoint");
 
     /// <summary>Prints the pipe from a machine's painted flange to the middle of the pipe's cell: straight out, then along. A pipe under the floor is met by one that goes down.</summary>
     public static void PrintLeg(SectionLayer layer, PlantPort port, Thing machine, Building_PhobosGasPipe pipe)

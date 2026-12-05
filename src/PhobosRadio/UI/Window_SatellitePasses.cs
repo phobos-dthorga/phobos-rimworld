@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -214,7 +215,7 @@ public class Window_SatellitePasses : Window
 public static class SatelliteTextures
 {
     static Texture2D Or(string path, string fallback) =>
-        ContentFinder<Texture2D>.Get(path, reportFailure: false) ?? ContentFinder<Texture2D>.Get(fallback, reportFailure: false) ?? BaseContent.BadTex;
+        KitIcons.Get(path, fallback);
 
     public static readonly Texture2D Passes = Or("Phobos/Radio/Satellites/Passes", "Phobos/Radio/Things/Satellites/Satellite");
     public static readonly Texture2D Launch = Or("Phobos/Radio/Satellites/Launch", "Phobos/Radio/Things/Satellites/LaunchSilo");

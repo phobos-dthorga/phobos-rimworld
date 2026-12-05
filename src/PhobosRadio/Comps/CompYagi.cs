@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Upgrades;
 using Phobos.Framework.Effects;
 using Phobos.Radio.Physics;
@@ -205,7 +206,7 @@ public class CompYagi : ThingComp, IPhobosUpgradePicture
             defaultLabel = ModeLabel(mode),
             defaultDesc = "PhobosRadioYagi_ModeDesc".Translate(ModeLabel(mode).Named("NOW"),
                 ModeLabel(next).Named("NEXT")),
-            icon = ContentFinder<Texture2D>.Get(IconOf(mode), reportFailure: false) ?? BaseContent.BadTex,
+            icon = KitIcons.Get(IconOf(mode)),
             action = () => SetMode(next),
         };
     }

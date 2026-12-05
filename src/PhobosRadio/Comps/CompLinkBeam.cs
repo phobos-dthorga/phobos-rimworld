@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Upgrades;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -129,7 +130,7 @@ public class CompLinkBeam : ThingComp, IPhobosUpgradePicture
         {
             defaultLabel = "PhobosRadioBeam_Gizmo".Translate(),
             defaultDesc = "PhobosRadioBeam_GizmoDesc".Translate(),
-            icon = ContentFinder<Texture2D>.Get(Props.texFolder + "02", reportFailure: false) ?? BaseContent.BadTex,
+            icon = KitIcons.Get(Props.texFolder + "02"),
             action = () => Find.WindowStack.Add(new FloatMenu(Places())),
         };
     }

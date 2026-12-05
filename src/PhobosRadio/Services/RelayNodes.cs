@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -543,7 +544,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         {
             defaultLabel = "PhobosRadio_RelayServiceGizmo".Translate(def.label.Named("KIND")),
             defaultDesc = "PhobosRadio_RelayServiceGizmoDesc".Translate(ServiceNeeds.Named("COUNT")),
-            icon = def.ExpandingIconTexture ?? BaseContent.BadTex,
+            icon = KitIcons.Or(def.ExpandingIconTexture),
             action = () => Service(caravan),
         };
         if (ServiceRefusal(caravan) is { } refused) service.Disable(refused);
@@ -580,7 +581,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         {
             defaultLabel = "PhobosRadio_RelayTakeDown".Translate(def.label.Named("KIND")),
             defaultDesc = "PhobosRadio_RelayTakeDownDesc".Translate(def.label.Named("KIND")),
-            icon = ContentFinder<Texture2D>.Get("UI/Designators/Deconstruct", reportFailure: false) ?? BaseContent.BadTex,
+            icon = KitIcons.Get("UI/Designators/Deconstruct"),
             action = () =>
             {
                 Messages.Message("PhobosRadio_RelayTakenDown".Translate(LabelCap.Named("MAST")), MessageTypeDefOf.NeutralEvent, historical: false);

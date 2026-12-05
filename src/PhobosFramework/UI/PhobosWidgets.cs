@@ -12,9 +12,9 @@ namespace Phobos.Framework.Interface;
 /// </summary>
 public static class PhobosWidgets
 {
-    public static readonly Color Good = new(0.36f, 0.72f, 0.36f);
-    public static readonly Color Caution = new(0.92f, 0.70f, 0.28f);
-    public static readonly Color Bad = new(0.85f, 0.32f, 0.28f);
+    public static readonly Color Good = Kit.KitColours.Good;
+    public static readonly Color Caution = Kit.KitColours.Caution;
+    public static readonly Color Bad = Kit.KitColours.Bad;
     public static readonly Color Off = new(0.45f, 0.45f, 0.48f);
 
     /// <summary>Health below this share reads red, as on the game's Health tab and Vehicle Framework's.</summary>

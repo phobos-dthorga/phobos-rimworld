@@ -1,3 +1,4 @@
+using Phobos.Framework.Kit;
 using UnityEngine;
 using RimWorld;
 using System;
@@ -49,7 +50,7 @@ public static class PatientPreferences
 {
     static Texture2D? defaultIcon;
     /// <summary>The game's industrial medicine icon, as on its medical care menu. The game has no texture of its own for "normal care".</summary>
-    static Texture2D DefaultIcon => defaultIcon ??= ThingDefOf.MedicineIndustrial?.uiIcon ?? BaseContent.BadTex;
+    static Texture2D DefaultIcon => defaultIcon ??= KitIcons.Or(ThingDefOf.MedicineIndustrial?.uiIcon);
     static readonly Dictionary<string, Texture2D> icons = new();
 
     /// <summary>A preference's own icon when it names one that exists, else the default.</summary>

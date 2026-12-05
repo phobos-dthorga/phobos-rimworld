@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -63,7 +64,7 @@ public class PhobosMailKindDef : Def
 
     /// <summary>Its picture; the game's own letter when it has none.</summary>
     public Texture2D Icon => icon ??= (iconPath.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(iconPath, reportFailure: false))
-        ?? iconThing?.uiIcon ?? ContentFinder<Texture2D>.Get("UI/Letters/LetterUnopened", reportFailure: false) ?? BaseContent.BadTex;
+        ?? iconThing?.uiIcon ?? KitIcons.Get("UI/Letters/LetterUnopened");
 
     public override IEnumerable<string> ConfigErrors()
     {

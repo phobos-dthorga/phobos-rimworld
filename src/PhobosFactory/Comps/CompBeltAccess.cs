@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Factory.Rules;
+using Phobos.Framework.Kit;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -41,7 +42,7 @@ public class CompBeltAccess : ThingComp
     }
 
     /// <summary>VFE Factory's own belt icon, read from its installed Def at runtime (nothing is copied).</summary>
-    private static Texture2D Icon => icon ??= DefDatabase<ThingDef>.GetNamedSilentFail("VFEFactory_Conveyor")?.uiIcon ?? BaseContent.BadTex;
+    private static Texture2D Icon => icon ??= KitIcons.Or(DefDatabase<ThingDef>.GetNamedSilentFail("VFEFactory_Conveyor")?.uiIcon);
 
     public override void Initialize(CompProperties props)
     {

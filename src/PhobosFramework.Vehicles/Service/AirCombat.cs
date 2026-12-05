@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Phobos.Framework;
 using Phobos.Framework.Defs;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
@@ -354,7 +355,7 @@ public static class AirCombat
 
     /// <summary>The cartridges' own picture, for the salvo button; if it cannot be found, our switch icon, never the game's red cross.</summary>
     public static UnityEngine.Texture2D CartridgeIcon =>
-        Rules.cartridgeDef?.uiIcon is { } icon && icon != BaseContent.BadTex ? icon : SystemIcons.Switch;
+        KitIcons.Or(Rules.cartridgeDef?.uiIcon, SystemIcons.Switch);
 
     /// <summary>The salvo button's action: fires, and says what it did or why it could not.</summary>
     public static void MapSalvoNow(VehiclePawn vehicle, bool airborne)
