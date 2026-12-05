@@ -1,0 +1,50 @@
+[
+ {
+  "name": "n26-mail-from-the-road",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A cream paper envelope lying flat and seen from the front, with a small square picture on its front: a winding pale brown dirt road running between two green hills, and on the road one small dark green truck. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a cream paper envelope lying flat and seen from the front, with a small square picture on its front: a winding pale brown dirt road running between two green hills, and on the road one small dark green truck",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/Stranger.png",
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2601,
+   2602,
+   2603,
+   2604
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/FromTheRoad.png",
+   "why": "refused on night 24 (the owner, 5 Dec 2026: not clear enough); redrawn with new wording and one new reference, the stranger's plain envelope (the owner's pick), by the owner's card of 5 Dec 2026, \"Yes, in the next night run\". An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n26-mail-request",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A polished brass hand bell with a turned dark wooden handle, standing upright, and leaning against it a folded cream paper letter. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a polished brass hand bell with a turned dark wooden handle, standing upright, and leaning against it a folded cream paper letter",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/Stranger.png",
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2605,
+   2606,
+   2607,
+   2608
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/Request.png",
+   "why": "refused on night 24 (the owner, 5 Dec 2026: it looked like a road cone, not a bell); redrawn with new wording and one new reference, the stranger's plain envelope (the owner's pick), by the owner's card of 5 Dec 2026, \"Yes, in the next night run\". An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ }
+]

@@ -1,0 +1,36 @@
+[
+ {
+  "name": "n26-guide-satellites",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   2611,
+   2612,
+   2613,
+   2614
+  ],
+  "prompt": "Painted illustration: A rugged work truck has stopped on a desert track at night. On its flat tray stands a LARGE white satellite dish on a steel mount, nearly as wide as the truck itself, tilted up towards the sky, where one bright point of light crosses among the stars. A person stands on the ground beside the truck's open cab door, well away from the dish, reading a small glowing screen held in both hands. A lamp glows in the open cab. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/radio-satellites.md: radio to and from orbit, satellites on the road",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+   "why": "night 24's tries were refused (the owner, 5 Dec 2026: the dish far too small, and the person seemed to eat out of it); redrawn with a big dish on the truck and the person apart from it, reading a screen, by the owner's card of 5 Dec 2026"
+  }
+ },
+ {
+  "name": "n26-guide-satellites-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   2615,
+   2616
+  ],
+  "prompt": "Painted illustration: A rugged work truck has stopped on a desert track at night. On its flat tray stands a LARGE white satellite dish on a steel mount, nearly as wide as the truck itself, tilted up towards the sky, where one bright point of light crosses among the stars. A person stands on the ground beside the truck's open cab door, well away from the dish, reading a small glowing screen held in both hands. A lamp glows in the open cab. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/radio-satellites.md: radio to and from orbit, satellites on the road",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+   "why": "night 24's tries were refused (the owner, 5 Dec 2026: the dish far too small, and the person seemed to eat out of it); redrawn with a big dish on the truck and the person apart from it, reading a screen, by the owner's card of 5 Dec 2026"
+  }
+ }
+]

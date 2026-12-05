@@ -155,4 +155,6 @@ A first look on 5 Dec 2026, to be done again when it begins. The guide is 21 pag
 - **Night 24's picks are in** (5 Dec 2026): new heroes for Weather, Chemistry and Radio, and a scene at the top of eleven chapters
   (care letters and tapes, power lines, help from other factions, talking on the radio, HF, radar, telescopes, mail, drops and rescue,
   burns and smoke, radiation), with two more lower down (the counsellor, the water drop). The owner refused every try of the
-  satellites' scene (the dish far too small, and the person seemed to eat out of it), so radio to orbit has no picture yet.
+  satellites' scene (the dish far too small, and the person seemed to eat out of it), so radio to orbit has no picture yet. It is redrawn
+  in night 26 (the owner's card of 5 Dec 2026), with a big dish on the truck and the person apart from it, reading a screen, beside
+  the two refused mail icons (from the road; a town's request).

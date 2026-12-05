@@ -1,31 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "night-24-refusals-again",
-      "question": "Redraw the three other refused pictures with new wording in the next night run?",
-      "context": "The satellites' guide scene (the dish far too small, and the person seemed to eat out of it), the 'from the road' letter icon (not clear enough) and the 'request' letter icon (looked like a road cone, not a bell). New wording: a big dish on a truck with the person standing beside it, reading a screen; a letter with a small truck and a road on it; a brass hand bell with a wooden handle beside a letter.",
-      "options": [
-        {
-          "id": "next-night",
-          "label": "Yes, in the next night run",
-          "detail": "Local and free, on your go for the graphics card, then on the Picks page"
-        },
-        {
-          "id": "paid",
-          "label": "Paid instead",
-          "detail": "Two tries each, about US$0.17 for the two icons and more for the scene"
-        },
-        {
-          "id": "leave",
-          "label": "Leave them",
-          "detail": "The guide keeps no satellites scene, the two letters keep the game's pictures"
-        }
-      ],
-      "lean": "next-night",
-      "why": "Each failed on its wording rather than its style, which is what a new wording fixes; it costs only electricity",
-      "from": "docs/development/docs-refresh.md",
-      "asked": "2026-12-05"
-    }
-  ]
+  "decisions": []
 }
