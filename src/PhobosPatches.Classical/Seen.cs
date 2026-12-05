@@ -11,7 +11,7 @@ namespace Phobos.ClassicalPatches;
 /// </summary>
 public static class Seen
 {
-    static readonly SeenNotes Notes = new("D'thorga Patches", ClassicalPatchesMod.ModVersion);
+    static readonly SeenNotes Notes = new("D'thorga Patches", PatchesPart.ModVersion);
 
     /// <summary>Whether notes are being taken: check it before building a note's key at the call.</summary>
     public static bool On => Notes.On;

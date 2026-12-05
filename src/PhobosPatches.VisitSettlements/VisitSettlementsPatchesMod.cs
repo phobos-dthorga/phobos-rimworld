@@ -12,10 +12,6 @@ namespace Phobos.VisitSettlementsPatches;
 /// </summary>
 public class VisitSettlementsPatchesMod : Mod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "Visit Settlements");
     const string Feature = "a visited settlement's map stays open while your people can still act there or a battle is on";
     const string FoodFeature = "friendly settlements' food drops leave out pawns that do not eat";
@@ -26,7 +22,7 @@ public class VisitSettlementsPatchesMod : Mod
 
     public VisitSettlementsPatchesMod(ModContentPack content) : base(content)
     {
-        var harmony = new Harmony(PackageId);
+        var harmony = new Harmony(PatchesPart.PackageId);
         notReady = VisitMapStaysOpen.Prepare();
         VisitMapStaysOpen.Apply(harmony);
         eventsNotReady = SettlementEventsGuard.Prepare();
@@ -36,7 +32,7 @@ public class VisitSettlementsPatchesMod : Mod
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "Visit Settlements");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Visit Settlements");
         if (VisitMapStaysOpen.Ready) report.On(Feature);
         else report.Off(Feature, notReady ?? "Visit Settlements' code has changed");
         if (SettlementEventsGuard.FoodReady) report.On(FoodFeature);

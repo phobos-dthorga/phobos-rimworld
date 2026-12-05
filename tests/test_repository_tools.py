@@ -144,6 +144,23 @@ class LayoutCheckTests(unittest.TestCase):
         contents['config/maintained-constants.json'] = b'{"constants": {}}'
         self.assertIn('no Example.version', '\n'.join(run(contents)['errors']))
 
+    def test_a_mods_shared_props_carries_the_version_for_its_projects(self):
+        # src/<Mod>.props (imported by Directory.Build.targets, 6 Dec 2026) holds the version for projects that write none.
+        version = re.search(rb'<modVersion>([^<]+)</modVersion>', GOOD_ABOUT).group(1).decode()
+        contents = mod('Example')
+        contents['src/Example.props'] = f'<Project><PropertyGroup><Version>{version}</Version></PropertyGroup></Project>'.encode()
+        contents['src/Example.Part/Example.Part.csproj'] = b'<Project><ModFolder>Example</ModFolder></Project>'
+        targets = [{'path': 'mods/Example/About/About.xml'}]
+        contents['config/maintained-constants.json'] = json.dumps({'constants': {'Example.version': {'targets': targets}}}).encode()
+        errors = '\n'.join(run(contents)['errors'])
+        self.assertIn('src/Example.props carries mods/Example\'s version', errors)
+        self.assertNotIn('Example.Part.csproj carries', errors)
+        targets.append({'path': 'src/Example.props'})
+        contents['config/maintained-constants.json'] = json.dumps({'constants': {'Example.version': {'targets': targets}}}).encode()
+        self.assertEqual(run(contents)['errors'], [])
+        contents['src/Example.props'] = b'<Project><PropertyGroup><Version>9.9.9</Version></PropertyGroup></Project>'
+        self.assertIn('src/Example.props: <Version> 9.9.9 differs', '\n'.join(run(contents)['errors']))
+
     def test_translated_keys_and_their_placeholders_must_exist(self):
         keyed = (b'<LanguageData><PhobosEx_Hello>Hello {PAWN_labelShort}, {COUNT} left</PhobosEx_Hello>'
                  b'<PhobosEx_Tab>Tab</PhobosEx_Tab></LanguageData>')

@@ -31,10 +31,6 @@ public class ProwlerPatchesSettings : ModSettings
 /// </summary>
 public class ProwlerPatchesMod : SettingsBookMod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public const string RealisticHandlingFlag = "PhobosProwlerPatches.realisticHandling";
 
     public static ProwlerPatchesSettings Settings { get; private set; } = new();
@@ -44,7 +40,7 @@ public class ProwlerPatchesMod : SettingsBookMod
         Settings = GetSettings<ProwlerPatchesSettings>();
         PatchFlags.Register(RealisticHandlingFlag, () => Settings.realisticHandling);
         AddSettingsPages();
-        HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(ProwlerPatchesMod).Assembly, LogPrefix);
+        HarmonyPatchApplier.ApplyEach(new Harmony(PatchesPart.PackageId), typeof(ProwlerPatchesMod).Assembly, PatchesPart.LogPrefix);
         LongEventHandler.ExecuteWhenFinished(ProwlerSalvo.Register);
         LongEventHandler.ExecuteWhenFinished(ProwlerJamFields.Register);
         LongEventHandler.ExecuteWhenFinished(ProwlerJamButton.Register);
@@ -53,7 +49,7 @@ public class ProwlerPatchesMod : SettingsBookMod
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "EA-6B Prowler");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "EA-6B Prowler");
         report.On("the Prowler's fuller parts list and its parts bill, its engines turbines");
         if (ProwlerEvasionPatch.Found) report.On("its dodge follows its flight controls and warning receiver, with a chaff and flares button");
         else report.Off("its dodge following its flight controls", "its code has changed");

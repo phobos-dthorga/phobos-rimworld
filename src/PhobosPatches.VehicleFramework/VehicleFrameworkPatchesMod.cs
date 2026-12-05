@@ -17,10 +17,6 @@ namespace Phobos.VehicleFrameworkPatches;
 /// </summary>
 public class VehicleFrameworkPatchesMod : Mod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "Vehicle Framework");
     const string Feature = "fires a vehicle cannot put out are put out: a second fire on it, or one left behind when it leaves a map";
     const string BarFeature = "Vehicle Framework's own vehicle work (repairs, upgrades) shows the game's progress bar";
@@ -32,13 +28,13 @@ public class VehicleFrameworkPatchesMod : Mod
 
     public VehicleFrameworkPatchesMod(ModContentPack content) : base(content)
     {
-        HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(VehicleFrameworkPatchesMod).Assembly, LogPrefix);
+        HarmonyPatchApplier.ApplyEach(new Harmony(PatchesPart.PackageId), typeof(VehicleFrameworkPatchesMod).Assembly, PatchesPart.LogPrefix);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
     }
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "Vehicle Framework");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Vehicle Framework");
         report.On(Feature);
         report.On(BarFeature);
         report.On(PictureFeature);

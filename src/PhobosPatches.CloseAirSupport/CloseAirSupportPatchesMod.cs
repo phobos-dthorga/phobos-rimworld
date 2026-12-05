@@ -27,10 +27,6 @@ public class CloseAirSupportPatchesSettings : ModSettings
 /// </summary>
 public class CloseAirSupportPatchesMod : SettingsBookMod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public const string RealisticHandlingFlag = "PhobosCloseAirSupportPatches.realisticHandling";
 
     public static CloseAirSupportPatchesSettings Settings { get; private set; } = new();
@@ -45,7 +41,7 @@ public class CloseAirSupportPatchesMod : SettingsBookMod
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "Close Air Support");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Close Air Support");
         report.On("the A-10's and Su-25's fuller parts lists (D'thorga Framework's flight controls rule grounds them when they are too damaged)");
         report.On("the jets built from parts by role, their engines turbines");
         if (DefDatabase<ThingDef>.GetNamedSilentFail("DMS_TableAmmoPrinter") != null) report.On("their bombs at the ammunition fabricator");

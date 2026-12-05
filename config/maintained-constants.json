@@ -155,139 +155,15 @@
       "type": "version",
       "parts": 3,
       "value": "0.58.0",
-      "description": "D'thorga Patches's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
+      "description": "D'thorga Patches's version: About.xml, src/PhobosPatches.props (every part's projects and their PatchesPart.ModVersion read it), both READMEs and its Workshop page",
       "targets": [
         {
           "path": "mods/PhobosPatches/About/About.xml",
           "pattern": "<modVersion>(?P<value>[0-9.]+)</modVersion>"
         },
         {
-          "path": "src/PhobosPatches.Harrier/PhobosPatches.Harrier.csproj",
+          "path": "src/PhobosPatches.props",
           "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.Harrier/VehiclePatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.Irbm/PhobosPatches.Irbm.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.Irbm/MissilePatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.RimPacts/PhobosPatches.RimPacts.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.RimPacts/RimPactsPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.Biotech/PhobosPatches.Biotech.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.Biotech/BiotechPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.CloseAirSupport/PhobosPatches.CloseAirSupport.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.CloseAirSupport/CloseAirSupportPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.Prowler/PhobosPatches.Prowler.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.Prowler/ProwlerPatches.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.Outposts/PhobosPatches.Outposts.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.Outposts/OutpostPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.AircraftRearm/PhobosPatches.AircraftRearm.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.AircraftRearm/AircraftRearmPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.VehicleFramework/PhobosPatches.VehicleFramework.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.VehicleFramework/VehicleFrameworkPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.CombatExtended/PhobosPatches.CombatExtended.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.CombatExtended/CombatExtendedPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.RimMarket/PhobosPatches.RimMarket.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.RimMarket/HelpConvoyByAir.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.VisitSettlements/PhobosPatches.VisitSettlements.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.VisitSettlements/VisitSettlementsPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.DmsLegion/PhobosPatches.DmsLegion.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.DmsLegion/DmsLegionPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.Classical/PhobosPatches.Classical.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.Classical/ClassicalPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.NiceResearchTab/PhobosPatches.NiceResearchTab.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.NiceResearchTab/NiceResearchTabPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
-        },
-        {
-          "path": "src/PhobosPatches.ApexMechanoids/PhobosPatches.ApexMechanoids.csproj",
-          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
-        },
-        {
-          "path": "src/PhobosPatches.ApexMechanoids/ApexMechanoidsPatchesMod.cs",
-          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
         },
         {
           "path": "docs/README.md",

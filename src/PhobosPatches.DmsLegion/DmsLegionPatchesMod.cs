@@ -27,10 +27,6 @@ public class DmsLegionPatchesSettings : ModSettings
 /// </summary>
 public class DmsLegionPatchesMod : SettingsBookMod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "DMS Legion");
     const string Feature = "Legion's nuclear strike: radiation by distance and shelter in place of its corrosion on everyone";
 
@@ -44,13 +40,13 @@ public class DmsLegionPatchesMod : SettingsBookMod
     {
         Settings = GetSettings<DmsLegionPatchesSettings>();
         SettingsPages.Join(this).Add(new SettingsPage("dms-legion", 60f, () => "PhobosDmsLegionPatches_Page".Translate(), DrawSettings));
-        HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(DmsLegionPatchesMod).Assembly, LogPrefix);
+        HarmonyPatchApplier.ApplyEach(new Harmony(PatchesPart.PackageId), typeof(DmsLegionPatchesMod).Assembly, PatchesPart.LogPrefix);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
     }
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "DMS Legion");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "DMS Legion");
         if (!Patch_LegionAddHediff_RadiationBurst.Prepare()) report.Off(Feature, "Legion's code has changed");
         else if (!Settings.radiationByDistance) report.Off(Feature, "its setting is off, as the player chose");
         else report.On(Feature);

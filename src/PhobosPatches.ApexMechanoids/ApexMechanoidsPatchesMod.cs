@@ -12,23 +12,19 @@ namespace Phobos.ApexMechanoidsPatches;
 /// </summary>
 public class ApexMechanoidsPatchesMod : Mod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     const string Feature = "temporary: the search for a mech's repair station looks at the repair stations, not at every building";
 
     static string? notReady;
 
     public ApexMechanoidsPatchesMod(ModContentPack content) : base(content)
     {
-        notReady = RepairStationSearch.Apply(new Harmony(PackageId));
+        notReady = RepairStationSearch.Apply(new Harmony(PatchesPart.PackageId));
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
     }
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "Apex Mechanoids");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Apex Mechanoids");
         if (notReady != null) report.Off(Feature, notReady);
         else report.On(Feature + " (" + RepairStationSearch.FindKinds() + " kinds of station)");
         report.Log();

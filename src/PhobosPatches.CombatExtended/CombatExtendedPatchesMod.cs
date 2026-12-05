@@ -50,10 +50,6 @@ public class CombatExtendedPatchesSettings : ModSettings
 /// </summary>
 public class CombatExtendedPatchesMod : SettingsBookMod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "Combat Extended");
     const string AmmoFeature = "temporary guard: ammo set entries naming ammo that does not exist are dropped before Combat Extended's ammo setup";
     const string KeepGunsFeature = "soldiers go back to their own guns instead of fighting with grenades";
@@ -66,15 +62,15 @@ public class CombatExtendedPatchesMod : SettingsBookMod
     {
         Settings = GetSettings<CombatExtendedPatchesSettings>();
         AddSettingsPages();
-        var harmony = new Harmony(PackageId);
+        var harmony = new Harmony(PatchesPart.PackageId);
         EmptyAmmoLinksGuard.Apply(harmony);
-        HarmonyPatchApplier.ApplyEach(harmony, typeof(CombatExtendedPatchesMod).Assembly, LogPrefix);
+        HarmonyPatchApplier.ApplyEach(harmony, typeof(CombatExtendedPatchesMod).Assembly, PatchesPart.LogPrefix);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
     }
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "Combat Extended");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Combat Extended");
         if (EmptyAmmoLinksGuard.Active) report.On(AmmoFeature);
         else report.Off(AmmoFeature, "Combat Extended's code has changed");
         if (Settings.keepGuns) report.On(KeepGunsFeature);

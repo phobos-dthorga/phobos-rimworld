@@ -82,10 +82,6 @@ public class MissilePatchesSettings : ModSettings
 /// </summary>
 public class MissilePatchesMod : SettingsBookMod
 {
-    /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "IRBM");
 
     public static MissilePatchesSettings Settings { get; private set; } = new();
@@ -102,10 +98,10 @@ public class MissilePatchesMod : SettingsBookMod
             LongEventHandler.ExecuteWhenFinished(WriteSettings);
             Logger.Info("Settings carried over from D'thorga Missile Patches.");
         }
-        var harmony = new Harmony(PackageId);
+        var harmony = new Harmony(PatchesPart.PackageId);
         // By type, never Assembly.GetExecutingAssembly(): inside a constructor another mod has patched, Harmony 3.0.3.0 on RimWorld 1.7
         // answers that with its own assembly, and no patch of ours would be found (17 Nov 2026; tests/test_no_executing_assembly.py).
-        HarmonyPatchApplier.ApplyEach(harmony, typeof(MissilePatchesMod).Assembly, LogPrefix);
+        HarmonyPatchApplier.ApplyEach(harmony, typeof(MissilePatchesMod).Assembly, PatchesPart.LogPrefix);
         Strike.RimPactsAssaultSize.Apply(harmony);
         // Patches 0.43.0 (docs/development/airdrop.md, "Air defence against drops"): IRBM's CIWS marks a falling load as intercepted and
         // applies its effect only in the game's skyfaller impact, which D'thorga's parachute loads never call; Framework asks this instead.
@@ -119,7 +115,7 @@ public class MissilePatchesMod : SettingsBookMod
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "InterRim Ballistic Missile");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "InterRim Ballistic Missile");
         if (!Settings.spreadBlast)
         {
             report.Off("strategic blasts spread over frames", "setting");

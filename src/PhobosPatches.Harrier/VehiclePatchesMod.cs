@@ -31,8 +31,6 @@ public class VehiclePatchesMod : SettingsBookMod
 
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "Harrier");
     /// <summary>The temporary disassembly trace (DisassemblyTrace): written while this log is ticked under D'thorga Framework's Detailed logs.
     /// It had a tick of its own, on by default, until 20 Nov 2026 (owner's choice: fault-chasing detail belongs behind Detailed logs).</summary>
@@ -47,7 +45,7 @@ public class VehiclePatchesMod : SettingsBookMod
         AirborneCrewKeepsMap.Apply(harmony);
         // The attribute patches: the sortie gate's reason and the flight-control rule. A saved Harrier's new parts are created by
         // D'thorga Framework's vehicle systems (0.10.0), which load whenever Vehicle Framework does.
-        HarmonyPatchApplier.ApplyEach(harmony, typeof(VehiclePatchesMod).Assembly, LogPrefix);
+        HarmonyPatchApplier.ApplyEach(harmony, typeof(VehiclePatchesMod).Assembly, PatchesPart.LogPrefix);
         // Temporary: the disassembly trace's patch on the fixed-wing framework's own Destroy, found by name once every assembly is in.
         LongEventHandler.ExecuteWhenFinished(() => DisassemblyTrace.Apply(harmony));
         // The salvo button on a map (Patches 0.21.0): D'thorga Framework shows it on the vehicles registered here, once the Harrier's types are in.
@@ -57,7 +55,7 @@ public class VehiclePatchesMod : SettingsBookMod
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "Harrier VTOL");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Harrier VTOL");
         report.On("sortie maps kept open under the jet");
         report.On("older saves' bomb cases carried over to their new names");
         if (OptionalMods.IsActive("wowgag.RimPacts")) report.On("RimPacts' landing rule through a plain postfix" + (Settings.sortieOverUnjoinedBattle ? ", sorties exempt (setting)" : "") + ", with its reason shown");

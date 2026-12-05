@@ -27,6 +27,10 @@ says the owner tested it.
 
 The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
 
+### Changed
+
+- **Every part shares one version and one set of names** (6 Dec 2026): the sixteen parts had each written the mod's version, its Harmony ID and its log prefix; now one file holds them for all. Nothing in play changes.
+
 ### Fixed
 
 - **Seen-in-play notes carry what they were seen on** (6 Dec 2026): notes for testing now pass the thing, its case and its figures, as the Radio's and the vehicles' do, so each is written once per thing rather than once a session. Only with D'thorga Framework's seen-in-play setting on; nothing else in play changes.

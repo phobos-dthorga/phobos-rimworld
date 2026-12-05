@@ -24,10 +24,6 @@ public class OutpostPatchesSettings : ModSettings
 /// </summary>
 public class OutpostPatchesMod : SettingsBookMod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
 
     public static OutpostPatchesSettings Settings { get; private set; } = new();
 
@@ -35,13 +31,13 @@ public class OutpostPatchesMod : SettingsBookMod
     {
         Settings = GetSettings<OutpostPatchesSettings>();
         AddSettingsPages();
-        HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(OutpostPatchesMod).Assembly, LogPrefix);
+        HarmonyPatchApplier.ApplyEach(new Harmony(PatchesPart.PackageId), typeof(OutpostPatchesMod).Assembly, PatchesPart.LogPrefix);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
     }
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "Outposts");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Outposts");
         const string feature = "a caravan with vehicles cannot found an outpost through the normal button";
         if (Settings.refuseConvoyFounding) report.On(feature);
         else report.Off(feature, "its setting is off, as the player chose");

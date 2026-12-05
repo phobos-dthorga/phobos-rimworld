@@ -33,10 +33,6 @@ public class BiotechPatchesSettings : ModSettings
 /// </summary>
 public class BiotechPatchesMod : SettingsBookMod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "Biotech");
 
     public static BiotechPatchesSettings Settings { get; private set; } = new();
@@ -45,13 +41,13 @@ public class BiotechPatchesMod : SettingsBookMod
     {
         Settings = GetSettings<BiotechPatchesSettings>();
         AddSettingsPages();
-        HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(BiotechPatchesMod).Assembly, LogPrefix);
+        HarmonyPatchApplier.ApplyEach(new Harmony(PatchesPart.PackageId), typeof(BiotechPatchesMod).Assembly, PatchesPart.LogPrefix);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
     }
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "Biotech");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Biotech");
         const string feature = "mech rechargers draw power by the mech on them";
         if (Settings.mechsDrawRealPower) report.On(feature);
         else report.Off(feature, "its setting is off, the default");

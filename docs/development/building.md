@@ -779,6 +779,12 @@ when VEF lives elsewhere. Harmony is not referenced until a feature needs a patc
 
 One project, one target, the conditions in `Directory.Build.targets`. A project
 that patches adds `<UsesHarmony>true</UsesHarmony>`; a tie-in assembly adds `<TieInFolder>Mods/HarrierVtol/</TieInFolder>`.
+
+**A mod with many projects can share what they repeat in `src/<ModFolder>.props`** (6 Dec 2026, D'thorga Patches first:
+[the UI kit round](ui-kit-2026-12-06.md)). `Directory.Build.targets` imports it last for every project naming that mod, so its
+`<Version>` is theirs and they write none; D'thorga Patches' also compiles `src/Shared/PatchesPart.cs` into each of its 16 parts, the
+package ID, log prefix and version every part reads. The release tool's catalogue lists the props file in place of the projects, and
+`scripts/check-mod-layout.py` holds both to About.xml.
 Harmony 3.0.0-rc.4 accepted every existing patch at build time; its nullable annotations are stricter than Harmony 2's, which
 surfaced one unchecked dereference in Vehicle Patches.
 

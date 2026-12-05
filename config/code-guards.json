@@ -416,6 +416,14 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "patches-part-names",
+      "rule": "A part of D'thorga Patches reads the mod's version, Harmony ID and log prefix from PatchesPart, never its own copy (sixteen copies; docs/development/ui-kit-2026-12-06.md).",
+      "use": "PatchesPart.ModVersion, PackageId and LogPrefix (src/Shared/PatchesPart.cs), with the version in src/PhobosPatches.props",
+      "pattern": "const string (?:ModVersion|LogPrefix)\\s*=|PackageId\\s*=\\s*\"PhobosDthorga\\.Patches\"",
+      "files": ["src/PhobosPatches.*/**/*.cs"],
+      "except": []
     }
   ]
 }

@@ -162,7 +162,13 @@ def check_keyed(mod, path, data, errors):
 
 
 def check_versions(files, read, about_versions, errors):
-    """Every copy of a mod's version that lives in src/ matches its About.xml: a project's <Version> and its ModVersion constants."""
+    """Every copy of a mod's version that lives in src/ matches its About.xml: a project's <Version>, the mod's shared
+    src/<Mod>.props, and its ModVersion constants."""
+    for mod, expected in sorted(about_versions.items()):
+        shared = f'src/{mod}.props'
+        version = PROJECT_VERSION.search(read(shared).decode('utf-8', 'replace')) if shared in files else None
+        if version and version.group(1) != expected:
+            errors.append(f'{shared}: <Version> {version.group(1)} differs from mods/{mod}/{ABOUT} modVersion {expected}')
     for project in sorted(name for name in files if name.startswith('src/') and name.endswith('.csproj')):
         text = read(project).decode('utf-8', 'replace')
         folder = PROJECT_MOD_FOLDER.search(text)
@@ -294,11 +300,17 @@ def check_catalogue(files, read, about_versions, errors):
             continue
         listed = {target.get('path') for target in constants[key].get('targets', [])}
         copies = [f'mods/{mod}/{ABOUT}']
+        # A mod's shared src/<Mod>.props (imported by Directory.Build.targets) carries the version for its projects that write none.
+        shared = f'src/{mod}.props'
+        if shared in files and PROJECT_VERSION.search(read(shared).decode('utf-8', 'replace')):
+            copies.append(shared)
         for project in sorted(name for name in files if name.startswith('src/') and name.endswith('.csproj')):
-            folder = PROJECT_MOD_FOLDER.search(read(project).decode('utf-8', 'replace'))
+            text = read(project).decode('utf-8', 'replace')
+            folder = PROJECT_MOD_FOLDER.search(text)
             if not folder or folder.group(1) != mod:
                 continue
-            copies.append(project)
+            if PROJECT_VERSION.search(text) or shared not in copies:
+                copies.append(project)
             source = project.rsplit('/', 1)[0] + '/'
             copies += [n for n in sorted(files) if n.startswith(source) and n.endswith('.cs')
                        and VERSION_CONSTANT.search(read(n).decode('utf-8', 'replace'))]

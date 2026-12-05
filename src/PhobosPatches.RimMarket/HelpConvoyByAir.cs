@@ -20,17 +20,13 @@ namespace Phobos.RimMarketPatches;
 /// </summary>
 public class RimMarketPatchesMod : Mod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
 
     public RimMarketPatchesMod(ModContentPack content) : base(content)
     {
-        HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(RimMarketPatchesMod).Assembly, LogPrefix);
+        HarmonyPatchApplier.ApplyEach(new Harmony(PatchesPart.PackageId), typeof(RimMarketPatchesMod).Assembly, PatchesPart.LogPrefix);
         LongEventHandler.ExecuteWhenFinished(() =>
         {
-            var report = new LoadReport(LogPrefix, ModVersion, "RimMarket");
+            var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "RimMarket");
             const string feature = "aircraft in flight can help an ambushed trade convoy";
             if (RimMarketConvoys.Found) report.On(feature);
             else report.Off(feature, "RimMarket's convoy was not found by name; this RimMarket may have changed");

@@ -64,4 +64,8 @@
   <ItemGroup Condition="'$(UsesHarmony)' == 'true'">
     <Compile Include="$(MSBuildThisFileDirectory)src/Shared/HarmonyPatchApplier.cs" Link="Shared/HarmonyPatchApplier.cs" />
   </ItemGroup>
+  <!-- What every project of one mod shares (its version, a file of shared names), written once in src/<ModFolder>.props where the mod
+       has one (6 Dec 2026, D'thorga Patches first). Imported last, so its version is the project's. -->
+  <Import Project="$(MSBuildThisFileDirectory)src/$(ModFolder).props"
+          Condition="'$(ModFolder)' != '' And Exists('$(MSBuildThisFileDirectory)src/$(ModFolder).props')" />
 </Project>

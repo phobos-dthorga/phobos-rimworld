@@ -10,17 +10,13 @@ namespace Phobos.RimPactsPatches;
 /// </summary>
 public class RimPactsPatchesMod : Mod
 {
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "RimPacts");
-    /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
     const int CheckIntervalTicks = 250;
 
     public RimPactsPatchesMod(ModContentPack content) : base(content)
     {
         WarQuestCountdown.Prepare();
-        UnmannedVehicleTargets.Apply(new Harmony(PackageId));
+        UnmannedVehicleTargets.Apply(new Harmony(PatchesPart.PackageId));
         // Four times a game hour: it saves nothing and reads everything from RimPacts (on the Framework's part store, so the save never
         // names a class of this assembly).
         Phobos.Framework.Persistence.GameComponent_PhobosPartStore.Every(CheckIntervalTicks, "D'thorga Patches (RimPacts)", () =>
@@ -32,7 +28,7 @@ public class RimPactsPatchesMod : Mod
 
     static void LogLoaded()
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "RimPacts");
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "RimPacts");
         if (WarQuestCountdown.Ready) report.On("world war quests show their deadline in the quest window");
         else report.Off("world war quests show their deadline in the quest window", "RimPacts' quest code has changed");
         if (UnmannedVehicleTargets.Applied) report.On("allied assaults leave vehicles with nobody aboard alone (temporary)");

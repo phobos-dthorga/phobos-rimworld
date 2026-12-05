@@ -9,15 +9,11 @@ namespace Phobos.AircraftRearmPatches;
 /// holds the fixed-wing jets' sortie over a home map, both fixes reached by name in the authors' code. No settings: each fixes a fault.</summary>
 public class AircraftRearmPatchesMod : Mod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
 
     public AircraftRearmPatchesMod(ModContentPack content) : base(content)
     {
-        var report = new LoadReport(LogPrefix, ModVersion, "Aircraft rearming and sorties");
-        var harmony = new Harmony(PackageId);
+        var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Aircraft rearming and sorties");
+        var harmony = new Harmony(PatchesPart.PackageId);
         RearmOneKind.Apply(harmony, report);
         // The fixed-wing framework is in play with the Harrier, Close Air Support or the Prowler (each its own copy since 26 Nov 2026);
         // the helicopters have none. SortieFuel reads which jets SortieOverHome found, so it comes second.

@@ -37,7 +37,7 @@ public static class MissilePatchesDebugActions
         PhobosStrikeExtension? zones = warhead?.GetModExtension<PhobosStrikeExtension>();
         if (props == null || zones == null)
         {
-            Log.Warning(MissilePatchesMod.LogPrefix + " The extinction-class warhead or its strike zones were not found; nothing was struck.");
+            Log.Warning(PatchesPart.LogPrefix + " The extinction-class warhead or its strike zones were not found; nothing was struck.");
             return;
         }
         StrikeLauncher.Launch(null, props, zones, new List<Map> { Find.CurrentMap }, null);
@@ -48,7 +48,7 @@ public static class MissilePatchesDebugActions
     [DebugAction(DebugCategory.Name, "Missile Patches: log blast queue", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     public static void LogQueue()
     {
-        var text = new System.Text.StringBuilder(MissilePatchesMod.LogPrefix + " " + FrameWorkQueue.Pending + " job(s) queued.");
+        var text = new System.Text.StringBuilder(PatchesPart.LogPrefix + " " + FrameWorkQueue.Pending + " job(s) queued.");
         foreach (FrameWork work in FrameWorkQueue.All)
         {
             text.Append("\n  ").Append(work.Label).Append(work.Started ? ", started " + work.SecondsSinceStart.ToString("0.0") + " s ago, "
@@ -67,7 +67,7 @@ public static class MissilePatchesDebugActions
     {
         int pending = FrameWorkQueue.Pending;
         FrameWorkQueue.Clear();
-        Log.Message(MissilePatchesMod.LogPrefix + " Dropped " + pending + " queued job" + (pending == 1 ? "" : "s") + ".");
+        Log.Message(PatchesPart.LogPrefix + " Dropped " + pending + " queued job" + (pending == 1 ? "" : "s") + ".");
     }
 
     /// <summary>Removes every "Area revealed" letter from the letter stack, such as the many a strike sent before Missile Patches
@@ -87,7 +87,7 @@ public static class MissilePatchesDebugActions
             Find.LetterStack.RemoveLetter(letters[i]);
             dismissed++;
         }
-        string text = MissilePatchesMod.LogPrefix + " Dismissed " + dismissed + " \"" + label + "\" letter" + (dismissed == 1 ? "" : "s") + ".";
+        string text = PatchesPart.LogPrefix + " Dismissed " + dismissed + " \"" + label + "\" letter" + (dismissed == 1 ? "" : "s") + ".";
         Messages.Message(text, MessageTypeDefOf.NeutralEvent, historical: false);
         Log.Message(text);
     }
@@ -101,7 +101,7 @@ public static class MissilePatchesDebugActions
         {
             if (thing.def.defName.StartsWith("Fragment_")) fragments++;
         }
-        Log.Message(MissilePatchesMod.LogPrefix + " " + fragments + " Combat Extended fragment" + (fragments == 1 ? "" : "s") + " on "
+        Log.Message(PatchesPart.LogPrefix + " " + fragments + " Combat Extended fragment" + (fragments == 1 ? "" : "s") + " on "
             + (Find.CurrentMap.Parent?.Label ?? "this map") + ", among " + Find.CurrentMap.listerThings.AllThings.Count + " things.");
     }
 }

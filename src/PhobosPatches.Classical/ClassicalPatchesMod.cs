@@ -13,18 +13,14 @@ namespace Phobos.ClassicalPatches;
 /// </summary>
 public class ClassicalPatchesMod : Mod
 {
-    /// <summary>The Harmony ID is the packageId, shared by every part; never change it once the mod is published.</summary>
-    public const string PackageId = "PhobosDthorga.Patches";
-    public const string ModVersion = "0.58.0";
-    public const string LogPrefix = "[D'thorga Patches]";
     public static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "Classical");
     const string Feature = "temporary fix: a save made during a scorpion raid loads with the raid's orders";
 
     public ClassicalPatchesMod(ModContentPack content) : base(content)
     {
-        HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(ClassicalPatchesMod).Assembly, LogPrefix);
+        HarmonyPatchApplier.ApplyEach(new Harmony(PatchesPart.PackageId), typeof(ClassicalPatchesMod).Assembly, PatchesPart.LogPrefix);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
     }
 
-    static void LogLoaded() => new LoadReport(LogPrefix, ModVersion, "Classical").On(Feature).Log();
+    static void LogLoaded() => new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Classical").On(Feature).Log();
 }
