@@ -42,6 +42,22 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.477.0] - 2026-12-06 - Draft
+
+A beaten raid weakens the town it came from, an idea from Location Matters by Black Phoenix. Not yet tested in game (rows 1948 to 1950). One setting is new, on by default. The design is docs/development/location-matters-lessons.md.
+
+### Added
+
+- **A beaten raid weakens the town it came from** (LM3, the owner's go of 6 Dec 2026): raiders downed, killed or taken prisoner are a loss for their raid's home town, as the game itself counts them, and the town's pane on the world map says how many and when it will be at full strength again (30 days after its last loss). Attack or visit it before then and it has fewer defenders, never fewer than half its usual. Raiders who flee got home and cost it nothing. Nothing about the raid itself changes. Setting: Other factions, "A beaten raid weakens the town it came from", on.
+
+### For modders
+
+- **A town's losses** (TownLosses, TownLossRule, 6 Dec 2026): any mod can read what a town still feels, and hear of each loss through TownLosses.Lost. A town's defenders are thinned by lowering the points they are made from while its map is made, so the game's own towns, Vanilla Expanded's and Custom Base Framework's all get it, each still picking its own people.
+
+### Save compatibility
+
+- Kept in the Framework's own record by town and person number. Safe to add mid-game; a raid that came before this version counts nothing.
+
 ## [0.476.0] - 2026-12-06 - Draft
 
 Where a raid comes from, an idea from Location Matters by Black Phoenix. Not yet tested in game (rows 1943 to 1945). No setting is new. The design is docs/development/location-matters-lessons.md.

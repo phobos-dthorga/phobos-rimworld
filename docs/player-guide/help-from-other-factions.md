@@ -160,6 +160,17 @@ batteries on **Hold fire** until they have come, and it can't happen. If it does
 goodwill, once a day for each ally. How it comes down is the same as above, but at your drop zone marker or trade drop spot. More is in
 [aircraft and sling loads](air-drops-and-rescue.md#supply-drops-from-allies).
 
+## A raid you beat weakens its town
+
+**A raid's letter names the town it came from.** Down, kill or capture its people, and that town has lost them; those who flee got
+home and cost it nothing. **Not yet tested in game.**
+
+- **Its pane on the world map says so**: about how many fighters it lost lately, and when it will be at full strength again, **30 days after
+  its last loss**. The number falls day by day.
+- **Attack or visit it before then and it has fewer defenders**, never fewer than half its usual. A big town feels the same losses less.
+- **With D'thorga Radio Framework, its radio savings take a share**, so its radios grow more slowly ([towns and neighbours](radio-towns.md#how-a-town-gets-a-new-radio)).
+- **Nothing about the raid itself changes.** When raids come, who sends them and how many stay your storyteller's.
+
 ## The settings
 
 They are on the General page of **D'thorga Framework**'s settings, under **Other factions** and **Flights over the world map**.
@@ -170,6 +181,7 @@ They are on the General page of **D'thorga Framework**'s settings, under **Other
 | --- | --- | --- |
 | **Other factions can be asked to help with a breakdown** | Off, the offer does not appear, and help already on its way still comes. Supply drops are not part of it | On |
 | **A mechanic may land and work beside it** (under it) | Off, they only bring the parts. Somebody already here finishes | On |
+| **A beaten raid weakens the town it came from** | Off, a town's losses are not counted and its defenders stay whole | On |
 | **Help from other factions can be shot down on its way** | Enemies of those who help you may hit them on the way. Off, everything you ask for gets through | Off |
 | **Air defences sometimes fire at friends by mistake** | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and your own missile batteries too. Shown with one of the others on | Off |
 | **Enemy air defences fire at your aircraft** | The same missiles fire at [your own aircraft](aircraft-and-sling-loads.md#air-defence-chaff-and-flares). Needs Vehicle Framework | Off |

@@ -106,6 +106,8 @@ public class PhobosTownRadioRulesDef : Def
     public float tradeShare = 0.05f, visitorShare = 0.025f;
     /// <summary>The silver each of its people puts by in a year, from the town's own trade.</summary>
     public float ownPerPersonYear = 0.25f;
+    /// <summary>The silver a town takes from its savings for each of its people lost to a beaten raid (Radio 0.233.0, LM3): to arm and keep the next.</summary>
+    public float lossSilver = 15f;
     /// <summary>People against the days a fallen mast takes to mend.</summary>
     public SimpleCurve mendDaysByPeople = new();
     /// <summary>The longest a town the colony works with is silent, in days.</summary>

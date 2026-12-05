@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.476.0, built 6 December 2026 for House D'thorga. **Partly tested in game.**
+Version 0.477.0, built 6 December 2026 for House D'thorga. **Partly tested in game.**
 
 ## Read this first (gotchas)
 
@@ -129,6 +129,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Power on standby (under the one above) | How much of its full power an idle building draws: 0%, 5%, 10%, 20% or 30% | 10% |
 | General | Other factions can be asked to help with a breakdown | When something of yours is stuck, such as a gravship with no fuel or a vehicle with a destroyed engine, a friendly faction can be asked on a call to bring what it lacks, for goodwill, with the price shown first. Off: the offer does not appear; help on its way still comes | On |
 | General | A mechanic may land and work beside it (under the one above) | For more goodwill they can send somebody who lands near it, does the work and leaves. They can be shot at, losing what they came in costs more goodwill, and with enemies near you are warned and choose. Off: they only bring the parts | On |
+| General | A beaten raid weakens the town it came from | Raiders downed, killed or taken prisoner are a loss for the town their raid came from: its pane on the world map says so, it has fewer defenders (half its usual at least) if you attack or visit it soon, and with the Radio Framework its radio savings take a share. Back to full strength 30 days after its last loss. Off: none of it | On |
 | General | Help from other factions can be shot down on its way | Enemies of those who help you have missiles at their larger towns, and radar stations that warn them. What you ask for may be lost on the way, with what you paid. You are told the danger first and can have them go round. Off: everything gets through | **Off** |
 | General | Enemies may go after those who came down (under the one above) | Whoever shot a helper down sometimes sends people to the crash site, some hours after you get there. You are told as you arrive | **Off** |
 | General | Enemy air defences fire at your aircraft (with Vehicle Framework) | The missiles at enemy factions' larger towns fire at your aircraft within their reach on the world map. You are asked before it goes where you know of some. A hit can bring it down with everybody aboard | **Off** |

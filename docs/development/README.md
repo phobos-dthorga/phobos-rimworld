@@ -234,6 +234,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Orbit bounce, SSTV, propaganda](radio-eme-sstv-propaganda.md) (1 Dec 2026): the owner's three of 1 Dec; all built (0.132.0 to 0.134.0).
 - [Code tidy, vehicles and Framework](code-tidy-2026-12-01.md) (1 Dec 2026): ten repeated rules and the owner's cards; first group built.
 - [The UI kit, and a third code tidy](ui-kit-2026-12-06.md) (6 Dec 2026): the kit opened to modders, every screen on it. Built, untested.
+- [The game running itself](game-runs.md) (6 Dec 2026): start-up checks, text fit, screen pictures and speed, overnight; GR1 to GR8. Design.
 - [Radio on the go](radio-on-the-go.md) (1 Dec 2026): hand-held calls while working, and one route for every call (OG1 to OG11); building in 0.135.0.
 - [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Built: slices 1 to 7, J1-J5.
 - [The hydrogen line](radio-hydrogen-line.md) (3 Dec 2026): radio astronomy, HL1 to HL20. A telescope in orbit built (0.185.0), untested.
@@ -245,7 +246,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Dispatches](faction-dispatches.md) (5 Dec 2026): help from other factions, and dangers on its way; FD1 to FD24. All built, untested.
 - [A living region](living-region.md) (4 Dec 2026): towns' own radios, air traffic, crossfire, the storyteller. Slices 1, 2, 4 built, untested.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
-- [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): a raid's home town, beaten raids weaken it; LM1-LM11. Design only.
+- [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raids' home towns, weakened by losses; LM1-LM3, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short call menus, a calls window; MC1-MC16. MC1-MC5 built, untested.
 
 ## Art and sound

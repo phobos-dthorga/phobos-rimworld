@@ -135,6 +135,17 @@ public static class TownSavings
         return TownOwners.HomeHearing(new RelayNode(end, town.Tile, town.LabelCap, town, SiteMetres: RelayNode.SiteOf(town.Tile))) != null;
     }
 
+    /// <summary>A town lost people to a beaten raid (Radio 0.233.0; docs/development/location-matters-lessons.md, LM3, heard through the Framework's
+    /// <see cref="TownLosses.Lost"/>): it takes from its savings to arm and keep the next, so its radios grow more slowly. Never below nothing.</summary>
+    internal static void Lost(Settlement town, int people)
+    {
+        if (people <= 0 || !TownRadios.MayChange(town) || TownRadios.HeldOf(town) is not { savedOn: >= 0 } held) return;
+        double before = Now(town, held), silver = System.Math.Min(before, people * (double)Rules.lossSilver);
+        if (silver < 0.5) return;
+        Put(town, held, -silver, ours: false);
+        if (Seen.Wants("radio.town-savings-lost", null)) Seen.Note("radio.town-savings-lost", null, town.LabelCap, null, new[] { new KeyValuePair<string, double>("silver", silver) });
+    }
+
     // ---- Trade and gifts ----
 
     /// <summary>A trade with a town ended, with this much changing hands either way.</summary>
@@ -255,6 +266,13 @@ public static class TownSavings
         TownRadios.Changed();
         if (Seen.Wants("radio.town-purpose", null)) Seen.Note("radio.town-purpose", null, town.LabelCap + ": " + (part?.label ?? "-"));
     }
+}
+
+/// <summary>Hears of a town's losses to a beaten raid from the Framework, once, at start-up (Radio 0.233.0, LM3).</summary>
+[StaticConstructorOnStartup]
+public static class TownSavingsLosses
+{
+    static TownSavingsLosses() => TownLosses.Lost += TownSavings.Lost;
 }
 
 /// <summary>

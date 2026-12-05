@@ -1,47 +1,4 @@
 {
     "schemaVersion": 1,
-    "decisions": [
-        {
-            "id": "lm-weakened-with-lm3",
-            "question": "Now that fewer defenders turns out to be one small patch, should it come with LM3?",
-            "context": "Every town builder (the game's, Vanilla Expanded's custom towns, Custom Base Framework) ends in the same call with the town's points. One narrow prefix, only while that town's map is being made, can lower them by its recent losses, without fighting the other mods' patches there. Custom Base Framework's fixed garrisons from its plans stay whole.",
-            "options": [
-                {
-                    "id": "with-lm3",
-                    "label": "Build it with LM3",
-                    "detail": "Losses show on the town's card, cut its radio savings and thin its defenders for a while, under one setting, on by default"
-                },
-                {
-                    "id": "later",
-                    "label": "Still not yet",
-                    "detail": "LM3 shows the losses and cuts radio savings only; fewer defenders waits"
-                }
-            ],
-            "lean": "with-lm3",
-            "why": "Without it, a beaten raid only changes a line on a card, which leaves the player little to act on; the patch is small and touches only towns that really lost people",
-            "from": "docs/development/location-matters-lessons.md",
-            "asked": "2026-12-06"
-        },
-        {
-            "id": "lm-rimpacts-weakened",
-            "question": "When an ally attacks a town weakened by beaten raids, should RimPacts size its squad to the weakened garrison?",
-            "context": "RimPacts sizes an ally's assault to the defenders it counts standing. After a missile strike we raise that count to the garrison from before the strike, by your choice of 7 Nov. A town weakened by LM3 would have fewer defenders, so an ally would send fewer soldiers.",
-            "options": [
-                {
-                    "id": "what-stands",
-                    "label": "Size it to what stands",
-                    "detail": "A smaller garrison faces a smaller squad: the same odds, and nothing of ours touches RimPacts for it"
-                },
-                {
-                    "id": "full-garrison",
-                    "label": "Size it to the full garrison",
-                    "detail": "As after a strike: the ally sends the squad it would have, and so has better odds against a weakened town"
-                }
-            ],
-            "lean": "what-stands",
-            "why": "Unlike a strike, the town's people were never cut down after RimPacts counted them; the weakness is its own, and the player's own attack still gets the window",
-            "from": "docs/development/location-matters-lessons.md",
-            "asked": "2026-12-06"
-        }
-    ]
+    "decisions": []
 }

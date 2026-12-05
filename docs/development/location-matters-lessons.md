@@ -1,8 +1,9 @@
 # Location Matters: what we learn from it (6 Dec 2026)
 
-**Status (6 Dec 2026):** **LM1, LM2 and LM11 are built** (D'thorga Framework 0.476.0, Radio Framework 0.232.0; test rows 1943 to 1945), on the
-owner's "Go with your leans". Not tested in game. LM3 to LM7 are not built, each waiting for the owner's word; LM8 to LM10 are set aside.
-The owner's answers to the four cards are in [The owner's answers](#the-owners-answers).
+**Status (6 Dec 2026):** **LM1, LM2 and LM11 are built** (D'thorga Framework 0.476.0, Radio Framework 0.232.0; test rows 1943 to 1945),
+and **LM3 with fewer defenders** (Framework 0.477.0, Radio Framework 0.233.0; rows 1948 to 1950), each on the owner's "Go with your
+leans". Not tested in game. LM4 to LM7 are not built, each waiting for the owner's word; LM8 to LM10 are set aside. The owner's answers
+are in [The owner's answers](#the-owners-answers).
 
 **Read this first:**
 
@@ -70,9 +71,9 @@ flowchart LR
 
 | Row | What | Lets / stops / changes | Kind |
 | --- | --- | --- | --- |
-| **LM1** | **A raid's home town.** When a storyteller raid by a faction with towns reaches a colony, one of that faction's towns becomes its home, weighted by the town's people (LR28) and how close it is [A: weight = people ÷ distance in tiles]. Kept with the raid while it lives, and in a held raid's saved record (`RaidHolds`). **As built:** a saved list of each colony's recent raids waits for LM3, its first reader [A]; the raid letter names the town ("They came from Red Cut, about 240 km to the north-east.") A faction with no town (pirates at sea, mechanoids) has no home town, as now | **Lets** the player know where a raid came from. **Stops** nothing. **Changes** where a counter-attack goes | C# |
+| **LM1** | **A raid's home town.** When a storyteller raid by a faction with towns reaches a colony, one of that faction's towns becomes its home, weighted by the town's people (LR28) and how close it is [A: weight = people ÷ distance in tiles]. Kept with the raid while it lives, and in a held raid's saved record (`RaidHolds`). **As built:** LM3 keeps the list of each raid's people against its home town for five days after it comes (`TownLosses`) [A]; the raid letter names the town ("They came from Red Cut, about 240 km to the north-east.") A faction with no town (pirates at sea, mechanoids) has no home town, as now | **Lets** the player know where a raid came from. **Stops** nothing. **Changes** where a counter-attack goes | C# |
 | **LM2** | **The radar's bearing comes from the home town** instead of the nearest town, and over-the-horizon radar sees it on that line. Replaces RD7's approximation | **Lets** the bearing be true. **Stops** nothing. **Changes** which sites see a raid first, so where a far radar is worth building | C# |
-| **LM3** | **A beaten raid weakens its home town** for a while [A: back to full over 30 days]: its losses (killed, captured, fled) are noted against it. **First form [A]: what you learn and what the town can afford.** Its card says "lost 12 fighters lately", and its radio savings (LR29) take a share. **A second form is a choice for the owner**: fewer defenders when you attack it (see the decision card) | **Lets** the player strike while a town is weak. **Stops** nothing. **Changes** timing: a counter-attack has a window | C# |
+| **LM3** | **A beaten raid weakens its home town** for a while [A: back to full over 30 days]: its losses (killed, captured, fled) are noted against it. **First form [A]: what you learn and what the town can afford.** Its card says "lost 12 fighters lately", and its radio savings (LR29) take a share. **A second form is a choice for the owner**: fewer defenders when you attack it (see the decision card). **As built (both forms, Framework 0.477.0):** a loss is what the game itself counts as lost violently, downed, killed or taken prisoner; a raider who flees got home and is no loss [A, changed from the row]. The losses fade evenly to none 30 days after the last, and show on the town's pane on the world map, not its radio tab, so a player without the Radio Framework sees them. A town has 30% of its people as fighters (10 at least), and its defenders shrink by its losses against them, to half at most. Each loss takes 15 silver from its radio savings [A]. See [Before LM3](#before-lm3-where-a-towns-defenders-come-from) | **Lets** the player strike while a town is weak. **Stops** nothing. **Changes** timing: a counter-attack has a window | C# |
 | **LM4** | **Raiders shot down on the way in count as losses** for the home town (air defence, RD10). Today they cost their faction nothing | **Lets** air defence hurt the sender, not only the raid. **Stops** nothing. **Changes** what a missile battery is worth | C# |
 | **LM5** | **Heard on the radio.** A town's own radio (LR1) and overheard raider traffic (RN30) can carry it: "the Red Cut camp sent thirty; few came back". A town with no radio says nothing, and what you hear can be late or vague, as other news is | **Lets** a watch at the radio find the window. **Stops** nothing. **Changes** listening from nice-to-have into a reason to keep someone at the set | C#, XML |
 | **LM6** | **Who can reach you.** Select one of your colonies on the world map: our world-map tab lists hostile towns near enough to raid it, with their size and any recent losses, nearest first. A ring is drawn only while the colony is selected [A: reach = the same figure LM1 uses] | **Lets** the player see the neighbourhood at a glance. **Stops** nothing. **Changes** settling and moving decisions, gravship landings included | C# |
@@ -148,7 +149,8 @@ The four cards, answered on 6 Dec 2026 and taken out of `config/decisions.json`:
 | Card | The owner's answer |
 | --- | --- |
 | `lm-first-slice` | **LM1, LM2 and LM11**, built in Framework 0.476.0 and Radio Framework 0.232.0 |
-| `lm-weakened-defenders` | **"Absolutely", but probably not yet.** The owner points out we already patch in these areas, which may make the second form easier than this record says: look at our own patches on pawn generation and settlement defence before LM3 is built. **Looked into** below ("Before LM3"); asked again as `lm-weakened-with-lm3` |
+| `lm-weakened-defenders` | **"Absolutely", but probably not yet.** The owner points out we already patch in these areas, which may make the second form easier than this record says: look at our own patches on pawn generation and settlement defence before LM3 is built. **Looked into** below ("Before LM3"); asked again as `lm-weakened-with-lm3`, and the owner answered **"Go with your leans; build LM3 with fewer defenders"**: built in Framework 0.477.0 |
+| `lm-rimpacts-weakened` | **Size it to what stands** (the same "Go with your leans"): nothing of ours touches RimPacts for it |
 | `lm-land-quality` | **New worlds only, unless the player chooses otherwise in a setting**, with a plain caution of what may happen (a town may shrink or grow), "not blaringly strong", so it is not unexpected |
 | `lm-storyteller-reach` | **Not at all, without a strong reason.** It is now a rule for all our RimWorld code (`src/AGENTS.md`: never override the storyteller's choices) |
 
@@ -163,7 +165,8 @@ The cards as they were asked, with the agent's lean:
 
 ## Before LM3: where a town's defenders come from
 
-Looked into on 6 Dec 2026, at the owner's word ("look into those patches for LM3"). **Nothing here is built.** What it shows: **the
+Looked into on 6 Dec 2026, at the owner's word ("look into those patches for LM3"), and **built as described here** in Framework
+0.477.0 (`TownLosses`, `TownLossPatches`), not yet tested in game. What it showed: **the
 second form (fewer defenders) is much smaller than the card said**. It needs one narrow prefix, which works with Custom Base Framework's
 patches and RimPacts' rather than against them.
 
@@ -183,7 +186,7 @@ Every one of those builders ends in **`PawnGroupMakerUtility.GeneratePawns`** wi
 set. A prefix there can lower `parms.points` by the town's recent losses. It would act **only while `MapGenerator.mapBeingGenerated`
 belongs to that same town**, and never skip the method. It changes points, not pawns removed afterwards, so each builder still picks its
 own kinds and weapons. RimPacts' four postfixes and Custom Base Framework's prefix on the same method then run as before (read with
-`query-patches.py who`, 6 Dec 2026). Its cost is one static check per call outside map generation. Not built, and not tested in game.
+`query-patches.py who`, 6 Dec 2026). Its cost is one static check per call outside map generation. Built so, not tested in game.
 
 ### What our own patches give it
 
@@ -193,14 +196,14 @@ own kinds and weapons. RimPacts' four postfixes and Custom Base Framework's pref
 | `MapComponent_PhobosBaseDefenders` (`Visits/BaseDefenders.cs`) | Needs no change. It seats whoever the generation made, so fewer defenders simply means fewer in the trucks |
 | `StrikeMemory` and `AssaultSizeRule` (Patches.Irbm) | The nearest precedent for LM3's record: a note per town in Framework's part store, kept by world object ID so removing the mod leaves no error, read within a window (15 days for a strike), with the sum in a game-free rule. LM3's record takes the same shape, in Framework. **A missile strike is a loss for a town too**: once LM3's record exists, IRBM's patches can write to it as an optional tie-in, as LM4's shot-down raiders will |
 
-### One clash to settle: RimPacts' ally assaults
+### One clash settled: RimPacts' ally assaults
 
 RimPacts sizes an ally's assault to the defenders it counts standing. After a strike the owner chose the garrison from before
 ("the nuked town should face the squad it normally would", 7 Nov 2026), which is why `RimPactsAssaultSize` raises the count. A town
 weakened by beaten raids would have fewer defenders, so an ally would send a smaller squad against it. **The agent's lean:** let
 RimPacts see what stands. A smaller garrison facing a smaller squad gives the same odds, and the player's own attack still gets the
-window. This is unlike a strike, where the town's people were cut down after RimPacts had counted them. It is asked on the
-Decisions page (`lm-rimpacts-weakened`).
+window. This is unlike a strike, where the town's people were cut down after RimPacts had counted them. **The owner chose it** (6 Dec
+2026, "Go with your leans"), so nothing of ours touches RimPacts for it: it counts the thinner garrison as it finds it.
 
 ## Sources
 

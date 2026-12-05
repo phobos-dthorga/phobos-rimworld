@@ -90,6 +90,9 @@ public class FrameworkSettings : ModSettings
     public bool rescues = true;
     /// <summary>Whether a faction asked to help with a breakdown may send somebody who lands and works beside it (0.454.0).</summary>
     public bool rescueMechanics = true;
+    /// <summary>A raid beaten back weakens the town it came from for a while: its pane says so, it has fewer defenders, and its radio savings take a share
+    /// (WorldMap/TownLosses; docs/development/location-matters-lessons.md, LM3). On by default, the owner's go of 6 Dec 2026. Changes at once.</summary>
+    public bool beatenRaidsWeaken = true;
     /// <summary>What other factions send when asked can be shot down on the way (Skies/; the owner, 4 and 5 Dec 2026; docs/development/faction-dispatches.md, FD20). Off by default: graded
     /// high, as the help paid for and the lives of those who bring it can be lost.</summary>
     public bool helpersShotDown;
@@ -202,6 +205,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref quickCompLookups, "PhobosFramework_QuickCompLookups", true);
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
         Scribe_Values.Look(ref rescueMechanics, "PhobosFramework_RescueMechanics", true);
+        Scribe_Values.Look(ref beatenRaidsWeaken, "PhobosFramework_BeatenRaidsWeaken", true);
         Scribe_Values.Look(ref helpersShotDown, "PhobosFramework_HelpersShotDown", false);
         Scribe_Values.Look(ref friendlyFire, "PhobosFramework_FriendlyFire", false);
         Scribe_Values.Look(ref crashEnemies, "PhobosFramework_CrashEnemies", false);
@@ -233,7 +237,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.476.0";
+    public const string ModVersion = "0.477.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -364,6 +368,9 @@ public class FrameworkMod : SettingsBookMod
         const string mechanics = "a mechanic may land and work beside a breakdown";
         if (Settings.rescues && Settings.rescueMechanics) report.On(mechanics);
         else report.Off(mechanics, "setting");
+        const string weakened = "a raid beaten back weakens the town it came from";
+        if (Settings.beatenRaidsWeaken) report.On(weakened);
+        else report.Off(weakened, "setting");
         const string shotDown = "what other factions send can be shot down on the way", mistakes = "air defences sometimes fire at friends";
         if (Settings.helpersShotDown) report.On(shotDown);
         else report.Off(shotDown, "setting");
@@ -478,6 +485,9 @@ public class FrameworkMod : SettingsBookMod
             list.Check("PhobosFramework_SettingRescueMechanics".Translate(), ref s.rescueMechanics, Defaults.rescueMechanics, "PhobosFramework_SettingRescueMechanicsDesc".Translate());
             list.Outdent();
         }
+        list.Check("PhobosFramework_SettingBeatenRaidsWeaken".Translate(), ref s.beatenRaidsWeaken, Defaults.beatenRaidsWeaken,
+            "PhobosFramework_SettingBeatenRaidsWeakenDesc".Translate(((int)Rules.TownLossRule.RecoverDays).Named("DAYS"),
+                ((int)System.Math.Round(Rules.TownLossRule.LeastDefenderShare * 100)).Named("PERCENT")));
 
         list.Section("PhobosFramework_SectionSkies".Translate());
         list.Check("PhobosFramework_SettingHelpersShotDown".Translate(), ref s.helpersShotDown, Defaults.helpersShotDown, "PhobosFramework_SettingHelpersShotDownDesc".Translate());

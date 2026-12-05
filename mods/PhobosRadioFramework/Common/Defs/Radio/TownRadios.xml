@@ -40,6 +40,9 @@
     <tradeShare>0.05</tradeShare>
     <visitorShare>0.025</visitorShare>
     <ownPerPersonYear>0.25</ownPerPersonYear>
+    <!-- Each of its people a town loses to a beaten raid takes this much from its savings (Radio 0.233.0; location-matters-lessons.md, LM3) [A]: ten lost
+         cost a town of 900 people some eight months of its own putting by. -->
+    <lossSilver>15</lossSilver>
     <mendDaysByPeople>
       <points>
         <li>(100, 25)</li>
