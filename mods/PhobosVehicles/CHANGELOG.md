@@ -16,6 +16,9 @@ tested in game unless an entry says the owner tested it.
   paste bowser, the Billy field kitchen, the shower trailer and the Osprey, the settings and links; how each vehicle works is
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
+- **The README carries the table of other mods' vehicles**, each with what changes on it, moved from the player guide, whose
+  working vehicles chapter is now a front page and seven pages: ore trucks, the bulk tanker, the generator set, trailers, the field
+  kitchen, truck armour, and the Osprey and the Spartan. Docs only.
 
 ## [0.140.3] - 2026-12-05 - Draft
 

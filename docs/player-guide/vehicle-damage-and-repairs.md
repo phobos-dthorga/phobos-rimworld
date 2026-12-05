@@ -34,8 +34,8 @@ every display mode: "skin armour: stops nothing aimed at it: thin sheet metal".
 - **With Combat Extended**, shots strike a truck across its whole width. The parts our systems add take the engine's cells and
   armour, so shots can reach them, and a hit counts only the health the part really lost: a round the armour stopped drains
   nothing.
-- Armour kits for our working trucks, and what comes through a beaten plate, are in [working
-  vehicles](working-vehicles.md#armour-and-kits).
+- Armour kits for our working trucks, and what comes through a beaten plate, are in [truck
+  armour](truck-armour.md).
 
 ## What damage does
 

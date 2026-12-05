@@ -222,7 +222,7 @@ warmer inside and comfier beds).
   chemfuel** (a quarter of a unit a shower).
 - **Cooking on the road:** the **Billy** field kitchen or a packed **kitchen box** cooks at night from the raw food the caravan carries,
   trailers included. Driving through the night, the kettle simmers on the move; switch on **Meal halts** on the caravan for an hour's
-  stop instead. Details are in [the Billy's section](working-vehicles.md#billy-field-kitchen).
+  stop instead. Details are in [the Billy's section](field-kitchen.md).
 - **A galley cooks too**: the **C-17**, the **C-27J** and the **Trawler** leave the factory with one (Fittings: **galley**). While the
   caravan rests, its cooks make simple meals from the raw food it carries, the stove running on the vehicle's own fuel, and the
   Trawler's cooks keep cooking at sea. A Billy or a kitchen box in the same caravan cooks instead. The C-17, C-27J, Osprey and Trawler
@@ -232,7 +232,7 @@ warmer inside and comfier beds).
 
 The **Osprey's cabin** is a room you walk into (setting **Walk-in cabins**, on): right-click the aircraft with colonists selected. It
 is as warm or cold as its cab, so its heater and air conditioning matter, and **anyone hungry inside eats from the aircraft's cargo**,
-in flight too. Details are in [the Osprey's section](working-vehicles.md#v-22-osprey). The deck tent, above, is the same kind of room.
+in flight too. Details are in [the Osprey's section](osprey-and-spartan.md#v-22-osprey). The deck tent, above, is the same kind of room.
 
 ## The logbook and the Fleet board
 

@@ -184,7 +184,7 @@ With **The Dead Man's Switch** active (0.14.0), each mod's hoppers feed the othe
   from it whether or not its auger has power; its own benches still need power.
 
 **A whole chunk line**: a Talus tips chunks into a **bulk bunker** (D'thorga Vehicles, see
-[the tipper](working-vehicles.md#talus-tipper-truck)); a belt pointing away from the bunker carries them one at a time to a masonry
+[the tipper](ore-trucks.md#talus-tipper-truck)); a belt pointing away from the bunker carries them one at a time to a masonry
 saw's input hopper. A truckload is about **ten days' work for one saw** (6,400 ticks a chunk), so build two or three saws off the same
 belt, or let the bunker hold the load while one saw works through it.
 

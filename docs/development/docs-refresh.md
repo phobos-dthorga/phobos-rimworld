@@ -1,6 +1,6 @@
 # Player docs refresh, with new pictures (5 Dec 2026)
 
-**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them); the rest is next.
+**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), and working vehicles into eight (the first of W4); the other long chapters are next.
 
 The owner, 5 Dec 2026: queue hero pictures for **D'thorga Chemistry** and **D'thorga Weather**, then bring the player docs up to date:
 "more concise, relevant, and in-line with where we stand today". **"Don't begin this until the GPU queue actually runs, because I'm
@@ -107,4 +107,13 @@ A first look on 5 Dec 2026, to be done again when it begins. The guide is 21 pag
   `radio.md#...` link in the docs and the Radio README points at its new page. Figures that few players need (each antenna upgrade's weight,
   each step of a relay's channel sums) were cut short; the README keeps the full figures. The care-mail work going on beside this adds to
   `care-and-tapes.md` and `radio-mail.md` from now on.
+- **Working vehicles split (W4, first part)**, 5 Dec 2026: about 13,200 words in one page are now about 9,750 in eight, each with its
+  gotchas first and no version history: [the front page](../player-guide/working-vehicles.md) (the fleet, shared buttons, upgrades,
+  sounds), [ore trucks](../player-guide/ore-trucks.md), [the bulk tanker](../player-guide/bulk-tanker.md),
+  [the generator set](../player-guide/generator-set.md), [trailers](../player-guide/trailers.md),
+  [the field kitchen](../player-guide/field-kitchen.md), [truck armour](../player-guide/truck-armour.md) and
+  [the Osprey and the Spartan](../player-guide/osprey-and-spartan.md). The other mods' vehicles table, figures few players need, moved to
+  [D'thorga Vehicles' README](../../mods/PhobosVehicles/README.md#other-mods-vehicles). Long lists became tables; the kitchen's
+  drinking and washing on the road now points to [camping](../player-guide/camping.md#food-and-water-on-the-road), which already said
+  it. Reading the Defs added what the page had left out: the truck fire suppression kits, and what the survey truck's arrays do.
 - **Pictures for the radio pages** wait for the owner's picks from night 24's guide scenes.

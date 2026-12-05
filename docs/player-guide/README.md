@@ -33,7 +33,7 @@ Ten mods. **Needs** is what must be switched on with it, or the mod does not wor
 | Mod | What it does | Needs | Chapter |
 | --- | --- | --- | --- |
 | [D'thorga Framework] | The shared library; with Vehicle Framework, every vehicle needs looking after | Harmony | [Vehicles] (five chapters), [Camping] |
-| [D'thorga Vehicles] | Working trucks, trailers and the V-22 Osprey; real figures for other mods' vehicles | VF, D'thorga Framework | [Working vehicles] |
+| [D'thorga Vehicles] | Working trucks, trailers and the V-22 Osprey; real figures for other mods' vehicles | VF, D'thorga Framework | [Working vehicles] (eight chapters) |
 | [D'thorga Medical] | Burns and smoke, doctors who act on their own, hospital kit, radiation control | Harmony, D'thorga Framework, VEF | [Medical] |
 | [D'thorga Factory Additions] | Belts from any storage, an automated fabrication bay, new bills | Harmony, D'thorga Framework, VEF, VFE - Factory | [Factory] |
 | [D'thorga Patches] | Fixes and honest costs for other authors' mods, each only while that mod is on | Harmony, D'thorga Framework | [Patches] |
@@ -142,7 +142,14 @@ the same way; each mod's README lists its own.
 | [Power lines](power-lines.md) | D'thorga Framework | Your power across the world map: to other homes, far radar sites and towns that pay; no vehicles needed |
 | [Setting up a supply network](supply-network.md) | D'thorga Framework and Radio Framework, with VF | A worked example: depots, supply runs, relays and radio reach, helicopter rounds with a cargo net |
 | [Camping and life on the road](camping.md) | D'thorga Framework and Vehicles | Tents, berths, camp gear, water, lights and the kitchen on a long trip |
-| [Working vehicles](working-vehicles.md) | D'thorga Vehicles | Trucks and trailers that find ore, drill and haul it, move fluids and power a camp |
+| [Working vehicles](working-vehicles.md) | D'thorga Vehicles | The fleet, the buttons the trucks share, and other mods' vehicles |
+| [Ore trucks](ore-trucks.md) | D'thorga Vehicles | The survey truck, the drill rig, and the tipper that tips and gathers by itself |
+| [The bulk tanker](bulk-tanker.md) | D'thorga Vehicles | Carrying and pumping fluids, and buying and selling them in bulk |
+| [The generator set](generator-set.md) | D'thorga Vehicles | A power station you drive away: battery drive, service lead, jammer mast |
+| [Trailers](trailers.md) | D'thorga Vehicles | Towing, the flatbed, the water, fuel and paste bowsers, and the shower trailer |
+| [The field kitchen](field-kitchen.md) | D'thorga Vehicles | The Billy: a kitchen tent at camp, and cooking for a caravan on the road |
+| [Truck armour](truck-armour.md) | D'thorga Vehicles | Kits, the gun ring, smoke dischargers and spall |
+| [The Osprey and the Spartan](osprey-and-spartan.md) | D'thorga Vehicles | Our two aircraft: flying over the map, the cabin, ropes, hoist, drops |
 | [Submarines](submarines.md) | D'thorga Vehicles and D'thorga Framework | Running a submarine: dive, hide, listen, ping, do research at sea |
 | [Medical](medical.md) | D'thorga Medical | Keeping burned, gassed or badly hurt colonists alive, triage and hospital equipment |
 | [Factory](factory.md) | D'thorga Factory Additions | Feeding factory machines from any storage and making bionics automatically |

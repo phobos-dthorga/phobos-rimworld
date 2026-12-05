@@ -10,7 +10,7 @@ atomizers (Framework 0.349.0, Vehicles 0.130.0; below). **Not yet tested in game
 test of the tanker.
 
 Its public name is the **Ullage bulk tanker** (Ullage U1; [principle 10](utility-vehicles-design.md#principles-for-every-utility-vehicle-agent-proposal)
-of the utility vehicles record); the player guide's chapter is [working vehicles](../player-guide/working-vehicles.md#ullage-bulk-tanker). It is one of the
+of the utility vehicles record); the player guide's chapter is [the bulk tanker](../player-guide/bulk-tanker.md). It is one of the
 five vehicles of [the first family](utility-vehicles-design.md#the-first-family-in-full-agent-default-the-extraction-chain-owner-to-confirm);
 the sections below are the shape the other four records follow ([survey truck](vehicle-survey-truck.md), [drill rig](vehicle-drill-rig.md),
 [tipper hauler](vehicle-tipper-hauler.md), [generator set](vehicle-generator-set.md)).

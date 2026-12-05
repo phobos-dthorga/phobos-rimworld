@@ -396,17 +396,17 @@ as trade requests, in quarters; as often as trade requests by default.
 **The working vehicles earn their keep on a journey.** Each has a button on the world map, and the convoy's line says how it goes.
 **Work at a halt needs the convoy stopped and away from towns, and each vehicle does one job at a time**; driving on ends it.
 
-- **Survey on the road** (a [Datum](working-vehicles.md#datum-survey-truck) with its **long-range kit**): switch it on and, while the
+- **Survey on the road** (a [Datum](ore-trucks.md#datum-survey-truck) with its **long-range kit**): switch it on and, while the
   convoy drives, someone aboard who is **not driving** reads the console. **They need Intellectual skill**; the better it is, the
   sooner a find. Now and then they find a lump of the ore the truck is tuned to (**the tune button sits beside the switch**), as the
   game's own long-range scanner quest, **placed a few tiles from where the convoy was**. Nothing is found while the convoy stands.
-- **Drill a water bore** (a [Kelly](working-vehicles.md#kelly-drill-rig), **Dubs Bad Hygiene only**): stop the convoy and press it.
+- **Drill a water bore** (a [Kelly](ore-trucks.md#kelly-drill-rig), **Dubs Bad Hygiene only**): stop the convoy and press it.
   **The button says how much rain falls there and how much water a bore would give**; under 250 mm of rain a year the ground is dry
   and it is greyed out. Someone with **Mining** skill drills for about eight hours (faster with more skill, **not at night**), then it
   pumps **untreated water** (as from a river) into the convoy's water tanks until they are full. It **burns the Kelly's fuel and wears
   its drill bit**: about a dozen bores to a new bit. **Driving on ends it.** Only tanks already set to water are filled, crew water
   tanks too.
-- **Treat it on the way**: a water bowser or Ullage with the [reverse-osmosis kit](working-vehicles.md#pintle-water-and-fuel-bowsers) makes bore or
+- **Treat it on the way**: a water bowser or Ullage with the [reverse-osmosis kit](trailers.md#pintle-bowsers) makes bore or
   river water clean while the convoy drives, on the towing vehicle's or the truck's own electrics.
 - **Survey halt** (any Datum, no kit needed): stop and press it. Someone with **Intellectual** skill reads the ground for about **six
   hours of daytime work**, then a message says **which deep ore lies under the tile and roughly how much**, and, with Dubs Bad Hygiene,
@@ -543,7 +543,7 @@ whoever is stationed there mends them from steel and components you bring.
 
 ## Towing a trailer
 
-Any land vehicle can tow a trailer such as the [Pintle flatbed](working-vehicles.md#pintle-flatbed-trailer).
+Any land vehicle can tow a trailer such as the [Pintle flatbed](trailers.md#pintle-flatbed-trailer).
 
 - **Press Hitch a trailer** and pick one within 8 cells; a colonist couples it and it is set behind the vehicle on its drawbar.
   **Unhitch** lets it go.

@@ -1,0 +1,123 @@
+# The Osprey and the Spartan
+
+**Our two aircraft: the V-22 Osprey, a tiltrotor that lifts off like a helicopter and crosses the world like an aeroplane, and the
+C-27J Spartan, a turboprop transport that flies from rough strips and drops by parachute.** Part of D'thorga Vehicles. How every
+aircraft flies, fuels and lifts loads is in [aircraft and sling loads](aircraft-and-sling-loads.md).
+[Back to working vehicles](working-vehicles.md).
+
+## Read this first (gotchas)
+
+- **Not yet tested in game**: the owner has passed nothing on this page yet ([what has been](tested-in-game.md)).
+- **Both pilots are needed** in either aircraft.
+- **Built from aircraft parts**: make them at the vehicle parts bench first.
+- **The Osprey is thirsty**: 200 chemfuel a day from a 1,500 tank. If it cannot stay up it comes down where it is, wrecked over a
+  building, a roof, another vehicle or deep water. **Watch its fuel.**
+- **A landing ends with the engines off. Draft it again to start them** before taking off.
+- **Dry soil and sand wear the Osprey's engines** at each take-off and landing. **Build it a landing pad.**
+- **Hold steady on ropes and the hoist**: if it comes down while anyone is on a line, they fall 20 m.
+
+## V-22 Osprey
+
+Research **tiltrotor aircraft** (after turbine engines) and build it at the motor pool: two gas turbine assemblies, two reduction
+gearboxes, four flight computers and three hydraulic actuators, with steel, plasteel and components. RimThunder's turbines stand in
+for ours, and Rimefeller's composite for the blades' plasteel.
+
+| Fact | Figure |
+| --- | --- |
+| Crew | Two pilots, a crew chief at the ramp, 24 seats in the cabin |
+| Cargo | 5,600 kg |
+| Speed between places | 17.5, twice as fast as any helicopter |
+| Fuel | 1,500 chemfuel tank, 200 a day |
+| Paint | The grey takes your main colour, the orange bands your second |
+
+**Its weights and engines are the real machine's**, so it lifts less on a hot day or high up, and with a full cabin flies below the
+height where its passengers would need oxygen.
+
+### Flying over the map
+
+1. **Draft it with both pilots aboard and press Take off.** A take-off waits a few seconds for the rotors.
+2. **Fly to** a spot, or right-click the ground. **Hold here** stops it. **Circle here** flies round a spot, with **Circles** picking
+   tight, wide or very wide (12, 19 or 30 cells) and the way round.
+3. **Land here** shows its outline at the mouse (turn it with the usual keys). It needs open sky and firm ground with nothing built
+   or growing on it.
+
+- **It flies over walls, rivers and buildings, and its guns fire from the air.** Nobody boards, unloads or steps out until it lands.
+- **To go to another place**, press the launch button, on the ground or in the air: it leaves from the map's edge on that side, and
+  comes in over the same edge, already flying.
+- **Switching its engines off in the air lands it** on the nearest clear spot within about 15 cells, or says why it cannot.
+
+**Too heavy to hover, it rolls.** On a hot day, high up or fully loaded, select it and the strip it needs is outlined ahead, **green
+when clear, red when blocked**: 5 to 20 cells, longer the heavier it is. While it cannot hover it **circles** wherever it would stop,
+and **Land here** touches down and rolls on 20 cells. Heavier still, the button says about how much to unload.
+
+**Where it lands matters.** Each lift-off or landing on **loose, dry soil or sand** wears its engines a little: about seventy such
+trips wear a new engine right down. Rolling halves it, and the **inlet barrier** stops most of it. Over **dry grass or bushes** its
+exhaust may start a fire. **Floors, rock, wet ground and snow cost nothing.**
+
+### The cabin, ropes and hoist
+
+- **A walk-in cabin** (setting **Walk-in cabins**, on): right-click the Osprey with colonists selected and choose **Go into the
+  cabin**, or right-click a downed colonist to **carry them in**. **Seats and cabin hold the same 24 people**, and nobody leaves in
+  the air. With the **litter kit**, 6 seats and 8 litters, where doctors aboard tend the wounded in flight; with a ferry tank, 8
+  seats.
+- **Fast-rope bar**: hovering steadily, **Rope down** puts everyone in a passenger's or crew chief's seat down two ropes onto the
+  ground behind the ramp. **Stop** sends nobody more.
+- **Rescue hoist**: **Hoist** lifts someone of yours within 3 cells of the ground behind the ramp, or lowers someone, one at a time,
+  about a minute each (up to 272 kg with their gear). It needs someone else awake aboard and **draws heavily on the battery: keep
+  the engines running**.
+
+For either, it comes down to about 20 m, does the work and climbs back, and takes no other order until the last person is off a line.
+
+### Upgrades and guns
+
+Each with a small research after tiltrotor aircraft.
+
+| Upgrade | What it does |
+| --- | --- |
+| **Litter kit, ferry tank, cabin oxygen, cargo hook** | As on every aircraft ([fittings](aircraft-and-sling-loads.md)); the hook slings 4,536 kg |
+| **Second cargo hook** | With the first, slings 6,804 kg |
+| **Armour kit** | Rifle-proof cockpit and cabins; 360 kg as cargo. Without it, thin sheet metal everywhere but the engines and gearboxes |
+| **Spall liner** (Combat Extended; after the armour kit) | Six panels, 150 kg, as on the [trucks](truck-armour.md#spall); re-lined once a sixth is worn |
+| **Infrared jammer** | Air defences hit far less often; draws power |
+| **Terrain-following radar** | A fuller nose; draws power. Flying blind at night and in weather comes later |
+| **Inlet barrier** | Keeps most of the dust out, for a little engine power |
+| **Ramp gun, 7.62 mm or .50** (one mount) | The **crew chief** works it, by hand, behind the aircraft and 60 degrees to each side. The .50 swings slower and hits harder |
+| **Belly gun** | A minigun that **fires all round by itself**, low or high rate; it needs power. 360 kg as cargo |
+
+**Load the guns** with 7.62x51 mm NATO or .50 BMG under Combat Extended's ammunition, otherwise a little steel a belt. A gun stops if
+the aft cabin is wrecked.
+
+**Raiders may come in by Osprey**: up to three on an industrial or better faction's raid, putting raiders down beyond your turrets,
+roping them in close, or landing. Shoot one down and it is wrecked. **You cannot keep a raiders' Osprey.** Setting: **Raiders may
+arrive by aircraft** (D'thorga Framework).
+
+## C-27J Spartan
+
+Leonardo's twin-turboprop transport. Research **turboprop transport** (after tiltrotor aircraft) and build it at the motor pool from
+aircraft parts.
+
+- **It never hovers.** It takes off and lands along a strip, circles where a helicopter would hold, and cannot sling a load, work
+  ropes or a hoist. Its drops are passes.
+- **Crew:** two pilots, a loadmaster at the ramp, 40 seats in the hold.
+- **Its take-off roll grows with its weight**: about 12 cells light, up to 35 at its full 32,500 kg. Select it and the strip is
+  outlined, green when clear. **Rough ground will do.** Landing, it rolls on about 25 cells.
+- **Its fuel counts**: with full tanks it lifts about 5,800 kg. Too heavy, the button says how many kilograms to shed: **drag its
+  fuel bar's target down**, as the real aircraft trades fuel for payload.
+- **Its hold takes one vehicle** up to 2 by 5 cells and 8,600 kg, up the ramp.
+- **It drops by parachute**: people from two doors, bundles two a second, and up to two vehicles on platforms of up to 6,000 kg
+  ([dropping by parachute](aircraft-and-sling-loads.md#dropping-by-parachute)).
+- **Low extraction (LAPES)**: press **Low extraction**, pick where the load should touch down and the way it slides, on a clear
+  level strip. It comes down to a few feet and pulls one empty vehicle of up to 5,000 kg out on its platform, to slide about 6
+  cells and stop where you put it. It needs a heavy-drop rig in its cargo. **The load lands hard more often than by parachute, and
+  now and then the aircraft strikes the ground.** Setting: D'thorga Framework, Airdrops.
+- **Defensive aids**, its upgrade: an infrared jammer and chaff and flare dispensers, cued by its missile warning receiver. Haulers
+  fill the dispensers' 60 cartridges.
+- **Enemy C-27Js bring paratroopers**, and your guns can shoot them down.
+
+**Its hold fits one of these at a time**, each weighing as cargo:
+
+| Fit | What it does |
+| --- | --- |
+| **Stretchers** | 36 for downed people, tended by anyone in the crew who can doctor |
+| **MC-27J gun kit** | A 30 mm cannon out of the left door, worked by the loadmaster. **Told to circle, it always turns left**, so the gun faces the centre |
+| **Fire-fighting tank** | 7,950 litres. Landed beside water, **Pump water aboard** fills it in about 20 minutes (plumbing first, then a water bowser or tanker, then a river, lake or marsh within 6 cells). In the air, **Water drop pass** empties it along a 26-cell line. Full, it weighs nearly 8 tonnes more |

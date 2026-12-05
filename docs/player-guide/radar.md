@@ -188,7 +188,7 @@ Your own things, places you have a map on and quest sites always show.
 
 | Jammer | How to switch it to radios | What it covers |
 | --- | --- | --- |
-| The Busbar generator set's **jammer mast** | Its **Jammer** button ([working vehicles](working-vehicles.md#busbar-generator-set)) | Every band |
+| The Busbar generator set's **jammer mast** | Its **Jammer** button ([the generator set](generator-set.md)) | Every band |
 | A **radio jamming pod** on an aircraft, in place of the self-protection pod | Its own switch, **off** at first. Only in the air | VHF and UHF, never HF |
 | The **EA-6B Prowler** (with D'thorga Patches) | Its **Jams** button. On radios alone, its turret, shield and power jamming stops; the **ICAP III** suite keeps radar at full strength beside radios | 2 m, the air band, 70 cm |
 

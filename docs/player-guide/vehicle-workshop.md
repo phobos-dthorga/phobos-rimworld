@@ -154,7 +154,7 @@ part is whole.
 | **Fuel heater** | Fuel pump | Keeps fuel thin while it has power, until the battery is down to its start; only matters with **Fuel thickens in deep cold** on |
 | **Battery warmer** | Battery | Parked beside a powered grid, the battery stays above freezing. The grid pays: 80 W below 5 °C |
 | **Cargo hook** | A helicopter's hook mount | Lifts a vehicle on a sling |
-| **Fast-rope bar**, **rescue hoist** | The Osprey | See [working vehicles](working-vehicles.md#v-22-osprey) |
+| **Fast-rope bar**, **rescue hoist** | The Osprey | See [the Osprey](osprey-and-spartan.md#v-22-osprey) |
 | **Cabin oxygen** | An aircraft's oxygen panel | Oxygen for everyone aboard while the engine runs |
 | **Litter kit** | An aircraft's cabin, or the Humvee, MaxxPro, M113, Land Cruiser J70 or Wiesel, which had ambulance versions | Up to 4 casualties lying down: see [aircraft](aircraft-and-sling-loads.md#an-air-ambulance) |
 | **Navigation set**, **autopilot**, **night sight**, **radar** | An aircraft | Avionics it lacks: see [aircraft](aircraft-and-sling-loads.md#avionics) |
@@ -256,7 +256,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | Fitting | Look for the row | Read more |
 | --- | --- | --- |
 | **Cargo hook** | hook mount (helicopters) | [Aircraft](aircraft-and-sling-loads.md) |
-| **Fast-rope bar**, **rescue hoist** | fast-rope bar mount, hoist mount (the Osprey) | [The Osprey](working-vehicles.md#v-22-osprey) |
+| **Fast-rope bar**, **rescue hoist** | fast-rope bar mount, hoist mount (the Osprey) | [The Osprey](osprey-and-spartan.md#v-22-osprey) |
 | **Cabin oxygen** | cabin oxygen panel | [Aircraft](aircraft-and-sling-loads.md) |
 | **Litter kit**, **litter kit with vitals monitor** | cabin (aircraft, and the land vehicles in the table above) | [An air ambulance](aircraft-and-sling-loads.md#an-air-ambulance) |
 | **Navigation set** | avionics bay | [Avionics](aircraft-and-sling-loads.md#avionics) |
