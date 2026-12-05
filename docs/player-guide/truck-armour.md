@@ -51,7 +51,7 @@ Ring 120 kg, guns 40 to 110 kg, shield 180 kg. **Other mods' guns fit it too**, 
 
 - **Remote weapon station** (Talus and Busbar, after **remote weapon station** research): a .50 on a powered mount with a camera
   sight. **Nobody sits at it.** It fires only while a radio station's operator has the truck's picture
-  ([driven from a station](vehicles-on-the-road.md#driven-from-a-station)), or by itself with the setting **Remote guns fire on their
+  ([driven from a station](convoys-and-remote.md#driven-from-a-station)), or by itself with the setting **Remote guns fire on their
   own**. **Without D'thorga Radio Framework, only with that setting.** It feeds on steel like other vehicle guns, draws the battery
   while it tracks, and **stops without power** or when the cab is destroyed. 250 kg.
 - **Ammunition locker** (Kelly, Ullage and Busbar, after **truck guns**): **150 kg of room for the truck's own rounds only** (steel or chemfuel without

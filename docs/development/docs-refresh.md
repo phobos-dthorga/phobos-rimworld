@@ -1,6 +1,6 @@
 # Player docs refresh, with new pictures (5 Dec 2026)
 
-**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), and working vehicles into eight (the first of W4); the other long chapters are next.
+**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight and vehicles on the road into four (W4); patches, aircraft and medical are next.
 
 The owner, 5 Dec 2026: queue hero pictures for **D'thorga Chemistry** and **D'thorga Weather**, then bring the player docs up to date:
 "more concise, relevant, and in-line with where we stand today". **"Don't begin this until the GPU queue actually runs, because I'm
@@ -116,4 +116,9 @@ A first look on 5 Dec 2026, to be done again when it begins. The guide is 21 pag
   [D'thorga Vehicles' README](../../mods/PhobosVehicles/README.md#other-mods-vehicles). Long lists became tables; the kitchen's
   drinking and washing on the road now points to [camping](../player-guide/camping.md#food-and-water-on-the-road), which already said
   it. Reading the Defs added what the page had left out: the truck fire suppression kits, and what the survey truck's arrays do.
+- **Vehicles on the road split (W4)**, 5 Dec 2026: about 9,900 words became about 6,750 in four pages:
+  [driving on a map](../player-guide/vehicles-on-the-road.md) (grip, drivers, hills, fuel, thin air, towing, winching),
+  [convoys and remote driving](../player-guide/convoys-and-remote.md), [journeys](../player-guide/journeys.md) on the world map, and
+  [the fleet and the service yard](../player-guide/fleet-and-yard.md). Every "from Framework 0.x" note is gone. The engine-load detail
+  few players need (old diesels' alternators, idle speed under load) was cut; the engines and drivetrain reference keeps the sums.
 - **Pictures for the radio pages** wait for the owner's picks from night 24's guide scenes.

@@ -67,7 +67,7 @@ every display mode: "skin armour: stops nothing aimed at it: thin sheet metal".
   have a mechanic. **The parts can be anywhere in the convoy's cargo**, not only in the broken vehicle.
 - **Serious work waits for a dyno bay**: machining a badly warped cylinder head, a turbine's hot-section overhaul, and tunes and
   changes of grade on a working part are done only within 5 cells of a powered dyno bay. Your land vehicles can be taken there by
-  themselves: [trips to the dyno bay](vehicles-on-the-road.md#trips-to-the-dyno-bay).
+  themselves: [trips to the dyno bay](fleet-and-yard.md#trips-to-the-dyno-bay).
 
 ### A destroyed part
 

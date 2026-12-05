@@ -194,7 +194,7 @@ It is about 50 degrees wide, and does not see over the horizon: height helps mor
 - **At a full station**, a colonist reads **net busy** and misses the good mood. Build a second station, or fit the second set.
 - **Urgent calls push in**: a call for help or a sighting takes a channel from people who are only chatting.
 - **Driving a vehicle by radio holds a channel**, and needs a colonist with **Remote operation** at the station, one for every two vehicles
-  ([driven from a station](vehicles-on-the-road.md#driven-from-a-station)).
+  ([driven from a station](convoys-and-remote.md#driven-from-a-station)).
 - **One person to a seat**: the desk has one, the terminal two. Others use their hand-held if they are in touch.
 - **"Nobody can sit at it"** in the pane means a wall or machine stands on its seat.
 

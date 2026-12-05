@@ -74,7 +74,7 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
 | What you see | Why, and what to do |
 | --- | --- |
 | A truck "waits: with nobody aboard, it sets off only in radio reach of home" | Add a relay, or set **Crewless supply runs need radio reach** to stops only |
-| A truck waits because "its battery is flat" | Its radio is dead too, so it cannot hear you. It needs a jump-start: from another vehicle, a booster pack, or [a friendly town](vehicles-on-the-road.md#help-from-a-friendly-town) it stands at |
+| A truck waits because "its battery is flat" | Its radio is dead too, so it cannot hear you. It needs a jump-start: from another vehicle, a booster pack, or [a friendly town](journeys.md#help-from-a-friendly-town) it stands at |
 | A convoy's line says a relay "would pass the call on, but every channel there is in use" | Too many convoys on one relay: add another, or a relay post (four channels) |
 | A relay mast's pane says it is worn out | A convoy on its tile: **Service the relay mast** with a component |
 | A round waits at a stop with a heavy net | The hook lifts less on a hot day: wait for the cool of the morning, or take some out of the net |

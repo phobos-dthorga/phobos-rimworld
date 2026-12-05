@@ -1978,7 +1978,7 @@ C-27J's gun kit (`Turrets_C27J.xml`).
 
 None of these comps take figures, and **the Framework gives them out by itself** (see the table at the top): a modder's work is to keep
 the land loadout's `RemoteKitMount` and `RouteKitMount` parts, which the default land loadouts already append. The figures live in
-`PhobosRemoteControlRulesDef`. How it plays: [Vehicles on the road](player-guide/vehicles-on-the-road.md#driven-from-a-station).
+`PhobosRemoteControlRulesDef`. How it plays: [Vehicles on the road](player-guide/convoys-and-remote.md#driven-from-a-station).
 
 ### Remote control
 
@@ -2029,7 +2029,7 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/Turrets_RemoteWeaponStation.xml`:
 `CompProperties_PhobosBayTrip` lets a land vehicle be taken to a [dyno bay](#dyno-bay) for repair without being told, towed by a winch
 truck or pushed if it cannot drive, and put away afterwards. The player's settings and the vehicle's own switch on the Fleet board decide
 whether it goes. **Added by the Framework** to every land vehicle with a loadout, trailers apart. No fields. In play:
-[Trips to the dyno bay](player-guide/vehicles-on-the-road.md#trips-to-the-dyno-bay).
+[Trips to the dyno bay](player-guide/fleet-and-yard.md#trips-to-the-dyno-bay).
 
 ### Fire-fighting
 

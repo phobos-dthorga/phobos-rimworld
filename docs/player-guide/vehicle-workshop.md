@@ -60,7 +60,7 @@ All of them, the fuel pump and the service yard's tool too, are in the Architect
 
 **The fuel pump:** beside a **service yard**, it fills the yard's vehicles with chemfuel one at a time, the emptiest first.
 Haulers fill its tank. Its **charging cable** upgrade charges electric vehicles too. The yard itself is in [vehicles on the
-road](vehicles-on-the-road.md#the-service-yard).
+road](fleet-and-yard.md#the-service-yard).
 
 ## Building upgrades
 
@@ -158,7 +158,7 @@ part is whole.
 | **Cabin oxygen** | An aircraft's oxygen panel | Oxygen for everyone aboard while the engine runs |
 | **Litter kit** | An aircraft's cabin, or the Humvee, MaxxPro, M113, Land Cruiser J70 or Wiesel, which had ambulance versions | Up to 4 casualties lying down: see [aircraft](aircraft-and-sling-loads.md#an-air-ambulance) |
 | **Navigation set**, **autopilot**, **night sight**, **radar** | An aircraft | Avionics it lacks: see [aircraft](aircraft-and-sling-loads.md#avionics) |
-| **Optionally piloted kit** | An aircraft with the autopilot | Flies its round with nobody aboard: see [on the road](vehicles-on-the-road.md#convoys-and-loops) |
+| **Optionally piloted kit** | An aircraft with the autopilot | Flies its round with nobody aboard: see [an aircraft's round](convoys-and-remote.md#an-aircrafts-round) |
 | **Vehicle extinguisher** | Any vehicle | Three charges against a fire on it; taken off, the kit keeps the charges it has left |
 
 - **Wheels are grouped into axles**; a choice on an axle is ordered for each of its wheels. **Tyres, heavy-duty springs and
@@ -206,7 +206,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | **Cab stereo** | stereo slot (civilian land vehicles) | [Camping](camping.md) |
 | **Cab insulation** | cab (on other mods' vehicles, the cab, roof or upholstery) | [Fittings](#fittings) |
 | **Cab bunk**, **cab bunk with sleep accelerator** | sleeper berth (civilian wheeled vehicles of 3,500 kg or more) | [Cab bunks](camping.md#sleeping-on-the-road-cab-bunks-and-driving-through-the-night) |
-| **Work lamps** | lamp bracket | [In the dark](vehicles-on-the-road.md#in-the-dark) |
+| **Work lamps** | lamp bracket | [In the dark](vehicles-on-the-road.md#ground-and-grip) |
 
 #### Camping
 
@@ -246,10 +246,10 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 
 | Fitting | Look for the row | Read more |
 | --- | --- | --- |
-| **Remote control kit** (with D'thorga Radio Framework) | control radio bay | [Driven from a station](vehicles-on-the-road.md#driven-from-a-station) |
-| **Mech control link** (with Biotech) | control radio bay (the same bay: one or the other) | [Mechlinked vehicles](vehicles-on-the-road.md#mechlinked-vehicles-biotech) |
-| **Route kit** | sensor bar (on the cab roof) | [Convoys and loops](vehicles-on-the-road.md#convoys-and-loops) |
-| **Optionally piloted kit** | flight computer bay (an aircraft with the autopilot) | [Convoys and loops](vehicles-on-the-road.md#convoys-and-loops) |
+| **Remote control kit** (with D'thorga Radio Framework) | control radio bay | [Driven from a station](convoys-and-remote.md#driven-from-a-station) |
+| **Mech control link** (with Biotech) | control radio bay (the same bay: one or the other) | [Mechlinked vehicles](convoys-and-remote.md#mechlinked-vehicles-biotech) |
+| **Route kit** | sensor bar (on the cab roof) | [Convoys and loops](convoys-and-remote.md#convoys-and-loops) |
+| **Optionally piloted kit** | flight computer bay (an aircraft with the autopilot) | [Convoys and loops](convoys-and-remote.md#convoys-and-loops) |
 
 #### Aircraft and helicopters
 
@@ -352,7 +352,7 @@ still be fitted on its own below.
   beyond what the waiting work needs (an order called off, or something to spare) is set down beside the vehicle.
 - **Serious work waits for the dyno bay**: a tune, a change of grade on a working part, or a heavy overhaul ordered away from one
   waits, and says so. Your land vehicles can be taken there by themselves: see [trips to the dyno
-  bay](vehicles-on-the-road.md#trips-to-the-dyno-bay).
+  bay](fleet-and-yard.md#trips-to-the-dyno-bay).
 - **Our own vehicles' upgrades cost the same way**, under the same three settings: **Time to fit and tune**, **Materials to fit
   and tune** and **Bigger vehicles cost more to fit and tune**. Taking one off refunds a share of what it cost. Other mods'
   upgrades keep their own costs.

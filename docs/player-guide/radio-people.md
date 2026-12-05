@@ -129,9 +129,9 @@ Settings: **Radio advice during surgery** and **Other factions' doctors and mech
 
 - **What does not fit the vehicle waits in a depot at the town.** People and animals are not traded this way.
 - **One colonist speaks for every convoy of yours there**, for up to a day. **End the call** lets them go.
-- They can also ask the townsfolk for [help with your vehicles](vehicles-on-the-road.md#help-from-a-friendly-town).
+- They can also ask the townsfolk for [help with your vehicles](journeys.md#help-from-a-friendly-town).
 - **Nobody reaches it?** The vehicle goes on after its wait and says why. A relay is the first answer.
-- **Sending a crewless truck on its way works the same**: right-click a place for it ([more](vehicles-on-the-road.md#sending-a-truck-with-nobody-aboard)).
+- **Sending a crewless truck on its way works the same**: right-click a place for it ([more](convoys-and-remote.md#sending-a-truck-with-nobody-aboard)).
 
 Setting: **Colonists trade for and send crewless vehicles by radio**, on.
 

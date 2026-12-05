@@ -79,7 +79,7 @@ vehicles](../../docs/player-guide/working-vehicles.md) is the front page, with a
   **motor pool** tab. Its upgrades need the research they name, and cost what D'thorga Framework's fittings and tunes do.
 - **The bulk bunker and the loading chute** (motor pool tab, after the tipper's research), for trucks to tip into and load from.
 - **The remote control kit's antenna on the five service trucks**, with D'thorga Radio Framework: the kit is a fitting from the
-  vehicle workshop, and a colonist at a radio station drives the truck with nobody aboard ([the guide](../../docs/player-guide/vehicles-on-the-road.md#driven-from-a-station)).
+  vehicle workshop, and a colonist at a radio station drives the truck with nobody aboard ([the guide](../../docs/player-guide/convoys-and-remote.md#driven-from-a-station)).
 - **A gun ring for the Talus, Kelly, Ullage and Busbar**: a gunner's seat on the cab roof and a 7.62 mm, .50 or 40 mm gun on it,
   with a gun shield ([the guide](../../docs/player-guide/truck-armour.md)).
 - **A remote weapon station for the Talus and Busbar**, on the gun ring: a .50 on a powered roof mount, fired with nobody aboard, only while a radio

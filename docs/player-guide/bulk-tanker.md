@@ -41,7 +41,7 @@ in bulk at settlements.** Part of D'thorga Vehicles. [Back to working vehicles](
 | Chemfuel | Vehicles, generators and other buildings that burn it, within reach of the hose (each filled to its own level); stacks; Vanilla Chemfuel Expanded's pipes; Rimefeller's pipeline | Thickens in deep cold, with **Fuel thickens in deep cold** on |
 | Deepchem (Vanilla Chemfuel Expanded) | The [drill rig's](ore-trucks.md#kelly-drill-rig) deepchem buffer; Vanilla Chemfuel Expanded's pipes | As chemfuel |
 | Crude oil (Rimefeller) | Stacks and barrels; Rimefeller's pipeline | |
-| Water | Dubs Bad Hygiene's plumbing | Freezes below 0 °C |
+| Water | Dubs Bad Hygiene's plumbing; with no plumbing, straight from a river, lake or the sea it is parked against (untreated) | Freezes below 0 °C |
 | Nutrient paste (Vanilla Nutrient Paste Expanded) | Its pipes, then paste meals beside it | Spoils after **4 days** above 0 °C (8 in the insulated tank). **It keeps its ingredients**, so cannibal and vegetarian rules still see them. A caravan eats it on the road once nothing else is left |
 | Hemogen | Its pipes | Spoils after about 18 hours above 0 °C (twice that insulated) |
 | Astrofuel, oxygen | Vanilla Gravship Expanded's pipes | Oxygen vents in a fire or great heat |
@@ -68,7 +68,7 @@ a [bowser](trailers.md#pintle-bowsers) this way, and a bowser fills the tanker.
 - **With nobody aboard**, the colonist on the radio to that town deals instead: press **Call** on the convoy, or let its supply run
   ask ([trading by radio](radio-people.md#trading-by-radio), with D'thorga Radio Framework).
 - **At a friendly town, its people pump from one tanker to another** with no one of yours there
-  ([help from a friendly town](vehicles-on-the-road.md#help-from-a-friendly-town)).
+  ([help from a friendly town](journeys.md#help-from-a-friendly-town)).
 
 ## Reverse-osmosis kit
 

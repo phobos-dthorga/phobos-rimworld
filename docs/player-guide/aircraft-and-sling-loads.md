@@ -242,7 +242,7 @@ once. It comes down where it is, as a caravan, if the fuel will not reach home.
 - **It never sets down on water, in mountains or on an enemy's ground**: over the sea it flies on until it reaches land, so **a
   long sea crossing still needs the fuel in the tank**. Nothing pours fuel into an aircraft in the air.
 - **At a depot that holds its fuel**, an aircraft with this switched on and below half a tank sets down and fills up by itself
-  (see [depots](vehicles-on-the-road.md#depots)).
+  (see [depots](journeys.md#depots)).
 
 ## Cut the engines
 

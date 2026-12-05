@@ -121,7 +121,7 @@ Setting: **Neighbours ask for help (by radio, or by runner)**, on.
 
 **A faction at 100 goodwill cannot think better of you, so it owes you instead.** Every 12 goodwill that had no room is one favour: **a trader caravan for nothing, or up to 12 goodwill off what they send you**.
 
-- **What counts**: going to a town that asked, an hour on the radio, messages passed on, [research](joint-research.md) finished together, [contracts](vehicles-on-the-road.md#contracts-from-settlements) done. Chats and
+- **What counts**: going to a town that asked, an hour on the radio, messages passed on, [research](joint-research.md) finished together, [contracts](journeys.md#contracts-from-settlements) done. Chats and
   check-ins do not.
 - **To use one**: call them and ask for a trader (**free, as a favour**) or for supplies or help (**as a favour they owe us**). Where your radio cannot reach, ask a visiting trader. They must still be an ally.
 - **Three at most are owed.** The comms console does not know of favours.
