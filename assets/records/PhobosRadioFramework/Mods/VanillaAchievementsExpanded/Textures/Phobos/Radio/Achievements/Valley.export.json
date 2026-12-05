@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Valley.png",
+  "source": "assets/phobos-radio/generated/feat-valley-paid/feat-valley-paid-2.png",
+  "source_sha256": "ea949fe01db61ff98c4a72e7e740042adfad9ae63e6f048fb89ed932169422ba",
+  "target_sha256": "f4fc934d95e97cb31855643d380c983df669b9b4c8ad8beb346f59d9b9be8710",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "ea949fe01db61ff98c4a72e7e740042adfad9ae63e6f048fb89ed932169422ba",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-05T21:52:42",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

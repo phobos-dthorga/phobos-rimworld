@@ -12,6 +12,10 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **Five more telescope achievements have badges of their own** (the owner's picks, 5 Dec 2026), with Vanilla Achievements
+  Expanded: Chemistry between the stars, It was the oven, A valley that listens, Time from dead stars and Somebody is out there,
+  in the same round night-sky badge as Somewhere else entirely. They showed the telescope window's buttons. Nothing else in play
+  changes.
 - **Two settings rows in the README use the window's own words** (5 Dec 2026): *How much of the maths to show* (it said Display
   mode) and *"In touch with home" mood for colonists whose radio reaches a base station*. A check now fails while the README
   leaves out a setting the window shows. Nothing in play changes.

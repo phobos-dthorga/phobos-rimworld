@@ -33,4 +33,14 @@ made clear when one is shipped at 128 px, as Galaxy's was.
 - **Clock 1**: brass face, the hands in line with the beams. **Clock 2**: the hands in a V, so the pulsar's beam stands clear.
 - **Odd message 1 and 2**: a dish on its mount, a dotted green line from one green star; try 2's dish a little bigger.
 
-The tries are on the Companion's Picks page (`paid-feat-*`), waiting for the owner.
+## The owner's picks (5 Dec 2026, on D'thorga Companion's Picks page)
+
+| Feat | Picked | The owner's words |
+| --- | --- | --- |
+| Chemistry between the stars | Try 1 | "Holy freakin' shit this was worth the money!" |
+| It was the oven | Try 1 | "Same with this, OMG!" |
+| A valley that listens | Try 2 | |
+| Time from dead stars | Try 2 | |
+| Somebody is out there | Try 1 | |
+
+Of the whole set, the owner said they "knocked it out of the park". Shipped at 128 px by `scripts/art/ship_picks.py` after the background AI had looked at each master on the processor; the picks and this request are on `art-masters`, the other tries on `art-references` (under `phobos-radio/paid-feats/`).

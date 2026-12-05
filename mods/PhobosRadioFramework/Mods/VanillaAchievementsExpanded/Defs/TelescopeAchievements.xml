@@ -67,7 +67,7 @@
       <def>PhobosRadio_FeatMolecule</def>
       <count>1</count>
     </tracker>
-    <texPath>Phobos/Radio/UI/TelescopeTape</texPath>
+    <texPath>Phobos/Radio/Achievements/Molecule</texPath>
     <points>10</points>
   </AchievementsExpanded.AchievementDef>
 
@@ -85,7 +85,7 @@
       <def>PhobosRadio_FeatOven</def>
       <count>1</count>
     </tracker>
-    <texPath>Phobos/Radio/UI/TelescopeTape</texPath>
+    <texPath>Phobos/Radio/Achievements/Oven</texPath>
     <points>10</points>
   </AchievementsExpanded.AchievementDef>
 
@@ -121,7 +121,7 @@
       <def>PhobosRadio_FeatValley</def>
       <count>1</count>
     </tracker>
-    <texPath>Phobos/Radio/UI/TelescopeOpen</texPath>
+    <texPath>Phobos/Radio/Achievements/Valley</texPath>
     <points>50</points>
   </AchievementsExpanded.AchievementDef>
 
@@ -139,7 +139,7 @@
       <def>PhobosRadio_FeatClock</def>
       <count>1</count>
     </tracker>
-    <texPath>Phobos/Radio/UI/TelescopeOpen</texPath>
+    <texPath>Phobos/Radio/Achievements/Clock</texPath>
     <points>50</points>
   </AchievementsExpanded.AchievementDef>
 
@@ -157,7 +157,7 @@
       <def>PhobosRadio_FeatOdd</def>
       <count>1</count>
     </tracker>
-    <texPath>Phobos/Radio/UI/TelescopeRadar</texPath>
+    <texPath>Phobos/Radio/Achievements/OddMessage</texPath>
     <points>75</points>
   </AchievementsExpanded.AchievementDef>
 </Defs>

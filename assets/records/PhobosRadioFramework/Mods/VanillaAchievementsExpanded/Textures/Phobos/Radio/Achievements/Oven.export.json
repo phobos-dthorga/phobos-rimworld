@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Oven.png",
+  "source": "assets/phobos-radio/generated/feat-oven-paid/feat-oven-paid-1.png",
+  "source_sha256": "07c29b7aeb4b127af114e0397f4c15d47cddc53350e4aec6bfa78a653e74aa53",
+  "target_sha256": "a0fdd53caf1c7d0501397f29123b4e1a3c342e3303eeaaab76b67a2af6b3bff6",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "07c29b7aeb4b127af114e0397f4c15d47cddc53350e4aec6bfa78a653e74aa53",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-05T21:52:40",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

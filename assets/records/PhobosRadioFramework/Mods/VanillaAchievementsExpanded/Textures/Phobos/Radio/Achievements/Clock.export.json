@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Clock.png",
+  "source": "assets/phobos-radio/generated/feat-clock-paid/feat-clock-paid-2.png",
+  "source_sha256": "d8a46290317b6fa7faeee6fa2c4eae4ef4deba47d175bec358ffe59c77dae75f",
+  "target_sha256": "f53ed49762108b3c66a39c83593f3ad4de2b30a3632d9c79ce9ec03b6a92e09b",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "d8a46290317b6fa7faeee6fa2c4eae4ef4deba47d175bec358ffe59c77dae75f",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0078,
+      "flat": 0.87,
+      "at": [
+        512,
+        406
+      ]
+    }
+  ],
+  "date": "2026-12-05T21:52:43",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
