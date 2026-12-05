@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -29,7 +30,7 @@ public sealed class WorldObject_PhobosWatchStation : Site
     public override void DrawExtraSelectionOverlays()
     {
         base.DrawExtraSelectionOverlays();
-        if (Station is { Stands: true } station) GenDraw.DrawWorldRadiusRing(Tile, UnityEngine.Mathf.RoundToInt(station.def.warnsTiles));
+        if (Station is { Stands: true } station) KitGlobe.TileRing(Tile, UnityEngine.Mathf.RoundToInt(station.def.warnsTiles));
     }
 
     public override void ExposeData()
@@ -108,7 +109,7 @@ public sealed class WorldObjectComp_PhobosSkies : WorldObjectComp
 
     public override void PostDrawExtraSelectionOverlays()
     {
-        if (Known is { } def) GenDraw.DrawWorldRadiusRing(parent.Tile, UnityEngine.Mathf.Max(1, UnityEngine.Mathf.RoundToInt(def.missileTiles)));
+        if (Known is { } def) KitGlobe.TileRing(parent.Tile, UnityEngine.Mathf.Max(1, UnityEngine.Mathf.RoundToInt(def.missileTiles)));
     }
 }
 
