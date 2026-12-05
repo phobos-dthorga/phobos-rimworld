@@ -12,9 +12,12 @@ would like to eventually implement ^ ^"), in the order below.
 
 **Agent defaults in slice 1, for the owner to revise:** a run of ours loads the game, its expansions, our active mods, Harmony and
 what they need, in the owner's own order (a mod of ours not in the owner's list is left out, and said so); the run's data folder
-is a copy of the owner's mod list and settings with the sound off and "reset the mod list after a crash" off; in a run of ours any
-error counts (only ours and what they need are loaded), and in the whole-list run only errors and warnings with our marks
-(`config/game-runs.json`); a finding with no mod folder named refuses every mod's upload of the version that run loaded.
+is a copy of the owner's mod list and settings with the sound off and "reset the mod list after a crash" off.
+
+**The owner's choices (6 Dec 2026, on the Decisions page):** only errors and warnings with our marks (`config/game-runs.json`) are
+findings, in the run of our mods alone too ("Given all the errors from the enormous mod list I have, it's going to fail 100% of the
+time otherwise"); and a finding's mod is worked out from the code that failed, its assembly or its folder (agreed with the lean),
+so an upload is refused only for the mod at fault, and for every mod only by a finding that names none (phobos-modkit 1.195.0).
 
 ## Read this first
 
