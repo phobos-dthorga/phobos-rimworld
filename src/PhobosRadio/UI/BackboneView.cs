@@ -197,7 +197,7 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
             // Radio 0.181.0: a road camera's picture may go by a satellite.
             WorldObject_PhobosSatellite? up = hop.A.Owner as WorldObject_PhobosSatellite, down = hop.B.Owner as WorldObject_PhobosSatellite;
             if (up == null && down == null) DrawData(Find.WorldGrid.GetTileCenter(hop.A.Tile), Find.WorldGrid.GetTileCenter(hop.B.Tile), Data);
-            else if (up != null && down != null) GenDraw.DrawWorldLineBetween(up.DrawPos, down.DrawPos, For(Data), 0.45f);
+            else if (up != null && down != null) KitGlobe.Segment(up.DrawPos, down.DrawPos, For(Data), 0.45f);
             else DrawSky(Find.WorldGrid.GetTileCenter(up == null ? hop.A.Tile : hop.B.Tile), (up ?? down)!.DrawPos, mail: false);
         }
         // Radio 0.188.0: mail crossing by HF, the whole way over the planet.
@@ -252,13 +252,13 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
     {
         if (Vector3.Dot(satellite - ground, ground) <= 0f) return;
         Vector3 from = ground * 1.001f;
-        GenDraw.DrawWorldLineBetween(from, satellite, For(Data), 0.45f);
+        KitGlobe.Segment(from, satellite, For(Data), 0.45f);
         float at = Time.realtimeSinceStartup / LightSeconds % 1f;
         Light2(at);
         Light2(1f - at);
         if (mail && Seen.Wants("radio.sky-mail-drawn")) Seen.Note("radio.sky-mail-drawn");
 
-        void Light2(float t) => GenDraw.DrawWorldLineBetween(Vector3.Lerp(from, satellite, t * (1f - LightShare)), Vector3.Lerp(from, satellite, t * (1f - LightShare) + LightShare), For(Light), 0.9f);
+        void Light2(float t) => KitGlobe.Segment(Vector3.Lerp(from, satellite, t * (1f - LightShare)), Vector3.Lerp(from, satellite, t * (1f - LightShare) + LightShare), For(Light), 0.9f);
     }
 
     static void RunLight(Vector3 from, Vector3 to, float at, float width) =>

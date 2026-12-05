@@ -17,7 +17,7 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 ### Changed
 
 - **The radio's lines on the world map are drawn by D'thorga Framework's world map kit** (GAT1, 6 Dec 2026): its arcs and rings moved
-  there, drawn exactly as before; then (GAT3, slice 7) the rings of senders a telescope has found. Nothing in play changes.
+  there, drawn exactly as before; then (GAT3, slice 7) the rings of senders a telescope has found, and data going up to satellites and between them. Nothing in play changes.
 - **The radar sum moved into D'thorga Framework** (GAT6, 6 Dec 2026): radars, other factions' stations and the SAM batteries ask
   the Framework's copy now, which gives every figure as before. Nothing in play changes.
 - **Five more telescope achievements have badges of their own** (the owner's picks, 5 Dec 2026), with Vanilla Achievements
