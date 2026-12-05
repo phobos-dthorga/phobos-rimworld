@@ -25,6 +25,10 @@ tested in game unless an entry says the owner tested it.
 
 ### For modders
 
+- **A getting-started guide for Identity cards, with an example mod** (the owner's request, 5 Dec 2026): docs/modding/identity-cards.md
+  now walks from nothing to two cards of your own, step by step, and is on the modders' reference site. Its code is taken word for word
+  from examples/DthorgaIdentityExample (a guild card on the usual front, and a travel pass with a front of its own), which the checks
+  build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
 ## [0.472.0] - 2026-12-05 - Draft

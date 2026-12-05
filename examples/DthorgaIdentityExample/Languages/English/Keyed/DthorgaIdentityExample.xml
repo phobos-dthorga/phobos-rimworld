@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DthorgaIdentityExample_NotYet>Crafting {LEVEL} of {NEEDED}: not yet a member</DthorgaIdentityExample_NotYet>
+  <DthorgaIdentityExample_Member>Member of the crafters' guild</DthorgaIdentityExample_Member>
+  <DthorgaIdentityExample_Crafting>Crafting</DthorgaIdentityExample_Crafting>
+  <DthorgaIdentityExample_Rank>Rank</DthorgaIdentityExample_Rank>
+  <DthorgaIdentityExample_Journeyman>Journeyman</DthorgaIdentityExample_Journeyman>
+  <DthorgaIdentityExample_Master>Master</DthorgaIdentityExample_Master>
+  <DthorgaIdentityExample_IssuedBy>Issued by {FACTION}</DthorgaIdentityExample_IssuedBy>
+  <DthorgaIdentityExample_Bearer>Bearer</DthorgaIdentityExample_Bearer>
+  <DthorgaIdentityExample_Faction>Faction</DthorgaIdentityExample_Faction>
+  <DthorgaIdentityExample_PassFound>{PERSON} carried a travel pass from {FACTION}.</DthorgaIdentityExample_PassFound>
+</LanguageData>

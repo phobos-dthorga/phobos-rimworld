@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A card for the colony's own people only: a stranger never carries it. -->
+  <Phobos.Framework.Identity.PhobosIdentityCardDef>
+    <defName>DthorgaIdentityExample_GuildCard</defName>
+    <label>guild card</label>
+    <description>Membership of the crafters' guild, from crafting 10.</description>
+    <workerClass>DthorgaIdentityExample.GuildCardWorker</workerClass>
+    <!-- Where it stands in the row: the identity card is 0, the radio licence 10, letters 30. -->
+    <order>20</order>
+    <strangersToo>false</strangersToo>
+  </Phobos.Framework.Identity.PhobosIdentityCardDef>
+
+  <!-- A card only strangers carry: its worker gives the colony's own people none. -->
+  <Phobos.Framework.Identity.PhobosIdentityCardDef>
+    <defName>DthorgaIdentityExample_TravelPass</defName>
+    <label>travel pass</label>
+    <description>A pass from the bearer's own faction, letting them travel its roads.</description>
+    <workerClass>DthorgaIdentityExample.TravelPassWorker</workerClass>
+    <order>40</order>
+  </Phobos.Framework.Identity.PhobosIdentityCardDef>
+</Defs>

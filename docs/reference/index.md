@@ -16,7 +16,8 @@ write is XML; the C# reference is there when XML cannot say it.
 ![A desk in a log cabin at night: truck drawings, a radio, a lamp and a mug](images/modding.png)
 
 - **<xref:guide-README?text=Guides>**: a page for each mod, saying what your mod can add to it or use from it, with worked
-  examples. Start here.
+  examples. Start here. Two walk you through a mod from nothing: <xref:guide-first-hour?text=Your+first+hour> (XML only) and
+  <xref:guide-identity-cards?text=Identity+cards> (your first C# class).
 - **<xref:xml-types?text=XML+types>**: every class you name in XML (comps, mod extensions, Defs, vehicle-system inputs, conditions and
   effects), each with an example of how it is written and every field's default.
 - **<xref:extension-points?text=Extension+points>**: every interface and abstract class your own C# can implement or subclass.
