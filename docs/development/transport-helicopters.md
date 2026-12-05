@@ -107,9 +107,10 @@ Two settings on D'thorga Framework's aircraft page, shown only with Transport He
 
 Each loadout carries countermeasures only by upgrade (`countermeasuresByUpgrade`, as on the C-27J), and an XML patch adds the
 `Phobos_Countermeasures` stat to the author's own suite node (`Chinook_SelfProtection`, `Caracal_FlareDispensers`). Nothing else in their
-trees changes: no node is added, moved or relinked. Their flares fight on the map; ours are spent only against The Dead Man's Switch's
-air defence on the world map, as the Hind's are. So a helicopter with the suite carries two stocks: their flares, loaded with chemfuel,
-and our cartridges.
+trees changes: no node is added, moved or relinked. **From Framework 0.480.0 (ACM16 in [aircraft countermeasures](aircraft-countermeasures.md),
+the owner's card of 6 Dec 2026, "One stock: his")** a helicopter with the suite carries one stock, theirs: our magazine is not offered
+once the suite is fitted, and our world-map side (the author has none) spends their flares, a salvo of theirs for each missile launched at
+it. The node still raises `Phobos_Countermeasures`, which is what tells our world-map side the dispensers are there.
 
 ## Other factions' vehicles
 

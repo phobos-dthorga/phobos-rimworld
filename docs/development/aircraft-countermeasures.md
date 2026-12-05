@@ -4,7 +4,7 @@
 Framework 0.326.0, untested). **ACM1 to ACM8 are built** (Framework 0.479.0, on the owner's go of 6 Dec 2026 for the whole research
 round): not yet tested in game, test row 1952; **a `perf.py` recording before and after is owed** (the owner was asleep). Two parts of them
 wait for later slices: chaff on the colony's radar scope (ACM6) and the missile-warning tone (ACM7), which belong with luring (ACM9 to ACM13).
-The other rows are not built, and their slices come in the round's order.
+**ACM16 is built** (Framework 0.480.0, test row 1953). The other rows are not built, and their slices come in the round's order.
 
 The owner, 6 Dec 2026 [O]: **"The countermeasures on aircraft are way too dim. Perhaps we can garner inspiration from the modder,
 potemkinvillager? I don't know what his countermeasures are like but I know anything military-styled by him is top-notch,
@@ -104,7 +104,7 @@ long one (more, over about two seconds), chosen per aircraft [authored counts].
 
 | Row | What | Notes |
 | --- | --- | --- |
-| ACM16 | **His stock, our world map** [O] | On the Prowler, Hind, Mongoose, Chinook, Caracal and Griffon, once his suite is fitted: our dispensers are not offered (or come out, back to cargo, as removed parts do), our map button is hidden, his map flares stay his, and our world-map side reads and spends his flare count by name in the tie-in (guarded by `python scripts/check-targets.py`). Without his suite, our dispensers are offered as now |
+| ACM16 | **His stock, our world map** [O] | On the Prowler, Hind, Mongoose, Chinook, Caracal and Griffon, once his suite is fitted: our dispensers are not offered (or come out, back to cargo, as removed parts do), our map button is hidden, his map flares stay his, and our world-map side reads and spends his flare count by name in the tie-in (guarded by `python scripts/check-targets.py`). Without his suite, our dispensers are offered as now **Built (Framework 0.480.0): `AuthorFlares` reads his four dispensers by name (`flares`, `Installed`, `flaresPerSalvo`); with his suite fitted our magazine's size is nought and its cartridges go back to the cargo, `HasMapSalvo` is false, and `SpendSalvo` spends his salvo. Our dispensers stay "offered" by the loadouts as before, so on the Chinook, Caracal and Griffon, whose ours come only with his node, ours never load: his are the stock.** |
 | ACM17 | **The Griffon into the tie-in** | It is in his Transport Helicopters mod and has none of our loadout today. The Prowler record (`archive/ea6b-prowler.md`) and `transport-helicopters.md` are amended in the same change |
 
 **A correction found on the way**: `docs/development/systems/flight.md:452` calls Close Air Support and the Prowler "z3nt3's"; their

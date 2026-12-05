@@ -135,11 +135,14 @@ public static class AirCombat
         CompPhobosDispensers? magazine = vehicle?.GetComp<CompPhobosDispensers>();
         // An aircraft loaded in flight has not spawned yet: it settles here, so a save's cargo cartridges still answer this leg's shots.
         magazine?.Settle();
+        // Framework 0.480.0 (ACM16): with the author's own suite fitted the magazine is not offered, and what it held goes back to the cargo.
+        magazine?.ReturnSurplus();
         return magazine;
     }
 
     /// <summary>Countermeasure cartridges loaded in the dispensers' magazine (Framework 0.180.0; the aircraft's cargo before).</summary>
-    public static int Cartridges(VehiclePawn? vehicle) => Magazine(vehicle)?.Held ?? 0;
+    /// Framework 0.480.0 (ACM16): where Potemkin Villager's own suite is fitted, his flares are the one stock, and this is his count.
+    public static int Cartridges(VehiclePawn? vehicle) => AuthorFlares.Fitted(vehicle) ? AuthorFlares.Count(vehicle) : Magazine(vehicle)?.Held ?? 0;
 
     /// <summary>Whether the dispensers would fire a salvo now: they work and a salvo's cartridges are aboard.</summary>
     public static bool CanDispense(VehiclePawn? vehicle) =>
@@ -151,20 +154,31 @@ public static class AirCombat
 
     /// <summary>The cartridges one salvo of this aircraft's programme uses (Framework 0.479.0): one cartridge, one flare or chaff bundle.</summary>
     public static int SalvoCartridges(VehiclePawn? vehicle) =>
-        Math.Max(1, LongProgramme(vehicle) ? Rules.longProgrammeCartridges : Rules.shortProgrammeCartridges);
+        AuthorFlares.Fitted(vehicle) ? AuthorFlares.PerSalvo(vehicle)
+        : Math.Max(1, LongProgramme(vehicle) ? Rules.longProgrammeCartridges : Rules.shortProgrammeCartridges);
 
     /// <summary>How long this aircraft's programme takes to release, seconds.</summary>
     public static float SalvoProgrammeSeconds(VehiclePawn? vehicle) =>
         Math.Max(0f, LongProgramme(vehicle) ? Rules.longProgrammeSeconds : Rules.shortProgrammeSeconds);
 
     /// <summary>How many of a salvo's cartridges are flares, the rest chaff.</summary>
-    public static int SalvoFlares(VehiclePawn? vehicle) => FlareRule.Flares(SalvoCartridges(vehicle), Rules.programmeFlareShare);
+    public static int SalvoFlares(VehiclePawn? vehicle) =>
+        AuthorFlares.Fitted(vehicle) ? SalvoCartridges(vehicle) : FlareRule.Flares(SalvoCartridges(vehicle), Rules.programmeFlareShare);
 
     /// <summary>Fires one salvo: takes its cartridges from the magazine. False, and nothing taken, when it cannot.</summary>
     public static bool SpendSalvo(VehiclePawn vehicle)
     {
-        if (!CanDispense(vehicle) || Magazine(vehicle) is not { } magazine) return false;
-        if (!magazine.Spend(SalvoCartridges(vehicle))) return false;
+        if (!CanDispense(vehicle)) return false;
+        bool his = AuthorFlares.Fitted(vehicle);
+        if (his)
+        {
+            // Framework 0.480.0 (ACM16): his flares are the one stock; on the world map (he has no side there) a salvo is his salvo.
+            if (!AuthorFlares.Spend(vehicle)) return false;
+            if (Seen.Wants("aircraft.author-flares-spent", vehicle)) Seen.Note("aircraft.author-flares-spent", vehicle, AuthorFlares.Count(vehicle) + " left");
+            if (!vehicle.Spawned) VehicleMotionFx.WorldSalvo(vehicle);
+            return true;
+        }
+        if (Magazine(vehicle) is not { } magazine || !magazine.Spend(SalvoCartridges(vehicle))) return false;
         Seen.Note("aircraft.countermeasures-salvo", vehicle);
         // Framework 0.326.0: fired over a map, the salvo is seen, flares and chaff. Framework 0.479.0 (ACM8): over the world map, a brief
         // flash on the aircraft's world icon.
@@ -350,6 +364,8 @@ public static class AirCombat
     /// <summary>Whether this vehicle gets the salvo button: it carries dispensers and a tie-in scales its dodge chance.</summary>
     public static bool HasMapSalvo(VehiclePawn vehicle)
     {
+        // Framework 0.480.0 (ACM16): his own button is the aircraft's one.
+        if (AuthorFlares.Fitted(vehicle)) return false;
         if (!CarriesCountermeasures(vehicle)) return false;
         // Framework 0.203.0: an aircraft given our own dodge (AirborneEvasion) has a chance for a salvo to add to.
         if (Carries(vehicle, fit => fit.mapEvasion > 0f)) return true;

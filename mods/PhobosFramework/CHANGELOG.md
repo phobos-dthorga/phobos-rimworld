@@ -60,6 +60,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.480.0] - 2026-12-06 - Draft
+
+One flare stock on Potemkin Villager's aircraft once his own suite is fitted. Not yet tested in game (row 1953). No setting is new. The design is docs/development/aircraft-countermeasures.md (ACM16).
+
+### Changed
+
+- **His flares are the one stock where his suite is fitted** (ACM16, the owner's card of 6 Dec 2026, "One stock: his"): on the Prowler, Hind, Mongoose, Chinook, Caracal and Griffon, once his flare dispensers or Self-Protection Suite are fitted, our magazine is not offered and what it held goes back to the aircraft's cargo, our Chaff and flares button is hidden and his own stays, and over the world map (where he has no side) a missile launched at the aircraft spends one of his salvos from his count, flashing its icon. Without his suite, ours work as before. His flares on the map stay entirely his.
+
+### For modders
+
+- **AuthorFlares** (D'thorga Framework's vehicles part) reads his four dispensers by name, each lookup checked by check-targets; a dispenser whose members have changed is left alone, and its aircraft keeps ours.
+
 ## [0.479.0] - 2026-12-06 - Draft
 
 Aircraft flares and chaff are bright, fall, smoke, light the ground and pop. Not yet tested in game (row 1952). No setting is new: they follow the Vehicle effects setting, as before. The design is docs/development/aircraft-countermeasures.md (ACM1 to ACM8).

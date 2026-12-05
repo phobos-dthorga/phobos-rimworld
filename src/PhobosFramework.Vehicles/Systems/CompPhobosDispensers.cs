@@ -54,7 +54,8 @@ public sealed class CompPhobosDispensers : VehicleComp, IThingHolder
     /// <summary>How many cartridges the magazine holds when full.</summary>
     /// <summary>The magazine: the loadout's, and more where dispensers have been fitted (aircraft service-life upgrades).</summary>
     /// Framework 0.316.0: none until fitted, where the dispensers come with an upgrade node.
-    public int Capacity => parent is VehiclePawn fitted && !AirCombat.CarriesCountermeasures(fitted) ? 0
+    /// Framework 0.480.0 (ACM16): none either where Potemkin Villager's own suite is fitted, whose flares are then the one stock.
+    public int Capacity => parent is VehiclePawn fitted && (!AirCombat.CarriesCountermeasures(fitted) || AuthorFlares.Fitted(fitted)) ? 0
         : Math.Max(0, (int)Math.Round(Props.capacity * ((parent as VehiclePawn) is { } vehicle && CompPhobosVehicleSystems.Anywhere(vehicle) is { } systems
         ? systems.Fittings.CartridgeFactor : 1f)));
 
@@ -131,6 +132,27 @@ public sealed class CompPhobosDispensers : VehicleComp, IThingHolder
                     new("cartridges", stock), new("capacity", Capacity),
                 });
             }
+        }
+    }
+
+    /// <summary>
+    /// Cartridges over the magazine's size go back to the aircraft's cargo (Framework 0.480.0, ACM16: as removed parts do), as when the
+    /// author's own suite is fitted and ours is no longer offered. Moves things between containers; spawns nothing.
+    /// </summary>
+    public void ReturnSurplus()
+    {
+        int surplus = Held - Capacity;
+        if (surplus <= 0 || Vehicle?.inventory?.innerContainer is not { } cargo) return;
+        int moved = 0;
+        List<Thing> held = magazine.InnerListForReading;
+        for (int i = held.Count - 1; i >= 0 && moved < surplus; i--)
+        {
+            Thing thing = held[i];
+            moved += Phobos.Framework.Items.ThingMoves.Transfer(magazine, thing, cargo, Math.Min(surplus - moved, thing.stackCount));
+        }
+        if (moved > 0 && Seen.Wants("aircraft.magazine-to-cargo", Vehicle))
+        {
+            Seen.Note("aircraft.magazine-to-cargo", Vehicle, values: new List<KeyValuePair<string, double>> { new("cartridges", moved) });
         }
     }
 

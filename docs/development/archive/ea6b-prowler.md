@@ -42,7 +42,7 @@ and names no overlay until its art exists: Vehicles 0.105.1).
 | Parts list | Patches, `Parts_EA6BProwler.xml` | Avionics, hydraulics, wiring, landing gear, fin-top receivers; its own six parts untouched |
 | Parts bill, cost | Patches | Two turbines, four tanks, three gear legs, two generators; shell 600 steel, 180 plasteel, 15 components, 10 advanced components |
 | Rearming | Patches, `RearmOneKind` | The same fixed-wing framework code as the Harrier and A-10 (temporary patch row 6) |
-| Dodge and salvo | Patches, `PhobosPatches.Prowler` | Its own dodge follows its flight controls and warning receiver; the chaff and flares button adds to it, as the Harrier's |
+| Dodge and salvo | Patches, `PhobosPatches.Prowler` | Its own dodge follows its flight controls and warning receiver; the chaff and flares button adds to it, as the Harrier's. **From Framework 0.480.0 (ACM16 in [aircraft countermeasures](../aircraft-countermeasures.md))**: once his own flare dispensers are fitted, our button and magazine go and his flares are the one stock, which our world-map side spends |
 | ICAP hook | Same | A postfix on its `Jammer.EffectiveRadius` multiplies by the fittings' `jamRadiusFactor` (Framework 0.224.0); a stock jet is untouched |
 | Realistic handling | Patches setting, off | Top speed 0.27 (980 km/h with pods, secondary: aerospaceweb.org) and cruise 0.21 (774 km/h, secondary: Wikipedia) on the Harrier's scale: **both equal the author's figures today**; it holds them if his change |
 
