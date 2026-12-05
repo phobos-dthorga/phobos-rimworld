@@ -6,7 +6,7 @@
       "folder": "docs/modding/images/kit",
       "sources": ["src/PhobosFramework/Kit", "mods/PhobosFramework/Common/Languages/English/Keyed/PhobosKit.xml"],
       "what": "The D'thorga UI kit's gallery, one picture per piece, for the modders' guide (docs/framework-modding.md, The UI kit).",
-      "take": "python -m phobos_modkit pictures take --root ../../.. --set ui-kit --apply, from external/phobos-modkit/python, on the owner's word (it starts RimWorld and uses the graphics card)",
+      "take": "python scripts/pictures.py take --set ui-kit --apply, on the owner's word (it starts RimWorld and uses the graphics card); or as a step of a night plan for scripts/art-run.py",
       "game": "rimworld",
       "argument": "-dthorga-kit-pictures={folder}"
     }
