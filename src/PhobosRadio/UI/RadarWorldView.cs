@@ -69,7 +69,7 @@ public class WorldComponent_PhobosRadarView : WorldComponent
             if (radar.Working) best = System.Math.Max(best, radar.SeesMetres(5.0, 3000.0));
         if (best <= 0.0 && picture.Passive.Count == 0) return;
         // A passive radar (Radio 0.192.0) has no ring: how far it sees is another thing on every bearing.
-        if (best > 0.0) GenDraw.DrawWorldRadiusRing(map.Tile, Mathf.Max(1, Mathf.RoundToInt((float)(best / rules.radarMetresPerWorldTile))));
+        if (best > 0.0) KitGlobe.TileRing(map.Tile, Mathf.Max(1, Mathf.RoundToInt((float)(best / rules.radarMetresPerWorldTile))));
         // 3590: as the game draws its own lines there. Any lower, and the planet is painted over them.
         lineMat ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(0.35f, 1f, 0.45f, 0.6f), 3590);
         Vector3 home = Find.WorldGrid.GetTileCenter(map.Tile);
