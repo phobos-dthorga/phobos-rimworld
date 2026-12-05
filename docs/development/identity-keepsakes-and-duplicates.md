@@ -2,7 +2,7 @@
 
 **Status (5 Dec 2026):** design only; nothing is built. The owner revised the keepsake the same day: its effects drop at the act of
 cremation, with nothing held back (KS1 to KS4). A follow-up to [Identity](identity-cards.md) (ID1 to ID16, built in D'thorga
-Framework 0.472.0). Its open questions are in `config/decisions.json` for the owner.
+Framework 0.472.0). Both its questions are answered by the owner (DU3 cracks; KS7 the storyteller chooses).
 
 **Where it came from:** the owner, on 5 Dec 2026, asked what happens to the cards when somebody "is sent to the crematorium, or made
 into pink mist ... no longer of the corporeal realm", then: "design the keepsake idea ^ ^ But it's something that is available only
@@ -97,9 +97,21 @@ our code.
 - **KS6. Give it to someone.** Select a colonist, right-click the effects: **Give to them**. Somebody close to the dead (family, a
   lover, a friend by opinion, a pen pal) gets a mood, **Has something of NAME's**, +4 for 30 days. Anybody else just carries it.
 - **KS7. Send it home.** A stranger's effects can go back to their own people: by caravan to one of their faction's towns, or, with
-  D'thorga Radio Framework, in a parcel by mail. Their faction writes back. **Goodwill only where the colony did not kill them**: +3
-  for a trader, visitor or ally who died here, at most +10 a year from each faction. Nothing for an enemy the colony killed, so a raid
-  never becomes a way to buy goodwill (the balance rule: no loops that create value from nothing). Their letter still comes.
+  D'thorga Radio Framework, in a parcel by mail. Their faction writes back. The owner's answer (identity-keepsake-goodwill, 5 Dec 2026)
+  [O]: "The facts as stated for only where the colony did not kill them, and something almost inconsequential for when they were killed
+  but the personal effects were sent back anyway to be remembered by. Actually, make the latter something that's chosen by the player's
+  storyteller. I'm imagining in some cases, it could be a slap in the face and in others, it's still slightly appreciated above all!"
+  - **Where the colony did not kill them** [O]: +3 for a trader, visitor or ally who died here, at most +10 a year from each faction,
+    with a letter of thanks.
+  - **Where the colony killed them** [O]: **the storyteller chooses how it is taken**, and it is almost nothing either way. One of
+    three [A]: **slightly appreciated** (+1, "they will be remembered at home"), **taken coldly** (their letter only), or **a slap in the
+    face** (-1, "they read it as gloating"). Their letter says which, in their own words.
+  - **How the storyteller chooses** [A]: each storyteller carries the odds of the three as data, a small extension on its Def. Ours give
+    Phoebe more of the appreciated, Randy even odds of all three, and Cassandra the middle; a storyteller from another mod with no odds
+    of its own takes Cassandra's, and its author or a patch can give it some. The faction's feeling for the colony leans it a little: a
+    hostile faction is likelier to take it badly. The odds are the agent's, for the owner to revise.
+  - **At most 3 goodwill either way a year from each faction** for these [A], so the effects of enemies never add up to a way to buy
+    goodwill, nor to a way to lose it (the balance rule: no loops that create value from nothing).
 - **KS8. Keep it.** On a shelf, in a room, anywhere. Its tab stays readable for as long as it exists.
 
 ### The cards it shows (KS9)
@@ -121,7 +133,7 @@ works from `duplicateOf` and the person's own ID number, both read off the perso
   authority. The QSL cards earned before stay with the original.
 - **DU3. A hidden fault shows in the papers.** A duplicate carrying an undiagnosed crumbling mind or organ decay has **fine cracks across
   its card's picture**, growing as the fault does. Nothing announces it: an observant player who opens the tab sees that something is
-  wrong before the body shows it. Whether to show this at all is the owner's call (decision `identity-duplicate-tell`).
+  wrong before the body shows it. The owner's choice (identity-duplicate-tell, 5 Dec 2026: "Yes, fine cracks on the card") [O].
 - **DU4. Papers of their own.** On a duplicate's Identity tab: **Become their own person**. The player gives them a new name, and the
   card is issued again under it: its own land and sky (from its own number), no longer mirrored. The duplicate gets **Papers of my own**,
   +5 for 15 days. Saved: one ID number, in the identity game component. It cannot be taken back.
@@ -145,7 +157,9 @@ works from `duplicateOf` and the person's own ID number, both read off the perso
 - **Keepsakes put nothing at risk**: they are made only on request, and no one loses anything. No setting.
 - **The moods** (KS6 +4, DU4 +5, DU6 -3, DU7 -6) are each one colonist's mood, seen as they come: graded **low** [A]. One setting covers
   the duplicates' moods and letters, **Duplicates notice who they are**, starting on, under the risk rule.
-- **DU3 reveals what the game hides**: no risk, but a spoiler. It is the owner's decision, not a risk setting.
+- **DU3 reveals what the game hides**: no risk, but a spoiler, shown by the owner's choice; no setting.
+- **KS7's slap in the face** costs at most 1 goodwill at a time and 3 a year from a faction, after the player chose to send the effects:
+  graded **low** [A]. No setting: sending them is the player's own choice each time.
 
 ## Performance
 
@@ -167,12 +181,13 @@ works from `duplicateOf` and the person's own ID number, both read off the perso
 
 ## Open questions
 
-In `config/decisions.json`, for the owner:
+Both were answered by the owner on 5 Dec 2026 and taken out of `config/decisions.json`:
 
-- **identity-duplicate-tell** (DU3): may a duplicate's papers show a hidden fault the game keeps hidden? The lean: yes, subtly, since
-  noticing the uncanny is what Anomaly is about.
-- **identity-keepsake-goodwill** (KS7): goodwill for returning a stranger's effects only where the colony did not kill them, or never?
-  The lean: only where the colony did not kill them, capped each year.
+- **identity-duplicate-tell** (DU3): may a duplicate's papers show a hidden fault the game keeps hidden? **Yes, fine cracks on the
+  card** [O], the lean.
+- **identity-keepsake-goodwill** (KS7): goodwill for sending a stranger's effects home? **Other** [O]: as leaned where the colony did
+  not kill them, and where it did, something almost inconsequential that the storyteller chooses, from a slap in the face to slightly
+  appreciated (KS7).
 
 ## For a next game
 
