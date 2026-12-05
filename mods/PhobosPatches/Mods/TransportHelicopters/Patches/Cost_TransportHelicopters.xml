@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
   <!--
-    The Chinook's and the Caracal's blueprint costs cut to their shells (Patches 0.53.0); their parts bills (Defs/Bill_TransportHelicopters.xml)
+    The Chinook's, the Caracal's and the Griffon's blueprint costs cut to their shells (Patches 0.53.0); their parts bills (Defs/Bill_TransportHelicopters.xml)
     add the engines, rotor drives, rotors, actuators, hydraulics, landing gear, tanks, electrics and avionics at start-up. D'thorga Patches
     loads after Transport Helicopters, so this replaces whichever cost its author's own patch left: the one with Vanilla Vehicles Expanded's
     engine blocks and car parts, or its raw-materials cost without that mod. Each shell keeps the airframe's steel, plasteel for its armoured
@@ -30,6 +30,19 @@
         <Steel>600</Steel>
         <Plasteel>40</Plasteel>
         <ComponentIndustrial>12</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+
+  <!-- Griffon (Patches 0.59.0; ACM17). Stock: 560 steel, 30 plasteel, 26 components, 2 engine blocks and 16 car parts (690, 75 and 35
+       without Vanilla Vehicles Expanded). Its shell, the Caracal's cut by the same fifth its author cut the stock (authored). -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleBuildDef[defName="Griffon_Helicopter_Blueprint"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>480</Steel>
+        <Plasteel>30</Plasteel>
+        <ComponentIndustrial>10</ComponentIndustrial>
       </costList>
     </value>
   </Operation>

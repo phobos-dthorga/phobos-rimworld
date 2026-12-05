@@ -27,6 +27,14 @@ tested in game unless an entry says the owner tested it.
   working vehicles chapter is now a front page and seven pages: ore trucks, the bulk tanker, the generator set, trailers, the field
   kitchen, truck armour, and the Osprey and the Spartan. Docs only.
 
+## [0.141.0] - 2026-12-06 - Draft
+
+The Griffon joins the Chinook and Caracal in our tie-in. Not yet tested in game (row 1954). No setting is new. The design is docs/development/aircraft-countermeasures.md (ACM17) and docs/development/transport-helicopters.md.
+
+### Added
+
+- **The CH-146 Griffon runs on our systems** (ACM17, the owner's go of 6 Dec 2026; with Transport Helicopters: Chinook, Caracal & Griffon): its PT6T-3D Twin-Pac as two power sections through a main rotor gearbox, each on its one-engine-out rating if the other is lost; full navigation, an autopilot and a warning receiver; empty and fuel masses from the type. Its author's flare dispenser upgrade gives our world-map side its flares (D'thorga Framework 0.480.0 spends his, one stock). Its own hook, searchlight, hoist, fast rope and flares stay its author's, and none of ours is offered on it: the owner may revise that (a decision card). Not yet tested in game.
+
 ## [0.140.3] - 2026-12-05 - Draft
 
 ### Dependencies

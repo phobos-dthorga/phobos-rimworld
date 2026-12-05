@@ -298,4 +298,144 @@
       </li>
     </partRoles>
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+
+  <!--
+    The CH-146 Griffon (Vehicles 0.141.0; ACM17 in docs/development/aircraft-countermeasures.md, the owner's go of 6 Dec 2026): the Canadian
+    Bell 412, in the same author's Transport Helicopters since its Griffon update, and outside our tie-in until now. Its Pratt & Whitney
+    Canada PT6T-3D Twin-Pac is two power sections on one combining gearbox; each section is one engine here, on the mod's own two engine
+    parts, as the Caracal's two engines are. Ratings a section (secondary: Bell's 412 product specification, uninstalled, as reported by
+    a search of 6 Dec 2026, its variant unclear): 800 shp maximum continuous, 950 shp for five minutes at take-off, 1,140 shp for two and a
+    half minutes with the other section out, so shares of 1, 1.1875 and 1.425. Temperature limits are authored, not found (810, 840 and 870
+    degrees C). Output speed 6,000 rpm (secondary: Wikipedia's PT6T page). Power per tonne stays the Framework's 250. Empty mass 3,500 kg
+    (primary but alone: National Defence's CH-146 life extension page); full fuel 1,000 kg, 330 US gallons at 6.7 lb a gallon (secondary:
+    Aerocorner, our sum). Maximum take-off weight 5,355 to 5,400 kg (primary: the Air Force's CH-146 page) is not used by the model.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+    <defName>PhobosDrivetrain_PT6T</defName>
+    <label>turboshafts</label>
+    <engine>
+      <kind>Turboshaft</kind>
+      <ratedRpm>6000</ratedRpm>
+      <kilowattsPerTonne>250</kilowattsPerTonne>
+      <idleFuelShare>0.2</idleFuelShare>
+      <turbine>
+        <idleSpeedPercent>60</idleSpeedPercent>
+        <ratings>
+          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>810</temperatureLimit></li>
+          <li><name>takeoff</name><label>five-minute</label><share>1.1875</share><speedPercent>101</speedPercent><temperatureLimit>840</temperatureLimit><minutes>5</minutes></li>
+          <li><name>contingency</name><label>one engine out</label><share>1.425</share><speedPercent>103</speedPercent><temperatureLimit>870</temperatureLimit><minutes>2.5</minutes><engineOutOnly>true</engineOutOnly></li>
+        </ratings>
+      </turbine>
+    </engine>
+    <transmission>
+      <kind>None</kind>
+    </transmission>
+    <mass>
+      <emptyKilograms>3500</emptyKilograms>
+      <fuelKilogramsFull>1000</fuelKilogramsFull>
+    </mass>
+  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
+    <defName>PhobosVehicleLoadout_Griffon</defName>
+    <label>utility helicopter (twin turboshaft)</label>
+    <priority>Vehicle</priority>
+    <!-- Grit thrown into the intakes on rough ground, 0.5 (authored: the Caracal's middling figure). One tank group under the cabin floor
+         (the mod's own fuel tank part), so no side tanks. -->
+    <intakeDebris>0.5</intakeDebris>
+    <selector>
+      <vehicleDefs>
+        <li>Griffon_Helicopter</li>
+      </vehicleDefs>
+    </selector>
+    <systems>
+      <li><def>PhobosVehicleSystem_RotorDrive</def></li>
+    </systems>
+    <drivetrain>
+      <def>PhobosDrivetrain_PT6T</def>
+      <!-- The combining gearbox's installed limits on two sections, 1,600 shp continuous and 1,800 for take-off (secondary: an EASA table
+           of PT6T installed limits read through a search, for the -3 and -3B), are the two sections' own 1,600 and below their 1,900, so the
+           continuous limit is 1.0. -->
+      <set>
+        <transmissionLimit>1.0</transmissionLimit>
+      </set>
+    </drivetrain>
+    <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>
+    <!-- Built to cruise at 1,000 m, as every helicopter of ours (authored). No ceiling figure for the CH-146 was found; 6,000 m stands in,
+         the Caracal's (authored). -->
+    <cruise>
+      <designMetres>1000</designMetres>
+      <ceilingMetres>6000</ceilingMetres>
+      <lift>Rotor</lift>
+    </cruise>
+    <avionics>
+      <!-- Full navigation and an autopilot, as on every Griffon since its avionics upgrade (authored from the type's role; no source read). -->
+      <navigation>Full</navigation>
+      <autopilot>true</autopilot>
+      <!-- Door guns and a nose sensor turret on the mod's: no weapon sight or radar of ours. -->
+      <sight>None</sight>
+      <nightSight>false</nightSight>
+      <radar>false</radar>
+      <!-- A warning receiver and dispensers come with the author's flare dispenser node (Patches/SelfProtection_TransportHelicopters.xml),
+           and from D'thorga Framework 0.480.0 his flares are then the one stock (ACM16): ours never load. 48, his own capacity. -->
+      <warning>true</warning>
+      <countermeasures>true</countermeasures>
+      <countermeasuresByUpgrade>true</countermeasuresByUpgrade>
+      <countermeasureCartridges>48</countermeasureCartridges>
+      <oxygen>false</oxygen>
+      <!-- To another mod's air defence (authored): a light helicopter, slower and smaller than the Caracal. -->
+      <airTrack>
+        <speed>7.5</speed>
+        <cruiseMetres>1000</cruiseMetres>
+        <lowCruiseMetres>1000</lowCruiseMetres>
+        <size>1.6</size>
+      </airTrack>
+    </avionics>
+    <!-- Its author's own cargo hook (450 kg in his mod) and searchlight stay its only ones [A]: ours are not offered, since a hook rated
+         for a light vehicle does not suit it, and the Chinook and Caracal settings do not reach it. The owner may revise this
+         (config/decisions.json). -->
+    <withoutRoles>
+      <li>SearchlightMount</li>
+    </withoutRoles>
+    <partRoles>
+      <li>
+        <!-- The combining and main gearboxes: the mod gives none, so one is appended among the engines. Health and hit weight authored,
+             the Caracal's. -->
+        <role>RotorDrive</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContainsAny>
+              <li>Gearbox</li>
+              <li>Transmission</li>
+              <li>RotorMast</li>
+            </keyContainsAny>
+          </li>
+        </find>
+        <add>
+          <key>PhobosMainGearbox</key>
+          <label>main rotor gearbox</label>
+          <health>40</health>
+          <hitWeight>0.3</hitWeight>
+          <cellsOf>Engine1</cellsOf>
+        </add>
+      </li>
+      <li>
+        <role>Engine1</role>
+        <find>
+          <li>
+            <keyContains>EngineStarboard</keyContains>
+          </li>
+        </find>
+      </li>
+      <li>
+        <role>Engine2</role>
+        <find>
+          <li>
+            <keyContains>EnginePort</keyContains>
+          </li>
+        </find>
+      </li>
+    </partRoles>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 </Defs>

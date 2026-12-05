@@ -23,6 +23,14 @@ says the owner tested it.
   page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.59.0] - 2026-12-06 - Draft
+
+The Griffon is built from real parts. Not yet tested in game (row 1954). No setting is new. The design is docs/development/transport-helicopters.md.
+
+### Changed
+
+- **The Griffon is built from real parts by role** (ACM17, with Transport Helicopters: Chinook, Caracal & Griffon): its blueprint costs a shell of 480 steel, 30 plasteel and 10 components, and its parts bill adds two turbines, rotor drives, rotors, actuators, hydraulics, two landing gear, a tank, electrics and avionics, where its author's cost asked for engine blocks and car parts. Its flares are loaded under Rearm and refuel too, as the Chinook's and Caracal's are. **Finish or cancel a Griffon frame before installing**: a frame keeps what was delivered and then asks for the new parts.
+
 ## [0.58.0] - 2026-12-06 - Draft
 
 The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.

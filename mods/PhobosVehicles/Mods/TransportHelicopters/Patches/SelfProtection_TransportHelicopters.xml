@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
   <!--
-    Our chaff and flare magazine on the Chinook and the Caracal comes with their author's own Self-Protection Suite (Vehicles 0.137.0;
+    Our chaff and flare magazine on the Chinook, the Caracal and the Griffon (Vehicles 0.141.0) comes with their author's own Self-Protection Suite (Vehicles 0.137.0;
     docs/development/transport-helicopters.md), as the C-27J's comes with its defensive aids node: each loadout carries countermeasures only
     by upgrade (countermeasuresByUpgrade), and this raises Phobos_Countermeasures on the author's node. Nothing else in the node or the tree
     is changed: no node is added, moved or relinked. From D'thorga Framework 0.480.0 (ACM16) the author's flares are the one stock once
@@ -57,6 +57,38 @@
     </match>
     <nomatch Class="PatchOperationAdd">
       <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Caracal_UpgradeTree"]/nodes/li[key="Caracal_FlareDispensers"]</xpath>
+      <value>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_Countermeasures</def>
+                <value>1</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Griffon_UpgradeTree"]/nodes/li[key="Griffon_FlareDispensers"]/upgrades</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Griffon_UpgradeTree"]/nodes/li[key="Griffon_FlareDispensers"]/upgrades</xpath>
+      <value>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_Countermeasures</def>
+              <value>1</value>
+            </li>
+          </vehicleStats>
+        </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Griffon_UpgradeTree"]/nodes/li[key="Griffon_FlareDispensers"]</xpath>
       <value>
         <upgrades>
           <li Class="Vehicles.StatUpgrade">

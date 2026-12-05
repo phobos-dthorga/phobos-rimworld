@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!--
-    What the Chinook and the Caracal are built from, by role (Patches 0.53.0; docs/development/transport-helicopters.md;
+    What the Chinook, the Caracal and the Griffon are built from, by role (Patches 0.53.0; docs/development/transport-helicopters.md;
     docs/development/parts-bills.md), as the UH-60's are. Each blueprint's cost is cut to its shell (Patches/Cost_TransportHelicopters.xml),
     with Vanilla Vehicles Expanded's engine blocks and car parts gone from it; each role is filled at start-up by an installed mod's part
     where it suits the helicopter's weight (Vanilla Vehicles Expanded's among them), and by ours otherwise. What each part costs is the
@@ -61,6 +61,36 @@
       <HydraulicLines>1</HydraulicLines>
       <LandingGear>3</LandingGear>
       <FuelTank>2</FuelTank>
+      <Alternator>2</Alternator>
+      <Battery>1</Battery>
+      <Wiring>1</Wiring>
+      <Avionics>1</Avionics>
+    </parts>
+  </Phobos.VehicleSystems.PhobosVehicleBillDef>
+
+  <!--
+    The CH-146 Griffon (Patches 0.59.0; ACM17): two PT6T-3D power sections; the combining and main gearboxes and the tail drive; the two-bladed
+    main rotor and the tail rotor; three main servos and a tail servo; two hydraulic systems; skids, not wheels; a generator on each
+    section. Authored from the Bell 412's usual layout: the servo count, the skids as two gear parts, one fuel tank group, and the battery
+    and wiring counts.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleBillDef>
+    <defName>PhobosBill_Griffon</defName>
+    <label>Griffon parts</label>
+    <target>Griffon_Helicopter_Blueprint</target>
+    <tags>
+      <li>Turbine</li>
+    </tags>
+    <parts>
+      <Engine1>1</Engine1>
+      <Engine2>1</Engine2>
+      <RotorDrive>2</RotorDrive>
+      <RotorBlades>2</RotorBlades>
+      <Actuator>4</Actuator>
+      <HydraulicPump>2</HydraulicPump>
+      <HydraulicLines>1</HydraulicLines>
+      <LandingGear>2</LandingGear>
+      <FuelTank>1</FuelTank>
       <Alternator>2</Alternator>
       <Battery>1</Battery>
       <Wiring>1</Wiring>

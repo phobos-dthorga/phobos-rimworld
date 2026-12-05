@@ -112,6 +112,18 @@ the owner's card of 6 Dec 2026, "One stock: his")** a helicopter with the suite 
 once the suite is fitted, and our world-map side (the author has none) spends their flares, a salvo of theirs for each missile launched at
 it. The node still raises `Phobos_Countermeasures`, which is what tells our world-map side the dispensers are there.
 
+## The Griffon joins them (6 Dec 2026)
+
+**ACM17 in [aircraft countermeasures](aircraft-countermeasures.md)** (the owner's go of 6 Dec 2026): the author's Griffon update added the
+CH-146 Griffon to the same mod, outside our tie-in. Built in D'thorga Vehicles 0.141.0 and Patches 0.59.0, not yet tested in game (row
+1954): `PhobosVehicleLoadout_Griffon` with `PhobosDrivetrain_PT6T` (the Twin-Pac's two power sections as the two engines, on the mod's own
+`EngineStarboard` and `EnginePort`), a main rotor gearbox appended, dispensers on the author's `Griffon_FlareDispensers` node, a parts bill
+and a shell cost. Its figures are weaker than the Chinook's and Caracal's, and labelled so in its Defs: the engine ratings come from Bell's
+412 specification as a search reported it, the temperatures and ceiling are authored, and the empty mass has one source.
+
+**Its hook and searchlight stay its author's only** [A]: the two settings do not reach it, and none of ours is offered. The owner's
+question card asks whether to follow the settings instead (`config/decisions.json`, `griffon-hook-searchlight`).
+
 ## Other factions' vehicles
 
 A raider's or an enemy base's Chinook or Caracal gets the same systems; its parts can be shot out on the ground, and a captured one

@@ -14,7 +14,7 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/mod-consolidation.md)).
 
-Version 0.58.0, built 6 December 2026 for House D'thorga. **Partly tested in game:** the Vehicle Framework fires part (owner,
+Version 0.59.0, built 6 December 2026 for House D'thorga. **Partly tested in game:** the Vehicle Framework fires part (owner,
 10 November 2026: the stuck fires went out), one missile strike on an earlier version (owner, 7 November 2026), the Prison Labor
 guard, drone platforms kept topped up and drones called home in time, soldiers going back to their own guns, sidearms that loop
 being stopped, mech rechargers drawing real power, and the Nice Research Tab guard. Everything else is not yet tested in game.
@@ -82,8 +82,8 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
   just above basic work instead of near the bottom with hauling; with The Dead Man's Switch, its ucas may do it too.
 - **Harrier VTOL Attack Aircraft**: built from real parts, fourteen parts with flight controls that ground it when damaged, loads
   fully beside RimPacts, its sortie's map stays open, and a temporary disassembly trace.
-- **UH-60M Black Hawk, C-17 Globemaster III, Close Air Support's A-10 and Su-25, the Chinook and the Caracal**: built from real parts by role;
-  the Chinook's and Caracal's flares are loaded under Rearm and refuel too.
+- **UH-60M Black Hawk, C-17 Globemaster III, Close Air Support's A-10 and Su-25, the Chinook, the Caracal and the Griffon**: built from real
+  parts by role; the Chinook's, Caracal's and Griffon's flares are loaded under Rearm and refuel too.
 - **With Combat Extended**: bombs, missiles and jamming pods that cost what they weigh, each bomb on a steel bomb case; bombs and
   rockets at The Dead Man's Switch's ammunition fabricator; soldiers who go back to their own guns, and sidearms that stop looping
   with Simple Sidearms; a temporary guard for ammo sets that would stop Combat Extended's ammo setup.
