@@ -654,7 +654,7 @@ Framework 0.471.0 and Radio 0.227.0, 5 Dec 2026; test rows 1910 to 1912. **Not y
 
 **Seven were bought on 5 Dec 2026, one try of each, for US$0.38**, after the owner's card "Buy all 8, one try (Recommended)" (about US$0.50, never over 1.20). Offered beside it: the three sides of the shelf first, two tries each, or no pictures yet. They are the shelf from its front, back and end, the recorder, the camera, the wallet and a cassette. **The eighth, a tape's spine, was drawn by script for nothing** [A], and so are the rows of spines on the shelf and the tape and the wallet as they stand in a bookcase.
 
-`assets/phobos-framework/compose_tapes.py` cuts them out and puts them together. The requests are `assets/phobos-framework/requests/tapes-paid.json` and `tapes-2-paid.json`. **The owner has not yet picked or refused them** (they wait on the Companion's Picks page). The favourite star of step 1 is drawn in code and needs none.
+`assets/phobos-framework/compose_tapes.py` cuts them out and puts them together. The requests are `assets/phobos-framework/requests/tapes-paid.json` and `tapes-2-paid.json`. **The owner picked all seven** on the Companion's Picks page (5 Dec 2026). The favourite star of step 1 is drawn in code and needs none.
 
 ## Limits and unknowns
 
