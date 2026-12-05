@@ -36,7 +36,7 @@ Ten mods. **Needs** is what must be switched on with it, or the mod does not wor
 | [D'thorga Vehicles] | Working trucks, trailers and the V-22 Osprey; real figures for other mods' vehicles | VF, D'thorga Framework | [Working vehicles] (eight chapters) |
 | [D'thorga Medical] | Burns and smoke, doctors who act on their own, hospital kit, radiation control | Harmony, D'thorga Framework, VEF | [Medical] |
 | [D'thorga Factory Additions] | Belts from any storage, an automated fabrication bay, new bills | Harmony, D'thorga Framework, VEF, VFE - Factory | [Factory] |
-| [D'thorga Patches] | Fixes and honest costs for other authors' mods, each only while that mod is on | Harmony, D'thorga Framework | [Patches] |
+| [D'thorga Patches] | Fixes and honest costs for other authors' mods, each only while that mod is on | Harmony, D'thorga Framework | [Patches] (four chapters) |
 | [D'thorga Farming] | Paddocks that tractors plough and sow, a combine that harvests them, a chaser bin for the grain | VF, D'thorga Framework | [Farming] |
 | [D'thorga Chemistry] | A works that makes lime and fertiliser from stone, wood, water and air, by the real chemistry | D'thorga Framework | [Chemistry] |
 | [D'thorga Weather] | A barometer and a weather screen that tell the days ahead with honest odds, and frost the evening before | D'thorga Framework | [Weather] |
@@ -160,7 +160,10 @@ the same way; each mod's README lists its own.
 | [Chemistry](chemistry.md) | D'thorga Chemistry | Building a fertiliser works, what each machine needs, and reading its window |
 | [Weather](weather.md) | D'thorga Weather | Setting up a weather station, reading its card and page, and frost |
 | [Water tap](water-tap.md) | D'thorga Water Tap | Bottled water kept ready, so nobody queues at the basin |
-| [Patches](patches.md) | D'thorga Patches | What we fixed in other authors' mods, and what it changes for you |
+| [Patches](patches.md) | D'thorga Patches | What we fixed in other authors' mods, mod by mod, and the small fixes |
+| [Jets, bombs and rockets](patches-aircraft.md) | D'thorga Patches | The Harrier, aircraft built from real parts, bombs and missiles under Combat Extended |
+| [Nuclear strikes and radiation](patches-nuclear.md) | D'thorga Patches | InterRim Ballistic Missile's blast and fallout, radiation from other weapons, RimPacts |
+| [Colony work](patches-colony.md) | D'thorga Patches | Rearm and refuel, soldiers' guns, drone platforms, mech rechargers, turret hulls |
 | [Radio](radio.md) | D'thorga Radio Framework | The first station: what to build, noise, antennas and reach |
 | [Talking on the radio](radio-people.md) | D'thorga Radio Framework | Calls to factions, advice, radio watch, calls for help, chats and school |
 | [Towns and neighbours](radio-towns.md) | D'thorga Radio Framework | Which radios each town has, what it remembers, how it changes, favours |

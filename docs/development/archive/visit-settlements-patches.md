@@ -2,7 +2,7 @@
 
 The record behind D'thorga Patches' part for Visit Settlements (Nina.Goblin): two faults in its code, found from the owner's saves and
 logs on 8 November 2026, and the patches that work round them. Each section is kept as written in the record it came from. How to play
-is in the player guide's [Visit Settlements section](../../player-guide/patches.md#visit-settlements); the RimPacts side of the lost
+is in the player guide's [Visit Settlements section](../../player-guide/patches.md#small-fixes); the RimPacts side of the lost
 defence is in [RimPacts patches](rimpacts-patches.md).
 
 **Status (17 Nov 2026):** built in D'thorga Patches 0.13.0 (a visited settlement's map stays open while the player's people can still

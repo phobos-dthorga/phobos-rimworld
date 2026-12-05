@@ -237,7 +237,7 @@ To Psionic Zephyr, on the Workshop page of InterRim Ballistic Missile:
 ## Moved from the README (17 Nov 2026)
 
 The owner's go-ahead of 17 November 2026 ("Slim them") cut D'thorga Patches' README to today's gotchas, the settings and links. **How
-to play is now in the player guide's [Patches chapter](../../player-guide/patches.md#interrim-ballistic-missile)**, and the settings
+to play is now in the player guide's [Patches chapter](../../player-guide/patches-nuclear.md)**, and the settings
 table stays in [the README](../../../mods/PhobosPatches/README.md#settings); where the sections above say "the README", read those. What
 the README held that no other record, the guide or the changelog carried is kept here as it was written.
 
@@ -260,7 +260,7 @@ reaches on the world map, and what the pulse finds left to stun.
 
 
 The record behind D'thorga Patches' own strike model for InterRim Ballistic Missile's extinction-class warhead (0.9.0), Stage 2 of the
-owner-approved plan. The player guide is the [Patches chapter](../../player-guide/patches.md#interrim-ballistic-missile);
+owner-approved plan. The player guide is the [Patches chapter](../../player-guide/patches-nuclear.md);
 Stage 1 (the fast sweep every warhead uses) and the original hang are in [missile patches](missile-patches.md). **Not yet tested in
 game.**
 

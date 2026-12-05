@@ -1,6 +1,6 @@
 # Player docs refresh, with new pictures (5 Dec 2026)
 
-**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight and vehicles on the road into four (W4); patches, aircraft and medical are next.
+**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road and patches into four each (W4); aircraft and medical are next.
 
 The owner, 5 Dec 2026: queue hero pictures for **D'thorga Chemistry** and **D'thorga Weather**, then bring the player docs up to date:
 "more concise, relevant, and in-line with where we stand today". **"Don't begin this until the GPU queue actually runs, because I'm
@@ -121,4 +121,9 @@ A first look on 5 Dec 2026, to be done again when it begins. The guide is 21 pag
   [convoys and remote driving](../player-guide/convoys-and-remote.md), [journeys](../player-guide/journeys.md) on the world map, and
   [the fleet and the service yard](../player-guide/fleet-and-yard.md). Every "from Framework 0.x" note is gone. The engine-load detail
   few players need (old diesels' alternators, idle speed under load) was cut; the engines and drivetrain reference keeps the sums.
+- **Patches split (W4)**, 5 Dec 2026: about 8,900 words became about 5,500 in four pages: [the front page](../player-guide/patches.md)
+  (the mod-by-mod table and the small fixes), [jets, bombs and rockets](../player-guide/patches-aircraft.md),
+  [nuclear strikes and radiation](../player-guide/patches-nuclear.md) and [colony work](../player-guide/patches-colony.md). Version notes and
+  "what it used to cost" columns are gone. The README's list showed two gaps: a Vehicle Framework fix for a vehicle saved mid-burst,
+  now listed, and the retired Prison Labor guard, now a line saying to keep Prison Labor up to date.
 - **Pictures for the radio pages** wait for the owner's picks from night 24's guide scenes.

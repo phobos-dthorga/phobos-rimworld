@@ -2,7 +2,7 @@
 
 The record behind D'thorga Patches' work for RimPacts (wowgag): what was read in RimPacts' code, the owner's logs and saves, why each
 patch exists, and who chose what. Each section is kept as written in the record it came from, in date order. How to play is in the
-player guide's [RimPacts section](../../player-guide/patches.md#rimpacts), and the settings are in
+player guide's [RimPacts section](../../player-guide/patches-nuclear.md#rimpacts), and the settings are in
 [the README](../../../mods/PhobosPatches/README.md#settings). Visit Settlements closing a RimPacts battle map is in
 [Visit Settlements patches](visit-settlements-patches.md#visit-settlements-closes-a-rimpacts-battle-map-8-nov-2026); the Harrier's
 other patches are in [vehicle patches](vehicle-patches.md), and the missile strike in [missile patches](missile-patches.md).
