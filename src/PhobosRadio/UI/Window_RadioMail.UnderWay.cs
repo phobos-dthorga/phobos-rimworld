@@ -130,9 +130,11 @@ public sealed partial class Window_RadioMail
 
     static string PassText(WorldObject_PhobosSatellite satellite, SkyFigures sky)
     {
-        NamedArgument down = RadioData.Size(sky.DownBits).Named("DOWN"), up = RadioData.Size(sky.UpBits).Named("UP");
-        if (sky.Track.Always) return "PhobosRadioMail_RowAlways".Translate(down, up).Resolve();
+        // Radio 0.235.0: what this pass carries, since with the planet turning each differs.
         double clock = SatelliteSky.Clock(satellite);
+        (double passDown, double passUp) = sky.PassAt(clock);
+        NamedArgument down = RadioData.Size(passDown).Named("DOWN"), up = RadioData.Size(passUp).Named("UP");
+        if (sky.Track.Always) return "PhobosRadioMail_RowAlways".Translate(down, up).Resolve();
         (double rises, double sets) = sky.Track.PassAt(clock);
         return rises <= clock ? "PhobosRadioMail_RowNow".Translate(((int)(sets - clock)).ToStringTicksToPeriod().Named("TIME"), down, up).Resolve()
             : "PhobosRadioMail_RowNext".Translate(((int)(rises - clock)).ToStringTicksToPeriod().Named("TIME"), down, up).Resolve();

@@ -79,7 +79,8 @@ public class Window_SatellitePasses : KitPanel
 
     void Sort()
     {
-        List<SkyCard> sorted = (byTake ? cards.OrderByDescending(card => card.Figures?.DownBits ?? -1).ThenBy(card => card.RisesInTicks)
+        // Radio 0.235.0: by what a day's passes carry, since with the planet turning they differ.
+        List<SkyCard> sorted = (byTake ? cards.OrderByDescending(card => card.Figures?.DayDownBits ?? -1).ThenBy(card => card.RisesInTicks)
             : cards.OrderBy(card => card.UpNow ? -1 : card.RisesInTicks).ThenByDescending(card => card.Figures?.DownBits ?? -1)).ToList();
         cards.Clear();
         cards.AddRange(sorted);
@@ -170,7 +171,9 @@ public class Window_SatellitePasses : KitPanel
             KitRows.Tile(new Rect(rect.x + at % 2 * (wide + Gap), rect.y + at / 2 * (High + Gap), wide, High), label, value, colour, tip);
             at++;
         }
-        Tile("PhobosRadioSat_TileHighest".Translate(), RadioUnits.Degrees((card.Track!.Highest * Mathf.Rad2Deg).ToString("0")), Color.white, "PhobosRadioSat_TileHighestTip".Translate());
+        // Radio 0.235.0: with the planet turning each pass differs, so the card's own pass.
+        double clock = SatelliteSky.Clock(card.Satellite);
+        Tile("PhobosRadioSat_TileHighest".Translate(), RadioUnits.Degrees((card.Track!.HighestOf(clock) * Mathf.Rad2Deg).ToString("0")), Color.white, "PhobosRadioSat_TileHighestTip".Translate());
         if (card.Track.Always) Tile("PhobosRadioSat_TileLasts".Translate(), "PhobosRadioSat_Always".Translate(), Color.white);
         else if (card.UpNow) Tile("PhobosRadioSat_TileLeft".Translate(), ((int)(card.Sets - SatelliteSky.Clock(card.Satellite))).ToStringTicksToPeriod(), PhobosWidgets.Good);
         else Tile("PhobosRadioSat_TileLasts".Translate(), ((int)(card.Sets - card.Rises)).ToStringTicksToPeriod(), Color.white);
@@ -178,8 +181,9 @@ public class Window_SatellitePasses : KitPanel
         {
             bool always = card.Track.Always;
             string each = (always ? "PhobosRadioSat_TakeHourTip" : "PhobosRadioSat_TakePassTip").Translate().Resolve();
-            Tile("PhobosRadioSat_TileDown".Translate(), RadioData.Size(figures.DownBits), SkyArc.DownColour, each);
-            Tile("PhobosRadioSat_TileUp".Translate(), RadioData.Size(figures.UpBits), SkyArc.UpColour, each);
+            (double passDown, double passUp) = figures.PassAt(clock);
+            Tile("PhobosRadioSat_TileDown".Translate(), RadioData.Size(passDown), SkyArc.DownColour, each);
+            Tile("PhobosRadioSat_TileUp".Translate(), RadioData.Size(passUp), SkyArc.UpColour, each);
             if (card.UpNow && !card.Satellite.Silent)
             {
                 (double down, double up) = figures.SpeedAt(SatelliteSky.Clock(card.Satellite));
@@ -188,8 +192,8 @@ public class Window_SatellitePasses : KitPanel
             }
             else if (!always)
             {
-                Tile("PhobosRadioSat_TileDayDown".Translate(), RadioData.Size(figures.DownBits * GenDate.TicksPerDay / card.Track.LapTicks), SkyArc.DownColour, "PhobosRadioSat_TileDayTip".Translate());
-                Tile("PhobosRadioSat_TileDayUp".Translate(), RadioData.Size(figures.UpBits * GenDate.TicksPerDay / card.Track.LapTicks), SkyArc.UpColour, "PhobosRadioSat_TileDayTip".Translate());
+                Tile("PhobosRadioSat_TileDayDown".Translate(), RadioData.Size(figures.DayDownBits), SkyArc.DownColour, "PhobosRadioSat_TileDayTip".Translate());
+                Tile("PhobosRadioSat_TileDayUp".Translate(), RadioData.Size(figures.DayUpBits), SkyArc.UpColour, "PhobosRadioSat_TileDayTip".Translate());
             }
         }
         string note = card.Why is { } why ? "PhobosRadioSat_NoteNoLink".Translate(why.Named("WHY")).Resolve()

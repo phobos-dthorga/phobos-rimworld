@@ -151,6 +151,9 @@
       "come out of the dispensers": ["aircraft.magazine-to-cargo"],
       "spends one of his salvos": ["aircraft.author-flares-spent"]
     }},
+    "1955": {"parts": {
+      "One letter": ["radio.satellite-turning"]
+    }},
     "1829": ["radio.mail-many"],
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],

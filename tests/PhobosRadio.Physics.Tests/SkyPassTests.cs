@@ -188,4 +188,105 @@ public class SkyPassTests
         // The satellite cannot hear the station: no noise at the station is to blame for that.
         Assert.Equal((SkyFault.TooWeak, 4.0), SkyFaultRule.Judge(12, 4, 23, 0));
     }
+
+    // ---- The planet turns (Radio 0.235.0, SPL1 and SPL3 in docs/development/satellite-planner.md) ----
+
+    const int Day = 60_000;
+
+    static SkyTrack? Turning(Vec3 place, Vec3 u, Vec3 v, int lap, double turnFrom = 0) =>
+        SkyTrack.Circling(place, u, v, lap, Earth, Low, Mask, Day, turnFrom);
+
+    [Fact]
+    public void TurningItAgreesWithTheOrbitRuleAboutWhenItIsUp()
+    {
+        var silo = new Vec3(0.3, 0.8, -0.5).Normalized;
+        var (u, v) = SatelliteOrbitRule.Plane(silo, 1.1);
+        const int lap = 3_750;
+        const double turnFrom = 1_234;
+        foreach (Vec3 place in new[] { silo, new Vec3(0.4, 0.75, -0.5), new Vec3(-0.2, 0.7, 0.6), new Vec3(-1, 0.2, 0.3) })
+        {
+            SkyTrack? track = Turning(place, u, v, lap, turnFrom);
+            bool seen = false;
+            for (int tick = 0; tick < Day * 2; tick += 7)
+            {
+                Vec3 there = SatelliteOrbitRule.Direction(u, v, SatelliteOrbitRule.Phase(tick, lap), SatelliteOrbitRule.TurnRadians(tick - turnFrom, Day));
+                double angle = place.AngleTo(there);
+                bool up = OrbitRule.Reaches(angle, Earth, Low, Mask);
+                seen |= up;
+                if (track == null) { Assert.False(up); continue; }
+                Assert.Equal(angle, track.AngleAt(tick), 5);
+                var (rises, sets) = track.PassAt(tick);
+                if (Math.Min(Math.Abs(tick - rises), Math.Abs(sets - tick)) > 1) Assert.Equal(up, track.UpAt(tick));
+            }
+            Assert.Equal(seen, track != null);
+        }
+    }
+
+    [Fact]
+    public void ADaysPassesComeBackTheNextDay()
+    {
+        var silo = new Vec3(0, 0.5, 0.86).Normalized;
+        var (u, v) = SatelliteOrbitRule.Plane(silo, 0.4);
+        SkyTrack track = Turning(silo, u, v, 3_750)!;
+        Assert.Equal(Day, track.RepeatTicks);
+        // A few passes a day, not one a lap: the track has moved away between them.
+        Assert.InRange(track.Passes.Count, 2, 15);
+        foreach (double tick in new[] { 0.0, 4_321, 17_000, 33_333, 59_999 })
+        {
+            var (rises, sets) = track.PassAt(tick);
+            var (later, laterSets) = track.PassAt(tick + 3 * Day);
+            Assert.Equal(rises + 3 * Day, later, 6);
+            Assert.Equal(sets + 3 * Day, laterSets, 6);
+            Assert.Equal(track.AngleAt(tick), track.AngleAt(tick + Day), 6);
+        }
+        // Each pass rises and sets at the least elevation, and its highest is its own.
+        foreach (SkyPass pass in track.Passes)
+        {
+            Assert.Equal(Mask, track.ElevationAt(pass.Rises), 5);
+            Assert.Equal(Mask, track.ElevationAt(pass.Sets), 5);
+            Assert.Equal(track.HighestOf(pass.Top), track.ElevationAt(pass.Top), 6);
+            Assert.True(track.HighestOf(pass.Top) <= track.Highest + 1e-9);
+        }
+    }
+
+    [Fact]
+    public void APlaceFarFromTheLaunchPathSeesItOnceThePlanetTurns()
+    {
+        var silo = new Vec3(0, 0, 1);
+        var (u, v) = SatelliteOrbitRule.Plane(silo, 0.3);
+        var farEast = new Vec3(0.9, 0.3, 0.1).Normalized;
+        Assert.Null(SkyTrack.Circling(farEast, u, v, 3_750, Earth, Low, Mask));
+        Assert.NotNull(Turning(farEast, u, v, 3_750));
+    }
+
+    [Fact]
+    public void TurningADaysPassesAddUpAndMailFinishesDaysLater()
+    {
+        var silo = new Vec3(0, 0.5, 0.86).Normalized;
+        var (u, v) = SatelliteOrbitRule.Plane(silo, 0.4);
+        SkyTrack track = Turning(silo, u, v, 3_750)!;
+        var figures = new SkyFigures(track, Link(tracks: true), DataSpeedChoice.Shannon);
+        double sum = 0, most = 0;
+        for (int i = 0; i < track.Passes.Count; i++)
+        {
+            double bits = figures.PassAt(track.Passes[i].Rises).Down;
+            sum += bits;
+            most = Math.Max(most, bits);
+        }
+        Assert.True(most > 0);
+        Assert.Equal(most, figures.DownBits, 6);
+        Assert.Equal(sum, figures.DayDownBits, 3);
+        Assert.Equal(sum, figures.Carry(500, 500 + Day, double.PositiveInfinity, down: true).Bits, sum * 1e-3);
+        // Two and a half days' worth takes two days and part of a third.
+        double finish = figures.FinishAfter(500, figures.DayDownBits * 2.5, down: true)!.Value;
+        Assert.InRange(finish, 500 + 2 * Day, 500 + 3 * Day);
+        Assert.Equal(figures.DayDownBits * 2.5, figures.Carry(500, finish, double.PositiveInfinity, down: true).Bits, figures.DayDownBits * 1e-3);
+    }
+
+    [Fact]
+    public void StandingStillADaysFiguresAreAPassPerLap()
+    {
+        var figures = new SkyFigures(Track(0)!, Link(tracks: true), DataSpeedChoice.Shannon);
+        Assert.Equal(figures.DownBits * Day / Lap, figures.DayDownBits, 3);
+    }
 }

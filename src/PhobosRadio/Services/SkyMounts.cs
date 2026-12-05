@@ -78,9 +78,8 @@ public static class SkyMounts
     public static float RisesAt(PlanetTile tile, SkyTarget target)
     {
         if (target.Object is not WorldObject_PhobosSatellite satellite) return AimAt(tile, target).Bearing;
-        double phase = SatelliteOrbitRule.Phase(Find.TickManager.TicksAbs + target.RisesInTicks - satellite.LaunchedTick, Satellites.LapTicks);
-        Vec3 there = SatelliteOrbitRule.Direction(satellite.U, satellite.V, phase);
-        return AimAt(tile, new Vector3((float)there.X, (float)there.Y, (float)there.Z), satellite.HeightMetres).Bearing;
+        // Radio 0.235.0: where it will stand over the turning ground then.
+        return AimAt(tile, satellite.DirectionAt(Find.TickManager.TicksAbs + target.RisesInTicks), satellite.HeightMetres).Bearing;
     }
 
     static (float Bearing, float Elevation) AimAt(PlanetTile tile, Vector3 direction, double heightMetres)

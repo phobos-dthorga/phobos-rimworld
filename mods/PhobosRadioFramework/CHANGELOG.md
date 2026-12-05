@@ -57,6 +57,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.235.0] - 2026-12-06 - Draft
+
+The planet turns under every satellite's orbit. Not yet tested in game (row 1955). No setting is new. The design is docs/development/satellite-planner.md (SPL1 to SPL4).
+
+### Changed
+
+- **The planet turns under satellites** (SPL1 to SPL4, the owner's card of 6 Dec 2026, "The planet turns"): a satellite's path over the ground moves west each lap, by a sixteenth of the way round on the 90-minute lap and a quarter on the default 6 hours, and comes back to the same path each day. A home now sees a low satellite a few times a day, each pass of its own height and length, instead of every lap or never; a place that never saw one may now. A geostationary satellite stays where it is. The passes window shows the card's own pass (how high it climbs, what it carries) and a day's take, and orders by a day's take; mail waits for the next pass as before. **Satellites already in a save** stand where they were and begin to drift from the first load, and one letter says so. A day's passes are found once and kept, so nothing is worked out per tick. Not yet tested in game.
+
+### For modders
+
+- **SatelliteOrbitRule.NextPass is gone**, with SatellitePass: SkyTrack finds a place's passes, over a day where the planet turns (SkyTrack.Circling's new day and turn-start arguments). SkyFigures gains a day's take each way and the take of the pass at a tick.
+
 ## [0.234.0] - 2026-12-06 - Draft
 
 Every radar contact can be found on the world map. Not yet tested in game (row 1951). No setting is new. Needs D'thorga Framework 0.478.0. The design is docs/development/radar-on-the-move.md (RMV10 to RMV15).

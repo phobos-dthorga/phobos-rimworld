@@ -9,7 +9,7 @@
 - **A tall mast hears worst straight overhead.** Build one antenna for the ground and one for the sky, on the same coax.
 - **A geostationary satellite needs a tracking beam or a dish at home**, not a mast, a whip or a sky antenna.
 - **A satellite must be over both ends at that moment.** Press **Show passes**.
-- **The planet does not turn under a satellite**: a place far from its path never sees it. Launch more on other headings.
+- **The planet turns under a satellite** (from Radio 0.235.0): its path moves west each lap and repeats each day, so a place sees it a few times a day, not every lap. Unbroken cover takes several. A place nearer a pole than its orbit tilts never sees it.
 - **Satellites age**, and what one holds when its battery fails is lost (a setting, on).
 - **Without power or under a roof**, a beam or dish hears next to nothing.
 
@@ -18,7 +18,7 @@
 1. Research **communications satellites** (after HF radio and advanced fabrication).
 2. Build a **satellite launch silo** (3 x 3, power, **open sky**) and a [sky antenna](#antennas-for-the-sky) on your station's coax.
 3. Make a satellite at the **fabrication bench**. Colonists load it into the silo.
-4. Press **Launch satellite**. It comes back over the same places every lap: 6 hours at first (mod settings, Radar page, Satellites: 1½, 3, 6 or 12).
+4. Press **Launch satellite**. A lap takes 6 hours at first (mod settings, Radar page, Satellites: 1½, 3, 6 or 12). Each lap its path over the ground is further west, and each day the passes come back at the same times.
 
 **Select it on the world map** to see whom it hears now and when it next passes your homes. **Show passes** lists them all.
 

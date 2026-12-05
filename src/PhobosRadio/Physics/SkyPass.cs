@@ -3,98 +3,269 @@ using System.Collections.Generic;
 
 namespace Phobos.Radio.Physics;
 
+/// <summary>One pass over a place: when it rises and sets, the tick it stands highest, and the angle then between it and the place at the planet's centre.</summary>
+public readonly record struct SkyPass(double Rises, double Sets, double Top, double TopAngle)
+{
+    public SkyPass Later(double ticks) => new(Rises + ticks, Sets + ticks, Top + ticks, TopAngle);
+}
+
 /// <summary>
 /// A satellite's way across one place's sky, worked out from the clock alone (Radio 0.144.0; docs/development/radio-data-links.md, DL10). Game-free.
-/// The planet does not turn under the orbit, so every pass over a place is the same as the last, one lap later. Times are ticks since the launch.
+/// Times are ticks since the launch.
 /// <para>
-/// With the satellite at phase φ on its circle, the cosine of the angle between it and the place, at the planet's centre, is
-/// cos δ · cos(φ − φ0): δ is how far the place lies off the orbit's plane, φ0 the phase of closest approach. It is up while that angle is no more
-/// than acos(R ÷ (R + h) · cos ε) − ε for the least elevation ε.
+/// Radio 0.235.0 (SPL1 to SPL3 in docs/development/satellite-planner.md, the owner's card of 6 Dec 2026, "The planet turns"): the planet turns under
+/// the orbit once a day, so the track moves west each lap and each pass over a place differs, but a day's passes repeat. They are found once, when
+/// the track is made, by looking 360 times a lap through the day (as the orbit rule's old pass search did), each rising and setting then narrowed
+/// to a hair and each pass's highest moment found; every later day reads them. A pass shorter than a look (about 15 seconds on a 90-minute lap)
+/// may be missed: a labelled simplification. The orbit's own slow swing (the Earth's bulge turns its plane) is left out [A].
 /// </para>
+/// <para>
+/// Made with no day (the planet still), every pass is the same, one lap apart, worked out in closed form: with the satellite at phase φ, the
+/// cosine of the angle between it and the place, at the planet's centre, is cos δ · cos(φ − φ0), δ how far the place lies off the orbit's plane,
+/// φ0 the phase of closest approach. Either way it is up while that angle is no more than acos(R ÷ (R + h) · cos ε) − ε for the least elevation ε.
+/// </para>
+/// <para>Cost of a turning track: 360 looks a lap for each lap of the day (5,760 on a 90-minute lap, 1,440 on the default 360), a few
+/// trigonometric functions each, and about 30 more for each rising, setting and top. Kept by whoever makes it; never per tick.</para>
 /// </summary>
 public sealed class SkyTrack
 {
-    readonly double cosOffPlane, closestPhase, halfWidth, planetRadius, height;
-    readonly int lapTicks;
+    const int LooksPerLap = 360, NarrowSteps = 40;
+
+    readonly Vec3 place, u, v;
+    readonly double alongU, alongV, planetRadius, height, fixedAngle, turnFrom, period;
+    readonly int lapTicks, dayTicks;
+    readonly SkyPass[] passes;
+    readonly int highest;
 
     /// <summary>Whether it stays where it is in the sky, never setting (a geostationary satellite).</summary>
     public bool Always { get; }
 
-    SkyTrack(double cosOffPlane, double closestPhase, double halfWidth, double planetRadius, double height, int lapTicks, bool always)
+    SkyTrack(Vec3 place, Vec3 u, Vec3 v, double planetRadius, double height, int lapTicks, int dayTicks, double turnFrom, double period, SkyPass[] passes)
     {
-        this.cosOffPlane = Math.Min(1.0, cosOffPlane);
-        this.closestPhase = closestPhase;
-        this.halfWidth = halfWidth;
+        this.place = place;
+        this.u = u;
+        this.v = v;
+        alongU = place.Dot(u);
+        alongV = place.Dot(v);
         this.planetRadius = planetRadius;
         this.height = height;
         this.lapTicks = lapTicks;
-        Always = always;
+        this.dayTicks = dayTicks;
+        this.turnFrom = turnFrom;
+        this.period = period;
+        this.passes = passes;
+        for (int i = 1; i < passes.Length; i++)
+            if (passes[i].TopAngle < passes[highest].TopAngle) highest = i;
     }
 
-    /// <summary>A circling satellite over a place, or null when it never stands the least elevation up there.</summary>
-    public static SkyTrack? Circling(Vec3 place, Vec3 u, Vec3 v, int lapTicks, double planetRadiusMetres, double heightMetres, double minElevationRadians)
+    SkyTrack(double angle, double planetRadius, double height)
+    {
+        fixedAngle = angle;
+        this.planetRadius = planetRadius;
+        this.height = height;
+        lapTicks = 1;
+        period = 1;
+        passes = new[] { new SkyPass(double.NegativeInfinity, double.PositiveInfinity, 0, angle) };
+        Always = true;
+    }
+
+    /// <summary>
+    /// A circling satellite over a place, or null when it never stands the least elevation up there. With <paramref name="dayTicks"/> above 0 the
+    /// planet turns under it once a day, from <paramref name="turnFromTick"/> (ticks since launch; where it stood then is where the planet
+    /// standing still would have it).
+    /// </summary>
+    public static SkyTrack? Circling(Vec3 place, Vec3 u, Vec3 v, int lapTicks, double planetRadiusMetres, double heightMetres, double minElevationRadians,
+        int dayTicks = 0, double turnFromTick = 0)
     {
         if (lapTicks <= 0 || heightMetres <= 0) return null;
-        Vec3 p = place.Normalized;
-        double alongU = p.Dot(u.Normalized), alongV = p.Dot(v.Normalized);
-        double cosOffPlane = Math.Sqrt(alongU * alongU + alongV * alongV);
+        Vec3 p = place.Normalized, un = u.Normalized, vn = v.Normalized;
         double cosWidest = Math.Cos(WidestAngle(planetRadiusMetres, heightMetres, minElevationRadians));
-        if (cosOffPlane < cosWidest || cosOffPlane <= 0) return null;
-        double half = Math.Acos(Math.Clamp(cosWidest / cosOffPlane, -1.0, 1.0));
-        return half <= 0 ? null : new SkyTrack(cosOffPlane, Math.Atan2(alongV, alongU), half, planetRadiusMetres, heightMetres, lapTicks, always: false);
+        if (dayTicks <= 0)
+        {
+            double alongU = p.Dot(un), alongV = p.Dot(vn);
+            double cosOffPlane = Math.Min(1.0, Math.Sqrt(alongU * alongU + alongV * alongV));
+            if (cosOffPlane < cosWidest || cosOffPlane <= 0) return null;
+            double half = Math.Acos(Math.Clamp(cosWidest / cosOffPlane, -1.0, 1.0));
+            if (half <= 0) return null;
+            double top = Math.Atan2(alongV, alongU) / (2.0 * Math.PI) * lapTicks, halfTicks = lapTicks * half / (2.0 * Math.PI);
+            var still = new[] { new SkyPass(top - halfTicks, top + halfTicks, top, Math.Acos(cosOffPlane)) };
+            return new SkyTrack(p, un, vn, planetRadiusMetres, heightMetres, lapTicks, 0, 0, lapTicks, still);
+        }
+        double days = PeriodTicks(lapTicks, dayTicks);
+        var turning = new SkyTrack(p, un, vn, planetRadiusMetres, heightMetres, lapTicks, dayTicks, turnFromTick, days, Array.Empty<SkyPass>());
+        SkyPass[] found = turning.FindPasses(cosWidest);
+        return found.Length == 0 ? null : new SkyTrack(p, un, vn, planetRadiusMetres, heightMetres, lapTicks, dayTicks, turnFromTick, days, found);
+    }
+
+    /// <summary>
+    /// How long before its passes over every place repeat, in ticks: a day where its lap divides one (every lap the settings offer does), else
+    /// the least whole number of laps and days alike, up to ten days; past that, the whole laps nearest a day, so the passes drift a little each
+    /// day (a labelled simplification).
+    /// </summary>
+    public static double PeriodTicks(int lapTicks, int dayTicks)
+    {
+        long a = lapTicks, b = dayTicks;
+        while (b != 0) (a, b) = (b, a % b);
+        long both = (long)lapTicks / a * dayTicks;
+        return both <= 10L * dayTicks ? both : lapTicks * Math.Max(1.0, Math.Round((double)dayTicks / lapTicks));
     }
 
     /// <summary>A satellite that keeps its place in the sky, or null when it stands too low there.</summary>
     public static SkyTrack? Fixed(double angleRadians, double planetRadiusMetres, double heightMetres, double minElevationRadians) =>
         !OrbitRule.Reaches(angleRadians, planetRadiusMetres, heightMetres, minElevationRadians) ? null
-            : new SkyTrack(Math.Cos(angleRadians), 0, Math.PI, planetRadiusMetres, heightMetres, 1, always: true);
+            : new SkyTrack(angleRadians, planetRadiusMetres, heightMetres);
 
     /// <summary>The widest angle at the planet's centre at which it is still the least elevation up.</summary>
     public static double WidestAngle(double planetRadiusMetres, double heightMetres, double minElevationRadians) =>
         Math.Acos(Math.Clamp(planetRadiusMetres / (planetRadiusMetres + heightMetres) * Math.Cos(minElevationRadians), -1.0, 1.0)) - minElevationRadians;
 
-    double OffClosest(double tick) => Always ? 0.0 : 2.0 * Math.PI * tick / lapTicks - closestPhase;
+    /// <summary>Whether the planet turns under it.</summary>
+    public bool Turns => dayTicks > 0;
+
+    /// <summary>The cosine of the angle between it and the place, at the planet's centre.</summary>
+    double CosAt(double tick)
+    {
+        double phase = 2.0 * Math.PI * tick / lapTicks;
+        if (!Turns) return alongU * Math.Cos(phase) + alongV * Math.Sin(phase);
+        Vec3 here = SatelliteOrbitRule.Turn(place, SatelliteOrbitRule.TurnRadians(tick - turnFrom, dayTicks));
+        return here.Dot(u) * Math.Cos(phase) + here.Dot(v) * Math.Sin(phase);
+    }
+
+    /// <summary>Every pass over one period, by looking <see cref="LooksPerLap"/> times a lap, starting where it is down.</summary>
+    SkyPass[] FindPasses(double cosWidest)
+    {
+        int looks = (int)Math.Round(period / lapTicks * LooksPerLap);
+        double step = period / looks;
+        double Over(int k) => CosAt(k * step) - cosWidest;
+        int start = -1;
+        for (int k = 0; k < looks && start < 0; k++)
+            if (Over(k) < 0) start = k;
+        if (start < 0)
+        {
+            // Up all day: one pass the length of the period, which meets the next.
+            int best = 0;
+            for (int k = 1; k < looks; k++) if (Over(k) > Over(best)) best = k;
+            double top = TopNear(best * step, step, 0, period);
+            return new[] { new SkyPass(0, period, top, Math.Acos(Math.Clamp(CosAt(top), -1.0, 1.0))) };
+        }
+        var found = new List<SkyPass>();
+        bool up = false;
+        int peak = 0;
+        double rises = 0, peakOver = double.NegativeInfinity;
+        for (int k = start + 1; k <= start + looks; k++)
+        {
+            double over = Over(k);
+            if (over >= 0 && !up)
+            {
+                up = true;
+                rises = Edge((k - 1) * step, k * step, rising: true, cosWidest);
+                peak = k;
+                peakOver = over;
+            }
+            else if (over >= 0 && over > peakOver) (peak, peakOver) = (k, over);
+            else if (over < 0 && up)
+            {
+                up = false;
+                double sets = Edge((k - 1) * step, k * step, rising: false, cosWidest);
+                double top = TopNear(peak * step, step, rises, sets);
+                found.Add(new SkyPass(rises, sets, top, Math.Acos(Math.Clamp(CosAt(top), -1.0, 1.0))));
+            }
+        }
+        return found.ToArray();
+    }
+
+    /// <summary>Where between two looks it rises (or sets), to a hair.</summary>
+    double Edge(double before, double after, bool rising, double cosWidest)
+    {
+        for (int i = 0; i < NarrowSteps; i++)
+        {
+            double middle = (before + after) / 2;
+            if (CosAt(middle) >= cosWidest == rising) after = middle;
+            else before = middle;
+        }
+        return (before + after) / 2;
+    }
+
+    /// <summary>The moment it stands highest near a look, kept within its pass.</summary>
+    double TopNear(double near, double step, double rises, double sets)
+    {
+        double low = Math.Max(rises, near - step), high = Math.Min(sets, near + step);
+        const double Golden = 0.6180339887498949;
+        for (int i = 0; i < NarrowSteps && high - low > 1e-9; i++)
+        {
+            double a = high - Golden * (high - low), b = low + Golden * (high - low);
+            if (CosAt(a) > CosAt(b)) high = b;
+            else low = a;
+        }
+        return (low + high) / 2;
+    }
 
     /// <summary>The angle between the satellite and the place at the planet's centre.</summary>
-    public double AngleAt(double tick) => Math.Acos(Math.Clamp(cosOffPlane * Math.Cos(OffClosest(tick)), -1.0, 1.0));
+    public double AngleAt(double tick) => Always ? fixedAngle : Math.Acos(Math.Clamp(CosAt(tick), -1.0, 1.0));
 
     public double ElevationAt(double tick) => OrbitRule.ElevationRadians(AngleAt(tick), planetRadius, height);
 
     public double SlantAt(double tick) => OrbitRule.SlantMetres(AngleAt(tick), planetRadius, height);
 
-    /// <summary>How high it climbs, in radians: its elevation at closest approach.</summary>
-    public double Highest => OrbitRule.ElevationRadians(Math.Acos(cosOffPlane), planetRadius, height);
+    /// <summary>How high it climbs, in radians: its elevation at the closest approach of its highest pass in a day (Radio 0.235.0; before it, every pass's).</summary>
+    public double Highest => OrbitRule.ElevationRadians(passes[highest].TopAngle, planetRadius, height);
+
+    /// <summary>How high the pass under way at a tick, or the next one, climbs (Radio 0.235.0).</summary>
+    public double HighestOf(double tick) => OrbitRule.ElevationRadians(PassOf(tick).TopAngle, planetRadius, height);
 
     public double HeightMetres => height;
 
-    /// <summary>How long a pass lasts, in ticks; endless for one that never sets.</summary>
-    public double PassTicks => Always ? double.PositiveInfinity : lapTicks * halfWidth / Math.PI;
+    /// <summary>How long its highest pass lasts, in ticks; endless for one that never sets.</summary>
+    public double PassTicks => Always ? double.PositiveInfinity : passes[highest].Sets - passes[highest].Rises;
 
     public int LapTicks => lapTicks;
+
+    /// <summary>A day in ticks where the planet turns under it, else 0 (Radio 0.235.0).</summary>
+    public int DayTicks => dayTicks;
+
+    /// <summary>How long before its passes repeat, in ticks: a day where the planet turns, a lap where it stands still (Radio 0.235.0).</summary>
+    public double RepeatTicks => period;
+
+    /// <summary>Its passes over one <see cref="RepeatTicks"/>, in order (Radio 0.235.0).</summary>
+    public IReadOnlyList<SkyPass> Passes => passes;
+
+    /// <summary>The pass under way at a tick, or the next one; with which of <see cref="Passes"/> it is. One that never sets has always been up.</summary>
+    public SkyPass PassOf(double tick) => PassOf(tick, out _);
+
+    public SkyPass PassOf(double tick, out int index)
+    {
+        index = 0;
+        if (Always) return passes[0];
+        double n = Math.Floor((tick - passes[0].Rises) / period), local = tick - n * period;
+        for (int i = 0; i < passes.Length; i++)
+            if (passes[i].Sets > local)
+            {
+                index = i;
+                return passes[i].Later(n * period);
+            }
+        return passes[0].Later((n + 1) * period);
+    }
 
     /// <summary>The pass under way at a tick, or the next one: when it rises and when it sets. One that never sets has always been up.</summary>
     public (double Rises, double Sets) PassAt(double tick)
     {
-        if (Always) return (double.NegativeInfinity, double.PositiveInfinity);
-        double half = PassTicks / 2.0, first = closestPhase / (2.0 * Math.PI) * lapTicks;
-        double lap = Math.Floor((tick - first + half) / lapTicks);
-        double middle = first + lap * lapTicks;
-        if (middle + half <= tick) middle += lapTicks;
-        return (middle - half, middle + half);
+        SkyPass pass = PassOf(tick);
+        return (pass.Rises, pass.Sets);
     }
 
     public bool UpAt(double tick) => PassAt(tick).Rises <= tick;
 
     /// <summary>A tick at which it stands as high as it ever does.</summary>
-    public double HighestTick => Always ? 0.0 : closestPhase / (2.0 * Math.PI) * lapTicks;
+    public double HighestTick => Always ? 0.0 : passes[highest].Top;
 
     /// <summary>A few moments that stand for a whole pass, from its highest to near its setting: an antenna may hear best at any of them.</summary>
     public IEnumerable<double> Moments()
     {
         yield return HighestTick;
         if (Always) yield break;
-        yield return HighestTick + 0.25 * PassTicks;
-        yield return HighestTick + 0.45 * PassTicks;
+        double rest = passes[highest].Sets - HighestTick;
+        yield return HighestTick + 0.5 * rest;
+        yield return HighestTick + 0.9 * rest;
     }
 
     /// <summary>
@@ -104,7 +275,7 @@ public sealed class SkyTrack
     public (double Along, double Up) SkyAt(double tick)
     {
         double slant = Math.Max(1.0, SlantAt(tick));
-        double along = Always ? 0.0 : (planetRadius + height) * Math.Sin(OffClosest(tick)) / slant;
+        double along = Always ? 0.0 : (planetRadius + height) * Math.Sin(2.0 * Math.PI * (tick - PassOf(tick).Top) / lapTicks) / slant;
         return (along, Math.Sin(ElevationAt(tick)));
     }
 }
@@ -230,9 +401,19 @@ public sealed class SkyFigures
     public SkyTrack Track { get; }
     public SkyLink Link { get; }
     public DataSpeedChoice Choice { get; }
-    /// <summary>The bits a whole pass carries down to the place and up from it; for one that never sets, an hour's worth.</summary>
+    /// <summary>In-world ticks in a day.</summary>
+    const double TicksPerDay = 60000.0;
+
+    /// <summary>
+    /// The bits a whole pass carries down to the place and up from it; for one that never sets, an hour's worth. Radio 0.235.0 (SPL3): with the
+    /// planet turning each pass differs, and this is the most any of a day's passes carries, so it is above nothing wherever any pass carries.
+    /// </summary>
     public double DownBits { get; }
     public double UpBits { get; }
+    /// <summary>What all of a day's passes carry together, each way (Radio 0.235.0); for one that never sets, a day's worth.</summary>
+    public double DayDownBits { get; }
+    public double DayUpBits { get; }
+    readonly double[] passDown = Array.Empty<double>(), passUp = Array.Empty<double>();
 
     public SkyFigures(SkyTrack track, SkyLink link, DataSpeedChoice choice)
     {
@@ -244,11 +425,32 @@ public sealed class SkyFigures
             (double down, double up) = link.SpeedAt(track, 0, choice);
             DownBits = down * 3600.0;
             UpBits = up * 3600.0;
+            DayDownBits = down * TicksPerDay * SecondsPerTick;
+            DayUpBits = up * TicksPerDay * SecondsPerTick;
             return;
         }
-        (double rises, double sets) = track.PassAt(0);
-        DownBits = Carry(rises, sets, double.PositiveInfinity, down: true).Bits;
-        UpBits = Carry(rises, sets, double.PositiveInfinity, down: false).Bits;
+        // Each of the passes over one repeat, summed once and kept with these figures.
+        IReadOnlyList<SkyPass> passes = track.Passes;
+        passDown = new double[passes.Count];
+        passUp = new double[passes.Count];
+        double days = TicksPerDay / track.RepeatTicks;
+        for (int i = 0; i < passes.Count; i++)
+        {
+            passDown[i] = Carry(passes[i].Rises, passes[i].Sets, double.PositiveInfinity, down: true).Bits;
+            passUp[i] = Carry(passes[i].Rises, passes[i].Sets, double.PositiveInfinity, down: false).Bits;
+            DownBits = Math.Max(DownBits, passDown[i]);
+            UpBits = Math.Max(UpBits, passUp[i]);
+            DayDownBits += passDown[i] * days;
+            DayUpBits += passUp[i] * days;
+        }
+    }
+
+    /// <summary>What the pass under way at a tick, or the next one, carries each way (Radio 0.235.0); for one that never sets, an hour's worth.</summary>
+    public (double Down, double Up) PassAt(double tick)
+    {
+        if (Track.Always) return (DownBits, UpBits);
+        Track.PassOf(tick, out int index);
+        return (passDown[index], passUp[index]);
     }
 
     public (double Down, double Up) SpeedAt(double tick) => Link.SpeedAt(Track, tick, Choice);
@@ -270,12 +472,14 @@ public sealed class SkyFigures
             double takes = wanted / speed;
             return takes <= to - from ? new SkyCarried(wanted, from + takes) : new SkyCarried(speed * (to - from), to);
         }
-        double bits = 0, at = from, longest = Math.Min(StepTicks, Track.PassTicks / LeastSteps);
+        double bits = 0, at = from;
         while (at < to)
         {
             (double rises, double sets) = Track.PassAt(at);
             double start = Math.Max(at, rises), end = Math.Min(to, sets);
             if (start >= to) break;
+            // Radio 0.235.0: each pass in steps of its own length, since with the planet turning they differ.
+            double longest = Math.Min(StepTicks, (sets - rises) / LeastSteps);
             int steps = Math.Max(1, (int)Math.Ceiling((end - start) / longest));
             double step = (end - start) / steps;
             for (int i = 0; i < steps; i++)
@@ -298,13 +502,15 @@ public sealed class SkyFigures
         double each = PassBits(down);
         if (each <= 0) return null;
         if (Track.Always) return from + bits / each * 2500.0;
-        // What is left of the pass under way, or the whole of the next one; then whole passes by count; then the last one summed.
-        double sets = Track.PassAt(from).Sets;
-        SkyCarried first = Carry(from, sets, bits, down);
+        // Radio 0.235.0: the passes repeat, a day apart where the planet turns. One repeat summed from the start; then whole repeats by count; then
+        // the rest summed (over two repeats, so no step's rounding leaves it short).
+        double repeat = Track.RepeatTicks, perRepeat = 0;
+        foreach (double bitsOfPass in down ? passDown : passUp) perRepeat += bitsOfPass;
+        SkyCarried first = Carry(from, from + repeat, bits, down);
         double left = bits - first.Bits;
         if (left <= 1e-6) return first.Until;
-        double whole = Math.Ceiling(left / each) - 1;
-        double rises = Track.PassAt(sets + 1e-6).Rises + whole * Track.LapTicks;
-        return Carry(rises, rises + Track.PassTicks, left - whole * each, down).Until;
+        double whole = Math.Max(0, Math.Ceiling(left / perRepeat) - 1);
+        double start = from + repeat * (1 + whole);
+        return Carry(start, start + 2 * repeat, left - whole * perRepeat, down).Until;
     }
 }

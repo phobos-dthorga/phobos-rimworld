@@ -31,23 +31,71 @@ public class SatelliteOrbitRuleTests
     {
         var silo = new Vec3(0, 0, 1);
         var (u, v) = SatelliteOrbitRule.Plane(silo, 0);
-        var now = SatelliteOrbitRule.NextPass(silo, u, v, 0, 15_000, Earth, Low, Mask);
-        Assert.NotNull(now);
-        Assert.True(now!.Value.Now);
+        SkyTrack? track = SkyTrack.Circling(silo, u, v, 15_000, Earth, Low, Mask);
+        Assert.NotNull(track);
+        Assert.True(track!.UpAt(0));
         // Half a lap on it is over the far side: the next pass starts about half a lap later, and lasts a few percent of a lap.
-        var later = SatelliteOrbitRule.NextPass(silo, u, v, Math.PI, 15_000, Earth, Low, Mask);
-        Assert.NotNull(later);
-        Assert.InRange(later!.Value.StartsInTicks, 6_000, 7_500);
-        Assert.InRange(later.Value.LastsTicks, 300, 1_500);
+        (double rises, double sets) = track.PassAt(7_500);
+        Assert.InRange(rises - 7_500, 6_000, 7_500);
+        Assert.InRange(sets - rises, 300, 1_500);
     }
 
     [Fact]
-    public void APlaceFarFromItsPathNeverSeesIt()
+    public void APlaceFarFromItsPathNeverSeesItWhileThePlanetStandsStill()
     {
         var silo = new Vec3(0, 0, 1);
         var (u, v) = SatelliteOrbitRule.Plane(silo, 0);   // a north-south circle through the silo
         var farEast = new Vec3(1, 0, 0);                  // a quarter turn east: 90 degrees from every point of that circle
-        Assert.Null(SatelliteOrbitRule.NextPass(farEast, u, v, 0, 15_000, Earth, Low, Mask));
+        Assert.Null(SkyTrack.Circling(farEast, u, v, 15_000, Earth, Low, Mask));
+    }
+
+    // ---- The planet turns (Radio 0.235.0, SPL1 and SPL2 in docs/development/satellite-planner.md) ----
+
+    const int Day = 60_000;
+
+    [Fact]
+    public void EachLapItsTrackMovesWestByTheShareOfADay()
+    {
+        // Launched north over a place on the equator: a lap later it crosses the equator again, 360 x lap / day further west.
+        var silo = new Vec3(0, 0, 1);
+        var (u, v) = SatelliteOrbitRule.Plane(silo, 0);
+        foreach (int lap in new[] { 3_750, 7_500, 15_000, 30_000 })
+        {
+            Vec3 crossing = SatelliteOrbitRule.Direction(u, v, 2 * Math.PI, SatelliteOrbitRule.TurnRadians(lap, Day));
+            Assert.Equal(360.0 * lap / Day, crossing.AngleTo(silo) * 180 / Math.PI, 6);
+            Assert.True(crossing.Dot(SatelliteOrbitRule.East(silo)) < 0, "west of the silo");
+            Assert.Equal(0, crossing.Y, 9);
+        }
+    }
+
+    [Fact]
+    public void WhenTheTurningBeginsItStandsWhereAStillPlanetHadIt()
+    {
+        var silo = new Vec3(0.3, 0.8, -0.5).Normalized;
+        var (u, v) = SatelliteOrbitRule.Plane(silo, 1.1);
+        Vec3 still = SatelliteOrbitRule.Direction(u, v, 0.9);
+        Assert.True(SatelliteOrbitRule.Direction(u, v, 0.9, 0).AngleTo(still) < 1e-12);
+        // A whole day on, the planet is back where it was.
+        Assert.True(SatelliteOrbitRule.Direction(u, v, 0.9, SatelliteOrbitRule.TurnRadians(Day, Day)).AngleTo(still) < 1e-9);
+    }
+
+    [Fact]
+    public void TurningMovesPointsEastAndKeepsTheirLatitude()
+    {
+        var p = new Vec3(0.6, 0.5, 0.62).Normalized;
+        Vec3 turned = SatelliteOrbitRule.Turn(p, 0.01);
+        Assert.Equal(p.Y, turned.Y, 12);
+        Assert.True((turned + p * -1).Dot(SatelliteOrbitRule.East(p)) > 0);
+    }
+
+    [Fact]
+    public void EveryLapTheSettingsOfferRepeatsEachDay()
+    {
+        foreach (int minutes in new[] { 90, 180, 360, 720 })
+            Assert.Equal(Day, SkyTrack.PeriodTicks(minutes * 2_500 / 60, Day));
+        // A lap that does not divide a day repeats after the days and laps first agree, or, past ten days, after the laps nearest a day.
+        Assert.Equal(2 * Day, SkyTrack.PeriodTicks(Day * 2 / 3, Day));
+        Assert.Equal(16 * 3_749, SkyTrack.PeriodTicks(3_749, Day));
     }
 
     [Fact]

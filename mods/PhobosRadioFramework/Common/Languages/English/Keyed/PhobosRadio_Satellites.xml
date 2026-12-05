@@ -2,7 +2,7 @@
 <LanguageData>
   <!-- Satellites (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md). -->
   <PhobosRadioSat_LaunchLabel>Launch satellite</PhobosRadioSat_LaunchLabel>
-  <PhobosRadioSat_LaunchDesc>Put the loaded satellite in orbit. It rises straight over this place and circles the planet heading a random way, coming back over the same places every lap. A geostationary one climbs on to a fixed place over the equator instead, as far east or west as this silo, and stays there.</PhobosRadioSat_LaunchDesc>
+  <PhobosRadioSat_LaunchDesc>Put the loaded satellite in orbit. It rises straight over this place and circles the planet heading a random way. The planet turns under it, so its path over the ground moves west each lap and comes back to the same path each day. A geostationary one climbs on to a fixed place over the equator instead, as far east or west as this silo, and stays there.</PhobosRadioSat_LaunchDesc>
   <PhobosRadioSat_NoMap>The silo is not standing anywhere.</PhobosRadioSat_NoMap>
   <PhobosRadioSat_NotOnGround>A satellite must be launched from the ground.</PhobosRadioSat_NotOnGround>
   <PhobosRadioSat_NotLoaded>No satellite is loaded. Colonists load one when one is in stock.</PhobosRadioSat_NotLoaded>
@@ -10,7 +10,7 @@
   <PhobosRadioSat_Roofed>The silo needs open sky: something roofs it over.</PhobosRadioSat_Roofed>
   <PhobosRadioSat_CallSign>DO-{NUMBER}</PhobosRadioSat_CallSign>
   <PhobosRadioSat_LaunchedLabel>{CALL} in orbit</PhobosRadioSat_LaunchedLabel>
-  <PhobosRadioSat_Launched>The satellite {CALL} is in orbit. It comes over the same places every lap; select it on the world map to see when it next passes over your homes. If it passes calls on, two stations it is over can talk through it, and satellites in sight of each other pass calls on. If it carries mail, a station's Mail and data button sends some.</PhobosRadioSat_Launched>
+  <PhobosRadioSat_Launched>The satellite {CALL} is in orbit. Its path over the ground moves west each lap as the planet turns, and repeats each day; select it on the world map to see when it next passes over your homes. If it passes calls on, two stations it is over can talk through it, and satellites in sight of each other pass calls on. If it carries mail, a station's Mail and data button sends some.</PhobosRadioSat_Launched>
   <PhobosRadioSat_LaunchedGeo>The satellite {CALL} is in its place, far out over the equator. It never moves in the sky: wherever it is up, it is up at every hour. Select it on the world map to see which of your homes it stands over, and whom it hears.</PhobosRadioSat_LaunchedGeo>
   <PhobosRadioSat_LaunchedDish>The satellite {CALL} is in its place, far out over the equator, and its great dish is opening. It never moves in the sky: wherever it is up, it is up at every hour, and an ordinary 70 cm hand-held radio reaches it. Select it on the world map to see which of your homes it stands over, and whom it hears.</PhobosRadioSat_LaunchedDish>
   <PhobosRadioSat_DishStuckLabel>{CALL}: dish stuck</PhobosRadioSat_DishStuckLabel>
@@ -27,10 +27,10 @@
   <PhobosRadioSat_NoHomeHeard>Hears no home of yours now. A home needs a powered VHF or UHF station with a good aerial, and the satellite above its horizon.</PhobosRadioSat_NoHomeHeard>
   <PhobosRadioSat_PassNow>Over {HOME} now, for {LEFT} more.</PhobosRadioSat_PassNow>
   <PhobosRadioSat_PassNext>Over {HOME} in {IN}, for {FOR}.</PhobosRadioSat_PassNext>
-  <PhobosRadioSat_PassNever>Never comes over {HOME}: its path runs too far away.</PhobosRadioSat_PassNever>
+  <PhobosRadioSat_PassNever>Never comes over {HOME}: its path runs too far away all day.</PhobosRadioSat_PassNever>
   <PhobosRadio_SectionSatellites>Satellites</PhobosRadio_SectionSatellites>
   <PhobosRadio_SettingSatelliteLap>Time for a satellite to go round the planet</PhobosRadio_SettingSatelliteLap>
-  <PhobosRadio_SettingSatelliteLapDesc>How long each satellite takes for one lap. A real low orbit takes about an hour and a half, so a pass lasts only about ten minutes; the longer laps give passes long enough to use. Changing it moves every satellite along its path at once.</PhobosRadio_SettingSatelliteLapDesc>
+  <PhobosRadio_SettingSatelliteLapDesc>How long each satellite takes for one lap. A real low orbit takes about an hour and a half, so a pass lasts only about ten minutes; the longer laps give passes long enough to use. Whatever the lap, the planet turns once a day under every orbit, so the passes over a place repeat each day. Changing it moves every satellite along its path at once.</PhobosRadio_SettingSatelliteLapDesc>
   <PhobosRadio_SettingSatelliteLap90>1½ hours (real)</PhobosRadio_SettingSatelliteLap90>
   <PhobosRadio_SettingSatelliteLap180>3 hours</PhobosRadio_SettingSatelliteLap180>
   <PhobosRadio_SettingSatelliteLap360>6 hours</PhobosRadio_SettingSatelliteLap360>
@@ -51,6 +51,9 @@
   <PhobosRadioSat_LifeDead>Silent: its battery has failed.</PhobosRadioSat_LifeDead>
   <PhobosRadioSat_LifeRevived>Back from the dead: it works in sunlight only, with no battery at all.</PhobosRadioSat_LifeRevived>
   <PhobosRadioSat_SilentNow>Silent now.</PhobosRadioSat_SilentNow>
+  <!-- The one letter after a save with satellites from before Radio 0.235.0 loads: the planet now turns under their orbits. -->
+  <PhobosRadioSat_TurningLabel>Satellite tracks now drift</PhobosRadioSat_TurningLabel>
+  <PhobosRadioSat_Turning>The planet turns under your satellites' orbits now, as a real planet does. Each lap, a satellite's path over the ground moves west, and it comes back to the same path a day later.\n\nSo a place that saw a satellite every lap now sees it a few times a day, at times that change through the day, and a place it never passed may now see it. Your satellites are where they were; their paths begin to move from now. The passes window shows when each comes over next, and how much each pass and each day carries.</PhobosRadioSat_Turning>
   <PhobosRadioSat_DiedLabel>{CALL} silent</PhobosRadioSat_DiedLabel>
   <PhobosRadioSat_Died>The satellite {CALL} has gone silent: its worn battery has failed, and nothing is heard from it now. Satellites have come back from this before, years later, but do not count on it.</PhobosRadioSat_Died>
   <PhobosRadioSat_RevivedLabel>{CALL} is back</PhobosRadioSat_RevivedLabel>

@@ -16,16 +16,16 @@ public readonly record struct Vec3(double X, double Y, double Z)
     public double AngleTo(Vec3 o) => Math.Acos(Math.Clamp(Normalized.Dot(o.Normalized), -1.0, 1.0));
 }
 
-/// <summary>When a satellite stands over a place, as the next pass finds it: ticks from now until it rises, and how long it stays up.</summary>
-public readonly record struct SatellitePass(int StartsInTicks, int LastsTicks)
-{
-    public bool Now => StartsInTicks == 0;
-}
-
 /// <summary>
 /// A satellite circling a great circle of the planet (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md, step 2). Game-free.
-/// The planet does not turn under it (as the game's world does not), so its path over the ground never changes: a place far from that
-/// path never sees it. Its place is worked out from the clock, never stepped tick by tick.
+/// Its place is worked out from the clock, never stepped tick by tick.
+/// <para>
+/// Radio 0.235.0 (SPL1 in docs/development/satellite-planner.md, the owner's card of 6 Dec 2026, "The planet turns"): the planet turns under
+/// the orbit once a day, eastward, so its track over the ground moves west by 360° × (lap ÷ day) each lap and repeats each day. The game's globe
+/// never turns on screen (the sun goes round it), so the turning is the orbit's: its circle turns the other way about the planet's axis by the
+/// time since the turning began. A geostationary satellite's lap is a day, so it keeps its place (SPL2). The orbit's own slow swing (the Earth's
+/// bulge turns its plane) is left out [A].
+/// </para>
 /// </summary>
 public static class SatelliteOrbitRule
 {
@@ -38,9 +38,7 @@ public static class SatelliteOrbitRule
     public static (Vec3 U, Vec3 V) Plane(Vec3 over, double headingRadians)
     {
         Vec3 p = over.Normalized;
-        Vec3 east = Axis.Cross(p);
-        if (east.Length < 1e-9) east = new Vec3(1, 0, 0).Cross(p);
-        east = east.Normalized;
+        Vec3 east = East(p);
         Vec3 north = p.Cross(east).Normalized;
         return (p, (north * Math.Cos(headingRadians) + east * Math.Sin(headingRadians)).Normalized);
     }
@@ -49,32 +47,27 @@ public static class SatelliteOrbitRule
     public static double Phase(long ticksSinceLaunch, int lapTicks) =>
         lapTicks <= 0 ? 0.0 : 2.0 * Math.PI * (((ticksSinceLaunch % lapTicks) + lapTicks) % lapTicks) / lapTicks;
 
-    /// <summary>The direction from the planet's centre to the satellite at this phase.</summary>
+    /// <summary>The direction from the planet's centre to the satellite at this phase, as if the planet stood still.</summary>
     public static Vec3 Direction(Vec3 u, Vec3 v, double phaseRadians) => (u * Math.Cos(phaseRadians) + v * Math.Sin(phaseRadians)).Normalized;
 
     /// <summary>
-    /// The next pass over a ground place: now (StartsInTicks 0, LastsTicks what is left), or the next within one lap, or null when the
-    /// satellite never stands the minimum elevation over it. One lap is sampled <paramref name="samples"/> times.
+    /// The same over the turning ground (Radio 0.235.0): the planet has turned this far eastward since the turning began, so the satellite stands
+    /// that far west of where a still planet would have it.
     /// </summary>
-    public static SatellitePass? NextPass(Vec3 place, Vec3 u, Vec3 v, double phaseNow, int lapTicks, double planetRadiusMetres, double heightMetres,
-        double minElevationRadians, int samples = 360)
+    public static Vec3 Direction(Vec3 u, Vec3 v, double phaseRadians, double turnedRadians) => Turn(Direction(u, v, phaseRadians), -turnedRadians);
+
+    /// <summary>How far the planet has turned in so many ticks, in radians, once a day.</summary>
+    public static double TurnRadians(double ticks, int dayTicks) => dayTicks <= 0 ? 0.0 : 2.0 * Math.PI * ticks / dayTicks;
+
+    /// <summary>A point turned eastward about the planet's axis by an angle: a point on the ground after the planet has turned that far.</summary>
+    public static Vec3 Turn(Vec3 p, double radians)
     {
-        if (lapTicks <= 0 || samples <= 0) return null;
-        double step = 2.0 * Math.PI / samples;
-        bool Up(int k) => OrbitRule.Reaches(place.AngleTo(Direction(u, v, phaseNow + k * step)), planetRadiusMetres, heightMetres, minElevationRadians);
-        int start = -1;
-        for (int k = 0; k <= samples; k++)
-        {
-            if (!Up(k)) continue;
-            start = k;
-            break;
-        }
-        if (start < 0) return null;
-        int end = start;
-        while (end - start < samples && Up(end + 1)) end++;
-        int ticksPerSample = Math.Max(1, lapTicks / samples);
-        return new SatellitePass(start * ticksPerSample, (end - start + 1) * ticksPerSample);
+        double c = Math.Cos(radians), s = Math.Sin(radians);
+        return new Vec3(p.X * c + p.Z * s, p.Y, p.Z * c - p.X * s);
     }
+
+    /// <summary>The way east at a point on the ground (the way the planet turns it), as <see cref="Plane"/> reckons it.</summary>
+    public static Vec3 East(Vec3 p) => Axis.Cross(p.Normalized) is var east && east.Length > 1e-9 ? east.Normalized : new Vec3(1, 0, 0).Cross(p.Normalized).Normalized;
 
     /// <summary>
     /// The straight-line distance between two things above the planet (radii from its centre, an angle apart), or null when the line

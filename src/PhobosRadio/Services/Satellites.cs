@@ -95,6 +95,11 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     public const int LookTicks = 250;
     Vector3 u, v;
     long launchedTick;
+    /// <summary>
+    /// When the planet began turning under its orbit, in absolute ticks (Radio 0.235.0, SPL1 and SPL4): its launch; for one launched before that
+    /// version, the moment the save was first loaded with it, so each stands where it was and its track moves from then.
+    /// </summary>
+    long turnFromTick = -1;
     string call = "";
     readonly List<PlanetTile> scratch = new();
     string? passCache;
@@ -153,10 +158,16 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         {
             // Radio 0.106.0: a geostationary satellite stays over the same point of the equator.
             if (Geostationary) return u;
-            double phase = SatelliteOrbitRule.Phase(Find.TickManager.TicksAbs - launchedTick, Satellites.LapTicks);
-            Vec3 d = SatelliteOrbitRule.Direction(ToVec(u), ToVec(v), phase);
-            return new Vector3((float)d.X, (float)d.Y, (float)d.Z);
+            return DirectionAt(Find.TickManager.TicksAbs);
         }
+    }
+
+    /// <summary>Where a circling satellite stands at a moment, in absolute ticks, over the turning ground (Radio 0.235.0).</summary>
+    public Vector3 DirectionAt(long ticksAbs)
+    {
+        double phase = SatelliteOrbitRule.Phase(ticksAbs - launchedTick, Satellites.LapTicks);
+        Vec3 d = SatelliteOrbitRule.Direction(ToVec(u), ToVec(v), phase, SatelliteOrbitRule.TurnRadians(ticksAbs - turnFromTick, GenDate.TicksPerDay));
+        return new Vector3((float)d.X, (float)d.Y, (float)d.Z);
     }
 
     /// <summary>Sets its orbit: straight over the launch tile now, heading the given way.</summary>
@@ -170,6 +181,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         // Geostationary: over the equator at the silo's longitude (straight over the silo's meridian).
         if (Geostationary) u = new Vector3(over.x, 0f, over.z).sqrMagnitude > 1e-6f ? new Vector3(over.x, 0f, over.z).normalized : Vector3.right;
         launchedTick = Find.TickManager.TicksAbs;
+        turnFromTick = launchedTick;
         call = callSign;
         Tile = from;
     }
@@ -180,6 +192,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     {
         base.Tick();
         if ((Find.TickManager.TicksGame + ID) % LookTicks != 0) return;
+        if (Satellites.TurningLetterOwed) Satellites.SendTurningLetter();
         if (RadioMod.Settings.satellitesAge) Age();
         if (DishStuck && (Find.TickManager.TicksAbs >= dishOpensTick || !RadioMod.Settings.satellitesAge)) OpenDish();
         // Walk to the surface tile beneath it: a few degrees each look, so a short walk.
@@ -294,6 +307,13 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         Scribe_Values.Look(ref u, "PhobosSatU");
         Scribe_Values.Look(ref v, "PhobosSatV");
         Scribe_Values.Look(ref launchedTick, "PhobosSatLaunched");
+        Scribe_Values.Look(ref turnFromTick, "PhobosSatTurnFrom", -1L);
+        // Radio 0.235.0 (SPL4): one from before the planet turned starts turning now, where it stands; a letter says so once.
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && turnFromTick < 0)
+        {
+            turnFromTick = Find.TickManager.TicksAbs;
+            if (!Geostationary) Satellites.TurningLetterOwed = true;
+        }
         Scribe_Values.Look(ref call, "PhobosSatCall", "");
         Scribe_Defs.Look(ref payloadDef, "PhobosSatPayload");
         Scribe_Values.Look(ref battery, "PhobosSatBattery", 1f);
@@ -318,6 +338,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     internal Vec3 U => ToVec(u);
     internal Vec3 V => ToVec(v);
     internal long LaunchedTick => launchedTick;
+    /// <summary>When the planet began turning under it, as its own clock counts (ticks since its launch).</summary>
+    internal double TurnFrom => turnFromTick - launchedTick;
     static Vec3 ToVec(Vector3 a) => new(a.x, a.y, a.z);
     static Vector3 ToUnity(Vec3 a) => new((float)a.X, (float)a.Y, (float)a.Z);
 }
@@ -366,6 +388,17 @@ public static class Satellites
                 bands.AddRange(radio.bands.Where(band => !bands.Contains(band)));
         return bands;
     });
+
+    /// <summary>Whether satellites from before the planet turned were loaded, and the letter that says so is still to come (Radio 0.235.0, SPL4).</summary>
+    internal static bool TurningLetterOwed;
+
+    /// <summary>Tells once that tracks now drift, after a save with satellites from before Radio 0.235.0 is loaded.</summary>
+    internal static void SendTurningLetter()
+    {
+        TurningLetterOwed = false;
+        Find.LetterStack.ReceiveLetter("PhobosRadioSat_TurningLabel".Translate(), "PhobosRadioSat_Turning".Translate(), LetterDefOf.NeutralEvent);
+        Seen.Note("radio.satellite-turning", null);
+    }
 
     /// <summary>The lap presets the settings offer, in in-game minutes: a real low orbit, then longer laps for play (Radio 0.102.0).</summary>
     public static readonly int[] LapPresetMinutes = { 90, 180, 360, 720 };
@@ -425,8 +458,7 @@ public static class Satellites
     public static string PassText(WorldObject_PhobosSatellite sat)
     {
         var rules = RadioRulesDef.Current;
-        double phase = SatelliteOrbitRule.Phase(Find.TickManager.TicksAbs - sat.LaunchedTick, LapTicks);
-        double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
+        double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad, clock = SatelliteSky.Clock(sat);
         var lines = new List<string>();
         foreach (Map map in Find.Maps)
         {
@@ -440,13 +472,17 @@ public static class Satellites
                     .Translate(here).Resolve());
                 continue;
             }
-            SatellitePass? pass = SatelliteOrbitRule.NextPass(new Vec3(c.x, c.y, c.z), sat.U, sat.V, phase, LapTicks,
-                rules.orbitPlanetRadiusMetres, sat.HeightMetres, mask);
+            // Radio 0.235.0: from the day's passes kept for this place, which differ now the planet turns.
             NamedArgument home = map.Parent.LabelCap.Named("HOME");
-            lines.Add(pass is not { } p ? "PhobosRadioSat_PassNever".Translate(home).Resolve()
-                : p.Now ? "PhobosRadioSat_PassNow".Translate(home, p.LastsTicks.ToStringTicksToPeriod().Named("LEFT")).Resolve()
-                : "PhobosRadioSat_PassNext".Translate(home, p.StartsInTicks.ToStringTicksToPeriod().Named("IN"),
-                    p.LastsTicks.ToStringTicksToPeriod().Named("FOR")).Resolve());
+            if (SatelliteSky.Track(sat, map.Tile) is not { } track)
+            {
+                lines.Add("PhobosRadioSat_PassNever".Translate(home).Resolve());
+                continue;
+            }
+            (double rises, double sets) = track.PassAt(clock);
+            lines.Add(rises <= clock ? "PhobosRadioSat_PassNow".Translate(home, ((int)(sets - clock)).ToStringTicksToPeriod().Named("LEFT")).Resolve()
+                : "PhobosRadioSat_PassNext".Translate(home, ((int)(rises - clock)).ToStringTicksToPeriod().Named("IN"),
+                    ((int)(sets - rises)).ToStringTicksToPeriod().Named("FOR")).Resolve());
         }
         return lines.Count == 0 ? "PhobosRadioSat_NoHomes".Translate().Resolve() : string.Join("\n", lines);
     }

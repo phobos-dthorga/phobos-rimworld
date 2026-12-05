@@ -1,6 +1,7 @@
 # A satellite planner: when to launch, and what the colony needs (6 Dec 2026)
 
-**Status (6 Dec 2026):** research and record only: nothing here is built. Each slice waits for the owner's word. The planner's map
+**Status (6 Dec 2026):** **SPL1 to SPL4 are built** (Radio 0.235.0, test row 1955, the owner's go of 6 Dec 2026 for the whole round); the
+rest is research and record only. Each later slice comes in the round's order. The planner's map
 leans on the world map kit in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"I would like to make a planner of some kind for the satellite viewer so that the player can have an easier
@@ -39,10 +40,10 @@ Each card as put: the chosen option first, then the others.
 
 | Row | What | Notes |
 | --- | --- | --- |
-| SPL1 | **The ground turns under each orbit** | Each lap, the track moves west by 360° × (lap ÷ day): 22.5° for a 90-minute lap, 90° for a 360-minute lap (the default). Since every lap setting divides a day, **a track repeats exactly each day**. In `SatelliteOrbitRule` (game-free, with tests): the orbit's two axes turn the other way about the planet's axis by the time since launch. A real orbit also slowly swings (the Earth's bulge turns its plane); that is left out, a labelled simplification [A] |
-| SPL2 | **A geostationary satellite stays put** | Its lap is a day, so it already turns with the ground; nothing changes for it |
-| SPL3 | **A day's passes, kept** | With the planet turning, each lap's pass over a place differs, but each day repeats. So a day's passes for each satellite and place are worked out once, kept, and read for every later day; rebuilt only when a satellite is launched, dies or revives, a place is added, or the lap setting changes |
-| SPL4 | **Satellites already in a save** | Their orbit's turning starts from the moment the new version loads [A], so each is where it was, and its track begins to move from then. A letter explains once: tracks now drift, and the planner shows what each covers |
+| SPL1 | **The ground turns under each orbit** | Each lap, the track moves west by 360° × (lap ÷ day): 22.5° for a 90-minute lap, 90° for a 360-minute lap (the default). Since every lap setting divides a day, **a track repeats exactly each day**. In `SatelliteOrbitRule` (game-free, with tests): the orbit's two axes turn the other way about the planet's axis by the time since launch. A real orbit also slowly swings (the Earth's bulge turns its plane); that is left out, a labelled simplification [A] **Built (Radio 0.235.0)**: `SatelliteOrbitRule.Turn`, `TurnRadians` and a `Direction` over the turning ground; the satellite's place on the world map, the bearing a mount waits at, and every pass read the turned orbit. The planet turns eastward about +Y once a day (`GenDate.TicksPerDay`), so a track moves west; tested: 22.5° a lap on the 90-minute lap, and on each of the four. A lap that did not divide a day would repeat when laps and days first agree, or past ten days after the whole laps nearest a day [A]; no setting offers one. |
+| SPL2 | **A geostationary satellite stays put** | Its lap is a day, so it already turns with the ground; nothing changes for it **Built**: a geostationary satellite's place is its fixed point, untouched; its track is `SkyTrack.Fixed` as before. |
+| SPL3 | **A day's passes, kept** | With the planet turning, each lap's pass over a place differs, but each day repeats. So a day's passes for each satellite and place are worked out once, kept, and read for every later day; rebuilt only when a satellite is launched, dies or revives, a place is added, or the lap setting changes **Built (Radio 0.235.0)**: `SkyTrack` finds a day's passes when made (360 looks a lap through the day, each edge narrowed by halving 40 times, each top by a golden-section search) and `SatelliteSky.Track` keeps each satellite's track over each place a day, keyed by satellite, tile and lap, so a new satellite, place or lap is found afresh. What is kept is the way alone, so a death or revival needs nothing found again (the figures follow the link as before). `SkyFigures` sums each pass once, gives a day's total, and finishes long mail by whole days. The passes window shows the card's own pass (its highest, what it carries) and a day's sum; it orders by a day's take. A pass shorter than a look (about 15 s on the 90-minute lap) may be missed [A]. With no day given, the track is the closed form of before, so every figure of the still planet is unchanged (the 935 rule tests). |
+| SPL4 | **Satellites already in a save** | Their orbit's turning starts from the moment the new version loads [A], so each is where it was, and its track begins to move from then. A letter explains once: tracks now drift, and the planner shows what each covers **Built (Radio 0.235.0)**: a saved turn start (`PhobosSatTurnFrom`), the launch for a new satellite; one loaded without it starts turning at that load, where it stands, and one letter ("Satellite tracks now drift") says so after the load. |
 
 ## The planner (SPL5 to SPL13)
 
@@ -76,12 +77,16 @@ player owns is lost or harmed, so no setting [A]; the letter (SPL4) and the plan
 
 ## Cost
 
-- **A day's passes** (SPL3): one lap sampled 360 times (as `NextPass` does today) for each lap of the day, for each satellite and place:
+- **A day's passes** (SPL3): one lap sampled 360 times (as `NextPass` did; it is gone, Radio 0.235.0) for each lap of the day, for each satellite and place:
   16 laps × 360 = 5,760 samples a pair for 90-minute laps, 4 × 360 for the default. Worked out when first asked and kept; for a large
   fleet the work is spread over ticks [A]. Never per tick.
 - **The planner** draws only while open; tracks on the globe only while its globe page is shown.
 - **Launch windows** (SPL9) are searched when asked, over one day's launch times at a coarse step, then refined [authored].
 - **Owed before building**: a `python scripts/perf.py` recording with the planner open over a fleet (ask the owner first).
+- **The turning planet as built** (Radio 0.235.0): reasoned, not recorded. A turning track costs 5,760 looks on the 90-minute lap and 1,440 on
+  the default, four sines and cosines each, and about 30 more for each pass's rising, setting and top: under a millisecond a pair, once a day
+  for each satellite and place asked about. Every other read is a short walk through a few kept passes. **perf recording owed, before and
+  after**, with a fleet over several homes (ask the owner first).
 
 ## An order of slices [A]
 

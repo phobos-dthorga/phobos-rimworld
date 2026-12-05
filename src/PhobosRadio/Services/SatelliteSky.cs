@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
+using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -54,16 +55,28 @@ public static class SatelliteSky
     /// <summary>The tick now as the satellite's own clock counts it: since its launch.</summary>
     public static double Clock(WorldObject_PhobosSatellite satellite) => Find.TickManager.TicksAbs - satellite.LaunchedTick;
 
+    /// <summary>
+    /// Each satellite's way across each place's sky, kept (Radio 0.235.0, SPL3): with the planet turning, a day's passes are found once and read for
+    /// every later day. A new satellite or place is a new key, and so is a new lap; what is kept is the way alone, so a satellite that dies or
+    /// comes back needs none found again. Kept a day, so one gone from orbit or a place left behind falls out.
+    /// </summary>
+    static readonly TickCache<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile, int Lap), SkyTrack?> tracks = new(GenDate.TicksPerDay, 1024);
+
     /// <summary>The satellite's way across the sky of a tile, or null when it never stands high enough there (or the tile is not on the ground).</summary>
     public static SkyTrack? Track(WorldObject_PhobosSatellite satellite, PlanetTile tile)
     {
         if (!tile.Valid || !WorldPlaces.OnSurface(tile)) return null;
-        var rules = RadioRulesDef.Current;
-        double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
-        Vector3 c = Find.WorldGrid.GetTileCenter(tile).normalized;
-        return satellite.Geostationary
-            ? SkyTrack.Fixed(Vector3.Angle(c, satellite.Direction) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, satellite.HeightMetres, mask)
-            : SkyTrack.Circling(new Vec3(c.x, c.y, c.z), satellite.U, satellite.V, Satellites.LapTicks, rules.orbitPlanetRadiusMetres, satellite.HeightMetres, mask);
+        return tracks.Get((satellite, tile, Satellites.LapTicks), static key =>
+        {
+            var rules = RadioRulesDef.Current;
+            double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
+            Vector3 c = Find.WorldGrid.GetTileCenter(key.Tile).normalized;
+            WorldObject_PhobosSatellite satellite = key.Satellite;
+            return satellite.Geostationary
+                ? SkyTrack.Fixed(Vector3.Angle(c, satellite.Direction) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, satellite.HeightMetres, mask)
+                : SkyTrack.Circling(new Vec3(c.x, c.y, c.z), satellite.U, satellite.V, key.Lap, rules.orbitPlanetRadiusMetres, satellite.HeightMetres, mask,
+                    GenDate.TicksPerDay, satellite.TurnFrom);
+        });
     }
 
     /// <summary>What it can carry over a home, by the home's best powered antenna with that station's channels all free (Radio 0.150.0); null when it never
