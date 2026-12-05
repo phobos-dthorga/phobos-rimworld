@@ -197,7 +197,7 @@ public class Window_SatellitePasses : KitPanel
         if (card.OnBy != null) note = card.OnBy;
         if (card.AlongGround) note += " " + "PhobosRadioSky_LooksAlong".Translate().Resolve();
         float top = rect.y + (at + 1) / 2 * (High + Gap) + 2f;
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, new Color(0.74f, 0.77f, 0.79f))) Widgets.Label(new Rect(rect.x, top, rect.width, rect.yMax - top), note);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, KitColours.Quiet)) Widgets.Label(new Rect(rect.x, top, rect.width, rect.yMax - top), note);
     }
 }
 

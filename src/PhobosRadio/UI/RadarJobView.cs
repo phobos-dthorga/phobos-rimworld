@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -77,7 +78,7 @@ public static class RadarBandsView
         List<WorldObject_PhobosRadarSite> here = MapComponent_PhobosRadar.For(home).OverHorizonPictures.Where(static picture => picture.Reaches).Select(static picture => picture.Receiver).ToList();
         if (here.Count == 0) return y;
         SkyPage? page = RadarBands.Of(home);
-        y = PhobosRows.SectionBar(y + 2f, width, RadioLogIcons.Reach, "PhobosRadarBands_Title".Translate(),
+        y = KitRows.SectionBar(y + 2f, width, RadioLogIcons.Reach, "PhobosRadarBands_Title".Translate(),
             page == null ? null : "PhobosRadarBands_Count".Translate(page.Places.Count(static place => SkyOpeningRule.Best(place.Openings) >= 0).Named("OPEN"), page.Places.Count.Named("ALL")));
         foreach (WorldObject_PhobosRadarSite radar in here) y = Radar(radar, width, y);
         if (page == null) return y + 4f;
@@ -111,7 +112,7 @@ public static class RadarBandsView
             float height = Mathf.Max(28f, Text.CalcHeight(text, width - 52f) + 6f);
             var strip = new Rect(0f, y, width, height);
             Widgets.DrawBoxSolid(strip, new Color(Sky.r, Sky.g, Sky.b, 0.10f));
-            PhobosRows.Edge(strip, Sky);
+            KitRows.Edge(strip, Sky);
             Widgets.Label(new Rect(10f, y, width - 52f, height), text);
             RadarJobView.Small(new Rect(width - 32f, y + (height - 26f) / 2f, 26f, 26f), radar);
             return y + height + 4f;

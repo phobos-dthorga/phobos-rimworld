@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using RimWorld;
 using Vehicles;
 using Verse;
@@ -156,7 +157,7 @@ public sealed class CompPhobosTrailer : VehicleComp, VehiclePipes.IHost
 
     public override string? CompInspectStringExtra()
     {
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             if (TowedBy is { } hitch) return "PhobosHitch_InspectTowedBy".Translate(hitch.Vehicle.LabelShort.Named("TRACTOR")).Resolve();
@@ -164,7 +165,7 @@ public sealed class CompPhobosTrailer : VehicleComp, VehiclePipes.IHost
             // Framework 0.182.0: the coupling it is towed by, when it names one.
             return Couplings.TowedLine(Vehicle);
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     const string GuardKey = "A trailer's line";

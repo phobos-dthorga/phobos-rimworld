@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -1436,7 +1437,7 @@ public sealed class CompPhobosCamp : VehicleComp, IThingHolder, IVehicleLookSwit
 
     public override string? CompInspectStringExtra()
     {
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             return order switch
@@ -1446,7 +1447,7 @@ public sealed class CompPhobosCamp : VehicleComp, IThingHolder, IVehicleLookSwit
                 _ => IsPitched ? "PhobosCamp_InspectPitched".Translate().Resolve() : null,
             };
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     const string GuardKey = "A vehicle's camp line";

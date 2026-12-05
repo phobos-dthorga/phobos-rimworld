@@ -91,7 +91,7 @@ public class Window_PhobosPowerLines : KitPanel
 
     static float Section(float y, float width, string key, int count, string? none)
     {
-        y = PhobosRows.SectionBar(y, width, LineTextures.Window, key.Translate(), count.ToString());
+        y = KitRows.SectionBar(y, width, LineTextures.Window, key.Translate(), count.ToString());
         return count > 0 || none == null ? y : y + KitText.Empty(new Rect(4f, y, width - 8f, RowHeight), none.Translate());
     }
 
@@ -118,7 +118,7 @@ public class Window_PhobosPowerLines : KitPanel
     {
         var row = new Rect(0f, y, width, height);
         Widgets.DrawBoxSolid(row, new Color(1f, 1f, 1f, 0.03f));
-        PhobosRows.Edge(row, edge);
+        KitRows.Edge(row, edge);
         return row;
     }
 
@@ -179,11 +179,11 @@ public class Window_PhobosPowerLines : KitPanel
         Words(12f, y, width - 180f, 32f, title, new Color(1f, 0.85f, 0.5f));
         string state = (!run.Built ? "PhobosLine_RunPlanned" : run.Fallen > 0 ? "PhobosLine_RunFallen" : run.TakeDown ? "PhobosLine_RunLeaving" : carries ? "PhobosLine_RunCarries" : "PhobosLine_RunIdle")
             .Translate(run.Fallen.Named("COUNT")).Resolve();
-        PhobosRows.Pill(Mathf.Min(width - 170f, 20f + Text.CalcSize(title).x), y + (32f - PhobosRows.PillHeight) / 2f, state, colour);
+        KitRows.Pill(Mathf.Min(width - 170f, 20f + Text.CalcSize(title).x), y + (32f - KitRows.PillHeight) / 2f, state, colour);
         float at = y + 36f, x = 8f, wide = (width - 16f - 2f * ButtonWidth - 6f - 3f * Gap - 8f) / 3f;
         void Tile(string label, string value, string? tip = null, Color? ink = null)
         {
-            PhobosRows.Tile(new Rect(x, at, wide, TileHeight), label, value, ink ?? Color.white, tip);
+            KitRows.Tile(new Rect(x, at, wide, TileHeight), label, value, ink ?? Color.white, tip);
             x += wide + Gap;
         }
         Tile("PhobosLine_TileWire".Translate(), "PhobosLine_TileWireValue".Translate(run.Spans.Count.Named("TILES"), run.First.wire!.label.Named("WIRE")).Resolve(),
@@ -228,11 +228,11 @@ public class Window_PhobosPowerLines : KitPanel
         Words(12f, y, width - 220f, 32f, title, new Color(1f, 0.85f, 0.5f));
         string state = !contract.Started ? "PhobosLine_ContractWaits".Translate().Resolve() : contract.Dark ? "PhobosLine_ContractDark".Translate((now - contract.darkTick).ToStringTicksToPeriod().Named("TIME")).Resolve()
             : contract.endsTick >= 0 ? "PhobosLine_ContractEnds".Translate((contract.endsTick - now).ToStringTicksToPeriod().Named("TIME")).Resolve() : "PhobosLine_ContractRuns".Translate().Resolve();
-        PhobosRows.Pill(Mathf.Min(width - 210f, 20f + Text.CalcSize(title).x), y + (32f - PhobosRows.PillHeight) / 2f, state, colour);
+        KitRows.Pill(Mathf.Min(width - 210f, 20f + Text.CalcSize(title).x), y + (32f - KitRows.PillHeight) / 2f, state, colour);
         float at = y + 36f, x = 8f, wide = (width - 16f - 2f * ButtonWidth - 6f - 3f * Gap - 8f) / 3f;
         void Tile(string label, string value, string tip)
         {
-            PhobosRows.Tile(new Rect(x, at, wide, TileHeight), label, value, Color.white, tip);
+            KitRows.Tile(new Rect(x, at, wide, TileHeight), label, value, Color.white, tip);
             x += wide + Gap;
         }
         Tile("PhobosLine_TileGets".Translate(), LineText.Watts(contract.gets), "PhobosLine_TileGetsTip".Translate(LineText.Watts(contract.watts).Named("AGREED")).Resolve());

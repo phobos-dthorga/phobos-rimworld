@@ -22,7 +22,7 @@ public sealed class Window_PriceList : KitPanel
 {
     const int ReadTicks = 250;
     const float NameWide = 250f, TownWide = 122f, RowHigh = 34f, HeadHigh = 78f;
-    static readonly Color Soft = new(0.74f, 0.77f, 0.79f), RowFill = new(1f, 1f, 1f, 0.03f);
+    static readonly Color Soft = KitColours.Quiet, RowFill = new(1f, 1f, 1f, 0.03f);
 
     /// <summary>The name of the list of things compared, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="PriceRow"/>.</summary>
     public const string ThingsList = "PhobosRadio.Prices.Things";
@@ -120,7 +120,7 @@ public sealed class Window_PriceList : KitPanel
         {
             float wide;
             using (new TextBlock(GameFont.Tiny)) wide = Mathf.Max(130f, Text.CalcSize(label).x + 24f);
-            if (PhobosRows.Toggle(new Rect(x, y, wide, 26f), label, buying == which, tip))
+            if (KitRows.Toggle(new Rect(x, y, wide, 26f), label, buying == which, tip))
             {
                 buying = which;
                 readTick = -99999;

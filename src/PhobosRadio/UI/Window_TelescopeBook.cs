@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -76,7 +77,7 @@ public partial class Window_Telescope
 
     void OddSide(Rect rect)
     {
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabOdd".Translate());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabOdd".Translate());
         TelescopeRulesDef rules = TelescopeRulesDef.Current;
         OddMessage message = TelescopeSky.Message;
         switch (OddSignal.Stage)
@@ -88,7 +89,7 @@ public partial class Window_Telescope
                 bool sure = OddSignal.Stage == OddStage.Sure;
                 int all = sure ? rules.oddReadTapes : rules.oddSureTapes;
                 Say(ref y, rect.width, (sure ? "PhobosRadioTelescopeUi_OddSure" : "PhobosRadioTelescopeUi_OddHeard").Translate());
-                PhobosRows.ThinBar(new Rect(4f, y, rect.width - 8f, 6f), OddSignal.Tapes / (float)Mathf.Max(1, all), Ink);
+                KitRows.ThinBar(new Rect(4f, y, rect.width - 8f, 6f), OddSignal.Tapes / (float)Mathf.Max(1, all), Ink);
                 y += 12f;
                 Say(ref y, rect.width, "PhobosRadioTelescopeUi_OddTapes".Translate(OddSignal.Tapes.Named("DONE"), all.Named("ALL")).Resolve(), Soft, GameFont.Tiny);
                 if (telescope is { } one) UpFacts(ref y, rect.width, one, new SkyJob(TelescopeSubject.Odd));
@@ -152,7 +153,7 @@ public partial class Window_Telescope
 
     void BookSide(Rect rect)
     {
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabBook".Translate(), TelescopeFinds.Book.Count == 0 ? null : TelescopeFinds.Book.Count.ToString());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabBook".Translate(), TelescopeFinds.Book.Count == 0 ? null : TelescopeFinds.Book.Count.ToString());
         Row(ref y, rect.width, "PhobosRadioTelescopeUi_BookTapes".Translate(), TelescopeFinds.Read.ToString());
         Row(ref y, rect.width, "PhobosRadioTelescopeUi_BookGreat".Translate(), TelescopeFinds.Book.Count(static find => find.great).ToString(), tip: "PhobosRadioTelescopeUi_BookGreatTip".Translate());
         y += 6f;
@@ -189,14 +190,14 @@ public partial class Window_Telescope
     void ValleySide(Rect rect)
     {
         if (telescope is not Outpost_PhobosValley valley) return;
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabValley".Translate());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabValley".Translate());
         for (int i = 0; i < valley.Valley.stages.Count; i++)
         {
             ValleyStage stage = valley.Valley.stages[i];
             bool done = i < valley.Works.done, now = i == valley.Works.done;
             Row(ref y, rect.width, (i + 1) + ". " + stage.label.CapitalizeFirst(), done ? "✓" : now && valley.Works.paid ? valley.Works.worked.ToStringPercent() : "", done ? PhobosWidgets.Good : now ? Ink : Soft);
             if (!now) continue;
-            PhobosRows.ThinBar(new Rect(6f, y, rect.width - 12f, 5f), valley.Works.paid ? valley.Works.worked : 0f, Ink);
+            KitRows.ThinBar(new Rect(6f, y, rect.width - 12f, 5f), valley.Works.paid ? valley.Works.worked : 0f, Ink);
             y += 9f;
             Say(ref y, rect.width, valley.Works.paid ? "PhobosRadioTelescopeUi_ValleyWorks".Translate().Resolve()
                 : valley.Lacks is { } lacks ? "PhobosRadioTelescopeUi_ValleyLacks".Translate(lacks.Named("MISSING")).Resolve()

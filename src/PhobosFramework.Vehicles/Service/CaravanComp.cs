@@ -1,6 +1,7 @@
 using Phobos.Framework.Debug;
 using Phobos.Framework.Dispatches;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Skills;
 using System.Collections.Generic;
@@ -87,10 +88,10 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
 
     public override string? CompInspectStringExtra()
     {
-        // Guarded: the game asks for this every frame while the thing is selected (UiGuard).
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        // Guarded: the game asks for this every frame while the thing is selected (KitGuard).
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try { return InspectLine(); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     const string GuardKey = "A vehicle caravan's line";

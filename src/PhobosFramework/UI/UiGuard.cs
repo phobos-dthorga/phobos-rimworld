@@ -8,6 +8,7 @@ namespace Phobos.Framework.Interface;
 /// The screen guard's first name (Framework 0.94.0). It lives in the UI kit as <see cref="KitGuard"/> since Framework 0.475.0; this name
 /// forwards to it and stays until the next version that raises the first number.
 /// </summary>
+[System.Obsolete("Use Phobos.Framework.Kit.KitGuard, the D'thorga UI kit's name since Framework 0.475.0; this one goes at the next first-number version.")]
 public static class UiGuard
 {
     public const double RestSeconds = KitGuard.RestSeconds;

@@ -77,7 +77,7 @@ public class ITab_PhobosSoil : KitTab
         }
         else
         {
-            PhobosRows.ThinBar(bar, met, met >= 0.95f ? PhobosWidgets.Good : met > 0.05f ? PhobosWidgets.Caution : PhobosWidgets.Off);
+            KitRows.ThinBar(bar, met, met >= 0.95f ? PhobosWidgets.Good : met > 0.05f ? PhobosWidgets.Caution : PhobosWidgets.Off);
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleRight))
                 Widgets.Label(new Rect(row.xMax - FigureWidth, y, FigureWidth - 4f, RowHeight), "PhobosFarming_SoilOutOf".Translate(Plus(share).Named("NOW"), Plus(most).Named("MOST")));
         }
@@ -100,7 +100,7 @@ public class ITab_PhobosSoil : KitTab
         Tile(0, SoilNutrient.Nitrogen, "PhobosFarming_SoilNitrogen");
         Tile(1, SoilNutrient.Phosphorus, "PhobosFarming_SoilPhosphorus");
         Tile(2, SoilNutrient.Potassium, "PhobosFarming_SoilPotassium");
-        PhobosRows.Tile(new Rect(Inset + 3f * (tile + 6f), y, tile, 40f), "PhobosFarming_SoilHumus".Translate(), "PhobosFarming_SoilPerCent".Translate(reading.carbon.ToString("0.0").Named("N")),
+        KitRows.Tile(new Rect(Inset + 3f * (tile + 6f), y, tile, 40f), "PhobosFarming_SoilHumus".Translate(), "PhobosFarming_SoilPerCent".Translate(reading.carbon.ToString("0.0").Named("N")),
             ClayBar, "PhobosFarming_SoilHumusFound".Translate().Resolve());
         y += 48f;
 
@@ -108,7 +108,7 @@ public class ITab_PhobosSoil : KitTab
         {
             float there = reading.Of(nutrient), wants = (float)need.Of(nutrient);
             Color colour = wants <= 0f || there >= wants ? PhobosWidgets.Good : there >= wants * 0.5f ? PhobosWidgets.Caution : PhobosWidgets.Bad;
-            PhobosRows.Tile(new Rect(Inset + i * (tile + 6f), yTile, tile, 40f), key.Translate(), "PhobosFarming_SoilGrams".Translate(there.ToString("0.0").Named("N")), colour,
+            KitRows.Tile(new Rect(Inset + i * (tile + 6f), yTile, tile, 40f), key.Translate(), "PhobosFarming_SoilGrams".Translate(there.ToString("0.0").Named("N")), colour,
                 "PhobosFarming_SoilGramsDesc".Translate(there.ToString("0.0").Named("N"), wants.ToString("0.0").Named("WANTS"), zone.GetPlantDefToGrow().label.Named("CROP")).Resolve());
         }
     }
@@ -140,10 +140,10 @@ public class ITab_PhobosSoil : KitTab
     {
         PhobosWidgets.Section(ref y, Inset, width, "PhobosFarming_SoilCareHeading".Translate().Resolve());
         float third = (width - 12f) / 3f;
-        if (PhobosRows.Switch(new Rect(Inset, y, third, 24f), "PhobosFarming_GizmoFeed".Translate(), soil.feed, "PhobosFarming_GizmoFeedDesc".Translate())) SoilCare.SetFeed(zone, !soil.feed);
-        if (PhobosRows.Switch(new Rect(Inset + third + 6f, y, third, 24f), "PhobosFarming_GizmoLime".Translate(), soil.lime,
+        if (KitRows.Switch(new Rect(Inset, y, third, 24f), "PhobosFarming_GizmoFeed".Translate(), soil.feed, "PhobosFarming_GizmoFeedDesc".Translate())) SoilCare.SetFeed(zone, !soil.feed);
+        if (KitRows.Switch(new Rect(Inset + third + 6f, y, third, 24f), "PhobosFarming_GizmoLime".Translate(), soil.lime,
             "PhobosFarming_GizmoLimeDesc".Translate(SoilCare.RetestDays.Named("DAYS")))) SoilCare.SetLime(zone, !soil.lime);
-        if (PhobosRows.Switch(new Rect(Inset + 2f * (third + 6f), y, third, 24f), "PhobosFarming_GizmoTest".Translate(), soil.testNow, "PhobosFarming_GizmoTestDesc".Translate()))
+        if (KitRows.Switch(new Rect(Inset + 2f * (third + 6f), y, third, 24f), "PhobosFarming_GizmoTest".Translate(), soil.testNow, "PhobosFarming_GizmoTestDesc".Translate()))
             SoilCare.SetTestNow(zone, !soil.testNow);
         y += 30f;
         foreach (ThingDef goods in SoilGoods.ByHand)

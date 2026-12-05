@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -71,7 +72,7 @@ public static class RadarNoiseView
             float height = Mathf.Max(38f, Text.CalcHeight(text, textWidth) + 8f);
             var row = new Rect(0f, y, width, height);
             Widgets.DrawBoxSolid(row, new Color(Ink.r, Ink.g, Ink.b, 0.10f));
-            PhobosRows.Edge(row, Ink);
+            KitRows.Edge(row, Ink);
             Widgets.Label(new Rect(10f, y + 4f, textWidth, height - 6f), text);
             var picture = new Rect(width - Picture - Button - 8f, y + (height - 30f) / 2f, Picture, 30f);
             Widgets.DrawBoxSolid(picture, new Color(0.03f, 0.04f, 0.06f));

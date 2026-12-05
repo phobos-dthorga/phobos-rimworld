@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -118,7 +119,7 @@ public class ITab_RadioNet : StationTab
     private static float ChannelBlocks(Thing station, RadioNet net, NetPage page, float width, float y)
     {
         StationChannels channels = page.Channels;
-        y = PhobosRows.SectionBar(y, width, RadioTextures.Signal, "PhobosRadioNet_Channels".Translate(),
+        y = KitRows.SectionBar(y, width, RadioTextures.Signal, "PhobosRadioNet_Channels".Translate(),
             "PhobosRadioNet_ChannelsCount".Translate(channels.InUse.Named("INUSE"), channels.Channels.Named("CHANNELS")));
         if (channels.Channels <= 0) return StationPanel.DimLine(width, y, "PhobosRadioNet_NoChannels".Translate());
         int perRow = channels.Channels <= 4 ? channels.Channels : channels.Channels <= 8 ? 4 : 6;
@@ -175,7 +176,7 @@ public class ITab_RadioNet : StationTab
         int sending = -1;
         for (int i = 0; i < use.Radios.Count && sending < 0; i++) if (NetRoster.Speaking(station, net, use.Radios[i])) sending = i;
         Widgets.DrawBoxSolid(rect, new Color(colour.r, colour.g, colour.b, sending >= 0 ? 0.26f : 0.12f));
-        PhobosRows.Edge(rect, colour);
+        KitRows.Edge(rect, colour);
         Widgets.DrawHighlightIfMouseover(rect);
 
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, ColoredText.SubtleGrayColor))
@@ -199,7 +200,7 @@ public class ITab_RadioNet : StationTab
     {
         if (use.Turns > 12)
         {
-            PhobosRows.ThinBar(new Rect(rect.x, rect.y + 2f, rect.width, 3f), (float)use.Sharing / use.Turns, colour);
+            KitRows.ThinBar(new Rect(rect.x, rect.y + 2f, rect.width, 3f), (float)use.Sharing / use.Turns, colour);
             return;
         }
         float slot = (rect.width - (use.Turns - 1) * 2f) / use.Turns;
@@ -236,7 +237,7 @@ public class ITab_RadioNet : StationTab
             int count = page.Places[(int)place];
             // The first list always shows, so that nobody being on a channel is said and not merely absent.
             if (count == 0 && place != NetPlace.OnChannel) continue;
-            y = PhobosRows.SectionBar(y, width, PlaceIcon(place), PlaceLabel(place), count.ToString());
+            y = KitRows.SectionBar(y, width, PlaceIcon(place), PlaceLabel(place), count.ToString());
             if (count == 0)
             {
                 y = StationPanel.DimLine(width, y, "PhobosRadioNet_NobodyOn".Translate());
@@ -276,7 +277,7 @@ public class ITab_RadioNet : StationTab
         if (shaded) Widgets.DrawAltRect(row);
         if (sending) Widgets.DrawBoxSolid(row, new Color(StationPanel.OnAir.r, StationPanel.OnAir.g, StationPanel.OnAir.b, 0.14f));
         Widgets.DrawHighlightIfMouseover(row);
-        PhobosRows.Edge(row, outcome);
+        KitRows.Edge(row, outcome);
 
         var portrait = new Rect(row.x + 8f, row.y + 4f, PortraitSize, PortraitSize);
         Portrait(portrait, radio.Shown, sending ? StationPanel.OnAir : new Color(1f, 1f, 1f, 0.10f));
@@ -294,7 +295,7 @@ public class ITab_RadioNet : StationTab
             Widgets.Label(new Rect(x, row.y + 2f, nameWidth, 22f), "<b>" + name + "</b>");
             x += nameWidth + 8f;
         }
-        x += PhobosRows.Pill(x, row.y + 5f, LinkText.OutcomeLabel(link.Outcome), outcome) + 4f;
+        x += KitRows.Pill(x, row.y + 5f, LinkText.OutcomeLabel(link.Outcome), outcome) + 4f;
         if (sending) PillIfRoom(ref x, row.y + 5f, right, "PhobosRadioNet_Sending".Translate(), SendingInk);
         if (radio.WaitsForOperator) PillIfRoom(ref x, row.y + 5f, right, "PhobosRadioNet_WaitsForOperator".Translate(), PhobosWidgets.Caution);
         if (radio.Busy) PillIfRoom(ref x, row.y + 5f, right, "PhobosRadioNet_Busy".Translate(), PhobosWidgets.Caution);
@@ -363,14 +364,14 @@ public class ITab_RadioNet : StationTab
     {
         using (new TextBlock(GameFont.Tiny))
             if (x + Text.CalcSize(text).x + 8f > right) return;
-        x += PhobosRows.Tag(x, y, text) + 4f;
+        x += KitRows.Tag(x, y, text) + 4f;
     }
 
     private static void PillIfRoom(ref float x, float y, float right, string text, Color colour)
     {
         using (new TextBlock(GameFont.Tiny))
             if (x + Text.CalcSize(text).x + 10f > right) return;
-        x += PhobosRows.Pill(x, y, text, colour) + 4f;
+        x += KitRows.Pill(x, y, text, colour) + 4f;
     }
 
     /// <summary>Everything a row may have had no room for: its state in a sentence, the meter, the link's figures, and what a click does.</summary>

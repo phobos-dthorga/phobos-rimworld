@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Mail;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -232,7 +233,7 @@ public sealed class MailMap
             GUI.color = Color.white;
             Widgets.Label(new Rect(box.x, box.y + 4f, box.width, 26f), first);
             if (second.Length > 0) Widgets.Label(new Rect(box.x, box.y + 27f, box.width, 26f), second);
-            PhobosRows.ThinBar(new Rect(box.x + 1f, box.yMax - 4f, box.width - 2f, 3f), done, PhobosWidgets.Caution);
+            KitRows.ThinBar(new Rect(box.x + 1f, box.yMax - 4f, box.width - 2f, 3f), done, PhobosWidgets.Caution);
         }
     }
 
@@ -425,7 +426,7 @@ public sealed class MailMap
         bool Button(string label, string tip, float wide, bool lit = false)
         {
             x -= wide + 4f;
-            return PhobosRows.Toggle(new Rect(x, foot.y + 2f, wide, foot.height - 4f), label, lit, tip);
+            return KitRows.Toggle(new Rect(x, foot.y + 2f, wide, foot.height - 4f), label, lit, tip);
         }
         if (Button("PhobosRadioPost_MapFit".Translate().Resolve(), "PhobosRadioPost_MapFitTip".Translate().Resolve(), 60f, lit: !picture.ByHand)) picture.Fit();
         if (Button("PhobosRadioPost_MapCloser".Translate().Resolve(), "PhobosRadioPost_MapCloserTip".Translate().Resolve(), 40f)) picture.Closer(ButtonStep, 0.5, 0.5);

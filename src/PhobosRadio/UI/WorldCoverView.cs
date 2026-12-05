@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -172,8 +173,8 @@ public static class WorldCoverGizmo
     /// <summary>The place's line about the picture, or null when the picture is off or is another place's.</summary>
     public static string? InspectLine(WorldObject place)
     {
-        // Guarded: the game asks for this every frame while the place is selected (UiGuard).
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        // Guarded: the game asks for this every frame while the place is selected (KitGuard).
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             if (WorldCover.Kind is not { } kind) return null;
@@ -207,7 +208,7 @@ public static class WorldCoverGizmo
                 ? "PhobosRadio_CoverWorking".Translate(name, WorldCover.Progress.ToStringPercent().Named("PERCENT")).Resolve()
                 : "PhobosRadio_CoverShown".Translate(name, WorldCover.Reached.Named("TILES")).Resolve();
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 }
 

@@ -1,5 +1,6 @@
 using System;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using UnityEngine;
@@ -147,7 +148,7 @@ public static class LinkSheetView
             float height = Mathf.Max(28f, Text.CalcHeight(text, width - 20f) + 8f);
             var strip = new Rect(0f, y, width, height);
             Widgets.DrawBoxSolid(strip, new Color(edge.r, edge.g, edge.b, 0.12f));
-            PhobosRows.Edge(strip, edge);
+            KitRows.Edge(strip, edge);
             Widgets.Label(new Rect(strip.x + 12f, strip.y, width - 20f, height), text);
             return strip.yMax + 6f;
         }
@@ -159,7 +160,7 @@ public static class LinkSheetView
         if (tiles.Length == 0) return y;
         float tile = (width - (tiles.Length - 1) * 6f) / tiles.Length;
         for (int i = 0; i < tiles.Length; i++)
-            PhobosRows.Tile(new Rect(i * (tile + 6f), y, tile, TileHeight), tiles[i].Label, tiles[i].Value, tiles[i].Colour, tiles[i].Tip);
+            KitRows.Tile(new Rect(i * (tile + 6f), y, tile, TileHeight), tiles[i].Label, tiles[i].Value, tiles[i].Colour, tiles[i].Tip);
         return y + TileHeight + 8f;
     }
 
@@ -171,15 +172,15 @@ public static class LinkSheetView
         {
             string label = "PhobosRadio_SheetAntennasLabel".Translate().Resolve().ToUpperInvariant();
             float labelWidth = Text.CalcSize(label).x + 8f;
-            Widgets.Label(new Rect(x, y, labelWidth, PhobosRows.PillHeight), label);
+            Widgets.Label(new Rect(x, y, labelWidth, KitRows.PillHeight), label);
             x += labelWidth;
         }
-        x += PhobosRows.Tag(x, y, first) + 4f;
+        x += KitRows.Tag(x, y, first) + 4f;
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, ColoredText.SubtleGrayColor))
-            Widgets.Label(new Rect(x, y, 22f, PhobosRows.PillHeight), "PhobosRadio_SheetAntennasTo".Translate());
+            Widgets.Label(new Rect(x, y, 22f, KitRows.PillHeight), "PhobosRadio_SheetAntennasTo".Translate());
         x += 26f;
-        if (x < width) PhobosRows.Tag(x, y, second);
-        return y + PhobosRows.PillHeight + 10f;
+        if (x < width) KitRows.Tag(x, y, second);
+        return y + KitRows.PillHeight + 10f;
     }
 
     /// <summary>Both directions' budgets as tables side by side; <paramref name="termName"/> renames a term where it means something else (the
@@ -202,7 +203,7 @@ public static class LinkSheetView
         foreach (LinkTerm term in direction.Terms)
             if (!term.IsLevel && term.Key != LinkDirection.KeyMargin) largest = Math.Max(largest, Math.Abs(term.Value));
 
-        float height = PhobosRows.SectionHeight + 4f + direction.Terms.Count * RowHeight + 8f;
+        float height = KitRows.SectionHeight + 4f + direction.Terms.Count * RowHeight + 8f;
         Widgets.BeginGroup(new Rect(area.x, area.y, area.width, height));
         try
         {
@@ -211,8 +212,8 @@ public static class LinkSheetView
             string pill = "PhobosRadio_SheetLimitsPill".Translate();
             if (limits)
                 using (new TextBlock(GameFont.Tiny)) pillWidth = Text.CalcSize(pill).x + 16f;
-            float y = PhobosRows.SectionBar(0f, width, null, title, null, pillWidth);
-            if (limits) PhobosRows.Pill(width - pillWidth + 2f, (PhobosRows.SectionHeight - PhobosRows.PillHeight) / 2f, pill, BudgetSteps.Needed);
+            float y = KitRows.SectionBar(0f, width, null, title, null, pillWidth);
+            if (limits) KitRows.Pill(width - pillWidth + 2f, (KitRows.SectionHeight - KitRows.PillHeight) / 2f, pill, BudgetSteps.Needed);
             bool shaded = false;
             foreach (LinkTerm term in direction.Terms)
             {
@@ -222,7 +223,7 @@ public static class LinkSheetView
                 {
                     Color lit = RadioPathView.OutcomeColor(outcome);
                     Widgets.DrawBoxSolid(row, new Color(lit.r, lit.g, lit.b, 0.18f));
-                    PhobosRows.Edge(row, lit);
+                    KitRows.Edge(row, lit);
                 }
                 else if (shaded) Widgets.DrawAltRect(row);
                 shaded = !shaded;

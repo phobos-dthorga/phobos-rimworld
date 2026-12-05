@@ -76,7 +76,7 @@ its defaults.
 | `GameLogKeeper` | Each frame, paused or not, turns the game's log back on if it has stopped, at most 25 times a session |
 | `ErrorNotes` | After an error whose trace passes through `Phobos.` code or a `PhobosDthorga.` Harmony patch, one note per kind of error |
 | `LoadReport` | Every mod's one load line: "[Prefix] version loaded. On: a, b. OFF because ...: c."; one per part for mods of parts |
-| `UiGuard` | A tab, window or inspect text that throws is logged once in full, rests a few seconds showing one line, then tries again |
+| `KitGuard` (the UI kit; `UiGuard` until 0.475.0, obsolete) | A tab, window or inspect text that throws is logged once in full, rests a few seconds showing one line, then tries again |
 
 - **The loudest message** is counted from the engine's public log stream, which carries every mod's messages: one signature and
   one dictionary lookup per message.
@@ -309,7 +309,7 @@ All under `src/PhobosFramework/` unless named.
 | `Rules/UnextendedRule.cs`, `Persistence/RememberedPart.cs` | Which classes nothing is built on; a component found once |
 | `Logging/Logs.cs`, `HostLog.cs`, `GameLogKeeper.cs`, `ErrorNotes.cs` | The logger's host, our category, the keeper, error notes |
 | `Rules/GameLogRules.cs`, `Rules/ErrorAttributionRule.cs` | The revive cap; reading a trace for our code |
-| `LoadReport.cs`, `UI/UiGuard.cs` | The load line; the screen guard |
+| `LoadReport.cs`, `Kit/KitGuard.cs` | The load line; the screen guard |
 | `Work/FrameWork.cs`, `FrameWorkQueue.cs`, `RoomRebuildHold.cs`, `SendNearest.cs` | Long jobs, the rebuild hold, send someone |
 | `Work/LoopWatch.cs`, `Rules/LoopWatchRule.cs` | The loop watch and its rule |
 | `UI/ArchitectSubTabs.cs` | The sub-tab extension, who draws, the two patches |
@@ -409,7 +409,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
   design; the probe T5 dev action can time 1,000 messages each way.
 - **Shape of the cost**: the loop watch is one postfix on job start; the recall looks every 250 ticks, pricing a walk only when a
   stretched straight line comes close; the frame queue is cheap while empty; the sub-tab patches apply only when the Framework
-  draws them; `UiGuard` allocates nothing a frame.
+  draws them; `KitGuard` allocates nothing a frame.
 
 ## Limits and known gaps
 

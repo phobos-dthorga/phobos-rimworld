@@ -21,7 +21,7 @@ public class Window_PapersAndFolders : KitPanel
 {
     const int ReadTicks = 60;
     const float RowHeight = 42f, PlaceHeight = 24f, FolderHeight = 32f, Gap = 12f, ButtonHeight = 32f;
-    static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Manila = new(0.85f, 0.72f, 0.45f);
+    static readonly Color Soft = KitColours.Quiet, Manila = new(0.85f, 0.72f, 0.45f);
 
     /// <summary>The name of the list of papers, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="PaperRow"/>.</summary>
     public const string PapersList = "PhobosRadio.Papers.Loose";
@@ -134,7 +134,7 @@ public class Window_PapersAndFolders : KitPanel
     {
         bool changed = false;
         Widgets.BeginGroup(rect);
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioPapers_SectionPapers".Translate(), papersCount.ToString());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioPapers_SectionPapers".Translate(), papersCount.ToString());
         var outer = new Rect(0f, y, rect.width, rect.height - y - ButtonHeight - 8f);
         if (papers.Count == 0)
         {
@@ -221,7 +221,7 @@ public class Window_PapersAndFolders : KitPanel
         string what = instead ?? "PhobosRadioPapers_Line".Translate(JointPapers.StageText(paper.Stage).Named("STAGE"), (paper.Field?.label ?? "PhobosRadioPapers_General".Translate().Resolve()).Named("FIELD"),
             paper.TownAuthor.Named("TOWNAUTHOR")).Resolve();
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, instead != null ? PhobosWidgets.Caution : Soft)) Widgets.Label(new Rect(rect.x, rect.y + 21f, rect.width - 28f, 18f), what.Truncate(rect.width - 30f));
-        if (start) PhobosRows.Edge(new Rect(rect.x - 4f, rect.y + 4f, 4f, rect.height - 8f), PhobosWidgets.Good);
+        if (start) KitRows.Edge(new Rect(rect.x - 4f, rect.y + 4f, 4f, rect.height - 8f), PhobosWidgets.Good);
         if (Mouse.IsOver(rect)) TooltipHandler.TipRegion(rect, paper.FlavorUI + "\n\n" + JointPapers.StartText(paper) + "\n\n" + "PhobosRadioPapers_ClickToOpen".Translate().Resolve());
     }
 
@@ -229,7 +229,7 @@ public class Window_PapersAndFolders : KitPanel
     {
         bool changed = false;
         Widgets.BeginGroup(rect);
-        float y = PhobosRows.SectionBar(0f, rect.width, JointResearchDefOf.PhobosRadio_PaperFolder.uiIcon, "PhobosRadioPapers_SectionFolders".Translate(), folders.Count.ToString());
+        float y = KitRows.SectionBar(0f, rect.width, JointResearchDefOf.PhobosRadio_PaperFolder.uiIcon, "PhobosRadioPapers_SectionFolders".Translate(), folders.Count.ToString());
         if (folders.Count == 0 && folder == null)
         {
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(6f, y + 4f, rect.width - 12f, 60f), "PhobosRadioPapers_NoFolders".Translate());
@@ -246,7 +246,7 @@ public class Window_PapersAndFolders : KitPanel
             var row = new Rect(0f, i * FolderHeight, view.width, FolderHeight - 2f);
             if (each == folder) Widgets.DrawHighlightSelected(row);
             Widgets.DrawHighlightIfMouseover(row);
-            PhobosRows.Edge(row, Manila);
+            KitRows.Edge(row, Manila);
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(12f, row.y, row.width - 80f, row.height), each.RenamableLabel.Truncate(row.width - 84f));
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleRight, Soft)) Widgets.Label(new Rect(row.xMax - 66f, row.y, 60f, row.height), each.Papers.Count + " / " + each.Holds);
             if (!Widgets.ButtonInvisible(row)) continue;
@@ -265,7 +265,7 @@ public class Window_PapersAndFolders : KitPanel
     {
         bool changed = false, here = JointPapers.InPlace(chosen);
         Widgets.BeginGroup(rect);
-        float y = PhobosRows.SectionBar(0f, rect.width, null, chosen.RenamableLabel.CapitalizeFirst().Truncate(rect.width - 70f), chosen.Papers.Count.ToString());
+        float y = KitRows.SectionBar(0f, rect.width, null, chosen.RenamableLabel.CapitalizeFirst().Truncate(rect.width - 70f), chosen.Papers.Count.ToString());
         if (!here) y += PhobosWidgets.WrappedLine(6f, y, rect.width - 12f, "PhobosRadioPapers_InHand".Translate()) + 4f;
         else if (chosen.Wanted.Count > 0) y += PhobosWidgets.WrappedLine(6f, y, rect.width - 12f, "PhobosRadioPapers_ToBring".Translate(chosen.Wanted.Count.Named("COUNT"))) + 4f;
         var outer = new Rect(0f, y, rect.width, rect.height - y - ButtonHeight - 8f);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -210,7 +211,7 @@ public partial class Window_Telescope
             float wide = Mathf.Min(inner.width, 230f);
             void Tile(string label, string value, string tip)
             {
-                PhobosRows.Tile(new Rect(0f, y, wide, High), label, value, Color.white, tip);
+                KitRows.Tile(new Rect(0f, y, wide, High), label, value, Color.white, tip);
                 y += High + 6f;
             }
             TelescopeFigures figures = one.Figures;
@@ -274,7 +275,7 @@ public partial class Window_Telescope
 
     void SkySide(Rect rect)
     {
-        float y = PhobosRows.SectionBar(0f, rect.width, null, chosen is { } named ? NameOf(named).CapitalizeFirst() : "PhobosRadioTelescopeUi_PickTitle".Translate().Resolve());
+        float y = KitRows.SectionBar(0f, rect.width, null, chosen is { } named ? NameOf(named).CapitalizeFirst() : "PhobosRadioTelescopeUi_PickTitle".Translate().Resolve());
         if (chosen is not { } job)
         {
             Say(ref y, rect.width, "PhobosRadioTelescopeUi_Pick".Translate(), Soft);

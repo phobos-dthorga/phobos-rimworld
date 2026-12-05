@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -129,10 +130,10 @@ public sealed partial class Window_RadioMail
     {
         MailSender sender = each.Sender;
         Widgets.DrawBoxSolid(row, RowFill);
-        PhobosRows.Edge(row, sender.blocked ? PhobosWidgets.Bad : sender.known ? PhobosWidgets.Good : PhobosWidgets.Caution);
+        KitRows.Edge(row, sender.blocked ? PhobosWidgets.Bad : sender.known ? PhobosWidgets.Good : PhobosWidgets.Caution);
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, sender.blocked ? Soft : Color.white)) Widgets.Label(new Rect(row.x + 10f, row.y, 250f, row.height), sender.name.Truncate(248f));
         if (sender is { ours: true, blocked: false }) Often(new Rect(row.x + 262f, row.y + 3f, 80f, row.height - 6f), sender);
-        else PhobosRows.Pill(row.x + 264f, row.y + 7f, (sender.blocked ? "PhobosRadioPost_IsBlocked" : sender.known ? "PhobosRadioPost_IsKnown" : "PhobosRadioPost_Stranger").Translate().Resolve(),
+        else KitRows.Pill(row.x + 264f, row.y + 7f, (sender.blocked ? "PhobosRadioPost_IsBlocked" : sender.known ? "PhobosRadioPost_IsKnown" : "PhobosRadioPost_Stranger").Translate().Resolve(),
             sender.blocked ? PhobosWidgets.Bad : sender.known ? PhobosWidgets.Good : PhobosWidgets.Caution);
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(row.x + 346f, row.y, 90f, row.height), "PhobosRadioPost_Letters".Translate(each.Letters.Named("COUNT")));
         var block = new Rect(row.xMax - 96f, row.y + 1f, 92f, row.height - 2f);
@@ -147,7 +148,7 @@ public sealed partial class Window_RadioMail
         float x = row.x + 440f, wide = Mathf.Clamp((block.x - x - 10f) / Tellings.Length, 60f, 104f);
         foreach (MailTelling? telling in Tellings)
         {
-            if (PhobosRows.Toggle(new Rect(x, row.y + 4f, wide - 3f, row.height - 8f), TellingText(telling), sender.Telling == telling, TellingTip(telling))) PhobosMail.SetTelling(sender, telling);
+            if (KitRows.Toggle(new Rect(x, row.y + 4f, wide - 3f, row.height - 8f), TellingText(telling), sender.Telling == telling, TellingTip(telling))) PhobosMail.SetTelling(sender, telling);
             x += wide;
         }
     }

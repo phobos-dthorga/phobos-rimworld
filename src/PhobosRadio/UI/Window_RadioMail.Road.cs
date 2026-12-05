@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
@@ -93,9 +94,9 @@ public sealed partial class Window_RadioMail
     float RoadList(Rect rect)
     {
         if (road.Count == 0) return 0f;
-        float listHigh = Mathf.Min(road.Count, RoadRowsShown) * TownHeight, high = PhobosRows.SectionHeight + 4f + listHigh + 8f;
+        float listHigh = Mathf.Min(road.Count, RoadRowsShown) * TownHeight, high = KitRows.SectionHeight + 4f + listHigh + 8f;
         Widgets.BeginGroup(new Rect(rect.x, rect.y, rect.width, high));
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioAway_SectionRoad".Translate(), road.Count.ToString());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioAway_SectionRoad".Translate(), road.Count.ToString());
         var view = new Rect(0f, 0f, rect.width - 16f, road.Count * TownHeight);
         Widgets.BeginScrollView(new Rect(0f, y, rect.width, listHigh), ref roadScroll, view);
         for (int i = 0; i < road.Count; i++)
@@ -121,7 +122,7 @@ public sealed partial class Window_RadioMail
     void RoadDesk(Rect rect, RoadPage page)
     {
         Widgets.BeginGroup(rect);
-        float y = PhobosRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, "PhobosRadioMail_SectionSendTo".Translate(page.Name.Named("TOWN")).Resolve()) + 6f;
+        float y = KitRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, "PhobosRadioMail_SectionSendTo".Translate(page.Name.Named("TOWN")).Resolve()) + 6f;
         void Line(string text, Color colour)
         {
             if (text.Length == 0) return;

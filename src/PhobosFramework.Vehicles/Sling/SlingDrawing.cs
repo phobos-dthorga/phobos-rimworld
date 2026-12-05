@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Text;
 using HarmonyLib;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -80,13 +81,13 @@ public static class SlingDrawing
         if (drawAt == null) VehicleSystemsMod.Logger.Warn("A vehicle's drawing call could not be found, so a slung load is not drawn under its helicopter. The load itself is carried as before.");
     }
 
-    /// <summary>Draws the load of the helicopter this stand-in flies, if it has one. Guarded: it runs every frame (UiGuard).</summary>
+    /// <summary>Draws the load of the helicopter this stand-in flies, if it has one. Guarded: it runs every frame (KitGuard).</summary>
     public static void Draw(VehicleSkyfaller flight)
     {
         VehiclePawn? helicopter = flight.vehicle;
         CompPhobosSling? sling = helicopter?.GetComp<CompPhobosSling>();
         Thing? load = sling?.Load;
-        if (helicopter == null || sling == null || load == null || UiGuard.Resting(GuardKey)) return;
+        if (helicopter == null || sling == null || load == null || KitGuard.Resting(GuardKey)) return;
         try
         {
             if (!resolved) Resolve();
@@ -100,24 +101,24 @@ public static class SlingDrawing
             }
             DrawBelow(load, hook, sling.pictureGround, sling.LiftedFrom);
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); }
     }
 
     /// <summary>
     /// The load of a helicopter that flies on the map by itself (the Hind, Framework 0.102.0), drawn from the sling's PostDraw while it is in
     /// the air. Such a helicopter is drawn where it is, its height shown by its climb (0 on the ground, 1 at cruise) rather than by distance
-    /// up the screen, so the load is drawn hanging that share of the strops' length below it. Guarded: it runs every frame (UiGuard).
+    /// up the screen, so the load is drawn hanging that share of the strops' length below it. Guarded: it runs every frame (KitGuard).
     /// </summary>
     public static void DrawUnderFlying(VehiclePawn helicopter, Thing load, Vector3? stood)
     {
-        if (UiGuard.Resting(GuardKey)) return;
+        if (KitGuard.Resting(GuardKey)) return;
         try
         {
             Vector3 hook = ((Thing)helicopter).DrawPos;
             float height = OnMapFlight.Climb(helicopter) * StropCells;
             DrawBelow(load, hook, new Vector3(hook.x, hook.y, hook.z - height), stood);
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); }
     }
 
     /// <summary>The load and its strops under a hook drawn at <paramref name="hook"/>, the helicopter's spot on the ground being
@@ -189,10 +190,10 @@ public class WorldObjectComp_PhobosSling : WorldObjectComp
 
     public override string? CompInspectStringExtra()
     {
-        // Guarded: the game asks for this every frame while the thing is selected (UiGuard).
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        // Guarded: the game asks for this every frame while the thing is selected (KitGuard).
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try { return InspectLine(); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     /// <summary>Emergency release over the world map (sling slice 2): on our helicopter in flight carrying a load. It asks first, since the

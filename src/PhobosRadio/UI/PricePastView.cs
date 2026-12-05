@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -21,7 +22,7 @@ sealed class PricePastView
 
     static readonly Color[] Inks = { new(0.55f, 0.78f, 1f), new(0.95f, 0.75f, 0.35f), new(0.55f, 0.9f, 0.55f), new(0.95f, 0.5f, 0.45f), new(0.8f, 0.63f, 1f), new(0.45f, 0.85f, 0.85f), new(0.95f, 0.6f, 0.8f),
         new(0.8f, 0.8f, 0.8f) };
-    static readonly Color Soft = new(0.74f, 0.77f, 0.79f);
+    static readonly Color Soft = KitColours.Quiet;
 
     sealed record Past(ThingDef Thing, bool Buying, int Version, int Hour, int From, int To, int Every, List<(string Town, Color Ink, string Lists)> Towns, List<StripLine> Prices, float Least, float Most,
         List<StripLine> Counts, float MostCount);

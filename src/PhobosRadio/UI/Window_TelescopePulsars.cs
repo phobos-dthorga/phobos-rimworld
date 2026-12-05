@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using UnityEngine;
@@ -146,11 +147,11 @@ public partial class Window_Telescope
     {
         if (PulsarNow() is not { } pulsar)
         {
-            float top = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabPulsars".Translate());
+            float top = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabPulsars".Translate());
             Say(ref top, rect.width, "PhobosRadioTelescopeUi_PulsarNoneSide".Translate(), Soft);
             return;
         }
-        float y = PhobosRows.SectionBar(0f, rect.width, null, TelescopeSky.PulsarText(pulsar.Number));
+        float y = KitRows.SectionBar(0f, rect.width, null, TelescopeSky.PulsarText(pulsar.Number));
         Say(ref y, rect.width, "PhobosRadioTelescopeUi_PulsarShort".Translate(TelescopeFinds.BeatText(pulsar).Named("BEAT"), TelescopeFinds.FarText(pulsar.LightYears).Named("FAR")).Resolve());
         // A whole tape of slices: one turn more or less over all of it is a tiny part of the beat.
         double folded = pulsar.PeriodMs * (1 + lean * pulsar.PeriodMs / (TelescopeRulesDef.Current.tapeHours * 3600000.0));
@@ -171,7 +172,7 @@ public partial class Window_Telescope
             : "PhobosRadioTelescopeUi_ClockSoFar".Translate(TelescopeFinds.PulsarsTimed.Named("DONE"), TelescopeRulesDef.Current.clockPulsars.Named("ALL")).Resolve(), Soft, GameFont.Tiny);
         if (!TelescopeFinds.ClockMade)
         {
-            PhobosRows.ThinBar(new Rect(4f, y, rect.width - 8f, 5f), timed, Ink);
+            KitRows.ThinBar(new Rect(4f, y, rect.width - 8f, 5f), timed, Ink);
             TooltipHandler.TipRegion(new Rect(0f, y - 4f, rect.width, 14f), "PhobosRadioTelescopeUi_TimedTip".Translate(timed.ToStringPercent().Named("DONE")));
             y += 12f;
         }

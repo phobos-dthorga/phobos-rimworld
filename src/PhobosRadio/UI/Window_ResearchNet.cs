@@ -17,7 +17,7 @@ namespace Phobos.Radio.UI;
 public class Window_ResearchNet : KitPanel
 {
     const float Head = 24f, Pad = 8f, IconSize = 20f;
-    static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Ours = new(0.36f, 0.62f, 0.82f), Theirs = new(0.85f, 0.68f, 0.23f);
+    static readonly Color Soft = KitColours.Quiet, Ours = new(0.36f, 0.62f, 0.82f), Theirs = new(0.85f, 0.68f, 0.23f);
 
     readonly Map home;
     JointNetEvening? shown;
@@ -88,7 +88,7 @@ public class Window_ResearchNet : KitPanel
     {
         bool wants = !turn.ours && JointNet.CallOf(turn.town) != null;
         Widgets.DrawBoxSolid(row, new Color(1f, 1f, 1f, wants ? 0.08f : 0.04f));
-        PhobosRows.Edge(row, turn.ours ? Ours : wants ? Theirs : turn.faint ? PhobosWidgets.Off : PhobosWidgets.Good);
+        KitRows.Edge(row, turn.ours ? Ours : wants ? Theirs : turn.faint ? PhobosWidgets.Off : PhobosWidgets.Good);
         float x = row.x + Pad + 4f;
         if (turn.field?.Icon is { } icon)
         {

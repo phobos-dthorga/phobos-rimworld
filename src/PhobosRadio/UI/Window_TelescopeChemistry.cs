@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using UnityEngine;
@@ -139,11 +140,11 @@ public partial class Window_Telescope
     {
         if (ChemistryNow() is not var (cloud, molecule) || molecule == null)
         {
-            float top = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabChemistry".Translate());
+            float top = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabChemistry".Translate());
             Say(ref top, rect.width, "PhobosRadioTelescopeUi_CloudNoneSide".Translate(), Soft);
             return;
         }
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_InCloud".Translate(molecule.LabelCap.Named("MOLECULE"), TelescopeSky.CloudText(cloud.Number).Named("CLOUD")));
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_InCloud".Translate(molecule.LabelCap.Named("MOLECULE"), TelescopeSky.CloudText(cloud.Number).Named("CLOUD")));
         ChemistryTried tried = TelescopeFinds.Tried(cloud.Number, molecule);
         Say(ref y, rect.width, tried switch
         {

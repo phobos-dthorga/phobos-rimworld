@@ -1,4 +1,5 @@
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -57,8 +58,8 @@ public class WorldObjectComp_PhobosFlightRange : WorldObjectComp
 
     public override string? CompInspectStringExtra()
     {
-        // Guarded: the game asks for this every frame while the thing is selected (UiGuard).
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        // Guarded: the game asks for this every frame while the thing is selected (KitGuard).
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             if (parent is not AerialVehicleInFlight aircraft || aircraft.Faction != Faction.OfPlayer) return null;
@@ -73,7 +74,7 @@ public class WorldObjectComp_PhobosFlightRange : WorldObjectComp
                     System.Math.Max(0, held.LandedRefuelUntil - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
             return line;
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 }
 

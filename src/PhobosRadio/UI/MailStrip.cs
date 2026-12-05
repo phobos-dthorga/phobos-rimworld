@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -24,7 +25,7 @@ public sealed class MailStrip
     const float SecondsPerRow = 0.1f, PlaySeconds = 4f, FloorUpDb = 5f;
     const double BlockBits = 4000;
 
-    static readonly Color Back = new(0.030f, 0.040f, 0.055f), Frame = new(0.28f, 0.33f, 0.38f), Ink = new(0.74f, 0.77f, 0.79f), Empty = new(1f, 1f, 1f, 0.07f);
+    static readonly Color Back = new(0.030f, 0.040f, 0.055f), Frame = new(0.28f, 0.33f, 0.38f), Ink = KitColours.Quiet, Empty = new(1f, 1f, 1f, 0.07f);
 
     readonly Color32[] pixels = new Color32[Bins * Rows];
     Texture2D? picture;

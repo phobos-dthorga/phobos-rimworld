@@ -1,3 +1,4 @@
+using Phobos.Framework.Kit;
 using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
@@ -411,7 +412,7 @@ public sealed class CompPhobosSetOut : VehicleComp, ISetUpPart, IThingHolder
 
     public override string? CompInspectStringExtra()
     {
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             string? setOut = !IsSetOut ? null
@@ -422,7 +423,7 @@ public sealed class CompPhobosSetOut : VehicleComp, ISetUpPart, IThingHolder
             string? stores = StoresLine();
             return setOut == null ? stores : stores == null ? setOut : setOut + "\n" + stores;
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     /// <summary>What its pieces' stores hold, standing or packed, as the trailer's own water tank shows (Framework 0.347.0; the owner,

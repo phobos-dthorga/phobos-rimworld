@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using UnityEngine;
@@ -278,7 +279,7 @@ public class ITab_RadioWaterfall : StationTab
             Widgets.Label(new Rect(x, line.y, labelWidth, line.height), label);
             x += labelWidth;
         }
-        PhobosRows.SegmentMeter(new Rect(x, line.y + 4f, StationPanel.MeterWidth, 14f), reading.Lit, SMeter.Segments, 9, StationPanel.AmberDim, PhobosWidgets.Bad, MeterOff);
+        KitRows.SegmentMeter(new Rect(x, line.y + 4f, StationPanel.MeterWidth, 14f), reading.Lit, SMeter.Segments, 9, StationPanel.AmberDim, PhobosWidgets.Bad, MeterOff);
         x += StationPanel.MeterWidth + 8f;
         string figure = RadioMod.Settings.displayMode switch
         {
@@ -360,7 +361,7 @@ public class ITab_RadioWaterfall : StationTab
                 Widgets.DrawBoxSolid(box, new Color(0f, 0f, 0f, 0.55f));
                 Widgets.Label(box.ContractedBy(10f, 4f), nobody);
             }
-        if (paused) PhobosRows.Pill(rect.xMax - 56f, rect.y + 6f, "PhobosRadioFall_Paused".Translate(), StationPanel.Amber);
+        if (paused) KitRows.Pill(rect.xMax - 56f, rect.y + 6f, "PhobosRadioFall_Paused".Translate(), StationPanel.Amber);
         if (Mouse.IsOver(rect)) TooltipHandler.TipRegion(rect, "PhobosRadioFall_Tip".Translate());
     }
 

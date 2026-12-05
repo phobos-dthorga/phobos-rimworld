@@ -1,4 +1,5 @@
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -29,9 +30,9 @@ public static class ForecastCard
     public static void OnGUI(Map map, Forecast forecast)
     {
         WeatherCardPlace place = FrameworkMod.Settings.weatherCard;
-        if (place == WeatherCardPlace.Off || WorldRendererUtility.WorldSelected || Find.ScreenshotModeHandler.Active || UiGuard.Resting(GuardKey)) return;
+        if (place == WeatherCardPlace.Off || WorldRendererUtility.WorldSelected || Find.ScreenshotModeHandler.Active || KitGuard.Resting(GuardKey)) return;
         try { Draw(map, forecast, place); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); }
     }
 
     static void Draw(Map map, Forecast forecast, WeatherCardPlace place)

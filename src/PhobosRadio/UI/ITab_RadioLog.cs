@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
@@ -111,7 +112,7 @@ public class ITab_RadioLog : StationTab
         for (int i = 0; i < awards; i++)
         {
             var plaque = new Rect(lcd.x + i % 2 * (plaqueWidth + 6f), plaqueY + i / 2 * (PlaqueHeight + 6f), plaqueWidth, PlaqueHeight);
-            PhobosRows.Plaque(plaque, RadioLogIcons.Award, RadioQsl.AwardLabel(RadioQsl.Awards[i]), Gilt, GiltFill, GiltInk);
+            KitRows.Plaque(plaque, RadioLogIcons.Award, RadioQsl.AwardLabel(RadioQsl.Awards[i]), Gilt, GiltFill, GiltInk);
         }
         return panel.yMax + 8f;
     }
@@ -123,13 +124,13 @@ public class ITab_RadioLog : StationTab
         const float AlbumWidth = 130f;
         int count = RadioQsl.Cards.Count;
         float barY = y;
-        y = PhobosRows.SectionBar(y, width, RadioLogIcons.Card, "PhobosRadioLog_CardsHeading".Translate(), count.ToString(), AlbumWidth + 8f);
+        y = KitRows.SectionBar(y, width, RadioLogIcons.Card, "PhobosRadioLog_CardsHeading".Translate(), count.ToString(), AlbumWidth + 8f);
         // Radio 0.71.0: the album, every card sorted as the player likes.
-        if (count > 0 && Widgets.ButtonText(new Rect(width - AlbumWidth - 44f, barY + 2f, AlbumWidth, PhobosRows.SectionHeight - 4f),
+        if (count > 0 && Widgets.ButtonText(new Rect(width - AlbumWidth - 44f, barY + 2f, AlbumWidth, KitRows.SectionHeight - 4f),
                 "PhobosRadioQsl_OpenAlbum".Translate()))
             Find.WindowStack.Add(new Dialog_QslAlbum());
         // Radio 0.133.0 (SS6): the SSTV pictures, beside the cards.
-        if (RadioSstv.Album.Count > 0 && Widgets.ButtonText(new Rect(width - 2f * AlbumWidth - 52f, barY + 2f, AlbumWidth, PhobosRows.SectionHeight - 4f),
+        if (RadioSstv.Album.Count > 0 && Widgets.ButtonText(new Rect(width - 2f * AlbumWidth - 52f, barY + 2f, AlbumWidth, KitRows.SectionHeight - 4f),
                 "PhobosRadioSstv_OpenAlbum".Translate(RadioSstv.Album.Count.Named("COUNT"))))
             Find.WindowStack.Add(new Dialog_SstvAlbum());
         if (count == 0) return StationPanel.DimLine(width, y, "PhobosRadioLog_NoCards".Translate());
@@ -164,7 +165,7 @@ public class ITab_RadioLog : StationTab
     private static float Friends(Map map, float width, float y)
     {
         var held = FriendsOf(map).Where(h => h.friendship.Friend != null).ToList();
-        y = PhobosRows.SectionBar(y, width, RadioLogIcons.Friends, "PhobosRadioLog_Friends".Translate(), held.Count.ToString());
+        y = KitRows.SectionBar(y, width, RadioLogIcons.Friends, "PhobosRadioLog_Friends".Translate(), held.Count.ToString());
         if (held.Count == 0) return StationPanel.DimLine(width, y, "PhobosRadioLog_NoFriends".Translate());
         RadioRulesDef rules = RadioRulesDef.Current;
         for (int i = 0; i < held.Count; i++)
@@ -192,7 +193,7 @@ public class ITab_RadioLog : StationTab
             float low = stage == 0 ? 0f : rules.friendHours;
             float high = stage == 0 ? rules.friendHours : rules.friendCloseHours;
             float share = stage >= 2 ? 1f : (friendship.Hours - low) / Mathf.Max(1f, high - low);
-            PhobosRows.ThinBar(new Rect(48f, y + FriendRowHeight - 5f, width - 48f - 34f, 3f), share, FriendBar);
+            KitRows.ThinBar(new Rect(48f, y + FriendRowHeight - 5f, width - 48f - 34f, 3f), share, FriendBar);
             StationPanel.FactionIcon(faction, new Rect(width - 26f, y + 11f, 20f, 20f));
             y += FriendRowHeight;
         }
@@ -213,7 +214,7 @@ public class ITab_RadioLog : StationTab
     private static float Reach(Map map, float width, float y)
     {
         IReadOnlyList<ReachRow> rows = StationLogbook.Reach(map);
-        y = PhobosRows.SectionBar(y, width, RadioLogIcons.Reach, "PhobosRadioLog_InReach".Translate(), rows.Count.ToString());
+        y = KitRows.SectionBar(y, width, RadioLogIcons.Reach, "PhobosRadioLog_InReach".Translate(), rows.Count.ToString());
         if (rows.Count == 0) return StationPanel.DimLine(width, y, "PhobosRadioLog_NoneInReach".Translate());
         for (int i = 0; i < rows.Count; i++)
         {
@@ -226,7 +227,7 @@ public class ITab_RadioLog : StationTab
             var row = new Rect(0f, y, width, high);
             if (i % 2 == 1) Widgets.DrawAltRect(row);
             Widgets.DrawHighlightIfMouseover(row);
-            PhobosRows.Edge(row, faction.Color);
+            KitRows.Edge(row, faction.Color);
             StationPanel.FactionIcon(faction, new Rect(9f, y + 9f, 24f, 24f));
 
             float x = 40f;
@@ -239,7 +240,7 @@ public class ITab_RadioLog : StationTab
                 Widgets.Label(new Rect(x, y + 3f, nameWidth + 4f, 22f), "<b>" + name + "</b>");
             }
             bool ally = reach.Standing == FactionStanding.Ally;
-            PhobosRows.Pill(x + nameWidth + 10f, y + 5f, ally ? "PhobosRadioLog_StandingAlly".Translate() : "PhobosRadioLog_StandingNeutral".Translate(),
+            KitRows.Pill(x + nameWidth + 10f, y + 5f, ally ? "PhobosRadioLog_StandingAlly".Translate() : "PhobosRadioLog_StandingNeutral".Translate(),
                 ally ? PhobosWidgets.Good : Neutral);
 
             // The second line: the place, then the band and mode, the relays, and what we send.
@@ -253,11 +254,11 @@ public class ITab_RadioLog : StationTab
             }
             float tagX = x + placeWidth;
             if (link.Band != null && link.Mode != null && tagX < textRight)
-                tagX += PhobosRows.Tag(tagX, lineY, "PhobosRadioLog_BandMode".Translate(link.Band.LabelCap.Named("BAND"), link.Mode.label.Named("MODE"))) + 4f;
+                tagX += KitRows.Tag(tagX, lineY, "PhobosRadioLog_BandMode".Translate(link.Band.LabelCap.Named("BAND"), link.Mode.label.Named("MODE"))) + 4f;
             if (link.Relays > 0 && tagX < textRight)
-                tagX += PhobosRows.Tag(tagX, lineY, link.Relays == 1 ? "PhobosRadioLog_ViaOne".Translate() : "PhobosRadioLog_ViaMany".Translate(link.Relays.Named("COUNT"))) + 4f;
+                tagX += KitRows.Tag(tagX, lineY, link.Relays == 1 ? "PhobosRadioLog_ViaOne".Translate() : "PhobosRadioLog_ViaMany".Translate(link.Relays.Named("COUNT"))) + 4f;
             if (link.TransmitWatts > 0f && tagX < textRight)
-                PhobosRows.Tag(tagX, lineY, "PhobosRadioLog_SentAt".Translate(StationPanel.Watts(link.TransmitWatts).Named("WATTS")));
+                KitRows.Tag(tagX, lineY, "PhobosRadioLog_SentAt".Translate(StationPanel.Watts(link.TransmitWatts).Named("WATTS")));
 
             Meter(new Rect(width - StationPanel.MeterWidth - 10f, y + 6f, StationPanel.MeterWidth, 30f), link);
             var signal = new Rect(x, y + ReachRowHeight, width - x - 10f, SignalPicture.Height);
@@ -355,13 +356,13 @@ public class ITab_RadioLog : StationTab
     {
         bool columns = RadioMod.Settings.logbookColumns;
         float barY = y;
-        y = PhobosRows.SectionBar(y, width, RadioLogIcons.Log, "PhobosRadioLog_Entries".Translate(), RadioLog.Entries.Count.ToString(), 2f * ToggleWidth + 8f);
+        y = KitRows.SectionBar(y, width, RadioLogIcons.Log, "PhobosRadioLog_Entries".Translate(), RadioLog.Entries.Count.ToString(), 2f * ToggleWidth + 8f);
         // The view's toggle, in the bar: by day, or the logbook's columns. The owner's card: both, switchable, remembered.
         float toggleX = width - 2f * ToggleWidth - 44f;
-        if (PhobosRows.Toggle(new Rect(toggleX, barY + 3f, ToggleWidth, PhobosRows.SectionHeight - 6f), "PhobosRadioLog_ViewByDay".Translate(), !columns,
+        if (KitRows.Toggle(new Rect(toggleX, barY + 3f, ToggleWidth, KitRows.SectionHeight - 6f), "PhobosRadioLog_ViewByDay".Translate(), !columns,
                 "PhobosRadioLog_ViewByDayTip".Translate()))
             RadioMod.RememberLogbookColumns(false);
-        if (PhobosRows.Toggle(new Rect(toggleX + ToggleWidth + 2f, barY + 3f, ToggleWidth, PhobosRows.SectionHeight - 6f), "PhobosRadioLog_ViewLogbook".Translate(), columns,
+        if (KitRows.Toggle(new Rect(toggleX + ToggleWidth + 2f, barY + 3f, ToggleWidth, KitRows.SectionHeight - 6f), "PhobosRadioLog_ViewLogbook".Translate(), columns,
                 "PhobosRadioLog_ViewLogbookTip".Translate()))
             RadioMod.RememberLogbookColumns(true);
         if (RadioLog.Entries.Count == 0) return StationPanel.DimLine(width, y, "PhobosRadioLog_NoEntries".Translate());
@@ -415,7 +416,7 @@ public class ITab_RadioLog : StationTab
         };
         var rect = new Rect(0f, y, width, 18f);
         Widgets.DrawBoxSolid(rect, new Color(1f, 1f, 1f, 0.04f));
-        float x = PhobosRows.EdgeWidth + 3f;
+        float x = KitRows.EdgeWidth + 3f;
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Gilt))
         {
             for (int i = 0; i < headings.Length; i++)
@@ -434,10 +435,10 @@ public class ITab_RadioLog : StationTab
         var row = new Rect(0f, y, width, line.Height);
         if (shaded) Widgets.DrawAltRect(row);
         Widgets.DrawHighlightIfMouseover(row);
-        PhobosRows.Edge(row, RadioLogIcons.ColourOf(entry));
+        KitRows.Edge(row, RadioLogIcons.ColourOf(entry));
         if (columns)
         {
-            float x = PhobosRows.EdgeWidth + 3f;
+            float x = KitRows.EdgeWidth + 3f;
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft))
             {
                 for (int i = 0; i < line.Cells.Length; i++)
@@ -452,7 +453,7 @@ public class ITab_RadioLog : StationTab
         }
         else
         {
-            float x = PhobosRows.EdgeWidth + 4f;
+            float x = KitRows.EdgeWidth + 4f;
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, ColoredText.SubtleGrayColor))
                 Widgets.Label(new Rect(x, y + 3f, HourWidth, line.Height), line.Hour);
             x += HourWidth + 6f;
@@ -475,8 +476,8 @@ public class ITab_RadioLog : StationTab
         lines.Clear();
         Vector2 longLat = Find.WorldGrid.LongLatOf(map.Tile);
         Regex? names = NamePattern(map, out Dictionary<string, Color> colours);
-        float remarksWidth = width - PhobosRows.EdgeWidth - 3f - ColumnWidths.Sum() - 4f;
-        float textWidth = width - PhobosRows.EdgeWidth - 4f - HourWidth - 6f - KindIconSize - 6f - 4f;
+        float remarksWidth = width - KitRows.EdgeWidth - 3f - ColumnWidths.Sum() - 4f;
+        float textWidth = width - KitRows.EdgeWidth - 4f - HourWidth - 6f - KindIconSize - 6f - 4f;
         string? day = null;
         foreach (RadioLogEntry entry in shown)
         {

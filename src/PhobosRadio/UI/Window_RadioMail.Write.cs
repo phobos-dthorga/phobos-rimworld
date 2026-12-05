@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -264,7 +265,7 @@ public sealed partial class Window_RadioMail
         RefreshTowns();
         IReadOnlyList<MailTownRow> shown = bar.Shown;
         int ours = from == 0 ? homes : 0, count = ours + shown.Count;
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioMail_SectionTowns".Translate(), count.ToString());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioMail_SectionTowns".Translate(), count.ToString());
         if (townRows.Count > 0) y += bar.Draw(new Rect(0f, y, rect.width, 0f));
         var outer = new Rect(0f, y, rect.width, rect.height - y);
         if (count == 0)
@@ -346,7 +347,7 @@ public sealed partial class Window_RadioMail
     {
         Widgets.BeginGroup(rect);
         bool joint = JointResearch.Offered;
-        float y = PhobosRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, place == null ? "PhobosRadioMail_SectionSend".Translate().Resolve()
+        float y = KitRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, place == null ? "PhobosRadioMail_SectionSend".Translate().Resolve()
             : "PhobosRadioMail_SectionSendTo".Translate(place.LabelCap.Named("TOWN")).Resolve(), rightReserve: joint ? 160f : 0f);
         // Radio 0.160.0: research together with a town has a window of its own, opened at the town chosen here.
         if (joint)
@@ -373,7 +374,7 @@ public sealed partial class Window_RadioMail
             GUI.DrawTexture(new Rect(8f, row.y + 8f, 34f, 34f), kind.Def.Icon, ScaleMode.ScaleToFit);
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(50f, row.y + 4f, 200f, 24f), "<b>" + kind.Def.LabelCap + "</b>");
             float x = 50f;
-            void Pill(string text, Color colour) => x += PhobosRows.Pill(x, row.yMax - PhobosRows.PillHeight - 5f, text, colour) + 5f;
+            void Pill(string text, Color colour) => x += KitRows.Pill(x, row.yMax - KitRows.PillHeight - 5f, text, colour) + 5f;
             Pill(kind.Def.oneWay ? RadioData.Size(kind.Def.RequestBits)
                 : "PhobosRadioMail_PillSize".Translate(RadioData.Size(kind.Def.RequestBits).Named("THERE"), RadioData.Size(kind.Def.ReplyBits).Named("BACK")).Resolve(), SkyArc.DownColour);
             Pill(kind.Takes, Soft);
@@ -408,7 +409,7 @@ public sealed partial class Window_RadioMail
         foreach (MailGrade each in GradeSteps)
         {
             var box = new Rect(x, y, 92f, 24f);
-            if (PhobosRows.Toggle(box, GradeText(each), grade == each, "PhobosRadioPost_HowUrgentTip".Translate().Resolve())) grade = each;
+            if (KitRows.Toggle(box, GradeText(each), grade == each, "PhobosRadioPost_HowUrgentTip".Translate().Resolve())) grade = each;
             Widgets.DrawBoxSolid(new Rect(box.x, box.yMax - 3f, box.width, 3f), GradeColour(each));
             x += 96f;
         }
@@ -417,7 +418,7 @@ public sealed partial class Window_RadioMail
         {
             bool closed = CodeBooks.Between(home.Parent, place);
             var pill = new Rect(x + 8f, y, 0f, 24f);
-            pill.width = PhobosRows.Pill(pill.x, y + (24f - PhobosRows.PillHeight) / 2f, (closed ? "PhobosRadioSeal_PillSealed" : "PhobosRadioSeal_PillPlain").Translate().Resolve(), closed ? PhobosWidgets.Good : Soft);
+            pill.width = KitRows.Pill(pill.x, y + (24f - KitRows.PillHeight) / 2f, (closed ? "PhobosRadioSeal_PillSealed" : "PhobosRadioSeal_PillPlain").Translate().Resolve(), closed ? PhobosWidgets.Good : Soft);
             TooltipHandler.TipRegion(pill, (closed ? "PhobosRadioSeal_PillSealedTip" : "PhobosRadioSeal_PillPlainTip").Translate(place.LabelCap.Named("PLACE")).Resolve());
         }
         return y + 32f;

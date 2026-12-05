@@ -114,7 +114,7 @@ public sealed class PhobosListBar<T>
     public const float RowHigh = 22f, Gap = 4f;
     const float TagHigh = 18f, TurnWide = 22f;
 
-    static readonly Color TagFill = new(0.20f, 0.24f, 0.28f), TagInk = new(0.86f, 0.88f, 0.90f), Soft = new(0.74f, 0.77f, 0.79f);
+    static readonly Color TagFill = new(0.20f, 0.24f, 0.28f), TagInk = new(0.86f, 0.88f, 0.90f), Soft = KitColours.Quiet;
 
     readonly string list;
     readonly List<ListOrder<T>> orders = new();
@@ -282,7 +282,7 @@ public sealed class PhobosListBar<T>
 
     static bool Button(Rect rect, string label, string tip, bool lit = false)
     {
-        bool pressed = PhobosRows.Toggle(rect, label, lit, tip);
+        bool pressed = KitRows.Toggle(rect, label, lit, tip);
         return pressed || (lit && Widgets.ButtonInvisible(rect));
     }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
@@ -241,7 +242,7 @@ public sealed partial class Window_RadioMail
         foreach ((PhobosMailFolderDef? each, string words, float wide, string tip) in folderWords)
         {
             if (x + wide > rect.xMax) break;
-            if (PhobosRows.Toggle(new Rect(x, rect.y, wide, FolderHigh - 2f), words, each == folder, tip))
+            if (KitRows.Toggle(new Rect(x, rect.y, wide, FolderHigh - 2f), words, each == folder, tip))
             {
                 SoundDefOf.Click.PlayOneShotOnCamera();
                 ShowFolder(each);
@@ -352,7 +353,7 @@ public sealed partial class Window_RadioMail
         for (int i = manyWords.Length - 1; i >= 0; i--)
         {
             right -= manyWords[i].wide;
-            if (PhobosRows.Toggle(new Rect(right, rect.y + 1f, manyWords[i].wide, rect.height - 2f), manyWords[i].label, false, manyWords[i].tip)) pressed = i;
+            if (KitRows.Toggle(new Rect(right, rect.y + 1f, manyWords[i].wide, rect.height - 2f), manyWords[i].label, false, manyWords[i].tip)) pressed = i;
             right -= 3f;
         }
         if (manyCount != ticks.Count)
@@ -434,7 +435,7 @@ public sealed partial class Window_RadioMail
         Widgets.DrawBoxSolid(row, RowFill);
         if (selected != null && message.id == selected.id) Widgets.DrawHighlightSelected(row);
         Widgets.DrawHighlightIfMouseover(row);
-        PhobosRows.Edge(row, message.read ? new Color(1f, 1f, 1f, 0.08f) : GradeColour(message.grade));
+        KitRows.Edge(row, message.read ? new Color(1f, 1f, 1f, 0.08f) : GradeColour(message.grade));
         // Radio 0.219.0: the game's own box, so pressing one and dragging over the others ticks or unticks them all; Shift with a click ticks all between two. An old
         // letter, kept with its researcher, can be neither pinned nor thrown away here, and has none.
         if (!RadioMail.IsOld(message))
@@ -464,7 +465,7 @@ public sealed partial class Window_RadioMail
         foreach ((string text, Color colour, float wide) in words.Marks)
         {
             right -= wide;
-            PhobosRows.Pill(new Rect(right, row.y + 27f, wide, PhobosRows.PillHeight), text, colour);
+            KitRows.Pill(new Rect(right, row.y + 27f, wide, KitRows.PillHeight), text, colour);
             right -= 4f;
         }
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(left + 46f, row.y + 26f, right - left - 48f, 20f), words.Subject);
@@ -494,7 +495,7 @@ public sealed partial class Window_RadioMail
     void Note(Rect rect, string note)
     {
         Widgets.DrawBoxSolid(rect, new Color(1f, 1f, 1f, 0.045f));
-        PhobosRows.Edge(rect, SkyArc.DownColour);
+        KitRows.Edge(rect, SkyArc.DownColour);
         float wide = rect.width - 34f, high;
         using (new TextBlock(GameFont.Small))
         {

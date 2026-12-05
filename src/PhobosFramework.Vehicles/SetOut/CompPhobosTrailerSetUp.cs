@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using RimWorld;
 using Vehicles;
 using Verse;
@@ -74,12 +75,12 @@ public sealed class CompPhobosTrailerSetUp : CompPhobosSetUp
 
     public override string? CompInspectStringExtra()
     {
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             return HandOrderLine;
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     const string GuardKey = "A trailer's set-up line";

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
@@ -139,7 +140,7 @@ public sealed partial class Window_RadioMail
 
     void UnderWay(Rect rect)
     {
-        float under = Mathf.Min(rect.height * 0.42f, PhobosRows.SectionHeight + 8f + Mathf.Max(1, satellites.Count) * SatelliteHeight + (refusal != null ? 44f : 0f));
+        float under = Mathf.Min(rect.height * 0.42f, KitRows.SectionHeight + 8f + Mathf.Max(1, satellites.Count) * SatelliteHeight + (refusal != null ? 44f : 0f));
         Pieces(new Rect(rect.x, rect.y, rect.width, rect.height - under - Gap));
         Widgets.BeginGroup(new Rect(rect.x, rect.yMax - under, rect.width, under));
         try
@@ -154,7 +155,7 @@ public sealed partial class Window_RadioMail
 
     void Satellites(float width, float high)
     {
-        float y = PhobosRows.SectionBar(0f, width, SatelliteTextures.Satellite, "PhobosRadioMail_SectionSatellites".Translate(), satellites.Count.ToString(), rightReserve: 130f);
+        float y = KitRows.SectionBar(0f, width, SatelliteTextures.Satellite, "PhobosRadioMail_SectionSatellites".Translate(), satellites.Count.ToString(), rightReserve: 130f);
         if (satellites.Count > 0 && Widgets.ButtonText(new Rect(width - 150f, 1f, 118f, 23f), "PhobosRadioSat_PassesLabel".Translate())) Window_SatellitePasses.Open();
         if (refusal != null)
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, PhobosWidgets.Caution))
@@ -172,11 +173,11 @@ public sealed partial class Window_RadioMail
         {
             var rect = new Rect(0f, y, width, SatelliteHeight - 4f);
             Widgets.DrawBoxSolid(rect, new Color(1f, 1f, 1f, 0.03f));
-            PhobosRows.Edge(rect, row.Serves ? PhobosWidgets.Good : PhobosWidgets.Off);
+            KitRows.Edge(rect, row.Serves ? PhobosWidgets.Good : PhobosWidgets.Off);
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(10f, y, 90f, rect.height), row.Satellite.Label);
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(100f, y, width - 340f, rect.height), row.Pass);
             double all = row.Satellite.Payload.MemoryBits;
-            PhobosRows.ThinBar(new Rect(width - 230f, y + 22f, 220f, 6f), (float)(row.Held / all), row.Held > all * 0.8 ? PhobosWidgets.Caution : SkyArc.DownColour);
+            KitRows.ThinBar(new Rect(width - 230f, y + 22f, 220f, 6f), (float)(row.Held / all), row.Held > all * 0.8 ? PhobosWidgets.Caution : SkyArc.DownColour);
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, Soft)) Widgets.Label(new Rect(width - 230f, y + 2f, 220f, 18f), SatelliteMail.MemoryText(row.Satellite));
             TooltipHandler.TipRegion(rect, "PhobosRadioMail_RowTip".Translate());
             y += SatelliteHeight;
@@ -187,7 +188,7 @@ public sealed partial class Window_RadioMail
     void Pieces(Rect rect)
     {
         Widgets.BeginGroup(rect);
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioMail_SectionUnderWay".Translate(), pieces.Count(piece => piece.Item is { letter: null }) + " / " + SatelliteMail.MostUnderWay);
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioMail_SectionUnderWay".Translate(), pieces.Count(piece => piece.Item is { letter: null }) + " / " + SatelliteMail.MostUnderWay);
         PhobosListBar<PieceRow> bar = PiecesBar;
         bar.Refresh(pieces, piecesVersion);
         IReadOnlyList<PieceRow> shown = bar.Shown;
@@ -207,8 +208,8 @@ public sealed partial class Window_RadioMail
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(42f, row.y + 25f, row.width - 300f, 20f), piece.Doing.Truncate(row.width - 302f));
             if (piece.Item is { grade: > MailGrade.Routine } urgent)
             {
-                PhobosRows.Edge(row, GradeColour(urgent.grade));
-                PhobosRows.Pill(row.xMax - 330f, row.y + 6f, GradeText(urgent.grade), GradeColour(urgent.grade));
+                KitRows.Edge(row, GradeColour(urgent.grade));
+                KitRows.Pill(row.xMax - 330f, row.y + 6f, GradeText(urgent.grade), GradeColour(urgent.grade));
             }
             if (piece.Item is not { } item)
             {
@@ -240,7 +241,7 @@ public sealed partial class Window_RadioMail
         {
             var stage = (MailStage)leg;
             Color colour = stage == MailStage.Answering ? Writing : MailRule.GoesUp(stage) ? SkyArc.UpColour : SkyArc.DownColour;
-            PhobosRows.ThinBar(new Rect(rect.x + leg * (wide + Gap), rect.y, wide, rect.height), stage < item.Stage ? 1f : stage == item.Stage ? SatelliteMail.LegShare(item) : 0f, colour);
+            KitRows.ThinBar(new Rect(rect.x + leg * (wide + Gap), rect.y, wide, rect.height), stage < item.Stage ? 1f : stage == item.Stage ? SatelliteMail.LegShare(item) : 0f, colour);
         }
     }
 }

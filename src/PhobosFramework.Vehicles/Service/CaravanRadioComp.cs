@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using RimWorld;
 using RimWorld.Planet;
 using Vehicles;
@@ -23,8 +24,8 @@ public class WorldObjectComp_PhobosCaravanRadio : WorldObjectComp
 
     public override string? CompInspectStringExtra()
     {
-        // Guarded: the game asks for this every frame while the caravan is selected (UiGuard).
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        // Guarded: the game asks for this every frame while the caravan is selected (KitGuard).
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             if (OnFoot is not { } caravan) return null;
@@ -32,7 +33,7 @@ public class WorldObjectComp_PhobosCaravanRadio : WorldObjectComp
             string heard = string.Join("\n", ConvoyRadio.HeardLines(caravan));
             return heard.Length == 0 ? reach : reach == null ? heard : reach + "\n" + heard;
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     public override IEnumerable<Gizmo> GetGizmos()

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using UnityEngine;
 using Vehicles;
 using Verse;
@@ -69,11 +70,11 @@ public static class DamageSheet
         var rect = new Rect(mouse.x + PopupGap, mouse.y + PopupGap, PopupSize, PopupSize);
         if (rect.xMax > UI.screenWidth) rect.x = mouse.x - PopupGap - PopupSize;
         if (rect.yMax > UI.screenHeight) rect.y = mouse.y - PopupGap - PopupSize;
-        if (UiGuard.Resting(PopupGuardKey)) return;
+        if (KitGuard.Resting(PopupGuardKey)) return;
         Find.WindowStack.ImmediateWindow(PopupId, rect, WindowLayer.Super, () =>
         {
             try { Draw(new Rect(0f, 0f, PopupSize, PopupSize), def, parts, null); }
-            catch (System.Exception e) { UiGuard.Report(PopupGuardKey, e); }
+            catch (System.Exception e) { KitGuard.Report(PopupGuardKey, e); }
         }, doBackground: false);
     }
 

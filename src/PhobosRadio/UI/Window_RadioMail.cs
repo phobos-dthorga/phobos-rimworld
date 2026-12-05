@@ -30,7 +30,7 @@ public sealed partial class Window_RadioMail : KitPanel
     const int ReadTicks = 60, KindsTicks = 250, TownsTicks = 2500;
     const float TitleHigh = 36f, TabsHigh = 28f, Gap = 8f;
 
-    static readonly Color Soft = new(0.74f, 0.77f, 0.79f), RowFill = new(1f, 1f, 1f, 0.03f);
+    static readonly Color Soft = KitColours.Quiet, RowFill = new(1f, 1f, 1f, 0.03f);
     static readonly Color[] GradeColours = { new(0.427f, 0.459f, 0.486f), new(0.910f, 0.831f, 0.416f), new(0.949f, 0.651f, 0.353f), new(1f, 0.365f, 0.302f) };
 
     Map home;
@@ -273,7 +273,7 @@ public sealed partial class Window_RadioMail : KitPanel
         {
             float wide;
             using (new TextBlock(GameFont.Tiny)) wide = Mathf.Max(120f, Text.CalcSize(label).x + 28f);
-            if (PhobosRows.Toggle(new Rect(x, rect.y, wide, rect.height), label, pane == which, tip))
+            if (KitRows.Toggle(new Rect(x, rect.y, wide, rect.height), label, pane == which, tip))
             {
                 pane = which;
                 readTick = -99999;

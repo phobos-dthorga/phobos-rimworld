@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld.Planet;
@@ -133,7 +134,7 @@ public class ITab_RadioHfBands : StationTab
         }
         const int Segments = 12;
         int lit = Mathf.Clamp(Mathf.RoundToInt((float)(page.Sunspots / SolarCycle.BusySunspots) * Segments), 0, Segments);
-        PhobosRows.SegmentMeter(new Rect(x, sun.y + 4f, StationPanel.MeterWidth, 14f), lit, Segments, Segments, StationPanel.AmberDim, StationPanel.AmberDim, SunOff);
+        KitRows.SegmentMeter(new Rect(x, sun.y + 4f, StationPanel.MeterWidth, 14f), lit, Segments, Segments, StationPanel.AmberDim, StationPanel.AmberDim, SunOff);
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, StationPanel.Amber))
             Widgets.Label(new Rect(x + StationPanel.MeterWidth + 8f, sun.y, 60f, sun.height), page.Sunspots.ToString("0"));
         if (Mouse.IsOver(sun))
@@ -147,7 +148,7 @@ public class ITab_RadioHfBands : StationTab
     /// <summary>The bands against the distances, this hour: a band glows in its own colour where it is open, brighter the more days it is.</summary>
     private static float Board(HfBoardPage page, float width, float y)
     {
-        y = PhobosRows.SectionBar(y, width, RadioTextures.Signal, "PhobosRadioHf_Board".Translate(),
+        y = KitRows.SectionBar(y, width, RadioTextures.Signal, "PhobosRadioHf_Board".Translate(),
             "PhobosRadioHf_PanelOpen".Translate(page.OpenBands.Named("OPEN"), page.Bands.Count.Named("BANDS")));
         bool plain = RadioMod.Settings.displayMode == DisplayMode.Plain;
         IReadOnlyList<int> distances = HfForecast.DistancesKm;
@@ -157,7 +158,7 @@ public class ITab_RadioHfBands : StationTab
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, ColoredText.SubtleGrayColor))
             Widgets.Label(new Rect(4f, y, NameWidth, 18f), "PhobosRadioHf_Km".Translate());
         for (int i = 0; i < distances.Count; i++)
-            if (PhobosRows.Toggle(new Rect(NameWidth + i * cell + 1f, y, cell - 2f, 18f), distances[i].ToString("N0"), distances[i] == page.DayKm,
+            if (KitRows.Toggle(new Rect(NameWidth + i * cell + 1f, y, cell - 2f, 18f), distances[i].ToString("N0"), distances[i] == page.DayKm,
                     "PhobosRadioHf_PickDay".Translate(distances[i].ToString("N0").Named("KM"))))
                 dayKm = distances[i];
         y += 21f;
@@ -202,7 +203,7 @@ public class ITab_RadioHfBands : StationTab
     {
         bool has = band.Antennas.Count > 0;
         Widgets.DrawBoxSolid(rect, new Color(1f, 1f, 1f, 0.04f));
-        PhobosRows.Edge(rect, colour);
+        KitRows.Edge(rect, colour);
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, has ? Color.white : new Color(1f, 1f, 1f, 0.42f)))
             Widgets.Label(new Rect(rect.x + 8f, rect.y, rect.width - 8f, rect.height), band.Band.ShortLabel.Truncate(rect.width - 8f));
         RadarNoiseView.Mark(rect, band.Radar);
@@ -241,7 +242,7 @@ public class ITab_RadioHfBands : StationTab
     /// marked, and when each is open at its right.</summary>
     private float Day(Map map, HfBoardPage page, float width, float y)
     {
-        y = PhobosRows.SectionBar(y + 2f, width, RadioLogIcons.Reach, "PhobosRadioHf_Day".Translate(page.DayKm.ToString("N0").Named("KM")));
+        y = KitRows.SectionBar(y + 2f, width, RadioLogIcons.Reach, "PhobosRadioHf_Day".Translate(page.DayKm.ToString("N0").Named("KM")));
         if (dayPicture == null || !ReferenceEquals(dayPainted, page.Bands[0].Day)) PaintDay(page);
         float chartWidth = width - NameWidth - HoursWidth;
         var chart = new Rect(NameWidth, y, chartWidth, SkyHeight + 2f + page.Bands.Count * RibbonHeight);
@@ -335,14 +336,14 @@ public class ITab_RadioHfBands : StationTab
     /// steps of its power heard on each band, then the towns heard on the bands that have no beacons.</summary>
     private static float Heard(HfBoardPage page, float width, float y, float top, float bottom)
     {
-        y = PhobosRows.SectionBar(y + 2f, width, RadioLogIcons.Friends, "PhobosRadioHf_Beacons".Translate(),
+        y = KitRows.SectionBar(y + 2f, width, RadioLogIcons.Friends, "PhobosRadioHf_Beacons".Translate(),
             page.Monitor ? "PhobosRadioHf_BeaconsCount".Translate(page.Beacons.Count.Named("HEARD"), page.ChainCount.Named("COUNT")) : null);
         if (!page.Monitor) return StationPanel.DimLine(width, y, "PhobosRadioHf_NoMonitor".Translate());
         if (page.Beacons.Count == 0) y = StationPanel.DimLine(width, y, "PhobosRadioHf_NoBeacons".Translate());
         else y = Beacons(page, width, y, top, bottom);
         if (page.Towns.Count == 0) return y;
 
-        y = PhobosRows.SectionBar(y + 2f, width, RadioLogIcons.Reach, "PhobosRadioHf_Towns".Translate());
+        y = KitRows.SectionBar(y + 2f, width, RadioLogIcons.Reach, "PhobosRadioHf_Towns".Translate());
         foreach (HfForecast.HeardNow heard in page.Towns)
         {
             Color colour = HfRose.ColorOf(IndexOf(page, heard.Band));
@@ -350,7 +351,7 @@ public class ITab_RadioHfBands : StationTab
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft))
             {
                 float height = Mathf.Max(18f, Text.CalcHeight(places, width - NameWidth - 4f) + 2f);
-                PhobosRows.Edge(new Rect(0f, y, width, height), colour);
+                KitRows.Edge(new Rect(0f, y, width, height), colour);
                 GUI.color = colour;
                 Widgets.Label(new Rect(8f, y, NameWidth - 8f, height), heard.Band.ShortLabel.Truncate(NameWidth - 8f));
                 GUI.color = heard.Places.Count > 0 ? Color.white : Ink;

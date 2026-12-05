@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Phobos.Framework.Bulk;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using RimWorld;
 using Vehicles;
 using Verse;
@@ -157,13 +158,13 @@ public class CompPhobosBulkHold : VehicleComp, IBulkHold, IVehicleCarriedLoad
 
     public override string? CompInspectStringExtra()
     {
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             BulkPour.Age(this);
             return BulkPour.InspectLine(this, pouring);
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     const string GuardKey = "A vehicle's bulk hold line";

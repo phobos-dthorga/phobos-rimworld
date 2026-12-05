@@ -76,7 +76,7 @@ public class Window_Backbone : KitPanel
         var body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - CloseButSize.y - 8f);
         var view = new Rect(0f, 0f, body.width - 16f, viewHeight);
         Widgets.BeginScrollView(body, ref scroll, view);
-        float y = PhobosRows.SectionBar(0f, view.width, BackboneTextures.Dish, "PhobosRadioMw_SectionDishes".Translate(), dishes.Count.ToString());
+        float y = KitRows.SectionBar(0f, view.width, BackboneTextures.Dish, "PhobosRadioMw_SectionDishes".Translate(), dishes.Count.ToString());
         if (dishes.Count == 0)
         {
             string how = (place is IDishSite ? "PhobosRadioMw_NoDishesAway" : "PhobosRadioMw_NoDishesHome").Translate().Resolve();
@@ -88,7 +88,7 @@ public class Window_Backbone : KitPanel
             y = dish.Link is { } link ? LinkCard(link, dish, view.width, y) : FreeCard(dish, view.width, y);
         if (joined.Count > 0)
         {
-            y = PhobosRows.SectionBar(y + 4f, view.width, RadioTextures.Signal, "PhobosRadioMw_SectionJoined".Translate(), joined.Count.ToString());
+            y = KitRows.SectionBar(y + 4f, view.width, RadioTextures.Signal, "PhobosRadioMw_SectionJoined".Translate(), joined.Count.ToString());
             foreach ((WorldObject far, BackboneWay way) in joined) y = JoinedRow(far, way, view.width, y);
         }
         Widgets.EndScrollView();
@@ -99,7 +99,7 @@ public class Window_Backbone : KitPanel
     {
         var card = new Rect(0f, y, width, FreeHeight);
         Widgets.DrawBoxSolid(card, new Color(1f, 1f, 1f, 0.03f));
-        PhobosRows.Edge(card, PhobosWidgets.Off);
+        KitRows.Edge(card, PhobosWidgets.Off);
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
             Widgets.Label(new Rect(12f, y, width - 200f, FreeHeight), "PhobosRadioMw_FreeDish".Translate(dish.Name.Named("DISH"),
                 dish.Figures.diameterMetres.ToString("0.#").Named("METRES")));
@@ -134,7 +134,7 @@ public class Window_Backbone : KitPanel
         var card = new Rect(0f, y, width, height);
         Color colour = BackboneText.Colour(link.State);
         Widgets.DrawBoxSolid(card, new Color(1f, 1f, 1f, 0.03f));
-        PhobosRows.Edge(card, colour);
+        KitRows.Edge(card, colour);
         float x = 12f;
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, new Color(1f, 0.85f, 0.5f)))
         {
@@ -142,14 +142,14 @@ public class Window_Backbone : KitPanel
             Widgets.Label(new Rect(x, y, 520f, HeaderHeight), title.Truncate(520f));
             x += Mathf.Min(520f, Text.CalcSize(title).x) + 12f;
         }
-        x += PhobosRows.Pill(x, y + (HeaderHeight - PhobosRows.PillHeight) / 2f, BackboneText.Word(link.State), colour) + 6f;
+        x += KitRows.Pill(x, y + (HeaderHeight - KitRows.PillHeight) / 2f, BackboneText.Word(link.State), colour) + 6f;
         if (BackboneText.Light(link) is { } light)
         {
-            float wideAs = PhobosRows.Pill(x, y + (HeaderHeight - PhobosRows.PillHeight) / 2f, light.Word, light.Colour);
+            float wideAs = KitRows.Pill(x, y + (HeaderHeight - KitRows.PillHeight) / 2f, light.Word, light.Colour);
             TooltipHandler.TipRegion(new Rect(x, y, wideAs, HeaderHeight), light.Why);
             x += wideAs + 6f;
         }
-        if (link.Carrying) PhobosRows.Pill(x, y + (HeaderHeight - PhobosRows.PillHeight) / 2f, "PhobosRadioMw_WordCarrying".Translate(), PhobosWidgets.Good);
+        if (link.Carrying) KitRows.Pill(x, y + (HeaderHeight - KitRows.PillHeight) / 2f, "PhobosRadioMw_WordCarrying".Translate(), PhobosWidgets.Good);
         float at = y + HeaderHeight;
         if (path != null)
         {
@@ -164,7 +164,7 @@ public class Window_Backbone : KitPanel
         int tile = 0;
         void Tile(string label, string value, Color ink, string? tip = null)
         {
-            PhobosRows.Tile(new Rect(8f + tile % 3 * (wide + Gap), at + tile / 3 * (TileHeight + Gap), wide, TileHeight), label, value, ink, tip);
+            KitRows.Tile(new Rect(8f + tile % 3 * (wide + Gap), at + tile / 3 * (TileHeight + Gap), wide, TileHeight), label, value, ink, tip);
             tile++;
         }
         Color SpeedInk(double bps) => bps > 0 ? Color.white : PhobosWidgets.Caution;

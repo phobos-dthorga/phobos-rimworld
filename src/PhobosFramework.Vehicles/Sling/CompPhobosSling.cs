@@ -1,6 +1,7 @@
 using Phobos.Framework.Interface;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -1152,10 +1153,10 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking
 
     public override string? CompInspectStringExtra()
     {
-        // Guarded: the game asks for this every frame while the thing is selected (UiGuard).
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        // Guarded: the game asks for this every frame while the thing is selected (KitGuard).
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try { return InspectLine(); }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     const string GuardKey = "A helicopter's sling line";

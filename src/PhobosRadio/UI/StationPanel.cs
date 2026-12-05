@@ -178,7 +178,7 @@ public static class StationPanel
     /// <paramref name="instead"/>.</summary>
     public static void Meter(Rect rect, SReading reading, string? instead = null)
     {
-        PhobosRows.SegmentMeter(new Rect(rect.x, rect.y, rect.width, 14f), reading.Lit, SMeter.Segments, 9, MeterOn, PhobosWidgets.Bad, MeterOff);
+        KitRows.SegmentMeter(new Rect(rect.x, rect.y, rect.width, 14f), reading.Lit, SMeter.Segments, 9, MeterOn, PhobosWidgets.Bad, MeterOff);
         string label = instead ?? (RadioMod.Settings.displayMode == DisplayMode.Plain ? PlainWords(reading) : ReadingText(reading));
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, reading.Lit > 0 ? Amber : ColoredText.SubtleGrayColor))
             Widgets.Label(new Rect(rect.x - 30f, rect.y + 15f, rect.width + 30f, 16f), label);

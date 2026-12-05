@@ -25,7 +25,7 @@ public enum TelescopeScreen { Sky, Pulsars, Chemistry, Rocks, Galaxy, Odd, Book,
 public partial class Window_Telescope : KitPanel
 {
     const float SideWide = 290f, Gap = 10f, PictureGap = 8f;
-    static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Ink = new(1f, 0.85f, 0.5f), Back = new(0.016f, 0.024f, 0.055f), Edge = new(1f, 1f, 1f, 0.16f), Mark = new(0.55f, 0.95f, 0.95f);
+    static readonly Color Soft = KitColours.Quiet, Ink = new(1f, 0.85f, 0.5f), Back = new(0.016f, 0.024f, 0.055f), Edge = new(1f, 1f, 1f, 0.16f), Mark = new(0.55f, 0.95f, 0.95f);
 
     static TelescopeScreen screen;
     ITelescope? telescope;

@@ -7,6 +7,7 @@ namespace Phobos.Framework.Interface;
 /// The list pieces' first name (Framework 0.393.0). They live in the UI kit as <see cref="Kit.KitRows"/> since Framework 0.475.0; this name
 /// forwards to it and stays until the next version that raises the first number.
 /// </summary>
+[System.Obsolete("Use Phobos.Framework.Kit.KitRows, the D'thorga UI kit's name since Framework 0.475.0; this one goes at the next first-number version.")]
 public static class PhobosRows
 {
     public const float SectionHeight = Kit.KitRows.SectionHeight;

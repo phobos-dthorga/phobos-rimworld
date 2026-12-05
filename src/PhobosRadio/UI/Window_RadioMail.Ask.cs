@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -114,7 +115,7 @@ public sealed partial class Window_RadioMail
     {
         Widgets.BeginGroup(rect);
         bool compare = TownPrices.Sheets.Count > 0;
-        float y = PhobosRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, Asked is { } of ? "PhobosRadioAsk_SectionOf".Translate(of.LabelCap.Named("TOWN")).Resolve() : "PhobosRadioAsk_Section".Translate().Resolve(),
+        float y = KitRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, Asked is { } of ? "PhobosRadioAsk_SectionOf".Translate(of.LabelCap.Named("TOWN")).Resolve() : "PhobosRadioAsk_Section".Translate().Resolve(),
             rightReserve: compare ? 160f : 0f);
         if (compare)
         {
@@ -150,7 +151,7 @@ public sealed partial class Window_RadioMail
         SatelliteMailDef def = ask.Def;
         bool may = ask.Refusal == null, on = may && ticked.Contains(def);
         Widgets.DrawBoxSolid(row, on ? new Color(1f, 1f, 1f, 0.07f) : RowFill);
-        if (on) PhobosRows.Edge(row, SkyArc.DownColour);
+        if (on) KitRows.Edge(row, SkyArc.DownColour);
         bool set = on;
         Widgets.Checkbox(new Vector2(row.x + 10f, row.y + 10f), ref set, 24f, disabled: !may);
         GUI.color = may ? Color.white : new Color(1f, 1f, 1f, 0.5f);
@@ -161,7 +162,7 @@ public sealed partial class Window_RadioMail
         // Why it cannot go now is worth more room than what it is.
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, may ? Soft : PhobosWidgets.Caution)) Widgets.Label(new Rect(row.x + 84f, row.y + 25f, row.width - 94f - (side ? 150f : 0f), 48f), ask.Refusal ?? def.description);
         float x = row.x + 84f;
-        void Pill(string text, Color colour) => x += PhobosRows.Pill(x, row.yMax - PhobosRows.PillHeight - 5f, text, colour) + 5f;
+        void Pill(string text, Color colour) => x += KitRows.Pill(x, row.yMax - KitRows.PillHeight - 5f, text, colour) + 5f;
         Pill("PhobosRadioMail_PillSize".Translate(RadioData.Size(def.RequestBits).Named("THERE"), RadioData.Size(def.ReplyBits).Named("BACK")).Resolve(), SkyArc.DownColour);
         Pill(ask.Takes, Soft);
         if (def.goodwillCost > 0) Pill("PhobosRadioMail_PillGoodwill".Translate((-def.goodwillCost).ToStringWithSign().Named("GOODWILL")).Resolve(), PhobosWidgets.Caution);
@@ -232,7 +233,7 @@ public sealed partial class Window_RadioMail
         // Why an order waits is found at each look, with nothing to say it changed: the list is put in order again as often as the window reads.
         bar.Refresh(MailOrders.Orders, readTick ^ (MailOrders.Orders.Count << 20));
         IReadOnlyList<MailOrder> orders = bar.Shown;
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioAsk_SectionOrders".Translate().Resolve(), MailOrders.Orders.Count + " / " + MailOrders.Most);
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioAsk_SectionOrders".Translate().Resolve(), MailOrders.Orders.Count + " / " + MailOrders.Most);
         if (MailOrders.Orders.Count > 2) y += bar.Draw(new Rect(0f, y, rect.width, 0f));
         var outer = new Rect(0f, y, rect.width, rect.height - y);
         var view = new Rect(0f, 0f, rect.width - 16f, orders.Count * OrderHigh);

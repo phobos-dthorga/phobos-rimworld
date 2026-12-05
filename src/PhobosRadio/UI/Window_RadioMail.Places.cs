@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -88,15 +89,15 @@ public sealed partial class Window_RadioMail
         Widgets.BeginGroup(rect);
         try
         {
-            float y = PhobosRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, "PhobosRadioSteps_SectionHours".Translate(), MailPlaces.Hours.Count + " / " + RadioRulesDef.Current.mailHours);
+            float y = KitRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, "PhobosRadioSteps_SectionHours".Translate(), MailPlaces.Hours.Count + " / " + RadioRulesDef.Current.mailHours);
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(6f, y, rect.width - HoursWide - 30f, 34f), "PhobosRadioSteps_HoursText".Translate());
             SetHours(new Rect(rect.width - HoursWide - 16f, y + 5f, HoursWide, 22f));
             y += 40f;
-            float codes = codeRows.Count == 0 ? PhobosRows.SectionHeight + 40f : Mathf.Min(PhobosRows.SectionHeight + 6f + codeRows.Count * CodeHigh, (rect.height - y) / 3f);
+            float codes = codeRows.Count == 0 ? KitRows.SectionHeight + 40f : Mathf.Min(KitRows.SectionHeight + 6f + codeRows.Count * CodeHigh, (rect.height - y) / 3f);
             Codes(new Rect(0f, rect.height - codes, rect.width, codes));
             rect.height -= codes + 8f;
             int chosen = MailPlaces.Holders.Count;
-            y = PhobosRows.SectionBar(y, rect.width, null, "PhobosRadioSteps_SectionPlaces".Translate(), chosen + " / " + RadioRulesDef.Current.mailHolders);
+            y = KitRows.SectionBar(y, rect.width, null, "PhobosRadioSteps_SectionPlaces".Translate(), chosen + " / " + RadioRulesDef.Current.mailHolders);
             var outer = new Rect(0f, y, rect.width, rect.height - y);
             if (placeRows.Count == 0)
             {
@@ -132,7 +133,7 @@ public sealed partial class Window_RadioMail
     /// <summary>Who has a code book of the colony's, and where those are that are on their way; or how to come by one.</summary>
     void Codes(Rect rect)
     {
-        float y = PhobosRows.SectionBar(rect.y, rect.width, MailEyesDefOf.PhobosRadio_CodeBook.uiIcon, "PhobosRadioSeal_Section".Translate(), codeRows.Count.ToString());
+        float y = KitRows.SectionBar(rect.y, rect.width, MailEyesDefOf.PhobosRadio_CodeBook.uiIcon, "PhobosRadioSeal_Section".Translate(), codeRows.Count.ToString());
         var outer = new Rect(rect.x, y, rect.width, rect.yMax - y);
         if (codeRows.Count == 0)
         {
@@ -147,7 +148,7 @@ public sealed partial class Window_RadioMail
             (CodePair pair, string title, string state) = codeRows[i];
             var row = new Rect(0f, i * CodeHigh, view.width, CodeHigh - 3f);
             Widgets.DrawBoxSolid(row, RowFill);
-            PhobosRows.Edge(row, pair.inUse ? PhobosWidgets.Good : PhobosWidgets.Caution);
+            KitRows.Edge(row, pair.inUse ? PhobosWidgets.Good : PhobosWidgets.Caution);
             float left = row.width * 0.42f;
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(10f, row.y, left - 12f, row.height), title.Truncate(left - 14f));
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(left, row.y, row.width - left - 100f, row.height), state.Truncate(row.width - left - 102f));
@@ -193,7 +194,7 @@ public sealed partial class Window_RadioMail
     bool Holder(Rect row, PlaceRow each)
     {
         Widgets.DrawBoxSolid(row, RowFill);
-        if (each.Chosen) PhobosRows.Edge(row, each.Passes ? PhobosWidgets.Good : PhobosWidgets.Caution);
+        if (each.Chosen) KitRows.Edge(row, each.Passes ? PhobosWidgets.Good : PhobosWidgets.Caution);
         GUI.color = each.Place.ExpandingIconColor;
         GUI.DrawTexture(new Rect(9f, row.y + 9f, 24f, 24f), each.Place.ExpandingIcon, ScaleMode.ScaleToFit);
         GUI.color = Color.white;

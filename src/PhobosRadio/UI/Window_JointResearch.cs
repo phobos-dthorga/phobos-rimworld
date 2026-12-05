@@ -23,7 +23,7 @@ public class Window_JointResearch : KitPanel
 {
     const int ReadTicks = 60, ListTicks = 2500;
     const float TownsWidth = 270f, TownHeight = 46f, ProjectHeight = 30f, LettersWidth = 230f, LetterHeight = 38f, Gap = 10f;
-    static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Paper = new(0.925f, 0.89f, 0.80f), Ink = new(0.15f, 0.13f, 0.11f);
+    static readonly Color Soft = KitColours.Quiet, Paper = new(0.925f, 0.89f, 0.80f), Ink = new(0.15f, 0.13f, 0.11f);
     static readonly Color Ours = new(0.36f, 0.62f, 0.82f), Theirs = new(0.85f, 0.68f, 0.23f);
 
     /// <summary>The name of the list of towns, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="JointTownRow"/>.</summary>
@@ -206,7 +206,7 @@ public class Window_JointResearch : KitPanel
     void Towns(Rect rect)
     {
         Widgets.BeginGroup(rect);
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioJoint_SectionTowns".Translate(), towns.Count.ToString());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioJoint_SectionTowns".Translate(), towns.Count.ToString());
         var outer = new Rect(0f, y, rect.width, rect.height - y);
         if (towns.Count == 0)
         {
@@ -234,7 +234,7 @@ public class Window_JointResearch : KitPanel
             JointPartner? known = JointResearch.PartnerOf(each);
             if (each == town) Widgets.DrawHighlightSelected(row);
             Widgets.DrawHighlightIfMouseover(row);
-            PhobosRows.Edge(row, known?.project != null ? PhobosWidgets.Good : known != null ? Theirs : PhobosWidgets.Off);
+            KitRows.Edge(row, known?.project != null ? PhobosWidgets.Good : known != null ? Theirs : PhobosWidgets.Off);
             if (each.Faction?.def.FactionIcon is { } icon)
             {
                 GUI.color = each.Faction.Color;
@@ -263,7 +263,7 @@ public class Window_JointResearch : KitPanel
     {
         var card = new Rect(rect.x, rect.y, rect.width, 84f);
         Widgets.DrawBoxSolid(card, new Color(1f, 1f, 1f, 0.04f));
-        PhobosRows.Edge(card, Theirs);
+        KitRows.Edge(card, Theirs);
         using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft)) Widgets.Label(new Rect(card.x + 14f, card.y + 4f, card.width - 250f, 30f), person!.Name.Truncate(card.width - 252f));
         bool elder = JointJourneys.NoRadio(town);
         NamedArgument manner = (person.Manner?.label ?? "").Named("MANNER"), place = town!.Label.Named("TOWN"), faction = (town.Faction?.Name ?? "").Named("FACTION");
@@ -274,7 +274,7 @@ public class Window_JointResearch : KitPanel
         float trust = partner?.Trust ?? 0f;
         var known = new Rect(card.xMax - 226f, card.y + 8f, 216f, 46f);
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight)) Widgets.Label(new Rect(known.x, known.y, known.width, 20f), JointResearch.TrustText(trust));
-        PhobosRows.ThinBar(new Rect(known.x + 60f, known.y + 26f, known.width - 60f, 6f), trust, Theirs);
+        KitRows.ThinBar(new Rect(known.x + 60f, known.y + 26f, known.width - 60f, 6f), trust, Theirs);
         TooltipHandler.TipRegion(known, "PhobosRadioJoint_TrustTip".Translate(JointWorkRule.Share(trust, JointResearch.Figures).ToString("P0").Named("SHARE"),
             JointWorkRule.Share(1, JointResearch.Figures).ToString("P0").Named("MOST"), JointWorkRule.Extra(true, false, JointResearch.Figures).ToString("P0").Named("FIELD"),
             (JointWorkRule.Extra(true, true, JointResearch.Figures) - JointWorkRule.Extra(true, false, JointResearch.Figures)).ToString("P0").Named("INTEREST"), (partner?.finished ?? 0).Named("FINISHED"), (partner?.rounds ?? 0).Named("ROUNDS"))
@@ -292,9 +292,9 @@ public class Window_JointResearch : KitPanel
         using (new TextBlock(GameFont.Small)) high = Text.CalcHeight(asks, wide);
         var card = new Rect(rect.x, rect.y, rect.width, Mathf.Max(instead || offered ? 66f : 40f, high + 24f));
         Widgets.DrawBoxSolid(card, new Color(1f, 1f, 1f, 0.04f));
-        PhobosRows.Edge(card, with.Owes ? PhobosWidgets.Caution : Theirs);
+        KitRows.Edge(card, with.Owes ? PhobosWidgets.Caution : Theirs);
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(card.x + 14f, card.y + 6f, wide, high), asks);
-        PhobosRows.ThinBar(new Rect(card.x + 14f, card.y + high + 11f, wide, 5f), ask.Part, Theirs);
+        KitRows.ThinBar(new Rect(card.x + 14f, card.y + high + 11f, wide, 5f), ask.Part, Theirs);
         TooltipHandler.TipRegion(new Rect(card.x, card.y, wide + 14f, card.height), (offered ? check ? "PhobosRadioJoint_CheckTip" : "PhobosRadioJoint_OfferTip"
             : with.Owes ? "PhobosRadioJoint_AskHoldsTip" : ask.first ? "PhobosRadioJoint_FavourTip" : "PhobosRadioJoint_AskPatientTip").Translate(with.researcher.Named("RESEARCHER")));
         var no = new Rect(card.xMax - Buttons - 8f, card.yMax - 34f, Buttons, 28f);
@@ -372,7 +372,7 @@ public class Window_JointResearch : KitPanel
     void Projects(Rect rect)
     {
         Widgets.BeginGroup(rect);
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioJoint_SectionProjects".Translate(), choices.Count.ToString());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioJoint_SectionProjects".Translate(), choices.Count.ToString());
         if (wait.Length > 0)
         {
             // What they asked for, going by itself: by road only when the player says so, and then it can be called off.
@@ -420,7 +420,7 @@ public class Window_JointResearch : KitPanel
             var row = new Rect(0f, i * ProjectHeight, view.width, ProjectHeight - 2f);
             if (choice.Project == project) Widgets.DrawHighlightSelected(row);
             Widgets.DrawHighlightIfMouseover(row);
-            if (choice.GoodAt && choice.Refusal == null) PhobosRows.Edge(row, Theirs);
+            if (choice.GoodAt && choice.Refusal == null) KitRows.Edge(row, Theirs);
             Icon(new Rect(8f, row.y + 4f, 20f, 20f), choice.Field, choice.GoodAt ? 1f : 0.35f);
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, choice.Refusal == null ? Color.white : PhobosWidgets.Off))
                 Widgets.Label(new Rect(34f, row.y, row.width * 0.5f - 26f, row.height), choice.Project.LabelCap.ToString().Truncate(row.width * 0.5f - 30f));
@@ -466,7 +466,7 @@ public class Window_JointResearch : KitPanel
     void UnderWay(Rect rect, JointPartner with, ResearchProjectDef on)
     {
         Widgets.BeginGroup(rect);
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioJoint_SectionUnderWay".Translate(on.LabelCap.Named("PROJECT")));
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioJoint_SectionUnderWay".Translate(on.LabelCap.Named("PROJECT")));
         float progress = Find.ResearchManager.GetProgress(on), cost = Mathf.Max(1f, on.Cost);
         // Two colours on one bar: the colony's own, and what the town has added.
         var bar = new Rect(6f, y + 4f, rect.width - 12f, 14f);
@@ -552,7 +552,7 @@ public class Window_JointResearch : KitPanel
     {
         Widgets.BeginGroup(rect);
         int count = partner?.letters.Count ?? 0;
-        float y = PhobosRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, "PhobosRadioJoint_SectionLetters".Translate(person!.Name.Named("RESEARCHER")), count.ToString());
+        float y = KitRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, "PhobosRadioJoint_SectionLetters".Translate(person!.Name.Named("RESEARCHER")), count.ToString());
         if (partner == null || count == 0 || letter == null)
         {
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(6f, y + 4f, rect.width - 12f, 40f), "PhobosRadioJoint_NoLetters".Translate());

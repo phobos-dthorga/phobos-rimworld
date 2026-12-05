@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -344,8 +345,8 @@ public sealed class CompPhobosLitter : VehicleComp, IThingHolder, IKeepsTicking
 
     public override string? CompInspectStringExtra()
     {
-        // Guarded: the game asks for this every frame while the thing is selected (UiGuard).
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        // Guarded: the game asks for this every frame while the thing is selected (KitGuard).
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             if (Slots <= 0 && held.Count == 0) return null;
@@ -353,7 +354,7 @@ public sealed class CompPhobosLitter : VehicleComp, IThingHolder, IKeepsTicking
             if (held.Count > 0) line += "\n" + "PhobosLitter_InspectPatients".Translate(string.Join(", ", held.InnerListForReading.Select(p => p.LabelShort)).Named("NAMES")).Resolve();
             return line;
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     const string GuardKey = "A vehicle's litter line";

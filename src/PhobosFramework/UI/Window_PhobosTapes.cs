@@ -191,7 +191,7 @@ public class Window_PhobosTapes : KitPanel
     void Row(Rect row, TapeRow tape, int index)
     {
         KitRows.Row(row, index, selected: index == cursor);
-        PhobosRows.Edge(row, tape.Tape.DrawColor);
+        KitRows.Edge(row, tape.Tape.DrawColor);
         bool tick = ticked.Contains(tape.Tape), was = tick;
         // The game's own painting: press on one box and go over the others to tick or untick them too.
         Widgets.Checkbox(new Vector2(10f, row.y + 8f), ref tick, 24f, paintable: true);
@@ -200,7 +200,7 @@ public class Window_PhobosTapes : KitPanel
         float pill = 0f;
         if (tape.Tape.Pictures) pill = 74f;
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(words.x, words.y + 1f, words.width - pill, 22f), tape.Tape.Title.Truncate(words.width - pill - 4f));
-        if (tape.Tape.Pictures) PhobosRows.Pill(new Rect(words.xMax - 70f, words.y + 3f, 68f, 18f), "PhobosTapes_PillPictures".Translate(), PhobosWidgets.Good);
+        if (tape.Tape.Pictures) KitRows.Pill(new Rect(words.xMax - 70f, words.y + 3f, 68f, 18f), "PhobosTapes_PillPictures".Translate(), PhobosWidgets.Good);
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, tape.Died ? PhobosWidgets.Caution : Soft)) Widgets.Label(new Rect(words.x, words.y + 21f, words.width, 18f), tape.Line.Truncate(words.width - 4f));
         if (Mouse.IsOver(words))
             TooltipHandler.TipRegion(words, tape.Tape.FlavorUI + (tape.Died ? "\n\n" + "PhobosTapes_DiedTip".Translate(tape.Tape.SpeakerName.Named("SPEAKER")).Resolve() : ""));

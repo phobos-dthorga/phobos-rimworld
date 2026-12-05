@@ -2,6 +2,7 @@ using System.Linq;
 using DubsBadHygiene;
 using Phobos.Framework.Hygiene;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Persistence;
 using RimWorld;
 using UnityEngine;
@@ -431,7 +432,7 @@ public sealed class CompPhobosTrailerPlumbing : VehicleComp, ISetUpPart
 
     public override string? CompInspectStringExtra()
     {
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             if (PlumbingFeed.LiteMode) return null;
@@ -444,7 +445,7 @@ public sealed class CompPhobosTrailerPlumbing : VehicleComp, ISetUpPart
                 ? "PhobosTrailerPlumbing_InspectEmptyNever".Translate().Resolve()
                 : "PhobosTrailerPlumbing_InspectEmptyAt".Translate(emptyAt.ToStringPercent().Named("PERCENT")).Resolve());
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     const string GuardKey = "The shower trailer's plumbing line";

@@ -26,7 +26,7 @@ public class Window_SkyMap : KitPanel
 
     enum View { Strength, Speed, Above }
 
-    static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Ink = new(1f, 0.85f, 0.5f), Panel = new(0.05f, 0.055f, 0.075f), Grid = new(1f, 1f, 1f, 0.09f);
+    static readonly Color Soft = KitColours.Quiet, Ink = new(1f, 0.85f, 0.5f), Panel = new(0.05f, 0.055f, 0.075f), Grid = new(1f, 1f, 1f, 0.09f);
     static readonly Color LineFill = new(0.93f, 0.70f, 0.29f, 0.35f), LineEdge = new(1f, 0.84f, 0.45f), CloseInk = new(0.45f, 0.85f, 0.85f, 0.8f), Mark = new(0.55f, 0.95f, 0.95f);
 
     static View view;

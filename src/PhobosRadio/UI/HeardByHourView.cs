@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -42,7 +43,7 @@ static class HeardByHourView
     {
         List<Row> rows = Of(map, page);
         if (rows.Count == 0) return y;
-        y = PhobosRows.SectionBar(y + 2f, width, RadioLogIcons.Friends, "PhobosRadioSignal_ByHour".Translate());
+        y = KitRows.SectionBar(y + 2f, width, RadioLogIcons.Friends, "PhobosRadioSignal_ByHour".Translate());
         float wide = (width - nameWidth - rightWidth) / GenDate.HoursPerDay;
         int hourNow = (int)HfForecast.LocalHour(map);
         foreach (Row row in rows)

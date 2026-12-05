@@ -98,7 +98,7 @@ public sealed class Window_PhobosPlant : KitPanel
             float width;
             using (new TextBlock(GameFont.Tiny)) width = Text.CalcSize(label).x + 18f;
             right -= width;
-            if (PhobosRows.Toggle(new Rect(right, row.y + 4f, width, 24f), label, Window_PhobosPorthole.Shows(comp, porthole.vessel), "PhobosPlant_PortholeTip".Translate()))
+            if (KitRows.Toggle(new Rect(right, row.y + 4f, width, 24f), label, Window_PhobosPorthole.Shows(comp, porthole.vessel), "PhobosPlant_PortholeTip".Translate()))
                 Window_PhobosPorthole.Open(comp, run, porthole);
             right -= 6f;
         }
@@ -172,7 +172,7 @@ public sealed class Window_PhobosPlant : KitPanel
             float x = label.xMax, width = Mathf.Min(OptionWidth, (left.xMax - x) / Mathf.Max(1, control.options.Count) - 4f);
             for (int o = 0; o < control.options.Count; o++, x += width + 4f)
             {
-                if (PhobosRows.Toggle(new Rect(x, y, width, ControlHeight), control.options[o].label.CapitalizeFirst(), run.Chosen[c] == o, control.description)) comp.Choose(c, o);
+                if (KitRows.Toggle(new Rect(x, y, width, ControlHeight), control.options[o].label.CapitalizeFirst(), run.Chosen[c] == o, control.description)) comp.Choose(c, o);
             }
             y += ControlHeight + 4f;
         }
@@ -229,7 +229,7 @@ public sealed class Window_PhobosPlant : KitPanel
         var row = new Rect(0f, y, width, ReadingHeight - 2f);
         if (i == chosen) Widgets.DrawLightHighlight(row);
         Widgets.DrawHighlightIfMouseover(row);
-        if (stage is { level: not ReadingLevel.Fine }) PhobosRows.Edge(row, colour);
+        if (stage is { level: not ReadingLevel.Fine }) KitRows.Edge(row, colour);
         float valueWidth;
         using (new TextBlock(GameFont.Small, TextAnchor.UpperRight, colour))
         {
@@ -276,11 +276,11 @@ public sealed class Window_PhobosPlant : KitPanel
         }
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
             Widgets.Label(new Rect(8f, row.y, width - amountWidth - 20f, 22f), run.Spec.vessels[vessel].label.CapitalizeFirst().Truncate(width - amountWidth - 20f));
-        PhobosRows.ThinBar(new Rect(8f, row.y + 23f, width - 14f, 3f), (float)(held / Math.Max(1e-6, held + room)), PhobosWidgets.Good);
+        KitRows.ThinBar(new Rect(8f, row.y + 23f, width - 14f, 3f), (float)(held / Math.Max(1e-6, held + room)), PhobosWidgets.Good);
         // What is brought, where there is a choice, and whether haulers see to it at all.
         int buttons = 1 + (hatch.gives || hatch.goods.Count < 2 ? 0 : hatch.goods.Count);
         float each = Mathf.Min(OptionWidth, (width - 14f) / buttons - 4f), x = 8f;
-        if (PhobosRows.Switch(new Rect(x, row.y + 30f, each, 20f), (hatch.gives ? "PhobosPlant_HatchEmptied" : "PhobosPlant_HatchFilled").Translate(), comp.Keeps(hatch),
+        if (KitRows.Switch(new Rect(x, row.y + 30f, each, 20f), (hatch.gives ? "PhobosPlant_HatchEmptied" : "PhobosPlant_HatchFilled").Translate(), comp.Keeps(hatch),
                 (hatch.gives ? "PhobosPlant_HatchEmptiedTip" : "PhobosPlant_HatchFilledTip").Translate())) comp.SwitchKeeping(hatch);
         if (buttons > 1)
         {
@@ -290,7 +290,7 @@ public sealed class Window_PhobosPlant : KitPanel
                 string label = good.thing!.LabelCap;
                 using (new TextBlock(GameFont.Tiny))
                 {
-                    if (PhobosRows.Switch(new Rect(x, row.y + 30f, each, 20f), label.Truncate(each - 4f), comp.Uses(hatch, good),
+                    if (KitRows.Switch(new Rect(x, row.y + 30f, each, 20f), label.Truncate(each - 4f), comp.Uses(hatch, good),
                             "PhobosPlant_GoodTip".Translate(label.Named("GOOD"), good.Kilograms.ToString("0.#").Named("WEIGHT")).Resolve())) comp.SwitchUse(hatch, good);
                 }
             }
@@ -309,7 +309,7 @@ public sealed class Window_PhobosPlant : KitPanel
         foreach (float level in PlantMending.Levels)
         {
             string words = level <= 0f ? "PhobosPlant_MendByHand".Translate() : level.ToStringPercent();
-            if (PhobosRows.Toggle(new Rect(x, y, each, 22f), words, Mathf.Approximately(comp.Mending.KeepAbove, level), "PhobosPlant_MendBelowTip".Translate())) comp.Mending.Keep(level);
+            if (KitRows.Toggle(new Rect(x, y, each, 22f), words, Mathf.Approximately(comp.Mending.KeepAbove, level), "PhobosPlant_MendBelowTip".Translate())) comp.Mending.Keep(level);
             x += each + 4f;
         }
         y += 28f;
@@ -326,16 +326,16 @@ public sealed class Window_PhobosPlant : KitPanel
         var button = new Rect(width - MendWidth - 6f, row.y, MendWidth, 20f);
         if (tended)
         {
-            if (PhobosRows.Switch(button, "PhobosPlant_CareKept".Translate(), comp.Tending.Kept, "PhobosPlant_CareKeptTip".Translate())) comp.Tending.SwitchKeeping();
+            if (KitRows.Switch(button, "PhobosPlant_CareKept".Translate(), comp.Tending.Kept, "PhobosPlant_CareKeptTip".Translate())) comp.Tending.SwitchKeeping();
         }
-        else if (health < 1f && PhobosRows.Switch(button, (wanted ? "PhobosPlant_MendLeave" : "PhobosPlant_Mend").Translate(), wanted))
+        else if (health < 1f && KitRows.Switch(button, (wanted ? "PhobosPlant_MendLeave" : "PhobosPlant_Mend").Translate(), wanted))
         {
             if (wanted) comp.Mending.Leave(part.key);
             else comp.Mending.Ask(part.key);
         }
         using (new TextBlock(GameFont.Small, TextAnchor.UpperRight, colour)) Widgets.Label(new Rect(button.x - 58f, row.y, 52f, 22f), PhobosWidgets.HealthPercent(health));
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(8f, row.y, button.x - 70f, 22f), part.label.CapitalizeFirst().Truncate(button.x - 70f));
-        PhobosRows.ThinBar(new Rect(8f, row.y + PartHeight - 7f, width - 14f, 3f), health, colour);
+        KitRows.ThinBar(new Rect(8f, row.y + PartHeight - 7f, width - 14f, 3f), health, colour);
         if (line != null)
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faint)) Widgets.Label(new Rect(8f, row.y + PartHeight - 4f, width - 14f, 18f), line.Truncate(width - 14f));
         if (Mouse.IsOver(row))

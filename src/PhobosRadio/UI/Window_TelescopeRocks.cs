@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -115,7 +116,7 @@ public partial class Window_Telescope
 
     void RockSide(Rect rect)
     {
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabRocks".Translate());
+        float y = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabRocks".Translate());
         if (RockNow() < 0)
         {
             Say(ref y, rect.width, "PhobosRadioTelescopeUi_RockNoneSide".Translate(), Soft);
@@ -270,11 +271,11 @@ public partial class Window_Telescope
     {
         if (GalaxyNow() is not { } galaxy)
         {
-            float top = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabGalaxy".Translate());
+            float top = KitRows.SectionBar(0f, rect.width, null, "PhobosRadioTelescopeUi_TabGalaxy".Translate());
             Say(ref top, rect.width, "PhobosRadioTelescopeUi_GalaxyNoneSide".Translate(), Soft);
             return;
         }
-        float y = PhobosRows.SectionBar(0f, rect.width, null, TelescopeSky.GalaxyText(galaxy.Number).CapitalizeFirst());
+        float y = KitRows.SectionBar(0f, rect.width, null, TelescopeSky.GalaxyText(galaxy.Number).CapitalizeFirst());
         if (TelescopeFinds.Has(TelescopeFindKind.Galaxy, galaxy.Number))
         {
             Row(ref y, rect.width, "PhobosRadioTelescopeUi_GalaxyFar".Translate(), "PhobosRadioTelescopeUi_MillionLightYears".Translate(galaxy.MillionLightYears.ToString("0.#").Named("FAR")).Resolve());
@@ -286,7 +287,7 @@ public partial class Window_Telescope
             float wide = (rect.width - 16f) / 3f;
             void View(int at, SkyPainter.GalaxyView view, string label, string tip)
             {
-                if (PhobosRows.Toggle(new Rect(4f + at * (wide + 4f), y, wide, 26f), label, galaxyView == view, tip)) galaxyView = view;
+                if (KitRows.Toggle(new Rect(4f + at * (wide + 4f), y, wide, 26f), label, galaxyView == view, tip)) galaxyView = view;
             }
             View(0, SkyPainter.GalaxyView.OneSpeed, "PhobosRadioTelescopeUi_ViewOne".Translate(), "PhobosRadioTelescopeUi_ViewOneTip".Translate());
             View(1, SkyPainter.GalaxyView.TowardAndAway, "PhobosRadioTelescopeUi_ViewTurning".Translate(), "PhobosRadioTelescopeUi_ViewTurningTip".Translate());

@@ -1,3 +1,4 @@
+using Phobos.Framework.Kit;
 using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
@@ -658,7 +659,7 @@ public sealed partial class CompPhobosHitch : VehicleComp
 
     public override string? CompInspectStringExtra()
     {
-        if (UiGuard.Resting(GuardKey)) return UiGuard.FallbackText;
+        if (KitGuard.Resting(GuardKey)) return KitGuard.FallbackText;
         try
         {
             if (trailer != null)
@@ -676,7 +677,7 @@ public sealed partial class CompPhobosHitch : VehicleComp
             // Framework 0.182.0: the couplings it takes, when it names any.
             return Couplings.HitchLine(Vehicle);
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); return null; }
+        catch (System.Exception e) { KitGuard.Report(GuardKey, e); return null; }
     }
 
     const string GuardKey = "A vehicle's hitch line";
