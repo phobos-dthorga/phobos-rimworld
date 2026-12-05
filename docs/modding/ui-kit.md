@@ -44,6 +44,27 @@ yet tested in game.** The design is [docs/development/ui-kit-2026-12-06.md](../d
 | `ChoiceLetter_PhobosOffer` | A letter that asks the player something, with the game's own countdown |
 | `KitGlobe`, `KitGlobeMark` | The world map: arcs, rings and lines on the globe; blips and rough patches with labels, hover cards and a click that selects them; jumps to a thing, a world object, a tile or a point (see "Marks on the globe" below) |
 
+## What the pieces look like
+
+Taken by the game itself from the gallery (6 Dec 2026, Framework 0.477.0, at the interface scale of the PC that took them). **They may
+lag behind the kit for a while**: the gallery in your game is always the kit as it is.
+
+![The colours: two greys, then good, caution and bad](images/kit/palette.png)
+
+![A title, a quiet line and an empty list](images/kit/text.png)
+
+![A section bar, and rows with pills and tags](images/kit/rows.png)
+
+![Buttons, and one refused with its reason](images/kit/buttons.png)
+
+![A strip of views, remembered until the game closes](images/kit/views.png)
+
+![A grid of figure tiles](images/kit/tiles.png)
+
+![A segment meter, a thin bar, toggles and a switch](images/kit/meters.png)
+
+![The mark shown where a picture is missing](images/kit/icons.png)
+
 ## 1. Copy the example
 
 Copy the whole `DthorgaUiExample` folder into the game's `Mods` folder and change its `packageId`, name and author first.
