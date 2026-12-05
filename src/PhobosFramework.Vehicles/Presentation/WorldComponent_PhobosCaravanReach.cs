@@ -128,14 +128,14 @@ public sealed class WorldComponent_PhobosCaravanReach : WorldComponent
                     Explain(selected, "no range line: nothing in the caravan burns fuel");
                     continue;
                 }
-                foreach ((Vector3 a, Vector3 b) in reach.Edge) GenDraw.DrawWorldLineBetween(a, b, RangeMaterial, 0.6f);
+                foreach ((Vector3 a, Vector3 b) in reach.Edge) KitGlobe.Segment(a, b, RangeMaterial, 0.6f);
                 Explain(selected, "range line drawn: " + reach.Edge.Count + " edge segments round " + reach.Tiles + " tiles" + (reach.Capped ? " (search limit reached)" : ""));
             }
             else if (selected is AerialVehicleInFlight aircraft && aircraft.Vehicle != null)
             {
                 if (UpdateCircle(aircraft))
                 {
-                    for (int i = 0; i < CircleSegments; i++) GenDraw.DrawWorldLineBetween(circle[i], circle[(i + 1) % CircleSegments], RangeMaterial, 0.6f);
+                    for (int i = 0; i < CircleSegments; i++) KitGlobe.Segment(circle[i], circle[(i + 1) % CircleSegments], RangeMaterial, 0.6f);
                 }
             }
         }

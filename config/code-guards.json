@@ -519,7 +519,6 @@
       "except": [
         {"path": "src/PhobosFramework/Kit/KitGlobe.cs", "why": "the shared place itself"},
         {"path": "src/PhobosFramework/Kit/WorldComponent_PhobosKitGlobe.cs", "why": "the shared place itself"},
-        {"path": "src/PhobosFramework.Vehicles/Presentation/WorldComponent_PhobosCaravanReach.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"},
         {"path": "src/PhobosRadio/Services/TelescopeTies/TelescopeSenders.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"},
         {"path": "src/PhobosRadio/UI/BackboneView.cs", "why": "built before the kit: moves onto it in slice 7 (GAT3)"},
         {"path": "src/PhobosRadio/UI/RadarWorldView.cs", "why": "built before the kit: moves onto it in slice 3 (RMV10 to RMV15) and slice 7"},
