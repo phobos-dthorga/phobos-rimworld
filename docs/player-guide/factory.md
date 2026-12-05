@@ -249,23 +249,26 @@ still turns it into 10. **A cannery needs about three ovens to stay busy**, and 
 
 **Medicines+** (15 bills):
 
+<!-- generated: table medicines-plus -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Inputs column, the Output column, the Time (ticks) column, the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Bill | Inputs | Output | Time (ticks) | Research |
 | --- | --- | --- | --- | --- |
-| aniracetam | 12 neutroamine, 4 medicine | 4 | 16000 | Advanced utility medicine |
-| AntiTox | 12 neutroamine, 8 herbal medicine | 4 | 12800 | Basic utility medicine |
-| clozapine | 8 neutroamine, 20 smokeleaf leaves | 4 | 12800 | Basic utility medicine |
-| cyanide | 4 neutroamine | 4 | 6400 | Medicine basics |
-| heroin | 8 crimson bulbs, 8 morphine, 4 neutroamine | 4 | 28800 | Advanced profit drugs |
-| hydra | 8 crimson bulbs, 4 neutroamine | 4 | 19200 | Crimson bulb refining |
-| Joy | 4 ambrosia, 40 raw fungus, 4 neutroamine | 4 | 9600 | Advanced profit drugs |
-| addictol | 12 neutroamine, 20 chemfuel | 4 | 16000 | Advanced profit drugs |
-| morphine | 20 opium, 20 psychoid leaves | 4 | 16000 | Basic utility medicine |
-| penicillin | 4 neutroamine, 4 herbal medicine | 4 | 8000 | Basic utility medicine |
-| **penicillin from fungus** (this mod's own) | 40 raw fungus, 4 neutroamine | 4 | 8000 | Basic utility medicine |
-| smelling salts | 4 psychoid leaves, 4 neutroamine | 4 | 12800 | none |
-| ThornWeed serum | 20 ThornWeed needles, 20 steel, 4 neutroamine | 4 | 14400 | Advanced utility medicine |
-| Tyrox | 8 neutroamine, 4 penicillin, 4 crimson bulbs | 4 | 22400 | Advanced utility medicine |
-| Upper | 40 psychoid leaves, 12 neutroamine | 4 | 14400 | Basic profit drugs |
+| aniracetam | 12 neutroamine, 4 medicine | 4 | 16,000 | Advanced utility medicine, Complex factories |
+| AntiTox | 12 neutroamine, 8 herbal medicine | 4 | 12,800 | Basic utility medicine, Complex factories |
+| clozapine | 8 neutroamine, 20 smokeleaf leaves | 4 | 12,800 | Basic utility medicine, Complex factories |
+| cyanide | 4 neutroamine | 4 | 6,400 | Medicine basics, Complex factories |
+| heroin | 8 crimson bulbs, 8 morphine autoinjectors, 4 neutroamine | 4 | 28,800 | Advanced profit drugs, Complex factories |
+| hydra | 4 neutroamine, 8 crimson bulbs | 4 | 19,200 | Crimson bulb refining, Complex factories |
+| Joy | 4 ambrosia, 40 raw fungus, 4 neutroamine | 4 | 9,600 | Advanced profit drugs, Complex factories |
+| addictol | 12 neutroamine, 20 chemfuel | 4 | 16,000 | Advanced profit drugs, Complex factories |
+| morphine | 20 opium, 20 psychoid leaves | 4 | 16,000 | Basic utility medicine, Complex factories |
+| penicillin | 4 neutroamine, 4 herbal medicine | 4 | 8,000 | Basic utility medicine, Complex factories |
+| **penicillin from fungus** (this mod's own) | 40 raw fungus, 4 neutroamine | 4 | 8,000 | Basic utility medicine, Complex factories |
+| smelling salts | 4 psychoid leaves, 4 neutroamine | 4 | 12,800 | Complex factories |
+| ThornWeed serum | 20 steel, 4 neutroamine, 20 ThornWeed needles | 4 | 14,400 | Advanced utility medicine, Complex factories |
+| Tyrox | 8 neutroamine, 4 penicillin, 4 crimson bulbs | 4 | 22,400 | Advanced utility medicine, Complex factories |
+| Upper | 40 psychoid leaves, 12 neutroamine | 4 | 14,400 | Basic profit drugs, Complex factories |
+<!-- end generated -->
 
 **Deep Pills infusions** (with Medicines+; batch of eight, no research): peyote infusion (32 peyote fruits to 8 peyote), opium
 infusion (32 opium poppies to 8 opium), thorn weed infusion (32 thorns of weed to 8 ThornWeed needles), 4,000 ticks each.
@@ -282,14 +285,17 @@ Pathogen samples, the disease sampler and flesh-breaker stay at the drug lab.
 
 **Singles:**
 
+<!-- generated: table granulator-singles -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Inputs column, the Output column, the Time (ticks) column, the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Bill | Mod | Inputs | Output | Time (ticks) | Research |
 | --- | --- | --- | --- | --- | --- |
-| psycho | Combat Extended | 64 psychoid leaves | 4 | 9600 | none |
-| potassium iodide | Dubs Rimatomics | 12 neutroamine | 4 | 8000 | Penoxycyline production |
-| hemogen from hemofungus | Hemofungus (Biotech) | 60 hemofungus | 4 hemogen packs | 6400 | Deathrest |
-| vacsop from steel | Complementary Odyssey | 4 vacdew, 20 steel | 4 | 9600 | Drug production |
-| vacsop from vacstone | Complementary Odyssey | 4 vacdew, 20 vacstone blocks | 4 | 9600 | Drug production |
-| glitterworld medicine | Glitterworld Medicine Production | 20 synthread, 4 components, 16 plasteel, 4 medicine | 4 | 28800 | Glitterworld medicine production |
+| psycho | Combat Extended | 64 psychoid leaves | 4 | 9,600 | Complex factories |
+| potassium iodide | Dubs Rimatomics | 12 neutroamine | 4 | 8,000 | Penoxycyline production, Complex factories |
+| hemogen from hemofungus | Hemofungus (Biotech) | 60 hemofungus | 4 | 6,400 | Deathrest, Complex factories |
+| vacsop from steel | Complementary Odyssey | 4 vacdew, 20 steel | 4 | 9,600 | Drug production, Complex factories |
+| vacsop from vacstone | Complementary Odyssey | 4 vacdew, 20 vacstone blocks | 4 | 9,600 | Drug production, Complex factories |
+| glitterworld medicine | Glitterworld Medicine Production | 20 synthread, 4 components, 16 plasteel, 4 medicine | 4 | 28,800 | Glitterworld medicine production, Complex factories |
+<!-- end generated -->
 
 With Vanilla Races Expanded - Android, the granulator bills that take neutroamine can draw it from that mod's neutroamine network.
 

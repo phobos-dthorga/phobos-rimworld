@@ -100,6 +100,8 @@ flies the A-10 and Su-25 at their real speeds.
 explosive fills stop short of their real weight on purpose, or they would take far too long to make. Without Combat Extended nothing here
 changes.
 
+<!-- generated: table cas-bombs -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Made from column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Bomb | Made from |
 | --- | --- |
 | Mk. 82 (227 kg) | 1 Mk. 82 bomb case, 20 FSX, 300 chemfuel, 2 components |
@@ -107,17 +109,21 @@ changes.
 | Mk. 84 EMP | 1 Mk. 84 bomb case, 8 EMP bomb coil packs, 12 components |
 | Mk. 84 smoke | 1 Mk. 84 bomb case, 8 smoke bomb fills, 1 component |
 | Mk. 84 poison gas (Biotech) | 1 Mk. 84 bomb case, 8 tox bomb fills, 1 component |
+<!-- end generated -->
 
 ### Bomb cases and fills
 
+<!-- generated: table bomb-parts -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Made from column, the Work, skill column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Item | Made from | Work, skill | Where |
 | --- | --- | --- | --- |
 | **Mk. 82 bomb case** (also the FAB-250 and RBK-250) | 280 steel | 1,000, Crafting 6 | Machining table; rotary forger (DMS - Expedition); automated machining bay (VFE Factory) |
 | **Mk. 84 bomb case** (all four Mk. 84s) | 956 steel | 3,000, Crafting 7 | As the Mk. 82's |
 | Incendiary bomb fill | 20 prometheum, 300 chemfuel | 500, Crafting 5; after IEDs | Machining table; DMS ammunition fabricator |
-| EMP bomb coil pack | 105 steel | 500, Crafting 5; after microelectronics basics | As above |
+| EMP bomb coil pack | 105 steel | 500, Crafting 5; after microelectronics | As above |
 | Smoke bomb fill | 95 steel, 125 chemfuel | 500, Crafting 5; after smokepop belt | As above |
-| Tox bomb fill (Biotech) | 9 wastepacks | 500, Crafting 5; after tox gas | As above |
+| Tox bomb fill (Biotech) | 9 toxic wastepacks | 500, Crafting 5; after tox gas | As above |
+<!-- end generated -->
 
 - **Cases stack to 4**, so a hopper slot holds four; **allow them in bay hoppers** that took heavy castings. They have no research of
   their own and can be smelted back to steel.
@@ -128,17 +134,20 @@ changes.
 
 **Their real weight, made from what they are made of, worth what a Mk. 82 is for their size.**
 
+<!-- generated: table other-munitions -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Weighs column, the Made from column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Weapon | Weighs | Made from |
 | --- | --- | --- |
 | FAB-250 (Su-25) | 250 kg | 1 Mk. 82 bomb case, 20 steel, 23 FSX, 350 chemfuel, 2 components |
 | RBK-250 cluster bomb (Su-25) | 273 kg | 1 Mk. 82 bomb case, 8 FSX, 115 chemfuel, 6 components |
 | CBU-87 cluster bomb (A-10) | 430 kg | 600 steel, 12 FSX, 185 chemfuel, 10 components |
-| 9M114 Shturm (Hind) | 46.5 kg | 40 steel, 8 FSX, 40 chemfuel, 8 components (no seeker: radio-guided) |
+| 9M114 Shturm (Hind) | 46.5 kg | 40 steel, 8 FSX, 40 chemfuel, 8 components; no seeker: radio-guided |
 | AGM-114 Hellfire (Mongoose) | 45 kg | 1 missile seeker head, 40 steel, 10 FSX, 50 chemfuel, 6 components |
 | AGM-88 HARM (Prowler) | 360 kg | 1 missile seeker head, 140 steel, 15 FSX, 150 chemfuel, 10 components, 1 advanced component |
 | AN/ALQ-99 jamming pod (Prowler) | 431 kg | 80 steel, 20 gold, 10 components, 2 advanced components |
+<!-- end generated -->
 
-- **The missile seeker head**: 10 steel, 2 components and 1 advanced component, Crafting 8, after **Microelectronics basics**, at the
+- **The missile seeker head**: 10 steel, 2 components and 1 advanced component, Crafting 8, after **Microelectronics**, at the
   machining table or fabrication bench (and the Expedition's precise fabrication center).
 - **A colonist carries one at a time**, and on a vehicle or caravan they weigh what they really do.
 - **With The Dead Man's Switch**, the bombs and missiles are bills at the ammunition stamping machine, and the pod at the precise

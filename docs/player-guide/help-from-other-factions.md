@@ -164,11 +164,14 @@ goodwill, once a day for each ally. How it comes down is the same as above, but 
 
 They are on the General page of **D'thorga Framework**'s settings, under **Other factions** and **Flights over the world map**.
 
+<!-- generated: table dispatch-settings -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the To start column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Setting | What it does | To start |
 | --- | --- | --- |
 | **Other factions can be asked to help with a breakdown** | Off, the offer does not appear, and help already on its way still comes. Supply drops are not part of it | On |
 | **A mechanic may land and work beside it** (under it) | Off, they only bring the parts. Somebody already here finishes | On |
-| **Help from other factions can be shot down on its way** | Enemies of those who help you may hit them on the way. Off, everything you ask for gets through | **Off** |
-| **Air defences sometimes fire at friends by mistake** | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and your own missile batteries too. Shown with one of the others on | **Off** |
-| **Enemy air defences fire at your aircraft** | The same missiles fire at [your own aircraft](aircraft-and-sling-loads.md#air-defence-chaff-and-flares). Needs Vehicle Framework | **Off** |
-| **Enemies may go after those who came down** (under it) | Whoever shot them down sometimes sends people to the crash site, some hours after you get there | **Off** |
+| **Help from other factions can be shot down on its way** | Enemies of those who help you may hit them on the way. Off, everything you ask for gets through | Off |
+| **Air defences sometimes fire at friends by mistake** | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and your own missile batteries too. Shown with one of the others on | Off |
+| **Enemy air defences fire at your aircraft** | The same missiles fire at [your own aircraft](aircraft-and-sling-loads.md#air-defence-chaff-and-flares). Needs Vehicle Framework | Off |
+| **Enemies may go after those who came down** (under it) | Whoever shot them down sometimes sends people to the crash site, some hours after you get there | Off |
+<!-- end generated -->

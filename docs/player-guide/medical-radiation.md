@@ -50,12 +50,15 @@ Moderate gives these half their real chance; Gentle none.
 
 Made at the drug lab, and given by doctors by themselves, by hand or by drug policy.
 
+<!-- generated: table radiation-medicines -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Medicine | Research | What it does |
 | --- | --- | --- |
 | **Anti-sickness tablets** | Radiation medicine | No vomiting, and eating again, for about half a day of the early sickness |
 | **Prussian blue capsules** | Radiation medicine | Clears radioactive dust from inside the body about three times as fast |
-| **Marrow stimulant** | Marrow stimulants (after radiation medicine and the vitals monitor) | Raises the dose a person survives, **given within a day of the sickness beginning**. Doctors give it at 2 Gy or more, known or estimated |
+| **Marrow stimulant** | Marrow stimulants; after radiation medicine and the vitals monitor | Raises the dose a person survives, **given within a day of the sickness beginning**. Doctors give it at 2 Gy or more, known or estimated |
 | **Potassium iodide** | | Fills the thyroid so fallout's iodine cannot lodge there. Nothing against the dose itself |
+<!-- end generated -->
 
 ## Fallout dust
 

@@ -91,11 +91,13 @@ Most settings can change at any time; these are awkward to change mid-colony, or
 They are under **Options > Mod settings**, one entry per mod. **Type in the search box to find a setting on any page**; a setting
 that needs a restart says so beside its name.
 
+<!-- generated: table settings-before-a-colony -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Starts as column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Mod and page | Setting | Starts as | Why decide now |
 | --- | --- | --- | --- |
-| D'thorga Vehicle Systems: Which vehicles | **Which vehicles** (all, Only D'thorga vehicles, per mod, per kind) | All | **Needs a restart.** Every Vehicle Framework vehicle, from any mod, gains a battery, coolant, oil, tyres, brakes and wear unless you narrow this. Switching vehicles off later is safe |
-| D'thorga Vehicle Systems: Engines and driving | **How engines and drivetrains work** | Full | A laden truck in sand, mud or snow slows, down to a crawl. **Drivetrain shown, speeds unchanged** keeps every vehicle at its author's speeds |
-| D'thorga Vehicle Systems: Aircraft and sling loads | When an aircraft is too heavy or too hot to lift off, hover onto its pad or land at a journey's end | Use the runway | A heavy jet on a hot day lands on a runway instead of its pad, a laden helicopter may refuse to lift off, and one that cannot hover where it arrives comes in for a rolling landing. "Allow it, at a cost to the engine" and "warn only" are the others |
+| D'thorga Vehicle Systems: Which vehicles | **Which vehicles** (all, Only D'thorga vehicles, per mod, per kind) | Every vehicle with a fitting design | **Needs a restart.** Every Vehicle Framework vehicle, from any mod, gains a battery, coolant, oil, tyres, brakes and wear unless you narrow this. Switching vehicles off later is safe |
+| D'thorga Vehicle Systems: Engines and driving | **How engines and drivetrains work** | Full drivetrain | A laden truck in sand, mud or snow slows, down to a crawl. **Drivetrain shown, speeds unchanged** keeps every vehicle at its author's speeds |
+| D'thorga Vehicle Systems: Aircraft and sling loads | When an aircraft is too heavy or too hot to lift off, hover onto its pad or land at a journey's end | Refuse it: use the runway, or lighten it | A heavy jet on a hot day lands on a runway instead of its pad, a laden helicopter may refuse to lift off, and one that cannot hover where it arrives comes in for a rolling landing. "Allow it, at a cost to the engine" and "warn only" are the others |
 | D'thorga Vehicle Systems: Engines and driving | Jump-start leads must be crafted / Every vehicle carries a booster pack | On / Off | A flat battery needs a **jump-start kit** or a **booster pack** you made beforehand. Make one before you need it |
 | D'thorga Vehicle Systems: Repairs, service and fittings | Destroyed parts need replacing | On | A destroyed engine stops a vehicle until a new one is made and fitted |
 | D'thorga Vehicle Systems: Steam and electric | Boiler explosions / Realistic feed water | Off / Off | Steam locomotives (Trains of the Rim) only. On, a boiler run dry can explode, and a tender takes its real 68,000 litres |
@@ -107,6 +109,7 @@ that needs a restart says so beside its name.
 | D'thorga Medical: Burns and smoke | Fires heat the air around them in the open | On | Standing beside a blaze in the open now hurts; crops near it stop growing |
 | D'thorga Medical: Triage | How far the doctors may go without orders, by default | To save life (guests: never) | Doctors queue only life-saving operations unless you raise it, per person or by group |
 | D'thorga Radio Framework | Metres per map cell | 1 | **Changes which links work.** Changing it mid-colony changes every contact's range |
+<!-- end generated -->
 
 Three settings you may never touch, but should know about:
 
@@ -139,12 +142,15 @@ D'thorga Framework makes idle buildings use less power, and puts indoor lights o
 D'thorga Framework adds four generators with nothing that moves and nothing to fill (Architect, **D'thorga**; not yet tested in
 game). Something radioactive inside keeps itself hot, and a little of that heat becomes power, day and night.
 
-| Generator | Size | Cost besides steel, plasteel and components | Warms like | After |
+<!-- generated: table radioisotope-generators -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column, the After column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
+| Generator | Size | Cost | Warms like | After |
 | --- | --- | --- | --- | --- |
-| Small, 150 W | 1 by 1 | 85 uranium | Half a heater | Fabrication |
-| Small, 300 W | 1 by 1 | 170 uranium | A heater | Fabrication |
-| Large, 600 W | 2 by 2 | 340 uranium | Two heaters | Advanced fabrication |
-| Large, 1,200 W | 2 by 2 | 680 uranium | Four heaters | Advanced fabrication |
+| Small, 150 W | 1 by 1 | 40 steel, 10 plasteel, 85 uranium, 1 component | Half a heater | Fabrication |
+| Small, 300 W | 1 by 1 | 60 steel, 15 plasteel, 170 uranium, 2 components | A heater | Fabrication |
+| Large, 600 W | 2 by 2 | 120 steel, 35 plasteel, 340 uranium, 3 components, 1 advanced component | Two heaters | Advanced fabrication |
+| Large, 1,200 W | 2 by 2 | 200 steel, 60 plasteel, 680 uranium, 4 components, 1 advanced component | Four heaters | Advanced fabrication |
+<!-- end generated -->
 
 - **They cannot be switched off, and they warm the room in summer too.** Put one in a frozen hall or a greenhouse, never in a cold store. Outdoors the heat is lost.
 - **Keep them away from fighting.** Whole, they give no radiation. An explosion that destroys one, or damages it below a third of its health, can crack the capsule one
@@ -169,6 +175,8 @@ Our research projects sit on their own **D'thorga** tab in the research window, 
 set aside for now and shows only in a colony that has already researched some of it ([submarines](submarines.md)). An
 existing colony that had already researched what one of our projects replaced gets that project free, once, when it loads.
 
+<!-- generated: table research -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the After column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Project | After | Opens |
 | --- | --- | --- |
 | Vehicle parts | Machining | The vehicle parts bench, its engine assembly, transmission, drivetrain and electrical kits, hydraulic actuator, electric motor (and, after Fabrication, the flight computer), and the inspection pit |
@@ -176,13 +184,14 @@ existing colony that had already researched what one of our projects replaced ge
 | Vehicle tuning | Vehicle parts | The dyno bay, for tunes and grades |
 | Heavy-duty parts | Vehicle parts | Heavy-duty grades of parts |
 | Vehicle depots | Vehicle parts, Electricity | The depot bay |
-| Booster packs | Batteries | The booster pack |
+| Booster packs | Battery | The booster pack |
 | Turbine engines | Fabrication, Vehicle parts | The gas turbine assembly and the turbine blade set it is built around, the reduction gearbox and the hot-section kit |
-| Tipper hauler, bulk tanker, generator truck, drill rig, survey truck | Vehicle parts, and Electricity, vehicle electrics, Deep drilling or Ground-penetrating scanner | Each working vehicle ([working vehicles](working-vehicles.md)) |
-| Submersible hull and its branch | Vehicle parts, Batteries | The Fathom seabed crawler and its upgrades ([submarines](submarines.md)) |
-| Clinical equipment, respiratory care, burn care, anaesthesia, bronchodilators, piped oxygen | Medicine production, Hospital bed, Vitals monitor, Drug production, Oxygen Network | D'thorga Medical's equipment ([medical](medical.md#equipment)) |
-| Lime burning, nitrogen fixing, works refinement | Stonecutting, then microelectronics basics | The lime kiln, then the fertiliser works and its gas pipes, then its finer upgrades ([chemistry](chemistry.md)) |
-| Local radio | Microelectronics basics | Radios, the base station and antennas ([radio](radio.md)) |
+| Tipper hauler, bulk tanker, generator truck, drill rig, survey truck | Vehicle parts, Electricity, Vehicle electrics, Deep drilling, Ground-penetrating scanner; Vehicle parts and one of the others, by vehicle | Each working vehicle ([working vehicles](working-vehicles.md)) |
+| Submersible hull and its branch | Vehicle parts, Battery | The Fathom seabed crawler and its upgrades ([submarines](submarines.md)) |
+| Clinical equipment, respiratory care, burn care, anaesthesia, bronchodilators, piped oxygen | Medicine production, Hospital bed, Vitals monitor, Drug production, Oxygen network | D'thorga Medical's equipment ([medical](medical.md#equipment)) |
+| Lime burning, nitrogen fixing, works refinement | Stonecutting, Microelectronics; in that order | The lime kiln, then the fertiliser works and its gas pipes, then its finer upgrades ([chemistry](chemistry.md)) |
+| Local radio | Microelectronics | Radios, the base station and antennas ([radio](radio.md)) |
+<!-- end generated -->
 
 **Vehicle upgrades wait for the research they name**, on every vehicle, ours or another mod's (the Harrier's incendiary and EMP
 bombs, for two). Select the upgrade and the **Upgrade** button names the project still to finish; pressing it says the same.

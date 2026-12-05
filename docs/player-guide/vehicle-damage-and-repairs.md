@@ -208,14 +208,17 @@ message says when it reaches the crew.
 
 ### What fire can set off
 
+<!-- generated: table damage-settings -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Default column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Setting | Default |
 | --- | --- |
 | **Other factions' vehicles burn as yours do** | On |
 | **Fire underneath burns fireproof vehicles' tyres and hoses** | On |
-| **Leaking fuel feeds a vehicle fire** | **Off** |
+| **Leaking fuel feeds a vehicle fire** | Off |
 | **Burnt tyres can light again** | On |
-| **Burning tyres can burst** | **Off** |
+| **Burning tyres can burst** | Off |
 | **Ammunition aboard can cook off in a fire** | On |
+<!-- end generated -->
 
 - **Other factions' vehicles burn as yours do**, so fire is a way to stop a raider's truck.
 - **Some vehicles never catch fire** (tanks and trains among them, as their makers built them), but **a ground fire under one

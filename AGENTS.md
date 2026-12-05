@@ -123,7 +123,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Whether a text players read is true, worth saying and plain; what looks wrong in them | `python -m phobos_modkit words list --root ../../..` (same folder; a report, never a gate failure). **With the files you changed**, `--shown-by src/Thing.cs`: `external/phobos-modkit/rules/words.md` |
 | Which blocks of our code repeat, and which copies have drifted apart | `python -m phobos_modkit code repeats --root ../../..` (same folder; a report, never a gate failure) |
 | What a mod of ours is called anywhere (folder, package ID, old names), and which version is installed | `python -m phobos_modkit products list --root ../../..`, `products installed` (same folder; the gate's "products") |
-| The generated tables in our docs (projects, Harmony patches, mod needs) | `python scripts/doc-tables.py` (`--write`) |
+| The generated tables in our docs (projects, Harmony patches, mod needs, settings, the player guide's fact columns) | `python scripts/doc-tables.py` (`--write`) |
 
 ## Git and publication boundaries
 

@@ -136,11 +136,14 @@
 
 All three are built or fitted from the radio's own build menu.
 
+<!-- generated: table tape-shelf -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | What | Cost | What it does |
 | --- | --- | --- |
-| **Tape shelf**, 2 cells | 60 steel, 20 wood. Construction 4, the local radio research | **240 places** for tapes, tape wallets and recorded lessons. It looks as full as it is |
-| **Tape recorder**, 1 cell | 25 steel, 2 components. Construction 3, the local radio research | Records a tape, and plays any tape to its room. It needs no power and no radio, and **keeps four tapes** |
-| **Recorder's camera**, an upgrade | 20 steel, 3 components. Construction 4, the software radio research | What is recorded there has **pictures**: up to three quarters more help, where there is a screen in the room |
+| **Tape shelf**, 2 cells | 60 steel, 20 wood; Construction 4, the local radio research | **240 places** for tapes, tape wallets and recorded lessons. It looks as full as it is |
+| **Tape recorder**, 1 cell | 25 steel, 2 components; Construction 3, the local radio research | Records a tape, and plays any tape to its room. It needs no power and no radio, and **keeps four tapes** |
+| **Recorder's camera**, an upgrade | 20 steel, 3 components; Construction 4, the software radio research | What is recorded there has **pictures**: up to three quarters more help, where there is a screen in the room |
+<!-- end generated -->
 
 - **The recorder takes only what you put in it.** In the tapes window, tick up to four and press **Put in a shelf or recorder**. Then they play in that room with nobody going in.
 - **Haulers fill the shelf and never empty it.** To take something down, use its **Contents** tab, or **Take down** in the tapes window. It lies beside the shelf, forbidden, until you allow it. **A caravan can pack it from there.**

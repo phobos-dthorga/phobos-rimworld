@@ -32,6 +32,8 @@ road](vehicles-on-the-road.md). [Back to the guide](README.md).
 
 All of them, the fuel pump and the service yard's tool too, are in the Architect's **D'thorga** tab, under **Motor pool**.
 
+<!-- generated: table workshop-buildings -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Building | Research | What it is for |
 | --- | --- | --- |
 | **Vehicle parts bench** | Vehicle parts | Makes our engines, transmissions, kits, sets and booster packs; recharges booster packs |
@@ -39,6 +41,7 @@ All of them, the fuel pump and the service yard's tool too, are in the Architect
 | **Dyno bay** | Vehicle tuning | **Diagnose**; tunes, changes of grade and heavy overhauls; better-fitted replacement parts |
 | **Depot bay** | Vehicle depots | A home for one vehicle: it refuels there, and mechanics work faster on it |
 | **Fuel pump** | Vehicle depots | Beside a service yard, fills the yard's vehicles with chemfuel |
+<!-- end generated -->
 
 **The dyno bay:**
 

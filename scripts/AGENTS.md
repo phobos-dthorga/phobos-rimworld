@@ -47,7 +47,7 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
 | Whether a fitting, tune or upgrade node declares a grant, figure, mount or key nothing reads | the kit's `effects` (gate step "declared effects") | `effects.md` |
 | What asks for each text a player reads, what looks wrong in it, and what was judged of it | the kit's `words` | `words.md` |
 | Harmony targets and by-name lookups | `check-targets.py` | `rimworld-targets.md` |
-| The generated tables in our docs: projects, Harmony patches, what each mod needs, each mod's settings | `doc-tables.py` | `doc-tables.md` |
+| The generated tables in our docs: projects, Harmony patches, what each mod needs, each mod's settings, the player guide's fact columns (costs, power, research, recipes, defaults) | `doc-tables.py` | `doc-tables.md` |
 | What the tools, builds and tests left behind | `cleanup.py` | `cleanup.md` |
 | The vehicle schema checker as one file for modders, the kit's readers inside (from `external/phobos-modkit/python`: `python -m phobos_modkit bundle ../../../scripts/check-vehicle-schemas.py --python 3.9 --out FILE`); its readers (.NET metadata, load folders, inheritance, XML patches) are the kit's, so a fix to them goes there | the kit's `bundle` | `bundle.md` |
 
@@ -287,6 +287,16 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   settings table in `config/doc-tables.json` names its README in `listedIn`, and the gate fails while the README has no row
   naming a setting the window shows, by the window's label. **A new or relabelled setting gets its README row in the same
   commit**, worded as the window words it. A new mod with settings gets its own `listedIn`.
+- **The fact columns of the player guide's hand-written tables are filled from the Defs** (kit 1.183.0's `fact-cells`, the owner's
+  "Go, implement all of it" of 5 Dec 2026): costs, power, research, ingredients, work and settings' defaults in 24 tables, each
+  named in `config/doc-tables.json` with the columns it fills. The table sits between `<!-- generated: table NAME -->` and
+  `<!-- end generated -->`, and the rest of it (its rows, its grouping, its other columns) stays hand-written. **Run
+  `python scripts/doc-tables.py --write` after changing a Def's cost, power, research, recipe or a setting's default**, and commit
+  the guide with it: the gate fails while a filled cell is out of date. **Never type a fact into a filled cell**; a note of your own
+  goes after `"; "` in it, and is kept. **A new row is matched by its first column's words to a Def's label**; where they differ,
+  give it in the table's `rows`, or `skip` it with the reason in the commit. A thing from vanilla or another mod with no label in
+  our files gets its name, with its plural, in `config/doc-names.json`. A table whose facts are not Defs (an upgrade tree's nodes,
+  rounded figures) stays wholly hand-written; the kit's `docs/doc-tables.md` says how the options work.
 - **Every grant, figure, mount, carried store and upgrade-node key our fittings, tunes and upgrade trees declare must be read by
   something** (the owner's choice of 27 Nov 2026, after the fittings audit: "yes, as a gate check"): the gate's "declared effects" step,
   phobos-modkit's `effects check`, by this repository's `config/effects.json`. **A new fitting or node that fails it is finished, not

@@ -88,12 +88,15 @@
 
 The game picks the fastest band that heavy rain does not cut. **Change band...** swaps it in four hours. The setting **Rain weakens microwave links** turns rain off.
 
+<!-- generated: table microwave-upgrades -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Upgrade | Fits | What it does | Cost |
 | --- | --- | --- | --- |
 | **Dish tower** | Both, **only at home** | 20 m up. Two small dishes on towers see about 37 tiles over flat ground, and 20 without | 120 steel, 1 component |
 | **One-watt radio** | Both | Ten times as strong, and far better in rain. **Fit one at both ends** | 10 steel, 3 components |
-| **Troposcatter set** (after high-power amplifiers) | Large dish | Works past the horizon | 60 steel, 8 components, 2 advanced |
-| **Laser head** (spacer research **laser links**) | Both ends of a working link | Up to 10 Gbit/s in clear air. Rain, snow, fog or smoke sends it back to its band, so it is never worse. The dishes must truly see each other. **Calls and mail do not need it** | 15 steel, 3 components, 2 advanced; 60 W |
+| **Troposcatter set** (after high-power amplifiers) | Large dish | Works past the horizon | 60 steel, 8 components, 2 advanced components |
+| **Laser head** (spacer research **laser links**) | Both ends of a working link | Up to 10 Gbit/s in clear air. Rain, snow, fog or smoke sends it back to its band, so it is never worse. The dishes must truly see each other. **Calls and mail do not need it** | 15 steel, 3 components, 2 advanced components; 60 W |
+<!-- end generated -->
 
 **Past the horizon, by troposcatter:** fit a set to a **large dish at each end** and aim them as usual. It reaches about **120 tiles** over flat ground. Hills weaken it and do not stop it. It is slow (1 to 6 Mbit/s: plenty for
 calls, mail and a camera) and draws **1,000 W more at each home**. A relay post can use one; a relay mast cannot.

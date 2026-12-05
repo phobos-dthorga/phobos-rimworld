@@ -55,11 +55,13 @@
 
 **Select an antenna and press Upgrades**: each is drawn as it will stand, with what it does for places 5, 30 and 80 tiles away.
 
+<!-- generated: table hf-antenna-upgrades -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Upgrade | Fits | What it does | Cost |
 | --- | --- | --- | --- |
 | **Telescopic mast** (15 m) | Every dipole, the inverted L, the long wire's far end | Higher, cheap and quick | 30 steel; 60 for two |
 | **Lattice tower** (25 m) | Every dipole, the inverted L | Higher still | 200 steel, 2 components; double for two |
-| **Fan wires** | Flat and V dipoles, 80 m to 12 m | One antenna for the higher bands too, each a little weaker | 5 to 30 steel |
+| **Fan wires** | Flat and V dipoles, 80 m to 12 m | One antenna for the higher bands too, each a little weaker | 5 to 40 steel |
 | **Upright feed** | Flat and V dipoles on 160 m and 80 m | Low and far by night, and more of your own noise. A switch changes it back | 30 steel, 2 components |
 | **Reflector wires** | The same | Stronger close by, above all over dry ground. Nothing while fed upright | 40 steel |
 | **Capacity hats** | Shortened dipoles | Less lost in the coils | 10 steel |
@@ -68,9 +70,12 @@
 | **Counterpoise wires** | Long wire | Stronger on every band | 15 steel |
 | **Taller tower** (27 m) | Yagi | Lower and further | 120 steel, 1 component |
 | **Longer boom** | Yagi | Stronger where it points, quieter behind | 80 steel, 2 components |
+<!-- end generated -->
 
 ### Station upgrades
 
+<!-- generated: table hf-station-upgrades -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Upgrade | What it does | Cost |
 | --- | --- | --- |
 | **Morse key** | Keeps a convoy in touch far beyond voice ([Morse](#morse)) | 8 steel, 1 component |
@@ -80,6 +85,7 @@
 | **Diversity reception** (after the second transceiver) | 3 dB easier to hear. **Needs two antennas that both work the band** | 10 steel, 2 components |
 | **Harmonic filter** (after linear amplifiers) | No more complaints from the television. **With an amplifier, fit it on the amplifier** | 10 steel, 1 component |
 | **Beacon monitor** | Hears which far places come in ([below](#is-the-band-open)); digital needs it for the right time | 10 steel, 2 components |
+<!-- end generated -->
 
 There is no receive preamplifier for HF: the sky's own hiss is louder than any set.
 
@@ -104,18 +110,24 @@ beacons heard**.
 
 **Fit an HF set and an HF antenna** (Fittings tab; every powered land vehicle, boat and aircraft has both places). Home needs an HF station with an antenna on a shared band.
 
+<!-- generated: table hf-vehicle-sets -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column, the Needs column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | HF set | What it does | Cost | Needs |
 | --- | --- | --- | --- |
 | **HF rack set** | Voice. No tuner, no key. 25 kg | 60 steel, 8 components | HF radio |
 | **HF mobile set** | Voice, a tuner, a Morse key. 5 kg | 30 steel, 10 plasteel, 14 components | HF radio |
-| **HF compact all-mode set** | Voice, tuner, Morse, digital, a noise blanker, and **works with nobody aboard**. 2 kg | 20 plasteel, 8 gold, 10 components, 4 advanced | Software radio |
+| **HF compact all-mode set** | Voice, tuner, Morse, digital, a noise blanker, and **works with nobody aboard**. 2 kg | 20 plasteel, 8 gold, 10 components, 4 advanced components | Software radio |
+<!-- end generated -->
 
+<!-- generated: table hf-vehicle-antennas -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Antenna | How good | Cost |
 | --- | --- | --- |
 | **HF whip** | Poor; very weak on 80 m. Works on the move | 15 steel, 1 component |
 | **Motorised HF whip** | Clearly better on every band, and needs no tuner | 25 steel, 5 plasteel, 6 components |
 | **HF halt wire** | The best, **only standing still**, and it wants a tuner. By the sky only | 20 steel, 10 cloth, 1 component |
 | **HF wire aerial** (aircraft) | Poor, always up | 10 steel, 2 components |
+<!-- end generated -->
 
 - **The convoy tries its ordinary radio first**, then HF by voice, Morse and digital. Its Radio button names the band.
 - **Somebody aboard must be able to talk**, unless the set is the compact one.

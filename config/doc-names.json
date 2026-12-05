@@ -1,0 +1,121 @@
+{
+  "about": "Names the player guide's filled cells use for things the repository's own files do not label: vanilla RimWorld's and other mods' Defs, by defName, as the owner's installed game labels them (read from the kit's Def index on 5 Dec 2026). A label, or [one, many] for a thing counted in units. Read by fact-cells tables in config/doc-tables.json.",
+  "names": {
+    "AdvancedFabrication": "advanced fabrication",
+    "AdvancedFirstAid": "advanced first aid",
+    "Ambrosia": "ambrosia",
+    "Aniracetam": "Aniracetam",
+    "AntiTox": "AntiTox",
+    "Batteries": "battery",
+    "BlocksVacstone": "vacstone blocks",
+    "CO_Vacdew": "vacdew",
+    "CO_Vacsop": "vacsop",
+    "Chemfuel": "chemfuel",
+    "Cloth": "cloth",
+    "Clozapine": "clozapine",
+    "ComponentIndustrial": [
+      "component",
+      "components"
+    ],
+    "ComponentSpacer": [
+      "advanced component",
+      "advanced components"
+    ],
+    "Cpr": "cardiopulmonary resuscitation (CPR)",
+    "CrimsonBulb": [
+      "crimson bulb",
+      "crimson bulbs"
+    ],
+    "Cyanide": "cyanide",
+    "Deathrest": "deathrest",
+    "DeepDrilling": "deep drilling",
+    "DrugLab": "drug lab",
+    "DrugProduction": "drug production",
+    "Electricity": "electricity",
+    "EmergencyMedicine": "emergency medicine",
+    "EngineAdvanced": "turbocharged",
+    "EngineBasis": "engine making",
+    "FSX": "FSX",
+    "Fabrication": "fabrication",
+    "Gold": "gold",
+    "GroundPenetratingScanner": "ground-penetrating scanner",
+    "HemogenPack": [
+      "hemogen pack",
+      "hemogen packs"
+    ],
+    "Heroin": "Heroin",
+    "HospitalBed": "hospital bed",
+    "Hydra": "hydra",
+    "Joy": "Joy",
+    "MP_Addictol": "addictol",
+    "MP_AdvCashCrops": "Advanced profit drugs",
+    "MP_AdvUtilityMedicine": "Advanced utility medicine",
+    "MP_BaseResearch": "Medicine basics",
+    "MP_BasicCashCrops": "Basic profit drugs",
+    "MP_BasicUtilityMedicine": "Basic utility medicine",
+    "MP_CrimsonBulbRefinement": "Crimson bulb refining",
+    "Machining": "machining",
+    "MedicineHerbal": "herbal medicine",
+    "MedicineIndustrial": "medicine",
+    "MedicineProduction": "medicine production",
+    "MedicineUltratech": "glitterworld medicine",
+    "MedicineUltratechProduction": "glitterworld medicine production",
+    "MicroelectronicsBasics": "microelectronics",
+    "Morphine": [
+      "morphine autoinjector",
+      "morphine autoinjectors"
+    ],
+    "Neutroamine": "neutroamine",
+    "Penicillin": "penicillin",
+    "PenoxycylineProduction": "penoxycyline production",
+    "PhobosBombCoilEMP": [
+      "EMP bomb coil pack",
+      "EMP bomb coil packs"
+    ],
+    "PhobosBombFillIncendiary": [
+      "incendiary bomb fill",
+      "incendiary bomb fills"
+    ],
+    "PhobosBombFillSmoke": [
+      "smoke bomb fill",
+      "smoke bomb fills"
+    ],
+    "PhobosBombFillToxGas": [
+      "tox bomb fill",
+      "tox bomb fills"
+    ],
+    "Plasteel": "plasteel",
+    "Plutonium": "plutonium",
+    "PoppyLatex": "opium",
+    "PotassiumIodide": "potassium iodide",
+    "Prometheum": "prometheum",
+    "Psycho": "psycho",
+    "PsychoidLeaves": "psychoid leaves",
+    "RawFungus": "raw fungus",
+    "RawHemofungus": "hemofungus",
+    "SSalts": "smelling salts",
+    "SmokeleafLeaves": "smokeleaf leaves",
+    "Steel": "steel",
+    "Stonecutting": "stonecutting",
+    "Synthread": "synthread",
+    "TableMachining": "machining table",
+    "ThornWeedExtract": "ThornWeed serum",
+    "ThornWeedNeedle": [
+      "ThornWeed needle",
+      "ThornWeed needles"
+    ],
+    "Tyrox": "Tyrox",
+    "Upper": "Upper",
+    "Uranium": "uranium",
+    "VFE_ComplexFactories": "complex factories",
+    "VFE_IndustrialGenerators": "industrial generators",
+    "VGE_OxygenNetwork": "oxygen network",
+    "VVE_BasicVehicles": "basic vehicles",
+    "VitalsMonitor": "vitals monitor",
+    "Wastepack": [
+      "toxic wastepack",
+      "toxic wastepacks"
+    ],
+    "WoodLog": "wood"
+  }
+}

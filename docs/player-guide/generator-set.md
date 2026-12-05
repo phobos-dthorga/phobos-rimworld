@@ -40,7 +40,7 @@ electric vehicles need a battery on the grid to charge.
 | **Heavy-duty fan** | Cools a parked engine as well as driving does, for hard work in hot weather |
 | **Exhaust heat exchanger** | Warms the room its cable end stands in, up to 21 °C, for 25 W of output |
 | **Exhaust turbo-generator** (after Turbines) | 150 W back from the exhaust at full output, for no more fuel |
-| **Jammer mast** (after microelectronics basics) | [Jams radar or radios](#the-jammer-mast) |
+| **Jammer mast** (after microelectronics) | [Jams radar or radios](#the-jammer-mast) |
 
 ### On the battery
 

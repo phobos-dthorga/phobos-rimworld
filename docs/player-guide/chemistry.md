@@ -37,7 +37,7 @@ Kept at full fire it burns some **20 logs and a chunk and a quarter of limestone
 
 ## Making fertiliser
 
-**Research nitrogen fixing** (after lime burning and microelectronics basics), and have about **5.3 kW** to spare. Then build the other four and join them with **gas pipe**:
+**Research nitrogen fixing** (after lime burning and microelectronics), and have about **5.3 kW** to spare. Then build the other four and join them with **gas pipe**:
 
 ```mermaid
 flowchart LR

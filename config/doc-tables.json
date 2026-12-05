@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "description": "Tables in this repository's docs filled from its own files by phobos-modkit's doc-tables (python scripts/doc-tables.py; the kit's docs/doc-tables.md). Paths are relative to the repository.",
   "run": "python scripts/doc-tables.py --write",
+  "factNames": "config/doc-names.json",
   "tables": [
     {
       "doc": "docs/development/building.md",
@@ -189,6 +190,475 @@
         "listedIn": "mods/PhobosRadioFramework/README.md"
       },
       "name": "settings-PhobosRadioFramework"
+    },
+    {
+      "doc": "docs/player-guide/radio.md",
+      "kind": "fact-cells",
+      "name": "radio-build",
+      "options": {
+        "game": "rimworld",
+        "find": "Thing | Cost",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Cost": "cost"
+        },
+        "rows": {
+          "Hand-held radio": [
+            "PhobosRadio_HandheldVHF",
+            "PhobosRadio_HandheldUHF"
+          ],
+          "Whip antenna": "PhobosRadio_Whip"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio.md",
+      "kind": "fact-cells",
+      "name": "radio-noise-cures",
+      "options": {
+        "game": "rimworld",
+        "find": "What you hear | Who makes it",
+        "key": "What cures it",
+        "columns": {
+          "Cost": "cost"
+        },
+        "skip": [
+          "Only distance"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio.md",
+      "kind": "fact-cells",
+      "name": "radio-coax",
+      "options": {
+        "game": "rimworld",
+        "find": "Cable | Cost a cell",
+        "columns": {
+          "Cost a cell": "cost",
+          "Needs": "research"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio-hf.md",
+      "kind": "fact-cells",
+      "name": "hf-antenna-upgrades",
+      "options": {
+        "game": "rimworld",
+        "find": "Upgrade | Fits | What it does | Cost",
+        "columns": {
+          "Cost": "cost"
+        },
+        "rows": {
+          "Lattice tower": "PhobosRadio_UpgradeVeeMastLattice"
+        },
+        "together": true
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio-hf.md",
+      "kind": "fact-cells",
+      "name": "hf-station-upgrades",
+      "options": {
+        "game": "rimworld",
+        "find": "Upgrade | What it does | Cost",
+        "columns": {
+          "Cost": "cost"
+        },
+        "rows": {
+          "Morse key": "PhobosRadio_UpgradeMorseKey"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio-hf.md",
+      "kind": "fact-cells",
+      "name": "hf-vehicle-sets",
+      "options": {
+        "game": "rimworld",
+        "find": "HF set | What it does",
+        "columns": {
+          "Cost": "cost",
+          "Needs": "research"
+        },
+        "types": [
+          "Phobos.VehicleSystems.PhobosVehicleFittingDef"
+        ],
+        "with": [
+          "SmashPhil.VehicleFramework"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio-hf.md",
+      "kind": "fact-cells",
+      "name": "hf-vehicle-antennas",
+      "options": {
+        "game": "rimworld",
+        "find": "Antenna | How good | Cost",
+        "columns": {
+          "Cost": "cost"
+        },
+        "types": [
+          "Phobos.VehicleSystems.PhobosVehicleFittingDef"
+        ],
+        "with": [
+          "SmashPhil.VehicleFramework"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/radio-convoys.md",
+      "kind": "fact-cells",
+      "name": "microwave-upgrades",
+      "options": {
+        "game": "rimworld",
+        "find": "Upgrade | Fits | What it does | Cost",
+        "columns": {
+          "Cost": "cost"
+        },
+        "rows": {
+          "One-watt radio": "PhobosRadio_UpgradeDishRadio"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/medical.md",
+      "kind": "fact-cells",
+      "name": "medical-equipment",
+      "options": {
+        "game": "rimworld",
+        "find": "Piece | Needs | Does | Research",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Needs": {
+            "fact": "power",
+            "missing": "keep"
+          },
+          "Research": "research"
+        },
+        "rows": {
+          "Smoke and carbon monoxide alarm": "PhobosMedical_GasAlarm"
+        },
+        "with": [
+          "vanillaexpanded.gravship"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/medical.md",
+      "kind": "fact-cells",
+      "name": "medical-kits",
+      "options": {
+        "game": "rimworld",
+        "find": "Kit | Used by | For | Made at",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Made at": "benches",
+          "Research": "research"
+        },
+        "with": [
+          "vanillaexpanded.gravship",
+          "Th3Fr3d.ExtendedInjuries"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/medical-radiation.md",
+      "kind": "fact-cells",
+      "name": "radiation-medicines",
+      "options": {
+        "game": "rimworld",
+        "find": "Medicine | Research | What it does",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Research": "research"
+        },
+        "skip": [
+          "Potassium iodide"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/factory.md",
+      "kind": "fact-cells",
+      "name": "medicines-plus",
+      "options": {
+        "game": "rimworld",
+        "find": "Bill | Inputs | Output | Time (ticks) | Research",
+        "columns": {
+          "Inputs": "ingredients",
+          "Output": "count",
+          "Time (ticks)": "time",
+          "Research": "research"
+        },
+        "labels": [
+          "synthesize a batch of {}",
+          "extract a batch of {}",
+          "make a batch of {}"
+        ],
+        "with": [
+          "Papito.MedicinesPlus.AT"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/factory.md",
+      "kind": "fact-cells",
+      "name": "granulator-singles",
+      "options": {
+        "game": "rimworld",
+        "find": "Bill | Mod | Inputs | Output | Time (ticks) | Research",
+        "columns": {
+          "Inputs": "ingredients",
+          "Output": "count",
+          "Time (ticks)": "time",
+          "Research": "research"
+        },
+        "labels": [
+          "synthesize a batch of {}",
+          "extract a batch of {}",
+          "make a batch of {}"
+        ],
+        "with": [
+          "CETeam.CombatExtended",
+          "Dubwise.Rimatomics",
+          "NoSleep.Hemofungus",
+          "MrHydralisk.ComplementaryOdyssey",
+          "MrHydralisk.GlitterworldMedicineProduction"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/getting-started.md",
+      "kind": "fact-cells",
+      "name": "research",
+      "options": {
+        "game": "rimworld",
+        "find": "Project | After | Opens",
+        "types": [
+          "ResearchProjectDef"
+        ],
+        "columns": {
+          "After": "after"
+        },
+        "rows": {
+          "Submersible hull and its branch": "PhobosResearch_SubmersibleHull"
+        },
+        "together": true,
+        "with": [
+          "SmashPhil.VehicleFramework",
+          "vanillaexpanded.gravship"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/getting-started.md",
+      "kind": "fact-cells",
+      "name": "settings-before-a-colony",
+      "options": {
+        "source": "settings",
+        "find": "Mod and page | Setting | Starts as",
+        "key": "Setting",
+        "columns": {
+          "Starts as": "default"
+        },
+        "rows": {
+          "Which vehicles": "PhobosVehicleSystems_Scope",
+          "Metres per map cell": "metresPerCell"
+        },
+        "skip": [
+          "Parts for building",
+          "How much to show",
+          "How far the doctors may go without orders, by default"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/getting-started.md",
+      "kind": "fact-cells",
+      "name": "radioisotope-generators",
+      "options": {
+        "game": "rimworld",
+        "find": "Generator | Size | Cost",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Cost": "cost",
+          "After": "research"
+        },
+        "rows": {
+          "Small, 150 W": "PhobosFramework_Radioisotope150W",
+          "Small, 300 W": "PhobosFramework_Radioisotope300W",
+          "Large, 600 W": "PhobosFramework_Radioisotope600W",
+          "Large, 1,200 W": "PhobosFramework_Radioisotope1200W"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/help-from-other-factions.md",
+      "kind": "fact-cells",
+      "name": "dispatch-settings",
+      "options": {
+        "source": "settings",
+        "find": "Setting | What it does | To start",
+        "columns": {
+          "To start": "default"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/vehicle-damage-and-repairs.md",
+      "kind": "fact-cells",
+      "name": "damage-settings",
+      "options": {
+        "source": "settings",
+        "find": "Setting | Default",
+        "columns": {
+          "Default": "default"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/patches-aircraft.md",
+      "kind": "fact-cells",
+      "name": "cas-bombs",
+      "options": {
+        "game": "rimworld",
+        "find": "Bomb | Made from",
+        "columns": {
+          "Made from": "cost"
+        },
+        "rows": {
+          "Mk. 82": [
+            "HFW_Bomb500lb",
+            "CAS_Bomb500lb"
+          ],
+          "Mk. 84 incendiary": "Harrier_Mk84Bomb_Incendiary",
+          "Mk. 84 EMP": "Harrier_Mk84Bomb_EMP",
+          "Mk. 84 smoke": "Harrier_Mk84Bomb_Smoke",
+          "Mk. 84 poison gas": "Harrier_Mk84Bomb_ToxGas"
+        },
+        "with": [
+          "potemkinvillager.av8bharrier",
+          "potemkinvillager.mi24hindhelicopter",
+          "potemkinvillager.mongooseattackhelicopter",
+          "potemkinvillager.CloseAirSupport",
+          "potemkinvillager.ea6bprowler"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/patches-aircraft.md",
+      "kind": "fact-cells",
+      "name": "bomb-parts",
+      "options": {
+        "game": "rimworld",
+        "find": "Item | Made from | Work, skill",
+        "columns": {
+          "Made from": "cost",
+          "Work, skill": {
+            "facts": [
+              "work",
+              "skill"
+            ]
+          }
+        },
+        "with": [
+          "potemkinvillager.av8bharrier",
+          "potemkinvillager.mi24hindhelicopter",
+          "potemkinvillager.mongooseattackhelicopter",
+          "potemkinvillager.CloseAirSupport",
+          "potemkinvillager.ea6bprowler"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/patches-aircraft.md",
+      "kind": "fact-cells",
+      "name": "other-munitions",
+      "options": {
+        "game": "rimworld",
+        "find": "Weapon | Weighs | Made from",
+        "columns": {
+          "Weighs": {
+            "fact": "mass",
+            "missing": "keep"
+          },
+          "Made from": "cost"
+        },
+        "rows": {
+          "FAB-250": "Frogfoot_FAB250Bomb",
+          "RBK-250 cluster bomb": "Warthog_ClusterBomb",
+          "CBU-87 cluster bomb": "Warthog_HeavyClusterBomb",
+          "9M114 Shturm": "Hind_Ammo_ShturmMissile",
+          "AGM-114 Hellfire": "Mongoose_Ammo_HellfireMissile",
+          "AGM-88 HARM": "Prowler_Ammo_HARM",
+          "AN/ALQ-99 jamming pod": "Prowler_EWPod"
+        },
+        "with": [
+          "potemkinvillager.av8bharrier",
+          "potemkinvillager.mi24hindhelicopter",
+          "potemkinvillager.mongooseattackhelicopter",
+          "potemkinvillager.CloseAirSupport",
+          "potemkinvillager.ea6bprowler"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/vehicle-workshop.md",
+      "kind": "fact-cells",
+      "name": "workshop-buildings",
+      "options": {
+        "game": "rimworld",
+        "find": "Building | Research | What it is for",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Research": "research"
+        },
+        "with": [
+          "SmashPhil.VehicleFramework"
+        ]
+      }
+    },
+    {
+      "doc": "docs/player-guide/radar.md",
+      "kind": "fact-cells",
+      "name": "first-radar",
+      "options": {
+        "game": "rimworld",
+        "find": "Station | Size | Sees",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Power": "power"
+        }
+      }
+    },
+    {
+      "doc": "docs/player-guide/care-and-tapes.md",
+      "kind": "fact-cells",
+      "name": "tape-shelf",
+      "options": {
+        "game": "rimworld",
+        "find": "What | Cost | What it does",
+        "columns": {
+          "Cost": "cost"
+        }
+      }
     }
   ]
 }

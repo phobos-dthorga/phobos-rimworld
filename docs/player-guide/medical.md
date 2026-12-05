@@ -90,36 +90,42 @@ tab.
 **What to build first:** an **oxygen concentrator** by your hospital beds, a **smoke and carbon monoxide alarm** in each bedroom and
 hospital, a **burn unit bed** if fire is a threat, and a **safety shower** if you fight with acid or gas.
 
+<!-- generated: table medical-equipment -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Needs column, the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Piece | Needs | Does | Research |
 | --- | --- | --- | --- |
 | Oxygen concentrator | 350 W | Oxygen for up to 2 patients in beds it touches | Respiratory care |
 | Bedside oxygen stand | 1 canister per patient-hour, or an oxygen pipe | The same, without power | Piped oxygen |
 | Oxygen cylinder trolley | Canisters (holds 40), or a pipe | **No bed needed**: oxygen for 1 patient lying beside it. Quick to move | Piped oxygen |
 | Ventilator | 200 W | Breathes for a patient whose breathing failed, **through a breathing tube** only | Respiratory care |
-| Nebuliser | 60 W, bronchodilator vials | Eases airways tightened after smoke | Respiratory care |
+| Nebuliser | 60 W; bronchodilator vials | Eases airways tightened after smoke | Respiratory care |
 | Anaesthesia machine | 150 W | **Operations in that bed 8% likelier to succeed** | Anaesthesia |
 | Steriliser | Nothing | The room counts as cleaner | Clinical equipment |
-| Safety shower and eyewash | Water (plumbing with Dubs Bad Hygiene) | Washes off acid, gas and fallout dust; cool water eases burn pain | None |
-| Smoke and carbon monoxide alarm | 5 W, hangs from the ceiling | **Warns you which room, and wakes anyone asleep there** | Electricity |
+| Safety shower and eyewash | Water (plumbing with Dubs Bad Hygiene) | Washes off acid, gas and fallout dust; cool water eases burn pain | none |
+| Smoke and carbon monoxide alarm | 5 W; hangs from the ceiling | **Warns you which room, and wakes anyone asleep there** | Electricity |
 | Burn unit bed | 200 W | **Wounds heal 25% faster and pain falls 15%** for a burned patient; takes every bedside facility | Burn care |
-| Hyperbaric chamber | 800 W and oxygen | Stronger oxygen for one patient; carbon monoxide clears in about 22 minutes. No surgery inside | Hospital bed, Oxygen Network |
-| Oxygen electrolyser | 3,000 W (and water with Dubs Bad Hygiene) | 1 canister of oxygen an hour into an oxygen pipe, for vacuum and thin air | Oxygen Network |
-| Liquid oxygen store | 300 W | Holds 2,000 units; about 2% boils off a day unpowered. **A badly damaged store bursts into a fireball** | Oxygen Network |
+| Hyperbaric chamber | 800 W; and oxygen | Stronger oxygen for one patient; carbon monoxide clears in about 22 minutes. No surgery inside | Hospital bed, Oxygen network |
+| Oxygen electrolyser | 3,000 W; and water with Dubs Bad Hygiene | 1 canister of oxygen an hour into an oxygen pipe, for vacuum and thin air | Oxygen network |
+| Liquid oxygen store | 300 W | Holds 2,000 units; about 2% boils off a day unpowered. **A badly damaged store bursts into a fireball** | Oxygen network |
+<!-- end generated -->
 
 **Oxygen**: given when a lung or smoke condition needs it or breathing is under 80%, the worst first. Breathing rises 20 points (30 in the
 chamber or with the hand pump), never above normal. With More Injuries it also helps hypoxia heal.
 
 ![Medical kits: field oxygen kit, manual resuscitator, intubation kit, needle decompression kit, fluids kit, silver burn dressing and bronchodilator vial](images/medical-kits.png)
 
-| Kit | Used by | For | Made at |
-| --- | --- | --- | --- |
-| Field oxygen kit | Doctors, by themselves | Oxygen for one patient lying down, about an hour | Machining table (piped oxygen) |
-| Manual resuscitator | Doctors, by themselves | Pumps for breathing under 50%, as long as needed. Kept | Machining table (clinical equipment) |
-| Intubation kit | A doctor with Medicine 4 | A breathing tube, for a swelling airway or a ventilator. Out after two days | Machining table (clinical equipment) |
-| Needle decompression kit | Medicine 5 (More Injuries only) | Buys about a day for a collapsed lung, which still needs its operation | Machining table (More Injuries' emergency medicine) |
-| Fluids kit | Doctors, by themselves | Burn shock | Drug lab (clinical equipment) |
-| Silver burn dressing | Any tend | A medicine, used under normal medicine or better | Drug lab (clinical equipment) |
-| Bronchodilator vial | The nebuliser | 4 from 1 neutroamine | Drug lab (bronchodilators) |
+<!-- generated: table medical-kits -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Made at column, the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
+| Kit | Used by | For | Made at | Research |
+| --- | --- | --- | --- | --- |
+| Field oxygen kit | Doctors, by themselves | Oxygen for one patient lying down, about an hour | Machining table | Piped oxygen |
+| Manual resuscitator | Doctors, by themselves | Pumps for breathing under 50%, as long as needed. Kept | Machining table | Clinical equipment |
+| Intubation kit | A doctor with Medicine 4 | A breathing tube, for a swelling airway or a ventilator. Out after two days | Machining table | Clinical equipment |
+| Needle decompression kit | Medicine 5 (More Injuries only) | Buys about a day for a collapsed lung, which still needs its operation | Machining table | Emergency medicine |
+| Fluids kit | Doctors, by themselves | Burn shock | Drug lab | Clinical equipment |
+| Silver burn dressing | Any tend | A medicine, used under normal medicine or better | Drug lab | Clinical equipment |
+| Bronchodilator vial | The nebuliser | 4 from 1 neutroamine | Drug lab | Bronchodilators |
+<!-- end generated -->
 
 - **Right-click a patient with a doctor selected** to give a device yourself, or to see why not.
 - **Oxygen canisters, and kits made from them, explode when they burn** (Vanilla Gravship Expanded's rule).

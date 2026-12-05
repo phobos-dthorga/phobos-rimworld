@@ -43,18 +43,21 @@ noise decide who hears whom, as with real radios. From that first mast you can g
 
 ![Radio kit: hand-held radio, base station, whip antenna, mast antenna, coax feedline, and the radio button with its signal bars](images/radio-kit.png)
 
-Research **local radio** (after Microelectronics basics). The buildings are in the Architect's D'thorga tab, under Radio.
+Research **local radio** (after Microelectronics). The buildings are in the Architect's D'thorga tab, under Radio.
 
+<!-- generated: table radio-build -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Thing | Cost | What it is |
 | --- | --- | --- |
-| **Hand-held radio**, VHF or UHF | 20 steel, 1 component, at the machining table | 5 W. **VHF reaches further outdoors; UHF copes better with walls** |
+| **Hand-held radio**, VHF or UHF | 20 steel, 1 component; at the machining table | 5 W. **VHF reaches further outdoors; UHF copes better with walls** |
 | **Radio base station** (the desk) | 100 steel, 3 components | 2 x 2, needs power, both bands, a small built-in whip |
-| **Coax feedline** | 2 steel a cell | Laid like conduit from the station to an antenna, under walls too. It loses signal along its length |
+| **Coax feedline** | 2 steel; for each cell | Laid like conduit from the station to an antenna, under walls too. It loses signal along its length |
 | **Whip antenna** | 15 steel | 3 m high. The cheap way to get the antenna outside |
 | **Mast antenna** | 60 steel, 1 component | 10 m high. **Sees over walls** |
 | **Radio terminal** (research software radio) | 120 steel, 6 components, 1 advanced component | A computer radio. Only 10 W, but it hears faint hand-helds the desk misses, and has four channels to the desk's one |
 | **Linear amplifier** (research linear amplifiers) | 40 steel, 2 components | Up to 100 W, for antennas whose cable runs through it. Warms its room while sending |
 | **Heavy linear amplifier** (research high-power amplifiers) | 80 steel, 4 components, 1 advanced component | The same, up to 400 W |
+<!-- end generated -->
 
 ### Your first station, step by step
 
@@ -110,6 +113,8 @@ window behind a Radio button can switch between the three.
 
 **Select an antenna.** Its pane says how noisy its spot is, which machine makes most of it, and how far away that is. **Move the antenna or the machine**: twice as far is a quarter of the noise.
 
+<!-- generated: table radio-noise-cures -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | What you hear | Who makes it | What cures it | Fits | Cost |
 | --- | --- | --- | --- | --- |
 | **Clicks** | Engines, motors, thermostats, radars | **Noise blanker**: almost silenced | Every station | 5 steel, 1 component |
@@ -117,6 +122,7 @@ window behind a Radio button can switch between the three.
 | **A steady hiss** | Solar panels, lamps, generators | Only distance | | |
 | **One loud neighbour** | Any kind | **Noise canceller**: that one machine 20 dB quieter | Every station | 10 steel, 3 components |
 | **All of it, on HF** | | **Ferrite chokes**: 3 dB less comes in along the coax | Every station | 5 steel |
+<!-- end generated -->
 
 - **Before you buy a noise canceller, read the antenna's pane.** *Mostly from* a machine: it will help greatly. *Loudest of many*: it will hardly help.
 - **Machines at rest are nearly silent**: workbenches with nobody at them, doors, turrets with no target.
@@ -131,12 +137,15 @@ window behind a Radio button can switch between the three.
 
 **Near home, ordinary coax is fine. For an antenna more than about 25 cells away, lay low-loss coax; for a distant hilltop, hardline.**
 
+<!-- generated: table radio-coax -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost a cell column, the Needs column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Cable | Cost a cell | Needs | Signal left after 50 cells, VHF / UHF | After 150 cells, VHF / UHF |
 | --- | --- | --- | --- | --- |
 | Coax feedline | 2 steel | Local radio | 40% / 20% | 6% / 1% |
 | Low-loss coax | 4 steel | Local radio | 58% / 38% | 19% / 6% |
 | Half-inch hardline | 6 steel | Linear amplifiers | 74% / 59% | 40% / 20% |
 | Heavy hardline | 10 steel | High-power amplifiers | 85% / 75% | 61% / 42% |
+<!-- end generated -->
 
 *With Metres per map cell at 1. Half the signal left costs only about a third of the reach in the open.*
 

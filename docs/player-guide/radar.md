@@ -22,11 +22,14 @@
 3. Build a **radar console** indoors. Press **Scope** to look.
 4. **Radar watch** is a work of its own, and starts ticked for everyone once at the lowest priority.
 
+<!-- generated: table first-radar -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Power column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
 | Station | Size | Sees a ten-pod drop | Warning | Power |
 | --- | --- | --- | --- | --- |
 | **Gap-filler radar** | 3 x 3 | about 14 km | about 20 minutes | 600 W |
 | **Air-search radar** | 5 x 5 | about 71 km | about an hour and a half | 2,000 W |
 | **Long-range warning radar** (research long-range radar) | 9 x 9 | about 300 km | up to four hours | 6,000 W |
+<!-- end generated -->
 
 **When a raid comes by air**, a letter says how many (a range), from which side and how long until it lands. A second says who they are. The alert **Inbound** counts down, and **whoever listens calls it on the net**, so those who do not
 fight take cover. People who heard it feel **ready** (+3); those caught outdoors without a radio **caught unawares** (-2).
