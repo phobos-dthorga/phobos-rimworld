@@ -1,6 +1,6 @@
 # Player docs refresh, with new pictures (5 Dec 2026)
 
-**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road, patches and medical into four each, aircraft into two (W4 done); the READMEs of Radio and Framework (W5 done); every README opens with its picture (W7 done); W6 waits for release; getting started and W8 are next.
+**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. Writing: Radio is split into twelve pages (W1, and W2 and W3 for them), working vehicles into eight, vehicles on the road, patches and medical into four each, aircraft into two (W4 done); the READMEs of Radio and Framework (W5 done); every README opens with its picture (W7 done); W6 waits for release; getting started is done; W8 (figures and diagrams, page by page) is what remains.
 
 The owner, 5 Dec 2026: queue hero pictures for **D'thorga Chemistry** and **D'thorga Weather**, then bring the player docs up to date:
 "more concise, relevant, and in-line with where we stand today". **"Don't begin this until the GPU queue actually runs, because I'm
@@ -149,4 +149,7 @@ A first look on 5 Dec 2026, to be done again when it begins. The guide is 21 pag
   vehicles opens with the Vehicles one.
 - **Night 24's pictures are offered on the Companion's Picks page** (5 Dec 2026): 17 picks, three heroes of 16 tries and 14
   guide scenes of 6, each with the agent's lean in its note and the page it is meant for; the two sounds too.
+- **Getting started** was already close to today: its settings introduction says the wizard and the search box once, "two
+  settings" that listed three now says three, and the radioisotope generators lose their version tags. A sweep of the whole
+  guide found six more "from 0.x" in factory, power lines, supply network and the vehicle workshop, now gone.
 - **Pictures for the radio pages** wait for the owner's picks from night 24's guide scenes.

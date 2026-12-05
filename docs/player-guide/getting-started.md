@@ -84,14 +84,12 @@ Generated from each mod's own files by `python scripts/doc-tables.py --write`: c
 ## Settings to decide before a colony
 
 **The setup wizard asks these for you**: the first time the game starts with D'thorga mods, a window on the main menu gives each
-active mod a page, with what it does, what it changes in other mods, and its choices before a colony, presets first. **Skip setup**
-keeps your settings as they are; open it again from Options > Mod settings > D'thorga Framework, General: **Setup and introduction**.
+active mod a page, presets first. **Skip setup** keeps your settings; **Setup and introduction** (D'thorga Framework's settings,
+General) opens it again.
 
-Most settings can change at any time. These are the ones that are awkward to change in the middle of a colony, or that you should
-know about before your colonists meet them. Find them under **Options > Mod settings**: one entry per mod, each with its pages down
-the left. **Type in the search box to find a setting on any page**, tick **Changed only** to see what you have changed (marked with a
-dot), and **Reset this page to defaults** puts a page back. A setting that needs a restart says so beside its name, and closing the
-window after changing one lists them.
+Most settings can change at any time; these are awkward to change mid-colony, or worth knowing before your colonists meet them.
+They are under **Options > Mod settings**, one entry per mod. **Type in the search box to find a setting on any page**; a setting
+that needs a restart says so beside its name.
 
 | Mod and page | Setting | Starts as | Why decide now |
 | --- | --- | --- | --- |
@@ -110,7 +108,7 @@ window after changing one lists them.
 | D'thorga Medical: Triage | How far the doctors may go without orders, by default | To save life (guests: never) | Doctors queue only life-saving operations unless you raise it, per person or by group |
 | D'thorga Radio Framework | Metres per map cell | 1 | **Changes which links work.** Changing it mid-colony changes every contact's range |
 
-Two settings you may never touch, but should know about:
+Three settings you may never touch, but should know about:
 
 - **D'thorga sounds volume** (D'thorga Framework, 100%): one slider for every D'thorga sound, from silent to twice as loud.
 - **Keep the game's log going after its message limit** (D'thorga Framework, on): RimWorld stops logging after 10,000
@@ -138,8 +136,8 @@ D'thorga Framework makes idle buildings use less power, and puts indoor lights o
 
 ## Radioisotope generators
 
-D'thorga Framework adds four generators with nothing that moves and nothing to fill (Architect, **D'thorga**; from 0.441.0, not yet tested in game). Something
-radioactive inside keeps itself hot, and a little of that heat becomes power, day and night.
+D'thorga Framework adds four generators with nothing that moves and nothing to fill (Architect, **D'thorga**; not yet tested in
+game). Something radioactive inside keeps itself hot, and a little of that heat becomes power, day and night.
 
 | Generator | Size | Cost besides steel, plasteel and components | Warms like | After |
 | --- | --- | --- | --- | --- |
@@ -158,7 +156,7 @@ radioactive inside keeps itself hot, and a little of that heat becomes power, da
 - **They make no radio noise**, so they are the one power source to put beside an [antenna](radio.md).
 - **With Dubs Rimatomics** they take its plutonium instead: 15, 30, 60 and 120. They are much lighter then.
 - **What a break does is a setting**: Options > Mod settings > D'thorga Framework > General, Radiation, **When a radioisotope generator or cell is broken**.
-- **The [cell in a radio station](radio.md) follows the same setting** (from 0.441.1): a station destroyed, or damaged below a third of its health, can crack it. That leaves dust in a cell or two,
+- **The [cell in a radio station](radio.md#station-batteries-and-solar) follows the same setting**: a station destroyed, or damaged below a third of its health, can crack it. That leaves dust in a cell or two,
   and a station still standing has lost the cell: fit another.
 
 ## Power lines

@@ -174,7 +174,7 @@ waits. A vehicle is not a building, so a belt cannot refuel one: use the tanker'
 
 ## Hoppers shared with The Dead Man's Switch
 
-With **The Dead Man's Switch** active (0.14.0), each mod's hoppers feed the other's machines:
+With **The Dead Man's Switch** active, each mod's hoppers feed the other's machines:
 
 - **A factory hopper or deep factory hopper within 6 cells of its automatic benches** (auto mill, furnace, reaction chamber, machine
   printer) links to them like its own feed hopper, so **a belt can fill a hopper that such a bench draws from with no colonist**. Its

@@ -21,7 +21,7 @@ road](vehicles-on-the-road.md). [Back to the guide](README.md).
    replacement part fitted there goes in at 60% health instead of 25%.
 5. **Fitting is real work**: materials are brought, a mechanic works for hours, and demanding work needs a minimum Construction
    skill. **Each part takes one fitting, and a fitting is lost if its part is destroyed.**
-   Once the part is whole again, the fitting is ordered again by itself (from 0.444.0); cancel it on the Fittings tab.
+   Once the part is whole again, the fitting is ordered again by itself; cancel it on the Fittings tab.
 6. **In Fittings and tunes, every row is a part, not a fitting.** The route kit is under **sensor bar**, the remote control kit under
    **control radio bay**, the house battery under **house battery tray**. [Which part takes which fitting](#which-part-takes-which-fitting)
    lists them all.
@@ -69,7 +69,7 @@ with what it does, what it costs and needs, and a **Fit** button that says why w
 materials and fit it under **Construction**. **Take off** gives back about half the materials; **Cancel the work** puts down
 whatever was brought.
 
-**A building that can be packed up keeps its fitted upgrades**, and from 0.410.0 it weighs them too: its information card lists them
+**A building that can be packed up keeps its fitted upgrades**, and weighs them too: its information card lists them
 under Mass. **Packing one up while an upgrade is being fitted cancels that work** and leaves what was brought on the ground.
 
 | Building | Upgrade | Needs | What it does |
