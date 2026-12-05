@@ -7,6 +7,8 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
+  Nothing in play changes.
 - **The README's links to the two design records point to their new place** in the development archive (the docs
   rewrite, 24 Nov 2026); how the mod works now is on a living page beside them. Nothing a player sees changes.
 - **The art and sound records no longer ship in the mod's folder** (the owner's choice of 23 Nov 2026, in the docs rewrite).

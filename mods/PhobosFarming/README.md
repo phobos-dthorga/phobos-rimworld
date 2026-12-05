@@ -1,5 +1,7 @@
 # D'thorga Farming
 
+![A combine harvester and a tractor in a golden wheat field at dusk, a farmer at the fence](About/Preview.png)
+
 Machines that work your fields: mark a growing zone as a paddock, and tractors plough, cultivate and sow it, and a combine
 harvester cuts it, row by row by themselves.
 

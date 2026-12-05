@@ -4,6 +4,8 @@
 can tow, and two aircraft: the V-22 Osprey and the C-27J Spartan. It also gives other mods' vehicles the figures their real
 counterparts have. Looking after any vehicle starts at [vehicle systems](vehicle-systems.md). [Back to the guide](README.md).
 
+![A drill rig truck with its mast up and a bulk tanker on a ridge at dusk, a colonist reading a sheet beside them](../../mods/PhobosVehicles/About/Preview.png)
+
 ## Read this first (gotchas)
 
 - **Not yet tested in game**, except what [Tested in game](tested-in-game.md#working-vehicles) lists for this chapter.

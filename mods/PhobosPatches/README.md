@@ -1,5 +1,7 @@
 # D'thorga Patches
 
+![A pilot walking towards a Harrier jet parked by a hangar at dusk](About/Preview.png)
+
 Fixes and patches for other authors' mods, each switched on only while that mod is active. It copies nothing from them. It covers
 **Harrier VTOL Attack Aircraft**, **Close Air Support: A-10 Warthog & Su-25 Frogfoot** and **Transport Helicopters: Chinook & Caracal** by potemkinvillager, **UH-60M Black
 Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by Psionic Zephyr, **RimPacts**, **Visit

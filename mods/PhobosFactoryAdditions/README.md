@@ -1,5 +1,7 @@
 # D'thorga Factory Additions
 
+![A brick factory with a conveyor running up to it at dusk](About/Preview.png)
+
 Additions to **Vanilla Furniture Expanded - Factory**: a **"Belts may take from here" switch** on every storage building and
 factory hopper; an **automated fabrication bay** for bionics, spacer gear and vehicle parts; a **fix for every factory machine**,
 which no longer destroys a finished batch; a **deep factory hopper**; **piped water** for the conveyor oven with Dubs Bad Hygiene;

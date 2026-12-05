@@ -11,6 +11,9 @@ tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
+  Nothing in play changes.
+  The working vehicles chapter of the player guide opens with it too.
 - **The README's link into the player guide follows its vehicle chapters**: Looking after vehicles became five chapters (vehicle systems, damage and repairs, the workshop, on the road, aircraft and sling loads). Docs only.
 - **The README is slimmer**: real gotchas only, with the tested status brought up to date, a fleet table that now names the
   paste bowser, the Billy field kitchen, the shower trailer and the Osprey, the settings and links; how each vehicle works is

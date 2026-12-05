@@ -12,6 +12,8 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
+  Nothing in play changes.
 - **The README is a third shorter, and lists every setting** (the player docs refresh, 5 Dec 2026). The version history is gone from
   its gotchas, figures and settings, and what the mod adds is one line for each of the twelve guide chapters, with care letters,
   tapes and friends by letter first. Fifteen settings it had missed now have rows, among them *Radio terminals make radio noise*,

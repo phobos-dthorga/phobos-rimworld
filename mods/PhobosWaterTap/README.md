@@ -1,5 +1,7 @@
 # D'thorga Water Tap
 
+![A colonist filling a bottle from a tap under a water tower at night](About/Preview.png)
+
 A water bottle tap for **Dubs Bad Hygiene**: a small plumbing fixture that keeps a stack of bottled water ready and refills it by
 itself from your water towers. Nobody has to stand at a basin filling bottles.
 

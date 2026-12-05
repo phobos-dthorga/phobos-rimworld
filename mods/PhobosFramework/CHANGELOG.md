@@ -7,6 +7,8 @@ tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
+  Nothing in play changes.
 - **The README lists every setting** (the player docs refresh, 5 Dec 2026). Three it had missed now have rows: the Chinook and
   Caracal's cargo hook and searchlight choices (with Transport Helicopters), and **Litters collect downed enemies as prisoners**. Its
   opening and gotchas are shorter, and point to the Tested in game page instead of listing what passed. Nothing in play changes.

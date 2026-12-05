@@ -1,5 +1,7 @@
 # D'thorga Weather
 
+![A white slatted weather screen and a brass barometer at dusk, beside a card with three days' weather](About/Preview.png)
+
 A small weather station that tells you the days ahead, with odds you can trust.
 
 One of House D'thorga's mods (also spelt dthorga).

@@ -1,5 +1,7 @@
 # D'thorga Vehicles
 
+![A drill rig truck with its mast up and a bulk tanker on a ridge at dusk, a colonist reading a sheet beside them](About/Preview.png)
+
 Vehicles that keep running only while they are looked after. It adds working vehicles of its own, the **Talus** tipper truck,
 **Ullage** bulk tanker, **Kelly** drill rig, **Datum** survey truck, **Busbar** generator set and **Fathom** seabed crawler, with
 the **Pintle** trailers, the **Billy** field kitchen, the **V-22 Osprey** tiltrotor and the **C-27J Spartan** transport, and gives

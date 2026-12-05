@@ -1,5 +1,7 @@
 # D'thorga Framework
 
+![A mechanic under a truck's raised bonnet at dusk, steam rising from the engine](About/Preview.png)
+
 The shared library the D'thorga mods build on. On its own it changes little you will notice: it tells other mods what a colonist
 is breathing, makes fires fill roofed rooms with the game's own smoke when Combat Extended's smoke is not running, carries carbon
 monoxide from fires, and holds the per-person care choices D'thorga Medical offers. **With Vehicle Framework it gives every

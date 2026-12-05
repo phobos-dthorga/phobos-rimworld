@@ -1,5 +1,7 @@
 # D'thorga Medical
 
+![A doctor checking a patient on a field bed inside a lit tent at night](About/Preview.png)
+
 Burns and smoke that matter, doctors who dose and operate on their own, hospital and field equipment to treat it all, and a safe
 way to add More Injuries to a colony you are already playing. Built to sit beside **More Injuries** and **Combat Extended**;
 neither is required.
