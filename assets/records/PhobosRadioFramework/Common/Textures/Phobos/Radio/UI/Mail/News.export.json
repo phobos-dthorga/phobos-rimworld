@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/News.png",
+  "source": "assets/phobos-radio/generated/n24-mail-news/n24-mail-news-705.png",
+  "source_sha256": "4ec311cc47e32cd88eee14029dba06fb881bb1d9b15545ac60a560768ba3e0d4",
+  "target_sha256": "a70e119b3216a695222e0eb7ec6b5be11edba4b94c6ff4ad43756324f2785e1a",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "4ec311cc47e32cd88eee14029dba06fb881bb1d9b15545ac60a560768ba3e0d4",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-05T20:21:18",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

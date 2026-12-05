@@ -89,14 +89,14 @@
     <defName>PhobosRadio_HomeReport</defName>
     <label>home report</label>
     <workerClass>Phobos.Radio.UI.RadioMailHomeReport</workerClass>
-    <iconPath>UI/Commands/Trade</iconPath>
+    <iconPath>Phobos/Radio/UI/Mail/HomeReport</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
   <Phobos.Framework.Mail.PhobosMailKindDef>
     <defName>PhobosRadio_LetterHome</defName>
     <label>letter home</label>
     <workerClass>Phobos.Radio.UI.RadioMailLetterHome</workerClass>
-    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <iconPath>Phobos/Radio/UI/Mail/LetterHome</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
   <!-- Radio 0.220.0 (docs/development/radio-care-mail.md, CL4): the quiet folder for letters about your people's health, so that they do not crowd the inbox. Mail in it

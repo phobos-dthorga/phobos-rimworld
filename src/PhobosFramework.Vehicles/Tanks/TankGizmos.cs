@@ -33,9 +33,8 @@ public static class TankGizmos
         yield return OneTanker(BulkSaleButton(tank, settlement), tank);
     }
 
-    /// <summary>The game's own trade picture for the sale until one of ours is drawn (it is confirmed in the game: the caravan's Trade button).</summary>
-    static Texture2D SaleIcon => saleIcon ??= ContentFinder<Texture2D>.Get("UI/Commands/Trade", reportFailure: false) ?? SystemIcons.For(Icons + "BulkOrder");
-    static Texture2D? saleIcon;
+    /// <summary>The sale's own picture (5 Dec 2026: a tap over coins, the owner's pick).</summary>
+    static Texture2D SaleIcon => SystemIcons.For(Icons + "BulkSale");
 
     /// <summary>Framework 0.401.0: selling the selected compartment's fluid to the town.</summary>
     static Gizmo BulkSaleButton(CompPhobosTank tank, Settlement settlement)

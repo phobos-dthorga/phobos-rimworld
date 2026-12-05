@@ -42,7 +42,7 @@
     <defName>PhobosRadio_TownWrites</defName>
     <label>a town writes</label>
     <workerClass>Phobos.Radio.UI.RadioMailWorld</workerClass>
-    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <iconPath>Phobos/Radio/UI/Mail/TownWrites</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
   <Phobos.Framework.Mail.PhobosMailKindDef>
@@ -56,21 +56,21 @@
     <defName>PhobosRadio_MetWrites</defName>
     <label>somebody you know</label>
     <workerClass>Phobos.Radio.UI.RadioMailWorld</workerClass>
-    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <iconPath>Phobos/Radio/UI/Mail/SomebodyYouKnow</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
   <Phobos.Framework.Mail.PhobosMailKindDef>
     <defName>PhobosRadio_StrangerWrites</defName>
     <label>a stranger</label>
     <workerClass>Phobos.Radio.UI.RadioMailWorld</workerClass>
-    <iconPath>UI/Letters/LetterUnopened</iconPath>
+    <iconPath>Phobos/Radio/UI/Mail/Stranger</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
   <Phobos.Framework.Mail.PhobosMailKindDef>
     <defName>PhobosRadio_NotForYou</defName>
     <label>not for you</label>
     <workerClass>Phobos.Radio.UI.RadioMailWorld</workerClass>
-    <iconPath>UI/Letters/LetterUnopened</iconPath>
+    <iconPath>Phobos/Radio/UI/Mail/NotForYou</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
   <!-- How it is taken. Agent defaults. -->

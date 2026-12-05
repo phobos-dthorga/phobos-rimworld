@@ -12,6 +12,10 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **Eight kinds of letter have pictures of their own in the mail window** (the owner's picks, 5 Dec 2026): a picture, news, a town
+  writes, somebody you know, a stranger, not for you, a letter home and a home report, where they had borrowed the sealed letter
+  or the game's trade and letter pictures. From the road and a town's request keep theirs until better tries are drawn. With
+  Vanilla Achievements Expanded, **Somewhere else entirely** shows a galaxy of its own. Nothing else in play changes.
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
   Nothing in play changes.
 - **The README is a third shorter, and lists every setting** (the player docs refresh, 5 Dec 2026). The version history is gone from

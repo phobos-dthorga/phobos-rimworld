@@ -2,7 +2,7 @@
 <Defs>
   <!--
     Achievements for the huge telescopes, only with Vanilla Achievements Expanded (Radio 0.195.0; docs/development/radio-huge-telescopes.md, "The ties"). Their mod watches incidents that fire,
-    so each feat is an incident that does nothing, and that no storyteller picks: PhobosRadio_Feat and the kind of find. Pictures: our own, already shipped.
+    so each feat is an incident that does nothing, and that no storyteller picks: PhobosRadio_Feat and the kind of find. Pictures: our own, already shipped, and the galaxy's its own (5 Dec 2026), from this folder's Textures.
   -->
   <AchievementsExpanded.AchievementTabDef>
     <defName>PhobosRadio_Achievements</defName>
@@ -103,7 +103,7 @@
       <def>PhobosRadio_FeatGalaxy</def>
       <count>1</count>
     </tracker>
-    <texPath>Phobos/Radio/UI/TelescopeOpen</texPath>
+    <texPath>Phobos/Radio/Achievements/Galaxy</texPath>
     <points>25</points>
   </AchievementsExpanded.AchievementDef>
 

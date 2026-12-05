@@ -63,7 +63,7 @@
     <defName>PhobosRadio_Picture</defName>
     <label>picture</label>
     <workerClass>Phobos.Radio.UI.RadioMailPicture</workerClass>
-    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <iconPath>Phobos/Radio/UI/Mail/Picture</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
   <Phobos.Framework.Mail.PhobosMailKindDef>
@@ -104,7 +104,7 @@
     <defName>PhobosRadio_TownNews</defName>
     <label>news</label>
     <workerClass>Phobos.Radio.UI.RadioMailNews</workerClass>
-    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <iconPath>Phobos/Radio/UI/Mail/News</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
   <Phobos.Framework.Mail.PhobosMailKindDef>

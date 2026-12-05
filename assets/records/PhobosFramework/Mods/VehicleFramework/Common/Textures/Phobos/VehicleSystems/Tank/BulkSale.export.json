@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Tank/BulkSale.png",
+  "source": "assets/phobos-radio/generated/n24-bulk-sale/n24-bulk-sale-767.png",
+  "source_sha256": "a996e63d975995bc1b4f086b9141be99048a0473241eaa8df393d7056be2d527",
+  "target_sha256": "ba95df19175229fc4996a379e62769c7dd1eaf0885b25cee79cb95bca8b9d98d",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "a996e63d975995bc1b4f086b9141be99048a0473241eaa8df393d7056be2d527",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-05T20:21:35",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

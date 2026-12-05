@@ -1,0 +1,52 @@
+{
+  "target": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Galaxy.png",
+  "source": "assets/phobos-radio/generated/n24-feat-galaxy/n24-feat-galaxy-751.png",
+  "source_sha256": "3ba1329bd86f5db0b4c80399e479273f81d9142a4fe38d85b0dec96e1b389759",
+  "target_sha256": "ae5a8c4993aeb68daf68e049419fbffd3370e5bbcdf0e24f120ac1a7618f4446",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "3ba1329bd86f5db0b4c80399e479273f81d9142a4fe38d85b0dec96e1b389759",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0919,
+      "flat": 0.91,
+      "at": [
+        497,
+        123
+      ]
+    },
+    {
+      "share": 0.0026,
+      "flat": 0.83,
+      "at": [
+        665,
+        290
+      ]
+    },
+    {
+      "share": 0.0026,
+      "flat": 0.83,
+      "at": [
+        305,
+        610
+      ]
+    },
+    {
+      "share": 0.0025,
+      "flat": 0.83,
+      "at": [
+        459,
+        674
+      ]
+    }
+  ],
+  "date": "2026-12-05T20:21:33",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/SomebodyYouKnow.png",
+  "source": "assets/phobos-radio/generated/n24-mail-met-writes/n24-mail-met-writes-713.png",
+  "source_sha256": "243cde22475904f68863afac852c804e5bd3399a427a782f3a13fdd1868416ee",
+  "target_sha256": "c9b2dce85ca0e67512417666bb6b0c9a2fa0b3fc2d2e59b8ec15ff08c580453a",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "243cde22475904f68863afac852c804e5bd3399a427a782f3a13fdd1868416ee",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-05T20:21:22",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
