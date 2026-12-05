@@ -200,16 +200,8 @@ public static class JumpStartSend
 /// Every refusal says why: no kit in stock for the donor near (when the leads must be crafted), no donor near and no booster pack with
 /// a start (unless one is assumed), nowhere to stand.
 /// </summary>
-public class FloatMenuOptionProvider_PhobosJumpStart : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosJumpStart : FloatMenuOptionProvider_PhobosVehicleWork
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => false;
-    protected override bool RequiresManipulation => true;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn is not VehiclePawn && pawn.RaceProps.Humanlike && base.SelectedPawnValid(pawn, context);
-
     protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)
     {
         if (clickedPawn is not VehiclePawn flat || flat.Faction != Faction.OfPlayer) return null!;

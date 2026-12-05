@@ -46,6 +46,10 @@ tested in game unless an entry says the owner tested it.
 
 The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
 
+### Changed
+
+- **A vehicle's right-click work orders ask one rule of who may take them** (the owner's card, 6 Dec 2026): claiming, carrying someone to a cabin, jump-starting, purging a tank, the extinguisher, fittings and the litter go to a colonist or slave of ours under your control, with working hands. Jump-start and purge are no longer offered to someone outside the colony, and the extinguisher and fittings now need working hands, as using them does. Walking into or out of a cabin keeps its own rule.
+
 ### For modders
 
 - **Seen-in-play notes through one helper** (SeenNotes, 6 Dec 2026): the rules a note follows, which sixteen copies across our mods had each written, now in one place. Another mod can take notes the same way, with its own name and version.

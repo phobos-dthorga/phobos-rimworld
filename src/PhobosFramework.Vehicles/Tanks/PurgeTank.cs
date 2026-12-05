@@ -26,16 +26,8 @@ public static class TankPurgeSend
 }
 
 /// <summary>The right-click order to purge an empty tank of what it last held. Says why not when it cannot be done.</summary>
-public class FloatMenuOptionProvider_PhobosPurgeTank : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosPurgeTank : FloatMenuOptionProvider_PhobosVehicleWork
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => false;
-    protected override bool RequiresManipulation => true;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn is not VehiclePawn && pawn.RaceProps.Humanlike && base.SelectedPawnValid(pawn, context);
-
     protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)
     {
         if (clickedPawn is not VehiclePawn vehicle || vehicle.Faction != Faction.OfPlayer) return null!;

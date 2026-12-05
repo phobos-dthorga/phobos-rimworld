@@ -16,6 +16,14 @@ public static class VehicleSend
 {
     public static bool HasHands(Pawn pawn) => pawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) ?? false;
 
+    /// <summary>
+    /// Who a vehicle's right-click work order may be given to (Framework 0.475.0; the owner's card of 6 Dec 2026, "one rule"): a colonist of
+    /// ours under the player's control (slaves included, as for caravan work), humanlike, with working hands. Six menus had each asked
+    /// their own way: two never checked the person was ours, two never checked hands. Walking into or out of a cabin is not work and
+    /// keeps its own rule.
+    /// </summary>
+    public static bool MayBeOrdered(Pawn pawn) => pawn is not VehiclePawn && pawn.IsColonistPlayerControlled && pawn.RaceProps.Humanlike && HasHands(pawn);
+
     /// <summary>The standable cell beside the vehicle nearest the worker that they can reach, or Invalid: the button and the right-click pick it alike.</summary>
     public static IntVec3 StandCell(VehiclePawn vehicle, Pawn worker) =>
         vehicle.SurroundingCells.Where(c => c.InBounds(vehicle.Map) && c.Standable(vehicle.Map) && worker.CanReach(c, PathEndMode.OnCell, Danger.Some))

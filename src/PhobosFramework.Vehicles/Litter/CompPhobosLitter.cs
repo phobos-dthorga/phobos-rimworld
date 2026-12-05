@@ -395,17 +395,9 @@ public class JobDriver_PhobosCarryToLitter : JobDriver
 /// Right-click a downed person with a colonist selected (Framework 0.101.0): "Carry to a litter aboard..." for each of the player's vehicles
 /// on the map with a litter kit, nearest first; one that cannot take them says why. Presentation only: the job loads through the litter.
 /// </summary>
-public class FloatMenuOptionProvider_PhobosLitter : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosLitter : FloatMenuOptionProvider_PhobosVehicleWork
 {
     const int MostVehicles = 4;
-
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => false;
-    protected override bool RequiresManipulation => true;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn is not VehiclePawn && pawn.RaceProps.Humanlike && pawn.IsColonistPlayerControlled && base.SelectedPawnValid(pawn, context);
 
     public override IEnumerable<FloatMenuOption> GetOptionsFor(Pawn clickedPawn, FloatMenuContext context)
     {

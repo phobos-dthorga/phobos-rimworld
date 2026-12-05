@@ -122,16 +122,8 @@ public static class Patch_VehicleGizmos_Claim
 }
 
 /// <summary>The right-click order to claim another faction's vehicle. Says why not when it cannot be done.</summary>
-public class FloatMenuOptionProvider_PhobosClaimVehicle : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosClaimVehicle : FloatMenuOptionProvider_PhobosVehicleWork
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => false;
-    protected override bool RequiresManipulation => true;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn is not VehiclePawn && pawn.RaceProps.Humanlike && pawn.Faction == Faction.OfPlayer && base.SelectedPawnValid(pawn, context);
-
     protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)
     {
         if (clickedPawn is not VehiclePawn vehicle || !VehicleClaims.Offered(vehicle)) return null!;

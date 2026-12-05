@@ -593,15 +593,8 @@ public static class Patch_TryAttachFire_FireFighting
 
 /// <summary>Right-click a burning vehicle of the player's with a colonist selected: the colonist uses its extinguisher from beside it
 /// (FR10(a)). A refusal says why. Presentation only: the job's end asks the service.</summary>
-public class FloatMenuOptionProvider_PhobosExtinguisher : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosExtinguisher : FloatMenuOptionProvider_PhobosVehicleWork
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => false;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn is not VehiclePawn && pawn.RaceProps.Humanlike && pawn.IsColonistPlayerControlled && base.SelectedPawnValid(pawn, context);
-
     public override IEnumerable<FloatMenuOption> GetOptionsFor(Pawn clickedPawn, FloatMenuContext context)
     {
         if (clickedPawn is not VehiclePawn vehicle || vehicle.Faction != Faction.OfPlayer || FireFighting.CompOf(vehicle) is not { ExtinguisherFittedAtAll: true } comp) yield break;

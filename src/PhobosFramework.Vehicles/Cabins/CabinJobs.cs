@@ -119,16 +119,8 @@ public class FloatMenuOptionProvider_PhobosEnterCabin : FloatMenuOptionProvider
 /// The right-click orders on a downed person: carry them into a vehicle's cabin (on the map), or out of the cabin they lie in. One person at a
 /// time, by a colonist who can carry.
 /// </summary>
-public class FloatMenuOptionProvider_PhobosCarryCabin : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosCarryCabin : FloatMenuOptionProvider_PhobosVehicleWork
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => false;
-    protected override bool RequiresManipulation => true;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn is not VehiclePawn && pawn.RaceProps.Humanlike && pawn.Faction == Faction.OfPlayer && base.SelectedPawnValid(pawn, context);
-
     public override IEnumerable<FloatMenuOption> GetOptionsFor(Pawn clickedPawn, FloatMenuContext context)
     {
         if (clickedPawn is VehiclePawn || !clickedPawn.Downed || clickedPawn == context.FirstSelectedPawn) yield break;

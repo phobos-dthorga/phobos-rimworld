@@ -12,15 +12,8 @@ namespace Phobos.VehicleSystems;
 /// "Do the waiting work" gives them the job at once, as the game prioritises any task. A refusal says why. Presentation only: the job
 /// is the repair work giver's own, asked for as a forced job.
 /// </summary>
-public class FloatMenuOptionProvider_PhobosFittings : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosFittings : FloatMenuOptionProvider_PhobosVehicleWork
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => false;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn is not VehiclePawn && pawn.RaceProps.Humanlike && pawn.IsColonistPlayerControlled && base.SelectedPawnValid(pawn, context);
-
     public override IEnumerable<FloatMenuOption> GetOptionsFor(Pawn clickedPawn, FloatMenuContext context)
     {
         if (clickedPawn is not VehiclePawn vehicle || vehicle.Faction != Faction.OfPlayer) yield break;
