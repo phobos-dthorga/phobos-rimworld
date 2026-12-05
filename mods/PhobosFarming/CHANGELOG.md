@@ -26,6 +26,7 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 ### Changed
 
 - **Seen-in-play notes go through the Framework's one helper** (6 Dec 2026): sixteen copies of the same code became one. Nothing in play changes.
+- **The Soil tab is built on the Framework's UI kit** (6 Dec 2026): it looks and works as before.
 
 ## [0.10.1] - 2026-12-05 - Draft
 

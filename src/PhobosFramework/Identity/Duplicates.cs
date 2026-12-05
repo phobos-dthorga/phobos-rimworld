@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Persistence;
 using RimWorld;
 using UnityEngine;
@@ -154,7 +155,7 @@ public static class Duplicates
 }
 
 /// <summary>Papers of their own (DU4): a new name for a copy, its first, nickname and last. Presentation only: <see cref="Duplicates.BecomeOwn"/> decides.</summary>
-public class Dialog_PhobosOwnPapers : Window
+public class Dialog_PhobosOwnPapers : KitDialog
 {
     readonly Pawn pawn;
     string first, nick, last;
@@ -166,19 +167,16 @@ public class Dialog_PhobosOwnPapers : Window
         first = name?.First ?? "";
         nick = name?.Nick ?? "";
         last = name?.Last ?? "";
-        forcePause = true;
-        doCloseX = true;
-        absorbInputAroundWindow = true;
-        closeOnClickedOutside = true;
     }
 
-    public override Vector2 InitialSize => new(420f, 300f);
+    protected override Vector2 WantedSize => new(420f, 316f);
 
-    public override void DoWindowContents(Rect inRect)
+    protected override string Title => "PhobosIdentity_OwnTitle".Translate(pawn.LabelShort.Named("NAME")).Resolve();
+
+    protected override void DrawBody(Rect body, Rect whole)
     {
         var list = new Listing_Standard();
-        list.Begin(inRect);
-        using (new TextBlock(GameFont.Medium)) list.Label("PhobosIdentity_OwnTitle".Translate(pawn.LabelShort.Named("NAME")));
+        list.Begin(body);
         list.Label("PhobosIdentity_OwnExplain".Translate(pawn.LabelShort.Named("NAME")));
         list.Gap(6f);
         first = list.TextEntryLabeled("PhobosIdentity_OwnFirst".Translate(), first);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
@@ -13,14 +14,13 @@ namespace Phobos.Framework.Plants;
 /// days, and the health of its parts. It shows what <see cref="CompPhobosPlant"/> holds and passes on the player's choices; it works nothing out. The picture is
 /// drawn only while the window is open, and stands still while the game is paused.
 /// </summary>
-public sealed class Window_PhobosPlant : Window
+public sealed class Window_PhobosPlant : KitPanel
 {
-    const string GuardKey = "A plant's window";
-    const float TitleHeight = 32f, Gap = 10f, SideWidth = 330f, ControlHeight = 26f, ControlLabelWidth = 120f, OptionWidth = 92f, LeastGraph = 112f, ReadingHeight = 42f, PartHeight = 30f, HatchHeight = 58f, MendWidth = 62f;
+    const float TitleHeight = KitText.TitleHeight, Gap = 10f, SideWidth = 330f, ControlHeight = 26f, ControlLabelWidth = 120f, OptionWidth = 92f, LeastGraph = 112f, ReadingHeight = 42f, PartHeight = 30f, HatchHeight = 58f, MendWidth = 62f;
     const float TagHeight = 20f;
     const int HistoryHours = CompPhobosPlant.HistoryHours;
 
-    static readonly Color Ground = new(0.11f, 0.12f, 0.13f), TagGround = new(0.04f, 0.05f, 0.06f, 0.82f), TagEdge = new(1f, 1f, 1f, 0.22f), Faint = new(0.66f, 0.68f, 0.7f);
+    static readonly Color Ground = new(0.11f, 0.12f, 0.13f), TagGround = new(0.04f, 0.05f, 0.06f, 0.82f), TagEdge = new(1f, 1f, 1f, 0.22f), Faint = KitColours.Quiet;
 
     readonly CompPhobosPlant comp;
     readonly PhobosPlantDef def;
@@ -32,7 +32,7 @@ public sealed class Window_PhobosPlant : Window
     Vector2 scroll;
     float sideHeight;
 
-    public override Vector2 InitialSize => new(Mathf.Min(1200f, UI.screenWidth - 20f), Mathf.Min(800f, UI.screenHeight - 60f));
+    protected override Vector2 WantedSize => new(1200f, 800f);
 
     Window_PhobosPlant(CompPhobosPlant comp, PlantRun run)
     {
@@ -45,12 +45,7 @@ public sealed class Window_PhobosPlant : Window
             scene = new PlantScene(run, def.view, i => colours[i], comp.Fitted);
             painting = ContentFinder<Texture2D>.Get(def.view.picture, reportFailure: false);
         }
-        doCloseX = true;
-        draggable = true;
         resizeable = true;
-        preventCameraMotion = false;
-        absorbInputAroundWindow = false;
-        closeOnClickedOutside = false;
     }
 
     /// <summary>The button's press: opens this plant's window, or closes it when it is open.</summary>
@@ -67,14 +62,8 @@ public sealed class Window_PhobosPlant : Window
         if (Seen.Wants("framework.plant-window", comp.parent)) Seen.Note("framework.plant-window", comp.parent, null, comp.parent.def.defName);
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { DrawInner(inRect); }
-        catch (Exception e) { UiGuard.Report(GuardKey, e); }
-    }
-
-    void DrawInner(Rect inRect)
+    /// <summary>Its title row is its own: the plant's name, what it is doing, and its portholes' buttons.</summary>
+    protected override void DrawBody(Rect body, Rect inRect)
     {
         if (!comp.parent.Spawned || comp.Run is not { } run)
         {
@@ -86,7 +75,7 @@ public sealed class Window_PhobosPlant : Window
             valuesOf = comp.Looks;
             for (int i = 0; i < values.Length; i++) values[i] = PlantWords.Value(def.plant.readings[i], comp.Reading(i));
         }
-        DrawTitle(new Rect(inRect.x, inRect.y, inRect.width - 30f, TitleHeight), run);
+        DrawTitle(new Rect(inRect.x, inRect.y, inRect.width - KitText.CloseXRoom, TitleHeight), run);
         float top = inRect.y + TitleHeight + Gap, height = inRect.yMax - top;
         var left = new Rect(inRect.x, top, inRect.width - SideWidth - Gap, height);
         float controls = def.plant.controls.Count * (ControlHeight + 4f);
@@ -320,7 +309,7 @@ public sealed class Window_PhobosPlant : Window
         foreach (float level in PlantMending.Levels)
         {
             string words = level <= 0f ? "PhobosPlant_MendByHand".Translate() : level.ToStringPercent();
-            if (PhobosRows.Toggle(new Rect(x, y, each, 22f), words, Mathf.Approximately(comp.Mending.KeepAbove, level), "PhobosPlant_MendBelowTip".Translate())) comp.Mending.KeepAbove = level;
+            if (PhobosRows.Toggle(new Rect(x, y, each, 22f), words, Mathf.Approximately(comp.Mending.KeepAbove, level), "PhobosPlant_MendBelowTip".Translate())) comp.Mending.Keep(level);
             x += each + 4f;
         }
         y += 28f;

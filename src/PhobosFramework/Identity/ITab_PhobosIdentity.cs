@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -12,9 +13,8 @@ namespace Phobos.Framework.Identity;
 /// tab says so, with a button that sends the nearest free colonist. Presentation only: it reads <see cref="IdentityCards"/> and asks it to send.
 /// <para>Cost: nothing while closed. Open, the cards are gathered at most once a game hour, and each picture is painted once and kept.</para>
 /// </summary>
-public class ITab_PhobosIdentity : ITab
+public class ITab_PhobosIdentity : KitTab
 {
-    const string GuardKey = "The Identity tab";
     const float RowHeight = 84f;
     const float ThumbWidth = 92f;
     const float ThumbGap = 8f;
@@ -34,11 +34,10 @@ public class ITab_PhobosIdentity : ITab
     static bool turned;
     Vector2 rowScroll, backScroll;
 
-    public ITab_PhobosIdentity()
-    {
-        size = new Vector2(CardWidth + 40f, 520f);
-        labelKey = "PhobosIdentity_Tab";
-    }
+    public ITab_PhobosIdentity() => labelKey = "PhobosIdentity_Tab";
+
+    protected override float Width => CardWidth + 40f;
+    protected override float WantedHeight => 520f;
 
     /// <summary>The person shown: the one selected, the one in a selected body, or the one in a selected grave.</summary>
     Pawn? Person => PersonIn(SelThing);
@@ -56,29 +55,24 @@ public class ITab_PhobosIdentity : ITab
 
     public override bool IsVisible => Effects != null || Person is { RaceProps.Humanlike: true };
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect rect)
     {
-        if (UiGuard.Resting(GuardKey)) return;
-        try
+        if (Current.Game != picturesOf)
         {
-            if (Current.Game != picturesOf)
-            {
-                pictures.Clear();
-                picturesOf = Current.Game;
-            }
-            Thing? shown = (Thing?)Effects ?? Person;
-            if (shown == null) return;
-            if (shown != shownFor)
-            {
-                shownFor = shown;
-                chosen = 0;
-                turned = false;
-            }
-            Rect rect = new Rect(0f, 0f, size.x, size.y).ContractedBy(14f);
-            if (Effects is { } effects) DrawKept(rect, effects);
-            else if (Person is { } person) Draw(rect, person);
+            pictures.Clear();
+            picturesOf = Current.Game;
         }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
+        Thing? shown = (Thing?)Effects ?? Person;
+        if (shown == null) return;
+        if (shown != shownFor)
+        {
+            shownFor = shown;
+            chosen = 0;
+            turned = false;
+        }
+        rect = rect.ContractedBy(4f);
+        if (Effects is { } effects) DrawKept(rect, effects);
+        else if (Person is { } person) Draw(rect, person);
     }
 
     void Draw(Rect rect, Pawn person)

@@ -1,5 +1,6 @@
 using System;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using UnityEngine;
 using Verse;
@@ -10,12 +11,11 @@ namespace Phobos.Framework.Plants;
 /// The porthole (Framework 0.424.0; BS10): the molecules inside one vessel, as <see cref="PortholeScene"/> has them, with a key of what they are and their true shares.
 /// A window of its own, so it can stay open beside the plant's. It explains and changes nothing.
 /// </summary>
-public sealed class Window_PhobosPorthole : Window
+public sealed class Window_PhobosPorthole : KitPanel
 {
-    const string GuardKey = "A plant's porthole";
     const float TitleHeight = 26f, RowHeight = 20f, Gap = 8f;
 
-    static readonly Color Glass = new(0.04f, 0.05f, 0.067f), Frame = new(0.42f, 0.45f, 0.48f), Faint = new(0.66f, 0.68f, 0.7f);
+    static readonly Color Glass = new(0.04f, 0.05f, 0.067f), Frame = new(0.42f, 0.45f, 0.48f), Faint = KitColours.Quiet;
 
     readonly CompPhobosPlant comp;
     readonly PlantRun run;
@@ -24,7 +24,7 @@ public sealed class Window_PhobosPorthole : Window
     readonly string[] names;
     readonly SceneColour[] colours;
 
-    public override Vector2 InitialSize => new(Mathf.Min(560f, UI.screenWidth - 20f), Mathf.Min(560f, UI.screenHeight - 60f));
+    protected override Vector2 WantedSize => new(560f, 560f);
 
     Window_PhobosPorthole(CompPhobosPlant comp, PlantRun run, PortholeSpec porthole)
     {
@@ -35,12 +35,7 @@ public sealed class Window_PhobosPorthole : Window
         colours = PlantPictures.ColoursOf(run.Spec);
         names = new string[colours.Length];
         for (int i = 0; i < names.Length; i++) names[i] = DefDatabase<PhobosSubstanceDef>.GetNamedSilentFail(run.Spec.substances[i])?.LabelCap ?? run.Spec.substances[i];
-        doCloseX = true;
-        draggable = true;
         resizeable = true;
-        preventCameraMotion = false;
-        absorbInputAroundWindow = false;
-        closeOnClickedOutside = false;
     }
 
     public static bool Shows(CompPhobosPlant comp, string vessel)
@@ -59,14 +54,8 @@ public sealed class Window_PhobosPorthole : Window
         if (Seen.Wants("framework.plant-porthole", comp.parent)) Seen.Note("framework.plant-porthole", comp.parent, porthole.vessel, comp.parent.def.defName);
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { DrawInner(inRect); }
-        catch (Exception e) { UiGuard.Report(GuardKey, e); }
-    }
-
-    void DrawInner(Rect inRect)
+    /// <summary>Its top line is a readout of the vessel, not a title, so it draws it itself.</summary>
+    protected override void DrawBody(Rect body, Rect inRect)
     {
         if (!comp.parent.Spawned)
         {
@@ -76,7 +65,7 @@ public sealed class Window_PhobosPorthole : Window
         ProcessVessel vessel = run.VesselOf(porthole.vessel);
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
         {
-            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 30f, TitleHeight), "PhobosPlant_PortholeTitle".Translate(porthole.label.CapitalizeFirst().Named("VESSEL"),
+            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - KitText.CloseXRoom, TitleHeight), "PhobosPlant_PortholeTitle".Translate(porthole.label.CapitalizeFirst().Named("VESSEL"),
                 ((float)(vessel.Kelvin - PlantSpec.ZeroCelsius)).ToStringTemperature("F0").Named("HEAT"), ((float)vessel.Bar()).ToString("0.##").Named("BAR")));
         }
         int rows = 1;

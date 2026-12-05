@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Persistence;
 using RimWorld;
 using RimWorld.Planet;
@@ -14,32 +15,20 @@ namespace Phobos.Framework.Interface;
 /// written once as a heading, and each entry under it shows its hour beside its words, where every row repeated the date. Presentation
 /// only: it reads the logbook and changes nothing.
 /// </summary>
-public class ITab_PhobosLogbook : ITab
+public class ITab_PhobosLogbook : KitTab
 {
     Vector2 scroll;
 
-    public ITab_PhobosLogbook()
-    {
-        size = new Vector2(480f, 480f);
-        labelKey = "PhobosLogbook_Tab";
-    }
+    public ITab_PhobosLogbook() => labelKey = "PhobosLogbook_Tab";
+
+    protected override float Width => 480f;
+    protected override float WantedHeight => 480f;
 
     Logbook? Book => SelThing is ThingWithComps thing ? thing.AllComps.OfType<ILogbookHolder>().FirstOrDefault()?.Logbook : null;
 
     public override bool IsVisible => Book != null;
 
-    protected override void FillTab()
-    {
-        if (UiGuard.Resting(GuardKey)) return;
-        try
-        {
-            var rect = new Rect(0f, 0f, size.x, size.y).ContractedBy(10f);
-            Draw(rect, Book, ref scroll);
-        }
-        catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
-    }
-
-    const string GuardKey = "The logbook tab";
+    protected override void DrawTab(Rect rect) => Draw(rect, Book, ref scroll);
 
     /// <summary>The hour's column, and the gap after it.</summary>
     const float HourWidth = 40f;
@@ -74,7 +63,7 @@ public class ITab_PhobosLogbook : ITab
     {
         if (book == null || book.Entries.Count == 0)
         {
-            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(rect, "PhobosLogbook_Empty".Translate());
+            KitText.Empty(rect, "PhobosLogbook_Empty".Translate());
             return;
         }
         float width = rect.width - 16f;

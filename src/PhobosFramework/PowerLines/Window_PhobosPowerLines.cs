@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
@@ -15,16 +16,14 @@ namespace Phobos.Framework.PowerLines;
 /// Every power line of the colony's in one window (Framework 0.455.0; docs/development/remote-power.md): what each home sends or takes, each line with what goes into it and what is lost, the towns that buy power or
 /// would, and those to be asked for leave. Presentation only. Read again when something changes, and at most every 250 ticks.
 /// </summary>
-public class Window_PhobosPowerLines : Window
+public class Window_PhobosPowerLines : KitPanel
 {
-    const string Key = "The power lines window";
     const float RowHeight = 34f, CardHeight = 84f, TileHeight = 40f, Gap = 4f, CardGap = 8f, ButtonHeight = 26f, ButtonWidth = 150f;
     /// <summary>How far from a home or a line a town is still listed as one that would buy, and how many are.</summary>
     const float OfferTiles = 40f;
     const int MostOffers = 8;
 
-    Vector2 scroll;
-    float viewHeight = 600f;
+    readonly KitScroll scroll = new();
     int readTick = -99999, readVersion = -1;
     List<PowerRun> runs = new();
     List<(Settlement Town, float Tiles)> buyers = new();
@@ -32,28 +31,19 @@ public class Window_PhobosPowerLines : Window
 
     Window_PhobosPowerLines()
     {
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
-        closeOnClickedOutside = false;
-        absorbInputAroundWindow = false;
-        forcePause = false;
-        preventCameraMotion = false;
     }
 
-    public override Vector2 InitialSize => new(780f, 700f);
+    protected override Vector2 WantedSize => new(780f, 700f);
 
-    public static void Open()
-    {
-        Find.WindowStack.TryRemove(typeof(Window_PhobosPowerLines), doCloseSound: false);
-        Find.WindowStack.Add(new Window_PhobosPowerLines());
-    }
+    public static void Open() => Open(new Window_PhobosPowerLines());
 
-    public override void DoWindowContents(Rect inRect)
+    protected override string Title => "PhobosLine_Title".Translate();
+
+    protected override void DrawBody(Rect body, Rect whole)
     {
         if (WorldComponent_PhobosPowerLines.Current is not { } lines) { Close(); return; }
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(lines, inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
+        Draw(lines, body);
     }
 
     void Read(WorldComponent_PhobosPowerLines lines)
@@ -72,10 +62,7 @@ public class Window_PhobosPowerLines : Window
     void Draw(WorldComponent_PhobosPowerLines lines, Rect inRect)
     {
         Read(lines);
-        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 40f, 34f), "PhobosLine_Title".Translate());
-        var body = new Rect(inRect.x, inRect.y + 40f, inRect.width, inRect.height - 40f - CloseButSize.y - 8f);
-        var view = new Rect(0f, 0f, body.width - 16f, viewHeight);
-        Widgets.BeginScrollView(body, ref scroll, view);
+        Rect view = scroll.Begin(new Rect(inRect.x, inRect.y, inRect.width, inRect.height - CloseButSize.y - 8f));
         float y = 0f, width = view.width;
         List<CompPhobosTransformer> homes = lines.Transformers.ToList();
         y = Section(y, width, "PhobosLine_SectionHomes", homes.Count, "PhobosLine_NoHomes");
@@ -99,22 +86,32 @@ public class Window_PhobosPowerLines : Window
         }
         y = Section(y + CardGap, width, "PhobosLine_SectionBuyers", buyers.Count, "PhobosLine_NoBuyers");
         foreach ((Settlement town, float tiles) in buyers) y = BuyerRow(lines, town, tiles, width, y);
-        Widgets.EndScrollView();
-        viewHeight = y + 8f;
+        scroll.End(y + 8f);
     }
 
     static float Section(float y, float width, string key, int count, string? none)
     {
         y = PhobosRows.SectionBar(y, width, LineTextures.Window, key.Translate(), count.ToString());
-        return count > 0 || none == null ? y : y + PhobosWidgets.WrappedLine(8f, y, width - 16f, none.Translate()) + 4f;
+        return count > 0 || none == null ? y : y + KitText.Empty(new Rect(4f, y, width - 8f, RowHeight), none.Translate());
     }
 
     static bool Button(ref float right, float y, string label, string tip, string? refusal = null)
     {
         var rect = new Rect(right - ButtonWidth, y, ButtonWidth, ButtonHeight);
         right -= ButtonWidth + 6f;
-        TooltipHandler.TipRegion(rect, refusal == null ? tip : tip + "\n\n" + refusal);
-        return Widgets.ButtonText(rect, label, active: refusal == null) && refusal == null;
+        return KitButtons.Act(rect, label, refusal, tip);
+    }
+
+    /// <summary>A row's words, and under them, when a button of the row is refused, its reason (the kit's "words beside the button").</summary>
+    static void WordsAndReason(float x, float y, float width, string text, string? refusal)
+    {
+        if (refusal == null)
+        {
+            Words(x, y, width, RowHeight, text);
+            return;
+        }
+        Words(x, y, width, RowHeight - 14f, text);
+        KitButtons.Reason(new Rect(x, y + RowHeight - 18f, width, 16f), refusal);
     }
 
     static Rect Row(float y, float width, float height, Color edge)
@@ -169,7 +166,7 @@ public class Window_PhobosPowerLines : Window
         if (Button(ref right, at, "PhobosLine_Ask".Translate(price.Named("SILVER")), "PhobosLine_AskTip".Translate(town.LabelCap.Named("TOWN"), (-PhobosPowerLineRulesDef.Current.crossedGoodwill).Named("GOODWILL")), refusal))
             PowerTowns.AskLeave(lines, town);
         if (Button(ref right, at, "PhobosLine_Show".Translate(), "PhobosLine_ShowTip".Translate())) CameraJumper.TryJumpAndSelect(town);
-        Words(12f, y, right - 12f, RowHeight, "PhobosLine_AskRow".Translate(town.LabelCap.Named("TOWN"), town.Faction.Name.Named("FACTION")).Resolve());
+        WordsAndReason(12f, y, right - 12f, "PhobosLine_AskRow".Translate(town.LabelCap.Named("TOWN"), town.Faction.Name.Named("FACTION")).Resolve(), refusal);
         return y + RowHeight + Gap;
     }
 
@@ -256,12 +253,13 @@ public class Window_PhobosPowerLines : Window
         bool joined = lines.TouchingAll(town.Tile).Any();
         Row(y, width, RowHeight, joined ? PhobosWidgets.Good : PhobosWidgets.Off);
         float right = width - 8f, at = y + (RowHeight - ButtonHeight) / 2f;
-        if (Button(ref right, at, "PhobosLine_Offer".Translate(), "PhobosLine_OfferDesc".Translate(), PowerTowns.TalkRefusal(town))) Find.WindowStack.Add(new FloatMenu(LineButtons.Offers(lines, town)));
+        string? talk = PowerTowns.TalkRefusal(town);
+        if (Button(ref right, at, "PhobosLine_Offer".Translate(), "PhobosLine_OfferDesc".Translate(), talk)) Find.WindowStack.Add(new FloatMenu(LineButtons.Offers(lines, town)));
         if (!joined && Button(ref right, at, "PhobosLine_PlanThere".Translate(), "PhobosLine_PlanThereTip".Translate())) LinePlanner.PlanTo(lines, town.Tile);
         int wants = PowerTowns.WantsWatts(town);
         string text = "PhobosLine_BuyerRow".Translate(town.LabelCap.Named("TOWN"), tiles.ToString("0").Named("TILES"), LineText.Watts(wants).Named("WATTS"),
             PowerContractRule.Pay(wants, 1, PowerTowns.PriceOf(town)).ToString("0").Named("SILVER")).Resolve();
-        Words(12f, y, right - 12f, RowHeight, text);
+        WordsAndReason(12f, y, right - 12f, text, talk);
         var words = new Rect(0f, y, right, RowHeight);
         TooltipHandler.TipRegion(words, text + "\n" + town.Faction.Name);
         if (Widgets.ButtonInvisible(words)) CameraJumper.TryJumpAndSelect(town);

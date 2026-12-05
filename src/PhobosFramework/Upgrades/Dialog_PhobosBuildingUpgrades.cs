@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -16,12 +17,11 @@ namespace Phobos.Framework.Upgrades;
 /// <para>Since 0.353.1 (the owner's report of 27 Nov 2026: pressing Fit "feels like nothing has happened") an order shows at once: the game's
 /// confirm tick, and the ordered upgrade's card highlighted, named as ordered, with what it waits for and its own Cancel button.</para>
 /// </summary>
-public class Dialog_PhobosBuildingUpgrades : Window
+public class Dialog_PhobosBuildingUpgrades : KitDialog
 {
     const float RowGap = 8f;
     const float ButtonWidth = 150f;
     const float ButtonHeight = 32f;
-    const string GuardKey = "The building upgrades window";
 
     readonly CompPhobosBuildingUpgrades comp;
     /// <summary>The most pixels a cell is drawn at in an upgrade's picture, and the tallest such a picture is (0.416.0, authored).</summary>
@@ -35,30 +35,19 @@ public class Dialog_PhobosBuildingUpgrades : Window
     sealed record Shown(List<UpgradePiece>? Pieces, Rect Bounds, List<string> Notes, float Until);
 
     readonly Dictionary<PhobosBuildingUpgradeDef, Shown> shown = new();
-    Vector2 scroll;
-    float viewHeight = 400f;
+    readonly KitScroll scroll = new();
 
     public Dialog_PhobosBuildingUpgrades(CompPhobosBuildingUpgrades comp)
     {
         this.comp = comp;
-        doCloseX = true;
         doCloseButton = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = true;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(620f, 560f);
+    protected override Vector2 WantedSize => new(620f, 600f);
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        // Guarded: a throw is logged once and the window rests, where the game would log it every frame (UiGuard).
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { Contents(inRect); }
-        catch (Exception e) { UiGuard.Report(GuardKey, e); }
-    }
+    protected override string Title => "PhobosUpgrade_WindowTitle".Translate(comp.parent.LabelCap.Named("BUILDING")).Resolve();
 
-    void Contents(Rect inRect)
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         if (!comp.parent.Spawned)
         {
@@ -66,28 +55,20 @@ public class Dialog_PhobosBuildingUpgrades : Window
             return;
         }
         float y = inRect.y;
-        using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft))
-        {
-            string title = "PhobosUpgrade_WindowTitle".Translate(comp.parent.LabelCap.Named("BUILDING")).Resolve();
-            Widgets.Label(new Rect(inRect.x, y, inRect.width, 34f), title);
-            y += 36f;
-        }
         if (comp.Ordered != null)
         {
-            y += Line(inRect.x, y, inRect.width, BuildingUpgrades.OrderLine(comp), ColoredText.SubtleGrayColor);
+            y += Line(inRect.x, y, inRect.width, BuildingUpgrades.OrderLine(comp), KitColours.Quiet);
             var cancel = new Rect(inRect.xMax - ButtonWidth, y, ButtonWidth, ButtonHeight - 4f);
             if (Widgets.ButtonText(cancel, "PhobosUpgrade_CancelButton".Translate())) BuildingUpgrades.Cancel(comp);
             TooltipHandler.TipRegion(cancel, "PhobosUpgrade_CancelTip".Translate());
             y += ButtonHeight + 2f;
         }
         var outer = new Rect(inRect.x, y, inRect.width, inRect.yMax - y - CloseButSize.y - 8f);
-        var view = new Rect(0f, 0f, outer.width - 16f, viewHeight);
-        Widgets.BeginScrollView(outer, ref scroll, view);
+        Rect view = scroll.Begin(outer);
         float rowY = 0f;
         List<PhobosBuildingUpgradeDef> upgrades = comp.Available;
         for (int i = 0; i < upgrades.Count; i++) rowY += DrawRow(new Rect(0f, rowY, view.width, 0f), upgrades[i]) + RowGap;
-        Widgets.EndScrollView();
-        viewHeight = rowY;
+        scroll.End(rowY);
     }
 
     /// <summary>One upgrade's card; returns the height it took.</summary>
@@ -98,7 +79,7 @@ public class Dialog_PhobosBuildingUpgrades : Window
         // 0.353.1: the upgrade under way, being fitted or taken off, and what it waits for.
         string? order = comp.Ordered == def ? BuildingUpgrades.OrderLine(comp) : null;
         Shown extras = ShownFor(def);
-        float words = Mathf.Max(Words(at, def, textWidth, fitted, order, comp.Removing, extras.Notes, draw: false) + 12f, ButtonHeight + 16f);
+        float words = Mathf.Max(Words(at, def, textWidth, fitted, order, comp.Removing, extras.Notes, draw: false) + 12f, ButtonHeight + 34f);
         float pixels = extras.Pieces == null ? 0f : Mathf.Min(MostPixelsACell, (at.width - 24f) / extras.Bounds.width, TallestPicture / extras.Bounds.height);
         float picture = extras.Pieces == null ? 0f : extras.Bounds.height * pixels + 18f;
         float height = words + picture;
@@ -123,22 +104,22 @@ public class Dialog_PhobosBuildingUpgrades : Window
         else if (fitted)
         {
             string? refused = BuildingUpgrades.RemoveRefusal(comp, def);
-            if (Widgets.ButtonText(button, "PhobosUpgrade_RemoveButton".Translate(), active: refused == null) && refused == null)
+            if (KitButtons.Act(button, "PhobosUpgrade_RemoveButton".Translate(), refused, "PhobosUpgrade_RemoveTip".Translate(Mathf.RoundToInt(def.refundShare * 100f).Named("PERCENT")).Resolve()))
             {
                 BuildingUpgrades.OrderRemoval(comp, def);
                 if (comp.Ordered == def) SoundDefOf.Tick_High.PlayOneShotOnCamera();
             }
-            TooltipHandler.TipRegion(button, refused ?? "PhobosUpgrade_RemoveTip".Translate(Mathf.RoundToInt(def.refundShare * 100f).Named("PERCENT")).Resolve());
+            if (refused != null) KitButtons.Reason(new Rect(button.x, button.yMax + 2f, button.width, 16f), refused);
         }
         else
         {
             string? refused = BuildingUpgrades.Refusal(comp, def);
-            if (Widgets.ButtonText(button, "PhobosUpgrade_FitButton".Translate(), active: refused == null) && refused == null)
+            if (KitButtons.Act(button, "PhobosUpgrade_FitButton".Translate(), refused, "PhobosUpgrade_FitTip".Translate(def.CostText.Named("COST")).Resolve()))
             {
                 BuildingUpgrades.Order(comp, def);
                 if (comp.Ordered == def) SoundDefOf.Tick_High.PlayOneShotOnCamera();
             }
-            TooltipHandler.TipRegion(button, refused ?? "PhobosUpgrade_FitTip".Translate(def.CostText.Named("COST")).Resolve());
+            if (refused != null) KitButtons.Reason(new Rect(button.x, button.yMax + 2f, button.width, 16f), refused);
         }
         return height;
     }
@@ -168,14 +149,14 @@ public class Dialog_PhobosBuildingUpgrades : Window
         if (order != null) y += Line(x, y, width, order, PhobosWidgets.Caution, draw);
         y += Line(x, y, width, def.description, new Color(1f, 1f, 1f, 0.85f), draw);
         foreach (string note in notes) y += Line(x, y, width, note, NoteColour, draw);
-        y += Line(x, y, width, "PhobosUpgrade_Cost".Translate(def.CostText.Named("COST")), ColoredText.SubtleGrayColor, draw);
-        if (def.prerequisite != null) y += Line(x, y, width, "PhobosUpgrade_BuildsOn".Translate(def.prerequisite.label.Named("FIRST")), ColoredText.SubtleGrayColor, draw);
+        y += Line(x, y, width, "PhobosUpgrade_Cost".Translate(def.CostText.Named("COST")), KitColours.Quiet, draw);
+        if (def.prerequisite != null) y += Line(x, y, width, "PhobosUpgrade_BuildsOn".Translate(def.prerequisite.label.Named("FIRST")), KitColours.Quiet, draw);
         if (def.researchPrerequisite != null)
         {
             y += Line(x, y, width, "PhobosUpgrade_Research".Translate(def.researchPrerequisite.label.Named("RESEARCH")),
-                def.Researched ? ColoredText.SubtleGrayColor : PhobosWidgets.Caution, draw);
+                def.Researched ? KitColours.Quiet : PhobosWidgets.Caution, draw);
         }
-        if (def.constructionSkill > 0) y += Line(x, y, width, "PhobosUpgrade_Skill".Translate(def.constructionSkill.Named("LEVEL")), ColoredText.SubtleGrayColor, draw);
+        if (def.constructionSkill > 0) y += Line(x, y, width, "PhobosUpgrade_Skill".Translate(def.constructionSkill.Named("LEVEL")), KitColours.Quiet, draw);
         return y - at.y;
     }
 

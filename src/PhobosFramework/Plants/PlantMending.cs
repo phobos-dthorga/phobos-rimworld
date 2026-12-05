@@ -29,7 +29,16 @@ public sealed class PlantMending : IBuildingWork
 
     public PlantMending(CompPhobosPlant comp) => this.comp = comp;
 
-    public float KeepAbove { get => keepAbove; set => keepAbove = value; }
+    public float KeepAbove => keepAbove;
+
+    /// <summary>
+    /// The player's choice of the level each part is kept above (one of <see cref="Levels"/>; 0 mends only what is asked by hand). The window's
+    /// buttons ask it here (the UI kit round, 6 Dec 2026: the window had set it itself).
+    /// </summary>
+    public void Keep(float level)
+    {
+        if (System.Array.IndexOf(Levels, level) >= 0) keepAbove = level;
+    }
 
     PlantSpec Spec => comp.Props.plant!.plant;
     PlantPartService? ServiceOf(string? part) => part == null ? null : comp.Props.plant!.services.Find(service => service.part == part);

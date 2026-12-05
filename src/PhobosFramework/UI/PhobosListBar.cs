@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -370,7 +371,7 @@ public sealed class PhobosListBar<T>
 /// The tick boxes a list's Filter button opens (Framework 0.464.0), in their groups, as the game's own: a box can be pressed and dragged across others to tick or
 /// untick them all. It changes the list's choice as the player ticks; the list behind shows it at once. Shuts on a click outside it, or with Enter or Escape.
 /// </summary>
-public sealed class Window_PhobosListFilter : Window
+public sealed class Window_PhobosListFilter : KitDialog
 {
     public sealed class Group
     {
@@ -398,13 +399,11 @@ public sealed class Window_PhobosListFilter : Window
         this.groups = groups;
         this.changed = changed;
         at = Verse.UI.MousePositionOnUIInverted;
-        doCloseX = true;
-        closeOnClickedOutside = true;
+        // The kit's one exception for this dialog: it drops down at the mouse as the game's menus do, so it neither pauses nor blocks the map.
         absorbInputAroundWindow = false;
         forcePause = false;
         preventCameraMotion = false;
         draggable = true;
-        optionalTitle = "PhobosList_FilterTitle".Translate();
     }
 
     float ContentHigh
@@ -417,7 +416,7 @@ public sealed class Window_PhobosListFilter : Window
         }
     }
 
-    public override Vector2 InitialSize => new(Wide, Mathf.Min(ContentHigh + FootHigh + 36f + Margin * 2f, Verse.UI.screenHeight * 0.7f));
+    protected override Vector2 WantedSize => new(Wide, Mathf.Min(ContentHigh + FootHigh + KitText.TitleHeight + KitText.TitleGap + Margin * 2f, Verse.UI.screenHeight * 0.7f));
 
     protected override void SetInitialSizeAndPosition()
     {
@@ -425,7 +424,9 @@ public sealed class Window_PhobosListFilter : Window
         windowRect = new Rect(Mathf.Clamp(at.x - 20f, 0f, Verse.UI.screenWidth - size.x), Mathf.Clamp(at.y + 14f, 0f, Verse.UI.screenHeight - size.y), size.x, size.y);
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override string Title => "PhobosList_FilterTitle".Translate();
+
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         var foot = new Rect(inRect.x, inRect.yMax - FootHigh + 6f, inRect.width, FootHigh - 6f);
         var outer = new Rect(inRect.x, inRect.y, inRect.width, foot.y - inRect.y - 6f);
@@ -434,7 +435,7 @@ public sealed class Window_PhobosListFilter : Window
         float y = 0f;
         foreach (Group group in groups)
         {
-            using (new TextBlock(GameFont.Tiny, TextAnchor.LowerLeft, new Color(0.62f, 0.64f, 0.66f)))
+            using (new TextBlock(GameFont.Tiny, TextAnchor.LowerLeft, KitColours.Quiet))
                 Widgets.Label(new Rect(0f, y, view.width, HeadHigh - 4f), group.Label.ToUpper());
             y += HeadHigh;
             foreach ((string id, string label) in group.Items)

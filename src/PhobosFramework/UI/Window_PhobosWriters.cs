@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Correspondence;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -15,12 +16,11 @@ namespace Phobos.Framework.Interface;
 /// what was chosen for each of them. Over each column stands what that kind is doing here, or what keeps it from doing anything. Presentation only: <see cref="Correspondences"/> keeps it.
 /// <para>Cost: nothing while shut. Open, its people and words are made again only when a choice changes and once a second.</para>
 /// </summary>
-public sealed class Window_PhobosWriters : Window
+public sealed class Window_PhobosWriters : KitPanel
 {
-    const string Key = "The window of who writes";
     const float RowHeight = 34f, NameWide = 190f, ColumnWide = 250f, HeadHeight = 112f, Gap = 8f;
     const float ReadSeconds = 1f;
-    static readonly Color Soft = new(0.74f, 0.77f, 0.79f);
+    static readonly Color Soft = KitColours.Quiet;
 
     sealed class Row
     {
@@ -43,19 +43,14 @@ public sealed class Window_PhobosWriters : Window
     {
         this.home = home;
         kinds = Correspondences.ByThemselves.ToList();
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
-        absorbInputAroundWindow = false;
-        optionalTitle = "PhobosWriters_Title".Translate();
     }
 
-    public override Vector2 InitialSize => new(Mathf.Min(Verse.UI.screenWidth - 40f, 60f + NameWide + kinds.Count * (ColumnWide + Gap)), 620f);
+    protected override Vector2 WantedSize => new(60f + NameWide + kinds.Count * (ColumnWide + Gap), 660f);
 
     public static void Open(Map home)
     {
-        Find.WindowStack.TryRemove(typeof(Window_PhobosWriters), doCloseSound: false);
-        Find.WindowStack.Add(new Window_PhobosWriters(home));
+        Open(new Window_PhobosWriters(home));
     }
 
     /// <summary>Whether any kind that people take up by themselves has its letters in this folder, so that the button stands beside it.</summary>
@@ -98,15 +93,11 @@ public sealed class Window_PhobosWriters : Window
         return words.ToString();
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override string Title => "PhobosWriters_Title".Translate();
+
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         if (!Find.Maps.Contains(home)) { Close(); return; }
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
-    }
-
-    void Draw(Rect inRect)
-    {
         Read();
         var body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - CloseButSize.y - Gap);
         for (int i = 0; i < kinds.Count; i++) Head(new Rect(body.x + NameWide + i * (ColumnWide + Gap), body.y, ColumnWide, HeadHeight), i);
@@ -129,7 +120,7 @@ public sealed class Window_PhobosWriters : Window
 
     void Line(Rect rect, Row row, int at)
     {
-        if (at % 2 == 1) Widgets.DrawLightHighlight(rect);
+        KitRows.Row(rect, at);
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(rect.x + 4f, rect.y, NameWide - 8f, rect.height), row.Name);
         for (int i = 0; i < kinds.Count; i++)
         {

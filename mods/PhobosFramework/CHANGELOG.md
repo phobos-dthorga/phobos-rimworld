@@ -44,11 +44,12 @@ tested in game unless an entry says the owner tested it.
 
 ## [0.475.0] - 2026-12-06 - Draft
 
-The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game (row 1940). No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
 
 ### Changed
 
 - **A vehicle's right-click work orders ask one rule of who may take them** (the owner's card, 6 Dec 2026): claiming, carrying someone to a cabin, jump-starting, purging a tank, the extinguisher, fittings and the litter go to a colonist or slave of ours under your control, with working hands. Jump-start and purge are no longer offered to someone outside the colony, and the extinguisher and fittings now need working hands, as using them does. Walking into or out of a cabin keeps its own rule.
+- **The Framework's own windows and tabs are built on the UI kit** (6 Dec 2026): the weather station's page, a plant's window and its portholes, power lines, tapes, who writes, a building's upgrades, the thing filter, the list filter, the setup wizard, the papers dialog, and the Identity, logbook and tape shelf tabs. What changes on screen: one title line, one "nothing here" line and one row look (every other row faintly shaded, the selected row over that, the row under the mouse over that); **a building's upgrades now pause the game while open, as dialogs do**; a refused Fit or Remove upgrade, and a refused Ask or Offer on power lines, now **shows its reason beside the button** as well as in its tooltip; the tape shelf's tab rests and shows one line if it fails, rather than filling the log. Windows kept open while playing still stay open when the map is clicked.
 
 ### Fixed
 

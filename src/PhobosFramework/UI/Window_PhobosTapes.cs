@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Items;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Tapes;
 using RimWorld;
@@ -47,12 +48,11 @@ public sealed class TapeRow
 /// and nothing needs dragging. Presentation only: <see cref="TapeArchive"/> does the filing.
 /// <para>Cost: nothing while shut. Open, the home's tapes are looked up every 60 ticks and after each button, and put in order only when they or the choice changed.</para>
 /// </summary>
-public class Window_PhobosTapes : Window
+public class Window_PhobosTapes : KitPanel
 {
-    const string Key = "The tapes window";
     const int ReadTicks = 60;
     const float RowHeight = 42f, ButtonHeight = 30f, Gap = 8f;
-    static readonly Color Soft = new(0.74f, 0.77f, 0.79f);
+    static readonly Color Soft = KitColours.Quiet;
 
     /// <summary>The name of the list of tapes, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="TapeRow"/>.</summary>
     public const string TapesList = "PhobosFramework.Tapes";
@@ -71,20 +71,14 @@ public class Window_PhobosTapes : Window
     {
         this.home = home;
         this.from = from;
-        doCloseX = true;
         doCloseButton = true;
-        draggable = true;
-        closeOnClickedOutside = false;
-        absorbInputAroundWindow = false;
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new(760f, 680f);
+    protected override Vector2 WantedSize => new(760f, 680f);
 
     public static void Open(Map home, PhobosTapeWallet? from = null)
     {
-        Find.WindowStack.TryRemove(typeof(Window_PhobosTapes), doCloseSound: false);
-        Find.WindowStack.Add(new Window_PhobosTapes(home, from));
+        Open(new Window_PhobosTapes(home, from));
     }
 
     void Read()
@@ -130,20 +124,15 @@ public class Window_PhobosTapes : Window
         return filters;
     }
 
-    public override void DoWindowContents(Rect inRect)
+    protected override string Title => "PhobosTapes_Title".Translate();
+
+    protected override void DrawBody(Rect top, Rect inRect)
     {
         if (!Find.Maps.Contains(home)) { Close(); return; }
-        if (UiGuard.Resting(Key)) { UiGuard.Fallback(inRect); return; }
-        try { Draw(inRect); } catch (Exception e) { UiGuard.Report(Key, e); }
-    }
-
-    void Draw(Rect inRect)
-    {
         int now = Find.TickManager.TicksGame;
         if (now - readTick >= ReadTicks || now < readTick) Read();
-        using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "PhobosTapes_Title".Translate());
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(inRect.x, inRect.y + 34f, inRect.width, 36f), "PhobosTapes_Intro".Translate());
-        float y = inRect.y + 74f;
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(top.x, top.y, top.width, 36f), "PhobosTapes_Intro".Translate());
+        float y = top.y + 38f;
         PhobosListBar<TapeRow> list = Bar;
         if (list.Refresh(tapes, version) && ticked.RemoveWhere(tape => !list.Shown.Any(row => row.Tape == tape)) > 0) tickedVersion++;
         IReadOnlyList<TapeRow> shown = list.Shown;
@@ -153,12 +142,12 @@ public class Window_PhobosTapes : Window
         var body = new Rect(inRect.x, y, inRect.width, inRect.yMax - y - CloseButSize.y - 8f - footHigh - Gap);
         if (tapes.Count == 0)
         {
-            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, Soft)) Widgets.Label(body.ContractedBy(6f), "PhobosTapes_None".Translate());
+            KitText.Empty(body, "PhobosTapes_None".Translate());
             return;
         }
         body.yMin += list.Draw(new Rect(body.x, body.y, body.width, 0f));
         if (shown.Count == 0)
-            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(body.ContractedBy(6f), "PhobosTapes_NoneShown".Translate());
+            KitText.Empty(body, "PhobosTapes_NoneShown".Translate());
         var view = new Rect(0f, 0f, body.width - 16f, shown.Count * RowHeight);
         Widgets.BeginScrollView(body, ref scroll, view);
         for (int i = 0; i < shown.Count; i++)
@@ -201,8 +190,7 @@ public class Window_PhobosTapes : Window
 
     void Row(Rect row, TapeRow tape, int index)
     {
-        if (index == cursor) Widgets.DrawHighlightSelected(row);
-        Widgets.DrawHighlightIfMouseover(row);
+        KitRows.Row(row, index, selected: index == cursor);
         PhobosRows.Edge(row, tape.Tape.DrawColor);
         bool tick = ticked.Contains(tape.Tape), was = tick;
         // The game's own painting: press on one box and go over the others to tick or untick them too.

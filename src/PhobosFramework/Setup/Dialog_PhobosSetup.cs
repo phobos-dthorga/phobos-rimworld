@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -12,7 +13,7 @@ namespace Phobos.Framework.Setup;
 /// window lists its pages, a welcome, a page per mod (its preview, what it does, what it changes in other mods, presets first and each
 /// setting on request), and a summary. Presentation only: every change goes through <see cref="SetupSession"/>.
 /// </summary>
-public class Dialog_PhobosSetup : Window
+public class Dialog_PhobosSetup : KitDialog
 {
     const float StepListWidth = 200f;
     const float ColumnGap = 14f;
@@ -29,13 +30,12 @@ public class Dialog_PhobosSetup : Window
     Vector2 stepScroll;
     float contentHeight = 400f;
 
-    public override Vector2 InitialSize => new(1000f, 720f);
+    protected override Vector2 WantedSize => new(1000f, 720f);
 
     public Dialog_PhobosSetup(SetupSession session)
     {
         this.session = session;
-        forcePause = true;
-        absorbInputAroundWindow = true;
+        // The kit's one exception for this dialog: the wizard is finished, never clicked away.
         doCloseX = false;
         closeOnAccept = false;
         closeOnCancel = false;
@@ -49,7 +49,8 @@ public class Dialog_PhobosSetup : Window
         : index == LastStep ? "PhobosFramework_SetupStepFinish".Translate().ToString()
         : PageAt(index)!.LabelCap.ToString();
 
-    public override void DoWindowContents(Rect inRect)
+    /// <summary>Its step list and pages are its own layout; it has no title line.</summary>
+    protected override void DrawBody(Rect titled, Rect inRect)
     {
         var body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - FooterHeight - 8f);
         DrawSteps(new Rect(body.x, body.y, StepListWidth, body.height));

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Tapes;
 using RimWorld;
 using UnityEngine;
@@ -10,27 +11,25 @@ namespace Phobos.Framework.Interface;
 /// What is on a tape shelf or in a recorder (Framework 0.468.0; docs/development/radio-care-mail.md, CL13): the game's own tab for a bookcase, which draws every line each frame, remade to
 /// draw only those in sight. A press on one selects it; the arrow takes it down.
 /// </summary>
-public class ITab_PhobosTapeShelf : ITab
+public class ITab_PhobosTapeShelf : KitTab
 {
     const float RowHeight = 28f, TitleHeight = 24f;
     static readonly CachedTexture Drop = new("UI/Buttons/Drop");
 
     Vector2 scroll;
 
-    public ITab_PhobosTapeShelf()
-    {
-        size = new Vector2(460f, 450f);
-        labelKey = "TabCasketContents";
-    }
+    public ITab_PhobosTapeShelf() => labelKey = "TabCasketContents";
+
+    protected override float Width => 460f;
+    protected override float WantedHeight => 450f;
 
     public override bool IsVisible => SelThing is Building_PhobosTapeShelf { Faction.IsPlayer: true };
 
-    protected override void FillTab()
+    protected override void DrawTab(Rect area)
     {
         if (SelThing is not Building_PhobosTapeShelf shelf) return;
-        Rect area = new Rect(Vector2.zero, size).ContractedBy(10f);
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
-            Widgets.Label(new Rect(area.x, area.y, area.width - 30f, TitleHeight), "PhobosTapes_ShelfTab".Translate(shelf.HeldBooks.Count.Named("COUNT"), shelf.MaximumBooks.Named("ROOM"), shelf.TapesHeld.Named("TAPES")));
+            Widgets.Label(new Rect(area.x, area.y, area.width - KitText.CloseXRoom, TitleHeight), "PhobosTapes_ShelfTab".Translate(shelf.HeldBooks.Count.Named("COUNT"), shelf.MaximumBooks.Named("ROOM"), shelf.TapesHeld.Named("TAPES")));
         area.yMin += TitleHeight + 6f;
         IReadOnlyList<Book> held = shelf.HeldBooks;
         var view = new Rect(0f, 0f, area.width - 16f, held.Count * RowHeight);
@@ -46,8 +45,7 @@ public class ITab_PhobosTapeShelf : ITab
     /// <summary>One line. Whether it is to be taken down.</summary>
     static bool Row(Rect row, Book book, int index)
     {
-        if (Mouse.IsOver(row)) Widgets.DrawHighlightSelected(row);
-        else if (index % 2 == 1) Widgets.DrawLightHighlight(row);
+        KitRows.Row(row, index);
         Widgets.InfoCardButton(row.x, row.y + 2f, book);
         Widgets.ThingIcon(new Rect(row.x + 26f, row.y, RowHeight, RowHeight), book);
         var button = new Rect(row.xMax - 24f, row.y + 2f, 24f, 24f);

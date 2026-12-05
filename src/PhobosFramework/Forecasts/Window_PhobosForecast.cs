@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
@@ -13,24 +13,18 @@ namespace Phobos.Framework.Forecasts;
 /// The weather station's page (Framework 0.451.0; docs/development/weather-station.md, WX10): the days ahead, each hour's chances as bands of colour, the temperature to come,
 /// and how the last month's forecasts turned out. It shows what <see cref="Forecast"/> holds and works nothing out.
 /// </summary>
-public sealed class Window_PhobosForecast : Window
+public sealed class Window_PhobosForecast : KitPanel
 {
-    const string GuardKey = "The weather station's page";
-    const float Gap = 10f, TitleHeight = 30f, TopHeight = 124f, DayWidth = 132f, LegendHeight = 22f, AxisWidth = 40f, HourHeight = 18f, RecordHeight = 118f;
+    const float Gap = 10f, TopHeight = 124f, DayWidth = 132f, LegendHeight = 22f, AxisWidth = 40f, HourHeight = 18f, RecordHeight = 118f;
 
     readonly Map map;
 
-    public override Vector2 InitialSize => new(Mathf.Min(980f, UI.screenWidth - 20f), Mathf.Min(720f, UI.screenHeight - 60f));
+    protected override Vector2 WantedSize => new(980f, 720f);
 
     Window_PhobosForecast(Map map)
     {
         this.map = map;
-        doCloseX = true;
-        draggable = true;
         resizeable = true;
-        preventCameraMotion = false;
-        absorbInputAroundWindow = false;
-        closeOnClickedOutside = false;
     }
 
     /// <summary>Opens the page of a map's station, or closes it when it is open.</summary>
@@ -46,22 +40,16 @@ public sealed class Window_PhobosForecast : Window
         if (Seen.Wants("framework.forecast-page")) Seen.Note("framework.forecast-page");
     }
 
-    public override void DoWindowContents(Rect inRect)
-    {
-        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
-        try { DrawInner(inRect); }
-        catch (Exception e) { UiGuard.Report(GuardKey, e); }
-    }
+    protected override string? Title => Find.Maps.Contains(map) ? "PhobosForecast_Title".Translate(map.Parent.LabelCap.Named("PLACE")).Resolve() : null;
 
-    void DrawInner(Rect inRect)
+    protected override void DrawBody(Rect inRect, Rect whole)
     {
         if (!Find.Maps.Contains(map) || MapComponent_PhobosForecast.For(map) is not { Current: { } forecast } station)
         {
             Close();
             return;
         }
-        using (new TextBlock(GameFont.Medium, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 40f, TitleHeight), "PhobosForecast_Title".Translate(map.Parent.LabelCap.Named("PLACE")));
-        float y = inRect.y + TitleHeight + Gap;
+        float y = inRect.y;
         float x = inRect.x;
         foreach (DayAhead day in forecast.Days)
         {

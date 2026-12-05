@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Kit;
 using UnityEngine;
 using Verse;
 
@@ -54,9 +55,8 @@ public sealed class FilterDropdown
 /// clicks, as a stockpile's tab does; each choice goes back through the caller's own setter. Any thing that is told what to take can use it:
 /// a vehicle's gathering run today, a bunker or a chute later.
 /// </summary>
-public sealed class Dialog_PhobosThingFilter : Window
+public sealed class Dialog_PhobosThingFilter : KitDialog
 {
-    const float TitleHeight = 36f;
     const float DropdownHeight = 30f;
     const float Gap = 6f;
 
@@ -78,19 +78,15 @@ public sealed class Dialog_PhobosThingFilter : Window
         this.parentFilter = parentFilter;
         this.map = map;
         this.dropdowns = dropdowns ?? Array.Empty<FilterDropdown>();
-        doCloseX = true;
-        closeOnClickedOutside = true;
-        absorbInputAroundWindow = true;
     }
 
-    public override Vector2 InitialSize => new(380f, 620f + 36f * Mathf.Max(0, dropdowns.Count - 1));
+    protected override Vector2 WantedSize => new(380f, 626f + 36f * Mathf.Max(0, dropdowns.Count - 1));
 
-    public override void DoWindowContents(Rect inRect)
+    protected override string Title => title;
+
+    protected override void DrawBody(Rect body, Rect inRect)
     {
-        Text.Font = GameFont.Medium;
-        Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 30f, TitleHeight), title);
-        Text.Font = GameFont.Small;
-        float y = inRect.y + TitleHeight + Gap;
+        float y = body.y;
         foreach (FilterDropdown dropdown in dropdowns)
         {
             var row = new Rect(inRect.x, y, inRect.width, DropdownHeight);
