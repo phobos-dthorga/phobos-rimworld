@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A button on the bottom bar that opens the roster, a page built on the D'thorga UI kit. Its window class is in Source. -->
+  <MainButtonDef>
+    <defName>DthorgaUiExample_Roster</defName>
+    <label>roster</label>
+    <description>The colony's people, drawn with the D'thorga UI kit: an example to copy.</description>
+    <tabWindowClass>DthorgaUiExample.MainTabWindow_Roster</tabWindowClass>
+    <order>100</order>
+  </MainButtonDef>
+</Defs>

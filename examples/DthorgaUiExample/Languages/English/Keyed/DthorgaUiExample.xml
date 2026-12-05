@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Every word the roster shows. -->
+  <DthorgaUiExample_Title>The roster</DthorgaUiExample_Title>
+  <DthorgaUiExample_About>The colony's people, as the colonist bar lists them. Press a name for a note about them.</DthorgaUiExample_About>
+  <DthorgaUiExample_ViewEveryone>Everyone</DthorgaUiExample_ViewEveryone>
+  <DthorgaUiExample_ViewHurt>Hurt</DthorgaUiExample_ViewHurt>
+  <DthorgaUiExample_Section>People</DthorgaUiExample_Section>
+  <DthorgaUiExample_Nobody>Nobody is in the colony yet.</DthorgaUiExample_Nobody>
+  <DthorgaUiExample_NobodyHurt>Nobody needs tending.</DthorgaUiExample_NobodyHurt>
+  <DthorgaUiExample_Drafted>drafted</DthorgaUiExample_Drafted>
+  <DthorgaUiExample_Free>free</DthorgaUiExample_Free>
+  <DthorgaUiExample_Look>Look</DthorgaUiExample_Look>
+  <DthorgaUiExample_Away>Away from the colony's maps.</DthorgaUiExample_Away>
+  <DthorgaUiExample_NoteAge>{AGE} years old.</DthorgaUiExample_NoteAge>
+  <DthorgaUiExample_NoteMood>Mood</DthorgaUiExample_NoteMood>
+  <DthorgaUiExample_NoteNoMood>Has no mood to show.</DthorgaUiExample_NoteNoMood>
+</LanguageData>

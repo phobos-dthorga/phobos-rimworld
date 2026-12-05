@@ -1249,6 +1249,13 @@ C#. It has [a page of its own](modding/dispatches.md).
 - **From C#**, `MapComponent_PhobosForecast.For(map)?.Current` is the colony's forecast: chances hour by hour, days, temperatures and tonight's low. It is null with no instrument, and is made again every hour. Read it, and never the weathers that are held: those are the truth, which no colonist knows.
 - **The odds are `Rules/ForecastRule`**, free of the game and tested: `SkyPlace` (a place's weathers), `SkyView` (what a station sees), `Play` (the days ahead played many times).
 
+## The UI kit (Framework 0.475.0)
+
+Every window, tab and page of ours is drawn with one kit, in the namespace `Phobos.Framework.Kit`, and yours can be too: bases that
+keep a screen on the screen and catch a drawing fault, one row look, buttons that say why they are refused, and one palette. Its
+names are promised from 0.475.0. [The D'thorga UI kit](modding/ui-kit.md) has every piece and a worked example mod; in the game, the
+dev action **Framework: open the UI kit gallery** draws each piece as a sample.
+
 ## Pictures, fades and progress bars
 
 | Helper | What it does |

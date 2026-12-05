@@ -1,0 +1,318 @@
+# The D'thorga UI kit: screens like ours, for your mod
+
+**D'thorga Framework (from 0.475.0) draws every one of our windows, tabs and pages with one kit, and your mod can use it too**: a
+window that keeps itself on the screen and never kills the log when something throws, rows shaded as ours are, buttons that say why
+they are refused, and one palette. This guide follows the example mod [`examples/DthorgaUiExample`](../../examples/DthorgaUiExample/README.md), a roster on the bottom bar:
+copy it, rename it, build it, and see it in the game. Every example below is taken word for word from its files. **The example is not
+yet tested in game.** The design is [docs/development/ui-kit-2026-12-06.md](../development/ui-kit-2026-12-06.md).
+[Back to the modders' guides](README.md).
+
+## Read this first (gotchas)
+
+- **Your mod needs D'thorga Framework 0.475.0 or later** (load it after the Framework) and a reference to `PhobosFramework.dll` with
+  `Private=false`. **Never ship our DLL with your mod**: the example's project leaves it out already.
+- **The kit's names are promised from 0.475.0**: everything in the namespace `Phobos.Framework.Kit` keeps its name and meaning, and
+  anything we mark obsolete stays until the next version that raises the first number ([stability](stability.md)).
+- **See every piece in the game**: in Development mode, the dev action **Framework: open the UI kit gallery** opens a window with each
+  piece drawn as a sample. The gallery's pictures for this guide are taken by the game itself, so **they may lag behind the kit for a
+  while**; the gallery in your game is always the kit as it is.
+- **Pick the base by what the screen does.** A `KitPanel` stays open while the player plays (a click on the map does not close it); a
+  `KitDialog` asks something, so it pauses the game and closes on a click outside, as the game's own dialogs do.
+- **Your screen only shows**: read the game and hand the player's choice to one call of your own code. Never change the game from a
+  draw method; the kit draws every frame.
+- **A drawing fault is caught for you**: the bases run your draw method behind a guard. A throw is logged in full once, under your
+  class's full name, and the screen rests for five seconds with a short line in place of its body, then tries again; a screen that
+  keeps failing is mentioned again now and then, never every frame.
+- **A refused button says why beside it** (`KitButtons.ActInRow`), not only in a tooltip; put every word in your language files.
+
+## The pieces
+
+| Piece | What it is for |
+| --- | --- |
+| `KitPanel`, `KitDialog` | Windows: a title line clear of the close X (`Title`), a size kept on the screen (`WantedSize`), your `DrawBody` behind the guard |
+| `KitTab`, `KitWorldTab` | An inspector tab on the map and on the world map: a height kept above the inspect pane (`Width`, `WantedHeight`), your `DrawTab` behind the guard |
+| `KitMainTab` | A page on the bottom bar (`WantedSize`, `DrawBody`) |
+| `KitScroll` | A scroll view sized by what was drawn last frame: `Begin`, draw, `End(height)`; `InView` skips rows out of sight |
+| `KitRows` | One row look (`Row`, shaded every other row, lit when selected), `SectionBar`, `Pill`, `Tag`, `Edge`, meters, `Toggle`, `Switch`, `Tile` |
+| `KitButtons` | `ActInRow` and `Act`: a button greyed with its reason when refused; `Reason` draws the words |
+| `KitViews` | A strip of views whose choice is remembered per window or per thing until the game closes |
+| `KitTiles` | A grid of figure tiles |
+| `KitText` | `Title`, `Quiet` (the softer grey) and `Empty` ("nothing here") lines |
+| `KitColours` | The palette: `Quiet`, `Dim`, `Good`, `Caution`, `Bad` |
+| `KitIcons` | Picture lookups that show our mark, never the game's red X, when a file is missing |
+| `KitGuard` | The guard the bases use, for a screen of another kind |
+| `ChoiceLetter_PhobosOffer` | A letter that asks the player something, with the game's own countdown |
+
+## 1. Copy the example
+
+Copy the whole `DthorgaUiExample` folder into the game's `Mods` folder and change its `packageId`, name and author first.
+
+<!-- from examples/DthorgaUiExample/About/About.xml -->
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A template for your own mod's screens on the D'thorga UI kit (also spelt dthorga). Copy the whole DthorgaUiExample folder, then change the packageId, name and author below
+  before anything else: the packageId is your mod's identity, and saves and other mods' load orders hold it, so choose it once. See README.md beside this folder.
+  Not yet tested in game.
+-->
+<ModMetaData>
+  <!-- Change this first: YourName.YourModName, letters and dots only. Never change it once you have published. -->
+  <packageId>YourName.DthorgaUiExample</packageId>
+  <name>D'thorga UI kit example (rename me)</name>
+  <author>Your name</author>
+  <modVersion>0.1.0</modVersion>
+  <description>An example mod that draws a page with the UI kit of D'thorga Framework (also spelt dthorga), to copy and rename.
+
+- A roster on the bottom bar: the colony's people in rows, a strip of views, and a button refused with its reason beside it.
+- A note about one person, as a dialog that pauses the game.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <!-- D'thorga Framework brings Harmony as its own dependency. -->
+  <modDependencies>
+    <li>
+      <packageId>PhobosDthorga.Framework</packageId>
+      <displayName>D'thorga Framework</displayName>
+      <downloadUrl>https://github.com/phobos-dthorga/phobos-rimworld</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld</li>
+    <li>PhobosDthorga.Framework</li>
+  </loadAfter>
+</ModMetaData>
+```
+
+## 2. The project
+
+It builds against the Framework's assembly without shipping it.
+
+<!-- from examples/DthorgaUiExample/Source/DthorgaUiExample.csproj -->
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The example's code, against D'thorga Framework. Build with "dotnet build"; the assembly lands in 1.7/Assemblies, where the game looks for it. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>DthorgaUiExample</AssemblyName>
+    <RootNamespace>DthorgaUiExample</RootNamespace>
+    <OutputPath>../1.7/Assemblies/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- The folder that holds the Framework. In your own copy set it to the game's Mods folder, or pass -p:DthorgaMods=... -->
+    <DthorgaMods Condition="'$(DthorgaMods)' == ''">../../../mods</DthorgaMods>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Never shipped with your mod: it comes from the Framework. -->
+    <Reference Include="PhobosFramework" HintPath="$(DthorgaMods)/PhobosFramework/1.7/Assemblies/PhobosFramework.dll" Private="false" />
+    <!-- The game's own reference assemblies. Inside this repository the shared build files bring them. -->
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4998-unstable" Condition="'$(GameVersion)' == ''" />
+  </ItemGroup>
+</Project>
+```
+
+## 3. A button on the bottom bar
+
+The game's own `MainButtonDef`, naming the page's class.
+
+<!-- from examples/DthorgaUiExample/Defs/MainButtons.xml -->
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A button on the bottom bar that opens the roster, a page built on the D'thorga UI kit. Its window class is in Source. -->
+  <MainButtonDef>
+    <defName>DthorgaUiExample_Roster</defName>
+    <label>roster</label>
+    <description>The colony's people, drawn with the D'thorga UI kit: an example to copy.</description>
+    <tabWindowClass>DthorgaUiExample.MainTabWindow_Roster</tabWindowClass>
+    <order>100</order>
+  </MainButtonDef>
+</Defs>
+```
+
+## 4. The page
+
+A `KitMainTab`. It gathers the people to show each frame into a list it keeps, so nothing is made anew while it draws; a long list draws
+only the rows in sight.
+
+<!-- from examples/DthorgaUiExample/Source/MainTabWindow_Roster.cs -->
+
+```csharp
+using System.Collections.Generic;
+using Phobos.Framework.Kit;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace DthorgaUiExample;
+
+/// <summary>
+/// A page on the bottom bar built on the D'thorga UI kit: the colony's people in rows, a strip of views, and a button refused with
+/// its reason beside it. It only reads the game: its buttons move the camera and open a note, and never change anything.
+/// </summary>
+public sealed class MainTabWindow_Roster : KitMainTab
+{
+    const float RowHeight = 30f;
+    const float ButtonWidth = 90f;
+    const float NameWidth = 220f;
+
+    static readonly KitView[] Views =
+    {
+        new("everyone", "DthorgaUiExample_ViewEveryone"),
+        new("hurt", "DthorgaUiExample_ViewHurt"),
+    };
+
+    readonly KitScroll scroll = new();
+    readonly List<Pawn> shown = new();
+
+    protected override Vector2 WantedSize => new(640f, 520f);
+
+    protected override void DrawBody(Rect inRect)
+    {
+        Rect under = KitText.Title(inRect, "DthorgaUiExample_Title".Translate());
+        float y = under.y;
+        y += KitText.Quiet(new Rect(inRect.x, y, inRect.width, 40f), "DthorgaUiExample_About".Translate()) + 6f;
+        string view = KitViews.Strip(new Rect(inRect.x, y, inRect.width, KitViews.Height), "DthorgaUiExample.Roster", Labelled());
+        y += KitViews.Height + 8f;
+
+        Gather(view == "hurt");
+        y = KitRows.SectionBar(y, inRect.width, null, "DthorgaUiExample_Section".Translate(), shown.Count.ToString());
+        Rect list = new(inRect.x, y, inRect.width, inRect.yMax - y);
+        if (shown.Count == 0)
+        {
+            KitText.Empty(list, (view == "hurt" ? "DthorgaUiExample_NobodyHurt" : "DthorgaUiExample_Nobody").Translate());
+            return;
+        }
+
+        Rect inside = scroll.Begin(list);
+        for (int i = 0; i < shown.Count; i++)
+        {
+            float top = i * RowHeight;
+            if (scroll.InView(top, RowHeight)) DrawRow(new Rect(0f, top, inside.width, RowHeight), i, shown[i]);
+        }
+        scroll.End(shown.Count * RowHeight);
+    }
+
+    /// <summary>One person's row: their name (press it for a note), a pill saying whether they are drafted, and a Look button.</summary>
+    static void DrawRow(Rect row, int index, Pawn pawn)
+    {
+        KitRows.Row(row, index, selected: Find.Selector.IsSelected(pawn));
+        if (pawn.health.HasHediffsNeedingTend()) KitRows.Edge(row, KitColours.Caution);
+        Rect name = new(row.x + 10f, row.y, NameWidth, row.height);
+        using (new TextBlock(TextAnchor.MiddleLeft)) Widgets.Label(name, pawn.LabelShortCap);
+        if (Widgets.ButtonInvisible(name)) KitWindow.Open(new Dialog_RosterNote(pawn));
+
+        bool drafted = pawn.Drafted;
+        KitRows.Pill(row.x + NameWidth + 20f, row.y + (row.height - KitRows.PillHeight) / 2f,
+            (drafted ? "DthorgaUiExample_Drafted" : "DthorgaUiExample_Free").Translate(), drafted ? KitColours.Caution : KitColours.Good);
+
+        string? refused = pawn.Spawned ? null : "DthorgaUiExample_Away".Translate();
+        if (KitButtons.ActInRow(row, ButtonWidth, "DthorgaUiExample_Look".Translate(), refused))
+            CameraJumper.TryJumpAndSelect(pawn);
+    }
+
+    /// <summary>The people to show: the colonist bar's, in its order, and only the hurt ones in that view.</summary>
+    void Gather(bool hurtOnly)
+    {
+        shown.Clear();
+        foreach (Pawn pawn in Find.ColonistBar.GetColonistsInOrder())
+            if (!hurtOnly || pawn.health.HasHediffsNeedingTend()) shown.Add(pawn);
+    }
+
+    static IReadOnlyList<KitView> Labelled()
+    {
+        var views = new KitView[Views.Length];
+        for (int i = 0; i < Views.Length; i++) views[i] = Views[i] with { Label = Views[i].Label.Translate() };
+        return views;
+    }
+}
+```
+
+## 5. A dialog
+
+A `KitDialog` with a title: the base draws the title and the close X, and hands `DrawBody` the room under them.
+
+<!-- from examples/DthorgaUiExample/Source/Dialog_RosterNote.cs -->
+
+```csharp
+using Phobos.Framework.Kit;
+using UnityEngine;
+using Verse;
+
+namespace DthorgaUiExample;
+
+/// <summary>
+/// A note about one person, as a kit dialog: it pauses the game, closes on a click outside or Escape, and has its title at the top
+/// clear of the close X. It only reads.
+/// </summary>
+public sealed class Dialog_RosterNote : KitDialog
+{
+    readonly Pawn pawn;
+
+    public Dialog_RosterNote(Pawn pawn) => this.pawn = pawn;
+
+    protected override Vector2 WantedSize => new(420f, 220f);
+
+    protected override string Title => pawn.LabelShortCap;
+
+    protected override void DrawBody(Rect body, Rect whole)
+    {
+        float y = body.y;
+        y += KitText.Quiet(new Rect(body.x, y, body.width, 30f),
+            "DthorgaUiExample_NoteAge".Translate(pawn.ageTracker.AgeBiologicalYears.Named("AGE"))) + 10f;
+
+        float? mood = pawn.needs?.mood?.CurLevelPercentage;
+        if (mood == null)
+        {
+            KitText.Empty(new Rect(body.x, y, body.width, 30f), "DthorgaUiExample_NoteNoMood".Translate());
+            return;
+        }
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
+            Widgets.Label(new Rect(body.x, y, body.width, 24f), "DthorgaUiExample_NoteMood".Translate());
+        y += 26f;
+        Color colour = mood < 0.25f ? KitColours.Bad : mood < 0.5f ? KitColours.Caution : KitColours.Good;
+        KitRows.ThinBar(new Rect(body.x, y, body.width, 6f), mood.Value, colour);
+    }
+}
+```
+
+## 6. The words
+
+Every word is keyed, with named blanks, so a translator can change it.
+
+<!-- from examples/DthorgaUiExample/Languages/English/Keyed/DthorgaUiExample.xml -->
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Every word the roster shows. -->
+  <DthorgaUiExample_Title>The roster</DthorgaUiExample_Title>
+  <DthorgaUiExample_About>The colony's people, as the colonist bar lists them. Press a name for a note about them.</DthorgaUiExample_About>
+  <DthorgaUiExample_ViewEveryone>Everyone</DthorgaUiExample_ViewEveryone>
+  <DthorgaUiExample_ViewHurt>Hurt</DthorgaUiExample_ViewHurt>
+  <DthorgaUiExample_Section>People</DthorgaUiExample_Section>
+  <DthorgaUiExample_Nobody>Nobody is in the colony yet.</DthorgaUiExample_Nobody>
+  <DthorgaUiExample_NobodyHurt>Nobody needs tending.</DthorgaUiExample_NobodyHurt>
+  <DthorgaUiExample_Drafted>drafted</DthorgaUiExample_Drafted>
+  <DthorgaUiExample_Free>free</DthorgaUiExample_Free>
+  <DthorgaUiExample_Look>Look</DthorgaUiExample_Look>
+  <DthorgaUiExample_Away>Away from the colony's maps.</DthorgaUiExample_Away>
+  <DthorgaUiExample_NoteAge>{AGE} years old.</DthorgaUiExample_NoteAge>
+  <DthorgaUiExample_NoteMood>Mood</DthorgaUiExample_NoteMood>
+  <DthorgaUiExample_NoteNoMood>Has no mood to show.</DthorgaUiExample_NoteNoMood>
+</LanguageData>
+```
+
+## What else is open
+
+- **An inspector tab**: derive from `KitTab` (or `KitWorldTab` on the world map), give `Width` and `WantedHeight`, and draw in
+  `DrawTab`. A map tab and a world tab that show the same thing can share one static draw method with no guard of its own: each base
+  guards its own side.
+- **A letter that asks**: `ChoiceLetter_PhobosOffer`, with the game's countdown in its title.
+- **The gallery's pieces**: `KitGallery.Pieces` lists them, and `KitGallery.DrawPiece` draws one, so your own screen can show a sample.

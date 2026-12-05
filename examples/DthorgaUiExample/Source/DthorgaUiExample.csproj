@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The example's code, against D'thorga Framework. Build with "dotnet build"; the assembly lands in 1.7/Assemblies, where the game looks for it. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>DthorgaUiExample</AssemblyName>
+    <RootNamespace>DthorgaUiExample</RootNamespace>
+    <OutputPath>../1.7/Assemblies/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- The folder that holds the Framework. In your own copy set it to the game's Mods folder, or pass -p:DthorgaMods=... -->
+    <DthorgaMods Condition="'$(DthorgaMods)' == ''">../../../mods</DthorgaMods>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Never shipped with your mod: it comes from the Framework. -->
+    <Reference Include="PhobosFramework" HintPath="$(DthorgaMods)/PhobosFramework/1.7/Assemblies/PhobosFramework.dll" Private="false" />
+    <!-- The game's own reference assemblies. Inside this repository the shared build files bring them. -->
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4998-unstable" Condition="'$(GameVersion)' == ''" />
+  </ItemGroup>
+</Project>
