@@ -1,0 +1,132 @@
+[
+ {
+  "name": "feat-molecule-paid",
+  "title": "Telescope achievement: Chemistry between the stars",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Galaxy.png",
+    "role": "our approved achievement badge from the same set, the owner's pick: match its round badge shape, its thick near-black rim, its dark navy night sky with a few small white stars, its outline weight and flat shading ONLY; draw a different subject inside"
+   }
+  ],
+  "art_plan": {
+   "item": "A Vanilla Achievements Expanded achievement of D'thorga Radio Framework's telescopes: Chemistry between the stars: finding a molecule in a cloud between the stars",
+   "ships_as": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Molecule.png",
+   "size": "an achievement icon shown at about 64 px and shipped at 128 px; requested at 1024",
+   "why": "every local try on night 24 failed to say what the feat is, and a subject that fails the same way twice goes to the paid route; the owner, 5 Dec 2026, by card: \"Buy them\", two tries each, about US$0.55 in all. In the round badge of Galaxy, the owner's pick of the set, so the five read as one set with it"
+  },
+  "prompt": "FLAT, FRONT-ON GAME ICON, seen straight on, no perspective tilt of the badge itself.\n\nCreate an ORIGINAL achievement badge for a game. Image 1 is our approved badge from the same set: match its round shape, its thick near-black rim, its dark navy night sky dotted with a few small white stars, its outline weight and flat shading ONLY, and none of its subject: no galaxy, no spiral.\n\nSquare canvas. One round badge, centred, filling about 94 percent of the canvas, on a plain pure white background outside it. Inside the rim, on the dark navy night sky: a big chunky ball-and-stick model of a molecule, one large black ball in the middle joined by short thick grey rods to two red balls and two white balls, floating inside a soft glowing cloud of pink and violet gas that drifts across the night sky.\n\nThe subject is big and simple, fills most of the badge, and reads at once when the badge is shrunk to the size of a thumbnail.\n\nStyle: a small icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours with one or two bright accents, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no hands."
+ },
+ {
+  "name": "feat-oven-paid",
+  "title": "Telescope achievement: It was the oven",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Galaxy.png",
+    "role": "our approved achievement badge from the same set, the owner's pick: match its round badge shape, its thick near-black rim, its dark navy night sky with a few small white stars, its outline weight and flat shading ONLY; draw a different subject inside"
+   }
+  ],
+  "art_plan": {
+   "item": "A Vanilla Achievements Expanded achievement of D'thorga Radio Framework's telescopes: It was the oven: a strange signal that turned out to be a microwave oven at the telescope (after the real Parkes story)",
+   "ships_as": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Oven.png",
+   "size": "an achievement icon shown at about 64 px and shipped at 128 px; requested at 1024",
+   "why": "every local try on night 24 failed to say what the feat is, and a subject that fails the same way twice goes to the paid route; the owner, 5 Dec 2026, by card: \"Buy them\", two tries each, about US$0.55 in all. In the round badge of Galaxy, the owner's pick of the set, so the five read as one set with it"
+  },
+  "prompt": "FLAT, FRONT-ON GAME ICON, seen straight on, no perspective tilt of the badge itself.\n\nCreate an ORIGINAL achievement badge for a game. Image 1 is our approved badge from the same set: match its round shape, its thick near-black rim, its dark navy night sky dotted with a few small white stars, its outline weight and flat shading ONLY, and none of its subject: no galaxy, no spiral.\n\nSquare canvas. One round badge, centred, filling about 94 percent of the canvas, on a plain pure white background outside it. Inside the rim, on the dark navy night sky: a small white kitchen MICROWAVE oven, a plain box seen from the front with its door swung open to the left and a dark window in the door, and three thick bright yellow zigzag lines jumping out of the open door up towards the stars. Behind it, small at the bottom edge, the white bowl of a radio telescope dish pointing up. No cooker, no stove, no pie, no food, no flames.\n\nThe subject is big and simple, fills most of the badge, and reads at once when the badge is shrunk to the size of a thumbnail.\n\nStyle: a small icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours with one or two bright accents, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no hands."
+ },
+ {
+  "name": "feat-valley-paid",
+  "title": "Telescope achievement: A valley that listens",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Galaxy.png",
+    "role": "our approved achievement badge from the same set, the owner's pick: match its round badge shape, its thick near-black rim, its dark navy night sky with a few small white stars, its outline weight and flat shading ONLY; draw a different subject inside"
+   }
+  ],
+  "art_plan": {
+   "item": "A Vanilla Achievements Expanded achievement of D'thorga Radio Framework's telescopes: A valley that listens: finishing a valley telescope",
+   "ships_as": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Valley.png",
+   "size": "an achievement icon shown at about 64 px and shipped at 128 px; requested at 1024",
+   "why": "every local try on night 24 failed to say what the feat is, and a subject that fails the same way twice goes to the paid route; the owner, 5 Dec 2026, by card: \"Buy them\", two tries each, about US$0.55 in all. In the round badge of Galaxy, the owner's pick of the set, so the five read as one set with it"
+  },
+  "prompt": "FLAT, FRONT-ON GAME ICON, seen straight on, no perspective tilt of the badge itself.\n\nCreate an ORIGINAL achievement badge for a game. Image 1 is our approved badge from the same set: match its round shape, its thick near-black rim, its dark navy night sky dotted with a few small white stars, its outline weight and flat shading ONLY, and none of its subject: no galaxy, no spiral.\n\nSquare canvas. One round badge, centred, filling about 94 percent of the canvas, on a plain pure white background outside it. Inside the rim, on the dark navy night sky: a giant radio telescope built into a valley: two rounded green hills, and between them a huge pale silver dish set down INTO the hollow of the valley, its round bowl filling the valley floor and seen from a little above, so the inside of the bowl shows. Over the middle of the bowl hangs one small grey box on three thin cables running up to three thin steel masts on the hilltops.\n\nThe subject is big and simple, fills most of the badge, and reads at once when the badge is shrunk to the size of a thumbnail.\n\nStyle: a small icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours with one or two bright accents, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no hands."
+ },
+ {
+  "name": "feat-clock-paid",
+  "title": "Telescope achievement: Time from dead stars",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Galaxy.png",
+    "role": "our approved achievement badge from the same set, the owner's pick: match its round badge shape, its thick near-black rim, its dark navy night sky with a few small white stars, its outline weight and flat shading ONLY; draw a different subject inside"
+   }
+  ],
+  "art_plan": {
+   "item": "A Vanilla Achievements Expanded achievement of D'thorga Radio Framework's telescopes: Time from dead stars: a clock made of pulsars",
+   "ships_as": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Clock.png",
+   "size": "an achievement icon shown at about 64 px and shipped at 128 px; requested at 1024",
+   "why": "every local try on night 24 failed to say what the feat is, and a subject that fails the same way twice goes to the paid route; the owner, 5 Dec 2026, by card: \"Buy them\", two tries each, about US$0.55 in all. In the round badge of Galaxy, the owner's pick of the set, so the five read as one set with it"
+  },
+  "prompt": "FLAT, FRONT-ON GAME ICON, seen straight on, no perspective tilt of the badge itself.\n\nCreate an ORIGINAL achievement badge for a game. Image 1 is our approved badge from the same set: match its round shape, its thick near-black rim, its dark navy night sky dotted with a few small white stars, its outline weight and flat shading ONLY, and none of its subject: no galaxy, no spiral.\n\nSquare canvas. One round badge, centred, filling about 94 percent of the canvas, on a plain pure white background outside it. Inside the rim, on the dark navy night sky: a round brass clock face with no numbers or marks on it and two thick black clock hands, and in front of its centre a small, very bright white-blue star that shines two long narrow straight beams of pale blue light, one out of its top and one out of its bottom, crossing the whole clock face like a lighthouse's beams.\n\nThe subject is big and simple, fills most of the badge, and reads at once when the badge is shrunk to the size of a thumbnail.\n\nStyle: a small icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours with one or two bright accents, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no hands."
+ },
+ {
+  "name": "feat-odd-paid",
+  "title": "Telescope achievement: Somebody is out there",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/Galaxy.png",
+    "role": "our approved achievement badge from the same set, the owner's pick: match its round badge shape, its thick near-black rim, its dark navy night sky with a few small white stars, its outline weight and flat shading ONLY; draw a different subject inside"
+   }
+  ],
+  "art_plan": {
+   "item": "A Vanilla Achievements Expanded achievement of D'thorga Radio Framework's telescopes: Somebody is out there: a message no star could have sent",
+   "ships_as": "mods/PhobosRadioFramework/Mods/VanillaAchievementsExpanded/Textures/Phobos/Radio/Achievements/OddMessage.png",
+   "size": "an achievement icon shown at about 64 px and shipped at 128 px; requested at 1024",
+   "why": "every local try on night 24 failed to say what the feat is, and a subject that fails the same way twice goes to the paid route; the owner, 5 Dec 2026, by card: \"Buy them\", two tries each, about US$0.55 in all. In the round badge of Galaxy, the owner's pick of the set, so the five read as one set with it"
+  },
+  "prompt": "FLAT, FRONT-ON GAME ICON, seen straight on, no perspective tilt of the badge itself.\n\nCreate an ORIGINAL achievement badge for a game. Image 1 is our approved badge from the same set: match its round shape, its thick near-black rim, its dark navy night sky dotted with a few small white stars, its outline weight and flat shading ONLY, and none of its subject: no galaxy, no spiral.\n\nSquare canvas. One round badge, centred, filling about 94 percent of the canvas, on a plain pure white background outside it. Inside the rim, on the dark navy night sky: at the bottom, the white bowl of a radio telescope dish pointing up and to the right; at the top right, one bright green star; and between them a neat straight line of evenly spaced bright green pulses travelling from the star down to the dish, each pulse the same short square shape, like a deliberate, regular signal.\n\nThe subject is big and simple, fills most of the badge, and reads at once when the badge is shrunk to the size of a thumbnail.\n\nStyle: a small icon for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours with one or two bright accents, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no hands."
+ }
+]
