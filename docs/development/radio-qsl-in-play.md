@@ -56,6 +56,8 @@ session by a fill over the world's tiles). Each with its letter and its place in
 - **A rare station**: now and then (authored, about once a season), a station comes on the air for a few hours from somewhere unusual
   (an expedition on the ice, a lone outpost, a ship at sea), shown on the world map. Working it needs an HF band open to it; its card is
   marked rare, reads for more mood, and counts toward an award.
+  *As built, it was never shown on the world map, and nothing pointed to its button; how a player finds and works one is redesigned in
+  [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026, design only).*
 - **Listener cards (SWL)**: a settlement heard but not worked (its signal reaches the colony, the colony's does not reach it: the link
   budget's one direction), noted once; a listener's card is posted back by bureau, marked as heard only.
 

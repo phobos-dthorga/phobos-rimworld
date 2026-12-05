@@ -258,6 +258,10 @@ a colonist who stays in a town reads papers home through any relays here, as eve
 **Leaned on by help by radio** ([help by radio](radio-help-and-favours.md#help-by-radio)): a town that asked for someone to come can be talked through it
 once any relays here bring its faction into reach by voice; it needs nothing new of them.
 
+**Leaned on by the clearer call menus** ([radio menus made clear](radio-menus-clear.md#repeaters-and-relays), designed 5 Dec 2026,
+not built): a place out of reach is listed with the kit that would bring it in, a repeater, relay or antenna first; it reads the reasons
+the faction call search already gives, and needs nothing new of them.
+
 **Leaned on by what other factions send** ([dispatches by radio](faction-dispatches.md#the-rescue-from-your-side), built in Radio 0.204.0): a town these relays bring into reach can be asked for
 supplies or for help with a breakdown; it needs nothing new of them.
 

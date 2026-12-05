@@ -130,6 +130,58 @@
       "why": "It honours the custom without a loop: no raid can be turned into goodwill, and the cap keeps it small",
       "from": "docs/development/identity-keepsakes-and-duplicates.md",
       "asked": "2026-12-05"
+    },
+    {
+      "id": "radio-rare-station-as-quest",
+      "question": "Should a rare station (and a DX expedition) on the air be an auto-accepted quest, as you wondered, or only a timed marker on the world map?",
+      "context": "The game's own delay part for quests already has a countdown in the Quests tab, an alert in the right-hand column that jumps to it and turns urgent near the end, and a line on a chosen building's inspect pane. Made only of the game's own parts and auto-accepted, it needs no accept button and saves no class of ours; what the game does on load if the mod is removed is still to be read. See MC4 and MC5 of radio-menus-clear.md.",
+      "options": [
+        {
+          "id": "quest-and-marker",
+          "label": "A quest, with the marker as its target",
+          "detail": "Rare stations and DX expeditions in the Quests tab with a countdown, an alert while on the air, and the marker on the world map; contests stay as they are"
+        },
+        {
+          "id": "marker-only",
+          "label": "Only the timed marker",
+          "detail": "The marker and its inspect text, a better letter, and the On the air now list; nothing in the Quests tab"
+        },
+        {
+          "id": "quest-for-all",
+          "label": "A quest for contests too",
+          "detail": "As the first, and contests as quests with no place on the map"
+        }
+      ],
+      "lean": "quest-and-marker",
+      "why": "It is the game's own system, it gives the reminder and the timer the owner was missing for free, and it is a few quests a year; contests have no place to point at.",
+      "from": "docs/development/radio-menus-clear.md",
+      "asked": "2026-12-05"
+    },
+    {
+      "id": "radio-menus-clear-first-slice",
+      "question": "Which part of the radio menus clean-up should be built first, when you give the word?",
+      "context": "radio-menus-clear.md has four slices: the rare station (MC1 to MC5), the short call menus with the route fault fixed (MC7, MC9 to MC13), the calls window and On the air now (MC6, MC8), and the letters and station buttons (MC14, MC15). The guide is updated with each.",
+      "options": [
+        {
+          "id": "rare-station",
+          "label": "The rare station first",
+          "detail": "On both menus, worked like a DX expedition, the letter and refusal saying what to press and when a band opens, the marker"
+        },
+        {
+          "id": "short-menus",
+          "label": "The short menus first",
+          "detail": "Radio calls and the right-click as a few short lines with second menus, grouped and in plain words"
+        },
+        {
+          "id": "window",
+          "label": "The calls window first",
+          "detail": "The striking window with the map, On the air now and the three lists"
+        }
+      ],
+      "lean": "rare-station",
+      "why": "It is the problem you met in play, it is the smallest slice, and its letter and refusal rules carry over to the rest.",
+      "from": "docs/development/radio-menus-clear.md",
+      "asked": "2026-12-05"
     }
   ]
 }

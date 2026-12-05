@@ -1,0 +1,338 @@
+# Radio menus made clear (5 Dec 2026)
+
+**Status (5 Dec 2026):** research and record only (the owner: "strictly a research and record purview"); nothing in it is built. The
+owner's four cards are answered below; the two questions still open are in `config/decisions.json` for the owner.
+
+Labels: **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code;
+**[G]** read in the game's code (RimWorld 1.7, decompiled for research, in the ignored `.local/`); **[unverified]** not yet checked.
+
+## Read this first (gotchas)
+
+- **Today, a rare station is worked only from the HF station building itself** [C]. Select the **HF station** (not a colonist) and
+  press its button **Call** followed by the station's callsign, while a band is open to it. It is on neither the colonist's
+  **Radio calls** menu nor the station's right-click menu, and the letter does not name the button.
+- **"Jump to location" on the rare station's letter shows an empty tile** [C]: the station is a callsign on a tile, with nothing on the
+  world map to mark it.
+- **The second column of greyed lines in the Radio calls menu is the game's own overflow, not a design** [G]: the game puts every greyed
+  option last, and starts a new column when the menu reaches 90% of the screen's height.
+- **"Cannot bring materials for HF station: No component to be had" is not ours** [C][G]: it is the game's own building order for the
+  cell that was right-clicked, which sits among our lines.
+- **The owner also runs Float Sub-Menus and Searchable Menus** (both by other authors): the second puts a search box in any menu of 15 or
+  more lines. Nothing here may depend on either; Float Sub-Menus is an optional tie-in at most (MC7).
+
+## The owner's report [O]
+
+From the owner, 5 Dec 2026, with four screenshots: the letter "A rare station is on the air for a few hours: QFN5OU/P, a lone outpost, in
+the Quafunberon Rainforest area. An HF station may call it while a band is open to it, for a rare QSL card."; the colonist's **Radio
+calls** menu; the station's right-click menu; and the world map after **Jump to location**.
+
+> "I'm told there's a rare station on the air for a few hours, right? Well, how in the hell do I make access with them? Every option
+> that's available to me gives NO GUIDANCE whatsoever. Even when you go to, 'Jump To Location', it drops you somewhere on the world map
+> that's in the middle of bloody nowhere XD I've been licensed with amateur radio for many years now, in the real world, and even I don't
+> know what to do or where to go with the current system in Rimworld. Imagine someone who was completely brand new to this, they'd be even
+> more confused ^ ^;; We really, really, need to make things more clear and easier to understand. Many of the menus are a complete mess
+> right now. We've cleared up the Mail & Data section recently and that was extremely worthwhile ^,==,^"
+
+And, during the same session: "And have the new menus/dialogs visually striking like the rest of our UIs in-game, please ^ ^".
+
+## The rare station today, step by step [C]
+
+1. **It comes on the air** (`RareStations.Start`, `src/PhobosRadio/Services/RareStations.cs:82-101`): about once a season, on a random
+   surface tile at least 34 tiles away, for 6 to 12 hours. A ship at sea, an expedition on the ice, or otherwise a lone outpost.
+2. **The letter** (`PhobosRadio_Logbook.xml:68-69`) gives the callsign, the kind and the area, and says "An HF station may call it while a
+   band is open to it". Its look target is the bare tile. **No world object is made**, so the jump shows an empty tile (the owner's
+   screenshot: a Scarlands mountain tile, 275 tiles away, "Features in this tile" empty). The design said it would be "shown on the world
+   map" ([QSL cards in play, part 4](radio-qsl-in-play.md#4-rare-stations-and-listener-cards)); that part was never built.
+3. **The only way to work it** is a button on a station with an HF band of its own (`CompRadio.cs:299-307`), which in practice means only
+   the HF station. **Nothing points to that button**: not the letter, not the colonist's Radio calls menu (`UI/HandheldCalls.cs`), not
+   the station's right-click menu (`CompRadio.cs:324-349`).
+4. **The button is instant** (`RareStations.Work`, `:120-152`): no colonist goes to the desk. If no band is open it refuses with
+   "{CALL} cannot be heard now: no band is open to it from here. Try another hour, or a higher antenna", **without saying which band, or
+   when one opens**. A faction call already says "no band is open to them now; one should open in about {TIME}"
+   (`FactionCallText.cs:57`, from `SkyOpeningRule`).
+5. **Three ways for one kind of activity**: a rare station is a station button; a DX expedition and a contest are desk jobs on the
+   right-click menu that keep trying every half hour, and are on the Radio calls menu too. The DX expedition's letter says "right-click an
+   HF station with a colonist"; the rare station's says nothing of the kind.
+
+So even a player who reads every word, as the owner did, has no path from the letter to the button.
+
+## Every way into the radio today [C]
+
+| Place | How a player reaches it | What it offers | What is wrong |
+| --- | --- | --- | --- |
+| **Radio calls** | A colonist with a hand-held: their button | Faction calls, ships, go on the air, contest, DX expedition, SSTV pictures; greyed lines for factions out of reach (`HandheldCalls.Options`) | 20 to 27 lines of 100+ characters, wrapped at the game's 300-unit width; no grouping; greyed lines spill into a second column; no rare station |
+| **The station's right-click** | A colonist selected, right-click a station | The same calls as desk jobs, plus a bounce, a lesson, a masterwork, a tape and a code book | Different contents from Radio calls, with no "(through ...)"; mixed with the game's own lines for that cell |
+| **The station's buttons** | Select a station | Net (opens the Net tab), Scope, Standing orders, Mail and data, Joint research, Sky map, Telescope, and **Call {CALL}** for a rare station | Up to nine buttons in a fixed order; the one that matters for a few hours sits last, with nothing saying it is there |
+| **Radio: {outcome}** | A colonist with a hand-held | The link sheet | Fine as it is |
+| **Radio log tab** | Select a station | The logbook, settlements in reach (a click moves the camera), the QSL album, pictures | Starts no call; lists places in reach but cannot call them |
+| **HF bands tab** | Select an HF station | How far each band reaches, the day's openings, beacons | Answers "is a band open" but not "to the rare station" |
+| **QSL album** | The Log tab's **Open the album** | Cards, with the shared search, order and filter bar | Fine as it is |
+| **Letters** | The letter stack | Rare station, DX expedition, contest, ships | Only the DX letter names what to press |
+| **Call a faction** (vehicles) | A vehicle with a radio | Faction calls from the vehicle | A third copy of the faction call list |
+| **Call aid...** | A titled colonist | The game's Royalty permits | Not ours; sits among the radio buttons |
+
+## What is wrong, in short [C]
+
+1. **Found nowhere**: what is on the air for a few hours (rare station, DX expedition, contest, ships overhead) lives in four places,
+   and the rare station in a place nothing names.
+2. **Two menus with different contents**: the colonist's Radio calls and the station's right-click overlap but differ.
+3. **Lines too long to read**: "Call Hinistia at Logistic-17, their main station, 5,345 km away, on HF (10 m) with the Yagi beam by
+   Morse: A workable line". The game wraps each line at 300 units, so the menu runs off the screen.
+4. **No order a player can follow**: friendly and hostile calls are mixed, "(hostile)" is the last word of a long line, and SSTV repeats
+   places already listed as calls.
+5. **A line can contradict itself**: "on HF (10 m) with the Yagi beam ... (through the radio terminal)". The route words come from the
+   best link across the whole map (`FactionDoctors.CallEnds`), while "(through ...)" names the station that carries the call's channel
+   (`RadioRoutes.Carriers`, `RadioRoutes.cs:157-174`). The terminal has no HF and no Yagi. **This is a fault, not only a wording**: the
+   two halves of one line describe two different stations.
+6. **Words for engineers in Plain mode**: a satellite's name ("DO-2") and "a marginal line" show at every display depth.
+7. **Refusals that do not help**: "no band is open, try another hour" with no hour.
+
+## Principles [A]
+
+Carried over from the Mail and data clean-up ([its record](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Net
+tab's new look ([its record](radio-visuals.md#the-net-tabs-new-look-3-dec-2026)):
+
+- **One place per task**, and every letter says what to press and where.
+- **The reason comes first** for anything out of reach, in Plain words at every depth; the kit that would help is named (a relay, an
+  antenna, Morse), as the radio's rule says: kit before a setting.
+- **Short lines, detail in the tooltip**: who, how far, how good. The route and the figures go in the tooltip and the window.
+- **Text is never only in colour**: every grade has its word beside its colour.
+- **Nothing hidden unnoticed**: a folded group says how many it holds.
+- **One way for one kind of activity**: chasing a far station works the same for a rare station, a DX expedition and a contest.
+- **The game's own patterns** (the C# rules): "..." opens a second menu, as the game's own menus do; windows use the game's widgets.
+
+## The owner's cards (5 Dec 2026)
+
+(R) marks the agent's pick.
+
+| Question | The owner's answer | Other options offered |
+| --- | --- | --- |
+| How wide should the record go? | **Every radio menu** (R): the rare station first, then Radio calls, the station's right-click, the station's buttons and the radio letters, in one audit | Rare station and Radio calls only, the rest in a later record; the rare station only |
+| What shape for the Radio calls menu? | **A short menu and a window** (R): the menu keeps a few short lines (Call a faction..., On the air now..., Send a picture..., Go on the air), each "..." opening a second short menu; a Radio calls window like Mail and data (map, list, the shared search, order and filter bar, reasons first) does the heavy work | A window only, with no menu; tidy the one menu only (short lines, route in a tooltip, friendly then hostile, out of reach folded into one line), no window |
+| How should a colonist work a rare station? | **Both**: a desk job on both menus that keeps calling while it is on the air until a band opens, *and* the instant button kept for a quick try | Like a DX expedition only (R): one way for every far station; keep the button but say more (the letter names it, the refusal says which band opens next and when) |
+| Should temporary stations get a world marker? | **A timed marker**, with the owner's addition: "maybe they could even work like a quest? If that's fitting/appropriate?" (looked into in MC5) | No marker, and a better letter instead (distance, bearing, what to press) |
+
+## Proposals
+
+Each row answers what it lets the player do, what it stops, how it changes play, what outside it notices, and its cost (the radio's
+rule: performance first). All [A] unless marked.
+
+### Group A: the rare station
+
+**MC1. A rare station on both menus, worked like a DX expedition** (the owner's card: both ways).
+- **The desk job**: "Call the rare station {CALL}" on the colonist's Radio calls and on the station's right-click, from an HF station.
+  A colonist sits at the desk (or calls on the go, as for the expedition) and **keeps calling every half hour while it is on the air**,
+  until a band opens and it answers, or it goes off the air. It reuses the expedition's pattern (`ExpeditionOnTheGo`,
+  `RadioExpeditions.Try`).
+- **The instant button stays**, renamed so it says what it is: "Try {CALL} now ({HOURS} h left)". It moves to the front of the
+  station's buttons while the rare station is on the air.
+- Lets the player: answer the letter without timing the bands by hand. Stops: nothing. Changes play: a colonist is tied to the desk
+  while calling, as for an expedition; the card goes to the colonist who made the contact. Outside: no other mod reads it.
+- Cost: one try every half hour while a colonist is calling, as the expedition already does.
+
+**MC2. The letter says what to press.** For example: "QFN5OU/P, a lone outpost in the Quafunberon Rainforest area, 9,300 km away, is
+on the air for about 8 hours. **To call it: a colonist's Radio calls, or right-click an HF station with a colonist.** 15 m is open to it
+now." Or, when none is open: "No band is open to it now; 20 m should open in about 3 hours." It names the HF station if the colony has
+none ("needs an HF station"). The same rule for every radio letter: DX expedition, contest, ships (MC14).
+- Cost: one forecast look when the letter is sent (`SkyOpeningRule`, a table look-up a band).
+
+**MC3. A refusal names the next opening**: "No band is open to QFN5OU/P now; 20 m should open in about 3 hours. It is on the air for 5
+more hours." If none opens before it goes off the air, it says so: "No band opens to it before it goes off the air." Reuses
+`SkyOpeningRule`, which already serves faction calls and the HF bands tab. Cost: on click only.
+
+**MC4. A timed marker on the world map.** The rare station (and the DX expedition, which has the same fault:
+`RadioExpeditions.cs:115-126` points at a bare tile) gets a marker at its tile, gone when it goes off the air. Its inspect text gives the
+callsign, its kind, the hours left, the band open to it now, or when the next one opens. A click on it offers the same "Call" as the
+menus. It can follow `WorldObject_PhobosMeeting` (`Services/WorldMeetings.cs:305-345`), a timed place marker we already have, and draw an
+arc from home while the calls window is open (`WorldArcs`).
+- Lets the player: "Jump to location" now lands on something that says what it is. Outside: a world object of ours is in the save while
+  it is on the air. **Removing the mod while one is up is the same risk our meetings already carry**, and the README's removal note
+  already covers world objects. To report honestly, not a reason to drop it.
+- Cost: one world object per event, a few a year; its inspect text is built only while it is selected.
+- Art: the marker's sprite appears in the game world, so it is **paid art, on the owner's go** (`assets/AGENTS.md`). A ship, an ice
+  camp and an outpost, or one radio-mast marker with the kind as a small badge [A].
+
+**MC5. As a quest?** (the owner's suggestion). Read in the game's code [G]:
+- A quest can be made from code with only the game's own parts. `QuestScriptDef` has `autoAccept`, `expireDaysRange`,
+  `sendAvailableLetter` and `defaultHidden` (`full:all.cs:356126-356160`). `Quest` has `initiallyAccepted`, `hiddenInUI` and
+  `acceptanceExpireTick` (`:363143-363157`). `QuestUtility.GenerateQuestAndMakeAvailable` adds a generated quest (`:377798`).
+- The game's delay part, `QuestPart_Delay` (`:364086-364273`), already has every piece this needs:
+  - `expiryInfoPart`: the countdown in the Quests tab.
+  - `alertLabel`, `alertExplanation` and `alertCulprits`: an alert in the right-hand column with the time left, which a click jumps to.
+  - `ticksLeftAlertCritical`: the alert turns urgent near the end.
+  - `inspectString` with `inspectStringTargets`: a line on a chosen thing's inspect pane, for example the HF station's own "QFN5OU/P is
+    on the air for 5 more hours".
+
+**Why it fits** [A]:
+- It is the game's own system, which our rules prefer ("vanilla precedence").
+- The Quests tab becomes a free "what is on the air now" list, with timers, jump-to and a reward line (the rare card).
+- The alert is exactly the reminder the owner was missing.
+- A quest's look target can be MC4's marker.
+
+**What counts against it** [A]:
+- A quest letter and accept or decline would be heavier than a radio sighting. Auto-accepted, it needs neither: the letter becomes the
+  quest's own, and nothing has to be accepted.
+- Many quests from many mods can crowd the tab. A rare station is a few a year and a DX expedition a few more, so this is small.
+- What is saved: a quest made only of the game's own parts, ended by our service (success when worked, ended when it goes off the air),
+  saves no class of ours. Its `QuestScriptDef` is ours. What the game does on load with a quest whose root Def is missing is
+  **[unverified]**: to read in the game's code before building, and report in the README's removal note either way.
+- Contests have no place on the map; they could still be a quest with no look target, or stay as they are.
+
+**Lean [A]: yes, for the rare station and the DX expedition**: an auto-accepted quest built from the game's own parts, with MC4's marker
+as its target and the delay part's alert as its reminder. Contests stay as they are for now. **Open for the owner**
+(`config/decisions.json`, `radio-rare-station-as-quest`).
+
+### Group B: one place for what is on the air
+
+**MC6. "On the air now".** Everything that comes and goes (rare station, DX expedition, contest, ships overhead) in one list, with time
+left and how the bands stand. It appears in three places that read the same service:
+- A line on the short menu: "On the air now... (2)", greyed with "nothing on the air now" when empty.
+- The top strip of the calls window (MC8).
+- The Quests tab, if MC5 is chosen.
+
+It needs no new state: each source already knows what is on the air (`RareStations.OnAir`, `RadioExpeditions`, `RadioContests`,
+`OrbitShips`). Cost: read on click or while the window is open.
+
+### Group C: the call menus (the owner's card: a short menu and a window)
+
+**MC7. The short menu.** **Radio calls** opens a few lines, each with its own icon, each "..." opening a second short menu, as the
+game's own menus do:
+
+| Line | Opens |
+| --- | --- |
+| Call a faction... ({N} in reach) | The faction calls, grouped as MC10 |
+| On the air now... ({N}) | MC6 |
+| Hail a ship... ({N}) | Ships overhead (only while one is) |
+| Send a picture... | SSTV, each place once |
+| Go on the air for the colony | Starts it (one line, no second menu) |
+| Open the calls window | MC8 |
+
+- **The station's right-click** gets the same top lines, plus what only the desk can do under one more line, "At the desk..." (a
+  bounce, a lesson, a masterwork, a tape, a code book). The two menus then differ only by that line and by "(through ...)". A vehicle's
+  "Call a faction" uses the same second menu, so there is one list and not three.
+- **With Float Sub-Menus active** (an optional tie-in, by name, never a dependency): the "..." lines may open as true side menus. Without
+  it, a second menu opens in place. [unverified] whether its interface can be used without referencing its assembly; to check before
+  building, and drop the tie-in if not.
+- Stops: a menu that runs off the screen. Changes play: one more click to reach a faction call; the window is there for a long look.
+- Cost: built on click, as today; the faction search runs only when "Call a faction..." is opened, not for the first menu (cheaper than
+  today, which builds every line at once).
+
+**MC8. The Radio calls window.** Like Mail and data: one window, with the world map, a list with the shared search, order and filter
+bar, and reasons first. Its look is in [Look](#look) below. A row's actions are on the row: **Call**, **Picture**, **Hail**.
+- Stops: nothing; the menus stay. Cost: nothing while shut; open, its rows are put together again after the net's own recompute (about
+  once a second), as the Net tab's are (`NetRoster`), and only the rows in view are drawn.
+
+**MC9. Short lines, detail in the tooltip.** A faction line reads "Hinistia, Logistic-17: 5,345 km, workable". Its tooltip holds the band,
+the antenna, the mode, relays or satellites, the station carrying it, and at Operator and Engineer the figures. The colours stay, but the
+word is always there.
+
+**MC10. An order a player can follow.** Within "Call a faction...", three groups in a fixed order: **in reach**, then **hostile, in
+reach** (the word "Hostile" first, in its colour), then one folded line **"Out of reach ({N})..."**, whose own menu lists each with
+**its reason first** and the kit that would help. Within a group: the better line first, then the name; never the margin, as in the
+Net tab, so rows do not change places under the pointer. This ends the greyed second column.
+
+**MC11. One route per line** (a fault to fix, not a choice). The route words and "(through ...)" come from the same route: the one that
+will carry the call. Where the best link is from another station than the one with a free channel, the line says the station that will
+actually be used, and the tooltip names the better one with the reason it is not used ("the HF station is busy"). The fix belongs in
+`FactionCallText` and `RadioRoutes`, read together.
+
+**MC12. Plain words in Plain mode.** "by satellite" instead of a satellite's name; outcome words a newcomer reads at once [A]:
+"clear", "good", "workable", "faint, may drop". The display modes already change only what the UI shows (the radio's rule), so Operator
+and Engineer keep the names and figures. To be checked against the words checker's list before building (`external/phobos-modkit/rules/words.md`).
+
+**MC13. SSTV once.** "Send a picture..." lists each place once (the radio friend first), saying "(as data, about 6 minutes)" only where
+it goes as data. In the window it is the **Picture** action on a place's row, not a second list.
+
+### Group D: letters, buttons and the guide
+
+**MC14. Every radio letter says what to press and where.** Audit every radio letter (the rare station, DX expedition and contest
+first) for the button, the menu line and the building it needs, in the same words the menu uses. A
+check could hold this later (a letter key that names no button), but that is not proposed yet.
+
+**MC15. The station's buttons in a fixed order of use**: what is on the air for a few hours first while it lasts (the rare station's
+"Try {CALL} now"), then Mail and data, then the windows, then Standing orders. Nothing removed.
+
+**MC16. The guide.** In the same change as each slice: `docs/player-guide/radio-log.md` ("Chasing far stations", whose table today says
+the rare station is a **Call** button while the others are right-click) and `docs/player-guide/radio-hf.md` gain a short "How to work a
+rare station" box: the letter, the menu line, the band, the marker. The player guide is the players' front door (the docs rules).
+
+## Look
+
+The owner: "have the new menus/dialogs visually striking like the rest of our UIs in-game" [O]. **The calls window belongs to the family
+of the Net tab, the HF bands board, the Mail and data window and the QSL album, not to plain lists** [A]:
+
+```mermaid
+flowchart TB
+    subgraph W["Radio calls (window)"]
+        direction TB
+        P["Front panel (StationPanel): callsign, on-air lamp, the hour,<br/>nine band pips in their HF colours, lit when open"]
+        subgraph M["Middle"]
+            direction LR
+            MAP["World map: home, an arc to each place in reach,<br/>coloured and labelled by how good the line is (WorldArcs);<br/>the rare station's marker with its countdown"]
+            AIR["On the air now: small QSL-card tiles<br/>callsign large, kind, time left as a bar,<br/>band pips, a Call button"]
+        end
+        BAR["The shared bar: search, order, Filter, tags"]
+        LIST["Three lists, as in the Net tab:<br/>In reach / Hostile, in reach / Out of reach, the reason first"]
+        FOOT["Who calls: the colonist's portrait; at the desk or on the go"]
+    end
+    P --> M --> BAR --> LIST --> FOOT
+```
+
+*The calls window, zones top to bottom (a sketch, not a mock-up).*
+
+- **The front panel** is the shared one (`StationPanel`), as on the Log, Net, Waterfall and HF bands tabs: callsign, the on-air lamp,
+  and the bands as nine pips in their own colours (`HfRose.ColorOf`), lit when open, outlined when only Morse gets through, dark when
+  shut, with the word in the tooltip.
+- **The map** is the Mail and data window's: home, and an arc to each place in reach coloured by outcome (`WorldArcs`). The rare station
+  and the DX expedition show with their marker and a ring that shrinks as time runs out. Hovering a row lights its arc.
+- **On the air now** is a row of tiles drawn as small QSL cards (`QslCardArt`'s look): the callsign large, its kind, the time left as a
+  bar, the band pips, and a **Call** button. An empty row says "Nothing on the air now; the HF bands tab shows what is open".
+- **A row**: the faction's own icon and colour, the place, the distance, the outcome as a pill (word and colour), small route icons
+  (antenna, relay, satellite, microwave), and the actions on the right. Out of reach, **the reason comes first**, with the kit that
+  would help.
+- **The short menus** carry an icon on every line (the C# rules: every new button gets its own icon in the same change).
+- **Art needed**, listed for the art queue:
+  - Icons, made locally: Call a faction, On the air now, Hail a ship, Send a picture (the SSTV icon may serve: check `art-audit.py`),
+    Out of reach, At the desk, the window's button, and the route icons.
+  - The world marker (MC4), paid, on the owner's go.
+- **Cost**: the window costs nothing while shut. Open, its page is put together again after the net's recompute, about once a second,
+  as the Net tab's is; only rows in view are drawn; the map's arcs are the ones `WorldArcs` already draws.
+
+## Repeaters and relays
+
+The "Out of reach" group (MC10) names the kit that would bring a place into reach, **a repeater, relay or antenna first, before any
+setting** (the radio's rule of 28 Nov 2026). It needs nothing new of the relays: it reads the reasons the faction call search already
+gives (`FactionCallText.Unreached`), which already include relays and satellites. Cross-linked from
+[radio advice and relays](radio-advice-and-relays.md#relays).
+
+## Order of building [A]
+
+To be picked by the owner (`config/decisions.json`, `radio-menus-clear-first-slice`):
+1. **The rare station** (MC1 to MC5): the owner's own problem, and the smallest.
+2. **The short menus** (MC7, MC9 to MC13), with MC11's fault fixed first.
+3. **The window and On the air now** (MC6, MC8), with its icons.
+4. **Letters, buttons** (MC14, MC15).
+
+The guide (MC16) is updated with each slice.
+
+## Who chose what
+
+- **[O]**: the record's scope (every radio menu); a short menu and a window; both ways of working a rare station; a timed marker, and
+  the quest idea; that the new menus and windows look striking like the rest of our UIs.
+- **[A]**:
+  - Every proposal's detail.
+  - The lean for the quest (MC5).
+  - The outcome words (MC12).
+  - The window's layout.
+  - The order of building.
+  - The Float Sub-Menus tie-in (MC7).
+
+## Sources
+
+- **The game's code** [G], RimWorld 1.7 by Ludeon Studios, decompiled for research (`.local/decompiled/full/all.cs`, never committed):
+  - `Verse.FloatMenu` sorts by priority, with a greyed option lowest; columns start at 90% of the screen's height; lines are at most
+    300 units wide.
+  - `RimWorld.QuestPart_Delay`, `Quest`, `QuestScriptDef` and `QuestUtility`, as cited in MC5.
+- **Float Sub-Menus** (kathanon) and **Searchable Menus**, other authors' mods in the owner's list (`docs/development/owner-mod-list.md`).
+  Only that list was read for this record; nothing of theirs is used.
+- **Our code** [C], as cited in each section.
