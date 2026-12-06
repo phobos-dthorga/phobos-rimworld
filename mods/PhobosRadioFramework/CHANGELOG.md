@@ -62,6 +62,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.239.0] - 2026-12-06 - Draft
+
+The satellite planner says what each place needs, and tries a satellite before it is built. Not yet tested in game (row 1960). No setting is new. The design is docs/development/satellite-planner.md (SPL6, SPL8).
+
+### Added
+
+- **Needs in the satellite planner** (SPL6, slice 16 of the 6 Dec 2026 round): each settlement and far ground station, with the hours a day it can talk and send data through your satellites and the longest gap in each. **Planned places**, picked on the world map and marked there, say what a place you mean to settle or reach will need; they are kept in the save.
+- **Try a satellite** (SPL8): pick a kind, a silo, a heading and a launch time, by buttons or the arrow keys. It is drawn pale on the world map and on the cover strips, by the same orbit rules as a real one, with what it would add to each place. Nothing is launched, and it is gone when the planner closes.
+
+### For modders
+
+- **SatelliteSky.TrackFor** works out any orbit's way across a tile's sky; SatelliteSky.Track now goes through it, with the same figures.
+
 ## [0.238.0] - 2026-12-06 - Draft
 
 A satellite planner: tracks and footprints on the world map, cover over a day, and when each battery wears. Not yet tested in game (row 1959). No setting is new. Needs D'thorga Framework 0.484.0. The design is docs/development/satellite-planner.md (SPL5, SPL7, SPL10).

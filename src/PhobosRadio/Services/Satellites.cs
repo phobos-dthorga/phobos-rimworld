@@ -349,8 +349,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     internal long LaunchedTick => launchedTick;
     /// <summary>When the planet began turning under it, as its own clock counts (ticks since its launch).</summary>
     internal double TurnFrom => turnFromTick - launchedTick;
-    static Vec3 ToVec(Vector3 a) => new(a.x, a.y, a.z);
-    static Vector3 ToUnity(Vec3 a) => new((float)a.X, (float)a.Y, (float)a.Z);
+    internal static Vec3 ToVec(Vector3 a) => new(a.x, a.y, a.z);
+    internal static Vector3 ToUnity(Vec3 a) => new((float)a.X, (float)a.Y, (float)a.Z);
 }
 
 /// <summary>Every satellite of the player's offers its relay (Radio 0.101.0).</summary>

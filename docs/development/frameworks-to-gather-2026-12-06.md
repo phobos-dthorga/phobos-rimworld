@@ -182,7 +182,7 @@ here, 6 Dec 2026, "for other sessions to follow"). The order is the agent's lean
 | 13 | Our own SAMs honour countermeasures | ACM14 | [aircraft countermeasures](aircraft-countermeasures.md) | 9, 12 | new setting (on) | Framework 0.483.0, Radio 0.237.0 (6 Dec 2026), test row 1958 |
 | 14 | Barrage and band jammers, the console's first form, the allies' setting | JAM1, JAM2, JAM12 | [radio jammers](radio-jammers.md) | 9; GAT11 with it | art; perf | Not built (6 Dec 2026): its buildings need paid art, never stand-ins; the art list and cost (about US$0.55) are in the record, with the decision card `jammer-art` |
 | 15 | The planner's globe, cover over a day, fleet health | SPL5, SPL7, SPL10 | [satellite planner](satellite-planner.md) | 2, 6; GAT11 with it | perf | Radio 0.238.0, Framework 0.484.0 (6 Dec 2026), test row 1959; the time strip joined the kit, the other picture pieces move with slice 14; perf recording owed, before and after |
-| 16 | The needs board, a trial satellite | SPL6, SPL8 | [satellite planner](satellite-planner.md) | 15 | — | |
+| 16 | The needs board, a trial satellite | SPL6, SPL8 | [satellite planner](satellite-planner.md) | 15 | — | Radio 0.239.0 (6 Dec 2026), test row 1960; towns, aircraft and the telescope as needs owed |
 | 17 | Launch windows, saved plans, choosing the heading, geostationary slots | SPL9, SPL11 to SPL13 | [satellite planner](satellite-planner.md) | 16 | — | |
 | 18 | Places inside a band, the pirate's own band, the spot jammer | JAM8, JAM9, JAM3 | [radio jammers](radio-jammers.md) | 14 | changes how jamming is shared out | |
 | 19 | The follower jammer | JAM4 | [radio jammers](radio-jammers.md) | 18, and direction finding (EW12 in [electronic warfare](electronic-warfare.md), not built) | — | |

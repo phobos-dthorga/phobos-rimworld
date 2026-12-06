@@ -68,15 +68,24 @@ public static class SatelliteSky
         if (!tile.Valid || !WorldPlaces.OnSurface(tile)) return null;
         return tracks.Get((satellite, tile, Satellites.LapTicks), static key =>
         {
-            var rules = RadioRulesDef.Current;
-            double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
-            Vector3 c = Find.WorldGrid.GetTileCenter(key.Tile).normalized;
             WorldObject_PhobosSatellite satellite = key.Satellite;
-            return satellite.Geostationary
-                ? SkyTrack.Fixed(Vector3.Angle(c, satellite.Direction) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, satellite.HeightMetres, mask)
-                : SkyTrack.Circling(new Vec3(c.x, c.y, c.z), satellite.U, satellite.V, key.Lap, rules.orbitPlanetRadiusMetres, satellite.HeightMetres, mask,
-                    GenDate.TicksPerDay, satellite.TurnFrom);
+            return TrackFor(key.Tile, satellite.Geostationary, satellite.Direction, satellite.U, satellite.V, satellite.HeightMetres, satellite.TurnFrom, key.Lap);
         });
+    }
+
+    /// <summary>
+    /// The way across a tile's sky of an orbit (Radio 0.239.0, moved out of <see cref="Track"/> for the planner's trial satellite, SPL8, so a real
+    /// and a planned satellite are one sum): a geostationary one at a fixed angle from the point beneath it, a circling one by its plane over the
+    /// turning ground, turning from <paramref name="turnFrom"/> ticks after its launch. Null when it never stands high enough there.
+    /// </summary>
+    public static SkyTrack? TrackFor(PlanetTile tile, bool geostationary, Vector3 fixedDirection, Vec3 u, Vec3 v, double heightMetres, double turnFrom, int lap)
+    {
+        var rules = RadioRulesDef.Current;
+        double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
+        Vector3 c = Find.WorldGrid.GetTileCenter(tile).normalized;
+        return geostationary
+            ? SkyTrack.Fixed(Vector3.Angle(c, fixedDirection) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, heightMetres, mask)
+            : SkyTrack.Circling(new Vec3(c.x, c.y, c.z), u, v, lap, rules.orbitPlanetRadiusMetres, heightMetres, mask, GenDate.TicksPerDay, turnFrom);
     }
 
     /// <summary>What it can carry over a home, by the home's best powered antenna with that station's channels all free (Radio 0.150.0); null when it never

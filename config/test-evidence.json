@@ -154,6 +154,11 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1960": {"parts": {
+      "Needs lists your settlements": ["radio.satellite-needs"],
+      "The planned place is marked": ["radio.satellite-planned-place"],
+      "The trial satellite is drawn pale": ["radio.satellite-trial"]
+    }},
     "1959": {"parts": {
       "Press **Planner**": ["radio.satellite-planner"],
       "draws each moving satellite's track": ["radio.satellite-planner-globe"],

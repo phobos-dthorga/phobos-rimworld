@@ -76,6 +76,10 @@
   <PhobosSatPlan_View_globeTip>Each satellite's track and footprint, drawn on the world map while this view is open.</PhobosSatPlan_View_globeTip>
   <PhobosSatPlan_View_cover>Cover over a day</PhobosSatPlan_View_cover>
   <PhobosSatPlan_View_coverTip>For each home and ground station, when each satellite is up over the next day, and the gaps.</PhobosSatPlan_View_coverTip>
+  <PhobosSatPlan_View_needs>Needs</PhobosSatPlan_View_needs>
+  <PhobosSatPlan_View_needsTip>What each of your places gets from your satellites over the next day, and places you plan to need them.</PhobosSatPlan_View_needsTip>
+  <PhobosSatPlan_View_trial>Try a satellite</PhobosSatPlan_View_trial>
+  <PhobosSatPlan_View_trialTip>Try a satellite before building it: its kind, silo, heading and launch time, its track on the world map, and what it would add.</PhobosSatPlan_View_trialTip>
   <PhobosSatPlan_View_fleet>Fleet</PhobosSatPlan_View_fleet>
   <PhobosSatPlan_View_fleetTip>Each satellite's battery, when it will be worn, and which to replace first.</PhobosSatPlan_View_fleetTip>
   <PhobosSatPlan_None>No satellite is in orbit yet. Launch one from a launch silo.</PhobosSatPlan_None>
@@ -91,6 +95,29 @@
   <PhobosSatPlan_HoursOn>+{HOURS} h</PhobosSatPlan_HoursOn>
   <PhobosSatPlan_CoverSum>{HOURS} h of 24 covered; longest gap {GAP} h</PhobosSatPlan_CoverSum>
   <PhobosSatPlan_CoverNever>No satellite passes here</PhobosSatPlan_CoverNever>
+  <!-- Radio 0.239.0 (SPL6, SPL8). -->
+  <PhobosSatPlan_NeedsNote>Over the next day: talk through satellites that relay calls, and mail and data through those that carry it. A far ground station needs data only. Add a place you plan to settle or reach, and say what it will need.</PhobosSatPlan_NeedsNote>
+  <PhobosSatPlan_AddPlace>Add a planned place</PhobosSatPlan_AddPlace>
+  <PhobosSatPlan_PlannedLabel>Planned place {NUMBER}</PhobosSatPlan_PlannedLabel>
+  <PhobosSatPlan_RemovePlace>Remove</PhobosSatPlan_RemovePlace>
+  <PhobosSatPlan_NeedVoice>Talk: {HOURS} h a day, longest gap {GAP} h</PhobosSatPlan_NeedVoice>
+  <PhobosSatPlan_NeedData>Data: {HOURS} h a day, longest gap {GAP} h</PhobosSatPlan_NeedData>
+  <PhobosSatPlan_NeedVoiceShort>Talk</PhobosSatPlan_NeedVoiceShort>
+  <PhobosSatPlan_NeedDataShort>Data</PhobosSatPlan_NeedDataShort>
+  <PhobosSatPlan_NeedWithTrial>With the trial satellite: {HOURS} h</PhobosSatPlan_NeedWithTrial>
+  <PhobosSatPlan_TrialNote>A satellite tried here is drawn pale on the world map and on the cover strips, from its launch. Change its kind, silo, heading (left and right arrows) and launch time (up and down arrows) and watch what it adds. It is gone when the planner closes.</PhobosSatPlan_TrialNote>
+  <PhobosSatPlan_TrialNoSilo>Build a launch silo to try a satellite from it.</PhobosSatPlan_TrialNoSilo>
+  <PhobosSatPlan_TrialStart>Try a satellite</PhobosSatPlan_TrialStart>
+  <PhobosSatPlan_TrialSilo>From the silo at {PLACE}</PhobosSatPlan_TrialSilo>
+  <PhobosSatPlan_TrialClear>Clear</PhobosSatPlan_TrialClear>
+  <PhobosSatPlan_TrialHeading>Heading {DEGREES} degrees</PhobosSatPlan_TrialHeading>
+  <PhobosSatPlan_TrialLaunchNow>Launch now</PhobosSatPlan_TrialLaunchNow>
+  <PhobosSatPlan_TrialLaunchIn>Launch in {HOURS} h</PhobosSatPlan_TrialLaunchIn>
+  <PhobosSatPlan_TrialAdds>What it adds over the next day, place by place:</PhobosSatPlan_TrialAdds>
+  <PhobosSatPlan_TrialAddsVoice>talk +{HOURS} h</PhobosSatPlan_TrialAddsVoice>
+  <PhobosSatPlan_TrialAddsData>data +{HOURS} h</PhobosSatPlan_TrialAddsData>
+  <PhobosSatPlan_TrialShort>trial</PhobosSatPlan_TrialShort>
+  <PhobosSatPlan_CoverWithTrial>With the trial satellite: {HOURS} h of 24, longest gap {GAP} h</PhobosSatPlan_CoverWithTrial>
   <PhobosSatPlan_FleetNote>Soonest worn first. A worn battery goes silent in the planet's shadow, and may fail at any time after that.</PhobosSatPlan_FleetNote>
   <PhobosSatPlan_FleetDead>Dead: replace it.</PhobosSatPlan_FleetDead>
   <PhobosSatPlan_FleetNoAge>Batteries do not wear (the Satellites age setting is off).</PhobosSatPlan_FleetNoAge>

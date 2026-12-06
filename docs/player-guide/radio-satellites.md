@@ -28,6 +28,10 @@
   heard), coloured by what it carries.
 - **Cover over a day**: for each home and ground station, when each satellite is up over the next 24 hours, all of them together on top,
   **the gaps in red**, and the longest gap.
+- **Needs**: what each settlement and ground station gets over the next day, talk and data apart, with the longest gaps. **Add a
+  planned place** on the world map for somewhere you mean to settle or reach, and tick what it will need.
+- **Try a satellite**: pick a kind, a silo, a heading and a launch time (the arrow keys work too). It is drawn pale on the world map and
+  the cover strips, with what it would add to each place. **Nothing is launched**; it is gone when the planner closes.
 - **Fleet**: each battery, **the day it will be worn**, and how long it may last after that (an average). The soonest to wear is first:
   **launch its replacement before then.**
 
