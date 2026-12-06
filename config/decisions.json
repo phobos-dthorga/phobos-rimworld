@@ -23,27 +23,6 @@
             "asked": "2026-12-06"
         },
         {
-            "id": "carried-radar-starts",
-            "question": "An aircraft's radar: on or on standby when it is first fitted, or when a save first loads with it?",
-            "context": "Slice 11 (RMV8) made the nose radar's power a switch. On standby it sees nothing, so its help with aim in rain, fog and snow needs it on; on, it draws 20 A, wears its mount and can be heard by enemy radar sites.",
-            "options": [
-                {
-                    "id": "standby",
-                    "label": "Standby, as built",
-                    "detail": "Nobody is heard or worn without choosing; a Harrier in a save loses the aim help until its radar is switched on"
-                },
-                {
-                    "id": "on",
-                    "label": "On",
-                    "detail": "The aim help carries on as before; the radar draws, wears and can be heard until switched off"
-                }
-            ],
-            "lean": "standby",
-            "why": "Your words were that running a radar should cost; starting on would spend that cost on players who never chose it",
-            "from": "docs/development/radar-on-the-move.md",
-            "asked": "2026-12-06"
-        },
-        {
             "id": "jammer-art",
             "question": "Buy the paid art for the jammers (slice 14): the barrage jammer, the band jammer and the console?",
             "context": "Slice 14 builds the barrage and band jammer buildings and their console (JAM1, JAM2, JAM12 in docs/development/radio-jammers.md). They stand in the game world, so their pictures are paid, and nothing ships with stand-in art. Five pictures (the console has three facings), two tries each, about US$0.55, at most US$1.50. Slices 18 and 20 (spot jammer, protected gap, radar jammer) wait for slice 14.",
