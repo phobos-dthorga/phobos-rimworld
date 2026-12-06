@@ -1,7 +1,8 @@
 # Radio from a home in orbit (6 Dec 2026)
 
-**Status (6 Dec 2026):** design, nothing built. The owner chose by card what to build (OH1 to OH9, all of them) and how; the
-order of slices below is the agent's, for the owner to revise. Each slice is built on the owner's word, as Phase 3's are.
+**Status (6 Dec 2026):** **slice 1 (OH1, OH2) is built** in Radio Framework 0.249.0, not yet tested in game (rows 1981, 1982); OH3 to OH9
+are designed, not built. The owner chose by card what to build (all of them) and how; the order of slices below is the agent's, for the
+owner to revise. Each slice is built on the owner's word (slice 1: "Go ahead with slice 1", 6 Dec 2026).
 
 **Where it came from.** The owner, 6 Dec 2026, with a home in orbit (the gravship Audeamus): "Currently, mail, and likely other
 radio-related things, work from the ground only. How do we rectify this and not only that, make it more realistic as well?" The
@@ -88,12 +89,20 @@ footprint"** (the agent's lean). The options put:
 ## Which checks change
 
 By OH1, the searches that ask **"could this place talk to that one"**: the mail's (`SatelliteMail` homes, `HomeOf`, its towns;
-`MailPlaces`; `WorldPost`; `WorldLetters`; `WorldMeetings`; `RadioCarrier`), the towns' news and prices (`TownNews`, `TownRadios`,
-`TownSavings`, `TownHappenings`, `TownLeads`), the post's people (`PenPalWorker`, `RoadLetters`, `CareWriters`), home reports and
-printing (`HomeReports`, `HomePrinting`), joint research's initiative and net (`JointInitiative`, `JointNet`), propaganda
-(`RadioPropaganda`), the radio log's distance, and the convoy's way home (`ConvoyReachSource`, `HomeReach`, which already take orbital
-homes through the link budget, and need only the list). Each is read before it is changed; a check that turns out to mean
-something else stays.
+`MailPlaces`; `WorldPost`; `WorldLetters`; `WorldMeetings`; `RadioCarrier`; `MailEyes`, by the owner's card 4), the post's people
+(`PenPalWorker`), joint research's net (`JointNet`) and propaganda (`RadioPropaganda`). Each was read before it was changed.
+
+**As built (Radio Framework 0.249.0):**
+- Those use `SpacePath.InView`, and put places nearest first by `SpacePath.Apart` (from the ground beneath an orbital home).
+- **"The nearest town of a faction"** lists drop the layer test and only measure: `RoadLetters`, `PenPalWorker.PlaceOf`, `TownRadios`,
+  `TownSavings`, `TownHappenings`, `CareWriters`, `CodeBooks` and the radio log's distance.
+- **Homes in orbit now count** in `HomeReports`, `HomePrinting` and `JointInitiative`.
+- **HF mail says a home in orbit has none** (`HfMail`): it crosses by the sky.
+- **Left as they were:** `TownNews` (between two towns on the ground) and `TownLeads` (a quest's site). The convoy's way home
+  (`HomeReach`) already took orbital homes through the relay chain; its two same-layer loops in `ConvoyReachSource` are its HF fallbacks
+  (Morse and digital), which stay on the ground with the rest of HF by the sky.
+- **The mail window from orbit** says what a home up there needs (`PhobosRadioMail_FromOrbit`), and never the HF line a ground home
+  gets.
 
 ## What stays on the ground
 

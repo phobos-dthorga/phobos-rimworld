@@ -244,8 +244,8 @@ public static class JointNet
 
         int all = Math.Max(1, Rules.jointNetMostTowns), tries = Math.Max(0, Rules.jointNetTried);
         Try(JointResearch.Partners.Select(partner => partner.town).OfType<Settlement>().Where(Speaks).ToList(), all);
-        List<Settlement> others = Find.WorldObjects.Settlements.Where(town => !tried.Contains(town) && !reached.ContainsKey(town) && Speaks(town) && WorldPlaces.SameLayer(home.Tile, town.Tile))
-            .OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).ToList();
+        List<Settlement> others = Find.WorldObjects.Settlements.Where(town => !tried.Contains(town) && !reached.ContainsKey(town) && Speaks(town) && SpacePath.InView(home.Tile, town.Tile))
+            .OrderBy(town => SpacePath.Apart(home.Tile, town.Tile)).ToList();
         others = others.Take(tries / 3).Concat(others.Skip(tries / 3).InRandomOrder().Take(tries - tries / 3)).InRandomOrder().ToList();
         // Half of the places left go to them, so that it is not the same few every time; and what nobody else takes.
         Try(others, found.Count + (all - found.Count) / 2);

@@ -113,7 +113,9 @@ public static class MailEyes
     static IEnumerable<Settlement> Under(PlanetTile from, PlanetTile to) =>
         Enemies().Where(enemy => Near(enemy, from) || Near(enemy, to));
 
-    static bool Near(Settlement enemy, PlanetTile tile) => tile.Valid && SpacePath.GroundTilesApart(tile, enemy.Tile, RadioRulesDef.Current) <= RadioRulesDef.Current.factionSearchTiles;
+    /// <summary>Near one end: an end in orbit is heard by everyone under its footprint (Radio 0.249.0, the owner's card of 6 Dec 2026; docs/development/radio-from-orbit.md, OH2).</summary>
+    static bool Near(Settlement enemy, PlanetTile tile) => tile.Valid && (SpacePath.InSpace(tile) ? SpacePath.InView(tile, enemy.Tile)
+        : SpacePath.GroundTilesApart(tile, enemy.Tile, RadioRulesDef.Current) <= RadioRulesDef.Current.factionSearchTiles);
 
     static List<RelayNode> NodesOf(WorldObject place) => place switch
     {

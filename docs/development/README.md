@@ -242,7 +242,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Radar on the move](radar-on-the-move.md) (6 Dec 2026): radars carried by vehicles, and every contact clickable on the world map; RMV1 to RMV16. Research.
 - [Radio jammers](radio-jammers.md) (6 Dec 2026): jammer buildings from barrage to a slice of a band, their console; JAM1 to JAM12. Research.
 - [A satellite planner](satellite-planner.md) (6 Dec 2026): the planet turns under orbits; needs, cover, launch windows; SPL1 to SPL13. Research.
-- [Radio from a home in orbit](radio-from-orbit.md) (6 Dec 2026): mail and the rest from orbit, a live ionosphere, a circling home; OH1 to OH9. Design.
+- [Radio from a home in orbit](radio-from-orbit.md) (6 Dec 2026): mail from orbit, live ionosphere, circling home; OH1-OH9. Slice 1 built (0.249.0).
 - [The game running itself](game-runs.md) (6 Dec 2026): start-up checks, text fit, screen pictures and speed, overnight; GR1 to GR8. Design.
 - [Radio on the go](radio-on-the-go.md) (1 Dec 2026): hand-held calls while working, and one route for every call (OG1 to OG11); building in 0.135.0.
 - [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Built: slices 1 to 7, J1-J5.

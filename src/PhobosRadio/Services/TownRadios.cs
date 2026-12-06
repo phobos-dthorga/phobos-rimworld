@@ -408,8 +408,8 @@ public static class TownRadios
         foreach (Settlement? town in LastLetters.WrittenWith) Add(town);
         foreach (Faction faction in RadioFriends.Factions.Concat(RadioSkeds.All.Select(static sked => sked.faction)).OfType<Faction>().Distinct())
             foreach (Map home in Find.Maps.Where(static map => map.IsPlayerHome))
-                foreach (Settlement town in Find.WorldObjects.Settlements.Where(town => town.Faction == faction && WorldPlaces.SameLayer(home.Tile, town.Tile))
-                    .OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).Take(NearestKept)) Add(town);
+                foreach (Settlement town in Find.WorldObjects.Settlements.Where(town => town.Faction == faction)
+                    .OrderBy(town => SpacePath.Apart(home.Tile, town.Tile)).Take(NearestKept)) Add(town);
         return found;
     }
 
@@ -514,10 +514,10 @@ public static class TownRadios
         float best = float.MaxValue;
         foreach (Settlement each in Find.WorldObjects.Settlements)
         {
-            if (each.Faction != faction || !WorldPlaces.SameLayer(home.Tile, each.Tile) || TownKinds.Of(each) == null) continue;
+            if (each.Faction != faction || TownKinds.Of(each) == null) continue;
             int known = towns.TryGetValue(each.ID, out TownRadio? held) && held.past != null ? held.past.Count(static of => of.told) : 0;
             if (held?.past != null && known == held.past.Count && (SettlementRadios.KitOf(each) == null || AllKnown(each))) continue;
-            float far = WorldPlaces.TilesApart(home.Tile, each.Tile) + KnownTiles * known;
+            float far = SpacePath.Apart(home.Tile, each.Tile) + KnownTiles * known;
             if (far >= best) continue;
             best = far;
             town = each;

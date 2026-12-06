@@ -618,8 +618,8 @@ public class WorldLetterChain : WorldLetterWorker
 {
     const int Neighbours = 4;
 
-    static List<Settlement> To(Map home) => Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false } && WorldPlaces.SameLayer(town.Tile, home.Tile) && MailPlaces.Passes(town))
-        .OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).Take(Neighbours).ToList();
+    static List<Settlement> To(Map home) => Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false } && SpacePath.InView(town.Tile, home.Tile) && MailPlaces.Passes(town))
+        .OrderBy(town => SpacePath.Apart(home.Tile, town.Tile)).Take(Neighbours).ToList();
 
     public override IEnumerable<MailAction> Choices(WorldAffair affair, PhobosMessage message, Map home)
     {

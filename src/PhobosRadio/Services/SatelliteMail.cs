@@ -282,7 +282,7 @@ public static class SatelliteMail
         if (home is { HasMap: true }) return home.Map;
         Map? other = null;
         foreach (Map map in Find.Maps)
-            if (map.IsPlayerHome && map.Parent != besides && WorldPlaces.OnSurface(map.Tile) && (other == null || RadioNet.For(map).Stations.Count > 0)) other = map;
+            if (map.IsPlayerHome && map.Parent != besides && (other == null || RadioNet.For(map).Stations.Count > 0)) other = map;
         return other;
     }
 
@@ -372,9 +372,9 @@ public static class SatelliteMail
     /// <summary>Whether a place is a home of the colony's that stands now.</summary>
     public static bool OwnHome(MapParent far) => far is { HasMap: true } && far.Map.IsPlayerHome;
 
-    /// <summary>The colony's other homes on the ground, by name: whether anything can reach them is for <see cref="Refusal"/> to say.</summary>
+    /// <summary>The colony's other homes, on the ground or in orbit (Radio 0.249.0), by name: whether anything can reach them is for <see cref="Refusal"/> to say.</summary>
     public static List<MapParent> Homes(Map home) =>
-        Find.Maps.Where(map => map != home && map.IsPlayerHome && map.Parent != null && WorldPlaces.OnSurface(map.Tile)).Select(map => map.Parent).OrderBy(there => there.Label).ToList();
+        Find.Maps.Where(map => map != home && map.IsPlayerHome && map.Parent != null).Select(map => map.Parent).OrderBy(there => there.Label).ToList();
 
     /// <summary>The kinds that can go to such a place: a town has its own, another home has its own.</summary>
     public static IEnumerable<SatelliteMailDef> KindsFor(MapParent far)
@@ -456,17 +456,21 @@ public static class SatelliteMail
     /// Why a home cannot send anything now, or null. What is asked for is counted by itself (Radio 0.191.0), so that a list of orders leaves room for a letter; a kind that
     /// keeps a limit of its own is not counted at all (Radio 0.222.0, <see cref="SatelliteMailDef.uncounted"/>).
     /// </summary>
-    public static string? HomeRefusal(Map home, bool asking = false) => GroundRefusal(home) ?? (items.Count(item => item.letter == null && item.def is { uncounted: false } def && def.asked == asking && item.HomeMap == home) >= MostUnderWay
+    public static string? HomeRefusal(Map home, bool asking = false) => StationRefusal(home) ?? (items.Count(item => item.letter == null && item.def is { uncounted: false } def && def.asked == asking && item.HomeMap == home) >= MostUnderWay
         ? "PhobosRadioMail_TooMany".Translate(MostUnderWay.Named("MOST")).Resolve() : null);
 
-    /// <summary>Why a home cannot send anything at all, however little is under way, or null.</summary>
-    static string? GroundRefusal(Map home) => !WorldPlaces.OnSurface(home.Tile) ? "PhobosRadioMail_NotOnGround".Translate().Resolve() : !HasStation(home) ? "PhobosRadioMail_NoStation".Translate().Resolve() : null;
+    /// <summary>
+    /// Why a home cannot send anything at all, however little is under way, or null. A home in orbit sends as one on the ground does since Radio 0.249.0
+    /// (docs/development/radio-from-orbit.md, OH2): what reaches it is for the ways to say.
+    /// </summary>
+    static string? StationRefusal(Map home) => !HasStation(home) ? "PhobosRadioMail_NoStation".Translate().Resolve() : null;
 
-    static string? HomeRefusal(Map home, SatelliteMailDef def) => def.uncounted ? GroundRefusal(home) : HomeRefusal(home, def.asked);
+    static string? HomeRefusal(Map home, SatelliteMailDef def) => def.uncounted ? StationRefusal(home) : HomeRefusal(home, def.asked);
 
     /// <summary>Why no satellite serves a home now, or null. Another home joined to it by microwave needs none.</summary>
     public static string? SatelliteRefusal(Map home)
     {
+        if (SpacePath.InSpace(home.Tile)) return OrbitRefusal();
         if (!Carriers().Any(satellite => !satellite.Dead)) return "PhobosRadioMail_NoSatellite".Translate().Resolve();
         List<WorldObject_PhobosSatellite> working = Carriers().Where(satellite => !satellite.Dead).ToList();
         if (working.Any(satellite => Serves(satellite, home))) return null;
@@ -565,9 +569,15 @@ public static class SatelliteMail
     /// <summary>Whether mail between a home and a place may go by steps: by HF, along a power line, or by whoever holds it on the way. Whether it would ever get there is for <see cref="Estimate(SatelliteMailDef, Map, MapParent)"/>.</summary>
     public static bool MayStep(Map home, MapParent far) => MailPlaces.Holders.Count > 0 || WireWays.Joins(home, far) || HfMail.Has(home.Parent) && HfMail.Has(far);
 
+    /// <summary>
+    /// Why a home in orbit has no way for its mail (Radio 0.249.0; docs/development/radio-from-orbit.md, OH2): it goes down by data radio to what is in sight below, or by
+    /// steps through a place chosen to hold it. No satellite serves a home in orbit before OH3, and HF's sky is beneath it.
+    /// </summary>
+    static string OrbitRefusal() => "PhobosRadioMail_FromOrbit".Translate().Resolve();
+
     /// <summary>Why nothing at all would take mail to a town: no satellite serves this home, and no data radio or HF reaches the town. Or null.</summary>
     static string? NoWayAtAll(Map home, MapParent far) =>
-        RadioWay(home, far) != null || MayStep(home, far) ? null : SatelliteRefusal(home) is { } none ? none + " " + "PhobosRadioMail_OrByRadio".Translate().Resolve() : null;
+        RadioWay(home, far) != null || MayStep(home, far) ? null : SpacePath.InSpace(home.Tile) ? OrbitRefusal() : SatelliteRefusal(home) is { } none ? none + " " + "PhobosRadioMail_OrByRadio".Translate().Resolve() : null;
 
     static string? HomeToHomeRefusal(SatelliteMailDef def, Map home, MapParent far)
     {
@@ -650,6 +660,9 @@ public static class SatelliteMail
         items.Insert(MailboxRule.PlaceOf(items.ConvertAll(static other => other.grade), item.grade), item);
         // Whoever the colony writes to may write back, and is no stranger.
         if (item.letter == null) RadioMail.Know(far);
+        // Test row 1981: mail sent from a home in orbit, and by what (Radio 0.249.0).
+        if (SpacePath.InSpace(home.Tile) && Seen.Wants("radio.mail-from-orbit", null, CarrierOf(item)))
+            Seen.Note("radio.mail-from-orbit", null, home.Parent.LabelCap + " to " + far.LabelCap + " by " + CarrierOf(item), CarrierOf(item));
         Version++;
         item.byMicrowave = Way(home, far) != null;
         // Radio 0.188.0: by steps where that is sooner; one that can set out at once does.
@@ -692,7 +705,7 @@ public static class SatelliteMail
 
     static string? SizedRefusal(SatelliteMailItem draft, Map home, Settlement town)
     {
-        if ((draft.def is { uncounted: true } ? GroundRefusal(home) : HomeRefusal(home)) is { } why) return why;
+        if ((draft.def is { uncounted: true } ? StationRefusal(home) : HomeRefusal(home)) is { } why) return why;
         if (NoWayAtAll(home, town) is { } none) return none;
         if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
         return Estimate(draft, home, town) == null ? NoEstimate(draft.RequestBits, draft.ReplyBits, home, town) ?? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;
@@ -1136,8 +1149,8 @@ public static class SatelliteMail
     /// <summary>For testing: an answer to everything that can be asked, from the towns nearest a home that can give it; of prices three, so that they can be compared. What came, in words.</summary>
     internal static string AnswerAsked(Map home)
     {
-        List<Settlement> towns = Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false, Hidden: false } && WorldPlaces.SameLayer(town.Tile, home.Tile))
-            .OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).ToList();
+        List<Settlement> towns = Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false, Hidden: false } && SpacePath.InView(town.Tile, home.Tile))
+            .OrderBy(town => SpacePath.Apart(home.Tile, town.Tile)).ToList();
         var came = new List<string>();
         foreach (SatelliteMailDef def in Asked)
             foreach (Settlement town in towns.Where(town => def.Worker.Refusal(home, town) == null).Take(def == UI.AskedMailDefOf.PhobosRadio_AskPrices ? 3 : 1).ToList())

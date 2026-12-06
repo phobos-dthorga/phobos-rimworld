@@ -31,6 +31,13 @@ public static class OrbitRule
     public static bool Reaches(double angleRadians, double planetRadiusMetres, double heightMetres, double minElevationRadians) =>
         heightMetres > 0 && ElevationRadians(angleRadians, planetRadiusMetres, heightMetres) >= minElevationRadians;
 
+    /// <summary>
+    /// The widest angle at the planet's centre at which the object still stands the minimum elevation up: its footprint's radius (Radio 0.249.0;
+    /// docs/development/radio-from-orbit.md, OH1). acos(R cos ε / (R + h)) − ε, the same edge as <see cref="Reaches"/>; nought with nothing in orbit.
+    /// </summary>
+    public static double FootprintAngleRadians(double planetRadiusMetres, double heightMetres, double minElevationRadians) =>
+        heightMetres <= 0 ? 0.0 : Math.Max(0.0, Math.Acos(planetRadiusMetres * Math.Cos(minElevationRadians) / (planetRadiusMetres + heightMetres)) - minElevationRadians);
+
     /// <summary>Whether the radar sees the object: above its horizon, and no farther than the radar sum's range for the object's size.</summary>
     public static bool Sees(double angleRadians, double planetRadiusMetres, double heightMetres, double rangeMetres) =>
         Math.Abs(angleRadians) <= HorizonAngleRadians(planetRadiusMetres, heightMetres)

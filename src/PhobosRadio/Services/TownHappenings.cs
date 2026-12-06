@@ -155,8 +155,8 @@ public static class TownHappenings
 
     /// <summary>The nearest town of a faction with something silent, as its people would ask about it on a call from here; null with none.</summary>
     public static Settlement? Broken(Faction faction, PlanetTile from) =>
-        Find.WorldObjects.Settlements.Where(town => town.Faction == faction && WorldPlaces.SameLayer(from, town.Tile) && TownRadios.HeldOf(town) is { down.Count: > 0 })
-            .OrderBy(town => WorldPlaces.TilesApart(from, town.Tile)).FirstOrDefault();
+        Find.WorldObjects.Settlements.Where(town => town.Faction == faction && TownRadios.HeldOf(town) is { down.Count: > 0 })
+            .OrderBy(town => SpacePath.Apart(from, town.Tile)).FirstOrDefault();
 
     /// <summary>What a faction's people say on a call of a town that is silent. From then on the colony knows.</summary>
     public static string AskedAbout(Settlement town)

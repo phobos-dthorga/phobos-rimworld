@@ -222,7 +222,7 @@ public static class TownSavings
         };
         if (town != null) return town.Faction is { IsPlayer: false } ? (town, true) : null;
         if (trader is not Pawn { Faction: { IsPlayer: false } faction, MapHeld: { } map }) return null;
-        Settlement? nearest = Find.WorldObjects.Settlements.Where(each => each.Faction == faction && WorldPlaces.SameLayer(map.Tile, each.Tile)).OrderBy(each => WorldPlaces.TilesApart(map.Tile, each.Tile)).FirstOrDefault();
+        Settlement? nearest = Find.WorldObjects.Settlements.Where(each => each.Faction == faction).OrderBy(each => SpacePath.Apart(map.Tile, each.Tile)).FirstOrDefault();
         return nearest == null ? null : (nearest, false);
     }
 

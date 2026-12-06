@@ -71,8 +71,8 @@ public static class RadioPropaganda
             float best = rules.propagandaTiles;
             foreach (Settlement settlement in Find.WorldObjects.Settlements)
             {
-                if (settlement.Faction != faction || !WorldPlaces.SameLayer(settlement.Tile, map.Tile)) continue;
-                float tiles = WorldPlaces.TilesApart(settlement.Tile, map.Tile);
+                if (settlement.Faction != faction || !SpacePath.InView(settlement.Tile, map.Tile)) continue;
+                float tiles = SpacePath.Apart(map.Tile, settlement.Tile);
                 if (tiles > best || !SettlementRadios.SendsNearby(settlement)) continue;
                 best = tiles;
                 nearest = settlement;

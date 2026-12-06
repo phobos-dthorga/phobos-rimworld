@@ -81,12 +81,12 @@ public static class MailPlaces
     /// <summary>Every place that could be chosen, seen from a home: the colony's own first, then towns, the nearest of each first. Those chosen already are left out.</summary>
     public static List<WorldObject> Candidates(Map home)
     {
-        bool Near(WorldObject place) => WorldPlaces.SameLayer(home.Tile, place.Tile);
+        bool Near(WorldObject place) => SpacePath.InView(home.Tile, place.Tile);
         IEnumerable<WorldObject> ours = Find.WorldObjects.AllWorldObjects.Where(place => place is MapParent other && other != home.Parent && SatelliteMail.OwnHome(other) || place is IMailboxSite { Mailbox: true });
         IEnumerable<WorldObject> towns = Find.WorldObjects.Settlements.Where(static town => town.Faction is { IsPlayer: false });
         return ours.Where(Near).OrderBy(Away).Concat(towns.Where(Near).OrderBy(Away)).Where(place => !holders.Contains(place) && Refusal(place) == null).ToList();
 
-        float Away(WorldObject place) => WorldPlaces.TilesApart(home.Tile, place.Tile);
+        float Away(WorldObject place) => SpacePath.Apart(home.Tile, place.Tile);
     }
 
     public static bool Full => holders.Count >= RadioRulesDef.Current.mailHolders;

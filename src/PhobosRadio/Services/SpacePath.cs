@@ -62,6 +62,37 @@ public static class SpacePath
     }
 
     /// <summary>
+    /// Whether two places could talk by radio at all (Radio 0.249.0; docs/development/radio-from-orbit.md, OH1): on one layer of the world, yes;
+    /// between the ground and orbit, while the place in orbit stands the rules' minimum elevation above the other's horizon (inside its footprint);
+    /// across any other pair of layers, no. Whether a link then stands is the link budget's to say. Every search for the towns or homes a place
+    /// could reach asks this, never <see cref="WorldPlaces.SameLayer"/>, so a home in orbit finds the ground beneath it.
+    /// <para>Cost: across layers, a dot product of the two tile centres against the footprint's cosine, which is kept until the rules change.</para>
+    /// </summary>
+    public static bool InView(PlanetTile a, PlanetTile b, RadioRulesDef rules)
+    {
+        if (WorldPlaces.SameLayer(a, b)) return true;
+        if (!a.Valid || !b.Valid || InSpace(a) == InSpace(b)) return false;
+        Vector3 da = Find.WorldGrid.GetTileCenter(a).normalized, db = Find.WorldGrid.GetTileCenter(b).normalized;
+        return Vector3.Dot(da, db) >= FootprintCosine(rules);
+    }
+
+    /// <summary>The same, by the rules in play.</summary>
+    public static bool InView(PlanetTile a, PlanetTile b) => InView(a, b, RadioRulesDef.Current);
+
+    /// <summary>World tiles between two places as the ground lies, by the rules in play: <see cref="GroundTilesApart"/>, for a list put nearest first.</summary>
+    public static float Apart(PlanetTile a, PlanetTile b) => GroundTilesApart(a, b, RadioRulesDef.Current);
+
+    static (float Radius, float Height, float Mask, double Cosine) footprint = (float.NaN, float.NaN, float.NaN, 1.0);
+
+    static double FootprintCosine(RadioRulesDef rules)
+    {
+        if (footprint.Radius != rules.orbitPlanetRadiusMetres || footprint.Height != rules.orbitHeightMetres || footprint.Mask != rules.orbitMinElevationDegrees)
+            footprint = (rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, rules.orbitMinElevationDegrees,
+                System.Math.Cos(OrbitRule.FootprintAngleRadians(rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, rules.orbitMinElevationDegrees * Mathf.Deg2Rad)));
+        return footprint.Cosine;
+    }
+
+    /// <summary>
     /// The straight-line metres between two relay nodes when either is above the planet (Radio 0.101.0): a satellite by its exact place,
     /// an orbital home at the rules' orbit height. Ground to space needs the minimum elevation; space to space (a crosslink, step 3) needs
     /// the line between them clear of the planet and its dense air. Null when neither is above the planet, or no line stands.

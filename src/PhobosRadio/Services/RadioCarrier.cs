@@ -38,8 +38,8 @@ public sealed class RadioCarrier : IMailCarrier
     {
         if (far.Faction is not { } theirs) return new List<Settlement>();
         PlanetTile from = place is { Destroyed: false } ? place.Tile : home.Tile;
-        return Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false } faction && WorldPlaces.SameLayer(town.Tile, home.Tile) && MailPlaces.Passes(town) && (faction == theirs || !faction.HostileTo(theirs)))
-            .OrderByDescending(town => town == place).ThenBy(town => WorldPlaces.TilesApart(from, town.Tile)).Take(MostTowns).ToList();
+        return Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false } faction && SpacePath.InView(town.Tile, home.Tile) && MailPlaces.Passes(town) && (faction == theirs || !faction.HostileTo(theirs)))
+            .OrderByDescending(town => town == place).ThenBy(town => SpacePath.Apart(from, town.Tile)).Take(MostTowns).ToList();
     }
 
     /// <summary>The first of them that would take a letter now, or null with why the first would not.</summary>

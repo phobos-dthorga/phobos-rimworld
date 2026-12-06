@@ -62,6 +62,28 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.249.0] - 2026-12-06 - Draft
+
+Radio from a home in orbit, slice 1 (OH1 and OH2 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development
+records). Not yet tested in game (rows 1981 and 1982). No setting is new.
+
+### Added
+
+- **Mail works from a home in orbit** (the owner found "Mail works from the ground only" with the gravship up, 6 Dec 2026): a home
+  in orbit sends and takes mail like one on the ground, by data radio down to the towns and homes in sight below (about 3,400 km of
+  ground across, at the 5 degree elevation every link to orbit needs) and on through any place chosen to hold the colony's mail.
+  Towns below write to it, it lists the colony's other homes and they list it, and home reports, printing, pen pals, joint
+  research, news of towns and propaganda all reach it. Mail satellites and HF mail do not reach a home in orbit yet: its mail
+  window says what does.
+- **Enemies under a home in orbit can read its plain mail** (the owner's card), while the setting for raiders reading plain mail
+  is on: a signal from orbit falls on everyone below, so code books matter more up there.
+
+### Changed
+
+- **One rule says which places could talk by radio at all**: on one layer of the world, any; between the ground and orbit, those
+  inside the footprint of the one in orbit. Lists of the towns nearest a home in orbit now measure from the ground beneath it, so
+  the towns under it come first, where Radio 0.247.2 put them last.
+
 ## [0.248.1] - 2026-12-06 - Draft
 
 Buttons that vanished now stay, greyed out with their reason (the owner's rule of 6 Dec 2026: "Never hide what is possible unless

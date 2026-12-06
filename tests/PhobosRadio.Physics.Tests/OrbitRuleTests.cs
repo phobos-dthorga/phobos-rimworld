@@ -49,4 +49,18 @@ public class OrbitRuleTests
         Assert.False(OrbitRule.Reaches(18 * Math.PI / 180, Earth, Low, fiveDegrees));   // about 1.9 degrees up: above the horizon, below the mask
         Assert.False(OrbitRule.Reaches(0, Earth, 0, fiveDegrees));                      // nothing in orbit
     }
+
+    [Fact]
+    public void TheFootprintEndsWhereTheLinkDoes()
+    {
+        // acos(6371 cos 5 / 6771) - 5 = about 15.4 degrees: about 1,710 km of ground each way, 3,400 km across.
+        double fiveDegrees = 5 * Math.PI / 180;
+        double edge = OrbitRule.FootprintAngleRadians(Earth, Low, fiveDegrees);
+        Assert.Equal(15.4, edge * 180 / Math.PI, 1);
+        Assert.True(OrbitRule.Reaches(edge - 1e-6, Earth, Low, fiveDegrees));
+        Assert.False(OrbitRule.Reaches(edge + 1e-6, Earth, Low, fiveDegrees));
+        // With no mask, the footprint is the horizon; with nothing in orbit, there is none.
+        Assert.Equal(OrbitRule.HorizonAngleRadians(Earth, Low), OrbitRule.FootprintAngleRadians(Earth, Low, 0), 9);
+        Assert.Equal(0.0, OrbitRule.FootprintAngleRadians(Earth, 0, fiveDegrees));
+    }
 }

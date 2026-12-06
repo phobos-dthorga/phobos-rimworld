@@ -124,7 +124,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         return Fits(ours, made, home, family: false, stranger: true) ? made : null;
     }
 
-    static bool Reached(Faction faction, Map home) => Find.WorldObjects.Settlements.Any(town => town.Faction is { IsPlayer: false } of && (of == faction || !of.HostileTo(faction)) && WorldPlaces.SameLayer(town.Tile, home.Tile) && MailPlaces.Passes(town));
+    static bool Reached(Faction faction, Map home) => Find.WorldObjects.Settlements.Any(town => town.Faction is { IsPlayer: false } of && (of == faction || !of.HostileTo(faction)) && SpacePath.InView(town.Tile, home.Tile) && MailPlaces.Passes(town));
 
     /// <summary>Whether these two may begin, and letters could go between them.</summary>
     bool Fits(Pawn ours, Pawn other, Map home, bool family, bool stranger)
@@ -139,7 +139,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     }
 
     /// <summary>Where somebody out in the world lives, as far as anybody can say: the nearest of their people's towns.</summary>
-    private protected static Settlement? PlaceOf(Pawn far, Map home) => Find.WorldObjects.Settlements.Where(town => town.Faction == far.Faction && WorldPlaces.SameLayer(town.Tile, home.Tile)).OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).FirstOrDefault();
+    private protected static Settlement? PlaceOf(Pawn far, Map home) => Find.WorldObjects.Settlements.Where(town => town.Faction == far.Faction).OrderBy(town => SpacePath.Apart(home.Tile, town.Tile)).FirstOrDefault();
 
     // ---- The look ----
 

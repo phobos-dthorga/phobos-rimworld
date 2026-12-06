@@ -16,8 +16,8 @@ public sealed class PrintWaiting : IExposable
     public MapParent? home;
     public string from = "?";
 
-    /// <summary>The home it waits at; where that is gone (a gravship flew on), any other home on the ground.</summary>
-    public Map? HomeMap => home is { HasMap: true } ? home.Map : Find.Maps.FirstOrDefault(map => map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile));
+    /// <summary>The home it waits at; where that is gone (a gravship flew on), any other home (Radio 0.249.0: in orbit too).</summary>
+    public Map? HomeMap => home is { HasMap: true } ? home.Map : Find.Maps.FirstOrDefault(static map => map.IsPlayerHome);
 
     public void ExposeData()
     {

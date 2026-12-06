@@ -531,7 +531,9 @@ public static class RadioQsl
         // Radio 0.132.0: a bounce earns its own card once a settlement, beside any other.
         if (settlement.Faction is not { } faction
             || cards.Any(card => card.Settlement == settlement && card.Kind != QslContact.Listener && (kind != QslContact.Bounce || card.Kind == QslContact.Bounce))) return;
-        int tiles = WorldPlaces.SameLayer(from, settlement.Tile) ? (int)Find.WorldGrid.ApproxDistanceInTiles(from, settlement.Tile) : 0;
+        // Radio 0.249.0: from orbit, the ground from the point beneath (docs/development/radio-from-orbit.md, OH1).
+        float apart = SpacePath.Apart(from, settlement.Tile);
+        int tiles = float.IsInfinity(apart) ? 0 : (int)apart;
         var card = new QslCard
         {
             Settlement = settlement,

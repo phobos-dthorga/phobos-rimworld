@@ -154,6 +154,13 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1981": {"parts": {
+      "the piece goes by data radio": ["radio.mail-from-orbit"]
+    }},
+    "1982": {"parts": {
+      "A letter from a town below": ["radio.world-letter-orbit"],
+      "the enemy town below may read": ["radio.mail-read"]
+    }},
     "1980": {"parts": {
       "The spot sits on the strip": ["radio.jammer-spot"],
       "the spot jammer sends": [{"key": "radio.jammer-building", "variant": "spot"}],

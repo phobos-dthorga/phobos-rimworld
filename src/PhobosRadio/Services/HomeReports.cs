@@ -90,9 +90,10 @@ public static class HomeReports
 
     // ---- Where reports go ----
 
-    static bool Stands(MapParent? home) => home != null && SatelliteMail.OwnHome(home) && WorldPlaces.OnSurface(home.Tile);
+    // Radio 0.249.0: a home in orbit too (docs/development/radio-from-orbit.md, OH2).
+    static bool Stands(MapParent? home) => home != null && SatelliteMail.OwnHome(home);
 
-    /// <summary>The home the others report to; null with none on the ground.</summary>
+    /// <summary>The home the others report to; null with none.</summary>
     public static MapParent? Main
     {
         get

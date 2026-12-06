@@ -100,7 +100,7 @@ public static class WorldPost
         Map? found = null;
         int seen = 0;
         foreach (Map map in Find.Maps)
-            if (map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile) && SatelliteMail.HasStation(map) && Rand.Chance(1f / ++seen)) found = map;
+            if (map.IsPlayerHome && SatelliteMail.HasStation(map) && Rand.Chance(1f / ++seen)) found = map;
         return found;
     }
 
@@ -272,9 +272,9 @@ public static class WorldPost
         var towns = new List<(Settlement Town, float Weight)>();
         foreach (Settlement town in Find.WorldObjects.Settlements)
         {
-            if (town.Faction is not { IsPlayer: false } of || faction != null && of != faction || !WorldPlaces.SameLayer(town.Tile, home.Tile) || !MailPlaces.Passes(town)) continue;
+            if (town.Faction is not { IsPlayer: false } of || faction != null && of != faction || !SpacePath.InView(town.Tile, home.Tile) || !MailPlaces.Passes(town)) continue;
             bool known = PhobosMail.SenderOf(PhobosMail.KeyOf(town)) is { known: true };
-            towns.Add((town, (float)WorldPostRule.Weight(Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile), known, unanswered.GetValueOrDefault(town.ID))));
+            towns.Add((town, (float)WorldPostRule.Weight(SpacePath.Apart(home.Tile, town.Tile), known, unanswered.GetValueOrDefault(town.ID))));
         }
         for (int tries = 0; tries < MostTries && towns.Count > 0; tries++)
         {
@@ -380,6 +380,8 @@ public static class WorldPost
         });
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioWorldPost_Log".Translate(message.from.Named("FROM"), message.fromWhere.Named("WHERE"), message.subject.Named("SUBJECT")).Resolve());
         if (Seen.Wants("radio.world-letter", null, def.defName)) Seen.Note("radio.world-letter", null, message.from + ", " + message.subject + ": " + message.words, def.defName);
+        // Test row 1982: a town below wrote to a home in orbit (Radio 0.249.0).
+        if (SpacePath.InSpace(home.Tile) && Seen.Wants("radio.world-letter-orbit")) Seen.Note("radio.world-letter-orbit", null, message.from + ", " + message.fromWhere + " to " + home.Parent.LabelCap);
     }
 
     /// <summary>Its letter was thrown away unread: nobody here will ever answer it.</summary>
@@ -574,8 +576,8 @@ public static class WorldPost
 
     // ---- Testing ----
 
-    static List<Settlement> Nearest(Map home) => Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false, Hidden: false } && WorldPlaces.SameLayer(town.Tile, home.Tile))
-        .OrderByDescending(static town => MailPlaces.Passes(town)).ThenBy(town => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile)).Take(12).ToList();
+    static List<Settlement> Nearest(Map home) => Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false, Hidden: false } && SpacePath.InView(town.Tile, home.Tile))
+        .OrderByDescending(static town => MailPlaces.Passes(town)).ThenBy(town => SpacePath.Apart(home.Tile, town.Tile)).Take(12).ToList();
 
     /// <summary>For testing: one of every letter comes to a home now, from the towns nearest it. What came, in words.</summary>
     internal static string OneOfEach(Map home) =>

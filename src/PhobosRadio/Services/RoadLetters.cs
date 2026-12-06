@@ -172,8 +172,8 @@ public static class RoadLetters
                 if (part is not QuestPart_LendColonistsToFaction { State: QuestPartState.Enabled, lendColonistsToFaction: { } faction } lent || lent.LentColonistsListForReading.Count == 0) continue;
                 if (!Rand.Chance(RadioRulesDef.Current.roadLetterChance)) continue;
                 Pawn? writer = lent.LentColonistsListForReading.OfType<Pawn>().Where(MayWrite).RandomElementWithFallback();
-                Settlement? town = Find.WorldObjects.Settlements.Where(town => town.Faction == faction && WorldPlaces.SameLayer(town.Tile, main.Tile))
-                    .OrderBy(town => WorldPlaces.TilesApart(main.Tile, town.Tile)).FirstOrDefault();
+                Settlement? town = Find.WorldObjects.Settlements.Where(town => town.Faction == faction)
+                    .OrderBy(town => SpacePath.Apart(main.Tile, town.Tile)).FirstOrDefault();
                 if (writer != null && town != null && FromTown(writer, town)) return;
             }
         }

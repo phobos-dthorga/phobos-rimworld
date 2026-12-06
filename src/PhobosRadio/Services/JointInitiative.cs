@@ -106,7 +106,7 @@ public static class JointInitiative
     /// <summary>One town writes now, if any could. A town busy with the colony, or one that would not work with it, does not.</summary>
     internal static bool WriteNow()
     {
-        foreach (Map home in Find.Maps.Where(map => map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile)).InRandomOrder())
+        foreach (Map home in Find.Maps.Where(static map => map.IsPlayerHome).InRandomOrder())
         {
             // Nobody asks a place that does no research.
             if (JointResearch.BestPerHour(home, null) <= 0f) continue;

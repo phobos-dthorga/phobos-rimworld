@@ -59,6 +59,8 @@ public static class HfMail
 
     public static ModeDef Mode => RadioMailDefOf.PhobosRadio_DataHf;
 
+    static readonly List<RelayNode> NoEnds = new();
+
     /// <summary>The most one message may be to go by HF, in kilobytes.</summary>
     public static float LargestKilobytes => Mode.modem!.largestKilobytes;
     public static bool Fits(double bits) => MailStepRule.Fits(bits, LargestKilobytes);
@@ -88,6 +90,8 @@ public static class HfMail
     /// <summary>A place's ends that send mail by HF now. <paramref name="desk"/>: somebody sits there, and turns a beam to whoever it is.</summary>
     static List<RelayNode> Ends(WorldObject place, bool desk)
     {
+        // Radio 0.249.0 (docs/development/radio-from-orbit.md): HF mail crosses by the sky, which a home in orbit is above.
+        if (SpacePath.InSpace(place.Tile)) return NoEnds;
         if (place is MapParent { HasMap: true } home && SatelliteMail.OwnHome(home))
             return ends.Get((home.Map, desk), static key => (key.Desk ? FactionDoctors.CallEnds(key.Home) : FactionDoctors.StationEnds(key.Home)).Where(Has).ToList());
         var found = new List<RelayNode>();

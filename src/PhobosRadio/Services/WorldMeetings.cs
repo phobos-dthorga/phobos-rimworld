@@ -75,8 +75,8 @@ public sealed class WorldLetterMeeting : WorldLetterWorker
     {
         Faction? forger = Find.FactionManager.AllFactionsVisible.Where(static faction => !faction.IsPlayer && !faction.temporary && !faction.defeated && faction.def.humanlikeFaction && faction.HostileTo(Faction.OfPlayer)
             && Find.WorldObjects.Settlements.Exists(theirs => theirs.Faction == faction)).RandomElementWithFallback();
-        Settlement? other = Find.WorldObjects.Settlements.Where(other => other != town && other.Faction is { IsPlayer: false } && WorldPlaces.SameLayer(other.Tile, home.Tile) && MailPlaces.Passes(other))
-            .OrderBy(other => WorldPlaces.TilesApart(other.Tile, home.Tile)).Take(6).OrderBy(static _ => Rand.Value).FirstOrDefault(other => MailSteps.Due(other, home.Parent, affair.def!.kilobytes * 8000.0).At != null);
+        Settlement? other = Find.WorldObjects.Settlements.Where(other => other != town && other.Faction is { IsPlayer: false } && SpacePath.InView(other.Tile, home.Tile) && MailPlaces.Passes(other))
+            .OrderBy(other => SpacePath.Apart(home.Tile, other.Tile)).Take(6).OrderBy(static _ => Rand.Value).FirstOrDefault(other => MailSteps.Due(other, home.Parent, affair.def!.kilobytes * 8000.0).At != null);
         if (forger == null || other == null) return;
         (affair.forger, affair.other) = (forger, other);
         affair.clue = CodeBooks.Between(town, home.Parent) ? "seal" : new[] { "stamp", "signature", "season" }.RandomElement();
