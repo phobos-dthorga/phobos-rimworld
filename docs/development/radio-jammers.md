@@ -1,7 +1,11 @@
 # Radio jammers we build: from barrage to a chosen slice of a band (6 Dec 2026)
 
 **Status (6 Dec 2026):** research and record only: nothing here is built. Each slice waits for the owner's word, and leans on the
-one emitter model in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
+one emitter model in [three frameworks to gather](frameworks-to-gather-2026-12-06.md) (built: slices 8 and 9). **Slice 14 (JAM1, JAM2,
+JAM12) waits for its paid art**: the jammers and the console stand in the game world, so their pictures are paid, and nothing of ours
+ships with stand-in art (the owner's rules). The night's go (6 Dec 2026) said to build it only if this record allowed that without
+art; it does not, so **the art list and its cost are below, with a decision card**, and the round moved on to slice 15. Slices 18 and
+20 need slice 14, so they wait with it.
 
 The owner, 6 Dec 2026 [O]: **"So... pirate stations. What if we not only made our own jammers, but we made more higher-tech ones,
 possibly upraded ones at that, which could selectively jam particular frequencies? And we could make the UIs strikingly visual too, so
@@ -115,7 +119,23 @@ A console building beside each jammer (or one for several, linked by cable [A]),
 - **The console** draws only while open; its waterfall's picture is updated a few times a second while open [authored], never closed.
 - **Owed before building**: a `python scripts/perf.py` recording with several jammers on (ask the owner first).
 - **Art**: a picture each for the jammer buildings and the console (paid art, about US$1 for a family of pictures at earlier rounds'
-  prices; the cost is stated and agreed before any is made).
+  prices; the cost is stated and agreed before any is made). The list for slice 14 is below.
+
+## The art slice 14 needs (6 Dec 2026)
+
+Paid, in-world pictures (the owner's rule of 22 Nov 2026), two tries each, at the 25 Nov 2026 round's real price of about US$0.055 a
+1024-pixel picture with references (its ceiling 0.149). Nothing is made until the owner agrees the cost (the decision card
+`jammer-art`).
+
+| Picture | Size in game [A] | Facings | Notes |
+| --- | --- | --- | --- |
+| **Barrage jammer** (JAM1) | 2 x 2 | one (it looks the same from every side) | A cabinet of amplifiers under a short wideband mast (a discone or log-periodic), cables to the ground; the Busbar mast's look, standing alone |
+| **Band jammer** (JAM2) | 2 x 2 | one | The barrage's frame with banks of filters and a band-switch panel; set apart by its antennas, one per band picked |
+| **Jammer console** (JAM12) | 2 x 1 | south, east, north | A desk with two screens (the spectrum strip and its waterfall), a keyboard and a power-per-hertz meter; drawn like the radio's station desks |
+
+**Cost: five pictures (one, one and three), two tries each: about US$0.55, at most US$1.50 at the ceiling.** The upgrade overlays
+(JAM11: amplifier stages, cooling, a taller mast, aimed antennas, the follower's receiver) come later, with their own list. The console's
+button icons (open the console, pick bands) are not paid: they go to a local night run with the other icons.
 
 ## An order of slices [A]
 
