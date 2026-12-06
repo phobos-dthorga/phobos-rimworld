@@ -82,6 +82,15 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.501.0] - 2026-12-06 - Draft
+
+What two sets of times share, for D'thorga Radio Framework's satellite planner. Not yet tested in game. No setting is new.
+
+### Added
+
+- **The overlap of two sets of spans** (SpanRule.Overlap, KitTimeStrip.Overlap): the stretches both cover at once, with tests. For
+  modders; nothing in play changes by itself.
+
 ## [0.500.0] - 2026-12-06 - Draft
 
 A chair at a table, for D'thorga Radio Framework's letters to friends (PG14). Not yet tested in game. No setting is new.

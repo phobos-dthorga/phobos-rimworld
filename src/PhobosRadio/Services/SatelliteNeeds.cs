@@ -1,0 +1,211 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Kit;
+using Phobos.Framework.WorldMap;
+using Phobos.Radio.Physics;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>What wants a satellite (SPL6 in docs/development/satellite-planner.md).</summary>
+public enum SatelliteNeedKind { Home, GroundStation, Planned, Town, Aircraft, Telescope }
+
+/// <summary>One line of the planner's needs: what it wants, and what the next day gives it (each from 0 to 1 of the day).</summary>
+public sealed class SatelliteNeed
+{
+    public string Label = "";
+    public SatelliteNeedKind Kind;
+    public PlanetTile Tile = PlanetTile.Invalid;
+    public PlannedPlace? Planned;
+    /// <summary>A few words under the label: whom a town or an aircraft shares its satellites with, or how long a telescope can wait.</summary>
+    public string Note = "";
+    public bool WantsVoice = true, WantsData = true;
+    public float Voice, VoiceGap, Data, DataGap, VoiceTrial = -1f, DataTrial = -1f;
+    /// <summary>The longest gap it bears, as a share of the day: a telescope's memory fills after that; 1 for every other.</summary>
+    public float GapLimit = 1f;
+
+    /// <summary>Short of what it wants: talk less than half the day, no data at all, or a gap longer than it bears.</summary>
+    public bool Short => WantsVoice && Voice < 0.5f || WantsData && (Data <= 0f || DataGap > GapLimit);
+}
+
+/// <summary>
+/// The planner's needs (SPL6; slice 16 of the 6 Dec 2026 round, and its owed part on the owner's card of 6 Dec 2026, "Now"): the colony's
+/// settlements, far ground stations and planned places, as in Radio 0.239.0; and since Radio 0.256.0 the <b>towns</b> mail is ordered from by
+/// satellite, the colony's <b>aircraft</b> in flight and each <b>radio telescope</b> in orbit. A town or an aircraft talks home only while one
+/// satellite sees both ends, so its figures are the hours the two share a satellite; a telescope sends its strips down only over a home or a
+/// far ground station, and bears a gap only as long as its memory lasts.
+/// <para>Cost: asked only while the planner's needs or trial view is open, every 250 ticks: each satellite's kept day of passes (a few
+/// passes) over each place, and for a town or an aircraft over its home as well. Which aircraft are aloft is kept from the hourly look.</para>
+/// </summary>
+public static class SatelliteNeeds
+{
+    public static List<SatelliteNeed> Read(TrialSatellite? trial)
+    {
+        var needs = new List<SatelliteNeed>();
+        foreach (Settlement settlement in Find.WorldObjects.Settlements)
+            if (settlement.Faction == Faction.OfPlayer && WorldPlaces.OnSurface(settlement.Tile)) needs.Add(Over(new SatelliteNeed { Label = settlement.LabelCap, Kind = SatelliteNeedKind.Home, Tile = settlement.Tile }, trial));
+        foreach (IGroundSite site in GroundStations.Sites())
+            if (site is WorldObject place) needs.Add(Over(new SatelliteNeed { Label = place.LabelCap, Kind = SatelliteNeedKind.GroundStation, Tile = place.Tile, WantsVoice = false }, trial));
+        Towns(needs, trial);
+        Planned(needs, trial);
+        Aircraft(needs, trial);
+        Telescopes(needs);
+        return needs;
+    }
+
+    // ---- Places that need it themselves ----
+
+    /// <summary>A place's own day: talk by the satellites that relay calls, mail and data by those that carry it, and the same with the trial satellite.</summary>
+    static SatelliteNeed Over(SatelliteNeed line, TrialSatellite? trial)
+    {
+        var talk = new List<KitSpan>();
+        var data = new List<KitSpan>();
+        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
+        {
+            if (satellite.Dead || SatelliteSky.Track(satellite, line.Tile) is not { } track) continue;
+            Add(satellite.Payload, SpansOver(track, SatelliteSky.Clock(satellite), double.NegativeInfinity, Color.white), talk, data);
+        }
+        List<KitSpan>? ghost = trial?.Track(line.Tile) is { } trialTrack ? SpansOver(trialTrack, trial.Clock(Find.TickManager.TicksAbs), 0.0, Color.white) : null;
+        return Sum(line, talk, data, trial, ghost);
+    }
+
+    // ---- Two ends that must see one satellite ----
+
+    /// <summary>
+    /// The towns mail is ordered from regularly, where no ground way joins them to the home that orders: talk and data while that town and
+    /// the home see one satellite at once [A]. A way through two satellites is not counted.
+    /// </summary>
+    static void Towns(List<SatelliteNeed> needs, TrialSatellite? trial)
+    {
+        var seen = new HashSet<Settlement>();
+        foreach (MailOrder order in MailOrders.Orders)
+        {
+            if (order is not { town: { Destroyed: false } town, home: { Destroyed: false } home } || !seen.Add(town) || home.HasMap && SatelliteMail.Joined(home.Map, town)) continue;
+            needs.Add(Shared(new SatelliteNeed { Label = town.LabelCap, Kind = SatelliteNeedKind.Town, Tile = town.Tile }, home, trial));
+        }
+    }
+
+    /// <summary>The player's planned places; one picked on another faction's town is that town, sharing satellites with the nearest home.</summary>
+    static void Planned(List<SatelliteNeed> needs, TrialSatellite? trial)
+    {
+        if (WorldComponent_PhobosSatellitePlans.Current is not { } plans) return;
+        foreach (PlannedPlace planned in plans.Places)
+        {
+            var line = new SatelliteNeed { Label = planned.label, Kind = SatelliteNeedKind.Planned, Tile = planned.tile, Planned = planned, WantsVoice = planned.voice, WantsData = planned.data };
+            if (TownAt(planned.tile) is { } town && NearestHome(town.Tile) is { } home)
+            {
+                line.Label = town.LabelCap;
+                needs.Add(Shared(line, home, trial));
+            }
+            else needs.Add(Over(line, trial));
+        }
+    }
+
+    /// <summary>The colony's aircraft in flight, from the hourly look: talk home while the aircraft, where it is now, and its home see one satellite [A].</summary>
+    static void Aircraft(List<SatelliteNeed> needs, TrialSatellite? trial)
+    {
+        foreach (HeardTrack track in LastHeard.Aloft())
+        {
+            if (track.about is not { Destroyed: false } at || (track.home is { Destroyed: false } heard ? heard : NearestHome(at.Tile)) is not { } home) continue;
+            needs.Add(Shared(new SatelliteNeed { Label = track.name, Kind = SatelliteNeedKind.Aircraft, Tile = at.Tile, WantsData = false }, home, trial));
+        }
+    }
+
+    static SatelliteNeed Shared(SatelliteNeed line, WorldObject home, TrialSatellite? trial)
+    {
+        line.Note = "PhobosSatPlan_NeedWith".Translate(home.LabelCap.Named("HOME")).Resolve();
+        var talk = new List<KitSpan>();
+        var data = new List<KitSpan>();
+        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
+        {
+            if (satellite.Dead || SatelliteSky.Track(satellite, line.Tile) is not { } there || SatelliteSky.Track(satellite, home.Tile) is not { } here) continue;
+            double clock = SatelliteSky.Clock(satellite);
+            Add(satellite.Payload, Both(there, here, clock, double.NegativeInfinity), talk, data);
+        }
+        List<KitSpan>? ghost = trial?.Track(line.Tile) is { } trialThere && trial.Track(home.Tile) is { } trialHere
+            ? Both(trialThere, trialHere, trial.Clock(Find.TickManager.TicksAbs), 0.0) : null;
+        return Sum(line, talk, data, trial, ghost);
+    }
+
+    static List<KitSpan> Both(SkyTrack there, SkyTrack here, double clock, double earliest) =>
+        KitTimeStrip.Overlap(SpansOver(there, clock, earliest, Color.white), SpansOver(here, clock, earliest, Color.white), Color.white);
+
+    // ---- Telescopes ----
+
+    /// <summary>Each radio telescope in orbit: the hours it is over a home or a far ground station to send its strips down, and the gap its memory bears.</summary>
+    static void Telescopes(List<SatelliteNeed> needs)
+    {
+        var downs = new List<PlanetTile>();
+        foreach (Map map in Find.Maps)
+            if (map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile)) downs.Add(map.Tile);
+        foreach (IGroundSite site in GroundStations.Sites())
+            if (site is WorldObject place) downs.Add(place.Tile);
+        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
+        {
+            if (satellite.Dead || satellite.Payload.telescope is not { } telescope) continue;
+            var spans = new List<KitSpan>();
+            foreach (PlanetTile tile in downs)
+                if (SatelliteSky.Track(satellite, tile) is { } track) spans.AddRange(SpansOver(track, SatelliteSky.Clock(satellite), double.NegativeInfinity, Color.white));
+            float bears = (float)(SkySurveyRule.HoursItHolds(satellite.Payload.MemoryBits, telescope.StripBits, telescope.hoursPerStrip) / GenDate.HoursPerDay);
+            var line = new SatelliteNeed
+            {
+                Label = satellite.LabelCap, Kind = SatelliteNeedKind.Telescope, WantsVoice = false, GapLimit = Mathf.Min(1f, bears),
+                Note = "PhobosSatPlan_NeedTelescope".Translate(bears.ToString("0.#").Named("DAYS")).Resolve(),
+                Data = KitTimeStrip.Covered(spans), DataGap = KitTimeStrip.LongestGap(spans),
+            };
+            needs.Add(line);
+        }
+    }
+
+    // ---- Sums ----
+
+    static void Add(PhobosSatellitePayload payload, List<KitSpan> spans, List<KitSpan> talk, List<KitSpan> data)
+    {
+        if (payload.relaysCalls) talk.AddRange(spans);
+        if (payload.CarriesData) data.AddRange(spans);
+    }
+
+    static SatelliteNeed Sum(SatelliteNeed line, List<KitSpan> talk, List<KitSpan> data, TrialSatellite? trial, List<KitSpan>? ghost)
+    {
+        (line.Voice, line.VoiceGap) = (KitTimeStrip.Covered(talk), KitTimeStrip.LongestGap(talk));
+        (line.Data, line.DataGap) = (KitTimeStrip.Covered(data), KitTimeStrip.LongestGap(data));
+        if (trial == null || ghost == null) return line;
+        if (trial.Payload.relaysCalls) line.VoiceTrial = KitTimeStrip.Covered(talk.Concat(ghost).ToList());
+        if (trial.Payload.CarriesData) line.DataTrial = KitTimeStrip.Covered(data.Concat(ghost).ToList());
+        return line;
+    }
+
+    static Settlement? TownAt(PlanetTile tile) => Find.WorldObjects.SettlementAt(tile) is { Destroyed: false, Faction: { IsPlayer: false } } town ? town : null;
+
+    static WorldObject? NearestHome(PlanetTile tile) => Find.WorldObjects.Settlements
+        .Where(static home => home.Faction == Faction.OfPlayer && WorldPlaces.OnSurface(home.Tile))
+        .OrderBy(home => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, tile)).FirstOrDefault();
+
+    /// <summary>
+    /// A track's passes over the next day as spans of it, starting at its clock now (<paramref name="start"/>) and never before its clock reads
+    /// <paramref name="earliest"/> (a trial satellite's launch). Moved here from the planner window (Radio 0.256.0).
+    /// </summary>
+    public static List<KitSpan> SpansOver(SkyTrack track, double start, double earliest, Color colour)
+    {
+        var spans = new List<KitSpan>();
+        double day = GenDate.TicksPerDay, end = start + day, from = System.Math.Max(start, earliest);
+        if (from >= end) return spans;
+        if (track.Always)
+        {
+            spans.Add(new KitSpan((float)((from - start) / day), 1f, colour));
+            return spans;
+        }
+        double at = from;
+        for (int guard = 0; guard < 256; guard++)
+        {
+            SkyPass pass = track.PassOf(at);
+            if (pass.Rises >= end || pass.Sets <= at) break;
+            spans.Add(new KitSpan((float)((System.Math.Max(pass.Rises, from) - start) / day), (float)((System.Math.Min(pass.Sets, end) - start) / day), colour));
+            at = pass.Sets + 1.0;
+        }
+        return spans;
+    }
+}

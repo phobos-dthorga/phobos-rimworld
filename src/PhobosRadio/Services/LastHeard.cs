@@ -167,6 +167,8 @@ public static class LastHeard
     const long ForgetTicks = 30L * GenDate.TicksPerDay;
 
     static List<HeardTrack> tracks = new();
+    /// <summary>The keys of those in the air at the last look (Radio 0.256.0, for the satellite planner): worked out each hour, never saved.</summary>
+    static readonly HashSet<string> aloft = new();
 
     /// <summary>Who knows the caravans: on its own, only which there are; a tie-in also whether their radios get home.</summary>
     public static IRoadSource Source { get; set; } = new CaravansOnly();
@@ -180,6 +182,7 @@ public static class LastHeard
     public static void Clear()
     {
         tracks = new List<HeardTrack>();
+        aloft.Clear();
         RoadPost.Clear();
         Version++;
     }
@@ -191,6 +194,14 @@ public static class LastHeard
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         tracks ??= new List<HeardTrack>();
         tracks.RemoveAll(static track => track == null || track.key.Length == 0);
+    }
+
+    /// <summary>The colony's own in the air, as the last hourly look found them, heard at home or not.</summary>
+    public static IEnumerable<HeardTrack> Aloft()
+    {
+        if (aloft.Count == 0) yield break;
+        foreach (HeardTrack track in tracks)
+            if (aloft.Contains(track.key)) yield return track;
     }
 
     public static HeardTrack? WithKey(string? key)
@@ -217,9 +228,11 @@ public static class LastHeard
     public static void Hourly()
     {
         var seen = new HashSet<string>();
+        aloft.Clear();
         foreach (RoadNow road in Source.Look().ToList())
         {
             if (!seen.Add(road.Key)) continue;
+            if (road.Aloft) aloft.Add(road.Key);
             Follow(WithKey(road.Key) ?? Begin(road), road);
         }
         for (int i = tracks.Count - 1; i >= 0; i--)

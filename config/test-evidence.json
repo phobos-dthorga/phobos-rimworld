@@ -230,6 +230,7 @@
       "a letter comes about two hours before": ["radio.satellite-plan-letter"],
       "at the window the silo launches": ["radio.satellite-plan-launch"]
     }},
+    "2003": [{"key": "radio.satellite-needs-more", "variant": "Town"}, {"key": "radio.satellite-needs-more", "variant": "Aircraft"}, {"key": "radio.satellite-needs-more", "variant": "Telescope"}],
     "1960": {"parts": {
       "Needs lists your settlements": ["radio.satellite-needs"],
       "The planned place is marked": ["radio.satellite-planned-place"],

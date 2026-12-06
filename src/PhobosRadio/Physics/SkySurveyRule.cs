@@ -25,6 +25,13 @@ public static class SkySurveyRule
     /// <summary>What one strip is worth: the time goes round all its places, less the part of it the planet stands in the way.</summary>
     public static double Weight(double systemK, double hours, double shareSeen) => systemK <= 0 ? 0 : hours * 3600 * shareSeen / Columns / (systemK * systemK);
 
+    /// <summary>
+    /// How many hours a telescope can listen with nobody to send its strips to before its memory is full (Radio 0.256.0, the planner's needs):
+    /// as many whole strips as the memory holds, each the hours it takes.
+    /// </summary>
+    public static double HoursItHolds(double memoryBits, double stripBits, double hoursPerStrip) =>
+        memoryBits <= 0 || stripBits <= 0 || hoursPerStrip <= 0 ? 0 : Math.Floor(memoryBits / stripBits) * hoursPerStrip;
+
     /// <summary>The noise left in a channel of a strip so well known, in kelvin.</summary>
     public static double NoiseOf(double weight) => weight <= 0 ? double.PositiveInfinity : 1 / Math.Sqrt(ChannelHz * weight);
 

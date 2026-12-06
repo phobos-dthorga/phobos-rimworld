@@ -30,6 +30,10 @@
   **the gaps in red**, and the longest gap.
 - **Needs**: what each settlement and ground station gets over the next day, talk and data apart, with the longest gaps. **Add a
   planned place** on the world map for somewhere you mean to settle or reach, and tick what it will need.
+  - **Towns you order mail from**, where no ground link reaches them, and **your aircraft in flight** count only the hours one
+    satellite sees both them and home. Pick a town as a planned place to see it too.
+  - **Each radio telescope in orbit** shows the hours it passes over a home or a ground station to send what it hears, and how many
+    days its memory lasts without one.
 - **Try a satellite**: pick a kind, a silo, a heading and a launch time (the arrow keys work too). It is drawn pale on the world map and
   the cover strips, with what it would add to each place. **Nothing is launched**; it is gone when the planner closes.
   - **Launch windows for a place**: the times of day when a launch fills the most of that place's gaps between your other satellites.

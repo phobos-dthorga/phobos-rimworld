@@ -42,4 +42,32 @@ public class SpanRuleTests
         Assert.Equal(0.3, SpanRule.Covered(new[] { (-0.5, 0.1), (0.8, 1.4) }), 9);
         Assert.Equal(new[] { (0.1, 0.8) }, SpanRule.Gaps(new[] { (-0.5, 0.1), (0.8, 1.4) }));
     }
+
+    // ---- Overlap: what two places see at once (Framework 0.501.0) ----
+
+    [Fact]
+    public void OverlapIsWhatBothCover()
+    {
+        Assert.Equal(new[] { (0.2, 0.3), (0.5, 0.6) }, SpanRule.Overlap(new[] { (0.0, 0.3), (0.5, 0.9) }, new[] { (0.2, 0.6) }));
+        Assert.Empty(SpanRule.Overlap(new[] { (0.0, 0.3) }, new[] { (0.4, 0.6) }));
+        Assert.Empty(SpanRule.Overlap(new[] { (0.0, 0.3) }, System.Array.Empty<(double, double)>()));
+    }
+
+    [Fact]
+    public void OverlapWithTheWholeStretchIsTheOther()
+    {
+        var spans = new[] { (0.1, 0.2), (0.7, 0.8) };
+        Assert.Equal(spans, SpanRule.Overlap(new[] { (0.0, 1.0) }, spans));
+        Assert.Equal(spans, SpanRule.Overlap(spans, new[] { (0.0, 1.0) }));
+    }
+
+    [Fact]
+    public void OverlapNeverCoversMoreThanEither()
+    {
+        var a = new[] { (0.05, 0.25), (0.3, 0.55), (0.6, 0.95) };
+        var b = new[] { (0.0, 0.1), (0.2, 0.4), (0.5, 0.65), (0.9, 1.0) };
+        double both = SpanRule.Covered(SpanRule.Overlap(a, b));
+        Assert.True(both <= SpanRule.Covered(a) + 1e-9 && both <= SpanRule.Covered(b) + 1e-9);
+        Assert.Equal(0.05 + 0.05 + 0.1 + 0.05 + 0.05 + 0.05, both, 9);
+    }
 }

@@ -248,4 +248,16 @@ public class SkySurveyTests
             Assert.InRange(up, -0.95, -0.2);
         }
     }
+
+    // ---- How long a telescope can wait for a home (Radio 0.256.0) ----
+
+    [Fact]
+    public void ATelescopeListensAsLongAsItsMemoryHoldsWholeStrips()
+    {
+        // The telescope satellite's own figures: 16 MB, 369 kB a strip, 6 hours a strip: 43 strips, about eleven days.
+        double hours = SkySurveyRule.HoursItHolds(16 * 8e6, 369 * 8000.0, 6);
+        Assert.Equal(43 * 6, hours, 9);
+        Assert.Equal(0, SkySurveyRule.HoursItHolds(1000, 2000, 6));
+        Assert.Equal(0, SkySurveyRule.HoursItHolds(0, 2000, 6));
+    }
 }

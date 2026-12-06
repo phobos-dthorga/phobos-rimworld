@@ -98,7 +98,12 @@
   <PhobosSatPlan_CoverSum>{HOURS} h of 24 covered; longest gap {GAP} h</PhobosSatPlan_CoverSum>
   <PhobosSatPlan_CoverNever>No satellite passes here</PhobosSatPlan_CoverNever>
   <!-- Radio 0.239.0 (SPL6, SPL8). -->
-  <PhobosSatPlan_NeedsNote>Over the next day: talk through satellites that relay calls, and mail and data through those that carry it. A far ground station needs data only. Add a place you plan to settle or reach, and say what it will need.</PhobosSatPlan_NeedsNote>
+  <PhobosSatPlan_NeedsNote>Over the next day: talk through satellites that relay calls, and mail and data through those that carry it. A far ground station needs data only. A town you order mail from, and an aircraft in flight, count only the hours one satellite sees both it and home. A radio telescope needs to pass over a home or a ground station to send what it hears. Add a place you plan to settle or reach, or a town, and say what it will need.</PhobosSatPlan_NeedsNote>
+  <PhobosSatPlan_NeedTown>{NAME} (town)</PhobosSatPlan_NeedTown>
+  <PhobosSatPlan_NeedAircraft>{NAME} (in flight)</PhobosSatPlan_NeedAircraft>
+  <PhobosSatPlan_NeedTelescopeName>{NAME} (telescope)</PhobosSatPlan_NeedTelescopeName>
+  <PhobosSatPlan_NeedWith>Shared with {HOME}</PhobosSatPlan_NeedWith>
+  <PhobosSatPlan_NeedTelescope>Its memory lasts {DAYS} days with no home overhead</PhobosSatPlan_NeedTelescope>
   <PhobosSatPlan_AddPlace>Add a planned place</PhobosSatPlan_AddPlace>
   <PhobosSatPlan_PlannedLabel>Planned place {NUMBER}</PhobosSatPlan_PlannedLabel>
   <PhobosSatPlan_RemovePlace>Remove</PhobosSatPlan_RemovePlace>

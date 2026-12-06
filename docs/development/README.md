@@ -249,7 +249,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The hydrogen line](radio-hydrogen-line.md) (3 Dec 2026): radio astronomy, HL1 to HL20. A telescope in orbit built (0.185.0), untested.
 - [Huge radio telescopes](radio-huge-telescopes.md) (4 Dec 2026): a dish, a bowl, a valley off the map; HT1 to HT17. Built (0.193.0; ties 0.195.0), untested.
 - [Radio mail](radio-mail.md) (4 Dec 2026): inbox, postmarks, mail that waits and crosses by HF. All 6 slices built (0.197.0), untested.
-- [A laptop, a pocket terminal and a phone](radio-pocket-computers.md) (4 Dec 2026): mail in the wild, text for people, cells; letters (6 Dec). Design only.
+- [A laptop, a pocket terminal and a phone](radio-pocket-computers.md) (4 Dec 2026): mail, text, cells, letters. Letters' faults built; devices design only.
 - [A radio station for music and talk](radio-broadcast-station.md) (4 Dec 2026): hosts, tapes, fans, crews, towns; BR1 to BR49. Design only.
 - [Care, friends and frenemies by mail](radio-care-mail.md) (5 Dec 2026): therapy, tapes, pen pals; CL1-CL44. Built whole (0.227.0), untested.
 - [Dispatches](faction-dispatches.md) (5 Dec 2026): help from other factions, and dangers on its way; FD1 to FD24. All built, untested.

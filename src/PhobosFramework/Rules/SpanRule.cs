@@ -47,6 +47,25 @@ public static class SpanRule
         return Math.Max(longest, joined[0].From + (1.0 - joined[^1].To));
     }
 
+    /// <summary>
+    /// The stretches both sets cover at once, joined and in order (Framework 0.501.0, for the satellite planner's towns and aircraft: a call needs
+    /// one satellite both ends can see).
+    /// </summary>
+    public static List<(double From, double To)> Overlap(IEnumerable<(double From, double To)> one, IEnumerable<(double From, double To)> other)
+    {
+        List<(double From, double To)> a = Union(one), b = Union(other);
+        var both = new List<(double From, double To)>();
+        int i = 0, j = 0;
+        while (i < a.Count && j < b.Count)
+        {
+            double from = Math.Max(a[i].From, b[j].From), to = Math.Min(a[i].To, b[j].To);
+            if (to > from) both.Add((from, to));
+            if (a[i].To < b[j].To) i++;
+            else j++;
+        }
+        return both;
+    }
+
     /// <summary>The gaps between them, in order; a gap over the end is given as two pieces, one at each end.</summary>
     public static List<(double From, double To)> Gaps(IEnumerable<(double From, double To)> spans)
     {

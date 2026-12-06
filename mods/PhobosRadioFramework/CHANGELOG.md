@@ -62,6 +62,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.256.0] - 2026-12-06 - Draft
+
+The satellite planner's owed needs (SPL6 in satellite-planner.md, in the development records), on the owner's card "Now" of 6 Dec
+2026. Not yet tested in game (row 2003). No setting is new.
+
+### Added
+
+- **The planner's Needs lists towns, aircraft and radio telescopes**: towns you order mail from with no ground link, and your aircraft
+  in flight, count the hours one satellite sees both them and home; a planned place on another faction's town counts the same way.
+  Each radio telescope in orbit shows the hours it passes over a home or a ground station, and is marked short only when its memory
+  would fill first.
+
 ## [0.255.0] - 2026-12-06 - Draft
 
 Letters to friends that were never written (PG14 in radio-pocket-computers.md, in the development records), on the owner's answers of

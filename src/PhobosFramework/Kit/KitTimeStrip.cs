@@ -48,6 +48,14 @@ public static class KitTimeStrip
     /// <summary>The longest stretch no span covers, from 0 to 1, running over the end into the start (the strip repeats).</summary>
     public static float LongestGap(IReadOnlyList<KitSpan> spans) => (float)SpanRule.LongestGap(Pairs(spans));
 
+    /// <summary>The stretches both sets of spans cover at once, in a colour (<see cref="SpanRule.Overlap"/>).</summary>
+    public static List<KitSpan> Overlap(IReadOnlyList<KitSpan> one, IReadOnlyList<KitSpan> other, Color colour)
+    {
+        var both = new List<KitSpan>();
+        foreach ((double from, double to) in SpanRule.Overlap(Pairs(one), Pairs(other))) both.Add(new KitSpan((float)from, (float)to, colour));
+        return both;
+    }
+
     static Rect Piece(Rect rect, float from, float to) =>
         new(rect.x + rect.width * Mathf.Clamp01(from), rect.y, rect.width * (Mathf.Clamp01(to) - Mathf.Clamp01(from)), rect.height);
 

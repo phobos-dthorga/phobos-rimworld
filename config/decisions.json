@@ -148,32 +148,6 @@
       "asked": "2026-12-06"
     },
     {
-      "id": "needs-board-extra",
-      "question": "Should the satellite needs board's towns, aircraft and telescope (owed from slice 16) be built now?",
-      "context": "The needs board lists what a satellite could serve. Towns, aircraft and the radio telescope as needs were left owed. It is small.",
-      "options": [
-        {
-          "id": "now",
-          "label": "Now",
-          "detail": "Build it as a small slice of its own"
-        },
-        {
-          "id": "with-planner",
-          "label": "With the planner's next slice",
-          "detail": "Fold it into whatever planner work comes next"
-        },
-        {
-          "id": "after-tests",
-          "label": "After your test of row 1960",
-          "detail": "Wait for the needs board's own verdict first"
-        }
-      ],
-      "lean": "now",
-      "why": "It is small, adds to a board already built, and changes nothing else",
-      "from": "docs/development/satellite-planner.md",
-      "asked": "2026-12-06"
-    },
-    {
       "id": "jammer-upgrades-later",
       "question": "When should the jammer upgrades (JAM11: amplifier stages, cooling, a taller mast) come?",
       "context": "The record leaves them for later, with their own list. Their figures are balance: how far, how hot, how long a jammer may send.",
