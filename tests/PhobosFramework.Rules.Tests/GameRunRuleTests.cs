@@ -36,4 +36,44 @@ public class GameRunRuleTests
         Assert.Equal("[\"a\", \"b\\\\c\"]", GameRunRule.List(new[] { "a", "b\\c" }));
         Assert.Equal("[]", GameRunRule.List(new string[0]));
     }
+
+    [Fact]
+    public void ARequestNamesItsSaveAndItsScreens()
+    {
+        RunRequest request = GameRunRule.ReadRequest(new[]
+        {
+            "# the screens run",
+            "save\tDthorgaRun\r",
+            "",
+            "screen\tradio-mail\tselect=PhobosRadio_*\topen=Phobos.Radio.UI.Window_RadioMail:Open\twhatever=1",
+            "screen\tfleet\tmainTab=PhobosFleet",
+            "screen\t",
+            "later\tsomething",
+        });
+        Assert.Equal("DthorgaRun", request.Save);
+        Assert.Equal(2, request.Screens.Count);
+        Assert.Equal(("radio-mail", "PhobosRadio_*", "Phobos.Radio.UI.Window_RadioMail:Open", ""),
+            (request.Screens[0].Key, request.Screens[0].Select, request.Screens[0].Open, request.Screens[0].Tab));
+        Assert.Equal(("fleet", "PhobosFleet"), (request.Screens[1].Key, request.Screens[1].MainTab));
+    }
+
+    [Theory]
+    [InlineData("PhobosRadio_Station", "PhobosRadio_*", true)]
+    [InlineData("PhobosRadio_Station", "phobosradio_station", true)]
+    [InlineData("PhobosRadio_Station", "*Station", true)]
+    [InlineData("PhobosRadio_Station", "*Radio*", true)]
+    [InlineData("PhobosRadio_Station", "PhobosRadio_", false)]
+    [InlineData("PhobosRadio_Station", "", false)]
+    [InlineData(null, "*", false)]
+    public void NamesMatchWithAStarForAnyLetters(string? name, string pattern, bool matches)
+    {
+        Assert.Equal(matches, GameRunRule.Matches(name, pattern));
+    }
+
+    [Fact]
+    public void AnOpenFieldNamesAClassOrAStaticMethod()
+    {
+        Assert.Equal(("Phobos.Radio.UI.Dialog_QslAlbum", ""), GameRunRule.SplitOpen("Phobos.Radio.UI.Dialog_QslAlbum"));
+        Assert.Equal(("Phobos.Radio.UI.Window_RadioMail", "Open"), GameRunRule.SplitOpen("Phobos.Radio.UI.Window_RadioMail:Open"));
+    }
 }

@@ -135,15 +135,21 @@ public static class KitPictures
         if (closeAfter) Root.Shutdown();
     }
 
-    /// <summary>Saves what is on the screen under <paramref name="rect"/> (in the interface's units) as a picture.</summary>
-    static void Save(Rect rect, string path)
+    /// <summary>
+    /// Saves what is on the screen under <paramref name="rect"/> (in the interface's units, from the top left, as a window's rect is) as a
+    /// picture, cut to the screen. Call it after <c>WaitForEndOfFrame</c>, so the frame is whole. The run harness's screens run uses it too.
+    /// </summary>
+    public static void Save(Rect rect, string path)
     {
         float scale = Prefs.UIScale;
-        int w = Mathf.Min(Mathf.RoundToInt(rect.width * scale), Screen.width), h = Mathf.Min(Mathf.RoundToInt(rect.height * scale), Screen.height);
+        int x = Mathf.Clamp(Mathf.RoundToInt(rect.x * scale), 0, Screen.width - 1);
+        int top = Mathf.Clamp(Mathf.RoundToInt(rect.y * scale), 0, Screen.height - 1);
+        int w = Mathf.Min(Mathf.RoundToInt(rect.width * scale), Screen.width - x), h = Mathf.Min(Mathf.RoundToInt(rect.height * scale), Screen.height - top);
+        if (w <= 0 || h <= 0) throw new ArgumentException("The area " + rect + " is not on the screen.");
         var picture = new Texture2D(w, h, TextureFormat.RGB24, false);
         try
         {
-            picture.ReadPixels(new Rect(0f, Screen.height - h, w, h), 0, 0);
+            picture.ReadPixels(new Rect(x, Screen.height - top - h, w, h), 0, 0);
             picture.Apply();
             File.WriteAllBytes(path, picture.EncodeToPNG());
         }

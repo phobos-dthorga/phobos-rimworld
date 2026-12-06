@@ -61,4 +61,103 @@ public static class GameRunRule
         }
         return list.Append(']').ToString();
     }
+
+    /// <summary>
+    /// Reads a run's request (GR3, 6 Dec 2026), the file <c>request.txt</c> the tools write into the run's folder: one line each, its
+    /// fields apart by tabs. <c>save NAME</c> names the save to load (in the run's own data folder), and <c>screen KEY FIELD=VALUE ...</c>
+    /// names a screen to open and save as KEY.png. A screen's fields: <c>select</c> (what to select first: a defName, with * for any
+    /// letters, a thing's or comp's class, or <c>colonist</c>), <c>tab</c> (an inspect tab's class, opened on what is selected, or on
+    /// the first thing that has it), <c>mainTab</c> (a main button's defName) and <c>open</c> (a window's class, made new, or <c>Class:Method</c>, a static method that opens one). Blank lines,
+    /// lines starting with #, unknown lines and unknown fields are passed over, so an older game reads a newer request.
+    /// </summary>
+    public static RunRequest ReadRequest(IEnumerable<string> lines)
+    {
+        var request = new RunRequest();
+        foreach (string raw in lines)
+        {
+            string line = raw.TrimEnd('\r');
+            if (line.Length == 0 || line[0] == '#') continue;
+            string[] parts = line.Split('\t');
+            if (parts[0] == "save" && parts.Length > 1) request.Save = parts[1].Trim();
+            else if (parts[0] == "screen" && parts.Length > 1 && parts[1].Trim().Length > 0)
+            {
+                var screen = new RunScreen { Key = parts[1].Trim() };
+                for (int i = 2; i < parts.Length; i++)
+                {
+                    int equals = parts[i].IndexOf('=');
+                    if (equals <= 0) continue;
+                    string name = parts[i].Substring(0, equals).Trim(), value = parts[i].Substring(equals + 1).Trim();
+                    switch (name)
+                    {
+                        case "select": screen.Select = value; break;
+                        case "tab": screen.Tab = value; break;
+                        case "mainTab": screen.MainTab = value; break;
+                        case "open": screen.Open = value; break;
+                    }
+                }
+                request.Screens.Add(screen);
+            }
+        }
+        return request;
+    }
+
+    /// <summary>Whether a name matches a pattern with * for any letters, ignoring case ("PhobosRadio_*" matches "PhobosRadio_Station").</summary>
+    public static bool Matches(string? name, string? pattern)
+    {
+        if (name == null || string.IsNullOrEmpty(pattern)) return false;
+        return Match(name.ToLowerInvariant(), 0, pattern!.ToLowerInvariant(), 0);
+    }
+
+    static bool Match(string name, int n, string pattern, int p)
+    {
+        while (p < pattern.Length)
+        {
+            if (pattern[p] == '*')
+            {
+                for (int skip = n; skip <= name.Length; skip++)
+                    if (Match(name, skip, pattern, p + 1)) return true;
+                return false;
+            }
+            if (n >= name.Length || name[n] != pattern[p]) return false;
+            n++;
+            p++;
+        }
+        return n == name.Length;
+    }
+
+    /// <summary>Splits an <c>open</c> field into its class and, after a colon, its static method ("" when it names a class to make new).</summary>
+    public static (string type, string method) SplitOpen(string open)
+    {
+        int colon = open.LastIndexOf(':');
+        return colon <= 0 ? (open, "") : (open.Substring(0, colon), open.Substring(colon + 1));
+    }
+}
+
+/// <summary>What a run is asked to do beyond its kind: the save to load and the screens to open (<see cref="GameRunRule.ReadRequest"/>).</summary>
+public sealed class RunRequest
+{
+    /// <summary>The save to load, by its name without .rws; empty for none.</summary>
+    public string Save = "";
+
+    /// <summary>The screens to open, in order.</summary>
+    public readonly List<RunScreen> Screens = new();
+}
+
+/// <summary>One screen a run opens and saves as a picture (<see cref="GameRunRule.ReadRequest"/> says what each field holds).</summary>
+public sealed class RunScreen
+{
+    /// <summary>The picture's name, KEY.png.</summary>
+    public string Key = "";
+
+    /// <summary>What to select first; empty for nothing.</summary>
+    public string Select = "";
+
+    /// <summary>An inspect tab's class to open on what is selected.</summary>
+    public string Tab = "";
+
+    /// <summary>A main button's defName to open.</summary>
+    public string MainTab = "";
+
+    /// <summary>A window's class, or Class:Method.</summary>
+    public string Open = "";
 }

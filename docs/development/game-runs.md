@@ -1,6 +1,9 @@
 # The game running itself: checks and pictures overnight
 
-**Status (6 Dec 2026):** slice 1 built, not yet run against the real game: the run harness in D'thorga Framework (`GameRuns`,
+**Status (6 Dec 2026):** slice 1 built and run (night 27); **GR3 and GR4 built, not yet run** (the owner's go of 6 Dec 2026: "The
+very latest save should be good enough, and let's proceed with these slices"): the Framework's `screens` kind loads the standard
+save and saves a picture of each of 25 screens in `config/game-runs.json`; phobos-modkit 1.197.0 copies the standard save
+(`game-runs standard`), compares, accepts, flags and publishes. The Companion's Game runs page is not built yet. Slice 1: the run harness in D'thorga Framework (`GameRuns`,
 `-dthorga-run=KIND:FOLDER`, unreleased), phobos-modkit 1.194.0's `game-runs` with its log guard, GR1's start-up check
 (`scripts/game-runs.py`, the advisory gate step "game runs", the night step `take --kind startup --stale --apply`, and the
 Workshop upload's refusal), and the picture run on a data folder of its own under the same guard. Its first run is night 27, after
@@ -146,6 +149,26 @@ flowchart LR
   whose code did not is flagged. Accept and Flag on the review page (card 5).
 - GR4 crops and names them: docs pictures are replaced and committed by the run's own commit step, through the gate, with the guide's
   note that pictures may change; Workshop pictures go to the Picks page (card 7).
+
+**As built (6 Dec 2026, Framework unreleased, kit 1.197.0):**
+
+- **The save** is the owner's newest (their word: "The very latest save should be good enough"), copied once by `game-runs standard
+  --apply` into the kit's cache on K: and from there into each run's own data folder as `DthorgaRun.rws`, so the owner's saves are
+  only read. It is the GR6 standard too, when GR6 is built. It loads only with the owner's whole list, so the run is `all` only, and
+  due when an install of ours or the game's build changes. Timeout one hour (agent default: start, load and 25 screens).
+- **How a screen is opened** (agent choices): the game closes every window and the selection first, and keeps the game paused. A
+  `tab` with nothing to `select` opens on the first thing that has that tab, the player's own first; `open` makes the window new, or
+  calls its own `Open` method, each parameter filled from what is selected (the thing, its comp, its map, the map's place, a
+  colonist), the overload this save fills best chosen; `mainTab` opens a main button. A screen that cannot be opened on this save is
+  **passed over with the reason**, never a finding; errors in our log while drawing one still are.
+- **Compared** at 0.5% of pixels differing by more than 24 of 255 (agent defaults, per kind in the config); the kit reads the PNGs
+  itself, so nothing need be installed. "Code changed" means a file in the screen's `code` changed in the repository since it was
+  accepted, which is not always what is installed: a rough guide, labelled so.
+- **GR4** publishes only **accepted** pictures, never a flagged one: docs pictures to `docs/player-guide/images/screens/`, for the
+  caller to commit through the gate; Workshop ones offered on Picks (none named yet). No cropping beyond the window's own edges yet:
+  a window's picture is already cut to the window.
+- **Not built yet:** the Companion's Game runs page with Accept and Flag (until then, `game-runs accept` and `flag`), a guide page
+  showing the screens (after the first accepted set, so its pictures exist), and a night step for screens.
 
 ### GR5, the contact sheet
 

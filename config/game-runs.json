@@ -13,6 +13,44 @@
     "category": ["D'thorga *"]
   },
   "kinds": [
-    {"name": "startup", "what": "GR1: the game loads with our mods and reaches its main menu; its log is read for errors and warnings of ours.", "timeout": 1800}
+    {
+      "name": "startup",
+      "what": "GR1: the game loads with our mods and reaches its main menu; its log is read for errors and warnings of ours.",
+      "timeout": 1800
+    },
+    {
+      "name": "screens",
+      "what": "GR3: loads the standard save (a copy of the owner's newest) with the whole list and saves a picture of each screen of ours.",
+      "mods": ["all"],
+      "save": true,
+      "timeout": 3600,
+      "screens": [
+        {"key": "radio-mail", "title": "Mail and data", "open": "Phobos.Radio.UI.Window_RadioMail:Open", "code": ["src/PhobosRadio/UI/Window_RadioMail*.cs", "src/PhobosRadio/UI/RadioMail*.cs", "src/PhobosRadio/UI/MailMapPicture.cs"], "docs": "docs/player-guide/images/screens/radio-mail.png"},
+        {"key": "qsl-album", "title": "The QSL album", "open": "Phobos.Radio.UI.Dialog_QslAlbum", "code": ["src/PhobosRadio/UI/Dialog_QslAlbum.cs", "src/PhobosRadio/Physics/QslShipArt.cs"], "docs": "docs/player-guide/images/screens/qsl-album.png"},
+        {"key": "sstv-album", "title": "The SSTV album", "open": "Phobos.Radio.UI.Dialog_SstvAlbum", "code": ["src/PhobosRadio/UI/Dialog_SstvAlbum.cs"], "docs": "docs/player-guide/images/screens/sstv-album.png"},
+        {"key": "radio-log", "title": "A station's log tab", "tab": "Phobos.Radio.UI.ITab_RadioLog", "code": ["src/PhobosRadio/UI/ITab_RadioLog.cs", "src/PhobosRadio/UI/StationPanel.cs"], "docs": "docs/player-guide/images/screens/radio-log.png"},
+        {"key": "radio-net", "title": "A station's net tab", "tab": "Phobos.Radio.UI.ITab_RadioNet", "code": ["src/PhobosRadio/UI/ITab_RadioNet.cs", "src/PhobosRadio/UI/StationPanel.cs"], "docs": "docs/player-guide/images/screens/radio-net.png"},
+        {"key": "radio-waterfall", "title": "A station's waterfall tab", "tab": "Phobos.Radio.UI.ITab_RadioWaterfall", "code": ["src/PhobosRadio/UI/ITab_RadioWaterfall.cs"], "docs": "docs/player-guide/images/screens/radio-waterfall.png"},
+        {"key": "radio-hf-bands", "title": "A station's HF bands tab", "tab": "Phobos.Radio.UI.ITab_RadioHfBands", "code": ["src/PhobosRadio/UI/ITab_RadioHfBands.cs"], "docs": "docs/player-guide/images/screens/radio-hf-bands.png"},
+        {"key": "satellite-planner", "title": "The satellite planner", "open": "Phobos.Radio.UI.Window_SatellitePlanner:Open", "code": ["src/PhobosRadio/UI/Window_SatellitePlanner.cs"], "docs": "docs/player-guide/images/screens/satellite-planner.png"},
+        {"key": "research-net", "title": "The research net", "open": "Phobos.Radio.UI.Window_ResearchNet:Open", "code": ["src/PhobosRadio/UI/Window_ResearchNet.cs"], "docs": "docs/player-guide/images/screens/research-net.png"},
+        {"key": "joint-research", "title": "Joint research", "open": "Phobos.Radio.UI.Window_JointResearch:Open", "code": ["src/PhobosRadio/UI/Window_JointResearch.cs", "src/PhobosRadio/UI/Dialog_JointPaper.cs"], "docs": "docs/player-guide/images/screens/joint-research.png"},
+        {"key": "papers-and-folders", "title": "Papers and folders", "open": "Phobos.Radio.UI.Window_PapersAndFolders:Open", "code": ["src/PhobosRadio/UI/Window_PapersAndFolders.cs"], "docs": "docs/player-guide/images/screens/papers-and-folders.png"},
+        {"key": "price-list", "title": "The price list", "open": "Phobos.Radio.UI.Window_PriceList:Open", "code": ["src/PhobosRadio/UI/Window_PriceList.cs"], "docs": "docs/player-guide/images/screens/price-list.png"},
+        {"key": "backbone", "title": "The backbone", "open": "Phobos.Radio.UI.Window_Backbone:Open", "code": ["src/PhobosRadio/UI/Window_Backbone.cs"], "docs": "docs/player-guide/images/screens/backbone.png"},
+        {"key": "radar-scope", "title": "The radar scope", "open": "Phobos.Radio.UI.Dialog_RadarScope:Open", "code": ["src/PhobosRadio/UI/Dialog_RadarScope.cs"], "docs": "docs/player-guide/images/screens/radar-scope.png"},
+        {"key": "identity", "title": "A colonist's identity tab", "tab": "Phobos.Framework.Identity.ITab_PhobosIdentity", "code": ["src/PhobosFramework/Identity/*.cs"], "docs": "docs/player-guide/images/screens/identity.png"},
+        {"key": "tape-shelf", "title": "A tape shelf", "tab": "Phobos.Framework.Interface.ITab_PhobosTapeShelf", "code": ["src/PhobosFramework/UI/ITab_PhobosTapeShelf.cs"], "docs": "docs/player-guide/images/screens/tape-shelf.png"},
+        {"key": "logbook", "title": "A logbook", "tab": "Phobos.Framework.Interface.ITab_PhobosLogbook", "code": ["src/PhobosFramework/UI/ITab_PhobosLogbook.cs"], "docs": "docs/player-guide/images/screens/logbook.png"},
+        {"key": "building-upgrades", "title": "A building's upgrades", "select": "Phobos.Framework.Upgrades.CompPhobosBuildingUpgrades", "open": "Phobos.Framework.Upgrades.Dialog_PhobosBuildingUpgrades", "code": ["src/PhobosFramework/Upgrades/Dialog_PhobosBuildingUpgrades.cs"], "docs": "docs/player-guide/images/screens/building-upgrades.png"},
+        {"key": "fleet", "title": "The fleet board", "mainTab": "PhobosFleetBoard", "code": ["src/PhobosFramework.Vehicles/Presentation/MainTabWindow_PhobosFleet.cs"], "docs": "docs/player-guide/images/screens/fleet.png"},
+        {"key": "vehicle-dashboard", "title": "A vehicle's dashboard", "tab": "Phobos.VehicleSystems.ITab_VehicleDashboard", "code": ["src/PhobosFramework.Vehicles/Presentation/ITab_VehicleDashboard.cs"], "docs": "docs/player-guide/images/screens/vehicle-dashboard.png"},
+        {"key": "vehicle-systems", "title": "A vehicle's systems", "tab": "Phobos.VehicleSystems.ITab_VehicleSystems", "code": ["src/PhobosFramework.Vehicles/Presentation/ITab_VehicleSystems*.cs"], "docs": "docs/player-guide/images/screens/vehicle-systems.png"},
+        {"key": "vehicle-health", "title": "A vehicle's health", "tab": "Phobos.VehicleSystems.ITab_PhobosVehicleHealth", "code": ["src/PhobosFramework.Vehicles/Presentation/ITab_PhobosVehicleHealth.cs", "src/PhobosFramework.Vehicles/Presentation/HealthWords.cs"], "docs": "docs/player-guide/images/screens/vehicle-health.png"},
+        {"key": "vehicle-schematic", "title": "A vehicle's schematic", "tab": "Phobos.VehicleSystems.ITab_PhobosVehicleSchematic", "code": ["src/PhobosFramework.Vehicles/Presentation/ITab_PhobosVehicleSchematic.cs", "src/PhobosFramework.Vehicles/Presentation/Schematic*.cs"], "docs": "docs/player-guide/images/screens/vehicle-schematic.png"},
+        {"key": "vehicle-fittings", "title": "A vehicle's fittings", "select": "Phobos.VehicleSystems.CompPhobosVehicleSystems", "open": "Phobos.VehicleSystems.Dialog_PhobosVehicleFittings", "code": ["src/PhobosFramework.Vehicles/Presentation/Dialog_PhobosVehicleFittings.cs", "src/PhobosFramework.Vehicles/Presentation/FittingText.cs"], "docs": "docs/player-guide/images/screens/vehicle-fittings.png"},
+        {"key": "cold-box", "title": "A cold box's contents", "tab": "Phobos.VehicleSystems.ITab_PhobosColdBoxContents", "code": ["src/PhobosFramework.Vehicles/SetOut/Building_PhobosColdBox.cs"], "docs": "docs/player-guide/images/screens/cold-box.png"}
+      ]
+    }
   ]
 }

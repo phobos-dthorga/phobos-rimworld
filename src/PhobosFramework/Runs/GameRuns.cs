@@ -18,7 +18,9 @@ namespace Phobos.Framework.Runs;
 /// <remarks>
 /// Kinds: <c>startup</c> (GR1, the start-up check), which only reaches the main menu and says so: the tools read the game's log for
 /// what went wrong on the way, as only a full start shows; and <c>kit-pictures</c>, the UI kit's gallery pictures
-/// (<see cref="KitPictures"/>, which still answers its own argument as well). The tools (phobos-modkit's <c>game-runs</c>) start the
+/// (<see cref="KitPictures"/>, which still answers its own argument as well); and <c>screens</c> (GR3), which loads the save its
+/// request names and saves a picture of each screen on its list (<see cref="RunScreens"/>; the request is FOLDER/request.txt,
+/// <see cref="GameRunRule.ReadRequest"/>), writing FOLDER/screens.json with what was taken and what was passed over. The tools (phobos-modkit's <c>game-runs</c>) start the
 /// game with a data folder of its own, so a run never writes the player's saves, settings or mod list.
 /// </remarks>
 [StaticConstructorOnStartup]
@@ -30,6 +32,12 @@ public static class GameRuns
     /// <summary>The file a run leaves in its folder, last, so the tools know it finished.</summary>
     public const string RunFile = "run.json";
 
+    /// <summary>What the tools ask of a run beyond its kind: the save and the screens (<see cref="GameRunRule.ReadRequest"/>).</summary>
+    public const string RequestFile = "request.txt";
+
+    /// <summary>What a screens run took and passed over, written before run.json.</summary>
+    public const string ScreensFile = "screens.json";
+
     static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework", "Runs");
 
     static GameRuns()
@@ -40,7 +48,7 @@ public static class GameRuns
             Logger.Error("The run argument -" + Argument + "=" + value + " is not KIND:FOLDER, so no run starts.");
             return;
         }
-        Find.Root.StartCoroutine(Run(kind, folder));
+        RunHost.Begin(Run(kind, folder));
     }
 
     static IEnumerator Run(string kind, string folder)
@@ -56,6 +64,17 @@ public static class GameRuns
             case "kit-pictures":
                 yield return KitPictures.Take(folder, closeAfter: false);
                 break;
+            case "screens":
+                RunRequest request = GameRunRule.ReadRequest(File.Exists(Path.Combine(folder, RequestFile))
+                    ? File.ReadAllLines(Path.Combine(folder, RequestFile)) : new string[0]);
+                bool loaded = false;
+                if (request.Save.Length > 0) yield return RunScreens.LoadSave(request.Save, ok => loaded = ok);
+                found["loadedSave"] = loaded ? "true" : "false";
+                var taken = new List<string>();
+                var passed = new List<(string key, string why)>();
+                if (loaded) yield return RunScreens.Take(request.Screens, folder, taken, passed);
+                WriteScreens(folder, request.Save, loaded, taken, passed);
+                break;
             default:
                 Logger.Error("No run of kind \"" + kind + "\" is known; the game closes without doing one.");
                 found["unknownKind"] = GameRunRule.Quote(kind);
@@ -64,6 +83,20 @@ public static class GameRuns
         Write(folder, kind, found);
         Logger.Info("The " + kind + " run is done and written to " + folder + "; the game closes now.");
         Root.Shutdown();
+    }
+
+    /// <summary>screens.json: the save, whether it loaded, the screens taken and those passed over with why.</summary>
+    static void WriteScreens(string folder, string save, bool loaded, List<string> taken, List<(string key, string why)> passed)
+    {
+        IEnumerable<string> passedOnes = passed.Select(p => "{\"key\": " + GameRunRule.Quote(p.key) + ", \"why\": " + GameRunRule.Quote(p.why) + "}");
+        var lines = new List<string>
+        {
+            "  \"save\": " + GameRunRule.Quote(save),
+            "  \"loaded\": " + (loaded ? "true" : "false"),
+            "  \"taken\": " + GameRunRule.List(taken),
+            "  \"passed\": [" + string.Join(", ", passedOnes) + "]",
+        };
+        File.WriteAllText(Path.Combine(folder, ScreensFile), "{\n" + string.Join(",\n", lines) + "\n}\n");
     }
 
     /// <summary>run.json: which run, when it finished, at which builds and with which mods, as the game loaded them.</summary>
