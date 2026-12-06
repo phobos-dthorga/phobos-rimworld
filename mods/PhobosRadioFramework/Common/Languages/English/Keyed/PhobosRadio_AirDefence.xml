@@ -33,6 +33,10 @@
   <PhobosRadio_SettingAirDefenceEngagesInboundDesc>While a radar holds a drop or air raid back, your missile batteries fire at it as it comes within their reach, and each hit means fewer raiders arrive; a raid cut down far enough turns back. It spends missiles. Off, batteries fire only at what is over the colony.</PhobosRadio_SettingAirDefenceEngagesInboundDesc>
   <PhobosRadio_SettingAirDefenceFiresAtUnidentified>Air defence fires at unidentified contacts</PhobosRadio_SettingAirDefenceFiresAtUnidentified>
   <PhobosRadio_SettingAirDefenceFiresAtUnidentifiedDesc>Off, a battery waits until the radar has made out that a contact is hostile, which takes a while and goes faster with a colonist on radar watch; pods that fall with no warning are not fired on. On, it fires at anything hostile at once. It never fires at friends or neutrals either way.</PhobosRadio_SettingAirDefenceFiresAtUnidentifiedDesc>
+  <!-- Radio 0.237.0 (ACM14). -->
+  <PhobosRadio_SettingSamCountermeasures>Chaff and flares can draw your missiles off</PhobosRadio_SettingSamCountermeasures>
+  <PhobosRadio_SettingSamCountermeasuresDesc>On by default. Aircraft with chaff and flares (with D'thorga Framework's vehicles) fire them when your batteries launch at them, and a missile that homes on heat or radar may go for them instead, as missiles fired at your own aircraft do. The short-range missile's tracker can be confused by flares; the medium- and long-range missiles are guided by radar and can be drawn by chaff. Off: your missiles ignore countermeasures.</PhobosRadio_SettingSamCountermeasuresDesc>
+  <PhobosRadio_SamLured>The {AIRCRAFT}'s chaff and flares drew our {MISSILE} off.</PhobosRadio_SamLured>
 
   <!-- Orbital surveillance (Radio 0.96.0, RD33). -->
   <PhobosOrbit_Found>{RADAR} has found something in orbit: {WHAT}.</PhobosOrbit_Found>

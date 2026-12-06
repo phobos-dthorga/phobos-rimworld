@@ -337,6 +337,9 @@
         <reloadTicks>90</reloadTicks>
         <aircraftDamage>120</aircraftDamage>
         <missileFlyingDef>PhobosRadio_MissileShortRangeFlying</missileFlyingDef>
+        <!-- Radio 0.237.0 (ACM14): steered along its operator's sight, as the Rapier, while its tracker follows the missile's own tail
+             flare; decoy flares in the tracker's view confuse it, so flares are the nearest lure [A]. -->
+        <seeker>Heat</seeker>
         <launchSound>RocketswarmLauncher_Fire</launchSound>
         <hitSound>Explosion_Bomb</hitSound>
         <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherShortRangeRails</railsTexPath>
@@ -512,6 +515,8 @@
         <reloadTicks>180</reloadTicks>
         <aircraftDamage>400</aircraftDamage>
         <missileFlyingDef>PhobosRadio_MissileMediumRangeFlying</missileFlyingDef>
+        <!-- Radio 0.237.0 (ACM14): semi-active radar homing, as the Hawk; chaff draws it. -->
+        <seeker>Radar</seeker>
         <launchSound>RocketswarmLauncher_Fire</launchSound>
         <hitSound>Explosion_Bomb</hitSound>
         <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherMediumRangeRails</railsTexPath>
@@ -686,6 +691,8 @@
         <reloadTicks>300</reloadTicks>
         <aircraftDamage>900</aircraftDamage>
         <missileFlyingDef>PhobosRadio_MissileLongRangeFlying</missileFlyingDef>
+        <!-- Radio 0.237.0 (ACM14): steered by command from its guidance radar, as the S-75; chaff that blinds the radar draws it [A]. -->
+        <seeker>Radar</seeker>
         <launchSound>RocketswarmLauncher_Fire</launchSound>
         <hitSound>Explosion_Bomb</hitSound>
         <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherLongRangeRails</railsTexPath>

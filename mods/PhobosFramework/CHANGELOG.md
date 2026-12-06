@@ -77,6 +77,14 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.483.0] - 2026-12-06 - Draft
+
+The Radio Framework's missile batteries meet aircraft's chaff and flares by the same rule. Not yet tested in game (row 1958). No setting is new here; the Radio Framework's is. The design is docs/development/aircraft-countermeasures.md (ACM14).
+
+### For modders
+
+- **AirTargets.ShotAt and AirTargets.Lure** (slice 13 of the 6 Dec 2026 round): another mod's air defence calls ShotAt when it launches at an aircraft, so one that dispenses by itself fires its salvo, and Lure as its missile arrives, for the chance that salvo draws a missile of a given seeker off (LureRule). Nothing filled without the vehicle part.
+
 ## [0.482.0] - 2026-12-06 - Draft
 
 Chaff and flares that draw missiles off, by what each missile homes on, on a map and over the world map alike. Not yet tested in game (row 1957). One setting is new (Flares can start fires, off). The design is docs/development/aircraft-countermeasures.md (ACM9 to ACM13, ACM15, ACM18).

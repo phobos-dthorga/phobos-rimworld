@@ -86,6 +86,14 @@ public class RadioSettings : ModSettings
     public bool airDefenceFiresAtUnidentified;
 
     /// <summary>
+    /// Whether aircraft's chaff and flares can draw the colony's own missiles off (Radio 0.237.0, slice 13 of the 6 Dec 2026 round; ACM14 in
+    /// docs/development/aircraft-countermeasures.md), by the same rule as missiles fired at the player's aircraft, and raiders' aircraft
+    /// dispense at a launch. A moderate risk, gradual and told by a message: on by default (the record's lean). Needs D'thorga Framework's
+    /// vehicle part; without it nothing dispenses.
+    /// </summary>
+    public bool samCountermeasures = true;
+
+    /// <summary>
     /// Whether missile batteries fire at a held raid while it is still on its way in on the world map, thinning it (Radio 0.85.0; RD10, the
     /// owner's card of 30 Nov 2026). A benefit that spends missiles: on by default.
     /// </summary>
@@ -336,6 +344,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref wordOfMouthRaidWarnings, "wordOfMouthRaidWarnings", true);
         Scribe_Values.Look(ref radarHoldsRaids, "radarHoldsRaids", true);
         Scribe_Values.Look(ref airDefenceFiresAtUnidentified, "airDefenceFiresAtUnidentified");
+        Scribe_Values.Look(ref samCountermeasures, "samCountermeasures", true);
         Scribe_Values.Look(ref airDefenceEngagesInbound, "airDefenceEngagesInbound", true);
         Scribe_Values.Look(ref orbitFoundOnlyByRadar, "orbitFoundOnlyByRadar");
         Scribe_Values.Look(ref orbitShownOnlyWhileCovered, "orbitShownOnlyWhileCovered");
@@ -732,6 +741,9 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingAirDefenceEngagesInboundDesc".Translate());
         list.Check("PhobosRadio_SettingAirDefenceFiresAtUnidentified".Translate(), ref s.airDefenceFiresAtUnidentified,
             Defaults.airDefenceFiresAtUnidentified, "PhobosRadio_SettingAirDefenceFiresAtUnidentifiedDesc".Translate());
+        // Radio 0.237.0 (ACM14): chaff and flares draw our missiles off, on until turned off.
+        list.Check("PhobosRadio_SettingSamCountermeasures".Translate(), ref s.samCountermeasures, Defaults.samCountermeasures,
+            "PhobosRadio_SettingSamCountermeasuresDesc".Translate());
         // Radio 0.96.0: orbital surveillance (RD33). Both off: the owner's word, "because of how much of the game it changes".
         list.Section("PhobosRadio_SectionOrbit".Translate());
         list.Check("PhobosRadio_SettingOrbitFoundOnlyByRadar".Translate(), ref s.orbitFoundOnlyByRadar, Defaults.orbitFoundOnlyByRadar,

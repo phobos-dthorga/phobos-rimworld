@@ -34,6 +34,13 @@ public static class AirdropHooks
             v.TakeDamage(new DamageInfo(DamageDefOf.Bullet, amount, armorPenetration: 0.5f));
             Seen.Note("airdrop.aircraft-hit", v);
         };
+        // Framework 0.483.0 (ACM14): another mod's missile batteries (the Radio Framework's) honour countermeasures by the one rule.
+        AirTargets.ShotAt = thing =>
+        {
+            if (thing is VehiclePawn v && v.Spawned && OnMapFlight.Airborne(v)) global::Phobos.VehicleSystems.AirCombat.AutoSalvo(v);
+        };
+        AirTargets.Lure = (thing, seeker) =>
+            thing is VehiclePawn v && v.Spawned && global::Phobos.VehicleSystems.AirCombat.SalvoActive(v) ? global::Phobos.VehicleSystems.AirCombat.LureChance(v, seeker, int.MaxValue) : 0.0;
     }
 
     static bool Hostile(VehiclePawn v) => v.Faction != null && v.Faction.HostileTo(Faction.OfPlayer);

@@ -154,6 +154,9 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1958": {"parts": {
+      "a message says its chaff and flares drew the missile off": ["radio.sam-lured"]
+    }},
     "1957": {"parts": {
       "a salvo goes by itself": ["aircraft.auto-salvo"],
       "A missile now and then goes off to one side": ["aircraft.lured"],

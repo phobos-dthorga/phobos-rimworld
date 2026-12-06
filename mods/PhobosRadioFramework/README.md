@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.236.0, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.237.0, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
 
 ## Read this first (gotchas)
 
@@ -269,6 +269,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Other factions hear our carried radars | While one of your aircraft's radars transmits, an enemy radar site within its reach that hears it readies its faction's missiles for that aircraft for 6 hours, and a message says so. Standby keeps it quiet. Acts only with D'thorga Framework's Enemy air defences fire at your aircraft on | On |
 | Air defence engages inbound raids on the world map | While a radar holds a drop or air raid back, missile batteries fire at it as it comes into reach; each hit means fewer raiders, and a raid cut down far enough turns back. It spends missiles | On |
 | Air defence fires at unidentified contacts | Off, a battery waits until the radar makes out that a contact is hostile (faster with someone on radar watch), and pods that fall with no warning are not fired on. On, it fires at anything hostile at once. Never at friends or neutrals | Off |
+| Chaff and flares can draw your missiles off | Aircraft with chaff and flares (with D'thorga Framework's vehicles) fire them when your batteries launch at them, and a short-range missile may go for the flares, a medium- or long-range one for the chaff, with a message. Off, your missiles ignore countermeasures | On |
 | Orbital objects are found only by radar | Asteroids, stations and wrecks in orbit are hidden on the world map until found: by a long-range radar with space surveillance, a quest, your orbital scanner, or landing there. **It changes a colony already under way**: everything not yet found disappears from the map | Off |
 | Orbital objects show only while a radar covers them | An object in orbit is drawn only while a radar with space surveillance sees it; out of sight it is still known and can be flown to | Off |
 | Time for a satellite to go round the planet | How long each of your satellites takes for one lap: 1½ hours as in real life (passes of about ten minutes), 3, 6 or 12 hours. Longer laps give longer passes | 6 hours |

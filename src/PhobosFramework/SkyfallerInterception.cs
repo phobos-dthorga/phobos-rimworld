@@ -69,4 +69,11 @@ public static class AirTargets
 
     /// <summary>Hits an aircraft in the air with this much bullet damage.</summary>
     public static Action<Thing, float>? Hit;
+
+    /// <summary>A missile was launched at an aircraft in the air (Framework 0.483.0, ACM14): one that dispenses by itself fires its salvo.</summary>
+    public static Action<Thing>? ShotAt;
+
+    /// <summary>The chance a missile of this seeker, arriving now, goes for the aircraft's chaff or flares instead (Framework 0.483.0, ACM14):
+    /// 0 with no salvo in the air.</summary>
+    public static Func<Thing, Phobos.Framework.Rules.SeekerKind, double>? Lure;
 }

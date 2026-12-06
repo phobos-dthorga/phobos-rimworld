@@ -309,6 +309,9 @@ public class CompProperties_SamLauncher : CompProperties
     public float aircraftDamage = 120f;
     /// <summary>The missile in flight: a thing of class <see cref="PhobosSamMissile"/>.</summary>
     public ThingDef? missileFlyingDef;
+    /// <summary>What its missile homes on (Radio 0.237.0; ACM10 and ACM14 in docs/development/aircraft-countermeasures.md): flares lure a heat
+    /// seeker (and confuse a tracker that follows the missile's own flare), chaff a radar-guided one; nothing lures one marked None.</summary>
+    public Phobos.Framework.Rules.SeekerKind seeker = Phobos.Framework.Rules.SeekerKind.None;
     public SoundDef? launchSound;
     public SoundDef? hitSound;
     /// <summary>The rails, drawn over the base and trained to the target's bearing.</summary>

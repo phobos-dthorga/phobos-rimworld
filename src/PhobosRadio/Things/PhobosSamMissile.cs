@@ -34,6 +34,7 @@ public class PhobosSamMissile : Thing
     private int raidFireTick = -1;
     private int age;
     private SoundDef? hitSound;
+    private Phobos.Framework.Rules.SeekerKind seeker;
 
     public override Vector3 DrawPos => new(at.x, def.Altitude, at.z);
 
@@ -44,7 +45,10 @@ public class PhobosSamMissile : Thing
         if (missile == null) return null;
         missile.target = target;
         missile.heading = Flat(target.DrawPos - missile.at);
-        return Spawn(missile, launcher);
+        Spawn(missile, launcher);
+        // Radio 0.237.0 (ACM14): an aircraft that dispenses by itself (any raider's) fires its salvo at the launch.
+        if (RadioMod.Settings.samCountermeasures && target is Pawn) AirTargets.ShotAt?.Invoke(target);
+        return missile;
     }
 
     /// <summary>Launches a missile from a launcher at a held raid on its way in: off the map, along the raid's bearing.</summary>
@@ -80,6 +84,7 @@ public class PhobosSamMissile : Thing
         missile.aircraftDamage = props.aircraftDamage;
         missile.raidersPerHit = props.raidersPerHit;
         missile.hitSound = props.hitSound;
+        missile.seeker = props.seeker;
         return missile;
     }
 
@@ -162,6 +167,12 @@ public class PhobosSamMissile : Thing
         MapComponent_PhobosAirDefence.For(map).NoteArrived(hitThing);
         bool aircraft = hitThing is Pawn;
         string kind = aircraft ? "aircraft" : "pod";
+        if (Lured(hitThing, aircraft))
+        {
+            Burst(map, 1.5f, false);
+            Destroy();
+            return;
+        }
         if (!Rand.Chance(chance))
         {
             if (Seen.Wants("radio.sam-miss", launcher, kind)) Seen.Note("radio.sam-miss", launcher, "at " + hitThing.LabelShort, kind);
@@ -181,6 +192,22 @@ public class PhobosSamMissile : Thing
             if (Seen.Wants("radio.sam-hit", launcher, kind)) Seen.Note("radio.sam-hit", launcher, hitThing.LabelShort + ", " + downed + " downed", kind);
         }
         Destroy();
+    }
+
+    /// <summary>
+    /// Whether the aircraft's chaff or flares drew it off (Radio 0.237.0; ACM14): with the setting on, a missile that homes on heat or radar
+    /// has one roll by D'thorga Framework's rule (<c>LureRule</c>) while the aircraft's salvo is in the air. A message says so; it bursts
+    /// harmlessly beside the aircraft.
+    /// </summary>
+    private bool Lured(Thing aircraftThing, bool aircraft)
+    {
+        if (!aircraft || seeker == Phobos.Framework.Rules.SeekerKind.None || !RadioMod.Settings.samCountermeasures || AirTargets.Lure == null) return false;
+        double lure = AirTargets.Lure(aircraftThing, seeker);
+        if (lure <= 0.0 || !Rand.Chance((float)lure)) return false;
+        Messages.Message("PhobosRadio_SamLured".Translate(aircraftThing.LabelShort.Named("AIRCRAFT"), def.label.Named("MISSILE")).Resolve(),
+            new LookTargets(aircraftThing), MessageTypeDefOf.NeutralEvent, false);
+        if (Seen.Wants("radio.sam-lured", launcher, seeker.ToString())) Seen.Note("radio.sam-lured", launcher, "by " + aircraftThing.LabelShort, seeker.ToString());
+        return true;
     }
 
     /// <summary>It left the map towards a raid on its way in: the hit is rolled now, and a hit thins the raid.</summary>
@@ -232,5 +259,6 @@ public class PhobosSamMissile : Thing
         Scribe_Values.Look(ref raidFireTick, "PhobosSam_RaidFire", -1);
         Scribe_Values.Look(ref age, "PhobosSam_Age");
         Scribe_Defs.Look(ref hitSound, "PhobosSam_HitSound");
+        Scribe_Values.Look(ref seeker, "PhobosSam_Seeker", Phobos.Framework.Rules.SeekerKind.None);
     }
 }

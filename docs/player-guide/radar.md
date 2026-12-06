@@ -112,6 +112,9 @@ Make **missiles** at the fabrication bench. Colonists haul them to the launcher.
 - **Pods that fall with no warning are not fired on**, unless you turn on **Air defence fires at unidentified contacts**. Friends and neutrals are never fired at on purpose.
 - **Hold fire** stops its launchers. Use it when a friend flies in, if [mistakes](help-from-other-factions.md#your-own-missiles) are on.
 - **Gun turrets within a fire-control radar's ring aim better** at aircraft and falling pods.
+- **Raiders' aircraft fire chaff and flares at your launches**, with D'thorga Framework's vehicles. A short-range missile may be drawn
+  off by the flares, a medium- or long-range one by the chaff, and a message says so. **Chaff and flares can draw your missiles off**
+  turns it off.
 
 | Upgrade | What it does |
 | --- | --- |

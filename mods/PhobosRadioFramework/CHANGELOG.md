@@ -62,6 +62,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.237.0] - 2026-12-06 - Draft
+
+Chaff and flares can draw the colony's own missiles off. Not yet tested in game (row 1958). **One setting is new**: Chaff and flares can draw your missiles off (Radar page, Air defence; on). Needs D'thorga Framework 0.483.0. The design is docs/development/aircraft-countermeasures.md (ACM14).
+
+### Added
+
+- **Raiders' chaff and flares against your missiles** (ACM14, slice 13 of the 6 Dec 2026 round): an aircraft with dispensers fires a salvo when a battery launches at it, as raiders' always do, and while it is in the air the missile has one roll to go for it instead, by D'thorga Framework's rule: the short-range missile for the flares (its tracker follows the missile's own flare, and decoys confuse it), the medium- and long-range ones for the chaff (they are guided by radar). A missile drawn off bursts beside the aircraft and a message says so. Behind a new setting, on.
+
+### For modders
+
+- **CompProperties_SamLauncher.seeker** names what a launcher's missile homes on (Heat, Radar or None, the default).
+
 ## [0.236.0] - 2026-12-06 - Draft
 
 An aircraft's own radar has its own scope, and other factions can hear it. Not yet tested in game (row 1956). **One setting is new**: Other factions hear our carried radars (Radar page, Early warning; on). The design is docs/development/radar-on-the-move.md (RMV1, RMV2, RMV6 to RMV9).
