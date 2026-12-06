@@ -773,6 +773,9 @@ public class BeamSpec
     public ColorInt colour = new ColorInt(255, 228, 190, 0);
     /// <summary>The colour's scale: the game's glowers use 1.45 for a lamp's brightness.</summary>
     public float brightness = 1.45f;
+    /// <summary>How far a crew member can turn it onto a spot or a person, in cells (slice 29 of the 6 Dec 2026 round, FDP9); 0 for a beam
+    /// that only shines ahead.</summary>
+    public float aimReachCells;
 }
 
 /// <summary>Three-way XML switch for a selector: match either way, only yes, only no.</summary>

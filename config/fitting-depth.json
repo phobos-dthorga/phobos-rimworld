@@ -81,7 +81,7 @@
       "depth": "partial",
       "note": "lets the aircraft cruise high",
       "code": "src/PhobosFramework.Vehicles/Service/CruiseHeight.cs",
-      "twin": "D'thorga Medical's oxygen supply (FDP7)"
+      "twin": "D'thorga Medical's oxygen supply, given to litter patients through CarriedCare (FDP7, slice 27)"
     },
     "PhobosFitting_CampFridge": {
       "depth": "partial",
@@ -347,7 +347,7 @@
     },
     "PhobosFitting_Searchlight": {
       "depth": "partial",
-      "note": "a fixed pool a few cells ahead, never aimed (FDP9 deepens it)",
+      "note": "a pool a few cells ahead, or turned by a crew member onto a spot or a person within 25 cells (FDP9, slice 29)",
       "code": "src/PhobosFramework.Vehicles/Systems/Searchlight.cs"
     },
     "PhobosFitting_SideFly": {

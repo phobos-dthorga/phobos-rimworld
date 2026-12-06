@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 to FDP14 are not built yet; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966). FDP10 to FDP14 are not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -160,7 +160,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | **Built**, Framework 0.486.0, row 1964 |
 | FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | **Built**, Framework 0.487.0, Medical 0.48.0, row 1965 |
 | FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | **Waits for a card** (`vehicle-weather-kit`): see "FDP8 waits" |
-| FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | — |
+| FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | **Built**, Framework 0.488.0, row 1966 |
 | FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | — |
 | FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | — |
 | FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | — |
@@ -292,3 +292,19 @@ Not built: two things want the owner, asked as the card `vehicle-weather-kit` in
   already have, and D'thorga Weather's own barometer picture, the same instrument, so no paid art. The other options: a new mast mount
   on every loadout with a bought picture, or leaving it.
 - Once answered, the slice is built in D'thorga Weather's Vehicle Framework folder, with its own test row.
+
+## FDP9 as built (slice 29, 6 Dec 2026)
+
+D'thorga Framework 0.488.0; test row 1966. Not yet tested in game.
+
+- **Two buttons on an aircraft with the searchlight fitted**: "Aim searchlight" picks a spot or a person within its reach, and
+  "Searchlight ahead" turns it back. Both use the searchlight fitting's own icon. The pool stands on the spot, or follows the person
+  at the searchlight's usual look (every few ticks, moving only when they reach another cell).
+- **Someone must work it**: anyone aboard, alive, awake and able to use their hands. With nobody able, the button is greyed with the
+  reason and the light shines ahead; it goes back to its aim when someone is.
+- **Reach**: `aimReachCells` on the beam, 25 cells for the Nightsun [authored: the real one reaches about a kilometre, far past a
+  map's play]. Out of reach (the aircraft flew off, the person ran), it shines ahead and keeps the aim for when they are back in reach.
+  A person who dies or leaves the map ends the aim.
+- **Not saved** [A: agent's choice]: the aim is an order of the moment; a loaded game shines ahead. The light itself (on, off, by
+  night) is unchanged and still decided by the switch and the generator.
+- **Cost**: unchanged while it shines ahead; aimed, one distance and a crew look per placement (every few ticks while lit).

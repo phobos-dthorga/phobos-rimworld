@@ -365,7 +365,7 @@
     <defName>PhobosFitting_Searchlight</defName>
     <iconPath>Phobos/VehicleSystems/Fittings/Searchlight</iconPath>
     <label>searchlight</label>
-    <description>A powerful searchlight on a turret under the nose. Switched on at night, it lights the ground ahead of the aircraft and follows it as it flies over the map or hovers: people work there as by daylight, and shooters can see who stands in it. It draws heavily on the generator.</description>
+    <description>A powerful searchlight on a turret under the nose. Switched on at night, it lights the ground ahead of the aircraft and follows it as it flies over the map or hovers; someone aboard can turn it onto a spot or a person up to 25 cells off, and it follows them. People work in its light as by daylight, and shooters can see who stands in it. It draws heavily on the generator.</description>
     <roles><li>SearchlightMount</li></roles>
     <materials><Steel>25</Steel><ComponentIndustrial>4</ComponentIndustrial></materials>
     <kilograms>30</kilograms>
@@ -389,6 +389,9 @@
           <ahead>3</ahead>
           <colour>(240,245,255,0)</colour>
           <brightness>1.8</brightness>
+          <!-- Slice 29 (FDP9): a crew member turns it onto a spot or a person this far off. The real Nightsun reaches about 1 km; 25 cells is
+               authored, to stay within a map's play. -->
+          <aimReachCells>25</aimReachCells>
         </beam>
         <lamps>
           <li><forward>0.8</forward><right>0</right><colour>(1, 1, 1, 0.95)</colour><size>0.6</size><drawn>true</drawn></li>

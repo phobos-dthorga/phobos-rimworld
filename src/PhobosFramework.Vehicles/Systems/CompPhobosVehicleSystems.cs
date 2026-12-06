@@ -3969,6 +3969,11 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         }
         // Framework 0.252.0: a twin's fuel cross-feed.
         if (SideTanks.Applies) yield return SideTanks.Button();
+        // Slice 29 of the 6 Dec 2026 round (FDP9): the searchlight turned onto a spot or a person, and back ahead.
+        if (Vehicle.Spawned && Spot.CanAim)
+        {
+            foreach (Gizmo gizmo in SearchlightButtons.For(this)) yield return gizmo;
+        }
         // A vehicle that won't start: the button sends the nearest colonist with a way to jump-start it (Framework 0.242.0).
         if (Vehicle.Spawned && JumpStartNeed() != null)
         {

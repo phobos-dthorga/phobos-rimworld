@@ -77,6 +77,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.488.0] - 2026-12-06 - Draft
+
+The searchlight can be turned onto a spot or a person. Not yet tested in game (row 1966). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP9).
+
+### Added
+
+- **The searchlight can be aimed** (FDP9, slice 29 of the 6 Dec 2026 round): an aircraft's searchlight gains two buttons, one to turn it onto a spot or a person up to 25 cells off, the other to turn it back ahead. It follows a person as they move, while someone aboard is able to work it; out of reach, or with nobody able aboard, it shines ahead until it can again. The aim is not saved.
+
+### For modders
+
+- **BeamSpec.aimReachCells**: how far a beam can be turned; 0, the default, for one that only shines ahead.
+
 ## [0.487.0] - 2026-12-06 - Draft
 
 A patient on a vehicle's litter can breathe from its cabin oxygen. Not yet tested in game (row 1965). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP7).
