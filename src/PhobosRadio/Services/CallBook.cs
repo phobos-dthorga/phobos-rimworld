@@ -10,9 +10,9 @@ namespace Phobos.Radio.Services;
 /// <summary>
 /// A faction as a station's calls list it (Radio 0.254.0): reached, with its <paramref name="Link"/> and the station that carries the call when it is
 /// not the desk (<paramref name="Via"/>); or not, with <paramref name="Why"/>. <paramref name="Settlement"/> is the town the call reaches, or for one
-/// out of reach the faction's nearest, where it has one.
+/// out of reach the faction's nearest, where it has one. <paramref name="Refused"/> (Radio 0.265.0): reached, but this caller cannot call it now, and why.
 /// </summary>
-public sealed record CallRow(Faction Faction, Settlement? Settlement, FactionDoctorLink? Link, Thing? Via, string? Why, double Km)
+public sealed record CallRow(Faction Faction, Settlement? Settlement, FactionDoctorLink? Link, Thing? Via, string? Why, double Km, string? Refused = null)
 {
     public bool Reached => Link != null;
     public bool Hostile => Faction.HostileTo(Faction.OfPlayer);
@@ -53,6 +53,59 @@ public static class CallBook
             rows.Add(new CallRow(faction, nearest, null, null, WhyNot(map, faction, caller), nearest != null ? WorldDistance.Km(map.Tile, nearest.Tile) : 0.0));
         }
         return rows;
+    }
+
+    /// <summary>
+    /// Every faction the colony knows, as this colonist would call it now on the go, from where they stand (Radio 0.265.0; MC8's hand-held way in,
+    /// docs/development/radio-menus-clear.md): the hand-held's "Call a faction..." menu and the calls window opened from the hand-held both read it.
+    /// A call goes out through a station their radio reaches (<see cref="RadioRoutes.OnTheGo(Pawn, CallNeeds, out Thing?, System.Func{Thing, List{Thing}, Thing?}?)"/>),
+    /// from <paramref name="calling"/>: their own map, or the home a vehicle's radio reaches. <paramref name="Via"/> is the station that carries it.
+    /// </summary>
+    public static List<CallRow> OnTheGo(Pawn pawn, Map calling)
+    {
+        var rows = new List<CallRow>();
+        var reached = new HashSet<Faction>();
+        foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
+        {
+            if (faction.IsPlayer || RadioDiplomacy.RequestReach(calling, faction, pawn) is not { } best) continue;
+            reached.Add(faction);
+            double km = WorldDistance.Km(calling.Tile, best.Settlement.Tile);
+            FactionDoctorLink? link = null;
+            string? refused = RadioRoutes.OnTheGo(pawn, RadioCallNeeds.FactionCall, out Thing? carrier, (serving, able) =>
+            {
+                link = RadioDiplomacy.RequestReachThrough(calling, faction, pawn, able);
+                return link?.Our?.Thing;
+            });
+            if (refused != null)
+            {
+                rows.Add(new CallRow(faction, best.Settlement, best, null, null, km, refused));
+                continue;
+            }
+            if (link == null && best.Our?.Thing is { } only)
+            {
+                Thing from = RadioNet.For(calling).ServedBy(pawn) ?? RemoteReach.StationOf(pawn) ?? only;
+                rows.Add(new CallRow(faction, best.Settlement, null, null, RadioRoutes.NotThrough(from, only, RadioCallNeeds.FactionCall), km));
+                continue;
+            }
+            FactionDoctorLink used = link ?? best;
+            rows.Add(new CallRow(faction, used.Settlement, used, carrier, null, WorldDistance.Km(calling.Tile, used.Settlement.Tile)));
+        }
+        foreach (Faction faction in Unreached(calling, reached))
+        {
+            Settlement? nearest = Nearest(calling, faction);
+            rows.Add(new CallRow(faction, nearest, null, null, WhyNot(calling, faction, pawn), nearest != null ? WorldDistance.Km(calling.Tile, nearest.Tile) : 0.0));
+        }
+        return rows;
+    }
+
+    /// <summary>Has a colonist call a faction on the go, carrying on with their work: the hand-held's own call (Radio 0.135.0).</summary>
+    public static void CallOnTheGo(Pawn pawn, Faction faction) => RadioCallsOnTheGo.Order(pawn, new FactionCallOnTheGo { faction = faction });
+
+    /// <summary>The station that would carry a colonist's call on the go now, or null with the reason.</summary>
+    public static Thing? CarrierOnTheGo(Pawn pawn, out string? refused)
+    {
+        refused = RadioRoutes.OnTheGo(pawn, RadioCallNeeds.FactionCall, out Thing? carrier);
+        return carrier;
     }
 
     /// <summary>The factions a call list shows as out of reach: those who would talk and have a town, that no station reaches now. A hostile

@@ -61,37 +61,38 @@ public static class HandheldCalls
         yield return RadioBroadcast.Live(calling) != null
             ? CallMenus.Greyed(broadcast, "PhobosRadioCalls_AlreadyOnAir".Translate().Resolve(), RadioTextures.CallsBroadcast)
             : Option(pawn, broadcast, RadioCallNeeds.Broadcast, () => new BroadcastOnTheGo(), RadioTextures.CallsBroadcast);
+        // Radio 0.265.0 (MC8's hand-held way in): the calls window, calling from where they stand.
+        yield return new FloatMenuOption("PhobosRadioCalls_Window".Translate(), () => Window_RadioCalls.OpenOnTheGo(pawn), RadioTextures.RadioCalls, UnityEngine.Color.white);
     }
 
     /// <summary>"Call a faction...": every faction in reach, then those out of reach folded into one line (MC10), each with its reason.</summary>
+    // Radio 0.265.0: read from CallBook.OnTheGo, as the calls window opened from the hand-held is, so the two never differ.
     static List<FloatMenuOption> Factions(Pawn pawn, Map calling)
     {
         var lines = new List<CallMenus.FactionLine>();
         var unreached = new List<FloatMenuOption>();
-        var reached = new HashSet<Faction>();
-        foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
+        foreach (CallRow row in CallBook.OnTheGo(pawn, calling))
         {
-            if (faction.IsPlayer || RadioDiplomacy.RequestReach(calling, faction, pawn) is not { } best) continue;
-            reached.Add(faction);
-            if (FactionOption(pawn, calling, faction, best) is { } line) lines.Add(line);
-            else unreached.Add(NotThrough(pawn, calling, faction, best));
+            if (row.Link is not { } link)
+            {
+                unreached.Add(new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(row.Faction.Name.Named("FACTION"), (row.Why ?? "").Named("WHY")).Resolve(), null));
+                continue;
+            }
+            Faction called = row.Faction;
+            lines.Add(row.Refused is { } refused
+                ? new CallMenus.FactionLine(link, CallMenus.FactionOption(link, calling.Tile, null, null, refused))
+                : new CallMenus.FactionLine(link, CallMenus.FactionOption(link, calling.Tile, Through(pawn, row.Via), () => CallBook.CallOnTheGo(pawn, called), null)));
         }
-        unreached.AddRange(FactionCallText.Unreached(calling, pawn, reached));
         return CallMenus.Factions(lines, unreached);
     }
 
     /// <summary>What is on the air for a few hours or days: the contest, the DX expedition, the rare station.</summary>
     static List<FloatMenuOption> OnAir(Pawn pawn)
     {
-        var options = new List<FloatMenuOption>();
         // Radio 0.230.0 (MC1): a rare station on the air, called until a band opens; first, as it lasts the shortest.
-        if (RareStations.OnAir is { } rare)
-            options.Add(Option(pawn, RareStations.MenuLabel(rare), RadioCallNeeds.Rare, () => new RareStationOnTheGo(), RadioTextures.CallRareStation));
-        if (RadioExpeditions.Current is { } dx)
-            options.Add(Option(pawn, "PhobosRadioDx_Menu".Translate(dx.Call.Named("CALL"), dx.Place.Named("PLACE")).Resolve(), RadioCallNeeds.Expedition,
-                () => new ExpeditionOnTheGo()));
-        if (RadioContests.Current is { } run)
-            options.Add(Option(pawn, "PhobosRadioContest_Menu".Translate(run.Label.Named("CONTEST")).Resolve(), RadioCallNeeds.Contest, () => new ContestOnTheGo()));
+        var options = OnAirOf(pawn, OnAirKind.Rare);
+        options.AddRange(OnAirOf(pawn, OnAirKind.Expedition));
+        options.AddRange(OnAirOf(pawn, OnAirKind.Contest));
         return options;
     }
 
@@ -110,32 +111,25 @@ public static class HandheldCalls
     }
 
     /// <summary>
-    /// A faction's line (Radio 0.250.1, MC11): the way the call would go out from the station that would carry it, named in its tooltip since
-    /// Radio 0.252.0 (MC9). Null where no station the call can pass into reaches them (<see cref="NotThrough"/> says why).
+    /// What is on the air now of one kind, as the hand-held calls it (Radio 0.265.0): the calls window's card for it opens this menu.
     /// </summary>
-    static CallMenus.FactionLine? FactionOption(Pawn pawn, Map calling, Faction faction, FactionDoctorLink best)
+    public static List<FloatMenuOption> OnAirOf(Pawn pawn, OnAirKind kind)
     {
-        FactionDoctorLink? link = null;
-        string? refused = RadioRoutes.OnTheGo(pawn, RadioCallNeeds.FactionCall, out Thing? carrier, (serving, able) =>
-        {
-            link = RadioDiplomacy.RequestReachThrough(calling, faction, pawn, able);
-            return link?.Our?.Thing;
-        });
-        if (refused != null) return new CallMenus.FactionLine(best, CallMenus.FactionOption(best, calling.Tile, null, null, refused));
-        if (link == null && best.Our?.Thing != null) return null;
-        Faction called = faction;
-        FactionDoctorLink used = link ?? best;
-        return new CallMenus.FactionLine(used, CallMenus.FactionOption(used, calling.Tile, Through(pawn, carrier),
-            () => RadioCallsOnTheGo.Order(pawn, new FactionCallOnTheGo { faction = called }), null));
+        if (!pawn.Spawned || pawn.Map is not { } map) return new List<FloatMenuOption>();
+        if (kind == OnAirKind.Ship) return Ships(pawn, map);
+        var options = new List<FloatMenuOption>();
+        if (kind == OnAirKind.Rare && RareStations.OnAir is { } rare)
+            options.Add(Option(pawn, RareStations.MenuLabel(rare), RadioCallNeeds.Rare, () => new RareStationOnTheGo(), RadioTextures.CallRareStation));
+        else if (kind == OnAirKind.Expedition && RadioExpeditions.Current is { } dx)
+            options.Add(Option(pawn, "PhobosRadioDx_Menu".Translate(dx.Call.Named("CALL"), dx.Place.Named("PLACE")).Resolve(), RadioCallNeeds.Expedition,
+                () => new ExpeditionOnTheGo()));
+        else if (kind == OnAirKind.Contest && RadioContests.Current is { } run)
+            options.Add(Option(pawn, "PhobosRadioContest_Menu".Translate(run.Label.Named("CONTEST")).Resolve(), RadioCallNeeds.Contest, () => new ContestOnTheGo()));
+        return options;
     }
 
-    /// <summary>A faction only a station the call cannot pass into reaches: out of reach for this colonist, saying why and what would let it.</summary>
-    static FloatMenuOption NotThrough(Pawn pawn, Map calling, Faction faction, FactionDoctorLink best)
-    {
-        Thing from = RadioNet.For(calling).ServedBy(pawn) ?? RemoteReach.StationOf(pawn) ?? best.Our!.Thing;
-        return new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(faction.Name.Named("FACTION"),
-            RadioRoutes.NotThrough(from, best.Our!.Thing, RadioCallNeeds.FactionCall).Named("WHY")).Resolve(), null);
-    }
+    /// <summary>"(through the HF station)": the station carrying a call on the go, for a line or a row.</summary>
+    public static string ThroughText(Pawn pawn, Thing? carrier) => Through(pawn, carrier);
 
     static FloatMenuOption Option(Pawn pawn, string label, CallNeeds needs, System.Func<RadioCallOnTheGo> make, UnityEngine.Texture2D? icon = null)
     {

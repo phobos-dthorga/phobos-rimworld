@@ -62,6 +62,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.265.0] - 2026-12-07 - Draft
+
+The calls window from a hand-held (MC8's hand-held way in, radio-menus-clear.md in the development records; step 7 of the 6 Dec 2026
+handoff). Not yet tested in game (row 2020). No setting is new.
+
+### Added
+
+- **The Radio calls window opens from a hand-held**: **Open the calls window** at the foot of a colonist's Radio calls menu. That colonist
+  calls from where they stand, carrying on with their work, through the station their radio reaches, as the menu's own lines do; the
+  window says which station, or why none can carry a call. A card's **Call** gives the hand-held's own line for it. Who calls is their
+  radio's colonist: to have someone else call, open it from their radio or from a station.
+
+### Changed
+
+- **The hand-held's faction list and the window read one list**, so the two never differ. Nothing in play changes.
+
 ## [0.264.0] - 2026-12-07 - Draft
 
 Radio from a home in orbit, slice 6 (OH9 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).

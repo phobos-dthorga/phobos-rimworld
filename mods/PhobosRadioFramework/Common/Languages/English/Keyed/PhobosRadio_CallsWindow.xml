@@ -31,4 +31,8 @@
   <PhobosRadioCallsWin_Km>{KM} km</PhobosRadioCallsWin_Km>
   <PhobosRadioCallsWin_Caller>Calling: {PAWN} (social {SOCIAL}). A call sends them to this station.</PhobosRadioCallsWin_Caller>
   <PhobosRadioCallsWin_ChangeCaller>Someone else calls...</PhobosRadioCallsWin_ChangeCaller>
+  <!-- Radio 0.265.0: the calls window opened from a hand-held (MC8's hand-held way in). -->
+  <PhobosRadioCallsWin_TitleOnTheGo>Radio calls: {PAWN}, on the go</PhobosRadioCallsWin_TitleOnTheGo>
+  <PhobosRadioCallsWin_CallerOnTheGo>{PAWN} calls from where they stand, carrying on with their work {THROUGH}</PhobosRadioCallsWin_CallerOnTheGo>
+  <PhobosRadioCallsWin_CallerIsRadio>{PAWN} calls on their own hand-held. To have someone else call, open the window from their radio or from a station.</PhobosRadioCallsWin_CallerIsRadio>
 </LanguageData>

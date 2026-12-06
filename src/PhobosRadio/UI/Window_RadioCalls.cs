@@ -20,6 +20,9 @@ namespace Phobos.Radio.UI;
 /// what is on the air now as small cards with time left; then the factions under the shared search and order bar, in three groups: in reach,
 /// hostile and in reach, and out of reach with the reason first. Who calls is chosen at its foot. A row's Call sends that colonist to this
 /// desk, as the desk's own menu does.
+/// <para>Radio 0.265.0 (MC8's hand-held way in): opened from a colonist's hand-held, the window calls on the go instead. That colonist calls,
+/// from where they stand, through the station their radio reaches (<see cref="CallBook.OnTheGo"/>, the hand-held menu's own list); the front
+/// panel is that station's, and a card's Call opens the hand-held's own line for it. Who calls is not changed there: it is their radio.</para>
 /// <para>Presentation only: the rows are <see cref="CallBook"/>'s, what is on the air <see cref="OnAirNow"/>'s, a call the desk job's.</para>
 /// <para>Cost: nothing while shut. Open, its rows are read again every <see cref="ReadTicks"/> ticks or when the net recomputes, through the
 /// searches the faction calls already keep; only the rows in view are drawn; the map is the mail window's picture, drawn only while open.</para>
@@ -35,7 +38,13 @@ public sealed class Window_RadioCalls : KitPanel
     static readonly Color CardPaper = new(0.92f, 0.88f, 0.79f), CardInk = new(0.13f, 0.11f, 0.09f), CardInkSoft = new(0.36f, 0.32f, 0.27f),
         ShipBlue = new(0.45f, 0.66f, 0.92f), PipShut = new(0.20f, 0.18f, 0.15f);
 
-    readonly CompRadio station;
+    CompRadio? station;
+    /// <summary>The colonist calling on the go, when opened from a hand-held (Radio 0.265.0); null at a desk.</summary>
+    readonly Pawn? onTheGo;
+    /// <summary>The desk, or the station carrying a call on the go (null while none does).</summary>
+    Thing? Desk => station?.parent;
+    Map? home;
+    string? noCarrier;
     Pawn? caller;
     MailMap? map;
     readonly KitScroll scroll = new();
@@ -53,15 +62,33 @@ public sealed class Window_RadioCalls : KitPanel
     Window_RadioCalls(CompRadio station, Pawn? caller)
     {
         this.station = station;
-        this.caller = caller ?? BestCaller(station.parent.Map);
+        home = station.parent.Map;
+        this.caller = caller ?? BestCaller(home);
+    }
+
+    Window_RadioCalls(Pawn pawn)
+    {
+        onTheGo = caller = pawn;
+        home = RadioRoutes.CallMap(pawn) ?? pawn.Map;
+        station = CallBook.CarrierOnTheGo(pawn, out noCarrier)?.TryGetComp<CompRadio>();
     }
 
     protected override Vector2 WantedSize => new(1100f, 900f);
 
-    protected override string Title => "PhobosRadioCallsWin_Title".Translate(station.parent.LabelShortCap.Named("STATION")).Resolve();
+    protected override string Title => onTheGo != null
+        ? "PhobosRadioCallsWin_TitleOnTheGo".Translate(onTheGo.LabelShort.Named("PAWN")).Resolve()
+        : "PhobosRadioCallsWin_Title".Translate((Desk?.LabelShortCap ?? "").Named("STATION")).Resolve();
 
     /// <summary>Opens the calls window at a station, with a colonist to call, or the best talker free on its map.</summary>
     public static void Open(CompRadio station, Pawn? caller = null) => Open(new Window_RadioCalls(station, caller));
+
+    /// <summary>Opens the calls window from a colonist's hand-held: they call on the go, from where they stand (Radio 0.265.0).</summary>
+    public static void OpenOnTheGo(Pawn pawn)
+    {
+        if (!pawn.Spawned || pawn.Map == null) return;
+        Open(new Window_RadioCalls(pawn));
+        if (Seen.Wants("radio.calls-window-go", pawn)) Seen.Note("radio.calls-window-go", pawn, "opened", "Opened");
+    }
 
     /// <summary>The station's button.</summary>
     public static Command_Action Button(CompRadio station) => new()
@@ -94,18 +121,30 @@ public sealed class Window_RadioCalls : KitPanel
     void Read()
     {
         int now = Find.TickManager.TicksGame;
-        int version = RadioNet.For(station.parent.Map).Version;
+        if (home == null) return;
+        int version = RadioNet.For(home).Version;
         if (now - readTick < ReadTicks && now >= readTick && version == netVersion) return;
         (readTick, netVersion) = (now, version);
-        if (caller is { } who && (who.Dead || who.Map != station.parent.Map || !who.IsColonistPlayerControlled)) caller = BestCaller(station.parent.Map);
-        rows = CallBook.AtDesk(station.parent, caller);
+        if (onTheGo != null)
+        {
+            // On the go: where they call from and the station that carries it can change as they walk.
+            home = RadioRoutes.CallMap(onTheGo) ?? onTheGo.Map ?? home;
+            station = CallBook.CarrierOnTheGo(onTheGo, out noCarrier)?.TryGetComp<CompRadio>();
+            rows = CallBook.OnTheGo(onTheGo, home);
+        }
+        else
+        {
+            if (caller is { } who && (who.Dead || who.Map != home || !who.IsColonistPlayerControlled)) caller = BestCaller(home);
+            rows = CallBook.AtDesk(Desk!, caller);
+        }
         rowsVersion++;
-        onAir = OnAirNow.For(station.parent.Map);
-        hf = station.Bands.Any(band => band.path == BandPath.Hf);
-        pips = hf ? HfBoard.Of(station, PipsDayKm).Bands : Array.Empty<HfBoardBand>();
+        onAir = OnAirNow.For(home);
+        hf = station != null && station.Bands.Any(band => band.path == BandPath.Hf);
+        pips = hf ? HfBoard.Of(station!, PipsDayKm).Bands : Array.Empty<HfBoardBand>();
         ReadMap();
-        if (Seen.Wants("radio.calls-window", station.parent)) Seen.Note("radio.calls-window", station.parent, rows.Count(row => row.Reached) + " in reach, " + onAir.Count + " on the air");
-        if (onAir.Count > 0 && Seen.Wants("radio.on-air-now", station.parent)) Seen.Note("radio.on-air-now", station.parent, string.Join(", ", onAir.Select(item => item.Kind)));
+        Thing? noted = Desk ?? onTheGo;
+        if (noted != null && Seen.Wants("radio.calls-window", noted)) Seen.Note("radio.calls-window", noted, rows.Count(row => row.Reached) + " in reach, " + onAir.Count + " on the air");
+        if (noted != null && onAir.Count > 0 && Seen.Wants("radio.on-air-now", noted)) Seen.Note("radio.on-air-now", noted, string.Join(", ", onAir.Select(item => item.Kind)));
     }
 
     void ReadMap()
@@ -113,8 +152,8 @@ public sealed class Window_RadioCalls : KitPanel
         places.Clear();
         ways.Clear();
         wayOf.Clear();
-        PlanetTile home = station.parent.Map.Tile;
-        if (station.parent.Map.Parent is { } own) places.Add(new MailMapPlace(own, own.LabelCap, own.Faction?.Color ?? Color.white, true, 0, own.LabelCap));
+        PlanetTile home = this.home!.Tile;
+        if (this.home.Parent is { } own) places.Add(new MailMapPlace(own, own.LabelCap, own.Faction?.Color ?? Color.white, true, 0, own.LabelCap));
         foreach (CallRow row in rows)
         {
             if (row.Settlement is not { Destroyed: false } town) continue;
@@ -138,7 +177,8 @@ public sealed class Window_RadioCalls : KitPanel
 
     protected override void DrawBody(Rect body, Rect whole)
     {
-        if (!station.parent.Spawned || station.parent.Faction != Faction.OfPlayer) { Close(); return; }
+        if (onTheGo != null ? onTheGo.Dead || !onTheGo.Spawned || !onTheGo.IsColonistPlayerControlled
+            : station == null || !station.parent.Spawned || station.parent.Faction != Faction.OfPlayer) { Close(); return; }
         Read();
         float y = body.y;
         y = FrontPanel(new Rect(body.x, y, body.width, 2f * StationPanel.Margin + StationPanel.LcdHeight)) + Gap;
@@ -166,12 +206,12 @@ public sealed class Window_RadioCalls : KitPanel
     float FrontPanel(Rect panel)
     {
         StationPanel.Plate(panel);
-        string call = QslCalls.Home(station.parent.Map.Tile);
+        string call = QslCalls.Home(home!.Tile);
         int reached = rows.Count(row => row.Reached);
-        Rect lcd = StationPanel.Display(panel, call.Length > 0 ? call : station.parent.LabelShortCap,
+        Rect lcd = StationPanel.Display(panel, call.Length > 0 ? call : Desk?.LabelShortCap ?? onTheGo?.LabelShortCap ?? "",
             "PhobosRadioCallsWin_PanelReach".Translate(reached.Named("COUNT")).Resolve(),
             onAir.Count > 0 ? "PhobosRadioCallsWin_PanelOnAir".Translate(onAir.Count.Named("COUNT")).Resolve() : "PhobosRadioCallsWin_PanelQuiet".Translate().Resolve(),
-            "PhobosRadioHf_PanelHour".Translate("PhobosRadioHf_Hour".Translate(((int)HfForecast.LocalHour(station.parent.Map)).ToString("00").Named("HOUR")).Named("HOUR")).Resolve());
+            "PhobosRadioHf_PanelHour".Translate("PhobosRadioHf_Hour".Translate(((int)HfForecast.LocalHour(home)).ToString("00").Named("HOUR")).Named("HOUR")).Resolve());
         Rect line = StationPanel.DisplayLine(lcd);
         if (!hf)
         {
@@ -258,6 +298,14 @@ public sealed class Window_RadioCalls : KitPanel
     void Work(OnAirItem item)
     {
         if (caller is not { } who) return;
+        if (onTheGo != null)
+        {
+            // On the go: the hand-held's own line for it, with its own refusals.
+            List<FloatMenuOption> going = HandheldCalls.OnAirOf(onTheGo, item.Kind);
+            if (going.Count > 0) Find.WindowStack.Add(new FloatMenu(going));
+            return;
+        }
+        if (station == null) return;
         List<FloatMenuOption> options = item.Kind switch
         {
             OnAirKind.Rare => Phobos.Radio.Work.CallRareStationMenu.For(station, who).ToList(),
@@ -287,7 +335,8 @@ public sealed class Window_RadioCalls : KitPanel
             KitText.Empty(outer, (rows.Count == 0 ? "PhobosRadioCallsWin_NoFactions" : "PhobosRadioList_NoneShownRows").Translate());
             return;
         }
-        string? refused = caller is { } who ? CallBook.Refusal(station.parent, who) : "PhobosRadioCallsWin_NoCaller".Translate().Resolve();
+        string? refused = onTheGo != null ? null
+            : caller is { } who && Desk != null ? CallBook.Refusal(Desk, who) : "PhobosRadioCallsWin_NoCaller".Translate().Resolve();
         hovered = null;
         Rect view = scroll.Begin(outer);
         float y = 0f;
@@ -331,16 +380,26 @@ public sealed class Window_RadioCalls : KitPanel
         x += 78f;
         LinkOutcome outcome = RadioDiplomacy.Line(link);
         x += KitRows.Pill(x, row.y + (row.height - KitRows.PillHeight) / 2f, LinkText.OutcomeLabel(outcome), RadioPathView.OutcomeColor(outcome)) + 8f;
-        string route = (link.Band?.ShortLabel ?? "") + (call.Via is { } via ? "  ·  " + "PhobosRadioGo_Through".Translate(via.LabelShort.Named("STATION")).Resolve() : "");
+        string through = call.Via is not { } via ? "" : onTheGo != null ? HandheldCalls.ThroughText(onTheGo, via)
+            : "PhobosRadioGo_Through".Translate(via.LabelShort.Named("STATION")).Resolve();
+        string route = (link.Band?.ShortLabel ?? "") + (through.Length > 0 ? "  ·  " + through : "");
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, KitColours.Quiet))
             Widgets.Label(new Rect(x, row.y, row.xMax - CallWidth - 12f - x, row.height), route.Truncate(row.xMax - CallWidth - 12f - x));
-        string tip = FactionCallText.Call(link, station.parent.Map.Tile);
+        string tip = FactionCallText.Call(link, home!.Tile);
         var button = new Rect(row.xMax - CallWidth - 6f, row.y + 2f, CallWidth, row.height - 4f);
         TooltipHandler.TipRegion(new Rect(row.x, row.y, button.x - row.x, row.height), tip);
-        if (KitButtons.Act(button, "PhobosRadioCallsWin_Call".Translate(), refused, tip) && caller is { } who)
+        if (KitButtons.Act(button, "PhobosRadioCallsWin_Call".Translate(), call.Refused ?? refused, tip) && caller is { } who)
         {
-            CallBook.Call(station.parent, who, call.Faction);
-            if (Seen.Wants("radio.calls-window-call", station.parent)) Seen.Note("radio.calls-window-call", station.parent, call.Faction.Name);
+            if (onTheGo != null)
+            {
+                CallBook.CallOnTheGo(onTheGo, call.Faction);
+                if (Seen.Wants("radio.calls-window-go", onTheGo, "Call")) Seen.Note("radio.calls-window-go", onTheGo, call.Faction.Name, "Call");
+            }
+            else if (Desk != null)
+            {
+                CallBook.Call(Desk, who, call.Faction);
+                if (Seen.Wants("radio.calls-window-call", Desk)) Seen.Note("radio.calls-window-call", Desk, call.Faction.Name);
+            }
         }
         if (Widgets.ButtonInvisible(new Rect(row.x, row.y, button.x - row.x, row.height), doMouseoverSound: false)) chosen = call.Faction;
     }
@@ -358,10 +417,18 @@ public sealed class Window_RadioCalls : KitPanel
         string who = caller != null
             ? "PhobosRadioCallsWin_Caller".Translate(caller.LabelShort.Named("PAWN"), (caller.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0).Named("SOCIAL")).Resolve()
             : "PhobosRadioCallsWin_NoCaller".Translate().Resolve();
-        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(x, foot.y, foot.width * 0.5f, foot.height), who);
+        if (onTheGo != null)
+        {
+            // On the go the caller is the radio's own colonist: they call from where they stand, through the station named, or are told why not.
+            who = Desk is { } carrier
+                ? "PhobosRadioCallsWin_CallerOnTheGo".Translate(onTheGo.LabelShort.Named("PAWN"), HandheldCalls.ThroughText(onTheGo, carrier).Named("THROUGH")).Resolve()
+                : onTheGo.LabelShort + ": " + (noCarrier ?? "");
+        }
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(x, foot.y, foot.width * 0.75f, foot.height), who.Truncate(foot.width * 0.75f));
         var change = new Rect(foot.xMax - 186f, foot.y + 3f, 180f, foot.height - 6f);
-        if (!Widgets.ButtonText(change, "PhobosRadioCallsWin_ChangeCaller".Translate())) return;
-        List<FloatMenuOption> options = Callers(station.parent.Map)
+        if (!KitButtons.Act(change, "PhobosRadioCallsWin_ChangeCaller".Translate(), onTheGo != null ? "PhobosRadioCallsWin_CallerIsRadio".Translate(onTheGo.LabelShort.Named("PAWN")).Resolve() : null)
+            || home == null) return;
+        List<FloatMenuOption> options = Callers(home)
             .Select(pawn => new FloatMenuOption(pawn.LabelShort + " (" + (pawn.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0) + ")", () =>
             {
                 caller = pawn;

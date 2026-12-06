@@ -125,6 +125,8 @@ Settings: **Radio advice during surgery** and **Other factions' doctors and mech
   at once: the bands open now, a map with a line to each faction in reach in the colour of how good it is, what is on the air now with the
   time it has left, and every faction in reach, hostile, or out of reach with the reason. Choose who calls at its foot; **Call** sends them
   to that station. It stays open while you play.
+- **From a hand-held too**: **Open the calls window** at the foot of a colonist's Radio calls menu. **They call from where they stand**,
+  carrying on with their work, through the station their radio reaches; its foot names that station, or says why none can.
 - **Stations in one room work as one.** An HF station beside your desk lets a hand-held work HF.
 - **Stations in different rooms** need the **cross-band link** (15 steel, 2 components) on the one your hand-helds reach.
 - **A call to a faction goes out from the station that carries it**, and pointing at its line names that station. The same holds at a desk:

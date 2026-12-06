@@ -7,8 +7,9 @@ call line's two stations, is fixed in Radio Framework 0.250.1, not yet tested in
 and MC6's menu line), is built in Radio Framework 0.252.0, not yet tested in game: rows 1986 to 1988
 ([as built](#the-short-menus-as-built-radio-framework-02520-6-dec-2026)). Slice 3, the calls window and "On the air now" (MC6, MC8), is
 built in Radio Framework 0.254.0, not yet tested in game: rows 1992 to 1994
-([as built](#the-calls-window-as-built-radio-framework-02540-6-dec-2026)). Every slice's guide pages were updated with it (MC16); the
-window's own icons and its hand-held way in are not built yet ([reassessed](#reassessed-6-dec-2026)). The owner first asked for a record ("strictly a research and record purview"); the owner's four cards
+([as built](#the-calls-window-as-built-radio-framework-02540-6-dec-2026)). Every slice's guide pages were updated with it (MC16); the window's hand-held way in is built in Radio Framework 0.265.0, not yet tested in game: row 2020
+([as built](#the-hand-held-way-in-as-built-radio-framework-02650-7-dec-2026)); the window's own icons wait for the night run
+([reassessed](#reassessed-6-dec-2026)). The owner first asked for a record ("strictly a research and record purview"); the owner's four cards
 and two later questions are answered below, and the owner gave the word to build the first slice the same day.
 
 Labels: **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code;
@@ -443,6 +444,22 @@ one step. What differs from MC6, MC8 and [Look](#look) above:
 - **Cost** [A]: nothing while shut. Open, the rows and what is on the air are read once a second or when the net recomputes, through the
   searches the faction calls already keep; the HF pips from the HF bands board's page, kept for the hour; only rows in view are drawn; the
   map is drawn only while open. Not measured in game yet.
+
+## The hand-held way in, as built (Radio Framework 0.265.0, 7 Dec 2026)
+
+Step 7 of the 6 Dec 2026 handoff (no card: the owner's "Go ahead with steps 4 to 7"). Not yet tested in game: row 2020.
+
+- **The window calls on the go** [A]: opened from the hand-held's Radio calls menu (**Open the calls window**, its last line, as at a station),
+  it is the same window with its caller fixed to the radio's colonist. A row's Call orders the hand-held's own call (`FactionCallOnTheGo`), so
+  the colonist carries on working; a card's Call opens the hand-held's own line for it.
+- **One list behind the menu and the window, on the go too** [A]: `CallBook.OnTheGo` reads what the hand-held's faction menu read (the route
+  of MC11, the station it passes into, why not), and the menu now reads it, so the two never differ. A faction reached but refused for this
+  caller keeps its row in reach, its Call greyed with the route's reason (`CallRow.Refused`).
+- **Where it calls from changes as they walk** [A]: once a second the window reads again the map they call from (their own, or the home a
+  vehicle's radio reaches) and the station that carries the call; the front panel is that station's, with its HF pips, or none.
+- **Who calls is not changed on the go**: the button stays in view, greyed with why (the shared rule that what is possible stays in view).
+- **Cost** [A]: as the desk's window: nothing while shut; open, once a second the route search the hand-held's menu already runs on opening.
+- **Not done**: the window's own icons (still the night run's, `night-28-call-menus.json`).
 
 ## Who chose what
 
