@@ -91,6 +91,10 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   (`docs/development/crash-2026-11-09-stack-overflow.md`). **A full dump names them** (owner's go-ahead, 18 Nov 2026):
   **`python scripts/crash-dump.py setup`** says whether Windows keeps full dumps of RimWorld and gives the PowerShell lines that
   ask it to; the owner runs them (or `setup --apply`) in an administrator window. **Agents never run `--apply` or `--off`.**
+- **When the game shows its "unrecoverable error" dialog, the same script reads the zip it leaves** in its `Crashes` folder (owner,
+  6 Dec 2026: "teach the crash tool to read that report"; kit 1.203.0). With no file named it takes the newest of those zips and
+  Windows' dumps; the zip's .NET crash report names the failing thread's methods, says whether any other thread was at work, and
+  lists the exceptions threads held. **Never unzip and read a crash by hand first.**
 
 ### Defs, code and other authors' source
 
