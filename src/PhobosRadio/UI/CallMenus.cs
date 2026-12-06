@@ -90,9 +90,9 @@ public static class CallMenus
             onAir.AddRange(Work.WorkExpeditionMenu.For(station, pawn));
             onAir.AddRange(Work.WorkContestMenu.For(station, pawn));
         }
-        bool anyOnAir = RareStations.OnAir != null || RadioExpeditions.Current != null || RadioContests.Current != null;
+        // Radio 0.254.0 (MC6): read from "On the air now", which counts an expedition or a contest only once it is on the air, not while announced.
         yield return Group("OnAir", "PhobosRadioCalls_OnAir".Translate(onAir.Count.Named("COUNT")).Resolve(), RadioTextures.CallsOnAir, onAir,
-            anyOnAir && !hf ? "PhobosRadioDx_NoHf".Translate().Resolve() : "PhobosRadioCalls_OnAirNone".Translate().Resolve());
+            OnAirNow.AnyOnHf && !hf ? "PhobosRadioDx_NoHf".Translate().Resolve() : "PhobosRadioCalls_OnAirNone".Translate().Resolve());
         // Radio 0.182.0 (SG14, SG15): hail a ship overhead, or a child asks her crew questions.
         var ships = Work.HailShipMenu.For(desk, pawn).ToList();
         yield return Group("Ships", "PhobosRadioCalls_Ships".Translate(ships.Count.Named("COUNT")).Resolve(), RadioTextures.CallsShips, ships,
@@ -110,6 +110,8 @@ public static class CallMenus
         atDesk.AddRange(Work.CodeBookMenu.For(station, pawn));
         yield return Group("AtDesk", "PhobosRadioCalls_AtDesk".Translate(atDesk.Count.Named("COUNT")).Resolve(), RadioTextures.CallsAtDesk, atDesk,
             "PhobosRadioCalls_AtDeskNone".Translate().Resolve());
+        // Radio 0.254.0 (MC8): the same calls in a window, for a long look.
+        yield return new FloatMenuOption("PhobosRadioCalls_Window".Translate(), () => Window_RadioCalls.Open(station, pawn), RadioTextures.RadioCalls, Color.white);
     }
 
     /// <summary>How many factions the colony's stations reach, for "Call a faction... ({N} in reach)": the searches each kept a while.</summary>

@@ -62,6 +62,32 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.254.0] - 2026-12-06 - Draft
+
+Radio menus made clear, slice 3 (MC6 and MC8 of radio-menus-clear.md in the development records). Not yet tested in game (rows 1992 to
+1994). No setting is new.
+
+### Added
+
+- **The Radio calls window** (MC8, the owner's card "a short menu and a window"): a station's **Radio calls** button, or **Open the
+  calls window** at the foot of its right-click. The station's front panel with the HF bands as pips lit while open; a world map with a
+  line to each faction in reach in the colour of how good it is; what is on the air now; and every faction in three groups, in reach,
+  hostile and in reach, and out of reach with the reason first, under the shared search and order bar. Choose who calls at its foot;
+  Call sends them to that station. It does not pause the game, and stays open while you play.
+- **On the air now** (MC6): the rare station, the DX expedition, the contest and the ships overhead in one place, as cards with the time
+  each has left, and their Call or Hail button.
+
+### Fixed
+
+- **The short menu's On the air now no longer counts an expedition or a contest only announced**: it showed "this station has no HF" at
+  a station without HF before anything was on the air.
+
+### Changed
+
+- **The station's "Call a faction..." menu and the calls window read one list**, so they never differ. For modders: CallBook (Services)
+  gives a desk's rows; FactionCallText.Unreached now takes its reasons from CallBook.WhyNot. MailMap's legend can be replaced, and a line
+  may have no icon.
+
 ## [0.253.0] - 2026-12-06 - Draft
 
 Location Matters, rows LM4 and LM5 (location-matters-lessons.md in the development records), with D'thorga Framework 0.498.0, on the

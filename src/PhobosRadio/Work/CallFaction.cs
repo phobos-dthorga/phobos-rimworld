@@ -100,35 +100,21 @@ public static class CallFactionMenu
     /// </summary>
     public static List<FloatMenuOption> Options(Thing desk, Pawn pawn)
     {
-        string? refused = Refusal(desk, pawn);
+        // Radio 0.254.0: the rows are the calls window's too (CallBook), so the two never differ.
+        string? refused = CallBook.Refusal(desk, pawn);
         var lines = new List<CallMenus.FactionLine>();
         var unreached = new List<FloatMenuOption>();
-        var reached = new HashSet<Faction>();
-        List<Thing> through = RadioRoutes.Carriers(desk);
-        foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
+        foreach (CallRow row in CallBook.AtDesk(desk, pawn))
         {
-            if (faction.IsPlayer || RadioDiplomacy.RequestReach(desk.Map, faction, pawn) is not { } best) continue;
-            reached.Add(faction);
-            if (RadioDiplomacy.RequestReachThrough(desk.Map, faction, pawn, through) is not { } link)
+            if (row.Link is not { } link)
             {
-                string why = RadioRoutes.NotThrough(desk, best.Our!.Thing, RadioCallNeeds.FactionCall);
-                unreached.Add(new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(faction.Name.Named("FACTION"), why.Named("WHY")).Resolve(), null));
+                unreached.Add(new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(row.Faction.Name.Named("FACTION"), (row.Why ?? "").Named("WHY")).Resolve(), null));
                 continue;
             }
-            string? via = link.Our?.Thing is { } station && station != desk
-                ? "PhobosRadioGo_Through".Translate(station.LabelShort.Named("STATION")).Resolve() : null;
-            Faction called = faction;
-            lines.Add(new CallMenus.FactionLine(link, CallMenus.FactionOption(link, desk.Map.Tile, via, () =>
-            {
-                Job job = JobMaker.MakeJob(RadioDiplomacyDefOf.PhobosRadio_CallFaction, desk);
-                job.commTarget = called;
-                pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            }, refused)));
+            string? via = row.Via is { } station ? "PhobosRadioGo_Through".Translate(station.LabelShort.Named("STATION")).Resolve() : null;
+            Faction called = row.Faction;
+            lines.Add(new CallMenus.FactionLine(link, CallMenus.FactionOption(link, desk.Map.Tile, via, () => CallBook.Call(desk, pawn, called), refused)));
         }
-        unreached.AddRange(FactionCallText.Unreached(desk.Map, pawn, reached));
         return CallMenus.Factions(lines, unreached);
     }
-
-    /// <summary>Why this colonist cannot call from this desk now, or null: the route's answer (Radio 0.135.0), the same a hand-held gets.</summary>
-    static string? Refusal(Thing desk, Pawn pawn) => RadioRoutes.AtDesk(pawn, desk, RadioCallNeeds.FactionCall);
 }

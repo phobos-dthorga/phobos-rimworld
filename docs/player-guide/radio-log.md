@@ -67,7 +67,7 @@ Each comes as a **framed certificate** to place; colonists admire it as art. Tho
 1. **Read the letter.** It says how far away the station is, how long it stays on the air, and whether a band is open to it now or when one
    should open.
 2. **Have a colonist call it**: their **Radio calls** (with a hand-held in touch), or select them and right-click the **HF station**, then
-   **On the air now** and **Call the rare station**.
+   **On the air now** and **Call the rare station**. A station's **Radio calls** window shows it too, with the time it has left.
 3. **Let them keep calling.** They try every half hour, so you need not watch the bands. When one opens, the card is yours.
 4. **No answer?** The message says when a band should open. Call again then, or try a higher antenna, more power or Morse.
 

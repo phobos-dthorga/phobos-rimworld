@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -51,30 +52,7 @@ public static class FactionCallText
 
     /// <summary>The factions a call menu lists greyed, each with why it cannot be called from this map now: those who would talk, and those with
     /// no radio. A hostile faction, or one with no town, is left out.</summary>
-    public static IEnumerable<FloatMenuOption> Unreached(Map map, Pawn caller, HashSet<Faction> reached)
-    {
-        foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
-        {
-            if (faction.IsPlayer || faction.defeated || reached.Contains(faction) || faction.HostileTo(Faction.OfPlayer)) continue;
-            if (!Find.WorldObjects.Settlements.Any(town => town.Faction == faction)) continue;
-            if (RadioDiplomacy.WaitsFor(map, faction, caller) is { } wait)
-            {
-                string busy = "PhobosRadioCall_WhyAntennaBusy".Translate(wait.Antenna.Named("ANTENNA"), wait.Who.LabelShort.Named("PAWN")).Resolve();
-                yield return new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(faction.Name.Named("FACTION"), busy.Named("WHY")).Resolve(), null);
-                continue;
-            }
-            (OutOfReach why, int inTicks) = HfOutlook.WhyNot(map, faction, caller);
-            string text = why switch
-            {
-                OutOfReach.NoRadio => "PhobosRadioCall_WhyNoRadio".Translate().Resolve(),
-                OutOfReach.NeedsHf => "PhobosRadioCall_WhyNeedsHf".Translate().Resolve(),
-                OutOfReach.NeedsKey => "PhobosRadioCall_WhyNeedsKey".Translate().Resolve(),
-                OutOfReach.NeedsOperator => "PhobosRadioCall_WhyNeedsOperator".Translate(caller.LabelShort.Named("PAWN"),
-                    RadioRulesDef.Current.operatorCallsignHours.ToString("0").Named("HOURS")).Resolve(),
-                OutOfReach.OpensLater => "PhobosRadioCall_WhyOpensLater".Translate(inTicks.ToStringTicksToPeriod().Named("TIME")).Resolve(),
-                _ => "PhobosRadioCall_WhyTooFar".Translate().Resolve(),
-            };
-            yield return new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(faction.Name.Named("FACTION"), text.Named("WHY")).Resolve(), null);
-        }
-    }
+    public static IEnumerable<FloatMenuOption> Unreached(Map map, Pawn caller, HashSet<Faction> reached) =>
+        CallBook.Unreached(map, reached).Select(faction => new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(faction.Name.Named("FACTION"),
+            CallBook.WhyNot(map, faction, caller).Named("WHY")).Resolve(), null));
 }

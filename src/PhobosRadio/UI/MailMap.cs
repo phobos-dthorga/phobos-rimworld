@@ -29,8 +29,9 @@ public sealed record MailMapPlace(WorldObject? Place, string Label, Color Colour
 /// </summary>
 public readonly record struct MailMapLeg(PlanetTile From, PlanetTile To, Color Colour, bool High, string? Opens = null, string? Tip = null);
 
-/// <summary>A letter's way on the map. Under way, <see cref="Item"/> says how far along it is; with none it is one that has come, and its way is run through over and over.</summary>
-public sealed record MailMapWay(List<MailMapLeg> Legs, SatelliteMailItem? Item, Texture2D Icon, string Tip);
+/// <summary>A letter's way on the map. Under way, <see cref="Item"/> says how far along it is; with none it is one that has come, and its way is run through over and over.
+/// With no <paramref name="Icon"/> (Radio 0.254.0, the calls window's lines) nothing runs along it: it is only a line.</summary>
+public sealed record MailMapWay(List<MailMapLeg> Legs, SatelliteMailItem? Item, Texture2D? Icon, string Tip);
 
 /// <summary>
 /// The mail's map (Radio 0.184.0; docs/development/radio-mail.md, "How it looks"; the owner's pick, the map on top): the colony's homes as lit diamonds, the towns it knows as
@@ -61,6 +62,9 @@ public sealed class MailMap
     bool dragging;
 
     public MailMap(float aspect) => picture = new MailMapPicture(aspect);
+
+    /// <summary>What the strip under the map says the colours mean, in place of the mail's ways (Radio 0.254.0: the calls window's lines).</summary>
+    public System.Action<Rect>? OwnLegend { get; init; }
 
     public void Free() => picture.Free();
 
@@ -305,7 +309,7 @@ public sealed class MailMap
 
     void Envelope(MailMapWay way, Rect inside, float strength)
     {
-        if (way.Legs.Count == 0) return;
+        if (way.Legs.Count == 0 || way.Icon is not { } icon) return;
         // One that has come runs its way again, with a moment's rest at home.
         float along = way.Item is { } item ? Along(item, way.Legs.Count) : Mathf.Clamp01(Find.TickManager.TicksGame % RunTicks / (RunTicks * 0.82f));
         float at = along * way.Legs.Count;
@@ -322,7 +326,7 @@ public sealed class MailMap
         GUI.color = new Color(0.07f, 0.09f, 0.11f, strength);
         GUI.DrawTexture(box.ExpandedBy(1.5f), MailPaper.Disc);
         GUI.color = new Color(1f, 1f, 1f, strength);
-        GUI.DrawTexture(box.ContractedBy(2f), way.Icon, ScaleMode.ScaleToFit);
+        GUI.DrawTexture(box.ContractedBy(2f), icon, ScaleMode.ScaleToFit);
         GUI.color = Color.white;
         if (way.Tip.Length > 0 && Mouse.IsOver(box)) TooltipHandler.TipRegion(box, way.Tip);
     }
@@ -421,7 +425,8 @@ public sealed class MailMap
     void Foot(Rect foot, IReadOnlyList<MailMapWay> ways, MailMapWay? shown)
     {
         Widgets.DrawBoxSolid(foot, Shade);
-        Legend(foot, ways, shown);
+        if (OwnLegend != null) OwnLegend(foot);
+        else Legend(foot, ways, shown);
         float x = foot.xMax;
         bool Button(string label, string tip, float wide, bool lit = false)
         {

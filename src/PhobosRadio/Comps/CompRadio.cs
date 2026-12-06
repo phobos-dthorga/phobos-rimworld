@@ -283,6 +283,8 @@ public class CompRadio : ThingComp
         if (Props.isStation)
         {
             yield return SignalGizmo.ForStation(this, net);
+            // Radio 0.254.0 (MC8): the station's calls in one window.
+            yield return Phobos.Radio.UI.Window_RadioCalls.Button(this);
             // Radio 0.252.0 (MC15): in order of use: what is on the air for a few hours, then mail and the windows, then the bands and the scope,
             // then standing orders.
             // Radio 0.70.0: try a rare station on the air at once, from an HF station; since Radio 0.230.0 (MC1, MC15) first while it lasts, with its

@@ -5,8 +5,10 @@
 call line's two stations, is fixed in Radio Framework 0.250.1, not yet tested in game: row 1985
 ([as built](#one-route-per-line-as-built-radio-framework-02501-6-dec-2026)). Slice 2, the short menus (MC7, MC9, MC10, MC12 to MC15,
 and MC6's menu line), is built in Radio Framework 0.252.0, not yet tested in game: rows 1986 to 1988
-([as built](#the-short-menus-as-built-radio-framework-02520-6-dec-2026)). The rest of MC6, MC8 (the window) and the guide work beyond
-these slices (MC16) are not built yet ([reassessed](#reassessed-6-dec-2026)). The owner first asked for a record ("strictly a research and record purview"); the owner's four cards
+([as built](#the-short-menus-as-built-radio-framework-02520-6-dec-2026)). Slice 3, the calls window and "On the air now" (MC6, MC8), is
+built in Radio Framework 0.254.0, not yet tested in game: rows 1992 to 1994
+([as built](#the-calls-window-as-built-radio-framework-02540-6-dec-2026)). Every slice's guide pages were updated with it (MC16); the
+window's own icons and its hand-held way in are not built yet ([reassessed](#reassessed-6-dec-2026)). The owner first asked for a record ("strictly a research and record purview"); the owner's four cards
 and two later questions are answered below, and the owner gave the word to build the first slice the same day.
 
 Labels: **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code;
@@ -406,6 +408,41 @@ What differs from MC7 to MC15 above:
 - **Cost** [A]: as before where the colony's best line starts at a station the call can use (the usual case, kept a while as before).
   Otherwise one more search over those stations' antennas, on a menu's opening or a call's look, kept as the search around a busy
   antenna is (`FactionDoctors.ReachAround`, now given the stations). Not measured in game yet.
+
+## The calls window, as built (Radio Framework 0.254.0, 6 Dec 2026)
+
+The owner's word: "Now start on MC8, the calls window, and MC6 as well if you can do that too, step-wise if necessary" [O]. Both came in
+one step. What differs from MC6, MC8 and [Look](#look) above:
+
+- **One list behind the menu and the window** [A]: `CallBook` reads, for a desk and a caller, every faction in reach (with the station
+  that carries the call) and every one out of reach with its reason. The station's "Call a faction..." menu and the window both read it,
+  so the two never differ; the hand-held's out-of-reach lines take their reasons from it too.
+- **"On the air now" is `OnAirNow`** [A]: the rare station, the DX expedition, the contest and the ships overhead, read from where each
+  already is; it keeps and saves nothing. **A fault found on the way**: the short menu counted an expedition or a contest as on the air
+  while it was only announced; it now reads `OnAirNow`.
+- **The window** (`Window_RadioCalls`, a kit panel: it does not pause and stays open while playing):
+  - The front panel: the home's callsign, how many factions are in reach, how many things are on the air, the hour, the HF bands as pips
+    in their own colours (filled while open, with how far in the tooltip), and an ON AIR lamp lit while anything is on.
+  - The map is the mail window's picture (`MailMap`, which gained an optional legend and lines with nothing running along them): home, a
+    line to each town in reach in the colour of how good it is (bowed high where a satellite carries it), the towns out of reach in grey,
+    and the rare station and expedition at their places. Pointing at a row lights its line; clicking a town picks its row.
+  - On the air now: small cards in QSL-card paper, the callsign large, what it is, time left as a bar, and **Call** (or **Hail** for a
+    ship), which opens the same menu the station's right-click gives, with its own refusals.
+  - The factions under the shared bar (search, and order by line, faction or distance) in three groups: in reach, hostile and in reach,
+    and out of reach with the reason first. A row has the faction's icon and colour, the town, the distance, the line as a pill, the band
+    and the station that carries it, and **Call**, greyed with why when the caller cannot call from this desk.
+  - Who calls, at its foot: the best talker free on the map, or the colonist selected when it was opened; **Someone else calls...**
+    chooses another. A call sends them to this station, the desk's own job.
+- **Ways in** [A]: the station's **Radio calls** button (second, after Signal) and **Open the calls window** at the foot of the station's
+  right-click. **Not from the hand-held yet**: a call from the window goes from the desk, and a hand-held's calls go from where the
+  colonist stands, so the hand-held's way in waits for the window to call on the go.
+- **Not done** [A]: the tooltip naming a better station not used (MC11's last part); the convoy's calls still use the long lines; the
+  Quests tab as a third place for "On the air now" (MC5 made the rare station and expedition quests already, so they show there).
+- **Icons** [A]: the button and the menu line borrow the faction call's icon until the night run's own (queued with the short menus'
+  icons, request `night-28-call-menus.json`).
+- **Cost** [A]: nothing while shut. Open, the rows and what is on the air are read once a second or when the net recomputes, through the
+  searches the faction calls already keep; the HF pips from the HF bands board's page, kept for the hour; only rows in view are drawn; the
+  map is drawn only while open. Not measured in game yet.
 
 ## Who chose what
 

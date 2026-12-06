@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.254.0: the Radio calls window and "On the air now" (docs/development/radio-menus-clear.md, MC6 and MC8). -->
+  <PhobosRadioCalls_Window>Open the calls window</PhobosRadioCalls_Window>
+  <PhobosRadioCallsWin_Button>Radio calls</PhobosRadioCallsWin_Button>
+  <PhobosRadioCallsWin_ButtonDesc>Every faction this station can call, what is on the air now, and a map of where the calls go. Choose who calls at the foot of the window.</PhobosRadioCallsWin_ButtonDesc>
+  <PhobosRadioCallsWin_Title>Radio calls: {STATION}</PhobosRadioCallsWin_Title>
+  <PhobosRadioCallsWin_PanelReach>{COUNT} in reach</PhobosRadioCallsWin_PanelReach>
+  <PhobosRadioCallsWin_PanelOnAir>{COUNT} on the air now</PhobosRadioCallsWin_PanelOnAir>
+  <PhobosRadioCallsWin_PanelQuiet>nothing special on the air</PhobosRadioCallsWin_PanelQuiet>
+  <PhobosRadioCallsWin_PanelNoHf>no HF at this station: VHF and UHF only</PhobosRadioCallsWin_PanelNoHf>
+  <PhobosRadioCallsWin_PipOpen>{BAND}: open now, as far as {KM} km</PhobosRadioCallsWin_PipOpen>
+  <PhobosRadioCallsWin_PipShut>{BAND}: shut now</PhobosRadioCallsWin_PipShut>
+  <PhobosRadioCallsWin_Lamp>ON AIR</PhobosRadioCallsWin_Lamp>
+  <PhobosRadioCallsWin_LampTip>Lit while a rare station, an expedition, a contest or a ship is on the air.</PhobosRadioCallsWin_LampTip>
+  <PhobosRadioCallsWin_OnAir>On the air now</PhobosRadioCallsWin_OnAir>
+  <PhobosRadioCallsWin_OnAirNone>Nothing on the air now. A letter says when a rare station, an expedition or a contest is; the HF bands tab shows what is open.</PhobosRadioCallsWin_OnAirNone>
+  <PhobosRadioCallsWin_OnAirMore>and {COUNT} more: see the station's right-click, On the air now</PhobosRadioCallsWin_OnAirMore>
+  <PhobosRadioCallsWin_KindExpedition>DX expedition, {PLACE}</PhobosRadioCallsWin_KindExpedition>
+  <PhobosRadioCallsWin_KindContest>radio contest: {COUNT} contacts so far</PhobosRadioCallsWin_KindContest>
+  <PhobosRadioCallsWin_Left>{TIME} left</PhobosRadioCallsWin_Left>
+  <PhobosRadioCallsWin_Call>Call</PhobosRadioCallsWin_Call>
+  <PhobosRadioCallsWin_Hail>Hail</PhobosRadioCallsWin_Hail>
+  <PhobosRadioCallsWin_NothingHere>{CALL} cannot be worked from the {STATION} now.</PhobosRadioCallsWin_NothingHere>
+  <PhobosRadioCallsWin_NoCaller>no colonist here who can talk</PhobosRadioCallsWin_NoCaller>
+  <PhobosRadioCallsWin_NoFactions>No faction is known yet.</PhobosRadioCallsWin_NoFactions>
+  <PhobosRadioCallsWin_ByLine>How good the line is</PhobosRadioCallsWin_ByLine>
+  <PhobosRadioCallsWin_InReach>In reach</PhobosRadioCallsWin_InReach>
+  <PhobosRadioCallsWin_Hostile>Hostile, in reach</PhobosRadioCallsWin_Hostile>
+  <PhobosRadioCallsWin_OutOfReach>Out of reach</PhobosRadioCallsWin_OutOfReach>
+  <PhobosRadioCallsWin_Km>{KM} km</PhobosRadioCallsWin_Km>
+  <PhobosRadioCallsWin_Caller>Calling: {PAWN} (social {SOCIAL}). A call sends them to this station.</PhobosRadioCallsWin_Caller>
+  <PhobosRadioCallsWin_ChangeCaller>Someone else calls...</PhobosRadioCallsWin_ChangeCaller>
+</LanguageData>

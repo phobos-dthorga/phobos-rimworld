@@ -121,6 +121,10 @@ Settings: **Radio advice during surgery** and **Other factions' doctors and mech
   ship**, **Send a picture** and **Go on the air**. Each opens its own list, saying which station carries the call. A grey line says why it
   cannot be used now. It hangs up too.
 - **Right-clicking a station** gives the same lines, and **At the desk** for what only a desk does: a bounce, a lesson, a tape, a code book.
+- **The Radio calls window** (a station's **Radio calls** button, or **Open the calls window** at the foot of its right-click) shows it all
+  at once: the bands open now, a map with a line to each faction in reach in the colour of how good it is, what is on the air now with the
+  time it has left, and every faction in reach, hostile, or out of reach with the reason. Choose who calls at its foot; **Call** sends them
+  to that station. It stays open while you play.
 - **Stations in one room work as one.** An HF station beside your desk lets a hand-held work HF.
 - **Stations in different rooms** need the **cross-band link** (15 steel, 2 components) on the one your hand-helds reach.
 - **A call to a faction goes out from the station that carries it**, and pointing at its line names that station. The same holds at a desk:
