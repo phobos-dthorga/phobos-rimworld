@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Dubs Rimatomics' nuclear strike on a map, from its silo or an armed loose warhead (Patches 0.60.0; docs/development/radiation-bursts.md;
+       owner, 7 Dec 2026: "they need to be brought more inline" with IRBM's tactical nukes). Its low yields had no radiation and no fallout at
+       all. D'thorga Framework gives this burst before Rimatomics' own blast, scaled by the strike's yield: these figures are for 55, the silo's
+       low-yield button and a loose warhead, and match IRBM's Mini-Nuke. The high-yield button's 250 gives about 4.5 times the dose and the
+       fallout: 136 Gy at the 25-cell edge, about 4 Gy at 100 cells and 1 at 150 in the open, and fallout near the strategic strike's 1.5 Gy
+       an hour. Its edge is Rimatomics' own: the 25 cells its small strike deletes, and the fireball (a tenth of 250) of its large one. Every
+       figure is authored. D'thorga Framework's setting "Radiation from nuclear blasts" turns it off. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="ICBMStrike"]</xpath>
+    <value>
+      <li Class="Phobos.Framework.Health.PhobosRadiationBurst">
+        <kind>Nuclear</kind>
+        <referenceYield>55</referenceYield>
+        <edgeRadius>25</edgeRadius>
+        <graysAtEdge>30</graysAtEdge>
+        <airLength>100</airLength>
+        <falloutDays>1~3</falloutDays>
+        <falloutGraysPerHour>0.3</falloutGraysPerHour>
+        <!-- On the ground: heavy round the 25-cell edge and a plume downwind, as the Mini-Nuke's. Authored. -->
+        <falloutPattern>
+          <plumeLength>70</plumeLength>
+          <plumeWidth>8</plumeWidth>
+        </falloutPattern>
+      </li>
+    </value>
+  </Operation>
+</Patch>

@@ -82,6 +82,25 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.504.0] - 2026-12-07 - Draft
+
+Dubs Rimatomics' nuclear strike brought in line with InterRim Ballistic Missile's (the owner's report of 7 Dec 2026). Not yet tested in
+game (row 2026). No setting is new; D'thorga Patches 0.60.0 gives the figures.
+
+### Added
+
+- **A Dubs Rimatomics strike on a map brings out a base's held reserve first, then gives our radiation**: before its own blast, everyone a
+  mod keeps off the map (Custom Base Framework's reserve) comes out, so the blast reaches them, and the strike gives a radiation dose by
+  distance and cover and fallout on the ground, as InterRim Ballistic Missile's Mini-Nuke does. Its low yields had none, and 49 of a
+  struck town's people walked out of its reserve into ground zero with bruises. Its blast and flash stay Rimatomics' own. Under the
+  setting Radiation from nuclear blasts.
+- **For modders: a radiation burst can scale with a weapon's yield** (referenceYield): the dose, the fallout's rate and its days grow by
+  the blast's yield over the one the figures are written for.
+
+### Fixed
+
+- **The dose letter no longer names someone the blast after the dose destroyed outright**.
+
 ## [0.503.0] - 2026-12-06 - Draft
 
 A mount for D'thorga Radio Framework's direction-finding set (0.262.0; EW12 in electronic-warfare.md, in the development records). Not yet

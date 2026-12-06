@@ -42,7 +42,25 @@ public class PhobosRadiationBurst : DefModExtension
     /// <summary>Only while the thing's refuelable store holds at least one unit: a boiler that holds its nuclear charges as fuel gives no
     /// dose when it blows up empty.</summary>
     public bool onlyWithFuel;
+    /// <summary>For a weapon whose yield the player sets (Dubs Rimatomics' warhead, Framework 0.504.0): the yield these figures are written
+    /// for. A blast of another yield scales the dose at the edge, the fallout's rate and its days by its yield over this one, as a prompt dose
+    /// and the fission products both grow about in step with the yield. 0: the figures stand as written.</summary>
+    public float referenceYield;
 
     /// <summary>Whether this thing holds what the burst needs (its fuel, where <see cref="onlyWithFuel"/> asks).</summary>
     public bool Armed(Thing? thing) => !onlyWithFuel || (thing?.TryGetComp<RimWorld.CompRefuelable>() is { } fuel && fuel.Fuel >= 1f);
+
+    /// <summary>This burst for a blast of <paramref name="yield"/>: itself where it names no <see cref="referenceYield"/>, else a copy scaled by
+    /// the yield over the reference (Framework 0.504.0).</summary>
+    public PhobosRadiationBurst ForYield(float yield)
+    {
+        if (referenceYield <= 0f || yield <= 0f || yield == referenceYield) return this;
+        float factor = yield / referenceYield;
+        var scaled = (PhobosRadiationBurst)MemberwiseClone();
+        scaled.graysAtEdge = graysAtEdge * factor;
+        scaled.falloutGraysPerHour = falloutGraysPerHour * factor;
+        scaled.falloutDays = new FloatRange(falloutDays.min * factor, falloutDays.max * factor);
+        scaled.referenceYield = 0f;
+        return scaled;
+    }
 }

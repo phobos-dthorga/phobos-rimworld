@@ -43,6 +43,7 @@
     <li IfModActive="OskarPotocki.VFE.Deserters">Mods/Deserters</li>
     <li IfModActive="vanillaexpanded.gravship2">Mods/GravshipExpanded2</li>
     <li IfModActive="ChangzhengCoop.Power">Mods/ChangzhengPower</li>
+    <li IfModActive="Dubwise.Rimatomics">Mods/Rimatomics</li>
     <li IfModActive="Srxf.DeadManSwitch.Legion">Mods/DmsLegion</li>
     <li IfModActive="Srxf.DeadManSwitch.Legion">Mods/DmsLegion/1.7</li>
     <li IfModActive="wowgag.RimPacts">Mods/RimPacts/1.7</li>

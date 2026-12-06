@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **110 tie-in folders across ten mods** (recounted 6 Dec 2026: Vehicles 32, Patches 30, Factory Additions 16, Framework 11,
-  Medical 7, Farming 1, Chemistry 1, Radio Framework 10, Water Tap 1, Weather 1; 131 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **111 tie-in folders across ten mods** (recounted 7 Dec 2026: Vehicles 32, Patches 31, Factory Additions 16, Framework 11,
+  Medical 7, Farming 1, Chemistry 1, Radio Framework 10, Water Tap 1, Weather 1; 132 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -49,6 +49,7 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 | Vehicle Framework + The Dead Man's Switch - Expedition (`Aoba.DeadManSwitch.Expedition`) | Aircraft in flight on the world map are tracks its air defence sees and fires at, through its published `AirDefenseExtensionDef`; the warning receiver hears its radars; chaff and flares cut its hit chance and slow its locks; its launch-risk prompt before our take-offs; a closed sky (Fortified Features Framework's alert counter, by name) refuses take-off (0.119.0; AD2, AD3, AD7) | C# + XML | `Mods/VehiclesDmse` |
 | RimThunder (`rimthunder.core`, `aoba.rimthunder.roca`, `rimthunderteams.rimthunder.desertsabre`) | Its vehicles are never stalled by EMP, as its authors chose, but still take the military effect (0.109.0, SD9) | XML list read by C# | `Rules_VehicleSystems.xml` |
 | Combat Extended (`CETeam.CombatExtended`) | Its smoke inhalation and smoke sensitivity read by our gas rules; vehicle hit weights and blast penetration under its armour; its ammunition system setting and which ammunition cooks off, read for ammunition cooking off in a burning vehicle's cargo (Framework 0.113.0, cross-links G13); its public list of hit boxes, joined so it shoots at an armoured vehicle's full width (Framework 0.154.0) | C#, by name | `src/PhobosFramework/Gases/CombatExtendedSmoke.cs`, `MaskFactor.cs`, `CombatExtendedRules`, `src/PhobosFramework/CombatExtendedAmmo.cs`, `src/PhobosFramework.Vehicles/Armour/CombatExtendedHitWidth.cs` |
+| Dubs Rimatomics (`Dubwise.Rimatomics`) | Its nuclear strike on a map brings out a base's held reserve and gives the radiation burst its Def carries, scaled by its yield (0.504.0; a prefix on `NuclearStrike.StartStrike`, by name; the figures are D'thorga Patches') | C#, by name | `src/PhobosFramework/Health/RimatomicsStrikeBurst.cs` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | One hold per raid (0.383.0): its ATOM radar never holds a raid already held, and a raid it lets go is held by nothing else (two patches on `RimatomicsResearch`, by name) | C#, by name | `src/PhobosFramework/Incidents/RaidHolds.cs` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | The radioisotope generators (0.441.0) are made with its plutonium in place of uranium, and weigh less ([radioisotope power](rtg.md)) | XML | `Mods/Rimatomics` |
 | Fortified Features Framework (`AOBA.Framework`) | One hold per raid (0.383.0): its radars catch no drop pods of a raid already held (a postfix on `MapComponent_AirDefense.ResolveDefender`, by name) | C#, by name | `src/PhobosFramework/Incidents/RaidHolds.cs` |
@@ -215,6 +216,7 @@ C# lives in `src/PhobosPatches.*`. Rows marked **fault** are in [patches for oth
 | Vanilla Factions Expanded - Deserters (`OskarPotocki.VFE.Deserters`) | Its remote antigrain charge gives a radiation dose (0.47.0) | XML | `Mods/Deserters` |
 | Vanilla Gravship Expanded - Chapter 2 (`vanillaexpanded.gravship2`) | Its antigrain warpod gives a radiation dose (0.47.0) | XML | `Mods/GravshipExpanded2` |
 | 长征工业合作社——电力系统 (`ChangzhengCoop.Power`) | Its nuclear boiler, blowing up with a payload aboard, gives a radiation dose and fallout (0.47.0) | XML | `Mods/ChangzhengPower` |
+| Dubs Rimatomics (`Dubwise.Rimatomics`) | Its nuclear strike on a map gives a radiation dose and fallout scaled by its yield, after a base's held reserve is brought out (0.60.0, with Framework 0.504.0's by-name hook on `NuclearStrike.StartStrike`) | XML (+ Framework C#) | `Mods/Rimatomics` |
 | The Dead Man's Switch - Legion (`Srxf.DeadManSwitch.Legion`) | Its nuclear strike gives our radiation by distance and shelter in place of its corrosion on everyone on the map (0.48.0; a setting) | C# + XML | `Mods/DmsLegion` |
 | RimPacts (`wowgag.RimPacts`) | War quest countdown; arrival-filter fix (**fault**); the sortie gate says why | C# | `Mods/RimPacts/1.7` |
 | Visit Settlements (`ninagoblin.visitsettlements`) | Visited map stays open during a battle (**fault**); food-drop guard (**fault**) | C# | `Mods/VisitSettlements/1.7` |

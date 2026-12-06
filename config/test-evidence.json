@@ -194,6 +194,10 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2026": {"parts": {
+      "the town's held reserve comes out onto the map": [{"key": "environment.held-pawns-out", "detail": "*ICBMStrike*"}],
+      "People in the open take a radiation dose": [{"key": "health.radiation-burst", "variant": "Nuclear", "detail": "ICBMStrike*"}]
+    }},
     "2020": {"parts": {
       "The window's title names the colonist, on the go": [{"key": "radio.calls-window-go", "variant": "Opened"}],
       "Call starts the call on the hand-held": [{"key": "radio.calls-window-go", "variant": "Call"}]

@@ -168,8 +168,10 @@ public static class RadiationBursts
     {
         tellingQueued = false;
         if (toTell.Count == 0) return;
-        var doses = toTell.ToList();
+        // Someone the blast that followed the dose destroyed outright (Rimatomics' small strike deletes all within 25 cells) is not told as dosed.
+        var doses = toTell.Where(dose => !dose.pawn.Destroyed).ToList();
         toTell.Clear();
+        if (doses.Count == 0) return;
         RadiationDoseLetter.Send(doses, "PhobosFramework_BurstDoseLetterLabel".Translate());
     }
 }

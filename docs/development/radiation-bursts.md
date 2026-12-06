@@ -1,9 +1,10 @@
 # Radiation from other nuclear and antimatter weapons (27 Nov 2026)
 
-**Status (28 Nov 2026):** built, at the owner's word: IRBM's warheads, the antigrain weapons and the nuclear boiler in D'thorga Framework
+**Status (7 Dec 2026):** built, at the owner's word: IRBM's warheads, the antigrain weapons and the nuclear boiler in D'thorga Framework
 0.358.0 and D'thorga Patches 0.47.0; DMS Legion's strike in Patches 0.48.0; the [Boomursh repair](#the-boomursh-repair-28-nov-2026)
-(our own fallout, held people brought out, the strike's armour and timing) in Framework 0.364.0, Patches 0.50.0 and Medical 0.37.0. Not
-yet tested in game (rows 716 to 719, 736 to 738).
+(our own fallout, held people brought out, the strike's armour and timing) in Framework 0.364.0, Patches 0.50.0 and Medical 0.37.0;
+[Dubs Rimatomics' strike](#dubs-rimatomics-strike-7-dec-2026) in Framework 0.504.0 and Patches 0.60.0. Not yet tested in game (rows 716
+to 719, 736 to 738, 2026).
 
 The owner, 27 Nov 2026: "It seems that the tactical nukes from the IRBM mod don't have our realistic radiation modelling applied to
 them? If that's the case, there are probably many other missile types from that mod and others missing said modelling as well that
@@ -36,7 +37,8 @@ inference. **[A]** an agent's choice or authored figure, for the owner to revise
 | CM-4 cruise missile (Legion) | Blast and heat rings only | Unchanged: Legion gives it no radiation, and its description does not call it nuclear [I] |
 | Nuclear boiler (长征工业合作社, power system) | Holds a "5,000 kt" payload; blows up as an ordinary bomb of radius 28 | A prompt dose and fallout when it blows [O] |
 | Antigrain shells, IED traps, charges and warpods (the game, Combat Extended, VFE Deserters, Vanilla Gravship Expanded 2, IRBM) | A super-bomb blast | A prompt dose at the blast, no fallout [O]; labelled a sci-fi extrapolation |
-| Extinction-Class Strategic (IRBM), Dubs Rimatomics' ICBM | Already ours | Unchanged |
+| Extinction-Class Strategic (IRBM) | Already ours | Unchanged |
+| Nuclear strike on a map (Dubs Rimatomics: its silo, or an armed loose warhead) | Wrongly listed here as already ours until 7 Dec 2026: only its fallout's dose was. Its yield of 150 and under deleted everything within 25 cells, then a plain explosion; no prompt dose, no fallout [code] | A base's held reserve brought out, then a prompt dose and fallout scaled by its yield [O, 7 Dec 2026]; [below](#dubs-rimatomics-strike-7-dec-2026) |
 
 Left out as not nuclear [I]: IRBM's Molecular Fission (bond-breaking), Gravitational Singularity (a black hole) and Solar Flare;
 VFE Power's reactor (its "radiation" only kills plants); Combat Extended's 60x225mm "radiation cannon" shell (burn damage, and nothing
@@ -165,6 +167,39 @@ two minutes before the strike [log] [save]:
 - Not ours, seen in the same log: about 4,500 errors from the game's music player failing to pick a song every frame, with IRBM's
   `Root_Play.Update` postfix on the stack, which filled the log to its 10,000-message cap. Left for now.
 
+## Dubs Rimatomics' strike (7 Dec 2026)
+
+The owner, 7 Dec 2026, after IRBM's tactical nukes had been "going great": "the same cannot be said for Dub's Tactical nukes ... they
+need to be brought more inline as well". Read from the `Player.log` and the save `PG15` written three minutes after the strike [log]
+[save], and from Rimatomics' 1.7 code [code]:
+
+- **What struck**: Rimatomics' `NuclearStrike` landed on Formen, a Custom Base Framework town of the Cannibal Lineup (map 2), at 01:52:32
+  through its small-yield path `GoBang` [log]. Its silo's yield runs from 10 to 250; the low-yield button sets 55, the high-yield one 250,
+  and an armed loose warhead goes off at 55 [code]. These are the owner's "tactical" nukes.
+- **What it does** [code]: at 150 and under, it deletes outright everything within 25 cells, then sets off a plain explosion of 55 cells
+  (its plasma damage, 600, penetration 100). No dose and no fallout at all. Above 150, its long path: roofs stripped, a flash of a tenth
+  of the yield, blast waves out to the yield in cells, and its fallout condition for 10 to 30 days, whose dose ours already takes.
+- **What the save shows** [save]: ash centred near (171, 135) to about 45 cells out; one corpse; and **49 of the town's people standing
+  8 to 60 cells from ground zero**, some with burns or Combat Extended fragment bruises, **none with any dose**. Their thing IDs place
+  them with the map's making, so they were held in Custom Base Framework's reserve and walked out after the blast [I], as at Boomursh.
+- **Not changed**: Rimatomics' strike on a town with no map open still removes the town, as its own code does. The owner's rule is that
+  other mods' own ways of ending towns are theirs ([a living region](living-region.md), LR14: "nothing to build against other mods").
+  Vehicles within 25 cells are deleted with whoever is aboard, as everything else there is; our vehicle route is the IRBM strike's only.
+
+**What was built** (Framework 0.504.0, Patches 0.60.0; row 2026):
+
+- A prefix on `NuclearStrike.StartStrike`, by name, before Rimatomics' own blast: `HeldPawns.BringOut`, then the burst its Def carries,
+  through the same `RadiationBursts.Burst` as every other weapon here. It never skips: the blast, heat and flash stay Rimatomics'.
+- **Scaled by yield**: a burst may name a `referenceYield`; the dose at the edge, the fallout's rate and its days grow by the yield over
+  it, since a prompt dose and the fission products both grow about in step with yield [I; a simplification]. Rimatomics' figures are
+  written for 55 and match the Mini-Nuke: 30 Gy at the 25-cell edge, air length 100, fallout 0.3 Gy an hour for 1 to 3 days [A]. At
+  250: about 136 Gy at the edge, 4 Gy at 100 cells and 1 at 150 in the open, fallout about 1.4 Gy an hour (the strategic strike's is
+  1.5) [A]. The edge is Rimatomics' own 25 cells: its small strike's deletion ring, and its large strike's flash at 250.
+- **One side effect**: with the high yield, our burst sets Rimatomics' fallout sky first, for 4.5 to 14 days, and Rimatomics then sees it
+  running and does not set its own 10 to 30 [code].
+- **The dose letter** now leaves out anyone the blast after the dose destroyed outright (Rimatomics' 25-cell ring deletes them).
+- No setting is new: D'thorga Framework's "Radiation from nuclear blasts" governs it, and the held reserve comes out whatever it says.
+
 ## Who chose what
 
 - **The owner** (cards, 27 Nov 2026): all four IRBM warheads; Legion replaced with a setting; antimatter a prompt dose, no fallout; the
@@ -173,3 +208,6 @@ two minutes before the strike [log] [save]:
   figures), and the risk is moderate, on by default (also offered: high, off by default).
 - **The agent**: the shape of the rule, every figure, the risk grade, the settings' places and names, leaving the CM-4 and the
   non-nuclear warheads alone.
+- **The owner** (7 Dec 2026): Dubs Rimatomics' nukes brought in line with IRBM's. **The agent**: how (held reserve out, then a burst
+  scaled by yield, matching the Mini-Nuke at 55), every figure, no new setting, and leaving Rimatomics' blast and its strike on a town
+  with no open map as they are.

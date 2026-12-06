@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.503.0",
+      "value": "0.504.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -154,7 +154,7 @@
     "PhobosPatches.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.59.0",
+      "value": "0.60.0",
       "description": "D'thorga Patches's version: About.xml, src/PhobosPatches.props (every part's projects and their PatchesPart.ModVersion read it), both READMEs and its Workshop page",
       "targets": [
         {

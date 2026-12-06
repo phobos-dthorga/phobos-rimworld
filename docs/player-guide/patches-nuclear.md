@@ -71,7 +71,7 @@ The zone sizes and damage are gameplay choices; every option is in [the settings
 ## Radiation from other nuclear and antimatter weapons
 
 **With D'thorga Medical's radiation model on, the missile mod's other warheads, Legion's nuclear strike, antigrain blasts and a loaded
-nuclear boiler give everyone nearby a dose at the flash. Their radiation reaches further than their blast.** Distance and cover decide
+nuclear boiler and Dubs Rimatomics' nuke give everyone nearby a dose at the flash. Their radiation reaches further than their blast.** Distance and cover decide
 it, as for the strike; a vehicle's hull cuts a little. One letter names your people dosed.
 
 | Weapon | What it does |
@@ -82,6 +82,7 @@ it, as for the strike; a vehicle's hull cuts a little. One letter names your peo
 | **Gamma-Ray Burst** | One heavy dose to everyone on the struck maps. **Buildings do not stop it; only rock does** |
 | **The Dead Man's Switch - Legion's nuclear strike** | A dose by distance and cover, instead of killing everyone in seconds. **People deep in a mountain live** |
 | **A nuclear boiler** (长征工业合作社's power system) wrecked with a payload in it | A dose and fallout |
+| **Dubs Rimatomics' nuke** on an open map (its silo, or an armed loose warhead) | **A town's hidden reserve comes out first**, so the blast reaches them. On the low yield (55) a dose and fallout as the Mini-Nuke's; on the high yield (250) about four and a half times both. Its blast stays its own |
 
 Settings: **Radiation from nuclear blasts** and **from antimatter blasts** (D'thorga Framework), and one on D'thorga Patches' DMS Legion
 page, all on. Every figure is a gameplay choice.

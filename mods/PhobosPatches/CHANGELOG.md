@@ -25,6 +25,18 @@ says the owner tested it.
   page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.60.0] - 2026-12-07 - Draft
+
+Radiation for Dubs Rimatomics' nuclear strike. Not yet tested in game (row 2026). No setting is new. Needs D'thorga Framework 0.504.0.
+
+### Added
+
+- **Dubs Rimatomics' nuclear warhead gives a radiation dose and fallout when it strikes a map** (the owner's report of 7 Dec 2026: it
+  was not in line with InterRim Ballistic Missile's tactical nukes). Its low-yield setting and a loose warhead match the Mini-Nuke;
+  its high-yield setting gives about four and a half times the dose and fallout, near the strategic strike's. With the high yield,
+  Rimatomics' fallout sky lasts about 4 to 14 days instead of its own 10 to 30. Every figure is authored. Its strike on a town with no
+  map open stays Rimatomics' own.
+
 ## [0.59.0] - 2026-12-06 - Draft
 
 The Griffon is built from real parts. Not yet tested in game (row 1954). No setting is new. The design is docs/development/transport-helicopters.md.
