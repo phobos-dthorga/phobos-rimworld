@@ -1,26 +1,4 @@
 {
     "schemaVersion": 1,
-    "decisions": [
-        {
-            "id": "wading-intake-heights",
-            "question": "The wading depth model keeps today's answers. Should a vehicle's air intake height follow real vehicles instead?",
-            "context": "Slice 32 (FDP12, Framework 0.493.0) weighs a river's depth (from its path cost: the game's shallow river about 0.5 m, its chest-deep one about 1.2 m) against the intake's height (from the vehicle's weight). To keep your card's 'no change in today's game', a vehicle of 2,000 kg or more breathes at 1.25 m, so it fords the chest-deep river unaided as it did before. Real vehicles breathe lower: a HMMWV fords 0.76 m without a kit. The snorkel is still offered below 2,000 kg only.",
-            "options": [
-                {
-                    "id": "keep-today",
-                    "label": "Keep today's answers, as built",
-                    "detail": "Light vehicles draw water in either river; heavier ones ford both unaided. Only a mod's deeper river reaches heavier vehicles"
-                },
-                {
-                    "id": "real-heights",
-                    "label": "Follow real vehicles",
-                    "detail": "Intakes from about 0.5 m on a car to about 1 m on a 2-5 t utility truck and 1.5 m on a heavy truck: mid-weight vehicles draw water in the chest-deep river, and the snorkel is offered to them too (it raises the intake above the roof). Changes today's game for other mods' vehicles; ours keep out of water"
-                }
-            ],
-            "lean": "keep-today",
-            "why": "Your card chose the model for a mod with deeper water, with no change today; our own trucks never enter water, so real heights would change only other authors' vehicles",
-            "from": "docs/development/vehicle-fittings-depth.md",
-            "asked": "2026-12-06"
-        }
-    ]
+    "decisions": []
 }

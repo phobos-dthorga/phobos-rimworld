@@ -365,7 +365,7 @@ against an intake height that grows with weight, ready for a mod with deeper for
   unaided. A mod's river of path cost 50 (about 1.7 m) would reach a 2.5 t truck but not a 10 t one. Still water is not counted, as before.
 - **Where the figures bend to keep today's answers** [A]: real vehicles breathe lower than 1.25 m at 2 t (a HMMWV fords 0.76 m unaided,
   TM 9-2320-280-10), and a 1.2 m river would flood them; the old weight class let them ford it. Calibrating to real vehicles would change
-  today's game, so it is a new card for the owner (`wading-intake-heights`). The snorkel is still offered below 2,000 kg only and still
+  today's game, so it went to the owner as the card `wading-intake-heights`: **answered "Keep today's answers, as built"** (6 Dec 2026), so the figures stand. The snorkel is still offered below 2,000 kg only and still
   closes the intake off entirely; a mod with deeper water would also want it offered to heavier vehicles, which the same card asks.
 - **Seen in play**: `vehicles.ford-depth`, the depth over the intake where water reaches it.
 - **Cost**: one sum where the fording input already looked at the terrain; nothing new runs.
