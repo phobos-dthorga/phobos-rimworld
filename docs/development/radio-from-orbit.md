@@ -1,0 +1,145 @@
+# Radio from a home in orbit (6 Dec 2026)
+
+**Status (6 Dec 2026):** design, nothing built. The owner chose by card what to build (OH1 to OH9, all of them) and how; the
+order of slices below is the agent's, for the owner to revise. Each slice is built on the owner's word, as Phase 3's are.
+
+**Where it came from.** The owner, 6 Dec 2026, with a home in orbit (the gravship Audeamus): "Currently, mail, and likely other
+radio-related things, work from the ground only. How do we rectify this and not only that, make it more realistic as well?" The
+mail window said so in plain words: **"Mail works from the ground only."**
+
+## Read this first
+
+- **It is a shortcut, not physics.** Ground ↔ orbit links have been real in the radio since Radio 0.100.0
+  ([radio to orbit](radio-orbit-and-satellites.md#step-1-the-space-path-built-radio-01000)): an orbital home talks to the ground on VHF,
+  UHF and high HF while it stands 5° above the far end's horizon. What stops it is two kinds of check written before that, or
+  without it in mind:
+  - **A blanket refusal**: the mail (`SatelliteMail.GroundRefusal`), the satellite launch, the radio telescope and contests refuse
+    any home off the ground.
+  - **"Same layer" lists**: about forty searches for towns or homes keep only those on the home's own layer of the world
+    (`WorldPlaces.SameLayer`), so a home in orbit finds **no town and no home at all**, even the ones straight beneath it. Radio
+    0.247.2 (today) made the nearest-first lists put another layer last, to stop 332 errors a minute; that was right for the errors,
+    and is the same blind spot.
+- **The fix is one rule, used everywhere**: *can these two places see each other by radio?* On one layer, yes (the link budget then
+  decides, as now). Between the ground and orbit, yes inside the station's **footprint**: about 15° of arc round the point beneath it
+  at 400 km and the 5° mask, roughly 3,400 km across [from `OrbitRule`'s figures in the orbit record]. Between two things in orbit,
+  yes while the line between them clears the planet and its air (the crosslink rule, built in 0.101.0).
+- **Aircraft are already right**: `FlightRadio` gives a flight's radios its cruising height, and its letters go home by road post
+  (`RoadSource`). Nothing here changes them.
+- **Some things stay on the ground, by physics**, and say why in their greyed-out button (the shared rule: never hide what is
+  possible). They are listed in [what stays on the ground](#what-stays-on-the-ground).
+- **Performance first** (the radio's rule): nothing here runs every tick. The footprint test is one dot product of two tile centres,
+  cheaper than the game's tile distance it replaces. Costs are per row below.
+
+## The owner's choices (cards of 6 Dec 2026)
+
+Every card as it was put, the chosen option first and marked [O].
+
+**1. Where an orbital home stands.** The owner answered with a question: "I think a proper orbital mode was implemented recently? Or was
+planned to be done soon, anyway ^ ^ We might need to move it up in priority." Nothing circling had been built or planned for
+homes; what was built today is the [satellite planner](satellite-planner.md)'s turning planet under **satellites'** orbits (SPL1 to
+SPL4, Radio 0.235.0). The options put:
+- Stays put; circling later as a setting (the agent's lean).
+- Stays put, never circling.
+- A circling setting now, in the same round, off by default.
+
+**1b. The follow-up card.** **[O] "Setting, on by default, but otherwise configured by the player in the first time setup wizard
+when first playing with our mods."** The options put:
+- Setting, off by default (the agent's lean: realism sets the ceiling, play the default).
+- **Setting, on by default** [O], with the wizard as the place to choose it.
+- Always circling, no setting.
+
+The wizard exists (Framework 0.362.0, `src/PhobosFramework/Setup/`, test rows 732 to 734 not yet seen in play); the owner thought it
+was not built yet. It opens on the main menu once a page is new or changed, and at any time from **Options > Mod settings > D'thorga
+Framework > Setup and introduction**. OH6 adds its setting to the Radio's page and raises the page's version, so the wizard opens by
+itself again.
+
+**2. What to build.** **[O] all four options**, multi-select:
+- **O1 to O4, the core** [O] (here OH1 to OH5).
+- **Deploy satellites from orbit** [O] (OH7).
+- **A space radio telescope** [O] (OH8).
+- **Contests from orbit** [O] (OH9).
+
+**3. The ionosphere.** **[O] "Live limit from the HF sky"** (the agent's lean). The options put:
+- **The live limit from the HF model's own sky** [O].
+- Keep the fixed 12 MHz.
+- The live limit behind a setting, on by default.
+
+**4. Who reads plain mail from orbit**, while the setting "raiders read plain mail" is on (it starts off). **[O] "Anyone under the
+footprint"** (the agent's lean). The options put:
+- **Anyone under the footprint** [O]: a signal from orbit falls on everyone below, so code books matter more for an orbital home.
+- Only near the end it lands at, as a ground link.
+
+## The rows
+
+[O] the owner's choice, [A] the agent's default, for the owner to revise.
+
+| Row | What | How [A unless marked] | Cost |
+| --- | --- | --- | --- |
+| **OH1** | **One rule: in view by radio** | `SpacePath.InView(a, b, rules)`: one layer → true; ground ↔ orbit → inside the footprint (the mask's arc, a dot product against its cosine, the cosine kept per rules); orbit ↔ orbit → the crosslink's clear line. Every radio search that asks "which towns or homes could this place talk to" uses it instead of `SameLayer`, and sorts nearest first by `SpacePath.GroundTilesApart` (from the point beneath), so the towns under a station come first. [Which checks change](#which-checks-change) is the list | Cheaper than now: a dot product per town where the game's tile distance was |
+| **OH2** | **Mail from orbit** | The ground refusal goes. A home in orbit sends and takes mail by every way physics gives it: **data radio straight down** to towns and homes in its footprint (VHF and UHF, the link budget as now); **by steps** through a mail holder in view (`MailSteps`), the station's first step a downlink to it, the rest of the way as today; **by satellite** (OH3). Other homes list it, and it lists them; towns under it write to it ([world letters](radio-mail.md)); mail left for a home that flew up follows it. The button greys out with the real reason: "No town or home of ours is in view below" | As today's mail: what a search finds is kept as now |
+| **OH3** | **Satellites reach an orbital home by crosslink** | A satellite "serves" an orbital home while the line between them clears the planet and the 100 km grazing height (`SatelliteOrbitRule.CrosslinkMetres`, built), so its windows are worked out as a ground place's passes are, and kept the same way (`SatelliteSky`'s day of tracks). A **geostationary** satellite sees a low station most of each lap: nearly constant mail, as the real space station's mail goes by NASA's TDRS relays [unverified]. The passes window and the planner show the station's windows | One more track per (satellite, home), kept a day, as a ground place's |
+| **OH4** | **The ionosphere's limit follows the sky** [O] | In place of the fixed 12 MHz: the F2 layer's critical frequency where the path crosses it, from the HF model's own table (its MUF over the shortest distance it holds, divided by an M-factor of 3 [approximation]), times the secant of the angle the path meets the layer at (a layer 300 km up [authored]). So 20 m gets through at night, and overhead by day, but not near the horizon at midday; 10 m nearly always; 40 m only on a quiet night, straight up. The rules' 12 MHz stays as the fallback with no table | One table look per pair of places an hour, kept (a `TickCache` of an hour) |
+| **OH5** | **The station holds mail** (a mailbox in orbit) | An orbital home is a mail holder for the colony's homes and friendly towns in its footprint, with no caravan needed to fit a mailbox: what they leave with it goes on by whatever the station reaches. Real: amateur store-and-forward satellites (PACSATs) did just this, up for about 14 minutes four or five times a day ([radio-data-links S12](radio-data-links.md#sources)); Mir and the space station carried packet mailboxes [unverified] | As a holder today |
+| **OH6** | **A circling orbital home** [O: a setting, on by default, in the wizard] | Setting **Orbital homes circle the planet** (Radio Framework settings, and the Radio's wizard page). On: the home has an orbit as a satellite has (`SatelliteOrbit`): a great circle through the tile it parked over, at a heading from its map's ID, one lap at the satellites' own lap setting (6 hours by default), turning from the tick it parked; a new orbit when it moves. Its contacts with the ground become **passes**: mail, calls, faction calls and the convoy's reach wait for them, and Doppler applies (the tracking upgrade). Off: it stays over its tile, as today. The world map still draws the ship where the game parked it [simplification]; its inspect line says what it is over now and its next pass. Real: the space station laps in 90 to 93 minutes, and a contact lasts about 10 ([S14, S15](radio-data-links.md#sources)) | Its place from the clock when asked; passes found once a day and kept, as satellites' (SPL3) |
+| **OH7** | **Deploy satellites from orbit** [O] | A small **satellite deployer** built on an orbital home: a satellite loaded in it is pushed out with no rocket and no silo. It takes the station's height and, with OH6 on, its plane; it cannot reach geostationary orbit (that stays the silo's, with its rocket). Real: CubeSats are pushed out of the space station [unverified]. **Needs a picture** (paid art, the owner's pick) | As a launch today |
+| **OH8** | **A space radio telescope** [O] | A radio telescope may stand on an orbital home: no air above it, and the station's own machines still count as noise. With one of the colony's ground telescopes also working, the two are **one telescope as wide as the distance between them** (space VLBI: Japan's HALCA, 1997, and Russia's RadioAstron, 2011 [unverified]): the pair counts as the next size up for what it can make out [A: the exact gain is to be fitted to the [huge telescopes](radio-huge-telescopes.md)' rules before it is built] | One check of the pair when a strip is worked |
+| **OH9** | **Contests from orbit** [O] | An orbital home takes part in a contest on VHF and UHF, scoring the stations in its footprint (or in its passes, with OH6). HF contests stay on the ground: they are skywave. Real: satellite contacts, and the space station's school contacts (ARISS) [unverified] | As a contest today |
+
+## Which checks change
+
+By OH1, the searches that ask **"could this place talk to that one"**: the mail's (`SatelliteMail` homes, `HomeOf`, its towns;
+`MailPlaces`; `WorldPost`; `WorldLetters`; `WorldMeetings`; `RadioCarrier`), the towns' news and prices (`TownNews`, `TownRadios`,
+`TownSavings`, `TownHappenings`, `TownLeads`), the post's people (`PenPalWorker`, `RoadLetters`, `CareWriters`), home reports and
+printing (`HomeReports`, `HomePrinting`), joint research's initiative and net (`JointInitiative`, `JointNet`), propaganda
+(`RadioPropaganda`), the radio log's distance, and the convoy's way home (`ConvoyReachSource`, `HomeReach`, which already take orbital
+homes through the link budget, and need only the list). Each is read before it is changed; a check that turns out to mean
+something else stays.
+
+## What stays on the ground
+
+Each says so where the player meets it, greyed out with its reason.
+
+| What | Why |
+| --- | --- |
+| HF by the sky: the HF week, forecast and outlook, rare HF stations, beacons, the over-the-horizon radar and its noise | They are heard by skywave, which bounces off the layer a station in orbit is above. Upper HF straight down is still a link (OH4) |
+| Roads and journeys (`JointJourneys.ByRoad`), power lines, crash sites | They are about the ground itself |
+| Microwave backbone towers and link beams | They are aimed along the ground; a dish to orbit is the satellite dish's work |
+| The valley telescope, radar sites | They are dug or built into land |
+| The ground's weather on a link (rain fade) | Unchanged: an end on the ground still has its weather; one in orbit has none |
+
+## The four questions
+
+| | |
+| --- | --- |
+| **Lets** | A home in orbit write and read mail, hear towns' news and prices, take part in contests, deploy satellites and listen as a telescope's far half; the ground under it uses it as a mailbox |
+| **Stops** | HF by the sky from orbit; mail to places outside the footprint with no relay, holder or satellite; with OH6 on, contact outside passes |
+| **Changes** | An orbital home becomes a **relay and mailbox over its region** instead of a radio island; with OH6 the colony plans around passes, or puts up a geostationary satellite to stay in touch, as the real station leans on TDRS |
+| **Noticed by** | Towns under the footprint (they write, and are written to), enemies under it (they read plain mail while that setting is on: [O] card 4), the passes window and planner, the convoy's reach home, contests' tables, the hydrogen map (OH8) |
+
+**Risk** (shared rule `designs.md`): **low**. Nothing of the player's is lost; with OH6 on, mail and calls wait for a pass, which the
+player sees coming in the passes window. OH6's setting starts on, as the owner chose; the risk grade agrees.
+
+## Order of building [A]
+
+Each its own commit, its changelog entry with it:
+
+1. **OH1 and OH2**: the fix. They make no sense apart: the rule is what the mail needs.
+2. **OH4**: the live ionosphere, on its own, as it changes built behaviour.
+3. **OH3 and OH5**: satellites and the mailbox in orbit.
+4. **OH6** alone: it changes built behaviour for every orbital home, so it is tested alone. The setting, the wizard row and the
+   page's new version go with it.
+5. **OH9**, then **OH7** (its picture first, by the owner's pick), then **OH8**.
+
+## Relays
+
+Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.md#relays)): an orbital home **is** a relay over its
+region since 0.100.0, and mail held at it (OH5) goes on through the relays and holders the ground has; it needs nothing new of
+them. With OH6 on, a chain through the station stands only during its passes.
+
+## Sources
+
+The figures in Defs and rules come from the [orbit record](radio-orbit-and-satellites.md#the-figures) and
+[radio-data-links' sources](radio-data-links.md#sources). Facts marked [unverified] above (TDRS, packet mailboxes on Mir and the space
+station, CubeSat deployment, HALCA and RadioAstron, ARISS) are for scale only, and go through
+[the reference checks](radio-reference-checks.md) before any figure from them is used. The secant law for oblique incidence and the
+M-factor of 3 are textbook approximations [unverified here].
