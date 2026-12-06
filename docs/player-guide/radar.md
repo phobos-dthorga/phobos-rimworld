@@ -250,6 +250,19 @@ Setting: **Allies resent our jamming**, on.
 
 Setting: **Jamming reaches radios**, on. Off, jammers blind radar only.
 
+### Finding who sends
+
+**A direction-finding set on a vehicle shows which way each radar, jammer and transmitter of other people lies.** Fit it at the vehicle
+workshop (its own mount, on any vehicle, boat or aircraft; Software radio research). It starts on standby: switch it on with its load's
+switch.
+
+- **Two bearings fix a place.** Two vehicles with sets, apart, or one that drives a leg and listens again. Where the lines cross well,
+  the fog on the map lifts round that spot, with a message. The set is a few degrees off, so the spot may be a little out.
+- **Across the world**: on an aircraft, a convoy or a truck at home, it finds other factions' **hidden radar sites**. Two bearings from
+  different places put the site on the world map.
+- **Select the vehicle to see its bearings** as orange lines on the map.
+- **It only listens.** Nothing can hear it.
+
 ## With other mods
 
 InterRim Ballistic Missile's enemy missiles and Combat Extended's long-range shells show on the scope and warn you by letter. Fortified Features Framework's missiles and radars, and a Rimatomics radar dish, are listed too.

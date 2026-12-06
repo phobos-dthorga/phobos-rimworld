@@ -134,4 +134,6 @@
   <PhobosRadarMark_OpenScopeDesc>Open the radar scope of {HOME}, which sees this contact.</PhobosRadarMark_OpenScopeDesc>
   <PhobosRadarMark_HomeGone>The colony whose radars saw it is gone.</PhobosRadarMark_HomeGone>
   <PhobosRadarMark_ScopeClickTip>Click to find it on the world map.</PhobosRadarMark_ScopeClickTip>
+  <!-- Direction finding (Radio 0.262.0; EW12 in docs/development/electronic-warfare.md). -->
+  <PhobosDirectionFinding_FixMap>{VEHICLE}'s direction-finding bearings cross on {THING}. The ground there is no longer hidden.</PhobosDirectionFinding_FixMap>
 </LanguageData>

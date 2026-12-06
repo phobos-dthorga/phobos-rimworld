@@ -194,6 +194,11 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2018": {"parts": {
+      "draws orange lines toward the sender": [{"key": "radio.direction-bearing", "variant": "Map"}],
+      "the fog lifts round that spot": [{"key": "radio.direction-fix", "variant": "Map"}],
+      "the radar site shows with its message": [{"key": "radio.direction-bearing", "variant": "World"}, {"key": "radio.direction-fix", "variant": "World"}]
+    }},
     "2014": {"parts": {
       "the letter or call goes only during a pass": ["radio.home-pass"]
     }},

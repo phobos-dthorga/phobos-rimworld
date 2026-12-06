@@ -1294,6 +1294,23 @@
           <lastOrder>3</lastOrder>
         </add>
       </li>
+      <li>
+        <!-- D'thorga Vehicles, with Framework 0.503.0 (docs/development/electronic-warfare.md, EW12, direction finding): a mount for the Radio Framework's
+             direction-finding set, its small ring of aerials on the roof and its receiver below. Appended last, lastOrder 4,
+             so a saved vehicle keeps its parts where they were. Health and hit weights the repeater bay's, outside [authored]. -->
+        <role>DirectionFinderMount</role>
+        <add>
+          <key>PhobosDirectionFinderMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>direction finder mount</label>
+          <health>15</health>
+          <depth>External</depth>
+          <hitWeight>0.05</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>4</lastOrder>
+        </add>
+      </li>
     </partRoles>
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 </Defs>

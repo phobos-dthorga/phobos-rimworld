@@ -250,6 +250,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | **Repeater kit** | repeater bay | [Convoys](radio-convoys.md#how-far-it-reaches) |
 | **Slow-scan console** | slow-scan bay (land vehicles) | [The slow-scan console](radio-convoys.md#the-slow-scan-console) |
 | **Aviation radio** | aviation radio bay (aircraft) | [Convoys](radio-convoys.md#how-far-it-reaches) |
+| **Direction-finding set** | direction finder mount | [Finding who sends](radar.md#finding-who-sends) |
 
 #### Working with nobody aboard
 

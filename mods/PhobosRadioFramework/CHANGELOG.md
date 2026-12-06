@@ -62,6 +62,20 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.262.0] - 2026-12-06 - Draft
+
+Direction finding (EW12 in electronic-warfare.md, slice 5 there, in the development records), on the owner's card "Direction finding,
+then the follower" of 6 Dec 2026. Not yet tested in game (row 2018). No setting is new. Needs D'thorga Framework 0.503.0 for its mount.
+
+### Added
+
+- **A direction-finding set for vehicles, boats and aircraft**: a fitting for the new direction finder mount, made with software radio
+  research. Switch it on with its load's switch. It only listens, so nothing hears it. It takes a bearing to every other transmitter in
+  reach: on a map, the radios, radars and jammers of other people; over the world, enemy radar sites you have not found yet. **Two
+  bearings that cross well fix the sender**: from two vehicles, or one vehicle that has moved. On a map the fog lifts round where the
+  lines cross, with a message; over the world the site shows on the world map. A selected vehicle draws its bearings as orange lines.
+  Each bearing is a few degrees out, so the crossing can be too. The station's own set waits for its picture.
+
 ## [0.261.0] - 2026-12-06 - Draft
 
 Radio from a home in orbit, slice 5 (OH6 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).

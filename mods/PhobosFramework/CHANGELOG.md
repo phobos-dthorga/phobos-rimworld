@@ -82,6 +82,17 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.503.0] - 2026-12-06 - Draft
+
+A mount for D'thorga Radio Framework's direction-finding set (0.262.0; EW12 in electronic-warfare.md, in the development records). Not yet
+tested in game (row 2018). No setting is new.
+
+### Added
+
+- **A direction finder mount on every land vehicle, boat and aircraft**: a small mount outside, for the Radio Framework's
+  direction-finding set, added after a vehicle's other parts so a saved vehicle keeps its parts where they were. Not on a submarine.
+  The vehicle standard lists it (VS20).
+
 ## [0.502.0] - 2026-12-06 - Draft
 
 The pieces still owed from slice 12 (aircraft-countermeasures.md, in the development records), on the owner's card "Now" of 6 Dec 2026.

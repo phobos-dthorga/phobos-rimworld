@@ -59,32 +59,6 @@
       "asked": "2026-12-06"
     },
     {
-      "id": "direction-finding-next",
-      "question": "Should direction finding (EW12) be built as its own slice, before the follower jammer (slice 19)?",
-      "context": "The follower jammer (JAM4) needs direction finding, which is not built. Direction finding is a fitting for aircraft and vehicles and a station upgrade: bearings to every transmitter in reach, and two bearings make a fix that lifts the fog there. It runs only while a set is on and something transmits.",
-      "options": [
-        {
-          "id": "df-then-follower",
-          "label": "Direction finding, then the follower",
-          "detail": "Direction finding as its own slice, then the follower jammer, which is small once bearings exist"
-        },
-        {
-          "id": "df-only",
-          "label": "Direction finding only",
-          "detail": "Build it for scouting and finding the enemy's jammer or radar; leave the follower for later"
-        },
-        {
-          "id": "wait",
-          "label": "Not yet",
-          "detail": "Leave both until the jammers are tested in play"
-        }
-      ],
-      "lean": "df-then-follower",
-      "why": "Direction finding is worth having alone (find the jammer, radar or uplink to destroy first, scouting before an assault), and the follower then costs little",
-      "from": "docs/development/electronic-warfare.md",
-      "asked": "2026-12-06"
-    },
-    {
       "id": "recording-before-slice-20",
       "question": "Should slice 20 wait for a performance recording with a spot jammer sending?",
       "context": "Slice 18 changed how jamming is shared out, and the radio's rule is performance first. The before for every overnight slice is the recording 20261206-085321.",

@@ -663,6 +663,23 @@
           <lastOrder>3</lastOrder>
         </add>
       </li>
+      <li>
+        <!-- Framework 0.503.0 (docs/development/electronic-warfare.md, EW12, direction finding): a mount for the Radio Framework's
+             direction-finding set, its small ring of aerials on the roof and its receiver below. Appended last, lastOrder 4,
+             so a saved vehicle keeps its parts where they were. Health and hit weights the repeater bay's, outside [authored]. -->
+        <role>DirectionFinderMount</role>
+        <add>
+          <key>PhobosDirectionFinderMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>direction finder mount</label>
+          <health>15</health>
+          <depth>External</depth>
+          <hitWeight>0.05</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>4</lastOrder>
+        </add>
+      </li>
     </partRoles>
     <!-- Framework 0.356.0 (docs/development/vehicle-standard.md, VS3; the owner's card of 27 Nov 2026: military vehicles come with a
          radio): an armed land vehicle, or one whose loadout is rated military, leaves the factory with the dual-band voice radio in its
@@ -1710,6 +1727,24 @@
           <lastOrder>2</lastOrder>
         </add>
       </li>
+      <li>
+        <!-- Framework 0.503.0 (docs/development/electronic-warfare.md, EW12, direction finding): a mount for the Radio Framework's
+             direction-finding set, its small ring of aerials on the roof and its receiver below. Appended last, lastOrder 3,
+             so a saved vehicle keeps its parts where they were. Health and hit weights the repeater bay's, outside [authored]. -->
+        <role>DirectionFinderMount</role>
+        <notOnSubmersibles>true</notOnSubmersibles>
+        <add>
+          <key>PhobosDirectionFinderMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>direction finder mount</label>
+          <health>15</health>
+          <depth>External</depth>
+          <hitWeight>0.05</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>3</lastOrder>
+        </add>
+      </li>
     </partRoles>
     <factoryFittings>
       <li MayRequire="PhobosDthorga.RadioFramework">PhobosFitting_MarineRadio</li>
@@ -2111,6 +2146,22 @@
           <health>20</health>
           <depth>External</depth>
           <hitWeight>0.1</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <!-- Framework 0.503.0 (docs/development/electronic-warfare.md, EW12, direction finding): a mount for the Radio Framework's
+             direction-finding set, its small ring of aerials on the roof and its receiver below. Appended last,
+             so a saved vehicle keeps its parts where they were. Health and hit weights the repeater bay's, outside [authored]. -->
+        <role>DirectionFinderMount</role>
+        <add>
+          <key>PhobosDirectionFinderMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>direction finder mount</label>
+          <health>15</health>
+          <depth>External</depth>
+          <hitWeight>0.05</hitWeight>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>

@@ -35,25 +35,32 @@ public static class CarriedRadarFleet
         if (now - gathered < KeepTicks && now >= gathered) return transmitting;
         gathered = now;
         transmitting.Clear();
+        Each(static vehicle =>
+        {
+            if (CarriedRadars.Of(vehicle) != null && CarriedRadars.Transmitting(vehicle)) transmitting.Add(vehicle);
+        });
+        return transmitting;
+    }
+
+    /// <summary>
+    /// Every vehicle of the player's that could carry a device now: standing on a map, in flight over the world map, or in a convoy (Radio 0.257.0
+    /// for the radars; Radio 0.262.0 shares it with the direction-finding sets). A convoy's ground surveillance mast, raised at a halt,
+    /// transmits too; the hearing missed it until 0.257.0.
+    /// </summary>
+    public static void Each(System.Action<VehiclePawn> act)
+    {
         foreach (Map map in Find.Maps)
         {
             IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < pawns.Count; i++)
-                if (pawns[i] is VehiclePawn vehicle) Consider(vehicle);
+                if (pawns[i] is VehiclePawn { Faction.IsPlayer: true } vehicle) act(vehicle);
         }
         foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
         {
-            if (place is AerialVehicleInFlight { Flying: true, Vehicle: { } flying }) Consider(flying);
-            // Radio 0.257.0: a convoy's ground surveillance mast, raised at a halt, transmits too; the hearing missed it until now.
+            if (place is AerialVehicleInFlight { Flying: true, Vehicle: { Faction.IsPlayer: true } flying }) act(flying);
             else if (place is VehicleCaravan convoy && convoy.Faction == Faction.OfPlayer)
-                foreach (VehiclePawn vehicle in convoy.VehiclesListForReading) Consider(vehicle);
+                foreach (VehiclePawn vehicle in convoy.VehiclesListForReading) act(vehicle);
         }
-        return transmitting;
-    }
-
-    static void Consider(VehiclePawn vehicle)
-    {
-        if (vehicle.Faction == Faction.OfPlayer && CarriedRadars.Of(vehicle) != null && CarriedRadars.Transmitting(vehicle)) transmitting.Add(vehicle);
     }
 
     /// <summary>The world object a vehicle is part of now: its flight, its convoy, or the map it stands on; null with none.</summary>

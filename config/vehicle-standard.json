@@ -180,6 +180,21 @@
       ]
     },
     {
+      "line": "VS20",
+      "label": "a direction finder mount",
+      "status": "built",
+      "kinds": [
+        "land",
+        "fixed-wing",
+        "rotor",
+        "boat"
+      ],
+      "poweredOnly": true,
+      "roles": [
+        "DirectionFinderMount"
+      ]
+    },
+    {
       "line": "VS6",
       "label": "each engine's own fuel feed and fuel pump",
       "status": "built",

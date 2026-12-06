@@ -7,6 +7,9 @@ tested in game unless an entry says the owner tested it.
 
 ### Added
 
+- **The generator set and the trains take the direction finder mount** (D'thorga Framework 0.503.0), as every other vehicle does,
+  for D'thorga Radio Framework's direction-finding set. Not yet tested in game (row 2018).
+
 - **A hydraulic pump growls quietly under the hydraulic work** (the owner's pick and answer, 5 Dec 2026): under the tipper's rams
   as it tips or grabs, under the drill rig's drilling and its mast going up or down, and under the survey truck's boom swinging
   out or back. Three takes play in turn, as the owner asked for "a mix of all three". Under the one sound volume setting.

@@ -10,7 +10,9 @@ relay, holding station and in transit, the owner's card), in Radio Framework 0.5
 built](#built-slice-3-the-flying-relay-27-nov-2026); row 715). **Slice 4 is built** (28 Nov 2026, the owner's card): EW10 (a radio
 jamming pod for any aircraft), EW4 (the Prowler's choice of radar, radios or both) and EW3 (jamming on links between tiles), in Radio
 Framework 0.75.0, D'thorga Framework 0.385.0, D'thorga Patches 0.51.0 and D'thorga Vehicles 0.135.1 ([as built](#slice-4-as-built));
-not yet tested in game (rows 814 to 816). Every other row is a
+not yet tested in game (rows 814 to 816). **Slice 5 is built** (6 Dec 2026, the owner's card "Direction finding, then the follower"):
+EW12, a direction-finding set for any vehicle, in Radio Framework 0.262.0, D'thorga Framework 0.503.0 and D'thorga Vehicles
+([as built](#slice-5-direction-finding-as-built)); not yet tested in game (row 2018). Every other row is a
 proposal; the radar simulation is a sketch only. The owner answered seven questions by card ([below](#questions-for-the-owner)).
 **Amended 6 Dec 2026** ([radio jammers](radio-jammers.md)): EW5's "noise is noise" now holds below the top tier of jammer, which may leave
 a gap for our own nets (the owner's card); and an all-bands jammer spreads over about 227.5 MHz since the aviation, military and marine
@@ -465,6 +467,45 @@ captured aircraft with a pod has its switch off until the player turns it on.
 **Not built:** a world-map ring of another mod's jammer over a tile (EW21, The Dead Man's Switch Expedition's jammer station, with its own
 tie-in); the Prowler jamming over the world map; the Busbar's mast covering every band, HF included, is left as it was (a barrage jammer
 that names no bands), which the radar record's jamming by the sum (RD5) may revisit.
+
+## Slice 5: direction finding, as built
+
+Radio Framework 0.262.0, D'thorga Framework 0.503.0 and D'thorga Vehicles (6 Dec 2026), on the owner's card "Direction finding, then the
+follower" (`direction-finding-next`, step 4 of the 6 Dec 2026 handoff). Not yet tested in game: row 2018. Every figure is authored [A].
+
+- **A fitting, not yet a station upgrade** [A]. The direction-finding set (`PhobosFitting_DirectionFinder`, the Radio Framework's vehicle
+  defs) goes in a new **direction finder mount** on every land vehicle, boat and aircraft base, the generator set and the trains
+  ([vehicle standard](vehicle-standard.md) VS20), appended last so no saved vehicle's parts move. A ring of short aerials on the roof is too
+  small to draw at the game's scale, as the warning receiver's are [A]. **The station's own set waits for its picture** (a DF aerial array
+  is plainly seen; the shared rule that an upgrade and its picture agree), bought on the owner's card of 6 Dec 2026 ("Buy them, up to
+  US$5") with the round's other pictures. A truck with the set parked at home serves as a station meanwhile.
+- **Switched on like the carried radars**: its load (2 A at 12 V) starts on standby; on, and powered, it works (`VehicleDevices.Works`).
+  Research: software radio. It only listens: it adds no emitter, so nothing hears it.
+- **What it hears** (`DirectionFinding`, every 250 ticks, from the one walk of the player's vehicles the radars use):
+  - **On a map**: every emitter of other people on D'thorga Framework's list (GAT5) that talks, sends radar or jams and is switched on,
+    heard by the radar's one-way sum (`RadarRule.HeardRangeMetres`, the set's aerial 0 dBi, its floor -110 dBm). A radar jammer of no stated
+    watts is always heard on its map.
+  - **Over the world**: another faction's radar site not yet known, heard as the warning receiver hears one (`SkyRule.HeardTiles`,
+    `SkySight.HeardAloft`), from wherever the set is: a map's tile, a flight's or a convoy's.
+- **Bearings and fixes** (`BearingRule`, game-free, with tests): each bearing is read off by up to 3 degrees either way, a new draw at each
+  look. Two bearings on one emitter that cross at 20 degrees or more fix it: from two vehicles, or one that has moved. On a map the fog
+  lifts in a 6-cell circle round **where the lines cross**, so a set's error shows, once per emitter, with a message; only an emitter still
+  in fog is fixed. Over the world the crossing angle alone decides, a labelled simplification (a site is put on the map whole), and the
+  skies' own learning puts the site on the world map with its message ("fixed").
+- **Kept in memory only** [A]: bearings are let go after 2 game hours on a map and a day over the world, and a load starts again.
+- **Drawn while selected**: a vehicle's own bearings on its map as orange lines (RV14's first form in [radio visuals](radio-visuals.md); the
+  shrinking diamond is not built).
+- **The four questions**: it **lets** the player find the jammer, radar or transmitter to kill first, and the enemy's hidden radar sites
+  before they fly near; it **stops** nothing; it **changes** scouting: two vehicles spread out, or one that drives a leg, before an assault.
+  **Outside it**: the map's fog, the world map (a site appears), and a message.
+- **Other factions' vehicles**: in a raid on us and parked at a base we attack, nothing (they have no use for it until EW15); captured, it
+  works for us. No enemy fit set carries it.
+- **Risk**: none to the player; no setting.
+- **Cost**: as the class says. Nothing while no set is on. Then every 250 ticks: the shared walk of the player's vehicles, and per working set
+  one read of its map's emitter list (kept a second) with a distance each, and one distance per unknown hostile site, the high ground only
+  within hearing. Lines drawn only while selected. **A `perf.py` recording is owed** with the round's others (ask the owner first).
+- **Not built**: the station upgrade (its picture first); raiders hunting our emitters (EW15); the follower jammer reads these bearings next
+  (slice 19 in [radio jammers](radio-jammers.md)).
 
 ## Questions for the owner
 

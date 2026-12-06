@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The direction-finding set (Radio Framework 0.262.0; EW12 in docs/development/electronic-warfare.md, step 4 of the 6 Dec 2026 handoff,
+       the owner's card "Direction finding, then the follower"). Fitted at the vehicle workshop on any land vehicle, boat or aircraft with a
+       D'thorga loadout, in the direction finder mount each has (Loadouts_Default.xml, Loadouts_Electric.xml). It grants DirectionFinder: switched
+       on, it takes a bearing on every other party's radar, jammer and transmitter it hears, and two bearings that cross well (from two vehicles,
+       or one that has moved) fix the place: on a map the fog lifts there; over the world, another faction's hidden radar site comes onto the
+       map. It only listens, so nothing hears it. Real basis: a Doppler or Watson-Watt set, a ring of short aerials and a receiver that
+       compares them. Cost, research, load, weight, work and skill are the agent's proposals for the owner to revise. Not yet tested in game. -->
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_DirectionFinder</defName>
+    <label>direction-finding set</label>
+    <description>A ring of short aerials on the roof and a receiver that compares them, so it tells which way a signal comes from. Switched on, it takes a bearing on every radar, jammer and transmitter of other people it hears, on the map and across the world. Two bearings that cross well, from two vehicles or from one that has moved, fix the place: a hidden emitter on the map is uncovered, and another faction's hidden radar site is put on the world map. It only listens, so nothing can hear it. It draws on the battery.</description>
+    <roles><li>DirectionFinderMount</li></roles>
+    <materials><Steel>10</Steel><ComponentIndustrial>4</ComponentIndustrial></materials>
+    <kilograms>12</kilograms>
+    <work>2000</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>5</minSkill>
+    <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+    <grants><li>DirectionFinder</li></grants>
+    <loads>
+      <li>
+        <!-- A receiver and its aerial switch: about 2 A at 12 V (authored), halved on a 24 V truck. On standby until switched on, as the
+             carried radars are; shed early, since losing it only stops the bearings. -->
+        <name>directionFinder</name>
+        <label>direction-finding set</label>
+        <description>The direction-finding set's receiver. Switched on and powered, it takes bearings on what it hears; on standby it takes none.</description>
+        <amps>2</amps>
+        <toggle>true</toggle>
+        <defaultOn>false</defaultOn>
+        <shedOrder>4</shedOrder>
+        <ampsInputs>
+          <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
+        </ampsInputs>
+      </li>
+    </loads>
+    <feed>
+      <load>directionFinder</load>
+    </feed>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+</Defs>

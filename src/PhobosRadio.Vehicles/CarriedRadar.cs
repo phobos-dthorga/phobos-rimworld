@@ -310,6 +310,13 @@ public class CompPhobosCarriedRadar : VehicleComp
         foreach (Gizmo gizmo in CarriedRadarButtons.For(Vehicle)) yield return gizmo;
     }
 
+    /// <summary>Radio 0.262.0 (EW12): a direction-finding set's bearings, drawn while the vehicle is selected.</summary>
+    public override void PostDrawExtraSelectionOverlays()
+    {
+        base.PostDrawExtraSelectionOverlays();
+        DirectionFinding.DrawFor(Vehicle);
+    }
+
     /// <summary>In a convoy on the world map (Radio 0.246.0): the ground surveillance mast is raised at a halt there too.</summary>
     public override IEnumerable<Gizmo> CompCaravanGizmos()
     {
