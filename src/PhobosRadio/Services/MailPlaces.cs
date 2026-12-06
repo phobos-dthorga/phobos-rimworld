@@ -32,8 +32,35 @@ public static class MailPlaces
     static List<WorldObject> holders = new();
     static List<int> hours = new(UsualHours);
 
-    /// <summary>The places chosen, whether or not they hold mail now.</summary>
-    public static IReadOnlyList<WorldObject> Holders => holders;
+    /// <summary>The places the player chose, whether or not they hold mail now. At most the rules' number.</summary>
+    public static IReadOnlyList<WorldObject> Chosen => holders;
+
+    static readonly List<WorldObject> all = new();
+    static int allTick = -1, allVersion = -1;
+
+    /// <summary>
+    /// Every place that holds the colony's mail: those chosen, and each home of the colony's in orbit with a station that has power, which holds
+    /// it by itself, outside the number chosen (Radio 0.258.0; docs/development/radio-from-orbit.md, OH5: a store-and-forward station over
+    /// everyone below it, as the amateur PACSATs were). Worked out at most once a tick.
+    /// </summary>
+    public static IReadOnlyList<WorldObject> Holders
+    {
+        get
+        {
+            int now = Find.TickManager?.TicksGame ?? 0;
+            if (now == allTick && Version == allVersion) return all;
+            (allTick, allVersion) = (now, Version);
+            all.Clear();
+            all.AddRange(holders);
+            foreach (Map map in Find.Maps)
+                if (map.Parent is { } home && HoldsInOrbit(home) && !holders.Contains(home)) all.Add(home);
+            return all;
+        }
+    }
+
+    /// <summary>Whether a place is a home of the colony's in orbit with a station that has power, which holds mail without being chosen (OH5).</summary>
+    public static bool HoldsInOrbit(WorldObject place) =>
+        place is MapParent { HasMap: true } home && SatelliteMail.OwnHome(home) && SpacePath.InSpace(home.Tile) && SatelliteMail.HasStation(home.Map);
     /// <summary>The hours of its own clock at which each home connects, in order.</summary>
     public static IReadOnlyList<int> Hours => hours;
     /// <summary>Goes up whenever either is changed.</summary>
@@ -84,7 +111,7 @@ public static class MailPlaces
         bool Near(WorldObject place) => SpacePath.InView(home.Tile, place.Tile);
         IEnumerable<WorldObject> ours = Find.WorldObjects.AllWorldObjects.Where(place => place is MapParent other && other != home.Parent && SatelliteMail.OwnHome(other) || place is IMailboxSite { Mailbox: true });
         IEnumerable<WorldObject> towns = Find.WorldObjects.Settlements.Where(static town => town.Faction is { IsPlayer: false });
-        return ours.Where(Near).OrderBy(Away).Concat(towns.Where(Near).OrderBy(Away)).Where(place => !holders.Contains(place) && Refusal(place) == null).ToList();
+        return ours.Where(Near).OrderBy(Away).Concat(towns.Where(Near).OrderBy(Away)).Where(place => !Holders.Contains(place) && Refusal(place) == null).ToList();
 
         float Away(WorldObject place) => SpacePath.Apart(home.Tile, place.Tile);
     }
@@ -111,6 +138,11 @@ public static class MailPlaces
     /// <summary>No longer chosen. What it holds already still goes on from there.</summary>
     public static void Remove(WorldObject place)
     {
+        if (!holders.Contains(place) && HoldsInOrbit(place))
+        {
+            Messages.Message("PhobosRadioSteps_OrbitHoldsAlways".Translate(place.LabelCap.Named("PLACE")), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
         if (!holders.Remove(place)) return;
         Version++;
         MailSteps.LookAgain();

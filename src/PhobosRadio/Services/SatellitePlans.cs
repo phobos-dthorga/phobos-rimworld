@@ -101,9 +101,13 @@ public sealed class TrialSatellite
     /// <summary>Its way across a tile's sky, worked out once for each version.</summary>
     public SkyTrack? Track(PlanetTile tile)
     {
-        if (!tile.Valid || !SiloTile.Valid || !Phobos.Framework.WorldMap.WorldPlaces.OnSurface(tile)) return null;
+        bool up = SpacePath.InSpace(tile);
+        if (!tile.Valid || !SiloTile.Valid || !up && !Phobos.Framework.WorldMap.WorldPlaces.OnSurface(tile)) return null;
         if (tracks.TryGetValue(tile, out SkyTrack? track)) return track;
-        return tracks[tile] = SatelliteSky.TrackFor(tile, Geostationary, WorldObject_PhobosSatellite.ToUnity(u), u, v, HeightMetres, 0.0, Satellites.LapTicks);
+        // Radio 0.258.0 (OH3): over a home in orbit, by crosslink, as a real satellite's.
+        return tracks[tile] = up
+            ? SatelliteSky.TrackFromOrbit(tile, Geostationary, WorldObject_PhobosSatellite.ToUnity(u), u, v, HeightMetres, 0.0, Satellites.LapTicks)
+            : SatelliteSky.TrackFor(tile, Geostationary, WorldObject_PhobosSatellite.ToUnity(u), u, v, HeightMetres, 0.0, Satellites.LapTicks);
     }
 }
 

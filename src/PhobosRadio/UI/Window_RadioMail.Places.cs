@@ -76,7 +76,8 @@ public sealed partial class Window_RadioMail
     {
         bool passes = place == home.Parent ? SatelliteMail.HasStation(home) : MailPlaces.Passes(place);
         int held = MailSteps.HeldAt(place);
-        string state = place is IMailboxSite ? "PhobosRadioSteps_KindMailbox".Translate().Resolve()
+        string state = MailPlaces.HoldsInOrbit(place) ? "PhobosRadioSteps_KindOrbit".Translate().Resolve()
+            : place is IMailboxSite ? "PhobosRadioSteps_KindMailbox".Translate().Resolve()
             : place.Faction is { IsPlayer: false } faction ? "PhobosRadioSteps_KindTown".Translate(faction.Name.Named("FACTION"), faction.PlayerGoodwill.ToStringWithSign().Named("GOODWILL")).Resolve()
             : "PhobosRadioSteps_KindHome".Translate().Resolve();
         if (held > 0) state += " " + "PhobosRadioSteps_Holds".Translate(held.Named("COUNT")).Resolve();
@@ -96,7 +97,7 @@ public sealed partial class Window_RadioMail
             float codes = codeRows.Count == 0 ? KitRows.SectionHeight + 40f : Mathf.Min(KitRows.SectionHeight + 6f + codeRows.Count * CodeHigh, (rect.height - y) / 3f);
             Codes(new Rect(0f, rect.height - codes, rect.width, codes));
             rect.height -= codes + 8f;
-            int chosen = MailPlaces.Holders.Count;
+            int chosen = MailPlaces.Chosen.Count;
             y = KitRows.SectionBar(y, rect.width, null, "PhobosRadioSteps_SectionPlaces".Translate(), chosen + " / " + RadioRulesDef.Current.mailHolders);
             var outer = new Rect(0f, y, rect.width, rect.height - y);
             if (placeRows.Count == 0)
@@ -204,6 +205,13 @@ public sealed partial class Window_RadioMail
         if (Mouse.IsOver(new Rect(0f, row.y, right - 100f, row.height))) TooltipHandler.TipRegion(row.LeftPartPixels(right - 100f), each.Name + "\n\n" + each.State + "\n\n" + "PhobosRadioSteps_PlaceTip".Translate().Resolve());
         Day(new Rect(right, row.y + 10f, HoursWide, 20f), each.Place);
         var button = new Rect(right - 100f, row.y + 8f, 88f, 26f);
+        if (each.Chosen && !MailPlaces.Chosen.Contains(each.Place))
+        {
+            // Radio 0.258.0 (OH5): a home in orbit holds mail by itself; its button stays, greyed out, saying why.
+            TooltipHandler.TipRegion(button, "PhobosRadioSteps_OrbitHoldsAlways".Translate(each.Name.Named("PLACE")).Resolve());
+            Widgets.ButtonText(button, "PhobosRadioSteps_Remove".Translate(), active: false);
+            return false;
+        }
         if (each.Chosen)
         {
             if (!Widgets.ButtonText(button, "PhobosRadioSteps_Remove".Translate())) return false;

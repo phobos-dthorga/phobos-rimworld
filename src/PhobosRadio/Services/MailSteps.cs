@@ -363,7 +363,7 @@ public static class MailSteps
         return true;
     }
 
-    static string KindOf(WorldObject place) => place is IMailboxSite ? "mailbox" : OurHome(place) ? "home" : "town";
+    static string KindOf(WorldObject place) => place is IMailboxSite ? "mailbox" : OurHome(place) ? (SpacePath.InSpace(place.Tile) ? "orbit" : "home") : "town";
 
     static void Arrive(SatelliteMailItem item, MailStep step)
     {

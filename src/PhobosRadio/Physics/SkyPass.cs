@@ -26,13 +26,25 @@ public readonly record struct SkyPass(double Rises, double Sets, double Top, dou
 /// </para>
 /// <para>Cost of a turning track: 360 looks a lap for each lap of the day (5,760 on a 90-minute lap, 1,440 on the default 360), a few
 /// trigonometric functions each, and about 30 more for each rising, setting and top. Kept by whoever makes it; never per tick.</para>
+/// <para>
+/// Radio 0.258.0 (docs/development/radio-from-orbit.md, OH3): the place may itself be in orbit, a home kept over its tile at
+/// <c>watcherHeight</c>. Then the satellite is in view while the straight line between them stays above the grazing height (the planet
+/// and its dense air), so the widest angle is acos(Rg ÷ Ra) + acos(Rg ÷ Rb), and distance and elevation come from both radii. Made by
+/// <see cref="CirclingFromOrbit"/> and <see cref="FixedFromOrbit"/>; a place on the ground is worked out exactly as before.
+/// </para>
 /// </summary>
 public sealed class SkyTrack
 {
     const int LooksPerLap = 360, NarrowSteps = 40;
 
+    /// <summary>The nearest two things in orbit are taken to pass, in metres [authored: two orbits that cross never meet in the game].</summary>
+    public const double NearestCrosslinkMetres = 10_000;
+
+    /// <summary>The least distance a link between a home in orbit and a satellite is worked out at, in metres [authored]: closer, nothing is gained.</summary>
+    public const double LeastCrosslinkReferenceMetres = 500_000;
+
     readonly Vec3 place, u, v;
-    readonly double alongU, alongV, planetRadius, height, fixedAngle, turnFrom, period;
+    readonly double alongU, alongV, planetRadius, height, fixedAngle, turnFrom, period, watcher, reference;
     readonly int lapTicks, dayTicks;
     readonly SkyPass[] passes;
     readonly int highest;
@@ -40,7 +52,11 @@ public sealed class SkyTrack
     /// <summary>Whether it stays where it is in the sky, never setting (a geostationary satellite).</summary>
     public bool Always { get; }
 
-    SkyTrack(Vec3 place, Vec3 u, Vec3 v, double planetRadius, double height, int lapTicks, int dayTicks, double turnFrom, double period, SkyPass[] passes)
+    /// <summary>Whether the place watching it is itself in orbit (Radio 0.258.0).</summary>
+    public bool FromOrbit => watcher != planetRadius;
+
+    SkyTrack(Vec3 place, Vec3 u, Vec3 v, double planetRadius, double height, int lapTicks, int dayTicks, double turnFrom, double period, SkyPass[] passes,
+        double watcher, double reference)
     {
         this.place = place;
         this.u = u;
@@ -54,15 +70,19 @@ public sealed class SkyTrack
         this.turnFrom = turnFrom;
         this.period = period;
         this.passes = passes;
+        this.watcher = watcher;
+        this.reference = reference;
         for (int i = 1; i < passes.Length; i++)
             if (passes[i].TopAngle < passes[highest].TopAngle) highest = i;
     }
 
-    SkyTrack(double angle, double planetRadius, double height)
+    SkyTrack(double angle, double planetRadius, double height, double watcher, double reference)
     {
         fixedAngle = angle;
         this.planetRadius = planetRadius;
         this.height = height;
+        this.watcher = watcher;
+        this.reference = reference;
         lapTicks = 1;
         period = 1;
         passes = new[] { new SkyPass(double.NegativeInfinity, double.PositiveInfinity, 0, angle) };
@@ -75,11 +95,26 @@ public sealed class SkyTrack
     /// standing still would have it).
     /// </summary>
     public static SkyTrack? Circling(Vec3 place, Vec3 u, Vec3 v, int lapTicks, double planetRadiusMetres, double heightMetres, double minElevationRadians,
-        int dayTicks = 0, double turnFromTick = 0)
+        int dayTicks = 0, double turnFromTick = 0) =>
+        heightMetres <= 0 ? null
+            : Make(place, u, v, lapTicks, planetRadiusMetres, heightMetres, Math.Cos(WidestAngle(planetRadiusMetres, heightMetres, minElevationRadians)),
+                dayTicks, turnFromTick, planetRadiusMetres, heightMetres);
+
+    /// <summary>
+    /// A circling satellite as a home in orbit <paramref name="watcherHeightMetres"/> up sees it (Radio 0.258.0, OH3): in view while the line
+    /// between them clears <paramref name="grazingHeightMetres"/>. Null when it never is, or either is no higher than that.
+    /// </summary>
+    public static SkyTrack? CirclingFromOrbit(Vec3 place, Vec3 u, Vec3 v, int lapTicks, double planetRadiusMetres, double watcherHeightMetres,
+        double heightMetres, double grazingHeightMetres, int dayTicks = 0, double turnFromTick = 0) =>
+        CrosslinkWidestAngle(planetRadiusMetres, watcherHeightMetres, heightMetres, grazingHeightMetres) is not { } widest ? null
+            : Make(place, u, v, lapTicks, planetRadiusMetres, heightMetres, Math.Cos(widest), dayTicks, turnFromTick,
+                planetRadiusMetres + watcherHeightMetres, CrosslinkReferenceMetres(watcherHeightMetres, heightMetres));
+
+    static SkyTrack? Make(Vec3 place, Vec3 u, Vec3 v, int lapTicks, double planetRadiusMetres, double heightMetres, double cosWidest, int dayTicks,
+        double turnFromTick, double watcher, double reference)
     {
-        if (lapTicks <= 0 || heightMetres <= 0) return null;
+        if (lapTicks <= 0) return null;
         Vec3 p = place.Normalized, un = u.Normalized, vn = v.Normalized;
-        double cosWidest = Math.Cos(WidestAngle(planetRadiusMetres, heightMetres, minElevationRadians));
         if (dayTicks <= 0)
         {
             double alongU = p.Dot(un), alongV = p.Dot(vn);
@@ -89,13 +124,28 @@ public sealed class SkyTrack
             if (half <= 0) return null;
             double top = Math.Atan2(alongV, alongU) / (2.0 * Math.PI) * lapTicks, halfTicks = lapTicks * half / (2.0 * Math.PI);
             var still = new[] { new SkyPass(top - halfTicks, top + halfTicks, top, Math.Acos(cosOffPlane)) };
-            return new SkyTrack(p, un, vn, planetRadiusMetres, heightMetres, lapTicks, 0, 0, lapTicks, still);
+            return new SkyTrack(p, un, vn, planetRadiusMetres, heightMetres, lapTicks, 0, 0, lapTicks, still, watcher, reference);
         }
         double days = PeriodTicks(lapTicks, dayTicks);
-        var turning = new SkyTrack(p, un, vn, planetRadiusMetres, heightMetres, lapTicks, dayTicks, turnFromTick, days, Array.Empty<SkyPass>());
+        var turning = new SkyTrack(p, un, vn, planetRadiusMetres, heightMetres, lapTicks, dayTicks, turnFromTick, days, Array.Empty<SkyPass>(), watcher, reference);
         SkyPass[] found = turning.FindPasses(cosWidest);
-        return found.Length == 0 ? null : new SkyTrack(p, un, vn, planetRadiusMetres, heightMetres, lapTicks, dayTicks, turnFromTick, days, found);
+        return found.Length == 0 ? null : new SkyTrack(p, un, vn, planetRadiusMetres, heightMetres, lapTicks, dayTicks, turnFromTick, days, found, watcher, reference);
     }
+
+    /// <summary>
+    /// The widest angle at the planet's centre between two things in orbit at which the straight line between them still clears the grazing
+    /// height, in radians: acos(Rg ÷ Ra) + acos(Rg ÷ Rb). Null when either is no higher than that.
+    /// </summary>
+    public static double? CrosslinkWidestAngle(double planetRadiusMetres, double heightAMetres, double heightBMetres, double grazingHeightMetres)
+    {
+        double grazing = planetRadiusMetres + grazingHeightMetres;
+        if (heightAMetres <= grazingHeightMetres || heightBMetres <= grazingHeightMetres) return null;
+        return Math.Acos(grazing / (planetRadiusMetres + heightAMetres)) + Math.Acos(grazing / (planetRadiusMetres + heightBMetres));
+    }
+
+    /// <summary>The distance a link between two orbits is worked out at: the gap between them, and never less than <see cref="LeastCrosslinkReferenceMetres"/>.</summary>
+    public static double CrosslinkReferenceMetres(double heightAMetres, double heightBMetres) =>
+        Math.Max(Math.Abs(heightBMetres - heightAMetres), LeastCrosslinkReferenceMetres);
 
     /// <summary>
     /// How long before its passes over every place repeat, in ticks: a day where its lap divides one (every lap the settings offer does), else
@@ -113,7 +163,13 @@ public sealed class SkyTrack
     /// <summary>A satellite that keeps its place in the sky, or null when it stands too low there.</summary>
     public static SkyTrack? Fixed(double angleRadians, double planetRadiusMetres, double heightMetres, double minElevationRadians) =>
         !OrbitRule.Reaches(angleRadians, planetRadiusMetres, heightMetres, minElevationRadians) ? null
-            : new SkyTrack(angleRadians, planetRadiusMetres, heightMetres);
+            : new SkyTrack(angleRadians, planetRadiusMetres, heightMetres, planetRadiusMetres, heightMetres);
+
+    /// <summary>A satellite that keeps its place as a home in orbit sees it (Radio 0.258.0, OH3), or null when the planet stands between them.</summary>
+    public static SkyTrack? FixedFromOrbit(double angleRadians, double planetRadiusMetres, double watcherHeightMetres, double heightMetres, double grazingHeightMetres) =>
+        CrosslinkWidestAngle(planetRadiusMetres, watcherHeightMetres, heightMetres, grazingHeightMetres) is not { } widest || angleRadians > widest ? null
+            : new SkyTrack(angleRadians, planetRadiusMetres, heightMetres, planetRadiusMetres + watcherHeightMetres,
+                CrosslinkReferenceMetres(watcherHeightMetres, heightMetres));
 
     /// <summary>The widest angle at the planet's centre at which it is still the least elevation up.</summary>
     public static double WidestAngle(double planetRadiusMetres, double heightMetres, double minElevationRadians) =>
@@ -203,17 +259,42 @@ public sealed class SkyTrack
     /// <summary>The angle between the satellite and the place at the planet's centre.</summary>
     public double AngleAt(double tick) => Always ? fixedAngle : Math.Acos(Math.Clamp(CosAt(tick), -1.0, 1.0));
 
-    public double ElevationAt(double tick) => OrbitRule.ElevationRadians(AngleAt(tick), planetRadius, height);
+    public double ElevationAt(double tick) => ElevationOf(AngleAt(tick));
 
-    public double SlantAt(double tick) => OrbitRule.SlantMetres(AngleAt(tick), planetRadius, height);
+    public double SlantAt(double tick) => SlantOf(AngleAt(tick));
+
+    /// <summary>
+    /// Its elevation at an angle from the place: over the ground's horizon, or from a home in orbit over that home's own (Radio 0.258.0), which
+    /// may be below it: atan2(Rb cos θ − Ra, Rb sin θ).
+    /// </summary>
+    double ElevationOf(double angle)
+    {
+        if (!FromOrbit) return OrbitRule.ElevationRadians(angle, planetRadius, height);
+        double far = planetRadius + height;
+        return Math.Atan2(far * Math.Cos(angle) - watcher, far * Math.Sin(angle));
+    }
+
+    /// <summary>Its distance at an angle from the place; from a home in orbit, by both radii, and never nearer than <see cref="NearestCrosslinkMetres"/>.</summary>
+    double SlantOf(double angle)
+    {
+        if (!FromOrbit) return OrbitRule.SlantMetres(angle, planetRadius, height);
+        double far = planetRadius + height;
+        return Math.Max(NearestCrosslinkMetres, Math.Sqrt(Math.Max(0.0, watcher * watcher + far * far - 2.0 * watcher * far * Math.Cos(angle))));
+    }
 
     /// <summary>How high it climbs, in radians: its elevation at the closest approach of its highest pass in a day (Radio 0.235.0; before it, every pass's).</summary>
-    public double Highest => OrbitRule.ElevationRadians(passes[highest].TopAngle, planetRadius, height);
+    public double Highest => ElevationOf(passes[highest].TopAngle);
 
     /// <summary>How high the pass under way at a tick, or the next one, climbs (Radio 0.235.0).</summary>
-    public double HighestOf(double tick) => OrbitRule.ElevationRadians(PassOf(tick).TopAngle, planetRadius, height);
+    public double HighestOf(double tick) => ElevationOf(PassOf(tick).TopAngle);
 
     public double HeightMetres => height;
+
+    /// <summary>
+    /// The distance its link was worked out at, against which a farther way costs (Radio 0.258.0): its height over the ground, or from a home in
+    /// orbit <see cref="CrosslinkReferenceMetres"/>.
+    /// </summary>
+    public double ReferenceMetres => reference;
 
     /// <summary>How long its highest pass lasts, in ticks; endless for one that never sets.</summary>
     public double PassTicks => Always ? double.PositiveInfinity : passes[highest].Sets - passes[highest].Rises;
@@ -276,6 +357,8 @@ public sealed class SkyTrack
     {
         double slant = Math.Max(1.0, SlantAt(tick));
         double along = Always ? 0.0 : (planetRadius + height) * Math.Sin(2.0 * Math.PI * (tick - PassOf(tick).Top) / lapTicks) / slant;
+        // Radio 0.258.0: from a home in orbit two orbits pass close, so the picture's along is kept to its picture.
+        if (FromOrbit) along = Math.Clamp(along, -1.0, 1.0);
         return (along, Math.Sin(ElevationAt(tick)));
     }
 }
@@ -366,7 +449,7 @@ public sealed record SkyLink(IReadOnlyList<SkyModem> Modems, double FrequencyMHz
     /// </summary>
     (double FartherDb, double ShiftHz) LowerAt(SkyTrack track, double tick)
     {
-        double farther = 20.0 * Math.Log10(Math.Max(1.0, track.SlantAt(tick) / track.HeightMetres)), elevation = track.ElevationAt(tick);
+        double farther = 20.0 * Math.Log10(Math.Max(1.0, track.SlantAt(tick) / track.ReferenceMetres)), elevation = track.ElevationAt(tick);
         if (Pattern is { } pattern && pattern.Shape != SkyShape.Even) farther += pattern.GainAt(90.0) - pattern.GainAt(elevation * 180.0 / Math.PI);
         return (farther, Tracks || track.Always ? 0.0 : DopplerRule.ShiftHz(FrequencyMHz, SpeedMetresPerSecond, elevation));
     }

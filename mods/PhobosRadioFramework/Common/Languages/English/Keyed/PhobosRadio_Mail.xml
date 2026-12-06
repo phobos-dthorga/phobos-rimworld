@@ -93,7 +93,7 @@
   <PhobosRadioMail_Crossing>Satellite mail, by {CALL}.</PhobosRadioMail_Crossing>
 
   <!-- Why nothing can be sent. -->
-  <PhobosRadioMail_FromOrbit>From orbit, mail goes down by data radio to a town or a home of yours in sight below: this station needs a data modem and a VHF or UHF antenna. A place chosen to hold the colony's mail passes it on from there.</PhobosRadioMail_FromOrbit>
+  <PhobosRadioMail_FromOrbit>From orbit, mail goes down by data radio to a town or a home of yours in sight below, or across to a mail satellite of yours while it is in view: this station needs a data modem and a VHF or UHF antenna. A place chosen to hold the colony's mail passes it on from there.</PhobosRadioMail_FromOrbit>
   <PhobosRadioMail_NoStation>No radio station here has power.</PhobosRadioMail_NoStation>
   <PhobosRadioMail_NoSatellite>No satellite of yours carries mail yet. Build a mail satellite and launch it from a launch silo. A geostationary satellite carries mail as well.</PhobosRadioMail_NoSatellite>
   <PhobosRadioMail_NonePasses>None of your mail satellites ever passes over this home. Launch one on another heading.</PhobosRadioMail_NonePasses>

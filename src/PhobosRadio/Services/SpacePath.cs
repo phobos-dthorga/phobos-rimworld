@@ -165,12 +165,18 @@ public static class SpacePath
     {
         if (band.path != BandPath.Hf) return true;
         if (sky is not { AnyOnGround: true } hop) return band.centreMHz >= rules.orbitIonosphereMHz;
+        // Radio 0.258.0: an end on the ground with no tile (a satellite's link worked out as if overhead) takes the fixed limit, as before
+        // 0.251.0; that version let every HF band through there.
         double limit = 0;
-        if (!double.IsNaN(hop.ElevationARadians) && tileA is { } a) limit = LimitMHz(a, bounce ? null : tileB, hop.ElevationARadians, rules);
-        if (!double.IsNaN(hop.ElevationBRadians) && tileB is { } b) limit = System.Math.Max(limit, LimitMHz(b, bounce ? null : tileA, hop.ElevationBRadians, rules));
+        bool live = false;
+        if (!double.IsNaN(hop.ElevationARadians))
+            (limit, live) = tileA is { } a ? (LimitMHz(a, bounce ? null : tileB, hop.ElevationARadians, rules), true) : (rules.orbitIonosphereMHz, live);
+        if (!double.IsNaN(hop.ElevationBRadians))
+            (limit, live) = tileB is { } b ? (System.Math.Max(limit, LimitMHz(b, bounce ? null : tileA, hop.ElevationBRadians, rules)), true)
+                : (System.Math.Max(limit, rules.orbitIonosphereMHz), live);
         bool passes = band.centreMHz >= limit;
         string variant = passes ? "pass" : "shut";
-        if (Seen.Wants("radio.orbit-ionosphere", null, variant))
+        if (live && Seen.Wants("radio.orbit-ionosphere", null, variant))
             Seen.Note("radio.orbit-ionosphere", null, band.label, variant, new[]
             {
                 new System.Collections.Generic.KeyValuePair<string, double>("bandMHz", band.centreMHz),

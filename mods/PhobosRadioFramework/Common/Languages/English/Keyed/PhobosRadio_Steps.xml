@@ -15,6 +15,8 @@
   <PhobosRadioSteps_NoPlaces>Nowhere yet. A friendly town with an HF station can hold your mail from {GOODWILL} goodwill. So can another home of yours with a station, and a relay mast or a relay post that a caravan has fitted with a mailbox.</PhobosRadioSteps_NoPlaces>
   <PhobosRadioSteps_KindMailbox>Your mailbox.</PhobosRadioSteps_KindMailbox>
   <PhobosRadioSteps_KindHome>Your home.</PhobosRadioSteps_KindHome>
+  <PhobosRadioSteps_KindOrbit>Your home in orbit: it holds your mail by itself, for every place in sight below it, and is not one of those you choose.</PhobosRadioSteps_KindOrbit>
+  <PhobosRadioSteps_OrbitHoldsAlways>{PLACE} is in orbit with a working station, so it holds your mail by itself and cannot be removed. Switch off its station's power to stop it.</PhobosRadioSteps_OrbitHoldsAlways>
   <PhobosRadioSteps_KindTown>{FACTION}, goodwill {GOODWILL}.</PhobosRadioSteps_KindTown>
   <PhobosRadioSteps_Holds>Holds pieces of mail: {COUNT}.</PhobosRadioSteps_Holds>
   <PhobosRadioSteps_NotNow>Passes nothing on now.</PhobosRadioSteps_NotNow>

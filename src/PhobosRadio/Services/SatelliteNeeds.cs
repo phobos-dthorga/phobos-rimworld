@@ -45,8 +45,9 @@ public static class SatelliteNeeds
     public static List<SatelliteNeed> Read(TrialSatellite? trial)
     {
         var needs = new List<SatelliteNeed>();
-        foreach (Settlement settlement in Find.WorldObjects.Settlements)
-            if (settlement.Faction == Faction.OfPlayer && WorldPlaces.OnSurface(settlement.Tile)) needs.Add(Over(new SatelliteNeed { Label = settlement.LabelCap, Kind = SatelliteNeedKind.Home, Tile = settlement.Tile }, trial));
+        // Radio 0.258.0 (radio-from-orbit.md, OH3): every home a satellite may serve, a home in orbit too.
+        foreach (Map map in Find.Maps)
+            if (SatelliteSky.HomeUnder(map) && map.Parent is { } home) needs.Add(Over(new SatelliteNeed { Label = home.LabelCap, Kind = SatelliteNeedKind.Home, Tile = map.Tile }, trial));
         foreach (IGroundSite site in GroundStations.Sites())
             if (site is WorldObject place) needs.Add(Over(new SatelliteNeed { Label = place.LabelCap, Kind = SatelliteNeedKind.GroundStation, Tile = place.Tile, WantsVoice = false }, trial));
         Towns(needs, trial);
@@ -140,7 +141,7 @@ public static class SatelliteNeeds
     {
         var downs = new List<PlanetTile>();
         foreach (Map map in Find.Maps)
-            if (map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile)) downs.Add(map.Tile);
+            if (SatelliteSky.HomeUnder(map)) downs.Add(map.Tile);
         foreach (IGroundSite site in GroundStations.Sites())
             if (site is WorldObject place) downs.Add(place.Tile);
         foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())

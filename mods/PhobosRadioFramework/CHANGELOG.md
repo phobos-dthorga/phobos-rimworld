@@ -62,6 +62,26 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.258.0] - 2026-12-06 - Draft
+
+Radio from a home in orbit, slice 3 (OH3 and OH5 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).
+Not yet tested in game (rows 2010 and 2011). No setting is new.
+
+### Added
+
+- **Mail satellites serve a home in orbit** (the owner's "go ahead with OH3 + OH5"): a home up there passes mail to and from your
+  satellites while the straight line between them clears the planet and its air, as the real space station's mail goes by relay
+  satellites. A geostationary one stays in view of it most of each lap, so its mail barely waits; a low one comes by now and then. The
+  passes window, a satellite's inspect text, the planner's needs and cover, and a space telescope's tapes all count a home in orbit now.
+- **A home in orbit holds the colony's mail by itself**: with a working station it is one of the places that hold mail, for every
+  home and town in sight below it, without being one of the three you choose. The places list says so, and its Remove button stays,
+  greyed out, saying why.
+
+### Fixed
+
+- **HF links worked out as if a satellite stood overhead had let every HF band through to orbit since 0.251.0**: the fixed limit
+  stands there again, as before that version.
+
 ## [0.257.0] - 2026-12-06 - Draft
 
 The pieces still owed from slices 11 and 12 (radar-on-the-move.md and aircraft-countermeasures.md, in the development records), on the

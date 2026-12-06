@@ -59,7 +59,7 @@ public class Window_SatellitePasses : KitPanel
         foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
         {
             foreach (Map map in Find.Maps)
-                if (map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile)) Add(new SkyCard(satellite, map));
+                if (SatelliteSky.HomeUnder(map)) Add(new SkyCard(satellite, map));
             // Radio 0.179.0: over each far ground station, for those that carry mail.
             if (satellite.Payload.CarriesData)
                 foreach (IGroundSite site in sites) Add(new SkyCard(satellite, site));

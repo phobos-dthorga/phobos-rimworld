@@ -181,6 +181,12 @@
       "a drawn town leans with its land": [{"key": "world.town-kind-land", "variant": "new world"}]
     }},
     "1998": [{"key": "world.town-kind-land", "variant": "running world"}],
+    "2010": {"parts": {
+      "the letter goes up to the satellite": ["radio.satellite-crosslink"]
+    }},
+    "2011": {"parts": {
+      "the letter waits at the home in orbit": [{"key": "radio.mail-held", "variant": "orbit"}]
+    }},
     "1984": {"parts": {
       "the link is shut": [{"key": "radio.orbit-ionosphere", "variant": "shut"}],
       "open overhead or at night": [{"key": "radio.orbit-ionosphere", "variant": "pass"}]

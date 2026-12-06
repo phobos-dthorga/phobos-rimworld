@@ -1,7 +1,8 @@
 # Radio from a home in orbit (6 Dec 2026)
 
 **Status (6 Dec 2026):** **slice 1 (OH1, OH2) is built** in Radio Framework 0.249.0, not yet tested in game (rows 1981, 1982), and
-**slice 2 (OH4) in 0.251.0** (row 1984, untested); OH3, OH5 to OH10 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
+**slice 2 (OH4) in 0.251.0** (row 1984, untested), and **slice 3 (OH3, OH5) in 0.258.0** (rows 2010, 2011, untested); OH6 to
+OH10 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
 worked from the ground only). The owner chose by card what to build (all of them) and how; the order of slices below is the agent's, for the
 owner to revise. Each slice is built on the owner's word (slice 1: "Go ahead with slice 1"; slice 2: "Go ahead with slice 2", both 6 Dec 2026).
 
@@ -132,6 +133,19 @@ Each says so where the player meets it, greyed out with its reason.
 
 **Risk** (shared rule `designs.md`): **low**. Nothing of the player's is lost; with OH6 on, mail and calls wait for a pass, which the
 player sees coming in the passes window. OH6's setting starts on, as the owner chose; the risk grade agrees.
+
+## As built: slice 3 (OH3, OH5) [A]
+
+- **The crosslink track** (`SkyTrack.CirclingFromOrbit`, `FixedFromOrbit`): the home kept over its tile, at the rules' orbit height, turning
+  with the planet; a satellite in view while the line clears the rules' grazing height (100 km). Two at 400 km: 34.2 degrees of arc
+  either side; a geostationary one: 98.3. Tested in `SkyFromOrbitTests`.
+- **The link is worked out across the gap between the orbits**, never less than 500 km [A, authored], and farther costs as a pass does.
+  Two orbits that cross are taken never to come nearer than 10 km [A, authored]. A crosslink reads no ionosphere below the fixed limit
+  and no antenna pattern by height [simplification].
+- **A home in orbit holds mail by itself** (OH5) [A]: one of the holders while its station has power, outside the three the player
+  chooses (`MailPlaces.Holders`; the chosen are `MailPlaces.Chosen`). Its Remove button is greyed out with the reason.
+- **Fixed with it:** slice 2 had let every HF band through on a link worked out as if a satellite stood overhead (no tile); the fixed
+  limit stands there again.
 
 ## Order of building [A]
 

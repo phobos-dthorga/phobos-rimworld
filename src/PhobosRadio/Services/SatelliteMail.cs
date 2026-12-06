@@ -190,6 +190,9 @@ sealed class HomeMailLink(WorldObject_PhobosSatellite satellite, Map home) : Mai
         noted = true;
         int until = Find.TickManager.TicksGame + SatelliteMail.LookTicks * 2;
         SatelliteSky.Carry(satellite, far?.Site is WorldObject site ? site.Tile : home.Tile, until);
+        // Test row 2010: a satellite carries for a home in orbit, by crosslink (Radio 0.258.0, OH3).
+        if (far == null && SpacePath.InSpace(home.Tile) && Seen.Wants("radio.satellite-crosslink", null, satellite.Geostationary ? "geostationary" : "low"))
+            Seen.Note("radio.satellite-crosslink", null, satellite.Label + " for " + home.Parent.Label, satellite.Geostationary ? "geostationary" : "low");
         // Radio 0.179.0: by a far ground station it goes on by microwave, and takes no channel at home.
         if (far is { Way: { } way })
         {
@@ -470,7 +473,7 @@ public static class SatelliteMail
     /// <summary>Why no satellite serves a home now, or null. Another home joined to it by microwave needs none.</summary>
     public static string? SatelliteRefusal(Map home)
     {
-        if (SpacePath.InSpace(home.Tile)) return OrbitRefusal();
+        // Radio 0.258.0 (radio-from-orbit.md, OH3): a home in orbit is served by crosslink, as a home on the ground by its passes.
         if (!Carriers().Any(satellite => !satellite.Dead)) return "PhobosRadioMail_NoSatellite".Translate().Resolve();
         List<WorldObject_PhobosSatellite> working = Carriers().Where(satellite => !satellite.Dead).ToList();
         if (working.Any(satellite => Serves(satellite, home))) return null;
@@ -577,7 +580,8 @@ public static class SatelliteMail
 
     /// <summary>Why nothing at all would take mail to a town: no satellite serves this home, and no data radio or HF reaches the town. Or null.</summary>
     static string? NoWayAtAll(Map home, MapParent far) =>
-        RadioWay(home, far) != null || MayStep(home, far) ? null : SpacePath.InSpace(home.Tile) ? OrbitRefusal() : SatelliteRefusal(home) is { } none ? none + " " + "PhobosRadioMail_OrByRadio".Translate().Resolve() : null;
+        RadioWay(home, far) != null || MayStep(home, far) || SatelliteRefusal(home) is null ? null
+            : SpacePath.InSpace(home.Tile) ? OrbitRefusal() : SatelliteRefusal(home) + " " + "PhobosRadioMail_OrByRadio".Translate().Resolve();
 
     static string? HomeToHomeRefusal(SatelliteMailDef def, Map home, MapParent far)
     {

@@ -62,16 +62,46 @@ public static class SatelliteSky
     /// </summary>
     static readonly TickCache<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile, int Lap), SkyTrack?> tracks = new(GenDate.TicksPerDay, 1024);
 
-    /// <summary>The satellite's way across the sky of a tile, or null when it never stands high enough there (or the tile is not on the ground).</summary>
+    /// <summary>
+    /// The satellite's way across the sky of a tile, or null when it never stands high enough there. A tile in orbit (a home up there) sees it by
+    /// crosslink since Radio 0.258.0 (docs/development/radio-from-orbit.md, OH3): <see cref="TrackFromOrbit"/>.
+    /// </summary>
     public static SkyTrack? Track(WorldObject_PhobosSatellite satellite, PlanetTile tile)
     {
-        if (!tile.Valid || !WorldPlaces.OnSurface(tile)) return null;
+        if (!tile.Valid || !WorldPlaces.OnSurface(tile) && !SpacePath.InSpace(tile)) return null;
         return tracks.Get((satellite, tile, Satellites.LapTicks), static key =>
         {
             WorldObject_PhobosSatellite satellite = key.Satellite;
-            return TrackFor(key.Tile, satellite.Geostationary, satellite.Direction, satellite.U, satellite.V, satellite.HeightMetres, satellite.TurnFrom, key.Lap);
+            return SpacePath.InSpace(key.Tile)
+                ? TrackFromOrbit(key.Tile, satellite.Geostationary, satellite.Direction, satellite.U, satellite.V, satellite.HeightMetres, satellite.TurnFrom, key.Lap)
+                : TrackFor(key.Tile, satellite.Geostationary, satellite.Direction, satellite.U, satellite.V, satellite.HeightMetres, satellite.TurnFrom, key.Lap);
         });
     }
+
+    /// <summary>
+    /// The way of an orbit as a home in orbit over a tile sees it (Radio 0.258.0, OH3): the home kept over its tile at the rules' orbit height,
+    /// turning with the planet as the tile does; a satellite in view while the line between them clears the rules' grazing height. Null when it
+    /// never is. A home that circles (OH6) is not yet: it stays over its tile [simplification until OH6].
+    /// </summary>
+    public static SkyTrack? TrackFromOrbit(PlanetTile tile, bool geostationary, Vector3 fixedDirection, Vec3 u, Vec3 v, double heightMetres, double turnFrom, int lap)
+    {
+        var rules = RadioRulesDef.Current;
+        Vector3 c = Find.WorldGrid.GetTileCenter(tile).normalized;
+        return geostationary
+            ? SkyTrack.FixedFromOrbit(Vector3.Angle(c, fixedDirection) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, heightMetres, rules.crosslinkGrazingMetres)
+            : SkyTrack.CirclingFromOrbit(new Vec3(c.x, c.y, c.z), u, v, lap, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, heightMetres,
+                rules.crosslinkGrazingMetres, GenDate.TicksPerDay, turnFrom);
+    }
+
+    /// <summary>
+    /// Whether a satellite may serve a map: a home of the player's, on the ground or in orbit (Radio 0.258.0, OH3; before it, the ground only).
+    /// Every list of the homes satellites pass over asks this.
+    /// </summary>
+    public static bool HomeUnder(Map map) => map.IsPlayerHome && map.Tile.Valid && (WorldPlaces.OnSurface(map.Tile) || SpacePath.InSpace(map.Tile));
+
+    /// <summary>The distance a home's link with a satellite is worked out at: straight up from the ground, or across the gap from orbit (Radio 0.258.0).</summary>
+    static double LinkMetres(Map home, double satelliteHeightMetres) => SpacePath.InSpace(home.Tile)
+        ? SkyTrack.CrosslinkReferenceMetres(RadioRulesDef.Current.orbitHeightMetres, satelliteHeightMetres) : satelliteHeightMetres;
 
     /// <summary>
     /// The way across a tile's sky of an orbit (Radio 0.239.0, moved out of <see cref="Track"/> for the planner's trial satellite, SPL8, so a real
@@ -244,14 +274,20 @@ public static class SatelliteSky
         return best;
     });
 
-    /// <summary>Every antenna of a home that could pass data to a satellite of this kind, each link worked out once as if it stood overhead.</summary>
+    /// <summary>
+    /// Every antenna of a home that could pass data to a satellite of this kind, each link worked out once as if it stood overhead; from a home
+    /// in orbit, across the gap between the orbits, with no ionosphere or antenna pattern by height (Radio 0.258.0 [simplification]).
+    /// </summary>
     static List<HomeSky> HomeLinks(WorldObject_PhobosSatellite satellite, Map home) =>
-        satellite.MailRadio is not { } radio ? new List<HomeSky>() : homeLinks.Get((home, radio, satellite.HeightMetres), static key =>
+        satellite.MailRadio is not { } radio ? new List<HomeSky>() : homeLinks.Get((home, radio, LinkMetres(home, satellite.HeightMetres)), static key =>
         {
             var links = new List<HomeSky>();
             if (SettlementRadios.EndFor(key.Radio) is not { } far) return links;
+            bool up = SpacePath.InSpace(key.Home.Tile);
             foreach (RelayNode end in FactionDoctors.StationEnds(key.Home))
-                if (DataChannels.Empty(end.End.Thing).Any && LinkBudgetService.EvaluateOverhead(end, far, key.Height, RadioRulesDef.Current) is { } link && Of(link, end) is { } sky)
+                if (DataChannels.Empty(end.End.Thing).Any
+                    && (up ? LinkBudgetService.EvaluateCrosslink(end, far, key.Height, RadioRulesDef.Current) : LinkBudgetService.EvaluateOverhead(end, far, key.Height, RadioRulesDef.Current)) is { } link
+                    && Of(link, end, byHeight: !up) is { } sky)
                     links.Add(new HomeSky(sky, end.End.Thing) { NoiseDb = NoiseDb(link), JammingDb = JammingDb(link) });
             return links;
         });
@@ -314,11 +350,12 @@ public static class SatelliteSky
         return LinkBudgetService.EvaluateOverhead(ground, satellite, heightMetres, RadioRulesDef.Current) is { } link ? Of(link, ground) : null;
     }
 
-    static SkyLink? Of(LinkEvaluation link, RelayNode ground)
+    static SkyLink? Of(LinkEvaluation link, RelayNode ground, bool byHeight = true)
     {
         var rules = RadioRulesDef.Current;
         List<SkyModem> modems = RadioData.SkyModems(link);
         return modems.Count == 0 ? null
-            : new SkyLink(modems, link.Band.centreMHz, rules.satelliteSpeedMetresPerSecond, rules.dopplerLossCapDb, ground.End.TracksDoppler) { Pattern = SkyAntennas.Real ? ground.End.PatternOn(link.Band) : null };
+            : new SkyLink(modems, link.Band.centreMHz, rules.satelliteSpeedMetresPerSecond, rules.dopplerLossCapDb, ground.End.TracksDoppler)
+                { Pattern = byHeight && SkyAntennas.Real ? ground.End.PatternOn(link.Band) : null };
     }
 }

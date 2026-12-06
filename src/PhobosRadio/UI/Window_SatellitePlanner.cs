@@ -190,7 +190,7 @@ public class Window_SatellitePlanner : KitPanel
     {
         places.Clear();
         foreach (Map map in Find.Maps)
-            if (map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile)) places.Add(CoverOver(map.Parent.LabelCap, map.Tile, Trial));
+            if (SatelliteSky.HomeUnder(map)) places.Add(CoverOver(map.Parent.LabelCap, map.Tile, Trial));
         foreach (IGroundSite site in GroundStations.Sites())
             if (site is WorldObject place) places.Add(CoverOver(place.LabelCap, place.Tile, Trial));
         // Radio 0.239.0 (SPL6): the places the player plans for.

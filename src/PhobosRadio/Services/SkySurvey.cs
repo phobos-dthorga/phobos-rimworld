@@ -296,7 +296,7 @@ public static class SkySurvey
         double clock = SatelliteSky.Clock(satellite), from = clock - SatelliteMail.LookTicks;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || !WorldPlaces.OnSurface(map.Tile)) continue;
+            if (!SatelliteSky.HomeUnder(map)) continue;
             // Asked of the sky first, which is cheap: nothing more while it is not up, unless a far ground station may hear it instead.
             if (Backbone.All.Count == 0 && (SatelliteSky.Track(satellite, map.Tile) is not { } track || track.PassAt(from).Rises > clock)) continue;
             (SkyFigures? sky, Thing? station, DataRoom room, SkyGround? far) = SatelliteSky.Now(satellite, map);
@@ -484,7 +484,7 @@ public static class SkySurvey
         Map? nearest = null;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || !WorldPlaces.OnSurface(map.Tile)) continue;
+            if (!SatelliteSky.HomeUnder(map)) continue;
             nearest ??= map;
             if (SatelliteSky.Next(satellite, map, down: true) is { } pass && (next == null || pass.Ticks < next.Value.Ticks)) next = (map, pass.Ticks);
         }

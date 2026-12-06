@@ -472,7 +472,7 @@ public static class Satellites
         if (kind != "fm" && Seen.Wants("radio.satellite-kind", silo, kind)) Seen.Note("radio.satellite-kind", silo, sat.Label + ", " + payload.label, kind);
     }
 
-    /// <summary>When the satellite next stands over each of the player's homes on the ground, in words.</summary>
+    /// <summary>When the satellite next stands over each of the player's homes, on the ground or in orbit (Radio 0.258.0), in words.</summary>
     public static string PassText(WorldObject_PhobosSatellite sat)
     {
         var rules = RadioRulesDef.Current;
@@ -480,13 +480,14 @@ public static class Satellites
         var lines = new List<string>();
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || !WorldPlaces.OnSurface(map.Tile)) continue;
+            if (!SatelliteSky.HomeUnder(map)) continue;
             Vector3 c = Find.WorldGrid.GetTileCenter(map.Tile).normalized;
             NamedArgument here = map.Parent.LabelCap.Named("HOME");
             if (sat.Geostationary)
             {
                 double angle = Vector3.Angle(c, sat.Direction) * Mathf.Deg2Rad;
-                lines.Add((OrbitRule.Reaches(angle, rules.orbitPlanetRadiusMetres, sat.HeightMetres, mask) ? "PhobosRadioSat_PassAlways" : "PhobosRadioSat_PassNeverLow")
+                bool seen = SpacePath.InSpace(map.Tile) ? SatelliteSky.Track(sat, map.Tile) != null : OrbitRule.Reaches(angle, rules.orbitPlanetRadiusMetres, sat.HeightMetres, mask);
+                lines.Add((seen ? "PhobosRadioSat_PassAlways" : "PhobosRadioSat_PassNeverLow")
                     .Translate(here).Resolve());
                 continue;
             }

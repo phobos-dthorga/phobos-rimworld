@@ -483,6 +483,14 @@ public static class LinkBudgetService
         EvaluateWorld(ground.End, satellite, heightMetres, rules, ground.SiteMetres, 0, null, double.NegativeInfinity, null, null, space: true,
             sky: new SkyHop(System.Math.PI / 2.0, double.NaN, false, true));
 
+    /// <summary>
+    /// A station on a home in orbit and a satellite this far apart (Radio 0.258.0; docs/development/radio-from-orbit.md, OH3): free space with
+    /// both ends in orbit, so no ground end, no ionosphere below the rules' fixed limit and no antenna pattern by height [simplification].
+    /// </summary>
+    public static LinkEvaluation? EvaluateCrosslink(RelayNode station, RadioEndpoint satellite, double metres, RadioRulesDef rules) =>
+        EvaluateWorld(station.End, satellite, metres, rules, 0, 0, null, double.NegativeInfinity, null, null, space: true,
+            sky: new SkyHop(double.NaN, double.NaN, false, true));
+
     private static readonly List<Phobos.Framework.Emitters.Emitter> overheadScratch = new();
 
     /// <summary>
