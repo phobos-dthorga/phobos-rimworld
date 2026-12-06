@@ -1,0 +1,44 @@
+{
+  "file": "early-warning-dome-1.png",
+  "sha256": "ea1161d90a04096e41c724f9e0a91446fdea2aff1c168729c83eec4f03ac6061",
+  "date": "2026-12-06T15:19:57",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of: an aircraft's ROTATING RADAR DOME (a rotodome) seen from straight above, alone.\n\nSquare canvas, plain pure white background. The object centred, filling about 80 percent of it. ONE dominant shape: a big ROUND FLAT DISC, pale grey, with a thin darker rim, divided across its middle by a straight darker band (the seam between its two halves), with two small dark round fairings where the struts meet it underneath, just visible at the band's ends. Smooth, plain, aeronautical. Nothing else.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object, unless asked for above.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-framework/requests/carried-radar-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/generations",
+  "usage": {
+    "input_tokens": 269,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 269
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2025
+  },
+  "cost_usd": 0.054,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 25.6
+}
