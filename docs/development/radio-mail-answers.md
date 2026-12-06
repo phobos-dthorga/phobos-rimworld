@@ -1,0 +1,356 @@
+# Mail that answers back: replies with results, Sent, more kinds, and pictures of ties (7 Dec 2026)
+
+**Status (7 Dec 2026):** research and design only. **Nothing here is built, and nothing is to be built without the owner's word**: the owner asked for "strictly a research and record purview" [O]. The faults in part A are found and their fixes written down, not made (the owner's card: "Record only"). Rows MA1 to MA68.
+
+**Where it came from:** the owner, on 7 Dec 2026, with five pictures of Mail and data in play [O]:
+
+- "For sometime now, there's been empty areas in a few types of emails where there should be text? That needs to be rectified".
+- "The 'Answer' button seems to take you to just the 'Write' page in general for many cases. I would like to hear suggestions on where it should be more context sensitive than that and ontop, replies in many events should garner something more meaningful than just another message into the empty void. Maybe you raised the hopes of everyone at your secondary camp/colony with a wishful reply, or by fulfilling some request? Are you helping to develop more interpersonal and intrapersonal relationships overtime? [...] Plus the measured outcome of what was achieved should be shown to the player, so that they can observe the actual, meaningful, results of what they are doing. Nothing's happening invisibly to them."
+- "is there anything we can add that takes advantage of our new features involving settlements, their unique sizes and growth, land quality around the global map, our new radio, RADAR, and signal jamming features, etc."
+- "We might need another folder for 'Sent' mail and data too."
+- "I would also like to expand on the number of types of messages that can be sent and received. I'm not sure what at this stage, but I'm open to any suggestions or ideas you might have."
+- "I really like visually striking screens that show the relationships between differing things".
+
+Before the record was written the owner asked: "Have you taken into account features we are about to implement, soon? You might want to communicate with the other sessions I have open" [O]. So it has a section for that: [what is coming](#what-is-coming-and-what-each-row-waits-for).
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code; **[G]** read in the game's files; **[I]** inferred, not confirmed; **[S]** told by another of the owner's open sessions on 7 Dec 2026, not read by this one.
+
+## Read this first
+
+- **The empty brackets have one cause**: the game gives a town's own trader no name of its kind, and our news letter puts that name in brackets. Two lines of one file. [The faults](#a-the-faults-in-the-pictures) has it, with three more faults the same pictures show.
+- **Answer does not answer today.** It opens Write with the sender chosen, and nothing ties the new piece to the letter [C].
+- **Most replies change nothing the player can see.** A letter to a town gives 2 goodwill; news and prices give nothing; a letter between our homes gives a mood for 3 days. Each tells of it in one line of words.
+- **What was sent is forgotten once it arrives** [C]. There is nothing to make a Sent folder from yet.
+- **The centre of this design is one thing: a result kept as data** (MA11). The reply sheet, Sent, the pictures and the season's tally all read it. It comes first in [the order](#an-order-of-slices).
+- **Towns do not grow in people** [C]. A town's people are fixed by its kind, its land and the world's seed. What grows is its radio kit, bought from savings. "Growth" in the rows below means that.
+- **Jamming rows are designed on the jammers' next slice, which is not built** [S]. They wait for it and say so.
+- **Nothing here changes a threat.** No row cancels, swaps, resizes or adds a raid; a letter may warn of one only after the storyteller has chosen it (`src/AGENTS.md`).
+- **Towns are never wiped out by our code** [O, in [a living region](living-region.md#the-rows)]. A letter may tell of a town hurt, silent or mending, never gone by our hand.
+- **Every figure here is the agent's** [A], for the owner to revise.
+- **Performance comes first, as for all radio work**: nothing in these rows runs each tick. [Cost](#cost) says what each part touches and when.
+
+## The owner's choices
+
+Every card as put on 7 Dec 2026, with every option offered. **(R)** marks the one the agent recommended.
+
+| Question | Options | The owner's answer |
+| --- | --- | --- |
+| The three letter faults are found (empty brackets, pale dates, a heading that scrolls away). Fix them now? | **Fix them now (R)**: a small fault fix in the Radio Framework, in its own commit, with a check so a hole like "()" is caught before it ships again. **Record only**: the record says what is wrong, why, and the smallest fix; the fix waits for the owner's word | **Record only** |
+| What should "Others near us who trade: Toxo (), Orange Bringa () and Bluffhurst ()" say? | **Kind of town and where (R)**: "Toxo (a village, 120 km south)", from the town sizes and distances we already work out; "Our trader ()" loses its brackets. **Just the names**: the brackets go and nothing replaces them. **Their faction**: "Toxo (Ryūmon Protectorate)" | **Kind of town and where** |
+| How far may an answer reach, in the design? | **Everything, promises too (R)**: moods and ties between people; standing with towns (goodwill, favours, trust in stages); the towns themselves (savings, a radio mended sooner, defenders recovering); and promises that lift hopes now and let people down if broken, with their own setting. **Everything but promises**: nothing can be broken, so an answer can only help. **People and standing only**: an answer never changes a town itself | **Everything, promises too** |
+| Which pictures of how things relate should the record design? | **Both views, one tab (R)**: a Ties tab with the world map (a line for every tie) and a ring of people (lines across for who writes to whom), with a slider to play the seasons back. **World map only**: the cheapest, since that map exists. **Ring of people only**: a new piece for the UI kit. **Both, with a mock-up first**: a working page to try before any build | **Both views, one tab** |
+
+Four more choices are left open, on the Decisions page (`config/decisions.json`): which part is built first, how much trust with a town may give, whether overheard mail is wanted, and which new kinds come first.
+
+## What the pictures showed
+
+| Picture | What it shows | Row |
+| --- | --- | --- |
+| "How things stand at Barracuda's Stream", twice, and "at Crockett" | "Our trader () has most of this", and "Toxo (), Orange Bringa () and Bluffhurst ()" | MA1 |
+| The same letters | "23 days", "2.2 days" and "29 days" in pale cyan on cream paper, nearly unreadable | MA2 |
+| The first picture | The paper begins at "To Amber Anchorage": the town's name and its faction are scrolled out of sight, though the letter is short | MA3 |
+| The first picture | "is short of fighters: A raid of theirs went badly", with a capital after the colon | MA4 |
+| "Your letter" from the other home | "Read out to everyone at Amber Anchorage. People there with someone dear at Lump of compacted machinery: 34." Nothing in it is wrong: 34 people got the larger mood. It is the only result the mail shows as a figure today | MA11 |
+| The same, and the Write list | "Show lump of compacted machinery" and "lump of compacted machi..." with a small first letter | MA7 |
+
+The box "Painting the map: 87%" in the second picture is as designed ([radio mail](radio-mail.md#moving-the-map)).
+
+## What exists today
+
+Read in code on 7 Dec 2026. Most of it was read by three searches this session ran; the writer read `TownNews.cs`, `PhobosMailDefs.cs`, and the parts of `MailPaper.cs`, `Window_RadioMail.Write.cs` and `TownLossNews.cs` named here, line by line.
+
+- **Answer** is `WriteTo` (`src/PhobosRadio/UI/Window_RadioMail.Write.cs`): it sets the place and the urgency and opens Write. The row for it in [radio mail](radio-mail.md#the-rows), ML4, left a real reply to each kind's own worker [C].
+- **Kinds with a reply of their own** [C]: the world's letters (a button for each choice, settled when the answer arrives), offers of joint research (Yes, No), pen pals (who write back by themselves), letters from the road and from another home (Write back), a home's report (load a caravan), and letters asked for (Ask again).
+- **What an answer does today** [C]:
+
+| Kind | Its result | Where the player sees it |
+| --- | --- | --- |
+| A letter to a town | 2 goodwill when answered | One line under the letter, and the radio log |
+| News of a town, prices, the HF week | Nothing beyond what it says | Nowhere |
+| A letter between our homes | Mood for 3 days for every free colonist at the home that reads it: 6 with someone dear at the other home, 3 otherwise | "People there with someone dear at X: 34" |
+| A lead, a scanned book | A quest, a book; costs 8 and 12 goodwill | The quest; the book |
+| A patient's readings, somebody's troubles | Carers work as if a doctor talked them through, for 3 days; a mood, and a chance of a breakthrough | The Care folder; a message |
+| A friend's letter, a frenemy's note | Mood, and opinion up to 45 | The letter's note |
+| The world's letters | Goodwill, favours, silver, goods, a person who joins, thoughts | Added to the letter's note |
+
+- **A letter's result is words**: one text field, `note`, on `PhobosMessage` [C]. Nothing can count it, draw it or add it up.
+- **Sent mail is not kept** [C]: a piece under way (`SatelliteMailItem`) is let go when it is done. What stays is the reply, a line in the radio log, and when a town was last written to.
+- **Folders are Defs** (`PhobosMailFolderDef`), and a letter's folder is read from its kind each time [C]. Inbox, Care (quiet) and Personal exist.
+- **Two people who write and grow closer are one shared thing** in the Framework (`Correspondences`), today between two people only [C].
+- **The mail's map** (`MailMap`) draws places and lines, pans and zooms, takes its own legend, and is shared with the calls window already [C]. The UI kit has no node-and-line picture, and no shared legend or pan and zoom [C].
+
+**What the newer features hold that the mail does not read** [C]:
+
+| Feature | What it holds | Does the mail read it? |
+| --- | --- | --- |
+| Town kinds ([Location Matters, LM7](location-matters-lessons.md#the-rows)) | Size (village, town, large town, city) and people: `TownKinds.Of` | No |
+| Land | A score from 0 to 100 a tile, in five grades: `LandQuality.Of` | No |
+| Towns that change ([a living region](living-region.md#the-rows)) | Storms, good years, raids, mending; savings toward the next radio; owners; a year-by-year record: `TownHappenings`, `TownSavings`, `TownOwners`, `TownYears` | **No**: the letter a town writes by itself is invented each time, and says so in its code |
+| A beaten raid | Losses felt, and days to full strength: `TownLosses` | One line in the news letter |
+| Radar | Contacts now, and 15 days of tracks: `RadarPicture`, `RadarTracks` | No |
+| Jamming | Whether a band is drowned at a place: `RadioJamming.Jammed`; each station's place in its band: `BandPlaces` [S] | **For satellite mail only** |
+| Allies drowned by our jammers | Hours for each faction: `GameComponent_PhobosJammedAllies` | No |
+| The satellite planner | What towns, aircraft and telescopes need of a satellite: `SatelliteNeeds` | No |
+| The weather station | A forecast a map: `MapComponent_PhobosForecast` | **No**. ML24, the weather chart, waited for the station's first slice, which is built since (Framework 0.451.0). It is no longer blocked |
+| The sky | Regular flights, flights that fail to come, crossfire: `GameComponent_PhobosSky` | No |
+
+## What is coming, and what each row waits for
+
+Asked of the owner's five other open sessions on 7 Dec 2026, and read from the living-world handoff the owner pointed to. All of it is [S] unless marked.
+
+| What is coming | Where it stands | What it means here |
+| --- | --- | --- |
+| **The jammers' slice 20** ([radio jammers](radio-jammers.md)): aimed antennas (JAM6), a radar jammer (JAM7), over-printing a station (JAM10), the protected gap that sets itself up with no colonist's job (JAM5, the owner's answer), and upgrades (JAM11) | Queued in another session, which holds that record | **Mail and jamming (MA26 to MA31) is designed on slice 20, not on today's jamming.** An aimed jammer drowns one direction; the gap lets our own mail through our own jammers; over-printing is a new kind of piece |
+| **Each station's place in its band** | Built (Radio 0.248.0), untested | The mail rows read `BandPlaces`, never a whole band |
+| **Direction finding** ([electronic warfare](electronic-warfare.md), EW12) | Built (Radio 0.262.0), untested. **Bearings and fixes are kept in memory only, never saved** | A letter that tells of a fix is written when the fix is made (MA30); nothing can be looked up later |
+| **The marine radar on boats** ([radar on the move](radar-on-the-move.md), RMV5) | Queued; waits for the owner's picture picks | Boats' contacts join the radar report by mail (MA23) |
+| **A home in orbit that circles the planet** ([radio from orbit](radio-from-orbit.md#the-rows)) | Built (to Radio 0.264.0), untested. Towns below are in reach only during a pass | Mail to or from orbit goes through `SpacePath` and the link budget's space path, **never a tile distance** (MA6, MA35) |
+| A satellite deployer in orbit (OH7), a space radio telescope (OH8) | Wait for the owner's word | Nothing yet |
+| **On the air** ([the radio station](radio-broadcast-station.md#an-order-of-slices), slice 3 of [the region's order](living-region.md#an-order-of-slices)), then the studio and tapes | Design only; next in that order | Listeners write in (MA36). The row waits for slice 3 |
+| **The storyteller's beats** (LR10, LR14, LR15, LR17 to LR19) | Design only | A town's fate and a flight's distress told by mail (MA38) wait for it |
+| **The world listens** (LR20 to LR23) | Design only | The mail feeds the news (MA37) |
+| **Conquerors who jam or broadcast** | Not built; the true news whispered at night is | A conquered town's letters in code (MA39) wait for it |
+| The save explorer's pictures of family and rivals, in D'thorga Companion | Not scheduled; outside the game | If built, it could share one table of ties with MA58 to MA62 |
+
+## The four questions, for the whole
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Answer a letter in a way that fits it, and see what came of it in figures. Make promises worth keeping. Earn the trust of a town over seasons. Help a town mend, and watch the map change. Look back over everything sent. See at a glance who is tied to whom |
+| What it stops them doing | Promising freely: a promise not kept lets people down. Jamming freely: a jammer may cut the player's own mail, and friends write to say so |
+| How it changes what they do | A letter becomes something to act on, not to file. A town's news is read for what can be done about it. Radar, jammers, weather and land become things to write about and be written to about |
+| What outside it notices | The people who read, and those dear to the writer; the other home as a whole; the town's voice, its savings, radios and defenders; its faction's goodwill and favours; the radio log, the town's own years, and the evening news once the station is built |
+
+## The rows
+
+Each table gives what a row is, how it plays, the questions it answers beyond the table above, and what it leans on or waits for. Cost is in [its own section](#cost), by part.
+
+### A. The faults in the pictures
+
+Found, with the smallest fix for each. **Not fixed**: the owner's card.
+
+| Row | Fault | Cause | Smallest fix |
+| --- | --- | --- | --- |
+| MA1 | **Empty brackets**: "Our trader ()", "Toxo ()" | `TownNews.cs` fills `{TRADER}` with the trader kind's label in two places: `PhobosRadioAsk_NewsTrade` and `PhobosRadioAsk_NewsDeals` [C]. The game's settlement traders (`Base_Outlander_Standard`, `Base_Neolithic_Standard`, `Base_Empire_Standard`) have no label; only caravans and orbital traders do [G]. A modded faction whose town trader has a label shows text, so the hole comes and goes | **The owner's choice**: "Our trader has most of this", with no brackets; neighbours as "Toxo (a village, 120 km south)", from `TownKinds.Of`, `WorldDistance.Km` and `RadarWarning.CompassOf`, which the same file already uses for an enemy [C] |
+| MA2 | **Pale dates on the paper** | A sentence passed through the game's text resolver has every time span ("23 days") wrapped in the game's pale cyan, meant for dark windows [G, by a search of the game's code]. `MailPaper` draws the words with those colours on cream [C]. Sums of silver and counts of colonists are coloured the same way | Take colour tags out once, where the paper draws the words; keep bold |
+| MA3 | **The heading scrolls away** | `MailPaper.Draw` draws the heading inside the scroll view, and makes the view 48 px taller than what is in it, so a short letter still scrolls by about that much [C]. That a turn of the mouse wheel is what moved it is [I] | Draw the heading above the scroll view, fixed; scroll only what is below; no extra height when all fits |
+| MA4 | **"is short of fighters: A raid"** | **Not explained.** Our text has a small "a" (`PhobosRadioAsk_NewsLosses`) [C]; the screen shows a capital. Something in the game's text resolver capitalises after a colon [I] | Reword to do without the colon, once the cause is read |
+| MA5 | **Nothing catches a hole** | No value is checked for being empty before it goes into a letter, and no test covers the news letter [C] | A Debug line when a delivered letter holds "()", a doubled space or " ."; and a check in phobos-modkit's `words` that a key with `({NAME})` has a plain twin for when the name is empty. The check is free of any game, so it belongs in the kit |
+| MA6 | **Orbit is infinitely far in the mail's order by distance** [S] | The mail orders places by tiles apart, which puts orbit at no distance at all or at infinity | Ask `SpacePath` for a home in orbit, as its own record does. **To look at**: not read by this session |
+| MA7 | **A small first letter on a place's name** | "Show {PLACE}" takes the place's `Label`, where the list of letters takes `LabelCap` [C, `PhobosMailDefs.cs`]. A home on a site the game names itself ("lump of compacted machinery") shows it | `LabelCap` in the button and in the Write list |
+
+### B. Answer becomes a reply
+
+| Row | What | How it plays | What it answers | Leans on, waits for |
+| --- | --- | --- | --- | --- |
+| MA8 | **A reply sheet, tied to the letter** | Answer opens a small sheet over the paper: "In answer to: How things stand at Barracuda's Stream", and two to four replies that fit. One press sends. The piece that goes carries the letter's number | **Lets** an answer be one press, and be known as an answer. **Noticed by** the sender, who is told which letter is answered | A new call on the mail's worker, `Replies(message)`, beside `Actions` [C]. A kind with none keeps today's Write page |
+| MA9 | **Replies read from what the letter says** | The news says "Hard to get here: packaged survival meals": a reply offers to send some. It names a neighbour short of fighters: a reply asks after them. [The table below](#replies-by-kind) has each kind | **Changes** how news is read: for what can be done | Each kind's worker; the lines of `TownNews` kept as data beside the words |
+| MA10 | **What it may do, before it goes** | Each reply says its size, how long it takes, what it costs, and what may come of it, as a range: "2 to 4 goodwill; the town's stores for a season" | **Stops** nothing. **Lets** the player choose knowing | The rule behind each result gives the range, so the words cannot drift from it |
+| MA11 | **What came of it: a result kept as data** | Under every letter and every sent piece, a list: who, what, how much, for how long. "34 people at Amber Anchorage: +6 mood for 3 days." "Ryūmon Protectorate: goodwill 45 to 47." "Barracuda's Stream: HF back 6 days sooner." Each line has its own small mark | **Lets** the player see and measure what they did [O: "Nothing's happening invisibly to them"]. **Noticed by** Sent, the Ties pictures, the season's tally, and other mods | A result is a kind (a Def, so another mod adds its own), an amount, who or where, and when. The `note` stays for words. In the Framework, with no radio in it |
+| MA12 | **Late results** | A promise kept on day 3, a town that mends a week later, a lesson studied all season: the result is added to the letter when it happens, and the letter shows a dot for "something came of this" | **Changes** the inbox from a pile to a record that goes on | MA11. Told by the quiet lamp, never a pop-up |
+| MA13 | **Promises** | A reply may promise: a visit, goods, help, by a day it names. Hopes rise now, at the home or town it is made to. Kept, the tie grows and the mood is larger and longer. Broken, people are let down, and trust falls. Under way shows each promise with its days left | **Lets** a wishful reply be worth something [O]. **Stops** promising freely. **Noticed by** everyone it was read out to | A small ledger of promises; kept or broken is checked when something arrives or the day passes. [Its risk](#risk-and-settings) is low, and it has a setting |
+| MA14 | **Trust with a town's voice** | The voice a town already has (`TownVoice`) comes to know this home. Answers, requests met and promises kept bring it closer, in stages; long silence lets it fade. Each stage gives a real thing: news sent unasked; quicker answers; word, at once and by the fastest way, of a raid setting out from near them; holding our mail | **Lets** a town become a friend over seasons, apart from its faction's goodwill. **Noticed by** that town, and whoever takes it: the voice may stay, grow careful or go | The Framework's `Correspondences`, today between two people; a place as one end is new. **A raid is told of only once the storyteller has chosen it.** How much a stage gives is an open card |
+| MA15 | **How close our homes are** | The same, between two of our own homes: letters answered, needs met and visits promised and made bring them closer. A close pair reads each other's letters with more feeling, and a death or a wedding at one is felt at the other | **Lets** a second home be more than an outpost. **Noticed by** everyone at both | MA11, MA13 |
+| MA16 | **Open to other modders** | A mod adds a reply to any kind, a kind of result with its mark, and a stage of trust, in XML with a worker where needed | **Lets** others' letters answer back too | As [care mail opened the rest](radio-care-mail.md#open-to-others-as-built) |
+
+#### Replies by kind
+
+The agent's first list [A]. "Send again" and today's Write page stay beside them.
+
+| The letter | Replies that fit | What comes of it, and is shown |
+| --- | --- | --- |
+| **How things stand** (news of a town) | **Send what is short**: a caravan, or [a parachute drop](airdrop.md), with the goods chosen. **Ask after a neighbour** it named. **Good wishes** | Paid above the price, goodwill or a favour, and the shortage gone from their next letter. A line in the town's years: "Amber Anchorage sent meals in the winter of 5518" |
+| **What we sell, and what we pay** | **Hold this for us**: a price kept for some days until a caravan comes. **We have this to sell** | The price held, shown when the caravan trades; trust |
+| **Your letter** (a town's answer to ours) | **Write on**: the next letter of a correspondence with their voice. **Ask a small thing** | Trust (MA14), told in stages |
+| **Your letter, News from us** (between our homes) | **Good news**, plainly. **A promise**: a visit, or goods, by a day. **A request**. **Something for one person**, read to them alone | Mood by name and number, as now, and the promise in the ledger. Kept: a larger mood for longer, and closeness (MA15) |
+| **X needs something** (a home's report) | **It is coming**: loads the caravan or the drop, and promises it. **Not now**: an honest no, a small dip now and none later. **Make do**: advice from whoever knows the work best | Relief at once, then "Arrived 3 days later: 200 steel", and who was glad |
+| **A lesson, a book, drawings to print** | **Thank the teacher** | The teacher's mood when the lesson is studied, and opinion between teacher and learners. "3 people studied it" |
+| **Thank you, We have heard what you did** | **You are welcome**. **One thing in return**: spends a favour | Trust; the favour's result ([help by radio and favours](radio-help-and-favours.md)) |
+| **About a patient, A letter for a patient** (Care) | **Tell them how it went**, sent by itself after the 3 days if the player allows | The far doctor's or counsellor's trust grows, and their next advice is better. "Tended at 81% where 62% was usual" |
+| **A friend's letter** (Personal) | **Send something with the next one**: a small thing from our stores | Opinion, and the gift named in their answer. The writing stays their own |
+| **A rare station's card, a contest's result** | **Send our card** | [The logbook](radio-logbook-qsl-sstv-morse.md) has cards and awards already; whether they pass through this inbox was **not checked** |
+
+### C. The new features in the mail
+
+| Row | What | How it plays | What it answers | Leans on, waits for |
+| --- | --- | --- | --- | --- |
+| MA17 | **Towns write what really happened to them** | "The storm took our mast. We are on the hand-held until spring." "We bought a satellite set this year." "New owners, and the old operator is careful what he says." Each is true of that town in this game | **Changes** the world's letters from invented to true. **Noticed by** the map: what they say is what its lines show | `TownHappenings`, `TownSavings`, `TownOwners`, `TownYears`, `TownLosses` [C]. Closes LR13 and LR14's letters in [a living region](living-region.md#the-rows) |
+| MA18 | **Answers that change a town** | To the storm: **Talk them through the repair** (our best hand, by radio), **Send a set**, **Send silver toward it**. Their radio is back sooner, by a number of days the letter then shows, and **the amber line to them returns on the map** | **Lets** an answer be seen on the map. **Noticed by** the town's savings, its years, its faction | `TownHappenings.TalkThrough`, `TownSavings.Given` and `Put` exist [C]; the answers are new ways in |
+| MA19 | **A town's size shapes its post** | A city answers within hours, has many writers, better counsellors and doctors, and more to say. A village has one voice, answers when it can, and a kindness there counts for more: the same gift is a larger share of its savings | **Changes** whom the player writes to for what. **Noticed by** every reply's time and worth | `TownKinds.Of`: size and people [C] |
+| MA20 | **The land shapes what is asked and offered** | A town on poor land asks for food, seed and lime, and more so after a bad year. A town on rich land offers its surplus cheaply in a good one | **Lets** the world map's land be read in the inbox | `LandQuality.Of`, and the good years of `TownHappenings` [C] |
+| MA21 | **Soil and seed by post** | Send a town your soil readings and your grower's advice: their next good year is likelier, and they remember who helped. Ask a rich-land town for theirs: a season's help to your own field care | **Lets** farming skill be worth something abroad | [Field care](farming-soil.md): soil readings already go by the reports' channel [C]. Only with D'thorga Farming active |
+| MA22 | **A weakened town writes** | A friendly town short of fighters asks for weapons, medicine or a few days' watch. Sent, its days to full strength shorten, and the letter shows by how many. A hostile one, while weak, may ask for quiet: a road to peace by letters, in steps, which the player may walk or not | **Lets** a beaten raid have a second chapter. **Never changes a raid**: goodwill moves as the game's own does | `TownLosses`: felt, and days to full [C] |
+| MA23 | **A radar report by mail** | A new piece, sized by what it carries: the last days of your radar's tracks, sent to a town or to another home. A town learns of flights and raiders near it | **Lets** radar be something to give. **Noticed by** the town's faction; and by a home with no radar, which gains the picture, as old as the post was slow | `RadarTracks` (15 days) [C]. Boats' contacts once the marine radar is built [S] |
+| MA24 | **Reports back** | A trusted town with a radar sends its own: marks on your world map beyond your reach, each with its age, fading as they go stale | **Lets** friendship widen what the player can see | MA14; the world map kit's marks (`KitGlobe`) [C] |
+| MA25 | **The flight that did not come** | The Thursday shuttle is missed. Days later a letter says why: shot down in the crossfire, and a plea for medicine; or only a storm | **Lets** the player piece it together from the mail as well as the air | The sky's routines and crossfire [C]; LR13 |
+| MA26 | **Jamming reaches the mail** | A piece whose place in the band lies under a jammer, on a hop the jammer covers, is slowed by repeats or spoilt. The route line on the map breaks at that hop, with the jammer's mark. The mail goes another way where it has one | **Stops** jamming without thought. **Noticed by** every route drawn on the map | `RadioJamming.Jammed` with `BandPlaces` [C, S]; today only satellite mail is checked. **Waits for slice 20** for aimed jammers |
+| MA27 | **Our own mail passes our own jammers** | With the protected gap fitted, the mail's own places in the band stay clear, and the route line says so | **Lets** a colony jam and still write | JAM5, as the owner answered it: set up by the station's computers. **Waits for slice 20** |
+| MA28 | **Friends drowned out write to say so** | A faction whose towns our jammers have drowned for hours writes. Replies: **We will stop** (a promise, and it is checked), **This is whom we jam, and why** (by the best talker), **Take this place in the band** (with the gap) | **Noticed by** allies, in their own words | `GameComponent_PhobosJammedAllies` [C]; MA13 |
+| MA29 | **Overheard** | A station in reach of two towns' plain mail, on a band it listens to, catches some of it: prices, a quarrel coming, a raid already on its way. Reading it is free; acting on it in a way they notice costs goodwill, as opening a letter gone astray does now | **Lets** listening be worth building for. **Stops** nothing. **Noticed by** the towns, if the player shows what they know | The mirror of enemies who read our plain reports ([radio mail, slice 6](radio-mail.md#slice-6-as-built)). An open card; [risk](#risk-and-settings) moderate, with a setting |
+| MA30 | **A fix, written down** | When direction finding fixes a sender, a note is written at that moment: where, on what band, how sure. It can be sent on to a friend whose town is near it | **Lets** a fix outlast the evening | Fixes are never saved [S], so the note is made when the fix is |
+| MA31 | **Our words over their station** | Over-printing a station is listed in Sent as a piece like any other: what was said, over whom, for how long, and who heard | **Lets** it be looked back on | JAM10. **Waits for slice 20** |
+| MA32 | **A pass over us** | A town the planner lists as wanting a satellite writes: put one over us, and we will hold your mail and pay toward the launch. Launched, a new blue line joins the map | **Lets** a launch be asked for by someone | `SatelliteNeeds` lists towns [C]; [the satellite planner](satellite-planner.md) |
+| MA33 | **The weather chart, and neighbours' readings** | The chart comes by HF to anything that can receive. Towns upwind send their readings; ours go to those downwind, and a frost warning sent on may save a poor town's crop, which is a good year they remember | **Lets** a forecast come from afar, and be given | ML24 of [radio mail](radio-mail.md#the-rows), no longer blocked; WX6 and WX8 of [the weather station](weather-station.md#the-instruments) |
+| MA34 | **A signal report by mail** | A town's operator writes how you sound there: strong at noon, gone by dusk, and what would help: "Try the lower band after dark. A taller mast at your end would do more than power." Every word of it comes from the real link | **Lets** a player learn the radio from a friend, not a table. **Noticed by** nothing else: it is advice | The link budget's own figures and its limiting direction; the outlook already written for rare stations ([radio menus made clear](radio-menus-clear.md)) |
+| MA35 | **Letters during a pass** | A home in orbit reaches the towns below only while it passes. A note says when the next pass is, and a piece for a town waits for it, shown in Under way | **Changes** when to write to whom from orbit | `SpacePath.InView` and the link budget's space path [S] |
+| MA36 | **Listeners write in** | Once the station is on the air: fan mail, a request for a song, a dedication to someone dear at another home. The answer goes out on the air, and its result is the audience, as a figure | **Lets** the mail and the station feed each other | **Waits for "On the air"**, slice 3 of [the region's order](living-region.md#an-order-of-slices). The station's record says those who cannot ring in write instead |
+| MA37 | **The mail feeds the news** | What the week's letters brought is what the evening news has to read out. Answering mail gives the station something to say | **Noticed by** every listener | LR20. **Waits for "The world listens"** |
+| MA38 | **A fate, and a call for help, by mail** | A town hurt, silent or mending tells of it, and what it needs. A flight in trouble that no voice link reaches is told of by the town it was bound for. Towns at war write from both sides, and do not agree | **Lets** the player come, or not. **Never** names a storyteller or changes what it chose | LR10, LR14; `FactionWars` and `StoryMercy` [C]. **Waits for the storyteller's beats** |
+| MA39 | **A conquered town writes in code** | The voice you knew, under new owners, writes with the code book you share, or in plain words that say less than they mean. A conqueror's jammer over the town cuts it off | **Lets** an old friendship outlast a conquest | The whispers at night are built; **conquerors who jam are not**, and this waits for them |
+
+### D. Sent, and other folders
+
+| Row | What | How it plays | What it answers | Leans on, waits for |
+| --- | --- | --- | --- | --- |
+| MA40 | **Sent** | A folder beside the others. Each piece: to whom, what kind, when it went, by which way, when it arrived, the answer it got, and what came of it. Its state reads at a glance: under way, arrived, answered, came to nothing, lost | **Lets** the player look back over what they did [O] | A small record kept when a piece is let go, where today it is forgotten [C]. Under way stays the live view |
+| MA41 | **Threads** | A letter that answers ours says "In answer to yours of 5 Dec", and a click shows it. A sent piece shows the answer the same way. The list marks both with a small arrow | **Lets** a conversation be followed | MA8's number on the piece |
+| MA42 | **Send again, and call back** | From Sent: the same piece to the same place once more; or, while it is still under way, call it back as now | **Lets** Sent be a place of work | `SatelliteMail.Send` and the calling back that exist [C] |
+| MA43 | **Asked of us** | A folder, or a filter, for letters with a day they must be answered by: a town's request, a person who would join, a sick child, a home in need, a promise of ours. Days left on each, soonest first | **Stops** a deadline passing unseen | The world's letters already carry their days [C]; a filter may be enough |
+| MA44 | **Room for it all** | Sent counts toward the letters kept (1,000 as set), as a record far smaller than a letter. Finished and read pieces go first; a promise still open never goes | **Stops** saves growing | `MailboxRule.ToLetGo` [C] |
+
+### E. More kinds
+
+Suggestions, for the owner to pick from [A]. Each has an answer that does something.
+
+| Row | Kind | Between | How it plays | Leans on |
+| --- | --- | --- | --- | --- |
+| MA45 | **A game by mail** | Two people at different homes, or one of ours and a far friend | A board game, a move a letter. Each move is a little recreation and a little liking; a game takes a season. The paper shows the board as it stands | Pen pals' correspondence; no board of ours exists yet |
+| MA46 | **A request for a person** | Our homes | "We need a doctor here until the fever passes." Yes forms the caravan; the person's own feelings about going are in the answer | A home's report |
+| MA47 | **News of a life** | Our homes; a far friend's town | A birth, a wedding, a death, told to those dear by a letter in the writer's own hand. Those who hear it this way are glad of the birth together, and grieve with company | Who is dear to whom (`RoadLetters.Kin`) [C]. The game's own thoughts at a death are not changed |
+| MA48 | **An apprentice** | A town and us | A city offers to teach one of ours a trade for a season; or a village asks to send a youngster to learn here. Skill for the one, goodwill for the other, letters home meanwhile | A town's size (MA19); people away, as the road letters have them |
+| MA49 | **A referral the other way** | A town's doctor to ours | Their readings, our advice. Our doctor learns; their patient's fate comes back in a letter | A patient's readings, turned round |
+| MA50 | **An exchange of prisoners** | A town whose raid was beaten | They ask for theirs back: for silver, for goodwill, or for one of ours they hold | `RaidHomes`, `TownLosses` [C]. Never a raid changed |
+| MA51 | **The market circular** | A town, on request | Once a week, the best prices among the towns it trades with. A standing order of the Ask page | Prices, and Compare |
+| MA52 | **Machines that write** | Our own kit | A radar's day ("14 contacts, 2 unknown"), a jammer's week (hours on, who was drowned, who wrote), a satellite's health, a far outpost's power. Data on paper: a small graph, not prose | The kit's graphs; a quiet folder of its own, so they never crowd the inbox |
+| MA53 | **What is coming** | Our homes | A list sent ahead of a caravan or a drop. The home that expects it is not worried by the wait, and "arrived" closes the thread | A promise (MA13), kept by arriving |
+| MA54 | **A round letter** | All our homes | One letter that goes from home to home, each adding a line, and comes back whole. A small thing, and a picture of the colony in its own words | Letters between homes |
+| MA55 | **A notice** | A town, to all in reach | Somebody is missing; something was lost on the road; somebody is wanted. Finding them is a dispatch or a drive | [Dispatches](faction-dispatches.md) |
+| MA56 | **An invitation** | A town | A wedding, a funeral of someone we wrote to, a fair. As the feast letter is now, with a promise to come | The feast letter [C]; MA13 |
+| MA57 | **Work offered by post** | A town | A haul or a build, with its terms, as a letter with Yes and No | [Vehicle contracts](vehicle-contracts.md) |
+
+### F. Pictures of how things relate
+
+| Row | What | How it looks and plays | What it answers | Leans on |
+| --- | --- | --- | --- | --- |
+| MA58 | **A Ties tab, with two views** [O] | A seventh tab of Mail and data, with a switch: On the map, As a ring. Both show the same ties, and a click in one finds it in the other | **Lets** the player see at a glance who is tied to whom [O] | MA11; the correspondences; favours; goodwill |
+| MA59 | **Ties on the world map** | The mail's own map, with a line for every tie, not for every letter. Its width is how close; its colour is its kind: family, a friend by letter, a sweetheart, a frenemy, a counsellor, a doctor, a partner in research, a trusted town, a favour owed, a quarrel. A line brightens while a letter is on its way along it. Click a place: its ties fan out and the rest dim | **Changes** the map from "what is moving" to "what holds" | `MailMap` with its own legend, as the calls window uses it [C] |
+| MA60 | **Ties as a ring** | People stand round a ring, grouped by home and by town, each a small portrait. Lines cross the ring between those who write. Hover over one person: their lines stay and the rest fade. Thick lines are old friendships; a new one is a thread | **Lets** people be seen, where the map shows places | A new piece for the UI kit; the correspondences |
+| MA61 | **A tie's story** | Click any line: a strip of time for that pair, a mark for every letter each way, and under each what came of it. A meter shows the stage they have reached, and what the next would give | **Lets** "over time" be seen [O] | The kit's time strip and segment meter [C]; MA11 |
+| MA62 | **Play the seasons back** | A slider under either view. Drag it: ties form, thicken, fade and break, season by season | **Lets** the colony's history be watched | Results and letters carry their dates |
+| MA63 | **A letter's journey** | "How it came", drawn: a strip of hops in each way's colour, the hours on each, where it waited for a pass or an opening, and where it was jammed | **Lets** the route be read without words | The route line that is text today [C] |
+| MA64 | **A town's sheet** | One card for a town: its size and people, its land, its radios (lit, dark, or down until a day), its savings as a bar toward the next set, its fighters, its standing with us (goodwill, favours, trust), what it has and lacks, and its years as a strip. Opened from "Show", from the map, from a line | **Lets** everything known of a town be in one place | All of it exists apart [C]: the town's pane line, `TownYearsView`, the price list |
+| MA65 | **What our mail did this season** | A picture in two columns joined by bands: on the left what was sent, by kind; on the right what came of it: mood-days, goodwill, favours, skill learnt, silver, days of repair saved. Band width is how much. A season, a year, or all | **Lets** the whole be measured, not only each letter [O] | MA11 added up; [the history graphs](history-views.md#the-rows) for the same figures over time |
+| MA66 | **Shared pieces for the kit** | The map's pan, zoom and legend, the ring, and the banded picture become pieces of the UI kit, so the calls window, the mail and anything later draw them one way | **Lets** the next such screen cost little | [The UI kit](ui-kit-2026-12-06.md); the code-guard rule on copies |
+| MA67 | **Marks for kinds of result** | A small mark for each kind of result (a mood, goodwill, a favour, liking, silver, a mended radio), drawn in code from the kit's shapes | **Lets** a line of results be read at a glance | No paid art [A] |
+| MA68 | **Nothing is hidden** | A tie that cannot be shown yet (a friend not heard from, a town not yet known) is drawn faint with why, not left out | The shared rule: what is possible stays in view | The reason each tie already knows |
+
+## Starting figures
+
+All [A], for the owner to revise; none is tested.
+
+| Figure | Start | Why |
+| --- | --- | --- |
+| A promise made: mood at the home or town it is read to | +2 for as long as it is open, 10 days at most | A small hope, smaller than the letter itself |
+| A promise kept | +5 for 5 days, and closeness | Worth more than not promising |
+| A promise broken | -4 for 5 days, and trust falls by a stage's worth of letters | It must cost more than it gave, or every reply would promise |
+| Trust with a town: stages | Known, familiar, trusted, close; about 4, 10, 20 and 35 answered exchanges | A season or two of ordinary writing reaches "trusted" |
+| Trust fading | A stage in 60 days of silence | Slow; worked out when read, never ticked |
+| A village against a city: what the same gift is worth | In proportion to people, within one half to twice | A kindness counts for more where there are fewer |
+| Sent records kept | Within the letters kept (1,000); a record is about a third the size of a letter | No new limit to learn |
+| People on the ring | 60, the closest tied first; the rest as "others at X" | So it reads, and draws quickly |
+| Lines on the map view | 200, the strongest first | The same |
+
+## Risk and settings
+
+**Three settings would be new, all the agent's proposals** [A]. None exists yet, so none is to report as added.
+
+| Behaviour | What can be lost | Grade | Setting, and its start |
+| --- | --- | --- | --- |
+| Promises (MA13) | Mood for some days, and trust with a place. Seen coming: the promise shows its days left | Low | "Promises by mail can be broken": on |
+| Jamming reaches the mail (MA26) | A letter late, or spoilt as mail already can be. Seen coming: the route shows the jammed hop before sending | Low | "Jammers slow and spoil mail": on |
+| Overheard mail (MA29) | Goodwill, only when the player acts on what was heard, and is told so first | Moderate | "Stations overhear others' mail": on |
+| Everything else | Nothing of the player's | None | No setting. The existing "How busy the mail is" paces every letter the world writes by itself |
+
+## Cost
+
+**Nothing here runs each tick or each frame while the window is shut** [A]. Not measured: nothing is built.
+
+| Part | What it touches | When | What is saved |
+| --- | --- | --- | --- |
+| Results (MA11, MA12) | One small entry added to one letter | When something happens: an arrival, a promise's day, a town's daily pass that already runs | An entry is a kind, an amount, a name or place and a tick: a short line. A few a letter |
+| The reply sheet (MA8 to MA10) | The open letter's kind, and the rules behind its replies | When Answer is pressed | Nothing |
+| Promises (MA13) | A list of open promises, a few at most | When something arrives; and once a day for days that passed | A short line each, gone when settled |
+| Trust (MA14, MA15) | One pair's entry | When a letter is answered; fading is worked out from the last tick when read | A line a pair, as correspondences are |
+| Towns' true letters (MA17 to MA22) | What the towns' daily pass already found | In that pass; no new walk over the world | Nothing new |
+| Radar by mail (MA23, MA24) | One map's tracks, once, when the piece is made; marks on the globe while they last | On sending and on arrival | The marks, until stale |
+| Jamming and the mail (MA26, MA27) | The hops of one route against the jammers that are on | When a route is worked out, as it is today, and when a jammer is switched | Nothing |
+| Overheard (MA29) | The pieces passing between two towns in reach | On the towns' own posting, which already runs; never a search for them | A letter, as any |
+| Sent (MA40 to MA44) | One record a piece | When a piece is let go | About a third of a letter each [A, an estimate]; inside the same limit |
+| The Ties views (MA58 to MA62) | Every pair and place with a tie, up to the caps above | Laid out when the tab opens and when a tie changes; drawn only while open | Nothing: it is drawn from what is kept already |
+| The season's tally (MA65) | Every result in the span | When opened, and kept until a new result | Nothing |
+
+**To measure, when built** (the radio's rule): a recording with the Ties tab open on the owner's colony, and one with it shut, before and after; and the save's size with a full Sent folder.
+
+## An order of slices
+
+The agent's order [A], for the owner to revise. Each slice is whole by itself and waits for the owner's word.
+
+| Slice | Rows | Why here |
+| --- | --- | --- |
+| **0. The faults** | MA1 to MA7 | Small, and seen in every news letter. On the owner's word alone |
+| **1. Results, and Sent** | MA11, MA12, MA40 to MA44, MA67 | Everything after shows through these. Today's results (goodwill, moods, favours) become entries at once, so the first slice already makes the invisible visible |
+| **2. The reply sheet** | MA8 to MA10, MA16, and the first replies of the table | Answer answers |
+| **3. Promises and trust** | MA13 to MA15 | What makes a reply matter over time |
+| **4. Towns that write truly, and answers that change them** | MA17 to MA22 | The living region reaches the inbox |
+| **5. The Ties tab** | MA58 to MA66, MA68; the map view first, then the ring | By now there are ties and results worth drawing |
+| **6. Radar and weather by mail** | MA23 to MA25, MA32 to MA35 | Each a small kind of its own |
+| **7. Jamming and the mail** | MA26 to MA31 | **After the jammers' slice 20** |
+| **8. More kinds** | MA45 to MA57, a few at a time | On the owner's picks |
+| **Waiting on other work** | MA36, MA37 (the station on the air); MA38 (the storyteller's beats); MA39 (conquerors who jam) | Each says what it waits for |
+
+## What a next game would need
+
+The shared rule asks what cannot be generic yet. **Results, promises, trust between places, the Sent record, and the ring and banded pictures hold nothing of RimWorld**: they belong in D'thorga Framework's core as written, and the pictures in its UI kit. A next game would bring its own mail, its own kinds of result and its own places. The replies by kind, and every row of part C, are this game's.
+
+## Relays
+
+Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.md#relays)): every reply, radar report and overheard piece travels as mail does now, through the holders and relays the ground has, and a signal report (MA34) names a relay where one is the first answer to a weak link. **It asks nothing new of them.** MA26 marks a jammed hop on a route that may pass through a relay, which is a way of drawing them, not a change to them.
+
+## Limits and unknowns
+
+- **Nothing here is built, tested in game or measured.**
+- **MA4's cause is not found**, and **MA6 was told to this session, not read by it.**
+- **That the heading scrolls by the mouse wheel is inferred** from the code, not seen.
+- **Whether the logbook's cards pass through this inbox was not checked.**
+- **A place as one end of a correspondence is new**; `Correspondences` was read only as far as its public calls.
+- **Word of a raid from a trusted town (MA14) needs a look at how the radar's warning holds a raid** before it is firm: the letter must come after the storyteller's choice and before the raid, and the mail is slow.
+- **How other mods in the owner's list change towns** (RimPacts, Custom Base Framework) was not read again for this record. A row that changes a town's savings or radios goes through the calls [a living region](living-region.md#rules-it-must-keep) names, so they are told.
+- **No source on real correspondence, signal reports or games by post was read.** That such things exist in amateur radio and in chess is from the agent's memory, with no citation.
+
+## Links with other records
+
+- **[Radio mail](radio-mail.md#the-rows)**: the inbox, its kinds and its map. ML4, "Answer, and do it", is what part B finishes; ML24 is what MA33 takes up.
+- **[Care, friends and frenemies by mail](radio-care-mail.md#b-the-shared-correspondence-step-2-built-first)**: the shared correspondence that trust is built on, and the way the mail was opened to other modders.
+- **[A living region](living-region.md#the-rows)** and **[Location Matters: what we learn](location-matters-lessons.md#the-rows)**: towns that change, their losses, their land and their sizes.
+- **[The radio station for music and talk](radio-broadcast-station.md#an-order-of-slices)**: listeners who write in.
+- **[Radio jammers](radio-jammers.md)** and **[electronic warfare](electronic-warfare.md)**: what drowns the mail, and what finds a sender. The jammers' record is held by another session; this one links to it and changes nothing in it.
+- **[Radar on the move](radar-on-the-move.md)** and **[radar and air defence](radar-and-air-defence.md)**: what a radar report carries.
+- **[Radio from a home in orbit](radio-from-orbit.md#the-rows)**: passes, and the space path.
+- **[The weather station](weather-station.md#the-instruments)** and **[the satellite planner](satellite-planner.md)**: the chart, neighbours' readings, and a town that asks for a pass.
+- **[How things changed](history-views.md#the-rows)**: the graphs the season's tally sits beside.
+- **[The UI kit](ui-kit-2026-12-06.md)** and **[frameworks to gather](frameworks-to-gather-2026-12-06.md)**: where the shared pictures go.
+- **[Help by radio and favours](radio-help-and-favours.md)**, **[dispatches](faction-dispatches.md)**, **[parachute airdrops](airdrop.md)**, **[field care](farming-soil.md)**, **[vehicle contracts](vehicle-contracts.md)**, **[the logbook and cards](radio-logbook-qsl-sstv-morse.md)**, **[radio menus made clear](radio-menus-clear.md)**: what the replies and new kinds call on.
+
+## Who chose what
+
+- **[O]** The six requests; research and record only; the faults recorded and not fixed; "kind of town and where" in the brackets; an answer may reach everything, promises too; both pictures in one tab, with no mock-up first; that work about to be built be taken into account, by asking the other sessions.
+- **[A]** Every row, name, figure, grade and default; a result kept as data as the centre; the order of slices; which rows wait for what.
+- **[S]** What the other sessions are building and have built since this session's code was read.
+
+## Sources
+
+No source outside the game and our own code was read for this record.
+
+- **[G] The game's files** (Ludeon Studios, RimWorld 1.7), read on 7 Dec 2026 in the owner's installation: the settlement trader kinds `Base_Outlander_Standard`, `Base_Neolithic_Standard` and `Base_Empire_Standard` have no label, and factions name them as their towns' traders. The colouring of time spans by the text resolver was read in the game's code by a search of this session, not by the writer.
+- **[C] Our code**, read on 7 Dec 2026: `TownNews`, `TownLossNews`, `MailPaper`, `Window_RadioMail` (Write and Inbox), `PhobosMailDefs`, `PhobosMessage`, `PhobosMail`, `SatelliteMail`, `WorldPost`, `WorldLetters`, `HomeDataWorkers`, `RadioMail`, `Correspondences`, `TownKinds`, `LandQuality`, `TownRadios`, `TownHappenings`, `TownSavings`, `TownLosses`, `RadarTracks`, `RadioJamming`, `MailMap` and the UI kit, where this record names them.
+- **[S] The owner's other sessions**, by message on 7 Dec 2026, and the living-world handoff of that day.

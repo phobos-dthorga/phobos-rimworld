@@ -249,6 +249,10 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by mail that answers back** ([its Relays section](radio-mail-answers.md#relays), designed 7 Dec 2026, not built): replies, radar
+reports and overheard mail travel through the holders and relays as mail does now, and a signal report by mail names a relay where one
+is the first answer to a weak link. It needs nothing new of them.
+
 **Not carried by relays yet: a weakened town heard on the radio** ([Location Matters, LM5](location-matters-lessons.md#the-rows), built in Radio
 0.253.0): the colony hears the town's own radio only from its stations directly, as overheard raiders are. A relay that carried it is a later step.
 

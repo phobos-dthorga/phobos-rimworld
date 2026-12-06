@@ -666,6 +666,7 @@ Framework 0.471.0 and Radio 0.227.0, 5 Dec 2026; test rows 1910 to 1912. **Not y
 
 ## Links with other records
 
+- **[Mail that answers back](radio-mail-answers.md#b-answer-becomes-a-reply)** (7 Dec 2026, design only): trust between this home and a town's voice, and between two of our homes, would be built on the shared correspondence here, with a place as one end (MA14, MA15); and a picture of who writes to whom (MA58 to MA62).
 - **[Radio mail](radio-mail.md)**: the inbox, the mail's roads and the lists this builds on. Its section on lists holds step 1 as built.
 - **[A radio station for music and talk](radio-broadcast-station.md)**: tapes, the archive, wear and copies (BR25 to BR27, BR30, BR31) are built here first, in the Framework, for the station to use.
 - **[A laptop, a pocket terminal and a phone](radio-pocket-computers.md)** (design only): a screen for video by data alone (CL20).
