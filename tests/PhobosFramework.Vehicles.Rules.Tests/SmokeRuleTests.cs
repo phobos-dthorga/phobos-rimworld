@@ -6,6 +6,17 @@ namespace Phobos.Framework.Vehicles.Rules.Tests;
 public class SmokeRuleTests
 {
     [Fact]
+    public void AScreenHidesNearWhereItLandedForAMinute()
+    {
+        Assert.True(SmokeRule.Screens(0, 0));
+        Assert.True(SmokeRule.Screens(SmokeRule.ScreenRadiusCells, SmokeRule.ScreenTicks - 1));
+        Assert.False(SmokeRule.Screens(SmokeRule.ScreenRadiusCells + 0.1, 10));
+        Assert.False(SmokeRule.Screens(1, SmokeRule.ScreenTicks));
+        // A screen from a tick yet to come (an older game's, after a load) hides nothing.
+        Assert.False(SmokeRule.Screens(1, -1));
+    }
+
+    [Fact]
     public void ThePlayersTruckPopsWhenHitUnderThreatWithItsSwitchOn()
     {
         Assert.True(SmokeRule.PopsWhenHit(players: true, switchOn: true, threat: true, ticksSinceLastPop: 100000, otherPoppedThisVisit: false));

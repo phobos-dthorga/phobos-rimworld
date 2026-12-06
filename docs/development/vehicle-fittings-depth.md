@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966). FDP10 to FDP14 are not built yet; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), and FDP10 (Framework 0.489.0, test row 1967). FDP11 to FDP14 are not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -161,7 +161,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | **Built**, Framework 0.487.0, Medical 0.48.0, row 1965 |
 | FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | **Waits for a card** (`vehicle-weather-kit`): see "FDP8 waits" |
 | FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | **Built**, Framework 0.488.0, row 1966 |
-| FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | — |
+| FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | **Built**, Framework 0.489.0, row 1967 |
 | FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | — |
 | FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | — |
 | FDP13 | **Extra fuel weighs what it holds** | The fuel model | — |
@@ -308,3 +308,22 @@ D'thorga Framework 0.488.0; test row 1966. Not yet tested in game.
 - **Not saved** [A: agent's choice]: the aim is an order of the moment; a loaded game shines ahead. The light itself (on, off, by
   night) is unchanged and still decided by the switch and the generator.
 - **Cost**: unchanged while it shines ahead; aimed, one distance and a crew look per placement (every few ticks while lit).
+
+## FDP10 as built (slice 30, 6 Dec 2026)
+
+D'thorga Framework 0.489.0; test row 1967. Not yet tested in game.
+
+- **What was there**: the game's smoke, and Vehicle Framework's turrets, treat all smoke alike: a turret's shot through any smoke has 0.7
+  of its chance [observed: Vehicle Framework 1.7's `TurretShotReport.HitReportFor`], whatever its sight. An aircraft's night sight and
+  radar give back its aim in the dark and the weather (`AvionicsAimRule`), with no thought of smoke.
+- **Now**: a smoke discharger's grenade leaves a screen (`SmokeScreens`) that also blinds heat sights and radar: for a minute, within 5
+  cells of where it landed (`SmokeRule.Screens`, both [A]), an aircraft's weapon aiming at a target inside it gets nothing back from its
+  night sight in the dark or its radar in bad weather. By day in clear weather nothing changes: the eye was already spoiled by the smoke.
+- **Ordinary smoke** (a fire's, a smoke grenade thrown by hand) is left as it is [A: agent's choice]: making heat sights see through it
+  would weaken every smoke the player already relies on, a balance change nobody asked for.
+- **Without Combat Extended** the screen needs the game's smoke still standing at the target's cell; with it, where the smoke is Combat
+  Extended's own, the screen's place and minute stand for the cloud.
+- **Any faction's**, both ways: a raider's truck popping smoke hides from the player's aircraft, and the player's from a raider's.
+- **Words**: the discharger's description already says it hides the truck "from enemy aim", still true; no text changed.
+- **Cost**: nothing while no screen stands; while one does, a distance per screen when an aircraft weapon works out its aim (once a
+  second per weapon). perf recording owed, before and after.

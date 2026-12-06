@@ -24,6 +24,26 @@ public static class SmokeRule
         if (!threat || ticksSinceLastPop < PopGapTicks) return false;
         return players ? switchOn : !otherPoppedThisVisit;
     }
+
+    /// <summary>
+    /// How far from where a discharger's grenade lands its screen hides a target from heat sights and radar, in cells (slice 30 of the 6 Dec
+    /// 2026 round, FDP10): 5 [A], a little past the game's smoke cloud, which spreads from where it bursts.
+    /// </summary>
+    public const double ScreenRadiusCells = 5;
+
+    /// <summary>
+    /// How long a discharger's screen hides from heat sights and radar, in ticks: 60 seconds [A]. Real vehicle screening grenades (red
+    /// phosphorus, or loads that block the infrared) hang for one to three minutes in still air; a minute keeps a screen a moment's cover.
+    /// </summary>
+    public const int ScreenTicks = 3600;
+
+    /// <summary>
+    /// Whether a discharger's screen hides a target <paramref name="distanceCells"/> from where its grenade landed,
+    /// <paramref name="ticksSinceFired"/> after it fired (FDP10). Ordinary smoke blinds only the eye; a discharger's screening load also
+    /// blinds heat sights and, in part, radar, which is what this answers for.
+    /// </summary>
+    public static bool Screens(double distanceCells, int ticksSinceFired) =>
+        ticksSinceFired >= 0 && ticksSinceFired < ScreenTicks && distanceCells <= ScreenRadiusCells;
 }
 
 /// <summary>

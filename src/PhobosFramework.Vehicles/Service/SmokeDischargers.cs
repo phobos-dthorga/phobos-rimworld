@@ -80,6 +80,8 @@ public static class SmokeDischargers
             turret.SetTarget(new LocalTargetInfo(at.ToIntVec3()));
             turret.PushTurretToQueue();
             turret.ResetPrefireTimer();
+            // Slice 30 of the 6 Dec 2026 round (FDP10): its screen blinds heat sights and radar too, where it lands.
+            if (vehicle.Map is { } map) SmokeScreens.Fired(map, at.ToIntVec3());
             fired++;
         }
         return fired;

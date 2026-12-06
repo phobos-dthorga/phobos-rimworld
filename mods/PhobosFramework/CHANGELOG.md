@@ -77,6 +77,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.489.0] - 2026-12-06 - Draft
+
+A smoke discharger's screen hides from night sights and radar too. Not yet tested in game (row 1967). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP10).
+
+### Changed
+
+- **Smoke screens hide from night sights and radar** (FDP10, slice 30 of the 6 Dec 2026 round): for a minute after a truck's smoke dischargers fire, an aircraft aiming at anything within 5 cells of where the smoke landed gets no help from its night sight in the dark or its radar in bad weather. Any faction's trucks. Other smoke works as before.
+
+### For modders
+
+- **SmokeScreens** (where dischargers screened) and **SmokeRule.Screens**, with tests.
+
 ## [0.488.0] - 2026-12-06 - Draft
 
 The searchlight can be turned onto a spot or a person. Not yet tested in game (row 1966). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP9).

@@ -142,8 +142,18 @@ public static class TurretPace
                 : SightState.Out;
             bool dark = vehicle.Map.skyManager.CurSkyGlow < air.aimDarkBelowGlow;
             bool weather = When_PoorVisibility.Poor(vehicle);
-            double aim = AvionicsAimRule.Factor(aircraftSight, dark, weather, AirCombat.Works(vehicle, AirCombat.NightSightQuantity),
-                RadarForTarget(vehicle, turret), air.aimBasicSight, air.aimNoSight, air.aimBlind, air.radarGivesBack);
+            bool nightSight = AirCombat.Works(vehicle, AirCombat.NightSightQuantity);
+            bool radar = RadarForTarget(vehicle, turret);
+            // Slice 30 of the 6 Dec 2026 round (FDP10): a target in a discharger's screen is hidden from the night sight and the radar too.
+            if ((dark && nightSight || weather && radar) && turret.targetInfo.IsValid && SmokeScreens.Hides(vehicle.Map, turret.targetInfo.Cell))
+            {
+                if (Seen.Wants("vehicles.smoke-screen-hides", vehicle))
+                    Seen.Note("vehicles.smoke-screen-hides", vehicle, turret.key, dark ? "night sight" : "radar");
+                nightSight = false;
+                radar = false;
+            }
+            double aim = AvionicsAimRule.Factor(aircraftSight, dark, weather, nightSight, radar, air.aimBasicSight, air.aimNoSight, air.aimBlind,
+                air.radarGivesBack);
             pace.accuracy *= (float)aim;
             if (aim < 1 && Seen.Wants("aircraft.avionics-aim", vehicle, aircraftSight.ToString()))
                 Seen.Note("aircraft.avionics-aim", vehicle, turret.key + (dark ? " dark" : "") + (weather ? " weather" : ""), aircraftSight.ToString(),

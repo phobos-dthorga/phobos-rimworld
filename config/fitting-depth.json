@@ -534,7 +534,7 @@
     },
     "Phobos_DrillRig_UpgradeTree/PhobosSmokeDischargers": {
       "depth": "partial",
-      "note": "the game's smoke launcher; smoke never hides from radar or heat sights (FDP10)",
+      "note": "the game's smoke launcher; its screen also hides from night sights and radar, for a minute (FDP10, slice 30)",
       "code": "src/PhobosFramework.Vehicles/Service/SmokeDischargers.cs"
     },
     "Phobos_DrillRig_UpgradeTree/PhobosSuppressionCrew": {
@@ -662,7 +662,7 @@
     },
     "Phobos_GeneratorSet_UpgradeTree/PhobosSmokeDischargers": {
       "depth": "partial",
-      "note": "the game's smoke launcher; smoke never hides from radar or heat sights (FDP10)",
+      "note": "the game's smoke launcher; its screen also hides from night sights and radar, for a minute (FDP10, slice 30)",
       "code": "src/PhobosFramework.Vehicles/Service/SmokeDischargers.cs"
     },
     "Phobos_GeneratorSet_UpgradeTree/PhobosSuppressionCrew": {
@@ -740,7 +740,7 @@
     },
     "Phobos_SurveyTruck_UpgradeTree/PhobosSmokeDischargers": {
       "depth": "partial",
-      "note": "the game's smoke launcher; smoke never hides from radar or heat sights (FDP10)",
+      "note": "the game's smoke launcher; its screen also hides from night sights and radar, for a minute (FDP10, slice 30)",
       "code": "src/PhobosFramework.Vehicles/Service/SmokeDischargers.cs"
     },
     "Phobos_SurveyTruck_UpgradeTree/PhobosSuppressionCrew": {
@@ -831,7 +831,7 @@
     },
     "Phobos_Tanker_UpgradeTree/PhobosSmokeDischargers": {
       "depth": "partial",
-      "note": "the game's smoke launcher; smoke never hides from radar or heat sights (FDP10)",
+      "note": "the game's smoke launcher; its screen also hides from night sights and radar, for a minute (FDP10, slice 30)",
       "code": "src/PhobosFramework.Vehicles/Service/SmokeDischargers.cs"
     },
     "Phobos_Tanker_UpgradeTree/PhobosSuppressionCrew": {
@@ -913,7 +913,7 @@
     },
     "Phobos_Tipper_UpgradeTree/PhobosSmokeDischargers": {
       "depth": "partial",
-      "note": "the game's smoke launcher; smoke never hides from radar or heat sights (FDP10)",
+      "note": "the game's smoke launcher; its screen also hides from night sights and radar, for a minute (FDP10, slice 30)",
       "code": "src/PhobosFramework.Vehicles/Service/SmokeDischargers.cs"
     },
     "Phobos_Tipper_UpgradeTree/PhobosSuppressionCrew": {
