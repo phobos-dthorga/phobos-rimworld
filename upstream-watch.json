@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-05T22:42:16Z",
+ "checked": "2026-12-06T22:46:28Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -9,7 +9,7 @@
    "link": "https://github.com/CombatExtended-Continued/CombatExtended/commit/592d03d66",
    "member": "ProjectileCE.launcher",
    "mod": "Combat Extended",
-   "ours": "src/PhobosFramework.Vehicles/Service/AirborneEvasion.cs:95",
+   "ours": "src/PhobosFramework.Vehicles/Service/AirborneEvasion.cs:158",
    "repository": "https://github.com/CombatExtended-Continued/CombatExtended",
    "subject": "add core changes from vge patch"
   },
@@ -109,7 +109,7 @@
    "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
    "member": "Utils.RequirementsStringBase",
    "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosRadio/Services/ValleyTelescope.cs:339",
+   "ours": "src/PhobosRadio/Services/ValleyTelescope.cs:342",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "fixes"
   },
@@ -219,7 +219,7 @@
    "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
    "member": "VehicleCaravanPathingHelper.EstimatedTicksToArrive",
    "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Camp/NightDriving.cs:301",
+   "ours": "src/PhobosFramework.Vehicles/Camp/NightDriving.cs:305",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "VF-416: Refactor world pathfinder to waylith jobs."
   },
