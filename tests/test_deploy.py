@@ -114,16 +114,19 @@ class AllModsTests(unittest.TestCase):
             text = load_folders.read_text(encoding='utf-8') if load_folders.exists() else ''
             self.assertNotRegex(text, r'<li[^>]*>\s*(Mods/[^<]*/)?1\.\d\s*</li>', mod + ' has no code but loads a version folder')
 
-    def test_build_runs_dotnet_on_every_project_and_stops_at_the_first_failure(self):
+    def test_build_runs_one_dotnet_build_of_a_solution_inside_the_lock(self):
         calls = []
 
         class Result:
             def __init__(self, code):
                 self.returncode, self.stdout, self.stderr = code, 'out', 'err'
 
+        solutions = []
+
         def run(cmd, **kwargs):
             calls.append(cmd)
-            return Result(1 if len(calls) == 2 else 0)
+            solutions.append(Path(cmd[2]).read_text(encoding='utf-8'))
+            return Result(1)
 
         held = []
 
@@ -135,9 +138,56 @@ class AllModsTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             deploy.build(run=run, log=lambda s: None, locked=locked)
         self.assertEqual(['an install (deploy.py)'], held, 'the build runs inside the repository build lock')
-        self.assertEqual(2, len(calls))
+        self.assertEqual(1, len(calls), 'one dotnet run for every project')
         self.assertEqual(['dotnet', 'build'], calls[0][:2])
-        self.assertTrue(calls[0][2].endswith('.csproj'))
+        self.assertTrue(calls[0][2].endswith('.slnx'))
+        self.assertFalse(Path(calls[0][2]).exists(), 'the solution file is deleted after the run')
+        self.assertEqual(len(deploy.projects()), solutions[0].count('<Project Path='))
+
+    def test_projects_for_takes_the_named_mods_and_everything_they_reference(self):
+        graph = {Path('/r/A/A.csproj'): ('ModA', [Path('/r/F/F.csproj')]),
+                 Path('/r/F/F.csproj'): ('Framework', [Path('/r/L/L.csproj')]),
+                 Path('/r/L/L.csproj'): ('Lib', []),
+                 Path('/r/B/B.csproj'): ('ModB', [Path('/r/F/F.csproj')])}
+        self.assertEqual(['A', 'F', 'L'], [p.stem for p in deploy.projects_for(['ModA'], graph=graph)])
+        self.assertEqual(['L'], [p.stem for p in deploy.projects_for(['Lib'], graph=graph)])
+        self.assertEqual([], deploy.projects_for(['XmlOnly'], graph=graph))
+
+    def test_the_real_framework_brings_only_itself_and_a_mod_brings_the_framework(self):
+        framework = [p.stem for p in deploy.projects_for(['PhobosFramework'])]
+        self.assertIn('PhobosFramework', framework)
+        self.assertTrue(all(stem.startswith('PhobosFramework') for stem in framework), framework)
+        stems = [p.stem for p in deploy.projects_for(['PhobosWaterTap'])]
+        self.assertIn('PhobosFramework', stems)
+        self.assertNotIn('PhobosRadio', stems)
+
+    def test_an_install_skips_the_build_when_nothing_it_needs_is_out_of_date(self):
+        lines = []
+        built = deploy.build(mods=['PhobosWaterTap'], run=lambda *a, **kw: self.fail('built'), log=lines.append,
+                             check=lambda chosen, root: [], locked=lambda *a, **kw: self.fail('locked'))
+        self.assertEqual([], built)
+        self.assertIn('nothing to build', lines[-1])
+
+    def test_an_install_builds_all_it_needs_when_one_project_is_out_of_date(self):
+        class Result:
+            returncode, stdout, stderr = 0, '', ''
+
+        calls = []
+
+        @contextlib.contextmanager
+        def locked(root, purpose, log=None):
+            yield
+
+        built = deploy.build(mods=['PhobosWaterTap'], run=lambda cmd, **kw: calls.append(Path(cmd[2]).read_text(encoding='utf-8'))
+                             or Result(), log=lambda s: None, check=lambda chosen, root: chosen[:1], locked=locked)
+        self.assertEqual(1, len(calls))
+        self.assertEqual(len(built), calls[0].count('<Project Path='))
+        self.assertIn('PhobosFramework.csproj', calls[0])
+
+    def test_out_of_date_reads_the_kits_build_states_and_counts_an_unknown_project(self):
+        states = {'M': [{'project': 'Fresh', 'needsBuild': False}, {'project': 'Old', 'needsBuild': True}]}
+        chosen = [Path('/r/Fresh/Fresh.csproj'), Path('/r/Old/Old.csproj'), Path('/r/New/New.csproj')]
+        self.assertEqual(['Old', 'New'], [p.stem for p in deploy.out_of_date(chosen, states=states)])
 
     def test_all_flag_previews_every_mod_without_a_name(self):
         seen = []
@@ -363,6 +413,37 @@ class ToddsTests(unittest.TestCase):
                                            log=lambda s: None, clock=iter([0.0, 1.5]).__next__)
         self.assertEqual(2, count, 'only PNG files under a Textures path count, not About/Preview.png')
         self.assertEqual([[str(Path('C:/fake/todds.exe')), *deploy.RIMSORT_OPTIMIZED, str(folder)]], calls)
+
+    def test_todds_is_not_run_when_every_picture_has_a_newer_dds(self):
+        with tempfile.TemporaryDirectory() as game:
+            folder = installed_mod_with_textures(game)
+            for png in folder.rglob('*.png'):
+                png.with_suffix('.dds').write_bytes(b'DDS ')
+            self.assertEqual(0, deploy.textures_to_encode(folder))
+            self.assertEqual(0, deploy.encode_textures(folder, Path('todds.exe'), run=lambda *a, **kw: self.fail('called todds'),
+                                                       log=lambda s: None))
+
+    def test_an_install_keeps_the_dds_of_unchanged_pictures_and_copies_it_from_the_backup(self):
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as game, tempfile.TemporaryDirectory() as backups:
+            mod = fake_repo(root)
+            (mod / 'Textures').mkdir()
+            (mod / 'Textures' / 'Same.png').write_bytes(b'same picture')
+            (mod / 'Textures' / 'Changed.png').write_bytes(b'new picture')
+            target = Path(game) / 'Mods' / 'Example'
+            (target / 'Textures').mkdir(parents=True)
+            for name, data in (('Same', b'same picture'), ('Changed', b'old picture')):
+                (target / 'Textures' / f'{name}.png').write_bytes(data)
+                (target / 'Textures' / f'{name}.dds').write_bytes(b'DDS ' + data)
+                os.utime(target / 'Textures' / f'{name}.dds', (1_000_000, 1_000_000))
+            lines = []
+            deploy.deploy('Example', game, apply=True, root=root, backups=backups, running=lambda: False, log=lines.append)
+            self.assertEqual(b'DDS same picture', (target / 'Textures' / 'Same.dds').read_bytes())
+            self.assertFalse((target / 'Textures' / 'Changed.dds').exists(), 'a changed picture is encoded again')
+            self.assertGreater((target / 'Textures' / 'Same.dds').stat().st_mtime, (target / 'Textures' / 'Same.png').stat().st_mtime)
+            self.assertEqual(1, deploy.textures_to_encode(target))
+            backup = next(Path(backups).glob('Example-*'))
+            self.assertTrue((backup / 'Textures' / 'Same.dds').is_file(), 'the backup keeps its own copy')
+            self.assertTrue(any('kept 1 encoded textures' in line for line in lines))
 
     def test_after_todds_the_mip_chains_waylith_would_unpack_are_shortened(self):
         class Result:

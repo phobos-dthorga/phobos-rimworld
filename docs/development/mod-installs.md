@@ -71,7 +71,7 @@ side); a "Before you play" strip.
 | Piece | How |
 | --- | --- |
 | Needs a build | A C# project's own files, its `Compile Include` files from elsewhere and the root build files, newer than the assembly it built (`config/installs.json` `build`). Referenced projects are not counted: their changes need not rebuild it |
-| Build | `scripts/deploy.py --build-only`: every project, nothing copied, so it runs while the game does |
+| Build | `scripts/deploy.py --build-only`: every project in one dotnet run, nothing copied, so it runs while the game does. An install builds only the named mods' projects and those they reference, and nothing when they are up to date |
 | Files | Every file installing would add, change or remove, by kind; `.dds` and `TestRows.tsv` exist only in installs and are left out (`installOnly`) |
 | Settings | `scripts/mod-settings.py changes --since <installed commit> --json`, with each setting's mod (from its project's `ModFolder`) and, where found, the label the settings window shows (`Prefix_Setting<Name>` beside the saved key `Prefix_<Name>`) |
 | Look out for | Test rows still waiting whose named version of the mod lies after the installed one and no later than the repository's |

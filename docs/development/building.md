@@ -97,7 +97,7 @@ What the table cannot read from the files, kept by hand:
 - **The medical projects reference D'thorga Framework with `ProjectReference ... Private="false"`**, so building one builds the
   framework first and the framework's DLL ships only in its own mod.
 - **Build before deploying**: `deploy.py` copies whatever is in the mod folder and says "no assembly built" when a DLL is missing.
-  `--build` builds every project, tie-ins included.
+  `--build` builds the named mods' projects, tie-ins included, and every project they reference, in one dotnet run.
 - **Rule tests compile only `src/<Project>/Rules/*.cs`** (the physics project its own folder), so they need neither the game nor
   any mod and run anywhere the .NET SDK does.
 - Water Tap's texture and preview are generated art the owner picked (7 Nov 2026); `assets/water-tap/draw_tap.py` draws only the tap's layout reference.
@@ -814,9 +814,13 @@ proves it on every push** for the projects that reference no other mod's assembl
 `python scripts/deploy.py [--build] [--apply] <Mod>...` or `--all` installs mods. It:
 
 - previews by default, and copies only with `--apply`;
-- with `--all` takes every folder under `mods/` that has an `About/About.xml`; with `--build` (whether mods are named or `--all`)
-  runs `dotnet build` on every project under `src/` first, stopping at the first failure before anything
-  is copied;
+- with `--all` takes every folder under `mods/` that has an `About/About.xml`; with `--build` first builds the named mods' projects
+  and every project they reference, however deep (all of them with `--all`), in **one** `dotnet build` of a solution file written
+  for the run, stopping before anything is copied if it fails (the owner's choice of 7 Dec 2026: every install had built all 37
+  projects, one process each, whatever mod was named). **It skips the build when none of those projects' inputs is newer than its
+  assembly** (the kit's `install_checks.build_states`, as the Companion's Mods page reads it), so an install right after a Build
+  builds nothing. The check reads our source files' dates only: after another author's assembly we compile against changes, press
+  Build, which always runs MSBuild. `--build-only` builds every project in one run, or the named mods' with their references;
 - refuses while RimWorld is running, found by its process name (`RimWorld.exe` for 1.7 on Windows, `RimWorldWin64.exe` and
   `RimWorldWin.exe` for 1.6, and the Linux and Mac names);
 - with `--apply`, first renames every named mod's installed folder aside and straight back, so a folder something holds open
@@ -834,7 +838,10 @@ proves it on every push** for the projects that reference no other mod's assembl
   read from RimSort's source, `app/utils/todds/wrapper.py` at commit c02f2b3; the vertical flip matters), only on the mods just
   deployed and only PNG files with `Textures` in their path. todds comes from `--todds`, `RIMSORT_TODDS`,
   `.local/install-settings.json` (key `toddsPath`) or RimSort's default install; without it, or if it fails, the mods still work
-  from their PNG files and the run says so. `--no-dds` skips the step. **Confirmed working by the owner in their own install, 13 Nov 2026**;
+  from their PNG files and the run says so. `--no-dds` skips the step. **Confirmed working by the owner in their own install, 13 Nov 2026**.
+  **It encodes only the pictures that changed** (the owner's choice of 7 Dec 2026, after about 54,000 encodes since 30 Nov): each
+  `.dds` of the install being replaced is copied from its backup (never taken from it) where its `.png` is byte for byte unchanged,
+  and dated now, so todds' `-on` leaves it alone; todds is not started at all when no picture needs it;
 - never touches `ModsConfig.xml` or RimSort's lists or settings.
 
 The game path comes from `--game`, the `RIMWORLD_PATH` environment variable, `.local/install-settings.json` (key

@@ -1,7 +1,8 @@
 """Copy mods from mods/ into RimWorld's Mods folder.
 
-Previews by default; --apply copies. --all takes every mod under mods/; --build runs dotnet build on every
-project under src/ first, so the assemblies are current. Refuses while RimWorld is running, or while anything
+Previews by default; --apply copies. --all takes every mod under mods/; --build first builds the named mods' projects and
+every project they reference, in one dotnet run, and skips it when none of their inputs is newer than its assembly (the owner's
+choice of 7 Dec 2026, after every install had built all 37 projects one process at a time). Refuses while RimWorld is running, or while anything
 holds an installed mod's folder open (naming any File Explorer window open inside it), before changing any mod; backs up what
 it replaces to .local/deploy-backups/, and never touches ModsConfig.xml or any mod manager's lists. The
 game path comes from --game, the RIMWORLD_PATH environment variable, .local/install-settings.json
@@ -11,13 +12,15 @@ game path comes from --game, the RIMWORLD_PATH environment variable, .local/inst
     python scripts/deploy.py --apply PhobosRadioFramework    copy one mod
     python scripts/deploy.py --all                           preview every mod
     python scripts/deploy.py --build --apply --all           build everything, then copy every mod
-    python scripts/deploy.py --build-only                    build everything and copy nothing (fine while the game runs)
+    python scripts/deploy.py --build-only                    build everything in one run, copy nothing (fine while the game runs)
 
 After copying, it encodes each installed mod's textures to DDS with todds, using RimSort's own "optimized" preset, so
 RimSort's texture step is not needed for our mods (owner, 13 Nov 2026: a fresh install had wiped the DDS files RimSort made, and
 every update meant running todds over every mod again). todds comes from --todds, RIMSORT_TODDS, install-settings.json
 ("toddsPath"), else the kit's order (kit 1.145.0, so RimSort can go): the PATH, todds on its own in
 %LOCALAPPDATA%/Programs/todds, then RimSort's install. Without it the mods still work from their PNG files. --no-dds skips the step.
+An install keeps each .dds of the copy it replaces whose picture is byte for byte unchanged (copied from the backup, never taken from
+it), so only changed pictures are encoded, and todds is not run at all when none changed (the owner's choice of 7 Dec 2026).
 
 Every install writes InstallRecord.json into the installed copy (the commit, the time and any uncommitted files it came from), for
 D'thorga Companion's Mods page and phobos-modkit's installs tool: what updating or going back would gain or lose
@@ -98,13 +101,32 @@ def texture_count(folder):
     return sum(1 for png in folder.rglob('*.png') if 'Textures' in str(png))
 
 
+def textures_to_encode(folder):
+    """How many pictures todds would encode in an installed mod: those under a "Textures" path with no .dds beside them, or one older
+    than the picture (todds' -on rule)."""
+    folder = Path(folder)
+    if not folder.is_dir():
+        return 0
+    count = 0
+    for png in folder.rglob('*.png'):
+        if 'Textures' not in str(png):
+            continue
+        encoded = png.with_suffix('.dds')
+        try:
+            if not encoded.is_file() or encoded.stat().st_mtime < png.stat().st_mtime:
+                count += 1
+        except OSError:
+            count += 1
+    return count
+
+
 def encode_textures(folder, todds, run=subprocess.run, log=print, clock=time.monotonic, trim=trim_folder):
     """
     Encodes one installed mod's textures to DDS beside its PNG files, exactly as RimSort's "optimized" preset would, then shortens the
-    mip chains Waylith would unpack. Returns the number of PNG files it covered (0 when there were none or todds failed). A failure is
-    reported, never raised: the PNG files still work.
+    mip chains Waylith would unpack. Returns the number of PNG files it encoded (0 when none needed it, as when every picture kept its
+    .dds from the install before, or todds failed). A failure is reported, never raised: the PNG files still work.
     """
-    count = texture_count(folder)
+    count = textures_to_encode(folder)
     if count == 0:
         return 0
     started = clock()
@@ -237,6 +259,7 @@ def deploy(mod, game, apply, root=ROOT, backups=BACKUPS, running=game_running, l
         raise RuntimeError('RimWorld is running. Close it, then deploy again.')
     if not (Path(game) / 'Mods').is_dir():
         raise FileNotFoundError(f'no Mods folder under {game}; is the game path right?')
+    backup = None
     if target.exists():
         stamp = _dt.datetime.now().strftime('%Y%m%d-%H%M%S')
         backup = Path(backups) / f'{mod}-{stamp}'
@@ -256,10 +279,55 @@ def deploy(mod, game, apply, root=ROOT, backups=BACKUPS, running=game_running, l
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, destination)
     log(f'  copied {len(files)} files')
+    if backup is not None:
+        kept = keep_encoded(files, backup, target)
+        if kept:
+            log(f'  kept {kept} encoded textures from the previous install: their pictures are unchanged')
     write_install_record(target, mod, root, log)
     if mod == TEST_ROWS_MOD:
         write_test_rows(target, root, log)
     return len(files)
+
+
+def _same_bytes(a, b, chunk=1024 * 1024):
+    try:
+        if os.path.getsize(a) != os.path.getsize(b):
+            return False
+        with open(a, 'rb') as one, open(b, 'rb') as two:
+            while True:
+                x, y = one.read(chunk), two.read(chunk)
+                if x != y:
+                    return False
+                if not x:
+                    return True
+    except OSError:
+        return False
+
+
+def keep_encoded(files, backup, target, now=None):
+    """
+    Copies each encoded texture (.dds) from the install just replaced into the new one where its picture is byte for byte the same in
+    both (the owner's choice of 7 Dec 2026: every install had re-encoded every texture of the mod, about 54,000 since 30 Nov). Copied,
+    never moved, so the backup stays whole. Each copy is dated now, so todds, which re-encodes only a picture newer than its .dds,
+    leaves it alone. Only paths containing "Textures", as todds' preset reads them. Returns how many it kept.
+    """
+    now = time.time() if now is None else now
+    kept = 0
+    for rel, source in files.items():
+        if not rel.lower().endswith('.png') or 'Textures' not in rel:
+            continue
+        old_picture = Path(backup) / rel
+        old_encoded = old_picture.with_suffix('.dds')
+        if not old_encoded.is_file() or not _same_bytes(source, old_picture):
+            continue
+        encoded = (Path(target) / rel).with_suffix('.dds')
+        try:
+            shutil.copyfile(old_encoded, encoded)
+            os.utime(encoded, (now, now))
+        except OSError:
+            continue
+        kept += 1
+    return kept
 
 
 def write_install_record(target, mod, root=ROOT, log=print, settings_file=SETTINGS_FILE):
@@ -349,41 +417,119 @@ class Steps:
         self.progress(label, min(self.done, self.total) if self.total else None, self.total or None)
 
 
-def build(root=ROOT, run=subprocess.run, log=print, steps=None, locked=None):
-    """Build every project under src/ (each for both game versions). Raises RuntimeError on the first failure.
+PROJECT_REFERENCE = re.compile(r'<ProjectReference\s+Include="([^"]+)"')
+MOD_FOLDER = re.compile(r'<ModFolder>\s*([^<\s]+)\s*</ModFolder>')
+
+
+def project_graph(root=ROOT):
+    """{project path: (its mod folder or None, [the project paths it references])} for every project under src/."""
+    graph = {}
+    for project in projects(root):
+        text = project.read_text(encoding='utf-8', errors='replace')
+        folder = MOD_FOLDER.search(text)
+        references = [(project.parent / ref.replace('\\', '/')).resolve() for ref in PROJECT_REFERENCE.findall(text)]
+        graph[project.resolve()] = (folder.group(1) if folder else None, references)
+    return graph
+
+
+def projects_for(mods, root=ROOT, graph=None):
+    """
+    The projects an install of the named mods needs built, in name order: each project whose mod folder is one of them, and every
+    project those reference, however deep (the owner's choice of 7 Dec 2026: "build only what's picked"). None of the mods named has
+    a project: an empty list.
+    """
+    graph = project_graph(root) if graph is None else graph
+    wanted = set(mods)
+    found, stack = set(), [path for path, (folder, _) in graph.items() if folder in wanted]
+    while stack:
+        path = stack.pop()
+        if path in found:
+            continue
+        found.add(path)
+        stack += [ref for ref in graph.get(path, (None, []))[1] if ref in graph]
+    return sorted(found, key=lambda path: path.stem.lower())
+
+
+def out_of_date(chosen, root=ROOT, states=None):
+    """
+    The chosen projects whose build inputs are newer than the assembly they last built, or which have none built yet: phobos-modkit's
+    install_checks.build_states, the same reading the Companion's Mods page shows. A project not in its reading counts as out of date,
+    so a doubt never skips a build.
+    """
+    if states is None:
+        from phobos_modkit import installs
+        from phobos_modkit.install_checks import build_states
+        states = build_states(root, installs.load_config(root))
+    needs = {entry['project'].lower(): entry['needsBuild'] for entries in states.values() for entry in entries}
+    return [path for path in chosen if needs.get(Path(path).stem.lower(), True)]
+
+
+def solution_text(chosen):
+    """A solution file (the .slnx form) naming the chosen projects by absolute path, so dotnet builds them in one run."""
+    lines = ['<Solution>'] + [f'  <Project Path="{Path(path).as_posix()}" />' for path in chosen] + ['</Solution>', '']
+    return '\n'.join(lines)
+
+
+def build(root=ROOT, run=subprocess.run, log=print, steps=None, locked=None, mods=None, check=out_of_date, force=False):
+    """
+    Builds the projects an install needs in one dotnet run (one MSBuild, its projects side by side), through a solution file written
+    for the run and deleted after. With mods, only their projects and those they reference (the owner's choice of 7 Dec 2026); without,
+    every project under src/. With mods and not force, nothing is built when none of those projects' inputs is newer than its assembly
+    (right after a Build, say): the check reads source files' dates, so a change to another author's assembly we compile against is
+    caught by a Build, which always runs MSBuild. Raises RuntimeError on a failure. Returns the projects built ([] when skipped).
 
     Inside the repository's build lock (phobos-modkit 1.103.0; the owner's report of 23 Nov 2026: an install failed because another
     session's gate was building the same projects at the same moment): while another build holds it, this one says so and waits.
     """
-    steps = steps or Steps(len(projects(root)))
+    chosen = projects_for(mods, root) if mods is not None else [path.resolve() for path in projects(root)]
+    steps = steps or Steps(1)
+    if not chosen:
+        steps('Nothing to build')
+        log('none of the mods named has code: nothing to build')
+        return []
+    if mods is not None and not force:
+        stale = check(chosen, root)
+        if not stale:
+            steps('Nothing to build')
+            log(f'the {len(chosen)} projects these mods need are built and up to date: nothing to build')
+            return []
     locked = locked or build_lock.held
+    import tempfile
+    folder = tempfile.mkdtemp(prefix='phobos-deploy-build-')
+    solution = Path(folder) / 'install.slnx'
+    solution.write_text(solution_text(chosen), encoding='utf-8')
     try:
         with locked(root, 'an install (deploy.py)', log=log):
-            for project in projects(root):
-                steps(f'Building {project.stem}')
-                log(f'building {project.relative_to(root).as_posix()}')
-                result = run(['dotnet', 'build', str(project), '--nologo', '-v', 'q'], capture_output=True, text=True, check=False)
-                if result.returncode != 0:
-                    raise RuntimeError(f'build failed for {project.name}:\n{result.stdout}{result.stderr}')
+            steps(f'Building {len(chosen)} projects')
+            log(f'building {len(chosen)} projects in one run: {", ".join(path.stem for path in chosen)}')
+            result = run(['dotnet', 'build', str(solution), '--nologo', '-v', 'q'], capture_output=True, text=True, check=False,
+                         cwd=str(root))
+            if result.returncode != 0:
+                raise RuntimeError(f'build failed:\n{result.stdout}{result.stderr}')
     except build_lock.BuildBusy as busy:
         raise RuntimeError(f'build not started: {busy}') from None
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+    return chosen
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('mods', nargs='*', help='mod folder names under mods/ (or --all)')
     parser.add_argument('--all', action='store_true', help='every mod under mods/')
-    parser.add_argument('--build', action='store_true', help='run dotnet build on every project under src/ first')
+    parser.add_argument('--build', action='store_true',
+                        help="build the named mods' projects and those they reference first, unless they are up to date")
     parser.add_argument('--apply', action='store_true', help='copy; without it, only list what would be copied')
     parser.add_argument('--game', help='RimWorld folder (default: RIMWORLD_PATH, .local/install-settings.json, or Steam)')
     parser.add_argument('--todds', help="RimSort's todds.exe (default: RIMSORT_TODDS, install-settings.json, or RimSort's install)")
     parser.add_argument('--no-dds', action='store_true', help="leave the textures as PNG; RimSort's texture step can make the DDS files")
     parser.add_argument('--build-only', action='store_true',
-                        help='build every project under src/ and stop: nothing is copied, so it may run while the game does')
+                        help="build every project under src/ (or the named mods' and those they reference) and stop: nothing is "
+                             'copied, so it may run while the game does')
     args = parser.parse_args(argv)
     if args.build_only:
-        build()
-        print(f'built {len(projects())} projects; nothing was copied.')
+        built = build(mods=args.mods or None, force=True)
+        print(f'built {len(built)} projects; nothing was copied.')
         return 0
     steps = Steps()
     mods = all_mods() if args.all else args.mods
@@ -392,9 +538,9 @@ def main(argv=None):
     game = game_path(args.game)
     if args.apply and game_running():
         raise RuntimeError('RimWorld is running. Close it, then deploy again.')
-    steps.total = (len(projects()) if args.build else 0) + (len(mods) * (1 if args.no_dds else 2) + 1 if args.apply else 0)
+    steps.total = (1 if args.build else 0) + (len(mods) * (1 if args.no_dds else 2) + 1 if args.apply else 0)
     if args.build:
-        build(steps=steps)
+        build(steps=steps, mods=mods)
     if args.apply:
         check_movable(mods, game)
     for mod in mods:
@@ -441,8 +587,10 @@ def encode_installed(mods, game, explicit=None, find=todds_path, encode=encode_t
         folder = Path(game) / 'Mods' / mod
         if steps is not None:
             steps(f"Encoding {mod}'s textures")
-        if texture_count(folder):
+        if textures_to_encode(folder):
             log(f'{mod}: textures to DDS')
+        elif texture_count(folder):
+            log(f'{mod}: every texture is already encoded')
         total += encode(folder, todds, log=log)
     return total
 

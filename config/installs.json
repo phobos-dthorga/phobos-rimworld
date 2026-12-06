@@ -11,7 +11,7 @@
   "build": {
     "projects": "src/*/*.csproj",
     "modProperty": "ModFolder",
-    "shared": ["Directory.Build.props", "Directory.Build.targets"],
+    "shared": ["Directory.Build.props", "Directory.Build.targets", "src/Shared/HarmonyPatchApplier.cs", "src/Shared/PatchesPart.cs", "src/PhobosPatches.props"],
     "command": ["{python}", "scripts/deploy.py", "--build-only"]
   },
   "settingsChanges": ["{python}", "scripts/mod-settings.py", "changes", "--since", "{commit}", "--json"],
