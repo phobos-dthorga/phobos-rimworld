@@ -238,6 +238,9 @@ Your own things, places you have a map on and quest sites always show.
   away from your own, so the colony keeps talking on the band you jam. The console draws each at its place.
 - **Pirate stations have a band of their own** (with Ideology): the 2 m band when their town is near, otherwise 80 m or 40 m. The console
   shows them as red peaks, bright in their evening hours. To spare your colonists, jam where the peak is.
+- **A jammer that follows them**: fit a band jammer with the **follower's receiver** too (after the spot exciter), pick its bands, and
+  press **Follow** under it at the console (key **F**). Once an hour it listens across those bands and puts its spot on a pirate or
+  propaganda station on the air there, with a message. **It needs power, not sending**, to listen.
 
 Setting: **Allies resent our jamming**, on.
 

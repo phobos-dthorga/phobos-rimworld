@@ -170,6 +170,10 @@ public sealed class Window_JammerConsole : KitPanel
             case KeyCode.S:
                 if (jammers.Count > 0) refusal = Jammers.ToggleSpot(jammers[selectedJammer], bands[band]);
                 break;
+            // Radio 0.263.0 (JAM4): F switches the selected jammer to follow, or back.
+            case KeyCode.F:
+                if (jammers.Count > 0) refusal = Jammers.ToggleFollow(jammers[selectedJammer]);
+                break;
             case KeyCode.LeftArrow:
                 band = (band - 1 + bands.Count) % bands.Count;
                 break;
@@ -381,6 +385,12 @@ public sealed class Window_JammerConsole : KitPanel
         if (KitButtons.Act(new Rect(x + small + 2f, rect.y, small, rect.height), "PhobosJammer_SpotHigher".Translate(), noSpot, "PhobosJammer_SpotHigherTip".Translate())) Spot(Jammers.MoveSpot(jammer, 1));
         if (KitButtons.Act(new Rect(x + 2f * (small + 2f), rect.y, small, rect.height), "PhobosJammer_SpotNarrower".Translate(), noSpot, "PhobosJammer_SpotNarrowerTip".Translate())) Spot(Jammers.WidenSpot(jammer, -1));
         if (KitButtons.Act(new Rect(x + 3f * (small + 2f), rect.y, small, rect.height), "PhobosJammer_SpotWider".Translate(), noSpot, "PhobosJammer_SpotWiderTip".Translate())) Spot(Jammers.WidenSpot(jammer, 1));
+
+        // Radio 0.263.0 (JAM4): follow, left of the spot's buttons.
+        string? noFollow = jammer.Following ? null : noExciter ?? (jammer.FollowerFitted ? null : "PhobosJammer_FollowNeedsReceiver".Translate().Resolve());
+        if (KitButtons.Act(new Rect(rect.x - 92f, rect.y, 88f, rect.height), jammer.Following ? "PhobosJammer_FollowOff".Translate() : "PhobosJammer_FollowOn".Translate(),
+            noFollow, "PhobosJammer_FollowTip".Translate()))
+            Spot(Jammers.ToggleFollow(jammer));
 
         void Spot(string? why)
         {

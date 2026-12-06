@@ -62,6 +62,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.263.0] - 2026-12-07 - Draft
+
+The follower jammer (JAM4, slice 19 in radio-jammers.md, in the development records), on the owner's card "Direction finding, then the
+follower" of 6 Dec 2026. Not yet tested in game (row 2019). No setting is new.
+
+### Added
+
+- **A band jammer can follow a pirate or propaganda station**: fit the new **follower's receiver** upgrade (after the spot exciter;
+  software radio research) and press **Follow** under the jammer at the console (key F). Between bursts it listens across the bands you
+  picked for it, and puts its spot on the first such station it hears on the air there, once an hour, moving the spot when the station
+  moves. A message says so. With nobody on the air it keeps its spot where it was. It listens whether it is sending or on standby, as
+  long as it has power. It follows only the pirate and propaganda stations for now: raiders' radios have no channel of their own yet.
+
 ## [0.262.0] - 2026-12-06 - Draft
 
 Direction finding (EW12 in electronic-warfare.md, slice 5 there, in the development records), on the owner's card "Direction finding,

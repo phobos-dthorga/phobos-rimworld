@@ -19,6 +19,8 @@ public static class RadioUpgrades
     public const string HeightMetres = "heightMetres";
     /// <summary>Radio 0.248.0 (JAM3): the spot exciter on a band jammer, which lets it put all its power in one slice of one band.</summary>
     public const string SpotJammer = "spotJammer";
+    /// <summary>Radio 0.263.0 (JAM4): the follower's receiver on a band jammer with the spot exciter, which puts its spot on whoever it hears.</summary>
+    public const string FollowerJammer = "followerJammer";
     /// <summary>An antenna's gain, in dBi: a longer collinear.</summary>
     public const string GainDbi = "gainDbi";
     /// <summary>What an antenna's own improvement adds to its gain on every band, in dB (Radio 0.167.0): more radials, spokes at the ends of a shortened

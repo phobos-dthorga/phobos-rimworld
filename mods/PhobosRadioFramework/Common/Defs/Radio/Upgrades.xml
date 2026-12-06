@@ -872,4 +872,29 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- The follower's receiver (Radio 0.263.0; JAM4 in docs/development/radio-jammers.md, slice 19 of the 6 Dec 2026 round, the owner's card
+       "Direction finding, then the follower"). A wideband receiver and a switch that listens on the jammer's own aerials between bursts (a
+       real responsive jammer's look-through), inside the cabinet, so nothing new is drawn (the shared rule: gear inside a case needs no
+       picture). It needs the spot exciter. Cost, work, skill and research are the agent's proposals [A]. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeFollowerReceiver</defName>
+    <label>follower's receiver</label>
+    <description>A wideband receiver and a fast switch fitted inside the jammer's cabinet, beside its spot exciter. Between bursts of noise it listens on the jammer's own aerials across the bands it is set to, and when it hears a pirate or propaganda station there it puts the spot on them by itself, and moves it when they move. Switched on at a jamming console. Nothing changes on the outside.</description>
+    <buildings>
+      <li>PhobosRadio_BandJammer</li>
+      <li>PhobosRadio_BandJammerLight</li>
+    </buildings>
+    <prerequisite>PhobosRadio_UpgradeSpotExciter</prerequisite>
+    <costList>
+      <Steel>5</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>900</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+    <figures>
+      <li><name>followerJammer</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
 </Defs>

@@ -1,6 +1,7 @@
 # Radio jammers we build: from barrage to a chosen slice of a band (6 Dec 2026)
 
-**Status (6 Dec 2026):** **slice 14 is built** (JAM1, JAM2, JAM12's first form and the allies' setting; Radio 0.247.0, Framework 0.496.0, test row 1977, not yet tested in game; see [slice 14 as built](#slice-14-as-built-6-dec-2026)), with the owner's picks of its pictures. **Slice 18 is built** (JAM3, JAM8, JAM9; Radio 0.248.0, test row 1980, not yet tested in game; see [slice 18 as built](#slice-18-as-built-6-dec-2026)), the spot jammer as an upgrade on the band jammers, by the owner's choice. JAM4 to JAM7 and JAM10 and JAM11 are not built: each waits for the owner's word, in the order at the end.
+**Status (6 Dec 2026):** **slice 14 is built** (JAM1, JAM2, JAM12's first form and the allies' setting; Radio 0.247.0, Framework 0.496.0, test row 1977, not yet tested in game; see [slice 14 as built](#slice-14-as-built-6-dec-2026)), with the owner's picks of its pictures. **Slice 18 is built** (JAM3, JAM8, JAM9; Radio 0.248.0, test row 1980, not yet tested in game; see [slice 18 as built](#slice-18-as-built-6-dec-2026)), the spot jammer as an upgrade on the band jammers, by the owner's choice. **Slice 19 is built** (JAM4, the follower; Radio 0.263.0, test row 2019, not yet tested in game; see
+[slice 19 as built](#slice-19-as-built-7-dec-2026)), with direction finding (EW12) before it. JAM5 to JAM7 and JAM10 and JAM11 are not built: each waits for the owner's word, in the order at the end.
 
 The owner, 6 Dec 2026 [O]: **"So... pirate stations. What if we not only made our own jammers, but we made more higher-tech ones,
 possibly upraded ones at that, which could selectively jam particular frequencies? And we could make the UIs strikingly visual too, so
@@ -249,6 +250,28 @@ Radio 0.248.0 (needs Framework 0.497.1); test row 1980. As the design above, unt
   within one layer of the world now (a jammer in orbit raised tile errors, as Radio 0.247.2 fixed elsewhere).
 - **Cost**: as the design states. A recording with a spot jammer on is owed with the round's others (ask the owner first); the before is
   `20261206-085321` ([performance savings](performance-savings.md)).
+
+## Slice 19 as built (7 Dec 2026)
+
+Radio 0.263.0; test row 2019. On the owner's card "Direction finding, then the follower" (`direction-finding-next`, 6 Dec 2026 [O]);
+direction finding came first (EW12 in [electronic warfare](electronic-warfare.md#slice-5-direction-finding-as-built), Radio 0.262.0).
+Not yet tested in game. Where it differs from JAM4 above:
+
+- **An upgrade, as the spot is** [A]: the **follower's receiver** (`PhobosRadio_UpgradeFollowerReceiver`), on both band jammers, after the
+  spot exciter; software radio research; Steel 5, ComponentIndustrial 3, work 900, skill 7 [authored]. A wideband receiver and a switch
+  inside the cabinet, so no picture (the shared rule: gear inside a case needs none).
+- **It listens on its own aerials, not by direction finding** [A]: a real responsive jammer looks through between bursts on its own
+  aerials, and the stations it can follow have a band and a place of their own already, so a fix adds nothing yet. EW12's bearings are for
+  finding *where* a sender is; the follower needs only *which channel*. Moving vehicles and raiders' radios (EW17) would change that.
+- **Who it follows, labelled**: the pirate and propaganda stations this home hears (`RadioPropaganda.StationsFor` and `AirOf`), on the air
+  now, on a band the jammer was set to. The first heard wins; the spot keeps its width. With nobody on the air the spot stays [A].
+  Frequency hopping (EW23) is not built, so "moves when they move" is a station's place moved (JAM8) or its band changed (JAM9).
+- **Once a game hour**, and at once when switched on, while it has power, sending or on standby (the hour is kept, so a load does not
+  look again early). Following is saved (`PhobosJammerFollowing`); Back to bands or taking off the exciter leaves it following, harmlessly.
+- **The console**: a **Follow** button beside Spot, and the key **F**; the inspect pane says what it listens across.
+- **Cost**: once a game hour per following jammer, the broadcast stations' search (each faction's nearest town in reach). The owner's
+  recording `20261206-235945` (the after; the before is `20261206-085321`) shows every jamming method together at a few milliseconds in
+  60 seconds, about 0.0% of the main thread; the follower adds a step an hour.
 
 ## An order of slices [A]
 

@@ -64,6 +64,9 @@ public class CompJammer : ThingComp
     int spotStep = -1;
     int spotWidth;
     List<BandDef>? spotBands;
+    // Radio 0.263.0 (JAM4): following, with the follower's receiver fitted; the hour it last listened (not saved: it listens again after a load).
+    bool following;
+    int followedHour = -1;
 
     public CompProperties_Jammer Props => (CompProperties_Jammer)props;
 
@@ -87,6 +90,12 @@ public class CompJammer : ThingComp
     public bool SpotFitted => RadioUpgrades.Figure(parent, RadioUpgrades.SpotJammer, 0f) >= 1f;
     /// <summary>Whether it jams a spot now: switched to one, with the exciter still fitted.</summary>
     public bool Spot => spot && spotBand != null && SpotFitted;
+    /// <summary>Whether the follower's receiver is fitted (Radio 0.263.0, JAM4: an upgrade on a band jammer with the spot exciter).</summary>
+    public bool FollowerFitted => RadioUpgrades.Figure(parent, RadioUpgrades.FollowerJammer, 0f) >= 1f;
+    /// <summary>Whether it follows now: switched to follow, with the exciter and the receiver still fitted.</summary>
+    public bool Following => following && SpotFitted && FollowerFitted;
+    /// <summary>The game hour it last listened for whom to follow.</summary>
+    internal int FollowedHour { get => followedHour; set => followedHour = value; }
     /// <summary>The spot's band, or null.</summary>
     public BandDef? SpotBand => spotBand;
     /// <summary>The spot's place across its band, among the rules' places.</summary>
@@ -128,6 +137,7 @@ public class CompJammer : ThingComp
         Scribe_Defs.Look(ref spotBand, "PhobosJammerSpotBand");
         Scribe_Values.Look(ref spotStep, "PhobosJammerSpotStep", -1);
         Scribe_Values.Look(ref spotWidth, "PhobosJammerSpotWidth");
+        Scribe_Values.Look(ref following, "PhobosJammerFollowing");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             bands ??= new List<BandDef>();
@@ -171,6 +181,12 @@ public class CompJammer : ThingComp
         mhz = null;
         spotBands = null;
         pending = true;
+    }
+
+    internal void SetFollowing(bool on)
+    {
+        following = on;
+        followedHour = -1;
     }
 
     internal void SetHeat(float to, bool rest)

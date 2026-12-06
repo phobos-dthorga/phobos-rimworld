@@ -504,8 +504,8 @@ follower" (`direction-finding-next`, step 4 of the 6 Dec 2026 handoff). Not yet 
 - **Cost**: as the class says. Nothing while no set is on. Then every 250 ticks: the shared walk of the player's vehicles, and per working set
   one read of its map's emitter list (kept a second) with a distance each, and one distance per unknown hostile site, the high ground only
   within hearing. Lines drawn only while selected. **A `perf.py` recording is owed** with the round's others (ask the owner first).
-- **Not built**: the station upgrade (its picture first); raiders hunting our emitters (EW15); the follower jammer reads these bearings next
-  (slice 19 in [radio jammers](radio-jammers.md)).
+- **Not built**: the station upgrade (its picture first); raiders hunting our emitters (EW15); the follower jammer (slice 19 in [radio jammers](radio-jammers.md), Radio 0.263.0) is
+  built beside it and listens on its own aerials, so it does not read these bearings [A].
 
 ## Questions for the owner
 

@@ -196,6 +196,60 @@ public static class Jammers
         return null;
     }
 
+    // ---- The follower (Radio 0.263.0; slice 19 of the 6 Dec 2026 round, JAM4) ----
+
+    /// <summary>
+    /// Switches a band jammer with the spot exciter and the follower's receiver to follow, or back. Following, it listens across its picked
+    /// bands between bursts (a real jammer's look-through, on its own aerials) and puts its spot on the pirate or propaganda station it hears
+    /// there, once an hour and at once when switched on. Null when done; the reason when refused.
+    /// </summary>
+    public static string? ToggleFollow(CompJammer jammer)
+    {
+        if (!jammer.Props.picksBands) return "PhobosJammer_CoversAll".Translate().Resolve();
+        if (jammer.Following)
+        {
+            jammer.SetFollowing(false);
+            return null;
+        }
+        if (!jammer.SpotFitted) return "PhobosJammer_SpotNeedsExciter".Translate().Resolve();
+        if (!jammer.FollowerFitted) return "PhobosJammer_FollowNeedsReceiver".Translate().Resolve();
+        if (jammer.Bands.Count == 0) return "PhobosJammer_FollowNeedsBands".Translate().Resolve();
+        jammer.SetFollowing(true);
+        if (Seen.Wants("radio.jammer-follow", jammer.parent, "On")) Seen.Note("radio.jammer-follow", jammer.parent, BandNames(jammer.Bands), "On");
+        Follow(jammer);
+        return null;
+    }
+
+    /// <summary>
+    /// What a follower listens for, once a game hour (Radio 0.263.0, JAM4): the stations of D'thorga Radio's pirate and propaganda broadcasts this
+    /// home hears, on the air now, on a band it was set to. It puts its spot on the first it hears, at its width, and says so; with nobody on
+    /// the air it holds its spot where it was [A]. <b>Who it can follow, labelled</b>: only those stations have a band and a place of their own
+    /// yet; raiders' radios (EW17) and frequency hopping (EW23) are not built.
+    /// <para>Cost: once a game hour per following jammer, the broadcast stations' search (every faction's nearest town in reach).</para>
+    /// </summary>
+    internal static void Follow(CompJammer jammer)
+    {
+        int hour = Find.TickManager.TicksGame / GenDate.TicksPerHour;
+        if (jammer.FollowedHour == hour) return;
+        jammer.FollowedHour = hour;
+        Map map = jammer.parent.Map;
+        if (!RadioPropaganda.On || map == null || !map.IsPlayerHome) return;
+        RadioRulesDef rules = RadioRulesDef.Current;
+        if (!RadioPropaganda.OnAirHours(map, rules)) return;
+        foreach (RadioPropaganda.Station station in RadioPropaganda.StationsFor(map, rules))
+        {
+            if (RadioPropaganda.AirOf(station, map, rules) is not ({ } band, var place) || !jammer.Bands.Contains(band)) continue;
+            int step = Mathf.Clamp(Mathf.RoundToInt((float)(place.Fraction * BandPlaces.Count - 0.5)), 0, BandPlaces.Count - 1);
+            if (jammer.Spot && jammer.SpotBand == band && jammer.SpotStep == step) return;
+            jammer.SetSpot(true, band, step, jammer.SpotWidth);
+            if (Seen.Wants("radio.jammer-follow", jammer.parent, "Found"))
+                Seen.Note("radio.jammer-follow", jammer.parent, station.Faction.Name + " on " + band.ShortLabel + " at " + BandPlaces.FrequencyText(BandPlaces.MHzAt(band, step)), "Found");
+            Messages.Message("PhobosJammer_Follows".Translate(jammer.parent.LabelShort.Named("JAMMER"), station.Faction.Name.Named("FACTION"),
+                band.ShortLabel.Named("BAND")).Resolve(), jammer.parent, MessageTypeDefOf.NeutralEvent, historical: false);
+            return;
+        }
+    }
+
     /// <summary>Seen in play: a spot set or moved, with its band, edges and width. Only on the player's press.</summary>
     static void NoteSpot(CompJammer jammer)
     {
@@ -255,6 +309,8 @@ public static class Jammers
         bool sends = jammer.Live;
         heat += sends ? GenTicks.TickRareInterval / (jammer.Props.hoursToHot * hourTicks) : -GenTicks.TickRareInterval / (jammer.Props.hoursToCool * hourTicks);
         heat = Mathf.Clamp01(heat);
+        // Radio 0.263.0 (JAM4): a follower listens while it has power, sending or not.
+        if (jammer.Following && jammer.HasPower) Follow(jammer);
         bool rest = jammer.Resting;
         if (!rest && heat >= 1f)
         {
@@ -273,6 +329,7 @@ public static class Jammers
         text.Append(jammer.Spot ? SpotText(jammer) : jammer.Props.picksBands
             ? jammer.Bands.Count == 0 ? "PhobosJammer_NoBands".Translate().Resolve() : "PhobosJammer_Covers".Translate(BandNames(jammer.Bands).Named("BANDS")).Resolve()
             : "PhobosJammer_CoversEverything".Translate().Resolve());
+        if (jammer.Following) text.Append('\n').Append("PhobosJammer_Following".Translate(BandNames(jammer.Bands).Named("BANDS")).Resolve());
         text.Append('\n');
         string state = jammer.Resting ? "PhobosJammer_StateResting".Translate().Resolve()
             : !jammer.HasPower ? "PhobosJammer_StateNoPower".Translate().Resolve()
