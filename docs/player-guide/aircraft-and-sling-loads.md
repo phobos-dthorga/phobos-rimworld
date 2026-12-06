@@ -64,6 +64,9 @@ guide](README.md).
 - **Running costs**: it draws its power (the battery with the engines off), and slowly wears its mount.
 - **Radar scope** (on the aircraft, and on its flight on the world map) shows what it sees from where it is: a sector ahead for the radar,
   close round for the weather radar, all round and far for the early-warning dome. Click a blip or a row to go there.
+- **What it sees is marked on the world map**, as a home's radar contacts are: click one to see which aircraft sees it.
+- **Home sees it too, over the radio.** While the aircraft's radio reaches a home's station, directly or through relays, that home's
+  scope shows what its radar sees. Out of reach, home loses it.
 - **Other factions can hear it.** With **Enemy air defences fire at your aircraft** on, an enemy radar site that hears it gets its
   faction's missiles ready for that aircraft for 6 hours, and a message says so. **Put it on standby to stay quiet** (setting **Other
   factions hear our carried radars**, on).

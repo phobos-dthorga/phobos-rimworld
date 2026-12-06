@@ -45,8 +45,8 @@ public sealed class CarriedRadarPicture
 /// aircraft only close. Its own aircraft is never a contact.
 /// <para>Cost: nothing while nobody looks. Worked out only while its scope is open, at most every <c>radarLookTicks</c> (30), from the shared
 /// list of what flies (<see cref="RadarTargets.InFlight"/>, gathered once a tick for every radar).</para>
-/// <para>Not built yet: its contacts drawn on the world map, and its picture sent home over a data link (RMV7's second half); its rain
-/// over the world map; a weather radar's high ground ahead. Each is owed in the record.</para>
+/// <para>Since Radio 0.257.0 its contacts are drawn on the world map (<see cref="CarriedRadarMarks"/>) and its picture is sent home over its
+/// radios (<see cref="CarriedSentPicture"/>). Not built yet: its rain over the world map; a weather radar's high ground ahead. Each is owed in the record.</para>
 /// </summary>
 public static class CarriedRadarPictures
 {
@@ -235,8 +235,6 @@ public static class CarriedRadarHearing
     /// <summary>How long a site that heard a radar keeps its faction warned of the vehicle, in game hours (authored).</summary>
     public const int HeardHours = 6;
 
-    static readonly List<(VehiclePawn vehicle, CarriedRadarExtension radar)> transmitting = new();
-
     static int lastTick = -1;
 
     /// <summary>Hung on each map's radio net tick, so it runs once a tick whatever the number of maps.</summary>
@@ -247,12 +245,14 @@ public static class CarriedRadarHearing
         lastTick = now;
         if (now % LookTicks != 0 || !RadioMod.Settings.carriedRadarHeard || !WorldComponent_PhobosSkies.InUse) return;
         if (WorldComponent_PhobosSkies.Current is not { } skies) return;
-        Gather();
+        // Radio 0.257.0: from the one list of radars that transmit, which holds the convoys' raised masts too.
+        List<VehiclePawn> transmitting = CarriedRadarFleet.Transmitting();
         if (transmitting.Count == 0) return;
         IReadOnlyList<SkySite> sites = skies.Sites;
         RadioRulesDef rules = RadioRulesDef.Current;
-        foreach ((VehiclePawn vehicle, CarriedRadarExtension radar) in transmitting)
+        foreach (VehiclePawn vehicle in transmitting)
         {
+            if (CarriedRadars.Of(vehicle) is not { } radar) continue;
             DevicePlace place = CarriedRadars.Place(vehicle, radar);
             if (!place.Valid) continue;
             foreach (SkySite site in sites)
@@ -268,28 +268,10 @@ public static class CarriedRadarHearing
                 if (Seen.Wants("radio.carried-radar-heard", vehicle))
                     Seen.Note("radio.carried-radar-heard", vehicle, site.Says + ", " + tiles.ToString("0.0") + " tiles off, " + place.heightMetres.ToString("0") + " m up");
                 Messages.Message("PhobosCarriedRadar_Heard".Translate(site.Says.Named("SITE"), vehicle.LabelShort.Named("VEHICLE"), HeardHours.Named("HOURS")).Resolve(),
-                    place.OnMap ? new LookTargets(vehicle) : VehicleDevices.FlightOf(vehicle) is { } flight ? new LookTargets(flight) : LookTargets.Invalid,
+                    place.OnMap ? new LookTargets(vehicle) : CarriedRadarFleet.PlaceOf(vehicle) is { } there ? new LookTargets(there) : LookTargets.Invalid,
                     MessageTypeDefOf.ThreatSmall);
             }
         }
-        transmitting.Clear();
-    }
-
-    /// <summary>The player's vehicles whose radars transmit now: on maps, and in flight.</summary>
-    static void Gather()
-    {
-        transmitting.Clear();
-        foreach (Map map in Find.Maps)
-        {
-            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
-            for (int i = 0; i < pawns.Count; i++)
-                if (pawns[i] is VehiclePawn vehicle && vehicle.Faction == Faction.OfPlayer && CarriedRadars.Of(vehicle) is { } radar && CarriedRadars.Transmitting(vehicle))
-                    transmitting.Add((vehicle, radar));
-        }
-        foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
-            if (place is AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } && vehicle.Faction == Faction.OfPlayer && CarriedRadars.Of(vehicle) is { } radar
-                && CarriedRadars.Transmitting(vehicle))
-                transmitting.Add((vehicle, radar));
     }
 }
 

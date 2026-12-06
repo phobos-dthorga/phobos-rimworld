@@ -23,19 +23,26 @@ public static class RadarMarks
     private const float BlipSize = 16f, LostAlpha = 0.6f;
 
     /// <summary>The mark for a contact a home's radars see.</summary>
-    public static KitGlobeMark For(RadarContact contact, Map home)
+    public static KitGlobeMark For(RadarContact contact, Map home) =>
+        For(contact, home.Tile, home.Parent, new RadarContactSelection(contact, home));
+
+    /// <summary>
+    /// The mark for a contact whatever sees it (Radio 0.257.0): a home's radars, or a vehicle's own radar from <paramref name="from"/>, whose
+    /// world object is <paramref name="owner"/> (its label shows while that is selected).
+    /// </summary>
+    public static KitGlobeMark For(RadarContact contact, PlanetTile from, WorldObject? owner, IKitGlobeSelection selection)
     {
-        Vector3 at = RadarPlaces.Of(contact, home);
-        var mark = new KitGlobeMark(contact.Key, at, TileOf(contact, home))
+        Vector3 at = RadarPlaces.Of(contact, from);
+        var mark = new KitGlobeMark(contact.Key, at, TileOf(contact, from))
         {
             Label = contact.Title,
             Colour = RadarSymbols.ColourOf(contact.Identity),
             Size = BlipSize,
-            Home = home.Parent,
+            Home = owner,
             Order = (float)contact.RangeMetres,
             LabelShow = contact.Identity is RadarIdentity.Friend or RadarIdentity.Hostile ? KitLabelShow.Always : KitLabelShow.ForSelectedHome,
             Hover = () => HoverOf(contact),
-            Selection = new RadarContactSelection(contact, home),
+            Selection = selection,
         };
         if (contact.Rough)
         {
@@ -90,7 +97,7 @@ public static class RadarMarks
     }
 
     /// <summary>The hover card: what it is, friend or foe, where and how high.</summary>
-    private static string HoverOf(RadarContact contact) =>
+    public static string HoverOf(RadarContact contact) =>
         contact.Title + "\n" + "PhobosRadar_ContactLine".Translate(("PhobosRadar_Identity" + contact.Identity).Translate().Named("IDENTITY"),
             RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING"), AirDefence.Distance(contact.RangeMetres).Named("RANGE"),
             contact.HeightMetres.ToString("0").Named("HEIGHT")).Resolve();
@@ -99,8 +106,8 @@ public static class RadarMarks
     /// The tile the selected mark stands on: the contact's own, its world object's, or else its home's. The mark is drawn at its own point
     /// whatever the tile; the tile only gives the stand-in object a place on the globe.
     /// </summary>
-    private static PlanetTile TileOf(RadarContact contact, Map home) =>
-        contact.Tile.Valid ? contact.Tile : contact.Key is WorldObject { Destroyed: false } thing ? thing.Tile : home.Tile;
+    private static PlanetTile TileOf(RadarContact contact, PlanetTile from) =>
+        contact.Tile.Valid ? contact.Tile : contact.Key is WorldObject { Destroyed: false } thing ? thing.Tile : from;
 }
 
 /// <summary>RMV13: what the selected mark shows for a contact: what it is, friend or foe, height, speed and heading, which radar, since when.</summary>
@@ -126,9 +133,13 @@ internal sealed class RadarContactSelection : IKitGlobeSelection
         };
         if (RadarTracks.Of(home)?.MotionOf(contact.Key) is { } motion)
             lines.Add("PhobosRadarMark_Moving".Translate(motion.Kmh.ToString("0").Named("SPEED"), RadarWarning.CompassOf(motion.Heading).Named("HEADING")).Resolve());
-        lines.Add((contact.Remote ? "PhobosRadarMark_SeenByLink" : contact.Rough ? "PhobosRadarMark_SeenOverHorizon" : "PhobosRadarMark_SeenBy")
-            .Translate(home.Parent.LabelCap.Named("HOME"), AirDefence.Distance(contact.RangeMetres).Named("RANGE"),
-                RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING")).Resolve());
+        if (contact.By is { } vehicle)
+            lines.Add("PhobosRadarMark_SeenByVehicleLink".Translate(home.Parent.LabelCap.Named("HOME"), vehicle.Named("VEHICLE"),
+                AirDefence.Distance(contact.RangeMetres).Named("RANGE"), RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING")).Resolve());
+        else
+            lines.Add((contact.Remote ? "PhobosRadarMark_SeenByLink" : contact.Rough ? "PhobosRadarMark_SeenOverHorizon" : "PhobosRadarMark_SeenBy")
+                .Translate(home.Parent.LabelCap.Named("HOME"), AirDefence.Distance(contact.RangeMetres).Named("RANGE"),
+                    RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING")).Resolve());
         if (RadarTracks.Of(home)?.FirstSeen(contact.Key) is { } first)
             lines.Add("PhobosRadarMark_Since".Translate((Find.TickManager.TicksGame - first).ToStringTicksToPeriod().Named("AGO")).Resolve());
         if (Seen.Wants("radio.radar-mark-selected")) Seen.Note("radio.radar-mark-selected", null, contact.Title, contact.Rough ? "rough" : "exact");
@@ -157,18 +168,21 @@ internal sealed class RadarLostSelection : IKitGlobeSelection
 }
 
 /// <summary>The selected contact's two buttons (RMV13): follow it, and open its home's scope.</summary>
-internal static class RadarMarkButtons
+public static class RadarMarkButtons
 {
-    public static IEnumerable<Gizmo> For(Map home)
+    /// <summary>Keep the camera on the selected contact (public since Radio 0.257.0, for a vehicle's own radar's marks).</summary>
+    public static Gizmo Follow() => new Command_Toggle
     {
-        yield return new Command_Toggle
-        {
-            defaultLabel = "PhobosRadarMark_Follow".Translate(),
-            defaultDesc = "PhobosRadarMark_FollowDesc".Translate(),
-            icon = KitGlobe.FollowIcon,
-            isActive = () => KitGlobe.Following,
-            toggleAction = () => KitGlobe.Following = !KitGlobe.Following,
-        };
+        defaultLabel = "PhobosRadarMark_Follow".Translate(),
+        defaultDesc = "PhobosRadarMark_FollowDesc".Translate(),
+        icon = KitGlobe.FollowIcon,
+        isActive = () => KitGlobe.Following,
+        toggleAction = () => KitGlobe.Following = !KitGlobe.Following,
+    };
+
+    internal static IEnumerable<Gizmo> For(Map home)
+    {
+        yield return Follow();
         var scope = new Command_Action
         {
             defaultLabel = "PhobosRadarMark_OpenScope".Translate(),

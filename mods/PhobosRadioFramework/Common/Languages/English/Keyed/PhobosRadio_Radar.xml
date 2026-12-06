@@ -117,11 +117,14 @@
   <PhobosRadarMark_KindMissile>Missile</PhobosRadarMark_KindMissile>
   <PhobosRadarMark_KindShell>Shell</PhobosRadarMark_KindShell>
   <PhobosRadarMark_KindFalling>Something falling</PhobosRadarMark_KindFalling>
+  <PhobosRadarMark_KindGround>Moving on the ground</PhobosRadarMark_KindGround>
   <PhobosRadarMark_Height>Height: {HEIGHT} m.</PhobosRadarMark_Height>
   <PhobosRadarMark_HeightUnknown>Height: unknown. Seen over the horizon, so placed only to about a tile.</PhobosRadarMark_HeightUnknown>
   <PhobosRadarMark_Moving>Going {SPEED} km an hour, heading {HEADING}.</PhobosRadarMark_Moving>
   <PhobosRadarMark_SeenBy>Seen by the radars of {HOME}: {BEARING}, {RANGE} out.</PhobosRadarMark_SeenBy>
   <PhobosRadarMark_SeenByLink>Seen for {HOME} by another colony's radar, over the data link: {BEARING}, {RANGE} out.</PhobosRadarMark_SeenByLink>
+  <PhobosRadarMark_SeenByVehicle>Seen by {VEHICLE}'s own radar: {BEARING}, {RANGE} out.</PhobosRadarMark_SeenByVehicle>
+  <PhobosRadarMark_SeenByVehicleLink>Seen for {HOME} by {VEHICLE}'s own radar, sent over its radio: {BEARING}, {RANGE} out from {HOME}.</PhobosRadarMark_SeenByVehicleLink>
   <PhobosRadarMark_SeenOverHorizon>Seen for {HOME} over the horizon: {BEARING}, about {RANGE} out.</PhobosRadarMark_SeenOverHorizon>
   <PhobosRadarMark_Since>Followed for {AGO}.</PhobosRadarMark_Since>
   <PhobosRadarMark_LostPane>{WHAT}. No radar of {HOME} has seen it for {AGO}: this is where it was last.</PhobosRadarMark_LostPane>

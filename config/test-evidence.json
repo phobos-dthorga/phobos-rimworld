@@ -230,6 +230,11 @@
       "a letter comes about two hours before": ["radio.satellite-plan-letter"],
       "at the window the silo launches": ["radio.satellite-plan-launch"]
     }},
+    "2004": {"parts": {
+      "Its contacts are marked on the world map": ["radio.carried-radar-marks"],
+      "the pane says which vehicle sees it": ["radio.carried-radar-mark-selected"],
+      "The home's scope shows them too": ["radio.carried-radar-home"]
+    }},
     "2003": [{"key": "radio.satellite-needs-more", "variant": "Town"}, {"key": "radio.satellite-needs-more", "variant": "Aircraft"}, {"key": "radio.satellite-needs-more", "variant": "Telescope"}],
     "1960": {"parts": {
       "Needs lists your settlements": ["radio.satellite-needs"],

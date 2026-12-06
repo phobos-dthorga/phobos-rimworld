@@ -30,6 +30,12 @@ public class WorldComponent_PhobosRadarView : WorldComponent
     /// <summary>What is marked this frame: each thing once, whichever home sees it.</summary>
     private readonly HashSet<object> keys = new();
 
+    /// <summary>
+    /// What else marks radar contacts after the homes (Radio 0.257.0; RMV7 in docs/development/radar-on-the-move.md): the vehicles' own radars,
+    /// from the vehicles tie-in. Each is handed the keys marked so far, adds its own, and marks only what is not there yet.
+    /// </summary>
+    public static event System.Action<HashSet<object>>? MarkOthers;
+
     public WorldComponent_PhobosRadarView(World world) : base(world) { }
 
     public override void WorldComponentUpdate()
@@ -58,6 +64,7 @@ public class WorldComponent_PhobosRadarView : WorldComponent
             if (map == selected && then == null) Reach(map, picture, contacts);
         }
         if (marked > 0 && Seen.Wants("radio.sky-world-map")) Seen.Note("radio.sky-world-map", null, marked + " contacts marked");
+        MarkOthers?.Invoke(keys);
     }
 
     /// <summary>The ring of the best radar, and a line to each contact.</summary>

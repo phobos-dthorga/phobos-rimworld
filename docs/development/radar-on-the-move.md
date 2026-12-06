@@ -3,7 +3,8 @@
 **Status (6 Dec 2026):** **part B is built** (RMV10 to RMV15, Radio Framework 0.234.0 and Framework 0.478.0, on the owner's go of 6 Dec 2026 for
 the whole research round): not yet tested in game, test row 1951; **a `perf.py` recording before and after is owed** (the owner was
 asleep). **Part A's RMV1, RMV2 and RMV6 to RMV9 are built** (Framework 0.481.0, Radio Framework 0.236.0, slice 11): not yet tested in
-game, test row 1956; perf recording owed, before and after; what each row left owed is in its row. **RMV3 and RMV4 are built too** (slice 21,
+game, test row 1956; perf recording owed, before and after; what each row left owed is in its row. **RMV7's second half is built** (Radio
+Framework 0.257.0, on the owner's card of 6 Dec 2026 "Now"): not yet tested in game, test row 2004. **RMV3 and RMV4 are built too** (slice 21,
 Framework 0.494.0, Radio Framework 0.246.0, with the owner's picks of 6 Dec 2026): not yet tested in game, test row 1975; see "RMV3 and RMV4
 as built" below. RMV5 waits for the boats to be tested in game. Both parts lean on
 [three frameworks to gather](frameworks-to-gather-2026-12-06.md) (the world map kit, one emitter model, devices on vehicles).
@@ -77,7 +78,11 @@ is found, sized against the colony's three radars (gap-filler: X band 9,400 MHz,
 | Row | What | Notes |
 | --- | --- | --- |
 | RMV6 | **One physics** | The same two-way sum as the colony's radars (GAT6), with the antenna at cruise height, convoy height or mast height. Looking down from height costs ground clutter (RD4's clutter rule), so an aircraft sees far but not everything below **Built (slice 11): `CarriedRadarPictures` in the Radio's vehicle part, through `RadarRule`, `NoiseFloor`, `RangeInRainMetres`, `SeenRangeMetres` and `MapComponent_PhobosRadar.Shadowed`; clutter whenever it looks down on a target or at one below 100 m, with no moving-target filter [A].** |
-| RMV7 | **Its own picture and scope** | A third kind of radar picture beside the far picture and the over-the-horizon picture (`SentPicture`, `src/PhobosRadio/Services/RadarPicture.cs:116`), opened from a button on the vehicle and on its world-map object. **It reaches home only over a data link** (the radar data link upgrade, through relays: `RelayNodes.BestChain`), so a patrol far away is a picture you go and look at, or link home **Built in part (slice 11): `Dialog_CarriedRadarScope`, opened from the Radar scope button on the vehicle and on its flight, drawn with `RadarPlanDisplay` (moved out of the colony scope, the first of GAT11's pieces); a click goes to the contact on the world map. Owed: the picture home over the radar data link, and its contacts drawn on the world map.** |
+| RMV7 | **Its own picture and scope** | A third kind of radar picture beside the far picture and the over-the-horizon picture (`SentPicture`, `src/PhobosRadio/Services/RadarPicture.cs:116`), opened from a button on the vehicle and on its world-map object. **It reaches home only over a data link** (the radar data link upgrade, through relays: `RelayNodes.BestChain`), so a patrol far away is a picture you go and look at, or link home **Built in part (slice 11): `Dialog_CarriedRadarScope`, opened from the Radar scope button on the vehicle and on its flight, drawn with `RadarPlanDisplay` (moved out of the colony scope, the first of GAT11's pieces); a click goes to the contact on the world map. Owed: the picture home over the radar data link, and its contacts drawn on the world map.** **Built (Radio Framework 0.257.0): its contacts
+are marked on the world map by the same marks as a home's (`CarriedRadarMarks`), not twice where a home's radars mark them; and its picture comes
+to each home its radios reach, through relays (`CarriedSentPicture`, by `RelayNodes.BestChain` as a far colony's picture), with no data link part
+to fit, since plots are small [A]. A vehicle on that home's map sends it at once; while data links follow the signal, it comes as often as the
+way's speed carries a whole picture. A convoy's raised mast is now heard too (`CarriedRadarFleet`, one list of the radars that transmit).** |
 | RMV8 | **What it costs to run** [O] | A device on a vehicle (GAT9): a switchable electrical load with real amps (today's 20 A is a stand-in, and the fittings audit's 24 V question applies), so fuel through the alternator while the engine runs and the battery when it is off come from the existing model; wear on the radar's part by running hours (new). **On, standby and short bursts** (RD17): standby is silent and sees nothing **Built (slice 11): the radar's load is a toggle starting on standby (the owner's card of 6 Dec 2026: "Standby, as built"), with `wearRole` RadarMount and 0.002 an hour (GAT9); `AirCombat` reads a radar on standby as not working. The 24 V question of the fittings audit stays open.** |
 | RMV9 | **Being heard** | A transmitting radar is an emitter (GAT5): other factions' stations hear it (`EnemyRadars.Hears`, which today only listens for home radars) and their aircraft come looking, where the enemy skies setting allows. A message when one hears you, so it can be seen coming **Built in part (slice 11): `CarriedRadarHearing` every 250 ticks, an enemy site hearing within its own reach (the mirror of `EnemyRadars.Hears`), `NoteHeard` warning its faction's missile sites of the vehicle for 6 hours (saved), a message; the setting is "Other factions hear our carried radars" (Radio Framework, Radar page, Early warning, on). It is also an emitter (GAT5). Owed: their aircraft coming to look, which needs enemy sorties the skies do not have.** |
 
@@ -195,8 +200,8 @@ under the existing "Other factions hear our carried radars". Every figure is [A]
   (its `EarlyWarning` case), `radio.carried-radar-ground`.
 - **Cost**: the mast's look is asked on the rare tick only on designs whose fittings have a state look (a few comp lookups); the ground
   look is a pass over the world's caravans only while its scope is open and it transmits.
-- **Still owed**: its contacts drawn on the world map and its picture sent home (RMV7's second half, as for every carried radar); a
-  `perf.py` recording before and after.
+- **Still owed**: a `perf.py` recording before and after. Its contacts on the world map and its picture sent home came with RMV7's second
+  half (Radio Framework 0.257.0).
 
 ## Links
 

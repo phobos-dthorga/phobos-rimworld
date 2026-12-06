@@ -95,8 +95,10 @@ public sealed class RadarContact
     public float BearingDegrees;
     public double RangeMetres;
     public double HeightMetres;
-    /// <summary>Seen only by a radar of another colony, through the data link.</summary>
+    /// <summary>Seen only by a radar of another colony, through the data link, or since Radio 0.257.0 by a vehicle's own radar, over its radios.</summary>
     public bool Remote;
+    /// <summary>The vehicle whose own radar sent it home (Radio 0.257.0), or null.</summary>
+    public string? By;
     /// <summary>A held raid: the blurred count, "7 to 13".</summary>
     public string? Count;
     /// <summary>How old another colony's picture of it is, in ticks (Radio 0.173.0): 0 for what is seen now. It is where <see cref="Tile"/> was then.</summary>
@@ -132,8 +134,27 @@ public abstract class SentPicture
     public virtual bool Rough => false;
     /// <summary>How many times sooner what it shows is told apart.</summary>
     public virtual float Sooner => 1f;
+    /// <summary>The vehicle whose own radar it is (Radio 0.257.0), or null for a colony's or a far site's radars.</summary>
+    public virtual string? Sender => null;
 
     public abstract bool Sees(RadarTarget target, RadioRulesDef rules);
+
+    /// <summary>Takes a new picture into <see cref="Held"/>, emptied before: what flies on the home's layer that it sees. A vehicle's own radar
+    /// gives what its own picture holds instead (Radio 0.257.0), which can hold things on the ground too.</summary>
+    public virtual void Take(PlanetTile home, RadioRulesDef rules)
+    {
+        foreach (RadarTarget target in RadarTargets.InFlight())
+            if (WorldPlaces.SameLayer(home, target.Tile) && Sees(target, rules)) Held.Add(target);
+    }
+}
+
+/// <summary>
+/// Pictures that other parts send a home (Radio 0.257.0; docs/development/radar-on-the-move.md, RMV7): a vehicle's own radar, over its
+/// radios. Asked every 250 ticks for each home whose picture is looked at.
+/// </summary>
+public interface ISentPictureSource
+{
+    void Collect(Map home, List<SentPicture> into);
 }
 
 /// <summary>Another colony's radar picture as its link brings it (Radio 0.173.0; docs/development/radio-data-links.md, DL45), with its radars.</summary>
@@ -157,6 +178,7 @@ public static class RadarTargets
     private static readonly List<IRadarTargetSource> sources = new();
     private static readonly List<IMapRadarTargetSource> mapSources = new();
     private static readonly List<IOtherRadarSource> otherSources = new();
+    private static readonly List<ISentPictureSource> sentSources = new();
     private static readonly List<RadarTarget> collected = new();
     private static int collectedTick = -1;
 
@@ -173,6 +195,28 @@ public static class RadarTargets
     public static void Register(IOtherRadarSource source)
     {
         if (!otherSources.Contains(source)) otherSources.Add(source);
+    }
+
+    public static void Register(ISentPictureSource source)
+    {
+        if (!sentSources.Contains(source)) sentSources.Add(source);
+    }
+
+    /// <summary>The pictures other parts send this home now (Radio 0.257.0). A source that throws is dropped with one warning.</summary>
+    public static void SentTo(Map home, List<SentPicture> into)
+    {
+        for (int i = sentSources.Count - 1; i >= 0; i--)
+        {
+            try
+            {
+                sentSources[i].Collect(home, into);
+            }
+            catch (Exception error)
+            {
+                Log.Warning($"[PhobosRadio] A radar picture sent home ({sentSources[i].GetType().Name}) failed and is switched off: {error}");
+                sentSources.RemoveAt(i);
+            }
+        }
     }
 
     /// <summary>
@@ -361,7 +405,27 @@ public class MapComponent_PhobosRadar : MapComponent
     public List<PassiveEye> Passive => PassiveRadar.On(map);
 
     /// <summary>Whether anything at all watches this colony's sky: a radar of its own or by data link, a passive one, or one that sees over the horizon.</summary>
-    public bool AnyEyes => Watching().Count > 0 || Passive.Count > 0 || OverHorizonPictures.Any(static picture => picture.Coming);
+    public bool AnyEyes => Watching().Count > 0 || Passive.Count > 0 || OverHorizonPictures.Any(static picture => picture.Coming) || SentHome.Count > 0;
+
+    private readonly List<SentPicture> sentHome = new();
+    private int sentHomeTick = -999999;
+
+    /// <summary>
+    /// The pictures the colony's vehicles' own radars send this home over their radios (Radio 0.257.0; docs/development/radar-on-the-move.md,
+    /// RMV7): looked at again every 250 ticks. Each is kept by its source, so it remembers when it last came.
+    /// </summary>
+    public List<SentPicture> SentHome
+    {
+        get
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now - sentHomeTick < GenTicks.TickRareInterval && now >= sentHomeTick) return sentHome;
+            sentHomeTick = now;
+            sentHome.Clear();
+            RadarTargets.SentTo(map, sentHome);
+            return sentHome;
+        }
+    }
 
     private readonly List<OverHorizonPicture> overHorizon = new();
     private static readonly List<OverHorizonPicture> NoPictures = new();
@@ -539,7 +603,7 @@ public class MapComponent_PhobosRadar : MapComponent
         contacts.Clear();
         List<CompRadar> eyes = Watching();
         List<PassiveEye> passive = Passive;
-        if (eyes.Count == 0 && passive.Count == 0 && OverHorizonPictures.Count == 0) return contacts;
+        if (eyes.Count == 0 && passive.Count == 0 && OverHorizonPictures.Count == 0 && SentHome.Count == 0) return contacts;
         int? skill = WatchSkill();
         PlanetTile home = map.Tile;
         eyes.RemoveAll(radar => radar.parent.Map != map && far.Any(p => p.Home == radar.parent.Map && !p.Live));
@@ -579,7 +643,7 @@ public class MapComponent_PhobosRadar : MapComponent
     /// </summary>
     private void AddFarContacts(PlanetTile home, int now, int? skill, RadioRulesDef rules)
     {
-        List<SentPicture> all = far.Where(static sent => !sent.Live).Concat<SentPicture>(OverHorizonPictures).ToList();
+        List<SentPicture> all = far.Where(static sent => !sent.Live).Concat<SentPicture>(OverHorizonPictures).Concat(SentHome).ToList();
         if (all.Count == 0) return;
         foreach (SentPicture sent in all)
         {
@@ -591,8 +655,7 @@ public class MapComponent_PhobosRadar : MapComponent
             if (now - sent.TakenTick < sent.RefreshTicks && now >= sent.TakenTick) continue;
             sent.TakenTick = now;
             sent.Held.Clear();
-            foreach (RadarTarget target in RadarTargets.InFlight())
-                if (WorldPlaces.SameLayer(home, target.Tile) && sent.Sees(target, rules)) sent.Held.Add(target);
+            sent.Take(home, rules);
         }
         var held = new HashSet<object>(contacts.Select(c => c.Key));
         foreach (SentPicture sent in all.OrderByDescending(static picture => picture.TakenTick))
@@ -601,7 +664,7 @@ public class MapComponent_PhobosRadar : MapComponent
             foreach (RadarTarget target in sent.Held)
             {
                 if (!held.Add(target.Key)) continue;
-                AddContact(target, home, now, skill, sent is FarRadarPicture, age, rules, sent);
+                AddContact(target, home, now, skill, sent is FarRadarPicture || sent.Sender != null, age, rules, sent);
                 if (sent is OverHorizonPicture && Seen.Wants("radio.over-horizon-contact", null, target.Kind.ToString()))
                     Seen.Note("radio.over-horizon-contact", null, target.Label + ", "
                         + (Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile) * rules.radarMetresPerWorldTile / 1000.0).ToString("0") + " km", target.Kind.ToString());
@@ -641,6 +704,7 @@ public class MapComponent_PhobosRadar : MapComponent
             AgeTicks = age,
             Tile = target.Tile,
             Rough = by is { Rough: true },
+            By = by?.Sender,
         });
     }
 

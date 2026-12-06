@@ -22,11 +22,14 @@ public static class RadarPlaces
     }
 
     /// <summary>The best place known for a contact.</summary>
-    public static Vector3 Of(RadarContact contact, Map home)
+    public static Vector3 Of(RadarContact contact, Map home) => Of(contact, home.Tile);
+
+    /// <summary>The same, seen from a tile (Radio 0.257.0: a vehicle's own radar sees from where the vehicle is).</summary>
+    public static Vector3 Of(RadarContact contact, PlanetTile from)
     {
         if (contact.At is { } exact) return exact;
         if (contact is { AgeTicks: 0, Rough: false, Key: WorldObject { Destroyed: false } thing }) return thing.DrawPos;
-        Vector3 centre = Find.WorldGrid.GetTileCenter(home.Tile);
+        Vector3 centre = Find.WorldGrid.GetTileCenter(from);
         return contact.Tile.Valid ? Find.WorldGrid.GetTileCenter(contact.Tile) : OverHorizon.PointAt(centre, contact.BearingDegrees, (float)(contact.RangeMetres / 1000.0));
     }
 

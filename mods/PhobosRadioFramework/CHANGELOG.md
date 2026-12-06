@@ -62,6 +62,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.257.0] - 2026-12-06 - Draft
+
+The pieces still owed from slices 11 and 12 (radar-on-the-move.md and aircraft-countermeasures.md, in the development records), on the
+owner's card "Now" of 6 Dec 2026. Not yet tested in game (rows 2004 onwards). No setting is new.
+
+### Added
+
+- **A vehicle's own radar shows on the world map**: what an aircraft's radar, an early-warning dome or a ground surveillance mast sees is
+  marked there as a home's radar contacts are, labelled and clickable. Selected, a contact's pane says which vehicle sees it, with
+  follow and that vehicle's scope.
+- **A vehicle's own radar picture comes home over its radios**: wherever its radios reach a home's station, through relays, the home's
+  scope and world map show what it sees, said to be seen by that vehicle. With data links following the signal, it comes as often as
+  that way carries a whole picture.
+
+### Fixed
+
+- **A convoy's raised radar mast is heard by other factions**, as an aircraft's radar is: only those on a map and in flight were.
+
 ## [0.256.0] - 2026-12-06 - Draft
 
 The satellite planner's owed needs (SPL6 in satellite-planner.md, in the development records), on the owner's card "Now" of 6 Dec
