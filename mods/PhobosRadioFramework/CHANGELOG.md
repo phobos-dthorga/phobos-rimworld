@@ -62,6 +62,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.253.0] - 2026-12-06 - Draft
+
+Location Matters, rows LM4 and LM5 (location-matters-lessons.md in the development records), with D'thorga Framework 0.498.0, on the
+owner's "Go with your leans". Not yet tested in game (rows 1989 to 1991). No setting is new.
+
+### Added
+
+- **Missiles that hit a raid on its way in weaken its town** (LM4): each raider shot down is a loss for the town it set out from, and
+  takes from that town's radio savings like any other. A raid that turns back says in its letter which town will feel it, once the
+  raid was identified.
+- **A weakened town is heard on the radio** (LM5): from six hours after its last loss, for two days, a town's own radio talks of the
+  fighters who did not come back. A colony whose station reaches it, with somebody listening, hears about how many on a good line, or
+  only a faint call on a poor one. A town with no radio says nothing.
+- **Mail news names a weakened neighbour** (LM5): a town's news by mail says when a town near it is short of fighters, and for about
+  how long.
+
 ## [0.252.0] - 2026-12-06 - Draft
 
 Radio menus made clear, slice 2 (MC7, MC9, MC10, MC12 to MC15 of radio-menus-clear.md in the development records). Not yet tested in

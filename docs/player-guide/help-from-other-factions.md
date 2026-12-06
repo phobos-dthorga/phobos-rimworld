@@ -169,6 +169,11 @@ home and cost it nothing. **Not yet tested in game.**
   its last loss**. The number falls day by day.
 - **Attack or visit it before then and it has fewer defenders**, never fewer than half its usual. A big town feels the same losses less.
 - **With D'thorga Radio Framework, its radio savings take a share**, so its radios grow more slowly ([towns and neighbours](radio-towns.md#how-a-town-gets-a-new-radio)).
+- **With D'thorga Radio Framework, raiders your missiles shoot down on their way in count too**, before they ever land. A raid that
+  turns back says in its letter which town will feel it, once your radar has made out who they are.
+- **With D'thorga Radio Framework, you may hear of it on the air**: from six hours after its last loss, for two days, a town with a
+  radio talks of the fighters who did not come back. If one of your stations reaches it and somebody is listening, you get a message,
+  with about how many on a good line. A friendly town's news by mail also names a weakened town near it.
 - **Nothing about the raid itself changes.** When raids come, who sends them and how many stay your storyteller's.
 
 ## The settings

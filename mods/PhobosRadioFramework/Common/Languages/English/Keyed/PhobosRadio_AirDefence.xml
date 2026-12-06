@@ -25,6 +25,7 @@
   <PhobosAirDefence_InboundHit>A missile hit the contacts coming in towards {COLONY}. About {COUNT} still coming.</PhobosAirDefence_InboundHit>
   <PhobosAirDefence_TurnedBackLabel>Raid turned back</PhobosAirDefence_TurnedBackLabel>
   <PhobosAirDefence_TurnedBackText>The missiles of {COLONY} have broken up the raid on its way in ({WHO}): about {DOWN} shot down, and too few left to press on. What is left has turned back. It will not arrive.</PhobosAirDefence_TurnedBackText>
+  <PhobosAirDefence_TurnedBackHome>They set out from {TOWN}, and {TOWN} will feel the loss: it will be short of fighters for a while.</PhobosAirDefence_TurnedBackHome>
   <PhobosAirDefence_ContactShotDown>Shot down so far: about {DOWN}.</PhobosAirDefence_ContactShotDown>
 
   <!-- Settings. -->

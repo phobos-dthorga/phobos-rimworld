@@ -249,6 +249,9 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Not carried by relays yet: a weakened town heard on the radio** ([Location Matters, LM5](location-matters-lessons.md#the-rows), built in Radio
+0.253.0): the colony hears the town's own radio only from its stations directly, as overheard raiders are. A relay that carried it is a later step.
+
 **Leaned on by a shared mast** ([sharing a relay mast](relay-mast-sharing.md), built in Radio 0.250.0): a second relay radio doubles a mast's channels on its node, through a combiner that costs both radios 3 dB of transmit power.
 
 **Leaned on by radar on the move** ([RMV7](radar-on-the-move.md#how-it-works), designed 6 Dec 2026, not built): a vehicle's radar

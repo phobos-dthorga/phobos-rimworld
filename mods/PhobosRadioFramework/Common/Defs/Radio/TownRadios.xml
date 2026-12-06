@@ -43,6 +43,10 @@
     <!-- Each of its people a town loses to a beaten raid takes this much from its savings (Radio 0.233.0; location-matters-lessons.md, LM3) [A]: ten lost
          cost a town of 900 people some eight months of its own putting by. -->
     <lossSilver>15</lossSilver>
+    <!-- A town's radio speaks of its losses from six hours after the last, for two days; the colony hears it if a station of theirs reaches the town
+         and somebody is listening (Radio 0.253.0; location-matters-lessons.md, LM5) [A]. -->
+    <lossNewsHours>6</lossNewsHours>
+    <lossNewsDays>2</lossNewsDays>
     <mendDaysByPeople>
       <points>
         <li>(100, 25)</li>

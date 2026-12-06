@@ -108,6 +108,10 @@ public class PhobosTownRadioRulesDef : Def
     public float ownPerPersonYear = 0.25f;
     /// <summary>The silver a town takes from its savings for each of its people lost to a beaten raid (Radio 0.233.0, LM3): to arm and keep the next.</summary>
     public float lossSilver = 15f;
+    /// <summary>The hours after a town's last loss before its own radio is heard speaking of it (Radio 0.253.0, LM5) [A].</summary>
+    public float lossNewsHours = 6f;
+    /// <summary>The days after a town's last loss that its radio still speaks of it; after that it is old news, never heard (LM5) [A].</summary>
+    public float lossNewsDays = 2f;
     /// <summary>People against the days a fallen mast takes to mend.</summary>
     public SimpleCurve mendDaysByPeople = new();
     /// <summary>The longest a town the colony works with is silent, in days.</summary>

@@ -69,7 +69,7 @@ The **Radio** tab lists them by year, and the station's Log keeps them. These ol
 
 - **It saves up.** The tab says for what, and how far along it is. **A gift counts for all its worth**; a twentieth of your trade there counts too. Once you have helped, **Gifts are for** chooses what.
 - **Or bring it a set**, by caravan, pods or airdrop. It is on the air at once.
-- **A raid you beat costs its town 15 silver of its savings for each fighter it lost** (with the Framework's setting **A beaten raid weakens the town it came from** on). Not yet tested in game.
+- **A raid you beat costs its town 15 silver of its savings for each fighter it lost**, those your missiles shoot down on the way in too (with the Framework's setting **A beaten raid weakens the town it came from** on). Not yet tested in game.
 
 | You bring | They have from then on |
 | --- | --- |

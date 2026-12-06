@@ -79,6 +79,8 @@ public static class TownNews
         DestroyedSettlement? gone = Find.WorldObjects.AllWorldObjects.OfType<DestroyedSettlement>().Where(ruin => WorldPlaces.SameLayer(town.Tile, ruin.Tile))
             .Select(ruin => (Ruin: ruin, Tiles: Find.WorldGrid.ApproxDistanceInTiles(town.Tile, ruin.Tile))).Where(static each => each.Tiles <= NearTiles).OrderBy(static each => each.Tiles).FirstOrDefault().Ruin;
         if (gone != null) lines.Add("PhobosRadioAsk_NewsRuin".Translate(WorldDistance.Where(gone.Tile).Named("PLACE")).Resolve());
+        // Radio 0.253.0 (LM5): a neighbour still short of fighters after a beaten raid.
+        if (TownLossNews.NeighbourLine(town, NearTiles) is { } weakened) lines.Add(weakened);
     }
 
     static void Quarrels(Settlement town, List<string> lines)

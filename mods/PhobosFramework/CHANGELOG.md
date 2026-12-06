@@ -82,6 +82,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.498.0] - 2026-12-06 - Draft
+
+Location Matters, rows LM4 and LM5 (location-matters-lessons.md in the development records), on the owner's "Go with your leans". Not
+yet tested in game (rows 1989 to 1991). No setting is new: both follow "A beaten raid weakens the town it came from".
+
+### Added
+
+- **Raiders shot down on their way in weaken their town** (LM4): those the Radio Framework's air defence brings down before they land
+  count as losses for the town the raid set out from, as those downed, killed or captured on the ground already do.
+- **For modders: the weakened towns can be read** (LM5): TownLosses.Weakened lists every town still short of fighters, with what it
+  feels, when it last lost anyone and the days until it is whole; TownLosses.ShotDown counts raiders lost before they landed.
+
 ## [0.497.2] - 2026-12-06 - Draft
 
 Buttons that vanished now stay, greyed out with their reason (the owner's rule of 6 Dec 2026: "Never hide what is possible unless

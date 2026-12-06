@@ -575,6 +575,8 @@ public static class TownRadios
             if (map.Parent is Settlement { Faction.IsPlayer: false } there && map.mapPawns.FreeColonistsSpawned.Count > 0 && !there.Faction.HostileTo(Faction.OfPlayer)) Visited(there);
             else if (map.Parent is Settlement { Faction.IsPlayer: false } taken && map.mapPawns.FreeColonistsSpawned.Count > 0) Told(taken, "seen on a visit");
         TownOwners.Hourly(towns);
+        // Radio 0.253.0 (LM5): a town weakened by a beaten raid talks of it on its radio.
+        TownLossNews.Hourly();
         if (Find.TickManager.TicksGame % GenDate.TicksPerDay == 0) DayNow();
     }
 

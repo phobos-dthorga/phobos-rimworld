@@ -144,13 +144,19 @@ public static class RadarWarning
         float left = (float)AirDefenceRule.PointsAfterHits(before, 1, raidersPerHit, rules.radarPointsPerRaider);
         float least = Mathf.Max(rules.radarPointsPerRaider * 0.5f,
             raid.faction?.def.MinPointsToGeneratePawnGroup(fi.parms.pawnGroupKind ?? PawnGroupKindDefOf.Combat) ?? 0f);
-        raid.shotDown += Mathf.Max(1, Mathf.RoundToInt(raidersPerHit));
+        int down = Mathf.Max(1, Mathf.RoundToInt(raidersPerHit));
+        raid.shotDown += down;
+        // Radio 0.253.0 (LM4): those shot down are a loss for the town the raid set out from, as those who fall on the colony's ground are.
+        Settlement? home = TownLosses.ShotDown(fi.parms, down);
         if (left < least && queuedIncidents?.GetValue(Find.Storyteller.incidentQueue) is List<QueuedIncident> queue && queue.Remove(queued))
         {
             RaidHolds.Forget(fi);
             string who = raid.identified && raid.faction != null ? raid.faction.Name : "PhobosRadar_UnknownContacts".Translate().Resolve();
             string text = "PhobosAirDefence_TurnedBackText".Translate(raid.map.Parent.LabelCap.Named("COLONY"), who.Named("WHO"),
                 raid.shotDown.Named("DOWN")).Resolve();
+            // Named only once the raid is known for what it is: an unknown contact's town is not known either.
+            if (home != null && raid.identified)
+                text += "\n\n" + "PhobosAirDefence_TurnedBackHome".Translate(home.LabelCap.Named("TOWN")).Resolve();
             Find.LetterStack.ReceiveLetter("PhobosAirDefence_TurnedBackLabel".Translate(), text, LetterDefOf.PositiveEvent, new LookTargets(raid.map.Parent));
             RadioLog.Add(RadioLogKind.Diplomacy, text);
             if (Seen.Wants("radio.sam-raid-turned-back", by, kind))

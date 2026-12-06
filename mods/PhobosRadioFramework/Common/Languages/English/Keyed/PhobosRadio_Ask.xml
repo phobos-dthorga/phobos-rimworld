@@ -80,6 +80,7 @@
   <PhobosRadioAsk_NewsDeals>{TOWN} ({TRADER})</PhobosRadioAsk_NewsDeals>
   <PhobosRadioAsk_NewsNeighbours>Others near us who trade: {LIST}.</PhobosRadioAsk_NewsNeighbours>
   <PhobosRadioAsk_NewsEnemy>We keep a watch at night. The people of {FACTION} are no friends of ours, and {TOWN} is only {KM} km {BEARING} of us.</PhobosRadioAsk_NewsEnemy>
+  <PhobosRadioAsk_NewsLosses>{TOWN}, {KM} km {BEARING} of us, is short of fighters: a raid of theirs went badly. They say it will be about {DAYS} days before they are at full strength again.</PhobosRadioAsk_NewsLosses>
   <PhobosRadioAsk_NewsRuin>There was a settlement {PLACE}. There is not any more.</PhobosRadioAsk_NewsRuin>
   <PhobosRadioAsk_NewsWar>We are at war with {LIST}.</PhobosRadioAsk_NewsWar>
   <PhobosRadioAsk_NewsAllies>We stand with {LIST}.</PhobosRadioAsk_NewsAllies>

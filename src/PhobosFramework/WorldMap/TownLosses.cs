@@ -14,7 +14,8 @@ namespace Phobos.Framework.WorldMap;
 /// A raid beaten back weakens the town it came from, for a while (Framework 0.477.0; docs/development/location-matters-lessons.md, LM3, the idea from
 /// Location Matters by Black Phoenix; the owner's go, 6 Dec 2026). A raid with a home town (<see cref="RaidHomes"/>) has its people noted as it
 /// arrives. Each one the game counts as lost violently (downed, killed or taken prisoner: the game's own count, <c>Lord.numPawnsLostViolently</c>)
-/// is a loss for that town; one who leaves the map got home. The losses fade over <see cref="TownLossRule.RecoverDays"/>, worked out from the time,
+/// is a loss for that town; one who leaves the map got home. Since Framework 0.498.0 (LM4) so are raiders the colony's air defence shoots down on
+/// their way in (<see cref="ShotDown"/>), and the Radio Framework reads <see cref="Weakened"/> for its news (LM5). The losses fade over <see cref="TownLossRule.RecoverDays"/>, worked out from the time,
 /// never ticked. While they last, the town's pane says so, and a town whose map is made in that time (the player attacks or visits) has fewer
 /// defenders (<see cref="ThinDefenders"/>). Others hear of each loss through <see cref="Lost"/>: the Radio Framework takes a share of the town's
 /// radio savings. Behind the setting "Beaten raids weaken their town", on by default.
@@ -111,6 +112,21 @@ public static class TownLosses
         Lost?.Invoke(town, 1);
     }
 
+    /// <summary>
+    /// Raiders shot down on their way in, before they could land (Framework 0.498.0, LM4): a loss for their home town, as those who fall on the
+    /// colony's ground are. Others hear of it through <see cref="Lost"/>. The town, or null when the raid has none or the setting is off.
+    /// </summary>
+    public static Settlement? ShotDown(IncidentParms? parms, int count)
+    {
+        if (!On || count <= 0 || RaidHomes.For(parms) is not { } home || Read() is not { } lists) return null;
+        Add(lists, home, count);
+        if (Seen.Wants("world.town-losses-shot-down", null))
+            Seen.Note("world.town-losses-shot-down", null, home.LabelCap + ": " + count, null,
+                new[] { new KeyValuePair<string, double>("count", count), new KeyValuePair<string, double>("felt", Felt(home)) });
+        Lost?.Invoke(home, count);
+        return home;
+    }
+
     static void Add(Lists lists, Settlement town, int more)
     {
         int at = lists.towns.IndexOf(town.ID);
@@ -141,6 +157,27 @@ public static class TownLosses
         // Forgotten once it is over, so the list holds only towns still weakened.
         if (felt <= 0.0) RemoveAt(lists.towns, lists.hundredths, lists.ticks, at);
         return (felt, since);
+    }
+
+    /// <summary>
+    /// Every town still weakened, with what it feels, when it last lost anyone and the days until it is whole (Framework 0.498.0, for the Radio
+    /// Framework's news, LM5). Towns that are over it, or gone, are forgotten on the way. Empty with the setting off. Cost: one pass over a short list.
+    /// </summary>
+    public static void Weakened(List<TownLoss> into)
+    {
+        into.Clear();
+        if (!On || Read() is not { towns.Count: > 0 } lists) return;
+        for (int i = lists.towns.Count - 1; i >= 0; i--)
+        {
+            double since = DaysSince(lists.ticks[i]);
+            double felt = TownLossRule.Remaining(lists.hundredths[i] / 100.0, since);
+            if (felt <= 0.0 || TownOf(lists.towns[i]) is not { } town)
+            {
+                RemoveAt(lists.towns, lists.hundredths, lists.ticks, i);
+                continue;
+            }
+            into.Add(new TownLoss(town, felt, lists.ticks[i], TownLossRule.DaysToFull(since)));
+        }
     }
 
     /// <summary>The losses a town still feels; 0 with none, or with the setting off.</summary>
@@ -181,6 +218,9 @@ public static class TownLosses
                 new[] { new KeyValuePair<string, double>("share", share) });
     }
 }
+
+/// <summary>A weakened town (Framework 0.498.0): the losses it still feels, the tick of its last, and the days until it is at full strength.</summary>
+public readonly record struct TownLoss(Settlement Town, double Felt, int LastTick, int DaysToFull);
 
 public class WorldObjectCompProperties_PhobosTownLosses : WorldObjectCompProperties
 {

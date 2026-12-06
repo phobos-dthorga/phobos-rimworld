@@ -18,6 +18,9 @@
   <PhobosRadioTown_Says>{TELLER} of {FACTION} speaks of {TOWN}. {WHAT}</PhobosRadioTown_Says>
   <PhobosRadioTown_HeardOnCall>{COLONIST} talks with {TOWN}, and hears how it was there. {WHAT}</PhobosRadioTown_HeardOnCall>
   <PhobosRadioTown_HeardThere>Your people hear a story in {TOWN}. {WHAT}</PhobosRadioTown_HeardThere>
+  <!-- Radio 0.253.0 (LM5): a town weakened by a beaten raid, heard talking of it on its own radio. -->
+  <PhobosRadioTownLosses_Heard>{LISTENER} overheard {TOWN}'s radio: talk of the fighters they sent out, and of the {COUNT} who did not come back. {TOWN} will be short of fighters for a while.</PhobosRadioTownLosses_Heard>
+  <PhobosRadioTownLosses_Faint>{LISTENER} caught a faint call from {TOWN}: something about fighters who did not come back.</PhobosRadioTownLosses_Faint>
   <PhobosRadioTown_PastSaid>In {YEAR}: {WHAT}</PhobosRadioTown_PastSaid>
   <PhobosRadioTown_PastTitle>What you know of their past</PhobosRadioTown_PastTitle>
   <PhobosRadioTown_PastNone>Nobody has told you anything yet. Friends on the radio, visitors, a call now and then and your own people in the town will.</PhobosRadioTown_PastNone>
