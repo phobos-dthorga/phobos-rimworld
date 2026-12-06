@@ -323,7 +323,20 @@
       <li><band>PhobosRadio_HF10</band><gainDbi>-2</gainDbi></li>
     </gainByBand>
     <heightMetres>3</heightMetres>
-    <untunedLossDb>3</untunedLossDb>
+    <!-- Slice 24 of the 6 Dec 2026 round (FDP4): its SWR band by band [authored], worst on the longest waves where it is shortest. Behind
+         a set with no tuner it loses about 1 to 8 dB (3.3 on average, where it was a flat 3); behind a set's 10:1 tuner well under 1 dB,
+         but on 160 m it is beyond the tuner. -->
+    <swrByBand>
+      <li><band>PhobosRadio_HF160</band><swr>15</swr></li>
+      <li><band>PhobosRadio_HF80</band><swr>9</swr></li>
+      <li><band>PhobosRadio_HF40</band><swr>6</swr></li>
+      <li><band>PhobosRadio_HF30</band><swr>5</swr></li>
+      <li><band>PhobosRadio_HF20</band><swr>4.5</swr></li>
+      <li><band>PhobosRadio_HF17</band><swr>4</swr></li>
+      <li><band>PhobosRadio_HF15</band><swr>3.5</swr></li>
+      <li><band>PhobosRadio_HF12</band><swr>3</swr></li>
+      <li><band>PhobosRadio_HF10</band><swr>2.5</swr></li>
+    </swrByBand>
   </Phobos.Radio.Vehicles.VehicleHfAntennaDef>
   <Phobos.Radio.Vehicles.VehicleHfAntennaDef>
     <defName>PhobosVehicleHfAntenna_TunedWhip</defName>
@@ -342,6 +355,8 @@
       <li><band>PhobosRadio_HF10</band><gainDbi>-1</gainDbi></li>
     </gainByBand>
     <heightMetres>4</heightMetres>
+    <!-- Slice 24 (FDP4): it tunes itself at its base, so the cable sees no mismatch; its own tuner costs half a decibel [authored]. -->
+    <tunesItself>true</tunesItself>
   </Phobos.Radio.Vehicles.VehicleHfAntennaDef>
   <Phobos.Radio.Vehicles.VehicleHfAntennaDef>
     <defName>PhobosVehicleHfAntenna_HaltWire</defName>
@@ -354,7 +369,20 @@
     <heightMetres>6</heightMetres>
     <horizontal>true</horizontal>
     <haltedOnly>true</haltedOnly>
-    <untunedLossDb>10</untunedLossDb>
+    <!-- Slice 24 (FDP4): a wire cut for 80 m, for the sky wave at a halt [authored]: matched there, worse as the waves shorten. Behind a set
+         with no tuner about 1 dB on 80 m to 8.5 dB on 10 m (it was a flat 10); behind a 10:1 tuner under 1 dB from 80 to 20 m, and beyond
+         the tuner from 17 m up and on 160 m. -->
+    <swrByBand>
+      <li><band>PhobosRadio_HF160</band><swr>12</swr></li>
+      <li><band>PhobosRadio_HF80</band><swr>2.5</swr></li>
+      <li><band>PhobosRadio_HF40</band><swr>5</swr></li>
+      <li><band>PhobosRadio_HF30</band><swr>8</swr></li>
+      <li><band>PhobosRadio_HF20</band><swr>10</swr></li>
+      <li><band>PhobosRadio_HF17</band><swr>12</swr></li>
+      <li><band>PhobosRadio_HF15</band><swr>14</swr></li>
+      <li><band>PhobosRadio_HF12</band><swr>16</swr></li>
+      <li><band>PhobosRadio_HF10</band><swr>18</swr></li>
+    </swrByBand>
   </Phobos.Radio.Vehicles.VehicleHfAntennaDef>
   <Phobos.Radio.Vehicles.VehicleHfAntennaDef>
     <defName>PhobosVehicleHfAntenna_AircraftWire</defName>
@@ -374,7 +402,19 @@
     </gainByBand>
     <heightMetres>2</heightMetres>
     <horizontal>true</horizontal>
-    <untunedLossDb>3</untunedLossDb>
+    <!-- Slice 24 (FDP4): a trailing or fixed wire, short for the long waves [authored]. Behind a set with no tuner about 1 to 6.5 dB (2.9 on
+         average, where it was a flat 3); behind a 10:1 tuner well under 1 dB, but beyond it on 160 m. -->
+    <swrByBand>
+      <li><band>PhobosRadio_HF160</band><swr>12</swr></li>
+      <li><band>PhobosRadio_HF80</band><swr>8</swr></li>
+      <li><band>PhobosRadio_HF40</band><swr>5.5</swr></li>
+      <li><band>PhobosRadio_HF30</band><swr>5</swr></li>
+      <li><band>PhobosRadio_HF20</band><swr>4</swr></li>
+      <li><band>PhobosRadio_HF17</band><swr>3.5</swr></li>
+      <li><band>PhobosRadio_HF15</band><swr>3.2</swr></li>
+      <li><band>PhobosRadio_HF12</band><swr>3</swr></li>
+      <li><band>PhobosRadio_HF10</band><swr>2.5</swr></li>
+    </swrByBand>
   </Phobos.Radio.Vehicles.VehicleHfAntennaDef>
 
   <!-- What every set shares: a moving vehicle's own engine and ignition cost its HF receiver 6 dB (authored; real mobile HF stations

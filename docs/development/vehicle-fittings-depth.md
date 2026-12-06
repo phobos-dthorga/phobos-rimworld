@@ -1,8 +1,8 @@
 # How deep each vehicle fitting runs, and which to deepen next (6 Dec 2026)
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
-(the owner's go for the whole round, 6 Dec 2026). **FDP3 is built** (D'thorga Framework 0.485.0, Radio Framework 0.241.0, test row 1962): see
-"FDP3 as built" below. Not yet tested in game. FDP4 to FDP14 are not built yet; most lean on
+(the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 to FDP14 are not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -153,7 +153,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP1 | **Countermeasures against our own SAMs**, then flares and chaff that look and work like the real thing | The one emitter model, a luring rule | [Aircraft countermeasures](aircraft-countermeasures.md) |
 | FDP2 | **The radar kit and the terrain-following radar made real** | `RadarRule` (moved to the Framework, GAT6) | [Radar on the move](radar-on-the-move.md) (RMV1, RMV2) |
 | FDP3 | **The warning receiver by the sum** | The radar's one-way half | RD16 in [radar and air defence](radar-and-air-defence.md). **Built**, Framework 0.485.0, row 1962 |
-| FDP4 | **The HF tuner by its standing-wave loss** | `TunerRule` | `radio-vehicle-hf.md` already plans it |
+| FDP4 | **The HF tuner by its standing-wave loss** | `TunerRule` | `radio-vehicle-hf.md` already plans it. **Built**, Radio 0.242.0, row 1963 |
 | FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | — |
 | FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | — |
 | FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | — |
@@ -200,3 +200,28 @@ D'thorga Framework 0.485.0 and Radio Framework 0.241.0; test row 1962. Not yet t
   have. **perf recording owed, before and after**: by reasoning, one distance per hostile site once a second for each of the player's
   aircraft in flight with a working receiver (the high ground only for a site within hearing), and the flying radars read once every 250
   ticks for every flight together.
+
+## FDP4 as built (slice 24, 6 Dec 2026)
+
+Radio Framework 0.242.0; test row 1963. Not yet tested in game.
+
+- **Each vehicle HF antenna has an SWR on each band** [authored] (`swrByBand`, `swr` for a band not listed), and what it loses on a band
+  is the home station's own `TunerRule.FeedLossDb`: a few metres of matched cable (0.2 dB [A]) made lossier by the mismatch, and the
+  reflected power as well where nothing tunes it out. A set with a tuner matches up to its `tunerMaxSwr` (10:1 [A], as a vehicle set's
+  tuner is made for whips and wires; a home station's built-in tuner is written at 3:1). The motorised whip tunes itself at its base
+  (`tunesItself`): the cable sees no mismatch and its own tuner costs 0.5 dB [A].
+- **The figures, by band from 160 m to 10 m**:
+
+  | Antenna | Behind a set with no tuner | Behind a 10:1 tuner |
+  | --- | --- | --- |
+  | HF whip | 7.6, 5.3, 3.7, 3.0, 2.7, 2.3, 2.0, 1.6, 1.2 dB (3.3 on average; it was a flat 3) | 0.3 to 0.8 dB, but 7.6 on 160 m, beyond the tuner |
+  | HF wire aerial (aircraft) | 6.5 down to 1.2 dB (2.9 on average; it was a flat 3) | 0.3 to 0.7 dB, but 6.5 on 160 m |
+  | HF halt wire, cut for 80 m | 6.5 on 160 m, 1.2 on 80 m, rising to 8.5 on 10 m (it was a flat 10) | 0.3 to 0.9 dB from 80 to 20 m; beyond the tuner on 160 m and from 17 m up |
+  | Motorised HF whip | 0.7 dB everywhere (it was 0) | the same |
+
+- **What changes in play**: behind a set with a tuner an antenna was free before; now it pays well under a decibel, and on the bands
+  beyond the tuner it loses as if there were none. The convoy's way home picks the band that gets through, so the halt wire still
+  does its work on 80 and 40 m. Another modder's antenna with no SWR figures keeps the flat `untunedLossDb` as before.
+- **Owed**: the vehicle's Fittings tab could show the SWR band by band, as the home station's SWR meter does; not built.
+  **perf recording owed, before and after**: by reasoning, a few more sums per band where an end is built, which is already only asked
+  at most once a tenth of a game hour a convoy.

@@ -91,7 +91,9 @@ Every set: 100 W, single-sideband voice, 80 m to 10 m (the common rating of mobi
 - **The gains are authored and approximate.** A short whip is a few hundredths of a wavelength on 80 m, and mobile whips there are
   commonly put at a few per cent efficient (**unverified**: no source read). The manpack's whip stays at its flat −8 dBi.
 - **The tuner's loss is a stand-in** [A] for the SWR sums the HF station's slice E designs; when that is built, a vehicle's antenna
-  can take the same rule.
+  can take the same rule. **Done in slice 24 of the 6 Dec 2026 round** (FDP4, Radio Framework 0.242.0): each antenna has an SWR on each
+  band [authored] and loses, band by band, what the home station's `TunerRule` says, through the set's tuner (10:1 [A]) where it has
+  one. The table's "Behind a set with no tuner" row is now an average: see [FDP4 as built](vehicle-fittings-depth.md#fdp4-as-built-slice-24-6-dec-2026).
 
 ### The convoy's way home [O]
 

@@ -62,6 +62,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.242.0] - 2026-12-06 - Draft
+
+Vehicle HF antennas lose by their standing-wave ratio, band by band, as the home station's do. Not yet tested in game (row 1963). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP4).
+
+### Changed
+
+- **Vehicle HF antennas lose by their SWR, band by band** (FDP4, slice 24 of the 6 Dec 2026 round): each has a standing-wave ratio on each band, and the home station's tuner rule says what it loses through a short cable, with the set's tuner matching up to 10:1. Behind the rack set the whip now loses about 1 to 8 dB (most on the longest waves) where it lost a flat 3; the halt wire, cut for 80 m, about 1 dB there, rising to 8.5 on 10 m, where it lost a flat 10. Behind a set with a tuner an antenna pays well under a decibel, but on a band beyond the tuner (160 m for the whips, 17 to 10 m and 160 m for the halt wire) it loses as if there were none. The motorised whip tunes itself, for 0.7 dB everywhere.
+
+### For modders
+
+- **VehicleHfAntennaDef** gains swrByBand, swr, tunesItself, ownTunerLossDb and cableLossDb, and **VehicleHfSetDef** gains tunerMaxSwr. An antenna with no SWR figures keeps its flat untunedLossDb as before.
+
 ## [0.241.0] - 2026-12-06 - Draft
 
 The radar's high ground hides a site from an aircraft's warning receiver. Not yet tested in game (row 1962). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP3).

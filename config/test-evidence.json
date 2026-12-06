@@ -154,6 +154,7 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1963": {"parts": {"Behind the rack set the whip and the wire get through less well": [{"key": "radio.vehicle-hf-untuned", "expect": {"lossDb": "1..12"}}], "the halt wire still works on 80 and 40 m": ["radio.vehicle-hf-beyond-tuner"]}},
     "1962": {"parts": {"a message says the warning receiver hears a radar": ["aircraft.warning-receiver-heard"]}},
     "1961": {"parts": {
       "Up to three windows are listed": ["radio.satellite-windows"],
@@ -1629,7 +1630,7 @@
     "867": {"parts": {"home by HF voice": [{"key": "radio.vehicle-hf-reach", "variant": "voice"}],
       "home by Morse on HF": [{"key": "radio.vehicle-hf-reach", "variant": "morse"}],
       "home by digital on HF": [{"key": "radio.vehicle-hf-reach", "variant": "digital"}]}},
-    "868": [{"key": "radio.vehicle-hf-untuned", "expect": {"lossDb": "3..10"}}],
+    "868": [{"key": "radio.vehicle-hf-untuned", "expect": {"lossDb": "1..12"}}],
     "869": {"parts": {"passed on with someone aboard": [{"key": "radio.vehicle-hf-pass-on", "variant": "attended"}],
       "passed on with nobody aboard": [{"key": "radio.vehicle-hf-pass-on", "variant": "unattended"}]}},
     "870": {"parts": {"the engine heard": [{"key": "radio.vehicle-hf-engine-noise", "variant": "heard", "expect": {"needDb": "= 6"}}],
@@ -2802,6 +2803,7 @@
      "then": {"key": "vehicles.route-leader", "variant": "back"}}
   ],
   "shared": {
+    "radio.vehicle-hf-untuned": "rows 868 and 1963 both see an antenna lose behind a set with no tuner: 868 the antennas fitted at all, 1963 the losses band by band by SWR (Radio 0.242.0)",
     "vehicles.turret-hand-cranked": "rows 124 and 137 both test a gun cranked by hand: 124 the turret drive on a flat battery, 137 each gun on its own mount",
     "vehicles.spall-liner-caught": "rows 304 and 394 both see a liner catch spall: 304 on our trucks, 394 on another author's vehicle marked as lined (the Bradley)",
     "vehicles.spall-relined": "rows 305 and 394 both see a liner re-lined: 305 on our trucks, 394 on another author's vehicle marked as lined (the Bradley)",

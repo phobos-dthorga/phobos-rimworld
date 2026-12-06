@@ -24,8 +24,12 @@ public class VehicleHfSetDef : Def
     public string needsGrant = "";
     /// <summary>The radio inside: a thing with a radio comp, made once and never spawned. Its Morse key, modem and clock are its comp's.</summary>
     public ThingDef? unit;
-    /// <summary>A tuner inside: an antenna that needs one loses nothing for the lack of it.</summary>
+    /// <summary>A tuner inside: it matches an antenna's mismatch, band by band, up to <see cref="tunerMaxSwr"/>.</summary>
     public bool tuner;
+    /// <summary>The worst SWR its tuner matches (slice 24 of the 6 Dec 2026 round, FDP4): beyond it the reflected power is lost as well
+    /// (<c>TunerRule.FeedLossDb</c>). [Authored] 10:1, as a vehicle set's tuner is made for whips and wires; a home station's built-in tuner
+    /// is written at 3:1.</summary>
+    public float tunerMaxSwr = 10f;
     /// <summary>Automatic link establishment: it answers and passes calls on with nobody aboard.</summary>
     public bool automaticLink;
     /// <summary>How much of the vehicle's own engine noise its noise blanker cuts, in dB.</summary>
@@ -37,6 +41,7 @@ public class VehicleHfSetDef : Def
         if (needsGrant.NullOrEmpty()) yield return "names no grant";
         if (unit?.GetCompProperties<CompProperties_Radio>() == null) yield return "its unit has no radio";
         if (noiseBlankerDb < 0f) yield return "noiseBlankerDb must not be below 0";
+        if (tuner && tunerMaxSwr < 1f) yield return "a set with a tuner needs tunerMaxSwr of 1 or more";
     }
 }
 
@@ -55,8 +60,43 @@ public class VehicleHfAntennaDef : Def
     public bool horizontal;
     /// <summary>Up only while the vehicle stands still: a wire strung out to a pole.</summary>
     public bool haltedOnly;
-    /// <summary>What it loses on every band behind a set with no tuner, in dB; 0 for an antenna that tunes itself.</summary>
+    /// <summary>What it loses on every band behind a set with no tuner, in dB; 0 for an antenna that tunes itself. Read only for an antenna
+    /// with no SWR figures (<see cref="swrByBand"/>, <see cref="swr"/>): kept for other modders' Defs from before slice 24.</summary>
     public float untunedLossDb;
+    /// <summary>
+    /// Its SWR on each band (slice 24 of the 6 Dec 2026 round; FDP4 in docs/development/vehicle-fittings-depth.md), and on a band not listed
+    /// (<see cref="swr"/>; 0 with no SWR figures at all): with them, what it loses on a band comes from the home station's own tuner rule
+    /// (<c>TunerRule.FeedLossDb</c>), through the set's tuner when it has one.
+    /// </summary>
+    public List<BandSwr> swrByBand = new();
+    public float swr;
+    /// <summary>It tunes itself at its base (a motorised whip): the cable sees no mismatch, and only <see cref="ownTunerLossDb"/> is paid.</summary>
+    public bool tunesItself;
+    public float ownTunerLossDb = 0.5f;
+    /// <summary>The short cable from the set to it, matched, in dB [authored: a few metres of coax on HF].</summary>
+    public float cableLossDb = 0.2f;
+
+    /// <summary>Whether its losses come from its SWR (slice 24) rather than the flat <see cref="untunedLossDb"/>.</summary>
+    public bool BySwr => tunesItself || swr >= 1f || swrByBand.Count > 0;
+
+    /// <summary>Its SWR on a band: listed, else <see cref="swr"/>, else matched.</summary>
+    public float SwrOn(BandDef band)
+    {
+        foreach (BandSwr entry in swrByBand) if (entry.band == band) return entry.swr;
+        return System.Math.Max(1f, swr);
+    }
+
+    /// <summary>Its gain on a band, before any loss: listed, else <see cref="gainDbi"/>.</summary>
+    public float GainOn(BandDef band)
+    {
+        foreach (BandGain entry in gainByBand) if (entry.band == band) return entry.gainDbi;
+        return gainDbi;
+    }
+
+    /// <summary>What it loses on a band behind this set, in dB: by its SWR and the set's tuner (slice 24), or the flat figure without SWR figures.</summary>
+    public float LossOn(BandDef band, VehicleHfSetDef set) =>
+        !BySwr ? (set.tuner ? 0f : untunedLossDb)
+            : (float)TunerRule.FeedLossDb(cableLossDb, SwrOn(band), set.tuner ? set.tunerMaxSwr : 0.0, tunesItself, ownTunerLossDb);
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -65,6 +105,8 @@ public class VehicleHfAntennaDef : Def
         if (heightMetres <= 0f) yield return "heightMetres must be above 0";
         if (untunedLossDb < 0f) yield return "untunedLossDb must not be below 0";
         if (gainByBand.Any(g => g.band == null)) yield return "a gain names no band";
+        if (swrByBand.Any(s => s.band == null || s.swr < 1f)) yield return "an SWR names no band, or is below 1";
+        if (cableLossDb < 0f || ownTunerLossDb < 0f) yield return "cableLossDb and ownTunerLossDb must not be below 0";
     }
 }
 
@@ -163,14 +205,24 @@ public static class VehicleHf
     public static RadioEndpoint? EndOf(VehiclePawn vehicle)
     {
         if (SetOf(vehicle) is not { } set || RadioOf(set) is not { } radio || WhyNot(vehicle) != HfFault.None || AntennaOf(vehicle) is not { } antenna) return null;
-        float loss = set.tuner ? 0f : antenna.untunedLossDb;
+        // Slice 24 of the 6 Dec 2026 round (FDP4): what it loses comes band by band from its SWR and the set's tuner, as at a home station.
         Dictionary<BandDef, float>? byBand = null;
-        foreach (BandGain gain in antenna.gainByBand)
-            if (gain.band != null) (byBand ??= new Dictionary<BandDef, float>())[gain.band] = gain.gainDbi - loss;
-        if (loss > 0f && Seen.Wants("radio.vehicle-hf-untuned", vehicle))
-            Seen.Note("radio.vehicle-hf-untuned", vehicle, antenna.label, null, new[] { new KeyValuePair<string, double>("lossDb", loss) });
+        float worst = 0f;
+        bool beyond = false;
+        foreach (BandDef band in radio.Props.bands)
+        {
+            float loss = antenna.LossOn(band, set);
+            worst = System.Math.Max(worst, loss);
+            beyond |= set.tuner && antenna.BySwr && !antenna.tunesItself && antenna.SwrOn(band) > set.tunerMaxSwr;
+            (byBand ??= new Dictionary<BandDef, float>())[band] = antenna.GainOn(band) - loss;
+        }
+        float flat = radio.Props.bands.Count > 0 ? antenna.LossOn(radio.Props.bands[0], set) : antenna.LossOn(null!, set);
+        if (!set.tuner && worst > 0f && Seen.Wants("radio.vehicle-hf-untuned", vehicle))
+            Seen.Note("radio.vehicle-hf-untuned", vehicle, antenna.label, null, new[] { new KeyValuePair<string, double>("lossDb", worst) });
+        if (beyond && Seen.Wants("radio.vehicle-hf-beyond-tuner", vehicle))
+            Seen.Note("radio.vehicle-hf-beyond-tuner", vehicle, antenna.label + " behind " + set.label, null, new[] { new KeyValuePair<string, double>("lossDb", worst) });
         // Radio 0.139.0: where it stands on a map, so the machines round it are heard there.
-        return new RadioEndpoint(vehicle, vehicle.Spawned ? vehicle.Position : IntVec3.Zero, radio, radio.Props.bands, antenna.heightMetres, antenna.gainDbi - loss, NoFeedline, antenna.LabelCap)
+        return new RadioEndpoint(vehicle, vehicle.Spawned ? vehicle.Position : IntVec3.Zero, radio, radio.Props.bands, antenna.heightMetres, antenna.gainDbi - flat, NoFeedline, antenna.LabelCap)
         {
             Horizontal = antenna.horizontal,
             GainByBand = byBand,
