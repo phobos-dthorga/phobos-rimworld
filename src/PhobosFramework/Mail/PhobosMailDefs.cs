@@ -84,6 +84,12 @@ public class PhobosMailWorker
         foreach (MailAction action in Shows(message)) yield return action;
     }
 
+    /// <summary>
+    /// The replies its Answer offers (Framework 0.506.0; docs/development/radio-mail-answers.md, MA8): asked when the reply sheet opens. None keeps whatever Answer did before,
+    /// such as a page to write on. Other mods add theirs with a <see cref="PhobosMailReplyDef"/>.
+    /// </summary>
+    public virtual IEnumerable<MailReply> Replies(PhobosMessage message) => System.Linq.Enumerable.Empty<MailReply>();
+
     /// <summary>A picture that came in it, or null.</summary>
     public virtual Texture? Picture(PhobosMessage message) => null;
 

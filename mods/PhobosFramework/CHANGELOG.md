@@ -82,6 +82,20 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.506.0] - 2026-12-07 - Draft
+
+The reply sheet a letter's Answer opens (MA8 to MA10 and MA16 of radio-mail-answers.md, in the development records; the owner's go-ahead of 7 Dec
+2026 for slices 2 to 4). Not yet tested in game (row 2029). No setting is new; D'thorga Radio Framework 0.267.0 gives the first replies.
+
+### Added
+
+- **For modders: replies to a letter** (MailReply, PhobosMailWorker.Replies, PhobosMailReplyDef): what a reply is called and says, its
+  size, time and cost, what may come of it as a range ("+2 to +4 goodwill"), and what it sends. A mail kind's worker offers its own; another
+  mod adds a reply to any kind in XML with a worker.
+- **For modders: the reply sheet** (Dialog_MailReplies), which names the letter answered, lists its replies and sends the one pressed, with
+  a way back to a page to write on.
+- **For modders: what a letter names, kept as data beside its words** (MailFactsRule), so a reply can read the places and goods it named.
+
 ## [0.505.0] - 2026-12-07 - Draft
 
 What came of a letter, kept as data, and the record of what was sent (MA11, MA12, MA40, MA44 and MA67 of radio-mail-answers.md, in the
@@ -97,7 +111,7 @@ development records; D'thorga Radio Framework 0.266.0). Not yet tested in game (
 - **For modders: a list of results to draw** (MailResultsView), and four small marks drawn in code (PhobosMarks.Dot, Diamond, Square,
   Ring).
 
-
+## [0.504.1] - 2026-12-07 - Draft
 
 D'thorga Framework's share of the mail's faults (radio-mail-answers.md in the development records, MA2, MA5 and MA7; D'thorga Radio
 Framework 0.265.1). Not yet tested in game (row 2027). No setting is new.

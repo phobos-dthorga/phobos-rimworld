@@ -62,6 +62,26 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.267.0] - 2026-12-07 - Draft
+
+Answer opens a reply sheet (MA8, MA9, MA10 and MA16 of radio-mail-answers.md, in the development records; the owner's go-ahead of 7 Dec 2026
+for slices 2 to 4). Not yet tested in game (row 2029). No setting is new; D'thorga Framework 0.506.0 gives the sheet.
+
+### Added
+
+- **Answer opens a sheet of replies that fit the letter**, each sent with one press: Good wishes to a town's news, Ask after each
+  neighbour the news names, Write on to a town's answer, and Good news to a letter from another of your homes. Each shows its size,
+  how long its answer would take, what it costs, and what may come of it, from the same figures the result is given by. Write a letter
+  instead opens the page to write on, as Answer did; a letter with no replies still opens it at once.
+- **A reply knows which letter it answers**: Sent says so ("in answer to ...").
+- **For modders: a reply that sends a piece, in XML alone** (RadioReplySends with RadioReplyExtension): what it sends, to the writer or
+  to each neighbour a news letter names, and which writers it fits. The four above are written that way. A news letter keeps the
+  neighbours, the weakened town and the goods it named as data.
+
+### Fixed
+
+- **The changelog's 0.265.1 entry has its heading back**: it was lost when 0.266.0 was written.
+
 ## [0.266.0] - 2026-12-07 - Draft
 
 What came of a letter, as figures, and a Sent tab (MA11, MA12, MA40 to MA44 and MA67 of radio-mail-answers.md, in the development records;
@@ -82,7 +102,7 @@ Framework 0.505.0 keeps the results and the records.
 
 - **A town's thanks for a letter and the cheer a letter between homes brings are figures under it now**, not a line of words in its note.
 
-
+## [0.265.1] - 2026-12-07 - Draft
 
 The faults in the mail the owner's pictures showed (MA1 to MA7 of radio-mail-answers.md, in the development records; the owner's choice of
 7 Dec 2026: the faults first). Not yet tested in game (row 2027). No setting is new; D'thorga Framework 0.504.1 carries its share.

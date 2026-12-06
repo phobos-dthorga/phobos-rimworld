@@ -48,8 +48,11 @@ public sealed partial class Window_RadioMail
                 MailSentState.CalledBack => ("PhobosRadioSent_CalledBack".Translate().Resolve(), Soft),
                 _ => ("PhobosRadioSent_Arrived".Translate().Resolve(), PhobosWidgets.Good),
             };
-            sentRows.Add(new SentRow(record, icon, "PhobosRadioSent_Title".Translate(record.what.Named("WHAT"), record.to.Named("TO")).Resolve(), when, state, colour,
-                MailResultsView.Lines(record.results)));
+            // Radio 0.267.0 (MA8): a reply says which letter it answered, while that letter is kept.
+            string title = record.answers > 0 && PhobosMail.WithId(record.answers) is { } answered
+                ? "PhobosRadioSent_TitleAnswering".Translate(record.what.Named("WHAT"), record.to.Named("TO"), answered.subject.Named("SUBJECT")).Resolve()
+                : "PhobosRadioSent_Title".Translate(record.what.Named("WHAT"), record.to.Named("TO")).Resolve();
+            sentRows.Add(new SentRow(record, icon, title, when, state, colour, MailResultsView.Lines(record.results)));
         }
     }
 

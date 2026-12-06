@@ -257,7 +257,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.
-- [Mail that answers back](radio-mail-answers.md) (7 Dec 2026): replies, results, Sent, new kinds, ties; MA1 to MA68. Slices 0 and 1 built, untested.
+- [Mail that answers back](radio-mail-answers.md) (7 Dec 2026): replies, results, Sent, new kinds, ties; MA1 to MA68. Slices 0 to 2 built, untested.
 
 ## Art and sound
 

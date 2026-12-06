@@ -32,4 +32,12 @@
 
 Each letter takes about 2 to 3 kB in the save, so 1,000 of them are 2 to 3 MB.</PhobosFramework_SettingMostMailKeptDesc>
   <PhobosFramework_MostMailKeptOption>{MOST} letters</PhobosFramework_MostMailKeptOption>
+  <!-- The reply sheet (Framework 0.506.0; docs/development/radio-mail-answers.md, MA8 and MA10): a letter's Answer, with the replies that fit it. -->
+  <PhobosMail_ReplyTitle>In answer to {FROM}, {SUBJECT}</PhobosMail_ReplyTitle>
+  <PhobosMail_ReplySend>Send</PhobosMail_ReplySend>
+  <PhobosMail_ReplyWrite>Write a letter instead</PhobosMail_ReplyWrite>
+  <PhobosMail_ReplyWriteTip>Choose what to send, and how urgent it is, on the page to write on.</PhobosMail_ReplyWriteTip>
+  <PhobosMail_Range>{LOW} to {HIGH}</PhobosMail_Range>
+  <PhobosMail_MayBring>{RANGE} {KIND}</PhobosMail_MayBring>
+  <PhobosMail_MayBringDays>{RANGE} {KIND} for {DAYS} days</PhobosMail_MayBringDays>
 </LanguageData>

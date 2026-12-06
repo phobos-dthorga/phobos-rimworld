@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Replies on a letter's Answer sheet (Radio 0.267.0; docs/development/radio-mail-answers.md, MA8, MA9 and MA16). Each sends a piece of the mail that carries the number of the letter it
+    answers. A modder adds one to any kind of letter the same way: a PhobosMailReplyDef with the kinds it answers, and, for a reply that sends a piece, the worker
+    Phobos.Radio.UI.RadioReplySends with a RadioReplyExtension naming what it sends (sends), to whom (Writer, or each Neighbour a news letter names) and which writers it fits
+    (Any, Town or Home). Its size, time, cost and what may come of it are read from the piece's own Def. The labels and words are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyGoodWishes</defName>
+    <label>good wishes</label>
+    <description>A page of thanks for their news, and good wishes from everyone here.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySends</workerClass>
+    <kinds>
+      <li>PhobosRadio_TownNews</li>
+    </kinds>
+    <order>30</order>
+    <modExtensions>
+      <li Class="Phobos.Radio.UI.RadioReplyExtension">
+        <sends>PhobosRadio_MailLetter</sends>
+        <writer>Town</writer>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyAskAfter</defName>
+    <label>ask after a neighbour</label>
+    <description>Asks a town their news names for its own news.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySends</workerClass>
+    <kinds>
+      <li>PhobosRadio_TownNews</li>
+    </kinds>
+    <order>20</order>
+    <modExtensions>
+      <li Class="Phobos.Radio.UI.RadioReplyExtension">
+        <sends>PhobosRadio_AskNews</sends>
+        <to>Neighbour</to>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyWriteOn</defName>
+    <label>write on</label>
+    <description>The next letter to them: what has happened here since, and what you would like to hear of them.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySends</workerClass>
+    <kinds>
+      <li>PhobosRadio_Letter</li>
+    </kinds>
+    <order>10</order>
+    <modExtensions>
+      <li Class="Phobos.Radio.UI.RadioReplyExtension">
+        <sends>PhobosRadio_MailLetter</sends>
+        <writer>Town</writer>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyGoodNews</defName>
+    <label>good news</label>
+    <description>A letter back with the good news from here, read out to everyone there.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySends</workerClass>
+    <kinds>
+      <li>PhobosRadio_Letter</li>
+    </kinds>
+    <order>10</order>
+    <modExtensions>
+      <li Class="Phobos.Radio.UI.RadioReplyExtension">
+        <sends>PhobosRadio_HomeLetter</sends>
+        <writer>Home</writer>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+</Defs>

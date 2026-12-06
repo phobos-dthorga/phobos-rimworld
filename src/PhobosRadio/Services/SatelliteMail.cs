@@ -630,19 +630,24 @@ public static class SatelliteMail
     /// for a kind that has a choice of things (<see cref="SatelliteMailWorker.Choices"/>).
     /// </summary>
     /// <param name="quiet">With no line at the top of the screen: one of several asked for together, or a standing order.</param>
-    public static void Send(SatelliteMailDef def, Map home, MapParent far, Thing? chosen = null, MailGrade grade = MailGrade.Routine, bool quiet = false)
+    /// <param name="answers">The number of the letter it answers, from the reply sheet (Radio 0.267.0, MA8); nought for none.</param>
+    /// <param name="data">What its kind's worker reads when it arrives, such as the reply it is (Radio 0.267.0).</param>
+    /// <returns>The piece handed over, or null when nothing went.</returns>
+    public static SatelliteMailItem? Send(SatelliteMailDef def, Map home, MapParent far, Thing? chosen = null, MailGrade grade = MailGrade.Routine, bool quiet = false, int answers = 0, string data = "")
     {
         if (Refusal(def, home, far) is { } why)
         {
             Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
-            return;
+            return null;
         }
         bool ours = OwnHome(far);
         SatelliteMailItem item = Draft(def, home, far, def.answerHours.RandomInRange);
         item.grade = grade;
+        item.answers = answers;
+        if (data.Length > 0) item.data = data;
         // What was chosen may have burned or left since the list was drawn: then there is nothing to send.
         if (chosen != null && def.Worker.ChoiceStays) item.about = chosen;
-        else if (chosen != null && (item.content = def.Worker.Pack(chosen, home)) == null) return;
+        else if (chosen != null && (item.content = def.Worker.Pack(chosen, home)) == null) return null;
         HandOver(item, home, far);
         TakeTurn(def, far);
         MailTowns.Wrote(far);
@@ -655,6 +660,7 @@ public static class SatelliteMail
         RadioLog.Add(LogKind(item), text);
         if (!quiet) Messages.Message(text, new GlobalTargetInfo(far), MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.mail-sent", null, def.defName)) Seen.Note("radio.mail-sent", null, far.LabelCap + " by " + CarrierOf(item), def.defName);
+        return item;
     }
 
     /// <summary>It is their turn now, and they are asked for what it costs.</summary>

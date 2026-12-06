@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -22,21 +23,30 @@ public static class TownNews
 
     internal static void Answered(SatelliteMailItem item, Map home, Settlement town, string words)
     {
-        List<string> lines = Lines(town);
+        List<string> lines = Lines(town, out string facts);
         PhobosMessage message = RadioMail.Brought(item, AskedDefOf.PhobosRadio_TownNews, town, home.Parent, item.ReplyBits, "PhobosRadioAsk_NewsSubject".Translate(town.LabelCap.Named("TOWN")).Resolve(),
             (words.Length > 0 ? words + "\n\n" : "") + string.Join("\n", lines));
+        // Radio 0.267.0 (MA9): what it names, kept beside its words for the replies.
+        message.data = facts;
         PhobosMail.Deliver(message);
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioAsk_NewsLog".Translate(town.Label.Named("TOWN")).Resolve());
         if (Seen.Wants("radio.mail-news")) Seen.Note("radio.mail-news", null, town.LabelCap + ": " + string.Join(" / ", lines), null, new[] { new KeyValuePair<string, double>("lines", lines.Count) });
     }
 
-    internal static List<string> Lines(Settlement town)
+    /// <summary>Names kept beside a news letter's words (Radio 0.267.0, MA9), as <see cref="MailFactsRule"/> reads them: neighbours who trade, the weakened town, and what is short.</summary>
+    public const string FactNear = "near", FactWeak = "weak", FactShort = "short";
+
+    internal static List<string> Lines(Settlement town) => Lines(town, out _);
+
+    /// <param name="facts">What the lines name, as data: <see cref="FactNear"/>, <see cref="FactWeak"/> and <see cref="FactShort"/>.</param>
+    internal static List<string> Lines(Settlement town, out string facts)
     {
         var lines = new List<string> { Weather(town) };
         foreach (GameCondition condition in Find.World.gameConditionManager.ActiveConditions.Where(static condition => !condition.hideSource && condition.def.displayOnUI && !condition.LabelCap.NullOrEmpty()))
             lines.Add("PhobosRadioAsk_NewsCondition".Translate(condition.Label.Named("CONDITION")).Resolve());
-        Trade(town, lines);
-        Neighbours(town, lines);
+        facts = "";
+        Trade(town, lines, ref facts);
+        Neighbours(town, lines, ref facts);
         Quarrels(town, lines);
         return lines;
     }
@@ -56,22 +66,26 @@ public static class TownNews
         return "PhobosRadioAsk_NewsWeather".Translate(GenLocalDate.Season(town.Tile).Label().Named("SEASON"), now.ToStringTemperature("F0").Named("TEMPERATURE"), how.Named("HOW")).Resolve();
     }
 
-    static void Trade(Settlement town, List<string> lines)
+    static void Trade(Settlement town, List<string> lines, ref string facts)
     {
         if (TownPrices.Refusal(town) != null || town.trader is not { TraderKind: not null } trader) return;
         if (RadioTradeNet.CallOut(town, RadioRulesDef.Current) is { } call)
+        {
             lines.Add("PhobosRadioAsk_NewsTrade".Translate(call.Plenty.Named("PLENTY"), call.Short.Named("SHORT")).Resolve());
+            facts = MailFactsRule.Set(facts, FactShort, RadioTradeNet.ShortOf(town, RadioRulesDef.Current).Select(static good => good.defName));
+        }
         // Read once its stock has been: only then has the game settled when the next comes.
         int more = trader.NextRestockTick - Find.TickManager.TicksGame;
         if (more > 0) lines.Add("PhobosRadioAsk_NewsRestock".Translate(more.ToStringTicksToPeriod().Named("TIME")).Resolve());
     }
 
-    static void Neighbours(Settlement town, List<string> lines)
+    static void Neighbours(Settlement town, List<string> lines, ref string facts)
     {
         var near = Find.WorldObjects.Settlements.Where(other => other != town && other.Faction is { IsPlayer: false, Hidden: false } && WorldPlaces.SameLayer(town.Tile, other.Tile))
             .Select(other => (Town: other, Tiles: Find.WorldGrid.ApproxDistanceInTiles(town.Tile, other.Tile))).Where(static each => each.Tiles <= NearTiles).OrderBy(static each => each.Tiles).ToList();
-        List<string> deal = near.Where(static each => TownPrices.Refusal(each.Town) == null).Take(MostNeighbours)
-            .Select(each => Neighbour(town, each.Town)).ToList();
+        List<Settlement> dealers = near.Where(static each => TownPrices.Refusal(each.Town) == null).Take(MostNeighbours).Select(static each => each.Town).ToList();
+        List<string> deal = dealers.Select(each => Neighbour(town, each)).ToList();
+        facts = MailFactsRule.Set(facts, FactNear, dealers.Select(static each => each.ID.ToString(System.Globalization.CultureInfo.InvariantCulture)));
         if (deal.Count > 0) lines.Add("PhobosRadioAsk_NewsNeighbours".Translate(deal.ToCommaList(useAnd: true).Named("LIST")).Resolve());
         if (near.FirstOrDefault(each => each.Town.Faction.HostileTo(town.Faction)).Town is { } enemy)
             lines.Add("PhobosRadioAsk_NewsEnemy".Translate(enemy.Faction.Name.Named("FACTION"), enemy.LabelCap.Named("TOWN"), WorldDistance.Text(WorldDistance.Km(town.Tile, enemy.Tile)).Named("KM"),
@@ -80,7 +94,11 @@ public static class TownNews
             .Select(ruin => (Ruin: ruin, Tiles: Find.WorldGrid.ApproxDistanceInTiles(town.Tile, ruin.Tile))).Where(static each => each.Tiles <= NearTiles).OrderBy(static each => each.Tiles).FirstOrDefault().Ruin;
         if (gone != null) lines.Add("PhobosRadioAsk_NewsRuin".Translate(WorldDistance.Where(gone.Tile).Named("PLACE")).Resolve());
         // Radio 0.253.0 (LM5): a neighbour still short of fighters after a beaten raid.
-        if (TownLossNews.NeighbourLine(town, NearTiles) is { } weakened) lines.Add(weakened);
+        if (TownLossNews.NeighbourLine(town, NearTiles, out Settlement? hurt) is { } weakened)
+        {
+            lines.Add(weakened);
+            facts = MailFactsRule.Set(facts, FactWeak, new[] { hurt!.ID.ToString(System.Globalization.CultureInfo.InvariantCulture) });
+        }
     }
 
     /// <summary>

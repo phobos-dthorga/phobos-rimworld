@@ -78,18 +78,27 @@ public static class RadioTradeNet
         var plenty = stock.Where(thing => thing.def != ThingDefOf.Silver && thing.def.category == ThingCategory.Item)
             .OrderByDescending(thing => thing.MarketValue * thing.stackCount).Take(System.Math.Max(0, rules.tradeNetPlenty))
             .Select(thing => "PhobosRadioTrade_Stack".Translate(thing.LabelNoCount.Named("THING"), thing.stackCount.Named("COUNT")).Resolve()).ToList();
-        var shortOf = new List<string>();
-        if (rules.tradeNetGoods != null)
-        {
-            foreach (ThingDef good in rules.tradeNetGoods)
-            {
-                if (shortOf.Count >= rules.tradeNetShort) break;
-                if (!kind.WillTrade(good) || stock.Any(thing => thing.def == good)) continue;
-                shortOf.Add(good.label);
-            }
-        }
+        List<string> shortOf = ShortOf(settlement, rules).ConvertAll(static good => good.label);
         if (plenty.Count == 0 && shortOf.Count == 0) return null;
         string nothing = "PhobosRadioTrade_Nothing".Translate().Resolve();
         return (plenty.Count > 0 ? string.Join(", ", plenty) : nothing, shortOf.Count > 0 ? string.Join(", ", shortOf) : nothing);
+    }
+
+    /// <summary>
+    /// What a settlement is short of (Radio 0.267.0, from the call-out above): goods of the rules' list its trader deals in and has none of, at most the rules' number. None with
+    /// no trader. The news letter keeps them, so a reply can offer to send them.
+    /// </summary>
+    public static List<ThingDef> ShortOf(Settlement settlement, RadioRulesDef rules)
+    {
+        var shortOf = new List<ThingDef>();
+        if (settlement.trader is not { CanTradeNow: true } trader || trader.TraderKind is not { } kind || rules.tradeNetGoods == null) return shortOf;
+        List<Thing> stock = trader.StockListForReading;
+        foreach (ThingDef good in rules.tradeNetGoods)
+        {
+            if (shortOf.Count >= rules.tradeNetShort) break;
+            if (!kind.WillTrade(good) || stock.Any(thing => thing.def == good)) continue;
+            shortOf.Add(good);
+        }
+        return shortOf;
     }
 }

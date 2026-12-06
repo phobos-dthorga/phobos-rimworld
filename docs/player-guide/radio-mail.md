@@ -56,6 +56,21 @@
 - **What came of a letter is listed under it, as figures**, each after a small mark: goodwill, a favour, mood (how many people, how much, for how long) and silver. A **green dot** beside a letter in the list means something more came of it since you read it.
 - **Sent is kept among the letters kept**, three pieces to one letter's room. When the mailbox is full, the oldest sent pieces go before any letter does.
 
+### Answer a letter
+
+**Answer opens a sheet of replies that fit the letter.** Press **Send** on one and it goes at once, as urgent as the letter was.
+
+| The letter | Replies |
+| --- | --- |
+| A town's news | **Good wishes**; **Ask after** each neighbour it names, which asks that town for its own news |
+| A town's answer to your letter | **Write on** |
+| A letter from another of your homes | **Good news** |
+
+- **Each reply shows what it takes before it goes**: its size there and back, how long its answer would take, and any goodwill it costs. **In green, what may come of it**, such as "+2 goodwill", or "+3 to +6 mood for 3 days" at your other home.
+- **A greyed Send button has its reason over it**, such as no way of mail reaching them now.
+- **Write a letter instead** opens the page to write on. A letter with no replies, such as a picture, opens that page at once.
+- **Sent says which letter a reply answered**.
+
 **The map across the top** shows your homes, the towns mail reaches, and what is under way. **Click a town to write to it.**
 
 | Do this | And |

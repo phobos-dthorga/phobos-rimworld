@@ -103,8 +103,10 @@ public static class TownLossNews
     }
 
     /// <summary>The mail news line on the nearest weakened town within <paramref name="nearTiles"/> of this one, not itself; null when there is none.</summary>
-    internal static string? NeighbourLine(Settlement town, float nearTiles)
+    /// <param name="hurt">The weakened town named (Radio 0.267.0), or null.</param>
+    internal static string? NeighbourLine(Settlement town, float nearTiles, out Settlement? hurt)
     {
+        hurt = null;
         TownLosses.Weakened(weakened);
         TownLoss? nearest = null;
         float best = float.MaxValue;
@@ -118,6 +120,7 @@ public static class TownLossNews
         }
         weakened.Clear();
         if (nearest is not { } found) return null;
+        hurt = found.Town;
         string line = "PhobosRadioAsk_NewsLosses".Translate(found.Town.LabelCap.Named("TOWN"), WorldDistance.Text(WorldDistance.Km(town.Tile, found.Town.Tile)).Named("KM"),
             RadarWarning.CompassOf(Find.WorldGrid.GetHeadingFromTo(town.Tile, found.Town.Tile)).Named("BEARING"), found.DaysToFull.Named("DAYS")).Resolve();
         if (Seen.Wants("radio.mail-news-losses", null)) Seen.Note("radio.mail-news-losses", null, town.LabelCap + ": " + line);

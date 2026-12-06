@@ -18,6 +18,7 @@
   <PhobosRadioSent_TabTip>What this home sent that is done: how each ended, the answer it got and what came of it. Kept among the letters kept, three to a letter, and the oldest go first.</PhobosRadioSent_TabTip>
   <PhobosRadioSent_None>Nothing sent from here has finished yet. What is still going is under Under way.</PhobosRadioSent_None>
   <PhobosRadioSent_Title>{WHAT} to {TO}</PhobosRadioSent_Title>
+  <PhobosRadioSent_TitleAnswering>{WHAT} to {TO}, in answer to "{SUBJECT}"</PhobosRadioSent_TitleAnswering>
   <PhobosRadioSent_When>Sent {SENT}, by {WAY}. Done {ENDED}.</PhobosRadioSent_When>
   <PhobosRadioSent_Answered>Answered</PhobosRadioSent_Answered>
   <PhobosRadioSent_Arrived>Arrived</PhobosRadioSent_Arrived>
@@ -141,4 +142,9 @@ Click empty ground to bring it to the middle, or drag the map. It then stays whe
   <PhobosRadioPost_Letters>{COUNT} kept</PhobosRadioPost_Letters>
   <PhobosRadioPost_Unblock>Unblock</PhobosRadioPost_Unblock>
   <PhobosRadioPost_UnblockTip>Take mail from {FROM} again.</PhobosRadioPost_UnblockTip>
+  <!-- The replies on a letter's Answer sheet (Radio 0.267.0; docs/development/radio-mail-answers.md, MA8 and MA9). -->
+  <PhobosRadioReply_AskAfter>Ask after {TOWN}</PhobosRadioReply_AskAfter>
+  <PhobosRadioReply_AskAfterSays>{FROM} wrote of {TOWN}. Asks {TOWN} for its own news.</PhobosRadioReply_AskAfterSays>
+  <PhobosRadioPost_AnswerRepliesTip>Answer {PLACE}: choose a reply to send, or write a letter of your own.</PhobosRadioPost_AnswerRepliesTip>
+  <PhobosRadioPost_AnswerRepliesOnlyTip>Answer {PLACE} with a reply that fits this letter. No way of mail joins this home and {PLACE} just now, so there is no page to write on.</PhobosRadioPost_AnswerRepliesOnlyTip>
 </LanguageData>

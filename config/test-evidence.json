@@ -194,6 +194,10 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2029": {"parts": {
+      "a reply to a town's news": [{"key": "framework.mail-reply", "variant": "PhobosRadio_TownNews"}],
+      "a reply to a letter": [{"key": "framework.mail-reply", "variant": "PhobosRadio_Letter"}]
+    }},
     "2028": {"parts": {
       "after a small diamond": [{"key": "framework.mail-result", "variant": "PhobosMailResult_Goodwill"}],
       "mood +6 for 3 days": [{"key": "framework.mail-result", "variant": "PhobosMailResult_Mood"}],

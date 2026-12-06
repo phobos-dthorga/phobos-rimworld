@@ -1,6 +1,6 @@
 # Mail that answers back: replies with results, Sent, more kinds, and pictures of ties (7 Dec 2026)
 
-**Status (7 Dec 2026):** **slices 0 and 1 are built**, on the owner's word, and **not yet tested in game**: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1) and [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0). The rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
+**Status (7 Dec 2026):** **slices 0 to 2 are built**, on the owner's word, and **not yet tested in game**: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0) and [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026; the rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
 
 **Where it came from:** the owner, on 7 Dec 2026, with five pictures of Mail and data in play [O]:
 
@@ -339,6 +339,17 @@ Built 7 Dec 2026 (Radio 0.266.0, Framework 0.505.0). Not yet tested in game (row
 - **MA44**: three records weigh one letter (`MailboxRule.SentPerLetter`, authored) and always go before any letter (`MailboxRule.SentToLetGo`, with tests).
 - **Cost**: entries are written when something happens, never by a tick. A record is made once a piece; Sent's rows are written again only when the mail changes and the tab is open. **Not measured**: the save's size with a full Sent folder, which waits for the owner's game.
 
+## Slice 2 as built
+
+Built 7 Dec 2026 (Radio 0.267.0, Framework 0.506.0). Not yet tested in game (row 2029). What differs from the rows above:
+
+- **The sheet** (`Dialog_MailReplies`, Framework) is asked for its replies only when Answer is pressed, since each works out how long its answer would take. A letter with none opens the page to write on, as before; **Write a letter instead** is on the sheet.
+- **A reply** (`MailReply`) has its label, its words, its figures (size, time, cost), what may come of it as ranges (`MailMayBring`, written by `MailRangeRule`), and an optional promise line for slice 3. A kind's worker offers its own (`PhobosMailWorker.Replies`); another mod adds one with a `PhobosMailReplyDef`.
+- **The first replies are all XML** (`RadioReplySends` with `RadioReplyExtension`): Good wishes and Ask after (each neighbour) on a town's news, Write on to a town's answer, Good news to a letter from another home. Each sends an existing piece carrying the letter's number, so Sent names the letter it answered. Their goodwill and mood ranges come from the piece's `goodwillGain` and the stages of the thought a letter between homes gives, which are what `Answered` and `HomeLetter` grant.
+- **MA9's data**: a news letter keeps the neighbours, the weakened town and the goods it is short of beside its words (`MailFactsRule`, tested), for the replies to read.
+- **Not in this slice**: replies that promise (Send what is short, It is coming, a visit) wait for slice 3's ledger; the prices letter, a lesson's thanks, a care letter and a friend's letter have no replies yet.
+- **Cost**: nothing new in play until Answer is pressed; then each reply asks once how long its answer would take.
+
 ## What a next game would need
 
 The shared rule asks what cannot be generic yet. **Results, promises, trust between places, the Sent record, and the ring and banded pictures hold nothing of RimWorld**: they belong in D'thorga Framework's core as written, and the pictures in its UI kit. A next game would bring its own mail, its own kinds of result and its own places. The replies by kind, and every row of part C, are this game's.
@@ -349,7 +360,7 @@ Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.m
 
 ## Limits and unknowns
 
-- **Slices 0 and 1 are built, not tested in game or measured**; the rest is not built.
+- **Slices 0 to 2 are built, not tested in game or measured**; the rest is not built.
 - **That the heading scrolled by the mouse wheel was inferred** from the code, not seen; the fix stands either way.
 - **Whether the logbook's cards pass through this inbox was not checked.**
 - **A place as one end of a correspondence is new**; `Correspondences` was read only as far as its public calls.

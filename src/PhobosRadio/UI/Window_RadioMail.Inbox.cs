@@ -579,8 +579,21 @@ public sealed partial class Window_RadioMail
         actions.AddRange(MailButtons.For(message));
         // What the world writes is answered in its own ways, or not at all.
         if (message.kind?.Worker is not RadioMailWorld && message.place is MapParent { Destroyed: false } writer && writer != home.Parent && message.kind != RadioMailDefOf.PhobosRadio_Research && message.kind != RadioMailDefOf.PhobosRadio_ResearchOffer)
-            actions.Insert(0, new MailAction("PhobosRadioPost_Answer".Translate().Resolve(), () => WriteTo(writer, message.grade),
-                places.Contains(writer) ? null : "PhobosRadioMail_NoneServesBoth".Translate(writer.LabelCap.Named("TOWN")).Resolve(), "PhobosRadioPost_AnswerTip".Translate(writer.LabelCap.Named("PLACE")).Resolve()));
+        {
+            // Radio 0.267.0 (MA8): a letter with replies that fit opens the reply sheet; one with none keeps the page to write on. The replies are asked for only when
+            // Answer is pressed, since each works out how long its answer would take.
+            bool writes = places.Contains(writer);
+            void Write() => WriteTo(writer, message.grade);
+            void Answer()
+            {
+                List<MailReply> replies = MailReplies.For(message);
+                if (replies.Count == 0 && !writes) Messages.Message("PhobosRadioMail_NoneServesBoth".Translate(writer.LabelCap.Named("TOWN")), MessageTypeDefOf.RejectInput, historical: false);
+                else if (replies.Count == 0) Write();
+                else Find.WindowStack.Add(new Dialog_MailReplies(message, replies, writes ? Write : null));
+            }
+            actions.Insert(0, new MailAction("PhobosRadioPost_Answer".Translate().Resolve(), Answer, null,
+                (writes ? "PhobosRadioPost_AnswerRepliesTip" : "PhobosRadioPost_AnswerRepliesOnlyTip").Translate(writer.LabelCap.Named("PLACE")).Resolve()));
+        }
         if (RadioMail.IsOld(message)) return;
         actions.Add(new MailAction((message.pinned ? "PhobosRadioPost_Unpin" : "PhobosRadioPost_Pin").Translate().Resolve(), () => PhobosMail.SetPinned(message, !message.pinned), null, "PhobosRadioPost_PinTip".Translate().Resolve()));
         actions.Add(new MailAction("PhobosRadioPost_MarkUnread".Translate().Resolve(), () =>
