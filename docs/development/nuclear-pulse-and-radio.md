@@ -1,7 +1,7 @@
 # A nuclear burst's pulse and sky, against radios, towns, mail and data (7 Dec 2026)
 
-**Status (7 Dec 2026):** research only. Nothing in this record is built. PU1 to PU20 wait for the owner's word, slice by slice;
-six questions are on the Decisions page (`config/decisions.json`, ids starting `pulse-`).
+**Status (7 Dec 2026):** research, with the owner's six answers ([the owner's answers](#the-owners-answers-7-dec-2026)). Nothing is
+built yet. Slice 1, the sky (PU8, PU15, PU16, PU18), is next, by the owner's choice.
 
 The owner, 7 Dec 2026 [O]: **"One thing I'd like to implement with regard to the nuclear, radio, and possibly radiation code is EMP
 and interference realism."** Then: **"I'm more interested in outcomes that disable things temporarily, not destroy what the player
@@ -154,6 +154,22 @@ Each row: what it reads and changes; the four questions (lets, stops, changes, w
 6. **The first slice** (`pulse-first-slice`): the sky first, PU8, PU15, PU16 and PU18 (the lean: cheapest, most honest, and it reaches
    mail and data at once); or the map first, PU1 to PU3, PU5, PU7 and PU20; or the world first, PU12, PU13 and PU17.
 
+## The owner's answers (7 Dec 2026)
+
+Each card as put, the chosen option first and marked [O]. No notes were added.
+
+| # | Card | Chosen [O] | Not chosen |
+| --- | --- | --- | --- |
+| 1 | How tripped kit comes back | **A reset job, or by itself after a day** (the agent's lean) | By itself only. A repair job with no parts |
+| 2 | The blackout's form | **A loss that grows and fades**: added loss in dB, worst on low bands, so data slows before it stops (the agent's lean) | On or off, like the flare |
+| 3 | A small tactical burst | **Honest**: it trips kit on its own map but barely touches the sky (the agent's lean) | Stronger than real |
+| 4 | Towns LR5 spares | **Silenced too, for a few days at most** (the agent's lean) | Spared, as from everything |
+| 5 | Satellites | **Safe mode, with a harsh setting** (off by default) where a high burst can kill a satellite, as Starfish Prime did | Safe mode for days only (the agent's lean) |
+| 6 | The first slice | **The sky first**: PU8, PU15, PU16, PU18 (the agent's lean) | The map first. The world first |
+
+What follows from them [A]: PU14 gains one setting, off by default, for a satellite's death; it is the only setting this record adds.
+Every other row stays temporary, as the owner first asked.
+
 ## An order of slices [A]
 
 1. **The sky**: PU8 (with PU9 folded in), PU15, PU16, PU18.
@@ -164,8 +180,8 @@ Each row: what it reads and changes; the four questions (lets, stops, changes, w
 
 ## Settings
 
-- **No new setting is proposed** [A]. The pulse would sit under Framework's existing "Radiation from nuclear blasts" for the map, and
-  the radio's own rules Def for its figures. Card 5's harsh option would be the one new setting, off by default.
+- **One new setting, off by default** (card 5, the owner's choice): a high burst may kill a satellite (PU14). Everything else sits under
+  Framework's existing "Radiation from nuclear blasts" for the map, and the radio's own rules Def for its figures.
 
 ## Cost
 
