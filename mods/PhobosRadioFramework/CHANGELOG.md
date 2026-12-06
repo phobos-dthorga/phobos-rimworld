@@ -62,6 +62,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.261.0] - 2026-12-06 - Draft
+
+Radio from a home in orbit, slice 5 (OH6 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).
+Not yet tested in game (rows 2014 and 2015). **One setting is new**: Homes in orbit circle the planet, on by default.
+
+### Added
+
+- **A home in orbit circles the planet** (the owner's "go ahead with OH10 and OH6"; setting **Homes in orbit circle the planet**, in
+  the Satellites section of the Radio Framework's settings and on its page of the setup wizard, on by default): it goes round as a
+  satellite does, once a lap at the satellites' lap setting, so it talks with the ground only while it passes over. Mail, calls, faction
+  calls and convoys wait for a pass, as the real space station's contacts do, and a station that does not follow the Doppler shift
+  loses some of the signal low in the sky. Its inspect pane says what it is over now and when it next passes over your home. Off, it
+  stays over the place it parked, as before. The world map still draws it where it parked.
+- **The setup wizard's Radio page shows again** with the new setting.
+
 ## [0.260.0] - 2026-12-06 - Draft
 
 Radio from a home in orbit, slice 4 (OH10 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).

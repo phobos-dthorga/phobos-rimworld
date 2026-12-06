@@ -7,7 +7,8 @@
     <description>Radio that works like radio: base stations, hand-helds and relay masts, where distance, height, walls and hills decide who can hear whom. Colonists chat, give advice, call other factions and keep in touch with convoys away from home.</description>
     <order>20</order>
     <!-- 2 (Radio 0.74.0): the radar's early warning joined the page. -->
-    <version>2</version>
+    <!-- 3 (Radio 0.261.0): homes in orbit circle the planet (radio-from-orbit.md, OH6). -->
+    <version>3</version>
     <settings>
       <li>radio.metresPerCell</li>
       <li>radio.displayMode</li>
@@ -17,6 +18,7 @@
       <li>radio.jammingReachesRadios</li>
       <li>radio.relayMastLosses</li>
       <li>radio.terminalNoise</li>
+      <li>radio.orbitalHomesCircle</li>
     </settings>
     <presets>
       <li>

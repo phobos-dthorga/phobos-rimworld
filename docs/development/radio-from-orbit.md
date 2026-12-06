@@ -2,7 +2,8 @@
 
 **Status (6 Dec 2026):** **slice 1 (OH1, OH2) is built** in Radio Framework 0.249.0, not yet tested in game (rows 1981, 1982), and
 **slice 2 (OH4) in 0.251.0** (row 1984, untested), and **slice 3 (OH3, OH5) in 0.258.0** (rows 2010, 2011, untested), and
-**slice 4 (OH10) in 0.260.0** (rows 2012, 2013, untested); OH6 to OH9 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
+**slice 4 (OH10) in 0.260.0** (rows 2012, 2013, untested), and
+**slice 5 (OH6) in 0.261.0** (rows 2014, 2015, untested); OH7 to OH9 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
 worked from the ground only). The owner chose by card what to build (all of them) and how; the order of slices below is the agent's, for the
 owner to revise. Each slice is built on the owner's word (slice 1: "Go ahead with slice 1"; slice 2: "Go ahead with slice 2", both 6 Dec 2026).
 
@@ -159,6 +160,24 @@ player sees coming in the passes window. OH6's setting starts on, as the owner c
 - **A pirate station** broadcasts on 2 m (the rules' call-out band) to a home in orbit in view above it, rather than on HF.
 - **"In orbit above X"**: `WorldDistance.Where` names a place in orbit by the nearest settlement within 40 tiles of the ground beneath it;
   `WorldDistance.Km` measures by `SpacePath.Apart`. Hostile "near" warnings stay on the ground [A].
+
+## As built: slice 5 (OH6) [A]
+
+- **Setting** `orbitalHomesCircle`, **Homes in orbit circle the planet** [O: on by default], in the Satellites section of the Radio
+  Framework's settings and on the wizard's Radio page (its version raised to 3, so the page shows again).
+- **One rule, `SpacePath.Centre`**: where a place is now. A circling home (`OrbitalHomes`) stands on a great circle through its tile,
+  heading a way taken from its map's ID [A], one lap at the satellites' lap setting, from the tick its map was made there
+  (`Map.generationTick`), over a planet turning once a day (`SatelliteOrbitRule`, as a satellite's). `InView`, `AngleRadians`, `Apart`,
+  `Heading`, the ionosphere's piercing point and a relay node in orbit all read it, so every contact with the ground becomes a pass with
+  no change to its callers. Only the player's homes circle [A]: other things in orbit stay over their tiles.
+- **Doppler**: a ground station without the tracking upgrade loses what `DopplerRule` says, at the rules' satellite speed, as with a
+  satellite.
+- **Inspect pane** (a postfix on `MapParent.GetInspectString`): "Circling the planet, now in orbit above X", and the pass over the
+  colony's first home on the ground, now or next (`SatelliteSky.TrackFor` on the home's orbit, kept a day).
+- **Simplifications**: the world map draws the ship where it parked; a satellite's crosslink to it is still worked out from its parked
+  tile; lists kept by distance (nearest towns of a faction) are sorted by where it was when kept. The passes window does not list it yet.
+- **Cost**: the setting off, one flag. On, a tile in orbit is looked up once a tick (a walk over the maps) and its place is a few
+  trigonometric functions; a tile on the ground reads one flag on its layer. Not yet measured with `perf.py`.
 
 ## Order of building [A]
 

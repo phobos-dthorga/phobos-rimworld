@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.260.0, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.261.0, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
 
 ## Read this first (gotchas)
 
@@ -278,6 +278,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Other factions' flights | How many aircraft of other factions fly over your part of the world: none, few, some or many. A radar sees them and an air band radio hears their pilots. They attack nobody | Some |
 | Enemies of each other exchange missiles | About every eight days two factions at war send a few missiles or an air strike at one another's towns, never at you. A town that is hit may lose a radio for some days and ask for medicine. None is wiped out or changes hands | On |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. A big dish may stick for some days after launch. Off: satellites never age, and dishes open at once | On |
+| Homes in orbit circle the planet | A home of yours in orbit goes round the planet as a satellite does, so it talks with the ground only while it passes over: mail, calls and convoys wait for a pass. Its inspect pane says what it is over and its next pass. Off: it stays over the place it parked, always in touch with the ground beneath it | On |
 | How fast a data link runs | How the link sheet's data speeds are worked out: **as clear as the signal is** (smoothly, by Shannon's limit less what a modem falls short of it), **in steps** (each modem shifts between a few speeds), or **one speed** (a link carries data at it, or none). The first also covers picture swaps, other colonies' radar pictures, remote guns' cameras and speech by the words that get through, faint lines included; the other two leave those simple | As clear as the signal is |
 | Research from huge telescopes | How much a tape and a find help the project in hand. **Strong**: 100 points a tape, and a first of its kind finishes half of the project, to 2,000 points. **A trickle**: a quarter of that. **None**: finds, and no points | Strong |
 | Telescope radar sees what falls | While a huge telescope's radar watches, meteorites and other things that fall are held back until their warning has run. Off, they fall without a word | On |

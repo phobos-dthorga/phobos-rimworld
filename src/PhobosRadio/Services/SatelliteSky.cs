@@ -81,7 +81,7 @@ public static class SatelliteSky
     /// <summary>
     /// The way of an orbit as a home in orbit over a tile sees it (Radio 0.258.0, OH3): the home kept over its tile at the rules' orbit height,
     /// turning with the planet as the tile does; a satellite in view while the line between them clears the rules' grazing height. Null when it
-    /// never is. A home that circles (OH6) is not yet: it stays over its tile [simplification until OH6].
+    /// never is. A home that circles (OH6, Radio 0.261.0) is still worked out here from its parked tile [simplification].
     /// </summary>
     public static SkyTrack? TrackFromOrbit(PlanetTile tile, bool geostationary, Vector3 fixedDirection, Vec3 u, Vec3 v, double heightMetres, double turnFrom, int lap)
     {

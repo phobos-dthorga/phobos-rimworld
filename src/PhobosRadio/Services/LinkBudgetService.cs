@@ -396,8 +396,15 @@ public static class LinkBudgetService
         {
             if (SpacePath.SlantMetres(tileA, tileB, rules, out double elevation) is not { } slant) return null;
             bool aUp = SpacePath.InSpace(tileA);
+            // Radio 0.261.0 (OH6): a home that circles moves across the sky, so a station that does not follow its Doppler shift loses some, as with a satellite.
+            bool circles = OrbitalHomes.DirectionOf(aUp ? tileA : tileB) != null;
+            double untracked = circles && !(aUp ? b : a).TracksDoppler ? elevation : double.NaN;
             LinkEvaluation? up = EvaluateWorld(a, b, slant, rules, siteAMetres, siteBMetres, mode, double.NegativeInfinity, tileA, tileB, space: true,
-                sky: new SkyHop(aUp ? double.NaN : elevation, aUp ? elevation : double.NaN, false, false));
+                untrackedDopplerElevationRadians: untracked, sky: new SkyHop(aUp ? double.NaN : elevation, aUp ? elevation : double.NaN, false, false));
+            // Test row 2014: a contact with a circling home, during its pass.
+            if (up != null && circles && Seen.Wants("radio.home-pass", a.Thing))
+                Seen.Note("radio.home-pass", a.Thing, up.Band.label + ", elevation " + (elevation * 180.0 / System.Math.PI).ToString("0") + " degrees", null,
+                    new[] { new KeyValuePair<string, double>("elevation", elevation * 180.0 / System.Math.PI) });
             if (up != null && Seen.Wants("radio.space-path", a.Thing, up.Band.path == BandPath.Hf ? "hf" : "vhf-up"))
                 Seen.Note("radio.space-path", a.Thing, up.Band.label + ", " + (slant / 1000.0).ToString("0") + " km slant, margin "
                     + up.MarginDb.ToString("0.0") + " dB", up.Band.path == BandPath.Hf ? "hf" : "vhf-up");

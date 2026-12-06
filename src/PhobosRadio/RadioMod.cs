@@ -117,6 +117,13 @@ public class RadioSettings : ModSettings
     public int satelliteLapMinutes = 360;
 
     /// <summary>
+    /// Whether a home of the player's in orbit circles the planet, as a satellite does, so its contacts with the ground come in passes (Radio
+    /// 0.261.0; docs/development/radio-from-orbit.md, OH6; the owner's word of 6 Dec 2026: "Setting, on by default", chosen in the setup wizard).
+    /// Off, it stays over its tile.
+    /// </summary>
+    public bool orbitalHomesCircle = true;
+
+    /// <summary>
     /// Whether satellites age (Radio 0.107.0): their batteries wear, a worn one goes quiet in the planet's shadow, and now and then one goes
     /// dead, or rarely comes back. On by default: it can cost a satellite, so it has its own setting (the shared design rule).
     /// </summary>
@@ -357,6 +364,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref orbitFoundOnlyByRadar, "orbitFoundOnlyByRadar");
         Scribe_Values.Look(ref orbitShownOnlyWhileCovered, "orbitShownOnlyWhileCovered");
         Scribe_Values.Look(ref satelliteLapMinutes, "satelliteLapMinutes", 360);
+        Scribe_Values.Look(ref orbitalHomesCircle, "orbitalHomesCircle", true);
         Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
         Scribe_Values.Look(ref dataSpeed, "dataSpeed", Physics.DataSpeedChoice.Shannon);
         Scribe_Values.Look(ref rainFadesMicrowave, "rainFadesMicrowave", true);
@@ -534,6 +542,8 @@ public class RadioMod : SettingsBookMod
         if (Services.TelescopeGravships.RadarCouldBeSeen)
             Tick("radio.radarShowsGravship", "PhobosRadio_SettingRadarShowsGravship", () => Settings.radarShowsGravship, x => Settings.radarShowsGravship = x, defaults.radarShowsGravship);
         Tick("radio.strangeSignals", "PhobosRadio_SettingStrangeSignals", () => Settings.strangeSignals, x => Settings.strangeSignals = x, defaults.strangeSignals);
+        Tick("radio.orbitalHomesCircle", "PhobosRadio_SettingOrbitalHomesCircle", () => Settings.orbitalHomesCircle, x => Settings.orbitalHomesCircle = x,
+            defaults.orbitalHomesCircle);
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>
@@ -777,6 +787,9 @@ public class RadioMod : SettingsBookMod
             Services.Satellites.LapPresetMinutes, m => ("PhobosRadio_SettingSatelliteLap" + m).Translate(), tip: "PhobosRadio_SettingSatelliteLapDesc".Translate());
         list.Check("PhobosRadio_SettingSatellitesAge".Translate(), ref s.satellitesAge, Defaults.satellitesAge,
             "PhobosRadio_SettingSatellitesAgeDesc".Translate());
+        // Radio 0.261.0 (OH6): a home in orbit circles, on by default (the owner's word).
+        list.Check("PhobosRadio_SettingOrbitalHomesCircle".Translate(), ref s.orbitalHomesCircle, Defaults.orbitalHomesCircle,
+            "PhobosRadio_SettingOrbitalHomesCircleDesc".Translate());
         // Radio 0.142.0: how a data link's speed is worked out; all three offered (the owner's answer of 3 Dec 2026).
         list.Section("PhobosRadio_SectionData".Translate());
         list.Radio("PhobosRadio_SettingDataSpeed".Translate(), ref s.dataSpeed, Defaults.dataSpeed,

@@ -11,8 +11,9 @@ namespace Phobos.Radio.Services;
 /// Radio between the ground and orbit (Radio 0.100.0; docs/development/radio-orbit-and-satellites.md, step 1). A place on the planet's surface
 /// and one on Odyssey's orbit are a straight line apart, the slant range of <see cref="OrbitRule"/>, open while the one in orbit stands the
 /// rules' minimum elevation above the other's horizon. The path is free space: no ground, hills or horizon loss, and HF only above the
-/// ionosphere's limit. An orbital place is taken to stay over the same ground at the rules' orbit height, as the game keeps it (a
-/// simplification: a real low orbit circles the planet in about 90 minutes).
+/// ionosphere's limit. An orbital place stands at the rules' orbit height over its tile, as the game keeps it; since Radio 0.261.0 a home of
+/// the player's circles the planet instead while its setting is on (<see cref="OrbitalHomes"/>, OH6), and every rule here asks
+/// <see cref="Centre"/> where a place is now.
 /// </summary>
 public static class SpacePath
 {
@@ -28,14 +29,20 @@ public static class SpacePath
     /// beneath it (OH10), which is where a beam on the ground points to meet it low in the sky.
     /// </summary>
     public static float Heading(PlanetTile from, PlanetTile to) => WorldPlaces.SameLayer(from, to) ? Find.WorldGrid.GetHeadingFromTo(from, to)
-        : Find.WorldGrid.GetHeadingFromTo(Find.WorldGrid.GetTileCenter(from).normalized, Find.WorldGrid.GetTileCenter(to).normalized);
+        : Find.WorldGrid.GetHeadingFromTo(Centre(from), Centre(to));
+
+    /// <summary>
+    /// The direction from the planet's centre to a place now (Radio 0.261.0, OH6): a circling home in orbit where its orbit has it, anything
+    /// else over its tile.
+    /// </summary>
+    public static Vector3 Centre(PlanetTile tile) => OrbitalHomes.DirectionOf(tile) ?? Find.WorldGrid.GetTileCenter(tile).normalized;
 
     /// <summary>Whether a tile is in space (Odyssey's orbit).</summary>
     public static bool InSpace(PlanetTile tile) => tile.Valid && tile.LayerDef is { isSpace: true };
 
     /// <summary>The angle at the planet's centre between two tiles on any layers, in radians.</summary>
     public static double AngleRadians(PlanetTile a, PlanetTile b) =>
-        Vector3.Angle(Find.WorldGrid.GetTileCenter(a), Find.WorldGrid.GetTileCenter(b)) * Mathf.Deg2Rad;
+        Vector3.Angle(Centre(a), Centre(b)) * Mathf.Deg2Rad;
 
     /// <summary>
     /// The straight-line metres between a place on the ground and one in orbit, or null: not one of each, or the one in orbit lower than
@@ -87,8 +94,7 @@ public static class SpacePath
     {
         if (WorldPlaces.SameLayer(a, b)) return true;
         if (!a.Valid || !b.Valid || InSpace(a) == InSpace(b)) return false;
-        Vector3 da = Find.WorldGrid.GetTileCenter(a).normalized, db = Find.WorldGrid.GetTileCenter(b).normalized;
-        return Vector3.Dot(da, db) >= FootprintCosine(rules);
+        return Vector3.Dot(Centre(a), Centre(b)) >= FootprintCosine(rules);
     }
 
     /// <summary>The same, by the rules in play.</summary>
@@ -153,7 +159,7 @@ public static class SpacePath
             heightMetres = space.HeightMetres;
             return true;
         }
-        direction = Find.WorldGrid.GetTileCenter(node.Tile).normalized;
+        direction = Centre(node.Tile);
         bool up = InSpace(node.Tile);
         heightMetres = up ? rules.orbitHeightMetres : 0;
         return up;
@@ -209,7 +215,7 @@ public static class SpacePath
         Vector3 from = Find.WorldGrid.GetTileCenter(ground).normalized, at = from;
         if (toward is { Valid: true } far)
         {
-            Vector3 there = Find.WorldGrid.GetTileCenter(far).normalized;
+            Vector3 there = Centre(far);
             float whole = Vector3.Angle(from, there) * Mathf.Deg2Rad;
             if (whole > 1e-4f)
                 at = Vector3.Slerp(from, there, Mathf.Clamp01((float)(IonosphereRule.PierceAngleRadians(elevationRadians, radius, IonosphereRule.LayerHeightMetres) / whole)));
