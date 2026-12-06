@@ -151,6 +151,14 @@ for word; the root's rules apply here too.
   player's own defences may thin or turn back a raid on its way in, since that happens to the raid, not to the choice. They never
   cancel, swap, resize or add a threat to balance the game, and **a look ahead puts back what it chose** (`RaidChoices`). An exception
   needs a strong reason, the owner's word and a setting, and its design record says all three.
+- **Many hands on one task, where possible** (owner, 7 Dec 2026: "multiple pawns are to be given the ability to work on any single
+  given task at a time, where possible"). Every work task our mods give colonists (building, repairing, fitting or upgrading a vehicle
+  or a building, servicing, loading, refuelling and the like) lets several pawns work on the same one at once: the work left is held
+  on the thing or its comp, each pawn's job takes a share of it, reservations allow more than one pawn (`maxPawns`, or a reservation
+  layer per spot or per part), and materials go to it from several haulers. One pawn only where the task truly is one pair of hands
+  (a single seat, a console, one tool or one place to stand) or the game itself allows one, and the code says why. The shared-work
+  mechanism lives once, in D'thorga Framework's core. *Agent default, for the owner to revise:* existing tasks take this up when next
+  touched, not in a sweep.
 - **Cheap to run** (design principle 8). Recalculate when something changes, not every tick; cache and
   invalidate on events (hardware built or destroyed, weather, time-of-day band); use rare or long ticks.
   The owner's mod list is large, so a fraction of a millisecond per tick matters.
