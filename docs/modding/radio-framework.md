@@ -205,13 +205,15 @@ An upgrade can set the same figure (the notch filter), `noiseBlankerDb` (clicks)
 
 `Common/Patches` shows how the vanilla materials and generators get theirs.
 
-**Jammers** (0.45.0) join in C#, not XML: register a source once at start-up with
-`Phobos.Radio.Services.RadioJamming.Register(Func<Map, IEnumerable<RadioJammer>>)`. Each `RadioJammer` gives a cell, the watts it sends
-out from an omnidirectional antenna, the `BandDef`s it covers (null for every band) and the thing it is. The radio asks it about once a
-second, when it takes its noise snapshot, and spreads each jammer's power evenly over the bands it covers; its noise then falls off by
-free space with no radius, and enters each receiver through its antenna and cable. A source that throws is left out until the next
-start. D'thorga Framework's jam fields come in this way: a `JamField` with `radioWatts` above 0 is heard as a jammer (the radio's
-Vehicle Framework tie-in). The player can switch it all off with *Jamming reaches radios*.
+**Jammers** (0.45.0) join in C#, not XML, through D'thorga Framework's one list of jammers (since the 6 Dec 2026 round's slice 8, GAT7):
+register a source once at start-up with `Phobos.Framework.Emitters.Jammers.Register(Func<Map, IEnumerable<Jammer>>)`, or
+`Jammers.RegisterWorld(Func<IEnumerable<Jammer>>)` for one in flight over the world map (`Jammer.Overhead`). Each `Jammer` gives where it
+stands, its radar reach in cells (0 for radios only), its faction, the thing it is, the watts it sends out from an omnidirectional antenna
+and the MHz ranges they cover (null for every band). The same list blinds radars and our vehicles' radar and warning receivers by its
+reach, so a jammer registers once for all of them. The radio reads a map's list about once a second, when it takes its noise snapshot,
+hears each jammer from the cell under it, and spreads its power evenly over the bands whose centres its ranges cover; its noise then falls
+off by free space with no radius, and enters each receiver through its antenna and cable. A source that throws is left out until the next
+start. The player can switch the radio side off with *Jamming reaches radios*.
 
 **A call sent off the map** (0.46.0) can ask whether it is jammed: `Phobos.Radio.Services.JammedCalls.Jammed(map, cell, out jammingDbm)`
 says whether jamming at that cell drowns the far end's reply, by the rules Def's `callOutBand`, `callOutMode`, `callOutReplyDbm` and

@@ -18,7 +18,7 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
 - **Jamming is noise, not a switch**: a jammer's power is spread over the bands it covers, a receiver takes its share by its own
   bandwidth, and a link is "jammed" when its noise floor rises more than 6 dB (`src/PhobosRadio/Physics/Jamming.cs`,
   `NoiseService.JammingDbm`, `jammingRaisesFloorDb`). **Fewer bands means more power in each.**
-- **Jamming by whole band already works** (`RadioJammer.Bands`; `RadioJamming.BandsIn` turns MHz ranges into whole bands by their
+- **Jamming by whole band already works** (`RadioJammer.Bands`, from the 6 Dec 2026 round's slice 8 the one `Jammer` shape's `radioMHz`; `RadioJamming.BandsIn` turns MHz ranges into whole bands by their
   centre). **A slice of a band cannot be jammed today**: channels are capacity, not frequency (`StationChannels`), so a net has no place
   inside its band.
 - **A pirate station has no band of its own**: the check that spares a colonist from its broadcast always uses the VHF band

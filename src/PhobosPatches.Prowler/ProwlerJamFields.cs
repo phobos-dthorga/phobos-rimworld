@@ -28,10 +28,10 @@ public static class ProwlerJamFields
         center = AccessTools.Method("EA6BProwler.Jammer:TryGetJamCenter");
         radius = AccessTools.Method("EA6BProwler.Jammer:EffectiveRadius");
         Found = props != null && comp != null && center != null && radius != null;
-        if (Found) JamFields.Register(FieldsOn);
+        if (Found) Phobos.Framework.Emitters.Jammers.Register(FieldsOn);
     }
 
-    static IEnumerable<JamField> FieldsOn(Map map)
+    static IEnumerable<Phobos.Framework.Emitters.Jammer> FieldsOn(Map map)
     {
         IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
         for (int i = 0; i < pawns.Count; i++)
@@ -46,7 +46,7 @@ public static class ProwlerJamFields
             if (radius!.Invoke(null, new object[] { vehicle, extension }) is not float reach) continue;
             // Patches 0.51.0 (EW4): the reach is already the share on radar (ProwlerJamReachPatch); the radio fields go with it, so a Prowler
             // on radios alone, with no radar reach, still jams.
-            foreach (JamField field in AircraftJamming.FieldsAt(vehicle, at, UnityEngine.Mathf.Max(0f, reach))) yield return field;
+            foreach (Phobos.Framework.Emitters.Jammer field in AircraftJamming.FieldsAt(vehicle, at, UnityEngine.Mathf.Max(0f, reach))) yield return field;
         }
     }
 }

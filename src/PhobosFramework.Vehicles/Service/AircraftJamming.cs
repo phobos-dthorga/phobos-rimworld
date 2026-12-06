@@ -50,14 +50,14 @@ public static class AircraftJamming
     /// The fields an aircraft jamming at <paramref name="centre"/> makes, given its radar reach there (already shared, through
     /// <see cref="RadarReachFactor"/>): the pods' field, radar and radio watts together, and the communications jammer's beside it.
     /// </summary>
-    public static IEnumerable<JamField> FieldsAt(VehiclePawn vehicle, Vector3 centre, float radarReach)
+    public static IEnumerable<Phobos.Framework.Emitters.Jammer> FieldsAt(VehiclePawn vehicle, Vector3 centre, float radarReach)
     {
         CompPhobosVehicleSystems? systems = vehicle.GetComp<CompPhobosVehicleSystems>();
         AircraftJamShare share = ShareOf(systems);
         float podWatts = share.PodsOnRadios * Rules.jetJammerRadioWatts;
-        if (radarReach > 0f || podWatts > 0f) yield return new JamField(centre, radarReach, vehicle.Faction, vehicle, podWatts, Rules.jetJammerRadioMHz);
+        if (radarReach > 0f || podWatts > 0f) yield return new Phobos.Framework.Emitters.Jammer(centre, radarReach, vehicle.Faction, vehicle, podWatts, Rules.jetJammerRadioMHz);
         if (share.CommsJammer && Rules.commsJammerRadioWatts > 0f)
-            yield return new JamField(centre, 0f, vehicle.Faction, vehicle, Rules.commsJammerRadioWatts, Rules.commsJammerRadioMHz);
+            yield return new Phobos.Framework.Emitters.Jammer(centre, 0f, vehicle.Faction, vehicle, Rules.commsJammerRadioWatts, Rules.commsJammerRadioMHz);
     }
 
     /// <summary>Sets the player's choice and says so. The button's one call.</summary>

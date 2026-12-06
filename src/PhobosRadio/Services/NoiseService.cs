@@ -72,7 +72,7 @@ public sealed class NoiseService
     /// <summary>The machines counted, by their number in <see cref="points"/>.</summary>
     private readonly List<Building> counted = new();
     private readonly List<Jam> jams = new();
-    private readonly List<RadioJammer> collected = new();
+    private readonly List<Phobos.Framework.Emitters.Jammer> collected = new();
     private float fadeStartFraction = 1f;
     /// <summary>The noise at each antenna's cell asked about since the last snapshot, and the scale it was worked out at (Radio 0.189.1).</summary>
     private readonly Dictionary<IntVec3, LocalNoise> atAntenna = new();
@@ -202,15 +202,18 @@ public sealed class NoiseService
         RadioJamming.Collect(map, collected);
         foreach (var jammer in collected)
         {
-            HashSet<BandDef>? bands = jammer.Bands == null ? null : new HashSet<BandDef>(jammer.Bands);
-            var span = SpanOf(jammer.Bands);
+            // Slice 8 (GAT7): the one jammer shape; heard from the cell under it, over the bands its frequencies cover.
+            IReadOnlyList<BandDef>? covered = RadioJamming.BandsIn(jammer.radioMHz);
+            IntVec3 cell = RadioJamming.CellOf(jammer);
+            HashSet<BandDef>? bands = covered == null ? null : new HashSet<BandDef>(covered);
+            var span = SpanOf(covered);
             if (span <= 0) continue;
-            jams.Add(new Jam(jammer.Cell, Decibels.FromWatts(jammer.RadiatedWatts), span, bands));
-            signature = unchecked(signature * 31 + Gen.HashCombineInt(jammer.Cell.GetHashCode(), (int)jammer.RadiatedWatts) + (bands?.Count ?? -1));
+            jams.Add(new Jam(cell, Decibels.FromWatts(jammer.radioWatts), span, bands));
+            signature = unchecked(signature * 31 + Gen.HashCombineInt(cell.GetHashCode(), (int)jammer.radioWatts) + (bands?.Count ?? -1));
             // Seen in play (Radio 0.45.0, row 707): a jammer heard by the radio, and whose.
-            var whose = jammer.Source?.Faction == Faction.OfPlayer ? "ours" : "theirs";
-            if (jammer.Source != null && Seen.Wants("radio.jamming", jammer.Source, whose))
-                Seen.Note("radio.jamming", jammer.Source, jammer.RadiatedWatts.ToString("0") + " W sent out", whose);
+            var whose = jammer.source?.Faction == Faction.OfPlayer ? "ours" : "theirs";
+            if (jammer.source != null && Seen.Wants("radio.jamming", jammer.source, whose))
+                Seen.Note("radio.jamming", jammer.source, jammer.radioWatts.ToString("0") + " W sent out", whose);
         }
         collected.Clear();
         return signature;

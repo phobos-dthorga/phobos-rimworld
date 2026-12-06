@@ -8,6 +8,8 @@ says the owner tested it.
 
 ### Changed
 
+- **The Prowler's jamming joins D'thorga Framework's one list of jammers** (GAT7, slice 8 of the 6 Dec 2026 round): its fields register
+  once, as Jammers, where they had registered as jam fields; radars, radios and our vehicles read them as before. Nothing in play changes.
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
   Nothing in play changes.
 - **The README's links to the design records point to their new place** in the development archive (the docs

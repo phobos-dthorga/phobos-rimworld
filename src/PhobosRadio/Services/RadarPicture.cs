@@ -55,7 +55,6 @@ public readonly record struct RadarTarget(object Key, PlanetTile Tile, double He
 /// A jammer on a map as a radar meets it (Radio 0.79.0, RD5): where it is, its radius in cells (the distance at which the reference radar
 /// just sees through it, its authored strength) and whose it is. The vehicles tie-in feeds D'thorga Framework's jam fields in.
 /// </summary>
-public readonly record struct RadarJamField(Vector3 Centre, float RadiusCells, Faction? Faction, Thing? Source);
 
 /// <summary>Another mod's radar on a colony's map, listed on its console beside ours (Radio 0.74.0): what it is, whether it works, a note.</summary>
 public readonly record struct OtherRadar(Thing Thing, bool Working, string Note);
@@ -156,7 +155,6 @@ public static class RadarTargets
     private static readonly List<IRadarTargetSource> sources = new();
     private static readonly List<IMapRadarTargetSource> mapSources = new();
     private static readonly List<IOtherRadarSource> otherSources = new();
-    private static readonly List<Func<Map, IEnumerable<RadarJamField>>> jammerSources = new();
     private static readonly List<RadarTarget> collected = new();
     private static int collectedTick = -1;
 
@@ -175,27 +173,14 @@ public static class RadarTargets
         if (!otherSources.Contains(source)) otherSources.Add(source);
     }
 
-    /// <summary>A source of jammers on a map, as radars meet them (Radio 0.79.0, RD5).</summary>
-    public static void RegisterJammers(Func<Map, IEnumerable<RadarJamField>> source)
+    /// <summary>
+    /// The jammers on a map now that blind radar (Radio 0.79.0, RD5): since slice 8 of the 6 Dec 2026 round (GAT7), those of D'thorga Framework's
+    /// one list with a radar reach.
+    /// </summary>
+    public static void Jammers(Map map, List<Phobos.Framework.Emitters.Jammer> into)
     {
-        if (!jammerSources.Contains(source)) jammerSources.Add(source);
-    }
-
-    /// <summary>The jammers on a map now.</summary>
-    public static void Jammers(Map map, List<RadarJamField> into)
-    {
-        for (int i = jammerSources.Count - 1; i >= 0; i--)
-        {
-            try
-            {
-                into.AddRange(jammerSources[i](map));
-            }
-            catch (Exception error)
-            {
-                Log.Warning($"[PhobosRadio] A radar jammer source failed and is switched off: {error}");
-                jammerSources.RemoveAt(i);
-            }
-        }
+        foreach (Phobos.Framework.Emitters.Jammer jammer in Phobos.Framework.Emitters.Jammers.On(map))
+            if (jammer.radius > 0f) into.Add(jammer);
     }
 
     /// <summary>Other mods' radars on a map, for its console.</summary>

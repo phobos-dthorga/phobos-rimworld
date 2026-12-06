@@ -16,6 +16,10 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **The radio hears jammers from D'thorga Framework's one list** (GAT7, slice 8 of the 6 Dec 2026 round): RadioJammer, WorldRadioJammer,
+  RadarJamField and their three registrations are gone; radios and radars read Jammers, where the radio jamming pod now registers. A pod
+  over a map is read from the map's list, kept up to a second, where it was read at each noise snapshot (itself about once a second). For
+  modders: nothing else in play changes.
 - **The radio's lines on the world map are drawn by D'thorga Framework's world map kit** (GAT1, 6 Dec 2026): its arcs and rings moved
   there, drawn exactly as before; then (GAT3, slice 7) the rings of senders a telescope has found, data going up to satellites and between them, a home radar's ring, a selected place's radio ring, and a convoy's radio horizon ring. Nothing in play changes.
 - **The radar sum moved into D'thorga Framework** (GAT6, 6 Dec 2026): radars, other factions' stations and the SAM batteries ask

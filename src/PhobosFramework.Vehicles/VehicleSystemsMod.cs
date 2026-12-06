@@ -650,6 +650,8 @@ public class VehicleSystemsMod : SettingsBookMod
         PatchFlags.Register(TransportHeliFlags.DropTheirSearchlight, () => Settings.transportHeliSearchlight == VehicleSystemsSettings.OursOrTheirs.Ours);
         HarmonyPatchApplier.ApplyEach(new Harmony(HarmonyId), typeof(VehicleSystemsMod).Assembly, LogPrefix);
         // Before the load line, which counts them (Framework 0.125.0, UH12).
+        // Slice 8 of the 6 Dec 2026 round (GAT7): our own ground jammers join the one list of jammers.
+        Phobos.Framework.Emitters.Jammers.Register(JamFields.GroundJammers);
         LongEventHandler.ExecuteWhenFinished(VehicleLoadOut.AddSwitches);
         LongEventHandler.ExecuteWhenFinished(Contracts.ApplyFrequency);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);

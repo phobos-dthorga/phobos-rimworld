@@ -65,15 +65,11 @@ public static class VehicleRadios
         RadarTargets.Register((IMapRadarTargetSource)radarAircraft);
         // Radio 0.213.0 (docs/development/living-region.md, LR6): other factions' flights are named after the aircraft there are.
         SkyCrafts.Register(SkyAircraft.For);
-        // Radio 0.79.0 (RD5): D'thorga Framework's jam fields as radars meet them; the radius is the field's radar reach (a jet's share of its
-        // pods on radar already counted, EW4).
-        RadarTargets.RegisterJammers(map => JamFields.On(map).Where(f => f.radius > 0f)
-            .Select(f => new RadarJamField(f.centre, f.radius, f.faction, f.source)));
-        // Radio 0.45.0 (EW1): D'thorga Framework's jam fields that send out radio watts (the Busbar's mast, switched to radios) are noise.
-        RadioJamming.Register(JammersFromFields);
-        // Radio 0.75.0 (EW10, EW3): the radio jamming pod, over a map in the air and over a world tile in flight.
-        RadioJamming.Register(RadioJammerPods.OnMap);
-        RadioJamming.RegisterWorld(RadioJammerPods.Overhead);
+        // Radio 0.79.0 (RD5) and 0.45.0 (EW1): D'thorga Framework's jam fields reach radars and radios through its one list of jammers
+        // (slice 8 of the 6 Dec 2026 round, GAT7), so nothing is registered for them here.
+        // Radio 0.75.0 (EW10, EW3): the radio jamming pod, over a map in the air and over a world tile in flight, joins that list.
+        Phobos.Framework.Emitters.Jammers.Register(RadioJammerPods.OnMap);
+        Phobos.Framework.Emitters.Jammers.RegisterWorld(RadioJammerPods.Overhead);
         // Radio 0.42.0: a convoy is a place the world map's cover picture can be drawn for, and the picture's raised mast is the Datum's.
         WorldCover.Register(new ConvoyCoverSites());
         // Radio 0.44.0: the in-touch mood on the road reads a caravan's kept reach home, never working it out.
@@ -123,20 +119,6 @@ public static class VehicleRadios
                 _ => System.Array.Empty<RelayNode>(),
             };
             if (ends.Count > 0) yield return ends;
-        }
-    }
-
-    /// <summary>
-    /// The jam fields on a map that send out radio watts, as the radio's jammers (Radio 0.45.0; docs/development/electronic-warfare.md, EW1,
-    /// "the join"). Fields are D'thorga Framework's, read at most once a second; across every band the radio knows (barrage jamming). Any
-    /// faction's, ours included: noise is noise (the owner's card of 27 Nov 2026).
-    /// </summary>
-    private static IEnumerable<RadioJammer> JammersFromFields(Map map)
-    {
-        foreach (var field in JamFields.On(map))
-        {
-            // Radio 0.75.0 (EW4): over the bands its frequencies cover (the Prowler's pods by their real bands); all of them when it names none.
-            if (field.radioWatts > 0f) yield return new RadioJammer(field.centre.ToIntVec3(), field.radioWatts, RadioJamming.BandsIn(field.radioMHz), field.source);
         }
     }
 

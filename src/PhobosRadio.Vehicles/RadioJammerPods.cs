@@ -26,10 +26,9 @@ public static class RadioJammerPods
     public static bool Works(VehiclePawn vehicle) => Feeds.Works(vehicle, Grant);
 
     /// <summary>The pods jamming over this map now: aircraft in the air on it, flying themselves (our flight, the Hind's, the Harrier's).</summary>
-    public static IEnumerable<RadioJammer> OnMap(Map map)
+    public static IEnumerable<Phobos.Framework.Emitters.Jammer> OnMap(Map map)
     {
         var rules = RadioRulesDef.Current;
-        IReadOnlyList<BandDef>? bands = RadioJamming.BandsIn(rules.jamPodMHz);
         IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
         for (int i = 0; i < pawns.Count; i++)
         {
@@ -37,16 +36,16 @@ public static class RadioJammerPods
             IntVec3 cell = Gridded(vehicle.Position, rules.jamPodGridCells).ClampInsideMap(map);
             if (Seen.Wants("radio.jam-pod", vehicle, "over a map"))
                 Seen.Note("radio.jam-pod", vehicle, rules.jamPodRadiatedWatts.ToString("0") + " W sent out", "over a map");
-            yield return new RadioJammer(cell, rules.jamPodRadiatedWatts, bands, vehicle);
+            // Slice 8 (GAT7): the one jammer shape, standing in the middle of its cell (heard from that cell), jamming radios only.
+            yield return new Phobos.Framework.Emitters.Jammer(cell.ToVector3Shifted(), 0f, vehicle.Faction, vehicle, rules.jamPodRadiatedWatts, rules.jamPodMHz);
         }
     }
 
     /// <summary>The pods in flight on the world map now, each over the tile it holds or passes over, at its cruising height above it.</summary>
-    public static IEnumerable<WorldRadioJammer> Overhead()
+    public static IEnumerable<Phobos.Framework.Emitters.Jammer> Overhead()
     {
         if (Find.WorldObjects == null) yield break;
         var rules = RadioRulesDef.Current;
-        IReadOnlyList<BandDef>? bands = RadioJamming.BandsIn(rules.jamPodMHz);
         foreach (var place in Find.WorldObjects.AllWorldObjects)
         {
             if (place is not AerialVehicleInFlight { Flying: true } flight || flight.Vehicle is not { } vehicle || !Works(vehicle)) continue;
@@ -57,7 +56,7 @@ public static class RadioJammerPods
             var variant = holding ? "holding" : "transit";
             if (Seen.Wants("radio.jam-pod", vehicle, variant))
                 Seen.Note("radio.jam-pod", vehicle, heightMetres.ToString("0") + " m over the ground", variant);
-            yield return new WorldRadioJammer(tile, rules.jamPodRadiatedWatts, bands, heightMetres, vehicle);
+            yield return Phobos.Framework.Emitters.Jammer.Overhead(tile, rules.jamPodRadiatedWatts, rules.jamPodMHz, heightMetres, vehicle);
         }
     }
 
