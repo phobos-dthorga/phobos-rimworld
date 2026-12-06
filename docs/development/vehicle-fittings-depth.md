@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 to FDP14 are not built yet; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 waits for the owner's card (`snorkel-wading-depth`; the agent leans to setting it aside). FDP13 and FDP14 are not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -163,7 +163,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | **Built**, Framework 0.488.0, row 1966 |
 | FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | **Built**, Framework 0.489.0, row 1967 |
 | FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | **Built**, Framework 0.490.0, row 1968 |
-| FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | — |
+| FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | **Waits for a card** (`snorkel-wading-depth`): see "FDP12 waits" |
 | FDP13 | **Extra fuel weighs what it holds** | The fuel model | — |
 | FDP14 | **A transponder you can switch off**: an unknown contact to every radar, ours and theirs | The radar's friend-or-foe rule (RD9) | [Radar on the move](radar-on-the-move.md) |
 
@@ -343,3 +343,15 @@ D'thorga Framework 0.490.0 and D'thorga Vehicles 0.141.1 (the node's words); tes
 - **Only with the drivetrain model on** (its default, Full): with it off, Vehicle Framework's own averaging is all there is, with or
   without run-flats.
 - **Cost**: one node lookup when the drivetrain samples a moving vehicle with a flat; nothing with none.
+
+## FDP12 waits (slice 32, 6 Dec 2026)
+
+Not built: the agent recommends setting it aside, asked as the card `snorkel-wading-depth` in `config/decisions.json`.
+
+- **What was found** [observed in our Defs and code]: our trucks keep out of all water (`DisallowTerrainWithTag="Water"` in their
+  Defs); the game's fordable waters are the shallow river and the chest-deep one; and the fording rule (`Input_Fording`) already says
+  what matters: a land vehicle under 2,000 kg with its engine running in a river can draw water, heavier ones ford unaided, and the
+  snorkel closes the intake off. Authored depths against authored intake heights would give the same answer in every case the game has.
+- **So the work buys nothing a player sees now.** The two other options on the card: a bow wave (speed through water raises it at the
+  intake; players cannot set a vehicle's speed, so it reads as chance), or the depth model anyway, ready for a mod with deeper fordable
+  water.
