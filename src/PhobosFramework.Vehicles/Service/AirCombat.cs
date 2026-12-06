@@ -70,13 +70,41 @@ public static class AirCombat
     }
 
     /// <summary>Whether one of the avionics capabilities works now: carried, its part sound enough and powered.</summary>
-    public static bool Works(VehiclePawn? vehicle, string quantity)
+    public static bool Works(VehiclePawn? vehicle, string quantity) => Works(vehicle, quantity, true);
+
+    /// <summary>
+    /// Whether the warning receiver hears a radar or a launcher this thing stands for (slice 26 of the 6 Dec 2026 round; FDP6): as
+    /// <see cref="Works"/>, except that inside a hostile jamming field on the same map it still hears one within its one-way burn-through
+    /// range (<see cref="BurnThroughRule.HeardRange"/>, the rules' <c>warningReceiverBurnThrough</c> times the jammer's distance), where before
+    /// it heard nothing. Without a thing on the same map, as <see cref="Works"/>.
+    /// </summary>
+    public static bool WarningHears(VehiclePawn vehicle, Thing? from)
+    {
+        if (from is not { Spawned: true } || !vehicle.Spawned || from.Map != vehicle.Map || JamFields.Covering(vehicle) is not { } field)
+            return Works(vehicle, WarningQuantity);
+        if (!Works(vehicle, WarningQuantity, false)) return false;
+        float dx = vehicle.DrawPos.x - field.centre.x, dz = vehicle.DrawPos.z - field.centre.z;
+        double jammer = Math.Sqrt(dx * dx + dz * dz);
+        double radar = (from.DrawPos - vehicle.DrawPos).MagnitudeHorizontal();
+        if (BurnThroughRule.HeardThrough(radar, jammer, field.jamRadius, Rules.warningReceiverBurnThrough))
+        {
+            if (Seen.Wants("vehicles.warning-burn-through", vehicle))
+                Seen.Note("vehicles.warning-burn-through", vehicle, radar.ToString("0") + " cells, heard within " +
+                    BurnThroughRule.HeardRange(jammer, field.jamRadius, Rules.warningReceiverBurnThrough).ToString("0"), null,
+                    new[] { new KeyValuePair<string, double>("cells", radar), new KeyValuePair<string, double>("jammerCells", jammer) });
+            return true;
+        }
+        JamFields.Jams(vehicle, WarningQuantity);
+        return false;
+    }
+
+    static bool Works(VehiclePawn? vehicle, string quantity, bool jamming)
     {
         if (Systems(vehicle) is not { Usable: true } comp) return false;
         // Framework 0.316.0: dispensers that come with an upgrade work only once it is fitted.
         if (quantity == CountermeasuresQuantity && !CarriesCountermeasures(vehicle)) return false;
         // Inside a hostile jamming field, a radar and a warning receiver are blinded (Framework 0.225.0, JamFields).
-        if (JamFields.Jams(vehicle!, quantity)) return false;
+        if (jamming && JamFields.Jams(vehicle!, quantity)) return false;
         // Slice 11 of the 6 Dec 2026 round (RMV8): a carried radar on standby sees nothing.
         if (quantity == RadarQuantity && CarriedRadars.OnStandby(vehicle!)) return false;
         // Built first if nothing has looked yet (Framework 0.120.5, fault-read A6): another faction's systems are made on first look, so its
@@ -484,12 +512,16 @@ public static class AirCombat
     /// An aircraft's chance to dodge a shot on a map (A12 with the salvo): its author's figure, scaled by how well its controls answer and by
     /// its warning receiver, plus a salvo's bonus while it lasts. A vehicle without our systems keeps its author's figure.
     /// </summary>
-    public static float Evasion(VehiclePawn vehicle, float authorsChance)
+    public static float Evasion(VehiclePawn vehicle, float authorsChance) => Evasion(vehicle, authorsChance, null);
+
+    /// <summary>The same, for a shot from <paramref name="launcher"/>: inside a jamming field, its warning receiver still hears one close
+    /// enough (slice 26 of the 6 Dec 2026 round, FDP6; <see cref="WarningHears"/>).</summary>
+    public static float Evasion(VehiclePawn vehicle, float authorsChance, Thing? launcher)
     {
         if (authorsChance <= 0f || Systems(vehicle) is not { Usable: true }) return authorsChance;
         PhobosAirCombatRulesDef rules = Rules;
         bool carriesWarning = Carries(vehicle, fit => fit.warning);
-        bool warning = !carriesWarning || Works(vehicle, WarningQuantity);
+        bool warning = !carriesWarning || WarningHears(vehicle, launcher);
         float control = vehicle.GetStatValue(VehicleStatDefOf.FlightControl);
         float bonus = SalvoActive(vehicle) ? rules.mapSalvoEvasionBonus : 0f;
         float chance = (float)AirCombatRule.Evasion(authorsChance, control, warning, rules.noWarningEvasionFactor, bonus, Math.Max(rules.evasionCap, authorsChance));

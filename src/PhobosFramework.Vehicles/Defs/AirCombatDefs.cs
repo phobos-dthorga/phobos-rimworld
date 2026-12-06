@@ -62,6 +62,10 @@ public class PhobosAirCombatRulesDef : PhobosRulesDef
     public float warningReceiverFloorDbm = -60f;
     public float warningReceiverGainDbi = 0f;
 
+    /// <summary>Inside a jamming field the receiver still hears a radar or launcher within this many times the jammer's distance (slice 26 of
+    /// the 6 Dec 2026 round, FDP6; <c>BurnThroughRule.HeardRange</c>). Authored.</summary>
+    public float warningReceiverBurnThrough = 3f;
+
     // ---- Countermeasures (A16) ----
 
     /// <summary>The cartridges the dispensers fire; loaded into their magazine (Framework 0.180.0; cargo before).</summary>

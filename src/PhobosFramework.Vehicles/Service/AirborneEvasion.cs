@@ -32,7 +32,7 @@ public static class AirborneEvasion
         // A self-protection jamming pod (Framework 0.226.0) fools an automated turret's aim, on any aircraft, its own dodge or not.
         float pod = EcmPod.ChanceAgainst(vehicle, launcher);
         if (!dodges && pod <= 0f) return 0f;
-        float dodge = dodges ? AirCombat.Evasion(vehicle, Mathf.Clamp01(fit!.mapEvasion)) : 0f;
+        float dodge = dodges ? AirCombat.Evasion(vehicle, Mathf.Clamp01(fit!.mapEvasion), launcher) : 0f;
         return 1f - (1f - dodge) * (1f - pod);
     }
 

@@ -48,6 +48,10 @@
          wide-open crystal-video receiver of the kind is often written at around -40 to -65 dBm, with spiral antennas near 0 dBi. -->
     <warningReceiverFloorDbm>-60</warningReceiverFloorDbm>
     <warningReceiverGainDbi>0</warningReceiverGainDbi>
+    <!-- Slice 26 (FDP6): inside a hostile jamming field, the receiver still hears a radar or launcher within three times the jammer's
+         distance. A radar's pulse reaches it once and is far stronger there than a jammer's noise spread across its band; three is
+         authored. At the field's edge it hears three radii out; at the jammer itself, nothing. -->
+    <warningReceiverBurnThrough>3</warningReceiverBurnThrough>
 
     <!-- Countermeasures (A16). Real dispensers fire chaff against radar and flares against heat seekers. Fired on
          the receiver's cue, a shot hits 0.6 as often; fired late, by eye, with the receiver out, 0.85 as often; and chaff on the cue makes a

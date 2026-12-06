@@ -38,6 +38,24 @@ public static class BurnThroughRule
         return Math.Pow(ratio, 0.25);
     }
 
+    /// <summary>
+    /// How close a radar must be for a warning receiver inside a jamming field to still hear it, in the field's own units (slice 26 of the 6
+    /// Dec 2026 round; FDP6 in docs/development/vehicle-fittings-depth.md). The radar's pulse reaches the receiver once, falling as the square
+    /// of the radar's distance, against the jammer's noise, falling as the square of the jammer's: so the receiver hears a radar out to
+    /// <paramref name="oneWayFactor"/> times the jammer's distance, linear where the radar's own echo goes as the square root. The factor says
+    /// how much stronger a radar's pulse is at the receiver than the jammer's noise across its band, as a distance ratio [authored by the
+    /// caller]. Infinite for a field with no radius; nothing at the field's centre.
+    /// </summary>
+    public static double HeardRange(double jammerDistance, double fieldRadius, double oneWayFactor)
+    {
+        if (fieldRadius <= 0) return double.PositiveInfinity;
+        return Math.Max(0.0, jammerDistance) * Math.Max(0.0, oneWayFactor);
+    }
+
+    /// <summary>Whether a warning receiver hears a radar this far off through the jammer (<see cref="HeardRange"/>).</summary>
+    public static bool HeardThrough(double radarDistance, double jammerDistance, double fieldRadius, double oneWayFactor) =>
+        radarDistance <= HeardRange(jammerDistance, fieldRadius, oneWayFactor);
+
     /// <summary>Whether a radar sees a target at this range through the jammer: inside its burn-through range.</summary>
     public static bool SeesThrough(double targetRange, double jammerDistance, double fieldRadius, double powerGainFactor = 1.0) =>
         targetRange <= Range(jammerDistance, fieldRadius, powerGainFactor);

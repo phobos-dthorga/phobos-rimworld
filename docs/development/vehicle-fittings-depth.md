@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 to FDP14 are not built yet; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964). FDP7 to FDP14 are not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -157,7 +157,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP3 | **The warning receiver by the sum** | The radar's one-way half | RD16 in [radar and air defence](radar-and-air-defence.md). **Built**, Framework 0.485.0, row 1962 |
 | FDP4 | **The HF tuner by its standing-wave loss** | `TunerRule` | `radio-vehicle-hf.md` already plans it. **Built**, Radio 0.242.0, row 1963 |
 | FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | **Built** as phobos-modkit 1.196.0's `effects depth`, not in vehicle-bindings: see "FDP5 as built" |
-| FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | — |
+| FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | **Built**, Framework 0.486.0, row 1964 |
 | FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | — |
 | FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | — |
 | FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | — |
@@ -245,3 +245,19 @@ phobos-modkit 1.196.0; a tool, so no mod version and no test row.
   second hook, armour kit, inlet barrier and three guns; the flatbed's high sides; the shower trailer's four). **Not judged yet** is
   a list for the next audit, not a fault.
 - **Never fails the gate**: a depth is a person's judgement; the report keeps the list whole.
+
+## FDP6 as built (slice 26, 6 Dec 2026)
+
+D'thorga Framework 0.486.0; test row 1964. Not yet tested in game.
+
+- **Inside a hostile jamming field, an aircraft's warning receiver still hears a shooter close enough**, where before it heard
+  nothing: `BurnThroughRule.HeardRange`, the one-way half of the burn-through sum. A radar's pulse reaches the receiver once, falling
+  as the square of its distance, against the jammer's noise, falling as the square of the jammer's; so it hears out to a factor times
+  the jammer's distance (`warningReceiverBurnThrough`, 3 [authored] in the air-combat rules), linear where a radar's own echo goes
+  as the square root. At the jammer itself it hears nothing; at the field's edge, three radii out.
+- **Where it counts**: the dodge on a map, for the shot being dodged (`AirCombat.Evasion` with the launcher, from our own
+  `AirborneEvasion`). The Harrier's and the Prowler's own dodge patches pass no launcher and keep the flat rule (heard nothing inside
+  the field); so do the lure's cue, the lock time and every world-map use, where no shooter stands on the same map.
+- **Any faction's**, both ways: a raider's aircraft inside the player's Busbar field hears a close shooter by the same sum.
+- **perf recording owed, before and after**: by reasoning, one extra distance and a square root per shot at an aircraft inside a
+  hostile field; nothing outside one.

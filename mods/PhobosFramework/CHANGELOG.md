@@ -77,6 +77,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.486.0] - 2026-12-06 - Draft
+
+A jammed warning receiver still hears a shooter close enough. Not yet tested in game (row 1964). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP6).
+
+### Changed
+
+- **A jammed warning receiver still hears a close shooter** (FDP6, slice 26 of the 6 Dec 2026 round): inside a hostile jamming field, such as a Busbar's jammer mast, an aircraft's warning receiver went deaf to everything. Now, for the dodge on a map, it still hears a shooter within three times its distance from the jammer, as a radar's pulse reaches it once and is far stronger there than the jammer's noise. Near the edge of a field it dodges about as before; near the jammer, as badly as before. Any faction's aircraft.
+
+### For modders
+
+- **BurnThroughRule.HeardRange** and **HeardThrough**, the one-way burn-through, with tests; **AirCombat.WarningHears** and an **AirCombat.Evasion** that takes the launcher. The air-combat rules gain warningReceiverBurnThrough.
+
 ## [0.485.0] - 2026-12-06 - Draft
 
 An aircraft's warning receiver hears radars before they see it. Not yet tested in game (row 1962). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP3) and docs/development/radar-and-air-defence.md (RD16).
