@@ -70,6 +70,8 @@ guide](README.md).
 - **Other factions can hear it.** With **Enemy air defences fire at your aircraft** on, an enemy radar site that hears it gets its
   faction's missiles ready for that aircraft for 6 hours, and a message says so. **Put it on standby to stay quiet** (setting **Other
   factions hear our carried radars**, on).
+- **They send an aircraft to look** where they heard it. **Move on before it comes**: a vehicle still within 2 tiles of the spot is
+  found, and their missiles stay ready for it for another 6 hours. It only looks; your radars see it come.
 
 ## Lights and searchlights
 

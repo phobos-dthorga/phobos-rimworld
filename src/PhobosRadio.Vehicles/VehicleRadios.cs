@@ -77,6 +77,8 @@ public static class VehicleRadios
         // Radio 0.257.0 (RMV7): what a carried radar sees is marked on the world map, and sent home over the vehicle's radios.
         WorldComponent_PhobosRadarView.MarkOthers += CarriedRadarMarks.Mark;
         RadarTargets.Register(new CarriedPictureSource());
+        // Radio 0.259.0 (RMV9): an aircraft sent to look where a carried radar was heard.
+        SkySorties.Looking += CarriedRadarSorties.Over;
         // Radio 0.42.0: a convoy is a place the world map's cover picture can be drawn for, and the picture's raised mast is the Datum's.
         WorldCover.Register(new ConvoyCoverSites());
         // Radio 0.44.0: the in-touch mood on the road reads a caravan's kept reach home, never working it out.

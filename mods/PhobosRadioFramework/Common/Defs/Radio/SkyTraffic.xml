@@ -79,6 +79,38 @@
     </heard>
   </Phobos.Radio.PhobosSkyTrafficDef>
 
+  <!-- Radio 0.259.0 (docs/development/radar-on-the-move.md, RMV9): sent by a faction whose radar site heard one of the colony's
+       carried radars, out to where it was heard and home again. Never flies by itself (commonality 0). Figures authored. -->
+  <Phobos.Radio.PhobosSkyTrafficDef>
+    <defName>PhobosRadio_SkyLooking</defName>
+    <label>aircraft sent to look</label>
+    <description>Sent out to where a radar was heard, to see what is there, and home again.</description>
+    <reason>Patrol</reason>
+    <commonality>0</commonality>
+    <metres>6000</metres>
+    <squareMetres>5</squareMetres>
+    <ticksPerTile>70</ticksPerTile>
+    <longestTiles>60</longestTiles>
+    <radio>PhobosRadio_PilotRadioMilitary</radio>
+    <unknown>fast aircraft</unknown>
+    <vehicles>
+      <li>Harrier_Jet</li>
+      <li>Warthog_Jet</li>
+      <li>Frogfoot_Jet</li>
+      <li>Prowler_Jet</li>
+      <li>Hind_Helicopter</li>
+      <li>Mongoose_AttackHelicopter</li>
+    </vehicles>
+    <craft>
+      <li>reconnaissance jet</li>
+      <li>patrol jet</li>
+    </craft>
+    <heard>
+      <li>{LISTENER} hears the {CRAFT} of {FACTION} out of {FROM} given a bearing and told to look for a radar.</li>
+      <li>On the military band, {FACTION}'s pilot out of {FROM} reports "nearly there", then goes quiet.</li>
+    </heard>
+  </Phobos.Radio.PhobosSkyTrafficDef>
+
   <Phobos.Radio.PhobosSkyTrafficDef>
     <defName>PhobosRadio_SkyDoctor</defName>
     <label>medical flight</label>

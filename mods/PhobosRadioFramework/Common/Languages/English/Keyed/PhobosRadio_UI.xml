@@ -230,5 +230,7 @@
   <PhobosCarriedRadar_RainUnknown>Over the world map it cannot tell the rain.</PhobosCarriedRadar_RainUnknown>
   <PhobosCarriedRadar_Nothing>Nothing in sight.</PhobosCarriedRadar_Nothing>
   <PhobosCarriedRadar_NothingStandby>It sees nothing until it is switched on.</PhobosCarriedRadar_NothingStandby>
+  <PhobosCarriedRadar_SortieSent>{FACTION} is sending an aircraft to look there: move on before it comes.</PhobosCarriedRadar_SortieSent>
+  <PhobosCarriedRadar_SortieFound>An aircraft of {FACTION} has found {VEHICLE}. Their missile sites are ready for it for another {HOURS} hours.</PhobosCarriedRadar_SortieFound>
   <PhobosCarriedRadar_Heard>{SITE} heard {VEHICLE}'s radar. Their missile sites are ready for it for the next {HOURS} hours: switch the radar to standby to stay quiet.</PhobosCarriedRadar_Heard>
 </LanguageData>

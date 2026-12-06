@@ -236,6 +236,11 @@
       "a letter comes about two hours before": ["radio.satellite-plan-letter"],
       "at the window the silo launches": ["radio.satellite-plan-launch"]
     }},
+    "2006": {"parts": {
+      "says its faction is sending an aircraft": [{"key": "radio.carried-radar-sortie", "variant": "Sent"}],
+      "a second message says it found the vehicle": [{"key": "radio.carried-radar-sortie", "variant": "Found"}],
+      "having moved more than 2 tiles on, none comes": [{"key": "radio.carried-radar-sortie", "variant": "Missed"}]
+    }},
     "2005": {"parts": {
       "a soft pulsing tone sounds once": ["aircraft.launch-tone"],
       "A missile that is drawn off flies at the flares": ["aircraft.lured-chase"]

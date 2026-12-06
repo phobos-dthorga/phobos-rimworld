@@ -4,7 +4,8 @@
 the whole research round): not yet tested in game, test row 1951; **a `perf.py` recording before and after is owed** (the owner was
 asleep). **Part A's RMV1, RMV2 and RMV6 to RMV9 are built** (Framework 0.481.0, Radio Framework 0.236.0, slice 11): not yet tested in
 game, test row 1956; perf recording owed, before and after; what each row left owed is in its row. **RMV7's second half is built** (Radio
-Framework 0.257.0, on the owner's card of 6 Dec 2026 "Now"): not yet tested in game, test row 2004. **RMV3 and RMV4 are built too** (slice 21,
+Framework 0.257.0, on the owner's card of 6 Dec 2026 "Now"): not yet tested in game, test row 2004. **RMV9's enemy sorties are built** (Radio
+Framework 0.259.0, the same card): not yet tested in game, test row 2006. **RMV3 and RMV4 are built too** (slice 21,
 Framework 0.494.0, Radio Framework 0.246.0, with the owner's picks of 6 Dec 2026): not yet tested in game, test row 1975; see "RMV3 and RMV4
 as built" below. RMV5 waits for the boats to be tested in game. Both parts lean on
 [three frameworks to gather](frameworks-to-gather-2026-12-06.md) (the world map kit, one emitter model, devices on vehicles).
@@ -84,7 +85,12 @@ to each home its radios reach, through relays (`CarriedSentPicture`, by `RelayNo
 to fit, since plots are small [A]. A vehicle on that home's map sends it at once; while data links follow the signal, it comes as often as the
 way's speed carries a whole picture. A convoy's raised mast is now heard too (`CarriedRadarFleet`, one list of the radars that transmit).** |
 | RMV8 | **What it costs to run** [O] | A device on a vehicle (GAT9): a switchable electrical load with real amps (today's 20 A is a stand-in, and the fittings audit's 24 V question applies), so fuel through the alternator while the engine runs and the battery when it is off come from the existing model; wear on the radar's part by running hours (new). **On, standby and short bursts** (RD17): standby is silent and sees nothing **Built (slice 11): the radar's load is a toggle starting on standby (the owner's card of 6 Dec 2026: "Standby, as built"), with `wearRole` RadarMount and 0.002 an hour (GAT9); `AirCombat` reads a radar on standby as not working. The 24 V question of the fittings audit stays open.** |
-| RMV9 | **Being heard** | A transmitting radar is an emitter (GAT5): other factions' stations hear it (`EnemyRadars.Hears`, which today only listens for home radars) and their aircraft come looking, where the enemy skies setting allows. A message when one hears you, so it can be seen coming **Built in part (slice 11): `CarriedRadarHearing` every 250 ticks, an enemy site hearing within its own reach (the mirror of `EnemyRadars.Hears`), `NoteHeard` warning its faction's missile sites of the vehicle for 6 hours (saved), a message; the setting is "Other factions hear our carried radars" (Radio Framework, Radar page, Early warning, on). It is also an emitter (GAT5). Owed: their aircraft coming to look, which needs enemy sorties the skies do not have.** |
+| RMV9 | **Being heard** | A transmitting radar is an emitter (GAT5): other factions' stations hear it (`EnemyRadars.Hears`, which today only listens for home radars) and their aircraft come looking, where the enemy skies setting allows. A message when one hears you, so it can be seen coming **Built in part (slice 11): `CarriedRadarHearing` every 250 ticks, an enemy site hearing within its own reach (the mirror of `EnemyRadars.Hears`), `NoteHeard` warning its faction's missile sites of the vehicle for 6 hours (saved), a message; the setting is "Other factions hear our carried radars" (Radio Framework, Radar page, Early warning, on). It is also an emitter (GAT5). Owed: their aircraft coming to look, which needs enemy sorties the skies do not have.** **Built (Radio Framework 0.259.0): a site that first hears
+a vehicle's radar sends one aircraft of its faction out to where it heard it and home again (`SkySorties`, a flight of the living region's own
+kind: saved, no world object, seen on the colony's radars; the Def `PhobosRadio_SkyLooking`, never flying by itself). Over the spot it finds the
+vehicle if it is still within 2 tiles [authored], transmitting or not, and the faction's missile sites are ready for it for another 6 hours; it
+attacks nothing, by the storyteller rule and the living region's LR16 [A]. Which vehicle a flight looks for is not saved: after a load it finds
+nobody [A]. The setting's description says so; no setting is new.** |
 
 **RMV9's risk** [A]: moderate. What can be lost is a vehicle or aircraft found and attacked; the player is told when they are heard, and
 standby avoids it. So **a setting, on by default**: "Other factions hear our carried radars" (proposed; the label and its place in the

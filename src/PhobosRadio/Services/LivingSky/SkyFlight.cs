@@ -35,6 +35,8 @@ public sealed class SkyFlight : IExposable
     public int hearAt = -1;
     /// <summary>Whether a radar of the colony's has seen it, and whether somebody heard where it goes.</summary>
     public bool plotted, heard;
+    /// <summary>A flight sent to look (Radio 0.259.0, <see cref="SkySorties"/>): when it is over the place it was sent to; -1 for any other, or once there.</summary>
+    public int lookAt = -1;
 
     SkyWay? way;
 
@@ -98,6 +100,7 @@ public sealed class SkyFlight : IExposable
         Scribe_Values.Look(ref squareMetres, "squareMetres");
         Scribe_Values.Look(ref route, "route");
         Scribe_Values.Look(ref exchange, "exchange");
+        Scribe_Values.Look(ref lookAt, "lookAt", -1);
         Scribe_Values.Look(ref lostShare, "lostShare", 2f);
         Scribe_Values.Look(ref hearAt, "hearAt", -1);
         Scribe_Values.Look(ref plotted, "plotted");

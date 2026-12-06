@@ -67,6 +67,11 @@ public sealed class GameComponent_PhobosSky : GameComponent
                 flight.hearAt = -1;
                 SkyHearing.Listen(flight);
             }
+            if (flight.lookAt >= 0 && now >= flight.lookAt && now < flight.Ends)
+            {
+                flight.lookAt = -1;
+                SkySorties.Over(flight);
+            }
             if (now < flight.Ends) continue;
             flights.RemoveAt(i);
             if (flight.lostShare < 1f) RadarTracks.Burst(flight);
@@ -127,7 +132,8 @@ public sealed class GameComponent_PhobosSky : GameComponent
     /// <summary>Puts a flight in the air, unless there are as many as there may be. One of an exchange always flies.</summary>
     internal SkyFlight? Add(SkyFlight flight)
     {
-        if (flight.exchange == 0 && flights.Count >= SkyTrafficRule.MostAloft || !flight.Way.Known) return null;
+        // Radio 0.259.0: one sent to look always flies, as one of an exchange does.
+        if (flight.exchange == 0 && flight.lookAt < 0 && flights.Count >= SkyTrafficRule.MostAloft || !flight.Way.Known) return null;
         if (flight.def.radio != null) flight.hearAt = SkyHearing.When(flight);
         flights.Add(flight);
         if (Seen.Wants("radio.sky-flight", null, flight.def.reason.ToString())) Seen.Note("radio.sky-flight", null, flight.Label(places: true), flight.def.reason.ToString());

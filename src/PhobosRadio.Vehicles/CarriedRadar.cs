@@ -223,7 +223,7 @@ public static class CarriedRadarEmitters
 /// as far as that site looks out, where the horizon from the radar's height allows and no high ground stands between (the mirror of
 /// <see cref="EnemyRadars"/>' hearing of home radars). A site that hears it warns its faction's missile sites of that vehicle for
 /// <see cref="HeardHours"/>, as if their own stations saw it (D'thorga Framework's enemy skies), and a message says so the first time.
-/// <para>Not built yet: their aircraft coming to look, which needs enemy sorties the skies do not have; owed in the record.</para>
+/// <para>Since Radio 0.259.0 a site that hears it sends one of its faction's aircraft out to look where it was heard (<see cref="CarriedRadarSorties"/>).</para>
 /// <para>Cost: nothing with the setting off, or with neither of D'thorga Framework's sky settings on. Otherwise, every 250 ticks, a pass over
 /// the maps' vehicles and the flights for radars that transmit, and for each one a distance to each enemy site; the high ground only for
 /// a site within reach.</para>
@@ -267,7 +267,10 @@ public static class CarriedRadarHearing
                 if (!skies.NoteHeard(faction, vehicle, HeardHours * GenDate.TicksPerHour)) continue;
                 if (Seen.Wants("radio.carried-radar-heard", vehicle))
                     Seen.Note("radio.carried-radar-heard", vehicle, site.Says + ", " + tiles.ToString("0.0") + " tiles off, " + place.heightMetres.ToString("0") + " m up");
-                Messages.Message("PhobosCarriedRadar_Heard".Translate(site.Says.Named("SITE"), vehicle.LabelShort.Named("VEHICLE"), HeardHours.Named("HOURS")).Resolve(),
+                string text = "PhobosCarriedRadar_Heard".Translate(site.Says.Named("SITE"), vehicle.LabelShort.Named("VEHICLE"), HeardHours.Named("HOURS")).Resolve();
+                // Radio 0.259.0 (RMV9): and its faction sends an aircraft to look.
+                if (CarriedRadarSorties.Send(site, faction, vehicle, place)) text += " " + "PhobosCarriedRadar_SortieSent".Translate(faction.Name.Named("FACTION")).Resolve();
+                Messages.Message(text,
                     place.OnMap ? new LookTargets(vehicle) : CarriedRadarFleet.PlaceOf(vehicle) is { } there ? new LookTargets(there) : LookTargets.Invalid,
                     MessageTypeDefOf.ThreatSmall);
             }

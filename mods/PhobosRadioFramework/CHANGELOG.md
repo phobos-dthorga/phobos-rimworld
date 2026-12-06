@@ -62,6 +62,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.259.0] - 2026-12-06 - Draft
+
+The last pieces owed from slices 11 and 12 (radar-on-the-move.md and aircraft-countermeasures.md, in the development records), on the
+owner's card "Now" of 6 Dec 2026. Not yet tested in game (rows 2006 onwards). No setting is new; one setting's description says more.
+
+### Added
+
+- **Other factions send an aircraft to look where they heard your radar**: when an enemy radar site first hears one of your vehicles'
+  radars, its faction sends an aircraft out to that spot and home again, and the message says so. It shows on your radars as any
+  flight does. If the vehicle is still within 2 tiles of the spot when it gets there, it is found, and their missile sites stay ready
+  for it for another 6 hours. It never attacks. The description of Other factions hear our carried radars says so.
+
 ## [0.258.0] - 2026-12-06 - Draft
 
 Radio from a home in orbit, slice 3 (OH3 and OH5 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).
