@@ -660,6 +660,8 @@ public class VehicleSystemsMod : SettingsBookMod
         // Before the load line, which counts them (Framework 0.125.0, UH12).
         // Slice 8 of the 6 Dec 2026 round (GAT7): our own ground jammers join the one list of emitters (slice 9, GAT5).
         Phobos.Framework.Emitters.EmitterList.Register(JamFields.GroundJammers);
+        // Framework 0.495.0 (FDP8, slice 28 of the 6 Dec 2026 round): a vehicle's weather mast is the map's barometer while it stands there.
+        Phobos.Framework.Forecasts.MapComponent_PhobosForecast.AddBarometerSource(WeatherMasts.OnMap);
         LongEventHandler.ExecuteWhenFinished(VehicleLoadOut.AddSwitches);
         LongEventHandler.ExecuteWhenFinished(Contracts.ApplyFrequency);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);

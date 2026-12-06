@@ -88,6 +88,27 @@ public sealed class MapComponent_PhobosForecast : MapComponent
     public CompPhobosWeatherInstrument? Barometer => Best(WeatherInstrument.Barometer);
     public CompPhobosWeatherInstrument? Screen => Best(WeatherInstrument.Screen);
 
+    static readonly List<Func<Map, bool>> carriedBarometers = new();
+
+    /// <summary>
+    /// Another kind of barometer a map may hold, asked as the station looks (Framework 0.495.0; FDP8 of docs/development/vehicle-fittings-depth.md,
+    /// slice 28 of the 6 Dec 2026 round): a vehicle's weather mast, from D'thorga Framework's Vehicle Framework part. It answers whether one of
+    /// the player's stands working on the map. Registered once at start-up; a source that throws is the station's fault like any other.
+    /// </summary>
+    public static void AddBarometerSource(Func<Map, bool> source) => carriedBarometers.Add(source);
+
+    /// <summary>Whether the colony has a barometer on this map: a built one, or one carried (<see cref="AddBarometerSource"/>).</summary>
+    public bool HasBarometer
+    {
+        get
+        {
+            if (Barometer != null) return true;
+            for (int i = 0; i < carriedBarometers.Count; i++)
+                if (carriedBarometers[i](map)) return true;
+            return false;
+        }
+    }
+
     CompPhobosWeatherInstrument? Best(WeatherInstrument what)
     {
         CompPhobosWeatherInstrument? best = null;
@@ -130,7 +151,7 @@ public sealed class MapComponent_PhobosForecast : MapComponent
 
     void LookInner()
     {
-        bool weather = WeatherPlace.HasWeather(map), station = weather && (Barometer != null || Screen != null);
+        bool weather = WeatherPlace.HasWeather(map), station = weather && (HasBarometer || Screen != null);
         Forced = weather && map.weatherDecider.ForcedWeather != null;
         if (Forced || !weather) Drop();
         if (!station) due = coming = null;

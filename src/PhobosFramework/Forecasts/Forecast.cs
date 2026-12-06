@@ -48,14 +48,14 @@ public sealed class Forecast
 
     /// <summary>What the instruments that stand on a map can do together.</summary>
     public static double[] SkillsOf(MapComponent_PhobosForecast station) =>
-        ForecastRule.Skills(station.Barometer != null, station.Screen is { } screen ? screen.Quality * station.Readings / ForecastRule.FullRecord : 0);
+        ForecastRule.Skills(station.HasBarometer, station.Screen is { } screen ? screen.Quality * station.Readings / ForecastRule.FullRecord : 0);
 
     public Forecast(MapComponent_PhobosForecast station, SkyPlace place, double[] skills, int now)
     {
         Map map = station.map;
         Made = now;
         CompPhobosWeatherInstrument? screen = station.Screen;
-        HasBarometer = station.Barometer != null;
+        HasBarometer = station.HasBarometer;
         HasScreen = screen is { Quality: > 0f };
         HasTemperature = HasScreen && station.Readings > 0;
         SkillNow = skills[0];

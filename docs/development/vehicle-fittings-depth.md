@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's pick of its mast picture (the card answered: a new weather-mast mount on every loadout). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 is built as a depth model on the owner's card (Framework 0.493.0, test row 1974). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is built as a switch between friends only and answering everyone (the owner's card of 6 Dec 2026; Framework 0.492.0, Radio Framework 0.245.0, test row 1973). Nothing in FDP is left unbuilt or unasked; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 is built on the owner's card and pick (Framework 0.495.0, Weather 0.2.0, test row 1976). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 is built as a depth model on the owner's card (Framework 0.493.0, test row 1974). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is built as a switch between friends only and answering everyone (the owner's card of 6 Dec 2026; Framework 0.492.0, Radio Framework 0.245.0, test row 1973). Nothing in FDP is left unbuilt or unasked; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -159,7 +159,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | **Built** as phobos-modkit 1.196.0's `effects depth`, not in vehicle-bindings: see "FDP5 as built" |
 | FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | **Built**, Framework 0.486.0, row 1964 |
 | FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | **Built**, Framework 0.487.0, Medical 0.48.0, row 1965 |
-| FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | **Waits for its picture's pick**: see "FDP8 waits" |
+| FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | **Built** (Framework 0.495.0, Weather 0.2.0): see "FDP8 as built" |
 | FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | **Built**, Framework 0.488.0, row 1966 |
 | FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | **Built**, Framework 0.489.0, row 1967 |
 | FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | **Built**, Framework 0.490.0, row 1968 |
@@ -279,7 +279,26 @@ D'thorga Framework 0.487.0 and D'thorga Medical 0.48.0; test row 1965. Not yet t
 - **Cost**: nothing with Medical absent or nobody on a litter; otherwise one fitting check and a look at each patient's breathing per
   pass. No perf recording needed by the round's order (not marked perf).
 
-## FDP8 waits (slice 28, 6 Dec 2026)
+## FDP8 as built (slice 28, 6 Dec 2026)
+
+D'thorga Framework 0.495.0 and D'thorga Weather 0.2.0; test row 1976. **Not yet tested in game.** No setting is new.
+
+- **The mount**: a **weather mast mount** appended last to every land loadout (the land base, electric, the generator set, the trains) and the
+  boat's, after the radar mast mount of slice 21. **Not aircraft** [A]: they carry air-data instruments of their own, and a mast on an airframe
+  would be odd; the owner may widen it.
+- **The fitting** (`PhobosFitting_WeatherMast`, in D'thorga Weather's `Mods/VehicleFramework`, loaded with Vehicle Framework): 15 steel, 2
+  components, 12 kg, 0.5 A, complex furniture research (the screen's) [A].
+- **What it does**: while one of the player's vehicles with it working stands on a map, the map's weather station counts it as its
+  **barometer** (`MapComponent_PhobosForecast.AddBarometerSource`, answered by `WeatherMasts.OnMap`), so a camp, a raid site or a caravan's
+  stop gets the colony's forecast card. Only the barometer, as this record said: a screen wants a morning reading in the open, which a
+  vehicle's box on a mast cannot give [A].
+- **Its picture**: the owner's pick (try 2), a side view, so it ships as the **fitting's icon**. **Not drawn on the vehicle yet**: an overhead
+  picture to lay on the vehicle would be another paid picture, owed when the owner wants one.
+- **Seen in play**: `vehicles.weather-mast`.
+- **Cost**: asked by the station's hourly look, and as an instrument is built or taken away: a pass over the map's spawned pawns.
+
+### What waited, and why
+
 
 **The owner's card (6 Dec 2026): "A new weather-mast mount on every loadout"**, against the agent's lean to the cabin or avionics mount
 with the barometer's picture: a place of its own on each vehicle, every loadout gaining a row, and a new picture bought for the mast.

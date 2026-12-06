@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The weather mast for vehicles (FDP8 of docs/development/vehicle-fittings-depth.md, slice 28 of the 6 Dec 2026 round; D'thorga Weather 0.2.0,
+    D'thorga Framework 0.495.0). The owner's card of 6 Dec 2026: "A new weather-mast mount on every loadout", with a bought picture (the owner's
+    pick, try 2; its record says how it was made). Loaded only with Vehicle Framework (LoadFolders.xml).
+
+    It goes on the weather mast mount every land vehicle and boat has (D'thorga Framework's loadouts; not aircraft, which carry air-data
+    instruments of their own [A]). While its vehicle stands on a map with it working, that map's weather station counts it as its barometer
+    (Phobos.VehicleSystems.WeatherMasts), so a camp, a raid site or a caravan's stop gets the colony's forecast card. On the road between tiles
+    nothing has weather of its own, so it reads nothing there. Cost, work, skill, weight and power authored [A]; research the screen's.
+    Not yet tested in game (test row 1976).
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_WeatherMast</defName>
+    <iconPath>Phobos/Weather/Fittings/WeatherMast</iconPath>
+    <label>weather mast</label>
+    <description>A short mast with a wind vane, cups that spin in the wind and a slatted box of instruments, clamped to the vehicle. Wherever the vehicle stands, a camp, a stop on the road or a raid, it reads the air pressure as a barometer does, so the weather to come can be told there as at home. On the road between places it tells nothing. It draws a little from the battery.</description>
+    <roles><li>WeatherMastMount</li></roles>
+    <materials><Steel>15</Steel><ComponentIndustrial>2</ComponentIndustrial></materials>
+    <kilograms>12</kilograms>
+    <work>1200</work>
+    <minSkill>3</minSkill>
+    <researchPrerequisite>ComplexFurniture</researchPrerequisite>
+    <grants><li>WeatherMast</li></grants>
+    <feed>
+      <load>weatherMast</load>
+    </feed>
+    <loads>
+      <li>
+        <name>weatherMast</name>
+        <label>weather mast</label>
+        <description>The weather mast's sensors and logger. With power, the vehicle reads the weather where it stands.</description>
+        <amps>0.5</amps>
+        <shedOrder>4</shedOrder>
+      </li>
+    </loads>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+</Defs>

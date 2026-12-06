@@ -154,6 +154,7 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1976": {"parts": {"the forecast card appears": ["vehicles.weather-mast"]}},
     "1975": {"parts": {
       "the dome over its fuselage": [{"key": "vehicles.fitting-picture", "variant": "PhobosFitting_EarlyWarningDome"}],
       "aircraft far off all round": [{"key": "radio.carried-radar-contact", "variant": "EarlyWarning"}],

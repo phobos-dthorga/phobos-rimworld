@@ -12,6 +12,14 @@ tested in game unless an entry says the owner tested it.
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
   Nothing in play changes.
 
+## [0.2.0] - 2026-12-06 - Draft
+
+The weather mast for vehicles. Not yet tested in game (row 1976). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP8). Needs D'thorga Framework 0.495.0.
+
+### Added
+
+- **A weather mast for vehicles** (with Vehicle Framework; the owner's card of 6 Dec 2026 and the owner's pick of its picture): a fitting on any land vehicle's or boat's weather mast mount, with complex furniture research. Wherever the vehicle stands, a camp, a stop on the road or a raid, it is that place's barometer, so the forecast card appears there too. On the road between places it tells nothing.
+
 ## [0.1.1] - 2026-12-05 - Draft
 
 ### Dependencies

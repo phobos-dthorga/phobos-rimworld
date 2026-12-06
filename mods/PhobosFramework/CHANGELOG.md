@@ -82,6 +82,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.495.0] - 2026-12-06 - Draft
+
+The weather mast mount, for D'thorga Weather's weather mast. Not yet tested in game (row 1976). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP8).
+
+### Added
+
+- **A weather mast mount on every land vehicle and boat** (FDP8, slice 28 of the 6 Dec 2026 round; the owner's card "A new weather-mast mount on every loadout"), for D'thorga Weather's weather mast. While a vehicle of yours with the mast working stands on a map, the weather station there counts it as its barometer, so the forecast card appears at a camp, a stop on the road or a raid.
+
+### For modders
+
+- **MapComponent_PhobosForecast.AddBarometerSource** registers another kind of barometer a map may hold; HasBarometer answers for both.
+
 ## [0.494.0] - 2026-12-06 - Draft
 
 The early-warning dome and the ground surveillance mast, with the owner's picks of their pictures. Not yet tested in game (row 1975). No setting is new. The design is docs/development/radar-on-the-move.md (RMV3, RMV4).

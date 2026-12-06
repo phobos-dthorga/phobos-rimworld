@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **109 tie-in folders across nine mods** (recounted 5 Dec 2026: Vehicles 32, Patches 30, Factory Additions 16, Framework 11,
-  Medical 7, Farming 1, Chemistry 1, Radio Framework 10, Water Tap 1; 130 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **110 tie-in folders across ten mods** (recounted 6 Dec 2026: Vehicles 32, Patches 30, Factory Additions 16, Framework 11,
+  Medical 7, Farming 1, Chemistry 1, Radio Framework 10, Water Tap 1, Weather 1; 131 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -183,6 +183,14 @@ Hard dependencies: D'thorga Framework and Dubs Bad Hygiene.
 | Other mod (packageId) | What the tie-in does | Where |
 | --- | --- | --- |
 | VFE Factory (`VanillaExpanded.VFEFactory`) | The bottle tap is a factory hopper (XML) | `Mods/VFEFactory` |
+
+## D'thorga Weather
+
+The mod needs D'thorga Framework alone. Its code is there.
+
+| Other mod (packageId) | What the tie-in does | Where |
+| --- | --- | --- |
+| Vehicle Framework (`SmashPhil.VehicleFramework`) | The weather mast, a fitting for land vehicles and boats that counts as the barometer wherever its vehicle stands (FDP8, Weather 0.2.0) | `Mods/VehicleFramework` |
 
 ## D'thorga Patches
 

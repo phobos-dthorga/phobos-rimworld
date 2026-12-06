@@ -6,7 +6,7 @@ A small weather station that tells you the days ahead, with odds you can trust.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1.1, built 5 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.2.0, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
 
 ## Read this first (gotchas)
 
@@ -22,7 +22,7 @@ Version 0.1.1, built 5 December 2026 for House D'thorga. **Not yet tested in gam
 - **No forecast where the sky never changes**: in orbit, underground and on maps of that kind.
 - **Another mod that chooses the weather itself** may make the forecast wrong. None has been tried with it.
 - **Safe to add to a running colony.**
-- **Removing it** takes its two buildings and nothing else. Every mod's steps are in
+- **Removing it** takes its two buildings, and the weather mast off any vehicle, and nothing else. Every mod's steps are in
   [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 
 ## What it adds
@@ -35,6 +35,10 @@ How to set it up and read it is in the player guide's [Weather chapter](../../do
 | **Weather screen** | Three days, the temperature hour by hour, tonight's low, and frost | 60 wood, 20 steel | Complex furniture |
 
 Both are in the Architect menu's **D'thorga** tab. Neither needs power.
+
+**With Vehicle Framework, a weather mast for vehicles** (a fitting on any land vehicle's or boat's weather mast mount; complex furniture
+research): wherever the vehicle stands, a camp, a stop on the road or a raid, it counts as that place's barometer. On the road between
+places it tells nothing. It needs D'thorga Framework 0.495.0 or later.
 
 **How far each sees.** This is the share of the time it has the true weather; the rest of the time it goes by what is usual at your
 place, and the odds it gives allow for that. All of these figures are ours.
@@ -70,7 +74,7 @@ it:
 
 ## Credits and licence
 
-The two instruments' pictures are AI-generated (OpenAI gpt-image-2.6-sunburst) and picked by the owner. The small sky pictures are
+The two instruments' pictures and the weather mast's are AI-generated (OpenAI gpt-image-2.6-sunburst) and picked by the owner. The small sky pictures are
 drawn by a script. The record of how each was made is kept in the repository. Code under the repository's licence.
 
 Community-created content. Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.

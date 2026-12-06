@@ -4,5 +4,7 @@
   <v1.7>
     <li>/</li>
     <li>Common</li>
+    <!-- Framework 0.495.0 (FDP8): the weather mast for vehicles, with Vehicle Framework. -->
+    <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework</li>
   </v1.7>
 </loadFolders>

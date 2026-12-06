@@ -31,6 +31,11 @@
 
 **One of each is enough.** Where there are more, the best one counts.
 
+**Away from home** (with Vehicle Framework): fit a **weather mast** to a land vehicle or a boat, from its fittings window (complex
+furniture research; on the vehicle's weather mast mount). Wherever the vehicle stands with it, a camp, a stop on the road or a raid, it
+counts as that place's barometer, so the card appears there too. **On the road between places it tells nothing**: the weather only
+exists where a map is open.
+
 ## Reading the card
 
 Each day is a picture of its likeliest sky, with **the chance of rain, snow or thunder at some time in it**. Under them is tonight's low, with a frost mark at 0 °C or below.

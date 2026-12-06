@@ -165,6 +165,7 @@ part is whole.
 | **Litter kit** | An aircraft's cabin, or the Humvee, MaxxPro, M113, Land Cruiser J70 or Wiesel, which had ambulance versions | Up to 4 casualties lying down: see [aircraft](air-drops-and-rescue.md#an-air-ambulance) |
 | **Navigation set**, **autopilot**, **night sight**, **radar**, **weather radar** | An aircraft | Avionics it lacks: see [aircraft](aircraft-and-sling-loads.md#avionics) |
 | **Early-warning dome** | A big transport aircraft (the C-17, the C-27J) | A radar that sees far all round: see [aircraft](aircraft-and-sling-loads.md#avionics) |
+| **Weather mast** (with D'thorga Weather) | Any land vehicle or boat | Wherever the vehicle stands, it is that place's barometer: see [the weather](weather.md#setting-it-up) |
 | **Ground surveillance mast** | A land vehicle of 3 t or more | A radar on a 15 m mast, raised whenever the vehicle halts with it switched on: it sees aircraft low over the hills and convoys and caravans moving over the land around, on its own radar scope. On the move the mast folds and it sees nothing. Made at the parts bench, fitted from its part |
 | **Optionally piloted kit** | An aircraft with the autopilot | Flies its round with nobody aboard: see [an aircraft's round](convoys-and-remote.md#an-aircrafts-round) |
 | **Vehicle extinguisher** | Any vehicle | Three charges against a fire on it; taken off, the kit keeps the charges it has left |
@@ -272,6 +273,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | **Night sight** | sensor station | [Avionics](aircraft-and-sling-loads.md#avionics) |
 | **Radar**, **weather radar**, **early-warning dome** | radar bay (one of them) | [Avionics](aircraft-and-sling-loads.md#avionics) |
 | **Ground surveillance mast** | radar mast mount (land vehicles) | This page, above |
+| **Weather mast** | weather mast mount (land vehicles and boats) | [The weather](weather.md#setting-it-up) |
 | **Self-protection jamming pod**, **radio jamming pod** | pod pylon | [Avionics](aircraft-and-sling-loads.md#avionics) |
 | **Landing lights** | landing lights | [Lights](aircraft-and-sling-loads.md#lights-and-searchlights) |
 | **Searchlight** | searchlight turret (helicopters) | [Lights](aircraft-and-sling-loads.md#lights-and-searchlights) |
