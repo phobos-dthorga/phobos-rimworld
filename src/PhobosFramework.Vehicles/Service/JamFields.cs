@@ -17,7 +17,7 @@ namespace Phobos.VehicleSystems;
 /// by radar in rain and at night, the dodge's warning, the lock-on warning) follows. Any faction's vehicles, both ways: the player's Prowler
 /// jams raiders' aircraft as theirs jams the player's. Fields are read again at most every second of game time per map and never saved.
 /// <para>Since slice 8 of the 6 Dec 2026 round (GAT7, docs/development/frameworks-to-gather-2026-12-06.md) a field is a
-/// <see cref="Jammer"/> in D'thorga Framework's one list (<see cref="Jammers"/>), which radars and radios read too: a mod's jammer registers
+/// jamming <see cref="Emitter"/> in D'thorga Framework's one list (<see cref="EmitterList"/>, slice 9, GAT5), which radars and radios read too: a mod's jammer registers
 /// there, once. A jammer of radios only (radius 0) never covers a vehicle.</para>
 /// </summary>
 public static class JamFields
@@ -29,7 +29,7 @@ public static class JamFields
     static PhobosVehicleRulesDef Rules => PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>();
 
     /// <summary>Our own: each Busbar generator set whose jammer mast is working (Framework 0.227.0; docs/development/ea6b-prowler.md, step 4).</summary>
-    internal static IEnumerable<Jammer> GroundJammers(Map map)
+    internal static IEnumerable<Emitter> GroundJammers(Map map)
     {
         IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
         for (int i = 0; i < pawns.Count; i++)
@@ -37,24 +37,25 @@ public static class JamFields
             if (pawns[i] is not VehiclePawn vehicle || vehicle.GetComp<CompPhobosGeneratorSet>() is not { JammerLive: true } set) continue;
             if (set.JammerRadius > 0f && Seen.Wants("vehicles.ground-jammer", vehicle)) Seen.Note("vehicles.ground-jammer", vehicle, set.JammerRadius.ToString("0") + " cells");
             // Since 0.355.0 (EW11): the mast's switch shares its watts between radar (the radius) and radios (the watts sent out).
-            yield return new Jammer(vehicle.DrawPos, set.JammerRadius, vehicle.Faction, vehicle, set.JammerRadioWatts);
+            yield return Emitter.Jammer(vehicle.DrawPos, set.JammerRadius, vehicle.Faction, vehicle, set.JammerRadioWatts);
         }
     }
 
     /// <summary>Whether any jammer could have a field: always, since our own ground jammers are built in.</summary>
-    public static bool Any => Jammers.Any;
+    public static bool Any => EmitterList.Any;
 
     /// <summary>A field of a faction hostile to this thing's that covers where it is now, or null.</summary>
-    public static Jammer? Covering(Thing thing)
+    public static Emitter? Covering(Thing thing)
     {
         if (!Any || !thing.Spawned) return null;
         Faction? own = thing.Faction;
         Vector3 at = thing.DrawPos;
-        foreach (Jammer field in Jammers.On(thing.Map))
+        foreach (Emitter field in EmitterList.On(thing.Map))
         {
+            if (!field.Jams) continue;
             if (field.source == thing || field.faction == own) continue;
             if (field.faction != null && own != null && !field.faction.HostileTo(own)) continue;
-            if (JamFieldRule.Inside(at.x - field.centre.x, at.z - field.centre.z, field.radius)) return field;
+            if (JamFieldRule.Inside(at.x - field.centre.x, at.z - field.centre.z, field.jamRadius)) return field;
         }
         return null;
     }
@@ -70,7 +71,7 @@ public static class JamFields
             return false;
         }
         // Vehicles gone from the game are let go now and then (they were when their map closed, before slice 8).
-        if (told.Count > 0 && Find.TickManager.TicksGame % Jammers.RefreshTicks == 0) told.RemoveWhere(gone => gone.Destroyed || gone.Discarded);
+        if (told.Count > 0 && Find.TickManager.TicksGame % EmitterList.RefreshTicks == 0) told.RemoveWhere(gone => gone.Destroyed || gone.Discarded);
         if (vehicle.Faction == Faction.OfPlayer && told.Add(vehicle))
         {
             Messages.Message("PhobosJam_Jammed".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), vehicle, MessageTypeDefOf.NegativeEvent, historical: false);

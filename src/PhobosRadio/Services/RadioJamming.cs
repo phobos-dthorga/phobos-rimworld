@@ -7,17 +7,17 @@ namespace Phobos.Radio.Services;
 
 /// <summary>
 /// Where the radio hears jammers from (Radio 0.45.0; EW1, "the join"): since slice 8 of the 6 Dec 2026 round (GAT7,
-/// docs/development/frameworks-to-gather-2026-12-06.md) D'thorga Framework's one list of jammers (<see cref="Jammers"/>), which radars and
+/// docs/development/frameworks-to-gather-2026-12-06.md) D'thorga Framework's one list of emitters (<see cref="EmitterList"/>; slice 9, GAT5), its jammers, which radars and
 /// vehicles read too; a jammer registers there, once. The radio's core names no vehicle and no other mod. A jammer is heard by its radio
 /// watts, from where it stands (the cell under it), over the bands its frequencies cover.
 /// </summary>
 public static class RadioJamming
 {
     /// <summary>Whether anything could jam: no source registered costs the snapshot nothing.</summary>
-    public static bool Any => Jammers.Any;
+    public static bool Any => EmitterList.Any;
 
     /// <summary>The cell a jammer on a map is heard from.</summary>
-    public static IntVec3 CellOf(in Jammer jammer) => jammer.centre.ToIntVec3();
+    public static IntVec3 CellOf(in Emitter jammer) => jammer.centre.ToIntVec3();
 
     /// <summary>
     /// The radio's bands a jammer covering these frequencies jams (Radio 0.75.0; docs/development/electronic-warfare.md, EW4 and EW10): each band
@@ -47,7 +47,7 @@ public static class RadioJamming
 
     // ---- Jammers over a world tile (Radio 0.75.0; EW3) ----
 
-    private static readonly List<Jammer> overhead = new(), overheadRead = new();
+    private static readonly List<Emitter> overhead = new(), overheadRead = new();
     private static int overheadTick = int.MinValue;
     private static Game? overheadGame;
 
@@ -55,9 +55,9 @@ public static class RadioJamming
     /// The jammers over this tile now (EW3), read again from every source at most every <c>worldJammerRefreshTicks</c> of the rules: one pass
     /// over the world's objects, and an empty list in almost every game. Into <paramref name="into"/>; nothing while the setting is off.
     /// </summary>
-    internal static void Overhead(RimWorld.Planet.PlanetTile tile, List<Jammer> into)
+    internal static void Overhead(RimWorld.Planet.PlanetTile tile, List<Emitter> into)
     {
-        if (!Jammers.AnyOverhead || !tile.Valid || !RadioMod.Settings.jammingReachesRadios || Current.Game == null) return;
+        if (!EmitterList.AnyOverhead || !tile.Valid || !RadioMod.Settings.jammingReachesRadios || Current.Game == null) return;
         var now = Find.TickManager.TicksGame;
         if (overheadGame != Current.Game || now - overheadTick >= RadioRulesDef.Current.worldJammerRefreshTicks || now < overheadTick)
         {
@@ -65,10 +65,10 @@ public static class RadioJamming
             overheadTick = now;
             overhead.Clear();
             overheadRead.Clear();
-            Jammers.Overhead(overheadRead);
+            EmitterList.Overhead(overheadRead);
             foreach (var jammer in overheadRead)
             {
-                if (jammer.radioWatts > 0f && jammer.tile.Valid) overhead.Add(jammer);
+                if (jammer.Jams && jammer.watts > 0f && jammer.tile.Valid) overhead.Add(jammer);
             }
             overheadRead.Clear();
         }
@@ -79,11 +79,11 @@ public static class RadioJamming
     }
 
     /// <summary>Every jammer on the map now that sends out radio watts, into <paramref name="into"/>.</summary>
-    internal static void Collect(Map map, List<Jammer> into)
+    internal static void Collect(Map map, List<Emitter> into)
     {
-        foreach (var jammer in Jammers.On(map))
+        foreach (var jammer in EmitterList.On(map))
         {
-            if (jammer.radioWatts > 0f) into.Add(jammer);
+            if (jammer.Jams && jammer.watts > 0f) into.Add(jammer);
         }
     }
 }

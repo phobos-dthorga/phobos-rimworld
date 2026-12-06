@@ -120,7 +120,7 @@
           "why": "the shared place itself"
         },
         {
-          "path": "src/PhobosFramework/Emitters/Jammers.cs",
+          "path": "src/PhobosFramework/Emitters/Emitters.cs",
           "why": "already guarded against the clock going back, and pruned of closed maps (the code tidy record); the jam fields' cache, moved here with them in slice 8 (GAT7)"
         },
         {

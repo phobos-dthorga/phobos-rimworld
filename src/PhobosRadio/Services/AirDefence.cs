@@ -13,7 +13,7 @@ namespace Phobos.Radio.Services;
 /// <summary>How far a radar sees through the jammers round it (Radio 0.79.0, RD5), shared by search and fire-control radars (Radio 0.85.0).</summary>
 public static class RadarJamming
 {
-    private static readonly List<Phobos.Framework.Emitters.Jammer> jammers = new();
+    private static readonly List<Phobos.Framework.Emitters.Emitter> jammers = new();
 
     /// <summary>How much better than the reference radar one of this power and gain resists jamming, with how it hops between pulses (Radio 0.192.0, RU27).</summary>
     public static double Resistance(Thing radar, double peakWatts, double gainDbi) =>
@@ -43,14 +43,14 @@ public static class RadarJamming
         RadarTargets.Jammers(radar.Map, jammers);
         Faction? own = radar.Faction;
         float metresPerCell = RadioMod.Settings.metresPerCell;
-        foreach (Phobos.Framework.Emitters.Jammer field in jammers)
+        foreach (Phobos.Framework.Emitters.Emitter field in jammers)
         {
-            if (field.radius <= 0f || field.source == radar) continue;
+            if (field.jamRadius <= 0f || field.source == radar) continue;
             if (field.faction != null && (field.faction == own || (own != null && !field.faction.HostileTo(own)))) continue;
             float dx = radar.DrawPos.x - field.centre.x, dz = radar.DrawPos.z - field.centre.z;
             double distance = Math.Sqrt(dx * dx + dz * dz);
-            if (distance > rules.radarJamReachRadii * field.radius) continue;
-            through = Math.Min(through, BurnThroughRule.Range(distance, field.radius, resistance) * metresPerCell);
+            if (distance > rules.radarJamReachRadii * field.jamRadius) continue;
+            through = Math.Min(through, BurnThroughRule.Range(distance, field.jamRadius, resistance) * metresPerCell);
         }
         return through;
     }

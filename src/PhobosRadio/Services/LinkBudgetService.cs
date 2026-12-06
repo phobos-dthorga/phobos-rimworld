@@ -478,7 +478,7 @@ public static class LinkBudgetService
         EvaluateWorld(ground.End, satellite, heightMetres, rules, ground.SiteMetres, 0, null, double.NegativeInfinity, null, null, space: true,
             sky: new SkyHop(System.Math.PI / 2.0, double.NaN, false, true));
 
-    private static readonly List<Phobos.Framework.Emitters.Jammer> overheadScratch = new();
+    private static readonly List<Phobos.Framework.Emitters.Emitter> overheadScratch = new();
 
     /// <summary>
     /// Jamming at one end of a link between tiles, at its receiver's input on one band, in dBm, or −∞ (Radio 0.75.0; docs/development/
@@ -500,11 +500,11 @@ public static class LinkBudgetService
             RadioJamming.Overhead(overTile, overheadScratch);
             foreach (var jammer in overheadScratch)
             {
-                IReadOnlyList<BandDef>? covered = RadioJamming.BandsIn(jammer.radioMHz);
+                IReadOnlyList<BandDef>? covered = RadioJamming.BandsIn(jammer.mhz);
                 if (covered != null && !covered.Contains(band)) continue;
                 var span = NoiseService.SpanOf(covered);
                 if (span <= 0) continue;
-                milliwatts += Decibels.ToMilliwatts(Jamming.AtAntennaDbm(Decibels.FromWatts(jammer.radioWatts), span, bandwidthHz,
+                milliwatts += Decibels.ToMilliwatts(Jamming.AtAntennaDbm(Decibels.FromWatts(jammer.watts), span, bandwidthHz,
                     System.Math.Max(1.0, jammer.heightMetres), band.centreMHz));
             }
             overheadScratch.Clear();

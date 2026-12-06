@@ -26,9 +26,12 @@ tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **One list of emitters, which every jammer joins** (GAT5, slice 9 of the 6 Dec 2026 round; docs/development/frameworks-to-gather-2026-12-06.md):
+  anything that transmits or senses is an Emitter (Phobos.Framework.Emitters: where it stands, whose, what it does, its frequencies, watts,
+  antenna gain, and on or standby) and registers once (EmitterList.Register, or RegisterWorld for one over the world map). Only jammers
+  register so far (Emitter.Jammer). For modders: nothing in play changes.
 - **One list of jammers for radars, radios and vehicles** (GAT7, slice 8 of the 6 Dec 2026 round; docs/development/frameworks-to-gather-2026-12-06.md):
-  a jammer is one shape (Jammer, in Phobos.Framework.Emitters: where it stands, its radar reach, its radio watts and frequencies) and
-  registers once (Jammers.Register, or RegisterWorld for one over the world map). The jam field shape and JamFields.Register are gone; the
+  a jammer is one shape (since slice 9 an Emitter that jams) and registers once. The jam field shape and JamFields.Register are gone; the
   Busbar's mast and every tie-in's jammers moved over. For modders: nothing in play changes.
 - **Every line of ours on the world map is drawn through the world map kit** (GAT3, slice 7 of the 6 Dec 2026 round;
   docs/development/frameworks-to-gather-2026-12-06.md): so far the power line's route while you choose it, a watch station's and a missile site's rings, an uncrewed aircraft's round with its numbered stops, and a vehicle caravan's or aircraft's range line. The kit gains a straight piece,

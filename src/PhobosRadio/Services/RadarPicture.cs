@@ -174,13 +174,13 @@ public static class RadarTargets
     }
 
     /// <summary>
-    /// The jammers on a map now that blind radar (Radio 0.79.0, RD5): since slice 8 of the 6 Dec 2026 round (GAT7), those of D'thorga Framework's
-    /// one list with a radar reach.
+    /// The jammers on a map now that blind radar (Radio 0.79.0, RD5): since slice 8 of the 6 Dec 2026 round (GAT7), the jammers of D'thorga Framework's
+    /// one list of emitters (slice 9, GAT5) with a radar reach.
     /// </summary>
-    public static void Jammers(Map map, List<Phobos.Framework.Emitters.Jammer> into)
+    public static void Jammers(Map map, List<Phobos.Framework.Emitters.Emitter> into)
     {
-        foreach (Phobos.Framework.Emitters.Jammer jammer in Phobos.Framework.Emitters.Jammers.On(map))
-            if (jammer.radius > 0f) into.Add(jammer);
+        foreach (Phobos.Framework.Emitters.Emitter jammer in Phobos.Framework.Emitters.EmitterList.On(map))
+            if (jammer.Jams && jammer.jamRadius > 0f) into.Add(jammer);
     }
 
     /// <summary>Other mods' radars on a map, for its console.</summary>

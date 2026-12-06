@@ -68,8 +68,8 @@ public static class VehicleRadios
         // Radio 0.79.0 (RD5) and 0.45.0 (EW1): D'thorga Framework's jam fields reach radars and radios through its one list of jammers
         // (slice 8 of the 6 Dec 2026 round, GAT7), so nothing is registered for them here.
         // Radio 0.75.0 (EW10, EW3): the radio jamming pod, over a map in the air and over a world tile in flight, joins that list.
-        Phobos.Framework.Emitters.Jammers.Register(RadioJammerPods.OnMap);
-        Phobos.Framework.Emitters.Jammers.RegisterWorld(RadioJammerPods.Overhead);
+        Phobos.Framework.Emitters.EmitterList.Register(RadioJammerPods.OnMap);
+        Phobos.Framework.Emitters.EmitterList.RegisterWorld(RadioJammerPods.Overhead);
         // Radio 0.42.0: a convoy is a place the world map's cover picture can be drawn for, and the picture's raised mast is the Datum's.
         WorldCover.Register(new ConvoyCoverSites());
         // Radio 0.44.0: the in-touch mood on the road reads a caravan's kept reach home, never working it out.

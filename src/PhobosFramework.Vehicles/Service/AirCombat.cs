@@ -57,10 +57,10 @@ public static class AirCombat
         if (JamFields.Covering(vehicle) is not { } field) return true;
         float dx = vehicle.DrawPos.x - field.centre.x, dz = vehicle.DrawPos.z - field.centre.z;
         double jammer = Math.Sqrt(dx * dx + dz * dz);
-        if (BurnThroughRule.SeesThrough(targetCells, jammer, field.radius))
+        if (BurnThroughRule.SeesThrough(targetCells, jammer, field.jamRadius))
         {
             if (Seen.Wants("vehicles.radar-burn-through", vehicle))
-                Seen.Note("vehicles.radar-burn-through", vehicle, targetCells.ToString("0") + " cells, " + BurnThroughRule.Range(jammer, field.radius).ToString("0") + " through the jamming");
+                Seen.Note("vehicles.radar-burn-through", vehicle, targetCells.ToString("0") + " cells, " + BurnThroughRule.Range(jammer, field.jamRadius).ToString("0") + " through the jamming");
             return true;
         }
         JamFields.Jams(vehicle, RadarQuantity);
