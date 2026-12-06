@@ -41,6 +41,8 @@ public static class KitGallery
         new("tiles", "PhobosKit_PieceTiles", KitTiles.HeightOf(4, 4), Tiles),
         new("meters", "PhobosKit_PieceMeters", 84f, Meters),
         new("icons", "PhobosKit_PieceIcons", 72f, Icons),
+        // Slice 15 of the 6 Dec 2026 round (GAT11): the first picture piece.
+        new("timestrip", "PhobosKit_PieceTimeStrip", 2f * KitTimeStrip.Height + 40f, TimeStrip),
     };
 
     /// <summary>Every piece, in the gallery's order.</summary>
@@ -142,6 +144,17 @@ public static class KitGallery
         KitRows.Toggle(new Rect(rect.x, rect.y + 44f, 110f, 26f), "PhobosKit_SampleToggleOn".Translate(), true);
         KitRows.Toggle(new Rect(rect.x + 116f, rect.y + 44f, 110f, 26f), "PhobosKit_SampleToggleOff".Translate(), false);
         KitRows.Switch(new Rect(rect.x + 240f, rect.y + 44f, 110f, 26f), "PhobosKit_SampleSwitch".Translate(), true);
+    }
+
+    static void TimeStrip(Rect rect)
+    {
+        var first = new[] { new KitSpan(0.05f, 0.2f, KitColours.Good), new KitSpan(0.55f, 0.7f, KitColours.Good) };
+        var both = new[] { new KitSpan(0.05f, 0.2f, KitColours.Good), new KitSpan(0.55f, 0.7f, KitColours.Good), new KitSpan(0.3f, 0.45f, KitColours.Caution) };
+        KitTimeStrip.Draw(new Rect(rect.x, rect.y, 360f, KitTimeStrip.Height), both, 0.25f, 4, markGaps: true);
+        KitTimeStrip.Draw(new Rect(rect.x, rect.y + KitTimeStrip.Height + 6f, 360f, KitTimeStrip.Height), first, 0.25f);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, KitColours.Quiet))
+            Widgets.Label(new Rect(rect.x, rect.y + 2f * KitTimeStrip.Height + 14f, rect.width, 24f),
+                "PhobosKit_SampleTimeStrip".Translate(KitTimeStrip.Covered(both).ToStringPercent().Named("COVERED"), KitTimeStrip.LongestGap(both).ToStringPercent().Named("GAP")));
     }
 
     static void Icons(Rect rect)

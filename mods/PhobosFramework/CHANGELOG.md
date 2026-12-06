@@ -77,6 +77,14 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.484.0] - 2026-12-06 - Draft
+
+The UI kit's first picture piece, a time strip. Not yet tested in game (row 1959). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT11).
+
+### For modders
+
+- **KitTimeStrip and KitSpan** (GAT11, slice 15 of the 6 Dec 2026 round): a strip standing for a stretch of time, its spans in their colours, the gaps marked, divisions and a line for now, with what they cover and the longest gap; a new gallery sample. **SpanRule** in the core's Rules, with tests, does the sums, a gap over the end running into the start.
+
 ## [0.483.0] - 2026-12-06 - Draft
 
 The Radio Framework's missile batteries meet aircraft's chaff and flares by the same rule. Not yet tested in game (row 1958). No setting is new here; the Radio Framework's is. The design is docs/development/aircraft-countermeasures.md (ACM14).

@@ -96,6 +96,8 @@ public class Window_SatellitePasses : KitPanel
         Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "PhobosRadioSat_PassesTitle".Translate());
         Text.Font = GameFont.Small;
         var body = new Rect(inRect.x, inRect.y + 40f, inRect.width, inRect.height - 40f - CloseButSize.y - 8f);
+        // Radio 0.238.0 (SPL5): the planner, beside the sorting.
+        if (Widgets.ButtonText(new Rect(inRect.xMax - 420f, inRect.y + 6f, 110f, 22f), "PhobosSatPlan_ButtonLabel".Translate())) Window_SatellitePlanner.Open();
         if (cards.Count == 0 && never.Count == 0)
         {
             Widgets.Label(body, "PhobosRadioSat_PassesNone".Translate());
@@ -220,4 +222,6 @@ public static class SatelliteTextures
     public static readonly Texture2D Satellite = Or("Phobos/Radio/Satellites/Satellite", "Phobos/Radio/Things/Satellites/Satellite");
     /// <summary>The station's mail button (Radio 0.144.0): the game's own letter, else the passes' picture.</summary>
     public static readonly Texture2D Mail = Or("UI/Letters/LetterUnopened", "Phobos/Radio/Satellites/Passes");
+    /// <summary>The planner's button (Radio 0.238.0): its own icon from a night run once made, else the passes' picture.</summary>
+    public static readonly Texture2D Planner = Or("Phobos/Radio/Satellites/Planner", "Phobos/Radio/Satellites/Passes");
 }

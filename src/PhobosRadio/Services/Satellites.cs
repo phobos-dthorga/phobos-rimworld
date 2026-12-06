@@ -132,6 +132,12 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     /// <summary>Whether its battery has failed and nothing is heard from it (Radio 0.144.0): what its memory held is gone.</summary>
     public bool Dead => life == SatelliteLife.Dead;
 
+    /// <summary>Its battery's health, 1 new (Radio 0.238.0, for the planner's fleet view).</summary>
+    public float Battery => battery;
+
+    /// <summary>How its life goes (Radio 0.238.0, for the planner's fleet view).</summary>
+    public SatelliteLife Life => life;
+
     bool InShadow => !Geostationary && Tile.Valid
         && GenCelestial.CelestialSunGlow(Tile, Find.TickManager.TicksAbs) < RadioRulesDef.Current.satelliteShadowGlow;
 
@@ -272,6 +278,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
         // Radio 0.103.0: every satellite's passes in one window.
         yield return UI.Window_SatellitePasses.Button();
+        // Radio 0.238.0 (SPL5): the planner.
+        yield return UI.Window_SatellitePlanner.Button();
         // Radio 0.185.0: the map a telescope makes.
         if (Payload.telescope != null) yield return UI.Window_SkyMap.Button();
         // Radio 0.139.0 (RV5): the radio's button, to the home it hears best.
@@ -323,7 +331,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     }
 
     /// <summary>Its life and battery in words, for its inspect text.</summary>
-    string LifeText()
+    /// <summary>Its life in a line: sound, worn, dead or revived, with its battery; the inspect pane and the planner's fleet view.</summary>
+    internal string LifeText()
     {
         string line = life switch
         {

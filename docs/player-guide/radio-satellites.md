@@ -22,6 +22,15 @@
 
 **Select it on the world map** to see whom it hears now and when it next passes your homes. **Show passes** lists them all.
 
+**Planner** (on a satellite, the silo, and the passes window) plans the whole fleet:
+
+- **Globe**: while it is open, the world map draws each satellite's track for its next two laps and its footprint now (where it can be
+  heard), coloured by what it carries.
+- **Cover over a day**: for each home and ground station, when each satellite is up over the next 24 hours, all of them together on top,
+  **the gaps in red**, and the longest gap.
+- **Fleet**: each battery, **the day it will be worn**, and how long it may last after that (an average). The soonest to wear is first:
+  **launch its replacement before then.**
+
 **While a satellite is over two stations, they talk through it**, however far apart. That includes a convoy beyond every horizon, and [a call to a far town](radio-people.md#calling-other-factions). Satellites in sight of each other pass calls on.
 
 ### Which satellite to launch

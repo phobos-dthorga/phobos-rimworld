@@ -269,6 +269,8 @@ public sealed class WorldComponent_PhobosWorldCover : WorldComponent
             return;
         }
         WorldCover.Update(Find.WorldSelector.FirstSelectedObject);
+        // Radio 0.238.0 (SPL5): the satellite planner's tracks and footprints, while its globe view is open.
+        SatellitePlannerGlobe.Draw();
         // A convoy's ring is drawn with its chain home, by the vehicles tie-in.
         if (WorldCover.Site is { Caller: false } site && WorldCover.RingTiles > 0) KitGlobe.TileRing(site.Tile, WorldCover.RingTiles);
         // Radio 0.54.0: a colony's contact arcs, to each faction settlement its stations reach.

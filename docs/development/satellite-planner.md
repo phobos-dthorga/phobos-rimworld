@@ -1,7 +1,8 @@
 # A satellite planner: when to launch, and what the colony needs (6 Dec 2026)
 
-**Status (6 Dec 2026):** **SPL1 to SPL4 are built** (Radio 0.235.0, test row 1955, the owner's go of 6 Dec 2026 for the whole round); the
-rest is research and record only. Each later slice comes in the round's order. The planner's map
+**Status (6 Dec 2026):** **SPL1 to SPL4 are built** (Radio 0.235.0, test row 1955, the owner's go of 6 Dec 2026 for the whole round);
+**SPL5, SPL7 and SPL10 are built** (Radio 0.238.0 and Framework 0.484.0, slice 15, test row 1959; a `perf.py` recording with the planner
+open over a fleet is owed, before and after); the rest is research and record only. Each later slice comes in the round's order. The planner's map
 leans on the world map kit in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"I would like to make a planner of some kind for the satellite viewer so that the player can have an easier
@@ -51,12 +52,12 @@ A window on the UI kit, opened from the passes window, the silo and a satellite 
 
 | Row | Page | What it shows and does |
 | --- | --- | --- |
-| SPL5 | **Globe** | The world map in planner view (world map kit, GAT1): each satellite's track for the next laps and its footprint now, coloured by kind; geostationary ones as a fixed footprint; the colony's places and needs marked. A click on a track selects its satellite |
+| SPL5 | **Globe** | The world map in planner view (world map kit, GAT1): each satellite's track for the next laps and its footprint now, coloured by kind; geostationary ones as a fixed footprint; the colony's places and needs marked. A click on a track selects its satellite **Built (Radio 0.238.0): `Window_SatellitePlanner`, opened from the passes window, the silo and each satellite (its icon owed to a night run; the passes picture stands in, as the kit's fallback). The globe view lists each satellite in its kind's colour, with its height and footprint, and while open `SatellitePlannerGlobe` draws on the world map each moving satellite's next two laps (120 points a lap, every 250 ticks) and every footprint now (`SkyTrack.WidestAngle` at the rules' least elevation), with the homes and ground stations marked. **A click on a satellite itself selects it, not anywhere on its track [A].** Needs (the colony's needs marked) come with SPL6.** |
 | SPL6 | **Needs** | Every place and use that wants a satellite: homes and outposts, far ground stations and towns the colony trades with (`SatelliteReach`), aircraft (RV4 in [every radio counts](radio-everywhere.md)), mail and data (per day), the telescope in orbit. For each: what it needs (voice, data a day, mail) and what covers it now (hours a day, the longest gap). **Future needs**: the player adds a planned place (a tile picked on the globe) and what it will need |
-| SPL7 | **Cover over a day** | A time strip per place, a bar per satellite when it is up, gaps marked; the constellation's sum on top |
+| SPL7 | **Cover over a day** | A time strip per place, a bar per satellite when it is up, gaps marked; the constellation's sum on top **Built (Radio 0.238.0, Framework 0.484.0): the next 24 hours from now [A], for each home and far ground station, a strip per satellite from its kept day of passes (`SatelliteSky.Track`), all of them together on top with the gaps in red, hours covered and the longest gap (`SpanRule` in the core, with tests; `KitTimeStrip` in the kit). Dead satellites are left out; a worn one silent in shadow is still drawn as up [A].** |
 | SPL8 | **A trial satellite** | Pick a kind, a silo, a heading and a launch time: its track and cover drawn as a ghost on the globe and the strips, and what it adds to each need |
 | SPL9 | **Launch windows** | Given what the trial satellite should do (cover a place, fill a gap), the times today when a launch from that silo gives it (they come back each day); a letter before a window, and an order on the silo to launch at the window |
-| SPL10 | **The fleet** | Each satellite's battery, the day it will be worn (from the wear rule) and the rough time it may last after that (the death rule's mean, labelled as a mean), replacements due on a calendar |
+| SPL10 | **The fleet** | Each satellite's battery, the day it will be worn (from the wear rule) and the rough time it may last after that (the death rule's mean, labelled as a mean), replacements due on a calendar **Built (Radio 0.238.0): battery, life line, the day it will be worn (`SatelliteLifeRule.DaysUntilWorn`, with tests) as a date at the first home's longitude, and for a sound one the death rule's mean after that, labelled as an average; soonest first, so the list is the replacement calendar. With Satellites age off, it says batteries do not wear.** |
 | SPL11 | **The plan** | Planned launches (kind, silo, heading, window), kept with the save (the player's own data, not derived) |
 | SPL12 | **Choosing the heading** [A] | The planner chooses it; a launch from the silo's own button, without the planner, keeps today's random heading. The inclination can never be below the silo's latitude, as in life: an orbit through the silo always has at least that tilt |
 | SPL13 | **A geostationary slot** [A] | Chosen by longitude within reach of the silo [authored reach], not only the silo's own |

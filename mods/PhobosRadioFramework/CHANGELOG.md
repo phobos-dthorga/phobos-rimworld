@@ -62,6 +62,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.238.0] - 2026-12-06 - Draft
+
+A satellite planner: tracks and footprints on the world map, cover over a day, and when each battery wears. Not yet tested in game (row 1959). No setting is new. Needs D'thorga Framework 0.484.0. The design is docs/development/satellite-planner.md (SPL5, SPL7, SPL10).
+
+### Added
+
+- **The satellite planner** (slice 15 of the 6 Dec 2026 round), from a Planner button on each satellite, the silo and the passes window. **Globe** (SPL5): while it is open, the world map draws each moving satellite's track over its next two laps and every satellite's footprint now, coloured by what it carries, with the homes and ground stations marked. **Cover over a day** (SPL7): for each home and ground station, a strip per satellite while it is up over the next 24 hours, all of them together on top with the gaps in red, the hours covered and the longest gap. **Fleet** (SPL10): each battery, the day it will be worn and how long it may last after that (an average), soonest first. The planner's own button picture comes with a later picture run; until then it shows the passes picture.
+
 ## [0.237.0] - 2026-12-06 - Draft
 
 Chaff and flares can draw the colony's own missiles off. Not yet tested in game (row 1958). **One setting is new**: Chaff and flares can draw your missiles off (Radar page, Air defence; on). Needs D'thorga Framework 0.483.0. The design is docs/development/aircraft-countermeasures.md (ACM14).

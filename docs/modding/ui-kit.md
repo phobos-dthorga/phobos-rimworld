@@ -42,6 +42,7 @@ yet tested in game.** The design is [docs/development/ui-kit-2026-12-06.md](../d
 | `KitIcons` | Picture lookups that show our mark, never the game's red X, when a file is missing |
 | `KitGuard` | The guard the bases use, for a screen of another kind |
 | `ChoiceLetter_PhobosOffer` | A letter that asks the player something, with the game's own countdown |
+| `KitTimeStrip`, `KitSpan` | A time strip: spans of a stretch of time in their colours, the gaps none covers marked, divisions and a line for now; `Covered` and `LongestGap` sum them (the core's `SpanRule`) |
 | `KitGlobe`, `KitGlobeMark` | The world map: arcs, rings and lines on the globe; blips and rough patches with labels, hover cards and a click that selects them; jumps to a thing, a world object, a tile or a point (see "Marks on the globe" below) |
 
 ## What the pieces look like
@@ -64,6 +65,8 @@ lag behind the kit for a while**: the gallery in your game is always the kit as 
 ![A segment meter, a thin bar, toggles and a switch](images/kit/meters.png)
 
 ![The mark shown where a picture is missing](images/kit/icons.png)
+
+The time strip (`timestrip`, Framework 0.484.0) has no picture yet: it comes with the next picture run. The gallery shows it.
 
 ## 1. Copy the example
 

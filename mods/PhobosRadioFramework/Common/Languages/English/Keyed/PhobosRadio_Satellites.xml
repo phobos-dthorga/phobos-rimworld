@@ -67,4 +67,34 @@
   <PhobosRadioEme_Worked>{NAME} worked {SETTLEMENT} of {FACTION} by a bounce off {OBJECT}, {MARGIN} dB to spare.</PhobosRadioEme_Worked>
   <PhobosRadioEme_Gone>{NAME} listened for an hour, but the bounce had gone.</PhobosRadioEme_Gone>
   <PhobosRadioQsl_AwardBounce>Worked by bounce</PhobosRadioQsl_AwardBounce>
+
+  <!-- The satellite planner (Radio 0.238.0; SPL5, SPL7, SPL10). -->
+  <PhobosSatPlan_Title>Satellite planner</PhobosSatPlan_Title>
+  <PhobosSatPlan_ButtonLabel>Planner</PhobosSatPlan_ButtonLabel>
+  <PhobosSatPlan_ButtonDesc>Plan the colony's satellites: where each one's track goes and what it sees, how much of each day each home and ground station is covered, and when each battery will be worn and need replacing.</PhobosSatPlan_ButtonDesc>
+  <PhobosSatPlan_View_globe>Globe</PhobosSatPlan_View_globe>
+  <PhobosSatPlan_View_globeTip>Each satellite's track and footprint, drawn on the world map while this view is open.</PhobosSatPlan_View_globeTip>
+  <PhobosSatPlan_View_cover>Cover over a day</PhobosSatPlan_View_cover>
+  <PhobosSatPlan_View_coverTip>For each home and ground station, when each satellite is up over the next day, and the gaps.</PhobosSatPlan_View_coverTip>
+  <PhobosSatPlan_View_fleet>Fleet</PhobosSatPlan_View_fleet>
+  <PhobosSatPlan_View_fleetTip>Each satellite's battery, when it will be worn, and which to replace first.</PhobosSatPlan_View_fleetTip>
+  <PhobosSatPlan_None>No satellite is in orbit yet. Launch one from a launch silo.</PhobosSatPlan_None>
+  <PhobosSatPlan_GlobeNote>While this view is open, the world map draws each moving satellite's track over its next two laps and every satellite's footprint now: where it stands high enough to be heard. The planet turns under each track, so it moves west each lap and repeats each day. Click a satellite below to go to it.</PhobosSatPlan_GlobeNote>
+  <PhobosSatPlan_ShowWorld>Show on the world map</PhobosSatPlan_ShowWorld>
+  <PhobosSatPlan_GlobeRow>{SATELLITE}: {KIND}, {HEIGHT} up, heard up to {REACH} from the point beneath it</PhobosSatPlan_GlobeRow>
+  <PhobosSatPlan_Kind_Voice>Voice relay</PhobosSatPlan_Kind_Voice>
+  <PhobosSatPlan_Kind_Mail>Mail and data</PhobosSatPlan_Kind_Mail>
+  <PhobosSatPlan_Kind_Telescope>Telescope</PhobosSatPlan_Kind_Telescope>
+  <PhobosSatPlan_Kind_Geostationary>Geostationary</PhobosSatPlan_Kind_Geostationary>
+  <PhobosSatPlan_CoverNote>The next day from now. Each strip is a satellite while it is up; the top strip of each place is all of them together, with the gaps in red.</PhobosSatPlan_CoverNote>
+  <PhobosSatPlan_Now>now</PhobosSatPlan_Now>
+  <PhobosSatPlan_HoursOn>+{HOURS} h</PhobosSatPlan_HoursOn>
+  <PhobosSatPlan_CoverSum>{HOURS} h of 24 covered; longest gap {GAP} h</PhobosSatPlan_CoverSum>
+  <PhobosSatPlan_CoverNever>No satellite passes here</PhobosSatPlan_CoverNever>
+  <PhobosSatPlan_FleetNote>Soonest worn first. A worn battery goes silent in the planet's shadow, and may fail at any time after that.</PhobosSatPlan_FleetNote>
+  <PhobosSatPlan_FleetDead>Dead: replace it.</PhobosSatPlan_FleetDead>
+  <PhobosSatPlan_FleetNoAge>Batteries do not wear (the Satellites age setting is off).</PhobosSatPlan_FleetNoAge>
+  <PhobosSatPlan_FleetWornNow>Worn now: plan its replacement.</PhobosSatPlan_FleetWornNow>
+  <PhobosSatPlan_FleetWornOn>Worn on {DATE}, in {DAYS} days.</PhobosSatPlan_FleetWornOn>
+  <PhobosSatPlan_FleetAfter>After that it may last about {DAYS} days more (an average; any one may fail sooner or later).</PhobosSatPlan_FleetAfter>
 </LanguageData>

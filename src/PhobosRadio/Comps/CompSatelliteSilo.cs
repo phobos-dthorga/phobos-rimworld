@@ -56,5 +56,7 @@ public class CompSatelliteSilo : ThingComp
         yield return launch;
         // Radio 0.103.0: when each satellite next passes over each home.
         yield return UI.Window_SatellitePasses.Button();
+        // Radio 0.238.0 (SPL5): the planner.
+        yield return UI.Window_SatellitePlanner.Button();
     }
 }

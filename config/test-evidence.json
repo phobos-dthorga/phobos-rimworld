@@ -154,6 +154,12 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1959": {"parts": {
+      "Press **Planner**": ["radio.satellite-planner"],
+      "draws each moving satellite's track": ["radio.satellite-planner-globe"],
+      "Cover shows a strip per satellite": ["radio.satellite-cover"],
+      "Fleet lists each battery": ["radio.satellite-fleet"]
+    }},
     "1958": {"parts": {
       "a message says its chaff and flares drew the missile off": ["radio.sam-lured"]
     }},
