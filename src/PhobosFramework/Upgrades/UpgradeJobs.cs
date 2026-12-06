@@ -100,7 +100,7 @@ public class WorkGiver_PhobosFitBuildingUpgrade : WorkGiver_Scanner
             JobFailReason.Is("PhobosUpgrade_SkillTooLow".Translate(needed.Named("LEVEL")));
             return null;
         }
-        if (!pawn.CanReserve(thing, 1, -1, null, forced) || !pawn.CanReach(thing, PathEndMode.Touch, Danger.Some)) return null;
+        if (!pawn.CanReserve(thing, JobDriver_PhobosFitBuildingUpgrade.Workers(thing), 0, null, forced) || !pawn.CanReach(thing, PathEndMode.Touch, Danger.Some)) return null;
         return JobMaker.MakeJob(UpgradeJobDefOf.PhobosFramework_FitBuildingUpgrade, thing);
     }
 }
@@ -118,11 +118,19 @@ public class JobDriver_PhobosFitBuildingUpgrade : JobDriver
     /// <summary>The work finished this job: the order is gone then, and that is no failure.</summary>
     bool finished;
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(TargetA, job, 1, -1, null, errorOnFailed);
+    /// <summary>
+    /// How many builders may work on one building's upgrade at once, by its size (many hands, the owner's rule of 7 Dec 2026;
+    /// docs/development/many-hands.md). The work left is the order's own, so each builder adds to the same figure. Reserved with a stack
+    /// count of nothing: the game logs an error for more than one claimant reserving a whole thing.
+    /// </summary>
+    public static int Workers(Thing building) => Phobos.Framework.Rules.ManyHandsRule.BySize(System.Math.Max(1, building.def.size.x * building.def.size.z));
+
+    public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(TargetA, job, Workers(TargetA.Thing), 0, null, errorOnFailed);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+        // Another builder finished it: the order is gone, and that is no failure of this one's either.
         this.FailOn(() => !finished && Order == null);
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         Toil work = ToilMaker.MakeToil("PhobosUpgradeWork");

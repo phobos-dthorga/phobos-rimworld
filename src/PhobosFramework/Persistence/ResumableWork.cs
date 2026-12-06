@@ -37,6 +37,17 @@ public sealed class GameComponent_PhobosResumableWork : GameComponent
         touched[key] = tick;
     }
 
+    /// <summary>Whether work is kept under this key: someone is at it, or left it unfinished.</summary>
+    public bool Has(string key) => shareLeft.ContainsKey(key);
+
+    /// <summary>Sets the share left as it is now, kept even when whole, for work several people are doing at once (the owner's rule of
+    /// 7 Dec 2026, "many hands"); <see cref="Keep"/> is for what a job leaves as it ends.</summary>
+    public void Set(string key, float share, int tick)
+    {
+        shareLeft[key] = share;
+        touched[key] = tick;
+    }
+
     public void Forget(string key)
     {
         shareLeft.Remove(key);
@@ -78,6 +89,30 @@ public static class ResumableWork
         GameComponent_PhobosResumableWork.Current?.Keep(key, (float)ResumeRule.ShareLeft(workLeft, total), Find.TickManager.TicksGame);
 
     public static void Forget(string key) => GameComponent_PhobosResumableWork.Current?.Forget(key);
+
+    /// <summary>
+    /// Work shared by everyone at it (the owner's rule of 7 Dec 2026, "multiple pawns are to be given the ability to work on any single given
+    /// task at a time, where possible"; docs/development/many-hands.md): one figure under the key, which each worker reads and takes down as they
+    /// go, so two colonists finish in half the time. Joining starts it at the share left last time, or at all of it.
+    /// </summary>
+    public static float Join(string key, float total)
+    {
+        GameComponent_PhobosResumableWork? record = GameComponent_PhobosResumableWork.Current;
+        float left = WorkLeft(key, total);
+        if (record != null && !record.Has(key)) record.Set(key, (float)ResumeRule.ShareLeft(left, total), Find.TickManager.TicksGame);
+        return left;
+    }
+
+    /// <summary>The shared work left under the key now, or null when nobody holds it (finished, called off, or never joined).</summary>
+    public static float? SharedLeft(string key, float total) =>
+        GameComponent_PhobosResumableWork.Current?.ShareLeft(key) is { } share ? share * System.Math.Max(0f, total) : null;
+
+    /// <summary>A worker took the shared work down to <paramref name="workLeft"/>.</summary>
+    public static void SetShared(string key, float workLeft, float total) =>
+        GameComponent_PhobosResumableWork.Current?.Set(key, (float)ResumeRule.ShareLeft(workLeft, total), Find.TickManager.TicksGame);
+
+    /// <summary>Whether shared work is held under the key.</summary>
+    public static bool Has(string key) => GameComponent_PhobosResumableWork.Current?.Has(key) == true;
 
     /// <summary>
     /// A timed wait that is picked up where it was left, in place of the game's Toils_General.Wait for a long piece of work: the ticks left

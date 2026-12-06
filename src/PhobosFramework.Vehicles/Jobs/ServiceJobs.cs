@@ -33,13 +33,16 @@ static class ServiceTargets
         }
     }
 
-    /// <summary>Whether another of the pawn's faction is servicing this vehicle now (Framework 0.139.1).</summary>
-    public static bool ServicedByAnother(Pawn pawn, VehiclePawn vehicle)
+    /// <summary>Whether as many of the pawn's faction as the vehicle allows are servicing it now (Framework 0.139.1 allowed one; many
+    /// hands, the owner's rule of 7 Dec 2026, allows the vehicle's limit, <see cref="VehicleWorkLimits"/>, sharing one figure of work).</summary>
+    public static bool ServiceFull(Pawn pawn, VehiclePawn vehicle)
     {
         if (vehicle.Map == null) return false;
+        JobDef service = VehicleSystemsJobDefOf.PhobosVehicleSystems_ServiceVehicle;
+        int allowed = vehicle.TotalAllowedFor(service), at = 0;
         foreach (Pawn other in vehicle.Map.mapPawns.SpawnedPawnsInFaction(pawn.Faction))
         {
-            if (other != pawn && other.CurJobDef == VehicleSystemsJobDefOf.PhobosVehicleSystems_ServiceVehicle && other.CurJob.targetA.Thing == vehicle) return true;
+            if (other != pawn && other.CurJobDef == service && other.CurJob.targetA.Thing == vehicle && ++at >= allowed) return true;
         }
         return false;
     }
@@ -179,15 +182,15 @@ public class WorkGiver_PhobosServiceVehicle : VehicleWorkGiver
         !vehicle.Drafted && vehicle.GetComp<CompPhobosVehicleSystems>() is { RepairsPaused: false } comp && comp.ReadyService() != null;
 
     /// <summary>
-    /// One mechanic per service (Framework 0.139.1). Vehicle Framework keeps one worker reservation per vehicle whatever the job, and a
-    /// job joining one made for another job (repairs allow several workers) is held to that job's limit, while its check of whether our
-    /// job is taken counts only claims made for ours; so six mechanics could start the same service together (the owner's session of
-    /// 18 Nov 2026), and those who found it already done each reported a stall. Read from Vehicle Framework 1.7 (18 Nov 2026):
-    /// VehicleReservationManager.Reserve and CanReserve.
+    /// No more mechanics per service than the vehicle allows (Framework 0.139.1 allowed one; many hands, 7 Dec 2026). Vehicle Framework
+    /// keeps one worker reservation per vehicle whatever the job, and a job joining one made for another job is held to that job's limit,
+    /// while its check of whether our job is taken counts only claims made for ours; so six mechanics could start the same service together
+    /// (the owner's session of 18 Nov 2026). Read from Vehicle Framework 1.7 (18 Nov 2026): VehicleReservationManager.Reserve and
+    /// CanReserve. Those who found it done no longer report a stall: the work is one shared figure, and they stop when it is finished.
     /// </summary>
     public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
-        if (t is VehiclePawn vehicle && ServiceTargets.ServicedByAnother(pawn, vehicle)) return null;
+        if (t is VehiclePawn vehicle && ServiceTargets.ServiceFull(pawn, vehicle)) return null;
         return base.JobOnThing(pawn, t, forced);
     }
 }

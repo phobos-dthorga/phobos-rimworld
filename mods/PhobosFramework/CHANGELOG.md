@@ -17,6 +17,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ### Added
 
+- **Several colonists can work on one vehicle or building job at once** (the owner's rule of 7 Dec 2026, "many hands";
+  docs/development/many-hands.md): services, diagnoses, repairs with supplies, camp and trailer set-up, hitching up and sling hook-ups
+  on any vehicle, upgrades and ordinary repairs on ours, and building upgrades. They share one figure of work left, so two finish in
+  about half the time, and when one finishes the rest stop quietly. A small vehicle or building takes 2, a medium one 3 and a large
+  one 4. New setting, Colonists on one vehicle job (Vehicles, repairs, service and fittings): by size, or one or two fewer or more.
+  A service no longer takes one mechanic only.
+
 - **The game can check itself at start-up, for the tools** (GR1, the owner's go of 6 Dec 2026; docs/development/game-runs.md):
   started with -dthorga-run=startup:FOLDER, the game loads, waits at the main menu, writes FOLDER/run.json (the game and Framework
   versions, and the mods it loaded) and closes itself; phobos-modkit's game-runs reads the log for what went wrong on the way.

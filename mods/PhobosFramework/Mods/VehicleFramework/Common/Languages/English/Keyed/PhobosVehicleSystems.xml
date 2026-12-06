@@ -629,6 +629,13 @@
   <PhobosVehicleSystems_FitMaterialsLight>Light (two fifths)</PhobosVehicleSystems_FitMaterialsLight>
   <PhobosVehicleSystems_FitMaterialsStandard>Standard</PhobosVehicleSystems_FitMaterialsStandard>
   <PhobosVehicleSystems_FitMaterialsHeavy>Heavy (half as much again)</PhobosVehicleSystems_FitMaterialsHeavy>
+  <PhobosVehicleSystems_SettingWorkersPerJob>Colonists on one vehicle job</PhobosVehicleSystems_SettingWorkersPerJob>
+  <PhobosVehicleSystems_SettingWorkersPerJobDesc>How many colonists may work on the same vehicle job at once, sharing its work so it is done sooner: a service, a diagnosis, a repair with supplies, setting up camp or a trailer, hitching up or hooking on a sling load, on any vehicle, and an upgrade or an ordinary repair on our own vehicles. By size, a small vehicle takes 2, a medium one 3 and a large one 4; this adds to that or takes from it, never below one. Vehicle Framework's own setting for more than one colonist per job must be on.</PhobosVehicleSystems_SettingWorkersPerJobDesc>
+  <PhobosVehicleSystems_WorkersTwoFewer>Two fewer</PhobosVehicleSystems_WorkersTwoFewer>
+  <PhobosVehicleSystems_WorkersOneFewer>One fewer</PhobosVehicleSystems_WorkersOneFewer>
+  <PhobosVehicleSystems_WorkersBySize>By size (2, 3 or 4)</PhobosVehicleSystems_WorkersBySize>
+  <PhobosVehicleSystems_WorkersOneMore>One more</PhobosVehicleSystems_WorkersOneMore>
+  <PhobosVehicleSystems_WorkersTwoMore>Two more</PhobosVehicleSystems_WorkersTwoMore>
   <PhobosVehicleSystems_SettingFitByWeight>Bigger vehicles cost more to fit and tune</PhobosVehicleSystems_SettingFitByWeight>
   <PhobosVehicleSystems_SettingFitByWeightDesc>A bigger vehicle's parts are bigger: materials grow with its weight and time a little more slowly, against a 5-tonne vehicle. A light buggy costs half, a heavy truck about twice the materials. Upgrades to our own vehicles follow it too. Off, every vehicle pays the listed figures.</PhobosVehicleSystems_SettingFitByWeightDesc>
   <PhobosVehicleSystems_FitDetailsHint>Rest the mouse on a tune, a fitting, a family or a grade to see what it needs and what it changes. What it shows stays here until you rest on something else, so you can move down and scroll it.</PhobosVehicleSystems_FitDetailsHint>

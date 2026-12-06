@@ -48,6 +48,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [A setup wizard on first load](first-load-setup-wizard.md) (9 Nov 2026): introduces our mods and sets them up. Built 28 Nov (Framework 0.362.0); untested.
 - [Alternate looks](alternate-looks.md) (19 Nov 2026): good unused pictures as choosable looks; skins and customisation. Record only.
 - [Identity](identity-cards.md) (5 Dec 2026): a tab of cards for every person, strangers too, drawn like QSL cards; ID1 to ID16.
+- [Many hands on one task](many-hands.md) (7 Dec 2026): several colonists share one vehicle or building job; every task of ours sorted. Slice 1 built.
 - [Identity: keepsakes and duplicates](identity-keepsakes-and-duplicates.md) (5 Dec 2026): effects kept on request; Anomaly's duplicates. All built, untested.
 
 ## Vehicles
@@ -184,7 +185,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Patches](systems/patches.md) (24 Nov 2026): how each tie-in patch works now, temporary and permanent, by kind. Living.
 - [Nuclear strikes, vehicles and people](nuclear-strike-effects.md) (22 Nov 2026): vehicles in a strike; the real effects; NK1 to NK27. Partly built, untested.
 - [Radiation from other nuclear and antimatter weapons](radiation-bursts.md) (27 Nov 2026): IRBM, Legion, antigrain, boiler, Rimatomics.
-- [A nuclear burst's pulse and sky](nuclear-pulse-and-radio.md) (7 Dec 2026): radios, towns, mail and data knocked out for a while; PU1 to PU20. Research.
+- [A nuclear burst's pulse and sky](nuclear-pulse-and-radio.md) (7 Dec 2026): radios, towns, mail, data out a while; PU1-PU20. Slice 1 built, untested.
 - [Fallout in the ground](ground-fallout.md) (29 Nov 2026): fallout with a place, downwind and patchy, fading slowly. Slice 1 built, untested.
 - [Soldiers keep their guns](soldiers-keep-their-guns.md) (19 Nov 2026): why soldiers fought with grenades under CE, and the fix.
 - [Rearm and refuel](rearm-and-refuel-work.md) (27 Nov 2026): a work type of its own for rearming and refuelling, ucas included.

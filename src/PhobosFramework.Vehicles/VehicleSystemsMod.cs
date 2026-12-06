@@ -50,6 +50,9 @@ public class VehicleSystemsSettings : ModSettings
     public float fitTimeFactor = 1f;
     /// <summary>What the materials to fit and tune are multiplied by (Framework 0.91.0). Live.</summary>
     public float fitMaterialFactor = 1f;
+    /// <summary>Added to how many colonists may work on one vehicle job at once, which goes by the vehicle's size (the owner's cards of
+    /// 7 Dec 2026, "by vehicle size, with a setting"; <see cref="VehicleWorkLimits"/>). Live.</summary>
+    public int workersPerJobAdjust;
     /// <summary>A bigger vehicle costs more to fit and tune, by its weight (Framework 0.91.0). Live.</summary>
     public bool fitCostScalesWithWeight = true;
     /// <summary>Sling loads (Framework 0.92.0; owner, 11 Nov 2026: each of these a setting): a hot day lifts less. Live.</summary>
@@ -499,6 +502,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref tuningNeedsRig, "PhobosVehicleSystems_TuningNeedsRig", true);
         Scribe_Values.Look(ref fitTimeFactor, "PhobosVehicleSystems_FitTimeFactor", 1f);
         Scribe_Values.Look(ref fitMaterialFactor, "PhobosVehicleSystems_FitMaterialFactor", 1f);
+        Scribe_Values.Look(ref workersPerJobAdjust, "PhobosVehicleSystems_WorkersPerJobAdjust", 0);
         Scribe_Values.Look(ref fitCostScalesWithWeight, "PhobosVehicleSystems_FitCostScalesWithWeight", true);
         Scribe_Values.Look(ref slingHeatDerating, "PhobosVehicleSystems_SlingHeatDerating", true);
         Scribe_Values.Look(ref slingGroundCrew, "PhobosVehicleSystems_SlingGroundCrew", true);
@@ -1051,6 +1055,9 @@ public class VehicleSystemsMod : SettingsBookMod
             chosen => { Settings.fitMaterialFactor = chosen; VehicleFittings.CostsChanged(); }, "PhobosVehicleSystems_SettingFitMaterialsDesc".Translate());
         if (list.Check("PhobosVehicleSystems_SettingFitByWeight".Translate(), ref s.fitCostScalesWithWeight, d.fitCostScalesWithWeight, "PhobosVehicleSystems_SettingFitByWeightDesc".Translate()))
             VehicleFittings.CostsChanged();
+        // Many hands (the owner's rule and cards of 7 Dec 2026): how many may work on one vehicle job, by size, moved by this.
+        list.Choice("PhobosVehicleSystems_SettingWorkersPerJob".Translate(), s.workersPerJobAdjust, d.workersPerJobAdjust, new[] { -2, -1, 0, 1, 2 }, WorkersLabel,
+            chosen => { Settings.workersPerJobAdjust = chosen; VehicleWorkLimits.Apply(); }, "PhobosVehicleSystems_SettingWorkersPerJobDesc".Translate());
     }
 
     static void DrawCrews(SettingsList list)
@@ -1155,6 +1162,15 @@ public class VehicleSystemsMod : SettingsBookMod
         <= 0.5f => "PhobosVehicleSystems_FitTimeShorter".Translate().Resolve(),
         <= 1f => "PhobosVehicleSystems_FitTimeStandard".Translate().Resolve(),
         _ => "PhobosVehicleSystems_FitTimeLong".Translate().Resolve(),
+    };
+
+    static string WorkersLabel(int adjust) => adjust switch
+    {
+        <= -2 => "PhobosVehicleSystems_WorkersTwoFewer".Translate().Resolve(),
+        -1 => "PhobosVehicleSystems_WorkersOneFewer".Translate().Resolve(),
+        0 => "PhobosVehicleSystems_WorkersBySize".Translate().Resolve(),
+        1 => "PhobosVehicleSystems_WorkersOneMore".Translate().Resolve(),
+        _ => "PhobosVehicleSystems_WorkersTwoMore".Translate().Resolve(),
     };
 
     static string FitMaterialLabel(float factor) => factor switch

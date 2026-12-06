@@ -157,8 +157,8 @@ for word; the root's rules apply here too.
   on the thing or its comp, each pawn's job takes a share of it, reservations allow more than one pawn (`maxPawns`, or a reservation
   layer per spot or per part), and materials go to it from several haulers. One pawn only where the task truly is one pair of hands
   (a single seat, a console, one tool or one place to stand) or the game itself allows one, and the code says why. The shared-work
-  mechanism lives once, in D'thorga Framework's core. *Agent default, for the owner to revise:* existing tasks take this up when next
-  touched, not in a sweep.
+  mechanism lives once, in D'thorga Framework's core (`ResumableWork`'s shared figure, `ManyHandsRule`). Existing tasks take this up
+  when next touched, not in a sweep (the owner's choice, 7 Dec 2026); `docs/development/many-hands.md` lists which still need it.
 - **Cheap to run** (design principle 8). Recalculate when something changes, not every tick; cache and
   invalidate on events (hardware built or destroyed, weather, time-of-day band); use rare or long ticks.
   The owner's mod list is large, so a fraction of a millisecond per tick matters.
