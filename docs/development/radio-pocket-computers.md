@@ -1,6 +1,6 @@
 # A laptop, a pocket terminal and a mobile phone (4 Dec 2026)
 
-**Status (4 Dec 2026):** design only. **Nothing is built and no picture is bought.** The owner's four answers are in ([below](#the-owners-answers)): the laptop first. Each slice waits for the owner's word.
+**Status (6 Dec 2026):** design only. **Nothing is built and no picture is bought.** The owner's four answers are in ([below](#the-owners-answers)): the laptop first. Each slice waits for the owner's word. **New on 6 Dec 2026:** [the devices and letters to friends](#the-devices-and-letters-to-friends-6-dec-2026), after friends by letter were found stuck in the owner's colony, with three questions on the Decisions page.
 
 **Where it came from:** with the go for [radio mail's fourth slice](radio-mail.md#slice-4-as-built) the owner wrote: "Maybe we could introduce a laptop and/or mobile phone (or PDA?) into the game too. I've been mulling that over for sometime now." [O]
 
@@ -86,6 +86,79 @@ Given on D'thorga Companion's Decisions page on 4 Dec 2026, with every option as
 | 4. **The phone network** | PT11 to PT16 | Masts, cells, coverage, what goes with it, and the satellite phone |
 | On its own word | PT5 | A lost laptop read by others (with radio mail's slice 6) |
 
+## The devices and letters to friends (6 Dec 2026)
+
+**Why this section:** the owner saw their colonists' Personal mail full of notes between their own people, where the design of
+[friends by letter](radio-care-mail.md#who-writes-to-whom-cl36-cl37) wanted contact with people outside the colony above all. The
+owner then wrote: "I think something that would help with this, and we were planning to implement anyway, is PDAs, laptops, and
+possibly cell-phones if they themselves offer something unique that the others don't or fill a niche themselves." [O]
+
+### What the owner's colony showed
+
+Read on 6 Dec 2026 from the save PG14 with `scripts/query-save.py components` and the code [C]. **Nothing was changed.**
+
+| Kind | Pairs | Pairs that have swapped a letter | Letters swapped |
+| --- | --- | --- | --- |
+| Frenemies (our own people, notes by hand) | 14 | 13 | 1 to 3 each |
+| Friends by letter (mostly people outside) | **37** | **1** | **1 in all** |
+
+- **Every letter in the owner's Personal folder was a frenemy note** ("…, a note" is the frenemy subject).
+- **Friends by letter begin, and are never written to.** On 36 of the 37 pairs the time of the next letter (`writeAt`) is still the
+  moment the pair began. Where nothing would carry a letter, that time moves on by 6 hours, so the writing job stops before it asks.
+  What stands before that point ([PenPalJobs.cs](../../src/PhobosRadio/Work/PenPalJobs.cs)): **a free seat at a working radio desk**
+  (`RadioAdvice.NearestDesk`), and the recreation pick itself. The owner's terminal showed somebody on the radio watch at the desk.
+  **Which of these stops it is not proven** [A]: a look inside the running game, or a Debug line, would say.
+- **The dead pairs fill the cap**: 37 of 40 places. A pair where nobody writes never ends; the 20 days' give-up counts only a letter
+  under way.
+- **One far person is written to by many of ours**: Emi by 10, Mikio by 6, Solaris by 5. Only a pair with the same colonist is refused.
+- **Our own people's letters are marked "stranger"**: `OwnPost.From` never makes the writer a known sender, so the mailbox marks the
+  first letter from each.
+- **The owner's Player.log of 6 Dec 2026 holds no error from any of this**, so it fails quietly. The game stopped writing its own
+  messages at 18:41, at its limit, so later lines of that run are missing.
+
+### What the devices would fix, and what they would not
+
+| Fault | With a laptop or a pocket terminal |
+| --- | --- |
+| Writing needs a free radio-desk seat | Fixed for whoever carries one: in bed, at a halt, at any table |
+| Writing happens only as recreation at a desk | A pocket terminal fits a short message into a spare moment, with no walk |
+| A pair falls quiet while one of ours is in a caravan | A laptop on the road (PT2) keeps it going |
+| Personal mail is mostly from within the colony | The devices are about reach, so what they carry goes outward |
+
+**Not fixed by any device, and to be fixed anyway** [A]: the dead pairs in the cap, one far person shared by many, and "stranger" on
+our own. **Nor would a colony without devices write at all** while a desk is needed, if devices became the only way: a tribal or early
+colony would lose friends by letter. **The agent's lean, fairly sure** [A]: a letter by hand needs any table or desk, as the game's
+own recreation does, and the devices add speed, reach and new kinds of contact. This is decision `pen-letters-desk`.
+
+### A place of its own for each
+
+| Device | Its place in letters | What only it does |
+| --- | --- | --- |
+| **Laptop** (PT1 to PT4) | **Long letters anywhere**: in bed, ill or laid up, or at a halt on the road | **Things sent with a letter**: pictures, and video on tape, as it counts as a screen by CL20's list. Letters from the road keep a pair alive while one travels |
+| **Pocket terminal** (PT6 to PT10) | **Short messages, often**, by the hand-held its owner wears; 200 to 300 bytes is seconds at 1,200 bit/s | **Somebody who cannot hear or speak writes as anyone does** (PT8). A message waits until there is a signal, so it goes from mines and noisy works |
+| **Mobile phone** (PT11 to PT16) | **Talking, not writing**: a call to a friend at a town with its own cells (PT13), or by satellite phone anywhere | **The only one with a voice**, where hearing and speech allow. A call is worth more closeness than a letter, at the price of masts that can be cut (PT15) |
+
+- **PT9 is frenemy notes already** [A]: "notes to one another at home" is what frenemies do by hand since Radio 0.226.0. The agent's
+  lean is that PT9 becomes the same correspondence by terminal, for friends and frenemies, and never a second system. This is
+  decision `pt9-notes-at-home`.
+- **Contact tilted outward** [A]: notes by hand stay for people at one home; what the devices carry counts as reach, and goes mostly
+  to people elsewhere (friends by letter, the colony's other homes, towns). Nothing is forbidden. This is decision `devices-reach-out`.
+
+### An order, the agent's lean [A]
+
+1. **The four faults first**: writing at any table, pairs that end when nobody writes for about 20 days, a few of ours at most for
+   each far person, and our own people known. Small, and they make the feature work. They also show whether the devices are needed
+   for the balance, and not only for it to work.
+2. **Slice 1, the laptop** (the owner's first choice, 4 Dec 2026): letters and mail from bed and the road.
+3. **Slice 2, the pocket terminal**, with PT9 as decided.
+4. **Slice 4, the phone network**, where calls to friends are its part in correspondence.
+
+### Cost of this part
+
+- **Writing anywhere costs what writing at a desk costs**: the same recreation pick, less the search for a desk.
+- **A device shut in a pack costs nothing**, as [below](#cost). A terminal is asked only when a message is for its owner.
+- **Measured, never assumed**: a recording with `scripts/perf.py` once built, asked of the owner first.
+
 ## Cost
 
 - **Nothing runs for a thing that is shut in a pack.** A laptop is worked out when its window is open, a terminal when a message is for its owner.
@@ -119,7 +192,8 @@ Given on D'thorga Companion's Decisions page on 4 Dec 2026, with every option as
 
 - **[O]** That a laptop, a mobile phone or a PDA might come into the game.
 - **[O]** By the answers: the laptop first; a network of masts with a satellite phone beside it, whichever serves best; the terminal in the pack; batteries in both.
-- **[A]** Every row, figure, name and default; the rest of the order.
+- **[O]** (6 Dec 2026) That PDAs, laptops and phones would help letters reach outside the colony, each where it offers something the others do not.
+- **[A]** Every row, figure, name and default; the rest of the order; the reading of the owner's save of 6 Dec 2026, and the leans of its three decisions.
 
 ## Sources
 

@@ -1,4 +1,83 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "pen-letters-desk",
+      "question": "Where may a colonist write a letter to a friend by hand?",
+      "context": "In your colony PG14, 36 of 37 friendships by letter have never had a letter written: writing needs a free seat at a working radio desk, and the radio watch may hold it. Frenemy notes need no desk, so they fill your Personal folder.",
+      "options": [
+        {
+          "id": "any-table",
+          "label": "At any table or desk",
+          "detail": "As the game's own recreation does. The radio only carries the letter. Laptops and terminals add more later"
+        },
+        {
+          "id": "radio-desk-shared",
+          "label": "At a radio desk, shared with the watch",
+          "detail": "Keeps the desk; a writer may sit beside whoever keeps the radio watch"
+        },
+        {
+          "id": "devices-only",
+          "label": "Only with a laptop or terminal",
+          "detail": "Without one nobody writes; a tribal or early colony has no friends by letter"
+        }
+      ],
+      "lean": "any-table",
+      "why": "It makes friends by letter work in every colony, costs less than the desk search, and leaves the devices a place of their own: speed, reach and new kinds of contact",
+      "from": "docs/development/radio-pocket-computers.md#the-devices-and-letters-to-friends-6-dec-2026",
+      "asked": "2026-12-06"
+    },
+    {
+      "id": "pt9-notes-at-home",
+      "question": "Should the pocket terminal's notes at home (PT9) be the same thing as frenemy notes?",
+      "context": "PT9, notes between friends and couples at one home, is what frenemy notes already do by hand since Radio 0.226.0.",
+      "options": [
+        {
+          "id": "one-system",
+          "label": "One correspondence",
+          "detail": "Friends and frenemies at home may write by terminal as well as by hand; nothing new beside them"
+        },
+        {
+          "id": "separate",
+          "label": "PT9 as its own thing",
+          "detail": "Short texts between any two in reach, apart from friends and frenemies"
+        },
+        {
+          "id": "drop-pt9",
+          "label": "Drop PT9",
+          "detail": "Frenemy notes are enough at home"
+        }
+      ],
+      "lean": "one-system",
+      "why": "Two systems for notes at home would be built and kept twice, and cost twice",
+      "from": "docs/development/radio-pocket-computers.md#the-devices-and-letters-to-friends-6-dec-2026",
+      "asked": "2026-12-06"
+    },
+    {
+      "id": "devices-reach-out",
+      "question": "Should what laptops, terminals and phones carry go mostly to people outside the colony?",
+      "context": "Friends by letter were meant above all for people outside the colony (CL36). Notes by hand would stay for people at one home.",
+      "options": [
+        {
+          "id": "mostly-outside",
+          "label": "Mostly outside",
+          "detail": "Device letters and calls favour friends far away, the colony's other homes and towns. Nothing is forbidden"
+        },
+        {
+          "id": "no-tilt",
+          "label": "No tilt",
+          "detail": "Devices write to whoever is due, at home or away"
+        },
+        {
+          "id": "setting",
+          "label": "A setting for the share",
+          "detail": "The player chooses how much goes outward"
+        }
+      ],
+      "lean": "mostly-outside",
+      "why": "Devices are about reach; it pushes the inbox outward as the design wanted without forbidding anything or adding a setting",
+      "from": "docs/development/radio-pocket-computers.md#the-devices-and-letters-to-friends-6-dec-2026",
+      "asked": "2026-12-06"
+    }
+  ]
 }
