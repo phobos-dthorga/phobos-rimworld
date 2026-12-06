@@ -258,8 +258,8 @@
       <key>PhobosRunFlatTyres</key>
       <label>Run-flat tyres</label>
       <displayLabel>true</displayLabel>
-      <description>Steel-belted tyres with run-flat inserts, so the wheels shrug off shell fragments and pistol bullets.</description>
-      <upgradeExplanation>Wheels: from skin to splinter armour, which stops shell fragments and pistol bullets.\nKit weight: 120 kg more, carried as cargo.</upgradeExplanation>
+      <description>Steel-belted tyres with run-flat inserts, so the wheels shrug off shell fragments and pistol bullets, and a flat one rolls on its insert with little drag.</description>
+      <upgradeExplanation>Wheels: from skin to splinter armour, which stops shell fragments and pistol bullets.\nFlat tyres: a fifth of the drag, on their inserts.\nKit weight: 120 kg more, carried as cargo.</upgradeExplanation>
       <icon>Phobos/Vehicles/Upgrades/RunFlatTyres</icon>
       <work>1500</work>
       <gridCoordinate>(34, 2)</gridCoordinate>

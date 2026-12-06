@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), and FDP10 (Framework 0.489.0, test row 1967). FDP11 to FDP14 are not built yet; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 to FDP14 are not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -162,7 +162,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | **Waits for a card** (`vehicle-weather-kit`): see "FDP8 waits" |
 | FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | **Built**, Framework 0.488.0, row 1966 |
 | FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | **Built**, Framework 0.489.0, row 1967 |
-| FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | — |
+| FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | **Built**, Framework 0.490.0, row 1968 |
 | FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | — |
 | FDP13 | **Extra fuel weighs what it holds** | The fuel model | — |
 | FDP14 | **A transponder you can switch off**: an unknown contact to every radar, ours and theirs | The radar's friend-or-foe rule (RD9) | [Radar on the move](radar-on-the-move.md) |
@@ -327,3 +327,19 @@ D'thorga Framework 0.489.0; test row 1967. Not yet tested in game.
 - **Words**: the discharger's description already says it hides the truck "from enemy aim", still true; no text changed.
 - **Cost**: nothing while no screen stands; while one does, a distance per screen when an aircraft weapon works out its aim (once a
   second per weapon). perf recording owed, before and after.
+
+## FDP11 as built (slice 31, 6 Dec 2026)
+
+D'thorga Framework 0.490.0 and D'thorga Vehicles 0.141.1 (the node's words); test row 1968. Not yet tested in game.
+
+- **What was there**: Vehicle Framework averages the parts that feed speed, so a truck with a wheel gone already limps on [observed,
+  the knock-out rules' note]; the drivetrain then raises the rolling resistance by twice the share of wheels below a fifth of their
+  health, so a truck on all flats rolls at three times. Run-flat tyres changed only the wheels' armour.
+- **Now**: with the run-flat node fitted, a flat raises the rolling resistance by 0.4 times the share instead of 2 (`runFlatDrag` in the
+  knock-out rules [A]: military inserts are rated to carry a vehicle some 50 km at about 50 km/h on a flat). All flats roll at 1.4 times,
+  not 3: slower, but going. The tow forecast ("Can this pull that?") reads the same. `FlatTyreRule` holds the sum, with tests.
+- **Found by its key** (`runFlatNode`, PhobosRunFlatTyres) in the vehicle's own tree, as the armoured cab is; any faction's vehicle.
+- **Words**: the node's description and its explanation on our five trucks say a flat one rolls on its insert, at a fifth of the drag.
+- **Only with the drivetrain model on** (its default, Full): with it off, Vehicle Framework's own averaging is all there is, with or
+  without run-flats.
+- **Cost**: one node lookup when the drivetrain samples a moving vehicle with a flat; nothing with none.

@@ -529,8 +529,8 @@
       "note": "the work vehicle's own model (the inventory's work-vehicle family)"
     },
     "Phobos_DrillRig_UpgradeTree/PhobosRunFlatTyres": {
-      "depth": "flat",
-      "note": "armour only; a flat tyre still drags (FDP11)"
+      "depth": "partial",
+      "note": "armour, and a flat rolls on its insert at a fifth of the drag (FDP11, slice 31)"
     },
     "Phobos_DrillRig_UpgradeTree/PhobosSmokeDischargers": {
       "depth": "partial",
@@ -653,8 +653,8 @@
       "note": "the work vehicle's own model (the inventory's work-vehicle family)"
     },
     "Phobos_GeneratorSet_UpgradeTree/PhobosRunFlatTyres": {
-      "depth": "flat",
-      "note": "armour only; a flat tyre still drags (FDP11)"
+      "depth": "partial",
+      "note": "armour, and a flat rolls on its insert at a fifth of the drag (FDP11, slice 31)"
     },
     "Phobos_GeneratorSet_UpgradeTree/PhobosServiceLead": {
       "depth": "full",
@@ -735,8 +735,8 @@
       "depth": "flat"
     },
     "Phobos_SurveyTruck_UpgradeTree/PhobosRunFlatTyres": {
-      "depth": "flat",
-      "note": "armour only; a flat tyre still drags (FDP11)"
+      "depth": "partial",
+      "note": "armour, and a flat rolls on its insert at a fifth of the drag (FDP11, slice 31)"
     },
     "Phobos_SurveyTruck_UpgradeTree/PhobosSmokeDischargers": {
       "depth": "partial",
@@ -826,8 +826,8 @@
       "note": "the work vehicle's own model (the inventory's work-vehicle family)"
     },
     "Phobos_Tanker_UpgradeTree/PhobosRunFlatTyres": {
-      "depth": "flat",
-      "note": "armour only; a flat tyre still drags (FDP11)"
+      "depth": "partial",
+      "note": "armour, and a flat rolls on its insert at a fifth of the drag (FDP11, slice 31)"
     },
     "Phobos_Tanker_UpgradeTree/PhobosSmokeDischargers": {
       "depth": "partial",
@@ -908,8 +908,8 @@
       "note": "the work vehicle's own model (the inventory's work-vehicle family)"
     },
     "Phobos_Tipper_UpgradeTree/PhobosRunFlatTyres": {
-      "depth": "flat",
-      "note": "armour only; a flat tyre still drags (FDP11)"
+      "depth": "partial",
+      "note": "armour, and a flat rolls on its insert at a fifth of the drag (FDP11, slice 31)"
     },
     "Phobos_Tipper_UpgradeTree/PhobosSmokeDischargers": {
       "depth": "partial",

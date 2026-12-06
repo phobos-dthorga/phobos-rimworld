@@ -27,6 +27,14 @@ tested in game unless an entry says the owner tested it.
   working vehicles chapter is now a front page and seven pages: ore trucks, the bulk tanker, the generator set, trailers, the field
   kitchen, truck armour, and the Osprey and the Spartan. Docs only.
 
+## [0.141.1] - 2026-12-06 - Draft
+
+The run-flat tyres' words. Not yet tested in game (row 1968). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP11).
+
+### Changed
+
+- **Run-flat tyres say they drive flat** (FDP11, slice 31 of the 6 Dec 2026 round): the upgrade's description and explanation on our five trucks say a flat one rolls on its insert, at a fifth of the drag, as D'thorga Framework 0.490.0 now makes it.
+
 ## [0.141.0] - 2026-12-06 - Draft
 
 The Griffon joins the Chinook and Caracal in our tie-in. Not yet tested in game (row 1954). No setting is new. The design is docs/development/aircraft-countermeasures.md (ACM17) and docs/development/transport-helicopters.md.

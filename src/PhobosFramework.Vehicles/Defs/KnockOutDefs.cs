@@ -34,6 +34,10 @@ public class PhobosKnockOutRulesDef : PhobosRulesDef
     public List<string> trackKeySuffixes = new();
     /// <summary>The share of a track's health at or below which it is thrown, and the vehicle cannot move at all.</summary>
     public float trackThrownAtOrBelow = 0f;
+    /// <summary>The upgrade node that fits run-flat tyres (slice 31 of the 6 Dec 2026 round, FDP11): our trucks' trees use this key.</summary>
+    public string runFlatNode = "PhobosRunFlatTyres";
+    /// <summary>How much a flat tyre on a run-flat insert raises the rolling resistance, per share of wheels flat (a plain flat's is 2).</summary>
+    public float runFlatDrag = 0.4f;
 
     // ---- A weapon's pace (step 4: T2, C4) ----
 

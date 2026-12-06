@@ -32,6 +32,11 @@
       <li>Track</li>
     </trackKeySuffixes>
     <trackThrownAtOrBelow>0</trackThrownAtOrBelow>
+    <!-- Slice 31 of the 6 Dec 2026 round (FDP11): run-flat tyres drive flat. A flat tyre (below a fifth of its health) raises the rolling
+         resistance by twice the share of wheels flat; on run-flat inserts by 0.4 times [authored: military inserts are rated to carry a
+         vehicle some 50 km at about 50 km/h on a flat, slower but going]. The node is found by its key in the vehicle's own tree. -->
+    <runFlatNode>PhobosRunFlatTyres</runFlatNode>
+    <runFlatDrag>0.4</runFlatDrag>
 
     <!-- Step 4 (T2, C4): damage and a hurt gunner slow a weapon before it stops. A mount at the stop line gives 0.55 of the weapon's own
          pace (authored), rising in a straight line to full at full health. The gunner's sight paces the aim and their manipulation the

@@ -77,6 +77,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.490.0] - 2026-12-06 - Draft
+
+Run-flat tyres drive on a flat. Not yet tested in game (row 1968). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP11).
+
+### Changed
+
+- **Run-flat tyres drive flat** (FDP11, slice 31 of the 6 Dec 2026 round): a vehicle with the run-flat tyres upgrade rolls on a flat tyre with a fifth of the drag of a plain one, so a truck on all flats rolls at 1.4 times its usual resistance instead of 3: slower, but going. The tow forecast counts it too. Any faction's vehicle, with the drivetrain model on (its default).
+
+### For modders
+
+- **FlatTyreRule**, with tests, and the knock-out rules' runFlatNode and runFlatDrag.
+
 ## [0.489.0] - 2026-12-06 - Draft
 
 A smoke discharger's screen hides from night sights and radar too. Not yet tested in game (row 1967). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP10).

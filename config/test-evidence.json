@@ -154,6 +154,7 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1968": {"parts": {"Both still move": ["vehicles.run-flat-drives"]}},
     "1967": {"parts": {"Once the smoke is up": ["vehicles.smoke-screen-hides"]}},
     "1966": {"parts": {"The pool of light jumps onto the colonist": ["vehicles.searchlight-aimed"]}},
     "1965": {"parts": {"Within a few seconds the patient shows": ["medical.litter-oxygen"]}},

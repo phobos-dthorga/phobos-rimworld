@@ -615,7 +615,15 @@ public sealed class Powertrain
             lastSpeed = intended;
             LastMovingSpeed = measured;
             ReadGround(vehicle, out conditions.RollingResistance, out conditions.Grip);
-            conditions.RollingResistance *= 1 + 2 * comp.RoleShareBelow("Wheels", 0.2f);
+            // Slice 31 of the 6 Dec 2026 round (FDP11): run-flat tyres roll on their inserts with far less drag.
+            float flats = comp.RoleShareBelow("Wheels", FlatTyreRule.FlatBelow);
+            if (flats > 0f)
+            {
+                double drag = RunFlats.DragPerShare(vehicle);
+                conditions.RollingResistance *= FlatTyreRule.RollingFactor(flats, drag);
+                if (drag < FlatTyreRule.FlatDrag && Seen.Wants("vehicles.run-flat-drives", vehicle))
+                    Seen.Note("vehicles.run-flat-drives", vehicle, vehicle.LabelShort, null, new[] { new KeyValuePair<string, double>("flat share", flats) });
+            }
             conditions.Grip *= TreadGrip(conditions.Grip) * WeatherGrip(vehicle);
         }
         else if (caravan != null && caravan.vehiclePather != null && caravan.vehiclePather.MovingNow)
@@ -1012,7 +1020,7 @@ public sealed class Powertrain
     {
         VehiclePawn vehicle = comp.Vehicle;
         ReadGround(vehicle, out double rolling, out double grip);
-        rolling *= 1 + 2 * comp.RoleShareBelow("Wheels", 0.2f);
+        rolling *= FlatTyreRule.RollingFactor(comp.RoleShareBelow("Wheels", FlatTyreRule.FlatBelow), RunFlats.DragPerShare(vehicle));
         grip *= TreadGrip(grip) * WeatherGrip(vehicle);
         // Framework 0.194.0: a driven rear half already on the hitch grips as the vehicle's own weight.
         (double ownKg, double behindKg) = TowRule.DrivenSplit(MassKg(), towedKg, comp.Hitch?.DrivenKilograms ?? 0);
