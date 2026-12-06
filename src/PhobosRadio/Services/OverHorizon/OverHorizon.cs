@@ -172,9 +172,13 @@ public static class OverHorizon
         return patches.Get((receiver.ID, turn, deep, when / GenDate.TicksPerHour), _ =>
         {
             float longitude = Mathf.Atan2(halfway.x, -halfway.z) * Mathf.Rad2Deg, latitude = Mathf.Asin(Mathf.Clamp(halfway.y, -1f, 1f)) * Mathf.Rad2Deg;
-            // Slice 35 of the 6 Dec 2026 round (GAT12): a receiver beside a town hears its noise.
+            // Slice 35 of the 6 Dec 2026 round (GAT12): a receiver beside a town hears its noise. Slice 36 (GAT13): each half with the sea in front gains.
+            float look = receiver.Facing + (turn + 0.5f) * rules.patchDegrees;
+            int seaFronts = (RadarSeaFront.Faces(receiver, look) ? 1 : 0) + (SenderOf(receiver) is { } sender && RadarSeaFront.Faces(sender, look) ? 1 : 0);
+            if (seaFronts > 0 && Seen.Wants("radio.radar-sea-front", null, receiver.LabelCap))
+                Seen.Note("radio.radar-sea-front", null, receiver.LabelCap, seaFronts == 2 ? "both" : "one");
             return OverHorizonRule.Look(table, rules.Figures, HfService.YearFraction(when, longitude), HfService.Ahead(ticksAhead, HfService.SunspotsNow), latitude, patchKm, GenDate.HourFloat(when, longitude),
-                RadarSiteNoise.Residential(receiver));
+                RadarSiteNoise.Residential(receiver), seaFronts);
         });
     }
 

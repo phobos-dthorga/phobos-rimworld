@@ -191,7 +191,7 @@ here, 6 Dec 2026, "for other sessions to follow"). The order is the agent's lean
 | 22 | The marine radar | RMV5 | [radar on the move](radar-on-the-move.md) | 11, and the boats tested in game | never on submarines | Skipped (6 Dec 2026): waits for the boats to be tested in game |
 | 23 to 34 | The fittings' deepenings, one slice each, in their order | FDP3 to FDP14 | [how deep each fitting runs](vehicle-fittings-depth.md) | FDP3 and FDP10 need 1; FDP6 needs 8; FDP7 and FDP8 need 10; FDP14 needs 11 | FDP5 is a tool, not game code | 23 (FDP3): Framework 0.485.0, Radio 0.241.0 (6 Dec 2026), test row 1962; perf recording owed. 24 (FDP4): Radio 0.242.0, test row 1963. 25 (FDP5): phobos-modkit 1.196.0, effects depth, a tool. 26 (FDP6): Framework 0.486.0, test row 1964. 27 (FDP7): Framework 0.487.0, Medical 0.48.0, test row 1965. 28 (FDP8): waits for the card vehicle-weather-kit. 29 (FDP9): Framework 0.488.0, test row 1966. 30 (FDP10): Framework 0.489.0, test row 1967; perf recording owed. 31 (FDP11): Framework 0.490.0, Vehicles 0.141.1, test row 1968. 32 (FDP12): waits for the card snorkel-wading-depth (lean: set aside). 33 (FDP13): Framework 0.491.0, test row 1969. 34 (FDP14): waits for the card transponder-switch (lean: a civil mode) |
 | 35 | An over-the-horizon receiver hears the towns beside it | GAT12 | this record | — | **changes built behaviour: its own commit, tested alone**; new setting (on); outposts stay quiet (the owner) | Radio 0.243.0 (6 Dec 2026), test row 1970: see "GAT12 as built" |
-| 36 | The sea in front of an over-the-horizon array | GAT13 | this record | — | **changes built behaviour: its own commit, tested alone**; only adds | |
+| 36 | The sea in front of an over-the-horizon array | GAT13 | this record | — | **changes built behaviour: its own commit, tested alone**; only adds | Radio 0.244.0 (6 Dec 2026), test row 1971: see "GAT13 as built" |
 
 **Slices 3 to 6 do not depend on one another**: any of them may go first, on the owner's word. GAT4 (the 27 camera jumps) is never a
 slice: each moves when its file is next touched. GAT11 (the kit's picture pieces) is built with the first screen that uses them (slice
@@ -219,3 +219,35 @@ Radio Framework 0.243.0; test row 1970. **Changes built behaviour; not yet teste
 - **Setting, new**: Radio, the radio settings' noise section: **Over-the-horizon receivers hear towns near them**, on.
 - **The owner's first receiver** (PG14, the coast 64 tiles south-west of Amber Anchorage) has no settlement beside it, so nothing changes
   for it.
+
+## GAT13 as built (slice 36, 6 Dec 2026)
+
+Radio Framework 0.244.0; test row 1971. **Changes built behaviour; not yet tested in game.** No setting: it is physics, and it only adds.
+
+- **The sum, done before any figure was written** (`SeaFrontRule`, four tests): for an upright element on the ground, the power toward
+  elevation ψ is |1 + Γv|², Γv the Fresnel coefficient for vertical polarisation over εc = εr − j 60 λ σ. Grounds from ITU-R P.527-6
+  Figure 24 as [our HF record](radio-hf.md) already reads them: sea water εr 70, σ 5 S/m; medium dry ground εr 15, σ 0.001 S/m. The
+  gain is sea minus land, never below 0, so an inland array keeps today's 21 and 32 dBi [A: the agent's reading of "inland figures
+  stand for a real inland array"].
+- **What it comes to, per half** [our arithmetic]:
+
+| Takeoff | 3° | 5° | 8° | 10° | 15° | 20° |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sea | 4.8 dB | 5.3 | 5.6 | 5.7 | 5.8 | 5.8 |
+| Medium dry land | −9.2 dB | −5.7 | −2.9 | −1.7 | +0.2 | +1.3 |
+| **The sea's gain at 10 MHz** | **14.0 dB** | **11.0** | **8.4** | **7.4** | **5.6** | **4.6** |
+
+  Nearly the same from 5 to 25 MHz (within 1 dB). The radar's looks, 500 to 3,000 km, take off at about 48° down to about 4°
+  (`Skywave.TakeoffDegrees`, one hop): per half the sea gives 2.4 dB at 500 km (48°), 3.6 at 1,000 (28°), 5.7 at 1,750 (15°), 8.7 at
+  2,500 (7.5°) and 11.9 at 3,000 (4.3°), so with both halves on the coast a far look gains some 24 dB two ways, a near one some 5 [our
+  arithmetic]. **Large, but it is the physics**: real coastal arrays are put on coasts for this. A
+  two-ray sum over flat, smooth ground [A]: it leaves out the Earth's curve (it matters only below about a degree) and the sea's
+  roughness (small at HF).
+- **Where the sea is** (`RadarSeaFront`): the headings of the ocean tiles beside a site; a look within 45° of one goes out over the
+  sea [A]. **Not `World.CoastDirectionAt`** as the row said [A changed by the agent]: read with the code tool, it picks one ocean side
+  at random by the tile, so a site with sea on two sides would gain on one only. Each half by its own coast: the sender's and the
+  receiver's.
+- **The founding window** says "Sea in front: +N dB" for the quarter chosen, N at 10 MHz half-way out (1,750 km, about 15°: some 6 dB).
+- **The owner's first receiver** (PG14, on the coast 64 tiles south-west of Amber Anchorage): it gains only if its quarter faces the
+  sea; facing home, north-east, inland, it gains nothing, as the record foresaw.
+- **Cost**: a site's neighbours once a day; a few comparisons and one Fresnel sum per band for each look, which run once an hour.

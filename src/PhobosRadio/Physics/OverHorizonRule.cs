@@ -63,9 +63,12 @@ public static class OverHorizonRule
     /// The best band for a patch so far away, with the hour and the latitude of the place half-way there, where the sky is met. A receiver beside a town
     /// (<paramref name="residential"/>, GAT12) hears the town's noise power-summed with the sky's: it counts most where the sky is quiet.
     /// </summary>
+    /// <remarks>An array with the sea in front (<paramref name="seaFronts"/>: 0, 1 or both halves; GAT13) gains <see cref="SeaFrontRule.GainDb"/> for each
+    /// half at the look's takeoff angle.</remarks>
     public static OverHorizonPatch Look(HfTable table, OverHorizonFigures set, double yearFraction, double sunspots, double midLatitude, double km, double localHour,
-        bool residential = false)
+        bool residential = false, int seaFronts = 0)
     {
+        double takeoff = seaFronts > 0 ? Skywave.TakeoffDegrees(km) : 0.0;
         OverHorizonPatch best = OverHorizonPatch.Shut;
         for (int band = 0; band < table.BandsKHz.Count; band++)
         {
@@ -74,7 +77,7 @@ public static class OverHorizonRule
             HfConditions sky = table.Look(band, yearFraction, sunspots, midLatitude, km, localHour);
             if (sky.LossDb is not { } loss || sky.OpenShare < LeastOpenShare) continue;
             double noise = residential ? PowerSumDb(sky.NoiseDbwPerHz, ResidentialNoiseDbwPerHz(kHz / 1000.0)) : sky.NoiseDbwPerHz;
-            double margin = MarginDb(set, kHz / 1000.0, loss, noise);
+            double margin = MarginDb(set, kHz / 1000.0, loss, noise) + (seaFronts > 0 ? seaFronts * SeaFrontRule.GainDb(kHz / 1000.0, takeoff) : 0.0);
             if (margin > best.MarginDb) best = new OverHorizonPatch(margin, kHz);
         }
         return best;

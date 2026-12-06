@@ -62,6 +62,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.244.0] - 2026-12-06 - Draft
+
+The sea in front of an over-the-horizon array. Not yet tested in game (row 1971). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT13).
+
+### Changed
+
+- **The sea in front of an over-the-horizon array** (GAT13, slice 36 of the 6 Dec 2026 round): a sender or receiver on the coast, looking out over the sea, keeps the low waves that dry land swallows, so it sends or hears further: some 2 dB a half for the nearest looks, about 12 for the farthest, by the physics of a wave reflecting off sea water against dry land. Both halves count, each by its own coast. An array facing inland is unchanged. The founding window says "Sea in front" with its figure for the quarter chosen.
+
+### For modders
+
+- **SeaFrontRule**, the Fresnel sum, with tests; **RadarSeaFront**; OverHorizonRule.Look takes how many halves face the sea.
+
 ## [0.243.0] - 2026-12-06 - Draft
 
 An over-the-horizon receiver beside a town hears its noise. Not yet tested in game (row 1970). **New setting**: Over-the-horizon receivers hear towns near them (on). The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT12).

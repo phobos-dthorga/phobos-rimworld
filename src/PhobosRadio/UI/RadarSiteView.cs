@@ -123,6 +123,13 @@ public static class RadarFounding
         // Slice 35 of the 6 Dec 2026 round (GAT12): a receiver says before anything is paid whether a town beside it will be heard.
         if (site.role == RadarSiteRole.Receiver && RadarSiteNoise.On)
             text.Append("\n\n").Append((RadarSiteNoise.TownBeside(caravan.Tile) ? "PhobosRadarSite_FoundTownNoise" : "PhobosRadarSite_FoundQuiet").Translate().Resolve());
+        // Slice 36 (GAT13): the sea in front, for the quarter chosen; the gain at 10 MHz half-way out [A: a figure to show, the sum runs per look].
+        if (RadarSeaFront.Faces(caravan.Tile, facing))
+        {
+            double km = (rules.nearestKm + rules.farthestKm) / 2.0;
+            double gain = Phobos.Radio.Physics.SeaFrontRule.GainDb(10.0, Phobos.Radio.Physics.Skywave.TakeoffDegrees(km));
+            text.Append("\n\n").Append("PhobosRadarSite_FoundSeaFront".Translate(gain.ToString("0").Named("DB")).Resolve());
+        }
         text.Append("\n\n").Append(RadarSites.FoundWarning(caravan.Tile, kind) ?? "PhobosRadarSite_FoundApart".Translate(rules.leastTilesApart.ToString("0.#").Named("LEAST"),
             rules.mostTilesApart.ToString("0.#").Named("MOST")).Resolve());
         Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(text.ToString(), () => RadarSites.Found(caravan, kind, facing)));
