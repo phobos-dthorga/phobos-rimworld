@@ -11,6 +11,11 @@ public enum CarriedRadarKind
     Nose,
     /// <summary>A transport's or helicopter's weather and navigation radar: rain ahead, and aircraft only close.</summary>
     Weather,
+    /// <summary>A big transport's early-warning dome (RMV3, slice 21): aircraft all round and far, looking down past the ground's clutter.</summary>
+    EarlyWarning,
+    /// <summary>A truck's ground surveillance mast (RMV4, slice 21): raised at a halt, it sees aircraft low over the hills and convoys on the
+    /// move.</summary>
+    GroundSurveillance,
 }
 
 /// <summary>
@@ -39,12 +44,21 @@ public class CarriedRadarExtension : DefModExtension
     public float aircraftMetres;
     /// <summary>Whether it shows the rain where it is (a weather radar).</summary>
     public bool showsRain;
+    /// <summary>A mast it raises at a halt, in metres above its mount (slice 21, RMV4). Above 0, it works only with the vehicle at rest, the mast
+    /// up; on the move the mast is folded and it neither sees nor is heard. 0: no mast.</summary>
+    public float mastMetres;
+    /// <summary>Whether it tells a moving echo from the ground's (a pulse-Doppler or moving-target set, slice 21): looking down or at anything
+    /// low costs it no clutter, but a target standing still is lost in the ground's echo.</summary>
+    public bool tellsMoving;
+    /// <summary>Whether it sees convoys and caravans on the move over the world map (slice 21, RMV4: the ground surveillance mast).</summary>
+    public bool seesGround;
 
     public override System.Collections.Generic.IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (megahertz <= 0f || peakWatts <= 0f || bandwidthHz <= 0f) yield return "a carried radar needs a frequency, a peak power and a bandwidth above 0";
         if (sectorDegrees <= 0f || sectorDegrees > 360f) yield return "a carried radar's sector must be above 0 and at most 360 degrees";
+        if (mastMetres < 0f) yield return "a carried radar's mastMetres cannot be below 0";
     }
 }
 
@@ -69,9 +83,16 @@ public static class CarriedRadars
         return null;
     }
 
-    /// <summary>Whether it transmits now: the player's switched on with power, another faction's whenever its part stands.</summary>
+    /// <summary>The look a vehicle shows while its radar's mast is up (slice 21): a fitting picture's state look names it.</summary>
+    public const string MastRaisedLook = "PhobosRadarMastRaised";
+
+    /// <summary>Whether it transmits now: the player's switched on with power, another faction's whenever its part stands; one on a mast only
+    /// with the vehicle at rest, the mast up.</summary>
     public static bool Transmitting(VehiclePawn vehicle) =>
-        Of(vehicle) != null && (vehicle.Faction != Faction.OfPlayer || Feeds.Works(vehicle, Grant));
+        Of(vehicle) is { } radar && (vehicle.Faction != Faction.OfPlayer || Feeds.Works(vehicle, Grant)) && (radar.mastMetres <= 0f || VehicleMotion.AtRest(vehicle));
+
+    /// <summary>Whether its mast is up now (slice 21, RMV4): a radar on a mast, transmitting. Drawn by the mast's raised picture.</summary>
+    public static bool Raised(VehiclePawn vehicle) => Of(vehicle) is { mastMetres: > 0f } && Transmitting(vehicle);
 
     /// <summary>Whether it carries a radar that does not transmit now: on standby, without power, or its part down.</summary>
     public static bool OnStandby(VehiclePawn vehicle) => Of(vehicle) != null && !Transmitting(vehicle);
@@ -79,8 +100,11 @@ public static class CarriedRadars
     /// <summary>Why it does not transmit, in the player's words, or null when it does.</summary>
     public static string? WhyNot(VehiclePawn vehicle) =>
         Transmitting(vehicle) ? null : VehicleDevices.WhyNot(vehicle, Grant, "PhobosCarriedRadar_What".Translate().Resolve())
-            ?? "PhobosCarriedRadar_Standby".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
+            ?? (Of(vehicle) is { mastMetres: > 0f } && Feeds.Works(vehicle, Grant)
+                ? "PhobosCarriedRadar_MastDown".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve()
+                : "PhobosCarriedRadar_Standby".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve());
 
-    /// <summary>Where its antenna is now.</summary>
-    public static DevicePlace Place(VehiclePawn vehicle, CarriedRadarExtension radar) => VehicleDevices.PlaceOf(vehicle, radar.mountMetres);
+    /// <summary>Where its antenna is now: on its mount, or at the top of its mast while that is up.</summary>
+    public static DevicePlace Place(VehiclePawn vehicle, CarriedRadarExtension radar) =>
+        VehicleDevices.PlaceOf(vehicle, radar.mountMetres + (radar.mastMetres > 0f && Raised(vehicle) ? radar.mastMetres : 0f));
 }

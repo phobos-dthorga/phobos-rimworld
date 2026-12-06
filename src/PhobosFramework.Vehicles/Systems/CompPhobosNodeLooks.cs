@@ -77,6 +77,10 @@ public class CompProperties_PhobosNodeLooks : VehicleCompProperties
 
     /// <summary>Whether any look is shown by a fitting, so the comp watches the fittings.</summary>
     public bool WatchesFittings => slots.Any(s => s.looks.Any(l => l.fitting != null || l.when != null));
+
+    /// <summary>Whether any look is shown by a state of a fitting's own (Framework 0.494.0: a radar mast raised at a halt), so the comp asks the
+    /// states on the rare tick as well.</summary>
+    public bool WatchesFittingStates => slots.Any(s => s.ofFitting && s.looks.Any(l => l.when != null));
 }
 
 /// <summary>
@@ -91,6 +95,8 @@ public class CompPhobosNodeLooks : VehicleComp
     bool registered;
     /// <summary>The fittings' change count when the pictures were last set; -1 to set them again. Never saved.</summary>
     int fittingsVersion = -1;
+    /// <summary>Which fittings' state looks were shown when the pictures were last set, one bit each in slot order. Never saved.</summary>
+    long statesShown;
     /// <summary>The pictures shown now that follow a turret, set again at each refresh (Framework 0.296.0). Never saved.</summary>
     readonly List<(NodeLookSlot slot, GraphicOverlay overlay)> following = new();
 
@@ -118,7 +124,26 @@ public class CompPhobosNodeLooks : VehicleComp
         base.CompTickRare();
         if (!Props.WatchesFittings) return;
         int version = Systems?.Fittings.Version ?? -1;
-        if (version != fittingsVersion) Refresh();
+        if (version != fittingsVersion || (Props.WatchesFittingStates && Vehicle.Spawned && FittingStates() != statesShown)) Refresh();
+    }
+
+    /// <summary>The fittings' state looks shown now, one bit each (Framework 0.494.0): a few comp lookups on the rare tick, only on a design whose
+    /// fittings have a state look.</summary>
+    long FittingStates()
+    {
+        long bits = 0;
+        int bit = 0;
+        foreach (NodeLookSlot slot in Props.slots)
+        {
+            if (!slot.ofFitting) continue;
+            foreach (NodeLook look in slot.looks)
+            {
+                if (look.when == null) continue;
+                if (bit < 64 && StateShown(look.when)) bits |= 1L << bit;
+                bit++;
+            }
+        }
+        return bits;
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -157,6 +182,7 @@ public class CompPhobosNodeLooks : VehicleComp
         if (renderer == null) return;
         VehicleFittings? fittings = Systems?.Fittings;
         fittingsVersion = fittings?.Version ?? -1;
+        if (Props.WatchesFittingStates) statesShown = FittingStates();
         following.Clear();
         foreach (NodeLookSlot slot in Props.slots)
         {
@@ -169,6 +195,9 @@ public class CompPhobosNodeLooks : VehicleComp
             GraphicOverlay overlay = GraphicOverlay.Create(look, Vehicle);
             renderer.AddOverlay(key, overlay);
             if (slot.ofFitting && Seen.Wants("vehicles.fitting-picture", Vehicle, slot.key)) Seen.Note("vehicles.fitting-picture", Vehicle, Vehicle.LabelShort, slot.key);
+            // A fitting's picture for a state of it, shown (Framework 0.494.0, row 1975): the radar mast up at a halt.
+            if (slot.ofFitting && slot.looks[chosen].when is { } state && Seen.Wants("vehicles.fitting-state-look", Vehicle, state))
+                Seen.Note("vehicles.fitting-state-look", Vehicle, Vehicle.LabelShort, state);
             if (slot.followsTurrets.Count == 0) continue;
             following.Add((slot, overlay));
             // A picture that turns with a turret, shown (Framework 0.296.0, row 536): the gun shield.

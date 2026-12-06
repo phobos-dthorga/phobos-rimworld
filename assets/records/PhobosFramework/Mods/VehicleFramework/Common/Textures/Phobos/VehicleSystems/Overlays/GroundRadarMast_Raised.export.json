@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Overlays/GroundRadarMast_Raised.png",
+  "source": "ground-radar-mast-raised-2.png",
+  "source_sha256": "21e9311fc599d1f0f96c70e8916a39de59d89ef3d95374cda3d171d79048757a",
+  "target_sha256": "175551aefeba53aae7d5170351cb2fd439241c9abe24c7656f97fa4d584cc941",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-06T16:10:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

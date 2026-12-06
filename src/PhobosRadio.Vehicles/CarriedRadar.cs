@@ -53,6 +53,10 @@ public static class CarriedRadarPictures
     /// <summary>The size of the fighter a scope's scale is set by, in m², and its height, in metres (as the colony scope's).</summary>
     const double FighterSquareMetres = 5.0, FighterMetres = 3000.0;
 
+    /// <summary>What a convoy or caravan on the move is to a ground surveillance radar (slice 21, RMV4) [authored]: its echo in m², a convoy of
+    /// vehicles about a truck's, people and animals on foot about a few people's; and its height, in metres, for the horizon.</summary>
+    const double ConvoySquareMetres = 10.0, OnFootSquareMetres = 2.0, GroundTargetMetres = 2.5;
+
     static readonly Dictionary<VehiclePawn, CarriedRadarPicture> pictures = new();
     static readonly PerGame game = new(() => pictures.Clear());
 
@@ -117,17 +121,62 @@ public static class CarriedRadarPictures
                 Tile = target.Tile,
             });
         }
+        if (radar.seesGround) Ground(vehicle, radar, picture, place, here, peak, floor, rain, now, rules);
         if (picture.firstSeen.Count > 256) picture.firstSeen.Clear();
         if (picture.Contacts.Count > 0 && Seen.Wants("radio.carried-radar-contact", vehicle, radar.kind.ToString()))
             Seen.Note("radio.carried-radar-contact", vehicle, picture.Contacts.Count + " in sight, " + place.heightMetres.ToString("0") + " m up", radar.kind.ToString());
+    }
+
+    /// <summary>
+    /// Convoys and caravans on the move within its reach over the world map (slice 21, RMV4: the ground surveillance mast). Each is a target on the
+    /// ground at its tile's centre, a world tile apart counting <c>radarMetresPerWorldTile</c>, by the same sum as an aircraft. It tells a moving
+    /// echo from the ground's, so one standing still is lost in the clutter and is not shown [A]. Higher ground under the radar than under the
+    /// target adds to its height for the horizon, so a mast on a hill looks into the next valley; high ground between still hides.
+    /// <para>Cost: only while its scope is open and it transmits; a pass over the world's caravans, a distance each, the sum for the near ones.</para>
+    /// </summary>
+    static void Ground(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, DevicePlace place, Vector3 here, double peak,
+        double floor, double rain, int now, RadioRulesDef rules)
+    {
+        Caravan? own = vehicle.GetVehicleCaravan();
+        float radarGround = TileAir.ElevationMetres(place.tile);
+        foreach (Caravan caravan in Find.WorldObjects.Caravans)
+        {
+            if (caravan == own || !caravan.Tile.Valid || !WorldPlaces.SameLayer(place.tile, caravan.Tile) || !VehicleMotion.Moving(caravan)) continue;
+            float tiles = place.tile == caravan.Tile ? 0f : Find.WorldGrid.ApproxDistanceInTiles(place.tile, caravan.Tile);
+            double metres = tiles * rules.radarMetresPerWorldTile;
+            double size = caravan is VehicleCaravan ? ConvoySquareMetres : OnFootSquareMetres;
+            double above = place.heightMetres + System.Math.Max(0.0, radarGround - TileAir.ElevationMetres(caravan.Tile));
+            if (metres > Reach(radar, peak, floor, size, GroundTargetMetres, above, rain, rules)) continue;
+            if (metres > 0.0 && MapComponent_PhobosRadar.Shadowed(place.tile, caravan.Tile, place.heightMetres, GroundTargetMetres, metres, rules)) continue;
+            Vector3 at = Find.WorldGrid.GetTileCenter(caravan.Tile);
+            float bearing = place.tile == caravan.Tile ? 0f : RadarPlaces.From(here, at).Bearing;
+            if (!picture.firstSeen.ContainsKey(caravan)) picture.firstSeen[caravan] = now;
+            RadarIdentity identity = MapComponent_PhobosRadar.Identify(caravan.Faction, caravan.Faction == Faction.OfPlayer, now - picture.firstSeen[caravan], null, rules);
+            picture.Contacts.Add(new RadarContact
+            {
+                Key = caravan,
+                Kind = RadarContactKind.Ground,
+                Identity = identity,
+                Label = identity == RadarIdentity.Unknown ? "PhobosCarriedRadar_UnknownGround".Translate().Resolve() : caravan.LabelCap,
+                Faction = caravan.Faction,
+                BearingDegrees = bearing,
+                RangeMetres = metres,
+                Ordinary = caravan.Faction == Faction.OfPlayer,
+                At = at,
+                HeightMetres = 0.0,
+                Tile = caravan.Tile,
+            });
+            if (Seen.Wants("radio.carried-radar-ground", vehicle))
+                Seen.Note("radio.carried-radar-ground", vehicle, caravan.LabelCap + ", " + (metres / 1000.0).ToString("0") + " km, mast " + place.heightMetres.ToString("0") + " m up");
+        }
     }
 
     /// <summary>How far it sees a target of this size at this height, in metres: the sum, clutter, rain, the horizon and its own limit.</summary>
     static double Reach(CarriedRadarExtension radar, double peakDbm, double floorDbm, double squareMetres, double targetMetres, double radarMetres,
         double rainMmPerHour, RadioRulesDef rules)
     {
-        // Looking down on it, or at anything low, its echo is among the ground's.
-        bool clutter = targetMetres < radarMetres || targetMetres < rules.radarClutterMetres;
+        // Looking down on it, or at anything low, its echo is among the ground's, unless the set tells a moving echo from it.
+        bool clutter = !radar.tellsMoving && (targetMetres < radarMetres || targetMetres < rules.radarClutterMetres);
         double needed = RadarRule.FluctuatingTargetSnrDb + (clutter ? rules.radarClutterDb : 0.0);
         double clear = RadarRule.DetectionRangeMetres(peakDbm, radar.gainDbi, radar.megahertz, squareMetres, floorDbm, needed);
         double wet = RadarRule.RangeInRainMetres(clear, radar.megahertz, rainMmPerHour, rules.radarRainCellKm * 1000.0);
@@ -261,18 +310,25 @@ public static class CarriedRadarButtons
     }
 }
 
-/// <summary>The comp that gives a vehicle the scope's button (added at start-up to every aircraft with our systems).</summary>
+/// <summary>The comp that gives a vehicle the scope's button (added at start-up to every aircraft and land vehicle with our systems; since Radio
+/// 0.246.0 land vehicles too, for the ground surveillance mast, and on a convoy on the world map).</summary>
 public class CompProperties_PhobosCarriedRadar : CompProperties
 {
     public CompProperties_PhobosCarriedRadar() => compClass = typeof(CompPhobosCarriedRadar);
 }
 
-public class CompPhobosCarriedRadar : ThingComp
+public class CompPhobosCarriedRadar : VehicleComp
 {
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
-        if (parent is not VehiclePawn vehicle) yield break;
-        foreach (Gizmo gizmo in CarriedRadarButtons.For(vehicle)) yield return gizmo;
+        foreach (Gizmo gizmo in CarriedRadarButtons.For(Vehicle)) yield return gizmo;
+    }
+
+    /// <summary>In a convoy on the world map (Radio 0.246.0): the ground surveillance mast is raised at a halt there too.</summary>
+    public override IEnumerable<Gizmo> CompCaravanGizmos()
+    {
+        foreach (Gizmo gizmo in base.CompCaravanGizmos()) yield return gizmo;
+        foreach (Gizmo gizmo in CarriedRadarButtons.For(Vehicle)) yield return gizmo;
     }
 }

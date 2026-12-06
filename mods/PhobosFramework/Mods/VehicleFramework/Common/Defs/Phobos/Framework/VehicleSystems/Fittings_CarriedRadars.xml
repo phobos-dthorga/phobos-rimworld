@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The early-warning dome and the ground surveillance mast (slice 21 of the 6 Dec 2026 round; RMV3 and RMV4 in
+    docs/development/radar-on-the-move.md; Framework 0.494.0, Radio Framework 0.246.0). Two more carried radars beside the nose and weather
+    radars of Fittings_AvionicsKits.xml, each made at the parts bench as a part (an item that lies in stockpiles), fitted from it and given
+    back when taken off, as the camp's kits are. Their pictures are the owner's picks of 6 Dec 2026 (paid, the card "Buy them, up to
+    US$2.10"); each texture's record says how it was made.
+
+    Every figure is authored [A], for the owner to revise, sized against the colony's three radars (gap-filler: X band, 25 kW, 28 dBi; air
+    search: S band, 100 kW, 33 dBi; long range: L band, 1 MW, 38 dBi; mods/PhobosRadioFramework/Radar/Defs/Radar.xml). Both tell a moving
+    echo from the ground's (tellsMoving), as real early-warning and ground surveillance radars do, so looking down costs them no clutter but a
+    target standing still is lost. Not yet tested in game (test row 1975).
+  -->
+
+  <!-- ===== The parts ===== -->
+
+  <ThingDef ParentName="PhobosCampKitBase">
+    <!-- A rotodome with its turntable and struts, crated: 1,500 kg [authored; a big transport's dome is several tonnes, a light one under
+         one]. -->
+    <defName>PhobosVehicleSystems_EarlyWarningDomeKit</defName>
+    <label>early-warning dome</label>
+    <description>A flat, round radar dome on its turntable and struts, strapped to a cradle. Fitted on the back of a big transport aircraft, it turns slowly in flight and sees other aircraft all round and far off, looking down past the clutter of the ground.</description>
+    <graphicData>
+      <texPath>Phobos/VehicleSystems/Things/EarlyWarningDome</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>1500</Mass>
+      <WorkToMake>24000</WorkToMake>
+      <MarketValue>4200</MarketValue>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <Plasteel>40</Plasteel>
+      <ComponentIndustrial>14</ComponentIndustrial>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosCampKitBase">
+    <!-- A telescopic mast with the radar head on top, folded: 220 kg [authored]. -->
+    <defName>PhobosVehicleSystems_GroundRadarMastKit</defName>
+    <label>ground surveillance mast</label>
+    <description>A telescopic mast folded beside its radar head. Fitted to a truck, it is raised whenever the truck halts with the radar switched on, and from the top it sees aircraft low over the hills and convoys moving on the roads.</description>
+    <graphicData>
+      <texPath>Phobos/VehicleSystems/Things/GroundRadarMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>220</Mass>
+      <WorkToMake>12000</WorkToMake>
+      <MarketValue>1600</MarketValue>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ===== The fittings ===== -->
+
+  <!-- RMV3: on the radar mount, so one carried radar to an aircraft; only on aircraft of 16 t empty and more (the C-17 and the C-27J of the
+       owner's list; not the Osprey), as real ones are transport and airliner conversions. S band, 200 kW peak, 34 dBi, all round [authored]:
+       between the colony's air search and long range radars, its height its gift. 120 A of the aircraft's supply while on [authored]. -->
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_EarlyWarningDome</defName>
+    <iconPath>Phobos/VehicleSystems/Things/EarlyWarningDome</iconPath>
+    <label>early-warning dome</label>
+    <description>A radar under a flat, turning dome on struts above the fuselage, for big transports only. Switched on, it sees aircraft all round and far, from the aircraft's own height, over the hills that hide them from a radar on the ground, and it looks down without losing them in the ground's echo; a target standing still is lost. It takes the radar mount, so the aircraft carries no other radar. Switched on, it transmits: it draws a great deal of power, wears its part, and other factions' stations can hear it.</description>
+    <roles><li>RadarMount</li></roles>
+    <kinds><li>Aircraft</li></kinds>
+    <minKilograms>16000</minKilograms>
+    <materials><PhobosVehicleSystems_EarlyWarningDomeKit>1</PhobosVehicleSystems_EarlyWarningDomeKit><Steel>20</Steel></materials>
+    <givesBack><PhobosVehicleSystems_EarlyWarningDomeKit>1</PhobosVehicleSystems_EarlyWarningDomeKit></givesBack>
+    <kilograms>1500</kilograms>
+    <work>8000</work>
+    <minSkill>9</minSkill>
+    <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+    <grants><li>CarriedRadar</li></grants>
+    <feed>
+      <load>kitEarlyWarningDome</load>
+    </feed>
+    <loads>
+      <li>
+        <name>kitEarlyWarningDome</name>
+        <label>early-warning dome</label>
+        <description>The dome's radar, its turntable and its consoles. Switched on, it transmits and can be heard; on standby it is silent and sees nothing.</description>
+        <amps>120</amps>
+        <toggle>true</toggle>
+        <defaultOn>false</defaultOn>
+        <shedOrder>3</shedOrder>
+        <wearRole>RadarMount</wearRole>
+        <wearSharePerHour>0.003</wearSharePerHour>
+      </li>
+    </loads>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.CarriedRadarExtension">
+        <kind>EarlyWarning</kind>
+        <megahertz>3100</megahertz>
+        <peakWatts>200000</peakWatts>
+        <gainDbi>34</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>3</noiseFigureDb>
+        <sectorDegrees>360</sectorDegrees>
+        <mountMetres>4</mountMetres>
+        <tellsMoving>true</tellsMoving>
+      </li>
+      <!-- Drawn over the rear fuselage, ahead of the tail, the size a real rotodome is beside each airframe [authored, to revise once seen in
+           game]: about 9 m across on the C-17 (7 cells), smaller on the C-27J. -->
+      <li Class="Phobos.VehicleSystems.PhobosFittingPictureExtension">
+        <look>
+          <graphicData>
+            <texPath>Phobos/VehicleSystems/Overlays/EarlyWarningDome</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(7, 7)</drawSize>
+            <shaderType>Cutout</shaderType>
+            <layer>4</layer>
+          </graphicData>
+        </look>
+        <places>
+          <li><at>(0, -6)</at><vehicles><li>C17_Globemaster</li></vehicles></li>
+          <li><at>(0, -4)</at><scale>0.7</scale><vehicles><li>Phobos_C27J</li></vehicles></li>
+        </places>
+      </li>
+    </modExtensions>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+
+  <!-- RMV4: on the radar mast mount every land vehicle of 3 t and more has (Loadouts_Default.xml and the others beside it). X band, 2 kW
+       peak, 32 dBi, all round, on a 15 m mast [authored]: real ground surveillance masts stand 10 to 15 m. It works only at a halt, the mast
+       up. Its picture is the mast folded along the truck, and the radar head at the mast's top while it is up. 25 A while on [authored]. -->
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_GroundRadarMast</defName>
+    <iconPath>Phobos/VehicleSystems/Things/GroundRadarMast</iconPath>
+    <label>ground surveillance mast</label>
+    <description>A radar on a telescopic mast, folded along the truck. Whenever the truck halts with the radar switched on, the mast goes up, and from 15 m it sees aircraft low over the hills and convoys and caravans moving over the land around, which no other radar sees; one standing still is lost in the ground's echo. On the move the mast folds down and it sees nothing. Switched on and up, it transmits: it draws power, wears its part, and other factions' stations can hear it.</description>
+    <roles><li>RadarMastMount</li></roles>
+    <minKilograms>3000</minKilograms>
+    <materials><PhobosVehicleSystems_GroundRadarMastKit>1</PhobosVehicleSystems_GroundRadarMastKit><Steel>10</Steel></materials>
+    <givesBack><PhobosVehicleSystems_GroundRadarMastKit>1</PhobosVehicleSystems_GroundRadarMastKit></givesBack>
+    <kilograms>220</kilograms>
+    <work>4000</work>
+    <minSkill>7</minSkill>
+    <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+    <grants><li>CarriedRadar</li></grants>
+    <feed>
+      <load>kitGroundRadarMast</load>
+    </feed>
+    <loads>
+      <li>
+        <name>kitGroundRadarMast</name>
+        <label>ground surveillance radar</label>
+        <description>The mast's radar, its mast motor and its display. Switched on, it raises the mast at a halt, transmits and can be heard; on standby it is silent and sees nothing.</description>
+        <amps>25</amps>
+        <toggle>true</toggle>
+        <defaultOn>false</defaultOn>
+        <shedOrder>3</shedOrder>
+        <wearRole>RadarMastMount</wearRole>
+        <wearSharePerHour>0.002</wearSharePerHour>
+      </li>
+    </loads>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.CarriedRadarExtension">
+        <kind>GroundSurveillance</kind>
+        <megahertz>9500</megahertz>
+        <peakWatts>2000</peakWatts>
+        <gainDbi>32</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>4</noiseFigureDb>
+        <sectorDegrees>360</sectorDegrees>
+        <mountMetres>3</mountMetres>
+        <mastMetres>15</mastMetres>
+        <tellsMoving>true</tellsMoving>
+        <seesGround>true</seesGround>
+      </li>
+      <!-- Folded along the truck's middle line, where the Framework puts a fitting's picture on a vehicle nobody placed it on; the radar head
+           alone while the mast is up, seen from above at its top. Turned with the truck, so one picture serves every facing. -->
+      <li Class="Phobos.VehicleSystems.PhobosFittingPictureExtension">
+        <look>
+          <graphicData>
+            <texPath>Phobos/VehicleSystems/Overlays/GroundRadarMast_Lowered</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(2, 3)</drawSize>
+            <shaderType>Cutout</shaderType>
+            <layer>4</layer>
+          </graphicData>
+        </look>
+        <states>
+          <li>
+            <when>PhobosRadarMastRaised</when>
+            <look>
+              <graphicData>
+                <texPath>Phobos/VehicleSystems/Overlays/GroundRadarMast_Raised</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(1.6, 1.6)</drawSize>
+                <shaderType>Transparent</shaderType>
+                <layer>5</layer>
+              </graphicData>
+            </look>
+          </li>
+        </states>
+      </li>
+    </modExtensions>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+</Defs>

@@ -20,6 +20,8 @@ public enum RadarContactKind
     Missile,
     Shell,
     Falling,
+    /// <summary>A convoy or caravan moving over the ground (Radio 0.246.0): seen by a carried ground surveillance radar.</summary>
+    Ground,
 }
 
 /// <summary>

@@ -82,6 +82,20 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.494.0] - 2026-12-06 - Draft
+
+The early-warning dome and the ground surveillance mast, with the owner's picks of their pictures. Not yet tested in game (row 1975). No setting is new. The design is docs/development/radar-on-the-move.md (RMV3, RMV4).
+
+### Added
+
+- **The early-warning dome** (RMV3, slice 21 of the 6 Dec 2026 round): a turning radar dome over the fuselage of a big transport (16 t empty and more: the C-17 and the C-27J), on the radar bay instead of the nose or weather radar. Switched on, it sees aircraft all round and far, and looks down without losing them in the ground's echo; something standing still is lost. It draws 120 A and wears its mount. Made as a part at the parts bench and fitted from it.
+- **The ground surveillance mast** (RMV4): a radar on a 15 m mast for land vehicles of 3 t and more, on a new radar mast mount every land vehicle has. Switched on, the mast goes up whenever the vehicle halts and folds when it drives; up, it sees aircraft low over the hills and, with the Radio Framework, convoys and caravans moving over the land around. Its picture is the mast folded along the roof, or the radar head from above while it is up.
+
+### For modders
+
+- **A fitting's picture can change with a state of the fitting** (PhobosFittingPictureExtension.states, each a when and a look), and be drawn larger or smaller on chosen vehicles (FittingPicturePlace.scale).
+- **CarriedRadarExtension** gains mastMetres (works only at rest, the mast up), tellsMoving and seesGround, and two kinds, EarlyWarning and GroundSurveillance. CarriedRadars.Raised and MastRaisedLook are new.
+
 ## [0.493.0] - 2026-12-06 - Draft
 
 The snorkel's wading depth. Not yet tested in game (row 1974). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP12).

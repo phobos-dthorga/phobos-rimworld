@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Things/EarlyWarningDome.png",
+  "source": "assets/phobos-framework/generated/early-warning-dome-item/early-warning-dome-item-1.png",
+  "source_sha256": "873298a0170e9c42f712981ad855f5c4fbab440d26fa5cbdd51f3fbb34c59b22",
+  "target_sha256": "4d74d15d47a9e1c931a9d39c318abc8b0d99a2a356e71eb435d70741927362df",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "873298a0170e9c42f712981ad855f5c4fbab440d26fa5cbdd51f3fbb34c59b22",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-06T16:09:22",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

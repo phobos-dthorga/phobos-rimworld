@@ -56,13 +56,14 @@ guide](README.md).
 | **Night sight** | Aims at night as by day |
 | **Radar** | Gives back half of what rain, fog and snow take from the aim, **while switched on**; finds aircraft ahead on its own scope |
 | **Weather radar** | Instead of the radar: shows the rain where the aircraft is, and aircraft within 15 km. No help with aim |
+| **Early-warning dome** (big transports only: the C-17 and the C-27J) | Instead of the radar: a turning dome over the fuselage that sees aircraft all round and far, looking down past the ground's echo; a target standing still is lost. Made at the parts bench, fitted from its part. Draws a great deal of power. No help with aim |
 
 **An aircraft's own radar** (with the Radio Framework, for its scope):
 
 - **It starts on standby.** Switch it on with its load's switch. **On standby it sees nothing**, and the radar's help with aim goes too.
 - **Running costs**: it draws its power (the battery with the engines off), and slowly wears its mount.
 - **Radar scope** (on the aircraft, and on its flight on the world map) shows what it sees from where it is: a sector ahead for the radar,
-  close round for the weather radar. Click a blip or a row to go there.
+  close round for the weather radar, all round and far for the early-warning dome. Click a blip or a row to go there.
 - **Other factions can hear it.** With **Enemy air defences fire at your aircraft** on, an enemy radar site that hears it gets its
   faction's missiles ready for that aircraft for 6 hours, and a message says so. **Put it on standby to stay quiet** (setting **Other
   factions hear our carried radars**, on).

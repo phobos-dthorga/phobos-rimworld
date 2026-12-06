@@ -220,6 +220,9 @@
   <PhobosCarriedRadar_ScopeTitle>{VEHICLE}'s radar</PhobosCarriedRadar_ScopeTitle>
   <PhobosCarriedRadar_KindNose>Nose radar</PhobosCarriedRadar_KindNose>
   <PhobosCarriedRadar_KindWeather>Weather radar</PhobosCarriedRadar_KindWeather>
+  <PhobosCarriedRadar_KindEarlyWarning>Early-warning radar</PhobosCarriedRadar_KindEarlyWarning>
+  <PhobosCarriedRadar_KindGroundSurveillance>Ground surveillance radar</PhobosCarriedRadar_KindGroundSurveillance>
+  <PhobosCarriedRadar_UnknownGround>Something moving on the ground</PhobosCarriedRadar_UnknownGround>
   <PhobosCarriedRadar_Transmitting>{KIND}, transmitting from {HEIGHT} up. Other factions' radar sites may hear it.</PhobosCarriedRadar_Transmitting>
   <PhobosCarriedRadar_Rain>Rain here: {MM} mm an hour.</PhobosCarriedRadar_Rain>
   <PhobosCarriedRadar_NoRain>No rain here.</PhobosCarriedRadar_NoRain>

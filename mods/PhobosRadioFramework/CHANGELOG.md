@@ -62,6 +62,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.246.0] - 2026-12-06 - Draft
+
+What the early-warning dome and the ground surveillance mast see. Not yet tested in game (row 1975). No setting is new. The design is docs/development/radar-on-the-move.md (RMV3, RMV4).
+
+### Added
+
+- **A vehicle's own radar scope shows the early-warning dome and the ground surveillance mast** (slice 21 of the 6 Dec 2026 round), both D'thorga Framework's: the dome sees aircraft far and all round; the mast, at a halt, sees convoys and caravans moving over the land within its horizon, more from a hill. Something on the ground standing still is lost in the ground's echo.
+- **The Radar scope button is on land vehicles too**, and on a vehicle convoy on the world map, for the mast.
+
+### For modders
+
+- RadarContactKind.Ground, appended last; CompPhobosCarriedRadar is a VehicleComp now.
+
 ## [0.245.0] - 2026-12-06 - Draft
 
 What a transponder answering everyone tells a radar. Not yet tested in game (row 1973). No setting is new. Needs D'thorga Framework 0.492.0. The design is docs/development/vehicle-fittings-depth.md (FDP14).

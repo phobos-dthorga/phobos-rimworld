@@ -3,9 +3,9 @@
 **Status (6 Dec 2026):** **part B is built** (RMV10 to RMV15, Radio Framework 0.234.0 and Framework 0.478.0, on the owner's go of 6 Dec 2026 for
 the whole research round): not yet tested in game, test row 1951; **a `perf.py` recording before and after is owed** (the owner was
 asleep). **Part A's RMV1, RMV2 and RMV6 to RMV9 are built** (Framework 0.481.0, Radio Framework 0.236.0, slice 11): not yet tested in
-game, test row 1956; perf recording owed, before and after; what each row left owed is in its row. **RMV3 and RMV4 (slice 21) wait for their
-paid art**: made on the owner's card of 6 Dec 2026 ("Buy them, up to US$2.10") and waiting for the owner's picks; see "The art slice 21
-needs" below. RMV5 waits for the boats to be tested in game. Both parts lean on
+game, test row 1956; perf recording owed, before and after; what each row left owed is in its row. **RMV3 and RMV4 are built too** (slice 21,
+Framework 0.494.0, Radio Framework 0.246.0, with the owner's picks of 6 Dec 2026): not yet tested in game, test row 1975; see "RMV3 and RMV4
+as built" below. RMV5 waits for the boats to be tested in game. Both parts lean on
 [three frameworks to gather](frameworks-to-gather-2026-12-06.md) (the world map kit, one emitter model, devices on vehicles).
 
 The owner, 6 Dec 2026 [O]:
@@ -68,8 +68,8 @@ is found, sized against the colony's three radars (gap-filler: X band 9,400 MHz,
 | --- | --- | --- | --- | --- |
 | RMV1 | **Nose radar** | Fighters and attack jets that have one (the Harrier's; not the A-10 or Su-25, which have none in life) | Aircraft in a forward sector (about 120 degrees), out to well short of a gap-filler | Keeps today's aim help. On the world map, it finds aircraft ahead **Built (slice 11): the existing nose radar fitting carries a `CarriedRadarExtension` (9,700 MHz, 3 kW, 30 dBi, 120 degrees [authored]) and keeps its aim help, now only while switched on. Still offered on any aircraft, as before: limiting it to fighters is left to the owner.** |
 | RMV2 | **Weather and navigation radar** | Transports and helicopters | Rain ahead (the radar's rain model, RD4) and high ground; aircraft only close | Lets a flight see a storm cell and go round it; the Osprey's terrain-following radar becomes this kind made real (RMV9) **Built (slice 11): `PhobosFitting_WeatherRadar` on the same mount (one or the other), 9,375 MHz, 5 kW, 28 dBi, aircraft within 15 km [authored], the rain where it is (on a map; over the world map it cannot tell [A]). Owed: high ground ahead, and the Osprey's terrain radar made this kind (it is an upgrade node, not a fitting).** |
-| RMV3 | **Airborne early warning** | Big transports, as a refit (a dome on the back): real aircraft of the kind are transport and airliner conversions, such as the E-3 on a Boeing 707 and the Erieye on Embraer jets [S, general knowledge, not re-checked this session] | All around, far: the best radar a player can fly | Height is its gift: at cruise height it sees over the terrain shadow that blinds a ground radar. Pairs with the flying relay's "hold station" order (EW7 in [electronic warfare](electronic-warfare.md)) for patrols |
-| RMV4 | **Ground surveillance mast** | Trucks (a mast raised when deployed, like the generator set's) | Aircraft low over the hills around it, and **moving things on the ground**: caravans and vehicle convoys on the world map, which no radar of ours sees today | A forward picket for an outpost or a camp |
+| RMV3 | **Airborne early warning** | Big transports, as a refit (a dome on the back): real aircraft of the kind are transport and airliner conversions, such as the E-3 on a Boeing 707 and the Erieye on Embraer jets [S, general knowledge, not re-checked this session] | All around, far: the best radar a player can fly | Height is its gift: at cruise height it sees over the terrain shadow that blinds a ground radar. Pairs with the flying relay's "hold station" order (EW7 in [electronic warfare](electronic-warfare.md)) for patrols **Built (slice 21): see "RMV3 and RMV4 as built".** |
+| RMV4 | **Ground surveillance mast** | Trucks (a mast raised when deployed, like the generator set's) | Aircraft low over the hills around it, and **moving things on the ground**: caravans and vehicle convoys on the world map, which no radar of ours sees today | A forward picket for an outpost or a camp **Built (slice 21): see "RMV3 and RMV4 as built".** |
 | RMV5 | **Marine radar** | Surface boats (RD30; never submarines, which stay on the back burner) | Other vessels and the coast; aircraft low | X band in life [S, RD30's own sourcing] |
 
 ### How it works
@@ -163,7 +163,40 @@ thin-lined and bare beside our art, so the rest took our line transformer as a s
 each, US$0.54** against US$2.10: **two fewer than the list**, since the mast's facing across the truck is its facing along it turned a
 quarter, a free derivation. Each is offered on the Picks page **The raised mast's shadow came through the cutout as a solid pale slab**: when its pick is applied, a script
 strips the slab and lays a see-through dark shadow under the head (free, by script, not another paid try), so the pick is by the head.
-Not yet picked.
+**Picked on 6 Dec 2026**: the dome's try 2, the mast lowered try 1, raised try 2 (the owner: "There seems to be unexpected whiteness in this?
+Otherwise, it's fine": the slab, stripped as planned), and try 1 of both parts. Shipped with `scripts/art/ship_picks.py`; the raised head's
+record says how its shadow was made.
+
+## RMV3 and RMV4 as built (slice 21, 6 Dec 2026)
+
+Framework 0.494.0 and Radio Framework 0.246.0; test row 1975. **Not yet tested in game.** No setting is new: both are heard by other factions
+under the existing "Other factions hear our carried radars". Every figure is [A], for the owner to revise; the file is
+`Fittings_CarriedRadars.xml`.
+
+| | Early-warning dome (RMV3) | Ground surveillance mast (RMV4) |
+| --- | --- | --- |
+| **Goes on** | The radar bay, so one radar to an aircraft; aircraft of 16 t empty and more: the C-17 (128 t) and the C-27J (17 t), not the Osprey (15 t) | A new **radar mast mount**, appended last to every land loadout (the land base, electric, the generator set, the trains), on vehicles of 3 t and more |
+| **The radar** | S band, 3,100 MHz, 200 kW peak, 34 dBi, all round, 4 m above the airframe | X band, 9,500 MHz, 2 kW peak, 32 dBi, all round, on a 15 m mast above a 3 m mount |
+| **Tells a moving echo from the ground's** | Yes: looking down costs it no clutter; a target standing still is lost [A] | Yes, the same |
+| **When it works** | Switched on, as the others | Switched on **and the vehicle at rest**: the mast goes up at a halt and folds on the move, when it neither sees nor is heard (`CarriedRadarExtension.mastMetres`) |
+| **What it sees** | Aircraft, by the same sum as the others | Aircraft, and **convoys and caravans on the move** over the world map (`seesGround`): a convoy of vehicles 10 m², people on foot 2 m², 2.5 m tall [A] |
+| **Power and wear** | 120 A; 0.003 of its mount an hour | 25 A; 0.002 an hour |
+| **The part** | 1,500 kg, made at the parts bench | 220 kg, the same |
+| **Its picture** | Over the rear fuselage: 7 cells across on the C-17, 0.7 of that on the C-27J (`FittingPicturePlace.scale`, new) | Folded along the truck; the head alone, with a soft shadow, while up (`PhobosFittingPictureExtension.states`, new) |
+
+- **What a world tile means for the mast** [our arithmetic]: tiles are 30 km apart (`radarMetresPerWorldTile`), and from 15 m a radar's
+  horizon to a 2.5 m target is about 22 km, so on flat land it sees moving caravans on its own tile only. **Higher ground under the radar
+  than under the target adds to its height** for the horizon [A], so a mast on a hill tile looks into the next valley; high ground between
+  still hides. Placed at its tile's centre, a caravan on the same tile is taken at 0 km.
+- **The scope's button** is now on land vehicles of ours too, and on a convoy on the world map (`CompPhobosCarriedRadar` became a
+  `VehicleComp`); boats wait for RMV5.
+- **A new contact kind**, `RadarContactKind.Ground`, appended last.
+- **Seen in play**: `vehicles.fitting-picture` (the dome drawn), `vehicles.fitting-state-look` (the mast up), `radio.carried-radar-contact`
+  (its `EarlyWarning` case), `radio.carried-radar-ground`.
+- **Cost**: the mast's look is asked on the rare tick only on designs whose fittings have a state look (a few comp lookups); the ground
+  look is a pass over the world's caravans only while its scope is open and it transmits.
+- **Still owed**: its contacts drawn on the world map and its picture sent home (RMV7's second half, as for every carried radar); a
+  `perf.py` recording before and after.
 
 ## Links
 

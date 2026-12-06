@@ -125,8 +125,11 @@ public class CompProperties_PhobosVehicleSystems : VehicleCompProperties
 /// ticks, which Vehicle Framework calls on every comp) and on the vehicle's own events, catching up on the hours since it last ran.
 /// Draft and move refusals, stat factors, inspect text and gizmos all read the state; the schema's effects change it.
 /// </summary>
-public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.Framework.Persistence.ILogbookHolder
+public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.Framework.Persistence.ILogbookHolder, IVehicleLookSwitch
 {
+    /// <summary>The looks its fittings' states show (slice 21 of the 6 Dec 2026 round): a carried radar's mast while it is up.</summary>
+    public bool ShowsLook(string when) => when == CarriedRadars.MastRaisedLook && CarriedRadars.Raised(Vehicle);
+
     List<SystemState>? states;
     Dictionary<string, float> savedValues = new();
     Dictionary<string, bool> loadSwitches = new();
