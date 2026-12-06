@@ -443,6 +443,7 @@
   <PhobosVehicleSystems_CaravanRefusal>{VEHICLE}: {REASON}</PhobosVehicleSystems_CaravanRefusal>
   <!-- Framework 0.397.0: a halted convoy runs its engines on the world map, for the air brakes and the hydraulics. -->
   <PhobosVehicleSystems_CaravanRunEngines>Run engines</PhobosVehicleSystems_CaravanRunEngines>
+  <PhobosVehicleSystems_CaravanRunEnginesMoving>The engines are running already while the convoy drives. Stop it to keep them running at the halt.</PhobosVehicleSystems_CaravanRunEnginesMoving>
   <PhobosVehicleSystems_CaravanRunEnginesDesc>Idle every vehicle's engine while the convoy stands, as a driver would before setting off: air brakes pump up, hydraulics come up to pressure, and fuel burns at idle. A vehicle whose engine will not start stays off. If the convoy has somewhere to go, it sets off by itself once nothing holds it back, and this switches off as it moves.</PhobosVehicleSystems_CaravanRunEnginesDesc>
   <PhobosVehicleSystems_CaravanRunEnginesSelfLine>With nobody aboard, it is running its engine to keep its battery and brakes ready.</PhobosVehicleSystems_CaravanRunEnginesSelfLine>
   <PhobosVehicleSystems_CaravanRunEnginesLine>Engines running while it stands.</PhobosVehicleSystems_CaravanRunEnginesLine>
@@ -896,6 +897,8 @@
   <PhobosVehicleSystems_FlightRangeAnywhere>Fuel aboard to fly about {TILES} more tiles: enough to reach anywhere on the planet.</PhobosVehicleSystems_FlightRangeAnywhere>
   <PhobosVehicleSystems_CaravanRangeWithCargo>Fuel aboard, with what is in the cargo, for about {TIME} of driving. Its reach is outlined on the globe while the caravan is selected.</PhobosVehicleSystems_CaravanRangeWithCargo>
   <PhobosVehicleSystems_CargoRefuelLabel>Refuel {VEHICLE} from cargo</PhobosVehicleSystems_CargoRefuelLabel>
+  <PhobosVehicleSystems_CargoRefuelNone>The convoy carries no {FUEL}. Load some into its cargo first.</PhobosVehicleSystems_CargoRefuelNone>
+  <PhobosVehicleSystems_FlightRefuelNone>There is no {FUEL} aboard, and none waits at a depot of yours. Load some, or lay a depot that holds it.</PhobosVehicleSystems_FlightRefuelNone>
   <PhobosVehicleSystems_CargoRefuelDesc>While the caravan travels, top the tank up from the {FUEL} it carries whenever it falls to {BELOW}, so the caravan does not stop for want of fuel. Each top-up holds the caravan up for a little while as the crew pour it in. {CARRIED} {FUEL} in the cargo and in towed tanks now; a towed fuel bowser is used first. Leave it off for fuel you are carrying to trade.</PhobosVehicleSystems_CargoRefuelDesc>
   <PhobosVehicleSystems_CargoRefuelled>{VEHICLE} topped up with {AMOUNT} {FUEL} from the cargo or a towed tank; {LEFT} left.</PhobosVehicleSystems_CargoRefuelled>
   <PhobosVehicleSystems_CargoRefuelGone>{VEHICLE} needs fuel, but there is no {FUEL} left in the cargo or in a towed tank.</PhobosVehicleSystems_CargoRefuelGone>

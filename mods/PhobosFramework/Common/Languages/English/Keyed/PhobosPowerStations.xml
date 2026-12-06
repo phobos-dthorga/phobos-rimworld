@@ -11,6 +11,7 @@
   <PhobosPowerStation_FoundStages>It is built in this order. The first part is paid now.</PhobosPowerStation_FoundStages>
   <PhobosPowerStation_FoundLine>It is of no use until a power line leads away from it. It needs a visit now and then, and nobody guards it.</PhobosPowerStation_FoundLine>
   <PhobosPowerStation_Founded>{CARAVAN} has started a {SITE}. Stay to build it.</PhobosPowerStation_Founded>
+  <PhobosPowerStation_FoundResearch>Needs the research {PROJECT} first.</PhobosPowerStation_FoundResearch>
   <PhobosPowerStation_Research>needs the research {PROJECT}</PhobosPowerStation_Research>
   <PhobosPowerStation_Moving>The caravan must stop first.</PhobosPowerStation_Moving>
   <PhobosPowerStation_Taken>something else stands here already</PhobosPowerStation_Taken>

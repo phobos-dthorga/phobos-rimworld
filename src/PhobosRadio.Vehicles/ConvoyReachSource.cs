@@ -271,7 +271,8 @@ public sealed class ConvoyReachSource : IConvoyReachSource
     {
         // Radio 0.180.0: the road through the convoy's own camera, as home sees it; with the camera down too, to say so.
         if (RoadCameras.Button(convoy) is { } camera) yield return camera;
-        if (!HasVoice(convoy) && !VehicleHf.AnyIn(convoy)) yield break;
+        // Radio 0.248.1: with no radio aboard, putting up a mast and calling a faction stay, greyed out, saying why (phobos-modkit rules/designs.md, "What is possible stays in view").
+        bool noRadio = !HasVoice(convoy) && !VehicleHf.AnyIn(convoy);
         var build = new Command_Action
         {
             defaultLabel = "PhobosRadio_RelayBuildGizmo".Translate(),
@@ -279,8 +280,14 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             icon = KitIcons.Get("Phobos/Radio/World/RelayMast"),
             action = () => BuildMast(convoy),
         };
-        if (MastRefusal(convoy) is { } refused) build.Disable(refused);
+        if ((noRadio ? "PhobosRadio_RelayRefuseNoRadio".Translate().Resolve() : MastRefusal(convoy)) is { } refused) build.Disable(refused);
         yield return build;
+        if (noRadio)
+        {
+            // Its own refusal says nobody aboard has a radio that works.
+            yield return AwayCalls.Button(AwayCalls.From(convoy));
+            yield break;
+        }
         // Radio 0.48.0: the Radio button, as a hand-held has on a map: its bars by the reach home, opening the path home seen from the side.
         string? reachLine = ConvoyRadio.Of(convoy)?.Line;
         yield return Phobos.Radio.UI.WorldLinkGizmo.Make(convoy.LabelCap, CaravanTouch.KeptOutcome(convoy), reachLine, () => ConvoyLinks.Paths(convoy));

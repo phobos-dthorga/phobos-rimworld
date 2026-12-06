@@ -62,6 +62,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.248.1] - 2026-12-06 - Draft
+
+Buttons that vanished now stay, greyed out with their reason (the owner's rule of 6 Dec 2026: "Never hide what is possible unless
+there's a strong reason for doing otherwise"). Not yet tested in game. No setting is new. Needs D'thorga Framework 0.497.2.
+
+### Fixed
+
+- **Fit data relay no longer vanishes once a mast has one** (the owner thought the button was lost, 6 Dec 2026): it stays,
+  greyed out, saying the mast sends data on already. Fit mailbox does the same, and Set up ground station says when the site is a
+  ground station already, or that it needs research into satellites first.
+- **More buttons stay in view, greyed out with why** (the owner's sweep of 6 Dec 2026): a station's Mail and data, Sky map and
+  telescope buttons before there is any, Found a radar site before its research, unpacking a mailbag away from its home, a radar
+  site's job and a valley telescope's radar before they are finished, and Put up a relay mast and Call a faction from a convoy, a
+  flight or a parked vehicle with no radio or nobody able to call.
+
 ## [0.248.0] - 2026-12-06 - Draft
 
 Slice 18 of the 6 Dec 2026 round, on the owner's go ("spot jammer as an upgrade"). Not yet tested in game (row 1980). No setting is new.

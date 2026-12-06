@@ -82,6 +82,20 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.497.2] - 2026-12-06 - Draft
+
+Buttons that vanished now stay, greyed out with their reason (the owner's rule of 6 Dec 2026: "Never hide what is possible unless
+there's a strong reason for doing otherwise"). Not yet tested in game. No setting is new.
+
+### Fixed
+
+- **Buttons that could be used later stay in view, greyed out with why** (the owner's sweep of 6 Dec 2026): Found a power place
+  before its research, Plan a line before any power place stands, a town's power offer where it buys none, Refuel from cargo with
+  no fuel aboard, Run engines while the convoy drives, a round's or supply run's buttons before it has stops, hooking up a trailer
+  at a depot with none, unloading empty litters, founding a garage where one stands, taking out of a garage with nothing parked,
+  and an on-foot caravan's medevac with no radio. Buttons for gear a vehicle lacks, for a state it is not in, and for features
+  switched off in the settings stay hidden, as the owner chose.
+
 ## [0.497.1] - 2026-12-06 - Draft
 
 A small saving found in the owner's recording of 6 Dec 2026 (08:53, two maps). Not yet tested in game. No setting is new.

@@ -44,7 +44,6 @@ public sealed partial class CompPhobosHitch
         foreach (Gizmo gizmo in base.CompCaravanGizmos()) yield return gizmo;
         if (Vehicle.Faction != Faction.OfPlayer || Vehicle.GetVehicleCaravan() is not { } convoy || Depots.At(convoy.Tile) is not { } depot) yield break;
         List<VehiclePawn> trailers = depot.Vehicles.Where(v => TrailerProps(v) != null).ToList();
-        if (trailers.Count == 0) yield break;
         var command = new Command_Action
         {
             defaultLabel = "PhobosDepot_HookGizmo".Translate().Resolve(),
@@ -58,7 +57,9 @@ public sealed partial class CompPhobosHitch
                     : new FloatMenuOption(t.LabelCap + ": " + why, null);
             }).ToList())),
         };
-        if (Depots.HookUpRefusal(convoy, Vehicle, null) is { } refused) command.Disable(refused);
+        // Framework 0.497.2: at a depot with no trailers it stays, greyed out, saying so (phobos-modkit rules/designs.md, "What is possible stays in view").
+        if (trailers.Count == 0) command.Disable("PhobosDepot_HookNoTrailers".Translate().Resolve());
+        else if (Depots.HookUpRefusal(convoy, Vehicle, null) is { } refused) command.Disable(refused);
         yield return command;
     }
 }

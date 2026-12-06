@@ -306,13 +306,20 @@ public class CompRadio : ThingComp
                 action = () => Find.WindowStack.Add(new Phobos.Radio.UI.Dialog_PhobosStandingOrders(this)),
             };
             // Radio 0.144.0: mail by satellite, once one can be had; Radio 0.153.0: and data between homes; Radio 0.175.0: and by data radio; Radio 0.184.0: and while there is any to read.
-            if (Services.RadioMail.Offered) yield return Phobos.Radio.UI.Window_RadioMail.Button(parent.Map);
+            // Radio 0.248.1: before there is any way to send mail, greyed out, saying what would give one (phobos-modkit rules/designs.md, "What is possible stays in view").
+            Command_Action mail = Phobos.Radio.UI.Window_RadioMail.Button(parent.Map);
+            if (!Services.RadioMail.Offered) mail.Disable("PhobosRadioMail_NotYet".Translate().Resolve());
+            yield return mail;
             // Radio 0.168.0: before there is any mail, research can still be shared with a town in reach by road.
             if (!Services.SatelliteMail.Offered && Services.JointJourneys.TownInReach(parent.Map)) yield return Phobos.Radio.UI.Window_JointResearch.Button(parent.Map);
             // Radio 0.185.0: the map of the sky, once a telescope is up.
-            if (SkySurvey.Offered) yield return Phobos.Radio.UI.Window_SkyMap.Button();
+            Command_Action sky = Phobos.Radio.UI.Window_SkyMap.Button();
+            if (!SkySurvey.Offered) sky.Disable("PhobosRadioSky_NotYet".Translate().Resolve());
+            yield return sky;
             // Radio 0.193.0: what the huge telescopes found, also when none stands any more.
-            if (Telescopes.Offered) yield return Phobos.Radio.UI.Window_Telescope.Button();
+            Command_Action telescopes = Phobos.Radio.UI.Window_Telescope.Button();
+            if (!Telescopes.Offered) telescopes.Disable("PhobosRadioTelescope_NotYet".Translate().Resolve());
+            yield return telescopes;
             yield break;
         }
         // A radio built into a vehicle (Radio 0.10.0): its bars, while the net counts it (a tie-in may say it is not fitted).

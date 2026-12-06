@@ -38,7 +38,8 @@ public class WorldObjectComp_PhobosCaravanRadio : WorldObjectComp
 
     public override IEnumerable<Gizmo> GetGizmos()
     {
-        if (OnFoot is not { } caravan || !ConvoyRadio.Available || ConvoyRadio.Of(caravan) == null) yield break;
+        // Framework 0.497.2: with no radio carried the medevac button stays, greyed out with its reason (phobos-modkit rules/designs.md, "What is possible stays in view").
+        if (OnFoot is not { } caravan || !ConvoyRadio.Available) yield break;
         foreach (Gizmo gizmo in ConvoyRadio.Gizmos(caravan)) yield return gizmo;
         foreach (Gizmo gizmo in Medevac.Gizmos(caravan)) yield return gizmo;
     }

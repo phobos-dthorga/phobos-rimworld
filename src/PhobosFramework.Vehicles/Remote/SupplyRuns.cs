@@ -871,14 +871,17 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             icon = SupplyRunIcons.Plan,
             action = () => SupplyRunPlanner.Begin(this),
         };
-        if (stops.Count == 0) yield break;
-        yield return new Command_Action
+        // Framework 0.497.2: with no stops planned, Its stops and Start stay, greyed out, saying so (phobos-modkit rules/designs.md, "What is possible stays in view").
+        string? noStops = stops.Count == 0 ? "PhobosSupplyRun_NoStops".Translate().Resolve() : null;
+        var list = new Command_Action
         {
             defaultLabel = "PhobosSupplyRun_Stops".Translate(),
             defaultDesc = "PhobosSupplyRun_StopsDesc".Translate(),
             icon = SupplyRunIcons.Stops,
             action = () => SupplyRunPlanner.StopsMenu(this),
         };
+        if (noStops != null) list.Disable(noStops);
+        yield return list;
         var go = new Command_Action
         {
             defaultLabel = (running ? "PhobosSupplyRun_StopGizmo" : "PhobosSupplyRun_StartGizmo").Translate(),
@@ -886,7 +889,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             icon = running ? RouteIcons.Stop : SupplyRunIcons.Start,
             action = running ? Stop : Start,
         };
-        if (!running && StartRefusal() is { } refused) go.Disable(refused);
+        if (!running && (noStops ?? StartRefusal()) is { } refused) go.Disable(refused);
         yield return go;
     }
 

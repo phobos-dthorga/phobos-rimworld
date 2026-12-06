@@ -189,6 +189,9 @@ public static class Mailbags
     }
 
     /// <summary>Whether a bag still lies at the home it was packed at.</summary>
+    /// <summary>Whether a bag on a map is mail between homes at all, whose button shows (Radio 0.248.1); <see cref="CanUnpack"/> says whether it can be unpacked here.</summary>
+    internal static bool Addressed(Mailbag bag) => bag.item is { otherHome: not null, home: not null } && bag.Spawned;
+
     internal static bool CanUnpack(Mailbag bag) => bag.item is { otherHome: not null, home: { } home } && bag.Spawned && bag.Map.Parent == home;
 
     internal static void Unpack(Mailbag bag)

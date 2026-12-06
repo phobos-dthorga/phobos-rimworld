@@ -5,8 +5,10 @@
   <!-- What one is doing, and why it is not -->
   <PhobosRadioTelescope_Telescope>telescope</PhobosRadioTelescope_Telescope>
   <PhobosRadioTelescope_Open>Telescope</PhobosRadioTelescope_Open>
+  <PhobosRadioTelescope_NotYet>No huge radio telescope stands yet, and none has found anything.</PhobosRadioTelescope_NotYet>
   <PhobosRadioTelescope_OpenDesc>The sky as this telescope sees it now: what it listens to, what it has found, and the colony's book of finds.</PhobosRadioTelescope_OpenDesc>
   <PhobosRadioTelescope_Radar>Watch for falling rocks</PhobosRadioTelescope_Radar>
+  <PhobosRadioTelescope_RadarNotFinished>The telescope is not finished yet.</PhobosRadioTelescope_RadarNotFinished>
   <PhobosRadioTelescope_RadarDesc>Sends radar into space, so a rock on its way down is seen hours before it lands, and where it will land.\n\nIt uses {WATTS} W more, and {SHARE} of the telescope's listening time.</PhobosRadioTelescope_RadarDesc>
   <PhobosRadioTelescope_RadarWatches>Its radar watches the sky: an ordinary rock is seen {TIME} ahead.</PhobosRadioTelescope_RadarWatches>
   <PhobosRadioTelescope_Turning>Turning to something new.</PhobosRadioTelescope_Turning>

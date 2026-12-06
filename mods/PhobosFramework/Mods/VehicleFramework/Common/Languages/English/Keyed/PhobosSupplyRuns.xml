@@ -7,6 +7,7 @@
   <PhobosSupplyRun_Plan>Plan a supply run</PhobosSupplyRun_Plan>
   <PhobosSupplyRun_PlanDesc>Pick the run's stops on the world map, up to {MOST}: depots, open ground, friendly towns, and your own colonies, where it drives in at the map's edge. Where it stands now is its first stop. Right-click when done.</PhobosSupplyRun_PlanDesc>
   <PhobosSupplyRun_Stops>Its stops</PhobosSupplyRun_Stops>
+  <PhobosSupplyRun_NoStops>The run has no stops yet. Plan it first.</PhobosSupplyRun_NoStops>
   <PhobosSupplyRun_StopsDesc>Set what it does at each stop (deliver its load, fetch a depot's goods, trade or give at a town, or only wait) and how long it waits there.</PhobosSupplyRun_StopsDesc>
   <PhobosSupplyRun_StartGizmo>Start the run</PhobosSupplyRun_StartGizmo>
   <PhobosSupplyRun_StartGizmoDesc>Set off round its stops, again and again. With nobody aboard, its route kit drives it, as far as radio reach allows.</PhobosSupplyRun_StartGizmoDesc>

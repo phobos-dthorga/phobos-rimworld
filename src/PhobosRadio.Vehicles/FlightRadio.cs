@@ -123,7 +123,12 @@ public static class FlightRadio
     /// <summary>A flight's buttons: the radio's, its bars by the way home, opening the path seen from the side; and Call a faction. None with no radio.</summary>
     public static IEnumerable<Gizmo> Gizmos(AerialVehicleInFlight flight)
     {
-        if (!HasRadio(flight)) yield break;
+        if (!HasRadio(flight))
+        {
+            // Radio 0.248.1: Call a faction stays, greyed out by its own refusal: no radio aboard (phobos-modkit rules/designs.md, "What is possible stays in view").
+            yield return AwayCalls.Button(AwayCalls.From(flight));
+            yield break;
+        }
         ConvoyReach? reach = Of(flight);
         yield return WorldLinkGizmo.Make(flight.Vehicle.LabelShort, reach is { } way ? CaravanTouch.OutcomeOf(way) : null, reach?.Line, () => ConvoyLinks.Paths(flight));
         yield return AwayCalls.Button(AwayCalls.From(flight));

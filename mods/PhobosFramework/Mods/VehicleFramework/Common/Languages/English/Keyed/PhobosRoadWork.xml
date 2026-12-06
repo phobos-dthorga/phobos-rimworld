@@ -133,6 +133,7 @@
 
   <!-- Hooking up from a depot -->
   <PhobosDepot_HookGizmo>Hook up from the depot</PhobosDepot_HookGizmo>
+  <PhobosDepot_HookNoTrailers>This depot holds no trailers.</PhobosDepot_HookNoTrailers>
   <PhobosDepot_HookGizmoDesc>Hook a trailer left at the depot here onto {TRACTOR}, without driving onto the depot's ground. The convoy must stop.</PhobosDepot_HookGizmoDesc>
   <PhobosDepot_HookNotTrailer>{TRAILER} is not a trailer: drive it away from the depot's ground.</PhobosDepot_HookNotTrailer>
   <PhobosDepot_HookFailed>{TRAILER} could not be hooked up.</PhobosDepot_HookFailed>

@@ -29,7 +29,8 @@ public class WorldObjectComp_PhobosRadarFounder : WorldObjectComp
 {
     public override IEnumerable<Gizmo> GetGizmos()
     {
-        if (parent is Caravan { IsPlayerControlled: true } caravan && RadarSites.Offered && Find.WorldSelector.SingleSelectedObject == caravan) yield return RadarFounding.Button(caravan);
+        // Radio 0.248.1: shown before the research too; its refusals name it (phobos-modkit rules/designs.md, "What is possible stays in view").
+        if (parent is Caravan { IsPlayerControlled: true } caravan && RadarSites.Kinds.Count > 0 && Find.WorldSelector.SingleSelectedObject == caravan) yield return RadarFounding.Button(caravan);
     }
 }
 

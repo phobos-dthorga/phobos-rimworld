@@ -2,6 +2,7 @@
 <LanguageData>
   <!-- The map of the sky in hydrogen (Radio 0.185.0; docs/development/radio-hydrogen-line.md, HL16 to HL20). Agent-authored words. -->
   <PhobosRadioSky_Button>Sky map</PhobosRadioSky_Button>
+  <PhobosRadioSky_NotYet>Nothing maps the sky yet. A radio telescope in orbit sends it down, one strip after another.</PhobosRadioSky_NotYet>
   <PhobosRadioSky_ButtonDesc>The galaxy's hydrogen, as your radio telescopes have mapped it so far: the map, the line at any place on it, and everything found.</PhobosRadioSky_ButtonDesc>
   <PhobosRadioSky_Title>The sky in hydrogen</PhobosRadioSky_Title>
   <PhobosRadioSky_ViewStrength>Strength</PhobosRadioSky_ViewStrength>

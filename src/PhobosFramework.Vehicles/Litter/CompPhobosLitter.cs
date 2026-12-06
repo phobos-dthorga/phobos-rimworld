@@ -333,7 +333,6 @@ public sealed class CompPhobosLitter : VehicleComp, IThingHolder, IKeepsTicking
             if (!collecting && LitterService.SwitchOnRefusal(this) is { } refusal) collect.Disable(refusal);
             yield return collect;
         }
-        if (held.Count == 0) yield break;
         var unload = new Command_Action
         {
             defaultLabel = "PhobosLitter_UnloadGizmo".Translate(),
@@ -341,7 +340,9 @@ public sealed class CompPhobosLitter : VehicleComp, IThingHolder, IKeepsTicking
             icon = SystemIcons.For("Phobos/VehicleSystems/Litter/Unload"),
             action = () => UnloadAll(),
         };
-        if (!VehicleMotion.AtRest(Vehicle)) unload.Disable("PhobosLitter_Moving".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
+        // Framework 0.497.2: empty, it stays, greyed out, saying so (phobos-modkit rules/designs.md, "What is possible stays in view").
+        if (held.Count == 0) unload.Disable("PhobosLitter_NobodyAboard".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
+        else if (!VehicleMotion.AtRest(Vehicle)) unload.Disable("PhobosLitter_Moving".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
         else if (OnMapFlight.Airborne(Vehicle)) unload.Disable("PhobosLitter_Airborne".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
         yield return unload;
     }

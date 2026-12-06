@@ -103,8 +103,7 @@ public static class CaravanIdling
     public static Gizmo? Toggle(VehicleCaravan caravan)
     {
         bool on = On(caravan);
-        if (!on && caravan.vehiclePather is { MovingNow: true }) return null;
-        return new Command_Toggle
+        var toggle = new Command_Toggle
         {
             defaultLabel = "PhobosVehicleSystems_CaravanRunEngines".Translate(),
             defaultDesc = "PhobosVehicleSystems_CaravanRunEnginesDesc".Translate(),
@@ -112,5 +111,8 @@ public static class CaravanIdling
             isActive = () => On(caravan),
             toggleAction = () => SetByHand(caravan, !On(caravan)),
         };
+        // Framework 0.497.2: while it drives it stays, greyed out, saying why (phobos-modkit rules/designs.md, "What is possible stays in view").
+        if (!on && caravan.vehiclePather is { MovingNow: true }) toggle.Disable("PhobosVehicleSystems_CaravanRunEnginesMoving".Translate().Resolve());
+        return toggle;
     }
 }

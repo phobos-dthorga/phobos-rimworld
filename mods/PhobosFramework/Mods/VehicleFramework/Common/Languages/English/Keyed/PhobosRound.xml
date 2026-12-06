@@ -29,6 +29,7 @@
   <PhobosRound_RefuseHostile>{FACTION} would shoot it down: a round never stops at an enemy's town.</PhobosRound_RefuseHostile>
   <PhobosRound_RefuseTooFew>A round needs at least two different places: plan one first.</PhobosRound_RefuseTooFew>
   <PhobosRound_RefuseSettingOff>Its crew will not fly rounds now.</PhobosRound_RefuseSettingOff>
+  <PhobosRound_NoStops>The round has no stops yet. Plan it first.</PhobosRound_NoStops>
   <PhobosRound_RefuseWhileFlying>Stop its round before planning another.</PhobosRound_RefuseWhileFlying>
 
   <!-- Messages. -->

@@ -42,6 +42,7 @@
 
   <!-- The mail window. -->
   <PhobosRadioMail_Button>Mail and data</PhobosRadioMail_Button>
+  <PhobosRadioMail_NotYet>No mail can go from here yet. Research into satellites, a microwave link, a data modem at two homes, a wire between homes or an HF modem would carry it.</PhobosRadioMail_NotYet>
   <PhobosRadioMail_ButtonDesc>Read the mail that has come, and send some: letters, pictures and books, with towns that will talk to you. Everything that comes is kept in the inbox until you throw it away.\n\nA mail satellite reaches any town it passes over: it takes your mail up as it flies over, carries it round the world, and brings the answer back. Towns in range of data radio need no satellite: your station needs a data modem, and so does every relay on the way. HF reaches towns anywhere in the world: an HF station needs an HF modem, and letters wait for a band to open. Whichever is sooner is used.\n\nBetween your own homes, send copies of books, recorded lessons and worked drawings as well: by microwave at once where your links join them, else by data radio or by satellite, whichever is sooner. Nobody needs to sit at the desk, though somebody who does gets mail through by HF sooner.</PhobosRadioMail_ButtonDesc>
   <PhobosRadioMail_Title>Mail and data from {HOME}</PhobosRadioMail_Title>
   <PhobosRadioMail_SectionSatellites>Satellites that carry mail</PhobosRadioMail_SectionSatellites>
@@ -128,6 +129,7 @@
   <PhobosRadioGround_FitCost>The radio takes {COST} from what the caravan carries, and stays here.</PhobosRadioGround_FitCost>
   <PhobosRadioGround_FitHasRadio>Its radio is here already, so it only needs an antenna.</PhobosRadioGround_FitHasRadio>
   <PhobosRadioGround_NoAntenna>This caravan carries no packed antenna that looks up. Uninstall a sky antenna, a tracking beam or a satellite dish at home and bring it.</PhobosRadioGround_NoAntenna>
+  <PhobosRadioGround_FittedAlready>It is a ground station already: it has its sky antenna and its satellite radio.</PhobosRadioGround_FittedAlready>
   <PhobosRadioGround_Fitted>{PLACE} is fitted out. {LINE}</PhobosRadioGround_Fitted>
   <PhobosRadioGround_TakeDown>Take down sky antenna</PhobosRadioGround_TakeDown>
   <PhobosRadioGround_TakeDownDesc>Take the {ANTENNA} off {PLACE}, packed, into the caravan. Its satellite radio stays, so another antenna can be fitted later at no cost.</PhobosRadioGround_TakeDownDesc>

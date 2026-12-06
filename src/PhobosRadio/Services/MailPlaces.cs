@@ -207,10 +207,10 @@ public static class Mailboxes
         if (Seen.Wants("radio.mailbox", null, at)) Seen.Note("radio.mailbox", null, place.LabelCap, at);
     }
 
-    /// <summary>The button a caravan of the colony's has on its tile; none once it is fitted.</summary>
+    /// <summary>The button a caravan of the colony's has on its tile. Once fitted it stays, greyed out, saying so (Radio 0.248.1; as the data relay's).</summary>
     public static IEnumerable<Gizmo> ForCaravan(Caravan caravan, IMailboxSite site)
     {
-        if (site.Mailbox || !caravan.IsPlayerControlled) yield break;
+        if (!caravan.IsPlayerControlled) yield break;
         var fit = new Command_Action
         {
             defaultLabel = "PhobosRadioSteps_MailboxFit".Translate(),

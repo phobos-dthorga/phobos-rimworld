@@ -35,6 +35,8 @@
   <PhobosLine_OpenDesc>Every power line of yours: what goes into each and what is lost, what each home sends or takes, and the towns that buy power or would.</PhobosLine_OpenDesc>
   <PhobosLine_Plan>Plan a power line</PhobosLine_Plan>
   <PhobosLine_PlanDesc>Choose where a power line should go from here. The route is shown with what it takes before anything is decided. Then a caravan carrying the steel lays it.\n\nA line may end at a home of yours, at a far place of yours, at a town, or anywhere, to be carried on later. It follows lines that are there already for nothing.</PhobosLine_PlanDesc>
+  <PhobosLine_NoStationYet>No power place stands yet. A caravan founds one first, and lines run from it.</PhobosLine_NoStationYet>
+  <PhobosLine_TownBuysNone>{TOWN} buys no power. Only friendly towns of settled, industrial people or further along do.</PhobosLine_TownBuysNone>
   <PhobosLine_NoGround>There is no ground here for a line to stand on.</PhobosLine_NoGround>
   <PhobosLine_NoRoute>No line can be strung to there: open water or mountains that cannot be crossed lie between.</PhobosLine_NoRoute>
   <PhobosLine_LookAt>{TILES} tiles: {COST}</PhobosLine_LookAt>

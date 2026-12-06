@@ -86,6 +86,7 @@
   <PhobosRadioBag_TextHome>From {FROM}. Take it to {PLACE}: it is opened once it lies there.</PhobosRadioBag_TextHome>
   <PhobosRadioBag_Empty>There is nothing in it.</PhobosRadioBag_Empty>
   <PhobosRadioBag_Unpack>Unpack</PhobosRadioBag_Unpack>
+  <PhobosRadioBag_UnpackElsewhere>It is for {PLACE}, and is unpacked there.</PhobosRadioBag_UnpackElsewhere>
   <PhobosRadioBag_UnpackDesc>Nothing is sent to {PLACE} after all. What was packed itself comes back; a copy is thrown away.</PhobosRadioBag_UnpackDesc>
   <PhobosRadioBag_Button>By mailbag</PhobosRadioBag_Button>
   <PhobosRadioBag_ButtonTip>It is too big for any way there is by air. A small letter asks {PLACE} to pack it, and once it is ready a caravan of yours fetches it there. All of it comes at once, as fast as your caravan.</PhobosRadioBag_ButtonTip>

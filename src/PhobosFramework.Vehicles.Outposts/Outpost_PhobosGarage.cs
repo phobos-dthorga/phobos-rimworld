@@ -78,7 +78,10 @@ public class Outpost_PhobosGarage : Outpost, IPhobosVehicleHolder
             yield return gizmo;
         }
         if (caravan is VehicleCaravan convoy) yield return GarageCommands.Park(this, convoy);
-        if (parked.Count > 0) yield return GarageCommands.TakeOut(this, caravan);
+        // Framework 0.497.2: with nothing parked it stays, greyed out, saying so (phobos-modkit rules/designs.md, "What is possible stays in view").
+        Gizmo takeOut = GarageCommands.TakeOut(this, caravan);
+        if (parked.Count == 0 && takeOut is Command empty) empty.Disable("PhobosGarage_NothingParked".Translate());
+        yield return takeOut;
     }
 
     public override IEnumerable<Gizmo> GetGizmos()

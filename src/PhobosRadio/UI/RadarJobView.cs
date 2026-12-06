@@ -28,7 +28,7 @@ public static class RadarJobView
     /// <summary>The button at a finished receiver; null elsewhere.</summary>
     public static Gizmo? Button(WorldObject_PhobosRadarSite site)
     {
-        if (site.Role != RadarSiteRole.Receiver || !site.Finished) return null;
+        if (site.Role != RadarSiteRole.Receiver) return null;
         var command = new Command_Action
         {
             defaultLabel = "PhobosRadarJob_Button".Translate(RadarJobs.Name(site.Job).Named("JOB")),
@@ -36,7 +36,9 @@ public static class RadarJobView
             icon = IconOf(site.Job),
             action = () => Find.WindowStack.Add(Menu(site)),
         };
-        if (RadarJobs.Refusal(site) is { } why) command.Disable(why);
+        // Radio 0.248.1: before the site is finished, greyed out, saying so (phobos-modkit rules/designs.md, "What is possible stays in view").
+        if (!site.Finished) command.Disable("PhobosRadarJob_NotFinished".Translate().Resolve());
+        else if (RadarJobs.Refusal(site) is { } why) command.Disable(why);
         return command;
     }
 

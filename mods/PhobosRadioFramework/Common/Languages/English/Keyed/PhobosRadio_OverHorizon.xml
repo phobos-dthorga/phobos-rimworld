@@ -112,6 +112,7 @@
 
   <!-- Its job, one at a time (Radio 0.205.0). -->
   <PhobosRadarJob_Button>Radar's job: {JOB}</PhobosRadarJob_Button>
+  <PhobosRadarJob_NotFinished>The site is not finished yet. It takes its jobs once it is.</PhobosRadarJob_NotFinished>
   <PhobosRadarJob_ButtonDesc>It watches one thing at a time, until it is told otherwise.</PhobosRadarJob_ButtonDesc>
   <PhobosRadarJob_Air>the air</PhobosRadarJob_Air>
   <PhobosRadarJob_Bands>the HF bands</PhobosRadarJob_Bands>

@@ -20,8 +20,15 @@ public class WorldObjectComp_PhobosPowerLines : WorldObjectComp
     public override IEnumerable<Gizmo> GetGizmos()
     {
         if (parent.Faction != Faction.OfPlayer || Find.WorldSelector.SingleSelectedObject != parent) yield break;
-        if (parent is Caravan { IsPlayerControlled: true } founder && PowerStations.Offered) yield return PowerStationFounding.Button(founder);
-        if (WorldComponent_PhobosPowerLines.Current is not { InUse: true } lines) yield break;
+        // Framework 0.497.2: shown before the research too, greyed out with it, and Plan shown before any power place stands (phobos-modkit rules/designs.md, "What is possible stays in view").
+        if (parent is Caravan { IsPlayerControlled: true } founder && PowerStations.Kinds.Count > 0) yield return PowerStationFounding.Button(founder);
+        if (WorldComponent_PhobosPowerLines.Current is not { } lines) yield break;
+        if (!lines.InUse)
+        {
+            if (PowerStations.Kinds.Count == 0) yield break;
+            yield return LineButtons.PlanBeforeAny(lines, parent.Tile);
+            yield break;
+        }
         if (parent is Caravan caravan)
         {
             foreach (Gizmo gizmo in LineButtons.ForCaravan(lines, caravan)) yield return gizmo;
@@ -59,6 +66,14 @@ public static class LineButtons
         return command;
     }
 
+    /// <summary>Plan, greyed out, before any power place stands: it says what comes first (Framework 0.497.2).</summary>
+    public static Command_Action PlanBeforeAny(WorldComponent_PhobosPowerLines lines, PlanetTile from)
+    {
+        Command_Action command = Plan(lines, from);
+        command.Disable(PowerStationFounding.ResearchRefusal() ?? "PhobosLine_NoStationYet".Translate().Resolve());
+        return command;
+    }
+
     static Texture2D Icon(LineWorkKind kind) => kind switch { LineWorkKind.Lay => LineTextures.Lay, LineWorkKind.Mend => LineTextures.Mend, LineWorkKind.Tend => LineTextures.Tend, _ => LineTextures.TakeDown };
 
     public static IEnumerable<Gizmo> ForCaravan(WorldComponent_PhobosPowerLines lines, Caravan caravan)
@@ -92,7 +107,21 @@ public static class LineButtons
         }
         yield return Plan(lines, caravan.Tile);
         yield return Open();
-        if (Find.WorldObjects.SettlementAt(caravan.Tile) is not { } town || !PowerTowns.Buys(town)) yield break;
+        if (Find.WorldObjects.SettlementAt(caravan.Tile) is not { } town) yield break;
+        if (!PowerTowns.Buys(town))
+        {
+            // Framework 0.497.2: a town that buys no power says so, where the offer would be.
+            var none = new Command_Action
+            {
+                defaultLabel = "PhobosLine_Offer".Translate(),
+                defaultDesc = "PhobosLine_OfferDesc".Translate(),
+                icon = LineTextures.Contract,
+                action = () => { },
+            };
+            none.Disable("PhobosLine_TownBuysNone".Translate(town.LabelCap.Named("TOWN")).Resolve());
+            yield return none;
+            yield break;
+        }
         if (PowerTowns.ContractOf(lines, town) is { } contract)
         {
             var collect = new Command_Action
@@ -149,9 +178,16 @@ public static class PowerStationFounding
             icon = LineTextures.Found,
             action = () => Find.WindowStack.Add(new FloatMenu(PowerStations.Kinds.Select(def => Option(caravan, def)).ToList())),
         };
-        if (!CaravanTravel.Halted(caravan)) command.Disable("PhobosPowerStation_Moving".Translate());
+        if (ResearchRefusal() is { } research) command.Disable(research);
+        else if (!CaravanTravel.Halted(caravan)) command.Disable("PhobosPowerStation_Moving".Translate());
         return command;
     }
+
+    /// <summary>Before any kind of power place is researched, which research comes first; null once one is (Framework 0.497.2).</summary>
+    public static string? ResearchRefusal() =>
+        PowerStations.Offered ? null
+        : PowerStations.Kinds.Select(static def => def.GetModExtension<PhobosPowerStationExtension>().research).FirstOrDefault(static research => research is { IsFinished: false }) is { } first
+            ? "PhobosPowerStation_FoundResearch".Translate(first.LabelCap.Named("PROJECT")).Resolve() : null;
 
     static FloatMenuOption Option(Caravan caravan, WorldObjectDef def) => PowerStations.FoundRefusal(caravan, def) is { } why ? new FloatMenuOption(def.LabelCap + ": " + why, null)
         : new FloatMenuOption(def.LabelCap + " (" + def.GetModExtension<PhobosPowerStationExtension>().stages[0].CostText + ")", () => Confirm(caravan, def));

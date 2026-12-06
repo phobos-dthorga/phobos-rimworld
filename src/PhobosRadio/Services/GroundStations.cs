@@ -42,7 +42,13 @@ public static class GroundStations
     static CompRadio? unit;
 
     /// <summary>Whether there is anything to fit and anything to hear: an antenna that looks up, dishes to send home by, and mail satellites to be had.</summary>
-    public static bool Offered => (anyAntenna ??= DefDatabase<ThingDef>.AllDefsListForReading.Any(Suits)) && Backbone.Available && SatelliteMail.BySatellite;
+    public static bool Offered => CanExist && SatelliteMail.BySatellite;
+
+    /// <summary>
+    /// Whether this game holds the parts of one at all: an antenna that looks up and dishes to send home by. Without them the button is hidden, the strong reason the
+    /// shared rule asks for (phobos-modkit rules/designs.md, "What is possible stays in view"); research not yet done only greys it out.
+    /// </summary>
+    static bool CanExist => (anyAntenna ??= DefDatabase<ThingDef>.AllDefsListForReading.Any(Suits)) && Backbone.Available;
 
     static bool Suits(ThingDef def) =>
         def.Minifiable && def.GetCompProperties<CompProperties_Antenna>() is { LooksUp: true } antenna && antenna.bands.Any(Unit.Props.bands.Contains);
@@ -117,6 +123,8 @@ public static class GroundStations
     /// <summary>Why a caravan cannot set one up now, or null.</summary>
     public static string? Refusal(Caravan caravan, IGroundSite site)
     {
+        if (site.PackedSky != null && site.GroundRadio) return "PhobosRadioGround_FittedAlready".Translate().Resolve();
+        if (!SatelliteMail.BySatellite) return "PhobosRadio_DataRelayResearch".Translate(RadioSatelliteDefOf.PhobosRadio_Satellites.LabelCap.Named("RESEARCH")).Resolve();
         if (site.PackedSky == null && Antennas(caravan).Count == 0) return "PhobosRadioGround_NoAntenna".Translate().Resolve();
         if (site.GroundRadio) return null;
         if (!Kit.Researched) return "PhobosRadio_DataRelayResearch".Translate(Kit.researchPrerequisite!.LabelCap.Named("RESEARCH")).Resolve();
@@ -164,7 +172,8 @@ public static class GroundStations
     {
         if (!caravan.IsPlayerControlled) yield break;
         NamedArgument place = ((WorldObject)site).LabelCap.Named("PLACE");
-        if (Offered && (site.PackedSky == null || !site.GroundRadio))
+        // Stays in view, greyed out with its reason, once fitted out and before the research (Radio 0.248.1; the shared rule above).
+        if (CanExist)
         {
             var fit = new Command_Action
             {

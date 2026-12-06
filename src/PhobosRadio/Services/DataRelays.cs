@@ -55,10 +55,13 @@ public static class DataRelays
         if (Seen.Wants("radio.data-relay", null, at)) Seen.Note("radio.data-relay", null, place.Label, at);
     }
 
-    /// <summary>The button a caravan of the colony's has on its tile; none once it is fitted.</summary>
+    /// <summary>
+    /// The button a caravan of the colony's has on its tile. Once fitted it stays, greyed out, saying so (Radio 0.248.1: it had vanished, which read as a fault;
+    /// phobos-modkit rules/designs.md, "What is possible stays in view").
+    /// </summary>
     public static IEnumerable<Gizmo> ForCaravan(Caravan caravan, IDataRelaySite site)
     {
-        if (site.CarriesData || !caravan.IsPlayerControlled) yield break;
+        if (!caravan.IsPlayerControlled) yield break;
         var fit = new Command_Action
         {
             defaultLabel = "PhobosRadio_DataRelayFit".Translate(),

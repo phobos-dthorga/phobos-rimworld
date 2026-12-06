@@ -159,11 +159,13 @@ public static class CargoRefuel
     {
         if (!Burns(vehicle)) return null;
         int carried = Carried(vehicle);
-        if (carried <= 0 && !comp.RefuelFromCargo) return null;
         string fuelName = vehicle.CompFueledTravel.Props.fuelType.label;
         PhobosVehicleRulesDef rules = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>();
-        return MakeToggle(vehicle, comp, "PhobosVehicleSystems_CargoRefuelDesc".Translate(fuelName.Named("FUEL"), carried.Named("CARRIED"),
+        Command_Toggle toggle = MakeToggle(vehicle, comp, "PhobosVehicleSystems_CargoRefuelDesc".Translate(fuelName.Named("FUEL"), carried.Named("CARRIED"),
             rules.refuelFromCargoBelow.ToStringPercent().Named("BELOW")).Resolve());
+        // Framework 0.497.2: with none carried it stays, greyed out, saying so (phobos-modkit rules/designs.md, "What is possible stays in view"); while on it can still be switched off.
+        if (carried <= 0 && !comp.RefuelFromCargo) toggle.Disable("PhobosVehicleSystems_CargoRefuelNone".Translate(fuelName.Named("FUEL")).Resolve());
+        return toggle;
     }
 
     static Command_Toggle MakeToggle(VehiclePawn vehicle, CompPhobosVehicleSystems comp, string description) => new()
@@ -228,11 +230,14 @@ public static class CargoRefuel
         if (!Flies(vehicle) || !Burns(vehicle)) return null;
         int carried = CarriedAboard(vehicle);
         // Framework 0.199.0: also while a depot of ours holds its fuel, since the switch lets it stop at one on the way.
-        if (carried <= 0 && !comp.RefuelFromCargo && !Depots.AnyHolding(vehicle.CompFueledTravel.Props.fuelType)) return null;
+        bool none = carried <= 0 && !comp.RefuelFromCargo && !Depots.AnyHolding(vehicle.CompFueledTravel.Props.fuelType);
         PhobosVehicleRulesDef rules = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>();
-        return MakeToggle(vehicle, comp, "PhobosVehicleSystems_FlightRefuelDesc".Translate(
+        Command_Toggle toggle = MakeToggle(vehicle, comp, "PhobosVehicleSystems_FlightRefuelDesc".Translate(
             vehicle.CompFueledTravel.Props.fuelType.label.Named("FUEL"), carried.Named("CARRIED"),
             rules.refuelFromCargoBelow.ToStringPercent().Named("BELOW")).Resolve());
+        // Framework 0.497.2: with no fuel aboard and none at a depot, greyed out, saying so.
+        if (none) toggle.Disable("PhobosVehicleSystems_FlightRefuelNone".Translate(vehicle.CompFueledTravel.Props.fuelType.label.Named("FUEL")).Resolve());
+        return toggle;
     }
 
     /// <summary>Why an aircraft cannot set down on this tile to refuel, or null when it can. It needs open land: not water, not a

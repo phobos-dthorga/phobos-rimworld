@@ -76,7 +76,7 @@ public class WorldObjectComp_PhobosGarageFounder : WorldObjectComp
     {
         if (parent is not VehicleCaravan convoy || convoy.Faction != Faction.OfPlayer) yield break;
         WorldObjectDef? def = GarageService.GarageDef;
-        if (def == null || GarageService.GarageAt(convoy.Tile)) yield break;
+        if (def == null) yield break;
         var command = new Command_Action
         {
             defaultLabel = "PhobosGarage_Found".Translate(),
@@ -84,7 +84,8 @@ public class WorldObjectComp_PhobosGarageFounder : WorldObjectComp
             icon = GarageIcons.Create,
             action = () => GarageCommands.OpenFounding(convoy, def),
         };
-        string? refusal = GarageService.ConvoyRefusal(convoy);
+        // Framework 0.497.2: where a garage stands already it stays, greyed out, saying so (phobos-modkit rules/designs.md, "What is possible stays in view").
+        string? refusal = GarageService.GarageAt(convoy.Tile) ? "PhobosGarage_FoundHere".Translate().Resolve() : GarageService.ConvoyRefusal(convoy);
         if (refusal != null) command.Disable(refusal);
         yield return command;
     }

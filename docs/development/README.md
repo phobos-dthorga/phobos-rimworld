@@ -235,6 +235,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Everyday radio and the radar on the net](radio-everyday-and-radar.md) (1 Dec 2026): RE1 to RE17, RR1 to RR12; built save RR4; RE1 to RE6 recorded.
 - [Orbit bounce, SSTV, propaganda](radio-eme-sstv-propaganda.md) (1 Dec 2026): the owner's three of 1 Dec; all built (0.132.0 to 0.134.0).
 - [Code tidy, vehicles and Framework](code-tidy-2026-12-01.md) (1 Dec 2026): ten repeated rules and the owner's cards; first group built.
+- [Hidden buttons sweep](hidden-buttons-sweep-2026-12-06.md) (6 Dec 2026): every hidden button, greyed out or kept hidden on the owner's cards. Built, untested.
 - [The UI kit, and a third code tidy](ui-kit-2026-12-06.md) (6 Dec 2026): the kit opened to modders, every screen on it. Built, untested.
 - [Three frameworks to gather](frameworks-to-gather-2026-12-06.md) (6 Dec 2026): map kit, emitters, vehicle devices, radar realism; GAT1 to GAT14. Research.
 - [Radar on the move](radar-on-the-move.md) (6 Dec 2026): radars carried by vehicles, and every contact clickable on the world map; RMV1 to RMV16. Research.

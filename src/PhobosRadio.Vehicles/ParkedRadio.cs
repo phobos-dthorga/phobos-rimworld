@@ -59,12 +59,13 @@ public static class ParkedRadio
     static int Voices(VehiclePawn vehicle) => (VehicleRadios.Fitted(vehicle) ? 1 : 0) | (CrossBand.Fitted(vehicle) ? 2 : 0)
         | (VehicleRadios.AviationFitted(vehicle) ? 4 : 0) | (VehicleRadios.MarineFitted(vehicle) ? 8 : 0);
 
-    /// <summary>The vehicle's button, while somebody aboard could call: the same as a convoy's. Null with nobody aboard, or no radio; a vehicle that
+    /// <summary>The vehicle's button: the same as a convoy's, greyed out with nobody aboard able to call. Null with no radio; a vehicle that
     /// left the factory with a radio and has none now shows it greyed out, saying so (Radio 0.196.1).</summary>
     public static Gizmo? Button(VehiclePawn vehicle)
     {
         bool missing = vehicle is { Spawned: true } && vehicle.Faction == Faction.OfPlayer && VehicleRadios.Missing(vehicle);
-        if (!missing && !Offered(vehicle) || !vehicle.AllPawnsAboard.Any(VehicleHf.Able)) return null;
+        // Radio 0.248.1: with nobody aboard able to call it stays, greyed out by its own refusal (phobos-modkit rules/designs.md, "What is possible stays in view").
+        if (!missing && !Offered(vehicle)) return null;
         Gizmo button = AwayCalls.Button(Aboard(vehicle));
         if (missing && button is Command gone) gone.Disable("PhobosRadioParked_Missing".Translate().Resolve());
         // Several vehicles selected: each has its own list, so the buttons are not made one.

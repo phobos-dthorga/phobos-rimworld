@@ -264,7 +264,10 @@ public class Outpost_PhobosValley : Outpost_PhobosRelayPost, ITelescope
     public override IEnumerable<Gizmo> GetGizmos()
     {
         yield return CompTelescope.OpenButton(this);
-        if (Finished) yield return CompTelescope.RadarButton(this, 0f);
+        // Radio 0.248.1: before it is finished, greyed out, saying so (phobos-modkit rules/designs.md, "What is possible stays in view").
+        Command_Toggle radar = CompTelescope.RadarButton(this, 0f);
+        if (!Finished) radar.Disable("PhobosRadioTelescope_RadarNotFinished".Translate().Resolve());
+        yield return radar;
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
         if (!DebugSettings.ShowDevGizmos) yield break;
         if (!Finished)

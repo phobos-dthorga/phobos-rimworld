@@ -24,8 +24,11 @@ public sealed class Mailbag : ThingWithComps
     public override IEnumerable<Gizmo> GetGizmos()
     {
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
-        if (Mailbags.CanUnpack(this))
-            yield return new Command_Action { defaultLabel = "PhobosRadioBag_Unpack".Translate(), defaultDesc = "PhobosRadioBag_UnpackDesc".Translate(toName.Named("PLACE")), icon = def.uiIcon, defaultIconColor = def.uiIconColor, action = () => Mailbags.Unpack(this) };
+        if (!Mailbags.Addressed(this)) yield break;
+        var unpack = new Command_Action { defaultLabel = "PhobosRadioBag_Unpack".Translate(), defaultDesc = "PhobosRadioBag_UnpackDesc".Translate(toName.Named("PLACE")), icon = def.uiIcon, defaultIconColor = def.uiIconColor, action = () => Mailbags.Unpack(this) };
+        // Radio 0.248.1: away from the home it is for, greyed out, saying where (phobos-modkit rules/designs.md, "What is possible stays in view").
+        if (!Mailbags.CanUnpack(this)) unpack.Disable("PhobosRadioBag_UnpackElsewhere".Translate(toName.Named("PLACE")).Resolve());
+        yield return unpack;
     }
 
     public override void ExposeData()
