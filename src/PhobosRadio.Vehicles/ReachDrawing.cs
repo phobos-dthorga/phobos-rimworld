@@ -109,7 +109,7 @@ public static class ReachDrawing
     {
         double metres = Propagation.RadioHorizonMetres(end.End.AntennaHeightMetres + end.SiteMetres, HomeMastMetres);
         int tiles = Mathf.Clamp(Mathf.RoundToInt((float)(metres / RadioRulesDef.Current.metresPerWorldTile)), 1, 200);
-        GenDraw.DrawWorldRadiusRing(tile, tiles);
+        KitGlobe.TileRing(tile, tiles);
     }
 
     /// <summary>A line along the globe's surface: the radio's shared arc (Radio 0.54.0).</summary>
