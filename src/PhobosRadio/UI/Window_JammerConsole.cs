@@ -17,7 +17,7 @@ namespace Phobos.Radio.UI;
 /// jammer, space jams or frees the band on a band jammer, Enter switches a jammer to send or standby.
 /// <para>Presentation only: every change goes to <see cref="Jammers"/>. <b>Cost:</b> nothing while shut. While open: the strip's panels are made
 /// again twice a second, the drowned list every two seconds, and the waterfall gets a row four times a second while the game runs; drawing is a
-/// few dozen boxes and one picture.</para>
+/// few dozen boxes and one picture. Its list of jammers is kept, and filled again only when one is built or taken down (Radio 0.247.1).</para>
 /// </summary>
 public sealed class Window_JammerConsole : KitPanel
 {
@@ -45,6 +45,8 @@ public sealed class Window_JammerConsole : KitPanel
     List<DrownedTown> towns = new();
     readonly List<(string Station, BandDef Band, double Raise)> ours = new();
     string? refusal;
+    readonly List<CompJammer> jammers = new();
+    int jammersVersion = -1;
 
     Window_JammerConsole(Thing console)
     {
@@ -54,7 +56,7 @@ public sealed class Window_JammerConsole : KitPanel
         IReadOnlyList<BandDef> all = Jammers.AllBands;
         BandDef? vhf = DefDatabase<BandDef>.GetNamedSilentFail("PhobosRadio_VHF");
         band = vhf == null ? 0 : Mathf.Max(0, all.ToList().IndexOf(vhf));
-        if (Seen.Wants("radio.jammer-console", console)) Seen.Note("radio.jammer-console", console, Jammers.On(map).Count + " jammers");
+        if (Seen.Wants("radio.jammer-console", console)) Seen.Note("radio.jammer-console", console, Jammers.CountOn(map) + " jammers");
     }
 
     /// <summary>Opens the console of this desk, closing any other.</summary>
@@ -78,7 +80,11 @@ public sealed class Window_JammerConsole : KitPanel
         }
         IReadOnlyList<BandDef> bands = Jammers.AllBands;
         if (bands.Count == 0) return;
-        IReadOnlyList<CompJammer> jammers = Jammers.On(map);
+        if (jammersVersion != Jammers.Version)
+        {
+            jammersVersion = Jammers.Version;
+            Jammers.On(map, jammers);
+        }
         if (selectedJammer >= jammers.Count) selectedJammer = Mathf.Max(0, jammers.Count - 1);
         Keys(bands, jammers);
         band = Mathf.Clamp(band, 0, bands.Count - 1);

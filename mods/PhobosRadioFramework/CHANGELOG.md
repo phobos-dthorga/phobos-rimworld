@@ -62,6 +62,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.247.1] - 2026-12-06 - Draft
+
+Two tidy-ups after the jammers, on the owner's go. Not yet tested in game (row 1978). No setting is new. Needs D'thorga Framework 0.497.0.
+
+### Changed
+
+- **The station's Waterfall tab draws with the UI kit's waterfall** (GAT11), in its own colours, so it and the jamming console share one waterfall. It should look and move exactly as before.
+
+### Fixed
+
+- **The jamming console no longer makes a new list of jammers every frame** while it is open: it keeps its list, and fills it again only when a jammer is built or taken down. The desk's inspect line counts them without a list.
+
 ## [0.247.0] - 2026-12-06 - Draft
 
 Jammers we build, and the jamming console, with the owner's picks of their pictures. Not yet tested in game (row 1977). One setting is new, **Allies resent our jamming** (on). Needs D'thorga Framework 0.496.0. The design is docs/development/radio-jammers.md (JAM1, JAM2, JAM12).

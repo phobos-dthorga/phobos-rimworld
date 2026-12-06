@@ -44,7 +44,7 @@ yet tested in game.** The design is [docs/development/ui-kit-2026-12-06.md](../d
 | `ChoiceLetter_PhobosOffer` | A letter that asks the player something, with the game's own countdown |
 | `KitTimeStrip`, `KitSpan` | A time strip: spans of a stretch of time in their colours, the gaps none covers marked, divisions and a line for now; `Covered` and `LongestGap` sum them (the core's `SpanRule`) |
 | `KitSpectrum`, `KitSpectrumPanel`, `KitPeak`, `KitBar` | A spectrum strip: a row of panels, each a stretch of frequencies with its signals as glowing peaks, a floor line, and bars laid over it; one may be selected, and a click on a panel is returned |
-| `KitWaterfall` | A waterfall: push a row of strengths (0 to 1) a few times a second, newest at the top; one picture sent to the graphics card per push, let go with `Dispose` when the window closes |
+| `KitWaterfall` | A waterfall: push a row of strengths (0 to 1) a few times a second, newest at the top; one picture sent to the graphics card per push, let go with `Dispose` when the window closes. Pass your own colour ramp where your colours mean something (the Radio Framework's Waterfall tab passes its palette); `Clear` starts it afresh |
 | `KitGlobe`, `KitGlobeMark` | The world map: arcs, rings and lines on the globe; blips and rough patches with labels, hover cards and a click that selects them; jumps to a thing, a world object, a tile or a point (see "Marks on the globe" below) |
 
 ## What the pieces look like

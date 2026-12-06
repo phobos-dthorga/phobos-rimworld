@@ -202,7 +202,7 @@ public class CompJammerConsole : ThingComp
     public override string CompInspectStringExtra()
     {
         if (!parent.Spawned) return string.Empty;
-        int count = Jammers.On(parent.Map).Count;
+        int count = Jammers.CountOn(parent.Map);
         return count == 0 ? "PhobosJammer_ConsoleNone".Translate().Resolve() : "PhobosJammer_ConsoleServes".Translate(count.Named("COUNT")).Resolve();
     }
 }

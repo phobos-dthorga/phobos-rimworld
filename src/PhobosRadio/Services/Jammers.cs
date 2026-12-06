@@ -22,7 +22,12 @@ namespace Phobos.Radio.Services;
 public static class Jammers
 {
     static readonly List<CompJammer> all = new();
-    static readonly PerGame game = new(() => all.Clear());
+    static readonly PerGame game = new(() =>
+    {
+        all.Clear();
+        version++;
+    });
+    static int version;
     static readonly Dictionary<long, IReadOnlyList<FloatRange>> rangesByBands = new();
     static List<BandDef>? bands;
 
@@ -33,23 +38,45 @@ public static class Jammers
     internal static void Add(CompJammer jammer)
     {
         game.Check();
-        if (!all.Contains(jammer)) all.Add(jammer);
+        if (all.Contains(jammer)) return;
+        all.Add(jammer);
+        version++;
     }
 
     internal static void Remove(CompJammer jammer)
     {
         game.Check();
-        all.Remove(jammer);
+        if (all.Remove(jammer)) version++;
     }
 
-    /// <summary>The jammer buildings on this map, sending or not.</summary>
-    public static IReadOnlyList<CompJammer> On(Map map)
+    /// <summary>Changes whenever a jammer is built or taken down, so a screen keeps its own list and fills it again only then (Radio
+    /// 0.247.1: the console made a new list every frame).</summary>
+    public static int Version
+    {
+        get
+        {
+            game.Check();
+            return version;
+        }
+    }
+
+    /// <summary>The jammer buildings on this map, sending or not, into <paramref name="into"/> (emptied first).</summary>
+    public static void On(Map map, List<CompJammer> into)
     {
         game.Check();
-        var here = new List<CompJammer>();
+        into.Clear();
         foreach (CompJammer jammer in all)
-            if (jammer.parent.Map == map) here.Add(jammer);
-        return here;
+            if (jammer.parent.Map == map) into.Add(jammer);
+    }
+
+    /// <summary>How many jammer buildings stand on this map, without making a list (an inspect pane asks each frame).</summary>
+    public static int CountOn(Map map)
+    {
+        game.Check();
+        int count = 0;
+        foreach (CompJammer jammer in all)
+            if (jammer.parent.Map == map) count++;
+        return count;
     }
 
     /// <summary>Every jammer building in the game, for the allies' check.</summary>

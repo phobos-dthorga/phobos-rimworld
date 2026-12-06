@@ -82,6 +82,14 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.497.0] - 2026-12-06 - Draft
+
+The UI kit's waterfall takes a screen's own colours. Not yet tested in game (row 1978). No setting is new.
+
+### For modders
+
+- **KitWaterfall takes a colour ramp of yours** (a strength from 0 to 1 to a colour; the kit's own when none is given) and can be cleared (Clear). The Radio Framework's Waterfall tab now draws with it.
+
 ## [0.496.0] - 2026-12-06 - Draft
 
 Two more picture pieces in the UI kit, for the Radio Framework's jamming console. Not yet tested in game (row 1977). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT11).

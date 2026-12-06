@@ -12,6 +12,8 @@ namespace Phobos.Framework.Kit;
 /// picture of <see cref="Bins"/> by <see cref="Rows"/> sent to the graphics card at each push, and nothing between pushes; a window that owns one
 /// pushes a few rows a second while it is open, and calls <see cref="Dispose"/> when it closes. Untested assumption, as for the radio's own
 /// waterfall: a picture written this way works under RimWorld 1.7's Unity.</para>
+/// <para>A screen whose colours mean something of its own (the radio's, shared with its coverage map) passes its ramp; the kit's own is
+/// <see cref="Ramp"/>. Since Framework 0.497.0 the radio's Waterfall tab draws with it too, so there is one waterfall.</para>
 /// </summary>
 public sealed class KitWaterfall : IDisposable
 {
@@ -19,16 +21,28 @@ public sealed class KitWaterfall : IDisposable
     public readonly int Rows;
 
     readonly Color32[] pixels;
+    readonly Func<float, Color> ramp;
     Texture2D? picture;
     bool changed;
 
-    public KitWaterfall(int bins = 192, int rows = 96)
+    /// <param name="bins">Across: how many strengths a row holds.</param>
+    /// <param name="rows">Down: how many rows it keeps.</param>
+    /// <param name="ramp">The colour for a strength from 0 to 1; the kit's own (<see cref="Ramp"/>) when null.</param>
+    public KitWaterfall(int bins = 192, int rows = 96, Func<float, Color>? ramp = null)
     {
         Bins = Mathf.Max(2, bins);
         Rows = Mathf.Max(2, rows);
+        this.ramp = ramp ?? Ramp;
         pixels = new Color32[Bins * Rows];
-        var dark = (Color32)Ramp(0f);
+        Clear();
+    }
+
+    /// <summary>Empties it to the ramp's darkest, as when it was made (a screen that starts showing something else).</summary>
+    public void Clear()
+    {
+        var dark = (Color32)ramp(0f);
         for (int i = 0; i < pixels.Length; i++) pixels[i] = dark;
+        Pushed = 0;
         changed = true;
     }
 
@@ -43,7 +57,7 @@ public sealed class KitWaterfall : IDisposable
         Array.Copy(pixels, Bins, pixels, 0, Bins * (Rows - 1));
         int top = Bins * (Rows - 1);
         for (int i = 0; i < Bins; i++)
-            pixels[top + i] = Ramp(values[Mathf.Min(values.Length - 1, i * values.Length / Bins)]);
+            pixels[top + i] = ramp(values[Mathf.Min(values.Length - 1, i * values.Length / Bins)]);
         Pushed++;
         changed = true;
     }

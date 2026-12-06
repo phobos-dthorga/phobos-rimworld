@@ -29,6 +29,10 @@ namespace Phobos.Radio.UI;
 /// graphics card. The curve is painted into its picture with the row, where it was 255 lines drawn each frame. Untested assumption: a picture
 /// written this way works under RimWorld 1.7's Unity.
 /// </para>
+/// <para>
+/// <b>Radio 0.247.1</b>: the waterfall itself is the UI kit's (<see cref="KitWaterfall"/>, GAT11), in the radio's own colours, so the jamming
+/// console and this tab draw one waterfall. The curve above it stays here: it is painted from the band's levels, which only the radio has.
+/// </para>
 /// </summary>
 public class ITab_RadioWaterfall : StationTab
 {
@@ -59,9 +63,9 @@ public class ITab_RadioWaterfall : StationTab
 
     private static Texture2D? key;
 
-    private Texture2D? picture;
+    private KitWaterfall? waterfall;
     private Texture2D? curve;
-    private readonly Color32[] pixels = new Color32[Bins * Rows];
+    private readonly float[] row = new float[Bins];
     private readonly Color32[] curvePixels = new Color32[Bins * CurveRows];
     private readonly Color32[] fill = new Color32[CurveRows];
     private readonly float[] latest = new float[Bins];
@@ -100,7 +104,7 @@ public class ITab_RadioWaterfall : StationTab
     {
         RadioNet net = RadioNet.For(station.parent.Map);
         BandView band = StationBand.Of(station);
-        if (showing != station.parent || picture == null || curve == null) Start(station, band);
+        if (showing != station.parent || waterfall == null || curve == null) Start(station, band);
         bool paused = Find.TickManager.Paused;
         if (band.Page.Works && !paused && RealTime.LastRealTime >= nextRow)
         {
@@ -132,10 +136,9 @@ public class ITab_RadioWaterfall : StationTab
     private void Start(CompRadio station, BandView band)
     {
         showing = station.parent;
-        picture ??= new Texture2D(Bins, Rows, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+        waterfall ??= new KitWaterfall(Bins, Rows, RadioPalette.At);
+        waterfall.Clear();
         curve ??= new Texture2D(Bins, CurveRows, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
-        var dark = (Color32)RadioPalette.At(0f);
-        for (int i = 0; i < pixels.Length; i++) pixels[i] = dark;
         nextRow = 0f;
         // The curve and its peaks start from this station's own floor (fault-read 25 Nov 2026, F7: opened while paused, or on another station,
         // they had sat at the top until a row was added).
@@ -148,7 +151,6 @@ public class ITab_RadioWaterfall : StationTab
     /// <summary>One new row at the top: grain about the floor, and each sending radio's signal.</summary>
     private void AddRow(CompRadio station, RadioNet net, BandView band)
     {
-        System.Array.Copy(pixels, Bins, pixels, 0, Bins * (Rows - 1));
         rowsMade++;
         for (int b = 0; b < Bins; b++)
         {
@@ -167,12 +169,13 @@ public class ITab_RadioWaterfall : StationTab
         }
         // Up at once for a strong signal, and slowly back down after it.
         topDbm = Mathf.Max(strongest, topDbm - 0.5f);
-        int newest = Bins * (Rows - 1);
         for (int b = 0; b < Bins; b++)
         {
-            pixels[newest + b] = Glow(latest[b] - (band.FloorDbm - UnderFloorDb));
+            // The strength the radio's palette is read at, as Glow gives it: the waterfall turns it into the same colour.
+            row[b] = (float)SignalShape.Brightness(latest[b] - (band.FloorDbm - UnderFloorDb));
             peaks[b] = Mathf.Max(latest[b], peaks[b] - PeakFallDb);
         }
+        waterfall!.Push(row);
         PaintCurve(band);
         Send();
     }
@@ -221,10 +224,9 @@ public class ITab_RadioWaterfall : StationTab
 
     private static int RowOf(float dbm, float bottom, float span) => Mathf.Clamp(Mathf.RoundToInt((dbm - bottom) / span * (CurveRows - 1)), 0, CurveRows - 1);
 
+    /// <summary>Sends the curve to the graphics card; the waterfall sends itself when it is drawn after a new row.</summary>
     private void Send()
     {
-        picture!.SetPixels32(pixels);
-        picture.Apply(false);
         curve!.SetPixels32(curvePixels);
         curve.Apply(false);
     }
@@ -343,7 +345,7 @@ public class ITab_RadioWaterfall : StationTab
     /// <summary>The waterfall, with how long ago each part of it was.</summary>
     private void DrawFall(Rect rect, BandView band, bool paused)
     {
-        GUI.DrawTexture(rect, picture, ScaleMode.StretchToFill);
+        waterfall!.Draw(rect);
         const float Seconds = Rows * SecondsPerRow;
         for (int ago = 5; ago < Seconds; ago += 5)
         {

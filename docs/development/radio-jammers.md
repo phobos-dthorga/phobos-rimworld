@@ -179,8 +179,8 @@ Radio 0.247.0 and Framework 0.496.0; test row 1977. Everything below is as built
 - **Not built in this slice**: the jammer being found by other factions (its own setting, with direction finding); the bearing rose (JAM6);
   the protected gaps (JAM5). **The pictures**: the console's east and north facings are its south pick turned by script (a plan view from
   straight above turns whole), as the paid-image rules' step 8 says, so nothing more was paid; a reference edit is for the owner's eye, if
-  the light looks wrong turned. **The radio's own waterfall tab** still draws its own picture: moving it onto `KitWaterfall` is owed, when
-  that file is next touched (GAT11).
+  the light looks wrong turned. **The radio's own Waterfall tab** moved onto `KitWaterfall` in Radio 0.247.1 (GAT11), on the owner's go,
+  so there is one waterfall; the console keeps its list of jammers, filled again only when one is built or taken down.
 - **Cost**: as the record's "Cost" above. The list is kept, never searched for; the allies' check runs hourly and does nothing while no
   jammer of ours sends; the console costs nothing shut. **A `python scripts/perf.py` recording with several jammers on is owed** (ask the
   owner first).
