@@ -187,6 +187,27 @@ public static class HfService
         return new SkyPath(loss, mid);
     }
 
+    static readonly Phobos.Framework.Persistence.TickCache<(int Lat, int Lon), double> criticals = new(PathKeepTicks, 4000);
+
+    /// <summary>
+    /// The F2 layer's critical frequency over a point now, in MHz, or null without the tables (Radio 0.251.0; docs/development/radio-from-orbit.md,
+    /// OH4): the tables' maximum usable frequency over their shortest path (50 km), which meets the layer within a few degrees of straight up, so
+    /// stands for foF2 itself [approximation: about 0.4% high]. Kept a game hour for each whole degree of latitude and longitude.
+    /// </summary>
+    public static double? CriticalMHz(Vector3 direction)
+    {
+        if (Sky is not { } table || table.BandsKHz.Count == 0) return null;
+        Vector3 at = direction.normalized;
+        float lon = Mathf.Atan2(at.x, -at.z) * Mathf.Rad2Deg, lat = Mathf.Asin(Mathf.Clamp(at.y, -1f, 1f)) * Mathf.Rad2Deg;
+        var key = (Mathf.RoundToInt(lat), Mathf.RoundToInt(lon));
+        bool keep = aheadTicks == 0;
+        if (keep && criticals.TryGet(key, out double held)) return held;
+        long now = TicksAbs;
+        double critical = table.Look(0, YearFraction(now, lon), SunspotsNow(), lat, table.DistancesKm[0], GenDate.HourFloat(now, lon)).MufMHz;
+        if (keep) criticals.Set(key, critical);
+        return critical;
+    }
+
     /// <summary>A tile's ground for HF, by its biome; medium dry ground where the tile cannot be read.</summary>
     public static HfGround GroundAt(PlanetTile tile) =>
         BiomeGround.TryRead(tile, out TileGround read) && read.Biome != null ? GroundWave.GroundOf(read.Biome.defName) : HfGround.Medium;

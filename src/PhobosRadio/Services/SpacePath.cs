@@ -1,3 +1,4 @@
+using Phobos.Framework;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld.Planet;
@@ -147,6 +148,54 @@ public static class SpacePath
     /// <summary>Whether either node is a satellite, so the hop is measured by <see cref="NodeMetres"/>.</summary>
     public static bool HasSpaceNode(RelayNode a, RelayNode b) => a.Owner is ISpaceNode || b.Owner is ISpaceNode;
 
-    /// <summary>Whether a band gets through the ionosphere between the ground and orbit: everything above HF, and HF from the rules' limit up.</summary>
-    public static bool Crosses(BandDef band, RadioRulesDef rules) => band.path != BandPath.Hf || band.centreMHz >= rules.orbitIonosphereMHz;
+    /// <summary>
+    /// Whether a band could ever get through the ionosphere between the ground and orbit, at some hour: everything above HF, and HF from the
+    /// quietest sky's critical frequency up (Radio 0.251.0). Whether it does now is <see cref="CrossesNow"/>'s to say.
+    /// </summary>
+    public static bool Crosses(BandDef band, RadioRulesDef rules) => band.path != BandPath.Hf || band.centreMHz >= IonosphereRule.LeastCriticalMHz;
+
+    /// <summary>
+    /// Whether a band gets through the ionosphere on a hop now (Radio 0.251.0; docs/development/radio-from-orbit.md, OH4): everything above HF;
+    /// HF only above the F2 layer's critical frequency where the path pierces it, raised by the secant of the angle it meets the layer at
+    /// (<see cref="IonosphereRule"/>), at each end on the ground. A bounce pierces near each station (<paramref name="bounce"/>
+    /// [simplification]). With no ground elevation known, or no HF tables, the rules' fixed limit, as before.
+    /// <para>Cost: HF bands only, a slerp and a kept look-up (<see cref="HfService.CriticalMHz"/>) for each end on the ground.</para>
+    /// </summary>
+    public static bool CrossesNow(BandDef band, PlanetTile? tileA, PlanetTile? tileB, SkyHop? sky, bool bounce, RadioRulesDef rules)
+    {
+        if (band.path != BandPath.Hf) return true;
+        if (sky is not { AnyOnGround: true } hop) return band.centreMHz >= rules.orbitIonosphereMHz;
+        double limit = 0;
+        if (!double.IsNaN(hop.ElevationARadians) && tileA is { } a) limit = LimitMHz(a, bounce ? null : tileB, hop.ElevationARadians, rules);
+        if (!double.IsNaN(hop.ElevationBRadians) && tileB is { } b) limit = System.Math.Max(limit, LimitMHz(b, bounce ? null : tileA, hop.ElevationBRadians, rules));
+        bool passes = band.centreMHz >= limit;
+        string variant = passes ? "pass" : "shut";
+        if (Seen.Wants("radio.orbit-ionosphere", null, variant))
+            Seen.Note("radio.orbit-ionosphere", null, band.label, variant, new[]
+            {
+                new System.Collections.Generic.KeyValuePair<string, double>("bandMHz", band.centreMHz),
+                new System.Collections.Generic.KeyValuePair<string, double>("limitMHz", limit),
+            });
+        return passes;
+    }
+
+    /// <summary>
+    /// The lowest frequency that passes the layer from a station on the ground toward something this high in its sky, in MHz: the critical
+    /// frequency where the path pierces the layer, toward <paramref name="toward"/> (over the station itself without it), times the secant.
+    /// </summary>
+    public static double LimitMHz(PlanetTile ground, PlanetTile? toward, double elevationRadians, RadioRulesDef rules)
+    {
+        double radius = rules.orbitPlanetRadiusMetres;
+        Vector3 from = Find.WorldGrid.GetTileCenter(ground).normalized, at = from;
+        if (toward is { Valid: true } far)
+        {
+            Vector3 there = Find.WorldGrid.GetTileCenter(far).normalized;
+            float whole = Vector3.Angle(from, there) * Mathf.Deg2Rad;
+            if (whole > 1e-4f)
+                at = Vector3.Slerp(from, there, Mathf.Clamp01((float)(IonosphereRule.PierceAngleRadians(elevationRadians, radius, IonosphereRule.LayerHeightMetres) / whole)));
+        }
+        return HfService.CriticalMHz(at) is { } critical
+            ? IonosphereRule.CrossingMHz(critical, elevationRadians, radius, IonosphereRule.LayerHeightMetres)
+            : rules.orbitIonosphereMHz;
+    }
 }

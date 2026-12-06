@@ -62,6 +62,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.251.0] - 2026-12-06 - Draft
+
+Radio from a home in orbit, slice 2 (OH4 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records). Not
+yet tested in game (row 1984). No setting is new.
+
+### Changed
+
+- **HF to and from orbit follows the sky** (the owner's card: a live limit from the HF sky): in place of a fixed 12 MHz, an HF band
+  reaches orbit only above the critical frequency of the layer where its path crosses it, read from the same HF tables as skywave
+  for that place, season, hour and sunspots, and raised the lower the path runs over the horizon. So 20 m gets through at night and
+  straight up by day but not low at midday, 10 m nearly always, and 40 m only on a quiet night, nearly overhead. A bounce off
+  something in orbit must pass at both stations. Without the HF tables the fixed limit stands, as before.
+
 ## [0.250.1] - 2026-12-06 - Draft
 
 A faction call goes out from the station that carries it (radio menus made clear, MC11). Not yet tested in game (row 1985). No

@@ -230,8 +230,9 @@ public static class LinkBudgetService
             ScatterPath? scattered = null;
             if (space)
             {
-                // Radio 0.100.0: ground to orbit is free space, with no ground wave, hills or horizon; HF only from the ionosphere's limit up.
-                if (!SpacePath.Crosses(band, rules)) continue;
+                // Radio 0.100.0: ground to orbit is free space, with no ground wave, hills or horizon; HF only from the ionosphere's limit up,
+                // which follows the sky where the path pierces it since Radio 0.251.0 (docs/development/radio-from-orbit.md, OH4).
+                if (!SpacePath.CrossesNow(band, tileA, tileB, sky, bounceSquareMetres > 0, rules)) continue;
                 // Radio 0.132.0 (EM1): a bounce off an object in orbit is the bistatic sum over both ranges, never two hops.
                 pathLoss = bounceSquareMetres > 0 ? EmeRule.LossDb(band.centreMHz, bounceSquareMetres, distanceMetres, bounceRangeBMetres)
                     : PathLossDb(distanceMetres, band);
