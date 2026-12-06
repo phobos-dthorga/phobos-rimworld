@@ -13,6 +13,8 @@ public static class RadioResultDefOf
     public static PhobosMailResultDef PhobosRadioResult_Advice = null!;
     public static PhobosMailResultDef PhobosRadioResult_Care = null!;
     public static PhobosMailResultDef PhobosRadioResult_Came = null!;
+    public static PhobosMailResultDef PhobosRadioResult_Held = null!;
+    public static PhobosMailResultDef PhobosRadioResult_Sent = null!;
 
     static RadioResultDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioResultDefOf));
 }

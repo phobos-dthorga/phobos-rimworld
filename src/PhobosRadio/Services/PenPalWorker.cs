@@ -244,6 +244,9 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         Pawn reader = fromOurs ? other : ours;
         PenPalStory story = Loss(writer, pair.told) ?? PenPalLetters.StoryOf(writer, reader, Rules, pair.told);
         string text = PenPalLetters.Write(words, FactsOf(pair, writer, reader, fromOurs, story, PenPalEvent.News), PenPalLetters.Ours);
+        // Radio 0.271.0: what went with the colony's last letter is thanked for first.
+        string thanks = fromOurs ? "" : MailAnswers.GiftThanks(pair);
+        if (thanks.Length > 0) text = thanks + " " + text;
         string heard = pair.Fact(Heard);
         // What its reader is told by it stands before it goes: a carrier may hand it over at once.
         pair.SetFact(Heard, story.Topic);
@@ -254,6 +257,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
             return false;
         }
         if (story.Mark.Length > 0) pair.told.Add(story.Mark);
+        if (thanks.Length > 0) MailAnswers.Thanked(pair);
         pair.SetFact(Wrote, text);
         pair.SetFact(fromOurs ? OursWrote : TheirsWrote, "yes");
         if (Seen.Wants("radio.pen-wrote", writer, story.Topic)) Seen.Note("radio.pen-wrote", writer, "to " + reader.LabelShort + ": " + text, story.Topic);

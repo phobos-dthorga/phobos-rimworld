@@ -92,6 +92,8 @@ public static class RadioMail
         if (item.HomeMap is not { } from) return;
         PhobosMessage message = Brought(item, RadioMailDefOf.PhobosRadio_ToPrint, from.Parent, to.Parent, item.RequestBits, content.LabelNoCount.CapitalizeFirst(), words);
         message.note = text;
+        // Radio 0.271.0: a lesson's teacher, for "Thank the teacher".
+        MailAnswers.NoteTeacher(message, content);
         // One that waits to be printed is no thing on any map yet; once it is, the game saves it there.
         if (content.Spawned) message.thing = content;
         PhobosMail.Deliver(message);

@@ -194,6 +194,12 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2033": {"parts": {
+      "Hold this for us": [{"key": "radio.mail-answer", "variant": "hold"}],
+      "Thank the teacher": [{"key": "radio.mail-answer", "variant": "thank"}],
+      "Tell them how it went": [{"key": "radio.mail-answer", "variant": "told"}],
+      "Send something with the next one": [{"key": "radio.mail-answer", "variant": "gift"}]
+    }},
     "2032": {"parts": {
       "a level (N) doctor's advice": [{"key": "framework.mail-result", "variant": "PhobosRadioResult_Advice"}],
       "both opinions are added": [{"key": "framework.mail-result", "variant": "PhobosMailResult_Opinion"}],

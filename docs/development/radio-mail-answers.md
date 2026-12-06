@@ -1,6 +1,6 @@
 # Mail that answers back: replies with results, Sent, more kinds, and pictures of ties (7 Dec 2026)
 
-**Status (7 Dec 2026):** **slices 0 to 4 are built** (slice 4 without MA21 and MA22), on the owner's word: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0), [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0), [promises and trust](#slice-3-as-built) (MA13 to MA15; Radio 0.268.0, Framework 0.507.0) and [towns that write truly](#slice-4-as-built) (MA17 to MA20; Radio 0.269.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026; the rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
+**Status (7 Dec 2026):** **slices 0 to 4 are built** (slice 4 without MA21 and MA22), on the owner's word: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0), [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0), [promises and trust](#slice-3-as-built) (MA13 to MA15; Radio 0.268.0, Framework 0.507.0) [towns that write truly](#slice-4-as-built) (MA17 to MA20; Radio 0.269.0), and [the replies left from slices 1 to 3](#the-left-out-pieces-as-built) (Radio 0.270.0 and 0.271.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026; the rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
 
 **Where it came from:** the owner, on 7 Dec 2026, with five pictures of Mail and data in play [O]:
 
@@ -371,6 +371,19 @@ Built 7 Dec 2026 (Radio 0.269.0). No setting is new. What differs from the rows 
 - **MA20**: a town's news says its land is poor (the lowest grade of `LandQualityRule`) and names pemmican as short, so Send what is short answers it; or rich (the highest), with food to spare, in words only: its prices are the game's. Bad and good years are not read.
 - **Not built, and why**: **MA21** (soil and seed by post) needs D'thorga Farming to read a town's advice into its next good year, which waits on that mod's side. **MA22** (a weakened town writes): `TownLosses` weakens the home town of a beaten raid, which is nearly always at war with the colony, so a friendly weakened town hardly ever occurs; the hostile road to peace "in steps" is a design of its own. The agent recommends leaving MA22 until the owner wants a peace road by letters.
 - **Cost**: a town's letter, one look along the ties when something happens in a town (a few times a day across the world); the replies, only when Answer is pressed; size and land, a lookup each when a reply or news is worked out. **Not measured.**
+
+## The left-out pieces as built
+
+Built 7 Dec 2026 on the owner's word ("the smaller pieces left out, so that they are not lost"), each its own commit:
+
+- **Slice 1's results for care and friends** (Radio 0.270.0): see slice 1 above.
+- **Slice 2's replies by kind** (Radio 0.271.0; `MailAnswers` decides, the four workers in `AnswerReplies.cs` only call it):
+  - **Hold this for us**, on a town's prices: the town's `TradePriceImprovementOffsetForPlayer` is 3% [A] higher for 10 days [A], in the same postfix as a close town's favour, so the trade window shows it as the game shows its own. A simplification: it holds every price a little, not the one line; it lasts its days rather than ending when a caravan trades. One hold a town at a time. Saved in `GameComponent_PhobosSatelliteMail` as a short list (`PriceHold`); the price reads it without allocating. **We have this to sell is not built**: the game's traders already buy what a caravan brings, and nothing of ours would change what they pay; it waits for a reason to exist.
+  - **Thank the teacher**, on a lesson brought to print: the letter keeps the teacher's id (`RecordedLesson.TeacherId`); the teacher, while they live and are the colony's, gains "thanked for my lesson" (+3 for 5 days, stacking 3 [A]). "3 people studied it" is not counted.
+  - **Tell them how it went**, on a counsellor's answer: the letter keeps the correspondence's number; trust grows by 0.1 [A], about one exchange, and `TherapyRule.Quality` reads trust, so the next answer is better. Sent by the player; nothing sends it by itself after 3 days. A doctor's advice has no correspondence to grow, so it has no such reply.
+  - **Send something with the next one**, on a friend's letter: up to 5 [A] of the first of chocolate, beer, insect jelly, a smokeleaf joint, ambrosia or psychite tea [A] in the home's stores goes at once (no carrier is modelled); trust grows by 0.06 [A] and the friend's next letter opens with thanks naming it. One waits at a time.
+  - Each adds its result under the letter: a new `PhobosRadioResult_Held` and `PhobosRadioResult_Sent`, and the Framework's Mood and Trust. Each is sent once a letter.
+- **Cost**: nothing runs by itself. The price hold is a loop over a list of a handful, read where the game asks a town's price; the rest happens on a press. **Not measured.**
 
 ## What a next game would need
 

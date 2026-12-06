@@ -175,4 +175,15 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioReply_SilverShort>{HOME} has {HAVE} silver in its stores, short of {COUNT}.</PhobosRadioReply_SilverShort>
   <PhobosRadioAsk_NewsLandPoor>Little grows here, and we are short of food.</PhobosRadioAsk_NewsLandPoor>
   <PhobosRadioAsk_NewsLandRich>The land is kind to us, and we have food to spare.</PhobosRadioAsk_NewsLandRich>
+  <!-- Radio 0.271.0: replies with an effect of their own (MailAnswers). -->
+  <PhobosRadioReply_HoldSays>{TOWN} keeps its prices {PERCENT}% kinder for you for {DAYS} days, for your caravan to come.</PhobosRadioReply_HoldSays>
+  <PhobosRadioReply_HoldAlready>{TOWN} is holding its prices for you already.</PhobosRadioReply_HoldAlready>
+  <PhobosRadioReply_ThankSays>{WHO} hears that the lesson is being used here.</PhobosRadioReply_ThankSays>
+  <PhobosRadioReply_ToldSays>{WHO} hears how their words were taken, and trusts you more for it. Their next answer fits better.</PhobosRadioReply_ToldSays>
+  <PhobosRadioReply_ToldResult>{WHO} heard how it went: {STAGE}</PhobosRadioReply_ToldResult>
+  <PhobosRadioReply_AlreadySent>This reply has been sent already.</PhobosRadioReply_AlreadySent>
+  <PhobosRadioReply_GiftSays>{GIFT} from your stores goes with the next letter to {WHO}.</PhobosRadioReply_GiftSays>
+  <PhobosRadioReply_GiftSaysNone>A small thing from your stores would go with the next letter to {WHO}.</PhobosRadioReply_GiftSaysNone>
+  <PhobosRadioReply_GiftWaiting>Something is waiting to go to {WHO} with the next letter already.</PhobosRadioReply_GiftWaiting>
+  <PhobosRadioReply_GiftNone>{HOME} has nothing small to send in its stores: chocolate, beer, insect jelly, a smokeleaf joint, ambrosia or psychite tea.</PhobosRadioReply_GiftNone>
 </LanguageData>

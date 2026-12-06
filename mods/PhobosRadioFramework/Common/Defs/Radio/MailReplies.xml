@@ -161,4 +161,52 @@
     </kinds>
     <order>6</order>
   </Phobos.Framework.Mail.PhobosMailReplyDef>
+  <!--
+    Replies with an effect of their own (Radio 0.271.0; docs/development/radio-mail-answers.md, "Replies by kind"): hold a town's prices, thank a lesson's teacher, tell a counsellor
+    how it went, and send a friend something with the next letter. What each does is D'thorga Radio's MailAnswers; the labels are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyHoldPrices</defName>
+    <label>hold this for us</label>
+    <description>Asks the town to keep its prices a little kinder for you until your caravan comes.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyHoldPrices</workerClass>
+    <kinds>
+      <li>PhobosRadio_Prices</li>
+    </kinds>
+    <order>10</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyThankTeacher</defName>
+    <label>thank the teacher</label>
+    <description>A word of thanks to whoever recorded the lesson.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyThankTeacher</workerClass>
+    <kinds>
+      <li>PhobosRadio_ToPrint</li>
+    </kinds>
+    <order>10</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyHowItWent</defName>
+    <label>tell them how it went</label>
+    <description>Tells the counsellor how their words were taken, so their next answer fits better.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyHowItWent</workerClass>
+    <kinds>
+      <li>PhobosRadio_CounsellorsAnswer</li>
+    </kinds>
+    <order>10</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplySendGift</defName>
+    <label>send something with the next one</label>
+    <description>A small thing from your stores goes with the next letter to them.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySendGift</workerClass>
+    <kinds>
+      <li>PhobosRadio_FriendsLetter</li>
+    </kinds>
+    <order>10</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
 </Defs>

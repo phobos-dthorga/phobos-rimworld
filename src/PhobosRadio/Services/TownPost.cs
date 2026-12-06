@@ -143,5 +143,7 @@ internal static class Patch_Settlement_TradePriceFavour
     static void Postfix(Settlement __instance, ref float __result)
     {
         if (TownPost.Stage(__instance) >= TownPost.PricesFrom) __result += TownPost.PriceFavour;
+        // Radio 0.271.0: a town holding its prices for the colony, after "Hold this for us" (MailAnswers).
+        if (MailAnswers.Held(__instance)) __result += MailAnswers.HoldFavour;
     }
 }

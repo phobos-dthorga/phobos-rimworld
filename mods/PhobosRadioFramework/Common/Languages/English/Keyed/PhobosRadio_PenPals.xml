@@ -87,4 +87,6 @@ If {NAME} writes, they will each have two letters in the same hand, and will be 
   <!-- What came of a friend's letter, as results (Radio 0.270.0; docs/development/radio-mail-answers.md, MA11 and MA12). -->
   <PhobosRadioPen_ResultStage>{OURS} and {OTHER}: {STAGE} ({COUNT} letters read here)</PhobosRadioPen_ResultStage>
   <PhobosRadioPen_ResultOpinion>{WHO} of {OF}</PhobosRadioPen_ResultOpinion>
+  <!-- Radio 0.271.0: what went with the colony's last letter, thanked for at the start of the next one back. -->
+  <PhobosRadioPen_ThanksForGift>Thank you for what came with your letter: {GIFT}.</PhobosRadioPen_ThanksForGift>
 </LanguageData>

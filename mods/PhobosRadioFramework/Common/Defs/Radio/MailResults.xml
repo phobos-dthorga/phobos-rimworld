@@ -32,4 +32,22 @@
     <colour>(0.92, 0.80, 0.50)</colour>
     <order>45</order>
   </Phobos.Framework.Mail.PhobosMailResultDef>
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_Held</defName>
+    <label>prices held</label>
+    <line>{WHO}: prices held, {AMOUNT}% kinder</line>
+    <lineForDays>{WHO}: prices held, {AMOUNT}% kinder, for {DAYS} days</lineForDays>
+    <mark>Square</mark>
+    <colour>(0.85, 0.85, 0.85)</colour>
+    <order>46</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_Sent</defName>
+    <label>sent with the next one</label>
+    <line>Goes with the next letter: {WHO}</line>
+    <mark>Square</mark>
+    <colour>(0.92, 0.80, 0.50)</colour>
+    <order>47</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
 </Defs>

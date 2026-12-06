@@ -141,7 +141,12 @@ public static class MailedTherapy
         PhobosTape? tape = form == TherapyForm.Letter ? null : Tape(counsellor, patient, home, message.words, form == TherapyForm.Video, quality);
         CareReply? reply = forBadDay ? null : new CareReply { patient = patient, counsellorName = counsellor.LabelShortCap, home = home.Parent, tape = tape, quality = quality, at = Now };
         if (reply != null) waiting.Add(reply);
-        if (pair != null) Correspondences.Exchanged(pair);
+        if (pair != null)
+        {
+            Correspondences.Exchanged(pair);
+            // Radio 0.271.0: for "Tell them how it went".
+            MailAnswers.NotePair(message, pair);
+        }
 
         message.note = (forBadDay ? "PhobosRadioCare_NoteBadDay" : "PhobosRadioCare_Note" + form).Translate(who, by).Resolve();
         // Radio 0.270.0 (MA11): how far the two trust each other stands under it as a result, no longer in the note.

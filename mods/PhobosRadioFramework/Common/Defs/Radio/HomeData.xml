@@ -147,6 +147,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- Radio 0.271.0: a teacher whose recorded lesson another home thanked them for ("Thank the teacher"). The figures are the agent's [A]. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_ThankedForLesson</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>thanked for my lesson</label>
+        <description>Our other home wrote to thank me for the lesson I recorded. Somebody there is learning from it.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <JobDef>
     <defName>PhobosRadio_RecordLesson</defName>
     <driverClass>Phobos.Radio.Work.JobDriver_PhobosRecordLesson</driverClass>

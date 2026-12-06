@@ -64,6 +64,10 @@
 | A town's news | **Good wishes**; **Ask after** each neighbour it names, which asks that town for its own news |
 | A town's answer to your letter | **Write on** |
 | A letter from another of your homes | **Good news** |
+| A town's prices | **Hold this for us**: the town's prices are 3% kinder for you for 10 days, until your caravan comes. One hold at a time with each town |
+| A lesson from another home | **Thank the teacher**: whoever recorded it is glad to hear it (+3 mood for 5 days) |
+| A counsellor's answer | **Tell them how it went**: the two trust each other more, and the counsellor's next answer is better for it |
+| A pen friend's letter | **Send something with the next one**: up to 5 chocolate, beer, insect jelly, a smokeleaf joint, ambrosia or psychite tea from your stores, the first you have. Your friends grow a little closer, and their next letter thanks you for it |
 
 - **Each reply shows what it takes before it goes**: its size there and back, how long its answer would take, and any goodwill it costs. **In green, what may come of it**, such as "+2 goodwill", or "+3 to +6 mood for 3 days" at your other home.
 - **A greyed Send button has its reason over it**, such as no way of mail reaching them now.

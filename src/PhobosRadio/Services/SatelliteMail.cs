@@ -1378,6 +1378,7 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
         HomePrinting.Clear();
         DeskWork.Clear();
         SkySurvey.Clear();
+        MailAnswers.Clear();
     }
 
     public override void GameComponentTick()
@@ -1403,6 +1404,8 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
         HomePrinting.ExposeData();
         DeskWork.ExposeData();
         SkySurvey.ExposeData();
+        // Radio 0.271.0: towns holding their prices for the colony.
+        MailAnswers.ExposeData();
     }
 
     public override void FinalizeInit()
