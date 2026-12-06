@@ -137,6 +137,12 @@ Paid, in-world pictures (the owner's rule of 22 Nov 2026), two tries each, at th
 (JAM11: amplifier stages, cooling, a taller mast, aimed antennas, the follower's receiver) come later, with their own list. The console's
 button icons (open the console, pick bands) are not paid: they go to a local night run with the other icons.
 
+**Made on the owner's card of 6 Dec 2026, "Buy them, up to US$1.50"**: the request is `assets/phobos-radio/requests/jammers-paid.json`
+(`gpt-image-2`, medium quality, references our radio mast, amplifier and HF station desk, all our own art). The barrage jammer was the
+pilot, one try first, looked at at native size, then its second; the band jammer and the console's south facing two tries each. **Six
+tries, US$0.29**, against US$1.50. Each is offered on the Picks page; the console's east and north facings are made from its pick, by a
+reference edit of it, when slice 14 is built. Not yet picked.
+
 ## An order of slices [A]
 
 1. GAT5 and GAT7 (one emitter model) from [three frameworks to gather](frameworks-to-gather-2026-12-06.md).

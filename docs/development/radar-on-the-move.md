@@ -4,8 +4,8 @@
 the whole research round): not yet tested in game, test row 1951; **a `perf.py` recording before and after is owed** (the owner was
 asleep). **Part A's RMV1, RMV2 and RMV6 to RMV9 are built** (Framework 0.481.0, Radio Framework 0.236.0, slice 11): not yet tested in
 game, test row 1956; perf recording owed, before and after; what each row left owed is in its row. **RMV3 and RMV4 (slice 21) wait for their
-paid art** (the night's go of 6 Dec 2026: no art generated, the list and cost written instead): see "The art slice 21 needs" below and the
-decision card `carried-radar-art`. RMV5 waits for the boats to be tested in game. Both parts lean on
+paid art**: made on the owner's card of 6 Dec 2026 ("Buy them, up to US$2.10") and waiting for the owner's picks; see "The art slice 21
+needs" below. RMV5 waits for the boats to be tested in game. Both parts lean on
 [three frameworks to gather](frameworks-to-gather-2026-12-06.md) (the world map kit, one emitter model, devices on vehicles).
 
 The owner, 6 Dec 2026 [O]:
@@ -156,6 +156,14 @@ rule that an upgrade is drawn on what it is fitted to; over another author's air
 
 **Cost: seven pictures, two tries each: about US$0.77, at most US$2.10 at the ceiling.** Button icons (raise and lower the mast, the dome's
 scope) are not paid: they go to a local night run.
+
+**Made on the owner's card of 6 Dec 2026, "Buy them, up to US$2.10"**: the request is `assets/phobos-framework/requests/carried-radar-paid.json`
+(`gpt-image-2`, medium quality). The dome over an aircraft was the pilot: its first try, with no reference, was right in shape but
+thin-lined and bare beside our art, so the rest took our line transformer as a style reference (one correction). **Five pictures, two tries
+each, US$0.54** against US$2.10: **two fewer than the list**, since the mast's facing across the truck is its facing along it turned a
+quarter, a free derivation. Each is offered on the Picks page **The raised mast's shadow came through the cutout as a solid pale slab**: when its pick is applied, a script
+strips the slab and lays a see-through dark shadow under the head (free, by script, not another paid try), so the pick is by the head.
+Not yet picked.
 
 ## Links
 

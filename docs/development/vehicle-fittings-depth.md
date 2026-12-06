@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 is built as a depth model on the owner's card (Framework 0.493.0, test row 1974). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is built as a switch between friends only and answering everyone (the owner's card of 6 Dec 2026; Framework 0.492.0, Radio Framework 0.245.0, test row 1973). Nothing in FDP is left unbuilt or unasked; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's pick of its mast picture (the card answered: a new weather-mast mount on every loadout). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 is built as a depth model on the owner's card (Framework 0.493.0, test row 1974). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is built as a switch between friends only and answering everyone (the owner's card of 6 Dec 2026; Framework 0.492.0, Radio Framework 0.245.0, test row 1973). Nothing in FDP is left unbuilt or unasked; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -159,7 +159,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | **Built** as phobos-modkit 1.196.0's `effects depth`, not in vehicle-bindings: see "FDP5 as built" |
 | FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | **Built**, Framework 0.486.0, row 1964 |
 | FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | **Built**, Framework 0.487.0, Medical 0.48.0, row 1965 |
-| FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | **Waits for a card** (`vehicle-weather-kit`): see "FDP8 waits" |
+| FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | **Waits for its picture's pick**: see "FDP8 waits" |
 | FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | **Built**, Framework 0.488.0, row 1966 |
 | FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | **Built**, Framework 0.489.0, row 1967 |
 | FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | **Built**, Framework 0.490.0, row 1968 |
@@ -281,7 +281,14 @@ D'thorga Framework 0.487.0 and D'thorga Medical 0.48.0; test row 1965. Not yet t
 
 ## FDP8 waits (slice 28, 6 Dec 2026)
 
-Not built: two things want the owner, asked as the card `vehicle-weather-kit` in `config/decisions.json`.
+**The owner's card (6 Dec 2026): "A new weather-mast mount on every loadout"**, against the agent's lean to the cabin or avionics mount
+with the barometer's picture: a place of its own on each vehicle, every loadout gaining a row, and a new picture bought for the mast.
+**The picture is made**: `assets/phobos-weather/requests/weather-mast-paid.json` (`gpt-image-2`, two tries, US$0.11; references our snorkel
+fitting icon and D'thorga Weather's screen), offered on the Picks page. **The slice is built once it is picked** (the owner's rule: real
+art before the first test, and no stand-in for a fitting's picture): the mount appended to every loadout as the hook mount is, the kit a
+fitting on it in D'thorga Weather's Vehicle Framework folder, and its own test row.
+
+Before the answer, two things wanted the owner, asked as the card `vehicle-weather-kit`:
 
 - **What was found**: the colony's weather instruments are D'thorga Weather's, so the kit is that mod's, in a folder that loads only
   with Vehicle Framework (a tie-in, optional both ways). **On the world map nothing has weather of its own**: the game makes a map's
@@ -402,8 +409,8 @@ setting it aside. Why not the off switch, as the card's context found [observed 
 - **The switch** (`Transponder`, `TransponderButton`): a toggle, "Transponder answers everyone", on every one of the player's aircraft (a
   vehicle with Vehicle Framework's launcher), off as it comes, saved on the vehicle (`PhobosVehicleSystems_TransponderEveryone`). **Also in
   flight on the world map**, where the choice matters most: Vehicle Framework offers an aircraft in flight none of its comps' buttons, so a
-  postfix on `AerialVehicleInFlight.GetGizmos` adds this one [A]. It borrows the radar station's picture until its own icon is drawn (owed:
-  a night-run icon).
+  postfix on `AerialVehicleInFlight.GetGizmos` adds this one [A]. It borrows the radar station's picture until its own icon is drawn (queued
+  for the next local night run: `assets/phobos-framework/requests/night-27-icons-ahead.json`).
 - **Answering everyone, against a site that is no enemy**: it knows whose the aircraft is and never fires at it by mistake, both on the way
   (`SkyDanger_Sites`, which the prompt before a flight reads) and as it flies (`EnemySkies.Look`). Friends only, a neutral's or an ally's
   site may still take it for an enemy with the friendly-fire setting on, as before.
