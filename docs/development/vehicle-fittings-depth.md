@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 waits for the owner's card (`snorkel-wading-depth`; the agent leans to setting it aside). FDP13 and FDP14 are not built yet; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 waits for the owner's card (`snorkel-wading-depth`; the agent leans to setting it aside). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -164,7 +164,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | **Built**, Framework 0.489.0, row 1967 |
 | FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | **Built**, Framework 0.490.0, row 1968 |
 | FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | **Waits for a card** (`snorkel-wading-depth`): see "FDP12 waits" |
-| FDP13 | **Extra fuel weighs what it holds** | The fuel model | — |
+| FDP13 | **Extra fuel weighs what it holds** | The fuel model | **Built**, Framework 0.491.0, row 1969 |
 | FDP14 | **A transponder you can switch off**: an unknown contact to every radar, ours and theirs | The radar's friend-or-foe rule (RD9) | [Radar on the move](radar-on-the-move.md) |
 
 ## The four questions
@@ -355,3 +355,18 @@ Not built: the agent recommends setting it aside, asked as the card `snorkel-wad
 - **So the work buys nothing a player sees now.** The two other options on the card: a bow wave (speed through water raises it at the
   intake; players cannot set a vehicle's speed, so it reads as chance), or the depth model anyway, ready for a mod with deeper fordable
   water.
+
+## FDP13 as built (slice 33, 6 Dec 2026)
+
+D'thorga Framework 0.491.0; test row 1969. Not yet tested in game.
+
+- **What was there**: the drivetrain weighed the fuel as the tank's share full times the design's full-tank mass, so a full auxiliary
+  or ferry tank weighed no more than a full main tank; and the kilograms a unit weighs (read by the cruising height and the landing
+  check) fell as an extra tank raised the capacity.
+- **Now** (`FuelMassRule`, with tests): each unit aboard weighs the design's full-tank mass over the design's own capacity (Vehicle
+  Framework's `fuelCapacity` in the Def, before any fitting or upgrade enlarges it). A ferry tank's three quarters again of fuel weighs
+  three quarters again, full; the drivetrain, the hover power, the cruising height and the landing check all read it.
+- **Max gross is unchanged** (the design's, with a full main tank): an aircraft with a full ferry tank and a full cabin can be over it,
+  as real ferry flights often are; the tanks' cargo cost (0.85 and 0.7 of the cargo room) still stands for the tanks themselves.
+- **Words**: both tanks' descriptions say that full they weigh as much more.
+- **Cost**: unchanged: a multiplication where a share was.

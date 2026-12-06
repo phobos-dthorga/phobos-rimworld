@@ -546,7 +546,14 @@ public sealed class Powertrain
                 if (turret.loadedAmmo != null && turret.shellCount > 0) total += turret.loadedAmmo.BaseMass * turret.shellCount * Math.Max(0.01f, turret.def.chargePerAmmoCount);
             }
         }
-        if (vehicle.CompFueledTravel != null) total += vehicle.CompFueledTravel.FuelPercent * fuelKgFull;
+        // Slice 33 of the 6 Dec 2026 round (FDP13): every unit aboard weighs the design's own, so an auxiliary or ferry tank's fuel weighs too.
+        if (vehicle.CompFueledTravel is { } tank)
+        {
+            total += FuelMassRule.Kg(tank.Fuel, fuelKgFull, tank.Props.fuelCapacity);
+            if (tank.Fuel > tank.Props.fuelCapacity + 0.5f && Seen.Wants("vehicles.extra-fuel-weighs", vehicle))
+                Seen.Note("vehicles.extra-fuel-weighs", vehicle, vehicle.LabelShort, null,
+                    new[] { new KeyValuePair<string, double>("extra kg", FuelMassRule.Kg(tank.Fuel - tank.Props.fuelCapacity, fuelKgFull, tank.Props.fuelCapacity)) });
+        }
         massKg = total;
         return massKg;
     }
@@ -862,7 +869,8 @@ public sealed class Powertrain
     public (bool dry, bool wet, double margin) HoverCheck() => HoverCheck(MassKg(), comp.Ambient, comp.AirPressure);
 
     /// <summary>The kilograms of fuel one unit of the tank weighs (Framework 0.140.0), so a journey's burn can be taken off the weight.</summary>
-    public double FuelKgPerUnit => comp.Vehicle.CompFueledTravel is { FuelCapacity: > 0 } fuel ? fuelKgFull / fuel.FuelCapacity : 0;
+    /// <summary>Kilograms a unit of fuel weighs, from the design's full tank (FDP13: not the fitted capacity, which an extra tank enlarges).</summary>
+    public double FuelKgPerUnit => comp.Vehicle.CompFueledTravel is { } fuel ? FuelMassRule.KgPerUnit(fuelKgFull, fuel.Props.fuelCapacity) : 0;
 
     /// <summary>The same check at another weight and in another place's air (Framework 0.140.0: the landing check at a journey's end):
     /// the destination tile's temperature and, where the engine breathes air, its pressure.</summary>

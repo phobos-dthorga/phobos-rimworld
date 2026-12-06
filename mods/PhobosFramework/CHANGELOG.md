@@ -77,6 +77,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.491.0] - 2026-12-06 - Draft
+
+Extra fuel weighs what it holds. Not yet tested in game (row 1969). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP13).
+
+### Changed
+
+- **Extra fuel weighs what it holds** (FDP13, slice 33 of the 6 Dec 2026 round): fuel in an auxiliary or ferry tank now weighs as much a unit as the main tank's, where a full extra tank used to weigh no more than a full main tank. A vehicle with one full is heavier, so it climbs, hovers and cruises high as a heavier vehicle does. The tanks' descriptions say so.
+
+### For modders
+
+- **FuelMassRule**, with tests; the drivetrain's fuel kilograms a unit come from the design's own tank capacity.
+
 ## [0.490.0] - 2026-12-06 - Draft
 
 Run-flat tyres drive on a flat. Not yet tested in game (row 1968). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP11).

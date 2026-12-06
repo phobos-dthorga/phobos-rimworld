@@ -34,7 +34,7 @@
     },
     "PhobosFitting_AuxFuelTank": {
       "depth": "flat",
-      "note": "fuelCapacityFactor; extra fuel weighs as a share of the base tank (FDP13)"
+      "note": "fuelCapacityFactor; its fuel weighs unit for unit, as the main tank's (FDP13, slice 33)"
     },
     "PhobosFitting_AviationRadio": {
       "depth": "full",
@@ -133,7 +133,7 @@
     },
     "PhobosFitting_FerryTank": {
       "depth": "flat",
-      "note": "fuelCapacityFactor; extra fuel weighs as a share of the base tank (FDP13)"
+      "note": "fuelCapacityFactor; its fuel weighs unit for unit, as the main tank's (FDP13, slice 33)"
     },
     "PhobosFitting_FoldOutCamper": {
       "depth": "full",

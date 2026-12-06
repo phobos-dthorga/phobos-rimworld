@@ -481,11 +481,12 @@
 
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <!-- Framework 0.103.0, the long range family (owner, 12 Nov 2026). Half as much fuel again, paid for in cargo space; the tank's own weight
-         and the fuel's are left to that cargo cost (a simplification). Factors, materials, work and skill authored. -->
+         is left to that cargo cost (a simplification). Since slice 33 of the 6 Dec 2026 round (FDP13) the fuel it holds weighs as the main
+         tank's does, unit for unit. Factors, materials, work and skill authored. -->
     <defName>PhobosFitting_AuxFuelTank</defName>
     <iconPath>Phobos/VehicleSystems/Fittings/AuxFuelTank</iconPath>
     <label>auxiliary fuel tank</label>
-    <description>A second tank in a cradle, plumbed to the first. It holds half as much fuel again, so the vehicle goes further between refuels, but it takes up cargo space. Taken off, any fuel it held above what the main tank takes is drained into containers beside the vehicle.</description>
+    <description>A second tank in a cradle, plumbed to the first. It holds half as much fuel again, so the vehicle goes further between refuels, but it takes up cargo space, and full it weighs as much more. Taken off, any fuel it held above what the main tank takes is drained into containers beside the vehicle.</description>
     <roles><li>AuxTankMount</li></roles>
     <materials><Steel>70</Steel><ComponentIndustrial>3</ComponentIndustrial></materials>
     <work>6000</work>
@@ -501,7 +502,7 @@
     <defName>PhobosFitting_FerryTank</defName>
     <iconPath>Phobos/VehicleSystems/Fittings/FerryTank</iconPath>
     <label>ferry tank</label>
-    <description>A large tank strapped into the cabin and plumbed to the aircraft's own. It holds three quarters as much fuel again, for a long ferry flight, but takes much of the room for cargo. Taken off, any fuel it held above what the aircraft's own tanks take is drained into containers beside it.</description>
+    <description>A large tank strapped into the cabin and plumbed to the aircraft's own. It holds three quarters as much fuel again, for a long ferry flight, but takes much of the room for cargo, and full it weighs as much more. Taken off, any fuel it held above what the aircraft's own tanks take is drained into containers beside it.</description>
     <roles><li>FerryTankMount</li></roles>
     <materials><Steel>90</Steel><ComponentIndustrial>4</ComponentIndustrial></materials>
     <work>8000</work>
