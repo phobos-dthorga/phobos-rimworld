@@ -198,4 +198,29 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioReply_SendSetSays>Promises {TOWN} a {SET} within {DAYS} days, to put back what is silent. Send it by caravan, drop pod or gift; they put it up as soon as it comes.</PhobosRadioReply_SendSetSays>
   <PhobosRadioAsk_NewsLandHardYear>It has been a hard year, and we are short of food.</PhobosRadioAsk_NewsLandHardYear>
   <PhobosRadioAsk_NewsLandGoodYear>It has been a good year, and the land is kind to us: we have food to spare.</PhobosRadioAsk_NewsLandGoodYear>
+  <!-- Radio 0.274.0: the Ties tab (MA58, MA59, MA68). -->
+  <PhobosRadioTies_Tab>Ties</PhobosRadioTies_Tab>
+  <PhobosRadioTies_TabTip>Who is tied to whom by the mail. The map draws a line for each tie, in the colour of its kind and wider the closer they are. Click a place to see its ties.</PhobosRadioTies_TabTip>
+  <PhobosRadioTies_KindFriend>Friend by letter</PhobosRadioTies_KindFriend>
+  <PhobosRadioTies_KindSweetheart>Sweetheart</PhobosRadioTies_KindSweetheart>
+  <PhobosRadioTies_KindFrenemy>Frenemy</PhobosRadioTies_KindFrenemy>
+  <PhobosRadioTies_KindCounsellor>Counsellor</PhobosRadioTies_KindCounsellor>
+  <PhobosRadioTies_KindResearch>Research partner</PhobosRadioTies_KindResearch>
+  <PhobosRadioTies_KindTown>Town</PhobosRadioTies_KindTown>
+  <PhobosRadioTies_KindHomes>Your homes</PhobosRadioTies_KindHomes>
+  <PhobosRadioTies_Between>{OURS} and {OTHER}</PhobosRadioTies_Between>
+  <PhobosRadioTies_Researcher>{WHO} of {TOWN}</PhobosRadioTies_Researcher>
+  <PhobosRadioTies_Partners>partners</PhobosRadioTies_Partners>
+  <PhobosRadioTies_NoStage>no closer yet</PhobosRadioTies_NoStage>
+  <PhobosRadioTies_Tip>{KIND}: {WHO}. {STAGE}.</PhobosRadioTies_Tip>
+  <PhobosRadioTies_Busy>A letter is on its way between them.</PhobosRadioTies_Busy>
+  <PhobosRadioTies_WhyNoPlace>Not on the map: where {WHO} lives is not known.</PhobosRadioTies_WhyNoPlace>
+  <PhobosRadioTies_WhyAway>Not on the map: {WHO} is not at one of your homes or in a caravan.</PhobosRadioTies_WhyAway>
+  <PhobosRadioTies_WhyNotHeard>Faint: nothing has come back from {WHO} yet.</PhobosRadioTies_WhyNotHeard>
+  <PhobosRadioTies_WhyFaded>Faint: silent so long that the trust has faded.</PhobosRadioTies_WhyFaded>
+  <PhobosRadioTies_WhyNoStation>Not on the map: none of your homes has a station to reach it.</PhobosRadioTies_WhyNoStation>
+  <PhobosRadioTies_None>No ties yet. Write to a town, answer a letter, or let your people take up pen friends, and they will show here.</PhobosRadioTies_None>
+  <PhobosRadioTies_Head>Every tie your mail holds. Click a row to light its line on the map, or a place on the map to see its ties.</PhobosRadioTies_Head>
+  <PhobosRadioTies_Focused>The ties of {PLACE}. Click it again, or Show all, to see every tie.</PhobosRadioTies_Focused>
+  <PhobosRadioTies_ShowAll>Show all</PhobosRadioTies_ShowAll>
 </LanguageData>

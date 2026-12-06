@@ -194,6 +194,10 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2036": {"parts": {
+      "The map shows one line for each tie": [{"key": "radio.mail-ties", "variant": "some"}],
+      "a row lights its own": [{"key": "radio.mail-ties", "variant": "row"}]
+    }},
     "2035": {"parts": {
       "Send a set": [{"key": "radio.town-reply", "variant": "set"}],
       "It has been a hard year": [{"key": "radio.town-year", "variant": "hard"}],

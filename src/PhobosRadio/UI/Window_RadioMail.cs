@@ -26,7 +26,7 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public sealed partial class Window_RadioMail : KitPanel
 {
-    enum Pane { Inbox, UnderWay, Sent, Write, Ask, Senders, Places }
+    enum Pane { Inbox, UnderWay, Sent, Write, Ask, Senders, Places, Ties }
 
     const int ReadTicks = 60, KindsTicks = 250, TownsTicks = 2500;
     const float TitleHigh = 36f, TabsHigh = 28f, Gap = 8f;
@@ -172,6 +172,8 @@ public sealed partial class Window_RadioMail : KitPanel
         if (pane == Pane.Ask) ReadAsks();
         if (pane == Pane.Senders) ReadSenders();
         if (pane == Pane.Places) ReadPlaces();
+        // Radio 0.274.0 (MA58): who is tied to whom, only while its tab is open.
+        if (pane == Pane.Ties) ReadTies();
         ReadMap();
     }
 
@@ -203,6 +205,8 @@ public sealed partial class Window_RadioMail : KitPanel
             mapWays.Add(new MailMapWay(MailMap.LegsOf(item), item, item.def?.Icon ?? SatelliteTextures.Mail, TitleOf(item) + "\n\n" + SatelliteMail.WaitText(item)));
         }
         shownWay = pane == Pane.Inbox && selected is { marks.Count: > 1 } letter ? new MailMapWay(MailMap.LegsOf(letter.marks), null, letter.kind?.Icon ?? SatelliteTextures.Mail, MailRoutes.Text(letter.marks)) : null;
+        // Radio 0.274.0 (MA59): on the Ties tab the map shows what holds, in place of what moves.
+        if (pane == Pane.Ties) ReadTieMap(Town);
         if (pane == Pane.Inbox && selected?.place is Settlement writer) Town(writer, places.Contains(writer));
         // Radio 0.189.0: those of the colony who are away, where home last heard them.
         ReadRoadMap();
@@ -232,7 +236,20 @@ public sealed partial class Window_RadioMail : KitPanel
         using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 260f, 34f), "PhobosRadioMail_Title".Translate(home.Parent.LabelCap.Named("HOME")));
         HomeButton(new Rect(inRect.xMax - 250f, inRect.y + 2f, 215f, 28f));
         var top = new Rect(inRect.x, inRect.y + TitleHigh, inRect.width, mapHigh + MailMap.FootHigh);
-        if (map.Draw(top, mapPlaces, mapWays, pane == Pane.Ask ? Asked : pane == Pane.Write && roadKey == null ? place : pane == Pane.Inbox ? selected?.place : null, shownWay, trail, pane == Pane.Write ? roadKey : null) is { } clicked) Clicked(clicked);
+        map.OwnLegend = pane == Pane.Ties ? TieLegend : null;
+        WorldObject? looked = pane switch
+        {
+            Pane.Ask => Asked,
+            Pane.Write when roadKey == null => place,
+            Pane.Inbox => selected?.place,
+            Pane.Ties => tieFocus,
+            _ => null,
+        };
+        if (map.Draw(top, mapPlaces, mapWays, looked, shownWay, trail, pane == Pane.Write ? roadKey : null) is { } clicked)
+        {
+            if (pane == Pane.Ties) TieClicked(clicked);
+            else Clicked(clicked);
+        }
         var tabs = new Rect(inRect.x, top.yMax + Gap, inRect.width, TabsHigh);
         Tabs(tabs);
         float bottom = inRect.yMax;
@@ -251,6 +268,7 @@ public sealed partial class Window_RadioMail : KitPanel
             case Pane.Ask: Ask(body); break;
             case Pane.Senders: Senders(body); break;
             case Pane.Places: Places(body); break;
+            case Pane.Ties: Ties(body); break;
         }
     }
 
@@ -290,6 +308,7 @@ public sealed partial class Window_RadioMail : KitPanel
         Tab(Pane.Ask, "PhobosRadioAsk_Tab".Translate().Resolve(), "PhobosRadioAsk_TabTip".Translate().Resolve());
         Tab(Pane.Senders, "PhobosRadioPost_TabSenders".Translate().Resolve(), "PhobosRadioPost_TabSendersTip".Translate().Resolve());
         Tab(Pane.Places, "PhobosRadioSteps_Tab".Translate().Resolve(), "PhobosRadioSteps_TabTip".Translate().Resolve());
+        Tab(Pane.Ties, "PhobosRadioTies_Tab".Translate().Resolve(), "PhobosRadioTies_TabTip".Translate().Resolve());
     }
 
     /// <summary>A place on the map: one that can be written to is chosen to write to; a home's own is whose desk this is.</summary>

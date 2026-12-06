@@ -27,7 +27,8 @@ public sealed record MailMapPlace(WorldObject? Place, string Label, Color Colour
 /// One stretch of a letter's way between two tiles, in the colour of how it was covered; <see cref="High"/> where it went over the top, by a satellite. One that is shut now is drawn
 /// in dots, with when it opens (Radio 0.188.0): <paramref name="Opens"/> in short, and <paramref name="Tip"/> in full.
 /// </summary>
-public readonly record struct MailMapLeg(PlanetTile From, PlanetTile To, Color Colour, bool High, string? Opens = null, string? Tip = null);
+/// <para>Since Radio 0.274.0 a leg may be drawn wider (<paramref name="Width"/>, nought for the usual) and fainter (its colour's alpha): the Ties tab's lines.</para>
+public readonly record struct MailMapLeg(PlanetTile From, PlanetTile To, Color Colour, bool High, string? Opens = null, string? Tip = null, float Width = 0f);
 
 /// <summary>A letter's way on the map. Under way, <see cref="Item"/> says how far along it is; with none it is one that has come, and its way is run through over and over.
 /// With no <paramref name="Icon"/> (Radio 0.254.0, the calls window's lines) nothing runs along it: it is only a line.</summary>
@@ -64,7 +65,7 @@ public sealed class MailMap
     public MailMap(float aspect) => picture = new MailMapPicture(aspect);
 
     /// <summary>What the strip under the map says the colours mean, in place of the mail's ways (Radio 0.254.0: the calls window's lines).</summary>
-    public System.Action<Rect>? OwnLegend { get; init; }
+    public System.Action<Rect>? OwnLegend { get; set; }
 
     public void Free() => picture.Free();
 
@@ -261,14 +262,15 @@ public sealed class MailMap
         foreach (MailMapLeg leg in way.Legs)
         {
             if (picture.Towards(leg.From, inside) is not { } from || picture.Towards(leg.To, inside) is not { } to) continue;
-            var colour = new Color(leg.Colour.r, leg.Colour.g, leg.Colour.b, 0.85f * strength);
+            var colour = new Color(leg.Colour.r, leg.Colour.g, leg.Colour.b, 0.85f * strength * leg.Colour.a);
+            float wide = leg.Width > 0f ? leg.Width : leg.Opens == null ? 1.4f : 1.2f;
             Vector2 last = from;
             for (int i = 1; i <= Steps; i++)
             {
                 Vector2 next = Bow(from, to, leg.High, i / (float)Steps);
                 // In dots while it is shut.
                 if (!Off(last, next, inside) && (leg.Opens == null || i % 2 == 0))
-                    Widgets.DrawLine(leg.Opens == null ? last : Vector2.Lerp(last, next, 0.25f), next, colour, leg.Opens == null ? 1.4f : 1.2f);
+                    Widgets.DrawLine(leg.Opens == null ? last : Vector2.Lerp(last, next, 0.25f), next, colour, wide);
                 last = next;
             }
         }

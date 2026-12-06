@@ -395,6 +395,14 @@ Built 7 Dec 2026 on the owner's word ("the smaller pieces left out, so that they
   - **MA20, good and bad years**: `TownPast.HardYear` is any in-play event this calendar year or last that broke the radio or cost savings (storm, burnt out, raid, set taken, struck, struck near); `GoodYear` one that added savings (a rich trader). After a hard year land one grade above the poorest is short of food too (pemmican, the same fact); rich land with a good year says "It has been a good year". Prices stay the game's, so "offers its surplus cheaply" is words only.
   - **Cost**: a look along a town's kept past (a handful of events) when its news is written. **Not measured.**
 
+## Slice 5 as built
+
+Built 7 Dec 2026 on the owner's word ("let's build what you've suggested next"), a piece a commit. No setting is new.
+
+- **Part 1, the tab and the map** (MA58, MA59, MA68; Radio 0.274.0): an eighth tab, **Ties** (the record said a seventh; Sent came first). `MailTieList` reads every tie when the tab is open: correspondences (friend, sweetheart from the pen friends' love fact, frenemy, counsellor), `MailTies` (a town and the colony, drawn from the colony's home nearest it with a station; two homes) and research partners. On the tab the window's map draws one bowed line a tie in its kind's colour [A], 1.2 to 4.4 pixels wide by closeness [A] (`MailMapLeg.Width`, new), brighter while a piece is under way between its ends, faint where it is not heard from or has faded. A click on a place lights its ties and dims the rest; a click on a row lights its line. The legend under the map is the kinds. **Not yet**: the switch to the ring (part 2); doctors (advice has no correspondence to show), family and favours are not kinds yet, since nothing of the mail holds them as ties.
+- **MA68**: every tie is listed, one with no place for an end (somebody elsewhere in the world, a town not known) faint with why, never left out.
+- **Cost**: nothing unless the tab is open; then one pass over the correspondences, ties, partners and pieces under way at the window's own reading (at most once a second of game time, or when the mail changes), and one line of 14 strokes a tie on the map. **Not measured.**
+
 ## What a next game would need
 
 The shared rule asks what cannot be generic yet. **Results, promises, trust between places, the Sent record, and the ring and banded pictures hold nothing of RimWorld**: they belong in D'thorga Framework's core as written, and the pictures in its UI kit. A next game would bring its own mail, its own kinds of result and its own places. The replies by kind, and every row of part C, are this game's.

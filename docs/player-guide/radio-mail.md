@@ -74,6 +74,15 @@
 - **Write a letter instead** opens the page to write on. A letter with no replies, such as a picture, opens that page at once.
 - **Sent says which letter a reply answered**.
 
+### Ties
+
+**The Ties tab shows who is tied to whom by the mail.** While it is open, the map above shows a line for each tie instead of the mail on its way.
+
+- **A line's colour is its kind**: a friend by letter, a sweetheart, a frenemy, a counsellor, a research partner, a town and the colony, or two of your homes. The strip under the map says which colour is which.
+- **A line's width is how close the two are**, from a thread for a new tie to a thick line for an old friendship. **It brightens while a letter is on its way** between them.
+- **Click a place on the map** to light its ties and dim the rest; click it again, or **Show all**, to see every tie alike. **Click a row** below to light that one line.
+- **Every tie is listed below the map**, with how close they are as a meter. **One that cannot be drawn is listed faint, with why**: where somebody lives is not known, nothing has come back yet, or a town's trust has faded with silence.
+
 ### Promises
 
 **Some replies promise something by a day.** The sheet shows the promise in amber, with its date.

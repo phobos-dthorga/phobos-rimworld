@@ -55,6 +55,9 @@ public class PenPalWorker : PhobosCorrespondenceWorker
 
     private protected static PenPalTurn TurnOf(PhobosCorrespondence pair) => Enum.TryParse(pair.Fact(TurnIs), out PenPalTurn turn) ? turn : PenPalTurn.Ours;
     static PenPalLove LoveOf(PhobosCorrespondence pair) => Enum.TryParse(pair.Fact(LoveIs), out PenPalLove love) ? love : PenPalLove.None;
+
+    /// <summary>Whether two who write are sweethearts now, for the Ties tab (Radio 0.274.0).</summary>
+    public static bool Sweethearts(PhobosCorrespondence pair) => LoveOf(pair) == PenPalLove.Sweethearts;
     static PenPalEvent EventOf(PhobosCorrespondence pair) => Enum.TryParse(pair.Fact(Brought), out PenPalEvent what) ? what : PenPalEvent.News;
 
     /// <summary>When the soonest of what is due is due.</summary>
