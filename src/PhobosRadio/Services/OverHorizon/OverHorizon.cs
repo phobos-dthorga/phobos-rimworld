@@ -172,7 +172,9 @@ public static class OverHorizon
         return patches.Get((receiver.ID, turn, deep, when / GenDate.TicksPerHour), _ =>
         {
             float longitude = Mathf.Atan2(halfway.x, -halfway.z) * Mathf.Rad2Deg, latitude = Mathf.Asin(Mathf.Clamp(halfway.y, -1f, 1f)) * Mathf.Rad2Deg;
-            return OverHorizonRule.Look(table, rules.Figures, HfService.YearFraction(when, longitude), HfService.Ahead(ticksAhead, HfService.SunspotsNow), latitude, patchKm, GenDate.HourFloat(when, longitude));
+            // Slice 35 of the 6 Dec 2026 round (GAT12): a receiver beside a town hears its noise.
+            return OverHorizonRule.Look(table, rules.Figures, HfService.YearFraction(when, longitude), HfService.Ahead(ticksAhead, HfService.SunspotsNow), latitude, patchKm, GenDate.HourFloat(when, longitude),
+                RadarSiteNoise.Residential(receiver));
         });
     }
 

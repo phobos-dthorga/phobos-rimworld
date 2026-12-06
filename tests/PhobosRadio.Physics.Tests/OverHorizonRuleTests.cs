@@ -9,6 +9,26 @@ namespace Phobos.Radio.Physics.Tests;
 /// <summary>The over-the-horizon radar's sum (docs/development/radio-over-the-horizon.md, OH1), run on the shipped HF tables: the record's own tables are its tests.</summary>
 public class OverHorizonRuleTests
 {
+    [Fact]
+    public void AResidentialPlaceStandsAboutTwentyDbOverAQuietOne()
+    {
+        // P.372 at 10 MHz: residential 72.5 − 27.7 = 44.8 dB over kT₀; quiet rural 53.6 − 28.6 = 25.0 dB.
+        Assert.Equal(-159.2, OverHorizonRule.ResidentialNoiseDbwPerHz(10.0), 6);
+        double quiet = 53.6 - 28.6 + OverHorizonRule.ReferenceNoiseDbwPerHz;
+        Assert.Equal(19.8, OverHorizonRule.PowerSumDb(quiet, OverHorizonRule.ResidentialNoiseDbwPerHz(10.0)) - quiet, 1);
+    }
+
+    [Fact]
+    public void TwoEqualNoisesStandThreeDbOverEither() => Assert.Equal(-160.99, OverHorizonRule.PowerSumDb(-164.0, -164.0), 2);
+
+    [Fact]
+    public void TheTownCountsLittleWhereTheSkyIsLoud()
+    {
+        // At night on the low bands the sky's own noise can stand 30 dB over the town's: the town then adds under a tenth of a dB.
+        double town = OverHorizonRule.ResidentialNoiseDbwPerHz(4.0);
+        Assert.True(OverHorizonRule.PowerSumDb(town + 30.0, town) - (town + 30.0) < 0.01);
+    }
+
     static readonly Lazy<HfTable> table = new(() =>
     {
         DirectoryInfo? at = new(AppContext.BaseDirectory);

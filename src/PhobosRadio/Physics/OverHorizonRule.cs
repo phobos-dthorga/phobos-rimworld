@@ -43,8 +43,28 @@ public static class OverHorizonRule
     public static double MarginDb(OverHorizonFigures set, double megahertz, double oneWayLossDb, double noiseDbwPerHz) =>
         set.PowerDbw + set.SendDbi + set.ReceiveDbi + 10.0 * Math.Log10(set.DwellSeconds) + SquareMetreDb(megahertz) - 2.0 * oneWayLossDb - set.LossDb - noiseDbwPerHz - set.WantedDb;
 
-    /// <summary>The best band for a patch so far away, with the hour and the latitude of the place half-way there, where the sky is met.</summary>
-    public static OverHorizonPatch Look(HfTable table, OverHorizonFigures set, double yearFraction, double sunspots, double midLatitude, double km, double localHour)
+    /// <summary>
+    /// The median man-made noise of a residential place, Fam = c − d log f (f in MHz), in dB above kT₀ (slice 35 of the 6 Dec 2026 round, GAT12):
+    /// Recommendation ITU-R P.372-18 (09/2026), §6.1.1, eq. (17), Table 1, residential c = 72.5, d = 27.7. Our HF tables were made for a quiet
+    /// rural site (c = 53.6, d = 28.6), about 20 dB lower across HF.
+    /// </summary>
+    public const double ResidentialC = 72.5, ResidentialD = 27.7;
+
+    /// <summary>kT₀ at the reference 290 K, in dBW/Hz: 10 log(1.380649 × 10⁻²³ × 290) = −203.98, as P.372 rounds it.</summary>
+    public const double ReferenceNoiseDbwPerHz = -204.0;
+
+    /// <summary>A residential place's man-made noise, dBW/Hz, at this frequency.</summary>
+    public static double ResidentialNoiseDbwPerHz(double megahertz) => ResidentialC - ResidentialD * Math.Log10(Math.Max(0.01, megahertz)) + ReferenceNoiseDbwPerHz;
+
+    /// <summary>Two noises together, in dB: their powers summed, so the louder rules and two equal ones stand 3 dB above either.</summary>
+    public static double PowerSumDb(double a, double b) => 10.0 * Math.Log10(Math.Pow(10.0, a / 10.0) + Math.Pow(10.0, b / 10.0));
+
+    /// <summary>
+    /// The best band for a patch so far away, with the hour and the latitude of the place half-way there, where the sky is met. A receiver beside a town
+    /// (<paramref name="residential"/>, GAT12) hears the town's noise power-summed with the sky's: it counts most where the sky is quiet.
+    /// </summary>
+    public static OverHorizonPatch Look(HfTable table, OverHorizonFigures set, double yearFraction, double sunspots, double midLatitude, double km, double localHour,
+        bool residential = false)
     {
         OverHorizonPatch best = OverHorizonPatch.Shut;
         for (int band = 0; band < table.BandsKHz.Count; band++)
@@ -53,7 +73,8 @@ public static class OverHorizonRule
             if (kHz < LowestKHz) continue;
             HfConditions sky = table.Look(band, yearFraction, sunspots, midLatitude, km, localHour);
             if (sky.LossDb is not { } loss || sky.OpenShare < LeastOpenShare) continue;
-            double margin = MarginDb(set, kHz / 1000.0, loss, sky.NoiseDbwPerHz);
+            double noise = residential ? PowerSumDb(sky.NoiseDbwPerHz, ResidentialNoiseDbwPerHz(kHz / 1000.0)) : sky.NoiseDbwPerHz;
+            double margin = MarginDb(set, kHz / 1000.0, loss, noise);
             if (margin > best.MarginDb) best = new OverHorizonPatch(margin, kHz);
         }
         return best;

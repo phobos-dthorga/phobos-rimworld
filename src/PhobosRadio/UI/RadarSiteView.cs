@@ -120,6 +120,9 @@ public static class RadarFounding
         text.Append("\n\n").Append("PhobosRadarSite_FoundStages".Translate().Resolve());
         text.Append(SiteBuild.StagesText(site.stages));
         text.Append("\n\n").Append("PhobosRadarSite_FoundPower".Translate(site.leastWatts.ToString("0").Named("LEAST"), site.fullWatts.ToString("0").Named("FULL")).Resolve());
+        // Slice 35 of the 6 Dec 2026 round (GAT12): a receiver says before anything is paid whether a town beside it will be heard.
+        if (site.role == RadarSiteRole.Receiver && RadarSiteNoise.On)
+            text.Append("\n\n").Append((RadarSiteNoise.TownBeside(caravan.Tile) ? "PhobosRadarSite_FoundTownNoise" : "PhobosRadarSite_FoundQuiet").Translate().Resolve());
         text.Append("\n\n").Append(RadarSites.FoundWarning(caravan.Tile, kind) ?? "PhobosRadarSite_FoundApart".Translate(rules.leastTilesApart.ToString("0.#").Named("LEAST"),
             rules.mostTilesApart.ToString("0.#").Named("MOST")).Resolve());
         Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(text.ToString(), () => RadarSites.Found(caravan, kind, facing)));

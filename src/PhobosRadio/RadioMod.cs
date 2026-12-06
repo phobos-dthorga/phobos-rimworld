@@ -171,6 +171,8 @@ public class RadioSettings : ModSettings
     public bool contestCrowding = true;
     /// <summary>The colony's over-the-horizon radar is heard on HF (Radio 0.202.0; the owner's card of 28 Nov 2026): worse calls while it runs, and nothing lost, so on.</summary>
     public bool radarNoiseOnHf = true;
+    /// <summary>An over-the-horizon receiver beside a settlement hears its man-made noise (slice 35 of the 6 Dec 2026 round, GAT12): on.</summary>
+    public bool overHorizonTownNoise = true;
 
     /// <summary>
     /// Whether other factions hear the player's carried radars (slice 11 of the 6 Dec 2026 round; RMV9 in docs/development/radar-on-the-move.md):
@@ -369,6 +371,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref contestsPerYear, "contestsPerYear", 4);
         Scribe_Values.Look(ref contestCrowding, "contestCrowding", true);
         Scribe_Values.Look(ref radarNoiseOnHf, "radarNoiseOnHf", true);
+        Scribe_Values.Look(ref overHorizonTownNoise, "overHorizonTownNoise", true);
         Scribe_Values.Look(ref carriedRadarHeard, "carriedRadarHeard", true);
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
@@ -630,6 +633,9 @@ public class RadioMod : SettingsBookMod
             Defaults.strongSignalsSpoilTelevision, "PhobosRadio_SettingStrongSignalsSpoilTelevisionDesc".Translate());
         // Radio 0.202.0: the colony's own over-the-horizon radar, heard on HF until turned off.
         list.Check("PhobosRadio_SettingRadarNoiseOnHf".Translate(), ref s.radarNoiseOnHf, Defaults.radarNoiseOnHf, "PhobosRadio_SettingRadarNoiseOnHfDesc".Translate());
+        // Slice 35 of the 6 Dec 2026 round (GAT12): a receiver beside a town hears its noise, on until turned off.
+        list.Check("PhobosRadio_SettingOverHorizonTownNoise".Translate(), ref s.overHorizonTownNoise, Defaults.overHorizonTownNoise,
+            "PhobosRadio_SettingOverHorizonTownNoiseDesc".Translate());
         // Radio 0.45.0: a jammer's noise drowns radios nearby, on until turned off.
         list.Check("PhobosRadio_SettingJammingReachesRadios".Translate(), ref s.jammingReachesRadios, Defaults.jammingReachesRadios,
             "PhobosRadio_SettingJammingReachesRadiosDesc".Translate());

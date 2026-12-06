@@ -1,7 +1,7 @@
 # Three frameworks to gather, after the UI kit (6 Dec 2026)
 
 **Status (6 Dec 2026):** the round is being built in its order, on the owner's go of 6 Dec 2026 for the whole round; what each slice
-delivered is in [the order](#the-order)'s Built column. Rows not marked built are still research and record only. Each part waits for the owner's word, and each is built
+delivered is in [the order](#the-order)'s Built column. Rows not marked built are not built yet; GAT12 and GAT13 are built too (see their "as built" sections). Each part waits for the owner's word, and each is built
 before the features that lean on it (GAT1 to GAT11 below; GAT12 to GAT14 are realism for the over-the-horizon radar, added on the
 owner's word). **Building any slice of the 6 Dec 2026 research round? Start at
 [the whole round in one order](#the-whole-round-in-one-order-for-the-sessions-that-build-it)**: 36 slices across six records.
@@ -190,7 +190,7 @@ here, 6 Dec 2026, "for other sessions to follow"). The order is the agent's lean
 | 21 | The early-warning dome and the ground radar mast | RMV3, RMV4 | [radar on the move](radar-on-the-move.md) | 11 | art | Not built (6 Dec 2026): paid art, never stand-ins; the art list and cost (about US$0.77) are in the record, with the decision card `carried-radar-art` |
 | 22 | The marine radar | RMV5 | [radar on the move](radar-on-the-move.md) | 11, and the boats tested in game | never on submarines | Skipped (6 Dec 2026): waits for the boats to be tested in game |
 | 23 to 34 | The fittings' deepenings, one slice each, in their order | FDP3 to FDP14 | [how deep each fitting runs](vehicle-fittings-depth.md) | FDP3 and FDP10 need 1; FDP6 needs 8; FDP7 and FDP8 need 10; FDP14 needs 11 | FDP5 is a tool, not game code | 23 (FDP3): Framework 0.485.0, Radio 0.241.0 (6 Dec 2026), test row 1962; perf recording owed. 24 (FDP4): Radio 0.242.0, test row 1963. 25 (FDP5): phobos-modkit 1.196.0, effects depth, a tool. 26 (FDP6): Framework 0.486.0, test row 1964. 27 (FDP7): Framework 0.487.0, Medical 0.48.0, test row 1965. 28 (FDP8): waits for the card vehicle-weather-kit. 29 (FDP9): Framework 0.488.0, test row 1966. 30 (FDP10): Framework 0.489.0, test row 1967; perf recording owed. 31 (FDP11): Framework 0.490.0, Vehicles 0.141.1, test row 1968. 32 (FDP12): waits for the card snorkel-wading-depth (lean: set aside). 33 (FDP13): Framework 0.491.0, test row 1969. 34 (FDP14): waits for the card transponder-switch (lean: a civil mode) |
-| 35 | An over-the-horizon receiver hears the towns beside it | GAT12 | this record | — | **changes built behaviour: its own commit, tested alone**; new setting (on); outposts stay quiet (the owner) | |
+| 35 | An over-the-horizon receiver hears the towns beside it | GAT12 | this record | — | **changes built behaviour: its own commit, tested alone**; new setting (on); outposts stay quiet (the owner) | Radio 0.243.0 (6 Dec 2026), test row 1970: see "GAT12 as built" |
 | 36 | The sea in front of an over-the-horizon array | GAT13 | this record | — | **changes built behaviour: its own commit, tested alone**; only adds | |
 
 **Slices 3 to 6 do not depend on one another**: any of them may go first, on the owner's word. GAT4 (the 27 camera jumps) is never a
@@ -201,3 +201,21 @@ slice: each moves when its file is next touched. GAT11 (the kit's picture pieces
 owner's word, recorded in [how deep each fitting runs](vehicle-fittings-depth.md). Fitting descriptions that promise more than their code
 stay as they are until the behaviour is built (the owner's card, same record). **The surface-wave radar (GAT14)** is design only: it
 waits with the over-the-horizon radar's slice 5 for the boats to be tried, and for the owner's cards.
+
+## GAT12 as built (slice 35, 6 Dec 2026)
+
+Radio Framework 0.243.0; test row 1970. **Changes built behaviour; not yet tested in game.**
+
+- **The sum**: `OverHorizonRule.Look` takes whether the receiver is residential; then on each band the town's noise, P.372's residential
+  Fam = 72.5 − 27.7 log f dB over kT₀ (−204 dBW/Hz), is power-summed with the HF table's noise (`ResidentialNoiseDbwPerHz`,
+  `PowerSumDb`, three new tests: −159.2 dBW/Hz at 10 MHz, 19.8 dB over quiet rural there, and under 0.01 dB where the sky is 30 dB louder).
+- **Who is residential** (`RadarSiteNoise`): a receiver with a settlement of anyone's, the player's homes included, within 1.5 tiles
+  (its own tile or one beside it) [A: "beside" read as the neighbouring tiles]. Outposts are not settlements, so keepers leave a site
+  quiet (the owner's choice). Senders are untouched.
+- **When it is worked out** [A changed by the agent]: from the world at most once an hour for each receiver, not worked out at founding
+  and kept on the site as the row said. It gives the same answer, follows a town founded or razed beside it within the hour, and saves
+  nothing; the cost is one pass over the settlements an hour per receiver.
+- **The founding window** says it before anything is paid: "A town stands beside this place ..." or "... listens in quiet country".
+- **Setting, new**: Radio, the radio settings' noise section: **Over-the-horizon receivers hear towns near them**, on.
+- **The owner's first receiver** (PG14, the coast 64 tiles south-west of Amber Anchorage) has no settlement beside it, so nothing changes
+  for it.

@@ -154,6 +154,7 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1970": {"parts": {"The receiver beside a town sees less far": ["radio.radar-site-town-noise"]}},
     "1969": {"parts": {"The one with the ferry tank weighs more": ["vehicles.extra-fuel-weighs"]}},
     "1968": {"parts": {"Both still move": ["vehicles.run-flat-drives"]}},
     "1967": {"parts": {"Once the smoke is up": ["vehicles.smoke-screen-hides"]}},

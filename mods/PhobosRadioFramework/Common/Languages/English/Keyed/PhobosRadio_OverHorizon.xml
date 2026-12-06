@@ -107,6 +107,8 @@
   <PhobosRadarNoise_AnswerThanksTip>Nothing else comes of it. The noise stops when a caravan services the sender, or when people stay there.</PhobosRadarNoise_AnswerThanksTip>
   <PhobosRadio_SettingRadarNoiseOnHf>Over-the-horizon radar fills HF with noise</PhobosRadio_SettingRadarNoiseOnHf>
   <PhobosRadio_SettingRadarNoiseOnHfDesc>On by default. An over-the-horizon radar of yours has a switch: on clear channels it sees a little less and only HF sets near it hear it; on any frequency it sees its best, and makes far calls and mail by HF harder on the bands it uses, for others and for you. They may write to complain. Where its masts can wear, a worn one spreads over more bands. Off: nobody ever hears it, there is no switch, and it always sees its best.</PhobosRadio_SettingRadarNoiseOnHfDesc>
+  <PhobosRadio_SettingOverHorizonTownNoise>Over-the-horizon receivers hear towns near them</PhobosRadio_SettingOverHorizonTownNoise>
+  <PhobosRadio_SettingOverHorizonTownNoiseDesc>A receiver with a town beside it, anyone's, your own homes included, hears the town's electrical noise: about a hundred times the noise of open country, so it sees less far, most of all by day. Off, every receiver listens as in open country.</PhobosRadio_SettingOverHorizonTownNoiseDesc>
 
   <!-- Its job, one at a time (Radio 0.205.0). -->
   <PhobosRadarJob_Button>Radar's job: {JOB}</PhobosRadarJob_Button>
@@ -140,4 +142,7 @@
   <PhobosRadarBands_TipOpensSpeech>Shut now. It opens in about {TIME}, for speech.</PhobosRadarBands_TipOpensSpeech>
   <PhobosRadarBands_TipOpensMorse>Shut now. It opens in about {TIME}, for Morse only.</PhobosRadarBands_TipOpensMorse>
   <PhobosRadarBands_TipShut>Shut, and it stays so for the next {TIME}.</PhobosRadarBands_TipShut>
+  <!-- Slice 35 of the 6 Dec 2026 round (GAT12): a receiver beside a town hears its noise. -->
+  <PhobosRadarSite_FoundTownNoise>A town stands beside this place. A receiver here hears its electrical noise, far louder than open country's, and sees less far, most of all by day.</PhobosRadarSite_FoundTownNoise>
+  <PhobosRadarSite_FoundQuiet>No town stands beside this place: a receiver here listens in quiet country.</PhobosRadarSite_FoundQuiet>
 </LanguageData>

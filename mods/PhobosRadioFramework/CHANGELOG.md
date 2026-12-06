@@ -62,6 +62,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.243.0] - 2026-12-06 - Draft
+
+An over-the-horizon receiver beside a town hears its noise. Not yet tested in game (row 1970). **New setting**: Over-the-horizon receivers hear towns near them (on). The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT12).
+
+### Changed
+
+- **An over-the-horizon receiver hears the towns beside it** (GAT12, slice 35 of the 6 Dec 2026 round): a receiver with a settlement of anyone's on its tile or beside it, your own homes included, hears the town's electrical noise, about a hundred times that of open country, by the international figures for a residential place. It sees less far, most of all by day, when the sky itself is quiet. Outposts do not count. The founding window says which a place is before anything is paid. A receiver in open country, like the first one founded, is unchanged.
+
+### Added
+
+- **Setting: Over-the-horizon receivers hear towns near them** (on), in the radio settings beside the radar's noise on HF.
+
+### For modders
+
+- **OverHorizonRule.ResidentialNoiseDbwPerHz** and **PowerSumDb**, with tests; **RadarSiteNoise**.
+
 ## [0.242.0] - 2026-12-06 - Draft
 
 Vehicle HF antennas lose by their standing-wave ratio, band by band, as the home station's do. Not yet tested in game (row 1963). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP4).
