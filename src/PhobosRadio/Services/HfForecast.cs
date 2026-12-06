@@ -88,8 +88,8 @@ public static class HfForecast
 
     /// <summary>What gets through between two plain stations over a path (<see cref="HfCarryRule"/>): the one place the forecast, the world map's
     /// rose and rings, the band report and the contests ask whether a band is open.</summary>
-    static HfCarry CarryOf(BandDef band, HfConditions c, double km) => c.LossDb is { } loss
-        ? Carry(HfCarryRule.WithDipoles(loss, km, band.centreMHz), hz => SolarCycle.NoiseDbm(c.NoiseDbwPerHz, hz))
+    static HfCarry CarryOf(BandDef band, HfConditions c, double km, double extraDb = 0) => c.LossDb is { } loss
+        ? Carry(HfCarryRule.WithDipoles(loss + extraDb, km, band.centreMHz), hz => SolarCycle.NoiseDbm(c.NoiseDbwPerHz, hz))
         : HfCarry.None;
 
     static HfCarry Carry(double lossDb, Func<double, double> noiseDbm)
@@ -167,10 +167,12 @@ public static class HfForecast
                     foreach (int km in DistancesKm)
                     {
                         // Radio 0.72.0: blacked out where a flare finds daylight at the midpoint.
-                        if (RadioFlare.BlackedOut(WorldPointAlong(map.Tile, b * 360f / Bearings, km / 2.0))) continue;
+                        Vector3 halfway = WorldPointAlong(map.Tile, b * 360f / Bearings, km / 2.0);
+                        if (RadioFlare.BlackedOut(halfway)) continue;
                         Vector2 mid = PointAlong(map.Tile, b * 360f / Bearings, km / 2.0);
                         HfConditions c = table.Look(index, year, sun, mid.y, km, GenDate.HourFloat(now, mid.x));
-                        if (c.OpenShare >= OpenShare && CarryOf(band, c, km) != HfCarry.None) best = km;
+                        // Radio 0.276.0 (PU18): and a nuclear burst's darkened sky, by its added loss.
+                        if (c.OpenShare >= OpenShare && CarryOf(band, c, km, NuclearSky.AddedDb(band.centreMHz, halfway, now)) != HfCarry.None) best = km;
                     }
                     farthest.Add(best);
                 }

@@ -36,6 +36,10 @@ public static class Patch_OnWhiteScreenReached_Strike
         var maps = TargetMaps.GetValue(null) as HashSet<Map>;
         // A warhead whose effect on people is radiation alone (the Gamma-Ray Burst; Patches 0.47.0): our dose first, whatever runs after.
         StrategicRadiationBursts.Strike(warhead, props, maps);
+        // Patches 0.61.0 (docs/development/nuclear-pulse-and-radio.md, PU8): the warhead's sky blackout over where it landed, whatever the
+        // blast settings below, and whether or not a map is there.
+        if (missile != null) Phobos.Framework.Health.SkyBlackouts.Tell(missile.destinationTile, Phobos.Framework.Health.PhobosSkyBlackout.Of(warhead),
+            missile.Label ?? warhead?.defName ?? "a strategic warhead");
         if (!settings.spreadBlast || !settings.blastModel) return true;
         PhobosStrikeExtension? zones = warhead?.GetModExtension<PhobosStrikeExtension>();
         if (props == null || zones == null) return true;

@@ -94,6 +94,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.510.0] - 2026-12-07 - Draft
+
+The nuclear sky's data (the owner's cards of 7 Dec 2026). No setting is new.
+
+### Added
+
+- **A weapon can say how it darkens the sky for HF** (docs/development/nuclear-pulse-and-radio.md, PU8): for modders,
+  PhobosSkyBlackout, a DefModExtension with its reach in km, its loss over the burst at 10 MHz, its fade time and an optional reference
+  yield; and SkyBlackouts.Happened, the event a strike tells and D'thorga Radio Framework listens to. Dubs Rimatomics' strike tells it,
+  scaled by its yield. Nothing in play changes without the Radio Framework.
+
 ## [0.509.0] - 2026-12-07 - Draft
 
 ### Added

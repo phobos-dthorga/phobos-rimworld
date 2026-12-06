@@ -69,4 +69,9 @@
   <PhobosRadioFlare_Text>A solar flare has blacked out HF on the sunlit side of the planet: calls by the sky fail where it is day halfway along their path. Your radio stations keep working, hand-helds and VHF are untouched, and HF still carries along the ground and across the night side. It passes when the flare does.</PhobosRadioFlare_Text>
   <PhobosRadio_SettingHfFlareWash>Show a solar flare's reach on the world map</PhobosRadio_SettingHfFlareWash>
   <PhobosRadio_SettingHfFlareWashDesc>Off by default. On, during a solar flare the world map draws amber rings over the sunlit half of the planet, where HF is blacked out, while your colony is selected. A small drawing cost while shown.</PhobosRadio_SettingHfFlareWashDesc>
+  <!-- Radio 0.276.0: a large nuclear blast darkens the sky for HF (docs/development/nuclear-pulse-and-radio.md, PU8). -->
+  <PhobosRadioNuclearSky_Label>Nuclear blast: HF darkened</PhobosRadioNuclearSky_Label>
+  <PhobosRadioNuclearSky_Text>The blast near {PLACE} has charged the air high above it, and the sky there soaks up HF for up to {KM} km around. Calls, mail and data by the sky across that area grow weak or fail, the low bands worst. Your stations are unharmed. It fades over the next hours: the high bands come back first and the low bands last. Mail on its way waits and goes on when the sky clears. Hand-helds, VHF and HF along the ground are untouched.</PhobosRadioNuclearSky_Text>
+  <PhobosRadioNuclearSky_Somewhere>somewhere on the planet</PhobosRadioNuclearSky_Somewhere>
+  <PhobosRadioNuclearSky_Board>The sky above is still dark after the nuclear blast near {PLACE}. HF by the sky is weak or gone here: {LOW} should come back in about {LOWTIME}, {HIGH} in about {HIGHTIME}.</PhobosRadioNuclearSky_Board>
 </LanguageData>

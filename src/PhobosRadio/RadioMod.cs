@@ -444,6 +444,8 @@ public class RadioMod : SettingsBookMod
         RegisterSetup();
         // Slice 14 of the 6 Dec 2026 round: the jammer buildings join D'thorga Framework's one list of emitters, which the noise snapshot reads.
         Phobos.Framework.Emitters.EmitterList.Register(Services.Jammers.OnMap);
+        // Radio 0.276.0 (docs/development/nuclear-pulse-and-radio.md, PU8): a large nuclear burst darkens the sky for HF.
+        Services.NuclearSky.Listen();
     }
 
     /// <summary>Remembers how the Log tab shows the log (Radio 0.93.0): the logbook's columns, or by day; written to the settings file at once.</summary>

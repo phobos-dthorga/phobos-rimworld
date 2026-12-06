@@ -10,7 +10,7 @@ using Verse;
 
 namespace Phobos.Radio;
 
-/// <summary>Read-only readouts in the dev menu. Nothing here changes saved state.</summary>
+/// <summary>Readouts in the dev menu, and a few actions that set up a test (each says so). Most change no saved state.</summary>
 public static class RadioDebugActions
 {
     private const string Category = "Phobos Radio";
@@ -689,4 +689,10 @@ public static class RadioDebugActions
     /// <summary>Radio 0.200.0 (OH2): an over-the-horizon radar's two sites, finished and powered, behind this map's home and looking over it at the nearest enemy town.</summary>
     [DebugAction(Category, "Over-the-horizon radar: both sites behind this home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void OverHorizonPair() => Messages.Message(RadarSites.DevPair(Find.CurrentMap), MessageTypeDefOf.NeutralEvent, historical: false);
+
+    /// <summary>Radio 0.276.0 (PU8): a large strategic burst's darkened sky over this home, as IRBM's extinction-class warhead gives, through the
+    /// same event a strike uses; nothing is struck.</summary>
+    [DebugAction(Category, "Nuclear sky blackout over this home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void NuclearSkyHere() => Phobos.Framework.Health.SkyBlackouts.Tell(Find.CurrentMap.Tile,
+        new Phobos.Framework.Health.PhobosSkyBlackout { radiusKm = 800f, peakDbAt10MHz = 30f, fadeHours = 3f }, "the dev action");
 }

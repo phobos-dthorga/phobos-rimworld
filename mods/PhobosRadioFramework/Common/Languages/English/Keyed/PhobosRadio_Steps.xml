@@ -60,6 +60,8 @@
   <PhobosRadioSteps_WaitOther>At {HELD}. Goes on to {TO} next, by {WAY}.</PhobosRadioSteps_WaitOther>
   <PhobosRadioSteps_WaitHour>At {HELD}. {BAND} to {TO} is open; the machine connects in {TIME}. Somebody at the station could send it now.</PhobosRadioSteps_WaitHour>
   <PhobosRadioSteps_WaitBand>At {HELD}. Goes on to {TO} when {BAND} opens, in {TIME}.</PhobosRadioSteps_WaitBand>
+  <!-- Radio 0.276.0: held while a nuclear blast's darkened sky lies between. -->
+  <PhobosRadioSteps_WaitSky>At {HELD}. The sky toward {TO} is still dark after a nuclear blast; it goes on by {BAND} as the sky clears, in {TIME}. Nothing is lost.</PhobosRadioSteps_WaitSky>
   <PhobosRadioSteps_Opens>{FROM} to {TO} by {WAY}: opens in {TIME}.</PhobosRadioSteps_Opens>
   <PhobosRadioSteps_ByStep>in steps</PhobosRadioSteps_ByStep>
   <PhobosRadioSteps_TooBig>Too big for HF, which carries {MOST} at most. It needs a mail satellite, data radio or microwave.</PhobosRadioSteps_TooBig>

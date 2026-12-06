@@ -84,6 +84,9 @@ it, as for the strike; a vehicle's hull cuts a little. One letter names your peo
 | **A nuclear boiler** (长征工业合作社's power system) wrecked with a payload in it | A dose and fallout |
 | **Dubs Rimatomics' nuke** on an open map (its silo, or an armed loose warhead) | **A town's hidden reserve comes out first**, so the blast reaches them. On the low yield (55) a dose and fallout as the Mini-Nuke's; on the high yield (250) about four and a half times both. Its blast stays its own |
 
+**With D'thorga Radio Framework, the two biggest also darken the sky for HF for some hours**: Rimatomics' high yield and the
+extinction-class warhead. See [the HF chapter](radio-hf.md).
+
 Settings: **Radiation from nuclear blasts** and **from antimatter blasts** (D'thorga Framework), and one on D'thorga Patches' DMS Legion
 page, all on. Every figure is a gameplay choice.
 

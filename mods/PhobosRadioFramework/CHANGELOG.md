@@ -62,6 +62,21 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.276.0] - 2026-12-07 - Draft
+
+The nuclear sky, slice 1 (the owner's cards of 7 Dec 2026). No setting is new. Needs D'thorga Framework 0.510.0.
+
+### Added
+
+- **A large nuclear blast darkens the sky for HF for some hours** (docs/development/nuclear-pulse-and-radio.md, PU8, PU15, PU16 and
+  PU18; the owner chose the sky first, a loss that grows and fades, and honest strength). HF by the sky through up to 400 km round Dubs
+  Rimatomics' high-yield strike, or 800 km round the missile mod's extinction-class warhead, takes an added loss, worst on the low bands
+  (by the inverse square of the frequency), fading over hours: 20 m comes back after about 1 to 5 hours, 80 m after about 7 to 13.
+  Calls, mail and data weaken before they fail, and mail waits where it is held and goes on as the sky clears, its line saying why.
+  The HF bands tab says when this station's lowest and highest bands come back, the world map's rose shrinks with it, and a letter
+  names the place. Nothing is broken and nothing is lost. Small nukes leave the sky alone. Every figure is authored, after Glasstone
+  and Dolan (1977). For testing, the dev menu's Nuclear sky blackout over this home. For modders: SkyAbsorptionRule and NuclearSky.
+
 ## [0.275.0] - 2026-12-07 - Draft
 
 ### Added

@@ -168,7 +168,10 @@ public static class HfService
             if (keep) paths.Set(key, path);
         }
         // Radio 0.72.0: a solar flare blacks out the sky where it is day at the path's midpoint (the radio's own flare).
-        return double.IsNaN(path.LossDb) || aheadTicks == 0 && RadioFlare.BlackedOut(path.Midpoint) ? null : path.LossDb;
+        if (double.IsNaN(path.LossDb) || aheadTicks == 0 && RadioFlare.BlackedOut(path.Midpoint)) return null;
+        // Radio 0.276.0 (PU8, PU16): a large nuclear burst's darkened sky adds its loss, worst on the low bands, and fades; seen ahead too, as its
+        // fading is known.
+        return path.LossDb + NuclearSky.AddedDb(band.centreMHz, path.Midpoint, TicksAbs);
     }
 
     static SkyPath WorkOutPath(BandDef band, PlanetTile tileA, PlanetTile tileB, double km)

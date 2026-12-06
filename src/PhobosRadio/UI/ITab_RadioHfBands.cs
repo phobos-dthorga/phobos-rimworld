@@ -70,6 +70,8 @@ public class ITab_RadioHfBands : StationTab
             if (!page.Works) y = LinkSheetView.Note("PhobosRadio_StationWaitingPower".Translate(), PhobosWidgets.Bad, width, y);
             // Radio 0.72.0: a solar flare blacks out the sunlit side.
             if (page.Flare) y = LinkSheetView.Note("PhobosRadioHf_Flare".Translate(), FlareLamp, width, y);
+            // Radio 0.276.0 (PU18): a nuclear burst's darkened sky over this station, and when its bands come back.
+            if (NuclearSky.BoardText(station.Map.Tile, page.Bands.Select(band => band.Band)) is { } dark) y = LinkSheetView.Note(dark, FlareLamp, width, y);
             if (page.Bands.Count == 0) y = LinkSheetView.Note("PhobosRadioHf_NoTables".Translate(), PhobosWidgets.Bad, width, y);
             else
             {

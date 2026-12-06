@@ -28,6 +28,18 @@ says the owner tested it.
   page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.61.0] - 2026-12-07 - Draft
+
+The nuclear sky for two weapons (the owner's cards of 7 Dec 2026). No setting is new. Needs D'thorga Framework 0.510.0; the sky
+itself needs D'thorga Radio Framework 0.276.0.
+
+### Added
+
+- **The missile mod's extinction-class warhead and Dubs Rimatomics' high yield darken the sky for HF** (docs/development/
+  nuclear-pulse-and-radio.md, PU8): 30 dB at 10 MHz over the warhead's landing place, to 800 km, fading by an e-fold every 3 hours;
+  12 dB to 400 km, every 2 hours, for Rimatomics' high yield, scaled by its yield, so its low yield darkens nothing. The missile mod's
+  warhead tells it wherever it lands, a map there or not, and whatever the blast settings. Every figure is authored.
+
 ## [0.60.0] - 2026-12-07 - Draft
 
 Radiation for Dubs Rimatomics' nuclear strike. No setting is new. Needs D'thorga Framework 0.504.0.

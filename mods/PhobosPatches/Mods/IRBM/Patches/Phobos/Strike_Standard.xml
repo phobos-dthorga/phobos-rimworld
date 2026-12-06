@@ -17,4 +17,18 @@
       </li>
     </value>
   </Operation>
+  <!-- The extinction-class warhead's darkened sky over HF (Patches 0.61.0; docs/development/nuclear-pulse-and-radio.md, PU8): a large yield
+       whose debris rises high attenuates HF "within several hundred miles of the burst point" (Glasstone and Dolan 1977, §10.104). 30 dB
+       at 10 MHz over it (about 245 dB on 80 m, 15 on 20 m), to 800 km, fading by an e-fold every 3 hours: 20 m back in about 5 hours, 80 m
+       in about 13. Every figure is authored. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/IRBM.MissileWarheadDef[defName="IRBM_Warhead_Strategic_Standard"]</xpath>
+    <value>
+      <li Class="Phobos.Framework.Health.PhobosSkyBlackout">
+        <radiusKm>800</radiusKm>
+        <peakDbAt10MHz>30</peakDbAt10MHz>
+        <fadeHours>3</fadeHours>
+      </li>
+    </value>
+  </Operation>
 </Patch>

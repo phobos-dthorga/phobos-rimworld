@@ -37,8 +37,11 @@ internal static class Patch_Rimatomics_NuclearStrike_StartStrike
         if (__instance is not Thing { Spawned: true } strike) return;
         Map map = strike.Map;
         HeldPawns.BringOut(map, "a nuclear strike (" + strike.def.defName + ")");
-        if (RadiationBursts.Of(strike.def) is not { } burst) return;
         float yield = yieldField?.GetValue(strike) is float value ? value : 0f;
-        RadiationBursts.Burst(map, strike.Position, burst.ForYield(yield), 0f, strike.def.defName + " (yield " + yield.ToString("0") + ")");
+        string source = strike.def.defName + " (yield " + yield.ToString("0") + ")";
+        // Framework 0.510.0 (PU8): a large yield darkens the sky over it for HF; a small one does not (the owner's card 3, honest).
+        SkyBlackouts.Tell(map.Tile, PhobosSkyBlackout.Of(strike.def)?.ForYield(yield), source);
+        if (RadiationBursts.Of(strike.def) is not { } burst) return;
+        RadiationBursts.Burst(map, strike.Position, burst.ForYield(yield), 0f, source);
     }
 }

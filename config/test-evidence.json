@@ -252,6 +252,11 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2051": {"parts": {
+      "A letter names the place": ["radio.nuclear-sky"],
+      "The HF bands tab says the sky above is still dark": ["radio.nuclear-sky-board"],
+      "its line says the sky toward the place is still dark": ["radio.nuclear-sky-mail"]
+    }},
     "2026": {"parts": {
       "the town's held reserve comes out onto the map": [{"key": "environment.held-pawns-out", "detail": "*ICBMStrike*"}],
       "People in the open take a radiation dose": [{"key": "health.radiation-burst", "variant": "Nuclear", "detail": "ICBMStrike*"}]

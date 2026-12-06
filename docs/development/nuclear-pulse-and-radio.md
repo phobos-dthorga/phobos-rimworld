@@ -1,7 +1,8 @@
 # A nuclear burst's pulse and sky, against radios, towns, mail and data (7 Dec 2026)
 
-**Status (7 Dec 2026):** research, with the owner's six answers ([the owner's answers](#the-owners-answers-7-dec-2026)). Nothing is
-built yet. Slice 1, the sky (PU8, PU15, PU16, PU18), is next, by the owner's choice.
+**Status (7 Dec 2026):** **slice 1, the sky, is built** (PU8, PU15, PU16, PU18; Radio Framework, D'thorga Framework and D'thorga
+Patches, test row 2051; [as built](#slice-1-as-built-7-dec-2026)), not yet tested in game. Every other row waits for the owner's word;
+the owner's six answers are [below](#the-owners-answers-7-dec-2026).
 
 The owner, 7 Dec 2026 [O]: **"One thing I'd like to implement with regard to the nuclear, radio, and possibly radiation code is EMP
 and interference realism."** Then: **"I'm more interested in outcomes that disable things temporarily, not destroy what the player
@@ -169,6 +170,43 @@ Each card as put, the chosen option first and marked [O]. No notes were added.
 
 What follows from them [A]: PU14 gains one setting, off by default, for a satellite's death; it is the only setting this record adds.
 Every other row stays temporary, as the owner first asked.
+
+## Slice 1 as built (7 Dec 2026)
+
+What differs from the rows above, and what was chosen in building:
+
+- **Where a burst is told**: D'thorga Framework's `PhobosSkyBlackout` (a `DefModExtension` on the weapon's Def: `radiusKm`,
+  `peakDbAt10MHz`, `fadeHours`, `referenceYield`) and its event `SkyBlackouts.Happened`. Two places tell it: Dubs Rimatomics' strike
+  (scaled by its yield) and IRBM's strategic white screen (`WhiteScreenPatch`, before the blast settings, at the missile's destination
+  tile, with a map there or not). The radio listens; Framework keeps nothing.
+- **Which weapons darken the sky** [authored, after §10.24 and §10.104; the owner's card 3, honest]:
+
+  | Weapon | Over the burst, at 10 MHz | Reach | Fades by an e-fold every | 20 m back after | 80 m back after |
+  | --- | --- | --- | --- | --- | --- |
+  | IRBM's extinction-class warhead | 30 dB | 800 km | 3 hours | about 5 hours | about 13 hours |
+  | Dubs Rimatomics, high yield (250) | 12 dB | 400 km | 2 hours | about an hour and a half | about 7 hours |
+  | Dubs Rimatomics, low yield (55) | under 1 dB, so nothing | | | | |
+  | Every other nuclear weapon | none | | | | |
+
+  "Back" is under 3 dB of added loss (`NuclearSky.DarkDb`, about half an S-unit [authored]) straight over the burst; further out it is
+  sooner. A yield scales the loss by its ratio squared and the reach by its cube root [authored].
+- **The model** (`SkyAbsorptionRule`, game-free, with tests): peak × (10/f)² × (1 − (d/R)²) × e^(−t/τ). Several blackouts add.
+- **PU8 and PU16**: every HF sky path takes the loss in `HfService.OpenLossDb`, so the link budget decides as it always does: a call,
+  mail and data weaken (data slows) before they fail. Looked at ahead too, unlike a flare, as the fading is known.
+- **PU15, in a smaller form**: mail plans already look ahead through the same loss, so mail waits at the last place that holds it and
+  goes on as the sky clears. **Its line in the mail window says why** ("the sky toward X is still dark after a nuclear blast"), in place
+  of a postmark: the postmark keeps places only, and this needed nothing saved.
+- **PU18**: the HF bands tab gains a note with when this station's lowest and highest bands come back; the rose on the world map
+  takes the loss too.
+- **A letter** when one begins, while the colony has an HF station, naming the place and the reach.
+- **Not yet**: the over-the-horizon radar's own sky look does not take the loss (it reads its table directly); PU9's fallout tail is
+  folded into the fade, as planned.
+- **Saved**: each darkened sky, in the radio's `GameComponent_PhobosNuclearSky`; dropped once even 1.8 MHz is under 0.5 dB. Safe to add
+  mid-game; removing the Radio Framework leaves an unused entry the game drops.
+- **Cost as built**: with no blackout, one count read per sky path weighed; with one, a spherical distance per path per blackout, and
+  once a game hour a pass over the list. **Owed**: a `perf.py` recording around a strike on the owner's colony (ask first).
+- **For testing**: the dev menu's "Nuclear sky blackout over this home" (Phobos Radio) tells the same event with the extinction-class
+  figures, striking nothing.
 
 ## An order of slices [A]
 

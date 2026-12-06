@@ -538,6 +538,9 @@ public static class MailSteps
         if (!next.ByHf) return "PhobosRadioSteps_WaitOther".Translate(held, on, (next.way?.label ?? "?").Named("WAY")).Resolve();
         // Open already, and only the hour is waited for: then somebody at the desk need not wait.
         bool open = next.from != null && next.to != null && HfMail.Now(next.from, next.to, desk: false).Open;
+        // Radio 0.276.0 (PU15): held because a nuclear burst darkened the sky between; it goes on when the sky clears.
+        if (!open && next.from != null && next.to != null && next.band != null && NuclearSky.Darkens(next.from.Tile, next.to.Tile, next.band.centreMHz))
+            return "PhobosRadioSteps_WaitSky".Translate(held, on, next.band.label.Named("BAND"), time).Resolve();
         return (open ? "PhobosRadioSteps_WaitHour" : "PhobosRadioSteps_WaitBand").Translate(held, on, (next.band?.label ?? "?").Named("BAND"), time).Resolve();
     }
 

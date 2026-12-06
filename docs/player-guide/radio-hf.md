@@ -103,6 +103,13 @@ beacons heard**.
 
 **A solar flare** blacks out HF by the sky on the sunlit side. The night side, the ground and VHF carry on.
 
+**A large nuclear blast darkens the sky over it for hours.** Only the biggest do it: Dubs Rimatomics' high yield, and the missile mod's
+extinction-class warhead. HF by the sky through the area (about 400 km round the first, 800 km round the second) grows weak, then fails;
+**the low bands are hit hardest and come back last**: 80 m after about 7 to 13 hours, 20 m after about 1 to 5. A letter says where. The HF
+bands tab says when this station's lowest and highest bands come back, and mail held on the way says it waits for the sky. **Nothing is
+broken, and nothing is lost**: it all clears by itself. Small nukes leave the sky alone, as real ones near the ground do. To try it, the
+dev menu's **Nuclear sky blackout over this home** darkens the sky without striking anything.
+
 **An over-the-horizon radar can look at the true sky for you, or fill the bands with noise**: see [its job](radar.md#its-job-the-air-or-the-hf-bands).
 
 ## HF in a vehicle

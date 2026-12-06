@@ -26,4 +26,19 @@
       </li>
     </value>
   </Operation>
+  <!-- The darkened sky over HF (Patches 0.61.0; docs/development/nuclear-pulse-and-radio.md, PU8). Written for the high yield, 250: 12 dB at
+       10 MHz over the burst (about 100 dB on 80 m, 6 on 20 m), to 400 km, fading by an e-fold every 2 hours, so 80 m is back in about 7
+       hours and 20 m in about an hour and a half. The low yield, 55, scales to under 1 dB and darkens nothing, as a small burst near the ground
+       should (Glasstone and Dolan 1977, §10.24, §10.104). Every figure is authored. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="ICBMStrike"]</xpath>
+    <value>
+      <li Class="Phobos.Framework.Health.PhobosSkyBlackout">
+        <referenceYield>250</referenceYield>
+        <radiusKm>400</radiusKm>
+        <peakDbAt10MHz>12</peakDbAt10MHz>
+        <fadeHours>2</fadeHours>
+      </li>
+    </value>
+  </Operation>
 </Patch>
