@@ -9,6 +9,10 @@
   <PhobosAirCombat_WarnLaunchedFired>The {VEHICLE}'s warning receiver: a missile is coming from {SITE}. The crew fires chaff and flares.</PhobosAirCombat_WarnLaunchedFired>
   <PhobosAirCombat_FiredByEye>The {VEHICLE}'s crew fires chaff and flares late, by eye, at a missile they had no warning of: its warning receiver is out.</PhobosAirCombat_FiredByEye>
   <PhobosAirCombat_WarnLaunchedNoCartridges>The {VEHICLE}'s warning receiver: a missile is coming from {SITE}, and there are no chaff or flare cartridges left aboard to fire.</PhobosAirCombat_WarnLaunchedNoCartridges>
+  <!-- Slice 23 of the 6 Dec 2026 round (FDP3): a radar heard by the one-way sum. {DIRECTION}: a compass point; {WHAT}: whose site, what and where; {FACTION}, {THING}: another faction's aircraft. -->
+  <PhobosAirCombat_WarnHeard>The {VEHICLE}'s warning receiver hears a radar to the {DIRECTION}: {WHAT}. It has not picked the {VEHICLE} up yet.</PhobosAirCombat_WarnHeard>
+  <PhobosAirCombat_WarnHeardSeen>The {VEHICLE}'s warning receiver hears a radar to the {DIRECTION}: {WHAT}. It can already see the {VEHICLE}.</PhobosAirCombat_WarnHeardSeen>
+  <PhobosAirCombat_WarnHeardAboard>The {VEHICLE}'s warning receiver hears the radar aboard {FACTION}'s {THING}, to the {DIRECTION}.</PhobosAirCombat_WarnHeardAboard>
   <PhobosAirCombat_Unknown>an unknown defender</PhobosAirCombat_Unknown>
 
   <!-- A hit in flight. {FACTION}: who fired. -->

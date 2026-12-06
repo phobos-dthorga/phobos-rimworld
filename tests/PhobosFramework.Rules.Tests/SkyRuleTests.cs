@@ -162,4 +162,21 @@ public class SkyRuleTests
         Assert.Equal(StoryMercyRule.MostShare, StoryMercyRule.Share(true, 2.2, 1, 1, 9, 2));
         Assert.Equal(0.3, StoryMercyRule.Share(true, 0.3, 1, 1, 9, 2), 6);
     }
+
+    /// <summary>Slice 23 (FDP3): a site's radar is heard before it sees a thing of the size its reach is written for, or smaller, at any height.</summary>
+    [Theory]
+    [InlineData(4.0, 300.0, 10.0)]
+    [InlineData(4.0, 3000.0, 10.0)]
+    [InlineData(10.0, 9000.0, 1.0)]
+    [InlineData(2.0, 50.0, 0.1)]
+    public void ASiteIsHeardBeforeItSees(double radarTiles, double metres, double squareMetres) =>
+        Assert.True(SkyRule.HeardTiles(radarTiles, metres) >= SkyRule.SeesTiles(radarTiles, metres, squareMetres));
+
+    [Fact]
+    public void HearingStopsAtTheHorizonAndASiteThatDoesNotLookIsNotHeard()
+    {
+        Assert.Equal(SkyRule.HorizonKilometres(100.0) / WorldScaleRule.KilometresPerTile, SkyRule.HeardTiles(50.0, 100.0), 6);
+        Assert.Equal(0.0, SkyRule.HeardTiles(0.0, 9000.0));
+        Assert.Equal(1.0 * SkyRule.HeardFactor, SkyRule.HeardTiles(1.0, 9000.0), 6);
+    }
 }

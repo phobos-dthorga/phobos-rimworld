@@ -62,6 +62,22 @@ public static class RadarRule
     public static double SeenRangeMetres(double sumRangeMetres, double radarHeightMetres, double targetHeightMetres) =>
         Math.Min(sumRangeMetres, PathLossRule.RadioHorizonMetres(radarHeightMetres, targetHeightMetres));
 
+    /// <summary>
+    /// How far a warning receiver hears a radar, in metres (slice 23 of the 6 Dec 2026 round; FDP3 and RD16 in
+    /// docs/development/radar-and-air-defence.md): the radar's pulse crosses the one-way loss once, from its peak power and gain to the
+    /// receiver's own gain, down to the receiver's floor. The echo crosses it twice, so a receiver hears a radar well beyond where that radar
+    /// sees it. The sum alone, before the horizon (<see cref="PathLossRule.RadioHorizonMetres"/>).
+    /// </summary>
+    public static double HeardRangeMetres(double peakDbm, double gainDbi, double megahertz, double listenerGainDbi, double listenerFloorDbm)
+    {
+        // peak + G + Gl − (20 log km + 20 log f + 32.45) = floor, solved for km.
+        var budget = peakDbm + gainDbi + listenerGainDbi - 20.0 * Math.Log10(megahertz) - PathLossRule.FreeSpaceConstantDb - listenerFloorDbm;
+        return 1000.0 * Math.Pow(10.0, budget / 20.0);
+    }
+
+    /// <summary>Watts as dBm.</summary>
+    public static double Dbm(double watts) => 10.0 * Math.Log10(Math.Max(1e-9, watts) * 1000.0);
+
     /// <summary>The needed echo above noise for a target: <see cref="FluctuatingTargetSnrDb"/> unless it is steady.</summary>
     public static double NeededSnrDb(bool fluctuating) => fluctuating ? FluctuatingTargetSnrDb : SteadyTargetSnrDb;
 

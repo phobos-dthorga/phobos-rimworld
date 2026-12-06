@@ -1,6 +1,8 @@
 # How deep each vehicle fitting runs, and which to deepen next (6 Dec 2026)
 
-**Status (6 Dec 2026):** research and record only: nothing here is built. Each deepening waits for the owner's word; most lean on
+**Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
+(the owner's go for the whole round, 6 Dec 2026). **FDP3 is built** (D'thorga Framework 0.485.0, Radio Framework 0.241.0, test row 1962): see
+"FDP3 as built" below. Not yet tested in game. FDP4 to FDP14 are not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -150,7 +152,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | --- | --- | --- | --- |
 | FDP1 | **Countermeasures against our own SAMs**, then flares and chaff that look and work like the real thing | The one emitter model, a luring rule | [Aircraft countermeasures](aircraft-countermeasures.md) |
 | FDP2 | **The radar kit and the terrain-following radar made real** | `RadarRule` (moved to the Framework, GAT6) | [Radar on the move](radar-on-the-move.md) (RMV1, RMV2) |
-| FDP3 | **The warning receiver by the sum** | The radar's one-way half | RD16 in [radar and air defence](radar-and-air-defence.md) |
+| FDP3 | **The warning receiver by the sum** | The radar's one-way half | RD16 in [radar and air defence](radar-and-air-defence.md). **Built**, Framework 0.485.0, row 1962 |
 | FDP4 | **The HF tuner by its standing-wave loss** | `TunerRule` | `radio-vehicle-hf.md` already plans it |
 | FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | — |
 | FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | — |
@@ -174,3 +176,27 @@ medical kit, the weather for the weather kit.
 
 Each row states its own cost when designed in full. A device's work runs at its colony twin's intervals and costs nothing while off
 (GAT9). FDP5 is a tool, run by hand and by the gate's report, never in the game.
+
+## FDP3 as built (slice 23, 6 Dec 2026)
+
+D'thorga Framework 0.485.0 and Radio Framework 0.241.0; test row 1962. Not yet tested in game.
+
+- **What it hears.** A player's aircraft in flight on the world map, with its warning receiver working, hears another faction's radar
+  station or missile site within `SkyRule.HeardTiles` of it: three times how far the site looks out [authored, `SkyRule.HeardFactor`],
+  never past the horizon from the aircraft's height. A site's figures carry no power, so the factor stands in for the one-way sum; any
+  search radar's pulse, put through that sum, carries past the horizon, so in play **the horizon and the high ground decide**. The Radio
+  Framework lends its terrain sum (`SkySight.RegisterShadow`), so a ridge between hides a site from the receiver as it hides an aircraft
+  from the site.
+- **Radars aboard other aircraft** are heard by the real one-way sum (`RadarRule.HeardRangeMetres`): their own watts, gain and frequency
+  from the one emitter list, against the receiver's floor of -60 dBm and 0 dBi [authored, in the air-combat rules], cut at the horizon
+  between the two heights.
+- **What the crew is told**: a message with the compass bearing and what it is ("Iron Pact's medium-range missiles at Harrow"), and
+  whether that radar can already see the aircraft by its own two-way sum. Each is told once, until it is out of hearing again; the list is
+  saved with the flight. The radar never knows it was heard.
+- **What it does not change**: the warnings that were already there (a site tracking, locking on and launching; The Dead Man's Switch –
+  Expedition's events) are told as before. The enemy skies' own look still runs only with "Aircraft can be shot at" on; the receiver
+  listens whenever there are sites in the skies or radars that fly. No setting is new: the fitting is the switch.
+- **Owed**: RD16's other half, other factions' aircraft hearing ours and turning away or going low, needs enemy sorties the skies do not
+  have. **perf recording owed, before and after**: by reasoning, one distance per hostile site once a second for each of the player's
+  aircraft in flight with a working receiver (the high ground only for a site within hearing), and the flying radars read once every 250
+  ticks for every flight together.

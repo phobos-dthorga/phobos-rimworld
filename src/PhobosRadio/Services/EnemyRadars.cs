@@ -22,6 +22,14 @@ public static class EnemyRadars
     {
         SkySight.Register(Sees);
         SkySight.RegisterHearing(Hears);
+        SkySight.RegisterShadow(Shadowed);
+    }
+
+    /// <summary>The radar's own high ground between two places (slice 23 of the 6 Dec 2026 round, FDP3): a warning receiver aloft does not hear a radar behind a ridge.</summary>
+    static bool Shadowed(PlanetTile from, double fromMetres, PlanetTile to, double toMetres, double tiles)
+    {
+        RadioRulesDef rules = RadioRulesDef.Current;
+        return MapComponent_PhobosRadar.Shadowed(from, to, fromMetres, toMetres, tiles * rules.radarMetresPerWorldTile, rules);
     }
 
     static bool Sees(PlanetTile site, double radarTiles, PlanetTile at, double tiles, SkyTraveller traveller)

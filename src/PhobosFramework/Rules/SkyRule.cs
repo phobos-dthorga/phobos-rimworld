@@ -89,6 +89,21 @@ public static class SkyRule
     public static double SeesTiles(double radarTiles, double metres, double squareMetres) =>
         Math.Min(radarTiles * Math.Pow(Math.Max(0.001, squareMetres) / WrittenFor, 0.25), HorizonKilometres(metres) / WorldScaleRule.KilometresPerTile);
 
+    /// <summary>
+    /// How much further than it looks out a site's radar is heard by a warning receiver (slice 23 of the 6 Dec 2026 round; FDP3). A site's
+    /// figures carry no power, so the factor stands in for the one-way sum [authored]: any search radar's pulse, worked through that sum
+    /// (<c>RadarRule.HeardRangeMetres</c>), carries past the horizon, so in play the horizon and the high ground decide.
+    /// </summary>
+    public const double HeardFactor = 3.0;
+
+    /// <summary>
+    /// How far a warning receiver this high hears a site that looks out <paramref name="listensTiles"/> (its radar's reach, or how far it
+    /// warns), in tiles: <see cref="HeardFactor"/> times that, never past the horizon. Never less than how far that radar sees a thing of
+    /// <see cref="WrittenFor"/> square metres or smaller: a receiver hears such a radar before it is seen.
+    /// </summary>
+    public static double HeardTiles(double listensTiles, double metres) =>
+        listensTiles <= 0.0 ? 0.0 : Math.Min(listensTiles * HeardFactor, HorizonKilometres(metres) / WorldScaleRule.KilometresPerTile);
+
     /// <summary>How far a site reaches something, in tiles: what its missile flies and what its radar sees, whichever is less, and less again with nobody to warn it.</summary>
     public static double ReachTiles(double missileTiles, double radarTiles, double metres, double squareMetres, bool warned) =>
         Math.Min(missileTiles, SeesTiles(radarTiles, metres, squareMetres)) * (warned ? 1.0 : UnwarnedReach);

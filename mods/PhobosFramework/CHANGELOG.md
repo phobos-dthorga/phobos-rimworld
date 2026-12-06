@@ -77,6 +77,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.485.0] - 2026-12-06 - Draft
+
+An aircraft's warning receiver hears radars before they see it. Not yet tested in game (row 1962). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP3) and docs/development/radar-and-air-defence.md (RD16).
+
+### Added
+
+- **The warning receiver hears radars before they see you** (FDP3, slice 23 of the 6 Dec 2026 round): an aircraft of yours in flight with a working warning receiver hears another faction's radar station or missile site, and the radar aboard another faction's aircraft, by the one-way sum: a radar's pulse crosses the distance once, its echo twice, so it is heard much further than it sees. A message gives the compass direction, whose it is and what, and whether it can already see the aircraft; each is told once until it is out of hearing again. The horizon from your height and the high ground between decide how far. The warnings that were already there come as before.
+
+### For modders
+
+- **RadarRule.HeardRangeMetres** and **RadarRule.Dbm**, **SkyRule.HeardTiles**, **SkySight.HeardAloft** and **SkySight.RegisterShadow** (a mod's terrain sum between two places at two heights), with tests. The air-combat rules gain the receiver's floor and gain (warningReceiverFloorDbm, warningReceiverGainDbi).
+
 ## [0.484.0] - 2026-12-06 - Draft
 
 The UI kit's first picture piece, a time strip. Not yet tested in game (row 1959). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT11).

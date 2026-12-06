@@ -243,6 +243,9 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     List<SkyContact>? skyContacts;
     PlanetTile skyFrom = PlanetTile.Invalid;
 
+    /// <summary>The sites and the other aircraft whose radars the warning receiver hears now (slice 23 of the 6 Dec 2026 round, FDP3): each is told once, until it is out of hearing again.</summary>
+    List<int>? heardSites, heardAboard;
+
     void LookAtSkies()
     {
         if (parent is not AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } flight || vehicle.Faction != Faction.OfPlayer)
@@ -252,7 +255,9 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         }
         PlanetTile here = FlightPlace.TileUnder(flight);
         if (!skyFrom.Valid) skyFrom = here;
-        using (PhobosTiming.Measure("aircraft enemy skies")) EnemySkies.Look(flight, vehicle, skyFrom, skyContacts ??= new List<SkyContact>());
+        if (EnemySkies.On)
+            using (PhobosTiming.Measure("aircraft enemy skies")) EnemySkies.Look(flight, vehicle, skyFrom, skyContacts ??= new List<SkyContact>());
+        using (PhobosTiming.Measure("aircraft warning receiver")) WarningReceiver.Look(flight, vehicle, heardSites ??= new List<int>(), heardAboard ??= new List<int>());
         skyFrom = here;
     }
 
@@ -260,12 +265,15 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
     {
         base.PostExposeData();
         Scribe_Collections.Look(ref skyContacts, "PhobosFlight_SkyContacts", LookMode.Deep);
+        Scribe_Collections.Look(ref heardSites, "PhobosFlight_HeardSites", LookMode.Value);
+        Scribe_Collections.Look(ref heardAboard, "PhobosFlight_HeardAboard", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) skyContacts?.RemoveAll(static c => c == null);
     }
 
     public override void CompTick()
     {
-        if (EnemySkies.On && (Find.TickManager.TicksGame + parent.ID) % EnemySkies.LookTicks == 0) LookAtSkies();
+        // Slice 23 of the 6 Dec 2026 round (FDP3): the warning receiver listens whenever there is anything to hear, the enemy skies' shots only with their setting.
+        if ((EnemySkies.On || WarningReceiver.On) && (Find.TickManager.TicksGame + parent.ID) % EnemySkies.LookTicks == 0) LookAtSkies();
         // Framework 0.139.0: an aircraft down on its journey to refuel is watched every tick, so it lifts off on time (one field read
         // and a reference check for every other flight).
         if (Systems() is { LandedRefuelUntil: > 0 } holding && parent is AerialVehicleInFlight held)

@@ -57,6 +57,11 @@ public class PhobosAirCombatRulesDef : PhobosRulesDef
     /// <summary>A warning of one kind about one aircraft is not repeated within this many hours.</summary>
     public float warningCooldownHours = 1f;
 
+    /// <summary>The weakest radar pulse the warning receiver hears, in dBm, and its antennas' gain, in dBi (slice 23 of the 6 Dec 2026
+    /// round, FDP3): the one-way sum for a radar aboard another faction's aircraft (<c>RadarRule.HeardRangeMetres</c>). Authored.</summary>
+    public float warningReceiverFloorDbm = -60f;
+    public float warningReceiverGainDbi = 0f;
+
     // ---- Countermeasures (A16) ----
 
     /// <summary>The cartridges the dispensers fire; loaded into their magazine (Framework 0.180.0; cargo before).</summary>

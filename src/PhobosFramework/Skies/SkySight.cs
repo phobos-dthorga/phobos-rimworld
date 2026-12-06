@@ -21,6 +21,26 @@ public static class SkySight
     static Sum? fuller;
     static Func<PlanetTile, double, bool>? hears;
 
+    /// <summary>The high ground between two places at two heights (from, its height, to, its height, the tiles between): true where it hides one from the other.</summary>
+    public delegate bool Shadow(PlanetTile from, double fromMetres, PlanetTile to, double toMetres, double tiles);
+
+    static Shadow? shadowed;
+
+    /// <summary>A way to know whether high ground stands between a radar and a warning receiver aloft (slice 23 of the 6 Dec 2026 round, FDP3): the radar's own terrain sum.</summary>
+    public static void RegisterShadow(Shadow shadow) => shadowed = shadow;
+
+    /// <summary>
+    /// Whether a warning receiver aloft over <paramref name="at"/>, <paramref name="metres"/> over the ground, hears the radar of a site that
+    /// looks out <paramref name="listensTiles"/> (slice 23 of the 6 Dec 2026 round; FDP3 and RD16): within <see cref="SkyRule.HeardTiles"/>,
+    /// with no high ground between where a radar sum is registered.
+    /// </summary>
+    public static bool HeardAloft(PlanetTile site, double listensTiles, PlanetTile at, double tiles, double metres) =>
+        tiles <= SkyRule.HeardTiles(listensTiles, metres) && Clear(site, SkyRule.AntennaMetres, at, metres, tiles);
+
+    /// <summary>Whether no high ground stands between two places at these heights; true without a registered sum.</summary>
+    public static bool Clear(PlanetTile from, double fromMetres, PlanetTile to, double toMetres, double tiles) =>
+        shadowed?.Invoke(from, fromMetres, to, toMetres, tiles) != true;
+
     public static void Register(Sum sum) => fuller = sum;
 
     /// <summary>A way for the player's own receivers at home to hear a radar that transmits at a place and reaches so many tiles, which is one way to come to know of it.</summary>

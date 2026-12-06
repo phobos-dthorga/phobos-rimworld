@@ -154,6 +154,7 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1962": {"parts": {"a message says the warning receiver hears a radar": ["aircraft.warning-receiver-heard"]}},
     "1961": {"parts": {
       "Up to three windows are listed": ["radio.satellite-windows"],
       "The plan is listed": ["radio.satellite-plan-added"],

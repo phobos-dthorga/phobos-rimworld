@@ -96,4 +96,21 @@ public class RadarRuleTests
         // The range seen through a jammer grows with the square root of how far off it stands (Framework's BurnThroughRule).
         Assert.Equal(2.0, factor * factor, 2);
     }
+
+    /// <summary>Slice 23 (FDP3): the one-way sum lands on the receiver's floor at the range it gives, and outruns the two-way sum.</summary>
+    [Fact]
+    public void AWarningReceiverHearsARadarWellBeyondWhereItSees()
+    {
+        double heard = RadarRule.HeardRangeMetres(70.0, 40.0, 5000.0, 0.0, -60.0);
+        Assert.Equal(70.0 + 40.0 + 0.0 - (-60.0), PathLossRule.FreeSpaceDb(heard, 5000.0), 6);
+        double seen = RadarRule.DetectionRangeMetres(70.0, 40.0, 5000.0, 9.0, WorkedExampleFloorDbm, RadarRule.NeededSnrDb(true));
+        Assert.True(heard > 5.0 * seen, heard + " against " + seen);
+    }
+
+    [Fact]
+    public void WattsAreDbm()
+    {
+        Assert.Equal(30.0, RadarRule.Dbm(1.0), 6);
+        Assert.Equal(60.0, RadarRule.Dbm(1000.0), 6);
+    }
 }

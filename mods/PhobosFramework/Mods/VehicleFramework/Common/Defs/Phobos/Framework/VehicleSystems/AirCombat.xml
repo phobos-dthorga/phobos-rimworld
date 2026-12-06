@@ -44,6 +44,10 @@
 
     <!-- The warning receiver (AD2): a warning of one kind about one aircraft is not repeated within an hour. A launch is always told. -->
     <warningCooldownHours>1</warningCooldownHours>
+    <!-- Slice 23 of the 6 Dec 2026 round (FDP3): the weakest pulse it hears, and its antennas' gain, for the one-way sum. Authored: a
+         wide-open crystal-video receiver of the kind is often written at around -40 to -65 dBm, with spiral antennas near 0 dBi. -->
+    <warningReceiverFloorDbm>-60</warningReceiverFloorDbm>
+    <warningReceiverGainDbi>0</warningReceiverGainDbi>
 
     <!-- Countermeasures (A16). Real dispensers fire chaff against radar and flares against heat seekers. Fired on
          the receiver's cue, a shot hits 0.6 as often; fired late, by eye, with the receiver out, 0.85 as often; and chaff on the cue makes a

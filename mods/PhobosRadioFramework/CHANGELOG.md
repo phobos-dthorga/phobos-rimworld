@@ -62,6 +62,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.241.0] - 2026-12-06 - Draft
+
+The radar's high ground hides a site from an aircraft's warning receiver. Not yet tested in game (row 1962). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP3).
+
+### Added
+
+- **High ground hides a radar from a warning receiver too** (FDP3, slice 23 of the 6 Dec 2026 round): the radar's terrain sum, which already hid your aircraft from other factions' radars behind a ridge, now also stops your aircraft's warning receiver hearing a radar behind one (D'thorga Framework 0.485.0).
+
 ## [0.240.0] - 2026-12-06 - Draft
 
 Launch windows, planned launches that go by themselves, a chosen heading and geostationary slots. Not yet tested in game (row 1961). No setting is new. The design is docs/development/satellite-planner.md (SPL9, SPL11 to SPL13).
