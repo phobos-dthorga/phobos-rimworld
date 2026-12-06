@@ -1,6 +1,6 @@
 # Mail that answers back: replies with results, Sent, more kinds, and pictures of ties (7 Dec 2026)
 
-**Status (7 Dec 2026):** research and design only. **Nothing here is built, and nothing is to be built without the owner's word**: the owner asked for "strictly a research and record purview" [O]. The faults in part A are found and their fixes written down, not made (the owner's card: "Record only"). Rows MA1 to MA68. **All eight of the owner's cards are answered** (7 Dec 2026), and [the order](#an-order-of-slices) is theirs for its first step: the faults, then results and Sent.
+**Status (7 Dec 2026):** **slices 0 and 1 are built**, on the owner's word, and **not yet tested in game**: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1) and [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0). The rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
 
 **Where it came from:** the owner, on 7 Dec 2026, with five pictures of Mail and data in play [O]:
 
@@ -316,6 +316,29 @@ All [A], for the owner to revise; none is tested.
 | **8. More kinds** | **Between people first** [O]: MA45 (a game by mail), MA46 (a request for a person), MA47 (news of a life), MA54 (a round letter). Then MA48 to MA53 and MA55 to MA57, a few at a time | The owner's card |
 | **Waiting on other work** | MA36, MA37 (the station on the air); MA38 (the storyteller's beats); MA39 (conquerors who jam) | Each says what it waits for |
 
+## Slice 0 as built
+
+Built 7 Dec 2026 (Radio 0.265.1, Framework 0.504.1; phobos-modkit 1.205.0). Not yet tested in game (row 2027). What differs from the rows above:
+
+- **MA1**: a neighbour reads "{TOWN} ({KIND_indefinite}, {KM} km {BEARING})". The article comes from the game's language worker through the kind's Def, not from code. A town with no known kind uses a twin text with distance alone.
+- **MA4's cause, found**: the game's `GrammarResolverSimple.Formatted` runs `GenText.CapitalizeSentences` over the whole resolved text, and that counts a colon as the end of a sentence [G]. Every colon in a resolved text of ours capitalises what follows. The losses line has no colon now; others are left, since what follows them is a name or a list.
+- **MA2**: `MailTextRule.OnPaper` (Framework, with tests) takes the game's colour tags off, once a letter, when the paper first draws it.
+- **MA5**: the Debug line is under Mail's detailed log; the kit's check is `words`' finding `bracket-hole`. Its first run also pointed at `PhobosRadioPost_FolderCount` "({COUNT})", whose count is never empty.
+- **MA6, confirmed**: from a home in orbit, every ground town counted as infinitely far, so the twelve the map showed were in list order. The map, the Write list and the list of places now measure with `SpacePath.Apart`, which is the same as before on one layer.
+- **Cost**: nothing new each tick; the colour strip runs once a letter, and the neighbour's kind is a dictionary look-up `TownKinds` already keeps.
+
+## Slice 1 as built
+
+Built 7 Dec 2026 (Radio 0.266.0, Framework 0.505.0). Not yet tested in game (row 2028). What differs from the rows above:
+
+- **A result** (`MailResult`) is a kind (`PhobosMailResultDef`: goodwill, favour, mood, opinion, silver, each with its line, mark and colour in XML), an amount, a count, days, who in words, the place while it stands, and when. It lives on the letter (`PhobosMessage.results`), with `newResults` for MA12's dot and `piece` for the number of the piece it answers. `PhobosMail.AddResult` adds one later.
+- **Where today's results became entries**: a town's thanks for a letter (the goodwill note is gone); the moods a letter between homes gives, at both ends, the answer carrying what the first letter did there (the "glad" note is gone); the goodwill and favour an answer to one of the world's letters brings, gathered around its worker's `Answered`, so no worker was changed; and silver paid with such an answer. **Not yet**: a doctor's advice, a counsellor's answer and a friend's letter keep their notes, and opinion has a kind but no writer.
+- **How they reach the letter**: a piece gathers results while it is opened (never saved), and `RadioMail.Brought`, through which every answer letter is made, hands them on with the piece's number.
+- **Sent** (`MailSent`, `PhobosMail.KeepSent`): made wherever a piece is let go: opened at home (Arrived, or Answered when a letter carries its number), lost, or called back. A letter one of the colony's own wrote is not the colony's sending, and is not kept. The tab lists this home's, newest first, with Show the answer. No ordering or filters yet.
+- **MA41**: the piece keeps `answers`, the number of the letter it answers, and Sent keeps it; nothing sets it until the reply sheet (slice 2).
+- **MA44**: three records weigh one letter (`MailboxRule.SentPerLetter`, authored) and always go before any letter (`MailboxRule.SentToLetGo`, with tests).
+- **Cost**: entries are written when something happens, never by a tick. A record is made once a piece; Sent's rows are written again only when the mail changes and the tab is open. **Not measured**: the save's size with a full Sent folder, which waits for the owner's game.
+
 ## What a next game would need
 
 The shared rule asks what cannot be generic yet. **Results, promises, trust between places, the Sent record, and the ring and banded pictures hold nothing of RimWorld**: they belong in D'thorga Framework's core as written, and the pictures in its UI kit. A next game would bring its own mail, its own kinds of result and its own places. The replies by kind, and every row of part C, are this game's.
@@ -326,9 +349,8 @@ Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.m
 
 ## Limits and unknowns
 
-- **Nothing here is built, tested in game or measured.**
-- **MA4's cause is not found**, and **MA6 was told to this session, not read by it.**
-- **That the heading scrolls by the mouse wheel is inferred** from the code, not seen.
+- **Slices 0 and 1 are built, not tested in game or measured**; the rest is not built.
+- **That the heading scrolled by the mouse wheel was inferred** from the code, not seen; the fix stands either way.
 - **Whether the logbook's cards pass through this inbox was not checked.**
 - **A place as one end of a correspondence is new**; `Correspondences` was read only as far as its public calls.
 - **Word of a raid from a trusted town (MA14) needs a look at how the radar's warning holds a raid** before it is firm: the letter must come after the storyteller's choice and before the raid, and the mail is slow.
