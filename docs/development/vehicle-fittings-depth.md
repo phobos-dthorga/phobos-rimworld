@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 waits for the owner's card (`snorkel-wading-depth`; the agent leans to setting it aside). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is not built yet; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 waits for the owner's card (`snorkel-wading-depth`; the agent leans to setting it aside). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 waits for the owner's card (`transponder-switch`; the agent leans to a civil mode instead of an off switch). Nothing in FDP is left unbuilt or unasked; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -165,7 +165,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | **Built**, Framework 0.490.0, row 1968 |
 | FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | **Waits for a card** (`snorkel-wading-depth`): see "FDP12 waits" |
 | FDP13 | **Extra fuel weighs what it holds** | The fuel model | **Built**, Framework 0.491.0, row 1969 |
-| FDP14 | **A transponder you can switch off**: an unknown contact to every radar, ours and theirs | The radar's friend-or-foe rule (RD9) | [Radar on the move](radar-on-the-move.md) |
+| FDP14 | **A transponder you can switch off**: an unknown contact to every radar, ours and theirs | The radar's friend-or-foe rule (RD9) | [Radar on the move](radar-on-the-move.md). **Waits for a card** (`transponder-switch`): see "FDP14 waits" |
 
 ## The four questions
 
@@ -370,3 +370,15 @@ D'thorga Framework 0.491.0; test row 1969. Not yet tested in game.
   as real ferry flights often are; the tanks' cargo cost (0.85 and 0.7 of the cargo room) still stands for the tanks themselves.
 - **Words**: both tanks' descriptions say that full they weigh as much more.
 - **Cost**: unchanged: a multiplication where a share was.
+
+## FDP14 waits (slice 34, 6 Dec 2026)
+
+Not built: asked as the card `transponder-switch` in `config/decisions.json`, with the agent's lean to a different switch.
+
+- **What was found** [observed in the code]: an ordinary transponder answers friends only (`RadarPicture.Identify`), so a hostile radar
+  learns nothing from ours; our own batteries never fire at anything not hostile (`AirDefence.MayFireAt`), so our own aircraft shown
+  as unknown on our scope is a label only; an ally's site fires at a stranger by mistake only with the friendly-fire setting on, and
+  the answer is what keeps that rare. **Switching off would cost the player and gain nothing.**
+- **The lean**: a switch between "friends only" (today's) and "answering everyone", as airliners do: then neutral and allied sites
+  never fire at it by mistake, but hostile sites see it from as far as their radar reaches, whatever its size (`SkyDanger_Sites`,
+  `SkyRule.ReachTiles`). A real choice, flight by flight. The other options: the off switch as first asked, or setting it aside.
