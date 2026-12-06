@@ -81,6 +81,9 @@ public static class RadioMail
         // What ours did there goes home with the piece: its answer, and Sent, show both ends.
         if (!answer) item.results.AddRange(message.results.Skip(item.results.Count));
         PhobosMail.Deliver(message);
+        // Radio 0.268.0 (MA13, MA15): the promises it carries are read out there, and an answered exchange brings the two homes closer.
+        RadioPromises.ReadOut(item);
+        if (answer) MailTies.Closer(from.Parent, to.Parent, PhobosMailTieStagesDef.Only.exchangePoints, message);
     }
 
     /// <summary>Something another home has sent as data: a copy of a book, a lesson, a set of drawings. <paramref name="text"/> says what it is and what it needs now.</summary>

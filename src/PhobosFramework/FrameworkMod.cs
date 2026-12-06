@@ -45,6 +45,9 @@ public class FrameworkSettings : ModSettings
     /// <summary>The most messages kept in the colony's mail (Mail/PhobosMail, Framework 0.439.0; the owner's card of 4 Dec 2026: a limit, "quite reasonably high"; the
     /// figure is an agent default).</summary>
     public int mostMailKept = MailboxRule.DefaultMost;
+    /// <summary>A promise by mail whose day passes unkept lets people down and costs trust (Mail/MailPromises, Framework 0.507.0; the owner's card of 7 Dec 2026, MA13:
+    /// on by default, with a setting to turn it off).</summary>
+    public bool mailPromisesBreak = true;
     /// <summary>Drones named by a PhobosRecallDef are called home while their power still covers the walk (Recall/Recalls; the owner's go-ahead of
     /// 23 Nov 2026; on by default: it only makes losses rarer, graded low, agent default).</summary>
     public bool recallInTime = true;
@@ -192,6 +195,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref topUpMachines, "PhobosFramework_TopUpMachines", true);
         Scribe_Values.Look(ref topUpLevel, "PhobosFramework_TopUpLevel", TopUpLevel.OwnLevel);
         Scribe_Values.Look(ref mostMailKept, "PhobosFramework_MostMailKept", MailboxRule.DefaultMost);
+        Scribe_Values.Look(ref mailPromisesBreak, "PhobosFramework_MailPromisesBreak", true);
         Scribe_Values.Look(ref recallInTime, "PhobosFramework_RecallInTime", true);
         Scribe_Values.Look(ref reclaimWrecks, "PhobosFramework_ReclaimWrecks", true);
         Scribe_Values.Look(ref standbyPower, "PhobosFramework_StandbyPower", true);
@@ -245,7 +249,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.506.0";
+    public const string ModVersion = "0.507.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -601,6 +605,7 @@ public class FrameworkMod : SettingsBookMod
         list.Section("PhobosFramework_SectionMail".Translate());
         list.Radio("PhobosFramework_SettingMostMailKept".Translate(), ref s.mostMailKept, Defaults.mostMailKept, MailboxRule.MostChoices,
             most => "PhobosFramework_MostMailKeptOption".Translate(most.ToString("N0").Named("MOST")), null, "PhobosFramework_SettingMostMailKeptDesc".Translate());
+        list.Check("PhobosFramework_SettingMailPromisesBreak".Translate(), ref s.mailPromisesBreak, Defaults.mailPromisesBreak, "PhobosFramework_SettingMailPromisesBreakDesc".Translate());
         if (!Correspondence.CorrespondenceSwitches.ShownElsewhere) Correspondence.CorrespondenceSwitches.Draw(list);
 
         list.Section("PhobosFramework_SectionSound".Translate());

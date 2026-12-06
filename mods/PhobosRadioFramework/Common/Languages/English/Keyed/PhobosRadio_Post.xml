@@ -147,4 +147,22 @@ Click empty ground to bring it to the middle, or drag the map. It then stays whe
   <PhobosRadioReply_AskAfterSays>{FROM} wrote of {TOWN}. Asks {TOWN} for its own news.</PhobosRadioReply_AskAfterSays>
   <PhobosRadioPost_AnswerRepliesTip>Answer {PLACE}: choose a reply to send, or write a letter of your own.</PhobosRadioPost_AnswerRepliesTip>
   <PhobosRadioPost_AnswerRepliesOnlyTip>Answer {PLACE} with a reply that fits this letter. No way of mail joins this home and {PLACE} just now, so there is no page to write on.</PhobosRadioPost_AnswerRepliesOnlyTip>
+  <!-- Promises and trust by mail (Radio 0.268.0; docs/development/radio-mail-answers.md, MA13 to MA15). -->
+  <PhobosRadioPromise_Goods>{COUNT} {THING}</PhobosRadioPromise_Goods>
+  <PhobosRadioPromise_Visit>a visit from {HOME}</PhobosRadioPromise_Visit>
+  <PhobosRadioPromise_By>{WHAT}, by {DATE}</PhobosRadioPromise_By>
+  <PhobosRadioPromise_Row>{FROM} promised {TO}: {WHAT}</PhobosRadioPromise_Row>
+  <PhobosRadioPromise_RowLeft>Due in {TIME}</PhobosRadioPromise_RowLeft>
+  <PhobosRadioList_Promised>Promised</PhobosRadioList_Promised>
+  <PhobosRadioReply_SendShort>Send {THING}</PhobosRadioReply_SendShort>
+  <PhobosRadioReply_SendShortSays>Promise {TOWN} {WHAT} within {DAYS} days, by caravan, drop pod or gift. It is kept when as many come to them.</PhobosRadioReply_SendShortSays>
+  <PhobosRadioReply_ComingSays>Tell {HOME} that {WHAT} is on its way, within {DAYS} days. A caravan is made ready with the first of it.</PhobosRadioReply_ComingSays>
+  <PhobosRadioReply_VisitSays>Promise {OTHER} that somebody from here will come within {DAYS} days. It is kept when anybody now here stands there.</PhobosRadioReply_VisitSays>
+  <PhobosRadioTrust_Card>Trust by letter: {STAGE}. {GIVES}</PhobosRadioTrust_Card>
+  <PhobosRadioTrust_Unasked>{TOWN} writes without being asked, as friends do.</PhobosRadioTrust_Unasked>
+  <PhobosRadioTrust_UnaskedLog>{TOWN} sent its news unasked.</PhobosRadioTrust_UnaskedLog>
+  <PhobosRadioTrust_RaidWarningLabel>Word from a friend</PhobosRadioTrust_RaidWarningLabel>
+  <PhobosRadioTrust_RaidWarning>{TOWN}, who trust you by your letters, send word at once: raiders of {FACTION} have set out near them, bound for {COLONY}.
+
+They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
 </LanguageData>

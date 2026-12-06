@@ -62,6 +62,32 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.268.0] - 2026-12-07 - Draft
+
+Promises and trust by mail (MA13, MA14 and MA15 of radio-mail-answers.md, in the development records; the owner's go-ahead of 7 Dec 2026 for
+slices 2 to 4). Not yet tested in game (row 2030). One setting is new, in D'thorga Framework's Mail section: "Promises by mail can be
+broken" (on). D'thorga Framework 0.507.0 keeps the ties and the promises.
+
+### Added
+
+- **Replies that promise**: Send what is short, to a town's news (some of what it is short of, worth about 200 silver, within 15 days;
+  kept when as many come to it by caravan, drop pod or gift, and then its people think better of you, +3 goodwill); It is coming, to
+  another home's report (what it asked for, within 15 days; kept once its stores hold as many, and a caravan is made ready with the
+  first of it); and Promise a visit, to a letter from another home (kept once anybody now here stands there). The sheet shows each
+  promise and its day. Hopes rise at a home of yours when a promise to it is read out there; kept, they are glad, and the two places grow
+  closer; broken, they are let down, and trust falls a stage. Open promises show in Under way with the time left.
+- **Towns come to trust you by your letters**: each exchange a town answers, and each promise kept, brings it closer, and a long
+  silence lets it fade. Known, its answers come a fifth sooner; familiar, it sends its news now and then without being asked; trusted,
+  it sends word at once of raiders setting out near it, and holds your mail whatever its people think of you; close, a small favour in
+  its prices (3% better, buying and selling, at that town only). A town's card shows how far it trusts you and what that gives.
+- **Two homes close by their letters** (trusted or more) feel each letter between them as dearly as those with family there.
+
+### For modders
+
+- A town's trust raid warning holds a storyteller raid only for the warning, as an ally's does: its kind, size and way in stay the
+  storyteller's. The price favour is a postfix on Settlement.TradePriceImprovementOffsetForPlayer, so the trade window, trade by radio
+  and gifts all show it.
+
 ## [0.267.0] - 2026-12-07 - Draft
 
 Answer opens a reply sheet (MA8, MA9, MA10 and MA16 of radio-mail-answers.md, in the development records; the owner's go-ahead of 7 Dec 2026

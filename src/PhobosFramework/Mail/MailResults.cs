@@ -159,6 +159,7 @@ public static class PhobosMailResultDefOf
     public static PhobosMailResultDef PhobosMailResult_Mood = null!;
     public static PhobosMailResultDef PhobosMailResult_Opinion = null!;
     public static PhobosMailResultDef PhobosMailResult_Silver = null!;
+    public static PhobosMailResultDef PhobosMailResult_Trust = null!;
 
     static PhobosMailResultDefOf() => RimWorld.DefOfHelper.EnsureInitializedInCtor(typeof(PhobosMailResultDefOf));
 }

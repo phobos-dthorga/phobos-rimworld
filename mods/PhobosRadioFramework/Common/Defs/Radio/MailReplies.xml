@@ -74,4 +74,65 @@
       </li>
     </modExtensions>
   </Phobos.Framework.Mail.PhobosMailReplyDef>
+  <!--
+    Replies that promise (Radio 0.268.0; docs/development/radio-mail-answers.md, MA13), and the kinds of promise they make. Each promise is written in D'thorga Framework's ledger,
+    read out where it comes, and kept or broken by its day; a modder adds a kind with a Phobos.Framework.Mail.PhobosMailPromiseDef and a worker that says when it is kept. The days
+    and labels are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseGoodsToTown</defName>
+    <label>goods to a town</label>
+    <description>Goods promised to a town, kept when as many come to it by caravan, drop pod or gift.</description>
+    <days>15</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
+
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseGoodsHome</defName>
+    <label>goods to another home</label>
+    <description>What another home asked for, kept once its stores hold as many.</description>
+    <workerClass>Phobos.Radio.Services.RadioPromiseGoodsHome</workerClass>
+    <days>15</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
+
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseVisit</defName>
+    <label>a visit</label>
+    <description>A visit to another home, kept once anybody from the home that promised it stands there.</description>
+    <workerClass>Phobos.Radio.Services.RadioPromiseVisit</workerClass>
+    <days>15</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplySendShort</defName>
+    <label>send what is short</label>
+    <description>Promises a town some of what its news says it is short of, within days.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySendShort</workerClass>
+    <kinds>
+      <li>PhobosRadio_TownNews</li>
+    </kinds>
+    <order>10</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyComing</defName>
+    <label>it is coming</label>
+    <description>Promises another home what its report asked for, and makes a caravan ready with the first of it.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyComing</workerClass>
+    <kinds>
+      <li>PhobosRadio_HomeReport</li>
+    </kinds>
+    <order>10</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyVisit</defName>
+    <label>promise a visit</label>
+    <description>Promises another home that somebody from here will come, within days.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyVisit</workerClass>
+    <kinds>
+      <li>PhobosRadio_Letter</li>
+    </kinds>
+    <order>20</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
 </Defs>

@@ -194,6 +194,16 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2030": {"parts": {
+      "a promise is made": [{"key": "framework.mail-promise", "variant": "made"}],
+      "a promise kept": [{"key": "framework.mail-promise", "variant": "Kept"}],
+      "a promise broken": [{"key": "framework.mail-promise", "variant": "Broken"}],
+      "with the setting off it only ends": [{"key": "framework.mail-promise", "variant": "LetGo"}],
+      "you and the town are now known": [{"key": "framework.mail-tie", "variant": "town"}],
+      "Two homes grow close": [{"key": "framework.mail-tie", "variant": "homes"}],
+      "sends its news unasked": [{"key": "radio.trust-unasked-news"}],
+      "Word from a friend": [{"key": "radio.trust-raid-warning"}]
+    }},
     "2029": {"parts": {
       "a reply to a town's news": [{"key": "framework.mail-reply", "variant": "PhobosRadio_TownNews"}],
       "a reply to a letter": [{"key": "framework.mail-reply", "variant": "PhobosRadio_Letter"}]

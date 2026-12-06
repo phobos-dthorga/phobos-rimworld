@@ -33,6 +33,17 @@ public static class TownNews
         if (Seen.Wants("radio.mail-news")) Seen.Note("radio.mail-news", null, town.LabelCap + ": " + string.Join(" / ", lines), null, new[] { new KeyValuePair<string, double>("lines", lines.Count) });
     }
 
+    /// <summary>A town that knows the colony well sends its news unasked (Radio 0.268.0; MA14, familiar): the same letter as one asked for, to the home nearest it with a station.</summary>
+    internal static void Unasked(Settlement town, Map home)
+    {
+        List<string> lines = Lines(town, out string facts);
+        var message = new PhobosMessage(AskedDefOf.PhobosRadio_TownNews, MailGrade.Routine, "PhobosRadioAsk_NewsSubject".Translate(town.LabelCap.Named("TOWN")).Resolve(),
+            "PhobosRadioTrust_Unasked".Translate(town.LabelCap.Named("TOWN")).Resolve() + "\n\n" + string.Join("\n", lines)) { data = facts, isSealed = CodeBooks.Between(town, home.Parent) };
+        PhobosMail.Deliver(message.From(town).To(home.Parent));
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioTrust_UnaskedLog".Translate(town.Label.Named("TOWN")).Resolve());
+        if (Seen.Wants("radio.trust-unasked-news")) Seen.Note("radio.trust-unasked-news", null, town.LabelCap + ": " + string.Join(" / ", lines));
+    }
+
     /// <summary>Names kept beside a news letter's words (Radio 0.267.0, MA9), as <see cref="MailFactsRule"/> reads them: neighbours who trade, the weakened town, and what is short.</summary>
     public const string FactNear = "near", FactWeak = "weak", FactShort = "short";
 

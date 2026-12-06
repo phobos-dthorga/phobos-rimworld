@@ -71,6 +71,33 @@
 - **Write a letter instead** opens the page to write on. A letter with no replies, such as a picture, opens that page at once.
 - **Sent says which letter a reply answered**.
 
+### Promises
+
+**Some replies promise something by a day.** The sheet shows the promise in amber, with its date.
+
+| Reply | Promises | Kept when |
+| --- | --- | --- |
+| **Send (thing)**, to a town's news that names what it is short of | Some of it, worth about 200 silver, within 15 days | As many come to the town by caravan, drop pod or gift. Its people think better of you (+3 goodwill) |
+| **It is coming**, to another home's report that asks for something | All it asked for, within 15 days. A caravan is made ready with the first of it | That home's stores hold as many |
+| **Promise a visit**, to a letter from another home | Somebody from here within 15 days | Anybody who was here then stands there |
+
+- **Open promises show in Under way**, with the time left.
+- **At one of your homes, a promise read out raises hopes** (+2 mood). Kept, everyone there is glad (+5 for 5 days).
+- **Broken, they are let down** (-4 for 5 days), and the town or home trusts you a stage less. **With *Promises by mail can be broken* off** (D'thorga Framework's settings, Mail), a promise whose day passes simply ends.
+
+### Trust by letter
+
+**Each exchange a town answers, and each promise kept, brings it closer. A long silence lets it fade.** A message says when it reaches a new stage, and the town's card on the world map shows where it stands.
+
+| Stage | What it gives |
+| --- | --- |
+| Known | Their answers come a fifth sooner |
+| Familiar | They send their news now and then without being asked |
+| Trusted | Word at once of raiders setting out near them; they hold your mail whatever their people think of you |
+| Close | 3% better prices, buying and selling, at that town only |
+
+- **Two of your homes grow close the same way.** Once trusted, everyone at one feels a letter from the other as dearly as those with family there.
+
 **The map across the top** shows your homes, the towns mail reaches, and what is under way. **Click a town to write to it.**
 
 | Do this | And |

@@ -78,7 +78,8 @@ internal static class Patch_Storyteller_TryFire_RaidWarning
         // (Radio 0.81.0, RN45) word of mouth from travellers or a town the radio does not reach: one hold per raid, whichever gives it. Last,
         // an incident that is no raid, heard of first on the radio (Radio 0.82.0, RN28 and RN29), and a trade ship heard coming (Radio 0.182.0, SG14).
         // What falls from the sky, and a flare, while a huge telescope watches (Radio 0.193.0, HT10 and HT16).
-        if (!RadarWarning.TryHold(fi) && !RadioOverheardRaiders.TryHold(fi) && !RadioNews.TryHold(fi) && !RadioWordOfMouthWarning.TryHold(fi)
+        // A town that trusts the colony by letter sends word too (Radio 0.268.0, MA14), after an ally's and before word of mouth.
+        if (!RadarWarning.TryHold(fi) && !RadioOverheardRaiders.TryHold(fi) && !RadioNews.TryHold(fi) && !TownPost.TryHold(fi) && !RadioWordOfMouthWarning.TryHold(fi)
             && !SkyRocks.TryHoldFlare(fi) && !RadioForewarnings.TryHold(fi) && !OrbitShips.TryHold(fi) && !SkyRocks.TryHold(fi))
         {
             before.PutBack(fi.parms);

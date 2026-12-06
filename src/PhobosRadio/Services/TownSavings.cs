@@ -204,6 +204,8 @@ public static class TownSavings
     {
         List<(ThingDef Thing, int Count, float Worth)> came = things.ToList();
         SkyCrossfire.Came(town, came);
+        // Radio 0.268.0 (MA13): goods promised to it by letter are counted against the promise.
+        RadioPromises.Came(town, came);
         double value = 0;
         foreach ((ThingDef thing, int count, float worth) in came) value += worth * (SetCame(town, thing) ? count - 1 : count);
         return value;

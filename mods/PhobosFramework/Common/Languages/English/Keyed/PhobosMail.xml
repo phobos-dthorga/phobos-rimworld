@@ -40,4 +40,20 @@ Each letter takes about 2 to 3 kB in the save, so 1,000 of them are 2 to 3 MB.</
   <PhobosMail_Range>{LOW} to {HIGH}</PhobosMail_Range>
   <PhobosMail_MayBring>{RANGE} {KIND}</PhobosMail_MayBring>
   <PhobosMail_MayBringDays>{RANGE} {KIND} for {DAYS} days</PhobosMail_MayBringDays>
+  <!-- Ties between places by their letters, and promises by mail (Framework 0.507.0; docs/development/radio-mail-answers.md, MA13 to MA15). -->
+  <PhobosMail_TieBetween>{ONE} and {OTHER}</PhobosMail_TieBetween>
+  <PhobosMail_TieWithYou>you and {TOWN}</PhobosMail_TieWithYou>
+  <PhobosMail_TieNone>strangers again</PhobosMail_TieNone>
+  <PhobosMail_TieResult>{WHO} are now {STAGE}</PhobosMail_TieResult>
+  <PhobosMail_TieUp>By your letters, {WHO} are now {STAGE}.</PhobosMail_TieUp>
+  <PhobosMail_TieDown>{WHO} are no longer as close, and now only {STAGE}.</PhobosMail_TieDown>
+  <PhobosMail_PromiseWho>{COUNT} at {HOME}</PhobosMail_PromiseWho>
+  <PhobosMail_PromiseWasKept>A promise kept: {WHAT}, to {TO}.</PhobosMail_PromiseWasKept>
+  <PhobosMail_PromiseWasBroken>A promise broken: {WHAT}, to {TO}. Its day passed.</PhobosMail_PromiseWasBroken>
+  <PhobosMail_PromiseLetGo>A promise's day passed: {WHAT}, to {TO}. Nobody holds it against you.</PhobosMail_PromiseLetGo>
+  <PhobosFramework_SettingMailPromisesBreak>Promises by mail can be broken</PhobosFramework_SettingMailPromisesBreak>
+  <PhobosFramework_SettingMailPromisesBreakDesc>A reply may promise something by a day: goods, or a visit. Hopes rise where it is read, and a promise kept cheers them more and brings the two places closer.
+
+On: a promise whose day passes unkept lets people down for a few days, and the place trusts you a stage less.
+Off: a promise whose day passes simply ends, with nothing lost.</PhobosFramework_SettingMailPromisesBreakDesc>
 </LanguageData>

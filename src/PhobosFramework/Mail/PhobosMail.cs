@@ -55,6 +55,9 @@ public static class PhobosMail
         sent = new List<MailSent>();
         nextId = 1;
         toldFullTick = -99999;
+        // Framework 0.507.0 (MA13 to MA15): the ties between places and the promises made by mail are the mail's, and go with it.
+        MailTies.Clear();
+        MailPromises.Clear();
         Changed();
     }
 
@@ -64,6 +67,8 @@ public static class PhobosMail
         Scribe_Collections.Look(ref senders, "PhobosMailSenders", LookMode.Deep);
         Scribe_Collections.Look(ref sent, "PhobosMailSent", LookMode.Deep);
         Scribe_Values.Look(ref nextId, "PhobosMailNextId", 1);
+        MailTies.ExposeData();
+        MailPromises.ExposeData();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         messages ??= new List<PhobosMessage>();
         senders ??= new List<MailSender>();
@@ -494,4 +499,10 @@ public sealed class GameComponent_PhobosMail : GameComponent
 
     // Only now is everything loaded that a letter refers to.
     public override void FinalizeInit() => PhobosMail.DropCopies();
+
+    // Framework 0.507.0 (MA13): once a game hour, the promises made by mail are looked at; nothing else ticks here.
+    public override void GameComponentTick()
+    {
+        if (Find.TickManager.TicksGame % GenDate.TicksPerHour == 307) MailPromises.Hourly();
+    }
 }

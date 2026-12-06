@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Mail;
 using Phobos.Framework.Tapes;
 using RimWorld;
 using RimWorld.Planet;
@@ -71,15 +72,19 @@ public class HomeDataLetter : SatelliteMailWorker
         RadioLog.Add(RadioLogKind.Talk, "PhobosRadioHomes_LetterLog".Translate(there.Parent.LabelCap.Named("FROM")).Resolve());
     }
 
-    /// <summary>Everyone at one home hears from another; how many have someone there, and how many others heard it.</summary>
+    /// <summary>The stage of a tie between two homes from which everyone feels a letter as dearly as those with someone there (MA15) [A].</summary>
+    public const int DearFrom = 3;
+
+    /// <summary>Everyone at one home hears from another; how many have someone there, and how many others heard it. Between homes close by their letters, everyone does.</summary>
     static (int Close, int Others) News(Map at, Map from)
     {
         List<Pawn> there = from.mapPawns.FreeColonists;
         int close = 0, others = 0;
+        bool dear = MailTies.Stage(at.Parent, from.Parent) >= DearFrom;
         foreach (Pawn pawn in at.mapPawns.FreeColonistsSpawned)
         {
             if (pawn.needs?.mood?.thoughts?.memories is not { } memories) continue;
-            bool known = there.Any(other => pawn.GetMostImportantRelation(other) != null || pawn.relations != null && pawn.relations.OpinionOf(other) >= Pawn_RelationsTracker.FriendOpinionThreshold);
+            bool known = dear || there.Any(other => pawn.GetMostImportantRelation(other) != null || pawn.relations != null && pawn.relations.OpinionOf(other) >= Pawn_RelationsTracker.FriendOpinionThreshold);
             memories.TryGainMemory((Thought_Memory)ThoughtMaker.MakeThought(HomeDataDefOf.PhobosRadio_NewsFromHome, known ? 1 : 0));
             if (known) close++;
             else others++;

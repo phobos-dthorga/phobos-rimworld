@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.506.0, built 7 December 2026 for House D'thorga. **Partly tested in game.**
+Version 0.507.0, built 7 December 2026 for House D'thorga. **Partly tested in game.**
 
 ## Read this first (gotchas)
 
@@ -154,6 +154,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Quicker checks of what things can do | The game takes a lock each time it finds that a thing lacks a feature it asked about, and then looks through all the thing has. This gives the same answer without the lock, and without the looking for each feature no mod builds on, for every mod's questions as well as the game's. Changes nothing in play but the time taken, and takes effect at once | On |
 | General | D'thorga sounds volume | Every D'thorga mod's sounds, from 0% (silent) to 200%; at 100% each matches a comparable game sound. Changes at once | 100% |
 | General | Most mail kept | How many letters the colony's mail keeps, in all its homes together: 250, 500, 1,000 or 2,500. At the limit the oldest read routine letter goes first; one that is unread or pinned never goes. Shown where a mod posts mail, as D'thorga Radio Framework does | 1,000 |
+| General | Promises by mail can be broken | A reply may promise something by a day: goods, or a visit. On: a promise whose day passes unkept lets people down for a few days, and the place trusts you a stage less. Off: it simply ends, with nothing lost | On |
 | Log and reports | Keep the game's log going after its message limit | Turns the game's log back on when it stops at 10,000 messages, at most 25 times a session, with a line naming the message that filled it | On |
 | Log and reports | Say when D'thorga code was part of an error | After an error whose trace shows D'thorga code or a D'thorga patch on its path, writes one line saying so, so a report reaches D'thorga too. Never says D'thorga caused it. Once per kind of error, at most 50 a session | On |
 | Log and reports | Write a colony mood file at each save | Writes every colonist's, slave's and prisoner's thoughts to `PhobosSnapshots/ColonyMood.xml` in the RimWorld user folder, for the mood report in D'thorga Companion and phobos-modkit. Changes nothing in play | On |

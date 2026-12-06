@@ -1,6 +1,6 @@
 # Mail that answers back: replies with results, Sent, more kinds, and pictures of ties (7 Dec 2026)
 
-**Status (7 Dec 2026):** **slices 0 to 2 are built**, on the owner's word, and **not yet tested in game**: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0) and [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026; the rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
+**Status (7 Dec 2026):** **slices 0 to 3 are built**, on the owner's word, and **not yet tested in game**: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0), [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0) and [promises and trust](#slice-3-as-built) (MA13 to MA15; Radio 0.268.0, Framework 0.507.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026; the rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
 
 **Where it came from:** the owner, on 7 Dec 2026, with five pictures of Mail and data in play [O]:
 
@@ -350,6 +350,17 @@ Built 7 Dec 2026 (Radio 0.267.0, Framework 0.506.0). Not yet tested in game (row
 - **Not in this slice**: replies that promise (Send what is short, It is coming, a visit) wait for slice 3's ledger; the prices letter, a lesson's thanks, a care letter and a friend's letter have no replies yet.
 - **Cost**: nothing new in play until Answer is pressed; then each reply asks once how long its answer would take.
 
+## Slice 3 as built
+
+Built 7 Dec 2026 (Radio 0.268.0, Framework 0.507.0). Not yet tested in game (row 2030). New setting: **Promises by mail can be broken** (Framework, Mail; on). What differs from the rows above:
+
+- **Ties** (`MailTies`, Framework) are their own, not the Correspondences', which need a person at each end: a town and the colony, or two homes, with points, the last exchange's time and a little data. Four stages from `PhobosMail_TieStages` (known 4, familiar 10, trusted 20, close 35 points [A]); an answered exchange gives 1, a promise kept 2; a broken promise drops a stage; 60 days of silence fade a stage, worked out when read (`MailTieRule`, tested). A new stage is a message and a Trust result under the letter that did it.
+- **What a town's trust gives** (`TownPost`, Radio): answers a fifth sooner (`SatelliteMail.Send` and its estimate); news unasked every 15 days [A] from familiar, by the daily look at towns; from trusted, a raid warning when a raiding faction has a town within 30 tiles [A] of the trusted town (held for the warning only, as an ally's is, in the same TryFire chain, after an ally's and before word of mouth), and the mail-holder goodwill limit waived; from close, +3% on `Settlement.TradePriceImprovementOffsetForPlayer` [A]. The town's card says the stage and what it gives.
+- **Promises** (`MailPromises`, Framework) are looked at once a game hour by `GameComponent_PhobosMail`, never by a tick otherwise. Goods to a town are kept by `TownSavings.WithoutSets`, where every trade, drop and gift to a town is already counted; goods to a home by its stores; a visit by anybody of the promising home standing there. Hope (+2) is given when the letter carrying the promise is read out at a home; kept +5 and broken -4, each 5 days [A].
+- **MA15**: two homes at trusted or more feel each letter as the "dear" stage of the letter thought. Every answered letter between homes adds an exchange's points.
+- **Not in this slice**: a town's own promises to the colony; "not now" as a reply; replies to prices, lessons and care letters. A town's size and land (MA19, MA20) wait for slice 4.
+- **Cost**: the ties are a short list read when something passes or a town's price, answer time or card is asked for; promises, a handful of cheap questions once a game hour; unasked news, one pass over the ties once a game day. **Not measured.**
+
 ## What a next game would need
 
 The shared rule asks what cannot be generic yet. **Results, promises, trust between places, the Sent record, and the ring and banded pictures hold nothing of RimWorld**: they belong in D'thorga Framework's core as written, and the pictures in its UI kit. A next game would bring its own mail, its own kinds of result and its own places. The replies by kind, and every row of part C, are this game's.
@@ -360,7 +371,7 @@ Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.m
 
 ## Limits and unknowns
 
-- **Slices 0 to 2 are built, not tested in game or measured**; the rest is not built.
+- **Slices 0 to 3 are built, not tested in game or measured**; the rest is not built.
 - **That the heading scrolled by the mouse wheel was inferred** from the code, not seen; the fix stands either way.
 - **Whether the logbook's cards pass through this inbox was not checked.**
 - **A place as one end of a correspondence is new**; `Correspondences` was read only as far as its public calls.

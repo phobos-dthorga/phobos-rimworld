@@ -25,7 +25,7 @@ public sealed partial class Window_RadioMail
     /// <summary>The list of what is under way's name, as saves and other mods know it (<see cref="PhobosLists"/>); its rows are <see cref="PieceRow"/>.</summary>
     public const string UnderWayList = "PhobosRadio.Mail.UnderWay";
 
-    public const string PieceWaiting = "waiting", PieceCrossing = "crossing", PieceAnswering = "answering", PieceByHand = "hand", PiecePrinting = "print";
+    public const string PieceWaiting = "waiting", PieceCrossing = "crossing", PieceAnswering = "answering", PieceByHand = "hand", PiecePrinting = "print", PiecePromise = "promise";
 
     /// <summary>One piece under way, as the list shows it.</summary>
     /// <param name="State">What it is doing: one of the Piece words above.</param>
@@ -60,6 +60,7 @@ public sealed partial class Window_RadioMail
             filters.Add(new("doing", group, PieceAnswering, "PhobosRadioList_Answering".Translate(), static row => row.State == PieceAnswering));
             filters.Add(new("doing", group, PieceByHand, "PhobosRadioList_ByHand".Translate(), static row => row.State == PieceByHand));
             filters.Add(new("doing", group, PiecePrinting, "PhobosRadioList_Printing".Translate(), static row => row.State == PiecePrinting));
+            filters.Add(new("doing", group, PiecePromise, "PhobosRadioList_Promised".Translate(), static row => row.State == PiecePromise));
             group = "PhobosRadioList_GroupWay".Translate();
             foreach (PhobosMailWayDef each in DefDatabase<PhobosMailWayDef>.AllDefsListForReading)
             {
@@ -104,6 +105,14 @@ public sealed partial class Window_RadioMail
         // Radio 0.197.0 (ML13): what goes by hand belongs to no one home until it is opened.
         foreach (BagWaiting bag in Mailbags.Waiting) pieces.Add(Hand(bag.def, Mailbags.Row(bag)));
         foreach (BagOut bag in Mailbags.Out) pieces.Add(Hand(bag.bag?.item?.def, Mailbags.Row(bag)));
+        // Radio 0.268.0 (MA13): each open promise made from this home, or to it, with the days it has left.
+        foreach (MailPromise promise in MailPromises.All)
+            if (promise.Open && (promise.from == home.Parent || promise.to == home.Parent))
+            {
+                int left = Mathf.Max(0, (int)((promise.dueAt - Find.TickManager.TicksAbs)));
+                pieces.Add(new PieceRow(null, null, "PhobosRadioPromise_Row".Translate(promise.fromName.Named("FROM"), promise.toName.Named("TO"), promise.what.Named("WHAT")).Resolve(),
+                    "PhobosRadioPromise_RowLeft".Translate(left.ToStringTicksToPeriod().Named("TIME")).Resolve(), "", PiecePromise, null, left));
+            }
 
         static PieceRow Hand(SatelliteMailDef? def, (string Title, string State) row) => new(null, def, row.Title, row.State, "", PieceByHand, RadioMailDefOf.PhobosRadio_ByHand);
     }

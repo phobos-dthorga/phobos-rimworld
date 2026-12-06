@@ -454,7 +454,7 @@ public static class TownRadios
         if (TownPast.FirstTalk(town) is { } talk) past.Add(talk);
         // Read after the parts, which may have been drawn just now.
         return card = new Card(town.ID, Version, hour, settings.townRadioMix, settings.townRadiosKnown, parts, pane, past.OrderBy(static each => each.Year).ToList(),
-            mine?.past == null || mine.past.Exists(static each => !each.told), string.Join("\n", new[] { TownHappenings.CardLine(town), TownSavings.CardLine(town) }.Where(static line => line != null)));
+            mine?.past == null || mine.past.Exists(static each => !each.told), string.Join("\n", new[] { TownHappenings.CardLine(town), TownSavings.CardLine(town), TownPost.CardLine(town) }.Where(static line => line != null)));
     }
 
     /// <summary>The line on a town's pane on the world map: what it is known to have on the air; null while nothing is.</summary>
@@ -587,6 +587,8 @@ public static class TownRadios
         TownHappenings.Daily(towns);
         TownSavings.Daily(towns);
         TownYears.Daily(towns);
+        // Radio 0.268.0 (MA14): a town that knows the colony well writes now and then unasked.
+        TownPost.Daily();
     }
 
     // ---- Testing ----

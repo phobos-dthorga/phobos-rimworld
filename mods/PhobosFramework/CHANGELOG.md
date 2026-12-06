@@ -82,6 +82,27 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.507.0] - 2026-12-07 - Draft
+
+Ties and promises by mail (MA13 to MA15 of radio-mail-answers.md, in the development records), for D'thorga Radio Framework 0.268.0. Not
+yet tested in game (row 2030).
+
+### Added
+
+- **A setting, "Promises by mail can be broken"** (Mail section, on): a promise whose day passes unkept lets people down for a few days,
+  and the place trusts you a stage less. Off, it simply ends.
+- **Ties between places by their letters**: how close a town and the colony, or two of the colony's homes, have grown, in four stages
+  (known, familiar, trusted, close), each with what it gives in words. A long silence fades a tie a stage at a time, worked out when it is
+  read, never by a tick. A new stage shows as a message, and as a Trust result under the letter that did it.
+- **The ledger of promises made by mail**, looked at once a game hour: hope while a promise is open (+2), gladness when kept (+5 for 5 days),
+  disappointment when broken (-4 for 5 days), each shown under the letter it answered.
+
+### For modders
+
+- PhobosMailTieStagesDef (PhobosMail_TieStages) holds the stages; a patch adds or changes one. MailTies.StageChanged tells a mod when a tie
+  moves. A kind of promise is a PhobosMailPromiseDef with a PhobosMailPromiseWorker that says when it is kept; MailPromises.Keep keeps one
+  at once from an event.
+
 ## [0.506.0] - 2026-12-07 - Draft
 
 The reply sheet a letter's Answer opens (MA8 to MA10 and MA16 of radio-mail-answers.md, in the development records; the owner's go-ahead of 7 Dec

@@ -1,0 +1,129 @@
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using Phobos.Framework.Incidents;
+using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>
+/// What trust with a town's voice gives (Radio 0.268.0; docs/development/radio-mail-answers.md, MA14, the owner's card of 7 Dec 2026: "all that was offered and better prices too"),
+/// stage by stage, as <c>PhobosMail_TieStages</c> words them: known, answers a fifth sooner; familiar, news sent unasked; trusted, word of a raid setting out from near them, and
+/// they hold the colony's mail whatever their faction's goodwill; close, a small favour in that town's prices. A stage is read from the Framework's ties (<see cref="MailTies"/>),
+/// faded by silence when read. A town's voice is its own: a town that changes hands keeps the tie with whoever now speaks for it.
+/// <para>Cost: answer time, holding and prices ask one stage, a look along a short list. Once a game day, a pass over the ties for news unasked.</para>
+/// </summary>
+public static class TownPost
+{
+    /// <summary>The stages, by number, at which each gift begins [A].</summary>
+    public const int SoonerFrom = 1, NewsFrom = 2, WarnsFrom = 3, HoldsFrom = 3, PricesFrom = 4;
+
+    /// <summary>Days between news a town sends unasked [A].</summary>
+    public const float NewsEveryDays = 15f;
+
+    /// <summary>The close town's price favour, beside the game's own 2% for any settlement [A]: both buying and selling, at that town only.</summary>
+    public const float PriceFavour = 0.03f;
+
+    const string FactNewsAt = "newsAt";
+
+    /// <summary>The stage the colony stands at with a town; nought for a place of the colony's own or none.</summary>
+    public static int Stage(WorldObject? place) => place is Settlement { Faction.IsPlayer: false } town ? MailTies.Stage(town) : 0;
+
+    /// <summary>How much of the usual answer time a town takes: a fifth less once it knows the colony (MA14).</summary>
+    public static float AnswerShare(MapParent far) => MailTieRule.AnswerShare(Stage(far) >= SoonerFrom ? 1 : 0);
+
+    /// <summary>How far from a town raiders may set out for it to see them go, in tiles [A].</summary>
+    public const float WarnTiles = 30f;
+
+    /// <summary>
+    /// Holds a fresh storyteller raid back and warns of it, when a town the colony is trusted by lives near a town of the raiders' (MA14, trusted). The raid, its size and its way in stay
+    /// the storyteller's: it is only held for the warning, as an ally's is. True when it was held (the caller skips it).
+    /// </summary>
+    public static bool TryHold(FiringIncident fi)
+    {
+        if (fi?.def == null || fi.parms == null || RaidHolds.Releasing || MailTies.All.Count == 0) return false;
+        if (fi.def.Worker is not IncidentWorker_RaidEnemy || fi.parms.forced || fi.parms.quest != null) return false;
+        if (fi.parms.target is not Map map || !map.IsPlayerHome) return false;
+        if (!fi.def.Worker.CanFireNow(fi.parms)) return false;
+        if (fi.parms.faction is not { IsPlayer: false } raiders || Warner(raiders) is not { } town) return false;
+        int delay = Mathf.RoundToInt(RadioRulesDef.Current.radioRaidWarningHours * GenDate.TicksPerHour);
+        int fireTick = Find.TickManager.TicksGame + delay;
+        // Queued, it fires through the storyteller again, then as any raid does; RetryDurationTicks as the game queues its own.
+        Find.Storyteller.incidentQueue.Add(fi.def, fireTick, fi.parms, GenDate.TicksPerDay);
+        RaidHolds.MarkHeld(fi, fireTick);
+        string text = "PhobosRadioTrust_RaidWarning".Translate(town.LabelCap.Named("TOWN"), raiders.Name.Named("FACTION"), map.Parent.LabelCap.Named("COLONY"),
+            delay.ToStringTicksToPeriod().Named("TIME")).Resolve();
+        Find.LetterStack.ReceiveLetter("PhobosRadioTrust_RaidWarningLabel".Translate(), text, LetterDefOf.ThreatSmall, new LookTargets(map.Parent));
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.trust-raid-warning", null)) Seen.Note("radio.trust-raid-warning", null, town.LabelCap + ", " + raiders.Name + ", " + delay.ToStringTicksToPeriod());
+        return true;
+    }
+
+    /// <summary>A town that trusts the colony, of another faction than the raiders' and not at war with it, within <see cref="WarnTiles"/> of one of the raiders' towns.</summary>
+    static Settlement? Warner(Faction raiders)
+    {
+        List<Settlement> theirs = Find.WorldObjects.Settlements.Where(each => each.Faction == raiders).ToList();
+        if (theirs.Count == 0) return null;
+        foreach (MailTie tie in MailTies.All)
+        {
+            if (tie.b != null || tie.a is not Settlement { Destroyed: false, Faction: { IsPlayer: false } faction } town || faction == raiders || faction.HostileTo(Faction.OfPlayer)) continue;
+            if (MailTies.Stage(tie) < WarnsFrom || !FactionDoctors.Talks(faction)) continue;
+            if (theirs.Any(each => Find.WorldGrid.ApproxDistanceInTiles(each.Tile, town.Tile) <= WarnTiles)) return town;
+        }
+        return null;
+    }
+
+    /// <summary>Whether a town holds the colony's mail whatever its faction's goodwill (MA14, trusted).</summary>
+    public static bool Holds(Settlement town) => Stage(town) >= HoldsFrom;
+
+    /// <summary>An answered exchange with a town, or the town's answer to a reply: one exchange's points, shown under <paramref name="letter"/> when a stage is reached.</summary>
+    public static void Exchanged(Settlement town, PhobosMessage? letter = null) =>
+        MailTies.Closer(town, null, PhobosMailTieStagesDef.Only.exchangePoints, letter);
+
+    /// <summary>Once a game day: a familiar town sends its news unasked now and then, to the home nearest it with a station.</summary>
+    internal static void Daily()
+    {
+        long now = Find.TickManager.TicksAbs;
+        foreach (MailTie tie in MailTies.All.ToList())
+        {
+            if (tie.b != null || tie.a is not Settlement { Destroyed: false, Faction: { IsPlayer: false } faction } town || MailTies.Stage(tie) < NewsFrom || !FactionDoctors.Talks(faction)) continue;
+            long last = MailFactsRule.Get(tie.data, FactNewsAt).FirstOrDefault() is { } text && long.TryParse(text, out long at) ? at : tie.lastAt;
+            if (now - last < NewsEveryDays * GenDate.TicksPerDay) continue;
+            if (Nearest(town) is not { } home) continue;
+            tie.data = MailFactsRule.Set(tie.data, FactNewsAt, new[] { now.ToString(System.Globalization.CultureInfo.InvariantCulture) });
+            TownNews.Unasked(town, home);
+        }
+    }
+
+    /// <summary>The colony's home nearest a town that has a station, or null.</summary>
+    internal static Map? Nearest(Settlement town) => Find.Maps.Where(static map => map.IsPlayerHome && SatelliteMail.HasStation(map))
+        .OrderBy(map => SpacePath.Apart(map.Tile, town.Tile)).FirstOrDefault();
+
+    /// <summary>The trust stage's line on a town's card, with what it gives, or null for none.</summary>
+    public static string? CardLine(Settlement town)
+    {
+        if (Stage(town) is not (> 0 and var stage)) return null;
+        PhobosMailTieStagesDef stages = PhobosMailTieStagesDef.Only;
+        return "PhobosRadioTrust_Card".Translate(stages.LabelOf(stage).Named("STAGE"), stages.stages[stage - 1].gives.Named("GIVES")).Resolve();
+    }
+}
+
+/// <summary>
+/// A close town's price favour (Radio 0.268.0, MA14): a postfix on <see cref="Settlement.TradePriceImprovementOffsetForPlayer"/>, the game's own 2% for trading with any settlement,
+/// adding <see cref="TownPost.PriceFavour"/> at a town the colony is close with. The trade window, trade by radio and gifts all read it, so it shows as the game shows its own.
+/// No other mod in the owner's list patches it (query-patches, 7 Dec 2026).
+/// </summary>
+[HarmonyPatch(typeof(Settlement), nameof(Settlement.TradePriceImprovementOffsetForPlayer), MethodType.Getter)]
+internal static class Patch_Settlement_TradePriceFavour
+{
+    static void Postfix(Settlement __instance, ref float __result)
+    {
+        if (TownPost.Stage(__instance) >= TownPost.PricesFrom) __result += TownPost.PriceFavour;
+    }
+}

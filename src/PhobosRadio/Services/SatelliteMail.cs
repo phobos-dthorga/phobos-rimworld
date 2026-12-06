@@ -412,7 +412,7 @@ public static class SatelliteMail
     }
 
     /// <summary>When a kind's answer would be home were it sent now, in ticks from now, counting how long such a town takes on average; null when never.</summary>
-    public static int? Estimate(SatelliteMailDef def, Map home, MapParent far) => Estimate(Draft(def, home, far, def.answerHours.Average), home, far);
+    public static int? Estimate(SatelliteMailDef def, Map home, MapParent far) => Estimate(Draft(def, home, far, def.answerHours.Average * TownPost.AnswerShare(far)), home, far);
 
     /// <summary>The same for a piece of a size of its own, with how long its town will take (Radio 0.160.0).</summary>
     public static int? Estimate(SatelliteMailDef def, Map home, MapParent far, float kilobytes, float answerHours) =>
@@ -641,7 +641,8 @@ public static class SatelliteMail
             return null;
         }
         bool ours = OwnHome(far);
-        SatelliteMailItem item = Draft(def, home, far, def.answerHours.RandomInRange);
+        // Radio 0.268.0 (MA14): a town that knows the colony answers a fifth sooner.
+        SatelliteMailItem item = Draft(def, home, far, def.answerHours.RandomInRange * TownPost.AnswerShare(far));
         item.grade = grade;
         item.answers = answers;
         if (data.Length > 0) item.data = data;
@@ -1165,6 +1166,8 @@ public static class SatelliteMail
         if (def.goodwillGain > 0 && town.Faction is { } faction && FactionDoctors.Talks(faction)
             && faction.TryAffectGoodwillWith(Faction.OfPlayer, def.goodwillGain, canSendMessage: false, canSendHostilityLetter: false, reason: SatelliteMailDefOf.PhobosRadio_MailBySatellite))
             item.results.Add(new MailResult(PhobosMailResultDefOf.PhobosMailResult_Goodwill, def.goodwillGain, faction.Name, town));
+        // Radio 0.268.0 (MA14): every exchange a town answers brings it and the colony a little closer.
+        if (town.Faction is { } talks && FactionDoctors.Talks(talks)) TownPost.Exchanged(town);
         def.Worker.Answered(item, home, town);
     }
 

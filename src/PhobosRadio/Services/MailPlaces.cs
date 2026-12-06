@@ -100,7 +100,8 @@ public static class MailPlaces
         if (place is MapParent home && SatelliteMail.OwnHome(home)) return SatelliteMail.HasStation(home.Map) ? null : "PhobosRadioSteps_HolderNoStation".Translate(home.LabelCap.Named("PLACE")).Resolve();
         if (place is IMailboxSite site) return site.Mailbox ? null : "PhobosRadioSteps_HolderNoMailbox".Translate(place.LabelCap.Named("PLACE")).Resolve();
         if (place is not Settlement { Faction: { } faction } town || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(place.LabelCap.Named("TOWN")).Resolve();
-        if (faction.PlayerGoodwill < RadioRulesDef.Current.mailHolderGoodwill)
+        // Radio 0.268.0 (MA14): a town that trusts the colony by letter holds its mail whatever its people think of it.
+        if (faction.PlayerGoodwill < RadioRulesDef.Current.mailHolderGoodwill && !TownPost.Holds(town))
             return "PhobosRadioSteps_HolderGoodwill".Translate(town.LabelCap.Named("TOWN"), RadioRulesDef.Current.mailHolderGoodwill.Named("GOODWILL")).Resolve();
         return HfMail.Has(town) ? null : "PhobosRadioSteps_HolderNoSet".Translate(town.LabelCap.Named("TOWN")).Resolve();
     }

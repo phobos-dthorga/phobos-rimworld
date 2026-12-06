@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Ties between places by their letters, and promises made by mail (Framework 0.507.0; docs/development/radio-mail-answers.md, MA13 to MA16). The stages, the points they begin at,
+    the fade and the moods are the record's starting figures, the agent's [A], for the owner to revise. A mod adds a stage by patching the list below; what a stage gives is the
+    gives words of the mod that gives it (D'thorga Radio Framework gives a town's).
+  -->
+  <Phobos.Framework.Mail.PhobosMailTieStagesDef>
+    <defName>PhobosMail_TieStages</defName>
+    <label>ties by letter</label>
+    <daysToFade>60</daysToFade>
+    <exchangePoints>1</exchangePoints>
+    <promisePoints>2</promisePoints>
+    <stages>
+      <li>
+        <label>known</label>
+        <points>4</points>
+        <gives>Their answers come a fifth sooner.</gives>
+      </li>
+      <li>
+        <label>familiar</label>
+        <points>10</points>
+        <gives>They send their news now and then without being asked.</gives>
+      </li>
+      <li>
+        <label>trusted</label>
+        <points>20</points>
+        <gives>They send word at once of raiders setting out near them, and hold your mail whatever their people think of you.</gives>
+      </li>
+      <li>
+        <label>close</label>
+        <points>35</points>
+        <gives>A small favour in their prices: 3% better, buying and selling, at that town only.</gives>
+      </li>
+    </stages>
+  </Phobos.Framework.Mail.PhobosMailTieStagesDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosMailResult_Trust</defName>
+    <label>trust</label>
+    <line>{WHO}</line>
+    <mark>Square</mark>
+    <colour>(0.92, 0.70, 0.28)</colour>
+    <order>15</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <ThoughtDef>
+    <defName>PhobosMail_PromiseHope</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a promise by letter</label>
+        <description>Somebody wrote that they will keep their word, and soon. Something to look forward to.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosMail_PromiseKept</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a promise kept</label>
+        <description>They said they would, and they did.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosMail_PromiseBroken</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a promise broken</label>
+        <description>They wrote that they would, and the day came and went.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
