@@ -21,7 +21,7 @@
   <PhobosRadioSstv_PrintInspect>An SSTV picture from {FROM} ({CALL}).</PhobosRadioSstv_PrintInspect>
   <PhobosRadioSstv_OpenAlbum>Pictures ({COUNT})</PhobosRadioSstv_OpenAlbum>
   <PhobosRadioSstv_AlbumTitle>SSTV pictures</PhobosRadioSstv_AlbumTitle>
-  <PhobosRadioSstv_AlbumEmpty>No pictures yet. Send one from a station with the digital interface: right-click it with a colonist.</PhobosRadioSstv_AlbumEmpty>
+  <PhobosRadioSstv_AlbumEmpty>No pictures yet. Send one from a station with the digital interface: right-click it with a colonist, then Send a picture.</PhobosRadioSstv_AlbumEmpty>
   <PhobosRadioSstv_ClickToOpen>Click to see it large, and to have it printed.</PhobosRadioSstv_ClickToOpen>
   <PhobosRadioSstv_Sent>Sent by {FROM}</PhobosRadioSstv_Sent>
   <PhobosRadioSstv_ToPrint>to print</PhobosRadioSstv_ToPrint>

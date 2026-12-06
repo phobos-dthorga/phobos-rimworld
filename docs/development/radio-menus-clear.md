@@ -3,8 +3,10 @@
 **Status (6 Dec 2026):** the first slice, the rare station (MC1 to MC5), is built in Radio Framework 0.230.0 and D'thorga Framework
 0.474.0, not yet tested in game: rows 1933 to 1938 ([as built](#the-rare-station-as-built-radio-framework-02300-5-dec-2026)). MC11, the
 call line's two stations, is fixed in Radio Framework 0.250.1, not yet tested in game: row 1985
-([as built](#one-route-per-line-as-built-radio-framework-02501-6-dec-2026)). MC6 to MC10 and MC12 to MC16 are not built yet: slice 2
-is under way on the owner's word of 6 Dec 2026 ([reassessed](#reassessed-6-dec-2026)). The owner first asked for a record ("strictly a research and record purview"); the owner's four cards
+([as built](#one-route-per-line-as-built-radio-framework-02501-6-dec-2026)). Slice 2, the short menus (MC7, MC9, MC10, MC12 to MC15,
+and MC6's menu line), is built in Radio Framework 0.252.0, not yet tested in game: rows 1986 to 1988
+([as built](#the-short-menus-as-built-radio-framework-02520-6-dec-2026)). The rest of MC6, MC8 (the window) and the guide work beyond
+these slices (MC16) are not built yet ([reassessed](#reassessed-6-dec-2026)). The owner first asked for a record ("strictly a research and record purview"); the owner's four cards
 and two later questions are answered below, and the owner gave the word to build the first slice the same day.
 
 Labels: **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code;
@@ -383,6 +385,24 @@ station's beam across the map, which nothing joined to it.
 - **Where only a station the call cannot pass into reaches them, the line says so and what would let it** [A]: the cross-band link, or
   the two stations in one room; or, where the call could pass to it, what that station lacks now.
 - **The tooltip naming a better station the call does not use** (MC11's last part) waits for MC9's tooltips in slice 2.
+
+## The short menus, as built (Radio Framework 0.252.0, 6 Dec 2026)
+
+What differs from MC7 to MC15 above:
+
+- **Both menus are one set of lines** (`CallMenus`): Call a faction, On the air now, Hail a ship, Send a picture; the hand-held adds Go
+  on the air, a station adds At the desk. A line with nothing in it is greyed with why, never hidden (the owner's rule of 6 Dec 2026).
+- **"Call a faction..." builds its list only when chosen**, the costliest search; the count beside it reads the searches already
+  kept. The other lines are built on the menu's opening, as before.
+- **The route moved into the tooltip** (MC9): the "(through the {STATION})" MC11 put on the line is now the tooltip's last line. Other
+  lines (on the air, pictures) keep it on the line.
+- **The outcome words are unchanged** (MC12's second half) [A]: the station's tabs and the convoy share them; plain mode changes only
+  the satellite's name.
+- **Icons are borrowed stand-ins** [A], from our own pictures (the rare station's, the tracking beam, the SSTV kit, the tape recorder,
+  the Signal button, the no-signal mark), until a short local run makes their own.
+- **Not done** [A]: the Float Sub-Menus tie-in is dropped (our own second menus do the same); the vehicle convoy's calls still use
+  the long lines ("one list, not three" waits for MC8); the tooltip naming a better station not used (MC11's last part) is not added.
+- **Cost** [A]: menus built on a click only; nothing per tick or per frame. Not measured in game yet.
 - **Cost** [A]: as before where the colony's best line starts at a station the call can use (the usual case, kept a while as before).
   Otherwise one more search over those stations' antennas, on a menu's opening or a call's look, kept as the search around a busy
   antenna is (`FactionDoctors.ReachAround`, now given the stations). Not measured in game yet.

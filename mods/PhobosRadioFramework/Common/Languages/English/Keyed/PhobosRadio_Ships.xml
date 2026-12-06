@@ -4,8 +4,8 @@
   <!-- Ships passing overhead, by radio (Radio 0.182.0; docs/development/radio-orbit-gear.md, slice 4: SG14). Agent-authored, for the owner's review. -->
   <PhobosRadioShips_ComingLabel>Ship heard coming</PhobosRadioShips_ComingLabel>
   <PhobosRadioShips_Coming>{LISTENER} hears a ship calling ahead, at {STATION}: {KIND}, still {KM} km out.\n\nIt should pass over {COLONY} in about {TIME}. That leaves time to bring goods to a trade beacon.</PhobosRadioShips_Coming>
-  <PhobosRadioShips_Children>While it is overhead, a child could ask the crew questions by radio: select the child and right-click a radio station.</PhobosRadioShips_Children>
-  <PhobosRadioShips_HeardHere>{LISTENER} heard the call at {STATION}. Somebody can hail the ship from there, with no comms console: select them and right-click the station.</PhobosRadioShips_HeardHere>
+  <PhobosRadioShips_Children>While it is overhead, a child could ask the crew questions by radio: select the child and right-click a radio station, then Hail a ship.</PhobosRadioShips_Children>
+  <PhobosRadioShips_HeardHere>{LISTENER} heard the call at {STATION}. Somebody can hail the ship from there, with no comms console: select them and right-click the station, then Hail a ship.</PhobosRadioShips_HeardHere>
   <PhobosRadioShips_HeardOnly>{LISTENER} heard the call at {STATION}, but the ship does not hear us. An antenna that looks up, or more power, would reach it.</PhobosRadioShips_HeardOnly>
   <PhobosRadioShips_Left>{SHIP} has passed over the horizon, and the radio hears it no more.</PhobosRadioShips_Left>
 

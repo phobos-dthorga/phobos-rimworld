@@ -103,7 +103,8 @@
 
 ### To record one
 
-1. Right-click a radio station or a tape recorder with a colonist and pick **Record a tape for...**, then who it is for.
+1. Right-click a tape recorder with a colonist and pick **Record a tape for...**, then who it is for. At a radio station it is under
+   **At the desk**.
 2. It takes **an hour**. If they are called away, right-click again and it goes on.
 
 - **Who speaks matters.** A tape is worth more the more the listener thinks of the speaker, then the better the speaker's **Social**. Somebody they do not care for is greyed out.

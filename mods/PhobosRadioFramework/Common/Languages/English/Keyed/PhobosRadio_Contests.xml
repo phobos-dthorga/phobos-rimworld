@@ -2,7 +2,7 @@
 <LanguageData>
   <!-- Radio contests (Radio 0.119.0; docs/development/radio-contests-and-expeditions.md). -->
   <PhobosRadioContest_Label>Radio contest: {CONTEST}</PhobosRadioContest_Label>
-  <PhobosRadioContest_Text>The {CONTEST} starts in {DAYS} days and runs for {LENGTH} days, on {BANDS}. {ABOUT}\n\nEach contact is a point, and each new named place worked multiplies the score. To enter, right-click an HF station with a colonist while it runs: they sit up to four hours at a time making contacts. A good talker makes more. Or leave it be: the bands will simply be busy, and more far stations will be heard.</PhobosRadioContest_Text>
+  <PhobosRadioContest_Text>The {CONTEST} starts in {DAYS} days and runs for {LENGTH} days, on {BANDS}. {ABOUT}\n\nEach contact is a point, and each new named place worked multiplies the score. To enter while it runs, use a colonist's Radio calls, or select a colonist and right-click an HF station, then On the air now and Work the {CONTEST}: they sit up to four hours at a time making contacts. A good talker makes more. Or leave it be: the bands will simply be busy, and more far stations will be heard.</PhobosRadioContest_Text>
   <PhobosRadioContest_Crowding>While it runs, its bands are crowded: about {DB} dB more noise on them, so far calls on those bands are harder that weekend.</PhobosRadioContest_Crowding>
   <PhobosRadioContest_Started>The {CONTEST} has started. The bands are busy.</PhobosRadioContest_Started>
   <PhobosRadioContest_Ended>The {CONTEST} is over, and the bands are quiet again.</PhobosRadioContest_Ended>

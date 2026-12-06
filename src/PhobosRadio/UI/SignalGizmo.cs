@@ -20,6 +20,21 @@ public static class RadioTextures
     /// <summary>The hand-held's Radio calls button (Radio 0.135.0): the call-a-faction picture already shipped; the signal icon if it is ever missing.</summary>
     public static readonly Texture2D RadioCalls = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/CallFaction", false) ?? Signal;
 
+    // The short call menus' lines (Radio 0.252.0, MC7; docs/development/radio-menus-clear.md). Until each has a picture of its own, painted
+    // locally, it borrows one of ours that says the same thing; the signal icon if one is ever missing.
+    /// <summary>"On the air now...": the rare station's button picture.</summary>
+    public static readonly Texture2D CallsOnAir = CallRareStation;
+    /// <summary>"Hail a ship...": the tracking beam's picture.</summary>
+    public static readonly Texture2D CallsShips = ContentFinder<Texture2D>.Get("Phobos/Radio/Things/SkyGear/TrackingBeamIcon", false) ?? Signal;
+    /// <summary>"Send a picture...": the slow-scan camera kit.</summary>
+    public static readonly Texture2D CallsPictures = ContentFinder<Texture2D>.Get("Phobos/Radio/Things/SSTVKit", false) ?? Signal;
+    /// <summary>"At the desk...": the tape recorder.</summary>
+    public static readonly Texture2D CallsAtDesk = ContentFinder<Texture2D>.Get("Phobos/Radio/Things/Tapes/Recorder", false) ?? Signal;
+    /// <summary>"Go on the air for the colony": the signal.</summary>
+    public static readonly Texture2D CallsBroadcast = Signal;
+    /// <summary>"Out of reach...": the bars with no signal.</summary>
+    public static readonly Texture2D CallsOutOfReach = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/SignalNone", false) ?? Signal;
+
     // The remote-control Drive from the station button's own picture (Radio 0.28.0, the owner's night-16 pick).
     public static readonly Texture2D DriveFromStation = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/DriveFromStation");
 

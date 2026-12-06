@@ -62,6 +62,29 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.252.0] - 2026-12-06 - Draft
+
+Radio menus made clear, slice 2 (MC7, MC9, MC10, MC12 to MC15 of radio-menus-clear.md in the development records). Not yet tested in
+game (rows 1986 to 1988). No setting is new.
+
+### Changed
+
+- **Radio calls and a station's right-click open a short menu** (MC7, the owner's card "a short menu and a window"): Call a faction,
+  On the air now, Hail a ship, Send a picture and, on the hand-held, Go on the air, each with its picture and opening its own list. A
+  station adds At the desk, for a bounce, lessons, masterworks, tapes and code books. A line with nothing in it stays, greyed with why
+  (the owner's rule of 6 Dec 2026: what is possible stays in view).
+- **A faction's line is short, with the detail in its tooltip** (MC9): the faction, its settlement, the distance and the line, in the
+  faction's own icon and colour; pointing at it gives the band, antenna, mode and the station that carries the call.
+- **Faction lines come in an order a player can follow** (MC10): those who would talk first, then the hostile, each the better line
+  first and then by name. Every faction out of reach is folded into one line, Out of reach (N), each with its reason.
+- **Plain mode says "by satellite"** (MC12) where it named the satellite; Operator and Engineer name it as before.
+- **Send a picture lists each place once** (MC13), the radio friend first.
+- **Letters and tips name the new paths** (MC14): the rare station, the DX expedition and the contest say "On the air now"; ships say
+  "Hail a ship"; tapes and code books say "At the desk"; an empty album says "Send a picture". The contest letter now names Radio calls
+  too.
+- **A station's buttons are in order of use** (MC15): Signal, the rare station's while it is on, Mail, Joint research, Sky map,
+  Telescopes, Band places, Radar scope, Standing orders.
+
 ## [0.251.0] - 2026-12-06 - Draft
 
 Radio from a home in orbit, slice 2 (OH4 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records). Not

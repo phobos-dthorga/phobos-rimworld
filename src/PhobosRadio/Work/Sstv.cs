@@ -101,7 +101,8 @@ public static class SendSstvMenu
             && FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) is { } friendLink)
             targets.Add(("PhobosRadioSstv_MenuFriend".Translate(friend.LabelShort.Named("FRIEND")).Resolve() + HowLong(friendLink, map), friendLink.Settlement, friend));
         foreach (FactionDoctorLink link in RadioDiplomacy.InReach(map).Take(6))
-            targets.Add(("PhobosRadioSstv_MenuSettlement".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), link.Faction.Name.Named("FACTION")).Resolve()
+            // Radio 0.252.0 (MC13): each place once, the radio friend's first.
+            if (!targets.Any(target => target.Settlement == link.Settlement)) targets.Add(("PhobosRadioSstv_MenuSettlement".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), link.Faction.Name.Named("FACTION")).Resolve()
                 + HowLong(link, map), link.Settlement, null));
         return targets;
     }

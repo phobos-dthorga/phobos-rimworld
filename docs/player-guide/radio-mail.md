@@ -246,7 +246,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 
 **Someone with Radio watch prints** books, lessons and drawings at the other end: an hour, with the cloth or wood **in one stack**.
 
-**A lesson**: right-click a station with a colonist who has a skill at **8 or more**, and pick **Record a lesson...** Four hours at the desk. Colonists read it in their leisure, up to one level below the teacher and ten hours each. The teacher can record
+**A lesson**: right-click a station with a colonist who has a skill at **8 or more**, then **At the desk** and **Record a lesson...** Four hours at the desk. Colonists read it in their leisure, up to one level below the teacher and ten hours each. The teacher can record
 that skill again after gaining a level.
 
 **Drawings**: right-click with **Crafting or Construction 8 or more**, and pick **Draw up a masterwork...** Each masterwork or legendary piece can be drawn once, ever, works of art aside. **They do nothing where they were drawn.** At another home, whoever
@@ -260,7 +260,7 @@ next makes such a piece has its quality **rolled twice and the better kept**.
 
 **Code books:**
 
-1. Right-click a station: **Write a code book...** About 4 hours.
+1. Right-click a station: **At the desk**, **Write a code book...** About 4 hours.
 2. **Take the copy there**: **Hand over code book** with a caravan at the town, or a gift by pod. At your other home it only has to lie there. **For the road** goes with a convoy and seals what it writes.
 
 A town that gets one is 4 goodwill happier, once. **It works only once it is there**, and a lost one is no use to anybody.

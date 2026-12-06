@@ -283,8 +283,8 @@ public class CompRadio : ThingComp
         if (Props.isStation)
         {
             yield return SignalGizmo.ForStation(this, net);
-            // Radio 0.248.0 (JAM8): where its nets sit in their bands, so a spot jammer can miss them.
-            yield return BandPlaces.Button(this);
+            // Radio 0.252.0 (MC15): in order of use: what is on the air for a few hours, then mail and the windows, then the bands and the scope,
+            // then standing orders.
             // Radio 0.70.0: try a rare station on the air at once, from an HF station; since Radio 0.230.0 (MC1, MC15) first while it lasts, with its
             // time left, as the colonists' way to keep calling it is on the menus.
             if (RareStations.OnAir is { } rare && Bands.Any(b => b.path == BandPath.Hf))
@@ -295,16 +295,6 @@ public class CompRadio : ThingComp
                     icon = Phobos.Radio.UI.RadioTextures.CallRareStation,
                     action = () => RareStations.Work(this),
                 };
-            // Radio 0.192.0 (RU23): a passive radar's scope.
-            if (PassiveRadar.ScopeButton(this) is { } scope) yield return scope;
-            // Radio 0.73.0 (RN5): what the colonist listening may do unasked. Its own icon since the owner's pick of 30 Nov 2026.
-            yield return new Command_Action
-            {
-                defaultLabel = "PhobosRadioOrders_Button".Translate(),
-                defaultDesc = "PhobosRadioOrders_ButtonDesc".Translate(),
-                icon = Phobos.Radio.UI.RadioTextures.StandingOrders,
-                action = () => Find.WindowStack.Add(new Phobos.Radio.UI.Dialog_PhobosStandingOrders(this)),
-            };
             // Radio 0.144.0: mail by satellite, once one can be had; Radio 0.153.0: and data between homes; Radio 0.175.0: and by data radio; Radio 0.184.0: and while there is any to read.
             // Radio 0.248.1: before there is any way to send mail, greyed out, saying what would give one (phobos-modkit rules/designs.md, "What is possible stays in view").
             Command_Action mail = Phobos.Radio.UI.Window_RadioMail.Button(parent.Map);
@@ -320,6 +310,18 @@ public class CompRadio : ThingComp
             Command_Action telescopes = Phobos.Radio.UI.Window_Telescope.Button();
             if (!Telescopes.Offered) telescopes.Disable("PhobosRadioTelescope_NotYet".Translate().Resolve());
             yield return telescopes;
+            // Radio 0.248.0 (JAM8): where its nets sit in their bands, so a spot jammer can miss them.
+            yield return BandPlaces.Button(this);
+            // Radio 0.192.0 (RU23): a passive radar's scope.
+            if (PassiveRadar.ScopeButton(this) is { } scope) yield return scope;
+            // Radio 0.73.0 (RN5): what the colonist listening may do unasked. Its own icon since the owner's pick of 30 Nov 2026.
+            yield return new Command_Action
+            {
+                defaultLabel = "PhobosRadioOrders_Button".Translate(),
+                defaultDesc = "PhobosRadioOrders_ButtonDesc".Translate(),
+                icon = Phobos.Radio.UI.RadioTextures.StandingOrders,
+                action = () => Find.WindowStack.Add(new Phobos.Radio.UI.Dialog_PhobosStandingOrders(this)),
+            };
             yield break;
         }
         // A radio built into a vehicle (Radio 0.10.0): its bars, while the net counts it (a tie-in may say it is not fitted).
@@ -341,28 +343,8 @@ public class CompRadio : ThingComp
     {
         foreach (FloatMenuOption option in base.CompFloatMenuOptions(selPawn)) yield return option;
         if (!Props.isStation || !parent.Spawned || parent.Faction != Faction.OfPlayer) yield break;
-        // Radio 0.182.0 (SG14, SG15): hail a ship overhead, or a child asks her crew questions.
-        foreach (FloatMenuOption option in Work.HailShipMenu.For(parent, selPawn)) yield return option;
-        foreach (FloatMenuOption option in Work.CallFactionMenu.For(parent, selPawn)) yield return option;
-        // Radio 0.117.0: call a DX expedition through its pile-up, from an HF station.
-        if (Bands.Any(b => b.path == BandPath.Hf))
-        {
-            foreach (FloatMenuOption option in Work.WorkExpeditionMenu.For(this, selPawn)) yield return option;
-            // Radio 0.230.0 (MC1): call a rare station on the air, until a band opens.
-            foreach (FloatMenuOption option in Work.CallRareStationMenu.For(this, selPawn)) yield return option;
-            // Radio 0.119.0: work a radio contest.
-            foreach (FloatMenuOption option in Work.WorkContestMenu.For(this, selPawn)) yield return option;
-        }
-        // Radio 0.132.0 (EM4): work a bounce off an object in orbit, from a station that can.
-        foreach (FloatMenuOption option in Work.WorkBounceMenu.For(this, selPawn)) yield return option;
-        // Radio 0.133.0 (SS5): send an SSTV picture to a radio friend or a settlement in reach.
-        foreach (FloatMenuOption option in Work.SendSstvMenu.For(this, selPawn)) yield return option;
-        // Radio 0.153.0: record a lesson, or draw a masterwork up, for another home.
-        foreach (FloatMenuOption option in Work.HomeDataMenu.For(this, selPawn)) yield return option;
-        // Radio 0.221.0 (CL18): record a tape for somebody.
-        foreach (FloatMenuOption option in Work.RecordTapeMenu.For(parent, selPawn)) yield return option;
-        // Radio 0.197.0: write a code book.
-        foreach (FloatMenuOption option in Work.CodeBookMenu.For(this, selPawn)) yield return option;
+        // Radio 0.252.0 (MC7): the same short lines as a colonist's Radio calls, and what only a desk does under "At the desk...".
+        foreach (FloatMenuOption option in Phobos.Radio.UI.CallMenus.ForStation(this, selPawn)) yield return option;
     }
 
     /// <summary>While a station is selected, the map shows its coverage (Radio 0.2.0); the picture's own service does the work.</summary>

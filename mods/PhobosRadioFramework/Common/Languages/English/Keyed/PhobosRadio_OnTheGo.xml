@@ -2,6 +2,17 @@
 <LanguageData>
   <!-- Radio 0.135.0: calls on the go, made on a hand-held while the colonist goes on working (docs/development/radio-on-the-go.md). -->
   <PhobosRadioGo_Button>Radio calls</PhobosRadioGo_Button>
+  <PhobosRadioCalls_Factions>Call a faction... ({COUNT} in reach)</PhobosRadioCalls_Factions>
+  <PhobosRadioCalls_OnAir>On the air now... ({COUNT})</PhobosRadioCalls_OnAir>
+  <PhobosRadioCalls_OnAirNone>nothing on the air now: a letter says when a rare station, an expedition or a contest is</PhobosRadioCalls_OnAirNone>
+  <PhobosRadioCalls_Ships>Hail a ship... ({COUNT})</PhobosRadioCalls_Ships>
+  <PhobosRadioCalls_ShipsNone>no ship overhead now</PhobosRadioCalls_ShipsNone>
+  <PhobosRadioCalls_Pictures>Send a picture... ({COUNT})</PhobosRadioCalls_Pictures>
+  <PhobosRadioCalls_PicturesNone>no place in reach to send one to</PhobosRadioCalls_PicturesNone>
+  <PhobosRadioCalls_AtDesk>At the desk... ({COUNT})</PhobosRadioCalls_AtDesk>
+  <PhobosRadioCalls_AtDeskNone>nothing more to do at this station now</PhobosRadioCalls_AtDeskNone>
+  <PhobosRadioCalls_OutOfReach>Out of reach ({COUNT})...</PhobosRadioCalls_OutOfReach>
+  <PhobosRadioCalls_AlreadyOnAir>the colony is on the air already</PhobosRadioCalls_AlreadyOnAir>
   <PhobosRadioGo_ButtonDesc>Calls {PAWN} can make on this radio while going on with whatever they are doing: other factions, going on the air for the colony, the contest, the expedition and pictures. Each goes through a station the radio reaches, which must be able to make the call.</PhobosRadioGo_ButtonDesc>
   <PhobosRadioGo_ButtonDescOn>{PAWN} is on the radio now: {CALL}.</PhobosRadioGo_ButtonDescOn>
   <PhobosRadioGo_HangUp>Hang up ({CALL})</PhobosRadioGo_HangUp>

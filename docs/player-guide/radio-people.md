@@ -16,9 +16,12 @@
 
 ## Calling other factions
 
-**Select a colonist and right-click a station.** With a hand-held in touch, the **Radio calls** button does the same from where they stand.
+**Select a colonist and right-click a station, then Call a faction.** With a hand-held in touch, the **Radio calls** button does the same from
+where they stand.
 
-- **The menu lists every faction your radio reaches now**, with the distance, the band and how good the line is. Those you cannot reach are grey, with the reason.
+- **The menu lists every faction your radio reaches now**, with the distance and how good the line is; the hostile come after the rest.
+  **Point at a line** for the band, the antenna and the station that carries the call. Those you cannot reach are under **Out of reach**,
+  each with the reason.
 - **They may take up to two hours to answer**: a beam antenna turns, or a weak line needs things said again. Then the call's window opens.
 - **A poor line costs more and may be misheard** ([words that get through](radio.md#words-that-get-through)). Raise a mast or use a relay first.
 - **On the world map**, select your colony: a line runs to each town your radio reaches, in the colour of how good it is.
@@ -114,10 +117,13 @@ Settings: **Radio advice during surgery** and **Other factions' doctors and mech
 **With a hand-held in touch, people talk while they go on working.** Only somebody without one walks to a desk.
 
 - **Advising and teaching split their attention**: they work about 15% slower meanwhile. Chats cost nothing.
-- **The Radio calls button** lists what they can do from where they stand, through which station, or why not: call a faction, go on the air, work a contest or an expedition, send a picture. It hangs up too.
+- **The Radio calls button** opens a short menu: **Call a faction**, **On the air now** (a rare station, an expedition, a contest), **Hail a
+  ship**, **Send a picture** and **Go on the air**. Each opens its own list, saying which station carries the call. A grey line says why it
+  cannot be used now. It hangs up too.
+- **Right-clicking a station** gives the same lines, and **At the desk** for what only a desk does: a bounce, a lesson, a tape, a code book.
 - **Stations in one room work as one.** An HF station beside your desk lets a hand-held work HF.
 - **Stations in different rooms** need the **cross-band link** (15 steel, 2 components) on the one your hand-helds reach.
-- **A call to a faction goes out from the station that carries it**, and its line in the menu names that station. The same holds at a desk:
+- **A call to a faction goes out from the station that carries it**, and pointing at its line names that station. The same holds at a desk:
   its own antennas, a station in its room, or with the cross-band link any station on the map. If only a station the call cannot reach
   would do, the line says so and what would let it.
 - **At a camp**, through a vehicle's **dual-band radio**, they can call a faction or go on the air. What they ask for goes to the home they reach.

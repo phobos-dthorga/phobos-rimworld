@@ -158,6 +158,13 @@
       "the mast says it passes calls on 4 channels": [{"key": "radio.second-relay-radio", "expect": {"channels": "= 4"}}]
     }},
     "1985": [{"key": "radio.call-through", "variant": "None"}],
+    "1986": {"parts": {
+      "Call a faction": [{"key": "radio.calls-group", "variant": "Factions"}],
+      "Out of reach": [{"key": "radio.calls-group", "variant": "OutOfReach"}],
+      "On the air now": [{"key": "radio.calls-group", "variant": "OnAir"}]
+    }},
+    "1987": [{"key": "radio.calls-group", "variant": "AtDesk"}],
+    "1988": [{"key": "radio.calls-group", "variant": "Pictures"}],
     "1984": {"parts": {
       "the link is shut": [{"key": "radio.orbit-ionosphere", "variant": "shut"}],
       "open overhead or at night": [{"key": "radio.orbit-ionosphere", "variant": "pass"}]

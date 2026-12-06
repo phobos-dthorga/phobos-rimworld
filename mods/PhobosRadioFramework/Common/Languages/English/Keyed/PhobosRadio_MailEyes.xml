@@ -43,7 +43,7 @@
   <PhobosRadioSeal_PillSealed>Sealed</PhobosRadioSeal_PillSealed>
   <PhobosRadioSeal_PillSealedTip>You share a code book with {PLACE}: nobody on the way can read what goes between you.</PhobosRadioSeal_PillSealedTip>
   <PhobosRadioSeal_PillPlain>Plain</PhobosRadioSeal_PillPlain>
-  <PhobosRadioSeal_PillPlainTip>Anybody who hears it on the way can read it. To seal it, right-click a radio station with a colonist, write a code book for {PLACE}, and take it there.</PhobosRadioSeal_PillPlainTip>
+  <PhobosRadioSeal_PillPlainTip>Anybody who hears it on the way can read it. To seal it, right-click a radio station with a colonist, then At the desk: write a code book for {PLACE}, and take it there.</PhobosRadioSeal_PillPlainTip>
   <PhobosRadioSeal_PaperTip>Sealed: written with a code book that only its writer and you have. Nobody on its way could read it.</PhobosRadioSeal_PaperTip>
 
   <!-- Meeting a town's people (ML34) -->

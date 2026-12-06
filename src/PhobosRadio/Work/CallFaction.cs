@@ -94,12 +94,16 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
 /// </summary>
 public static class CallFactionMenu
 {
-    public static IEnumerable<FloatMenuOption> For(Thing desk, Pawn pawn)
+    /// <summary>
+    /// The "Call a faction..." menu at this desk (Radio 0.252.0, MC7 and MC10): those in reach in a fixed order, then one folded line for those
+    /// out of reach. Since Radio 0.250.1 (MC11) a call goes out from this desk or a station it passes calls to, and the line's tooltip names it.
+    /// </summary>
+    public static List<FloatMenuOption> Options(Thing desk, Pawn pawn)
     {
-        if (!pawn.IsColonistPlayerControlled || desk.Map != pawn.Map) yield break;
         string? refused = Refusal(desk, pawn);
+        var lines = new List<CallMenus.FactionLine>();
+        var unreached = new List<FloatMenuOption>();
         var reached = new HashSet<Faction>();
-        // Radio 0.250.1 (MC11): a call goes out from this desk or a station it passes calls to, and the line says which where it is not the desk.
         List<Thing> through = RadioRoutes.Carriers(desk);
         foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
         {
@@ -108,27 +112,21 @@ public static class CallFactionMenu
             if (RadioDiplomacy.RequestReachThrough(desk.Map, faction, pawn, through) is not { } link)
             {
                 string why = RadioRoutes.NotThrough(desk, best.Our!.Thing, RadioCallNeeds.FactionCall);
-                yield return new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(faction.Name.Named("FACTION"), why.Named("WHY")).Resolve(), null);
+                unreached.Add(new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(faction.Name.Named("FACTION"), why.Named("WHY")).Resolve(), null));
                 continue;
             }
-            string label = FactionCallText.Call(link, desk.Map.Tile);
-            if (link.Our?.Thing is { } station && station != desk)
-                label += " " + "PhobosRadioGo_Through".Translate(station.LabelShort.Named("STATION")).Resolve();
-            if (refused != null)
-            {
-                yield return new FloatMenuOption(label + ": " + refused, null);
-                continue;
-            }
+            string? via = link.Our?.Thing is { } station && station != desk
+                ? "PhobosRadioGo_Through".Translate(station.LabelShort.Named("STATION")).Resolve() : null;
             Faction called = faction;
-            yield return new FloatMenuOption(label, () =>
+            lines.Add(new CallMenus.FactionLine(link, CallMenus.FactionOption(link, desk.Map.Tile, via, () =>
             {
                 Job job = JobMaker.MakeJob(RadioDiplomacyDefOf.PhobosRadio_CallFaction, desk);
                 job.commTarget = called;
                 pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            });
+            }, refused)));
         }
-        if (reached.Count == 0) yield return new FloatMenuOption("PhobosRadioCall_MenuNone".Translate(), null);
-        foreach (FloatMenuOption cannot in FactionCallText.Unreached(desk.Map, pawn, reached)) yield return cannot;
+        unreached.AddRange(FactionCallText.Unreached(desk.Map, pawn, reached));
+        return CallMenus.Factions(lines, unreached);
     }
 
     /// <summary>Why this colonist cannot call from this desk now, or null: the route's answer (Radio 0.135.0), the same a hand-held gets.</summary>

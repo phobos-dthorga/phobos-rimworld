@@ -99,7 +99,7 @@
 **Your own station hails a trade ship, with no comms console.**
 
 1. Have a **powered orbital trade beacon** with your goods and silver round it.
-2. **Right-click the station** with a good negotiator and choose **Hail** and the ship's name. From a hand-held, use its **Radio calls**.
+2. **Right-click the station** with a good negotiator: **Hail a ship**, then **Hail** and the ship's name. From a hand-held, use its **Radio calls**.
 3. The trade window opens after a few seconds, or longer on a weak line.
 
 **The station needs an antenna on 2 m or 70 cm.** Select it while a ship is there: it says whether the ship is in reach.
