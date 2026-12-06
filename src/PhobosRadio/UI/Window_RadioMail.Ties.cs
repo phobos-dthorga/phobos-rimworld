@@ -111,7 +111,7 @@ public sealed partial class Window_RadioMail
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft))
         {
             string said = tieFocus is { } focus ? "PhobosRadioTies_Focused".Translate(focus.LabelCap.Named("PLACE")).Resolve() : "PhobosRadioTies_Head".Translate().Resolve();
-            Widgets.Label(new Rect(head.x, head.y, head.width - 120f, head.height), said);
+            Widgets.Label(new Rect(head.x, head.y, head.width - 350f, head.height), said.Truncate(head.width - 350f));
         }
         if (tieFocus != null || tieShown != null)
             if (Widgets.ButtonText(new Rect(head.xMax - 110f, head.y, 110f, head.height), "PhobosRadioTies_ShowAll".Translate()))
@@ -119,7 +119,15 @@ public sealed partial class Window_RadioMail
                 (tieFocus, tieShown) = (null, null);
                 readTick = -99999;
             }
+        // Radio 0.275.0 (MA58, MA60): the list or the ring; the map above shows the same ties either way.
+        if (KitRows.Toggle(new Rect(head.xMax - 340f, head.y, 105f, head.height), "PhobosRadioTies_AsList".Translate().Resolve(), !tieRing)) tieRing = false;
+        if (KitRows.Toggle(new Rect(head.xMax - 230f, head.y, 105f, head.height), "PhobosRadioTies_AsRing".Translate().Resolve(), tieRing, "PhobosRadioTies_AsRingTip".Translate().Resolve())) tieRing = true;
         var list = new Rect(rect.x, head.yMax + 4f, rect.width, rect.height - head.height - 4f);
+        if (tieRing)
+        {
+            Ring(list);
+            return;
+        }
         var view = new Rect(0f, 0f, list.width - 16f, ties.Count * (TieRowHigh + 3f));
         Widgets.BeginScrollView(list, ref tieScroll, view);
         try

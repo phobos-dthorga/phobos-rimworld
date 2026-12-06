@@ -223,4 +223,11 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioTies_Head>Every tie your mail holds. Click a row to light its line on the map, or a place on the map to see its ties.</PhobosRadioTies_Head>
   <PhobosRadioTies_Focused>The ties of {PLACE}. Click it again, or Show all, to see every tie.</PhobosRadioTies_Focused>
   <PhobosRadioTies_ShowAll>Show all</PhobosRadioTies_ShowAll>
+  <!-- Radio 0.275.0: the Ties tab as a ring (MA60). -->
+  <PhobosRadioTies_AsList>As a list</PhobosRadioTies_AsList>
+  <PhobosRadioTies_AsRing>As a ring</PhobosRadioTies_AsRing>
+  <PhobosRadioTies_AsRingTip>The people who write, round a ring by the place they are at, with a line for each tie. Hover over one to see only their lines; click one to find their place on the map.</PhobosRadioTies_AsRingTip>
+  <PhobosRadioTies_RingElsewhere>Elsewhere</PhobosRadioTies_RingElsewhere>
+  <PhobosRadioTies_RingTip>{WHO}, at {PLACE}. Click to find them on the map.</PhobosRadioTies_RingTip>
+  <PhobosRadioTies_RingNone>Nobody writes to anybody yet. The ring shows people; the ties between towns and your homes are on the map.</PhobosRadioTies_RingNone>
 </LanguageData>

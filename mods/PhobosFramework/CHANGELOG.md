@@ -87,6 +87,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.509.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A ring, a new piece of the UI kit**: people or places round a circle in groups, with lines across it between those that are tied;
+  with the mouse over one, its lines stay and the rest fade. For modders: KitRing draws it, and RingLayoutRule places its nodes. First
+  used by the Radio's Ties tab.
+
 ## [0.508.0] - 2026-12-07 - Draft
 
 ### Added

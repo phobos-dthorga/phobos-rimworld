@@ -81,6 +81,7 @@
 - **A line's colour is its kind**: a friend by letter, a sweetheart, a frenemy, a counsellor, a research partner, a town and the colony, or two of your homes. The strip under the map says which colour is which.
 - **A line's width is how close the two are**, from a thread for a new tie to a thick line for an old friendship. **It brightens while a letter is on its way** between them.
 - **Click a place on the map** to light its ties and dim the rest; click it again, or **Show all**, to see every tie alike. **Click a row** below to light that one line.
+- **As a list or As a ring**: the ring puts everybody who writes round a circle, grouped by the home or town they are at, with their portraits and a line across it for each tie, wider the closer. **Hover over somebody** to see only their lines; **click them** to find their place on the map, where its ties stand out. The ring shows people; ties between towns and your homes are on the map.
 - **Every tie is listed below the map**, with how close they are as a meter. **One that cannot be drawn is listed faint, with why**: where somebody lives is not known, nothing has come back yet, or a town's trust has faded with silence.
 
 ### Promises

@@ -26,6 +26,12 @@ public enum TieKind
 /// </summary>
 public sealed record TieLine(TieKind Kind, WorldObject? Near, WorldObject? Far, string Who, int Stage, int Stages, string StageLabel, string? Why, bool Busy)
 {
+    /// <summary>The two people a tie between people is between, for the ring (Radio 0.275.0, MA60): ours, and the other, each by name and, where the game holds them, as a pawn.
+    /// Empty names for a tie between places.</summary>
+    public string OursName { get; init; } = "";
+    public string OtherName { get; init; } = "";
+    public Pawn? OursPawn { get; init; }
+    public Pawn? OtherPawn { get; init; }
     /// <summary>How close, from 0 to 1.</summary>
     public float Closeness => Stages > 0 ? UnityEngine.Mathf.Clamp01(Stage / (float)Stages) : 0f;
 
@@ -60,7 +66,10 @@ public static class MailTieList
                 : near == null ? "PhobosRadioTies_WhyAway".Translate(pair.ours.LabelShortCap.Named("WHO")).Resolve()
                 : pair.exchanges == 0 ? "PhobosRadioTies_WhyNotHeard".Translate(pair.otherName.Named("WHO")).Resolve() : null;
             lines.Add(new TieLine(kind, near, far, "PhobosRadioTies_Between".Translate(pair.ours.LabelShortCap.Named("OURS"), pair.otherName.Named("OTHER")).Resolve(),
-                pair.Stage, System.Math.Max(1, pair.def.stages.Count - 1), pair.StageLabel, why, Busy(near, far)));
+                pair.Stage, System.Math.Max(1, pair.def.stages.Count - 1), pair.StageLabel, why, Busy(near, far))
+            {
+                OursName = pair.ours.LabelShortCap, OtherName = pair.other?.LabelShortCap ?? pair.otherName, OursPawn = pair.ours, OtherPawn = pair.other,
+            });
         }
 
         PhobosMailTieStagesDef stages = PhobosMailTieStagesDef.Only;
@@ -86,7 +95,7 @@ public static class MailTieList
             WorldObject? near = partner.home is { Destroyed: false } at ? at : null, far = partner.town is { Destroyed: false } town ? town : null;
             string? why = far == null ? "PhobosRadioTies_WhyNoPlace".Translate(partner.townName.Named("WHO")).Resolve() : null;
             lines.Add(new TieLine(TieKind.Research, near, far, "PhobosRadioTies_Researcher".Translate(partner.researcher.Named("WHO"), partner.townName.Named("TOWN")).Resolve(), 1, 1,
-                "PhobosRadioTies_Partners".Translate().Resolve(), why, Busy(near, far)));
+                "PhobosRadioTies_Partners".Translate().Resolve(), why, Busy(near, far)) { OursName = near?.LabelCap ?? "", OtherName = partner.researcher });
         }
         return lines.OrderBy(static line => line.Kind).ThenByDescending(static line => line.Stage).ThenBy(static line => line.Who).ToList();
     }

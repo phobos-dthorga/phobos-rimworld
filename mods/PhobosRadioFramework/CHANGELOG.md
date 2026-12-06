@@ -62,6 +62,17 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.275.0] - 2026-12-07 - Draft
+
+### Added
+
+- **The Ties tab shows its people as a ring too**: As a ring puts everybody who writes round a circle, grouped by the home or town they
+  are at, with their portraits and a line for each tie. Hover over one to see only their lines; a click finds their place on the map.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.509.0, for the ring.
+
 ## [0.274.0] - 2026-12-07 - Draft
 
 ### Added
