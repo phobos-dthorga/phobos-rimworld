@@ -171,6 +171,8 @@ public class Dialog_RadarScope : KitPanel
         // moment wound back to are this scope's, drawn over its rings.
         RadarContact? clicked = RadarPlanDisplay.Draw(rect, contacts, maxKm, then != null, (centre, radius) =>
         {
+            // ACM6 (Radio 0.259.0): chaff over the colony, as the cluttered patch it makes on a radar.
+            if (overColony && Event.current.type == EventType.Repaint) DrawChaff(MapComponent_PhobosRadar.For(map).ChaffOverMap(), centre, radius, maxKm);
             if (trails is { Count: > 0 })
             {
                 if (Event.current.type == EventType.Repaint) DrawTrails(trails, centre, radius, maxKm);
@@ -187,6 +189,35 @@ public class Dialog_RadarScope : KitPanel
             }
         });
         if (clicked != null) GoTo(clicked);
+    }
+
+    /// <summary>Speckles a chaff cloud makes on the scope: how many, and their size in pixels (authored).</summary>
+    private const int ChaffSpeckles = 16;
+    private const float SpeckleSize = 3f;
+
+    /// <summary>
+    /// Each chaff cloud as a patch of flickering speckles, as wide as the cloud (never under a few pixels) and as bright as it is dense
+    /// (ACM6). Presentation only.
+    /// </summary>
+    private static void DrawChaff(List<RadarClutter> clouds, Vector2 centre, float radius, float maxKm)
+    {
+        if (clouds.Count == 0) return;
+        float flicker = Time.realtimeSinceStartup * 7f;
+        for (int c = 0; c < clouds.Count; c++)
+        {
+            RadarClutter cloud = clouds[c];
+            Vector2 at = centre + RadarPlanDisplay.Direction(cloud.BearingDegrees) * (Mathf.Min(1f, (float)(cloud.RangeMetres / 1000.0 / maxKm)) * radius);
+            float spread = Mathf.Max(4f, (float)(cloud.WidthMetres / 2.0 / 1000.0 / maxKm) * radius);
+            for (int i = 0; i < ChaffSpeckles; i++)
+            {
+                // Spread evenly over the disc by the golden angle, each flickering on its own.
+                float angle = i * 137.5f + c * 41f, distance = Mathf.Sqrt((i + 0.5f) / ChaffSpeckles) * spread;
+                Vector2 speck = at + RadarPlanDisplay.Direction(angle) * distance;
+                float alpha = cloud.Density * (0.35f + 0.35f * Mathf.PerlinNoise(i * 1.7f + c * 3.1f, flicker));
+                Widgets.DrawBoxSolid(new Rect(speck.x - SpeckleSize / 2f, speck.y - SpeckleSize / 2f, SpeckleSize, SpeckleSize),
+                    new Color(RadarSymbols.Phosphor.r, RadarSymbols.Phosphor.g, RadarSymbols.Phosphor.b, alpha));
+            }
+        }
     }
 
     /// <summary>From the scope to the contact (Radio 0.234.0, RMV12): on the world map, selected; the scope closes, and the contact's buttons open it again.</summary>

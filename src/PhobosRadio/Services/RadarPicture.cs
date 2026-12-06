@@ -58,6 +58,12 @@ public readonly record struct RadarTarget(object Key, PlanetTile Tile, double He
 /// just sees through it, its authored strength) and whose it is. The vehicles tie-in feeds D'thorga Framework's jam fields in.
 /// </summary>
 
+/// <summary>
+/// A chaff cloud on a colony's scope over its own map (ACM6 in docs/development/aircraft-countermeasures.md): bearing and range from the map's
+/// centre, how wide it is and how dense, from 0 to 1. Drawn as a cluttered patch, which is what chaff is for.
+/// </summary>
+public readonly record struct RadarClutter(float BearingDegrees, double RangeMetres, double WidthMetres, float Density);
+
 /// <summary>Another mod's radar on a colony's map, listed on its console beside ours (Radio 0.74.0): what it is, whether it works, a note.</summary>
 public readonly record struct OtherRadar(Thing Thing, bool Working, string Note);
 
@@ -762,6 +768,38 @@ public class MapComponent_PhobosRadar : MapComponent
             });
         }
         return overMap;
+    }
+
+    private readonly List<Phobos.Framework.Effects.ChaffCloud> clouds = new();
+    private readonly List<RadarClutter> clutter = new();
+
+    /// <summary>
+    /// The chaff clouds over this map that its radars see now (ACM6 in docs/development/aircraft-countermeasures.md; owed from slice 12), placed
+    /// as <see cref="OverMap"/> places what flies: while a radar of the map works, within its burn-through range where it is jammed. Read each
+    /// time the scope draws its colony scale, from D'thorga Framework's flares.
+    /// <para>Cost: nothing while no chaff hangs over the map; then a few clouds, each a distance to each working radar where one is jammed.</para>
+    /// </summary>
+    public List<RadarClutter> ChaffOverMap()
+    {
+        clutter.Clear();
+        clouds.Clear();
+        Phobos.Framework.Effects.MapComponent_PhobosFlares.For(map)?.ChaffClouds(clouds);
+        if (clouds.Count == 0) return clutter;
+        float metresPerCell = RadioMod.Settings.metresPerCell;
+        double through = 0.0;
+        foreach (CompRadar radar in radars)
+            if (radar.Working) through = Math.Max(through, radar.BurnThroughMetres);
+        if (through <= 0.0) return clutter;
+        Vector3 centre = map.Center.ToVector3Shifted();
+        foreach (Phobos.Framework.Effects.ChaffCloud cloud in clouds)
+        {
+            if (!double.IsPositiveInfinity(through) && !radars.Any(r => r.Working && (r.parent.DrawPos - cloud.At).MagnitudeHorizontal() * metresPerCell <= r.BurnThroughMetres)) continue;
+            Vector3 offset = cloud.At - centre;
+            clutter.Add(new RadarClutter((Mathf.Atan2(offset.x, offset.z) * Mathf.Rad2Deg + 360f) % 360f, new Vector2(offset.x, offset.z).magnitude * metresPerCell,
+                cloud.WidthCells * metresPerCell, cloud.Density));
+        }
+        if (clutter.Count > 0 && Seen.Wants("radio.radar-chaff")) Seen.Note("radio.radar-chaff", null, clutter.Count + " clouds over " + map.Parent.LabelCap);
+        return clutter;
     }
 
     /// <summary>

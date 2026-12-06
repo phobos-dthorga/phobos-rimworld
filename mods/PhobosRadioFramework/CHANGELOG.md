@@ -73,6 +73,9 @@ owner's card "Now" of 6 Dec 2026. Not yet tested in game (rows 2006 onwards). No
   radars, its faction sends an aircraft out to that spot and home again, and the message says so. It shows on your radars as any
   flight does. If the vehicle is still within 2 tiles of the spot when it gets there, it is found, and their missile sites stay ready
   for it for another 6 hours. It never attacks. The description of Other factions hear our carried radars says so.
+- **Chaff shows on the radar scope**: a chaff cloud over your map shows on the scope's colony scale as a patch of flickering
+  speckles, as wide as the cloud and fading as it thins, while a radar of the map works and, where one is jammed, within its reach
+  through the jamming. With D'thorga Framework 0.502.0 or later.
 
 ## [0.258.0] - 2026-12-06 - Draft
 

@@ -236,6 +236,9 @@
       "a letter comes about two hours before": ["radio.satellite-plan-letter"],
       "at the window the silo launches": ["radio.satellite-plan-launch"]
     }},
+    "2007": {"parts": {
+      "a patch of flickering speckles shows on the scope": ["radio.radar-chaff"]
+    }},
     "2006": {"parts": {
       "says its faction is sending an aircraft": [{"key": "radio.carried-radar-sortie", "variant": "Sent"}],
       "a second message says it found the vehicle": [{"key": "radio.carried-radar-sortie", "variant": "Found"}],

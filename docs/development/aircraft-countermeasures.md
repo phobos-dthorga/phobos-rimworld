@@ -3,12 +3,12 @@
 **Status (6 Dec 2026):** what exists is built by earlier records (the magazine in Framework 0.180.0, today's flares and chaff in
 Framework 0.326.0, untested). **ACM1 to ACM8 are built** (Framework 0.479.0, on the owner's go of 6 Dec 2026 for the whole research
 round): not yet tested in game, test row 1952; **a `perf.py` recording before and after is owed** (the owner was asleep). Two parts of them
-wait for later slices: chaff on the colony's radar scope (ACM6) and the missile-warning tone (ACM7); luring (slice 12) did not bring them, and they stay owed.
+waited for later slices: chaff on the colony's radar scope (ACM6) and the missile-warning tone (ACM7); both are now built (below).
 **ACM16 and ACM17 are built** (Framework 0.480.0, test row 1953; Vehicles 0.141.0 and Patches 0.59.0, test row 1954). **ACM9 to ACM13,
 ACM15 and ACM18 are built** (Framework 0.482.0, slice 12, test row 1957; a `perf.py` recording before and after is owed). **ACM14 is built**
 (Framework 0.483.0 and Radio 0.237.0, slice 13, test row 1958). **The missile-warning tone and a lured missile chasing its flare are built**
-(Framework 0.502.0, on the owner's card of 6 Dec 2026 "Now"): not yet tested in game, test row 2005. Chaff on the colony's radar scope (ACM6)
-is the last piece owed. The other rows are not built, and their slices come in the round's order.
+(Framework 0.502.0, on the owner's card of 6 Dec 2026 "Now"): not yet tested in game, test row 2005. **Chaff on the colony's radar scope (ACM6) is
+built** (Framework 0.502.0 and Radio 0.259.0, the same card): not yet tested in game, test row 2007. Nothing from slice 12 is owed now. The other rows are not built, and their slices come in the round's order.
 
 The owner, 6 Dec 2026 [O]: **"The countermeasures on aircraft are way too dim. Perhaps we can garner inspiration from the modder,
 potemkinvillager? I don't know what his countermeasures are like but I know anything military-styled by him is top-notch,
@@ -83,7 +83,11 @@ All under the existing "Vehicle effects" setting, which already thins or switche
 | ACM3 | **They fall away** | A flare keeps most of the aircraft's speed, is thrown out to the side, fans away from the others, then falls from the aircraft's **drawn** height (raised and scaled for a flying aircraft) towards the ground, shrinking as it burns, about 5 seconds **Built: thrown at 3 cells a second, 0.7 of the aircraft's speed kept, falling over 5 seconds from the drop our shadow uses (`FlightPathRule.ShadowOffset`; another flight mod's by its climb and 6 cells), shrinking to 0.4.** |
 | ACM4 | **A continuous trail** | A smoke puff every 2 to 3 ticks per flare, curving with the fall and drifting on the wind **Built: a puff every 2 or 3 ticks per flare on screen, thinned by the effects level, drifting downwind.** |
 | ACM5 | **They live on their own** | Once out, flares move every tick from a list on the map and are drawn by their own place, not the aircraft's, so they keep going when the aircraft leaves the view **Built: `MapComponent_PhobosFlares`, which does nothing while none are out.** |
-| ACM6 | **Chaff that hangs** | A glinting cloud that blooms, hangs and drifts on the wind for some seconds, spreading thinner; and **on the radar**: a chaff cloud shows on the colony's scope (over the map) as a short-lived cluttered patch, which is what it is for **Built in part: the cloud (blooms over 1 second to 3 cells, hangs 8, drifts 0.4 cells a second, 12 glints). The radar scope's clutter waits for luring (ACM9 to ACM13).** |
+| ACM6 | **Chaff that hangs** | A glinting cloud that blooms, hangs and drifts on the wind for some seconds, spreading thinner; and **on the radar**: a chaff cloud shows on the colony's scope (over the map) as a short-lived cluttered patch, which is what it is for **Built in part: the cloud (blooms over 1 second to 3 cells, hangs 8, drifts 0.4 cells a second, 12 glints). The radar scope's clutter waits for luring (ACM9 to ACM13).** **Built (Framework 0.502.0, Radio 0.259.0): the flares' map component lists each
+cloud as a radar sees it (`ChaffClouds`: where, how wide, how dense, as drawn), and a colony's radars place them as they place what flies
+(`ChaffOverMap`: while a radar of the map works, within its burn-through range where it is jammed). The scope's colony scale draws each as
+16 speckles [authored] spread over the cloud's width (never under 4 pixels), flickering, as bright as it is dense. Read only while the scope
+is open on that scale; nothing while no chaff hangs. It hides nothing on the scope: what flies behind it still shows [A].** |
 | ACM7 | **Sound** | A launch pop for each cartridge; for the player's own aircraft, **a missile-warning tone** when a guided missile is launched at it. Made by script as the over-the-horizon radar's sweep was, or a game sound where one fits [A]; no paid sound **Built in part: each cartridge's pop, the game's `Shot_IncendiaryLauncher` at 0.6 [A]. The missile-warning tone waits for luring, where a missile launched at the aircraft is known.** **Built (Framework 0.502.0): the tone (S247),
 made by arithmetic with ffmpeg as the over-the-horizon radar's sweeps were (`assets/phobos-sounds/make_missile_warning.py`): soft pulses of a
 1,150 Hz tone, ten a second for 1.5 seconds [A], level with the game's letter bell. Played on the camera for the player's own aircraft: over a

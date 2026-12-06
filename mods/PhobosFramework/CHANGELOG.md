@@ -85,7 +85,7 @@ tested in game unless an entry says the owner tested it.
 ## [0.502.0] - 2026-12-06 - Draft
 
 The pieces still owed from slice 12 (aircraft-countermeasures.md, in the development records), on the owner's card "Now" of 6 Dec 2026.
-Not yet tested in game (row 2005). No setting is new.
+Not yet tested in game (rows 2005 and 2007). No setting is new.
 
 ### Added
 
@@ -95,6 +95,8 @@ Not yet tested in game (row 2005). No setting is new.
 - **Your aircraft's warning receiver sounds a tone when a guided missile is launched at it**: soft fast pulses, as quiet as the
   letter bell, over a map you are looking at and on the world map, under the one sound volume setting. A jammed receiver stays
   quiet, and one volley gives one tone.
+- **A radar can see the chaff hanging over a map**: where each cloud is, how wide it has bloomed and how dense it still is, for
+  D'thorga Radio Framework's scope to draw.
 
 ## [0.501.0] - 2026-12-06 - Draft
 

@@ -66,6 +66,12 @@ public struct FlareSalvo
 }
 
 /// <summary>
+/// A chaff cloud now, as a radar over its map sees it (Framework 0.502.0; ACM6 in docs/development/aircraft-countermeasures.md): where it hangs
+/// on the ground grid, how wide it has bloomed, in cells, and how dense it still is, from 0 to 1.
+/// </summary>
+public readonly record struct ChaffCloud(Vector3 At, float WidthCells, float Density);
+
+/// <summary>
 /// A map's burning flares and hanging chaff (Framework 0.479.0; ACM2 to ACM7): once out, they live here on their own, moved every tick by their
 /// own place, so they keep falling when the aircraft flies on or leaves the view. Each side's flares light the ground beneath them through the
 /// game's own light grid (one light a side, moved at most every <see cref="LightTicks"/> ticks, never under a roof).
@@ -286,6 +292,23 @@ public sealed class MapComponent_PhobosFlares : MapComponent
             if (p.flare == flare) Consider(p.ground + p.velocity * Math.Max(0f, ahead - (p.at - now) * step));
         point = chosen;
         return found;
+    }
+
+    /// <summary>
+    /// The chaff clouds hanging now (Framework 0.502.0; ACM6), for a radar's scope: each where it is, how wide and how dense, as the clouds
+    /// are drawn. Nothing while none hangs.
+    /// </summary>
+    public void ChaffClouds(List<ChaffCloud> into)
+    {
+        if (chaff.Count == 0) return;
+        int now = Find.TickManager.TicksGame;
+        const float step = 1f / GenTicks.TicksPerRealSecond;
+        foreach (Chaff c in chaff)
+        {
+            float age = (now - c.born) * step;
+            into.Add(new ChaffCloud(c.at - c.drop, c.look.chaffWidth * (float)FlareRule.ChaffWidthShare(age, c.look.chaffBloomSeconds, c.look.chaffSeconds),
+                (float)FlareRule.ChaffAlphaShare(age, c.look.chaffBloomSeconds, c.look.chaffSeconds)));
+        }
     }
 
     /// <summary>Where a flare is drawn: above its ground point by the share of the drop it has still to fall.</summary>

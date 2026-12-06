@@ -127,27 +127,6 @@
       "asked": "2026-12-06"
     },
     {
-      "id": "owed-11-and-12",
-      "question": "When should the pieces still owed in slices 11 and 12 be built?",
-      "context": "Slice 11 (vehicle radars) still owes sending radar pictures home by data link, marks on the world map and enemy flights. Slice 12 (countermeasures) owes a missile visibly chasing a flare, the warning tone and chaff on the radar scope.",
-      "options": [
-        {
-          "id": "after-tests",
-          "label": "After your tests",
-          "detail": "Wait for your verdicts on rows 1956 and 1957, then build what is owed on top of what works"
-        },
-        {
-          "id": "now",
-          "label": "Now",
-          "detail": "Build the owed pieces before the rows are tested"
-        }
-      ],
-      "lean": "after-tests",
-      "why": "Each owed piece sits on top of the built part; a fault in the base would be built on twice",
-      "from": "docs/development/radar-on-the-move.md",
-      "asked": "2026-12-06"
-    },
-    {
       "id": "jammer-upgrades-later",
       "question": "When should the jammer upgrades (JAM11: amplifier stages, cooling, a taller mast) come?",
       "context": "The record leaves them for later, with their own list. Their figures are balance: how far, how hot, how long a jammer may send.",

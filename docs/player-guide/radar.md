@@ -115,6 +115,7 @@ Make **missiles** at the fabrication bench. Colonists haul them to the launcher.
 - **Raiders' aircraft fire chaff and flares at your launches**, with D'thorga Framework's vehicles. A short-range missile may be drawn
   off by the flares, a medium- or long-range one by the chaff, and a message says so. **Chaff and flares can draw your missiles off**
   turns it off.
+- **Chaff shows on the radar scope**, on its colony scale, as a patch of flickering speckles that fades as the cloud thins.
 
 | Upgrade | What it does |
 | --- | --- |
