@@ -65,10 +65,15 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
         yield return call;
     }
 
-    /// <summary>The line to the faction now, or null with the job ended and the player told: they went out of reach.</summary>
+    /// <summary>The stations this desk's call may go out from (Radio 0.250.1, MC11): the desk and those it passes calls to; not saved.</summary>
+    List<Thing>? through;
+
+    /// <summary>The line to the faction now, or null with the job ended and the player told: they went out of reach. Since Radio 0.250.1 (MC11),
+    /// only from this desk or a station it passes calls to, as its menu said.</summary>
     FactionDoctorLink? Link()
     {
-        if (Faction is { } faction && RadioDiplomacy.RequestReach(pawn.Map, faction, pawn) is { } link) return link;
+        through ??= RadioRoutes.Carriers(job.targetA.Thing);
+        if (Faction is { } faction && RadioDiplomacy.RequestReachThrough(pawn.Map, faction, pawn, through) is { } link) return link;
         Messages.Message("PhobosRadioCall_LostTouch".Translate(pawn.LabelShort.Named("PAWN"), (Faction?.Name ?? "?").Named("FACTION")).Resolve(),
             new LookTargets(pawn), MessageTypeDefOf.RejectInput, historical: false);
         EndJobWith(JobCondition.Incompletable);
@@ -94,11 +99,21 @@ public static class CallFactionMenu
         if (!pawn.IsColonistPlayerControlled || desk.Map != pawn.Map) yield break;
         string? refused = Refusal(desk, pawn);
         var reached = new HashSet<Faction>();
+        // Radio 0.250.1 (MC11): a call goes out from this desk or a station it passes calls to, and the line says which where it is not the desk.
+        List<Thing> through = RadioRoutes.Carriers(desk);
         foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
         {
-            if (faction.IsPlayer || RadioDiplomacy.RequestReach(desk.Map, faction, pawn) is not { } link) continue;
+            if (faction.IsPlayer || RadioDiplomacy.RequestReach(desk.Map, faction, pawn) is not { } best) continue;
             reached.Add(faction);
+            if (RadioDiplomacy.RequestReachThrough(desk.Map, faction, pawn, through) is not { } link)
+            {
+                string why = RadioRoutes.NotThrough(desk, best.Our!.Thing, RadioCallNeeds.FactionCall);
+                yield return new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(faction.Name.Named("FACTION"), why.Named("WHY")).Resolve(), null);
+                continue;
+            }
             string label = FactionCallText.Call(link, desk.Map.Tile);
+            if (link.Our?.Thing is { } station && station != desk)
+                label += " " + "PhobosRadioGo_Through".Translate(station.LabelShort.Named("STATION")).Resolve();
             if (refused != null)
             {
                 yield return new FloatMenuOption(label + ": " + refused, null);

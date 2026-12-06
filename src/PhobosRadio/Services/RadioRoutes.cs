@@ -77,7 +77,14 @@ public static class RadioRoutes
     /// refuse it. A colonist in touch only through a cross-band vehicle (no station here serves them) makes a call on the map through the
     /// vehicle, with no station as its carrier, and a faction call or a broadcast through the station at home the vehicle reaches.
     /// </summary>
-    public static string? OnTheGo(Pawn pawn, CallNeeds needs, out Thing? carrier)
+    public static string? OnTheGo(Pawn pawn, CallNeeds needs, out Thing? carrier) => OnTheGo(pawn, needs, out carrier, null);
+
+    /// <summary>
+    /// The same, where the call chooses which of the stations able to carry it takes it (Radio 0.250.1, MC11): <paramref name="choose"/> is given
+    /// the station serving the colonist and every carrier able to take the call, in order, and names one (a faction call: the one its line goes
+    /// out from); the first when it names none of them.
+    /// </summary>
+    public static string? OnTheGo(Pawn pawn, CallNeeds needs, out Thing? carrier, System.Func<Thing, List<Thing>, Thing?>? choose)
     {
         carrier = null;
         if (!pawn.Spawned || pawn.Map is not { } map) return "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
@@ -99,15 +106,26 @@ public static class RadioRoutes
         if (serving == null && needs.ThroughHome) serving = RemoteReach.StationOf(pawn);
         if (serving == null) return "PhobosRadioGo_NoStationHere".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         string? first = null;
+        List<Thing>? able = null;
         foreach (Thing candidate in Carriers(serving))
         {
             string? why = WhyCannotCarry(candidate, needs);
             if (why == null)
             {
-                carrier = candidate;
-                return null;
+                if (choose == null)
+                {
+                    carrier = candidate;
+                    return null;
+                }
+                (able ??= new List<Thing>()).Add(candidate);
+                continue;
             }
             first ??= why;
+        }
+        if (able != null)
+        {
+            carrier = choose!(serving, able) is { } chosen && able.Contains(chosen) ? chosen : able[0];
+            return null;
         }
         // Radio 0.141.0: another station elsewhere on its map could, so the fitting that would pass the call to it is named.
         string key = Linked(serving) ? "PhobosRadioGo_NoCarrierLinked"
@@ -177,6 +195,16 @@ public static class RadioRoutes
     /// the first, any two on one map.</summary>
     public static bool PassesTo(Thing serving, Thing carrier) =>
         serving == carrier || (ShackOf(serving) is { } room && ShackOf(carrier) == room) || (serving.Map == carrier.Map && Linked(serving));
+
+    /// <summary>
+    /// Why a call from <paramref name="from"/> (the desk, or the station serving a hand-held) cannot go out through <paramref name="station"/>, the
+    /// only one whose antennas reach (Radio 0.250.1, MC11): what that station lacks now where the call could pass to it, else the fitting or the
+    /// room that would let it.
+    /// </summary>
+    public static string NotThrough(Thing from, Thing station, CallNeeds needs) =>
+        PassesTo(from, station) && WhyCannotCarry(station, needs) is { } why
+            ? "PhobosRadioCall_WhyOnlyBusy".Translate(station.LabelShort.Named("STATION"), why.Named("WHY")).Resolve()
+            : "PhobosRadioCall_WhyOnlyThere".Translate(station.LabelShort.Named("STATION"), from.LabelShort.Named("FROM")).Resolve();
 
     /// <summary>Whether this station has the cross-band link fitted (Radio 0.141.0).</summary>
     private static bool Linked(Thing station) => RadioUpgrades.Figure(station, RadioUpgrades.CrossBandLink, 0f) >= 1f;

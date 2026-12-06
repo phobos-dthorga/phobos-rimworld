@@ -117,6 +117,9 @@ Settings: **Radio advice during surgery** and **Other factions' doctors and mech
 - **The Radio calls button** lists what they can do from where they stand, through which station, or why not: call a faction, go on the air, work a contest or an expedition, send a picture. It hangs up too.
 - **Stations in one room work as one.** An HF station beside your desk lets a hand-held work HF.
 - **Stations in different rooms** need the **cross-band link** (15 steel, 2 components) on the one your hand-helds reach.
+- **A call to a faction goes out from the station that carries it**, and its line in the menu names that station. The same holds at a desk:
+  its own antennas, a station in its room, or with the cross-band link any station on the map. If only a station the call cannot reach
+  would do, the line says so and what would let it.
 - **At a camp**, through a vehicle's **dual-band radio**, they can call a faction or go on the air. What they ask for goes to the home they reach.
 - **Sending a picture** needs the slow-scan camera kit at hand.
 - **People riding in a vehicle** are not on the radio themselves.

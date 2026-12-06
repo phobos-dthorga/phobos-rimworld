@@ -62,6 +62,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.250.1] - 2026-12-06 - Draft
+
+A faction call goes out from the station that carries it (radio menus made clear, MC11). Not yet tested in game (row 1985). No
+setting is new. The design is docs/development/radio-menus-clear.md.
+
+### Fixed
+
+- **A call to a faction no longer goes out on a station it cannot reach** (the owner's report of 5 Dec 2026, read in the code): a line
+  could offer one station's band and antenna "through" another, and a desk's call could go out on an HF station across the map that
+  nothing joined to it. A call now goes out from the desk or hand-held's own station, one in its room, or with the cross-band link any
+  on the map, and its line names that station. Where only one it cannot pass to would reach, the line is greyed, saying so and what
+  would let it (the cross-band link, or one room).
+
 ## [0.250.0] - 2026-12-06 - Draft
 
 A second relay radio for a busy mast (the owner's decisions of 6 Dec 2026, "Build it now" and "Sharing parts when needed":

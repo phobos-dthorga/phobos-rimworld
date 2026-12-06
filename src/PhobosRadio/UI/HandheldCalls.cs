@@ -44,12 +44,10 @@ public static class HandheldCalls
         var reached = new HashSet<Faction>();
         foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
         {
-            if (faction.IsPlayer || RadioDiplomacy.RequestReach(calling, faction, pawn) is not { } link) continue;
+            if (faction.IsPlayer || RadioDiplomacy.RequestReach(calling, faction, pawn) is not { } best) continue;
             any = true;
             reached.Add(faction);
-            string label = FactionCallText.Call(link, calling.Tile);
-            Faction called = faction;
-            yield return Option(pawn, label, RadioCallNeeds.FactionCall, () => new FactionCallOnTheGo { faction = called });
+            yield return FactionOption(pawn, calling, faction, best);
         }
         // Radio 0.182.0 (SG14): a ship overhead that the colony knows of.
         foreach (PassingShip passing in OrbitShips.Over(map))
@@ -92,9 +90,35 @@ public static class HandheldCalls
         foreach (FloatMenuOption cannot in FactionCallText.Unreached(calling, pawn, reached)) yield return cannot;
     }
 
-    static FloatMenuOption Option(Pawn pawn, string label, CallNeeds needs, System.Func<RadioCallOnTheGo> make)
+    /// <summary>
+    /// A faction's line (Radio 0.250.1, MC11): the way the call would go out from the station that would carry it, which the line names, so its
+    /// two halves can no longer name different stations. Where only a station the call cannot pass into reaches them, it says so, and what
+    /// would let it.
+    /// </summary>
+    static FloatMenuOption FactionOption(Pawn pawn, Map calling, Faction faction, FactionDoctorLink best)
     {
-        if (RadioRoutes.OnTheGo(pawn, needs, out Thing? carrier) is { } refused) return new FloatMenuOption(label + ": " + refused, null);
+        FactionDoctorLink? link = null;
+        Thing? from = null;
+        string? refused = RadioRoutes.OnTheGo(pawn, RadioCallNeeds.FactionCall, out Thing? carrier, (serving, able) =>
+        {
+            from = serving;
+            link = RadioDiplomacy.RequestReachThrough(calling, faction, pawn, able);
+            return link?.Our?.Thing;
+        });
+        if (refused != null) return new FloatMenuOption(FactionCallText.Call(best, calling.Tile) + ": " + refused, null);
+        if (link == null && from != null && best.Our?.Thing is { } only)
+            return new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(faction.Name.Named("FACTION"),
+                RadioRoutes.NotThrough(from, only, RadioCallNeeds.FactionCall).Named("WHY")).Resolve(), null);
+        Faction called = faction;
+        return Ready(pawn, FactionCallText.Call(link ?? best, calling.Tile), carrier, () => new FactionCallOnTheGo { faction = called });
+    }
+
+    static FloatMenuOption Option(Pawn pawn, string label, CallNeeds needs, System.Func<RadioCallOnTheGo> make) =>
+        RadioRoutes.OnTheGo(pawn, needs, out Thing? carrier) is { } refused ? new FloatMenuOption(label + ": " + refused, null) : Ready(pawn, label, carrier, make);
+
+    /// <summary>A call the route lets through: its label, then the station carrying it.</summary>
+    static FloatMenuOption Ready(Pawn pawn, string label, Thing? carrier, System.Func<RadioCallOnTheGo> make)
+    {
         string station = carrier?.LabelShort ?? "?";
         string through = carrier != null && carrier.Map != pawn.Map
             ? "PhobosRadioGo_ThroughHome".Translate(station.Named("STATION"), carrier.Map.Parent.LabelCap.Named("HOME")).Resolve()

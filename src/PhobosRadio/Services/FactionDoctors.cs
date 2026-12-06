@@ -405,10 +405,12 @@ public static class FactionDoctors
     /// <summary>
     /// The best way to a faction through the antennas nobody else is on (Radio 0.138.0, HP1; <see cref="RadioOnAir"/>), for a call whose own best
     /// antenna is taken: by voice, else by what <paramref name="by"/> adds, as <see cref="ReachToTalk"/>. Null when none reaches.
+    /// <para>Radio 0.250.1 (MC11): with <paramref name="through"/>, only the antennas of those stations, the ones a call can pass into.</para>
     /// </summary>
-    public static FactionDoctorLink? ReachAround(Map map, Faction faction, ReachBy by, Pawn? caller)
+    public static FactionDoctorLink? ReachAround(Map map, Faction faction, ReachBy by, Pawn? caller, ICollection<Thing>? through = null)
     {
         List<RelayNode> free = RadioOnAir.Free(map, CallEnds(map), caller);
+        if (through != null) free.RemoveAll(end => !through.Contains(end.End.Thing));
         if (free.Count == 0) return null;
         // Which are free, not only how many: one may be let go as another is taken.
         int which = free.Count;

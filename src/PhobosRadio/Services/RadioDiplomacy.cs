@@ -57,6 +57,25 @@ public static class RadioDiplomacy
         return link ?? (talks ? RadioEme.ReachFor(map, faction) : null);
     }
 
+    /// <summary>
+    /// The same, going out only through <paramref name="through"/> (Radio 0.250.1, MC11; docs/development/radio-menus-clear.md): the stations a call
+    /// from a desk or a hand-held can pass into (<see cref="RadioRoutes.Carriers"/>), so that what a call menu says is the way the call goes. The
+    /// colony's best line where it starts at one of them, as before (the usual case, kept a while); else the best among them; null when none of
+    /// them reaches. Cost: the second search only where the best line starts elsewhere, kept as <see cref="FactionDoctors.ReachAround"/> keeps it.
+    /// </summary>
+    public static FactionDoctorLink? RequestReachThrough(Map map, Faction faction, Pawn? caller, ICollection<Thing> through)
+    {
+        FactionDoctorLink? best = RequestReach(map, faction, caller);
+        if (best == null || GoesThrough(best, through)) return best;
+        FactionDoctorLink? link = FactionDoctors.ReachAround(map, faction, ByFor(caller), caller, through);
+        string seen = link == null ? "None" : "Other";
+        if (Seen.Wants("radio.call-through", best.Our?.Thing, seen)) Seen.Note("radio.call-through", best.Our?.Thing, faction.Name, seen);
+        return link;
+    }
+
+    /// <summary>Whether a line starts at one of these stations (a line with no station of ours at its start, as a bounce may be, counts).</summary>
+    public static bool GoesThrough(FactionDoctorLink link, ICollection<Thing> through) => link.Our?.Thing is not { } station || through.Contains(station);
+
     static ReachBy ByFor(Pawn? caller) => RadioMorse.Practised(caller) ? ReachBy.MorseThenDigital : ReachBy.Digital;
 
     static FactionDoctorLink? BestReach(Map map, Faction faction, Pawn? caller) => FactionDoctors.Talks(faction)

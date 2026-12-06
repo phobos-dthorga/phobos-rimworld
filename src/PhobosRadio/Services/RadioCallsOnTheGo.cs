@@ -44,6 +44,10 @@ public abstract class RadioCallOnTheGo : IExposable
     /// <summary>How long the call lasts when the player orders it from the hand-held's menu, in ticks (as long as at a desk).</summary>
     public virtual int OrderedLength => GenDate.TicksPerHour;
 
+    /// <summary>Which of the stations able to carry the call takes it, given the station serving the caller (Radio 0.250.1, MC11): null for the
+    /// first, as before; a faction call names the one its line goes out from.</summary>
+    protected internal virtual Thing? Choose(Pawn caller, Thing serving, List<Thing> able) => null;
+
     /// <summary>Whether a call that ends early is worth a message of its own (a kind that reports its own ending says no).</summary>
     public virtual bool SaysDropped => true;
 
@@ -146,7 +150,7 @@ public static class RadioCallsOnTheGo
     /// </summary>
     public static void Order(Pawn pawn, RadioCallOnTheGo call)
     {
-        if (RadioRoutes.OnTheGo(pawn, call.Needs, out Thing? carrier) is { } refused)
+        if (RadioRoutes.OnTheGo(pawn, call.Needs, out Thing? carrier, (serving, able) => call.Choose(pawn, serving, able)) is { } refused)
         {
             Messages.Message(refused, new LookTargets(pawn), MessageTypeDefOf.RejectInput, historical: false);
             return;
@@ -427,7 +431,21 @@ public sealed class FactionCallOnTheGo : RadioCallOnTheGo
 
     public override string? Waiting => !opened && Link() is { } link && RadioCallSetup.Now(link, start) is { Left: > 0 } now ? RadioCallSetup.Line(now) : null;
 
-    FactionDoctorLink? Link() => faction != null && CallMap is { } map ? RadioDiplomacy.RequestReach(map, faction, caller) : null;
+    /// <summary>Radio 0.250.1 (MC11): the line goes out from the station carrying the call, as the menu said it would.</summary>
+    FactionDoctorLink? Link()
+    {
+        if (faction == null || CallMap is not { } map) return null;
+        if (carrier == null) return RadioDiplomacy.RequestReach(map, faction, caller);
+        if (through == null || through[0] != carrier) through = new[] { carrier };
+        return RadioDiplomacy.RequestReachThrough(map, faction, caller, through);
+    }
+
+    /// <summary>The carrier alone, as the stations the line may go out from; not saved.</summary>
+    Thing[]? through;
+
+    /// <summary>The station the line goes out from, among those able to take the call (MC11).</summary>
+    protected internal override Thing? Choose(Pawn caller, Thing serving, List<Thing> able) =>
+        faction != null && serving.MapHeld is { } map ? RadioDiplomacy.RequestReachThrough(map, faction, caller, able)?.Our?.Thing : null;
 
     protected internal override void Began()
     {

@@ -1,8 +1,10 @@
 # Radio menus made clear (5 Dec 2026)
 
-**Status (5 Dec 2026):** the first slice, the rare station (MC1 to MC5), is built in Radio Framework 0.230.0 and D'thorga Framework
-0.474.0, not yet tested in game: rows 1933 to 1938 ([as built](#the-rare-station-as-built-radio-framework-02300-5-dec-2026)). MC6 to
-MC16 are not built yet. The owner first asked for a record ("strictly a research and record purview"); the owner's four cards
+**Status (6 Dec 2026):** the first slice, the rare station (MC1 to MC5), is built in Radio Framework 0.230.0 and D'thorga Framework
+0.474.0, not yet tested in game: rows 1933 to 1938 ([as built](#the-rare-station-as-built-radio-framework-02300-5-dec-2026)). MC11, the
+call line's two stations, is fixed in Radio Framework 0.250.1, not yet tested in game: row 1985
+([as built](#one-route-per-line-as-built-radio-framework-02501-6-dec-2026)). MC6 to MC10 and MC12 to MC16 are not built yet: slice 2
+is under way on the owner's word of 6 Dec 2026 ([reassessed](#reassessed-6-dec-2026)). The owner first asked for a record ("strictly a research and record purview"); the owner's four cards
 and two later questions are answered below, and the owner gave the word to build the first slice the same day.
 
 Labels: **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code;
@@ -348,6 +350,42 @@ Built on the owner's word of 5 Dec 2026 ("Start now"), not yet tested in game: r
   ends with a message saying when a band should open. On the go it is the same, through an HF station the hand-held reaches.
 - **Three dev actions** for the test list: **Rare station: on the air now**, **Rare station: off the air at the next hour** and **DX
   expedition: announce now**.
+
+## Reassessed (6 Dec 2026)
+
+The owner asked for the slices left to be reassessed against the code and the other sessions before building on [O]. Read in our code
+[C] on 6 Dec 2026, after 95 commits by other sessions:
+
+- **Nothing of MC6 to MC16 had been built by anyone.** MC14 and MC15 were part done by the rare station's slice; since then a new
+  **Band places** button (Radio 0.248.0) stands between the station's signal button and **Try {CALL}**, so row 1936's "its first
+  button" no longer holds until slice 2 puts it back.
+- **A new shared rule changes MC7** (the owner, 6 Dec 2026: "Never hide what is possible unless there's a strong reason"; phobos-modkit's
+  `rules/designs.md`, "What is possible stays in view"). The hidden-buttons sweep did not sweep float menus. So the short menu's lines
+  stay in view, greyed with their reason, rather than appearing only when they can be used: **Hail a ship...** with no ship overhead,
+  **On the air now... (0)**.
+- **The UI kit (D'thorga Framework 0.475.0, 6 Dec 2026) makes MC8 mostly assembly**: `KitPanel`, `KitRows` (one row look, pills, tags),
+  `KitButtons.ActInRow` (a refusal beside its button), `KitViews` and `KitGlobe` (arcs, rings and marks on the world map). The Mail and
+  data window already stands on it, so the calls window matches it and the Net tab without styling of its own.
+- **The order the owner chose** [O]: MC11 first, then slice 2. The agent's lean, taken: slice 2 also carries the "On the air now..."
+  menu line (MC6's cheap half), the contest letter (MC14) and the buttons' order (MC15), and drops the Float Sub-Menus tie-in [A].
+
+## One route per line, as built (Radio Framework 0.250.1, 6 Dec 2026)
+
+**The fault was in what a call did, not only in what its line said** [C]: a faction call took its line from the colony's best antenna
+anywhere on the map (`RadioDiplomacy.RequestReach`), while the station carrying it was the first the caller's radio or desk could pass a
+call into (`RadioRoutes.Carriers`). At a desk the line named no station at all, so a call from a VHF desk could go out on an HF
+station's beam across the map, which nothing joined to it.
+
+- **A faction call now goes out only through the stations it can pass into** (`RadioDiplomacy.RequestReachThrough`): at a desk, the
+  desk and those it passes calls to; on the go, the stations able to carry it, and the one the line goes out from carries it
+  (`RadioRoutes.OnTheGo` lets a call choose among them). A call under way keeps to its carrier.
+- **Its line names that station**: on the go as before, "(through the {STATION})"; at a desk, where it is not the desk itself.
+- **Where only a station the call cannot pass into reaches them, the line says so and what would let it** [A]: the cross-band link, or
+  the two stations in one room; or, where the call could pass to it, what that station lacks now.
+- **The tooltip naming a better station the call does not use** (MC11's last part) waits for MC9's tooltips in slice 2.
+- **Cost** [A]: as before where the colony's best line starts at a station the call can use (the usual case, kept a while as before).
+  Otherwise one more search over those stations' antennas, on a menu's opening or a call's look, kept as the search around a busy
+  antenna is (`FactionDoctors.ReachAround`, now given the stations). Not measured in game yet.
 
 ## Who chose what
 
