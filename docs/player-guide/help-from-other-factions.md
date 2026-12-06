@@ -176,6 +176,27 @@ home and cost it nothing. **Not yet tested in game.**
   with about how many on a good line. A friendly town's news by mail also names a weakened town near it.
 - **Nothing about the raid itself changes.** When raids come, who sends them and how many stay your storyteller's.
 
+## Who may raid your colony
+
+**Select one of your colonies on the world map and open its Who may raid tab.** **Not yet tested in game.**
+
+- **It lists your enemies' towns whose raids may come there, most likely first.** A raid sets out from a town of its faction, and bigger
+  and nearer towns send more, so each line gives that town's share of its faction's raids on this colony.
+- **Each line also says** how big the town is, how far and which way, and whether it is still short of fighters after a raid you beat.
+- **A line runs on the globe to each town while the tab is open.** Click a town in the list to see it on the map.
+- **It only tells you.** When raids come and who sends them stay your storyteller's.
+
+## Good land grows bigger towns
+
+**In a world you start with Land shapes town sizes on (the default), towns on good land are more often big.** **Not yet tested in game.**
+
+- **Good land** is a long growing season, rain, mild warmth, plenty of plants, a river, a coast or a road; pollution and mountains make it
+  worse. A town's pane on the world map says its land: poor, meagre, fair, good or rich.
+- **Towns on rich land are more often large towns and cities**, and have somewhat more people; on poor land, more often villages.
+- **A town another mod plans keeps its own size**, and nothing changes for towns in orbit.
+- **A world you were already playing is not changed** unless you also turn on **Also in worlds already under way**: then towns you know
+  may grow or shrink. Turn it off again and their sizes are back.
+
 ## The settings
 
 They are on the General page of **D'thorga Framework**'s settings, under **Other factions** and **Flights over the world map**.
@@ -187,6 +208,8 @@ They are on the General page of **D'thorga Framework**'s settings, under **Other
 | **Other factions can be asked to help with a breakdown** | Off, the offer does not appear, and help already on its way still comes. Supply drops are not part of it | On |
 | **A mechanic may land and work beside it** (under it) | Off, they only bring the parts. Somebody already here finishes | On |
 | **A beaten raid weakens the town it came from** | Off, a town's losses are not counted and its defenders stay whole | On |
+| **Land shapes town sizes** | In a world started with it on, towns on good land are more often big, and on poor land small. Off, sizes are drawn as before | On |
+| **Also in worlds already under way** (under it) | The same in a world you were already playing: towns you know may grow or shrink. Off again, their sizes are back | Off |
 | **Help from other factions can be shot down on its way** | Enemies of those who help you may hit them on the way. Off, everything you ask for gets through | Off |
 | **Air defences sometimes fire at friends by mistake** | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and your own missile batteries too. Shown with one of the others on | Off |
 | **Enemy air defences fire at your aircraft** | The same missiles fire at [your own aircraft](aircraft-and-sling-loads.md#air-defence-chaff-and-flares). Needs Vehicle Framework | Off |

@@ -82,6 +82,28 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.499.0] - 2026-12-06 - Draft
+
+Location Matters, rows LM6 and LM7 (location-matters-lessons.md in the development records), on the owner's "Go with your leans", in one
+commit as they share files. Not yet tested in game (rows 1995 to 1998). Two settings are new.
+
+### Added
+
+- **Who may raid a colony** (LM6): a Who may raid tab on each of your colonies on the world map lists your enemies' towns whose raids
+  may come there, most likely first, with each one's share of its faction's raids, its size, where it lies and any losses it still
+  feels. While it is open, a line runs to each town; clicking one shows it. It reads the rule that gives each raid its home town, and
+  changes nothing about raids.
+- **Land shapes town sizes** (LM7): every tile's land is scored from its growing season, rain, warmth, plants, rivers, coast, roads,
+  hills, caves and pollution. In a world started with the new setting Land shapes town sizes on (the default), towns on good land are
+  more often big and on poor land more often small, with somewhat more or fewer people, and a town's pane says how good its land is.
+  Towns another mod plans keep their size, and nothing changes in orbit.
+- **Also in worlds already under way** (LM7): off by default. Turned on, the land shapes the towns of a world already being played,
+  so towns the player knows may grow or shrink; turned off, their sizes are back.
+
+### Save compatibility
+
+- A world started before this version keeps its towns' sizes unless Also in worlds already under way is turned on. Safe to add.
+
 ## [0.498.0] - 2026-12-06 - Draft
 
 Location Matters, rows LM4 and LM5 (location-matters-lessons.md in the development records), on the owner's "Go with your leans". Not

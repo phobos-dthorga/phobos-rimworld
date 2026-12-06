@@ -26,6 +26,12 @@ public static class RaidHomeRule
         return town.People / Math.Max(LeastTiles, town.TilesApart);
     }
 
+    /// <summary>
+    /// The share of its faction's raids on the colony a town sends, 0 to 1 (Framework 0.499.0, LM6): its weight over the sum of all its faction's
+    /// towns' weights, as <see cref="Pick"/> draws them. 0 when the sum is nothing.
+    /// </summary>
+    public static double Share(double weight, double factionTotal) => factionTotal > 0.0 && weight > 0.0 ? Math.Min(1.0, weight / factionTotal) : 0.0;
+
     /// <summary>The place in the list of the town the raid came from, or -1 when none can have sent it. The same seed gives the same town.</summary>
     public static int Pick(int seed, IReadOnlyList<RaidHomeChoice> towns)
     {

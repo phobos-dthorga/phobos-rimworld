@@ -65,12 +65,13 @@ public sealed record TownKind(PhobosTownKindDef Def, int People)
 /// <summary>
 /// The kind and size of every town on the world map (Framework 0.446.0; docs/development/living-region.md, LR28; the owner, 4 Dec 2026, of the "metropolis" and "vicus" in their
 /// game: "We should absolutely take advantage of this, even as a soft-dependency"). Read from a mod that gives towns plans (<see cref="PhobosTownPlanSourceDef"/>), where it has one for
-/// the town; else drawn from the town's own number among the kinds of its faction's level. Nothing is saved, and nothing is chosen for the other mod.
+/// the town; else drawn from the town's own number among the kinds of its faction's level, leaning bigger on good land and smaller on poor where the land
+/// shapes towns (<see cref="LandQuality"/>, Framework 0.499.0, LM7). Nothing is saved, and nothing is chosen for the other mod.
 /// <para>Cost: one look for each town, the first time it is asked for, and again when its owner or its level changes; a dictionary look-up after that.</para>
 /// </summary>
 public static class TownKinds
 {
-    static readonly Dictionary<int, (FactionDef Faction, TechLevel Tech, TownKind? Kind)> known = new();
+    static readonly Dictionary<int, (FactionDef Faction, TechLevel Tech, bool Land, TownKind? Kind)> known = new();
     static readonly HashSet<string> failed = new();
     static World? world;
     static List<PhobosTownKindDef>? kinds;
@@ -88,24 +89,31 @@ public static class TownKinds
             world = Find.World;
             known.Clear();
         }
-        if (known.TryGetValue(town.ID, out var held) && held.Faction == faction.def && held.Tech == faction.def.techLevel) return held.Kind;
-        TownKind? kind = WorkOut(town, faction);
-        known[town.ID] = (faction.def, faction.def.techLevel, kind);
+        bool land = LandQuality.ShapesTowns;
+        if (known.TryGetValue(town.ID, out var held) && held.Faction == faction.def && held.Tech == faction.def.techLevel && held.Land == land) return held.Kind;
+        TownKind? kind = WorkOut(town, faction, land);
+        known[town.ID] = (faction.def, faction.def.techLevel, land, kind);
         return kind;
     }
 
-    static TownKind? WorkOut(Settlement town, Faction faction)
+    static TownKind? WorkOut(Settlement town, Faction faction, bool land)
     {
         kinds ??= DefDatabase<PhobosTownKindDef>.AllDefsListForReading.ToList();
-        choices ??= kinds.Select(kind => new TownKindChoice((int)kind.minTechLevel, (int)kind.maxTechLevel, kind.commonality, kind.plans)).ToList();
+        choices ??= kinds.Select(kind => new TownKindChoice((int)kind.minTechLevel, (int)kind.maxTechLevel, kind.commonality, kind.plans, (int)kind.size)).ToList();
         int seed = SeedOf(town);
         string? plan = PlanOf(town);
-        int at = TownKindRule.Pick(seed, (int)faction.def.techLevel, plan, choices);
+        double? score = land ? LandQuality.Of(town.Tile) : null;
+        int at = TownKindRule.Pick(seed, (int)faction.def.techLevel, plan, choices, score);
         if (at < 0) return null;
         bool byPlan = plan != null && kinds[at].plans.Contains(plan);
+        // A town another mod gives a plan keeps its plan's size, and its people.
+        if (byPlan) score = null;
+        if (score is double landScore && Seen.Wants("world.town-kind-land", null, LandQuality.MadeWithIt ? "new world" : "running world"))
+            Seen.Note("world.town-kind-land", null, town.LabelCap + ": " + kinds[at].label, LandQuality.MadeWithIt ? "new world" : "running world",
+                new[] { new KeyValuePair<string, double>("land", landScore) });
         if (Seen.Wants("world.town-kind", null, byPlan ? "by its plan" : "drawn"))
             Seen.Note("world.town-kind", null, town.LabelCap + ": " + kinds[at].label + (plan == null ? "" : " (" + plan + ")"), byPlan ? "by its plan" : "drawn");
-        return new TownKind(kinds[at], TownKindRule.People(seed, kinds[at].people));
+        return new TownKind(kinds[at], TownKindRule.People(seed, kinds[at].people, score));
     }
 
     /// <summary>The name of the Def another mod builds this town by, or null.</summary>

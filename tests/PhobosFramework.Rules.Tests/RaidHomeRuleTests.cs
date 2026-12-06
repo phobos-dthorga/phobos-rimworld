@@ -16,6 +16,15 @@ public class RaidHomeRuleTests
     }
 
     [Fact]
+    public void A_towns_share_is_its_weight_over_its_factions()
+    {
+        Assert.Equal(0.25, RaidHomeRule.Share(10, 40), 6);
+        Assert.Equal(1.0, RaidHomeRule.Share(40, 40), 6);
+        Assert.Equal(0.0, RaidHomeRule.Share(10, 0));
+        Assert.Equal(0.0, RaidHomeRule.Share(0, 40));
+    }
+
+    [Fact]
     public void A_town_next_door_counts_as_one_tile_away()
     {
         Assert.Equal(RaidHomeRule.Weight(new RaidHomeChoice(200, 1)), RaidHomeRule.Weight(new RaidHomeChoice(200, 0)));

@@ -171,6 +171,12 @@
     "1989": [{"key": "world.town-losses-shot-down", "expect": {"count": "> 0"}}],
     "1990": ["radio.town-loss-news"],
     "1991": ["radio.mail-news-losses"],
+    "1995": [{"key": "world.raid-reach", "expect": {"towns": "> 0"}}],
+    "1997": {"parts": {
+      "the pane names the land": ["world.land-pane"],
+      "a drawn town leans with its land": [{"key": "world.town-kind-land", "variant": "new world"}]
+    }},
+    "1998": [{"key": "world.town-kind-land", "variant": "running world"}],
     "1984": {"parts": {
       "the link is shut": [{"key": "radio.orbit-ionosphere", "variant": "shut"}],
       "open overhead or at night": [{"key": "radio.orbit-ionosphere", "variant": "pass"}]

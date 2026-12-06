@@ -110,6 +110,28 @@
   <PhobosRaidHome_LetterNear>They came from {TOWN}, close by.</PhobosRaidHome_LetterNear>
   <PhobosTownLosses_PaneOne>Lost a fighter to a beaten raid lately; at full strength again in about {DAYS} days.</PhobosTownLosses_PaneOne>
   <PhobosTownLosses_Pane>Lost about {COUNT} fighters to beaten raids lately; at full strength again in about {DAYS} days.</PhobosTownLosses_Pane>
+  <!-- Framework 0.499.0 (LM6): a colony's "Who may raid" tab on the world map. -->
+  <PhobosRaidReach_Tab>Who may raid</PhobosRaidReach_Tab>
+  <PhobosRaidReach_Title>Who may raid {COLONY}</PhobosRaidReach_Title>
+  <PhobosRaidReach_Hint>The towns of your enemies whose raids may come here, most likely first. A raid sets out from a town of its faction: bigger towns and nearer ones send more. When raids come, and who sends them, is still your storyteller's choice.</PhobosRaidReach_Hint>
+  <PhobosRaidReach_None>None of your enemies has a town on this part of the world.</PhobosRaidReach_None>
+  <PhobosRaidReach_Share>about {PERCENT}% of {FACTION}'s raids here</PhobosRaidReach_Share>
+  <PhobosRaidReach_Size>{KIND} of about {PEOPLE}</PhobosRaidReach_Size>
+  <PhobosRaidReach_SizeUnknown>size not known</PhobosRaidReach_SizeUnknown>
+  <PhobosRaidReach_Where>{DISTANCE} to the {DIRECTION}</PhobosRaidReach_Where>
+  <PhobosRaidReach_Losses>Short of about {COUNT} fighters after a beaten raid</PhobosRaidReach_Losses>
+  <PhobosRaidReach_RowTip>Click to show {TOWN} on the world map.</PhobosRaidReach_RowTip>
+  <PhobosFramework_SettingLandShapesTowns>Land shapes town sizes</PhobosFramework_SettingLandShapesTowns>
+  <PhobosFramework_SettingLandShapesTownsDesc>On (the default): in a world you start with this on, towns on good land (a long growing season, rain, rivers, a coast, roads) are more often big, and on poor land more often small, with somewhat more or fewer people. A town another mod gives a plan of its own keeps its size. A town's pane on the world map says how good its land is. A world already under way is not changed unless you also turn on the setting below.</PhobosFramework_SettingLandShapesTownsDesc>
+  <PhobosFramework_SettingLandShapesRunningWorlds>Also in worlds already under way</PhobosFramework_SettingLandShapesRunningWorlds>
+  <PhobosFramework_SettingLandShapesRunningWorldsDesc>Off (the default). Turned on, the land shapes the towns of a world you are already playing too. Towns you know may then be bigger or smaller than they were, with more or fewer people. Nothing is lost from your own colony. Turning it off again puts their sizes back as they were.</PhobosFramework_SettingLandShapesRunningWorldsDesc>
+  <!-- Framework 0.499.0 (LM7): the land under a town, on its pane. -->
+  <PhobosLand_Pane>Land: {GRADE}</PhobosLand_Pane>
+  <PhobosLand_Poor>poor</PhobosLand_Poor>
+  <PhobosLand_Meagre>meagre</PhobosLand_Meagre>
+  <PhobosLand_Fair>fair</PhobosLand_Fair>
+  <PhobosLand_Good>good</PhobosLand_Good>
+  <PhobosLand_Rich>rich</PhobosLand_Rich>
   <PhobosFramework_SettingBeatenRaidsWeaken>A beaten raid weakens the town it came from</PhobosFramework_SettingBeatenRaidsWeaken>
   <PhobosFramework_SettingBeatenRaidsWeakenDesc>On (the default): raiders downed, killed or taken prisoner are a loss for the town their raid came from, which its pane on the world map shows. If you attack or visit that town soon after, it has fewer defenders, never fewer than {PERCENT}% of its usual. With D'thorga Radio Framework, raiders its missiles shoot down on the way in count too, the town's radio savings take a share, and its radio may be heard talking of the loss. A town is back at full strength {DAYS} days after its last loss. Only raids with a home town count. Changes at once.</PhobosFramework_SettingBeatenRaidsWeakenDesc>
   <PhobosFramework_SettingRainSoaksFields>Rain soaks open fields</PhobosFramework_SettingRainSoaksFields>

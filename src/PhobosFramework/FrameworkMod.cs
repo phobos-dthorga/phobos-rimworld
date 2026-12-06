@@ -93,6 +93,12 @@ public class FrameworkSettings : ModSettings
     /// <summary>A raid beaten back weakens the town it came from for a while: its pane says so, it has fewer defenders, and its radio savings take a share
     /// (WorldMap/TownLosses; docs/development/location-matters-lessons.md, LM3). On by default, the owner's go of 6 Dec 2026. Changes at once.</summary>
     public bool beatenRaidsWeaken = true;
+    /// <summary>Good land grows bigger towns and poor land smaller, in worlds made with it on (WorldMap/LandQuality; location-matters-lessons.md, LM7). On
+    /// by default: graded low, as in a new world nothing changes under the player. The owner's answer of 6 Dec 2026: new worlds only.</summary>
+    public bool landShapesTowns = true;
+    /// <summary>The same in a world already under way, where towns the player knows may grow or shrink (LM7). Off by default: the owner's answer of
+    /// 6 Dec 2026, "unless the player chooses otherwise in a setting", with a plain caution.</summary>
+    public bool landShapesRunningWorlds;
     /// <summary>What other factions send when asked can be shot down on the way (Skies/; the owner, 4 and 5 Dec 2026; docs/development/faction-dispatches.md, FD20). Off by default: graded
     /// high, as the help paid for and the lives of those who bring it can be lost.</summary>
     public bool helpersShotDown;
@@ -206,6 +212,8 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
         Scribe_Values.Look(ref rescueMechanics, "PhobosFramework_RescueMechanics", true);
         Scribe_Values.Look(ref beatenRaidsWeaken, "PhobosFramework_BeatenRaidsWeaken", true);
+        Scribe_Values.Look(ref landShapesTowns, "PhobosFramework_LandShapesTowns", true);
+        Scribe_Values.Look(ref landShapesRunningWorlds, "PhobosFramework_LandShapesRunningWorlds", false);
         Scribe_Values.Look(ref helpersShotDown, "PhobosFramework_HelpersShotDown", false);
         Scribe_Values.Look(ref friendlyFire, "PhobosFramework_FriendlyFire", false);
         Scribe_Values.Look(ref crashEnemies, "PhobosFramework_CrashEnemies", false);
@@ -237,7 +245,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.498.0";
+    public const string ModVersion = "0.499.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -371,6 +379,11 @@ public class FrameworkMod : SettingsBookMod
         const string weakened = "a raid beaten back weakens the town it came from";
         if (Settings.beatenRaidsWeaken) report.On(weakened);
         else report.Off(weakened, "setting");
+        const string land = "good land grows bigger towns in new worlds", landRunning = "and in worlds already under way";
+        if (Settings.landShapesTowns) report.On(land);
+        else report.Off(land, "setting");
+        if (Settings.landShapesTowns && Settings.landShapesRunningWorlds) report.On(landRunning);
+        else report.Off(landRunning, "setting");
         const string shotDown = "what other factions send can be shot down on the way", mistakes = "air defences sometimes fire at friends";
         if (Settings.helpersShotDown) report.On(shotDown);
         else report.Off(shotDown, "setting");
@@ -488,6 +501,14 @@ public class FrameworkMod : SettingsBookMod
         list.Check("PhobosFramework_SettingBeatenRaidsWeaken".Translate(), ref s.beatenRaidsWeaken, Defaults.beatenRaidsWeaken,
             "PhobosFramework_SettingBeatenRaidsWeakenDesc".Translate(((int)Rules.TownLossRule.RecoverDays).Named("DAYS"),
                 ((int)System.Math.Round(Rules.TownLossRule.LeastDefenderShare * 100)).Named("PERCENT")));
+        list.Check("PhobosFramework_SettingLandShapesTowns".Translate(), ref s.landShapesTowns, Defaults.landShapesTowns, "PhobosFramework_SettingLandShapesTownsDesc".Translate());
+        if (s.landShapesTowns)
+        {
+            list.Indent();
+            list.Check("PhobosFramework_SettingLandShapesRunningWorlds".Translate(), ref s.landShapesRunningWorlds, Defaults.landShapesRunningWorlds,
+                "PhobosFramework_SettingLandShapesRunningWorldsDesc".Translate());
+            list.Outdent();
+        }
 
         list.Section("PhobosFramework_SectionSkies".Translate());
         list.Check("PhobosFramework_SettingHelpersShotDown".Translate(), ref s.helpersShotDown, Defaults.helpersShotDown, "PhobosFramework_SettingHelpersShotDownDesc".Translate());

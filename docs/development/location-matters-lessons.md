@@ -2,8 +2,8 @@
 
 **Status (6 Dec 2026):** **LM1, LM2 and LM11 are built** (D'thorga Framework 0.476.0, Radio Framework 0.232.0; test rows 1943 to 1945),
 **LM3 with fewer defenders** (Framework 0.477.0, Radio Framework 0.233.0; rows 1948 to 1950), and **LM4 and LM5** (Framework 0.498.0,
-Radio Framework 0.253.0; rows 1989 to 1991), each on the owner's "Go with your leans". Not tested in game. LM6 and LM7 are not built, each
-waiting for the owner's word; LM8 to LM10 are set aside. The owner's answers
+Radio Framework 0.253.0; rows 1989 to 1991), and **LM6 and LM7** (Framework 0.499.0; rows 1995 to 1998), each on the owner's "Go with your
+leans". Not tested in game. LM8 to LM10 are set aside. The owner's answers
 are in [The owner's answers](#the-owners-answers).
 
 **Read this first:**
@@ -86,8 +86,18 @@ budget (directly, as overheard raiders are; relays do not carry it yet) and some
 blurred as a radar count is; on a marginal one only that fighters did not come back. A message and a log line, once for each loss; news
 nobody heard in time is never told. Mail news from a town names its nearest weakened neighbour within 45 tiles, and how long it will take
 to recover. The "people on watch" are the radio watch's listeners; news between towns is the mail line | **Lets** a watch at the radio find the window. **Stops** nothing. **Changes** listening from nice-to-have into a reason to keep someone at the set | C#, XML |
-| **LM6** | **Who can reach you.** Select one of your colonies on the world map: our world-map tab lists hostile towns near enough to raid it, with their size and any recent losses, nearest first. A ring is drawn only while the colony is selected [A: reach = the same figure LM1 uses] | **Lets** the player see the neighbourhood at a glance. **Stops** nothing. **Changes** settling and moving decisions, gravship landings included | C# |
-| **LM7** | **Land quality for every tile**, a Framework service built from what we already read (`BiomeGround`, `WorldSeasons`, rivers, coast, caves, pollution). It feeds **drawn** town sizes (good land, bigger towns) where no mod gives the town a plan. **Sizes in a running world would change**, so this is a choice for the owner (see the decision card) | **Lets** the world map look like it makes sense. **Stops** nothing. **Changes** which towns are worth trading with or fearing | C#, XML |
+| **LM6** | **Who can reach you.** Select one of your colonies on the world map: our world-map tab lists hostile towns near enough to raid it, with their size and any recent losses, nearest first. A ring is drawn only while the colony is selected [A: reach = the same figure LM1 uses]. **As built (Framework 0.499.0):** a "Who may raid" tab on each of the player's colonies, not
+the world-map bottom tab. LM1 has no reach limit, so there is no ring [A, changed from the row]: the list ranks every hostile town by LM1's
+own weight (people over distance), most likely first, up to 12, and gives each its share of its own faction's raids on this colony, its
+kind and people, distance and direction, and losses still felt (LM3). While the tab is open a line in the faction's colour runs to each,
+fainter for a smaller share; a click on a town moves the view to it | **Lets** the player see the neighbourhood at a glance. **Stops** nothing. **Changes** settling and moving decisions, gravship landings included | C# |
+| **LM7** | **Land quality for every tile**, a Framework service built from what we already read (`BiomeGround`, `WorldSeasons`, rivers, coast, caves, pollution). It feeds **drawn** town sizes (good land, bigger towns) where no mod gives the town a plan. **Sizes in a running world would change**, so this is a choice for the owner (see the decision card). **As built (Framework 0.499.0):** `LandQualityRule` scores a tile 0 to 100 [A, all figures]: growing season 35
+points, rain 20, warmth 10, the biome's plants 10, a river 10, a coast 5, a road 5, low hills 3, caves 2, less up to 30 for pollution. It
+does not read `BiomeGround` or `WorldSeasons` after all: the tile's own figures say more. On the best land the biggest kind of town is
+three times as likely, and the smallest a third as likely; the worst land the reverse; people up to a fifth more or fewer. A town's kind
+named by another mod's plan keeps its size. Orbit and space have no land, and their towns are drawn as before (lesson 4). The owner's
+answer as two settings: "Land shapes town sizes" (on) for worlds started with it, saved with the world; "Also in worlds already under
+way" (off), whose description says plainly that towns may grow or shrink. A town's pane says its land in five words, poor to rich | **Lets** the world map look like it makes sense. **Stops** nothing. **Changes** which towns are worth trading with or fearing | C#, XML |
 | **LM8** | **Raid size held to the home town's strength.** The mod's core idea. **Set aside [A]**: it overrides the storyteller's points, which Combat Extended, Fortified and RimPacts also change in the owner's list, and it makes the first raids next to a big town large. Revived only if the owner wants it; then off by default (risk high) | Would **let** remote colonies be quiet, and **stop** big raids from small towns | C# |
 | **LM9** | **Threats more or less often, by how many enemies are near.** **Set aside [A]**: it replaces the storyteller's own choices, and the shared rule is never to design for one storyteller. The mod's version is also what clashes with our raid warnings | — | — |
 | **LM10** | **More to trade at big towns.** **Set aside [A]**: RimPacts already tops up and specialises town stock in the owner's game (two postfixes on the same method), and radio trade sees whatever it does | — | — |
@@ -131,8 +141,8 @@ The radio's rule: what it touches, how often, and what makes it run again.
 | LM2 | Nothing new: the bearing is worked out once when the raid is held, as now |
 | LM3, LM4 | One small record per town that lost fighters, read when its card opens; recovery worked out from the time, never ticked |
 | LM5 | As built: once a game hour, from the town radios' own hour, one pass over the towns still weakened (most often none); for one not yet told and inside its two days, one link budget for each of the colony's stations against its radio, until heard. The mail line: one pass over that short list when an answer comes |
-| LM6 | **Only while a colony is selected**, and kept until the towns change. The mod draws its level numbers on every frame, and one comment reports stutter; ours draws nothing when nothing is selected |
-| LM7 | Once per tile when first asked, cached like town kinds; nothing saved |
+| LM6 | As built: nothing unless the tab is open; then one pass over the world's settlements for that colony, kept for the game hour or until the number of settlements changes, and a dozen lines while it shows. Before building: **only while a colony is selected**, and kept until the towns change. The mod draws its level numbers on every frame, and one comment reports stutter; ours draws nothing when nothing is selected |
+| LM7 | Once per tile when first asked, cached like town kinds; nothing saved but one flag for the world. As built: a town's kind is worked out again only when the setting's answer changes |
 | LM11 | Three fields saved and put back, on raids already being looked at |
 
 ## Lessons: what not to copy
