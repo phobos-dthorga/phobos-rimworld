@@ -956,6 +956,9 @@ public sealed class RadioNet : MapComponent
         float tuned = station.Tuned ? RadioRulesDef.Current.tuneGainDb : 0f;
         var ends = new List<RadioEndpoint> { RadioEndpoint.BuiltIn(station.parent, station.parent.Position, station) };
         ends[0].TunedDb = tuned;
+        // Radio 0.248.0 (JAM8): where its nets sit, worked out once for all its ends.
+        var place = BandPlaces.Of(station);
+        ends[0].Place = place;
         var port = station.parent.TryGetComp<CompFeedlinePort>();
         if (port?.PipeNet == null) return ends;
         foreach (var antenna in FeedlineService.AntennasOn(port))
@@ -965,6 +968,7 @@ public sealed class RadioNet : MapComponent
             if (path == null) continue;
             var end = RadioEndpoint.ViaAntenna(station, antenna, path);
             end.TunedDb = tuned;
+            end.Place = place;
             if (end.Bands.Count > 0) ends.Add(end);
         }
         RadioDiversity.Fit(station, ends);

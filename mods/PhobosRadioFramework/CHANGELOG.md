@@ -62,6 +62,46 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.248.0] - 2026-12-06 - Draft
+
+Slice 18 of the 6 Dec 2026 round, on the owner's go ("spot jammer as an upgrade"). Not yet tested in game (row 1980). No setting is new.
+Needs D'thorga Framework 0.497.1.
+
+### Added
+
+- **A spot exciter for the band jammers** (an upgrade, fitted under Construction): with it, a band jammer can put all of its noise into
+  one narrow slice of a single band, from one channel wide to 4 MHz, set at the jamming console. The narrower the slice, the further it
+  drowns the radios whose channels sit in it; those elsewhere in the band are barely touched. Nothing new is drawn on the jammer: the
+  exciter sits inside its cabinet. On the console, S switches the selected jammer to a spot on the band shown and back, Shift with the
+  arrows moves and widens it, and buttons do the same for the mouse.
+- **Every station's channels have a place in their band**, at one of 16 places, chosen at first for each station; **Place in band** on a
+  station moves them, listing the frequency each place gives. Channels still decide only how many radios a station serves. The console
+  draws every station, town and pirate station at its place, and a spot jammer as a slice of its band.
+- **Pirate and propaganda stations broadcast on a band of their own**: the 2 m band when their town is within 6 tiles, else 80 m or 40 m,
+  picked by their faction, at a place of their own. A colonist is spared a broadcast only by jamming at its band and place, and the
+  console shows the stations as red peaks, bright in their evening hours.
+
+### Changed
+
+- **Band jammers now state their bands from edge to edge**, where they stated a narrow mark at each band's centre; what they jam is
+  unchanged. For modders: a jammer's frequency range narrower than the band it lies in is now a slice of that band (RadioJamming.SlicesIn),
+  not the whole band.
+- **An allied town is drowned by a spot only where the spot sits on its radios** (each town's radios have a place too).
+
+### Fixed
+
+- **The allies' check measures within one layer of the world**, so a jammer in orbit no longer raises tile errors.
+
+### For modders
+
+- NoiseService.JammingDbm, JammedCalls.Jammed and Jammers.FloorRaiseDb take a band place (BandPlace, Physics; unknown by default: the
+  average over the band). RadioEndpoint.Place carries a station's. The slice sums are SpotJamming (Physics), with tests.
+
+### Save compatibility
+
+- Safe to add to a running game. A station keeps its place once moved (PhobosRadio_NetPlace), and a jammer its spot (PhobosJammerSpot,
+  PhobosJammerSpotBand, PhobosJammerSpotStep, PhobosJammerSpotWidth).
+
 ## [0.247.2] - 2026-12-06 - Draft
 
 A fault found in the owner's log of 6 Dec 2026. Not yet tested in game (row 1979). No setting is new.

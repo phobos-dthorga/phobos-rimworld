@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using Phobos.Framework.Emitters;
 using Phobos.Framework.Persistence;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -97,14 +98,15 @@ public static class Jammers
         {
             CompJammer jammer = all[i];
             if (jammer.parent.Map != map || !jammer.Live) continue;
-            string kind = jammer.Props.picksBands ? "band" : "barrage";
+            string kind = jammer.Spot ? "spot" : jammer.Props.picksBands ? "band" : "barrage";
             if (Seen.Wants("radio.jammer-building", jammer.parent, kind))
                 Seen.Note("radio.jammer-building", jammer.parent, jammer.Props.radiatedWatts.ToString("0") + " W over " + SpanText(jammer), kind);
             yield return Emitter.Jammer(jammer.parent.TrueCenter(), 0f, jammer.parent.Faction, jammer.parent, jammer.Props.radiatedWatts, jammer.Mhz);
         }
     }
 
-    /// <summary>The frequencies a set of bands covers, one narrow range at each band's centre, kept per set so the radio's own cache holds.</summary>
+    /// <summary>The frequencies a set of bands covers, each band from edge to edge (since Radio 0.248.0: a narrow range now means a spot's slice),
+    /// kept per set so the radio's own cache holds.</summary>
     internal static IReadOnlyList<FloatRange> RangesFor(IReadOnlyList<BandDef> picked)
     {
         long mask = 0;
@@ -114,16 +116,102 @@ public static class Jammers
         if (rangesByBands.TryGetValue(mask, out var ranges)) return ranges;
         var made = new List<FloatRange>();
         for (int i = 0; i < known.Count && i < 63; i++)
-            if ((mask & (1L << i)) != 0) made.Add(new FloatRange(known[i].centreMHz - 0.001f, known[i].centreMHz + 0.001f));
+            if ((mask & (1L << i)) != 0) made.Add(new FloatRange(known[i].lowMHz, known[i].highMHz));
         rangesByBands[mask] = made;
         return made;
     }
 
-    /// <summary>The bands a jammer covers: its picked ones, or every band for a barrage jammer.</summary>
-    public static IReadOnlyList<BandDef> Covered(CompJammer jammer) => jammer.Props.picksBands ? jammer.Bands : AllBands;
+    /// <summary>The bands a jammer covers: a spot's one band, its picked ones, or every band for a barrage jammer.</summary>
+    public static IReadOnlyList<BandDef> Covered(CompJammer jammer) => jammer.Props.picksBands ? jammer.CoveredBands : AllBands;
 
-    /// <summary>The width a jammer spreads its watts over, in Hz, as the radio's snapshot works it out.</summary>
-    public static double SpanHz(CompJammer jammer) => NoiseService.SpanOf(RadioJamming.BandsIn(jammer.Mhz));
+    /// <summary>The width a jammer spreads its watts over, in Hz, as the radio's snapshot works it out (a spot's slice included).</summary>
+    public static double SpanHz(CompJammer jammer) => NoiseService.SpanOfRanges(jammer.Mhz);
+
+    // ---- The spot (Radio 0.248.0; slice 18 of the 6 Dec 2026 round, JAM3) ----
+
+    static readonly Dictionary<(BandDef, int, int), IReadOnlyList<FloatRange>> slices = new();
+
+    /// <summary>How wide a spot of this width index is on this band, in Hz: one channel for the rules' 0, never wider than the band.</summary>
+    public static double SpotWidthHz(BandDef band, int width)
+    {
+        List<float> widths = RadioRulesDef.Current.spotWidthsHz;
+        float hz = widths.Count == 0 ? 0f : widths[Mathf.Clamp(width, 0, widths.Count - 1)];
+        double wanted = hz <= 0f ? band.ChannelWidthHz : hz;
+        return System.Math.Min(wanted, (band.highMHz - band.lowMHz) * 1e6);
+    }
+
+    /// <summary>A spot's slice as the emitter list wants it, kept per band, place and width so the radio's own table of slices holds.</summary>
+    internal static IReadOnlyList<FloatRange> SliceRanges(BandDef band, int step, int width)
+    {
+        if (slices.TryGetValue((band, step, width), out var known)) return known;
+        (double low, double high) = SpotJamming.SliceAt(band.lowMHz, band.highMHz, BandPlace.FractionOf(step, BandPlaces.Count), SpotWidthHz(band, width));
+        IReadOnlyList<FloatRange> made = new List<FloatRange> { new((float)low, (float)high) };
+        slices[(band, step, width)] = made;
+        return made;
+    }
+
+    /// <summary>A spot's slice in MHz, for the console and the inspect pane.</summary>
+    public static (double Low, double High) SliceOf(CompJammer jammer) => jammer.SpotBand is not { } band ? (0, 0)
+        : SpotJamming.SliceAt(band.lowMHz, band.highMHz, BandPlace.FractionOf(jammer.SpotStep, BandPlaces.Count), SpotWidthHz(band, jammer.SpotWidth));
+
+    /// <summary>Whether a spot jammer's slice covers any of a net at this place on this band (its spill alone drowns nobody).</summary>
+    public static bool SpotReaches(CompJammer jammer, BandDef band, in BandPlace place)
+    {
+        if (!jammer.Spot || jammer.SpotBand != band) return false;
+        (double low, double high) = SliceOf(jammer);
+        return SpotJamming.Covered(band.lowMHz, band.highMHz, low, high, place, band.ChannelWidthHz, band.ChannelWidthHz) > 0.0;
+    }
+
+    /// <summary>Switches a band jammer to a spot on this band, or back to its bands. Null when done; the reason when refused.</summary>
+    public static string? ToggleSpot(CompJammer jammer, BandDef band)
+    {
+        if (!jammer.Props.picksBands) return "PhobosJammer_CoversAll".Translate().Resolve();
+        if (jammer.Spot)
+        {
+            jammer.SetSpot(false, jammer.SpotBand, jammer.SpotStep, jammer.SpotWidth);
+            return null;
+        }
+        if (!jammer.SpotFitted) return "PhobosJammer_SpotNeedsExciter".Translate().Resolve();
+        jammer.SetSpot(true, band, jammer.SpotStep, jammer.SpotWidth);
+        NoteSpot(jammer);
+        return null;
+    }
+
+    /// <summary>Moves a spot along its band by places. Null when done; the reason when refused.</summary>
+    public static string? MoveSpot(CompJammer jammer, int by)
+    {
+        if (!jammer.Spot) return "PhobosJammer_NoSpot".Translate().Resolve();
+        jammer.SetSpot(true, jammer.SpotBand, Mathf.Clamp(jammer.SpotStep + by, 0, BandPlaces.Count - 1), jammer.SpotWidth);
+        NoteSpot(jammer);
+        return null;
+    }
+
+    /// <summary>Widens or narrows a spot by a step of the rules' widths. Null when done; the reason when refused.</summary>
+    public static string? WidenSpot(CompJammer jammer, int by)
+    {
+        if (!jammer.Spot) return "PhobosJammer_NoSpot".Translate().Resolve();
+        int most = Mathf.Max(0, RadioRulesDef.Current.spotWidthsHz.Count - 1);
+        jammer.SetSpot(true, jammer.SpotBand, jammer.SpotStep, Mathf.Clamp(jammer.SpotWidth + by, 0, most));
+        NoteSpot(jammer);
+        return null;
+    }
+
+    /// <summary>Seen in play: a spot set or moved, with its band, edges and width. Only on the player's press.</summary>
+    static void NoteSpot(CompJammer jammer)
+    {
+        (double low, double high) = SliceOf(jammer);
+        if (Seen.Wants("radio.jammer-spot", jammer.parent))
+            Seen.Note("radio.jammer-spot", jammer.parent, jammer.SpotBand!.ShortLabel + " " + BandPlaces.FrequencyText(low) + " to " + BandPlaces.FrequencyText(high), null,
+            new[] { new KeyValuePair<string, double>("widthKHz", (high - low) * 1000.0) });
+    }
+
+    /// <summary>A spot as players read it: its band and its edges.</summary>
+    public static string SpotText(CompJammer jammer)
+    {
+        (double low, double high) = SliceOf(jammer);
+        return "PhobosJammer_SpotCovers".Translate(jammer.SpotBand!.ShortLabel.Named("BAND"), BandPlaces.FrequencyText(low).Named("FROM"),
+            BandPlaces.FrequencyText(high).Named("TO")).Resolve();
+    }
 
     /// <summary>How dense its noise is, from 0 (a thin barrage) to 1 (all of a heavy jammer in one narrow band): power per hertz on a scale from
     /// -60 to -30 dBW a hertz [authored, for the console's brightness only].</summary>
@@ -182,7 +270,7 @@ public static class Jammers
     internal static string InspectText(CompJammer jammer)
     {
         var text = new StringBuilder();
-        text.Append(jammer.Props.picksBands
+        text.Append(jammer.Spot ? SpotText(jammer) : jammer.Props.picksBands
             ? jammer.Bands.Count == 0 ? "PhobosJammer_NoBands".Translate().Resolve() : "PhobosJammer_Covers".Translate(BandNames(jammer.Bands).Named("BANDS")).Resolve()
             : "PhobosJammer_CoversEverything".Translate().Resolve());
         text.Append('\n');
@@ -204,14 +292,14 @@ public static class Jammers
     /// How far the jamming here raises the noise a receiver on this band hears, in dB, against its floor without it: the same sums the radio's
     /// link budget makes (its noise snapshot; one channel's width; the call-out receiver's noise figure). 0 when no jammer reaches it.
     /// </summary>
-    public static double FloorRaiseDb(Map map, IntVec3 cell, BandDef band)
+    public static double FloorRaiseDb(Map map, IntVec3 cell, BandDef band, in BandPlace place = default)
     {
         if (!RadioMod.Settings.jammingReachesRadios) return 0.0;
         NoiseService noise = RadioNet.For(map).Noise;
         if (noise.JammerCount == 0) return 0.0;
         float metresPerCell = RadioMod.Settings.metresPerCell;
         double bandwidth = band.channelWidthHz > 0f ? band.channelWidthHz : 12500.0;
-        double jamming = noise.JammingDbm(cell, metresPerCell, bandwidth, band);
+        double jamming = noise.JammingDbm(cell, metresPerCell, bandwidth, band, place);
         if (double.IsNegativeInfinity(jamming)) return 0.0;
         double floor = NoiseFloor.TotalDbm(bandwidth, RadioRulesDef.Current.callOutNoiseFigureDb, noise.LocalNoiseDbm(cell, metresPerCell));
         return NoiseFloor.WithJammingDbm(floor, jamming) - floor;
@@ -317,7 +405,7 @@ public sealed class GameComponent_PhobosJammedAllies : GameComponent
             List<BandDef>? talks = null;
             foreach (CompJammer jammer in sending)
             {
-                float tiles = Find.WorldGrid.ApproxDistanceInTiles(jammer.parent.Map.Tile, town.Tile);
+                float tiles = WorldPlaces.TilesApart(jammer.parent.Map.Tile, town.Tile);
                 if (tiles > reach) continue;
                 talks ??= SettlementRadios.EndOf(town)?.End.Bands.ToList() ?? new List<BandDef>();
                 foreach (BandDef band in Jammers.Covered(jammer))
@@ -325,6 +413,8 @@ public sealed class GameComponent_PhobosJammedAllies : GameComponent
                     if (!talks.Contains(band)) continue;
                     float most = band.path == BandPath.Hf ? rules.jammerAlliesHfTiles : rules.jammerAlliesNearTiles;
                     if (tiles > most) continue;
+                    // Radio 0.248.0 (JAM8): a spot drowns the town only where its slice sits on the town's radios.
+                    if (jammer.Spot && !Jammers.SpotReaches(jammer, band, BandPlaces.OfTown(town))) continue;
                     hit ??= new List<BandDef>();
                     if (!hit.Contains(band)) hit.Add(band);
                 }

@@ -229,6 +229,14 @@ Your own things, places you have a map on and quest sites always show.
   **Keys**: left and right pick a band, up and down a jammer, **Space** jams or frees the band, **Enter** sends or stands by.
 - **Allies take offence.** A friendly or neutral town whose radios you drown (its nearby radios within about a tile, its shortwave much
   further) is warned of after 6 hours; then its faction thinks less of you, a point every 6 hours, never below zero.
+- **A spot, with the spot exciter.** Fit a band jammer with the **spot exciter** (its Upgrades button). At the console press **S** to put
+  all its noise into one narrow slice of the band shown; **Shift with left or right** moves it, **Shift with up or down** widens or
+  narrows it (or use the buttons under the jammer). A slice one channel wide drowns radios much further away than the whole band would,
+  but only those whose channels sit in it.
+- **Every station's channels have a place in their band.** **Place in band** on a station moves them: away from an enemy's spot, or
+  away from your own, so the colony keeps talking on the band you jam. The console draws each at its place.
+- **Pirate stations have a band of their own** (with Ideology): the 2 m band when their town is near, otherwise 80 m or 40 m. The console
+  shows them as red peaks, bright in their evening hours. To spare your colonists, jam where the peak is.
 
 Setting: **Allies resent our jamming**, on.
 

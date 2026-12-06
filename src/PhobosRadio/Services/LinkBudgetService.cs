@@ -143,6 +143,8 @@ public static class LinkBudgetService
 
         LinkEvaluation? best = null;
         var crossings = ObstructionService.Walk(map, a.Cell, a.AntennaHeightMetres, b.Cell, b.AntennaHeightMetres, rules);
+        // Radio 0.248.0 (JAM8): the link is on the station's nets, wherever they sit.
+        var place = b.Place.Known ? b.Place : a.Place;
         foreach (var band in a.Bands)
         {
             if (!b.Bands.Contains(band)) continue;
@@ -157,8 +159,8 @@ public static class LinkBudgetService
             var pathLoss = PathLossDb(distanceMetres, band);
             var obstruction = crossings.LossDb(band);
             // Radio 0.45.0 (EW1): jamming on this band, through each receiver's own antenna and cable.
-            var jamAtA = JammingAtInputDbm(noise.JammingDbm(a.Cell, metresPerCell, mode.bandwidthHz, band), sideA);
-            var jamAtB = JammingAtInputDbm(noise.JammingDbm(b.Cell, metresPerCell, mode.bandwidthHz, band), sideB);
+            var jamAtA = JammingAtInputDbm(noise.JammingDbm(a.Cell, metresPerCell, mode.bandwidthHz, band, place), sideA);
+            var jamAtB = JammingAtInputDbm(noise.JammingDbm(b.Cell, metresPerCell, mode.bandwidthHz, band, place), sideB);
             var forward = new LinkDirection(Inputs(sideA, sideB, pathLoss, obstruction, NoiseFloor.WithJammingDbm(floorAtB, jamAtB), mode));
             var reverse = new LinkDirection(Inputs(sideB, sideA, pathLoss, obstruction, NoiseFloor.WithJammingDbm(floorAtA, jamAtA), mode));
             var budget = new LinkBudget(forward, reverse, bands);
@@ -287,8 +289,10 @@ public static class LinkBudgetService
                 Seen.Note("radio.yagi-gain", beam.parent, band.label, null, new[] { new System.Collections.Generic.KeyValuePair<string, double>("gainDbi",
                     a.Beam != null ? sideA.AntennaGainDbi : sideB.AntennaGainDbi) });
             // Jamming comes along the ground, so it is heard by an antenna's gain there, before its gain toward the sky is taken.
-            var jamAtA = WorldEndJammingDbm(a, tileA, band, mode.bandwidthHz, sideA);
-            var jamAtB = WorldEndJammingDbm(b, tileB, band, mode.bandwidthHz, sideB);
+            // Radio 0.248.0 (JAM8): on whichever end's nets sit somewhere known.
+            var worldPlace = a.Place.Known ? a.Place : b.Place;
+            var jamAtA = WorldEndJammingDbm(a, tileA, band, mode.bandwidthHz, sideA, worldPlace);
+            var jamAtB = WorldEndJammingDbm(b, tileB, band, mode.bandwidthHz, sideB, worldPlace);
             // Radio 0.155.0 (SG1): between the ground and orbit, antennas hear by height, round waves or straight, and the quiet sky.
             double figureA = a.NoiseFigureOn(band), figureB = b.NoiseFigureOn(band);
             if (space)
@@ -486,13 +490,14 @@ public static class LinkBudgetService
     /// already holds nothing while the setting is off); any end hears a jammer flying over its tile, at the jammer's height above it. Cheap
     /// when nothing jams: the snapshot says so at once, and the jammers overhead are an empty list read at most every few seconds.
     /// </summary>
-    internal static double WorldEndJammingDbm(RadioEndpoint end, RimWorld.Planet.PlanetTile? tile, BandDef band, double bandwidthHz, in EndSide side)
+    internal static double WorldEndJammingDbm(RadioEndpoint end, RimWorld.Planet.PlanetTile? tile, BandDef band, double bandwidthHz, in EndSide side,
+        in BandPlace place = default)
     {
         if (!RadioMod.Settings.jammingReachesRadios || band.Microwave) return double.NegativeInfinity;
         double milliwatts = 0;
         var map = end.Thing.MapHeld;
         if (map != null && RadioJamming.Any && RadioNet.For(map) is { } net && net.Noise.JammerCount > 0)
-            milliwatts += Decibels.ToMilliwatts(net.Noise.JammingDbm(end.Cell, RadioMod.Settings.metresPerCell, bandwidthHz, band));
+            milliwatts += Decibels.ToMilliwatts(net.Noise.JammingDbm(end.Cell, RadioMod.Settings.metresPerCell, bandwidthHz, band, place));
         var at = tile ?? map?.Tile;
         if (at is { } overTile)
         {
@@ -502,7 +507,8 @@ public static class LinkBudgetService
             {
                 IReadOnlyList<BandDef>? covered = RadioJamming.BandsIn(jammer.mhz);
                 if (covered != null && !covered.Contains(band)) continue;
-                var span = NoiseService.SpanOf(covered);
+                // Radio 0.248.0: whole bands and slices together, as the map's snapshot spreads them (no jammer overhead has slices yet).
+                var span = NoiseService.SpanOfRanges(jammer.mhz);
                 if (span <= 0) continue;
                 milliwatts += Decibels.ToMilliwatts(Jamming.AtAntennaDbm(Decibels.FromWatts(jammer.watts), span, bandwidthHz,
                     System.Math.Max(1.0, jammer.heightMetres), band.centreMHz));

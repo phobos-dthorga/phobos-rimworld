@@ -373,7 +373,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
                 var noiseAtCell = localAtCell.HeardDbm(slopes, combo.Band.centreMHz, NoiseFloor.ToInputDb(combo.Kind.AntennaGainDbi, 0),
                     new NoiseCuts(WhistlesDb: combo.Kind.WhistleCutDb));
                 combo.FloorAtCellDbm = NoiseFloor.WithJammingDbm(NoiseFloor.TotalDbm(combo.Kind.Mode.bandwidthHz, combo.Kind.NoiseFigureDb, noiseAtCell),
-                    LinkBudgetService.JammingAtInputDbm(noise.JammingDbm(cell, metresPerCell, combo.Kind.Mode.bandwidthHz, combo.Band), combo.HandSide));
+                    LinkBudgetService.JammingAtInputDbm(noise.JammingDbm(cell, metresPerCell, combo.Kind.Mode.bandwidthHz, combo.Band, end.Place), combo.HandSide));
                 var open = Margin(combo, 0);
                 if (open > bestOpen) bestOpen = open;
             }
@@ -422,7 +422,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
         foreach (var endpoint in RadioNet.StationEndpoints(station, metresPerCell))
         {
             if (thing != station.parent && endpoint.Cell != thing.Position) continue;
-            var end = new End(endpoint.Cell, endpoint.AntennaHeightMetres);
+            var end = new End(endpoint.Cell, endpoint.AntennaHeightMetres) { Place = endpoint.Place };
             var localAtEnd = noise.LocalNoiseAt(endpoint.Cell, metresPerCell);
             foreach (var kind in Kinds())
             {
@@ -435,7 +435,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
                         // Radio 0.45.0 (EW1): jamming at the station's antenna on this band, through its gain and cable.
                         floorAtStationDbm: NoiseFloor.WithJammingDbm(NoiseFloor.TotalDbm(kind.Mode.bandwidthHz, endpoint.NoiseFigureOn(band),
                                 endpoint.HeardNoiseDbm(localAtEnd, band, endpoint.Side(band))),
-                            LinkBudgetService.JammingAtInputDbm(noise.JammingDbm(endpoint.Cell, metresPerCell, kind.Mode.bandwidthHz, band), endpoint.Side(band)))));
+                            LinkBudgetService.JammingAtInputDbm(noise.JammingDbm(endpoint.Cell, metresPerCell, kind.Mode.bandwidthHz, band, endpoint.Place), endpoint.Side(band)))));
                     picture.LeastBandFactor = first ? band.obstructionFactor : Mathf.Min(picture.LeastBandFactor, band.obstructionFactor);
                     first = false;
                 }
@@ -550,6 +550,8 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
         public readonly IntVec3 Cell;
         public readonly float HeightMetres;
         public readonly List<Combo> Combos = new();
+        /// <summary>Radio 0.248.0 (JAM8): where the station's nets sit in their bands.</summary>
+        public Physics.BandPlace Place;
 
         public End(IntVec3 cell, float heightMetres)
         {

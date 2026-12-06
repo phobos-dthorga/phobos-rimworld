@@ -31,7 +31,7 @@
   <PhobosJammer_AlliesWarned>Our jamming has drowned the radios of {TOWN} ({FACTION}) for hours. If it goes on, {FACTION} will think less of us.</PhobosJammer_AlliesWarned>
   <PhobosJammer_ConsoleTitle>Jamming console</PhobosJammer_ConsoleTitle>
   <PhobosJammer_FallLabel>{BAND}, {LOW} to {HIGH} MHz: newest at the top</PhobosJammer_FallLabel>
-  <PhobosJammer_Keys>Keys: left and right pick a band, up and down a jammer, Space jams or frees the band, Enter switches the jammer to send or standby.</PhobosJammer_Keys>
+  <PhobosJammer_Keys>Keys: left and right pick a band, up and down a jammer, Space jams or frees the band, Enter switches the jammer to send or standby, S jams a spot of the band, Shift with the arrows moves and widens the spot.</PhobosJammer_Keys>
   <PhobosJammer_Jammers>Jammers</PhobosJammer_Jammers>
   <PhobosJammer_NoJammers>No jammer on this map yet.</PhobosJammer_NoJammers>
   <PhobosJammer_PillResting>resting</PhobosJammer_PillResting>
@@ -57,4 +57,23 @@
   <PhobosJammer_PillOffended>offended, {HOURS} h</PhobosJammer_PillOffended>
   <PhobosJammer_AlliedTownTip>A friendly or neutral town whose radios our jamming drowns. After {WARN} hours we are told, then its faction thinks less of us every {EVERY} hours it goes on.</PhobosJammer_AlliedTownTip>
   <PhobosJammer_AlliedTownTipOff>A friendly or neutral town whose radios our jamming drowns. They take no offence.</PhobosJammer_AlliedTownTipOff>
+
+  <!-- Places in a band and the spot jammer (Radio 0.248.0; slice 18 of the 6 Dec 2026 round). -->
+  <PhobosJammer_SpotNeedsExciter>This jammer needs a spot exciter fitted (an upgrade) to jam a spot.</PhobosJammer_SpotNeedsExciter>
+  <PhobosJammer_NoSpot>This jammer is not jamming a spot. Switch it to one first.</PhobosJammer_NoSpot>
+  <PhobosJammer_SpotCovers>Jams a spot of {BAND}: {FROM} to {TO}</PhobosJammer_SpotCovers>
+  <PhobosJammer_SpotOn>Spot {BAND}</PhobosJammer_SpotOn>
+  <PhobosJammer_SpotOff>Back to bands</PhobosJammer_SpotOff>
+  <PhobosJammer_SpotLower>&lt;</PhobosJammer_SpotLower>
+  <PhobosJammer_SpotHigher>&gt;</PhobosJammer_SpotHigher>
+  <PhobosJammer_SpotNarrower>-</PhobosJammer_SpotNarrower>
+  <PhobosJammer_SpotWider>+</PhobosJammer_SpotWider>
+  <PhobosJammer_SpotLowerTip>Move the spot lower in its band.</PhobosJammer_SpotLowerTip>
+  <PhobosJammer_SpotHigherTip>Move the spot higher in its band.</PhobosJammer_SpotHigherTip>
+  <PhobosJammer_SpotNarrowerTip>Narrow the spot: its noise grows denser and reaches further, over fewer channels.</PhobosJammer_SpotNarrowerTip>
+  <PhobosJammer_SpotWiderTip>Widen the spot: it covers more channels, each with thinner noise.</PhobosJammer_SpotWiderTip>
+  <PhobosRadioPlace_Button>Place in band</PhobosRadioPlace_Button>
+  <PhobosRadioPlace_ButtonDesc>Where this station's channels sit in their bands: now at {WHERE}. A jammer covering only a narrow spot of a band drowns the stations whose channels sit in it, and barely touches those elsewhere, so moving the station's channels away from an enemy's spot keeps the colony talking.</PhobosRadioPlace_ButtonDesc>
+  <PhobosRadioPlace_OptionNow>{WHERE} (now)</PhobosRadioPlace_OptionNow>
+  <PhobosRadioPlace_Moved>{STATION}'s channels moved to {WHERE}.</PhobosRadioPlace_Moved>
 </LanguageData>

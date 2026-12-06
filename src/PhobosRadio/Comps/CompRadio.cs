@@ -150,7 +150,12 @@ public class CompRadio : ThingComp
         // Radio 0.130.0 (RE10): until when a tune-up holds, and who did it.
         Scribe_Values.Look(ref tunedUntil, "PhobosRadio_TunedUntil", -1);
         Scribe_Values.Look(ref tunedBy, "PhobosRadio_TunedBy");
+        // Radio 0.248.0 (JAM8): where its nets sit in their bands, once the player moves them; -1 is the seeded place.
+        Scribe_Values.Look(ref netPlace, "PhobosRadio_NetPlace", -1);
     }
+
+    /// <summary>Radio 0.248.0 (JAM8): the place its nets sit at across their bands, set by <see cref="BandPlaces"/>; -1 for its seeded place.</summary>
+    public int netPlace = -1;
 
     /// <summary>Radio 0.130.0 (RE10): until when a colonist's tune-up holds (ticks), and their name.</summary>
     public int tunedUntil = -1;
@@ -278,6 +283,8 @@ public class CompRadio : ThingComp
         if (Props.isStation)
         {
             yield return SignalGizmo.ForStation(this, net);
+            // Radio 0.248.0 (JAM8): where its nets sit in their bands, so a spot jammer can miss them.
+            yield return BandPlaces.Button(this);
             // Radio 0.70.0: try a rare station on the air at once, from an HF station; since Radio 0.230.0 (MC1, MC15) first while it lasts, with its
             // time left, as the colonists' way to keep calling it is on the menus.
             if (RareStations.OnAir is { } rare && Bands.Any(b => b.path == BandPath.Hf))

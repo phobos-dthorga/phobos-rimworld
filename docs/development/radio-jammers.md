@@ -1,6 +1,6 @@
 # Radio jammers we build: from barrage to a chosen slice of a band (6 Dec 2026)
 
-**Status (6 Dec 2026):** **slice 14 is built** (JAM1, JAM2, JAM12's first form and the allies' setting; Radio 0.247.0, Framework 0.496.0, test row 1977, not yet tested in game; see [slice 14 as built](#slice-14-as-built-6-dec-2026)), with the owner's picks of its pictures. JAM3 to JAM11 are not built: each waits for the owner's word, in the order at the end.
+**Status (6 Dec 2026):** **slice 14 is built** (JAM1, JAM2, JAM12's first form and the allies' setting; Radio 0.247.0, Framework 0.496.0, test row 1977, not yet tested in game; see [slice 14 as built](#slice-14-as-built-6-dec-2026)), with the owner's picks of its pictures. **Slice 18 is built** (JAM3, JAM8, JAM9; Radio 0.248.0, test row 1980, not yet tested in game; see [slice 18 as built](#slice-18-as-built-6-dec-2026)), the spot jammer as an upgrade on the band jammers, by the owner's choice. JAM4 to JAM7 and JAM10 and JAM11 are not built: each waits for the owner's word, in the order at the end.
 
 The owner, 6 Dec 2026 [O]: **"So... pirate stations. What if we not only made our own jammers, but we made more higher-tech ones,
 possibly upraded ones at that, which could selectively jam particular frequencies? And we could make the UIs strikingly visual too, so
@@ -184,6 +184,71 @@ Radio 0.247.0 and Framework 0.496.0; test row 1977. Everything below is as built
 - **Cost**: as the record's "Cost" above. The list is kept, never searched for; the allies' check runs hourly and does nothing while no
   jammer of ours sends; the console costs nothing shut. **A `python scripts/perf.py` recording with several jammers on is owed** (ask the
   owner first).
+
+## Slice 18: the design before building (6 Dec 2026)
+
+The owner's go, 6 Dec 2026: "Go ahead with slice 18, spot jammer as an upgrade." Written before the code, as the radio's rule asks
+(performance first, the cost stated before building). Every figure [A] unless marked.
+
+- **A net's place (JAM8)**: each station's nets sit at one of 16 places across each of its bands [A], from low to high, seeded from the
+  station's number and saved with it once moved. One place serves all its bands, a labelled simplification: a real station would pick a
+  frequency in each. The net is as wide as its channels side by side (the station's channel count times its band's channel width).
+  **Channels stay capacity**: the place only says where in the band they sit. The player moves it on the station, from a button that
+  lists the places with the frequency each gives on the station's first band (keyboard: the menu's own keys).
+- **What a slice does to a receiver**: a jammer's power spread over its slice; a receiver on a net hears the share of its own bandwidth
+  that falls in the slice (the overlap of the net with the slice, as a fraction of the net, since a call may be on any of its channels),
+  and a spill outside it 40 dB below the slice's density [A] (a real exciter's skirts). A receiver whose net has no place known to us
+  (a town's radios, another mod's building calling out, a hand-held off every net) hears the average over the band: the slice's share
+  of the band. **A whole-band or barrage jammer is unchanged**: the slice rules touch only jammers whose range lies inside one band and is
+  narrower than it.
+- **The pirate's band and place (JAM9)**: a pirate or propaganda station broadcasts on VHF when its town is within 6 tiles of the home
+  [A], else on an HF band picked per faction from the 80 m and 40 m bands (evening bands, as it broadcasts in the evening) [A], at a place
+  seeded per faction. The check that spares a colonist reads its band and place, not the fixed 2 m band; the console shows it as a red peak
+  at its place, bright in its evening hours. A town's radios get a place seeded from the town, so a spot jammer over one town's place spares
+  the next town's radios too.
+- **The spot jammer (JAM3), an upgrade on the band jammers** (the owner's choice): "spot exciter", fitted to the heavy or light band
+  jammer under Construction. A tunable exciter and filters inside the cabinet, so **nothing new to draw** (the shared rule: gear inside a
+  case needs no picture). With it fitted, the jammer can switch to a spot: all its power in one slice of one band, from one channel wide to
+  a few MHz (seven widths [A]: one channel, 25 kHz, 100 kHz, 250 kHz, 1 MHz, 2 MHz, 4 MHz, never wider than the band), placed at any of the
+  16 places. On the console: S switches the selected jammer between its bands and a spot on the band shown; Shift with left or right
+  moves the spot; Shift with up or down widens or narrows it; buttons do the same for the mouse. Our own nets show as peaks at their
+  places, so the player sees what a slice spares.
+- **Cost**, stated before building:
+  - The noise snapshot (about once a second, only while a jammer is heard) works out a slice per jammer range from a table kept per list of
+    ranges, as the bands are now: nothing new per snapshot but the table's lookup.
+  - **Each receiver and jammer when a link is worked out: one overlap test** (a few additions and multiplications) only for a jammer with a
+    slice on that band; whole-band jammers cost what they did. A place is a small value carried by a station's end of a link, made when
+    the end is made (once a pass), never looked up per receiver.
+  - The pirate's band and place: worked out with the stations, once an hour in the broadcast hours, as now.
+  - The console: its peaks read each station's place twice a second, as it reads them now.
+  - Nothing new is saved but a station's place once the player moves it, and a jammer's spot (band, place, width).
+- **The four questions**: it lets the player put all of a jammer into one enemy's net and leave their own nets in the same band clear by
+  moving them apart; it stops a spot from touching a net it misses (a wrong place jams nothing), and a pirate on HF from a barrage tuned to
+  VHF; it changes jamming from "which bands" to "where in a band", and makes where the colony's nets sit worth a thought. **Outside it**:
+  the pirate stations (silenced only where the slice sits on them), allied towns (drowned only if the slice covers their place), and the
+  colony's own radios (spared when off the slice).
+- **Settings**: none new. Jamming reaching radios and the allies' resentment keep theirs.
+
+## Slice 18 as built (6 Dec 2026)
+
+Radio 0.248.0 (needs Framework 0.497.1); test row 1980. As the design above, untested in game. Where it differs or adds:
+
+- **Names**: a place in a band is `BandPlace` (Physics, game-free, beside `SpotJamming`, its sums and its tests) and the service is
+  `BandPlaces`, as the radio already had a `NetPlace` (the net roster's list a radio is in).
+- **A slice is told apart by its width**: a jammer's range narrower than the band it lies in is a slice of it
+  (`SpotJamming.IsSliceOf`, a thousandth of the band's slack for single-precision numbers); `RadioJamming.SlicesIn` keeps them per list
+  of ranges, as `BandsIn` keeps the bands, and `BandsIn` now passes slices over. So the band jammers state their bands from edge to edge,
+  where they gave a narrow mark at each centre, and the aircraft and vehicle jammers, all far wider than a band, are untouched.
+- **Which place a link uses**: the station end's (a hand-held is on its station's nets); a world link, whichever end has one; the coverage
+  picture, its station's; calls out by another mod's building and the console's floor line, none (the average over the band).
+- **The spot**: kept on the jammer (on or off, band, place, width), saved; it falls back to the jammer's bands if the exciter is taken off.
+  Its slice is kept per band, place and width, so the radio's table of slices holds. Only band jammers take the exciter.
+- **The console**: rows are taller for a second line of buttons (Spot or Back to bands, then lower, higher, narrower, wider, each with its
+  tip). Pirates are read with the drowned list, every two seconds.
+- **The allies' check**: a spot drowns a town only where its slice covers the town's place (its spill alone drowns nobody); it also measures
+  within one layer of the world now (a jammer in orbit raised tile errors, as Radio 0.247.2 fixed elsewhere).
+- **Cost**: as the design states. A recording with a spot jammer on is owed with the round's others (ask the owner first); the before is
+  `20261206-085321` ([performance savings](performance-savings.md)).
 
 ## An order of slices [A]
 

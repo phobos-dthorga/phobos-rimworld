@@ -848,4 +848,28 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
       <li><name>chokeNoiseDb</name><value>3</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+  <!-- The spot exciter (Radio 0.248.0; slice 18 of the 6 Dec 2026 round, JAM3 in docs/development/radio-jammers.md; the owner's choice: "spot
+       jammer as an upgrade" on the band jammers). A tunable exciter and narrow filters inside the cabinet, so nothing new shows outside it (the
+       shared rule: gear inside a case needs no picture). With it, the jammer can put all its power into one slice of one band, from one channel
+       wide to a few MHz, set at the jamming console. Cost, work and skill authored [A]. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeSpotExciter</defName>
+    <label>spot exciter</label>
+    <description>A tunable exciter and a set of narrow filters fitted inside the jammer's cabinet. With it, the jammer can put all of its noise into one narrow slice of a single band, from one channel wide to a few megahertz, set and moved at a jamming console. The narrower the slice, the denser its noise: it drowns the radios whose channels sit in it from much further away, and leaves those elsewhere in the band almost untouched, so it can silence one net while the colony keeps talking on another in the same band. Nothing changes on the outside.</description>
+    <buildings>
+      <li>PhobosRadio_BandJammer</li>
+      <li>PhobosRadio_BandJammerLight</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <work>900</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+    <figures>
+      <li><name>spotJammer</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
 </Defs>

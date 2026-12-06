@@ -154,6 +154,12 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1980": {"parts": {
+      "The spot sits on the strip": ["radio.jammer-spot"],
+      "the spot jammer sends": [{"key": "radio.jammer-building", "variant": "spot"}],
+      "the moved station says where its channels went": ["radio.net-place"],
+      "a pirate station shows as a red peak on its own band": ["radio.pirate-band"]
+    }},
     "1977": {"parts": {
       "the console shows every band": ["radio.jammer-console"],
       "the band jammer sends on its bands": [{"key": "radio.jammer-building", "variant": "band"}],

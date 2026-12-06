@@ -57,6 +57,13 @@ public class CompJammer : ThingComp
     bool pending;
     CompPowerTrader? power;
     IReadOnlyList<FloatRange>? mhz;
+    // Radio 0.248.0 (JAM3): a spot on one band, with the spot exciter fitted: on or off, its band, its place and its width (an index into the
+    // rules' widths). Its bands are kept for when it goes back to them.
+    bool spot;
+    BandDef? spotBand;
+    int spotStep = -1;
+    int spotWidth;
+    List<BandDef>? spotBands;
 
     public CompProperties_Jammer Props => (CompProperties_Jammer)props;
 
@@ -68,12 +75,26 @@ public class CompJammer : ThingComp
     public bool Resting => resting;
     /// <summary>The bands a band jammer covers; empty for a barrage jammer, which covers them all.</summary>
     public IReadOnlyList<BandDef> Bands => bands;
-    /// <summary>The frequencies it covers, as the emitter list wants them: null for every band.</summary>
-    public IReadOnlyList<FloatRange>? Mhz => Props.picksBands ? mhz ??= Jammers.RangesFor(bands) : null;
+    /// <summary>The frequencies it covers, as the emitter list wants them: null for every band; one slice for a spot (Radio 0.248.0).</summary>
+    public IReadOnlyList<FloatRange>? Mhz => Spot ? mhz ??= Jammers.SliceRanges(spotBand!, SpotStep, spotWidth)
+        : Props.picksBands ? mhz ??= Jammers.RangesFor(bands) : null;
     public bool HasPower => power is not { PowerOn: false } && !parent.IsBrokenDown();
 
-    /// <summary>Whether it sends noise now: power, switched to send, not resting, and (for a band jammer) a band picked.</summary>
-    public bool Live => parent.Spawned && sending && !resting && HasPower && (!Props.picksBands || bands.Count > 0);
+    /// <summary>Whether it sends noise now: power, switched to send, not resting, and (for a band jammer) a band picked or a spot set.</summary>
+    public bool Live => parent.Spawned && sending && !resting && HasPower && (!Props.picksBands || bands.Count > 0 || Spot);
+
+    /// <summary>Whether the spot exciter is fitted (Radio 0.248.0, JAM3: the owner's choice, an upgrade on the band jammers).</summary>
+    public bool SpotFitted => RadioUpgrades.Figure(parent, RadioUpgrades.SpotJammer, 0f) >= 1f;
+    /// <summary>Whether it jams a spot now: switched to one, with the exciter still fitted.</summary>
+    public bool Spot => spot && spotBand != null && SpotFitted;
+    /// <summary>The spot's band, or null.</summary>
+    public BandDef? SpotBand => spotBand;
+    /// <summary>The spot's place across its band, among the rules' places.</summary>
+    public int SpotStep => spotStep >= 0 ? Mathf.Min(spotStep, BandPlaces.Count - 1) : BandPlaces.Count / 2;
+    /// <summary>The spot's width, an index into the rules' widths.</summary>
+    public int SpotWidth => spotWidth;
+    /// <summary>The bands it covers now: the spot's one band, its picked bands, or none for a barrage jammer (which covers them all).</summary>
+    internal IReadOnlyList<BandDef> CoveredBands => Spot ? spotBands ??= new List<BandDef> { spotBand! } : bands;
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
@@ -103,12 +124,27 @@ public class CompJammer : ThingComp
         Scribe_Values.Look(ref resting, "PhobosJammerResting");
         Scribe_Values.Look(ref started, "PhobosJammerStarted");
         Scribe_Collections.Look(ref bands, "PhobosJammerBands", LookMode.Def);
+        Scribe_Values.Look(ref spot, "PhobosJammerSpot");
+        Scribe_Defs.Look(ref spotBand, "PhobosJammerSpotBand");
+        Scribe_Values.Look(ref spotStep, "PhobosJammerSpotStep", -1);
+        Scribe_Values.Look(ref spotWidth, "PhobosJammerSpotWidth");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             bands ??= new List<BandDef>();
             bands.RemoveAll(static band => band == null);
             mhz = null;
+            spotBands = null;
         }
+    }
+
+    /// <summary>The spot exciter fitted or taken off: the frequencies it covers are worked out again, and the radio told.</summary>
+    public override void ReceiveCompSignal(string signal)
+    {
+        base.ReceiveCompSignal(signal);
+        if (signal != Phobos.Framework.Upgrades.CompPhobosBuildingUpgrades.ChangedSignal) return;
+        mhz = null;
+        spotBands = null;
+        pending = true;
     }
 
     // ---- Set by Jammers only ----
@@ -123,6 +159,17 @@ public class CompJammer : ThingComp
     {
         bands = picked.ToList();
         mhz = null;
+        pending = true;
+    }
+
+    internal void SetSpot(bool on, BandDef? band, int step, int width)
+    {
+        spot = on;
+        spotBand = band;
+        spotStep = step;
+        spotWidth = width;
+        mhz = null;
+        spotBands = null;
         pending = true;
     }
 

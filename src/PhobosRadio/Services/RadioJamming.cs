@@ -34,6 +34,8 @@ public static class RadioJamming
             if (band.Microwave) continue;
             foreach (var range in rangesMHz)
             {
+                // Radio 0.248.0 (JAM3): a range narrower than the band it lies in is a slice of it, never the whole band (SlicesIn).
+                if (SliceBandOf(range) != null) continue;
                 if (band.centreMHz < range.min || band.centreMHz > range.max) continue;
                 bands.Add(band);
                 break;
@@ -44,6 +46,33 @@ public static class RadioJamming
     }
 
     private static readonly Dictionary<IReadOnlyList<FloatRange>, IReadOnlyList<BandDef>> bandsByRanges = new();
+
+    /// <summary>
+    /// The slices of bands a jammer covering these frequencies jams (Radio 0.248.0; JAM3 in docs/development/radio-jammers.md): each range that
+    /// lies inside one band and is narrower than it (<see cref="Physics.SpotJamming.IsSliceOf"/>). Empty for null ranges and for ranges of whole
+    /// bands, so every jammer but a spot costs nothing here. Kept per list of ranges, as <see cref="BandsIn"/> is.
+    /// </summary>
+    public static IReadOnlyList<JamSlice> SlicesIn(IReadOnlyList<FloatRange>? rangesMHz)
+    {
+        if (rangesMHz == null) return System.Array.Empty<JamSlice>();
+        if (slicesByRanges.TryGetValue(rangesMHz, out var known)) return known;
+        List<JamSlice>? slices = null;
+        foreach (var range in rangesMHz)
+            if (SliceBandOf(range) is { } band) (slices ??= new List<JamSlice>()).Add(new JamSlice(band, range.min, range.max));
+        IReadOnlyList<JamSlice> found = slices ?? (IReadOnlyList<JamSlice>)System.Array.Empty<JamSlice>();
+        slicesByRanges[rangesMHz] = found;
+        return found;
+    }
+
+    /// <summary>The band a range is a slice of, or null when it covers whole bands (or none).</summary>
+    private static BandDef? SliceBandOf(in FloatRange range)
+    {
+        foreach (var band in DefDatabase<BandDef>.AllDefsListForReading)
+            if (!band.Microwave && Physics.SpotJamming.IsSliceOf(range.min, range.max, band.lowMHz, band.highMHz)) return band;
+        return null;
+    }
+
+    private static readonly Dictionary<IReadOnlyList<FloatRange>, IReadOnlyList<JamSlice>> slicesByRanges = new();
 
     // ---- Jammers over a world tile (Radio 0.75.0; EW3) ----
 
@@ -96,19 +125,31 @@ public static class RadioJamming
 public static class JammedCalls
 {
     /// <summary>Whether a call from this cell is jammed now, and the jamming at its receiver, in dBm (−∞ when none).</summary>
-    public static bool Jammed(Map map, IntVec3 cell, out double jammingDbm)
+    public static bool Jammed(Map map, IntVec3 cell, out double jammingDbm) =>
+        Jammed(map, cell, RadioRulesDef.Current.callOutBand ?? DefDatabase<BandDef>.AllDefsListForReading.FirstOrDefault(), default, out jammingDbm);
+
+    /// <summary>
+    /// The same on a band and at a place in it (Radio 0.248.0; JAM9: a pirate station's broadcast, on its own band and place), so a spot
+    /// jammer silences it only where its slice sits.
+    /// </summary>
+    public static bool Jammed(Map map, IntVec3 cell, BandDef? band, in Physics.BandPlace place, out double jammingDbm)
     {
         jammingDbm = double.NegativeInfinity;
         if (!RadioMod.Settings.jammingReachesRadios || !RadioJamming.Any) return false;
         var rules = RadioRulesDef.Current;
-        var band = rules.callOutBand ?? DefDatabase<BandDef>.AllDefsListForReading.FirstOrDefault();
         var mode = rules.callOutMode ?? DefDatabase<ModeDef>.AllDefsListForReading.FirstOrDefault();
         if (band == null || mode == null) return false;
         var noise = RadioNet.For(map).Noise;
         if (noise.JammerCount == 0) return false;
         var metresPerCell = RadioMod.Settings.metresPerCell;
-        jammingDbm = noise.JammingDbm(cell, metresPerCell, mode.bandwidthHz, band);
+        jammingDbm = noise.JammingDbm(cell, metresPerCell, mode.bandwidthHz, band, place);
         var floor = Physics.NoiseFloor.TotalDbm(mode.bandwidthHz, rules.callOutNoiseFigureDb, noise.LocalNoiseDbm(cell, metresPerCell));
         return Physics.Jamming.Drowns(rules.callOutReplyDbm, floor, jammingDbm, mode.requiredSnrDb);
     }
+}
+
+/// <summary>A spot jammer's slice of one band, in MHz (Radio 0.248.0; JAM3).</summary>
+public readonly record struct JamSlice(BandDef Band, double LowMHz, double HighMHz)
+{
+    public double WidthHz => (HighMHz - LowMHz) * 1e6;
 }

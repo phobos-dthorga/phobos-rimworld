@@ -15,6 +15,10 @@ namespace Phobos.Radio.UI;
 /// rising under it; a waterfall of the selected band; the jammers, each switched to send or to standby and (a band jammer) given its bands; and who
 /// is drowned, ours and our allies'. <b>It works fully from the keyboard</b> (the owner prefers it): left and right pick a band, up and down a
 /// jammer, space jams or frees the band on a band jammer, Enter switches a jammer to send or standby.
+/// <para>Radio 0.248.0 (slice 18; JAM3, JAM8, JAM9): every net is drawn at its place in its band, pirate and propaganda stations as red peaks
+/// on their own band and place (bright in their evening hours), and a band jammer with the spot exciter fitted can jam a spot: S switches the
+/// selected jammer between its bands and a spot on the band shown, Shift with left or right moves the spot, Shift with up or down widens or
+/// narrows it, and buttons do the same for the mouse.</para>
 /// <para>Presentation only: every change goes to <see cref="Jammers"/>. <b>Cost:</b> nothing while shut. While open: the strip's panels are made
 /// again twice a second, the drowned list every two seconds, and the waterfall gets a row four times a second while the game runs; drawing is a
 /// few dozen boxes and one picture. Its list of jammers is kept, and filled again only when one is built or taken down (Radio 0.247.1).</para>
@@ -25,7 +29,7 @@ public sealed class Window_JammerConsole : KitPanel
     const float PanelsEvery = 0.5f;
     const float DrownedEvery = 2f;
     const float WaterfallHeight = 150f;
-    const float JammerRowHeight = 58f;
+    const float JammerRowHeight = 84f;
     const float DrownedRowHeight = 26f;
     const float KeysHeight = 22f;
     /// <summary>How many dB of floor raise light one segment of a drowned radio's meter.</summary>
@@ -47,6 +51,9 @@ public sealed class Window_JammerConsole : KitPanel
     string? refusal;
     readonly List<CompJammer> jammers = new();
     int jammersVersion = -1;
+    /// <summary>The pirate and propaganda stations heard on this map, their band and place, and whether they are on the air now (Radio 0.248.0).</summary>
+    readonly List<(BandDef Band, Physics.BandPlace Place, bool OnAir)> pirates = new();
+    const float SpotButtonsHeight = 24f;
 
     Window_JammerConsole(Thing console)
     {
@@ -143,8 +150,26 @@ public sealed class Window_JammerConsole : KitPanel
     {
         Event e = Event.current;
         if (e.type != EventType.KeyDown) return;
+        // Radio 0.248.0 (JAM3): Shift moves and widens the selected jammer's spot.
+        if (e.shift && jammers.Count > 0 && e.keyCode is KeyCode.LeftArrow or KeyCode.RightArrow or KeyCode.UpArrow or KeyCode.DownArrow)
+        {
+            CompJammer chosen = jammers[selectedJammer];
+            refusal = e.keyCode switch
+            {
+                KeyCode.LeftArrow => Jammers.MoveSpot(chosen, -1),
+                KeyCode.RightArrow => Jammers.MoveSpot(chosen, 1),
+                KeyCode.UpArrow => Jammers.WidenSpot(chosen, 1),
+                _ => Jammers.WidenSpot(chosen, -1),
+            };
+            e.Use();
+            panelsAt = -99f;
+            return;
+        }
         switch (e.keyCode)
         {
+            case KeyCode.S:
+                if (jammers.Count > 0) refusal = Jammers.ToggleSpot(jammers[selectedJammer], bands[band]);
+                break;
             case KeyCode.LeftArrow:
                 band = (band - 1 + bands.Count) % bands.Count;
                 break;
@@ -198,14 +223,17 @@ public sealed class Window_JammerConsole : KitPanel
             {
                 if (!station.Bands.Contains(b)) continue;
                 bool keyed = net.StationKeyed(station.parent);
-                panel.Peaks.Add(new KitPeak(Spot(station.parent.thingIDNumber), keyed ? 0.85f : 0.4f, KitColours.Good));
+                panel.Peaks.Add(new KitPeak((float)BandPlaces.Of(station).Fraction, keyed ? 0.85f : 0.4f, KitColours.Good));
             }
             foreach (DrownedTown town in towns)
-                if (town.Bands.Contains(b)) panel.Peaks.Add(new KitPeak(Spot(town.Town.ID), 0.6f, KitColours.Caution));
+                if (town.Bands.Contains(b)) panel.Peaks.Add(new KitPeak((float)BandPlaces.OfTown(town.Town).Fraction, 0.6f, KitColours.Caution));
+            foreach ((BandDef pirateBand, Physics.BandPlace place, bool onAir) in pirates)
+                if (pirateBand == b) panel.Peaks.Add(new KitPeak((float)place.Fraction, onAir ? 0.8f : 0.3f, KitColours.Bad));
             foreach (CompJammer jammer in jammers)
             {
                 if (!Jammers.Covered(jammer).Contains(b)) continue;
-                panel.Bars.Add(jammer.Live ? new KitBar(0f, 1f, KitColours.Bad, Jammers.Density(jammer)) : new KitBar(0f, 1f, KitColours.Dim, 0f));
+                (float from, float to) = Across(jammer, b);
+                panel.Bars.Add(jammer.Live ? new KitBar(from, to, KitColours.Bad, Jammers.Density(jammer)) : new KitBar(from, to, KitColours.Dim, 0f));
             }
         }
     }
@@ -216,33 +244,69 @@ public sealed class Window_JammerConsole : KitPanel
         towns = GameComponent_PhobosJammedAllies.Drowned(jammers);
         ours.Clear();
         foreach (CompRadio station in RadioNet.For(map).Stations)
-        foreach (BandDef b in station.Bands)
         {
-            if (b.Microwave) continue;
-            double raise = Jammers.FloorRaiseDb(map, station.parent.Position, b);
-            if (raise >= 1.0) ours.Add((station.parent.LabelShort, b, raise));
+            Physics.BandPlace place = BandPlaces.Of(station);
+            foreach (BandDef b in station.Bands)
+            {
+                if (b.Microwave) continue;
+                double raise = Jammers.FloorRaiseDb(map, station.parent.Position, b, place);
+                if (raise >= 1.0) ours.Add((station.parent.LabelShort, b, raise));
+            }
         }
         ours.SortByDescending(static x => x.Raise);
+        // Radio 0.248.0 (JAM9): the pirate and propaganda stations this home hears, every two seconds with the list.
+        pirates.Clear();
+        if (RadioPropaganda.On && map.IsPlayerHome)
+        {
+            RadioRulesDef rules = RadioRulesDef.Current;
+            bool onAir = RadioPropaganda.OnAirHours(map, rules);
+            foreach (RadioPropaganda.Station station in RadioPropaganda.StationsFor(map, rules))
+                if (RadioPropaganda.AirOf(station, map, rules) is ({ } pirateBand, var place)) pirates.Add((pirateBand, place, onAir));
+        }
     }
 
-    /// <summary>Where a net is drawn across its band's panel: a fixed spot from its number, until nets have places of their own (JAM8).</summary>
-    static float Spot(int id) => 0.1f + 0.8f * Mathf.Repeat(id * 0.6180339f, 1f);
+    /// <summary>Where a jammer's noise lies across a band's panel, from 0 to 1: all of it, or a spot's slice (Radio 0.248.0).</summary>
+    static (float From, float To) Across(CompJammer jammer, BandDef b)
+    {
+        if (!jammer.Spot) return (0f, 1f);
+        (double low, double high) = Jammers.SliceOf(jammer);
+        float width = b.highMHz - b.lowMHz;
+        float from = Mathf.Clamp01((float)(low - b.lowMHz) / width), to = Mathf.Clamp01((float)(high - b.lowMHz) / width);
+        // A slice narrower than a pixel or two is still drawn, as a thin line.
+        return to - from < 0.006f ? (Mathf.Max(0f, (from + to) / 2f - 0.003f), Mathf.Min(1f, (from + to) / 2f + 0.003f)) : (from, to);
+    }
 
     void PushRow(BandDef shown, IReadOnlyList<CompJammer> jammers)
     {
         if (row.Length != fall.Bins) row = new float[fall.Bins];
         float sheet = 0f;
         foreach (CompJammer jammer in jammers)
-            if (jammer.Live && Jammers.Covered(jammer).Contains(shown)) sheet = Mathf.Max(sheet, 0.3f + 0.55f * Jammers.Density(jammer));
+            if (jammer.Live && !jammer.Spot && Jammers.Covered(jammer).Contains(shown)) sheet = Mathf.Max(sheet, 0.3f + 0.55f * Jammers.Density(jammer));
         for (int i = 0; i < row.Length; i++) row[i] = (float)grain.NextDouble() * 0.14f + (sheet > 0f ? sheet - 0.08f + (float)grain.NextDouble() * 0.16f : 0f);
+        // Radio 0.248.0 (JAM3): a spot is a bright strip of its own width, at its place.
+        foreach (CompJammer jammer in jammers)
+        {
+            if (!jammer.Live || !jammer.Spot || jammer.SpotBand != shown) continue;
+            (float from, float to) = Across(jammer, shown);
+            float bright = 0.45f + 0.5f * Jammers.Density(jammer);
+            for (int i = Mathf.FloorToInt(from * (row.Length - 1)); i <= Mathf.CeilToInt(to * (row.Length - 1)); i++)
+                row[i] = Mathf.Max(row[i], bright - 0.06f + (float)grain.NextDouble() * 0.12f);
+        }
         RadioNet net = RadioNet.For(map);
         foreach (CompRadio station in net.Stations)
         {
             if (!station.Bands.Contains(shown) || !net.StationKeyed(station.parent)) continue;
-            int at = Mathf.RoundToInt(Spot(station.parent.thingIDNumber) * (row.Length - 1));
-            for (int i = Mathf.Max(0, at - 1); i <= Mathf.Min(row.Length - 1, at + 1); i++) row[i] = Mathf.Max(row[i], 0.82f);
+            Streak((float)BandPlaces.Of(station).Fraction, 0.82f);
         }
+        foreach ((BandDef pirateBand, Physics.BandPlace place, bool onAir) in pirates)
+            if (onAir && pirateBand == shown) Streak((float)place.Fraction, 0.7f);
         fall.Push(row);
+
+        void Streak(float across, float strength)
+        {
+            int at = Mathf.RoundToInt(across * (row.Length - 1));
+            for (int i = Mathf.Max(0, at - 1); i <= Mathf.Min(row.Length - 1, at + 1); i++) row[i] = Mathf.Max(row[i], strength);
+        }
     }
 
     // ---- The lists ----
@@ -280,7 +344,7 @@ public sealed class Window_JammerConsole : KitPanel
             : ("PhobosJammer_PillStandby".Translate().Resolve(), KitColours.Dim);
         float x = line.x + 6f;
         x += KitRows.Pill(x, line.y + 26f, state, colour) + 6f;
-        string covers = jammer.Props.picksBands
+        string covers = jammer.Spot ? Jammers.SpotText(jammer) : jammer.Props.picksBands
             ? jammer.Bands.Count == 0 ? "PhobosJammer_NoBandsShort".Translate().Resolve() : Jammers.BandNames(jammer.Bands)
             : "PhobosJammer_EveryBand".Translate().Resolve();
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, KitColours.Quiet))
@@ -297,6 +361,32 @@ public sealed class Window_JammerConsole : KitPanel
             : !covered && jammer.Bands.Count >= jammer.Props.mostBands ? "PhobosJammer_MostBands".Translate(jammer.Props.mostBands.Named("COUNT")).Resolve() : null;
         if (KitButtons.Act(pick, covered ? "PhobosJammer_Free".Translate(shown.ShortLabel.Named("BAND")) : "PhobosJammer_Jam".Translate(shown.ShortLabel.Named("BAND")), cannot))
             ToggleBand(jammer, shown);
+        if (jammer.Props.picksBands) DrawSpotButtons(new Rect(line.xMax - 184f, line.y + 32f, 180f, SpotButtonsHeight), jammer, shown);
+    }
+
+    /// <summary>Radio 0.248.0 (JAM3): the spot's buttons, for the mouse: switch to a spot or back, move it, widen or narrow it.</summary>
+    void DrawSpotButtons(Rect rect, CompJammer jammer, BandDef shown)
+    {
+        string? noExciter = jammer.SpotFitted ? null : "PhobosJammer_SpotNeedsExciter".Translate().Resolve();
+        var toggle = new Rect(rect.x, rect.y, 88f, rect.height);
+        if (KitButtons.Act(toggle, jammer.Spot ? "PhobosJammer_SpotOff".Translate() : "PhobosJammer_SpotOn".Translate(shown.ShortLabel.Named("BAND")), jammer.Spot ? null : noExciter))
+        {
+            refusal = Jammers.ToggleSpot(jammer, shown);
+            panelsAt = -99f;
+        }
+        string? noSpot = jammer.Spot ? null : noExciter ?? "PhobosJammer_NoSpot".Translate().Resolve();
+        float x = rect.x + 92f;
+        const float small = 20f;
+        if (KitButtons.Act(new Rect(x, rect.y, small, rect.height), "PhobosJammer_SpotLower".Translate(), noSpot, "PhobosJammer_SpotLowerTip".Translate())) Spot(Jammers.MoveSpot(jammer, -1));
+        if (KitButtons.Act(new Rect(x + small + 2f, rect.y, small, rect.height), "PhobosJammer_SpotHigher".Translate(), noSpot, "PhobosJammer_SpotHigherTip".Translate())) Spot(Jammers.MoveSpot(jammer, 1));
+        if (KitButtons.Act(new Rect(x + 2f * (small + 2f), rect.y, small, rect.height), "PhobosJammer_SpotNarrower".Translate(), noSpot, "PhobosJammer_SpotNarrowerTip".Translate())) Spot(Jammers.WidenSpot(jammer, -1));
+        if (KitButtons.Act(new Rect(x + 3f * (small + 2f), rect.y, small, rect.height), "PhobosJammer_SpotWider".Translate(), noSpot, "PhobosJammer_SpotWiderTip".Translate())) Spot(Jammers.WidenSpot(jammer, 1));
+
+        void Spot(string? why)
+        {
+            refusal = why;
+            panelsAt = -99f;
+        }
     }
 
     void DrawDrowned(Rect rect)

@@ -126,7 +126,7 @@
   <ThingDef ParentName="PhobosRadio_JammerBase">
     <defName>PhobosRadio_BandJammer</defName>
     <label>heavy band jammer</label>
-    <description>A cabinet of filters and band switches with three aerials of different sizes, that puts all its noise into up to three whole bands of your choice, set at a jamming console. The fewer bands it covers, the denser its noise in each and the further it drowns radios there; bands it leaves alone are untouched, so the colony can keep talking on another. It runs hot: after a long spell of sending it must rest to cool. It starts on standby, set to the 2 m band.</description>
+    <description>A cabinet of filters and band switches with three aerials of different sizes, that puts all its noise into up to three whole bands of your choice, set at a jamming console. The fewer bands it covers, the denser its noise in each and the further it drowns radios there; bands it leaves alone are untouched, so the colony can keep talking on another. It runs hot: after a long spell of sending it must rest to cool. It starts on standby, set to the 2 m band. Fitted with a spot exciter, it can put all of its noise into one narrow slice of a band instead.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Jammers/BandJammer</texPath>
     </graphicData>
@@ -164,6 +164,8 @@
         <hoursToHot>10</hoursToHot>
         <hoursToCool>4</hoursToCool>
       </li>
+      <!-- Radio 0.248.0 (JAM3): it takes the spot exciter (Upgrades.xml). -->
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
   </ThingDef>
 
@@ -171,7 +173,7 @@
   <ThingDef ParentName="PhobosRadio_JammerBase">
     <defName>PhobosRadio_BandJammerLight</defName>
     <label>light band jammer</label>
-    <description>A smaller cabinet of filters and band switches with three aerials, that puts its noise into up to three whole bands of your choice, set at a jamming console. Lighter and less powerful than the heavy model, so it drowns radios over a shorter reach, but it is cheaper, draws little power and can send for a long time before it must rest. Covering one band, it is denser there than a heavy barrage jammer is anywhere. It starts on standby, set to the 2 m band.</description>
+    <description>A smaller cabinet of filters and band switches with three aerials, that puts its noise into up to three whole bands of your choice, set at a jamming console. Lighter and less powerful than the heavy model, so it drowns radios over a shorter reach, but it is cheaper, draws little power and can send for a long time before it must rest. Covering one band, it is denser there than a heavy barrage jammer is anywhere. It starts on standby, set to the 2 m band. Fitted with a spot exciter, it can put all of its noise into one narrow slice of a band instead.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Jammers/BandJammerLight</texPath>
     </graphicData>
@@ -207,6 +209,8 @@
         <hoursToHot>20</hoursToHot>
         <hoursToCool>4</hoursToCool>
       </li>
+      <!-- Radio 0.248.0 (JAM3): it takes the spot exciter (Upgrades.xml). -->
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
   </ThingDef>
 

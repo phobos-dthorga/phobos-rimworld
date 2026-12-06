@@ -706,6 +706,17 @@ public class RadioRulesDef : Def
     public int jammerAlliesWarnHours = 6;
     public int jammerAlliesHoursPerGoodwill = 6;
     public int jammerAlliesGoodwillFloor = 0;
+    /// <summary>
+    /// Places in a band and the spot jammer (slice 18 of the 6 Dec 2026 round; JAM3, JAM8 and JAM9 in docs/development/radio-jammers.md), all
+    /// authored [A]: how many places a net may sit at across a band; how far below a slice's density its spill outside it lies, in dB; the
+    /// widths a spot may take, in Hz (0: one channel of its band), never wider than the band; how near a pirate or propaganda station's town
+    /// must be for it to broadcast on VHF, in tiles, and the HF bands a farther one picks from (evening bands, as it broadcasts in the evening).
+    /// </summary>
+    public int netPlaces = 16;
+    public float spotSpillDb = 40f;
+    public List<float> spotWidthsHz = new();
+    public float pirateVhfTiles = 6f;
+    public List<BandDef> pirateHfBands = new();
 
     // The coverage overlay (Radio 0.2.0). Performance is the mod's first concern: these bound what it costs.
     /// <summary>Signal to spare, in dB, at which the overlay reaches its brightest colour. Authored from the mock-up's open ground.</summary>

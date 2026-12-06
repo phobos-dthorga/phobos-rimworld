@@ -10,7 +10,7 @@
     <AssemblyName>PhobosRadio.Fortified</AssemblyName>
     <ModFolder>PhobosRadioFramework</ModFolder>
     <TieInFolder>Mods/Fortified/</TieInFolder>
-    <Version>0.247.2</Version>
+    <Version>0.248.0</Version>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
   </PropertyGroup>
   <ItemGroup>

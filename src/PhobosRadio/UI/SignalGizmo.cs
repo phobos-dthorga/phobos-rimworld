@@ -25,6 +25,8 @@ public static class RadioTextures
 
     // The world map's radio coverage button's own picture (Radio 0.76.2, the owner's pick of the bought tries, 29 Nov 2026).
     public static readonly Texture2D WorldCover = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/WorldCover");
+    /// <summary>Radio 0.248.0 (JAM8): a station's net's place in its band; the bands picture the radar's band job uses (a comb of channels).</summary>
+    public static readonly Texture2D BandPlace = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/RadarJobBands");
 
     // One icon per outcome for the Radio button (Radio 0.13.0; drawn by scripts/art/draw_signal_bars.py, the owner's pick of 25 Nov 2026).
     private static readonly Texture2D SignalNone = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/SignalNone");

@@ -51,13 +51,16 @@ public sealed class NoiseService
         public readonly double RadiatedDbm;
         public readonly double SpanHz;
         public readonly HashSet<BandDef>? Bands;
+        /// <summary>A spot jammer's slices (Radio 0.248.0, JAM3): empty for every other jammer.</summary>
+        public readonly IReadOnlyList<JamSlice> Slices;
 
-        public Jam(IntVec3 cell, double radiatedDbm, double spanHz, HashSet<BandDef>? bands)
+        public Jam(IntVec3 cell, double radiatedDbm, double spanHz, HashSet<BandDef>? bands, IReadOnlyList<JamSlice> slices)
         {
             Cell = cell;
             RadiatedDbm = radiatedDbm;
             SpanHz = spanHz;
             Bands = bands;
+            Slices = slices;
         }
 
         public bool Covers(BandDef band) => Bands == null || Bands.Contains(band);
@@ -108,6 +111,14 @@ public sealed class NoiseService
         if (bands == null) return AllBandsSpanHz;
         double span = 0;
         foreach (var band in bands) span += SpanHz(band);
+        return span;
+    }
+
+    /// <summary>The width a jammer covering these frequencies spreads its power over: its whole bands' and its slices' together (Radio 0.248.0).</summary>
+    internal static double SpanOfRanges(IReadOnlyList<FloatRange>? rangesMHz)
+    {
+        double span = SpanOf(RadioJamming.BandsIn(rangesMHz));
+        foreach (var slice in RadioJamming.SlicesIn(rangesMHz)) span += slice.WidthHz;
         return span;
     }
 
@@ -206,9 +217,11 @@ public sealed class NoiseService
             IReadOnlyList<BandDef>? covered = RadioJamming.BandsIn(jammer.mhz);
             IntVec3 cell = RadioJamming.CellOf(jammer);
             HashSet<BandDef>? bands = covered == null ? null : new HashSet<BandDef>(covered);
-            var span = SpanOf(covered);
+            // Radio 0.248.0 (JAM3): a spot jammer's slices, from the table kept per list of ranges; empty for every other jammer.
+            IReadOnlyList<JamSlice> slices = RadioJamming.SlicesIn(jammer.mhz);
+            var span = SpanOfRanges(jammer.mhz);
             if (span <= 0) continue;
-            jams.Add(new Jam(cell, Decibels.FromWatts(jammer.watts), span, bands));
+            jams.Add(new Jam(cell, Decibels.FromWatts(jammer.watts), span, bands, slices));
             signature = unchecked(signature * 31 + Gen.HashCombineInt(cell.GetHashCode(), (int)jammer.watts) + (bands?.Count ?? -1));
             // Seen in play (Radio 0.45.0, row 707): a jammer heard by the radio, and whose.
             var whose = jammer.source?.Faction == Faction.OfPlayer ? "ours" : "theirs";
@@ -332,16 +345,32 @@ public sealed class NoiseService
     /// <summary>
     /// Jamming reaching a 0 dBi antenna at a cell, in dBm within a receiver's bandwidth on one band, or −∞ when no jammer covers that
     /// band (Radio 0.45.0, EW1): each jammer by free space (<see cref="Jamming.AtAntennaDbm"/>), power-summed. Allocates nothing.
+    /// <para>Radio 0.248.0 (JAM3, JAM8): a spot jammer's slice reaches a receiver by where its net sits in the band (<paramref name="place"/>):
+    /// all of the slice's density over the part of the net it covers, a spill far below elsewhere (<see cref="SpotJamming"/>); a net with no
+    /// place known hears the slice's average over the band. One overlap test per slice, only for a jammer with one on this band.</para>
     /// </summary>
-    public double JammingDbm(IntVec3 cell, float metresPerCell, double bandwidthHz, BandDef band)
+    public double JammingDbm(IntVec3 cell, float metresPerCell, double bandwidthHz, BandDef band, in BandPlace place = default)
     {
         if (jams.Count == 0) return double.NegativeInfinity;
         double milliwatts = 0;
         foreach (var jam in jams)
         {
-            if (!jam.Covers(band)) continue;
-            var metres = jam.Cell.DistanceTo(cell) * metresPerCell;
-            milliwatts += Decibels.ToMilliwatts(Jamming.AtAntennaDbm(jam.RadiatedDbm, jam.SpanHz, bandwidthHz, metres, band.centreMHz));
+            if (jam.Covers(band))
+            {
+                var metres = jam.Cell.DistanceTo(cell) * metresPerCell;
+                milliwatts += Decibels.ToMilliwatts(Jamming.AtAntennaDbm(jam.RadiatedDbm, jam.SpanHz, bandwidthHz, metres, band.centreMHz));
+                continue;
+            }
+            for (int i = 0; i < jam.Slices.Count; i++)
+            {
+                JamSlice slice = jam.Slices[i];
+                if (slice.Band != band) continue;
+                double heard = SpotJamming.HeardWidthHz(bandwidthHz, band.lowMHz, band.highMHz, slice.LowMHz, slice.HighMHz, place, band.ChannelWidthHz,
+                    RadioRulesDef.Current.spotSpillDb);
+                if (heard <= 0) continue;
+                var metres = jam.Cell.DistanceTo(cell) * metresPerCell;
+                milliwatts += Decibels.ToMilliwatts(Jamming.AtAntennaDbm(jam.RadiatedDbm, jam.SpanHz, heard, metres, band.centreMHz));
+            }
         }
         return Decibels.MilliwattsToDbm(milliwatts);
     }

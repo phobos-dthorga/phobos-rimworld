@@ -82,8 +82,23 @@ public static class RadioPropaganda
         return stations;
     }
 
+    /// <summary>
+    /// Where a pirate or propaganda station broadcasts (Radio 0.248.0; JAM9 in docs/development/radio-jammers.md): on the 2 m band when its town
+    /// is near the home (within the rules' tiles), else on an HF band the rules list, picked by its faction (evening bands, as it broadcasts in
+    /// the evening); at a place in the band seeded from the faction. Authored [A]. The check that spares a colonist reads it, so a spot jammer
+    /// silences it only where its slice sits on it.
+    /// </summary>
+    public static (BandDef? Band, Physics.BandPlace Place) AirOf(Station station, Map map, RadioRulesDef rules)
+    {
+        BandDef? band = rules.callOutBand;
+        if (WorldPlaces.TilesApart(station.Settlement.Tile, map.Tile) > rules.pirateVhfTiles && rules.pirateHfBands.Count > 0)
+            band = rules.pirateHfBands[(int)((uint)Gen.HashCombineInt(station.Faction.loadID, 0x41F) % (uint)rules.pirateHfBands.Count)];
+        var place = Physics.BandPlace.At(Physics.BandPlace.FractionOf(BandPlaces.Seeded(station.Faction.loadID, 0x9A7), BandPlaces.Count), 1);
+        return (band, place);
+    }
+
     /// <summary>Whether the map's evening broadcast hours are on now.</summary>
-    private static bool OnAirHours(Map map, RadioRulesDef rules)
+    public static bool OnAirHours(Map map, RadioRulesDef rules)
     {
         int hour = GenLocalDate.HourOfDay(map);
         return hour >= rules.propagandaFromHour && hour < rules.propagandaToHour;
@@ -106,11 +121,16 @@ public static class RadioPropaganda
         Ideo theirs = station.Faction.ideos.PrimaryIdeo;
         bool countered = RadioBroadcast.DoneToday(map);
         int heard = 0, jammed = 0;
+        // Radio 0.248.0 (JAM9): on its own band and place, no longer always the 2 m band.
+        (BandDef? airBand, Physics.BandPlace airPlace) = AirOf(station, map, rules);
+        if (airBand != null && Seen.Wants("radio.pirate-band", null, airBand.path == BandPath.Hf ? "hf" : "vhf"))
+            Seen.Note("radio.pirate-band", null, station.Faction.Name + ", " + airBand.ShortLabel + " " + BandPlaces.FrequencyText(BandPlaces.MHzOf(airBand, airPlace)),
+                airBand.path == BandPath.Hf ? "hf" : "vhf");
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
             // Who hears is the one rule; belief and a mental state are propaganda's own.
             if (pawn.ideo is not { } tracker || pawn.Ideo is not { } own || own == theirs || pawn.InMentalState || !RadioUsers.OnNet(pawn)) continue;
-            if (JammedCalls.Jammed(map, pawn.Position, out _))
+            if (JammedCalls.Jammed(map, pawn.Position, airBand, airPlace, out _))
             {
                 jammed++;
                 continue;
