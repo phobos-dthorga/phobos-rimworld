@@ -154,6 +154,7 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1965": {"parts": {"Within a few seconds the patient shows": ["medical.litter-oxygen"]}},
     "1964": {"parts": {"Near the edge the aircraft still dodges": ["vehicles.warning-burn-through"]}},
     "1963": {"parts": {"Behind the rack set the whip and the wire get through less well": [{"key": "radio.vehicle-hf-untuned", "expect": {"lossDb": "1..12"}}], "the halt wire still works on 80 and 40 m": ["radio.vehicle-hf-beyond-tuner"]}},
     "1962": {"parts": {"a message says the warning receiver hears a radar": ["aircraft.warning-receiver-heard"]}},

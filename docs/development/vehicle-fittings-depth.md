@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964). FDP7 to FDP14 are not built yet; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 to FDP14 are not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -158,7 +158,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP4 | **The HF tuner by its standing-wave loss** | `TunerRule` | `radio-vehicle-hf.md` already plans it. **Built**, Radio 0.242.0, row 1963 |
 | FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | **Built** as phobos-modkit 1.196.0's `effects depth`, not in vehicle-bindings: see "FDP5 as built" |
 | FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | **Built**, Framework 0.486.0, row 1964 |
-| FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | — |
+| FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | **Built**, Framework 0.487.0, Medical 0.48.0, row 1965 |
 | FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | — |
 | FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | — |
 | FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | — |
@@ -261,3 +261,20 @@ D'thorga Framework 0.486.0; test row 1964. Not yet tested in game.
 - **Any faction's**, both ways: a raider's aircraft inside the player's Busbar field hears a close shooter by the same sum.
 - **perf recording owed, before and after**: by reasoning, one extra distance and a square root per shot at an aircraft inside a
   hostile field; nothing outside one.
+
+## FDP7 as built (slice 27, 6 Dec 2026)
+
+D'thorga Framework 0.487.0 and D'thorga Medical 0.48.0; test row 1965. Not yet tested in game.
+
+- **A patient on a vehicle's litter breathes from its cabin oxygen**, where D'thorga Medical is installed: each pass of the litters
+  (every 250 ticks, while anyone lies on one), while the cabin oxygen fitting works (fitted, fed and the engine running: the same test
+  as the cruising height's, `CruiseHeight.CabinOxygen`), every patient who needs oxygen by Medical's own rule (`NeedsOxygen`, the
+  bed's) is put on Medical's oxygen treatment for the pass, as a bed's oxygen supply does.
+- **Neither mod references the other**: the Framework gains `CarriedCare` (in `Phobos.Framework.Health`, beside the surgery bars), a
+  small registry where a carrier says what care it can give (`CarriedCareKind.Oxygen`) and a mod that owns a treatment registers how to
+  give it. Medical registers `OxygenService.GiveCarried`. A next carrier (a field hospital tent, a stretcher team) or a next care (warmth,
+  a drip) is a flag and a registration, not new wiring [A: agent's design].
+- **No fuel**: the concentrator makes its oxygen from air, on the vehicle's power, which the fitting already draws; a bed's cylinder
+  supply burns fuel, the cabin's does not [authored, as the fitting's own description says].
+- **Cost**: nothing with Medical absent or nobody on a litter; otherwise one fitting check and a look at each patient's breathing per
+  pass. No perf recording needed by the round's order (not marked perf).

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework;
 using Phobos.Framework.Breathing;
 using Phobos.Framework.Defs;
 using Phobos.Framework.Health;
@@ -26,6 +27,25 @@ public static class OxygenService
         List<Pawn> patients = OxygenRule.WorstFirst(needing, Breathing, machine.Props.maxPatients);
         LinkedBeds.Give(patients, machine.Props.treatment ?? MedicalDefOf.PhobosMedical_OnOxygen, machine.Fuel, machine.Props.fuelPerPatientHour, intervalTicks);
         return new TreatmentPass(patients, notNeeding, held);
+    }
+
+    /// <summary>
+    /// Oxygen for patients carried by something with oxygen to give (slice 27 of the 6 Dec 2026 round; FDP7): a vehicle's litters under its
+    /// cabin oxygen. Each patient who needs it, by the same rule as a bed's (<see cref="NeedsOxygen"/>), is put on oxygen for the pass; the
+    /// concentrator needs no fuel, only the vehicle's power and running engine, which the vehicle has checked.
+    /// </summary>
+    public static void GiveCarried(Thing carrier, IReadOnlyList<Pawn> patients, Phobos.Framework.Health.CarriedCareKind care, int intervalTicks)
+    {
+        if ((care & Phobos.Framework.Health.CarriedCareKind.Oxygen) == 0) return;
+        var rules = PhobosRulesDef.Current<PhobosMedicalRulesDef>();
+        List<Pawn>? needing = null;
+        for (int i = 0; i < patients.Count; i++)
+            if (NeedsOxygen(patients[i], rules)) (needing ??= new List<Pawn>()).Add(patients[i]);
+        if (needing == null) return;
+        LinkedBeds.Give(needing, MedicalDefOf.PhobosMedical_OnOxygen);
+        if (Seen.Wants("medical.litter-oxygen", carrier))
+            Seen.Note("medical.litter-oxygen", carrier, string.Join(", ", needing.Select(static p => p.LabelShort)), null,
+                new[] { new KeyValuePair<string, double>("patients", needing.Count) });
     }
 
     public static OxygenStatus StatusOf(CompPhobosOxygenSupply machine, TreatmentPass pass) =>

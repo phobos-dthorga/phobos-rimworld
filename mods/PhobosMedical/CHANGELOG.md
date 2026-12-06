@@ -24,6 +24,14 @@ entry says the owner tested it.
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.48.0] - 2026-12-06 - Draft
+
+Oxygen on a vehicle's litters. Not yet tested in game (row 1965). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP7).
+
+### Added
+
+- **Litter patients breathe from a vehicle's cabin oxygen** (FDP7, slice 27 of the 6 Dec 2026 round): with D'thorga Framework's vehicles, a patient on an aircraft's litter who needs oxygen is put on the oxygen treatment while the aircraft's cabin oxygen works, by the same rule as a bed's oxygen supply, and with no cylinder to empty.
+
 ## [0.47.0] - 2026-12-06 - Draft
 
 The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.

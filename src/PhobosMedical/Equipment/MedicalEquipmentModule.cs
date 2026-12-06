@@ -39,7 +39,12 @@ public static class MedicalEquipmentMod
 
     public static MedicalEquipmentSettings Settings => MedicalMod.Settings.equipment;
 
-    internal static void Start() => Phobos.Framework.Health.SurgeryBars.Register(ChamberService.SurgeryBarReason);
+    internal static void Start()
+    {
+        Phobos.Framework.Health.SurgeryBars.Register(ChamberService.SurgeryBarReason);
+        // Slice 27 of the 6 Dec 2026 round (FDP7): a vehicle's cabin oxygen gives our oxygen treatment to a litter patient who needs it.
+        Phobos.Framework.Health.CarriedCare.Register(OxygenService.GiveCarried);
+    }
 
     internal static LoadReport Report(LoadReport report)
     {

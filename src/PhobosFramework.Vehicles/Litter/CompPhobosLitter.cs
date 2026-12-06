@@ -216,6 +216,9 @@ public sealed class CompPhobosLitter : VehicleComp, IThingHolder, IKeepsTicking
         }
         held.DoTick();
         if (!Vehicle.IsHashIntervalTick(TendCheckTicks)) return;
+        // Slice 27 of the 6 Dec 2026 round (FDP7): the cabin oxygen's masks reach the litters too, for whatever mod gives oxygen as a treatment.
+        if (held.Count > 0 && Phobos.Framework.Health.CarriedCare.Any && CruiseHeight.CabinOxygen(Vehicle))
+            Phobos.Framework.Health.CarriedCare.Give(Vehicle, held.InnerListForReading, Phobos.Framework.Health.CarriedCareKind.Oxygen, TendCheckTicks);
         TendAboard();
         // A doctor stays with the patients while there is care to give.
         if (Vehicle.AllPawnsAboard.Any(CanTend)) CrewOnStation.Engaged(Vehicle);

@@ -77,6 +77,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.487.0] - 2026-12-06 - Draft
+
+A patient on a vehicle's litter can breathe from its cabin oxygen. Not yet tested in game (row 1965). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP7).
+
+### Added
+
+- **Litter patients breathe from the cabin oxygen** (FDP7, slice 27 of the 6 Dec 2026 round): while an aircraft's cabin oxygen works, a patient on its litters who needs oxygen is given it, as in a hospital bed. It needs D'thorga Medical, which owns the oxygen treatment; without it, nothing changes.
+
+### For modders
+
+- **CarriedCare**, in Phobos.Framework.Health: a carrier of patients says what care it can give, and the mod that owns a treatment registers how to give it, so neither references the other.
+
 ## [0.486.0] - 2026-12-06 - Draft
 
 A jammed warning receiver still hears a shooter close enough. Not yet tested in game (row 1964). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP6).
