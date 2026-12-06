@@ -74,6 +74,7 @@
 - **A greyed Send button has its reason over it**, such as no way of mail reaching them now.
 - **Write a letter instead** opens the page to write on. A letter with no replies, such as a picture, opens that page at once.
 - **Sent says which letter a reply answered**.
+- **What our mail did**, at the top of Sent, opens a picture of it all: **on the left** what was sent, by kind, and the letters that came unasked; **on the right** what came of it, by kind of result, each with its total under it; **bands** between them. Choose **This season**, **This year** or **All kept**. Hover over a box to light its bands, and over a band for its figures. Each box on the right is as tall as **how many** results of that kind came, since mood, goodwill and silver cannot be weighed against each other; a kind is shared among the bands by the amount each brought.
 
 ### Ties
 

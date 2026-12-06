@@ -194,6 +194,7 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2042": [{"key": "radio.mail-did"}],
     "2041": [{"key": "radio.town-sheet"}],
     "2040": {"parts": {
       "How it came is a strip": [{"key": "radio.mail-journey"}],

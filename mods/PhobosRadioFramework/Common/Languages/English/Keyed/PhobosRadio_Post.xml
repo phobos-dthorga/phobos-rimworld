@@ -276,6 +276,23 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioSheet_HasLine>{THING} x{COUNT}</PhobosRadioSheet_HasLine>
   <PhobosRadioSheet_Lacks>Lacks: {LIST}.</PhobosRadioSheet_Lacks>
   <PhobosRadioSheet_Nothing>nothing</PhobosRadioSheet_Nothing>
+  <PhobosRadioDid_Title>What our mail did</PhobosRadioDid_Title>
+  <PhobosRadioDid_Open>What our mail did</PhobosRadioDid_Open>
+  <PhobosRadioDid_OpenTip>A picture of what was sent, by kind, and what came of it: goodwill, mood, favours, skill learnt, silver and the rest, with a band for each.</PhobosRadioDid_OpenTip>
+  <PhobosRadioDid_SentHead>What the colony sent, newest first.</PhobosRadioDid_SentHead>
+  <PhobosRadioDid_SpanSeason>This season</PhobosRadioDid_SpanSeason>
+  <PhobosRadioDid_SpanYear>This year</PhobosRadioDid_SpanYear>
+  <PhobosRadioDid_SpanAll>All kept</PhobosRadioDid_SpanAll>
+  <PhobosRadioDid_HowRead>Left: what was sent. Right: what came of it. Hover for figures.</PhobosRadioDid_HowRead>
+  <PhobosRadioDid_HowReadTip>Each box on the right is as tall as the number of results of its kind, since mood, goodwill and silver cannot be measured against each other. Each kind is shared among the bands by the amount each kind of letter brought. The figure under a box is its total.</PhobosRadioDid_HowReadTip>
+  <PhobosRadioDid_None>Nothing that was sent or came has had a result in this time.</PhobosRadioDid_None>
+  <PhobosRadioDid_Unasked>Letters that came unasked</PhobosRadioDid_Unasked>
+  <PhobosRadioDid_Results>{COUNT} results</PhobosRadioDid_Results>
+  <PhobosRadioDid_SourceTip>{WHAT}, sent by the colony, with any answer: {COUNT} results.</PhobosRadioDid_SourceTip>
+  <PhobosRadioDid_UnaskedTip>Letters nobody here asked for, such as news and pen friends' letters: {COUNT} results.</PhobosRadioDid_UnaskedTip>
+  <PhobosRadioDid_OutcomeTip>{KIND}: {COUNT} results, {TOTAL} in all.</PhobosRadioDid_OutcomeTip>
+  <PhobosRadioDid_BandTip>{WHAT} to {KIND}: {COUNT} results, {TOTAL} in all.</PhobosRadioDid_BandTip>
+  <PhobosRadioDid_TotalDays>{AMOUNT}, over {DAYS} days in all</PhobosRadioDid_TotalDays>
   <PhobosRadioTies_SeasonsPause>Pause</PhobosRadioTies_SeasonsPause>
   <PhobosRadioTies_SeasonsTip>Play the seasons back, from the first letter kept to now. Drag the slider to stop at one: the map and the ring show the ties as they stood then. A tie appears with its first letter, widens as its letters pass, and goes faint when none passed for {DAYS} days. How close a tie was then is judged by how many of its letters had passed.</PhobosRadioTies_SeasonsTip>
 </LanguageData>

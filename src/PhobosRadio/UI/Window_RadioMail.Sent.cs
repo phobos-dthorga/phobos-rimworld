@@ -64,6 +64,13 @@ public sealed partial class Window_RadioMail
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, Soft)) Widgets.Label(rect.ContractedBy(40f), "PhobosRadioSent_None".Translate());
             return;
         }
+        // Radio 0.281.0 (MA65): what all of it did, as a picture.
+        var head = new Rect(rect.x, rect.y, rect.width, 24f);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(head.x, head.y, head.width - 190f, head.height), "PhobosRadioDid_SentHead".Translate());
+        var did = new Rect(head.xMax - 180f, head.y, 180f, head.height);
+        TooltipHandler.TipRegion(did, "PhobosRadioDid_OpenTip".Translate());
+        if (Widgets.ButtonText(did, "PhobosRadioDid_Open".Translate())) Window_MailDid.Open(home);
+        rect.yMin = head.yMax + 4f;
         float high = 0f;
         foreach (SentRow row in sentRows) high += row.High + 4f;
         var view = new Rect(0f, 0f, rect.width - 16f, high);
