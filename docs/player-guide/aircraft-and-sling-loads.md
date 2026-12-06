@@ -233,6 +233,8 @@ aircraft within about 40, 90 or 150 km ([where they are](help-from-other-faction
 - **60 in a Harrier, 128 in a Hind**; the Chinook (120) and Caracal (60) once their **Self-Protection Suite** is fitted.
 - **Two go at every missile.** Each missile is then drawn off or not: **flares lure heat seekers, chaff lures radar-guided ones.**
   With a working warning receiver they go in time and work better; without, they go late and work half as well.
+- **The warning receiver sounds a tone** when a guided missile is launched at your aircraft, over a map you are looking at and on the
+  world map. A missile drawn off is seen flying at the flare or chaff it went for.
 - **Over a map, press the salvo button, or switch on "Automatic chaff and flares"** (off to start): it fires a salvo whenever anything
   is fired at the aircraft, unless one is already in the air, so it uses cartridges fast. A missile fired while the salvo is in the air
   may go for it, a rocket may go for a flare, and bullets are only dodged. Every aircraft with dispensers has the buttons.

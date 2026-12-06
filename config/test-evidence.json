@@ -236,6 +236,10 @@
       "a letter comes about two hours before": ["radio.satellite-plan-letter"],
       "at the window the silo launches": ["radio.satellite-plan-launch"]
     }},
+    "2005": {"parts": {
+      "a soft pulsing tone sounds once": ["aircraft.launch-tone"],
+      "A missile that is drawn off flies at the flares": ["aircraft.lured-chase"]
+    }},
     "2004": {"parts": {
       "Its contacts are marked on the world map": ["radio.carried-radar-marks"],
       "the pane says which vehicle sees it": ["radio.carried-radar-mark-selected"],

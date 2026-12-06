@@ -9085,5 +9085,42 @@
       "cfg": 1.0,
       "prompt": "A hydraulic power unit working under load in a machine shop: a deep, smooth, steady growl of gears turning in oil, with a soft rush of oil through a hose. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds"
     }
+  },
+  "MissileWarning": {
+    "name": "MissileWarning",
+    "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/MissileWarning.ogg",
+    "sha256": "5b78f63ec0c13d2df4f55bc0b264abf813e704f9af15c5a65625ece48e9c916e",
+    "master_sha256": "e0d578b5836f8d4c4fad87f1b793cfbed47aead36371c2fe9a2446c7e77cfe8f",
+    "fingerprint": "469b217f07d2c95346279633c47348ddb5ffc2fb0907c91403af4f55b3d82dcb",
+    "date": "2026-12-06",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -26.58 LUFS",
+      "gain_db": -9.48
+    },
+    "reference": {
+      "defName": "TinyBell",
+      "effective": "-47.5 LUFS",
+      "volume": [
+        9.0,
+        9.0
+      ],
+      "distance": null,
+      "channels": 2
+    },
+    "result": {
+      "lufs": -26.5,
+      "true_peak": -18.3,
+      "seconds": 1.46,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "kind": "synthesis",
+      "script": "assets/phobos-sounds/make_missile_warning.py",
+      "how": "10 soft pulses a second of a 1150 Hz tone with 0.18 of its second harmonic, 60 ms each, for 1.5 s",
+      "after": "the agent's own shape of a warning receiver's launch tone; nothing recorded is used"
+    }
   }
 }

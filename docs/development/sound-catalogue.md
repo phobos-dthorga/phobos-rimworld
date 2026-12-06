@@ -330,6 +330,7 @@ what was done about what had been measured on it.
 
 | ID | Sound | Hook | Note |
 | --- | --- | --- | --- |
+| S247 | The warning receiver's tone: a guided missile launched at the player's own aircraft | Code (`LaunchWarning`, D'thorga Framework 0.502.0), on the camera | **In, not yet heard in the game.** Made by arithmetic with `assets/phobos-sounds/make_missile_warning.py` (soft pulses of a 1,150 Hz tone, ten a second for 1.5 s; the agent's shape, for the owner to revise), level with the game's TinyBell. Listed here beside the radar's own made sound; it is D'thorga Framework's (aircraft-countermeasures.md ACM7) |
 | S187 | The radar heard on HF: twelve falling sweeps a second, as a receiver has them | Code (`RadarNoise.Calling`, as a spoilt HF call begins) and the HF bands tab's **Listen** button | **In, Radio 0.202.0, not yet heard in the game.** The owner chose a made sound modelled on their own recording (4 Dec 2026); the shape is the agent's. Made by arithmetic with `assets/phobos-sounds/make_radar_sweeps.py`; nothing of the recording is in it. Words stand over the caller, and the tab draws it |
 
 ## Planned, not built (sounds wait for the feature)

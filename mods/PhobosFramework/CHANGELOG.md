@@ -82,6 +82,20 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.502.0] - 2026-12-06 - Draft
+
+The pieces still owed from slice 12 (aircraft-countermeasures.md, in the development records), on the owner's card "Now" of 6 Dec 2026.
+Not yet tested in game (row 2005). No setting is new.
+
+### Added
+
+- **A missile drawn off by chaff or flares is seen going for them**: over a map, a lured missile or rocket flies at the flare (a heat
+  seeker, a rocket) or chaff bundle (a radar-guided one) nearest the aircraft, where it will be when the shot gets there, instead of
+  at a cell beside the aircraft. Under Combat Extended it still passes through.
+- **Your aircraft's warning receiver sounds a tone when a guided missile is launched at it**: soft fast pulses, as quiet as the
+  letter bell, over a map you are looking at and on the world map, under the one sound volume setting. A jammed receiver stays
+  quiet, and one volley gives one tone.
+
 ## [0.501.0] - 2026-12-06 - Draft
 
 What two sets of times share, for D'thorga Radio Framework's satellite planner. Not yet tested in game. No setting is new.

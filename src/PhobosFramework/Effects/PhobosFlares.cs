@@ -109,6 +109,8 @@ public sealed class MapComponent_PhobosFlares : MapComponent
     struct Chaff
     {
         public Vector3 at;
+        /// <summary>How far above its place on the ground it is drawn (Framework 0.502.0): the aircraft's drawn height when it was cut loose.</summary>
+        public Vector3 drop;
         public Vector3 drift;
         public int born;
         public float seed;
@@ -247,11 +249,43 @@ public sealed class MapComponent_PhobosFlares : MapComponent
         {
             // Chaff hangs where it was cut loose, at the aircraft's drawn height, and the wind carries it.
             at = p.ground + p.drop,
+            drop = p.drop,
             drift = downwind * p.look.chaffDrift + p.velocity * 0.15f,
             born = now,
             seed = Rand.Value * 100f,
             look = p.look,
         });
+    }
+
+    /// <summary>
+    /// Where a shot lured to a salvo goes (Framework 0.502.0; ACM11 in docs/development/aircraft-countermeasures.md, a lured missile chasing its
+    /// flare): the flare (<paramref name="flare"/>) or chaff bundle nearest <paramref name="near"/> within <paramref name="radius"/> cells, out or
+    /// about to leave, as it will be on the ground grid <paramref name="ticksAhead"/> ticks from now. Its drift is followed in a straight line
+    /// with no drag, near enough for a flight of a second or two [A]. False with none.
+    /// <para>Cost: a pass over the few flares and bundles out, only when a shot is lured.</para>
+    /// </summary>
+    public bool TryLurePoint(Vector3 near, bool flare, float radius, int ticksAhead, out Vector3 point)
+    {
+        Vector3 chosen = default;
+        int now = Find.TickManager.TicksGame;
+        const float step = 1f / GenTicks.TicksPerRealSecond;
+        float best = radius * radius;
+        bool found = false;
+        void Consider(Vector3 ground)
+        {
+            float apart = (ground - near).MagnitudeHorizontalSquared();
+            if (apart > best || !ground.ToIntVec3().InBounds(map)) return;
+            (best, chosen, found) = (apart, ground, true);
+        }
+        float ahead = Math.Max(0, ticksAhead) * step;
+        if (flare)
+            foreach (Flare f in flares) Consider(f.ground + f.velocity * ahead);
+        else
+            foreach (Chaff c in chaff) Consider(c.at - c.drop + c.drift * ahead);
+        foreach (Pending p in pending)
+            if (p.flare == flare) Consider(p.ground + p.velocity * Math.Max(0f, ahead - (p.at - now) * step));
+        point = chosen;
+        return found;
     }
 
     /// <summary>Where a flare is drawn: above its ground point by the share of the drop it has still to fall.</summary>

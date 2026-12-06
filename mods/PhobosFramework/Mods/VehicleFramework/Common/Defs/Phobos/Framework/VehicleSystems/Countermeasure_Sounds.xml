@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Framework 0.502.0 (docs/development/aircraft-countermeasures.md, ACM7). S247: the warning receiver's tone when a guided missile is
+       launched at the player's own aircraft, heard on the camera. Made by arithmetic (assets/phobos-sounds/make_missile_warning.py);
+       level with the game's TinyBell, at its volume. -->
+  <SoundDef>
+    <defName>Phobos_MissileWarning</defName>
+    <context>Any</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/VehicleSystems/MissileWarning</clipPath>
+          </li>
+        </grains>
+        <volumeRange>9</volumeRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+</Defs>

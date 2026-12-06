@@ -2408,6 +2408,19 @@
       "why": "The long-range mineral scanner's start is the game's nearest sound of some seconds from a machine that listens. 8 dB under it, as radio sounds are low and this one is a rattle (agent's choice)."
     },
     {
+      "name": "MissileWarning",
+      "use": "S247: the warning receiver's tone when a guided missile is launched at the player's own aircraft",
+      "picked": "2026-12-06",
+      "picked_by": "the agent, for the owner to revise (made by arithmetic, as the over-the-horizon radar's sweeps were)",
+      "candidate": "missile-warning/missile-warning.flac",
+      "kind": "oneshot",
+      "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/MissileWarning.ogg",
+      "reference": "TinyBell",
+      "offset_db": 0,
+      "volume": 9,
+      "why": "The game's letter bell is its sound for something to look at now without alarm; level with it, at its own volume, so a warning is heard and never shrill (agent's choice)."
+    },
+    {
       "name": "TurboRush",
       "use": "S114: a turbocharger on boost, a soft rush of air over the engine",
       "picked": "2026-12-05",

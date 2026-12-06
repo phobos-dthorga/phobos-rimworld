@@ -52,6 +52,30 @@ public static class AirborneEvasion
         return (beyond.Count > 0 ? beyond : near).TryRandomElement(out cell);
     }
 
+    /// <summary>How far from the aircraft a lured shot looks for the flare or chaff it goes for, in cells (authored): a salvo's spread.</summary>
+    const float LureRadius = 14f;
+
+    /// <summary>
+    /// The cell a lured shot flies at (Framework 0.502.0; ACM11 in docs/development/aircraft-countermeasures.md): where the nearest flare (a heat
+    /// seeker, a rocket) or chaff bundle (a radar-guided missile) of the salvo will be when the shot gets there, so it is seen going for it; a
+    /// cell beyond the aircraft where none is out yet, as before.
+    /// </summary>
+    public static bool TryLureCell(VehiclePawn vehicle, ThingDef shot, string kind, Vector3 origin, out IntVec3 cell)
+    {
+        bool flare = kind != nameof(Phobos.Framework.Rules.SeekerKind.Radar);
+        Vector3 here = vehicle.DrawPos;
+        float speed = shot.projectile?.SpeedTilesPerTick ?? 0f;
+        int ticks = speed > 0f ? Mathf.RoundToInt(Mathf.Sqrt((here - origin).MagnitudeHorizontalSquared()) / speed) : 0;
+        if (Phobos.Framework.Effects.MapComponent_PhobosFlares.For(vehicle.Map)?.TryLurePoint(here, flare, LureRadius, ticks, out Vector3 at) == true)
+        {
+            cell = at.ToIntVec3();
+            if (Seen.Wants("aircraft.lured-chase", vehicle, flare ? "Flare" : "Chaff"))
+                Seen.Note("aircraft.lured-chase", vehicle, kind + " after a " + (flare ? "flare" : "chaff bundle") + ", " + ticks + " ticks out", flare ? "Flare" : "Chaff");
+            return true;
+        }
+        return TryMissCell(vehicle, origin, out cell);
+    }
+
     /// <summary>Notes a dodge for the test list.</summary>
     public static void Noted(VehiclePawn vehicle) => Seen.Note("aircraft.own-evasion", vehicle);
 
@@ -98,9 +122,11 @@ public static class AirborneEvasionLaunchPatch
     public static void Prefix(Projectile __instance, Thing launcher, Vector3 origin, ref LocalTargetInfo usedTarget)
     {
         if (usedTarget.Thing is not VehiclePawn vehicle || __instance.def?.projectile is not { flyOverhead: false }) return;
+        // Framework 0.502.0 (ACM7): a guided shot at the player's aircraft is heard as its warning receiver's tone.
+        if (vehicle.Faction is { IsPlayer: true } && Seekers.Of(__instance.def) != Phobos.Framework.Rules.SeekerKind.None) LaunchWarning.OnMap(vehicle, launcher);
         // Framework 0.482.0 (ACM9 to ACM12): lured to the flares or chaff behind it first, then dodged.
         float lure = AirborneEvasion.LureFor(vehicle, launcher, __instance.def, out string kind);
-        if (lure > 0f && Rand.Chance(lure) && AirborneEvasion.TryMissCell(vehicle, origin, out IntVec3 lured))
+        if (lure > 0f && Rand.Chance(lure) && AirborneEvasion.TryLureCell(vehicle, __instance.def!, kind, origin, out IntVec3 lured))
         {
             usedTarget = lured;
             AirborneEvasion.NotedLure(vehicle, kind);
