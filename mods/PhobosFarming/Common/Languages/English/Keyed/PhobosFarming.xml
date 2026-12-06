@@ -16,6 +16,7 @@
   <PhobosFarming_GizmoMachineWorked>Machine-worked</PhobosFarming_GizmoMachineWorked>
   <PhobosFarming_GizmoMachineWorkedDesc>Mark this growing zone as a paddock for machines. Tractors can then plough, cultivate and sow it and a combine harvest it, row by row, and colonists keep off it unless "Hands may help" is on.\n\nA crop no machine of yours sows or cuts still needs hands: turn "Hands may help" on for it.</PhobosFarming_GizmoMachineWorkedDesc>
   <PhobosFarming_GizmoHandsMayHelp>Hands may help</PhobosFarming_GizmoHandsMayHelp>
+  <PhobosFarming_SowMachinesOnly>Machines alone work this field. Turn on Hands may help to let colonists sow it by hand.</PhobosFarming_SowMachinesOnly>
   <PhobosFarming_GizmoHandsMayHelpDesc>Let colonists sow and harvest this paddock by hand as well as machines. Off: they keep off it.</PhobosFarming_GizmoHandsMayHelpDesc>
   <PhobosFarming_PaddockMarked>{ZONE} is now a paddock for machines.</PhobosFarming_PaddockMarked>
   <PhobosFarming_PaddockUnmarked>{ZONE} is an ordinary growing zone again.</PhobosFarming_PaddockUnmarked>

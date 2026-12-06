@@ -19,6 +19,16 @@ tested in game unless an entry says the owner tested it.
   another mod's crop in a class moved to the repository's modders' page for farming, which the Workshop draft now links.
   Nothing in play changes.
 
+## [0.11.1] - 2026-12-06 - Draft
+
+The second hidden-buttons sweep (the owner's rule of 6 Dec 2026: "Never hide what is possible unless there's a strong reason for
+doing otherwise"). Not yet tested in game. No setting is new.
+
+### Fixed
+
+- **The game's Allow sowing button stays on a field machines alone work**, greyed out, saying that machines alone work the field
+  and that Hands may help lets colonists sow it by hand. It vanished before.
+
 ## [0.11.0] - 2026-12-06 - Draft
 
 The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.

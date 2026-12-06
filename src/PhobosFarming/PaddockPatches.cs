@@ -22,7 +22,10 @@ public static class Patch_ZoneGrowing_GetGizmos
         string allowSow = machineOnly ? "CommandAllowSow".Translate().Resolve() : "";
         foreach (Gizmo gizmo in original)
         {
-            if (machineOnly && gizmo is Command_Toggle toggle && toggle.defaultLabel == allowSow) continue;
+            // Farming 0.11.1 (the second hidden-buttons sweep, 6 Dec 2026): the game's own Allow sowing stays in view, greyed with why, where it
+            // was taken away (phobos-modkit rules/designs.md, "What is possible stays in view").
+            if (machineOnly && gizmo is Command_Toggle toggle && toggle.defaultLabel == allowSow)
+                toggle.Disable("PhobosFarming_SowMachinesOnly".Translate().Resolve());
             yield return gizmo;
         }
         foreach (Gizmo gizmo in Paddocks.Gizmos(zone)) yield return gizmo;

@@ -126,11 +126,13 @@ public class FloatMenuOptionProvider_PhobosCarryCabin : FloatMenuOptionProvider_
         if (clickedPawn is VehiclePawn || !clickedPawn.Downed || clickedPawn == context.FirstSelectedPawn) yield break;
         Pawn carrier = context.FirstSelectedPawn;
         NamedArgument patient = clickedPawn.LabelShort.Named("PAWN");
-        if (!carrier.CanReach(clickedPawn, PathEndMode.ClosestTouch, Danger.Deadly)) yield break;
+        // Framework 0.499.1 (the second hidden-buttons sweep, 6 Dec 2026): with no way to them, each order stays in view greyed with why, as the
+        // litter's does (phobos-modkit rules/designs.md, "What is possible stays in view").
+        string? noPath = carrier.CanReach(clickedPawn, PathEndMode.ClosestTouch, Danger.Deadly) ? null : "NoPath".Translate().CapitalizeFirst().Resolve();
         // Out of the cabin they lie in.
         if (VehicleCabins.WayOut(clickedPawn.Map) is { } wayOut)
         {
-            if (VehicleCabins.LeaveRefusal(wayOut.Vehicle) is string why)
+            if ((VehicleCabins.LeaveRefusal(wayOut.Vehicle) ?? noPath) is string why)
             {
                 yield return new FloatMenuOption("PhobosCabin_CannotCarryOut".Translate(patient, why.Named("REASON")), null);
                 yield break;
@@ -151,12 +153,13 @@ public class FloatMenuOptionProvider_PhobosCarryCabin : FloatMenuOptionProvider_
         {
             if (!VehicleCabins.Offered(vehicle)) continue;
             NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
-            if (VehicleCabins.EnterRefusal(vehicle, 2) is string why)
+            string? why = VehicleCabins.EnterRefusal(vehicle, 2) ?? noPath
+                ?? (carrier.CanReach(vehicle, PathEndMode.Touch, Danger.Deadly) ? null : "NoPath".Translate().CapitalizeFirst().Resolve());
+            if (why != null)
             {
                 yield return new FloatMenuOption("PhobosCabin_CannotCarryIn".Translate(patient, name, why.Named("REASON")), null);
                 continue;
             }
-            if (!carrier.CanReach(vehicle, PathEndMode.Touch, Danger.Deadly)) continue;
             yield return new FloatMenuOption("PhobosCabin_CarryIn".Translate(patient, name), () =>
             {
                 Job job = JobMaker.MakeJob(VehicleCabinDefOf.PhobosVehicleSystems_EnterCabin, vehicle, clickedPawn);

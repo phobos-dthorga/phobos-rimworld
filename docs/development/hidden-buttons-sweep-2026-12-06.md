@@ -1,6 +1,7 @@
 # Hidden buttons sweep (6 Dec 2026)
 
-**Status (6 Dec 2026):** built (D'thorga Framework 0.497.2, Radio Framework 0.248.1). Not yet tested in game.
+**Status (6 Dec 2026):** built (D'thorga Framework 0.497.2, Radio Framework 0.248.1; the second sweep in D'thorga Framework 0.499.1
+and Farming 0.11.1). Not yet tested in game.
 
 ## Read this first
 
@@ -69,3 +70,24 @@ added another way (a Harmony postfix building its own list, a float menu option,
   everywhere.
 - **Only where it belongs**: a town's, depot's or garage's buttons on other tiles; returning keepsakes at a town with none carried
   (it would show at every town visit).
+
+## The second sweep: right-click menus and added buttons (6 Dec 2026)
+
+The owner asked for the second sweep (6 Dec 2026, "Go ahead with the second sweep") to cover what the first could not: right-click
+(float menu) options, buttons our Harmony postfixes add to other mods' lists, and a Def's own commands. A second script listed 102
+conditions in 49 files; most are not about a button (job reservations, the "nothing here" line a menu shows when empty).
+
+| Found | The owner's answer | Mod |
+| --- | --- | --- |
+| Carry into a vehicle's cabin, and out of one, vanished when the carrier had no way there | **Greyed out with "No path"**, as the litter's carry order was already | Framework 0.499.1 |
+| The game's own Allow sowing vanished on a field machines alone work | **Greyed out, saying why** | Farming 0.11.1 |
+| Look through their things (identity cards) is hidden on an enemy still on their feet | **Keep hidden**: a strong reason, as every right-click in a fight would carry the line, and the Identity tab says why | Framework |
+
+- **The radio station's right-click** was already rebuilt to the rule by the radio menus work (Radio 0.252.0, "radio menus made
+  clear"): an empty group stays, greyed with why. Its groups say "nothing" when the station has no power, where the station's power is
+  the real reason; that was passed to that work rather than changed here.
+- **Kept hidden, by the first sweep's answers**: options for a thing they cannot apply to (a litter capture for somebody who cannot
+  be captured, fighting a fire with none burning, trade at a round's stop that is no town), gear not fitted (an extinguisher, a cargo
+  hook, a litter kit), states with their partner shown (a round's sling orders on and off a map, removing a fitting not fitted), settings
+  switched off (walk-in cabins, the fleet board's tab, soil care beyond paddocks) and what is not the player's.
+- **Def commands**: no Def of ours hides a command; the only switched-off tab is the fleet board's, by its setting.

@@ -82,6 +82,17 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.499.1] - 2026-12-06 - Draft
+
+The second hidden-buttons sweep, of right-click menus and buttons added to other mods' (the owner's rule of 6 Dec 2026: "Never hide
+what is possible unless there's a strong reason for doing otherwise"). Not yet tested in game. No setting is new.
+
+### Fixed
+
+- **Carry into a vehicle's cabin no longer vanishes when the way is blocked**: a colonist who cannot reach the vehicle, or the
+  person lying down, sees the order greyed out with "No path", as the litter's carry order already did. Carrying somebody out of a
+  cabin does the same.
+
 ## [0.499.0] - 2026-12-06 - Draft
 
 Location Matters, rows LM6 and LM7 (location-matters-lessons.md in the development records), on the owner's "Go with your leans", in one
