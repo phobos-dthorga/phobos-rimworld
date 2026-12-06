@@ -104,6 +104,16 @@ public static class SkyRule
     public static double HeardTiles(double listensTiles, double metres) =>
         listensTiles <= 0.0 ? 0.0 : Math.Min(listensTiles * HeardFactor, HorizonKilometres(metres) / WorldScaleRule.KilometresPerTile);
 
+    /// <summary>
+    /// How large a radar takes something to be, in square metres (slice 34 of the 6 Dec 2026 round, FDP14; the owner's card "Two settings:
+    /// friends only, or answering everyone"). An aircraft whose transponder answers every radar that asks, as airliners' do, is found by the
+    /// radar's interrogator as far as the radar reaches, however small it is [authored: the reply is a strong one-way signal, so the radar's
+    /// written reach for <see cref="WrittenFor"/> square metres stands in for the interrogator's]: never smaller than that, never past the
+    /// horizon. Friends only, it is its own size.
+    /// </summary>
+    public static double AnsweredSquareMetres(double squareMetres, bool answersEveryone) =>
+        answersEveryone ? Math.Max(squareMetres, WrittenFor) : squareMetres;
+
     /// <summary>How far a site reaches something, in tiles: what its missile flies and what its radar sees, whichever is less, and less again with nobody to warn it.</summary>
     public static double ReachTiles(double missileTiles, double radarTiles, double metres, double squareMetres, bool warned) =>
         Math.Min(missileTiles, SeesTiles(radarTiles, metres, squareMetres)) * (warned ? 1.0 : UnwarnedReach);

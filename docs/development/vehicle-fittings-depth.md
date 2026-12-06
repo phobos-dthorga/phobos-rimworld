@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 waits for the owner's card (`snorkel-wading-depth`; the agent leans to setting it aside). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 waits for the owner's card (`transponder-switch`; the agent leans to a civil mode instead of an off switch). Nothing in FDP is left unbuilt or unasked; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 waits for the owner's card (`snorkel-wading-depth`; the agent leans to setting it aside). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is built as a switch between friends only and answering everyone (the owner's card of 6 Dec 2026; Framework 0.492.0, Radio Framework 0.245.0, test row 1973). Nothing in FDP is left unbuilt or unasked; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -165,7 +165,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | **Built**, Framework 0.490.0, row 1968 |
 | FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | **Waits for a card** (`snorkel-wading-depth`): see "FDP12 waits" |
 | FDP13 | **Extra fuel weighs what it holds** | The fuel model | **Built**, Framework 0.491.0, row 1969 |
-| FDP14 | **A transponder you can switch off**: an unknown contact to every radar, ours and theirs | The radar's friend-or-foe rule (RD9) | [Radar on the move](radar-on-the-move.md). **Waits for a card** (`transponder-switch`): see "FDP14 waits" |
+| FDP14 | **A transponder you can switch off**: an unknown contact to every radar, ours and theirs | The radar's friend-or-foe rule (RD9) | [Radar on the move](radar-on-the-move.md). **Built as friends only or answering everyone** (Framework 0.492.0, Radio 0.245.0): see "FDP14 as built" |
 
 ## The four questions
 
@@ -371,9 +371,40 @@ D'thorga Framework 0.491.0; test row 1969. Not yet tested in game.
 - **Words**: both tanks' descriptions say that full they weigh as much more.
 - **Cost**: unchanged: a multiplication where a share was.
 
-## FDP14 waits (slice 34, 6 Dec 2026)
+## FDP14 as built (slice 34, 6 Dec 2026)
 
-Not built: asked as the card `transponder-switch` in `config/decisions.json`, with the agent's lean to a different switch.
+D'thorga Framework 0.492.0, Radio Framework 0.245.0; test row 1973. **Not yet tested in game.** No setting: a switch on each aircraft.
+
+**The owner's card (6 Dec 2026): "Two settings: friends only, or answering everyone"**, the agent's lean, over the off switch first asked and
+setting it aside. Why not the off switch, as the card's context found [observed in the code]: an ordinary transponder answers friends only
+(`RadarPicture.Identify`), so a hostile radar learns nothing from ours; our own batteries never fire at anything not hostile
+(`AirDefence.MayFireAt`); and the answer is what keeps an ally's mistakes rare. Switching off would only cost the player.
+
+- **The switch** (`Transponder`, `TransponderButton`): a toggle, "Transponder answers everyone", on every one of the player's aircraft (a
+  vehicle with Vehicle Framework's launcher), off as it comes, saved on the vehicle (`PhobosVehicleSystems_TransponderEveryone`). **Also in
+  flight on the world map**, where the choice matters most: Vehicle Framework offers an aircraft in flight none of its comps' buttons, so a
+  postfix on `AerialVehicleInFlight.GetGizmos` adds this one [A]. It borrows the radar station's picture until its own icon is drawn (owed:
+  a night-run icon).
+- **Answering everyone, against a site that is no enemy**: it knows whose the aircraft is and never fires at it by mistake, both on the way
+  (`SkyDanger_Sites`, which the prompt before a flight reads) and as it flies (`EnemySkies.Look`). Friends only, a neutral's or an ally's
+  site may still take it for an enemy with the friendly-fire setting on, as before.
+- **Answering everyone, against an enemy**: its radar finds the aircraft as far as it reaches, however small the aircraft is
+  (`SkyRule.AnsweredSquareMetres`: never less than the 10 m² a site's reach is written for [authored: the reply is a strong one-way signal,
+  so the radar's written reach stands in for its interrogator's]). Stations warn of it as far, and **the ground's clutter no longer hides it
+  low** in the Radio's fuller sum (`EnemyRadars.Sees`) [A: an interrogator's reply stands clear of clutter; only an echo is lost in it].
+  **The horizon and high ground still hide it**: a reply cannot pass the Earth's curve either.
+- **The radar picture**: an aircraft answering everyone is known at first sight on any scope (`RadarTarget.Civil`, Radio 0.213.0's
+  airliners' flag). For the player's own aircraft on the player's own scope nothing shows differently: it was a friend already.
+- **Any faction's aircraft** may answer everyone (`SkyTraveller.AnswersEveryone`); only the player's has the switch, and another faction's
+  keeps friends only [A]. **Not reached**: another mod's air defence (The Dead Man's Switch - Expedition's, through our tie-in) keeps its own
+  rules, which know nothing of transponders.
+- **Seen in play**: `vehicles.transponder-mode` (the switch, by mode), `aircraft.transponder-spared` (a site that is no enemy held its
+  fire), `aircraft.transponder-found` (an enemy site found it further off than its echo alone would show).
+- **Cost**: one saved bool, read where the sky sums already read the aircraft; nothing new runs.
+
+### What the card replaced
+
+Before the owner's answer the slice was held back and asked as the card `transponder-switch`, with the agent's lean to a different switch:
 
 - **What was found** [observed in the code]: an ordinary transponder answers friends only (`RadarPicture.Identify`), so a hostile radar
   learns nothing from ours; our own batteries never fire at anything not hostile (`AirDefence.MayFireAt`), so our own aircraft shown

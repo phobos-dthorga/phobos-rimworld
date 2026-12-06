@@ -14,7 +14,13 @@ namespace Phobos.Framework.Skies;
 /// <param name="Metres">How high above the ground it flies.</param>
 /// <param name="SquareMetres">How large a radar sees it: about 10 for a helicopter or a small transport.</param>
 /// <param name="ChanceFactor">What its own flares and jammers leave of a chance to hit it.</param>
-public sealed record SkyTraveller(Faction Of, float Metres, float SquareMetres, float ChanceFactor = 1f);
+/// <param name="AnswersEveryone">Its transponder answers every radar that asks, not friends only (slice 34 of the 6 Dec 2026 round, FDP14):
+/// anybody's radar finds it as far as it reaches, and nobody but an enemy fires at it.</param>
+public sealed record SkyTraveller(Faction Of, float Metres, float SquareMetres, float ChanceFactor = 1f, bool AnswersEveryone = false)
+{
+    /// <summary>How large a radar takes it to be: its own size, or at least the size a radar's reach is written for while its transponder answers everyone (<see cref="SkyRule.AnsweredSquareMetres"/>).</summary>
+    public float SeenSquareMetres => (float)SkyRule.AnsweredSquareMetres(SquareMetres, AnswersEveryone);
+}
 
 /// <summary>
 /// A way across the world map (Framework 0.458.0): straight, or round by one place. Plain sums over the globe; it saves nothing. With an end in orbit, or not known, it has no length and nothing

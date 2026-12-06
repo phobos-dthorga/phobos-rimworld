@@ -36,8 +36,10 @@ public static class EnemyRadars
     {
         RadioRulesDef rules = RadioRulesDef.Current;
         double perTile = rules.radarMetresPerWorldTile, metres = tiles * perTile;
-        double sum = radarTiles * perTile * System.Math.Pow(System.Math.Max(0.001, traveller.SquareMetres) / SkyRule.WrittenFor, 0.25);
-        if (traveller.Metres < rules.radarClutterMetres) sum = RadarRule.RangeAfterLossMetres(sum, rules.radarClutterDb);
+        double sum = radarTiles * perTile * System.Math.Pow(System.Math.Max(0.001, traveller.SeenSquareMetres) / SkyRule.WrittenFor, 0.25);
+        // Radio 0.245.0 (slice 34 of the 6 Dec 2026 round, FDP14): a transponder's reply stands clear of the ground's clutter [authored, as an
+        // interrogator's reply does]; only an echo is lost in it.
+        if (traveller.Metres < rules.radarClutterMetres && !traveller.AnswersEveryone) sum = RadarRule.RangeAfterLossMetres(sum, rules.radarClutterDb);
         if (metres > RadarRule.SeenRangeMetres(sum, SkyRule.AntennaMetres, traveller.Metres)) return false;
         if (!MapComponent_PhobosRadar.Shadowed(site, at, SkyRule.AntennaMetres, traveller.Metres, metres, rules)) return true;
         if (Seen.Wants("radio.enemy-radar-shadowed")) Seen.Note("radio.enemy-radar-shadowed", null, tiles.ToString("0.0") + " tiles off, at " + traveller.Metres.ToString("0") + " m");

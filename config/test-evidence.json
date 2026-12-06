@@ -154,6 +154,7 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1973": {"parts": {"Each press says what the transponder now answers": ["vehicles.transponder-mode"], "the neutral or allied town is not named and never fires": ["aircraft.transponder-spared"], "the flight prompt names the enemy town where it did not before": ["aircraft.transponder-found"]}},
     "1971": {"parts": {"A pair whose quarter faces the sea sees further": ["radio.radar-sea-front"]}},
     "1970": {"parts": {"The receiver beside a town sees less far": ["radio.radar-site-town-noise"]}},
     "1969": {"parts": {"The one with the ferry tank weighs more": ["vehicles.extra-fuel-weighs"]}},

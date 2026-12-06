@@ -500,6 +500,12 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     /// </summary>
     public GroundJamMode AircraftJamChoice = GroundJamMode.Radar;
 
+    /// <summary>
+    /// Whether an aircraft's transponder answers every radar that asks, not friends only (slice 34 of the 6 Dec 2026 round, FDP14; the owner's
+    /// card: "Two settings: friends only, or answering everyone"). Off, as before, by default. Read and set through <see cref="Transponder"/>.
+    /// </summary>
+    public bool AnswersEveryone;
+
     /// <summary>Another faction's vehicle has had its one roll for arriving hotboxed (Framework 0.292.0: saved, so a load never rolls again).</summary>
     public bool RaiderHotboxRolled;
 
@@ -784,6 +790,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         Scribe_Values.Look(ref WindowsDown, "PhobosVehicleSystems_WindowsDown", false);
         Scribe_Values.Look(ref OpenToColony, "PhobosVisit_OpenToColony", true);
         Scribe_Values.Look(ref AircraftJamChoice, "PhobosJam_AircraftChoice", GroundJamMode.Radar);
+        Scribe_Values.Look(ref AnswersEveryone, "PhobosVehicleSystems_TransponderEveryone", false);
         Scribe_Values.Look(ref RaiderHotboxRolled, "PhobosLifeAboard_RaiderRolled", false);
         Scribe_Values.Look(ref serviceRequested, "PhobosVehicleSystems_ServiceRequested", false);
         Scribe_Values.Look(ref RefuelFromCargo, "PhobosVehicleSystems_RefuelFromCargo", false);
@@ -3974,6 +3981,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         {
             foreach (Gizmo gizmo in SearchlightButtons.For(this)) yield return gizmo;
         }
+        // Slice 34 of the 6 Dec 2026 round (FDP14): whom the transponder answers. In flight on the world map too (TransponderInFlight).
+        if (Transponder.Offered(Vehicle)) yield return TransponderButton.For(this);
         // A vehicle that won't start: the button sends the nearest colonist with a way to jump-start it (Framework 0.242.0).
         if (Vehicle.Spawned && JumpStartNeed() != null)
         {

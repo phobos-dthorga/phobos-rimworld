@@ -47,7 +47,7 @@ public static class SkySight
     public static void RegisterHearing(Func<PlanetTile, double, bool> hearing) => hears = hearing;
 
     public static bool Sees(PlanetTile site, double radarTiles, PlanetTile at, double tiles, SkyTraveller traveller) =>
-        tiles <= SkyRule.SeesTiles(radarTiles, traveller.Metres, traveller.SquareMetres) && (fuller?.Invoke(site, radarTiles, at, tiles, traveller) ?? true);
+        tiles <= SkyRule.SeesTiles(radarTiles, traveller.Metres, traveller.SeenSquareMetres) && (fuller?.Invoke(site, radarTiles, at, tiles, traveller) ?? true);
 
     /// <summary>Whether the player's own radars at home pick this one up.</summary>
     internal static bool Hears(SkySite site) => hears?.Invoke(site.Tile, Math.Max(site.Def.radarTiles, site.Def.warnsTiles)) == true;

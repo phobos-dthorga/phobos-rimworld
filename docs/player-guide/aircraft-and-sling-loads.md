@@ -210,6 +210,9 @@ and can hurt people in its seats. **It comes down at a crash site only if it can
 - **A prompt names the danger** before you send it near one.
 - **Warning receivers** (the Harrier, Hind, Mongoose, Chinook and Caracal) tell you when a radar tracks, locks on or launches.
 - **Low flyers are seen later**: helicopters and the low cruise stay under the radar's horizon longer.
+- **The transponder** (button **Transponder answers everyone**, on the map and in flight): off, as it comes, it answers only your own and
+  your allies' radars. On, as airliners fly, towns and stations that are not your enemies never fire at it by mistake, but **enemy radars
+  find it as far as they reach, however small or low it is**. Turn it on through neutral skies, and off over enemy ground.
 - **The Dead Man's Switch - Expedition's air defence sees aircraft** turns it off.
 
 **Enemy towns' own missiles** (setting **Enemy air defences fire at your aircraft**, off to start): some larger enemy towns fire at

@@ -124,7 +124,7 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
         foreach (SkyStation station in stations)
         {
             if (!station.Stands || station.faction != faction || station.def.warnsTiles <= 0f) continue;
-            double sees = SkyRule.SeesTiles(station.def.warnsTiles, way.Traveller.Metres, way.Traveller.SquareMetres);
+            double sees = SkyRule.SeesTiles(station.def.warnsTiles, way.Traveller.Metres, way.Traveller.SeenSquareMetres);
             if (way.TilesFrom(station.tile, out double at) > sees) continue;
             // Near the station where it passes the station; near enough to the site, if the two are not a whole reach apart along the way.
             if (System.Math.Abs(at - share) * way.Tiles <= sees) return true;

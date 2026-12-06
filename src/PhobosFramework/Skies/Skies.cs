@@ -126,11 +126,12 @@ public sealed class SkyDanger_Sites : SkyDanger
         {
             if (site.Def.missileTiles <= 0f || site.Faction == traveller.Of) continue;
             bool enemy = site.Faction.HostileTo(traveller.Of);
-            if (!enemy && !FrameworkMod.Settings.friendlyFire) continue;
+            // Slice 34 of the 6 Dec 2026 round (FDP14): a transponder answering everyone tells a site that is no enemy whose it is.
+            if (!enemy && (traveller.AnswersEveryone || !FrameworkMod.Settings.friendlyFire)) continue;
             double tiles = way.TilesFrom(site.Tile, out double share);
             if (tiles > site.Def.missileTiles) continue;
             bool warned = skies.Warned(site.Faction, way, share);
-            double reach = SkyRule.ReachTiles(site.Def.missileTiles, site.Def.radarTiles, traveller.Metres, traveller.SquareMetres, warned);
+            double reach = SkyRule.ReachTiles(site.Def.missileTiles, site.Def.radarTiles, traveller.Metres, traveller.SeenSquareMetres, warned);
             double chance = SkyRule.Chance(site.Def.hitChance, tiles, reach, warned) * traveller.ChanceFactor * (enemy ? 1.0 : site.Def.mistakeShare);
             if (chance > 0.0) yield return new SkyThreat(def, site.Says, site.Faction, chance, share, !enemy, site);
         }

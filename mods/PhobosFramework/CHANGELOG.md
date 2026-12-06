@@ -77,6 +77,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.492.0] - 2026-12-06 - Draft
+
+The transponder's switch. Not yet tested in game (row 1973). No setting is new: a switch on each aircraft. The design is docs/development/vehicle-fittings-depth.md (FDP14).
+
+### Added
+
+- **The transponder answers friends only, or everyone** (FDP14, slice 34 of the 6 Dec 2026 round; the owner's card "Two settings: friends only, or answering everyone"): a button on each of your aircraft, on the map and in flight on the world map. Off, as it comes, it answers only your own and your allies' radars, as before. On, as airliners fly, towns and stations that are not your enemies never fire at it by mistake, but an enemy's radar finds it as far as that radar reaches, however small it is. Hills and the horizon still hide it. The button borrows the radar station's picture until its own is drawn.
+
+### For modders
+
+- **SkyTraveller.AnswersEveryone** and **SeenSquareMetres**; **SkyRule.AnsweredSquareMetres**, with tests; **Transponder** and its saved flag on the vehicle; a postfix on Vehicle Framework's AerialVehicleInFlight.GetGizmos adds the one button.
+
 ## [0.491.1] - 2026-12-06 - Draft
 
 The hook and searchlight settings name the Griffon. Not yet tested in game (row 1972). No setting is new.

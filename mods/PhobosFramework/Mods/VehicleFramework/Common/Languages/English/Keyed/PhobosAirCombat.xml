@@ -81,6 +81,14 @@ Radios: the pods turn to the radio bands instead. Every radio under it is drowne
 
 Radar and radios: each at half strength, the radar reaching about seven tenths as far. With a separate radio jammer fitted, the pods stay on radar at full strength and the radio jammer takes the radios.</PhobosJam_AircraftChoiceGizmoDesc>
   <PhobosJam_AircraftChoiceSet>The {VEHICLE}'s jamming pods now jam {MODE}.</PhobosJam_AircraftChoiceSet>
+  <PhobosTransponder_Button>Transponder answers everyone</PhobosTransponder_Button>
+  <PhobosTransponder_ButtonDesc>Off, as it comes: the transponder answers only your own and your allies' radars, so nobody else learns anything from it.
+
+On, as airliners fly: it answers every radar that asks. Towns and stations that are not your enemies know whose it is and never fire at it by mistake, but an enemy's radar finds it as far as that radar reaches, however small the aircraft is, and flying low no longer hides it in the ground's clutter. Hills and the horizon still hide it.
+
+Turn it on for a flight through neutral skies, and off again over enemy ground.</PhobosTransponder_ButtonDesc>
+  <PhobosTransponder_SetEveryone>The {VEHICLE}'s transponder now answers every radar that asks.</PhobosTransponder_SetEveryone>
+  <PhobosTransponder_SetFriends>The {VEHICLE}'s transponder now answers friends only.</PhobosTransponder_SetFriends>
   <!-- Inside a hostile jamming field (Framework 0.225.0). -->
   <PhobosJam_Jammed>The {VEHICLE} is being jammed: its radar shows only noise and its warning receiver is swamped. Both come back once it is out of the jamming.</PhobosJam_Jammed>
   <PhobosAirCombat_SkyClosed>The sky here is closed: the defenders' air defence is on alert, and the {VEHICLE} would be shot down on take-off. It opens again once their alert ends.</PhobosAirCombat_SkyClosed>

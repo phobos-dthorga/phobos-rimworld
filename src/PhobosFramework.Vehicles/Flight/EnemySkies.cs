@@ -53,7 +53,8 @@ public static class EnemySkies
     {
         AirTrackSpec track = AirCombat.Track(vehicle);
         double metres = AirCombat.TrackCruiseMetres(vehicle, track, out bool low);
-        return new SkyTraveller(vehicle.Faction, (float)(low ? track.lowCruiseMetres : metres), track.RadarSquareMetres, AirCombat.HitChanceFactor(vehicle));
+        return new SkyTraveller(vehicle.Faction, (float)(low ? track.lowCruiseMetres : metres), track.RadarSquareMetres, AirCombat.HitChanceFactor(vehicle),
+            Transponder.AnswersEveryone(vehicle));
     }
 
     /// <summary>Looks at what the aircraft has flown over since the last look.</summary>
@@ -68,6 +69,12 @@ public static class EnemySkies
             bool enemy = site.Faction.HostileTo(Faction.OfPlayer);
             if (!enemy && !FrameworkMod.Settings.friendlyFire) continue;
             double tiles = stretch.TilesFrom(site.Tile, out double share);
+            // Slice 34 of the 6 Dec 2026 round (FDP14): a transponder answering everyone tells a site that is no enemy whose it is.
+            if (!enemy && stretch.Traveller.AnswersEveryone)
+            {
+                if (tiles <= site.Def.missileTiles && Seen.Wants("aircraft.transponder-spared", vehicle)) Seen.Note("aircraft.transponder-spared", vehicle, site.Says);
+                continue;
+            }
             SkyContact? met = contacts.Find(c => c.site == site.Key);
             if (tiles > site.Def.missileTiles)
             {
@@ -78,6 +85,9 @@ public static class EnemySkies
             bool warned = skies.Warned(site.Faction, stretch, share) || skies.HeardLately(site.Faction, vehicle);
             double reach = site.Def.missileTiles * (warned ? 1.0 : SkyRule.UnwarnedReach);
             if (tiles > reach || !SkySight.Sees(site.Tile, site.Def.radarTiles, stretch.TileAt(share), tiles, stretch.Traveller)) continue;
+            if (stretch.Traveller.AnswersEveryone && tiles > SkyRule.SeesTiles(site.Def.radarTiles, stretch.Traveller.Metres, stretch.Traveller.SquareMetres)
+                && Seen.Wants("aircraft.transponder-found", vehicle))
+                Seen.Note("aircraft.transponder-found", vehicle, site.Says + ", " + tiles.ToString("0.0") + " tiles off");
             if (met == null)
             {
                 contacts.Add(met = new SkyContact { site = site.Key });

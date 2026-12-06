@@ -62,6 +62,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.245.0] - 2026-12-06 - Draft
+
+What a transponder answering everyone tells a radar. Not yet tested in game (row 1973). No setting is new. Needs D'thorga Framework 0.492.0. The design is docs/development/vehicle-fittings-depth.md (FDP14).
+
+### Changed
+
+- **An aircraft whose transponder answers everyone stands clear of the ground's clutter** to an enemy radar (FDP14, slice 34 of the 6 Dec 2026 round): its reply is found low where only an echo would be lost; hills and the horizon still hide it. On a scope it is known at first sight, as airliners are.
+
 ## [0.244.0] - 2026-12-06 - Draft
 
 The sea in front of an over-the-horizon array. Not yet tested in game (row 1971). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT13).

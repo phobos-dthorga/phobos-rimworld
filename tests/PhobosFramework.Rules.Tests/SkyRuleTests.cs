@@ -14,6 +14,26 @@ public class SkyRuleTests
 
     const double Degree = Math.PI / 180.0;
 
+    [Theory]
+    [InlineData(2.0, false, 2.0)]
+    [InlineData(2.0, true, SkyRule.WrittenFor)]
+    [InlineData(40.0, true, 40.0)]
+    [InlineData(40.0, false, 40.0)]
+    public void ATransponderAnsweringEveryoneIsFoundAsFarAsTheRadarReaches(double squareMetres, bool everyone, double seen)
+    {
+        Assert.Equal(seen, SkyRule.AnsweredSquareMetres(squareMetres, everyone), 9);
+    }
+
+    [Fact]
+    public void ASmallAircraftAnsweringEveryoneIsSeenAtTheWrittenReachButNeverPastTheHorizon()
+    {
+        double small = SkyRule.SeesTiles(10, 3000, 1.0), answered = SkyRule.SeesTiles(10, 3000, SkyRule.AnsweredSquareMetres(1.0, true));
+        Assert.True(answered > small);
+        Assert.Equal(SkyRule.SeesTiles(10, 3000, SkyRule.WrittenFor), answered, 9);
+        double low = SkyRule.SeesTiles(1000, 30, SkyRule.AnsweredSquareMetres(1.0, true));
+        Assert.Equal(SkyRule.SeesTiles(1000, 30, 1e6), low, 9);
+    }
+
     [Fact]
     public void ASiteBesideAWayIsAsFarAsItsOffset()
     {

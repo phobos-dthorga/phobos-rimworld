@@ -94,32 +94,6 @@
             "why": "Nothing a player sees would change, so the work buys nothing now; the depth model is small to build later if a mod adds deeper fordable water",
             "from": "docs/development/vehicle-fittings-depth.md",
             "asked": "2026-12-06"
-        },
-        {
-            "id": "transponder-switch",
-            "question": "What should switching an aircraft's transponder do (slice 34, FDP14)?",
-            "context": "FDP14 asked for a transponder you can switch off, making the aircraft an unknown contact to every radar. Reading the radar rules (RD9) showed the switch would only cost the player: an ordinary transponder already answers friends only, so a hostile radar learns nothing from it; our own batteries never fire at anything that is not hostile, so our own aircraft unknown on our scope is only a label; and an ally's site would lose the answer that keeps it from firing by mistake. A switch worth having needs something the answer gives away.",
-            "options": [
-                {
-                    "id": "civil-mode",
-                    "label": "Two settings: friends only, or answering everyone",
-                    "detail": "Friends only is today's. Answering everyone, as airliners do, tells every radar who it is: neutral and allied sites never fire at it by mistake, but hostile sites see it from as far as their radar reaches, whatever its size. A real choice for a flight through neutral skies, and a reason to go back to friends only over enemy ground"
-                },
-                {
-                    "id": "off-as-asked",
-                    "label": "Build the off switch as asked",
-                    "detail": "Off makes the aircraft unknown to every radar: allies' sites may fire at it by mistake as at any stranger, and our own scope shows it as unknown. Realism only; nothing is gained by switching off"
-                },
-                {
-                    "id": "set-aside",
-                    "label": "Set it aside",
-                    "detail": "Every aircraft answers its friends, as now"
-                }
-            ],
-            "lean": "civil-mode",
-            "why": "It is the real choice pilots make (civil modes on or off), and the only version that gives the player something to weigh",
-            "from": "docs/development/vehicle-fittings-depth.md",
-            "asked": "2026-12-06"
         }
     ]
 }
