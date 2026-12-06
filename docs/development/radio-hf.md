@@ -415,7 +415,7 @@ bands: the full run (above) had made every band's results, so the work was packi
 | Fan wires | The 80 m fan adds all seven higher bands, the 40 m fan six (30 m up), the 20 m fan four (17 m up); same steel and 0.5 dB each | [A]; the steel unchanged, a simplification |
 
 **Cost** [A]: the sky table is read once at load into memory, about 4.3 MB more; a call looks up one more band index per band a radio
-names, as before. Nothing new runs per tick. **Not yet tested in game.**
+names, as before. Nothing new runs per tick.
 
 ## 160 m, the top band (Radio 0.111.0, 30 Nov 2026)
 
@@ -464,7 +464,7 @@ LFMF covers 10 kHz to 30 MHz.
 | Pictures | Drawn as the others; the 160 m flat one at 32 pixels a cell, so its picture stays under 4,096 pixels wide | |
 
 **Cost** [A]: the sky table is held in memory as read, 1.4 MB more; a call looks up one more band index for a radio that names 160
-m. Nothing runs per tick. **Not yet tested in game.**
+m. Nothing runs per tick.
 
 ## Sources
 

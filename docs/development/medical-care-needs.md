@@ -4,7 +4,7 @@
 is in D'thorga Medical 0.28.0 ([as built](#as-built-medical-0280)), not yet tested in game (rows 590 to 592 of
 [the test pass](in-game-test-pass.md)). Slice C is in 0.29.0 as a breathing rescue ([as built](#as-built-medical-0290)), not yet
 tested in game (row 593): blood loss was left to More Injuries by the owner's choice. Slice D is in 0.30.0 (with Framework
-0.327.0) as protection while exposed ([as built](#as-built-medical-0300)), not yet tested in game (rows 605 to 607). Slice E, the
+0.327.0) as protection while exposed ([as built](#as-built-medical-0300)). Slice E, the
 long-term needs, is in 0.31.0 ([as built](#as-built-medical-0310)), each off until turned on, not yet tested in game (rows 613 to
 615). Every slice is built. The record's small gaps were closed on 27 Nov 2026 in 0.32.0 ([as built](#as-built-medical-0320)), not
 yet tested in game (rows 654 and 655). The owner answered all eight cards on 26 Nov 2026

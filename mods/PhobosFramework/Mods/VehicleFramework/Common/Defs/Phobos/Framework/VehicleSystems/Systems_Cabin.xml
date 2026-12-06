@@ -5,7 +5,7 @@
     aboard instead of the weather (the Framework's held-temperature hook), on maps and in caravans alike. The cab drifts toward the
     outside, and toward the heater's or the air conditioner's target while one runs with the engine; at a caravan's night camp an
     optional night heater (a player setting) burns a little fuel to keep it warm. Open cabs (a loadout's cabin block, or a vehicle's
-    PhobosVehicleCabinExtension) have no cab: this system stands down for them. Not yet tested in game.
+    PhobosVehicleCabinExtension) have no cab: this system stands down for them.
 
     Figures, all authored: the heater holds 18 degrees C and the air conditioner 24 in mild weather; the insulation closes the gap to
     the outside at 2 an hour (a parked cab meets the air in about an hour and a half); the heater pulls at 6 an hour (in -20 outside

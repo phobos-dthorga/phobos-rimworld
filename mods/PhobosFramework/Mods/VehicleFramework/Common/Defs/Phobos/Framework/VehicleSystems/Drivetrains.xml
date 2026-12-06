@@ -2,7 +2,7 @@
 <Defs>
   <!--
     Drivetrain archetypes (docs/development/vehicle-drivetrain-design.md), chosen by the default loadouts by what a vehicle is: its
-    mass, its tracks, whether it floats or flies. Not yet tested in game. Every figure is authored unless named here; each is a
+    mass, its tracks, whether it floats or flies. Every figure is authored unless named here; each is a
     starting point to replace with a published gearbox and engine:
     - Light wheeled petrol: Jolt Physics' default gear ratios and shift rpm pair (a game engine's defaults, not a measured vehicle).
     - Peak torque near two thirds of rated rpm, the shape of a typical diesel or petrol curve (secondary, general).

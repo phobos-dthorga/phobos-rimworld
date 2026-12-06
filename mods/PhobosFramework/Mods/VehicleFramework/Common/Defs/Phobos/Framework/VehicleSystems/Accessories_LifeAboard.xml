@@ -5,7 +5,7 @@
     docs/development/vehicle-hotboxing.md). A stereo in the dash and a reading light in the cab roof, made from kits at the vehicle parts bench
     and fitted as the camp gear is; each draws on the vehicle's electrics while it is used. And hotboxing's two memories. Every cost, weight,
     draw and figure is authored, agent defaults for the owner to revise, except the memories' +3 and -5 (the owner's starting figures,
-    12 Nov 2026). Not yet tested in game.
+    12 Nov 2026).
   -->
 
   <ThingDef ParentName="PhobosCampKitBase">

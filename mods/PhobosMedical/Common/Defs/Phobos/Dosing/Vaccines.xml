@@ -5,7 +5,7 @@
     per class of disease, a third head start). A vaccine gives a condition lasting a year; while it lasts, a disease of its class that
     takes hold has its immunity start a third of the way up (HediffComp_PhobosPrimedImmunity), so the patient usually wins the race and
     can still lose. It never makes anyone immune, unlike penoxycyline. Made at the drug lab. Costs, work and the year are authored.
-    Pictures: one paid master, recoloured by class by script. Not yet tested in game.
+    Pictures: one paid master, recoloured by class by script.
   -->
   <ThingDef ParentName="MakeableDrugBase">
     <defName>PhobosMedical_VaccineBacterial</defName>

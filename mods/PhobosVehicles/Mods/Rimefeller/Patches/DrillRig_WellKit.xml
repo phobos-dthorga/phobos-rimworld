@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-  <!-- The drill rig's oil well kit (docs/development/vehicle-drill-rig.md), only with Rimefeller. Costs authored; the steel and work of a well are read from Rimefeller's own derricks. Node keys are saved in the game: never rename or remove one. Not yet tested in game. -->
+  <!-- The drill rig's oil well kit (docs/development/vehicle-drill-rig.md), only with Rimefeller. Costs authored; the steel and work of a well are read from Rimefeller's own derricks. Node keys are saved in the game: never rename or remove one. -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_DrillRig_UpgradeTree"]/nodes</xpath>
     <value>

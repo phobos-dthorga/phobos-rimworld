@@ -7,7 +7,7 @@
        could be given it twice. The owner's card of 30 Nov 2026, "Fitting only", retired the node: the trucks take the kit as a fitting
        like every other vehicle, and the antenna follows the fitting. A truck saved with the node done is given the fitting at its next
        load (the fitting's replacesUpgradeNodes). The trucks still carry the vehicle control radio, as every design with a D'thorga
-       loadout does, off the net until the kit is fitted. Not yet tested in game. -->
+       loadout does, off the net until the kit is fitted. -->
   <!-- The Talus tipper truck: the kit's antenna on the cab while it is fitted (D'thorga Vehicles 0.117.2, the owner's pick of 25 Nov 2026). -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_Tipper"]/comps/li[@Class="Phobos.VehicleSystems.CompProperties_PhobosNodeLooks"]/slots</xpath>

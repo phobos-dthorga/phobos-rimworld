@@ -3,7 +3,7 @@
   <!--
     What the ground under an aircraft on our own flight does to it as it lifts off or touches down (Framework 0.158.0; the owner's decision
     of 18 Nov 2026, docs/development/vehicle-osprey.md, "What it lands on"). The first loaded instance wins; another mod may patch it. Every
-    figure is authored for play. Not yet tested in game.
+    figure is authored for play.
   -->
   <Phobos.VehicleSystems.PhobosLandingSurfaceRulesDef>
     <defName>PhobosLandingSurfaceRules</defName>

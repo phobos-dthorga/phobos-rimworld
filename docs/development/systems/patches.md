@@ -76,7 +76,7 @@ The parts, grouped by kind. Each names its folder (`mods/PhobosPatches/Mods/<Fol
 - **Row 23, Nice Research Tab with Vanilla Expanded Framework.** Two threads editing one cached unlock list can leave a blank in
   it, and the research tab throws. A lock around each read, and blanks removed.
 - **Row 30, Apex Mechanoids.** Whether a repair station has claimed a mech is asked of every building on the map. A transpiler
-  hands its own loop the map's repair stations instead (`RepairStationSearch`). Not yet tested in game.
+  hands its own loop the map's repair stations instead (`RepairStationSearch`).
 
 Rows 13, 17, 19, 20, 22 and 30 stand down by themselves, in effect, once the fault is fixed; rows 3, 4, 6 and 16 only in part; rows 2,
 5, 7, 14, 15 and 23 need a check after each update ([register](../temporary-patches.md)). Rows 8 to 12, 18, 21 and 24 belong to

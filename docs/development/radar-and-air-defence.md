@@ -1,14 +1,14 @@
 # Radar, air defence and countermeasures: what a radar adds beyond missiles (28 Nov 2026)
 
 **Status (28 Nov 2026):** **slices 1 and 2 are built** (RD1, RD2, RD3, RD6, RD7, RD8, RD9; Radio Framework 0.74.0, D'thorga Framework
-0.384.0, test rows 808 to 813, not yet tested in game), with tie-ins for InterRim Ballistic Missile, Combat Extended, Fortified Features
+0.384.0, test rows 808 to 813), with tie-ins for InterRim Ballistic Missile, Combat Extended, Fortified Features
 Framework and Dubs Rimatomics ([as built](#slices-1-and-2-as-built-28-nov-2026)); **slice 3 is built** (RD4 rain and clutter, RD5 jamming by
-the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 831, not yet tested in game;
+the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 831;
 [as built](#slice-3-as-built-29-nov-2026)). **The radar's buildings load from Radio Framework 0.84.0**, with the owner's
 picked pictures (paid art, about US$1.13 in all, 29 Nov 2026). One rule was built before them,
 as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). **Slice 4, part 1 is built** (RD10 and RD11: three missile batteries; Radio Framework 0.85.0,
-D'thorga Framework 0.388.0, test rows 845 to 849, not yet tested in game, **buildable from Radio Framework 0.91.0**, with the owner's picked pictures (paid art, about US$1.66 in all, 30 Nov 2026);
-[as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882, not yet tested in game). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
+D'thorga Framework 0.388.0, test rows 845 to 849, **buildable from Radio Framework 0.91.0**, with the owner's picked pictures (paid art, about US$1.66 in all, 30 Nov 2026);
+[as built](#slice-4-as-built-30-nov-2026)). **The data link between colonies has a speed since Radio Framework 0.173.0** ([as built](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882). **RD14's batteries on the world map are built** (Framework 0.460.0, [with the dispatches](faction-dispatches.md#your-own-aircraft-and-your-own-batteries)). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
 owner's word ([order of slices](#an-order-of-slices-agents-default)). **Amended 6 Dec 2026** ([radar on the move](radar-on-the-move.md)):
 RD8's contacts on the world map become clickable, labelled marks with one selected object (the owner's card), not a world object each;
 radars carried by vehicles, aircraft and boats (with RD30's marine radar) are designed there.
@@ -167,7 +167,7 @@ rain at the radar's tile. A contact on a map is checked in cells, where only wal
 
 **Other factions' ordinary flights and their missiles at each other**, for RD8 and RD9 to show, are built (Radio 0.213.0, [the sky](living-region.md#slice-4-the-sky-as-built-radio-02130)), with trails and a past ([how things changed](history-views.md)). Our own air defence must then leave the ones that mean no harm alone.
 
-**Helpers on their way to you** can be shot down by enemies of theirs, with a setting that is off to start: the sites on the world map are built in D'thorga Framework 0.458.0 ([the way there](faction-dispatches.md#the-way-there-and-what-is-on-it), FD20 and FD24). **RD14's batteries on the world map are these same sites**; **they fire at your own aircraft too from 0.460.0** with Radio Framework 0.212.0, with a setting of their own, off to start ([as built](faction-dispatches.md#your-own-aircraft-and-your-own-batteries), rows 1769 to 1777, not yet tested in game). Of RD14 a battery on an attacked base's map and raiders' shoulder-launched missiles (RD12) remain.
+**Helpers on their way to you** can be shot down by enemies of theirs, with a setting that is off to start: the sites on the world map are built in D'thorga Framework 0.458.0 ([the way there](faction-dispatches.md#the-way-there-and-what-is-on-it), FD20 and FD24). **RD14's batteries on the world map are these same sites**; **they fire at your own aircraft too from 0.460.0** with Radio Framework 0.212.0, with a setting of their own, off to start ([as built](faction-dispatches.md#your-own-aircraft-and-your-own-batteries), rows 1769 to 1777). Of RD14 a battery on an attacked base's map and raiders' shoulder-launched missiles (RD12) remain.
 
 ## Part 3: our own air defence
 

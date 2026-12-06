@@ -4,7 +4,7 @@
     The lithium house battery (Framework 0.333.0; the owner's card of 27 Nov 2026, "both, as two fittings": lead-acid early, lithium as a better
     fitting behind later research; docs/development/house-battery.md). The lead-acid one's sibling (Systems_HouseBattery.xml), on the same tray
     and the same quantity, houseCharge, so the camp loads, the dashboard and the charge carried in the battery work the same for either. It runs
-    only once a lithium house battery is fitted (needsGrant). Not yet tested in game.
+    only once a lithium house battery is fitted (needsGrant).
 
     Sources and labels:
     - A lithium iron phosphate (LiFePO4) battery of 100 Ah weighs roughly 11 to 13 kg, and may be used down to about a tenth of its charge

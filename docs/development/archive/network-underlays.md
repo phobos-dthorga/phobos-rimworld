@@ -3,7 +3,7 @@
 **Status (17 Nov 2026):** built in D'thorga Framework 0.107.0 to 0.108.4 and 0.116.1: the rule, pieces beneath every parked vehicle,
 **hidden pieces from 0.108.1** (the owner's reversal), the plumbing overlay joining up, hidden chemfuel pipes, N10 (parked vehicles refuel
 from a chemfuel line) and no conduit built over a parked vehicle's own wiring; not built: N4 and N7, which turned out not to be needed
-(the tap and the depot bay already join their nets). Not yet tested in game.
+(the tap and the depot bay already join their nets).
 
 What our buildings and vehicles lay beneath themselves to join a network (plumbing, power, Vanilla Expanded Framework's pipe nets),
 what changed in D'thorga Framework 0.107.0 to 0.108.1, and an audit of everything of ours that uses a piped supply or power, with proposals for
@@ -41,7 +41,7 @@ How it is built (agent's design): `PipeUnderlay` lays the piping mod's own hidde
 | A player vehicle that takes water, or a tanker with Dubs water or septic ports | Parked, with plumbing under or against it | Looks about once every 33 game seconds (8 rare ticks), and when it stops; leaves as soon as it starts moving |
 | A tanker or rig with a Vanilla Expanded Framework fluid | The same, for that fluid's net | A net with no hidden pipe lays its ordinary one, under the vehicle |
 
-Not yet tested in game. In particular unproven: that spawning hidden pipes under a parked vehicle leaves Vehicle Framework's pathing alone, and that a gravship carries a building's or a vehicle's laid pipes as expected.
+In particular unproven: that spawning hidden pipes under a parked vehicle leaves Vehicle Framework's pathing alone, and that a gravship carries a building's or a vehicle's laid pipes as expected.
 
 ## The rule, as built (Framework 0.107.0)
 
@@ -190,10 +190,10 @@ Expanded Framework pipe, Dubs Bad Hygiene and Rimefeller comps), and from the ve
 | N4 | **Bottle tap (Water Tap)** | Water | Dubs Bad Hygiene's own fixture comp | **No** | **Not built, and not needed** (13 Nov 2026): the tap carries Dubs Bad Hygiene's own pipe comp on its cell, so it joins the plumbing as Dubs' sinks and toilets do: a pipe touching it connects. A pipe beneath it would make two pipe comps in one cell, which Dubs refuses with an error (DubsBadHygiene HygienePipeMapComp, "More than 1 pipe comp in the same cell"), and our underlay would find the cell piped and lay nothing |
 | N5 | Liquid oxygen store, oxygen concentrator, nebuliser, hyperbaric chamber, oxygen trolley, bedside stand (Medical) | Power, oxygen | Wired; oxygen as cylinders or the framework's own comps | No | Keep: wired power is the game's convention for a building, and the oxygen net is the framework's own |
 | N6 | Anaesthesia machine, burn unit bed, ventilator, gas alarm (Medical) | Power | Wired | No | Keep |
-| N7 | Depot bay, vehicle parts bench, dyno bay, power point (Framework) | Power; the bay also holds fuel | Wired; the bay's tank is filled by hand | No | Keep power wired. **The bay already fills from a chemfuel pipe** (found 13 Nov 2026): Vanilla Expanded Framework adds its own pipe refill (CompRefillWithPipes) at start-up to every building whose refuelable tank takes a fuel some net links to (PipeSystem AutoLinkRefuelables), and the bay's tank takes chemfuel, which Vanilla Chemfuel Expanded's line links at 1 unit to 1 chemfuel. A pipe touching the bay joins it, as with any Vanilla Expanded building; nothing of ours is built. Not yet tested in game |
+| N7 | Depot bay, vehicle parts bench, dyno bay, power point (Framework) | Power; the bay also holds fuel | Wired; the bay's tank is filled by hand | No | Keep power wired. **The bay already fills from a chemfuel pipe** (found 13 Nov 2026): Vanilla Expanded Framework adds its own pipe refill (CompRefillWithPipes) at start-up to every building whose refuelable tank takes a fuel some net links to (PipeSystem AutoLinkRefuelables), and the bay's tank takes chemfuel, which Vanilla Chemfuel Expanded's line links at 1 unit to 1 chemfuel. A pipe touching the bay joins it, as with any Vanilla Expanded building; nothing of ours is built. |
 | N8 | Our vehicles that take water | Water | Plumbing beneath them while parked against a run | Yes, hidden since 0.108.1 | Keep |
 | N9 | Bulk tanker, drill rig | Each net its contents or outlets use; Dubs plumbing and septic | Pipes beneath while parked against a run | Yes, hidden since 0.108.1 | Keep |
-| N10 | **Every fuelled vehicle of ours** | Chemfuel | Refuelled by hand, a tanker or a depot bay | No | **Built: Framework 0.107.0, not yet tested in game.** A parked fuelled vehicle of the player's joins any net whose linkToRefuelables names its own fuel (Vanilla Chemfuel Expanded's chemfuel line), lays that line's visible pipe beneath it, and with its engine off and not set up fills from the net's storage at 30 an hour (authored, as the depot bay's pump; at most an hour a look), converting the net's units by its ratio (PipeRefuelRule, with tests). Other factions' vehicles do not: only the player's join pipes, as for every link |
+| N10 | **Every fuelled vehicle of ours** | Chemfuel | Refuelled by hand, a tanker or a depot bay | No | **Built: Framework 0.107.0.** A parked fuelled vehicle of the player's joins any net whose linkToRefuelables names its own fuel (Vanilla Chemfuel Expanded's chemfuel line), lays that line's visible pipe beneath it, and with its engine off and not set up fills from the net's storage at 30 an hour (authored, as the depot bay's pump; at most an hour a look), converting the net's units by its ratio (PipeRefuelRule, with tests). Other factions' vehicles do not: only the player's join pipes, as for every link |
 | N11 | Electric vehicles | Power | Charge parked beside a powered building or over a conduit | No | Keep: they read the grid as it stands; nothing to lay |
 | N12 | Generator set | Power | The cable end, or conduits beneath it (0.107.0) | Yes, when set up that way | Built |
 | N13 | Radio framework's coax, mast, whip, base station | Its own feedline net | Its own pipes | No | Not reviewed: the radio framework is on the back burner (owner, 9 Nov 2026) |
@@ -241,7 +241,7 @@ etc. all act fine regarding this, it's only the power conduits").** An ordinary 
 them, while a hidden one was refused. From Framework 0.116.1 no conduit can be built over a parked vehicle's own conduits: a placement rule of
 ours (`PlaceWorker_PhobosVehicleConduit`), added by an XML patch to the game's power conduit and so inherited by the hidden and waterproof ones
 and Vanilla Expanded Framework's, refuses a cell holding a piece we laid while Vehicle Framework says a vehicle stands on it, and says why. A
-line run to the vehicle's edge still joins it. Under our buildings the rule above stands. Not yet tested in game.
+line run to the vehicle's edge still joins it. Under our buildings the rule above stands.
 
 ## Who chose what
 

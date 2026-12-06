@@ -6,7 +6,7 @@
     framework's rule of 12 kg per Mass these came out with bikes three times too heavy and tanks a tenth of their weight.
     Every figure is AUTHORED: a round weight for a real vehicle of the class the description names, approximate, general. Three
     follow a real aircraft and say so (secondary sources, approximate). Engine power follows the drivetrain's power per tonne,
-    except where a figure is given (motorcycles, whose power per tonne is far above a car's). Not yet tested in game.
+    except where a figure is given (motorcycles, whose power per tonne is far above a car's).
   -->
   <!-- Dirtbike: an off-road motorcycle, about 110 kg; a 250 cc dirt bike makes about 30 kW (approximate, general) -->
   <Operation Class="PatchOperationAddModExtension">

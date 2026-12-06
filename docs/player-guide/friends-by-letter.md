@@ -5,7 +5,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **You need a station that carries mail** ([radio mail](radio-mail.md)), and **recreation time**. Writing is recreation, half an hour on a chair at a table, or at a radio desk if that is nearer.
 - **It is slow on purpose.** One letter goes each way about every 6 days.
 - **Their letters come to the Personal folder**, which is quiet. Only somebody who asks to live with you is told of loudly, with 15 days to answer.

@@ -1,6 +1,6 @@
 # Water in bed: drippers and feeding tubes (3 Dec 2026)
 
-**Status (3 Dec 2026):** built in D'thorga Framework 0.420.0 and D'thorga Patches 0.56.0. Not yet tested in game: rows 1167 to 1169 of
+**Status (3 Dec 2026):** built in D'thorga Framework 0.420.0 and D'thorga Patches 0.56.0. of
 [the test list](in-game-test-pass.md).
 
 The owner, 3 December 2026: "Nutrient Paste Drippers and Feeding Tubes should be able to deliver water from Dub's Hygiene as a soft-dependency

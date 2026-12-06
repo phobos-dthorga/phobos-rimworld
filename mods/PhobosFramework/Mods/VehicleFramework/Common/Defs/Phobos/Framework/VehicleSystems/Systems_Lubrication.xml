@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!--
-    The lubrication system: the oil's level, temperature and pressure. Design: docs/development/vehicle-systems-design.md. Not yet
-    tested in game.
+    The lubrication system: the oil's level, temperature and pressure. Design: docs/development/vehicle-systems-design.md.
 
     Sources and labels:
     - Engine oil runs at about 85 to 105 degrees C when warm and breaks down faster held above about 110 to 120. Secondary and low

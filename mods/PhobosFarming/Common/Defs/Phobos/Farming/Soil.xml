@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- Field care (Farming 0.9.0; docs/development/farming-soil.md): making the soil test kit, burning lime by hand, and the two jobs. The kit and what is spread are
-       D'thorga Framework's (Soil.xml there). Costs, times and prices are authored. Not yet tested in game. -->
+       D'thorga Framework's (Soil.xml there). Costs, times and prices are authored. -->
   <RecipeDef>
     <defName>PhobosFarming_MakeSoilTestKit</defName>
     <label>make soil test kit</label>

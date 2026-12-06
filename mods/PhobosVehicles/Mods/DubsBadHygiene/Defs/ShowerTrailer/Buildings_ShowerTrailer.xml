@@ -3,7 +3,7 @@
   <!--
     The shower trailer's working parts (D'thorga Vehicles 0.59.0; docs/development/vehicle-trailers.md, Q7). Each carries Dubs Bad Hygiene's own comps, so
     Dubs' plumbing treats them as its own kinds of thing; D'thorga Framework's CompPhobosTrailerPlumbing lays and lifts them with the trailer's set-up.
-    Marked DBHLite: Dubs drops them in its lite mode, as it drops its own towers and tanks. Not yet tested in game.
+    Marked DBHLite: Dubs drops them in its lite mode, as it drops its own towers and tanks.
 
     The stand-ins are hidden: not drawn, not selectable, beneath the trailer. The tower holds only a working amount, topped up from the trailer's tank;
     the septic tank is the trailer's waste tank and treats nothing by itself (a holding tank), 1,000 of Dubs' sewage units, about 70 flushes at Dubs'

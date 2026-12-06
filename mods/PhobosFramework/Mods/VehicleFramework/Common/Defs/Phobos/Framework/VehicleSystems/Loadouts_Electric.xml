@@ -6,7 +6,7 @@
     electrics charged by a DC-DC converter, the electric drivetrain (one fixed reduction), tyres and brakes, and the cab. No coolant,
     oil, gearbox or fuel-in-the-cold: an electric vehicle has none of them. Its night heater (Framework 0.104.0; owner, 12 Nov 2026) is
     its own: an electric heater that keeps the cab and the traction pack warm at a night camp from the pack's charge (Systems_Electric.xml,
-    nightHeaterShare), never the combustion heater's chemfuel. Not yet tested in game.
+    nightHeaterShare), never the combustion heater's chemfuel.
 
     Figures: a 12 V, 45 Ah battery as the combustion loadouts (Wikipedia, "Automotive battery", secondary); a DC-DC converter of about
     1.5 kW, so 100 A at 12 V (general, approximate); the computers' and contactors' draw at switch-on 0.02 Ah (authored). Brake wear

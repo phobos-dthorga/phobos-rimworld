@@ -7,7 +7,7 @@ in bulk at settlements.** Part of D'thorga Vehicles. [Back to working vehicles](
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#working-vehicles) lists for working vehicles.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#working-vehicles), for working vehicles.
 - **It comes with a bare deck. Fit a tank first** in its Upgrades tab.
 - **An empty tank must be purged before it carries something else.**
 - **Taking a tank off with a load in it spills the load.** A destroyed tank of something flammable explodes, more violently the

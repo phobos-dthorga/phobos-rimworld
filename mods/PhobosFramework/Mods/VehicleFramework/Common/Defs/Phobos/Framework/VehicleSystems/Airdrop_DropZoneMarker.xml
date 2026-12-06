@@ -5,8 +5,7 @@
     and less scatter"): a pathfinder's bright signal panel staked out on open ground, as real pathfinder teams mark a drop zone (the US Army's
     VS-17 panel, about 1.8 by 0.6 m [S]). Drops aimed within 15 cells of one scatter half as much, and less again by day, when it puts up
     violet smoke for the run-in (the owner's card of the same day: "Panel plus smoke"); by night its lights are on. The drop targeter opens on
-    it; an ally's supply drop aims at it. Cost, work, hit points and the lights' reach and colour authored, for the owner's review. Not yet
-    tested in game.
+    it; an ally's supply drop aims at it. Cost, work, hit points and the lights' reach and colour authored, for the owner's review.
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>Phobos_DropZoneMarker</defName>

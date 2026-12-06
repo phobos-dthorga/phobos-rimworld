@@ -10,7 +10,7 @@
     Every figure is authored [A], for the owner to revise, sized against the colony's three radars (gap-filler: X band, 25 kW, 28 dBi; air
     search: S band, 100 kW, 33 dBi; long range: L band, 1 MW, 38 dBi; mods/PhobosRadioFramework/Radar/Defs/Radar.xml). Both tell a moving
     echo from the ground's (tellsMoving), as real early-warning and ground surveillance radars do, so looking down costs them no clutter but a
-    target standing still is lost. Not yet tested in game (test row 1975).
+    target standing still is lost. (test row 1975).
   -->
 
   <!-- ===== The parts ===== -->

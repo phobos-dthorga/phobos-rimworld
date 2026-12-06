@@ -9,7 +9,7 @@
     length). Its picture is borrowed from the Pintle flatbed, scaled evenly by 8/7 to 4.57 x 9.14, until its own is made (owner's rule: no stand-in body art).
     Authored, labelled approximate: 2,500 litres (the Ullage's general tank holds 3,000 over six rows of shell, this one five rows); 2,000 kg empty; a pump of
     400 litres an hour, two thirds of the Ullage's. Part keys are saved by position: append only, never reorder. Cells run x -1 to 1, z -3 to 4, the front
-    (the drawbar) north. Not yet tested in game.
+    (the drawbar) north.
   -->
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_FuelBowser</defName>

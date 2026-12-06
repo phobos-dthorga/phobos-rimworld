@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!--
-    Each aircraft engine's own fuel and oil (Framework 0.360.0; docs/development/vehicle-standard.md, batch 3, VS6 and VS7). Not yet tested
-    in game. The owner's cards of 27 Nov 2026: each engine its own pumps and oil; real consequences in the air, behind a setting that starts
+    Each aircraft engine's own fuel and oil (Framework 0.360.0; docs/development/vehicle-standard.md, batch 3, VS6 and VS7). The owner's cards of 27 Nov 2026: each engine its own pumps and oil; real consequences in the air, behind a setting that starts
     on ("Fuel and oil faults stop aircraft engines"); jet fuel freezing at its real point.
 
     Every aircraft (the aircraft loadout) gets both. Each engine gets its own fuel pump and oil pump, parts appended beside it

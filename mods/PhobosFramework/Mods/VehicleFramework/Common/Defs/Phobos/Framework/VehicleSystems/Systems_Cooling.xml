@@ -3,7 +3,7 @@
   <!--
     The cooling system of a liquid-cooled combustion engine: the engine heats its coolant in proportion to the fuel it burns, the
     thermostat opens the radiator to the air, and a slow soak cools everything toward the air. Design:
-    docs/development/vehicle-systems-design.md. Not yet tested in game. The integrator and these exact figures are checked offline
+    docs/development/vehicle-systems-design.md. The integrator and these exact figures are checked offline
     (tests/PhobosFramework.Vehicles.Rules.Tests, CoolingFigureTests): change both together.
 
     Sources and labels:

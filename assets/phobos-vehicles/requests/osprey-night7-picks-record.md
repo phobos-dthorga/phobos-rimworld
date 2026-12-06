@@ -4,7 +4,7 @@
 D'thorga Vehicles 0.85.0 with Framework 0.169.0:** fourteen icons (the Osprey's eight upgrades, the fast-rope, hoist and cabin oxygen
 fittings, the three fire modes) and the eight sounds. **Held back:** the cargo hook, stretchers and ferry tank picks (those fittings keep
 the pictures the owner picked earlier, 11 and 18 Nov 2026) and the tanker kit, refuelling probe and crewless fit picks (their upgrades are
-not built yet). Not yet tested in game.
+not built yet).
 
 Night 7 (`.local/art/night-7.json`, run by the armour session) made two local pictures of each Osprey upgrade icon
 (`osprey-upgrade-icons.json`) and of each fire-mode button (`assets/vehicle-systems/requests/flight-and-fire-buttons.json`), and

@@ -7,7 +7,7 @@
        steel and the belly gun's 1,500 rounds 75 (it was one steel a round until 0.82.0, fault-read W5). With Combat Extended's ammunition
        system on, Combat Extended itself gives each its real cartridges from the ammunition set named below, one a round; our patch in
        Mods/CombatExtended/Patches gives the bullet, the reach and the sound. Every Def sets its Combat Extended recoil outright (vehicle-armour.md: it defaults to -1 and is always
-       added). The fire-mode pictures are ours: Vehicle Framework no longer loads its own on RimWorld 1.7. Not yet tested in game. -->
+       added). The fire-mode pictures are ours: Vehicle Framework no longer loads its own on RimWorld 1.7. -->
 
   <!-- The M240 on the ramp [S]: 7.62x51 mm, 650 to 950 rounds a minute [S]. 5 ticks between shots is 720 a minute. A belt of 200 [A]. -->
   <Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">

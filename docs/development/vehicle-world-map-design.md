@@ -1,7 +1,6 @@
 # The world map and the cab: caravans, climate, night heater, jump-starts (8 Nov 2026)
 
-A design record, built the same day in D'thorga Framework 0.16.0 and D'thorga Vehicles 0.7.0 (Drafts). **Not yet tested in
-game.** The owner asked how the vehicle systems behave in caravans on the world map, and about the cab heater, air conditioning
+A design record, built the same day in D'thorga Framework 0.16.0 and D'thorga Vehicles 0.7.0 (Drafts). The owner asked how the vehicle systems behave in caravans on the world map, and about the cab heater, air conditioning
 and passenger comfort (8 Nov 2026), then decided the four questions below. Labels: **[P]** primary, **[S]** secondary, **[I]** our
 inference, **[A]** authored.
 
@@ -105,7 +104,7 @@ block, `When_LoadActive` naming a real load.
 - **Automatic climate control (owner, 8 Nov 2026; Framework 0.22.0, Vehicles 0.10.0):** vehicles fitted with it hold the cab near
   21 °C, heating below 20 and cooling above 22 while the engine runs, at the heater's and air conditioner's rates; the manual ones stand
   down meanwhile. Fitted by era (agent reading: modern real vehicles, Vanilla Vehicles Expanded's Tier 3 but the Springbok and Louie),
-  by spacer tech, or on every closed cab with the setting (off). Not yet tested in game.
+  by spacer tech, or on every closed cab with the setting (off).
 
 ## Who chose what
 
@@ -118,7 +117,7 @@ block, `When_LoadActive` naming a real load.
 *Merged into this record on 17 Nov 2026 from `vehicle-crew-and-ground-design.md`; kept as written.*
 
 
-A design record, built the same day in D'thorga Framework 0.18.0 (Draft). **Not yet tested in game.** These are four of the five
+A design record, built the same day in D'thorga Framework 0.18.0 (Draft). These are four of the five
 follow-ups listed after the world map and the tabs ([world map](vehicle-world-map-design.md), [tabs](vehicle-tabs-design.md));
 the owner gave the go on 8 Nov 2026 ("proceed with your 'still to do' items"). The fifth, generated art, waits for the owner:
 OpenAI's image API for vehicle bodies, the owner's local generation for icons (owner, 8 Nov 2026).

@@ -7,7 +7,7 @@
     nothing here needs Vehicle Framework. The batch follows real window glass, about 72 % silica, 14 % alkali and 9 % lime by mass, as
     7 sand to 2 alkali to 2 limestone blocks (general glassmaking knowledge, not a cited source); yields, masses, values and work are
     authored. Real potash is a few per cent of wood ash, so a real batch would burn far more wood: the yield is a gameplay simplification.
-    Pictures: the owner's picks of 22 Nov 2026, made on the paid route. Not yet tested in game.
+    Pictures: the owner's picks of 22 Nov 2026, made on the paid route.
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosGlassSand</defName>

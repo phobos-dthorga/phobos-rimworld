@@ -7,13 +7,11 @@ gravship, a vehicle, an aircraft or a convoy that cannot go on. With **D'thorga 
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Any comms console will do**, a gravship's own too. A gravship needs no vehicles and no radio of ours.
 - **It costs goodwill, never silver.** The price is shown before you choose.
 - **Two ways to be helped.** They send the parts and your people do the work, or they **send a mechanic**, who costs more and does it for you.
 - **With the parts alone**, keep somebody who can do construction work for a breakdown, and a hauler for fuel.
 - **Parts you already have on that map are not brought.** Parts you have **forbidden** do not count as yours, so unforbid them first.
-- **Everything in this chapter is not yet tested in game.**
 
 ## A gravship that cannot lift off
 
@@ -163,7 +161,7 @@ goodwill, once a day for each ally. How it comes down is the same as above, but 
 ## A raid you beat weakens its town
 
 **A raid's letter names the town it came from.** Down, kill or capture its people, and that town has lost them; those who flee got
-home and cost it nothing. **Not yet tested in game.**
+home and cost it nothing.
 
 - **Its pane on the world map says so**: about how many fighters it lost lately, and when it will be at full strength again, **30 days after
   its last loss**. The number falls day by day.
@@ -178,7 +176,7 @@ home and cost it nothing. **Not yet tested in game.**
 
 ## Who may raid your colony
 
-**Select one of your colonies on the world map and open its Who may raid tab.** **Not yet tested in game.**
+**Select one of your colonies on the world map and open its Who may raid tab.**
 
 - **It lists your enemies' towns whose raids may come there, most likely first.** A raid sets out from a town of its faction, and bigger
   and nearer towns send more, so each line gives that town's share of its faction's raids on this colony.
@@ -188,7 +186,7 @@ home and cost it nothing. **Not yet tested in game.**
 
 ## Good land grows bigger towns
 
-**In a world you start with Land shapes town sizes on (the default), towns on good land are more often big.** **Not yet tested in game.**
+**In a world you start with Land shapes town sizes on (the default), towns on good land are more often big.**
 
 - **Good land** is a long growing season, rain, mild warmth, plenty of plants, a river, a coast or a road; pollution and mountains make it
   worse. A town's pane on the world map says its land: poor, meagre, fair, good or rich.

@@ -12,5 +12,3 @@
 | Levelled against | the game's ChemfuelFiredGenerator_Ambience (effective -36.5 LUFS) +4 dB, through volume 21 |
 | Result | -21.5 LUFS, true peak -0.9 dBTP, 6.1 s; flags: spiky |
 | File | sha256 683ba005b92895bd08f7d4eea2e759b51089c961f098c39b126a1bf3fff7cc77, made 2026-11-13 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

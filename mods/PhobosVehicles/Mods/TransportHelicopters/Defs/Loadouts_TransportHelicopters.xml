@@ -5,7 +5,7 @@
     29 Nov 2026), taken into the fold at the owner's request of 1 Dec 2026 (docs/development/transport-helicopters.md). Both fly on
     rabiosus's VTOL Vehicle, as the same author's Hind and Mongoose do, so they take the helicopter profile and are bound as the Hind is: two
     engines by their own parts (EngineStarboard first, EnginePort second) and a rotor drive appended among them. Until now they fell to the
-    VTOL framework's catch-all, with an authored turboshaft and no figures of their own. Not yet tested in game.
+    VTOL framework's catch-all, with an authored turboshaft and no figures of their own.
 
     Their author's own features are left alone: the cargo-net hook, rescue hoist, fast rope, medevac cabin, searchlight and flares. So no
     rescue hoist, fast-rope bar or litter kit of ours is offered on them (no RopeMount, HoistMount or Cabin role). Whose cargo hook and

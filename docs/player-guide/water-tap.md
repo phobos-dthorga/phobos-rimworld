@@ -7,7 +7,6 @@ from your water towers. Nobody has to stand at a basin filling bottles. [Back to
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Needs Dubs Bad Hygiene with its thirst option on**, and D'thorga Framework. Without thirst there are no water bottles, so the tap
   doesn't appear. **Not for Dubs Bad Hygiene Lite**, or the full mod's lite mode: neither has plumbing.
 - **It changes every water bottle in your game**: a bottle of untreated water now stays untreated when its stack is split (before,

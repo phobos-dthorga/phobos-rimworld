@@ -3,7 +3,7 @@
 **Status (20 Nov 2026):** set aside by the owner (submarine work to the back burner): the Crawler is off the build menu, its parts off the bench, and its research tab out of view in a colony that never started it (Framework 0.179.0, Vehicles 0.88.0). Before that: built in D'thorga Framework 0.62.0 to 0.81.0 and 0.116.0 (and Vehicles 0.28.0 to 0.43.0): the research tab,
 the bare hull at 4 x 9 with its own picture and overlays, bottoming wheels, air scrubber, wet and advanced laboratories with aboard-only
 research, listening array, sonar set, both hull refits, and the laboratories, sonar and listening array drawing on the battery; not built:
-the manipulator arm, oxygen candles, radar mast, seabed drill, reactor and the soft tie-ins. Not yet tested in game.
+the manipulator arm, oxygen candles, radar mast, seabed drill, reactor and the soft tie-ins.
 
 **Merged here on 17 Nov 2026**, each kept as written: [The Seabed Crawler's picture: research and art record](#the-seabed-crawlers-picture-research-and-art-record-11-nov-2026).
 
@@ -93,7 +93,7 @@ Every row is one Vehicle Framework `UpgradeNode`, with `ingredients` holding its
 
 ### The wet laboratory as built
 
-Built 10 Nov 2026 (Framework 0.65.0, Vehicles 0.29.0). Not yet tested in game.
+Built 10 Nov 2026 (Framework 0.65.0, Vehicles 0.29.0).
 
 - **Seats through Vehicle Framework's own role upgrade.** The `WetLab` node's `Vehicles.VehicleUpgrade` adds a `scientist` role with two slots (`UpgradeRole`, `Vehicles.decompiled.cs:34596`). Vehicle Framework saves the role's key with its handler and rebuilds the role from the upgrade tree on load (`VehicleDef.CreateRole`, `:12027`), so the seats survive a save and nothing of ours is saved. **Refunding the node puts everyone aboard ashore** (`RemoveRole` calls `DisembarkAll`, `:15030`).
 - **Two stats in the Framework:** `Phobos_FieldLabFactor` (the node adds 0.75, the game's simple research bench's `ResearchSpeedFactor`, read as patched in the owner's game) and `Phobos_FieldLabGrade` (the node adds 1). A `Laboratory` part, appended to the hull's parts, feeds the factor, so damage there slows research. A stat with no part in its category counts at full (`StatEfficiency`, `:9903`).
@@ -116,7 +116,7 @@ Built 10 Nov 2026 (Framework 0.65.0, Vehicles 0.29.0). Not yet tested in game.
 
 ### Aboard-only research as built
 
-Built 10 Nov 2026 (Framework 0.66.0, Vehicles 0.30.0). Not yet tested in game. Written fresh after reading Vanilla Gravship Expanded's approach; nothing copied.
+Built 10 Nov 2026 (Framework 0.66.0, Vehicles 0.30.0). Written fresh after reading Vanilla Gravship Expanded's approach; nothing copied.
 
 - **The marker** is `Phobos.VehicleSystems.FieldResearchExtension`, an empty `DefModExtension` on a project or a whole tab. **The slot** is `GameComponent_PhobosFieldResearch`, saved as `PhobosFieldResearchProject`, which empties itself once its project is finished. `FieldResearch` is the one service that starts, stops and advances it.
 - **Three patches** on `ResearchManager`: a prefix on `SetCurrentProject` that sends a marked project to the slot and skips the original only for it (whatever chooses a project ends there, and a bench must never be handed one); postfixes on `IsCurrentProject` (the window shows it in progress and offers Stop) and `StopProject` (empties the slot). No patch on the research window itself.
@@ -135,7 +135,7 @@ Built 10 Nov 2026 (Framework 0.66.0, Vehicles 0.30.0). Not yet tested in game. W
 
 ### The listening array as built
 
-Built 10 Nov 2026 (Framework 0.72.0, Vehicles 0.32.0). Not yet tested in game. The owner's go-ahead was "You may proceed" (10 Nov 2026), after the record's row: hear what is moving nearby and find enemy boats; stop nothing; the player stops diving blind.
+Built 10 Nov 2026 (Framework 0.72.0, Vehicles 0.32.0). The owner's go-ahead was "You may proceed" (10 Nov 2026), after the record's row: hear what is moving nearby and find enemy boats; stop nothing; the player stops diving blind.
 
 **What it gives the player in a game where they already see the whole map:** news when they are looking elsewhere (a boat sitting out a raid on another map), a bearing into the fog, a warning that the nearest hostile is close enough to spot a boat that is under, and the only way to find another boat that is under. That last has no use yet, since nobody else has submarines; it is there for the first hostile boat, ours or another author's.
 
@@ -161,7 +161,7 @@ Built 10 Nov 2026 (Framework 0.72.0, Vehicles 0.32.0). Not yet tested in game. T
 
 ### The sonar set as built
 
-Built 11 Nov 2026 (Framework 0.81.0, Vehicles 0.38.0), on the owner's go ("your suggestions are fine", 11 Nov 2026, to the design offered as: your own ping finds everything in range but gives your boat away; an enemy's ping is heard, with its bearing, even without sonar of your own). Not yet tested in game.
+Built 11 Nov 2026 (Framework 0.81.0, Vehicles 0.38.0), on the owner's go ("your suggestions are fine", 11 Nov 2026, to the design offered as: your own ping finds everything in range but gives your boat away; an enemy's ping is heard, with its bearing, even without sonar of your own).
 
 - **The comp** is `CompPhobosSonar` in D'thorga Framework, usable by any vehicle in the water. Game-free rules are in `SonarRule` (`src/PhobosFramework.Vehicles/Rules/SonarRules.cs`, tested). It saves nothing: after a load the set is ready again and the boat is no longer given away.
 - **Range:** a new stat, `Phobos_SonarRange`; the `ActiveSonar` node adds 60 cells. A `SonarTransducer` part under the bow at (0..1, 3), appended last to the hull's parts, feeds it, so damage there shortens it. Someone aboard must be awake and up to work it; unlike the listening array, hearing does not matter (it is a screen), so a mechanoid crew can ping.
@@ -178,7 +178,7 @@ Built 11 Nov 2026 (Framework 0.81.0, Vehicles 0.38.0), on the owner's go ("your 
 
 ### The hull refits as built
 
-Built 11 Nov 2026 (Vehicles 0.38.0). **The owner's idea** (11 Nov 2026): the pilot's attempts 1, 3 and 4 are close enough to be variants reached through upgrade pathways. Mapped as the agent proposed, which the owner accepted. Not yet tested in game.
+Built 11 Nov 2026 (Vehicles 0.38.0). **The owner's idea** (11 Nov 2026): the pilot's attempts 1, 3 and 4 are close enough to be variants reached through upgrade pathways. Mapped as the agent proposed, which the owner accepted.
 
 - **How the picture changes:** Vehicle Framework's own `RetextureDef` on a `VehicleUpgrade` swaps the boat's whole body picture when the node is fitted and puts the base hull back when it is refunded; the vehicle saves which one it wears (`VehiclePawn.retextureDef`, `Vehicles.decompiled.cs:14419`). Nothing of ours is saved. Two `RetextureDef`s, `Phobos_SeabedCrawler_LaboratoryRefit` and `Phobos_SeabedCrawler_SensorRefit`, in `RetextureDefs_SeabedCrawler.xml`.
 - **They exclude each other.** Vehicle Framework holds one body picture at a time, and refunding any picture-swapping node puts the base hull back even if another is fitted, so each refit names the other in `disableIfUpgradeNodeEnabled` (`CompUpgradeTree.Disabled`, `:21690`). A boat is either a hunter or a laboratory; changing means refunding one refit and fitting the other.
@@ -282,7 +282,7 @@ research tab **"visible for colonies with pre-existing data but for those otherw
 
 **Status (17 Nov 2026):** built in D'thorga Vehicles 0.38.0 and 0.43.0 (with Framework 0.98.0): the base hull and two refit hulls, and
 all six overlays generated and picked on 12 Nov 2026, three of them wired to built nodes (bottoming wheels, listening array, sonar set);
-not built: the arm, the radar mast and the seabed drill, whose pictures wait as files for their nodes. Not yet tested in game.
+not built: the arm, the radar mast and the seabed drill, whose pictures wait as files for their nodes.
 
 **The pilot is picked and exported (Vehicles 0.38.0): the base hull and two refit hulls. The six overlays were generated and picked on 12 November 2026 (US$0.97 for 18 attempts; [the night's record](../../assets/phobos-vehicles/requests/night-2026-11-12-record.md)) and the three built nodes wired in Vehicles 0.43.0. **One change from the plan below (agent, owner to revise):** the listening strips run along the flanks aft of the diving planes, because the picked hull has its forward thrusters where the plan put them. Nothing here is tested in game.** The owner asked on 11 November 2026 for the Crawler's art, as a research-and-record piece first. Agent-authored for the owner's review; every proportion and placement below is **[A]** authored unless it says otherwise. The boat's design is in [the Crawler record](vehicle-seabed-crawler.md); the real boat behind it is in [the military vehicles research](military-vehicles-research.md).
 

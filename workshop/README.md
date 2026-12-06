@@ -20,7 +20,6 @@ changelog.
 - **Page rules** (phobos-modkit's `docs/workshop-publishing.md`): a page opens with `[h1]` and the About file's name, a
   `[b]Version:[/b]` line and a `[b]Publication status:[/b]` line; it holds no ASCII double quotes or backslashes (typographic
   quotes instead) and stays under 7,500 bytes. Each also carries the spelling dthorga and Ludeon's EULA disclaimer word for word.
-- **A page's version and status lines are updated with the mod's version.** Keep the gotchas, and the "not yet tested in game"
-  wording, in step with the mod's README.
+- **A page's version and status lines are updated with the mod's version.** Keep the gotchas in step with the mod's README.
 - **`releases/` folders are generated** by the kit's `steam-publish notes --write` from each mod's changelog, and are never
   edited by hand.

@@ -1,7 +1,7 @@
 # D'thorga Framework example mod
 
 A small, complete RimWorld 1.7 mod that builds on D'thorga Framework (also spelt dthorga), for you to copy and rename. It is XML
-only: no C#, no art, nothing to compile. **Not yet tested in game.** Walk through it step by step in [your first
+only: no C#, no art, nothing to compile. Walk through it step by step in [your first
 hour](../../docs/modding/first-hour.md).
 
 ## Read this first (gotchas)
@@ -14,7 +14,7 @@ hour](../../docs/modding/first-hour.md).
 - **The rack mount part is appended last.** Vehicle Framework saves a vehicle's parts by position, so a part you add to a vehicle
   that saves already hold goes at the end (`<last>true</last>`). Never insert or reorder parts.
 - **Removing the example from a save**: the vehicle systems drop saved parts that no loadout appends any more, at the next load, so
-  the rack mount goes, and the cargo rack fitted on it should go with it (not yet tested). Try it on a throwaway colony, not one you
+  the rack mount goes, and the cargo rack fitted on it should go with it. Try it on a throwaway colony, not one you
   care about.
 
 ## What it shows

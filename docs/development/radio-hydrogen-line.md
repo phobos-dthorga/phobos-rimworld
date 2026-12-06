@@ -81,7 +81,7 @@ motor's sparks reach high, a transformer's hum does not [C]).
 ## The telescope in orbit, as built (Radio Framework 0.185.0, 4 Dec 2026)
 
 **Why it came first.** The big-dish satellite's second picture was left over, and the owner wanted it used: "Though maybe we can still use the other for something else." The agent offered this; the owner: "I also like your idea, let's go ahead with that ^ ^" [O].
-Test rows 1226 to 1229. **Not yet tested in game.** Everything below not marked [O] is the agent's choice or figure [A], for the owner to revise.
+Test rows 1226 to 1229. Everything below not marked [O] is the agent's choice or figure [A], for the owner to revise.
 
 | Part | What it is | Figures |
 | --- | --- | --- |

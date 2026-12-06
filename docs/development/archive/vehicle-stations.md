@@ -178,7 +178,7 @@ replied in those 50. The first report fits the second hazard above, but nothing 
 
 Limits known now: repairs do not clear the condition layer's conditions (that stays with on-map service), and aircraft and anything that cannot form a caravan are refused.
 
-### As built (Framework 0.31.0, Vehicles 0.11.0; not yet tested in game)
+### As built (Framework 0.31.0, Vehicles 0.11.0)
 
 - `Outpost_PhobosGarage` holds vehicles in a saved `ThingOwner` and `GarageService` holds every rule. The rules for bays and repair budgets are game-free, in `GarageRule`, with tests.
 - The button icons are the outposts code's, found by path: its `TexOutposts` fields can't be read from our 1.7 build because their Unity type comes from another assembly.

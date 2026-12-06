@@ -4,7 +4,7 @@
        come with a radio by default, on the real aviation bands). It goes in the aviation radio bay every aircraft has (D'thorga Framework's
        Loadouts_Default.xml), and every aircraft leaves the factory with one fitted (its loadout's factoryFittings); a player may take it off
        like any fitting. The radio itself is PhobosRadio_FittingAviation. Cost, load, weight, work and skill are the agent's proposals; it
-       borrows the repeater kit's picture until its own icon is drawn. Not yet tested in game. -->
+       borrows the repeater kit's picture until its own icon is drawn. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_AviationRadio</defName>
     <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>

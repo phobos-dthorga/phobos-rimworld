@@ -405,7 +405,7 @@ still change. The table is the questions as they were put.
 ## As built (Framework 0.9.0, 8 Nov 2026)
 
 The owner said "proceed with Phase A through to Phase C" and to save questions for the morning, so every open question above was
-answered with the agent's lean and is listed again at the end of this section. **Not yet tested in game.** Built and checked offline:
+answered with the agent's lean and is listed again at the end of this section. Built and checked offline:
 the assembly compiles against the installed Vehicle Framework (1.6 build) and RimWorld 1.7; 24 rule tests pass, including the shipped
 cooling figures; the schema check passes every system and loadout; the repository's checks pass.
 
@@ -469,7 +469,7 @@ service; Celsius, with charge as a percentage; the display name D'thorga Vehicle
 
 ## Follow-ups (Framework 0.10.0, 8 Nov 2026)
 
-The owner's answers to the morning's questions. **Not yet tested in game.**
+The owner's answers to the morning's questions.
 
 | Question | Owner's answer (8 Nov 2026) | Built |
 | --- | --- | --- |

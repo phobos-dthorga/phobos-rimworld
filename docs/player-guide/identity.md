@@ -6,7 +6,6 @@ Framework. [Back to the guide](README.md).
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **A stranger's cards are closed until somebody looks through their things.** Raiders, traders, visitors and prisoners all carry
   cards; you read them only after a colonist has looked through what they carry.
 - **You can look through somebody who is dead, lying hurt, a prisoner, or a guest who is not hostile.** An enemy still on their feet

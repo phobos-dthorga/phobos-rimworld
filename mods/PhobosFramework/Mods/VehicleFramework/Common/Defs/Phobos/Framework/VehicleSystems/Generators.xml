@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- A generator vehicle's figures (docs/development/vehicle-generator-set.md). All authored. Not yet tested in game. -->
+  <!-- A generator vehicle's figures (docs/development/vehicle-generator-set.md). All authored. -->
   <Vehicles.VehicleStatDef>
     <defName>Phobos_GeneratorOutput</defName>
     <label>generator output</label>

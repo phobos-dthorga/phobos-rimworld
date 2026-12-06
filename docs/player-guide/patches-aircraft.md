@@ -5,7 +5,7 @@ bombs and missiles cost what they weigh under Combat Extended.** [Back to Patche
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#patches) lists for Patches.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#patches), for Patches.
 - **Finish or cancel an aircraft frame before installing a version that changes its cost**: a frame keeps what was delivered, then
   asks for the new list.
 - **Avionics, hydraulics or wiring below about 35% ground a jet.** Repair them; the launch and sortie buttons say which.

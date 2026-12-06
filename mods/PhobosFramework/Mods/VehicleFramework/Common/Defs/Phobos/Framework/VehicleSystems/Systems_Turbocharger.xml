@@ -6,7 +6,6 @@
     engine) and this system, which runs only while the vehicle has a turbocharger: built in (the engine's Def says turbocharged) or fitted
     (the turbocharger fitting grants Turbocharger). The lubrication system brings it with it (comesWith), so every piston loadout has it; a design with no piston engine (a gas turbine
     tank, an electric drive) has it taken off again where the part would be added (Framework 0.376.0).
-    Not yet tested in game.
 
     Sources and labels:
     - A turbocharger's shaft runs on plain bearings fed by the engine's own oil; oil starvation is the commonest cause of turbocharger

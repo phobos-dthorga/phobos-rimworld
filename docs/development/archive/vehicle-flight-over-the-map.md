@@ -536,7 +536,7 @@ worth keeping.
 ### Built (18 Nov 2026): the cruising height and phases that follow the hover
 
 At the owner's word ("proceed with both cruising height and engine phases", 18 Nov 2026), D'thorga Framework 0.141.0 and D'thorga
-Vehicles 0.66.0; **not yet tested in game** (rows 199 and 200). Where it differs from the design above:
+Vehicles 0.66.0. Where it differs from the design above:
 
 | Part | As built | Where |
 | --- | --- | --- |
@@ -554,7 +554,7 @@ Vehicles 0.66.0; **not yet tested in game** (rows 199 and 200). Where it differs
 | The setting | **Cruising height between places**, on | vehicle systems settings |
 | **Phases that follow the hover** | A phase marked `followsHover` asks its authored demand at the heaviest weight in sea-level air at 15 °C and moves from there as the hover figure does (`TurbineModel.FollowHover`). The VTOL helicopter profile's on-station and climbing-away phases use it. The authored figure stays the one the on-map fuel rate stands for. It is the design's "the hover figure times the forward-flight share" in a form that works today: a forward phase of our own flight is the same flag with the demand written as the hover figure times the share | `PowertrainDefs.cs`, `Powertrain.SampleAircraft` |
 
-**The owner's answers to the build's four questions (19 Nov 2026), built in Framework 0.142.0** (not yet tested in game):
+**The owner's answers to the build's four questions (19 Nov 2026), built in Framework 0.142.0**:
 
 | Question | Answer | As built |
 | --- | --- | --- |
@@ -583,8 +583,7 @@ decides something only our own flight does (its state; whether it may stop, fly 
 ## Built (19 Nov 2026): the owner's three decisions, and the sound of flight
 
 D'thorga Framework 0.174.0, from the owner's answers ("#1 Agreed, #2 Agreed, #3 Agreed") to the decisions the
-[evening's audit](#read-19-nov-2026-evening-vtol-vehicle-and-the-harrier-for-what-we-missed) raised, and its finding 1. **Not yet tested
-in game** (rows 237 to 239).
+[evening's audit](#read-19-nov-2026-evening-vtol-vehicle-and-the-harrier-for-what-we-missed) raised, and its finding 1.
 
 | Part | As built | Where |
 | --- | --- | --- |
@@ -600,7 +599,7 @@ in game** (rows 237 to 239).
 ## Built (19 Nov 2026): rotors and the end of a landing
 
 D'thorga Framework 0.173.0, from the owner's report the same evening (the Cherokee on our flight: blades still, engines never shut off
-after landing, "like it never actually went through the full landing routine"). **Not yet tested in game** (rows 235 and 236; row 205
+after landing, "like it never actually went through the full landing routine"). and 236; row 205
 gained a part).
 
 | Part | As built | Where |
@@ -630,7 +629,7 @@ yet tested in game** (row 211). As [designed](#stock-helicopters-on-our-flight),
 ## Built (19 Nov 2026): a raider's flight
 
 At the owner's word ("Proceed with slice 6's other half, a raider's flight", 19 Nov 2026), D'thorga Framework 0.157.0 and D'thorga Vehicles
-0.79.0; **not yet tested in game** (row 210). Prior art read first: VTOL Raids (potemkinvillager, on the owner's list) already adds its
+0.79.0. Prior art read first: VTOL Raids (potemkinvillager, on the owner's list) already adds its
 aircraft to raids of 2,500 points and more, but flies them on VTOL Vehicle's flight, so it cannot fly ours.
 
 **The owner's four answers (19 Nov 2026), asked before building:**
@@ -659,7 +658,7 @@ parked as Vehicle Framework places them.
 ## Built (19 Nov 2026): ropes and a hoist
 
 At the owner's word ("Proceed with slice 6, ropes and a hoist", 19 Nov 2026), D'thorga Framework 0.155.0 and D'thorga Vehicles 0.77.0;
-**not yet tested in game** (row 209). A raider's flight, the slice's other half, is not built.
+A raider's flight, the slice's other half, is not built.
 
 **The owner's four answers (19 Nov 2026), asked before building:**
 
@@ -709,7 +708,7 @@ ours.
 ## Built (19 Nov 2026): leaving the ground rolling
 
 At the owner's word ("Proceed with slice 4, the rolling take-off", 19 Nov 2026), D'thorga Framework 0.151.0 and D'thorga Vehicles 0.73.0;
-**not yet tested in game** (row 207). Where it differs from the design above, as agent choices the owner may revise:
+Where it differs from the design above, as agent choices the owner may revise:
 
 | Part | As built | Where |
 | --- | --- | --- |
@@ -728,8 +727,7 @@ cannot hover lands rolling only on an order, so a raider's aircraft is unchanged
 
 ## Built (19 Nov 2026): leaving and arriving in flight
 
-At the owner's word ("Proceed with slice 3, leaving and arriving in flight", 19 Nov 2026), D'thorga Framework 0.149.0; **not yet tested in
-game** (row 206). Where it differs from the design:
+At the owner's word ("Proceed with slice 3, leaving and arriving in flight", 19 Nov 2026), D'thorga Framework 0.149.0. Where it differs from the design:
 
 | Part | As built | Where |
 | --- | --- | --- |
@@ -750,7 +748,7 @@ capture leaves and arrives flying as any of ours.
 ## Built (19 Nov 2026): the hover half
 
 At the owner's word ("Proceed with the hover half of our own flight", 19 Nov 2026), D'thorga Framework 0.147.0 and D'thorga Vehicles 0.71.0;
-**not yet tested in game** (rows 204 and 205). Where it differs from the design above:
+Where it differs from the design above:
 
 | Part | As built | Where |
 | --- | --- | --- |

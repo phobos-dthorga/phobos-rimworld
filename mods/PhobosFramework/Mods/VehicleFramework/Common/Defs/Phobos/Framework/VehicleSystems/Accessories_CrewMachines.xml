@@ -6,7 +6,7 @@
     machine itself, packed, which colonists haul to the vehicle like any material (PackedThings), and taking the fitting off gives the
     machine back. Patches/CrewMachines.xml swaps in the game's sleep accelerator where Ideology is active and hides ours from the build menu.
     Loads: the machines' own watts through the outlet's inverter rule (watts / 0.85 / 12 V; halved on 24 V), so 400 W in use is 39.2 A and
-    80 W is 7.8 A. Not yet tested in game.
+    80 W is 7.8 A.
   -->
 
   <ThingDef ParentName="BuildingBase">

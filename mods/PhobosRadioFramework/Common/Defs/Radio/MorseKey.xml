@@ -4,7 +4,7 @@
     The station's Morse key (Radio 0.40.0; docs/development/radio-logbook-qsl-sstv-morse.md, the owner's card of 27 Nov 2026: "In touch, and
     advice at a quarter"). With it, the base station works a convoy whose vehicle has a Morse key too, in Morse, where voice cannot reach:
     about 23 dB better, three to four times as far between tiles. Real basis: a CW filter and a key on an all-mode set. Cost, work, skill and
-    research are agent defaults, authored. Not yet tested in game.
+    research are agent defaults, authored.
   -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeMorseKey</defName>

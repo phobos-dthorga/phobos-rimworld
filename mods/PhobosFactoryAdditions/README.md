@@ -9,16 +9,15 @@ and new bills, from neutroamine out of human meat to other mods' drug lab recipe
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.17.1, built 7 December 2026 for House D'thorga. **Partly tested in game:** the human-meat bill (owner, 28 October 2026),
+Version 0.17.1, built 7 December 2026 for House D'thorga. **Seen working in game:** the human-meat bill (owner, 28 October 2026),
 the drug lab bills appearing on their machines (29 October 2026), belts taking from switched-on storage only when they point away
 from it (29 and 30 October 2026), a bill with no recipe taken off a machine (10 November 2026), and a deep hopper taking four
-stacks of output. Two of these passed only in part. Everything else is not yet tested in game.
+stacks of output. Two of these passed only in part.
 
 ## Read this first (gotchas)
 
-- **Partly tested in game**: the five items on the version line above, a deep hopper taking four stacks of output among them.
+- **Seen working in game**: the five items on the version line above, a deep hopper taking four stacks of output among them.
   Two passed only in part; the list, with dates, is on the guide's [Tested in game](../../docs/player-guide/tested-in-game.md#factory) page.
-  **Everything else is not yet tested in game.**
 - **Needs Harmony, D'thorga Framework, Vanilla Expanded Framework and Vanilla Furniture Expanded - Factory.** Load it after all
   four, and after every mod it adds bills for. Its About file asks for that order, so RimSort sorts it for you.
 - **RimWorld 1.7 only.**

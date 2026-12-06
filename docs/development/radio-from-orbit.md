@@ -1,6 +1,6 @@
 # Radio from a home in orbit (6 Dec 2026)
 
-**Status (6 Dec 2026):** **slice 1 (OH1, OH2) is built** in Radio Framework 0.249.0, not yet tested in game (rows 1981, 1982), and
+**Status (6 Dec 2026):** **slice 1 (OH1, OH2) is built** in Radio Framework 0.249.0, and
 **slice 2 (OH4) in 0.251.0** (row 1984, untested), and **slice 3 (OH3, OH5) in 0.258.0** (rows 2010, 2011, untested), and
 **slice 4 (OH10) in 0.260.0** (rows 2012, 2013, untested), and
 **slice 5 (OH6) in 0.261.0** (rows 2014, 2015, untested), and

@@ -5,7 +5,7 @@
     compartment behind it, and what a spall liner catches. Combat Extended only. The first loaded instance wins; another mod may patch it in
     XML. Every figure is authored, a gameplay choice: no source read gives how much debris a plate throws by the margin it was beaten by.
     Rheinmetall's spall-liner brochure (B395e05.24) gives an 87 degree cone behind bare armour and 17 with a liner, which these draw as a
-    wide or a narrow reach, not as angles. Not yet tested in game.
+    wide or a narrow reach, not as angles.
   -->
   <Phobos.VehicleSystems.PhobosSpallRulesDef>
     <defName>PhobosSpallRules</defName>

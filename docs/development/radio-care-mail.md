@@ -255,7 +255,7 @@ Step 1 added no setting. Each list's order and ticks belong to the colony and ar
 
 ## The Care folder as built
 
-Radio 0.220.0 with Framework 0.465.0, 5 Dec 2026; test rows 1839 and 1840. **Not yet tested in game.** No setting is new.
+Radio 0.220.0 with Framework 0.465.0, 5 Dec 2026; test rows 1839 and 1840. No setting is new.
 
 - **A row of folders stands above the inbox's list**: Inbox, then Care, each with how many of its letters are still to be read. A folder is a Def in XML (`PhobosMailFolderDef`), and a kind of mail names its folder.
 - **Care is quiet**: its letters light no lamp, show no letter at the side and count in no alert. They wait in the folder, which shows its own count.
@@ -277,7 +277,7 @@ Radio 0.220.0 with Framework 0.465.0, 5 Dec 2026; test rows 1839 and 1840. **Not
 
 ## Tapes as built
 
-Framework 0.466.0 with Radio 0.221.0, 5 Dec 2026; test rows 1841 to 1852. **Not yet tested in game.** No setting is new. Step 2 became two commits, as either half could ship without the other: tapes first, then the correspondence and therapy.
+Framework 0.466.0 with Radio 0.221.0, 5 Dec 2026; test rows 1841 to 1852. No setting is new. Step 2 became two commits, as either half could ship without the other: tapes first, then the correspondence and therapy.
 
 - **The Framework keeps tapes; the Radio Framework records and plays them.** `Tapes/` in the Framework knows nothing of radio or therapy, so the radio station for music and talk can use it as it is.
 - **Recording works at the three radio stations**, as the plan says it would until the recorder has its picture: right-click, **Record a tape for...**, an hour. It shares the recorded lesson's code, so being called away loses nothing.
@@ -309,7 +309,7 @@ Framework 0.466.0 with Radio 0.221.0, 5 Dec 2026; test rows 1841 to 1852. **Not 
 
 ### The shelf, the recorder and the camera as built
 
-Framework 0.468.0 with Radio 0.223.0, 5 Dec 2026; test rows 1867 to 1875. **Not yet tested in game.** No setting is new.
+Framework 0.468.0 with Radio 0.223.0, 5 Dec 2026; test rows 1867 to 1875. No setting is new.
 
 - **One class for the shelf and the recorder** (`Building_PhobosTapeShelf`, a `Building_Bookcase`, in the Framework). What differs is data: places, pictures, what it takes. Both Defs are the Radio Framework's, as their research is.
 - **How full it looks** is a game-free rule (`TapeShelfRule.Step`): empty, then six steps, the first from one tape on. The map's mesh is made again only when the step changes.
@@ -339,7 +339,7 @@ Framework 0.468.0 with Radio 0.223.0, 5 Dec 2026; test rows 1867 to 1875. **Not 
 
 ## The shared correspondence as built
 
-Framework 0.467.0, 5 Dec 2026. **Not yet tested in game.** It is the part of CL6 to CL10 that therapy stands on, and no more: what only pen pals and frenemies need is built with them, in steps 3 and 4, when there is something to try it on [A].
+Framework 0.467.0, 5 Dec 2026. It is the part of CL6 to CL10 that therapy stands on, and no more: what only pen pals and frenemies need is built with them, in steps 3 and 4, when there is something to try it on [A].
 
 - **A kind is a Def** (`PhobosCorrespondenceDef`) with a worker. The Def says how many pairs there may be, how much closer one exchange brings two people, and the stages of trust by name. Nothing in it is about radio, therapy or friendship.
 - **A pair** is one of the colony's people and somebody else: their trust (0 to 1), how often they have exchanged something, when it began and was last used, when it is next due, what was told already, and a line of data for the kind's own use. All of it is saved.
@@ -351,7 +351,7 @@ Framework 0.467.0, 5 Dec 2026. **Not yet tested in game.** It is the part of CL6
 
 ## Therapy as built
 
-Radio 0.222.0 with Framework 0.467.0, 5 Dec 2026; test rows 1853 to 1866. **Not yet tested in game.** One setting is new: **The most a counsellor sends back**.
+Radio 0.222.0 with Framework 0.467.0, 5 Dec 2026; test rows 1853 to 1866. One setting is new: **The most a counsellor sends back**.
 
 ### Who writes, and who answers
 
@@ -418,7 +418,7 @@ The game's grammar puts them together from `PhobosRadio_CounselWords`, with each
 
 ## By themselves as built
 
-Framework 0.469.0 with Radio 0.224.0, 5 Dec 2026; test rows 1876 to 1880 and 1883 to 1887. **Not yet tested in game.** Two settings are new: **People look after each other by mail**, on, and **The lowest goodwill they may spend down to**, 20.
+Framework 0.469.0 with Radio 0.224.0, 5 Dec 2026; test rows 1876 to 1880 and 1883 to 1887. Two settings are new: **People look after each other by mail**, on, and **The lowest goodwill they may spend down to**, 20.
 
 ### The shared half (CL10, CL35)
 
@@ -473,7 +473,7 @@ Counting tests: `ALookAsksAboutAFewPlaces_HoweverManyThereAre_AndComesToAllInTur
 
 ## Friends and sweethearts as built
 
-Framework 0.470.0 with Radio 0.225.0, 5 Dec 2026; test rows 1888 to 1900. **Not yet tested in game.** Two settings are new: **People make friends by letter**, on, and **How busy the mail is**, Normal.
+Framework 0.470.0 with Radio 0.225.0, 5 Dec 2026; test rows 1888 to 1900. Two settings are new: **People make friends by letter**, on, and **How busy the mail is**, Normal.
 
 ### How a letter goes (CL9)
 
@@ -544,7 +544,7 @@ Dev action **Friends by letter: fill to the caps**, for a recording at the worst
 
 ## Frenemies as built
 
-Radio 0.226.0, 5 Dec 2026; test rows 1901 to 1909. **Not yet tested in game.** One setting is new: **People have their frenemies**, on. Every figure is authored by the agent [A], for the owner to revise.
+Radio 0.226.0, 5 Dec 2026; test rows 1901 to 1909. One setting is new: **People have their frenemies**, on. Every figure is authored by the agent [A], for the owner to revise.
 
 ### Who (CL40)
 
@@ -602,7 +602,7 @@ After 6 notes: **friends** where each has a sum of 40, or at least 10 good with 
 
 ## Open to others as built
 
-Framework 0.471.0 and Radio 0.227.0, 5 Dec 2026; test rows 1910 to 1912. **Not yet tested in game.** No setting is new. What stays closed, and the two figures for a slow worker, are the agent's choice [A].
+Framework 0.471.0 and Radio 0.227.0, 5 Dec 2026; test rows 1910 to 1912. No setting is new. What stays closed, and the two figures for a slow worker, are the agent's choice [A].
 
 ### What somebody can add, and how (CL41 to CL43)
 

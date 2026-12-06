@@ -7,12 +7,10 @@ itself from your water towers. Nobody has to stand at a basin filling bottles.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.3.1, built 5 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.3.1, built 5 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game.** The owner has not passed any of it yet. It is built, unit-tested and read against the game's and
-  Dubs Bad Hygiene's code, but not yet seen working in a colony.
 - **Needs Dubs Bad Hygiene with its thirst option on, and D'thorga Framework.** Without thirst there are no water bottles, so the
   tap doesn't appear at all. **It isn't made for Dubs Bad Hygiene Lite**, or the full mod's lite mode: neither has plumbing. No
   Harmony needed.

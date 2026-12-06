@@ -6,7 +6,7 @@
        of 27 Nov 2026, "noise is noise"). What it sends out and over which bands is the radio's rules (Rules.xml: 150 W over 30 to 512 MHz,
        authored); Phobos.Radio.Vehicles.RadioJammerPods reads it. It lives in the radio's folder: without the radio it would jam nothing.
        Its draw (25 A at 12 V, about 300 W for 150 W sent out, as the Busbar mast's half), weight, materials, work and skill are authored. It
-       borrows the self-protection pod's picture until its own icon is drawn. Not yet tested in game. -->
+       borrows the self-protection pod's picture until its own icon is drawn. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_RadioJammerPod</defName>
     <iconPath>Phobos/VehicleSystems/Fittings/EcmPod</iconPath>

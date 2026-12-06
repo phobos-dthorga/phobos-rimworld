@@ -191,7 +191,6 @@ places it opens.
   (one of our blast jobs queued for it, or the missile mod's own pass while spreading is off). It skips nothing; the fog clears as
   before. The mechanoid warning shares the letter and goes quiet with it during a blast (agent choice within the owner's "every
   letter of this kind"). A setting, on by default; a dev action dismisses letters sent before 0.10.0.
-- **Not yet tested in game.**
 
 ## RimPacts assaults on a struck town (7 Nov 2026, evening)
 
@@ -261,8 +260,7 @@ reaches on the world map, and what the pulse finds left to stun.
 
 The record behind D'thorga Patches' own strike model for InterRim Ballistic Missile's extinction-class warhead (0.9.0), Stage 2 of the
 owner-approved plan. The player guide is the [Patches chapter](../../player-guide/patches-nuclear.md);
-Stage 1 (the fast sweep every warhead uses) and the original hang are in [missile patches](missile-patches.md). **Not yet tested in
-game.**
+Stage 1 (the fast sweep every warhead uses) and the original hang are in [missile patches](missile-patches.md).
 
 ### Why
 

@@ -1,13 +1,13 @@
 # Radio menus made clear (5 Dec 2026)
 
 **Status (6 Dec 2026):** the first slice, the rare station (MC1 to MC5), is built in Radio Framework 0.230.0 and D'thorga Framework
-0.474.0, not yet tested in game: rows 1933 to 1938 ([as built](#the-rare-station-as-built-radio-framework-02300-5-dec-2026)). MC11, the
-call line's two stations, is fixed in Radio Framework 0.250.1, not yet tested in game: row 1985
+0.474.0: rows 1933 to 1938 ([as built](#the-rare-station-as-built-radio-framework-02300-5-dec-2026)). MC11, the
+call line's two stations, is fixed in Radio Framework 0.250.1
 ([as built](#one-route-per-line-as-built-radio-framework-02501-6-dec-2026)). Slice 2, the short menus (MC7, MC9, MC10, MC12 to MC15,
-and MC6's menu line), is built in Radio Framework 0.252.0, not yet tested in game: rows 1986 to 1988
+and MC6's menu line), is built in Radio Framework 0.252.0
 ([as built](#the-short-menus-as-built-radio-framework-02520-6-dec-2026)). Slice 3, the calls window and "On the air now" (MC6, MC8), is
-built in Radio Framework 0.254.0, not yet tested in game: rows 1992 to 1994
-([as built](#the-calls-window-as-built-radio-framework-02540-6-dec-2026)). Every slice's guide pages were updated with it (MC16); the window's hand-held way in is built in Radio Framework 0.265.0, not yet tested in game: row 2020
+built in Radio Framework 0.254.0
+([as built](#the-calls-window-as-built-radio-framework-02540-6-dec-2026)). Every slice's guide pages were updated with it (MC16); the window's hand-held way in is built in Radio Framework 0.265.0
 ([as built](#the-hand-held-way-in-as-built-radio-framework-02650-7-dec-2026)); the window's own icons wait for the night run
 ([reassessed](#reassessed-6-dec-2026)). The owner first asked for a record ("strictly a research and record purview"); the owner's four cards
 and two later questions are answered below, and the owner gave the word to build the first slice the same day.
@@ -333,7 +333,7 @@ The guide (MC16) is updated with each slice.
 
 ## The rare station, as built (Radio Framework 0.230.0, 5 Dec 2026)
 
-Built on the owner's word of 5 Dec 2026 ("Start now"), not yet tested in game: rows 1933 to 1938. Where it differs from MC1 to MC5:
+Built on the owner's word of 5 Dec 2026 ("Start now"). Where it differs from MC1 to MC5:
 
 - **The quest is built in D'thorga Framework** (`TimedQuests`, Framework 0.474.0), as any mod may want a quest that only keeps time. It is
   made only of the game's own parts: a delay per stage (the countdown, and the alert), then a quest end. A save holds no class of ours in
@@ -447,7 +447,7 @@ one step. What differs from MC6, MC8 and [Look](#look) above:
 
 ## The hand-held way in, as built (Radio Framework 0.265.0, 7 Dec 2026)
 
-Step 7 of the 6 Dec 2026 handoff (no card: the owner's "Go ahead with steps 4 to 7"). Not yet tested in game: row 2020.
+Step 7 of the 6 Dec 2026 handoff (no card: the owner's "Go ahead with steps 4 to 7").
 
 - **The window calls on the go** [A]: opened from the hand-held's Radio calls menu (**Open the calls window**, its last line, as at a station),
   it is the same window with its caller fixed to the radio's colonist. A row's Call orders the hand-held's own call (`FactionCallOnTheGo`), so

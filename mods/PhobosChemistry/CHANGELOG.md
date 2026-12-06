@@ -1,7 +1,6 @@
 # D'thorga Chemistry changelog
 
-Maintained from 3 December 2026. Draft entries record preparation, not Steam publication; nothing is published yet. Not yet
-tested in game unless an entry says the owner tested it.
+Maintained from 3 December 2026. Draft entries record preparation, not Steam publication; nothing is published yet.
 
 ## [Unreleased]
 
@@ -19,7 +18,7 @@ tested in game unless an entry says the owner tested it.
 
 ## [0.1.0] - 2026-12-04 - Draft
 
-The first whole mod: a fertiliser works that makes quicklime and urea from stone, wood, water and air. Not yet tested in game. Needs D'thorga Framework 0.438.0.
+The first whole mod: a fertiliser works that makes quicklime and urea from stone, wood, water and air. Needs D'thorga Framework 0.438.0.
 
 ### Added
 

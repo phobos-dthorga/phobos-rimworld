@@ -3,7 +3,7 @@
   <!--
     The Mongoose (Mongoose_AttackHelicopter): two turboshafts, bound by their own parts (EngineStarboard as the first engine, EnginePort as the second),
     with the helicopter flight profile (docs/development/vehicle-turbine-design.md). With one engine out the other carries the load
-    on its contingency rating and runs hot; a hover may then be beyond it. Not yet tested in game. Since Framework 0.250.0 its engines are
+    on its contingency rating and runs hot; a hover may then be beyond it. Since Framework 0.250.0 its engines are
     the Rolls-Royce Gem 2 Mk 1004D's own ladder (below); before, the Framework's authored helicopter turboshaft.
     The Mongoose is the Agusta A129 Mangusta ("mangusta" is Italian for mongoose). Its main gearbox took 970 kW (1,300 shp) against
     two Rolls-Royce Gem engines of 664 kW (890 shp) each (secondary: Wikipedia, "Agusta A129 Mangusta", for the engines; Flight

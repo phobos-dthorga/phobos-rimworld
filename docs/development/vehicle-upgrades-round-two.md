@@ -44,7 +44,7 @@ agent-authored for the owner to pick from, and no figure is set yet.
 | Layer | What it is | Reach | State |
 | --- | --- | --- | --- |
 | Vehicle Framework's upgrade tree | Nodes in an `UpgradeTreeDef`, one tree per vehicle Def | A vehicle has one only if someone wrote it | Ours: six trees. Others: 48 trees from their own mods and two VVE upgrade mods |
-| Our fittings, tunes and part grades | Bolt-ons to a part by role, engine and gearing tunes, salvaged to heavy-duty parts ([tuning and upgrades](archive/vehicle-tuning-and-upgrades.md)) | Any vehicle whose parts we have bound to roles | Built from Framework 0.40.0, with costs revised in 0.91.0; not yet tested in game |
+| Our fittings, tunes and part grades | Bolt-ons to a part by role, engine and gearing tunes, salvaged to heavy-duty parts ([tuning and upgrades](archive/vehicle-tuning-and-upgrades.md)) | Any vehicle whose parts we have bound to roles | Built from Framework 0.40.0, with costs revised in 0.91.0 |
 | Per-vehicle systems | Loadouts, cabins, real figures, engines, the sling hook | Each vehicle we have patched by name | Built for our six and many of VVE's; mostly not yet tested in game |
 
 From Vehicle Framework's code (our decompile of its 1.6 build, read with `scripts/query-code.py`, in our own words): a node may
@@ -143,11 +143,11 @@ One version and one test list per batch, as the owner prefers.
 
 The owner chose all four signatures on 12 Nov 2026, in one version with the hitch and sling slice 2 (Framework 0.101.0, Vehicles
 0.45.0). Each is designed here before it is built. Facts marked "from the code" were read that day with `scripts/query-code.py`;
-every figure is authored unless a source is named. **Not yet tested in game.**
+every figure is authored unless a source is named.
 
 ### The generator set's service lead
 
-**Built** in D'thorga Framework 0.101.0 and D'thorga Vehicles 0.45.0 (12 Nov 2026), as below; **not yet tested in game**. Agent
+**Built** in D'thorga Framework 0.101.0 and D'thorga Vehicles 0.45.0 (12 Nov 2026), as below. Agent
 choices made while building: the button shows only once the lead is fitted (a set without it has nothing to offer); the node key is
 `PhobosServiceLead`, Phobos-prefixed although the tree's older keys are not; the lead is drawn as a line while the set is selected.
 
@@ -182,7 +182,7 @@ one lead.
 
 ### The tipper's loading grab
 
-**Built** in D'thorga Framework 0.101.0 and D'thorga Vehicles 0.45.0 (12 Nov 2026), as below; **not yet tested in game**. Agent
+**Built** in D'thorga Framework 0.101.0 and D'thorga Vehicles 0.45.0 (12 Nov 2026), as below. Agent
 choices made while building: what one lift carries is a stat (`Phobos_GrabLift`, 500 kg from the node) so a later upgrade can raise
 it, while reach and pace stay in the rules Def; the button shows only once the grab is fitted; the reach shows as a blue outline
 while the tipper is selected; node key `PhobosLoadingGrab`.
@@ -217,7 +217,7 @@ working grab scans a few dozen cells once each rare tick.
 
 ### The water bucket (any helicopter with a cargo hook; the Cherokee today)
 
-**Built** in D'thorga Framework 0.101.0 and D'thorga Vehicles 0.45.0 (12 Nov 2026), as below; **not yet tested in game**. Everything here
+**Built** in D'thorga Framework 0.101.0 and D'thorga Vehicles 0.45.0 (12 Nov 2026), as below. Everything here
 beyond the owner's choice of the signature is an agent choice, labelled for the owner to revise.
 
 **From the code, the checks:**
@@ -265,7 +265,7 @@ active, takes the Cherokee's hook mount, so no hook and no bucket there (the hoo
 
 ### The litter kit (any vehicle whose loadout names a cabin; the Cherokee today)
 
-**Built** in D'thorga Framework 0.101.0 and D'thorga Vehicles 0.45.0 (12 Nov 2026), as below; **not yet tested in game**. Agent choices
+**Built** in D'thorga Framework 0.101.0 and D'thorga Vehicles 0.45.0 (12 Nov 2026), as below. Agent choices
 throughout, for the owner to revise.
 
 **From the code, the check: can a patient be carried and tended in a vehicle seat?**
@@ -356,10 +356,10 @@ Read with `scripts/workshop-research.py report` on 11 Nov 2026; a Workshop page 
 per vehicle and shared families for the rest; (3) our features sit **beside** other authors' trees as fittings, never inside them;
 (4) the submarine test hull **stays bare**. Order: batch 1 (the generator set's heat exchanger, with the claim order and the core
 store), batch 2 (the hitch and trailer), batch 3 (signatures and families for every vehicle we patch). **Batch 1 is built** in
-D'thorga Framework 0.97.0 and D'thorga Vehicles 0.42.0, not yet tested in game.
+D'thorga Framework 0.97.0 and D'thorga Vehicles 0.42.0.
 
 **Decided by the owner, 12 Nov 2026:** batch 3 builds **all four signatures** (the service lead, the loading grab, the water bucket
-and the litter kit; built in Framework 0.101.0 and Vehicles 0.45.0, not yet tested in game, sections above); the **shared families
+and the litter kit; built in Framework 0.101.0 and Vehicles 0.45.0, sections above); the **shared families
 get a design record first**, with nothing built: [vehicle upgrade families](#vehicle-upgrade-families-upgrades-shared-across-many-vehicles-12-nov-2026) (all five built since, in
 Framework 0.103.0 and Vehicles 0.47.0); **Trains of the Rim is
 skipped** while it looks dormant (last updated 26 Aug 2025, declares 1.6 only), to be raised again if it is updated. Batch 2, the
@@ -394,8 +394,7 @@ The questions as they were put:
 whole family, the cold-weather pack, all-terrain tyres and work lights, then long range, then recovery with the hitch's recovery tow;
 not built: nothing of the five families is left. Tested in game by the owner (13 Nov 2026, on Framework 0.105.1): work lamps work, and
 families and tunes ordered several at once queue as they should; that test also led to two changes in 0.105.2 (new tyres renew the
-tread, and work lamps start switched off). Everything else is not yet tested in game. **19 Nov 2026 (Framework 0.171.0, not yet tested in
-game):** lights that switch themselves, and work lights from a design's own upgrade; see
+tread, and work lamps start switched off). Everything else is not yet tested in game. **19 Nov 2026 (Framework 0.171.0):** lights that switch themselves, and work lights from a design's own upgrade; see
 [Lights that switch themselves](#lights-that-switch-themselves-19-nov-2026).
 
 The sections "Built in part 1", "Built in part 2" and "Built in part 3" say what was built and where it departs from the proposal; the text before it is the proposal as the owner answered it. On 11 Nov 2026 the owner chose both a signature feature per
@@ -541,7 +540,7 @@ The questions as they were put:
 
 ### Built in part 1 (Framework 0.103.0, Vehicles 0.47.0, 12 Nov 2026)
 
-**Not yet tested in game.** Built by the agent from the owner's answers; every figure is authored.
+Built by the agent from the owner's answers; every figure is authored.
 
 #### The order for a whole family
 
@@ -600,7 +599,7 @@ vehicle's rare tick, and their light is the game's own glower, registered only w
 
 ### Built in part 2 (Framework 0.103.0, 12 Nov 2026)
 
-**Not yet tested in game.** Built by the agent from the owner's answers (long range on aircraft too, as ferry tanks); every figure is
+Built by the agent from the owner's answers (long range on aircraft too, as ferry tanks); every figure is
 authored.
 
 #### Long range
@@ -647,7 +646,7 @@ Cost with several on a map: the sync runs only when a fitting changes, a vehicle
 
 ### Built in part 3 (Framework 0.103.0, 12 Nov 2026)
 
-**Not yet tested in game.** Built by the agent from the owner's answer (recovery as one piece with the hitch's recovery tow,
+Built by the agent from the owner's answer (recovery as one piece with the hitch's recovery tow,
 [vehicle-hitch-design.md](archive/vehicle-hitch-design.md) slice 4); every figure is authored.
 
 #### Recovery
@@ -711,7 +710,7 @@ Cost with several on a map: a winch ticks only while it works, and a tow only wh
 
 ## Lights that switch themselves (19 Nov 2026)
 
-**Status (19 Nov 2026):** built in D'thorga Framework 0.171.0. Not yet tested in game.
+**Status (19 Nov 2026):** built in D'thorga Framework 0.171.0.
 
 The owner's report (19 Nov 2026): work lamps on vehicles had not worked "for quite some time" and drew no power, and they asked for a
 setting, on by default, that switches lights on and off by itself.

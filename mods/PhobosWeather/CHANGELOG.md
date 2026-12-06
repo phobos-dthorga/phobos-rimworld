@@ -1,7 +1,6 @@
 # D'thorga Weather changelog
 
-Maintained from 5 December 2026. Draft entries record preparation, not Steam publication; nothing is published yet. Not yet
-tested in game unless an entry says the owner tested it.
+Maintained from 5 December 2026. Draft entries record preparation, not Steam publication; nothing is published yet.
 
 ## [Unreleased]
 
@@ -14,7 +13,7 @@ tested in game unless an entry says the owner tested it.
 
 ## [0.2.0] - 2026-12-06 - Draft
 
-The weather mast for vehicles. Not yet tested in game (row 1976). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP8). Needs D'thorga Framework 0.495.0.
+The weather mast for vehicles. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP8). Needs D'thorga Framework 0.495.0.
 
 ### Added
 
@@ -29,7 +28,7 @@ The weather mast for vehicles. Not yet tested in game (row 1976). No setting is 
 
 ## [0.1.0] - 2026-12-05 - Draft
 
-The first whole mod: a weather station of two instruments that tells the days ahead with honest odds. Not yet tested in game (rows 1641 to 1645 of the test pass). Needs D'thorga Framework 0.456.2, which does the work.
+The first whole mod: a weather station of two instruments that tells the days ahead with honest odds. Needs D'thorga Framework 0.456.2, which does the work.
 
 ### Added
 

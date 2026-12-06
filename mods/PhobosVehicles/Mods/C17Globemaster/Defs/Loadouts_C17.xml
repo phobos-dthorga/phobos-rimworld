@@ -4,8 +4,7 @@
     C-17 Globemaster III (Vehicle Framework) by z3nt3 (z3nt3.c17globemaster, Workshop 3841001179), taken into the fold at the owner's request
     of 23 Nov 2026 (docs/development/c17-globemaster.md). A four-engined strategic airlifter flown through Vehicle Framework's own runway
     launch, so the stock aircraft profile reads its phases. Its author's features are left alone: its point-to-point and airdrop modes, its
-    hold that loads vehicles, people and goods from behind the tail, its airdrops of paratroopers, crates and vehicles, and its sounds. Not
-    yet tested in game.
+    hold that loads vehicles, people and goods from behind the tail, its airdrops of paratroopers, crates and vehicles, and its sounds.
 
     Sources: the US Air Force's C-17 fact sheets (af.mil, AMC, Dover, Travis and McGuire-Dix-Lakehurst), primary, for the engines' thrust,
     the maximum take-off weight, the payload, the cruise and the ceiling; Aerocorner and Wikipedia, secondary, for the empty weight and the

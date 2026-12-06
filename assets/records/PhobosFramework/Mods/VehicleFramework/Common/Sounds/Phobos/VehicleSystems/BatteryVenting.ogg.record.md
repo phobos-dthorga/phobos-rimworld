@@ -12,5 +12,3 @@
 | Levelled against | the game's HissJet (effective -17.1 LUFS) +0 dB, through volume 40 |
 | Result | -29.3 LUFS, true peak -1.1 dBTP, 5.35 s; flags: highs, spiky |
 | File | sha256 b3f6df341ef77340403d48b56fe3033f5ac572dccbf9dc8bb71772205df086cb, made 2026-11-10 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

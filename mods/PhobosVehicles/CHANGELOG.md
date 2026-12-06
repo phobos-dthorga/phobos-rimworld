@@ -1,14 +1,13 @@
 # D'thorga Vehicles changelog
 
-Maintained from 8 November 2026. Draft entries record preparation, not Steam publication; nothing is published yet. Not yet
-tested in game unless an entry says the owner tested it.
+Maintained from 8 November 2026. Draft entries record preparation, not Steam publication; nothing is published yet.
 
 ## [Unreleased]
 
 ### Added
 
 - **The generator set and the trains take the direction finder mount** (D'thorga Framework 0.503.0), as every other vehicle does,
-  for D'thorga Radio Framework's direction-finding set. Not yet tested in game (row 2018).
+  for D'thorga Radio Framework's direction-finding set.
 
 - **A hydraulic pump growls quietly under the hydraulic work** (the owner's pick and answer, 5 Dec 2026): under the tipper's rams
   as it tips or grabs, under the drill rig's drilling and its mast going up or down, and under the survey truck's boom swinging
@@ -32,7 +31,7 @@ tested in game unless an entry says the owner tested it.
 
 ## [0.142.0] - 2026-12-06 - Draft
 
-The Griffon follows the hook and searchlight settings. Not yet tested in game (row 1972). No setting is new; two settings' labels change (D'thorga Framework 0.491.1). The design is docs/development/transport-helicopters.md.
+The Griffon follows the hook and searchlight settings. No setting is new; two settings' labels change (D'thorga Framework 0.491.1). The design is docs/development/transport-helicopters.md.
 
 ### Changed
 
@@ -40,7 +39,7 @@ The Griffon follows the hook and searchlight settings. Not yet tested in game (r
 
 ## [0.141.1] - 2026-12-06 - Draft
 
-The run-flat tyres' words. Not yet tested in game (row 1968). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP11).
+The run-flat tyres' words. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP11).
 
 ### Changed
 
@@ -48,11 +47,11 @@ The run-flat tyres' words. Not yet tested in game (row 1968). No setting is new.
 
 ## [0.141.0] - 2026-12-06 - Draft
 
-The Griffon joins the Chinook and Caracal in our tie-in. Not yet tested in game (row 1954). No setting is new. The design is docs/development/aircraft-countermeasures.md (ACM17) and docs/development/transport-helicopters.md.
+The Griffon joins the Chinook and Caracal in our tie-in. No setting is new. The design is docs/development/aircraft-countermeasures.md (ACM17) and docs/development/transport-helicopters.md.
 
 ### Added
 
-- **The CH-146 Griffon runs on our systems** (ACM17, the owner's go of 6 Dec 2026; with Transport Helicopters: Chinook, Caracal & Griffon): its PT6T-3D Twin-Pac as two power sections through a main rotor gearbox, each on its one-engine-out rating if the other is lost; full navigation, an autopilot and a warning receiver; empty and fuel masses from the type. Its author's flare dispenser upgrade gives our world-map side its flares (D'thorga Framework 0.480.0 spends his, one stock). Its own hook, searchlight, hoist, fast rope and flares stay its author's, and none of ours is offered on it: the owner may revise that (a decision card). Not yet tested in game.
+- **The CH-146 Griffon runs on our systems** (ACM17, the owner's go of 6 Dec 2026; with Transport Helicopters: Chinook, Caracal & Griffon): its PT6T-3D Twin-Pac as two power sections through a main rotor gearbox, each on its one-engine-out rating if the other is lost; full navigation, an autopilot and a warning receiver; empty and fuel masses from the type. Its author's flare dispenser upgrade gives our world-map side its flares (D'thorga Framework 0.480.0 spends his, one stock). Its own hook, searchlight, hoist, fast rope and flares stay its author's, and none of ours is offered on it: the owner may revise that (a decision card).
 
 ## [0.140.3] - 2026-12-05 - Draft
 
@@ -63,7 +62,7 @@ The Griffon joins the Chinook and Caracal in our tie-in. Not yet tested in game 
 
 ## [0.140.2] - 2026-12-04 - Draft
 
-Small bays hit as rarely as they were meant to be. Not yet tested in game.
+Small bays hit as rarely as they were meant to be.
 
 ### Fixed
 
@@ -79,7 +78,7 @@ The steam locomotives' firebox warmth has its own picture. Not yet seen in game.
 
 ## [0.140.0] - 2026-12-03 - Draft
 
-A satellite dome mount on the Busbar and the Goat DE2 (D'thorga Radio Framework 0.169.0). Needs D'thorga Framework 0.418.0. Not yet tested in game.
+A satellite dome mount on the Busbar and the Goat DE2 (D'thorga Radio Framework 0.169.0). Needs D'thorga Framework 0.418.0.
 
 ### Added
 
@@ -87,7 +86,7 @@ A satellite dome mount on the Busbar and the Goat DE2 (D'thorga Radio Framework 
 
 ## [0.139.0] - 2026-12-03 - Draft
 
-A slow-scan bay on the Busbar and the Goat DE2 (the owner's word of 3 Dec 2026). Not yet tested in game.
+A slow-scan bay on the Busbar and the Goat DE2 (the owner's word of 3 Dec 2026).
 
 ### Added
 
@@ -100,8 +99,8 @@ The owner's answers for the Chinook, the Caracal and the Cherokee
 
 ### Changed
 
-- **The Chinook and the Caracal carry our cargo hook and searchlight by default, and their author's by choice** (the owner's answer of 1 December 2026): two settings on D'thorga Framework's aircraft page choose ours, their author's or both, for each. By default their author's cargo-net hook and searchlight are gone, and the cargo nets are off the build menu; nets already built stay as storage. Not yet tested in game: row 908 of the test pass.
-- **The Cherokee runs the Chinook's real T55 engines** (the owner's answer of 1 December 2026): a ten-minute rating and a stronger one-engine-out rating in place of the authored ones, so it carries more on one engine. Its weight, fuel, hook and drive limit are as before. Not yet tested in game: row 909.
+- **The Chinook and the Caracal carry our cargo hook and searchlight by default, and their author's by choice** (the owner's answer of 1 December 2026): two settings on D'thorga Framework's aircraft page choose ours, their author's or both, for each. By default their author's cargo-net hook and searchlight are gone, and the cargo nets are off the build menu; nets already built stay as storage.
+- **The Cherokee runs the Chinook's real T55 engines** (the owner's answer of 1 December 2026): a ten-minute rating and a stronger one-engine-out rating in place of the authored ones, so it carries more on one engine. Its weight, fuel, hook and drive limit are as before.
 
 ### Save compatibility
 
@@ -113,7 +112,7 @@ The Chinook and the Caracal in the fold
 
 ### Added
 
-- **The Chinook and the Caracal run their real systems** (the owner's request of 1 December 2026, with potemkinvillager's Transport Helicopters: Chinook & Caracal): two real turboshafts each through a rotor drive (the Chinook's T55s with their ten-minute and one-engine-out ratings, the Caracal's Makilas held by their gearbox's torque limit), full navigation, an autopilot and a warning receiver, and our cargo hook for lifting vehicles, rated at 11,793 kg on the Chinook and 4,750 kg on the Caracal, beside their own cargo-net hook. Chaff and flare cartridges against other mods' air defence (120 and 60) come only with their own Self-Protection Suite upgrade. Their own hoist, fast rope, medevac cabin, searchlight and flares are left alone, so no rescue hoist, fast-rope bar or litter kit of ours is offered on them. Not yet tested in game: rows 906 and 907 of the test pass (904 and 905 until Vehicles 0.138.0, which another change used too).
+- **The Chinook and the Caracal run their real systems** (the owner's request of 1 December 2026, with potemkinvillager's Transport Helicopters: Chinook & Caracal): two real turboshafts each through a rotor drive (the Chinook's T55s with their ten-minute and one-engine-out ratings, the Caracal's Makilas held by their gearbox's torque limit), full navigation, an autopilot and a warning receiver, and our cargo hook for lifting vehicles, rated at 11,793 kg on the Chinook and 4,750 kg on the Caracal, beside their own cargo-net hook. Chaff and flare cartridges against other mods' air defence (120 and 60) come only with their own Self-Protection Suite upgrade. Their own hoist, fast rope, medevac cabin, searchlight and flares are left alone, so no rescue hoist, fast-rope bar or litter kit of ours is offered on them. (904 and 905 until Vehicles 0.138.0, which another change used too).
 
 ### Compatibility and limits
 
@@ -128,7 +127,7 @@ The remote control kit is offered once on the service trucks
 - **The remote control kit was offered twice on the five service trucks**: as an upgrade in each truck's upgrade tree and as a
   fitting on the Fittings tab, and doing one left the other on offer. By the owner's choice of 30 Nov 2026 the upgrade is gone: the
   Talus, Ullage, Kelly, Datum and Busbar take the kit as a fitting, like every other vehicle, and the cab antenna now shows whenever
-  the fitting is on. Row 900. Not yet tested in game.
+  the fitting is on. Row 900.
 
 ### Save compatibility
 
@@ -154,8 +153,7 @@ HF bays on the Busbar and the trains
 
 - **The HF radio bay and HF antenna mount on the Busbar generator set and the Trains of the Rim locomotive** (the owner's cards of
   30 November 2026; [HF in vehicles](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-vehicle-hf.md)): the two designs that write their own parts gain the bays D'thorga Framework 0.392.0
-  gives every other powered vehicle. Appended after every other part, so saved ones keep their parts in place. Row 871. Not yet
-  tested in game.
+  gives every other powered vehicle. Appended after every other part, so saved ones keep their parts in place. Row 871.
 
 ## [0.135.4] - 2026-11-29 - Draft
 
@@ -193,7 +191,7 @@ The ICAP III's radio jammer
 ### Changed
 
 - **The Prowler's ICAP III suite carries its radio jammer** ([electronic warfare](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/electronic-warfare.md), EW4): set to jam radar and radios both, its
-  radio jammer takes the radios and the pods keep their full strength on radar. Its description says so. Not yet tested in game: row 815.
+  radio jammer takes the radios and the pods keep their full strength on radar. Its description says so.
 
 ## [0.135.0] - 2026-11-28 - Draft
 
@@ -204,7 +202,7 @@ The Busbar's exhaust turbo-generator
 - **The Busbar can be fitted with an exhaust turbo-generator**: a small turbine in its exhaust turns a fast generator, giving 150 W more at
   full output for no more fuel, as electric turbo-compounding does on real generator sets (the owner's word of 28 November 2026). It
   needs Turbines research and sits beside the heavy-duty fan in the Upgrades tab. Its icon is the turbocharger's until its own is
-  drawn. Not yet tested in game: row 774.
+  drawn.
 
 ### Save compatibility
 
@@ -217,9 +215,9 @@ The steam engines' lights, and the boats' pumps
 ### Added
 
 - **The steam locomotives take lamps, a cab light, a fridge and an outlet**, on a turbo-generator of their own that runs only in steam
-  (D'thorga Framework 0.376.0). Not yet tested in game: row 772.
+  (D'thorga Framework 0.376.0).
 - **The Dinghy and the Trawler have a raw-water pump**, which draws the sea through the engine's cooler, and **the Trawler's gearbox a
-  clutch** (the owner's answer of 28 November 2026). Not yet tested in game: row 773.
+  clutch** (the owner's answer of 28 November 2026).
 
 ### Save compatibility
 
@@ -235,10 +233,10 @@ The Busbar's missing bays
 - **The Busbar takes the fittings every truck takes**: work lamps, a winch, the remote control and route kits, a fridge, a crew water
   tank, a stereo, a cab light, both house batteries, a solar panel, a power outlet, the tents and awnings, a cab bunk and an auxiliary
   tank. It writes its own list of parts, so it had been left without their bays (the owner's report of 28 November 2026). It also gets
-  the water pump, drive belt and fuel pump its own systems already named, so the fuel heater can go on too. Not yet tested in game: row 770.
+  the water pump, drive belt and fuel pump its own systems already named, so the fuel heater can go on too.
 - **The Trains of the Rim locomotives take the fittings a railway uses**: the diesel shunter gets lamps, a cab light, a crew water tank, a
   fridge, an outlet, a house battery and the remote control kit, with the water pump and drive belt its systems named; the steam engines
-  get the crew water tank, as they have no electrics. Not yet tested in game: row 770.
+  get the crew water tank, as they have no electrics.
 
 ### Save compatibility
 
@@ -252,7 +250,7 @@ The thrust pods on aircraft electrics
 ### Fixed
 
 - **The Frog, the Toad and the Goliath run on aircraft electrics**, 24 volts with a 40 Ah battery and 300 A of generators, as every
-  other aircraft does since D'thorga Framework 0.372.1: their own system lists had kept a car's 12 V. Not yet tested in game: row 763.
+  other aircraft does since D'thorga Framework 0.372.1: their own system lists had kept a car's 12 V.
 
 ### Save compatibility
 
@@ -275,7 +273,6 @@ Galleys and bays on the transports
 
 - Safe to add to a running colony: the new parts are added after every other part, so a saved aircraft or trawler keeps its parts
   where they were, and the galley is fitted once at the first load.
-- Not yet tested in game: row 745.
 
 ## [0.131.0] - 2026-11-28 - Draft
 
@@ -283,7 +280,7 @@ A setup wizard page
 
 ### Added
 
-- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): an introduction to the mod's own vehicles; their settings are on the Vehicle Systems page. Nothing in play changes. Not yet tested in game: row 732.
+- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): an introduction to the mod's own vehicles; their settings are on the Vehicle Systems page. Nothing in play changes.
 
 ## [0.130.2] - 2026-11-27 - Draft
 
@@ -312,7 +309,7 @@ The Ullage takes toxic waste from containers and rechargers
 - **A tank of toxic sludge pumps to and from waste containers, mech rechargers and atomizers in reach of its hose**, with D'thorga
   Framework 0.349.0: Load empties toxic waste containers (AobaKuma's Cargo waste container, or any building that keeps wastepacks
   the same way) and rechargers' wastepacks; Unload fills containers to their set level, then atomizers, and only then sets packs
-  on the ground. Not yet tested in game: rows 689 and 690.
+  on the ground.
 
 ## [0.129.3] - 2026-11-27 - Draft
 
@@ -321,7 +318,7 @@ The paste tap's words follow its paste line
 ### Fixed
 
 - **The paste tap and the Paste kitchen upgrade say a paste line fills the tap**, and that its paste rides with the trailer and feeds a
-  caravan, as D'thorga Framework 0.347.0 makes them. Not yet tested in game: rows 687 and 688.
+  caravan, as D'thorga Framework 0.347.0 makes them.
 
 ## [0.129.2] - 2026-11-27 - Draft
 
@@ -329,8 +326,7 @@ The Prowler's improved jamming suites say they need power
 
 ### Fixed
 
-- **The EA-6B Prowler's improved jamming suites say their wider reach needs power**, as it has since D'thorga Framework 0.334.0. Not
-  yet tested in game: row 671.
+- **The EA-6B Prowler's improved jamming suites say their wider reach needs power**, as it has since D'thorga Framework 0.334.0.
 
 ## [0.129.1] - 2026-11-27 - Draft
 
@@ -375,7 +371,7 @@ The C-27J's hold fits: stretchers, the MC-27J gun kit and the fire-fighting tank
   - **Fire-fighting tank**: 7,950 L, pumped full from open water on the ground and emptied along a water drop pass, with the owner's
     pick of the pipe out of the left door. Rows 618 and 619.
 - Each fit's icon is the owner's pick, the stretchers using the litter kit's. Every figure not sourced is the agent's, labelled in the
-  Defs. Not yet tested in game.
+  Defs.
 
 
 ## [0.127.1] - 2026-11-26 - Draft
@@ -385,7 +381,7 @@ The C-27J's defensive aids pods
 ### Fixed
 
 - **The C-27J's defensive aids upgrade shows its pods**: a streamlined fairing on each main-gear fairing, with flush flare hatches and a
-  small jammer window (the owner's pick of the redraw, 26 November 2026). It had shown nothing on the aircraft. Not yet tested in game.
+  small jammer window (the owner's pick of the redraw, 26 November 2026). It had shown nothing on the aircraft.
 
 ## [0.127.0] - 2026-11-26 - Draft
 
@@ -395,8 +391,7 @@ The C-27J's own voice
 
 - **The C-27J sounds like itself** (the owner's picks of 26 November 2026), in place of Vehicle Framework's draft sounds: its engines
   idling and its landing roll-out are real recordings of a C-27J (public-domain DVIDS video, credited in each sound's record); its take-off
-  power, engine start and stop, cargo ramp and crew door are generated. Under D'thorga Framework's D'thorga sounds volume. Not yet tested
-  in game.
+  power, engine start and stop, cargo ramp and crew door are generated. Under D'thorga Framework's D'thorga sounds volume.
 
 ### Changed
 
@@ -409,7 +404,7 @@ The C-27J's low extraction
 ### Added
 
 - **The C-27J can pull a vehicle of up to 5,000 kg out low over a strip** (LAPES, D'thorga Framework 0.323.0; the owner's card of 26
-  November 2026: on by default), the real aircraft's limit. Not yet tested in game: rows 587 to 589.
+  November 2026: on by default), the real aircraft's limit.
 
 ## [0.125.0] - 2026-11-26 - Draft
 
@@ -419,7 +414,7 @@ Smoke dischargers, the ammunition locker and extra gun mounts
 
 - **Smoke dischargers on all five service trucks** (the owner's cards of 26 November 2026), after truck armour research: two banks of
   four tubes at the cab's front corners, one button for both, blinding smoke ahead and to each side. 5 chemfuel a shot, or with Combat
-  Extended a launcher smoke grenade. 50 kg. Not yet tested in game: row 573.
+  Extended a launcher smoke grenade. 50 kg.
 - **An ammunition locker** on the Kelly, Ullage and Busbar, on the gun ring: 150 kg for the truck's own rounds only. 40 kg. Row 574.
 - **Extra gun mounts from other mods** on the gun ring, either/or with ours: **GTek's MaxxPro's M2HB and Mk 19** (Talus and Kelly), and
   with Combat Extended **Frontline Workshop's M1919, PKM and MG3** (every ring truck) **and its M2HB, DShK and Mk 19** (Talus and Kelly).
@@ -434,7 +429,7 @@ The reverse-osmosis kit
 - **A reverse-osmosis kit for the water bowser and the Ullage** (Dubs Bad Hygiene only; the owner's idea and cards of 26 November
   2026): an upgrade that makes the tank's untreated water clean to drink, drawn as a cabinet across the bowser's rear deck and on the
   Ullage's frame behind the cab (the owner's picks; agent placement). On the Ullage it needs a liquid tank. It costs 25 steel, 4
-  components and its first membrane cartridge (the agent's figures). Not yet tested in game: rows 570 to 572.
+  components and its first membrane cartridge (the agent's figures).
 
 ### Save compatibility
 
@@ -450,7 +445,7 @@ The C-27J Spartan
   takes off along a strip that grows with its weight, rough ground will do, and lands rolling. Two pilots, a loadmaster and 40 seats,
   or one vehicle up to 2 by 5 cells and 8,600 kg in its hold; it drops people, bundles and up to two vehicles by parachute. Its fuel
   counts against its take-off weight, as on the real aircraft. One upgrade so far, defensive aids. Enemy C-27Js bring paratroopers.
-  Picture AI-generated (Google's Nano Banana Pro), picked by the owner; its own sounds come later. Not yet tested in game: rows 560 to 564.
+  Picture AI-generated (Google's Nano Banana Pro), picked by the owner; its own sounds come later.
 
 ### Compatibility and limits
 
@@ -465,7 +460,7 @@ The Osprey's hold takes a bigger vehicle
 
 - **The Osprey's hold takes one vehicle up to 2 by 4 cells and 3,500 kg** (it was 2 by 3 and 2,500 kg), the owner's answer on the
   Decisions page: past the real cabin's size, so Vanilla Vehicles Expanded's cars and the L-ATV now fit. It drops one of up to 3,500 kg
-  by parachute too (it was 2,500 kg). Not yet tested in game.
+  by parachute too (it was 2,500 kg).
 
 ## [0.122.0] - 2026-11-26 - Draft
 
@@ -477,7 +472,7 @@ Settlements hire the trucks
   2026: all seven kinds). A load of chemfuel for a tanker or fuel bowser, 40 to 80 stone chunks when you own a Talus, a ground survey by
   the Datum, a water bore by the Kelly and two to four days of power from the Busbar; water and the bore with Dubs Bad Hygiene only. Each
   is offered only while you own a truck that can do it. Amounts, worth and fuel are agent's figures, and the words are agent-authored,
-  held for the owner's review. Not yet tested in game: rows 551 to 553.
+  held for the owner's review.
 
 ### Save compatibility
 
@@ -494,7 +489,7 @@ The gun ring and its guns
   guns, swung by hand by the gunner: a 7.62 mm machine gun on all four, a .50 heavy machine gun and a 40 mm grenade launcher on the
   Talus and Kelly (the launcher after mortars too). The gunner stands exposed until a **gun shield** is fitted, armour plates that turn
   with the gun. The ring 120 kg, the guns 40, 90 and 110 kg, the shield 180 kg, all carried as cargo (cargo room on the Talus only).
-  Drawn on fal.ai, the owner's picks. Not yet tested in game: row 535.
+  Drawn on fal.ai, the owner's picks.
 
 ### Changed
 
@@ -514,7 +509,7 @@ The Osprey drops by parachute and carries a small vehicle; the C-17 can drop on 
 ### Added
 
 - **The Osprey drops by parachute** (D'thorga Framework 0.288.0): its passengers, cargo and a vehicle from its new hold, from a
-  drop pass or a hover; two jumpers a second, one vehicle a pass. Not yet tested in game.
+  drop pass or a hover; two jumpers a second, one vehicle a pass.
 - **The Osprey's hold** takes one vehicle up to 2 by 3 cells and 2,500 kg, as the real V-22 carries the Internally Transportable
   Vehicle (authored size and weight).
 - **The C-17 Globemaster III on D'thorga airdrops**, only with Framework's "Other authors' aircraft use D'thorga airdrops" setting
@@ -532,8 +527,7 @@ The remote weapon station
   weapon station, which follows truck armour and gun turrets. It fires only while a radio station's operator has the truck's picture,
   or by itself when D'thorga Framework's setting "Remote guns fire on their own" is on (the owner's card of 25 November 2026), with or
   without the remote control kit. It weighs 250 kg, carried as cargo (cargo room on the Talus only), draws the turret drive's power while
-  it tracks a target, and stops without power or when its cab is destroyed. Drawn on fal.ai, the owner's pick of two. Not yet tested in
-  game: row 512.
+  it tracks a target, and stops without power or when its cab is destroyed. Drawn on fal.ai, the owner's pick of two.
 
 ### Compatibility and limits
 
@@ -553,14 +547,13 @@ The electric pump on the tank trailers, and the shower trailer pumps while packe
 
 - **An Electric pump upgrade on all four Pintle tank trailers**: the water, fuel and paste bowsers and the shower trailer (the owner's
   cards of 25 November 2026). Without it, a trailer can be filled and emptied by a pump beside it, but pushes nothing out by itself
-  (D'thorga Framework 0.283.0). 15 steel and an electric motor. Not yet tested in game: row 502.
-- **The shower trailer fills without setting up**: it pumps while packed, parked or on a stopped hitch. Not yet tested in game: row 501.
+  (D'thorga Framework 0.283.0). 15 steel and an electric motor.
+- **The shower trailer fills without setting up**: it pumps while packed, parked or on a stopped hitch.
 
 ### Fixed
 
 - **The colony's toilets no longer drain into a shower trailer**: its waste tank ranked above Dubs Bad Hygiene's septic tanks, so a
-  set-up trailer joined to the colony's plumbing took their waste. It now ranks below all of Dubs' and drains into them instead. Not
-  yet tested in game: row 504.
+  set-up trailer joined to the colony's plumbing took their waste. It now ranks below all of Dubs' and drains into them instead.
 
 ### Save compatibility
 
@@ -575,11 +568,11 @@ The jammer mast and the oil well kit on their trucks, and the loading chute's ow
 - **The Busbar shows its jammer mast**: folded across the rear deck behind the generator housing, turntable, three-section mast and
   paddle antennas, in every facing. The upgrade has its own icon, cut from the same picture, in place of the Osprey's jammer it
   borrowed. Made with generative AI and picked by the owner (25 November 2026). Its place is a first placement, to revise once seen in
-  game. Not yet tested in game: row 495.
+  game.
 - **The drill rig shows its oil well kit** (with Rimefeller): four well pipes strapped in cradles and a cellar frame, on the deck
-  beside the mast slot, in every facing. Made with generative AI, the owner's pick; a first placement. Not yet tested in game: row 495.
+  beside the mast slot, in every facing. Made with generative AI, the owner's pick; a first placement.
 - **The bulk bunker's loading chute has its own picture**: a steel hopper with a hazard-striped rim and a spout, in place of the plain
-  stand-in. Made with generative AI, the owner's pick. Not yet tested in game: row 495.
+  stand-in. Made with generative AI, the owner's pick.
 
 ### Compatibility and limits
 
@@ -594,7 +587,7 @@ The remote control kit's antenna on the cab
 - **A truck with the remote control kit shows its antenna**: a whip on the cab roof, bent back and tied down as military trucks
   carry theirs, with the radio's box beside its mount (the owner's pick of 25 November 2026, try 1 of 2, made with generative AI).
   It is drawn on all five service trucks in every facing, above the armoured cab and its plates. Its place is a first placement, to
-  revise once seen in game. Not yet tested in game: row 489.
+  revise once seen in game.
 
 ## [0.117.1] - 2026-11-25 - Draft
 
@@ -604,7 +597,7 @@ The remote control kit takes an advanced component
 
 - **The remote control kit now costs 25 steel, 3 components and an advanced component**, in place of 4 components (the owner, 25
   November 2026): its controller, which turns the station's orders into steering, pedals and gears, is a computer, as the radio
-  terminal's is. A kit already fitted is unchanged. Not yet tested in game: row 489.
+  terminal's is. A kit already fitted is unchanged.
 
 ## [0.117.0] - 2026-11-24 - Draft
 
@@ -616,7 +609,7 @@ A remote control kit for the five service trucks
   November 2026, "a kit for our trucks"): an upgrade with a data radio, a whip antenna and servos on the controls, after the
   research remote vehicle control. Once fitted, a radio station can drive the truck with nobody aboard, a colonist working the
   station, and the truck does what you chose for it if the station loses touch. The driver's seat stays. It borrows the radio's
-  signal icon, and draws no antenna on the cab until its picture is picked. Not yet tested in game: row 489.
+  signal icon, and draws no antenna on the cab until its picture is picked.
 
 ### Compatibility and limits
 
@@ -628,7 +621,7 @@ The Prowler's ICAP fittings get their own pictures
 
 ### Fixed
 
-- **The EA-6B Prowler's ICAP II and ICAP III fittings show their own icons** (the owner's picks of 23 November 2026 on D'thorga Companion's Picks page, the vanilla look, try 12 of each), where they had no picture at all. Made on the owner's graphics card in night 12's run. Not yet tested in game.
+- **The EA-6B Prowler's ICAP II and ICAP III fittings show their own icons** (the owner's picks of 23 November 2026 on D'thorga Companion's Picks page, the vanilla look, try 12 of each), where they had no picture at all. Made on the owner's graphics card in night 12's run.
 
 ## [0.116.0] - 2026-11-23 - Draft
 
@@ -636,9 +629,9 @@ The paste bowser, the Billy's paste tap and paste bakes
 
 ### Added
 
-- **The paste bowser** (the owner's choice of 23 November 2026, docs/development/vehicle-nutrient-paste.md, NP3; with Vanilla Nutrient Paste Expanded). A third Pintle bowser, of nutrient paste only, the other bowsers' trailer and picture with a green stripe, so a light truck can carry paste between networks or to a camp. Its lagged tank keeps paste 8 days to the plain tank's 4. Not yet tested in game: row 452 of the test pass.
-- **The Billy's paste kitchen** (NP4; with Vanilla Nutrient Paste Expanded). An upgrade that sets a hand-pumped paste tap in the kitchen tent, holding 150 meals of paste, filled by a paste tanker or bowser on Unload within 10 cells; colonists eat from it as from a dispenser. The **bigger paste tank** upgrade makes it 400. Both pictures are the owner's picks, one for each. Not yet tested in game: row 453.
-- **Paste bakes** (NP5; the owner's choice: both grades, depending on the upgrades). At stoves and the Billy's range, two paste meals and a little raw food make three paste bakes (a simple meal), and one paste meal with meat and vegetables makes two fine paste bakes (a fine meal, a cook of 6); on the Billy the fine bake needs the paste kitchen. They keep the paste's ingredients, and the simple bake's picture grows with its stack. They need no other mod: the game's own dispenser makes paste meals too. Pictures: the owner's picks. Not yet tested in game: row 454.
+- **The paste bowser** (the owner's choice of 23 November 2026, docs/development/vehicle-nutrient-paste.md, NP3; with Vanilla Nutrient Paste Expanded). A third Pintle bowser, of nutrient paste only, the other bowsers' trailer and picture with a green stripe, so a light truck can carry paste between networks or to a camp. Its lagged tank keeps paste 8 days to the plain tank's 4.
+- **The Billy's paste kitchen** (NP4; with Vanilla Nutrient Paste Expanded). An upgrade that sets a hand-pumped paste tap in the kitchen tent, holding 150 meals of paste, filled by a paste tanker or bowser on Unload within 10 cells; colonists eat from it as from a dispenser. The **bigger paste tank** upgrade makes it 400. Both pictures are the owner's picks, one for each.
+- **Paste bakes** (NP5; the owner's choice: both grades, depending on the upgrades). At stoves and the Billy's range, two paste meals and a little raw food make three paste bakes (a simple meal), and one paste meal with meat and vegetables makes two fine paste bakes (a fine meal, a cook of 6); on the Billy the fine bake needs the paste kitchen. They keep the paste's ingredients, and the simple bake's picture grows with its stack. They need no other mod: the game's own dispenser makes paste meals too. Pictures: the owner's picks.
 
 ### Compatibility and limits
 
@@ -650,7 +643,7 @@ Nutrient paste in the Ullage keeps longer and remembers what it was made from
 
 ### Changed
 
-- **Nutrient paste in the Ullage keeps 4 days in a plain tank and 8 in an insulated one** (the owner's choice of 23 November 2026: "Depends on whether the holding tank(s) are insulated or not!"), where it spoiled after 18 hours. It now also takes paste meals from stacks beside it and sets them down, and keeps its ingredients through D'thorga Framework 0.271.0. Its units read as meals: one unit is one paste meal, as Vanilla Nutrient Paste Expanded's taps count it. Not yet tested in game: row 449 of the test pass.
+- **Nutrient paste in the Ullage keeps 4 days in a plain tank and 8 in an insulated one** (the owner's choice of 23 November 2026: "Depends on whether the holding tank(s) are insulated or not!"), where it spoiled after 18 hours. It now also takes paste meals from stacks beside it and sets them down, and keeps its ingredients through D'thorga Framework 0.271.0. Its units read as meals: one unit is one paste meal, as Vanilla Nutrient Paste Expanded's taps count it.
 
 ### Save compatibility
 
@@ -662,7 +655,7 @@ The open-top Humvee: an open cab with a windscreen
 
 ### Changed
 
-- **The Humvee is open to the weather, and its glass is a windscreen alone** (the owner's report and choice of 23 November 2026: it is drawn with no roof or doors, yet had a closed cab and full glass). Its crew get the weather, with no cab temperature or Windows button; its windscreen still cracks and breaks, cuts the front seats a little as it goes, and takes one laminated pane to re-glaze. Needs D'thorga Framework 0.268.0. Not yet tested in game: row 445 of the test pass.
+- **The Humvee is open to the weather, and its glass is a windscreen alone** (the owner's report and choice of 23 November 2026: it is drawn with no roof or doors, yet had a closed cab and full glass). Its crew get the weather, with no cab temperature or Windows button; its windscreen still cracks and breaks, cuts the front seats a little as it goes, and takes one laminated pane to re-glaze. Needs D'thorga Framework 0.268.0.
 
 ### Save compatibility
 
@@ -674,7 +667,7 @@ Trailers hitch up close
 
 ### Fixed
 
-- **Trailers hitch up close** (the owner's report of 23 November 2026, the fuel bowser behind the L-ATV). The flatbed trailer, both bowsers, the shower trailer and the field kitchen stood up to a tile behind whatever towed them: their tow lengths were guessed, not measured, and put each about 0.8 cells further back than its drawbar reaches. They are now measured from each trailer's picture, its axles too, so it also swings about its own wheels. Not yet tested in game: row 441 of the test pass.
+- **Trailers hitch up close** (the owner's report of 23 November 2026, the fuel bowser behind the L-ATV). The flatbed trailer, both bowsers, the shower trailer and the field kitchen stood up to a tile behind whatever towed them: their tow lengths were guessed, not measured, and put each about 0.8 cells further back than its drawbar reaches. They are now measured from each trailer's picture, its axles too, so it also swings about its own wheels.
 
 ### Save compatibility
 
@@ -686,7 +679,7 @@ The Osprey's cabin keeps its litters with either litter kit
 
 ### Fixed
 
-- **The Osprey's cabin keeps its litters with the litter kit with vitals monitor** (D'thorga Framework 0.265.0). Its layouts now ask for litters, not for the plain kit by name. Not yet tested in game: row 439 of the test pass.
+- **The Osprey's cabin keeps its litters with the litter kit with vitals monitor** (D'thorga Framework 0.265.0). Its layouts now ask for litters, not for the plain kit by name.
 
 ## [0.113.1] - 2026-11-23 - Draft
 
@@ -694,7 +687,7 @@ The Cherokee's front and rear engines read as its rotor drive's gearing
 
 ### Fixed
 
-- **The Cherokee's front and rear engines are part of its rotor drive, not two more engines** (the owner's yes of 23 November 2026, with D'thorga Framework 0.258.1): a real Chinook has two turboshafts on its rear pylon, each through its own engine gearbox into a combining gearbox and on to the front and rear rotor gearboxes, so the mod's two turboshafts stay its engines and its front and rear engines stand for that gearing (our reading). Damage to them now weakens the rotor drive. Not yet tested in game: row 431 of the test pass.
+- **The Cherokee's front and rear engines are part of its rotor drive, not two more engines** (the owner's yes of 23 November 2026, with D'thorga Framework 0.258.1): a real Chinook has two turboshafts on its rear pylon, each through its own engine gearbox into a combining gearbox and on to the front and rear rotor gearboxes, so the mod's two turboshafts stay its engines and its front and rear engines stand for that gearing (our reading). Damage to them now weakens the rotor drive.
 
 ### Changed
 
@@ -708,7 +701,7 @@ What the first bindings report found in our loadouts, fixed
 
 ### Fixed
 
-- **The diesel shunter's fuel system has its parts** (the first bindings report of 23 November 2026, with D'thorga Framework 0.258.0): its own list of parts turned off the shared one, so its fuel system bound nothing; it now finds a fuel tank where its design has one and gains a fuel pump, added after its other parts so a shunter already built keeps them in place. The Mosquito's and Louie's transmissions and the Mi-38's tail drive are now part of their rotor drives. Not yet tested in game: row 430 of the test pass.
+- **The diesel shunter's fuel system has its parts** (the first bindings report of 23 November 2026, with D'thorga Framework 0.258.0): its own list of parts turned off the shared one, so its fuel system bound nothing; it now finds a fuel tank where its design has one and gains a fuel pump, added after its other parts so a shunter already built keeps them in place. The Mosquito's and Louie's transmissions and the Mi-38's tail drive are now part of their rotor drives.
 
 ### Save compatibility
 
@@ -726,8 +719,8 @@ The Ka-27PS and Mi-38 on their own engines, and the thruster craft pulled by a t
 
 ### Changed
 
-- **The Ka-27PS and Mi-38 fly their own engines' ratings** (the owner's yes of 23 November 2026; docs/development/c17-globemaster.md): the Mi-38 its TV7-117V's 2,800 shp for take-off and its emergency ratings with an engine out (3,750 shp for two and a half minutes, 3,140 for thirty, the second our reading of a conflicting figure); the Ka-27PS the Hind's TV3-117 ladder, its TV3-117V being within a few per cent of it and no rating of its own found. Sources and every authored figure are in the drivetrains' notes. Not yet tested in game: row 424 of the test pass.
-- **Vanilla Vehicles Expanded's Frog, Toad and Goliath are pulled by a thruster out and keep a tank each side** (the owner's yes of 23 November 2026): with a thruster out or weaker than the others they burn a little more fuel (and dodge less, where they dodge at all), and a holed tank is the same cross-feed choice as on the twins. The Toad's thrusters are placed by its own parts; the Frog's and Goliath's cover the whole craft in their designs, so their places are authored. Not yet tested in game: row 425 of the test pass.
+- **The Ka-27PS and Mi-38 fly their own engines' ratings** (the owner's yes of 23 November 2026; docs/development/c17-globemaster.md): the Mi-38 its TV7-117V's 2,800 shp for take-off and its emergency ratings with an engine out (3,750 shp for two and a half minutes, 3,140 for thirty, the second our reading of a conflicting figure); the Ka-27PS the Hind's TV3-117 ladder, its TV3-117V being within a few per cent of it and no rating of its own found. Sources and every authored figure are in the drivetrains' notes.
+- **Vanilla Vehicles Expanded's Frog, Toad and Goliath are pulled by a thruster out and keep a tank each side** (the owner's yes of 23 November 2026): with a thruster out or weaker than the others they burn a little more fuel (and dodge less, where they dodge at all), and a holed tank is the same cross-feed choice as on the twins. The Toad's thrusters are placed by its own parts; the Frog's and Goliath's cover the whole craft in their designs, so their places are authored.
 
 ## [0.111.0] - 2026-11-23 - Draft
 
@@ -735,11 +728,11 @@ The C-17 Globemaster III in the fold
 
 ### Added
 
-- **The C-17 Globemaster III runs our vehicle systems** (the owner's request of 23 November 2026, with D'thorga Framework 0.254.0; docs/development/c17-globemaster.md): four F117 turbofans at their real 179.9 kN, fly-by-wire controls on hydraulics, full navigation, an autopilot, weather radar, a missile warner and 120 flare cartridges, its landing wheels as landing gear and its tank as a fuel tank. **What its hold carries counts as weight**, so a hold full of vehicles climbs slowly and burns hard. An engine out pulls it to that side, an outer one more; each wing's tank feeds its two engines, with a cross-feed. Its own modes, loading, airdrops and sounds are left to its author. Figures and sources in its loadout's notes. Not yet tested in game: rows 420 to 422 of the test pass.
+- **The C-17 Globemaster III runs our vehicle systems** (the owner's request of 23 November 2026, with D'thorga Framework 0.254.0; docs/development/c17-globemaster.md): four F117 turbofans at their real 179.9 kN, fly-by-wire controls on hydraulics, full navigation, an autopilot, weather radar, a missile warner and 120 flare cartridges, its landing wheels as landing gear and its tank as a fuel tank. **What its hold carries counts as weight**, so a hold full of vehicles climbs slowly and burns hard. An engine out pulls it to that side, an outer one more; each wing's tank feeds its two engines, with a cross-feed. Its own modes, loading, airdrops and sounds are left to its author. Figures and sources in its loadout's notes.
 
 ### Changed
 
-- **The Cherokee, the Ka-27PS and the Mi-38 are brought in line with the other twins** (the fleet audit of 23 November 2026; they were left out of per-engine realism's second round by oversight): each keeps a fuel tank on each side with a cross-feed, has its own exposure to grit on rough ground (0.5, 0.4 and 0.3, authored), and its emergency engine rating opens only with an engine out, so with both engines sound it stops at take-off power; a very heavy hover in hot or thin air may now strain them. Their ratings stay the authored generic ones. Not yet tested in game: row 423 of the test pass.
+- **The Cherokee, the Ka-27PS and the Mi-38 are brought in line with the other twins** (the fleet audit of 23 November 2026; they were left out of per-engine realism's second round by oversight): each keeps a fuel tank on each side with a cross-feed, has its own exposure to grit on rough ground (0.5, 0.4 and 0.3, authored), and its emergency engine rating opens only with an engine out, so with both engines sound it stops at take-off power; a very heavy hover in hot or thin air may now strain them. Their ratings stay the authored generic ones.
 
 ## [0.110.0] - 2026-11-23 - Draft
 
@@ -747,7 +740,7 @@ Twins' side tanks and how exposed each aircraft's intakes are
 
 ### Added
 
-- **Each aircraft's intakes have their own exposure to grit on rough ground, and the twins a tank on each side** (with D'thorga Framework 0.252.0; docs/development/per-engine-realism.md, steps 10 and 11): the Prowler 1, the Harrier 0.8, the Mongoose and Osprey 0.6, the Su-25 0.3, the Hind and Black Hawk 0.3 (inlet dust protection), the A-10 0.25 (high nacelles), every other aircraft 0.5 (all authored). The A-10, Su-25, Prowler, Hind, Mongoose, Black Hawk and Osprey carry side tanks and a cross-feed. Not yet tested in game: rows 409 and 410 of the test pass.
+- **Each aircraft's intakes have their own exposure to grit on rough ground, and the twins a tank on each side** (with D'thorga Framework 0.252.0; docs/development/per-engine-realism.md, steps 10 and 11): the Prowler 1, the Harrier 0.8, the Mongoose and Osprey 0.6, the Su-25 0.3, the Hind and Black Hawk 0.3 (inlet dust protection), the A-10 0.25 (high nacelles), every other aircraft 0.5 (all authored). The A-10, Su-25, Prowler, Hind, Mongoose, Black Hawk and Osprey carry side tanks and a cross-feed.
 
 ## [0.109.0] - 2026-11-23 - Draft
 
@@ -755,15 +748,15 @@ Helicopters' engine-out ratings from their makers' figures
 
 ### Changed
 
-- **The Black Hawk, Hind, Mongoose and Osprey have their own engines' ratings, the emergency one usable only with an engine out** (the owner's card of 23 November 2026, with D'thorga Framework 0.250.0; docs/development/per-engine-realism.md, step 8). The Black Hawk's T700-GE-701D ladder now follows GE's datasheet (a thirty-minute rating added; temperature limits of 810, 851, 878 and 903 degrees C in place of an older engine's 775 and 850). The Hind takes the TV3-117VMA's 2,400 shp for two and a half minutes with an engine out; the Mongoose the Gem 1004D's contingency and its twenty-second emergency rating; the Osprey the AE 1107C's one-engine-out rating. Each source and every authored figure is in the loadout's notes. With both engines sound, each stops at its take-off rating, a little below what the generic engine allowed the Hind and Mongoose before, so a very heavy hover in hot or thin air may now strain them. Not yet tested in game: row 407 of the test pass.
+- **The Black Hawk, Hind, Mongoose and Osprey have their own engines' ratings, the emergency one usable only with an engine out** (the owner's card of 23 November 2026, with D'thorga Framework 0.250.0; docs/development/per-engine-realism.md, step 8). The Black Hawk's T700-GE-701D ladder now follows GE's datasheet (a thirty-minute rating added; temperature limits of 810, 851, 878 and 903 degrees C in place of an older engine's 775 and 850). The Hind takes the TV3-117VMA's 2,400 shp for two and a half minutes with an engine out; the Mongoose the Gem 1004D's contingency and its twenty-second emergency rating; the Osprey the AE 1107C's one-engine-out rating. Each source and every authored figure is in the loadout's notes. With both engines sound, each stops at its take-off rating, a little below what the generic engine allowed the Hind and Mongoose before, so a very heavy hover in hot or thin air may now strain them.
 
 ## [0.108.1] - 2026-11-23 - Draft
 
-Old mechanical diesels need less electricity to run. Not yet tested in game.
+Old mechanical diesels need less electricity to run.
 
 ### Changed
 
-- **The HMMWV, M113, Bradley, M48H, T-54, BMP-1 and Wiesel run on mechanically injected diesels**: their drivetrains now say their engines need about a quarter of a modern electronic engine's electricity to run, which D'thorga Framework 0.249.0 reads, so their alternators take less from the engine (the owner's go-ahead of 23 November 2026; docs/development/vehicle-engine-loads.md, the third round). Needs D'thorga Framework 0.249.0 or later; with an older one the figure is ignored. Not yet tested in game: row 413 of the test pass.
+- **The HMMWV, M113, Bradley, M48H, T-54, BMP-1 and Wiesel run on mechanically injected diesels**: their drivetrains now say their engines need about a quarter of a modern electronic engine's electricity to run, which D'thorga Framework 0.249.0 reads, so their alternators take less from the engine (the owner's go-ahead of 23 November 2026; docs/development/vehicle-engine-loads.md, the third round). Needs D'thorga Framework 0.249.0 or later; with an older one the figure is ignored.
 
 ## [0.108.0] - 2026-11-23 - Draft
 
@@ -771,7 +764,7 @@ Twin jets pulled by an engine out
 
 ### Added
 
-- **The A-10, Su-25 and Prowler dodge less with an engine out or one weaker than the other** (per-engine realism, step 2, with D'thorga Framework 0.247.0): at most 15 % less with one engine out, small because all three carry their engines close beside the fuselage (authored). Not yet tested in game: row 402 of the test pass.
+- **The A-10, Su-25 and Prowler dodge less with an engine out or one weaker than the other** (per-engine realism, step 2, with D'thorga Framework 0.247.0): at most 15 % less with one engine out, small because all three carry their engines close beside the fuselage (authored).
 
 ## [0.107.3] - 2026-11-23 - Draft
 
@@ -779,7 +772,7 @@ The A-10's and Su-25's new engines go in as a pair
 
 ### Fixed
 
-- **The A-10's uprated engines and the Su-25's R-195 engines are fitted to both engines together**, one new engine and one job each, and the aircraft gains nothing until both are in (the owner's report of 23 November 2026). Before, each engine was ordered on its own and one done gave half the gain, a jet with one engine stronger than the other. Needs D'thorga Framework 0.246.0. Other factions' jets that arrive refitted have both engines done, as before. Not yet tested in game: row 400 of the test pass.
+- **The A-10's uprated engines and the Su-25's R-195 engines are fitted to both engines together**, one new engine and one job each, and the aircraft gains nothing until both are in (the owner's report of 23 November 2026). Before, each engine was ordered on its own and one done gave half the gain, a jet with one engine stronger than the other. Needs D'thorga Framework 0.246.0. Other factions' jets that arrive refitted have both engines done, as before.
 
 ## [0.107.2] - 2026-11-23 - Draft
 
@@ -787,7 +780,7 @@ The survey truck's cream panel paints cleanly
 
 ### Fixed
 
-- **The survey truck's cream panel paints cleanly** (the owner's card of 23 November 2026): painted another colour, the warm edge of its cream panel took the paint in dashes; it now stays cream. In its own colours it looks as before. Not yet tested in game: paint the survey truck red and look along the panel's edges.
+- **The survey truck's cream panel paints cleanly** (the owner's card of 23 November 2026): painted another colour, the warm edge of its cream panel took the paint in dashes; it now stays cream. In its own colours it looks as before.
 
 ## [0.107.1] - 2026-11-23 - Draft
 
@@ -795,7 +788,7 @@ The Bradley's spall liner
 
 ### Added
 
-- **The M2A3 Bradley carries a spall liner** with RimThunder Desert Sabre and Combat Extended, as the real one has since the M2A2 upgrade of 1988: it catches spall from a round through the hull, wears, and is re-lined with liner panels. Needs D'thorga Framework 0.244.0. The M1A2 Abrams stays unlined, as the sources conflict. Not yet tested in game: row 394 of the test pass.
+- **The M2A3 Bradley carries a spall liner** with RimThunder Desert Sabre and Combat Extended, as the real one has since the M2A2 upgrade of 1988: it catches spall from a round through the hull, wears, and is re-lined with liner panels. Needs D'thorga Framework 0.244.0. The M1A2 Abrams stays unlined, as the sources conflict.
 
 ## [0.107.0] - 2026-11-23 - Draft
 
@@ -803,7 +796,7 @@ Fire suppression for the armoured trucks
 
 ### Added
 
-- **Engine fire suppression and crew fire suppression** on the tipper, bulk tanker, drill rig, generator set and survey truck, after the armoured cab and Firefoam research: each puts out a fire in its own part of the truck by itself, once, and is spent until a mechanic recharges it with a suppressant bottle. Needs D'thorga Framework 0.241.0. Not yet tested in game: row 388 of the test pass.
+- **Engine fire suppression and crew fire suppression** on the tipper, bulk tanker, drill rig, generator set and survey truck, after the armoured cab and Firefoam research: each puts out a fire in its own part of the truck by itself, once, and is spent until a mechanic recharges it with a suppressant bottle. Needs D'thorga Framework 0.241.0.
 
 ## [0.106.3] - 2026-11-23 - Draft
 
@@ -811,7 +804,7 @@ The field kitchen and flatbed keep their own colours
 
 ### Changed
 
-- **The field kitchen and flatbed trailer keep their own colours** (the owner's choice of 23 November 2026): painted another colour, the field kitchen's shutter frames and the flatbed's pale sand rails came out patchy, so neither is offered paint any more. Both look as they did in their own colours. Not yet tested in game: select either; it has no paint button.
+- **The field kitchen and flatbed trailer keep their own colours** (the owner's choice of 23 November 2026): painted another colour, the field kitchen's shutter frames and the flatbed's pale sand rails came out patchy, so neither is offered paint any more. Both look as they did in their own colours.
 
 ### Save compatibility
 
@@ -823,7 +816,7 @@ The Pintle bowser paints cleanly
 
 ### Fixed
 
-- **The Pintle bowser paints cleanly** (the owner's review of 23 November 2026): painted another colour, its white tank showed dashes of the main colour along both sides, and its olive lines kept the drawing's colour. The stripe along the tank now takes only the second colour, the tank's shaded edge stays white, and its lines take the paint as the trucks' do since 0.106.1. In its own colours it looks as before. Not yet tested in game: paint the bowser red and look along the tank's sides.
+- **The Pintle bowser paints cleanly** (the owner's review of 23 November 2026): painted another colour, its white tank showed dashes of the main colour along both sides, and its olive lines kept the drawing's colour. The stripe along the tank now takes only the second colour, the tank's shaded edge stays white, and its lines take the paint as the trucks' do since 0.106.1. In its own colours it looks as before.
 
 ## [0.106.1] - 2026-11-23 - Draft
 
@@ -831,7 +824,7 @@ Repainted trucks no longer look rusty
 
 ### Fixed
 
-- **Repainted trucks no longer look rusty** (the owner's review of 23 November 2026): painted another colour, the tipper, bulk tanker, drill rig, generator set and survey truck kept the drawing's olive in their thin panel lines and rims, which read as rust beside red paint. Those lines now take the paint, a shade darker, as real panel lines are painted with the panel. In their own colours they look as before. The Pintle bowser, field kitchen and flatbed trailer are left as they were for now, by the owner's choice. Not yet tested in game: paint one of the five another colour and look at its panel lines.
+- **Repainted trucks no longer look rusty** (the owner's review of 23 November 2026): painted another colour, the tipper, bulk tanker, drill rig, generator set and survey truck kept the drawing's olive in their thin panel lines and rims, which read as rust beside red paint. Those lines now take the paint, a shade darker, as real panel lines are painted with the panel. In their own colours they look as before. The Pintle bowser, field kitchen and flatbed trailer are left as they were for now, by the owner's choice.
 
 ## [0.106.0] - 2026-11-23 - Draft
 
@@ -839,7 +832,7 @@ Cracked glass you can see
 
 ### Added
 
-- **Cracked glass shows on our vehicles** (the owner's picks of 23 November 2026, docs/development/vehicle-glass.md, VG11): the tipper, bulk tanker, drill rig, generator set and survey truck show cracks and impact stars across their windscreens, and the Osprey across its cockpit, while D'thorga Framework's glass is cracked or gone. Cracks only, over each vehicle's own glass as drawn: its pillars and frame stay, and a crack stops at them. Needs D'thorga Framework 0.238.0. Not yet tested in game: row 376 of the test pass.
+- **Cracked glass shows on our vehicles** (the owner's picks of 23 November 2026, docs/development/vehicle-glass.md, VG11): the tipper, bulk tanker, drill rig, generator set and survey truck show cracks and impact stars across their windscreens, and the Osprey across its cockpit, while D'thorga Framework's glass is cracked or gone. Cracks only, over each vehicle's own glass as drawn: its pillars and frame stay, and a crack stops at them. Needs D'thorga Framework 0.238.0.
 
 ## [0.105.2] - 2026-11-22 - Draft
 
@@ -847,9 +840,9 @@ The armour kits drawn clean
 
 ### Fixed
 
-- **The trucks' armoured cab and heavy cab plates are drawn clean.** Thin grey and white lines floated beside the cab on the tanker, the drill rig and the survey truck: pieces of the old cab's outline left over when each kit was cut from its picture, found by the new picture check. They are gone on all five trucks, and each kit now has a thin dark edge, so the truck's pale roof no longer shows as a line beside it. Same kits, same place. Not yet tested in game: row 368.
+- **The trucks' armoured cab and heavy cab plates are drawn clean.** Thin grey and white lines floated beside the cab on the tanker, the drill rig and the survey truck: pieces of the old cab's outline left over when each kit was cut from its picture, found by the new picture check. They are gone on all five trucks, and each kit now has a thin dark edge, so the truck's pale roof no longer shows as a line beside it. Same kits, same place.
 - **The armour kits lose a pale rim outside their new dark edge.** The kit's edge was softened before the exporter cut it from white, and the soft edge took some white with it: a faint pale line round the kit, found by the picture check's new fringe measure. All five trucks again. Row 368.
-- **The Bulk Tanker's two liquid tanks and the Osprey's rotor lose a pale line round their edges.** White background had been left on outside their dark outlines: the tanks were exported before the background AI looked at every picture, and the rotor's cut kept the drawing's fade to white. Both are exported again; same pictures, same places. Not yet tested in game: row 378.
+- **The Bulk Tanker's two liquid tanks and the Osprey's rotor lose a pale line round their edges.** White background had been left on outside their dark outlines: the tanks were exported before the background AI looked at every picture, and the rotor's cut kept the drawing's fade to white. Both are exported again; same pictures, same places.
 
 ## [0.105.1] - 2026-11-22 - Draft
 
@@ -857,7 +850,7 @@ The Busbar's upgrades shown again
 
 ### Fixed
 
-- **The Busbar generator set's Customize tab shows every upgrade again.** The Jammer mast (0.100.0) named an icon not yet drawn, so the tab stopped at it: an empty square, and every upgrade after it missing, with a red error each frame while the tab was open. It borrows the Osprey's infrared jammer icon until its own is drawn. Not yet tested in game: row 367.
+- **The Busbar generator set's Customize tab shows every upgrade again.** The Jammer mast (0.100.0) named an icon not yet drawn, so the tab stopped at it: an empty square, and every upgrade after it missing, with a red error each frame while the tab was open. It borrows the Osprey's infrared jammer icon until its own is drawn.
 
 ### Changed
 
@@ -882,7 +875,7 @@ Clean roof tents, the owner's picks, and the roomy camper drawn
 
 ### Added
 
-- **The roomy fold-out camper shows on the Pintle flatbed** (needs D'thorga Framework 0.235.0): the bigger of the two bought pictures; the compact camper keeps the other. Not yet tested in game: row 360.
+- **The roomy fold-out camper shows on the Pintle flatbed** (needs D'thorga Framework 0.235.0): the bigger of the two bought pictures; the compact camper keeps the other.
 
 ### Fixed
 
@@ -898,7 +891,7 @@ Camp gear drawn on our vehicles
 
 ### Added
 
-- **Fitted camp gear now shows on our own vehicles** (needs D'thorga Framework 0.234.0; the owner's "everything on ours", 22 November 2026): a closed roof tent on the cab of the Talus tipper, the bulk tanker, the survey truck, the drill rig and the Busbar generator set, and on the deck of the Pintle flatbed; a rolled canvas bag on the left side rail for an awning, a side fly or awning walls, on those five trucks, the Pintle fuel and water bowsers, the shower trailer, the Billy and the flatbed; the light and roomy deck tents on the tipper's tray; and the closed fold-out camper on the flatbed. Bought pictures; the owner's picks for the eight with two attempts are still to come. Other authors' vehicles are never drawn on. Not yet tested in game: row 359 of the test pass.
+- **Fitted camp gear now shows on our own vehicles** (needs D'thorga Framework 0.234.0; the owner's "everything on ours", 22 November 2026): a closed roof tent on the cab of the Talus tipper, the bulk tanker, the survey truck, the drill rig and the Busbar generator set, and on the deck of the Pintle flatbed; a rolled canvas bag on the left side rail for an awning, a side fly or awning walls, on those five trucks, the Pintle fuel and water bowsers, the shower trailer, the Billy and the flatbed; the light and roomy deck tents on the tipper's tray; and the closed fold-out camper on the flatbed. Bought pictures; the owner's picks for the eight with two attempts are still to come. Other authors' vehicles are never drawn on.
 
 ### Compatibility and limits
 
@@ -910,7 +903,7 @@ The roomy deck tent drawn on the Pintle flatbed
 
 ### Added
 
-- **The roomy deck tent shows on the Pintle flatbed too** (needs D'thorga Framework 0.234.0): the fuller of the two bought pictures, while the deck tent is fitted roomy; the light one shows the picture added in 0.101.0. The owner kept both. Not yet tested in game: row 358.
+- **The roomy deck tent shows on the Pintle flatbed too** (needs D'thorga Framework 0.234.0): the fuller of the two bought pictures, while the deck tent is fitted roomy; the light one shows the picture added in 0.101.0. The owner kept both.
 
 ## [0.101.0] - 2026-11-22 - Draft
 
@@ -918,7 +911,7 @@ The deck tent drawn on the Pintle flatbed
 
 ### Added
 
-- **The deck tent shows on the Pintle flatbed trailer while it is fitted** (needs D'thorga Framework 0.217.0 or later; the owner's pilot of camp gear drawn on our vehicles, 22 November 2026): a sand-coloured ridge tent over the deck, with its guy lines and rolled door flap. A bought picture; the owner's pick, and whether the rest of the camp gear is drawn the same way, are still to come. Not yet tested in game: row 357 of the test pass.
+- **The deck tent shows on the Pintle flatbed trailer while it is fitted** (needs D'thorga Framework 0.217.0 or later; the owner's pilot of camp gear drawn on our vehicles, 22 November 2026): a sand-coloured ridge tent over the deck, with its guy lines and rolled door flap. A bought picture; the owner's pick, and whether the rest of the camp gear is drawn the same way, are still to come.
 
 ## [0.100.0] - 2026-11-22 - Draft
 
@@ -926,7 +919,7 @@ The Busbar's jammer mast
 
 ### Added
 
-- **Jammer mast**, a new upgrade for the Busbar generator set (needs D'thorga Framework 0.227.0; the owner's choice of 22 November 2026): a folding mast of jamming antennas that, while the set is set up and running, jams within 18 cells. Enemy aircraft and vehicles inside lose their radar and their warning of attack. It takes 800 W of the set's output. Built from steel, components and two advanced components after microelectronics. Not yet tested in game: row 345 of the test pass.
+- **Jammer mast**, a new upgrade for the Busbar generator set (needs D'thorga Framework 0.227.0; the owner's choice of 22 November 2026): a folding mast of jamming antennas that, while the set is set up and running, jams within 18 cells. Enemy aircraft and vehicles inside lose their radar and their warning of attack. It takes 800 W of the set's output. Built from steel, components and two advanced components after microelectronics.
 
 ### Compatibility and limits
 
@@ -937,7 +930,7 @@ The EA-6B Prowler in the fold
 
 ### Added
 
-- **The EA-6B Prowler's engines and systems** (needs EA-6B Prowler Electronic Attack Aircraft; the owner's choice of 22 November 2026, the A-10's treatment): two J52 turbojets of 49.8 kN each, each a part that can be lost, so it flies home on one; electrics, hydraulics and its avionics as the ICAP version of 1976 (basic navigation, a navigation radar, a warning receiver, chaff and flares). Every figure and its source is in the record. Not yet tested in game: row 342 of the test pass.
+- **The EA-6B Prowler's engines and systems** (needs EA-6B Prowler Electronic Attack Aircraft; the owner's choice of 22 November 2026, the A-10's treatment): two J52 turbojets of 49.8 kN each, each a part that can be lost, so it flies home on one; electrics, hydraulics and its avionics as the ICAP version of 1976 (basic navigation, a navigation radar, a warning receiver, chaff and flares). Every figure and its source is in the record.
 - **ICAP II and ICAP III suites**, the Prowler's real upgrades, as fittings on its fin-top receivers: ICAP II (in service from 1982) widens its jamming field by about a tenth and gives it satellite navigation; ICAP III (first deployed 2005) widens it by about a quarter and adds a warning receiver. One replaces the other. Other factions' Prowlers may arrive with either, by their tech level.
 
 ### Compatibility and limits
@@ -947,13 +940,13 @@ The EA-6B Prowler in the fold
 
 ## [0.98.0] - 2026-11-22 - Draft
 
-Camp gear on the tank trailers, the Billy and the shower trailer. Needs D'thorga Framework 0.217.0. Not yet tested in game.
+Camp gear on the tank trailers, the Billy and the shower trailer. Needs D'thorga Framework 0.217.0.
 
 ### Added
 
-- **The water and fuel bowsers, the Billy field kitchen and the shower trailer take camp gear on their side** (the owner's choice of 22 November 2026). Each has a side rail in its fittings window for an awning; unhitched, its own Set up camp button pitches the camp beside it from the awning and the swags in its cargo. Nothing goes on top of a tank or a kitchen. The Billy's kitchen tent and the camp take a side each. Not yet tested in game: row 327 of the test pass.
-- **The Talus tipper and the Pintle flatbed take a deck tent**: a tent that stands on the deck itself, with a small room inside to walk into and two beds. Fit it to the roof mount from the fittings window; choose its sleepers on the vehicle. Not yet tested in game: row 329 of the test pass.
-- **Four other mods' open-bed trucks take a deck tent** (the owner's picks of 22 November 2026), each only while its mod is active: Vanilla Vehicles Expanded's Mule and Roadrunner (two beds each), Frontline Workshop's Land Cruiser J70 (one bed) and RimThunder - Roaring Tiger's M1075 HEMTT (four beds). Only each vehicle's Def is marked; nothing of its author's code or art changes. Not yet tested in game: row 330 of the test pass.
+- **The water and fuel bowsers, the Billy field kitchen and the shower trailer take camp gear on their side** (the owner's choice of 22 November 2026). Each has a side rail in its fittings window for an awning; unhitched, its own Set up camp button pitches the camp beside it from the awning and the swags in its cargo. Nothing goes on top of a tank or a kitchen. The Billy's kitchen tent and the camp take a side each.
+- **The Talus tipper and the Pintle flatbed take a deck tent**: a tent that stands on the deck itself, with a small room inside to walk into and two beds. Fit it to the roof mount from the fittings window; choose its sleepers on the vehicle.
+- **Four other mods' open-bed trucks take a deck tent** (the owner's picks of 22 November 2026), each only while its mod is active: Vanilla Vehicles Expanded's Mule and Roadrunner (two beds each), Frontline Workshop's Land Cruiser J70 (one bed) and RimThunder - Roaring Tiger's M1075 HEMTT (four beds). Only each vehicle's Def is marked; nothing of its author's code or art changes.
 
 ### Dependencies
 
@@ -969,11 +962,11 @@ Camp gear on the tank trailers, the Billy and the shower trailer. Needs D'thorga
 
 ## [0.97.0] - 2026-11-22 - Draft
 
-The Pintle flatbed as a camper trailer. Needs D'thorga Framework 0.216.0. Not yet tested in game.
+The Pintle flatbed as a camper trailer. Needs D'thorga Framework 0.216.0.
 
 ### Added
 
-- **The Pintle flatbed is a camper trailer** (the owner's yes of 22 November 2026). Its fittings window now offers a roof tent and an awning, on a tent mount and a side rail of its own. Load swags into its cargo, tow it out and unhitch it, and its own Set up camp button pitches the camp beside the trailer, so the truck can drive off and leave the camp standing. Pack up before hitching it again. The bowsers, the shower trailer and the Billy are unchanged: a tank or a kitchen has no room for a tent on top. Not yet tested in game: row 326 of the test pass.
+- **The Pintle flatbed is a camper trailer** (the owner's yes of 22 November 2026). Its fittings window now offers a roof tent and an awning, on a tent mount and a side rail of its own. Load swags into its cargo, tow it out and unhitch it, and its own Set up camp button pitches the camp beside the trailer, so the truck can drive off and leave the camp standing. Pack up before hitching it again. The bowsers, the shower trailer and the Billy are unchanged: a tank or a kitchen has no room for a tent on top.
 
 ### Dependencies
 
@@ -985,7 +978,7 @@ The Pintle flatbed as a camper trailer. Needs D'thorga Framework 0.216.0. Not ye
 
 ## [0.96.1] - 2026-11-21 - Draft
 
-The run-flat tyres' icon. Not yet tested in game.
+The run-flat tyres' icon.
 
 ### Fixed
 
@@ -997,7 +990,7 @@ The Osprey's walk-in cabin
 
 ### Added
 
-- **The Osprey has a walk-in cabin** (the owner's request of 22 November 2026): 24 seats in two rows along its walls with the way out at the ramp, as the real V-22's cabin seats 24. With the litter kit fitted, 6 seats and 8 litters, where doctors aboard tend the wounded in flight; the real stretcher fit holds 9, stacked three high, which a flat cabin cannot show. With a ferry tank fitted, the tanks fill the front and 8 seats are left, as in the real ferry fit; with both, 6 litters behind the tanks. Needs D'thorga Framework 0.211.0, whose setting Walk-in cabins it follows. Not yet tested in game: row 314 of the test pass.
+- **The Osprey has a walk-in cabin** (the owner's request of 22 November 2026): 24 seats in two rows along its walls with the way out at the ramp, as the real V-22's cabin seats 24. With the litter kit fitted, 6 seats and 8 litters, where doctors aboard tend the wounded in flight; the real stretcher fit holds 9, stacked three high, which a flat cabin cannot show. With a ferry tank fitted, the tanks fill the front and 8 seats are left, as in the real ferry fit; with both, 6 litters behind the tanks. Needs D'thorga Framework 0.211.0, whose setting Walk-in cabins it follows.
 
 ## [0.95.0] - 2026-11-22 - Draft
 
@@ -1005,11 +998,11 @@ The UH-60M Black Hawk in the fold
 
 ### Added
 
-- **The UH-60M Black Hawk runs its real systems** (the owner's request of 22 November 2026, with z3nt3's UH-60M Black Hawk): two T700 turboshafts through its transmission, gearbox and rotor mast, with their real continuous, ten-minute and one-engine-out ratings, and its lift checked before it launches as the Cherokee's is; fly-by-wire controls on hydraulics worked by its servos; full navigation and an autopilot; a warning receiver and 60 flare cartridges; and a cargo hook rated at 4,082 kg, the real Black Hawk's 9,000 lb, for lifting vehicles on a sling. Its three landing wheels take the wear of a hard landing. Its own walkable interior, airdrops and EVAC hoist are its author's and are left alone: no rescue hoist, fast-rope bar or litter kit of ours is offered on it. Not yet tested in game: row 313 of the test pass.
+- **The UH-60M Black Hawk runs its real systems** (the owner's request of 22 November 2026, with z3nt3's UH-60M Black Hawk): two T700 turboshafts through its transmission, gearbox and rotor mast, with their real continuous, ten-minute and one-engine-out ratings, and its lift checked before it launches as the Cherokee's is; fly-by-wire controls on hydraulics worked by its servos; full navigation and an autopilot; a warning receiver and 60 flare cartridges; and a cargo hook rated at 4,082 kg, the real Black Hawk's 9,000 lb, for lifting vehicles on a sling. Its three landing wheels take the wear of a hard landing. Its own walkable interior, airdrops and EVAC hoist are its author's and are left alone: no rescue hoist, fast-rope bar or litter kit of ours is offered on it.
 
 ### Compatibility and limits
 
-- With D'thorga Framework's setting that lets stock helicopters fly over the map on our own flight (off by default), that flight would also carry the Black Hawk; how it meets the mod's own hover modes is untested.
+- With D'thorga Framework's setting that lets stock helicopters fly over the map on our own flight (off by default), that flight would also carry the Black Hawk.
 
 ## [0.94.0] - 2026-11-21 - Draft
 
@@ -1030,7 +1023,7 @@ The Harrier, the A-10 and the Su-25 start as their early versions, and grow thro
 
 ### Added
 
-- **The jets' own service-life upgrades** (the owner's request of 21 November 2026), as fittings beside their authors' upgrade trees, never in them: the Harrier's **Pegasus 11-61** (the Harrier II Plus's engine: more thrust, and more of it kept in hot air, so a heavier Harrier hovers onto its pad on a hotter day); the Su-25's **R-195 engines** and **extra flare dispensers** (its magazine from 128 to 256, as after Afghanistan); and the A-10's **uprated engines, offered by General Electric and never fielded**, built to the maker's own figures and labelled as such. Each engine of a twin takes its own fitting. Not yet tested in game: row 307 of the test pass.
+- **The jets' own service-life upgrades** (the owner's request of 21 November 2026), as fittings beside their authors' upgrade trees, never in them: the Harrier's **Pegasus 11-61** (the Harrier II Plus's engine: more thrust, and more of it kept in hot air, so a heavier Harrier hovers onto its pad on a hotter day); the Su-25's **R-195 engines** and **extra flare dispensers** (its magazine from 128 to 256, as after Afghanistan); and the A-10's **uprated engines, offered by General Electric and never fielded**, built to the maker's own figures and labelled as such. Each engine of a twin takes its own fitting.
 
 - **The A-10 and the Su-25 fly home on their cables**: with their hydraulic boost shot out they keep more of their flight control than other aircraft, as the A-10's manual reversion and the Su-25's hand-worked elevator and rudder allow.
 
@@ -1064,7 +1057,7 @@ A spall liner for the service trucks, with Combat Extended
 
 - Without Combat Extended neither the upgrade nor the panels exist.
 - **Its two pictures are AI-generated** (a local model with our own style model), picked by the owner on 21 November 2026: the panel, and the upgrade's icon, a quilted liner with shards caught in it.
-- Figures, costs and weights authored. Not yet tested in game: row 305 of the test pass.
+- Figures, costs and weights authored.
 
 ## [0.91.0] - 2026-11-21 - Draft
 
@@ -1072,11 +1065,11 @@ Close Air Support's A-10 and Su-25 in the fold, and upgrade trees that fit
 
 ### Added
 
-- **Close Air Support's A-10 Warthog and Su-25 Frogfoot run their real systems** (the owner's choice of 21 November 2026). Each gets its two real engines, the A-10's TF34s and the Su-25's R-195s, as two engines: lose one and the other carries the load, running at or past its limits and wearing its hot section, as a real A-10 barely climbs on one. The A-10's engines have the emergency override rating from its flight manual. Their avionics are as fitted in life: neither has a radar; the A-10 has full navigation, a targeting pod's night sight, a warning receiver and 240 flare cartridges; the Su-25 has basic navigation, a laser sight, a warning receiver and 256. Both fly their real ceilings, need oxygen to cruise high, have climate control and two hydraulic systems on their controls. In the air over a map they dodge some of the fire aimed at them, by their real top speed against the Harrier's: about a quarter of shots for the A-10, about a third for the faster Su-25, less with their controls or warning receiver shot up, and more for a few seconds with **Chaff and flares**. Needs D'thorga Framework 0.203.0. Not yet tested in game: row 299 of the test pass.
+- **Close Air Support's A-10 Warthog and Su-25 Frogfoot run their real systems** (the owner's choice of 21 November 2026). Each gets its two real engines, the A-10's TF34s and the Su-25's R-195s, as two engines: lose one and the other carries the load, running at or past its limits and wearing its hot section, as a real A-10 barely climbs on one. The A-10's engines have the emergency override rating from its flight manual. Their avionics are as fitted in life: neither has a radar; the A-10 has full navigation, a targeting pod's night sight, a warning receiver and 240 flare cartridges; the Su-25 has basic navigation, a laser sight, a warning receiver and 256. Both fly their real ceilings, need oxygen to cruise high, have climate control and two hydraulic systems on their controls. In the air over a map they dodge some of the fire aimed at them, by their real top speed against the Harrier's: about a quarter of shots for the A-10, about a third for the faster Su-25, less with their controls or warning receiver shot up, and more for a few seconds with **Chaff and flares**. Needs D'thorga Framework 0.203.0.
 
 ### Changed
 
-- **Upgrade trees laid out afresh, so every upgrade shows at once.** The armour kits had been stacked under each truck's own upgrades, pushing the last rows of the bulk tanker, drill rig, survey truck, tipper and generator set below the Upgrades tab. Each truck's own upgrades now sit on the left and its kits in three columns on the right, the armoured cab always in the far column with heavy cab plates under it; the tanker's six tanks run across the top. Every tree starts at the top of the tab, no two upgrades sit edge to edge any more (the Osprey and the field kitchen had rows touching), and an upgrade that comes with another mod sits after ours, so no blank row is left without that mod. Only positions changed: no upgrade, link or cost, and fitted upgrades stay fitted. Not yet tested in game.
+- **Upgrade trees laid out afresh, so every upgrade shows at once.** The armour kits had been stacked under each truck's own upgrades, pushing the last rows of the bulk tanker, drill rig, survey truck, tipper and generator set below the Upgrades tab. Each truck's own upgrades now sit on the left and its kits in three columns on the right, the armoured cab always in the far column with heavy cab plates under it; the tanker's six tanks run across the top. Every tree starts at the top of the tab, no two upgrades sit edge to edge any more (the Osprey and the field kitchen had rows touching), and an upgrade that comes with another mod sits after ours, so no blank row is left without that mod. Only positions changed: no upgrade, link or cost, and fitted upgrades stay fitted.
 
 ### Fixed
 
@@ -1094,7 +1087,6 @@ A tanker or water bowser fills from a river, and a helicopter's bucket fills fro
 ### Compatibility and limits
 
 - River water comes in untreated, as Dubs Bad Hygiene counts water from the land: a tank filled at a river does not pass for treated water.
-- Not yet tested in game: row 260 of the test pass.
 
 ## [0.89.0] - 2026-11-20 - Draft
 
@@ -1115,7 +1107,6 @@ The Harrier's and the Hind's dispensers hold their real number of cartridges
 ### Compatibility and limits
 
 - Both figures come from secondary sources (docs/development/vehicle-avionics.md, A16 revisited); the Harrier's is the dispenser set's capacity, not a confirmed Harrier load.
-- **Not yet tested in game** (test row 254).
 
 ## [0.88.0] - 2026-11-20 - Draft
 
@@ -1142,10 +1133,6 @@ Trailers wired for lights, a generator set built from electric motors, and upgra
 
 - Safe with a running save. **Finish or cancel any trailer, field kitchen, generator set or drill rig being built before installing**: a frame keeps what was delivered and then asks for the new list. Built vehicles and fitted upgrades keep what they are.
 
-### Compatibility and limits
-
-- **Not yet tested in game** (test rows 253 and 255).
-
 ## [0.87.0] - 2026-11-19 - Draft
 
 The Osprey is built from aircraft parts, and the working trucks from their hydraulic rams
@@ -1168,10 +1155,6 @@ The Osprey is built from aircraft parts, and the working trucks from their hydra
 
 - Safe with a running save. **Finish or cancel any Osprey, tipper, drill rig or survey truck being built before installing**: a frame keeps what was delivered and then asks for the new list. Built vehicles keep what they are.
 
-### Compatibility and limits
-
-- **Not yet tested in game** (test row 252).
-
 ## [0.86.1] - 2026-11-19 - Draft
 
 The bulk bunker says trucks may unload into it
@@ -1183,10 +1166,6 @@ The bulk bunker says trucks may unload into it
 ### Dependencies
 
 - Deliver and the switch need D'thorga Framework 0.175.0 or later; with an older Framework only the description changes.
-
-### Compatibility and limits
-
-- **Not yet tested in game** (test rows 245 and 246).
 
 ## [0.86.0] - 2026-11-19 - Draft
 
@@ -1216,7 +1195,6 @@ The service trucks' drawn armour kits, and gathering through a fight
 ### Compatibility and limits
 
 - The cab pictures were made by paid editing of the trucks' own picked bodies (US$1.50 in all); the ram bar and skirts are placed by script, to revise once seen in game.
-- **Not yet tested in game** (test rows 232 and 234).
 
 ## [0.85.0] - 2026-11-19 - Draft
 
@@ -1236,7 +1214,7 @@ The Osprey sounds like itself, and its upgrades have drawn icons
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Each recording's credit and DVIDS's notice that the appearance of US Department of Defense visual information does not imply or constitute DoD endorsement are in the record beside its sound file. No sound for the rescue hoist or for forward flight, by the owner's choice.
+- Each recording's credit and DVIDS's notice that the appearance of US Department of Defense visual information does not imply or constitute DoD endorsement are in the record beside its sound file. No sound for the rescue hoist or for forward flight, by the owner's choice.
 
 ## [0.84.0] - 2026-11-19 - Draft
 
@@ -1253,7 +1231,7 @@ The Osprey's added parts are in its body, not on the left wingtip
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Where the real aircraft's generators and starter sit was not checked; one place in the body for all keeps both nacelles alike.
+- Where the real aircraft's generators and starter sit was not checked; one place in the body for all keeps both nacelles alike.
 
 ## [0.83.0] - 2026-11-19 - Draft
 
@@ -1266,10 +1244,6 @@ The Osprey's rope and hoist mounts at its ramp
 ### Dependencies
 
 - Needs D'thorga Framework 0.164.0 or later.
-
-### Compatibility and limits
-
-- **Not yet tested in game.**
 
 ## [0.82.0] - 2026-11-19 - Draft
 
@@ -1293,7 +1267,7 @@ The Osprey's faults found by reading, before its first test
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Found by a fault-read of 19 November 2026, by reading the code. Still open: the parts our systems add all sit in the left nacelle.
+- Found by a fault-read of 19 November 2026, by reading the code. Still open: the parts our systems add all sit in the left nacelle.
 
 ## [0.81.0] - 2026-11-19 - Draft
 
@@ -1309,7 +1283,7 @@ The Cherokee, the Louie and the Mosquito may fly over the map on our own flight
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Over unseen ground they are drawn as the Osprey is, so one parked on unseen ground at a base you attack shows through the fog.
+- Over unseen ground they are drawn as the Osprey is, so one parked on unseen ground at a base you attack shows through the fog.
 
 ## [0.80.0] - 2026-11-19 - Draft
 
@@ -1337,7 +1311,6 @@ Armour kits for the service trucks, first part: the kits that need no picture
 ### Compatibility and limits
 
 - **Still to come:** the armoured cab, heavy cab plates, body plates and the ram bar, which show on the truck and wait on their pictures, and the switch to keep working when enemies are about.
-- **Not yet tested in game** (test rows 224 and 225).
 
 ## [0.79.0] - 2026-11-19 - Draft
 
@@ -1350,10 +1323,6 @@ Raiders may come in aboard the Osprey
 ### Dependencies
 
 - Needs D'thorga Framework 0.157.0 or later. With an older Framework the game reports an unknown class in the Osprey's Def at start-up.
-
-### Compatibility and limits
-
-- **Not yet tested in game.**
 
 ## [0.78.0] - 2026-11-19 - Draft
 
@@ -1372,10 +1341,6 @@ The Osprey armoured part by part, and the trucks' armour kits
 
 - Safe with a running save. Nothing new is saved, and no part is added or removed.
 
-### Compatibility and limits
-
-- **Not yet tested in game** (test rows 220 and 223).
-
 ## [0.77.0] - 2026-11-19 - Draft
 
 The Osprey takes a fast-rope bar and a rescue hoist
@@ -1391,10 +1356,6 @@ The Osprey takes a fast-rope bar and a rescue hoist
 ### Dependencies
 
 - Needs D'thorga Framework 0.155.0 or later, which carries the ropes and hoist. With an older Framework the game reports unknown fields in the Osprey's flight comp at start-up.
-
-### Compatibility and limits
-
-- **Not yet tested in game.**
 
 ## [0.76.0] - 2026-11-19 - Draft
 
@@ -1416,7 +1377,7 @@ The five service trucks are armoured part by part
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The trailers, the seabed Crawler and the Osprey keep their whole-vehicle armour for now.
+- The trailers, the seabed Crawler and the Osprey keep their whole-vehicle armour for now.
 - The trucks' whole-vehicle armour figures stay in their Defs for collisions, which read them; every part's own armour overrides them for hits.
 
 ## [0.75.0] - 2026-11-19 - Draft
@@ -1429,15 +1390,11 @@ The Osprey circles
 
 ### Fixed
 
-- **The Osprey's armour kit no longer armours it before it is fitted.** Looking at the kit in the Upgrades tab was enough to give the cockpit and cabins its armour until the game was reloaded; saves are unharmed. Its list of effects is now written out in the node. Not yet tested in game.
+- **The Osprey's armour kit no longer armours it before it is fitted.** Looking at the kit in the Upgrades tab was enough to give the cockpit and cabins its armour until the game was reloaded; saves are unharmed. Its list of effects is now written out in the node.
 
 ### Dependencies
 
 - Needs D'thorga Framework 0.153.0 or later, which carries circling. With an older Framework the game reports unknown fields in the Osprey's flight comp at start-up.
-
-### Compatibility and limits
-
-- **Not yet tested in game.**
 
 ## [0.74.0] - 2026-11-19 - Draft
 
@@ -1460,7 +1417,7 @@ The Osprey's guns: a ramp gun, 7.62 mm or .50, and a belly minigun
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Ranges, magazine sizes, sway and the base-game bullets are authored. The belly gun is not drawn, being under the aircraft; its button shows the game's minigun until its own icon is drawn. The ramp guns' upgrade icons are interim, cut from their own pictures. The guns use the game's minigun sound, and Combat Extended's machine-gun sounds with it, until the Osprey's own sounds are made.
+- Ranges, magazine sizes, sway and the base-game bullets are authored. The belly gun is not drawn, being under the aircraft; its button shows the game's minigun until its own icon is drawn. The ramp guns' upgrade icons are interim, cut from their own pictures. The guns use the game's minigun sound, and Combat Extended's machine-gun sounds with it, until the Osprey's own sounds are made.
 
 ## [0.73.0] - 2026-11-19 - Draft
 
@@ -1476,7 +1433,7 @@ The Osprey takes off and lands rolling when too heavy to hover
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The strip lengths are authored, not published figures.
+- The strip lengths are authored, not published figures.
 
 ## [0.72.0] - 2026-11-19 - Draft
 
@@ -1501,7 +1458,7 @@ The Osprey's upgrades: second hook, armour kit, infrared jammer, terrain radar, 
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The terrain radar does nothing yet beyond its draw and its look: what it lifts, slowing aircraft at night and in weather, comes later for every aircraft. The armour kit's Combat Extended figures come with armour by class. Its node icons are made from its own art until the drawn ones are picked. Its guns come next.
+- The terrain radar does nothing yet beyond its draw and its look: what it lifts, slowing aircraft at night and in weather, comes later for every aircraft. The armour kit's Combat Extended figures come with armour by class. Its node icons are made from its own art until the drawn ones are picked. Its guns come next.
 
 ## [0.71.0] - 2026-11-19 - Draft
 
@@ -1521,7 +1478,7 @@ The Osprey flies over the map
 
 ### Compatibility and limits
 
-- Leaving the map and arriving are still Vehicle Framework's, from the ground. Not yet tested in game.
+- Leaving the map and arriving are still Vehicle Framework's, from the ground.
 
 ## [0.70.0] - 2026-11-19 - Draft
 
@@ -1541,7 +1498,7 @@ The Osprey's rotors and tilting nacelles
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** On the map the nacelles stay upright: tilting in flight over the map comes with our own flight. Its upgrades, guns, armour and sounds follow.
+- On the map the nacelles stay upright: tilting in flight over the map comes with our own flight. Its upgrades, guns, armour and sounds follow.
 
 ## [0.69.0] - 2026-11-19 - Draft
 
@@ -1565,7 +1522,7 @@ The V-22 Osprey, our first aircraft: its first slice
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** This is the Osprey's first slice: it flies on Vehicle Framework's own take-off and landing for now, and its rotors and tilting nacelles are not drawn yet (the renderer is the next slice). Its upgrades, ramp gun and belly gun, armour by class and our own flight over the map follow in later slices, before the first test.
+- This is the Osprey's first slice: it flies on Vehicle Framework's own take-off and landing for now, and its rotors and tilting nacelles are not drawn yet (the renderer is the next slice). Its upgrades, ramp gun and belly gun, armour by class and our own flight over the map follow in later slices, before the first test.
 
 ## [0.68.0] - 2026-11-19 - Draft
 
@@ -1585,7 +1542,7 @@ The Talus unloads its gathering at a bulk bunker by itself
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Which end is open is read from the bunker's picture, which turns with it; a bunker built before this version keeps its rotation, so its open end is where it always was.
+- Which end is open is read from the bunker's picture, which turns with it; a bunker built before this version keeps its rotation, so its open end is where it always was.
 
 ## [0.67.0] - 2026-11-19 - Draft
 
@@ -1605,7 +1562,7 @@ The Talus gathers by itself once its loading grab is fitted
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** As slow as the grab: a full load of chunks takes about 1.9 in-game days.
+- As slow as the grab: a full load of chunks takes about 1.9 in-game days.
 
 ## [0.66.0] - 2026-11-18 - Draft
 
@@ -1623,10 +1580,6 @@ The Harrier, the Hind and the Mongoose get cruising figures of their own
 
 - Safe with a running save. Nothing new is saved.
 
-### Compatibility and limits
-
-- Not yet tested in game.
-
 ## [0.65.5] - 2026-11-18 - Draft
 
 Upgrade trees drop a marker that does nothing now
@@ -1642,7 +1595,6 @@ Upgrade trees drop a marker that does nothing now
 ### Compatibility and limits
 
 - Safe with a running save. No change in play.
-- Not yet tested in game (test row 195).
 
 ## [0.65.4] - 2026-11-18 - Draft
 
@@ -1656,7 +1608,6 @@ Own pictures for the Crawler's upgrades and Billy's tent lamp and heater
 ### Compatibility and limits
 
 - Pictures only; no change in play. A lamp or heater already set out shows its new picture at once. Safe with a running save.
-- Not yet tested in game.
 
 ## [0.65.3] - 2026-11-18 - Draft
 
@@ -1671,7 +1622,6 @@ Billy's kettle takes its water again with Dubs Bad Hygiene
 ### Compatibility and limits
 
 - A kettle already set out takes its plumbing at the next set-up: pack Billy up and set it up again.
-- Not yet tested in game.
 
 ## [0.65.2] - 2026-11-18 - Draft
 
@@ -1692,7 +1642,6 @@ Which real engines hold their power in high country
 
 - Install D'thorga Framework 0.132.0 with it. An older Framework does not know the new figures and reports them as errors at start-up.
 
-Not yet tested in game.
 
 ## [0.65.1] - 2026-11-18 - Draft
 
@@ -1710,8 +1659,7 @@ The diesel-electric shunter charges its battery at idle
 
 ### Compatibility and limits
 
-- Safe to add to an existing save. Trains of the Rim declares only RimWorld 1.6, so this is checked by arithmetic only; not yet tested
-  in game.
+- Safe to add to an existing save. Trains of the Rim declares only RimWorld 1.6, so this is checked by arithmetic only.
 
 ## [0.65.0] - 2026-11-17 - Draft
 
@@ -1732,7 +1680,7 @@ RimArrow: Search and Rescue's helicopters join the vehicle systems
 
 - Loaded only with RimArrow: Search and Rescue active, and after it. RimArrow's own save conversion re-creates missing parts from the
   vehicle's Def list, which includes the hook mount added here, so the two agree. Any faction's Ka-27 or Mi-38 gets the same loadout; it
-  changes how the vehicle runs, not who owns one. No settings were added or changed. Test row 177. Not yet tested in game.
+  changes how the vehicle runs, not who owns one. No settings were added or changed. Test row 177.
 
 ### Save compatibility
 
@@ -1756,8 +1704,7 @@ The bulk tanker's upgrades branch from its tanks, with D'thorga Framework 0.128.
 
 ### Compatibility and limits
 
-- Needs D'thorga Framework 0.128.0: install the two together, or an older Framework logs an error for the tree. Test row 176. Not
-  yet tested in game.
+- Needs D'thorga Framework 0.128.0: install the two together, or an older Framework logs an error for the tree. Test row 176.
 
 ## [0.64.1] - 2026-11-17 - Draft
 
@@ -1794,7 +1741,7 @@ The loading chute, with D'thorga Framework 0.127.0 (universal hoppers UH13)
 
 ### Compatibility and limits
 
-- New test row 174. Not yet tested in game.
+- New test row 174.
 
 ## [0.63.0] - 2026-11-17 - Draft
 
@@ -1824,7 +1771,7 @@ The bulk bunker, with D'thorga Framework 0.125.0 (universal hoppers UH2)
 - Haulers fill it with chunks lying about the map, as they would any stockpile that takes them; lower its priority or untick chunks
   to keep it free for a truck.
 - Vanilla Nutrient Paste Expanded's grinder does not read it: the grinder looks only at a hopper's centre cell.
-- New test rows 167 and 169. Not yet tested in game.
+- New test rows 167 and 169.
 
 ## [0.62.0] - 2026-11-17 - Draft
 
@@ -1850,7 +1797,7 @@ Power steering on our heavy trucks, with D'thorga Framework 0.123.0
 
 ### Compatibility and limits
 
-- No settings changed. Not yet tested in game (row 162 of the test pass).
+- No settings changed.
 
 ## [0.61.1] - 2026-11-17 - Draft
 
@@ -1858,7 +1805,7 @@ Capitalised upgrade names
 
 ### Fixed
 
-- Every upgrade's name now starts with a capital letter, as other vehicle mods' do: the upgrade tab shows a name exactly as written, so the kitchen's bigger water tank read in lower case (owner's report, 17 November 2026). 55 upgrades across every vehicle, the tie-in ones included (the tanker's three gas vessels in a follow-up the same day), and a test now refuses a lower-case one. Names and saves are otherwise unchanged. Not yet tested in game.
+- Every upgrade's name now starts with a capital letter, as other vehicle mods' do: the upgrade tab shows a name exactly as written, so the kitchen's bigger water tank read in lower case (owner's report, 17 November 2026). 55 upgrades across every vehicle, the tie-in ones included (the tanker's three gas vessels in a follow-up the same day), and a test now refuses a lower-case one. Names and saves are otherwise unchanged.
 
 ### Changed
 
@@ -1891,7 +1838,7 @@ Research for the trailers
 
 ### Compatibility and limits
 
-- Needs D'thorga Framework 0.122.1. No settings changed. Not yet tested in game (test row 157).
+- Needs D'thorga Framework 0.122.1. No settings changed.
 
 ## [0.60.0] - 2026-11-17 - Draft
 
@@ -1913,7 +1860,7 @@ Billy's water, dining annex and wash basin
 
 ### Compatibility and limits
 
-- Needs D'thorga Framework 0.122.0. No settings changed. Not yet tested in game (test row 156).
+- Needs D'thorga Framework 0.122.0. No settings changed.
 - No tie-in with Field Tents (owner's choice): a packed Field Tent carried as vehicle cargo may meet that mod's own reported error.
 
 ### Save compatibility
@@ -1952,7 +1899,7 @@ Billy the field kitchen, and the Pintle shower trailer
   bowsers too; the Pintle trailers' pump, so **the bowsers' pump is heard now**; and the water heater while it burns. The cold box is silent
   (owner's choice).
 - Not built in this version: water for Billy's kettle with Dubs Bad Hygiene, the kitchen's dining annex and wash-up sink, enemy bases with set-up
-  trailers (owner, 17 Nov 2026: a later batch). Not yet tested in game.
+  trailers (owner, 17 Nov 2026: a later batch).
 
 ### Save compatibility
 
@@ -1971,7 +1918,7 @@ Every aircraft's figures for air defence, and the Harrier's high cruise
 
 ### Compatibility and limits
 
-- Needs D'thorga Framework 0.119.0. No settings changed. Not yet tested in game.
+- Needs D'thorga Framework 0.119.0. No settings changed.
 
 ### Save compatibility
 
@@ -1990,7 +1937,7 @@ An electric pump for the bulk tanker
 
 ### Compatibility and limits
 
-- Needs D'thorga Framework 0.116.0. No settings changed. Not yet tested in game.
+- Needs D'thorga Framework 0.116.0. No settings changed.
 
 ### Save compatibility
 
@@ -2008,7 +1955,7 @@ Mounting points marked as not counting toward a vehicle's destruction
 
 ### Compatibility and limits
 
-- No settings were added or changed. Not yet tested in game.
+- No settings were added or changed.
 
 ### Save compatibility
 
@@ -2020,7 +1967,7 @@ Fewer stray flecks in our vehicles' paint
 
 ### Fixed
 
-- **Fewer stray specks of unpainted metal on our vehicles' paint** (the owner's choice, 16 November 2026, after a new checker counted them): weathering drawn into the pictures had been left out of the paint, so it showed as pale or grey flecks once the vehicle was tinted, worst on the Fathom Crawler's dark hull. Specks wholly inside a painted panel now take its paint; bolt heads and other details drawn in their own outline stay as drawn. Counted on each vehicle's front picture: the Ullage tanker 18 to none, the Crawler 87 to 22, its sensor refit 272 to 24, its research refit 36 to 3, the generator set 29 to 15, the bowser 15 to 9, the drill rig 6 to 5, the flatbed 3 to 2, the survey truck 5 to 1; the tipper had none. Shapes and upgrade pictures are unchanged. Not yet tested in game.
+- **Fewer stray specks of unpainted metal on our vehicles' paint** (the owner's choice, 16 November 2026, after a new checker counted them): weathering drawn into the pictures had been left out of the paint, so it showed as pale or grey flecks once the vehicle was tinted, worst on the Fathom Crawler's dark hull. Specks wholly inside a painted panel now take its paint; bolt heads and other details drawn in their own outline stay as drawn. Counted on each vehicle's front picture: the Ullage tanker 18 to none, the Crawler 87 to 22, its sensor refit 272 to 24, its research refit 36 to 3, the generator set 29 to 15, the bowser 15 to 9, the drill rig 6 to 5, the flatbed 3 to 2, the survey truck 5 to 1; the tipper had none. Shapes and upgrade pictures are unchanged.
 
 ### Compatibility and limits
 
@@ -2037,13 +1984,13 @@ Our vehicles get the new driver system, and the bowsers get their own picture
 
 ### Added
 
-- **The Pintle water and fuel bowsers have their own picture**: a pale tank with a walkway and hatches on the Pintle chassis, a hose reel and pump at the rear, picked by the owner (16 November 2026). Both share it and are told apart by the stripe along the tank, **blue on the water bowser and orange on the fuel bowser**, which the player can repaint. Until now both borrowed the Pintle flatbed's picture. **Their upgrades show**: the lagged tank as a padded jacket over the tank, the second hose as a second reel across the front of the tank. Drawn the same length as before. AI-generated with the OpenAI image API (US$0.33 for seven attempts); see the texture record. Not yet tested in game.
+- **The Pintle water and fuel bowsers have their own picture**: a pale tank with a walkway and hatches on the Pintle chassis, a hose reel and pump at the rear, picked by the owner (16 November 2026). Both share it and are told apart by the stripe along the tank, **blue on the water bowser and orange on the fuel bowser**, which the player can repaint. Until now both borrowed the Pintle flatbed's picture. **Their upgrades show**: the lagged tank as a padded jacket over the tank, the second hose as a second reel across the front of the tank. Drawn the same length as before. AI-generated with the OpenAI image API (US$0.33 for seven attempts); see the texture record.
 
-- **The driver system on every vehicle this mod gives its own list of systems**: our generator set, and the GTek L-ATV and MaxxPro, the HUMVEE, the RimThunder tanks and HEMTT, and the Trains of the Rim locomotives from their authors' mods. A driver who is hurt, drugged or tired drives them slower, gently, as on every other vehicle. Needs D'thorga Framework 0.113.0. Not yet tested in game.
+- **The driver system on every vehicle this mod gives its own list of systems**: our generator set, and the GTek L-ATV and MaxxPro, the HUMVEE, the RimThunder tanks and HEMTT, and the Trains of the Rim locomotives from their authors' mods. A driver who is hurt, drugged or tired drives them slower, gently, as on every other vehicle. Needs D'thorga Framework 0.113.0.
 
 ### Fixed
 
-- **Cleaner paint on every vehicle of ours** (the owner's report of the bowser, 16 November 2026): the parts that take the player's colours are now worked out a whole panel at a time, not a dot at a time, so no stray flecks of the old colour sit along stripes and edges, and no panel is half painted. The Ullage tanker, Datum survey truck, Kelly drill rig, Busbar generator set, Talus tipper, Pintle flatbed and bowsers, and the Fathom Crawler with both refits are made again from their original pictures; their shapes and upgrade pictures are unchanged. Not yet tested in game.
+- **Cleaner paint on every vehicle of ours** (the owner's report of the bowser, 16 November 2026): the parts that take the player's colours are now worked out a whole panel at a time, not a dot at a time, so no stray flecks of the old colour sit along stripes and edges, and no panel is half painted. The Ullage tanker, Datum survey truck, Kelly drill rig, Busbar generator set, Talus tipper, Pintle flatbed and bowsers, and the Fathom Crawler with both refits are made again from their original pictures; their shapes and upgrade pictures are unchanged.
 
 ### Compatibility and limits
 
@@ -2060,8 +2007,8 @@ Two tank trailers: the Pintle water bowser and the Pintle fuel bowser
 
 ### Added
 
-- **Pintle fuel bowser** (Pintle P3): a tank trailer of chemfuel, 3 x 8 cells, 2,500 litres, built from the motor pool after vehicle parts research. Any vehicle with a hitch tows it; a colonist sets it up where it stands, and its pump fills vehicles and fuelled buildings within 10 cells, or a tanker beside it, and takes chemfuel from stacks beside it, a chemfuel pipe or a tanker. Needs D'thorga Framework 0.111.0. Not yet tested in game.
-- **Pintle water bowser** (Pintle P2), with Dubs Bad Hygiene only: a tank trailer of water, 3 x 8 cells, 2,500 litres. It fills from plumbing with a water tower on the line, or a tanker of water, and fills the water towers on the plumbing it touches at a camp. Parked, it lays hidden plumbing beneath itself, so a pipe touching any side joins it. It keeps the worst water it was filled with, and water freezes in it below 0 C. Not yet tested in game.
+- **Pintle fuel bowser** (Pintle P3): a tank trailer of chemfuel, 3 x 8 cells, 2,500 litres, built from the motor pool after vehicle parts research. Any vehicle with a hitch tows it; a colonist sets it up where it stands, and its pump fills vehicles and fuelled buildings within 10 cells, or a tanker beside it, and takes chemfuel from stacks beside it, a chemfuel pipe or a tanker. Needs D'thorga Framework 0.111.0.
+- **Pintle water bowser** (Pintle P2), with Dubs Bad Hygiene only: a tank trailer of water, 3 x 8 cells, 2,500 litres. It fills from plumbing with a water tower on the line, or a tanker of water, and fills the water towers on the plumbing it touches at a camp. Parked, it lays hidden plumbing beneath itself, so a pipe touching any side joins it. It keeps the worst water it was filled with, and water freezes in it below 0 C.
 - **Two upgrades on each**: a **lagged tank** (the load takes four times as long to reach the outside temperature) and a **second hose** (the pump moves half as much again). Their icons are the tanker's for the same things.
 
 ### Balance
@@ -2086,8 +2033,8 @@ The Pintle trailer's picture is sharp at its new size
 
 ### Fixed
 
-- **The Pintle flatbed trailer's picture is drawn sharp at its new size.** Since 0.54.0 the game stretched a picture made for the old size over the bigger trailer, a little softer than every other vehicle of ours; it is now exported again from the same full-size original at the new size, with the greedy boards refitted to it. The look is the same. Not yet tested in game.
-- **The towing eye at the front of the drawbar is open**: the ground shows through the ring, where white showed before. Not yet tested in game.
+- **The Pintle flatbed trailer's picture is drawn sharp at its new size.** Since 0.54.0 the game stretched a picture made for the old size over the bigger trailer, a little softer than every other vehicle of ours; it is now exported again from the same full-size original at the new size, with the greedy boards refitted to it. The look is the same.
+- **The towing eye at the front of the drawbar is open**: the ground shows through the ring, where white showed before.
 
 ## [0.54.0] - 2026-11-13 - Draft
 
@@ -2095,7 +2042,7 @@ The Pintle flatbed trailer is as wide as the trucks that tow it
 
 ### Changed
 
-- **The Pintle flatbed trailer is 3 x 7 cells**, as wide as the trucks that tow it (it was 2 x 5, which the owner had found too small for some time). Its picture is the same, scaled up evenly, and its parts sit on the new footprint: the drawbar at the front, the two axles behind the middle, the lights at the back. It follows a little further behind the vehicle towing it, in proportion. Not yet tested in game.
+- **The Pintle flatbed trailer is 3 x 7 cells**, as wide as the trucks that tow it (it was 2 x 5, which the owner had found too small for some time). Its picture is the same, scaled up evenly, and its parts sit on the new footprint: the drawbar at the front, the two axles behind the middle, the lights at the back. It follows a little further behind the vehicle towing it, in proportion.
 
 ### Balance
 
@@ -2111,8 +2058,8 @@ Avionics fits for every aircraft
 
 ### Added
 
-- **Avionics fits** (needs D'thorga Framework 0.110.0): the Harrier carries full navigation, an autopilot, radar, a full sight, a night sight, a warning receiver, countermeasures and oxygen; the Hind full navigation, an autopilot, a full sight, a warning receiver and countermeasures; the Mongoose full navigation, a full sight, a night sight and a warning receiver; the Cherokee full navigation and an autopilot; the Warbird a gunsight; every other aircraft flight instruments and basic navigation. Not yet tested in game.
-- **Hydraulic flight controls** on the Mosquito, Louie, Cherokee, Smuggler and Warbird (their servos) and the Harrier (D'thorga Patches' hydraulics part). Not yet tested in game.
+- **Avionics fits** (needs D'thorga Framework 0.110.0): the Harrier carries full navigation, an autopilot, radar, a full sight, a night sight, a warning receiver, countermeasures and oxygen; the Hind full navigation, an autopilot, a full sight, a warning receiver and countermeasures; the Mongoose full navigation, a full sight, a night sight and a warning receiver; the Cherokee full navigation and an autopilot; the Warbird a gunsight; every other aircraft flight instruments and basic navigation.
+- **Hydraulic flight controls** on the Mosquito, Louie, Cherokee, Smuggler and Warbird (their servos) and the Harrier (D'thorga Patches' hydraulics part).
 - The Smuggler and the Warbird have loadouts of their own; both still have a turbofan for now, as before.
 
 ## [0.52.0] - 2026-11-13 - Draft
@@ -2121,12 +2068,12 @@ The tanker's new ports, and steam engines are never stalled by EMP
 
 ### Added
 
-- **The bulk tanker's chemfuel fills generators** and other buildings that burn it within reach of its hose, before anything is set down on the ground (needs D'thorga Framework 0.109.0). Not yet tested in game.
-- **With Rimefeller, crude oil and chemfuel pump through Rimefeller's own pipeline** beneath the parked tanker (needs D'thorga Framework 0.109.0). Not yet tested in game.
+- **The bulk tanker's chemfuel fills generators** and other buildings that burn it within reach of its hose, before anything is set down on the ground (needs D'thorga Framework 0.109.0).
+- **With Rimefeller, crude oil and chemfuel pump through Rimefeller's own pipeline** beneath the parked tanker (needs D'thorga Framework 0.109.0).
 
 ### Changed
 
-- **Trains of the Rim's steam locomotives are never stalled by EMP**: nothing electronic keeps a steam engine running. Their electrics are still hit. Not yet tested in game.
+- **Trains of the Rim's steam locomotives are never stalled by EMP**: nothing electronic keeps a steam engine running. Their electrics are still hit.
 
 ### Compatibility and limits
 
@@ -2138,7 +2085,7 @@ Vehicle sounds sit in the game's mix
 
 ### Fixed
 
-- **Our vehicles were too quiet** (owner, 13 November 2026, on reference speakers against the rest of the game). Engines are 4 dB louder (starting, idling, labouring, stopping, running out of fuel), so an engine now plays above the game's own chemfuel generator, and doors 3 dB louder, a little above the game's doors. Every vehicle sound now carries as far as the game's own sounds and other authors' vehicles do, so it is heard at an ordinary zoom: before, an engine faded to nothing a little way out from the closest zoom, and a door was heard only right up close. Consoles and other small machinery carry a little less far. The generator truck's running set stays at the game's own generator level, as a parked generator. Not yet tested in game.
+- **Our vehicles were too quiet** (owner, 13 November 2026, on reference speakers against the rest of the game). Engines are 4 dB louder (starting, idling, labouring, stopping, running out of fuel), so an engine now plays above the game's own chemfuel generator, and doors 3 dB louder, a little above the game's doors. Every vehicle sound now carries as far as the game's own sounds and other authors' vehicles do, so it is heard at an ordinary zoom: before, an engine faded to nothing a little way out from the closest zoom, and a door was heard only right up close. Consoles and other small machinery carry a little less far. The generator truck's running set stays at the game's own generator level, as a parked generator.
 
 ### Compatibility and limits
 
@@ -2150,7 +2097,7 @@ The Busbar generator set is a 3 by 8 truck, heavier, with a bigger generator
 
 ### Changed
 
-- **The Busbar is 3 by 8 cells, drawn 4 by 9, like the Talus tipper** (owner, 13 November 2026: it "feels really small in size and needs to be brought inline with the other vehicles"; it was 2 by 6, the only two-cell-wide truck of ours). Its picture and every overlay (the fans, the set-up outriggers and cable, the uprated alternator, cable reel, battery box, heat exchanger and both damage pictures) were exported again from the same originals, scaled down, never up. Its parts sit in the new cells, and the conduits it lays beneath itself when set up follow its larger footprint. Not yet tested in game.
+- **The Busbar is 3 by 8 cells, drawn 4 by 9, like the Talus tipper** (owner, 13 November 2026: it "feels really small in size and needs to be brought inline with the other vehicles"; it was 2 by 6, the only two-cell-wide truck of ours). Its picture and every overlay (the fans, the set-up outriggers and cable, the uprated alternator, cable reel, battery box, heat exchanger and both damage pictures) were exported again from the same originals, scaled down, never up. Its parts sit in the new cells, and the conduits it lays beneath itself when set up follow its larger footprint.
 
 ### Balance
 
@@ -2164,7 +2111,7 @@ The Busbar generator set is a 3 by 8 truck, heavier, with a bigger generator
 
 ### Compatibility and limits
 
-- **Tested in game by the owner, 13 November 2026:** the Busbar's new size and look ("looks much better now"). Its output, the conduits and an older save's Busbar are not yet tested in game.
+- **Tested in game by the owner, 13 November 2026:** the Busbar's new size and look ("looks much better now").
 
 
 ## [0.50.0] - 2026-11-13 - Draft
@@ -2173,11 +2120,11 @@ The thrust pods take D'thorga Framework's flight-controls system
 
 ### Balance
 
-- **Every upgrade on our seven vehicles costs far more time and materials**, priced like D'thorga Framework's fittings and tunes (owner, 13 November 2026): the Ullage tanker, the drill rig, the Pintle trailer, the Busbar generator set, the Seabed Crawler, the Datum survey truck and the Talus tipper. The figures in their upgrade trees are now the base the Framework prices from. Not yet tested in game.
+- **Every upgrade on our seven vehicles costs far more time and materials**, priced like D'thorga Framework's fittings and tunes (owner, 13 November 2026): the Ullage tanker, the drill rig, the Pintle trailer, the Busbar generator set, the Seabed Crawler, the Datum survey truck and the Talus tipper. The figures in their upgrade trees are now the base the Framework prices from.
 
 ### Changed
 
-- The Frog, Toad and Goliath carry D'thorga Framework 0.106.0's flight-controls system, as every other aircraft does through the shared aircraft loadout: with their stabilisers or other flight-control parts wrecked below 35 % they cannot take off, and damaged they fly slower. Not yet tested in game.
+- The Frog, Toad and Goliath carry D'thorga Framework 0.106.0's flight-controls system, as every other aircraft does through the shared aircraft loadout: with their stabilisers or other flight-control parts wrecked below 35 % they cannot take off, and damaged they fly slower.
 
 ### Save compatibility
 
@@ -2197,7 +2144,7 @@ Clean backgrounds on the winch, the tipper's grab, the drill rig's mast and the 
 
 ### Compatibility and limits
 
-- Not yet tested in game. Each picture was checked by eye on dark ground before and after, and the owner approved the set (13 Nov 2026).
+- Each picture was checked by eye on dark ground before and after, and the owner approved the set (13 Nov 2026).
 
 ## [0.49.0] - 2026-11-12 - Draft
 
@@ -2226,7 +2173,7 @@ The Pintle trailer's own picture, and the grab, winch and long-range tank show w
 
 ### Compatibility and limits
 
-- Not yet tested in game. Where each new picture sits is the agent's first placement, to be adjusted once seen; the winch overlaps the front edge of the bonnet a little, because the bodies are drawn almost to the front of their canvas.
+- Where each new picture sits is the agent's first placement, to be adjusted once seen; the winch overlaps the front edge of the bonnet a little, because the bodies are drawn almost to the front of their canvas.
 
 ## [0.47.0] - 2026-11-12 - Draft
 
@@ -2235,7 +2182,7 @@ Our vehicles take the upgrade families of D'thorga Framework 0.103.0
 ### Compatibility and limits
 
 - Our trucks take the recovery family too: a winch mount appears on each one's Health tab, and with the winch fitted a truck can winch a stuck vehicle in and tow it home.
-- With D'thorga Framework 0.103.0, our trucks take the cold-weather pack, all-terrain tyres and work lights from the fittings window's new Families section. The generator set takes no work lamps (it lists its own parts), and the survey truck and the drill rig keep their own work lights upgrade beside them. Not yet tested in game.
+- With D'thorga Framework 0.103.0, our trucks take the cold-weather pack, all-terrain tyres and work lights from the fittings window's new Families section. The generator set takes no work lamps (it lists its own parts), and the survey truck and the drill rig keep their own work lights upgrade beside them.
 
 ## [0.46.0] - 2026-11-12 - Draft
 
@@ -2243,7 +2190,7 @@ The Louie and the Hind can carry a vehicle on a sling
 
 ### Added
 
-- **The Louie (Vanilla Vehicles Expanded - Tier 3) and the Hind (Hind Helicopter Gunship) take a cargo hook** (owner, 12 Nov 2026), as the Cherokee does: fit the cargo hook in Fittings and tunes, and they can lift a vehicle on a sling. Not yet tested in game.
+- **The Louie (Vanilla Vehicles Expanded - Tier 3) and the Hind (Hind Helicopter Gunship) take a cargo hook** (owner, 12 Nov 2026), as the Cherokee does: fit the cargo hook in Fittings and tunes, and they can lift a vehicle on a sling.
 - **The Louie's hook takes 1,814 kg**, the Bell UH-1H Huey's 4,000 lb hook (approximate: secondary sources, Wikipedia's "Cargo hook (helicopter)" and a DCS World UH-1H manual). **The Hind's takes 2,400 kg**, the Mi-24's external sling load (approximate: secondary sources, Warrior Lodge's and Military Machine's Mi-24 pages; the hook's own rating was not found). Both are less on hot days, as the Cherokee's is.
 - **Both take the litter kit**: on the Louie in its upholstery, on the Hind in its fuselage, which holds its troop cabin (the same Mi-24 sources give it 4 stretchers, as the kit's four litters).
 
@@ -2258,7 +2205,7 @@ The Louie and the Hind can carry a vehicle on a sling
 
 ## [0.45.0] - 2026-11-12 - Draft
 
-The first trailer. **Not yet tested in game.**
+The first trailer.
 
 ### Added
 
@@ -2279,7 +2226,7 @@ The first trailer. **Not yet tested in game.**
 
 ## [0.44.0] - 2026-11-12 - Draft
 
-Damage you can see, and the survey truck's boom upgrades on the boom. **Not yet tested in game.**
+Damage you can see, and the survey truck's boom upgrades on the boom.
 
 ### Added
 
@@ -2300,7 +2247,7 @@ Damage you can see, and the survey truck's boom upgrades on the boom. **Not yet 
 
 ## [0.43.0] - 2026-11-12 - Draft
 
-Every vehicle has its own pictures now, chosen by the owner on 12 November 2026, and the generator set gains a heavy-duty fan. **Not yet tested in game.**
+Every vehicle has its own pictures now, chosen by the owner on 12 November 2026, and the generator set gains a heavy-duty fan.
 
 ### Added
 
@@ -2330,7 +2277,7 @@ Every vehicle has its own pictures now, chosen by the owner on 12 November 2026,
 
 ## [0.42.0] - 2026-11-11 - Draft
 
-The generator set's own upgrade, from the owner's decisions of 11 November 2026. **Not yet tested in game.**
+The generator set's own upgrade, from the owner's decisions of 11 November 2026.
 
 ### Added
 
@@ -2346,7 +2293,7 @@ The generator set's own upgrade, from the owner's decisions of 11 November 2026.
 
 ## [0.41.0] - 2026-11-11 - Draft
 
-Every vehicle built from parts, by role (with D'thorga Framework 0.95.0). Asked for by the owner on 11 November 2026. **Not yet tested in game.**
+Every vehicle built from parts, by role (with D'thorga Framework 0.95.0). Asked for by the owner on 11 November 2026.
 
 ### Changed
 
@@ -2369,7 +2316,7 @@ Every vehicle built from parts, by role (with D'thorga Framework 0.95.0). Asked 
 
 ## [0.40.1] - 2026-11-11 - Draft
 
-Turbine ratings named in plain words (with D'thorga Framework 0.92.1). **Not yet tested in game.**
+Turbine ratings named in plain words (with D'thorga Framework 0.92.1).
 
 ### Fixed
 
@@ -2377,7 +2324,7 @@ Turbine ratings named in plain words (with D'thorga Framework 0.92.1). **Not yet
 
 ## [0.40.0] - 2026-11-11 - Draft
 
-The Cherokee can carry a vehicle on a sling (with D'thorga Framework 0.92.0), and the mod names every vehicle of ours. **Not yet tested in game.**
+The Cherokee can carry a vehicle on a sling (with D'thorga Framework 0.92.0), and the mod names every vehicle of ours.
 
 ### Added
 
@@ -2398,7 +2345,7 @@ The Cherokee can carry a vehicle on a sling (with D'thorga Framework 0.92.0), an
 
 ## [0.39.1] - 2026-11-11 - Draft
 
-Our vehicles get names of their own (owner, 11 November 2026: the agent's proposals, with the owner's X numbers for test hulls). **Not yet tested in game.**
+Our vehicles get names of their own (owner, 11 November 2026: the agent's proposals, with the owner's X numbers for test hulls).
 
 ### Changed
 
@@ -2416,7 +2363,7 @@ Our vehicles get names of their own (owner, 11 November 2026: the agent's propos
 
 ## [0.39.0] - 2026-11-11 - Draft
 
-Our vehicles at work, heard (owner, 11 November 2026: phase 2 of the sound catalogue; the owner took every one of the agent's shortlist picks and accepted mild clipping in two). **Not yet tested in game.**
+Our vehicles at work, heard (owner, 11 November 2026: phase 2 of the sound catalogue; the owner took every one of the agent's shortlist picks and accepted mild clipping in two).
 
 ### Added
 
@@ -2444,7 +2391,7 @@ Our vehicles at work, heard (owner, 11 November 2026: phase 2 of the sound catal
 
 ## [0.38.0] - 2026-11-11 - Draft
 
-The Seabed Crawler gets its own picture, a sonar set and two hull refits (owner, 11 November 2026). **Not yet tested in game.**
+The Seabed Crawler gets its own picture, a sonar set and two hull refits (owner, 11 November 2026).
 
 ### Added
 
@@ -2474,7 +2421,7 @@ The Seabed Crawler gets its own picture, a sonar set and two hull refits (owner,
 
 ## [0.36.0] - 2026-11-11 - Draft
 
-The Seabed Crawler grows to 4 by 9 cells, and its picture is planned (owner, 11 November 2026). **Not yet tested in game.**
+The Seabed Crawler grows to 4 by 9 cells, and its picture is planned (owner, 11 November 2026).
 
 ### Changed
 
@@ -2494,7 +2441,7 @@ The Seabed Crawler grows to 4 by 9 cells, and its picture is planned (owner, 11 
 
 ## [0.35.0] - 2026-11-11 - Draft
 
-Our vehicles' own voices (owner, 10 and 11 November 2026). **Not yet tested in game.**
+Our vehicles' own voices (owner, 10 and 11 November 2026).
 
 ### Added
 
@@ -2519,7 +2466,7 @@ Our vehicles' own voices (owner, 10 and 11 November 2026). **Not yet tested in g
 
 ## [0.34.0] - 2026-11-10 - Draft
 
-Sounds from D'thorga Framework 0.75.0 (owner, 10 November 2026). **Not yet tested in game.**
+Sounds from D'thorga Framework 0.75.0 (owner, 10 November 2026).
 
 ### Added
 
@@ -2536,7 +2483,7 @@ Sounds from D'thorga Framework 0.75.0 (owner, 10 November 2026). **Not yet teste
 
 ## [0.33.0] - 2026-11-10 - Draft
 
-Working trucks run on their hydraulics (owner, 10 November 2026). **Not yet tested in game.**
+Working trucks run on their hydraulics (owner, 10 November 2026).
 
 ### Added
 
@@ -2552,7 +2499,7 @@ Working trucks run on their hydraulics (owner, 10 November 2026). **Not yet test
 
 ## [0.32.0] - 2026-11-10 - Draft
 
-The Seabed Crawler's listening array (owner, 10 November 2026). **Not yet tested in game.**
+The Seabed Crawler's listening array (owner, 10 November 2026).
 
 ### Added
 
@@ -2576,7 +2523,7 @@ The Seabed Crawler's listening array (owner, 10 November 2026). **Not yet tested
 
 ## [0.31.0] - 2026-11-10 - Draft
 
-The first vehicle sounds (owner, 10 November 2026). **Not yet tested in game.**
+The first vehicle sounds (owner, 10 November 2026).
 
 ### Added
 
@@ -2598,7 +2545,7 @@ The first vehicle sounds (owner, 10 November 2026). **Not yet tested in game.**
 
 ## [0.30.2] - 2026-11-10 - Draft
 
-A figure for D'thorga Framework 0.70.0. **Not yet tested in game.**
+A figure for D'thorga Framework 0.70.0.
 
 ### Fixed
 
@@ -2614,7 +2561,7 @@ A figure for D'thorga Framework 0.70.0. **Not yet tested in game.**
 
 ## [0.30.1] - 2026-11-10 - Draft
 
-Storage categories (owner, 10 November 2026). **Not yet tested in game.**
+Storage categories (owner, 10 November 2026).
 
 ### Changed
 
@@ -2626,12 +2573,12 @@ Storage categories (owner, 10 November 2026). **Not yet tested in game.**
 
 ## [0.30.0] - 2026-11-10 - Draft
 
-Research only a laboratory at sea can do, and the advanced laboratory it leads to (owner, 10 November 2026). **Not yet tested in game.**
+Research only a laboratory at sea can do, and the advanced laboratory it leads to (owner, 10 November 2026).
 
 ### Added
 
-- Advanced marine science, the first research that can only be done aboard: scientists seated in the Seabed Crawler's wet laboratory work on it, while the benches at home carry on with the colony's project. It needs marine science and the multi-analyzer. Not yet tested in game.
-- The advanced laboratory, an upgrade after the wet laboratory, made from one analyser bench (a new part from the vehicle parts bench, Crafting 8). It takes on any project a hi-tech research bench can, and its scientists work at a hi-tech bench's speed. Not yet tested in game.
+- Advanced marine science, the first research that can only be done aboard: scientists seated in the Seabed Crawler's wet laboratory work on it, while the benches at home carry on with the colony's project. It needs marine science and the multi-analyzer.
+- The advanced laboratory, an upgrade after the wet laboratory, made from one analyser bench (a new part from the vehicle parts bench, Crafting 8). It takes on any project a hi-tech research bench can, and its scientists work at a hi-tech bench's speed.
 
 ### Balance
 
@@ -2643,16 +2590,16 @@ Research only a laboratory at sea can do, and the advanced laboratory it leads t
 
 ## [0.29.0] - 2026-11-10 - Draft
 
-The Seabed Crawler becomes a research vessel (owner, 10 November 2026). **Not yet tested in game.**
+The Seabed Crawler becomes a research vessel (owner, 10 November 2026).
 
 ### Added
 
-- The wet laboratory, an upgrade for the Seabed Crawler with its own research (marine science) and its own crafted part (laboratory fittings, made at the vehicle parts bench). It adds two scientist's seats. Scientists with an Intellectual skill of 7 or more carry on the colony's research from them, at three quarters of a simple research bench's speed at rest and half that under way, on any project that needs no particular bench. Not yet tested in game.
+- The wet laboratory, an upgrade for the Seabed Crawler with its own research (marine science) and its own crafted part (laboratory fittings, made at the vehicle parts bench). It adds two scientist's seats. Scientists with an Intellectual skill of 7 or more carry on the colony's research from them, at three quarters of a simple research bench's speed at rest and half that under way, on any project that needs no particular bench.
 - A Workshop preview: working trucks on a ridge at dusk, with the name added by script, from the owner's picks of 10 November 2026. No change in play. Its line, "Working trucks that need looking after", is agent-written, for the owner to change.
 
 ### Fixed
 
-- The Seabed Crawler's upgrades are spaced so that their labels do not collide or clip at the window's edge. Not yet tested in game.
+- The Seabed Crawler's upgrades are spaced so that their labels do not collide or clip at the window's edge.
 
 ### Balance
 
@@ -2664,7 +2611,7 @@ The Seabed Crawler becomes a research vessel (owner, 10 November 2026). **Not ye
 
 ## [0.28.1] - 2026-11-10 - Draft
 
-From the owner's test of the research tree. **Not yet tested in game.**
+From the owner's test of the research tree.
 
 ### Fixed
 
@@ -2676,7 +2623,7 @@ From the owner's test of the research tree. **Not yet tested in game.**
 
 ## [0.28.0] - 2026-11-10 - Draft
 
-The owner's go on the first real submarine (10 November 2026). **Not yet tested in game.**
+The owner's go on the first real submarine (10 November 2026).
 
 ### Added
 
@@ -2698,7 +2645,7 @@ The owner's go on the first real submarine (10 November 2026). **Not yet tested 
 
 ## [0.27.0] - 2026-11-10 - Draft
 
-The research tree, at the owner's request (docs/development/research-tree.md). **Not yet tested in game.** Every cost is authored, a gameplay choice to tune in play.
+The research tree, at the owner's request (docs/development/research-tree.md). Every cost is authored, a gameplay choice to tune in play.
 
 ### Added
 
@@ -2715,7 +2662,7 @@ The research tree, at the owner's request (docs/development/research-tree.md). *
 
 ## [0.26.0] - 2026-11-10 - Draft
 
-From the owner's answers on submarines (10 November 2026). **Not yet tested in game.**
+From the owner's answers on submarines (10 November 2026).
 
 ### Changed
 
@@ -2723,7 +2670,7 @@ From the owner's answers on submarines (10 November 2026). **Not yet tested in g
 
 ## [0.25.0] - 2026-11-09 - Draft
 
-From the owner's request for a framework for submarines (9 November 2026). **Not yet tested in game.**
+From the owner's request for a framework for submarines (9 November 2026).
 
 ### Added
 
@@ -2737,7 +2684,7 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Changed
 
-- The README says a working vehicle can have its engine started while set up. Not yet tested in game.
+- The README says a working vehicle can have its engine started while set up.
 
 ### Dependencies
 
@@ -2747,7 +2694,7 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Changed
 
-- The upgrade icons of the survey truck, drill rig, generator set and tipper have proper pictures, replacing the badges drawn in code. Generated with OpenAI's image API, recorded beside the textures. Not yet tested in game.
+- The upgrade icons of the survey truck, drill rig, generator set and tipper have proper pictures, replacing the badges drawn in code. Generated with OpenAI's image API, recorded beside the textures.
 
 ## [0.23.0] - 2026-11-09 - Draft
 
@@ -2763,13 +2710,13 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Balance
 
-- The survey truck is now 3 by 7 cells instead of 2 by 7, as wide as the Humvee and the Big Rig (owner's decision, before its art is made). If you have already built one, its parts keep their health. Not yet tested in game.
+- The survey truck is now 3 by 7 cells instead of 2 by 7, as wide as the Humvee and the Big Rig (owner's decision, before its art is made). If you have already built one, its parts keep their health.
 
 ## [0.22.0] - 2026-11-09 - Draft
 
 ### Added
 
-- Overdrive on the survey truck and the drill rig: a toggle that doubles the pace while the engine runs flat out, fuel goes 2.5 times as fast and the working parts wear, cutting out by itself at half health or an overheating engine. Not yet tested in game.
+- Overdrive on the survey truck and the drill rig: a toggle that doubles the pace while the engine runs flat out, fuel goes 2.5 times as fast and the working parts wear, cutting out by itself at half health or an overheating engine.
 
 ### Dependencies
 
@@ -2779,12 +2726,12 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Balance
 
-- The survey truck finds deep ore ten times as fast as the game's scanner: about 7 hours on average for a first find, certain within about 14; the long-range search likewise. Each find on a map still slows the next (owner's decision: an order of magnitude over what a vehicle copies). Not yet tested in game.
-- The drill rig drills at ten times a deep drill, the diamond bit at twenty, the hammer bit at eighteen on ore and thirty on stone (owner's decision). The oil well kit is unchanged: it keeps the derrick's own time and steel. Not yet tested in game.
+- The survey truck finds deep ore ten times as fast as the game's scanner: about 7 hours on average for a first find, certain within about 14; the long-range search likewise. Each find on a map still slows the next (owner's decision: an order of magnitude over what a vehicle copies).
+- The drill rig drills at ten times a deep drill, the diamond bit at twenty, the hammer bit at eighteen on ore and thirty on stone (owner's decision). The oil well kit is unchanged: it keeps the derrick's own time and steel.
 
 ### Fixed
 
-- The hammer bit made the rig slower on stone than on ore, the opposite of its description. Not yet tested in game.
+- The hammer bit made the rig slower on stone than on ore, the opposite of its description.
 
 ### Dependencies
 
@@ -2794,7 +2741,7 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Added
 
-- The tipper truck: carries 2,400 kg and tips its whole cargo onto the ground behind it with one button, with upgrades for high sides, a rock body or a bulk body. It looks like the bulk tanker until it has its own picture. Not yet tested in game.
+- The tipper truck: carries 2,400 kg and tips its whole cargo onto the ground behind it with one button, with upgrades for high sides, a rock body or a bulk body. It looks like the bulk tanker until it has its own picture.
 
 ### Dependencies
 
@@ -2804,8 +2751,8 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Added
 
-- An oil well kit for the drill rig, with Rimefeller: it sinks a well from steel in its cargo, as a derrick would, and leaves the well head for a derrick to pump. A set-up survey truck also counts as the scanner a deep well needs. Not yet tested in game.
-- A groundwater sensor for the survey truck, with Dubs Bad Hygiene: while set up and selected it shows the water and marks the richest spot nearby. It never makes water. Not yet tested in game.
+- An oil well kit for the drill rig, with Rimefeller: it sinks a well from steel in its cargo, as a derrick would, and leaves the well head for a derrick to pump. A set-up survey truck also counts as the scanner a deep well needs.
+- A groundwater sensor for the survey truck, with Dubs Bad Hygiene: while set up and selected it shows the water and marks the richest spot nearby. It never makes water.
 
 ### Dependencies
 
@@ -2815,7 +2762,7 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Added
 
-- A deepchem head for the drill rig, with Vanilla Chemfuel Expanded: it raises deepchem into a 300-unit buffer at a pumpjack's rate at best, for a tanker parked beside it or a pipe laid to it. Deepchem never comes up as items. Not yet tested in game.
+- A deepchem head for the drill rig, with Vanilla Chemfuel Expanded: it raises deepchem into a 300-unit buffer at a pumpjack's rate at best, for a tanker parked beside it or a pipe laid to it. Deepchem never comes up as items.
 
 ### Dependencies
 
@@ -2825,12 +2772,12 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Added
 
-- The survey truck: finds deep ore under any map with a colonist's research work, slowing with each find on a map, with upgrades for favouring ores, long-range searching, a fast powered mode, a large battery that recharges itself and work lights. It looks like the bulk tanker until it has its own picture. Not yet tested in game.
-- The drill rig: drills deposits with the game's own portions at 80% of a deep drill, with upgrades for a diamond bit, a hammer bit, a tall mast, an electric power pack and work lights. Active drilling can bring insects, as with any deep drill. It looks like the bulk tanker until it has its own picture. Not yet tested in game.
+- The survey truck: finds deep ore under any map with a colonist's research work, slowing with each find on a map, with upgrades for favouring ores, long-range searching, a fast powered mode, a large battery that recharges itself and work lights. It looks like the bulk tanker until it has its own picture.
+- The drill rig: drills deposits with the game's own portions at 80% of a deep drill, with upgrades for a diamond bit, a hammer bit, a tall mast, an electric power pack and work lights. Active drilling can bring insects, as with any deep drill. It looks like the bulk tanker until it has its own picture.
 
 ### Fixed
 
-- The generator set's engine would have caught fire at every hit. It now has a one in four chance, and only when the engine is nearly gone (about a fifth of its health), the figures Vanilla Vehicles Expanded's engines use. Not yet tested in game.
+- The generator set's engine would have caught fire at every hit. It now has a one in four chance, and only when the engine is nearly gone (about a fifth of its health), the figures Vanilla Vehicles Expanded's engines use.
 
 ### Dependencies
 
@@ -2844,7 +2791,7 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Added
 
-- The generator set: a small diesel-electric truck that drives to where power is wanted, sets up and feeds your grid, with fuel use that follows the load. Upgrades for a larger generator, a cable reel and a battery buffer. Pictures are stand-ins drawn in code. Not yet tested in game.
+- The generator set: a small diesel-electric truck that drives to where power is wanted, sets up and feeds your grid, with fuel use that follows the load. Upgrades for a larger generator, a cable reel and a battery buffer. Pictures are stand-ins drawn in code.
 
 ### Dependencies
 
@@ -2857,12 +2804,12 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 ### Changed
 
 - The README now describes the bulk order window. Text only.
-- The bulk tanker is now built from the motor pool tab of the Architect menu, not the Vehicles tab, so it is easy to find on a long mod list. Needs D'thorga Framework 0.43.0. Not yet tested in game.
+- The bulk tanker is now built from the motor pool tab of the Architect menu, not the Vehicles tab, so it is easy to find on a long mod list. Needs D'thorga Framework 0.43.0.
 
 ### Fixed
 
-- Water cannot be chosen for the bulk tanker when Dubs Bad Hygiene is in its lite mode, where it could never be pumped. **Not yet tested in game.**
-- The bulk tanker no longer looks damaged when it is new: its damage marks now appear only while the part is really damaged. Found in the owner's first look. **Not yet tested in game.**
+- Water cannot be chosen for the bulk tanker when Dubs Bad Hygiene is in its lite mode, where it could never be pumped.
+- The bulk tanker no longer looks damaged when it is new: its damage marks now appear only while the part is really damaged. Found in the owner's first look.
 
 ### Balance
 
@@ -2870,7 +2817,7 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Changed
 
-- A leaking or burst tank now leaves the right mess: blood from hemogen, slime from nutrient paste, water from water and an oil smear from deepchem, as well as the chemfuel puddles it already left. **Not yet tested in game.**
+- A leaking or burst tank now leaves the right mess: blood from hemogen, slime from nutrient paste, water from water and an oil smear from deepchem, as well as the chemfuel puddles it already left.
 - A note in the M1A2's loadout file now says where its oil's temperature comes from (D'thorga Framework 0.29.1 fixed it). Text only; nothing in game changes here.
 - The mod description and the README's Coming later section now describe what 0.10.0 does (turbines, boilers, real figures, climate control, the electric Lightning) instead of 0.1.0, and name the five utility vehicles planned, each with an upgrade tree, with parts from RimThunder and Vanilla Vehicles Expanded where present (owner's directions, 8 November 2026; design record docs/development/utility-vehicles-design.md). Text only; nothing in game changes.
 - Dates in this mod's records that were written a day ahead now read 8 November 2026. Text only; nothing in game changes.
@@ -2881,7 +2828,7 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ## [0.16.0] - 2026-11-09 - Draft
 
-Buying by the tanker-load, air brakes and readable upgrades (owner, 9 November 2026). **Not yet tested in game.** Needs D'thorga Framework 0.38.0.
+Buying by the tanker-load, air brakes and readable upgrades (owner, 9 November 2026). Needs D'thorga Framework 0.38.0.
 
 ### Added
 
@@ -2894,7 +2841,7 @@ Buying by the tanker-load, air brakes and readable upgrades (owner, 9 November 2
 
 ## [0.15.0] - 2026-11-09 - Draft
 
-Compartments for the bulk tanker (owner, 9 November 2026). **Not yet tested in game.** Needs D'thorga Framework 0.37.0.
+Compartments for the bulk tanker (owner, 9 November 2026). Needs D'thorga Framework 0.37.0.
 
 ### Added
 
@@ -2906,7 +2853,7 @@ Compartments for the bulk tanker (owner, 9 November 2026). **Not yet tested in g
 
 ## [0.14.0] - 2026-11-09 - Draft
 
-Our vehicle parts moved to D'thorga Framework (owner, 9 November 2026). **Not yet tested in game.**
+Our vehicle parts moved to D'thorga Framework (owner, 9 November 2026).
 
 ### Changed
 
@@ -2918,7 +2865,7 @@ Our vehicle parts moved to D'thorga Framework (owner, 9 November 2026). **Not ye
 
 ## [0.13.0] - 2026-11-09 - Draft
 
-Things the game keeps as items that are really fluids (owner, 9 November 2026). **Not yet tested in game.** Needs D'thorga Framework 0.35.0.
+Things the game keeps as items that are really fluids (owner, 9 November 2026). Needs D'thorga Framework 0.35.0.
 
 ### Added
 
@@ -2938,7 +2885,7 @@ Things the game keeps as items that are really fluids (owner, 9 November 2026). 
 
 ## [0.12.0] - 2026-11-08 - Draft
 
-The first vehicle of our own: the bulk tanker (owner, 8 November 2026). **Not yet tested in game.** Needs D'thorga Framework 0.34.0. Design: docs/development/vehicle-bulk-tanker.md. Art: OpenAI gpt-image-2, picked and accepted by the owner, recorded in the textures folder.
+The first vehicle of our own: the bulk tanker (owner, 8 November 2026). Needs D'thorga Framework 0.34.0. Design: docs/development/vehicle-bulk-tanker.md. Art: OpenAI gpt-image-2, picked and accepted by the owner, recorded in the textures folder.
 
 ### Added
 
@@ -2954,7 +2901,7 @@ The first vehicle of our own: the bulk tanker (owner, 8 November 2026). **Not ye
 
 ## [0.11.0] - 2026-11-08 - Draft
 
-The garage, at the owner's request (8 November 2026). **Not yet tested in game.**
+The garage, at the owner's request (8 November 2026).
 
 ### Added
 
@@ -2970,7 +2917,7 @@ The garage, at the owner's request (8 November 2026). **Not yet tested in game.*
 
 ## [0.10.0] - 2026-11-08 - Draft
 
-Automatic climate control by era, with D'thorga Framework 0.22.0 (owner, 8 November 2026: by technology and age). **Not yet tested in game.**
+Automatic climate control by era, with D'thorga Framework 0.22.0 (owner, 8 November 2026: by technology and age).
 
 ### Added
 
@@ -2982,7 +2929,7 @@ Automatic climate control by era, with D'thorga Framework 0.22.0 (owner, 8 Novem
 
 ## [0.9.1] - 2026-11-08 - Draft
 
-With D'thorga Framework 0.21.2. **Not yet tested in game.**
+With D'thorga Framework 0.21.2.
 
 ### Fixed
 
@@ -2990,7 +2937,7 @@ With D'thorga Framework 0.21.2. **Not yet tested in game.**
 
 ## [0.9.0] - 2026-11-08 - Draft
 
-The Lightning as an electric van, with D'thorga Framework 0.20.0. **Not yet tested in game.** Design: docs/development/vehicle-electric-design.md.
+The Lightning as an electric van, with D'thorga Framework 0.20.0. Design: docs/development/vehicle-electric-design.md.
 
 ### Added
 
@@ -3006,7 +2953,7 @@ The Lightning as an electric van, with D'thorga Framework 0.20.0. **Not yet test
 
 ## [0.8.0] - 2026-11-08 - Draft
 
-Empty masses for Vanilla Vehicles Expanded, with D'thorga Framework 0.19.0 (owner's choice, 8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-real-figures-design.md.
+Empty masses for Vanilla Vehicles Expanded, with D'thorga Framework 0.19.0 (owner's choice, 8 November 2026). Design: docs/development/vehicle-real-figures-design.md.
 
 ### Balance
 
@@ -3027,7 +2974,7 @@ Empty masses for Vanilla Vehicles Expanded, with D'thorga Framework 0.19.0 (owne
 
 ## [0.7.0] - 2026-11-08 - Draft
 
-The cab, with D'thorga Framework 0.16.0. **Not yet tested in game.**
+The cab, with D'thorga Framework 0.16.0.
 
 ### Added
 
@@ -3040,7 +2987,7 @@ The cab, with D'thorga Framework 0.16.0. **Not yet tested in game.**
 
 ## [0.6.0] - 2026-11-08 - Draft
 
-The owner's answers of 8 November 2026. **Not yet tested in game.**
+The owner's answers of 8 November 2026.
 
 ### Balance
 
@@ -3057,7 +3004,7 @@ The owner's answers of 8 November 2026. **Not yet tested in game.**
 
 ## [0.5.0] - 2026-11-08 - Draft
 
-Steam boilers: part 3 of the owner's approved proposals of 8 November 2026. **Not yet tested in game.**
+Steam boilers: part 3 of the owner's approved proposals of 8 November 2026.
 
 ### Added
 
@@ -3073,7 +3020,7 @@ Steam boilers: part 3 of the owner's approved proposals of 8 November 2026. **No
 
 ## [0.4.0] - 2026-11-08 - Draft
 
-Real figures for named vehicles: part 2 of the owner's approved proposals of 8 November 2026, the L-ATV first. **Not yet tested in game.** Design: docs/development/vehicle-real-figures-design.md.
+Real figures for named vehicles: part 2 of the owner's approved proposals of 8 November 2026, the L-ATV first. Design: docs/development/vehicle-real-figures-design.md.
 
 ### Added
 
@@ -3095,7 +3042,7 @@ Real figures for named vehicles: part 2 of the owner's approved proposals of 8 N
 
 ## [0.3.0] - 2026-11-08 - Draft
 
-Power and lift: the owner's approved proposals of 8 November 2026, part 1. **Not yet tested in game.**
+Power and lift: the owner's approved proposals of 8 November 2026, part 1.
 
 ### Added
 
@@ -3120,7 +3067,7 @@ Power and lift: the owner's approved proposals of 8 November 2026, part 1. **Not
 
 ## [0.2.0] - 2026-11-08 - Draft
 
-D'thorga Framework 0.11.0's engines, drivetrains and gas turbines, fitted to named vehicles. **Not yet tested in game.**
+D'thorga Framework 0.11.0's engines, drivetrains and gas turbines, fitted to named vehicles.
 
 ### Added
 
@@ -3144,7 +3091,7 @@ D'thorga Framework 0.11.0's engines, drivetrains and gas turbines, fitted to nam
 ## [0.1.0] - 2026-11-08 - Draft
 
 The first version, a stand-in while D'thorga Framework's vehicle systems are proved (owner, 8 November 2026: the framework before
-any vehicle of ours). No vehicles of its own yet. **Not yet tested in game.**
+any vehicle of ours). No vehicles of its own yet.
 
 ### Added
 

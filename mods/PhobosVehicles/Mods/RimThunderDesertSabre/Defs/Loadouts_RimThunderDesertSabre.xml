@@ -5,7 +5,7 @@
     "M1 Abrams"), so it gets the same systems: the heavy set without the cooling system, with the gas turbine's
     system and the tracked turbine drivetrain (Framework 0.11.0). Written in full here, not inherited from
     the Roaring Tiger file, so it works with Desert Sabre alone. Its AGT1500 drivetrain is the real one's (D'thorga Vehicles' Defs
-    folder), and the M10 Booker and M2A3 Bradley get their real engines' power and weights. Not yet tested in game.
+    folder), and the M10 Booker and M2A3 Bradley get their real engines' power and weights.
   -->
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutLandHeavy">
     <defName>PhobosVehicleLoadout_RT_M1A2SEP</defName>

@@ -7,7 +7,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Any roof over a radar, a launcher or a dish stops it.** An alert says so.
 - **Raids that walk in are not seen or held.**
 - **The radar console needs no cable.** It sees every working radar on its map.

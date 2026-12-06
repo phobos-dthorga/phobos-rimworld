@@ -1,7 +1,7 @@
 # Radioisotope power: a station's cell, and generators of our own (4 Dec 2026)
 
-**Status (4 Dec 2026):** the **cell for radio stations is built** in Radio 0.186.0 and D'thorga Framework 0.440.0 ([as built](#the-cell-as-built), rows 1255 to 1258, not yet tested in game).
-**Four generators are built** in Framework 0.441.0 ([as built](#the-generators-as-built), rows 1291 to 1296, not yet tested in game).
+**Status (4 Dec 2026):** the **cell for radio stations is built** in Radio 0.186.0 and D'thorga Framework 0.440.0 ([as built](#the-cell-as-built), rows 1255 to 1258).
+**Four generators are built** in Framework 0.441.0 ([as built](#the-generators-as-built), rows 1291 to 1296).
 
 **The owner's request**, 3 Dec 2026, on RU21 of [the radio's upgrades](radio-upgrades-review.md): "Perhaps we can make our own RTG that is similar to the one found in Rimatomics? I was going to
 suggest that we use the Rimatomics RTG as a soft-dep but if we make our own, there are no dependencies plus we can improve on it, use our own radiation modelling all the way, etc. ^ ^ Although...
@@ -68,7 +68,7 @@ picture. Every figure is authored [A].
 
 ## The generators, as built
 
-**D'thorga Framework 0.441.0** [O: in the Framework, so that no mod is needed for it], rows 1291 to 1296, not yet tested in game. How to use them is in the
+**D'thorga Framework 0.441.0** [O: in the Framework, so that no mod is needed for it], rows 1291 to 1296. How to use them is in the
 [player guide](../player-guide/getting-started.md#radioisotope-generators).
 
 ### What the owner chose, 4 Dec 2026
@@ -138,7 +138,7 @@ when one is taken down or destroyed with its capsule whole, and no new item or p
 
 ## The cell can crack too
 
-**Framework 0.441.1**, with Radio 0.188.1 for the cell's own description; row 1371, not yet tested in game. The owner, 4 Dec 2026: "Yes please, let the station cell crack too".
+**Framework 0.441.1**, with Radio 0.188.1 for the cell's own description; row 1371. The owner, 4 Dec 2026: "Yes please, let the station cell crack too".
 
 - **One rule for both** [C: `Power/RadioisotopeCapsule.cs`]: the same setting, the same two chances (falling below a third of its health, and being destroyed). Here the health is the station's.
 - **The dust lies in 2 cells** [A], against 3 for the smallest generator.

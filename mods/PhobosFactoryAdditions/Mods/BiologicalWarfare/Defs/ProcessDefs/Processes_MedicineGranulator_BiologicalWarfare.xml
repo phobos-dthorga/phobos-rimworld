@@ -7,7 +7,7 @@
     (ticks = lab work x 4 x 4). Vaccines and antiserums stack to 15, so the output cap is 11. The
     reproduction pills take one sample each and samples do not stack, so those bills make one at a time.
     Every figure is a port of the source recipe unless the comment or the README says
-    it is authored. Loaded only while the source mod is active (LoadFolders.xml). Not yet tested in game.
+    it is authored. Loaded only while the source mod is active (LoadFolders.xml).
   -->
 
   <PipeSystem.ProcessDef>

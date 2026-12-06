@@ -14,7 +14,6 @@
 
     Save note, read from RimArrow's code (17 Nov 2026): its SRT.Protection assembly re-creates missing parts on a save written before its
     own 14 Nov format, from the vehicle's Def list, which by then holds the parts appended here too. Nothing of ours needs to stand down.
-    Not yet tested in game.
 
     The drivetrain is the Framework's authored helicopter turboshaft (Drivetrains.xml) with a drive limit of 0.9 of both engines'
     maximum continuous, authored as on the Hind and the Cherokee: no published transmission limit was looked for or found for either.

@@ -15,7 +15,7 @@ Framework vehicle from any mod**, with D'thorga Framework. [Back to the guide](R
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#vehicles-on-the-road) lists for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#vehicles-on-the-road), for this chapter.
 - **Loaded vehicles slow on soft ground.** A heavy truck in sand, mud or snow labours, and **crawls with "Wheels spinning"** where it
   has no grip (never below 15% of its speed). **Drivetrain shown, speeds unchanged** keeps every vehicle at its author's speeds.
 - **Rain, snow and ice take grip, and the ground stays wet after rain**: about ten hours to dry on a mild sunny day, longer at night or

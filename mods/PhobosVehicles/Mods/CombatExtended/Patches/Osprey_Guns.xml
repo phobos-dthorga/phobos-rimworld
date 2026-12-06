@@ -5,8 +5,7 @@
        for 7.62x51 mm, as its minigun; 75 for .50 [A]). Loaded only while Combat Extended is active (LoadFolders.xml). The turrets' own
        Combat Extended figures (speed, sway, spread, recoil) are in their Defs. Their cartridges are Combat Extended's own doing: while its
        ammunition system is on, its vehicle compatibility reads each turret's ammunition set and sets the cartridges, one a round; with
-       that system off the guns keep their steel. Until 0.82.0 this file forced cartridges either way (fault-read W1). Not yet tested in
-       game. -->
+       that system off the guns keep their steel. Until 0.82.0 this file forced cartridges either way (fault-read W1). -->
 
   <!-- The two 7.62x51 mm guns. -->
   <Operation Class="PatchOperationReplace">

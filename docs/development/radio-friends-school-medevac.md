@@ -1,7 +1,6 @@
 # Radio friends, School of the Air, the medevac and neighbours' calls
 
-**Status (27 Nov 2026):** partly built. Radio friends are built in Radio Framework 0.29.0 (rows 657 and 658) and School of the Air in 0.35.0 (rows 659 and 660), not yet tested
-in game. Neighbours' calls are built in 0.36.0 (row 661), and the medevac in D'thorga Framework 0.345.0 (rows 679 and 680).
+**Status (27 Nov 2026):** partly built. Radio friends are built in Radio Framework 0.29.0 (rows 657 and 658) and School of the Air in 0.35.0 (rows 659 and 660). Neighbours' calls are built in 0.36.0 (row 661), and the medevac in D'thorga Framework 0.345.0 (rows 679 and 680).
 
 The owner chose all four on 27 Nov 2026, after advice by radio, the Elmer and other factions' doctors
 ([radio advice and relays](radio-advice-and-relays.md)). Two are from the owner's October radio design

@@ -2,7 +2,7 @@
 <Defs>
   <!--
     The electrical system: a lead-acid starting battery, charged by the alternator while the engine runs and drained by the loads
-    the alternator cannot cover and by each start. Design: docs/development/vehicle-systems-design.md. Not yet tested in game.
+    the alternator cannot cover and by each start. Design: docs/development/vehicle-systems-design.md.
 
     Sources and labels (every figure below is one of these):
     - A typical car battery is 12 V and about 40 to 45 Ah; heavy vehicles put two in series for 24 V. Secondary: Wikipedia,

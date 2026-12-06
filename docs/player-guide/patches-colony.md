@@ -5,7 +5,7 @@ the way they should, and fits other mods' machines to the work around them.** [B
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#patches) lists for Patches.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#patches), for Patches.
 - **Someone set to Rearm and refuel at a high priority leaves other work for it**, as a firefighter does: pick a few armourers.
 - **A colonist with no gun at all needs one handed to them once.**
 - **Mech rechargers by size is off to start.** On, a big mech plugging in at night can ask more than your batteries give.

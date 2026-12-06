@@ -1,6 +1,6 @@
 # Radio jammers we build: from barrage to a chosen slice of a band (6 Dec 2026)
 
-**Status (6 Dec 2026):** **slice 14 is built** (JAM1, JAM2, JAM12's first form and the allies' setting; Radio 0.247.0, Framework 0.496.0, test row 1977, not yet tested in game; see [slice 14 as built](#slice-14-as-built-6-dec-2026)), with the owner's picks of its pictures. **Slice 18 is built** (JAM3, JAM8, JAM9; Radio 0.248.0, test row 1980, not yet tested in game; see [slice 18 as built](#slice-18-as-built-6-dec-2026)), the spot jammer as an upgrade on the band jammers, by the owner's choice. **Slice 19 is built** (JAM4, the follower; Radio 0.263.0, test row 2019, not yet tested in game; see
+**Status (6 Dec 2026):** **slice 14 is built** (JAM1, JAM2, JAM12's first form and the allies' setting; Radio 0.247.0, Framework 0.496.0, test row 1977; see [slice 14 as built](#slice-14-as-built-6-dec-2026)), with the owner's picks of its pictures. **Slice 18 is built** (JAM3, JAM8, JAM9; Radio 0.248.0, test row 1980; see [slice 18 as built](#slice-18-as-built-6-dec-2026)), the spot jammer as an upgrade on the band jammers, by the owner's choice. **Slice 19 is built** (JAM4, the follower; Radio 0.263.0, test row 2019; see
 [slice 19 as built](#slice-19-as-built-7-dec-2026)), with direction finding (EW12) before it. JAM5 to JAM7 and JAM10 and JAM11 are not built: each waits for the owner's word, in the order at the end.
 
 The owner, 6 Dec 2026 [O]: **"So... pirate stations. What if we not only made our own jammers, but we made more higher-tech ones,
@@ -255,7 +255,7 @@ Radio 0.248.0 (needs Framework 0.497.1); test row 1980. As the design above, unt
 
 Radio 0.263.0; test row 2019. On the owner's card "Direction finding, then the follower" (`direction-finding-next`, 6 Dec 2026 [O]);
 direction finding came first (EW12 in [electronic warfare](electronic-warfare.md#slice-5-direction-finding-as-built), Radio 0.262.0).
-Not yet tested in game. Where it differs from JAM4 above:
+Where it differs from JAM4 above:
 
 - **An upgrade, as the spot is** [A]: the **follower's receiver** (`PhobosRadio_UpgradeFollowerReceiver`), on both band jammers, after the
   spot exciter; software radio research; Steel 5, ComponentIndustrial 3, work 900, skill 7 [authored]. A wideband receiver and a switch

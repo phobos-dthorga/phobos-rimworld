@@ -6,7 +6,7 @@
        autopilot's servos. It grants CrewlessFlight: the aircraft flies its round with nobody aboard, landing at each stop as with a pilot.
        Real basis: Sikorsky's MATRIX system, which flew a Black Hawk with nobody aboard in February 2022, and the unmanned K-MAX that carried
        cargo to US Marines in Afghanistan from 2011 to 2014. Cost: two advanced components for its flight computer and links; load, weight,
-       work and skill authored. Its own picture, bought, the owner's pick of 27 Nov 2026 (Framework 0.340.3). Not yet tested in game. -->
+       work and skill authored. Its own picture, bought, the owner's pick of 27 Nov 2026 (Framework 0.340.3). -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_OptionallyPilotedKit</defName>
     <iconPath>Phobos/VehicleSystems/Fittings/OptionallyPilotedKit</iconPath>

@@ -6,12 +6,10 @@ Make fertiliser from stone, wood, water and air, in machines worked out from the
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.1.0, built 4 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game.** It is built and checked offline: tests run all five machines together, from the files the mod ships,
-  but nobody has seen one in a colony yet.
 - **Needs D'thorga Framework** (0.438.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **The kiln's carbon dioxide is the urea works' feed**, and only its blower draws it off, which does need electricity. A works

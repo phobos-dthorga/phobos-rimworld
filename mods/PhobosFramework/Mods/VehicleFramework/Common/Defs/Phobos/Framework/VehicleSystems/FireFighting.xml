@@ -6,7 +6,7 @@
     armoured vehicles by armour or by a mark). Every figure is authored, a gameplay simplification of the record's sources: real fires on
     vehicles start mostly in the engine and its wiring and fluids (US Fire Administration, 2018), reach the passenger compartment minutes later
     (Papageorge and Colwell, SAE 2024-01-2502, the abstract), and a crew compartment's system puts one out in a fraction of a second (McCormick
-    and Clauson, US Army TARDEC, 2006). Not yet tested in game.
+    and Clauson, US Army TARDEC, 2006).
   -->
   <Phobos.VehicleSystems.PhobosFireFightingRulesDef>
     <defName>PhobosFireFightingRules</defName>

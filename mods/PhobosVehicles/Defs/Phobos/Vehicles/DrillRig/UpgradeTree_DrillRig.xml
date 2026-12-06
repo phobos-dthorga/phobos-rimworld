@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The drill rig's upgrades (docs/development/vehicle-drill-rig.md). Figures and costs authored. A bare rig drills at ten times a deep drill, the diamond bit at twenty (owner, 9 Nov 2026). Node keys are saved in the game: never rename or remove one. Not yet tested in game. -->
+  <!-- The drill rig's upgrades (docs/development/vehicle-drill-rig.md). Figures and costs authored. A bare rig drills at ten times a deep drill, the diamond bit at twenty (owner, 9 Nov 2026). Node keys are saved in the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_DrillRig_UpgradeTree</defName>
     <modExtensions>
@@ -205,7 +205,7 @@
       <!-- Armour kits without a picture of their own (D'thorga Vehicles 0.80.0; vehicle-militarised-service-vehicles.md, "The kits").
            Each raises named parts by class with Add (vehicle-armour.md; Combat Extended's figures in Mods/CombatExtended), and its real
            kilograms [A] load the engine as cargo would (owner, 19 Nov 2026), taking cargo room on the Talus only. Figures and costs authored.
-           scripts/check-vehicle-armour.py holds each kit to its class on both scales. Not yet tested in game. -->
+           scripts/check-vehicle-armour.py holds each kit to its class on both scales. -->
       <key>PhobosEngineGuards</key>
       <label>Engine and tank guards</label>
       <displayLabel>true</displayLabel>
@@ -340,7 +340,7 @@
       <!-- The drawn armour kits (D'thorga Vehicles 0.86.0; vehicle-militarised-service-vehicles.md, "The kits"), with their
            pictures from paid edits of the picked body (owner's picks of 19 Nov 2026). Armour by class with Add, Combat Extended's
            figures in Mods/CombatExtended; real kilograms [A] load the engine as cargo would, taking cargo room on the Talus only.
-           Figures and costs authored. Not yet tested in game. -->
+           Figures and costs authored. -->
       <key>PhobosArmouredCab</key>
       <label>Armoured cab</label>
       <displayLabel>true</displayLabel>

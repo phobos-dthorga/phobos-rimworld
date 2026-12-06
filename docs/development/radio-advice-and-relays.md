@@ -1,13 +1,13 @@
 # Radio advice and relays (26 Nov 2026)
 
 **Status (27 Nov 2026):** partly built. Relays between world tiles are built in Radio Framework 0.22.0 (halted convoys and depot
-vehicles with the repeater kit, the relay mast, site height by hilliness, plane-earth fading); not yet tested in game: rows 609 and 610.
+vehicles with the repeater kit, the relay mast, site height by hilliness, plane-earth fading).
 Radio advice is built in Radio Framework 0.23.0 with D'thorga Framework 0.330.0 ([as built](#as-built-radio-0230-26-nov-2026)); not yet
 tested in game: rows 620 to 624. Home stations and outposts as relays, and channels at relays, are built in Radio Framework 0.24.0
-([as built](#as-built-radio-0240-27-nov-2026)); not yet tested in game: rows 629 to 631. The hand-held's cross-band hop through a vehicle
-is built in Radio Framework 0.25.0 ([as built](#as-built-radio-0250-27-nov-2026-the-cross-band-last-hop)); not yet tested in game: row 645.
+([as built](#as-built-radio-0240-27-nov-2026)). The hand-held's cross-band hop through a vehicle
+is built in Radio Framework 0.25.0 ([as built](#as-built-radio-0250-27-nov-2026-the-cross-band-last-hop)).
 The Elmer and other factions' doctors are built in Radio Framework 0.26.0 with D'thorga Framework 0.336.0, their mechanics in 0.27.0
-([as built](#the-elmer-and-other-factions-doctors)); not yet tested in game: rows 650 to 653 and 656.
+([as built](#the-elmer-and-other-factions-doctors)): rows 650 to 653 and 656.
 
 The owner, 26 Nov 2026: "An idea I just had is a doctor providing medical support/advice over the radio! We even have this in
 Australia, right now. This could work with other skills just as well too. If we were to implement all this, how would it look, before
@@ -154,7 +154,7 @@ To be measured with `python scripts/perf.py` before and after, as every radio fe
 
 ### As built (Radio 0.23.0, 26 Nov 2026)
 
-Built on the owner's word of 26 Nov 2026, not yet tested in game (rows 620 to 624). Where it differs from the design above:
+Built on the owner's word of 26 Nov 2026. Where it differs from the design above:
 
 - **The lift is D'thorga Framework's, for any helper** (Framework 0.330.0, `Phobos.Framework.Skills`): a source registers, and a
   stat part added in code to each lifted stat raises the stat's factors for the skill to the lifted level (the game's own two kinds of
@@ -182,7 +182,7 @@ Built on the owner's word of 26 Nov 2026, not yet tested in game (rows 620 to 62
   another colony's station with the repeater upgrade carries it (`IRemoteReachSource.Homes`, a lazy list; `ConvoyReachSource.MarginTo`).
   Both reasons are answered: the aimed search books its relay places under the convoy and that colony together
   (`RelayNodes.BestChain`'s `leaseHolder`), never touching the convoy's own; and the extra searches run only when the first colony could
-  not help, kept with the offer for 250 ticks, so with one colony they never run. Not yet tested in game: row 630.
+  not help, kept with the offer for 250 ticks, so with one colony they never run.
 - **Cost, as built**: every 60 ticks, a set lookup on each colonist's job on maps with a station; a search of the home map's colonists
   only for one doing advisable work with no call, at most once every 250 ticks each; an offer for a person off the map kept 250 ticks.
   A read of a lifted stat costs two dictionary lookups when no call is live. **To measure with `scripts/perf.py`** before and after,
@@ -190,7 +190,7 @@ Built on the owner's word of 26 Nov 2026, not yet tested in game (rows 620 to 62
 
 ## The Elmer and other factions' doctors
 
-**Built in Radio Framework 0.26.0 with D'thorga Framework 0.336.0** (the owner's cards of 27 Nov 2026), not yet tested in game: rows 650
+**Built in Radio Framework 0.26.0 with D'thorga Framework 0.336.0** (the owner's cards of 27 Nov 2026)
 to 653. In ham radio an Elmer is the experienced operator who teaches a newcomer; the radio design's Phase 4 named one, "a radio mentor
 who teaches skills from afar". The Royal Flying Doctor Service is the model for the second: its doctors advise remote stations and
 communities by radio.
@@ -441,10 +441,10 @@ The owner chose all four offered.
 
 | Site | State |
 | --- | --- |
-| A halted convoy, or a radio-fitted vehicle left at a depot, with the repeater kit | Built in Radio 0.22.0; not yet tested in game (row 609) |
-| A relay mast a stopped convoy builds on a tile and leaves: 25 W on 10 m, 60 steel and 4 components [A] | Built in Radio 0.22.0; not yet tested in game (row 610) |
-| A colony's own base station, between two convoys or to a second colony | Built in Radio 0.24.0, with the station's repeater upgrade; not yet tested in game (row 630) |
-| A world outpost with a relay mast, a tie-in with Vanilla Outposts Expanded | Built in Radio 0.24.0 as the radio relay post, an outpost of Vanilla Expanded Framework's; not yet tested in game (row 631) |
+| A halted convoy, or a radio-fitted vehicle left at a depot, with the repeater kit | Built in Radio 0.22.0 |
+| A relay mast a stopped convoy builds on a tile and leaves: 25 W on 10 m, 60 steel and 4 components [A] | Built in Radio 0.22.0 |
+| A colony's own base station, between two convoys or to a second colony | Built in Radio 0.24.0, with the station's repeater upgrade |
+| A world outpost with a relay mast, a tie-in with Vanilla Outposts Expanded | Built in Radio 0.24.0 as the radio relay post, an outpost of Vanilla Expanded Framework's |
 
 ### High ground [O]
 
@@ -500,7 +500,7 @@ Built by another session (road-work-three) to this record's shape; what the vers
 
 The owner, 27 Nov 2026: "1, 2, 3, and 4" (of road-work-four's suggestions: home stations and outposts as relays, channels at relays), and
 by card: **a station becomes a relay through an upgrade** ("Station upgrade") and **an outpost through our own relay post** ("Our own
-relay post"). Built by road-work-four. Every figure is the agent's. Not yet tested in game (rows 629 to 631).
+relay post"). Built by road-work-four. Every figure is the agent's.
 
 | Option offered (27 Nov 2026) | Chosen |
 | --- | --- |
@@ -528,7 +528,7 @@ relay post"). Built by road-work-four. Every figure is the agent's. Not yet test
 ### As built (Radio 0.25.0, 27 Nov 2026): the cross-band last hop
 
 The owner, 27 Nov 2026: "1, 2, and 4" of road-work-five's suggestions, the first being the cross-band hop, and by card **a new dual-band
-radio fitting** (against making the control radio dual-band, or the repeater kit). Built by road-work-five. Not yet tested in game (row 645).
+radio fitting** (against making the control radio dual-band, or the repeater kit). Built by road-work-five.
 
 | Option offered (27 Nov 2026) | Chosen |
 | --- | --- |
@@ -550,7 +550,7 @@ radio fitting** (against making the control radio dual-band, or the repeater kit
 
 ### As built (Radio 0.34.0, 27 Nov 2026): in touch through a vehicle
 
-The owner, 27 Nov 2026: "1, 2, 3, and 4", the second being to make the dual-band radio matter beyond advice. Not yet tested in game (row 667).
+The owner, 27 Nov 2026: "1, 2, 3, and 4", the second being to make the dual-band radio matter beyond advice.
 
 - **The "in touch with home" mood** for a colonist no station serves reads the cross-band answer the vehicle tie-in keeps
   (`AwayReach.KeptMarginDb`, a delegate the tie-in registers): the worse of the hand-held's hop to the vehicle and the vehicle's chain home,
@@ -563,7 +563,7 @@ The owner, 27 Nov 2026: "1, 2, 3, and 4", the second being to make the dual-band
 ### As built (Radio 0.37.0, 27 Nov 2026): reach on the world map, and masts that are lost
 
 The owner, 27 Nov 2026: "1, 2, 3, and 4, but have 3 gated behind a setting", and by card for the losses, **raids and wear** [O], the
-setting **off by default** [O] (losing a whole mast at once is a high risk under the shared rules). Not yet tested in game (rows 676, 677).
+setting **off by default** [O] (losing a whole mast at once is a high risk under the shared rules).
 
 | Option offered (27 Nov 2026) | Chosen |
 | --- | --- |

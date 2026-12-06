@@ -10,7 +10,7 @@ How vehicle damage works now: [systems/vehicle-damage.md](systems/vehicle-damage
 How stations, yard and depots work now: [systems/stations-yard-and-depots.md](systems/stations-yard-and-depots.md); this record keeps its history.
 
 **Status (17 Nov 2026):** round one is built (D'thorga Framework 0.67.0 to 0.70.0); rounds two and three are built except engine braking
-(T5 with F6, held by the owner) and the rows argued against or left for later (G10, G19, G20). Not yet tested in game. Each round's
+(T5 with F6, held by the owner) and the rows argued against or left for later (G10, G19, G20). Each round's
 own status line opens its section.
 
 **The rounds:** [Vehicle system crosslinks: research and record](#vehicle-system-crosslinks-research-and-record-9-nov-2026); [Vehicle crosslinks, round two: deeper chains, more fittings, and what the stations should do](#vehicle-crosslinks-round-two-deeper-chains-more-fittings-and-what-the-stations-should-do-10-nov-2026); [Vehicle cross-links, round three: the crew, weather and ground, combat damage, electrics and hydraulics](#vehicle-cross-links-round-three-the-crew-weather-and-ground-combat-damage-electrics-and-hydraulics-13-nov-2026).
@@ -21,7 +21,7 @@ own status line opens its section.
 
 
 **Status (17 Nov 2026):** built in D'thorga Framework 0.67.0 to 0.70.0 (and Vehicles 0.30.2): all eight links and the block heater
-upgrade; not built: nothing from this round is left. Not yet tested in game.
+upgrade; not built: nothing from this round is left.
 
 The owner, 9 Nov 2026: "I just want to enrich the simulation layer under everything. Create crosslinks and so forth." This is the research
 and record part of that, written before anything was built. It reads what the 22 vehicle systems already feed each other, from the Defs and the code, and
@@ -110,7 +110,7 @@ Not proposed, and why:
 ### Order to build, when the owner says so
 
 1. Links **1, 2 and 8** together: one Cabin and one Cooling Def change, no code, and a new design line in the world-map record (the night heater
-   gains a reason). **Built in Framework 0.67.0 (10 Nov 2026), not yet tested in game.** As built:
+   gains a reason). **Built in Framework 0.67.0 (10 Nov 2026).** As built:
    - Link 1 pulls the coolant toward 40 °C at 2 an hour [A], not toward 15: the cold-start wear begins below 20 °C, so 15 would have
      saved nothing. That holds the coolant near 26 °C at -20 outside and near 21 °C at -40 through a night's camp (rule tests). The oil
      follows the coolant already, so no second flow. It runs on every vehicle with liquid cooling, open or closed (owner); the heater's
@@ -131,7 +131,7 @@ Not proposed, and why:
      new data rule on services (`alsoDue`), behind the setting **Low oil calls for a service** (on). Off, the burned oil only lowers the
      level until the next service. This also brings a cracked sump's leak to a mechanic's attention.
 3. Link **4**: `Input_Fire` (one class, one attachment read on the rare tick), then flows on the four temperatures. The owner's Harrier is the test.
-   **Built in Framework 0.69.0 (10 Nov 2026), not yet tested in game.** As built:
+   **Built in Framework 0.69.0 (10 Nov 2026).** As built:
    - `Input_Fire` reads the biggest attached fire on the vehicle's own map, as a share of a full-grown fire (the game's 1.75), at most
      once a tick. The biggest, not the sum: a vehicle can carry duplicate fires the game never puts out (temporary-patches.md, J3). A
      hull under water (a submersible's hidden phase) and a vehicle off the map read 0, at session 4b's prompting.
@@ -148,7 +148,7 @@ Not proposed, and why:
 5. Links **5 and 6** last: each touches the hub or reads the map, so each needs a cost measurement against the 0.05 ms budget before it ships.
 
 **Links 7, 5 and 6 and the block heater built together in Framework 0.70.0 (10 Nov 2026), with D'thorga Vehicles 0.30.2 for the
-heavy vehicles' voltage; not yet tested in game.** The owner asked for one batch and one version, to spend fewer tokens. As built:
+heavy vehicles' voltage.** The owner asked for one batch and one version, to spend fewer tokens. As built:
 
 - **Link 7:** starting power gains a curve on `oilTemperature` (0.6 at -20 °C, 1 from 10 [A]); a start's battery draw follows the oil
   rather than the air (the air's curve kept for a vehicle without oil); the cold-start wear moved from Cooling to Lubrication, reading
@@ -295,7 +295,7 @@ vehicle's comp.
 | T3 | **Worn tread loses grip** | Worn tyres hold less on soft and wet ground long before they fail on a road (common knowledge; no figure claimed) | The drivetrain's grip multiplied by a curve on `treadWear` (1 to 0.6 worn, 0.6 to 0.9 down to 0.7, beyond 0.9 0.5 [A]); the bogging and wheel-spin the model already does follow | See worn tyres cost you in mud before the road | Nothing | Tyres get renewed before a wet-season trip; link 6's rough-ground wear bites twice | hub (one read) | **Build first**: closes the loop link 6 opened |
 | T4 | **Brake and clutch wear follow what the move did** | Brake wear is energy turned to heat: it rises with mass and speed; a clutch wears at each take-off, more under load and on a grade (general; Wikipedia, "Brake wear" and "Clutch", secondary) | `wearPerStop` scaled by the vehicle's mass over its design's kerb mass and by the speed at the stop (the drivetrain has both); a new `clutchWear` quantity with `wearPerStart` scaled by load and the world grade; worn clutch slips (the model's `ClutchCapacity`) | Know that a laden truck down a mountain pass needs pads sooner | Nothing | Routes and loads become part of brake upkeep | hub + XML | Build with T5 |
 | T5 | **Engine braking: short gearing spares the brakes on descents** | Downshifting lets the engine hold a vehicle back on a long descent; a retarder or exhaust brake does the same on trucks (Wikipedia, "Engine braking", secondary) | On a hilly world tile, brake wear per hour gains a term for descents, multiplied by 0.6 with short gearing and 1.3 with long [A]; the exhaust brake fitting (F6) multiplies it by 0.5 | Choose gearing for the mountains, not only the pull | Nothing | The gearing tune gains a second purpose, and a reason to change it per route | XML | Build with T4 |
-| T6 | **Running the tank dry hurts the fuel pump** | Electric fuel pumps are cooled and lubricated by the fuel; running dry overheats them (general service advice, secondary) | The `OutOfFuel` event wears the FuelPump part 5 % [A] | Nothing new | Nothing | A reserve is worth keeping; the fuel feed stage then shows the damage | XML, two lines | Cheap, take it **Built in Framework 0.106.0 (owner's first batch, 13 Nov 2026), not yet tested in game.** |
+| T6 | **Running the tank dry hurts the fuel pump** | Electric fuel pumps are cooled and lubricated by the fuel; running dry overheats them (general service advice, secondary) | The `OutOfFuel` event wears the FuelPump part 5 % [A] | Nothing new | Nothing | A reserve is worth keeping; the fuel feed stage then shows the damage | XML, two lines | Cheap, take it **Built in Framework 0.106.0 (owner's first batch, 13 Nov 2026).** |
 | T7 | **Dust clogs the air filter** | Desert and dry-biome running clogs air filters, costing power and fuel until they are changed (general; Wikipedia, "Air filter", secondary) | An `airFilter` quantity in the Service system rising with engine hours, three times as fast in arid biomes [A] (a new `Input_BiomeAridity`, read once per map); clogged above 0.7: power 0.9, fuel 1.1; the engine service renews it (its component already stands for "filters") | Read a slow truck as a filter, not an engine | Nothing | Desert colonies service sooner; a heavy-duty filter fitting (F8) earns its place | input + XML | Optional; an honest small loop |
 | T8 | **A battery warmer beside the block heater** | Cold-climate plug-in kits often pair a block heater with a battery blanket (general; secondary) | A second cheap fitting holding the battery above 0 °C on shore power, so its frost condition and the capacity curve ease | Start a soaked-cold truck on its own battery | Nothing | Completes the winter kit | XML | Take it with the fittings batch |
 
@@ -388,7 +388,7 @@ future cracked block, **require the rig**, with the same refusal text the tunes 
 - **Changes how they play:** a badly warped head means a trip home. Since the slight warp is still fixed by an ordinary repair, no
   vehicle is stranded by it.
 
-**Built in D'thorga Framework 0.124.0 (owner, 17 Nov 2026: "proceed with your recommendations"), not yet tested in game (test row 165).**
+**Built in D'thorga Framework 0.124.0 (owner, 17 Nov 2026: "proceed with your recommendations").**
 A service may say `needsRig`; machining the warped head and the turbine's hot-section overhaul do. Each waits, with its supplies still
 loaded wherever the vehicle is, until the vehicle is parked within reach of a working rig, and the inspect line says so in the words a
 waiting tune uses. It follows the player's existing setting, now **Tunes, changes of grade and heavy overhauls need a dyno bay** (on):
@@ -459,7 +459,7 @@ Each step says "not yet tested in game" until the owner says otherwise, and ever
 inspection pit **is wanted after all, as a production bonus for the crafting table, as Dead Man's Switch does with its own**; the hoist
 stays optional as S2 has it; the gearbox-to-coolant link is dropped.
 
-**Built in D'thorga Framework 0.73.0 and D'thorga Vehicles 0.33.0, not yet tested in game:**
+**Built in D'thorga Framework 0.73.0 and D'thorga Vehicles 0.33.0:**
 
 - **T1:** a new `hydraulicSupply` reading on the hydraulics system follows the **fluid only** (the pump's health is left out: a damaged
   pump already slows the work through the vehicle's own work stat, and counting it twice would be wrong). The drill rig, the survey truck
@@ -480,7 +480,7 @@ stays optional as S2 has it; the gearbox-to-coolant link is dropped.
 - **Inspection pit:** a facility for the vehicle parts bench, **+15 % work speed, one counts** (the tool cabinet's +6 %, two counting,
   for scale) [A]; 60 steel and a component. Its picture is the depot bay's, a placeholder until the owner asks for art.
 
-**S4 built in D'thorga Framework 0.74.0 (10 Nov 2026), not yet tested in game:**
+**S4 built in D'thorga Framework 0.74.0 (10 Nov 2026):**
 
 - Four items made at the parts bench from exactly what each service took before (Crafting 3, vehicle parts research): a **tyre set**
   (15 steel, 2 components, 10 chemfuel), a **brake pad set** (1 component), an **engine service kit** (9 chemfuel, 1 component) and a
@@ -535,7 +535,6 @@ manual**; no figure in this record is measured from a real machine, and every on
 A9), 0.113.0 (G1 with G2, G5, G7 with the snorkel, and G13) and 0.123.0 (G6, G8, G11, G12, G17, G1 and G9 for raiders, and round two's
 T4, T8, F2 to F5, F7, F8 and boost; [what was built](#built-in-framework-01230-17-nov-2026)); G3, G4 and G14 were Vehicle Framework's
 and the game's already; not built: G10 and G19 (argued against), G20 (the radio, on the back burner) and round two's T5 with F6 (held).
-Not yet tested in game.
 
 A research record. The owner, 13 November 2026, asked for "a research and
 record purview for any further and deeper cross-links we can make", with avionics as the gap they see most, "but I want this
@@ -674,7 +673,7 @@ needs only the direction: a driver in a bad way drives slower and harder on the 
 | # | Link | Reads and changes | Lets the player | Stops them | Changes how they play | Cost | An override can | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | G1 | **One driver rule** | The driver's consciousness, sight and manipulation (the game's capacities, as `VF:11566` already reads) → the speed cap, down to ×0.7 at worst, and tyre and brake wear up to ×1.1 [A]. The [hotboxing record](archive/vehicle-hotboxing.md)'s stoned driver becomes one case of it, as do concussion, a lost eye, a broken hand and hypothermia | See why a truck crawls ("the driver can barely see: driving carefully") | Driving at full pace with a half-conscious, half-blind or one-handed driver | The player picks the driver, and medicine and rest matter to a convoy | hub | Scale it or switch it off per vehicle (an autonomous vehicle has no driver) | **Take.** Build with hotboxing. **Built in Framework 0.113.0, not yet tested in game** (see below) |
-| G2 | **A tired driver** | The driver's rest need below the game's "tired" level → feeds G1 a further ×0.9 and one message [A] | Notice a long day on the road | Driving through the night without a rest stop and no cost | Caravans gain a reason to stop, and two drivers to swap | input | Scale or off | **Take with G1** **Built in Framework 0.113.0, not yet tested in game.** |
+| G2 | **A tired driver** | The driver's rest need below the game's "tired" level → feeds G1 a further ×0.9 and one message [A] | Notice a long day on the road | Driving through the night without a rest stop and no cost | Caravans gain a reason to stop, and two drivers to swap | input | Scale or off | **Take with G1** **Built in Framework 0.113.0.** |
 | G3 | **A driver who breaks stops the vehicle** | The driver in a mental break → the vehicle stops and refuses to move, with the reason, until the break ends or another driver takes the wheel [I] | Understand why a truck has stopped in a raid | A berserk or wandering driver driving on | Mood management reaches the convoy | input | Off | **Take**, small |
 | G4 | **The cab's comfort reaches the crew** | Already done: the cab's temperature is the crew's (`CabClimate.cs`), and the game's own needs and conditions follow | — | — | — | built | — | **Recorded, not proposed**: G1 now carries its effect to the vehicle |
 
@@ -697,11 +696,11 @@ its wording not checked).
 
 | # | Link | Reads and changes | Lets the player | Stops them | Changes how they play | Cost | An override can | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| G5 | **Rain, snow and ice take grip** | A new `Input_Weather` (rain, snow and sand rates from `all.cs:47739-47743`) and frozen water under the vehicle → the drivetrain's grip: rain ×0.85, snow ×0.75, ice ×0.6 [A], on top of tread (T3) and tyres. Speed in weather is already Vehicle Framework's; this is grip: hills, mud, a heavy trailer | See why a laden truck stalls on a hill in a blizzard | Towing a heavy trailer uphill in snow as if it were dry | All-terrain tyres and a heavier tractor matter in winter; the forecast before hitching reads it | input + hub | Scale each weather's factor | **Take** **Built in Framework 0.113.0, not yet tested in game.** |
+| G5 | **Rain, snow and ice take grip** | A new `Input_Weather` (rain, snow and sand rates from `all.cs:47739-47743`) and frozen water under the vehicle → the drivetrain's grip: rain ×0.85, snow ×0.75, ice ×0.6 [A], on top of tread (T3) and tyres. Speed in weather is already Vehicle Framework's; this is grip: hills, mud, a heavy trailer | See why a laden truck stalls on a hill in a blizzard | Towing a heavy trailer uphill in snow as if it were dry | All-terrain tyres and a heavier tractor matter in winter; the forecast before hitching reads it | input + hub | Scale each weather's factor | **Take** **Built in Framework 0.113.0.** |
 | G6 | **Wet brakes after a ford** | Driving out of shallow water, marsh or a river → a short-lived `brakesWet` quantity: speed cap ×0.9 and a message until a minute or two of driving dries them [A] | Read the ford in the convoy's pace | Nothing much | A small, honest touch | input + XML | Off | **Take**, small |
-| G7 | **The intake and deep water** | A small engine with its engine running in moving river water → a small chance an hour of engine damage (water in the intake) [A], none with a snorkel fitting | Cross a river with a snorkel or a big truck | Driving a small car through a river with nothing to keep the water out | A snorkel becomes a real fitting for river country | input + fitting | Set the vehicle's fording class | **Ask the owner** (question 5): the game's water is shallow by name, and land vehicles keep out of deep water. **Built in Framework 0.113.0, not yet tested in game.** |
+| G7 | **The intake and deep water** | A small engine with its engine running in moving river water → a small chance an hour of engine damage (water in the intake) [A], none with a snorkel fitting | Cross a river with a snorkel or a big truck | Driving a small car through a river with nothing to keep the water out | A snorkel becomes a real fitting for river country | input + fitting | Set the vehicle's fording class | **Ask the owner** (question 5): the game's water is shallow by name, and land vehicles keep out of deep water. **Built in Framework 0.113.0.** |
 | G8 | **Dust clogs the air filter** (round two's T7) | An `airFilter` quantity in the Service system rising with engine hours, faster in arid biomes and much faster in weather with a sand rate → power ×0.9 and fuel ×1.1 when clogged [A], cleared by the engine service; F8 slows it | Keep a desert truck strong by servicing it | Running a desert convoy on a clogged filter for nothing | Desert and sandstorm country cost services | input + XML | Scale the rate | **Take** after G5 (same input) |
-| G9 | **Darkness without headlights** | At night, moving, headlights off and the cell unlit (the game's light grid) → speed cap ×0.85, lower with poor sight (G1) [A] | Headlights earn their battery cost | Driving at full pace in the dark with the lights off | A real choice at night: lights and a draining battery, or slow and dark; raiders' lit vehicles already show themselves ([headlights record](vehicle-headlights.md)) | input | Off (a vehicle with night vision) | **Take** **Built in Framework 0.106.0, not yet tested in game.** |
+| G9 | **Darkness without headlights** | At night, moving, headlights off and the cell unlit (the game's light grid) → speed cap ×0.85, lower with poor sight (G1) [A] | Headlights earn their battery cost | Driving at full pace in the dark with the lights off | A real choice at night: lights and a draining battery, or slow and dark; raiders' lit vehicles already show themselves ([headlights record](vehicle-headlights.md)) | input | Off (a vehicle with night vision) | **Take** **Built in Framework 0.106.0.** |
 | G10 | **Wind on high vehicles and trailers** | `windSpeedFactor` (`all.cs:47745`) on tall vehicles and trailers | — | — | Hardly seen in play | input | — | **Argued against**: see below |
 
 ### 3. Combat damage
@@ -710,9 +709,9 @@ its wording not checked).
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | G11 | **A holed tank, where its author gave it no reaction** | A hit on the fuel tank part of a vehicle with no `Reactor_FuelLeak` (checked once at start-up) → a `HoledTank` condition draining fuel an hour, as `HoledRadiator` drains coolant [A] | Patch a leak in the field, as for the radiator | A tank shot through keeping all its fuel | Combat damage reaches range on every vehicle | XML + input | Off (an armoured tank) | **Take** |
 | G12 | **Hits to the electrics drop loads** | A hit on the battery or alternator part → a `ShortedWiring` condition: one switched load, chosen at random, drops out until repaired; the headlights are among them [A]. Shares G16's rule | See the headlights die after a hit | Nothing | A shot-up truck limps home dim | XML + G16 | Off | **Take with G16** |
-| G13 | **Ammunition aboard cooks off in a fire** | A burning vehicle (round one's link 4, `Input_Fire`) carrying ammunition in its cargo → a chance of an explosion, larger with more aboard [A]; Combat Extended's ammunition read where installed | Keep ammunition off a burning truck, or pull it out | Parking a fuel-and-ammo convoy in a fire with no risk | Fires become emergencies | input | Off | **Ask the owner** (question 4) **Built in Framework 0.113.0, not yet tested in game.** |
+| G13 | **Ammunition aboard cooks off in a fire** | A burning vehicle (round one's link 4, `Input_Fire`) carrying ammunition in its cargo → a chance of an explosion, larger with more aboard [A]; Combat Extended's ammunition read where installed | Keep ammunition off a burning truck, or pull it out | Parking a fuel-and-ammo convoy in a fire with no risk | Fires become emergencies | input | Off | **Ask the owner** (question 4) **Built in Framework 0.113.0.** |
 | G14 | **Hits through the cab hurt the crew** | To check first: whether Vehicle Framework already passes damage to seated people when a cab part is hit | — | — | — | — | — | **Read (16 Nov 2026): yes.** Vehicle Framework's `HitPawn` and Combat Extended's path both strike a person in a seat whose cells are hit ([knocked out, not destroyed](archive/vehicle-knocked-out-systems.md#people-aboard)); nothing to build: our own vehicles' seats give their cab cells |
-| G15 | **Fire reaches the tyres and the battery** | Extends round one's link 4: a fire also damages the wheels' and the battery's parts an hour [A] | See a burnt-out truck need tyres and a battery, not only a radiator | A truck walking away from a fire on its old tyres | Fire's cost is honest | XML | Scale or off | **Take** **Built in Framework 0.106.0, not yet tested in game.** |
+| G15 | **Fire reaches the tyres and the battery** | Extends round one's link 4: a fire also damages the wheels' and the battery's parts an hour [A] | See a burnt-out truck need tyres and a battery, not only a radiator | A truck walking away from a fire on its old tyres | Fire's cost is honest | XML | Scale or off | **Take** **Built in Framework 0.106.0.** |
 
 Trailers and towed vehicles take hits as any vehicle does; nothing new is needed for them.
 
@@ -729,9 +728,9 @@ at about 60 psi, and the spring brakes come on between 20 and 45 psi **[P]**
 
 | # | Link | Reads and changes | Lets the player | Stops them | Changes how they play | Cost | An override can | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| G16 | **One load-shedding rule for every vehicle** (shared with the avionics record's A6) | When the battery is running down below 0.3 charge, or the alternator is lost, switched loads drop in a set order: air conditioning, climate control, cab heater, night heater, work lamps, then headlights; instruments and essential loads stay. One message; they come back when the supply recovers [A]. `LoadActive` gains the shed state | Understand why the heater went off | A dying alternator running every comfort load until the battery is flat | A failing truck gets you home in the cold and dark, slowly | hub | Mark loads essential, or set the order | **Take, first of the hub rows** **Built: Framework 0.106.0 (13 Nov 2026), not yet tested in game.** |
+| G16 | **One load-shedding rule for every vehicle** (shared with the avionics record's A6) | When the battery is running down below 0.3 charge, or the alternator is lost, switched loads drop in a set order: air conditioning, climate control, cab heater, night heater, work lamps, then headlights; instruments and essential loads stay. One message; they come back when the supply recovers [A]. `LoadActive` gains the shed state | Understand why the heater went off | A dying alternator running every comfort load until the battery is flat | A failing truck gets you home in the cold and dark, slowly | hub | Mark loads essential, or set the order | **Take, first of the hub rows** **Built: Framework 0.106.0 (13 Nov 2026).** |
 | G17 | **Power steering on heavy vehicles** | Heavy loadouts gain the hydraulics system (built for the working vehicles, `Systems_Fluid.xml:107`); with the engine off or the pump lost, steering is heavy: speed cap ×0.6 while moving [A] | See why a towed heavy truck crawls | Driving a heavy truck at full pace on a dead pump | Hydraulic damage on a heavy vehicle matters | XML | Off (a vehicle with manual steering) | **Hold**: one hydraulics rollout with the avionics record's A7 |
-| G18 | **An air-brake warning before the brakes lock** | The air brakes refuse to move below 0.55 today (`Systems_Fluid.xml:19` onward); add a warning stage above it, near the 60 psi warning's share [A] | Get notice before the truck locks | Being stopped with no warning | Air leaks become something to act on | XML | Change the thresholds | **Take, first** (two lines) **Built in Framework 0.106.0, not yet tested in game.** |
+| G18 | **An air-brake warning before the brakes lock** | The air brakes refuse to move below 0.55 today (`Systems_Fluid.xml:19` onward); add a warning stage above it, near the 60 psi warning's share [A] | Get notice before the truck locks | Being stopped with no warning | Air leaks become something to act on | XML | Change the thresholds | **Take, first** (two lines) **Built in Framework 0.106.0.** |
 | G19 | **Fuses and per-circuit faults** | — | — | — | — | — | — | **Argued against**: see below |
 | G20 | **The radio as a load** | The vehicle radio draws amps once the radio framework comes back | — | — | — | XML | — | **Future tie-in only**: the radio framework is on the back burner (owner, 9 Nov 2026) |
 
@@ -807,7 +806,7 @@ Next after these: T4 with F3 (brake wear by mass and speed), G11 (a holed tank),
 
 ### Built in Framework 0.113.0 (16 Nov 2026)
 
-The owner's go of 16 November 2026 ("start work on the cross-links"), building the rows agreed for later. Not yet tested in game.
+The owner's go of 16 November 2026 ("start work on the cross-links"), building the rows agreed for later.
 Where the build differs from the rows above, the build is what holds:
 
 - **G1 with G2, the driver**, is its own system (`PhobosVehicleSystem_Driver`, `Systems_Driver.xml`) on every land vehicle, boat,
@@ -836,7 +835,7 @@ Where the build differs from the rows above, the build is what holds:
 The owner's picks of 17 November 2026, as cards: every group (combat damage, brake and clutch wear, the cold-weather pack, the crew,
 fords and dust), and of the held rows **power steering, the transmission cooler and the boost axis**; **engine braking (T5 with F6) left
 held**; raiders to feel G1 and G9 too; the fittings' pictures as stand-ins for now. Built in D'thorga Framework 0.123.0 and Vehicles 0.62.0,
-not yet tested in game (test rows 158 to 164). Where the build differs from the rows above, the build is what holds:
+Where the build differs from the rows above, the build is what holds:
 
 - **G3 is Vehicle Framework's already.** Its `VehicleRoleHandler.CanOperateRole` (VehicleFramework-1.7, `Vehicles.decompiled.cs:20545`)
   refuses any role to a pawn in a mental state, so a vehicle whose only driver breaks cannot move until the break ends or another takes the

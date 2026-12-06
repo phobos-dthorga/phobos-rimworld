@@ -2,7 +2,7 @@
 <Defs>
   <!--
     Fluid power (phase C of the design): air brakes for heavy trucks, and hydraulics for working vehicles. Design:
-    docs/development/vehicle-systems-design.md. Not yet tested in game.
+    docs/development/vehicle-systems-design.md.
 
     Air brakes. Heavy trucks hold their brakes on with springs that only air pressure releases, so a truck parked long enough to
     lose its air cannot move until the engine's compressor builds pressure again (secondary: the general description of spring
@@ -239,7 +239,7 @@
     especially in sharp turns and at low speeds" (Nissan's and Mazda's owner's manuals, cited in docs/development/vehicle-crosslinks.md); on a
     heavy vehicle that is a crawl, x0.6 of speed (authored). The assist is the pump's health and the fluid, not the engine: a parked truck does
     not show heavy steering. A towed vehicle with its engine off is moved by the vehicle towing it, so its own steering is not read (a limit).
-    Figures authored. Not yet tested in game.
+    Figures authored.
   -->
   <Phobos.VehicleSystems.PhobosVehicleSystemDef>
     <defName>PhobosVehicleSystem_PowerSteering</defName>

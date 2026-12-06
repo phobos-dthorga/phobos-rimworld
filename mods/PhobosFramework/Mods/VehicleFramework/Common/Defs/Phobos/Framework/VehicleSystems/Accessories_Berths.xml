@@ -5,7 +5,7 @@
     vehicle's seats, on wheeled vehicles of 3,500 kg and up (the owner's choice of 13 Nov 2026). While the caravan moves, the most tired
     passenger of that vehicle sleeps in it (Berths); stopped, it is one more caravan bed. In a cab of more than two seats it takes one
     passenger seat's place. Rest 0.9, comfort 0.7, 40 kg: the record's figures, authored. Built from steel and cloth like the battery warmer,
-    with no kit of its own. Not yet tested in game.
+    with no kit of its own.
   -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_CabBunk</defName>

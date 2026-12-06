@@ -6,7 +6,7 @@ of them given a clean outline by script. **The owner's picks (26 Nov 2026, Picks
 outlined by script**; both settled. **Exported into D'thorga Vehicles** by `assets/phobos-vehicles/export_c27j.py`
 (`mods/PhobosVehicles/Textures/Phobos/Vehicles/C27J/`; record `assets/records/PhobosVehicles/Textures/Phobos/Vehicles/C27J/C27J.record.md`),
 and the Def's colours and propeller hubs set from it. **Archived**: the picks to `art-masters` (`vehicles/c27j/`, 8181f10), every other
-try and the plan drawings to `art-references` (`generated/vehicles/c27j/`, 94f5351), none truly fugly. Not yet tested in game.
+try and the plan drawings to `art-references` (`generated/vehicles/c27j/`, 94f5351), none truly fugly.
 
 The owner's question card of 26 Nov 2026 chose Nano Banana Pro through fal, "as the Osprey", with a cap of US$3.00 for this stage
 and a later stage of six overlay edits together, raised the same day to US$3.60 for the propeller's redraw

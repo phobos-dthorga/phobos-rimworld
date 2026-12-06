@@ -12,7 +12,6 @@ for it. [Back to the guide](README.md).
 - **Ask a neutral town before you build within 3 tiles of it.** Built without a word, it costs 8 goodwill, once.
 - **The steel goes with the caravan.** About 50 for each tile, so 500 for 10 tiles: 250 kg.
 - **A new line does not switch anything on by itself.** The far end wants a transformer too, set to **Takes power in**, if it is a home of yours. Towns and far sites need nothing.
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 
 ## Your first line
 
@@ -100,7 +99,7 @@ Three settings beside it, all **off** until you turn them on:
 
 ## Places that make power
 
-**A place in the wilds that only makes power, for a line to take home.** Not yet tested in game.
+**A place in the wilds that only makes power, for a line to take home.**
 
 1. **Send a caravan there, stop it, and press Found a power place.** The menu has all four. One that cannot stand there says why, and for hot ground it says where the nearest is.
 2. **Read the window before you pay.** It says what the place would make **there**, on average over a year and at its best, and what each of the three parts takes.

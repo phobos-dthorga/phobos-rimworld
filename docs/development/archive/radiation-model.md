@@ -5,7 +5,7 @@ the dose and its repair, the course, care, the doctor's estimate and the exact d
 converted, the strike's dose in grays ([as built](#as-built-22-nov-2026)); dev actions to give and remove a dose in 0.22.0; late
 effects (RM8) in 0.23.0; worn armour's shielding (RM17), contamination (RM6) and the three medicines (RM5) in 0.24.0. The strike's shelter,
 shadow and letter (NK12, NK13, NK17, NK18) followed in D'thorga Patches 0.36.0. The owner's answers are
-[below](#the-owners-answers-cards-22-nov-2026). Not yet tested in game: rows 361 to 363 and 369 to 374.
+[below](#the-owners-answers-cards-22-nov-2026). and 369 to 374.
 
 How the health layer works now: [systems/health-layer.md](../systems/health-layer.md); this record keeps its history.
 
@@ -413,7 +413,7 @@ Beside them, switches for contamination, late effects, and the doctor's estimate
 ### RM17, worn mass shields a little
 
 Asked by the owner on 22 Nov 2026 ("is material worn taken into account? We could use Combat Extended's properties"). **Built in
-D'thorga Medical 0.24.0**, with slice 3 (the owner's choice), as below; not yet tested in game (row 372).
+D'thorga Medical 0.24.0**, with slice 3 (the owner's choice), as below.
 
 - **What stops gamma rays is mass per area, not strength.** To cut the strike's gamma rays to a tenth takes 3.3 inches of steel, 11 of
   concrete or 16 of earth (Glasstone and Dolan, Table 8.41, as read for the [strike record](../nuclear-strike-effects.md#the-dose-at-detonation)) **[P]**: about **650 kg of anything per square metre** at ordinary densities **[I]**. Gamma

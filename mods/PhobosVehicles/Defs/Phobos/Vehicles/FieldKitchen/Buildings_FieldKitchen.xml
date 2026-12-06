@@ -4,7 +4,7 @@
     What Billy sets out in its kitchen tent (D'thorga Vehicles 0.59.0; docs/development/vehicle-field-kitchen.md). None can be built or taken down by
     hand: the trailer pitches them and packs them in again, holding them while packed, so a range keeps its fuel and bills. Figures authored and labelled
     so: the burners as the game's fuelled stove (160 a day of use, 50 held), one for one in wood or chemfuel; x1.25 speed and the watts while plugged in.
-    Pictures: stand-ins until the owner picks from the night of 17 Nov 2026; the lamp and heater use the game's own pictures by path. Not yet tested in game.
+    Pictures: stand-ins until the owner picks from the night of 17 Nov 2026; the lamp and heater use the game's own pictures by path.
   -->
   <ThingDef Name="PhobosBillyPieceBase" ParentName="BuildingBase" Abstract="True">
     <altitudeLayer>Building</altitudeLayer>

@@ -5,7 +5,7 @@
     Sharp millimetres: Combat Extended's penetration of the stopped round, plus a little [authored, from Combat Extended's installed Defs].
     Blunt megapascals and every Vehicle Framework rating: authored, rising in the same order; a rating is a chance, not a thickness.
     A vehicle of ours gives each part one class's ratings in its Def, and the same class's millimetres in its Combat Extended patch;
-    scripts/check-vehicle-armour.py holds both to these figures. Labels and "stops" are what the Health tab shows. Not yet tested in game.
+    scripts/check-vehicle-armour.py holds both to these figures. Labels and "stops" are what the Health tab shows.
   -->
   <Phobos.VehicleSystems.PhobosArmourClassDef>
     <defName>PhobosArmour_Skin</defName>

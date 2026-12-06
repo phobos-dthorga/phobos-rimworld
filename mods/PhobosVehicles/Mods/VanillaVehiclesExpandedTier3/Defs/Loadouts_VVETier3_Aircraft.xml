@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!--
-    Vanilla Vehicles Expanded - Tier 3's Goliath and Louie (docs/development/vehicle-power-and-lift-design.md). Not yet tested in game.
+    Vanilla Vehicles Expanded - Tier 3's Goliath and Louie (docs/development/vehicle-power-and-lift-design.md).
 
     - The Goliath is a heavy siege pod on four thrusters of its own, bound as its engines. The mod says it is so heavy it needs
       single-use boosters to lift off, so its lift-to-weight at maximum gross weight is authored low, 1.2: with one thruster out it

@@ -3,7 +3,7 @@
 **Status (22 Nov 2026):** partly built. NK1 to NK6, NK8 and NK9 (as the existing dose cut by the hull) are built in D'thorga Patches
 0.32.0 and D'thorga Framework 0.218.0, at the owner's word; [as built](#as-built-22-nov-2026). Shadow, the graded dose, the doses
 told and flash by the light (NK12, NK13, NK17, NK18) followed in Patches 0.36.0, once our radiation model existed. Every other row
-is unbuilt. Not yet tested in game: rows 332, 333 and 375 of the test pass.
+is unbuilt.
 
 How vehicle damage works now: [systems/vehicle-damage.md](systems/vehicle-damage.md); this record keeps its history.
 

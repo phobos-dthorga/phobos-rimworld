@@ -358,7 +358,7 @@ that the bill said it lacked). Read from Pipe System 1.7 and the owner's Autosav
 - **Fixes in D'thorga Factory Additions 0.11.4:** stale bills rebuilt from the recipe on their first tick after a load (unstarted) or
   on their next reset (running), counted ingredients set down beside the machine, target count kept, a player message; a null-owner
   guard that skips the item instead of throwing; the stuck mark cleared after each scan. The README now states the input-cell and
-  priority rules. Not yet tested in game.
+  priority rules.
 
 ## Sources
 

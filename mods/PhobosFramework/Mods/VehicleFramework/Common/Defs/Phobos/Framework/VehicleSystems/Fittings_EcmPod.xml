@@ -6,7 +6,7 @@
     (the AN/ALQ-131 and its kind), it listens for fire-control radars and answers them with false returns: a personal bubble, not a field. What
     it does is EcmPod.cs and the air-combat rules (AirCombat.xml): automated turrets miss more, air defences on the world map lock on slower
     and hit less often. Weight, draw, materials, work and skill are authored; a real pod of this kind weighs a few hundred kilograms
-    (unverified, not taken). Not yet tested in game.
+    (unverified, not taken).
   -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_EcmPod</defName>

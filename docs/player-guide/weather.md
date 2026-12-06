@@ -12,7 +12,6 @@
 - **The weather screen wants open ground.** Look at the words at your mouse before you click: they say how truly it would read there.
 - **Put somebody on Research work.** They read the screen between eight and noon, once a day. Each missed morning takes one off its record of three.
 - **It tells of weather only.** Raids, flashstorms, eclipses and solar flares come as they always did.
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 
 ## Setting it up
 

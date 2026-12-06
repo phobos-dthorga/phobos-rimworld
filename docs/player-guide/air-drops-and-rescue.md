@@ -7,7 +7,7 @@ ambulances.** Part of D'thorga Framework, on any Vehicle Framework aircraft that
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#aircraft-and-sling-loads) lists for aircraft.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#aircraft-and-sling-loads), for aircraft.
 - **A parachute drop needs a packed parachute in the cargo for each person, each tonne of cargo and each vehicle.** Without one, that
   load stays aboard.
 - **The wind carries everything downwind**: the drop targeter shows how far, and where the aircraft lets go.

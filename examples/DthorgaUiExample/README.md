@@ -1,7 +1,7 @@
 # D'thorga UI kit example mod
 
 A small, complete RimWorld 1.7 mod whose page is drawn with the UI kit of D'thorga Framework (also spelt dthorga), for you to copy and
-rename. **Not yet tested in game.** [The D'thorga UI kit](../../docs/modding/ui-kit.md) walks through every part of it, and its
+rename. [The D'thorga UI kit](../../docs/modding/ui-kit.md) walks through every part of it, and its
 examples are taken from these files.
 
 ## Read this first (gotchas)

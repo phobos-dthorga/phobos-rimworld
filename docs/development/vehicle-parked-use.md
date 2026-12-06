@@ -2,7 +2,7 @@
 
 **Status (25 Nov 2026):** built: PV0 to PV7 in D'thorga Framework 0.289.0 ([as built](#as-built-framework-02890)); a fault-read's fixes and
 the follow-ups in 0.292.0 ([follow-ups](#follow-ups-framework-02920)): PV8 a chat aboard, the seat fix, the logbook, fridge first, defenders
-in their trucks. Not yet tested in game (test rows 518 to 525).
+in their trucks.
 
 How camping and life aboard work now: [systems/camping-and-life-aboard.md](systems/camping-and-life-aboard.md). This record adds
 the half that page does not have: **people on foot choosing, by themselves, to go to a parked vehicle** for what it carries.

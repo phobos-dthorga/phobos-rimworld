@@ -1,6 +1,6 @@
 # Working trailers: the shared base and a catalogue (13 Nov 2026)
 
-**Status (22 Nov 2026):** built in D'thorga Framework 0.111.0, 0.121.0, 0.133.0 and 0.216.0 (and Vehicles 0.54.0 to 0.56.0, 0.59.0 and 0.97.0): set up and pack up by hand (B0.1), the hitch that respects it (B0.2), the power lead (B0.3), set-out pieces and canvas rooms (B0.4), the Pintle flatbed at 3 x 7, the water and fuel bowsers (Q3, Q4), the Billy field kitchen (Q1), the shower trailer (Q7) a trailer's own systems (tyres, our Health tab), water on the road ([what was built](#water-on-the-road-22-nov-2026)) and the flatbed as a camper trailer, and (Framework 0.283.0, Vehicles 0.118.0) the tank trailers' electric pump and the shower trailer's waste tank ([what was built](#tank-trailers-pumps-and-the-shower-trailers-waste-framework-02830-vehicles-01180-25-nov-2026)); not built: the dry-goods locker and every other trailer in the catalogue. Not yet tested in game.
+**Status (22 Nov 2026):** built in D'thorga Framework 0.111.0, 0.121.0, 0.133.0 and 0.216.0 (and Vehicles 0.54.0 to 0.56.0, 0.59.0 and 0.97.0): set up and pack up by hand (B0.1), the hitch that respects it (B0.2), the power lead (B0.3), set-out pieces and canvas rooms (B0.4), the Pintle flatbed at 3 x 7, the water and fuel bowsers (Q3, Q4), the Billy field kitchen (Q1), the shower trailer (Q7) a trailer's own systems (tyres, our Health tab), water on the road ([what was built](#water-on-the-road-22-nov-2026)) and the flatbed as a camper trailer, and (Framework 0.283.0, Vehicles 0.118.0) the tank trailers' electric pump and the shower trailer's waste tank ([what was built](#tank-trailers-pumps-and-the-shower-trailers-waste-framework-02830-vehicles-01180-25-nov-2026)); not built: the dry-goods locker and every other trailer in the catalogue.
 
 How camping and life aboard work now: [systems/camping-and-life-aboard.md](systems/camping-and-life-aboard.md); this record keeps its history.
 
@@ -413,7 +413,7 @@ on the map, and then only what a set-out building costs.
 
 ## What was built (13 Nov 2026)
 
-The owner's first batch: "the base with the water and fuel bowsers". Framework 0.111.0 and Vehicles 0.55.0, **not yet tested in game**.
+The owner's first batch: "the base with the water and fuel bowsers". Framework 0.111.0 and Vehicles 0.55.0.
 
 | Piece | Built | Where |
 | --- | --- | --- |
@@ -549,7 +549,7 @@ power conduits) against what each vehicle and set-out piece uses.
 | A camp (any vehicle) | The camp heater's chemfuel; the kitchen box's, once built | **No chemfuel pipe** | The line is laid beneath the whole camp, tents' floors and walls included |
 | Nutrient paste | Nothing of ours but the tanker uses it | The tanker lays it | A paste tap or feeder set out by a trailer or camp would get its line by the same rule; none is set out today |
 
-**How the fix works** (Framework 0.219.0, row 336, not yet tested in game):
+**How the fix works** (Framework 0.219.0, row 336):
 
 - **The Billy's water:** `PlumbingLink` counts a trailer with its own water as taking water, and tells it at each look whether it is
   parked; `CompPhobosTrailerPlumbing.SettleOwnWater` keeps its hidden tower beneath it while parked, and takes it up when hitched,
@@ -564,7 +564,7 @@ power conduits) against what each vehicle and set-out piece uses.
 
 **The gap:** a towed trailer rides in its hitch, outside the caravan, so the game's caravan feeding never looked in its cargo. Found
 by the agent on 21 Nov 2026 and listed as open; the owner said proceed on 22 Nov 2026. Row 334 of
-[the in-game test pass](in-game-test-pass.md). Not yet tested in game.
+[the in-game test pass](in-game-test-pass.md).
 
 - **What it lets the player do:** carry a caravan's food in a trailer. **What it stops:** nothing. **How it changes play:** a flatbed
   of food is a larder for a long trip. **What outside notices:** the colonists (fed), the trailer's cargo (it empties).
@@ -572,7 +572,7 @@ by the agent on 21 Nov 2026 and listed as open; the owner said proceed on 22 Nov
   every towed vehicle's cargo (`Hitches.InTow`) with the game's own `CanEatForNutritionNow` and `GetFoodScore`, and names the trailer
   as the food's owner, so the game takes an eaten stack out of that cargo itself. **Risk: low** (agent's grade); no setting.
 - **Limits:** drugs, medicine and Dubs Bad Hygiene's water bottles in a trailer are not reached; the tanks' water is (`CaravanWater`).
-- **The days of food count it too (Framework 0.228.0, 22 Nov 2026; row 346, not yet tested in game).** The first build left the
+- **The days of food count it too (Framework 0.228.0, 22 Nov 2026; row 346).** The first build left the
   caravan's days-of-food figure, its days until rot and so its low-food warning reading the packs only: a loose end the owner asked to
   have tidied. Postfixes on the game's `DaysWorthOfFoodCalculator.ApproxDaysWorthOfFood(Caravan)` and
   `DaysUntilRotCalculator.ApproxDaysUntilRot(Caravan)` run the game's own sums again with the towed cargo's food added

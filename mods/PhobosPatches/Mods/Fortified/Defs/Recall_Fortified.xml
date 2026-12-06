@@ -12,7 +12,7 @@
     wearing or carrying it), ReturnToPlatform(bool forceInterrupt) and Props.returnToDraftPlatformJob. 180 ticks is the wait in
     Fortified's JobDriver_ReturnToPlatform before a drone is taken in. Fortified's own call at two hours still stands. Loaded only with
     Fortified Features Framework. An addition, not a fix of a fault; docs/development/temporary-patches.md notes it under "Left out on
-    purpose". Not yet tested in game.
+    purpose".
   -->
   <Phobos.Framework.Recall.PhobosRecallDef>
     <defName>PhobosRecall_FortifiedDrone</defName>

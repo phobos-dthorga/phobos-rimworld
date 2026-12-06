@@ -4,7 +4,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **The town's faction needs 10 goodwill or more**, and you need a powered research bench.
 - **They ask for something back with each set of notes. The next round waits for it.** You can swap it for bench work, or say no for 3 goodwill.
 - **A town kept waiting 15 days writes to ask; 10 days later it closes the file**, for 3 goodwill. Any work on it starts the days again.

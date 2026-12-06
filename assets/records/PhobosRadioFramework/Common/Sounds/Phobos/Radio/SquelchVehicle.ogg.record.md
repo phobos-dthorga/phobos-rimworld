@@ -12,5 +12,3 @@
 | Levelled against | the game's Checkbox_TurnedOn (effective peak -18.8 dB) -4 dB, through volume 14 |
 | Result | -31.0 LUFS, true peak -6.4 dBTP, 1.05 s; flags: highs, spiky |
 | File | sha256 4ed856d13228aab2d6e749a74ac0384ec60a9d8a86f18be0144752a9a874408d, made 2026-11-27 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

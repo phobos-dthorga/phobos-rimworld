@@ -5,7 +5,7 @@
        (Loadouts_Default.xml). A colonist's hand-held on a map no station serves talks to it on either band, and it sends the call on at once
        between tiles toward home (Phobos.Radio.Vehicles.CrossBand): cross-band repeat, as many dual-band sets do. Cost, research, load, weight,
        work, skill and figures are the agent's proposals for the owner to revise; the radio is a 25 W mobile set on a 3 m whip, as the control
-       radio. Its own icon since Radio 0.76.2 (bought; it borrowed the repeater kit's before). Not yet tested in game. -->
+       radio. Its own icon since Radio 0.76.2 (bought; it borrowed the repeater kit's before). -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_DualBandRadio</defName>
     <iconPath>Phobos/Radio/Fittings/DualBandRadio</iconPath>

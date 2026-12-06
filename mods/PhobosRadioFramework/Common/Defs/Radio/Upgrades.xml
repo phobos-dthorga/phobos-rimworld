@@ -5,7 +5,7 @@
     buildings. Experimental, but I wish to explore it further"), through D'thorga Framework's building upgrades: a builder brings the
     materials and fits each one under Construction. Each sets a figure the radio reads when it works links out (Phobos.Radio.Services.
     RadioUpgrades): heightMetres, gainDbi, noiseFigureReductionDb. Costs, work and skills are authored; the figures are approximate and
-    say so beside each. Experimental: not yet tested in game.
+    say so beside each. Experimental.
   -->
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>

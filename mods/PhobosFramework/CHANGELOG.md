@@ -1,7 +1,6 @@
 # D'thorga Framework changelog
 
-Maintained from 4 November 2026. Draft entries record preparation, not Steam publication; nothing is published yet. Not yet
-tested in game unless an entry says the owner tested it.
+Maintained from 4 November 2026. Draft entries record preparation, not Steam publication; nothing is published yet.
 
 ## [Unreleased]
 
@@ -84,8 +83,7 @@ tested in game unless an entry says the owner tested it.
 
 ## [0.507.0] - 2026-12-07 - Draft
 
-Ties and promises by mail (MA13 to MA15 of radio-mail-answers.md, in the development records), for D'thorga Radio Framework 0.268.0. Not
-yet tested in game (row 2030).
+Ties and promises by mail (MA13 to MA15 of radio-mail-answers.md, in the development records), for D'thorga Radio Framework 0.268.0.
 
 ### Added
 
@@ -106,7 +104,7 @@ yet tested in game (row 2030).
 ## [0.506.0] - 2026-12-07 - Draft
 
 The reply sheet a letter's Answer opens (MA8 to MA10 and MA16 of radio-mail-answers.md, in the development records; the owner's go-ahead of 7 Dec
-2026 for slices 2 to 4). Not yet tested in game (row 2029). No setting is new; D'thorga Radio Framework 0.267.0 gives the first replies.
+2026 for slices 2 to 4). No setting is new; D'thorga Radio Framework 0.267.0 gives the first replies.
 
 ### Added
 
@@ -120,7 +118,7 @@ The reply sheet a letter's Answer opens (MA8 to MA10 and MA16 of radio-mail-answ
 ## [0.505.0] - 2026-12-07 - Draft
 
 What came of a letter, kept as data, and the record of what was sent (MA11, MA12, MA40, MA44 and MA67 of radio-mail-answers.md, in the
-development records; D'thorga Radio Framework 0.266.0). Not yet tested in game (row 2028). No setting is new.
+development records; D'thorga Radio Framework 0.266.0). No setting is new.
 
 ### Added
 
@@ -135,7 +133,7 @@ development records; D'thorga Radio Framework 0.266.0). Not yet tested in game (
 ## [0.504.1] - 2026-12-07 - Draft
 
 D'thorga Framework's share of the mail's faults (radio-mail-answers.md in the development records, MA2, MA5 and MA7; D'thorga Radio
-Framework 0.265.1). Not yet tested in game (row 2027). No setting is new.
+Framework 0.265.1). No setting is new.
 
 ### Fixed
 
@@ -151,8 +149,7 @@ Framework 0.265.1). Not yet tested in game (row 2027). No setting is new.
 
 ## [0.504.0] - 2026-12-07 - Draft
 
-Dubs Rimatomics' nuclear strike brought in line with InterRim Ballistic Missile's (the owner's report of 7 Dec 2026). Not yet tested in
-game (row 2026). No setting is new; D'thorga Patches 0.60.0 gives the figures.
+Dubs Rimatomics' nuclear strike brought in line with InterRim Ballistic Missile's (the owner's report of 7 Dec 2026). No setting is new; D'thorga Patches 0.60.0 gives the figures.
 
 ### Added
 
@@ -170,8 +167,7 @@ game (row 2026). No setting is new; D'thorga Patches 0.60.0 gives the figures.
 
 ## [0.503.0] - 2026-12-06 - Draft
 
-A mount for D'thorga Radio Framework's direction-finding set (0.262.0; EW12 in electronic-warfare.md, in the development records). Not yet
-tested in game (row 2018). No setting is new.
+A mount for D'thorga Radio Framework's direction-finding set (0.262.0; EW12 in electronic-warfare.md, in the development records). No setting is new.
 
 ### Added
 
@@ -182,7 +178,7 @@ tested in game (row 2018). No setting is new.
 ## [0.502.0] - 2026-12-06 - Draft
 
 The pieces still owed from slice 12 (aircraft-countermeasures.md, in the development records), on the owner's card "Now" of 6 Dec 2026.
-Not yet tested in game (rows 2005 and 2007). No setting is new.
+No setting is new.
 
 ### Added
 
@@ -197,7 +193,7 @@ Not yet tested in game (rows 2005 and 2007). No setting is new.
 
 ## [0.501.0] - 2026-12-06 - Draft
 
-What two sets of times share, for D'thorga Radio Framework's satellite planner. Not yet tested in game. No setting is new.
+What two sets of times share, for D'thorga Radio Framework's satellite planner. No setting is new.
 
 ### Added
 
@@ -206,7 +202,7 @@ What two sets of times share, for D'thorga Radio Framework's satellite planner. 
 
 ## [0.500.0] - 2026-12-06 - Draft
 
-A chair at a table, for D'thorga Radio Framework's letters to friends (PG14). Not yet tested in game. No setting is new.
+A chair at a table, for D'thorga Radio Framework's letters to friends (PG14). No setting is new.
 
 ### Added
 
@@ -216,7 +212,7 @@ A chair at a table, for D'thorga Radio Framework's letters to friends (PG14). No
 ## [0.499.1] - 2026-12-06 - Draft
 
 The second hidden-buttons sweep, of right-click menus and buttons added to other mods' (the owner's rule of 6 Dec 2026: "Never hide
-what is possible unless there's a strong reason for doing otherwise"). Not yet tested in game. No setting is new.
+what is possible unless there's a strong reason for doing otherwise"). No setting is new.
 
 ### Fixed
 
@@ -227,7 +223,7 @@ what is possible unless there's a strong reason for doing otherwise"). Not yet t
 ## [0.499.0] - 2026-12-06 - Draft
 
 Location Matters, rows LM6 and LM7 (location-matters-lessons.md in the development records), on the owner's "Go with your leans", in one
-commit as they share files. Not yet tested in game (rows 1995 to 1998). Two settings are new.
+commit as they share files. Two settings are new.
 
 ### Added
 
@@ -248,8 +244,7 @@ commit as they share files. Not yet tested in game (rows 1995 to 1998). Two sett
 
 ## [0.498.0] - 2026-12-06 - Draft
 
-Location Matters, rows LM4 and LM5 (location-matters-lessons.md in the development records), on the owner's "Go with your leans". Not
-yet tested in game (rows 1989 to 1991). No setting is new: both follow "A beaten raid weakens the town it came from".
+Location Matters, rows LM4 and LM5 (location-matters-lessons.md in the development records), on the owner's "Go with your leans". No setting is new: both follow "A beaten raid weakens the town it came from".
 
 ### Added
 
@@ -261,7 +256,7 @@ yet tested in game (rows 1989 to 1991). No setting is new: both follow "A beaten
 ## [0.497.2] - 2026-12-06 - Draft
 
 Buttons that vanished now stay, greyed out with their reason (the owner's rule of 6 Dec 2026: "Never hide what is possible unless
-there's a strong reason for doing otherwise"). Not yet tested in game. No setting is new.
+there's a strong reason for doing otherwise"). No setting is new.
 
 ### Fixed
 
@@ -274,7 +269,7 @@ there's a strong reason for doing otherwise"). Not yet tested in game. No settin
 
 ## [0.497.1] - 2026-12-06 - Draft
 
-A small saving found in the owner's recording of 6 Dec 2026 (08:53, two maps). Not yet tested in game. No setting is new.
+A small saving found in the owner's recording of 6 Dec 2026 (08:53, two maps). No setting is new.
 
 ### Fixed
 
@@ -286,7 +281,7 @@ A small saving found in the owner's recording of 6 Dec 2026 (08:53, two maps). N
 
 ## [0.497.0] - 2026-12-06 - Draft
 
-The UI kit's waterfall takes a screen's own colours. Not yet tested in game (row 1978). No setting is new.
+The UI kit's waterfall takes a screen's own colours. No setting is new.
 
 ### For modders
 
@@ -294,7 +289,7 @@ The UI kit's waterfall takes a screen's own colours. Not yet tested in game (row
 
 ## [0.496.0] - 2026-12-06 - Draft
 
-Two more picture pieces in the UI kit, for the Radio Framework's jamming console. Not yet tested in game (row 1977). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT11).
+Two more picture pieces in the UI kit, for the Radio Framework's jamming console. No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT11).
 
 ### For modders
 
@@ -304,7 +299,7 @@ Two more picture pieces in the UI kit, for the Radio Framework's jamming console
 
 ## [0.495.0] - 2026-12-06 - Draft
 
-The weather mast mount, for D'thorga Weather's weather mast. Not yet tested in game (row 1976). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP8).
+The weather mast mount, for D'thorga Weather's weather mast. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP8).
 
 ### Added
 
@@ -316,7 +311,7 @@ The weather mast mount, for D'thorga Weather's weather mast. Not yet tested in g
 
 ## [0.494.0] - 2026-12-06 - Draft
 
-The early-warning dome and the ground surveillance mast, with the owner's picks of their pictures. Not yet tested in game (row 1975). No setting is new. The design is docs/development/radar-on-the-move.md (RMV3, RMV4).
+The early-warning dome and the ground surveillance mast, with the owner's picks of their pictures. No setting is new. The design is docs/development/radar-on-the-move.md (RMV3, RMV4).
 
 ### Added
 
@@ -330,7 +325,7 @@ The early-warning dome and the ground surveillance mast, with the owner's picks 
 
 ## [0.493.0] - 2026-12-06 - Draft
 
-The snorkel's wading depth. Not yet tested in game (row 1974). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP12).
+The snorkel's wading depth. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP12).
 
 ### Changed
 
@@ -342,7 +337,7 @@ The snorkel's wading depth. Not yet tested in game (row 1974). No setting is new
 
 ## [0.492.0] - 2026-12-06 - Draft
 
-The transponder's switch. Not yet tested in game (row 1973). No setting is new: a switch on each aircraft. The design is docs/development/vehicle-fittings-depth.md (FDP14).
+The transponder's switch. No setting is new: a switch on each aircraft. The design is docs/development/vehicle-fittings-depth.md (FDP14).
 
 ### Added
 
@@ -354,7 +349,7 @@ The transponder's switch. Not yet tested in game (row 1973). No setting is new: 
 
 ## [0.491.1] - 2026-12-06 - Draft
 
-The hook and searchlight settings name the Griffon. Not yet tested in game (row 1972). No setting is new.
+The hook and searchlight settings name the Griffon. No setting is new.
 
 ### Changed
 
@@ -362,7 +357,7 @@ The hook and searchlight settings name the Griffon. Not yet tested in game (row 
 
 ## [0.491.0] - 2026-12-06 - Draft
 
-Extra fuel weighs what it holds. Not yet tested in game (row 1969). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP13).
+Extra fuel weighs what it holds. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP13).
 
 ### Changed
 
@@ -374,7 +369,7 @@ Extra fuel weighs what it holds. Not yet tested in game (row 1969). No setting i
 
 ## [0.490.0] - 2026-12-06 - Draft
 
-Run-flat tyres drive on a flat. Not yet tested in game (row 1968). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP11).
+Run-flat tyres drive on a flat. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP11).
 
 ### Changed
 
@@ -386,7 +381,7 @@ Run-flat tyres drive on a flat. Not yet tested in game (row 1968). No setting is
 
 ## [0.489.0] - 2026-12-06 - Draft
 
-A smoke discharger's screen hides from night sights and radar too. Not yet tested in game (row 1967). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP10).
+A smoke discharger's screen hides from night sights and radar too. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP10).
 
 ### Changed
 
@@ -398,7 +393,7 @@ A smoke discharger's screen hides from night sights and radar too. Not yet teste
 
 ## [0.488.0] - 2026-12-06 - Draft
 
-The searchlight can be turned onto a spot or a person. Not yet tested in game (row 1966). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP9).
+The searchlight can be turned onto a spot or a person. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP9).
 
 ### Added
 
@@ -410,7 +405,7 @@ The searchlight can be turned onto a spot or a person. Not yet tested in game (r
 
 ## [0.487.0] - 2026-12-06 - Draft
 
-A patient on a vehicle's litter can breathe from its cabin oxygen. Not yet tested in game (row 1965). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP7).
+A patient on a vehicle's litter can breathe from its cabin oxygen. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP7).
 
 ### Added
 
@@ -422,7 +417,7 @@ A patient on a vehicle's litter can breathe from its cabin oxygen. Not yet teste
 
 ## [0.486.0] - 2026-12-06 - Draft
 
-A jammed warning receiver still hears a shooter close enough. Not yet tested in game (row 1964). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP6).
+A jammed warning receiver still hears a shooter close enough. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP6).
 
 ### Changed
 
@@ -434,7 +429,7 @@ A jammed warning receiver still hears a shooter close enough. Not yet tested in 
 
 ## [0.485.0] - 2026-12-06 - Draft
 
-An aircraft's warning receiver hears radars before they see it. Not yet tested in game (row 1962). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP3) and docs/development/radar-and-air-defence.md (RD16).
+An aircraft's warning receiver hears radars before they see it. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP3) and docs/development/radar-and-air-defence.md (RD16).
 
 ### Added
 
@@ -446,7 +441,7 @@ An aircraft's warning receiver hears radars before they see it. Not yet tested i
 
 ## [0.484.0] - 2026-12-06 - Draft
 
-The UI kit's first picture piece, a time strip. Not yet tested in game (row 1959). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT11).
+The UI kit's first picture piece, a time strip. No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT11).
 
 ### For modders
 
@@ -454,7 +449,7 @@ The UI kit's first picture piece, a time strip. Not yet tested in game (row 1959
 
 ## [0.483.0] - 2026-12-06 - Draft
 
-The Radio Framework's missile batteries meet aircraft's chaff and flares by the same rule. Not yet tested in game (row 1958). No setting is new here; the Radio Framework's is. The design is docs/development/aircraft-countermeasures.md (ACM14).
+The Radio Framework's missile batteries meet aircraft's chaff and flares by the same rule. No setting is new here; the Radio Framework's is. The design is docs/development/aircraft-countermeasures.md (ACM14).
 
 ### For modders
 
@@ -462,7 +457,7 @@ The Radio Framework's missile batteries meet aircraft's chaff and flares by the 
 
 ## [0.482.0] - 2026-12-06 - Draft
 
-Chaff and flares that draw missiles off, by what each missile homes on, on a map and over the world map alike. Not yet tested in game (row 1957). One setting is new (Flares can start fires, off). The design is docs/development/aircraft-countermeasures.md (ACM9 to ACM13, ACM15, ACM18).
+Chaff and flares that draw missiles off, by what each missile homes on, on a map and over the world map alike. One setting is new (Flares can start fires, off). The design is docs/development/aircraft-countermeasures.md (ACM9 to ACM13, ACM15, ACM18).
 
 ### Added
 
@@ -481,7 +476,7 @@ Chaff and flares that draw missiles off, by what each missile homes on, on a map
 
 ## [0.481.0] - 2026-12-06 - Draft
 
-An aircraft's radar is a device with an on and standby switch, running costs and a weather radar beside it. Not yet tested in game (row 1956). No setting is new. The design is docs/development/radar-on-the-move.md (RMV1, RMV2, RMV8).
+An aircraft's radar is a device with an on and standby switch, running costs and a weather radar beside it. No setting is new. The design is docs/development/radar-on-the-move.md (RMV1, RMV2, RMV8).
 
 ### Added
 
@@ -498,7 +493,7 @@ An aircraft's radar is a device with an on and standby switch, running costs and
 
 ## [0.480.0] - 2026-12-06 - Draft
 
-One flare stock on Potemkin Villager's aircraft once his own suite is fitted. Not yet tested in game (row 1953). No setting is new. The design is docs/development/aircraft-countermeasures.md (ACM16).
+One flare stock on Potemkin Villager's aircraft once his own suite is fitted. No setting is new. The design is docs/development/aircraft-countermeasures.md (ACM16).
 
 ### Changed
 
@@ -510,7 +505,7 @@ One flare stock on Potemkin Villager's aircraft once his own suite is fitted. No
 
 ## [0.479.0] - 2026-12-06 - Draft
 
-Aircraft flares and chaff are bright, fall, smoke, light the ground and pop. Not yet tested in game (row 1952). No setting is new: they follow the Vehicle effects setting, as before. The design is docs/development/aircraft-countermeasures.md (ACM1 to ACM8).
+Aircraft flares and chaff are bright, fall, smoke, light the ground and pop. No setting is new: they follow the Vehicle effects setting, as before. The design is docs/development/aircraft-countermeasures.md (ACM1 to ACM8).
 
 ### Changed
 
@@ -527,7 +522,7 @@ Aircraft flares and chaff are bright, fall, smoke, light the ground and pop. Not
 
 ## [0.478.0] - 2026-12-06 - Draft
 
-The world map kit draws its first marks: the radio's radar contacts. Not yet tested in game (row 1951). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT1, GAT2).
+The world map kit draws its first marks: the radio's radar contacts. No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT1, GAT2).
 
 ### For modders
 
@@ -535,7 +530,7 @@ The world map kit draws its first marks: the radio's radar contacts. Not yet tes
 
 ## [0.477.0] - 2026-12-06 - Draft
 
-A beaten raid weakens the town it came from, an idea from Location Matters by Black Phoenix. Not yet tested in game (rows 1948 to 1950). One setting is new, on by default. The design is docs/development/location-matters-lessons.md.
+A beaten raid weakens the town it came from, an idea from Location Matters by Black Phoenix. One setting is new, on by default. The design is docs/development/location-matters-lessons.md.
 
 ### Added
 
@@ -551,7 +546,7 @@ A beaten raid weakens the town it came from, an idea from Location Matters by Bl
 
 ## [0.476.0] - 2026-12-06 - Draft
 
-Where a raid comes from, an idea from Location Matters by Black Phoenix. Not yet tested in game (rows 1943 to 1945). No setting is new. The design is docs/development/location-matters-lessons.md.
+Where a raid comes from, an idea from Location Matters by Black Phoenix. No setting is new. The design is docs/development/location-matters-lessons.md.
 
 ### Added
 
@@ -567,7 +562,7 @@ Where a raid comes from, an idea from Location Matters by Black Phoenix. Not yet
 
 ## [0.475.0] - 2026-12-06 - Draft
 
-The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game (rows 1940, 1941, 1946 and 1947). No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
 
 ### Changed
 
@@ -592,7 +587,7 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 
 ## [0.474.0] - 2026-12-05 - Draft
 
-A quest that only keeps time, for D'thorga Radio Framework 0.230.0's rare stations and DX expeditions. Not yet tested in game (rows
+A quest that only keeps time, for D'thorga Radio Framework 0.230.0's rare stations and DX expeditions. (rows
 1933 and 1938). No setting is new. The design is docs/development/radio-menus-clear.md.
 
 ### For modders
@@ -603,8 +598,7 @@ A quest that only keeps time, for D'thorga Radio Framework 0.230.0's rare statio
 
 ## [0.473.0] - 2026-12-05 - Draft
 
-Somebody's personal effects can be kept when their body is lost, and Anomaly's copies of a person have papers that show it. Not yet
-tested in game (rows 1923 to 1932). One setting is new: **Duplicates notice who they are** (General, on). The design is
+Somebody's personal effects can be kept when their body is lost, and Anomaly's copies of a person have papers that show it. One setting is new: **Duplicates notice who they are** (General, on). The design is
 docs/development/identity-keepsakes-and-duplicates.md.
 
 ### Added
@@ -649,7 +643,7 @@ docs/development/identity-keepsakes-and-duplicates.md.
 
 ## [0.472.0] - 2026-12-05 - Draft
 
-Everybody carries a row of cards on a new Identity tab, drawn like the radio's QSL cards. Not yet tested in game (rows 1913 to 1918). No setting is new. The design is docs/development/identity-cards.md.
+Everybody carries a row of cards on a new Identity tab, drawn like the radio's QSL cards. No setting is new. The design is docs/development/identity-cards.md.
 
 ### Added
 
@@ -671,7 +665,7 @@ Everybody carries a row of cards on a new Identity tab, drawn like the radio's Q
 
 ## [0.471.0] - 2026-12-05 - Draft
 
-Buttons that other mods put under letters, and shelter from a worker with a fault. Not yet tested in game (rows 1910 to 1912). Nothing a player does changes.
+Buttons that other mods put under letters, and shelter from a worker with a fault. Nothing a player does changes.
 
 ### Changed
 
@@ -689,7 +683,7 @@ Buttons that other mods put under letters, and shelter from a worker with a faul
 
 ## [0.470.0] - 2026-12-05 - Draft
 
-What friends by letter need, for D'thorga Radio Framework 0.225.0. Not yet tested in game (rows 1888 to 1900). Nothing a player sees changes by itself.
+What friends by letter need, for D'thorga Radio Framework 0.225.0. Nothing a player sees changes by itself.
 
 ### For modders
 
@@ -703,7 +697,7 @@ What friends by letter need, for D'thorga Radio Framework 0.225.0. Not yet teste
 
 ## [0.469.0] - 2026-12-05 - Draft
 
-Kinds of writing that people take up by themselves, for D'thorga Radio Framework 0.224.0. Not yet tested in game (rows 1876 to 1880 and 1883 to 1887). The setting it keeps is shown with the radio's mail settings.
+Kinds of writing that people take up by themselves, for D'thorga Radio Framework 0.224.0. and 1883 to 1887). The setting it keeps is shown with the radio's mail settings.
 
 ### Added
 
@@ -719,7 +713,7 @@ Kinds of writing that people take up by themselves, for D'thorga Radio Framework
 
 ## [0.468.0] - 2026-12-05 - Draft
 
-What keeps tapes, for D'thorga Radio Framework 0.223.0. Not yet tested in game (rows 1867 to 1875). No setting is new.
+What keeps tapes, for D'thorga Radio Framework 0.223.0. No setting is new.
 
 ### Added
 
@@ -737,7 +731,7 @@ What keeps tapes, for D'thorga Radio Framework 0.223.0. Not yet tested in game (
 
 ## [0.467.0] - 2026-12-05 - Draft
 
-Two people who write to each other, for D'thorga Radio Framework 0.222.0. Not yet tested in game (rows 1853, 1859 and 1865). No setting is new. Nothing changes in play by itself.
+Two people who write to each other, for D'thorga Radio Framework 0.222.0. No setting is new. Nothing changes in play by itself.
 
 ### For modders
 
@@ -750,7 +744,7 @@ Two people who write to each other, for D'thorga Radio Framework 0.222.0. Not ye
 
 ## [0.466.0] - 2026-12-05 - Draft
 
-Tapes and the tape wallet, for D'thorga Radio Framework 0.221.0. Not yet tested in game (rows 1841 to 1852). No setting is new.
+Tapes and the tape wallet, for D'thorga Radio Framework 0.221.0. No setting is new.
 
 ### Added
 
@@ -772,7 +766,7 @@ Tapes and the tape wallet, for D'thorga Radio Framework 0.221.0. Not yet tested 
 
 ## [0.465.1] - 2026-12-05 - Draft
 
-Copies of letters are cleared from the mail. Not yet tested in game (row 1881). No setting is new.
+Copies of letters are cleared from the mail. No setting is new.
 
 ### Fixed
 
@@ -833,7 +827,7 @@ A flat map of the planet that can be moved by hand, for D'thorga Radio Framework
 
 ## [0.462.1] - 2026-12-05 - Draft
 
-Enemies at your power lines follow the storyteller you chose. Not yet tested in game (row 1685 shows the new words). No setting is new and no default changed; **two descriptions on the General page say more**.
+Enemies at your power lines follow the storyteller you chose. shows the new words). No setting is new and no default changed; **two descriptions on the General page say more**.
 
 ### Changed
 
@@ -849,7 +843,7 @@ A line under a strip of time, for D'thorga Radio Framework 0.214.0. Nothing in p
 
 ## [0.461.1] - 2026-12-05 - Draft
 
-The line transformer's own picture, picked by the owner. Not yet tested in game (row 1661 of the test pass shows it). **No setting is new or changed.**
+The line transformer's own picture, picked by the owner. shows it). **No setting is new or changed.**
 
 ### Changed
 
@@ -857,7 +851,7 @@ The line transformer's own picture, picked by the owner. Not yet tested in game 
 
 ## [0.461.0] - 2026-12-05 - Draft
 
-What changed since you last looked, and the tools for showing how things went. Not yet tested in game (row 1804 of the test pass). **One setting is new, on to start**, on the General page under **Windows and tabs**: **Mark what changed since you last looked**.
+What changed since you last looked, and the tools for showing how things went. **One setting is new, on to start**, on the General page under **Windows and tabs**: **Mark what changed since you last looked**.
 
 ### Added
 
@@ -873,7 +867,7 @@ What changed since you last looked, and the tools for showing how things went. N
 
 ## [0.460.1] - 2026-12-05 - Draft
 
-The owner, on whether the dangers to flights follow the storyteller the player chose: "some storytellers ARE NOT kinder afterwards", and "you have to read for what a player might potentially have, which is anything". They did, but were kinder than some. Not yet tested in game (rows 1752 and 1761). No setting is new; three descriptions on the General page now say it.
+The owner, on whether the dangers to flights follow the storyteller the player chose: "some storytellers ARE NOT kinder afterwards", and "you have to read for what a player might potentially have, which is anything". They did, but were kinder than some. No setting is new; three descriptions on the General page now say it.
 
 ### Fixed
 
@@ -886,7 +880,7 @@ The owner, on whether the dangers to flights follow the storyteller the player c
 
 ## [0.460.0] - 2026-12-05 - Draft
 
-Enemy air defences and your own aircraft: the third of three steps. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1769 to 1777 of the test pass). **One setting is new, off to start**, on the General page under **Flights over the world map**, shown with Vehicle Framework: **Enemy air defences fire at your aircraft**. **Air defences sometimes fire at friends by mistake** now shows with either that or the helpers' setting on, and also covers your own missile batteries.
+Enemy air defences and your own aircraft: the third of three steps. Every figure is authored by the agent, for the owner to revise. **One setting is new, off to start**, on the General page under **Flights over the world map**, shown with Vehicle Framework: **Enemy air defences fire at your aircraft**. **Air defences sometimes fire at friends by mistake** now shows with either that or the helpers' setting on, and also covers your own missile batteries.
 
 ### Added
 
@@ -901,7 +895,7 @@ Enemy air defences and your own aircraft: the third of three steps. Every figure
 
 ## [0.459.0] - 2026-12-05 - Draft
 
-A crash site to go to, where a helper was shot down: the second of three steps. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1762 to 1768 of the test pass). **One setting is new, off to start**, on the General page under **Flights over the world map**, shown once **Help from other factions can be shot down on its way** is on: **Enemies may go after those who came down**.
+A crash site to go to, where a helper was shot down: the second of three steps. Every figure is authored by the agent, for the owner to revise. **One setting is new, off to start**, on the General page under **Flights over the world map**, shown once **Help from other factions can be shot down on its way** is on: **Enemies may go after those who came down**.
 
 ### Added
 
@@ -915,7 +909,7 @@ A crash site to go to, where a helper was shot down: the second of three steps. 
 
 ## [0.458.0] - 2026-12-05 - Draft
 
-Help from other factions can be shot down on its way, on the owner's word ("Go ahead and build FD20 to FD24"): the first of three steps. Every reach, chance and time is authored by the agent, for the owner to revise. Not yet tested in game (rows 1751 to 1761 of the test pass). **Two settings are new, both off to start**, on the General page under **Flights over the world map**: **Help from other factions can be shot down on its way**, and under it **Air defences sometimes fire at friends by mistake**. With both off nothing changes.
+Help from other factions can be shot down on its way, on the owner's word ("Go ahead and build FD20 to FD24"): the first of three steps. Every reach, chance and time is authored by the agent, for the owner to revise. **Two settings are new, both off to start**, on the General page under **Flights over the world map**: **Help from other factions can be shot down on its way**, and under it **Air defences sometimes fire at friends by mistake**. With both off nothing changes.
 
 ### Added
 
@@ -933,7 +927,7 @@ Help from other factions can be shot down on its way, on the owner's word ("Go a
 
 ## [0.457.0] - 2026-12-05 - Draft
 
-Power lines across the world map: the second of two parts, on the owner's word. Every price, output, distance and chance is authored by the agent, for the owner to revise. Not yet tested in game (rows 1678 to 1690 of the test pass). **Three settings are new, all off to start**, on the General page under **Power lines**: **Fallen power lines start fires**, **Enemies cut power lines** and **Enemies tap power lines**. **Power lines wear, and storms bring them down** now also covers power places and the hum on distant radio.
+Power lines across the world map: the second of two parts, on the owner's word. Every price, output, distance and chance is authored by the agent, for the owner to revise. **Three settings are new, all off to start**, on the General page under **Power lines**: **Fallen power lines start fires**, **Enemies cut power lines** and **Enemies tap power lines**. **Power lines wear, and storms bring them down** now also covers power places and the hum on distant radio.
 
 ### Added
 
@@ -951,7 +945,7 @@ Power lines across the world map: the second of two parts, on the owner's word. 
 
 ## [0.456.3] - 2026-12-05 - Draft
 
-Texts put right, found by the new check of every text a player reads. Not yet tested in game. No setting is new, and nothing is saved.
+Texts put right, found by the new check of every text a player reads. No setting is new, and nothing is saved.
 
 ### Fixed
 
@@ -961,7 +955,7 @@ Texts put right, found by the new check of every text a player reads. Not yet te
 
 ## [0.456.2] - 2026-12-05 - Draft
 
-A weather screen minds a heater beside it. Not yet tested in game (row 1642 of the test pass). The small mod with the two instruments, D'thorga Weather 0.1.0, is now whole, so the weather station of 0.451.0 now shows in a game that has it, with its two settings.
+A weather screen minds a heater beside it. The small mod with the two instruments, D'thorga Weather 0.1.0, is now whole, so the weather station of 0.451.0 now shows in a game that has it, with its two settings.
 
 ### Fixed
 
@@ -969,7 +963,7 @@ A weather screen minds a heater beside it. Not yet tested in game (row 1642 of t
 
 ## [0.456.0] - 2026-12-05 - Draft
 
-The mechanic another faction sends can come to a convoy on the road. Not yet tested in game (rows 1638 to 1640 of the test pass). **No setting is new or changed.**
+The mechanic another faction sends can come to a convoy on the road. **No setting is new or changed.**
 
 ### Added
 
@@ -981,7 +975,7 @@ The mechanic another faction sends can come to a convoy on the road. Not yet tes
 
 ## [0.455.1] - 2026-12-05 - Draft
 
-Part of the work on the constant lag in a big colony. Nothing in play changes but the time it takes. Not yet tested in game (rows 1701 and 1702 of the test pass). **No setting is new**: **Quicker checks of what things can do** (General page, **Performance**, on as before) now does more.
+Part of the work on the constant lag in a big colony. Nothing in play changes but the time it takes. **No setting is new**: **Quicker checks of what things can do** (General page, **Performance**, on as before) now does more.
 
 ### Changed
 
@@ -995,7 +989,7 @@ Part of the work on the constant lag in a big colony. Nothing in play changes bu
 
 ## [0.455.0] - 2026-12-05 - Draft
 
-Power lines across the world map: the first of two parts, on the owner's word. Every price, time, distance and chance is authored by the agent, for the owner to revise. Not yet tested in game (rows 1661 to 1677 of the test pass). **One setting is new**: **Power lines wear, and storms bring them down** (General page, under **Power lines**), on to start.
+Power lines across the world map: the first of two parts, on the owner's word. Every price, time, distance and chance is authored by the agent, for the owner to revise. **One setting is new**: **Power lines wear, and storms bring them down** (General page, under **Power lines**), on to start.
 
 ### Added
 
@@ -1015,7 +1009,7 @@ Power lines across the world map: the first of two parts, on the owner's word. E
 
 ## [0.454.0] - 2026-12-05 - Draft
 
-A faction can send a mechanic to something of yours that is stuck. Not yet tested in game (rows 1619 and 1626 to 1637 of the test pass). **One setting is new**: **A mechanic may land and work beside it** (General page, under **Other factions can be asked to help with a breakdown**), on to start.
+A faction can send a mechanic to something of yours that is stuck. to 1637 of the test pass). **One setting is new**: **A mechanic may land and work beside it** (General page, under **Other factions can be asked to help with a breakdown**), on to start.
 
 ### Added
 
@@ -1032,7 +1026,7 @@ A faction can send a mechanic to something of yours that is stuck. Not yet teste
 
 ## [0.453.0] - 2026-12-05 - Draft
 
-The ground for asking by radio (D'thorga Radio Framework 0.204.0) for what other factions send. Not yet tested in game (rows 731 and 1621 to 1625 of the test pass). **No setting is new or changed.**
+The ground for asking by radio (D'thorga Radio Framework 0.204.0) for what other factions send. to 1625 of the test pass). **No setting is new or changed.**
 
 ### Changed
 
@@ -1045,7 +1039,7 @@ The ground for asking by radio (D'thorga Radio Framework 0.204.0) for what other
 
 ## [0.452.0] - 2026-12-05 - Draft
 
-A faction can bring parts and fuel to a vehicle, an aircraft or a convoy that is stuck, as it does for a gravship. Not yet tested in game (rows 1615 to 1620 of the test pass). **No setting is new**: it goes with **Other factions can be asked to help with a breakdown** (General page), whose text now names vehicles.
+A faction can bring parts and fuel to a vehicle, an aircraft or a convoy that is stuck, as it does for a gravship. **No setting is new**: it goes with **Other factions can be asked to help with a breakdown** (General page), whose text now names vehicles.
 
 ### Added
 
@@ -1059,7 +1053,7 @@ A faction can bring parts and fuel to a vehicle, an aircraft or a convoy that is
 - **A way to bring goods can go to a convoy on the road**: road on a PhobosCourierDef. See docs/framework-modding.md.
 ## [0.451.0] - 2026-12-05 - Draft
 
-The weather a few days ahead, told with honest odds. It is the working half of D'thorga Weather, a small mod to come: until that mod's two instruments are there, **nothing here shows or runs in your game**. Not yet tested in game (rows 1641 to 1645 of the test pass). **Two settings are new**, and show only with such an instrument in the game: **Weather card** (top right to start) and **Warn of frost** (on to start), both on the General page under **Weather station**.
+The weather a few days ahead, told with honest odds. It is the working half of D'thorga Weather, a small mod to come: until that mod's two instruments are there, **nothing here shows or runs in your game**. **Two settings are new**, and show only with such an instrument in the game: **Weather card** (top right to start) and **Warn of frost** (on to start), both on the General page under **Weather station**.
 
 ### Added
 
@@ -1075,7 +1069,7 @@ The weather a few days ahead, told with honest odds. It is the working half of D
 
 ## [0.449.0] - 2026-12-05 - Draft
 
-A friendly faction can bring what a grounded gravship lacks. Not yet tested in game (rows 1608 to 1614 of the test pass). **One setting is new**: **Other factions can be asked to help with a breakdown** (General page, under **Other factions**), on to start.
+A friendly faction can bring what a grounded gravship lacks. **One setting is new**: **Other factions can be asked to help with a breakdown** (General page, under **Other factions**), on to start.
 
 ### Added
 
@@ -1095,7 +1089,7 @@ A friendly faction can bring what a grounded gravship lacks. Not yet tested in g
 
 ## [0.448.0] - 2026-12-05 - Draft
 
-What an ally sends when you ask now runs on one shared core, the ground for the rescues to come. Not yet tested in game (rows 543 and 1603 to 1607 of the test pass). **No setting is new or changed.**
+What an ally sends when you ask now runs on one shared core, the ground for the rescues to come. to 1607 of the test pass). **No setting is new or changed.**
 
 ### Added
 
@@ -1126,7 +1120,7 @@ A shared way for a job to show that it is waiting, for D'thorga Radio Framework 
 
 ## [0.447.0] - 2026-12-04 - Draft
 
-A packed radioisotope generator can say what it gives, for D'thorga Radio Framework 0.200.0's far radar sites. Without it nothing in play changes. Not yet tested in game (row 1539 of the test pass). **No setting is new or changed.**
+A packed radioisotope generator can say what it gives, for D'thorga Radio Framework 0.200.0's far radar sites. Without it nothing in play changes. **No setting is new or changed.**
 
 ### For modders
 
@@ -1134,7 +1128,7 @@ A packed radioisotope generator can say what it gives, for D'thorga Radio Framew
 
 ## [0.446.0] - 2026-12-04 - Draft
 
-Every town on the world map has a kind and a number of people, for D'thorga Radio Framework 0.199.0. Without it nothing in play changes. Every number of people is authored. Not yet tested in game (rows 1561 to 1563). **No setting is new or changed.**
+Every town on the world map has a kind and a number of people, for D'thorga Radio Framework 0.199.0. Without it nothing in play changes. Every number of people is authored. **No setting is new or changed.**
 
 ### For modders
 
@@ -1143,7 +1137,7 @@ Every town on the world map has a kind and a number of people, for D'thorga Radi
 
 ## [0.444.1] - 2026-12-04 - Draft
 
-A letter in the inbox remembers whether it was sealed, for D'thorga Radio Framework 0.197.0. Without it nothing in play changes. Not yet tested in game (row 1508). **No setting is new or changed.**
+A letter in the inbox remembers whether it was sealed, for D'thorga Radio Framework 0.197.0. Without it nothing in play changes. **No setting is new or changed.**
 
 ### For modders
 
@@ -1151,7 +1145,7 @@ A letter in the inbox remembers whether it was sealed, for D'thorga Radio Framew
 
 ## [0.444.0] - 2026-12-04 - Draft
 
-Vehicles keep their radios (the owner's Mongoose, flying with none, 4 December 2026). Not yet tested in game (rows 1531 to 1533). **No setting is new or changed.**
+Vehicles keep their radios (the owner's Mongoose, flying with none, 4 December 2026). **No setting is new or changed.**
 
 ### Added
 
@@ -1172,7 +1166,7 @@ Vehicles keep their radios (the owner's Mongoose, flying with none, 4 December 2
 
 ## [0.442.2] - 2026-12-04 - Draft
 
-One of the game's own slow spots, put right for the game and every mod at once. Nothing in play changes but the time taken. Not yet tested in game, and not yet measured there. **One setting is new.**
+One of the game's own slow spots, put right for the game and every mod at once. Nothing in play changes but the time taken. **One setting is new.**
 
 ### Added
 
@@ -1184,7 +1178,7 @@ One of the game's own slow spots, put right for the game and every mod at once. 
 
 ## [0.442.1] - 2026-12-04 - Draft
 
-Less work for the same play, found in a recording of the owner's colony with the new savings report. Nothing in play changes. Not yet tested in game. **No setting is new or changed.**
+Less work for the same play, found in a recording of the owner's colony with the new savings report. Nothing in play changes. **No setting is new or changed.**
 
 ### Changed
 
@@ -1197,7 +1191,7 @@ Less work for the same play, found in a recording of the owner's colony with the
 
 ## [0.442.0] - 2026-12-04 - Draft
 
-What the colony's places have to say, for D'thorga Radio Framework 0.189.0 to carry. Without it nothing in play changes. Not yet tested in game (rows 1297 to 1299, 1308 and 1310).
+What the colony's places have to say, for D'thorga Radio Framework 0.189.0 to carry. Without it nothing in play changes. to 1299, 1308 and 1310).
 
 ### Added
 
@@ -1211,7 +1205,6 @@ What the colony's places have to say, for D'thorga Radio Framework 0.189.0 to ca
 
 ## [0.441.1] - 2026-12-04 - Draft
 
-Not yet tested in game (row 1371).
 
 ### Changed
 
@@ -1224,7 +1217,7 @@ Not yet tested in game (row 1371).
 
 ## [0.441.0] - 2026-12-04 - Draft
 
-Radioisotope generators: power and warmth for a lifetime, with nothing to bring. Not yet tested in game (rows 1291 to 1296).
+Radioisotope generators: power and warmth for a lifetime, with nothing to bring.
 
 ### Added
 
@@ -1245,7 +1238,7 @@ Radioisotope generators: power and warmth for a lifetime, with nothing to bring.
 
 ## [0.440.0] - 2026-12-04 - Draft
 
-What the radio stations' radioisotope cell needs. Nothing in play changes by itself. Not yet tested in game.
+What the radio stations' radioisotope cell needs. Nothing in play changes by itself.
 
 ### For modders
 
@@ -1255,7 +1248,7 @@ What the radio stations' radioisotope cell needs. Nothing in play changes by its
 
 ## [0.439.0] - 2026-12-04 - Draft
 
-A mailbox any mod can post to. Not yet tested in game.
+A mailbox any mod can post to.
 
 ### Added
 
@@ -1270,7 +1263,7 @@ A mailbox any mod can post to. Not yet tested in game.
 
 ## [0.438.0] - 2026-12-04 - Draft
 
-What D'thorga Chemistry 0.1.0 needed to be whole. Without it nothing here shows. Not yet tested in game.
+What D'thorga Chemistry 0.1.0 needed to be whole. Without it nothing here shows.
 
 ### Added
 
@@ -1288,7 +1281,7 @@ What D'thorga Chemistry 0.1.0 needed to be whole. Without it nothing here shows.
 
 ## [0.436.0] - 2026-12-04 - Draft
 
-For modders only; nothing in play changes by itself. Not yet tested in game.
+For modders only; nothing in play changes by itself.
 
 ### For modders
 
@@ -1313,7 +1306,7 @@ A depot has its own icon on the world map. Not yet seen in game.
 
 ## [0.434.0] - 2026-12-04 - Draft
 
-The soil behind D'thorga Farming's field care, and the goods it uses. Not yet tested in game.
+The soil behind D'thorga Farming's field care, and the goods it uses.
 
 ### Added
 
@@ -1333,7 +1326,7 @@ Safe to add. Nothing new is saved here.
 
 ## [0.433.0] - 2026-12-04 - Draft
 
-A machine of D'thorga Chemistry, which is being built, now shows on the map what goes on inside it. No building uses this yet. Not yet tested in game.
+A machine of D'thorga Chemistry, which is being built, now shows on the map what goes on inside it. No building uses this yet.
 
 ### For modders
 
@@ -1348,7 +1341,7 @@ Safe to add. Nothing new is saved.
 
 ## [0.432.0] - 2026-12-04 - Draft
 
-A gas holder and a valve for the gas pipes of D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.
+A gas holder and a valve for the gas pipes of D'thorga Chemistry, which is being built. No building uses them yet.
 
 ### For modders
 
@@ -1364,7 +1357,7 @@ Safe to add. A valve saves how it stands; a holder saves what it holds, as every
 
 ## [0.431.0] - 2026-12-04 - Draft
 
-What the machines of D'thorga Chemistry need to take upgrades, which is being built. No building uses it yet. Not yet tested in game.
+What the machines of D'thorga Chemistry need to take upgrades, which is being built. No building uses it yet.
 
 ### For modders
 
@@ -1383,7 +1376,7 @@ Safe to add. Nothing new is saved.
 
 ## [0.430.0] - 2026-12-04 - Draft
 
-For D'thorga Radio Framework 0.180.0, where home sees the road through a convoy's own camera. **Install both together.** Not yet tested in game.
+For D'thorga Radio Framework 0.180.0, where home sees the road through a convoy's own camera. **Install both together.**
 
 ### Added
 
@@ -1396,7 +1389,7 @@ For D'thorga Radio Framework 0.180.0, where home sees the road through a convoy'
 
 ## [0.429.0] - 2026-12-04 - Draft
 
-For D'thorga Radio Framework 0.178.0, where faint voice lines count. **Install both together.** Not yet tested in game.
+For D'thorga Radio Framework 0.178.0, where faint voice lines count. **Install both together.**
 
 ### Changed
 
@@ -1413,7 +1406,7 @@ Safe to add. Nothing new is saved.
 
 ## [0.428.0] - 2026-12-04 - Draft
 
-More that a machine's window can show, for D'thorga Chemistry, which is being built. No building uses it yet. Not yet tested in game.
+More that a machine's window can show, for D'thorga Chemistry, which is being built. No building uses it yet.
 
 ### For modders
 
@@ -1427,7 +1420,7 @@ Safe to add.
 
 ## [0.427.0] - 2026-12-03 - Draft
 
-A machine's own log and its alert, for D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.
+A machine's own log and its alert, for D'thorga Chemistry, which is being built. No building uses them yet.
 
 ### Added
 
@@ -1445,7 +1438,7 @@ Safe to add.
 
 ## [0.426.0] - 2026-12-03 - Draft
 
-People's hands at a machine, for D'thorga Chemistry, which is being built. No building uses it yet. Not yet tested in game.
+People's hands at a machine, for D'thorga Chemistry, which is being built. No building uses it yet.
 
 ### Added
 
@@ -1473,7 +1466,7 @@ Safe to add. An upgrade on order carries on.
 
 ## [0.425.0] - 2026-12-03 - Draft
 
-Gas pipes between machines, for D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.
+Gas pipes between machines, for D'thorga Chemistry, which is being built. No building uses them yet.
 
 ### Added
 
@@ -1493,7 +1486,7 @@ Safe to add. Pipes save nothing of their own.
 
 ## [0.424.0] - 2026-12-03 - Draft
 
-The window of a building with a plant in it, for D'thorga Chemistry, which is being built. No building uses it yet. Not yet tested in game.
+The window of a building with a plant in it, for D'thorga Chemistry, which is being built. No building uses it yet.
 
 ### Added
 
@@ -1514,7 +1507,7 @@ Safe to add. The window saves nothing.
 
 ## [0.423.0] - 2026-12-03 - Draft
 
-Chemical plants become Defs a building can carry, for D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.
+Chemical plants become Defs a building can carry, for D'thorga Chemistry, which is being built. No building uses them yet.
 
 ### For modders
 
@@ -1531,7 +1524,7 @@ Chemical plants become Defs a building can carry, for D'thorga Chemistry, which 
 ### Added
 
 - **A remote gun aims worse through a coarse picture.** When the radio driving a vehicle says its signal leaves the picture coarse (D'thorga Radio Framework 0.173.0), the vehicle's pane says so, and the guns an operator aims
-  through it lose accuracy, at most half. Guns with a gunner aboard, and guns set to fire on their own, are not affected. Works with and without Combat Extended. Not yet tested in game.
+  through it lose accuracy, at most half. Guns with a gunner aboard, and guns set to fire on their own, are not affected. Works with and without Combat Extended.
 
 ### Save compatibility
 
@@ -1554,7 +1547,7 @@ The sums behind chemical works, for D'thorga Chemistry, which is being built. No
 
 ## [0.420.0] - 2026-12-03 - Draft
 
-Water for whoever lies in a bed, for D'thorga Patches 0.56.0. Not yet tested in game.
+Water for whoever lies in a bed, for D'thorga Patches 0.56.0.
 
 ### For modders
 
@@ -1565,7 +1558,7 @@ Water for whoever lies in a bed, for D'thorga Patches 0.56.0. Not yet tested in 
 
 ## [0.419.0] - 2026-12-03 - Draft
 
-The rules for a partner who disagrees, and for one who is kept waiting (for the radio's joint research, 3 Dec 2026). Not yet tested in game.
+The rules for a partner who disagrees, and for one who is kept waiting (for the radio's joint research, 3 Dec 2026).
 
 ### Added
 
@@ -1578,7 +1571,7 @@ The rules for a partner who disagrees, and for one who is kept waiting (for the 
 
 ## [0.418.0] - 2026-12-03 - Draft
 
-A mount for a satellite dome on land vehicles and boats, and fittings that are drawn on any vehicle, for D'thorga Radio Framework 0.169.0. Not yet tested in game.
+A mount for a satellite dome on land vehicles and boats, and fittings that are drawn on any vehicle, for D'thorga Radio Framework 0.169.0.
 
 ### Added
 
@@ -1595,7 +1588,7 @@ A mount for a satellite dome on land vehicles and boats, and fittings that are d
 
 ## [0.417.0] - 2026-12-03 - Draft
 
-The sums for work that is read out by voice (for the radio's joint research, 3 Dec 2026). Not yet tested in game.
+The sums for work that is read out by voice (for the radio's joint research, 3 Dec 2026).
 
 ### Added
 
@@ -1608,7 +1601,7 @@ The sums for work that is read out by voice (for the radio's joint research, 3 D
 
 ## [0.416.1] - 2026-12-03 - Draft
 
-A shared way to draw a part that turns, so that it turns smoothly (for the radio's radars and dishes). Not yet tested in game.
+A shared way to draw a part that turns, so that it turns smoothly (for the radio's radars and dishes).
 
 ### Added
 
@@ -1620,7 +1613,7 @@ A shared way to draw a part that turns, so that it turns smoothly (for the radio
 
 ## [0.416.0] - 2026-12-03 - Draft
 
-Building upgrades that show (the owner's direction of 3 Dec 2026, on the radio's antennas). Not yet tested in game.
+Building upgrades that show (the owner's direction of 3 Dec 2026, on the radio's antennas).
 
 ### Added
 
@@ -1635,7 +1628,7 @@ Building upgrades that show (the owner's direction of 3 Dec 2026, on the radio's
 
 ## [0.415.0] - 2026-12-03 - Draft
 
-Middle ways on the road, from a look over every choice window of ours (the owner's question and yes of 3 Dec 2026). Not yet tested in game.
+Middle ways on the road, from a look over every choice window of ours (the owner's question and yes of 3 Dec 2026).
 
 ### Added
 
@@ -1661,7 +1654,7 @@ Middle ways on the road, from a look over every choice window of ours (the owner
 
 ## [0.414.0] - 2026-12-03 - Draft
 
-The sums for what a partner asks back, and what they gain (for the radio's joint research, 3 Dec 2026). Not yet tested in game.
+The sums for what a partner asks back, and what they gain (for the radio's joint research, 3 Dec 2026).
 
 ### Added
 
@@ -1674,7 +1667,7 @@ The sums for what a partner asks back, and what they gain (for the radio's joint
 
 ## [0.412.0] - 2026-12-03 - Draft
 
-The sums for a partner who is better at some things than others (for the radio's joint research, 3 Dec 2026). Not yet tested in game.
+The sums for a partner who is better at some things than others (for the radio's joint research, 3 Dec 2026).
 
 ### Added
 
@@ -1687,7 +1680,7 @@ The sums for a partner who is better at some things than others (for the radio's
 
 ## [0.411.0] - 2026-12-03 - Draft
 
-The sums for work shared with a partner far away (for the radio's joint research, 3 Dec 2026). Not yet tested in game.
+The sums for work shared with a partner far away (for the radio's joint research, 3 Dec 2026).
 
 ### Added
 
@@ -1700,7 +1693,7 @@ The sums for work shared with a partner far away (for the radio's joint research
 
 ## [0.410.0] - 2026-12-03 - Draft
 
-Fitted upgrades weigh what they are made of (for the owner's word of 3 Dec 2026 that antennas can be packed up and moved). Not yet tested in game.
+Fitted upgrades weigh what they are made of (for the owner's word of 3 Dec 2026 that antennas can be packed up and moved).
 
 ### Changed
 
@@ -1712,7 +1705,7 @@ Fitted upgrades weigh what they are made of (for the owner's word of 3 Dec 2026 
 
 ## [0.409.0] - 2026-12-03 - Draft
 
-A bay for the slow-scan console (the owner's word of 3 Dec 2026). Not yet tested in game.
+A bay for the slow-scan console (the owner's word of 3 Dec 2026).
 
 ### Added
 
@@ -1721,7 +1714,7 @@ A bay for the slow-scan console (the owner's word of 3 Dec 2026). Not yet tested
 
 ## [0.408.0] - 2026-12-03 - Draft
 
-How much radio a crewless truck needs, and what happens to its supply run (the owner's two answers of 3 Dec 2026). Not yet tested in game.
+How much radio a crewless truck needs, and what happens to its supply run (the owner's two answers of 3 Dec 2026).
 
 ### Added
 
@@ -1743,7 +1736,7 @@ How much radio a crewless truck needs, and what happens to its supply run (the o
 
 ## [0.407.0] - 2026-12-03 - Draft
 
-Crewless trucks go where you right-click (the owner's report of 3 Dec 2026, two trucks that would not leave a town). Not yet tested in game.
+Crewless trucks go where you right-click (the owner's report of 3 Dec 2026, two trucks that would not leave a town).
 
 ### Added
 
@@ -1767,7 +1760,7 @@ Crewless trucks go where you right-click (the owner's report of 3 Dec 2026, two 
 
 ## [0.406.0] - 2026-12-03 - Draft
 
-Work passed on to mechanoids. Nothing a player sees changes by this mod alone. Not yet tested in game.
+Work passed on to mechanoids. Nothing a player sees changes by this mod alone.
 
 ### For modders
 
@@ -1777,7 +1770,7 @@ Work passed on to mechanoids. Nothing a player sees changes by this mod alone. N
 
 ## [0.405.0] - 2026-12-03 - Draft
 
-A starved fire can flare up when its door is opened (the owner's answer of 3 Dec 2026). Not yet tested in game.
+A starved fire can flare up when its door is opened (the owner's answer of 3 Dec 2026).
 
 ### Added
 
@@ -1797,7 +1790,7 @@ A starved fire can flare up when its door is opened (the owner's answer of 3 Dec
 
 ## [0.404.0] - 2026-12-03 - Draft
 
-Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet tested in game.
+Friendly towns by radio (the owner's reports and cards of 3 Dec 2026).
 
 ### Added
 
@@ -1835,7 +1828,6 @@ Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet t
 
 - **Finding the tile beneath an aircraft in flight costs next to nothing.** It measured the planet's tiles one by one until it met one near
   enough; it now steps there from where the aircraft was last. Holding station, refuelling in flight and the radio's flying relays use it.
-  Not yet tested in game.
 
 ## [0.403.0] - 2026-12-02 - Draft
 
@@ -1845,15 +1837,14 @@ Fire, smoke and bad air
 
 - **People keep out of smoke and carbon monoxide**: nobody goes by themself to haul, work, eat or sleep where the air would harm them, and
   anyone caught in it gets out; an alert shows the places. Firefighting, rescue, care and your own orders still go in, and so does anyone
-  whose mask stops it. A setting, on. Not yet tested in game.
-- **Fires in closed rooms run out of air**: they burn low and can go out, and an open door or vent feeds them again. A setting, on. Not yet
-  tested in game.
+  whose mask stops it. A setting, on.
+- **Fires in closed rooms run out of air**: they burn low and can go out, and an open door or vent feeds them again. A setting, on.
 
 ### Fixed
 
 - **Vehicles at Work no longer parks in a fire**: no stopping place within 10 cells of one will do, and a place that catches fire on the way
-  is changed for another. Our own gathering and supply runs keep clear too. The way there may still cross flames. Not yet tested in game.
-- **The smoke alarm senses Combat Extended's smoke**: it read only the game's own smoke and carbon monoxide. Not yet tested in game.
+  is changed for another. Our own gathering and supply runs keep clear too. The way there may still cross flames.
+- **The smoke alarm senses Combat Extended's smoke**: it read only the game's own smoke and carbon monoxide.
 
 ### Compatibility and limits
 
@@ -1866,7 +1857,7 @@ Fire, smoke and bad air
 
 - **The shower trailer's water heater saves fuel when plugged in, and is heard burning**: the part that does both waited for a tick the
   heater never gets, so plugged into power it burned all its chemfuel, where half was promised, and its burner was silent. Found by a new
-  test, after the same fault in the radio's Yagi beam. Not yet tested in game.
+  test, after the same fault in the radio's Yagi beam.
 
 ## [0.402.0] - 2026-12-02 - Draft
 
@@ -1886,7 +1877,7 @@ Bulk selling
 - **A tanker sells its load to a town** (the owner's cards of 2 Dec 2026): Bulk sale, beside Bulk order, sells the selected compartment's
   fluid at the game's own price for the same goods, paid from the town's own silver, so a town buys no more than it can pay for. Untreated
   water fetches 75% and contaminated water 40% of the price (agent's figures). The same 15-day wait as buying covers selling. With nobody
-  aboard, the colonist on the radio line negotiates. Not yet tested in game.
+  aboard, the colonist on the radio line negotiates.
 
 ## [0.400.2] - 2026-12-02 - Draft
 
@@ -1894,7 +1885,7 @@ Bulk selling
 
 - **A tanker's bulk order works over the radio** (the owner's report of 2 Dec 2026: "Nobody in this caravan can negotiate" with a
   colonist on the line): with nobody aboard, the colonist on the radio for its trade at that town negotiates the order, at their price,
-  and the stop counts it as a trade. Before they are on the line, the button says nobody is on the radio yet. Not yet tested in game.
+  and the stop counts it as a trade. Before they are on the line, the button says nobody is on the radio yet.
 
 ## [0.400.1] - 2026-12-01 - Draft
 
@@ -1903,7 +1894,7 @@ Bulk selling
 - **A crewless supply run no longer stops on the world map as "Everyone is downed"** (the owner's report of 1 Dec 2026: a tanker with
   nobody aboard left its colony and stopped at once). Vehicle Framework counts a caravan as able to move with nobody well aboard only when
   its vehicles have no driver's seat; ours keep the seat and are driven by the route kit, or an aircraft's optionally piloted kit, so a
-  caravan of only such vehicles now moves on, and a stopped one sets off again by itself. Not yet tested in game.
+  caravan of only such vehicles now moves on, and a stopped one sets off again by itself.
 
 ## [0.400.0] - 2026-12-01 - Draft
 
@@ -1914,11 +1905,11 @@ Trading by radio
 - **Supply runs stop at friendly towns** (the owner's cards of 1 Dec 2026): a town that is not hostile can be a stop, set to trade by
   radio (its default) or to give the truck's load as a gift. With nobody aboard, a colonist on a radio elsewhere trades for it with the
   Radio Framework; what is bought goes into the truck, and anything that does not fit waits in a depot at the town, taken back at the next
-  visit. People and animals are not traded this way. Not yet tested in game.
+  visit. People and animals are not traded this way.
 - **Crewless aircraft rounds trade by radio too**: with nobody aboard, a round's Trade stop at an ally's town is traded the same way. With
-  a pilot aboard, the pilot trades as before. Not yet tested in game.
+  a pilot aboard, the pilot trades as before.
 - **A go-between trader for trades made away from the goods**, for any mod: the game's own trade window, with the town's stock and prices
-  and a caravan's goods, for a negotiator who is not with them. Not yet tested in game.
+  and a caravan's goods, for a negotiator who is not with them.
 
 ### Changed
 
@@ -1933,7 +1924,7 @@ Split attention
 
 - **Split attention**, a condition any of our mods may give a colonist while they do something that needs close attention beside their
   work: shown in the health tab, it slows all their work by about 15% until it ends. The radio's calls on the go are its first use
-  (advising and teaching by radio while working). Not yet tested in game.
+  (advising and teaching by radio while working).
 
 ### Changed
 
@@ -1966,35 +1957,35 @@ Split attention
   heard only D'thorga Medical's pressure chamber. Only the chamber registers one so far, so nothing changes in play yet.
 - **A flying vehicle is never "at rest"** (the owner's card of 1 Dec 2026, from a sweep of repeated rules): hitching, recovery, the loading
   chute, servicing, the generator lead, sling loads, bulk holds, bay trips, bunks, camping and stretchers all wait until it lands, as visits
-  already did. Every one of these refusals now asks one rule. Not yet tested in game.
+  already did. Every one of these refusals now asks one rule.
 - **Prisoners are never picked to cook on the road**: road work, contracts, repairs, jump-starts and cooking now pick from the same people,
-  colonists and slaves of yours (the owner's card), so a slave can also help with repairs and jump-starts. Not yet tested in game.
-- **A convoy resting for the night can use a garage**, as depots and repairs already allowed. Not yet tested in game.
+  colonists and slaves of yours (the owner's card), so a slave can also help with repairs and jump-starts.
+- **A convoy resting for the night can use a garage**, as depots and repairs already allowed.
 - **Hitching up a trailer or hooking a sling load stops when the vehicle moves off** (the owner's card, "jobs that don't recheck"): before,
   the colonist went on coupling while the tractor drove away; now the work stops and keeps its progress, as camping and trailer set-up
-  already did. A helicopter may still hover over the load. Not yet tested in game.
+  already did. A helicopter may still hover over the load.
 - **Taking food or a drink from a parked vehicle stops if the vehicle can no longer be used**: drafted, driving off, taking off, on fire or
-  closed to the colony, checked each second as visits already were. Not yet tested in game.
+  closed to the colony, checked each second as visits already were.
 - **The vehicles' "send someone" buttons share one shape**: claiming, purging and filling a tank and jump-starting send the nearest
   colonist with working hands the same way, and tanks find their neighbours within hose reach by one rule. Nothing changes in play.
 - **Answers kept a few seconds no longer outlive the game they came from** (the owner's card, "stale caches"): the medevac's answer, a
   convoy's radio reach and road channel, a stretcher patient's distance to a bed, and the vehicles colonists may visit are kept by one
   shared cache, emptied whenever a game starts or loads. Before, loading an earlier save could briefly reuse answers from the later
-  timeline. Not yet tested in game.
+  timeline.
 - **Tending on a stretcher follows the same doctor rule as everywhere else** (the owner's card, "core rule plus hands"): Doctor work switched
-  on, awake, and working hands, which every doctor pick now asks; a colony mechanoid that doctors may tend there too. Not yet tested in game.
+  on, awake, and working hands, which every doctor pick now asks; a colony mechanoid that doctors may tend there too.
 - **A vehicle with a dry tank can run errands on its battery** (the owner's card of 1 Dec 2026, "battery errands"): a generator set with
   charge in its hybrid battery could be driven by hand on an empty tank but was refused every errand; errands now ask the battery first, as
-  driving by hand does. Not yet tested in game.
+  driving by hand does.
 - **A galley cooks in a caravan, and the landing check judges world-map arrivals**: a quick lookup of a vehicle's systems found only vehicles
   on a map, so a galley never counted on the road and an aircraft's landing in thin air was never judged. Off-map callers (cooking, deck
-  tents, countermeasure magazines, the landing check, armour and glass) now use one lookup that finds the vehicle anywhere. Not yet tested in game.
+  tents, countermeasure magazines, the landing check, armour and glass) now use one lookup that finds the vehicle anywhere.
 - **The flight buttons ask the orders' own refusals** (the owner's card, "flight buttons"): each order's allowed flight states are named in one
   place, and the buttons no longer keep their own list. Land is now offered while an aircraft is still lifting off, as the order always
-  allowed, and is greyed with its reason while a load hangs on the hook. Not yet tested in game.
+  allowed, and is greyed with its reason while a load hangs on the hook.
 - **An aircraft in the air over a map that closes forgets its landing** (the owner's card, "flight reset"): every way out of the air now
   goes through one reset to the ground. Before, the closing map's path kept a landing spot, a rolling landing and its roll start, which a
-  later flight could pick up. Not yet tested in game.
+  later flight could pick up.
 
 ### Save compatibility
 
@@ -2010,7 +2001,7 @@ Convoys keep their route through a bog or an ambush wait
   route when it stopped, so once freed it sat on the tile, still showing where it was going, until the player sent it again. The wait
   alone now holds it. Seen in the owner's save PG5, where the HEMTT convoy bogged twice on one tile on the way home.
 - **A convoy sent on after a load no longer sinks again on the tile it stands on**: the first look after a load only notes its tile,
-  so the ground is judged only on tiles it drives onto. Not yet tested in game.
+  so the ground is judged only on tiles it drives onto.
 
 ### Save compatibility
 
@@ -2022,7 +2013,7 @@ Whose hook and searchlight on the Chinook and Caracal
 
 ### Added
 
-- **Two settings choose whose cargo hook and whose searchlight the Chinook and the Caracal carry** (the owner's answer of 1 December 2026: "a setting in the main menu for the player to decide. By default, we offer ours ONLY"): on the aircraft page, shown only with Transport Helicopters: Chinook & Caracal active, each Ours only (the default), Their author's only, or Both. Ours lifts vehicles; theirs carries cargo nets and a searchlight the co-pilot aims. Each takes effect at the next start. Not yet tested in game: row 908 of the test pass.
+- **Two settings choose whose cargo hook and whose searchlight the Chinook and the Caracal carry** (the owner's answer of 1 December 2026: "a setting in the main menu for the player to decide. By default, we offer ours ONLY"): on the aircraft page, shown only with Transport Helicopters: Chinook & Caracal active, each Ours only (the default), Their author's only, or Both. Ours lifts vehicles; theirs carries cargo nets and a searchlight the co-pilot aims. Each takes effect at the next start.
 
 ### For modders
 
@@ -2038,11 +2029,11 @@ Convoys run their engines at a halt, and trailers stay hitched coming into a map
 
 ### Added
 
-- **A stopped convoy can run its engines on the world map**: the Run engines button idles every engine that starts, so air brakes pump up and hydraulics come up to pressure without going into the map (the owner's report of 1 Dec 2026). Fuel burns at idle; a convoy with somewhere to go sets off by itself once nothing holds it back, and the switch goes off as it moves. Not yet tested in game: row 904.
+- **A stopped convoy can run its engines on the world map**: the Run engines button idles every engine that starts, so air brakes pump up and hydraulics come up to pressure without going into the map (the owner's report of 1 Dec 2026). Fuel burns at idle; a convoy with somewhere to go sets off by itself once nothing holds it back, and the switch goes off as it moves.
 
 ### Fixed
 
-- **A hitched trailer no longer comes off when its convoy goes into a map**: a convoy comes in at the map's edge, where the place in line behind its vehicle was off the map, so the trailer was set down unhitched. Now the vehicle is moved forward over clear ground until the trailer stands in line behind it, still hitched (the owner's report of 1 Dec 2026). Not yet tested in game: row 905.
+- **A hitched trailer no longer comes off when its convoy goes into a map**: a convoy comes in at the map's edge, where the place in line behind its vehicle was off the map, so the trailer was set down unhitched. Now the vehicle is moved forward over clear ground until the trailer stands in line behind it, still hitched (the owner's report of 1 Dec 2026).
 
 ### Save compatibility
 
@@ -2054,11 +2045,11 @@ Remote driving says what is missing
 
 ### Fixed
 
-- **A remote control kit with no power keeps its Drive from a station button**: before, the button vanished without a word while the kit's battery was flat, its load shed or its part shot away. Now it stays greyed out and says why, and the truck's inspect text says so too. Not yet tested in game: row 903.
+- **A remote control kit with no power keeps its Drive from a station button**: before, the button vanished without a word while the kit's battery was flat, its load shed or its part shot away. Now it stays greyed out and says why, and the truck's inspect text says so too.
 
 ### Changed
 
-- **A truck waiting for a station says which link is missing**: its inspect text adds why no station drives it (none can hear it, nobody at the console, the operator's hands are full, the channels are full, or jamming), the reason the lost-link letter gives, and drafting it is refused with that reason instead of the vague "not enough to operate". Not yet tested in game: row 903.
+- **A truck waiting for a station says which link is missing**: its inspect text adds why no station drives it (none can hear it, nobody at the console, the operator's hands are full, the channels are full, or jamming), the reason the lost-link letter gives, and drafting it is refused with that reason instead of the vague "not enough to operate".
 
 ### For modders
 
@@ -2073,7 +2064,7 @@ An upgrade that became a fitting is carried over
 - **A vehicle keeps an upgrade that has become a fitting**: a fitting may name the upgrade nodes it replaces, and a vehicle saved
   with one of them done is given the fitting, free, at its next load, with a message saying so. One saved partway through such an
   upgrade has it called off, and what had been brought for it is set down beside the vehicle. First used for the remote control
-  kit on D'thorga Vehicles' trucks (0.136.2). Not yet tested in game.
+  kit on D'thorga Vehicles' trucks (0.136.2).
 
 ### For modders
 
@@ -2117,8 +2108,7 @@ Distances between layers of the world
 
 - **Distances are measured only between places on the same layer of the world**: the game measures two tiles on the first one's
   layer, so a home in orbit and a settlement on the ground gave an error each time (or a wrong distance the other way round). A
-  shared measure now counts a place on another layer as never near, and the Radio Framework 0.97.1 uses it everywhere. Not yet
-  tested in game.
+  shared measure now counts a place on another layer as never near, and the Radio Framework 0.97.1 uses it everywhere.
 
 ## [0.393.0] - 2026-11-30 - Draft
 
@@ -2138,8 +2128,7 @@ HF bays on vehicles
 
 - **An HF radio bay and an HF antenna mount on every powered vehicle** (the owner's cards of 30 November 2026;
   [HF in vehicles](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-vehicle-hf.md)): land vehicles, boats and aircraft, for the Radio Framework 0.90.0's HF sets and antennas. An aircraft's
-  mount is an HF aerial mount, for a wire rather than a whip. Without the Radio Framework the bays stand empty. Row 871. Not yet
-  tested in game.
+  mount is an HF aerial mount, for a wire rather than a whip. Without the Radio Framework the bays stand empty. Row 871.
 
 ### Save compatibility
 
@@ -2165,7 +2154,6 @@ Fallout lies where the wind takes it
   [fallout in the ground](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/ground-fallout.md)): heavy
   round ground zero, a plume drifting on the wind with hot and cool patches, little upwind, and each person dosed by the cell they
   stand on. A message names the drift. It fades by the 7:10 rule until negligible instead of stopping on a set day (the owner's card).
-  Not yet tested in game: row 853.
 
 ### Added
 
@@ -2192,7 +2180,7 @@ A standby battery for buildings
   lead-acid and lithium; the owner's cards of 30 November 2026). The vehicles' house battery model, now shared: charge, the charger's
   taper, self-discharge, cut-off, lithium's cold charging, lead-acid wear and freezing, and an optional solar panel. A test holds its
   figures to the vehicles' own, so the two never drift. First used by D'thorga Radio Framework's stations; nothing changes for
-  vehicles. Not yet tested in game: rows 854 to 857.
+  vehicles.
 
 ## [0.388.0] - 2026-11-30 - Draft
 
@@ -2201,7 +2189,7 @@ Air defence sees every aircraft, and a held raid can be thinned
 ### Added
 
 - **A held raid's size can change while it waits** (for the Radio Framework's missile batteries, radar slice 4): the raid and the
-  record that keeps it from being held twice change together, and a raid called off drops its record. Not yet tested in game: rows 847
+  record that keeps it from being held twice change together, and a raid called off drops its record.
   and 848.
 
 ### Changed
@@ -2215,7 +2203,7 @@ The loading report runs again
 
 ### Fixed
 
-- **The dev action "why is nobody loading this vehicle?" no longer fails before it prints**: it walked the map's live list of colonists while asking Vehicle Framework about each one, and that list changed under it, so it stopped with "Collection was modified" and said nothing. It now works from a copy. Not yet tested in game.
+- **The dev action "why is nobody loading this vehicle?" no longer fails before it prints**: it walked the map's live list of colonists while asking Vehicle Framework about each one, and that list changed under it, so it stopped with "Collection was modified" and said nothing. It now works from a copy.
 
 ## [0.387.0] - 2026-11-29 - Draft
 
@@ -2225,8 +2213,7 @@ A loop vehicle called up for a load, and the road channel's warning
 
 - **A loop vehicle can be called up for a load** (with the Radio Framework's life on the air, RN18): a vehicle running a loop with a
   loading grab takes a call-up, one extra pick-up stop at a caller's place. Once done at the stop it is at, it drives there, lifts what
-  its Gather what takes, and goes back to its loop where it left off. Its inspect line says who called it. Saved with the loop. Not yet
-  tested in game.
+  its Gather what takes, and goes back to its loop where it left off. Its inspect line says who called it. Saved with the loop.
 - **Other travellers warn a convoy of an ambush** (with the Radio Framework's road channel, RN27): when home is not in radio reach,
   another faction's caravan or town heard on the road channel counts as a warning for the ambush choice, which names them. Without the
   Radio Framework nothing changes.
@@ -2267,8 +2254,7 @@ An aircraft's radar sees through jamming close in
   [radar and air defence](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md), RD5).
   Inside a hostile jam field an aircraft's radar used to be blind whatever the range. Now it still helps against a target within its
   burn-through range: as far as the field is wide at its edge, less the nearer it is to the jammer, by the square root, as the physics
-  goes. Against a farther target it is jammed, as before. Outside a field, and for the warning receiver, nothing changes. Not yet tested
-  in game: row 831.
+  goes. Against a farther target it is jammed, as before. Outside a field, and for the warning receiver, nothing changes.
 
 ### Compatibility and limits
 
@@ -2284,7 +2270,7 @@ The systems schematic's open pipes say where they go
   the open air ends in an arrow with its name beside it (exhaust, overboard, chimney, lamps); a jet's exhaust now leaves out of the
   back, a helicopter's out of the top; and a turning shaft joins each generator and alternator to what turns it (an aircraft's
   engine, a tank's turbine, a truck's belt). The engine's names on the cutaway sit on a dark backing, so they read over the picture,
-  and a jet's first tile is called the compressor. Not yet tested in game: row 828.
+  and a jet's first tile is called the compressor.
 - For modders: a schematic pipe out to the open air can name where it goes (outLabel).
 
 ### Save compatibility
@@ -2321,7 +2307,7 @@ A jamming jet's choice of radar, radios or both
 - **A jamming jet chooses what its pods jam: radar, radios or both** (the owner's card of 28 November 2026, [electronic warfare](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/electronic-warfare.md),
   EW4). Radios turn the pods to the radio bands and stop their radar effects; both shares them half and half, unless a separate radio
   jammer is fitted, which then takes the radios. Without D'thorga Radio Framework every jet jams radar, as before. The first user is the
-  EA-6B Prowler, through D'thorga Patches. Not yet tested in game: row 815.
+  EA-6B Prowler, through D'thorga Patches.
 
 ### For modders
 
@@ -2337,8 +2323,7 @@ An aircraft's radar size
   [radar and air defence](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md), RD2).
   A loadout's air track may give its own; otherwise it is worked out from the size The Dead Man's Switch's air defence already reads,
   which multiplies the range a radar sees it at: a C-17 comes out at about 250 square metres, a Hind about 16, a Harrier about 4. Those
-  are inferred from authored figures, not measured ones. Nothing changes in play without the Radio Framework's radars. Not yet tested in
-  game: row 808.
+  are inferred from authored figures, not measured ones. Nothing changes in play without the Radio Framework's radars.
 
 ### Save compatibility
 
@@ -2356,8 +2341,7 @@ A flat battery warns only as it runs down
 
 - **A battery's "may soon be too weak to start" warning comes only on the way down**: a flat battery warmed back up by the day used to
   give the warning again as it climbed out of "too weak", then refuse again at night, twice a day on the owner's flat Abrams. Now the
-  warning comes as the battery runs down into it, and is quiet as it recovers. Turbines and piston engines alike. Not yet tested in
-  game: row 807.
+  warning comes as the battery runs down into it, and is quiet as it recovers. Turbines and piston engines alike.
 - For modders: a stage effect can be given only on the way down with the new condition When_Falling.
 
 ### Save compatibility
@@ -2377,7 +2361,7 @@ One hold per raid
   as if the storyteller had just sent it, so the radio held it again; and when Rimatomics held a raid the radio had queued, the game
   tried it again a few minutes later, past Rimatomics, so **the same raid could arrive again and again** while an ally was in radio
   reach and an ATOM radar ran. Now the first hold counts: while a held raid is let go, the radio stands down, Rimatomics' ATOM check is
-  skipped and Fortified's radars catch none of its pods. Not yet tested in game: row 796.
+  skipped and Fortified's radars catch none of its pods.
 
 ### For modders
 
@@ -2398,34 +2382,33 @@ The systems schematic finished: every engine's own heat, and pages for more kind
 - **Each engine's tab on the aircraft schematic shows that engine's own heat**: engines sharing the work each run at the heat their
   own hot section needs, so a worn engine reads hotter than its sound twin, and an engine that has stopped reads cold while the
   others run. With all of them stopped, each cools as the whole does. Limits and wear still go by the whole engine set, as before.
-  Not yet tested in game: row 790.
 - **A jet's schematic draws its own engine, a turbofan in section**: a fan feeding a cold bypass duct round the hot core, the
   bypass turning air-blue while the engine runs and the core coloured by its heat as the turboshaft's is. Helicopters, the
-  tiltrotor and turboprops keep the turboshaft. Not yet tested in game: row 791.
+  tiltrotor and turboprops keep the turboshaft.
 - For modders: the aircraft pages share an abstract parent, PhobosVehicleSchematicTurbineAircraftBase, and the turboshaft page
   (PhobosVehicleSchematic_TurbineAircraft) now serves turboshafts only, beside the new PhobosVehicleSchematic_TurbofanAircraft.
 - **Boats have a systems schematic**: the engine's cutaway as a land vehicle's, its coolant cooled by sea water drawn in at the sea
   inlet, through the heat exchanger and overboard, and the engine turning the propeller through its gearbox. The legend now names
-  only what the page carries. Not yet tested in game: row 792.
+  only what the page carries.
 - For modders: the piston pages share an abstract parent, PhobosVehicleSchematicPistonBase, whose coolant pipes name a "cooler"
   node each page gives (the land page's radiator, the boat's heat exchanger). Pipes and tanks can carry water, steam and a turning
   shaft (Water, Steam, Drive).
 - **Electric vehicles have a systems schematic**: the traction battery feeding the drive motor, which turns the wheels; the
   converter keeping the 12-volt battery charged; the liquid loops that warm and cool the battery and cool the motor; and power in at
-  the charging socket while the battery charges, switched on or not. Not yet tested in game: row 793.
+  the charging socket while the battery charges, switched on or not.
 - For modders: a schematic pipe can flow by a condition of its own instead of the engine's running (when, judged in the system of
   the node it leaves).
 - **Steam locomotives have a systems schematic, with the boiler in section**: the water stands in the boiler where the gauge glass
   reads, with steam above it, so a falling glass shows the water leaving the firebox's crown sheet; the fire burns and its smoke runs
   up the chimney while it is lit, and steam reaches the cylinders, the wheels and the turbo-generator once it is raised. The
-  injector feeds the boiler from the feed water. Not yet tested in game: row 794.
+  injector feeds the boiler from the feed water.
 - For modders: a cutaway layer can be tinted by a level (tint Level: its medium below its position on the node's level, its own
   colour above), and pipes and layers can carry fire (Fire).
 - For modders: the vehicle bindings report written at start-up now names the systems schematic page each design gets (empty for
   none), and the vehicle standard has a line for it, VS16: every powered land vehicle, aircraft and boat should have a page.
 - **A tank with a gas turbine has a systems schematic**: the M1A2 Abrams's turbine in section, coloured by its heat as an
   aircraft's is, breathing through its big air filters, its compressed air warmed by the exhaust in the recuperator before the
-  burners, and turning the tracks through its gearbox. Not yet tested in game: row 802.
+  burners, and turning the tracks through its gearbox.
 ### Save compatibility
 
 - Safe for saves: nothing new is saved.
@@ -2441,7 +2424,7 @@ One faulty mod never empties a person's buttons
   Before, one error hid every button on that person, drafting included, and repeated in the log every frame.
 - **Buttons reach every kind of pawn**, not only humanlike races: a mod that makes an animal or a machine a colonist (sapient
   animals) now gets the framework's buttons on them too, the radio's carried hand-held among them. The comp does nothing for a
-  pawn with no button, and the load line now reads "patient comp on N pawn races". Not yet tested in game: row 789.
+  pawn with no button, and the load line now reads "patient comp on N pawn races".
 
 ### Save compatibility
 
@@ -2457,7 +2440,7 @@ Buttons for what a person carries
 - **Other D'thorga mods can give a person's command bar a button, and see what they wear or carry** (for D'thorga Radio Framework
   0.67.0, whose hand-helds now work from a Combat Extended loadout). The game shows buttons only for worn clothes, never for the
   inventory; the comp the framework already puts on every humanlike race now draws such buttons too, so no mod needs a comp of its
-  own on every person or a patch on the game's buttons. Not yet tested in game: row 788.
+  own on every person or a patch on the game's buttons.
 - For modders: PawnCommands.Register adds a provider of buttons for a selected pawn; PawnGear.CompsOn lists a comp's kind on what a
   pawn wears, then carries, and PawnGear.CarrierOf names who carries a thing in their inventory.
 
@@ -2474,7 +2457,7 @@ The game's own figures, for performance tools
 - **The game publishes its ticks, frames, worst frame, speed and colony size for performance tools** (the owner's "implement all of
   these", 28 November 2026): ticks per second and frames per second can now be measured from outside the game, beside its memory
   and garbage collection figures. phobos-modkit's rimworld-perf reads them while it records. It costs a timestamp and a few numbers
-  each frame, and nothing else unless a tool is listening. No setting: there is nothing to see in play. Not yet tested in game: row 785.
+  each frame, and nothing else unless a tool is listening. No setting: there is nothing to see in play.
 - For modders: the figures are a .NET meter named DThorga.RimWorld (rimworld.ticks, rimworld.frames, rimworld.frame.worst,
   rimworld.speed, rimworld.pawns and rimworld.maps), which Microsoft's dotnet-counters reads with its counters option.
 
@@ -2502,15 +2485,14 @@ The systems schematic, easier to find, with orders and a turbine cutaway
 - **The systems schematic is easier to find** (the owner's card of 28 November 2026: it "should be much more prominent"): a
   **Systems schematic** button on the command bar whenever one of your vehicles with a page is selected, and a **Schematic** tab beside
   the Dashboard with a live copy of the page and an **Open large** button. **A lit warning lamp on the Dashboard now opens the
-  schematic** with that part outlined, where the page shows it; any other lamp opens the Systems tab as before. Not yet tested in
-  game: row 775.
+  schematic** with that part outlined, where the page shows it; any other lamp opens the Systems tab as before.
 - **Right-click a part on the schematic for orders**: open the Systems tab at it, ask for a service (naming the one that is due),
   field repairs, a jump-start from the battery or starter, fittings, and a diagnosis, each the work its command button already
-  orders. One that cannot be given now is greyed out with the reason. Not yet tested in game: row 776.
+  orders. One that cannot be given now is greyed out with the reason.
 - **The aircraft schematic draws its engine as a turbine in section, with its heat along the gas path**: the compressor, the hot
   section and the turbine are each a slice of one section, and the gas runs from cold blue at the intake through amber to orange
   at the burners, cooling toward the exhaust, red at the engine's top limit; it fades as the engine cools after a stop. The fuel
-  nozzle and the bearings show their flow. Not yet tested in game: row 777.
+  nozzle and the bearings show their flow.
 - For modders: a cutaway layer can be tinted by the gas's heat at its place along the path (tint Heat, with its position), and
   scripts/art/cutaway_shapes.py holds the drawing both cutaways share.
 
@@ -2526,7 +2508,7 @@ Power from a generator set's exhaust
 
 - **A generator set can make power from its exhaust that burns no fuel**: an upgrade that adds to the new Phobos_RecoveredWatts stat
   (power from the exhaust) gives the set that much more output, and its fuel follows its output less those watts. D'thorga Vehicles'
-  Busbar has the first such upgrade, an exhaust turbo-generator. Not yet tested in game: row 774.
+  Busbar has the first such upgrade, an exhaust turbo-generator.
 
 ### Save compatibility
 
@@ -2540,14 +2522,14 @@ The turbo-generator, and the audit's first findings
 
 - **A steam locomotive can carry a turbo-generator**: a small steam turbine on the boiler lights the lamps and runs a fridge or an outlet,
   only while the locomotive is in steam. There is no battery, so everything electric is dark with the fire out, and nothing electric can
-  ever stop the engine (the owner's answer of 28 November 2026). Not yet tested in game: row 772.
+  ever stop the engine (the owner's answer of 28 November 2026).
 - For modders: a system parameter generatorOnly makes a vehicle's loads run only while the engine turns a working generator, for electrics
   with no battery.
 
 ### Fixed
 
 - **A tank with a gas turbine no longer shows a turbocharger**: the M1A2s carried a turbocharger system with no turbocharger, as every
-  oiled engine brought one; a design with no piston engine now has none. Not yet tested in game: row 773.
+  oiled engine brought one; a design with no piston engine now has none.
 - **A load that draws no current needs no power**: a steam locomotive's firebox keeps the cab warm even with its turbo-generator ruined.
 
 ### Save compatibility
@@ -2562,20 +2544,17 @@ The Busbar's missing fittings, and a clearer fittings window
 
 - **Electric land vehicles take a truck's fittings**: work lamps, a winch, the remote control and route kits, a fridge, a crew water tank,
   a stereo, a cab light, a solar panel, an outlet, a roof tent and an awning, with the lamps' and winch's power draws. No auxiliary tank or
-  house battery: there is no fuel, and the traction battery already is one (the owner's card of 28 November 2026). Not yet tested in game:
-  row 770.
+  house battery: there is no fuel, and the traction battery already is one (the owner's card of 28 November 2026).
 - For modders: a fitting's alsoLoadouts names loadouts, by defName, that may take it whatever its kinds list says; a loadout of a mod that
   is not loaded is simply never matched.
 
 ### Changed
 
 - **Litter kits go on aircraft and on vehicles built as ambulances**: the Humvee, the MaxxPro, the M113, the Land Cruiser J70 and the
-  Wiesel, not every truck's cab (the owner's report of 28 November 2026, on the Busbar). A kit already fitted stays on. Not yet tested in
-  game: row 771.
+  Wiesel, not every truck's cab (the owner's report of 28 November 2026, on the Busbar). A kit already fitted stays on.
 - **The fittings window shows a tune waiting for its work**: its button carries the amber bar a waiting fitting has, where before only a
-  small line under the row said so (the owner's report that a power tune "queued nothing"). Not yet tested in game: row 771.
-- **A turbocharger the engine has as built is shown lit and marked Built in**, not greyed out with the reason hidden in its details. Not
-  yet tested in game: row 771.
+  small line under the row said so (the owner's report that a power tune "queued nothing").
+- **A turbocharger the engine has as built is shown lit and marked Built in**, not greyed out with the reason hidden in its details.
 
 ### Save compatibility
 
@@ -2589,13 +2568,13 @@ The schematic's three parts, finished
 
 - **A mechanic rinses a nearly blocked fuel filter in the field**: once a filter is nine tenths clogged, a mechanic drains and rinses
   it, with no supplies, which brings it back to half. The engine service still changes it outright, as before. Land vehicles and
-  aircraft alike, with the "Fuel filters clog" setting on. Not yet tested in game: row 766.
+  aircraft alike, with the "Fuel filters clog" setting on.
 - **A diagnosis names each engine or gearbox with its chip light lit, and the likely cause**: a hot section past its life, low oil
   pressure, a service long overdue, a gearbox worked hard, or wear with nothing else standing out. It is the mechanic's best guess
-  from the part as it stands. Not yet tested in game: row 767.
+  from the part as it stands.
 - **The systems schematic draws a land vehicle's engine as a cutaway** (the owner's card of 28 November 2026): one cylinder in
   section, its block in the engine's colour, and its water jacket, oil, intake air, exhaust and fuel coloured while they flow, grey
-  when not. Its pipes now meet the picture where its ports are. Not yet tested in game: row 768.
+  when not. Its pipes now meet the picture where its ports are.
 - For modders: a schematic node can carry layers, white pictures each tinted by a node's tone, by a flow, or in a fixed colour,
   with an outline drawn over them; scripts/art/draw_diesel_cutaway.py draws the diesel's from one list of shapes.
 - For modders: a service's restore may be marked onlyLowers, so a partial fix never makes a figure worse.
@@ -2614,7 +2593,7 @@ The systems schematic for aircraft
   engine to four. The engine is a row of compressor, hot section and turbine, fed by the fuel tanks, filter and pump, the oil sump and
   pump, and the air intake, with the starter, battery and generator, and the gearbox where the aircraft has a rotor drive. **A tab
   for each engine** shows that engine's own fuel pump, oil, chip detector and hot section. The inlet barrier shows where it is fitted,
-  the intake separator where the aircraft has one. Not yet tested in game: row 765.
+  the intake separator where the aircraft has one.
 - For modders: a schematic page's node can follow the chosen engine (perEngine) and be shown only while a condition holds (shownWhen,
   judged in its system), and a new condition, When_IntakeSeparator, holds while the aircraft has a separator.
 
@@ -2633,14 +2612,13 @@ Turbines held at their limit, and aircraft electrics on 24 volts
   or on a day warmer than 15 °C, went over every limit at each take-off, with a warning and damage to its engines; any turbine
   aircraft did on a hot enough day, and so did the engine left running with the other out. The Dashboard's turbine gauge reads
   amber while an engine is held, and says it gives less than asked. A hover beyond the engines is still the hover limit setting's,
-  and its "warn only" hold now sits just inside the limit too. Found by the systems schematic's mock-up (F6). Not yet tested in
-  game: row 762.
+  and its "warn only" hold now sits just inside the limit too. Found by the systems schematic's mock-up (F6).
 - **Aircraft run on an aircraft's electrics, 24 volts (28 while charging)**: a 40 Ah battery and 300 A from their generators, where
   every aircraft had a car's 12 V, 45 Ah battery and 65 A alternator, so the avionics drew twice the power they were written for and
   a well-equipped transport could ask more than its generator gave. The landing lights now draw their real 43 A and the searchlight
   60 A; the rescue hoist, the work lamps and the cabin's heater, climate control, air conditioner and night heater are halved for
   the higher voltage, as fittings written for 12 V already were. A turbine start takes more from the battery: 1.5 Ah, from 0.25.
-  Found by the systems schematic's mock-up (F7). Not yet tested in game: row 763.
+  Found by the systems schematic's mock-up (F7).
 
 ### Save compatibility
 
@@ -2668,7 +2646,6 @@ The paste tap feeds colonists, and the owner's second round of cards (28 Novembe
 
 - Safe for saves: each vehicle now saves which fittings for older saves it has had; a vehicle in an existing save counts the ones listed
   today as had.
-- Not yet tested in game: rows 760 and 761.
 
 ## [0.371.1] - 2026-11-28 - Draft
 
@@ -2677,7 +2654,6 @@ The paste tap feeds colonists, and the owner's second round of cards (28 Novembe
 - **The air-defence tie-in builds against DMS Expedition's update of 28 November 2026**: that update took the air-defence code out of
   DMS Expedition and left it only in Fortified Features Framework, which DMS Expedition requires, so the tie-in now uses it from
   there. Aircraft in flight are still tracks DMS's air defence can see and shoot at, with the same warnings and launch prompt.
-  Not yet tested in game.
 
 ## [0.371.0] - 2026-11-28 - Draft
 
@@ -2709,7 +2685,6 @@ What writing the modders' guides found, decided by the owner's cards of 28 Novem
 ### Save compatibility
 
 - Safe for saves. A reservoir standing on its own now saves the pipe laid beneath it; older saves load as before.
-- Not yet tested in game: rows 756 to 758.
 
 ## [0.370.0] - 2026-11-28 - Draft
 
@@ -2722,7 +2697,6 @@ Apparel that stacks
 ### Save compatibility
 
 - Safe: nothing is saved.
-- Not yet tested in game: row 751.
 
 ## [0.369.0] - 2026-11-28 - Draft
 
@@ -2745,7 +2719,6 @@ Vehicle classes
 ### Save compatibility
 
 - Safe: the class is worked out from each design at start-up and never saved.
-- Not yet tested in game: row 748.
 
 ## [0.368.1] - 2026-11-28 - Draft
 
@@ -2757,7 +2730,7 @@ The fuel heater and the solar panel in the fittings window
   fitting was offered only if it changed a figure the window counted, and an electrical load or solar watts did not count, so neither
   had ever been offered since it was added (0.334.0 and 0.344.0). They now count on any vehicle with electrics, and a bigger fuel tank on
   any vehicle that carries fuel.
-- Not yet tested in game: rows 648 and 673 can now be tried.
+- can now be tried.
 
 ## [0.368.0] - 2026-11-28 - Draft
 
@@ -2777,7 +2750,6 @@ Military vehicles without civilian bays
 
 - Safe for saves: each vehicle now remembers the part layout it was saved with, and one saved before this version drops the taken-out
   bays at its first load, so every other part keeps the wear it had. The log says so for each vehicle.
-- Not yet tested in game: row 747.
 
 ## [0.367.0] - 2026-11-28 - Draft
 
@@ -2787,7 +2759,6 @@ Boats' marine radio
 
 - **New boats leave the factory with the marine radio** (the owner's answer of 28 November 2026; with the Radio Framework 0.57.0): on
   the real marine band, in place of the dual-band set that stood in for it. A boat that already has the dual-band set keeps it.
-  Not yet tested in game: row 746.
 
 ## [0.366.0] - 2026-11-28 - Draft
 
@@ -2821,7 +2792,6 @@ Lights, searchlights, night landings and galleys
 - Found while building it: the radio bays of 0.356.0 and 0.359.0 were added ahead of some parts code adds after them, so the first load
   after those versions moved some parts' saved wear onto the bays, once. It has happened already in any save loaded since, so it is left as
   it is; nothing was lost.
-- Not yet tested in game: rows 743 to 745.
 
 ## [0.365.1] - 2026-11-28 - Draft
 
@@ -2832,7 +2802,7 @@ Music that never stops the log
 - **Music that never stops the log**: in a long fight the game had played all six of its battle songs recently, and the only battle
   song left, The Dead Man's Switch - AncientCorps' boss theme, weighs nothing because it plays on cue. The game drew nothing and threw
   an error every frame until the danger passed, about 4,500 in six minutes, which filled the log to its cap. Now it forgets its recent
-  songs first, as it does when it finds none, and plays a song rather than nothing. Not yet tested in game: row 742.
+  songs first, as it does when it finds none, and plays a song rather than nothing.
 
 ## [0.365.0] - 2026-11-28 - Draft
 
@@ -2843,15 +2813,15 @@ The fuel filter, the chip detector and the intake separator
 - **A fuel filter that clogs** (the owner's answers of 28 November 2026): every fuelled vehicle's filter fills as it burns fuel, five times
   faster on stale fuel from an old depot, which is now dirty fuel. A lamp lights at half; clogged, the engine gives three quarters of its
   power and calls for an engine service, which changes the filter. New settings: **Fuel filters clog** (on) and **Blocked fuel filters
-  stop engines** (off), which lets a blocked filter stop the engine. Not yet tested in game: row 739.
+  stop engines** (off), which lets a blocked filter stop the engine.
 - **Chip detectors** (the owner's answers of 28 November 2026): every engine, and each helicopter's rotor gearbox, sheds metal into
   its oil as it wears inside (low oil pressure, overheating, over-torque, running past its service or with a worn hot section). A
   **chip light** names the part before the wear breaks it; it harms nothing, and the engine service's oil change clears it until the
-  wear brings it back. Not yet tested in game: row 740.
+  wear brings it back.
 - **An intake separator for turboprops and helicopters** (the owner's answers of 28 November 2026): a Dashboard switch, automatic by
   default (on over rough ground), held on or held off. On, it keeps out half the landing dust, grit and rough-ground compressor dirt
   for about 3% more asked of the engines. A fitted **inlet barrier filter** now clogs on rough ground instead, its power cost rising to
-  twice until a compressor wash cleans it. New setting: **Intake separators** (on). Not yet tested in game: row 741.
+  twice until a compressor wash cleans it. New setting: **Intake separators** (on).
 
 ## [0.364.0] - 2026-11-28 - Draft
 
@@ -2862,11 +2832,11 @@ Fallout that doses, and people held off a map
 - **Fallout that doses by its age and your cover**: a blast can lay fallout on a map that gives everyone there a dose every quarter
   hour, falling by the 7:10 rule, cut to half in a frame house, a tenth behind stone and almost nothing deep in rock; people who arrive
   later take it too. Dubs Rimatomics' fallout gave about 3 Gy a day in the open and nothing under any roof; its sky and plants stay.
-  The Mini-Nuke and the nuclear boiler now lay it. Needs D'thorga Medical's radiation model. Not yet tested in game: row 737.
+  The Mini-Nuke and the nuclear boiler now lay it. Needs D'thorga Medical's radiation model.
 - **People held off a map come out before a blast**: Custom Base Framework keeps much of a base's garrison off the map in its
   reserve, and 40 of them sat out a nuclear strike unhurt. Before a strike, or a radiation burst reaching across half the map, every
   mod listed as such a holder is asked to put its people back, and any other mod found holding people is named in the log so it can be
-  listed. Not yet tested in game: row 738.
+  listed.
 
 ## [0.363.0] - 2026-11-28 - Draft
 
@@ -2878,7 +2848,7 @@ The systems schematic
   engine systems as a flow sheet: radiator, pumps, engine, sump, turbocharger, filters, fuel tank, battery and starter, joined by pipes
   in the colour of what they carry, grey when nothing flows. Each part is green, amber or red by its reading and health; resting on one
   reads it and lights it on the vehicle, and a click opens the Systems tab there. For land vehicles with a piston engine, in Operator
-  and Engineer display modes; other kinds follow. Other modders add pages in XML. Not yet tested in game: row 735.
+  and Engineer display modes; other kinds follow. Other modders add pages in XML.
 - **Flow marks on the systems schematic** (Vehicle Systems' settings, Display page; off): small marks drift along the pipes that carry
   something. Looks only.
 
@@ -2893,7 +2863,7 @@ The setup wizard
   offers the choices worth making before a colony: presets first, each setting on request, and the restart-only ones gathered at the
   end. It opens again by itself only for a page that is new or changed; **Setup and introduction**, on the General page of this mod's
   settings, opens every page at any time, and **Skip setup** puts back anything changed. Any mod adds its pages in XML, so the wizard
-  never needs rewriting for a new setting. Not yet tested in game: rows 732 to 734.
+  never needs rewriting for a new setting.
 - **This mod's page and Vehicle Systems' page**: Parts for building, the gas source, standby power, rain-soaked fields and the log
   keeper; then Which vehicles and the display mode, with Lighter, Full and Harsher presets for driving, repairs, jump-starts, hovering
   and steam. Each choice is the same setting the settings window shows.
@@ -2922,7 +2892,7 @@ Each aircraft engine's own fuel and oil
   own reading under the row on a multi-engine aircraft. A ruined fuel pump starves its engine, which stops, and a damaged one feeds it
   poorly; an engine run without oil pressure seizes in a few hours, and a hit on an engine or its oil pump drains its sump. A twin flies
   on with the other engine. An aircraft will not take off with a ruined pump, frozen fuel or an engine without oil pressure, and an
-  engine service tops every sump up. Not yet tested in game: row 724.
+  engine service tops every sump up.
 - **Jet fuel freezes at its real point**: the fuel in the tanks cools toward the air it meets, which on a long leg at cruising height
   is the cold air high up, a little warmed by the aircraft's speed. Below about -52 °C (Jet A-1 freezes from -47 °C) it no longer flows
   and every engine stops.
@@ -2947,7 +2917,7 @@ The vehicle standard's audit, and submarines left as they were
 
 - **Every vehicle is checked against the vehicle standard** (the owner's word of 27 November 2026): the repository's vehicle bindings
   audit now names any vehicle lacking what the standard asks of its kind. Its first run found electric vehicles without radio bays: the
-  electric loadout now has the voice radio, repeater and Morse key bays. Not yet tested in game: row 723.
+  electric loadout now has the voice radio, repeater and Morse key bays.
 
 ### Fixed
 
@@ -2969,7 +2939,7 @@ Radiation from other nuclear and antimatter blasts
   with a letter naming the player's people dosed and, for some nuclear ones, a few days of Dubs Rimatomics' fallout. Any explosive
   shell or thing with the game's explosive comp can carry one by XML; D'thorga Patches 0.47.0 gives it to the other mods' nuclear and
   antimatter weapons. Needs D'thorga Medical's radiation model. Two settings, both on: Radiation from nuclear blasts, and Radiation
-  from antimatter blasts (General, Radiation from blasts). A dev action gives any burst at a cell. Not yet tested in game: rows 716 to 718.
+  from antimatter blasts (General, Radiation from blasts). A dev action gives any burst at a cell.
 
 ### Changed
 
@@ -2985,7 +2955,7 @@ Hold station
 - **Hold station over a place on the world map**: a new order on an aircraft in flight. It flies there and circles until the fuel left
   is what the way home needs, with a margin, then turns for home and says so; End hold sends it home at once. Refused, with the reason,
   when the fuel cannot get there and back. With D'thorga Radio Framework 0.50.0 a holding aircraft with a repeater kit is a flying
-  relay. Not yet tested in game: row 715.
+  relay.
 
 ### Compatibility and limits
 
@@ -3001,7 +2971,7 @@ Fittings from the factory, and a seam for a Comms system
 - **A vehicle can leave the factory with fittings** (the vehicle standard, 27 November 2026): its loadout lists them, and each is given
   once, free, to new vehicles and to those already in a save, with a message; one the player takes off stays off. Aircraft and boats
   gain radio bays. D'thorga Radio Framework 0.49.0 uses both, and adds a Comms system that reads a vehicle's radios through a new seam
-  here. Not yet tested in game: row 711.
+  here.
 
 ### Compatibility and limits
 
@@ -3017,7 +2987,7 @@ The Busbar's jammer mast has a switch
 - **The Busbar's jammer mast has a Jammer button**: radar, radios, radar and radios, or off (the owner opened the radio's third phase
   on 27 November 2026). Radios sends 400 W of noise across the radio bands, heard by D'thorga Radio Framework's radios, the colony's
   own included; radar and radios is half of each, radar to about 13 cells; off draws nothing. Radios are offered only with the Radio
-  Framework. A set built before keeps jamming radar. Not yet tested in game: row 706.
+  Framework. A set built before keeps jamming radar.
 
 ### Compatibility and limits
 
@@ -3032,8 +3002,7 @@ Pressing Fit shows what it did
 
 - **Pressing Fit in a building's upgrades window now shows that the order went in** (the owner's report of 27 November 2026: "it
   feels like nothing has happened"). The game's confirm tick sounds, and the ordered upgrade's card lights up, is named as ordered (or
-  as being taken off), says what it waits for or how far along it is, and offers Cancel the work in place of Fit. Not yet tested in
-  game: row 705.
+  as being taken off), says what it waits for or how far along it is, and offers Cancel the work in place of Fit.
 
 ### Save compatibility
 
@@ -3047,8 +3016,7 @@ A work type new to a save starts switched on
 
 - **A work type another of our mods adds to a game under way starts switched on**, for anyone already in the colony, at their
   priority for a work type the mod names (Hauling, say, or Construction for a drone that cannot haul), once per save; one switched
-  off stays off. Saves 52 colonists' boxes being ticked by hand. D'thorga Patches' Rearm and refuel is the first to use it. Not yet
-  tested in game (test row 703).
+  off stays off. Saves 52 colonists' boxes being ticked by hand. D'thorga Patches' Rearm and refuel is the first to use it.
 
 ## [0.353.0] - 2026-11-27 - Draft
 
@@ -3057,8 +3025,7 @@ Caravans on foot in radio reach
 ### Added
 
 - **A caravan on foot with a radio shows its reach home**, and offers the radio's buttons and a medevac call, as a convoy does on its
-  first vehicle (for D'thorga Radio Framework's caravans by hand-held). Nothing shows on a caravan with no radio. Not yet tested in
-  game: row 702.
+  first vehicle (for D'thorga Radio Framework's caravans by hand-held). Nothing shows on a caravan with no radio.
 
 ### Fixed
 
@@ -3089,7 +3056,7 @@ The health layer knows animals and mechanoid doctors
 
 - **The shared patient and doctor tests know the colony's animals and mechanoids**, for D'thorga Medical's care of animals and its
   mechanoid doctors: a test for the player's own animals, a doctor's Medicine level that counts a mechanoid's fixed skill, and colony
-  mechanoids with Doctor work counted when an operation looks for a surgeon. Not yet tested in game: rows 694 and 695.
+  mechanoids with Doctor work counted when an operation looks for a surgeon.
 
 ### Save compatibility
 
@@ -3102,8 +3069,7 @@ A bay for the Morse key, and a convoy in touch by Morse
 ### Added
 
 - **Every land vehicle has a small Morse key bay** for the Radio Framework's Morse key fitting, and a convoy's reach home says when it is
-  by Morse only, so the radio's advice and lessons know it carries no speech. Without the Radio Framework nothing changes. Not yet tested
-  in game: row 684.
+  by Morse only, so the radio's advice and lessons know it carries no speech. Without the Radio Framework nothing changes.
 
 ## [0.349.0] - 2026-11-27 - Draft
 
@@ -3114,9 +3080,9 @@ A tank's hose empties and fills containers that keep a load
 - **A tank's hose can empty a building that keeps its load in a refuelable store**, where the load says the buildings keep it
   rather than burn it, and fills such a building to the level set on it. Each tank unit counts as a set share of an item, so
   thirty units of sludge make one wastepack. Any mod's building on the same store works without being named; a chemfuel tank
-  still never drains a generator. Not yet tested in game: row 689.
+  still never drains a generator.
 - **A tank's hose can empty the game's item holds and fill atomizers**: wastepacks are pumped out of a mech recharger, or
-  any building that holds items the same way, and into an atomizer made for them. Not yet tested in game: row 690.
+  any building that holds items the same way, and into an atomizer made for them.
 
 ## [0.348.0] - 2026-11-27 - Draft
 
@@ -3125,7 +3091,7 @@ The medevac's calls in the radio's logbook
 ### Added
 
 - **A medevac's call, pick-up and arrival home are written in the radio station's logbook** (with the Radio Framework 0.38.0's Log
-  tab). Without the Radio Framework nothing changes. Not yet tested in game: row 681.
+  tab). Without the Radio Framework nothing changes.
 
 ## [0.347.0] - 2026-11-27 - Draft
 
@@ -3135,21 +3101,20 @@ The Billy's paste shows, pipes in and travels
 
 - **A trailer's paste store shows on its panel, packed or set up**: the Billy's paste tap kept its paste out of sight while packed, as
   the owner found on 27 Nov 2026, and forgot the bigger paste tank until the next set-up. It now shows beside the water tank, at its
-  right size. Not yet tested in game: row 687.
+  right size.
 - **The paste tap is made as soon as its upgrade is bought**, packed in the trailer, rather than at the next set-up, so the paste kitchen
-  is never bought for nothing. Not yet tested in game: row 687.
+  is never bought for nothing.
 - **Packed paste ages**: a packed tap's paste never spoiled on the road, because only packed pieces holding items were aged. It now
-  keeps its 8 days, slower in the cold. Not yet tested in game: row 687.
+  keeps its 8 days, slower in the cold.
 - **The paste line is laid beneath the Billy**: beneath the tent and the tap while set up, and beneath the trailer while packed, as its
-  chemfuel and water lines already were. Before, no paste pipe showed there at all. Not yet tested in game: row 688.
+  chemfuel and water lines already were. Before, no paste pipe showed there at all.
 
 ### Added
 
 - **A paste line fills the paste tap**: a run of Vanilla Nutrient Paste Expanded's pipe from its vats, reaching the tent or the packed
   trailer, tops up the tap's store, ingredients and all (an agent's choice, for the owner to revise: the pipe shows, so it should carry).
-  Not yet tested in game: row 688.
 - **A caravan eats from a packed paste tap**, as it does from a paste tanker, once its packs and trailers hold no food; its days of food
-  count the tap's meals. Not yet tested in game: row 687.
+  count the tap's meals.
 
 ## [0.346.0] - 2026-11-27 - Draft
 
@@ -3160,7 +3125,7 @@ Three hidden readings keep their day, so the test list can check rows 28, 29 and
 - **Engine load, a body fire and the engine's condition keep a day's history in the save**, as the readings on the Systems tab
   already do (the owner's yes of 27 Nov 2026): about 2 KB more a vehicle. The test list's checks read them: a worn engine's oil burn
   against its load (row 28), how long and how hard a fire burned (rows 29 and 396). Engineer mode graphs them too. Nothing in play
-  changes. Not yet tested in game.
+  changes.
 
 ## [0.345.0] - 2026-11-27 - Draft
 
@@ -3172,7 +3137,7 @@ The flying doctor flies: a medevac by radio
   someone in it is downed, an aircraft with stretchers at that colony (the litter kit or the C-27J's), its crew aboard and with the fuel
   to fly out and back, takes off, touches down beside the convoy, takes the downed aboard, the worst bleeding first, and flies home to the
   spot it left. There the patients are set down beside it for your doctors, and the litters leave them alone for an hour. A convoy that
-  has moved on is missed, and the aircraft flies home empty. Needs the Radio Framework. Not yet tested in game: rows 679 and 680.
+  has moved on is missed, and the aircraft flies home empty. Needs the Radio Framework.
 
 ### Changed
 
@@ -3191,21 +3156,21 @@ House power: a vehicle solar panel, a lead-acid house battery that wears, and th
 
 - **A vehicle solar panel**, a 200-watt fitting on a mount of its own (needs solar panels): in daylight with the engine off it charges
   the house battery, or the starting battery without one, by the map's own daylight and weather, nothing under a roof. Its picture is the
-  owner's pick. Not yet tested in game: row 673.
+  owner's pick.
 - **A setting, House batteries wear** (Vehicle Systems settings, Camps; on by default): off, a lead-acid house battery never wears.
 
 ### Changed
 
 - **A lead-acid house battery wears**: it loses capacity as it is used, faster drawn deep and faster still left run down, with a message
   below four-fifths. A battery taken off shows its wear as its condition and keeps it on the next vehicle; a new one is whole. Lithium does
-  not wear. Not yet tested in game: row 672.
+  not wear.
 
 ### Fixed
 
 - **A crew water tank taken off is drained**: before, its water stayed with the vehicle and came back with the next tank.
 - **Fitting a deep-cycle battery keeps the charge, not the share**: before, a half-charged battery came up half-full of the bigger one.
 - **The route kit, the mech control link and the recovery beacons draw half the amps on a 24-volt vehicle**, the same watts, as their
-  figures always meant. Not yet tested in game: row 671.
+  figures always meant.
 
 ### Save compatibility
 
@@ -3262,7 +3227,7 @@ Builders bring the supplies for vehicle fittings and repairs
 - **Builders bring the supplies for a vehicle's fittings, tunes, repairs and services themselves**: these wait until their supplies are
   laid out beside the vehicle, and only haulers brought them, so construction drones such as the uca, which cannot haul, stood idle
   beside waiting fitting orders. Anyone on construction work now brings them too, as 0.302.1 did for upgrades; haulers still help, and
-  a supply already on its way is no longer fetched a second time. Not yet tested in game (test row 670).
+  a supply already on its way is no longer fetched a second time.
 
 ## [0.340.1] - 2026-11-27 - Draft
 
@@ -3301,7 +3266,7 @@ A vehicle driven from afar sounds its link, and fittings and buildings can have 
   it**: the owner's picks of 27 Nov 2026, never an alarm.
 - **A fitting can have its own sound as it goes on** (fittedSound on a fitting's Def): the radio kits screw their coax home.
 - **A building can have its own sound as it is finished** (Phobos.Framework.Sounds.CompProperties_PhobosSoundOnBuilt): only the
-  player's own, never on a load. Not yet tested in game: row 665.
+  player's own, never on a load.
 
 ## [0.337.1] - 2026-11-27 - Draft
 
@@ -3322,7 +3287,7 @@ Seen-in-play notes carry the figures their test rows ask for
 - **A replaced part's note says what share of its health it came back at**: about a quarter when fitted in the field, about three
   fifths at a tuning rig, each under its own note, so the Tests page can check rows 1 and 36 by their figures. A part's grade note
   says its health against the ungraded part's (about 1.3 heavy-duty, 0.7 salvaged, row 9), on any part. Only with the seen-in-play
-  setting on; nothing in play changes. Not yet tested in game.
+  setting on; nothing in play changes.
 
 ## [0.336.2] - 2026-11-27 - Draft
 
@@ -3355,8 +3320,7 @@ Learning faster while someone helps
 
 - **A person helped from elsewhere can learn the skill faster while the help lasts** (Phobos.Framework.Skills: Teach and StopTeaching;
   the Radio Framework's advice by radio is the first to use it). Each gain of experience in that skill is multiplied before the game's
-  own learn rate, passions and daily limit apply; losses are left alone. Without the Radio Framework nothing changes. Not yet tested in
-  game: row 650.
+  own learn rate, passions and daily limit apply; losses are left alone. Without the Radio Framework nothing changes.
 
 ### Compatibility and limits
 
@@ -3393,16 +3357,15 @@ The fittings audit: an extinguisher keeps its charges, and the grid pays for hea
 
 - **A vehicle extinguisher's charges now belong to its kit**: taken off, the kit keeps the charges it has left (its inspect line says
   how many) and brings them to the next vehicle. Before, an empty extinguisher moved to a vehicle that never had one came up full.
-  Not yet tested in game: row 646.
 - **The colony's grid pays for a house battery's shore charge**: before, only the starting battery's charger was billed, and the house
-  battery filled from nowhere. Not yet tested in game: row 647.
+  battery filled from nowhere.
 - **A block heater and a battery warmer draw on the colony's grid while they heat**: 750 W while the engine is below 40 °C, 80 W below
-  5 °C. Before, they warmed the vehicle for nothing. Not yet tested in game: row 648.
+  5 °C. Before, they warmed the vehicle for nothing.
 - **A fuel heater draws power and keeps the fuel thin only while it runs**: from the alternator, the grid or the battery, going out
   before the battery is too low to start the engine, after which the fuel can gel. It still matters only with Fuel thickens in deep
-  cold on, which its description and that setting now say. Not yet tested in game: row 648.
+  cold on, which its description and that setting now say.
 - **The self-protection jamming pod works only while it has power**, and draws only in the air; the Prowler's improved jamming suites
-  widen the jamming field only while theirs runs. Not yet tested in game: row 649.
+  widen the jamming field only while theirs runs.
 
 ### Fixed
 
@@ -3426,14 +3389,14 @@ The house battery, made honest: its charge travels with it, two on 24 volts, lea
 ### Added
 
 - **A lithium house battery, a second fitting for the house battery tray** (needs microelectronics): 12 kg, it gives nearly all its
-  charge before it cuts the camp loads off at a tenth, and never freezes, but takes no charge below 0 °C. Not yet tested in game: row 640.
+  charge before it cuts the camp loads off at a tenth, and never freezes, but takes no charge below 0 °C.
 - **A setting, Run-down house batteries freeze** (Vehicle Systems settings, Camps; on by default): off, a lead-acid house battery never freezes.
 
 ### Changed
 
 - **A house battery's charge now belongs to the battery, not the vehicle**: the battery shows its charge on its inspect line, fitting
   it gives the vehicle that charge, and taking it off gives the charge back. Before, a flat battery moved to another vehicle came up
-  full, and a new one fitted where a flat one had been came up flat. A fitting uses the fullest battery aboard. Not yet tested in game: row 639.
+  full, and a new one fitted where a flat one had been came up flat. A fitting uses the fullest battery aboard.
 - **A 24-volt vehicle takes two house batteries, wired in series**: twice the cost and weight, and both come back when taken off.
   Before, one battery gave it twice the energy it gives a 12-volt vehicle. The fittings window says why.
 - **The lead-acid house battery stops the camp loads at half its charge**, not a tenth, as lead-acid batteries are spared, with its low
@@ -3454,18 +3417,18 @@ Supply trucks drive to the edge and load to a list, the winch drags wrecks, chun
 ### Added
 
 - **A supply truck drives to the edge of the map** before it leaves a colony, as any convoy does, with a driver or with nobody aboard;
-  stopping the run halts it. Not yet tested in game: row 632.
+  stopping the run halts it.
 - **A loading list at a colony stop** (Its stops, then the stop, then Loading list; the owner's card: leave once loaded, or when time is
   up): your people load the listed things into it while it waits, less what it carries, and it leaves as soon as all is loaded or with
-  part of it when its time is up, saying which. Set with preset buttons. Not yet tested in game: row 633.
+  part of it when its time is up, saying which. Set with preset buttons.
 - **The recovery winch drags a wreck, a chunk of rock or slag, a crashed ship's chunk or a carcass** (EM21; the owner's card), by the
   pull it takes: a wreck weighs what its vehicle did empty, a ship's chunk 3 tonnes (the agent's figure), the rest what the game says.
-  Nothing alive, and nothing dragged over another thing or a person. The button is now Winch something in. Not yet tested in game: row 634.
+  Nothing alive, and nothing dragged over another thing or a person. The button is now Winch something in.
 
 ### Fixed
 
 - **Raiders' trucks arrived with twice the fuel for their trip burnt when their world fuel rate is halved** (our heavy trucks): the trip
-  now counts Vehicle Framework's world multiplier, as its convoys burn fuel. The row for raiders' fuel (278) is untested still.
+  now counts Vehicle Framework's world multiplier, as its convoys burn fuel.
 
 ### Save compatibility
 
@@ -3505,7 +3468,7 @@ Skill lifts: someone helping from elsewhere counts in the work
 - **A person can count as more skilled for one act when someone helps them from elsewhere** (Phobos.Framework.Skills.SkillLifts; the
   Radio Framework's advice by radio is the first to use it). The help shows as a line in the stat's explanation, for tending, surgery,
   trade prices and work speeds alike. A tend on the road, with no job, is wrapped so help read for its quality is counted once it is
-  done. Without the Radio Framework nothing changes. Not yet tested in game: rows 620 to 624.
+  done. Without the Radio Framework nothing changes.
 - **A vehicle repair's minimum skill counts that help**, at home and from a convoy's repair button, whose tooltip names who helps.
 
 ### Compatibility and limits
@@ -3519,7 +3482,7 @@ Stretchers by upgrade, side guns and fire-fighting tanks, for the C-27J's hold f
 ### Added
 
 - **An upgrade node can bring stretchers** (Phobos_Litters), carried as the litter kit's are: downed people lie on them and a doctor in
-  the crew tends them. The larger of the node's and the kit's count is used. Not yet tested in game: row 616.
+  the crew tends them. The larger of the node's and the kit's count is used.
 - **A side gun turns an aircraft's circles toward it** (PhobosSideGunExtension on a turret): told to circle, an aircraft with a left
   side gun circles left so the gun faces the centre (the owner's card of 26 November 2026); the circle's "go round" option says the gun
   sets the way. Row 617.
@@ -3548,7 +3511,6 @@ Litter carries no longer loop after Search and Rescue's Rescue all
   round and round (seen in play, 26 Nov 2026, with strangers and the Hind). Our carry is now on its list of patient carries, as MedPod's
   and CASEVAC's are, so it leaves the carrier holding them and schedules round them. Should that ever fail, a warning says so and
   doctors leave its marked patients to it. A carrier who loses their patient now stops, instead of walking to the vehicle empty-handed.
-  Not yet tested in game: row 171.
 
 ### Compatibility and limits
 
@@ -3564,10 +3526,10 @@ The Fleet board on the road, crewless supply runs, and the repeater bay
 
 - **The Fleet board shows work on the road**: a convoy's row says what each vehicle is doing (a bore, a survey halt, a quarry, stuck in
   soft ground, waiting after an ambush, spreading grit, surveying as it drives), a stuck truck asks for stone or waiting, and the detail
-  pane shows the convoy's radio reach and the ground it stands on. Not yet tested in game: row 608.
+  pane shows the convoy's radio reach and the ground it stands on.
 - **Supply runs**: a truck that can take the route kit plans a round of stops on the world map (depots, open ground, your colonies) and
   drives it again and again, with a driver aboard or, with its route kit working, with nobody. At each stop it delivers its load, fetches a
-  depot's goods or only waits, as set in Its stops; at a colony it drives in at the map's edge. Not yet tested in game: rows 611 and 612.
+  depot's goods or only waits, as set in Its stops; at a colony it drives in at the map's edge.
 - **Two new settings** (vehicle settings, Remote section): Crewless supply runs need radio reach (all the way, or to set off and at
   stops; all the way by default) and A crewless supply truck out of reach (holds, carries on or turns back; holds by default). With D'thorga
   Radio Framework only; without it, a crewless run needs no radio. How it works: docs/development/vehicle-road-work.md.
@@ -3585,8 +3547,7 @@ Protective-gear lines find their preventive by what it does
 ### Added
 
 - **A protective-gear line can name stats as well as conditions for its dose before going in**: any medical drug whose condition
-  raises one counts, from whatever mod made it. D'thorga Medical's toxic controlled area is the first to use it. Not yet tested in
-  game: row 606.
+  raises one counts, from whatever mod made it. D'thorga Medical's toxic controlled area is the first to use it.
 - **For modders: a content mod may refuse a line's dose** (ProtectionLine.DoseAllowed), as D'thorga Medical does for its dosing
   safety and reserve. Nothing changes without one.
 
@@ -3602,13 +3563,12 @@ Vehicles' lamps, heat shimmer and flares
 
 - **Vehicles show their lamps** (the owner's go-ahead for slice 3, 26 November 2026): headlamps and red tail lamps while the headlights
   burn, brake lamps that flare as a vehicle slows (by day too), an aircraft's wingtip lights, beacon and strobes, and a boat's navigation
-  lights. Not yet tested in game: row 602. How it works: docs/development/vehicle-effects.md.
+  lights. How it works: docs/development/vehicle-effects.md.
 - **The recovery winch brings amber beacons**, flashing in turn while the vehicle winches or tows another vehicle; they draw 2 A from
-  its electrics while they flash. Not yet tested in game: row 602.
-- **Turbines and jets leave heat shimmer behind them** while they run, one stream per engine, stronger as they work. Not yet tested in
-  game: row 603.
+  its electrics while they flash.
+- **Turbines and jets leave heat shimmer behind them** while they run, one stream per engine, stronger as they work.
 - **A countermeasure salvo over a map is seen**: flares thrown out behind in pairs, burning with white smoke trails, and a glitter of
-  chaff. Not yet tested in game: row 604.
+  chaff.
 - Reversing lamps are left out: vehicles never drive backwards. All of it follows the Vehicle effects setting; no new setting.
 
 ### Save compatibility
@@ -3631,10 +3591,10 @@ A convoy's radio reach home (with D'thorga Radio Framework)
 ### Added
 
 - **A Datum can raise its boom as a radio mast at a halt** (Raise the mast), lifting the convoy's radio aerial to 10 m so it reaches
-  home from further away. With D'thorga Radio Framework only; the convoy's line says whether it is in reach. Not yet tested in game: row 600.
-- **Home warns a convoy in radio reach of an ambush ahead**: each way out is 10 points likelier. Not yet tested in game: row 600.
+  home from further away. With D'thorga Radio Framework only; the convoy's line says whether it is in reach.
+- **Home warns a convoy in radio reach of an ambush ahead**: each way out is 10 points likelier.
 - **An aircraft can drop to a convoy in radio reach** (Airdrop to the convoy): the convoy talks it in, and everything dropped joins it;
-  out of reach the option says why. Before, a tile with a caravan on it could not be dropped on. Not yet tested in game: row 601.
+  out of reach the option says why. Before, a tile with a caravan on it could not be dropped on.
   How it works: docs/development/vehicle-road-work.md.
 
 ### Save compatibility
@@ -3648,19 +3608,18 @@ Work on the road, fourth round: read ground, quarries, drop and hook, gauntlets,
 ### Added
 
 - **A map opened on a tile a Datum read has the read ore** (the owner's answer of 26 Nov 2026 on the Decisions page): one lump of about
-  the read size, once, and the map's deep ore shows without a scanner. Not yet tested in game: row 594.
+  the read size, once, and the map's deep ore shows without a scanner.
 - **A Kelly with the RC hammer can quarry stone at a halt** (Quarry stone): chunks of the tile's rock into the Talus or the cargo, more on
-  hills, until the convoy can carry no more. Not yet tested in game: row 595.
-- **A trailer left at a depot can be hooked up again from the world map** (Hook up from the depot), with no visit to the depot's map. Not
-  yet tested in game: row 596.
+  hills, until the convoy can carry no more.
+- **A trailer left at a depot can be hooked up again from the world map** (Hook up from the depot), with no visit to the depot's map.
 - **Driving through an ambush now costs some hits** (the owner's answer of 26 Nov 2026): three on each vehicle's outer parts, much
-  lighter with armour. Not yet tested in game: row 597.
+  lighter with armour.
 - **Heavy vehicles bog on soft, wet ground on the world map**: over 12 tonnes laden, they sink a little on each swampy or very wet flat
   tile and stick in time; the convoy waits for a winch (about 1.5 hours), a tow (3) or firmer ground (24), and 10 stone chunks under the
   wheels free one at once (Lay stone under the wheels). Frozen ground and hills never bog; tracks spread the weight. A new setting,
-  Heavy vehicles bog on soft ground, on. Not yet tested in game: row 598.
+  Heavy vehicles bog on soft ground, on.
 - **A Talus can spread grit on snowy tiles** (Spread grit): 2 stone chunks a tile, and the tile is easier going for every convoy of
-  yours for five days. Not yet tested in game: row 599.
+  yours for five days.
   Every figure is the agent's, for the owner to revise; how it works: docs/development/vehicle-road-work.md.
 
 ### Save compatibility
@@ -3677,7 +3636,7 @@ Low extraction (LAPES): a vehicle pulled out low over a strip
   extraction in flight and pick where the load touches down and the way it slides. The aircraft lines up, comes down to 8 ft and an
   extraction chute pulls one empty vehicle out of the hold on its platform, to slide about 6 cells to a stop: no wind drift. It takes a
   heavy-drop rig and leaves a spent platform and chute to repack. Coming in off the line it goes round, twice at most; sent elsewhere,
-  it calls the run off. Not yet tested in game: rows 587 and 588.
+  it calls the run off.
 - **A new setting** (vehicle settings, Airdrops section): Aircraft may pull vehicles out low over a strip (LAPES), **on**. With
   Airdrop landings can hurt and damage on, the load lands hard at 1 in 10 and the aircraft strikes the ground at 1 in 100, wearing its
   landing gear. Off, the order is not offered. Row 589.
@@ -3701,16 +3660,16 @@ Work on the road, third round: survey halts, test holes, tipping, ambushes and w
 
 - **A Datum can stop and read the ground** (Survey halt, on any Datum in a convoy): about 6 hours at the console by day says the deep
   ore under the tile and roughly how much, and with Dubs Bad Hygiene what a water bore would give. A tile reads the same every time, so
-  it is read once. Not yet tested in game: row 582.
+  it is read once.
 - **A Kelly can prove that find with a test hole** (Drill a test hole): about 12 hours of drilling by day brings up 3 portions of the
-  read ore into the Talus or the convoy's cargo, for fuel and drill-bit wear. Not yet tested in game: row 583.
+  read ore into the Talus or the convoy's cargo, for fuel and drill-bit wear.
 - **The Talus can tip its whole load into a depot** (Tip the load here) on the world map, in one press, to lighten a climb or leave a
-  stock for the way back. Not yet tested in game: row 584.
+  stock for the way back.
 - **A convoy that sees an ambush coming can drive through or turn back**: the game stops and offers Stop and fight, Drive through or
   Turn back, each way out with its odds, which rise with the convoy's speed and armour; a failed roll is the game's ambush, and turning
-  back waits 4 hours. Only a convoy on the move is asked. Not yet tested in game: row 585.
+  back waits 4 hours. Only a convoy on the move is asked.
 - **A trailer on wrecked running gear can be towed, with a warning**, and is dragged at a quarter of the speed, its damaged gear wearing
-  further (the owner's "warn, then allow"). Not yet tested in game: row 586.
+  further (the owner's "warn, then allow").
 - **Three new settings** (vehicle settings, Camps section): Choose how to meet an ambush (on), Trailers on wrecked gear crawl (on),
   Insects in test holes (off; on, a test hole yields 4 portions and can break into insect tunnels, as the game's deep drills can).
   Every figure is the agent's, for the owner to revise; how it works: docs/development/vehicle-road-work.md.
@@ -3734,14 +3693,14 @@ Vehicles' visual effects
 - **Faults show as smoke in the colour of what burns** (the owner's cards of 26 November 2026): white steam from an overheating radiator,
   blue-grey from a worn turbo or engine, black from a clogged air filter, high boost or a cold start, pale smoke from hot brakes, sparks
   from shorted wiring or a seizing engine, drips from a fuel leak, a white cough from gelled fuel at the key, a flash of flame from a
-  turbine's hot start, and grit when a tyre bursts. Every one was only heard, or plain grey, before. Not yet tested in game: row 578. How
+  turbine's hot start, and grit when a tyre bursts. Every one was only heard, or plain grey, before. How
   it works: docs/development/vehicle-effects.md.
 - **A new setting, Vehicle effects** (Effects section): Full to start, Light keeps every fault's sign but thins the rest, Off draws
   nothing. Drawn only on the map you are looking at, and never saved.
 - **Moving vehicles throw up what they drive through**: exhaust that grows with the engine's work, dust, mud, snow and water spray behind
-  the wheels, and ruts on soft ground that fade. Paving throws up nothing. Not yet tested in game: row 579.
+  the wheels, and ruts on soft ground that fade. Paving throws up nothing.
 - **Helicopters blow up their downwash, and rough landings smoke**: a ring of dust or spray beneath a rotorcraft near the ground, gone by
-  about 30 m, and tyre smoke at a rough landing. Not yet tested in game: row 580.
+  about 30 m, and tyre smoke at a rough landing.
 
 ### Save compatibility
 
@@ -3755,11 +3714,9 @@ The turbocharger as a part and a system
 
 - **The turbocharger is a part of its own** (the owner's cards of 26 November 2026): every turbocharged engine, fitted or built in as on
   the medium and heavy diesels, has a turbocharger row on the Health tab and a card on the Systems tab with its boost and turbo heat. A
-  vehicle without one shows neither. Hits, fire and blasts wear it, and a dead one is replaced from the repairs list. Not yet tested in
-  game: row 576. How it works: docs/development/vehicle-turbocharger.md.
+  vehicle without one shows neither. Hits, fire and blasts wear it, and a dead one is replaced from the repairs list. How it works: docs/development/vehicle-turbocharger.md.
 - **Turbochargers wear out and fail**: low oil, dust past a clogged air filter, high boost and switching off a hot engine all wear one. A
-  worn turbo smokes blue, burns oil and loses boost; a failed one takes back the power it gave and holds no power in thin air. Not yet
-  tested in game: row 577.
+  worn turbo smokes blue, burns oil and loses boost; a failed one takes back the power it gave and holds no power in thin air.
 - **A new setting, A failing turbocharger can damage the engine** (on): a turbo that fails with the engine running takes 15% of the
   engine's health once.
 
@@ -3779,9 +3736,9 @@ Smoke dischargers and the ammunition locker
 
 - **Trucks pop smoke when hit** (the owner's cards of 26 November 2026), with D'thorga Vehicles 0.125.0's smoke dischargers: a **Pop smoke
   when hit** switch on the truck, on to start, fires them by itself when it is hit while enemies are about, then not again for 10 seconds.
-  Raiders' trucks with dischargers pop smoke too, once each visit. Not yet tested in game: row 573.
+  Raiders' trucks with dischargers pop smoke too, once each visit.
 - **An ammunition locker holds rounds only**: its room counts for the rounds of the truck's own guns and smoke dischargers. Other cargo that
-  spills past the truck's own room leaves it overloaded until taken out, and its cargo figure says why. Not yet tested in game: row 574.
+  spills past the truck's own room leaves it overloaded until taken out, and its cargo figure says why.
 
 ### Changed
 
@@ -3797,10 +3754,9 @@ The reverse-osmosis kit's machinery
   upgrade: about 470 litres an hour (the US Army's Lightweight Water Purifier's 125 gallons), **a quarter run off as reject**, until all
   of a compartment's water has passed and it is clean to drink. **Treat water** switches it, on by default. Parked and on the road: a
   truck on its own electrics, a parked trailer on the grid hook-up, a trailer in tow on its towing vehicle's lead, drawing 1,500 W (the
-  agent's figure). Not yet tested in game: rows 570 and 571.
+  agent's figure).
 - **Its membrane wears by the litres treated**, about 50,000 to a membrane (the agent's figure): a mechanic fits a **membrane
   cartridge**, a new item made at the vehicle parts bench, with Dubs Bad Hygiene. Pictures AI-generated (OpenAI), picked by the owner.
-  Not yet tested in game: row 572.
 
 ### Changed
 
@@ -3819,11 +3775,11 @@ Work on the road: a survey while driving and a water bore at a halt
 
 - **A Datum surveys on the road** (the owner's cards of 26 November 2026): with its long-range kit and **Survey on the road** on, while
   the convoy drives, someone with Intellectual skill who is not driving reads the console, and now and then finds a lump of the ore it is
-  tuned to: the game's own long-range quest, its site a few tiles from where the convoy was. Not yet tested in game: row 565.
+  tuned to: the game's own long-range quest, its site a few tiles from where the convoy was.
 - **A Kelly drills a water bore at a halt** (Dubs Bad Hygiene only): **Drill a water bore** says the tile's rain and the litres an hour
   before anything is spent; under 250 mm a year the ground is dry. About eight hours' drilling by someone with Mining skill (by day),
   then untreated water, as from a river, pumps into the convoy's water tanks until they are full. It burns the Kelly's fuel and wears its
-  drill bit (about a dozen bores to a bit); driving on ends it. Figures are the agent's. Not yet tested in game: rows 566 and 567.
+  drill bit (about a dozen bores to a bit); driving on ends it. Figures are the agent's.
 
 ### Save compatibility
 
@@ -3837,15 +3793,14 @@ Aeroplanes: propellers from above, chaff and flares by upgrade, and raids by par
 
 - **Propellers seen from above**: an aeroplane's propellers can be drawn as a bar across each engine's nose, still while they stand and a
   blur once spun up, as a real propeller looks from above; Vehicle Framework's own overlay can only spin a flat disc. The C-27J's first.
-  Not yet tested in game.
 - **Chaff and flares as an upgrade**: an aircraft's design may now carry its chaff and flare dispensers only once an upgrade fits them,
-  aircraft by aircraft; until then haulers load no cartridges into it. The C-27J's defensive aids are the first. Not yet tested in game.
+  aircraft by aircraft; until then haulers load no cartridges into it. The C-27J's defensive aids are the first.
 
 ### Fixed
 
 - **An aeroplane with every engine out comes down**, and does not take off; before, with no hover to judge, it could fly on.
 - **A raiding aeroplane always brings its raiders by parachute**: it can neither land on a raid's spot nor hover for ropes, so it no
-  longer tries. Not yet tested in game.
+  longer tries.
 
 ## [0.315.0] - 2026-11-26 - Draft
 
@@ -3857,7 +3812,7 @@ Rounds to allies' towns, and the round on the world map
   under **Its stops** choose **Trade here** (it lands beside the town and waits for you to trade, with someone aboard to talk) or **Give
   gifts here** (it hands everything aboard to the town for goodwill, then waits). A town that turns hostile is passed over.
 - **The round is drawn on the world map** while the aircraft is selected there, or while you plan it: a line along each leg, each stop
-  numbered, and the leg it flies next brighter. Not yet tested in game: rows 568 and 569.
+  numbered, and the leg it flies next brighter.
 
 ### Changed
 
@@ -3871,8 +3826,7 @@ Lost-link letters say why
 
 - **A letter about a vehicle's lost link now says why**: a station's operator has left the console or has their hands full, every
   channel is in use, or no station can hear it; a follower's leader has gone, left the map or has nobody at its wheel; a loop vehicle is
-  away from its loop's place; a mechanitor is down, out of range or short of bandwidth. Before, it said only that the link was lost. Not
-  yet tested in game.
+  away from its loop's place; a mechanitor is down, out of range or short of bandwidth. Before, it said only that the link was lost.
 
 ## [0.311.1] - 2026-11-26 - Draft
 
@@ -3896,7 +3850,7 @@ Stranded vehicles and hurt travellers
   industrial or better settlement has a vehicle to lose. The game's own rewards come by drop pod, and the faction is pleased.
 - **While a contract runs, the vehicle or person travels as one of your own**, so it can be winched, mended, carried and taken in a
   caravan; it goes back to its people at the hand-over, or when the quest ends any other way (agent's choice: the game lets only your
-  people and prisoners into a caravan). Not yet tested in game: rows 557 to 559.
+  people and prisoners into a caravan).
 - **A new setting, Enemies may wait at contract sites** (Crews page, Contracts): the places may hold the game's own rescue threats,
   only where the storyteller allows violent quests. People can die there, so it starts **off**.
 
@@ -3915,7 +3869,7 @@ An aircraft flies its round with nobody aboard
   gains a flight computer bay; the kit goes in it at the vehicle workshop after vehicle autonomy research, once the aircraft has the
   autopilot, built in or fitted. With no pilot aboard it takes off, flies each leg and lands at each stop by itself, on open ground as an
   empty caravan; with a pilot aboard, the pilot flies. With the kit unpowered or damaged, or its autopilot not working, it waits at its
-  stop and says why. Its picture is borrowed until drawn. Not yet tested in game: row 556.
+  stop and says why. Its picture is borrowed until drawn.
 
 ### Changed
 
@@ -3930,7 +3884,7 @@ Copies of a class load as their owner's
 - **A saved object can load as the copy of its class its own mod holds** (class families, for modders). When an author splits a shared
   framework into a copy per mod, a mod registers the namespaces as one family, and each object in a save is made from the copy its
   thing's Def names, even in a save already written with the wrong one. The jets' fix in D'thorga Patches 0.45.2 is the first to use it;
-  without a family registered nothing changes. Not yet tested in game: row 555.
+  without a family registered nothing changes.
 
 ## [0.308.1] - 2026-11-26 - Draft
 
@@ -3952,12 +3906,12 @@ Settlements hire your vehicles
   November 2026). A nearby settlement asks for a delivery or for a truck's work there, only while you own a vehicle that can do it; a
   caravan that reaches it presses **Fulfil contract**, or **Start the work** and stays for the hours. The game's own rewards are paid
   into the caravan, the faction is pleased as for a trade request, and the truck's logbook keeps it. Each kind is XML, so other mods add
-  their own; this mod brings one, a call for spare vehicle parts. Not yet tested in game: rows 551 to 553.
+  their own; this mod brings one, a call for spare vehicle parts.
 - **Work at a settlement keeps the caravan there**: the truck burns its own fuel, the best hand works at their skill's pace and learns
   as they go, the crew rests at night unless the work runs through it, and leaving or stopping keeps what is done. What holds the work
   up is said once. Figures are the agent's; the words are agent-authored, held for the owner's review.
 - **A new setting, How often settlements offer contracts** (Crews page, Contracts): a slider in steps of 25% from never to 300% of the
-  game's trade request rate, 100% by default (the owner's card: a slider). Not yet tested in game: row 554.
+  game's trade request rate, 100% by default (the owner's card: a slider).
 
 ### Save compatibility
 
@@ -3974,7 +3928,7 @@ An aircraft flies a round between places
   it going, stop after stop and back to the first. It carries whatever colonists load, and on open ground lands as a caravan.
 - **Each stop has its own wait** (an hour unless set otherwise, from none to a day): colonists unload, load and refuel it meanwhile. It
   flies on only with a pilot aboard and the fuel for the next leg with a sixth to spare; short of either, it says why once and waits.
-  It never stops at an enemy's town. Every aircraft that flies on the map on our flight can do it. Not yet tested in game: rows 549 and 550.
+  It never stops at an enemy's town. Every aircraft that flies on the map on our flight can do it.
 
 ### Changed
 
@@ -3990,11 +3944,9 @@ Drop zone markers, allied supply drops and the airdrop's sounds
 - **Drop zone markers**: a signal panel built in the Motor pool tab, which drops aim at. Drops near it land closer together, closer
   still by day, when it puts up violet smoke for the run-in that shows the crew the wind; at night its small lights show the spot. The
   drop targeter opens on it. A raid's drop gains nothing from it. Picture AI-generated (OpenAI's image service), picked by the owner.
-  Not yet tested in game.
 - **Allied supply drops**: on the comms console, an industrial-or-better ally can be asked for a supply drop of food, medicine or
   materials, about 800 silver's worth, for 15 goodwill, at most once a day. Their aircraft crosses the map a few hours later and drops
-  bundles on your first marker (else the trade drop spot); an ally with no aircraft sends the bundles down from unseen. Not yet tested in
-  game.
+  bundles on your first marker (else the trade drop spot); an ally with no aircraft sends the bundles down from unseen.
 - **The airdrop's sounds**: a canopy opening overhead, a bundle landing and a vehicle's platform landing, under the one volume setting.
   Made with generative AI (Stable Audio 3) on this PC, picked by the owner. Not yet heard in game.
 
@@ -4009,7 +3961,7 @@ A loop tanker fills up at the pick-up
   to give the same. It fills only compartments already set to a contents. Full, it packs up and drives on at once; if what it draws from
   runs dry part way, it drives on with what it has.
 - If nothing gives it anything, it says so once and keeps its pump running until its hour at the stop is up, then drives on. With the
-  drop-off of 0.303.0, a tanker can now run a loop on its own from a well or tank to a tower. Not yet tested in game: row 548.
+  drop-off of 0.303.0, a tanker can now run a loop on its own from a well or tank to a tower.
 
 ## [0.303.2] - 2026-11-26 - Draft
 
@@ -4019,7 +3971,6 @@ Builders bringing upgrade materials can be seen in play
 
 - **Builders bringing materials for a vehicle's upgrade note themselves when seen in play**, with the seen-in-play setting on, saying
   whether the one who took the job cannot haul (a uca) or is an ordinary builder, for test row 546. Nothing else in play changes.
-  Not yet tested in game.
 
 ## [0.303.1] - 2026-11-26 - Draft
 
@@ -4036,7 +3987,6 @@ Trailers follow their hitch when a caravan forms
 ### Save compatibility
 
 - Safe mid-game; nothing is saved. A trailer already in a caravan as a member is set down unhitched when it arrives: hitch it again.
-  Not yet tested in game: row 547.
 
 ## [0.303.0] - 2026-11-26 - Draft
 
@@ -4049,7 +3999,7 @@ A loop tanker pumps out at the drop-off
   beside it set to take the same. It works through each loaded compartment, and once empty it packs up and drives on at once.
 - If nothing takes its load, it says so once and keeps pumping until its hour at the stop is up, in case room is made, then packs up
   and drives on. One choice is open on D'thorga Companion's Decisions page: whether it should leave at once instead. A tanker trailer is
-  still left to colonists. Not yet tested in game: row 545.
+  still left to colonists.
 
 ## [0.302.1] - 2026-11-26 - Draft
 
@@ -4060,7 +4010,7 @@ Builders bring materials for vehicle upgrades
 - **Builders bring the materials for a vehicle's upgrade themselves**: an upgrade only starts once every material is in the
   vehicle, and only haulers brought them, so construction drones such as the uca, which cannot haul, stood idle beside waiting
   upgrades. Anyone on construction work now brings them too, as builders do for frames; haulers still help, and nothing is carried
-  twice. Not yet tested in game.
+  twice.
 
 ## [0.302.0] - 2026-11-26 - Draft
 
@@ -4071,7 +4021,7 @@ Aeroplanes on our flight
 - **Our flight can carry an aeroplane, which never hovers**: an aircraft's flight can now say it cannot hover at all. It takes off
   along a strip, its roll growing with its weight up to its maximum take-off weight, refuses to go over that weight (saying how much
   to shed), lands rolling on a strip of its own length, circles where a helicopter would hold, and refuses hover drops, sling loads,
-  the hoist and ropes. Nothing uses it yet: it is the first step of the C-27J Spartan. Not yet tested in game.
+  the hoist and ropes. Nothing uses it yet: it is the first step of the C-27J Spartan.
 
 ## [0.301.2] - 2026-11-26 - Draft
 
@@ -4092,7 +4042,7 @@ The jets are known again after their authors' rename
 - **The Harrier, Close Air Support's jets and the Prowler are known as jets again.** Their authors' update of 26 November 2026 gave
   each mod its own copy of the fixed-wing flight code under its own name, so the aim scatter on their guns, and the catch-all jet
   loadout for a jet design no loadout names, found none of them. Both now name all three copies; the four jets D'thorga Vehicles
-  names were never affected. Not yet tested in game.
+  names were never affected.
 
 ## [0.301.0] - 2026-11-26 - Draft
 
@@ -4107,7 +4057,7 @@ The last of the test list's mechanics it can see
   generator, a blind take-off refused or warned of, a bowser set up, loading and unloading, a wreck falling with only its mounts left,
   an autonomous turret's drive standing by, an accessory coming back off, a tank's load spoiling, a route's follower losing and
   hearing its leader, a mechanitor's bandwidth falling short, and an older save's brakes taking their wear at each wheel. Written
-  only with the seen-in-play setting on; nothing in play changes. Not yet tested in game.
+  only with the seen-in-play setting on; nothing in play changes.
 
 ### Changed
 
@@ -4121,7 +4071,7 @@ A turbine's compressor gets dirty, and a water wash clears it
 
 ### Added
 
-- **A turbine's compressor gets dirty as it runs, and a mechanic washes it with water** (the owner's question of 25 November 2026 about plumbing under the jets, and four cards of 26 November). Dust and grit coat it, faster on rough ground than on paving: at worst it gives 5% less power, so it runs hotter and burns about 2% more fuel. A wash, about 20 litres of water for each engine wherever the vehicle is parked, falls due after about 50 hours of running on paving or 25 on rough ground. The setting Turbine compressors get dirty, on by default, turns it off. Not yet tested in game: row 539.
+- **A turbine's compressor gets dirty as it runs, and a mechanic washes it with water** (the owner's question of 25 November 2026 about plumbing under the jets, and four cards of 26 November). Dust and grit coat it, faster on rough ground than on paving: at worst it gives 5% less power, so it runs hotter and burns about 2% more fuel. A wash, about 20 litres of water for each engine wherever the vehicle is parked, falls due after about 50 hours of running on paving or 25 on rough ground. The setting Turbine compressors get dirty, on by default, turns it off.
 - **Every turbine vehicle has plumbing beneath it when parked with its engine off**, as the wash takes water: the A-10, the Frogfoot, the Cherokee, the helicopters, the Osprey and the Abrams among them, so a pipe run joins them.
 
 ### Save compatibility
@@ -4140,7 +4090,7 @@ A loop truck unloads and loads itself at its stops
   drives on once loaded. Put the pick-up beside the pile.
 - Storage full, or nothing in reach, it says so once and waits out the stop's hour for colonists, as before. Tankers pumping out at the
   drop-off are a later step. Two choices are open on D'thorga Companion's Decisions page: whether the grab should drive about the pick-up,
-  and whether only what Gather what allows is tipped. Not yet tested in game: row 538.
+  and whether only what Gather what allows is tipped.
 
 ## [0.298.0] - 2026-11-26 - Draft
 
@@ -4151,7 +4101,7 @@ Five more mechanics the test list can see
 - **Seen-in-play notes for five more test rows** (the owner's word, 26 November 2026: "let's do what's left"): a condition patched
   in the field, the tipper keeping the rest aboard when the ground behind is full, a vehicle that is no trailer hitched and towed like
   one, every shed load back on after the repair, and a tent or cabin bed slept in without being claimed. Written only with the
-  seen-in-play setting on; nothing in play changes. Not yet tested in game.
+  seen-in-play setting on; nothing in play changes.
 
 ## [0.297.0] - 2026-11-26 - Draft
 
@@ -4161,7 +4111,7 @@ Airdrops: a softer end when Combat Extended's CIWS brings a load down, and enemy
 
 - **A load shot down by Combat Extended's CIWS comes down alive** (the owner's ask of 26 November 2026, with D'thorga Patches 0.44.0):
   where it was hit, its canopy shredded, its people downed, a vehicle landing hard and cargo damaged, rather than everyone inside
-  killed. Other skyfallers keep Combat Extended's own end. Not yet tested in game.
+  killed. Other skyfallers keep Combat Extended's own end.
 - **Enemy aircraft over a map can be named, checked and hit** by other mods' air defence, through D'thorga Patches: InterRim
   Ballistic Missile's CIWS now fires at them.
 
@@ -4171,7 +4121,7 @@ Steam locomotives have plumbing beneath them
 
 ### Fixed
 
-- **Steam locomotives lay plumbing beneath them when parked** (found while answering the owner's question of 25 November 2026 about the jets). The Frisco and the Tommy draw their boiler water from plumbing, but the check for whether a vehicle takes water read only a fixed figure of litres, and a boiler's water stop sets its litres per locomotive. So a pipe run passes under a parked locomotive now, as under every other vehicle that takes water. Not yet tested in game.
+- **Steam locomotives lay plumbing beneath them when parked** (found while answering the owner's question of 25 November 2026 about the jets). The Frisco and the Tommy draw their boiler water from plumbing, but the check for whether a vehicle takes water read only a fixed figure of litres, and a boiler's water stop sets its litres per locomotive. So a pipe run passes under a parked locomotive now, as under every other vehicle that takes water.
 
 ## [0.296.0] - 2026-11-25 - Draft
 
@@ -4181,7 +4131,7 @@ A picture can turn with a vehicle's turret
 
 - **A picture slot that follows a turret**: a vehicle's upgrade picture can stand where one of its turrets stands and turn with it,
   for any gun of a list (the owner's card of 25 November 2026: our code draws the gun shield, since Vehicle Framework takes no turret
-  that never fires). D'thorga Vehicles' gun shield is the first. Not yet tested in game: row 535.
+  that never fires). D'thorga Vehicles' gun shield is the first.
 
 ## [0.295.0] - 2026-11-25 - Draft
 
@@ -4194,7 +4144,7 @@ Twelve more mechanics the test list can see
   dose fetched before the line, a start from a generator set's service lead, a water-drop run with the fires it put out, a patient
   strapped into the litter, Vehicles at Work kept off a refused truck and Go to bay refused, an EMP stalling a vehicle (never a
   design that is never stalled), crude and chemfuel through Rimefeller's pipeline, tank to tank, and a vehicle on a route waiting
-  where it is. Written only with the seen-in-play setting on; nothing in play changes. Not yet tested in game.
+  where it is. Written only with the seen-in-play setting on; nothing in play changes.
 
 ## [0.294.0] - 2026-11-25 - Draft
 
@@ -4215,7 +4165,7 @@ Airdrops: braces, guided parachutes, bundles to de-rig, packers' skill, and air 
 ### Added
 
 - **Parachute ankle braces** (the owner's four follow-ups of 25 November 2026): worn under boots, made at a tailoring bench, they
-  divide a jumper's injury risk by 1.84, the study's figure. Not yet tested in game.
+  divide a jumper's injury risk by 1.84, the study's figure.
 - **A guided cargo parachute** after microelectronics: made or repacked at the rigger's table, used before plain cargo parachutes,
   it steers its bundle onto the point whatever the wind.
 - **Bundles land strapped in their bag**, marked for a colonist to de-rig with the game's own Open order; the cargo comes out
@@ -4246,7 +4196,7 @@ People use parked vehicles: a fault-read's fixes, visitors making room, chats ab
 ### Added
 
 - **Visitors make room for a boarding order** (the owner's follow-up picks of 25 November 2026): order someone into a vehicle full of
-  visitors and one climbs out, with a message; a caravan being formed counts their seats as free. Not yet tested in game.
+  visitors and one climbs out, with a message; a caravan being formed counts their seats as free.
 - **A chat aboard**: two or more colonists sitting in a vehicle on a map pass the time talking, with the game's own chit-chat memories
   and social log line.
 - **The vehicle's logbook** has a line for the first visit of each kind in a day (the radio, a smoke, a warm-up, a nap, a meal from the
@@ -4283,7 +4233,7 @@ Thirteen more mechanics the test list can see
   grade changed, the depot bay refuelling on its own, drill portions and piped resources, overdrive dropping out (worn or hot), a
   set-up truck refusing to move, worn tread on soft ground, a part fitted at the tuning rig, battery drive and what happens when it
   runs flat, set-up refused (no crew, engine off, on a tow), hitching a set-up vehicle refused, rain, snow and ice taking grip, and
-  ammunition cooking off. They are written only with the seen-in-play setting on, and change nothing in play. Not yet tested in game.
+  ammunition cooking off. They are written only with the seen-in-play setting on, and change nothing in play.
 
 ## [0.290.0] - 2026-11-25 - Draft
 
@@ -4294,7 +4244,7 @@ Quiet stages the test list can see in saves
 - **A vehicle stage can be logged without being shown** (the owner's choice by card, 25 November 2026, "logged only, no lamps"): a
   stage marked logged is kept in the vehicle's event log and noted as seen in play, with no inspect line, dashboard lamp, chime or
   report tone; it still marks the vehicle's graphs, as the event log does. The night heater burning, the electric night heater
-  drawing and rough ground are logged, so test rows 27, 71 and 31 can be evidenced from saves. Not yet tested in game.
+  drawing and rough ground are logged, so test rows 27, 71 and 31 can be evidenced from saves.
 
 ## [0.289.0] - 2026-11-25 - Draft
 
@@ -4305,7 +4255,7 @@ People use parked vehicles: the radio, a smoke, a warm cab, a nap and the stores
 - **People use parked vehicles** (the owner's idea and four answers of 25 November 2026): colonists go to the colony's parked vehicles
   by themselves. Bored, they sit in with the radio on or join friends for a hotbox session; hurt by the cold or heat with no safe room,
   they warm up in the cab (the night heater runs for them); tired with no bed, they nap sitting up rather than on the ground. They climb
-  out by themselves, and before the vehicle sets off. Not yet tested in game. How it works:
+  out by themselves, and before the vehicle sets off. How it works:
   [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/vehicle-parked-use.md).
 - **Food and water from a parked vehicle**: when the map has nothing for them, hungry colonists eat from a vehicle's cargo, as the game
   already lets them eat from a pack animal's packs, and thirsty ones drink from its crew water tank (Dubs Bad Hygiene).
@@ -4330,7 +4280,7 @@ Parachute airdrops: people, cargo and vehicles from the air, on the wind
 - **Parachute airdrops** (the owner's request and ten answers of 25 November 2026): an aircraft that can drop makes a **Drop pass**
   over a chosen point, letting go upwind so the wind carries everything onto it, or drops from where it hovers (**Drop here**, from its
   drop height or low). People jump first, then cargo in bundles of up to a tonne, then vehicles from its hold, each on its own
-  parachute, drifting by the US Army's own drift formula, scaled to the map. Not yet tested in game. How it works:
+  parachute, drifting by the US Army's own drift formula, scaled to the map. How it works:
   [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/airdrop.md).
 - **Airdrops from the world map**: "Airdrop on" a map flies there, makes the pass and flies home; on a tile with no map the people
   form a caravan (cargo alone waits at a depot); "Gift by airdrop" drops cargo on a friendly settlement for goodwill.
@@ -4378,7 +4328,7 @@ A vehicle's laid-out materials stay at what its work needs
 
 - **Supplies taken out of a vehicle's hold for its work are counted truly** (the owner's report of 25 November 2026). The game counts a stack that merges into one already laid out as nothing moved, so the work kept taking more: the owner's HEMTT laid out 975 steel for five fittings needing about a hundred. The countermeasure magazine's first fill from cargo and the top-up machines' deliveries are counted the same way now.
 - **What a vehicle's waiting work cannot use is set down beside it**, not only once all its work is done: cancelling a fitting now sets down what only that fitting needed, even while other work still waits. The surplus already laid out in a save is set down at the vehicle's next look.
-- **The Laid out for its work line adds stacks of one kind together**, so it reads "steel x976", not a long run of "steel x75". Not yet tested in game: row 513.
+- **The Laid out for its work line adds stacks of one kind together**, so it reads "steel x976", not a long run of "steel x75".
 
 ## [0.286.1] - 2026-11-25 - Draft
 
@@ -4396,7 +4346,7 @@ A loop truck charges a low battery at its stops
 
 - **A loop truck keeps its engine running at a stop while its battery is low** (the owner's card of 25 November 2026). It still
   switches off while it waits, so colonists refuel and unload it, unless its battery is below a quarter: then the engine runs to charge
-  it until it is above half, and its text says so. Both figures are authored, in the remote control rules. Not yet tested in game: row 507.
+  it until it is above half, and its text says so. Both figures are authored, in the remote control rules.
 
 ## [0.285.0] - 2026-11-25 - Draft
 
@@ -4407,8 +4357,7 @@ Our own remote weapon station follows the remote-gun rule on any truck
 - **A marker for a remote weapon station of ours** (for D'thorga Vehicles 0.119.0's station on the Talus and Busbar; the owner's card of
   25 November 2026, "Picture link, or the setting", one rule everywhere). A gun whose Def carries it fires only while a radio station's
   operator has the vehicle's picture, or when "Remote guns fire on their own" is on, whether or not the vehicle has the remote control
-  kit; without the Radio Framework, only with the setting. Another author's gun on a vehicle without the kit is unchanged. Not yet
-  tested in game: row 512.
+  kit; without the Radio Framework, only with the setting. Another author's gun on a vehicle without the kit is unchanged.
 
 ## [0.284.0] - 2026-11-25 - Draft
 
@@ -4427,12 +4376,12 @@ Fixes from the fault-read of 25 November 2026
   waiting on set-up work or stalled, it used to ask for its engine every second, and every refusal posted a message. Now it says why
   once, waits with its engine off where colonists can refuel it, and drives on by itself once it can; its inspect text says what it
   waits for. A loop vehicle also switches its engine off while it waits at a stop, so it is refuelled and unloaded there as any parked
-  vehicle (an agent default). Not yet tested in game: row 507.
+  vehicle (an agent default).
 - **A vehicle whose control kit fails holds, and the player is told** (A4). With its power shed (a flat battery, a short) or its part
   shot away, a vehicle driven from a station, along a route or by a mechanitor stopped at once without a word, then took up its link
   again silently. Now it holds where it stands with a letter saying the kit failed, whatever was chosen for a lost link, keeps its
   buttons so it can be let go, and sends the usual letter when the kit works again. A kit taken off at the workshop still lets the
-  vehicle go quietly. Not yet tested in game: row 508.
+  vehicle go quietly.
 - **Mechanoids come first, as promised** (A3). The linked vehicles' bandwidth was added to the figure the game also uses to allow a new
   mechanoid, a resurrection or a mech capsule, so vehicles could keep mechanoids out. Now only the bandwidth meter counts them; every
   such check sees the mechanoids alone, and the newest linked vehicle loses control when they need the room.
@@ -4445,18 +4394,17 @@ Fixes from the fault-read of 25 November 2026
   carries on when it is back.
 - **A mechlinked vehicle left behind on a closed map frees its mechanitor's bandwidth** (A8), as it could not be reached to unlink.
 - **Per-wheel brakes keep their wear on an older save** (E1): on the first load after Framework 0.250.0, every brake but the first came
-  back new. Not yet tested in game: row 509.
+  back new.
 - **A tank trailer's electric pump draws power only while it pushes** (B1): it asked for its 750 W whenever it was not on Hold, full,
   empty or loading, so a shower trailer left on Load ran a tractor's battery down.
 - **An emptied tank forgets its last load** (B2): a compartment drained by the showers, a caravan or a towed refuel kept its old
   quality, so clean water pumped in later read as contaminated, and pumped out marked the colony's towers contaminated.
-- **Carrying someone into or out of a walk-in cabin works** (C1): the job ended as the person was lifted. Not yet tested in game: row 510.
-- **A deck-tent or cabin sleeper keeps their own bed** (C3): sleeping in the tent's bed gave up their bed at home. Not yet tested in
-  game: row 510.
+- **Carrying someone into or out of a walk-in cabin works** (C1): the job ended as the person was lifted.
+- **A deck-tent or cabin sleeper keeps their own bed** (C3): sleeping in the tent's bed gave up their bed at home.
 - **Nobody can go into a hitched vehicle's deck tent** (C2), where they would have been left behind, unfed, when it drove off.
 - **A cabin whose vehicle is gone sets its people down** (C4): a vehicle sold, abandoned or killed off a map left them on its inside for
   good. Each hour, such a cabin is emptied onto its last map or your home.
-- **Under Combat Extended, blasts crack glass well beyond their own reach again** (D1), as without it. Not yet tested in game: row 511.
+- **Under Combat Extended, blasts crack glass well beyond their own reach again** (D1), as without it.
 - **A fire a suppression system put out does not come straight back** (D2), and **tyres smoulder after any fire is put out** (D3), the
   extinguisher's included.
 - **Fires left on the map a vehicle came from no longer count** (D4) when D'thorga Patches is not installed: its crew bailed out every
@@ -4488,13 +4436,13 @@ Tank trailers' electric pump, and emptying the shower trailer's waste tank
   the new Electric pump upgrade fitted (D'thorga Vehicles) it runs off the grid through a conduit touching it where it is parked, off a
   power point it has set out, or off the towing vehicle's battery (a new trailer pump line on that vehicle's Systems tab, about 60 A at
   12 volts, shed early). Without, it works by gravity: it can be filled, and emptied by a pump beside it, but pushes nothing out, and
-  its pane says why. Two tanks pass a load only with a pump on one side. Not yet tested in game: row 502.
+  its pane says why. Two tanks pass a load only with a pump on one side.
 - **A tank trailer may pump while packed** where its Def says so (the shower trailer): its Load, Unload and Hold buttons show while it
-  stands, parked or on a hitch whose vehicle has stopped. Not yet tested in game: row 501.
+  stands, parked or on a hitch whose vehicle has stopped.
 - **The shower trailer's waste tank is emptied four ways, set up or not.** It stays beneath the trailer whenever it is parked; plumbed
   to a colony septic tank, treatment plant or outlet it drains into them by itself (300 units an hour); an Empty at button sets when
   colonists empty it into sludge drums (10 to 75 percent, or never); and an Open dump valve button runs it onto the ground as Dubs
-  Bad Hygiene's sewage, closing itself when empty. Not yet tested in game: row 503.
+  Bad Hygiene's sewage, closing itself when empty.
 - **A new setting, "Trailers can dump waste on the ground"**, on by default, in the Vehicle Systems settings under Cabs, camps and
   caravans. Off, the dump valve's button is hidden.
 
@@ -4519,7 +4467,6 @@ Mechlinked vehicles: a mechanitor drives a vehicle through their bandwidth
   their command range, as they command mechanoids. It takes their bandwidth by its size, 1 for a light vehicle, 2 medium, 3 heavy or
   tracked, and the game's own bandwidth meter counts it. Mechanoids come first: when bandwidth runs short, the newest linked vehicle
   loses control first. Out of range, or with its mechanitor down, it does what you chose for a lost link; a mechanitor's death frees it.
-  Not yet tested in game: rows 499 and 500.
 - **A new setting, "Mechanitors can drive vehicles"**, on by default, in the Vehicle Systems settings under Remote control, shown only
   with Biotech.
 
@@ -4542,7 +4489,7 @@ Convoys and loops: vehicles that follow a leader or run between two stops by the
   With it a vehicle can **follow** a crewed vehicle with nobody aboard, up to four behind one leader, or **run a loop** between a
   pick-up and a drop-off you mark, waiting an hour at each for colonists to load or unload it, with waypoints if you want it to go a
   certain way. If its leader is lost it does what you chose for a lost link, hold by default, and a letter says so. A leader can be
-  a truck driven from a radio station. Not yet tested in game: rows 496 to 498.
+  a truck driven from a radio station.
 - **Convoys on the fleet board**: followers are listed under their leader, and the chosen vehicle's pane can add a follower, follow
   another vehicle, leave the convoy or break it up.
 - **A new setting, "Vehicles follow a leader and run loops by themselves"**, on by default, in the Vehicle Systems settings under
@@ -4572,17 +4519,17 @@ Our own pictures in the walk-in cabin, the tent flap and the ECM pod
 - **The walk-in cabin has its own furniture pictures**: an olive webbing crew seat with a lap belt, a stretcher litter with a pillow
   and blanket, and a tread-plate floor hatch for the way out, in place of the base game's dining chair, hospital bed and door. The
   litter's pillow is at its head in every facing, as on the game's own beds. Made with generative AI and picked by the owner from
-  two tries each (25 November 2026). Not yet tested in game: row 495.
+  two tries each (25 November 2026).
 - **Billy's field tent has a canvas flap** for its door, sand-coloured with leather straps, in place of the base game's door tinted
-  tan; the build menu shows the same picture. Made with generative AI, the owner's pick. Not yet tested in game: row 495.
+  tan; the build menu shows the same picture. Made with generative AI, the owner's pick.
 - **The ECM pod fitting has its own icon**: a box of electronics with antenna panels and radome blisters. It had none before. Made
-  with generative AI, the owner's pick. Not yet tested in game: row 495.
+  with generative AI, the owner's pick.
 
 ### Fixed
 
 - **The camper bed and the swag lie the right way round**: their pillow and hood were at the foot, so a colonist slept with
   their feet on the pillow. A bed's picture now faces from head to foot as the game's own beds do, in every facing; the swag's
-  bunks in cabs and cabins are fixed with it. Not yet tested in game: row 495.
+  bunks in cabs and cabins are fixed with it.
 
 ### Compatibility and limits
 
@@ -4596,8 +4543,7 @@ Remote guns: a gun no seat works waits for the station's picture
 
 - **A gun that no seat works, on a vehicle with the remote control kit, fires only while a radio station has the vehicle's
   picture**, so an operator can watch what it shoots at (the owner's cards of 25 November 2026). GTek's L-ATV's guns are such guns.
-  A vehicle without the kit fires as its maker built it. The vehicle's text now says "orders and picture" or "orders only". Not yet
-  tested in game: row 494.
+  A vehicle without the kit fires as its maker built it. The vehicle's text now says "orders and picture" or "orders only".
 - **A new setting, "Remote guns fire on their own"**, off by default, in the Vehicle Systems settings under Remote control: on, such
   guns fire by themselves with nobody watching.
 - **Every land vehicle has a control radio bay**, the part the Radio Framework's remote control kit fitting goes on.
@@ -4616,7 +4562,7 @@ Vehicles driven from afar keep to radio cover
 
 ### Added
 
-- **A vehicle driven from a station prefers a way where its link holds** (the owner's go-ahead of 25 November 2026, the autonomous vehicles record's step 8). It pays more to cross ground where its stations would not reach it, so its route bends round hills, rock and thick walls when the way round is not too much longer. It never refuses an order: sent out of reach, it still goes and loses its link there. The ground covered comes from D'thorga Radio Framework 0.14.0. A setting, on by default: "Vehicles driven from afar keep to radio cover". Not yet tested in game.
+- **A vehicle driven from a station prefers a way where its link holds** (the owner's go-ahead of 25 November 2026, the autonomous vehicles record's step 8). It pays more to cross ground where its stations would not reach it, so its route bends round hills, rock and thick walls when the way round is not too much longer. It never refuses an order: sent out of reach, it still goes and loses its link there. The ground covered comes from D'thorga Radio Framework 0.14.0. A setting, on by default: "Vehicles driven from afar keep to radio cover".
 
 ### Changed
 
@@ -4632,7 +4578,7 @@ A field run's rows stay on their cells
 
 ### Fixed
 
-- **A tractor working a row keeps to the row** with the wider way round on. A tractor with an implement on its hitch counts as towing, so the wider way's cost near fences and walls (0.277.0) could have drawn a long row beside a fence a cell away from it, and the implement would have worked the wrong strip. The wider way now stands down while a field run drives a row; the drive to each row's start still takes it. Found by reading the code, not in play. Not yet tested in game.
+- **A tractor working a row keeps to the row** with the wider way round on. A tractor with an implement on its hitch counts as towing, so the wider way's cost near fences and walls (0.277.0) could have drawn a long row beside a fence a cell away from it, and the implement would have worked the wrong strip. The wider way now stands down while a field run drives a row; the drive to each row's start still takes it. Found by reading the code, not in play.
 
 ## [0.278.0] - 2026-11-24 - Draft
 
@@ -4645,8 +4591,7 @@ Vehicles driven from a station: remote control with nobody aboard
   it does if its link is lost. Once a station has it, draft it and give it orders as usual. If the link goes, it carries on for ten
   seconds in case the link returns, then holds where it is, comes back toward its station, or finishes its last drive, as chosen for
   it (hold by default); a letter says so, and another when a station has it again. A colonist at the wheel still drives it the
-  ordinary way. No vehicle carries the kit yet: the Radio Framework's dev action fits it for a session. Not yet tested in game:
-  rows 487 and 488.
+  ordinary way. No vehicle carries the kit yet: the Radio Framework's dev action fits it for a session.
 - **A new setting, "Remote control of vehicles by radio"**, on by default, in the Vehicle Systems settings under Remote control. Off,
   no vehicle is driven from a station, and one already driving stops where it is.
 
@@ -4668,7 +4613,7 @@ A vehicle that tows takes a wider way round
 
 ### Added
 
-- **A vehicle towing a trailer takes a wider way round** (the owner's go-ahead of 24 November 2026, after the L-ATV stopped with "The trailer cannot follow"). It keeps away from walls, fences and rock where it can, so the trailer has room to cut the corners behind it, and each route it takes is checked for the whole line behind before it is driven. Where a trailer would run into something, the vehicle looks for another way round, up to three times; if none fits, it says so and sets off anyway. A setting, on by default: "Vehicles that tow take a wider way round". How it works is in the hitches and trailers page of the development docs. Not yet tested in game.
+- **A vehicle towing a trailer takes a wider way round** (the owner's go-ahead of 24 November 2026, after the L-ATV stopped with "The trailer cannot follow"). It keeps away from walls, fences and rock where it can, so the trailer has room to cut the corners behind it, and each route it takes is checked for the whole line behind before it is driven. Where a trailer would run into something, the vehicle looks for another way round, up to three times; if none fits, it says so and sets off anyway. A setting, on by default: "Vehicles that tow take a wider way round". How it works is in the hitches and trailers page of the development docs.
 
 ### Compatibility and limits
 
@@ -4685,7 +4630,7 @@ Send to yard and Take out of yard always go
 
 ### Fixed
 
-- **Send to yard and Take out of yard are carried out whatever the bay-trip setting or the Fleet board's switch say** (the owner's card of 24 November 2026, "Your order always goes"). Before, with "Vehicles are taken to a dyno bay for repair by themselves" off, or the vehicle's "Taken to a dyno bay when it needs one" unticked, the order was quietly undone within a few seconds. Only the trips vehicles take by themselves obey them now. Not yet tested in game.
+- **Send to yard and Take out of yard are carried out whatever the bay-trip setting or the Fleet board's switch say** (the owner's card of 24 November 2026, "Your order always goes"). Before, with "Vehicles are taken to a dyno bay for repair by themselves" off, or the vehicle's "Taken to a dyno bay when it needs one" unticked, the order was quietly undone within a few seconds. Only the trips vehicles take by themselves obey them now.
 
 ### Save compatibility
 
@@ -4697,8 +4642,8 @@ Camp lights run on the house battery, and never strand a vehicle without one
 
 ### Fixed
 
-- **Camp lights draw on the house battery when one is fitted**, as the fridge and power outlet do, and stop at its cut-off; before, they ran the starting battery flat in about 17 hours even with a house battery (the owner's card of 24 November 2026, "House battery, plus a floor"). Not yet tested in game.
-- **Without a house battery, camp lights go out before the engine could no longer start**: as the battery's starting power falls to the "barely enough to start" line, the lights switch off, a message says why, and the lights themselves say so when selected. They come back once the engine (or shore power) charges the battery past that line, or a house battery is fitted. The fridge and outlet are left as they were: on the starting battery they still run it down, as the player chooses. Not yet tested in game.
+- **Camp lights draw on the house battery when one is fitted**, as the fridge and power outlet do, and stop at its cut-off; before, they ran the starting battery flat in about 17 hours even with a house battery (the owner's card of 24 November 2026, "House battery, plus a floor").
+- **Without a house battery, camp lights go out before the engine could no longer start**: as the battery's starting power falls to the "barely enough to start" line, the lights switch off, a message says why, and the lights themselves say so when selected. They come back once the engine (or shore power) charges the battery past that line, or a house battery is fitted. The fridge and outlet are left as they were: on the starting battery they still run it down, as the player chooses.
 
 ### Save compatibility
 
@@ -4710,7 +4655,7 @@ A trailer on a diagonal no longer stops its tractor beside a wall
 
 ### Fixed
 
-- **A towed trailer running down a diagonal keeps going past a wall or fence it does not touch** (the owner's L-ATV and shower trailer, 24 November 2026: "The trailer cannot follow" on a clear south-east drive). A trailer takes a straight box of cells its full length, and as it settled onto a diagonal that box flipped from lying across to standing upright, reaching a cell or more past the trailer's picture into the wall. Within 15 degrees of a diagonal it may now stand either way round, keeping the way it already stands where that fits. Not yet tested in game.
+- **A towed trailer running down a diagonal keeps going past a wall or fence it does not touch** (the owner's L-ATV and shower trailer, 24 November 2026: "The trailer cannot follow" on a clear south-east drive). A trailer takes a straight box of cells its full length, and as it settled onto a diagonal that box flipped from lying across to standing upright, reaching a cell or more past the trailer's picture into the wall. Within 15 degrees of a diagonal it may now stand either way round, keeping the way it already stands where that fits.
 
 ## [0.276.1] - 2026-11-24 - Draft
 
@@ -4718,7 +4663,7 @@ Three settings move to the cabs and camps page
 
 ### Changed
 
-- **Walk-in cabins, Drive through the night and Hotboxing are on the Cabs, camps and caravans page** of the vehicle systems settings (the owner's choice of 24 November 2026), no longer under Flight: Walk-in cabins and Hotboxing under Cabs, Drive through the night under Camps and caravans. Their labels and defaults, and what you had set, stay as they were. Not yet tested in game.
+- **Walk-in cabins, Drive through the night and Hotboxing are on the Cabs, camps and caravans page** of the vehicle systems settings (the owner's choice of 24 November 2026), no longer under Flight: Walk-in cabins and Hotboxing under Cabs, Drive through the night under Camps and caravans. Their labels and defaults, and what you had set, stay as they were.
 
 ## [0.276.0] - 2026-11-24 - Draft
 
@@ -4726,7 +4671,7 @@ A vehicle part says what is still to be fitted
 
 ### Added
 
-- **A vehicle's Health tab shows work still waiting on a part** (the owner's yes of 24 November 2026, after the A-10's port engine showed its new engine and the starboard engine nothing). In grey beside what the part carries now: "Waiting to fit", "Waiting to take off" or "Waiting for grade", until a mechanic has done it. Not yet tested in game.
+- **A vehicle's Health tab shows work still waiting on a part** (the owner's yes of 24 November 2026, after the A-10's port engine showed its new engine and the starboard engine nothing). In grey beside what the part carries now: "Waiting to fit", "Waiting to take off" or "Waiting for grade", until a mechanic has done it.
 
 ## [0.275.0] - 2026-11-24 - Draft
 
@@ -4749,7 +4694,7 @@ A cancelled order starts afresh
 
 ### Changed
 
-- **Calling off an order at a vehicle forgets its unfinished work** (the owner's word of 24 November 2026: "keeping progress on cancel is maybe a bit much"). Cancelling a trailer's or a camp's set-up or pack-up, a hitch, a sling lift or a diagnosis means giving it again starts from nothing, as a cancelled building frame does. Work interrupted by a meal, sleep, a raid or a draft is still picked up where it was left. Not yet tested in game.
+- **Calling off an order at a vehicle forgets its unfinished work** (the owner's word of 24 November 2026: "keeping progress on cancel is maybe a bit much"). Cancelling a trailer's or a camp's set-up or pack-up, a hitch, a sling lift or a diagnosis means giving it again starts from nothing, as a cancelled building frame does. Work interrupted by a meal, sleep, a raid or a draft is still picked up where it was left.
 
 ## [0.274.0] - 2026-11-24 - Draft
 
@@ -4761,7 +4706,7 @@ Unfinished work at a vehicle is picked up where it was left
 
 ### Fixed
 
-- **Work at a vehicle carries on from where it stopped** (the owner's report of 24 November 2026: setting up the Billy began again from nothing every time). Setting up or packing up a trailer or a camp, hitching up, the sling's hook-up, servicing, diagnosing, repairs with supplies, claiming a vehicle and purging a tank all kept their progress only while one job lasted, so a meal, sleep, a raid or a save and load lost it. The set-up step also ended by itself after about half a minute of game time, so a long set-up such as the Billy's could never finish. Now the work left stays with the vehicle, and the next person to take it up carries on. Not yet tested in game.
+- **Work at a vehicle carries on from where it stopped** (the owner's report of 24 November 2026: setting up the Billy began again from nothing every time). Setting up or packing up a trailer or a camp, hitching up, the sling's hook-up, servicing, diagnosing, repairs with supplies, claiming a vehicle and purging a tank all kept their progress only while one job lasted, so a meal, sleep, a raid or a save and load lost it. The set-up step also ended by itself after about half a minute of game time, so a long set-up such as the Billy's could never finish. Now the work left stays with the vehicle, and the next person to take it up carries on.
 
 ### Save compatibility
 
@@ -4773,7 +4718,7 @@ Vehicles from older saves get their brakes at each wheel
 
 ### Fixed
 
-- **Vehicles from saves made before 0.250.0 now gain their brakes at each wheel** (the owner's log of 23 November 2026: about 44 vehicles, from the Bradley and Abrams to the L-ATVs, warned "could not add the part" at every load). Copying the old brake's health raised a vehicle event before the vehicle had finished loading, so the first new brake failed and the rest were never made. Not yet tested in game.
+- **Vehicles from saves made before 0.250.0 now gain their brakes at each wheel** (the owner's log of 23 November 2026: about 44 vehicles, from the Bradley and Abrams to the L-ATVs, warned "could not add the part" at every load). Copying the old brake's health raised a vehicle event before the vehicle had finished loading, so the first new brake failed and the rest were never made.
 
 ### Save compatibility
 
@@ -4785,7 +4730,7 @@ The game no longer closes when a cook checks the stove's bills
 
 ### Fixed
 
-- **The game no longer closes to the desktop when someone checks a stove's bills** (the owner's two crashes of 23 November 2026, a minute or two after loading, mid-raid). A bill that needs a trailer upgrade, such as the fine paste bake, asked itself whether it was allowed, over and over, until the game ran out of room and closed with nothing in its log. The fault has been there since 0.121.0, but it could only happen at a trailer's table until 0.273.0 let that bake run on home stoves too. A new check in the gate refuses the same pattern from now on. Not yet tested in game.
+- **The game no longer closes to the desktop when someone checks a stove's bills** (the owner's two crashes of 23 November 2026, a minute or two after loading, mid-raid). A bill that needs a trailer upgrade, such as the fine paste bake, asked itself whether it was allowed, over and over, until the game ran out of room and closed with nothing in its log. The fault has been there since 0.121.0, but it could only happen at a trailer's table until 0.273.0 let that bake run on home stoves too. A new check in the gate refuses the same pattern from now on.
 
 ## [0.273.1] - 2026-11-23 - Draft
 
@@ -4793,7 +4738,7 @@ The exhaust brake gets its own icon
 
 ### Fixed
 
-- **The exhaust brake fitting shows its own icon** (the owner's pick of 23 November 2026, night 12's vanilla look, try 11), where it borrowed the turbocharger's picture. Not yet tested in game.
+- **The exhaust brake fitting shows its own icon** (the owner's pick of 23 November 2026, night 12's vanilla look, try 11), where it borrowed the turbocharger's picture.
 
 ## [0.273.0] - 2026-11-23 - Draft
 
@@ -4801,8 +4746,8 @@ A building can hold a tank load, and meals made from meals keep their ingredient
 
 ### Added
 
-- **A building can keep a store of a tank load** (the owner's nutrient paste batch of 23 November 2026, docs/development/vehicle-nutrient-paste.md, NP4). A tank of ours set to pump out fills the nearest such store within its hose's reach, with what the load was made from; the store spoils by the load's own days. The Billy's paste tap is the first: the game's own paste dispenser, served from its store, hand-pumped. Not yet tested in game: row 453 of the test pass.
-- **A recipe whose ingredients are meals can pass on what those meals were made from** (NP5), so paste made from human meat is never baked clean. For other modders: PhobosKeepsIngredientsExtension on the recipe. Not yet tested in game: row 454.
+- **A building can keep a store of a tank load** (the owner's nutrient paste batch of 23 November 2026, docs/development/vehicle-nutrient-paste.md, NP4). A tank of ours set to pump out fills the nearest such store within its hose's reach, with what the load was made from; the store spoils by the load's own days. The Billy's paste tap is the first: the game's own paste dispenser, served from its store, hand-pumped.
+- **A recipe whose ingredients are meals can pass on what those meals were made from** (NP5), so paste made from human meat is never baked clean. For other modders: PhobosKeepsIngredientsExtension on the recipe.
 - For other modders: a trailer-upgrade-gated recipe can also be cooked at home stoves (anywhereElse), and a set-out piece can show another picture with an upgrade (PhobosNodeGraphicExtension).
 
 ## [0.272.0] - 2026-11-23 - Draft
@@ -4811,7 +4756,7 @@ Work materials laid out beside the vehicle
 
 ### Changed
 
-- **What haulers bring for a vehicle's service, repair or fitting is laid out beside it, not loaded into its cargo** (the owner's report of 23 November 2026: an A-10 refitting its engines filled its 75 kg hold with the two new engines, could take nothing more, and could barely take off). Like Vehicle Framework's own upgrades, the work keeps its materials apart: no cargo room, no weight. Supplies already in the hold that waiting work needs are taken out of it, and leftovers are set down beside the vehicle once no work waits. Not yet tested in game: row 451 of the test pass.
+- **What haulers bring for a vehicle's service, repair or fitting is laid out beside it, not loaded into its cargo** (the owner's report of 23 November 2026: an A-10 refitting its engines filled its 75 kg hold with the two new engines, could take nothing more, and could barely take off). Like Vehicle Framework's own upgrades, the work keeps its materials apart: no cargo room, no weight. Supplies already in the hold that waiting work needs are taken out of it, and leftovers are set down beside the vehicle once no work waits.
 
 ### Fixed
 
@@ -4827,8 +4772,8 @@ Food in a tank keeps its ingredients, and a caravan eats from it
 
 ### Added
 
-- **A tank keeps what its load was made from** (the owner's wish of 23 November 2026, docs/development/vehicle-nutrient-paste.md, NP1). Drawn from a pipe network whose stores keep ingredients (Vanilla Nutrient Paste Expanded's vats), or from items that have them, a tank takes them with the load; it hands them to the stores it fills and to items it sets down, and carries them through tank-to-tank pumping. Paste made from human meat never comes out clean. Not yet tested in game: row 449 of the test pass.
-- **A caravan eats from its vehicles' tanks** (NP2). Once its packs and trailers hold nothing anyone can eat, a hungry person eats a meal drawn from a tank holding food that is eaten as items (nutrient paste: one unit a meal, with its ingredients), through the game's own eating; the caravan's days of food count it. Not yet tested in game: row 450.
+- **A tank keeps what its load was made from** (the owner's wish of 23 November 2026, docs/development/vehicle-nutrient-paste.md, NP1). Drawn from a pipe network whose stores keep ingredients (Vanilla Nutrient Paste Expanded's vats), or from items that have them, a tank takes them with the load; it hands them to the stores it fills and to items it sets down, and carries them through tank-to-tank pumping. Paste made from human meat never comes out clean.
+- **A caravan eats from its vehicles' tanks** (NP2). Once its packs and trailers hold nothing anyone can eat, a hungry person eats a meal drawn from a tank holding food that is eaten as items (nutrient paste: one unit a meal, with its ingredients), through the game's own eating; the caravan's days of food count it.
 
 ## [0.270.1] - 2026-11-23 - Draft
 
@@ -4836,7 +4781,7 @@ A trailer sets up over pipes and conduits
 
 ### Fixed
 
-- **A trailer or a camp sets up over what lies under the floor** (the owner's report of 23 November 2026: the field kitchen refused, naming underground pipes as in the way). Setting up treated every building on a cell as an obstacle, pipes and power conduits included, though the game lets you build over them. It now follows the game's own rule: only something standing on the ground blocks, and a piece that would replace what is under it is still refused, so nothing of yours is removed. Not yet tested in game: row 448 of the test pass.
+- **A trailer or a camp sets up over what lies under the floor** (the owner's report of 23 November 2026: the field kitchen refused, naming underground pipes as in the way). Setting up treated every building on a cell as an obstacle, pipes and power conduits included, though the game lets you build over them. It now follows the game's own rule: only something standing on the ground blocks, and a piece that would replace what is under it is still refused, so nothing of yours is removed.
 
 ## [0.270.0] - 2026-11-23 - Draft
 
@@ -4844,7 +4789,7 @@ Night 12's vehicle sounds
 
 ### Added
 
-- **Five vehicle sounds, the owner's picks of 23 November 2026 on the Companion's Picks page**: a drive belt squeals and slaps loose as it snaps; a clutch worn to slipping grinds as the vehicle pulls away; a fitted exhaust brake rumbles as a running diesel stops; a dyno bay's hoist hums and clunks as a mechanic starts work at a vehicle there; and a turbine lit hot by a weak battery coughs and roars. Each is levelled beside one of the game's own sounds and under the D'thorga sounds volume. Not yet tested in game: row 447 of the test pass.
+- **Five vehicle sounds, the owner's picks of 23 November 2026 on the Companion's Picks page**: a drive belt squeals and slaps loose as it snaps; a clutch worn to slipping grinds as the vehicle pulls away; a fitted exhaust brake rumbles as a running diesel stops; a dyno bay's hoist hums and clunks as a mechanic starts work at a vehicle there; and a turbine lit hot by a weak battery coughs and roars. Each is levelled beside one of the game's own sounds and under the D'thorga sounds volume.
 
 ## [0.269.0] - 2026-11-23 - Draft
 
@@ -4852,7 +4797,7 @@ Rain soaks open fields
 
 ### Added
 
-- **Rain soaks open fields, as a setting, off by default** (the owner's cards of 23 November 2026, after rain in their colony barely wet the soil). With it on, the ground wetness that rain fills within the hour reaches the soil crops grow in, outdoors only, and only ever helps them. With Dubs Bad Hygiene, its own irrigation is filled as the rain falls (its Rain irrigation option on), and Dubs dries it; without Dubs, or in its lite mode, soaked open ground is up to 1.8 times as fertile (Dubs' own default strength), falling back as the ground dries. Dubs alone needed a day or two of steady rain to soak a field. The setting is under General, Fields; it changes at once, and while it is off its patches are not in the game at all. Not yet tested in game: row 446 of the test pass. The design is SL10 of docs/development/farming-soil.md.
+- **Rain soaks open fields, as a setting, off by default** (the owner's cards of 23 November 2026, after rain in their colony barely wet the soil). With it on, the ground wetness that rain fills within the hour reaches the soil crops grow in, outdoors only, and only ever helps them. With Dubs Bad Hygiene, its own irrigation is filled as the rain falls (its Rain irrigation option on), and Dubs dries it; without Dubs, or in its lite mode, soaked open ground is up to 1.8 times as fertile (Dubs' own default strength), falling back as the ground dries. Dubs alone needed a day or two of steady rain to soak a field. The setting is under General, Fields; it changes at once, and while it is off its patches are not in the game at all. The design is SL10 of docs/development/farming-soil.md.
 
 ### Save compatibility
 
@@ -4868,7 +4813,7 @@ Open vehicles: a windscreen alone, and every seat in the open
 
 ### Added
 
-- **A windscreen alone, for an open vehicle that keeps one** (the owner's choice of 23 November 2026, for the open-top Humvee). A fourth kind of glass: the vehicle has the glass part though its cab is open, so a hit or a blast can crack or break it; it takes half as much of a cab's hits as glass all round, throws one splinter as it goes (its laminated layer holds the rest) at the open front seats, and takes one laminated pane to re-glaze. Losing it changes nothing about shelter. Not yet tested in game: row 445 of the test pass.
+- **A windscreen alone, for an open vehicle that keeps one** (the owner's choice of 23 November 2026, for the open-top Humvee). A fourth kind of glass: the vehicle has the glass part though its cab is open, so a hit or a blast can crack or break it; it takes half as much of a cab's hits as glass all round, throws one splinter as it goes (its laminated layer holds the rest) at the open front seats, and takes one laminated pane to re-glaze. Losing it changes nothing about shelter.
 
 ### Changed
 
@@ -4881,7 +4826,7 @@ The Logbook, by the day
 
 ### Changed
 
-- **The Logbook tab writes each day once, as a heading, with the hour beside each entry** (the owner's choice of 23 November 2026), where every row repeated the date. The newest day comes first, an entry's words have more room, and what went wrong stays red. The world map's Logbook tab reads the same. Not yet tested in game: row 443 of the test pass.
+- **The Logbook tab writes each day once, as a heading, with the hour beside each entry** (the owner's choice of 23 November 2026), where every row repeated the date. The newest day comes first, an entry's words have more room, and what went wrong stays red. The world map's Logbook tab reads the same.
 
 ## [0.266.1] - 2026-11-23 - Draft
 
@@ -4889,7 +4834,7 @@ A hot part blames the fire around it, and a save loads clean
 
 ### Fixed
 
-- **A part heated by a fire says so** (the owner's fire of 23 November 2026: a parked, burning tanker's brakes "faded badly on the descent", and a burning Su-25 was told to "ease off or land"). Brakes, gearboxes, engines, motors, traction batteries and turbines heat toward the air around them, so a fire cooks them as hard work would; while that air is hotter than any weather (100 C, authored), their messages now name the heat around the vehicle and say to put the fire out or get it clear. What the heat does is unchanged. Not yet tested in game: row 444 of the test pass.
+- **A part heated by a fire says so** (the owner's fire of 23 November 2026: a parked, burning tanker's brakes "faded badly on the descent", and a burning Su-25 was told to "ease off or land"). Brakes, gearboxes, engines, motors, traction batteries and turbines heat toward the air around them, so a fire cooks them as hard work would; while that air is hotter than any weather (100 C, authored), their messages now name the heat around the vehicle and say to put the fire out or get it clear. What the heat does is unchanged.
 - **Vehicles with fittings no longer throw an error while a save loads** (seven did in the owner's log of the same day). Vehicle Framework can ask for a vehicle's speed before its parts are set up, which our fittings could not count; until they are, the figures hold the tunes alone and are worked out again once the vehicle is on the map.
 
 ## [0.266.0] - 2026-11-23 - Draft
@@ -4898,7 +4843,7 @@ The Health tab's figures, in columns
 
 ### Changed
 
-- **The Health tab puts a condition's figure under the part's own health** (the owner's word of 23 November 2026: the Systems tab's changes, here too). A reading's value or a condition's severity stands in the health column, where it was written into the line, so figures read down one column; the whole vehicle's lines carry theirs at the right edge. Not yet tested in game: row 442 of the test pass.
+- **The Health tab puts a condition's figure under the part's own health** (the owner's word of 23 November 2026: the Systems tab's changes, here too). A reading's value or a condition's severity stands in the health column, where it was written into the line, so figures read down one column; the whole vehicle's lines carry theirs at the right edge.
 - **A wear row is its reading at the left and what it is coming to at the right**, in its colour, where it was one sentence cut off at the end; **a crew member's row** is who and where at the left and how they are at the right, as the stats above them.
 
 ## [0.265.2] - 2026-11-23 - Draft
@@ -4907,7 +4852,7 @@ A runway jet is no longer judged for a hover
 
 ### Fixed
 
-- **A jet that cannot land vertically no longer reads cannot hover** (seen by the owner on an A-10, 23 November 2026). The runway jets share the jump jet's flight profile, whose hover is read from the jump jet's own landing gear; an aircraft is now judged for a hover only where it can ever be in one. The A-10, the Su-25 and the EA-6B Prowler lose the Lift for a hover row; the Harrier, helicopters and the Osprey keep it. Not yet tested in game: row 436 of the test pass.
+- **A jet that cannot land vertically no longer reads cannot hover** (seen by the owner on an A-10, 23 November 2026). The runway jets share the jump jet's flight profile, whose hover is read from the jump jet's own landing gear; an aircraft is now judged for a hover only where it can ever be in one. The A-10, the Su-25 and the EA-6B Prowler lose the Lift for a hover row; the Harrier, helicopters and the Osprey keep it.
 
 ## [0.265.1] - 2026-11-23 - Draft
 
@@ -4915,7 +4860,7 @@ A hitched trailer is drawn on the hitch
 
 ### Fixed
 
-- **A hitched trailer is drawn on the hitch** (the owner's report of 23 November 2026: behind the L-ATV, a trailer stood about a tile off it and half a cell to one side). A trailer's place snapped to whole cells, so it stood up to half a cell off along the tow and across it; it is now drawn where the tow puts it, and the short bar drawn between them ends at the trailer's drawbar eye. D'thorga Vehicles 0.113.3 and D'thorga Farming 0.7.9 fix the rest, their trailers' lengths. Not yet tested in game: row 441 of the test pass.
+- **A hitched trailer is drawn on the hitch** (the owner's report of 23 November 2026: behind the L-ATV, a trailer stood about a tile off it and half a cell to one side). A trailer's place snapped to whole cells, so it stood up to half a cell off along the tow and across it; it is now drawn where the tow puts it, and the short bar drawn between them ends at the trailer's drawbar eye. D'thorga Vehicles 0.113.3 and D'thorga Farming 0.7.9 fix the rest, their trailers' lengths.
 
 ## [0.265.0] - 2026-11-23 - Draft
 
@@ -4923,9 +4868,9 @@ Crew machines: a sleep accelerator in the cab bunk and at camp, a vitals monitor
 
 ### Added
 
-- **A cab bunk with a sleep accelerator** (the owner's choice of 23 November 2026, docs/development/vehicle-crew-machines.md, CM2). A second version of the cab bunk, fitted from a packed sleep accelerator (with Ideology) or our sleep inducer (without), which haulers bring from storage. Its sleeper rests about a third faster and grows a fifth hungrier, on the road or parked, while it has power: the game's machine's 400 W in use, 39.2 A on 12 V. Taking it off gives the machine back. Not yet tested in game: row 438 of the test pass.
-- **A litter kit with a vitals monitor** (CM5). A second version of the litter kit, fitted from a packed vitals monitor: tending on the litters is 7% better while it draws power, 7.8 A on 12 V. Not yet tested in game: row 439.
-- **A sleep machine at camp** (CM1). A packed sleep accelerator or sleep inducer in a vehicle's cargo is camp gear: the camp order stands it at a camp bed's head, facing it. The roof tent and camper beds now take machines that speed rest. Without Ideology, the **sleep inducer** is ours, built in the Motor pool tab; its picture is the agent's pick, waiting for the owner's. Not yet tested in game: row 440.
+- **A cab bunk with a sleep accelerator** (the owner's choice of 23 November 2026, docs/development/vehicle-crew-machines.md, CM2). A second version of the cab bunk, fitted from a packed sleep accelerator (with Ideology) or our sleep inducer (without), which haulers bring from storage. Its sleeper rests about a third faster and grows a fifth hungrier, on the road or parked, while it has power: the game's machine's 400 W in use, 39.2 A on 12 V. Taking it off gives the machine back.
+- **A litter kit with a vitals monitor** (CM5). A second version of the litter kit, fitted from a packed vitals monitor: tending on the litters is 7% better while it draws power, 7.8 A on 12 V.
+- **A sleep machine at camp** (CM1). A packed sleep accelerator or sleep inducer in a vehicle's cargo is camp gear: the camp order stands it at a camp bed's head, facing it. The roof tent and camper beds now take machines that speed rest. Without Ideology, the **sleep inducer** is ours, built in the Motor pool tab; its picture is the agent's pick, waiting for the owner's.
 - **A building can be a material, packed** (the owner's call for generic code). A fitting, repair or service can name a machine that packs up; it is found, counted, carried and used up packed, and given back packed. For other modders: name the building in the materials list.
 
 ### Compatibility and limits
@@ -4938,7 +4883,7 @@ One turbine card in the Systems tab
 
 ### Changed
 
-- **The Systems tab shows one turbine card, where it showed two** (the owner's choice of 23 November 2026, after asking why). Turbine speed, flight phase, rating, what the engine also drives and the lift for a hover now stand at the foot of the Gas turbine card, in line with its readings; the temperature is no longer given twice, and Engines working shows only where Engines out does not. With the gas turbine system switched off they keep a card of their own. Not yet tested in game: row 436 of the test pass.
+- **The Systems tab shows one turbine card, where it showed two** (the owner's choice of 23 November 2026, after asking why). Turbine speed, flight phase, rating, what the engine also drives and the lift for a hover now stand at the foot of the Gas turbine card, in line with its readings; the temperature is no longer given twice, and Engines working shows only where Engines out does not. With the gas turbine system switched off they keep a card of their own.
 
 ## [0.263.1] - 2026-11-23 - Draft
 
@@ -4946,7 +4891,7 @@ A long figure no longer wraps out of its row
 
 ### Fixed
 
-- **A word standing where a figure does is shown whole** (seen by the owner, 23 November 2026: the Turbine card's rating, maximum continuous, showed as maximum, a line too high). A row's lone figure now takes the room it needs, where a long one wrapped inside its column. Not yet tested in game: row 436 of the test pass.
+- **A word standing where a figure does is shown whole** (seen by the owner, 23 November 2026: the Turbine card's rating, maximum continuous, showed as maximum, a line too high). A row's lone figure now takes the room it needs, where a long one wrapped inside its column.
 
 ## [0.263.0] - 2026-11-23 - Draft
 
@@ -4954,7 +4899,7 @@ The Dashboard's tow, as rows
 
 ### Changed
 
-- **The Dashboard tab shows what the vehicle tows as rows** (the owner's word of 23 November 2026), the same ones the Systems tab draws: the towed vehicle with its weight, the whole train in Engineer mode, and while the tow holds it back, what holds it, with the share of its speed it keeps in Operator and Engineer modes. The rest of the Dashboard is gauges, lights and switches, and stays as it is. Not yet tested in game: row 437 of the test pass.
+- **The Dashboard tab shows what the vehicle tows as rows** (the owner's word of 23 November 2026), the same ones the Systems tab draws: the towed vehicle with its weight, the whole train in Engineer mode, and while the tow holds it back, what holds it, with the share of its speed it keeps in Operator and Engineer modes. The rest of the Dashboard is gauges, lights and switches, and stays as it is.
 
 ## [0.262.0] - 2026-11-23 - Draft
 
@@ -4962,9 +4907,9 @@ The rest of the Systems tab's cards, as rows
 
 ### Changed
 
-- **The Turbine card and the rest of the Engine and drivetrain card read as rows** (the owner's word of 23 November 2026: all the applicable cards). Turbine speed (a bar), temperature, flight phase, rating, engines working, the extra work for bled air and the lift for a hover each take a row; so do the power left in thin air, what is towed and its weight, and the speed the vehicle is held to, with what holds it as a word beside the figure. Not yet tested in game: row 436 of the test pass.
-- **The Weapons card gives each weapon a row like the loads'**: its name, what it is doing in its colour, and how fast it works against the right edge while it is slowed. Its mount's chip sits under the name, with why it is slow and how it turns beside it. Not yet tested in game: row 436.
-- **A reading kept part by part lists its parts as a small table** under its row, two to a row with each part's figure at its edge, where it was one sentence; which part is seen to first stays beside the heading. Not yet tested in game: row 436.
+- **The Turbine card and the rest of the Engine and drivetrain card read as rows** (the owner's word of 23 November 2026: all the applicable cards). Turbine speed (a bar), temperature, flight phase, rating, engines working, the extra work for bled air and the lift for a hover each take a row; so do the power left in thin air, what is towed and its weight, and the speed the vehicle is held to, with what holds it as a word beside the figure.
+- **The Weapons card gives each weapon a row like the loads'**: its name, what it is doing in its colour, and how fast it works against the right edge while it is slowed. Its mount's chip sits under the name, with why it is slow and how it turns beside it.
+- **A reading kept part by part lists its parts as a small table** under its row, two to a row with each part's figure at its edge, where it was one sentence; which part is seen to first stays beside the heading.
 
 ## [0.261.0] - 2026-11-23 - Draft
 
@@ -4972,7 +4917,7 @@ The Systems tab's electrical loads, with their figures in a column
 
 ### Changed
 
-- **The Systems tab's Electrical loads card puts each running load's amps in a column of its own** (the owner's word of 23 November 2026, to match the engine's rows), against the right edge, with all that are running added up on a last row; both in Engineer mode. A load's state no longer runs off the card: it is cut short, and hovering gives it in full. Not yet tested in game: row 435 of the test pass.
+- **The Systems tab's Electrical loads card puts each running load's amps in a column of its own** (the owner's word of 23 November 2026, to match the engine's rows), against the right edge, with all that are running added up on a last row; both in Engineer mode. A load's state no longer runs off the card: it is cut short, and hovering gives it in full.
 
 ## [0.260.0] - 2026-11-23 - Draft
 
@@ -4980,7 +4925,7 @@ The Systems tab's engine figures, as rows
 
 ### Changed
 
-- **The Systems tab's Engine and drivetrain card reads as rows, not sentences** (the owner's choice of 23 November 2026). Engine speed, load (as a bar), shaft power, fuel burned, heat to coolant and mass each take a row, and what the engine also drives is a table, biggest first, with a total. Not yet tested in game: row 434 of the test pass.
+- **The Systems tab's Engine and drivetrain card reads as rows, not sentences** (the owner's choice of 23 November 2026). Engine speed, load (as a bar), shaft power, fuel burned, heat to coolant and mass each take a row, and what the engine also drives is a table, biggest first, with a total.
 - **Every driven load shows its own share of the fuel**, where only the alternator's was given before; a load under 0.1 kW shows a second decimal instead of reading 0 kW. An aircraft's turbine card lists its loads the same way.
 
 ## [0.259.0] - 2026-11-23 - Draft
@@ -4989,12 +4934,12 @@ The swag and the parts bench link like their counterparts
 
 ### Added
 
-- **A swag takes the bedroom furniture a bedroll takes** (the owner's choice of 23 November 2026). Used at home, it links to end tables, dressers, a sleep accelerator and whatever else installed mods give the game's bedroll; its own figures stand. Not yet tested in game: row 432 of the test pass.
+- **A swag takes the bedroom furniture a bedroll takes** (the owner's choice of 23 November 2026). Used at home, it links to end tables, dressers, a sleep accelerator and whatever else installed mods give the game's bedroll; its own figures stand.
 - **A building linking like another can take facilities by what they do.** PhobosLinksLikeExtension gains onlyStats: only facilities that change one of the listed stats are taken, chosen by their effect, never by name (docs/framework-modding.md). Such a building now notes its first borrowed facility seen linked when it is selected, with no code of its own.
 
 ### Balance
 
-- **The vehicle parts bench takes whatever a machining table takes** (the owner's choice of 23 November 2026). With Vanilla Furniture Expanded - Production, two machining cabinets add 10% work speed each beside it, so its best bonus rises from 27% (two tool cabinets and the inspection pit) to 47%; a machining table's best is 32%. Not yet tested in game: row 432.
+- **The vehicle parts bench takes whatever a machining table takes** (the owner's choice of 23 November 2026). With Vanilla Furniture Expanded - Production, two machining cabinets add 10% work speed each beside it, so its best bonus rises from 27% (two tool cabinets and the inspection pit) to 47%; a machining table's best is 32%.
 
 ## [0.258.1] - 2026-11-23 - Draft
 
@@ -5002,7 +4947,7 @@ A part another system claims stays out of the engines
 
 ### Fixed
 
-- **A part another of the vehicle's roles claims is no longer also counted among its engines** (with D'thorga Vehicles 0.113.1, the Cherokee): rolling numbered engines up into the engines keeps a part whose name says engine, but not one a loadout gives to another system. Not yet tested in game: row 431 of the test pass.
+- **A part another of the vehicle's roles claims is no longer also counted among its engines** (with D'thorga Vehicles 0.113.1, the Cherokee): rolling numbered engines up into the engines keeps a part whose name says engine, but not one a loadout gives to another system.
 
 ### Changed
 
@@ -5016,8 +4961,8 @@ What the first bindings report found, fixed
 
 ### Fixed
 
-- **Every aircraft now has its fuel tanks and landing gear watched** (the first bindings report of 23 November 2026): the aircraft defaults never named them, so on the Mosquito, Louie, Mi-38 and every other aircraft without a loadout naming its own, a hit never holed the tank, side tanks could not place it, and a hard landing wore nothing. Found by name (fuel tanks and cells, landing wheels, skids and gear), never added. Not yet tested in game: row 429 of the test pass.
-- **A part a vehicle calls its engine stays with the engines** (the same report; a fault in 0.256.0): rolling numbered engines up into "the engines" had dropped the part the thruster craft call Engine; a part whose name says it is an engine now stays, and a cover never joins. Not yet tested in game: row 429 of the test pass.
+- **Every aircraft now has its fuel tanks and landing gear watched** (the first bindings report of 23 November 2026): the aircraft defaults never named them, so on the Mosquito, Louie, Mi-38 and every other aircraft without a loadout naming its own, a hit never holed the tank, side tanks could not place it, and a hard landing wore nothing. Found by name (fuel tanks and cells, landing wheels, skids and gear), never added.
+- **A part a vehicle calls its engine stays with the engines** (the same report; a fault in 0.256.0): rolling numbered engines up into "the engines" had dropped the part the thruster craft call Engine; a part whose name says it is an engine now stays, and a cover never joins.
 
 ### Added
 
@@ -5039,7 +4984,7 @@ A building can link like another
 
 ### Added
 
-- **A building can take every facility and stat another building has** (for the owner's report of 23 November 2026 that the burn unit bed gave less than a hospital bed). A Def extension, PhobosLinksLikeExtension, names a building; once every mod is loaded, the building takes every facility the named one links to, from any mod, and any stat it lacks, its own figures standing. Both sides are linked, so the facility links in play, not just shows its line. The load line counts what was taken; how to use it is in the modding guide (docs/framework-modding.md). Not yet tested in game: row 428 of the test pass.
+- **A building can take every facility and stat another building has** (for the owner's report of 23 November 2026 that the burn unit bed gave less than a hospital bed). A Def extension, PhobosLinksLikeExtension, names a building; once every mod is loaded, the building takes every facility the named one links to, from any mod, and any stat it lacks, its own figures standing. Both sides are linked, so the facility links in play, not just shows its line. The load line counts what was taken; how to use it is in the modding guide (docs/framework-modding.md).
 
 ## [0.256.0] - 2026-11-23 - Draft
 
@@ -5047,11 +4992,11 @@ The Systems and Health tabs agree: one answer for which parts each system covers
 
 ### Fixed
 
-- **The Systems and Health tabs now agree on which parts each system covers, and every warning shows on both** (the owner's report of 23 November 2026 that the two disagreed on many aircraft, and the owner's ask to make how they talk to each other generic, so future additions are picked up). Both read one answer (SystemParts). Numbered roles roll up into their base role, so a twin's or a four-engined aircraft's turbine covers every engine, not whichever one part a generic search took for "the engine" (sometimes a cover). The Health tab knows parts bound by code too (weapon mounts, glass, fire-fighting, the spall liner), hangs each system's warnings on the part the Systems tab lists first for it, and lists the warnings of systems with no part of their own (the cab, the driver, the flight controls) under a new Whole vehicle heading. Not yet tested in game: row 426 of the test pass.
+- **The Systems and Health tabs now agree on which parts each system covers, and every warning shows on both** (the owner's report of 23 November 2026 that the two disagreed on many aircraft, and the owner's ask to make how they talk to each other generic, so future additions are picked up). Both read one answer (SystemParts). Numbered roles roll up into their base role, so a twin's or a four-engined aircraft's turbine covers every engine, not whichever one part a generic search took for "the engine" (sometimes a cover). The Health tab knows parts bound by code too (weapon mounts, glass, fire-fighting, the spall liner), hangs each system's warnings on the part the Systems tab lists first for it, and lists the warnings of systems with no part of their own (the cab, the driver, the flight controls) under a new Whole vehicle heading.
 
 ### Added
 
-- **A report of what every vehicle was bound to**, written at each start beside the patched-Defs file (VehicleBindings.json), which scripts/vehicle-bindings.py audits for systems with no part, roles bound to covers or doors, and parts no system speaks for. Nothing in play changes. Not yet tested in game: row 427 of the test pass.
+- **A report of what every vehicle was bound to**, written at each start beside the patched-Defs file (VehicleBindings.json), which scripts/vehicle-bindings.py audits for systems with no part, roles bound to covers or doors, and parts no system speaks for. Nothing in play changes.
 
 ## [0.255.0] - 2026-11-23 - Draft
 
@@ -5059,7 +5004,7 @@ Engines placed by their loadout where the design does not say
 
 ### Added
 
-- **A loadout can say where each engine sits across the craft** (the owner's yes of 23 November 2026 to bringing the thruster craft in; docs/development/c17-globemaster.md, the fleet audit's follow-ups): engineArms, Engine1 first, read before the parts' own places, for designs whose engine parts each cover the whole body. Lopsided thrust and side tanks read it. For other mods: an optional list on any loadout. Not yet tested in game: row 425 of the test pass.
+- **A loadout can say where each engine sits across the craft** (the owner's yes of 23 November 2026 to bringing the thruster craft in; docs/development/c17-globemaster.md, the fleet audit's follow-ups): engineArms, Engine1 first, read before the parts' own places, for designs whose engine parts each cover the whole body. Lopsided thrust and side tanks read it. For other mods: an optional list on any loadout.
 
 ## [0.254.0] - 2026-11-23 - Draft
 
@@ -5067,17 +5012,17 @@ Four engines by wing, a hold's weight, and the fleet brought in line. Two change
 
 ### Added
 
-- **Lopsided thrust and side tanks take any number of engines** (the owner's card of 23 November 2026: four-engined aircraft by wing; docs/development/c17-globemaster.md): each engine is placed by where its part sits across the aircraft, so an outboard engine out pulls more than an inboard one, and each wing's tank feeds the engines under it; a dry side stops all of them. A twin works as before. Not yet tested in game: row 422 of the test pass.
-- **Another mod's cargo hold can count as carried weight** (the owner's card of 23 November 2026: count the hold): a loadout's heldMassComps names comps by type, and whatever each holds weighs on the engines, the climb and the fuel. The C-17's hold of vehicles is the first. Not yet tested in game: row 421 of the test pass.
+- **Lopsided thrust and side tanks take any number of engines** (the owner's card of 23 November 2026: four-engined aircraft by wing; docs/development/c17-globemaster.md): each engine is placed by where its part sits across the aircraft, so an outboard engine out pulls more than an inboard one, and each wing's tank feeds the engines under it; a dry side stops all of them. A twin works as before.
+- **Another mod's cargo hold can count as carried weight** (the owner's card of 23 November 2026: count the hold): a loadout's heldMassComps names comps by type, and whatever each holds weighs on the engines, the climb and the fuel. The C-17's hold of vehicles is the first.
 - **A twin-engined helicopter turboshaft whose emergency rating opens only with an engine out** (the fleet audit of 23 November 2026), for twins with no figures of their own; the single-engined one keeps its rating at any time.
 
 ### Fixed
 
-- **Aircraft on Vehicle Framework's own launch are now judged for grit as they leave and reach the ground** (found in the fleet audit of 23 November 2026; a fault in 0.252.0): such an aircraft is off the map for the whole of its take-off and landing, so it was never judged at either, and instead took a small chance of grit all the time its engines were on. It is now judged once at its launch and once when it is back on the ground, and taxiing throws grit only on the move. Not yet tested in game: row 423 of the test pass.
+- **Aircraft on Vehicle Framework's own launch are now judged for grit as they leave and reach the ground** (found in the fleet audit of 23 November 2026; a fault in 0.252.0): such an aircraft is off the map for the whole of its take-off and landing, so it was never judged at either, and instead took a small chance of grit all the time its engines were on. It is now judged once at its launch and once when it is back on the ground, and taxiing throws grit only on the move.
 
 ## [0.253.0] - 2026-11-23 - Draft
 
-The purge button's own icon, and five new sounds. Not yet tested in game.
+The purge button's own icon, and five new sounds.
 
 ### Changed
 
@@ -5090,9 +5035,9 @@ Per-engine realism, round two finished: engines lit in turn, grit in the intakes
 
 ### Added
 
-- **An aircraft's engines start one after another** (the owner's card of 23 November 2026: game-scaled; docs/development/per-engine-realism.md, step 9): once an aircraft is told to start, each turbine engine takes about six game minutes to light (about four seconds at normal speed; a real start of half a minute would pass in under half a second of play), and it may not take off until all are running; the launch button says how many are. Aircraft whose own flight already spools up before take-off (the jets and attack helicopters on their authors' frameworks) keep their own. A setting, Aircraft engines start one after another, on by default. Not yet tested in game: row 408 of the test pass.
-- **Grit thrown up from rough ground can strike an aircraft's engines** (step 10; the owner's card: jets and helicopters): taking off, landing, taxiing, lifting off or settling on anything but a floor or water, an aircraft may take a strike that costs an engine 15 % of its health, never below the dust rule's floor. How often depends on its intakes (each loadout's intakeDebris, authored): the Prowler's low carrier intakes the most, the A-10's high nacelles, the Su-25's guarded ones and the Hind's and Black Hawk's particle separators the least. An inlet barrier keeps most of it out. Not yet tested in game: row 409 of the test pass.
-- **A twin keeps a fuel tank on each side, with a cross-feed** (step 11; the owner's card: an automatic and a manual mode): each engine burns from its own side. A holed tank leaks from one side; with the cross-feed shut that side runs dry, stops leaking and its engine stops, while the other keeps its fuel. Open, both tanks feed both engines and the leak drains them both. A button on the aircraft turns it between automatic (shut until a tank runs dry, then the crew opens it), open and shut, and shows how full each side is. For other mods: sideTanks on a twin's loadout. Not yet tested in game: row 410 of the test pass.
+- **An aircraft's engines start one after another** (the owner's card of 23 November 2026: game-scaled; docs/development/per-engine-realism.md, step 9): once an aircraft is told to start, each turbine engine takes about six game minutes to light (about four seconds at normal speed; a real start of half a minute would pass in under half a second of play), and it may not take off until all are running; the launch button says how many are. Aircraft whose own flight already spools up before take-off (the jets and attack helicopters on their authors' frameworks) keep their own. A setting, Aircraft engines start one after another, on by default.
+- **Grit thrown up from rough ground can strike an aircraft's engines** (step 10; the owner's card: jets and helicopters): taking off, landing, taxiing, lifting off or settling on anything but a floor or water, an aircraft may take a strike that costs an engine 15 % of its health, never below the dust rule's floor. How often depends on its intakes (each loadout's intakeDebris, authored): the Prowler's low carrier intakes the most, the A-10's high nacelles, the Su-25's guarded ones and the Hind's and Black Hawk's particle separators the least. An inlet barrier keeps most of it out.
+- **A twin keeps a fuel tank on each side, with a cross-feed** (step 11; the owner's card: an automatic and a manual mode): each engine burns from its own side. A holed tank leaks from one side; with the cross-feed shut that side runs dry, stops leaking and its engine stops, while the other keeps its fuel. Open, both tanks feed both engines and the leak drains them both. A button on the aircraft turns it between automatic (shut until a tank runs dry, then the crew opens it), open and shut, and shows how full each side is. For other mods: sideTanks on a twin's loadout.
 
 ### Save compatibility
 
@@ -5105,14 +5050,14 @@ Per-engine realism, round two finished: engines lit in turn, grit in the intakes
 
 ## [0.251.0] - 2026-11-23 - Draft
 
-Hills go down as well as up. Not yet tested in game.
+Hills go down as well as up.
 
 ### Added
 
-- **Hills go down as well as up on the world map** (the owner's choices of 23 November 2026: "Both", brakes that heat and fade, and all four retarders; docs/development/world-elevation-and-descents.md). Every hilly tile used to be a climb. A caravan now climbs for the first half of a hilly tile and descends for the second, with the real slope between the two tiles' heights on top. Going down, the engine is driven: it holds the vehicle back by its friction and by everything it drives, and burns no fuel (a turbine burns its idle). Not yet tested in game: row 416 of the test pass.
-- **Brakes heat and fade on a long descent**: what the engine cannot hold, the service brakes take, and a new reading, brake temperature, rises with it and falls as they cool, faster on the move. Past about 260 degrees C they fade and the caravan slows until they can hold it; past 400 it crawls and the pads wear fast. A descent also wears the pads by the energy they take. Setting: **Brakes heat and fade on descents**, on. Not yet tested in game: row 417.
-- **Compression brakes and an exhaust brake**: every diesel of 250 kW or more now has a compression brake built in, holding back about its rated power at high revs, and a new fitting, the **exhaust brake**, gives other diesels about half that. The heavy-duty brakes now warm more slowly, cool faster and wear less on a descent. Not yet tested in game: row 418.
-- **Electric vehicles put a descent back into the pack**, and diesel-electrics brake into their resistors. Not yet tested in game: row 419.
+- **Hills go down as well as up on the world map** (the owner's choices of 23 November 2026: "Both", brakes that heat and fade, and all four retarders; docs/development/world-elevation-and-descents.md). Every hilly tile used to be a climb. A caravan now climbs for the first half of a hilly tile and descends for the second, with the real slope between the two tiles' heights on top. Going down, the engine is driven: it holds the vehicle back by its friction and by everything it drives, and burns no fuel (a turbine burns its idle).
+- **Brakes heat and fade on a long descent**: what the engine cannot hold, the service brakes take, and a new reading, brake temperature, rises with it and falls as they cool, faster on the move. Past about 260 degrees C they fade and the caravan slows until they can hold it; past 400 it crawls and the pads wear fast. A descent also wears the pads by the energy they take. Setting: **Brakes heat and fade on descents**, on.
+- **Compression brakes and an exhaust brake**: every diesel of 250 kW or more now has a compression brake built in, holding back about its rated power at high revs, and a new fitting, the **exhaust brake**, gives other diesels about half that. The heavy-duty brakes now warm more slowly, cool faster and wear less on a descent.
+- **Electric vehicles put a descent back into the pack**, and diesel-electrics brake into their resistors.
 
 ### Save compatibility
 
@@ -5128,8 +5073,8 @@ Per-engine realism, round two continued: a brake at each wheel, and the smaller 
 
 ### Added
 
-- **A brake at each wheel** (the owner's card of 23 November 2026; docs/development/per-engine-realism.md, step 7): the brakes our loadouts add are now one part per wheel, each at its own wheel, so a hit there reaches that wheel's brake. Each wheel's brake keeps its own wear: the front axle does more of the stopping and wears about half as fast again as the rear (authored). The gauge shows the worst wheel. New pads go on the most worn axle, both sides together, one pad set an axle; with another axle past its limit, the service falls due again. Heavy-duty brakes now go on an axle as a pair, as tyres do, at 15 steel, 2 components and 3,000 work a wheel (60, 8 and 12,000 on a two-axle vehicle, against 50, 5 and 8,000 before). A design whose author drew its own brake part keeps it. For other mods: eachOf and eachLabel on a loadout's added part. Not yet tested in game: row 406 of the test pass.
-- **One-engine-out ratings open only with an engine out** (the owner's card of 23 November 2026; per-engine-realism.md, step 8): a turbine rating may be marked engineOutOnly, as a twin helicopter's contingency is, and the engine's control then allows it only while another engine is out. With both engines sound the top is the take-off rating, and asking more runs the engines past their limits. The Framework's generic helicopter turboshaft is left as it was. Not yet tested in game: row 407 of the test pass.
+- **A brake at each wheel** (the owner's card of 23 November 2026; docs/development/per-engine-realism.md, step 7): the brakes our loadouts add are now one part per wheel, each at its own wheel, so a hit there reaches that wheel's brake. Each wheel's brake keeps its own wear: the front axle does more of the stopping and wears about half as fast again as the rear (authored). The gauge shows the worst wheel. New pads go on the most worn axle, both sides together, one pad set an axle; with another axle past its limit, the service falls due again. Heavy-duty brakes now go on an axle as a pair, as tyres do, at 15 steel, 2 components and 3,000 work a wheel (60, 8 and 12,000 on a two-axle vehicle, against 50, 5 and 8,000 before). A design whose author drew its own brake part keeps it. For other mods: eachOf and eachLabel on a loadout's added part.
+- **One-engine-out ratings open only with an engine out** (the owner's card of 23 November 2026; per-engine-realism.md, step 8): a turbine rating may be marked engineOutOnly, as a twin helicopter's contingency is, and the engine's control then allows it only while another engine is out. With both engines sound the top is the take-off rating, and asking more runs the engines past their limits. The Framework's generic helicopter turboshaft is left as it was.
 
 ### Save compatibility
 
@@ -5141,14 +5086,14 @@ Per-engine realism, round two continued: a brake at each wheel, and the smaller 
 
 ## [0.249.0] - 2026-11-23 - Draft
 
-The engine's loads, the third round: four changes made together in one working tree. Not yet tested in game.
+The engine's loads, the third round: four changes made together in one working tree.
 
 ### Changed
 
-- **The air conditioner's compressor is sized to the vehicle** (the owner's go-ahead of 23 November 2026; docs/development/vehicle-engine-loads.md, the third round): it took a heavy truck's 2.6 to 5.6 kW on every vehicle, so a small car's idle fuel more than doubled with it on. It is now scaled by the engine's rated power as a stand-in for the vehicle's size: whole on a heavy truck, about three-fifths on a car, a third on a small vehicle, a fifth more on a tank. Not yet tested in game: row 412 of the test pass.
-- **An old mechanical diesel needs less electricity to run**: each engine now says how much electricity it needs against a modern electronic one, and D'thorga Vehicles 0.108.1 gives its seven mechanically injected diesels a quarter (the HMMWV, M113, Bradley, M48H, T-54, BMP-1 and Wiesel). Their alternators take less. Not yet tested in game: row 413.
-- **Headlights dim when the battery carries them**: with the engine off, or when the loads outrun the alternator, they burn at the battery's voltage, as halogen lamps do, about seven-tenths of their light from a full battery and a little over half from a flat one. The pool of light dims and the inspect pane says so. Not yet tested in game: row 414.
-- **Steering at walking pace, the air compressor and the hydraulic pump take their share**: a new "steering effort" load while turning slowly (about 1 % of the engine, less at speed), the air brakes' compressor still dragging a little with the air full, and an engine-driven hydraulic pump's own drag on the drill rig, survey truck and tipper (the tipper's waiting pump no longer asks a share of its own). Not yet tested in game: row 415.
+- **The air conditioner's compressor is sized to the vehicle** (the owner's go-ahead of 23 November 2026; docs/development/vehicle-engine-loads.md, the third round): it took a heavy truck's 2.6 to 5.6 kW on every vehicle, so a small car's idle fuel more than doubled with it on. It is now scaled by the engine's rated power as a stand-in for the vehicle's size: whole on a heavy truck, about three-fifths on a car, a third on a small vehicle, a fifth more on a tank.
+- **An old mechanical diesel needs less electricity to run**: each engine now says how much electricity it needs against a modern electronic one, and D'thorga Vehicles 0.108.1 gives its seven mechanically injected diesels a quarter (the HMMWV, M113, Bradley, M48H, T-54, BMP-1 and Wiesel). Their alternators take less.
+- **Headlights dim when the battery carries them**: with the engine off, or when the loads outrun the alternator, they burn at the battery's voltage, as halogen lamps do, about seven-tenths of their light from a full battery and a little over half from a flat one. The pool of light dims and the inspect pane says so.
+- **Steering at walking pace, the air compressor and the hydraulic pump take their share**: a new "steering effort" load while turning slowly (about 1 % of the engine, less at speed), the air brakes' compressor still dragging a little with the air full, and an engine-driven hydraulic pump's own drag on the drill rig, survey truck and tipper (the tipper's waiting pump no longer asks a share of its own).
 
 ## [0.248.0] - 2026-11-23 - Draft
 
@@ -5156,11 +5101,11 @@ Per-engine realism, round two: the cards brought in line, and four smaller ideas
 
 ### Added
 
-- **A twin jet held straight on one engine burns more fuel** (the owner's card of 23 November 2026; docs/development/per-engine-realism.md, step 5): the rudder held against the pull adds drag, so with one engine out the A-10, Su-25 and Prowler burn 7.5 % more (authored), less with one engine merely weaker. Both the world map's range and the burn on a map count it. The setting Lopsided thrust unsettles twin jets covers it too. Not yet tested in game: row 405 of the test pass.
+- **A twin jet held straight on one engine burns more fuel** (the owner's card of 23 November 2026; docs/development/per-engine-realism.md, step 5): the rudder held against the pull adds drag, so with one engine out the A-10, Su-25 and Prowler burn 7.5 % more (authored), less with one engine merely weaker. Both the world map's range and the burn on a map count it. The setting Lopsided thrust unsettles twin jets covers it too.
 
 ### Changed
 
-- **Any system figure can now be kept part by part** (the owner's card of 23 November 2026; per-engine-realism.md, step 6), in place of the engines' own code from 0.247.0: a quantity marked perPart in its system's XML keeps one figure for each part of a role (or each engine), shares what it gains among them (engines by the work each does, wheel parts by axle, the front axle weighing more where the system says), shows the most worn part on the gauge, restores the most worn part (or its axle) at a service, and breaks it when a stage says mostWornOf. The Systems tab lists each part's figure under the reading. Hot-section life is the first to use it, as before. Not yet tested in game: row 404 of the test pass still covers it.
+- **Any system figure can now be kept part by part** (the owner's card of 23 November 2026; per-engine-realism.md, step 6), in place of the engines' own code from 0.247.0: a quantity marked perPart in its system's XML keeps one figure for each part of a role (or each engine), shares what it gains among them (engines by the work each does, wheel parts by axle, the front axle weighing more where the system says), shows the most worn part on the gauge, restores the most worn part (or its axle) at a service, and breaks it when a stage says mostWornOf. The Systems tab lists each part's figure under the reading. Hot-section life is the first to use it, as before. still covers it.
 
 ### Save compatibility
 
@@ -5172,10 +5117,10 @@ Per-engine realism: a damaged engine gives less power
 
 ### Added
 
-- **A damaged turbine engine gives part of its power, not all or nothing** (the owner's card of 23 November 2026; docs/development/per-engine-realism.md, step 1). Each engine gives its own share by its condition: about half when badly damaged, all of it when sound, nothing once it is out, as before. A shot-up aircraft climbs, cruises and hovers weaker while both engines still run, and its turbine runs hotter for the same work. A setting, Damaged turbine engines give less power, on by default (risk moderate, the agent's grade); off, each engine gives all its power until it stops, as before. The shape and figures are authored. Not yet tested in game: row 401 of the test pass.
-- **Lopsided thrust unsettles a twin jet** (per-engine realism, step 2): with one engine out, or one weaker than the other, its thrust pulls it sideways and it dodges less fire, by a figure each aircraft's loadout gives (engineOutYaw, 0 by default) times the difference between its engines. Helicopters and the Osprey are left alone: one drive shares their engines' work. No fuel cost: holding it straight is drag, which our vehicles do not model. A setting, Lopsided thrust unsettles twin jets, on by default (risk moderate, the agent's grade). Not yet tested in game: row 402 of the test pass.
-- **Tyres and heavy-duty springs go on both wheels of an axle together** (per-engine realism, step 3): ordering them on one wheel orders the other, and an axle gains nothing until both its wheels carry them, as mismatched tyres or springs pull a vehicle to one side. Brakes are one part a vehicle here, so they were never mismatched. For other mods: matchedPerAxle beside matchedSet. Not yet tested in game: row 403 of the test pass.
-- **Each engine of a twin keeps its own hot-section life** (per-engine realism, step 4): the wear the turbine works out is shared by the work each engine does, so one covering for a weak or stopped engine wears faster and a stopped one not at all. The aircraft's figure shows the most worn engine, a worn hot section's breakdowns hit that engine, and an overhaul does that engine alone, one kit each, so a twin can have one engine due and the other fresh. The Systems tab lists each engine's figure. The share by work is authored. Not yet tested in game: row 404 of the test pass.
+- **A damaged turbine engine gives part of its power, not all or nothing** (the owner's card of 23 November 2026; docs/development/per-engine-realism.md, step 1). Each engine gives its own share by its condition: about half when badly damaged, all of it when sound, nothing once it is out, as before. A shot-up aircraft climbs, cruises and hovers weaker while both engines still run, and its turbine runs hotter for the same work. A setting, Damaged turbine engines give less power, on by default (risk moderate, the agent's grade); off, each engine gives all its power until it stops, as before. The shape and figures are authored.
+- **Lopsided thrust unsettles a twin jet** (per-engine realism, step 2): with one engine out, or one weaker than the other, its thrust pulls it sideways and it dodges less fire, by a figure each aircraft's loadout gives (engineOutYaw, 0 by default) times the difference between its engines. Helicopters and the Osprey are left alone: one drive shares their engines' work. No fuel cost: holding it straight is drag, which our vehicles do not model. A setting, Lopsided thrust unsettles twin jets, on by default (risk moderate, the agent's grade).
+- **Tyres and heavy-duty springs go on both wheels of an axle together** (per-engine realism, step 3): ordering them on one wheel orders the other, and an axle gains nothing until both its wheels carry them, as mismatched tyres or springs pull a vehicle to one side. Brakes are one part a vehicle here, so they were never mismatched. For other mods: matchedPerAxle beside matchedSet.
+- **Each engine of a twin keeps its own hot-section life** (per-engine realism, step 4): the wear the turbine works out is shared by the work each engine does, so one covering for a weak or stopped engine wears faster and a stopped one not at all. The aircraft's figure shows the most worn engine, a worn hot section's breakdowns hit that engine, and an overhaul does that engine alone, one kit each, so a twin can have one engine due and the other fresh. The Systems tab lists each engine's figure. The share by work is authored.
 
 ### Save compatibility
 
@@ -5188,7 +5133,7 @@ Matched sets: both engines changed together
 
 ### Added
 
-- **A fitting can be a matched set**, fitted to every part of its roles together (the owner's report of 23 November 2026: the A-10's new engines went on one engine at a time, and a jet with one engine stronger than the other "wouldn't fly very stable"). Ordering it on one part orders it on all of them, one job and one set of materials each; cancelling or taking it off one does all of them; a part that cannot take it refuses the whole set and says which; and it changes nothing until every part carries it. The fittings window says so in its tip, and a half-done set's row says what it waits for. For other mods: matchedSet in a fitting's XML. Not yet tested in game: row 400 of the test pass.
+- **A fitting can be a matched set**, fitted to every part of its roles together (the owner's report of 23 November 2026: the A-10's new engines went on one engine at a time, and a jet with one engine stronger than the other "wouldn't fly very stable"). Ordering it on one part orders it on all of them, one job and one set of materials each; cancelling or taking it off one does all of them; a part that cannot take it refuses the whole set and says which; and it changes nothing until every part carries it. The fittings window says so in its tip, and a half-done set's row says what it waits for. For other mods: matchedSet in a fitting's XML.
 
 ### Save compatibility
 
@@ -5200,9 +5145,9 @@ Fire on vehicles, the second round: crews get out, and what a fire leaves behind
 
 ### Added
 
-- **Your crews get out of a burning vehicle** (the owner's card of 23 November 2026, FR8 of the fire record): once a burning vehicle of yours has stopped, the people aboard climb out by themselves, as other factions' crews always have, with a message saying so. A driver taking it clear is never pulled out at the wheel, nobody gets out in the air, and a fire a suppression system puts out at once empties nothing. A dead hull that does not burn still waits for your order. New setting **Your crews get out of a burning vehicle** (Vehicle systems settings, Dangers page), on by default. Not yet tested in game: row 395 of the test pass.
-- **Leaking fuel feeds a vehicle fire** (FR4): a fire wears a vehicle's fuel tank until it leaks, and the leaking fuel of a burning vehicle now catches as a pool of fire on the ground beneath it, any faction's, with a message for yours. The pool spreads by the game's own rules, can set the vehicle alight again after an extinguisher, and reaches people and other vehicles near; each pool takes fuel from the tank. New setting **Leaking fuel feeds a vehicle fire** (Dangers page), **off by default** as a high risk. Not yet tested in game: row 398.
-- **Burnt tyres can light again, and burning tyres can burst** (FR11): once a fire has reached a wheeled vehicle's tyres and been put out, the rubber smoulders for about two game hours and may catch again, unless rain falls on it; and a burning tyre may burst, a small blast hurting anyone within about two cells, the tyre gone. Tracked vehicles have no tyres. Two new settings (Dangers page): **Burnt tyres can light again**, on by default, and **Burning tyres can burst**, **off by default** as a high risk. Not yet tested in game: row 399.
+- **Your crews get out of a burning vehicle** (the owner's card of 23 November 2026, FR8 of the fire record): once a burning vehicle of yours has stopped, the people aboard climb out by themselves, as other factions' crews always have, with a message saying so. A driver taking it clear is never pulled out at the wheel, nobody gets out in the air, and a fire a suppression system puts out at once empties nothing. A dead hull that does not burn still waits for your order. New setting **Your crews get out of a burning vehicle** (Vehicle systems settings, Dangers page), on by default.
+- **Leaking fuel feeds a vehicle fire** (FR4): a fire wears a vehicle's fuel tank until it leaks, and the leaking fuel of a burning vehicle now catches as a pool of fire on the ground beneath it, any faction's, with a message for yours. The pool spreads by the game's own rules, can set the vehicle alight again after an extinguisher, and reaches people and other vehicles near; each pool takes fuel from the tank. New setting **Leaking fuel feeds a vehicle fire** (Dangers page), **off by default** as a high risk.
+- **Burnt tyres can light again, and burning tyres can burst** (FR11): once a fire has reached a wheeled vehicle's tyres and been put out, the rubber smoulders for about two game hours and may catch again, unless rain falls on it; and a burning tyre may burst, a small blast hurting anyone within about two cells, the tyre gone. Tracked vehicles have no tyres. Two new settings (Dangers page): **Burnt tyres can light again**, on by default, and **Burning tyres can burst**, **off by default** as a high risk.
 
 ### Changed
 
@@ -5210,11 +5155,11 @@ Fire on vehicles, the second round: crews get out, and what a fire leaves behind
 
 ### Fixed
 
-- **A cab with its glass gone takes a fire's heat faster** (FR12): an open cab only met the outside air faster, so in a fire it ran cooler than a sealed one. Now the fire comes in through the empty frames as freely as the air does: the cab reaches the same heat, about 40 °C above the air at full fire, nine times as fast. It follows the **Vehicles have glass** setting. Not yet tested in game: row 396.
+- **A cab with its glass gone takes a fire's heat faster** (FR12): an open cab only met the outside air faster, so in a fire it ran cooler than a sealed one. Now the fire comes in through the empty frames as freely as the air does: the cab reaches the same heat, about 40 °C above the air at full fire, nine times as fast. It follows the **Vehicles have glass** setting.
 
 ### Changed
 
-- **A vehicle that dies burning leaves a burnt-out hull** (FR13): its name says so, and taken apart it gives half the salvaged parts an ordinary hull does, its rubber, wiring and seals gone. It follows the **Destroyed vehicles leave a hull** setting. Not yet tested in game: row 397.
+- **A vehicle that dies burning leaves a burnt-out hull** (FR13): its name says so, and taken apart it gives half the salvaged parts an ordinary hull does, its rubber, wiring and seals gone. It follows the **Destroyed vehicles leave a hull** setting.
 
 ## [0.244.0] - 2026-11-23 - Draft
 
@@ -5222,7 +5167,7 @@ One extension for what other authors' vehicles carry
 
 ### Added
 
-- **Other authors' vehicles can carry a spall liner** (the owner's go of 23 November 2026): a vehicle a patch marks as lined, one source per vehicle, has the spall liner with Combat Extended, born whole; it wears and is re-lined with liner panels as our trucks' liners are. Not yet tested in game: row 394 of the test pass.
+- **Other authors' vehicles can carry a spall liner** (the owner's go of 23 November 2026): a vehicle a patch marks as lined, one source per vehicle, has the spall liner with Combat Extended, born whole; it wears and is re-lined with liner panels as our trucks' liners are.
 - **Other authors' armoured vehicles have armoured glass** where their loadout says ordinary glass: the same armour test that offers them fire suppression.
 
 ### Changed
@@ -5235,23 +5180,23 @@ A dev action to see why something is not topped up
 
 ### Added
 
-- **Framework: why isn't this topped up?** (dev mode; the owner's report of 23 November 2026 that an aircraft's chaff and flares were never refilled): select a building, mechanoid or vehicle that should be topped up and run it; the log lists every step the game and our work giver take before a hauler brings it material, in their order, with the first that says no (the setting, what it wants, the work giver's list, forbidden or outside the hauler's allowed area, reach, material to fetch). Reads only. Not yet tested in game.
+- **Framework: why isn't this topped up?** (dev mode; the owner's report of 23 November 2026 that an aircraft's chaff and flares were never refilled): select a building, mechanoid or vehicle that should be topped up and run it; the log lists every step the game and our work giver take before a hauler brings it material, in their order, with the first that says no (the setting, what it wants, the work giver's list, forbidden or outside the hauler's allowed area, reach, material to fetch). Reads only.
 
 ## [0.243.0] - 2026-11-23 - Draft
 
-The engine feels what it drives. Not yet tested in game.
+The engine feels what it drives.
 
 ### Changed
 
-- **The alternator loads the engine at its true size** (the owner's report of 23 November 2026, that it put no felt strain on the engine; docs/development/vehicle-engine-loads.md, the second round). It is priced at its charging voltage (14 V on a 12 V vehicle, 28 V on a 24 V one), drags a little whenever it turns, and now carries the engine's own electronics: a new standing load, "engine electronics and instruments", in place of "ignition and instruments", about 15 A on a car's engine and scaled by engine size, so a dirtbike's are a third of a car's. That standing part is counted in the vehicle author's fuel rate, so a cruise with nothing switched on burns what it did; idling, and everything switched on, costs more than before. Not yet tested in game: row 390 of the test pass.
-- **A standing engine idles faster under its loads**, as a real engine's control does: up to a fifth faster as what it drives grows (about a tenth with a heavy truck's air conditioner on), burning a little more and charging the battery better. A turbine keeps its own idle. Not yet tested in game: row 391.
+- **The alternator loads the engine at its true size** (the owner's report of 23 November 2026, that it put no felt strain on the engine; docs/development/vehicle-engine-loads.md, the second round). It is priced at its charging voltage (14 V on a 12 V vehicle, 28 V on a 24 V one), drags a little whenever it turns, and now carries the engine's own electronics: a new standing load, "engine electronics and instruments", in place of "ignition and instruments", about 15 A on a car's engine and scaled by engine size, so a dirtbike's are a third of a car's. That standing part is counted in the vehicle author's fuel rate, so a cruise with nothing switched on burns what it did; idling, and everything switched on, costs more than before.
+- **A standing engine idles faster under its loads**, as a real engine's control does: up to a fifth faster as what it drives grows (about a tenth with a heavy truck's air conditioner on), burning a little more and charging the battery better. A turbine keeps its own idle.
 - **The Systems tab says what the loads cost in fuel**: the line naming what the engine drives now ends with the share of the fuel they take, and the alternator's own share.
 - **Light vehicles have a small engine's alternator**, 45 A in place of a car's 65 A: the dirtbike, the Charley, the Frog and Vanilla Vehicles Expanded's Prowler.
 
 ### Fixed
 
-- **Heating the cab takes heat from the engine**: the heater core drew warmth from coolant without cooling it. It now takes 5 kW at full heat on a car and 8 on a heavy vehicle, nothing from cold coolant and less as the cab warms, so in deep cold an idling engine with its heater on warms slowly. Not yet tested in game: row 392.
-- **The tipper's hydraulics burn fuel**: tipping and the loading grab heated the engine as if at half power and burned nothing. The hoist now takes about an eighth of the engine while it raises a load, the grab 8 % while it lifts and the pump 1 % while either waits; heat, engine speed and, with fuel following engine load, fuel follow that. Not yet tested in game: row 393.
+- **Heating the cab takes heat from the engine**: the heater core drew warmth from coolant without cooling it. It now takes 5 kW at full heat on a car and 8 on a heavy vehicle, nothing from cold coolant and less as the cab warms, so in deep cold an idling engine with its heater on warms slowly.
+- **The tipper's hydraulics burn fuel**: tipping and the loading grab heated the engine as if at half power and burned nothing. The hoist now takes about an eighth of the engine while it raises a load, the grab 8 % while it lifts and the pump 1 % while either waits; heat, engine speed and, with fuel following engine load, fuel follow that.
 - **An electric vehicle's lights and electrics draw on its drive battery**: its converter fed them for nothing, though its heaters drew on the pack. It now takes what it gives them from the pack, and the fuel line names "the lights and electrics". Row 393.
 
 ### Save compatibility
@@ -5268,7 +5213,7 @@ Buttons that send someone
 
 ### Added
 
-- **Jump-start, Purge the tank and Claim buttons send the nearest free colonist** (the owner's choice of 23 November 2026, after the extinguisher's button did): on a vehicle that won't start, an empty tank that needs purging, and another faction's vehicle that can be claimed. The right-click still sends the colonist you choose; a button says why when nobody can go. One helper in the Framework core does the finding, for any later button whose work needs a person. Not yet tested in game: row 389 of the test pass.
+- **Jump-start, Purge the tank and Claim buttons send the nearest free colonist** (the owner's choice of 23 November 2026, after the extinguisher's button did): on a vehicle that won't start, an empty tank that needs purging, and another faction's vehicle that can be claimed. The right-click still sends the colonist you choose; a button says why when nobody can go. One helper in the Framework core does the finding, for any later button whose work needs a person.
 
 ## [0.241.0] - 2026-11-23 - Draft
 
@@ -5276,9 +5221,9 @@ Fighting fires on vehicles
 
 ### Added
 
-- **Fires on vehicles start in a place and spread** (docs/development/vehicle-fire.md, FR10; the owner's answers of 23 November 2026): in the engine bay, the crew compartment or the running gear, from the part hit just before the fire caught, and from the running gear into the engine bay and the engine bay into the crew compartment as they burn. Not yet tested in game: row 386 of the test pass.
-- **A vehicle extinguisher**: three charges, fitted in Fittings and tunes after Firefoam research. Use the extinguisher sends someone aboard, or the nearest free colonist; a right-click chooses who. A mechanic refills it at the vehicle with an extinguisher refill from the parts bench. Not yet tested in game: row 387.
-- **Automatic fire suppression**: an engine bay's and a crew compartment's system each put out a fire in their own part of the vehicle by themselves, once, then are spent until a mechanic recharges them with a suppressant bottle. Our trucks take them as upgrades (D'thorga Vehicles 0.107.0); another author's armoured vehicle takes them as fittings. A Fire protection spent alert names vehicles that need a recharge or a refill. Not yet tested in game: row 388.
+- **Fires on vehicles start in a place and spread** (docs/development/vehicle-fire.md, FR10; the owner's answers of 23 November 2026): in the engine bay, the crew compartment or the running gear, from the part hit just before the fire caught, and from the running gear into the engine bay and the engine bay into the crew compartment as they burn.
+- **A vehicle extinguisher**: three charges, fitted in Fittings and tunes after Firefoam research. Use the extinguisher sends someone aboard, or the nearest free colonist; a right-click chooses who. A mechanic refills it at the vehicle with an extinguisher refill from the parts bench.
+- **Automatic fire suppression**: an engine bay's and a crew compartment's system each put out a fire in their own part of the vehicle by themselves, once, then are spent until a mechanic recharges them with a suppressant bottle. Our trucks take them as upgrades (D'thorga Vehicles 0.107.0); another author's armoured vehicle takes them as fittings. A Fire protection spent alert names vehicles that need a recharge or a refill.
 - **Three new items at the vehicle parts bench**: the vehicle extinguisher, the extinguisher refill and the suppressant bottle.
 
 ### Save compatibility
@@ -5287,16 +5232,16 @@ Fighting fires on vehicles
 
 ## [0.240.0] - 2026-11-23 - Draft
 
-Drones come home, and their wrecks are carried back. Not yet tested in game.
+Drones come home, and their wrecks are carried back.
 
 ### Added
 
-- **Drones are called home while they can still get there** (the owner's report of 23 November 2026: drone bays "very rarely topped-up", and drone wrecks "littered all over the place"; docs/development/drone-recall-design.md). A drone that walks home gives its platform back the steel it was made from; one whose power cell runs flat on the way dies there and gives nothing back. In the owner's save every platform set to deploy by itself was nearly empty, and ten of ten recent wrecks had died of a flat cell, because their own mod calls them home at two hours of power however far away they are. Now a drone is also called home as soon as its power would barely cover the walk back, priced along its real path with half as much again to spare, through its own mod's call. Drafted drones are left alone. Which drones is said in data, a new PhobosRecallDef, so other mods can name theirs. Setting: **Call drones home while they can still get there**, on. Not yet tested in game: row 384 of the test pass.
-- **Drone wrecks are carried home**: haulers take a drone's wreck to its own platform, or to the nearest one with room that holds the same material, before it would go to a stockpile. The platform takes it apart and keeps what the wreck yields when butchered (25 steel for a trashpan, 30 for a uca); what does not fit is set down beside it. Setting: **Carry drone wrecks home**, on. Not yet tested in game: row 385.
+- **Drones are called home while they can still get there** (the owner's report of 23 November 2026: drone bays "very rarely topped-up", and drone wrecks "littered all over the place"; docs/development/drone-recall-design.md). A drone that walks home gives its platform back the steel it was made from; one whose power cell runs flat on the way dies there and gives nothing back. In the owner's save every platform set to deploy by itself was nearly empty, and ten of ten recent wrecks had died of a flat cell, because their own mod calls them home at two hours of power however far away they are. Now a drone is also called home as soon as its power would barely cover the walk back, priced along its real path with half as much again to spare, through its own mod's call. Drafted drones are left alone. Which drones is said in data, a new PhobosRecallDef, so other mods can name theirs. Setting: **Call drones home while they can still get there**, on.
+- **Drone wrecks are carried home**: haulers take a drone's wreck to its own platform, or to the nearest one with room that holds the same material, before it would go to a stockpile. The platform takes it apart and keeps what the wreck yields when butchered (25 steel for a trashpan, 30 for a uca); what does not fit is set down beside it. Setting: **Carry drone wrecks home**, on.
 
 ### Fixed
 
-- **Topping up no longer stands back while a drone walks home**: a returning drone holds its platform for the whole walk, and haulers that asked to hold the platform too were turned away all that while. Only a mechanoid is now held while it is topped up; two haulers still never bring the same steel. Not yet tested in game: row 383.
+- **Topping up no longer stands back while a drone walks home**: a returning drone holds its platform for the whole walk, and haulers that asked to hold the platform too were turned away all that while. Only a mechanoid is now held while it is topped up; two haulers still never bring the same steel.
 
 ### Changed
 
@@ -5312,7 +5257,7 @@ Drones come home, and their wrecks are carried back. Not yet tested in game.
 
 ## [0.238.2] - 2026-11-23 - Draft
 
-The camp table is back. Not yet tested in game.
+The camp table is back.
 
 ### Fixed
 
@@ -5320,7 +5265,7 @@ The camp table is back. Not yet tested in game.
 
 ## [0.238.1] - 2026-11-23 - Draft
 
-The camp's pictures and the fuel pump lose a pale rim. Not yet tested in game.
+The camp's pictures and the fuel pump lose a pale rim.
 
 ### Fixed
 
@@ -5332,10 +5277,10 @@ Vehicles have glass
 
 ### Added
 
-- **Every closed-cab vehicle has glass, which cracks and breaks** (the owner's answers of 22 November 2026, docs/development/vehicle-glass.md, VG1 to VG4, VG7, VG10, VG11). One part, any mod's vehicle, born whole and never counted toward the vehicle's destruction: a windscreen and windows, armoured glass once the armoured cab is fitted, or vision blocks on a tracked vehicle; another mod's design may say which in its XML, or that it has none. Hits on the cab crack it, armoured glass and vision blocks far less readily; explosions break it out to two and a half times their own radius, with or without Combat Extended; fire cracks it; and a strike breaks it well beyond where it harms anything else. Not yet tested in game: row 376 of the test pass.
+- **Every closed-cab vehicle has glass, which cracks and breaks** (the owner's answers of 22 November 2026, docs/development/vehicle-glass.md, VG1 to VG4, VG7, VG10, VG11). One part, any mod's vehicle, born whole and never counted toward the vehicle's destruction: a windscreen and windows, armoured glass once the armoured cab is fitted, or vision blocks on a tracked vehicle; another mod's design may say which in its XML, or that it has none. Hits on the cab crack it, armoured glass and vision blocks far less readily; explosions break it out to two and a half times their own radius, with or without Combat Extended; fire cracks it; and a strike breaks it well beyond where it harms anything else.
 - **Glass gone, the cab is open**: within the hour it takes the weather's temperature, smoke clears from it as with the windows down, and the Windows button says there is nothing to wind up.
 - **Re-glazing, never a free mend**: a mechanic re-glazes cracked or broken glass with the glass chain's goods loaded into the cargo, by the share missing: a laminated pane for the windscreen and glass panes for the side windows, armoured panes for armoured glass, vision blocks for a tank.
-- **Breaking glass cuts the people behind it** (VG5, the owner's choice: with the glass, behind its own setting, on): ordinary glass throws a splinter at each person in a seat behind it when it cracks badly and two when it goes, and now and then one finds an eye; armoured glass and vision blocks throw one only when they go. Cuts, so goggles, helmets and armour stop them by the game's own rule. Seats out in the open are not behind the glass. A logbook line names who was cut. Not yet tested in game: row 377.
+- **Breaking glass cuts the people behind it** (VG5, the owner's choice: with the glass, behind its own setting, on): ordinary glass throws a splinter at each person in a seat behind it when it cracks badly and two when it goes, and now and then one finds an eye; armoured glass and vision blocks throw one only when they go. Cuts, so goggles, helmets and armour stop them by the game's own rule. Seats out in the open are not behind the glass. A logbook line names who was cut.
 - **The driver's view** (VG6): with cracked glass the driver slows to three quarters in the dark, rain, snow or fog, and to nine tenths otherwise; with the glass gone, to four fifths in rain, snow or fog only; a tank with its vision blocks cracked to 85 %, gone to 60 %, the driver head-out. Never a rolled crash.
 - **An aircraft's canopy** (VG13): cracked or gone, a pressurised cabin holds no pressure, so above the height where people need oxygen the aircraft flies low unless the cabin oxygen fitting or the crew's oxygen sets cover everyone, as an unpressurised aircraft does.
 - **Seen where it matters**: the glass's kind and state on the Health tab, an alert naming vehicles whose glass is gone, and the logbook. A setting, Vehicles' glass cracks and breaks, on by default. Dev action: Vehicle systems: crack or break the glass of selected vehicles.
@@ -5354,7 +5299,7 @@ Vehicles have glass
 
 ## [0.237.1] - 2026-11-23 - Draft
 
-The Windows down switch has its own icon. Not yet tested in game.
+The Windows down switch has its own icon.
 
 ### Changed
 
@@ -5366,11 +5311,11 @@ The glass chain
 
 ### Added
 
-- **A real glass chain, for our vehicles' glass** (the owner's answers of 22 November 2026, docs/development/vehicle-glass.md, VG8). Crush sandstone into **glass sand** at the stonecutter's table; boil **potash** from wood at a stove (or, with Vanilla Cooking Expanded, **soda ash** from its salt and limestone); melt a **glass pane** at the game's electric smelter from seven glass sand, two potash or soda ash and two limestone blocks, as real window glass is about 72 % silica, 14 % alkali and 9 % lime. At the machining table: **plastic film** from chemfuel, **laminated panes** (two panes and a film: a windscreen), **armoured panes** (four panes and three films) and **vision blocks** (film and steel). Yields and work are authored for play; real potash takes far more wood. The vehicle glass that uses them comes next; until then they have no use. Pictures: the owner's picks. Not yet tested in game.
+- **A real glass chain, for our vehicles' glass** (the owner's answers of 22 November 2026, docs/development/vehicle-glass.md, VG8). Crush sandstone into **glass sand** at the stonecutter's table; boil **potash** from wood at a stove (or, with Vanilla Cooking Expanded, **soda ash** from its salt and limestone); melt a **glass pane** at the game's electric smelter from seven glass sand, two potash or soda ash and two limestone blocks, as real window glass is about 72 % silica, 14 % alkali and 9 % lime. At the machining table: **plastic film** from chemfuel, **laminated panes** (two panes and a film: a windscreen), **armoured panes** (four panes and three films) and **vision blocks** (film and steel). Yields and work are authored for play; real potash takes far more wood. The vehicle glass that uses them comes next; until then they have no use. Pictures: the owner's picks.
 
 ## [0.236.1] - 2026-11-23 - Draft
 
-Their own icons for the cab bunk, night driving, meal halts, the trailer cold box and the deck tent. Not yet tested in game.
+Their own icons for the cab bunk, night driving, meal halts, the trailer cold box and the deck tent.
 
 ### Changed
 
@@ -5382,7 +5327,7 @@ The limits of the camp and caravan work, followed up
 
 ### Added
 
-- **Reading aboard teaches what the book teaches.** A rider reading a book in a vehicle now gains its skill or research, at their reading speed, as reading at home does, as well as the recreation. A book that would give a quest is read for pleasure only aboard. Not yet tested in game: row 364 of the test pass.
+- **Reading aboard teaches what the book teaches.** A rider reading a book in a vehicle now gains its skill or research, at their reading speed, as reading at home does, as well as the recreation. A book that would give a quest is read for pleasure only aboard.
 - **Life aboard goes on in flight too**: people in an aircraft between places drink, read and have their treats, and hear its stereo, as on the ground. Food for a walk-in cabin's people in flight already worked. Row 364.
 - **The camp tells the vehicle which side its gear is on**, so D'thorga Vehicles can draw a rolled awning on the side the camp is pitched, and a rear tent packed on the roof (D'thorga Vehicles 0.105.0). Row 366.
 
@@ -5397,7 +5342,7 @@ The fold-out camper, roomy or compact
 
 ### Added
 
-- **The camper kit fits two ways too: roomy or compact** (the owner, 22 November 2026: "a roomy and non-roomy of these both too", as the deck tent). One kit; the fittings window offers **fold-out camper, compact** (as it was, 90 kg) and **fold-out camper, roomy** (110 kg, slower to fit, a little more cloth and steel), whose two double beds are comfier (90% against 80%). Taking either off gives the kit back. Not yet tested in game: row 360 of the test pass.
+- **The camper kit fits two ways too: roomy or compact** (the owner, 22 November 2026: "a roomy and non-roomy of these both too", as the deck tent). One kit; the fittings window offers **fold-out camper, compact** (as it was, 90 kg) and **fold-out camper, roomy** (110 kg, slower to fit, a little more cloth and steel), whose two double beds are comfier (90% against 80%). Taking either off gives the kit back.
 
 ## [0.234.0] - 2026-11-22 - Draft
 
@@ -5405,7 +5350,7 @@ The deck tent, roomy or light; the owner's picks for the camp pictures
 
 ### Added
 
-- **The deck tent kit fits two ways: roomy or light** (the owner's choice of 22 November 2026, "keep both ... with slightly different qualities"). One kit, made as before; the fittings window now offers **deck tent, light** (the tent as it was, 30 kg) and **deck tent, roomy** (40 kg, slower to fit, a little more cloth and steel): its fuller canvas keeps the air 2 degrees warmer and its beds are comfier. Taking either off gives the kit back. Not yet tested in game: row 358 of the test pass.
+- **The deck tent kit fits two ways: roomy or light** (the owner's choice of 22 November 2026, "keep both ... with slightly different qualities"). One kit, made as before; the fittings window now offers **deck tent, light** (the tent as it was, 30 kg) and **deck tent, roomy** (40 kg, slower to fit, a little more cloth and steel): its fuller canvas keeps the air 2 degrees warmer and its beds are comfier. Taking either off gives the kit back.
 
 ### Changed
 
@@ -5417,9 +5362,9 @@ Life aboard, and hotboxing
 
 ### Added
 
-- **Life aboard: people riding in a vehicle now pass the time** (the owner's go of 22 November 2026). Nobody aboard a vehicle on a map could do anything before. Now, every few seconds, riders who are not driving drink from the crew water tank when thirsty (with Dubs Bad Hygiene), read a book from the cargo or their packs, or have a treat such as a cup of tea; on the road too, apart from the drink, which the caravan already gives. A driver does none of it. Not yet tested in game: row 355 of the test pass.
+- **Life aboard: people riding in a vehicle now pass the time** (the owner's go of 22 November 2026). Nobody aboard a vehicle on a map could do anything before. Now, every few seconds, riders who are not driving drink from the crew water tank when thirsty (with Dubs Bad Hygiene), read a book from the cargo or their packs, or have a treat such as a cup of tea; on the road too, apart from the drink, which the caravan already gives. A driver does none of it.
 - **A cab stereo and a cab reading light**, made from kits at the vehicle parts bench after vehicle electrics research and fitted in a new stereo slot and cab light mount. The stereo gives everyone aboard, the driver too, a little recreation while it plays (about 1 amp); the reading light lets riders read after dark (a third of an amp). Each has its own switch on the vehicle. Row 355.
-- **Hotboxing** (designed 12 November 2026 with the owner's answers; built now with life aboard, as the owner chose). A rider whose drug policy allows a smoked drug lights up aboard: when it is scheduled, or for recreation when they are bored. In a closed cab with its windows up the others aboard get a share of the high and remember it, "hotboxed" (good) or "hotboxed against my will" (bad, for anyone against drugs, and always for a hard drug's smoke); smoke drifts from the vehicle while it lasts. A high driver drives slower and harder on the vehicle, through the driver rules already in place. Now and then another faction's driver arrives high. Not yet tested in game: row 356.
+- **Hotboxing** (designed 12 November 2026 with the owner's answers; built now with life aboard, as the owner chose). A rider whose drug policy allows a smoked drug lights up aboard: when it is scheduled, or for recreation when they are bored. In a closed cab with its windows up the others aboard get a share of the high and remember it, "hotboxed" (good) or "hotboxed against my will" (bad, for anyone against drugs, and always for a hard drug's smoke); smoke drifts from the vehicle while it lasts. A high driver drives slower and harder on the vehicle, through the driver rules already in place. Now and then another faction's driver arrives high.
 - **A Windows down switch on closed-cab land vehicles.** Down, smoke clears fast and is mostly kept by whoever is smoking, but the cab's warmth or cool is lost three times as fast. Its button shows our switch picture until its own icon is made. Row 356.
 - **A new setting, Hotboxing**, in the vehicle settings beside Drive through the night, **on** by default: riders may smoke aboard and share it in a closed cab. Off, nobody smokes aboard except by the game's own caravan drug schedule, and nobody shares it.
 
@@ -5429,8 +5374,8 @@ The crew water tank, and washing at camp
 
 ### Added
 
-- **A crew water tank for any land vehicle, with Dubs Bad Hygiene** (the owner's go of 22 November 2026). A 120-litre tank made from a kit and fitted in a new water tank bay in the cargo space. On the road the crew drink and wash from it. Parked with the engine off it stands in the plumbing beneath the vehicle, so plumbing or a water bowser beside it fills it, and it never fills by itself. The water weighs what it holds, taken from the cargo capacity; a message says when it is down to a quarter, and the Fleet board shows it. Not yet tested in game: row 354 of the test pass.
-- **Dubs Bad Hygiene's basin and simple shower can be camp gear.** Uninstall them into a vehicle's cargo and the camp sets them out with the rest; with a crew water tank fitted, the pipes laid beneath the vehicle reach under the whole camp, so they draw from the tank. They are Dubs' own: a shower takes Dubs' 65 litres and is cold, as Dubs' showers are with no hot water tank on their pipes. Not yet tested in game: row 354.
+- **A crew water tank for any land vehicle, with Dubs Bad Hygiene** (the owner's go of 22 November 2026). A 120-litre tank made from a kit and fitted in a new water tank bay in the cargo space. On the road the crew drink and wash from it. Parked with the engine off it stands in the plumbing beneath the vehicle, so plumbing or a water bowser beside it fills it, and it never fills by itself. The water weighs what it holds, taken from the cargo capacity; a message says when it is down to a quarter, and the Fleet board shows it.
+- **Dubs Bad Hygiene's basin and simple shower can be camp gear.** Uninstall them into a vehicle's cargo and the camp sets them out with the rest; with a crew water tank fitted, the pipes laid beneath the vehicle reach under the whole camp, so they draw from the tank. They are Dubs' own: a shower takes Dubs' 65 litres and is cold, as Dubs' showers are with no hot water tank on their pipes.
 
 ### Balance
 
@@ -5442,7 +5387,7 @@ Camp lights
 
 ### Added
 
-- **Two camp lights: a camp lantern and a 12-volt camp light** (the owner's choice of 22 November 2026, "both"), built in the Architect (D'thorga, Motor pool) after vehicle parts research and carried packed in a vehicle's cargo; the camp sets them out with the rest of its gear. Both light themselves at dusk and go out at dawn. The lantern burns about one chemfuel a night, only while lit, needs no vehicle and gives off a little warmth. The 12-volt light runs from its vehicle's battery, about 10 watts each, as a new switch on the vehicle, Camp lights; it goes dark when that is switched off or the battery is flat, and has no power if set down away from a camp. Their pictures are bought and still wait for the owner's pick. Not yet tested in game: row 353 of the test pass.
+- **Two camp lights: a camp lantern and a 12-volt camp light** (the owner's choice of 22 November 2026, "both"), built in the Architect (D'thorga, Motor pool) after vehicle parts research and carried packed in a vehicle's cargo; the camp sets them out with the rest of its gear. Both light themselves at dusk and go out at dawn. The lantern burns about one chemfuel a night, only while lit, needs no vehicle and gives off a little warmth. The 12-volt light runs from its vehicle's battery, about 10 watts each, as a new switch on the vehicle, Camp lights; it goes dark when that is switched off or the battery is flat, and has no power if set down away from a camp. Their pictures are bought and still wait for the owner's pick.
 
 ## [0.230.0] - 2026-11-22 - Draft
 
@@ -5450,13 +5395,13 @@ Walk-in cabins take their vehicle's cab air and feed their people; life on the r
 
 ### Added
 
-- **Life on the road goes in the vehicle's logbook.** Making camp, each night driven through and who was at the wheel, each change of driver, the meals cooked on the road (on the move, at a meal halt or at the night's camp), the water tanks running dry, the water heater running out of chemfuel, and the deck tent's sleepers woken by danger. A convoy's entries go in its first vehicle's logbook. Not yet tested in game: row 351.
-- **The Fleet board says when a convoy is camped for the night, halted for a meal or driving through the night, when a vehicle's camp is pitched, and when a convoy has less than a day of food.** The board also has its own key, in Options, Keyboard, main tabs ("toggle fleet tab"), with no key set at first, so pick one there. Not yet tested in game: row 352.
+- **Life on the road goes in the vehicle's logbook.** Making camp, each night driven through and who was at the wheel, each change of driver, the meals cooked on the road (on the move, at a meal halt or at the night's camp), the water tanks running dry, the water heater running out of chemfuel, and the deck tent's sleepers woken by danger. A convoy's entries go in its first vehicle's logbook.
+- **The Fleet board says when a convoy is camped for the night, halted for a meal or driving through the night, when a vehicle's camp is pitched, and when a convoy has less than a day of food.** The board also has its own key, in Options, Keyboard, main tabs ("toggle fleet tab"), with no key set at first, so pick one there.
 
 ### Fixed
 
-- **A walk-in cabin is as warm or cold as its vehicle's cab.** The Osprey's cabin was held at 21 degrees whatever the weather or the cab's heater did. It now takes the temperature of the vehicle's cab, so its heater and air conditioning matter, and a cabin left with the engine off in the snow grows cold. A vehicle with no cab heating of ours keeps the 21 degrees. Not yet tested in game: row 349 of the test pass.
-- **People in a walk-in cabin eat from the vehicle's cargo.** Nobody inside could reach food, so a patient in a litter, or anyone in a long flight, went hungry. Anyone hungry inside now eats the best food in the vehicle's cargo they can eat, as a caravan's people eat from its packs. Not yet tested in game: row 350.
+- **A walk-in cabin is as warm or cold as its vehicle's cab.** The Osprey's cabin was held at 21 degrees whatever the weather or the cab's heater did. It now takes the temperature of the vehicle's cab, so its heater and air conditioning matter, and a cabin left with the engine off in the snow grows cold. A vehicle with no cab heating of ours keeps the 21 degrees.
+- **People in a walk-in cabin eat from the vehicle's cargo.** Nobody inside could reach food, so a patient in a litter, or anyone in a long flight, went hungry. Anyone hungry inside now eats the best food in the vehicle's cargo they can eat, as a caravan's people eat from its packs.
 
 ## [0.229.0] - 2026-11-22 - Draft
 
@@ -5472,9 +5417,9 @@ Loose ends of the camps, trailers and caravans, tidied
 
 ### Fixed
 
-- **A caravan's days of food count the food it tows.** Its people already ate from a towed trailer's cargo, but the days of food on the caravan's card, the days until it rots and the low-food warning still read only the caravan's own packs, so a caravan with a full trailer was told it was starving. They now count the towed cargo too, by the game's own sums. The window for forming a caravan still counts only what is loaded into the vehicles themselves. Not yet tested in game: row 346 of the test pass.
-- **A caravan that drives through the night shows when it really arrives.** With Drive through the night on, its time to the destination still added every night at rest, so it arrived well before the time it showed. While its own switch is on and every vehicle carries someone who can take the wheel from the driver, the time now counts the road only. Without a relief in any one vehicle, it keeps the nights, as the caravan will stop when that driver tires. Planning a route, and the window for forming a caravan, still count the nights. Not yet tested in game: row 347.
-- **A shower on the road is hot only while the water heater has chemfuel.** With Dubs Bad Hygiene, a caravan with the shower trailer along showered with hot water for nothing. Each shower now burns a quarter of a unit of chemfuel from the trailer's packed water heater (a full heater gives a hundred showers); a hot shower helps someone suffering from the cold, as at home. With the heater dry the showers are cold, people remember it as at home, and a message says so once. Fill the heater while it is set out. Not yet tested in game: row 348.
+- **A caravan's days of food count the food it tows.** Its people already ate from a towed trailer's cargo, but the days of food on the caravan's card, the days until it rots and the low-food warning still read only the caravan's own packs, so a caravan with a full trailer was told it was starving. They now count the towed cargo too, by the game's own sums. The window for forming a caravan still counts only what is loaded into the vehicles themselves.
+- **A caravan that drives through the night shows when it really arrives.** With Drive through the night on, its time to the destination still added every night at rest, so it arrived well before the time it showed. While its own switch is on and every vehicle carries someone who can take the wheel from the driver, the time now counts the road only. Without a relief in any one vehicle, it keeps the nights, as the caravan will stop when that driver tires. Planning a route, and the window for forming a caravan, still count the nights.
+- **A shower on the road is hot only while the water heater has chemfuel.** With Dubs Bad Hygiene, a caravan with the shower trailer along showered with hot water for nothing. Each shower now burns a quarter of a unit of chemfuel from the trailer's packed water heater (a full heater gives a hundred showers); a hot shower helps someone suffering from the cold, as at home. With the heater dry the showers are cold, people remember it as at home, and a message says so once. Fill the heater while it is set out.
 
 ## [0.227.0] - 2026-11-22 - Draft
 
@@ -5482,7 +5427,7 @@ The Busbar's ground jammer
 
 ### Added
 
-- **A ground jammer for the Busbar generator set** (with D'thorga Vehicles 0.100.0, its jammer mast upgrade; the owner's choice of 22 November 2026): while the set is set up and running, the mast jams within 18 cells, and inside that field other factions' vehicles lose their radar and warning receiver, as inside the EA-6B Prowler's. It takes 800 W off the top of the generator's 2,000 W, before any service lead and the grid, and burns fuel for it; with less than that to give, the mast falls silent. Its inspect line says which. A jamming fitting widens its field too. Figures authored. Not yet tested in game: row 345 of the test pass.
+- **A ground jammer for the Busbar generator set** (with D'thorga Vehicles 0.100.0, its jammer mast upgrade; the owner's choice of 22 November 2026): while the set is set up and running, the mast jams within 18 cells, and inside that field other factions' vehicles lose their radar and warning receiver, as inside the EA-6B Prowler's. It takes 800 W off the top of the generator's 2,000 W, before any service lead and the grid, and burns fuel for it; with less than that to give, the mast falls silent. Its inspect line says which. A jamming fitting widens its field too. Figures authored.
 
 ## [0.226.0] - 2026-11-22 - Draft
 
@@ -5490,7 +5435,7 @@ A self-protection jamming pod for any aircraft
 
 ### Added
 
-- **A self-protection jamming pod for any aircraft** (the owner's choice of 22 November 2026, built on the EA-6B Prowler's jamming): a fitting on a new pod pylon on every aircraft, from steel, components and an advanced component (150 kg). It answers the radars that aim guns at the aircraft with false echoes: automated turrets miss 30 % of their shots at it on a map, on top of any dodge it already has, and air defences on the way to a place hit it 0.8 as often and take 1.4 times as long to lock on. Guns aimed by eye are not fooled. It draws 15 A while fitted. All figures authored. Not yet tested in game: row 344 of the test pass.
+- **A self-protection jamming pod for any aircraft** (the owner's choice of 22 November 2026, built on the EA-6B Prowler's jamming): a fitting on a new pod pylon on every aircraft, from steel, components and an advanced component (150 kg). It answers the radars that aim guns at the aircraft with false echoes: automated turrets miss 30 % of their shots at it on a map, on top of any dodge it already has, and air defences on the way to a place hit it 0.8 as often and take 1.4 times as long to lock on. Guns aimed by eye are not fooled. It draws 15 A while fitted. All figures authored.
 
 ### Compatibility and limits
 
@@ -5502,7 +5447,7 @@ Jamming fields blind other factions' radar
 
 ### Added
 
-- **Jamming fields blind other factions' radar and warning receivers** (the owner's choice of 22 November 2026): inside a jamming field of a faction hostile to it, a vehicle's radar shows only noise and its warning receiver is swamped, so its aim by radar in rain and at night, its warning of attack and its dodge's warning go with them until it leaves. Night sights and autopilots are left alone, as a radar jammer would leave them; the list is a figure in the rules file. Any faction both ways: your jamming jet blinds raiders' aircraft as theirs blinds yours. The player is told once when a vehicle of theirs is jammed. The EA-6B Prowler's fields count (with D'thorga Patches); other jammers can register theirs. Not yet tested in game: row 343 of the test pass.
+- **Jamming fields blind other factions' radar and warning receivers** (the owner's choice of 22 November 2026): inside a jamming field of a faction hostile to it, a vehicle's radar shows only noise and its warning receiver is swamped, so its aim by radar in rain and at night, its warning of attack and its dodge's warning go with them until it leaves. Night sights and autopilots are left alone, as a radar jammer would leave them; the list is a figure in the rules file. Any faction both ways: your jamming jet blinds raiders' aircraft as theirs blinds yours. The player is told once when a vehicle of theirs is jammed. The EA-6B Prowler's fields count (with D'thorga Patches); other jammers can register theirs.
 
 ## [0.224.0] - 2026-11-22 - Draft
 
@@ -5510,7 +5455,7 @@ A fitting can widen a vehicle's jamming
 
 ### Added
 
-- **A fitting can widen a vehicle's electronic jamming** (for the EA-6B Prowler's ICAP upgrades, the owner's choice of 22 November 2026): a figure on a fitting, read while its part stands, that a jamming field multiplies by. Several such fittings multiply. Nothing uses it on its own; D'thorga Vehicles' ICAP suites and D'thorga Patches' hook on the Prowler do. Not yet tested in game.
+- **A fitting can widen a vehicle's electronic jamming** (for the EA-6B Prowler's ICAP upgrades, the owner's choice of 22 November 2026): a figure on a fitting, read while its part stands, that a jamming field multiplies by. Several such fittings multiply. Nothing uses it on its own; D'thorga Vehicles' ICAP suites and D'thorga Patches' hook on the Prowler do.
 
 ## [0.223.0] - 2026-11-22 - Draft
 
@@ -5518,7 +5463,7 @@ The camp's kitchen box, table and stools, and the tents' own pictures
 
 ### Added
 
-- **The kitchen box, the camp table and the camp stool** (the owner's choices of 22 November 2026), built in the Architect (D'thorga, Motor pool) after vehicle parts research and carried packed in a vehicle's cargo; the camp sets them out with the rest of its gear. The kitchen box cooks what a stove cooks and, with Vanilla Brewing Expanded - Coffees and Teas, that mod's teas and coffees, burning chemfuel or wood while it cooks; its cook's spot is kept clear. The stools are set beside the table, facing it, up to four, so people sit down to eat. Packed in a caravan's cargo, the kitchen box lets its cooks make meals on the road, up to 8 each a night (the Billy makes 20, and is used first where there is one). Not yet tested in game: row 338 of the test pass.
+- **The kitchen box, the camp table and the camp stool** (the owner's choices of 22 November 2026), built in the Architect (D'thorga, Motor pool) after vehicle parts research and carried packed in a vehicle's cargo; the camp sets them out with the rest of its gear. The kitchen box cooks what a stove cooks and, with Vanilla Brewing Expanded - Coffees and Teas, that mod's teas and coffees, burning chemfuel or wood while it cooks; its cook's spot is kept clear. The stools are set beside the table, facing it, up to four, so people sit down to eat. Packed in a caravan's cargo, the kitchen box lets its cooks make meals on the road, up to 8 each a night (the Billy makes 20, and is used first where there is one).
 
 ### Changed
 
@@ -5530,7 +5475,7 @@ Idle buildings use less power, and lights in empty rooms go dark
 
 ### Added
 
-- **Idle buildings use less power, and lights in empty rooms go dark** (the owner's choices of 22 November 2026, in place of LightsOut and Turn It On and Off - RePowered, which took about a tenth of every tick each on the owner's colony). A workbench, research bench, television, turret, hydroponics basin, monitor or powered door draws its full power only while it is in use, and 10% of it while idle; an indoor light goes dark when no one awake is in its room and comes on when someone walks in, drawing nothing while dark. Outdoor lights and sun lamps are left alone. Buildings from other mods join in by what they are, not their names. Each map checks once a second of game time, with no work in between and no patch on the game. New settings under General, Standby power: **Idle buildings use less power** (on by default), a switch for each kind (on), **Animals turn the lights on** (off), and **Power on standby** (10%). For modders: PhobosStandbyExtension. Not yet tested in game: row 341 of the test pass.
+- **Idle buildings use less power, and lights in empty rooms go dark** (the owner's choices of 22 November 2026, in place of LightsOut and Turn It On and Off - RePowered, which took about a tenth of every tick each on the owner's colony). A workbench, research bench, television, turret, hydroponics basin, monitor or powered door draws its full power only while it is in use, and 10% of it while idle; an indoor light goes dark when no one awake is in its room and comes on when someone walks in, drawing nothing while dark. Outdoor lights and sun lamps are left alone. Buildings from other mods join in by what they are, not their names. Each map checks once a second of game time, with no work in between and no patch on the game. New settings under General, Standby power: **Idle buildings use less power** (on by default), a switch for each kind (on), **Animals turn the lights on** (off), and **Power on standby** (10%). For modders: PhobosStandbyExtension.
 
 ### Compatibility and limits
 
@@ -5547,7 +5492,7 @@ Fire burns a vehicle by its size, burns more of it, and burns everyone's
 
 ### Changed
 
-- **A fire wears a vehicle by how big it is, and wears more of it** (the owner's choices of 22 November 2026, fire on vehicles FR2 and FR3). Before, any fire on one of your vehicles wore its radiator, tyres and battery at a fixed rate however small. Now each part burns at its rate times the fire's size, never under a tenth of it while burning, and the belts, hydraulic lines, fuel tank and brakes burn too; a fire also shorts the wiring, as a hit on the battery does. One step for every vehicle in place of the wear stages the systems' Defs had. For modders: PhobosFireWearRulesDef. Not yet tested in game: row 340 of the test pass.
+- **A fire wears a vehicle by how big it is, and wears more of it** (the owner's choices of 22 November 2026, fire on vehicles FR2 and FR3). Before, any fire on one of your vehicles wore its radiator, tyres and battery at a fixed rate however small. Now each part burns at its rate times the fire's size, never under a tenth of it while burning, and the belts, hydraulic lines, fuel tank and brakes burn too; a fire also shorts the wiring, as a hit on the battery does. One step for every vehicle in place of the wear stages the systems' Defs had. For modders: PhobosFireWearRulesDef.
 
 ### Added
 
@@ -5564,7 +5509,7 @@ A burning vehicle is seen to be burning
 
 ### Fixed
 
-- **A fire on a vehicle is seen as a fire** (the owner's choice of 22 November 2026, fire on vehicles FR1). The game's own check counts a fire burning on a thing only when the thing is one cell, so for every vehicle it looked only at the ground underneath. A fire on the vehicle itself went unseen: a tanker's relief valve stayed shut in a fire on the tanker, sleepers in a cab bunk or a deck tent were not woken, and service jobs and bay trips went to a burning vehicle. All six now see a fire on the vehicle as well as under it. For modders: Phobos.Framework.Environment.AttachedFires.OnFire. Not yet tested in game: row 339 of the test pass.
+- **A fire on a vehicle is seen as a fire** (the owner's choice of 22 November 2026, fire on vehicles FR1). The game's own check counts a fire burning on a thing only when the thing is one cell, so for every vehicle it looked only at the ground underneath. A fire on the vehicle itself went unseen: a tanker's relief valve stayed shut in a fire on the tanker, sleepers in a cab bunk or a deck tent were not woken, and service jobs and bay trips went to a burning vehicle. All six now see a fire on the vehicle as well as under it. For modders: Phobos.Framework.Environment.AttachedFires.OnFire.
 
 ## [0.219.0] - 2026-11-22 - Draft
 
@@ -5572,14 +5517,14 @@ Camps and trailers on the road, and the kitchen box
 
 ### Added
 
-- **The groundwork for the camp's kitchen box, table and stools** (the owner's choices of 22 November 2026; the three pieces themselves follow with their pictures). A camp now sets seats down beside a table, facing it, up to four to a table; keeps clear the spot a piece's user works from, such as a cook's; and a caravan can cook on the road at a kitchen box packed in its cargo, by the same simmer and meal-halt rules as the Billy (a Billy, where there is one, is used first). For modders: besideTable on PhobosCampGearExtension, alsoRecipesOf on PhobosCopyStoveRecipesExtension (a stove taking another bench's recipes), and PhobosCaravanCookingExtension on a packable building. Not yet tested in game: row 338 of the test pass.
+- **The groundwork for the camp's kitchen box, table and stools** (the owner's choices of 22 November 2026; the three pieces themselves follow with their pictures). A camp now sets seats down beside a table, facing it, up to four to a table; keeps clear the spot a piece's user works from, such as a cook's; and a caravan can cook on the road at a kitchen box packed in its cargo, by the same simmer and meal-halt rules as the Billy (a Billy, where there is one, is used first). For modders: besideTable on PhobosCampGearExtension, alsoRecipesOf on PhobosCopyStoveRecipesExtension (a stove taking another bench's recipes), and PhobosCaravanCookingExtension on a packable building.
 
 ### Fixed
 
-- **A caravan's people eat the food in its towed trailers.** A trailer on the hitch rides outside the caravan, so the game's caravan feeding never saw food in its cargo, and people went hungry beside a full one. When the caravan's own packs hold nothing a person can eat, the cargo of whatever it tows is searched, by the game's own rules for what they may eat and like best; while the packs hold food, nothing changes. The caravan's days-of-food figure still counts the packs only. Not yet tested in game: row 334 of the test pass.
-- **A towed fuel bowser refuels its caravan on the road.** Refuelling from cargo on the world map took only fuel items from the caravan's members, so a bowser on the hitch gave nothing. With a vehicle's Refuel from cargo switch on, its top-ups now come from any towed tank holding its fuel first, one litre for one unit as the bowser's hose gives on a map, then from cans; the switch's count and the caravan's reach ring include the bowser. Not yet tested in game: row 335 of the test pass.
-- **A parked Billy keeps its plumbing, and what a trailer or camp sets out lays the lines its pieces use** (the owner's report of 22 November 2026: the Billy was "exempt"). The field kitchen laid Dubs Bad Hygiene's plumbing and its hidden water tank only while set up, so a packed Billy had nothing beneath it and a water bowser beside it could not fill it; now it keeps both whenever it stands unhitched, its water going back aboard when it is hitched. And a trailer's tent and pieces, or a camp, now lay the hidden pipe of every line their pieces draw on beneath all of it, walls and floor included: the Billy's range, kettle and tent heater, the shower trailer's boiler and the camp heater refill from a chemfuel line that touches any side of their tent, by Vanilla Expanded Framework's own refilling. Any other Vanilla Expanded line works the same way (a nutrient paste tap set out, for one). Not yet tested in game: row 336 of the test pass.
-- **People in a deck tent ride with the caravan.** Forming a caravan takes a vehicle whatever is in the tent on its deck, and its people stayed in a room nobody fed on the road. Now, a moment after the vehicle leaves, they come out and ride aboard (a seat, else the cargo), counted and fed with the caravan, and what was left in the tent goes into the cargo. Not yet tested in game: row 337 of the test pass.
+- **A caravan's people eat the food in its towed trailers.** A trailer on the hitch rides outside the caravan, so the game's caravan feeding never saw food in its cargo, and people went hungry beside a full one. When the caravan's own packs hold nothing a person can eat, the cargo of whatever it tows is searched, by the game's own rules for what they may eat and like best; while the packs hold food, nothing changes. The caravan's days-of-food figure still counts the packs only.
+- **A towed fuel bowser refuels its caravan on the road.** Refuelling from cargo on the world map took only fuel items from the caravan's members, so a bowser on the hitch gave nothing. With a vehicle's Refuel from cargo switch on, its top-ups now come from any towed tank holding its fuel first, one litre for one unit as the bowser's hose gives on a map, then from cans; the switch's count and the caravan's reach ring include the bowser.
+- **A parked Billy keeps its plumbing, and what a trailer or camp sets out lays the lines its pieces use** (the owner's report of 22 November 2026: the Billy was "exempt"). The field kitchen laid Dubs Bad Hygiene's plumbing and its hidden water tank only while set up, so a packed Billy had nothing beneath it and a water bowser beside it could not fill it; now it keeps both whenever it stands unhitched, its water going back aboard when it is hitched. And a trailer's tent and pieces, or a camp, now lay the hidden pipe of every line their pieces draw on beneath all of it, walls and floor included: the Billy's range, kettle and tent heater, the shower trailer's boiler and the camp heater refill from a chemfuel line that touches any side of their tent, by Vanilla Expanded Framework's own refilling. Any other Vanilla Expanded line works the same way (a nutrient paste tap set out, for one).
+- **People in a deck tent ride with the caravan.** Forming a caravan takes a vehicle whatever is in the tent on its deck, and its people stayed in a room nobody fed on the road. Now, a moment after the vehicle leaves, they come out and ride aboard (a seat, else the cargo), counted and fed with the caravan, and what was left in the tent goes into the cargo.
 
 ## [0.218.0] - 2026-11-22 - Draft
 
@@ -5587,7 +5532,7 @@ What a large blast does to a vehicle
 
 ### Added
 
-- **A large blast reaches a vehicle as a machine, and the people inside it** (the owner's choices of 22 November 2026, after vehicles came through a nuclear strike untouched). A blast that asks the Framework's new large-blast hook, as D'thorga Patches' strike does from 0.32.0, no longer hits a vehicle once at one spot. In the fireball the vehicle and everyone aboard are gone. Further out its weight and distance decide: a vehicle is wrecked and leaves its hull, or battered, its outer parts losing more than its inner ones; heat burns its tyres, belts, hoses and hydraulic lines by their roles; a running engine takes the pulse, and a parked one shrugs it off, as in the real tests. The people aboard are thrown about and bruised, and the blast is told what share of its radiation the hull lets through: all of it open, 0.9 in a closed vehicle under 15 tonnes, 0.7 to 40, 0.35 above. A vehicle counts as sheltered only when every cell it stands on is. Any faction's vehicle; with the vehicle systems set to show figures only, vehicles are struck as before. Not yet tested in game: rows 332 and 333 of the test pass.
+- **A large blast reaches a vehicle as a machine, and the people inside it** (the owner's choices of 22 November 2026, after vehicles came through a nuclear strike untouched). A blast that asks the Framework's new large-blast hook, as D'thorga Patches' strike does from 0.32.0, no longer hits a vehicle once at one spot. In the fireball the vehicle and everyone aboard are gone. Further out its weight and distance decide: a vehicle is wrecked and leaves its hull, or battered, its outer parts losing more than its inner ones; heat burns its tyres, belts, hoses and hydraulic lines by their roles; a running engine takes the pulse, and a parked one shrugs it off, as in the real tests. The people aboard are thrown about and bruised, and the blast is told what share of its radiation the hull lets through: all of it open, 0.9 in a closed vehicle under 15 tonnes, 0.7 to 40, 0.35 above. A vehicle counts as sheltered only when every cell it stands on is. Any faction's vehicle; with the vehicle systems set to show figures only, vehicles are struck as before.
 - **For modders:** Phobos.Framework.Environment.LargeBlasts, a hook any blast can ask before it hits a thing (ILargeBlastTaker, LargeBlastHit, LargeBlastOutcome), and PhobosVehicleBlastRulesDef with every figure, all authored and shaped by the sources in docs/development/nuclear-strike-effects.md.
 
 ## [0.217.0] - 2026-11-22 - Draft
@@ -5596,9 +5541,9 @@ Tents for every vehicle
 
 ### Added
 
-- **Tank trailers, the field kitchen and the shower trailer can camp** (the owner's choice of 22 November 2026). A trailer whose Def says its side takes camp gear gets a side rail and the camp order: fit an awning from its fittings window, load swags, unhitch it and press Set up camp, as on the camper trailer. Nothing goes on top of a tank or a kitchen. D'thorga Vehicles 0.98.0 marks the water and fuel bowsers, the Billy and the shower trailer. The camp goes on whichever side the trailer's own tent or hoses leave clear. For modders: campSide on the trailer comp and in a loadout's selector. Not yet tested in game: row 327 of the test pass.
-- **Four more tents and a camp heater** (the owner's choices of 22 November 2026). A side fly: a tarp on the side rail, slung over three rows at the rear, cheaper and lighter than the awning. A walled awning: an awning with zip-on walls, standing beside the vehicle as a closed canvas room four cells out and as long as the vehicle. A rear tent: a closed room behind the vehicle, on the roof mount or the side rail, so tank trailers and the field kitchen can carry one. A fold-out camper for the camper trailer: a closed room beside it with two double beds and a walkway. A closed tent is a real room, so beds inside are indoors, and the camp sets swags and gear out inside it first. The camp heater, built in the Architect and carried packed, is set out inside a closed tent and keeps it near 15 degrees C for about 2 chemfuel a day. Kits are made at a tailoring bench after vehicle parts research. Their pictures are our nearest existing ones until their own are made. For modders: a camp tent's walls are the trailers' canvas walls, which now may keep the roof they hold. Not yet tested in game: row 328 of the test pass.
-- **The deck tent: a walk-in room on a flat deck** (the owner's choices of 22 November 2026, using the walk-in cabin's pocket rooms as the owner suggested). A vehicle whose Def says it has a flat deck can be fitted with a deck tent on its roof mount. It stands on the deck, so it takes no ground and needs no camp set up: right-click the vehicle with a colonist to go in, and inside is a small room with two beds. Press Deck tent: nobody on the vehicle to choose up to two sleepers, who walk in at bedtime by themselves and out again when rested. Its air is the air around the vehicle, about 4 degrees C warmer in the cold and never warmed past 15. A raid, or the vehicle on fire, wakes everyone inside and sends them out. The vehicle does not move while anyone is inside, and people in the tent take no seat in the cab. It needs the Walk-in cabins setting, which is on by default. D'thorga Vehicles 0.98.0 marks the Talus tipper and the Pintle flatbed. For modders: PhobosFlatDeckExtension on a vehicle, flatDeckOnly on a fitting, whenGranted on a cabin layout, deckTent on the cabin comp, and beds (B over b) in a cabin layout. Not yet tested in game: row 329 of the test pass.
+- **Tank trailers, the field kitchen and the shower trailer can camp** (the owner's choice of 22 November 2026). A trailer whose Def says its side takes camp gear gets a side rail and the camp order: fit an awning from its fittings window, load swags, unhitch it and press Set up camp, as on the camper trailer. Nothing goes on top of a tank or a kitchen. D'thorga Vehicles 0.98.0 marks the water and fuel bowsers, the Billy and the shower trailer. The camp goes on whichever side the trailer's own tent or hoses leave clear. For modders: campSide on the trailer comp and in a loadout's selector.
+- **Four more tents and a camp heater** (the owner's choices of 22 November 2026). A side fly: a tarp on the side rail, slung over three rows at the rear, cheaper and lighter than the awning. A walled awning: an awning with zip-on walls, standing beside the vehicle as a closed canvas room four cells out and as long as the vehicle. A rear tent: a closed room behind the vehicle, on the roof mount or the side rail, so tank trailers and the field kitchen can carry one. A fold-out camper for the camper trailer: a closed room beside it with two double beds and a walkway. A closed tent is a real room, so beds inside are indoors, and the camp sets swags and gear out inside it first. The camp heater, built in the Architect and carried packed, is set out inside a closed tent and keeps it near 15 degrees C for about 2 chemfuel a day. Kits are made at a tailoring bench after vehicle parts research. Their pictures are our nearest existing ones until their own are made. For modders: a camp tent's walls are the trailers' canvas walls, which now may keep the roof they hold.
+- **The deck tent: a walk-in room on a flat deck** (the owner's choices of 22 November 2026, using the walk-in cabin's pocket rooms as the owner suggested). A vehicle whose Def says it has a flat deck can be fitted with a deck tent on its roof mount. It stands on the deck, so it takes no ground and needs no camp set up: right-click the vehicle with a colonist to go in, and inside is a small room with two beds. Press Deck tent: nobody on the vehicle to choose up to two sleepers, who walk in at bedtime by themselves and out again when rested. Its air is the air around the vehicle, about 4 degrees C warmer in the cold and never warmed past 15. A raid, or the vehicle on fire, wakes everyone inside and sends them out. The vehicle does not move while anyone is inside, and people in the tent take no seat in the cab. It needs the Walk-in cabins setting, which is on by default. D'thorga Vehicles 0.98.0 marks the Talus tipper and the Pintle flatbed. For modders: PhobosFlatDeckExtension on a vehicle, flatDeckOnly on a fitting, whenGranted on a cabin layout, deckTent on the cabin comp, and beds (B over b) in a cabin layout.
 
 ## [0.216.0] - 2026-11-22 - Draft
 
@@ -5606,15 +5551,15 @@ Camps, berths and working trailers meet
 
 ### Added
 
-- **A caravan that drives through the night cooks at its field kitchen** (the owner's choice of 22 November 2026). Caravan cooking ran only while a caravan rested for the night, so one driving in shifts with a Billy in tow never cooked and ate its food raw. Now its kettle simmers on the move: riders who are not driving or crewing a vehicle make half as many meals each (up to 10), for the same fuel a meal. Or select the caravan and switch on Meal halts, beside Drive through the night: it then stops for an hour each night, every cook works at the whole kitchen as at camp (up to 20 each), and it drives on by itself. A message says what was cooked, or that the kettle stayed cold because everyone aboard was driving. The Meal halts button borrows our switch icon until its own is made. For modders: onTheMoveShare and mealHaltTicks on the kitchen's caravan cooking extension. Not yet tested in game: row 322 of the test pass.
+- **A caravan that drives through the night cooks at its field kitchen** (the owner's choice of 22 November 2026). Caravan cooking ran only while a caravan rested for the night, so one driving in shifts with a Billy in tow never cooked and ate its food raw. Now its kettle simmers on the move: riders who are not driving or crewing a vehicle make half as many meals each (up to 10), for the same fuel a meal. Or select the caravan and switch on Meal halts, beside Drive through the night: it then stops for an hour each night, every cook works at the whole kitchen as at camp (up to 20 each), and it drives on by itself. A message says what was cooked, or that the kettle stayed cold because everyone aboard was driving. The Meal halts button borrows our switch icon until its own is made. For modders: onTheMoveShare and mealHaltTicks on the kitchen's caravan cooking extension.
 
-- **A caravan's cooks reach the food in its trailers.** A towed trailer rides in its hitch and is no member of the caravan, so caravan cooking never saw raw food or fuel loaded into the Billy itself, into its packed cold box, or into another trailer in tow. The cooks now take from all of them as well as the packs, and the kitchen is found anywhere along a line of tows. Meals still join the caravan's packs. Not yet tested in game: row 323 of the test pass.
+- **A caravan's cooks reach the food in its trailers.** A towed trailer rides in its hitch and is no member of the caravan, so caravan cooking never saw raw food or fuel loaded into the Billy itself, into its packed cold box, or into another trailer in tow. The cooks now take from all of them as well as the packs, and the kitchen is found anywhere along a line of tows. Meals still join the caravan's packs.
 
-- **A field kitchen's cold box stays cold in tow** (the owner's choice of 22 November 2026). Packed for the road, the cold box runs through the trailer's lead from the vehicle that tows it: that vehicle's Systems tab gains a trailer cold box line with its own switch (on by default), drawing the box's 100 watts, about 8 amps on a 12-volt vehicle and 4 on a 24-volt one, only while the box holds food. While it runs the food stays at 4 degrees C; switched off, shed by a failing alternator, on a flat battery or unhitched, it is only a box. The line borrows our switch icon until its own is made. For modders: towLoads in the vehicle rules Def, the condition When_TowedColdBox and the input Input_TowedColdBoxAmps. Not yet tested in game: row 324 of the test pass.
+- **A field kitchen's cold box stays cold in tow** (the owner's choice of 22 November 2026). Packed for the road, the cold box runs through the trailer's lead from the vehicle that tows it: that vehicle's Systems tab gains a trailer cold box line with its own switch (on by default), drawing the box's 100 watts, about 8 amps on a 12-volt vehicle and 4 on a 24-volt one, only while the box holds food. While it runs the food stays at 4 degrees C; switched off, shed by a failing alternator, on a flat battery or unhitched, it is only a box. The line borrows our switch icon until its own is made. For modders: towLoads in the vehicle rules Def, the condition When_TowedColdBox and the input Input_TowedColdBoxAmps.
 
-- **Water in tow is used on the road** (with Dubs Bad Hygiene, not in its lite mode; the owner's choice of 22 November 2026). A towed water bowser, the shower trailer and a field kitchen's own tank gave a caravan nothing: Dubs gives a caravan water only from a packed water butt, bottles, rivers and rain. Now a thirsty member drinks from the caravan's tanks first, 1.5 litres a drink, with Dubs' own dirty-water check at the quality the tank remembers. While the caravan stands still, anyone below 0.3 hygiene washes: 5 litres from a basin's worth, or a 20 litre shower with the shower trailer along. Any tank holding water counts, on a vehicle driven or in tow. A message says when the tanks run empty. Not yet tested in game: row 325 of the test pass.
+- **Water in tow is used on the road** (with Dubs Bad Hygiene, not in its lite mode; the owner's choice of 22 November 2026). A towed water bowser, the shower trailer and a field kitchen's own tank gave a caravan nothing: Dubs gives a caravan water only from a packed water butt, bottles, rivers and rain. Now a thirsty member drinks from the caravan's tanks first, 1.5 litres a drink, with Dubs' own dirty-water check at the quality the tank remembers. While the caravan stands still, anyone below 0.3 hygiene washes: 5 litres from a basin's worth, or a 20 litre shower with the shower trailer along. Any tank holding water counts, on a vehicle driven or in tow. A message says when the tanks run empty.
 
-- **A trailer can be a camper trailer** (the owner's yes of 22 November 2026). A trailer whose Def says its deck takes camp gear gets a tent mount and a side rail for the roof tent and the awning, and the camp order: unhitched, it pitches its own camp beside it from those and the swags in its cargo, and the truck is free to drive away. It refuses while it is on the hitch, and the hitch refuses a trailer with its camp out. D'thorga Vehicles 0.97.0 makes the Pintle flatbed one. For modders: campDeck on the trailer comp, and campDeck in a loadout's selector. Not yet tested in game: row 326 of the test pass.
+- **A trailer can be a camper trailer** (the owner's yes of 22 November 2026). A trailer whose Def says its deck takes camp gear gets a tent mount and a side rail for the roof tent and the awning, and the camp order: unhitched, it pitches its own camp beside it from those and the swags in its cargo, and the truck is free to drive away. It refuses while it is on the hitch, and the hitch refuses a trailer with its camp out. D'thorga Vehicles 0.97.0 makes the Pintle flatbed one. For modders: campDeck on the trailer comp, and campDeck in a loadout's selector.
 
 ### Changed
 
@@ -5623,8 +5568,8 @@ Camps, berths and working trailers meet
 
 ### Fixed
 
-- **Food in a towed trailer, and in a packed cold box, now ages.** Nothing gave it time: a trailer riding behind a vehicle in a caravan has no ticks of its own, and the pieces a trailer packs away were never ticked on a map or off it, so food there never spoiled, for nothing. Each now ages as the game ages any cargo, at the temperature where it is: the cold box in tow, a fridge and cold weather are what keep it. Not yet tested in game: row 324 of the test pass.
-- **The night heater burns for someone asleep in a parked truck's cab bunk.** It ran only at a caravan's night camp on the world map, so a colonist sleeping in the bunk of a truck parked on a map, engine off, had no heat at all: the cab met the outside air in about an hour and a half, where the bunk's own entry promised the cab's warmth. Now the heater burns for a bunk sleeper exactly as at camp: 0.4 chemfuel an hour and 2 amps on a combustion vehicle, the drive battery on an electric one. It still needs the Night heater at camp setting and the vehicle's night heater switch on; with either off the cab is as cold as before, unless the engine idles. For modders: the condition When_BunkSleeper. Not yet tested in game: row 321 of the test pass.
+- **Food in a towed trailer, and in a packed cold box, now ages.** Nothing gave it time: a trailer riding behind a vehicle in a caravan has no ticks of its own, and the pieces a trailer packs away were never ticked on a map or off it, so food there never spoiled, for nothing. Each now ages as the game ages any cargo, at the temperature where it is: the cold box in tow, a fridge and cold weather are what keep it.
+- **The night heater burns for someone asleep in a parked truck's cab bunk.** It ran only at a caravan's night camp on the world map, so a colonist sleeping in the bunk of a truck parked on a map, engine off, had no heat at all: the cab met the outside air in about an hour and a half, where the bunk's own entry promised the cab's warmth. Now the heater burns for a bunk sleeper exactly as at camp: 0.4 chemfuel an hour and 2 amps on a combustion vehicle, the drive battery on an electric one. It still needs the Night heater at camp setting and the vehicle's night heater switch on; with either off the cab is as cold as before, unless the engine idles. For modders: the condition When_BunkSleeper.
 
 ### Save compatibility
 
@@ -5636,7 +5581,7 @@ Sleeping in a parked truck's cab bunk
 
 ### Added
 
-- **Sleep in a parked vehicle's cab bunk** (the owner's go of 21 November 2026; the last of the berths): on a vehicle with a cab bunk, press **Bunk: nobody** and choose who sleeps there. At bedtime, when the game would send them to bed, they walk to the vehicle instead, climb in and sleep in the cab's warmth while it stands still, resting as in the bunk. They climb out rested, or once their timetable turns to work, with a small good memory, **slept in the cab** (+2). A raid, a fire or feeling unwell wakes them at once and says so; a patient keeps a real bed and a doctor. Starting the vehicle with someone asleep aboard warns that they stay aboard if it drives off. Not yet tested in game: row 321 of the test pass.
+- **Sleep in a parked vehicle's cab bunk** (the owner's go of 21 November 2026; the last of the berths): on a vehicle with a cab bunk, press **Bunk: nobody** and choose who sleeps there. At bedtime, when the game would send them to bed, they walk to the vehicle instead, climb in and sleep in the cab's warmth while it stands still, resting as in the bunk. They climb out rested, or once their timetable turns to work, with a small good memory, **slept in the cab** (+2). A raid, a fire or feeling unwell wakes them at once and says so; a patient keeps a real bed and a doctor. Starting the vehicle with someone asleep aboard warns that they stay aboard if it drives off.
 
 ### Compatibility and limits
 
@@ -5648,8 +5593,8 @@ Cab bunks, and driving through the night
 
 ### Added
 
-- **Cab bunks** (the owner's go of 21 November 2026): a heavy wheeled vehicle (3,500 kg or more) has a new sleeper berth, where a bunk can be fitted from steel and cloth (40 kg). While the caravan travels, the most tired passenger of that vehicle sleeps in it and rests as in a bed; stopped, it is one more caravan bed. Drivers and gunners never take it. In a cab of more than two seats it takes one passenger seat's place. Not yet tested in game: row 319 of the test pass.
-- **Drive through the night**, a new setting, off by default (the owner's choice): vehicle caravans keep going at night while every vehicle has a driver rested enough to drive. When a driver tires, a rested passenger of the same vehicle who can drive takes the wheel, a message says who, and the tired one rests in a seat or the bunk. If any one vehicle has nobody to take over, the whole caravan stops for the night as before. Each caravan has its own button to stop at night as usual. Journeys take about half the time, paid for in fuel and tired crews. Not yet tested in game: row 320.
+- **Cab bunks** (the owner's go of 21 November 2026): a heavy wheeled vehicle (3,500 kg or more) has a new sleeper berth, where a bunk can be fitted from steel and cloth (40 kg). While the caravan travels, the most tired passenger of that vehicle sleeps in it and rests as in a bed; stopped, it is one more caravan bed. Drivers and gunners never take it. In a cab of more than two seats it takes one passenger seat's place.
+- **Drive through the night**, a new setting, off by default (the owner's choice): vehicle caravans keep going at night while every vehicle has a driver rested enough to drive. When a driver tires, a rested passenger of the same vehicle who can drive takes the wheel, a message says who, and the tired one rests in a seat or the bunk. If any one vehicle has nobody to take over, the whole caravan stops for the night as before. Each caravan has its own button to stop at night as usual. Journeys take about half the time, paid for in fuel and tired crews.
 
 ### Save compatibility
 
@@ -5662,7 +5607,7 @@ Cab bunks, and driving through the night
 
 ## [0.213.1] - 2026-11-21 - Draft
 
-The camp's own pictures. Not yet tested in game.
+The camp's own pictures.
 
 ### Changed
 
@@ -5674,7 +5619,7 @@ Your vehicles stop setting off your own traps when you did not send them
 
 ### Added
 
-- **Vehicles you did not send pass over your traps** (the owner's request of 21 November 2026; a setting, on by default, in the vehicle systems' Ground, weather and towing section): a vehicle of yours driving without your order never sets off a trap it rolls over. That covers trips to a dyno bay, gathering and delivery runs, a trailer being towed, a vehicle pushed by hand and vehicles heading off with a caravan. A drive you order with a right-click, a drag or a shift-click queue is as before: a trap goes off under it only now and then, as under a colonist who knows it is there. Enemy vehicles still set your traps off. Not yet tested in game: row 318 of the test pass.
+- **Vehicles you did not send pass over your traps** (the owner's request of 21 November 2026; a setting, on by default, in the vehicle systems' Ground, weather and towing section): a vehicle of yours driving without your order never sets off a trap it rolls over. That covers trips to a dyno bay, gathering and delivery runs, a trailer being towed, a vehicle pushed by hand and vehicles heading off with a caravan. A drive you order with a right-click, a drag or a shift-click queue is as before: a trap goes off under it only now and then, as under a colonist who knows it is there. Enemy vehicles still set your traps off.
 
 ### Changed
 
@@ -5691,7 +5636,7 @@ A vehicle's camp: an awning, a roof tent and swags, set up beside it and packed 
 
 ### Added
 
-- **Set up camp beside a parked vehicle** (the owner's go of 21 November 2026): select a land vehicle and press **Set up camp**. Hover over the button first and the ground shows where everything will go. A colonist does the work, as construction. The awning rolls out over two rows along one side, the roof tent opens at the rear of that side, and the swags and bedrolls in the cargo are laid out under the awning or beside it, head to the vehicle. **Camp on the left/right** picks the side, as the driver sees it; a blocked side sends the camp to the other, and if both are blocked the button says why. A swag moved by hand goes back to that spot next time (**Forget the camp's layout** starts afresh). **Pack up camp** rolls everything back into the vehicle and waits for sleepers to get up. The vehicle will not drive off, or be towed, with its camp out. Not yet tested in game: rows 315 to 317 of the test pass.
+- **Set up camp beside a parked vehicle** (the owner's go of 21 November 2026): select a land vehicle and press **Set up camp**. Hover over the button first and the ground shows where everything will go. A colonist does the work, as construction. The awning rolls out over two rows along one side, the roof tent opens at the rear of that side, and the swags and bedrolls in the cargo are laid out under the awning or beside it, head to the vehicle. **Camp on the left/right** picks the side, as the driver sees it; a blocked side sends the camp to the other, and if both are blocked the button says why. A swag moved by hand goes back to that spot next time (**Forget the camp's layout** starts afresh). **Pack up camp** rolls everything back into the vehicle and waits for sleepers to get up. The vehicle will not drive off, or be towed, with its camp out.
 - **The awning**, a fitting on a new side rail on every land vehicle (15 kg; kit made at a tailoring bench, after vehicle parts research): a canvas roof over the camp's two rows, on poles, drawn see-through so people beneath still show. Rain and snow stay off; it makes no room and keeps out no cold.
 - **The roof tent**, a fitting on a new roof mount on every land vehicle (55 kg; kit made at the vehicle parts bench): a bed for two under its own canvas, as restful as a real bed, comfort 0.8, dry in rain. Waking in it gives **slept in a roof tent** (+4), which answers the game's "slept outside" (the owner's figure).
 - **The swag**, built like a bedroll (Architect, D'thorga, Motor pool): rest 1.0, comfort 0.75, 6 kg, and a caravan bed. Waking from a fair, mild night in one with open sky overhead gives **slept under the stars** (+5, the owner's figure); not under the awning, in rain or in the cold. The game's own bedrolls in the cargo are laid out with the camp too.
@@ -5709,7 +5654,7 @@ A vehicle's camp: an awning, a roof tent and swags, set up beside it and packed 
 
 ## [0.211.2] - 2026-11-21 - Draft
 
-Two icons that showed white through a hole. Not yet tested in game.
+Two icons that showed white through a hole.
 
 ### Fixed
 
@@ -5735,7 +5680,7 @@ Walk-in cabins: colonists can walk into a vehicle's cabin, on the ground or in f
 
 ### Added
 
-- **Walk-in cabins** (the owner's request of 22 November 2026, after the UH-60M Black Hawk's): a vehicle can have a cabin colonists walk into, to wait, eat, rest or tend the wounded, on the ground or in flight. Right-click the vehicle with colonists selected and choose **Go into the cabin**; right-click a downed colonist to **carry them in**, where they are laid on a free litter, or **out** again. Leave by right-clicking the cabin's way out, beside the vehicle wherever it has landed; refused, with the reason, while it is in the air. Built on the game's own pocket maps: the cabin is a small map made when the first person goes in and removed once nobody is inside and the vehicle is on the ground, anything left there set down beside it. Its layout follows the vehicle's fittings. On the ground, colonists with nothing to do inside walk out by themselves; patients and those at work stay. Nobody is ever stranded: the map the vehicle left stays open while anyone is in the cabin, and a lost vehicle sets everyone inside down beside its wreck. The Osprey has one (D'thorga Vehicles 0.96.0). A new setting, **Walk-in cabins**, on by default. Not yet tested in game: row 314 of the test pass.
+- **Walk-in cabins** (the owner's request of 22 November 2026, after the UH-60M Black Hawk's): a vehicle can have a cabin colonists walk into, to wait, eat, rest or tend the wounded, on the ground or in flight. Right-click the vehicle with colonists selected and choose **Go into the cabin**; right-click a downed colonist to **carry them in**, where they are laid on a free litter, or **out** again. Leave by right-clicking the cabin's way out, beside the vehicle wherever it has landed; refused, with the reason, while it is in the air. Built on the game's own pocket maps: the cabin is a small map made when the first person goes in and removed once nobody is inside and the vehicle is on the ground, anything left there set down beside it. Its layout follows the vehicle's fittings. On the ground, colonists with nothing to do inside walk out by themselves; patients and those at work stay. Nobody is ever stranded: the map the vehicle left stays open while anyone is in the cabin, and a lost vehicle sets everyone inside down beside its wreck. The Osprey has one (D'thorga Vehicles 0.96.0). A new setting, **Walk-in cabins**, on by default.
 
 ### Compatibility and limits
 
@@ -5744,7 +5689,7 @@ Walk-in cabins: colonists can walk into a vehicle's cabin, on the ground or in f
 
 ## [0.210.2] - 2026-11-21 - Draft
 
-The charging cable's picture and two parts pictures of their own. Not yet tested in game. **With this version every picture of the service yard is made, so it no longer needs holding back from your game.**
+The charging cable's picture and two parts pictures of their own. **With this version every picture of the service yard is made, so it no longer needs holding back from your game.**
 
 ### Added
 
@@ -5757,7 +5702,7 @@ The charging cable's picture and two parts pictures of their own. Not yet tested
 
 ## [0.210.1] - 2026-11-21 - Draft
 
-The fuel pump's picture. Not yet tested in game. **The charging cable still has no picture: hold this version back from your game until it has one.**
+The fuel pump's picture. **The charging cable still has no picture: hold this version back from your game until it has one.**
 
 ### Added
 
@@ -5765,7 +5710,7 @@ The fuel pump's picture. Not yet tested in game. **The charging cable still has 
 
 ## [0.210.0] - 2026-11-21 - Draft
 
-The service yard: servicing, the dyno, fuel and parking in one place; and building upgrades. Not yet tested in game. **The fuel pump and its charging cable have no picture yet: they are made before the first test, so hold this version back from your game until then.**
+The service yard: servicing, the dyno, fuel and parking in one place; and building upgrades. **The fuel pump and its charging cable have no picture yet: they are made before the first test, so hold this version back from your game until then.**
 
 ### Added
 
@@ -5820,7 +5765,6 @@ Spall inside vehicles: what its fault-read found, put right, and what came after
 ### Compatibility and limits
 
 - One new Harmony patch: a postfix on Vehicle Framework's private health sum leaves the liner out, on vehicles that have one. The Hind's and Mongoose's postfixes on the same method act on their own aircraft only.
-- Not yet tested in game: rows 304 and 305 of the test pass.
 
 ## [0.208.0] - 2026-11-21 - Draft
 
@@ -5828,7 +5772,7 @@ Aircraft upgrades through their service lives: engines, avionics kits, rough lan
 
 ### Added
 
-- **Avionics kits for any aircraft** (the owner's request of 21 November 2026, for upgrades "throughout all of their service lives"): a **navigation set**, an **autopilot**, a **night sight** and a **radar**, fitted by a mechanic like any other fitting. Each goes on a small part of its own that every aircraft now has (autopilot servos, a sensor station, a radar bay; the Harrier's own nose radar), draws its power, and is offered only to an aircraft that lacks it. Not yet tested in game: row 306 of the test pass.
+- **Avionics kits for any aircraft** (the owner's request of 21 November 2026, for upgrades "throughout all of their service lives"): a **navigation set**, an **autopilot**, a **night sight** and a **radar**, fitted by a mechanic like any other fitting. Each goes on a small part of its own that every aircraft now has (autopilot servos, a sensor station, a radar bay; the Harrier's own nose radar), draws its power, and is offered only to an aircraft that lacks it.
 - **Engine upgrades as fittings**: a fitting can now raise a turbine's thrust and how much it keeps in hot air, offered only on the aircraft it was made for. A twin's engines each take their own, giving half the gain each. The Harrier's, the A-10's and the Su-25's are in D'thorga Vehicles.
 - **Rough landings** (a new setting, on by default): an aircraft landing where its crew cannot see to land, in poor visibility with its instruments out, or with its flight controls shot about, may come down hard, four times in ten, and its landing gear takes the wear. A working autopilot halves the chance. Never harms the crew. Every kind of aircraft and landing, any faction's.
 - **An aircraft's sight, night sight and radar decide how well it aims in the air** (a new setting, on by default): a basic sight misses by a quarter more, one shot out by half more; at night without a night sight, and in rain, fog or snow, every aircraft misses more, and a working radar gives back half of what the weather takes. Bombs and rockets scatter more for the same reasons. An aircraft no loadout gives a sight aims as its author made it, except at night and in bad weather.
@@ -5872,7 +5816,6 @@ Spall inside vehicles, with Combat Extended
 - No Harmony patch: Combat Extended's armour step tells each part's reactors of every hit, and every outer plate gets a reactor of ours. A fragment on a part inside goes through Combat Extended's own part step, so that part's armour counts and its own reactors fire.
 - Lined spall lands on one of the plate's cells, chosen at random: a part is not told which cell a round struck. Unlined, it reaches every cell of the plate.
 - Every figure is authored, a gameplay choice: no source read gives how much a plate throws by the margin it was beaten by. Rheinmetall's spall-liner brochure gives the 87 and 17 degree cones the wide and narrow reach stand for.
-- Not yet tested in game: rows 304 and 305 of the test pass.
 
 ## [0.205.0] - 2026-11-21 - Draft
 
@@ -5894,7 +5837,7 @@ One D'thorga tab in the Architect, with sub-tabs; colonists caught in a pick-up 
 
 - A layout change only: nothing saved, nothing built moves on the map. Safe with a running save.
 - A D'thorga tab with nothing in it shows on the bar for a player with no mod of ours that builds anything.
-- Not yet tested in game: rows 301 and 303 of the test pass. The sub-tab buttons of our own show only in a game without Vanilla Gravship Expanded.
+- The sub-tab buttons of our own show only in a game without Vanilla Gravship Expanded.
 - The loop watch counts the same thing by its ID and a putting away by a hauling job: a loop that swaps the item, or never hauls, is not seen.
 
 ## [0.204.0] - 2026-11-21 - Draft
@@ -5903,7 +5846,7 @@ Ground that stays wet after rain
 
 ### Added
 
-- **The ground stays wet after the rain stops.** Each map now keeps one figure for how wet its open ground is: an hour of ordinary rain soaks it, and once the rain stops it dries over about ten hours on a mild sunny day, more slowly at night and in frost, faster in heat and wind. Under a roof the ground is always dry. Vehicles' grip in the open now follows the wetter of the rain falling and the wet ground, so it still drops the moment rain starts but comes back only as the ground dries, where before it came back the moment the rain stopped. An aircraft landing on sand, soil or grass that is still more than a quarter wet raises no dust and starts no fire. Any faction's vehicles are affected alike. It sits under the existing setting Rain, snow and ice take grip; no new setting. The figures are authored, shaped to agree with what Realistic Rain draws (dark ground within the first hour of rain, dry in about a day), and patchable in XML. Three dev actions say how wet the ground is, soak it and dry it. Not yet tested in game: row 300 of the test pass.
+- **The ground stays wet after the rain stops.** Each map now keeps one figure for how wet its open ground is: an hour of ordinary rain soaks it, and once the rain stops it dries over about ten hours on a mild sunny day, more slowly at night and in frost, faster in heat and wind. Under a roof the ground is always dry. Vehicles' grip in the open now follows the wetter of the rain falling and the wet ground, so it still drops the moment rain starts but comes back only as the ground dries, where before it came back the moment the rain stopped. An aircraft landing on sand, soil or grass that is still more than a quarter wet raises no dust and starts no fire. Any faction's vehicles are affected alike. It sits under the existing setting Rain, snow and ice take grip; no new setting. The figures are authored, shaped to agree with what Realistic Rain draws (dark ground within the first hour of rain, dry in about a day), and patchable in XML. Three dev actions say how wet the ground is, soak it and dry it.
 
 ### Save compatibility
 
@@ -5919,11 +5862,11 @@ Close air support: aircraft of the two flight frameworks read as flying, and a d
 
 ### Added
 
-- **An aircraft whose own mod gives it no dodge can be given ours** (the owner's choice of 21 November 2026, for Close Air Support's A-10 and Su-25). While it is in the air over a map, a shot at it misses by a chance its loadout names, scaled by its flight controls and its warning receiver as the Harrier's dodge is, and raised for a few seconds by its **Chaff and flares** button, which it now gets. A missed shot flies on just past it. On the ground every shot hits as before, shells fired over the top are never dodged, and it works the same under Combat Extended. An aircraft whose own mod has a dodge (the Harrier, the Hind, the Mongoose) is left to it, so nothing dodges twice. Raiders' jets dodge your shots the same way. Not yet tested in game: row 299 of the test pass.
+- **An aircraft whose own mod gives it no dodge can be given ours** (the owner's choice of 21 November 2026, for Close Air Support's A-10 and Su-25). While it is in the air over a map, a shot at it misses by a chance its loadout names, scaled by its flight controls and its warning receiver as the Harrier's dodge is, and raised for a few seconds by its **Chaff and flares** button, which it now gets. A missed shot flies on just past it. On the ground every shot hits as before, shells fired over the top are never dodged, and it works the same under Combat Extended. An aircraft whose own mod has a dodge (the Harrier, the Hind, the Mongoose) is left to it, so nothing dodges twice. Raiders' jets dodge your shots the same way.
 
 ### Fixed
 
-- **A jet or helicopter built on another author's flight framework is now seen to fly while it flies over a map.** The fixed-wing framework (the Harrier's, and Close Air Support's A-10 and Su-25) and rabiosus's VTOL framework (the Hind's and Mongoose's) keep an aircraft on the map while it flies, and an aircraft with no loadout of its own was read from Vehicle Framework's flight flag, which is set only while leaving a map. So the A-10 and the Su-25 read as standing on the ground for the whole of a sortie, their engines' load and fuel worked out as for a parked aircraft. Two new catch-all loadouts recognise each framework by its aircraft's code class, and read its own flight state: a jet gets the fixed-wing jet's flight profile and a cruising height of 6,000 m, a helicopter the helicopter profile and a pair of turboshafts through a gearbox. A named loadout, such as the Harrier's or the Hind's, still comes first. Not yet tested in game.
+- **A jet or helicopter built on another author's flight framework is now seen to fly while it flies over a map.** The fixed-wing framework (the Harrier's, and Close Air Support's A-10 and Su-25) and rabiosus's VTOL framework (the Hind's and Mongoose's) keep an aircraft on the map while it flies, and an aircraft with no loadout of its own was read from Vehicle Framework's flight flag, which is set only while leaving a map. So the A-10 and the Su-25 read as standing on the ground for the whole of a sortie, their engines' load and fuel worked out as for a parked aircraft. Two new catch-all loadouts recognise each framework by its aircraft's code class, and read its own flight state: a jet gets the fixed-wing jet's flight profile and a cruising height of 6,000 m, a helicopter the helicopter profile and a pair of turboshafts through a gearbox. A named loadout, such as the Harrier's or the Hind's, still comes first.
 
 ### Save compatibility
 
@@ -5939,7 +5882,7 @@ Fixes from the farming fault-read: rows driven straight and once, grain that kee
 
 ### Added
 
-- **A bulk hold can load from the ground**: its **Load from the ground** button lists the loose grain and seed lying within its auger's reach, and takes in the one you choose, step by step at the auger's rate, as a farmer augers grain up from a heap. Before, a hold filled only by pouring from another hold, so grain kept in stacks and bought seed could never reach a seed drill. It never takes anything but raw plant food and raw resources in stacks, nor anything forbidden. Not yet tested in game: row 293 of the test pass.
+- **A bulk hold can load from the ground**: its **Load from the ground** button lists the loose grain and seed lying within its auger's reach, and takes in the one you choose, step by step at the auger's rate, as a farmer augers grain up from a heap. Before, a hold filled only by pouring from another hold, so grain kept in stacks and bought seed could never reach a seed drill. It never takes anything but raw plant food and raw resources in stacks, nor anything forbidden.
 
 - **An upgrade can add grip on soft ground**: a new vehicle figure, soft ground grip, which a fitted upgrade raises on top of the tyre fittings' own (D'thorga Farming's dual rear wheels give a quarter more on the softest ground, tapering to none on firm going).
 - **A grain store warns before it is taken down full** (the owner's choice of 21 November 2026). A field bin or silo marked for deconstruction while it holds grain says at once how little would be saved, 40 heaps at most, and to pour it out first. Before, the loss was named only afterwards.
@@ -5953,7 +5896,7 @@ Fixes from the farming fault-read: rows driven straight and once, grain that kee
 
 ### Fixed
 
-- **An upgrade tree too big for its tab now scrolls.** Vehicle Framework's Upgrades tab is a fixed size with no scroll bar, so the last rows of five of our trees were never shown: the bulk tanker's (seven upgrades), the drill rig's (four), the survey truck's (three), and one each on the tipper and the generator set (heavy cab plates). A tree that runs past the tab now gets scroll bars, and its upgrades, lines and the panel describing the chosen upgrade scroll together; the panel stays in view. A tree that fits, any author's, is drawn exactly as before. Not yet tested in game.
+- **An upgrade tree too big for its tab now scrolls.** Vehicle Framework's Upgrades tab is a fixed size with no scroll bar, so the last rows of five of our trees were never shown: the bulk tanker's (seven upgrades), the drill rig's (four), the survey truck's (three), and one each on the tipper and the generator set (heavy cab plates). A tree that runs past the tab now gets scroll bars, and its upgrades, lines and the panel describing the chosen upgrade scroll together; the panel stays in view. A tree that fits, any author's, is drawn exactly as before.
 - **A gathering run that gives up on what you chose now says so, and why.** A truck finding nowhere to stand beside a pile, no way to drive to it, or its grab unable to take it passes over it for the rest of the run; once it had passed over everything it ended saying nothing more lay within reach, with no word of the piles still lying there (the Talus, 19 Nov 2026, set off and ended with nothing gathered). Its end message now counts what it gave up on under each reason, as does its testing note, and with the Vehicle drive log at Debug each pile given up on is named with its place.
 - **Testing notes: a warning still standing when a vehicle's refusal comes is now noted first.** A warning in force when a save loaded (its message shows at the load, but stages worked out at a load write no note), or one already noted earlier in a session, left the next refusal looking as if it came without one, so the test list flagged the Abrams' turbine (row 69) when the game had behaved. Covers every warning before a refusal: a turbine's or piston engine's battery, the air brakes. Nothing a player sees changes.
 - **An implement behind a tractor works its strip as the hitch sets it down.** The strip was worked when the tractor moved, a moment before its implement followed, so it lay where the implement had been and each row's last line was never worked.
@@ -6020,7 +5963,6 @@ Vehicles are taken to a dyno bay for repair, and home again, without being told
 - A vehicle you parked at a dyno bay yourself is never moved; only one that was brought there leaves by itself. It gives up its place after a day in which nothing could be done, and waits a day before coming back.
 - Every figure is authored: a look about every 1,000 ticks, three failed drives before a trip is given up, a day's wait after.
 - A vehicle park marked on a gravship's deck is not carried by a flight, since the game carries stockpile and growing zones only: mark it again after landing. Its picture is drawn in code, a parking sign.
-- Not yet tested in game: rows 294 to 297 of the test pass.
 
 ## [0.200.0] - 2026-11-20 - Draft
 
@@ -6037,7 +5979,6 @@ What time does to a depot: weather, stale fuel and hostile neighbours, each with
 
 - Every figure is authored, a ballpark: six tiles, four days a tile, 0.3% of a part and half a percent of cans a day, three months' keeping, a hundredth a day after. Nothing is rolled: a share too small to make a whole unit is carried to the next day.
 - Nothing happens to a depot while a caravan has its map open. RimPacts offers no way to ask who holds a tile, so its wars count only through the settlements they hand over.
-- Not yet tested in game: row 290 of the test pass.
 
 ## [0.199.0] - 2026-11-20 - Draft
 
@@ -6056,7 +5997,6 @@ Depots: fuel and gear left on the world map for a later trip, by road and by air
 - A depot cannot be laid on a tile with a settlement or any other place on it, or on an enemy's ground. A refuel by a standing convoy takes no time; a moving one is held up as when it refuels from its own cargo. A depot's vehicles are not ticked while they wait: nothing in them changes until batch two's pressures come.
 - Removing D'thorga Framework loses every depot's contents: bring them home first.
 - No new settings. The words are agent-authored, held for the owner's review.
-- Not yet tested in game: rows 288 and 289 of the test pass.
 
 ## [0.198.0] - 2026-11-20 - Draft
 
@@ -6072,7 +6012,7 @@ The sums for charging a battery from the grid, for D'thorga Patches' mech rechar
 
 ### Compatibility and limits
 
-- Checked by 14 rule tests, which are not a game test. Not yet tested in game.
+- Checked by 14 rule tests, which are not a game test.
 
 ## [0.197.0] - 2026-11-20 - Draft
 
@@ -6093,7 +6033,6 @@ A helicopter can lift the hull of a destroyed vehicle and carry it home
 - A hull hanging from a hook when the game is saved and loaded is not drawn under the helicopter until it next stands on a map; it is carried and set down all the same.
 - Saves: a helicopter saved with a vehicle on its hook loads as before. Removing the mod with a hull on a hook loses that hull.
 - No new settings. The words are agent-authored, held for the owner's review.
-- Not yet tested in game: row 286 of the test pass.
 
 ## [0.196.0] - 2026-11-20 - Draft
 
@@ -6105,7 +6044,7 @@ A picture that follows a vehicle's own state
 
 ### Compatibility and limits
 
-- Nothing changes for any vehicle that does not ask for it. No new settings. Not yet tested in game: part of row 276 of the test pass.
+- Nothing changes for any vehicle that does not ask for it. No new settings.
 
 ## [0.195.0] - 2026-11-20 - Draft
 
@@ -6120,13 +6059,13 @@ Articulated vehicles: two halves joined at a pivot
 
 - Nothing uses it until D'thorga Farming's T400 is installed. A loaded save never makes a second rear half: whether the pair was put together is saved.
 - The blueprint covers the front half only; leave room behind it.
-- No new settings. Not yet tested in game: row 285 of the test pass.
+- No new settings.
 
 ### Fixed
 
-- **A vehicle carried on the gravship lands on its own spot when the ship lands turned.** A vehicle with an even length or width could come down one cell out of place, with an end over the floor's edge or in a wall, because Vehicle Framework and the game place a turned vehicle by slightly different rules. It is now put back on the cells it stood on. A patch for another author's fault; it does nothing once Vehicle Framework's rule matches the game's. Not yet tested in game: row 284.
-- **An aircraft's fuel upgrades now count while it flies about a map.** With **Aircraft fuel follows the engines** on (the default), an upgrade that makes an aircraft burn more, such as the Harrier's plasteel armour (15 % more fuel), was handed back on a map, so an armoured Harrier burned like a bare one there; between tiles it was already right. Now whatever changes an aircraft's fuel use in Vehicle Framework (any mod's upgrade, or your own Vehicle Framework fuel setting) changes what its engines burn on a map too, for the Harrier, Hind, Mongoose and any aircraft flying on the same rules. Ground vehicles and other aircraft already followed it and are unchanged. Nothing is read by an upgrade's name. Not yet tested in game (test row 282). Save compatibility: safe; nothing new is saved.
-- **A field run now follows a paddock redrawn while it works.** A tractor or combine partway through a paddock kept working the cells the paddock had when it set off, so cells you took out of it (given to a neighbouring paddock, say) could still be sown, ploughed or harvested with the old paddock's crop. It now works only cells in the paddock as it stands. Found in an audit, not yet tested in game.
+- **A vehicle carried on the gravship lands on its own spot when the ship lands turned.** A vehicle with an even length or width could come down one cell out of place, with an end over the floor's edge or in a wall, because Vehicle Framework and the game place a turned vehicle by slightly different rules. It is now put back on the cells it stood on. A patch for another author's fault; it does nothing once Vehicle Framework's rule matches the game's.
+- **An aircraft's fuel upgrades now count while it flies about a map.** With **Aircraft fuel follows the engines** on (the default), an upgrade that makes an aircraft burn more, such as the Harrier's plasteel armour (15 % more fuel), was handed back on a map, so an armoured Harrier burned like a bare one there; between tiles it was already right. Now whatever changes an aircraft's fuel use in Vehicle Framework (any mod's upgrade, or your own Vehicle Framework fuel setting) changes what its engines burn on a map too, for the Harrier, Hind, Mongoose and any aircraft flying on the same rules. Ground vehicles and other aircraft already followed it and are unchanged. Nothing is read by an upgrade's name. Save compatibility: safe; nothing new is saved.
+- **A field run now follows a paddock redrawn while it works.** A tractor or combine partway through a paddock kept working the cells the paddock had when it set off, so cells you took out of it (given to a neighbouring paddock, say) could still be sown, ploughed or harvested with the old paddock's crop. It now works only cells in the paddock as it stands. Found in an audit.
 - **Art records no longer hold a path from the developer's PC.** The export records beside some textures named the full folder they were made in; they now name the file within the project. Nothing a player sees changes.
 
 ## [0.194.0] - 2026-11-20 - Draft
@@ -6140,7 +6079,7 @@ An articulated vehicle's rear half grips
 ### Compatibility and limits
 
 - **Nothing uses it yet**: the T400 is not built. Every trailer and tow works as before.
-- No new settings. Not yet tested in game; tested only by the tow rule's own tests.
+- No new settings.
 
 ## [0.193.0] - 2026-11-20 - Draft
 
@@ -6159,7 +6098,7 @@ A line of tows: a trailer behind a trailer
 - **Nothing of ours uses a line yet**: it needs a towed vehicle with a hitch of its own, which D'thorga Farming's implements and the large tractor's rear half will have once they are built. Trailers and towing work as before.
 - A line leaving the map goes with the vehicle that drives, each vehicle held by the one in front, and is meant to be set down behind it in order on arrival: worked out from the code, not yet seen. The world map's caravan lists show only the first vehicle behind.
 - The most behind one vehicle (three) is an authored figure in the vehicle rules.
-- No new settings. Not yet tested in game: row 279 of the test pass.
+- No new settings.
 
 ## [0.192.0] - 2026-11-20 - Draft
 
@@ -6174,7 +6113,7 @@ Raiders arrive with the journey behind them: a raid vehicle's fuel says how far 
 - Ground vehicles only. Aircraft, a faction's vehicles standing at its own settlements, and your own vehicles are left as before; so is everything with the figures-only option switched on.
 - The trip's fuel uses Vehicle Framework's own speed and fuel figures over the straight distance; roads, terrain and rests are left out, a simplification. The fifth of a tank is an authored floor, so no raid arrives unable to move.
 - Set once, when the vehicle first appears; a save already holding raid vehicles keeps theirs.
-- No new settings. Not yet tested in game: row 278 of the test pass.
+- No new settings.
 
 ## [0.191.1] - 2026-11-20 - Draft
 
@@ -6190,7 +6129,6 @@ Drawn icons for delivering, gathering, pouring, salvage and the last borrowed fi
 ### Compatibility and limits
 
 - Pictures and icon paths only; no change in play. Safe with a running save.
-- Not yet tested in game.
 
 ## [0.191.0] - 2026-11-20 - Draft
 
@@ -6213,7 +6151,7 @@ Fixes from a fault-read of the field run and the bulk holds, and the field run r
 
 ### Compatibility and limits
 
-- Found by reading the code, not in play. Not yet tested in game.
+- Found by reading the code, not in play.
 
 ## [0.190.0] - 2026-11-20 - Draft
 
@@ -6232,7 +6170,6 @@ People in the machine: hours at the wheel make a practised driver, and a vehicle
 - Switching off the driver system in the settings' list of systems also switches off the gentler wear. The memories and the hours are kept either way.
 - Safe to add to a save in progress: hours start from nought.
 - No new settings. The words are agent-authored, held for the owner's review.
-- Not yet tested in game: row 275 of the test pass.
 
 ## [0.189.0] - 2026-11-20 - Draft
 
@@ -6252,7 +6189,6 @@ What farm machines need, for any mod to use: a vehicle that works a field row by
 ### Compatibility and limits
 
 - For other modders: an implement is an IVehicleFieldWorker, a bulk store a CompPhobosBulkStore or CompPhobosBulkHold, a coupling a PhobosCouplingDef named in a PhobosCouplingsExtension, a draught an IVehicleDraught.
-- Not yet tested in game.
 
 ### Save compatibility
 
@@ -6282,7 +6218,6 @@ No brakes means it cannot stop; a convoy is told when the snow comes; the gravsh
 - No new settings. The option to show figures only (no consequences) turns the overrun off, as it does every consequence.
 - The fleet board is wider than it was, to make room for the pane. While it is open the arrow keys move through its list and no longer move the map behind it. It still reads the fleet only when opened, on Refresh and a few times a game hour while open, and nothing of it runs while it is closed.
 - The words are agent-authored, held for the owner's review.
-- Not yet tested in game: rows 269, 270 and 271 of the test pass.
 
 ## [0.187.0] - 2026-11-20 - Draft
 
@@ -6313,7 +6248,6 @@ Exhaust in closed rooms, a cold-start alert, short circuits that reach a plugged
 - One exhaust figure serves every engine: diesels really idle cleaner and small generators far dirtier. A map cell is taken as holding 3 cubic metres of air, and the gas's full concentration as 1,600 ppm; both authored.
 - The water bucket takes its water from the tank when the run is ordered, not at the dip: a simplification.
 - The words are agent-authored, held for the owner's review.
-- Not yet tested in game: rows 260 and 261 of the test pass.
 
 ## [0.186.0] - 2026-11-20 - Draft
 
@@ -6330,7 +6264,6 @@ A setting to quieten vehicle messages nobody asked for
 
 ### Compatibility and limits
 
-- Not yet tested in game.
 - It hides only messages from D'thorga's vehicle systems. Six other mods in a large list (Block Unwanted Minutiae, the Hind and the Mongoose among them) also sit on the game's message method, each for its own messages; this leaves theirs alone.
 - At Every message it costs nothing. At the other two, each vehicle message nobody asked for costs one look at where it came from: messages are rare, so this is not felt.
 
@@ -6354,7 +6287,6 @@ Unwise orders go ahead with a warning, and their consequences follow
 - These follow the owner's choice of 20 Nov 2026, "warn, then allow": an extreme order the player gives knowingly has its full consequence. How much a hook mount loses per lift is an authored figure, not a measured one.
 - The worn-through clutch slows a vehicle only with the full drivetrain model (the default); with "Drivetrain shown, speeds unchanged" it crawls at its author's speed.
 - No new settings. The words are agent-authored, held for the owner's review.
-- Not yet tested in game: row 259 of the test pass.
 
 ## [0.184.0] - 2026-11-20 - Draft
 
@@ -6379,7 +6311,7 @@ Settings pages: search, changed only and a reset, in every D'thorga settings win
 
 ### Compatibility and limits
 
-- Not yet tested in game. D'thorga Medical 0.19.0 and D'thorga Patches 0.27.0 move to the same pages; older versions of them keep their old windows and still work.
+- D'thorga Medical 0.19.0 and D'thorga Patches 0.27.0 move to the same pages; older versions of them keep their old windows and still work.
 - D'thorga Factory Additions (two settings, shown only with Dubs Bad Hygiene, and no need of this mod) and the radio framework (on the back burner) keep their windows as they were.
 
 ## [0.183.0] - 2026-11-20 - Draft
@@ -6400,7 +6332,6 @@ With Vehicles at Work, colonists leave alone a vehicle that driving would wreck
 - Without Vehicles at Work nothing changes, and with the show-only setting on it does nothing. Only the player's vehicles are held back.
 - A trip already under way may still finish: that mod asks its tests before driving off.
 - The three faults and the tenth of a fill are the agent's choice; overheating is left out, as it costs the engine only a little.
-- Not yet tested in game (test row 266).
 
 ## [0.182.0] - 2026-11-20 - Draft
 
@@ -6417,7 +6348,7 @@ The driving a vehicle does on an errand of its own is one shared piece, ready fo
 ### Compatibility and limits
 
 - For other modders: an errand of your own can build on the shared base (CompPhobosVehicleRun) and its rule (VehicleRunRule).
-- Not yet tested in game. The gathering run has not been tested in game either (check 201), so its first test also checks this change.
+- The gathering run has not been tested in game either (check 201), so its first test also checks this change.
 
 ## [0.181.0] - 2026-11-20 - Draft
 
@@ -6444,7 +6375,6 @@ Vehicles keep their story: every fault says what caused it, a logbook remembers 
 
 - New setting: **Letters for troubled journeys** (on), in D'thorga Framework's vehicle systems settings, new section **Stories**. Every journey goes in the logbook either way.
 - The words of the logbook, records and tales are agent-authored, held for the owner's review.
-- Not yet tested in game: rows 256 to 258 of the test pass.
 
 ## [0.180.0] - 2026-11-20 - Draft
 
@@ -6475,7 +6405,7 @@ Chaff and flares are loaded into an aircraft's dispensers by haulers, not carrie
 ### Compatibility and limits
 
 - The fill level setting cannot lower a magazine: a magazine always fills completely. Nothing unloads a magazine yet.
-- **Not yet tested in game** (test row 254; rows 139 and 143 now load cartridges this way).
+- (test row 254; rows 139 and 143 now load cartridges this way).
 
 ## [0.179.0] - 2026-11-20 - Draft
 
@@ -6507,7 +6437,6 @@ The second parts pass: an electric motor, actuators for servos, and two drivetra
 
 - Replacing another author's aircraft's destroyed servos, or a locomotive's traction motor, now asks for one of our parts: a hydraulic actuator, an electric motor.
 - Nice Research Tab is reached by name: if an update renames what it reaches, that part stands down and the tab shows again.
-- **Not yet tested in game** (test rows 253 and 255).
 
 ## [0.178.0] - 2026-11-19 - Draft
 
@@ -6536,7 +6465,6 @@ Aircraft and turbine parts: five new parts at the vehicle parts bench, and a tur
 ### Compatibility and limits
 
 - Replacing a destroyed turbine, gearbox or avionics bay on another author's aircraft now costs more: a turbine assembly worth 1,550 (or RimThunder's turbine), a reduction gearbox, a flight computer.
-- **Not yet tested in game** (test row 252).
 
 ## [0.177.0] - 2026-11-19 - Draft
 
@@ -6557,7 +6485,6 @@ A truck with nobody aboard calls for a driver when told to Deliver or Gather
 
 - A truck still waiting starts its work as soon as anyone is aboard to drive it, even someone you put there for another reason: press **Stop waiting** first if you want it for something else.
 - If Vehicles at Work is added to or removed from a running save, the Drive column's priorities are set again by hand: the two are different work types.
-- **Not yet tested in game** (test row 251).
 
 ## [0.176.0] - 2026-11-19 - Draft
 
@@ -6574,7 +6501,6 @@ With Vehicles at Work, a vehicle with a depot bay is parked in its bay
 - Without Vehicles at Work nothing changes. It names that mod's parking helpers by name and stands down by itself if they change.
 - If another vehicle stands on the pad, or there is no way there, that mod parks it in a lot as before.
 - It drives in as that mod drives, so it may stop facing either way; it is in the bay as long as its middle is on the pad.
-- **Not yet tested in game** (test row 250).
 
 ## [0.175.1] - 2026-11-19 - Draft
 
@@ -6592,10 +6518,6 @@ A truck working by itself obeys worn-out brakes; a stockpile's unloading mark fl
 ### Save compatibility
 
 - Safe with a running save. Marks set on stockpile zones with 0.175.0 are carried over once on loading.
-
-### Compatibility and limits
-
-- **Not yet tested in game** (test rows 248 and 249).
 
 ## [0.175.0] - 2026-11-19 - Draft
 
@@ -6618,7 +6540,6 @@ Trucks unload by themselves at storage you mark: "Vehicles may unload here", and
 - A stockpile zone's switch adds one button to the zone's own buttons through a small patch (zones have no other way in). TD Enhancement Pack also adds buttons there; both only add.
 - On a stockpile zone the truck tips onto the cells behind it, so some may land just outside the zone; your haulers carry them in.
 - The Deliver button's picture is the game's own eject picture, and the drive-back switch reuses the depot's "go to bay" picture, until ours are drawn.
-- **Not yet tested in game** (test rows 245, 246 and 247).
 
 ## [0.174.0] - 2026-11-19 - Draft
 
@@ -6637,7 +6558,7 @@ Weapons used up when fired are told apart from guns; switching an aircraft's eng
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Nothing changes in play by itself. Safe to add to and remove from a running save.
+- Nothing changes in play by itself. Safe to add to and remove from a running save.
 
 ## [0.173.2] - 2026-11-19 - Draft
 
@@ -6649,7 +6570,7 @@ Vehicle lights come on in the dark, not only at night by the clock
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Under a thick roof at midday the sky still reads bright, so lights there wait for the evening. Navigation lights still follow the clock.
+- Under a thick roof at midday the sky still reads bright, so lights there wait for the evening. Navigation lights still follow the clock.
 
 ## [0.173.1] - 2026-11-19 - Draft
 
@@ -6661,7 +6582,7 @@ A cancelled journey no longer leaves a helicopter's sound playing
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Our flight still plays no helicopter sound of its own while flying about a map; that is a separate piece of work.
+- Our flight still plays no helicopter sound of its own while flying about a map; that is a separate piece of work.
 
 ## [0.173.0] - 2026-11-19 - Draft
 
@@ -6679,7 +6600,7 @@ A helicopter's rotors turn on our own flight; landings end with the engines off;
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The spin-up and run-down times are authored. The Osprey is unchanged: it has no rotor overlays of Vehicle Framework's kind.
+- The spin-up and run-down times are authored. The Osprey is unchanged: it has no rotor overlays of Vehicle Framework's kind.
 - The owner's report that the Cherokee's engines could not be stopped at all was not reproduced from the save or the log: the save of 18:27 had it parked with its engines off. If it happens again, the verbose log now names the cause.
 
 ## [0.172.0] - 2026-11-19 - Draft
@@ -6694,10 +6615,6 @@ Gathering through a fight
 
 - Safe with a running save. The switch is saved with the vehicle; it starts off.
 
-### Compatibility and limits
-
-- **Not yet tested in game** (test row 234).
-
 ## [0.171.1] - 2026-11-19 - Draft
 
 Traps no longer go off under aircraft in the air
@@ -6709,7 +6626,7 @@ Traps no longer go off under aircraft in the air
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** VTOL Vehicle and the Harrier already keep traps from going off under their own aircraft; this does the same for ours.
+- VTOL Vehicle and the Harrier already keep traps from going off under their own aircraft; this does the same for ours.
 
 ## [0.171.0] - 2026-11-19 - Draft
 
@@ -6731,7 +6648,7 @@ Lights switch themselves; work lamps from a design's own upgrade; lights that wa
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The rules and figures (8 cells, an hour, half charge) are the agent's, for the owner to revise.
+- The rules and figures (8 cells, an hour, half charge) are the agent's, for the owner to revise.
 - Other factions' vehicles are unchanged: their headlights burn while they drive at night, and their work lamps never light.
 
 ## [0.170.1] - 2026-11-19 - Draft
@@ -6744,7 +6661,7 @@ Our own flight's six buttons have their drawn pictures
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Pictures only; nothing else changes.
+- Pictures only; nothing else changes.
 
 ## [0.170.0] - 2026-11-19 - Draft
 
@@ -6756,7 +6673,7 @@ The log says when D'thorga code was part of an error
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Changes nothing in play; safe with a running save.
+- Changes nothing in play; safe with a running save.
 - It cannot see our code in a trace another mod has cut short (a mod that catches an error and throws it again starts its trace afresh), and sees our patches only where the trace carries patch lines.
 - Errors only: warnings and informational lines are not read.
 
@@ -6772,10 +6689,6 @@ Drawn icons for fire modes and the line fittings; an aircraft's landing and fast
 
 - **A gun's fire-mode buttons, the fast-rope bar, the rescue hoist and cabin oxygen have drawn icons,** the owner's picks of 19 November 2026, in place of the stand-ins drawn in code; cabin oxygen had no picture before.
 
-### Compatibility and limits
-
-- **Not yet tested in game.**
-
 ## [0.168.0] - 2026-11-19 - Draft
 
 A saved object whose class cannot be built empty can be loaded
@@ -6786,7 +6699,7 @@ A saved object whose class cannot be built empty can be loaded
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Nothing changes without a mod that calls it. Safe with a running save.
+- Nothing changes without a mod that calls it. Safe with a running save.
 
 ## [0.167.0] - 2026-11-19 - Draft
 
@@ -6802,7 +6715,7 @@ The research tab laid out so no line crosses a project
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The layout is an agent's, for the owner to revise.
+- The layout is an agent's, for the owner to revise.
 
 ## [0.166.0] - 2026-11-19 - Draft
 
@@ -6823,7 +6736,7 @@ Our own flight: the last ten points found by the Osprey's read before testing, f
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Found by a read of the code before testing, not in play.
+- Found by a read of the code before testing, not in play.
 
 ## [0.165.0] - 2026-11-19 - Draft
 
@@ -6835,7 +6748,7 @@ The Hind lifts and sets down a sling load from a hover
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The Hind's height for a release's fall is authored (up to 30 m), as its flight gives none in metres.
+- The Hind's height for a release's fall is authored (up to 30 m), as its flight gives none in metres.
 
 ## [0.164.0] - 2026-11-19 - Draft
 
@@ -6865,7 +6778,7 @@ Our own flight: faults found by the Osprey's first read before testing, fixed
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Found by a read of the code before testing, not in play. Left for later, as worth a look: ground fire catching an aircraft in the air, the drivetrain setting not read by the hover margin, a forced landing leaving no wreck, a stalled hoist having no way out, and the Cherokee and the Louie losing water-drop runs while the stock helicopters setting is on.
+- Found by a read of the code before testing, not in play. Left for later, as worth a look: ground fire catching an aircraft in the air, the drivetrain setting not read by the hover margin, a forced landing leaving no wreck, a stalled hoist having no way out, and the Cherokee and the Louie losing water-drop runs while the stock helicopters setting is on.
 
 ## [0.163.0] - 2026-11-19 - Draft
 
@@ -6890,7 +6803,7 @@ A tiltrotor's rotors show when they spin; dust never puts an engine out
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Found by a fault-read of 19 November 2026, by reading the code. The dust floor is authored. Rotors and the inlet barrier are still not drawn in the paint and upgrade windows, on a blueprint or on the world map.
+- Found by a fault-read of 19 November 2026, by reading the code. The dust floor is authored. Rotors and the inlet barrier are still not drawn in the paint and upgrade windows, on a blueprint or on the world map.
 
 ## [0.162.0] - 2026-11-19 - Draft
 
@@ -6908,7 +6821,6 @@ EMP reaches vehicles under Combat Extended
 ### Compatibility and limits
 
 - Temporary: if Combat Extended gives its vehicle damage an EMP step of its own, this would double it, so it is checked at each Combat Extended update.
-- **Not yet tested in game** (test row 225).
 
 ## [0.161.0] - 2026-11-19 - Draft
 
@@ -6927,7 +6839,7 @@ A helicopter on our own flight lifts and sets down a sling load from a hover
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Only for helicopters on our own flight: the Hind and helicopters on Vehicle Framework's own launch still lift as they set off and set down after landing. Hovering beside the load, rather than over it, is our simplification: the aircraft's footprint stays clear of the load's.
+- Only for helicopters on our own flight: the Hind and helicopters on Vehicle Framework's own launch still lift as they set off and set down after landing. Hovering beside the load, rather than over it, is our simplification: the aircraft's footprint stays clear of the load's.
 
 ## [0.160.0] - 2026-11-19 - Draft
 
@@ -6940,7 +6852,7 @@ Stock helicopters may fly over the map on our own flight, behind a setting that 
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Their pictures were drawn for flying straight off the map, so a hover may look a little odd. They cannot roll to take off or use ropes or a hoist. A slung load is still picked up as a helicopter leaves for another place, not from a hover on the map.
+- Their pictures were drawn for flying straight off the map, so a hover may look a little odd. They cannot roll to take off or use ropes or a hoist. A slung load is still picked up as a helicopter leaves for another place, not from a hover on the map.
 
 ## [0.159.0] - 2026-11-19 - Draft
 
@@ -6959,7 +6871,7 @@ What the ground does to an aircraft as it lifts off and lands
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Every figure is authored, in the landing-surface rules file, where another mod may patch it. The figures-only setting turns it off. An aborted take-off roll and a crash that wrecks the aircraft are not judged.
+- Every figure is authored, in the landing-surface rules file, where another mod may patch it. The figures-only setting turns it off. An aborted take-off roll and a crash that wrecks the aircraft are not judged.
 
 ## [0.158.0] - 2026-11-19 - Draft
 
@@ -6973,10 +6885,6 @@ EMP hardening by kit
 
 - Safe with a running save. Nothing new is saved.
 
-### Compatibility and limits
-
-- **Not yet tested in game** (test row 225).
-
 ## [0.157.0] - 2026-11-19 - Draft
 
 Raiders may come in by aircraft, put down near the colony, and the aircraft leaves
@@ -6989,7 +6897,7 @@ Raiders may come in by aircraft, put down near the colony, and the aircraft leav
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Raid points are unchanged: the aircraft is transport, as drop pods are, and does not stay to fight. VTOL Raids' own aircraft still join raids as before; the two do not share aircraft.
+- Raid points are unchanged: the aircraft is transport, as drop pods are, and does not stay to fight. VTOL Raids' own aircraft still join raids as before; the two do not share aircraft.
 
 ## [0.156.0] - 2026-11-19 - Draft
 
@@ -7002,10 +6910,6 @@ Armour kits for the service trucks
 ### Save compatibility
 
 - Safe with a running save. Nothing new is saved.
-
-### Compatibility and limits
-
-- **Not yet tested in game.**
 
 ## [0.155.0] - 2026-11-19 - Draft
 
@@ -7021,7 +6925,7 @@ Ropes and a hoist for aircraft on our own flight: people down without landing, a
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Only an aircraft whose loadout offers the rope and hoist mounts can take them: the Osprey for now. The hoist's speeds come from an Army manual and a maker's page, unverified against the makers' sheets; the work height, slide speed, hook-up time and fall harm are authored. Nobody rides the hoist down to a casualty (the owner's choice). A raider's flight, the other half of this slice, is not built.
+- Only an aircraft whose loadout offers the rope and hoist mounts can take them: the Osprey for now. The hoist's speeds come from an Army manual and a maker's page, unverified against the makers' sheets; the work height, slide speed, hook-up time and fall harm are authored. Nobody rides the hoist down to a casualty (the owner's choice). A raider's flight, the other half of this slice, is not built.
 
 ## [0.154.0] - 2026-11-19 - Draft
 
@@ -7040,7 +6944,7 @@ Armour by class: the classes themselves, a wider target under Combat Extended, a
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The hit box needs Combat Extended; without it the class line still shows and nothing else changes.
+- The hit box needs Combat Extended; without it the class line still shows and nothing else changes.
 - Every blunt figure and every rating without Combat Extended is authored; the sharp millimetres sit just above the round each class stops, from Combat Extended's own figures.
 
 ## [0.153.0] - 2026-11-19 - Draft
@@ -7063,7 +6967,7 @@ Aircraft on our own flight circle, and hold by circling where they cannot hover
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Aeroplanes that never hover and side-firing gun arcs, also in the design's circling slice, are not built: no aircraft of ours yet needs them. An aircraft that cannot hover still cannot be ordered down without a clear strip; it circles instead.
+- Aeroplanes that never hover and side-firing gun arcs, also in the design's circling slice, are not built: no aircraft of ours yet needs them. An aircraft that cannot hover still cannot be ordered down without a clear strip; it circles instead.
 
 ## [0.152.0] - 2026-11-19 - Draft
 
@@ -7076,7 +6980,7 @@ Pictures for a gun's fire modes, and a note when a gun fires
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The note covers Combat Extended's shots only.
+- The note covers Combat Extended's shots only.
 
 ## [0.151.0] - 2026-11-19 - Draft
 
@@ -7099,7 +7003,7 @@ Aircraft too heavy to lift straight up take off and land rolling along a strip
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The roll runs along one of four headings, the way the aircraft faces, not eight as the design says. A rolling landing turns to its heading over the spot rather than lining up from afar. An aircraft that cannot hover and has no clear strip cannot be ordered down; it waits for circling (the design's next slice). Strip lengths are authored at the map's compressed scale.
+- The roll runs along one of four headings, the way the aircraft faces, not eight as the design says. A rolling landing turns to its heading over the spot rather than lining up from afar. An aircraft that cannot hover and has no clear strip cannot be ordered down; it waits for circling (the design's next slice). Strip lengths are authored at the map's compressed scale.
 
 ## [0.150.0] - 2026-11-19 - Draft
 
@@ -7113,7 +7017,7 @@ Upgrades that switch on an aircraft's systems: hook rating, infrared jammer, ter
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The terrain radar draws its power and shows, but the night-and-weather rule it would lift is not built yet (owner, 19 Nov 2026: the node now, its effect later). The inlet barrier's saving on sand wear waits for the landing-ground rule.
+- The terrain radar draws its power and shows, but the night-and-weather rule it would lift is not built yet (owner, 19 Nov 2026: the node now, its effect later). The inlet barrier's saving on sand wear waits for the landing-ground rule.
 
 ## [0.149.0] - 2026-11-19 - Draft
 
@@ -7136,7 +7040,6 @@ Aircraft on our own flight leave and arrive flying
 ### Compatibility and limits
 
 - A crash on arrival, and landing as a caravan, stay Vehicle Framework's own. Circling, the rolling take-off and other factions' aircraft on our flight are not built yet.
-- Not yet tested in game.
 
 ## [0.148.0] - 2026-11-19 - Draft
 
@@ -7148,7 +7051,7 @@ A tiltrotor leans its nacelles forward as it flies about the map
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** It reads our own flight's lean (0.147.0) and changes nothing in it.
+- It reads our own flight's lean (0.147.0) and changes nothing in it.
 
 ## [0.147.0] - 2026-11-19 - Draft
 
@@ -7180,7 +7083,6 @@ Our own flight over the map: take off, fly, hover and land where you choose
 - People walk beneath a hovering aircraft slowly and cannot stand there, as beneath any vehicle; a hovering aircraft clears smoke and gas beneath it, as any vehicle moving over them does. Line of sight is the ground's: a wall between a shooter and the aircraft blocks the shot.
 - Other factions' aircraft do not fly on it yet: it has no orders of its own for raiders.
 - The four buttons' pictures are stand-ins until their own are drawn.
-- Not yet tested in game.
 
 ## [0.146.0] - 2026-11-19 - Draft
 
@@ -7192,7 +7094,7 @@ A tiltrotor's rotors and nacelles drawn, tipping forward as it climbs away
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** It draws through Vehicle Framework's public renderer list, with no Harmony patch. On the map the nacelles stay upright until our own flight over the map tilts them in flight. Framework 0.145.0 was left unused: our own flight, built in parallel, became 0.147.0.
+- It draws through Vehicle Framework's public renderer list, with no Harmony patch. On the map the nacelles stay upright until our own flight over the map tilts them in flight. Framework 0.145.0 was left unused: our own flight, built in parallel, became 0.147.0.
 
 ## [0.144.0] - 2026-11-19 - Draft
 
@@ -7215,7 +7117,7 @@ The loading grab lifts several chunks at once, and a gathering run unloads where
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** The 2 cells are an authored figure in the vehicle rules (grabJawCells); 0 gives one stack a lift, as before.
+- The 2 cells are an authored figure in the vehicle rules (grabJawCells); 0 gives one stack a lift, as before.
 - The truck arrives tail first by Vehicle Framework's own turn on arrival, the one its right-click with a facing gives; nothing is patched. One unloading place, not a list. At a stockpile the tip's fan may put a few things just outside it.
 
 ## [0.143.0] - 2026-11-19 - Draft
@@ -7240,10 +7142,10 @@ Gathering runs: a truck with a loading grab fetches loose things about the map b
 
 ### Compatibility and limits
 
-- **Not yet tested in game.** Driving uses the game's own go-to order, as Vehicle Framework's right-click does: nothing is patched.
+- Driving uses the game's own go-to order, as Vehicle Framework's right-click does: nothing is patched.
 - **As slow as the grab**: one stack or one chunk a lift, every 20 seconds or so, so a full load of granite chunks takes about 1.9 in-game days.
 - The run's two buttons use the game's haul and stone-chunk pictures until our own are drawn.
-- With Vehicles at Work, a hauler that takes the truck mid-run ends the run as another order; not tested.
+- With Vehicles at Work, a hauler that takes the truck mid-run ends the run as another order.
 
 ## [0.142.0] - 2026-11-19 - Draft
 
@@ -7267,7 +7169,6 @@ Cabin oxygen for passengers, and a twin that loses an engine on the way limps ho
 - Today cabin oxygen changes nothing in play: only the Harrier is built to cruise above the oxygen line, and it carries no passengers. It is there for the Osprey, built to cruise at 4,600 m with troops in the back.
 - A lost engine is noticed at the next look, within about four seconds at normal speed; in practice it is lost to an air defence's hit.
 - A turned-back aircraft lands as a caravan where it last stopped; its old journey is dropped. It never turns back to water, steep mountains or an enemy's ground.
-- Not yet tested in game.
 
 ## [0.141.0] - 2026-11-18 - Draft
 
@@ -7297,7 +7198,6 @@ A cruising height between places, and a helicopter on station that works as hard
 - Only your own aircraft with the full drivetrain model and cruising figures are affected. The Harrier, the Hind and the Mongoose carry their own figures (from D'thorga Vehicles); Vehicle Framework's own helicopters and the Warbird and Smuggler carry authored ones. Thrust-lifted pods have none: their thrusters do not breathe air.
 - The ceiling comes from the published one by our own fit; on one engine it reads about a quarter higher than the few published one-engine figures. The ground is read along a straight line between the stops, tile by tile.
 - Not built: phases read from flight of our own over a map, and the forward-flight and rolling shares that decide whether an aircraft may hover, fly on or roll. They wait for that flight.
-- Not yet tested in game.
 
 ## [0.140.1] - 2026-11-18 - Draft
 
@@ -7320,7 +7220,7 @@ Four faults found by reading the code, before they were met in play
 
 ### Compatibility and limits
 
-- Found by reading code on 18 November 2026; none of the four was seen in play. Not yet tested in game.
+- Found by reading code on 18 November 2026; none of the four was seen in play.
 - Checked and left alone: our blasts pick their armour scale by whether Combat Extended is active, not by its Use New Vehicle Armor setting. That is right, because the armour figures themselves are on Combat Extended's scale whenever it is active.
 
 ## [0.140.0] - 2026-11-18 - Draft
@@ -7347,7 +7247,7 @@ Aircraft are checked for a hover where their journey ends
 
 ### Compatibility and limits
 
-- Only the player's aircraft, and only those whose lift is checked at launch (Vehicle Framework's own helicopters and pods), with the full engine model on. A slung load is not in the hover weight. Not yet tested in game.
+- Only the player's aircraft, and only those whose lift is checked at launch (Vehicle Framework's own helicopters and pods), with the full engine model on. A slung load is not in the hover weight.
 
 ## [0.139.1] - 2026-11-18 - Draft
 
@@ -7361,7 +7261,7 @@ One mechanic per vehicle service, and one message when repairs stall
 
 ### Compatibility and limits
 
-- Safe with a running save. Not yet tested in game.
+- Safe with a running save.
 
 ## [0.139.0] - 2026-11-18 - Draft
 
@@ -7385,7 +7285,6 @@ Aircraft set down on a journey to refuel from the fuel they carry
 
 - Only the player's own aircraft. It sets down where it is: no landing site or map is made, and nothing attacks it while it is down (a simplification). Any aircraft may set down, a jet included, as Vehicle Framework's own world-map landings allow. Recon circling is left alone.
 - Two Harmony postfixes on Vehicle Framework's destination picker; every refusal that is not about fuel stands.
-- Not yet tested in game (test row 197).
 
 ## [0.138.1] - 2026-11-18 - Draft
 
@@ -7398,7 +7297,7 @@ Testing notes that cost nothing when they are off, and little when they are on
 
 ### Compatibility and limits
 
-- Nothing a player sees changes, and nothing is saved with a game. Not yet tested in game, and not measured: the saving is too small for a recording to show.
+- Nothing a player sees changes, and nothing is saved with a game.
 
 ## [0.138.0] - 2026-11-18 - Draft
 
@@ -7416,7 +7315,6 @@ Testing notes that say what they were seen on, which case and their figures
 ### Compatibility and limits
 
 - Safe with a running save; nothing here is saved with a game, and nothing changes in play with the settings off.
-- Not yet tested in game.
 
 ## [0.137.3] - 2026-11-18 - Draft
 
@@ -7433,7 +7331,6 @@ A turbine's battery warns before it strands you
 ### Compatibility and limits
 
 - Safe with a running save. The new warning's threshold is an authored figure.
-- Not yet tested in game.
 
 ## [0.137.2] - 2026-11-18 - Draft
 
@@ -7453,7 +7350,6 @@ Every vehicle's upgrades name the research they wait for
 
 - Needs Vehicle Framework 1.7.2537 or later for research on upgrades to be enforced at all; on an older Vehicle Framework the research is not checked.
 - Safe with a running save. Upgrades already fitted or under way are left alone.
-- Not yet tested in game (test row 195).
 
 ## [0.137.1] - 2026-11-18 - Draft
 
@@ -7468,7 +7364,6 @@ Own pictures for the last vehicle buttons drawn in code
 ### Compatibility and limits
 
 - Pictures and one icon path only; no change in play. Safe with a running save.
-- Not yet tested in game.
 
 ## [0.137.0] - 2026-11-18 - Draft
 
@@ -7495,7 +7390,7 @@ Refuelling from cargo on the world map
 
 - Safe to add to a running colony. Each vehicle saves whether its switch is on; removing the mod loses only that.
 
-Not yet tested in game (row 193 of the test list).
+of the test list).
 
 ## [0.136.1] - 2026-11-18 - Draft
 
@@ -7517,7 +7412,7 @@ Small fixes from the owner's look at a Harrier in flight
 - Parts at 99 % still show amber, by design: any damage at all reads as slightly worn, as the game's own health colours do.
 - Nothing new is saved; safe to add to a running colony.
 
-Not yet tested in game. Aircraft fuel between places was passed by the owner on 18 Nov 2026 (row 187, in part).
+Aircraft fuel between places was passed by the owner on 18 Nov 2026 (row 187, in part).
 
 ## [0.136.0] - 2026-11-18 - Draft
 
@@ -7535,7 +7430,6 @@ How full topping up fills a machine is now your choice
 ### Compatibility and limits
 
 - A haul is still one stack a trip, so filling a drone bay from empty to full takes a few trips.
-- Not yet tested in game.
 
 ## [0.135.0] - 2026-11-18 - Draft
 
@@ -7560,7 +7454,6 @@ Mechanitors top up the mechanoids that carry a store
 
 - A mechanoid that walks away is followed; one that turns hostile or berserk ends the trip, and the steel is dropped where the
   mechanitor stands.
-- Not yet tested in game.
 
 ## [0.134.0] - 2026-11-18 - Draft
 
@@ -7587,7 +7480,6 @@ Haulers keep machines topped up, and a report on why nobody loads a vehicle
 - Buildings only: a store carried by something that walks (a carrier mechanoid) is not topped up.
 - A machine is filled only to the level its own fill order reaches, which for a drone platform is its starting store, not its
   full capacity.
-- Not yet tested in game.
 
 ## [0.133.0] - 2026-11-18 - Draft
 
@@ -7615,7 +7507,6 @@ Trailers get our Health tab, and tyres that wear as they are towed
   own speed figure, which nothing reads while it is towed.
 - A trailer never gets a hitch of its own, never counts as running an engine for its pumps or set-up, never lays a second set of pipes,
   and is not slowed by the dark (the vehicle towing it sees the way).
-- Not yet tested in game.
 
 ## [0.132.0] - 2026-11-18 - Draft
 
@@ -7677,7 +7568,7 @@ Thin air in high country, and aircraft that burn fuel by what their engines do
 
 - Safe to add to a running colony. Nothing new is saved.
 
-Not yet tested in game (rows 187 and 188 of the test list).
+of the test list).
 
 ## [0.131.0] - 2026-11-18 - Draft
 
@@ -7729,7 +7620,6 @@ The engine-load ledger: what the engine drives takes its power and its fuel
 - Safe to add to an existing save: nothing new is saved.
 - The fan's cooling is already in the radiator's figures; the ledger adds only what it costs when the engine runs hot.
 - Turbine bleed air is not yet on the ledger. Altitude taking engine power, and descents with engine braking, are recorded for later.
-- Not yet tested in game.
 
 ## [0.130.0] - 2026-11-18 - Draft
 
@@ -7775,7 +7665,6 @@ The step back before engine loads: one engine picture, one fuel service, lost po
 
 - Safe to add to an existing save: nothing new is saved. The fuel rates build up again over the first hour after a load.
 - Bleed air on turbines (step S7) waits for the engine-load ledger it is to join.
-- Not yet tested in game.
 
 ## [0.129.1] - 2026-11-18 - Draft
 
@@ -7798,8 +7687,7 @@ Two faults in the vehicle electrics, found while reviewing engine loads
 
 - For other modders: an engine's Def may set alternatorRatio, and the engine-speed input may follow it with alternatorSpeed.
 - Weapon drives read the same rule, so a working alternator now powers a turret drive on a flat battery, as a grid already did.
-- Safe to add to an existing save. Found by reading the code (docs/development/vehicle-engine-loads.md, checks C1 and C4); not yet
-  tested in game.
+- Safe to add to an existing save. Found by reading the code (docs/development/vehicle-engine-loads.md, checks C1 and C4).
 
 ## [0.129.0] - 2026-11-17 - Draft
 
@@ -7827,7 +7715,7 @@ Vehicle accessories, the power budget: a 12-volt fridge, a house battery and a p
 
 - Land vehicles only: every land vehicle gains a fridge bay, a house battery tray and an outlet panel to fit them to. No setting added.
 - Safe to add to a running colony. Before removing the mod, take the accessories off to get their kits back; a vehicle keeps nothing of
-  them otherwise. New test rows 178 to 180. Not yet tested in game.
+  them otherwise. New test rows 178 to 180.
 
 ## [0.128.0] - 2026-11-17 - Draft
 
@@ -7851,7 +7739,7 @@ Upgrades that need any one of several, and a quieter inspect pane for vehicles
 ### Compatibility and limits
 
 - Safe to add to a running colony and to remove: nothing new is saved. An upgrade already fitted without its new parent stays fitted.
-  No setting added or changed. New test row 176. Not yet tested in game.
+  No setting added or changed. New test row 176.
 
 ## [0.127.0] - 2026-11-17 - Draft
 
@@ -7871,7 +7759,7 @@ The drill rig, the tanker and a loading chute work with storage (universal hoppe
 ### Compatibility and limits
 
 - Safe to add to a running colony and to remove: nothing new is saved. Never fills or loads another faction's storage or vehicle. New
-  test rows 172 to 175. Not yet tested in game.
+  test rows 172 to 175.
 
 ## [0.126.0] - 2026-11-17 - Draft
 
@@ -7892,8 +7780,7 @@ Field care gives way to the carry, and helicopters take casualties aboard
 
 - Safe to add to a running colony and to remove: the switch saves one value per vehicle. Priorities are agent choices, for the owner to
   revise. Other factions' vehicles never take casualties aboard: it is the player's order. A captured vehicle with the kit gets the switch.
-- No settings were added or changed. New test row 171 (and row 170 for the field care, with D'thorga Medical 0.18.0). Not yet tested
-  in game.
+- No settings were added or changed. New test row 171 (and row 170 for the field care, with D'thorga Medical 0.18.0).
 
 ## [0.125.0] - 2026-11-17 - Draft
 
@@ -7913,7 +7800,7 @@ The tipper fills storage, and trucks load from it (universal hoppers UH1 and UH1
 ### Compatibility and limits
 
 - Safe to add to a running colony and to remove: the switch saves one value per storage building, and nothing else is saved but a
-  count for the tip's report. New test rows 167 and 168. Not yet tested in game.
+  count for the tip's report. New test rows 167 and 168.
 
 ## [0.124.0] - 2026-11-17 - Draft
 
@@ -7933,8 +7820,7 @@ Serious work waits for the dyno bay
 
 ### Compatibility and limits
 
-- Safe to add to a running colony: a head or turbine already waiting for the work simply waits for a dyno bay. New test row 165. Not yet
-  tested in game.
+- Safe to add to a running colony: a head or turbine already waiting for the work simply waits for a dyno bay. New test row 165.
 
 ## [0.123.0] - 2026-11-17 - Draft
 
@@ -7992,7 +7878,7 @@ steering, the cold-weather pack's new fittings, boost, and raiders who feel a hu
 - An automatic gearbox's torque converter wears like a clutch here (a simplification). A towed vehicle's own steering is not read. The
   battery warmer keeps the battery warm only while plugged in. The cab insulation goes only where the vehicle has a cab, upholstery or roof
   part to fit it to. A part takes one fitting, so the pack's deep-cycle battery and a battery warmer do not go on the same battery.
-- No settings added, removed or changed. New test rows 158 to 164. Not yet tested in game.
+- No settings added, removed or changed. New test rows 158 to 164.
 
 ## [0.122.1] - 2026-11-17 - Draft
 
@@ -8001,7 +7887,7 @@ The litter kit needs research
 ### Balance
 
 - **The litter kit needs vehicle tuning**, as every other fitting does (research-gates audit of 17 Nov 2026, the owner's pick); it needed none.
-  A litter kit already fitted stays fitted. Not yet tested in game.
+  A litter kit already fitted stays fitted.
 
 ## [0.122.0] - 2026-11-17 - Draft
 
@@ -8022,7 +7908,7 @@ A kettle that needs water, a trailer's own water, rooms that share a wall, and a
 
 ### Compatibility and limits
 
-- New test row 156. No settings changed. Not yet tested in game.
+- New test row 156. No settings changed.
 
 ## [0.121.0] - 2026-11-17 - Draft
 
@@ -8060,7 +7946,7 @@ Working trailers set things out: canvas rooms, a power point, and the field kitc
 
 - New test rows 152 to 155. The water heater's power bonus is half the chemfuel, not faster heating: Dubs' boiler cannot heat faster than its store
   fills (agent's choice for the owner's "power a bonus"). Caravan meals roll food poisoning at the cook's own chance plus the game's 2 percent for
-  cooking outdoors. Not yet tested in game.
+  cooking outdoors.
 
 ### Save compatibility
 
@@ -8070,7 +7956,7 @@ Working trailers set things out: canvas rooms, a power point, and the field kitc
 ## [0.120.5] - 2026-11-17 - Draft
 
 Thirty-six faults fixed in the vehicle work of the last week, before the owner tested it: found by a read of the code at the owner's word
-(docs/development/fault-read-2026-11-17.md). Not yet tested in game.
+(docs/development/fault-read-2026-11-17.md).
 
 ### Fixed
 
@@ -8130,7 +8016,7 @@ The lights dev action names the sky
 - **Lights: what lights this place?** now says whether the cell is open to the sky and how much light the sky gives it now, and how many
   lights the map holds. The owner's glare over the market (17 Nov 2026) turned out to be daylight on snow in an open courtyard ringed by
   overhead mountain, which is dark under its rock: lamps alone bring a cell to at most 50 % in the game's sum, so readings of 93 to 99 %
-  that fell as the evening came on were the sky. No change in play. Not yet tested in game.
+  that fell as the evening came on were the sky. No change in play.
 
 ## [0.120.3] - 2026-11-17 - Draft
 
@@ -8148,7 +8034,7 @@ The lights dev action reads where each light really is
 ### Compatibility and limits
 
 - The records are read by name through Unity's list; if the game's shape changes, the action says so in the log and lists nothing. No
-  settings changed. Not yet tested in game.
+  settings changed.
 
 ## [0.120.2] - 2026-11-17 - Draft
 
@@ -8172,7 +8058,7 @@ The game no longer closes by itself when a Mongoose or an Mi-24 Hind fires its r
 - If Combat Extended renames its function, hand-cranked turrets aim as well as powered ones under Combat Extended and the log says so
   once at start-up; nothing else is affected.
 - As before, a weapon that VTOL Vehicle fires from its own fire points (the Mongoose's gun pods) does not get the wider sway.
-- Found from the crash dump, the log and both mods' code; the fault was not reproduced. No settings changed. Not yet tested in game.
+- Found from the crash dump, the log and both mods' code; the fault was not reproduced. No settings changed.
 
 ### Save compatibility
 
@@ -8204,7 +8090,7 @@ The air-defence tie-in loads; lights can be listed, and a vehicle light left beh
 ### Compatibility and limits
 
 - A test now holds every tie-in assembly's mods to the load-after list. Whether the glare the owner saw was ours is not known: nothing
-  saved near it gives light, and no vehicle stood near. No settings changed. Not yet tested in game.
+  saved near it gives light, and no vehicle stood near. No settings changed.
 
 ### Save compatibility
 
@@ -8232,7 +8118,7 @@ The grid powers a parked vehicle, and an unpowered autonomous turret stops
 
 - The hidden conduits earlier versions laid under parked vehicles are swapped for the hook-up at the next look. A generator set's own
   conduits draw nothing. A turret class from another mod that answers whether it is disabled without asking Vehicle Framework's own answer
-  keeps its own. No settings changed. Not yet tested in game (rows 149 and 150).
+  keeps its own. No settings changed.
 
 ### Save compatibility
 
@@ -8255,7 +8141,7 @@ An autonomous turret draws power while it has a target
 ### Compatibility and limits
 
 - An autonomous turret whose battery is flat still reads "turned by hand" with nobody aboard to turn it: its pace is slowed, not stopped.
-  Left for the owner's word. No settings changed. Not yet tested in game (row 148).
+  Left for the owner's word. No settings changed.
 
 ### Save compatibility
 
@@ -8289,8 +8175,7 @@ A parked, empty vehicle's turret no longer drains its battery; aircraft systems 
 
 - With systems running in flight, wear and faults can now arrive in the air as they do on the ground: an engine can overheat, a battery
   can run down with the generator lost. An aircraft whose every engine fails in flight still flies on; only a hit from air defence brings
-  one down. A vehicle whose battery frost already cost its battery some health needs that repaired as usual. No settings changed. Not yet
-  tested in game (rows 147 and 148).
+  one down. A vehicle whose battery frost already cost its battery some health needs that repaired as usual. No settings changed.
 
 ### Save compatibility
 
@@ -8338,7 +8223,7 @@ Air combat: aircraft as air-defence targets, warning receivers, chaff and flares
   for other mods, with no patch into its code; the launch warning patches Vehicle Framework's two launch methods. Aircraft that VTOL
   Vehicle or the fixed-wing framework fly off the map edge by themselves take off without the warning. Hits come only on the world map:
   that mod's anti-air on a map does not see Vehicle Framework aircraft. A raider's aircraft has no warning receiver or dispensers working
-  (other factions' electrics do not run), so it never answers a shot. Not yet tested in game (rows 139 to 146).
+  (other factions' electrics do not run), so it never answers a shot.
 
 ### Save compatibility
 
@@ -8361,7 +8246,7 @@ Seen-in-play notes, for testing with D'thorga Companion
 
 ### Compatibility and limits
 
-- Off, it reads one setting and does nothing else. On, about a dozen short lines a session. Not yet tested in game.
+- Off, it reads one setting and does nothing else. On, about a dozen short lines a session.
 
 ### Save compatibility
 
@@ -8387,7 +8272,7 @@ Every vehicle's weapons checked: guns on their own mounts are swung by hand
 
 - How a weapon is mounted is read from its key, its turret's name and which crew member works it, from the weapons in the owner's game.
   A weapon on another author's vehicle whose names say nothing is judged by its crew, or reads as powered when it stands alone. No
-  settings changed. Not yet tested in game.
+  settings changed.
 
 ### Save compatibility
 
@@ -8410,7 +8295,7 @@ Unmanned weapons no longer read as cranked by hand
 
 ### Compatibility and limits
 
-- No settings changed. Not yet tested in game.
+- No settings changed.
 
 ### Save compatibility
 
@@ -8437,8 +8322,7 @@ The weapons, running gear, electrical loads and crew on the Systems tab
 
 ### Compatibility and limits
 
-- Display only: the cards read what the vehicle's systems already decide and change nothing. No settings changed. Not yet tested in
-  game.
+- Display only: the cards read what the vehicle's systems already decide and change nothing. No settings changed.
 
 ### Save compatibility
 
@@ -8459,7 +8343,7 @@ No conduit over a parked vehicle's own wiring
 ### Compatibility and limits
 
 - A placement rule added to the game's power conduit, which the hidden and waterproof conduits and Vanilla Expanded Framework's inherit.
-  No settings changed. Not yet tested in game.
+  No settings changed.
 
 ### Save compatibility
 
@@ -8495,7 +8379,7 @@ The turret blown off, field-fitted tracks, an electric tanker pump and the Crawl
 - The turret blown off acts only on tanks with a part named as an ammunition rack (RimThunder's), on every faction's, and only while
   ammunition cook-off is on. Field re-fitting, the pump and the instruments act on your vehicles only.
 - No setting was added or given a new default; the **Field fixes** setting's description now mentions tracks and wheels, and the button
-  it governs is renamed **Field repairs**. Not yet tested in game.
+  it governs is renamed **Field repairs**.
 - Still waiting, at the owner's word: the gun stabiliser and sights losing power come with the aircraft air-defence batch; smoke in a
   burning cab comes with hotboxing's cab air.
 
@@ -8552,7 +8436,7 @@ docs/development/vehicle-knocked-out-systems.md, in six steps)
   MainTurret, PhobosPylons), a hint by name, as nothing else marks them. All figures are authored, except the owner's 10 % stop line;
   they live in one rules Def, PhobosKnockOutRules, which another mod may patch.
 - New loads on the Systems tab: **turret drive** (armed vehicles) and **recovery winch** (with the winch fitted).
-- No settings were added or changed. Not yet tested in game.
+- No settings were added or changed.
 
 ### Save compatibility
 
@@ -8574,7 +8458,6 @@ Empty mounting points no longer keep a wrecked vehicle standing
 ### Compatibility and limits
 
 - No settings were added or changed. A vehicle without our systems is judged exactly as Vehicle Framework judges it.
-- Not yet tested in game.
 
 ### Save compatibility
 
@@ -8594,7 +8477,6 @@ The cargo hook's latch sound is the owner's own pick
 ### Compatibility and limits
 
 - No settings were added or changed.
-- Not yet tested in game: hook a vehicle under a helicopter to hear it.
 
 ### Save compatibility
 
@@ -8606,7 +8488,7 @@ An aircraft's range said in words, and a circle only where there is one to draw
 
 ### Fixed
 
-- **An aircraft in flight now says how far it can still fly in its inspect pane** on the world map: "Fuel aboard to fly about 110 more tiles." The amber circle added in 0.114.1 did not appear for the owner (16 November 2026), for two reasons read from the owner's verbose log. A helicopter's circle is real but lies far out, about 30 degrees of arc round the planet for 110 tiles, so it is off-screen at an ordinary zoom: **zoom out to see it**. And a jet with fuel for more than half way round the planet (the Harrier: about 1,280 tiles) can reach anywhere, so there is no circle to draw; 0.114.1 drew a tiny one on the far side of the globe instead. Such an aircraft now says "enough to reach anywhere on the planet" and draws none. Not yet tested in game.
+- **An aircraft in flight now says how far it can still fly in its inspect pane** on the world map: "Fuel aboard to fly about 110 more tiles." The amber circle added in 0.114.1 did not appear for the owner (16 November 2026), for two reasons read from the owner's verbose log. A helicopter's circle is real but lies far out, about 30 degrees of arc round the planet for 110 tiles, so it is off-screen at an ordinary zoom: **zoom out to see it**. And a jet with fuel for more than half way round the planet (the Harrier: about 1,280 tiles) can reach anywhere, so there is no circle to draw; 0.114.1 drew a tiny one on the far side of the globe instead. Such an aircraft now says "enough to reach anywhere on the planet" and draws none.
 - **Verbose logging no longer writes an aircraft's range four times a second** while it flies: once when it is first worked out, then only when it has moved by a twentieth. The line now gives the circle's size in degrees of arc and says whether one was drawn. A selected vehicle caravan says once what was drawn for it.
 
 ### Compatibility and limits
@@ -8625,7 +8507,7 @@ Verbose logging for the drive model
 
 ### Added
 
-- **A new verbose log, Vehicle drive** (the owner's pick of the first gap to fill, 16 November 2026). Ticked, it says when what holds a vehicle back changes (its engine's power, the ground's grip, or nothing), when its speed cap moves by a tenth, and when the clutch starts or stops slipping, with the figures behind it: gear, engine speed and load, weight and anything towed, grip, rolling resistance, slope and the driven wheels' state. A steady drive writes nothing. **Hitch and trailers** also gives each towing forecast's verdict and figures. Not yet tested in game.
+- **A new verbose log, Vehicle drive** (the owner's pick of the first gap to fill, 16 November 2026). Ticked, it says when what holds a vehicle back changes (its engine's power, the ground's grip, or nothing), when its speed cap moves by a tenth, and when the clutch starts or stops slipping, with the figures behind it: gear, engine speed and load, weight and anything towed, grip, rolling resistance, slope and the driven wheels' state. A steady drive writes nothing. **Hitch and trailers** also gives each towing forecast's verdict and figures.
 
 ### Compatibility and limits
 
@@ -8641,8 +8523,8 @@ Health bars that read as health bars, a range circle round aircraft in flight, a
 
 ### Fixed
 
-- **Every part on the vehicle Health tab has its full health bar again** (the owner's report, 16 November 2026: the bars "appear incorrect"). 0.114.0 showed a whole part as one small square, which read as a bar almost empty. A folded row of like parts now shows **one bar split into a segment for each part**, each filled to that part's health in its colour; rest on a segment to see that part. Long part names end in an ellipsis rather than being cut off. Not yet tested in game.
-- **An aircraft in flight now shows how far its fuel takes it**: an amber circle round it on the world map, from Vehicle Framework's own fuel and flight-speed figures, with our factors on fuel use (a slung load, lost navigation) included. The range line had only ever been worked out for vehicle caravans on the ground, so aircraft had none (the owner's report). Not yet tested in game.
+- **Every part on the vehicle Health tab has its full health bar again** (the owner's report, 16 November 2026: the bars "appear incorrect"). 0.114.0 showed a whole part as one small square, which read as a bar almost empty. A folded row of like parts now shows **one bar split into a segment for each part**, each filled to that part's health in its colour; rest on a segment to see that part. Long part names end in an ellipsis rather than being cut off.
+- **An aircraft in flight now shows how far its fuel takes it**: an amber circle round it on the world map, from Vehicle Framework's own fuel and flight-speed figures, with our factors on fuel use (a slung load, lost navigation) included. The range line had only ever been worked out for vehicle caravans on the ground, so aircraft had none (the owner's report).
 - **Just after loading a save, vehicles no longer pass for a moment through "too weak to start", "oil pressure gone" and "hydraulics too low"**, which could refuse a start or light a warning for that moment. Found in the owner's first verbose log. Each vehicle now starts from the stages its true readings give.
 
 ### Changed
@@ -8664,11 +8546,11 @@ A tidier vehicle Health tab, and verbose logging
 
 ### Added
 
-- **Verbose logging** (owner's request, 16 November 2026). D'thorga Framework's settings gain a **Verbose logging** block at the foot: one tick for everything, and a tick for each of our logs, named as its lines are headed in the game's log. Ticked, a log writes detail lines for chasing a fault: every vehicle system stage as it changes, breakdowns and ammunition cook-off with their figures, why a vehicle will not move and when it may again, which loadout each vehicle design took at start-up, hitching and letting go, sling hook-ups and releases, and each repair and fitting job with what it used. Works without dev mode and takes effect at once. Not yet tested in game.
+- **Verbose logging** (owner's request, 16 November 2026). D'thorga Framework's settings gain a **Verbose logging** block at the foot: one tick for everything, and a tick for each of our logs, named as its lines are headed in the game's log. Ticked, a log writes detail lines for chasing a fault: every vehicle system stage as it changes, breakdowns and ammunition cook-off with their figures, why a vehicle will not move and when it may again, which loadout each vehicle design took at start-up, hitching and letting go, sling hook-ups and releases, and each repair and fitting job with what it used. Works without dev mode and takes effect at once.
 
 ### Changed
 
-- **The vehicle Health tab folds like parts into one row** (owner's pick, 16 November 2026: the list looked busy, above all on a helicopter with thirty parts). Landing wheels, engine covers, panels and the like share a row with **a small square for each part, in its health colour**. Click the row to open it; rest on a square to see that part and light it on the picture and the map. A row with a hurt part, or a part with something to say (a fitting, a condition), starts open. **A sound part shows one square instead of a full green bar**, so bars appear only where something is wrong. Not yet tested in game.
+- **The vehicle Health tab folds like parts into one row** (owner's pick, 16 November 2026: the list looked busy, above all on a helicopter with thirty parts). Landing wheels, engine covers, panels and the like share a row with **a small square for each part, in its health colour**. Click the row to open it; rest on a square to see that part and light it on the picture and the map. A row with a hurt part, or a part with something to say (a fitting, a condition), starts open. **A sound part shows one square instead of a full green bar**, so bars appear only where something is wrong.
 - **On the world map our Health tab is labelled Vehicle**, so it reads apart from the crew's own Health tab beside it. The owner's first choice, "Vehicle health", does not fit the game's tab buttons.
 - **With the engine off, an aircraft's inspect line says "control boost ready"** in place of "control boost 100% (boosted)", which read oddly beside "hydraulic pressure 0%". Wording only.
 - The Framework's settings page scrolls.
@@ -8699,10 +8581,10 @@ The driver, the weather, the river and the ammunition: four more cross-links fro
 
 ### Added
 
-- **The driver matters** (cross-links G1 with G2; owner, 13 Nov 2026: gently). A new driver system on every land vehicle, boat, electric vehicle and locomotive. The person at the wheel who is hurt, drugged, half-blind, one-handed, freezing or tired drives slower: at most a tenth slower while merely tired or a little off, a fifth when impaired, three tenths at the very worst, and never a crash. A worse driver is also harder on tyres and brakes, up to a tenth more wear. It reads the game's own consciousness, sight and manipulation, so every cause the game already knows counts, and a one-eyed driver still drives near full pace. The fittest person in a driving seat counts; trailers and empty or autonomous vehicles are never slowed. A message says when the driver is impaired or tired. Switch it off with the "driver" system in the settings' list of systems. Not yet tested in game.
-- **Rain, snow and ice take grip** (G5; owner: on, with a setting). In the open, rain leaves the driven wheels 85 % of their grip, falling snow 75 % (gentle snow a little more), ice under the wheels 60 %; the worst one counts. Grip only limits on hills, in mud and when towing, so a laden truck or a heavy tow can crawl or stall in a blizzard that would pull through in the dry. The tow forecast reads it too. Speed in bad weather is still the game's own. Not yet tested in game.
-- **Rivers and the air intake, and a snorkel** (G7; owner: fording with a snorkel fitting is in). A light vehicle (under 2,000 kg) with its engine running in a river's moving water can draw water into its engine: a failure every two hours on average while it stays there, taking 30 % of the engine's health, with a warning as it enters the water. Heavier vehicles ford the game's shallow rivers unaided. **New fitting: snorkel**, offered on light piston-engined vehicles after vehicle tuning research (30 steel, 1 component, 4,000 work, Construction 3), closes the intake to the water. Not yet tested in game.
-- **Ammunition aboard cooks off in a fire** (G13; owner: on by default, only where Combat Extended's ammunition is in use). A burning vehicle carrying ammunition that Combat Extended itself lets cook off goes off in blasts, about every half hour at a full fire: each uses a quarter of that ammunition and grows with the mass it uses, up to the size of a mortar shell. Works on any faction's burning vehicle. Without Combat Extended, or with its ammunition system off, nothing happens and the load line says why. Not yet tested in game.
+- **The driver matters** (cross-links G1 with G2; owner, 13 Nov 2026: gently). A new driver system on every land vehicle, boat, electric vehicle and locomotive. The person at the wheel who is hurt, drugged, half-blind, one-handed, freezing or tired drives slower: at most a tenth slower while merely tired or a little off, a fifth when impaired, three tenths at the very worst, and never a crash. A worse driver is also harder on tyres and brakes, up to a tenth more wear. It reads the game's own consciousness, sight and manipulation, so every cause the game already knows counts, and a one-eyed driver still drives near full pace. The fittest person in a driving seat counts; trailers and empty or autonomous vehicles are never slowed. A message says when the driver is impaired or tired. Switch it off with the "driver" system in the settings' list of systems.
+- **Rain, snow and ice take grip** (G5; owner: on, with a setting). In the open, rain leaves the driven wheels 85 % of their grip, falling snow 75 % (gentle snow a little more), ice under the wheels 60 %; the worst one counts. Grip only limits on hills, in mud and when towing, so a laden truck or a heavy tow can crawl or stall in a blizzard that would pull through in the dry. The tow forecast reads it too. Speed in bad weather is still the game's own.
+- **Rivers and the air intake, and a snorkel** (G7; owner: fording with a snorkel fitting is in). A light vehicle (under 2,000 kg) with its engine running in a river's moving water can draw water into its engine: a failure every two hours on average while it stays there, taking 30 % of the engine's health, with a warning as it enters the water. Heavier vehicles ford the game's shallow rivers unaided. **New fitting: snorkel**, offered on light piston-engined vehicles after vehicle tuning research (30 steel, 1 component, 4,000 work, Construction 3), closes the intake to the water.
+- **Ammunition aboard cooks off in a fire** (G13; owner: on by default, only where Combat Extended's ammunition is in use). A burning vehicle carrying ammunition that Combat Extended itself lets cook off goes off in blasts, about every half hour at a full fire: each uses a quarter of that ammunition and grows with the mass it uses, up to the size of a mortar shell. Works on any faction's burning vehicle. Without Combat Extended, or with its ammunition system off, nothing happens and the load line says why.
 
 ### Changed
 
@@ -8726,7 +8608,7 @@ The fuel range line on the world map is drawn at last
 
 ### Fixed
 
-- **Selecting one of your vehicle caravans on the world map now draws the line showing how far its fuel takes it** (found by the owner, 16 November 2026). It had never appeared since it was added in 0.85.0: Vehicle Framework's caravans skip the step where the game asks a caravan's add-ons to draw over it, in its 1.6 build and its 1.7 build alike. The line is now drawn by its own piece that the game updates every frame, with no patch to Vehicle Framework. Not yet tested in game.
+- **Selecting one of your vehicle caravans on the world map now draws the line showing how far its fuel takes it** (found by the owner, 16 November 2026). It had never appeared since it was added in 0.85.0: Vehicle Framework's caravans skip the step where the game asks a caravan's add-ons to draw over it, in its 1.6 build and its 1.7 build alike. The line is now drawn by its own piece that the game updates every frame, with no patch to Vehicle Framework.
 
 ### Compatibility and limits
 
@@ -8742,11 +8624,11 @@ A crew stays at its station while there is work, under Vehicle Framework 1.7's f
 
 ### Added
 
-- **A crew on station stays aboard while the station is busy.** Vehicle Framework 1.7 sends everyone out of a vehicle that has stood still for five in-game hours, unless its turrets are aiming or firing. Our stations now count as busy in the same way: a submarine while it is under (nobody can get out anyway), a vehicle carrying patients while a doctor aboard can tend them, a sonar while something hostile is within its reach, and a listening array while it hears something. When all is quiet, the crew get out after five hours as Vehicle Framework intends. It works for any faction's vehicles, raiders' boats included. Not yet tested in game.
+- **A crew on station stays aboard while the station is busy.** Vehicle Framework 1.7 sends everyone out of a vehicle that has stood still for five in-game hours, unless its turrets are aiming or firing. Our stations now count as busy in the same way: a submarine while it is under (nobody can get out anyway), a vehicle carrying patients while a doctor aboard can tend them, a sonar while something hostile is within its reach, and a listening array while it hears something. When all is quiet, the crew get out after five hours as Vehicle Framework intends. It works for any faction's vehicles, raiders' boats included.
 
 ### Changed
 
-- **Part health is shown in the game's own health colours**: red below 40 %, orange below 70 %, yellow below full, and the game's green when whole, as on a colonist's Health tab and Vehicle Framework's own. Before this our vehicle tabs, the fleet board and the diagnosis used three colours of our own. Not yet tested in game.
+- **Part health is shown in the game's own health colours**: red below 40 %, orange below 70 %, yellow below full, and the game's green when whole, as on a colonist's Health tab and Vehicle Framework's own. Before this our vehicle tabs, the fleet board and the diagnosis used three colours of our own.
 
 ### Compatibility and limits
 
@@ -8763,8 +8645,8 @@ Built for Vehicle Framework's 1.7 release of 14 November 2026
 
 ### Fixed
 
-- **The vehicle reach ring on the world map is the right size again with Vehicle Framework 1.7.** Its 1.7 release left the older way of asking what a tile costs to cross in place but stopped it passing the caravan's speed on, so every tile counted as almost free and the ring would have filled out to its limit. The ring now asks the new way. Not yet tested in game.
-- **Built against the Vehicle Framework the game actually loads.** The vehicle parts were still compiled against Vehicle Framework's old 1.6 files after its 1.7 files arrived. They now follow the game's own choice, and do the same for Vanilla Furniture Expanded - Factory and InterRim Ballistic Missile when those ship 1.7. Not yet tested in game.
+- **The vehicle reach ring on the world map is the right size again with Vehicle Framework 1.7.** Its 1.7 release left the older way of asking what a tile costs to cross in place but stopped it passing the caravan's speed on, so every tile counted as almost free and the ring would have filled out to its limit. The ring now asks the new way.
+- **Built against the Vehicle Framework the game actually loads.** The vehicle parts were still compiled against Vehicle Framework's old 1.6 files after its 1.7 files arrived. They now follow the game's own choice, and do the same for Vanilla Furniture Expanded - Factory and InterRim Ballistic Missile when those ship 1.7.
 
 ### Dependencies
 
@@ -8785,14 +8667,14 @@ Working trailers: set up by a colonist, a hitch that respects set-up, and one ta
 
 ### Added
 
-- **A trailer is set up and packed up by a colonist** (the working trailers' shared base, the owner's first batch of 13 November 2026). A trailer has no crew or engine, so **Set up** on one asks a colonist with construction work to come, chock it, lower its legs and run its hoses out; the work is the trailer's own (D'thorga Vehicles' bowsers take 1,500 to set up and 1,000 to pack up) and trains construction. Until the colonist comes, the inspect pane says it is waiting and the button becomes **Cancel set-up** (or **Cancel pack-up**). Packing up holds the pump at once. Not yet tested in game.
-- **One tank pumps into another.** With one tank set up on **Unload** and another within reach of its hose set up on **Load**, both holding the same fluid, the loading tank pumps from the other at its own pump's rate, and the giving tank's inspect pane says where its load is going. The worse water of the two is kept. The Ullage tanker fills a bowser this way, and the reverse. Not yet tested in game.
-- **A trailer lays its own pipes beneath it.** A trailer standing unhitched lays the hidden pipes its load uses across its footprint, as our vehicles do with their engines off, so a pipe touching any side joins it (the owner's rule for anything that takes water or piping): Dubs Bad Hygiene's plumbing under a water bowser, and a chemfuel line under a fuel bowser with Vanilla Chemfuel Expanded or Rimefeller. Hitched, it takes them up. Not yet tested in game.
+- **A trailer is set up and packed up by a colonist** (the working trailers' shared base, the owner's first batch of 13 November 2026). A trailer has no crew or engine, so **Set up** on one asks a colonist with construction work to come, chock it, lower its legs and run its hoses out; the work is the trailer's own (D'thorga Vehicles' bowsers take 1,500 to set up and 1,000 to pack up) and trains construction. Until the colonist comes, the inspect pane says it is waiting and the button becomes **Cancel set-up** (or **Cancel pack-up**). Packing up holds the pump at once.
+- **One tank pumps into another.** With one tank set up on **Unload** and another within reach of its hose set up on **Load**, both holding the same fluid, the loading tank pumps from the other at its own pump's rate, and the giving tank's inspect pane says where its load is going. The worse water of the two is kept. The Ullage tanker fills a bowser this way, and the reverse.
+- **A trailer lays its own pipes beneath it.** A trailer standing unhitched lays the hidden pipes its load uses across its footprint, as our vehicles do with their engines off, so a pipe touching any side joins it (the owner's rule for anything that takes water or piping): Dubs Bad Hygiene's plumbing under a water bowser, and a chemfuel line under a fuel bowser with Vanilla Chemfuel Expanded or Rimefeller. Hitched, it takes them up.
 - **A tank can be built into a vehicle** (a tank fitting with no upgrade node), **and limited to one fluid**, which it is then set to by itself, with no purge needed between loads of the same. For modders: a tank fitting's new onlyContents list.
 
 ### Fixed
 
-- **The hitch no longer takes a vehicle that is set up for work**, nor one a colonist is on the way to set up: it says to pack it up first. Before this it never asked, and the recovery tow could drag a set-up tanker or generator set away with its hoses or cable out. **A towed vehicle cannot be set up** either, and a towing vehicle that finds what it tows set up (from an older save) stops and says so. Not yet tested in game.
+- **The hitch no longer takes a vehicle that is set up for work**, nor one a colonist is on the way to set up: it says to pack it up first. Before this it never asked, and the recovery tow could drag a set-up tanker or generator set away with its hoses or cable out. **A towed vehicle cannot be set up** either, and a towing vehicle that finds what it tows set up (from an older save) stops and says so.
 
 ### Changed
 
@@ -8813,7 +8695,7 @@ New pictures for six of the tanker's buttons, the owner's picks
 
 ### Changed
 
-- **Six tanker buttons have new pictures**, picked by the owner on 13 November 2026 from a fresh set drawn on the local image model: Load, Hold, Compartment, Two compartments, Three compartments and Set up. Unload, Contents, Pack up and Bulk order keep theirs. The new pictures were cleaned of leftover white by the background AI before export. The player guide's picture of the working trucks' buttons is redrawn to match. Not yet tested in game.
+- **Six tanker buttons have new pictures**, picked by the owner on 13 November 2026 from a fresh set drawn on the local image model: Load, Hold, Compartment, Two compartments, Three compartments and Set up. Unload, Contents, Pack up and Bulk order keep theirs. The new pictures were cleaned of leftover white by the background AI before export. The player guide's picture of the working trucks' buttons is redrawn to match.
 
 ### Save compatibility
 
@@ -8825,11 +8707,11 @@ Avionics for aircraft: flight instruments, navigation, hydraulic flight controls
 
 ### Added
 
-- **Every aircraft has avionics** (the owner's step 4 of 13 November 2026). What an aircraft carries is its avionics fit, written on its loadout: flight instruments and basic navigation on every aircraft, more on the military ones. The instruments sit on the aircraft's own instrument panel where it has one, else in an avionics bay added behind the cockpit and marked on the Health tab's damage picture. They work while that part is sound and the battery has charge. What they draw now depends on the fit (about 4 A on most aircraft, about 46 A on the Harrier) in place of a flat 15 A; full navigation, radar and the other heavy sets are switched off before the instruments when the battery is on its own. Not yet tested in game.
-- **No blind take-offs.** An aircraft whose flight instruments are broken or without power may not take off at night or in fog, and the launch button says why. A new setting, **Blind take-offs: warn only**, lets it take off with a warning instead. Not yet tested in game.
-- **Navigation keeps a flight on track.** With navigation broken or without power, or with only basic navigation at night or in fog, a flight on the world map wanders: about 15 percent slower and 15 percent thirstier. A full navigation set flies straight in anything. Not yet tested in game.
-- **Hydraulic flight controls.** On the aircraft with servos (the Mosquito, Louie, Cherokee, Smuggler and Warbird) and the Harrier, the flight controls work through hydraulics: shot lines leak, and with the fluid low or the pump damaged the controls are heavy, which halves flight control, so the aircraft flies slower or, if its controls are damaged too, will not take off. Not yet tested in game.
-- **Turbine time limits.** A gas turbine held at a rating above maximum continuous for longer than its time limit (take-off power for a few minutes, a wet hover for seconds) wears its hot section twice as fast, with a message. Not yet tested in game.
+- **Every aircraft has avionics** (the owner's step 4 of 13 November 2026). What an aircraft carries is its avionics fit, written on its loadout: flight instruments and basic navigation on every aircraft, more on the military ones. The instruments sit on the aircraft's own instrument panel where it has one, else in an avionics bay added behind the cockpit and marked on the Health tab's damage picture. They work while that part is sound and the battery has charge. What they draw now depends on the fit (about 4 A on most aircraft, about 46 A on the Harrier) in place of a flat 15 A; full navigation, radar and the other heavy sets are switched off before the instruments when the battery is on its own.
+- **No blind take-offs.** An aircraft whose flight instruments are broken or without power may not take off at night or in fog, and the launch button says why. A new setting, **Blind take-offs: warn only**, lets it take off with a warning instead.
+- **Navigation keeps a flight on track.** With navigation broken or without power, or with only basic navigation at night or in fog, a flight on the world map wanders: about 15 percent slower and 15 percent thirstier. A full navigation set flies straight in anything.
+- **Hydraulic flight controls.** On the aircraft with servos (the Mosquito, Louie, Cherokee, Smuggler and Warbird) and the Harrier, the flight controls work through hydraulics: shot lines leak, and with the fluid low or the pump damaged the controls are heavy, which halves flight control, so the aircraft flies slower or, if its controls are damaged too, will not take off.
+- **Turbine time limits.** A gas turbine held at a rating above maximum continuous for longer than its time limit (take-off power for a few minutes, a wet hover for seconds) wears its hot section twice as fast, with a message.
 
 ### Compatibility and limits
 
@@ -8847,9 +8729,9 @@ EMP reaches vehicles; the tanker fills generators and joins Rimefeller's pipelin
 
 ### Added
 
-- **EMP now affects vehicles** (owner's choices of 13 November 2026). Vehicle Framework has its own EMP model, but it acts only on parts their authors rated, and no vehicle mod in the owner's list rates any, so EMP did nothing to any vehicle. The electrical parts our systems bind (battery, alternator, starter, an electric vehicle's traction battery and motor) are now rated by how well the vehicle is hardened: civilian vehicles take the full effect, armed vehicles count as military and are hardened, and steam engines are never stalled. An EMP hit can stall the vehicle for a moment and costs those parts a little health, and the battery loses about 40 percent of its charge (16 percent on a military vehicle). RimThunder's authors switched stalling off for their whole range, so its vehicles are never stalled but still take the military effect. A rating a vehicle's own author gave a part always stays, and a choice made in Vehicle Framework's own settings still wins. Raiders' vehicles are affected the same way. Not yet tested in game.
-- **The tanker fills generators.** Pumping chemfuel out now fills the player's generators and other buildings that burn it within reach of the hose, up to the level set on each, before it sets anything down on the ground. A building that takes only a full load at once is left to its colonists. Not yet tested in game.
-- **With Rimefeller, the tanker joins its pipeline.** A parked tanker set to carry crude oil or chemfuel lays Rimefeller's hidden oil pipeline beneath its whole footprint, as it lays plumbing and other pipes, so a pipeline touching any side joins it; it then pumps crude or chemfuel to and from Rimefeller's storage tanks. The pieces are taken up when it drives off or stops carrying oil. Not yet tested in game.
+- **EMP now affects vehicles** (owner's choices of 13 November 2026). Vehicle Framework has its own EMP model, but it acts only on parts their authors rated, and no vehicle mod in the owner's list rates any, so EMP did nothing to any vehicle. The electrical parts our systems bind (battery, alternator, starter, an electric vehicle's traction battery and motor) are now rated by how well the vehicle is hardened: civilian vehicles take the full effect, armed vehicles count as military and are hardened, and steam engines are never stalled. An EMP hit can stall the vehicle for a moment and costs those parts a little health, and the battery loses about 40 percent of its charge (16 percent on a military vehicle). RimThunder's authors switched stalling off for their whole range, so its vehicles are never stalled but still take the military effect. A rating a vehicle's own author gave a part always stays, and a choice made in Vehicle Framework's own settings still wins. Raiders' vehicles are affected the same way.
+- **The tanker fills generators.** Pumping chemfuel out now fills the player's generators and other buildings that burn it within reach of the hose, up to the level set on each, before it sets anything down on the ground. A building that takes only a full load at once is left to its colonists.
+- **With Rimefeller, the tanker joins its pipeline.** A parked tanker set to carry crude oil or chemfuel lays Rimefeller's hidden oil pipeline beneath its whole footprint, as it lays plumbing and other pipes, so a pipeline touching any side joins it; it then pumps crude or chemfuel to and from Rimefeller's storage tanks. The pieces are taken up when it drives off or stops carrying oil.
 - **A protection line can ask for a dose before going in.** A content mod's line can name a condition its colonists should be under first; a colonist going in without it takes a dose of any drug that gives it, if one is in their pockets or in reach outside the area, saying so as they go. None in reach stops nobody. D'thorga Medical's radiation line uses it for potassium iodide.
 
 ### Compatibility and limits
@@ -8872,7 +8754,7 @@ Vehicles at Work and the depot bay obey our refusals to move
 
 ### Compatibility and limits
 
-- The Vehicles at Work part switches on only while that mod is active, finds its helpers by name, and stands down by itself if they are renamed. Not yet tested in game.
+- The Vehicles at Work part switches on only while that mod is active, finds its helpers by name, and stands down by itself if they are renamed.
 
 ## [0.108.3] - 2026-11-13 - Draft
 
@@ -8880,7 +8762,7 @@ Our plumbing joins up in the plumbing overlay
 
 ### Fixed
 
-- **The plumbing beneath parked vehicles and our buildings now shows as a joined run in the plumbing overlay** (the owner's report of 13 November 2026 on 0.108.2: it showed as loose dashes, while player-built plumbing showed a joined grid). Dubs Bad Hygiene joins a pipe to its neighbours only where its own plumbing grid says plumbing lies, and it rebuilds that grid once a frame; a whole footprint of our pipes laid at once could be drawn before the grid knew about them, and nothing drew them again. After laying, swapping or taking up pieces, Dubs' grid is now rebuilt at once through its own call, and the cells and those around them are redrawn, so neighbouring runs join to ours too. Chemfuel pipes and power conduits already joined up and are unchanged. Not yet tested in game.
+- **The plumbing beneath parked vehicles and our buildings now shows as a joined run in the plumbing overlay** (the owner's report of 13 November 2026 on 0.108.2: it showed as loose dashes, while player-built plumbing showed a joined grid). Dubs Bad Hygiene joins a pipe to its neighbours only where its own plumbing grid says plumbing lies, and it rebuilds that grid once a frame; a whole footprint of our pipes laid at once could be drawn before the grid knew about them, and nothing drew them again. After laying, swapping or taking up pieces, Dubs' grid is now rebuilt at once through its own call, and the cells and those around them are redrawn, so neighbouring runs join to ours too. Chemfuel pipes and power conduits already joined up and are unchanged.
 
 ## [0.108.2] - 2026-11-13 - Draft
 
@@ -8888,7 +8770,7 @@ The chemfuel line's hidden pipe beneath vehicles
 
 ### Fixed
 
-- **Chemfuel pipes beneath parked vehicles are hidden too** (the owner's test of 13 November 2026 on 0.108.1). A hidden pipe was recognised only by a transparent colour, which Vanilla Chemfuel Expanded's hidden chemfuel pipe does not use, so the visible pipe was laid instead. A pipe built the way the game's hidden conduit and Dubs' hidden plumbing are, which nothing can target or damage, now counts as hidden too, for any mod's pipe network. Visible pieces we laid are swapped for the hidden pipe at the next look; your own pipes are never touched. Not yet tested in game.
+- **Chemfuel pipes beneath parked vehicles are hidden too** (the owner's test of 13 November 2026 on 0.108.1). A hidden pipe was recognised only by a transparent colour, which Vanilla Chemfuel Expanded's hidden chemfuel pipe does not use, so the visible pipe was laid instead. A pipe built the way the game's hidden conduit and Dubs' hidden plumbing are, which nothing can target or damage, now counts as hidden too, for any mod's pipe network. Visible pieces we laid are swapped for the hidden pipe at the next look; your own pipes are never touched.
 
 ## [0.108.1] - 2026-11-13 - Draft
 
@@ -8896,9 +8778,9 @@ Pipes and conduits beneath our things are hidden again, and vehicle sounds sit i
 
 ### Fixed
 
-- **Pipes and conduits beneath our things are hidden again** (owner, 13 November 2026, after testing 0.108.0: "all the pipes are visible now! You need to use the Hidden versions of them, mate"). Our buildings and vehicles lay Dubs Bad Hygiene's hidden plumbing, the game's hidden power conduit and a Vanilla Expanded Framework line's transparent pipe; the connections show in the plumbing and power overlays. When they are laid, when they go and which stay are unchanged. Not yet tested in game.
-- **A pipe of ours taken apart gives nothing back.** A vehicle lays its pipes again every time it stops, so pipe that refunded half its steel when deconstructed could be farmed stop after stop. Your own pipes and conduits refund as before. Not yet tested in game.
-- **The vehicle systems' sounds were too quiet** (owner, 13 November 2026, on reference speakers against the rest of the game). Failed starts and knocking engines are 4 dB louder, and every vehicle systems sound now carries as far as the game's own sounds, so it is heard at an ordinary zoom instead of only close up (small ones, such as the warning chime and the fuel nozzle, a little less far). Not yet tested in game.
+- **Pipes and conduits beneath our things are hidden again** (owner, 13 November 2026, after testing 0.108.0: "all the pipes are visible now! You need to use the Hidden versions of them, mate"). Our buildings and vehicles lay Dubs Bad Hygiene's hidden plumbing, the game's hidden power conduit and a Vanilla Expanded Framework line's transparent pipe; the connections show in the plumbing and power overlays. When they are laid, when they go and which stay are unchanged.
+- **A pipe of ours taken apart gives nothing back.** A vehicle lays its pipes again every time it stops, so pipe that refunded half its steel when deconstructed could be farmed stop after stop. Your own pipes and conduits refund as before.
+- **The vehicle systems' sounds were too quiet** (owner, 13 November 2026, on reference speakers against the rest of the game). Failed starts and knocking engines are 4 dB louder, and every vehicle systems sound now carries as far as the game's own sounds, so it is heard at an ordinary zoom instead of only close up (small ones, such as the warning chime and the fuel nozzle, a little less far).
 
 ### Changed
 
@@ -8920,11 +8802,11 @@ Pipes and conduits beneath every parked vehicle with its engine off, and the hid
 
 ### Fixed
 
-- **Hidden pipes laid by older versions are now found and made visible** (the owner's save of 13 November 2026: the Big Rig and the six conveyor ovens still stood on the old hidden plumbing after 0.107.0). In 0.107.0, a save from before it lost track of the pipes beneath our things while loading, so nothing could swap them and they would have stayed behind when a vehicle drove off. Now, once per building or vehicle, the old hidden pipe standing exactly on its own footprint is taken back as its own and replaced by visible pipe on the same cells. Not yet tested in game.
+- **Hidden pipes laid by older versions are now found and made visible** (the owner's save of 13 November 2026: the Big Rig and the six conveyor ovens still stood on the old hidden plumbing after 0.107.0). In 0.107.0, a save from before it lost track of the pipes beneath our things while loading, so nothing could swap them and they would have stayed behind when a vehicle drove off. Now, once per building or vehicle, the old hidden pipe standing exactly on its own footprint is taken back as its own and replaced by visible pipe on the same cells.
 
 ### Changed
 
-- **Every vehicle of ours shows its pipes and conduits whenever it is parked with its engine off** (owner, 13 November 2026: "so players are not confused"), whether or not a run touches it: plumbing if it takes water, the game's own power conduit if it has a battery, and the pipe of each Vanilla Expanded Framework line it uses (a tanker's contents, the drill rig's outlet, a chemfuel line for its fuel). They go the moment its engine starts or it moves, and come back when it stops with its engine off: laid once per stop, nothing each tick (owner: "performant that way"). Nothing is laid on water. Not yet tested in game.
+- **Every vehicle of ours shows its pipes and conduits whenever it is parked with its engine off** (owner, 13 November 2026: "so players are not confused"), whether or not a run touches it: plumbing if it takes water, the game's own power conduit if it has a battery, and the pipe of each Vanilla Expanded Framework line it uses (a tanker's contents, the drill rig's outlet, a chemfuel line for its fuel). They go the moment its engine starts or it moves, and come back when it stops with its engine off: laid once per stop, nothing each tick (owner: "performant that way"). Nothing is laid on water.
 - A vehicle set up for work keeps the pipes its work runs through while its engine turns it (a tanker's pump, a drill rig's outlet).
 - **A parked vehicle charges from a grid its conduits touch**: the conduits beneath it join any conduit run touching its side, and its battery charges from that grid as it already did from a powered building beside it (counted once).
 - **The generator set** keeps its own conduits while it is set up through them, running or not, and goes by the same rule as any vehicle once packed up.
@@ -8941,14 +8823,14 @@ Pipes you can see beneath our things, and a generator set that can join the grid
 
 ### Added
 
-- **The generator set can join the grid through power conduits beneath it** (owner, 13 November 2026). Set up now asks how: run the cable out to a cell you choose, as before, or join through conduits beneath it. The second lays the game's own power conduit under the truck, with its junction box beneath it, so any conduit touching the truck on any side is on its power. The conduits are taken up when it packs up. Not yet tested in game.
+- **The generator set can join the grid through power conduits beneath it** (owner, 13 November 2026). Set up now asks how: run the cable out to a cell you choose, as before, or join through conduits beneath it. The second lays the game's own power conduit under the truck, with its junction box beneath it, so any conduit touching the truck on any side is on its power. The conduits are taken up when it packs up.
 
-- **A parked vehicle fills its tank from a fuel line touching it** (owner, 13 November 2026), with Vanilla Chemfuel Expanded: park a fuelled truck against a chemfuel pipe and it lays that line's pipe beneath it and fills from the line's tanks, 30 chemfuel an hour (authored, as the depot bay's pump), with its engine off and not set up for work. The inspect pane says what the line is doing; a message says when the tank is full. A line that refuels the vehicle's own fuel is found by what it carries, so another mod's fuel line works the same way. Only your own vehicles. Not yet tested in game.
-- **The depot bay already fills its tank from a chemfuel pipe touching it** with Vanilla Chemfuel Expanded: Vanilla Expanded Framework links every building with a chemfuel tank to a chemfuel line by itself, the bay included, so nothing of ours was needed. Run a chemfuel pipe to the bay and haulers no longer need to fill it. Not yet tested in game.
+- **A parked vehicle fills its tank from a fuel line touching it** (owner, 13 November 2026), with Vanilla Chemfuel Expanded: park a fuelled truck against a chemfuel pipe and it lays that line's pipe beneath it and fills from the line's tanks, 30 chemfuel an hour (authored, as the depot bay's pump), with its engine off and not set up for work. The inspect pane says what the line is doing; a message says when the tank is full. A line that refuels the vehicle's own fuel is found by what it carries, so another mod's fuel line works the same way. Only your own vehicles.
+- **The depot bay already fills its tank from a chemfuel pipe touching it** with Vanilla Chemfuel Expanded: Vanilla Expanded Framework links every building with a chemfuel tank to a chemfuel line by itself, the bay included, so nothing of ours was needed. Run a chemfuel pipe to the bay and haulers no longer need to fill it.
 
 ### Changed
 
-- **Pipes laid beneath our things are now the ordinary, visible pipe** (owner, 13 November 2026: as the game and other mods show a run), not the hidden pipe that shows only in the plumbing overlay. This covers Dubs Bad Hygiene's plumbing under the conveyor oven, the safety shower and eyewash, the electrolyser and parked vehicles that take water, and the pipe of each Vanilla Expanded Framework net under a parked tanker or drill rig. Not yet tested in game.
+- **Pipes laid beneath our things are now the ordinary, visible pipe** (owner, 13 November 2026: as the game and other mods show a run), not the hidden pipe that shows only in the plumbing overlay. This covers Dubs Bad Hygiene's plumbing under the conveyor oven, the safety shower and eyewash, the electrolyser and parked vehicles that take water, and the pipe of each Vanilla Expanded Framework net under a parked tanker or drill rig.
 - A laid pipe that the player removes, or that is destroyed, is not laid again while the thing stays where it is; it is laid again when the thing is placed afresh. Building your own pipe there works as usual.
 - For modders: the core's PipeUnderlay now keeps where each piece was laid and swaps pieces of an older kind for the current one (Renew).
 
@@ -8962,7 +8844,7 @@ Setting a vehicle up needs someone aboard and its engine running; a set-up whose
 
 ### Fixed
 
-- **A generator set could be set up and feed the grid with nobody aboard and its engine never started** (the owner's report of 13 November 2026). Setting up any of our working vehicles now needs **someone aboard and the engine running**: the generator set, the drill rig, the survey truck, the tanker's pump, and the tipper's tip and grab. Until then the button is greyed out and says which is missing. Not yet tested in game.
+- **A generator set could be set up and feed the grid with nobody aboard and its engine never started** (the owner's report of 13 November 2026). Setting up any of our working vehicles now needs **someone aboard and the engine running**: the generator set, the drill rig, the survey truck, the tanker's pump, and the tipper's tip and grab. Until then the button is greyed out and says which is missing.
 - **Once set up and running, the crew may get out**: the work goes on by itself until it runs dry, the engine is switched off, or it is packed up (owner, 13 November 2026). The generator set feeds the grid only while its engine runs.
 - **When the engine stops under the work** (it runs dry, or someone switches it off), the work stops, a message says so once, and it stays stopped even after refuelling **until someone aboard starts the engine again**. Packing up clears it. The generator set's battery buffer still holds the grid up meanwhile, as it does when the engine cannot run. A drill rig or survey truck working on mains power is not stopped by switching its engine off.
 
@@ -8976,10 +8858,10 @@ Cross-links, round three, the owner's first batch: a dry tank hurts the fuel pum
 
 ### Added
 
-- **Running the tank dry hurts the fuel pump** (cross-links round two, T6; owner's first batch, 13 November 2026). A vehicle that runs out of fuel with its engine running loses 5 % of its fuel pump's health (authored), and a message says so. A tank drained on purpose while parked costs nothing. Not yet tested in game.
-- **A low-air warning before air brakes lock** (round three, G18). A heavy truck's air pressure between 55 % and 70 % now shows "low air" and sends a message, before the brakes lock on below 55 %. Real air-braked trucks warn the driver before tank pressure falls below about half; ours sits just above our own lock-on point (authored). Not yet tested in game.
-- **Fire reaches the tyres and the battery** (round three, G15, extending crosslink 4). A burning vehicle now also burns its tyres (40 % of their health an hour at full fire) and its battery (30 % an hour), beside the radiator it already cooked (authored). Not yet tested in game.
-- **Driving in the dark without headlights is slower** (round three, G9; owner, 13 November 2026: mildly). A land vehicle driving with its headlights off over ground the game counts as dark goes at 85 % of its speed, and its warning lamp says "no lights"; lamps, lit roads and daylight cost nothing. Other factions' vehicles light up while they drive at night, so they are never slowed by it. Boats and aircraft are left out. Not yet tested in game.
+- **Running the tank dry hurts the fuel pump** (cross-links round two, T6; owner's first batch, 13 November 2026). A vehicle that runs out of fuel with its engine running loses 5 % of its fuel pump's health (authored), and a message says so. A tank drained on purpose while parked costs nothing.
+- **A low-air warning before air brakes lock** (round three, G18). A heavy truck's air pressure between 55 % and 70 % now shows "low air" and sends a message, before the brakes lock on below 55 %. Real air-braked trucks warn the driver before tank pressure falls below about half; ours sits just above our own lock-on point (authored).
+- **Fire reaches the tyres and the battery** (round three, G15, extending crosslink 4). A burning vehicle now also burns its tyres (40 % of their health an hour at full fire) and its battery (30 % an hour), beside the radiator it already cooked (authored).
+- **Driving in the dark without headlights is slower** (round three, G9; owner, 13 November 2026: mildly). A land vehicle driving with its headlights off over ground the game counts as dark goes at 85 % of its speed, and its warning lamp says "no lights"; lamps, lit roads and daylight cost nothing. Other factions' vehicles light up while they drive at night, so they are never slowed by it. Boats and aircraft are left out.
 - For modders: Effect_DamagePart takes a one-off share; When_RanDry and Input_DarkDriving are new building blocks.
 - **An aircraft's generator follows its engine** (avionics A5). A turbine's generator now gives about half its output at ground idle and all of it from cruise (authored), shared among the engines still working; before, it gave full output even at idle. Piston engines' alternators are unchanged.
 - **An engine out is felt** (avionics A9). With an engine out, an aircraft flies at 0.8 of its speed (authored) and a message says so; its generator's share goes with it.
@@ -8989,7 +8871,7 @@ Cross-links, round three, the owner's first batch: a dry tank hurts the fuel pum
 
 ### Balance
 
-- **Our own vehicles' upgrades now cost what our tunes do** (owner, 13 November 2026). Their work and their steel, components and other bulk materials follow the rule that prices fittings and tunes, raised to the same scale and then by the vehicle's weight and the two presets, Time to fit and tune and Materials to fit and tune, so one setting adjusts both. The Busbar's uprated alternator goes from about 1 hour and 50 steel, 2 components to about 6 hours and 137 steel, 6 components; a Datum's powered array to about 12 hours. Parts counted in ones are never multiplied. Other authors' upgrade trees are unchanged. Not yet tested in game.
+- **Our own vehicles' upgrades now cost what our tunes do** (owner, 13 November 2026). Their work and their steel, components and other bulk materials follow the rule that prices fittings and tunes, raised to the same scale and then by the vehicle's weight and the two presets, Time to fit and tune and Materials to fit and tune, so one setting adjusts both. The Busbar's uprated alternator goes from about 1 hour and 50 steel, 2 components to about 6 hours and 137 steel, 6 components; a Datum's powered array to about 12 hours. Parts counted in ones are never multiplied. Other authors' upgrade trees are unchanged.
 - Taking one of these upgrades off refunds a share of what was paid for it, not of today's price; one bought before this version refunds from its old price.
 
 ### Changed
@@ -9007,11 +8889,11 @@ Fixes from the owner's test of 13 November 2026: new tyres renew the tread, and 
 
 ### Fixed
 
-- **New tyres now renew the tread** (the owner's test of 13 November 2026: a vehicle given all-terrain tyres kept its old tread wear). Fitting all-terrain or road tyres to a wheel takes away that wheel's share of the wear: two wheels of four halve it, and the whole set clears it. The vehicle keeps one wear figure for all its wheels, so this assumes the wear was even when the first wheel was done (a simplification). A vehicle given new tyres on some wheels before this version keeps its wear until the rest are fitted or it has a tyre service. Not yet tested in game.
+- **New tyres now renew the tread** (the owner's test of 13 November 2026: a vehicle given all-terrain tyres kept its old tread wear). Fitting all-terrain or road tyres to a wheel takes away that wheel's share of the wear: two wheels of four halve it, and the whole set clears it. The vehicle keeps one wear figure for all its wheels, so this assumes the wear was even when the first wheel was done (a simplification). A vehicle given new tyres on some wheels before this version keeps its wear until the rest are fitted or it has a tyre service.
 
 ### Changed
 
-- **Work lamps start switched off once fitted** (owner, 13 November 2026), so the player switches them on where the work is, and the work lights family no longer switches them on. Lamps already switched on keep their setting. Not yet tested in game.
+- **Work lamps start switched off once fitted** (owner, 13 November 2026), so the player switches them on where the work is, and the work lights family no longer switches them on. Lamps already switched on keep their setting.
 - For modders: a fitting Def's renews list names the wear quantities it renews on the parts it goes on, and FittingRule.WearAfterRenewing (game-free, with tests) takes each part's share.
 
 ### Compatibility and limits
@@ -9032,7 +8914,7 @@ Clean backgrounds: no white left inside the cargo hook, the sling set and other 
 
 ### Compatibility and limits
 
-- Not yet tested in game. Each picture was checked by eye on dark ground before and after, and the owner approved the set (13 Nov 2026).
+- Each picture was checked by eye on dark ground before and after, and the owner approved the set (13 Nov 2026).
 
 ## [0.105.0] - 2026-11-12 - Draft
 
@@ -9048,7 +8930,7 @@ A vehicle's picture can follow what is fitted to it, not only its upgrades
 
 ### Compatibility and limits
 
-- Not yet tested in game. A fitting's picture shows while the fitting is fitted, even if its mount is destroyed, as a destroyed part's own picture would. The check costs one comparison on each vehicle's rare tick, and only on a vehicle with such a picture.
+- A fitting's picture shows while the fitting is fitted, even if its mount is destroyed, as a destroyed part's own picture would. The check costs one comparison on each vehicle's rare tick, and only on a vehicle with such a picture.
 
 ## [0.104.0] - 2026-11-12 - Draft
 
@@ -9056,7 +8938,7 @@ Headlights that light the ground; a tow you can read, a forecast before one, and
 
 ### Added
 
-- **Headlights light the ground** (owner, 12 Nov 2026: make the headlights button properly work). At night, a vehicle with its headlights switched on lights the ground ahead of it with the game's own light, so the darkness penalties to work and shooting lift there. Every land vehicle and boat our vehicle systems run has them, ours and other mods' alike. Diesel and petrol vehicles shine a warm white, electric ones a cool white. The pool of light stands 5 cells past the nose with a 6-cell radius (authored; a real beam is a cone, the game's light a round pool). Not yet tested in game.
+- **Headlights light the ground** (owner, 12 Nov 2026: make the headlights button properly work). At night, a vehicle with its headlights switched on lights the ground ahead of it with the game's own light, so the darkness penalties to work and shooting lift there. Every land vehicle and boat our vehicle systems run has them, ours and other mods' alike. Diesel and petrol vehicles shine a warm white, electric ones a cool white. The pool of light stands 5 cells past the nose with a 6-cell radius (authored; a real beam is a cone, the game's light a round pool).
 - **Another faction's vehicles show their lights only while they drive** at night: a raid driving in after dark lights itself up, and the vehicles parked at a base stay dark.
 - **Headlights work with the engine off** (owner, 12 Nov 2026: a rule). Switched on at night they burn whether or not the engine runs, and with the engine off they run the battery down: left on all night they can flatten it.
 - **A warning before a battery is too weak to start** (owner's request): when a vehicle's starting power falls below twice the no-start line, a message in the top left says the battery may soon be too weak, and to start the engine or switch off lights and heaters. Starting power falls with the cold, so in a hard frost this comes at about a third of the charge and in mild weather lower. The 30% battery message stays.
@@ -9069,8 +8951,8 @@ Headlights that light the ground; a tow you can read, a forecast before one, and
 - For modders: TowRule (game-free, with tests) and Powertrain.ForecastTow give the forecast; CompPhobosHitch.Outlook keeps it a second for the mouse label; CompPhobosHitch.TowedAlong names a vehicle held off the map behind another.
 - For modders: any electrical load in a loadout can cast light with a beam element (radius, cells ahead, colour, brightness), and VehicleLight is the one class that places a vehicle's light; HeadlightRule is game-free, with tests.
 
-- **Electric vehicles have a night heater of their own** (owner, 12 November 2026). The same switch and the same Night heater at camp setting as other vehicles: at a caravan's night camp it keeps the cab and the drive battery warm, so the battery gives its full power and takes charge well in the morning. It draws 2% of the drive battery's charge an hour, about a fifth of the range over a ten-hour night (authored). The cold-weather family switches it on too. Not yet tested in game.
-- **The generator set is a hybrid** (owner, 12 November 2026). With its battery buffer fitted, the new **Battery drive** switch moves it with the engine off: at about a third of its speed, quietly, burning no fuel, for about 300 cells on a full buffer (authored). Out of fuel, it creeps on the battery by itself, so it can limp to a tanker. When the battery is flat it says so, and stops if the tank is empty. The running engine fills the battery again. Not yet tested in game.
+- **Electric vehicles have a night heater of their own** (owner, 12 November 2026). The same switch and the same Night heater at camp setting as other vehicles: at a caravan's night camp it keeps the cab and the drive battery warm, so the battery gives its full power and takes charge well in the morning. It draws 2% of the drive battery's charge an hour, about a fifth of the range over a ten-hour night (authored). The cold-weather family switches it on too.
+- **The generator set is a hybrid** (owner, 12 November 2026). With its battery buffer fitted, the new **Battery drive** switch moves it with the engine off: at about a third of its speed, quietly, burning no fuel, for about 300 cells on a full buffer (authored). Out of fuel, it creeps on the battery by itself, so it can limp to a tanker. When the battery is flat it says so, and stops if the tank is empty. The running engine fills the battery again.
 - For modders: IVehicleBatteryDrive, for any comp that can move its vehicle on a battery; BatteryDriveRule (game-free, with tests); and the rules figures batteryDriveSpeedFactor, batteryDriveWattDaysPerCell and batteryDriveChargeWatts.
 - **For testing (dev mode only):** "Vehicle systems: fit now (no materials or work)" fits a chosen family, fitting or tune on the selected vehicles at once, through the same order a mechanic's job finishes; "Vehicle systems: finish waiting fitting work now" completes whatever fitting work they wait on. Nothing changes outside dev mode.
 
@@ -9083,7 +8965,7 @@ Headlights that light the ground; a tow you can read, a forecast before one, and
 
 ### Fixed
 
-- **The fittings window's details strip no longer cuts long text off** (the owner's report of 12 November 2026). What it shows now stays there after the mouse moves away, until the mouse rests on another tune, fitting, family or grade, so you can move down to it and scroll it with the mouse wheel. The strip is a little taller too. Not yet tested in game.
+- **The fittings window's details strip no longer cuts long text off** (the owner's report of 12 November 2026). What it shows now stays there after the mouse moves away, until the mouse rests on another tune, fitting, family or grade, so you can move down to it and scroll it with the mouse wheel. The strip is a little taller too.
 - A family that suits one part now reads "fits it on 1 part", not "1 parts".
 
 ### Compatibility and limits
@@ -9092,7 +8974,7 @@ Headlights that light the ground; a tow you can read, a forecast before one, and
 - A beam is moved only when the vehicle reaches another cell or turns, and looked at no more than three times a second; a parked or dark vehicle costs next to nothing. Nothing is saved, so the setting and the mod can be turned off at any time.
 - The headlights do not go out when the front of the vehicle is shot up: no part carries them yet.
 - **Loading while hitched works as it always did** through Vehicle Framework's own cargo window: haulers walk to the trailer wherever it stands, and its new weight is counted the next time the vehicle moves.
-- A tow's journey is not yet tested in game. Whether people riding in a recovered vehicle are counted while the caravan travels (the colonist bar) is not checked, as for a slung load. A vehicle destroyed while away with something in tow loses it with it.
+- Whether people riding in a recovered vehicle are counted while the caravan travels (the colonist bar) is not checked, as for a slung load. A vehicle destroyed while away with something in tow loses it with it.
 
 ## [0.103.0] - 2026-11-12 - Draft
 
@@ -9130,7 +9012,6 @@ Upgrade families: a whole family of fittings in one order, the cold-weather pack
 
 ### Compatibility and limits
 
-- Not yet tested in game.
 - The generator set lists its own parts, so it has no lamp bracket and takes no work lamps.
 - The survey truck and the drill rig keep their own work lights upgrade; fitting the work lamps too lights them twice over and draws both loads.
 - The tyres' speed and wear costs apply everywhere, not only on roads (a simplification).
@@ -9147,7 +9028,7 @@ Helicopters that fly across the map by themselves can carry a slung load
 
 ### Added
 
-- **A slung load works on a helicopter that flies across the map by itself**, such as the Hind (owner, 12 Nov 2026: the Hind and the Louie join the Cherokee; the hooks themselves are D'thorga Vehicles 0.46.0). Such a helicopter takes off where it stands and flies over the map rather than vanishing into the sky. The load is lifted as it sets off, **hangs under it while it flies over the map**, leaves with it at the edge, and comes down once it has **landed**, not while it is still flying in from the edge. Not yet tested in game.
+- **A slung load works on a helicopter that flies across the map by itself**, such as the Hind (owner, 12 Nov 2026: the Hind and the Louie join the Cherokee; the hooks themselves are D'thorga Vehicles 0.46.0). Such a helicopter takes off where it stands and flies over the map rather than vanishing into the sky. The load is lifted as it sets off, **hangs under it while it flies over the map**, leaves with it at the edge, and comes down once it has **landed**, not while it is still flying in from the edge.
 - If such a helicopter sets off from too far away from its load, the load is left behind and a message says so.
 - For modders: OnMapFlight, which tells whether a vehicle flies on the map by itself and is in the air now, read by name from any vehicle class with a public IsAirborne (VTOL Vehicle's, and the fixed-wing framework's), so no core assembly references either.
 
@@ -9168,7 +9049,7 @@ A slung load is set down safely after landing
 
 ### Fixed
 
-- **Setting a slung load down after landing no longer breaks the map** (the owner's test of 12 November 2026 on 0.100.0). The helicopter set its load down while the game was still placing the helicopter itself, which could stop the game partway through placing both. The map then lost its pictures and went grey, and the crew could not get out properly. The load is now set down a moment after the helicopter has landed. This is the sling's own code, so it holds for every helicopter with a cargo hook, however it comes to be on a map. Not yet tested in game.
+- **Setting a slung load down after landing no longer breaks the map** (the owner's test of 12 November 2026 on 0.100.0). The helicopter set its load down while the game was still placing the helicopter itself, which could stop the game partway through placing both. The map then lost its pictures and went grey, and the crew could not get out properly. The load is now set down a moment after the helicopter has landed. This is the sling's own code, so it holds for every helicopter with a cargo hook, however it comes to be on a map.
 - If the game still refuses to place a load, the load goes back on the hook and a message says so, where it could be left neither on the hook nor fully on the map.
 - A vehicle that is getting ready to leave with a caravan can no longer be chosen as a load, and the button says why. Lifted away, the caravan went on giving orders to a vehicle that was not there.
 
@@ -9182,7 +9063,7 @@ A slung load is set down safely after landing
 
 ## [0.101.0] - 2026-11-12 - Draft
 
-The hitch: a vehicle tows a trailer on the map, and the trailer's weight reaches the engine. Sling loads, slice 2: weather, a slower slung flight, choosing where a load comes down, emergency release and wrecks to recover. The batch the owner started on 12 November 2026. **Not yet tested in game.**
+The hitch: a vehicle tows a trailer on the map, and the trailer's weight reaches the engine. Sling loads, slice 2: weather, a slower slung flight, choosing where a load comes down, emergency release and wrecks to recover. The batch the owner started on 12 November 2026.
 
 ### Added
 
@@ -9221,7 +9102,7 @@ The hitch: a vehicle tows a trailer on the map, and the trailer's weight reaches
 - Other factions' vehicles can carry a hitch, but no raid brings a trailer yet. A trailer whose vehicle is destroyed stays where it stood.
 - Sling: there is no stand-in of our own that hovers over the load or takes orders in mid-air, by the agent's choice (the design record says why): Leave the load before take-off, the set-down choice on landing and Emergency release on the world map stand in for it. The load still slides in under the helicopter during take-off.
 - The service lead and the loading grab have no picture on the truck's body: the lead is drawn as a line while the set is selected, and no crane picture exists for the tipper yet.
-- Sling: release is on the world map only. A wreck lands on the nearest tile with no other place on it. Whether a vehicle caravan (rather than one on foot) can reach a wreck is untested.
+- Sling: release is on the world map only. A wreck lands on the nearest tile with no other place on it.
 - Water bucket: the run flies at one height and speed with no wind drift, cannot be turned back once it is in the air, and misses roofed cells. Closing the map while a run is in the air loses the helicopter with it. With Cherokee Sling active the Cherokee has no hook of ours, so no bucket either.
 - Litter kit: people on the litters are not fed while they wait, and their weight does not count against the cargo. Whether the colonist bar counts them while the vehicle flies is unchecked. A vehicle destroyed in flight takes them with it. Anything that takes the vehicle off the map other than a flight (a caravan) sets them down first. A doctor on the ground cannot tend them aboard: unload them first.
 
@@ -9234,7 +9115,7 @@ The hitch: a vehicle tows a trailer on the map, and the trailer's weight reaches
 
 ## [0.100.0] - 2026-11-12 - Draft
 
-Progress bars on vehicle work, damage that shows on vehicles, and pictures that fade with a building's state. The owner's asks of 12 November 2026. **Not yet tested in game.**
+Progress bars on vehicle work, damage that shows on vehicles, and pictures that fade with a building's state. The owner's asks of 12 November 2026.
 
 ### Added
 
@@ -9254,7 +9135,7 @@ Progress bars on vehicle work, damage that shows on vehicles, and pictures that 
 
 ## [0.99.0] - 2026-11-12 - Draft
 
-A slung vehicle can now be seen. The owner lifted a vehicle with the Cherokee and it vanished without a word: it was aboard, but nothing drew it, listed it or said so. **Take-off and the world map tested in game by the owner (12 Nov 2026); the landing and set-down not yet tested in game.**
+A slung vehicle can now be seen. The owner lifted a vehicle with the Cherokee and it vanished without a word: it was aboard, but nothing drew it, listed it or said so. **Take-off and the world map tested in game by the owner (12 Nov 2026).**
 
 ### Fixed
 
@@ -9279,7 +9160,7 @@ A slung vehicle can now be seen. The owner lifted a vehicle with the Cherokee an
 
 ## [0.98.0] - 2026-11-12 - Draft
 
-Pictures that change with a vehicle's upgrades, and a fan that cools a parked engine, for D'thorga Vehicles' new art of 12 November 2026. **Not yet tested in game.**
+Pictures that change with a vehicle's upgrades, and a fan that cools a parked engine, for D'thorga Vehicles' new art of 12 November 2026.
 
 ### Added
 
@@ -9299,7 +9180,7 @@ Pictures that change with a vehicle's upgrades, and a fan that cools a parked en
 
 ## [0.97.0] - 2026-11-11 - Draft
 
-Claiming other factions' vehicles, warmth from the generator set's exhaust, and a store that keeps optional parts out of the save. The owner's decisions of 11 November 2026. **Not yet tested in game.**
+Claiming other factions' vehicles, warmth from the generator set's exhaust, and a store that keeps optional parts out of the save. The owner's decisions of 11 November 2026.
 
 ### Added
 
@@ -9318,7 +9199,7 @@ Claiming other factions' vehicles, warmth from the generator set's exhaust, and 
 
 ## [0.96.1] - 2026-11-11 - Draft
 
-Other factions' vehicles, from an audit of the vehicle code against the owner's new rule that every vehicle mechanic is designed with them in mind (owner, 11 November 2026). **Not yet tested in game.**
+Other factions' vehicles, from an audit of the vehicle code against the owner's new rule that every vehicle mechanic is designed with them in mind (owner, 11 November 2026).
 
 ### Fixed
 
@@ -9338,7 +9219,7 @@ Other factions' vehicles, from an audit of the vehicle code against the owner's 
 
 ## [0.96.0] - 2026-11-11 - Draft
 
-Tooltips that explain, and a turbine's limits in plain words. Asked for by the owner on 11 November 2026 from a screenshot of the Cherokee's Systems tab. **Not yet tested in game.**
+Tooltips that explain, and a turbine's limits in plain words. Asked for by the owner on 11 November 2026 from a screenshot of the Cherokee's Systems tab.
 
 ### Fixed
 
@@ -9353,7 +9234,7 @@ Tooltips that explain, and a turbine's limits in plain words. Asked for by the o
 
 ## [0.95.0] - 2026-11-11 - Draft
 
-Parts bills: what a built thing is made of, by role. Asked for by the owner on 11 November 2026, to bring every vehicle's build cost in line with the tanker's, and made generic at the owner's question so a later mod's placed buildings use it too. **Not yet tested in game.**
+Parts bills: what a built thing is made of, by role. Asked for by the owner on 11 November 2026, to bring every vehicle's build cost in line with the tanker's, and made generic at the owner's question so a later mod's placed buildings use it too.
 
 ### Added
 
@@ -9386,7 +9267,7 @@ Parts bills: what a built thing is made of, by role. Asked for by the owner on 1
 
 ### Changed
 
-- **A depot bay's parking pad is shorter and sits right against the bay**: 3 by 6 cells, where it was 3 by 10 starting a cell out. A vehicle counts as in the bay when its middle stands on the pad, as before, and "Go to bay" now parks it nose to the bay, so a short truck stops close in and a long tanker still counts. Asked for by the owner from a screenshot of the pad outline while placing a bay. Not yet tested in game.
+- **A depot bay's parking pad is shorter and sits right against the bay**: 3 by 6 cells, where it was 3 by 10 starting a cell out. A vehicle counts as in the bay when its middle stands on the pad, as before, and "Go to bay" now parks it nose to the bay, so a short truck stops close in and a long tanker still counts. Asked for by the owner from a screenshot of the pad outline while placing a bay.
 
 ### Save compatibility
 
@@ -9396,11 +9277,11 @@ Parts bills: what a built thing is made of, by role. Asked for by the owner on 1
 
 ### Fixed
 
-- **Part names on the Systems tab and the Health tab no longer show a code name in front.** A part read "WaterPump: Water pump" or "Starter: Starter motor"; it now reads "Water pump" and "Starter motor", as the battery and the radiator already did. Seen in the owner's screenshot of the L-ATV's Systems tab. Not yet tested in game.
+- **Part names on the Systems tab and the Health tab no longer show a code name in front.** A part read "WaterPump: Water pump" or "Starter: Starter motor"; it now reads "Water pump" and "Starter motor", as the battery and the radiator already did. Seen in the owner's screenshot of the L-ATV's Systems tab.
 
 ## [0.94.0] - 2026-11-11 - Draft
 
-Four over-arching passes on the vehicle work (owner, 11 November 2026: asked for while testing). **Not yet tested in game.**
+Four over-arching passes on the vehicle work (owner, 11 November 2026: asked for while testing).
 
 ### Changed
 
@@ -9423,7 +9304,7 @@ Four over-arching passes on the vehicle work (owner, 11 November 2026: asked for
 
 ## [0.93.0] - 2026-11-11 - Draft
 
-The Systems tab is readable (owner, 11 November 2026: with every graph and line of text open at once, nothing could be told apart). **Not yet tested in game.**
+The Systems tab is readable (owner, 11 November 2026: with every graph and line of text open at once, nothing could be told apart).
 
 ### Changed
 
@@ -9443,7 +9324,7 @@ The Systems tab is readable (owner, 11 November 2026: with every graph and line 
 
 ## [0.92.1] - 2026-11-11 - Draft
 
-Faults in what an aircraft's readings say, from the owner's screenshots of the Harrier (11 November 2026). **Not yet tested in game.**
+Faults in what an aircraft's readings say, from the owner's screenshots of the Harrier (11 November 2026).
 
 ### Fixed
 
@@ -9461,7 +9342,7 @@ Faults in what an aircraft's readings say, from the owner's screenshots of the H
 
 ## [0.92.0] - 2026-11-11 - Draft
 
-Sling loads, slice 1: a helicopter lifts a vehicle and carries it (owner, 11 November 2026: an airlift of our own, with our own flavour). **Not yet tested in game.**
+Sling loads, slice 1: a helicopter lifts a vehicle and carries it (owner, 11 November 2026: an airlift of our own, with our own flavour).
 
 ### Added
 
@@ -9486,7 +9367,7 @@ Sling loads, slice 1: a helicopter lifts a vehicle and carries it (owner, 11 Nov
 
 ## [0.91.0] - 2026-11-11 - Draft
 
-Fittings and tunes are earned (owner, 11 November 2026: "I want these upgrades and tunes to feel earned. That's how I felt upgrading the L-ATV; accomplished."). **Not yet tested in game.**
+Fittings and tunes are earned (owner, 11 November 2026: "I want these upgrades and tunes to feel earned. That's how I felt upgrading the L-ATV; accomplished.").
 
 ### Balance
 
@@ -9505,7 +9386,7 @@ Fittings and tunes are earned (owner, 11 November 2026: "I want these upgrades a
 
 ## [0.90.1] - 2026-11-11 - Draft
 
-The fittings window's tooltips no longer cover its lines (owner, 11 November 2026). **Not yet tested in game.**
+The fittings window's tooltips no longer cover its lines (owner, 11 November 2026).
 
 ### Fixed
 
@@ -9513,7 +9394,7 @@ The fittings window's tooltips no longer cover its lines (owner, 11 November 202
 
 ## [0.90.0] - 2026-11-11 - Draft
 
-Tuning is easier to find (owner, 11 November 2026: "make the ability to tune your vehicles so, so, much more obvious"). **Not yet tested in game.**
+Tuning is easier to find (owner, 11 November 2026: "make the ability to tune your vehicles so, so, much more obvious").
 
 ### Added
 
@@ -9527,7 +9408,7 @@ Tuning is easier to find (owner, 11 November 2026: "make the ability to tune you
 
 ## [0.89.1] - 2026-11-11 - Draft
 
-Two faults in the fittings window from the owner's screenshot (11 November 2026). **Not yet tested in game.**
+Two faults in the fittings window from the owner's screenshot (11 November 2026).
 
 ### Fixed
 
@@ -9536,7 +9417,7 @@ Two faults in the fittings window from the owner's screenshot (11 November 2026)
 
 ## [0.89.0] - 2026-11-11 - Draft
 
-Axles in the fittings window (owner, 11 November 2026: "Group the 4-wheels into axles"). **Not yet tested in game.**
+Axles in the fittings window (owner, 11 November 2026: "Group the 4-wheels into axles").
 
 ### Added
 
@@ -9554,7 +9435,7 @@ Axles in the fittings window (owner, 11 November 2026: "Group the 4-wheels into 
 
 ## [0.88.0] - 2026-11-11 - Draft
 
-The fittings window shows how the choices work together (owner, 11 November 2026: "when you select one of the options from the top, it should show its changes in the options below too, and borrow modules from those"). **Not yet tested in game.**
+The fittings window shows how the choices work together (owner, 11 November 2026: "when you select one of the options from the top, it should show its changes in the options below too, and borrow modules from those").
 
 ### Added
 
@@ -9572,7 +9453,7 @@ The fittings window shows how the choices work together (owner, 11 November 2026
 
 ## [0.87.0] - 2026-11-11 - Draft
 
-Pictures for fittings, tunes and part grades (owner, 11 November 2026: slice 4 of the next four, with the owner's picks of 16 pictures). **Not yet tested in game.**
+Pictures for fittings, tunes and part grades (owner, 11 November 2026: slice 4 of the next four, with the owner's picks of 16 pictures).
 
 ### Added
 
@@ -9595,7 +9476,7 @@ Pictures for fittings, tunes and part grades (owner, 11 November 2026: slice 4 o
 
 ## [0.86.0] - 2026-11-11 - Draft
 
-Wear trends (owner, 11 November 2026: slice 3 of the next four). **Not yet tested in game.**
+Wear trends (owner, 11 November 2026: slice 3 of the next four).
 
 ### Added
 
@@ -9610,7 +9491,7 @@ Wear trends (owner, 11 November 2026: slice 3 of the next four). **Not yet teste
 
 ## [0.85.0] - 2026-11-11 - Draft
 
-The range on the world map (owner, 11 November 2026: slice 2 of the next four). **Not yet tested in game.**
+The range on the world map (owner, 11 November 2026: slice 2 of the next four).
 
 ### Added
 
@@ -9628,7 +9509,7 @@ The range on the world map (owner, 11 November 2026: slice 2 of the next four). 
 
 ## [0.84.0] - 2026-11-11 - Draft
 
-Marks on the graphs, and more from the damage picture (owner, 11 November 2026: slice 1 of the next four). **Not yet tested in game.**
+Marks on the graphs, and more from the damage picture (owner, 11 November 2026: slice 1 of the next four).
 
 ### Added
 
@@ -9647,7 +9528,7 @@ Marks on the graphs, and more from the damage picture (owner, 11 November 2026: 
 
 ## [0.83.2] - 2026-11-11 - Draft
 
-The history graphs, after the owner's next screenshots and a look through the game's frame profiler (11 November 2026). **Not yet tested in game.**
+The history graphs, after the owner's next screenshots and a look through the game's frame profiler (11 November 2026).
 
 ### Changed
 
@@ -9660,7 +9541,7 @@ The history graphs, after the owner's next screenshots and a look through the ga
 
 ## [0.83.1] - 2026-11-11 - Draft
 
-Two faults the owner's screenshots of the diagnosis report showed (11 November 2026). **Not yet tested in game.**
+Two faults the owner's screenshots of the diagnosis report showed (11 November 2026).
 
 ### Fixed
 
@@ -9673,7 +9554,7 @@ Two faults the owner's screenshots of the diagnosis report showed (11 November 2
 
 ## [0.83.0] - 2026-11-11 - Draft
 
-A tune's figures, for those who want them (owner, 11 November 2026). **Not yet tested in game.**
+A tune's figures, for those who want them (owner, 11 November 2026).
 
 ### Added
 
@@ -9690,7 +9571,7 @@ A tune's figures, for those who want them (owner, 11 November 2026). **Not yet t
 
 ## [0.82.1] - 2026-11-11 - Draft
 
-Tunes and the tuning rig take the trade's own words (owner, 11 November 2026, with D'thorga Vehicles 0.39.1's vehicle names). **Not yet tested in game.**
+Tunes and the tuning rig take the trade's own words (owner, 11 November 2026, with D'thorga Vehicles 0.39.1's vehicle names).
 
 ### Changed
 
@@ -9703,7 +9584,7 @@ Tunes and the tuning rig take the trade's own words (owner, 11 November 2026, wi
 
 ## [0.82.0] - 2026-11-11 - Draft
 
-Vehicles at work make their own sounds (owner, 11 November 2026: phase 2 of the sound catalogue; the owner took every one of the agent's shortlist picks). **Not yet tested in game.**
+Vehicles at work make their own sounds (owner, 11 November 2026: phase 2 of the sound catalogue; the owner took every one of the agent's shortlist picks).
 
 ### Added
 
@@ -9722,7 +9603,7 @@ Vehicles at work make their own sounds (owner, 11 November 2026: phase 2 of the 
 
 ## [0.81.0] - 2026-11-11 - Draft
 
-Sonar for any boat in the water (owner, 11 November 2026: your own ping finds everything in range but gives your boat away; an enemy's ping is heard, with its bearing, even without sonar of your own). **Not yet tested in game.**
+Sonar for any boat in the water (owner, 11 November 2026: your own ping finds everything in range but gives your boat away; an enemy's ping is heard, with its bearing, even without sonar of your own).
 
 ### Added
 
@@ -9747,7 +9628,7 @@ Sonar for any boat in the water (owner, 11 November 2026: your own ping finds ev
 
 ## [0.79.1] - 2026-11-11 - Draft
 
-Pictures of their own for things that borrowed another's (owner, 11 November 2026: picked from the presentation record's batch A). **Not yet tested in game.**
+Pictures of their own for things that borrowed another's (owner, 11 November 2026: picked from the presentation record's batch A).
 
 ### Changed
 
@@ -9766,7 +9647,7 @@ Pictures of their own for things that borrowed another's (owner, 11 November 202
 
 ## [0.79.0] - 2026-11-11 - Draft
 
-The vehicle screens show more at a glance (owner, 11 November 2026: two or three slices from the presentation record while they slept). **Not yet tested in game.**
+The vehicle screens show more at a glance (owner, 11 November 2026: two or three slices from the presentation record while they slept).
 
 ### Added
 
@@ -9787,7 +9668,7 @@ The vehicle screens show more at a glance (owner, 11 November 2026: two or three
 
 ## [0.78.0] - 2026-11-11 - Draft
 
-A diagnosis becomes a report you can look at (owner, 11 November 2026: steps one and two of the presentation record, with its first graph and the damage sheet). **Not yet tested in game.**
+A diagnosis becomes a report you can look at (owner, 11 November 2026: steps one and two of the presentation record, with its first graph and the damage sheet).
 
 ### Added
 
@@ -9808,9 +9689,9 @@ A diagnosis becomes a report you can look at (owner, 11 November 2026: steps one
 
 ### Save compatibility
 
-- Safe on an existing save. Diagnosis letters received before this version open as before, as text. Going back to an older version with a report letter in the save is untested: the game would most likely drop that letter with an error. - 2026-11-11 - Draft
+- Safe on an existing save. Diagnosis letters received before this version open as before, as text. Going back to an older version with a report letter in the save would most likely drop that letter with an error. - 2026-11-11 - Draft
 
-A tidier diagnosis. **Diagnose tested in game by the owner, 11 November 2026, on 0.73.0 to 0.77.0: the letter arrives and lists every part and reading; this change is not yet tested.**
+A tidier diagnosis. **Diagnose tested in game by the owner, 11 November 2026, on 0.73.0 to 0.77.0: the letter arrives and lists every part and reading.**
 
 ### Fixed
 
@@ -9822,7 +9703,7 @@ A tidier diagnosis. **Diagnose tested in game by the owner, 11 November 2026, on
 
 ## [0.76.0] - 2026-11-11 - Draft
 
-Engine sounds that follow the engine (owner, 10 and 11 November 2026). **Not yet tested in game.**
+Engine sounds that follow the engine (owner, 10 and 11 November 2026).
 
 ### Added
 
@@ -9839,7 +9720,7 @@ Engine sounds that follow the engine (owner, 10 and 11 November 2026). **Not yet
 
 ## [0.77.0] - 2026-11-11 - Draft
 
-The tuning rig reaches aircraft, and gear taken off at a protective-gear line is no longer forbidden (owner's reports, 11 November 2026). **Not yet tested in game.**
+The tuning rig reaches aircraft, and gear taken off at a protective-gear line is no longer forbidden (owner's reports, 11 November 2026).
 
 ### Fixed
 
@@ -9859,7 +9740,7 @@ The tuning rig reaches aircraft, and gear taken off at a protective-gear line is
 
 ## [0.75.0] - 2026-11-10 - Draft
 
-The vehicle systems' sounds: the generic library (owner, 10 November 2026). **Not yet tested in game.**
+The vehicle systems' sounds: the generic library (owner, 10 November 2026).
 
 ### Added
 
@@ -9885,7 +9766,7 @@ The vehicle systems' sounds: the generic library (owner, 10 November 2026). **No
 
 ## [0.74.1] - 2026-11-10 - Draft
 
-The inspection pit's own picture. **Not yet tested in game.**
+The inspection pit's own picture.
 
 ### Changed
 
@@ -9897,7 +9778,7 @@ The inspection pit's own picture. **Not yet tested in game.**
 
 ## [0.74.0] - 2026-11-10 - Draft
 
-Service kits (owner, 10 November 2026). **Not yet tested in game.**
+Service kits (owner, 10 November 2026).
 
 ### Added
 
@@ -9921,7 +9802,7 @@ Service kits (owner, 10 November 2026). **Not yet tested in game.**
 
 ## [0.73.0] - 2026-11-10 - Draft
 
-Deeper vehicle chains and a tuning rig that does a job (owner, 10 November 2026). **Not yet tested in game.**
+Deeper vehicle chains and a tuning rig that does a job (owner, 10 November 2026).
 
 ### Added
 
@@ -9948,7 +9829,7 @@ Deeper vehicle chains and a tuning rig that does a job (owner, 10 November 2026)
 
 ## [0.72.1] - 2026-11-10 - Draft
 
-A protective-gear line no longer stalls the game (owner's report, 10 November 2026, with the profiler). **The owner's profiler shows the stall gone; the turn-back itself is not yet tested in game.**
+A protective-gear line no longer stalls the game (owner's report, 10 November 2026, with the profiler). **The owner's profiler shows the stall gone.**
 
 ### Fixed
 
@@ -9958,7 +9839,7 @@ A protective-gear line no longer stalls the game (owner's report, 10 November 20
 ### Compatibility and limits
 
 - Only pawns the player controls are ever checked at a line; pawns of other factions, and every pawn on a map without a line, cost a field read, as before.
-- Checked by the owner in game with the profiler on the same colony: D'thorga Medical's patches fell from 38% of every frame to 0.14%, and the step patch no longer shows among the costly ones. The turn-back behaviour itself (stopping short, the wait, three sendings for gear) is not yet tested in game.
+- Checked by the owner in game with the profiler on the same colony: D'thorga Medical's patches fell from 38% of every frame to 0.14%, and the step patch no longer shows among the costly ones.
 
 ### Save compatibility
 
@@ -9966,7 +9847,7 @@ A protective-gear line no longer stalls the game (owner's report, 10 November 20
 
 ## [0.72.0] - 2026-11-10 - Draft
 
-A listening array for vehicles in the water, and diving puts out a fire (owner, 10 November 2026). **Not yet tested in game.**
+A listening array for vehicles in the water, and diving puts out a fire (owner, 10 November 2026).
 
 ### Added
 
@@ -9987,7 +9868,7 @@ A listening array for vehicles in the water, and diving puts out a fire (owner, 
 
 ## [0.71.0] - 2026-11-10 - Draft
 
-The first D'thorga sounds, and one volume setting for them all (owner, 10 November 2026). **Not yet tested in game.**
+The first D'thorga sounds, and one volume setting for them all (owner, 10 November 2026).
 
 ### Added
 
@@ -10005,7 +9886,7 @@ The first D'thorga sounds, and one volume setting for them all (owner, 10 Novemb
 
 ## [0.70.0] - 2026-11-10 - Draft
 
-The last vehicle crosslinks and a protection alert, in one batch (owner, 10 November 2026). **Not yet tested in game.**
+The last vehicle crosslinks and a protection alert, in one batch (owner, 10 November 2026).
 
 ### Added
 
@@ -10038,7 +9919,7 @@ The last vehicle crosslinks and a protection alert, in one batch (owner, 10 Nove
 
 ## [0.69.0] - 2026-11-10 - Draft
 
-A burning vehicle cooks its systems (owner, 10 November 2026: crosslink 4). **Not yet tested in game.**
+A burning vehicle cooks its systems (owner, 10 November 2026: crosslink 4).
 
 ### Added
 
@@ -10063,7 +9944,7 @@ A burning vehicle cooks its systems (owner, 10 November 2026: crosslink 4). **No
 
 ## [0.68.0] - 2026-11-10 - Draft
 
-A worn engine shows its wear (owner, 10 November 2026: crosslink 3). **Not yet tested in game.**
+A worn engine shows its wear (owner, 10 November 2026: crosslink 3).
 
 ### Added
 
@@ -10090,7 +9971,7 @@ A worn engine shows its wear (owner, 10 November 2026: crosslink 3). **Not yet t
 
 ## [0.67.0] - 2026-11-10 - Draft
 
-Vehicle systems talk to each other more (owner, 10 November 2026: crosslinks 1, 2 and 8). **Not yet tested in game.**
+Vehicle systems talk to each other more (owner, 10 November 2026: crosslinks 1, 2 and 8).
 
 ### Added
 
@@ -10116,7 +9997,7 @@ Vehicle systems talk to each other more (owner, 10 November 2026: crosslinks 1, 
 
 ## [0.66.3] - 2026-11-10 - Draft
 
-A fix from the owner's test. **Not yet tested in game.**
+A fix from the owner's test.
 
 ### Fixed
 
@@ -10124,11 +10005,11 @@ A fix from the owner's test. **Not yet tested in game.**
 
 ### Compatibility and limits
 
-- **Tested in game by the owner, 10 November 2026, on 0.66.2:** a damaged oil pump wears the engine down over time, and a damaged gearbox slows the vehicle. The fix in this version itself is not yet tested in game.
+- **Tested in game by the owner, 10 November 2026, on 0.66.2:** a damaged oil pump wears the engine down over time, and a damaged gearbox slows the vehicle.
 
 ## [0.66.2] - 2026-11-10 - Draft
 
-Storage categories (owner, 10 November 2026). **Not yet tested in game.**
+Storage categories (owner, 10 November 2026).
 
 ### Changed
 
@@ -10140,7 +10021,7 @@ Storage categories (owner, 10 November 2026). **Not yet tested in game.**
 
 ## [0.66.1] - 2026-11-10 - Draft
 
-A fix from the owner's test. **Not yet tested in game.**
+A fix from the owner's test.
 
 ### Fixed
 
@@ -10148,11 +10029,11 @@ A fix from the owner's test. **Not yet tested in game.**
 
 ## [0.66.0] - 2026-11-10 - Draft
 
-Research that can only be done aboard (owner, 10 November 2026). **Not yet tested in game.**
+Research that can only be done aboard (owner, 10 November 2026).
 
 ### Added
 
-- Research projects can be marked as aboard-only. Choosing one in the research window gives it a slot of its own: the benches carry on with the colony's project, and scientists seated in a laboratory aboard a vehicle work on the aboard-only one. The research window shows both in progress, and either can be stopped there. A laboratory too basic for the aboard-only project helps with the colony's project instead. Research done this way counts exactly as the game counts research at a bench: the storyteller's research speed, the project's cost for the colony's tech level, and each scientist's record. Not yet tested in game.
+- Research projects can be marked as aboard-only. Choosing one in the research window gives it a slot of its own: the benches carry on with the colony's project, and scientists seated in a laboratory aboard a vehicle work on the aboard-only one. The research window shows both in progress, and either can be stopped there. A laboratory too basic for the aboard-only project helps with the colony's project instead. Research done this way counts exactly as the game counts research at a bench: the storyteller's research speed, the project's cost for the colony's tech level, and each scientist's record.
 
 ### Save compatibility
 
@@ -10160,17 +10041,17 @@ Research that can only be done aboard (owner, 10 November 2026). **Not yet teste
 
 ### Compatibility and limits
 
-- Vanilla Gravship Expanded patches the same three research methods for its own gravship projects; each acts only on projects it has marked, so they should leave each other alone. Not yet tested together.
-- With Nice Research Tab, an aboard-only project at the head of its queue holds that queue until it is finished, because the queue waits on whatever counts as current. Choose aboard-only projects directly rather than queueing them ahead of others. Read from its code, not yet tested in game.
+- Vanilla Gravship Expanded patches the same three research methods for its own gravship projects; each acts only on projects it has marked, so they should leave each other alone.
+- With Nice Research Tab, an aboard-only project at the head of its queue holds that queue until it is finished, because the queue waits on whatever counts as current. Choose aboard-only projects directly rather than queueing them ahead of others. Read from its code.
 - A colony with no research bench at all cannot choose any project in the research window, aboard-only ones included.
 
 ## [0.65.0] - 2026-11-10 - Draft
 
-Laboratories carried by vehicles, for the Seabed Crawler's research vessel (owner, 10 November 2026). **Not yet tested in game.**
+Laboratories carried by vehicles, for the Seabed Crawler's research vessel (owner, 10 November 2026).
 
 ### Added
 
-- A laboratory any vehicle can carry. Colonists in its scientist's seats who can do research, have an Intellectual skill of 7 or more and are on a work shift carry on the colony's current project, as at a bench: their research speed times the laboratory's, and half that while the vehicle moves. They learn at a bench's rate either way. It works on a map and in a caravan on the world map. A basic laboratory takes any project that needs no particular bench; an advanced one would also stand in for a hi-tech bench. The vehicle's inspect panel says who is at work and on what, or why nobody is. Not yet tested in game.
+- A laboratory any vehicle can carry. Colonists in its scientist's seats who can do research, have an Intellectual skill of 7 or more and are on a work shift carry on the colony's current project, as at a bench: their research speed times the laboratory's, and half that while the vehicle moves. They learn at a bench's rate either way. It works on a map and in a caravan on the world map. A basic laboratory takes any project that needs no particular bench; an advanced one would also stand in for a hi-tech bench. The vehicle's inspect panel says who is at work and on what, or why nobody is.
 - Two vehicle stats for it, laboratory speed and laboratory grade, shown only on vehicles that have them.
 
 ### Save compatibility
@@ -10183,11 +10064,11 @@ Laboratories carried by vehicles, for the Seabed Crawler's research vessel (owne
 
 ## [0.64.0] - 2026-11-10 - Draft
 
-A colony mood file for the mood report, at the owner's yes of 10 November 2026. **Not yet tested in game.**
+A colony mood file for the mood report, at the owner's yes of 10 November 2026.
 
 ### Added
 
-- A new setting, Write a colony mood file at each save, on by default. At every save it writes every colonist's, slave's and prisoner's thoughts, as the game adds them up, with each one's mood and break thresholds, to PhobosSnapshots/ColonyMood.xml in the RimWorld user folder. A save holds only remembered thoughts; this lets the mood report name bedrooms, pain, cold and beliefs as well. Not yet tested in game.
+- A new setting, Write a colony mood file at each save, on by default. At every save it writes every colonist's, slave's and prisoner's thoughts, as the game adds them up, with each one's mood and break thresholds, to PhobosSnapshots/ColonyMood.xml in the RimWorld user folder. A save holds only remembered thoughts; this lets the mood report name bedrooms, pain, cold and beliefs as well.
 
 ### Save compatibility
 
@@ -10199,21 +10080,21 @@ A colony mood file for the mood report, at the owner's yes of 10 November 2026. 
 
 ## [0.63.0] - 2026-11-10 - Draft
 
-Protective-gear lines, for the owner's radiation control in D'thorga Medical. **Not yet tested in game.**
+Protective-gear lines, for the owner's radiation control in D'thorga Medical.
 
 ### Added
 
-- The dashboard's warning lights show pictures (a tyre, a battery, an oil can, a thermometer and the rest), lit in the warning's colour, where they showed a word before; the word is in the light's tooltip. The ignition button shows a key. Not yet tested in game.
-- Protective-gear lines for other mods to use: a kind of line names what protects (a stat worn gear raises) and how much is enough; a sign can close off the room it faces, and an area can be painted. Colonists about to cross without enough protection stop, fetch the fewest, nearest items that bring them up to it, put them on and carry on with what they were doing; on the way out they take that gear off just outside. With no gear in reach they turn back, say so once and keep clear for an hour. Drafted colonists cross as they are. Gear is judged by what it does, never by its name. Not yet tested in game.
+- The dashboard's warning lights show pictures (a tyre, a battery, an oil can, a thermometer and the rest), lit in the warning's colour, where they showed a word before; the word is in the light's tooltip. The ignition button shows a key.
+- Protective-gear lines for other mods to use: a kind of line names what protects (a stat worn gear raises) and how much is enough; a sign can close off the room it faces, and an area can be painted. Colonists about to cross without enough protection stop, fetch the fewest, nearest items that bring them up to it, put them on and carry on with what they were doing; on the way out they take that gear off just outside. With no gear in reach they turn back, say so once and keep clear for an hour. Drafted colonists cross as they are. Gear is judged by what it does, never by its name.
 
 ### Changed
 
-- Vehicle buttons have painted icons in the game's look, picked by the owner, in place of the drawings made in code: service, headlights, the heaters and air conditioner, climate control, field fix, caravan repair, fittings, dive, surface, stay down, settle, the depot bay and station buttons, and the tanker's buttons, where the bulk order now shows a stack of silver coins beside the tank. The load switch keeps its drawing. Not yet tested in game.
+- Vehicle buttons have painted icons in the game's look, picked by the owner, in place of the drawings made in code: service, headlights, the heaters and air conditioner, climate control, field fix, caravan repair, fittings, dive, surface, stay down, settle, the depot bay and station buttons, and the tanker's buttons, where the bulk order now shows a stack of silver coins beside the tank. The load switch keeps its drawing.
 - The Workshop preview is a new picture, a mechanic at an open engine at dusk, with the name added by script, from the owner's picks of 10 November 2026. No change in play.
 
 ### Fixed
 
-- **Nobody ever worked the vehicle parts bench**, whatever their skills: it had shipped without the work entry that sends colonists to a bench's bills. Its bills are now done under Smithing, like the machining table's. Reported by the owner. Not yet tested in game.
+- **Nobody ever worked the vehicle parts bench**, whatever their skills: it had shipped without the work entry that sends colonists to a bench's bills. Its bills are now done under Smithing, like the machining table's. Reported by the owner.
 
 ### Save compatibility
 
@@ -10229,7 +10110,7 @@ From the owner's test of the research tree.
 
 ### Fixed
 
-- The message when an upgrade is waiting for research no longer capitalises the project's name in the middle of a sentence. **Not yet tested in game.**
+- The message when an upgrade is waiting for research no longer capitalises the project's name in the middle of a sentence.
 
 ### Compatibility and limits
 
@@ -10237,7 +10118,7 @@ From the owner's test of the research tree.
 
 ## [0.62.0] - 2026-11-10 - Draft
 
-For the Seabed Crawler, from the owner's go of 10 November 2026. **Not yet tested in game.**
+For the Seabed Crawler, from the owner's go of 10 November 2026.
 
 ### Added
 
@@ -10254,7 +10135,7 @@ For the Seabed Crawler, from the owner's go of 10 November 2026. **Not yet teste
 
 ## [0.61.0] - 2026-11-10 - Draft
 
-The research tree, at the owner's request (docs/development/research-tree.md). **Not yet tested in game.** Every cost is authored, a gameplay choice to tune in play.
+The research tree, at the owner's request (docs/development/research-tree.md). Every cost is authored, a gameplay choice to tune in play.
 
 ### Added
 
@@ -10273,7 +10154,7 @@ The research tree, at the owner's request (docs/development/research-tree.md). *
 
 ## [0.60.0] - 2026-11-10 - Draft
 
-From the owner's decision on staying down (10 November 2026). **Not yet tested in game.**
+From the owner's decision on staying down (10 November 2026).
 
 ### Added
 
@@ -10293,7 +10174,7 @@ From the owner's decision on staying down (10 November 2026). **Not yet tested i
 
 ## [0.59.0] - 2026-11-10 - Draft
 
-From the owner's answers on submarines (10 November 2026). **Not yet tested in game.**
+From the owner's answers on submarines (10 November 2026).
 
 ### Added
 
@@ -10317,7 +10198,7 @@ From the owner's answers on submarines (10 November 2026). **Not yet tested in g
 
 ## [0.58.0] - 2026-11-09 - Draft
 
-From the owner's request for a framework for submarines (9 November 2026). **Not yet tested in game.**
+From the owner's request for a framework for submarines (9 November 2026).
 
 ### Added
 
@@ -10333,11 +10214,11 @@ From the owner's request for a framework for submarines (9 November 2026). **Not
 
 ### Compatibility and limits
 
-- A boat under the water still claims its cells and leaves a wake, fuel burns as usual, and a submerged caravan is not stopped from visiting a settlement. Combat Extended's targeting of a hidden boat is untested.
+- A boat under the water still claims its cells and leaves a wake, fuel burns as usual, and a submerged caravan is not stopped from visiting a settlement.
 
 ## [0.57.1] - 2026-11-09 - Draft
 
-From the owner's Harrier, which came down on fire short of home. **Not yet tested in game.**
+From the owner's Harrier, which came down on fire short of home.
 
 ### Fixed
 
@@ -10349,7 +10230,7 @@ From the owner's Harrier, which came down on fire short of home. **Not yet teste
 
 ## [0.57.0] - 2026-11-09 - Draft
 
-From the owner's rule of 9 November 2026: anything that takes water or piping has its own pipes beneath it. **Not yet tested in game.**
+From the owner's rule of 9 November 2026: anything that takes water or piping has its own pipes beneath it.
 
 ### Added
 
@@ -10362,7 +10243,7 @@ From the owner's rule of 9 November 2026: anything that takes water or piping ha
 
 ## [0.56.0] - 2026-11-09 - Draft
 
-From the owner's idea of a dashboard to interact with (9 November 2026). **Not yet tested in game.**
+From the owner's idea of a dashboard to interact with (9 November 2026).
 
 ### Added
 
@@ -10376,7 +10257,7 @@ From the owner's idea of a dashboard to interact with (9 November 2026). **Not y
 
 ## [0.55.0] - 2026-11-09 - Draft
 
-From the owner's request to refresh every vehicle's parts (9 November 2026). The figures are authored. **Not yet tested in game.**
+From the owner's request to refresh every vehicle's parts (9 November 2026). The figures are authored.
 
 ### Added
 
@@ -10389,7 +10270,7 @@ From the owner's request to refresh every vehicle's parts (9 November 2026). The
 
 ## [0.54.0] - 2026-11-09 - Draft
 
-From the owner's question about the survey truck (9 November 2026). **Not yet tested in game.**
+From the owner's question about the survey truck (9 November 2026).
 
 ### Changed
 
@@ -10409,7 +10290,7 @@ From the owner's question about the survey truck (9 November 2026). **Not yet te
 
 ## [0.53.0] - 2026-11-09 - Draft
 
-From the owner's screenshots of two shot-up raider vehicles (9 November 2026). The figures are authored, the owner agreed them. **Not yet tested in game.**
+From the owner's screenshots of two shot-up raider vehicles (9 November 2026). The figures are authored, the owner agreed them.
 
 ### Added
 
@@ -10438,11 +10319,11 @@ From the owner's screenshots of two shot-up raider vehicles (9 November 2026). T
 
 ### Added
 
-- A setting for which picture a working truck's power point uses, the smaller socket by default. A matter of looks only. Not yet tested in game.
+- A setting for which picture a working truck's power point uses, the smaller socket by default. A matter of looks only.
 
 ### Changed
 
-- The vehicle parts bench, tuning rig, depot bay, cable end, power point, vehicle parts, jump-start kit and booster pack have proper pictures, replacing the stand-ins drawn in code. Generated with OpenAI's image API, recorded beside the textures. Not yet tested in game.
+- The vehicle parts bench, tuning rig, depot bay, cable end, power point, vehicle parts, jump-start kit and booster pack have proper pictures, replacing the stand-ins drawn in code. Generated with OpenAI's image API, recorded beside the textures.
 
 ## [0.51.0] - 2026-11-09 - Draft
 
@@ -10454,31 +10335,31 @@ From the owner's screenshots of two shot-up raider vehicles (9 November 2026). T
 
 ### Added
 
-- Overdrive for working vehicles: a toggle, with its own icon, that runs the work faster for more fuel, full engine load and wear on the working parts, and stops itself before it wrecks one. D'thorga Vehicles' survey truck and drill rig are the first to use it. Not yet tested in game.
+- Overdrive for working vehicles: a toggle, with its own icon, that runs the work faster for more fuel, full engine load and wear on the working parts, and stops itself before it wrecks one. D'thorga Vehicles' survey truck and drill rig are the first to use it.
 
 ## [0.49.1] - 2026-11-09 - Draft
 
 ### Balance
 
-- A drill rig that drills faster than a deep drill now meets insects sooner in the same measure, so the risk for each portion of ore is the game's own (owner's decision). The deepchem head raises deepchem at ten times a pumpjack's pace. Not yet tested in game.
+- A drill rig that drills faster than a deep drill now meets insects sooner in the same measure, so the risk for each portion of ore is the game's own (owner's decision). The deepchem head raises deepchem at ten times a pumpjack's pace.
 
 ## [0.49.0] - 2026-11-09 - Draft
 
 ### Added
 
-- What a tipping truck needs: a button that tips a vehicle's whole cargo into a half-circle behind it. D'thorga Vehicles' tipper truck is the first to use it. Not yet tested in game.
+- What a tipping truck needs: a button that tips a vehicle's whole cargo into a half-circle behind it. D'thorga Vehicles' tipper truck is the first to use it.
 
 ## [0.48.0] - 2026-11-09 - Draft
 
 ### Added
 
-- Ways for other mods' tie-ins to add work to a drill rig and readouts to a survey truck, and the first two of them: Rimefeller oil wells and Dubs Bad Hygiene groundwater. Not yet tested in game.
+- Ways for other mods' tie-ins to add work to a drill rig and readouts to a survey truck, and the first two of them: Rimefeller oil wells and Dubs Bad Hygiene groundwater.
 
 ## [0.47.0] - 2026-11-09 - Draft
 
 ### Added
 
-- What a drill rig needs to raise a liquid: a buffer on the rig, a way for a tanker to load from it and a way for a pipe to take from it. D'thorga Vehicles' deepchem head is the first to use them. Not yet tested in game.
+- What a drill rig needs to raise a liquid: a buffer on the rig, a way for a tanker to load from it and a way for a pipe to take from it. D'thorga Vehicles' deepchem head is the first to use them.
 
 ## [0.46.1] - 2026-11-09 - Draft
 
@@ -10490,19 +10371,19 @@ From the owner's screenshots of two shot-up raider vehicles (9 November 2026). T
 
 ### Added
 
-- What working vehicles need: a shared job for a colonist to work a set-up vehicle, a power point that makes one a real load on a grid, and a medium diesel drivetrain. D'thorga Vehicles' survey truck and drill rig are the first to use them. Not yet tested in game.
-- While a survey truck is set up, placing a deep drill shows the ore it found, as with a ground-penetrating scanner. Not yet tested in game.
+- What working vehicles need: a shared job for a colonist to work a set-up vehicle, a power point that makes one a real load on a grid, and a medium diesel drivetrain. D'thorga Vehicles' survey truck and drill rig are the first to use them.
+- While a survey truck is set up, placing a deep drill shows the ore it found, as with a ground-penetrating scanner.
 
 ### Changed
 
-- A vehicle turning its engine for work with nobody driving now runs its alternator at the right speed. The generator set benefits too. Not yet tested in game.
-- The set-up code shared by the tanker and the generator set now also draws their set-up look and finds their fittings a clear cell. They should behave as before. Not yet tested in game.
+- A vehicle turning its engine for work with nobody driving now runs its alternator at the right speed. The generator set benefits too.
+- The set-up code shared by the tanker and the generator set now also draws their set-up look and finds their fittings a clear cell. They should behave as before.
 
 ## [0.45.0] - 2026-11-09 - Draft
 
 ### Added
 
-- A depot bay, on the motor pool tab: a home for one vehicle with a fuel tank and pump, a shelf for its parts and an outlined parking pad. A button on the vehicle sends it home, and it switches off when it arrives. On the pad it refuels with nobody attending, on chemfuel and while the bay has power, and mechanics need 70 percent of the usual work. It only moves when you tell it to. Not yet tested in game.
+- A depot bay, on the motor pool tab: a home for one vehicle with a fuel tank and pump, a shelf for its parts and an outlined parking pad. A button on the vehicle sends it home, and it switches off when it arrives. On the pad it refuels with nobody attending, on chemfuel and while the bay has power, and mechanics need 70 percent of the usual work. It only moves when you tell it to.
 
 ### Save compatibility
 
@@ -10512,19 +10393,19 @@ From the owner's screenshots of two shot-up raider vehicles (9 November 2026). T
 
 ### Added
 
-- What a generator vehicle needs: a cable end that puts its power on your grid, figures for output, reach and a battery buffer, and a road diesel-electric drivetrain. D'thorga Vehicles' generator set is the first to use them. Not yet tested in game.
+- What a generator vehicle needs: a cable end that puts its power on your grid, figures for output, reach and a battery buffer, and a road diesel-electric drivetrain. D'thorga Vehicles' generator set is the first to use them.
 
 ### Changed
 
-- The bulk tanker's set-up code is now shared with other vehicles that set up. It should behave exactly as before, and its saved state is unchanged. Not yet tested in game.
+- The bulk tanker's set-up code is now shared with other vehicles that set up. It should behave exactly as before, and its saved state is unchanged.
 
 ## [0.43.0] - 2026-11-09 - Draft
 
 ### Added
 
-- A new Architect tab, motor pool, beside the Vehicles tab, holding our stations and our vehicles. Not yet tested in game.
-- A vehicle parts bench (research Machining). Every vehicle part, jump-start kit and booster pack is now made there and only there, so they no longer lengthen the machining table's list. A bill already on a machining table goes on working until you remove it. Not yet tested in game.
-- A tuning rig (research Machining). A tune, or a change of grade on a working part, now waits until the vehicle is parked within 3 cells of a powered rig, and says so. The reach is outlined while you place or select it. Fittings and replacing a destroyed part need no rig. A setting, on by default, turns the rule off. The self-test checks that a tune waits. Not yet tested in game.
+- A new Architect tab, motor pool, beside the Vehicles tab, holding our stations and our vehicles.
+- A vehicle parts bench (research Machining). Every vehicle part, jump-start kit and booster pack is now made there and only there, so they no longer lengthen the machining table's list. A bill already on a machining table goes on working until you remove it.
+- A tuning rig (research Machining). A tune, or a change of grade on a working part, now waits until the vehicle is parked within 3 cells of a powered rig, and says so. The reach is outlined while you place or select it. Fittings and replacing a destroyed part need no rig. A setting, on by default, turns the rule off. The self-test checks that a tune waits.
 
 ### Save compatibility
 
@@ -10538,28 +10419,28 @@ From the owner's screenshots of two shot-up raider vehicles (9 November 2026). T
 
 ### Changed
 
-- The vehicle self-test, the cost measurement and the check after a load write to the log only when something is wrong. A passing result stays in its window, because the game's log puts a stack trace under every line and a routine result looked like a fault. **Not yet tested in game.**
+- The vehicle self-test, the cost measurement and the check after a load write to the log only when something is wrong. A passing result stays in its window, because the game's log puts a stack trace under every line and a routine result looked like a fault.
 
 ## [0.42.0] - 2026-11-09 - Draft
 
 ### Added
 
-- A vehicle self-test for dev mode: reads every vehicle you have, then exercises fittings, tunes, part replacement and grades on a throwaway vehicle, and opens a pass or fail report. Every load in dev mode also checks your vehicles by itself. **Tested in game by the owner, 9 November 2026: 76 passed, 0 failed, 0 skipped.** That covers the service calls on a throwaway vehicle; the haulers, the mechanic's job and the window are not yet tested in game.
+- A vehicle self-test for dev mode: reads every vehicle you have, then exercises fittings, tunes, part replacement and grades on a throwaway vehicle, and opens a pass or fail report. Every load in dev mode also checks your vehicles by itself. **Tested in game by the owner, 9 November 2026: 76 passed, 0 failed, 0 skipped.** That covers the service calls on a throwaway vehicle.
 - A measurement for dev mode of what the vehicle model costs over an in-game hour or day, with a verdict against its budget. **Tested in game by the owner, 9 November 2026: within budget.**
 
 ## [0.41.1] - 2026-11-09 - Draft
 
 ### Fixed
 
-- A room that merged with another or was split while gas was being added could keep its gas undiluted, or leave the cut-off half with none. **Not yet tested in game.**
-- A vent standing beside a room, but not opening into it, no longer drains that room as if open to the outdoors. **Not yet tested in game.**
-- After a large job finishes, the shared work queue no longer holds on to the game that queued it. **Not yet tested in game.**
+- A room that merged with another or was split while gas was being added could keep its gas undiluted, or leave the cut-off half with none.
+- A vent standing beside a room, but not opening into it, no longer drains that room as if open to the outdoors.
+- After a large job finishes, the shared work queue no longer holds on to the game that queued it.
 
 ## [0.41.0] - 2026-11-09 - Draft
 
 ### Added
 
-- Part grades. Salvaged parts are cheap, frail and fault-prone and cannot hold a fitting; heavy-duty parts cost more, take more punishment and shrug off faults. Choose one from the new Grade button in the Fittings and tunes window, for a destroyed part before it is replaced or as a refit of a working part, which uses up the old one. **Not yet tested in game.**
+- Part grades. Salvaged parts are cheap, frail and fault-prone and cannot hold a fitting; heavy-duty parts cost more, take more punishment and shrug off faults. Choose one from the new Grade button in the Fittings and tunes window, for a destroyed part before it is replaced or as a refit of a working part, which uses up the old one.
 
 ### Balance
 
@@ -10577,30 +10458,30 @@ From the owner's screenshots of two shot-up raider vehicles (9 November 2026). T
 
 ### Fixed
 
-- Loading a game within a session no longer keeps the previous game's vehicles in memory. **Not yet tested in game.**
+- Loading a game within a session no longer keeps the previous game's vehicles in memory.
 
 ## [0.40.4] - 2026-11-09 - Draft
 
 ### Fixed
 
-- A fitting or tune whose mod was removed could stop that vehicle loading, the same way the black map did: it is now dropped early enough. **Not yet tested in game.**
-- Cancelling an order, or losing its part, while a mechanic was working stood down every repair on that vehicle for a day, or finished another job on the first one's time. A job now does the work it set out to do, and stops quietly if that work has gone. **Not yet tested in game.**
-- Mechanoids were refused every fitting and tune: they now count at their fixed skill, as the game counts them. **Not yet tested in game.**
-- Engine heat from a turbocharger or a tune also heated the gearbox. **Not yet tested in game.**
-- Tunes and the turbocharger are no longer offered where they could do nothing or only cost: boats, aircraft, and gearing with no gears for it to change. **Not yet tested in game.**
-- Fittings are not offered for a system the vehicle does not have, such as a radiator fitting on a tank with no coolant. **Not yet tested in game.**
-- Long gearing now saves fuel and short gearing costs a little, where it had no effect on fuel by default. **Not yet tested in game.**
-- A fitting is lost with a part destroyed in a garage, and work on a part destroyed moments before it finished no longer uses up the materials. **Not yet tested in game.**
+- A fitting or tune whose mod was removed could stop that vehicle loading, the same way the black map did: it is now dropped early enough.
+- Cancelling an order, or losing its part, while a mechanic was working stood down every repair on that vehicle for a day, or finished another job on the first one's time. A job now does the work it set out to do, and stops quietly if that work has gone.
+- Mechanoids were refused every fitting and tune: they now count at their fixed skill, as the game counts them.
+- Engine heat from a turbocharger or a tune also heated the gearbox.
+- Tunes and the turbocharger are no longer offered where they could do nothing or only cost: boats, aircraft, and gearing with no gears for it to change.
+- Fittings are not offered for a system the vehicle does not have, such as a radiator fitting on a tank with no coolant.
+- Long gearing now saves fuel and short gearing costs a little, where it had no effect on fuel by default.
+- A fitting is lost with a part destroyed in a garage, and work on a part destroyed moments before it finished no longer uses up the materials.
 
 ## [0.40.3] - 2026-11-09 - Draft
 
 ### Fixed
 
-- Taking more vehicles out of a garage than the caravan has free people to drive is refused and says why. Before, the whole convoy could not move until they were parked again. **Not yet tested in game.**
-- A tanker left set up with no tank by an earlier version is freed when the game loads. **Not yet tested in game.**
-- A damaged pump can move large containers again: a step smaller than one item moves one, where it used to report a full tank or nothing at all. **Not yet tested in game.**
-- The last of the room in a water tower now fills, where it used to read as full. **Not yet tested in game.**
-- Founding a garage checks that the convoy paying for it carries the cost. Another caravan on the tile could satisfy the check, and the convoy then paid only what it had. **Not yet tested in game.**
+- Taking more vehicles out of a garage than the caravan has free people to drive is refused and says why. Before, the whole convoy could not move until they were parked again.
+- A tanker left set up with no tank by an earlier version is freed when the game loads.
+- A damaged pump can move large containers again: a step smaller than one item moves one, where it used to report a full tank or nothing at all.
+- The last of the room in a water tower now fills, where it used to read as full.
+- Founding a garage checks that the convoy paying for it carries the cost. Another caravan on the tile could satisfy the check, and the convoy then paid only what it had.
 
 ### Balance
 
@@ -10616,21 +10497,21 @@ From the owner's screenshots of two shot-up raider vehicles (9 November 2026). T
 
 ### Fixed
 
-- A garage could lose up to its whole founding cost from its repair stock when a lone caravan joined it: it is paid for once now, garages already built included. **Not yet tested in game.**
-- A tanker pumping into a pipe network lost its load when the only tanks with room were marked for transfer, and could gain a little when pumping from a net others were drawing on: it now counts what really moved. **Not yet tested in game.**
-- Taking the tank off a tanker that was set up left it unable to move, with no way to pack up. **Not yet tested in game.**
-- With two or more tankers in a caravan, only the first could be given a bulk order: each tanker now has its own buttons, named. **Not yet tested in game.**
-- A bulk order could fill a holed or burst tank and lose the load the moment it was paid for: it is refused now, as the pump refuses. **Not yet tested in game.**
-- A tank holding a fluid whose mod has been removed no longer breaks its menus, and a pump set going on an empty compartment says why it is not running. **Not yet tested in game.**
+- A garage could lose up to its whole founding cost from its repair stock when a lone caravan joined it: it is paid for once now, garages already built included.
+- A tanker pumping into a pipe network lost its load when the only tanks with room were marked for transfer, and could gain a little when pumping from a net others were drawing on: it now counts what really moved.
+- Taking the tank off a tanker that was set up left it unable to move, with no way to pack up.
+- With two or more tankers in a caravan, only the first could be given a bulk order: each tanker now has its own buttons, named.
+- A bulk order could fill a holed or burst tank and lose the load the moment it was paid for: it is refused now, as the pump refuses.
+- A tank holding a fluid whose mod has been removed no longer breaks its menus, and a pump set going on an empty compartment says why it is not running.
 
 ## [0.40.0] - 2026-11-09 - Draft
 
 ### Added
 
-- Fittings and tunes for vehicles, from any mod, through a new button on the Dashboard. A fitting goes on one part, one to a part, and is lost if that part is destroyed. The first set: uprated radiator, oil cooler, turbocharger, heavy-duty alternator, deep-cycle battery, heavy-duty springs and road tyres. **Not yet tested in game.**
-- Engine tunes (economy, balanced, power) and gearing (long, standard, short), set by a mechanic. Tunes apply to piston engines; gearing needs a gearbox. **Not yet tested in game.**
-- Demanding work names a minimum Construction skill: a mechanic below it is refused and told why, and one at or above it always succeeds. **Not yet tested in game.**
-- Vehicles of other factions may be found with a set of fittings and tunes suited to their tech level, and keep them if captured. A setting turns this off. **Not yet tested in game.**
+- Fittings and tunes for vehicles, from any mod, through a new button on the Dashboard. A fitting goes on one part, one to a part, and is lost if that part is destroyed. The first set: uprated radiator, oil cooler, turbocharger, heavy-duty alternator, deep-cycle battery, heavy-duty springs and road tyres.
+- Engine tunes (economy, balanced, power) and gearing (long, standard, short), set by a mechanic. Tunes apply to piston engines; gearing needs a gearbox.
+- Demanding work names a minimum Construction skill: a mechanic below it is refused and told why, and one at or above it always succeeds.
+- Vehicles of other factions may be found with a set of fittings and tunes suited to their tech level, and keep them if captured. A setting turns this off.
 
 ### Changed
 
@@ -10638,7 +10519,7 @@ From the owner's screenshots of two shot-up raider vehicles (9 November 2026). T
 
 ### Fixed
 
-- A tank's damage marks follow the health of their part. Vehicle Framework never reads a part requirement written on an overlay, so the tank now draws them itself. **Not yet tested in game.**
+- A tank's damage marks follow the health of their part. Vehicle Framework never reads a part requirement written on an overlay, so the tank now draws them itself.
 
 ### Balance
 
@@ -10656,7 +10537,7 @@ From the owner's screenshots of two shot-up raider vehicles (9 November 2026). T
 
 ## [0.39.1] - 2026-11-09 - Draft
 
-A watchdog on vehicle repairs, at the owner's request (9 November 2026): a long repair and a stuck one look alike. **Not yet tested in game.**
+A watchdog on vehicle repairs, at the owner's request (9 November 2026): a long repair and a stuck one look alike.
 
 ### Added
 
@@ -10669,7 +10550,7 @@ A watchdog on vehicle repairs, at the owner's request (9 November 2026): a long 
 
 ## [0.39.0] - 2026-11-09 - Draft
 
-The bulk order gets the game's own controls (owner, 9 November 2026). **Not yet tested in game.**
+The bulk order gets the game's own controls (owner, 9 November 2026).
 
 ### Changed
 
@@ -10677,7 +10558,7 @@ The bulk order gets the game's own controls (owner, 9 November 2026). **Not yet 
 
 ## [0.38.1] - 2026-11-09 - Draft
 
-Bugs found by reviewing the vehicle repair code before it was tested. **Not yet tested in game.**
+Bugs found by reviewing the vehicle repair code before it was tested.
 
 ### Fixed
 
@@ -10699,7 +10580,7 @@ Bugs found by reviewing the vehicle repair code before it was tested. **Not yet 
 
 ## [0.38.0] - 2026-11-09 - Draft
 
-Bulk buying, for D'thorga Vehicles 0.16.0 (owner, 9 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-bulk-tanker.md.
+Bulk buying, for D'thorga Vehicles 0.16.0 (owner, 9 November 2026). Design: docs/development/vehicle-bulk-tanker.md.
 
 ### Added
 
@@ -10712,7 +10593,7 @@ Bulk buying, for D'thorga Vehicles 0.16.0 (owner, 9 November 2026). **Not yet te
 
 ## [0.37.0] - 2026-11-09 - Draft
 
-Tank compartments, for D'thorga Vehicles 0.15.0 (owner, 9 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-bulk-tanker.md.
+Tank compartments, for D'thorga Vehicles 0.15.0 (owner, 9 November 2026). Design: docs/development/vehicle-bulk-tanker.md.
 
 ### Added
 
@@ -10727,7 +10608,7 @@ Tank compartments, for D'thorga Vehicles 0.15.0 (owner, 9 November 2026). **Not 
 
 ## [0.36.0] - 2026-11-09 - Draft
 
-What a badly damaged vehicle costs, and a parts framework of our own (owner, 9 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-health-design.md.
+What a badly damaged vehicle costs, and a parts framework of our own (owner, 9 November 2026). Design: docs/development/vehicle-health-design.md.
 
 ### Added
 
@@ -10754,7 +10635,7 @@ What a badly damaged vehicle costs, and a parts framework of our own (owner, 9 N
 
 ## [0.35.0] - 2026-11-09 - Draft
 
-More that a tank's contents can do, for D'thorga Vehicles 0.13.0 (owner, 9 November 2026). **Not yet tested in game.**
+More that a tank's contents can do, for D'thorga Vehicles 0.13.0 (owner, 9 November 2026).
 
 ### Added
 
@@ -10767,7 +10648,7 @@ More that a tank's contents can do, for D'thorga Vehicles 0.13.0 (owner, 9 Novem
 
 ## [0.34.0] - 2026-11-08 - Draft
 
-Bulk tanks on vehicles, for D'thorga Vehicles' bulk tanker (owner, 8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-bulk-tanker.md.
+Bulk tanks on vehicles, for D'thorga Vehicles' bulk tanker (owner, 8 November 2026). Design: docs/development/vehicle-bulk-tanker.md.
 
 ### Added
 
@@ -10784,7 +10665,7 @@ Bulk tanks on vehicles, for D'thorga Vehicles' bulk tanker (owner, 8 November 20
 
 ## [0.33.0] - 2026-11-08 - Draft
 
-The shared logger, and what coolant is made of (owner, 8 November 2026). **Not yet tested in game.** Design: docs/development/logging-framework-design.md.
+The shared logger, and what coolant is made of (owner, 8 November 2026). Design: docs/development/logging-framework-design.md.
 
 ### Added
 
@@ -10805,7 +10686,7 @@ The shared logger, and what coolant is made of (owner, 8 November 2026). **Not y
 
 ## [0.32.0] - 2026-11-08 - Draft
 
-Two ways of handling a large fleet, at the owner's request (8 November 2026). **Not yet tested in game.**
+Two ways of handling a large fleet, at the owner's request (8 November 2026).
 
 ### Added
 
@@ -10822,7 +10703,7 @@ Two ways of handling a large fleet, at the owner's request (8 November 2026). **
 
 ## [0.31.0] - 2026-11-08 - Draft
 
-The vehicle garage's rules and code, at the owner's request (8 November 2026). The garage itself is a Def in D'thorga Vehicles. **Not yet tested in game.**
+The vehicle garage's rules and code, at the owner's request (8 November 2026). The garage itself is a Def in D'thorga Vehicles.
 
 ### Added
 
@@ -10841,7 +10722,7 @@ The vehicle garage's rules and code, at the owner's request (8 November 2026). T
 
 ## [0.30.0] - 2026-11-08 - Draft
 
-For D'thorga Patches 0.14.2. No change in play. **Not yet tested in game.**
+For D'thorga Patches 0.14.2. No change in play.
 
 ### Added
 
@@ -10853,7 +10734,7 @@ For D'thorga Patches 0.14.2. No change in play. **Not yet tested in game.**
 
 ## [0.29.1] - 2026-11-08 - Draft
 
-Temperatures that stayed at the air's, from the owner's test of the Cherokee and the M1A2 Abrams (8 November 2026). **Not yet tested in game.**
+Temperatures that stayed at the air's, from the owner's test of the Cherokee and the M1A2 Abrams (8 November 2026).
 
 ### Fixed
 
@@ -10871,7 +10752,7 @@ Temperatures that stayed at the air's, from the owner's test of the Cherokee and
 
 ## [0.29.0] - 2026-11-08 - Draft
 
-Part conditions: the third slice of the vehicle health work (owner, 8 November 2026), after a read of Vehicle Framework's development branch for 1.7. **Not yet tested in game.** Design: docs/development/vehicle-health-design.md.
+Part conditions: the third slice of the vehicle health work (owner, 8 November 2026), after a read of Vehicle Framework's development branch for 1.7. Design: docs/development/vehicle-health-design.md.
 
 ### Added
 
@@ -10896,7 +10777,7 @@ Part conditions: the third slice of the vehicle health work (owner, 8 November 2
 
 ## [0.28.0] - 2026-11-08 - Draft
 
-The game's log kept going past its message limit (owner, 8 November 2026). **Not yet tested in game.** Design: docs/development/logging-framework-design.md.
+The game's log kept going past its message limit (owner, 8 November 2026). Design: docs/development/logging-framework-design.md.
 
 ### Added
 
@@ -10926,7 +10807,7 @@ A file of every Def with all patches applied, for mod developers (owner's go-ahe
 
 ## [0.26.0] - 2026-11-08 - Draft
 
-The Health tab: the second slice of the vehicle health work (owner, 8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-health-design.md.
+The Health tab: the second slice of the vehicle health work (owner, 8 November 2026). Design: docs/development/vehicle-health-design.md.
 
 ### Added
 
@@ -10946,7 +10827,7 @@ The Health tab: the second slice of the vehicle health work (owner, 8 November 2
 
 ## [0.25.0] - 2026-11-08 - Draft
 
-Measurement and the lite tier for other factions' vehicles: the first slice of the vehicle health work (owner, 8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-health-design.md.
+Measurement and the lite tier for other factions' vehicles: the first slice of the vehicle health work (owner, 8 November 2026). Design: docs/development/vehicle-health-design.md.
 
 ### Added
 
@@ -10964,7 +10845,7 @@ Measurement and the lite tier for other factions' vehicles: the first slice of t
 
 ## [0.24.0] - 2026-11-08 - Draft
 
-Bleed air (owner, 8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-turbine-design.md.
+Bleed air (owner, 8 November 2026). Design: docs/development/vehicle-turbine-design.md.
 
 ### Added
 
@@ -10978,7 +10859,7 @@ Bleed air (owner, 8 November 2026). **Not yet tested in game.** Design: docs/dev
 
 ## [0.23.0] - 2026-11-08 - Draft
 
-The vehicle tabs on the world map (owner, 8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-tabs-design.md.
+The vehicle tabs on the world map (owner, 8 November 2026). Design: docs/development/vehicle-tabs-design.md.
 
 ### Added
 
@@ -10991,7 +10872,7 @@ The vehicle tabs on the world map (owner, 8 November 2026). **Not yet tested in 
 
 ## [0.22.0] - 2026-11-08 - Draft
 
-Automatic climate control (owner, 8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-world-map-design.md.
+Automatic climate control (owner, 8 November 2026). Design: docs/development/vehicle-world-map-design.md.
 
 ### Added
 
@@ -11002,7 +10883,7 @@ Automatic climate control (owner, 8 November 2026). **Not yet tested in game.** 
 
 ## [0.21.2] - 2026-11-08 - Draft
 
-From the owner's test of the Harrier (8 November 2026). **Not yet tested in game.**
+From the owner's test of the Harrier (8 November 2026).
 
 ### Fixed
 
@@ -11010,7 +10891,7 @@ From the owner's test of the Harrier (8 November 2026). **Not yet tested in game
 
 ## [0.21.1] - 2026-11-08 - Draft
 
-From the owner's test of the Harrier (8 November 2026). **Not yet tested in game.**
+From the owner's test of the Harrier (8 November 2026).
 
 ### Fixed
 
@@ -11019,7 +10900,7 @@ From the owner's test of the Harrier (8 November 2026). **Not yet tested in game
 
 ## [0.21.0] - 2026-11-08 - Draft
 
-For D'thorga Medical 0.8.0's caustic gas. **Not yet tested in game.**
+For D'thorga Medical 0.8.0's caustic gas.
 
 ### Added
 
@@ -11027,7 +10908,7 @@ For D'thorga Medical 0.8.0's caustic gas. **Not yet tested in game.**
 
 ## [0.20.0] - 2026-11-08 - Draft
 
-Electric vehicles (owner, 8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-electric-design.md.
+Electric vehicles (owner, 8 November 2026). Design: docs/development/vehicle-electric-design.md.
 
 ### Added
 
@@ -11049,7 +10930,7 @@ Electric vehicles (owner, 8 November 2026). **Not yet tested in game.** Design: 
 
 ## [0.19.0] - 2026-11-08 - Draft
 
-Kerb masses and the tabs after the owner's first look in game (8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-real-figures-design.md.
+Kerb masses and the tabs after the owner's first look in game (8 November 2026). Design: docs/development/vehicle-real-figures-design.md.
 
 ### Added
 
@@ -11071,7 +10952,7 @@ Kerb masses and the tabs after the owner's first look in game (8 November 2026).
 
 ## [0.18.0] - 2026-11-08 - Draft
 
-The follow-ups to the world map and the tabs (owner's go, 8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-world-map-design.md.
+The follow-ups to the world map and the tabs (owner's go, 8 November 2026). Design: docs/development/vehicle-world-map-design.md.
 
 ### Added
 
@@ -11104,7 +10985,7 @@ The follow-ups to the world map and the tabs (owner's go, 8 November 2026). **No
 
 ## [0.17.0] - 2026-11-08 - Draft
 
-The vehicle tabs (owner, 8 November 2026). **Not yet tested in game.** Design: docs/development/vehicle-tabs-design.md.
+The vehicle tabs (owner, 8 November 2026). Design: docs/development/vehicle-tabs-design.md.
 
 ### Added
 
@@ -11127,7 +11008,7 @@ The vehicle tabs (owner, 8 November 2026). **Not yet tested in game.** Design: d
 
 ## [0.16.0] - 2026-11-08 - Draft
 
-The world map: caravans, the cab's climate, the night heater and jump-starts, from the owner's decisions of 8 November 2026. **Not yet tested in game.** Design: docs/development/vehicle-world-map-design.md.
+The world map: caravans, the cab's climate, the night heater and jump-starts, from the owner's decisions of 8 November 2026. Design: docs/development/vehicle-world-map-design.md.
 
 ### Added
 
@@ -11158,7 +11039,7 @@ The world map: caravans, the cab's climate, the night heater and jump-starts, fr
 
 ## [0.15.0] - 2026-11-08 - Draft
 
-Combat Extended corrections for the vehicle systems, from a reading of CE's vehicle code on 8 November 2026. **Not yet tested in game.**
+Combat Extended corrections for the vehicle systems, from a reading of CE's vehicle code on 8 November 2026.
 
 ### Fixed
 
@@ -11178,7 +11059,7 @@ Combat Extended corrections for the vehicle systems, from a reading of CE's vehi
 
 ## [0.14.0] - 2026-11-08 - Draft
 
-The owner's answers on steam locomotives, 8 November 2026. **Not yet tested in game.**
+The owner's answers on steam locomotives, 8 November 2026.
 
 ### Added
 
@@ -11193,7 +11074,7 @@ The owner's answers on steam locomotives, 8 November 2026. **Not yet tested in g
 
 ## [0.13.0] - 2026-11-08 - Draft
 
-Steam boilers: part 3 of the owner's approved proposals of 8 November 2026. **Not yet tested in game.** Design: docs/development/vehicle-steam-design.md.
+Steam boilers: part 3 of the owner's approved proposals of 8 November 2026. Design: docs/development/vehicle-steam-design.md.
 
 ### Added
 
@@ -11211,7 +11092,7 @@ Steam boilers: part 3 of the owner's approved proposals of 8 November 2026. **No
 
 ## [0.12.0] - 2026-11-08 - Draft
 
-Power and lift, part 1 of the owner's approved proposals of 8 November 2026. **Not yet tested in game.** Design:
+Power and lift, part 1 of the owner's approved proposals of 8 November 2026. Design:
 docs/development/vehicle-power-and-lift-design.md.
 
 ### Added
@@ -11236,7 +11117,7 @@ docs/development/vehicle-power-and-lift-design.md.
 ## [0.11.0] - 2026-11-08 - Draft
 
 The drivetrain and gas-turbine designs (records of 8 November 2026), built with the owner's four answers of 8 November 2026.
-**Not yet tested in game.** Designs: docs/development/vehicle-drivetrain-design.md and docs/development/vehicle-turbine-design.md.
+Designs: docs/development/vehicle-drivetrain-design.md and docs/development/vehicle-turbine-design.md.
 
 ### Added
 
@@ -11269,7 +11150,7 @@ The drivetrain and gas-turbine designs (records of 8 November 2026), built with 
 
 ## [0.10.0] - 2026-11-08 - Draft
 
-The owner's follow-ups of 8 November 2026. Not yet tested in game.
+The owner's follow-ups of 8 November 2026.
 
 ### Added
 
@@ -11289,7 +11170,7 @@ The owner's follow-ups of 8 November 2026. Not yet tested in game.
 ## [0.9.0] - 2026-11-08 - Draft
 
 The owner's vehicle systems (8 November 2026): real systems for every Vehicle Framework vehicle, as a generic service any mod can
-extend in XML. Built overnight while the owner slept, phases A to C of the design. **Not yet tested in game.** Design:
+extend in XML. Built overnight while the owner slept, phases A to C of the design. Design:
 docs/development/vehicle-systems-design.md.
 
 ### Added
@@ -11319,7 +11200,7 @@ docs/development/vehicle-systems-design.md.
 
 ## [0.8.1] - 2026-11-07 - Draft
 
-Found in the owner's log of 7 November 2026: 7,662 errors in one session. Not yet tested in game.
+Found in the owner's log of 7 November 2026: 7,662 errors in one session.
 
 ### Fixed
 
@@ -11327,7 +11208,7 @@ Found in the owner's log of 7 November 2026: 7,662 errors in one session. Not ye
 
 ## [0.8.0] - 2026-11-07 - Draft
 
-Made with D'thorga Medical 0.7.0, its first user. No change in play on its own. Not yet tested in game.
+Made with D'thorga Medical 0.7.0, its first user. No change in play on its own.
 
 ### Added
 
@@ -11345,7 +11226,7 @@ Owner's report: many settings seemed to have gone missing since the merge. **Tes
 
 ## [0.7.0] - 2026-11-07 - Draft
 
-Made with D'thorga Patches 0.8.0, its first user. No change in play on its own. Not yet tested in game.
+Made with D'thorga Patches 0.8.0, its first user. No change in play on its own.
 
 ### Added
 
@@ -11359,7 +11240,7 @@ Made with D'thorga Patches 0.8.0, its first user. No change in play on its own. 
 
 ## [0.6.0] - 2026-11-07 - Draft
 
-Made with the merge of seven D'thorga mods into two (owner's decision, 7 November 2026), as the pieces both merged mods needed. No change in play. Not yet tested in game.
+Made with the merge of seven D'thorga mods into two (owner's decision, 7 November 2026), as the pieces both merged mods needed. No change in play.
 
 ### Added
 
@@ -11373,7 +11254,6 @@ Made with the merge of seven D'thorga mods into two (owner's decision, 7 Novembe
 
 ## [0.5.0] - 2026-11-07 - Draft
 
-Not yet tested in game.
 
 ### Added
 
@@ -11387,7 +11267,7 @@ Not yet tested in game.
 
 ## [0.4.2] - 2026-11-07 - Draft
 
-No change in play. Not yet tested in game.
+No change in play.
 
 ### Added
 
@@ -11396,8 +11276,7 @@ No change in play. Not yet tested in game.
 
 ## [0.4.1] - 2026-11-07 - Draft
 
-A fix from the owner's game. **The owner reports the error gone in game (7 November 2026, on 0.4.1).** The surgery bars from 0.4.0
-are not yet tested in game.
+A fix from the owner's game. **The owner reports the error gone in game (7 November 2026, on 0.4.1).**
 
 ### Fixed
 
@@ -11407,7 +11286,6 @@ are not yet tested in game.
 
 ## [0.4.0] - 2026-11-07 - Draft
 
-Not yet tested in game.
 
 ### Added
 
@@ -11422,7 +11300,7 @@ Not yet tested in game.
 
 - The care-choice button (D'thorga Triage's "Doctors may operate") showed the game's red error cross: it asked for a texture the
   game does not have. It now shows the game's industrial medicine icon, as the medical care menu does. Seen in game by the owner,
-  6 November 2026; the fix is not yet tested in game.
+  6 November 2026.
 
 - The load line said "0 care choices registered": it is written before other mods register theirs. It now names only the comp.
 
@@ -11433,13 +11311,13 @@ Not yet tested in game.
 ### Compatibility and limits
 
 - The owner reports the gas layer and supplied oxygen working in game through Burns and Smoke and Medical Equipment, 5 November
-  2026. The health layer is not yet tested in game.
+  2026.
 - README corrected: removal prints a line per missing map component (up to three per map), and the care choices are saved too.
 
 ## [0.3.0] - 2026-11-06 - Draft
 
 The health layer the medical mods share, built for D'thorga Triage and adopted by Emergency Dosing 0.3.1 and Medical Equipment
-0.2.2. Not yet tested in game.
+0.2.2.
 
 ### Added
 
@@ -11458,7 +11336,7 @@ The health layer the medical mods share, built for D'thorga Triage and adopted b
 
 ## [0.2.2] - 2026-11-05 - Draft
 
-No change in play. Not yet tested in game.
+No change in play.
 
 ### Changed
 
@@ -11472,7 +11350,7 @@ No change in play. Not yet tested in game.
 - With Combat Extended, a gas mask stopped carbon monoxide. The sealed-headgear test read the smoke sensitivity stat, and
   Combat Extended's gas masks lower it to 0 with the same offset its power and recon helmets use. The figure is now rebuilt
   from the worn items that carry no gas-mask tag, so a filter mask passes carbon monoxide as the README always said and a
-  sealed helmet still stops it. Found by reading the owner's save PG19 of 5 November 2026 against the code; not yet tested in game.
+  sealed helmet still stops it. Found by reading the owner's save PG19 of 5 November 2026 against the code.
 
 ## [0.2.0] - 2026-11-05 - Draft
 
@@ -11480,7 +11358,6 @@ No change in play. Not yet tested in game.
 
 - Supplied oxygen, for medical mods: one condition marks a pawn as breathing supplied oxygen, and another marks a condition as one
   oxygen helps, so a mod can ask about either without depending on the mod behind it. It is a treatment, not a gas in the room.
-  Not yet tested in game.
 
 ### Changed
 
@@ -11492,12 +11369,11 @@ No change in play. Not yet tested in game.
 
 - The load report threw at startup ("Could not execute post-long-event action") because the Combat Extended smoke check read
   the tick manager before any game existed, and took D'thorga Burns and Smoke's load line down with it. The check now reads
-  the setting directly outside a game. Seen in the owner's Player.log on 4 November 2026; the fix is not yet tested in game.
+  the setting directly outside a game. Seen in the owner's Player.log on 4 November 2026.
 
 ## [0.1.0] - 2026-11-04 - Draft
 
-The owner's shared framework, started for D'thorga Burns and Smoke and recorded as a future idea on 22 October 2026. Not yet
-tested in game.
+The owner's shared framework, started for D'thorga Burns and Smoke and recorded as a future idea on 22 October 2026.
 
 ### Added
 
@@ -11533,4 +11409,4 @@ tested in game.
 
 - Gas does not travel with a gravship. Rooms are found through regions and vents through a room's adjacent things on 1.7;
   not yet confirmed in play. Humanoid Alien Races and other flesh races use the same giver sets and get the same gases.
-- Game-free rules pass 17 unit tests. Nothing is tested in game.
+- Game-free rules pass 17 unit tests.

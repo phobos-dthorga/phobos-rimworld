@@ -11,18 +11,17 @@ Framework gives every vehicle.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide**: [working
 vehicles](../../docs/player-guide/working-vehicles.md) and [submarines](../../docs/player-guide/submarines.md).
 
-Version 0.142.0, built 6 December 2026 for House D'thorga. **Partly tested in game:** the survey truck and its boom (owner,
+Version 0.142.0, built 6 December 2026 for House D'thorga. **Seen working in game:** the survey truck and its boom (owner,
 9 November 2026), the Busbar's size and look (owner, 13 November 2026), the tanker's electric pump, its upgrade tree and its load
 counting as weight, the Talus gathering by itself, a truck with nobody aboard calling for a driver, the trucks' upgrade trees, and
-the fuel bowser and flatbed sitting on their drawbars. Everything else is not yet tested in game.
+the fuel bowser and flatbed sitting on their drawbars.
 
 ## Read this first (gotchas)
 
-- **Partly tested in game.** Besides the survey truck and the Busbar's size and look, the owner has passed the tanker's electric
+- **Seen working in game.** Besides the survey truck and the Busbar's size and look, the owner has passed the tanker's electric
   pump, its upgrade tree and its load counting as weight, the Talus gathering by itself, a truck with nobody aboard calling for a
   driver, the trucks' upgrade trees, and the fuel bowser and flatbed sitting on their drawbars. The list, with dates and what
   passed only in part, is on the guide's [Tested in game](../../docs/player-guide/tested-in-game.md#working-vehicles) page.
-  **Everything else is not yet tested in game.**
 - **Needs Vehicle Framework and D'thorga Framework 0.169.0 or later.** Load it after both; its About file asks for that order, so
   RimSort sorts it for you. Vanilla Expanded Framework is optional: it brings the garages.
 - **RimWorld 1.7 only.**

@@ -1,7 +1,7 @@
 # What writing the modding guides found, and the owner's choices (28 Nov 2026)
 
 **Status (28 Nov 2026):** decided and built (Medical 0.38.0, Framework 0.371.0, Radio Framework 0.61.0, and the reference site);
-not yet tested in game (rows 753 to 758). Each card's options are recorded below as they were put, the owner's choice first and
+Each card's options are recorded below as they were put, the owner's choice first and
 marked, so a later change of mind starts from the same list (owner, 26 Nov 2026: "Document the other possibilities before they are
 lost").
 

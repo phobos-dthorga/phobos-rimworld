@@ -1,7 +1,6 @@
 # Tested in game
 
-**What the owner has passed in a real colony, chapter by chapter.** Everything else in the guide is built and checked offline (builds,
-unit tests, reading the game's code), but **not yet tested in game**: treat it as "should work". [Back to the guide](README.md).
+**What the owner has passed in a real colony, chapter by chapter.** A feature missing from the lists may still work: the owner plays more than they report. [Back to the guide](README.md).
 
 Each row is a row of [the test list](../development/in-game-test-pass.md). A row passed **in part** says which part. A row marked —
 is a verdict the owner gave outside the test list, most before it existed, with where it is recorded.

@@ -3,7 +3,7 @@
   <!-- The spall liner's panels (D'thorga Vehicles 0.92.0, Framework 0.207.0; docs/development/vehicle-spall.md). Loaded only with Combat
        Extended, the only game in which spall flies. Real liners are aramid, polyethylene or glass-fibre composite (Rheinmetall's
        brochure); synthread stands in for aramid and chemfuel for the resin that binds it [agent's choice]. Four line a truck's cab; a worn
-       liner is re-lined with one for each quarter missing. Mass, value, cost and work authored. Not yet tested in game. -->
+       liner is re-lined with one for each quarter missing. Mass, value, cost and work authored. -->
   <ThingDef ParentName="PhobosServiceKitBase">
     <defName>PhobosVehicles_SpallLinerPanel</defName>
     <label>spall liner panel</label>

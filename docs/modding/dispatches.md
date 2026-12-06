@@ -3,7 +3,7 @@
 How to add to what other factions send when they are asked: a load of goods in XML, and in C# your own things that can be stuck, work that a
 visitor does, or a way to get there. It is part of D'thorga Framework (also spelt dthorga). Players start at
 [the player guide](../player-guide/help-from-other-factions.md); the design and its reasons are in
-[the record](../development/faction-dispatches.md). **Not yet tested in game.**
+[the record](../development/faction-dispatches.md).
 
 ## Read this first (gotchas)
 

@@ -1,6 +1,6 @@
 # Electric vehicles: design (8 Nov 2026)
 
-A design record, built the same day in D'thorga Framework 0.20.0 and D'thorga Vehicles 0.9.0 (Drafts). **Not yet tested in game.**
+A design record, built the same day in D'thorga Framework 0.20.0 and D'thorga Vehicles 0.9.0 (Drafts).
 
 ## Read this first
 
@@ -30,7 +30,7 @@ No coolant, oil, gearbox or fuel-in-the-cold. **The night heater is their own si
 
 ## The night heater (Framework 0.104.0)
 
-**The owner asked for it on 12 Nov 2026** (idea I5). **Not yet tested in game.**
+**The owner asked for it on 12 Nov 2026** (idea I5).
 
 | Behaviour | Lets the player | Stops them | Changes how they play |
 | --- | --- | --- | --- |

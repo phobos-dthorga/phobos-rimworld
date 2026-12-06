@@ -1,6 +1,6 @@
 # The vehicle tabs: Dashboard and Systems (8 Nov 2026)
 
-A design record, built the same day in D'thorga Framework 0.17.0 (Draft). **Not yet tested in game.** The owner asked for "our
+A design record, built the same day in D'thorga Framework 0.17.0 (Draft). The owner asked for "our
 own, unique, vehicle statistics" in a tab of their own beside Vehicle Framework's Customize, Cargo, Pawns and Health, "with all
 kinds of statistics, graphs, health-bars, other little displays", named it **Dashboard**, and kept a second tab, **Systems**, "for
 the more in-depth stuff" (8 Nov 2026).
@@ -72,7 +72,7 @@ onWorld)`, so the two cannot drift apart. With several vehicles a list down the 
 or a stage refuses or damages, amber when any stage is notable, green; its waiting line in the tooltip); the choice is per world
 object and cleared when the tab closes. Off the map nothing is lit up on the vehicle, and a gauge click opens the world's Systems tab
 through the core's `PhobosTabs.OpenWorldTab`. A town, outpost or camp the player has entered is a map, so its vehicles have the map
-tabs; a waypoint belongs to its caravan. Not yet tested in game.
+tabs; a waypoint belongs to its caravan.
 
 ## A third tab: Health (8 Nov 2026)
 
@@ -81,7 +81,7 @@ research, direction and the tab's design are in [the vehicle health record](arch
 the `Draw(comp, rect, onWorld)` pattern of the two tabs here. Built in Framework 0.26.0: VF's stat rows are drawn by us from VF's
 figures (its `DrawVehicleStat` takes a Unity `Rect`, which a 1.7 build cannot pass to the 1.6 assembly); the row model is cached
 per vehicle and rebuilt only when the comp's `HealthViewVersion` moves; a system's stages sit under the parts of its first role
-(agent choice, so a condition has one home as a pawn's does). Not yet tested in game.
+(agent choice, so a condition has one home as a pawn's does).
 
 ## The Health tab's parts, folded (Framework 0.114.0, 16 Nov 2026)
 
@@ -109,7 +109,6 @@ uniqueness", the owner picked **groups with pips** over the game's own hurt-part
   The owner chose "Vehicle health"; the game draws inspect tabs 72 px wide (`InspectPaneUtility.DoTabs`), so the agent shortened it.
 - A stage may carry `labelEngineOff`, said without its figure on the inspect line while the engine is off: the aircraft's control
   boost reads "ready" when parked (owner, 16 Nov 2026).
-- Not yet tested in game.
 
 ## Who chose what
 

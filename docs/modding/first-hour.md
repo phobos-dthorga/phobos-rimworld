@@ -2,7 +2,7 @@
 
 From nothing to a working vehicle change in your own mod, built on D'thorga Framework (also spelt dthorga) and Vehicle Framework, for
 RimWorld 1.7. It follows the example mod, [`examples/DthorgaExampleMod`](../../examples/DthorgaExampleMod/README.md): copy it, rename
-it, load it, and see it work. Everything here is XML; no C# is needed. **The example is not yet tested in game.**
+it, load it, and see it work. Everything here is XML; no C# is needed.
 
 ## Read this first (gotchas)
 

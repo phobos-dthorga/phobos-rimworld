@@ -1,13 +1,13 @@
 # The vehicle standard: what every kind of vehicle shows on Systems, Fittings and Health (27 Nov 2026)
 
 **Status (27 Nov 2026):** the standard, and its first batch. **Batch 1 is built** (VS1 to VS3, radios everywhere): Radio Framework
-0.49.0 and D'thorga Framework 0.356.0 ([as built](#built-batch-1-27-nov-2026)); not yet tested in game (rows 710 and 711). **Batch 2 is
+0.49.0 and D'thorga Framework 0.356.0 ([as built](#built-batch-1-27-nov-2026)). **Batch 2 is
 built** (the audit, and the gaps it found): D'thorga Framework 0.359.0, D'thorga Vehicles 0.130.2 and Radio Framework 0.52.0 ([as
-built](#built-batch-2-27-nov-2026)); not yet tested in game (row 723). **Batch 3 is built** (each aircraft engine's own fuel and oil):
-D'thorga Framework 0.360.0 ([as built](#built-batch-3-27-nov-2026)); not yet tested in game (row 724). **Batch 4 is built** (lights,
+built](#built-batch-2-27-nov-2026)). **Batch 3 is built** (each aircraft engine's own fuel and oil):
+D'thorga Framework 0.360.0 ([as built](#built-batch-3-27-nov-2026)). **Batch 4 is built** (lights,
 searchlights, night landings and galleys): D'thorga Framework 0.366.0 and D'thorga Vehicles 0.132.0 ([as
-built](#built-batch-4-28-nov-2026)); not yet tested in game (rows 743 to 745). **Batch 5 is built** (what does not belong): D'thorga
-Framework 0.368.0 ([as built](#built-batch-5-28-nov-2026)); not yet tested in game (row 747). **Batch 6 is built** (the land bays, VS13 to
+built](#built-batch-4-28-nov-2026)). **Batch 5 is built** (what does not belong): D'thorga
+Framework 0.368.0 ([as built](#built-batch-5-28-nov-2026)). **Batch 6 is built** (the land bays, VS13 to
 VS15, and a partly bound audit): D'thorga Framework 0.375.0 and D'thorga Vehicles 0.133.0 ([as built](#built-batch-6-28-nov-2026)); not yet
 tested in game (row 770). **VS16, the systems schematic page**, was added with the pages themselves in D'thorga Framework 0.382.0 ([as
 built](#built-vs16-the-systems-schematic-28-nov-2026)). Every batch is built; VS8 and VS12 wait for a behaviour. The owner answered twenty-four cards ([below](#questions-for-the-owner)).
@@ -100,7 +100,7 @@ where it changes an outcome** (the vehicles' rule: every node moves a figure tha
 
 ## Built: batch 1 (27 Nov 2026)
 
-On the owner's cards of the same day. **Not yet tested in game**: rows 710 and 711 of the [test pass](in-game-test-pass.md).
+On the owner's cards of the same day. of the [test pass](in-game-test-pass.md).
 
 | Line | As built |
 | --- | --- |
@@ -121,7 +121,7 @@ aircraft to hold over a place on the world map, as flights there only go from A 
 
 ## Built: batch 2 (27 Nov 2026)
 
-The owner's word the same day ("Start batch 2 of the standard"). **Not yet tested in game**: row 723 of the [test
+The owner's word the same day ("Start batch 2 of the standard"). of the [test
 pass](in-game-test-pass.md). What it added, and what its first run found against the owner's report of 27 Nov 2026 (11:39 UTC; 95
 vehicles: land 58, fixed-wing 10, rotor 10, trailer 13, boat 2, submarine 2):
 
@@ -139,7 +139,7 @@ reads only the two files' shapes.
 ## Built: batch 3 (27 Nov 2026)
 
 The owner's word the same day ("Absolutely start batch 3 of the standard"), and three cards (5 to 7, [below](#questions-for-the-owner)).
-**Not yet tested in game**: row 724 of the [test pass](in-game-test-pass.md). The land fuel and lubrication systems could not simply be
+of the [test pass](in-game-test-pass.md). The land fuel and lubrication systems could not simply be
 given to aircraft: a system's figure is one for the whole vehicle, and its stages act on the whole vehicle or a random part of a role,
 so one dead pump would have reached every engine. So the per-engine part is code, built like the side tanks (which already stop one
 engine at a time), and the systems show the worst engine.
@@ -232,7 +232,7 @@ needs its own place to drop the entries.
 ## Built: batch 6 (28 Nov 2026)
 
 The owner's report that the Busbar offered "QUITE A FEW" fewer fittings than it should, and four cards (18 to 21, [below](#questions-for-the-owner)).
-**Not yet tested in game.** The land lines had never been written down: every land vehicle took the bays from the land base, so the audit
+The land lines had never been written down: every land vehicle took the bays from the land base, so the audit
 had nothing to check them against, and a loadout that writes its own parts (`Inherit="False"`, or no parent) lost them unseen.
 
 | Piece | As built |
@@ -274,7 +274,7 @@ vehicles only. **Cost:** one lookup per design at start-up.
 The owner asked how the HEMTT and the L-ATVs were classed (28 Nov 2026). The test reads guns on a design as built; the L-ATV, the MaxxPro and
 the Humvee get theirs only from upgrades, so they counted as civilian everywhere: the civilian bays, the factory radio (batch 1) and the EMP
 rating (since Framework 0.109.0). The owner's answer was a class of its own, "civilian by design, but military through upgrades", for them and
-designs like them, shown on the vehicle (cards 16 and 17). **Built in D'thorga Framework 0.369.0; not yet tested in game: row 748.**
+designs like them, shown on the vehicle (cards 16 and 17). **Built in D'thorga Framework 0.369.0.**
 
 | Class | Worked out from | What it does today |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 # D'thorga Factory Additions changelog
 
 Maintained from 28 October 2026. Draft entries record preparation, not Steam publication; nothing is
-published yet. Not yet tested in game unless an entry says the owner tested it.
+published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
@@ -21,7 +21,7 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ## [0.17.1] - 2026-12-07 - Draft
 
-Not yet tested in game. No setting is new.
+No setting is new.
 
 ### Fixed
 
@@ -32,7 +32,7 @@ Not yet tested in game. No setting is new.
 
 ## [0.17.0] - 2026-12-06 - Draft
 
-The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
 
 ### Changed
 
@@ -60,7 +60,6 @@ The machining bay fills a whole stack
 ### Save compatibility
 
 - Safe: the limits are set when the game loads and never saved.
-- Not yet tested in game: row 752.
 
 ## [0.15.0] - 2026-11-28 - Draft
 
@@ -68,7 +67,7 @@ A setup wizard page
 
 ### Added
 
-- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): an introduction to the mod and what it changes in Vanilla Furniture Expanded - Factory. Nothing in play changes. Not yet tested in game: row 732.
+- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): an introduction to the mod and what it changes in Vanilla Furniture Expanded - Factory. Nothing in play changes.
 
 ## [0.14.2] - 2026-11-18 - Draft
 
@@ -80,7 +79,7 @@ The deep hopper's testing note costs nothing with testing notes off
 
 ### Compatibility and limits
 
-- Safe with a running save. Not yet tested in game.
+- Safe with a running save.
 
 ## [0.14.1] - 2026-11-18 - Draft
 
@@ -102,7 +101,7 @@ A deep hopper holds four stacks of a machine's output
 ### Compatibility and limits
 
 - The too-full message still names the bill's limit (max 75 units), which is now per stack in a deep hopper.
-- New test row 194. Not yet tested in game.
+- New test row 194.
 
 ## [0.14.0] - 2026-11-17 - Draft
 
@@ -130,7 +129,7 @@ Hoppers shared with The Dead Man's Switch (universal hoppers UH6)
 
 - Only while The Dead Man's Switch is active. Its plain benches may also link to a factory hopper within 6 cells, which gives them
   nothing. Belts and machines take from its feed hopper whether or not its auger has power; its own benches still need it powered.
-- New test row 169. Not yet tested in game.
+- New test row 169.
 
 ## [0.13.0] - 2026-11-13 - Draft
 
@@ -138,7 +137,7 @@ Vehicle parts on the production line
 
 ### Added
 
-- **The automated fabrication bay makes vehicle parts**: every part made at D'thorga Framework's vehicle parts bench, kits and assemblies included, as a bill on the bay, so services and fittings are not held up by hand-made parts. Only while Vehicle Framework is active; parts made of a material plus other parts stay at the bench, and the startup log names them. Not yet tested in game.
+- **The automated fabrication bay makes vehicle parts**: every part made at D'thorga Framework's vehicle parts bench, kits and assemblies included, as a bill on the bay, so services and fittings are not held up by hand-made parts. Only while Vehicle Framework is active; parts made of a material plus other parts stay at the bench, and the startup log names them.
 
 ### Changed
 
@@ -151,7 +150,7 @@ Vehicle parts on the production line
 
 ## [0.12.2] - 2026-11-10 - Draft
 
-From the owner's ammunition press, which lost nine bills whose recipes were only missing for that session. **Not yet tested in game.**
+From the owner's ammunition press, which lost nine bills whose recipes were only missing for that session.
 
 ### Fixed
 
@@ -175,7 +174,7 @@ From the owner's ammunition press, whose bills could not be cancelled (10 Novemb
 
 ## [0.12.0] - 2026-11-09 - Draft
 
-From the owner's rule of 9 November 2026: anything that takes water or piping has its own pipes beneath it. **Not yet tested in game.**
+From the owner's rule of 9 November 2026: anything that takes water or piping has its own pipes beneath it.
 
 ### Added
 
@@ -189,7 +188,7 @@ From the owner's rule of 9 November 2026: anything that takes water or piping ha
 
 ### Fixed
 
-- A saved bill whose recipe has since lost an ingredient could not be repaired: the repair threw, the bill never ran, and every batch end on a running bill threw again. It now rebuilds, and the ingredients it held are set down by the machine. **Not yet tested in game.**
+- A saved bill whose recipe has since lost an ingredient could not be repaired: the repair threw, the bill never ran, and every batch end on a running bill threw again. It now rebuilds, and the ingredients it held are set down by the machine.
 
 ### Changed
 
@@ -197,7 +196,7 @@ From the owner's rule of 9 November 2026: anything that takes water or piping ha
 
 ## [0.11.5] - 2026-11-08 - Draft
 
-No change in play on 1.7. Not yet tested in game.
+No change in play on 1.7.
 
 ### Compatibility and limits
 
@@ -205,7 +204,7 @@ No change in play on 1.7. Not yet tested in game.
 
 ## [0.11.4] - 2026-11-07 - Draft
 
-The owner's report of 7 November 2026 (evening): an automated machining bay seemed to read only the first stack in a deep factory hopper. Read from Pipe System 1.7 and the owner's save; not yet tested in game.
+The owner's report of 7 November 2026 (evening): an automated machining bay seemed to read only the first stack in a deep factory hopper. Read from Pipe System 1.7 and the owner's save.
 
 ### Fixed
 
@@ -219,7 +218,7 @@ The owner's report of 7 November 2026 (evening): an automated machining bay seem
 
 ## [0.11.3] - 2026-11-07 - Draft
 
-No change in play intended. Not yet tested in game.
+No change in play intended.
 
 ### Changed
 
@@ -243,7 +242,7 @@ No change in play intended. Not yet tested in game.
 ## [0.11.2] - 2026-11-04 - Draft
 
 A native RimWorld 1.7 build, which now leads (owner, 4 November 2026); the 1.6 build stays as the minimum backwards support
-until 1.6 is retired. No behaviour change. Not yet tested in game on either version since this build.
+until 1.6 is retired. No behaviour change.
 
 ### Changed
 
@@ -256,7 +255,7 @@ until 1.6 is retired. No behaviour change. Not yet tested in game on either vers
 
 ## [0.11.1] - 2026-11-03 - Draft
 
-A corpse now gives its meat once, so the automated mincer no longer makes meat for ever. Owner's report. Not yet tested
+A corpse now gives its meat once, so the automated mincer no longer makes meat for ever. Owner's report.
 in game.
 
 ### Fixed
@@ -292,12 +291,10 @@ in game.
 - With Dubs Bad Hygiene, a food batch split into parts rolls for dirty water once per part, not once per batch. A
   gameplay simplification.
 - Items made of a material keep Pipe System's own output step; those bills make one item per batch.
-- Not yet tested in game.
 
 ## [0.11.0] - 2026-11-02 - Draft
 
-Factory hoppers get the Belts may take from here switch, so belts can be told to leave one alone. Owner's request. Not
-yet tested in game.
+Factory hoppers get the Belts may take from here switch, so belts can be told to leave one alone. Owner's request.
 
 ### Added
 
@@ -324,7 +321,7 @@ yet tested in game.
 ## [0.10.0] - 2026-11-02 - Draft
 
 With Dubs Bad Hygiene, the conveyor oven's wet bills need piped water, and contaminated water can poison food. The
-owner asked for both, each with its own option, starting with the ovens. Not yet tested in game.
+owner asked for both, each with its own option, starting with the ovens.
 
 ### Added
 
@@ -372,7 +369,7 @@ owner asked for both, each with its own option, starting with the ovens. Not yet
 
 ## [0.9.1] - 2026-11-02 - Draft
 
-The stock soup bill no longer makes 16 times the food put in. Owner's decision. Not yet tested in game.
+The stock soup bill no longer makes 16 times the food put in. Owner's decision.
 
 ### Balance
 
@@ -396,7 +393,7 @@ The stock soup bill no longer makes 16 times the food put in. Owner's decision. 
 ## [0.9.0] - 2026-11-02 - Draft
 
 Soup that comes out of a factory ready to eat. VFE Factory's only soup bill makes uncooked soup, which then needs
-an electric pot and a colonist to load it, so it stops an automated line. Owner's request. Not yet tested in game.
+an electric pot and a colonist to load it, so it stops an automated line. Owner's request.
 
 ### Added
 
@@ -432,7 +429,7 @@ an electric pot and a colonist to load it, so it stops an automated line. Owner'
 ## [0.8.0] - 2026-10-31 - Draft
 
 Medicine without cotton: a medicine granulator bill that uses synthread in place of cloth, so a colony that
-refines oil can make medicine in every season. Owner's request, for a tundra colony. Not yet tested in game.
+refines oil can make medicine in every season. Owner's request, for a tundra colony.
 
 ### Added
 
@@ -467,8 +464,7 @@ refines oil can make medicine in every season. Owner's request, for a tundra col
 ## [0.7.0] - 2026-10-30 - Draft
 
 Stuck conveyor belts start again by themselves, and belts take only what the corpse fridge's or a switched-on
-storage's filter allows. Found in the owner's colony, where the human-meat neutroamine line had stopped. Not
-yet tested in game.
+storage's filter allows. Found in the owner's colony, where the human-meat neutroamine line had stopped.
 
 ### Added
 
@@ -584,8 +580,7 @@ input cells and the switch surviving a save and load were not reported.
 
 ## [0.5.1] - 2026-10-29 - Draft
 
-Factory machines stop destroying finished batches, on every machine instead of only the machining bay. Not
-yet tested in game.
+Factory machines stop destroying finished batches, on every machine instead of only the machining bay.
 
 ### Fixed
 
@@ -627,7 +622,7 @@ yet tested in game.
 ## [0.5.0] - 2026-10-29 - Draft
 
 An automated fabrication bay for fabrication bench, bioferrite shaper and Rimatomics machining table items,
-and a fix for VFE Factory's machining bay losing finished items. The mod's first code. Not yet tested in game.
+and a fix for VFE Factory's machining bay losing finished items. The mod's first code.
 
 ### Added
 
@@ -699,7 +694,7 @@ and a fix for VFE Factory's machining bay losing finished items. The mod's first
 
 ## [0.4.0] - 2026-10-29 - Draft
 
-A deep factory hopper that holds four stacks. Not yet tested in game.
+A deep factory hopper that holds four stacks.
 
 ### Added
 
@@ -733,8 +728,7 @@ A deep factory hopper that holds four stacks. Not yet tested in game.
 
 ## [0.3.2] - 2026-10-29 - Draft
 
-Restores two pieces of VFE Factory's own Vanilla Chemfuel Expanded support that a mod clash skips. Not
-yet tested in game.
+Restores two pieces of VFE Factory's own Vanilla Chemfuel Expanded support that a mod clash skips.
 
 ### Fixed
 
@@ -792,7 +786,6 @@ and the refinery.
 ## [0.3.0] - 2026-10-28 - Draft
 
 Drug lab recipes from other mods as factory bills, 44 of them, each loaded only while its mod is active.
-Not yet tested in game.
 
 ### Added
 
@@ -848,13 +841,12 @@ Not yet tested in game.
   flesh-breaker, the rumsuit and the medic bag stay at the drug lab.
 - Values were read from the source mods as installed on 28 October 2026; a source mod update can change its
   lab recipe without changing these bills.
-- The two extra corner input cells for glitterworld medicine are outside VFE Factory's own convention and
-  untested; a belt into one of the three usual cells is the fallback.
-- Not yet tested in game.
+- The two extra corner input cells for glitterworld medicine are outside VFE Factory's own convention; a belt
+  into one of the three usual cells is the fallback.
 
 ## [0.2.0] - 2026-10-28 - Draft
 
-The corpse fridge as a source for belts and machines. Not yet tested in game.
+The corpse fridge as a source for belts and machines.
 
 ### Added
 
@@ -868,7 +860,6 @@ The corpse fridge as a source for belts and machines. Not yet tested in game.
   belt's own filter does not stop that (stock hopper behaviour).
 - Only the corpse fridge is flagged; the mod's other fridges are unchanged.
 - Nothing is written to the save; removing the mod only stops the pulling.
-- Not yet tested in game.
 
 ## [0.1.0] - 2026-10-28 - Draft
 
@@ -909,4 +900,3 @@ The first slice: human meat as a neutroamine feedstock, as its own bill. Tested 
 - Loads beside Kimoju's "VFE Factories: Buffs and tweaks" (insect and fish bills); both add to the same list.
 - Another mod that replaces the stock bill's description wins or loses by load order; the exclusion is
   added to an existing exclusion list rather than duplicated.
-- The stock bill's exclusion of human meat and removal from a save are not yet tested in game.

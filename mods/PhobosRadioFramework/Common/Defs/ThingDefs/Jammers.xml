@@ -10,7 +10,7 @@
     Every figure is authored [A], sized against the vehicles' jammers (the Busbar's mast: 400 W across every band; the aircraft pod: 150 W over
     30 to 512 MHz). Jamming is noise, spread over the bands a jammer covers: the barrage spreads its watts over about 227.5 MHz, so the light
     band jammer's 150 W in the 2 m band alone (4 MHz) is denser than the heavy barrage's 2,000 W everywhere. A jammer drowns the colony's own
-    radios in what it covers (noise is noise). Each starts on standby, heats while it sends, and rests when hot. Not yet tested in game (test row
+    radios in what it covers (noise is noise). Each starts on standby, heats while it sends, and rests when hot. (test row
     1977).
   -->
 

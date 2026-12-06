@@ -3,7 +3,7 @@
 **Status (30 Nov 2026):** MN1 is built (the noise report, `python scripts/machine-noise.py`, [as built](#mn1-as-built-the-noise-report)),
 and MN2, MN6, MN7 and MN8 in Radio Framework 0.115.0 (the four layers in the game, merged sources, the inspect line and the setting,
 [as built](#mn2-mn6-mn7-and-mn8-as-built-radio-01150)), and MN4 and MN5 in 0.117.0 (the blanker cuts clicks alone, noise by band, world
-links hear the colony, [as built](#mn4-and-mn5-as-built-radio-01170)); not yet tested in game (rows 902 and 911). **The levels were checked
+links hear the colony, [as built](#mn4-and-mn5-as-built-radio-01170)). **The levels were checked
 against real limits on 3 Dec 2026 and were too loud** ([the check](#the-levels-against-real-limits-checked-3-dec-2026)), and were set afresh the
 same day in 0.158.0, with MN11, MN12 and the model's faults ([as built](#the-noise-worked-out-afresh-as-built-radio-01580); rows 1064 and 1065,
 not yet tested). MN3, MN9 and MN10 are not built. The owner asked for this record the same day, and answered its
@@ -387,7 +387,7 @@ Sources: [Raveon's attenuation table](https://www.raveon.com/data_radio_info/tab
 **[A] Worth building for a distant antenna site, and little use at home**: the owner's runs are 3 to 25 cells, where a better cable saves 1 to 3 dB. At 100 m on 70 cm it saves about 11 dB.
 `FeedlineService` already adds loss up by each cable's own figure, so grades are mostly Defs and art, plus the pipe net's list of cables.
 
-**Built the same day in Radio 0.157.0** (the owner: "Make the coax grades too"), not yet tested in game: low-loss (LMR-400's 4.8 dB at 146 MHz), half-inch hardline (2.65) and heavy
+**Built the same day in Radio 0.157.0** (the owner: "Make the coax grades too"): low-loss (LMR-400's 4.8 dB at 146 MHz), half-inch hardline (2.65) and heavy
 hardline (1.45), laid straight over older coax. LMR-600 was left out, as it sits between two others. Agent defaults, for the owner to revise: 4, 6 and 10 steel a cell; the hardlines
 behind the two linear amplifier projects instead of a project of their own; the old cable refunded in full, as the game does for its power conduits; the cables' colours, and the
 icons, which are our coax icon recoloured.
@@ -396,7 +396,7 @@ icons, which are our coax icon recoloured.
 
 The owner, 3 Dec 2026: "You are welcome to do the noise changes as well", for what was to be their own session: "We need to enhance the already present spurious emissions, noise
 interfence, etc. system that's in place whether it's by improving the core simulation code itself, adding more equipment to the schema, or something else entirely!" Every figure
-and choice below is the agent's [A], for the owner to revise. Not yet tested in game (rows 1064 and 1065).
+and choice below is the agent's [A], for the owner to revise.
 
 ### What it does to the owner's colony
 

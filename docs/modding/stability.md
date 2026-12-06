@@ -16,7 +16,7 @@ long obsolete names stay.
   so your files still load; the guides mark it and say what to use instead.
 - **Obsolete C# members are kept, not removed.** They are marked `[Obsolete]` with the member to use instead, so your build warns
   you rather than breaks.
-- **Nothing here is tested in game** by another author's mod. The guides and the example are not yet tested in game.
+- **No other author's mod has used these yet**, so a name here may still change before the first public release.
 
 ## Names that are stable, and why
 
@@ -64,8 +64,8 @@ Each guide says so in its own words:
 | Guide | Its warning |
 | --- | --- |
 | [D'thorga Framework for modders](../framework-modding.md) | "Names may still change before the first public release; this page will say so when they do." |
-| [Vehicle systems for modders](../vehicle-systems-modding.md) | "**Not yet tested in game**: the schema may change before the first public release, and this page will say so when it does." |
-| [Vehicle features for modders](../vehicle-features-modding.md) | "**Not yet tested in game** as another modder's vehicle would use it, and names may still change before the first public release." |
+| [Vehicle systems for modders](../vehicle-systems-modding.md) | "The schema may change before the first public release, and this page will say so when it does." |
+| [Vehicle features for modders](../vehicle-features-modding.md) | "Names may still change before the first public release." |
 
 In practice that means:
 

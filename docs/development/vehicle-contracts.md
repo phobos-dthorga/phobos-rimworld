@@ -31,7 +31,7 @@ Rows EM45 and EM9 of [emergent play](vehicle-emergent-play.md#h-work-on-the-road
 
 ## A delivery in parts, and goodwill with no room (3 Dec 2026)
 
-**Built in Framework 0.415.0 and Radio Framework 0.166.0 (row 1098); not yet tested in game.** The owner asked which other windows offered
+**Built in Framework 0.415.0 and Radio Framework 0.166.0 (row 1098).** The owner asked which other windows offered
 only all or nothing, and chose both of these [O] ([the whole look](radio-help-and-favours.md#the-other-letters-and-windows-3-dec-2026)).
 
 - **Any part of a delivery may be handed over**, in whole units [A], by any caravan, until the time runs out. The quest pays only for the

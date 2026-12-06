@@ -8,7 +8,6 @@ berths, camp gear, the kitchen, water, lights and life aboard. It applies to **e
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **A vehicle cannot drive off while its camp is set up, or while anyone is in its deck tent.** Pack up first.
 - **Driving through the night is off by default** (D'thorga Framework's vehicle systems settings, page Cabs, camps and caravans). **Put two drivers in every
   vehicle** if you turn it on: one vehicle with nobody to take over stops the whole caravan for the night.

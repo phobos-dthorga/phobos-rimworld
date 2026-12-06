@@ -6,7 +6,7 @@
     to sit with the radio and to hotbox (recreation choices the game weighs with its own), to warm up when the weather hurts them and to nap
     when they have no bed (only when the game found no safe room or bed), and to eat and drink from its stores (only when the game found
     nothing on the map). A visit's longest, the recreation chances and the nap memory are authored, agent defaults for the owner to revise.
-    Another mod adds a reason with a PhobosVehicleVisitDef, its job and a VisitWorker of its own. Not yet tested in game.
+    Another mod adds a reason with a PhobosVehicleVisitDef, its job and a VisitWorker of its own.
   -->
 
   <Phobos.VehicleSystems.PhobosVehicleVisitDef>

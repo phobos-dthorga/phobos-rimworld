@@ -3,7 +3,7 @@
 **Status (19 Nov 2026):** 30 faults and 33 smaller points found by reading, none observed in game. Fixed: A1, A3 and A4 (Framework
 0.162.0, the armour session); the Osprey's own, D1 to D5, D7, T1, T2, T4, T6, U1, L1, L2, W1 to W3, W5 and W7 (Framework 0.163.0 with
 Vehicles 0.82.0, [as fixed](#as-fixed-framework-01630-and-vehicles-0820)). The flight session's: F1 to F11, H1 to H3 and H5, R1 to R4, S1 (as F10), D6, T3 and the flight's smaller W1, W5, W6 and W8 (Framework 0.164.0 with Vehicles 0.83.0, [as fixed](#as-fixed-framework-01640-and-vehicles-0830)); and, at the owner's word ("Fix all now"), the flight's W2 to W4, W7, W9 to W12, H4 and S2 (Framework 0.166.0, [as fixed](#as-fixed-framework-01660-the-flights-last-ten)). Left
-once open for the owner, chosen on 19 Nov 2026: A2 with W6 and W8 fixed in Framework 0.167.0 with Vehicles 0.84.0; U2 was no fault. Not yet tested in game.
+once open for the owner, chosen on 19 Nov 2026: A2 with W6 and W8 fixed in Framework 0.167.0 with Vehicles 0.84.0; U2 was no fault.
 
 The Osprey's design asks for "a fault-read by a separate reader before the install" as part of its first batch
 ([the V-22 Osprey](vehicle-osprey.md#the-first-batch)); the owner gave the go on 19 November 2026. Four independent reads, one per
@@ -134,7 +134,7 @@ did not.
 
 ## As fixed (Framework 0.163.0 and Vehicles 0.82.0)
 
-The Osprey's own rows, by the session that commissioned the reads; not yet tested in game.
+The Osprey's own rows, by the session that commissioned the reads.
 
 - **D1:** the Def has an empty `Vehicles.CompProperties_VehicleTurrets`, as every vehicle whose tree adds a gun carries.
 - **D2:** the bill carries the `Turbine` tag.
@@ -165,7 +165,7 @@ Vehicle Framework's installed build never draws a node's upgrade list, so the ar
 
 ## As fixed (Framework 0.164.0 and Vehicles 0.83.0)
 
-The flight session's rows, by the session that wrote the flight; not yet tested in game. "The flight's W" means the smaller points in the
+The flight session's rows, by the session that wrote the flight. "The flight's W" means the smaller points in the
 F section, not the Osprey's own W rows.
 
 - **F1:** the in-air loading guard lets a `Pawn` or a `Corpse` through: Vehicle Framework's death-move into the cargo now holds the body.
@@ -204,7 +204,7 @@ F section, not the Osprey's own W rows.
 
 ## As fixed (Framework 0.166.0): the flight's last ten
 
-At the owner's word ("Fix all now", 19 Nov 2026, on the question card of the leftovers); not yet tested in game.
+At the owner's word ("Fix all now", 19 Nov 2026, on the question card of the leftovers).
 
 - **W2:** a prefix on `FireUtility.TryAttachFire` that skips it for an aircraft of ours in the air, as VTOL Vehicle's and the Harrier's
   frameworks do for theirs: ground fire does not catch it. Burning in the air from hits is not modelled.

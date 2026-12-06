@@ -8,7 +8,7 @@ counterparts have. Looking after any vehicle starts at [vehicle systems](vehicle
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#working-vehicles) lists for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#working-vehicles), for this chapter.
 - **Needs Vehicle Framework and D'thorga Framework**, loaded before it. RimWorld 1.7 only.
 - **Each vehicle has its own research on the D'thorga tab**, after **vehicle parts** (the trailers after **towing and trailers**).
   Build it from the Architect's **motor pool** tab, **from parts**: make the engine assembly, transmission and kits at the **vehicle

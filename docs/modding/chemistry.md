@@ -1,7 +1,7 @@
 # D'thorga Chemistry for modders
 
 How your own mod can add substances, reactions and whole machines that are worked out by real chemistry. Players start at [the mod's
-README](../../mods/PhobosChemistry/README.md) and [the player guide](../player-guide/chemistry.md). **Not yet tested in game.**
+README](../../mods/PhobosChemistry/README.md) and [the player guide](../player-guide/chemistry.md).
 
 **All of the code is in D'thorga Framework**, and D'thorga Chemistry is data. A mod of yours needs only the Framework to make a machine of its own kind, and Chemistry as well to
 use its substances or join its pipes. Every field of every class is on the reference site's [XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page.
@@ -169,4 +169,4 @@ In a folder that loads only with Dubs Bad Hygiene, as `mods/PhobosChemistry/Mods
 ## Checks done
 
 What each version was checked by is in [the changelog](../../mods/PhobosChemistry/CHANGELOG.md), and how the sums work, with their sources, in
-[building systems](../development/building-systems.md). **Nothing is tested in game yet.**
+[building systems](../development/building-systems.md).

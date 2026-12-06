@@ -6,7 +6,7 @@ road](vehicles-on-the-road.md).
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#vehicles-on-the-road) lists for vehicles on the road.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#vehicles-on-the-road), for vehicles on the road.
 - **A caravan moves as its slowest vehicle**, and its explanation names it. One that will not move stops the caravan; its inspect text
   says why.
 - **Refuel from cargo starts off for every vehicle**, so fuel you carry to sell is safe. Switch it on for the fuel you mean to burn.

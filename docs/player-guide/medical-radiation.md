@@ -8,7 +8,7 @@ that keep people alive.** Part of D'thorga Medical; on by default (**Radiation s
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#medical) lists for Medical.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#medical), for Medical.
 - **Getting people out quickly matters more than anything**: a dose spread over days does far less than the same dose at once.
 - **The well spell is the time to get them into a hospital bed.** Care raises the dose someone survives only while they are ill.
 - **Suits and masks do not stop radiation.** Walls, a roof, earth and distance do: stay indoors in fallout. A suit and mask keep fallout

@@ -3,7 +3,7 @@
   <!--
     Part conditions: slice 2 of the vehicle health design (docs/development/vehicle-health-design.md), Framework 0.29.0. A condition
     belongs to one Vehicle Framework part, as an injury belongs to a body part, and adds what the part's health cannot say: a holed
-    radiator goes on leaking after the shot. Each stage has the same effects a system's stage has. Not yet tested in game.
+    radiator goes on leaking after the shot. Each stage has the same effects a system's stage has.
 
     Labels, descriptions and stage names are agent-authored (8 Nov 2026), held for the owner's review. Every rate is authored for
     play, not measured:

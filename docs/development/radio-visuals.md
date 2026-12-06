@@ -1,14 +1,12 @@
 # Radio visuals: showing the link budget as pictures (23 Nov 2026)
 
 **Status (30 Nov 2026):** partly built. RV5 to RV8 and RV3 are built in Radio Framework 0.6.0
-([round two](#round-two-rv5-to-rv8-and-rv3-radio-060-24-nov-2026)); not yet tested in game: rows 468 to 472. RV1, the coverage
+([round two](#round-two-rv5-to-rv8-and-rv3-radio-060-24-nov-2026)). RV1, the coverage
 overlay, and the noise fade (F2) are built in Radio Framework 0.2.0
 ([as built](#as-built-radio-020-24-nov-2026)); RV2, the ray line, and RV4, the side view, in 0.3.0
-([as built](#as-built-radio-030-24-nov-2026)). Not yet tested in game: rows 456, 457, 459 and 460. Every other idea is unbuilt. The
+([as built](#as-built-radio-030-24-nov-2026)). Every other idea is unbuilt. The
 owner reopened the radio on seeing the mock-up ([below](#reopened-23-nov-2026)). The link window's lower half has a new look in Radio
-Framework 0.98.0 ([below](#the-link-windows-lower-half-30-nov-2026)), and the world map's link sheet in 0.99.0, not yet tested in
-game: rows 883 and 884. The station's Net tab has the same look in 0.143.0 ([below](#the-net-tabs-new-look-3-dec-2026)), not yet tested in
-game: row 1035; its Waterfall tab in 0.145.0 ([below](#the-waterfall-tabs-new-look-3-dec-2026)), row 1037; and the HF
+Framework 0.98.0 ([below](#the-link-windows-lower-half-30-nov-2026)), and the world map's link sheet in 0.99.0. The station's Net tab has the same look in 0.143.0 ([below](#the-net-tabs-new-look-3-dec-2026)); its Waterfall tab in 0.145.0 ([below](#the-waterfall-tabs-new-look-3-dec-2026)), row 1037; and the HF
 station's HF bands tab in 0.147.0 ([below](#the-hf-bands-tabs-new-look-3-dec-2026)), row 1038.
 
 The owner, 23 Nov 2026: "If I were to reopen the Radio mod for Rimworld, what are some strikingly visual ways I could show its
@@ -364,7 +362,7 @@ that fiction is gone.
 The owner, with a screenshot of a hand-held's link window, after the station Log tab's new look
 ([logbook record](radio-logbook-qsl-sstv-morse.md#the-log-tabs-new-look-30-nov-2026)): "The text and the lower-half needs similar
 treatment to the above". Built in Radio Framework 0.98.0, with D'thorga Framework 0.394.0 for two shared pieces (a set of toggles and
-a figure tile), not yet tested in game: row 883. Agent's choices throughout [A], in the look the owner approved for the Log tab.
+a figure tile). Agent's choices throughout [A], in the look the owner approved for the Log tab.
 
 - **The verdict**: a band in the outcome's colour with the Radio button's own signal bars and the outcome's word, the band, frequency
   and mode at its right (Plain: the band and mode only). Plain depth keeps its one-line reason under it when the link fails.
@@ -431,7 +429,7 @@ figures cut off at "Limited by:"; and margins such as -525.1 dB, which say less 
 ## The Waterfall tab's new look (3 Dec 2026)
 
 The owner, 3 Dec 2026, offered the two tabs left as they were: "Yes please, do the Waterfall and HF bands tabs next". Built in Radio
-Framework 0.145.0, not yet tested in game: row 1037. Agent's choices throughout [A]. It is RV3's picture still; what it shows is the net's
+Framework 0.145.0. Agent's choices throughout [A]. It is RV3's picture still; what it shows is the net's
 own figures, as before.
 
 - **The front panel**: callsign; who is talking, how many, or "listening"; the bands; the **noise the station hears** on an S-meter (the floor
@@ -453,7 +451,7 @@ own figures, as before.
 
 ## The HF bands tab's new look (3 Dec 2026)
 
-The second half of the same request. Built in Radio Framework 0.147.0, not yet tested in game: row 1038. Agent's choices throughout [A]. It was a
+The second half of the same request. Built in Radio Framework 0.147.0. Agent's choices throughout [A]. It was a
 table of percentages with a list of beacons under it.
 
 - **The front panel**: callsign; how many bands are open and which reaches farthest; the hour at the colony; sunspots as a meter; a FLARE lamp.

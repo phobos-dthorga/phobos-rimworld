@@ -5,7 +5,7 @@
        wheels add soft-ground grip (Phobos_SoftGroundGripBonus, Framework 0.197.0). The bigger fuel tank is the Framework's auxiliary fuel
        tank fitting (every fuelled land vehicle has its cradle), drawn as a saddle tank on the Thanes. Figures and costs authored [A]. Node
        keys are saved in the game: never rename or remove one. The liquid ballast has its own icon (the local model, the owner's pick of
-       23 Nov 2026; request farming-ballast-icon.json). Not yet tested in game. -->
+       23 Nov 2026; request farming-ballast-icon.json). -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_TractorT60_UpgradeTree</defName>
     <modExtensions>

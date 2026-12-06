@@ -1,6 +1,6 @@
 # Mail that answers back: replies with results, Sent, more kinds, and pictures of ties (7 Dec 2026)
 
-**Status (7 Dec 2026):** **slices 0 to 4 are built** (slice 4 without MA21 and MA22), on the owner's word, and **not yet tested in game**: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0), [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0), [promises and trust](#slice-3-as-built) (MA13 to MA15; Radio 0.268.0, Framework 0.507.0) and [towns that write truly](#slice-4-as-built) (MA17 to MA20; Radio 0.269.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026; the rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
+**Status (7 Dec 2026):** **slices 0 to 4 are built** (slice 4 without MA21 and MA22), on the owner's word: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0), [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0), [promises and trust](#slice-3-as-built) (MA13 to MA15; Radio 0.268.0, Framework 0.507.0) and [towns that write truly](#slice-4-as-built) (MA17 to MA20; Radio 0.269.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026; the rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
 
 **Where it came from:** the owner, on 7 Dec 2026, with five pictures of Mail and data in play [O]:
 
@@ -318,7 +318,7 @@ All [A], for the owner to revise; none is tested.
 
 ## Slice 0 as built
 
-Built 7 Dec 2026 (Radio 0.265.1, Framework 0.504.1; phobos-modkit 1.205.0). Not yet tested in game (row 2027). What differs from the rows above:
+Built 7 Dec 2026 (Radio 0.265.1, Framework 0.504.1; phobos-modkit 1.205.0). What differs from the rows above:
 
 - **MA1**: a neighbour reads "{TOWN} ({KIND_indefinite}, {KM} km {BEARING})". The article comes from the game's language worker through the kind's Def, not from code. A town with no known kind uses a twin text with distance alone.
 - **MA4's cause, found**: the game's `GrammarResolverSimple.Formatted` runs `GenText.CapitalizeSentences` over the whole resolved text, and that counts a colon as the end of a sentence [G]. Every colon in a resolved text of ours capitalises what follows. The losses line has no colon now; others are left, since what follows them is a name or a list.
@@ -329,7 +329,7 @@ Built 7 Dec 2026 (Radio 0.265.1, Framework 0.504.1; phobos-modkit 1.205.0). Not 
 
 ## Slice 1 as built
 
-Built 7 Dec 2026 (Radio 0.266.0, Framework 0.505.0). Not yet tested in game (row 2028). What differs from the rows above:
+Built 7 Dec 2026 (Radio 0.266.0, Framework 0.505.0). What differs from the rows above:
 
 - **A result** (`MailResult`) is a kind (`PhobosMailResultDef`: goodwill, favour, mood, opinion, silver, each with its line, mark and colour in XML), an amount, a count, days, who in words, the place while it stands, and when. It lives on the letter (`PhobosMessage.results`), with `newResults` for MA12's dot and `piece` for the number of the piece it answers. `PhobosMail.AddResult` adds one later.
 - **Where today's results became entries**: a town's thanks for a letter (the goodwill note is gone); the moods a letter between homes gives, at both ends, the answer carrying what the first letter did there (the "glad" note is gone); the goodwill and favour an answer to one of the world's letters brings, gathered around its worker's `Answered`, so no worker was changed; and silver paid with such an answer. **Not yet**: a doctor's advice, a counsellor's answer and a friend's letter keep their notes, and opinion has a kind but no writer.
@@ -341,7 +341,7 @@ Built 7 Dec 2026 (Radio 0.266.0, Framework 0.505.0). Not yet tested in game (row
 
 ## Slice 2 as built
 
-Built 7 Dec 2026 (Radio 0.267.0, Framework 0.506.0). Not yet tested in game (row 2029). What differs from the rows above:
+Built 7 Dec 2026 (Radio 0.267.0, Framework 0.506.0). What differs from the rows above:
 
 - **The sheet** (`Dialog_MailReplies`, Framework) is asked for its replies only when Answer is pressed, since each works out how long its answer would take. A letter with none opens the page to write on, as before; **Write a letter instead** is on the sheet.
 - **A reply** (`MailReply`) has its label, its words, its figures (size, time, cost), what may come of it as ranges (`MailMayBring`, written by `MailRangeRule`), and an optional promise line for slice 3. A kind's worker offers its own (`PhobosMailWorker.Replies`); another mod adds one with a `PhobosMailReplyDef`.
@@ -352,7 +352,7 @@ Built 7 Dec 2026 (Radio 0.267.0, Framework 0.506.0). Not yet tested in game (row
 
 ## Slice 3 as built
 
-Built 7 Dec 2026 (Radio 0.268.0, Framework 0.507.0). Not yet tested in game (row 2030). New setting: **Promises by mail can be broken** (Framework, Mail; on). What differs from the rows above:
+Built 7 Dec 2026 (Radio 0.268.0, Framework 0.507.0). New setting: **Promises by mail can be broken** (Framework, Mail; on). What differs from the rows above:
 
 - **Ties** (`MailTies`, Framework) are their own, not the Correspondences', which need a person at each end: a town and the colony, or two homes, with points, the last exchange's time and a little data. Four stages from `PhobosMail_TieStages` (known 4, familiar 10, trusted 20, close 35 points [A]); an answered exchange gives 1, a promise kept 2; a broken promise drops a stage; 60 days of silence fade a stage, worked out when read (`MailTieRule`, tested). A new stage is a message and a Trust result under the letter that did it.
 - **What a town's trust gives** (`TownPost`, Radio): answers a fifth sooner (`SatelliteMail.Send` and its estimate); news unasked every 15 days [A] from familiar, by the daily look at towns; from trusted, a raid warning when a raiding faction has a town within 30 tiles [A] of the trusted town (held for the warning only, as an ally's is, in the same TryFire chain, after an ally's and before word of mouth), and the mail-holder goodwill limit waived; from close, +3% on `Settlement.TradePriceImprovementOffsetForPlayer` [A]. The town's card says the stage and what it gives.
@@ -363,7 +363,7 @@ Built 7 Dec 2026 (Radio 0.268.0, Framework 0.507.0). Not yet tested in game (row
 
 ## Slice 4 as built
 
-Built 7 Dec 2026 (Radio 0.269.0). Not yet tested in game (row 2031). No setting is new. What differs from the rows above:
+Built 7 Dec 2026 (Radio 0.269.0). No setting is new. What differs from the rows above:
 
 - **MA17**: a town writes when it remembers something of the colony's years as it happens (`TownPast.Add`, so a storm, a set bought and new owners all come the same way), if any mail has passed between it and the colony, it is not at war with it and its people talk. The letter is a town's news (the same kind, so the news replies fit it too), with the event kept as data; it marks the event told. A town that only changed hands to a hostile faction does not write.
 - **MA18**: two replies, Talk them through the repair (`TownHappenings.TalkThrough`, the hour on the radio a call offers, with nobody pressing it from a call) and Send silver toward it (100 silver [A] from the home's stores, through `TownSavings.Given`, as a draft the town's traders honour: a simplification, since no silver travels). **Send a set** is not built: a set already goes by caravan or drop pod, as a gift.

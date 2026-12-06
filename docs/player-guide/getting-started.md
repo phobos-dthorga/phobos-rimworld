@@ -7,14 +7,14 @@ Install the mods, pick the settings that are hard to change later, and know how 
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#getting-started) lists for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#getting-started), for this chapter.
 - **RimWorld 1.7 only.** No mod here supports 1.6.
 - **Close RimWorld before installing or updating.** The install script refuses while the game runs, or while a File Explorer window
   is open inside an installed mod's folder, so a half-copied mod never loads.
 - **Back up your save first**, every time you add, remove or update a mod. Saves are in
   `%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves`, which most cloud sync tools skip.
 - **Update every D'thorga mod together.** They are built as a set: D'thorga Vehicles, for example, needs a recent D'thorga
-  Framework, and an older Framework beside a newer Vehicles is not tested.
+  Framework, and an older Framework beside a newer Vehicles is not supported.
 - **Finish or cancel any vehicle or depot bay under construction before you update.** What they are built from can change
   between versions; a frame keeps what was already delivered and then asks for the new list.
 - **The install script never edits your mod list.** Switch the mods on yourself in the game's Mods menu or in RimSort.
@@ -139,8 +139,7 @@ D'thorga Framework makes idle buildings use less power, and puts indoor lights o
 
 ## Radioisotope generators
 
-D'thorga Framework adds four generators with nothing that moves and nothing to fill (Architect, **D'thorga**; not yet tested in
-game). Something radioactive inside keeps itself hot, and a little of that heat becomes power, day and night.
+D'thorga Framework adds four generators with nothing that moves and nothing to fill (Architect, **D'thorga**). Something radioactive inside keeps itself hot, and a little of that heat becomes power, day and night.
 
 <!-- generated: table radioisotope-generators -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column, the After column. Write the rest by hand; in a filled cell, words after "; " are kept. -->

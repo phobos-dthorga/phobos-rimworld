@@ -1,6 +1,6 @@
 # Power and lift: rotor drives, thrust pods, many engines, diesel-electric (8 Nov 2026)
 
-A design record, built the same day in D'thorga Framework 0.12.0 and D'thorga Vehicles 0.3.0 (Drafts). **Not yet tested in game.**
+A design record, built the same day in D'thorga Framework 0.12.0 and D'thorga Vehicles 0.3.0 (Drafts).
 The owner asked which other vehicles could take "the two turboshaft-like thing or related while keeping things semi-realistic and
 somewhat adapted to their real-life counterparts", then approved every proposal and asked for the work in two or three parts
 (8 Nov 2026). This is part 1. Part 2 is real figures for the single-engine military vehicles, the L-ATV first; part 3 is a boiler

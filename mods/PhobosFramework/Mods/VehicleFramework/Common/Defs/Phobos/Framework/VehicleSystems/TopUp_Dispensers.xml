@@ -5,8 +5,7 @@
     haulers). Every aircraft whose loadout carries dispensers has their magazine (Phobos.VehicleSystems.CompPhobosDispensers); this names it,
     so colonists doing hauling work carry cartridges from storage straight into a parked aircraft's dispensers, as they top up machines. The
     magazine's own fill level is full, so every choice of the player's fill level fills it completely. A hauler walks once ten cartridges are
-    missing (the rules' magazineLeastLoad, authored: one batch from the parts bench). The names are our own comp's members. Not yet tested in
-    game.
+    missing (the rules' magazineLeastLoad, authored: one batch from the parts bench). The names are our own comp's members.
   -->
   <Phobos.Framework.TopUp.PhobosTopUpDef>
     <defName>PhobosTopUp_Dispensers</defName>

@@ -4,7 +4,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Type your own callsign** in the mod's settings (*Our station's callsign*), and every card is addressed to it.
 - **Cards you can hold come by the QSL bureau**, with the next friendly trader or visitors. Keep the logbook, and after three days with no visitors the bureau sends them by drop pod.
 - **The log keeps its last 200 entries.**

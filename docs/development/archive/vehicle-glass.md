@@ -4,7 +4,7 @@
 it, the open cab, re-glazing, other authors' vehicles and what the player sees (VG1 to VG4, VG7, VG10, VG11), with splinters, the
 driver's view and the canopy (VG5, VG6, VG13), in 0.238.0; the cracked-glass pictures in D'thorga Vehicles 0.106.0
 ([as built](#the-glass-part-as-built-23-nov-2026)). Open vehicles and a windscreen alone in 0.268.0. Still ideas: VG9, VG12, VG14;
-cab air waits for its own model. Not yet tested in game: rows 376, 377 and 445.
+cab air waits for its own model.
 
 The owner, 22 Nov 2026, while the [nuclear strike record](../nuclear-strike-effects.md) was being researched: "maybe we should make
 glass a component of our vehicles, and that could have its own, knock-on, effects!" And: "We could do so much work with glass

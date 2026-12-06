@@ -1,6 +1,6 @@
 # A laptop, a pocket terminal and a mobile phone (4 Dec 2026)
 
-**Status (6 Dec 2026):** **the four faults of letters to friends are built** (Radio Framework 0.255.0, Framework 0.500.0; [as built](#the-four-faults-as-built-6-dec-2026)), not yet tested in game (rows 1999 to 2002). **No device is built and no picture is bought.** The owner's four answers are in ([below](#the-owners-answers)): the laptop first. Each slice waits for the owner's word. The three questions on [the devices and letters to friends](#the-devices-and-letters-to-friends-6-dec-2026) are answered, each as the agent leaned.
+**Status (6 Dec 2026):** **the four faults of letters to friends are built** (Radio Framework 0.255.0, Framework 0.500.0; [as built](#the-four-faults-as-built-6-dec-2026)). **No device is built and no picture is bought.** The owner's four answers are in ([below](#the-owners-answers)): the laptop first. Each slice waits for the owner's word. The three questions on [the devices and letters to friends](#the-devices-and-letters-to-friends-6-dec-2026) are answered, each as the agent leaned.
 
 **Where it came from:** with the go for [radio mail's fourth slice](radio-mail.md#slice-4-as-built) the owner wrote: "Maybe we could introduce a laptop and/or mobile phone (or PDA?) into the game too. I've been mulling that over for sometime now." [O]
 
@@ -163,7 +163,7 @@ On the Decisions page, each as the agent leaned [O]:
 
 ### The four faults as built (6 Dec 2026)
 
-Step 1 of the order above, in Radio Framework 0.255.0 and Framework 0.500.0. Not yet tested in game (rows 1999 to 2002).
+Step 1 of the order above, in Radio Framework 0.255.0 and Framework 0.500.0.
 
 | Fault | As built | Figure [A] |
 | --- | --- | --- |

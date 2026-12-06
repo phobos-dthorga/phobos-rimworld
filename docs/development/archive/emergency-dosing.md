@@ -99,7 +99,7 @@ Core 1.7.4998; the save PG19 of 5 Nov 00:42.
 
 ## Fussing (D'thorga Medical 0.7.0, 7 Nov 2026)
 
-Owner's go (released 7 Nov 2026); not yet tested in game. More Injuries' "resisting treatment" text is flavour only, so nothing in the
+Owner's go (released 7 Nov 2026). More Injuries' "resisting treatment" text is flavour only, so nothing in the
 owner's list already does this.
 
 - **What**: an awake patient in extreme pain (from 0.8, the game's label and our sedation threshold) is tended worse: the base tend
@@ -112,7 +112,7 @@ owner's list already does this.
 
 ## Drugs for fighting disease, and the bleeding hold (0.3.0, 5 Nov 2026)
 
-Both approved by the owner on 5 November 2026. **Not yet tested in game.**
+Both approved by the owner on 5 November 2026.
 
 Read from the 1.7.4998 assembly and the active mods' Defs:
 
@@ -138,7 +138,7 @@ Test steps (owner runs them):
 ## Self-medication (0.2.0, 5 Nov 2026)
 
 The owner's idea: someone above a pain threshold would seek out a painkiller on their own. It answers the earlier open point that a colonist
-walking in severe pain got nothing. **Not yet tested in game.**
+walking in severe pain got nothing.
 
 Read from the 1.7.4998 assembly and Core Defs:
 

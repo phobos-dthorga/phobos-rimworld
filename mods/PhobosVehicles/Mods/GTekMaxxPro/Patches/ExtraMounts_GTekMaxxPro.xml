@@ -4,7 +4,7 @@
        mounts", SD45; the owner's card of 26 Nov 2026). Its M2HB and Mk 19, each on its own cupola as its author drew them, set on our gun
        ring on the trucks that carry heavy guns by role (the Talus and the Kelly), either/or with our own guns, worked by the ring's gunner. Its
        guns and pictures are used by Def name only, with that mod installed; nothing of theirs is copied. Costs, work and weights authored
-       [A], the weights as our guns of the same class. Each node shows the gun's own button picture from its mod. Not yet tested in game. -->
+       [A], the weights as our guns of the same class. Each node shows the gun's own button picture from its mod. -->
   <!-- Tipper. -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_Tipper_UpgradeTree"]/nodes</xpath>

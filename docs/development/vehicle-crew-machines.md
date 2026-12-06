@@ -254,7 +254,7 @@ the fittings' icons and the pod trailer need art by the art rules, asked for bef
 The owner's cards of 23 Nov 2026: **CM1, CM2 and CM5 now**; fittings take **the packed machine itself**, "and genericize the code where
 reasonable because I see it having other uses elsewhere"; the sleep inducer's picture **paid now**, fitting icons in the night run; the
 supercharger (CM3), when built, **Ideology only**, with no change to hours at the wheel; the pod trailer (CM4) **set up first, road second**.
-Rows 438 to 440 of [the in-game test pass](in-game-test-pass.md). Not yet tested in game.
+Rows 438 to 440 of [the in-game test pass](in-game-test-pass.md).
 
 | Question | Answer |
 | --- | --- |

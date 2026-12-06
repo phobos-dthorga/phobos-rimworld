@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The parts the Seabed Crawler's upgrades are made from, one for each upgrade (owner, 10 Nov 2026; docs/development/vehicle-seabed-crawler.md). Every figure is authored. Not yet tested in game. -->
+  <!-- The parts the Seabed Crawler's upgrades are made from, one for each upgrade (owner, 10 Nov 2026; docs/development/vehicle-seabed-crawler.md). Every figure is authored. -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicles_BottomingWheelSet</defName>
     <label>bottoming wheel set</label>

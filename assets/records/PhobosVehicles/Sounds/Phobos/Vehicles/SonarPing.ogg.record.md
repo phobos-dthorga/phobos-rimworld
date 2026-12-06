@@ -12,5 +12,3 @@
 | Levelled against | the game's ScannerLongRangeMineral_Start (effective -35.9 LUFS) +0 dB, through volume 20 |
 | Result | -21.9 LUFS, true peak -5.4 dBTP, 4.06 s; flags: none |
 | File | sha256 36126f211fd89d095d36187280d7c91f89d3b8e94cd3b4339654c3780029dfb0, made 2026-11-10 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

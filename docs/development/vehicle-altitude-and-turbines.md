@@ -2,13 +2,13 @@
 
 **Status (18 Nov 2026):** Built in D'thorga Framework 0.132.0 and D'thorga Vehicles 0.65.2: thin air at height (engine power, turbine
 output, rotor lift, radiator cooling), the turbine gaps T-1, T-2 with step S7 and T-4, and aircraft fuel following the engines both
-between tiles and on a map (T-3). **Not yet tested in game** (rows 187 and 188). Not built: thin air for other factions' vehicles and
+between tiles and on a map (T-3). Not built: thin air for other factions' vehicles and
 the light model, water boiling lower, brake cooling, and descents (held). The landing check at a
-journey's end is built in Framework 0.140.0 ([below](#the-landing-check-at-a-journeys-end-framework-01400)), **not yet tested in game**
+journey's end is built in Framework 0.140.0 ([below](#the-landing-check-at-a-journeys-end-framework-01400))
 (row 198). A flight's own cruising height between tiles is built in Framework 0.141.0, in
 [our own flight over the map](archive/vehicle-flight-over-the-map.md#built-18-nov-2026-the-cruising-height-and-phases-that-follow-the-hover), **not yet
 tested in game** (row 199). Upgrades that move Vehicle Framework's fuel rate now reach a flight mod's own on-map rate (20 Nov 2026,
-[below](#their-20-nov-2026-updates-the-harriers-armour-fuel-is-handed-back-on-a-map)), **not yet tested in game** (row 282).
+[below](#their-20-nov-2026-updates-the-harriers-armour-fuel-is-handed-back-on-a-map)).
 
 How engines and drivetrains work now: [systems/engines-and-drivetrain.md](systems/engines-and-drivetrain.md); this record keeps its history.
 
@@ -308,7 +308,7 @@ burns:
   kits do add their weight as carried mass ([vehicle armour](archive/vehicle-armour.md)), so they reach the hover and fuel sums.
 
 **Built 20 Nov 2026 (Framework, the release after 0.194.0), at the owner's word** ("Yup, I'd build it, and if you can do so
-defensively for other cases like this, and with other vehicles"). **Not yet tested in game** (row 282). `MapFuelPerTick` carries a
+defensively for other cases like this, and with other vehicles"). `MapFuelPerTick` carries a
 flight mod's own on-map rate by `FuelRateRule.RateFactor`: Vehicle Framework's rate for the aircraft now (`FuelEfficiency`, which holds
 its upgrades and the player's Vehicle Framework setting) against the rate its Def writes. 172.5 / 150 = 1.15 for the armoured Harrier,
 so the engines owe the author's extra burn and nothing is handed back. No upgrade is read by name.

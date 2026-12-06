@@ -5,7 +5,7 @@
        of its own on the cab's cells, with no armour of its own (or it would copy the cab's), at 60 health [A]; D'thorga Framework starts
        it at nothing, "not fitted", until the upgrade is fitted, and only liner panels mend it. The upgrade sits under the armoured cab,
        beside the heavy cab plates, and needs the cab as they do; its weight is carried mass, taking cargo room on the Talus only (owner,
-       19 Nov 2026), and four panels pay for it. Figures authored. Not yet tested in game. -->
+       19 Nov 2026), and four panels pay for it. Figures authored. -->
   <!-- The Talus tipper truck: its liner part. -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Tipper"]/partRoles</xpath>
@@ -329,7 +329,7 @@ Kit weight: 200 kg more, carried as cargo.</upgradeExplanation>
   <!-- The V-22 Osprey (D'thorga Vehicles 0.94.0, Framework 0.209.0; the owner's chosen follow-up of 21 Nov 2026): a liner over the
        cockpit and both cabins, the three plates its armour kit makes rifle-proof, so its cells are theirs together. Larger than a truck's
        cab, so 90 health, six panels and 150 kg [A]: lighter than the kit's 360 kg of plate, as fibre is. Its weight is carried mass and takes
-       cargo room, as the kit's does. Its icon is the trucks' liner's: the same panels. Figures authored. Not yet tested in game. -->
+       cargo room, as the kit's does. Its icon is the trucks' liner's: the same panels. Figures authored. -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Osprey"]/partRoles</xpath>
     <value>

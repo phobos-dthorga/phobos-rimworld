@@ -1,6 +1,6 @@
 # Identity: keepsakes, and people who exist twice (5 Dec 2026)
 
-**Status (5 Dec 2026):** all five slices built (D'thorga Framework 0.473.0, Radio Framework 0.229.0); **not yet tested in game**,
+**Status (5 Dec 2026):** all five slices built (D'thorga Framework 0.473.0, Radio Framework 0.229.0),
 rows 1923 to 1932. What differs from the design is under [As built](#as-built-5-dec-2026). A follow-up to [Identity](identity-cards.md)
 (ID1 to ID16, built in Framework 0.472.0). Both its questions are answered by the owner (DU3 cracks; KS7 the storyteller chooses).
 
@@ -183,7 +183,7 @@ works from `duplicateOf` and the person's own ID number, both read off the perso
 ## As built (5 Dec 2026)
 
 Built in one piece: D'thorga Framework 0.473.0 (KS1 to KS9, DU1, DU3, DU4, DU6, DU7, the setting) and Radio Framework 0.229.0 (DU2,
-DU5). Not yet tested in game. What differs from the design above, each the agent's choice [A] unless marked:
+DU5). What differs from the design above, each the agent's choice [A] unless marked:
 
 - **KS4 is a button on the bench, not a tick box on each bill.** A bill's own window has no place to add one without patching it, and one
   button on the crematorium does what the design asked of a tick on its bill. Its bodies are noted as its job is made

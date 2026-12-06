@@ -2,7 +2,7 @@
 <Defs>
   <!--
     The tipper hauler: a heavy truck that carries a yard's worth and puts it all down in one go (docs/development/vehicle-tipper-hauler.md). The 2,400 kg is the owner's; every other figure is authored and untuned. Part keys are saved by position: append only,
-    never reorder. Cells run x -1 to 1, z -3 to 4. Its pictures were generated for it on 12 Nov 2026 (assets/phobos-vehicles/requests/night-2026-11-12-record.md). Not yet tested in game.
+    never reorder. Cells run x -1 to 1, z -3 to 4. Its pictures were generated for it on 12 Nov 2026 (assets/phobos-vehicles/requests/night-2026-11-12-record.md).
   -->
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_Tipper</defName>
@@ -408,7 +408,7 @@
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosTipper" />
       <!-- The gathering run (D'thorga Framework 0.143.0; docs/development/vehicle-gathering-runs.md): with its loading grab fitted and someone
            aboard to drive, it fetches loose things the player chose about the map. Chunks and raw resources to start (the owner's "raw
-           materials"); anything but corpses may be chosen (agent default). Not yet tested in game. -->
+           materials"); anything but corpses may be chosen (agent default). -->
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosGatherRun">
         <!-- Owner, 19 Nov 2026: with the armoured cab fitted it may keep working while enemies are about, behind a switch in
              Gather what that starts off. -->

@@ -3,7 +3,7 @@
   <!-- The operator's work (Radio 0.12.0; docs/development/autonomous-vehicles.md, step 5; the owner's card of 24 Nov 2026: "a colonist works
        the console"). A work type of its own, so the player can put one colonist on it [A]. It asks no skill [A]; it is intellectual work, as
        research is, so a colonist who cannot do intellectual work cannot do it. Placed high in the work list [A], since there is work only
-       while a vehicle is asked to be driven from a station. Not yet tested in game. -->
+       while a vehicle is asked to be driven from a station. -->
   <WorkTypeDef>
     <defName>PhobosRadio_RemoteOperation</defName>
     <labelShort>remote</labelShort>

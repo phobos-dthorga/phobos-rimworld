@@ -3,7 +3,7 @@
   <!--
     Life on the air, slice 2 (Radio 0.73.0; docs/development/radio-life-on-the-air.md, RN4 and RN5). A station hears a call only while
     someone listens: a colonist at its desk, an awake colonist with a hand-held in touch, or the on-call colonist the selective call wakes.
-    Every figure and line of text here is an agent default, authored, for the owner to revise. Not yet tested in game.
+    Every figure and line of text here is an agent default, authored, for the owner to revise.
   -->
 
   <!-- Radio watch: low in the work list [A], between research (100) and cleaning (200), so a colonist keeps watch only when there is little

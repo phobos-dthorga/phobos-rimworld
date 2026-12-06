@@ -5,7 +5,7 @@
     Combat Extended (CETeam.CombatExtended, Workshop 2890901044): Psycho, Defs/Drugs/Psychite_Psycho.xml,
     16 psychoid leaves and 600 work per unit at the lab, no research. Lab recipe x 4.
     Every figure is a port of the source recipe unless the comment or the README says
-    it is authored. Loaded only while the source mod is active (LoadFolders.xml). Not yet tested in game.
+    it is authored. Loaded only while the source mod is active (LoadFolders.xml).
   -->
 
   <PipeSystem.ProcessDef>

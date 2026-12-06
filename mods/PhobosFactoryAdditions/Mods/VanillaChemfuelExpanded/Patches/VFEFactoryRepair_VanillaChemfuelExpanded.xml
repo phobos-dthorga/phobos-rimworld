@@ -9,7 +9,6 @@
     steps after it never run (seen in the owner's log, 29 Oct 2026). Each operation here first checks whether
     its change is already present, so it does nothing once VFE Factory or CE fix the clash, and nothing for
     players whose mods never hit it. This mod loads after VFE Factory, so its patches run after VFE Factory's.
-    Not yet tested in game.
   -->
 
   <!-- 1. The chemfuel tap counts as a factory hopper: belts pull chemfuel from it and a machine whose input

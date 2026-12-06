@@ -6,7 +6,7 @@
     picks of 20 Nov 2026 (assets/phobos-vehicles/requests/farming-bins-record.md). The 25 and 60 tonnes, pour rates, power and costs are
     authored [A], labelled approximate: real farm bins hold anything from a few tonnes to thousands (general knowledge, not read from a
     source); these are small, for a colony. The silo's fan keeps grain at a quarter of its spoiling rate while it has power [A]: aeration
-    keeps stored grain cool and dry (general knowledge). Not yet tested in game.
+    keeps stored grain cool and dry (general knowledge).
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosFarming_FieldBin</defName>

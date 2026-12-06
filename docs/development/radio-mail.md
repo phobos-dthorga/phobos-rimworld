@@ -248,7 +248,7 @@ of testing of the mail there is today, before slice 2, would find faults while t
 
 ## Slice 1 as built
 
-On the owner's word of 4 Dec 2026: "Go with Slice 1, please! ^ ^" [O]. Framework 0.439.0 and Radio 0.184.0; test rows 1214 to 1224. **Not yet tested in game.**
+On the owner's word of 4 Dec 2026: "Go with Slice 1, please! ^ ^" [O]. Framework 0.439.0 and Radio 0.184.0; test rows 1214 to 1224.
 
 | Part | Where | What it is |
 | --- | --- | --- |
@@ -275,7 +275,7 @@ On the owner's word of 4 Dec 2026: "Go with Slice 1, please! ^ ^" [O]. Framework
 
 ## Slice 2 as built
 
-On the owner's word of 4 Dec 2026: "Go with Slice 2, please! ^ ^" [O]. Radio 0.188.0; test rows 1273 to 1284. **Not yet tested in game.** D'thorga Framework is as it was, and no setting is new.
+On the owner's word of 4 Dec 2026: "Go with Slice 2, please! ^ ^" [O]. Radio 0.188.0; test rows 1273 to 1284. D'thorga Framework is as it was, and no setting is new.
 
 | Part | Where | What it is |
 | --- | --- | --- |
@@ -308,8 +308,7 @@ On the owner's word of 4 Dec 2026: "Go with Slice 2, please! ^ ^" [O]. Radio 0.1
 
 ## Slice 3 as built
 
-On the owner's word of 4 Dec 2026: "Before proceeding with Slice #3, just make sure any other sessions aren't working on it already, or already have finished it" [O]; none was. Radio 0.189.0, Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0; test rows 1297 to 1315. **Not yet tested
-in game.** No setting is new or changed. No picture was bought.
+On the owner's word of 4 Dec 2026: "Before proceeding with Slice #3, just make sure any other sessions aren't working on it already, or already have finished it" [O]; none was. Radio 0.189.0, Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0; test rows 1297 to 1315. No setting is new or changed. No picture was bought.
 
 | Part | Where | What it is |
 | --- | --- | --- |
@@ -342,7 +341,7 @@ in game.** No setting is new or changed. No picture was bought.
 
 ## Slice 4 as built
 
-On the owner's word of 4 Dec 2026: "go with Slice 4, please!" [O]. Radio 0.191.0; test rows 1316 to 1330. **Not yet tested in game.** No setting is new or changed. No picture was bought. The Framework did not change.
+On the owner's word of 4 Dec 2026: "go with Slice 4, please!" [O]. Radio 0.191.0; test rows 1316 to 1330. No setting is new or changed. No picture was bought. The Framework did not change.
 
 | Part | Where | What it is |
 | --- | --- | --- |
@@ -374,7 +373,7 @@ On the owner's word of 4 Dec 2026: "go with Slice 4, please!" [O]. Radio 0.191.0
 
 ## Slice 5 as built
 
-On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]. Radio 0.196.0; test rows 1491 to 1506. **Not yet tested in game.** One new setting, **Strangers write to you**, on. No picture was bought. The Framework did not change.
+On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]. Radio 0.196.0; test rows 1491 to 1506. One new setting, **Strangers write to you**, on. No picture was bought. The Framework did not change.
 
 | Part | Where | What it is |
 | --- | --- | --- |
@@ -420,7 +419,7 @@ On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]
 
 ## Slice 6 as built
 
-On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]. Radio 0.197.0 with Framework 0.444.1; test rows 1507 to 1521. **Not yet tested in game.** Two new settings, both **off**: **Enemies may read plain mail** and **False letters**. Its two pictures came a little later, in Radio 0.200.1.
+On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]. Radio 0.197.0 with Framework 0.444.1; test rows 1507 to 1521. Two new settings, both **off**: **Enemies may read plain mail** and **False letters**. Its two pictures came a little later, in Radio 0.200.1.
 
 | Part | Where | What it is |
 | --- | --- | --- |
@@ -479,7 +478,7 @@ Each who hears it has 15 % to have somebody listening, three of them at most. [A
 
 ## Moving the map
 
-Radio 0.218.0 with Framework 0.463.0, 5 Dec 2026; test rows 1825 to 1827. **Not yet tested in game.** No setting is new. The owner, of the map in the mail window: "You're not able to scroll that lovely map above? Is that by
+Radio 0.218.0 with Framework 0.463.0, 5 Dec 2026; test rows 1825 to 1827. No setting is new. The owner, of the map in the mail window: "You're not able to scroll that lovely map above? Is that by
 design and on purpose for a reason?" It was not: the map framed itself, and moving it had never been thought of. Told how it could work, they said "Yup, we can absolutely do that" [O].
 
 | Question | Answer |
@@ -500,7 +499,7 @@ design and on purpose for a reason?" It was not: the map framed itself, and movi
 
 ## Mail that came many times
 
-Radio 0.220.1 with Framework 0.465.1, 5 Dec 2026; test rows 1881 and 1882. **Not yet tested in game.** The owner: "the recent mail I have received has been duplicated over not only dozens of times, but hundreds of times". Their save held
+Radio 0.220.1 with Framework 0.465.1, 5 Dec 2026; test rows 1881 and 1882. The owner: "the recent mail I have received has been duplicated over not only dozens of times, but hundreds of times". Their save held
 254 letters, of which 252 had come in one tick. They were six answers, one of them 68 times. Read from the save, the log and the code [C]:
 
 1. **A price list failed to open at 75 looks in a row.** `TownPrices.Negotiator` went through `FreeColonistsSpawned` while working out a stat. The game keeps one such list and fills it afresh whenever anybody asks for it, so a question asked in the middle breaks it off. Who asked is not known. It now goes through a copy.
@@ -536,7 +535,7 @@ Radio 0.220.1 with Framework 0.465.1, 5 Dec 2026; test rows 1881 and 1882. **Not
 
 ## Lists that can be searched, ordered and filtered
 
-Radio 0.219.0 with Framework 0.464.0, 5 Dec 2026; test rows 1828 to 1838. **Not yet tested in game.** No setting is new. It is the first part of step 1 of [care, friends and frenemies by mail](radio-care-mail.md) (its rows CL1 to CL3), and stands by itself.
+Radio 0.219.0 with Framework 0.464.0, 5 Dec 2026; test rows 1828 to 1838. No setting is new. It is the first part of step 1 of [care, friends and frenemies by mail](radio-care-mail.md) (its rows CL1 to CL3), and stands by itself.
 
 The owner, while that record was planned: "We need the ability to sort by various factors in other areas of Mail & Data, I have noticed. The ability to Filter might need expanding too from its very first inception. Can you do an analysis and see where we are falling short?" [O]
 

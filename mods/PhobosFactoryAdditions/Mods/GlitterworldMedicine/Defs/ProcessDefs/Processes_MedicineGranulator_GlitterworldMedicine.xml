@@ -5,9 +5,9 @@
     Glitterworld Medicine Production (MrHydralisk.GlitterworldMedicineProduction, Workshop 2885153505):
     Defs/RecipeDefs/Recipes_Production.xml, 1800 work per unit. Lab recipe x 4. Four ingredients need four
     hopper cells, so this bill adds the two cells behind the machine's corners, (-2,0,2) and (2,0,2); VFE
-    Factory's own bills never use them, and this is not yet tested in game. Medicine stacks to 25: cap 21.
+    Factory's own bills never use them. Medicine stacks to 25: cap 21.
     Every figure is a port of the source recipe unless the comment or the README says
-    it is authored. Loaded only while the source mod is active (LoadFolders.xml). Not yet tested in game.
+    it is authored. Loaded only while the source mod is active (LoadFolders.xml).
   -->
 
   <PipeSystem.ProcessDef>

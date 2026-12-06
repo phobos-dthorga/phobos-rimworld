@@ -4,7 +4,7 @@
 
 **Moved out on 17 Nov 2026**, each kept as written: the RimPacts sections, with the Harrier's parts list and the draft reports that shared one, to [RimPacts patches](rimpacts-patches.md).
 
-The record behind [D'thorga Vehicle Patches](../../../mods/PhobosPatches/README.md). **Not yet tested in game.** The player guide
+The record behind [D'thorga Vehicle Patches](../../../mods/PhobosPatches/README.md). The player guide
 is the mod's README; this holds the code readings, the sources and who chose what.
 
 ## Rearming: one kind to a magazine (9 Nov 2026)
@@ -14,7 +14,7 @@ is the mod's README; this holds the code readings, the sources and who chose wha
 - **The cause, from the code:** with no kind chosen, `WorkGiver_RearmVehicle.FindFallback` takes the loaded kind, or any kind if that one is reserved or out; `GroundRearm.LoadDirect` drops the whole magazine when a different kind arrives; `RoundsNeeded` then asks for a full magazine; and `AlreadyBeingCarried` counts only the same kind. Each swap called out more colonists for a new full load.
 - **The fix** (`src/PhobosPatches.AircraftRearm/RearmOneKind.cs`, rule in `RearmRule`; the Hind and the Mongoose from Patches 0.16.4, whose copies of this code read the same): the postfix on `FindFallback` fetches only the loaded kind, or with an empty magazine the first kind on its way; the prefix on `LoadDirect` refuses a different kind unless the player chose it.
 - **What it stops:** an automatic change of kind while rounds remain, so a part-full magazine whose kind has run out waits for the player. That is the agent's choice; the player can choose another kind on the weapon.
-- **The author is active** (`workshop-research.py`, updated 1 Nov 2026), so by the standing rule this would be theirs to fix; the owner asked for it as a priority. **Remove the patch if their mod fixes it.** The patches find each aircraft's copy by name, and the load line says if one has changed. **Not yet tested in game.**
+- **The author is active** (`workshop-research.py`, updated 1 Nov 2026), so by the standing rule this would be theirs to fix; the owner asked for it as a priority. **Remove the patch if their mod fixes it.** The patches find each aircraft's copy by name, and the load line says if one has changed.
 
 ## The startup failure: RimPacts and the Harrier's framework
 
@@ -191,7 +191,7 @@ item: found in the owner's log of 8 November 2026 (IDs such as `PhobosBombCaseMk
   not checked against a primary source). Generated art is in `art-backlog.md`.
 
 **Checked offline:** the patch applied to the Harrier's, Combat Extended's and the forger's real Defs by a small script copying the
-game's operation rules, with and without the forger: every step matched as intended. **Not yet tested in game.**
+game's operation rules, with and without the forger: every step matched as intended.
 
 ## Sorties, RimWorld 1.7 and Combat Extended: the review (0.3.1, 3 Nov 2026)
 
@@ -257,7 +257,7 @@ game's operation rules, with and without the forger: every step matched as inten
 
 ## Spaceship Turret Hull under Combat Extended (5 Nov 2026)
 
-**Not yet tested in game.** The owner reported that the hulls looked supported (the stats show a calibre and magazine) but couldn't be loaded. Their screenshots showed a heavy autocannon hull with 20x102mm NATO and a magazine of 100.
+The owner reported that the hulls looked supported (the stats show a calibre and magazine) but couldn't be loaded. Their screenshots showed a heavy autocannon hull with 20x102mm NATO and a magazine of 100.
 
 **The cause, from the files:**
 
@@ -419,25 +419,24 @@ The README's dated list of checks, as it stood. Later checks are in the changelo
 
 - 7 November 2026: Pipe System's hopper intake and saved bill code read (1.7 build), and the owner's PG2 save read to see why the
   machining bays clogged. The patch was run offline against the Harrier's, Combat Extended's and the forger's real files, with and
-  without the forger: every step matches. **Not yet tested in game.** (This is the bomb case's check, Patches 0.6.0; the saved-bill
+  without the forger: every step matches. (This is the bomb case's check, Patches 0.6.0; the saved-bill
   repair that grew from it is D'thorga Factory Additions 0.11.4, in that mod's changelog.)
 - 6 November 2026: the forger's start, finish and product placement code read again (Fortified, current 1.7 build), with the 1.7 game's
-  placement code. `scripts/check-factory-patches.py --mod PhobosVehiclePatches` passes. **Not yet tested in game.**
+  placement code. `scripts/check-factory-patches.py --mod PhobosVehiclePatches` passes.
 - 5 November 2026: Spaceship Turret Hull's Defs and source, Combat Extended's turret class, reload job, shot and roof code, and the 1.7
   game's save loader read. The patch was run offline against both mods' real files, the owner's PG22 save read to see what's built, and
-  `scripts/check-factory-patches.py --mod PhobosVehiclePatches` passes. **Not yet tested in game.**
+  `scripts/check-factory-patches.py --mod PhobosVehiclePatches` passes.
 - 3 November 2026: the Harrier's shipped source, its bundled flight framework (build 19o), the VTOL Raids jet add-on, Vehicle Framework,
   Combat Extended and its Vehicle Framework assembly, and the 1.7 game's map-removal code read. Every game, Vehicle Framework, Harmony 3
   and Unity member the Harrier's three assemblies call exists in RimWorld 1.7, by name and parameter count (21 assembly pairs, 0
-  missing). The owner's log of that day shows no aircraft errors. **Not yet tested in game.**
+  missing). The owner's log of that day shows no aircraft errors.
 - 3 November 2026: RimThunder's recipe and the forger's Def read, and no other installed mod touches that recipe.
   `scripts/check-factory-patches.py --mod PhobosVehiclePatches` passes: the forger and the recipe exist among the owner's active mods.
-  **Not yet tested in game.**
 - 3 November 2026: the fabricator's bench, job and ingredient code read in the current Fortified framework (31 Oct build), with CE's
   ammo injector and the game's load steps. `scripts/check-factory-patches.py --mod PhobosVehiclePatches` passes: the fabricator, all
-  five bombs and all three rocket recipes exist among the owner's active mods. **Not yet tested in game.**
+  five bombs and all three rocket recipes exist among the owner's active mods.
 - 2 November 2026: the Harrier, its bundled framework, Vehicle Framework, RimPacts, Harmony and RimThunder read in their files and
   decompiled assemblies, and the owner's log and newest save read. The assembly builds with no warnings for RimWorld 1.6 (1.6 retired
   8 Nov 2026), and the Harmony members it calls exist with the same signatures in Harmony 3.0.0-rc.3, which the owner's 1.7 game runs.
   `scripts/check-factory-patches.py --mod PhobosVehiclePatches` passes; it can't see the Mk. 82 change, which depends on another
-  mod's patch, so that one was checked by reading. **Not yet tested in game.**
+  mod's patch, so that one was checked by reading.

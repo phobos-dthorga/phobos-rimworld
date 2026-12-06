@@ -15,7 +15,7 @@ guide](README.md).
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#aircraft-and-sling-loads) lists for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#aircraft-and-sling-loads), for this chapter.
 - **Aircraft are checked before they lift off.** Too heavy for the day's heat, engines out, flight controls wrecked, or blind at night
   or in fog: **the launch button refuses and says why.** Unload, repair, or wait for cooler air or daylight.
 - **An aircraft idling on the ground with its pilot aboard burns fuel**, and a hover burns more. **Take the pilot out, or undraft it.**

@@ -5,7 +5,6 @@
     A patch file of its own, as the Osprey's, so its Def (Defs/Phobos/Vehicles/C27J/Vehicle_C27J.xml) is never edited by two pieces of work at
     once. It takes off along a strip whose length grows with its weight against its maximum take-off weight, refuses over that weight, lands
     rolling on a strip, circles where a rotorcraft would hold, and never drops from a hover, slings a load, or works ropes or a hoist.
-    Not yet tested in game.
   -->
 
   <!-- The flight comp. Speeds over a map, turn, climb and descent are authored at the map's compressed scale, in proportion to its speed between

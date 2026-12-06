@@ -8,8 +8,7 @@
     It goes on the weather mast mount every land vehicle and boat has (D'thorga Framework's loadouts; not aircraft, which carry air-data
     instruments of their own [A]). While its vehicle stands on a map with it working, that map's weather station counts it as its barometer
     (Phobos.VehicleSystems.WeatherMasts), so a camp, a raid site or a caravan's stop gets the colony's forecast card. On the road between tiles
-    nothing has weather of its own, so it reads nothing there. Cost, work, skill, weight and power authored [A]; research the screen's.
-    Not yet tested in game (test row 1976).
+    nothing has weather of its own, so it reads nothing there. Cost, work, skill, weight and power authored [A]; research the screen's. (test row 1976).
   -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_WeatherMast</defName>

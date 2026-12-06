@@ -5,7 +5,7 @@ aircraft with its hold, drops, defensive aids, raids and edge-on propellers (Fra
 art; then LAPES (Framework 0.323.0, Vehicles 0.126.0; [airdrops](airdrop.md#lapes-26-nov-2026-framework-03230-vehicles-01260)); its own
 voice (Vehicles 0.127.0) and defensive aids pods (0.127.1); then the three hold fits with their pictures (Framework 0.329.0, Vehicles 0.128.0).
 Then its damage looks and cracked glass, its sounds in the air, taxiing and in the cabin, and the tank filled from a bowser, a tanker or
-plumbing (Vehicles 0.129.0, Framework 0.331.0). Not yet tested in game.
+plumbing (Vehicles 0.129.0, Framework 0.331.0).
 
 The owner asked, 26 Nov 2026, after the parachute airdrops were built ([airdrops](airdrop.md)): "C-27J Spartan", the transport aeroplane
 that record and [modern military vehicles](modern-military-vehicles.md) (MV7, "the rough-strip transport aeroplane") named as the real
@@ -151,7 +151,7 @@ The body pick cut into the Def's own parts with Segment Anything on the processo
 `assets/phobos-vehicles/requests/c27j-parts.json`, boxes from the plan checked against the pick). The review picture is kept in the
 art tools' working folder (`parts/7178d782.../review.png`). Each part takes the bulk tanker's damage marks below 60% health, as the
 Osprey's do. **Built** (Vehicles 0.129.0, 27 Nov 2026), after the owner's look at the cut ("the damage looks appears to be okay"): one
-picture per part by `export_c27j.py`, and the cracked glass by the tool every vehicle's glass uses. Not yet tested in game: row 625.
+picture per part by `export_c27j.py`, and the cracked glass by the tool every vehicle's glass uses.
 
 | Part (the Def's key) | Cut | Score |
 | --- | --- | --- |

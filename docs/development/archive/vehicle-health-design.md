@@ -217,7 +217,7 @@ A part left out can still be hit and broken, with every effect it had; it neithe
 destruction. `PartToAdd.countsTowardDestruction` marks it; `VehicleStatWorker_PhobosBodyIntegrity` (set on the stat by an XML patch, no
 Harmony) sums the rest, through `IntegrityRule` with tests. A vehicle without our systems is summed exactly as Vehicle Framework sums it.
 On the Highwayman under Combat Extended our share falls from 275 to 195 health (about 12 % more than its author's). Framework 0.114.5,
-Vehicles 0.56.2; not yet tested in game. **Agent's reading:** the rest of our parts are real systems a crew would need, so they stay.
+Vehicles 0.56.2. **Agent's reading:** the rest of our parts are real systems a crew would need, so they stay.
 
 ## The direction
 
@@ -316,10 +316,10 @@ vehicles). Record TPS and our milliseconds in the table below.
 
 | Slice | What | Needs | Status |
 | --- | --- | --- | --- |
-| 0 | **Measurement and the NPC tier:** the core detail-tier rule (tested) and timing accumulator; `CompTickRare` by tier; the setting "Every vehicle runs the full model" (off; removed in Framework 0.96.1); dev actions for the timing report and tiers | nothing | Built in Framework 0.25.0 (this round); not yet tested in game, apart from the owner's cost reading of 9 Nov 2026 (within budget) |
-| 1 | **The Health tab as a projection of what exists:** replaces VF's tab in `inspectorTabs` (a setting keeps VF's); VF's stats drawn by us from its figures (its drawing helper takes a Unity type the 1.7 build cannot pass) with an impactor tooltip (the parts in each stat's categories and our factors); parts grouped External then Internal by role, each with health, efficiency and armour; under each part the stages, refusals and VF leaks that already exist; a crew row; hover lights the hitbox; the same tab on the world map | slice 0 for honest numbers | Built in Framework 0.26.0 (this round); not yet tested in game |
-| 2 | **Conditions proper:** per-part severity quantities keyed by part; hit-born (damage kind by role or depth, from the reactor, idempotent), stage-born (`Effect_AddCondition`), wear-born; stat effects through the existing stat part; `clearsOnRepair`, fading, or a service; the tab's "under each part" slot fills; the schema check covers them | slice 1's slot; slice 0's tier; SmashPhil's develop branch read (above) | Built in Framework 0.29.0; not yet tested in game |
-| 3 | **Consequences and repair depth:** leaks as conditions with the danger clock ("engine seizes in about 2 h"); destroyed parts need replacement supplies (owner, setting on); field fixes; permanent conditions; the part-efficiency postfix only if the owner wants the efficiency column itself to move; wreck-on-death as a separate recorded question | slice 2 | Built in Framework 0.36.0 (and Vehicles 0.14.0): the danger clock, destroyed parts needing supplies, one serious condition needing a service, and field fixes; permanent damage and wrecks left out ([slice 3's record](#vehicle-health-slice-3-what-it-does-to-the-player-8-nov-2026-built-9-nov-2026)); not yet tested in game |
+| 0 | **Measurement and the NPC tier:** the core detail-tier rule (tested) and timing accumulator; `CompTickRare` by tier; the setting "Every vehicle runs the full model" (off; removed in Framework 0.96.1); dev actions for the timing report and tiers | nothing | Built in Framework 0.25.0 (this round), apart from the owner's cost reading of 9 Nov 2026 (within budget) |
+| 1 | **The Health tab as a projection of what exists:** replaces VF's tab in `inspectorTabs` (a setting keeps VF's); VF's stats drawn by us from its figures (its drawing helper takes a Unity type the 1.7 build cannot pass) with an impactor tooltip (the parts in each stat's categories and our factors); parts grouped External then Internal by role, each with health, efficiency and armour; under each part the stages, refusals and VF leaks that already exist; a crew row; hover lights the hitbox; the same tab on the world map | slice 0 for honest numbers | Built in Framework 0.26.0 (this round) |
+| 2 | **Conditions proper:** per-part severity quantities keyed by part; hit-born (damage kind by role or depth, from the reactor, idempotent), stage-born (`Effect_AddCondition`), wear-born; stat effects through the existing stat part; `clearsOnRepair`, fading, or a service; the tab's "under each part" slot fills; the schema check covers them | slice 1's slot; slice 0's tier; SmashPhil's develop branch read (above) | Built in Framework 0.29.0 |
+| 3 | **Consequences and repair depth:** leaks as conditions with the danger clock ("engine seizes in about 2 h"); destroyed parts need replacement supplies (owner, setting on); field fixes; permanent conditions; the part-efficiency postfix only if the owner wants the efficiency column itself to move; wreck-on-death as a separate recorded question | slice 2 | Built in Framework 0.36.0 (and Vehicles 0.14.0): the danger clock, destroyed parts needing supplies, one serious condition needing a service, and field fixes; permanent damage and wrecks left out ([slice 3's record](#vehicle-health-slice-3-what-it-does-to-the-player-8-nov-2026-built-9-nov-2026)) |
 
 ### Slice 2 as built (Framework 0.29.0)
 
@@ -506,7 +506,7 @@ The owner: "proceed with your H3 proposal in full", so the agent's recommendatio
 #### Calibration after the owner's test (9 Nov 2026, Framework 0.53.0)
 
 The owner's screenshots of two wrecked raider vehicles matched the model to the percent, and showed the rules were too gentle: "the damage is not being interpreted by the
-coolant and lubricant systems as harshly as it could be". The owner agreed every figure below. All are authored; not yet tested in game.
+coolant and lubricant systems as harshly as it could be". The owner agreed every figure below. All are authored.
 
 | Rule | Was | Now |
 | --- | --- | --- |
@@ -579,7 +579,7 @@ radiator, oil pump, battery, starter, clutch, fuel pump or water pump, so we app
 
 **The owner's report:** "The systems page for many aircraft and possibly vehicles too seems to be at odds with the Health page (our
 one), so a bit of an audit might be required." **The owner's ask, during the audit:** "Maybe genericize how these talk with each
-other, so any future updates/additions can just be picked up, where possible?" Built in D'thorga Framework 0.256.0; not yet tested in game
+other, so any future updates/additions can just be picked up, where possible?" Built in D'thorga Framework 0.256.0
 (rows 426, 427).
 
 **What the code read found (agent's audit; no screenshot was needed to see these):**

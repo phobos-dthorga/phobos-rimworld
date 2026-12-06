@@ -2,7 +2,7 @@
 
 **Status (26 Nov 2026):** fourteen pictures made, none picked yet, every one offered on D'thorga Companion's Picks page with its card.
 Made without the owner's graphics card, at the owner's request ("Can you do all of these without accessing my GPU?", then "Go").
-Nothing exported or shipped. Not yet tested in game.
+Nothing exported or shipped.
 
 - **The three fit overlays** ([c27j-overlays.json](c27j-overlays.json)): the MC-27J gun kit's barrel, the fire-fighting tank's
   discharge pipe and one defensive aids pod, on Google Nano Banana Pro through fal, two tries each. Under the owner's US$3.60 cap for the

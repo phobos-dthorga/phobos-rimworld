@@ -19,7 +19,7 @@ The rest of looking after vehicles has chapters of its own:
 
 ## Read this first
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#vehicle-systems-and-how-they-fail) lists for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#vehicle-systems-and-how-they-fail), for this chapter.
 1. **It changes every Vehicle Framework vehicle you have**, unless you narrow **Which vehicles** in the settings (**D'thorga
    Vehicle Systems**). That needs a restart, so **decide before you load a colony**. Switching vehicles off later is safe.
 2. **Build a vehicle parts bench early**: research **vehicle parts**, then find it in the Architect's **D'thorga** tab, under

@@ -3,7 +3,6 @@
   A template for your own mod that builds on D'thorga Framework (also spelt dthorga). Copy the whole DthorgaExampleMod folder, then
   change the packageId, name and author below before anything else: the packageId is your mod's identity, and saves and other mods'
   load orders hold it, so choose it once. See README.md beside this folder for what to rename and how to try it.
-  Not yet tested in game.
 -->
 <ModMetaData>
   <!-- Change this first: YourName.YourModName, letters and dots only. Never change it once you have published. -->

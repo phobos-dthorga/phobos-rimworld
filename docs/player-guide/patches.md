@@ -13,7 +13,7 @@ from it; without the mods it patches, it does nothing. [Back to the guide](READM
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#patches) lists for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#patches), for this chapter.
 - **Needs Harmony and D'thorga Framework. Load it after the mods it patches**; RimSort does this from its About file. **Switch it on
   yourself**: nothing else requires it.
 - **Switching from D'thorga Vehicle Patches or D'thorga Missile Patches**: both off, this one on, in the same change.

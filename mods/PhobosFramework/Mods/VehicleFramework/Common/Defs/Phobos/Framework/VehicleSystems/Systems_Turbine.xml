@@ -2,7 +2,7 @@
 <Defs>
   <!--
     Gas turbines (docs/development/vehicle-turbine-design.md): turbine temperature from the model, hot-section life used above the
-    continuous limit, engines out, and starting from the electrical system. Not yet tested in game.
+    continuous limit, engines out, and starting from the electrical system.
 
     Sources and labels:
     - Over-temperature damages the hot section; eroded compressor blades, worn seals and growing tip clearances lower a turbine's

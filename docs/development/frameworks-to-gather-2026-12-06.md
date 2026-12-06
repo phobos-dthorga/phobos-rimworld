@@ -206,7 +206,7 @@ waits with the over-the-horizon radar's slice 5 for the boats to be tried, and f
 
 ## GAT12 as built (slice 35, 6 Dec 2026)
 
-Radio Framework 0.243.0; test row 1970. **Changes built behaviour; not yet tested in game.**
+Radio Framework 0.243.0; test row 1970. **Changes built behaviour.**
 
 - **The sum**: `OverHorizonRule.Look` takes whether the receiver is residential; then on each band the town's noise, P.372's residential
   Fam = 72.5 − 27.7 log f dB over kT₀ (−204 dBW/Hz), is power-summed with the HF table's noise (`ResidentialNoiseDbwPerHz`,
@@ -224,7 +224,7 @@ Radio Framework 0.243.0; test row 1970. **Changes built behaviour; not yet teste
 
 ## GAT13 as built (slice 36, 6 Dec 2026)
 
-Radio Framework 0.244.0; test row 1971. **Changes built behaviour; not yet tested in game.** No setting: it is physics, and it only adds.
+Radio Framework 0.244.0; test row 1971. **Changes built behaviour.** No setting: it is physics, and it only adds.
 
 - **The sum, done before any figure was written** (`SeaFrontRule`, four tests): for an upright element on the ground, the power toward
   elevation ψ is |1 + Γv|², Γv the Fresnel coefficient for vertical polarisation over εc = εr − j 60 λ σ. Grounds from ITU-R P.527-6

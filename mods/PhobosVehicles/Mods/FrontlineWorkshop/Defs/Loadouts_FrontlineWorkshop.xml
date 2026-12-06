@@ -3,7 +3,7 @@
   <!--
     Frontline Workshop's Land Cruiser J70, T-54 and Wiesel, with their real engines' power and weights (D'thorga Vehicles' Defs
     folder; docs/development/vehicle-real-figures-design.md). The T-54 and the Wiesel are tracked; they keep the heavy systems, as
-    the tracked default does. The 105 mm howitzer is towed and gets nothing. Not yet tested in game.
+    the tracked default does. The 105 mm howitzer is towed and gets nothing.
   -->
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutLandHeavy">
     <defName>PhobosVehicleLoadout_FW_LandCruiserJ70</defName>

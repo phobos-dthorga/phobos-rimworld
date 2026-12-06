@@ -6,7 +6,7 @@
        on, it takes a bearing on every other party's radar, jammer and transmitter it hears, and two bearings that cross well (from two vehicles,
        or one that has moved) fix the place: on a map the fog lifts there; over the world, another faction's hidden radar site comes onto the
        map. It only listens, so nothing hears it. Real basis: a Doppler or Watson-Watt set, a ring of short aerials and a receiver that
-       compares them. Cost, research, load, weight, work and skill are the agent's proposals for the owner to revise. Not yet tested in game. -->
+       compares them. Cost, research, load, weight, work and skill are the agent's proposals for the owner to revise. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_DirectionFinder</defName>
     <label>direction-finding set</label>

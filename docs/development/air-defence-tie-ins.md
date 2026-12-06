@@ -2,8 +2,7 @@
 
 **Status (17 Nov 2026):** built in D'thorga Patches 0.19.1: AD14 (InterRim Ballistic Missile's close-in weapon systems shoot down
 Combat Extended's shells, a temporary patch); built in D'thorga Framework 0.119.0 with Vehicles 0.58.0 and Patches 0.21.0: AD3 and AD2 (the
-aircraft batch, with avionics A12, A14 and A16), AD7 and the launch warning; not built: AD1, AD4 to AD6 and AD8 to AD13. Not yet tested in
-game. **28 Nov 2026:** the tie-in follows DMS Expedition's air-defence code into Fortified Features Framework (Framework 0.371.1), with
+aircraft batch, with avionics A12, A14 and A16), AD7 and the launch warning; not built: AD1, AD4 to AD6 and AD8 to AD13. **28 Nov 2026:** the tie-in follows DMS Expedition's air-defence code into Fortified Features Framework (Framework 0.371.1), with
 [a watch](#watch-when-the-tie-in-should-wait-for-fortified-features-framework-instead-28-nov-2026) on when its load folder should follow. Also read on 17 Nov 2026, with no change to the mods: how VTOL Raids brings its aircraft, and the heat seeker's rule for AD5.
 
 How flight works now: [systems/flight.md](systems/flight.md); this record keeps its history.
@@ -187,7 +186,7 @@ Answered by the owner, 13 Nov 2026:
 - **AD3: yes, with countermeasures**: our aircraft become targets for DMS Expedition's world-map air defence, with the warning receiver
   (AD2) and avionics A16's flares and chaff, as one aircraft batch.
 - **AD14: patch it**, recorded as a temporary patch that stands down if IRBM fixes it. **Built: Patches 0.19.1**, with a setting (on by
-  default); row 16 in [patches for other authors' faults](temporary-patches.md). Not yet tested in game.
+  default); row 16 in [patches for other authors' faults](temporary-patches.md).
 
 - **The aircraft batch's details (17 Nov 2026)**: see "Built: the aircraft batch" above.
 
@@ -253,7 +252,7 @@ Vehicle's build of 15 Nov 2026; `DMSE` is DMS Expedition's of 12 Nov 2026. Nothi
 
 ## Built: the aircraft batch (17 Nov 2026)
 
-**D'thorga Framework 0.119.0, Vehicles 0.58.0 and Patches 0.21.0, not yet tested in game (rows 139 to 146 of the test pass).** The owner's
+**D'thorga Framework 0.119.0, Vehicles 0.58.0 and Patches 0.21.0.** The owner's
 word, 17 Nov 2026: "let's do the aircraft batch", and the card answers below.
 
 - **AD3, as designed, through DMS Expedition's own interface.** `PhobosFramework.Vehicles.Dmse`, loaded only with Vehicle Framework and DMS

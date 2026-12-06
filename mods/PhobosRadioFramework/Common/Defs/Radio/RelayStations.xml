@@ -5,7 +5,7 @@
     world tiles through a building upgrade, as the second transceiver is fitted). With it, a powered station passes on a convoy's call aimed
     at another colony (a call that reaches any colony is home already). Real basis: a base station's duplexer and a second receiver, so it
     hears and sends at once, as a hilltop repeater does. Cost, work, skill and research are the agent's proposals, matched to the vehicles'
-    repeater kit and a little more for a desk set; the two channels it relays on are the rules' repeaterChannels. Not yet tested in game.
+    repeater kit and a little more for a desk set; the two channels it relays on are the rules' repeaterChannels.
   -->
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>

@@ -2,7 +2,7 @@
 <Defs>
   <!--
     The live systems schematic (Framework 0.363.0; docs/development/vehicle-schematic.md, SC1 and SC5; the owner's answers of 28 Nov 2026:
-    a first slice, the flow sheet first, for one kind of vehicle). Not yet tested in game.
+    a first slice, the flow sheet first, for one kind of vehicle).
 
     One page for every land vehicle with a piston engine: the light, medium, heavy and tracked loadouts and the vehicles built on them. A
     part a vehicle lacks is left out with its pipes, so a truck with no turbocharger draws its air straight from the filter to the engine.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-  <!-- Crew machines (Framework 0.265.0; docs/development/vehicle-crew-machines.md). Not yet tested in game. -->
+  <!-- Crew machines (Framework 0.265.0; docs/development/vehicle-crew-machines.md). -->
 
   <!-- CM2: the cab bunk rests its sleeper faster while its sleep accelerator works. On the game's own bed rest stat, so a caravan's bed, a
        parked cab and the stat's explanation agree; it acts only on the cab bunk. -->

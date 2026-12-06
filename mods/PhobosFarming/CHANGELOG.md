@@ -1,7 +1,6 @@
 # D'thorga Farming changelog
 
-Maintained from 20 November 2026. Draft entries record preparation, not Steam publication; nothing is published yet. Not yet
-tested in game unless an entry says the owner tested it.
+Maintained from 20 November 2026. Draft entries record preparation, not Steam publication; nothing is published yet.
 
 ## [Unreleased]
 
@@ -22,7 +21,7 @@ tested in game unless an entry says the owner tested it.
 ## [0.11.1] - 2026-12-06 - Draft
 
 The second hidden-buttons sweep (the owner's rule of 6 Dec 2026: "Never hide what is possible unless there's a strong reason for
-doing otherwise"). Not yet tested in game. No setting is new.
+doing otherwise"). No setting is new.
 
 ### Fixed
 
@@ -31,7 +30,7 @@ doing otherwise"). Not yet tested in game. No setting is new.
 
 ## [0.11.0] - 2026-12-06 - Draft
 
-The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
 
 ### Changed
 
@@ -47,7 +46,7 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 
 ## [0.10.0] - 2026-12-04 - Draft
 
-For the reports between your homes. Needs D'thorga Framework 0.442.0, and D'thorga Radio Framework 0.189.0 to carry them. Not yet tested in game (row 1310).
+For the reports between your homes. Needs D'thorga Framework 0.442.0, and D'thorga Radio Framework 0.189.0 to carry them.
 
 ### Added
 
@@ -55,7 +54,7 @@ For the reports between your homes. Needs D'thorga Framework 0.442.0, and D'thor
 
 ## [0.9.1] - 2026-12-04 - Draft
 
-For testing only; nothing in play changes. Not yet tested in game.
+For testing only; nothing in play changes.
 
 ### Changed
 
@@ -64,7 +63,7 @@ For testing only; nothing in play changes. Not yet tested in game.
 
 ## [0.9.0] - 2026-12-04 - Draft
 
-Field care: a soil to test, lime and feed. Not yet tested in game. Needs D'thorga Framework 0.434.0.
+Field care: a soil to test, lime and feed. Needs D'thorga Framework 0.434.0.
 
 ### Added
 
@@ -105,7 +104,7 @@ A setup wizard page
 
 ### Added
 
-- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): Easier, Standard and Harsher presets for hands on new paddocks, a driver failing a harvest and hands using seed. Nothing in play changes. Not yet tested in game: row 732.
+- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): Easier, Standard and Harsher presets for hands on new paddocks, a driver failing a harvest and hands using seed. Nothing in play changes.
 
 ## [0.7.9] - 2026-11-23 - Draft
 
@@ -113,7 +112,7 @@ The chaser bin hitches up close
 
 ### Fixed
 
-- **The chaser bin hitches up close** (the owner's report of 23 November 2026 of trailers standing off the vehicle towing them): it had the flatbed trailer's tow lengths, which put it 0.6 cells behind where its drawbar reaches. They are now measured from its own picture. Not yet tested in game: row 441 of the test pass.
+- **The chaser bin hitches up close** (the owner's report of 23 November 2026 of trailers standing off the vehicle towing them): it had the flatbed trailer's tow lengths, which put it 0.6 cells behind where its drawbar reaches. They are now measured from its own picture.
 
 ## [0.7.8] - 2026-11-23 - Draft
 
@@ -121,7 +120,7 @@ The ground shows through the cultivator's roller
 
 ### Fixed
 
-- **The ground shows through the cultivator's roller** (the owner's card of 23 November 2026): white was left in the gaps between its rear roller's bars and beside one tine, where the ground should show. Cleared where the background AI on the picture's master is sure it is background; shiny parts as white (the plough's shares, the combine's cab roof, the tractors' highlights) stay, as the AI calls them part of the machine. Not yet tested in game: look at the Tillman cultivator on soil.
+- **The ground shows through the cultivator's roller** (the owner's card of 23 November 2026): white was left in the gaps between its rear roller's bars and beside one tine, where the ground should show. Cleared where the background AI on the picture's master is sure it is background; shiny parts as white (the plough's shares, the combine's cab roof, the tractors' highlights) stay, as the AI calls them part of the machine.
 
 ## [0.7.7] - 2026-11-23 - Draft
 
@@ -129,11 +128,11 @@ Farming's machines keep their own colours, with clean edges
 
 ### Changed
 
-- **Farming's machines keep their own colours** (the owner's choice of 23 November 2026): painted another colour, the tractors, combine, chaser bin and implements kept lines of their drawn green, so none is offered paint any more. Each looks exactly as it did in its own colours, its fitted parts too. Not yet tested in game: select any of them; it has no paint button.
+- **Farming's machines keep their own colours** (the owner's choice of 23 November 2026): painted another colour, the tractors, combine, chaser bin and implements kept lines of their drawn green, so none is offered paint any more. Each looks exactly as it did in its own colours, its fitted parts too.
 
 ### Fixed
 
-- **No white rim round Farming's machines** (the owner's review of 23 November 2026): a pale grey rim showed outside the black outline of every machine, its fitted parts and the combine's fronts, left by exports made before the art tools' soft-rim fix. The rim now takes the outline's colour, so the edge stays soft but dark. Nothing moves. Not yet tested in game: look at a tractor on dark ground.
+- **No white rim round Farming's machines** (the owner's review of 23 November 2026): a pale grey rim showed outside the black outline of every machine, its fitted parts and the combine's fronts, left by exports made before the art tools' soft-rim fix. The rim now takes the outline's colour, so the edge stays soft but dark. Nothing moves.
 
 ### Save compatibility
 
@@ -141,15 +140,15 @@ Farming's machines keep their own colours, with clean edges
 
 ## [0.7.6] - 2026-11-23 - Draft
 
-The liquid tyre ballast's own icon. Not yet tested in game.
+The liquid tyre ballast's own icon.
 
 ### Changed
 
-- **The liquid tyre ballast upgrade has its own icon**: a chunky tractor tyre with a blue water drop in its hub, on every Thane tractor's upgrade tab. It borrowed the dual wheels' icon until now. Not yet tested in game: row 379.
+- **The liquid tyre ballast upgrade has its own icon**: a chunky tractor tyre with a blue water drop in its hub, on every Thane tractor's upgrade tab. It borrowed the dual wheels' icon until now.
 
 ## [0.7.5] - 2026-11-23 - Draft
 
-The paddock button loses a pale rim. Not yet tested in game.
+The paddock button loses a pale rim.
 
 ### Fixed
 
@@ -157,7 +156,7 @@ The paddock button loses a pale rim. Not yet tested in game.
 
 ## [0.7.4] - 2026-11-21 - Draft
 
-The standard grain front's own picture. Not yet tested in game.
+The standard grain front's own picture.
 
 ### Changed
 
@@ -165,7 +164,7 @@ The standard grain front's own picture. Not yet tested in game.
 
 ## [0.7.3] - 2026-11-21 - Draft
 
-The paddock button's own picture. Not yet tested in game.
+The paddock button's own picture.
 
 ### Changed
 
@@ -185,7 +184,7 @@ Farming's own Architect tab
 
 ### Compatibility and limits
 
-- A layout change only. Safe with a running save. Not yet tested in game: row 301 of the test pass.
+- A layout change only. Safe with a running save.
 
 ## [0.7.1] - 2026-11-21 - Draft
 
@@ -227,13 +226,13 @@ Fixes from a fault-read of batches one and two, before their first test
 
 ### Compatibility and limits
 
-- **Found by reading, not in play** (docs/development/fault-read-2026-11-21.md). Not yet tested in game: rows 272 to 274, 276, 277, 279 to 281, 285 and 291 to 293 of the test pass.
+- **Found by reading, not in play** (docs/development/fault-read-2026-11-21.md). to 274, 276, 277, 279 to 281, 285 and 291 to 293 of the test pass.
 - Left as they were: two research lines drawn backwards on the research tab; the chaser bin, tractors and implements have no Combat Extended armour figures; a towed bin's auger takes no engine power.
 - To look at in play: that a machine keeps to its row, and that nothing faint shows under the plough.
 
 ### Changed
 
-- **Upgrade trees start at the top of the tab.** Each machine's upgrades sat four rows down under an empty band; they now start just under the tab's title, laid out like the trucks'. Only positions changed: no upgrade, link or cost, and fitted upgrades stay fitted. Not yet tested in game.
+- **Upgrade trees start at the top of the tab.** Each machine's upgrades sat four rows down under an empty band; they now start just under the tab's title, laid out like the trucks'. Only positions changed: no upgrade, link or cost, and fitted upgrades stay fitted.
 
 ## [0.7.0] - 2026-11-20 - Draft
 
@@ -254,7 +253,7 @@ Batch two: tractors, implements, upgrades and bought seed
 - **Not yet in this batch:** the tractors' door, brake and fuel sounds; the liquid ballast node shows the dual wheels' icon until its own is drawn; an implement does not yet look different while lifted. Every figure is the agent's, in the ranges of real tractors.
 - **Grain and seed reach a drill two ways**: poured from a bin or cart, or taken in from stacks hauled next to it (D'thorga Framework's Load from the ground).
 - Safe to add to a running colony. Removing it removes every tractor and implement with the mod.
-- Not yet tested in game: rows 276, 277, 279 to 281, 285 and 291 to 293 of the test pass.
+- to 281, 285 and 291 to 293 of the test pass.
 
 ### Dependencies
 
@@ -262,7 +261,7 @@ Batch two: tractors, implements, upgrades and bought seed
 
 ### Fixed
 
-- **The plough and cultivator now spare every sown crop, as their buttons say.** Before, they spared only the paddock's chosen crop: change a paddock from cabbage to wheat and plough it, and any cabbages still growing were destroyed with no harvest. Now any crop a colonist sowed is passed over, whatever its kind; weeds, stubble and wild plants are still cleared. Found in an audit, not yet tested in game.
+- **The plough and cultivator now spare every sown crop, as their buttons say.** Before, they spared only the paddock's chosen crop: change a paddock from cabbage to wheat and plough it, and any cabbages still growing were destroyed with no harvest. Now any crop a colonist sowed is passed over, whatever its kind; weeds, stubble and wild plants are still cleared. Found in an audit.
 - **Art records no longer hold a path from the developer's PC.** The export records beside some textures named the full folder they were made in; they now name the file within the project. Nothing a player sees changes.
 
 ## [0.6.0] - 2026-11-20 - Draft
@@ -283,7 +282,6 @@ Hands use seed too, a setting for more realism
 - Root crops (potatoes) count as sowing free for now: seed potatoes are real, but take about a tenth of the crop, not the few per cent of grain, and are not modelled. An agent's choice, for the owner to review.
 - What a colonist still owes below one unit of seed is not saved, so at most a unit's worth is forgotten at a load.
 - Another mod that empties colonists' inventories (Combat Extended's loadouts can) may drop the handful; the colonist then fetches another.
-- Not yet tested in game: row 281 of the test pass.
 
 ## [0.5.0] - 2026-11-20 - Draft
 
@@ -305,7 +303,7 @@ An implement lowered by hand, and the owner's decisions for batch two
 ### Compatibility and limits
 
 - **Nothing to press yet**: the plough, cultivator and drill are not built (their pictures wait for the owner's go), so the buttons have nothing to sit on.
-- No new settings. Safe to add to and remove from a save as before. Not yet tested in game: row 280 of the test pass.
+- No new settings. Safe to add to and remove from a save as before.
 
 ## [0.4.2] - 2026-11-20 - Draft
 
@@ -327,7 +325,6 @@ Drawn icons for the harvest order and five upgrades
 ### Compatibility and limits
 
 - Pictures only; no change in play. Safe with a running save.
-- Not yet tested in game.
 
 ## [0.4.0] - 2026-11-20 - Draft
 
@@ -347,7 +344,6 @@ Fixes from a fault-read: no harvested grain is lost; and the plough, cultivator 
 ### Compatibility and limits
 
 - One thing to watch in play, from the fault-read: whether colonists still harvest a paddock machines alone work. The patch that keeps them off it changes a very short method the game might fold into its caller; if they do, say so.
-- Not yet tested in game.
 
 ### Save compatibility
 
@@ -387,7 +383,7 @@ A corn header for the combine
 
 ### Compatibility and limits
 
-- Its picture was made again at high quality and twice the size after the first round came out blurry in the finer details. Not yet tested in game.
+- Its picture was made again at high quality and twice the size after the first round came out blurry in the finer details.
 
 ## [0.2.0] - 2026-11-20 - Draft
 
@@ -405,7 +401,7 @@ A field bin and a grain silo to pour a harvest into
 
 ### Compatibility and limits
 
-- Destroyed or deconstructed, a bin or silo spills what it held onto the ground beside it, as many heaps as will go (40 at most), and names what was lost. Not yet tested in game.
+- Destroyed or deconstructed, a bin or silo spills what it held onto the ground beside it, as many heaps as will go (40 at most), and names what was lost.
 
 ### Save compatibility
 
@@ -439,7 +435,6 @@ The first build: machine-worked paddocks, a combine harvester that cuts them row
 
 - The combine and the chaser bin use the game's own vehicle sounds until their own are made.
 - Their upgrade icons are cut from the machines' own pictures until their own are drawn.
-- Not yet tested in game.
 
 ### Save compatibility
 

@@ -7,13 +7,13 @@ inputs, conditions and effects) **has its own page**: [vehicle systems for modde
 vehicles are on [D'thorga Framework for modders](framework-modding.md).
 
 **Status (28 Nov 2026):** new, written from the code of D'thorga Framework 0.365.0 and the shipped XML; every comp and Def extension of
-the vehicle features has a section. **Not yet tested in game** as another modder's vehicle would use it, and names may still change
+the vehicle features has a section. as another modder's vehicle would use it, and names may still change
 before the first public release. For every field of every class, see the reference site's
 [XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page, rebuilt from the code on every change.
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game.** These features are built and shipped, but nothing here has been played by the owner as a modder's
+- These features are built and shipped, but nothing here has been played by the owner as a modder's
   vehicle would use it. The schema may change before the first public release.
 - **Several of these comps are added for you.** D'thorga Framework adds the hitch, the camp, the sling, the litters and the deck tent
   to a vehicle while Defs load, **only when the vehicle has a loadout** (see [How a vehicle gets its systems](vehicle-systems-modding.md#how-a-vehicle-gets-its-systems)).

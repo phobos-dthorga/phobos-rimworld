@@ -7,7 +7,7 @@
     lab. Batch of 5 to match the synthesizer's stock bill (ticks = 250 x 4 x 5). Shape copied from
     VFEFactory_SynthesizeNeutroamine.
     Every figure is a port of the source recipe unless the comment or the README says
-    it is authored. Loaded only while the source mod is active (LoadFolders.xml). Not yet tested in game.
+    it is authored. Loaded only while the source mod is active (LoadFolders.xml).
   -->
 
   <PipeSystem.ProcessDef>

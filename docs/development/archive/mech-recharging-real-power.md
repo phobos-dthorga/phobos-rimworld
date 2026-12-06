@@ -1,6 +1,6 @@
 # Mech rechargers that draw real power
 
-**Status (20 Nov 2026):** built in D'thorga Patches 0.28.0 as a setting, off by default, with its sums in D'thorga Framework 0.198.0. Not yet tested in game. A mech's information card shows its recharger draw (the owner's follow-up request, the same day). Feeding power back to the grid is not built.
+**Status (20 Nov 2026):** built in D'thorga Patches 0.28.0 as a setting, off by default, with its sums in D'thorga Framework 0.198.0. A mech's information card shows its recharger draw (the owner's follow-up request, the same day). Feeding power back to the grid is not built.
 
 The owner's request (20 Nov 2026): "a patch I wish to introduce, that's disabled by default, and I wish to make mechanoids take *real* power when they are recharging."
 

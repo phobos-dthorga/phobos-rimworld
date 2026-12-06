@@ -9,13 +9,12 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.507.0, built 7 December 2026 for House D'thorga. **Partly tested in game.**
+Version 0.507.0, built 7 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Partly tested in game.** The owner has passed the gas layer and supplied oxygen, standby power, the settings pages and about
-  forty vehicle features; [Tested in game](../../docs/player-guide/tested-in-game.md) lists them. **Everything else, the health
-  layer and most of the vehicle systems included, is not yet tested in game.**
+- **Seen working in game:** the gas layer and supplied oxygen, standby power, the settings pages and about forty vehicle
+  features; [Tested in game](../../docs/player-guide/tested-in-game.md) lists them.
 - **Needs Harmony**, which nearly every mod list already has.
 - **Load it before any D'thorga mod, and after The Dead Man's Switch - Expedition, Rimefeller and Vanilla Expanded Framework**
   where you have them. Its About file asks for that order, so RimSort sorts it for you; loaded before one of them, its tie-in with

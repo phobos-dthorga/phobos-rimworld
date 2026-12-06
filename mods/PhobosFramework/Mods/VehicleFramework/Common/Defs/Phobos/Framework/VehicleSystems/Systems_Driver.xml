@@ -8,7 +8,7 @@
     broken hand lowers manipulation. A tired driver (the game's "tired" rest level) is a tenth less fit. The fittest person in a driving seat
     counts; a trailer, an autonomous vehicle or an empty one reads fit. Its own system, so a player can switch it off in the settings' list
     of systems. A worse driver also wears tyres and brakes up to x1.1 (the running gear's and brakes' wear flows read driverFitness).
-    Every stage edge and factor is authored. Not yet tested in game.
+    Every stage edge and factor is authored.
     Framework 0.190.0 (EM11, hours on type): driverExperience, the practice of whoever in a driving seat knows this kind of vehicle best.
     It eases brake and tyre wear down to x0.85 (their wear flows read it) and, in C#, a landing's wear on an aircraft down to x0.6. Never
     speed. Half of it after 40 hours at the wheel of this kind (PracticeRule, authored).

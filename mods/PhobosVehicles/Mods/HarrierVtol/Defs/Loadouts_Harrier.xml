@@ -2,7 +2,7 @@
 <Defs>
   <!--
     The Harrier VTOL Attack Aircraft (potemkinvillager.av8bharrier): a Pegasus turbofan with water injection, the fixed-wing jet's
-    flight profile and the hover check on vertical landings (docs/development/vehicle-turbine-design.md). Not yet tested in game.
+    flight profile and the hover check on vertical landings (docs/development/vehicle-turbine-design.md).
 
     Sources and labels:
     - Lift ratings at sea level: 64.3 kN maximum continuous at 91% rpm, 95.9 kN for 15 s wet at 107% rpm (secondary: All-Aero on the

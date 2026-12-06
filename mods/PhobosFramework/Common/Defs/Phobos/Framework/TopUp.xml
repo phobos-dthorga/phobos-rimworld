@@ -6,7 +6,7 @@
     for the colony's mechanoids. Which machines is said in PhobosTopUpDefs, each in the folder of
     the mod whose machines it names; with none, this work is skipped at once. Since Framework 0.240.0 just below the game's own
     refuelling in hauling (139 against its 140; authored): at 20 it waited behind nearly every other hauling job, and drone platforms
-    sending drones out emptied faster than it came (the owner's report of 23 Nov 2026). Not yet tested in game.
+    sending drones out emptied faster than it came (the owner's report of 23 Nov 2026).
   -->
   <!-- The job both use: fetch one stack and put it straight into the named comp's store (Framework 0.135.0). -->
   <JobDef>

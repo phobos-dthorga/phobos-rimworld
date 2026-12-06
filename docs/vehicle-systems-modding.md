@@ -1089,7 +1089,7 @@ and decides what is wanted.
 (a bigger radiator, a cargo hook, a cab fridge). A tune is a named setting of the engine, the gearing or the boost, chosen per vehicle.
 A grade says how well a part is made (salvaged, standard, heavy-duty). A family is a button that orders several fittings at once. A fit set
 is what another faction's vehicle may be found with. The player orders all of them from the vehicle's fittings window, and a mechanic does
-the work with the Construction skill. **Not yet tested in game.**
+the work with the Construction skill.
 
 Gotchas first:
 
@@ -1571,7 +1571,7 @@ carries a `costList`, the bill writes the same cost there too. Node keys are onl
 The schematic is a live flow sheet of a vehicle's systems (Framework 0.363.0): parts as plain symbols joined by pipes in the colour of what
 they carry, each part tinted by its reading and its health. The player opens it from a button on the Dashboard tab, in the Operator and
 Engineer display modes, on their own vehicles. Pointing at a part lights it on the vehicle; clicking opens the Systems tab at its system.
-**Not yet tested in game.** A page is a `PhobosVehicleSchematicDef`, and one serves every vehicle of a kind: a node whose role or system the vehicle lacks is left out, with its
+A page is a `PhobosVehicleSchematicDef`, and one serves every vehicle of a kind: a node whose role or system the vehicle lacks is left out, with its
 pipes. Our one page, `PhobosVehicleSchematic_PistonLand` (`Schematics.xml`), trimmed to two nodes and a pipe; its layout is authored:
 
 ```xml
@@ -1646,7 +1646,7 @@ shapes (`scripts/art/cutaway_shapes.py`), so the layers fit exactly.
 A shaft load is something the engine drives besides its wheels: a water pump, a fan, a compressor, a pump on a power take-off. Each Def is
 one load, applied to every vehicle with a piston or turbine drivetrain on the ground whose `available` holds, so another mod adds a load
 with a Def and no C#. What it takes comes off the power left for driving, and is burned as fuel and turned to heat with the rest; the
-Systems tab lists it. The alternator is not a Def: it is worked out from the electrics. **Not yet tested in game.** From D'thorga Farming
+Systems tab lists it. The alternator is not a Def: it is worked out from the electrics. From D'thorga Farming
 (`mods/PhobosFarming/Common/Defs/Phobos/Farming/ShaftLoads.xml`); the share is authored and approximate:
 
 ```xml
@@ -1724,8 +1724,7 @@ quest comes is a player setting. The design is in [the contracts record](develop
 
 ### Visits to parked vehicles
 
-Colonists use the colony's parked vehicles by themselves: to sit with the radio, to hotbox, to warm up and to nap. **Not yet tested in
-game.** `PhobosVehicleVisitDef` is one reason to visit: the job that walks the visitor over and climbs them into a passenger seat, how long
+Colonists use the colony's parked vehicles by themselves: to sit with the radio, to hotbox, to warm up and to nap. `PhobosVehicleVisitDef` is one reason to visit: the job that walks the visitor over and climbs them into a passenger seat, how long
 they may stay, and a worker class that says what the vehicle offers and when they are done. From `Visits.xml`:
 
 ```xml

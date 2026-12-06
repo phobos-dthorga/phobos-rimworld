@@ -5,7 +5,6 @@
     report of 23 Nov 2026: drone bays almost never full, and drone wrecks "littered all over the place"). Which drones is said in
     PhobosRecallDefs, each in the folder of the mod whose drones it names; with none, the work is skipped at once and nothing is looked
     at. Calling drones home needs no Def here: Phobos.Framework.Recall.GameComponent_PhobosRecall looks at them every 250 ticks.
-    Not yet tested in game.
   -->
   <JobDef>
     <defName>PhobosFramework_ReclaimWreck</defName>

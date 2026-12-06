@@ -12,20 +12,20 @@ anything "strikingly visual and playful" would be of high benefit. This is the r
 proposal answers for itself (what it lets the player do, stops them doing, and changes), figures and costs are the agent's and labelled,
 and the owner's call is asked at the end.
 
-**Status, 11 Nov 2026:** the owner agreed with every lean below. **Built in Framework 0.78.0** (not yet tested in game): P1 steps one and
+**Status, 11 Nov 2026:** the owner agreed with every lean below. **Built in Framework 0.78.0**: P1 steps one and
 two together (the coloured letter and the report window), G1 (the last-day graphs, temperatures and levels as two graphs rather than one,
 so each keeps its own scale) and P7a in the report window only (the Health tab and the fleet board's tooltip are still to come). Batch A
 is generated (18 pictures, about US$0.98 spent, under the US$2.50 estimate) and waits for the owner's picks; the letter keeps the game's
 letter picture until then. The damage sheet draws Vehicle Framework's picture through reflection: a 1.7 build cannot call its methods
 that take Unity types directly.
 
-**Built in Framework 0.79.0** (11 Nov 2026, the owner's go for "two or three slices" overnight; not yet tested in game): P7a in the
+**Built in Framework 0.79.0** (11 Nov 2026, the owner's go for "two or three slices" overnight): P7a in the
 Health tab too (its own column; hovering the picture also lights the part on the map), P2 (the fleet board's thumbnails, fuel and
 worst-part gauges, and the check-engine lamp for the status) and G2 (a 16-pixel line of the last day under each Dashboard gauge, in
 Operator and Engineer). Still to come from P7a: the damage sheet in the fleet board's tooltip, which needs a drawn tooltip rather than
 the game's text one. Next in order: P7b, the range on the world map.
 
-**Batch A picked and wired in Framework 0.79.1 and Medical 0.13.1** (11 Nov 2026; not yet tested in game). The owner picked diagnose #2,
+**Batch A picked and wired in Framework 0.79.1 and Medical 0.13.1** (11 Nov 2026). The owner picked diagnose #2,
 jump-start #2, tyre set #1, brake pad set #2, engine service kit #1, drive belt #1 and #1 of the three category icons. Masters are on
 `art-masters`, the attempts not picked on `art-references`; each sprite's record sits beside it. Every borrowed picture in the table
 below is now replaced except the vehicle bodies (batch B) and the Medical placeholders (batch C). **Batches B and C done 12 Nov 2026** ([the night's record](../../assets/phobos-vehicles/requests/night-2026-11-12-record.md)): the tipper, drill
@@ -34,7 +34,7 @@ model's night-3 candidates (Medical 0.14.1), so nothing in the vehicle or medica
 letter picture (agent's choice): the game tints a letter's icon one colour and draws it in a small oblong, so a full-colour clipboard
 would read worse than the envelope players know.
 
-**The owner's next four slices, built 11 Nov 2026** (owner: "Slices #1 through #4, step-wise if necessary"; not yet tested in game):
+**The owner's next four slices, built 11 Nov 2026** (owner: "Slices #1 through #4, step-wise if necessary"):
 Framework 0.84.0, G3 (event marks on every graph, from a small saved event log) with the rest of P7a (click a part on the picture; the
 picture beside the mouse on the fleet board); 0.85.0, P7b (the caravan's reach on the fuel aboard, over Vehicle Framework's own world
 costs; caravans only, not a vehicle parked on a map); 0.86.0, G4 (the fifteen-day wear rings and the Health tab's Wear block); 0.87.0,
@@ -182,7 +182,7 @@ Lets: scan a fleet without reading. Stops: nothing. Changes: the board is glance
 The owner, 20 Nov 2026: "our Fleet feature/page is overdue for a refresh and update given all the new features as of late". Owner's
 choices by card the same day: **a list plus a detail pane**; **grouped by place**; and listing **trailers under their tractor, hulls
 waiting to be stripped, and vehicles you could claim**. Lost vehicles (a dropped sling load, a lost convoy) were on no list at all,
-a gap closed in the same change (agent's choice, for the owner to revise). Not yet tested in game: row 271.
+a gap closed in the same change (agent's choice, for the owner to revise).
 
 | What | As built |
 | --- | --- |

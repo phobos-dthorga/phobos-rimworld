@@ -2,7 +2,7 @@
 <Defs>
   <!-- Framework 0.399.0 (Phobos.Framework.Work.SplitAttention; the owner's card of 1 Dec 2026, for the radio's calls on the go: "small cut,
        close calls"). Held while a person does something that needs close attention beside their work, such as talking someone through
-       surgery by radio. The 15% is the agent's authored figure, a gameplay choice. Not yet tested in game. -->
+       surgery by radio. The 15% is the agent's authored figure, a gameplay choice. -->
   <HediffDef>
     <defName>PhobosSplitAttention</defName>
     <label>split attention</label>

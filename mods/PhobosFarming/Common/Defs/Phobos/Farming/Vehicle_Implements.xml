@@ -8,7 +8,7 @@
     Lift buttons do it by hand. The owner's decisions of 20 Nov 2026: the plough works 1 cell, as drawn (a three-furrow plough); the
     cultivators two models under one button; the drill's attempt 2. Widths, draught (Iowa State's medium soil, a cell taken as 1.5 m),
     weights and the hopper are authored [A], approximate. Their upgrade trees are in UpgradeTrees_BatchTwo.xml.
-    Part keys are saved by position: append only, never reorder. Each faces north, its hitch at the top. Not yet tested in game.
+    Part keys are saved by position: append only, never reorder. Each faces north, its hitch at the top.
   -->
   <Vehicles.VehicleDef Name="PhobosFarming_ImplementBase" ParentName="BaseVehiclePawn" Abstract="True">
     <fillPercent>0.3</fillPercent>

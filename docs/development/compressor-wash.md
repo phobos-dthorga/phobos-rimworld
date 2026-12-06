@@ -1,6 +1,6 @@
 # Compressor wash (26 Nov 2026)
 
-**Status (26 Nov 2026):** built in D'thorga Framework 0.300.0. Not yet tested in game: row 539.
+**Status (26 Nov 2026):** built in D'thorga Framework 0.300.0.
 
 How engines work now: [systems/engines-and-drivetrain.md](systems/engines-and-drivetrain.md). This record keeps the design and its reasons.
 

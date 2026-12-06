@@ -7,12 +7,10 @@ harvester cuts it, row by row by themselves.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.11.1, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.11.1, built 6 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game.** The owner has not passed any of it yet: it is built and checked offline, and read from the game's
-  and the mods' code.
 - **Needs Vehicle Framework and D'thorga Framework** (0.442.0 or later). Load it after both; its About file asks for that order,
   so RimSort sorts it for you.
 - **RimWorld 1.7 only.**

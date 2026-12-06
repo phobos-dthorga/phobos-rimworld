@@ -11,7 +11,6 @@
     - The torque curve, efficiency (0.85: gears, a torque converter's losses at work) and drag areas are authored; drag is the one fixed
       figure per class the rules allow, small at a tractor's speeds.
     Empty masses are each vehicle's own (PhobosVehicleFiguresExtension), so the two models of a size share one drivetrain.
-    Not yet tested in game.
   -->
   <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
     <defName>PhobosDrivetrain_ThaneT60</defName>

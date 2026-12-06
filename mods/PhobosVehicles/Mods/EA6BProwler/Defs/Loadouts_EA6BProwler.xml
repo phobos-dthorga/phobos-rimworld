@@ -3,7 +3,7 @@
   <!--
     The EA-6B Prowler Electronic Attack Aircraft (potemkinvillager.ea6bprowler), a twin-engined jamming jet on the fixed-wing framework,
     taken into the fold as the A-10 was (owner, 22 Nov 2026: "full, with ICAP upgrades"; docs/development/ea6b-prowler.md, which lists every
-    figure with its source). Not yet tested in game.
+    figure with its source).
 
     Its two engines are two parts of their own (EnginePort, EngineStarboard), bound as the A-10's are: with one out the turbine model halves
     the thrust available. The hydraulics and the fin-top receivers are D'thorga Patches' parts (its parts list for the Prowler); without it

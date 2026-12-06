@@ -1,6 +1,6 @@
 # Water tap: research and decisions (4 Nov 2026)
 
-The record behind [D'thorga Water Tap](../../mods/PhobosWaterTap/README.md). **Not yet tested in game.** The player guide is the mod's README; this
+The record behind [D'thorga Water Tap](../../mods/PhobosWaterTap/README.md). The player guide is the mod's README; this
 holds the search, the code readings and who chose what. The code readings are of Dubs Bad Hygiene (DBH, by Dubwise) on 1.7, decompiled to the ignored
 `.local/decompiled/DBH-1.7`, and summarised here in our own words.
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The armour kits' own stats (D'thorga Framework 0.158.0; docs/development/vehicle-militarised-service-vehicles.md, "The kits"). A kit's
-       armour is written on its node, part by part, and its weight goes in Phobos_KitKilograms (AircraftUpgrades.xml). Not yet tested in game. -->
+       armour is written on its node, part by part, and its weight goes in Phobos_KitKilograms (AircraftUpgrades.xml). -->
   <Vehicles.VehicleStatDef>
     <!-- The EMP hardening kit (owner, 19 Nov 2026: hardening is its own kit): above zero, the vehicle's electrics take the military EMP
          rating of the vehicle rules instead of a worse one (EmpHardeningPatch). -->

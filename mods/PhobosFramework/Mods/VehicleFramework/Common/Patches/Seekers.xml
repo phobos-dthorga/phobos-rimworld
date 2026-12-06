@@ -2,7 +2,7 @@
 <Patch>
   <!-- D'thorga Framework 0.482.0 (docs/development/aircraft-countermeasures.md, ACM10): what other authors' anti-aircraft missiles home on, so
        flares lure the heat seekers and chaff the radar-guided ones. Marks the Defs only; nothing else about them changes. Each does nothing
-       where its mod is not loaded. A guided shot not named here is read by its name (Seekers.cs). Not yet tested in game. -->
+       where its mod is not loaded. A guided shot not named here is read by its name (Seekers.cs). -->
 
   <!-- The Dead Man's Switch - Expedition's Stinger: an infrared seeker, as the real one. -->
   <Operation Class="PatchOperationAddModExtension">

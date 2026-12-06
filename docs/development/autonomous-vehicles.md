@@ -11,9 +11,9 @@ buttons' own pictures (queued for night 16), crewless rounds, and the turret rad
 Nothing is tested in game. [Step 10, crewless trucks in a caravan](#step-10-crewless-trucks-in-a-caravan-designed-1-dec-2026-not-built), is designed (the owner's cards of 1 Dec 2026), not built.
 [Step 11, trading by radio](#step-11-trading-by-radio-designed-1-dec-2026), is built (Framework 0.400.0, Radio 0.136.0; the owner's cards of 1 Dec 2026). The owner, 3 Dec 2026: "trading by proxy works fantastically well".
 [Step 12, sending crewless trucks by hand](#step-12-sending-crewless-trucks-by-hand-3-dec-2026), and trades and orders on a hand-held, are built (Framework 0.407.0
-and 0.408.0, Radio 0.146.0 and 0.148.0; the owner's word and two answers of 3 Dec 2026), not yet tested in game.
+and 0.408.0, Radio 0.146.0 and 0.148.0; the owner's word and two answers of 3 Dec 2026).
 [Step 13, driving from a convoy with a slow-scan console](#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026), is built (Framework 0.409.0,
-Radio 0.149.0, Vehicles 0.139.0; the owner's word of 3 Dec 2026), not yet tested in game.
+Radio 0.149.0, Vehicles 0.139.0; the owner's word of 3 Dec 2026).
 
 The owner, 24 Nov 2026: "the real feature I wish to implement soon is autonomous vehicles and perhaps their weapon systems too, all
 via our radio framework." **[O]** It builds on what the owner chose on 18 and 19 Nov 2026 in
@@ -147,7 +147,7 @@ flowchart LR
 
 ### Step 2: radios fitted to vehicles (Radio 0.10.0)
 
-Built 24 Nov 2026, not yet tested in game.
+Built 24 Nov 2026.
 
 - **The seam [code: `Services/CarriedRadios.cs`]:** the net now counts a radio built into a pawn of the colony that is not a person
   (a vehicle; a mechanoid later), besides worn hand-helds. A tie-in registers a rule (`ICarriedRadioRule`) that says what each one
@@ -174,7 +174,7 @@ Built 24 Nov 2026, not yet tested in game.
 
 ### Step 3: driven from a station (Framework 0.278.0, Radio 0.11.0)
 
-Built 24 Nov 2026, not yet tested in game.
+Built 24 Nov 2026.
 
 - **D'thorga Framework's vehicle part holds it [code: `src/PhobosFramework.Vehicles/Remote/RemoteControl.cs`]:** a comp,
   `CompPhobosRemoteControl`, that keeps the player's ask ("Drive from a station", a button), the lost-link choice (a button, hold by
@@ -228,7 +228,7 @@ Built 24 Nov 2026, not yet tested in game.
 
 ### Step 4: the kit on the trucks (Vehicles 0.117.0, Radio 0.12.0)
 
-Built 24 Nov 2026, its antenna picture 25 Nov 2026 (Vehicles 0.117.2); not yet tested in game.
+Built 24 Nov 2026, its antenna picture 25 Nov 2026 (Vehicles 0.117.2).
 
 - **Retired 30 Nov 2026 (Vehicles 0.136.2, Radio 0.113.2, Framework 0.395.0) [O: the owner's card, "Fitting only"]:** the node below
   was offered beside the kit fitting of step 6, so a truck could be given the kit twice. The trucks now take the fitting like every
@@ -251,7 +251,7 @@ Built 24 Nov 2026, its antenna picture 25 Nov 2026 (Vehicles 0.117.2); not yet t
 
 ### Step 5: the operator (Radio 0.12.0)
 
-Built 24 Nov 2026, not yet tested in game.
+Built 24 Nov 2026.
 
 - **The work [code: `src/PhobosRadio/Work/RemoteOperation.cs`, `Common/Defs/Work.xml`]:** the work type **Remote operation**
   (Work tab "remote", high in the list [A]; intellectual work, no skill asked [A]; off for slaves, as research is). A station that serves a
@@ -270,7 +270,7 @@ Built 24 Nov 2026, not yet tested in game.
 
 ### Step 6: the picture link and remote guns (Framework 0.280.0, Radio 0.15.0)
 
-Built 25 Nov 2026, not yet tested in game. The owner's cards of 25 Nov 2026: **third-party vehicles come in, by a fitting for any
+Built 25 Nov 2026. The owner's cards of 25 Nov 2026: **third-party vehicles come in, by a fitting for any
 vehicle [O]**; **remote guns are the turrets no seat works [O]**; **they fire on a picture link, or with the setting [O]**, the same
 rule with or without the Radio Framework. The first remote guns were other authors', such as GTek's L-ATV's, which already fire
 with nobody aboard; **our own remote weapon station (MV8) followed in Vehicles 0.119.0**, under the same rule on any truck, kit or not, by
@@ -334,7 +334,7 @@ Each part states its cost in this record before it is built, as the radio's rule
 
 ### Step 7a: the route level (Framework 0.281.0)
 
-Built 25 Nov 2026, not yet tested in game, on the owner's go ("You may proceed") and the cards above. Needs no other mod.
+Built 25 Nov 2026, on the owner's go ("You may proceed") and the cards above. Needs no other mod.
 
 - **The kit [code: `Fittings_Route.xml`]:** "route kit", a fitting for any vehicle with a D'thorga loadout, on a new **sensor bar**
   every land vehicle has (`RouteKitMount`). 30 steel, 4 components and an advanced component, as the owner chose for the remote control
@@ -399,7 +399,7 @@ Built 25 Nov 2026, not yet tested in game, on the owner's go ("You may proceed")
 
 ### Step 7b: the mechanitor level (Framework 0.282.0)
 
-Built 25 Nov 2026, not yet tested in game, on the owner's go ("Let's do 7b") and the cards of 25 Nov 2026. Needs Biotech and Vehicle
+Built 25 Nov 2026, on the owner's go ("Let's do 7b") and the cards of 25 Nov 2026. Needs Biotech and Vehicle
 Framework (D'thorga Framework's new tie-in folder `Mods/VehiclesBiotech`); no radio.
 
 - **The kit [code: `Mods/VehiclesBiotech/.../MechLink.xml`]:** "mech control link", a fitting for any vehicle with a D'thorga loadout
@@ -581,8 +581,7 @@ flying or about to fly brighter and its stop's number shaded. Drawn from the rou
 ### Supply runs by air (Framework 0.340.0)
 
 The owner, 27 Nov 2026: "1, 2, 3, and 4", the fourth being road-work-six's idea of a helicopter's round that lifts a cargo net at one stop
-and sets it down at the next; by card, **what it lifts: your pick, else a net** [O], and **too heavy: wait and say why** [O]. Not yet tested
-in game (row 668).
+and sets it down at the next; by card, **what it lifts: your pick, else a net** [O], and **too heavy: wait and say why** [O].
 
 **As built [code: `Flight/Rounds.cs`: `RoundSlingOrder`, `RoundStop.sling`/`liftThis`, `CompPhobosRound.SlingAtStop`; `Sling/CompPhobosSling.cs`:
 `QuietRefusal`, `HookQuietly`, `NearestNet`, `LeaveInDepot`]:** for an aircraft with a working cargo hook, **Its stops** offers the sling's
@@ -602,8 +601,7 @@ the game never pauses to ask; a helicopter cannot land on top of what hangs belo
 
 ### Supply runs by air, round two: depots (Framework 0.343.0)
 
-The owner, 27 Nov 2026: "1, 2, 3, and 4", the second being pick-up from a depot by air; by card, **its own folded net** [O]. Not yet tested in
-game (row 675).
+The owner, 27 Nov 2026: "1, 2, 3, and 4", the second being pick-up from a depot by air; by card, **its own folded net** [O].
 
 **As built [code: `CompPhobosSling.LeaveInDepot`, `CollectFromDepot`; `CompPhobosRound.SlingAtStop`; `CargoNet.xml`'s `minifiedDef`]:** the
 cargo net folds (a minified thing). Leaving a net's load at a depot, the contents go in and **the empty net is folded and kept aboard**
@@ -668,7 +666,7 @@ second try as its turning top, on a pedestal of its own (paid picture, the owner
 
 **Slices [A]:** (1) the turret, its art, coax link, firing rule and operator hands; (2) its own radio link, then the measurement.
 
-**Slice 1, built (Radio 0.18.0), not yet tested in game.** What differs from the design above:
+**Slice 1, built (Radio 0.18.0).** What differs from the design above:
 - **[code: `Comps/CompRemoteTurret.cs`, `Services/RadioNet.ServeTurrets`, `Physics/RemoteTurretRule`]** The building is the game's
   turret (`Building_PhobosRemoteTurret`), finding no target while it may not fire and taking a forced target only while watched; no
   patch. Turrets register with the net as they spawn; its pass gives each the powered station on its feedline and a hand after the
@@ -683,7 +681,7 @@ second try as its turning top, on a pedestal of its own (paid picture, the owner
   three overrides (it has the same hooks), and a patch shaped as Combat Extended's own for the game's mini-turret: the class swapped, the
   steel belt removed, the gun made CE-compatible with its .50 BMG from a 200-round magazine [figures A].
 
-**Slice 2, built (Radio 0.20.0), not yet tested in game.** Its own radio (`CompProperties_Radio` on the turret: the vehicle control radio's
+**Slice 2, built (Radio 0.20.0).** Its own radio (`CompProperties_Radio` on the turret: the vehicle control radio's
 figures, a whip two metres up [A]) joins the net as a fixed radio (`RadioNet.CollectTurretRadios`): one more link per station for each
 turret no coax reaches, worked out in the net's pass as a hand-held's is. While enemies are about it asks a control channel and its
 picture, as a driven vehicle does; otherwise it stands by, its link worked out but no channel held [A]. Coax first: a turret on a

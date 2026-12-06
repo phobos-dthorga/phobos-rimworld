@@ -10,7 +10,7 @@ road](vehicles-on-the-road.md). [Back to the guide](README.md).
 
 ## Read this first
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#the-vehicle-workshop) lists for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#the-vehicle-workshop), for this chapter.
 1. **Build a vehicle parts bench early**: research **vehicle parts**, then find it in the Architect's **D'thorga** tab, under
    **Motor pool**. Every part, service kit, booster pack and refill of ours is made only there.
 2. **Tick Vehicle parts in at least one stockpile or shelf.** Kits and parts have a storage category of their own, and stockpiles
@@ -357,7 +357,7 @@ still be fitted on its own below.
   is one whatever the vehicle**.
 - **Demanding work needs a minimum Construction skill**; a mechanic below it is told why.
 - **Builders bring the supplies for fittings, tunes, repairs and services as well as haulers**, so construction drones such as
-  the uca can fetch and fit them on their own, and two people never fetch the same part. Not yet tested in game.
+  the uca can fetch and fit them on their own, and two people never fetch the same part.
 - **What haulers bring is laid out beside the vehicle, not loaded into it**: it takes no cargo room and
   adds no weight, so a jet with a small hold can be refitted, and services and repairs work the same way. The vehicle's inspect
   line lists what is laid out. Supplies already in the hold that the work needs are taken out of it and laid out too. Anything
@@ -369,7 +369,7 @@ still be fitted on its own below.
   and tune** and **Bigger vehicles cost more to fit and tune**. Taking one off refunds a share of what it cost. Other mods'
   upgrades keep their own costs.
 - **An upgrade starts once all its materials are in the vehicle, and builders bring them as well as haulers**, so construction
-  drones such as the uca can fetch and fit upgrades on their own. Not yet tested in game.
+  drones such as the uca can fetch and fit upgrades on their own.
 - **An upgrade waiting for research refuses, and names the project.** In **Fittings and tunes**, a fitting, grade or tune your
   research has not reached shows faded with **Needs research** across its foot; rest the mouse on it for the project's name.
 

@@ -1,6 +1,6 @@
 # The nearest helper goes (2 Dec 2026)
 
-**Status (2 Dec 2026):** built in D'thorga Medical 0.42.0 and D'thorga Framework 0.402.0, not yet tested in game (row 980).
+**Status (2 Dec 2026):** built in D'thorga Medical 0.42.0 and D'thorga Framework 0.402.0.
 
 ## Where it came from
 

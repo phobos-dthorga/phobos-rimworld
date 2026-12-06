@@ -1,6 +1,6 @@
 # A chip detector: wear seen before it breaks (28 Nov 2026)
 
-**Status (30 Nov 2026):** built in Framework 0.365.0, not yet tested in game (row 740); see [As built](#as-built-framework-03650). The
+**Status (30 Nov 2026):** built in Framework 0.365.0; see [As built](#as-built-framework-03650). The
 owner chose by card to build all three of the schematic's missing parts, "each with its own record first" ([the schematic record](vehicle-schematic.md),
 M3), and answered this record's questions on the Decisions page the same day. CD5 built in Framework 0.374.0 (row 767); CD7's
 picture shipped in Framework 0.394.2 (the owner's pick of 30 Nov 2026, a paid redraw after the night run's tries).
@@ -98,7 +98,7 @@ So the risk is none and it has no setting of its own: switching off the lubricat
 
 ## As built (Framework 0.365.0)
 
-Not yet tested in game: row 740. What differs from the model above, and the choices the build made:
+What differs from the model above, and the choices the build made:
 
 - **Where it is kept** (CD1, `OilMetal`): each engine's and rotor gearbox's metal by part key, saved with the vehicle; the worst engine's
   is `oilMetal` (the land lubrication system and the aircraft engine oil system) and the worst gearbox's `gearboxMetal` (the rotor drive).

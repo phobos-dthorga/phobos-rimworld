@@ -9,7 +9,6 @@ look inside and watch. [Back to the guide](README.md).
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Needs D'thorga Framework.** With **D'thorga Farming** your fields use what it makes; without it, quicklime and urea are goods to sell.
 - **Build the lime kiln first, and alone if you like.** It needs no electricity and little research. The other four machines only pay as a whole.
 - **The urea works needs the kiln's gas**, and the kiln's blower needs electricity to draw it off. No burning kiln, no urea.

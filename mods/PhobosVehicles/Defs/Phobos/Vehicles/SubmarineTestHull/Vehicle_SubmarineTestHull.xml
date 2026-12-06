@@ -2,7 +2,7 @@
 <Defs>
   <!--
     A hull for trying out D'thorga Framework's submersibles, and the framework's first consumer (docs/development/submarine-framework.md). NOT a vehicle players build: it has no place in
-    the Architect and appears only through the dev action "Vehicle systems: spawn a submersible". It wears the Seabed Crawler's base hull (Vehicles 0.38.0), being the same size, and has no upgrade tree because it is not a design. All figures authored. Parts are saved by position: append only. Not yet tested in game.
+    the Architect and appears only through the dev action "Vehicle systems: spawn a submersible". It wears the Seabed Crawler's base hull (Vehicles 0.38.0), being the same size, and has no upgrade tree because it is not a design. All figures authored. Parts are saved by position: append only.
     4 x 9 cells, drawn 5 x 10, in step with the Seabed Crawler (owner, 11 Nov 2026); the columns run x -1 to 2, z -4 to 4, as the game lays an even width out.
   -->
   <Vehicles.VehicleDef ParentName="BaseSeaVehicle">

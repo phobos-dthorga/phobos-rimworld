@@ -2,7 +2,6 @@
 <Defs>
   <!--
     Vanilla Vehicles Expanded's aircraft with more than one engine part or a rotor drive (docs/development/vehicle-power-and-lift-design.md).
-    Not yet tested in game.
 
     - The Frog and the Toad are thrust-lifted pods with three and four thrusters of their own (FirstThruster and so on), bound as
       their engines: each one lost takes its share of lift, and a pod whose thrusters cannot lift it will not launch (the player's
@@ -255,7 +254,7 @@
   <!--
     The Smuggler and the Warbird (Framework 0.110.0): until now both ran the generic aircraft loadout. They get loadouts of their own for their
     avionics and flight hydraulics (on their Servos part). Both still have the generic loadout's turbofan: a piston engine for an aircraft needs
-    its own engine model, set aside (docs/development/vehicle-avionics.md, L5). Not yet tested in game.
+    its own engine model, set aside (docs/development/vehicle-avionics.md, L5).
   -->
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
     <defName>PhobosVehicleLoadout_VVE_Smuggler</defName>

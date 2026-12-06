@@ -5,7 +5,7 @@ storage, or gathers loose things by itself.** Part of D'thorga Vehicles. [Back t
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#working-vehicles) lists for working vehicles.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#working-vehicles), for working vehicles.
 - **Set up needs someone aboard and the engine running**; then the crew may get out. **If the engine stops, the work stops.**
 - **The drill rig burns close to 100 chemfuel a day**: its 160 tank lasts under two days. A grid within 6 cells of its power point
   runs it without fuel.

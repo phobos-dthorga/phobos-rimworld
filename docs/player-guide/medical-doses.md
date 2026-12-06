@@ -5,7 +5,7 @@ by what it does, never by its name. Part of D'thorga Medical. [Back to Medical](
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#medical) lists for Medical.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#medical), for Medical.
 - **People in pain fetch their own painkillers by default. Check your drug policies first**: addiction and overdose are real.
 - **Long-term care is off until you turn it on** (Settings, Emergency dosing): steadying moods, easing addictions, healing old wounds,
   regrowing parts.

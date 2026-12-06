@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- What the survey truck and drill rig share (docs/development/vehicle-survey-truck.md, vehicle-drill-rig.md). Figures authored. Not yet tested in game. -->
+  <!-- What the survey truck and drill rig share (docs/development/vehicle-survey-truck.md, vehicle-drill-rig.md). Figures authored. -->
   <Vehicles.VehicleStatDef>
     <defName>Phobos_ScanRate</defName>
     <label>scan rate</label>

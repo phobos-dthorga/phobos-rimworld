@@ -1,11 +1,11 @@
 # Life on the air: colonists who use the radio by themselves (28 Nov 2026)
 
 **Status (29 Nov 2026):** slice 1, "the air is alive", is built in Radio Framework 0.63.0 with D'thorga Framework 0.379.0 (RN1, RN2 and
-RN6 in part, RN7, RN8, RN9; [as built](#as-built-radio-framework-0630-28-nov-2026)), not yet tested in game (rows 778 to 780). Slice 2, "the
+RN6 in part, RN7, RN8, RN9; [as built](#as-built-radio-framework-0630-28-nov-2026)). Slice 2, "the
 operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
-([as built](#as-built-radio-framework-0730-28-nov-2026-slice-2-the-operator-decides)), not yet tested in game (rows 804 and 805). Slice 3,
+([as built](#as-built-radio-framework-0730-28-nov-2026-slice-2-the-operator-decides)). Slice 3,
 "acting on what is heard" (RN16, RN17, RN10, RN20, and RN6's urgent kind), is built in Radio Framework 0.76.0
-([designed and built](#slice-3-acting-on-what-is-heard-radio-framework-0760-28-nov-2026)), not yet tested in game (rows 817 to 820). Slice
+([designed and built](#slice-3-acting-on-what-is-heard-radio-framework-0760-28-nov-2026)). Slice
 4, "the world answers", is [designed](#slice-4-the-world-answers-radio-framework-0770-and-0800-29-nov-2026): RN32, each settlement's own
 kit, is built in Radio Framework 0.77.0 (row 821); RN24, RN11, RN12, RN13 and RN14 in 0.80.0 (rows 822 to 826), with the first forms of
 [word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842), RN18 and RN27 in Radio Framework 0.83.0 with D'thorga Framework 0.387.0 (rows 843 and 844). [Slice 6](#slice-6-the-owners-five-1-dec-2026),
@@ -267,7 +267,7 @@ Grades are the agent's proposals until the owner confirms them; defaults follow 
 
 ## As built (Radio Framework 0.63.0, 28 Nov 2026)
 
-Slice 1, on the owner's word ("Shall we get started with Slice #1?"). Not yet tested in game: rows 778 to 780. Only what differs from the
+Slice 1, on the owner's word ("Shall we get started with Slice #1?"). Only what differs from the
 rows above is written here; what the version delivered is in the radio's changelog.
 
 - **One setting**, *Colonists talk on the radio by themselves*, on (no risk: mood and the social log only, the agent's grade). Off, the
@@ -364,7 +364,7 @@ own "disturbed sleep"), and the Log.
 
 RN16, RN17, RN10 and RN20, with RN6's urgent kind, on the owner's card of 28 Nov 2026 (slices for the night: "Life on the air, slice
 3"). Written before building, with its cost, as the radio's performance rule asks. Every choice below not in the rows is the agent's
-[A], for the owner to revise. Not yet tested in game: rows 817 to 820.
+[A], for the owner to revise.
 
 **What it lets, stops and changes, and who notices** (the four questions): it **lets** a colonist alone at the edge of the map be saved
 by their radio, and lets the colony react to a threat before the player does; it **stops** a downed miner bleeding out unheard and the
@@ -549,7 +549,7 @@ colonists keep chatting; **who notices**: every faction (by its kit), the radio 
 ### As built (Radio Framework 0.80.0, 29 Nov 2026)
 
 RN24, RN11, RN12, RN13 and RN14 as designed above, with the first forms of RN44 and RN45 ([word of mouth](#group-g-word-of-mouth-where-there-is-no-radio),
-the owner's direction of the same day). Not yet tested in game: rows 822 to 826 and 832. Shipped as **0.80.0**, not 0.78.0 as first
+the owner's direction of the same day). and 832. Shipped as **0.80.0**, not 0.78.0 as first
 planned: the radar session's 0.79.0 landed first, and a later version keeps the history in order [A].
 
 - **Figures** are named in `WorldRule` (game-free, tested), not the rules Def, because the rules file held another session's unfinished
@@ -683,7 +683,7 @@ a colonist's company mean, and what Social and Medicine are worth away from the 
 
 #### As built (Radio Framework 0.81.0, 29 Nov 2026)
 
-As designed above; not yet tested in game (rows 835 to 839). Only what the design leaves open is written here.
+As designed above. Only what the design leaves open is written here.
 
 - **One rule in code**: `WordOfMouth.StandsIn` (a faction keeps no radio, or the map's stations reach none of its towns) and
   `WorldRule.ByWordOfMouth`, tested; every row asks it. A visitor is another friendly faction's person in a group on the map, up and about.
@@ -797,7 +797,7 @@ One generic hold for incidents that are not raids, as Defs (`RadioForewarningDef
 
 ### As built (Radio Framework 0.82.0, 29 Nov 2026): RN3, RN28, RN29, RN30
 
-As designed above; not yet tested in game (rows 840 to 842). Only what the design leaves open is written here.
+As designed above. Only what the design leaves open is written here.
 
 - **The code**: `RadioRollCall`, `RadioForewarnings`, `RadioOverheardRaiders` and the alert in `Services/RadioNetwork.cs`; the game-free
   rules in `Physics/NetworkRule.cs`, tested; the figures in the rules Def (`rollCall*`, `checkInMissedGoodwill`, `fieldSet`,
@@ -817,7 +817,7 @@ As designed above; not yet tested in game (rows 840 to 842). Only what the desig
 
 ### As built (Radio Framework 0.83.0, D'thorga Framework 0.387.0, 29 Nov 2026): RN18, RN27
 
-As designed above; not yet tested in game (rows 843 and 844). Only what the design leaves open is written here.
+As designed above. Only what the design leaves open is written here.
 
 - **RN27**: the Framework asks `ConvoyRadio.RoadChannel`, kept a tenth of a game hour beside the reach home; the radio's tie-in answers in
   `ConvoyReachSource.RoadChannel`, the best heard of the caravans and towns in range. It is asked only when home is **not** in reach, so

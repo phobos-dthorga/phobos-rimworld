@@ -1,6 +1,6 @@
 # Vehicle paint masks: by region, repaired by parts (16 Nov 2026)
 
-**Status (17 Nov 2026):** built: every vehicle body's paint mask is made by region and repaired with Segment Anything's parts map (`repaired`, Vehicles 0.56.1, 16 Nov 2026), and the fleck checker counts what is left; the overlay fit is an experiment, not built. Not yet tested in game.
+**Status (17 Nov 2026):** built: every vehicle body's paint mask is made by region and repaired with Segment Anything's parts map (`repaired`, Vehicles 0.56.1, 16 Nov 2026), and the fleck checker counts what is left; the overlay fit is an experiment, not built.
 
 How our vehicles' paint masks (the `m` files, which tell the game where to tint) are made and checked. The rules are in [the art and sound rules](../../assets/AGENTS.md); the background AI, which looks at every picture before this step, is in [background clean-up](background-cleanup.md), and the whole pipeline in the [art pipeline](art-pipeline.md).
 
@@ -32,7 +32,7 @@ cream panel, on since Vehicles 0.107.2** (the owner's card of 23 Nov 2026). **Th
 kitchen's khaki shutter frames (saturation 0.17 to 0.25 about its 0.21 floor) settled by part with a 0.05 band, which left dashes where
 Segment Anything gave a frame's edge to the body; the flatbed's rails, whose lighter edge (0.15 to 0.17 about a 0.16 floor) and outer line
 were joined to the paint inside a mostly painted part (counted without its outline: 43 % with it), which left pale dots at its edge. D'thorga
-Farming's bodies use the same exporter and are checked next. Not yet tested in game.
+Farming's bodies use the same exporter and are checked next.
 
 **D'thorga Farming's machines are not offered paint either** (the owner's choice of 23 Nov 2026,
 Farming 0.7.7), after its bodies were checked: repainted red, the combine showed green lines round its panels and the T60 green blotches
@@ -72,7 +72,6 @@ along the stripe, half-painted hoops. BiRefNet knows object from background, not
 - The commands as first written: `python scripts/art/repaint_vehicles.py stage --paint regions`, `review`, `apply --paint regions`.
   **Use `--paint repaired` now** (16 Nov 2026), after `paint_segments.py` on each master; `parts` needs
   `paint_segments.py` first (`masters` lists them). Each body reuses its own saved transform, so overlays still register.
-- Not yet tested in game.
 
 ## The fleck checker (16 Nov 2026)
 

@@ -1,6 +1,6 @@
 # Fault-read of D'thorga Farming, batches one and two (21 Nov 2026)
 
-**Status (21 Nov 2026):** 66 faults and smaller points found by reading, three of them also seen in the owner's game log, and one more found while fixing. At the owner's word ("Fix all now") all are fixed in D'thorga Framework 0.202.0 and D'thorga Farming 0.7.1 ([as fixed](#as-fixed-framework-02020-and-farming-071)) but five left open and one that was no fault. Not yet tested in game.
+**Status (21 Nov 2026):** 66 faults and smaller points found by reading, three of them also seen in the owner's game log, and one more found while fixing. At the owner's word ("Fix all now") all are fixed in D'thorga Framework 0.202.0 and D'thorga Farming 0.7.1 ([as fixed](#as-fixed-framework-02020-and-farming-071)) but five left open and one that was no fault.
 
 The owner asked for "an extensive bug and issue audit given the monstrous amount of code over the past two days" (20 Nov 2026), after
 batches one and two of [D'thorga Farming](farming-batch-two.md) were built without a test between them. Five independent reads, one per

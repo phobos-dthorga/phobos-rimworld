@@ -1,7 +1,7 @@
 # Fire, smoke and bad air: people, animals, insects and vehicles take notice (2 Dec 2026)
 
 **Status (3 Dec 2026):** built in D'thorga Framework 0.403.0 and D'thorga Medical 0.43.0, with airway burns and eschar for animals in
-Medical 0.44.0 and [the flare-up](#the-flare-up-framework) in Framework 0.405.0; not yet tested in game (rows 981 to 985, 1020 and 1023). Not built: the ideas under [Where it could go next](#where-it-could-go-next).
+Medical 0.44.0 and [the flare-up](#the-flare-up-framework) in Framework 0.405.0, 1020 and 1023). Not built: the ideas under [Where it could go next](#where-it-could-go-next).
 
 ## Where it came from
 

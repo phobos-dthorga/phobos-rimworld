@@ -1,7 +1,7 @@
 # The turbocharger as a part and a system
 
 **Status (26 Nov 2026):** built in D'thorga Framework 0.320.0: the part, its system, its four causes of wear, its failure and the
-setting. Not yet tested in game (rows 576 and 577).
+setting.
 
 The owner, 26 Nov 2026, after fitting a turbo and finding only a "Fitted: turbocharger" line under the engine: "I think we're doing a
 disservice to not be modelling it like the rest of the components, and with the rest of the components at that." Before this, the

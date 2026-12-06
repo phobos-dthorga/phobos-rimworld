@@ -3,8 +3,7 @@
   <!--
     Radiation's late effects (D'thorga Medical 0.23.0; docs/development/radiation-model.md, RM8; the owner's choices of 22 Nov 2026).
     Cancer elsewhere in the body is the game's own carcinoma, cataracts its own cataract and permanent sterility its own sterilized; these
-    are the ones the game has no condition for. Every figure here is authored, a gameplay simplification of the record's sources. Not yet
-    tested in game.
+    are the ones the game has no condition for. Every figure here is authored, a gameplay simplification of the record's sources.
   -->
   <HediffDef ParentName="ChronicDiseaseBase">
     <defName>PhobosRadiation_Leukaemia</defName>

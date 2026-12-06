@@ -3,7 +3,7 @@
   <!--
     Vehicle glass (D'thorga Framework 0.238.0; docs/development/vehicle-glass.md, VG1 to VG4, VG7, VG10, VG11; the owner's answers of
     22 Nov 2026). Every closed-cab vehicle, any mod's, has one glass part, born whole; how readily it breaks and what re-glazes it follow
-    its kind (GlassRule). The first loaded instance wins; another mod may patch it in XML. Every figure is authored. Not yet tested in game.
+    its kind (GlassRule). The first loaded instance wins; another mod may patch it in XML. Every figure is authored.
   -->
   <Phobos.VehicleSystems.PhobosGlassRulesDef>
     <defName>PhobosGlassRules</defName>

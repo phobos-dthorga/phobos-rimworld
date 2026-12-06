@@ -1,7 +1,7 @@
 # Fallout in the ground (29 Nov 2026)
 
 **Status (30 Nov 2026):** slice 1 built at the owner's word (fallout with a place: ground zero, a plume downwind, patches, no end
-day, the overlay once the Geiger research is done), in D'thorga Framework 0.390.0, D'thorga Patches 0.52.0 and D'thorga Medical 0.39.1. Not yet tested in game (row 853). Slices 2 to 4 are
+day, the overlay once the Geiger research is done), in D'thorga Framework 0.390.0, D'thorga Patches 0.52.0 and D'thorga Medical 0.39.1. Slices 2 to 4 are
 proposals only.
 
 **Gotchas first:**

@@ -15,7 +15,7 @@
     and is labelled primary, secondary, our inference or authored. Masses are the published curb or combat weights; the model adds
     passengers, cargo and ammunition on top, so a combat weight counts its crew and ammunition twice (small, a simplification).
     Fuel mass is left out (no sourced density). These Defs name no other mod, so they load always; the loadouts that use them load
-    with their mods. Not yet tested in game.
+    with their mods.
   -->
   <!--
     - Engine: the 866T 6.6 L V8 turbo-diesel on GM's Duramax architecture (primary: Banks Power). Its power was never published officially; secondary figures run from 340 to 400 hp (and 425 for the engine's catalogue rating). The owner chose the middle of 340 and 400 (8 Nov 2026): 370 hp, 276 kW. That is above the Allison 2500's published 340 hp rating with engine torque limiting (primary: Allison sheet SA5340EN); the 2500 SP's own rating is "contact your Allison representative", so it may well be higher.

@@ -533,7 +533,7 @@
     tune, repair or service starts only once its supplies are laid out, and only haulers brought them, so construction drones such as the
     Dead Man's Switch uca (no Hauling) stood idle beside fitting orders. The same work under Construction, at 65 as the builders' entry for
     Vehicle Framework's upgrade materials and our building upgrades. Its search counts what others are already bringing, so nothing is
-    fetched twice. Not yet tested in game (test row 670).
+    fetched twice. (test row 670).
   -->
   <WorkGiverDef>
     <defName>PhobosVehicleSystems_BuildersLoadServiceSupplies</defName>

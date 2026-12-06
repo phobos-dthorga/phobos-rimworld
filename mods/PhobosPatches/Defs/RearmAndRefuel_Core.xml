@@ -6,7 +6,7 @@
     full bill queues turrets, vehicles and aircraft waited a long time for ammunition and fuel. This work type offers the same jobs again,
     ranked just above basic work; each other mod's job joins it from that mod's folder, and only while that mod is active. Hauling keeps
     every job too. The first time a save runs with it, each colonist starts it at their Hauling priority, and a drone that cannot haul
-    at its Construction priority (D'thorga Framework's PhobosWorkTypeSeedExtension). Not yet tested in game (test row 703).
+    at its Construction priority (D'thorga Framework's PhobosWorkTypeSeedExtension). (test row 703).
   -->
   <WorkTypeDef>
     <defName>PhobosRearmRefuel</defName>

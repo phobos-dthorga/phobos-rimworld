@@ -4,7 +4,7 @@
     People in the machine (Framework 0.190.0; docs/development/vehicle-emergent-play.md, EM11 and EM12). Hours at the wheel are a
     colonist's record; the regular driver of a vehicle (the one with the most hours at it, at least twelve) feels its loss and its return.
     Mood figures and durations are authored, small beside the game's own (a good meal +5, sleeping on the ground -4). Agent-authored text,
-    held for the owner's review. Not yet tested in game.
+    held for the owner's review.
   -->
 
   <RecordDef>

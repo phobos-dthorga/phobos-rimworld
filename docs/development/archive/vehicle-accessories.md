@@ -1,6 +1,6 @@
 # Vehicle accessories: camp gear and comforts (13 Nov 2026)
 
-**Status (22 Nov 2026):** built: the power budget batch in D'thorga Framework 0.129.0 (loads, weight and kits on fittings, the house battery Y5, the power outlet Y1, the 12-volt fridge Y7; [what was built](#built-the-power-budget-17-nov-2026)), the camp in 0.212.0 with its art in 0.213.1 (the camp order Y3, swags Y8, the awning Y9, the roof tent B1 and other factions' camps; [what was built](#built-the-camp-22-nov-2026)), cab bunks and driving through the night in 0.214.0 (B2, B3; [what was built](#built-cab-bunks-and-driving-through-the-night-21-nov-2026)), sleeping in a parked vehicle's bunk in 0.215.0 (B4; [what was built](#built-sleeping-in-a-parked-vehicle-21-nov-2026)), in 0.216.0 the night heater for a bunk sleeper and the camper trailer ([what was built](#built-the-camper-trailer-22-nov-2026)), in 0.223.0 the kitchen box, table and stools ([what was built](#built-the-kitchen-box-table-and-stools-22-nov-2026)), and in 0.217.0 tents for every vehicle: a side rail on the other trailers, the side fly, three closed tents, the camp heater and the deck tent ([what was built](#built-tents-for-every-vehicle-22-nov-2026)). Not yet tested in game. Still a design: the kitchen box and table (Y10, Y11), water (Y2, Y12), life aboard (Y4) and the rest.
+**Status (22 Nov 2026):** built: the power budget batch in D'thorga Framework 0.129.0 (loads, weight and kits on fittings, the house battery Y5, the power outlet Y1, the 12-volt fridge Y7; [what was built](#built-the-power-budget-17-nov-2026)), the camp in 0.212.0 with its art in 0.213.1 (the camp order Y3, swags Y8, the awning Y9, the roof tent B1 and other factions' camps; [what was built](#built-the-camp-22-nov-2026)), cab bunks and driving through the night in 0.214.0 (B2, B3; [what was built](#built-cab-bunks-and-driving-through-the-night-21-nov-2026)), sleeping in a parked vehicle's bunk in 0.215.0 (B4; [what was built](#built-sleeping-in-a-parked-vehicle-21-nov-2026)), in 0.216.0 the night heater for a bunk sleeper and the camper trailer ([what was built](#built-the-camper-trailer-22-nov-2026)), in 0.223.0 the kitchen box, table and stools ([what was built](#built-the-kitchen-box-table-and-stools-22-nov-2026)), and in 0.217.0 tents for every vehicle: a side rail on the other trailers, the side fly, three closed tents, the camp heater and the deck tent ([what was built](#built-tents-for-every-vehicle-22-nov-2026)). Still a design: the kitchen box and table (Y10, Y11), water (Y2, Y12), life aboard (Y4) and the rest.
 
 **A research and design record.** The owner, 13 November 2026: "I wish to
 explore vehicle accessories the player can install whether it's for entertainment, to help with camping, or something different
@@ -484,7 +484,7 @@ new ranks ahead of them.
 
 The owner said "let's proceed with all of these, step-wise" (22 Nov 2026) to Y21's berths with the swags and awning. Step 1, built in
 D'thorga Framework 0.212.0: the camp order (Y3), swags (Y8), the awning (Y9), the roof tent (B1) and other factions' camps at their bases.
-Rows 315 to 317 of [the in-game test pass](../in-game-test-pass.md). Not yet tested in game. Steps 2 and 3 are B2 with B3, then B4. The kitchen
+Rows 315 to 317 of [the in-game test pass](../in-game-test-pass.md). Steps 2 and 3 are B2 with B3, then B4. The kitchen
 box and table (Y10, Y11) were in the owner's camp batch of 13 Nov 2026 and are **not** in this step.
 
 | Question | Answer |
@@ -517,7 +517,7 @@ style model and picked by the owner on 21 Nov 2026 (three on a second round). Ea
 ## Built: cab bunks and driving through the night (21 Nov 2026)
 
 Step 2 of the owner's "proceed with all of these" (21 Nov 2026), built in D'thorga Framework 0.214.0: B2 and B3 together. Rows 319 and
-320 of [the in-game test pass](../in-game-test-pass.md). Not yet tested in game. Step 3 is B4, sleeping inside a parked vehicle.
+320 of [the in-game test pass](../in-game-test-pass.md). Step 3 is B4, sleeping inside a parked vehicle.
 
 | Question | Answer |
 | --- | --- |
@@ -541,7 +541,7 @@ The owner had already chosen it as a setting, off by default (13 Nov 2026): **Dr
 forming window) shows the road's time too, as for a caravan with a relief driver in every vehicle (agent's choice: there is no crew to read
 yet); a caravan's own time keeps its own answer (a guard skips the inner sum while it is worked out).
 
-**The arrival time (Framework 0.228.0, 22 Nov 2026; row 347, not yet tested in game).** Vehicle Framework's estimate
+**The arrival time (Framework 0.228.0, 22 Nov 2026; row 347).** Vehicle Framework's estimate
 (`VehicleCaravanPathingHelper.EstimatedTicksToArrive`) adds a fixed night's rest for every night on the way and never asks the caravan
 whether it rests, so a caravan driving through the night arrived well before the time it showed: a loose end the owner asked to have
 tidied. A postfix on its caravan overload (the caravan's inspect line, and the dialogs that work on a caravan already on the road)
@@ -578,7 +578,7 @@ at once, and nobody is sent there unwell. No setting: it happens only for a colo
 
 The agent raised it on 22 Nov 2026, checking how the camps, berths and trailers meet: the camp was on driven vehicles only, so no
 trailer could carry a tent. **The owner said "Yes, in this batch"** (22 Nov 2026). Built in D'thorga Framework 0.216.0 and D'thorga
-Vehicles 0.97.0. Row 326 of [the in-game test pass](../in-game-test-pass.md). Not yet tested in game.
+Vehicles 0.97.0. Row 326 of [the in-game test pass](../in-game-test-pass.md).
 
 | Question | Answer |
 | --- | --- |
@@ -615,7 +615,7 @@ question cards:
 - **Art:** made in one local run with the icons already waiting, on the owner's go; until then pieces use our own existing pictures.
 
 Built in steps, each its own change. **Step 1, D'thorga Framework 0.217.0 and Vehicles 0.98.0: a side rail on the trailers that had
-none.** Row 327 of [the in-game test pass](../in-game-test-pass.md). Not yet tested in game.
+none.** Row 327 of [the in-game test pass](../in-game-test-pass.md).
 
 | Question | Answer |
 | --- | --- |
@@ -633,7 +633,7 @@ none.** Row 327 of [the in-game test pass](../in-game-test-pass.md). Not yet tes
 | With the trailer's own set-out | Unchanged code | The camp and the kitchen's or shower's tent each refuse cells the other holds, and each tries the other side |
 
 **Step 2, D'thorga Framework 0.217.0: the side fly, the walled awning, the rear tent, the fold-out camper and the camp heater.** Row 328 of
-[the in-game test pass](../in-game-test-pass.md). Not yet tested in game.
+[the in-game test pass](../in-game-test-pass.md).
 
 | Question | Answer |
 | --- | --- |
@@ -715,7 +715,7 @@ tested in game.
 ## Camp gear drawn on our vehicles: the pilot (22 Nov 2026)
 
 The owner's choice (22 Nov 2026, card): fitted camp gear is drawn on **our own** vehicles only, paid, **one pilot first**: the deck tent on
-the Pintle flatbed (D'thorga Vehicles 0.101.0, a node look keyed by the fitting; row 357; not yet tested in game). Made as an edit of a crop
+the Pintle flatbed (D'thorga Vehicles 0.101.0, a node look keyed by the fitting; row 357). Made as an edit of a crop
 of the body and lifted out with Segment Anything, about US$0.06 ([the record](../../../assets/phobos-vehicles/requests/deck-tent-pilot-record.md)).
 **The owner's answers (22 Nov 2026):** keep **both** tents, with slightly different qualities: one kit, two fittings, **deck tent, light**
 (`PhobosFitting_DeckTent`, as built) and **deck tent, roomy** (`PhobosFitting_DeckTentRoomy`, Framework 0.234.0: 40 kg against 30, work
@@ -735,7 +735,7 @@ fringe of the Billy along one edge.
 
 Y4, Y13 and Y14 of the owner's camp batch of 13 Nov 2026, with hotboxing ([its record](vehicle-hotboxing.md#as-built-22-nov-2026)), "as one
 piece" (owner, 13 Nov 2026); the owner's go on 22 Nov 2026. D'thorga Framework 0.233.0; rows 355 and 356 of
-[the in-game test pass](../in-game-test-pass.md). Not yet tested in game.
+[the in-game test pass](../in-game-test-pass.md).
 
 | Question | Answer |
 | --- | --- |
@@ -764,7 +764,7 @@ the agent's suggested picks ship until the owner picks.
 ## Built: the crew water tank (22 Nov 2026)
 
 Y2 and Y12 of the owner's camp batch of 13 Nov 2026; the owner's go on 22 Nov 2026 ("#1": the crew water tank with a camp basin and
-shower, with Dubs Bad Hygiene). D'thorga Framework 0.232.0; row 354 of [the in-game test pass](../in-game-test-pass.md). Not yet tested in game.
+shower, with Dubs Bad Hygiene). D'thorga Framework 0.232.0; row 354 of [the in-game test pass](../in-game-test-pass.md).
 
 | Question | Answer |
 | --- | --- |
@@ -799,7 +799,6 @@ the agent's suggested pick ships until the owner picks. Riders drink from it on 
 
 The owner's choice (22 Nov 2026, card): **both** a fuel lantern and a 12-volt camp light, after the agent found the camp had no packable
 light (the work lamps are fixed to the vehicle). D'thorga Framework 0.231.0; row 353 of [the in-game test pass](../in-game-test-pass.md).
-Not yet tested in game.
 
 | Question | Answer |
 | --- | --- |
@@ -825,8 +824,7 @@ suggested picks ship until the owner picks.
 Y10 and Y11 of the owner's camp batch of 13 Nov 2026, deferred until after the berths. **The owner's choices** (22 Nov 2026, cards): the
 kitchen box cooks **like a stove, plus tea** (the agent put a "no tea" option on the card; the owner: "Are you mad?"); it cooks **on the road,
 smaller than the Billy**; the table comes with **separate stools** the camp sets beside it. The machinery went in with Framework 0.219.0, the
-pieces with 0.223.0 and their pictures (paid, picked by the owner). Row 338 of [the in-game test pass](../in-game-test-pass.md). Not yet tested
-in game.
+pieces with 0.223.0 and their pictures (paid, picked by the owner). Row 338 of [the in-game test pass](../in-game-test-pass.md).
 
 | Question | Answer |
 | --- | --- |
@@ -1032,7 +1030,7 @@ game loaded when this was written; check one against the 1.7 build before acting
   - People with no bunk simply get more tired; nothing else happens to them.
 - **What it costs, all by rules already built or agreed:** fuel for the extra hours; the headlights' amps, or the 0.85 speed of a
   vehicle driving unlit at night (built, Framework 0.106.0); a tired crew at the far end if bunks are short; and, once the gentle
-  driver rule (G1, built in Framework 0.113.0, not yet tested in game), a tired driver's slower pace.
+  driver rule (G1, built in Framework 0.113.0), a tired driver's slower pace.
 - **How:** a postfix on the game's night-rest answer, after Vehicle Framework's, that turns a "stop" into a "go" only when the
   switch is on and the rule holds; and the change of places through Vehicle Framework's own seat calls. How a caravan's seats
   are kept while travelling was **not read in full**; that is the first check before building.

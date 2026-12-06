@@ -6,7 +6,7 @@ with D'thorga Medical's radiation model for the doses. [Back to Patches](patches
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#patches) lists for Patches.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#patches), for Patches.
 - **Wait for the message that a blast has spent itself before saving**: a blast in progress is not saved, and what it had not reached
   survives a reload.
 - **A vehicle is no shelter from a strike.** Move people and vehicles under overhead mountain, or out of range.

@@ -5,7 +5,7 @@
     and its 740 A alternator: the existing JLTV alternator is a C.E. Niehoff N1630 giving 740 A at 28 V (secondary: Wikipedia, citing
     an Army article; the US Marine Corps' 2022 research topic N222-088 says the same, seen only as a search excerpt). Its 24 V lithium
     battery's capacity is not published, so the heavy default stays (authored). With that alternator the battery charges even at
-    idle with every load on. Not yet tested in game.
+    idle with every load on.
   -->
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutLandHeavy">
     <defName>PhobosVehicleLoadout_GTek_LATV</defName>

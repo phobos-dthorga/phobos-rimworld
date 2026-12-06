@@ -12,5 +12,3 @@
 | Levelled against | the game's Explosion_FirefoamPopper (effective -20.0 LUFS) -9 dB, through volume 30 |
 | Result | -22.2 LUFS, true peak -0.8 dBTP, 4.49 s; flags: spiky |
 | File | sha256 8651197f00559d7675f2d23022c9f43d3b468079a2af0f4193a1b593f9f8a98f, made 2026-11-10 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

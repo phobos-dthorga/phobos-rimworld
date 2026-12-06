@@ -4,7 +4,7 @@
     Vehicles' visual effects (D'thorga Framework 0.321.0; docs/development/vehicle-effects.md; the owner's cards of 26 Nov 2026). The colours of
     smoke follow what burns: blue-grey for oil, black for more fuel than air, white for water (secondary: engine makers' and mechanics'
     diagnostic guides as commonly cited; no figure checked). Every rate, size and colour value is authored, a look to tune by eye. The first
-    loaded instance wins; another mod may patch it in XML. Not yet tested in game.
+    loaded instance wins; another mod may patch it in XML.
   -->
   <Phobos.VehicleSystems.PhobosVehicleFxRulesDef>
     <defName>PhobosVehicleFxRules</defName>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The two figures a submersible's parts feed (docs/development/submarine-framework.md). Put them in a Sea vehicle's vehicleStats and in its parts'
-       categories, beside a Phobos.VehicleSystems.CompProperties_PhobosSubmersible in its comps. Not yet tested in game. -->
+       categories, beside a Phobos.VehicleSystems.CompProperties_PhobosSubmersible in its comps. -->
   <Vehicles.VehicleStatDef>
     <defName>Phobos_DiveEndurance</defName>
     <label>time under</label>

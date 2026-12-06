@@ -6,7 +6,7 @@
     Guide: docs/vehicle-systems-modding.md, "A fitting for your own vehicle" and "Fitting fields".
     Fields copied from the Framework's heavy-duty springs and auxiliary fuel tank
     (mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/Fittings.xml). Every figure is authored.
-    It sits in the same folder as the loadout it names, so both load together or neither does. Not yet tested in game.
+    It sits in the same folder as the loadout it names, so both load together or neither does.
   -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>DthorgaExample_CargoRack</defName>

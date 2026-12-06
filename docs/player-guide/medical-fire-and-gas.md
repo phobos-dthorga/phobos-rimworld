@@ -7,7 +7,7 @@ Medical. [Back to Medical](medical.md).
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#medical) lists for Medical.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#medical), for Medical.
 - **For a badly burned colonist: tend the burns and the burn shock with your best medicine, keep them in bed, and get them out of the
   smoke.** Keep tending: fluids wear off after 12 hours.
 - **Carbon monoxide ignores gas masks** and has no smell. Only sealed headgear with its own air keeps it out. It lingers in a shut room

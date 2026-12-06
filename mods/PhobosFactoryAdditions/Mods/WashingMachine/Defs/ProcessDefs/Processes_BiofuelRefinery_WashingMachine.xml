@@ -6,7 +6,7 @@
     each lab recipe gives 3 (1500 and 2000 work). Lab recipe x 4 (ticks = work x 4 x 4). Shape copied from
     VFEFactory_MakeChemfuelFromWood.
     Every figure is a port of the source recipe unless the comment or the README says
-    it is authored. Loaded only while the source mod is active (LoadFolders.xml). Not yet tested in game.
+    it is authored. Loaded only while the source mod is active (LoadFolders.xml).
   -->
 
   <PipeSystem.ProcessDef>

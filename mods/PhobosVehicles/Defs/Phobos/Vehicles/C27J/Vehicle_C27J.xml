@@ -5,7 +5,7 @@
     modern-military-vehicles.md, "the rough-strip transport aeroplane"). It keeps its real name (that record's decision 12). Its figures are
     the record's: real kilograms and kilowatts, marked there [P] primary, [S] secondary, [I] inferred, [A] authored. It never hovers: it
     flies on our own flight as an aeroplane (Patches/C27J/Flight_C27J.xml), and carries a vehicle in its hold and drops by parachute
-    (Patches/C27J/Airdrop_C27J.xml). Not yet tested in game.
+    (Patches/C27J/Airdrop_C27J.xml).
 
     Footprint 5 x 11 (owner's card of 26 Nov 2026: the Osprey's scale): cells x -2 to 2, z -5 (tail) to 5 (nose). The picture is 34 x 27
     cells (28.7 m span and 22.7 m length [S] at the Osprey's 1.175 cells a metre); the wings and nacelles reach far past the footprint, so

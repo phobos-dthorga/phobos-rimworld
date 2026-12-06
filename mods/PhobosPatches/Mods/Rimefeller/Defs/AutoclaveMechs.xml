@@ -12,7 +12,7 @@
 
     Above the game's crafting bills (110 at most): a trip takes moments and starts half a day's curing. Emptying comes first, so the next
     batch can go in. Loaded only with Rimefeller and Biotech. An addition, not a fix of a fault; docs/development/temporary-patches.md
-    notes it under "Left out on purpose". Not yet tested in game.
+    notes it under "Left out on purpose".
   -->
   <WorkGiverDef>
     <defName>PhobosPatches_MechsEmptyAutoclave</defName>

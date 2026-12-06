@@ -1,10 +1,9 @@
 # The station logbook, QSL cards, a picture for the doctor and the Morse key
 
 **Status (30 Nov 2026):** partly built. The logbook, QSL cards and awards are built in Radio Framework 0.38.0 (with D'thorga Framework
-0.348.0 for the medevac's lines), not yet tested in game: rows 681 and 682. The picture for the doctor is built in 0.39.0 (row 683; its kit's
+0.348.0 for the medevac's lines). The picture for the doctor is built in 0.39.0 (row 683; its kit's
 picture the owner's pick of two paid tries, US$0.11). The Morse key is built in 0.40.0 with D'thorga Framework 0.350.0 (row 684). The
 Log tab's new look (30 Nov 2026) is built in Radio Framework 0.93.0 with D'thorga Framework 0.393.0, and its follow-up cards in 0.94.0,
-not yet tested in game: rows 874 to 877.
 
 The owner chose all four on 27 Nov 2026, after the radio friends, School of the Air, neighbours' calls and the medevac
 ([radio friends, school, medevac](radio-friends-school-medevac.md)). Seven radio features were then built and untested; the logbook makes
@@ -41,7 +40,7 @@ A **Log** tab on the radio station and the radio terminal, as every operator kee
 
 ### The Log tab's new look (30 Nov 2026)
 
-**Status:** built in Radio Framework 0.93.0 (D'thorga Framework 0.393.0 for the shared row pieces), not yet tested in game: rows 874 to
+**Status:** built in Radio Framework 0.93.0 (D'thorga Framework 0.393.0 for the shared row pieces): rows 874 to
 876. The owner asked, from a screenshot of the tab in play, "What can we do to 'pretty' up this UI and make it much more visually
 striking?" Until then every section was plain text lines under a medium heading. The mock-up the owner approved ("I absolutely love
 this, let's proceed!") is a private page: [the Log tab mock-up](https://claude.ai/artifact/KdXouPgmtMewhSXTUxNYx1).

@@ -7,7 +7,7 @@
     drawn 4 x 8; its picture is the owner's pick of 20 Nov 2026 (assets/phobos-vehicles/requests/chaser-bin-pilot-record.md). The 4,500 kg
     empty and 12 tonnes of grain are authored [A], labelled approximate: real chaser bins hold about 15 to 40 tonnes (general knowledge, not
     read from a source), so this is a small one, for the trucks that tow it. Part keys are saved by position: append only, never reorder.
-    Cells run x -1 to 1, z -3 to 3, the drawbar north. Not yet tested in game.
+    Cells run x -1 to 1, z -3 to 3, the drawbar north.
   -->
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_ChaserBin</defName>

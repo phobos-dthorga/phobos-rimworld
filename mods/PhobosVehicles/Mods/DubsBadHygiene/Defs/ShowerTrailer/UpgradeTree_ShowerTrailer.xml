@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The shower trailer's upgrades (D'thorga Vehicles 0.59.0: the water bowser's two, the same things on the same tank and showing on the same borrowed picture, and a third shower). Figures and costs authored. Node keys are saved in the game: never rename or remove one. The icons
-       are the tanker's for the same things (an insulated tank, a hose reel). Each shows on the body (the vehicle's node looks, 16 Nov 2026). Not yet tested in game. -->
+       are the tanker's for the same things (an insulated tank, a hose reel). Each shows on the body (the vehicle's node looks, 16 Nov 2026). -->
   <Vehicles.UpgradeTreeDef DBHLite="true">
     <defName>Phobos_ShowerTrailer_UpgradeTree</defName>
     <modExtensions>

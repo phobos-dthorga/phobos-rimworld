@@ -12,5 +12,3 @@
 | Levelled against | the game's Interact_BeatFire (effective peak -18.3 dB) +0 dB, through volume 16 |
 | Result | -19.2 LUFS, true peak -2.2 dBTP, 0.91 s; flags: highs |
 | File | sha256 37f505dd7885ff46cf4a4c46c7d4c36ddcf83d6d0d717defcb042ac435f78478, made 2026-11-23 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

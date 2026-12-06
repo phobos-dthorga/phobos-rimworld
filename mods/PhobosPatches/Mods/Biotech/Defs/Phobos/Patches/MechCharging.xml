@@ -3,7 +3,7 @@
   <!--
     The figures behind mech rechargers that draw real power (D'thorga Patches 0.28.0, off by default; the owner's request of 20 Nov 2026,
     docs/development/mech-recharging-real-power.md). The first loaded instance wins; another mod may patch it. Every figure is authored
-    for play. Not yet tested in game.
+    for play.
   -->
   <Phobos.BiotechPatches.PhobosMechChargingRulesDef>
     <defName>PhobosMechChargingRules</defName>

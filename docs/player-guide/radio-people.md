@@ -7,7 +7,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **A call from outside is heard only while somebody listens.** Give somebody **Radio watch**, or fit the **selective call**.
 - **Two things colonists do by themselves are on from the start**: they go to a call for help, and those who do not fight take cover on a sighting. Each has a setting and a standing order.
 - **Nobody is reached through a full station.** If people read **net busy**, add channels.

@@ -7,7 +7,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Look in the Care folder now and then.** Its own number is the only sign of new mail there.
 - **Keep a hand-held radio on anybody who breaks down often**, and their tapes beside a station. Or put a **tape recorder** in their room, with their tapes in it. Then a tape reaches them with nobody going near.
 - **A violent person hurts whoever comes into the room.** The tape list says who it is first.

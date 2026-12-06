@@ -6,8 +6,7 @@
        Levelled by scripts/art/export_sound.py against the game sound each export names. The engine loops are played by D'thorga Framework
        from PhobosEngineSoundExtension on the VehicleDef, which sets PhobosEngineLoad (0 to 1): these fade the idle out and the working-hard
        loop in. Unlike our trucks' loops they carry no pitch mapping: the recordings' rotor beat is the real proprotors' 411 rpm (the comb
-       measured at 20.55 Hz), which a real Osprey holds nearly steady, so pitching it with engine speed would put it wrong. Not yet tested
-       in game. -->
+       measured at 20.55 Hz), which a real Osprey holds nearly steady, so pitching it with engine speed would put it wrong. -->
   <SoundDef>
     <!-- Engines and proprotors idling: a real recording, on deck at night (USNS Mercy). -->
     <defName>PhobosVehicles_OspreyEngineIdle</defName>

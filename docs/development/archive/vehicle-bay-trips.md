@@ -2,7 +2,7 @@
 
 **Status (20 Nov 2026):** all four batches built in D'thorga Framework 0.201.0: a vehicle that can still drive is driven to a dyno bay,
 repaired there, and driven home, to its depot bay, a vehicle park or a spot nearby; one that cannot drive is towed there by a recovery
-vehicle, or pushed by hand when it is light. Not yet tested in game.
+vehicle, or pushed by hand when it is light.
 
 **The owner, 20 Nov 2026:** "Something we NEED to implement, and we need to either use or develop our own code for this so it works
 independently of what mods the player might have on their setup, is pawns automatically taking a worn or especially, busted, vehicle to a
@@ -96,10 +96,10 @@ flowchart TD
 
 | Batch | What | Version | Status |
 | --- | --- | --- | --- |
-| 1 | Trips for vehicles that can drive; the trigger setting; the Fleet board switch; the alert; home to a depot bay or nearby | Framework 0.201.0 | Built, not yet tested in game |
-| 2 | **The vehicle park** [O]: a zone of ours on the motor pool tab; a repaired vehicle with no depot bay parks there | Framework 0.201.0 | Built, not yet tested in game |
-| 3 | **The recovery tow** [O]: a driver takes a vehicle fitted with the recovery winch, a colonist couples the wreck, it is towed into the bay's reach and let go, and the tow vehicle drives back | Framework 0.201.0 | Built, not yet tested in game |
-| 4 | **Pushing by hand** [O]: with no recovery vehicle free, colonists push a light vehicle to the bay, limited by weight with the pull rule the winch uses | Framework 0.201.0 | Built, not yet tested in game |
+| 1 | Trips for vehicles that can drive; the trigger setting; the Fleet board switch; the alert; home to a depot bay or nearby | Framework 0.201.0 | Built |
+| 2 | **The vehicle park** [O]: a zone of ours on the motor pool tab; a repaired vehicle with no depot bay parks there | Framework 0.201.0 | Built |
+| 3 | **The recovery tow** [O]: a driver takes a vehicle fitted with the recovery winch, a colonist couples the wreck, it is towed into the bay's reach and let go, and the tow vehicle drives back | Framework 0.201.0 | Built |
+| 4 | **Pushing by hand** [O]: with no recovery vehicle free, colonists push a light vehicle to the bay, limited by weight with the pull rule the winch uses | Framework 0.201.0 | Built |
 
 ## The vehicle park (batch 2)
 

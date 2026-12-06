@@ -11,7 +11,7 @@ agent-authored.
 
 - **The code is in good shape on all three.** No crash path, lost data or per-tick cost of note was found.
 - **One fault fixed:** a depot bay saved its assigned vehicle even after the vehicle was destroyed, so the next load looked for a
-  thing that was gone. Fixed in D'thorga Framework 0.96.1, with pass 1's fixes. Not yet tested in game.
+  thing that was gone. Fixed in D'thorga Framework 0.96.1, with pass 1's fixes.
 - **One proposal:** D'thorga Patches keeps two saved components in assemblies that load only with IRBM or RimPacts. Removing either
   of those mods later would cost a red "Could not find class" error each time that save loads. Nothing is lost but that part's memory.
 - **What a read cannot say:** how much time any of this takes on the owner's list. The test list at the end asks for one measurement.
@@ -44,7 +44,7 @@ by key. The core always loads, so the save never names a class that may vanish, 
 It is generic, so per the owner's rule it belongs in the core. Until then, a line in D'thorga Patches' README.
 
 **Built, owner's choice of 11 Nov 2026:** `GameComponent_PhobosPartStore` in D'thorga Framework 0.97.0
-(`src/PhobosFramework/Persistence/PartStore.cs`), with D'thorga Patches 0.16.8 moving both parts onto it. Not yet tested in game.
+(`src/PhobosFramework/Persistence/PartStore.cs`), with D'thorga Patches 0.16.8 moving both parts onto it.
 One finding changed the plan: when a save's mod list matches the game's, the game skips every old-save converter, so simply deleting
 the two classes would have cost an error on the next load. Both classes stay instead: each reads what an older save holds, hands it
 to the store and retires once loading ends, so the next save no longer names it.

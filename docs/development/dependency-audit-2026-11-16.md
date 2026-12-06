@@ -2,8 +2,7 @@
 
 **Answer first.** Of the 38 mods on the owner's list that updated between 13 and 16 Nov 2026, nine are ones our mods touch.
 The big one is **Vehicle Framework's 1.7 release (1.7.2534, 14 Nov 2026)**: our build was still compiling against its old 1.6
-files, and one of its changes made our world-map reach ring wrong. Both are fixed in D'thorga Framework 0.111.1 (not yet tested
-in game). Everything else we patch or name still exists and still fits. Three VF changes reach our designs and need the owner's
+files, and one of its changes made our world-map reach ring wrong. Both are fixed in D'thorga Framework 0.111.1. Everything else we patch or name still exists and still fits. Three VF changes reach our designs and need the owner's
 call, and two need a look in game.
 
 ## Read this first (gotchas)
@@ -86,7 +85,7 @@ load-order rule for The Dead Man's Switch sounds. Neither is ours to change; Rim
 
 - **2: use Vehicle Framework's own means where they exist.** Built in Framework 0.112.0 (`CrewOnStation`): our stations reset VF's
   idle count through its public `ResetIdleTicks` while they are engaged, as VF's turrets do while aiming or firing. When all is
-  quiet the five-hour rule stands. Not yet tested in game.
+  quiet the five-hour rule stands.
 - **3: remove it.** Done in Patches 0.19.2.
 - **1: leave both** (owner, 16 Nov 2026, later). The owner asked whether our tread wear is our own. It is: one wear figure per vehicle
   that cuts grip on soft ground and is renewed by new tyres or a tyre service. VF's hand brakes instead scratch the health of each

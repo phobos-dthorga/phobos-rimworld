@@ -38,9 +38,9 @@ overturns an earlier one says so.
 | 8 Nov | Logger neither in Phobos Scope nor in modkit | agent choice | Other shapes; modkit has no runtimes | [lg], Recorded alternatives (not chosen) |
 | 8 Nov | Framework and Patches adopt the logger; others when touched | agent choice | Four Patches prefixes one category | [lg], Roadmap |
 | 10 Nov | One sounds volume setting, in D'thorga Framework | owner | The quiet rule | [sg], Read this first (gotchas) |
-| 10 Nov | Scales each SoundDef from its authored volume | agent choice | One setting | [sg], Into the game (built 10 Nov 2026; not yet tested in game) |
-| 10 Nov | Volume default 100%, 0 to 200% (150% before 0.108.1) | agent choice | Authored | [sg], Into the game (built 10 Nov 2026; not yet tested in game) |
-| 10 Nov | Switch click on toggles; off at 0.9 pitch | agent choice | Like a switch | [sg], Into the game (built 10 Nov 2026; not yet tested in game) |
+| 10 Nov | Scales each SoundDef from its authored volume | agent choice | One setting | [sg], Into the game (built 10 Nov 2026) |
+| 10 Nov | Volume default 100%, 0 to 200% (150% before 0.108.1) | agent choice | Authored | [sg], Into the game (built 10 Nov 2026) |
+| 10 Nov | Switch click on toggles; off at 0.9 pitch | agent choice | Like a switch | [sg], Into the game (built 10 Nov 2026) |
 | 10 Nov | A colony mood file at each save, for the mood report | owner | A save holds half of a mood | [ms], Who chose what |
 | 10 Nov | Mood report suggestions labelled as advice | owner | Advice, not fact | [ms], Who chose what |
 | 10 Nov | Colonists, slaves and prisoners all in the file | owner | The report's three groups | [ms], Who chose what |

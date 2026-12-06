@@ -8,7 +8,7 @@
     One system: tyres (running gear), on the trailer's own wheeled part. A trailer has no engine, fuel, electrics, cab, driver or brakes
     of ours, so it gets none of their systems; its tyres wear as whatever tows it moves, on the map and on the world map, at a driven
     vehicle's rate (authored, the same figures as the land loadouts). With the systems come our Health tab, its wear lines, our repairs and
-    the tyre service. No hitch (a trailer never tows a trailer) and no Dashboard tab. Not yet tested in game.
+    the tyre service. No hitch (a trailer never tows a trailer) and no Dashboard tab.
   -->
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef Name="PhobosVehicleLoadoutTrailer">
     <defName>PhobosVehicleLoadout_Trailer</defName>

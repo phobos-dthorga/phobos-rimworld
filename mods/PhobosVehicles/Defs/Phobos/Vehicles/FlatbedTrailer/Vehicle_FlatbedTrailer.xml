@@ -8,7 +8,7 @@
     4/3 (its 1:2 shape kept, and still sharper than the game's own textures), so its towing figures and parts' health scale by the same. The
     2,800 kg empty and 5,000 kg of cargo are authored, labelled approximate: a real medium tandem flatbed of about this size carries 3.5 to
     5 tonnes (general). Part keys are saved by position: append only, never reorder. Cells run x -1 to 1, z -3 to 3, the front (the
-    drawbar) north. Not yet tested in game.
+    drawbar) north.
   -->
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_FlatbedTrailer</defName>

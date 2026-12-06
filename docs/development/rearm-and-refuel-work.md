@@ -1,7 +1,7 @@
 # Rearm and refuel: a work type of its own
 
 **Status (27 Nov 2026):** built in D'thorga Patches 0.46.0 (the work type, its jobs, the uca) and D'thorga Framework 0.354.0 (starting
-priorities for a work type new to a save). Not yet tested in game (test row 703).
+priorities for a work type new to a save).
 
 ## Why
 

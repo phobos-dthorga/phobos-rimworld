@@ -6,12 +6,10 @@ A small weather station that tells you the days ahead, with odds you can trust.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.2.0, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.2.0, built 6 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game.** Its odds are checked over thousands of forecasts outside the game, but nobody has seen it in a colony
-  yet.
 - **Needs D'thorga Framework** (0.456.2 or later), loaded before it. **RimWorld 1.7 only.**
 - **It can be wrong, on purpose.** Of all the days given 70%, about seven in ten are wet. The other three are bad luck, not a fault.
 - **The weather screen must stand in the open.** Walls, roofs and big buildings within about 4 cells spoil it, and a fire,

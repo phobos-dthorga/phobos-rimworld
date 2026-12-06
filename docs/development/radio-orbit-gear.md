@@ -281,7 +281,7 @@ US$0.06 more; a note on the Picks page.
 
 ## Slice 4 as built (Radio Framework 0.182.0, 4 Dec 2026)
 
-**SG14 and SG15.** The owner, 4 Dec 2026: "Go ahead with people in orbit, please!" [O]. Test rows 1204 to 1209. **Not yet tested in game.**
+**SG14 and SG15.** The owner, 4 Dec 2026: "Go ahead with people in orbit, please!" [O]. Test rows 1204 to 1209.
 
 **What the game does** [G]: the storyteller fires `IncidentWorker_OrbitalTraderArrival`, which picks a kind of trader and adds a `TradeShip` to the map's list. A letter comes, and later a message
 that it is leaving, only where a comms console stands. `TradeShip.TryOpenComms` opens the trade window and asks nothing of a console; what it asks of the colonist is `CanCommunicateWith`.
@@ -310,7 +310,7 @@ ships, nearly always empty. **Nothing runs every tick.** Saved: which of the shi
 
 ## Slice 5 as built (Radio Framework 0.183.0, Framework 0.436.0, 4 Dec 2026)
 
-**SG12, SG13 and the flat vehicle antenna.** The owner, 4 Dec 2026: "Go ahead with the big satellite, picture included!" [O]. Test rows 1210 to 1213. **Not yet tested in game.**
+**SG12, SG13 and the flat vehicle antenna.** The owner, 4 Dec 2026: "Go ahead with the big satellite, picture included!" [O]. Test rows 1210 to 1213.
 
 | Part | Where | How it works |
 | --- | --- | --- |

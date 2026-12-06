@@ -1,7 +1,7 @@
 # Hidden buttons sweep (6 Dec 2026)
 
 **Status (6 Dec 2026):** built (D'thorga Framework 0.497.2, Radio Framework 0.248.1; the second sweep in D'thorga Framework 0.499.1
-and Farming 0.11.1). Not yet tested in game.
+and Farming 0.11.1).
 
 ## Read this first
 

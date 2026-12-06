@@ -3,7 +3,7 @@
 **Status (26 Nov 2026):** built in D'thorga Framework 0.288.0 and D'thorga Vehicles 0.120.0, with the owner's ten answers: the drop
 pass and hover drop, the world-map arrival, the parachutes and rigger's table, the hold, the wind, the raids and the C-17's tie-in; round
 three (drop zone markers with smoke and lights, allied supply drops, the sounds) in Framework 0.306.0, art and sounds the owner's picks.
-Not yet tested in game (test rows 514 to 517, 542 to 544).
+to 517, 542 to 544).
 
 The owner asked on 25 Nov 2026: "The C-17 Globetrotter has the ability to eject cargo and vehicles out of its backside and allow them to
 drop to the ground safely via parachute. I wish for you to study this code and [add] it as an ability to our own Framework and where ever
@@ -326,7 +326,7 @@ at half. A raid's crew gains nothing from our markers.
 
 ### Allied supply drops
 
-**Since Framework 0.448.0 they run on the shared core of [dispatches](faction-dispatches.md)** (FD7): the same offer, price and goods, now without Vehicle Framework and in orbit too, by drop pods. Their figures and words are in `Common/Defs/Phobos/Dispatches.xml`. Not yet tested in game (rows 543 and 1603 to 1607).
+**Since Framework 0.448.0 they run on the shared core of [dispatches](faction-dispatches.md)** (FD7): the same offer, price and goods, now without Vehicle Framework and in orbit too, by drop pods. Their figures and words are in `Common/Defs/Phobos/Dispatches.xml`. to 1607).
 
 **Owner's cards: a comms console request, and the player chooses the kind.** An industrial-or-better ally (the game's own "must be an
 ally") offers **Request a supply drop** for 15 goodwill (military aid costs 25), once a day per faction **[A]**: food (survival packs, or
@@ -369,7 +369,6 @@ platform, which slides to a stop. No drift and no canopy to wait for, so it land
   is not offered. Live.
 - **Other factions**: raids and allies keep to parachutes (a LAPES run needs a strip the attacker would have to know); a captured C-27J
   can do it as ours. Agent's choice, for the owner to revise.
-- **Not yet tested in game** (test rows 587 to 589).
 
 ## What a next game would need
 

@@ -56,7 +56,7 @@ its folder is open yet**: running a script does not load them.
   to drop, defer or shrink a design.
 - Candidly recommend simplifying, setting aside or changing direction when gameplay value, engine limits
   or maintenance cost make further work unconvincing. Never continue merely because effort was spent.
-- Distinguish observed game behaviour from proposed designs and untested assumptions, and never claim untested compatibility
+- Distinguish observed game behaviour from proposed designs and unconfirmed assumptions, and never claim compatibility nobody has confirmed
   (the shared rules: nothing counts as tested until the owner says so).
 - **The owner runs gameplay tests.** Read the owner's `Player.log` before assuming a reported fault is the owner's error.
 - **Ordinary causes before a bug hunt** (owner, 21 Nov 2026: the HEMTT nobody loaded "proceeded ahead, it was just there being too

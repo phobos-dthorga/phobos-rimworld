@@ -239,7 +239,7 @@ if no pain relief can come, the disease drug still does. Nothing that gives a di
 Since Medical 0.28.0 every reason for a dose is a row of one table, a `PhobosCareNeedDef` (`Defs/Phobos/Dosing/CareNeeds.xml`). A
 row gives its order, how serious it is, whether it keeps the player's reserve and whether an unmet one raises the alert; its worker
 class (`Dosing/Needs/`) reads the patient. `DoseService` is the engine every worker calls: one safety rule and one choice. A doctor
-looks at the rows in order, and the first with something to give decides the dose. **Not yet tested in game** (rows 590 to 593,
+looks at the rows in order, and the first with something to give decides the dose. to 593,
 605 to 607, 613 to 615, 654 and 655).
 
 | Order | Need | Who qualifies | How serious | Switch |

@@ -3,7 +3,7 @@
 How your own mod can add a radio, a band, an antenna or a noisy machine to D'thorga Radio Framework, with no C#. Players start at
 [the mod's README](../../mods/PhobosRadioFramework/README.md) and [the player guide](../player-guide/radio.md). The design, its
 phases and its physics are in [the radio framework design](../development/radio-framework-design.md). Work on the radio
-resumed on 23 Nov 2026, after its pause from 9 Nov. **Not yet tested in game.**
+resumed on 23 Nov 2026, after its pause from 9 Nov.
 
 ## Defs to extend
 
@@ -662,5 +662,4 @@ See [building, testing and deploying](../development/building.md).
 - 19 Oct 2026: built with 0 warnings against RimWorld 1.6.4871 and PipeSystem 1.0.1.0; the 25 physics unit tests passed; every XML
   file parsed, and every Def reference, texture path and string key resolved; the mod folder passed `scripts/check-mod-layout.py`.
   Deployed to the owner's Mods folder.
-- **Not yet tested in game**: the Def loading, the coax net, the gizmos and the mood have not been seen running. Later versions'
-  checks are in [the changelog](../../mods/PhobosRadioFramework/CHANGELOG.md).
+- **Later versions' checks** are in [the changelog](../../mods/PhobosRadioFramework/CHANGELOG.md).

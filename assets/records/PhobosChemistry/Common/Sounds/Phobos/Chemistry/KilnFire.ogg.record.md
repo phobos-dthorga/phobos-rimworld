@@ -12,5 +12,3 @@
 | Levelled against | the game's WoodFiredGenerator_Ambience (effective -35.5 LUFS) -3 dB, through volume 13 |
 | Result | -20.9 LUFS, true peak -0.9 dBTP, 8.23 s; flags: none |
 | File | sha256 88fae20676d8eb62943916a259a8309cc34ad1b90368b461a04e2ad8d9231321, made 2026-12-04 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

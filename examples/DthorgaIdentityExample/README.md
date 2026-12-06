@@ -1,7 +1,7 @@
 # D'thorga identity example mod
 
 A small, complete RimWorld 1.7 mod that adds two cards to the Identity tab of D'thorga Framework (also spelt dthorga), for you to copy
-and rename. **Not yet tested in game.** [Identity cards: adding a card of your own](../../docs/modding/identity-cards.md) walks
+and rename. [Identity cards: adding a card of your own](../../docs/modding/identity-cards.md) walks
 through every part of it, and its examples are taken from these files.
 
 ## Read this first (gotchas)
@@ -12,7 +12,7 @@ through every part of it, and its examples are taken from these files.
 - **Rename before you publish**: the `packageId` first, then the `DthorgaIdentityExample` prefix everywhere, the namespace too. Never
   change either once players have your mod in a save.
 - **Never ship our DLL with your mod.** The project file leaves it out already.
-- **Taking it out of a save**: its cards simply stop showing. Nothing of it is saved. Not yet tested, so try it on a throwaway colony.
+- **Taking it out of a save**: its cards simply stop showing. Nothing of it is saved. Try it on a throwaway colony first.
 
 ## What it shows
 

@@ -3,7 +3,7 @@
 **Status (17 Nov 2026):** built in D'thorga Framework 0.101.0, 0.103.0, 0.104.0 and 0.111.0 (and Vehicles 0.45.0 and 0.54.0):
 slices 1 to 3, slice 4's recovery tow, trailers taken on journeys, the hitch refusing a vehicle set up for work, and the Pintle flatbed
 at 3 x 7; not built: the special trailers and road trains of slice 4 (the working trailers are designed in
-[vehicle-trailers.md](../vehicle-trailers.md)). Not yet tested in game.
+[vehicle-trailers.md](../vehicle-trailers.md)).
 
 **Merged here on 17 Nov 2026**, each kept as written: [Trailers that follow their tractor: how RimThunder does it, and what it opens for us](#trailers-that-follow-their-tractor-how-rimthunder-does-it-and-what-it-opens-for-us-11-nov-2026).
 
@@ -160,9 +160,9 @@ vehicles at a base the player attacks. How those vehicles come to exist is in
 2. **The first working trailer:** the hitch comp, the orders and their icons, the drawing, the saved heading, the generic
    flatbed, the mass reaching the model. One Framework version and one Vehicles version, one install, one short test list.
 3. **Reading it:** towed mass and what limits the pull on the Dashboard; "can this vehicle pull that?" before hitching;
-   loading while hitched; the world map. **Built** (Framework 0.104.0, not yet tested in game): "Slice 3 as built" below.
+   loading while hitched; the world map. **Built** (Framework 0.104.0): "Slice 3 as built" below.
 4. **The special trailers** from [the research](#trailers-that-follow-their-tractor-how-rimthunder-does-it-and-what-it-opens-for-us-11-nov-2026), the recovery tow, and road trains. **The recovery tow is
-   built** (Framework 0.103.0, not yet tested in game) as one piece with the recovery family's winch (owner, 12 Nov 2026):
+   built** (Framework 0.103.0) as one piece with the recovery family's winch (owner, 12 Nov 2026):
    [vehicle-upgrade-families.md](../vehicle-upgrades-round-two.md#vehicle-upgrade-families-upgrades-shared-across-many-vehicles-12-nov-2026), "Built in part 3". The special trailers and road trains are still open.
 
 Slices 1 and 2 are built together: rules nobody uses are not a working slice.
@@ -209,7 +209,7 @@ The questions as they were put:
 
 ## Slice 2 as built (12 Nov 2026)
 
-**Built, not yet tested in game.** The owner started it on 12 Nov 2026 as part of one batch with one version.
+**Built.** The owner started it on 12 Nov 2026 as part of one batch with one version.
 
 | Piece | Where | What it does |
 | --- | --- | --- |
@@ -239,7 +239,7 @@ The questions as they were put:
   snap: a trailer now gets the rest of its place, under a cell, through a postfix on Vehicle Framework's glide target
   (`TowedDrawnInPlace`, on `VehicleTweener.TweenedPosRoot`), which keeps the picture and everything reading `DrawPos` together where
   `Transform.position` could not. The drawn line now ends at the drawbar's eye (or the footprint's front, for the recovery tow) and
-  covers only the glide's lag. Not yet tested in game: row 441.
+  covers only the glide's lag.
 - **Four facings, not eight.** The trailer Def turns off diagonal facings and is drawn at the nearest of four plus up to 45 degrees.
   Our textures' east and south are the north turned by the export script, so the hand-over between facings should not show. Its
   footprint is the nearest facing's, a simplification at 45 degrees.
@@ -267,7 +267,7 @@ speed; how often a tight turn stops the vehicle.
 
 ## Slice 3 as built (12 Nov 2026)
 
-Not yet tested in game. What each part lets the player do, stops and changes, and how it was built:
+What each part lets the player do, stops and changes, and how it was built:
 
 | Part | Lets, stops, changes | Built as |
 | --- | --- | --- |

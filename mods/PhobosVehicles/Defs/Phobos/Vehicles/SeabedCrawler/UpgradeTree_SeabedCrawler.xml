@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The Seabed Crawler's upgrades (docs/development/vehicle-seabed-crawler.md): each needs its own research and its own crafted part (owner, 10 Nov 2026). Only upgrades whose abilities exist are listed; the rest join as they are built. Figures authored. Node keys are saved in the game: never rename or remove one. Not yet tested in game. -->
+  <!-- The Seabed Crawler's upgrades (docs/development/vehicle-seabed-crawler.md): each needs its own research and its own crafted part (owner, 10 Nov 2026). Only upgrades whose abilities exist are listed; the rest join as they are built. Figures authored. Node keys are saved in the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_SeabedCrawler_UpgradeTree</defName>
     <modExtensions>

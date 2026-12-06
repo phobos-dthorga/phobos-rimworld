@@ -4,7 +4,7 @@
        tree"). The owner's choices of 19 Nov 2026: the stretchers, ferry tanks, cargo hook and cabin oxygen are our generic fittings (litter
        kit, ferry tank, cargo hook, cabin oxygen), as for every aircraft, so the tree holds what is the Osprey's own; the guns come in their
        own slice (built in 0.74.0). Figures [S] sourced, [P] published, [A] authored. Node keys are saved in
-       the game: never rename or remove one. Not yet tested in game. -->
+       the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_Osprey_UpgradeTree</defName>
     <modExtensions>

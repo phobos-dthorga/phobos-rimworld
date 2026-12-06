@@ -4,7 +4,7 @@
        30x173 mm high-explosive round by default (a gunship's usual fill against people and light vehicles [A]) and reaches 75 cells, as
        the Osprey's .50 does [A]. Loaded only while Combat Extended is active (LoadFolders.xml). Its cartridges are Combat Extended's own
        doing: while its ammunition system is on, its vehicle compatibility reads the turret's ammunition set (AmmoSet_30x173mmNATO) and sets
-       them, one a round; with that system off the gun keeps its steel. Not yet tested in game. -->
+       them, one a round; with that system off the gun keeps its steel. -->
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_C27J_GunKit"]/projectile</xpath>
     <value>

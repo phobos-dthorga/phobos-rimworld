@@ -2,7 +2,7 @@
 <Defs>
   <!-- D'thorga Farming's upgrades (docs/development/farming-batch-one.md, "Upgrade trees"). Figures and costs authored. Node keys are saved
        in the game: never rename or remove one. A combine has no front until one is fitted (owner, 20 Nov 2026), and the two fronts fill
-       the same place, so each disables the other. Not yet tested in game. -->
+       the same place, so each disables the other. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_Combine_UpgradeTree</defName>
     <modExtensions>

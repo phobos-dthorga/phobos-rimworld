@@ -5,7 +5,7 @@
     lantern (mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/Accessories_Camp.xml,
     PhobosCamp_Lantern), without its camp gear extension and research, so it stands on its own.
     Guide: docs/framework-modding.md, "A light that lights only in the dark".
-    The comp is in D'thorga Framework's core: this building needs no vehicle and no other mod. Not yet tested in game.
+    The comp is in D'thorga Framework's core: this building needs no vehicle and no other mod.
   -->
   <ThingDef ParentName="BuildingBase">
     <!-- Rename the prefix to your own. A defName must never end in a digit. -->

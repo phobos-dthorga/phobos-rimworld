@@ -1,6 +1,6 @@
 # Close Air Support's A-10 and Su-25 in the fold (21 Nov 2026)
 
-**Status (21 Nov 2026):** built, not yet tested in game: Framework 0.203.0 (the catch-all flight reading and our own dodge), Vehicles
+**Status (21 Nov 2026):** built: Framework 0.203.0 (the catch-all flight reading and our own dodge), Vehicles
 0.91.0 (each jet's engines, avionics, cruise and cabin), Patches 0.29.0 (parts lists, parts bills, fabricator recipes, the shared rearm
 fix and the realistic handling setting). Test row 299. Since then, manual reversion (Framework 0.208.0, Vehicles 0.93.0) and the
 Harrier's cost as a parts bill (Patches 0.30.0) are built; real bomb weights are not (see "Not built"). **Since Vehicles 0.93.0 both jets start as their early versions**
@@ -19,7 +19,6 @@ Harrier's cost as a parts bill (Patches 0.30.0) are built; real bomb weights are
   its Combat Extended ammunition at the fabricator, and new loads may need the parts lists.
 - **It ships the same fixed-wing framework as the Harrier** (the identical `FixedWingAircraftFramework.dll`), loaded once whichever
   of the two is active, so our fixed-wing flight profile, the rearm fix and the on-map flight reading serve both.
-- **Not yet tested in game.**
 
 ## What it does for the player (the four questions)
 

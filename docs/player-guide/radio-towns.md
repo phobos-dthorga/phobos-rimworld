@@ -4,7 +4,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **You need what they have.** A town with only HF does not hear your VHF mast, however near it is.
 - **Tribes and medieval towns keep no radio**, until [you bring one](#how-a-town-gets-a-new-radio).
 - **What you know of a town is on its Radio tab**: select it on the world map.
@@ -69,7 +68,7 @@ The **Radio** tab lists them by year, and the station's Log keeps them. These ol
 
 - **It saves up.** The tab says for what, and how far along it is. **A gift counts for all its worth**; a twentieth of your trade there counts too. Once you have helped, **Gifts are for** chooses what.
 - **Or bring it a set**, by caravan, pods or airdrop. It is on the air at once.
-- **A raid you beat costs its town 15 silver of its savings for each fighter it lost**, those your missiles shoot down on the way in too (with the Framework's setting **A beaten raid weakens the town it came from** on). Not yet tested in game.
+- **A raid you beat costs its town 15 silver of its savings for each fighter it lost**, those your missiles shoot down on the way in too (with the Framework's setting **A beaten raid weakens the town it came from** on).
 
 | You bring | They have from then on |
 | --- | --- |

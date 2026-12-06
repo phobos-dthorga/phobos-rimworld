@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The Seabed Crawler's refit hulls (owner, 11 Nov 2026), swapped in by the refit upgrades through Vehicle Framework's own RetextureDef and saved with the vehicle; refunding a refit puts the
-       base hull back. Same canvas, footprint and colours as the base hull, so the repaint tool and the overlays keep working. defNames are saved: never rename them. Not yet tested in game. -->
+       base hull back. Same canvas, footprint and colours as the base hull, so the repaint tool and the overlays keep working. defNames are saved: never rename them. -->
   <Vehicles.RetextureDef>
     <defName>Phobos_SeabedCrawler_LaboratoryRefit</defName>
     <label>Fathom F1-L, laboratory refit</label>

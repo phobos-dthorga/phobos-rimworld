@@ -5,7 +5,7 @@
     Dubs Rimatomics (Dubwise.Rimatomics, Workshop 1127530465): potassium iodide, 1.7/Defs/Drug/Iodine.xml,
     3 neutroamine and 500 work per unit at the lab. Lab recipe x 4.
     Every figure is a port of the source recipe unless the comment or the README says
-    it is authored. Loaded only while the source mod is active (LoadFolders.xml). Not yet tested in game.
+    it is authored. Loaded only while the source mod is active (LoadFolders.xml).
   -->
 
   <PipeSystem.ProcessDef>

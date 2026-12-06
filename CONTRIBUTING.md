@@ -1,7 +1,7 @@
 # Contributing
 
 Questions, design feedback, documentation fixes, translations, reproducible bug reports and code are
-welcome. Seven mods are built and partly tested in game; in-game reports with a log, corrections to the
+welcome. Seven mods are built; in-game reports with a log, corrections to the
 physics, chemistry and medicine behind them, and translations are the most useful contributions right now.
 
 **Maintainer workflow (18 October 2026):** owner-directed maintainer and agent changes use checked commits

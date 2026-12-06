@@ -6,7 +6,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Put HF antennas far from machines.** Noise is far worse on HF than on VHF ([cures](radio.md#noise-and-how-to-cure-it)).
 - **Bands open and shut with the hour, the season and the sun.** Look at the **HF bands** tab before you blame the antenna.
 - **A wire antenna needs its whole length clear**, and turns as you place it.

@@ -8,7 +8,7 @@
 
     The shell (authored): the airframe's steel and plasteel as the author set them, and the advanced components for the jamming suite the
     parts bill does not carry (the pods stay the author's own items, loaded from storage); fewer plain components, as the avionics now come
-    as a part. Steel stays first: Vehicle Framework reads a vehicle's first cost for its destruction sound. Not yet tested in game.
+    as a part. Steel stays first: Vehicle Framework reads a vehicle's first cost for its destruction sound.
   -->
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/Vehicles.VehicleBuildDef[defName="Prowler_Jet_Blueprint"]/costList</xpath>

@@ -3,11 +3,11 @@
 **Status (23 Nov 2026):** A research and design record, with its code checks done the same day. **Second round built in Framework
 0.243.0** ([the alternator, right-sized](#the-engines-loads-the-second-round-23-nov-2026)): the alternator at its charging voltage with its
 drag and the engine's own electronics, idle-up, the fuel share on the Systems tab, the heater core, the tipper's hydraulics and an electric
-vehicle's converter; not yet tested in game, rows 390 to 393. **Third round built in Framework 0.249.0**
-([the third round](#the-engines-loads-the-third-round-23-nov-2026)); not yet tested in game, rows 412 to 416. Built: the fixes for C1 and C4 (D'thorga
+vehicle's converter. **Third round built in Framework 0.249.0**
+([the third round](#the-engines-loads-the-third-round-23-nov-2026)). Built: the fixes for C1 and C4 (D'thorga
 Framework 0.129.1, Vehicles 0.65.1), the step back's S1 to S6 and S8 (Framework 0.130.0) and the engine-load ledger with every load
 and C6 (Framework 0.131.0), and S7 with the turbine gaps and altitude (Framework 0.132.0, in
-[thin air, turbines and aircraft fuel](../vehicle-altitude-and-turbines.md)); not yet tested in game. S8 measured after: D'thorga Framework's share of ticking fell from
+[thin air, turbines and aircraft fuel](../vehicle-altitude-and-turbines.md)). S8 measured after: D'thorga Framework's share of ticking fell from
 1.3 % to 0.3 %. It
 reviews the vehicle simulation as it stood in D'thorga Framework 0.129.0.
 
@@ -397,7 +397,7 @@ the work loads.
 
 ### What the step back became (Framework 0.130.0, 18 Nov 2026)
 
-Built at the owner's word (decision 10); not yet tested in game. What each step is now, and where it differs from the plan above:
+Built at the owner's word (decision 10). What each step is now, and where it differs from the plan above:
 
 | Step | Built as | Where |
 | --- | --- | --- |
@@ -415,7 +415,7 @@ about 15 % too much; it is now what they add on the Willans line (`Powertrain.Fu
 
 ### The ledger as it stands (Framework 0.131.0, 18 Nov 2026)
 
-Built at the owner's word (decision 13); not yet tested in game. Where it differs from the design above:
+Built at the owner's word (decision 13). Where it differs from the design above:
 
 | Part | As it stands | Where |
 | --- | --- | --- |
@@ -517,7 +517,7 @@ somewhat more than before. At a cruise with nothing switched on, the author's ra
 
 The owner, 23 Nov 2026, after the second round: "Let's proceed with #1 through #5", the five follow-ups proposed then: the air
 conditioner sized to the vehicle, the engine's electronics by engine type, lights that dim when the alternator cannot keep up,
-descents and engine braking, and the small leftovers. Built in Framework 0.249.0 (descents in their own change); not yet tested in game.
+descents and engine braking, and the small leftovers. Built in Framework 0.249.0 (descents in their own change).
 
 | Part | What it does now | Where |
 | --- | --- | --- |
@@ -540,7 +540,7 @@ descents and engine braking, and the small leftovers. Built in Framework 0.249.0
 
 - **Altitude** (decision 14) and **turbines** (decision 17) **are built** (Framework 0.132.0; decision 18): thin air taking
   engine power, turbine output, rotor lift and cooling; T-1, T-2 with S7, T-4; and T-3, aircraft fuel following the engines between
-  tiles and on a map. Their record is [thin air, turbines and aircraft fuel](../vehicle-altitude-and-turbines.md). Not yet tested in game.
+  tiles and on a map. Their record is [thin air, turbines and aircraft fuel](../vehicle-altitude-and-turbines.md).
 - **Descents and engine braking** stay held (decision 15).
 
 ### The recording before (18 Nov 2026)

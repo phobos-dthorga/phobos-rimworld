@@ -6,7 +6,7 @@
     game's own batteries are both. One piece under each vehicle carries the vehicle's draw on the colony's grid: its loads up to the hook-up's
     rating and its battery's charge, at its voltage through an 85 % supply (authored); the other pieces draw nothing. Like the game's hidden
     conduit it draws nothing on the ground and shows in the power overlay. Never built by hand, and it refunds nothing: the vehicle lays it and
-    takes it up. The hidden conduits earlier versions laid are swapped for it at the next look. Not yet tested in game.
+    takes it up. The hidden conduits earlier versions laid are swapped for it at the next look.
   -->
   <ThingDef ParentName="PowerConduit">
     <defName>PhobosVehicleHookUp</defName>

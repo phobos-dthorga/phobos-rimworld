@@ -5,7 +5,7 @@
     Walls and a door make a real room in the game's eyes, so work and cooking inside lose the outdoor penalties; the canvas roof keeps rain and
     the worst of the weather off. None of them can be built, deconstructed or moved by hand: the trailer that set them out takes them in again.
     Their pictures are our own, tinted canvas: the flap bought, and the wall's atlas drawn by assets/vehicle-systems/draw_canvas_wall.py
-    (Framework 0.386.1; before, the game's smooth wall by path). Not yet tested in game.
+    (Framework 0.386.1; before, the game's smooth wall by path).
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>Phobos_CanvasWall</defName>

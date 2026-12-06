@@ -4,7 +4,7 @@
     Vanilla Vehicles Expanded - Tier 3's Big Rig is a semi-trailer truck; real ones brake with air, held on by springs until the
     compressor's pressure releases them (general principle: e.g. US patent 8,249,789, "Spring brake valve"; not checked against a
     particular truck). It keeps everything a heavy land vehicle gets and adds the air brakes and an air compressor beside the
-    engine. massMin is reset so the named truck gets the loadout whatever its mass. Not yet tested in game.
+    engine. massMin is reset so the named truck gets the loadout whatever its mass.
   -->
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutLandHeavy">
     <defName>PhobosVehicleLoadout_VVE_BigRig</defName>

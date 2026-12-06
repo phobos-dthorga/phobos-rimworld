@@ -5,7 +5,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Home needs a powered station with a mast.** That is what reaches furthest.
 - **High ground between you blocks the call.** The convoy's line says so. Raise a mast, halt on a hill, put a relay on the high ground, or go round.
 - **A relay has few channels.** A full one is passed over.

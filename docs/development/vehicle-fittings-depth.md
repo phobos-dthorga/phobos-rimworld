@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 is built on the owner's card and pick (Framework 0.495.0, Weather 0.2.0, test row 1976). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 is built as a depth model on the owner's card (Framework 0.493.0, test row 1974). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is built as a switch between friends only and answering everyone (the owner's card of 6 Dec 2026; Framework 0.492.0, Radio Framework 0.245.0, test row 1973). Nothing in FDP is left unbuilt or unasked; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 is built on the owner's card and pick (Framework 0.495.0, Weather 0.2.0, test row 1976). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 is built as a depth model on the owner's card (Framework 0.493.0, test row 1974). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is built as a switch between friends only and answering everyone (the owner's card of 6 Dec 2026; Framework 0.492.0, Radio Framework 0.245.0, test row 1973). Nothing in FDP is left unbuilt or unasked; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -181,7 +181,7 @@ Each row states its own cost when designed in full. A device's work runs at its 
 
 ## FDP3 as built (slice 23, 6 Dec 2026)
 
-D'thorga Framework 0.485.0 and Radio Framework 0.241.0; test row 1962. Not yet tested in game.
+D'thorga Framework 0.485.0 and Radio Framework 0.241.0; test row 1962.
 
 - **What it hears.** A player's aircraft in flight on the world map, with its warning receiver working, hears another faction's radar
   station or missile site within `SkyRule.HeardTiles` of it: three times how far the site looks out [authored, `SkyRule.HeardFactor`],
@@ -205,7 +205,7 @@ D'thorga Framework 0.485.0 and Radio Framework 0.241.0; test row 1962. Not yet t
 
 ## FDP4 as built (slice 24, 6 Dec 2026)
 
-Radio Framework 0.242.0; test row 1963. Not yet tested in game.
+Radio Framework 0.242.0; test row 1963.
 
 - **Each vehicle HF antenna has an SWR on each band** [authored] (`swrByBand`, `swr` for a band not listed), and what it loses on a band
   is the home station's own `TunerRule.FeedLossDb`: a few metres of matched cable (0.2 dB [A]) made lossier by the mismatch, and the
@@ -248,7 +248,7 @@ phobos-modkit 1.196.0; a tool, so no mod version and no test row.
 
 ## FDP6 as built (slice 26, 6 Dec 2026)
 
-D'thorga Framework 0.486.0; test row 1964. Not yet tested in game.
+D'thorga Framework 0.486.0; test row 1964.
 
 - **Inside a hostile jamming field, an aircraft's warning receiver still hears a shooter close enough**, where before it heard
   nothing: `BurnThroughRule.HeardRange`, the one-way half of the burn-through sum. A radar's pulse reaches the receiver once, falling
@@ -264,7 +264,7 @@ D'thorga Framework 0.486.0; test row 1964. Not yet tested in game.
 
 ## FDP7 as built (slice 27, 6 Dec 2026)
 
-D'thorga Framework 0.487.0 and D'thorga Medical 0.48.0; test row 1965. Not yet tested in game.
+D'thorga Framework 0.487.0 and D'thorga Medical 0.48.0; test row 1965.
 
 - **A patient on a vehicle's litter breathes from its cabin oxygen**, where D'thorga Medical is installed: each pass of the litters
   (every 250 ticks, while anyone lies on one), while the cabin oxygen fitting works (fitted, fed and the engine running: the same test
@@ -281,7 +281,7 @@ D'thorga Framework 0.487.0 and D'thorga Medical 0.48.0; test row 1965. Not yet t
 
 ## FDP8 as built (slice 28, 6 Dec 2026)
 
-D'thorga Framework 0.495.0 and D'thorga Weather 0.2.0; test row 1976. **Not yet tested in game.** No setting is new.
+D'thorga Framework 0.495.0 and D'thorga Weather 0.2.0; test row 1976. No setting is new.
 
 - **The mount**: a **weather mast mount** appended last to every land loadout (the land base, electric, the generator set, the trains) and the
   boat's, after the radar mast mount of slice 21. **Not aircraft** [A]: they carry air-data instruments of their own, and a mast on an airframe
@@ -321,7 +321,7 @@ Before the answer, two things wanted the owner, asked as the card `vehicle-weath
 
 ## FDP9 as built (slice 29, 6 Dec 2026)
 
-D'thorga Framework 0.488.0; test row 1966. Not yet tested in game.
+D'thorga Framework 0.488.0; test row 1966.
 
 - **Two buttons on an aircraft with the searchlight fitted**: "Aim searchlight" picks a spot or a person within its reach, and
   "Searchlight ahead" turns it back. Both use the searchlight fitting's own icon. The pool stands on the spot, or follows the person
@@ -337,7 +337,7 @@ D'thorga Framework 0.488.0; test row 1966. Not yet tested in game.
 
 ## FDP10 as built (slice 30, 6 Dec 2026)
 
-D'thorga Framework 0.489.0; test row 1967. Not yet tested in game.
+D'thorga Framework 0.489.0; test row 1967.
 
 - **What was there**: the game's smoke, and Vehicle Framework's turrets, treat all smoke alike: a turret's shot through any smoke has 0.7
   of its chance [observed: Vehicle Framework 1.7's `TurretShotReport.HitReportFor`], whatever its sight. An aircraft's night sight and
@@ -356,7 +356,7 @@ D'thorga Framework 0.489.0; test row 1967. Not yet tested in game.
 
 ## FDP11 as built (slice 31, 6 Dec 2026)
 
-D'thorga Framework 0.490.0 and D'thorga Vehicles 0.141.1 (the node's words); test row 1968. Not yet tested in game.
+D'thorga Framework 0.490.0 and D'thorga Vehicles 0.141.1 (the node's words); test row 1968.
 
 - **What was there**: Vehicle Framework averages the parts that feed speed, so a truck with a wheel gone already limps on [observed,
   the knock-out rules' note]; the drivetrain then raises the rolling resistance by twice the share of wheels below a fifth of their
@@ -372,7 +372,7 @@ D'thorga Framework 0.490.0 and D'thorga Vehicles 0.141.1 (the node's words); tes
 
 ## FDP12 as built (slice 32, 6 Dec 2026)
 
-D'thorga Framework 0.493.0; test row 1974. **Not yet tested in game.** No setting.
+D'thorga Framework 0.493.0; test row 1974. No setting.
 
 **The owner's card (6 Dec 2026): "Build the depth model anyway"**, against the agent's lean to set it aside: depth from each water terrain
 against an intake height that grows with weight, ready for a mod with deeper fordable water, with no change in today's game.
@@ -403,7 +403,7 @@ Before the owner's answer the agent recommended setting it aside, and asked the 
 
 ## FDP13 as built (slice 33, 6 Dec 2026)
 
-D'thorga Framework 0.491.0; test row 1969. Not yet tested in game.
+D'thorga Framework 0.491.0; test row 1969.
 
 - **What was there**: the drivetrain weighed the fuel as the tank's share full times the design's full-tank mass, so a full auxiliary
   or ferry tank weighed no more than a full main tank; and the kilograms a unit weighs (read by the cruising height and the landing
@@ -418,7 +418,7 @@ D'thorga Framework 0.491.0; test row 1969. Not yet tested in game.
 
 ## FDP14 as built (slice 34, 6 Dec 2026)
 
-D'thorga Framework 0.492.0, Radio Framework 0.245.0; test row 1973. **Not yet tested in game.** No setting: a switch on each aircraft.
+D'thorga Framework 0.492.0, Radio Framework 0.245.0; test row 1973. No setting: a switch on each aircraft.
 
 **The owner's card (6 Dec 2026): "Two settings: friends only, or answering everyone"**, the agent's lean, over the off switch first asked and
 setting it aside. Why not the off switch, as the card's context found [observed in the code]: an ordinary transponder answers friends only

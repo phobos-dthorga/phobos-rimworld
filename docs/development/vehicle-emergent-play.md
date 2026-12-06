@@ -5,7 +5,7 @@ logbook, records and tales, the trip report, stranded convoys) and batch 2 in 0.
 warning), batch 3 in 0.187.0 (EM20, EM21(a) and (c), EM27's small links) and batch 4 in the same version (EM2 and EM3: hulls,
 salvaged parts, lost convoys), and a small round in 0.188.0 (EM29(b) brakes, EM16 the snow forecast, EM18 the gravship's warning),
 and EM11 with EM12 in 0.190.0 (hours on type, "their" vehicle), and EM5 in 0.192.0 (raiders' fuel by distance; its trip fuel fixed in
-0.332.0 to count Vehicle Framework's world multiplier), and EM21(b)'s hull lift in 0.197.0, and the rest of EM21(a) in 0.332.0; not yet tested in game. The four batches the owner asked for are built
+0.332.0 to count Vehicle Framework's world multiplier), and EM21(b)'s hull lift in 0.197.0, and the rest of EM21(a) in 0.332.0. The four batches the owner asked for are built
 (the owner's word, 20 Nov 2026); every other row is an idea, not built. The owner answered four of the questions the same day
 ([the answers](#questions-for-the-owner)). Group H, work on the road (EM30 to EM45), was recorded on 26 Nov 2026
 ([group H](#h-work-on-the-road-26-nov-2026)); of it, **EM45 is built** with EM9's first kind (spare parts) in Framework 0.308.0 and
@@ -371,7 +371,7 @@ roads from a caravan's stone. EM40 (bulk dry goods) is argued against, mostly.
 | EM42 | **A trailer fault on the road.** Worn tyres or a wrecked axle halt the convoy, or the player leaves the trailer at a depot | Trailers carry tyres only (`Loadouts_Trailer.xml`); a towed trailer counts as moving, so its tyres wear. The stranded state exists (EM1). **Open since 18 Nov 2026:** should a tow refuse a trailer with wrecked axles? | Fix, carry on slowly, or leave it | Towing a wreck for free | Spares for the trailers go in the convoy | The stranded alert; the logbook | Small. **Later.** **Warn, then allow** a tow on a wrecked axle (owner, 26 Nov 2026). Risk **low to moderate** [A]: a halt, with warning; its own setting, **on** |
 | EM43 | **Bogging.** The heaviest truck bogs on soft ground in the wet; the winch, a tow or a load of Talus stone frees it | Weather grip is map-only (`V/Systems/Powertrain.cs:677-684`); no mud on the world map (EM16's reads). Needs a soft-ground rule by biome and rainfall, and axle load [A]: **state, not a roll** | Choose the route by the ground | Driving 20 t anywhere in the wet | The Kelly's weight is a route decision; the winch earns its place | The stranded alert; the logbook | Medium to large: a rule of its own. **Later.** Risk **moderate** [A]: time and fuel, seen coming; its own setting, **on** |
 | EM44 | **Ambush choices.** A warned convoy drives through, turns back or fights | The ambush fires for a vehicle convoy, builds its map and puts the vehicles at its edge; "a 'drive through' choice would be a roll" (audit 2). **The owner's rule: rolls only as a last resort**, each named | Run a gauntlet with armour and speed | — | Armour kits and speed matter before a fight | The ambushers' faction | Medium. **Later.** One named roll accepted (owner, 26 Nov 2026), shaped by state, with its own setting. The player chooses each time; the game's default (fight) stays |
-| EM45 | **Contracts from settlements.** A settlement asks for a bore, a survey, a load of stone, some days of Busbar power, or water and fuel | **The same family as EM9** (calls for help as quests). The game's nearest shapes: `TradeRequest`, `OpportunitySite_DownedRefugee` (EM9). **The owner, 9 Nov 2026:** "quests later, generic in the Framework for all our vehicles" | Earn goodwill and silver with the trucks' own work | — | The trucks have a reason to leave home | Other factions (goodwill); the game's quests | Medium to large. **Take first, with EM9** (owner, 26 Nov 2026). Text is agent-written and held for review. **Built: Framework 0.308.0, Vehicles 0.122.0** ([contracts](vehicle-contracts.md)), all seven kinds; EM9's tow and casualty in Framework 0.311.0; not yet tested in game. **EM30 and EM34 built: Framework 0.317.0**; **EM31, EM35, EM37, EM42 and EM44 built: Framework 0.322.0** ([work on the road](vehicle-road-work.md)) |
+| EM45 | **Contracts from settlements.** A settlement asks for a bore, a survey, a load of stone, some days of Busbar power, or water and fuel | **The same family as EM9** (calls for help as quests). The game's nearest shapes: `TradeRequest`, `OpportunitySite_DownedRefugee` (EM9). **The owner, 9 Nov 2026:** "quests later, generic in the Framework for all our vehicles" | Earn goodwill and silver with the trucks' own work | — | The trucks have a reason to leave home | Other factions (goodwill); the game's quests | Medium to large. **Take first, with EM9** (owner, 26 Nov 2026). Text is agent-written and held for review. **Built: Framework 0.308.0, Vehicles 0.122.0** ([contracts](vehicle-contracts.md)), all seven kinds; EM9's tow and casualty in Framework 0.311.0. **EM30 and EM34 built: Framework 0.317.0**; **EM31, EM35, EM37, EM42 and EM44 built: Framework 0.322.0** ([work on the road](vehicle-road-work.md)) |
 
 ## Other factions' vehicles
 
@@ -505,7 +505,7 @@ fuel by distance, in a group not picked for now).
 ## As built: life on the road in the logbook and the Fleet board (22 Nov 2026, Framework 0.230.0)
 
 The owner, 22 Nov 2026: "a lot of possibility for integrating much of the work we've done already and about to into our Vehicle Log and
-perhaps the Fleet window as well". Rows 351 and 352 of [the in-game test pass](in-game-test-pass.md). Not yet tested in game.
+perhaps the Fleet window as well". Rows 351 and 352 of [the in-game test pass](in-game-test-pass.md).
 
 | Question | Answer |
 | --- | --- |
@@ -533,7 +533,7 @@ perhaps the Fleet window as well". Rows 351 and 352 of [the in-game test pass](i
 ## As built: batch 1, reading the story (20 Nov 2026, Framework 0.181.0)
 
 The owner's word, 20 Nov 2026: "Proceed with Batches #1 through #4, step-wise if necessary", and "reuse/genericize code in the
-Framework where it would be appropriate", so other mods can use it. Not yet tested in game; rows 256 to 258 of the test pass.
+Framework where it would be appropriate", so other mods can use it.
 
 | Row | What was built | Where |
 | --- | --- | --- |
@@ -556,7 +556,7 @@ mod drops them with the rest of the comp.
 ## As built: batch 2, unwise orders (20 Nov 2026, Framework 0.185.0)
 
 The owner's answer to question 3: "warn, then allow", and "build all four now" (not after the Osprey's first flight, as the agent
-suggested). Not yet tested in game; row 259.
+suggested).
 
 | Order | Before | Now | The consequence, from what was already built |
 | --- | --- | --- | --- |
@@ -573,7 +573,6 @@ who walks away from it may turn up in art (`PhobosTale_CrashSurvived`).
 
 ## As built: batch 3, home and incidents (20 Nov 2026, Framework 0.187.0, Vehicles 0.90.0)
 
-Not yet tested in game; row 260.
 
 | Row | What was built | The figures, and where they come from |
 | --- | --- | --- |
@@ -613,7 +612,7 @@ loss the player sees in the message, no loss of their own things).
 
 ## As built: batch 4, what is lost stays (20 Nov 2026, Framework 0.187.0)
 
-The owner's answer to question 5: "both" (a lost convoy as a site, and a hull on the map). Not yet tested in game; row 261.
+The owner's answer to question 5: "both" (a lost convoy as a site, and a hull on the map).
 
 | Row | What was built | Where |
 | --- | --- | --- |
@@ -645,7 +644,7 @@ and vehicles that could be claimed are listed; and the pane shows a fault's caus
 
 The agent's pick, built under the owner's overnight go-ahead of 20 Nov 2026 ("proceed ... where risk remains low-to-medium ... and
 at the very minimum, has been researched and recorded"): EM11 with EM12, the one group of this record left untouched, and the first of
-the agent's three next picks. Not yet tested in game; row 275. Every figure is [A].
+the agent's three next picks. Every figure is [A].
 
 | Row | What was built | Lets | Stops | Changes | What outside the vehicle notices |
 | --- | --- | --- | --- | --- | --- |

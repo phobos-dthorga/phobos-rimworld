@@ -5,7 +5,7 @@
 The owner asked how to proceed, other than testing, and picked by card "Contests and DX expeditions" (1 Dec 2026), with four more
 cards the same day. They build on [rare stations and listener cards](radio-qsl-in-play.md#4-rare-stations-and-listener-cards), the
 [QSL bureau and awards](radio-qsl-in-play.md) and [the beacon chain](radio-hf-upgrades.md#beacons-round-the-world-radio-01120-30-nov-2026-o).
-Every figure here is the agent's, authored [A], for the owner to revise, unless marked [O]. Not yet tested in game.
+Every figure here is the agent's, authored [A], for the owner to revise, unless marked [O].
 
 ## Read this first
 

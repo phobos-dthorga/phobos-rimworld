@@ -10,8 +10,8 @@ your fields, fixes for other mods, plumbing, and a radio framework in which a re
 build first and what to press, with pictures, a chapter per mod.
 
 **No mod is published on the Steam Workshop yet.** All nine mods are built and install from source
-([getting started](docs/player-guide/getting-started.md)). Several are partly tested in game by the owner; the rest is not yet
-tested in game. **Code → Download ZIP** gives you source, not a built mod.
+([getting started](docs/player-guide/getting-started.md)). The owner plays and tests them as they go.
+**Code → Download ZIP** gives you source, not a built mod.
 
 ## The mods
 

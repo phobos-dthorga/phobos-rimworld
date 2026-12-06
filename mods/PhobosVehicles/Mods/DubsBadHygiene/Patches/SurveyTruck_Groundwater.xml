@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-  <!-- The survey truck's groundwater sensor (docs/development/vehicle-survey-truck.md), only with Dubs Bad Hygiene. Costs authored. Node keys are saved in the game: never rename or remove one. Not yet tested in game. -->
+  <!-- The survey truck's groundwater sensor (docs/development/vehicle-survey-truck.md), only with Dubs Bad Hygiene. Costs authored. Node keys are saved in the game: never rename or remove one. -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_SurveyTruck_UpgradeTree"]/nodes</xpath>
     <value>

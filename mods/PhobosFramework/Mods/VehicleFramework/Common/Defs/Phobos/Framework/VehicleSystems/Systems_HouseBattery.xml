@@ -4,7 +4,6 @@
     The house battery (Framework 0.129.0; docs/development/vehicle-accessories.md, Y5): a second battery for the camp loads (the fridge, the power
     outlet, the camp lights), so they never flatten the battery that starts the engine. It runs only once a lead-acid house battery is fitted
     (needsGrant). Its lithium sibling is Systems_HouseBatteryLithium.xml; both share the quantity houseCharge, and only one is ever fitted.
-    Not yet tested in game.
 
     Framework 0.333.0 (the owner's cards of 27 Nov 2026, "lead-acid, honest" and "both, as two fittings"; docs/development/house-battery.md):
     it weighed 25 kg like lead-acid but ran down to a tenth like lithium, and cold never touched it. Now it stops at half its charge and a

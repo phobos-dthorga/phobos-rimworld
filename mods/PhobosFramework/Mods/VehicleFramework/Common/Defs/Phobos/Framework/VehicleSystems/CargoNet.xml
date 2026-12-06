@@ -5,7 +5,7 @@
     many stacks"): a heavy net laid on the ground as a small stockpile of 2 by 2 cells, filled by haulers by its storage settings; a
     helicopter's sling lifts it with all it holds (Phobos.VehicleSystems.Building_PhobosCargoNet). Real basis: a helicopter cargo net, a
     square of webbing gathered to a ring at the hook. Cost, size, work and weight are the agent's proposals; one stack a cell, as a stockpile.
-    Its picture is bought (OpenAI, the owner's pick of 27 Nov 2026). Not yet tested in game.
+    Its picture is bought (OpenAI, the owner's pick of 27 Nov 2026).
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosVehicleSystems_CargoNet</defName>

@@ -1,6 +1,6 @@
 # Aircraft service-life upgrades (21 Nov 2026)
 
-**Status (21 Nov 2026):** built, not yet tested in game: D'thorga Framework 0.208.0 (engine and avionics fittings, the older-save fittings,
+**Status (21 Nov 2026):** built: D'thorga Framework 0.208.0 (engine and avionics fittings, the older-save fittings,
 and the avionics' effects A3, A4, A10, A11) and D'thorga Vehicles 0.93.0 (the jets' early fits and their own upgrades). Test rows 306 and 307. Since Framework 0.246.0 and
 Vehicles 0.107.3 the A-10's and Su-25's new engines are a matched pair (row 400).
 
@@ -15,7 +15,6 @@ How flight works now: [systems/flight.md](../systems/flight.md); this record kee
   three avionics kits for any aircraft, the jets starting at their early fits); **the A-10's never-fielded engine, included and
   labelled**; **the autopilot's and night sight's effects built with them** (avionics A3, A4, A10, A11), since a kit must change an
   outcome; **the Harrier starts early too**, with Harriers already built given its night sight and radar free when a save loads.
-- **Not yet tested in game.**
 
 ## The four questions
 

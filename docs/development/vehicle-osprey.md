@@ -232,7 +232,7 @@ plates stop is not stated in what was read; Rifle is **[A]**.
 **Built in D'thorga Vehicles 0.78.0 (19 Nov 2026, the owner's word), as the table says**: every part carries its class in the Def,
 `Mods/CombatExtended/Patches/Osprey_Armour.xml` gives each the same class in millimetres, the Def carries `PhobosArmourExtension` with
 a width of 5, and the armour kit adds Skin to Rifle by `Add` (0.35 and 0.27; 6 mm and 36 MPa) where it had set Rifle's figures.
-`scripts/check-vehicle-armour.py` holds every part and the kit to its class on both scales. Not yet tested in game (row 223).
+`scripts/check-vehicle-armour.py` holds every part and the kit to its class on both scales.
 
 ### Guns
 
@@ -275,7 +275,7 @@ Three cases from three real events, each a small rule in the health layer **[A]*
 **Decided: all three cases, with the inlet barrier** (owner, 18 Nov 2026).
 
 **Built in Framework 0.159.0** (`LandingSurface`, `LandingSurfaceRule`, figures in `LandingSurface.xml`), for every aircraft on our own
-flight, any faction's; not yet tested in game. At each lift-off and touch-down the cells under the aircraft are read:
+flight, any faction's. At each lift-off and touch-down the cells under the aircraft are read:
 
 - **Loose ground** is natural soil or sand that takes footprints, read from the terrain's own fields, never its name, so other mods'
   ground counts. Each engine loses 0.5% of its health over wholly loose ground, in proportion to the share that is loose, never below 30%

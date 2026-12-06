@@ -1,6 +1,6 @@
 # How things changed: history where the player already looks
 
-**Status (5 Dec 2026):** HV1, HV2 and HV6 are built, with the sky (Framework 0.461.0, Radio Framework 0.213.0), and HV3, a town's years (0.462.0, 0.214.0), and HV4, links and signals (Radio 0.215.0), HV5, prices by mail (0.216.0), and HV7, the station log (0.217.0). **All seven rows are built, and not yet tested in game.** The owner's go for these, 5 Dec 2026: "Implement a few slices, step-wise if necessary".
+**Status (5 Dec 2026):** HV1, HV2 and HV6 are built, with the sky (Framework 0.461.0, Radio Framework 0.213.0), and HV3, a town's years (0.462.0, 0.214.0), and HV4, links and signals (Radio 0.215.0), HV5, prices by mail (0.216.0), and HV7, the station log (0.217.0). **All seven rows are built.** The owner's go for these, 5 Dec 2026: "Implement a few slices, step-wise if necessary".
 
 **Where it came from:** with the go for [the sky](living-region.md#slice-4-the-sky-as-built-radio-02130), the owner wrote: "Although one thing I worry is that we are not providing the player with enough visual aids to track the history of things as they change over time. We are rich in information as it stands *currently* but not with how it has changed over time. What are your thoughts regarding this?" [O]
 

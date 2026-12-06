@@ -4,7 +4,7 @@
     The V-22 Osprey, our first aircraft (docs/development/vehicle-osprey.md, row MV3; first slice, D'thorga Vehicles 0.69.0).
     Its figures are the record's: real kilograms and kilowatts, marked there [S] sourced, [P] published, [I] inferred, [A] authored.
     This slice flies on Vehicle Framework's own launcher (a VTOL take-off and landing, and travel between places); our own flight
-    over the map, its upgrades, guns, the nacelle and rotor renderer and armour by class come in later slices. Not yet tested in game.
+    over the map, its upgrades, guns, the nacelle and rotor renderer and armour by class come in later slices.
 
     Footprint 5 x 9 (owner's scale of 18 Nov 2026, the Mi-38's): cells x -2 to 2, z -4 (tail) to 4 (nose). The picture is 19 x 21
     cells; the wings and nacelles reach far past the footprint, so their parts are laid on its outer columns, one outer part to a cell

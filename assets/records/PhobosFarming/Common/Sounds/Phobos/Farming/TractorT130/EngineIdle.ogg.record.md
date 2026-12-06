@@ -12,5 +12,3 @@ The appearance of U.S. Department of Defense (DoD) visual information does not i
 | Levelled against | the game's ChemfuelFiredGenerator_Ambience (effective -36.5 LUFS) +4 dB, through volume 21 |
 | Result | -19.1 LUFS, true peak -4.9 dBTP, 10.78 s; flags: none |
 | File | sha256 edf4c65ef6ab3e4c5cfeb04552adf321f0106d31f036d79426e3b5cb5ba9c9ab, made 2026-11-20 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

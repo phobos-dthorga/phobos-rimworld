@@ -2,7 +2,7 @@
 
 **Status (17 Nov 2026):** built in D'thorga Framework 0.96.1 (the three faults F1 to F3 and the hover-beyond message fixed; the
 setting "Every faction's vehicles run the full model" removed) and 0.97.0 (the claim order); not built: the drive-only tier for other
-factions (the owner kept the lite tier as it is). Not yet tested in game.
+factions (the owner kept the lite tier as it is).
 
 **A code read, not a game test.** The owner asked on 11 Nov 2026 for a retroactive pass over the vehicle code against their new rule:
 design every vehicle mechanic with other factions' vehicles in mind, raiders and at least the vehicles at a base the player attacks
@@ -94,7 +94,7 @@ These say nothing about other factions. Until each is next touched, this record 
 
 **Decided by the owner, 11 Nov 2026:**
 
-1. **Fixed** in D'thorga Framework 0.96.1, with the hover-beyond message. Not yet tested in game.
+1. **Fixed** in D'thorga Framework 0.96.1, with the hover-beyond message.
 2. **Keep the lite tier as it is, with no setting to change it,** and a vehicle the player takes from another faction moves to the
    player's own settings. Done in 0.96.1: the setting "Every faction's vehicles run the full model" is removed, and a captured
    vehicle's clock starts when it becomes the player's, so the time it spent as another faction's is not caught up at once. The
@@ -103,7 +103,7 @@ These say nothing about other factions. Until each is next touched, this record 
    route found that makes one the player's is repairing a wrecked vehicle's building (`Vehicles.decompiled.cs:45539-45541`). The
    sling already lifts any vehicle that is the player's, so a claim order of our own is the missing piece.
 
-**The claim order, built in D'thorga Framework 0.97.0 (owner, 11 Nov 2026: unattended, nobody aboard), not yet tested in game.**
+**The claim order, built in D'thorga Framework 0.97.0 (owner, 11 Nov 2026: unattended, nobody aboard).**
 A further read found Vehicle Framework does have a claim rule (`VehiclePawn.ClaimableBy`, `Vehicles.decompiled.cs:14472-14533`), but
 the game's Claim order only takes Defs with claimable building settings (`ThingDef.Claimable`), which no vehicle Def has, so it never
 runs.

@@ -1,7 +1,6 @@
 # Standby power
 
 **Status (22 Nov 2026):** built in D'thorga Framework 0.222.0 (`src/PhobosFramework/Power/`, rule `StandbyPowerRule` with 19 tests).
-Not yet tested in game: row 341 of the test pass.
 
 The owner's request of 22 Nov 2026: LightsOut and Turn It On and Off - RePowered each took about 13% of every tick in Dubs Performance
 Analyzer. "We'll build our own, better, more powerful". This record says what was built and why it costs so little.
@@ -89,7 +88,7 @@ For modders: `PhobosStandbyExtension` on a ThingDef, `never` to keep standby pow
 
 ## Limits
 
-- **Not yet tested in game.** The once-a-second look, the light's question and the stand-down for another mod's draw are read from
+- The once-a-second look, the light's question and the stand-down for another mod's draw are read from
   the game's code (`CompPowerTrader`, `CompGlower`, `CompPower` of 1.7), not seen running.
 - A building that another mod lights or powers by its own rule without changing its draw (a glow it adds itself) is not seen.
 - A workbench worked by a machine with no pawn at it (Project RimFactory's assemblers) would sit on standby while working; VFE

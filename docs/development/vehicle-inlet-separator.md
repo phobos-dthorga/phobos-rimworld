@@ -1,6 +1,6 @@
 # An intake separator for turbine aircraft (28 Nov 2026)
 
-**Status (28 Nov 2026):** built in Framework 0.365.0, not yet tested in game (row 741); see [As built](#as-built-framework-03650). The
+**Status (28 Nov 2026):** built in Framework 0.365.0; see [As built](#as-built-framework-03650). The
 owner chose by card to build all three of the schematic's missing parts, "each with its own record first" ([the schematic record](vehicle-schematic.md),
 M2), and answered this record's questions on the Decisions page the same day. Not built: IS6.
 
@@ -96,7 +96,7 @@ On the Decisions page; every option offered, the chosen one first.
 
 ## As built (Framework 0.365.0)
 
-Not yet tested in game: row 741. What differs from the model above, and the choices the build made:
+What differs from the model above, and the choices the build made:
 
 - **Which aircraft** (IS1; agent's choice): those whose engines are turboshafts, which in our model are the turboprops (the C-27J) and
   the helicopters, with no inlet barrier fitted. Jets have none: separators belong to turboprops and turboshafts (the record's real-world

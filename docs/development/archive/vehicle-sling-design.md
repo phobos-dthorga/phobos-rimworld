@@ -4,9 +4,9 @@
 lift and carry), slice 2 (weather, the slower flight, choosing the set-down, emergency release and wrecks), the landing fix (0.101.1),
 helicopters that fly across the map (0.102.0, with the Louie's and the Hind's hooks), the pictures and the latch sound; and, for a helicopter
 on our own flight, the hover over the load, setting it down from the air and release over a map (Framework 0.161.0,
-[built](#built-19-nov-2026-lifting-and-setting-down-from-a-hover), not yet tested in game), and the same for the Hind on VTOL Vehicle's
+[built](#built-19-nov-2026-lifting-and-setting-down-from-a-hover)), and the same for the Hind on VTOL Vehicle's
 flight (Framework 0.165.0); and a destroyed vehicle's hull as a load (Framework 0.197.0,
-[Hulls on the hook](#hulls-on-the-hook-20-nov-2026), not yet tested in game). Not built: the same for a helicopter on Vehicle Framework's own launch, which cannot hover on a map. Take-off and the world-map line were
+[Hulls on the hook](#hulls-on-the-hook-20-nov-2026)). Not built: the same for a helicopter on Vehicle Framework's own launch, which cannot hover on a map. Take-off and the world-map line were
 tested in game by the owner on 12 Nov 2026; everything else is not yet tested in game.
 
 Design record. The owner asked for a vehicle airlift of our own, "with our own flavour on
@@ -14,7 +14,7 @@ it", after seeing Yaroslav's [Cherokee Sling — Vehicle Airlift](https://steamc
 (Workshop, updated 9 Nov 2026). That mod's published source was read on 11 Nov 2026 only to learn how such a mod meets Vehicle Framework's
 flight; nothing of it is copied or adapted, and ours is designed from the questions below.
 
-**Status (11 Nov 2026): slice 1 is built** in D'thorga Framework 0.92.0 and Vehicles 0.40.0, not yet tested in game: the cargo hook (a
+**Status (11 Nov 2026): slice 1 is built** in D'thorga Framework 0.92.0 and Vehicles 0.40.0: the cargo hook (a
 fitting granting "CargoHook" on an appended hook mount), the sling set, the weight rule with hot-day derating (`SlingRule`), Lift a vehicle
 with its reasons, the hook-up job, the load carried through Vehicle Framework's own flight (held in `CompPhobosSling`, found through a
 `Pawn.GetChildHolders` postfix) and set down beside the helicopter where it lands, the launch refused while the load is not ready, and the
@@ -30,10 +30,10 @@ section "The owner's report of 12 Nov 2026" below says what was found and what c
 beautifully and the animation at launch looks wonderfully realistic". Their screenshot shows the world-map line "Cherokee carries L-ATV on
 its sling: 7,103 kg." and the L-ATV listed after the Cherokee in our world-map tabs. **The landing and set-down are not yet tested in game.**
 
-**The landing failed in game (owner, 12 Nov 2026, Framework 0.100.0), and is fixed in Framework 0.101.1, not yet tested in game.** The
+**The landing failed in game (owner, 12 Nov 2026, Framework 0.100.0), and is fixed in Framework 0.101.1.** The
 section "The landing fault of 12 Nov 2026" below has what was observed, what the log and saves showed, and the fix.
 
-**Slice 2 built (12 Nov 2026), D'thorga Framework 0.101.0, not yet tested in game.** What it does, in short: the weather limit; the
+**Slice 2 built (12 Nov 2026), D'thorga Framework 0.101.0.** What it does, in short: the weather limit; the
 slower, thirstier slung flight and the shorter range drawn for it; on landing, the game pauses and asks where to set the load down;
 emergency release on the world map, the load becoming a **wreck** a caravan recovers (owner's decision, 12 Nov 2026); and a crash drops
 the load, which lands hard. **Not built, by the agent's choice** (below, "Slice 2 as built"): our own selectable stand-in that hovers
@@ -318,8 +318,7 @@ as the Cherokee's does when destroyed (`PostDestroy` sets the load down where th
 
 ## Built (19 Nov 2026): lifting and setting down from a hover
 
-At the owner's word ("Proceed with picking up a sling load from a hover", 19 Nov 2026), D'thorga Framework 0.161.0; **not yet tested in
-game** (row 212). What slice 2 set aside, because Vehicle Framework's launch is shared with every aircraft, is possible for a helicopter on
+At the owner's word ("Proceed with picking up a sling load from a hover", 19 Nov 2026), D'thorga Framework 0.161.0. What slice 2 set aside, because Vehicle Framework's launch is shared with every aircraft, is possible for a helicopter on
 our own flight (the Osprey, and the Cherokee, the Louie and the Mosquito with their setting on), which flies over the map without that launch.
 
 | What | How | Lets, stops, changes |
@@ -336,8 +335,7 @@ our own flight (the Osprey, and the Cherokee, the Louie and the Mosquito with th
 **Not built:** the same for a helicopter on Vehicle Framework's own launch (it never hovers on a map); a load drawn swinging or lowered on a
 line (it hangs under the helicopter as before).
 
-**The Hind too (Framework 0.165.0, at the owner's word, "Proceed with the Hind lifting from a hover too", 19 Nov 2026; not yet tested in
-game, row 213).** The lift, the set-down and the release work through a small pilot layer (`HoverPilot`): our own flight, or VTOL Vehicle's,
+**The Hind too (Framework 0.165.0, at the owner's word, "Proceed with the Hind lifting from a hover too", 19 Nov 2026.** The lift, the set-down and the release work through a small pilot layer (`HoverPilot`): our own flight, or VTOL Vehicle's,
 read and ordered by name through its public members (`IsFlying`, `RealPosition`, `FacingAngle`, `CurrentDrawProgress`,
 `HasArrivedAtMoveTarget`, `SetMoveTarget`; its source is not public, so read from the decompile), with no assembly of ours referencing it.
 Where they differ:
@@ -354,8 +352,7 @@ Where they differ:
 
 ## Hulls on the hook (20 Nov 2026)
 
-The owner, 20 Nov 2026, from the emergent-play record's row EM21(b): "Sling lifts a hull". Built in Framework 0.197.0; not yet tested
-in game (row 286). It joins two things built earlier: a destroyed vehicle leaves a hull (Framework 0.187.0), and a helicopter carries a
+The owner, 20 Nov 2026, from the emergent-play record's row EM21(b): "Sling lifts a hull". Built in Framework 0.197.0. It joins two things built earlier: a destroyed vehicle leaves a hull (Framework 0.187.0), and a helicopter carries a
 load.
 
 **The agent called this small before reading the code, and it was not.** The sling was written for vehicles throughout; a hull is a

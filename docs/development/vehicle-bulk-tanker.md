@@ -143,7 +143,7 @@ power take-off pump is the real machine.
 
 ## As built: the bulk tanker (8 Nov 2026, D'thorga Framework 0.34.0 and D'thorga Vehicles 0.12.0, Drafts)
 
-**Not yet tested in game.** Built on the owner's go. Comps and rules are in D'thorga Framework (`src/PhobosFramework.Vehicles/Tanks`, `TankRule` in the core, a new tie-in assembly for pipe nets); the vehicle, tree, contents, textures and parts are in D'thorga Vehicles.
+Built on the owner's go. Comps and rules are in D'thorga Framework (`src/PhobosFramework.Vehicles/Tanks`, `TankRule` in the core, a new tie-in assembly for pipe nets); the vehicle, tree, contents, textures and parts are in D'thorga Vehicles.
 
 | What the player does | What it lets them do | What it stops | How it changes play |
 | --- | --- | --- | --- |
@@ -166,7 +166,7 @@ power take-off pump is the real machine.
 
 ## As built: the second wave of fluids (9 Nov 2026, D'thorga Framework 0.35.0 and D'thorga Vehicles 0.13.0, Drafts)
 
-**Not yet tested in game.** The owner asked for items that are really fluids: FSX and prometheum, and the agent's list, all but liquid oxygen. Each is a contents Def using the item port, so stacks on the ground pump straight in.
+The owner asked for items that are really fluids: FSX and prometheum, and the agent's list, all but liquid oxygen. Each is a contents Def using the item port, so stacks on the ground pump straight in.
 
 | Fluid | What it lets the player do | What it stops | How it changes play |
 | --- | --- | --- | --- |
@@ -182,7 +182,7 @@ power take-off pump is the real machine.
 
 ## As built: compartments (9 Nov 2026, D'thorga Framework 0.37.0 and D'thorga Vehicles 0.15.0, Drafts)
 
-**Not yet tested in game.** Owner's decisions, 9 Nov 2026: a tank holds one fill type by default, with a setting on by default; compartment upgrades divide its capacity; filled alike they still hold the whole capacity; food cannot share with anything else, and the player is told why; what counts as food is anything with a nutrition value, with a whitelist and blacklist.
+Owner's decisions, 9 Nov 2026: a tank holds one fill type by default, with a setting on by default; compartment upgrades divide its capacity; filled alike they still hold the whole capacity; food cannot share with anything else, and the player is told why; what counts as food is anything with a nutrition value, with a whitelist and blacklist.
 
 | | |
 | --- | --- |
@@ -194,7 +194,7 @@ power take-off pump is the real machine.
 
 ## As built: the upgrade tree branches from the tanks (17 Nov 2026, D'thorga Framework 0.128.0 and D'thorga Vehicles 0.64.2, Drafts)
 
-**Not yet tested in game.** The owner asked whether the tree should branch (17 Nov 2026, from a screenshot of a flat row of six tanks
+The owner asked whether the tree should branch (17 Nov 2026, from a screenshot of a flat row of six tanks
 and four loose upgrades); the agent recommended it and the owner chose it. Vehicle Framework's prerequisites all have to be fitted, so a
 "needs any one of" link (`PhobosUpgradeAnyOf`, D'thorga Framework) carries it.
 
@@ -306,7 +306,7 @@ made generic so other containers can be added, "and perhaps vice versa". The des
 
 ## Bulk trading and quests (owner's decisions, 9 Nov 2026; not built)
 
-**Bulk buying only at a settlement the player has travelled to**, with the tanker in the caravan: "the player should have reasons to go out and explore, not an easy way to sit at home". No buying from visiting traders or orbital traders. **As built, 9 Nov 2026 (Framework 0.38.0, Vehicles 0.16.0, Drafts; not yet tested in game):** a Bulk order button on the caravan, priced by the game's own `TradeUtility.GetPricePlayerBuy` with the caravan's best negotiator, buying only, leaving `RimWorld.TradeDeal` alone: at least seven mods on the owner's list patch its `TryExecute`. What a settlement offers is its trader's own `WillTrade`. It lets the player fill up far from home; it stops them buying from home, or buying the same fluid at one settlement twice in 15 days (authored); it changes the tanker into a reason to travel. The amount is set in a small window with the game's own count control, `TransferableUIUtility.DoCountAdjustInterface` (Framework 0.39.0, owner's choice: interfaces follow the game's patterns), which needs no patch. Agent's choice: fluids that exist only in pipes are not sold. **Quests come later**, generic and in the Framework, so other vehicles of ours can use them too.
+**Bulk buying only at a settlement the player has travelled to**, with the tanker in the caravan: "the player should have reasons to go out and explore, not an easy way to sit at home". No buying from visiting traders or orbital traders. **As built, 9 Nov 2026 (Framework 0.38.0, Vehicles 0.16.0, Drafts):** a Bulk order button on the caravan, priced by the game's own `TradeUtility.GetPricePlayerBuy` with the caravan's best negotiator, buying only, leaving `RimWorld.TradeDeal` alone: at least seven mods on the owner's list patch its `TryExecute`. What a settlement offers is its trader's own `WillTrade`. It lets the player fill up far from home; it stops them buying from home, or buying the same fluid at one settlement twice in 15 days (authored); it changes the tanker into a reason to travel. The amount is set in a small window with the game's own count control, `TransferableUIUtility.DoCountAdjustInterface` (Framework 0.39.0, owner's choice: interfaces follow the game's patterns), which needs no patch. Agent's choice: fluids that exist only in pipes are not sold. **Quests come later**, generic and in the Framework, so other vehicles of ours can use them too.
 
 
 ## Bulk selling (owner's cards, 2 Dec 2026; built in Framework 0.401.0)

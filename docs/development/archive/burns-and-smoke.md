@@ -256,7 +256,7 @@ source, constants identical):
 
 ## Phase 2: eschar, escharotomy, ischaemia and fluids (7 November 2026)
 
-Built in D'thorga Medical 0.7.0 on the owner's go; **not yet tested in game**. Labels: owner's figure, agent choice, authored.
+Built in D'thorga Medical 0.7.0 on the owner's go. Labels: owner's figure, agent choice, authored.
 
 **What the medicine says.** Deep (full-thickness) burns all round a limb harden into an eschar that cannot stretch; as the tissue
 beneath swells over the first hours with fluid, pressure rises until blood flow to the limb fails, and an escharotomy (cutting
@@ -296,7 +296,7 @@ Our inference: the game has burn depth per injury but nothing for "all round the
 ## Open points and upstream
 
 - **Done in D'thorga Medical 0.7.0:** fire heat indoors and moving away from heat (Decisions above), and More Injuries' own
-  fire inhalation setting respected (below). Not yet tested in game.
+  fire inhalation setting respected (below).
 
 - Supporting gear for burn care without a burn ward (owner's wish, 4 Nov 2026): D'thorga Medical Equipment's burn unit bed (0.2.0)
   gives air-cell care; a dressing or a fluids kit that raises the fluids quality is still a candidate there.
@@ -305,7 +305,7 @@ Our inference: the game has burn depth per injury but nothing for "all round the
   gone; its setting, an internal field behind a source-generated property, is read by name through the Framework. With it on, our
   lasting lung injury from smoke is not added while the pawn is itself burning, since its worker burns the lungs at those moments
   (agent choice: the narrowest overlap that avoids damaging the lungs twice).
-- **Phase 2, built in D'thorga Medical 0.7.0** (go given by the owner on 7 Nov 2026; not yet tested in game). See Phase 2 below.
+- **Phase 2, built in D'thorga Medical 0.7.0** (go given by the owner on 7 Nov 2026). See Phase 2 below.
 - **Vents** for smoke and carbon monoxide may live here (agent lean; [ventilation and hydrogen](../ventilation-and-hydrogen.md)).
 - Later: animals, letters for the life-threatening stages. The oxygen treatment came in 0.4.0, through D'thorga Medical Equipment.
 - Upstream, for More Injuries' author: the `CE_WearingGasMask` check never matches Combat Extended's `WearingGasMask`.

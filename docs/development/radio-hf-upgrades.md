@@ -366,7 +366,7 @@ not yet measured** (the radio's rule asks for a `perf.py` recording, on the owne
 ## Moving antennas (Radio 0.154.0)
 
 The owner, 3 Dec 2026: "can you make it so that the antennae and all of its possible upgrades can be packed up and reinstalled somewhere else?", for a quieter spot, camping and
-gravship travel. Built, not yet tested in game.
+gravship travel.
 
 - **Every antenna on the two base Defs is minifiable** (the game's Uninstall, Reinstall and Install). Fitted upgrades are saved on the building's own comp, so they go with it;
   nothing new is saved. Antennas added later inherit it and need only a `Mass` and, when drawn taller than a cell, a `minifiedDrawScale`.

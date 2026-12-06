@@ -4,7 +4,7 @@
     The radiation model (D'thorga Medical 0.21.0; docs/development/radiation-model.md; owner, 22 Nov 2026). Three conditions: the dose
     itself, the early sickness and the illness. Danger is told only through stages (lifeThreatening, and death at the illness's severity
     1), never a kill in code, so triage, Search and Rescue and doctors read it. Every capacity figure is authored, a gameplay
-    simplification of the sources' clinical course. Not yet tested in game.
+    simplification of the sources' clinical course.
   -->
   <HediffDef>
     <defName>PhobosRadiation_Dose</defName>

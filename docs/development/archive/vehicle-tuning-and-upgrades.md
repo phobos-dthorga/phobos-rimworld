@@ -5,7 +5,6 @@ tuning rig), 0.91.0 (what they cost) and 0.106.0 (our vehicles' upgrades priced 
 is recorded as waiting. Tested in game by the owner: the dev-mode self-test of fittings, tunes, part replacement and grades on a
 throwaway vehicle (9 Nov 2026, 76 passed), a save from before 0.40.0 loading again on 0.40.2 (9 Nov 2026), and families and tunes
 ordered several at once queueing as they should (13 Nov 2026). Everything else, the mechanic's job and the window included, is
-not yet tested in game.
 
 The owner's direction (9 Nov 2026): our framework of parts and supplies should become "one of
 possible tuning and full of upgrades as well". Findings marked "from the code" are read from our decompile of Vehicle Framework 1.6 and
@@ -136,8 +135,7 @@ Taking a fitting off is half its fitting time. Skills, research and part grades 
 ### Our vehicles' upgrades, priced like tunes (Framework 0.106.0)
 
 **The owner, 13 Nov 2026:** "customizations/upgrades for vehicles such as our own Busbar, greatly need to be increased in both resource
-cost and that of invested time. For this, we can reference that of our tunes which I feel have a good balance." Built, not yet tested in
-game.
+cost and that of invested time. For this, we can reference that of our tunes which I feel have a good balance." Built.
 
 - **Which trees:** our own seven (Ullage, the drill rig, Pintle, Busbar, the Seabed Crawler, Datum, Talus), each opted in with the
   marker `PhobosUpgradeCostsLikeTunes` on its upgrade tree. Every other author's tree keeps the costs its author wrote.

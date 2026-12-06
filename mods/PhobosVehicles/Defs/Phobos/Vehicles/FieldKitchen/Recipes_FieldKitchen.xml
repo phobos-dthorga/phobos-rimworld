@@ -3,7 +3,7 @@
   <!--
     Billy's kettle cooks in big batches (D'thorga Vehicles 0.59.0; owner, 13 Nov 2026: batches of ten). The same ingredients per meal as the game's
     own simple and fine meals; the work is 80 % of cooking them one by one, the saving a big pot gives (authored: the game's x4 takes 1,200 and 1,800
-    work, so ten take 3,000 and 4,500, and these take 2,400 and 3,600). Batches of twenty need the "big kettle" upgrade on the trailer. Not yet tested in game.
+    work, so ten take 3,000 and 4,500, and these take 2,400 and 3,600). Batches of twenty need the "big kettle" upgrade on the trailer.
   -->
   <RecipeDef ParentName="CookMealBase">
     <defName>Phobos_CookMealSimpleTen</defName>

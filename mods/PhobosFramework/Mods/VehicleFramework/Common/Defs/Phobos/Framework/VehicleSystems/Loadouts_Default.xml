@@ -3,7 +3,7 @@
   <!--
     The default loadouts: which vehicles get which systems, matched by what a vehicle does (its fuel, whether it flies or floats,
     its mass), never by its name. A named loadout in another mod (priority Mod or Vehicle) beats these. Design:
-    docs/development/vehicle-systems-design.md; how to write one: docs/vehicle-systems-modding.md. Not yet tested in game.
+    docs/development/vehicle-systems-design.md; how to write one: docs/vehicle-systems-modding.md.
 
     Part roles are found on the vehicle's own parts first: the engine by its effect (an internal part that decides move speed; then a part that carries it
     and is named engine, wherever it sits; then any internal part that carries it); the alternator, gearbox and the rest by tag, then by a hint in the part's key, because nothing else

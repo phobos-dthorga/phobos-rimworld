@@ -1,7 +1,7 @@
 # Fault-read of the untested vehicle work (17 Nov 2026)
 
 **Status (17 Nov 2026):** all 36 findings (13 aircraft, 6 grid, 7 knocked-out, 10 trailers) fixed in D'thorga Framework 0.120.5 at the owner's
-go ("all now, one version"), as each row's Fix says, except where [As fixed](#as-fixed-framework-01205) differs. Not yet tested in game.
+go ("all now, one version"), as each row's Fix says, except where [As fixed](#as-fixed-framework-01205) differs.
 
 The owner asked for analysis while quota allowed (17 Nov 2026) and chose this as the first job: read the vehicle code built since
 12 November, none of it tested in game, for faults before the owner meets them in play. Four independent reads, one per area:

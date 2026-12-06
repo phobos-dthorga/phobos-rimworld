@@ -3,7 +3,7 @@
   <!--
     Trains of the Rim's steam locomotives get a boiler (docs/development/vehicle-steam-design.md; figures from
     docs/development/steam-and-diesel-electric-research.md). The fire is lit while one is drafted with fuel aboard; the mod's own
-    fuel (wood or chemfuel) and rates stand. Not yet tested in game.
+    fuel (wood or chemfuel) and rates stand.
 
     - The Frisco 4-8-4 is the St. Louis-San Francisco 4500 class (secondary: Wikipedia): an 18,000 US gallon tender (68,000 L).
       Nos. 4500 to 4502 were built to burn oil, the rest coal (secondary); the mod's chemfuel and wood versions both get the same

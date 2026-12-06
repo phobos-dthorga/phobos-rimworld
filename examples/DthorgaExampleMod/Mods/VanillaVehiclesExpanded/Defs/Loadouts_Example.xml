@@ -8,7 +8,7 @@
     Pattern copied from D'thorga Vehicles' Big Rig loadout
     (mods/PhobosVehicles/Mods/VanillaVehiclesExpandedTier3/Defs/Loadouts_VVETier3.xml) and the Framework's heavy land loadout
     (mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/Loadouts_Default.xml).
-    This file loads only while Vanilla Vehicles Expanded is active (LoadFolders.xml). Not yet tested in game.
+    This file loads only while Vanilla Vehicles Expanded is active (LoadFolders.xml).
 
     TO USE YOUR OWN VEHICLE: change VVE_Wisent below to your VehicleDef's defName, and move this file to a folder your
     LoadFolders.xml loads with the mod that defines it (or to Defs/ if your own mod defines the vehicle).

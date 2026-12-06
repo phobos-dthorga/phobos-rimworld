@@ -163,7 +163,7 @@ and was reloaded away, so it is unexamined). Read from PG2 of 7 Nov 2026 (letter
   first daily check at or after the deadline (RimPacts' saved `nextDailyCheckTick`, a day apart), with the game's `QuestExpiresIn`
   and `QuestExpiresOn` text. Agent choices: count to the deciding check rather than the nominal deadline (the owner's war failed 0.87
   days after it); reuse the game's keys so every language has them; no alert in the right-hand list (the owner asked for the
-  quest window's style). Not yet tested in game.
+  quest window's style).
 
 ## Moved from the README (17 Nov 2026)
 

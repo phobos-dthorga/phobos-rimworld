@@ -8,7 +8,7 @@ How upgrades and fittings work now: [systems/upgrades-and-fittings.md](../system
   filled by **another mod's part where that mod is installed and the part suits**, and by **ours otherwise**.
 - It is **generic**: it lives in D'thorga Framework's core and works for **anything the player builds**, a placed building as much as
   a vehicle. Any mod, ours or another author's, uses it in XML alone.
-- **Not yet tested in game.** Every count and figure here is authored and held for the owner's review.
+- Every count and figure here is authored and held for the owner's review.
 - **A frame already being built** keeps what was delivered and then asks for the new list. Finish or cancel frames before installing a
   version that changes a bill.
 - `python scripts/query-defs.py patched` cannot show a cost made in code. Read a bill in game with the dev action **"Framework: list
@@ -223,7 +223,7 @@ The aim, from the owner's answers: neither route is the cheap one. Other mods' f
 
 ## Aircraft and turbine parts (19 Nov 2026)
 
-**Status (19 Nov 2026):** built in D'thorga Framework 0.178.0 and D'thorga Vehicles 0.87.0; not yet tested in game.
+**Status (19 Nov 2026):** built in D'thorga Framework 0.178.0 and D'thorga Vehicles 0.87.0.
 
 **Why.** The owner, on the Osprey: "not terrible well balanced, perhaps not in overall wealth ... but in terms of the part *choices*",
 and leaning towards new parts "especially if they are of benefit to our other vehicles, both present and near future, and even perhaps
@@ -305,7 +305,7 @@ The owner chose to let it rise rather than thin the shell (19 Nov 2026).
 
 ## The second pass (20 Nov 2026)
 
-**Status (20 Nov 2026):** built in D'thorga Framework 0.179.0 and D'thorga Vehicles 0.88.0; not yet tested in game.
+**Status (20 Nov 2026):** built in D'thorga Framework 0.179.0 and D'thorga Vehicles 0.88.0.
 
 **Why.** The owner, after the Osprey: "reassess our other vehicles and the like now ... including ones where we've already modified
 the parts". The read, vehicle by vehicle, against what each real machine is made of:

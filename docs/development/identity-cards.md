@@ -1,7 +1,7 @@
 # Identity: a card for every person, drawn like a QSL card (5 Dec 2026)
 
 **Status (5 Dec 2026):** all four slices built, ID1 to ID16, in D'thorga Framework 0.472.0 and D'thorga Radio Framework 0.228.0, on the
-owner's word ("Slices 1 to 4"); **not yet tested in game** (rows 1913 to 1921). Both open questions are answered by the owner's cards: tab
+owner's word ("Slices 1 to 4"). Both open questions are answered by the owner's cards: tab
 only, and read after a search. Where the build differs from the design is in [as built](#as-built-5-dec-2026). Keepsakes (cards kept when a body is destroyed) and
 Anomaly's duplicates are a follow-up design, [keepsakes and duplicates](identity-keepsakes-and-duplicates.md).
 

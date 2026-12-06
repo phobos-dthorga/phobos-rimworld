@@ -8,7 +8,7 @@
     working (the field run). Figures authored [A], labelled approximate, in the ranges of real farm tractors (general knowledge, not read
     from a source); the differences between the two models are the agent's reading of each picture, kept by the owner. Their upgrade trees are in
     UpgradeTrees_BatchTwo.xml. Part keys are saved by position:
-    append only, never reorder. Not yet tested in game.
+    append only, never reorder.
   -->
 
   <!-- ===== The small tractor, 3 by 5: cells run x -1 to 1, z -2 to 2, the bonnet north. ===== -->

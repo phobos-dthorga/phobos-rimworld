@@ -4,7 +4,7 @@
     What an engine drives besides its wheels (Framework 0.131.0; docs/development/vehicle-engine-loads.md, the engine-load ledger). Each Def is
     one load, applied to every vehicle with an engine on the ground whose "available" holds. What a load takes comes off the power left for
     driving, and is burned as fuel and turned to heat with the rest. The alternator is not here: it is worked out from the electrics, for the
-    amps it actually makes. Another mod adds a load by adding a Def. Not yet tested in game.
+    amps it actually makes. Another mod adds a load by adding a Def.
 
     Sizes are given at the engine's rated speed, as a share of its rated power (a load that grows with the engine) or in kilowatts (one that
     does not), and follow engine speed by an exponent: 0 steady, 1 with speed, 3 with its cube as pumps and fans go (the affinity laws).

@@ -3,7 +3,7 @@
   <!--
     The Hind (Hind_Helicopter): two turboshafts, bound by their own parts (EngineStarboard as the first engine, EnginePort as the second),
     with the helicopter flight profile (docs/development/vehicle-turbine-design.md). With one engine out the other carries the load
-    on its contingency rating and runs hot; a hover may then be beyond it. Not yet tested in game. Since Framework 0.250.0 its engines are
+    on its contingency rating and runs hot; a hover may then be beyond it. Since Framework 0.250.0 its engines are
     the Klimov TV3-117VMA's own ladder (below); before, the Framework's authored helicopter turboshaft.
     Its main gearbox (the VR-24) is appended (Framework 0.12.0). No published limit for it was found (8 Nov 2026), so the drive
     limit, 0.9 of both engines' maximum continuous, is authored.

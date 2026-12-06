@@ -5,7 +5,7 @@
     Hemofungus (NoSleep.Hemofungus, Workshop 3259446830): 1.4/Defs/RecipeDefs/Recipes_ExtractHemogen.xml,
     the x4 recipe (60 hemofungus, 1600 work) x 4 ticks. Hemogen packs stack to 10, so the output cap is 6.
     Every figure is a port of the source recipe unless the comment or the README says
-    it is authored. Loaded only while the source mod is active (LoadFolders.xml). Not yet tested in game.
+    it is authored. Loaded only while the source mod is active (LoadFolders.xml).
   -->
 
   <PipeSystem.ProcessDef>

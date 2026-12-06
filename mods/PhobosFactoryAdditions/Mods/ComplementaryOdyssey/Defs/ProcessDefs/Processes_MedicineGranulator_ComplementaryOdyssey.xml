@@ -6,7 +6,7 @@
     Defs/RecipeDefs/Recipes_Production.xml, 1 vacdew + 5 steel or vacstone blocks and 600 work per unit.
     A factory bill takes one exact item, so the lab's either-or ingredient becomes two bills. Lab recipe x 4.
     Every figure is a port of the source recipe unless the comment or the README says
-    it is authored. Loaded only while the source mod is active (LoadFolders.xml). Not yet tested in game.
+    it is authored. Loaded only while the source mod is active (LoadFolders.xml).
   -->
 
   <PipeSystem.ProcessDef>

@@ -1,6 +1,6 @@
 # Research gates audit (17 Nov 2026)
 
-**Status (17 Nov 2026):** built the same day at the owner's picks (Vehicles 0.61.0, Framework 0.122.1, not yet tested in game): R1 to R4, R6 and R8 at the proposed costs; R5 and R7 not chosen; R9 as written. The report tool `scripts/research-gates.py` is new with it.
+**Status (17 Nov 2026):** built the same day at the owner's picks (Vehicles 0.61.0, Framework 0.122.1): R1 to R4, R6 and R8 at the proposed costs; R5 and R7 not chosen; R9 as written. The report tool `scripts/research-gates.py` is new with it.
 
 The owner, 17 Nov 2026, before testing Framework 0.122.0 and Vehicles 0.60.0: "I wish to do an audit for where we could benefit from
 gating anything behind either pre-existing or new research." This lists what is gated today, what is not, and proposals R1 to R9 for the

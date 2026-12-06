@@ -5,8 +5,7 @@
        sound file's record names its video and credits it); the take-off power, start, stop, ramp and crew door are generated on the
        processor (night 17). Levelled by scripts/art/export_sound.py against the game sound each export names. The engine loops are played
        by D'thorga Framework from PhobosEngineSoundExtension on the VehicleDef, which sets PhobosEngineLoad (0 to 1): these fade the idle
-       out and the take-off power loop in, at one pitch, as the Osprey's: a turboprop holds its propellers at a near-constant speed. Not
-       yet tested in game. -->
+       out and the take-off power loop in, at one pitch, as the Osprey's: a turboprop holds its propellers at a near-constant speed. -->
   <SoundDef>
     <!-- Engines and propellers idling: a real recording of a Maryland Air National Guard C-27J taxiing at Aberdeen (DVIDS 130803), a 9.5 kHz tone notched out. -->
     <defName>PhobosVehicles_C27JEngineIdle</defName>

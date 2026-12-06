@@ -1,6 +1,6 @@
 # Pick-up and put-down loops: the loop watch (21 Nov 2026)
 
-**Status (21 Nov 2026):** built in D'thorga Framework 0.205.0. Not yet tested in game.
+**Status (21 Nov 2026):** built in D'thorga Framework 0.205.0.
 
 On 21 Nov 2026 the owner traced a repeated pick-up and drop sound to Carlotta, then Yunxing: Simple Sidearms fetched a second copy of
 their gun and Combat Extended's loadout dropped it, over and over (D'thorga Patches' guard for that case is in

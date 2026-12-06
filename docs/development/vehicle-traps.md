@@ -1,6 +1,6 @@
 # Traps and vehicles: your vehicles pass over your traps when you did not send them (21 Nov 2026)
 
-**Status (21 Nov 2026):** built in D'thorga Framework 0.213.0, with its setting on by default. Not yet tested in game (test pass row 318).
+**Status (21 Nov 2026):** built in D'thorga Framework 0.213.0, with its setting on by default. (test pass row 318).
 
 **The owner, 21 Nov 2026:** "It looks like we might have to add a setting, enabled by default, that when vehicles are being driven
 automatically by pawns (i.e. outside of the player's direct control/orders), that they are not to activate traps and instead, just ignore

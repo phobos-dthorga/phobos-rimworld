@@ -7,7 +7,6 @@ aircraft flies, fuels and lifts loads is in [aircraft and sling loads](aircraft-
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing on this page yet ([what has been](tested-in-game.md)).
 - **Both pilots are needed** in either aircraft.
 - **Built from aircraft parts**: make them at the vehicle parts bench first.
 - **The Osprey is thirsty**: 200 chemfuel a day from a 1,500 tank. If it cannot stay up it comes down where it is, wrecked over a

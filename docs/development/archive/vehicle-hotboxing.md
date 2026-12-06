@@ -1,7 +1,7 @@
 # Hotboxing: smoking in a vehicle's cab (12 Nov 2026)
 
 **Status (22 Nov 2026):** built in D'thorga Framework 0.233.0 with life aboard, as the owner chose (13 Nov 2026: "as one piece"; the go of
-22 Nov 2026); not yet tested in game (row 356). What was built and how it differs from this design is in [As built](#as-built-22-nov-2026).
+22 Nov 2026). What was built and how it differs from this design is in [As built](#as-built-22-nov-2026).
 
 The owner, 12 November 2026: "having pawns do drugs in
 vehicles ... When it comes to smokeleaf, you could have them hotbox and you could even have smoke FX come out near the windows." The

@@ -6,7 +6,7 @@
     is colder than that outside, or a cool one when hotter; unhappy below or above the range, and more so 10 degrees beyond it. The
     stages' order is the Framework core's ShelterStage order. Mood figures are authored, small beside the game's own (a good meal +5,
     sleeping on the ground -4). Valid while despawned: people aboard a vehicle are not spawned. Agent-authored text, held for the
-    owner's review. Not yet tested in game.
+    owner's review.
   -->
   <ThoughtDef>
     <defName>PhobosVehicleSystems_CabComfort</defName>

@@ -1,6 +1,6 @@
 # The field kitchen trailer (13 Nov 2026)
 
-**Status (17 Nov 2026):** built in D'thorga Framework 0.121.0 to 0.122.0 and Vehicles 0.59.0 to 0.60.0 ("What was built" below): the tent and its pieces, power, batches of ten and twenty, caravan cooking, its own picture and sounds, the kettle's water with its own tank, and six upgrades; and, in Framework 0.216.0 (22 Nov 2026), cooking while a caravan drives through the night, the cooks' reach into trailers and the cold box in tow; not built: enemy bases and the dry-goods locker. Not yet tested in game.
+**Status (17 Nov 2026):** built in D'thorga Framework 0.121.0 to 0.122.0 and Vehicles 0.59.0 to 0.60.0 ("What was built" below): the tent and its pieces, power, batches of ten and twenty, caravan cooking, its own picture and sounds, the kettle's water with its own tank, and six upgrades; and, in Framework 0.216.0 (22 Nov 2026), cooking while a caravan drives through the night, the cooks' reach into trailers and the cold box in tow; not built: enemy bases and the dry-goods locker.
 
 How camping and life aboard work now: [systems/camping-and-life-aboard.md](systems/camping-and-life-aboard.md); this record keeps its history.
 
@@ -192,7 +192,7 @@ would need a new part item; the record leaves it out unless the owner wants burn
 kitchen and the "A raid on us" row above is withdrawn. Question 4 (water with Dubs Bad Hygiene) was not put yet; its agent default
 stands. Nothing is built yet.
 
-**Answered by the owner, 17 Nov 2026 (the follow-up batch, built the same day in Framework 0.122.0 and Vehicles 0.60.0, not yet tested in game; check 156):** (4) **water with Dubs Bad Hygiene, 10 L a batch** for the kettle's
+**Answered by the owner, 17 Nov 2026 (the follow-up batch, built the same day in Framework 0.122.0 and Vehicles 0.60.0; check 156):** (4) **water with Dubs Bad Hygiene, 10 L a batch** for the kettle's
 big batches, drawn from plumbing touching the kitchen; (6) build **the dining annex, the wash-up sink and the bigger water tank**; (7) the
 **dry-goods locker later**, with the prisoner trailer or the crib room; (8) the tent heater **burns only while the tent is below 15 °C**;
 (9) **no Field Tents tie-in** (agent's recommendation, owner's choice): our canvas rooms stay our own. Field Tents (lordfelix, active, updated
@@ -218,7 +218,7 @@ The questions as they were written:
 ## What was built (17 Nov 2026)
 
 Built at the owner's word ("let's get this Field Kitchen plus Latrine and Shower built out", 17 Nov 2026) in D'thorga Framework 0.121.0 and
-Vehicles 0.59.0, with the trailer base's power lead and set-out pieces ([vehicle-trailers.md](vehicle-trailers.md)). **Not yet tested in game**
+Vehicles 0.59.0, with the trailer base's power lead and set-out pieces ([vehicle-trailers.md](vehicle-trailers.md)).
 (checks 152 to 154). How it plays is in [the player guide](../player-guide/working-vehicles.md).
 
 **What differs from the design above, agent's choices for the owner to revise:**
@@ -263,7 +263,7 @@ Vehicles 0.59.0, with the trailer base's power lead and set-out pieces ([vehicle
 means it never rests, so a caravan driving in shifts with a Billy in tow ate its food raw, and nothing said so. The agent found it on
 22 Nov 2026 while checking how the berths and the trailers meet. **The owner chose** (22 Nov 2026): "Kettle simmers on the move by
 default, but perhaps provide a gizmo for those who wish for meal halts?" Built in D'thorga Framework 0.216.0. Row 322 of
-[the in-game test pass](in-game-test-pass.md). Not yet tested in game.
+[the in-game test pass](in-game-test-pass.md).
 
 | Question | Answer |
 | --- | --- |
@@ -298,7 +298,6 @@ hour, riders only, and that a halt happens only when there was a meal to stop fo
 **The gap.** A towed trailer rides in its hitch and is no member of the caravan, so the game's packs never held its cargo: caravan
 cooking could not see raw food or fuel loaded into the Billy itself, into its packed cold box, or into any other trailer in tow.
 **The owner said build it** (22 Nov 2026). Built in D'thorga Framework 0.216.0; row 323 of [the in-game test pass](in-game-test-pass.md).
-Not yet tested in game.
 
 - **What it lets the player do:** load the kitchen with its own food and fuel and send it. **What it stops:** nothing. **How it changes
   play:** the Billy and its cold box become the caravan's larder, as they are at camp. **What outside notices:** the caravan's packs
@@ -312,7 +311,7 @@ Not yet tested in game.
 ## Built: the cold box in tow, and time for food in a trailer (22 Nov 2026)
 
 **The owner chose** "cold box stays cold in tow" (22 Nov 2026). Built in D'thorga Framework 0.216.0; row 324 of
-[the in-game test pass](in-game-test-pass.md). Not yet tested in game.
+[the in-game test pass](in-game-test-pass.md).
 
 **What reading the code found first, and it corrects the agent's own earlier word.** The agent had told the owner the packed cold box
 was "warm on the road". It was neither warm nor cold: **its food did not age at all.** The game ages a held thing only when its holder

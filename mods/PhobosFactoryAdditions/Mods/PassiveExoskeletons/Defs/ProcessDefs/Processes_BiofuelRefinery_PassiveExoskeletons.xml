@@ -6,7 +6,7 @@
     1.7/Defs/Recipe/Recipe_materials.xml, the x25 recipe (75 chemfuel + 8 plasteel, 6000 work) as one batch,
     ticks = work x 4. Shape copied from VFEFactory_MakeChemfuelFromWood. Polyamide stacks to 75: cap 50.
     Every figure is a port of the source recipe unless the comment or the README says
-    it is authored. Loaded only while the source mod is active (LoadFolders.xml). Not yet tested in game.
+    it is authored. Loaded only while the source mod is active (LoadFolders.xml).
   -->
 
   <PipeSystem.ProcessDef>

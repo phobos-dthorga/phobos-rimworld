@@ -8,7 +8,7 @@ oven, and other mods' drug lab recipes as factory bills. [Back to the guide](REA
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#factory) lists for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#factory), for this chapter.
 - **Needs Harmony, D'thorga Framework, Vanilla Expanded Framework and VFE - Factory**, loaded before it.
 - **A machine draws only from its three input cells, and nobody stocks them for it.** Pawns never carry ingredients to a machine
   that feeds from hoppers, and a hopper at its default **Low** priority is never stocked from better storage. **Feed an ingredient

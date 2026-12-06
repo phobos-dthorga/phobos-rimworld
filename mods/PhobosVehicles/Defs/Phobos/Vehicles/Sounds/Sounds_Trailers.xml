@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The working trailers' sounds (D'thorga Vehicles 0.59.0; the owner's picks of 17 Nov 2026), exported by scripts/art/export_sound.py, levelled
-       against the game's own sounds (assets/phobos-sounds/exports.json). Not yet tested in game. -->
+       against the game's own sounds (assets/phobos-sounds/exports.json). -->
   <!-- Billy's range and kettle burners while cooking: beside the game's Recipe_CookMeal, -6 dB, a short reach: a background under the frying (owner, 17 Nov 2026). -->
   <SoundDef>
     <defName>PhobosVehicles_FieldRangeBurner</defName>

@@ -7,7 +7,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Mail needs a way between the two places**: data radio, a satellite, microwave, HF or a power line. The window picks the soonest and says how long it takes.
 - **From a home in orbit**, mail goes down by **data radio** to the towns and homes in sight below (about 3,400 km of ground across), and on through any place holding your mail. Satellites don't reach a home up there yet, and HF never does: it bounces off the sky beneath. With **Enemies may read plain mail** on, any enemy town below can hear its plain reports.
 - **Ordinary mail is quiet**: one alert, and an amber lamp on your stations. Letters in **Care** give no sign at all but the number on their folder.

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- Billy's upgrades (D'thorga Vehicles 0.59.0; docs/development/vehicle-field-kitchen.md). Each sets out more at the next set-up, or offers bigger
-       batches. Figures and costs authored. Node keys are saved in the game: never rename or remove one. Not yet tested in game. -->
+       batches. Figures and costs authored. Node keys are saved in the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_FieldKitchen_UpgradeTree</defName>
     <modExtensions>

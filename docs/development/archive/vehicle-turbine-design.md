@@ -1,6 +1,6 @@
 # Gas turbines: design (8 Nov 2026)
 
-A design record. **Built on 8 Nov 2026 (see [As built](#as-built-dthorga-framework-0110-dthorga-vehicles-020-dthorga-patches-0140-8-nov-2026)); not yet tested in game.** The text above that section keeps its original scope. The owner asked on 8 Nov 2026 for turbine engines
+A design record. **Built on 8 Nov 2026 (see [As built](#as-built-dthorga-framework-0110-dthorga-vehicles-020-dthorga-patches-0140-8-nov-2026)).** The text above that section keeps its original scope. The owner asked on 8 Nov 2026 for turbine engines
 ("jet turbines such as the Chinook or the mod I'm also using with the Harrier", "there's the M1A1 Abrams too") and said to
 write it up. It extends the [drivetrain and engine speed design](vehicle-drivetrain-design.md) and is written against
 [vehicle systems](../vehicle-systems-design.md) **as built in D'thorga Framework 0.9.0** (8 Nov 2026). Studied sources are in
@@ -212,7 +212,7 @@ The 3 Nov reading of the fork's 21,000 lines answered other questions. Before th
 
 ## As built (D'thorga Framework 0.11.0, D'thorga Vehicles 0.2.0, D'thorga Patches 0.14.0; 8 Nov 2026)
 
-**Built and checked offline; not yet tested in game.** Code: `src/PhobosFramework.Vehicles/Rules/TurbineModel.cs` (game-free),
+**Built and checked offline.** Code: `src/PhobosFramework.Vehicles/Rules/TurbineModel.cs` (game-free),
 `Systems/Powertrain.cs`, `Defs/PowertrainDefs.cs` (the flight profile and its phase reader), `Service/HoverLimits.cs`, the
 `PhobosVehicleSystem_Turbine` and `PhobosVehicleSystem_WaterInjection` systems (`Systems_Turbine.xml`), the profiles
 (`FlightProfiles.xml`), D'thorga Vehicles' Harrier, Hind and Mongoose loadouts, and D'thorga Patches' `HoverGate.cs`.
@@ -272,7 +272,7 @@ and the life curve (`tests/PhobosFramework.Vehicles.Rules.Tests`).
 ## Bleed air (Framework 0.24.0, 8 Nov 2026)
 
 The owner asked for it after the cockpit heating (bleed air heats a real cockpit): "Yes, please! Provided we can still maintain good
-performance". **Not yet tested in game.**
+performance".
 
 - **Source:** P. F. Borchers, E. Moralez III, V. K. Merrick and M. W. Stortz, *YAV-8B reaction control system bleed and control power
   usage in hover and transition*, NASA TM-104021, April 1994 ([NASA NTRS](https://ntrs.nasa.gov/citations/19940030488)). Read on

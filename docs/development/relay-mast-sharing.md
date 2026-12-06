@@ -1,7 +1,7 @@
 # Sharing a relay mast: more radios, and what a full mast costs (6 Dec 2026)
 
 **Status (6 Dec 2026):** the second relay radio, its combiner, the dearer service and a modem for each radio are built (Radio
-0.250.0), not yet tested in game. Not built: Strengthen the mast (waits for its picture), fitting time, a UHF second radio. The
+0.250.0). Not built: Strengthen the mast (waits for its picture), fitting time, a UHF second radio. The
 owner chose **Sharing parts when needed** and **Build it now** on the Decisions page, 6 Dec 2026.
 
 Labels: **[O]** the owner's idea or choice, **[A]** the agent's proposal or default, for the owner to revise.

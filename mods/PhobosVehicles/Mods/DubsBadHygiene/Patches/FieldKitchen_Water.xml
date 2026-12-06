@@ -3,7 +3,7 @@
   <!--
     Billy with Dubs Bad Hygiene (D'thorga Vehicles 0.60.0; owner, 17 Nov 2026): its own water (200 L, 600 L with the bigger water tank), hidden plumbing
     under its tent, a wash basin in the tent by upgrade (Dubs' own basin, which raises a room's cleanliness, and so lowers the kitchen's food poisoning),
-    and the kettle's batches taking 10 L each from that plumbing. Loaded only with Dubs Bad Hygiene; without it Billy needs no water. Not yet tested in game.
+    and the kettle's batches taking 10 L each from that plumbing. Loaded only with Dubs Bad Hygiene; without it Billy needs no water.
   -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_FieldKitchen"]/comps</xpath>

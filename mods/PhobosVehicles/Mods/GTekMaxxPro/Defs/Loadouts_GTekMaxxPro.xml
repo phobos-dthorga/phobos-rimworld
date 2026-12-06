@@ -2,7 +2,7 @@
 <Defs>
   <!--
     GTek's Vehicles - Navistar MaxxPro MRAP (HID_Navistar_M2HB): the MaxxPro Dash's drivetrain (PhobosDrivetrain_MaxxPro) and its
-    400 A alternator with four 12 V batteries, a 24 V system (secondary: Trucking Info). Not yet tested in game.
+    400 A alternator with four 12 V batteries, a 24 V system (secondary: Trucking Info).
   -->
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutLandHeavy">
     <defName>PhobosVehicleLoadout_GTek_MaxxPro</defName>

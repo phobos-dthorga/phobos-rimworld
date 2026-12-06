@@ -1,8 +1,7 @@
 # D'thorga Water Tap for modders
 
 How to make another building do the tap's job, in XML. Players start at
-[the mod's README](../../mods/PhobosWaterTap/README.md) and [the player guide](../player-guide/water-tap.md). **Not yet tested in
-game.**
+[the mod's README](../../mods/PhobosWaterTap/README.md) and [the player guide](../player-guide/water-tap.md).
 
 ## Your own tap
 

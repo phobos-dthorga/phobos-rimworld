@@ -10,7 +10,6 @@
     Pilot's Handbook chapter 8), and a pilot without them in cloud or darkness loses control. Every figure here is authored: the stage
     thresholds, and navigation's 0.85 on speed and 1.15 on fuel for a wandering track. Only attitude and navigation have effects in this batch;
     the other capabilities of the fit draw their power and wait for their rules (autopilot, sights, radar, oxygen: later batches).
-    Not yet tested in game.
   -->
   <Phobos.VehicleSystems.PhobosVehicleSystemDef>
     <defName>PhobosVehicleSystem_Avionics</defName>
@@ -664,7 +663,7 @@
     work through two hydraulic systems (CH-47 technical manual). The fluid, the pump and the leaking lines are the hydraulics system's own
     (PhobosVehicleSystem_Hydraulics); this system reads them and, when pressure is low, halves the flight-control stat, which the flight
     controls system turns into slower flight or, if the controls are also damaged, a refused take-off. Pressure is read from the pump and the
-    fluid, not the engine, so a parked aircraft does not show heavy controls. Figures authored. Not yet tested in game.
+    fluid, not the engine, so a parked aircraft does not show heavy controls. Figures authored.
   -->
   <Phobos.VehicleSystems.PhobosVehicleSystemDef>
     <defName>PhobosVehicleSystem_FlightHydraulics</defName>

@@ -5,7 +5,7 @@
     the owner's request of 22 Nov 2026 (docs/development/uh60-blackhawk.md). A medium utility helicopter flown through Vehicle Framework's
     own launch, as Vanilla Vehicles Expanded's Cherokee is, whose part names it shares: so the stock rotorcraft profile reads its phases and
     checks its lift before it launches. Its own interior, airdrop and EVAC hoist are its author's and are left alone: no rescue hoist,
-    fast-rope bar or litter kit of ours is offered on it. Not yet tested in game.
+    fast-rope bar or litter kit of ours is offered on it.
 
     Sources: Army Recognition, "UH-60M Black Hawk" (engines, maximum gross weight); Helis, "Sikorsky UH-60M Black Hawk" (empty mass); PlanesDB,
     "Sikorsky UH-60 Black Hawk" (ceiling, sling load); the Pentagon's Director of Operational Test and Evaluation and FAS (APR-39, ALE-47,

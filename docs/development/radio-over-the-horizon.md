@@ -1,6 +1,6 @@
 # The over-the-horizon radar (4 Dec 2026)
 
-**Status (4 Dec 2026):** slices 1 and 2 are built, in Radio Framework 0.200.0 with D'thorga Framework 0.447.0: the two sites, what flies far off, and raids up to a day ahead ([as built](#slices-1-and-2-as-built); rows 1536 to 1552, **not yet tested in game**). Slice 3, its noise on HF, is built in Radio Framework 0.202.0 ([as built](#slice-3-as-built); rows 1591 to 1599, **not yet tested in game**). Slice 4, the HF bands as they truly are, is built in 0.205.0 ([as built](#slice-4-as-built); rows 1705 to 1713, **not yet tested in game**). Slice 5 (the sea and ships) is designed, and waits until the boats have been tried. **Since Radio 0.243.0 a receiver beside a town hears its noise** (GAT12 in [three frameworks to gather](frameworks-to-gather-2026-12-06.md#gat12-as-built-slice-35-6-dec-2026); row 1970, not yet tested in game). **Since Radio 0.244.0 an array with the sea in front gains** (GAT13, [as built](frameworks-to-gather-2026-12-06.md#gat13-as-built-slice-36-6-dec-2026); row 1971, not yet tested in game).
+**Status (4 Dec 2026):** slices 1 and 2 are built, in Radio Framework 0.200.0 with D'thorga Framework 0.447.0: the two sites, what flies far off, and raids up to a day ahead ([as built](#slices-1-and-2-as-built); rows 1536 to 1552). Slice 3, its noise on HF, is built in Radio Framework 0.202.0 ([as built](#slice-3-as-built); rows 1591 to 1599). Slice 4, the HF bands as they truly are, is built in 0.205.0 ([as built](#slice-4-as-built); rows 1705 to 1713). Slice 5 (the sea and ships) is designed, and waits until the boats have been tried. **Since Radio 0.243.0 a receiver beside a town hears its noise** (GAT12 in [three frameworks to gather](frameworks-to-gather-2026-12-06.md#gat12-as-built-slice-35-6-dec-2026); row 1970). **Since Radio 0.244.0 an array with the sea in front gains** (GAT13, [as built](frameworks-to-gather-2026-12-06.md#gat13-as-built-slice-36-6-dec-2026); row 1971).
 
 **Where it came from:** row RU30 of [the radio's upgrades](radio-upgrades-review.md) and row RD32 of [radar and air defence](radar-and-air-defence.md#part-7-over-the-horizon) are the same radar. The owner chose both, and RU30 was to have a record of its own first. The owner, 4 Dec 2026: "Let's write the over-the-horizon radar design record next". While it was being planned they added: "As it loses maintenance, it could perhaps get noisier across the bands?" That is now [OH11](#c-its-noise).
 
@@ -245,7 +245,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap. That asks
 
 ## Slices 1 and 2 as built
 
-**Radio Framework 0.200.0 with D'thorga Framework 0.447.0, 4 Dec 2026**, on the owner's word: "Yes please, start on slices 1 and 2 together". **Not yet tested in game** (rows 1536 to 1552 of [the test pass](in-game-test-pass.md)).
+**Radio Framework 0.200.0 with D'thorga Framework 0.447.0, 4 Dec 2026**, on the owner's word: "Yes please, start on slices 1 and 2 together". of [the test pass](in-game-test-pass.md)).
 
 **What is there:** the research, the two sites in three stages each, the quarter chosen and shown before paying, generators, the three ways home, far contacts on the scope and the world map, and warnings up to a day ahead.
 
@@ -281,7 +281,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap. That asks
 
 ## Slice 3 as built
 
-**Radio Framework 0.202.0, 5 Dec 2026**, on the owner's card: "Radar noise first, then the lines". **Not yet tested in game** (rows 1591 to 1599 of [the test pass](in-game-test-pass.md)).
+**Radio Framework 0.202.0, 5 Dec 2026**, on the owner's card: "Radar noise first, then the lines". of [the test pass](in-game-test-pass.md)).
 
 **What is there:** the switch at either half, the noise on every HF link that meets it, rust that spreads it, the panel and marks on the HF bands tab, the sound as a call begins, letters from towns, and dots sent back.
 
@@ -308,7 +308,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap. That asks
 
 ## Slice 4 as built
 
-**Radio Framework 0.205.0, 5 Dec 2026**, on the owner's word: "Let's start on Slice #4, the bands". **Not yet tested in game** (rows 1705 to 1713 of [the test pass](in-game-test-pass.md)).
+**Radio Framework 0.205.0, 5 Dec 2026**, on the owner's word: "Let's start on Slice #4, the bands". of [the test pass](in-game-test-pass.md)).
 
 **What is there:** the radar's job, given at the receiver, a radar console, its scope or the HF bands tab; and on the job of the HF bands, a page of the true sky on that tab, lines on the world map, and better HF through the sky it listens to.
 

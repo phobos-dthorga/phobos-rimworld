@@ -3,7 +3,7 @@
 **Why.** After the deck tent pilot, the owner chose **everything on ours** by card (22 Nov 2026): fitted camp gear drawn on our own vehicles,
 paid (in-world art), never on other authors' vehicles. 17 overlays: a roof tent on five trucks and the flatbed, a rolled bag on the side rail
 of five trucks, the Pintle bowser body (fuel bowser, water bowser, shower trailer), the Billy and the flatbed, the light and roomy deck tents
-on the tipper, and the fold-out camper on the flatbed. D'thorga Vehicles 0.103.0, row 359; not yet tested in game.
+on the tipper, and the fold-out camper on the flatbed. D'thorga Vehicles 0.103.0, row 359.
 
 **How.** Each an edit of a crop of the vehicle's own **tinted game picture at twice its size** (paid rule 13; so every overlay registers with
 what the game draws, and our own art is the only reference), from [camp-gear-overlays.json](camp-gear-overlays.json), OpenAI gpt-image-2,

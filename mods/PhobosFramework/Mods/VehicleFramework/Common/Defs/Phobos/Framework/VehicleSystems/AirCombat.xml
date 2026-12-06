@@ -4,7 +4,7 @@
     Air combat (Framework 0.119.0; owner, 13 and 17 Nov 2026; docs/development/air-defence-tie-ins.md, AD2, AD3, AD7, and
     docs/development/vehicle-avionics.md, A12, A14, A16). What another mod's air defence does to our aircraft, and what their warning receivers,
     chaff and flares and oxygen do about it. The first loaded instance wins; another mod may patch it. Every figure is authored for play unless
-    a comment says otherwise. Not yet tested in game.
+    a comment says otherwise.
   -->
   <Phobos.VehicleSystems.PhobosAirCombatRulesDef>
     <defName>PhobosAirCombatRules</defName>
@@ -104,7 +104,7 @@
     (real chemistry: magnesium reduces the fluoropolymer in a fierce exothermic reaction, and the glowing magnesium fluoride outshines an
     engine's exhaust). Steel stands in for the coated strips and casings and chemfuel for the pyrotechnic, a gameplay simplification. A batch of
     ten takes ten steel and twenty chemfuel. Since Framework 0.180.0 haulers load them into an aircraft's dispensers (their magazine, not the
-    cargo), which fire them two to a salvo. Not yet tested in game.
+    cargo), which fire them two to a salvo.
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosVehicleSystems_CountermeasureCartridge</defName>

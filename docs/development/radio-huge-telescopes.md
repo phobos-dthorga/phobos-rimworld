@@ -1,6 +1,6 @@
 # Huge radio telescopes: a dish, a bowl and a valley (4 Dec 2026)
 
-**Status (4 Dec 2026): built whole** in Radio Framework 0.193.0, its pictures with it, and **not yet tested in game**. [As built](#as-built-radio-framework-01930-4-dec-2026) says what differs from the design below, which is kept as it was shown to the owner. The owner chose the three shapes, the benefits and the strength of the research by card.
+**Status (4 Dec 2026): built whole** in Radio Framework 0.193.0, its pictures with it. [As built](#as-built-radio-framework-01930-4-dec-2026) says what differs from the design below, which is kept as it was shown to the owner. The owner chose the three shapes, the benefits and the strength of the research by card.
 
 **Where it came from.** The owner, after [a telescope in orbit](radio-hydrogen-line.md#the-telescope-in-orbit-as-built-radio-framework-01850-4-dec-2026) was built: "Maybe we can implement a really huge radio telescope with enhanced
 research results and benefits?" Then, on its shape: "How about: A bowl in the ground, a giant dish that turns, a whole valley, off the map. And we can perhaps implement our radio sim code with these too". And on its screens: "This too should be
@@ -42,7 +42,7 @@ this work, listed at the end; **[W]** worked out here; **[C]** general knowledge
 
 ## The ties, as built (Radio Framework 0.195.0, 4 Dec 2026)
 
-**The owner's go, 4 Dec 2026**: "go ahead with the remaining mod ties too". All of them are in but Save Our Ship 2. **It was left out by mistake**: only its Steam version was looked at, which stops at 1.6. Its maintained version on GitHub (`Bqr1s/SaveOurShip2`, the same packageId) has a 1.7 build, and its README says that it works on 1.7 and that the Steam one does not. [Its design](#save-our-ship-2-a-design-not-built) is below. **Not yet tested in game**: rows 1471 to 1481.
+**The owner's go, 4 Dec 2026**: "go ahead with the remaining mod ties too". All of them are in but Save Our Ship 2. **It was left out by mistake**: only its Steam version was looked at, which stops at 1.6. Its maintained version on GitHub (`Bqr1s/SaveOurShip2`, the same packageId) has a 1.7 build, and its README says that it works on 1.7 and that the Steam one does not. [Its design](#save-our-ship-2-a-design-not-built) is below.
 
 **How each is built.** Found by name, through `OptionalTie`: without the other mod it costs one check of a flag. With a version that lacks what the tie uses, or one that throws, the log says so once and that tie stays off until the game is started again; the telescopes go on. No assembly is linked. What is only data sits in three folders of the mod, loaded with the mod they are for.
 

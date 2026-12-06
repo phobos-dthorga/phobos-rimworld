@@ -5,7 +5,7 @@
     jump in their records, and remembers it for a day: glad of it, or sore after a hard landing that hurt them. Given in code on landing,
     one or the other. Mood figures are authored [A], small beside the game's own (a good meal +5, sleeping on the ground -4).
     Valid while despawned: a person dropped onto a tile with no map lands straight into a caravan. Agent-authored text, held for the
-    owner's review. Not yet tested in game.
+    owner's review.
   -->
   <ThoughtDef>
     <defName>Phobos_JumpedFromAircraft</defName>

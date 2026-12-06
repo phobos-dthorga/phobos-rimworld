@@ -1,7 +1,7 @@
 # Depots and forward fuel points: design (20 Nov 2026)
 
 **Status (20 Nov 2026):** batch 1 built in D'thorga Framework 0.199.0 (DP1, DP1(b), DP2, DP3(b), DP5, DP6; [as built](#batch-1-as-built-framework-01990));
-not yet tested in game (rows 288 and 289). Batch 2 built in 0.200.0 (DP7, DP8, DP9; DP10 through DP7; [as built](#batch-2-as-built-framework-02000)), row 290. The owner answered the five questions the same
+Batch 2 built in 0.200.0 (DP7, DP8, DP9; DP10 through DP7; [as built](#batch-2-as-built-framework-02000)), row 290. The owner answered the five questions the same
 day ([the answers](#the-owners-answers-20-nov-2026)); the rule on settings by risk is now a shared rule (phobos-modkit 1.63.0).
 
 The owner, 20 Nov 2026, choosing what follows the emergent-play work: "Sling lifts a hull and design the depots, step-wise if
@@ -120,7 +120,7 @@ to revise; **[P]** a primary source; **[S]** a secondary source or a search summ
 
 ## Batch 1 as built (Framework 0.199.0)
 
-The owner's go-ahead of 20 Nov 2026: "Proceed with the two batches". Not yet tested in game.
+The owner's go-ahead of 20 Nov 2026: "Proceed with the two batches".
 
 | Row | As built |
 | --- | --- |
@@ -136,7 +136,7 @@ only by a visit.
 
 ## Batch 2 as built (Framework 0.200.0)
 
-Not yet tested in game; row 290. Every figure is [A], in `DepotPressureRule` with its tests; the daily look is `DepotPressures`, from
+Every figure is [A], in `DepotPressureRule` with its tests; the daily look is `DepotPressures`, from
 the depot's own tick, staggered by depot, skipped while a caravan has its map open.
 
 | Row | Risk [A] | Setting, default | As built |

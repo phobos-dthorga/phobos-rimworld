@@ -2,7 +2,6 @@
 <!--
   A template for your own mod that adds to D'thorga Radio Framework's mail (also spelt dthorga). Copy the whole DthorgaMailExample folder, then change the packageId, name and author below before
   anything else: the packageId is your mod's identity, and saves and other mods' load orders hold it, so choose it once. See README.md beside this folder.
-  Not yet tested in game.
 -->
 <ModMetaData>
   <!-- Change this first: YourName.YourModName, letters and dots only. Never change it once you have published. -->

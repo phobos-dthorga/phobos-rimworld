@@ -1,7 +1,7 @@
 # Soldiers keep their guns (design record, 19 Nov 2026)
 
 **Status (19 Nov 2026):** built in D'thorga Patches 0.26.0 (its Combat Extended part) with D'thorga Framework 0.174.0's
-SingleUseWeapons rule. **Sidearms that loop** ([below](#sidearms-that-loop)): built in Patches 0.29.1. Not yet tested in game. Not built: a
+SingleUseWeapons rule. **Sidearms that loop** ([below](#sidearms-that-loop)): built in Patches 0.29.1. Not built: a
 fallback to any gun when a colonist's own kind is unknown (an option below).
 
 The owner reported that many soldiers had only grenades and satchel charges equipped as their firearms, and asked first for the reason,

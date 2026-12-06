@@ -5,7 +5,7 @@
     With Vanilla Races Expanded - Android active, let these bills draw neutroamine from the machine's pipe comp as
     well as from hoppers, as VFE Factory's own patch does for its stock bills. Each bill exists only while its
     source mod is active, so each group is wrapped in a PatchOperationFindMod on that mod's display name
-    (the way VFE Factory gates its own optional patches). Not yet tested in game.
+    (the way VFE Factory gates its own optional patches).
   -->
 
   <!-- The synthread medicine bill (0.8.0) is always loaded, so it needs no gate. -->

@@ -6,7 +6,7 @@
        the vehicle passes calls on between tiles while it stands still (halted in a convoy, or left at a depot). Real basis: a mobile
        repeater's duplexer, which lets one radio hear and send at once on a split pair. Cost, research, load, weight, work and skill are the
        agent's proposals for the owner to revise; the two channels it would hold are not yet counted. Its icon is its own picture (Radio 0.24.2,
-       the owner's pick of 27 Nov 2026). Not yet tested in game. -->
+       the owner's pick of 27 Nov 2026). -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_RepeaterKit</defName>
     <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>

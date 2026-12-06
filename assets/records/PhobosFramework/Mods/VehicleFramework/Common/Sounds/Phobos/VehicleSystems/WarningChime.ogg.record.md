@@ -12,5 +12,3 @@
 | Levelled against | the game's TinyBell (effective -47.5 LUFS) +0 dB, through volume 9 |
 | Result | -26.5 LUFS, true peak -16.2 dBTP, 1.03 s; flags: none |
 | File | sha256 3860851ced5f39b4534343504ccead8ca9678446d294ae46f49e1820467fc586, made 2026-11-10 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

@@ -4,7 +4,7 @@
 Factory Additions 0.13.0; SD22's carry to a vehicle's litters in Framework 0.126.0): SD1 (vehicles our systems refuse to move), SD4 (the tanker on Rimefeller's pipeline), SD5 (the tanker fills
 generators), SD9 (EMP on vehicles), SD21 (iodide at the radiation line), SD22 (Search and Rescue's medics), SD23 (the drip stand) and
 SD30 (narrowed to our vehicle parts bench); not built: every other row, including SD20 (chosen 16 Nov 2026), SD6 (read, "not now") and
-SD8 (set aside, nothing to build). Not yet tested in game. The section "Questions for the owner" has the detail.
+SD8 (set aside, nothing to build). The section "Questions for the owner" has the detail.
 
 **A research record.** The owner, 13 November 2026, asked for "an exploration
 into the kind of cross-links we can make regarding soft-dependencies with other mods", and chose:
@@ -209,13 +209,13 @@ The ten cheapest links with the clearest play value, XML first where the value i
 
 Answered by the owner, 13 Nov 2026:
 
-- **SD1: fix it now**, ahead of everything else. **Built: Framework 0.108.4**, not yet tested in game; the depot bay's Go to bay had the
+- **SD1: fix it now**, ahead of everything else. **Built: Framework 0.108.4**; the depot bay's Go to bay had the
   same gap and takes the same shared refusal.
 - **The next batch**: the vehicle picks (SD4 the tanker on Rimefeller's pipes, SD5 the tanker refuels fuelled buildings, SD9 EMP on
   electrics), the factory pick (SD30 bench-bill templates), the medical picks (SD21 potassium iodide, SD22 Search and Rescue's medics,
   SD23 the IV drip) and the gas pick (SD8 Vanilla Temperature Expanded's ducts).
 
-**Built on 13 Nov 2026 (one batched release; not yet tested in game):**
+**Built on 13 Nov 2026 (one batched release):**
 
 - **SD9 EMP on vehicles**, Framework 0.109.0 and Vehicles 0.52.0. **Not XML only, as recorded**: Vehicle Framework's own EMP model acts only
   on parts their authors rated, no vehicle mod on the owner's list rates any, so EMP did nothing to any vehicle. The owner chose (13 Nov
@@ -250,7 +250,7 @@ record's question is answered: toxic resistance cuts it**, and our radiation con
 code. Agent proposal, not built: draw the line at the reactor's ring, and count the ring as a radiation zone for our suits and
 dosimetry. **Owner, 16 Nov 2026 (later): not now.** The finding stays here for when it is wanted.
 
-**SD22 built, 16 Nov 2026: D'thorga Medical 0.17.0** (not yet tested in game). Read first from a fresh decompile of Search and
+**SD22 built, 16 Nov 2026: D'thorga Medical 0.17.0**. Read first from a fresh decompile of Search and
 Rescue's 6 Nov 2026 build (`.local/decompiled/SearchAndRescue-2026-11-06`; our 3 Nov copy was older), summarised in our own words:
 
 - **Its treatments cannot be joined from outside.** `Compatibility.FindTreatmentOptions` builds each patient's options from a fixed

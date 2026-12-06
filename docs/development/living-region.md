@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0), not yet tested in game; [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)), not yet tested in game. **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)), not yet tested in game. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -175,7 +175,7 @@ The owner asked on 4 Dec 2026: "Before we go ahead with Slice #2, should we gene
 
 #### Slice 2 as built (Radio 0.208.0, 5 Dec 2026)
 
-The owner: "Go for the next step of the living towns ^ ^" [O]. LR3, LR4, LR29 and LR30, on top of [LR31](#what-towns-remember-lr31-built-in-radio-02010). Not yet tested in game.
+The owner: "Go for the next step of the living towns ^ ^" [O]. LR3, LR4, LR29 and LR30, on top of [LR31](#what-towns-remember-lr31-built-in-radio-02010).
 
 **Where it is:** `Services/TownHappenings.cs` (what happens, and how it is put right), `Services/TownSavings.cs` (trade, gifts, sets), `Services/TownOwners.cs` (other owners, voices), the game-free `Physics/TownChangeRule.cs`, the happenings in `Defs/Radio/TownHappenings.xml` and the prices in `TownRadios.xml`. A town is still one readable line of the save.
 
@@ -244,7 +244,7 @@ So **traffic has to pass near you to be seen**. Flights are drawn for the region
 
 #### Slice 4, the sky, as built (Radio 0.213.0)
 
-The owner, 5 Dec 2026: "Go for the sky ^ ^" [O], with a worry about history that became [a record of its own](history-views.md). LR6 to LR9, LR11 to LR13 and LR16. Not yet tested in game.
+The owner, 5 Dec 2026: "Go for the sky ^ ^" [O], with a worry about history that became [a record of its own](history-views.md). LR6 to LR9, LR11 to LR13 and LR16.
 
 **Where it is:** `Services/LivingSky/` (`GameComponent_PhobosSky`, `SkyFlight`, `SkyPlans`, `SkyHearing`, `SkyCrossfire`, `RadarTracks`), the game-free `Physics/SkyTrafficRule.cs`, and the flights in `Defs/Radio/SkyTraffic.xml`. In the Framework: `FactionWars` (who is at war, RimPacts' own list where it is). The scope, the world map and the dots are in [the history record](history-views.md#hv1-hv2-and-hv6-as-built).
 

@@ -13,7 +13,6 @@
     fin-top pod are where the ICAP upgrades are fitted (D'thorga Vehicles' fittings) and take hits. The hydraulics part stands for all of the
     jet's hydraulic systems (a simplification). Health and armour are authored, scaled to the jet's own parts; its pods are not touched, so
     its jamming still follows them as its author made it. Cells are the jet's own, facing north: x across, z along, the nose at the top.
-    Not yet tested in game.
   -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.VehicleDef[defName="Prowler_Jet"]/components</xpath>

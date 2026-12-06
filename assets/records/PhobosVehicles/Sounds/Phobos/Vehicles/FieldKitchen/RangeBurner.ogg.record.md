@@ -12,5 +12,3 @@
 | Levelled against | the game's Recipe_CookMeal (effective -42.7 LUFS) -6 dB, through volume 7 |
 | Result | -25.7 LUFS, true peak -10.7 dBTP, 8.44 s; flags: none |
 | File | sha256 4b1c560e7ab001f06164fd5624dc8276b3ccb9047eec97450c3f40b4a556296e, made 2026-11-17 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

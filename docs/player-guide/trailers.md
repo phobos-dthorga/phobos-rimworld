@@ -6,7 +6,7 @@ Vehicles. [Back to working vehicles](working-vehicles.md).
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#working-vehicles) lists for working vehicles.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#working-vehicles), for working vehicles.
 - **A trailer has no crew**: a colonist with construction work sets it up and packs it up. **A set-up trailer cannot be hitched.**
 - **A trailer has no engine, so its pump needs the Electric pump upgrade and power.** Without both it can be filled, and emptied by
   a pump beside it, but **pushes nothing out by itself**.

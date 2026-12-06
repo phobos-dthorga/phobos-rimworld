@@ -27,7 +27,6 @@ noise decide who hears whom, as with real radios. From that first mast you can g
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **It needs D'thorga Framework and Vanilla Expanded Framework.**
 - **Every powered machine makes radio noise.** Keep antennas away from the workshop and the solar field. **Select an antenna and it names its noisiest neighbour.**
 - **The radio terminal's own computer drowns antennas within a few metres**, its own stub included. Run coax to one further off.

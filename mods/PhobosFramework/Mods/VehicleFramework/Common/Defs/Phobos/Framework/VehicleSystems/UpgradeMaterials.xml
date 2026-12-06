@@ -6,7 +6,7 @@
     as Hauling work, so a pawn with Construction but no Hauling (the Dead Man's Switch uca) waited beside the vehicle for a hauler.
     This is a second entry for Vehicle Framework's own work giver, under Construction, as the game's builders deliver to their own
     frames and our building upgrades bring their own materials (65, the same place in Construction). Its search counts what others
-    are already bringing, so haulers and builders never carry the same materials twice. Not yet tested in game.
+    are already bringing, so haulers and builders never carry the same materials twice.
   -->
   <WorkGiverDef>
     <defName>PhobosFramework_BuildersLoadUpgradeMaterials</defName>

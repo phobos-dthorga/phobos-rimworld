@@ -452,7 +452,7 @@ even if another bill is running; a small understatement of risk, left as it is. 
 ## Endless output from oversized batches (0.11.1, 3 Nov 2026)
 
 The owner reported that the automated mincer makes unlimited mince. **The fault is Pipe System's, and our 0.5.1 output guard
-made it certain.** Read in the code and the owner's save; not yet tested in game.
+made it certain.** Read in the code and the owner's save.
 
 **The path through the code** (Pipe System's 2 Nov 2026 build, part of Vanilla Expanded Framework by Oskar Potocki and the
 Vanilla Expanded team; RimWorld 1.7.4995):
@@ -672,15 +672,15 @@ The README's dated list of checks, as it stood. Later checks are in the changelo
   staying on the corpse fridge while corpses ride out.
 - 2 November 2026, 0.9.0: the stock soup and meal bills, the pot's process and the soup items read from the installed mods' XML; VFE
   Factory's meal formula and Pipe System's output step read in their decompiled assemblies. The owner's screenshot of 24 uncooked
-  soups fits batches of 8. `scripts/check-factory-patches.py` passes. Not yet tested in game.
+  soups fits batches of 8. `scripts/check-factory-patches.py` passes.
 - 2 November 2026, 0.9.1: Pipe System's default result worker read (it returns the bill's count). `scripts/check-factory-patches.py`
-  passes with the stock soup correction. Not yet tested in game.
+  passes with the stock soup correction.
 - 2 November 2026, 0.10.0: Dubs Bad Hygiene's plumbing, the game's food poisoning and its assembly loader, and Pipe System's process
   tick read in their decompiled 1.7 assemblies; both assemblies build with no warnings against 1.6 (1.6 retired 8 Nov 2026; 1.7 only
   since), and every member they call exists in the 1.7 assemblies. The water rule has unit tests, and
-  `scripts/check-factory-patches.py` passes. Not yet tested in game.
+  `scripts/check-factory-patches.py` passes.
 - 2 November 2026, 0.11.0: VFE Factory's belt pull read in its IL as well as decompiled, because the decompiler hides the check that
-  refuses ordinary storage. The switch's rules have unit tests, and the assemblies build with no warnings. Not yet tested in game.
+  refuses ordinary storage. The switch's rules have unit tests, and the assemblies build with no warnings.
 - 3 November 2026, 0.11.1: the endless output traced through Pipe System's output step (its 2 November 2026 build) and the game's
   direct placement and spawn code, in their decompiled 1.7 assemblies, and matched against the owner's save (mincers stuck
   mid-batch). The rule has unit tests, the assemblies build with no warnings, and `scripts/check-factory-patches.py` passes. Not yet

@@ -7,7 +7,7 @@ Part of D'thorga Vehicles. [Back to working vehicles](working-vehicles.md).
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#working-vehicles) lists for working vehicles.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#working-vehicles), for working vehicles.
 - **Set up needs someone aboard and the engine running.** It cannot move until you press **Pack up**.
 - **Put the cable end inside the room you want warm** if you fit the heat exchanger; outdoors the heat is wasted.
 - **Pack it up before removing the mod**, or a cable end is left behind that does nothing.

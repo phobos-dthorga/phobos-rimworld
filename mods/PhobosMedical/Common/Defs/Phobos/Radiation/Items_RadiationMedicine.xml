@@ -4,8 +4,7 @@
     The three radiation medicines (D'thorga Medical 0.24.0; docs/development/radiation-model.md, RM5; the owner's choices of 22 Nov 2026:
     all three, two research projects, Prussian blue from steel and neutroamine). Made at the drug lab; doctors give them by themselves to
     whoever needs one (RadiationMedicine), and they can be given by hand or by drug policy. What each does is in the code and the rules
-    Def; costs, durations and work are authored. Pictures: the owner's picks of 22 Nov 2026, made on the paid route. Not yet tested in
-    game.
+    Def; costs, durations and work are authored. Pictures: the owner's picks of 22 Nov 2026, made on the paid route.
   -->
   <ThingDef ParentName="MakeableDrugPillBase">
     <defName>PhobosRadiation_Antiemetic</defName>

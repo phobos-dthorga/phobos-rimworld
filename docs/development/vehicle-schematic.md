@@ -1,6 +1,6 @@
 # A live systems schematic for vehicles (28 Nov 2026)
 
-**Status (28 Nov 2026):** partly built. The first slice is built in Framework 0.363.0, not yet tested in game (row 735): the flow
+**Status (28 Nov 2026):** partly built. The first slice is built in Framework 0.363.0: the flow
 sheet for land vehicles with a piston engine, in its own window, flow marks a setting that starts off ([As built](#as-built-framework-03630)).
 The turbine aircraft page, with a tab per engine, in Framework 0.373.0 (row 765); the first cutaway, the land page's diesel, in
 Framework 0.374.0 (row 768). Made prominent (a command button, its own tab, warning lamps that open it) in Framework 0.378.0 (row
@@ -282,8 +282,8 @@ value. That checks the port, never the game.
 | F3 | **Medium and state fight for colour.** Fuel tan, oil brown and caution amber sit close | Pipes carry the medium's colour only; state lives on the parts (pumps, boxes, tanks) |
 | F4 | **The dashed parts make the gaps plain**: three of the turboprop page's fourteen parts, one of the truck's sixteen | M1 to M3 are where a build would add depth |
 | F5 | **The steady page is calmer than the tablet.** Our figures move over hours, so drama comes from faults and from changing the running state | A page for diagnosis, more than one to watch in flight |
-| F6 | **The C-27J at take-off.** With hot sections 20 % used and a little fouling, demand 1.0 against 0.98 available settles at 810 °C, over its 800 °C limit; its one rating makes "over the continuous limit" and "over every limit" the same line. At 40 °C it reads 897 °C | **Checked in the code, a real fault, fixed** (Framework 0.372.1): nothing capped a flight phase's demand, so every take-off of a worn C-27J, and of any turbine aircraft on a hot enough day, went over every limit, damaging its engines (4 health an hour while there) with a warning. The engine's control now holds it just inside its top rating outside a hover (`TurbineModel.HeldDemand`); not yet tested in game (row 762) |
-| F7 | **Aircraft electrics.** The aircraft loadout sets no electrical figures, so the C-27J reads 45 Ah, 65 A and 12 V (14.0 V charging), a light vehicle's. [The flight record](systems/flight.md) says its avionics amps were authored for 24 V. With the air conditioner and defensive aids on, the mock-up shows 101 A against 65 A | **Checked in the Defs, a real fault, fixed** (Framework 0.372.1, D'thorga Vehicles 0.132.1): no aircraft of the 14 loadouts set its electrics, and the avionics' 24 V amps were drawn unscaled from 12 V. Every aircraft now runs at 24 V (28 V charging) with a 40 Ah battery, 300 A of generators and 1.5 Ah a start; the landing lights and searchlight draw their real amps; not yet tested in game (row 763) |
+| F6 | **The C-27J at take-off.** With hot sections 20 % used and a little fouling, demand 1.0 against 0.98 available settles at 810 °C, over its 800 °C limit; its one rating makes "over the continuous limit" and "over every limit" the same line. At 40 °C it reads 897 °C | **Checked in the code, a real fault, fixed** (Framework 0.372.1): nothing capped a flight phase's demand, so every take-off of a worn C-27J, and of any turbine aircraft on a hot enough day, went over every limit, damaging its engines (4 health an hour while there) with a warning. The engine's control now holds it just inside its top rating outside a hover (`TurbineModel.HeldDemand`) |
+| F7 | **Aircraft electrics.** The aircraft loadout sets no electrical figures, so the C-27J reads 45 Ah, 65 A and 12 V (14.0 V charging), a light vehicle's. [The flight record](systems/flight.md) says its avionics amps were authored for 24 V. With the air conditioner and defensive aids on, the mock-up shows 101 A against 65 A | **Checked in the Defs, a real fault, fixed** (Framework 0.372.1, D'thorga Vehicles 0.132.1): no aircraft of the 14 loadouts set its electrics, and the avionics' 24 V amps were drawn unscaled from 12 V. Every aircraft now runs at 24 V (28 V charging) with a 40 Ah battery, 300 A of generators and 1.5 Ah a start; the landing lights and searchlight draw their real amps |
 | F8 | One engine starved at cruise reads 892 °C and spends hot-section life at 13 % an hour | **Answered by F6's fix**: the game asked the same 0.6 of the engine left, so it ran past every limit; held, it now gives what its top rating allows |
 
 ## Questions for the owner
@@ -321,7 +321,7 @@ Second round, on the Decisions page (28 Nov 2026):
 
 ## As built (Framework 0.363.0)
 
-Not yet tested in game: row 735. What differs from the design above, and the choices the build made:
+What differs from the design above, and the choices the build made:
 
 - **One page, for land vehicles with a piston engine** (agent's choice of the one kind: the light, medium, heavy and tracked loadouts,
   58 of the 95 designs with our systems). `PhobosVehicleSchematicDef` in `Schematics.xml` lays out 13 parts and 16 pipes on a 720 by
@@ -346,7 +346,7 @@ Not yet tested in game: row 735. What differs from the design above, and the cho
 ## As built: the aircraft page (Framework 0.373.0)
 
 The owner's card of 28 Nov 2026, "The aircraft page" (offered with checking F6 and F7, the three parts' loose ends and the first
-cutaway; all four chosen, in that order). Not yet tested in game: row 765.
+cutaway; all four chosen, in that order).
 
 - **One page for every turbine aircraft** (`PhobosVehicleSchematic_TurbineAircraft`): the aircraft loadouts with turboshaft or
   turbofan engines, from the Harrier's one to the C-17's four. The engine is a row of compressor, hot section and turbine: a plain
@@ -362,7 +362,7 @@ cutaway; all four chosen, in that order). Not yet tested in game: row 765.
 
 ## As built: the first cutaway (Framework 0.374.0)
 
-The owner's card of 28 Nov 2026, "The first cutaway". Not yet tested in game: row 768.
+The owner's card of 28 Nov 2026, "The first cutaway".
 
 - **The land page's engine is one cylinder of an inline diesel in section** (SC2), drawn by `scripts/art/draw_diesel_cutaway.py` (SC7):
   eight regions (block and head, water jacket, oil, chamber, moving steel, intake, exhaust, fuel) from one list of shapes, each shipped
@@ -381,7 +381,7 @@ The owner's card of 28 Nov 2026, "The first cutaway". Not yet tested in game: ro
 
 The owner, 28 Nov 2026: the feature "should be much more prominent, than just a small icon in the Dashboard that barely gets any
 notice". By card, of four places offered (a command button, warning lamps that open it, its own tab, a bigger labelled button), the
-first three. Not yet tested in game: row 775.
+first three.
 
 - **A command button**, "Systems schematic", among the vehicle's own (the schematic's icon), lit while the window is open.
 - **Its own tab**, "Schematic", after the Dashboard: a live copy of the page, without the legend, and **Open large**. The window and the
@@ -394,7 +394,7 @@ first three. Not yet tested in game: row 775.
 
 ## As built: orders from the page (Framework 0.378.0)
 
-SC4, the owner's card of 28 Nov 2026, "Right-click a part" (over a row of whole-vehicle buttons, or both). Not yet tested in game: row 776.
+SC4, the owner's card of 28 Nov 2026, "Right-click a part" (over a row of whole-vehicle buttons, or both).
 
 - **A right-click on any part** opens a menu built by `SchematicOrders`: open the Systems tab at its system; ask for a service, or
   cancel the request (naming the part's system's service where it is due); field repairs, while anything can be patched in the field;
@@ -407,7 +407,7 @@ SC4, the owner's card of 28 Nov 2026, "Right-click a part" (over a row of whole-
 
 ## As built: the turbine cutaway and the heat gradient (Framework 0.378.0)
 
-SC2 and SC8, on the owner's word of 28 Nov 2026 ("Let's proceed with the still not built"). Not yet tested in game: row 777.
+SC2 and SC8, on the owner's word of 28 Nov 2026 ("Let's proceed with the still not built").
 
 - **One turboshaft section, cut into three tiles** (`scripts/art/draw_turboshaft_cutaway.py`): an axial compressor, an annular
   combustor and the turbine stages, drawn whole and cut to the proportions of the aircraft page's three engine parts (compressor,
@@ -426,7 +426,7 @@ SC2 and SC8, on the owner's word of 28 Nov 2026 ("Let's proceed with the still n
 
 ## As built: finishing the schematic (Framework 0.382.0)
 
-On the owner's word of 28 Nov 2026 ("Let's finish the schematic then"), after a card offering four directions. Not yet tested in game.
+On the owner's word of 28 Nov 2026 ("Let's finish the schematic then"), after a card offering four directions.
 
 - **Each engine's own heat (F1; row 790)**: engines sharing a load each give power in step with their output, so each works at the
   whole's demand against its own condition (`TurbineModel.EngineShownTemperature`, the hot section's share now

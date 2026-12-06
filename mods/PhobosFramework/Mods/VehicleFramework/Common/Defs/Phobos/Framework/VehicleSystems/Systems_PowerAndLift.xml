@@ -2,7 +2,7 @@
 <Defs>
   <!--
     Power and lift (docs/development/vehicle-power-and-lift-design.md): a helicopter's rotor drive and a diesel-electric's traction
-    motors. Not yet tested in game.
+    motors.
 
     Sources and labels:
     - A helicopter's main transmission is rated for a power that can be below its engines' total, so the gearbox sets the limit, and

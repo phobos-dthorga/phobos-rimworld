@@ -10,7 +10,7 @@
     0.12.0). Its drive limit, 0.9 of both engines' maximum continuous, is authored: no published figure for the CH-47's combining
     or rotor transmissions was found (8 Nov 2026), though a CH-47A/B Army document says the "transmission torque limit is reached
     before engine power limit" (seen only as a search excerpt). Since Vehicles 0.138.0
-    its engines are the CH-47D's T55-L-712, with their real ratings (the owner's answer of 1 Dec 2026). Not yet tested in game.
+    its engines are the CH-47D's T55-L-712, with their real ratings (the owner's answer of 1 Dec 2026).
   -->
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
     <defName>PhobosVehicleLoadout_VVE_Cherokee</defName>

@@ -1,6 +1,6 @@
 # Walk-in cabins for our vehicles (22 Nov 2026)
 
-**Status (22 Nov 2026):** built, not yet tested in game: D'thorga Framework 0.211.0 (the cabin), 0.211.1 (people in it count as aboard and
+**Status (22 Nov 2026):** built: D'thorga Framework 0.211.0 (the cabin), 0.211.1 (people in it count as aboard and
 share the seats' limit), 0.230.0 (the cab's air and food from the cargo) and D'thorga Vehicles 0.96.0 (the Osprey's layouts).
 Test rows 314, 349 and 350.
 
@@ -12,7 +12,6 @@ Test rows 314, 349 and 350.
 - **The owner's choices (22 Nov 2026, question cards):** people **go in by an order**, and the seats work as before; the cabin **exists only
   while someone is in it**; its **layout follows the cabin's fittings**; the setting **starts on**.
 - **Written from the game's own code**, never from the Black Hawk's: its author's way of doing it was read only to judge that mod.
-- **Not yet tested in game.**
 
 **Since Framework 0.217.0 a cabin can also be a deck tent** (a tent on a flat deck, with beds, the outside air and its own rules):
 [vehicle-accessories.md](vehicle-accessories.md#built-tents-for-every-vehicle-22-nov-2026), step 3. What follows is the cabin as built

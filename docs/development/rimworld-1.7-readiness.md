@@ -41,7 +41,7 @@ loading times are measured below, under [Your loading times on 1.6](#your-loadin
   is DMS2, a 1.7-only overhaul with the same package ID. DMS2 keeps almost every DMS name the owner's save
   uses (see [The owner's first try](#the-owners-first-try-26-oct-2026)), so a copy of a 1.6 colony may
   carry over. Its page describes new content throughout, so expect things to behave differently (my
-  inference; not yet tested in game).
+  inference).
 - **After any trip to 1.7, check The Dead Man's Switch is still its 1.6 version.** Players report that Steam
   serves its old 1.5 files to 1.6 games, especially after switching back from 1.7 (15 to 20 Oct). One fixed
   it by verifying the game files in Steam.

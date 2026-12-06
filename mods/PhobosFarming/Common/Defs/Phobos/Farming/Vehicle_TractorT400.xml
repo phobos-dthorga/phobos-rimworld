@@ -12,7 +12,6 @@
     the ranges of real articulated tractors (general knowledge, not read from a source). Its upgrade trees are in
     UpgradeTrees_BatchTwo.xml. The fuel deck is drawn on the rear half; the fuel is carried by the front, which burns it (a
     simplification). Part keys are saved by position: append only, never reorder. Cells run x -1 to 2, z -1 to 2, the front north.
-    Not yet tested in game.
   -->
 
   <!-- ===== The front half: engine, cab, front axle; it drives. ===== -->

@@ -1,6 +1,6 @@
 # The UH-60M Black Hawk in the fold (22 Nov 2026)
 
-**Status (22 Nov 2026):** built, not yet tested in game: D'thorga Vehicles 0.95.0 (its systems), D'thorga Patches 0.31.0 (its build cost as a
+**Status (22 Nov 2026):** built: D'thorga Vehicles 0.95.0 (its systems), D'thorga Patches 0.31.0 (its build cost as a
 parts bill). Test row 313.
 
 ## Read this first

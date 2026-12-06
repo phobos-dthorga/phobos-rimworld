@@ -3,7 +3,7 @@
   <!--
     The generator set: a light self-propelled diesel-electric truck that parks, runs out a cable and feeds the grid (docs/development/vehicle-generator-set.md). Every figure is
     authored and untuned. Part keys are saved by position: append only, never reorder. Cells run x from -1 to 1 and z from -3 to 4 (3 x 8 since Vehicles 0.51.0, owner
-    13 Nov 2026: brought in line with the Talus tipper; it was 2 x 6). Its pictures were generated for it on 12 Nov 2026 (assets/phobos-vehicles/requests/night-2026-11-12-record.md). Not yet tested in game.
+    13 Nov 2026: brought in line with the Talus tipper; it was 2 x 6). Its pictures were generated for it on 12 Nov 2026 (assets/phobos-vehicles/requests/night-2026-11-12-record.md).
   -->
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_GeneratorSet</defName>

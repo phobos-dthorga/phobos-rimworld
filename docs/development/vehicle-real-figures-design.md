@@ -1,6 +1,6 @@
 # Real figures for named vehicles (8 Nov 2026)
 
-A design record, built the same day in D'thorga Vehicles 0.4.0 (Draft). **Not yet tested in game.** Part 2 of the owner's approved
+A design record, built the same day in D'thorga Vehicles 0.4.0 (Draft). Part 2 of the owner's approved
 proposals of 8 Nov 2026 ("real figures for the single-engine military vehicles, the L-ATV first"), after part 1,
 [power and lift](archive/vehicle-power-and-lift-design.md). Every figure comes from [the research record](vehicle-figures-research.md) and
 is labelled in the Defs: **[P]** primary, **[S]** secondary, **[I]** our inference, **[A]** authored.
@@ -72,7 +72,7 @@ soft sand, four-wheel drive keeps its grip and the engine sets the pace (a rule 
 
 A dated record of the check `outstanding-work.md` listed as V8: the vehicle systems figure a vehicle's empty (kerb) mass as 12 kg per
 unit of Vehicle Framework's Mass unless a loadout gives a real figure. Built the same day in D'thorga Framework 0.19.0 and D'thorga
-Vehicles 0.8.0 (Drafts). **Not yet tested in game.**
+Vehicles 0.8.0 (Drafts).
 
 ### Read this first
 

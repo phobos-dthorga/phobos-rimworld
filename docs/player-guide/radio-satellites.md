@@ -5,7 +5,6 @@
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **A tall mast hears worst straight overhead.** Build one antenna for the ground and one for the sky, on the same coax.
 - **A geostationary satellite needs a tracking beam or a dish at home**, not a mast, a whip or a sky antenna.
 - **A satellite must be over both ends at that moment.** Press **Show passes**.

@@ -119,7 +119,7 @@ The owner wants our own medical equipment, hospital and field. Carbon monoxide a
 
 Updated 7 Nov 2026, after D'thorga Medical 0.6.0; the open work is listed in [outstanding work](../outstanding-work.md).
 
-- **Done in D'thorga Medical 0.7.0** (owner, 7 Nov 2026: supplied oxygen treats More Injuries' hypoxia; not yet tested in game):
+- **Done in D'thorga Medical 0.7.0** (owner, 7 Nov 2026: supplied oxygen treats More Injuries' hypoxia):
   organ hypoxia heals 4 a day faster on oxygen and cerebral hypoxia 2 (authored; the brain's benefit is less certain), times the
   treatment's factor (the chamber 2). Permanent damage never heals. The rate sits on the Framework's `PhobosOxygenResponsiveExtension`
   and the treatment calls `PhobosBreathing.HealOnSuppliedOxygen`, so any mod's condition or treatment can join in XML.
@@ -144,7 +144,7 @@ Moved again on 24 November 2026, with the README's slimming, to the living page
 | D'thorga Framework 0.3.0 | Draft. The owner reports the gas layer and supplied oxygen working (5 Nov 2026); the health layer (6 Nov) is not yet tested in game | The health layer, through Triage | [Framework](phobos-framework.md) |
 | D'thorga Burns and Smoke 0.5.0 | Draft. The owner reports burn numbers, progression and the tie-ins working (5 Nov 2026, on 0.4.2); the tracheotomy and the fire heat in the open are not yet tested in game | The fire heat and the tracheotomy | [Burns and smoke](burns-and-smoke.md) |
 | D'thorga Emergency Dosing 0.3.1 | Draft. The owner reports doctors' dosing working (5 Nov 2026, on 0.3.0); self-medication and the bleeding hold not yet tested in game | Self-medication | [Emergency dosing](emergency-dosing.md) |
-| D'thorga Triage 0.1.2 | Draft, 7 Nov 2026 (0.1.2 adds the button's own icon); not yet tested in game | The owner's first test | [Triage](triage.md) |
+| D'thorga Triage 0.1.2 | Draft, 7 Nov 2026 (0.1.2 adds the button's own icon) | The owner's first test | [Triage](triage.md) |
 | Native 1.7 builds of all ten mods | Built; the owner plays 1.7 and has tested several mods on it | The rest of the owner's tests | [Building](../building.md) |
 | Burns and Smoke: eschar, escharotomy | Planned | The owner's go; their test passed the gate on 5 Nov 2026 | [Burns and smoke](burns-and-smoke.md) |
 | D'thorga Medical Equipment 0.3.0 | Draft: concentrator, bedside stand, burn unit bed, and in 0.3.0 the hyperbaric chamber, field oxygen kit, manual resuscitator, silver burn dressings, electrolyser and liquid oxygen store, all built on Vanilla Gravship Expanded's oxygen network where they pipe oxygen. The owner reports breathing improving on the concentrator (on 0.1.0) and the burn unit bed working (on 0.2.0); the bedside stand is not yet tested in game | The stand and its pipe link | [Record](medical-equipment.md) |

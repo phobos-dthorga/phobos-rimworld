@@ -186,7 +186,7 @@ The cards as they were asked, with the agent's lean:
 ## Before LM3: where a town's defenders come from
 
 Looked into on 6 Dec 2026, at the owner's word ("look into those patches for LM3"), and **built as described here** in Framework
-0.477.0 (`TownLosses`, `TownLossPatches`), not yet tested in game. What it showed: **the
+0.477.0 (`TownLosses`, `TownLossPatches`). What it showed: **the
 second form (fewer defenders) is much smaller than the card said**. It needs one narrow prefix, which works with Custom Base Framework's
 patches and RimPacts' rather than against them.
 

@@ -2,7 +2,7 @@
 
 **Status (18 Nov 2026):** research and record only; the owner answered its thirteen open questions the same day
 ([their decisions](#the-owners-decisions-on-the-open-questions-18-nov-2026)). No vehicle or mechanic here is built; six
-faults its code reads found in shipped code were fixed in D'thorga Framework 0.140.1, not yet tested in game.
+faults its code reads found in shipped code were fixed in D'thorga Framework 0.140.1.
 
 How flight works now: [systems/flight.md](systems/flight.md); this record keeps its history.
 
@@ -963,7 +963,7 @@ as it has no public repository on record and states no licence, and is described
   own comp, found through our postfix on `Pawn.GetChildHolders` and saved deep
   (`src/PhobosFramework.Vehicles/Sling/CompPhobosSling.cs:38,53,531-544`). That holder carried a vehicle through
   take-off, the world map and landing in the owner's test of 18 Nov 2026 (test row 49), and the hitch uses the same
-  kind for a towed vehicle on a caravan journey (`Hitch/TowTravel.cs:22-31`; not yet tested in game).
+  kind for a towed vehicle on a caravan journey (`Hitch/TowTravel.cs:22-31`).
 - **A hold is simpler than the sling where the sling went wrong.** It is loaded on the ground before departure, so
   nothing happens at the moment of launch; and it unloads only on an order, so nothing is spawned at landing. That
   second point is where the landing fault of 12 November came from.
@@ -1024,7 +1024,7 @@ works near its mechanitor, and the route level still does the travelling.
 ### Faults the reads found in code we already ship
 
 Read in code, none seen in game. **The owner chose to fix all six (18 Nov 2026), and they went into D'thorga Framework
-0.140.1**, not yet tested in game. They are rows CR1 to CR6 in
+0.140.1**. They are rows CR1 to CR6 in
 [outstanding work](outstanding-work.md#done-modern-military-vehicles-18-nov-2026).
 
 | Row | The fault as read | What was done |

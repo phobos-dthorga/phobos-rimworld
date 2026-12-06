@@ -13,7 +13,7 @@ the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-de
 ([as built](#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026)): satellite mail by a far ground station; **slice 6, part 2 built in 0.180.0**
 ([as built](#slice-6-part-2-as-built-radio-framework-01800-4-dec-2026)): the road seen from home through a convoy's camera; **its cards answered in 0.181.0**
 ([as built](#calls-by-ground-stations-and-more-ways-home-as-built-radio-framework-01810-4-dec-2026)): calls by ground stations, more ways home for the picture, and a picture that holds its channels.
-Not yet tested in game. The rest is research. A working mock-up page runs the
+The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
 day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
@@ -462,7 +462,7 @@ The owner's card of 3 Dec 2026 chose all four [O]. **Each limit is the agent's**
 ## Joint research with friendly towns
 
 **Recorded 3 Dec 2026 on the owner's word. Slices J1** ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **J2**
-([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)), **J3** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)) **and J4** ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)) **are built, and not yet tested in game; the rest is a proposal.** The rows are
+([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)), **J3** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)) **and J4** ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)) **are built; the rest is a proposal.** The rows are
 [group I](#group-i-joint-research-with-friendly-towns); the cards and the owner's answers are
 [below](#the-cards-on-joint-research).
 
@@ -944,7 +944,7 @@ The owner's word, after a geostationary satellite read only "No powered station 
 ## Slice 7, part 1, as built (Radio Framework 0.173.0, 3 Dec 2026)
 
 On the owner's "Go with Slice 7, part 1, please! ^ ^" [O], after the agent cut slice 7 into three parts: **pictures** (rows DL44 to DL46, this one), **speeds through relay chains**, and **voice calls and advice**.
-With D'thorga Framework 0.422.0. Test rows 1170 to 1173. **Not yet tested in game.**
+With D'thorga Framework 0.422.0. Test rows 1170 to 1173.
 
 **All of it runs only while How fast a data link runs is As clear as the signal is**, the default. On **In steps** and **One speed** each of the three is exactly as it was.
 
@@ -989,7 +989,7 @@ With D'thorga Framework 0.422.0. Test rows 1170 to 1173. **Not yet tested in gam
 
 ## Slice 7, part 2, as built (Radio Framework 0.174.0, 3 Dec 2026)
 
-On the owner's "Go with Slice 7, part 2, please! ^ ^" [O]. The agent had put it as "speeds through relay chains, so part 1 works at a distance too". Test rows 1174 to 1177. **Not yet tested in game.**
+On the owner's "Go with Slice 7, part 2, please! ^ ^" [O]. The agent had put it as "speeds through relay chains, so part 1 works at a distance too". Test rows 1174 to 1177.
 Nothing in this section was asked of the owner: **every choice and figure in it is the agent's** [A], for the owner to revise.
 
 | What | Before | Now | Where |
@@ -1028,7 +1028,7 @@ lesson takes 27 hours.
 
 ## Slice 7, part 3, as built (Radio Framework 0.177.0, 3 Dec 2026)
 
-On the owner's "Go with Slice 7, part 3, please as well! ^ ^" [O]. Test rows 1180 to 1182, and 726 reworded. **Not yet tested in game.** It is for **As clear as the signal is** alone; the setting's other two choices keep marginal, workable and clean.
+On the owner's "Go with Slice 7, part 3, please as well! ^ ^" [O]. Test rows 1180 to 1182, and 726 reworded. It is for **As clear as the signal is** alone; the setting's other two choices keep marginal, workable and clean.
 That calls may become slower on a poor link is the owner's card, "Follows the link fully" [O]. **The rest of this section is the agent's** [A], for the owner to revise.
 
 **The rule** (`Physics/SpeechRule.cs`) is how people hear speech in noise, and not a speed in bits:
@@ -1075,7 +1075,7 @@ That calls may become slower on a poor link is the owner's card, "Follows the li
 
 ## Faint lines everywhere, as built (Radio Framework 0.178.0, 4 Dec 2026)
 
-On the owner's answer on the Decisions page, **"Everywhere"** [O], against the agent's lean. With D'thorga Framework 0.429.0. Test rows 1192 to 1195. **Not yet tested in game.** It is for **As clear as the signal is** alone.
+On the owner's answer on the Decisions page, **"Everywhere"** [O], against the agent's lean. With D'thorga Framework 0.429.0. Test rows 1192 to 1195. It is for **As clear as the signal is** alone.
 
 | Question | Offered (the agent's lean in bold) | The owner's answer |
 | --- | --- | --- |
@@ -1102,7 +1102,7 @@ It leans on relays ([relays](radio-advice-and-relays.md#relays)).
 
 ## Slice 6, part 1, as built (Radio Framework 0.179.0, 4 Dec 2026)
 
-On the owner's "Go with Slice 6, please! ^ ^" [O]. The slice's two loads are two parts: **satellite mail taken down at a far ground station** (this one), and **far vehicles' pictures**. Test rows 1196 and 1197. **Not yet tested in game.**
+On the owner's "Go with Slice 6, please! ^ ^" [O]. The slice's two loads are two parts: **satellite mail taken down at a far ground station** (this one), and **far vehicles' pictures**. Test rows 1196 and 1197.
 
 **What it is.** A relay mast or a relay post, fitted by a caravan with one packed antenna that looks up and a satellite radio. A mail satellite passing over it takes mail up and gives it down as it does at home, and the
 microwave links carry it between there and home.
@@ -1136,7 +1136,7 @@ It leans on relay masts and posts ([relays](radio-advice-and-relays.md#relays)).
 
 ## Slice 6, part 2, as built (Radio Framework 0.180.0, 4 Dec 2026)
 
-The slice's other load: **far vehicles' pictures**, with D'thorga Framework 0.430.0. The owner chose the load by card and left the rest open, so **what follows is the agent's** [A]. Test rows 1198 to 1200. **Not yet tested in game.**
+The slice's other load: **far vehicles' pictures**, with D'thorga Framework 0.430.0. The owner chose the load by card and left the rest open, so **what follows is the agent's** [A]. Test rows 1198 to 1200.
 
 **What it is.** The camera of a remote control kit or a slow-scan console, in a convoy on the world map, sends its moving picture home. The **Road camera** button opens a live view of the road ahead.
 
@@ -1174,7 +1174,7 @@ It leans on relays ([relays](radio-advice-and-relays.md#relays)).
 
 ## Calls by ground stations and more ways home, as built (Radio Framework 0.181.0, 4 Dec 2026)
 
-The owner asked for cards on four of the agent's choices in slice 6. Test rows 1201 to 1203. **Not yet tested in game.**
+The owner asked for cards on four of the agent's choices in slice 6. Test rows 1201 to 1203.
 
 | The card | Offered | The owner's answer [O] |
 | --- | --- | --- |
@@ -1216,7 +1216,7 @@ It leans on relays ([relays](radio-advice-and-relays.md#relays)).
 
 ## Towns by data radio, as built (Radio Framework 0.175.0, 3 Dec 2026)
 
-The owner's answer "Yes, all of it" [O], against the agent's lean. Test rows 1178 and 1179. **Not yet tested in game.** How it does it is the agent's [A].
+The owner's answer "Yes, all of it" [O], against the agent's lean. Test rows 1178 and 1179. How it does it is the agent's [A].
 
 - **The same pieces, the same sums.** A town's mail and a round of joint research now use `DataWays.Between` as the homes' own mail does (`SatelliteMail.RadioWay`, `ByRadio`): chosen when sent and once a game hour, the radio where it would be home
   sooner or where no satellite serves both. Sizes, the town's time over its answer, goodwill, how often, and the most a round holds are all unchanged.

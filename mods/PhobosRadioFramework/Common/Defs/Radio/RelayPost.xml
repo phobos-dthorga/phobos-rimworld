@@ -6,7 +6,6 @@
     keeps it, it passes radio calls on from its tile, and a hilltop tile lifts its mast as any relay's (the owner's card: by hilliness).
     Every figure is the agent's, for the owner to revise: the cost (a mast, two repeaters and a solar set), one person to keep it, a 20 m
     mast and 50 W on VHF, and four channels (two repeaters). Its world icon is the relay mast's picture (Radio 0.24.2).
-    Not yet tested in game.
   -->
 
   <WorldObjectDef ParentName="OutpostBase">

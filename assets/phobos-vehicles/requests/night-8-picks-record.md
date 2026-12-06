@@ -3,7 +3,7 @@
 **Status (20 Nov 2026):** the owner's picks, made from one picture per item (clickable links in the chat) on 20 Nov 2026, as final
 (owner: "pick now, keep them"). Twenty pictures ship: six in D'thorga Farming 0.4.1, fourteen in D'thorga Framework 0.191.1.
 **Four are to be redrawn after the style model's training**, the old and new model side by side: the paddock button, the standard
-grain front (to match the wide front's pick), the heavy-duty brakes and the clutch kit. Not yet tested in game.
+grain front (to match the wide front's pick), the heavy-duty brakes and the clutch kit.
 
 Night 8 (`.local/art/night-8.json`, 20 Nov 2026, 06:33 to 09:14) ran on the owner's go before bed: the rest of night 7's extra icons
 (`assets/vehicle-systems/requests/stretch-icons.json`, eleven made on 19 Nov), the queued Deliver and Drive back icons

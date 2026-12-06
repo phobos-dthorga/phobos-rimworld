@@ -3,7 +3,7 @@
 **Status (27 Nov 2026):** slice 1, sharper dosing, is built in D'thorga Medical 0.33.0 ([as built](#as-built-medical-0330)), and
 slice 2, who is covered, in 0.34.0 with Framework 0.351.0 ([as built](#as-built-medical-0340)), not yet tested in game (rows 691 to
 695). Slice 5 is done: the request to Search and Rescue's author was checked against its newest source and handed to the owner
-([as done](#done-the-request-to-search-and-rescues-author)). Slice 3, prevention of our own, is built in 0.35.0 ([as built](#as-built-medical-0350)), not yet tested in game (rows 696 to 698).
+([as done](#done-the-request-to-search-and-rescues-author)). Slice 3, prevention of our own, is built in 0.35.0 ([as built](#as-built-medical-0350)).
 Slice 4 waits, on the owner's "1, 2, 3, and 5, step-wise if necessary"; slice 4, diseases
 that spread, waits. The owner answered all eleven question cards on 27 Nov 2026
 ([the answers](#the-owners-answers-27-nov-2026-by-card-with-every-option-offered)).

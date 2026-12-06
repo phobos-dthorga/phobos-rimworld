@@ -12,5 +12,3 @@
 | Levelled against | the game's Hemopump_Ambience (effective -37.1 LUFS) -3 dB, through volume 50 |
 | Result | -34.1 LUFS, true peak -14.9 dBTP, 5.6 s; flags: none |
 | File | sha256 56269994404edd9d5d7a4fb6e884c8b884a2521fa0e2a00b3515081c4be7217f, made 2026-11-11 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

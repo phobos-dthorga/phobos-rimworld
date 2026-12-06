@@ -4,7 +4,7 @@
        voice radio bay every boat has (D'thorga Framework's Loadouts_Default.xml), in place of the dual-band set, which stays fittable there
        instead; every boat leaves the factory with it (its loadout's factoryFittings). A boat that already has the dual-band set keeps it.
        The radio itself is PhobosRadio_FittingMarine. Cost, load, weight, work and skill are the agent's proposals, as the aviation radio's;
-       it borrows the repeater kit's picture, as the aviation and dual-band radios do. Not yet tested in game. -->
+       it borrows the repeater kit's picture, as the aviation and dual-band radios do. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_MarineRadio</defName>
     <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>

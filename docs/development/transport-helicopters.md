@@ -1,6 +1,6 @@
 # The Chinook and Caracal in the fold (1 Dec 2026)
 
-**Status (1 Dec 2026):** built, not yet tested in game: D'thorga Vehicles 0.137.0 (their systems and figures, our dispensers on their
+**Status (1 Dec 2026):** built: D'thorga Vehicles 0.137.0 (their systems and figures, our dispensers on their
 Self-Protection Suite), D'thorga Patches 0.53.0 (their build costs as parts bills; flare loading under Rearm and refuel). The owner's
 answers of 1 Dec 2026 built in Vehicles 0.138.0 and Framework 0.398.0: whose hook and searchlight is a setting, ours only by default; the
 Cherokee shares the T55. Test rows 906 and 907 (numbered 904 and 905 until 1 Dec 2026, when another change had used those numbers too),
@@ -126,7 +126,7 @@ and a shell cost. Its figures are weaker than the Chinook's and Caracal's, and l
 hook rated at about 2,000 kg (authored from its author's own note that the real Griffon's hook lifts about 2 t; no primary source read)
 on a hook mount appended under the belly, and our searchlight fitting from the helicopters' shared loadout. The settings' labels name
 the Griffon. A Griffon already built gains the two mounts at full health, as the Chinook and Caracal did; by default it loses its
-author's hook (450 kg, cargo nets) and searchlight. Not yet tested in game (row 1972).
+author's hook (450 kg, cargo nets) and searchlight.
 
 ## Other factions' vehicles
 

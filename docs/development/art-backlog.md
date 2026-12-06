@@ -246,7 +246,7 @@ Five textures are the owner's picks (7 Nov 2026); the base station and the two f
 
 | Button | Mod | Now | Needs | Local model? |
 | --- | --- | --- | --- | --- |
-| "Doctors may operate" | D'thorga Triage (button from D'thorga Framework) | Was a giant red X: the code asked for a game texture that doesn't exist (`UI/Icons/Medical/NormalCare`). Fixed in D'thorga Framework 0.3.1. Triage 0.1.2 ships the owner's pick, a scalpel over a red cross (not yet tested in game) | Nothing | Yes: the model did well (7 Nov) |
+| "Doctors may operate" | D'thorga Triage (button from D'thorga Framework) | Was a giant red X: the code asked for a game texture that doesn't exist (`UI/Icons/Medical/NormalCare`). Fixed in D'thorga Framework 0.3.1. Triage 0.1.2 ships the owner's pick, a scalpel over a red cross | Nothing | Yes: the model did well (7 Nov) |
 | Radio signal sheet | Phobos Radio Framework | Shipped pick: signal-icon-12 (7 Nov) | Nothing | Yes |
 | Coax build icon | Phobos Radio Framework | Shipped pick: coax-icon-12 (7 Nov) | Nothing | Yes |
 | Belt access toggle | D'thorga Factory Additions | Vanilla Expanded's conveyor icon, looked up at run time | Nothing | |

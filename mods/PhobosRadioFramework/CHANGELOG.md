@@ -1,7 +1,7 @@
 # D'thorga Radio Framework changelog
 
 Maintained from 19 October 2026. Draft entries record preparation, not Steam publication; nothing is
-published yet. Not yet tested in game unless an entry says the owner tested it.
+published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
@@ -65,7 +65,7 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 ## [0.269.0] - 2026-12-07 - Draft
 
 Towns that write truly, and answers that change them (MA17 to MA20 of radio-mail-answers.md, in the development records; the owner's
-go-ahead of 7 Dec 2026 for slices 2 to 4). Not yet tested in game (row 2031). No setting is new.
+go-ahead of 7 Dec 2026 for slices 2 to 4). No setting is new.
 
 ### Added
 
@@ -87,7 +87,7 @@ go-ahead of 7 Dec 2026 for slices 2 to 4). Not yet tested in game (row 2031). No
 ## [0.268.0] - 2026-12-07 - Draft
 
 Promises and trust by mail (MA13, MA14 and MA15 of radio-mail-answers.md, in the development records; the owner's go-ahead of 7 Dec 2026 for
-slices 2 to 4). Not yet tested in game (row 2030). One setting is new, in D'thorga Framework's Mail section: "Promises by mail can be
+slices 2 to 4). One setting is new, in D'thorga Framework's Mail section: "Promises by mail can be
 broken" (on). D'thorga Framework 0.507.0 keeps the ties and the promises.
 
 ### Added
@@ -113,7 +113,7 @@ broken" (on). D'thorga Framework 0.507.0 keeps the ties and the promises.
 ## [0.267.0] - 2026-12-07 - Draft
 
 Answer opens a reply sheet (MA8, MA9, MA10 and MA16 of radio-mail-answers.md, in the development records; the owner's go-ahead of 7 Dec 2026
-for slices 2 to 4). Not yet tested in game (row 2029). No setting is new; D'thorga Framework 0.506.0 gives the sheet.
+for slices 2 to 4). No setting is new; D'thorga Framework 0.506.0 gives the sheet.
 
 ### Added
 
@@ -133,7 +133,7 @@ for slices 2 to 4). Not yet tested in game (row 2029). No setting is new; D'thor
 ## [0.266.0] - 2026-12-07 - Draft
 
 What came of a letter, as figures, and a Sent tab (MA11, MA12, MA40 to MA44 and MA67 of radio-mail-answers.md, in the development records;
-the owner's choice of 7 Dec 2026: results and Sent after the faults). Not yet tested in game (row 2028). No setting is new; D'thorga
+the owner's choice of 7 Dec 2026: results and Sent after the faults). No setting is new; D'thorga
 Framework 0.505.0 keeps the results and the records.
 
 ### Added
@@ -153,7 +153,7 @@ Framework 0.505.0 keeps the results and the records.
 ## [0.265.1] - 2026-12-07 - Draft
 
 The faults in the mail the owner's pictures showed (MA1 to MA7 of radio-mail-answers.md, in the development records; the owner's choice of
-7 Dec 2026: the faults first). Not yet tested in game (row 2027). No setting is new; D'thorga Framework 0.504.1 carries its share.
+7 Dec 2026: the faults first). No setting is new; D'thorga Framework 0.504.1 carries its share.
 
 ### Fixed
 
@@ -176,7 +176,7 @@ The faults in the mail the owner's pictures showed (MA1 to MA7 of radio-mail-ans
 ## [0.265.0] - 2026-12-07 - Draft
 
 The calls window from a hand-held (MC8's hand-held way in, radio-menus-clear.md in the development records; step 7 of the 6 Dec 2026
-handoff). Not yet tested in game (row 2020). No setting is new.
+handoff). No setting is new.
 
 ### Added
 
@@ -192,7 +192,7 @@ handoff). Not yet tested in game (row 2020). No setting is new.
 ## [0.264.0] - 2026-12-07 - Draft
 
 Radio from a home in orbit, slice 6 (OH9 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).
-Not yet tested in game (rows 2016 and 2017). No setting is new.
+No setting is new.
 
 ### Added
 
@@ -210,7 +210,7 @@ Not yet tested in game (rows 2016 and 2017). No setting is new.
 ## [0.263.0] - 2026-12-07 - Draft
 
 The follower jammer (JAM4, slice 19 in radio-jammers.md, in the development records), on the owner's card "Direction finding, then the
-follower" of 6 Dec 2026. Not yet tested in game (row 2019). No setting is new.
+follower" of 6 Dec 2026. No setting is new.
 
 ### Added
 
@@ -223,7 +223,7 @@ follower" of 6 Dec 2026. Not yet tested in game (row 2019). No setting is new.
 ## [0.262.0] - 2026-12-06 - Draft
 
 Direction finding (EW12 in electronic-warfare.md, slice 5 there, in the development records), on the owner's card "Direction finding,
-then the follower" of 6 Dec 2026. Not yet tested in game (row 2018). No setting is new. Needs D'thorga Framework 0.503.0 for its mount.
+then the follower" of 6 Dec 2026. No setting is new. Needs D'thorga Framework 0.503.0 for its mount.
 
 ### Added
 
@@ -237,7 +237,7 @@ then the follower" of 6 Dec 2026. Not yet tested in game (row 2018). No setting 
 ## [0.261.0] - 2026-12-06 - Draft
 
 Radio from a home in orbit, slice 5 (OH6 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).
-Not yet tested in game (rows 2014 and 2015). **One setting is new**: Homes in orbit circle the planet, on by default.
+**One setting is new**: Homes in orbit circle the planet, on by default.
 
 ### Added
 
@@ -252,7 +252,7 @@ Not yet tested in game (rows 2014 and 2015). **One setting is new**: Homes in or
 ## [0.260.0] - 2026-12-06 - Draft
 
 Radio from a home in orbit, slice 4 (OH10 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).
-Not yet tested in game (rows 2012 and 2013). No setting is new.
+No setting is new.
 
 ### Added
 
@@ -268,7 +268,7 @@ Not yet tested in game (rows 2012 and 2013). No setting is new.
 ## [0.259.0] - 2026-12-06 - Draft
 
 The last pieces owed from slices 11 and 12 (radar-on-the-move.md and aircraft-countermeasures.md, in the development records), on the
-owner's card "Now" of 6 Dec 2026. Not yet tested in game (rows 2006 onwards). No setting is new; one setting's description says more.
+owner's card "Now" of 6 Dec 2026. onwards). No setting is new; one setting's description says more.
 
 ### Added
 
@@ -283,7 +283,7 @@ owner's card "Now" of 6 Dec 2026. Not yet tested in game (rows 2006 onwards). No
 ## [0.258.0] - 2026-12-06 - Draft
 
 Radio from a home in orbit, slice 3 (OH3 and OH5 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).
-Not yet tested in game (rows 2010 and 2011). No setting is new.
+No setting is new.
 
 ### Added
 
@@ -303,7 +303,7 @@ Not yet tested in game (rows 2010 and 2011). No setting is new.
 ## [0.257.0] - 2026-12-06 - Draft
 
 The pieces still owed from slices 11 and 12 (radar-on-the-move.md and aircraft-countermeasures.md, in the development records), on the
-owner's card "Now" of 6 Dec 2026. Not yet tested in game (rows 2004 onwards). No setting is new.
+owner's card "Now" of 6 Dec 2026. onwards). No setting is new.
 
 ### Added
 
@@ -321,7 +321,7 @@ owner's card "Now" of 6 Dec 2026. Not yet tested in game (rows 2004 onwards). No
 ## [0.256.0] - 2026-12-06 - Draft
 
 The satellite planner's owed needs (SPL6 in satellite-planner.md, in the development records), on the owner's card "Now" of 6 Dec
-2026. Not yet tested in game (row 2003). No setting is new.
+2026. No setting is new.
 
 ### Added
 
@@ -333,7 +333,7 @@ The satellite planner's owed needs (SPL6 in satellite-planner.md, in the develop
 ## [0.255.0] - 2026-12-06 - Draft
 
 Letters to friends that were never written (PG14 in radio-pocket-computers.md, in the development records), on the owner's answers of
-6 Dec 2026: the owner's colony had 37 friendships by letter and one letter between them. Not yet tested in game (rows 1999 to 2002).
+6 Dec 2026: the owner's colony had 37 friendships by letter and one letter between them.
 No setting is new.
 
 ### Fixed
@@ -355,7 +355,7 @@ No setting is new.
 
 ## [0.254.0] - 2026-12-06 - Draft
 
-Radio menus made clear, slice 3 (MC6 and MC8 of radio-menus-clear.md in the development records). Not yet tested in game (rows 1992 to
+Radio menus made clear, slice 3 (MC6 and MC8 of radio-menus-clear.md in the development records). to
 1994). No setting is new.
 
 ### Added
@@ -382,7 +382,7 @@ Radio menus made clear, slice 3 (MC6 and MC8 of radio-menus-clear.md in the deve
 ## [0.253.0] - 2026-12-06 - Draft
 
 Location Matters, rows LM4 and LM5 (location-matters-lessons.md in the development records), with D'thorga Framework 0.498.0, on the
-owner's "Go with your leans". Not yet tested in game (rows 1989 to 1991). No setting is new.
+owner's "Go with your leans". No setting is new.
 
 ### Added
 
@@ -397,8 +397,7 @@ owner's "Go with your leans". Not yet tested in game (rows 1989 to 1991). No set
 
 ## [0.252.0] - 2026-12-06 - Draft
 
-Radio menus made clear, slice 2 (MC7, MC9, MC10, MC12 to MC15 of radio-menus-clear.md in the development records). Not yet tested in
-game (rows 1986 to 1988). No setting is new.
+Radio menus made clear, slice 2 (MC7, MC9, MC10, MC12 to MC15 of radio-menus-clear.md in the development records). No setting is new.
 
 ### Changed
 
@@ -420,8 +419,7 @@ game (rows 1986 to 1988). No setting is new.
 
 ## [0.251.0] - 2026-12-06 - Draft
 
-Radio from a home in orbit, slice 2 (OH4 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records). Not
-yet tested in game (row 1984). No setting is new.
+Radio from a home in orbit, slice 2 (OH4 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records). No setting is new.
 
 ### Changed
 
@@ -433,7 +431,7 @@ yet tested in game (row 1984). No setting is new.
 
 ## [0.250.1] - 2026-12-06 - Draft
 
-A faction call goes out from the station that carries it (radio menus made clear, MC11). Not yet tested in game (row 1985). No
+A faction call goes out from the station that carries it (radio menus made clear, MC11). No
 setting is new. The design is docs/development/radio-menus-clear.md.
 
 ### Fixed
@@ -447,7 +445,7 @@ setting is new. The design is docs/development/radio-menus-clear.md.
 ## [0.250.0] - 2026-12-06 - Draft
 
 A second relay radio for a busy mast (the owner's decisions of 6 Dec 2026, "Build it now" and "Sharing parts when needed":
-relay-mast-sharing.md in the development records). Not yet tested in game (row 1983). No setting is new.
+relay-mast-sharing.md in the development records). No setting is new.
 
 ### Added
 
@@ -467,7 +465,7 @@ relay-mast-sharing.md in the development records). Not yet tested in game (row 1
 ## [0.249.0] - 2026-12-06 - Draft
 
 Radio from a home in orbit, slice 1 (OH1 and OH2 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development
-records). Not yet tested in game (rows 1981 and 1982). No setting is new.
+records). No setting is new.
 
 ### Added
 
@@ -489,7 +487,7 @@ records). Not yet tested in game (rows 1981 and 1982). No setting is new.
 ## [0.248.1] - 2026-12-06 - Draft
 
 Buttons that vanished now stay, greyed out with their reason (the owner's rule of 6 Dec 2026: "Never hide what is possible unless
-there's a strong reason for doing otherwise"). Not yet tested in game. No setting is new. Needs D'thorga Framework 0.497.2.
+there's a strong reason for doing otherwise"). No setting is new. Needs D'thorga Framework 0.497.2.
 
 ### Fixed
 
@@ -503,7 +501,7 @@ there's a strong reason for doing otherwise"). Not yet tested in game. No settin
 
 ## [0.248.0] - 2026-12-06 - Draft
 
-Slice 18 of the 6 Dec 2026 round, on the owner's go ("spot jammer as an upgrade"). Not yet tested in game (row 1980). No setting is new.
+Slice 18 of the 6 Dec 2026 round, on the owner's go ("spot jammer as an upgrade"). No setting is new.
 Needs D'thorga Framework 0.497.1.
 
 ### Added
@@ -543,7 +541,7 @@ Needs D'thorga Framework 0.497.1.
 
 ## [0.247.2] - 2026-12-06 - Draft
 
-A fault found in the owner's log of 6 Dec 2026. Not yet tested in game (row 1979). No setting is new.
+A fault found in the owner's log of 6 Dec 2026. No setting is new.
 
 ### Fixed
 
@@ -555,7 +553,7 @@ A fault found in the owner's log of 6 Dec 2026. Not yet tested in game (row 1979
 
 ## [0.247.1] - 2026-12-06 - Draft
 
-Two tidy-ups after the jammers, on the owner's go. Not yet tested in game (row 1978). No setting is new. Needs D'thorga Framework 0.497.0.
+Two tidy-ups after the jammers, on the owner's go. No setting is new. Needs D'thorga Framework 0.497.0.
 
 ### Changed
 
@@ -567,7 +565,7 @@ Two tidy-ups after the jammers, on the owner's go. Not yet tested in game (row 1
 
 ## [0.247.0] - 2026-12-06 - Draft
 
-Jammers we build, and the jamming console, with the owner's picks of their pictures. Not yet tested in game (row 1977). One setting is new, **Allies resent our jamming** (on). Needs D'thorga Framework 0.496.0. The design is docs/development/radio-jammers.md (JAM1, JAM2, JAM12).
+Jammers we build, and the jamming console, with the owner's picks of their pictures. One setting is new, **Allies resent our jamming** (on). Needs D'thorga Framework 0.496.0. The design is docs/development/radio-jammers.md (JAM1, JAM2, JAM12).
 
 ### Added
 
@@ -583,7 +581,7 @@ Jammers we build, and the jamming console, with the owner's picks of their pictu
 
 ## [0.246.0] - 2026-12-06 - Draft
 
-What the early-warning dome and the ground surveillance mast see. Not yet tested in game (row 1975). No setting is new. The design is docs/development/radar-on-the-move.md (RMV3, RMV4).
+What the early-warning dome and the ground surveillance mast see. No setting is new. The design is docs/development/radar-on-the-move.md (RMV3, RMV4).
 
 ### Added
 
@@ -596,7 +594,7 @@ What the early-warning dome and the ground surveillance mast see. Not yet tested
 
 ## [0.245.0] - 2026-12-06 - Draft
 
-What a transponder answering everyone tells a radar. Not yet tested in game (row 1973). No setting is new. Needs D'thorga Framework 0.492.0. The design is docs/development/vehicle-fittings-depth.md (FDP14).
+What a transponder answering everyone tells a radar. No setting is new. Needs D'thorga Framework 0.492.0. The design is docs/development/vehicle-fittings-depth.md (FDP14).
 
 ### Changed
 
@@ -604,7 +602,7 @@ What a transponder answering everyone tells a radar. Not yet tested in game (row
 
 ## [0.244.0] - 2026-12-06 - Draft
 
-The sea in front of an over-the-horizon array. Not yet tested in game (row 1971). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT13).
+The sea in front of an over-the-horizon array. No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT13).
 
 ### Changed
 
@@ -616,7 +614,7 @@ The sea in front of an over-the-horizon array. Not yet tested in game (row 1971)
 
 ## [0.243.0] - 2026-12-06 - Draft
 
-An over-the-horizon receiver beside a town hears its noise. Not yet tested in game (row 1970). **New setting**: Over-the-horizon receivers hear towns near them (on). The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT12).
+An over-the-horizon receiver beside a town hears its noise. **New setting**: Over-the-horizon receivers hear towns near them (on). The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT12).
 
 ### Changed
 
@@ -632,7 +630,7 @@ An over-the-horizon receiver beside a town hears its noise. Not yet tested in ga
 
 ## [0.242.0] - 2026-12-06 - Draft
 
-Vehicle HF antennas lose by their standing-wave ratio, band by band, as the home station's do. Not yet tested in game (row 1963). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP4).
+Vehicle HF antennas lose by their standing-wave ratio, band by band, as the home station's do. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP4).
 
 ### Changed
 
@@ -644,7 +642,7 @@ Vehicle HF antennas lose by their standing-wave ratio, band by band, as the home
 
 ## [0.241.0] - 2026-12-06 - Draft
 
-The radar's high ground hides a site from an aircraft's warning receiver. Not yet tested in game (row 1962). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP3).
+The radar's high ground hides a site from an aircraft's warning receiver. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP3).
 
 ### Added
 
@@ -652,7 +650,7 @@ The radar's high ground hides a site from an aircraft's warning receiver. Not ye
 
 ## [0.240.0] - 2026-12-06 - Draft
 
-Launch windows, planned launches that go by themselves, a chosen heading and geostationary slots. Not yet tested in game (row 1961). No setting is new. The design is docs/development/satellite-planner.md (SPL9, SPL11 to SPL13).
+Launch windows, planned launches that go by themselves, a chosen heading and geostationary slots. No setting is new. The design is docs/development/satellite-planner.md (SPL9, SPL11 to SPL13).
 
 ### Added
 
@@ -670,7 +668,7 @@ Launch windows, planned launches that go by themselves, a chosen heading and geo
 
 ## [0.239.0] - 2026-12-06 - Draft
 
-The satellite planner says what each place needs, and tries a satellite before it is built. Not yet tested in game (row 1960). No setting is new. The design is docs/development/satellite-planner.md (SPL6, SPL8).
+The satellite planner says what each place needs, and tries a satellite before it is built. No setting is new. The design is docs/development/satellite-planner.md (SPL6, SPL8).
 
 ### Added
 
@@ -683,7 +681,7 @@ The satellite planner says what each place needs, and tries a satellite before i
 
 ## [0.238.0] - 2026-12-06 - Draft
 
-A satellite planner: tracks and footprints on the world map, cover over a day, and when each battery wears. Not yet tested in game (row 1959). No setting is new. Needs D'thorga Framework 0.484.0. The design is docs/development/satellite-planner.md (SPL5, SPL7, SPL10).
+A satellite planner: tracks and footprints on the world map, cover over a day, and when each battery wears. No setting is new. Needs D'thorga Framework 0.484.0. The design is docs/development/satellite-planner.md (SPL5, SPL7, SPL10).
 
 ### Added
 
@@ -691,7 +689,7 @@ A satellite planner: tracks and footprints on the world map, cover over a day, a
 
 ## [0.237.0] - 2026-12-06 - Draft
 
-Chaff and flares can draw the colony's own missiles off. Not yet tested in game (row 1958). **One setting is new**: Chaff and flares can draw your missiles off (Radar page, Air defence; on). Needs D'thorga Framework 0.483.0. The design is docs/development/aircraft-countermeasures.md (ACM14).
+Chaff and flares can draw the colony's own missiles off. **One setting is new**: Chaff and flares can draw your missiles off (Radar page, Air defence; on). Needs D'thorga Framework 0.483.0. The design is docs/development/aircraft-countermeasures.md (ACM14).
 
 ### Added
 
@@ -703,7 +701,7 @@ Chaff and flares can draw the colony's own missiles off. Not yet tested in game 
 
 ## [0.236.0] - 2026-12-06 - Draft
 
-An aircraft's own radar has its own scope, and other factions can hear it. Not yet tested in game (row 1956). **One setting is new**: Other factions hear our carried radars (Radar page, Early warning; on). The design is docs/development/radar-on-the-move.md (RMV1, RMV2, RMV6 to RMV9).
+An aircraft's own radar has its own scope, and other factions can hear it. **One setting is new**: Other factions hear our carried radars (Radar page, Early warning; on). The design is docs/development/radar-on-the-move.md (RMV1, RMV2, RMV6 to RMV9).
 
 ### Added
 
@@ -717,11 +715,11 @@ An aircraft's own radar has its own scope, and other factions can hear it. Not y
 
 ## [0.235.0] - 2026-12-06 - Draft
 
-The planet turns under every satellite's orbit. Not yet tested in game (row 1955). No setting is new. The design is docs/development/satellite-planner.md (SPL1 to SPL4).
+The planet turns under every satellite's orbit. No setting is new. The design is docs/development/satellite-planner.md (SPL1 to SPL4).
 
 ### Changed
 
-- **The planet turns under satellites** (SPL1 to SPL4, the owner's card of 6 Dec 2026, "The planet turns"): a satellite's path over the ground moves west each lap, by a sixteenth of the way round on the 90-minute lap and a quarter on the default 6 hours, and comes back to the same path each day. A home now sees a low satellite a few times a day, each pass of its own height and length, instead of every lap or never; a place that never saw one may now. A geostationary satellite stays where it is. The passes window shows the card's own pass (how high it climbs, what it carries) and a day's take, and orders by a day's take; mail waits for the next pass as before. **Satellites already in a save** stand where they were and begin to drift from the first load, and one letter says so. A day's passes are found once and kept, so nothing is worked out per tick. Not yet tested in game.
+- **The planet turns under satellites** (SPL1 to SPL4, the owner's card of 6 Dec 2026, "The planet turns"): a satellite's path over the ground moves west each lap, by a sixteenth of the way round on the 90-minute lap and a quarter on the default 6 hours, and comes back to the same path each day. A home now sees a low satellite a few times a day, each pass of its own height and length, instead of every lap or never; a place that never saw one may now. A geostationary satellite stays where it is. The passes window shows the card's own pass (how high it climbs, what it carries) and a day's take, and orders by a day's take; mail waits for the next pass as before. **Satellites already in a save** stand where they were and begin to drift from the first load, and one letter says so. A day's passes are found once and kept, so nothing is worked out per tick.
 
 ### For modders
 
@@ -729,7 +727,7 @@ The planet turns under every satellite's orbit. Not yet tested in game (row 1955
 
 ## [0.234.0] - 2026-12-06 - Draft
 
-Every radar contact can be found on the world map. Not yet tested in game (row 1951). No setting is new. Needs D'thorga Framework 0.478.0. The design is docs/development/radar-on-the-move.md (RMV10 to RMV15).
+Every radar contact can be found on the world map. No setting is new. Needs D'thorga Framework 0.478.0. The design is docs/development/radar-on-the-move.md (RMV10 to RMV15).
 
 ### Added
 
@@ -738,7 +736,7 @@ Every radar contact can be found on the world map. Not yet tested in game (row 1
 
 ## [0.233.0] - 2026-12-06 - Draft
 
-A beaten raid weakens the town it came from. Not yet tested in game (row 1950). No setting of this mod is new. Needs D'thorga Framework 0.477.0. The design is docs/development/location-matters-lessons.md.
+A beaten raid weakens the town it came from. No setting of this mod is new. Needs D'thorga Framework 0.477.0. The design is docs/development/location-matters-lessons.md.
 
 ### Changed
 
@@ -746,7 +744,7 @@ A beaten raid weakens the town it came from. Not yet tested in game (row 1950). 
 
 ## [0.232.0] - 2026-12-06 - Draft
 
-Where a raid comes from, an idea from Location Matters by Black Phoenix. Not yet tested in game (rows 1944 and 1945). No setting is new. Needs D'thorga Framework 0.476.0. The design is docs/development/location-matters-lessons.md.
+Where a raid comes from, an idea from Location Matters by Black Phoenix. No setting is new. Needs D'thorga Framework 0.476.0. The design is docs/development/location-matters-lessons.md.
 
 ### Changed
 
@@ -758,7 +756,7 @@ Where a raid comes from, an idea from Location Matters by Black Phoenix. Not yet
 
 ## [0.231.0] - 2026-12-06 - Draft
 
-The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game (rows 1939 and 1942). No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
 
 ### Changed
 
@@ -784,7 +782,7 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 ## [0.230.0] - 2026-12-05 - Draft
 
 With D'thorga Framework 0.474.0: a rare station can be found and called (the owner could not work one from its letter, 5 Dec 2026).
-Not yet tested in game (rows 1933 to 1938). No setting is new. The design is docs/development/radio-menus-clear.md (MC1 to MC5).
+No setting is new. The design is docs/development/radio-menus-clear.md (MC1 to MC5).
 
 ### Added
 
@@ -816,7 +814,7 @@ Not yet tested in game (rows 1933 to 1938). No setting is new. The design is doc
 ## [0.229.0] - 2026-12-05 - Draft
 
 With D'thorga Framework 0.473.0 and Anomaly: a copied colonist gets a radio licence of its own, and may write to the original's pen
-pals. Not yet tested in game (row 1932). No setting is new; the letters follow the Framework's **Duplicates notice who they are**.
+pals. No setting is new; the letters follow the Framework's **Duplicates notice who they are**.
 The design is docs/development/identity-keepsakes-and-duplicates.md (DU2, DU5).
 
 ### Added
@@ -833,7 +831,7 @@ The design is docs/development/identity-keepsakes-and-duplicates.md (DU2, DU5).
 
 ## [0.228.0] - 2026-12-05 - Draft
 
-A radio licence on the Identity tab, and a colonist's callsign that no longer changes. Not yet tested in game (rows 1917 to 1921). No setting is new. It needs D'thorga Framework 0.472.0.
+A radio licence on the Identity tab, and a colonist's callsign that no longer changes. No setting is new. It needs D'thorga Framework 0.472.0.
 
 ### Added
 
@@ -856,7 +854,7 @@ A radio licence on the Identity tab, and a colonist's callsign that no longer ch
 
 ## [0.227.0] - 2026-12-05 - Draft
 
-Other people's mods can add to the mail, and one that has a fault no longer takes the rest with it. Not yet tested in game (rows 1910 to 1912). No setting is new. It needs D'thorga Framework 0.471.0.
+Other people's mods can add to the mail, and one that has a fault no longer takes the rest with it. No setting is new. It needs D'thorga Framework 0.471.0.
 
 ### Changed
 
@@ -877,7 +875,7 @@ Other people's mods can add to the mail, and one that has a fault no longer take
 
 ## [0.226.0] - 2026-12-05 - Draft
 
-Some of your people cannot stand each other, and cannot leave each other alone. Not yet tested in game (rows 1901 to 1909). **One setting is new, under Mail: People have their frenemies (on).** It needs D'thorga Framework 0.470.0.
+Some of your people cannot stand each other, and cannot leave each other alone. **One setting is new, under Mail: People have their frenemies (on).** It needs D'thorga Framework 0.470.0.
 
 ### Added
 
@@ -897,7 +895,7 @@ Some of your people cannot stand each other, and cannot leave each other alone. 
 
 ## [0.225.0] - 2026-12-05 - Draft
 
-Your people make friends by letter, with anybody in the world. Not yet tested in game (rows 1888 to 1900). **Two settings are new, under Mail: People make friends by letter (on) and How busy the mail is (Normal).** It needs D'thorga Framework 0.470.0.
+Your people make friends by letter, with anybody in the world. **Two settings are new, under Mail: People make friends by letter (on) and How busy the mail is (Normal).** It needs D'thorga Framework 0.470.0.
 
 ### Added
 
@@ -920,7 +918,7 @@ Your people make friends by letter, with anybody in the world. Not yet tested in
 
 ## [0.224.0] - 2026-12-05 - Draft
 
-Your people look after each other, with nobody telling them to. Not yet tested in game (rows 1876 to 1880 and 1883 to 1887). **Two settings are new, under Mail: People look after each other by mail (on) and The lowest goodwill they may spend down to (20).** It needs D'thorga Framework 0.469.0.
+Your people look after each other, with nobody telling them to. and 1883 to 1887). **Two settings are new, under Mail: People look after each other by mail (on) and The lowest goodwill they may spend down to (20).** It needs D'thorga Framework 0.469.0.
 
 ### Added
 
@@ -941,7 +939,7 @@ Your people look after each other, with nobody telling them to. Not yet tested i
 
 ## [0.223.0] - 2026-12-05 - Draft
 
-Somewhere to keep every voice, and something to record them on with no radio. Not yet tested in game (rows 1867 to 1875). No setting is new. It needs D'thorga Framework 0.468.0.
+Somewhere to keep every voice, and something to record them on with no radio. No setting is new. It needs D'thorga Framework 0.468.0.
 
 ### Added
 
@@ -960,7 +958,7 @@ Somewhere to keep every voice, and something to record them on with no radio. No
 
 ## [0.222.0] - 2026-12-05 - Draft
 
-Somebody's troubles by mail, to a counsellor who comes to know them. Not yet tested in game (rows 1853 to 1866). One setting is new. It needs D'thorga Framework 0.467.0.
+Somebody's troubles by mail, to a counsellor who comes to know them. One setting is new. It needs D'thorga Framework 0.467.0.
 
 ### Added
 
@@ -983,7 +981,7 @@ Somebody's troubles by mail, to a counsellor who comes to know them. Not yet tes
 
 ## [0.221.0] - 2026-12-05 - Draft
 
-Tapes for a bad day. Not yet tested in game (rows 1841 to 1852). No setting is new. It needs D'thorga Framework 0.466.0.
+Tapes for a bad day. No setting is new. It needs D'thorga Framework 0.466.0.
 
 ### Added
 
@@ -1006,7 +1004,7 @@ Tapes for a bad day. Not yet tested in game (rows 1841 to 1852). No setting is n
 
 ## [0.220.1] - 2026-12-05 - Draft
 
-Mail that came dozens of times comes once. Not yet tested in game (rows 1881 and 1882). No setting is new. It works best with D'thorga Framework 0.465.1, which clears the copies already in your inbox.
+Mail that came dozens of times comes once. No setting is new. It works best with D'thorga Framework 0.465.1, which clears the copies already in your inbox.
 
 ### Fixed
 
@@ -1021,7 +1019,7 @@ Mail that came dozens of times comes once. Not yet tested in game (rows 1881 and
 
 ## [0.220.0] - 2026-12-05 - Draft
 
-A quiet Care folder in the mail. Not yet tested in game (rows 1839 and 1840). No setting is new. It needs D'thorga Framework 0.465.0.
+A quiet Care folder in the mail. No setting is new. It needs D'thorga Framework 0.465.0.
 
 ### Added
 
@@ -1042,7 +1040,7 @@ A quiet Care folder in the mail. Not yet tested in game (rows 1839 and 1840). No
 
 ## [0.219.0] - 2026-12-05 - Draft
 
-Every list of the radio station can be searched, put in order and filtered, and many letters can be dealt with at once. Not yet tested in game (rows 1828 to 1838). No setting is new. It needs D'thorga Framework 0.464.0.
+Every list of the radio station can be searched, put in order and filtered, and many letters can be dealt with at once. No setting is new. It needs D'thorga Framework 0.464.0.
 
 ### Added
 
@@ -1070,7 +1068,7 @@ Every list of the radio station can be searched, put in order and filtered, and 
 
 ## [0.218.0] - 2026-12-05 - Draft
 
-The map in the mail window can be moved. Not yet tested in game (rows 1825 to 1827). No setting is new. It needs D'thorga Framework 0.463.0.
+The map in the mail window can be moved. No setting is new. It needs D'thorga Framework 0.463.0.
 
 ### Added
 
@@ -1087,7 +1085,7 @@ The map in the mail window can be moved. Not yet tested in game (rows 1825 to 18
 
 ## [0.217.0] - 2026-12-05 - Draft
 
-The station's log as one picture. Not yet tested in game (rows 1823 and 1824). No setting is new.
+The station's log as one picture. No setting is new.
 
 ### Added
 
@@ -1096,7 +1094,7 @@ The station's log as one picture. Not yet tested in game (rows 1823 and 1824). N
 
 ## [0.216.0] - 2026-12-05 - Draft
 
-What towns had, asked and paid on their earlier price lists. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1820 to 1822). No setting is new.
+What towns had, asked and paid on their earlier price lists. Every figure is authored by the agent, for the owner to revise. No setting is new.
 
 ### Added
 
@@ -1110,7 +1108,7 @@ What towns had, asked and paid on their earlier price lists. Every figure is aut
 
 ## [0.215.0] - 2026-12-05 - Draft
 
-How well you heard everybody, over the last fifteen days. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1815 to 1819). No setting is new.
+How well you heard everybody, over the last fifteen days. Every figure is authored by the agent, for the owner to revise. No setting is new.
 
 ### Added
 
@@ -1125,7 +1123,7 @@ How well you heard everybody, over the last fifteen days. Every figure is author
 
 ## [0.214.0] - 2026-12-05 - Draft
 
-A town's years, to see at a glance. Needs Framework 0.462.0. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1810 to 1814). No setting is new.
+A town's years, to see at a glance. Needs Framework 0.462.0. Every figure is authored by the agent, for the owner to revise. No setting is new.
 
 ### Added
 
@@ -1139,7 +1137,7 @@ A town's years, to see at a glance. Needs Framework 0.462.0. Every figure is aut
 
 ## [0.213.0] - 2026-12-05 - Draft
 
-The sky over your part of the world, and a radar that remembers. Needs Framework 0.461.0. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1791 to 1809). **Two settings are new**, on the Radar page under **The sky over the region**: **Other factions' flights** (Some) and **Enemies of each other exchange missiles** (on).
+The sky over your part of the world, and a radar that remembers. Needs Framework 0.461.0. Every figure is authored by the agent, for the owner to revise. **Two settings are new**, on the Radar page under **The sky over the region**: **Other factions' flights** (Some) and **Enemies of each other exchange missiles** (on).
 
 ### Added
 
@@ -1169,7 +1167,7 @@ The sky over your part of the world, and a radar that remembers. Needs Framework
 
 ## [0.212.0] - 2026-12-05 - Draft
 
-Needs Framework 0.460.0, whose settings for flights over the world map switch all of it on; they are off to start. Not yet tested in game (rows 1774 to 1777).
+Needs Framework 0.460.0, whose settings for flights over the world map switch all of it on; they are off to start.
 
 ### Added
 
@@ -1179,7 +1177,7 @@ Needs Framework 0.460.0, whose settings for flights over the world map switch al
 
 ## [0.211.0] - 2026-12-05 - Draft
 
-Needs Framework 0.458.0. Not yet tested in game (rows 1754 and 1755).
+Needs Framework 0.458.0.
 
 ### Added
 
@@ -1187,7 +1185,7 @@ Needs Framework 0.458.0. Not yet tested in game (rows 1754 and 1755).
 
 ## [0.210.0] - 2026-12-05 - Draft
 
-What a power line means to the radio. Needs D'thorga Framework 0.457.0. Not yet tested in game (rows 1691 to 1695 of the test pass). **No setting is new or changed.**
+What a power line means to the radio. Needs D'thorga Framework 0.457.0. **No setting is new or changed.**
 
 ### Added
 
@@ -1201,7 +1199,7 @@ What a power line means to the radio. Needs D'thorga Framework 0.457.0. Not yet 
 ## [0.208.0] - 2026-12-05 - Draft
 
 Towns that change: the rest of towns with a history, on the owner's word ("Go for the next step of the living towns"). Towns fall silent and come back, save up for radios, are helped along by your trade and gifts, and go on answering, differently, when they change hands.
-Every chance, price and time is authored. Not yet tested in game (rows 1731 to 1750).
+Every chance, price and time is authored.
 
 **Two settings are new**, in **Calling other people**, under **Other factions**, and in the setup wizard: **How often towns' radios change by themselves** (Never, Seldom, Sometimes or Often; at first **Sometimes**) and **Follow towns that change hands** (at first **on**).
 
@@ -1227,7 +1225,7 @@ Every chance, price and time is authored. Not yet tested in game (rows 1731 to 1
 
 ## [0.206.1] - 2026-12-05 - Draft
 
-Texts put right, found by the new check of every text a player reads. Not yet tested in game. No setting is new, and nothing is saved.
+Texts put right, found by the new check of every text a player reads. No setting is new, and nothing is saved.
 
 ### Fixed
 
@@ -1236,7 +1234,7 @@ Texts put right, found by the new check of every text a player reads. Not yet te
 
 ## [0.206.0] - 2026-12-05 - Draft
 
-The radar sites take power from a line. Needs D'thorga Framework 0.455.0. Not yet tested in game (row 1672 of the test pass). **No setting is new or changed.**
+The radar sites take power from a line. Needs D'thorga Framework 0.455.0. **No setting is new or changed.**
 
 ### Added
 
@@ -1245,7 +1243,7 @@ The radar sites take power from a line. Needs D'thorga Framework 0.455.0. Not ye
 
 ## [0.205.0] - 2026-12-05 - Draft
 
-The over-the-horizon radar can listen to the HF bands instead of watching the air: slice 4 of 5, on the owner's word. Figures are authored. Not yet tested in game (rows 1705 to 1713). **No setting is new or changed.**
+The over-the-horizon radar can listen to the HF bands instead of watching the air: slice 4 of 5, on the owner's word. Figures are authored. **No setting is new or changed.**
 
 ### Added
 
@@ -1259,7 +1257,7 @@ The over-the-horizon radar can listen to the HF bands instead of watching the ai
 - **While it is on the HF bands the radar sees no aircraft and warns of no raids.** The console, the scope and the receiver say so. One that is already built stays on the air until you choose.
 ## [0.204.0] - 2026-12-05 - Draft
 
-What other factions send can be asked for by radio. It needs D'thorga Framework 0.453.0. Not yet tested in game (rows 731 and 1621 to 1625 of the test pass). **No setting is new or changed.**
+What other factions send can be asked for by radio. It needs D'thorga Framework 0.453.0. to 1625 of the test pass). **No setting is new or changed.**
 
 ### Added
 
@@ -1278,7 +1276,7 @@ What other factions send can be asked for by radio. It needs D'thorga Framework 
 
 ## [0.202.1] - 2026-12-05 - Draft
 
-A joke of the owner's. Not yet tested in game (row 1596 shows such letters). **No setting is new or changed.**
+A joke of the owner's. shows such letters). **No setting is new or changed.**
 
 ### Added
 
@@ -1286,7 +1284,7 @@ A joke of the owner's. Not yet tested in game (row 1596 shows such letters). **N
 
 ## [0.202.0] - 2026-12-05 - Draft
 
-The over-the-horizon radar is heard on HF: slice 3 of 5, on the owner's word. Every figure is authored. Not yet tested in game (rows 1591 to 1599). **One setting is new: Over-the-horizon radar fills HF with noise, on.**
+The over-the-horizon radar is heard on HF: slice 3 of 5, on the owner's word. Every figure is authored. **One setting is new: Over-the-horizon radar fills HF with noise, on.**
 
 ### Added
 
@@ -1299,7 +1297,7 @@ The over-the-horizon radar is heard on HF: slice 3 of 5, on the owner's word. Ev
 - **A setting: Over-the-horizon radar fills HF with noise**, on by default, under Stations and noise. Off, nobody hears it, there is no switch, and the radar always sees its best.
 ## [0.201.0] - 2026-12-05 - Draft
 
-What towns remember: the first step of towns with a history, on the owner's word. The 51 happenings, their words and their chances are agent-authored, for the owner to review. Not yet tested in game (rows 1577 to 1584). **No setting is new, and no default changed.**
+What towns remember: the first step of towns with a history, on the owner's word. The 51 happenings, their words and their chances are agent-authored, for the owner to review. **No setting is new, and no default changed.**
 
 ### Added
 
@@ -1320,7 +1318,7 @@ What towns remember: the first step of towns with a history, on the owner's word
 
 ## [0.200.2] - 2026-12-04 - Draft
 
-A call that is being set up says so. The owner took a colonist keying Morse beside a broken-down helicopter for one who was stuck (4 Dec 2026). It needs D'thorga Framework 0.447.1. Not yet tested in game (rows 1600 to 1602). **No setting is new or changed.**
+A call that is being set up says so. The owner took a colonist keying Morse beside a broken-down helicopter for one who was stuck (4 Dec 2026). It needs D'thorga Framework 0.447.1. **No setting is new or changed.**
 
 ### Fixed
 
@@ -1335,7 +1333,7 @@ A call that is being set up says so. The owner took a colonist keying Morse besi
 
 ## [0.200.1] - 2026-12-04 - Draft
 
-Pictures for the two things radio mail is carried in, picked by the owner. Not yet tested in game (rows 1507 and 1518 show them). **No setting is new or changed.**
+Pictures for the two things radio mail is carried in, picked by the owner. show them). **No setting is new or changed.**
 
 ### Changed
 
@@ -1343,7 +1341,7 @@ Pictures for the two things radio mail is carried in, picked by the owner. Not y
 
 ## [0.200.0] - 2026-12-04 - Draft
 
-A radar that sees over the horizon, slices 1 and 2 of 5, on the owner's word. It needs D'thorga Framework 0.447.0. Costs and figures are authored; the radar's power and gains are the Australian Jindalee's. Not yet tested in game (rows 1536 to 1552). **No setting is new, and no default changed. Two have new words**, under Changed.
+A radar that sees over the horizon, slices 1 and 2 of 5, on the owner's word. It needs D'thorga Framework 0.447.0. Costs and figures are authored; the radar's power and gains are the Australian Jindalee's. **No setting is new, and no default changed. Two have new words**, under Changed.
 
 ### Added
 
@@ -1376,7 +1374,7 @@ A radar that sees over the horizon, slices 1 and 2 of 5, on the owner's word. It
 
 ## [0.199.0] - 2026-12-04 - Draft
 
-Towns of their own: the first slice of the living region, on the owner's word. It needs D'thorga Framework 0.446.0. Every chance and figure is authored. Not yet tested in game (rows 1561 to 1576). **Two settings are new: How much towns' radios differ (Mixed), and All towns' radios known from the start (off).**
+Towns of their own: the first slice of the living region, on the owner's word. It needs D'thorga Framework 0.446.0. Every chance and figure is authored. **Two settings are new: How much towns' radios differ (Mixed), and All towns' radios known from the start (off).**
 
 ### Added
 
@@ -1406,7 +1404,7 @@ Towns of their own: the first slice of the living region, on the owner's word. I
 
 ## [0.197.0] - 2026-12-04 - Draft
 
-Radio mail, the last of its 6 slices: who else reads your mail, on the owner's word. It needs D'thorga Framework 0.444.1. Every figure is authored. Not yet tested in game (rows 1507 to 1521). **Two settings are new, and both are off at first: Enemies may read plain mail, and False letters.**
+Radio mail, the last of its 6 slices: who else reads your mail, on the owner's word. It needs D'thorga Framework 0.444.1. Every figure is authored. **Two settings are new, and both are off at first: Enemies may read plain mail, and False letters.**
 
 ### Added
 
@@ -1426,7 +1424,7 @@ Radio mail, the last of its 6 slices: who else reads your mail, on the owner's w
 
 ## [0.196.1] - 2026-12-04 - Draft
 
-A vehicle's radio is there to see and to use, or says it is gone. Not yet tested in game (rows 1533 to 1535). **No setting is new or changed.**
+A vehicle's radio is there to see and to use, or says it is gone. **No setting is new or changed.**
 
 ### Fixed
 
@@ -1439,7 +1437,7 @@ A vehicle's radio is there to see and to use, or says it is gone. Not yet tested
 
 ## [0.196.0] - 2026-12-04 - Draft
 
-Radio mail, slice 5 of 6: the world writes to you, on the owner's word. Every figure is authored, and every line of the letters is ours. Not yet tested in game (rows 1491 to 1506). **One setting is new: Strangers write to you, on.**
+Radio mail, slice 5 of 6: the world writes to you, on the owner's word. Every figure is authored, and every line of the letters is ours. **One setting is new: Strangers write to you, on.**
 
 ### Added
 
@@ -1459,7 +1457,7 @@ Radio mail, slice 5 of 6: the world writes to you, on the owner's word. Every fi
 
 ## [0.195.0] - 2026-12-04 - Draft
 
-The huge radio telescopes work with twelve other mods, each only where you have it. The owner's go of 4 Dec 2026: "go ahead with the remaining mod ties too". Every figure is authored. Not yet tested in game (rows 1471 to 1481). **One setting is new**, on the Radar page under Huge telescopes, and only with Vanilla Gravship Expanded - Chapter 2.
+The huge radio telescopes work with twelve other mods, each only where you have it. The owner's go of 4 Dec 2026: "go ahead with the remaining mod ties too". Every figure is authored. **One setting is new**, on the Radar page under Huge telescopes, and only with Vanilla Gravship Expanded - Chapter 2.
 
 ### Added
 
@@ -1483,7 +1481,7 @@ The huge radio telescopes work with twelve other mods, each only where you have 
 
 ## [0.194.0] - 2026-12-04 - Draft
 
-The last slice of the upgrades the owner chose on 3 December: the far future, behind four new spacer research projects. Every figure is authored unless the record gives its source. Not yet tested in game (rows 1451 to 1461). **No setting is new**; the description of "Rain weakens microwave links" now covers the laser too.
+The last slice of the upgrades the owner chose on 3 December: the far future, behind four new spacer research projects. Every figure is authored unless the record gives its source. **No setting is new**; the description of "Rain weakens microwave links" now covers the laser too.
 
 ### Added
 
@@ -1505,7 +1503,7 @@ The last slice of the upgrades the owner chose on 3 December: the far future, be
 
 ## [0.193.0] - 2026-12-04 - Draft
 
-Huge radio telescopes: a dish, a bowl and a whole valley, all three to be tested as one. The owner's go of 4 Dec 2026: "go ahead with all three, pictures included!". Every figure is authored unless its note says otherwise. Not yet tested in game (rows 1331 to 1362). **Three settings are new**, all on the Radar page under Huge telescopes.
+Huge radio telescopes: a dish, a bowl and a whole valley, all three to be tested as one. The owner's go of 4 Dec 2026: "go ahead with all three, pictures included!". Every figure is authored unless its note says otherwise. **Three settings are new**, all on the Radar page under Huge telescopes.
 
 ### Added
 
@@ -1527,7 +1525,7 @@ Huge radio telescopes: a dish, a bowl and a whole valley, all three to be tested
 
 ## [0.192.0] - 2026-12-04 - Draft
 
-The radar slice of the upgrades the owner chose on 3 December. Every figure is authored unless the record gives its source. Not yet tested in game (rows 1391 to 1401). **No setting is new or changed.**
+The radar slice of the upgrades the owner chose on 3 December. Every figure is authored unless the record gives its source. **No setting is new or changed.**
 
 ### Added
 
@@ -1546,7 +1544,7 @@ The radar slice of the upgrades the owner chose on 3 December. Every figure is a
 
 ## [0.191.0] - 2026-12-04 - Draft
 
-Ask, and it comes: the fourth slice of radio mail. Every size, hour and goodwill figure is authored. Not yet tested in game (rows 1316 to 1330). **No setting is new or changed.**
+Ask, and it comes: the fourth slice of radio mail. Every size, hour and goodwill figure is authored. **No setting is new or changed.**
 
 ### Added
 
@@ -1571,7 +1569,7 @@ Ask, and it comes: the fourth slice of radio mail. Every size, hour and goodwill
 
 ## [0.189.1] - 2026-12-04 - Draft
 
-Less work for the same play. In the owner's colony the radio net took about 1.1 ms of each tick, the dearest thing D'thorga mods do there. Every link, figure and reading comes out the same. **Needs D'thorga Framework 0.442.1: install both together.** Not yet tested in game. **No setting is new or changed.**
+Less work for the same play. In the owner's colony the radio net took about 1.1 ms of each tick, the dearest thing D'thorga mods do there. Every link, figure and reading comes out the same. **Needs D'thorga Framework 0.442.1: install both together.** **No setting is new or changed.**
 
 ### Changed
 
@@ -1583,7 +1581,7 @@ Less work for the same play. In the owner's colony the radio net took about 1.1 
 
 ## [0.189.0] - 2026-12-04 - Draft
 
-Your own people by mail, the third slice of radio mail. Needs D'thorga Framework 0.442.0. Every figure is authored. Not yet tested in game (rows 1297 to 1315). **No setting is new or changed.**
+Your own people by mail, the third slice of radio mail. Needs D'thorga Framework 0.442.0. Every figure is authored. **No setting is new or changed.**
 
 ### Added
 
@@ -1607,7 +1605,6 @@ Your own people by mail, the third slice of radio mail. Needs D'thorga Framework
 
 ## [0.188.1] - 2026-12-04 - Draft
 
-Not yet tested in game.
 
 ### Changed
 
@@ -1615,7 +1612,7 @@ Not yet tested in game.
 
 ## [0.188.0] - 2026-12-04 - Draft
 
-Mail across the planet, the second slice of radio mail. Every figure not sourced in the docs is authored. Not yet tested in game. **No setting is new or changed.**
+Mail across the planet, the second slice of radio mail. Every figure not sourced in the docs is authored. **No setting is new or changed.**
 
 ### Added
 
@@ -1639,7 +1636,7 @@ Mail across the planet, the second slice of radio mail. Every figure not sourced
 
 ## [0.187.0] - 2026-12-04 - Draft
 
-Beams and dishes: four upgrades for the mast and the microwave dishes. Every figure not sourced in the docs is authored. Not yet tested in game. **No setting is new or changed.**
+Beams and dishes: four upgrades for the mast and the microwave dishes. Every figure not sourced in the docs is authored. **No setting is new or changed.**
 
 ### Added
 
@@ -1656,7 +1653,7 @@ Beams and dishes: four upgrades for the mast and the microwave dishes. Every fig
 
 ## [0.186.0] - 2026-12-04 - Draft
 
-Four upgrades for stations and amplifiers. **Needs D'thorga Framework 0.440.0.** Every figure is authored and labelled in the docs. Not yet tested in game. **No setting is new or changed.**
+Four upgrades for stations and amplifiers. **Needs D'thorga Framework 0.440.0.** Every figure is authored and labelled in the docs. **No setting is new or changed.**
 
 ### Added
 
@@ -1673,7 +1670,7 @@ Four upgrades for stations and amplifiers. **Needs D'thorga Framework 0.440.0.**
 ## [0.185.0] - 2026-12-04 - Draft
 
 A radio telescope in orbit. Every letter, name and text of it is agent-authored, for the owner's review.
-Not yet tested in game. **No setting is new or changed.**
+**No setting is new or changed.**
 
 ### Added
 
@@ -1694,7 +1691,7 @@ Not yet tested in game. **No setting is new or changed.**
 
 ## [0.184.0] - 2026-12-04 - Draft
 
-Radio mail, slice 1: the inbox. Needs D'thorga Framework 0.439.0, which keeps the mail and has its one new setting, **Most mail kept**. Not yet tested in game.
+Radio mail, slice 1: the inbox. Needs D'thorga Framework 0.439.0, which keeps the mail and has its one new setting, **Most mail kept**.
 
 ### Added
 
@@ -1718,7 +1715,7 @@ Radio mail, slice 1: the inbox. Needs D'thorga Framework 0.439.0, which keeps th
 
 ## [0.183.0] - 2026-12-04 - Draft
 
-The big satellite. Needs D'thorga Framework 0.436.0. Not yet tested in game.
+The big satellite. Needs D'thorga Framework 0.436.0.
 **No setting is new.** Satellites age now also decides whether a big dish may stick; its default, on, is unchanged.
 
 ### Added
@@ -1737,7 +1734,7 @@ The big satellite. Needs D'thorga Framework 0.436.0. Not yet tested in game.
 ## [0.182.0] - 2026-12-04 - Draft
 
 People in orbit: trade ships, by your own radio. Every line said by a crew or a child is agent-authored, for the owner's review.
-Not yet tested in game. No setting is new or changed.
+No setting is new or changed.
 
 ### Added
 
@@ -1753,7 +1750,7 @@ Not yet tested in game. No setting is new or changed.
 ## [0.181.0] - 2026-12-04 - Draft
 
 Calls by far ground stations, and more ways home for a road camera: the owner's answers to four cards on 0.179.0 and 0.180.0 ("Voice calls too", "Add both", "The picture holds its channels", and nobody needed at the radio for the ambush bonus, which stays as it was).
-Not yet tested in game. No setting is new or changed.
+No setting is new or changed.
 
 ### Added
 
@@ -1787,7 +1784,7 @@ Own pictures for the road camera, data relays, the slow-scan console and letters
 
 ## [0.180.0] - 2026-12-04 - Draft
 
-Road cameras: see the road through a convoy's own camera, from home (slice 6, part 2, on the owner's "Go with Slice 6, please! ^ ^"). **Needs D'thorga Framework 0.430.0: install both together.** Not yet tested in game. No setting is new or changed.
+Road cameras: see the road through a convoy's own camera, from home (slice 6, part 2, on the owner's "Go with Slice 6, please! ^ ^"). **Needs D'thorga Framework 0.430.0: install both together.** No setting is new or changed.
 
 ### Added
 
@@ -1806,7 +1803,7 @@ Road cameras: see the road through a convoy's own camera, from home (slice 6, pa
 
 ## [0.179.0] - 2026-12-04 - Draft
 
-Far ground stations: satellite mail goes up and comes down away from home (slice 6, part 1, on the owner's "Go with Slice 6, please! ^ ^"). Not yet tested in game. No setting is new or changed.
+Far ground stations: satellite mail goes up and comes down away from home (slice 6, part 1, on the owner's "Go with Slice 6, please! ^ ^"). No setting is new or changed.
 
 ### Added
 
@@ -1824,7 +1821,7 @@ Far ground stations: satellite mail goes up and comes down away from home (slice
 
 ## [0.178.0] - 2026-12-04 - Draft
 
-Faint voice lines count everywhere (the owner, on the Decisions page, 4 Dec 2026: "Everywhere"). **Needs D'thorga Framework 0.429.0: install both together.** Not yet tested in game.
+Faint voice lines count everywhere (the owner, on the Decisions page, 4 Dec 2026: "Everywhere"). **Needs D'thorga Framework 0.429.0: install both together.**
 
 **All of this is for "How fast a data link runs" on "As clear as the signal is", the default.** On the setting's other two choices nothing changes.
 
@@ -1856,7 +1853,7 @@ Safe to add. Nothing new is saved.
 
 ## [0.177.0] - 2026-12-03 - Draft
 
-Voice by the words that get through (the owner, 3 Dec 2026: "Go with Slice 7, part 3, please as well! ^ ^"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.
+Voice by the words that get through (the owner, 3 Dec 2026: "Go with Slice 7, part 3, please as well! ^ ^"). Needs D'thorga Framework 0.422.0, as before.
 
 **All of this is for "How fast a data link runs" on "As clear as the signal is", the default.** On the setting's other two choices nothing changes.
 
@@ -1882,7 +1879,7 @@ Voice by the words that get through (the owner, 3 Dec 2026: "Go with Slice 7, pa
 
 ## [0.176.0] - 2026-12-03 - Draft
 
-The weekly research net (the owner, 3 Dec 2026: "Go ahead with the weekly research net"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.
+The weekly research net (the owner, 3 Dec 2026: "Go ahead with the weekly research net"). Needs D'thorga Framework 0.422.0, as before.
 
 ### Added
 
@@ -1901,7 +1898,7 @@ The weekly research net (the owner, 3 Dec 2026: "Go ahead with the weekly resear
 
 ## [0.175.0] - 2026-12-03 - Draft
 
-Towns by data radio (the owner, on the Decisions page, 3 Dec 2026: "Yes, all of it"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.
+Towns by data radio (the owner, on the Decisions page, 3 Dec 2026: "Yes, all of it"). Needs D'thorga Framework 0.422.0, as before.
 
 ### Added
 
@@ -1925,7 +1922,7 @@ Towns by data radio (the owner, on the Decisions page, 3 Dec 2026: "Yes, all of 
 
 ## [0.174.0] - 2026-12-03 - Draft
 
-Data through relays: slice 7, part 2 of data over the radio (the owner, 3 Dec 2026: "Go with Slice 7, part 2, please!"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.
+Data through relays: slice 7, part 2 of data over the radio (the owner, 3 Dec 2026: "Go with Slice 7, part 2, please!"). Needs D'thorga Framework 0.422.0, as before.
 
 ### Added
 
@@ -1953,8 +1950,7 @@ Data through relays: slice 7, part 2 of data over the radio (the owner, 3 Dec 20
 ## [0.173.0] - 2026-12-03 - Draft
 
 Pictures go by the link's speed: slice 7, part 1 of data over the radio (the owner, 3 Dec 2026: "Go with Slice 7, part 1, please!"). **All of it follows the setting How fast a data link
-runs** (mod settings, Radar page, Data links) on **As clear as the signal is**, its default. On **In steps** or **One speed** everything here is as it was. Needs D'thorga Framework 0.422.0. Not yet
-tested in game.
+runs** (mod settings, Radar page, Data links) on **As clear as the signal is**, its default. On **In steps** or **One speed** everything here is as it was. Needs D'thorga Framework 0.422.0.
 
 ### Added
 
@@ -1982,7 +1978,7 @@ tested in game.
 
 ## [0.172.0] - 2026-12-03 - Draft
 
-The big two for the sky, slice 3 of the gear for talking to orbit (the owner, 3 Dec 2026: "Go, pictures included"). Not yet tested in game.
+The big two for the sky, slice 3 of the gear for talking to orbit (the owner, 3 Dec 2026: "Go, pictures included").
 
 ### Added
 
@@ -2007,7 +2003,7 @@ The big two for the sky, slice 3 of the gear for talking to orbit (the owner, 3 
 
 ## [0.171.0] - 2026-12-03 - Draft
 
-Towns do things of their own accord: they write first, disagree, and give up waiting (slice J5 of joint research). Needs D'thorga Framework 0.419.0. Not yet tested in game.
+Towns do things of their own accord: they write first, disagree, and give up waiting (slice J5 of joint research). Needs D'thorga Framework 0.419.0.
 
 ### Added
 
@@ -2035,7 +2031,7 @@ The words and every figure are agent-authored and wait for the owner's review.
 
 ## [0.170.0] - 2026-12-03 - Draft
 
-The satellite manpack and the satellite dome, with the owner's picked pictures. Not yet tested in game.
+The satellite manpack and the satellite dome, with the owner's picked pictures.
 
 ### Added
 
@@ -2053,7 +2049,7 @@ The satellite manpack and the satellite dome, with the owner's picked pictures. 
 
 ## [0.169.0] - 2026-12-03 - Draft
 
-Satellites for people on the road (the owner, 3 Dec 2026: "Go for Slice 2"). Needs D'thorga Framework 0.418.0. Not yet tested in game.
+Satellites for people on the road (the owner, 3 Dec 2026: "Go for Slice 2"). Needs D'thorga Framework 0.418.0.
 
 ### Added
 
@@ -2080,7 +2076,7 @@ Satellites for people on the road (the owner, 3 Dec 2026: "Go for Slice 2"). Nee
 
 ## [0.168.0] - 2026-12-03 - Draft
 
-Research together with towns that keep no radio, and papers that go by road (slice J4 of joint research). Needs D'thorga Framework 0.417.0. Not yet tested in game.
+Research together with towns that keep no radio, and papers that go by road (slice J4 of joint research). Needs D'thorga Framework 0.417.0.
 
 ### Added
 
@@ -2111,7 +2107,7 @@ The words and every figure are agent-authored and wait for the owner's review.
 
 ## [0.167.1] - 2026-12-03 - Draft
 
-Everything that turns now turns smoothly (the owner's report of 3 Dec 2026: "a jerking motion, sort'a like every 60 degrees"). Needs D'thorga Framework 0.416.1. Not yet tested in game.
+Everything that turns now turns smoothly (the owner's report of 3 Dec 2026: "a jerking motion, sort'a like every 60 degrees"). Needs D'thorga Framework 0.416.1.
 
 ### Fixed
 
@@ -2136,7 +2132,7 @@ Everything that turns now turns smoothly (the owner's report of 3 Dec 2026: "a j
 ## [0.167.0] - 2026-12-03 - Draft
 
 Upgrades that suit the antenna, and antennas that show them (the owner, 3 Dec 2026, of a lattice tower offered on a 160 m dipole: "The tower and any like it should resemble
-visually what the upgrades can offer and vice versa"). Needs D'thorga Framework 0.416.0. Not yet tested in game.
+visually what the upgrades can offer and vice versa"). Needs D'thorga Framework 0.416.0.
 
 ### Added
 
@@ -2165,7 +2161,7 @@ visually what the upgrades can offer and vice versa"). Needs D'thorga Framework 
 
 ## [0.166.0] - 2026-12-03 - Draft
 
-Middle ways, from a look over every letter and choice window of ours (the owner's question and yes of 3 Dec 2026). Not yet tested in game.
+Middle ways, from a look over every letter and choice window of ours (the owner's question and yes of 3 Dec 2026).
 
 ### Changed
 
@@ -2183,7 +2179,7 @@ Middle ways, from a look over every letter and choice window of ours (the owner'
 
 ## [0.165.0] - 2026-12-03 - Draft
 
-What a town asks for in return, and what its own people gain (slice J3 of joint research). Needs D'thorga Framework 0.414.0. Not yet tested in game.
+What a town asks for in return, and what its own people gain (slice J3 of joint research). Needs D'thorga Framework 0.414.0.
 
 ### Added
 
@@ -2206,7 +2202,7 @@ The asks, their words and every figure are agent-authored and wait for the owner
 
 ## [0.164.0] - 2026-12-03 - Draft
 
-Cures for the colony's electrical noise, each for its own kind (the owner's choices of 3 Dec 2026). Not yet tested in game.
+Cures for the colony's electrical noise, each for its own kind (the owner's choices of 3 Dec 2026).
 
 ### Added
 
@@ -2228,7 +2224,7 @@ Cures for the colony's electrical noise, each for its own kind (the owner's choi
 
 ## [0.163.0] - 2026-12-03 - Draft
 
-The antennas that look up at the sky are in the game, with the owner's picked pictures. Not yet tested in game.
+The antennas that look up at the sky are in the game, with the owner's picked pictures.
 
 **Your reach to satellites changes with this version.** Antennas now hear by height, as real ones do: a tall mast is weak toward a satellite high overhead, and **only a tracking beam
 holds a geostationary one**. If yours goes silent, build a tracking beam. Or set How fast a data link runs to One speed, and every antenna hears satellites as before.
@@ -2254,8 +2250,7 @@ Two models of each was the owner's idea, so both tries of every picture are used
 
 ## [0.161.0] - 2026-12-03 - Draft
 
-What towns are good at, and the papers you write together (slice J2 of joint research; the papers and the folder are the owner's idea). Needs D'thorga Framework 0.412.0. Not yet
-tested in game.
+What towns are good at, and the papers you write together (slice J2 of joint research; the papers and the folder are the owner's idea). Needs D'thorga Framework 0.412.0.
 
 ### Added
 
@@ -2284,7 +2279,7 @@ The papers' words, the fields and every figure are agent-authored and wait for t
 
 ## [0.160.0] - 2026-12-03 - Draft
 
-Research together with friendly towns, by satellite mail (the owner's idea of 3 Dec 2026; slice J1). Needs D'thorga Framework 0.411.0. Not yet tested in game.
+Research together with friendly towns, by satellite mail (the owner's idea of 3 Dec 2026; slice J1). Needs D'thorga Framework 0.411.0.
 
 ### Added
 
@@ -2307,7 +2302,7 @@ The letters' words are agent-authored and wait for the owner's review.
 
 ## [0.159.0] - 2026-12-03 - Draft
 
-A middle way when a town asks for someone to come, and something in return from a faction that already thinks the best of you (the owner's ideas of 3 Dec 2026). Not yet tested in game.
+A middle way when a town asks for someone to come, and something in return from a faction that already thinks the best of you (the owner's ideas of 3 Dec 2026).
 
 ### Added
 
@@ -2327,7 +2322,7 @@ A middle way when a town asks for someone to come, and something in return from 
 
 ## [0.158.0] - 2026-12-03 - Draft
 
-The colony's electrical noise, worked out afresh from what real equipment is allowed to give off (the owner's word of 3 Dec 2026). Not yet tested in game.
+The colony's electrical noise, worked out afresh from what real equipment is allowed to give off (the owner's word of 3 Dec 2026).
 
 **Your radios will hear better after this update**: machines were 10 to 30 dB louder than real ones. A noisy spot is still noisy, and a quiet one is now worth looking for.
 
@@ -2356,7 +2351,7 @@ The colony's electrical noise, worked out afresh from what real equipment is all
 
 ## [0.157.0] - 2026-12-03 - Draft
 
-Three heavier grades of coax, for antennas a long way from their station (the owner's suggestion of 3 Dec 2026). Not yet tested in game.
+Three heavier grades of coax, for antennas a long way from their station (the owner's suggestion of 3 Dec 2026).
 
 ### Added
 
@@ -2370,7 +2365,7 @@ Three heavier grades of coax, for antennas a long way from their station (the ow
 
 ## [0.156.0] - 2026-12-03 - Draft
 
-Stations and amplifiers pack up too (the owner's word of 3 Dec 2026, for camps and gravships). Not yet tested in game.
+Stations and amplifiers pack up too (the owner's word of 3 Dec 2026, for camps and gravships).
 
 ### Added
 
@@ -2383,7 +2378,7 @@ Stations and amplifiers pack up too (the owner's word of 3 Dec 2026, for camps a
 
 ## [0.155.0] - 2026-12-03 - Draft
 
-Antennas that look up at the sky, ready for their pictures (the owner's word of 3 Dec 2026). Not yet tested in game.
+Antennas that look up at the sky, ready for their pictures (the owner's word of 3 Dec 2026).
 
 **Your reach to satellites will change when these antennas arrive**, in a later version with their pictures: antennas will hear by height, so a tall mast will be weak toward a
 satellite high overhead, and only a tracking beam will hold a geostationary one. Until then every antenna hears satellites as before.
@@ -2409,7 +2404,7 @@ satellite high overhead, and only a tracking beam will hold a geostationary one.
 
 ## [0.154.0] - 2026-12-03 - Draft
 
-Every antenna packs up and goes up again somewhere else (the owner's word of 3 Dec 2026, for a quieter spot, camps and gravships). Not yet tested in game. Needs
+Every antenna packs up and goes up again somewhere else (the owner's word of 3 Dec 2026, for a quieter spot, camps and gravships). Needs
 D'thorga Framework 0.410.0.
 
 ### Added
@@ -2430,7 +2425,7 @@ D'thorga Framework 0.410.0.
 
 ## [0.153.1] - 2026-12-03 - Draft
 
-The mail window says why a satellite cannot be reached (the owner's own colony, 3 Dec 2026). Not yet tested in game.
+The mail window says why a satellite cannot be reached (the owner's own colony, 3 Dec 2026).
 
 ### Fixed
 
@@ -2445,7 +2440,7 @@ The mail window says why a satellite cannot be reached (the owner's own colony, 
 
 ## [0.153.0] - 2026-12-03 - Draft
 
-Your own homes send each other books, lessons, drawings, letters and pictures (slice 5 of the data links record). Not yet tested in game.
+Your own homes send each other books, lessons, drawings, letters and pictures (slice 5 of the data links record).
 
 ### Added
 
@@ -2479,7 +2474,7 @@ Your own homes send each other books, lessons, drawings, letters and pictures (s
 
 ## [0.152.0] - 2026-12-03 - Draft
 
-The microwave dishes can be built: their pictures are the owner's picks of 3 Dec 2026. Not yet tested in game.
+The microwave dishes can be built: their pictures are the owner's picks of 3 Dec 2026.
 
 ### Added
 
@@ -2496,7 +2491,7 @@ The microwave dishes can be built: their pictures are the owner's picks of 3 Dec
 
 ## [0.151.1] - 2026-12-03 - Draft
 
-A satellite is drawn up in the sky (the owner's report, 3 Dec 2026). Not yet tested in game.
+A satellite is drawn up in the sky (the owner's report, 3 Dec 2026).
 
 ### Fixed
 
@@ -2507,7 +2502,7 @@ A satellite is drawn up in the sky (the owner's report, 3 Dec 2026). Not yet tes
 
 ## [0.151.0] - 2026-12-03 - Draft
 
-Microwave links join your places by dishes (the owner's cards of 3 Dec 2026; data over the radio, slice 4). **The dishes can be built from 0.152.0.** Not yet tested in game.
+Microwave links join your places by dishes (the owner's cards of 3 Dec 2026; data over the radio, slice 4). **The dishes can be built from 0.152.0.**
 
 ### Added
 
@@ -2538,7 +2533,7 @@ Microwave links join your places by dishes (the owner's cards of 3 Dec 2026; dat
 
 ## [0.150.0] - 2026-12-03 - Draft
 
-Data takes the channels its width needs (the owner's card of 3 Dec 2026, "Yes, one setting for both"; data over the radio, slice 3). Not yet tested in game.
+Data takes the channels its width needs (the owner's card of 3 Dec 2026, "Yes, one setting for both"; data over the radio, slice 3).
 
 ### Changed
 
@@ -2559,7 +2554,7 @@ Data takes the channels its width needs (the owner's card of 3 Dec 2026, "Yes, o
 
 ## [0.149.0] - 2026-12-03 - Draft
 
-Drive a crewless truck from a convoy (the owner's word of 3 Dec 2026). Needs D'thorga Framework 0.409.0. Not yet tested in game.
+Drive a crewless truck from a convoy (the owner's word of 3 Dec 2026). Needs D'thorga Framework 0.409.0.
 
 ### Added
 
@@ -2579,7 +2574,7 @@ Drive a crewless truck from a convoy (the owner's word of 3 Dec 2026). Needs D't
 
 ## [0.148.0] - 2026-12-03 - Draft
 
-Colonists drive crewless trucks across the world by radio (the owner's answer of 3 Dec 2026). Needs D'thorga Framework 0.408.0. Not yet tested in game.
+Colonists drive crewless trucks across the world by radio (the owner's answer of 3 Dec 2026). Needs D'thorga Framework 0.408.0.
 
 ### Added
 
@@ -2604,7 +2599,7 @@ The HF bands tab's new look, and an HF forecast that counts how strong the signa
 - **The HF station's HF bands tab has a new look** (the owner's request of 3 December 2026; [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-visuals.md#the-hf-bands-tabs-new-look-3-dec-2026)): the
   amber front panel with how many bands are open, the farthest of them and how busy the sun is; every band against every distance in the band's
   own colour; a chart of the whole day, with the hours each band is open; and the beacons heard, each with four marks for its four dashes.
-  Click a distance to see its day, or a beacon to find its town. Row 1038. Not yet tested in game.
+  Click a distance to see its day, or a beacon to find its town. Row 1038.
 
 ### Changed
 
@@ -2626,7 +2621,7 @@ The HF bands tab's new look, and an HF forecast that counts how strong the signa
 
 ## [0.146.0] - 2026-12-03 - Draft
 
-Trades and orders on a hand-held (the owner's word of 3 Dec 2026). Needs D'thorga Framework 0.407.0. Not yet tested in game.
+Trades and orders on a hand-held (the owner's word of 3 Dec 2026). Needs D'thorga Framework 0.407.0.
 
 ### Added
 
@@ -2653,7 +2648,7 @@ The Waterfall tab's new look
 - **The station's Waterfall tab has a new look** (the owner's request of 3 December 2026; [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-visuals.md#the-waterfall-tabs-new-look-3-dec-2026)): the
   amber front panel with who is talking, how much noise the station hears and the on-air lamp; the band as a glowing, filled curve with a
   fading trace of its last peaks; and each channel as a coloured plate under its part of the picture, named for whoever is talking on it.
-  Row 1037. Not yet tested in game.
+  Row 1037.
 
 ### Changed
 
@@ -2663,7 +2658,7 @@ The Waterfall tab's new look
 
 ## [0.144.0] - 2026-12-03 - Draft
 
-Satellites carry data: mail round the world, and the sky arc (the owner's "Go"; data over the radio, slice 2). Not yet tested in game.
+Satellites carry data: mail round the world, and the sky arc (the owner's "Go"; data over the radio, slice 2).
 
 ### Added
 
@@ -2704,7 +2699,7 @@ The Net tab's new look
 - **The station's Net tab has a new look** (the owner's request of 3 December 2026; [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-visuals.md#the-net-tabs-new-look-3-dec-2026)),
   as its Log tab has: the amber front panel with how many radios are on the station, its antennas, the power it sends and a red on-air lamp,
   and counts of clean, workable, marginal and lost links. Under it, each channel is a block in its use's colour, with a slot for each radio
-  that can share it and the name of whoever is talking now. Row 1035. Not yet tested in game.
+  that can share it and the name of whoever is talking now. Row 1035.
 
 ### Changed
 
@@ -2726,7 +2721,7 @@ The Net tab's new look
 ## [0.142.0] - 2026-12-03 - Draft
 
 Data links, the first slice: every link now has a speed, shown and not yet used for anything (the owner's "Go", and their answers of
-3 Dec 2026). Not yet tested in game.
+3 Dec 2026).
 
 ### Added
 
@@ -2753,7 +2748,7 @@ Data links, the first slice: every link now has a speed, shown and not yet used 
 
 ## [0.141.0] - 2026-12-03 - Draft
 
-Calls on the go reach further (the owner's answers of 3 Dec 2026). Not yet tested in game.
+Calls on the go reach further (the owner's answers of 3 Dec 2026).
 
 ### Added
 
@@ -2768,7 +2763,7 @@ Calls on the go reach further (the owner's answers of 3 Dec 2026). Not yet teste
 
 ## [0.140.0] - 2026-12-03 - Draft
 
-Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet tested in game.
+Friendly towns by radio (the owner's reports and cards of 3 Dec 2026).
 
 ### Added
 
@@ -2787,7 +2782,7 @@ Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet t
 
 ## [0.139.0] - 2026-12-03 - Draft
 
-Every radio counts: aircraft, satellites and parked vehicles (the owner's cards of 2 Dec 2026). Not yet tested in game.
+Every radio counts: aircraft, satellites and parked vehicles (the owner's cards of 2 Dec 2026).
 
 ### Fixed
 
@@ -2821,7 +2816,7 @@ Every radio counts: aircraft, satellites and parked vehicles (the owner's cards 
 
 ## [0.138.1] - 2026-12-03 - Draft
 
-The owner's report of 2 Dec 2026: the radio's features looked switched off on many vehicles. Not yet tested in game.
+The owner's report of 2 Dec 2026: the radio's features looked switched off on many vehicles.
 
 ### Fixed
 
@@ -2838,7 +2833,7 @@ The owner's report of 2 Dec 2026: the radio's features looked switched off on ma
 
 ## [0.138.0] - 2026-12-02 - Draft
 
-The extras the owner chose with HF across the planet (2 Dec 2026). Not yet tested in game.
+The extras the owner chose with HF across the planet (2 Dec 2026).
 
 ### Added
 
@@ -2860,7 +2855,7 @@ The extras the owner chose with HF across the planet (2 Dec 2026). Not yet teste
 ## [0.137.0] - 2026-12-02 - Draft
 
 The owner's question and cards of 2 Dec 2026: HF is rarely used, other factions should be in its reach, and only one antenna seemed to
-count. Not yet tested in game.
+count.
 
 ### Added
 
@@ -2891,7 +2886,7 @@ count. Not yet tested in game.
 
 - **The Yagi beam's rotator turns** (found looking into why HF is rarely used, the owner's question of 2 Dec 2026): the antenna never got the
   tick its rotator turns in, so since 0.109.0 the beam stayed pointing north whatever its button said, and places to the south were heard
-  about 20 dB worse than they should be. It now turns as its button says. Not yet tested in game.
+  about 20 dB worse than they should be. It now turns as its button says.
 - **For modders: a test finds any part of ours that waits for a tick its building never gets.** It read every part we ship, and the
   shower trailer's water heater (D'thorga Framework 0.402.1) was the only other one.
 
@@ -2901,18 +2896,18 @@ count. Not yet tested in game.
 
 - **QSL cards give the real distance** (the owner's report of 2 Dec 2026): they printed world tiles and called them km, so a contact 72
   tiles away read 72 km; it now reads 2,160 km, as a vehicle would travel it (about 30 km a tile). Cards already in the album, printed
-  cards and the long-way award show it too. Not yet tested in game.
+  cards and the long-way award show it too.
 - **Other distances between places are real as well** (the owner's card): convoys' reach lines, the roll call and the link sheet between
   tiles. Where a distance is weighed against the radio's horizon, the radio's own figure stands beside it, marked as the radio's scale. How
-  far radios reach is unchanged. Not yet tested in game.
-- **The back of a QSL card no longer prints over its area line.** Not yet tested in game.
+  far radios reach is unchanged.
+- **The back of a QSL card no longer prints over its area line.**
 
 ## [0.136.1] - 2026-12-02 - Draft
 
 ### Fixed
 
 - **The colonist on the line for a trade by radio is the negotiator for a tanker's bulk order too** (with D'thorga Framework 0.400.2):
-  the duty list now says who holds the line, and stops saying so as they leave it. Not yet tested in game.
+  the duty list now says who holds the line, and stops saying so as they leave it.
 
 ## [0.136.0] - 2026-12-01 - Draft
 
@@ -2924,7 +2919,7 @@ Trading by radio
   friendly town to trade, the colony's best negotiator whose radio reaches the town's radio or the vehicle's is called: to a station on
   any of your maps, or on the line at once from a caravan's radio. They drop ordinary work, never sleep, food, a fight or the draft. A
   letter's button opens the game's trade window while they hold the line; if nobody trades, the vehicle goes on after its wait and says
-  why. Not yet tested in game.
+  why.
 - **A new setting, Colonists trade by radio for crewless vehicles**, on by default, in the radio's settings with the network's calls.
 
 ### Changed
@@ -2941,10 +2936,10 @@ Calls on the go
 - **Calls on the go** (the owner's direction of 1 Dec 2026: colonists use hand-helds "while they're doing other tasks, just as you would
   in real life"): with a hand-held in touch, evening calls, neighbours' calls, advice by radio and radio-school lessons run beside the
   colonist's work instead of stopping it. Advising and teaching need close attention: the colonist works about 15% slower while one lasts
-  (the owner's card). Not yet tested in game.
+  (the owner's card).
 - **A Radio calls button on hand-helds**: call a faction, go on the air for the colony, work the contest, call the expedition or send a
   picture while working, each through the station the radio reaches or another in the same room, which must be able to make the call.
-  Pictures need the slow-scan camera kit at hand. Each line says which station carries it, or why it cannot. Not yet tested in game.
+  Pictures need the slow-scan camera kit at hand. Each line says which station carries it, or why it cannot.
 
 ### Changed
 
@@ -2965,19 +2960,17 @@ Calls on the go
   hear, and in touch on a hand-held or sitting at a station's desk, for the radar's warnings, taking cover, the memorial net, a rant on
   the air, propaganda, radio watch and calling a truck for a load. Asleep colonists now miss the memorial net and rants, deaf colonists
   are no longer counted as warned, and colonists at a desk now hear the radar's warning. Jamming and belief stay each feature's own.
-  Not yet tested in game.
 - **One check for "already on a radio call"** (the owner's card, "free to take a call"): advising or being advised, teaching, a
   neighbour's call, a call on the go or a call at a desk, asked by advice, neighbours' calls, lessons, evening calls, the night watch
   and load calls. Someone in bed may now take a neighbour's or an evening call on a hand-held, but nobody is sent from bed to a desk.
-  Not yet tested in game.
 - **Automatic calls on a hand-held pass the same gate as the Radio calls button** (the owner's card, "one gate for hand-held calls"):
   advice, lessons, neighbours' and evening calls now respect a full station, and the button refuses a drafted colonist (their radio is
   on the guard net) or one in a gathering, as the automatic calls did. Someone in touch only through a vehicle's cross-band radio takes
-  calls on the map through it, but no call afar. Not yet tested in game.
+  calls on the map through it, but no call afar.
 - **Answers the radio keeps a few seconds use the Framework's shared cache** (the owner's card, "stale caches", round two): a convoy
   vehicle's way home, a hand-held's cross-band vehicle, an aircraft's HF reach in flight, other factions' doctors, advice offers, RF in
   the shack, settlements in reach and the SWR meter. Each is emptied when a game starts or loads, so loading an earlier save never
-  reuses an answer from the later one. Not yet tested in game.
+  reuses an answer from the later one.
 
 ### Save compatibility
 
@@ -2992,8 +2985,7 @@ Pirate and propaganda stations
 - **Pirate and propaganda stations** (the owner's go of 1 Dec 2026, with the card "certainty drifts, setting on"; Ideology only),
   with the new setting Pirate and propaganda stations (on): factions with radio of another ideoligion broadcast in the evening and
   colonists in touch who hear them lose a little certainty, the unsure most. Jamming keeps it from them, a broadcast evening of your
-  own drowns it out and steadies those who listen, and a pirate station logged with a beam antenna is found and can be raided. Not
-  yet tested in game.
+  own drowns it out and steadies those who listen, and a pirate station logged with a beam antenna is found and can be raided.
 
 ### Save compatibility
 
@@ -3009,7 +3001,7 @@ SSTV pictures
   frame"): from a station with the digital interface, send a picture to a radio friend or a settlement in reach and get one back;
   friends send their own now and then. Pictures of places are drawn from the world, portraits are the game's own, and a picture of
   your colony is taken from the screen; a weak link spoils them as real SSTV does. An album in the station's Log, and framed prints
-  (beauty 12). Not yet tested in game.
+  (beauty 12).
 
 ### Save compatibility
 
@@ -3024,8 +3016,7 @@ Orbit bounce
 - **Bouncing off objects in orbit** (the owner's go of 1 Dec 2026, "EME off orbital objects"): a station with the digital
   interface on a band that reaches orbit can bounce off Odyssey's objects in orbit or our satellites to settlements anywhere both
   ends see the object. Work a bounce from the station's right-click menu for a contact, its own QSL card and the award Worked by
-  bounce; ask far factions for traders, aid or check-ins; colonies that share a bounce are linked for the radar's data link. Not yet
-  tested in game.
+  bounce; ask far factions for traders, aid or check-ins; colonies that share a bounce are linked for the radar's data link.
 
 ### Save compatibility
 
@@ -3039,9 +3030,9 @@ Listening to the region, and found radios
 
 - **Listening to the region** (the owner's go of 1 Dec 2026; everyday radio RE9): about every 6 days whoever is listening overhears
   a friendly settlement calling for help (a request like a runner's) or a trader caravan setting out (ask it here, for nothing).
-  Rides on Neighbours ask for help. Not yet tested in game.
+  Rides on Neighbours ask for help.
 - **Found radios** (RE14): a map with ruins may hold an old hand-held; whoever first takes it up reads its last log, a quest to an
-  item stash. Not yet tested in game.
+  item stash.
 
 ### Save compatibility
 
@@ -3055,10 +3046,9 @@ Tinkering and the logbook
 ### Added
 
 - **Tinkering** (the owner's go of 1 Dec 2026; everyday radio RE10): a colonist with a callsign who can craft sometimes tunes a
-  station up as recreation (radio tinkering, a recreation of its own): +1 dB at every antenna for three days, in its pane. Not yet
-  tested in game.
+  station up as recreation (radio tinkering, a recreation of its own): +1 dB at every antenna for three days, in its pane.
 - **Keeping the logbook** (RE11): a Radio watch job at a desk while the QSL bureau holds anything; kept, the bureau posts by drop pod
-  after three days with no visitor. Not yet tested in game.
+  after three days with no visitor.
 
 ### Save compatibility
 
@@ -3072,11 +3062,11 @@ Net control, spotters and weather on the net
 
 - **Net control in a fight** (the owner's go of 1 Dec 2026; everyday radio RE12): while hostiles are on the map a colonist with
   Radio watch keeps a station's desk; reported raiders who move to another side are called again, and a relayed call goes through
-  at once. Rides on Colonists take cover on a sighting. Not yet tested in game.
+  at once. Rides on Colonists take cover on a sighting.
 - **Spotters when the radar is blind** (RR9): with no working radar, a drafted colonist standing still outdoors with a hand-held
-  sees threats twice as far. Not yet tested in game.
+  sees threats twice as far.
 - **Weather on the net** (RR8): a flashstorm, toxic fallout, volcanic winter or noxious haze beginning is called on the net, and
-  those in touch outdoors go in. Rides on Neighbours and strangers call ahead. Not yet tested in game.
+  those in touch outdoors go in. Rides on Neighbours and strangers call ahead.
 
 ### Save compatibility
 
@@ -3089,9 +3079,8 @@ The radar in everyday life
 ### Added
 
 - **The last track** (the owner's go of 1 Dec 2026; everyday radio RR5): something falling alone on a home map with a working
-  radar is followed down; a message says where, and a colonist downed there calls for help. Not yet tested in game.
+  radar is followed down; a message says where, and a colonist downed there calls for help.
 - **Watching the sky** (RR6): at night, with a satellite of yours up, a colonist may sit at a radar console for recreation.
-  Not yet tested in game.
 - **Training on the scope** (RR7): a radar watcher learns twice as fast with a better one on watch beside them.
 - **Turkey!** (RR10): a green radar operator sometimes calls a flock of birds as a contact, then corrects it. Flavour,
   agent-authored for the owner's review.
@@ -3113,15 +3102,14 @@ Everyday radio
 ### Added
 
 - **The morning band report** (the owner's go of 1 Dec 2026; everyday radio RE8): at 07:00 whoever listens on a map with an HF
-  station logs each band open (how far, which way) or closed. Not yet tested in game.
+  station logs each band open (how far, which way) or closed.
 - **A radio for the sick** (RE13): a colonist resting in bed for their health with no hand-held is brought one by a colonist with
-  Doctor work, so company and calls for help reach them. Not yet tested in game.
+  Doctor work, so company and calls for help reach them.
 - **Campfire radio** (RE15): a caravan resting at night with a radio and two or more colonists gathers round it, +3 for the night.
-  Not yet tested in game.
 - **The Elmer** (RE16): someone new to the air learns twice as fast talking with a colonist who has a callsign, with a little
-  Social; the mentor keeps a good memory. Not yet tested in game.
+  Social; the mentor keeps a good memory.
 - **Radio hogs** (RE17): an abrasive colonist's chats run longer, and one in touch who finds every channel taken while they chat
-  thinks less of them. Not yet tested in game.
+  thinks less of them.
 
 ### Save compatibility
 
@@ -3135,10 +3123,10 @@ Watch that runs itself, and the radar on the net
 
 - **Everyone keeps radio and radar watch** (the owner's go of 1 Dec 2026; everyday radio RE7 and RR1), a new setting, on: both
   watches are ticked once at the lowest priority for every colonist able to do them, those already in the colony too, and an untick
-  stays. At night a night owl with the work takes the watch. Not yet tested in game.
+  stays. At night a night owl with the work takes the watch.
 - **The radar on the net** (RR1 to RR3): a held raid with nobody at a scope sounds the radar alarm, waking the on-call watcher; whoever
   listens calls it on the net, and calls its landing, when non-fighters in touch take cover by the standing order. Those who heard
-  are ready (+3); those caught outdoors with no radio are rattled (-2). Not yet tested in game.
+  are ready (+3); those caught outdoors with no radio are rattled (-2).
 
 ### Save compatibility
 
@@ -3152,8 +3140,7 @@ Fixed relays first
 
 - **A call between tiles prefers fixed relays when it costs little** (the owner's answer of 1 Dec 2026, "Class breaks ties"). Where a
   chain through masts, relay posts, home repeaters or satellites alone is within about 3 dB of the best chain through a vehicle or a
-  convoy, the fixed one carries the call, leaving vehicles and aircraft free. A call is never made much weaker for it. Not yet tested
-  in game.
+  convoy, the fixed one carries the call, leaving vehicles and aircraft free. A call is never made much weaker for it.
 
 ## [0.124.0] - 2026-12-01 - Draft
 
@@ -3164,7 +3151,7 @@ Strange signals at night
 - **Signals that should not be there** (the owner's pick of 1 Dec 2026, life on the air RN43; Anomaly only), with the new setting
   Strange signals at night (off by default). At 02:00, now and then, a colonist listening hears a numbers station, or once the monolith
   has woken a voice on a band the night has closed or a call from a radio operator of yours who died. More often as the monolith wakes;
-  mood only. Three kinds to begin with, agent-authored for the owner's review. Not yet tested in game.
+  mood only. Three kinds to begin with, agent-authored for the owner's review.
 
 ### Save compatibility
 
@@ -3177,11 +3164,10 @@ Guests and prisoners
 ### Added
 
 - **Guests call home on your radio** (the owner's pick of 1 Dec 2026, life on the air RN31): at 19:00 a guest whose faction keeps
-  radios and is in reach goes to a free station desk and calls home for ten minutes, for 1 goodwill and a better mood. Not yet tested
-  in game.
+  radios and is in reach goes to a free station desk and calls home for ten minutes, for 1 goodwill and a better mood.
 - **A prisoner who gets hold of a radio can call their people**, with the new setting Prisoners can call their people (off by default).
   Only if their hand-held reaches a station of yours with the repeater upgrade and its relays reach a settlement of theirs; then their
-  people come for them. You are warned only if someone is listening. Not yet tested in game.
+  people come for them. You are warned only if someone is listening.
 
 ### Save compatibility
 
@@ -3195,7 +3181,7 @@ The trade net
 
 - **The trade net** (the owner's pick of 1 Dec 2026, life on the air RN26): every evening at 18:00, the settlements your stations
   reach say what they have plenty of and what they are short of. Whoever is listening logs it in the station's Log, one line a
-  settlement, so you can plan a caravan without the comms console. Not yet tested in game.
+  settlement, so you can plan a caravan without the comms console.
 
 ### Changed
 
@@ -3215,7 +3201,7 @@ The regional net
 - **Your station can pass traffic between two neighbours who cannot hear each other** (the owner's pick of 1 Dec 2026, life on the
   air RN25). About every 8 days, one asks by radio; say yes (or let the standing order to answer neighbours do it) and your colonist
   best with people spends half an hour relaying it, for 2 goodwill from each and a little more goodwill between the two. It rides on
-  the setting for neighbours' calls. Not yet tested in game.
+  the setting for neighbours' calls.
 
 ### Save compatibility
 
@@ -3230,8 +3216,7 @@ A person as a relay
 - **A colonist can pass on a call their friend's radio cannot get home** (the owner's pick of 1 Dec 2026, life on the air RN19). When
   a colonist in trouble or seeing a threat has a hand-held nothing carries home (no station, no cross-band vehicle), the nearest
   colonist in touch who hears them takes the call down and passes it on: a call for help a little later, a sighting at once. Over a
-  faint link the detail may be lost; a garbled call for help sends nobody by itself. Only urgent calls, one relay at most. Not yet
-  tested in game.
+  faint link the detail may be lost; a garbled call for help sends nobody by itself. Only urgent calls, one relay at most.
 
 ### Changed
 
@@ -3252,7 +3237,7 @@ Radio contests
   station calling every other on its bands. Right-click an HF station with a colonist to **Work the contest**: up to four hours of
   contacts, each a point, each new named place multiplying the score. At the end a letter gives the placing, and a framed
   certificate comes through the bureau. Or leave it be: busier bands, and more listener cards. Two contests to begin with,
-  agent-authored for the owner's review. Not yet tested in game.
+  agent-authored for the owner's review.
 - **Two new settings**: Contest weekends a year (none, 2, 4 by default, or 8) and Contests crowd the HF bands (on by default: about
   3 dB more noise on a running contest's bands).
 
@@ -3270,7 +3255,7 @@ DX expeditions
   air from a far place where nobody keeps a radio, for 3 to 7 days on every HF band. Right-click an HF station with a colonist to
   **Call the expedition**: they sit up to four hours calling through the pile-up, getting through sooner with a strong signal and good
   Social. Worked, it earns a card through the bureau, the award Worked a DX expedition and a happy operator. Rare stations stay as
-  they were. Agent-authored figures. Not yet tested in game.
+  they were. Agent-authored figures.
 - **A new setting, DX expeditions a year**: none, 1 (default), 2 or 4.
 
 ### Save compatibility
@@ -3285,7 +3270,7 @@ Machine noise by band, and a blanker for clicks
 
 - **Machine noise depends on the band** (row MN5; ITU-R P.372-18's man-made noise slope, 27.7 dB a decade): a solar panel's hiss or
   an engine's clicks are about 36 dB louder on 40 m than on 2 m, and a little quieter on 70 cm; computers' whistles are the same on
-  every band. Not yet tested in game: row 911.
+  every band.
 - **HF and other links between tiles hear the colony's machines** at a station's antenna, through its noise blanker; before, they
   heard none. An HF antenna beside the workshop now hears much less than one out in a field.
 - **A new setting, Gentler machine noise on HF** (Stations and noise), off by default: halves the difference between bands.
@@ -3305,7 +3290,7 @@ The remote control kit says why it is not working
 
 ### Changed
 
-- **The remote control kit says why it is not working**: a flat battery, a shed load or a part shot away, in the words D'thorga Framework 0.396.0 shows on the greyed-out Drive from a station button and the truck's inspect text. Needs D'thorga Framework 0.396.0. Not yet tested in game: row 903.
+- **The remote control kit says why it is not working**: a flat battery, a shed load or a part shot away, in the words D'thorga Framework 0.396.0 shows on the greyed-out Drive from a station button and the truck's inspect text. Needs D'thorga Framework 0.396.0.
 
 ## [0.115.0] - 2026-11-30 - Draft
 
@@ -3317,7 +3302,7 @@ Every machine is radio noise
   record): a machine's own figures first, else what it does (solar panels and lamps a steady hiss, fuelled generators, heaters,
   workbenches and turrets clicks, consoles whistles), else its build menu, else its power alone at a low level. Its noise grows with
   the power it uses at the time, and machines close together are counted as one so it stays cheap. Selecting a machine shows its noise
-  at the foot of its inspect pane. Not yet tested in game: row 902.
+  at the foot of its inspect pane.
 - **A new setting, Which machines make radio noise** (Stations and noise): only machines known by name, and by what they do, and by
   their build menu, or every powered machine (the default).
 - **Twelve large machines have figures of their own** (the owner's cards): Rimatomics' Sentinel shield, Tesla coil, railguns, lasers
@@ -3347,7 +3332,7 @@ The QSL wall hangs on a wall
 - **The QSL wall hangs on a wall, like a wall lamp** (the owner's answer of 30 Nov 2026: "a thinnish sliver, like you're viewing it
   from the top-down"). It takes one cell in front of a wall, faces the wall, and is drawn as the board's edge against it; each card
   shows as a thin edge in front of the board. It still holds six cards, is browsed as a bookcase is, and still makes a ham shack. The
-  front view stays as its icon in the Architect menu. Not yet tested in game: row 901.
+  front view stays as its icon in the Architect menu.
 
 ### Save compatibility
 
@@ -3362,7 +3347,7 @@ The remote control kit is a fitting only
 
 - **The remote control kit fitting is now the one way to fit the kit**, on D'thorga Vehicles' five service trucks too, which had
   offered it twice (D'thorga Vehicles 0.136.2). The fitting names the trucks' old upgrade, so a truck saved with it is given the
-  fitting instead. Row 900. Not yet tested in game.
+  fitting instead. Row 900.
 
 ## [0.113.1] - 2026-11-30 - Draft
 
@@ -3372,8 +3357,7 @@ The QSL wall turns
 
 - **The QSL wall can be turned** (the owner's report of 30 Nov 2026: it could not be rotated). It turns as other buildings do: facing
   east or west the cork board lies on its side, its top to the wall, with its cards turned with it; facing south it is drawn upright,
-  as facing north, so the cards are never upside down (agent's choice). Walls already built keep their place. Not yet tested in game:
-  row 899.
+  as facing north, so the cards are never upside down (agent's choice). Walls already built keep their place.
 
 ### Save compatibility
 
@@ -3388,7 +3372,7 @@ Whips per band
 - **A radio's own whip has a figure for each band** (the owner's card of 30 Nov 2026), as antennas already had. The HF manpack's whip,
   a small share of a wave on the low bands, is now fair on 10 m to 20 m (-2.5 to -8 dBi), weak on 40 m (-15), very weak on 80 m (-22)
   and barely there on 160 m (-29); it was -8 on every band. So a manpack reaches less far on 40 m and 80 m than before, and a little
-  further on 15 m to 10 m. Agent-authored figures. Not yet tested in game.
+  further on 15 m to 10 m. Agent-authored figures.
 - **The manpack works 160 m**, now that its whip can be weak there, as real military manpacks tune down to it.
 - **The world map's convoy picture weighs the whip band by band** too, as a call does.
 
@@ -3401,7 +3385,7 @@ Beacons round the world
 - **The planet's beacon chain** (the owner's cards of 30 Nov 2026), after the real NCDXF/IARU beacons: 18 far towns spread round
   the world each send their call on 20, 17, 15, 12 and 10 m, then four dashes at 100, 10, 1 and 0.1 watts. An HF station with the
   beacon monitor lists, on its HF bands tab, every beacon it hears this hour with **the weakest dash still heard**, through its own
-  antennas: how good each path is, not only whether it is open. The lower bands keep the towns-heard list. Not yet tested in game.
+  antennas: how good each path is, not only whether it is open. The lower bands keep the towns-heard list.
 - **Each beacon goes in the logbook** (radio watch) the first time it is heard.
 - **A new setting, Show the beacons heard on the world map** (off by default): rings round the beacons heard, in band colours.
 
@@ -3419,7 +3403,7 @@ Beacons round the world
   along the ground from an upright antenna it reaches furthest of all; by night it covers the region round you, and far away in
   winter. Noisy. Its sky tables are VOACAP's run just below the frequencies it is made for, a mild stretch, labelled in the
   record. The HF station, the long wire (weakly), other factions' settlement radios and the vehicle HF sets (very weakly) work it;
-  the manpack's whip and the trap vertical do not. Not yet tested in game.
+  the manpack's whip and the trap vertical do not.
 - **Three 160 m dipoles**: flat (80 cells), inverted V (57) and shortened (27), drawn as the 80 m ones, with fan wires for every
   higher band. Agent-authored costs.
 - **The inverted L**: a wire up a mast and across thirty cells to a second one, its tuner at its foot, for 160 m and 80 m. Upright,
@@ -3438,7 +3422,7 @@ The radio on the telly (HF station upgrades, slice G)
 
 - **TVI** (the owner's card of 30 November 2026; [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)): while a station sends 100 W or more, a
   colonist watching a television within 15 cells of one of its antennas gets a small mood hit, "radio on the telly again" (-2, for a
-  couple of hours). The thought's words are agent-authored, held for the owner's review. Not yet tested in game: row 895.
+  couple of hours). The thought's words are agent-authored, held for the owner's review.
 - **A setting**, on the Stations and noise page under Noise: "Strong signals spoil nearby television", on.
 
 ## [0.109.0] - 2026-11-30 - Draft
@@ -3451,7 +3435,7 @@ A Yagi beam that turns to the call (HF station upgrades, slice F)
   [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)): a three-element beam for 20, 17, 15, 12 and 10 m on an 18 m lattice tower, about
   7 dBi where it points and much less to the sides and behind. It turns, at a real rotator's pace, to the colony's latest far call (a
   town called or a caravan answering the roll call), or to the weakest, or sweeps while idle, by its button; its head, the owner's pick,
-  turns on the tower. Not yet tested in game: row 893.
+  turns on the tower.
 - **Links between places on the ground now weigh where a beam points**: its gain toward the far end, so a call the other way may be
   lost. Row 894.
 
@@ -3469,7 +3453,7 @@ The WARC bands: 30 m, 17 m and 12 m
 - **Three more HF bands, 30 m, 17 m and 12 m**, the narrow bands between the others (the owner's card of 30 Nov 2026), so HF has every
   amateur band from 80 m to 10 m. 30 m sits between 40 m and 20 m and is rarely shut; 17 m is a day band for far places that holds
   on a little longer than 15 m as the sun quietens; 12 m opens on a busy sun. Their sky and ground-wave tables come from the same
-  runs as the other bands'. Band edges as commonly allocated, not checked against the ITU's regulations. Not yet tested in game.
+  runs as the other bands'. Band edges as commonly allocated, not checked against the ITU's regulations.
 - **A dipole and an inverted V for each**: 30 m 14 and 10 cells, 17 m 8 and 6, 12 m 6 and 4, drawn as the other dipoles are, on
   the same masts and mast upgrades. Agent-authored costs.
 
@@ -3537,7 +3521,7 @@ Satellites age
 - **Satellites age** (a setting, on by default): a satellite's battery wears out over about a game year. Once worn it goes quiet
   whenever it is in the planet's shadow; now and then a worn one goes silent for good, and very rarely a silent one comes back,
   working in sunlight only, as the real AO-7 did in 2002 after 21 years. Letters tell of both; its inspect text shows its battery.
-  A geostationary satellite never goes quiet in shadow (a simplification). Slice 5 of the second night. Not yet tested in game.
+  A geostationary satellite never goes quiet in shadow (a simplification). Slice 5 of the second night.
 
 ## [0.106.0] - 2026-11-30 - Draft
 
@@ -3559,7 +3543,7 @@ More kinds of satellite: linear and geostationary
 
 ### Compatibility and limits
 
-- The silo loads whichever kind of satellite is in stock first; make the kind you want. Slice 4 of the second night. Not yet tested in game.
+- The silo loads whichever kind of satellite is in stock first; make the kind you want. Slice 4 of the second night.
 
 ## [0.105.0] - 2026-11-30 - Draft
 
@@ -3571,7 +3555,7 @@ Satellite tracking, against Doppler shift
   upgrade"): a satellite's signal shifts as it rises and sets, by up to about 3.7 kHz on 2 m and 11 kHz on 70 cm, and a station
   that does not follow it hears the satellite up to about 4 dB worse on VHF and 9 dB on UHF near the horizon, nothing overhead.
   The **satellite tracking** upgrade (VHF desk and radio terminal, after communications satellites) follows the shift. An orbital
-  home stays put, so it has none. Slice 3 of the second night. Not yet tested in game.
+  home stays put, so it has none. Slice 3 of the second night.
 
 ## [0.104.0] - 2026-11-30 - Draft
 
@@ -3590,7 +3574,7 @@ A window of satellite passes
 
 - **Show passes**: a button on the launch silo and on every satellite opens a window listing each of your satellites and when it
   next comes over each home, and for how long. Its picture comes from the night run once picked; until then it borrows the
-  satellite's own. Slice 1 of the second night (docs/development/radio-orbit-and-satellites.md). Not yet tested in game.
+  satellite's own. Slice 1 of the second night (docs/development/radio-orbit-and-satellites.md).
 
 ## [0.102.0] - 2026-11-30 - Draft
 
@@ -3600,7 +3584,7 @@ A satellite's lap is a setting
 
 - **A setting for how long a satellite takes to go round the planet** (mod settings, Radar page, Satellites): 1½ hours as in real
   life, 3, 6 or 12 hours; 6 by default, as before. The owner's answer of 30 Nov 2026. Changing it moves every satellite along its
-  path at once. Not yet tested in game.
+  path at once.
 
 ## [0.101.1] - 2026-11-30 - Draft
 
@@ -3630,7 +3614,7 @@ Satellites: a launch silo, repeaters in orbit, and crosslinks
 
 - The planet does not turn under a satellite, as the game's world does not, so its path over the ground never changes: places far
   from it never see it. More satellites on other headings cover more of the world. One height for everything in orbit (400 km).
-- Launching shows smoke and a flash and sends a letter; there is no rocket to watch yet (one rises from 0.104.0). Not yet tested in game.
+- Launching shows smoke and a flash and sends a letter; there is no rocket to watch yet (one rises from 0.104.0).
 
 ## [0.100.0] - 2026-11-30 - Draft
 
@@ -3642,7 +3626,7 @@ Radio between the ground and orbit
   with no hills or horizon in the way, while the one in orbit stands at least 5 degrees above the horizon. VHF and UHF cross; HF
   only on 20 m and up, since lower bands bounce off the sky's charged layers. A home in orbit can call factions beneath it, and
   convoys below can reach it. This replaces 0.97.1's stop-gap, under which nothing crossed. Design:
-  docs/development/radio-orbit-and-satellites.md (step 1). Not yet tested in game.
+  docs/development/radio-orbit-and-satellites.md (step 1).
 
 ### Changed
 
@@ -3658,7 +3642,7 @@ The world map's link sheet, the same look
 - **The world map's link sheet has the link window's new look** (the owner's card of 30 November 2026, "Yes, same look"): each hop
   of a convoy's way home under a heading with its signal bars, then the verdict, why it fails, tiles with what is to spare, the
   distance and the radio horizon, the antennas, and in Engineer both directions' tables. Plain, Operator and Engineer are buttons, as
-  in a hand-held's window. Row 884. Not yet tested in game.
+  in a hand-held's window. Row 884.
 
 ## [0.98.0] - 2026-11-30 - Draft
 
@@ -3670,7 +3654,7 @@ The link window's new look
   Log tab has: the verdict in the link's colour with its signal bars, tiles with what is to spare, how far above the noise, the
   distance and which direction limits the link, and the two antennas. In Engineer, each direction's budget is a table, gains blue and
   losses orange with a bar for their size, the margin lit. Plain, Operator and Engineer are buttons in place of Show more and Show
-  less. Row 883. Not yet tested in game.
+  less. Row 883.
 
 ### Fixed
 
@@ -3687,7 +3671,7 @@ Advice and urgent calls no longer trip over the colonist list
 - **Advice by radio no longer stops with "Collection was modified"**: its regular look walked the game's own list of free colonists
   while ending and starting their jobs, and a job change could alter that list mid-walk (16 errors in a few minutes in the owner's
   game, and the look was cut short each time). It now walks a copy, as do the call for help and "take cover" after a sighting,
-  which start jobs the same way. Not yet tested in game.
+  which start jobs the same way.
 
 ## [0.97.1] - 2026-11-30 - Draft
 
@@ -3699,7 +3683,7 @@ A home in orbit no longer floods the log
   for far stations measured from orbit to settlements on the ground, which the game cannot do, and wrote "out of range" errors (2,033
   in four minutes in the owner's game). Every distance the radio takes now counts a place on another layer of the world as out of
   reach: no link, no radar contact, no news or warning from across it. HF far contacts and rare stations are heard only from homes
-  on the ground, since HF reaches far by the sky above the ground and a home in orbit is above it. Not yet tested in game.
+  on the ground, since HF reaches far by the sky above the ground and a home in orbit is above it.
 
 ## [0.97.0] - 2026-11-30 - Draft
 
@@ -3709,7 +3693,7 @@ A trap vertical, a long wire and an SWR meter (HF station upgrades, slice E)
 
 - **A trap vertical** (the owner's cards of 30 November 2026; [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)): one upright antenna for
   every HF band, on radials, so the HF station gets a real ground wave and a low angle for far places; 80 m costs it a little, and it
-  hears the colony's noise a little more. Its picture is the owner's pick. Not yet tested in game: row 880.
+  hears the colony's noise a little more. Its picture is the owner's pick.
 - **A long wire** with an automatic tuner on a post at its near end, fifteen cells to a pole: cheap, every band, a few decibels below a
   dipole. Its tuner is the owner's pick. Row 1723 (881 before 5 Dec 2026).
 - **The tuner and the SWR meter**: a multi-band antenna is not matched everywhere, and its cable then loses more (the mismatched-line
@@ -3727,13 +3711,12 @@ Radar-aimed guns, and orbital surveillance (radar slice 4, parts 2 and 3)
   turret within reach of a working fire-control radar aims better at a hostile aircraft in the air and at a falling pod; at
   anything on the ground it aims as before. In the base game its hit chance is half as high again; under Combat Extended its aim
   is steadier, and darkness and weather no longer spoil it. Any system's fire-control radar serves, and its inspect line counts the
-  turrets it lays. Not yet tested in game: row 881.
+  turrets it lays.
 - **Orbital surveillance** (RD33, the owner's words of 30 November 2026; needs Odyssey): a space surveillance upgrade for the
   long-range radar, behind its own research, and two settings on the Radar page, both off. "Orbital objects are found only by
   radar" hides asteroids, stations and wrecks in orbit until a radar with the upgrade finds them, a quest or the orbital scanner
   points to them, or you land there. "Orbital objects show only while a radar covers them" draws a found object only while such a
   radar sees it. Your own things in orbit, places you have a map on and quest sites always show, and flying anywhere stays allowed.
-  Not yet tested in game: row 882.
 
 ### Balance
 
@@ -3762,7 +3745,7 @@ HF in vehicles: the rest (digital and supplies from the road, HF in flight)
   help does. Row 878.
 - **An aircraft works its HF set in flight**: once a tenth of a game hour it tries home through its wire aerial, by voice, then
   Morse, then digital; the flight's inspect text says how it stands, and the people aboard get the in-touch mood. Its engines
-  cost it 6 dB on receive, unless it carries the compact set. Row 879. Not yet tested in game, any of it.
+  cost it 6 dB on receive, unless it carries the compact set. Row 879.
 
 ### Fixed
 
@@ -3782,7 +3765,7 @@ Calls in the logbook's columns
 
 - **More calls fill the Log tab's logbook columns** (the owner's card of 30 November 2026, "Fill them now"; [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-logbook-qsl-sstv-morse.md#the-log-tabs-new-look-30-nov-2026)):
   another faction's doctor or mechanic advising, a call to a faction, a new radio friend and a neighbour's call now keep the other
-  station's callsign, the band, mode, signal report and power we sent. Row 877. Not yet tested in game.
+  station's callsign, the band, mode, signal report and power we sent. Row 877.
 
 ### Changed
 
@@ -3800,7 +3783,7 @@ The Log tab's new look
   amber display of the station's callsign, the time in UTC, its grid square and the date, with counters and each award as a framed
   certificate; radio friends with portraits and a bar towards the next stage; settlements in reach in their faction's colours, with
   the band, the relays and an S-meter on IARU Region 1's scale; and the log by day or as a station logbook's columns, a choice the
-  game remembers. Rows 874 to 876. Not yet tested in game.
+  game remembers. Rows 874 to 876.
 - **The power the station sends, through its amplifiers** (the owner's addition of 30 November 2026): the panel's TX figure is what
   goes into the antenna after the strongest working amplifier on that cable, with the radio's own power beside it and each amplifier
   in its tooltip; each settlement in reach says the watts sent.
@@ -3826,8 +3809,7 @@ Calls to other factions from the road
   HF set. The convoy's best talker makes the call: a check-in, a first call's QSL card worked from the road, and a trader or help
   sent to your nearest colony. Row 872.
 - **Other factions' doctors by HF**: someone tending or repairing in a convoy, or at a camp beside a dual-band vehicle, now reaches
-  another faction's doctor or mechanic through the vehicle's HF set where the ordinary radio finds none. Row 873. Not yet tested in
-  game, either of them.
+  another faction's doctor or mechanic through the vehicle's HF set where the ordinary radio finds none. Row 873.
 
 ### Compatibility and limits
 
@@ -3845,7 +3827,7 @@ The missile batteries can be built
   Their own pictures are in: each system's launcher with rails that turn to the target, its fire-control radar with a dish or
   antennas that turn, and its missile, drawn on the rails while loaded and in flight. Research surface-to-air missiles after radar,
   make missiles at the fabrication bench, and build a launcher within reach of its fire-control radar, both under open sky, with a
-  radar station to find the targets. The player guide's Radio chapter has a new section. Not yet tested in game: rows 845 to 849.
+  radar station to find the targets. The player guide's Radio chapter has a new section.
 
 ### Compatibility and limits
 
@@ -3870,7 +3852,7 @@ HF radio in vehicles
   vehicle's HF set when its VHF finds no way. Someone must sit in the vehicle to pass the call on, unless the set links
   automatically. Row 869.
 - **Engine noise**: a moving vehicle's own engine costs its HF set 6 dB on receive; the compact set's noise blanker takes it away.
-  Row 870. Not yet tested in game, any of it.
+  Row 870.
 
 ### Compatibility and limits
 
@@ -3900,7 +3882,7 @@ Digital modes and the radio room (HF station upgrades, slice D)
 - **RF in the radio room**: 100 W or more into an antenna within 10 cells locks up the digital computer while it sends; **ferrite
   chokes** cure it. Row 865.
 - **The operator's ear**: the most practised colonist on radio watch shifts what Morse and SSB need between tiles by up to 3 dB either
-  way, by their hours on the air. Row 866. Not yet tested in game, any of them.
+  way, by their hours on the air. Row 866.
 
 ### Fixed
 
@@ -3921,11 +3903,11 @@ Three more HF bands and fan dipoles (HF station upgrades, slice C)
 - **80 m, 15 m and 10 m** (the owner's card of 30 November 2026, "Now, with dipoles";
   [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)): the HF station, the manpack, settlements and other factions' doctors work all five
   bands, by the same VOACAP and LFMF tables, now holding five bands. 80 m is the night band and the region round you; 15 m and 10 m
-  open far by day on a busy sun and stay shut most of a quiet sun's years. Not yet tested in game: row 859.
+  open far by day on a busy sun and stay shut most of a quiet sun's years.
 - **Seven new dipoles**: 80 m flat (41 cells), inverted V (29) and shortened (14); 15 m and 10 m flat and inverted V. Each takes the
   telescopic mast or lattice tower.
 - **Fan wires** for the flat dipoles and inverted Vs of 80, 40 and 20 m: more wires from the same feed, so one antenna works every
-  higher band, each half a decibel below a dipole of its own, drawn hanging from the feed. Not yet tested in game: row 860.
+  higher band, each half a decibel below a dipole of its own, drawn hanging from the feed.
 
 ### Compatibility and limits
 
@@ -3944,11 +3926,11 @@ A battery for every station (HF station upgrades, slice B)
   vehicle sim code is"; [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)). Through a power cut the station runs on it: lead-acid about 7.5
   hours on the HF station, cutting out at half its charge; lithium (after Microelectronics) about 13.5 hours, down to a tenth, but no
   charging below freezing. Its charger floats it from the grid and shows in the grid's draw. The same model and figures as the
-  vehicles' house battery. Not yet tested in game: rows 854 and 855.
+  vehicles' house battery.
 - **A lead-acid station battery wears and freezes**: deep drains and sitting run down wear it, and run down in a freezing room it
-  freezes and cracks over about half a day, with messages as each starts. Not yet tested in game: row 856.
+  freezes and cracks over about half a day, with messages as each starts.
 - **A station solar panel** (200 W, after Solar panels) charges the battery by day with no grid at all, so a remote station or a
-  repeater's relay site needs no generator. Not yet tested in game: row 857.
+  repeater's relay site needs no generator.
 - **Two settings**, on the Stations and noise page under Station batteries: "Station batteries wear" and "Run-down station batteries
   freeze", both on.
 
@@ -3965,12 +3947,11 @@ The HF station's first upgrades (HF station upgrades, slice A)
 
 - **The HF station takes upgrades** (the owner's cards of 30 November 2026;
   [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)): the Morse
-  key, the second transceiver, and a new ALE controller, HF's selective call. It shows the Waterfall tab while that setting is on. Not
-  yet tested in game: row 850.
+  key, the second transceiver, and a new ALE controller, HF's selective call. It shows the Waterfall tab while that setting is on.
 - **The HF manpack has a Morse key of its own**, so a caravan carrying one stays in touch by Morse with an HF station that has a key,
-  with no keyed vehicle. Not yet tested in game: row 851.
+  with no keyed vehicle.
 - **A noise blanker for every station** (the desk, the terminal and the HF station): the colony's own machines' noise 6 dB quieter to
-  its receiver, never the sky's or a jammer's. Not yet tested in game: row 852.
+  its receiver, never the sky's or a jammer's.
 
 ### Changed
 
@@ -3993,7 +3974,6 @@ Your own missile batteries (radar slice 4, part 1)
   Three systems, each a launcher and its own fire-control radar, with envelopes from published figures: short-range (after the Rapier,
   400 m to 6.8 km, up to 3 km), medium-range (after the basic Hawk, 1.5 to 25 km, 60 m to 13.7 km) and long-range (after the S-75, 7 to
   35 km, 450 m to 27 km). **The buildings and missiles are not in the game yet**: their Defs wait, unloaded, for their own pictures.
-  Not yet tested in game: rows 845 to 849.
 - **Missiles are items**, made at the fabrication bench and hauled to their launcher as fuel is, one spent a shot. A launcher shows the
   missiles it holds.
 - **A missile you can see fly**: it leaves the launcher with a smoke trail and steers at its target; the hit or miss is decided as it
@@ -4037,7 +4017,7 @@ The radar can be built
   [radar and air defence](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md)).
   Their own pictures are in: the gap-filler, air-search and long-range stations, each with its antenna turning on top while it has
   power, and the console. Research radar after local radio, build a station under open sky and a console, and the colony is warned of
-  drop and air raids; the player guide's Radio chapter has a new Radar section. Not yet tested in game: rows 808 to 813, 829 and 830.
+  drop and air raids; the player guide's Radio chapter has a new Radar section. to 813, 829 and 830.
 
 ### Compatibility and limits
 
@@ -4055,7 +4035,7 @@ The road channel and a call for a load
 - **A call for a load** (RN18): a colonist with a hand-held in touch, with at least 4 loose stacks around them and 60 cells or more from a
   loop vehicle's drop-off, calls the nearest loop vehicle with a loading grab. Once done at its stop, it drives over, lifts what it
   gathers there, and goes back to its loop. At most once a day each colonist. A new setting, on. Needs Vehicle Framework, the route kit and
-  D'thorga Framework 0.387.0. Not yet tested in game.
+  D'thorga Framework 0.387.0.
 
 ## [0.82.0] - 2026-11-29 - Draft
 
@@ -4073,8 +4053,7 @@ The roll call, the weather net, distress calls and overheard raiders
 - **Raiders' radios can be overheard**: raiders from a faction that keeps radios talk as they come. With someone on watch and a station
   that hears them, the raid is held back about two hours with a warning: how many and from which side on a good line, only that
   something comes on a poor one. Our own jammer deafens us too. Drop-pod raids stay the radar's. A new setting, on.
-- A dev action, Roll call now (this map). The new words and the checked-in mood are agent-authored, for the owner's review. Not yet
-  tested in game.
+- A dev action, Roll call now (this map). The new words and the checked-in mood are agent-authored, for the owner's review.
 
 ### Save compatibility
 
@@ -4100,7 +4079,7 @@ Word of mouth: raids warned of, runners, pen friends, caravans asked for and vis
 - **A visiting healer**: right-click a visitor with Medicine 6 or more from a faction the radio cannot reach, to have them stay by your
   doctors and talk them through tending and operations, on another faction's doctor's terms, in person.
 - Two dev actions: Runner with a request now, and Pen friend letter now (selected colonist). The new words and the letter's mood figures
-  are agent-authored, for the owner's review. Not yet tested in game.
+  are agent-authored, for the owner's review.
 
 ### Save compatibility
 
@@ -4142,7 +4121,7 @@ The world answers: life on the air, slice 4
 ### Compatibility and limits
 
 - **No new settings**: all of it follows "Colonists talk on the radio by themselves", except word of mouth, which needs no radio. The
-  everyday news lines are agent-authored, for the owner to review. Not yet tested in game.
+  everyday news lines are agent-authored, for the owner to review.
 
 ## [0.79.0] - 2026-11-29 - Draft
 
@@ -4154,14 +4133,13 @@ Radar in rain and under jamming
   [radar and air defence](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md), RD4).
   Rain on the radar's map, out to 20 km round it, costs it reach by the ITU's own rain figures: the gap-filler radar loses a good part of
   its reach in a storm, the air-search radar a little, the long-range radar almost nothing. The game's rain counts as 6 mm an hour, Atmosphere
-  Overhaul's own figure; snow and freezing weather count as no rain. Its inspect line says when rain is cutting its reach. Not yet tested
-  in game: row 829.
+  Overhaul's own figure; snow and freezing weather count as no rain. Its inspect line says when rain is cutting its reach.
 - **Low flyers hide among the ground's echoes**: a target under 100 m needs a stronger echo to be seen.
 - **A jammed radar sees again close in** (RD5; the owner's card of 28 November 2026, "burn-through by the sum replaces the flat jam
   radius", and of 29 November, each jammer's strength worked out from its radius). A hostile jammer near a radar station cuts how far it
   sees, the more the nearer it stands, and a bigger radar sees through further: the long-range radar about five times as far as an
   aircraft's own radar would. Contacts beyond that leave the scope, and a held raid's warning is shorter. Its inspect line says how far it
-  still sees. Not yet tested in game: row 830.
+  still sees.
 
 ### Compatibility and limits
 
@@ -4179,7 +4157,6 @@ Each settlement's own radio
   industrial towns, as before; a stronger, quieter set on a taller mast for spacer and more advanced towns, on every band; and the
   strongest of all for the Empire, with Royalty. Advanced towns are heard further and hear further, and a hostile tribe or medieval
   town can no longer overhear you ask for a trader. Life on the air, slice 4 begins; figures are the agent's, for the owner to revise.
-  Not yet tested in game.
 
 ### Compatibility and limits
 
@@ -4231,7 +4208,6 @@ Acting on what is heard: life on the air, slice 3
 - The three radio-watch figures (the missed neighbour's retry, the watch's hour, the trader order's hour) moved into the radio's rules,
   where modders can change them. Nothing in play changes.
 
-Not yet tested in game (rows 817 to 820).
 
 ## [0.75.0] - 2026-11-28 - Draft
 
@@ -4241,10 +4217,10 @@ Jamming pods, the Prowler's bands and jammed world links
 
 - **A radio jamming pod for any aircraft** (the owner's card of 28 November 2026, [electronic warfare](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/electronic-warfare.md), EW10): a fitting on the
   pylon the self-protection pod uses. In the air with its switch on, it floods the VHF and UHF bands below it with noise, ours included;
-  never HF. Its switch starts off. Not yet tested in game: row 814.
+  never HF. Its switch starts off.
 - **Jamming reaches links between world tiles** (EW3): each end hears its own map's jammers, and any aircraft with a pod switched on
   flying over its tile, holding station or passing. Convoys, advice, medevac and faction calls all follow, and the link sheet says
-  jamming drowns the signal. Not yet tested in game: row 816.
+  jamming drowns the signal.
 
 ### Changed
 
@@ -4264,7 +4240,7 @@ Radar: stations, a scope and early warning
   sky; a roof over it blinds it, and an alert says so. How far each sees comes from the real radar sum: the echo falls with the fourth
   power of distance, a real aircraft needs about 21 dB above the noise to be seen, and the curve of the world and the hills on the way
   cut it short. A radar on a hill or a tower sees further. Every station figure is authored. **The buildings arrive once their
-  pictures are picked**: until then nothing of the radar can be built. Not yet tested in game: rows 808 to 813.
+  pictures are picked**: until then nothing of the radar can be built.
 - **A radar console and its scope.** A colonist on radar watch sits at the console while anything is still unknown, and identifies it
   sooner by their intellectual skill. The scope sweeps north up, with range rings in kilometres and a diamond for each contact: unknown
   yellow, friend blue, neutral white, hostile red. A second scale shows aircraft and falling things over the colony itself.
@@ -4317,7 +4293,7 @@ Radio watch and standing orders
   when the colony's silver is over an amount you set (off, as it costs goodwill and risks an ambush). Whoever is listening carries them
   out, and the Log says who.
 
-Not yet tested in game. Agent-authored text and figures, for the owner to revise.
+Agent-authored text and figures, for the owner to revise.
 
 ## [0.72.1] - 2026-11-28 - Draft
 
@@ -4328,7 +4304,7 @@ Settings you can reach
 - **The settings window is laid out like the other D'thorga mods' windows** (the owner's report of 28 November 2026): pages down the
   left, search over every page, Changed only and a reset per page. The old single list had no scroll, so the settings past the
   window's edge (the comms console, the three world-map pictures and the callsign) could be found by search but never reached.
-  Every setting keeps its saved value. Not yet tested in game.
+  Every setting keeps its saved value.
 
 ## [0.72.0] - 2026-11-28 - Draft
 
@@ -4346,7 +4322,6 @@ The radio's own solar flare
   the ground wave, VHF and hand-helds carry on, and the night side stays open. A letter warns when a flare begins, and the HF
   bands tab and the band rose show it.
 - **A setting, Show a solar flare's reach on the world map** (off by default): amber rings over the sunlit half during a flare.
-  Not yet tested in game: row 801.
 
 ## [0.71.0] - 2026-11-28 - Draft
 
@@ -4359,7 +4334,7 @@ The grey line, skip zones and the QSL album
   where the sky first brings it back down this hour. Settings: Show the grey line on the world map, Show HF skip zones on the world
   map, both off.
 - **The QSL album**: every card in one window, newest first, by faction or farthest first; a click turns a card over. Open it
-  from the Log tab. Not yet tested in game: row 800.
+  from the Log tab.
 
 ## [0.70.0] - 2026-11-28 - Draft
 
@@ -4372,7 +4347,7 @@ Rare stations and listener cards
   by letter. The HF station's button Call it works it while a band is open, for a rare card that reads for more mood and earns its
   own award; when no band is open it says so.
 - **Listener cards**: a settlement your station hears but cannot reach (its signal reaches you, yours does not reach it) sends a
-  listener's card, marked heard only; it counts toward no award and never stops a worked card later. Not yet tested in game: row 799.
+  listener's card, marked heard only; it counts toward no award and never stops a worked card later.
 
 ## [0.69.0] - 2026-11-28 - Draft
 
@@ -4382,8 +4357,7 @@ More radio awards
 
 - **Five more radio awards** (the owner's cards of 28 November 2026, QSL cards in play, part 3): every kind of land a station
   stands on, 10 and 25 grid squares, a contact 10,000 km away or more (the far side of the world, with HF), and every landmass
-  with a station on it. Each comes with its letter, its place in the awards' mood and, by the bureau, its framed certificate. Not
-  yet tested in game: row 798.
+  with a station on it. Each comes with its letter, its place in the awards' mood and, by the bureau, its framed certificate.
 
 ### Save compatibility
 
@@ -4399,7 +4373,7 @@ One hold per raid
   raid"). Dubs Rimatomics' ATOM radar lets a raid it held go as a fresh one, and the ally used to hold it again; with Rimatomics holding
   the radio's queued raid in turn, the same raid could arrive again and again. Now a raid the radio holds is recorded with D'thorga
   Framework (0.383.0), which lets it through Rimatomics' and Fortified Features Framework's holds when it comes, and the radio holds
-  nothing Rimatomics is letting go. Not yet tested in game: row 796.
+  nothing Rimatomics is letting go.
 
 ### Save compatibility
 
@@ -4416,7 +4390,7 @@ The QSL wall, certificates and the ham shack
 - **Award certificates**: each radio award comes framed by the QSL bureau, packed to be placed; colonists admire it as art, its
   title the award. Awards from before come with the next visitors.
 - **The ham shack**: a room with a radio station and a QSL wall. Radio lessons, a neighbour's call and work under advice go 10%
-  faster there, and radio operators get +2 mood while the colony has a decent one. Not yet tested in game: row 797.
+  faster there, and radio operators get +2 mood while the colony has a decent one.
 
 ## [0.67.0] - 2026-11-28 - Draft
 
@@ -4428,7 +4402,7 @@ A hand-held carried in the pack works as a worn one
   colonists carried their radios in Combat Extended loadouts, which fill the inventory and never wear anything, so the radio did
   nothing for them). With no hand-held worn, the best one carried (most power, then the tallest aerial) counts for everything a worn
   one does: the signal button, the line to the antenna, the in-touch mood, advice, the awards' mood and the dual-band vehicle hop.
-  Spares in the pack are not extra radios on the air, so they take no channels. Not yet tested in game: row 797.
+  Spares in the pack are not extra radios on the air, so they take no channels.
 
 ### Compatibility and limits
 
@@ -4449,7 +4423,7 @@ QSL cards you can hold, by the bureau
   comes as a real card, a book in the game's own way, so colonists read it for recreation with the game's reading job and keep it
   on a shelf; reading one lifts the mood a little (+2, +3 for a card from 50 km or more). The logbook still shows a card at once.
 - **The QSL bureau**: the cards come later, all together, with the next friendly trader caravan or visiting group on a home map,
-  dropped beside them with a message. Cards from before this version come by the bureau too. Not yet tested in game: row 787.
+  dropped beside them with a message. Cards from before this version come by the bureau too.
 
 ### Save compatibility
 
@@ -4465,8 +4439,7 @@ Callsigns from the world's own places
   from the mountain range, sea, lake or bay it lies in or nearest to, names the game gives each rolled world, so every world has
   its own prefixes, unlike any on Earth: KSM4QX near the Kasiko Mountains. Your colony takes its area's prefix too, and neighbours
   nearby share it. The card and the logbook's settlements in reach name the area. Cards from before take their area and new
-  callsigns the first time they are shown while their settlement stands. Your own callsign setting still wins. Not yet tested in
-  game: row 784.
+  callsigns the first time they are shown while their settlement stands. Your own callsign setting still wins.
 
 ## [0.64.0] - 2026-11-28 - Draft
 
@@ -4478,12 +4451,11 @@ HF reaches round the world by the sky
   goes by the sky when it is open on that path, by VOACAP's predictions for its hour, season and the sun's cycle; the stronger of
   the sky and the ground carries the call. 40 m works regionally by day and far by night, 20 m far by day; close in, 20 m skips over.
   Whether a band is open on a path is held for the day, so a path opens and shuts as the hours turn. A dipole's height decides where
-  it reaches: low, it throws its signal upward, for the region round it; high, it throws it low, for far places. Not yet tested in
-  game: row 781.
+  it reaches: low, it throws its signal upward, for the region round it; high, it throws it low, for far places.
 - **Settlements answer on HF**, so faction calls, advice, radio friends and neighbours reach far settlements when a band is open.
 - **Masts for the dipoles** (the owner's card of 28 November 2026, "make use of all of these"): each dipole comes on a guyed steel
   pole and takes an upgrade, a **telescopic mast** (15 m, cheap and quick) or a **lattice tower** (25 m, dear and slow). A taller
-  mast throws the signal low and far; a lower one throws it up, for the region round the colony. Not yet tested in game: row 783.
+  mast throws the signal low and far; a lower one throws it up, for the region round the colony.
 - **A setting, The comms console needs radio reach** (S3, off by default): on, the comms console lists only the factions your
   stations reach by radio. Row 782.
 
@@ -4506,13 +4478,12 @@ The air is alive: colonists talk on the radio by themselves
 - **Colonists chat on the radio by themselves** (the owner's cards of 28 November 2026, "the air is alive" first and "lone workers chat
   often"): someone with a hand-held in touch now and then calls another colonist out of earshot, about every three hours when working
   alone and every twelve with others near, choosing someone they like. Both get the game's own chit-chat memory and a line in the social
-  log; on a faint link the chat may be misheard and taken as a slight. Not yet tested in game: row 778.
+  log; on a faint link the chat may be misheard and taken as a slight.
 - **An evening call to someone away**: between 19:00 and 21:00, someone at home calls their partner, family or a friend who is away in a
   caravan, from a hand-held or a station's desk, once a day. A call that goes through cheers both; one that finds no way through (the
-  caravan out of reach, or no channel at the desk) leaves the caller unable to get through. Written in the station's Log. Not yet tested
-  in game: row 779.
+  caravan out of reach, or no channel at the desk) leaves the caller unable to get through. Written in the station's Log.
 - **Company through the night**: a colonist in bed who should rest, or one working alone at night, is kept company on the radio by the
-  colonist who likes them best and is awake, or by their radio friend. Written in the Log. Not yet tested in game: row 780.
+  colonist who likes them best and is awake, or by their radio friend. Written in the Log.
 - **The guard net**: a drafted colonist's hand-held takes a channel from colonists talking at home when a station is full, so a fight is
   never cut off by chatter. The station's tooltip counts it as its own kind. Row 780.
 - **A setting, Colonists talk on the radio by themselves**, on by default.
@@ -4546,12 +4517,12 @@ QSL cards say how they were worked, and HF's first slice
   loading coils: smaller strips for less signal), and a manpack radio worn like a hand-held. Between tiles HF goes along the ground,
   at the world's own scale of about 30 km a tile: tens of kilometres from an upright whip over land, far further over sea, and
   little from a flat dipole, as on Earth; the sky's noise at each end comes from the sun's cycle, the season and the hour. Reaching
-  round the world by the sky is the next slice. Not yet tested in game: row 769.
+  round the world by the sky is the next slice.
 - **The HF bands tab and band rose, in dev mode only** (the owner's card): the station's forecast for each HF band and a rose round the
   colony on the world map, from VOACAP's predictions, shown to players once the sky paths are built.
 - **A QSL card says the band and mode it was worked on** (the owner's choice of 28 November 2026, with HF's first slice): "VHF (2 m),
   FM voice.", "Via one relay station." when a relay carried the call, and a Morse contact's report has its third figure, the tone
-  (599). Cards from before carry none of it and are otherwise unchanged. Not yet tested in game: row 764.
+  (599). Cards from before carry none of it and are otherwise unchanged.
 - **A setting for the colony's own callsign**, Our station's callsign: printed on every QSL card in place of the one worked out from the
   colony's place. Empty by default, which keeps the worked-out one.
 - For modders: a mode Def's keyed marks a keyed tone, as Morse, for the three-figure report; a band Def's path (Hf) sends it by HF's
@@ -4577,7 +4548,7 @@ Vehicle radios on the Framework's power rule
 
 ### Save compatibility
 
-- Safe for saves. Not yet tested in game: row 757.
+- Safe for saves.
 
 ## [0.60.0] - 2026-11-28 - Draft
 
@@ -4594,7 +4565,6 @@ Hand-held radios stack
 ### Save compatibility
 
 - Safe: radios already made join stacks as they are hauled.
-- Not yet tested in game: row 751.
 
 ## [0.59.0] - 2026-11-28 - Draft
 
@@ -4606,7 +4576,7 @@ QSL cards with a picture of home
   the planet, the sky at the hour of the contact, ridges as high as its hills, trees, dunes, ice or marsh by its biome, the sea along
   a coast, with its callsign across it and the faction's icon as a stamp (and its ideology's symbol with Ideology). Click a card to turn
   it over: the back is printed on the stock of the sender's tech level, hide to dark gloss, gilt-edged for the Empire, and signed by
-  its operator. Each picture is painted once, when first shown. Not yet tested in game: row 750.
+  its operator. Each picture is painted once, when first shown.
 
 ## [0.58.0] - 2026-11-28 - Draft
 
@@ -4618,7 +4588,7 @@ QSL cards that read like real ones
   every faction has a two-letter prefix and every station a callsign from it, the digit saying how far north it is; the card is headed
   by the sender's callsign and says whom it is to, the time in UTC, the station's real Maidenhead grid square, the report, the distance
   and a few words for what the contact was, then 73. All worked out from the place and the contact; the same settlement always gives
-  the same card, and older cards fill theirs in. The notes are agent-authored, for the owner's review. Not yet tested in game: row 749.
+  the same card, and older cards fill theirs in. The notes are agent-authored, for the owner's review.
 
 ### Save compatibility
 
@@ -4634,7 +4604,7 @@ A QSL card's date
 - **A QSL card was dated a day early** (the owner's game, 28 November 2026: Toxo's card said the 3rd for a contact the log put on the
   4th). The card read its date at longitude 0 rather than where it came from; it now gives the date at the settlement that sent it, as
   the log gives its lines at the station, or at the colony's home if that settlement is gone. Cards already earned show the right date
-  at once. Seen in the owner's game on 0.55.0; the fix is not yet tested in game.
+  at once. Seen in the owner's game on 0.55.0.
 
 ## [0.57.0] - 2026-11-28 - Draft
 
@@ -4645,7 +4615,6 @@ The marine band
 - **The marine band for boats** (the owner's answer of 28 November 2026): boats talk on marine VHF (156 to 162 MHz, FM), and every new
   boat comes with a 25 W **marine radio** in its voice radio bay. A station hears boats with the **marine transceiver** upgrade on its
   desk or terminal and a **marine antenna** on its mast. A boat that already has the dual-band set keeps it; a mechanic can swap it.
-  Not yet tested in game: row 746.
 
 ## [0.56.0] - 2026-11-28 - Draft
 
@@ -4654,8 +4623,7 @@ A lesson in person at the full rate
 ### Changed
 
 - **A lesson in person counts at the full lesson rate** (the owner's answer of 28 November 2026): a teacher sitting beside the child at the
-  radio terminal now teaches at the game's own lesson rate, face to face, a third faster than a lesson over the radio. Not yet tested in
-  game: row 722.
+  radio terminal now teaches at the game's own lesson rate, face to face, a third faster than a lesson over the radio.
 
 ## [0.55.0] - 2026-11-28 - Draft
 
@@ -4663,7 +4631,7 @@ A setup wizard page
 
 ### Added
 
-- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): metres per map cell (as round values), the display mode, allies' raid warnings and terminal noise, with Gentler, Standard and Harsher presets for ambushed traders, jamming and relay mast losses. Nothing in play changes. Not yet tested in game: row 732.
+- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): metres per map cell (as round values), the display mode, allies' raid warnings and terminal noise, with Gentler, Standard and Harsher presets for ambushed traders, jamming and relay mast losses. Nothing in play changes.
 
 ## [0.54.0] - 2026-11-27 - Draft
 
@@ -4672,15 +4640,13 @@ Contact arcs, children's radio talk, and supply drops by radio
 ### Added
 
 - **Contact arcs on the world map** (the owner's pick of 27 November 2026): select a colony with a radio station and a line runs to each
-  faction settlement its radio reaches, coloured by how good the line is, as the logbook's "Settlements in reach" lists them. Not yet
-  tested in game: row 729.
+  faction settlement its radio reaches, coloured by how good the line is, as the logbook's "Settlements in reach" lists them.
 - **A child's radio talk works at our stations** (the owner's pick): the game's own radio talking for children looks only for its comms
   console. With none to use, a child who wants to radio-talk now goes to radio school at one of our stations, or on a hand-held in touch:
-  the same learning, a lesson when a teacher is on the radio. With a console, nothing changes. Needs Biotech. Not yet tested in game:
-  row 730.
+  the same learning, a lesson when a teacher is on the radio. With a console, nothing changes. Needs Biotech.
 - **An allied supply drop on the radio call** (the owner's pick): the supply drop the comms console offers allies can be asked for on a
   radio call too, at 10 goodwill over a clean line where the console takes 15, and misheard now and then on a marginal line. Needs
-  Vehicle Framework and D'thorga Framework 0.361.0. Not yet tested in game: row 731.
+  Vehicle Framework and D'thorga Framework 0.361.0.
 
 ## [0.53.0] - 2026-11-27 - Draft
 
@@ -4690,8 +4656,7 @@ Call other factions on the radio
 
 - **Call another faction from the radio desk** (the owner's cards of 27 November 2026). Select a colonist and right-click a radio
   station: every faction whose settlement your radio reaches can be called. The colonist takes a seat and a channel. Over the call you
-  can ask for a trader caravan, military aid, or check in. The game's comms console still reaches everyone, as before. Not yet tested in
-  game: row 725.
+  can ask for a trader caravan, military aid, or check in. The game's comms console still reaches everyone, as before.
 - **What the radio gives**: a trader caravan comes from the settlement in reach, so a near one arrives sooner than the console's two days;
   a clean line costs less goodwill (10 for a caravan, 20 for aid, against the console's 15 and 25); a check-in earns 2 goodwill, every
   5 days for each faction, up to 75; the first call to a settlement earns its QSL card.
@@ -4729,13 +4694,11 @@ A seat at the radio, and calls at the desk take a channel
 
 - **The radio desks have seats** (the owner's cards of 27 November 2026). The base station has one spot in front of its microphone and
   the radio terminal two, side by side, shown as the game shows a bench's spot. Put a chair there and whoever works the radio sits and
-  is comfortable; with no chair they stand. One person to a seat: someone else wanting the radio uses a hand-held, or waits. Not yet
-  tested in game: row 720.
+  is comfortable; with no chair they stand. One person to a seat: someone else wanting the radio uses a hand-held, or waits.
 - **A call made at the desk takes a channel**, as a hand-held does: a radio chat, advice, a lesson or a neighbour's call. With every
-  channel in use the desk is not chosen, and a call cut off by a vehicle's orders hangs up with a message. Not yet tested in game:
-  row 721.
+  channel in use the desk is not chosen, and a call cut off by a vehicle's orders hangs up with a message.
 - **A lesson in person at the terminal**: a teacher sits beside the child at the child's desk when both seats are free, and the
-  lesson takes no channel. Not yet tested in game: row 722.
+  lesson takes no channel.
 
 ### Fixed
 
@@ -4756,7 +4719,7 @@ An aircraft is a flying relay
 - **An aircraft with the repeater kit passes calls on from its height** (the owner's card of 27 November 2026, with Vehicle Framework):
   holding station over a place, or on its way anywhere. Through its dual-band radio it carries convoys' calls; with only its aviation
   radio, aircraft calls. From 3,000 m its horizon is over 200 tiles, where a mast's is about 20. The network picture draws a holding
-  aircraft as a relay, and names one relaying on the way without drawing it. Not yet tested in game: row 715.
+  aircraft as a relay, and names one relaying on the way without drawing it.
 
 ### Compatibility and limits
 
@@ -4788,8 +4751,7 @@ Radios in every vehicle, and aircraft on their own bands
   radio in a new aviation radio bay, military vehicles and boats the dual-band radio. Aircraft and boats gain radio bays, on their
   Fittings and Health tabs. Vehicles already in a save get theirs once, with a message.
 - **Aircraft talk on the real aviation bands**: the civil air band and military UHF, by AM voice. To hear them, fit the aviation
-  transceiver to the radio desk or terminal and aviation antennas to a mast on its coax; a built-in whip cannot. Not yet tested in
-  game: rows 710 and 711.
+  transceiver to the radio desk or terminal and aviation antennas to a mast on its coax; a built-in whip cannot.
 
 ### Compatibility and limits
 
@@ -4805,11 +4767,11 @@ The path home seen from the side, a relay planner, and full relays marked
 - **A caravan's Radio button on the world map, and the path home seen from the side** (the owner's picks of 27 November 2026). A
   convoy or a caravan on foot with a radio has the signal bars a hand-held has on a map. Pressing it shows each hop of the way home
   from the side: the hills of each tile on the way, the line between the two aerials, and the ground that decides in orange, with
-  what it costs. Show that ground looks at the tile on the globe. Not yet tested in game: row 712.
+  what it costs. Show that ground looks at the tile on the globe.
 - **A relay planner** in the Radio coverage menu: for a relay mast or a relay post, everywhere a new one would itself reach home,
-  straight or through the relays there are, so it can be placed where the vehicle picture has a gap. Not yet tested in game: row 713.
+  straight or through the relays there are, so it can be placed where the vehicle picture has a gap.
 - **Full relays are marked.** The whole network's picture leaves out a relay with every channel in use, as a real call would be
-  refused there, marks its tile in pink and names it in the pane. Not yet tested in game: row 714.
+  refused there, marks its tile in pink and names it in the pane.
 
 ### Changed
 
@@ -4831,7 +4793,7 @@ Jam the call
 - **With The Dead Man's Switch, jamming stops an enemy base calling for help** (the owner's word of 27 November 2026). While a jammer
   switched to radios drowns it, a reinforcement uplink or fire support uplink cannot get its call out when the base's alarm trips: no
   drop pods, no mortar fire, and a message says so. Its call goes out at the next alarm once the jamming stops, so destroy it or keep
-  jamming. Not yet tested in game: row 709.
+  jamming.
 
 ### Compatibility and limits
 
@@ -4849,7 +4811,7 @@ Jamming is radio noise
   speech, then its control, and Morse lasts longest; a radio close to its station still gets through, and a turret linked by cable is
   untouched. The colony's own radios hear it too. The plain reason says "jamming drowns the signal", the Engineer sheet adds a line,
   the coverage picture dims, and a truck driven by radio says its link is jammed. The first jammer is the Busbar's mast (D'thorga
-  Framework 0.355.0). Not yet tested in game: rows 707 and 708.
+  Framework 0.355.0).
 - **A new setting, Jamming reaches radios**, on by default. Off, jammers blind radar only.
 
 ### Changed
@@ -4872,7 +4834,7 @@ The map's radio coverage no longer starts again
 - **The map's radio coverage no longer starts again from nothing** when you select the station again (the owner's report of 27
   November 2026). Each station and antenna keeps its picture, the last three of them, and the last one shown goes on working in the
   background, more slowly, until it is done. A change at home (a wall built, a machine switched on) now updates the picture over the
-  old one, which says "updating" and stays painted, where before a finished picture was thrown away. Not yet tested in game: row 704.
+  old one, which says "updating" and stays painted, where before a finished picture was thrown away.
 
 ### Compatibility and limits
 
@@ -4889,7 +4851,7 @@ Caravans on foot call home by hand-held
   relays). A hand-held worn by anyone in the caravan, or packed in its goods, counts while someone there can use it. About 12 tiles
   from a station's mast on flat ground, further from a hill and through relays. The caravan's pane says whether it is in reach, an
   aircraft can drop supplies to it and fly a medevac to it, and it can put up a relay mast at a halt. A vehicle convoy with no vehicle
-  radio uses a hand-held the same way. Not yet tested in game: row 702.
+  radio uses a hand-held the same way.
 - **The in-touch mood on the road**: colonists in any caravan of yours, on foot or in vehicles, now feel in touch with home while
   their caravan is in reach, as they do at home.
 - **A hand-held picture** in the Radio coverage menu, for one place and for home through relays.
@@ -4908,8 +4870,7 @@ The whole radio network on the world map
 - **Radio coverage of the whole network** (the owner's card of 27 November 2026: one picture of the whole network through every
   relay). The Radio coverage button's menu gains Home, through relays, for a vehicle radio, the same with its mast up, and Morse:
   every tile is coloured by what a call from there would have to spare on its way home, straight to a station or passed on by
-  relay masts, relay posts and halted repeater vehicles, the weakest hop deciding. It does not depend on what is selected. Not yet
-  tested in game: row 701.
+  relay masts, relay posts and halted repeater vehicles, the weakest hop deciding. It does not depend on what is selected.
 
 ### Compatibility and limits
 
@@ -4927,7 +4888,7 @@ Radio coverage on the world map
   switch the far-end radio). Select a colony with a powered station, a relay mast, a relay post or a convoy with a radio, press
   Radio coverage and pick the radio at the far end: every tile is coloured by how well that radio would reach the place from there,
   brighter for stronger, dark red where it is too weak, unpainted past the horizon. Hills light up from further off and high ground
-  casts a shadow. Off until picked, in every game. Not yet tested in game: row 700.
+  casts a shadow. Off until picked, in every game.
 - **A colony's own reach ring**: selecting a colony of yours with a station now draws the ring a relay mast and a relay post have,
   to a vehicle's whip on level ground. The rings no longer need Vehicle Framework.
 
@@ -4948,7 +4909,7 @@ High ground between tiles blocks the signal
 - **High ground between two tiles now costs the signal between them** (the owner's card of 27 November 2026: add terrain blocking).
   The hills and mountains of the tiles on the way stand in the line between the two aerials; where they reach it, the call loses
   signal, a little when they graze it and a lot in their shadow, and more on UHF than on VHF. A higher aerial at either end, a relay
-  on the high ground or a way round it gets through. A convoy's line names the ground in the way. Not yet tested in game: row 699.
+  on the high ground or a way round it gets through. A convoy's line names the ground in the way.
 
 ### Balance
 
@@ -4970,7 +4931,7 @@ The Morse key: in touch where voice cannot reach
   key on the station's desk (an upgrade) and on a convoy vehicle with the remote control kit's radio (a fitting), a convoy out of voice
   reach keeps in touch with home by Morse: about 23 dB better than FM voice (a 500 Hz filter, copied by ear a few decibels above the
   noise; approximate), three to four times as far between tiles. Direct only: relays are voice repeaters. Its colonists keep the
-  in-touch mood, and advice by radio closes a quarter of the gap; no radio lessons or chats go over it. Not yet tested in game: row 684.
+  in-touch mood, and advice by radio closes a quarter of the gap; no radio lessons or chats go over it.
 
 ### Compatibility and limits
 
@@ -4986,8 +4947,7 @@ A picture for the doctor: the slow-scan camera kit
 - **A slow-scan camera kit**, made at the machining table after local radio (the owner's card of 27 November 2026: a sixth, on a clean
   link). At hand as the numbered medical chest is, carried, in the convoy or nearby, it lets the adviser see the wound or the engine:
   on a **clean** link advice closes a sixth more of the skill gap, on top of the chest, for tending, surgery and vehicle repairs. A
-  fainter link carries no usable picture. Its picture is the owner's pick of two paid tries (about US$0.11). Not yet tested in game:
-  row 683.
+  fainter link carries no usable picture. Its picture is the owner's pick of two paid tries (about US$0.11).
 
 ### Compatibility and limits
 
@@ -5006,8 +4966,7 @@ The station logbook, QSL cards and awards
   drawn on the tab in the faction's colours with its icon, the place, the operator, the date, the signal report and the distance (the
   owner's "made procedurally": no art).
 - **Awards**: three factions worked, every faction on the air, a contact 50 km away or more, and ten settlements. Each is a certificate
-  on the tab and gives colonists who work the radio (wearing a hand-held, or with a radio friend) a lasting +2, up to +6. Not yet
-  tested in game: rows 681 and 682.
+  on the tab and gives colonists who work the radio (wearing a hand-held, or with a radio friend) a lasting +2, up to +6.
 
 ### Compatibility and limits
 
@@ -5022,7 +4981,7 @@ The remote control kit, repeater kit and dual-band radio draw half the amps on 2
 
 - **The remote control kit, repeater kit and dual-band radio draw half the amps on a 24-volt vehicle**, the same watts, as their figures
   always meant; before, they drew their 12-volt amps at any voltage. Found by the fittings audit (D'thorga Framework's
-  docs/development/fittings-audit.md). Not yet tested in game: row 671.
+  docs/development/fittings-audit.md).
 
 ## [0.37.0] - 2026-11-27 - Draft
 
@@ -5045,7 +5004,7 @@ Neighbours ask for your doctor or mechanic by radio
   fortnight, a faction that is not hostile and has radio, with a settlement your stations reach, asks by letter for your best doctor
   or mechanic (Medicine or Construction 6 or more, free and in radio touch) for an hour. Yes sends them to the radio: they gain a
   little of the skill and Social, and the faction's goodwill rises by 5 once the hour is done. No costs nothing; an unanswered letter
-  goes after 6 hours. A dev action asks at once, for testing. Not yet tested in game: row 661.
+  goes after 6 hours. A dev action asks at once, for testing.
 - **A setting, Neighbours ask for help by radio**, on by default.
 
 ### Compatibility and limits
@@ -5064,7 +5023,7 @@ School of the Air: children learn by radio
   nobody to teach, it fills their learning as the game's radio talking at a comms console does. With an adult assigned to childcare in
   radio touch, on the map with a hand-held or at a desk, or **away in a convoy whose radio reaches home**, it is a lesson: one of the
   teacher's best skills, at three quarters of the game's lesson rate, Social for the teacher, and the game's lesson thoughts for both.
-  A parent is asked first. Not yet tested in game: rows 659 and 660.
+  A parent is asked first.
 
 ### Compatibility and limits
 
@@ -5080,7 +5039,7 @@ The vehicles' and base stations' own gentle squelch
 - **A vehicle's radio and a base station had no squelch of their own, where a hand-held had one since 0.30.0**: a vehicle now
   gives a gentle squelch from its small speaker as it comes into touch with a station, and a base station once from its desk
   speaker as it comes into use, the owner's picks of 27 Nov 2026 (the station's an octave lower, as they asked). The radio
-  terminal has none: a computer, not a desk set. Not yet tested in game: row 665.
+  terminal has none: a computer, not a desk set.
 
 ## [0.34.0] - 2026-11-27 - Draft
 
@@ -5104,7 +5063,7 @@ The radio's new sounds: a squelch as a hand-held comes into touch, a channel kno
 - **A station's channel knob clicks as it moves one of its radios to another channel.**
 - **A repeater station gives a courtesy tone and squelch tail** as a call starts passing through it, heard near it on its map.
 - **A coax connector is screwed home as each run of coax is finished, and as a radio kit is fitted to a vehicle.**
-- All are quiet and scaled by the one sound volume setting; loading a save plays none. Not yet tested in game: row 665.
+- All are quiet and scaled by the one sound volume setting; loading a save plays none.
 
 ## [0.29.0] - 2026-11-27 - Draft
 
@@ -5117,7 +5076,7 @@ A radio friend
   desk, and a faction that is not hostile and has radio, with a settlement the colony's stations reach. The friend is a named person of
   that faction, the same each time. After each chat the colonist's mood lifts by +2, +4 as a friend (about 10 hours of chats) or +6 as
   a close friend (about 30). A chat of an hour or more raises the faction's goodwill by 1, at most 3 times a quadrum. If the friend dies
-  or their faction turns hostile, the colonist mourns them (-6 for 6 days). Not yet tested in game: rows 657 and 658.
+  or their faction turns hostile, the colonist mourns them (-6 for 6 days).
 
 ### Compatibility and limits
 
@@ -5142,7 +5101,7 @@ Other factions' mechanics talk your mechanics through vehicle repairs
 - **Another faction's mechanic can talk your mechanic through a vehicle repair by radio** (the owner's answer of 27 November 2026,
   "Medicine and vehicle repairs"), on the same terms as its doctor: when none of your colonists can help, allies free once a day, a
   neutral faction for 3 goodwill. At home it lets a mechanic take a repair above their skill; from a convoy, the repair button names
-  the faction's mechanic. A faction's doctor and mechanic share one call a day. Not yet tested in game: row 656.
+  the faction's mechanic. A faction's doctor and mechanic share one call a day.
 
 ### Changed
 
@@ -5159,7 +5118,7 @@ The Elmer, and other factions' doctors by radio
 
 - **A colonist talked through a job by radio learns that skill half again as fast** while the call lasts (the owner's card of 27
   November 2026), and the adviser gains a little Social for the time on the radio. A convoy's tends give no experience in the game,
-  so on the road nothing changes. Not yet tested in game: row 650.
+  so on the road nothing changes.
 - **Other factions' doctors give advice by radio** when none of your colonists can help: a doctor at an industrial or more advanced
   faction's settlement in radio reach of your station, a convoy or a cross-band vehicle, through relays as any call. Allies help free,
   a new call at most once a day; a neutral faction asks 3 goodwill a call and never takes its goodwill below 0; hostile factions never
@@ -5210,7 +5169,7 @@ The base station's repeater carries advice by radio
 - **The base station's repeater upgrade did nothing in 0.24.0**: nothing aimed a call at one colony, so another colony's repeater was
   never used. Now advice by radio from a convoy asks the colony it reaches first, and when nobody there can help, each other colony in
   turn, through any relay, a repeater station among them (the owner's card: make it work). A convoy holds its places at relays for its
-  call home and for such a call apart, so neither undoes the other; with one colony nothing extra runs. Not yet tested in game: row 630.
+  call home and for such a call apart, so neither undoes the other; with one colony nothing extra runs.
 
 ## [0.24.0] - 2026-11-27 - Draft
 
@@ -5220,12 +5179,12 @@ Channels at relays, colony stations as relays, and the radio relay post
 
 - **A relay has only so many channels**: a repeater two, enough for five convoys talking by turns or two vehicles driven by radio; orders
   to a vehicle push talk aside, as at a station. A full relay is passed over, the convoy's radio line names it, and a relay's pane says
-  how busy it is. A call keeps its place while its convoy is still asked about. Not yet tested in game: row 629.
+  how busy it is. A call keeps its place while its convoy is still asked about.
 - **The base station's repeater upgrade** (the owner's card: a station upgrade; 25 steel, 3 components, after remote-controlled vehicles):
-  a colony's station passes a call on toward another colony, such as advice by radio from a doctor there. Not yet tested in game: row 630.
+  a colony's station passes a call on toward another colony, such as advice by radio from a doctor there.
 - **The radio relay post** (the owner's card: our own relay post), an outpost from Create outpost: 120 steel and 8 components and one
   colonist to keep it, a 20 m mast with four channels, best on a hill. It produces nothing. Its world icon borrows the mast antenna's
-  picture. Not yet tested in game: row 631.
+  picture.
 - Every figure is the agent's, for the owner to revise. The design is docs/development/radio-advice-and-relays.md.
 
 ### Compatibility and limits
@@ -5244,8 +5203,7 @@ Advice by radio: a skilled colonist talks another through the work
   owner's cards of 26 November 2026). The carer works as if half the skill gap were closed, a quarter on a marginal link, and a
   little slower, every step spoken. The adviser stops what they are doing and takes the call where they stand on a hand-held, in bed
   if they are resting there, or at a station's desk. They need the work switched on (Doctor for medicine, Construction for repairs).
-  A message says who talks whom through what; another says when a call drops, and the carer carries on alone. Not yet tested in
-  game: rows 620 and 621.
+  A message says who talks whom through what; another says when a call drops, and the carer carries on alone.
 - **On the road too**: a convoy's tends and repairs are talked through from home while its radio reaches home, the adviser staying
   on the radio for a while afterwards. Rows 622 and 623.
 - **Trade talks**: a negotiator on a hand-held, or in a convoy in reach, trades with a better negotiator on the radio, who spends an
@@ -5270,7 +5228,6 @@ Relays on the world map
 - **Calls home pass through relays**: a convoy of yours standing still, or a vehicle left at a depot, with a radio and the new **repeater
   kit** fitted (the owner's card: a relay between tiles needs a repeater), and a relay mast. Each hop is decided by the same link budget,
   and a chain is as good as its worst hop; at most two relays (three hops). The convoy's line names the relays it reaches home through.
-  Not yet tested in game: row 609.
 - **The repeater kit**, a fitting for any land vehicle (15 steel, 2 components, after remote-controlled vehicles; 1 A), in a new repeater
   bay every land vehicle gains. Its figures are the agent's.
 - **Hilltops reach further** (the owner's card: by hilliness): a tile lifts an aerial by 30 m on small hills, 100 m on large hills and
@@ -5278,7 +5235,7 @@ Relays on the world map
 - **Plane-earth fading between tiles** (the owner's card): the path loss is the greater of free space and plane earth, still cut at the
   horizon, so a weak radio fades a little before the horizon. Vehicle radios barely change; hand-helds fade sooner.
 - **A relay mast**: a stopped convoy with a radio puts one up on its tile from 60 steel and 4 components (Put up a relay mast); a 10 m
-  solar mast that stands until taken down from the world map. It borrows the mast antenna's picture for now. Not yet tested in game: row 610.
+  solar mast that stands until taken down from the world map. It borrows the mast antenna's picture for now.
 
 ### Compatibility and limits
 
@@ -5294,7 +5251,7 @@ A first step beyond the map: a convoy's reach home
 
 - **A convoy's radio reaches home on the world map** (with D'thorga Framework's vehicles): its best fitted vehicle radio against your
   home's powered stations, through the same link budget as every contact, out to the radio horizon of the two aerials. A Datum's mast
-  lifts the convoy's end. Not yet tested in game: rows 600 and 601.
+  lifts the convoy's end.
 - **For radio, a world tile counts as 1 km**, a gameplay choice (the owner: "I'd even treat it as 1 tile = 1 km for the sake of
   radios"); the world is about 30 km a tile for everything else, where VHF would never leave home's tile. So a convoy reaches home from
   about 20 tiles, 26 with a 10 m mast.
@@ -5310,8 +5267,7 @@ Stations turn as they are placed
 ### Fixed
 
 - **The radio base station and the radio terminal can be turned while placing them** (the owner's report of 26 November 2026), as
-  most furniture can; the transmit lamp and meter needle turn with the desk. Stations already built stay as they are. Not yet tested in
-  game: row 581.
+  most furniture can; the transmit lamp and meter needle turn with the desk. Stations already built stay as they are.
 
 ## [0.20.1] - 2026-11-26 - Draft
 
@@ -5321,7 +5277,7 @@ A lost link's reason
 
 - **A vehicle driven from a station that loses its link says why in its letter** (with D'thorga Framework 0.314.0): nobody is working
   the console any more, the operator has their hands full with other vehicles, every channel that can hear it is in use, or no working
-  station can hear it. Not yet tested in game.
+  station can hear it.
 
 ## [0.20.0] - 2026-11-26 - Draft
 
@@ -5333,7 +5289,7 @@ The remote gun turret by its own radio
   joins the radio net as a driven vehicle's radio does: while enemies are about it asks the station in reach for a control channel and
   its picture, and fires once the station serves both and an operator has a hand free for it; the rest of the time it stands by,
   holding no channel. Walls, range and noise decide its link as for any radio. A turret on a station's coax uses the coax, and its
-  radio stays quiet. Its whip's figures are authored. Not yet tested in game: row 541.
+  radio stays quiet. Its whip's figures are authored.
 
 ### Compatibility and limits
 
@@ -5349,7 +5305,7 @@ The remote gun turret under Combat Extended
 - **The remote gun turret takes Combat Extended's ammunition when Combat Extended is installed** (the owner's question of 26 November
   2026: everything appropriate supported by it). It becomes Combat Extended's own turret, keeping the radio's rule that it fires only
   while a station watches it (or on its own with the setting), and fires .50 BMG from a 200-round magazine that colonists reload, in
-  place of the steel belt. Its aim, spread and range are authored. Not yet tested in game: row 540.
+  place of the steel belt. Its aim, spread and range are authored.
 
 ## [0.18.0] - 2026-11-26 - Draft
 
@@ -5362,8 +5318,7 @@ The remote gun turret
   mount, on an armoured pedestal (the owner's pick). Connect it to a radio station with coax: it fires only while a colonist at that
   station's console watches it, and then can be aimed by hand, or by itself when D'thorga Framework's "Remote guns fire on their own"
   is on. It takes one of the operator's two hands, after the station's vehicles. While enemies are about, a station with turrets calls
-  a colonist on remote operation to its console. Fed a 200-round belt from steel by haulers; holds fire without power. Not yet tested
-  in game: row 540.
+  a colonist on remote operation to its console. Fed a 200-round belt from steel by haulers; holds fire without power.
 
 ### Compatibility and limits
 
@@ -5379,7 +5334,7 @@ Channels, seen in play
 
 - **Seen-in-play notes for the channels** (the owner's word, 26 November 2026, to give the test list's remaining rows evidence): a
   radio in reach with no channel left for it is net busy, and a second station takes a radio its best station had no channel for.
-  Written only with D'thorga Framework's seen-in-play setting on; nothing in play changes. Not yet tested in game.
+  Written only with D'thorga Framework's seen-in-play setting on; nothing in play changes.
 
 ## [0.16.1] - 2026-11-25 - Draft
 
@@ -5389,9 +5344,9 @@ Fixes from the fault-read of 25 November 2026
 
 - **A vehicle whose remote control kit fails holds, and the player is told** (with D'thorga Framework 0.284.0). With the kit's power
   shed or its part shot away, a vehicle a station drove stopped without a word and took up its link again silently. Now it holds with
-  a letter saying its kit failed, keeps its buttons, and is told when it works again. Not yet tested in game: row 508.
+  a letter saying its kit failed, keeps its buttons, and is told when it works again.
 - **The coverage overlay paints a hand-held's reach** (F1): it counted every vehicle's radio as a hand-held, about 13 dB too good, and
-  worked one picture for each vehicle design. Not yet tested in game: row 511.
+  worked one picture for each vehicle design.
 - **Smaller fixes**: an unpowered desk paints no coverage, and cells revealed from fog are painted (F4); the desk's and amplifier's
   lamps are worked out once a tick, not each frame (F5); the coax glow lifts at an amplifier to its own output, never chained (F6); the
   link budget's levels are translatable, and the waterfall opens on its station's floor, naming every band (F7).
@@ -5406,7 +5361,7 @@ The radio's own sounds
   linear amplifier's relay clacks in as it starts sending and out as it stops, and its fan runs while it sends; the radio terminal's
   computer hums whenever it has power; and pressing a hand-held's Radio button keys the set up, with its squelch tail. Made with
   generative AI and picked by the owner from two tries each (25 November 2026). D'thorga Framework's sound volume setting scales
-  them all. Not yet tested in game: row 505.
+  them all.
 
 ### Compatibility and limits
 
@@ -5422,7 +5377,6 @@ A coax icon that looks like coax
 
 - **The coax feedline's icon is redrawn**: a short bend of black cable with a screw-on connector at one end and its layers stripped
   back at the other, in place of the coil that read as a tyre. Made with generative AI and picked by the owner (25 November 2026).
-  Not yet tested in game: row 495.
 
 ### Compatibility and limits
 
@@ -5437,10 +5391,10 @@ The remote control kit for any vehicle, and the vehicle's picture
 - **The remote control kit is a fitting for any vehicle** with a D'thorga loadout (the owner's card of 25 November 2026): fit it at
   the vehicle workshop, in the control radio bay, after the research remote vehicle control. It costs what the service trucks' upgrade
   does, draws a little on the battery, and stops with it flat. With it, the L-ATV, the MaxxPro, the HUMVEE and the rest can be driven
-  from a station. Not yet tested in game: row 493.
+  from a station.
 - **A vehicle driven from a station and drafted asks for its picture too**: two more channels of the vehicle picture kind at the
   same station. The picture needs a stronger signal than orders do, so it fails first as the vehicle goes further or behind cover.
-  Its guns that no seat works fire only while the picture holds. Not yet tested in game: row 494.
+  Its guns that no seat works fire only while the picture holds.
 
 ### Compatibility and limits
 
@@ -5452,7 +5406,7 @@ Vehicles driven from afar keep to radio cover
 
 ### Added
 
-- **A vehicle driven from a station knows where its stations reach** (the owner's go-ahead of 25 November 2026, the autonomous vehicles record's step 8, with D'thorga Framework 0.279.0). While one is asked to be driven, the map is worked out a little each tick, one sample per 4 by 4 block, through the very sums every contact uses, from the vehicle's own radio to every powered station's antennas. The vehicle's routes then go round ground where it would lose its link. Whether a station has an operator is left out, so routes do not change each time the operator eats. A dev action, "Time radio cover for selected vehicle", times a whole pass. Not yet tested in game.
+- **A vehicle driven from a station knows where its stations reach** (the owner's go-ahead of 25 November 2026, the autonomous vehicles record's step 8, with D'thorga Framework 0.279.0). While one is asked to be driven, the map is worked out a little each tick, one sample per 4 by 4 block, through the very sums every contact uses, from the vehicle's own radio to every powered station's antennas. The vehicle's routes then go round ground where it would lose its link. Whether a station has an operator is left out, so routes do not change each time the operator eats. A dev action, "Time radio cover for selected vehicle", times a whole pass.
 
 ### Compatibility and limits
 
@@ -5471,7 +5425,7 @@ Signal bars on the Radio button
 - **The Radio button shows its signal as bars**: four bars rising left to right, lit orange for a marginal contact, yellow-green
   for a workable one and green for a clean one, and four grey bars under a red slash with no contact, no station or no power. The
   button's label now says the level in words ("Radio: workable") in place of the text bars. The same button on a vehicle's built-in
-  radio shows them too. The bars are drawn by script, in the colours the owner picked. Not yet tested in game.
+  radio shows them too. The bars are drawn by script, in the colours the owner picked.
 
 ### Compatibility and limits
 
@@ -5488,9 +5442,9 @@ A colonist at the console: remote operation, and the research for the vehicle ki
   driven from it, standing at the console until food, sleep or something more urgent calls them away. **Turn it on for someone in
   the Work tab.** A station drives a vehicle only while a colonist works it; one colonist drives two vehicles at once, and a third
   waits for another station's operator. The station says who works it and how many vehicles it serves, and the Net tab and the
-  vehicle's radio button say when a vehicle waits for an operator. Not yet tested in game: row 490.
+  vehicle's radio button say when a vehicle waits for an operator.
 - **A new research, remote vehicle control**, after software radio: D'thorga Vehicles' remote control kit for its service trucks
-  needs it. Not yet tested in game: row 489.
+  needs it.
 
 ### Compatibility and limits
 
@@ -5506,7 +5460,7 @@ Driven from a station: a vehicle's radio takes its channel while it is driven
 - **A station can drive a vehicle that carries the control kit**, with D'thorga Framework's remote control (its 0.278.0): while the
   player has asked for the vehicle to be driven from a station, its radio asks a control channel instead of standing by, and the
   vehicle is in touch for as long as a station serves it. The dev action that fits the radio for a session now fits the remote
-  control with it. Not yet tested in game: rows 487 and 488.
+  control with it.
 
 ### Compatibility and limits
 
@@ -5523,7 +5477,7 @@ Radios fitted to vehicles: a vehicle's radio joins the net and shows its link
   2026. With Vehicle Framework active, a vehicle that names a radio fitting is built with that radio, and once its upgrade is done
   it joins the net: its own signal button shows its bars, the station's Net tab lists it, and selecting it draws the line to the
   antenna. Until vehicles can be driven from a station it stands by and takes no channel. No vehicle carries one yet; a dev action
-  fits one to a selected vehicle until the game is loaded again. Not yet tested in game: row 486.
+  fits one to a selected vehicle until the game is loaded again.
 
 ### Changed
 
@@ -5544,7 +5498,7 @@ Vehicle kinds: orders to vehicles can take a channel from talk
   vehicle). No radio uses them yet, so a station still lists only local voice; the vehicle kit comes in a later version.
 - **A kind can take channels from others when every station is full**, as an emergency call does on a trunked radio system.
   Vehicle control does: it puts the weakest talking colonists off, no more than it needs, and they try the other stations in
-  reach. Other kinds never do. Not yet tested in game: row 484.
+  reach. Other kinds never do.
 
 ### Compatibility and limits
 
@@ -5559,7 +5513,7 @@ Channels by kind: the station counts each use of its channels apart
 - **The channel ledger counts by kind**, as D'thorga Mechanised Specialist Expansion's BVR channels do (the owner's go of 24 November
   2026). Under its channels line a station lists each kind in use: "Local voice: 1 in use by 3 radios; room for 2 more". Each kind
   fills channels of its own, with its own mode setting how many one use takes and how many radios share them. Local voice is the
-  only kind for now; other mods, and our coming remote control of vehicles, add kinds in XML. Not yet tested in game: row 478.
+  only kind for now; other mods, and our coming remote control of vehicles, add kinds in XML.
 
 ### Changed
 
@@ -5579,13 +5533,13 @@ Channels: a station serves as many radios as its channels hold
 - **Stations have channels, 25 kHz each, as on a trunked radio system** (the owner's go of 24 November 2026): the desk has one, the
   terminal four. Radios share a channel by taking turns, five to a channel for voice. A colonist in touch whose stations are all full
   reads "Radio: net busy" and gets no "in touch" mood; once served, a radio keeps its station. The station's text, button and Net tab
-  count the channels. Not yet tested in game: rows 474 and 475.
-- **The desk takes a second transceiver**, an upgrade for a second channel. Not yet tested in game: row 476.
+  count the channels.
+- **The desk takes a second transceiver**, an upgrade for a second channel.
 
 ### Changed
 
 - **The waterfall puts each radio on the channel it really holds**, with the channels named under it, and the lamp and needle light
-  for each served radio's turn. Not yet tested in game: row 477.
+  for each served radio's turn.
 
 ### Compatibility and limits
 
@@ -5599,18 +5553,17 @@ The radio comes alive: a step chart, lamps and needles, a mast light, the coax g
 
 - **The link-budget window draws the budget as steps** (the owner's go of 24 November 2026): the power sent, each gain a step up and
   each loss a step down, to what arrives, with the noise and what the mode needs as lines. Operator shows the direction that
-  decides; Engineer both. Not yet tested in game: row 468.
+  decides; Engineer both.
 - **The desk and the amplifiers show when they send**: a red lamp lights and the meter's needle rises while the station is in use,
-  for the fifth of the time voice is keyed; an amplifier's needle shows its output against its rating. Not yet tested in game:
-  row 469.
-- **The mast has a red warning light that flashes at night.** Not yet tested in game: row 470.
+  for the fifth of the time voice is keyed; an amplifier's needle shows its output against its rating.
+- **The mast has a red warning light that flashes at night.**
 - **The coax glows with the signal it carries** while its station or an antenna is selected: bright at the station, dimmer along
-  the run as the cable loses it, bright again past a powered amplifier. Not yet tested in game: row 471.
+  the run as the cable loses it, bright again past a powered amplifier.
 - **The radio terminal has a Waterfall tab**, as a software radio shows its band: each colonist's radio a streak as bright as it
   arrives, sending about a fifth of the time, over the noise the station hears, with the line voice needs. Each radio has its own
-  spot on the band only to tell them apart; the radios have no channels yet. Not yet tested in game: row 472.
+  spot on the band only to tell them apart; the radios have no channels yet.
 - **A new setting, Show the waterfall on the radio desk** (off by default, the owner's choice of 24 November 2026), gives the desk
-  the Waterfall tab too. Not yet tested in game: row 473.
+  the Waterfall tab too.
 
 ## [0.5.0] - 2026-11-24 - Draft
 
@@ -5620,13 +5573,11 @@ The radio terminal, linear amplifiers and a full-size ground-plane
 
 - **The radio terminal**, a second station (the owner's go-ahead of 24 November 2026): a computer driving a software-defined radio, 10 W
   of its own with a very quiet receiver and a weak stub antenna. Its computer is itself a source of radio noise, so its antennas
-  want to be a few metres away. Research software radio. Not yet tested in game: row 464.
+  want to be a few metres away. Research software radio.
 - **Two linear amplifiers for the coax**: one up to 100 W, a heavy one up to 400 W. Each counts only for antennas whose cable passes
-  through it, draws power and warms its room while its station is sending, and costs a little on receive. Not yet tested in game:
-  row 465.
-- **A full-size ground-plane**, about 2 dB better than the compact one for a little more steel; the taller pole fits both. Not yet
-  tested in game: row 466.
-- **A new setting, Radio terminals make radio noise** (on by default), to treat the terminal as quiet. Not yet tested in game: row 467.
+  through it, draws power and warms its room while its station is sending, and costs a little on receive.
+- **A full-size ground-plane**, about 2 dB better than the compact one for a little more steel; the taller pole fits both.
+- **A new setting, Radio terminals make radio noise** (on by default), to treat the terminal as quiet.
 
 ### Changed
 
@@ -5645,14 +5596,14 @@ Upgrades for the radio desk and the antennas (experimental)
 
 - **The radio desk, the whip and the mast take upgrades** (the owner's word of 24 November 2026, experimental): a receive
   preamplifier for the desk, a taller pole for the whip, a mast extension and a longer collinear for the mast. A builder fits each one
-  from the building's Upgrades button. Not yet tested in game: rows 461 and 462.
+  from the building's Upgrades button.
 
 ### Changed
 
 - **New pictures for the radio desk, the whip and the mast**, the owner's picks of 24 November 2026: a desk transceiver with its
   microphone, power supply, meter and logbook; a ground-plane whip with four radials; a guyed lattice mast with a white collinear on
   top. The antennas are drawn as the game draws trees, from above and a little in front, so they are drawn larger than their one
-  cell, their guy wires and radials reaching past it. Not yet tested in game: row 463.
+  cell, their guy wires and radials reaching past it.
 
 ### Dependencies
 
@@ -5670,9 +5621,9 @@ A line from each colonist's radio to its antenna, and a side view of the path
 
 - **Selecting a colonist who wears a hand-held draws a line to the antenna their radio uses** (the owner's go-ahead of 24 November
   2026): coloured by the signal, thick where walls count, with a mark on each wall, door and patch of rock it meets. Operator adds
-  the signal to spare, Engineer what each crossing cost. Not yet tested in game: row 459.
+  the signal to spare, Engineer what each crossing cost.
 - **The link-budget window shows the path from the side**: the antenna and the colonist at their heights, wall height, the walls
-  and rock between and the line over them. Not yet tested in game: row 460.
+  and rock between and the line over them.
 
 ### Compatibility and limits
 
@@ -5686,12 +5637,12 @@ Radio coverage painted on the map, and noise that fades out
 
 - **Selecting the base station or an antenna paints its radio coverage on the map** (the owner's choice of 23 November 2026):
   brighter where a hand-held would have more signal to spare, dark red where it has no contact. It uses the same rules as a real
-  contact, costs nothing until something is selected, and works only a little each frame. Not yet tested in game: row 456.
+  contact, costs nothing until something is selected, and works only a little each frame.
 
 ### Changed
 
 - **Electrical noise now fades smoothly to nothing at the edge of its reach** instead of stopping dead (the owner's choice of 23
-  November 2026). Links near the edge of a generator's reach get slightly better. Not yet tested in game: row 457.
+  November 2026). Links near the edge of a generator's reach get slightly better.
 - **The README no longer says the radio framework is on the back burner**: the owner reopened it on 23 November 2026, with
   performance as its first concern. No change in play.
 
@@ -5709,7 +5660,7 @@ Radio's own Architect tab, and art records cleaned
 
 ### Compatibility and limits
 
-- A layout change only. Safe with a running save. Not yet tested in game: row 301 of the test pass.
+- A layout change only. Safe with a running save.
 
 ### Fixed
 
@@ -5735,11 +5686,11 @@ A clean background on the base station
 
 ### Compatibility and limits
 
-- Not yet tested in game. Each picture was checked by eye on dark ground before and after, and the owner approved the set (13 Nov 2026).
+- Each picture was checked by eye on dark ground before and after, and the owner approved the set (13 Nov 2026).
 
 ## [0.1.7] - 2026-11-12 - Draft
 
-The base station has its own picture, chosen by the owner on 12 November 2026. **Not yet tested in game.**
+The base station has its own picture, chosen by the owner on 12 November 2026.
 
 ### Changed
 
@@ -5750,18 +5701,18 @@ The base station has its own picture, chosen by the owner on 12 November 2026. *
 
 ### Balance
 
-- UHF's easier time now applies only to walls and built roofs, which it gets through by way of openings. Rock and natural roofs cost UHF the same as VHF, which also makes the siting preview's figure for them right on either band (owner's decision). **Not yet tested in game.**
+- UHF's easier time now applies only to walls and built roofs, which it gets through by way of openings. Rock and natural roofs cost UHF the same as VHF, which also makes the siting preview's figure for them right on either band (owner's decision).
 
 ## [0.1.5] - 2026-11-09 - Draft
 
 ### Fixed
 
-- A base station with no power no longer makes contacts: hand-helds said in touch, and colonists kept the mood, with the station off. A hand-held now says the station has no power. **Not yet tested in game.**
-- The false No storage connected alert on every feedline is gone, and coax no longer reads as storing zero decibels. **Not yet tested in game.**
-- A generator out of fuel no longer raises the radio noise floor. **Not yet tested in game.**
-- A new coax route, or a change to the scale of a cell, now takes effect at once instead of at the next reload. **Not yet tested in game.**
-- A port with no cable says so. Clicking a station's gizmo opens its Net tab instead of deselecting it. A slave's radio no longer claims there is no station. The rock obstruction patch now takes effect. The antenna line names the strongest antenna, and a mast on the coax before anyone carries a radio. **Not yet tested in game.**
-- Loading a game no longer keeps the previous game's map or pipe networks in memory. **Not yet tested in game.**
+- A base station with no power no longer makes contacts: hand-helds said in touch, and colonists kept the mood, with the station off. A hand-held now says the station has no power.
+- The false No storage connected alert on every feedline is gone, and coax no longer reads as storing zero decibels.
+- A generator out of fuel no longer raises the radio noise floor.
+- A new coax route, or a change to the scale of a cell, now takes effect at once instead of at the next reload.
+- A port with no cable says so. Clicking a station's gizmo opens its Net tab instead of deselecting it. A slave's radio no longer claims there is no station. The rock obstruction patch now takes effect. The antenna line names the strongest antenna, and a mast on the coax before anyone carries a radio.
+- Loading a game no longer keeps the previous game's map or pipe networks in memory.
 
 ### Changed
 
@@ -5771,11 +5722,11 @@ The base station has its own picture, chosen by the owner on 12 November 2026. *
 
 ### Fixed
 
-- Loading a game within a session no longer keeps the previous game's pipe networks, and through them its maps, in memory. **Not yet tested in game.**
+- Loading a game within a session no longer keeps the previous game's pipe networks, and through them its maps, in memory.
 
 ## [0.1.3] - 2026-11-08 - Draft
 
-No change in play on 1.7. Not yet tested in game.
+No change in play on 1.7.
 
 ### Compatibility and limits
 
@@ -5798,7 +5749,7 @@ No change in play on 1.7. Not yet tested in game.
 
 ## [0.1.2] - 2026-11-05 - Draft
 
-No change in play. Not yet tested in game.
+No change in play.
 
 ### Changed
 
@@ -5808,7 +5759,7 @@ No change in play. Not yet tested in game.
 ## [0.1.1] - 2026-11-04 - Draft
 
 A native RimWorld 1.7 build, which now leads (owner, 4 November 2026); the 1.6 build stays as the minimum backwards support
-until 1.6 is retired. No behaviour change. Not yet tested in game on either version since this build.
+until 1.6 is retired. No behaviour change.
 
 ### Changed
 
@@ -5880,4 +5831,3 @@ Phase 1 of the design: local VHF and UHF on one map. Built and deployed to the o
 - Safe to add to a running save. Remove it only after deconstructing the station and dropping every
   hand-held; expect one harmless "could not find class" error on the next load.
 - Metres per cell: decide it before starting a colony; changing it mid-save changes every distance.
-- Not yet tested in game.

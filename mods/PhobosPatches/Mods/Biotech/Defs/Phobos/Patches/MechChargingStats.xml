@@ -3,7 +3,7 @@
   <!--
     A mech's information card shows what its recharger draws while it charges (D'thorga Patches 0.28.0; docs/development/mech-recharging-real-power.md).
     Shown only while mech rechargers draw real power (the worker hides it otherwise). Laid out like the game's own power stat (its max power
-    output). Not yet tested in game.
+    output).
   -->
   <StatDef ParentName="MechStatBase">
     <defName>PhobosMechRechargerDraw</defName>

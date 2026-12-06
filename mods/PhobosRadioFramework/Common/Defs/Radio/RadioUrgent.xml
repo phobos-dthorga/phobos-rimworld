@@ -3,8 +3,7 @@
   <!--
     Life on the air, slice 3 (Radio 0.76.0; docs/development/radio-life-on-the-air.md, RN16, RN17 and RN20). A colonist alone and in trouble
     calls for help on their hand-held; one who sees a threat arrive calls it in, and those who do not fight take cover; a colonist may be set
-    to carry a hand-held in their pack. Every figure and line here is an agent default, authored, for the owner to revise. Not yet tested in
-    game.
+    to carry a hand-held in their pack. Every figure and line here is an agent default, authored, for the owner to revise.
   -->
 
   <!-- Taking cover after a sighting: not to be given up for a passing whim [A]. -->

@@ -4,7 +4,7 @@
 the fuel pump (Framework 0.210.1) and the paddock button (Farming 0.7.3) from night 9's local run; then, from OpenAI's image API (the
 owner's choice, to match the parts pictures OpenAI drew, once the owner had topped up the account): the heavy-duty brakes, the
 clutch kit and the fuel pump's charging cable overlay (Framework 0.210.2) and the standard grain front (Farming 0.7.4). Eight paid
-pictures, two tries each, about US$0.42. Not yet tested in game.
+pictures, two tries each, about US$0.42.
 
 Night 9 (`.local/art/night-9.json`, 21 Nov 2026, 06:02 to 11:01) ran on the owner's go before bed: the fuel pump on the old style
 model (v1) with our depot bay and parts bench as style references, then the training of the new house style model (house-v1, our own

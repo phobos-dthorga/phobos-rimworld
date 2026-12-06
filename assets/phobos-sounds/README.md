@@ -18,7 +18,7 @@ and the review aids: [sound generation](../../docs/development/sound-generation.
 | [sling-latch.json](requests/sling-latch.json) | The cargo hook latching onto a sling load (S128) | Run 12 Nov 2026; agent's provisional pick in Framework 0.101.0 |
 | [sling-latch-2.json](requests/sling-latch-2.json) | A fresh set for the hook latch, two new wordings | Run 16 Nov 2026; the owner's pick, r2d-94, in Framework 0.114.4 |
 
-**Shipped (not yet tested in game):** the four pilot picks on 10 Nov 2026, and every later pick, written into D'thorga Framework, Medical and Vehicles by
+**Shipped:** the four pilot picks on 10 Nov 2026, and every later pick, written into D'thorga Framework, Medical and Vehicles by
 `python scripts/art/export_sound.py exports.json` ([exports.json](exports.json) says where each goes and which game sound it sits
 beside; [exported.json](exported.json) holds every figure). Measure the game's own sounds with `python scripts/art/game_sounds.py`.
 

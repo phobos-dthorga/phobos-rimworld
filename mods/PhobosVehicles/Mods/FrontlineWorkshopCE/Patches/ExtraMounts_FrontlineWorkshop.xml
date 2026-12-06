@@ -4,7 +4,7 @@
        mounts", SD47; the owner's card of 26 Nov 2026). Its standalone guns, set on our gun ring by role: the M1919, PKM and MG3 on every
        truck with a ring, the M2HB, DShK and Mk 19 on the Talus and the Kelly; either/or with our own guns, worked by the ring's gunner.
        Loaded only with Combat Extended too, as its guns load only from its Combat Extended folder and fire its rounds. Used by Def name only;
-       nothing of theirs is copied. Costs, work and weights authored [A], the weights as our guns of the same class.  Not yet tested in game. -->
+       nothing of theirs is copied. Costs, work and weights authored [A], the weights as our guns of the same class. -->
   <!-- Tipper. -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_Tipper_UpgradeTree"]/nodes</xpath>

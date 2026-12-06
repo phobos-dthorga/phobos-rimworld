@@ -2,7 +2,7 @@
 
 **Built in D'thorga Framework 0.44.0 and D'thorga Vehicles 0.17.0; its own pictures and the heavy-duty fan in Framework 0.98.0 and Vehicles 0.43.0 (12 Nov 2026, the owner's picks); 3 x 8 since Vehicles 0.51.0. Not yet tested in game, except the Busbar's new size and look (tested in game by the owner, 13 Nov 2026). Agent-authored for the owner to confirm.**
 **What was built differs from what follows in three places:** the battery buffer holds the grid up when the engine cannot, and since Framework 0.104.0 (owner, 12 Nov 2026) the set also creeps on it
-with the engine off (section "The hybrid", not yet tested in game); the
+with the engine off (section "The hybrid"); the
 `WorkLights` node is not built, because no moving vehicle light exists to reuse and a light at the cable end would be in the wrong place; and the pictures were stand-ins drawn in
 code until 12 Nov 2026, when the owner's picks replaced them. With the owner away from the question, the agent took its own lean on the open questions below: the cable end transmits and takes
 wires, fuel follows the grid's draw, no VOE tie-in, and the buffer is in the first tree. It replaces the
@@ -20,7 +20,7 @@ mast's art exists (Vehicles 0.105.1: the icon it first named was not drawn, whic
 
 ## Read this first
 
-- **Setting up needs someone aboard and the engine running (owner, 13 November 2026; Framework 0.106.1, not yet tested in game).** The
+- **Setting up needs someone aboard and the engine running (owner, 13 November 2026; Framework 0.106.1).** The
   owner found a set set up and feeding the grid with nobody aboard and its engine never started. Decided: setting up needs a crew aboard
   and the engine on; the crew may then leave it running unattended until it runs dry, is switched off or is packed up; a stopped engine
   stalls the work until someone aboard restarts it; the same rule for every vehicle of ours that sets up. Built in the shared set-up
@@ -68,7 +68,7 @@ done. It is also the smallest vehicle of the family and the one every other vehi
 ## The hybrid: driving on the battery (Framework 0.104.0)
 
 **The owner asked for it on 12 Nov 2026** (idea I2: "a small battery buffer on a diesel-electric, so it can creep quietly a short way on
-electricity alone"). Built in D'thorga Framework 0.104.0 on the battery buffer node the tree already had. **Not yet tested in game.**
+electricity alone"). Built in D'thorga Framework 0.104.0 on the battery buffer node the tree already had.
 
 | Behaviour | Lets the player | Stops them | Changes how they play |
 | --- | --- | --- | --- |
@@ -311,7 +311,7 @@ proposal, for the owner to revise.**
 | Not tested | Whether the difference shows in play depends on how hot a parked set runs at full load; the owner's first hot-weather camp will tell |
 
 `PhobosExhaustTurboGenerator` (built in Vehicles 0.135.0 with Framework 0.377.0; the owner, 28 Nov 2026: "Perhaps we add a turbo generator
-to our Busbar? As an upgrade, of course"). **Not yet tested in game: row 774.**
+to our Busbar? As an upgrade, of course").
 
 | Question | Answer |
 | --- | --- |

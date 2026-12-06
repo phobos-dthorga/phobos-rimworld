@@ -2,8 +2,7 @@
 
 **Status (6 Dec 2026):** **part B is built** (RMV10 to RMV15, Radio Framework 0.234.0 and Framework 0.478.0, on the owner's go of 6 Dec 2026 for
 the whole research round): not yet tested in game, test row 1951; **a `perf.py` recording before and after is owed** (the owner was
-asleep). **Part A's RMV1, RMV2 and RMV6 to RMV9 are built** (Framework 0.481.0, Radio Framework 0.236.0, slice 11): not yet tested in
-game, test row 1956; perf recording owed, before and after; what each row left owed is in its row. **RMV7's second half is built** (Radio
+asleep). **Part A's RMV1, RMV2 and RMV6 to RMV9 are built** (Framework 0.481.0, Radio Framework 0.236.0, slice 11): not yet tested in game, test row 1956; perf recording owed, before and after; what each row left owed is in its row. **RMV7's second half is built** (Radio
 Framework 0.257.0, on the owner's card of 6 Dec 2026 "Now"): not yet tested in game, test row 2004. **RMV9's enemy sorties are built** (Radio
 Framework 0.259.0, the same card): not yet tested in game, test row 2006. **RMV3 and RMV4 are built too** (slice 21,
 Framework 0.494.0, Radio Framework 0.246.0, with the owner's picks of 6 Dec 2026): not yet tested in game, test row 1975; see "RMV3 and RMV4
@@ -180,7 +179,7 @@ record says how its shadow was made.
 
 ## RMV3 and RMV4 as built (slice 21, 6 Dec 2026)
 
-Framework 0.494.0 and Radio Framework 0.246.0; test row 1975. **Not yet tested in game.** No setting is new: both are heard by other factions
+Framework 0.494.0 and Radio Framework 0.246.0; test row 1975. No setting is new: both are heard by other factions
 under the existing "Other factions hear our carried radars". Every figure is [A], for the owner to revise; the file is
 `Fittings_CarriedRadars.xml`.
 

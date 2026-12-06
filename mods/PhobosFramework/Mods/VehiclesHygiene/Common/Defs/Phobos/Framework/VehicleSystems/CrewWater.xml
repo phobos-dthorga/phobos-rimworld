@@ -4,7 +4,7 @@
     The crew water tank (Framework 0.232.0; docs/development/vehicle-accessories.md, Y2 and "Built: the crew water tank"), with Dubs Bad Hygiene
     only: without it water has no meaning, so none of this loads. A fitting in the vehicle's water tank bay, made from a kit; it holds 120 L
     (the rules Def's figure), weighs what it holds as cargo, and is refilled by the player's people: parked beside plumbing or a water bowser,
-    never by itself. Every cost, work, weight and figure is authored, agent defaults for the owner to revise. Not yet tested in game.
+    never by itself. Every cost, work, weight and figure is authored, agent defaults for the owner to revise.
   -->
 
   <ThingDef ParentName="PhobosCampKitBase">

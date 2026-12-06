@@ -6,7 +6,7 @@
     start-up by an installed mod's part where it suits the jet's weight, and by ours otherwise: RimThunder's turbine or our gas turbine
     assembly for each engine, never a car's engine block, wheels or suspension. Counts follow the real jet's layout where it is known (see
     the record): two engines, a nose leg and two main legs, a generator on each engine. The fuel tank, battery and hydraulic counts are
-    authored. What each part costs is the shared table's, held for the owner's review. Not yet tested in game.
+    authored. What each part costs is the shared table's, held for the owner's review.
   -->
   <Phobos.VehicleSystems.PhobosVehicleBillDef>
     <defName>PhobosBill_Prowler</defName>

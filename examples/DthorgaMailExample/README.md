@@ -1,7 +1,7 @@
 # D'thorga mail example mod
 
 A small, complete RimWorld 1.7 mod that adds to the mail of D'thorga Radio Framework (also spelt dthorga), for you to copy and
-rename. One half is XML only, and the other has a little C#. **Not yet tested in game.** [Mail and data for
+rename. One half is XML only, and the other has a little C#. [Mail and data for
 modders](../../docs/modding/mail-and-data.md) explains every part of it, and its examples are taken from these files.
 
 ## Read this first (gotchas)
@@ -13,8 +13,8 @@ modders](../../docs/modding/mail-and-data.md) explains every part of it, and its
 - **Rename before you publish**: the `packageId` first, then the `DthorgaMailExample` prefix everywhere, the namespace too. Never change
   either once players have your mod in a save.
 - **Never ship our two DLLs with your mod.** The project file leaves them out already.
-- **Taking it out of a save**: its friends by letter end, and letters already in the inbox lose their buttons. Not yet tested, so try it
-  on a throwaway colony.
+- **Taking it out of a save**: its friends by letter end, and letters already in the inbox lose their buttons. Try it
+  on a throwaway colony first.
 
 ## What it shows
 

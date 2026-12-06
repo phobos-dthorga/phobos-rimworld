@@ -5,7 +5,7 @@
     for every vehicle"; the owner's picks of 22 Nov 2026, from a list the agent drew up by looking at each vehicle's own picture). Each
     vehicle named here has an open load bed, so it may be fitted with a deck tent: a tent that stands on the bed, with a small room inside
     to walk into. Only the vehicle's Def is marked; nothing of its author's code, art or figures is changed. The rows give the tent's
-    inside, sized to the bed (authored): B over b a bed, E the flap, a dot the floor. Not yet tested in game.
+    inside, sized to the bed (authored): B over b a bed, E the flap, a dot the floor.
   -->
   <!-- The M1075 HEMTT: a tactical truck with a long flat load bed. Four beds. -->
   <Operation Class="PatchOperationAddModExtension">

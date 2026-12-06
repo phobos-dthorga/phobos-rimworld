@@ -12,5 +12,3 @@
 | Levelled against | the game's Meal_Eat (effective -43.4 LUFS) +0 dB, through volume 10 |
 | Result | -23.6 LUFS, true peak -3.2 dBTP, 4.06 s; flags: spiky |
 | File | sha256 386a23a6928436b747cc7fa1dbf6121f83161efeff78d5d736d830a3affe486b, made 2026-11-11 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

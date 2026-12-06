@@ -4,7 +4,7 @@
 of words on the back.** Your mod can add a kind of card with one Def and a small class, without D'thorga Radio Framework and without touching
 the tab. This guide goes from nothing to two cards of your own, following the example mod
 [`examples/DthorgaIdentityExample`](../../examples/DthorgaIdentityExample/README.md): copy it, rename it, build it, and see it in the tab.
-Every example below is taken word for word from its files. **The example is not yet tested in game.** The design is
+Every example below is taken word for word from its files. The design is
 [docs/development/identity-cards.md](../development/identity-cards.md). [Back to the modders' guides](README.md).
 
 ## Read this first (gotchas)

@@ -2,7 +2,7 @@
 
 How your own mod's crops can be harvested by D'thorga Farming's machines. Players start at [the mod's
 README](../../mods/PhobosFarming/README.md) and [the player guide](../player-guide/farming.md). How farming works, with every type
-and field, is in [the farming system page](../development/systems/farming.md). **Not yet tested in game.**
+and field, is in [the farming system page](../development/systems/farming.md).
 
 ## Putting a crop in a class
 
@@ -327,4 +327,4 @@ full, with their figures, in [the farming system page](../development/systems/fa
 ## Checks done
 
 Each version's checks (builds, unit tests, readings of the game's and Vehicle Framework's code) are in [the
-changelog](../../mods/PhobosFarming/CHANGELOG.md). **Nothing is tested in game yet.**
+changelog](../../mods/PhobosFarming/CHANGELOG.md).

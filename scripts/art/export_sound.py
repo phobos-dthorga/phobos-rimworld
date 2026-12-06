@@ -228,8 +228,7 @@ def record_text(spec, entry):
              f'through volume {spec["volume"]} |',
              f'| Result | {entry["result"]["lufs"]} LUFS, true peak {entry["result"]["true_peak"]} dBTP, {entry["result"]["seconds"]} s; '
              f'flags: {", ".join(entry["result"]["flags"]) or "none"} |',
-             f'| File | sha256 {entry["sha256"]}, made {entry["date"]} with {entry["ffmpeg"]} |', '',
-             'Not yet tested in game.']
+             f'| File | sha256 {entry["sha256"]}, made {entry["date"]} with {entry["ffmpeg"]} |']
     return '\n'.join(lines) + '\n'
 
 
@@ -251,8 +250,7 @@ def recording_record_text(spec, entry):
              f'through volume {spec["volume"]} |',
              f'| Result | {entry["result"]["lufs"]} LUFS, true peak {entry["result"]["true_peak"]} dBTP, {entry["result"]["seconds"]} s; '
              f'flags: {", ".join(entry["result"]["flags"]) or "none"} |',
-             f'| File | sha256 {entry["sha256"]}, made {entry["date"]} with {entry["ffmpeg"]} |', '',
-             'Not yet tested in game.']
+             f'| File | sha256 {entry["sha256"]}, made {entry["date"]} with {entry["ffmpeg"]} |']
     return '\n'.join(lines) + '\n'
 
 
@@ -273,8 +271,7 @@ def synthesis_record_text(spec, entry):
              f'through volume {spec["volume"]} |',
              f'| Result | {entry["result"]["lufs"]} LUFS, true peak {entry["result"]["true_peak"]} dBTP, {entry["result"]["seconds"]} s; '
              f'flags: {", ".join(entry["result"]["flags"]) or "none"} |',
-             f'| File | sha256 {entry["sha256"]}, made {entry["date"]} with {entry["ffmpeg"]} |', '',
-             'Not yet tested in game.']
+             f'| File | sha256 {entry["sha256"]}, made {entry["date"]} with {entry["ffmpeg"]} |']
     return '\n'.join(lines) + '\n'
 
 

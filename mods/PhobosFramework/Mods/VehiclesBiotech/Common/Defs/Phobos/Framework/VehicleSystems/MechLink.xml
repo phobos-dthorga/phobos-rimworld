@@ -5,8 +5,7 @@
        authored. The fitting goes in the control radio bay every land vehicle has (one fitting to a part, so a vehicle takes this or the
        Radio Framework's remote control kit there). It grants MechControl: linked to a mechanitor, the vehicle is driven through their
        bandwidth, 1, 2 or 3 by its size, within their command range. It draws on the battery and works only with that load on. Cost: an
-       advanced component for the receiver, as the other kits; weight, work and skill authored. It borrows a picture until its own is drawn.
-       Not yet tested in game. -->
+       advanced component for the receiver, as the other kits; weight, work and skill authored. It borrows a picture until its own is drawn. -->
   <ResearchProjectDef ParentName="PhobosResearchVehicleBase">
     <defName>PhobosResearch_MechVehicleLink</defName>
     <label>mechlinked vehicles</label>

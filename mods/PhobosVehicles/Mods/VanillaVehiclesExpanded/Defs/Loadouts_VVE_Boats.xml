@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!--
-    Vanilla Vehicles Expanded's boats (D'thorga Vehicles 0.132.0; docs/development/vehicle-standard.md, VS10). Not yet tested in game.
+    Vanilla Vehicles Expanded's boats (D'thorga Vehicles 0.132.0; docs/development/vehicle-standard.md, VS10).
 
     - The Trawler is a working fishing boat, and a trawler carries a galley for a crew who live aboard (general knowledge of fishing vessels; a
       Danish-built trawler's deckhouse with "galley with provision room", Fiskerforum's review, secondary). It keeps D'thorga Framework's boat

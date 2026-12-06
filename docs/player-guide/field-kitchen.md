@@ -6,7 +6,6 @@ D'thorga Vehicles. [Back to working vehicles](working-vehicles.md).
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing on this page yet ([what has been](tested-in-game.md)).
 - **It needs a clear patch beside it to set up**: 6 cells out, as long as the trailer, with no buildings, items, trees or people.
 - **Power is a bonus, never a need.**
 - **With Dubs Bad Hygiene the kettle needs water**, at camp and on the road. **Fill the Billy's tank or bring a bowser**, or the

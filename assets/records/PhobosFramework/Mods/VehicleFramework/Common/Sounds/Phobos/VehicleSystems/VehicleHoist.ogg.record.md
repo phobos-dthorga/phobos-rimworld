@@ -12,5 +12,3 @@
 | Levelled against | the game's Interact_Repair (effective -38.4 LUFS) -3 dB, through volume 17 |
 | Result | -26.0 LUFS, true peak -1.1 dBTP, 3.9 s; flags: spiky |
 | File | sha256 25dee483f293bb43300690bce026d3e2922cd4953381ef0008ae4baa5f5fa55a, made 2026-11-23 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

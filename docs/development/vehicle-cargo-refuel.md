@@ -1,7 +1,7 @@
 # Refuelling from cargo on the world map (18 Nov 2026)
 
 **Status (18 Nov 2026):** Built in D'thorga Framework 0.137.0 (caravans, row 193) and 0.139.0 (aircraft setting down on a journey, row
-197). **Not yet tested in game.** Not built: refuelling from cargo on a map, or pouring into an aircraft in the air.
+197). Not built: refuelling from cargo on a map, or pouring into an aircraft in the air.
 
 How flight works now: [systems/flight.md](systems/flight.md); this record keeps its history.
 
@@ -117,7 +117,7 @@ colony map. Decision 5 stands: nothing pours into an aircraft in the air. Instea
 
 **The gap:** a fuel bowser on the hitch gave its caravan nothing on the world map. Vehicle Framework's own refuelling takes fuel items
 from the caravan's members, and a bowser holds litres in a tank, riding in the hitch outside the caravan. The agent found it on
-22 Nov 2026; the owner said proceed. Row 335 of [the in-game test pass](in-game-test-pass.md). Not yet tested in game.
+22 Nov 2026; the owner said proceed. Row 335 of [the in-game test pass](in-game-test-pass.md).
 
 - **What it lets the player do:** run a long trip on a towed bowser, as on cans. **What it stops:** nothing. **How it changes play:**
   the bowser earns its tow: 2,500 litres behind a truck is a reach no load of cans gives. **What outside notices:** the caravan's

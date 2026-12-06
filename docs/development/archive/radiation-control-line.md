@@ -2,7 +2,7 @@
 
 The owner asked on 10 Nov 2026 for something "unique" for Rimatomics: like the build-menu markers some mods have for "vacuum beyond this
 point", one saying that "appropriate apparel for radiation protection (Rimatomics approved (TM)) must be adorned or changed into beyond
-this point", using D'thorga Framework wherever possible. **Built the same day; not yet tested in game.**
+this point", using D'thorga Framework wherever possible. **Built the same day.**
 
 ## Read this first
 

@@ -7,7 +7,6 @@
     vehicles are thrown and rolled by the blast wind rather than crushed, so weight decides (Glasstone and Dolan, 1977, 5.86-5.91; the
     Operation Teapot tank tests, WT-1123); rubber and canvas catch at two to four times the heat that burns bare skin (Glasstone and Dolan,
     Tables 7.35 and 7.40); a medium tank passes about a third of the dose at detonation, light armour most of it (Davidson, 1979).
-    Not yet tested in game.
   -->
   <Phobos.VehicleSystems.PhobosVehicleBlastRulesDef>
     <defName>PhobosVehicleBlastRules</defName>

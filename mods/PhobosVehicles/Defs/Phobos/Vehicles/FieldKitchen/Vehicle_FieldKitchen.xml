@@ -9,7 +9,7 @@
     Size 3 x 8 (the owner's sizes: "3 x 7 is the bare minimum", other trailers "at least vehicle sized or near"; 3 x 8 is the agent's reading). Its own picture
     since 17 Nov 2026 (the owner's pick of three paid attempts, a kitchen box van on the bowsers' chassis). Tent: 6 cells out from its side and its
     own length, inside 4 x 6, its flap at the front (agent layout); the dining annex (upgrade) adds 6 more cells in front of it. Cells run x -1 to 1, z -3 to 4, the front (the drawbar) north; set-out cells count out
-    from its side. Part keys are saved by position: append only, never reorder. Figures authored. Not yet tested in game.
+    from its side. Part keys are saved by position: append only, never reorder. Figures authored.
   -->
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_FieldKitchen</defName>

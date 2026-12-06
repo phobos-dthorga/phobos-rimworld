@@ -4,7 +4,7 @@
     The service yard (D'thorga Framework 0.210.0; docs/development/vehicle-service-yard.md; owner, 20 Nov 2026): a zone marked from the
     motor pool tab beside a dyno bay, where vehicles are worked faster, take turns on the dyno, are fuelled and wait. Its fuel pump, and the
     first three building upgrades (Framework core: Phobos.Framework.Upgrades). Every figure is authored [A], the owner's "as proposed, tuned
-    after play". Not yet tested in game.
+    after play".
   -->
 
   <!-- The fuel pump (owner: "a new fuel pump building"): a tank of its own, filled by haulers as the depot bay's is, filling the yard's

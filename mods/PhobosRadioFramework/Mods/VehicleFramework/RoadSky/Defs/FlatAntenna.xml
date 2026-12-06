@@ -6,7 +6,7 @@
        big-dish one. Read by Phobos.Radio.Vehicles.SatelliteDome.
 
        Authored, for the owner to revise: 3 dB of noise figure in its receiving amplifier, 1 A at 12 V for that, 6 kg, cost, work, skill and research. No least
-       weight of vehicle. Not yet tested in game. -->
+       weight of vehicle. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_SatelliteFlat</defName>
     <iconPath>Phobos/Radio/Fittings/SatelliteFlat</iconPath>

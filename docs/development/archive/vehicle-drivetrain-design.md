@@ -1,6 +1,6 @@
 # Vehicle drivetrain and engine speed: design (8 Nov 2026)
 
-A design record. **Built in D'thorga Framework 0.11.0 on 8 Nov 2026 (see [As built](#as-built-dthorga-framework-0110-8-nov-2026)); not yet tested in game.** The text above that section keeps its original scope. The owner asked on 8 Nov 2026 to introduce engine
+A design record. **Built in D'thorga Framework 0.11.0 on 8 Nov 2026 (see [As built](#as-built-dthorga-framework-0110-8-nov-2026)).** The text above that section keeps its original scope. The owner asked on 8 Nov 2026 to introduce engine
 speed (rpm) and, "if at all possible, a semi-realistic drivetrain provided we can maintain good performance". It was
 written while the [vehicle systems](../vehicle-systems-design.md) service was being coded, and checked afterwards against
 what D'thorga Framework 0.9.0 built (8 Nov 2026). It **adds** to that schema (one optional loadout field, one new Def type,
@@ -241,7 +241,7 @@ torque curve ending at zero.
 
 ## As built (D'thorga Framework 0.11.0, 8 Nov 2026)
 
-**Built and checked offline; not yet tested in game.** Code: `src/PhobosFramework.Vehicles/Rules/DrivetrainModel.cs` (game-free,
+**Built and checked offline.** Code: `src/PhobosFramework.Vehicles/Rules/DrivetrainModel.cs` (game-free,
 with the rule tests), `Systems/Powertrain.cs` (the vehicle's side), `Defs/PowertrainDefs.cs`, and the archetypes in
 `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/Drivetrains.xml`.
 

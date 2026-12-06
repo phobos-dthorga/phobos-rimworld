@@ -1,7 +1,7 @@
 # The service yard: servicing, tuning, fuelling and parking in one place (20 Nov 2026)
 
 **Status (21 Nov 2026):** built in D'thorga Framework 0.210.0, all of it: the zone and its cap, the work share, the dyno line, the fuel
-pump, bay trips aiming at yards, building upgrades with their first three, and the Fleet board's part. Not yet tested in game (rows 309
+pump, bay trips aiming at yards, building upgrades with their first three, and the Fleet board's part.
 to 312). **The fuel pump's picture and the charging cable's overlay are not made yet**; they come before the first test. The owner chose
 on 21 Nov 2026 to build it now rather than after the bay trips test, with all three upgrades and an overlay picture for the cable.
 

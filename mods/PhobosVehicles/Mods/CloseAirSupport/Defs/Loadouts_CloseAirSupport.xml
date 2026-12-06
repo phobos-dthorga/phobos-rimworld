@@ -3,7 +3,7 @@
   <!--
     Close Air Support: A-10 Warthog & Su-25 Frogfoot (potemkinvillager.CloseAirSupport): two twin-engined ground-attack jets on the
     fixed-wing framework, taken into the fold as the Harrier was (owner, 21 Nov 2026; docs/development/close-air-support-jets.md, which
-    lists every figure with its source). Not yet tested in game.
+    lists every figure with its source).
 
     Both jets carry two engines as two parts of their own (EnginePort, EngineStarboard), bound here as the Hind's are: with one engine out
     the turbine model halves the thrust available, so the other runs at or past its limits, hot, wearing its hot section (the real

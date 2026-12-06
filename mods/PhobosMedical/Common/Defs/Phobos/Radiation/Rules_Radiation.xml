@@ -3,7 +3,7 @@
   <!--
     The radiation model's figures (D'thorga Medical 0.21.0; docs/development/radiation-model.md). The dose bands, repair, timings and
     the harshness presets are in the game-free rule (RadiationRule), from the record's sources; these are the rest, all authored. The
-    first loaded instance wins; another mod may patch it in XML. Not yet tested in game.
+    first loaded instance wins; another mod may patch it in XML.
   -->
   <Phobos.Radiation.Defs.PhobosRadiationRulesDef>
     <defName>PhobosRadiationRules</defName>

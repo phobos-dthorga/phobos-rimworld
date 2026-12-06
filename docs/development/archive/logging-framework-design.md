@@ -4,7 +4,7 @@
 dev actions; phobos-log 1.0.0, pinned at `external/phobos-log` and adopted in Framework 0.33.0 and Patches 0.16.0; verbose logging in
 Framework 0.114.0 (below); a note after an error whose trace shows our code, Framework 0.170.0
 ([below](#saying-when-our-code-was-on-an-errors-path-framework-01700-19-nov-2026)). Not built: the JSON-lines sink, the schema and the shared reader, and the Ostranauts sink (outstanding work,
-L4 and L5). Not yet tested in game. The record below keeps its 8 Nov reasoning.
+L4 and L5). The record below keeps its 8 Nov reasoning.
 
 A design record. The owner's logs "keep exceeding some set limit" the game has in place; they proposed a logging framework of our
 own, built on generic concepts so every Phobos RimWorld mod takes part, possibly with a Rust core generic enough for other games.
@@ -211,7 +211,6 @@ but only in dev mode, and no code of ours wrote one. Built at the owner's pick (
   logger: Medical, Factory Additions, Water Tap and the radio framework.
 - Debug lines keep the budget's 400 a mod every ten minutes. If that proves too few for a real chase, the budget is the place to
   change (phobos-log, under its own rules).
-- Not yet tested in game.
 
 ## Saying when our code was on an error's path (Framework 0.170.0, 19 Nov 2026)
 
@@ -297,8 +296,8 @@ decompile (a category line reaches `Player.log` after the cap and the window bef
 | Slice | What | Status |
 | --- | --- | --- |
 | L1 | This record; the shim decompiles in `.local/decompiled/UnityStubs` and `Waylith.UnityCompat` | Done, 8 Nov 2026 |
-| L2 | `GameLogKeeper` (revive, bound, setting) and the storm counter in D'thorga Framework, with the probe dev actions and the benchmark (a minor version); the owner runs T1 to T5 | Built: Framework 0.28.0, 8 Nov 2026 (`Logging/GameLogKeeper.cs`, `Logging/HostLog.cs`, `Rules/GameLogRules.cs`, `Debug/LogProbeDebugActions.cs`); not yet tested in game |
-| L3 | Create `phobos-log` (owner names it; MIT; layers above); the rules and the RimWorld host sink; adopted by the Framework and D'thorga Patches (four prefixes become one category); other mods when next touched; `LoadReport` moves onto it | Built: phobos-log 1.0.0, Framework 0.33.0, Patches 0.16.0, 8 Nov 2026; not yet tested in game |
+| L2 | `GameLogKeeper` (revive, bound, setting) and the storm counter in D'thorga Framework, with the probe dev actions and the benchmark (a minor version); the owner runs T1 to T5 | Built: Framework 0.28.0, 8 Nov 2026 (`Logging/GameLogKeeper.cs`, `Logging/HostLog.cs`, `Rules/GameLogRules.cs`, `Debug/LogProbeDebugActions.cs`) |
+| L3 | Create `phobos-log` (owner names it; MIT; layers above); the rules and the RimWorld host sink; adopted by the Framework and D'thorga Patches (four prefixes become one category); other mods when next touched; `LoadReport` moves onto it | Built: phobos-log 1.0.0, Framework 0.33.0, Patches 0.16.0, 8 Nov 2026 |
 | L4 | The JSON-lines sink, the schema document and modkit's reader, when Ostranauts adopts or a need is named | Open |
 | L5 | The Ostranauts host sink (BepInEx) | Open |
 

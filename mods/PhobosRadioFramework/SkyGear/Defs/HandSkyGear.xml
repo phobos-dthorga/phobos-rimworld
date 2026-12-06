@@ -3,7 +3,7 @@
   <!--
     The hand-pointed beam (Radio 0.169.0; docs/development/radio-orbit-gear.md, SG8), beside a hand-held. It takes both hands, so it works for a caravan that has
     stopped, or for somebody standing idle in the open on a map no station serves (Phobos.Radio.Services.CaravanRadios.Ends, Phobos.Radio.Vehicles.StandingSets).
-    Its 10 dBi, weight, cost, work and skill are authored. Not yet tested in game.
+    Its 10 dBi, weight, cost, work and skill are authored.
   -->
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_HandBeam</defName>

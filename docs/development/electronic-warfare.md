@@ -2,17 +2,17 @@
 
 **Status (28 Nov 2026):** the owner opened the radio's Phase 3 the same day. **Slice 1 is built**: EW2 (noise by bandwidth), EW1
 (jamming as noise) and EW11 (the Busbar mast's switch), in Radio Framework 0.45.0, D'thorga Framework 0.355.0 and D'thorga Vehicles
-0.130.1 ([as built](#built-slice-1-27-nov-2026)); not yet tested in game (rows 706 to 708). **Slice 2 is built**: EW18 (jam the
-call), in Radio Framework 0.46.0 ([as built](#built-slice-2-27-nov-2026)); not yet tested in game (row 709). **Slice 3 is begun**: EW6
+0.130.1 ([as built](#built-slice-1-27-nov-2026)). **Slice 2 is built**: EW18 (jam the
+call), in Radio Framework 0.46.0 ([as built](#built-slice-2-27-nov-2026)). **Slice 3 is begun**: EW6
 (radio bays on aircraft) is built as batch 1 of [the vehicle standard](vehicle-standard.md#built-batch-1-27-nov-2026), with the real
 aviation bands the owner chose, in Radio Framework 0.49.0 and D'thorga Framework 0.356.0 (rows 710 and 711). **EW7 is built** (the flying
 relay, holding station and in transit, the owner's card), in Radio Framework 0.50.0 and D'thorga Framework 0.357.0 ([as
 built](#built-slice-3-the-flying-relay-27-nov-2026); row 715). **Slice 4 is built** (28 Nov 2026, the owner's card): EW10 (a radio
 jamming pod for any aircraft), EW4 (the Prowler's choice of radar, radios or both) and EW3 (jamming on links between tiles), in Radio
 Framework 0.75.0, D'thorga Framework 0.385.0, D'thorga Patches 0.51.0 and D'thorga Vehicles 0.135.1 ([as built](#slice-4-as-built));
-not yet tested in game (rows 814 to 816). **Slice 5 is built** (6 Dec 2026, the owner's card "Direction finding, then the follower"):
+**Slice 5 is built** (6 Dec 2026, the owner's card "Direction finding, then the follower"):
 EW12, a direction-finding set for any vehicle, in Radio Framework 0.262.0, D'thorga Framework 0.503.0 and D'thorga Vehicles
-([as built](#slice-5-direction-finding-as-built)); not yet tested in game (row 2018). Every other row is a
+([as built](#slice-5-direction-finding-as-built)). Every other row is a
 proposal; the radar simulation is a sketch only. The owner answered seven questions by card ([below](#questions-for-the-owner)).
 **Amended 6 Dec 2026** ([radio jammers](radio-jammers.md)): EW5's "noise is noise" now holds below the top tier of jammer, which may leave
 a gap for our own nets (the owner's card); and an all-bands jammer spreads over about 227.5 MHz since the aviation, military and marine
@@ -337,7 +337,7 @@ Each setting, when built, is reported to the owner in the reply that delivers it
 ## Built: slice 1 (27 Nov 2026)
 
 The owner opened Phase 3 and asked for this slice the same day ("Open Phase 3 and start the jamming-as-noise slice"). Built in Radio
-Framework 0.45.0, D'thorga Framework 0.355.0 and D'thorga Vehicles 0.130.1. **Not yet tested in game**: rows 706 to 708 of the
+Framework 0.45.0, D'thorga Framework 0.355.0 and D'thorga Vehicles 0.130.1. of the
 [test pass](in-game-test-pass.md). What differs from, or adds to, the rows above:
 
 | Row | As built |
@@ -370,7 +370,7 @@ first, with a station selected and the mast on radios.
 
 ## Built: slice 2 (27 Nov 2026)
 
-The owner's word the same day ("Start slice 2"). Built in Radio Framework 0.46.0. **Not yet tested in game**: row 709 of the
+The owner's word the same day ("Start slice 2"). Built in Radio Framework 0.46.0. of the
 [test pass](in-game-test-pass.md). What differs from, or adds to, EW18 above:
 
 | Piece | As built |
@@ -392,7 +392,7 @@ per tick; on a map with no jammer it returns at once.
 ## Built: slice 3, the flying relay (27 Nov 2026)
 
 The owner's card of the same day: "Both a 'hold station' order and in transit". Built in D'thorga Framework 0.357.0 and Radio Framework
-0.50.0. **Not yet tested in game**: row 715 of the [test pass](in-game-test-pass.md).
+0.50.0. of the [test pass](in-game-test-pass.md).
 
 | Piece | As built |
 | --- | --- |
@@ -445,7 +445,7 @@ Under the existing setting **Jamming reaches radios** (on); the pod's own switch
 ### Slice 4, as built
 
 Built in Radio Framework 0.75.0, D'thorga Framework 0.385.0, D'thorga Patches 0.51.0 and D'thorga Vehicles 0.135.1, as designed above.
-**Not yet tested in game**: rows 814 to 816 of the [test pass](in-game-test-pass.md). Only what the design leaves open is written here.
+of the [test pass](in-game-test-pass.md). Only what the design leaves open is written here.
 
 | Piece | As built [A] |
 | --- | --- |
@@ -471,7 +471,7 @@ that names no bands), which the radar record's jamming by the sum (RD5) may revi
 ## Slice 5: direction finding, as built
 
 Radio Framework 0.262.0, D'thorga Framework 0.503.0 and D'thorga Vehicles (6 Dec 2026), on the owner's card "Direction finding, then the
-follower" (`direction-finding-next`, step 4 of the 6 Dec 2026 handoff). Not yet tested in game: row 2018. Every figure is authored [A].
+follower" (`direction-finding-next`, step 4 of the 6 Dec 2026 handoff). Every figure is authored [A].
 
 - **A fitting, not yet a station upgrade** [A]. The direction-finding set (`PhobosFitting_DirectionFinder`, the Radio Framework's vehicle
   defs) goes in a new **direction finder mount** on every land vehicle, boat and aircraft base, the generator set and the trains

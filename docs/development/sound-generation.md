@@ -1,7 +1,7 @@
 # Sound generation: research and pipeline (10 Nov 2026)
 
 **Status:** the tools are built and tested offline; the pilot ran on 10 Nov 2026, and the owner's four picks shipped in Framework 0.71.0,
-Medical 0.12.0 and Vehicles 0.31.0 (see [Into the game](#into-the-game-built-10-nov-2026-not-yet-tested-in-game)). **Not yet tested in game.**
+Medical 0.12.0 and Vehicles 0.31.0 (see [Into the game](#into-the-game-built-10-nov-2026)).
 Since then the catalogue's phases have shipped: 117 sounds in all on 17 Nov 2026 ([sound catalogue](sound-catalogue.md)).
 **Real recordings (19 Nov 2026):** a real, named machine may now sound like itself from public-domain or CC0 recordings ([below](#real-recordings-19-nov-2026)); the V-22 Osprey's 17 candidate cuts are on a listening page, none picked.
 
@@ -276,7 +276,7 @@ then picked ElevenLabs Sound Effects v2 loops (paid). Stable Audio 3 is the loca
 Synthesis from code is not offered as the main route again. A physical engine model such as Ange Yaghi's
 [Engine Simulator](https://github.com/ange-yaghi/engine-sim) (MIT) is a different thing and stays an idea for engines only.
 
-## Into the game (built 10 Nov 2026; not yet tested in game)
+## Into the game (built 10 Nov 2026)
 
 - RimWorld loads `.wav`, `.mp3` and `.ogg` from a mod (`Verse.ModContentLoader.AcceptableExtensionsAudio`, read with
   `scripts/query-code.py`). A picked sound would ship as `.ogg` under the mod's `Sounds/` folder with a `SoundDef`.

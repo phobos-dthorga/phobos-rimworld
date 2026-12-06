@@ -5,7 +5,7 @@
     the game's own (in every copy, DLC or not), made when the first person goes in and removed once nobody is inside and the vehicle stands
     on a map. Its edge is the cabin's wall, so no wall is built. The seat, litter and way out are our own pictures (the owner's picks of
     25 Nov 2026, Framework 0.280.1), the bunks our swag and the tanks our ferry tank fitting's. The temperature below, 21 degrees C, is only the fallback: since Framework 0.230.0 a cabin
-    takes its vehicle's cab temperature where the vehicle's Cabin system works one out (DeckTentAir). Not yet tested in game.
+    takes its vehicle's cab temperature where the vehicle's Cabin system works one out (DeckTentAir).
   -->
   <BiomeDef>
     <defName>PhobosVehicleCabinBiome</defName>

@@ -1,7 +1,7 @@
 # Doctors replace missing body parts (1 Dec 2026)
 
 **Status (3 Dec 2026):** built in D'thorga Medical 0.40.0, its button on every patient from 0.44.0, the
-grade set fitted first from 0.45.0; not yet tested in game (rows 910, 1019, 1024).
+grade set fitted first from 0.45.0.
 
 ## Where it came from
 

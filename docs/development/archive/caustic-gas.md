@@ -184,7 +184,7 @@ The proposal above, built as written except for these (agent choices unless mark
 
 ## Built 8 Nov 2026 (D'thorga Medical 0.8.0)
 
-The owner's answers to the open points (8 Nov 2026). **Not yet tested in game.**
+The owner's answers to the open points (8 Nov 2026).
 
 - **Lasting eye damage: our own scarred cornea**, partial, by how bad the injury was. A caustic eye injury that reached the burned stage
   (0.6) leaves `PhobosBurns_CornealScarring` on that eye when it heals: from a faint trace at 0.6 to dense at 1 (D'thorga Framework's
@@ -219,7 +219,7 @@ Times are game time, and the gas thins as it spreads, so treat them as rough.
 
 ## Results from play
 
-None yet. Built in 0.7.0, not yet tested in game.
+None yet. Built in 0.7.0.
 
 ## Open points and upstream
 

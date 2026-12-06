@@ -6,7 +6,7 @@ workshop](vehicle-workshop.md#the-workshop-buildings). [Back to vehicles on the 
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#vehicles-on-the-road) lists for vehicles on the road.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#vehicles-on-the-road), for vehicles on the road.
 - **Give somebody Drive work.** It starts off for everyone (the Work tab's **Drive** column). With nobody on it, vehicles that need
   the dyno bay wait where they are.
 - **Fit a recovery winch to one sturdy truck** and leave it parked with nobody aboard: it tows what cannot drive to the bay.

@@ -8,7 +8,7 @@
        only with that load on. Since Radio 0.113.2 it is the only way to fit the kit (the owner's card of 30 Nov 2026, "Fitting only"):
        our five service trucks had their own upgrade node too, offered beside it, and a truck saved with that node done is given this
        fitting instead (replacesUpgradeNodes). Its cost matches the node's (the owner, 25 Nov 2026: an advanced component). Load, weight, work and skill authored. It borrows the radio's signal icon until
-       its own is drawn. Not yet tested in game. -->
+       its own is drawn. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_RemoteControlKit</defName>
     <iconPath>Phobos/Radio/UI/Signal</iconPath>

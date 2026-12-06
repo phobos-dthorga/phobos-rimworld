@@ -1,10 +1,10 @@
 # Radio stations: the radio desk and the radio terminal (24 Nov 2026)
 
-**Status (27 Nov 2026):** partly built. Seats at the desks and calls at a desk taking a channel are built in Radio Framework 0.51.0 ([seats](#seats-at-the-desk-radio-0510)), not yet tested in game (rows 720 to 722). The channel ledger is built in Radio Framework 0.7.0
-([below](#channels-radio-070)) and counts by kind since 0.8.0 ([kinds](#kinds-radio-080)), not yet tested in game. The radio terminal, both linear amplifiers and the full-size ground-plane are built in Radio
-Framework 0.5.0 ([as built](#as-built-radio-050-24-nov-2026)), not yet tested in game. The building upgrades for the radio desk and
+**Status (27 Nov 2026):** partly built. Seats at the desks and calls at a desk taking a channel are built in Radio Framework 0.51.0 ([seats](#seats-at-the-desk-radio-0510)). The channel ledger is built in Radio Framework 0.7.0
+([below](#channels-radio-070)) and counts by kind since 0.8.0 ([kinds](#kinds-radio-080)). The radio terminal, both linear amplifiers and the full-size ground-plane are built in Radio
+Framework 0.5.0 ([as built](#as-built-radio-050-24-nov-2026)). The building upgrades for the radio desk and
 both antennas are built in Radio Framework 0.4.0
-([below](#building-upgrades-radio-040)), not yet tested in game. The radio terminal and the linear amplifier are designed, not built;
+([below](#building-upgrades-radio-040)). The radio terminal and the linear amplifier are designed, not built;
 their pictures, the desk's, the whip's and the mast's are bought and wait for the owner's picks
 (`assets/phobos-radio/requests/paid-1-record.md`).
 
@@ -160,7 +160,7 @@ second): a sort and a few dictionary lookups per radio. Asking who is keyed is a
 
 ### Kinds (Radio 0.8.0)
 
-The owner, 24 Nov 2026: "Start on Phase 2's ledger kinds next". **[O]** Built in Radio Framework 0.8.0, not yet tested in game.
+The owner, 24 Nov 2026: "Start on Phase 2's ledger kinds next". **[O]** Built in Radio Framework 0.8.0.
 
 - **A kind is a Def** (`Phobos.Radio.ChannelKindDef`: a label, a mode, an order) **[code]**. A radio names its kind
   (`CompProperties_Radio.channelKind`); one that names none is **local voice**, the only kind shipped today. The kind's mode sets
@@ -283,7 +283,7 @@ Card 4 is its own record: [the radio as the comms console](radio-comms-console.m
 - **A lesson in person** [O, the owner's words]: a teacher on the map sits beside the child at the child's desk when it has a seat free
   for each of them (`RadioSchool.FindTeacher`), and neither takes a channel. **The lesson counts at the game's full lesson rate** [O,
   the Decisions page, 28 Nov 2026, "The full lesson rate", over "The radio's rate"]: built in Radio 0.56.0 as the rules' figure
-  `schoolInPersonFactor`, 1, beside the radio's 0.75; not yet tested in game (row 722).
+  `schoolInPersonFactor`, 1, beside the radio's 0.75.
 - **A seat something stands on** (a station built earlier, with a wall or a machine where a colonist now sits) is named in the
   station's pane; a desk whose seats are all blocked is passed over.
 - **A desk of another mod's with no spots** is worked standing beside it, as before.

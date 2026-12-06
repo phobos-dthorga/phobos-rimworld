@@ -3,7 +3,7 @@
 **Status (21 Nov 2026):** built in D'thorga Framework 0.207.0 and D'thorga Vehicles 0.92.0 at the owner's word ("Build, please"),
 with every answer below and its two pictures, picked by the owner the same day (the liner panel, and a quilted liner icon); a
 fault-read's fixes in Framework 0.209.0 and Vehicles 0.94.0; other authors' vehicles marked as lined, through the shared fitted-equipment
-extension, in Framework 0.244.0 (the M2A3 Bradley first, Vehicles 0.107.1). Not yet tested in game: rows 304, 305 and 394 of the test pass.
+extension, in Framework 0.244.0 (the M2A3 Bradley first, Vehicles 0.107.1).
 [What differs from the design](#as-built-21-nov-2026).
 
 ## As built (21 Nov 2026)

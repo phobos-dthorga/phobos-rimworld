@@ -9,7 +9,7 @@ workshop](vehicle-workshop.md). [Back to the guide](README.md).
 
 ## Read this first
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#vehicle-damage-and-repairs) lists for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#vehicle-damage-and-repairs), for this chapter.
 1. **A destroyed part needs replacing before the vehicle is whole again.** At 0% it waits for supplies in the vehicle's cargo and
    a mechanic. **An engine or transmission costs the whole part**, made at the vehicle parts bench, and **a vehicle whose engine
    is destroyed cannot move** until it has a new one.

@@ -1,6 +1,6 @@
 # Universal hoppers: research and ideas (17 Nov 2026)
 
-**Status (17 Nov 2026):** UH1 and UH12 built in D'thorga Framework 0.125.0, UH3, UH5 and UH13's workings in Framework 0.127.0, UH2 in D'thorga Vehicles 0.63.0, the UH13 chute in Vehicles 0.64.0, UH6 in D'thorga Factory Additions 0.14.0 and UH9 as a guide note (owner's go, 17 Nov 2026; [what was built](#built-17-nov-2026)); not yet tested in game. UH16 was researched and stays parked. The other rows are ideas.
+**Status (17 Nov 2026):** UH1 and UH12 built in D'thorga Framework 0.125.0, UH3, UH5 and UH13's workings in Framework 0.127.0, UH2 in D'thorga Vehicles 0.63.0, the UH13 chute in Vehicles 0.64.0, UH6 in D'thorga Factory Additions 0.14.0 and UH9 as a guide note (owner's go, 17 Nov 2026; [what was built](#built-17-nov-2026)). UH16 was researched and stays parked. The other rows are ideas.
 
 How stations, yard and depots work now: [systems/stations-yard-and-depots.md](systems/stations-yard-and-depots.md); this record keeps its history.
 
@@ -253,7 +253,7 @@ Each tie-in gets a row in [the tie-in register](tie-in-register.md) in the chang
 ## Built (17 Nov 2026)
 
 The owner said go on orders 1 to 3 (UH1 with UH6, then UH2, then UH12), with stand-in art for the bunker, and answered four cards.
-Not yet tested in game: rows 167 to 169 of [the in-game test pass](in-game-test-pass.md).
+of [the in-game test pass](in-game-test-pass.md).
 
 | Row | Where | What differs from the idea above |
 | --- | --- | --- |

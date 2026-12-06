@@ -14,21 +14,21 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/mod-consolidation.md)).
 
-Version 0.60.0, built 7 December 2026 for House D'thorga. **Partly tested in game:** the Vehicle Framework fires part (owner,
+Version 0.60.0, built 7 December 2026 for House D'thorga. **Seen working in game:** the Vehicle Framework fires part (owner,
 10 November 2026: the stuck fires went out), one missile strike on an earlier version (owner, 7 November 2026), the Prison Labor
 guard, drone platforms kept topped up and drones called home in time, soldiers going back to their own guns, sidearms that loop
-being stopped, mech rechargers drawing real power, and the Nice Research Tab guard. Everything else is not yet tested in game.
+being stopped, mech rechargers drawing real power, and the Nice Research Tab guard.
 
 **How to play with it is in the player guide's [Patches chapter](../../docs/player-guide/patches.md).** Each version's changes are
 in the [changelog](CHANGELOG.md).
 
 ## Read this first (gotchas)
 
-- **Partly tested in game.** Besides the stuck vehicle fires and one missile strike on an earlier version (the version line
+- **Seen working in game.** Besides the stuck vehicle fires and one missile strike on an earlier version (the version line
   above), the owner has passed the Prison Labor guard, drone platforms kept topped up and drones called home in time, soldiers
   going back to their own guns, sidearms that loop being stopped, mech rechargers drawing real power, and the Nice Research Tab
   guard. The list, with dates and what passed only in part, is on the guide's [Tested in
-  game](../../docs/player-guide/tested-in-game.md#patches) page. **Everything else is not yet tested in game.**
+  game](../../docs/player-guide/tested-in-game.md#patches) page.
 - **Needs Harmony and D'thorga Framework 0.420.0 or later.** **Load it after the mods it patches**: its About file asks for that
   order, so RimSort sorts it for you. **Switch it on yourself**: nothing else requires it.
 - **RimWorld 1.7 only.**
@@ -52,7 +52,7 @@ in the [changelog](CHANGELOG.md).
   for the new list.
 - **Before removing it:** delete any bomb or rocket bills you added at an ammunition fabricator and any heavy casting bills at a
   rotary forger; **with Combat Extended, use up or sell your bomb cases, bomb fills and missile seeker heads**, delete their
-  bills, and **deconstruct turret hulls built under this mod** (not yet tested either way). Without it the Harrier's costs go back
+  bills, and **deconstruct turret hulls built under this mod**. Without it the Harrier's costs go back
   to its own, and with RimPacts its flight framework fails to load fully again. Every mod's steps are in [Removing a
   mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 - **After a missile strike, wait for the message that the blast has spent itself before saving**: a blast still running when you

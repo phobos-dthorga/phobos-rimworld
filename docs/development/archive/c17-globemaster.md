@@ -1,6 +1,6 @@
 # The C-17 Globemaster III in the fold (23 Nov 2026)
 
-**Status (23 Nov 2026):** built, not yet tested in game: D'thorga Framework 0.254.0 (four engines by wing; a named hold's weight), D'thorga
+**Status (23 Nov 2026):** built: D'thorga Framework 0.254.0 (four engines by wing; a named hold's weight), D'thorga
 Vehicles 0.111.0 (its systems), D'thorga Patches 0.40.0 (its build cost as a parts bill). Test rows 420 to 422.
 
 ## Read this first

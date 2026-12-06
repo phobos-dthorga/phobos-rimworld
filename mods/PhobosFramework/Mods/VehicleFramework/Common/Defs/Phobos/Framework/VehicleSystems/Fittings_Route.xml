@@ -6,7 +6,7 @@
        between two stops, with nobody aboard, and stops when its leader is lost. It draws on the battery and works only with that load on.
        Real basis: the US Army's leader-follower trucks, and the four that followed a crewed leader near Puckapunyal in June 2023. Cost:
        an advanced component for its controller, as the owner chose for the remote control kit; load, weight, work and skill authored.
-       Its own icon since the owner's pick of 30 Nov 2026. Not yet tested in game. -->
+       Its own icon since the owner's pick of 30 Nov 2026. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_RouteKit</defName>
     <iconPath>Phobos/VehicleSystems/Fittings/RouteKit</iconPath>

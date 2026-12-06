@@ -2,14 +2,13 @@
 
 **Status (26 Nov 2026):** the running survey (EM30) and the water bore (EM34) are built in D'thorga Framework 0.317.0
 ([as built](#as-built-framework-03170)), not yet tested in game (rows 565 to 567 of [the test pass](in-game-test-pass.md)); the
-reverse-osmosis kit is built in Framework 0.318.0 and Vehicles 0.124.0 ([as built](#the-reverse-osmosis-kit-as-built-framework-03180-vehicles-01240)), not yet tested in
-game (rows 570 to 572); the survey halt (EM31), the test hole (EM35), tipping into a depot (EM37), ambush choices (EM44) and wrecked
+reverse-osmosis kit is built in Framework 0.318.0 and Vehicles 0.124.0 ([as built](#the-reverse-osmosis-kit-as-built-framework-03180-vehicles-01240)); the survey halt (EM31), the test hole (EM35), tipping into a depot (EM37), ambush choices (EM44) and wrecked
 trailers (EM42) are built in Framework 0.322.0 ([the third round](#the-third-round-the-survey-halt-the-test-hole-tipping-ambushes-and-trailer-faults-framework-03220)),
-not yet tested in game (rows 582 to 586); paying ambushers is built in Framework 0.415.0 (row 1099), not yet tested in game; ground already read (EM32), the quarry halt (EM36), drop and hook (EM41), the
+to 586); paying ambushers is built in Framework 0.415.0 (row 1099); ground already read (EM32), the quarry halt (EM36), drop and hook (EM41), the
 ambush's hits, bogging (EM43) and grit (EM39) are built in Framework 0.324.0 ([the fourth round](#the-fourth-round-read-ground-quarries-drop-and-hook-gauntlets-bogging-and-grit-framework-03240)),
-not yet tested in game (rows 594 to 599); the radio mast (EM33) is built in Framework 0.325.0 and Radio 0.21.0
-([the radio mast](#the-radio-mast-em33-framework-03250-radio-0210)), not yet tested in game (rows 600 and 601); the Fleet board's road lines, relays and crewless supply runs (EM15) are built in Framework
-0.328.0 and Radio 0.22.0 ([the next round](#the-fleet-board-relays-and-supply-runs-framework-03280-radio-0220)), not yet tested in game (rows 608 to 612).
+to 599); the radio mast (EM33) is built in Framework 0.325.0 and Radio 0.21.0
+([the radio mast](#the-radio-mast-em33-framework-03250-radio-0210)); the Fleet board's road lines, relays and crewless supply runs (EM15) are built in Framework
+0.328.0 and Radio 0.22.0 ([the next round](#the-fleet-board-relays-and-supply-runs-framework-03280-radio-0220)).
 
 Rows EM30 and EM34 of [emergent play](vehicle-emergent-play.md#h-work-on-the-road-26-nov-2026), the second round of group H after
 [contracts](vehicle-contracts.md). The owner, 26 Nov 2026: "Build the running survey and water bore next", then, on the cards' options
@@ -194,7 +193,7 @@ What differs from the design above, or was settled while building:
 
 The owner, 26 Nov 2026: "build EM31, EM37, EM35, EM44, and EM42 next, please". No cards were asked for this round: the owner's earlier
 answers (EM35's insects, EM44's roll, EM42's "warn, then allow") are kept, and **everything else here is the agent's, for the owner to
-revise** (the open choices are in `config/decisions.json`). Not yet tested in game (rows 582 to 586 of [the test pass](in-game-test-pass.md)).
+revise** (the open choices are in `config/decisions.json`). of [the test pass](in-game-test-pass.md)).
 
 ### The third round: read this first
 
@@ -284,7 +283,7 @@ with Framework 0.317.0 to 0.321.0 loads with its bores in place.
 - **Cost to run**: nothing until an ambush; the convoy's move check looks at the wait list only while a convoy waits.
 
 **Paying them** (Framework 0.415.0 [O]: "All four, please", 3 Dec 2026, [the whole look](radio-help-and-favours.md#the-other-letters-and-windows-3-dec-2026);
-row 1099, not yet tested in game). A fourth choice, when the ambushers are people:
+row 1099). A fourth choice, when the ambushers are people:
 
 - **The price** is what raiders at home want by radio: 3 silver for each point of the ambush's strength, in 50s, at least 200 [A]. It comes from
   the silver the convoy carries, its towed trailers' too. No radio is needed: they are within shouting distance.
@@ -322,7 +321,7 @@ The owner, 26 Nov 2026, on the agent's next candidates: "let's do all of the can
 page: a moving convoy only for the ambush choice (as built), **"Some hits on the way"** for driving through, and **"Yes, as EM32 later"**
 for a reading deciding a map's ore. On bogging, by card: **its own or a mate's winch, a tow by another vehicle, a load of Talus stone,
 and waiting for the ground to dry** all free a stuck vehicle. Everything else here is the agent's, for the owner to revise. EM33, the
-radio mast, is its own round, below. Not yet tested in game (rows 594 to 599).
+radio mast, is its own round, below.
 
 ### The fourth round: read this first
 
@@ -411,7 +410,7 @@ first offered 7 km from a miscount of the game's tiles, then corrected it. At 30
 convoy could never be in reach off home's own tile. Asked whether 30 km was an assumption (it is an estimate: the game never says), the
 owner: **"We'll have to make adjustments for the sake of gameplay. Sometimes it's not always about realism but more about gameplay."**
 The agent offered 7 km (the walker's anchor); the owner went further: **"I'd even treat it as 1 tile = 1 km for the sake of radios."**
-So **the radio counts a tile as 1 km** for reach between tiles, a gameplay choice; the world stays about 30 km for everything else. This is the radio's first step into its phase 2, on the owner's cards. Not yet tested in game (rows 600 and 601).
+So **the radio counts a tile as 1 km** for reach between tiles, a gameplay choice; the world stays about 30 km for everything else. This is the radio's first step into its phase 2, on the owner's cards.
 
 | Option offered (26 Nov 2026) | Chosen |
 | --- | --- |
@@ -458,7 +457,7 @@ relay mast built on a tile**; for a crewless run, **a setting** between radio re
 another session (radio-autonomy) is formalising relays; it asked that relays be hops through the one link budget, the chain in the Radio
 Framework's core, sources behind a registry, relaying gated in one place, and a node's height one figure; its record is
 [radio advice and relays](radio-advice-and-relays.md), with the owner's relay cards (a repeater between tiles, all four kinds of relay
-site, hilltops by hilliness, plane-earth fading). Built to that, but for home stations and outposts as relays. Every figure is the agent's. Not yet tested in game (rows 608 to 612).
+site, hilltops by hilliness, plane-earth fading). Built to that, but for home stations and outposts as relays. Every figure is the agent's.
 
 | Option offered (26 Nov 2026) | Chosen |
 | --- | --- |
@@ -519,8 +518,7 @@ site, hilltops by hilliness, plane-earth fading). Built to that, but for home st
 ## Supply runs, round two (Framework 0.332.0)
 
 The owner, 27 Nov 2026: "1, 2, 3, and 4", the second of road-work-four's suggestions being the two simplifications 0.328.0 had left in
-supply runs; by card, **with a loading list it leaves once loaded, or when its time is up** ("Loaded, or time up"). Not yet tested in
-game (rows 632 and 633).
+supply runs; by card, **with a loading list it leaves once loaded, or when its time is up** ("Loaded, or time up").
 
 - **It drives to the map's edge**: leaving a colony's map, the truck takes Vehicle Framework's own exit spot
   (`CellFinderExtended.TryFindBestExitSpot`) and drives there through D'thorga Framework's errand driving (`VehicleAutoDrive`: the
@@ -539,7 +537,7 @@ game (rows 632 and 633).
 ## Supply runs, round three (Framework 0.335.0)
 
 The owner, 27 Nov 2026: "1, 2, and 4", the second being the truck parking near the stockpile at a colony; by card **"Your spot, else near
-its list"**. Not yet tested in game (row 641).
+its list"**.
 
 - **It parks to be loaded**: entering a colony stop, it drives (as an errand, `VehicleAutoDrive`) to the player's spot for that stop
   (`SupplyStop.parkCell`, set from the stop's menu with **Where it parks here**), else beside the nearest unforbidden stack of the first

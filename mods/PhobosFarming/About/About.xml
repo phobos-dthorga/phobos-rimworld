@@ -13,7 +13,7 @@ When the tank is full, the combine drives to a chaser bin, a field bin or a silo
 
 Each front takes only the crops it could really cut: the grain fronts take cereals, pulses and oilseeds. A corn header takes corn and sunflowers. Potatoes, hay and cotton need harvesters that come later. Other mods' crops are taken once they are placed in a class, with one short patch each: the README shows how.
 
-Not yet tested in game. Needs Vehicle Framework and D'thorga Framework.
+Needs Vehicle Framework and D'thorga Framework.
 
 Community-created content by House D'thorga (also spelt dthorga). Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
   <supportedVersions>

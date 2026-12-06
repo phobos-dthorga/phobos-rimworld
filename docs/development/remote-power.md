@@ -1,6 +1,6 @@
 # Power for far places: lines, towers and what feeds them (4 Dec 2026)
 
-**Status (5 Dec 2026):** **all of it is built.** [Part 1](#part-1-as-built) (Framework 0.455.0, Radio 0.206.0): RP1 to RP6, RP12 and the first half of RP9. [Part 2](#part-2-as-built) (Framework 0.457.0, Radio 0.210.0): RP7, RP8, the rest of RP9, RP10 and RP11. Not yet tested in game: rows 1661 to 1695 of [the test pass](in-game-test-pass.md).
+**Status (5 Dec 2026):** **all of it is built.** [Part 1](#part-1-as-built) (Framework 0.455.0, Radio 0.206.0): RP1 to RP6, RP12 and the first half of RP9. [Part 2](#part-2-as-built) (Framework 0.457.0, Radio 0.210.0): RP7, RP8, the rest of RP9, RP10 and RP11. of [the test pass](in-game-test-pass.md).
 
 **Where it came from:** the owner, 4 Dec 2026, asked what powers that radar's two sites: "Perhaps we can use our RTG design? It might need a few, but yeah. Or alternatively (or even as well), we can design a remote power solution and transmission towers. We can look to that Outpost mod and its code for inspiration."
 

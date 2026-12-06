@@ -16,7 +16,7 @@ in our refusal messages, written up below as a proposal.
 - **No new install is needed for our mods.** The installed builds load against the new Vehicle Framework: the gate's target check
   read every name we use, and its build compiled against them. The game update could not be diffed (no older copy of its assembly
   survives on disk, and Ludeon's notes for 5013 were not found); the target check is the evidence that our patches still land.
-- Everything below is read from Vehicle Framework's decompiled code, not seen in play. **Not yet tested in game.**
+- Everything below is read from Vehicle Framework's decompiled code, not seen in play.
 
 ## How it was checked
 

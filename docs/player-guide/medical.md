@@ -14,7 +14,7 @@ Rescue**, which handle care where a colonist falls; it handles what happens in b
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#medical) lists for this chapter.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#medical), for this chapter.
 - **Needs Harmony, D'thorga Framework and Vanilla Expanded Framework.** **Vanilla Gravship Expanded is strongly recommended** (it needs
   Odyssey): most of the oxygen kit uses its canisters and pipes. More Injuries and Combat Extended are optional.
 - **People in pain fetch their own painkillers by default. Check your drug policies first.**

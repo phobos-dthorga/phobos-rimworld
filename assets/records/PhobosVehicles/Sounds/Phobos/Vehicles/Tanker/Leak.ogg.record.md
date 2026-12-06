@@ -12,5 +12,3 @@
 | Levelled against | the game's HissSmall (effective peak -18.2 dB) -3 dB, through volume 15 |
 | Result | -28.5 LUFS, true peak -4.9 dBTP, 6.51 s; flags: highs, spiky |
 | File | sha256 08cc8ec6b46a581e308b2072528a2c7d54921a27772f81b3b007b63ba3b6962b, made 2026-11-11 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

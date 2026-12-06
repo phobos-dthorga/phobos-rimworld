@@ -9,7 +9,7 @@
     The bigger paste tank upgrade makes it hold 400 (authored) and gives it its larger picture, so no paste is stranded in a swapped piece (the
     owner's pick, 23 Nov 2026: "Both", spread across the variants and their upgrades: try 1 the standard tap, try 2 the bigger). Since Vehicles 0.129.3
     (Framework 0.347.0) the tap is made as soon as the upgrade is bought, its paste shows on the Billy's panel, a paste line beneath the tent or the
-    packed trailer fills it, and a caravan eats from it on the road. Not yet tested in game.
+    packed trailer fills it, and a caravan eats from it on the road.
   -->
   <ThingDef ParentName="PhobosBillyPieceBase">
     <defName>Phobos_BillyPasteTap</defName>

@@ -7,7 +7,7 @@
     exist only with both mods active, so these Defs carry MayRequire for Deep Pills inside the Medicines+
     folder, the way VFE Factory gates its antibiotics bill.
     Every figure is a port of the source recipe unless the comment or the README says
-    it is authored. Loaded only while the source mod is active (LoadFolders.xml). Not yet tested in game.
+    it is authored. Loaded only while the source mod is active (LoadFolders.xml).
   -->
 
   <PipeSystem.ProcessDef MayRequire="ODs.DeepPills">

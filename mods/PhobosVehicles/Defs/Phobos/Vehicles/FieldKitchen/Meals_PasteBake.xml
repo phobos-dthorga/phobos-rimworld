@@ -8,7 +8,7 @@
     vegetables make two, with a cook of 6, as the game's fine meal). No nutrition is made: three simple bakes hold what went in, unlike cooking raw food,
     so a bake trades nutrition for a better meal (agent's reading). What the paste was made from passes into the bake (PhobosKeepsIngredientsExtension).
     The fine bake is cooked at home stoves, and on the Billy only with its paste kitchen upgrade (Vanilla Nutrient Paste Expanded's tie-in). Values and
-    work authored, a little under the game's simple and fine meals. Not yet tested in game.
+    work authored, a little under the game's simple and fine meals.
   -->
   <ThingDef ParentName="MealCooked">
     <defName>PhobosMeal_PasteBakeSimple</defName>

@@ -8,12 +8,10 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.269.0, built 7 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.269.0, built 7 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game.** It builds and installs, but the owner has passed none of it in a colony yet
-  ([what has been](../../docs/player-guide/tested-in-game.md)).
 - **Needs D'thorga Framework and Vanilla Expanded Framework**, and **RimWorld 1.7**. Load it after Core, the DLCs, Harmony, Vanilla
   Expanded Framework and D'thorga Framework; its About file asks for that order, so RimSort sorts it for you. Harmony comes with
   D'thorga Framework. Convoys, aircraft and boats on the radio need Vehicle Framework.

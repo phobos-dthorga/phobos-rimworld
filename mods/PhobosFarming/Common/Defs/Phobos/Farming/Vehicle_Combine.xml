@@ -7,7 +7,7 @@
     19 Nov 2026 (assets/phobos-vehicles/requests/combine-pilot-record.md). The 16 tonnes empty, 250 kW, 9 tonnes of grain and every
     other figure are authored [A], labelled approximate: real mid-size combines run about 15 to 20 tonnes, 250 to 350 kW and 9,000 to
     12,000 litres of tank (general knowledge, not read from a source). Part keys are saved by position: append only, never reorder.
-    Cells run x -1 to 2, z -4 to 4, the front north. Not yet tested in game.
+    Cells run x -1 to 2, z -4 to 4, the front north.
   -->
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_Combine</defName>

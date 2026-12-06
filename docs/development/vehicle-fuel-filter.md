@@ -1,6 +1,6 @@
 # A fuel filter that clogs (28 Nov 2026)
 
-**Status (28 Nov 2026):** built in Framework 0.365.0, not yet tested in game (row 739); see [As built](#as-built-framework-03650). The
+**Status (28 Nov 2026):** built in Framework 0.365.0; see [As built](#as-built-framework-03650). The
 field fix (FF6) in Framework 0.374.0 (row 766). The
 owner chose by card to build all three of the schematic's missing parts, "each with its own record first" ([the schematic record](vehicle-schematic.md),
 M1), and answered this record's questions on the Decisions page the same day.
@@ -102,7 +102,7 @@ and an aircraft's engines stop in the air): **off by default** (the shared rule 
 
 ## As built (Framework 0.365.0)
 
-Not yet tested in game: row 739. What differs from the model above, and the choices the build made:
+What differs from the model above, and the choices the build made:
 
 - **Clogging follows the engine's load, not litres** (FF2; agent's choice): the systems have no reading of fuel through, and load stands in
   for it. 0.01 a full-load hour, about 250 running hours at a usual 40 % load; five times as fast on wholly dirty fuel.

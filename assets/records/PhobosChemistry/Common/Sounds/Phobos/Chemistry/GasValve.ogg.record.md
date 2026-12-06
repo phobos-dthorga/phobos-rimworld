@@ -12,5 +12,3 @@
 | Levelled against | the game's Metal_Drop (effective peak -22.7 dB) -6 dB, through volume 25 |
 | Result | -36.1 LUFS, true peak -16.6 dBTP, 1.28 s; flags: none |
 | File | sha256 167a78f8fa2fb7bdf33917df622746063f254ebe2bc08a8cbc468c556676bc90, made 2026-12-04 with ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers |
-
-Not yet tested in game.

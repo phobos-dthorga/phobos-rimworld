@@ -3,7 +3,7 @@
   <!-- The C-27J Spartan's upgrades (docs/development/vehicle-c27j.md, "The upgrade tree"): the defensive aids, which stand alone, and the
        three hold fits (D'thorga Vehicles 0.128.0), either/or with each other because each fills the hold: stretchers, the MC-27J gun kit
        and the fire-fighting tank. Each fit's weight is carried mass, taking cargo room (owner, 19 Nov 2026: "weight counts like cargo");
-       the weights are authored. Node keys are saved in the game: never rename or remove one. Not yet tested in game. -->
+       the weights are authored. Node keys are saved in the game: never rename or remove one. -->
   <Vehicles.UpgradeTreeDef>
     <defName>Phobos_C27J_UpgradeTree</defName>
     <modExtensions>

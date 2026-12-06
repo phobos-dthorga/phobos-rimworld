@@ -3,7 +3,7 @@
   <!--
     Wear and service (phase B of the design): an hour meter on the engine, breakdowns rolled the way the game rolls a building's
     (a mean time between failures), more often once a service is due and much more once it is overdue, and the service that resets
-    it. Design: docs/development/vehicle-systems-design.md. Not yet tested in game.
+    it. Design: docs/development/vehicle-systems-design.md.
 
     Labels:
     - The interval (120 running hours, overdue at 180) and every mean time between failures are authored. They count only hours

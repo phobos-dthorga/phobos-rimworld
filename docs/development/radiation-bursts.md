@@ -3,7 +3,7 @@
 **Status (7 Dec 2026):** built, at the owner's word: IRBM's warheads, the antigrain weapons and the nuclear boiler in D'thorga Framework
 0.358.0 and D'thorga Patches 0.47.0; DMS Legion's strike in Patches 0.48.0; the [Boomursh repair](#the-boomursh-repair-28-nov-2026)
 (our own fallout, held people brought out, the strike's armour and timing) in Framework 0.364.0, Patches 0.50.0 and Medical 0.37.0;
-[Dubs Rimatomics' strike](#dubs-rimatomics-strike-7-dec-2026) in Framework 0.504.0 and Patches 0.60.0. Not yet tested in game (rows 716
+[Dubs Rimatomics' strike](#dubs-rimatomics-strike-7-dec-2026) in Framework 0.504.0 and Patches 0.60.0.
 to 719, 736 to 738, 2026).
 
 The owner, 27 Nov 2026: "It seems that the tactical nukes from the IRBM mod don't have our realistic radiation modelling applied to

@@ -2,8 +2,7 @@
 <Defs>
   <!--
     BMP-1 IFV (Vehicle Framework): all four variants share the BMP-1's UTD-20 engine and weight (PhobosDrivetrain_BMP1). Their
-    engines and gearboxes are in the mod's parent Def (BMP1_RuntimeBase), which is why they showed no engine part as written. Not
-    yet tested in game.
+    engines and gearboxes are in the mod's parent Def (BMP1_RuntimeBase), which is why they showed no engine part as written.
   -->
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutLandHeavy">
     <defName>PhobosVehicleLoadout_BMP1</defName>

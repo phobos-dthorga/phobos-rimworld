@@ -4,7 +4,7 @@
     The Billy with Vanilla Nutrient Paste Expanded (D'thorga Vehicles 0.116.0; docs/development/vehicle-nutrient-paste.md, NP4 and NP5): the paste
     kitchen upgrade sets a paste tap in the kitchen tent at the next set-up, and lets the Billy's range cook the fine paste bake (the owner's choice:
     the grade depends on the trailer's upgrades). On its own row below our upgrades and the Dubs tie-in's (the trees' layout rule). The tap stands
-    beside the wash basin's cell, against the shelf wall, facing the aisle. Not yet tested in game.
+    beside the wash basin's cell, against the shelf wall, facing the aisle.
   -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_FieldKitchen_UpgradeTree"]/nodes</xpath>

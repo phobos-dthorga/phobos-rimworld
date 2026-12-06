@@ -178,7 +178,7 @@ clip for getting in and out, with two or three takes so a crew boarding does not
 
 ### V-22 Osprey (`Phobos_Osprey`; two turboshafts, proprotors)
 
-**Shipped in D'thorga Vehicles 0.85.0 with Framework 0.169.0** (19 Nov 2026; not yet tested in game): the owner's picks by question card
+**Shipped in D'thorga Vehicles 0.85.0 with Framework 0.169.0** (19 Nov 2026): the owner's picks by question card
 (`assets/phobos-vehicles/requests/osprey-night7-picks-record.md`). The idle, working-hard loop and landing are **real recordings** of the
 Osprey from public-domain DVIDS videos, each crediting its maker (the owner's rule of 19 Nov 2026 for real machines); the rest are
 generated. The engine loops keep one pitch: the recordings carry the proprotors' real rotor beat (20.55 Hz, 411 rpm), which a real
@@ -273,7 +273,7 @@ stays its own sound with no new code per device.
 | ID | Sound | Mod | Hook | Note |
 | --- | --- | --- | --- | --- |
 | S101 | Water running into bottles (short) | Water Tap | Code (a fill) | |
-| S102 | Base station: squelch and static (loop) | Radio | Code (while a station is in use) | **Built: Radio 0.16.0** (the owner's pick, 25 Nov 2026, try 131), while a station is in use; not yet tested in game |
+| S102 | Base station: squelch and static (loop) | Radio | Code (while a station is in use) | **Built: Radio 0.16.0** (the owner's pick, 25 Nov 2026, try 131), while a station is in use |
 | S103 | Hand-held: squelch tail and key-up | Radio | Code | **Built: Radio 0.16.0** (try 131), as the Radio button is pressed (agent's choice of when); the recording library with VK3PKT could still replace it |
 | S147 | Linear amplifier: its relay clacking in and out | Radio (0.5.0) | Code (as its station starts and stops sending) | **Built: Radio 0.16.0** (try 131; 132 was clipped), as the amplifier starts and stops sending |
 | S148 | Linear amplifier: its cooling fan under load (loop) | Radio (0.5.0) | Code (while sending) | **Built: Radio 0.16.0** (try 132, its loop joined where the dip was least), while sending |
@@ -425,7 +425,7 @@ everything". **Candidates only.** Nothing is wired. A session that builds a feat
 4. **Generic vehicle systems** (S4 to S16), and the stations (S81, S82).
 5. **Planned features** take their sounds as they are built (S110 onwards).
 
-## Shipped from the generic library (10 Nov 2026; Framework 0.75.0, Medical 0.13.0, Vehicles 0.34.0; not yet tested in game)
+## Shipped from the generic library (10 Nov 2026; Framework 0.75.0, Medical 0.13.0, Vehicles 0.34.0)
 
 S3 to S17 are in, except the field oxygen kit's part of S14, which waits for the device hook (S98). How each is hooked: stage sounds
 through `Effect_Sound` and `Effect_SoundLoop` in the system XML (tyre burst on the tyre breakdown, boiling, the knock while oil pressure
@@ -436,7 +436,7 @@ rule `StageSpec.Severe`; the jump-start sounds in its job. One-shots and the chi
 The setting "Vehicle system sounds on other mods' vehicles too" (on) sits under "D'thorga sounds volume". The game's own references
 for very short clips are matched by true peak (`scripts/art/game_sounds.py`), since a loudness meter reads them as silence.
 
-## Phase 1 shipped (11 Nov 2026; Framework 0.76.0, Vehicles 0.35.0; not yet tested in game)
+## Phase 1 shipped (11 Nov 2026; Framework 0.76.0, Vehicles 0.35.0)
 
 Engines, doors, air brakes and sputter for all seven vehicles (S20 to S25, S31 to S36, S41 to S46, S53 to S57, S63 to S67, S69 to S72;
 the test hull shares the Crawler's). **Engines follow the drive** (owner's choice: two loops blended): `PhobosEngineSoundExtension` on a
@@ -468,7 +468,7 @@ engine (the tipper) joined cleanly at one length and dipped at others.
 - **Steriliser (S93): skipped** for now.
 - Doors were answered on 10 Nov 2026 (one clip, a few takes), and the generic list was taken as proposed.
 
-## Phase 2 and medical shipped (11 Nov 2026; Framework 0.82.0, Vehicles 0.39.0, Medical 0.14.0; not yet tested in game)
+## Phase 2 and medical shipped (11 Nov 2026; Framework 0.82.0, Vehicles 0.39.0, Medical 0.14.0)
 
 **The owner took every one of the agent's shortlist leans** (11 Nov 2026, by question card) and accepted the mild clipping in the
 Crawler surfacing (seed 45) and the generator truck setting up (seed 44). S26 to S30, S37 to S40, S47 to S52, S58 to S62, S68, S73
@@ -506,7 +506,7 @@ The hooks went in first, silent until a Def named a sound, so the morning's pick
   one-shots that clipped on every seed, and steadier rewordings of three loops that had gaps on every seed: the ventilator, the hull's
   creaks and the lab).
 
-## Vehicles re-levelled (13 Nov 2026; Framework 0.108.1, Vehicles 0.51.1; not yet tested in game)
+## Vehicles re-levelled (13 Nov 2026; Framework 0.108.1, Vehicles 0.51.1)
 
 **The owner's report (evidence):** "the sounds seem to be rather quiet with the vehicles", with the D'thorga sounds volume at its default
 (100%), and "I have reference speakers by the way so this is in regard to the rest of the game." So the judgement is against the game's own

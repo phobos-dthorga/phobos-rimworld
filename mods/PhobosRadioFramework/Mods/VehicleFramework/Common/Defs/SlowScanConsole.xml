@@ -5,7 +5,7 @@
        craftable we have now"). Built around the slow-scan camera kit, in the slow-scan bay every land vehicle has (Loadouts_Default.xml). With
        it working, a passenger drives a truck with nobody aboard from a convoy; and its camera serves as the kit does for advice by radio.
        Weight is the kit's 4 kg and its bracket and wiring. Cost beside the kit, load, work and skill are agent defaults. Its picture was the kit's
-       until Radio 0.180.1, and is its own now (the owner's pick, 4 Dec 2026). Not yet tested in game. -->
+       until Radio 0.180.1, and is its own now (the owner's pick, 4 Dec 2026). -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_SlowScanConsole</defName>
     <iconPath>Phobos/Radio/Fittings/SlowScanConsole</iconPath>

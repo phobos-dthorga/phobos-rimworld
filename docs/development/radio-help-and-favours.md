@@ -1,6 +1,6 @@
 # Help by radio, and favours owed (3 Dec 2026)
 
-**Status (3 Dec 2026):** built in Radio Framework 0.159.0 (test rows 1072 and 1073) and 0.166.0 (rows 1097 and 1098; paying ambushers is row 1099). Not yet tested in game.
+**Status (3 Dec 2026):** built in Radio Framework 0.159.0 (test rows 1072 and 1073) and 0.166.0 (rows 1097 and 1098; paying ambushers is row 1099).
 
 The owner, 3 Dec 2026, of a letter saying Barracuda's Stream had lost its healer, which offered only to send someone or not: "I would think
 that a middle-of-the-road option should be given for things like this, especially given the features that we now have such as remote
@@ -32,7 +32,7 @@ Every figure marked [A] is an agent default, authored, for the owner to revise; 
 
 ## Favours owed
 
-**A favour also pays part of a rescue** from a breakdown ([dispatches](faction-dispatches.md#the-price), FD9): built in Radio 0.204.0, not yet tested in game (rows 1623 and 1624).
+**A favour also pays part of a rescue** from a breakdown ([dispatches](faction-dispatches.md#the-price), FD9): built in Radio 0.204.0.
 
 - **Goodwill with no room is remembered** [A]. Every **12** of it (a journey's worth) is one favour; at most **3** are owed. This counts
   for help given in person, for neighbours' calls, for the regional net's messages and (since 0.166.0) for settlements' contracts. Small gifts (a chat, a check-in, a guest's call) do not count.

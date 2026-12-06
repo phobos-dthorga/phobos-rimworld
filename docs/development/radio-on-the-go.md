@@ -144,7 +144,6 @@ unverified). Riders take part in chats, evening calls and neighbours' calls on t
 
 ## As built (Radio Framework 0.135.0, D'thorga Framework 0.399.0, 1 Dec 2026)
 
-Not yet tested in game (rows 948 to 956).
 
 - **The route**: `CallNeeds` and `RadioRoutes` (`AtDesk`, `OnTheGo`, `StillHolds`); the five desk menus (faction call, contest, expedition,
   picture) ask `AtDesk`, so their reasons are the hand-held's. **One difference found while building** [A]: at a desk, a contest, an
@@ -166,7 +165,7 @@ Not yet tested in game (rows 948 to 956).
 ## Round two: one gate and who hears (Radio Framework 0.135.0, 1 Dec 2026)
 
 From the code tidy's round two (`code-tidy-2026-12-01.md`, the owner's cards "who hears colony news", "free to take a call" and "one gate
-for hand-held calls"). Not yet tested in game (rows 974 to 976).
+for hand-held calls").
 
 - **One gate**: `RadioRoutes.OnTheGo` is asked by the Radio calls button and by every automatic call (advice, lessons, neighbours' and
   evening calls), which pass on the carrier it names; `RadioCallsOnTheGo.CanTake` is gone. Its drafted and gathering refusals joined the
@@ -181,7 +180,7 @@ for hand-held calls"). Not yet tested in game (rows 974 to 976).
 
 ## Round three: the link fitting and calls through home (Radio Framework 0.141.0, 3 Dec 2026)
 
-The owner's answers on D'thorga Companion's Decisions page, 3 Dec 2026, with every option offered. Not yet tested in game (rows 1021 and 1022).
+The owner's answers on D'thorga Companion's Decisions page, 3 Dec 2026, with every option offered.
 
 | Question | Options offered | Chosen |
 | --- | --- | --- |

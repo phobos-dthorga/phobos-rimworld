@@ -2,7 +2,7 @@
 
 **Status (17 Nov 2026):** built in D'thorga Framework 0.115.0 (T1, T9, T10, M1, M2, C2, T2, C4, T3, T4, W1, W4), 0.116.0 (and
 Vehicles 0.57.0: T8, M3, W2, W3) and 0.119.0 (T5 and T6, with the aircraft batch); not built: C3 (with hotboxing's cab air), and T7,
-T11, M4, W5, W6 and C6. Not yet tested in game. M4 was read on 17 Nov 2026: in a raid a vehicle that cannot move is emptied by Vehicle
+T11, M4, W5, W6 and C6. M4 was read on 17 Nov 2026: in a raid a vehicle that cannot move is emptied by Vehicle
 Framework's own orders, so it is a pillbox only at a base ([the reading](#m4-read-what-its-orders-do-with-a-vehicle-that-cannot-move-17-nov-2026)).
 
 A research and record round the owner asked for on 16 Nov 2026, after the destruction rule of Framework 0.114.5 ("parts doing real
@@ -276,7 +276,7 @@ tested in game (in-game test pass, checks 120 to 125). Agent choices made while 
 
 | Row | The owner's answer | Status |
 | --- | --- | --- |
-| T5, T6 stabiliser and sights | Yes, with the aircraft air-defence batch (one aiming hook) | **Built: Framework 0.119.0** (not yet tested in game). The shared hook was wrong: the Harrier's evasion and a turret's aim are separate. Without Combat Extended, a postfix on Vehicle Framework's `TurretShotReport.HitReportFor` scales the turret's hit factor; under it, a prefix on Combat Extended's own shot-angle function widens the sway (Framework 0.120.2: the wrapper 0.119.0 put round `VehicleTurret.ProjectileAngleCE` looped with the Mongoose's own wrapper and closed the game, 17 Nov 2026). 0.6 on the move, 0.7 in poor visibility, authored |
+| T5, T6 stabiliser and sights | Yes, with the aircraft air-defence batch (one aiming hook) | **Built: Framework 0.119.0**. The shared hook was wrong: the Harrier's evasion and a turret's aim are separate. Without Combat Extended, a postfix on Vehicle Framework's `TurretShotReport.HitReportFor` scales the turret's hit factor; under it, a prefix on Combat Extended's own shot-angle function widens the sway (Framework 0.120.2: the wrapper 0.119.0 put round `VehicleTurret.ProjectileAngleCE` looped with the Mongoose's own wrapper and closed the game, 17 Nov 2026). 0.6 on the move, 0.7 in poor visibility, authored |
 | T8 turret blown off | Now, a small change | **Built: Framework 0.116.0.** Vehicle Framework's own reaction, subclassed to follow the cook-off setting and to be set off by a cook-off blast; only tanks with an ammunition rack part (RimThunder's) |
 | M3 field re-fit | Yes, to a quarter | **Built: Framework 0.116.0.** The field-fix button (now Field repairs), twice a patch's work; a re-fitted part stays on the replacement list and out of free repair until replaced (agent's choice: so one component never stands in for a track) |
 | W2 the Crawler's instruments | Laboratories first, then sonar, listening last | **Built: Framework 0.116.0.** Loads in the boat loadout at shed ranks 1, 2 and 4, fitted by stat, drawing only while each works |
@@ -365,7 +365,7 @@ Frontline Workshop's towed 105 mm howitzer has no engine, so it gets none of our
 
 **Limits:** the words are hints from the weapons in the owner's game; a mod whose keys say nothing falls back on the crew test, and a
 weapon standing alone on another author's vehicle with no matching word reads as powered. The Roaring Tiger M1A2's top M2HB has no crew
-role that works it (the author's Def), so it never fires; not ours to fix, and nothing dire, so no report drafted. Not yet tested in game.
+role that works it (the author's Def), so it never fires; not ours to fix, and nothing dire, so no report drafted.
 
 ## Their 20 Nov 2026 updates: the Harrier, Hind and Mongoose now crash by themselves
 

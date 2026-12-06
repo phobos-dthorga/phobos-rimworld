@@ -8,7 +8,6 @@ the radio parts also need **D'thorga Radio Framework**.
 
 ## Read this first
 
-**Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 
 1. **A truck runs supplies only with the route kit fitted** (vehicle workshop). **With nobody aboard, it drives only while its route kit
    works and, with the Radio Framework, while home's radio reaches it** (or reached it to set off, if you choose that in the settings).

@@ -5,7 +5,7 @@
        held for the owner (the fault-read of 21 Nov 2026). Its Def
        gives every part the Skin class's Vehicle Framework rating; with Combat Extended the same class is 2 mm of steel and 4 MPa
        (Mods/CombatExtended loads only while Combat Extended is active). Every part is Skin: farm machines stop no bullet.
-       scripts/check-vehicle-armour.py holds each part here to its class in the Def. Not yet tested in game. -->
+       scripts/check-vehicle-armour.py holds each part here to its class in the Def. -->
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_Combine"]/components/li/armor</xpath>
     <value>

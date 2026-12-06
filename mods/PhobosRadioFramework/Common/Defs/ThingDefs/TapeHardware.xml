@@ -2,7 +2,7 @@
 <Defs>
   <!--
     The tape shelf, the tape recorder and its camera (Radio 0.223.0; docs/development/radio-care-mail.md, CL13, CL14, CL18 and CL19). The tape and its wallet are
-    D'thorga Framework's. Costs, work, skills and places are the owner's approved plan's, all authored. Not yet tested in game.
+    D'thorga Framework's. Costs, work, skills and places are the owner's approved plan's, all authored.
 
     Both are the game's own bookcase underneath (Phobos.Framework.Tapes.Building_PhobosTapeShelf), so tapes are put away in them as books are. Neither ticks, and both are
     drawn into the map's mesh, so a full one costs no more than an empty one.

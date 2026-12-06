@@ -7,7 +7,7 @@
        the centre"); its arc is the left side. Without Combat Extended it fires the game's autocannon shell, fed from steel at one and a
        half steel a round [A: a 30x173 mm cartridge is about 0.8 kg against steel's half kilogram]; with Combat Extended's ammunition system
        on, its real cartridges from the set named below, and our patch gives the bullet and the reach. Its picture is the owner's pick of
-       the slim barrel, the collar where it turns. Not yet tested in game. -->
+       the slim barrel, the collar where it turns. -->
 
   <!-- 18 ticks between shots is 200 a minute. A magazine of 150 [A]. -->
   <Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">

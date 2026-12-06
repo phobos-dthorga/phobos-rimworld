@@ -3,7 +3,7 @@
   <!--
     Hands at a plant (D'thorga Framework 0.426.0; docs/development/building-systems.md): bringing goods, emptying bins and lighting fires. The mending of a plant's
     parts is done by the builders' jobs in BuildingUpgrades.xml. With no plant on a map all three are skipped at once. Places in the order of work are authored:
-    feeding and emptying just below the game's own refuelling (140) and our topping up (139). Not yet tested in game.
+    feeding and emptying just below the game's own refuelling (140) and our topping up (139).
   -->
   <JobDef>
     <defName>PhobosFramework_FeedPlant</defName>

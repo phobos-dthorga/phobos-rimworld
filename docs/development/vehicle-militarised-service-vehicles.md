@@ -273,13 +273,13 @@ Classes are those of [the armour design](archive/vehicle-armour.md): Splinter 5 
   or from whether the design has guns (`VehicleEmp.cs:27-33`, `EmpRule.ClassFor`). A kit must be read per vehicle, at the time of the
   burst. Its 60 kg (shielded looms, filters, a spare control unit) is authored. A gun by upgrade still does not harden a truck: the
   owner chose the kit instead.
-- **Built (Vehicles 0.80.0, Framework 0.158.0; not yet tested in game):** engine and tank guards, run-flat tyres and EMP hardening on all
+- **Built (Vehicles 0.80.0, Framework 0.158.0):** engine and tank guards, run-flat tyres and EMP hardening on all
   five trucks, after the first-tier research **truck armour** (after flak armour; agent's choice of parent, 1,800 points). Each tree gives
   them their own row at the foot. EMP hardening is a vehicle stat (`Phobos_EmpHardening`): while it is above zero, `EmpHardeningPatch`
   lowers a part's rating to the rules' military one for that one call of Vehicle Framework's `ApplyEMPDamage`, and puts it back in a
   finalizer (`EmpRule.HardenedSeverity`, tested). Kit weights go in `Phobos_KitKilograms`, which the engine model already weighs. The
   second research tier and the under-fire switch come with the cab, in step 3: neither has anything to unlock or switch before it.
-- **Built (Vehicles 0.86.0, Framework 0.172.0; not yet tested in game):** the armoured cab (Rifle, 1,000 kg) and heavy cab plates
+- **Built (Vehicles 0.86.0, Framework 0.172.0):** the armoured cab (Rifle, 1,000 kg) and heavy cab plates
   (Armour-piercing rifle, +850 kg, needs the cab, second research tier **heavy truck armour**) on all five trucks; the ram bar (150 kg;
   Vehicle Framework's collision categories: harm taken from people, animals and buildings halved, harm dealt 0.50 to 0.75 and 2.5 to
   3.0, agent's figures); body plates on the Talus (tipping body, 1,100 kg), Ullage (tank shell, 1,400 kg) and Kelly (chassis, 900 kg).
@@ -332,7 +332,7 @@ Classes are those of [the armour design](archive/vehicle-armour.md): Splinter 5 
 
 ### The remote weapon station, built (Vehicles 0.119.0, Framework 0.285.0)
 
-Built 25 Nov 2026 on the owner's "Let's work on our own remote weapon station", not yet tested in game. What differs from the table
+Built 25 Nov 2026 on the owner's "Let's work on our own remote weapon station". What differs from the table
 above:
 
 - **A node of its own, not on a ring [A].** Neither the gun ring nor the hand-swung guns are built, so the station stands alone at
@@ -357,7 +357,7 @@ above:
 
 ### The gun ring, built (Vehicles 0.121.0, Framework 0.296.0)
 
-Built 25 Nov 2026 on the owner's cards ("Build the ring now"; the weapons block; the shield drawn by our code), not yet tested in game.
+Built 25 Nov 2026 on the owner's cards ("Build the ring now"; the weapons block; the shield drawn by our code).
 What differs from the tables above:
 
 - **A weapons block in each tree [O, 25 Nov 2026]:** the armour columns were full, so the ring (12, 12), the shield (17, 12) and the guns
@@ -380,7 +380,7 @@ What differs from the tables above:
 
 Built 26 Nov 2026 on the owner's "Let's do the smoke dischargers, ammunition locker, and extra gun mounts" and their cards the same day:
 **chemfuel each shot** without Combat Extended [O]; **a "Pop smoke when hit" switch, on, and raiders' trucks too** [O]; **a locker for rounds
-only** [O]; **extra mounts from GTek's MaxxPro and Frontline Workshop** [O] (the HUMVEE's left out). Not yet tested in game.
+only** [O]; **extra mounts from GTek's MaxxPro and Frontline Workshop** [O] (the HUMVEE's left out).
 
 **Smoke dischargers** [code: `Turrets_SmokeDischargers.xml`; Framework `Service/SmokeDischargers.cs`, `Rules/SmokeRule.cs`, tested]:
 

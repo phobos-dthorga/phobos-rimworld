@@ -1,6 +1,6 @@
 # Soil rules for D'thorga Farming: research and design (19 Nov 2026)
 
-**Status (4 Dec 2026):** [field care](#field-care-as-built-sl3-4-dec-2026) is built, in D'thorga Farming 0.9.0, all but its weeds; the Realistic rules and the moisture ledger are not (seed use is, in D'thorga Farming's [farm machines](farming-machines.md)). Nothing here is tested in game. The owner set its direction and answered every question it raised on 19 Nov 2026 (below). **Also built**: [rain that soaks the fields](#rain-that-soaks-the-fields-sl10-built-23-nov-2026) (SL10), in D'thorga Framework 0.269.0, a setting off by default, not yet tested in game.
+**Status (4 Dec 2026):** [field care](#field-care-as-built-sl3-4-dec-2026) is built, in D'thorga Farming 0.9.0, all but its weeds; the Realistic rules and the moisture ledger are not (seed use is, in D'thorga Farming's [farm machines](farming-machines.md)). Nothing here is tested in game. The owner set its direction and answered every question it raised on 19 Nov 2026 (below). **Also built**: [rain that soaks the fields](#rain-that-soaks-the-fields-sl10-built-23-nov-2026) (SL10), in D'thorga Framework 0.269.0, a setting off by default.
 
 The owner's words, 19 Nov 2026, asked how deep the soil and crop rules should go: "We offer configurable settings for the player to
 choose from. I'm honest in saying that I tend to be weird one out in enjoying soil chemistry, realistic farming, etc." On moisture:
@@ -119,7 +119,7 @@ moisture model, Terra Project (2019, abandoned), was found punishing by its play
 
 ## Rain that soaks the fields (SL10, built 23 Nov 2026)
 
-**Built in D'thorga Framework 0.269.0** (the setting **Rain soaks open fields**, off by default; not yet tested in game, row 446 of
+**Built in D'thorga Framework 0.269.0** (the setting **Rain soaks open fields**, off by default, row 446 of
 the test pass). The agent's proposal, the owner's Option A of 23 Nov 2026, and the owner's cards are below; what was built differs
 from the proposal only where the cards say.
 
@@ -194,7 +194,7 @@ The model is Farming Simulator 25 (GIANTS Software): a field has states the play
 ## Field care as built (SL3, 4 Dec 2026)
 
 **Built in D'thorga Farming 0.9.0 and D'thorga Framework 0.434.0**: the presets Off and Field care, acidity, nitrogen, phosphorus, potassium and humus for each field, lime and fertiliser spread by hand, and
-the hand soil test. **Not yet tested in game.** Weeds, rolling, mulching and the Realistic preset are not built. It came first so that D'thorga Chemistry's lime and urea have a use.
+the hand soil test. Weeds, rolling, mulching and the Realistic preset are not built. It came first so that D'thorga Chemistry's lime and urea have a use.
 
 **The owner's words**: "Go, start on the Farming jobs please ^,==,^".
 

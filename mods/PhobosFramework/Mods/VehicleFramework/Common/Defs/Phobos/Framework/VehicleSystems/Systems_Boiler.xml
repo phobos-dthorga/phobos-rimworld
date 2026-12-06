@@ -3,7 +3,7 @@
   <!--
     A steam locomotive's boiler (docs/development/vehicle-steam-design.md; figures from docs/development/steam-and-diesel-electric-research.md).
     The fire is lit while the locomotive is drafted with fuel aboard (Vehicle Framework's "engine running"); its fuel is the mod's own
-    (wood or chemfuel). Not yet tested in game.
+    (wood or chemfuel).
 
     Sources and labels:
     - Steam pressure is held as a share of the boiler's working pressure. Raising steam from cold took "approximately 3 to 7 hours"

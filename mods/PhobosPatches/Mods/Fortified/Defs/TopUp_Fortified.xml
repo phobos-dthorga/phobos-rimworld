@@ -10,7 +10,7 @@
 
     The three names are members of Fortified.CompMechPlatform as read on 18 Nov 2026 (the build of 12 Nov 2026): AmountToAutofill (its
     target less what it holds), Props.fixedIngredient and CostPerPawn. Loaded only with Fortified Features Framework. An addition, not
-    a fix of a fault; docs/development/temporary-patches.md notes it under "Left out on purpose", with how to retire it. Not yet tested in game.
+    a fix of a fault; docs/development/temporary-patches.md notes it under "Left out on purpose", with how to retire it.
   -->
   <Phobos.Framework.TopUp.PhobosTopUpDef>
     <defName>PhobosTopUp_FortifiedMechPlatform</defName>

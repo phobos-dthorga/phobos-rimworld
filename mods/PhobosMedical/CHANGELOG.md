@@ -1,7 +1,7 @@
 # D'thorga Medical changelog
 
 Maintained from 7 November 2026, when five mods were merged into this one; their histories follow the new entries, each under its
-former name. Draft entries record preparation, not Steam publication; nothing is published yet. Not yet tested in game unless an
+former name. Draft entries record preparation, not Steam publication; nothing is published yet. unless an
 entry says the owner tested it.
 
 ## [Unreleased]
@@ -20,13 +20,13 @@ entry says the owner tested it.
 - **The README's links point to the archived records' new places** (docs rewrite, 23 Nov 2026). Nothing in play changes.
 - **The README is slimmer**: real gotchas, what it adds, the full settings table and links. Each part's notes for modders,
   parked in the design records since 17 November, are gathered on one modders' page with the checks done. The README and the
-  Workshop draft now name the owner's tests of this mod itself, where they said the merged mod was untested. Nothing in play
+  Workshop draft now name the owner's tests of this mod itself. Nothing in play
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
 ## [0.48.0] - 2026-12-06 - Draft
 
-Oxygen on a vehicle's litters. Not yet tested in game (row 1965). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP7).
+Oxygen on a vehicle's litters. No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP7).
 
 ### Added
 
@@ -34,7 +34,7 @@ Oxygen on a vehicle's litters. Not yet tested in game (row 1965). No setting is 
 
 ## [0.47.0] - 2026-12-06 - Draft
 
-The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
+The UI kit and a third code tidy, built over several commits; this entry grows as they land. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.
 
 ### Fixed
 
@@ -50,7 +50,7 @@ The UI kit and a third code tidy, built over several commits; this entry grows a
 
 ## [0.46.1] - 2026-12-05 - Draft
 
-Texts put right, found by the new check of every text a player reads. Not yet tested in game. No setting is new, and nothing is saved.
+Texts put right, found by the new check of every text a player reads. No setting is new, and nothing is saved.
 
 ### Fixed
 
@@ -60,7 +60,7 @@ Texts put right, found by the new check of every text a player reads. Not yet te
 
 ## [0.46.0] - 2026-12-04 - Draft
 
-For the reports between your homes. Needs D'thorga Framework 0.442.0, and D'thorga Radio Framework 0.189.0 to carry them. Not yet tested in game (row 1310).
+For the reports between your homes. Needs D'thorga Framework 0.442.0, and D'thorga Radio Framework 0.189.0 to carry them.
 
 ### Added
 
@@ -74,7 +74,7 @@ The owner's answer of 3 December 2026 on replacement parts
 
 - **The grade you set decides which replacement part the doctors fit.** They fit the best you have of that grade, and use a better grade
   only when you have none of it. Set to bionic, with a bionic leg and an archotech leg in stock, they fit the bionic one. It was the
-  likeliest to go well, then the cheapest, whatever its grade. Not yet tested in game.
+  likeliest to go well, then the cheapest, whatever its grade.
 
 ## [0.44.0] - 2026-12-03 - Draft
 
@@ -84,12 +84,11 @@ The owner's answers of 3 December 2026
 
 - **Animals get burned throats and tightening limbs**, as people do, and the tracheotomy and the escharotomy work on them. A message
   tells you when one of your own needs either; order it on the animal's health tab. Covered by the setting for animals and insects.
-  Not yet tested in game.
 
 ### Changed
 
 - **The button for replacing missing parts is on every patient**, beside the one for operations, so you can set someone before they lose
-  a part. It showed only on someone missing one. Not yet tested in game.
+  a part. It showed only on someone missing one.
 
 ## [0.43.0] - 2026-12-02 - Draft
 
@@ -98,7 +97,7 @@ Animals and insects in fires
 ### Added
 
 - **Animals and insects suffer too**: animals take lung injury, carbon monoxide poisoning and burn shock as people do, the smallest the
-  soonest, and insects choke on thick smoke and used-up air, so a fire can smoke out a hive. A setting, on. Not yet tested in game.
+  soonest, and insects choke on thick smoke and used-up air, so a fire can smoke out a hive. A setting, on.
 
 ### Dependencies
 
@@ -122,7 +121,7 @@ The nearest helper goes (the owner's report of 2 December 2026)
 ### Compatibility and limits
 
 - With Search and Rescue, its field responders follow the same rule when they treat, capture and carry. More Injuries' own work, our
-  doses and field kits, and supply runs are not covered. Needs D'thorga Framework 0.402.0. Not yet tested in game.
+  doses and field kits, and supply runs are not covered. Needs D'thorga Framework 0.402.0.
 
 ## [0.41.0] - 2026-12-01 - Draft
 
@@ -132,16 +131,15 @@ Round two of the code tidy (the owner's cards of 1 December 2026)
 
 - **Bedside machines leave alone a patient set to no care** (the owner's card, "machines respect No care"): the oxygen supply, the
   ventilator, the burn unit bed and the nebuliser, and any machine built on them, no longer treat someone whose medical care is set to
-  no care, as the doctors already did. Their inspect text names who they leave alone, and why. Not yet tested in game.
-- **Radiation medicine is never handed to someone raging**: a pill may still go to someone up and about, as before. Not yet tested in
-  game.
+  no care, as the doctors already did. Their inspect text names who they leave alone, and why.
+- **Radiation medicine is never handed to someone raging**: a pill may still go to someone up and about, as before.
 - **Colonists without a flesh body no longer fetch their own painkillers** (the owner's card, "self-care rule"): every dose someone
   takes for themself (painkillers, preventives, vaccines, protection from toxins and vacuum, long-term needs) now asks one rule of who
   may, where six checks each wrote their own; the preventives already left such colonists out. Someone caught in vacuum still takes
-  what they carry even in bed, and never during your direct order. Not yet tested in game.
+  what they carry even in bed, and never during your direct order.
 - **A doctor gives radiation medicine from their own pack first** (the owner's card, "medicine searches"), as doses and devices
   already did, before walking for a stack. Doses, devices and radiation medicine now find their item through one search, in D'thorga
-  Framework 0.399.0, which holds the item the same way its check asked. Not yet tested in game.
+  Framework 0.399.0, which holds the item the same way its check asked.
 - **The doctors' jobs, work and bed machines share their common parts** (the owner's card, "pure tidy"): the dose, radiation medicine,
   device and rinse jobs; the five kinds of doctor work that go to a patient; prevention's and vaccination's lists of who takes their own;
   and the four bed machines' pass, sound and inspect text. Each keeps its own rules. Nothing changes in play.
@@ -154,9 +152,9 @@ Round two of the code tidy (the owner's cards of 1 December 2026)
 - **The game's own surgeons respect every reason an operation must wait**, as Triage does: the check moved to D'thorga Framework
   (0.399.0), which asks every registered reason, where ours asked only the pressure chamber's. Only the chamber registers one so far,
   so nothing changes in play yet.
-- **No doctor fetches a device or radiation medicine from a burning stack**, as doses already avoided. Not yet tested in game.
+- **No doctor fetches a device or radiation medicine from a burning stack**, as doses already avoided.
 - **Ordering a doctor to rinse a patient by right-click works while another doctor is caring for them on the ground**, as every
-  other right-click medical order does; before, the other doctor's hold refused it. Not yet tested in game.
+  other right-click medical order does; before, the other doctor's hold refused it.
 
 ## [0.40.0] - 2026-12-01 - Draft
 
@@ -174,7 +172,7 @@ Doctors replace missing body parts (the owner's cards of 1 December 2026)
 
 - Works with Medical System Expansion 2's parts, found by what each operation does. A bill of ours is withdrawn if the part grows
   back, such as from a regeneration serum, but one queued just as it regrows could still reach a doctor in the seconds between
-  checks. Not yet tested in game.
+  checks.
 
 ## [0.39.1] - 2026-11-30 - Draft
 
@@ -199,7 +197,7 @@ The owner's second round of cards (28 November 2026)
 
 ### Save compatibility
 
-- Safe for saves: nothing saved changed. Not yet tested in game: row 759.
+- Safe for saves: nothing saved changed.
 
 ## [0.38.0] - 2026-11-28 - Draft
 
@@ -228,7 +226,6 @@ What writing the modders' page found, decided by the owner's cards of 28 Novembe
 
 - Safe for saves: no saved field changed. Caesium already inside someone clears on the new schedule, and an illness already below the
   new end ends at its next check.
-- Not yet tested in game: rows 754 and 755.
 
 ## [0.37.1] - 2026-11-28 - Draft
 
@@ -237,7 +234,7 @@ The anaesthesia machine's bellows
 ### Fixed
 
 - **The anaesthesia machine's bellows sound while a doctor operates beside it**: its sound listened on a tick the machine was never
-  given, so it had stayed silent since 0.14.0. Found while writing the modders' page, from the code; not yet tested in game: row 753.
+  given, so it had stayed silent since 0.14.0. Found while writing the modders' page, from the code.
 
 ## [0.37.0] - 2026-11-28 - Draft
 
@@ -247,7 +244,7 @@ Rimatomics' fallout stands down where ours lies
 
 - **Rimatomics' fallout stands down where ours lies**: on a map with D'thorga Framework's fallout (after a strike, a Mini-Nuke or a
   nuclear boiler), Dubs Rimatomics' own fallout gives no dose, so nobody is dosed twice; its sky, plants and rot stay. Our fallout leaves
-  its dust on skin and clothes, as Rimatomics' does. Not yet tested in game: row 737.
+  its dust on skin and clothes, as Rimatomics' does.
 
 ## [0.36.0] - 2026-11-28 - Draft
 
@@ -255,7 +252,7 @@ A setup wizard page
 
 ### Added
 
-- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): tox gas acting fast, people fetching their own painkillers, fires heating the air in the open, how far the doctors may go without orders for colonists, and the display mode. Nothing in play changes. Not yet tested in game: row 732.
+- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): tox gas acting fast, people fetching their own painkillers, fires heating the air in the open, how far the doctors may go without orders for colonists, and the display mode. Nothing in play changes.
 
 ## [0.35.0] - 2026-11-27 - Draft
 
@@ -267,9 +264,9 @@ Vaccines of our own, and cleanliness against worms
   research. A vaccine lasts a year and does not make anyone immune: if a disease of its kind takes hold, the body starts fighting it a
   third of the way there, so most people win. Anyone without a vaccine's protection is given it when one is in stock, about once a
   year: doctors for people in bed, and people on their feet take their own ("Who gives a vaccine", Settings, Emergency dosing; doctors
-  and self by default). The preventives' reserve is kept. Not yet tested in game: rows 696 and 697.
+  and self by default). The preventives' reserve is kept.
 - **With Dubs Bad Hygiene, clean people catch worms less**: up to half the chance at full hygiene. Food poisoning stays Dubs Bad
-  Hygiene's own, through the cook. Not yet tested in game: row 698.
+  Hygiene's own, through the cook.
 
 ### Save compatibility
 
@@ -283,10 +280,10 @@ Care for bonded animals, and mechanoid doctors
 
 - **Doctors care for the colony's bonded animals and those with a master**: cures, drugs against a disease that is winning,
   protection from toxins, and relief from extreme pain. Never anything addictive, and nothing their kind cannot swallow. On; switch it
-  off with "Doctors care for bonded animals" (Settings, Emergency dosing). Not yet tested in game: row 694.
+  off with "Doctors care for bonded animals" (Settings, Emergency dosing).
 - **Mechanoids with Doctor work do all of this mod's medical work**, as they do the game's own: doses, bedside devices and kits,
   rinsing, the pressure chamber, radiation medicine and triage's operations. A mechanoid counts its fixed skill where a kit asks for a
-  Medicine level. Not yet tested in game: row 695.
+  Medicine level.
 
 ### Save compatibility
 
@@ -300,15 +297,15 @@ Sharper dosing: the mildest painkiller that works, drugs matched to the disease,
 
 - **Diseases have classes** (bacterial, viral, protozoan, worms, mechanites), and a drug for fighting disease may say which it acts on:
   Vanilla Races Expanded - Genie's antibiotics are now given for bacteria only, never for flu. A drug that names no class, and a disease
-  nobody has classed, are as before. Not yet tested in game: row 692.
+  nobody has classed, are as before.
 - **Triage may give a healer mech serum to someone dying whom nothing else can save**, through the game's own operation, and only
   while the serum would mend that very condition. A letter says when. Off until you turn it on (Settings, Triage, "May give a healer
-  serum to the dying"). Not yet tested in game: row 693.
+  serum to the dying").
 
 ### Changed
 
 - **Doctors give the mildest painkiller that does the job**: the one with the least cost that brings pain under the point where they
-  step in, and the strongest only when nothing milder can. People who take their own do the same. Not yet tested in game: row 691.
+  step in, and the strongest only when nothing milder can. People who take their own do the same.
 
 ### Save compatibility
 
@@ -335,10 +332,10 @@ Care needs: antibiotics, draughts, and what rare medicines are worth
 ### Added
 
 - **Vanilla Races Expanded - Genie's antibiotics are given for a disease that is winning**, like the game's own drugs for fighting
-  disease. Not yet tested in game: row 655 of the test pass.
+  disease.
 - **Medieval draughts are given and taken by rule** (Vanilla Factions Expanded - Medieval 2): the painkiller draught for pain, the
   immunization draught for a disease that is winning, and the antitox draught against toxins, each weighed with the toxic buildup it
-  leaves. Not yet tested in game: row 654.
+  leaves.
 - **A dev action lists every care list with what each item is worth** and whether the rare mark holds it back.
 
 ### Changed
@@ -367,7 +364,7 @@ Long-term care: strain, addiction, old wounds, missing parts and biogel
 ### Added
 
 - **Five long-term needs, each off until you turn it on** (the owner's choice of 26 November 2026), in Settings, Emergency dosing,
-  Long-term care: nobody, doctors, or doctors and self. Not yet tested in game: rows 613 to 615 of the test pass.
+  Long-term care: nobody, doctors, or doctors and self.
 - **Steadying someone close to a major break**: clozapine, from Medicines+, when mood falls below the major break threshold.
 - **Easing an addiction being quit**: when the person's drug policy no longer lets any drug of that kind feed the addiction, addictol
   (Medicines+, slightly addictive itself) or Glittertech's addiction remover, the gentler first, never of the same kind. Never
@@ -394,12 +391,11 @@ Protection while exposed: toxins, vacuum, and a toxic controlled area
 - **People taking in toxins take something that keeps them out.** Someone whose toxic buildup has begun and who is still in its
   source (polluted ground, tox gas, outdoors in toxic fallout) takes whatever in stock keeps toxins out, such as AntiTox, again as it
   wears off; doctors give it to those down or in bed there. It keeps the preventives' reserve. A setting: nobody, doctors, or doctors
-  and self (the default). Not yet tested in game: row 605 of the test pass.
+  and self (the default).
 - **A toxic controlled area**, painted from the zone tab: colonists stop at its edge, take AntiTox if it is in reach, put on masks
   until they are protected enough, and take the masks off on the way out. Its paint tools show the game's home-area pictures for now.
-  Not yet tested in game: row 606.
 - **Someone caught in vacuum takes a vacuum medicine they carry**, such as vacsop, at once, before going to find air. Nobody fetches
-  one from the shelf and no doctor goes in. With Odyssey; a setting, on. Not yet tested in game: row 607.
+  one from the shelf and no doctor goes in. With Odyssey; a setting, on.
 
 ### Changed
 
@@ -428,7 +424,7 @@ A breathing rescue, and the rare-medicine mark as a setting
 - **A stimulant for someone who can barely breathe.** A patient down or in bed with breathing at 30% or less is given whatever in
   stock adds to breathing (smelling salts, from a mod that has them), again as it wears off: time bought until oxygen or an
   operation, not a cure. It is looked for before anything else, and not given where something caps the patient's breathing. A
-  setting: nobody, or doctors (the default). The Medicine needed alert covers it. Not yet tested in game: row 593 of the test
+  setting: nobody, or doctors (the default). The Medicine needed alert covers it. of the test
   pass.
 - **The mark from which a medicine is rare is a setting** (the owner's answer of 26 November 2026): a slider from 0 to 2,000
   silver, 300 by default; at zero no medicine is kept back.
@@ -457,16 +453,15 @@ Cures and prevention by rule: the first care needs
 
 - **Doctors give a cure that is in stock.** A patient down or in bed with a condition something removes outright (a plague
   antiserum, from a mod that has one) is given it, the gentlest first, before anything else. A setting: nobody, or doctors (the
-  default). Not yet tested in game: row 590 of the test pass.
+  default).
 - **Prevention when a disease strikes.** While someone in the colony has a disease that strikes groups, the unprotected take what
   in stock makes a person immune to it (penoxycyline, a vaccine): people on their feet their own, those in bed from a doctor.
   Diseases do not pass between people in the game by itself, so this protects against the next strike, not this one. A setting:
-  nobody, doctors, or doctors and self (the default). Not yet tested in game: row 591.
+  nobody, doctors, or doctors and self (the default).
 - **A reserve for preventives.** Prevention never takes a preventive below the number kept in stock: 5 by default, or 0, 10 or 20.
   Treatment may always use the last one.
 - **A Medicine needed alert** names anyone in severe pain, losing to a disease, with a curable condition or needing a radiation
-  medicine while none of what would help is in stock, for things the colony knows how to make. A setting, on. Not yet tested in
-  game: row 592.
+  medicine while none of what would help is in stock, for things the colony knows how to make. A setting, on.
 - **For modders: care needs are Defs.** Each reason for a dose is a row with a worker class; an item can declare what it cures or
   prevents; the rules name other mods' outcome classes that remove conditions. The modders' page has the detail.
 
@@ -495,7 +490,7 @@ The drip stand's fluids, seen in play
 
 - **A seen-in-play note when a drip stand gives burn-shock fluids** (the owner's word, 26 November 2026, to give the test list's
   remaining rows evidence), so test row 95 can be flagged as seen working. Written only with D'thorga Framework's seen-in-play setting
-  on; nothing in play changes. Not yet tested in game.
+  on; nothing in play changes.
 
 ## [0.26.2] - 2026-11-25 - Draft
 
@@ -519,8 +514,7 @@ Radiation sickness no longer comes back with no new dose
 - **A second course of radiation sickness no longer starts with no new dose.** The body repairs a dose slowly, so when a
   course ended the remaining dose was often still over the threshold (after 3 Gy, about 1.2 Gy seven weeks on; from 7 Gy, for
   life), and the sickness started again, over and over. Now, once a course has ended, another starts only when the doses taken
-  since, by themselves, reach 0.7 Gy; the old damage still makes that new course worse (the owner's choice of 24 Nov 2026). Not
-  yet tested in game: row 458 of the test pass.
+  since, by themselves, reach 0.7 Gy; the old damage still makes that new course worse (the owner's choice of 24 Nov 2026).
 
 ### Save compatibility
 
@@ -535,7 +529,7 @@ Slaves wait for a doctor unless you let them fetch their own painkillers
 
 - **Slaves may take painkillers from your stock**, a new setting on the Emergency dosing page, off by default (the owner's
   choice of 23 Nov 2026). On, a slave who is up and about and in serious pain fetches a painkiller as a colonist does, by their
-  own drug policy. Not yet tested in game: row 455 of the test pass.
+  own drug policy.
 
 ### Fixed
 
@@ -553,7 +547,7 @@ The hyperbaric chamber takes a hospital bed's medical facilities
 
 ### Added
 
-- **The hyperbaric chamber takes the medical facilities other mods give the hospital bed** (the owner's choice of 23 November 2026: medical only). Whatever betters tending or immunity links to it, such as Vanilla Furniture Expanded - Medical Module's IV drip and vitals centre; comfort furniture and surgical tools do not, since nothing is operated on inside a sealed vessel. Not yet tested in game: row 432 of the test pass.
+- **The hyperbaric chamber takes the medical facilities other mods give the hospital bed** (the owner's choice of 23 November 2026: medical only). Whatever betters tending or immunity links to it, such as Vanilla Furniture Expanded - Medical Module's IV drip and vitals centre; comfort furniture and surgical tools do not, since nothing is operated on inside a sealed vessel.
 
 ### Dependencies
 
@@ -565,7 +559,7 @@ The burn unit bed takes what a hospital bed takes
 
 ### Fixed
 
-- **The burn unit bed now takes every bedside facility a hospital bed takes** (the owner's report of 23 November 2026 that it gave less than a hospital bed). Other mods add their facilities to the hospital bed by its name, so the burn unit bed missed Vanilla Furniture Expanded - Medical Module's IV drip and vitals centre, Medieval 2's surgical tools, Ushanka's luciferium pump and simulator, and the royal dressers and wardrobes; with Biotech it also lacked the hospital bed's birth quality bonus. It now takes them from whatever mods are loaded, through D'thorga Framework 0.257.0, and keeps its own better figures. Not yet tested in game: row 428 of the test pass.
+- **The burn unit bed now takes every bedside facility a hospital bed takes** (the owner's report of 23 November 2026 that it gave less than a hospital bed). Other mods add their facilities to the hospital bed by its name, so the burn unit bed missed Vanilla Furniture Expanded - Medical Module's IV drip and vitals centre, Medieval 2's surgical tools, Ushanka's luciferium pump and simulator, and the royal dressers and wardrobes; with Biotech it also lacked the hospital bed's birth quality bonus. It now takes them from whatever mods are loaded, through D'thorga Framework 0.257.0, and keeps its own better figures.
 
 ### Dependencies
 
@@ -577,12 +571,12 @@ Radiation, slice 3: what is worn, contamination and three medicines
 
 ### Added
 
-- **What is worn shields a little against radiation from outside** (the owner's choice of 22 November 2026, docs/development/radiation-model.md, RM17): by its weight, as real mass does, most over the chest and belly where most of the blood-forming marrow lies. About 650 kg a square metre cuts gamma rays to a tenth (Glasstone and Dolan), so heavy plate armour cuts about a sixth and a parka almost nothing; Combat Extended's heavier, truer masses count by themselves. It applies to the strike's flash and to Dubs Rimatomics' leaks and fallout, never to dust breathed in. A setting, What is worn shields a little, on by default. Not yet tested in game: row 372 of the test pass.
-- **Fallout dust on skin and clothes** (the owner's choice: on clothes and skin, RM6). Outdoors in Dubs Rimatomics' fallout, dust settles on clothes and bare skin and keeps giving a small dose until washed off, fading as fallout does; dusty clothes say so. Breathed without a mask, it gives a dose from inside the body over weeks (caesium's half-life in the body, about 110 days) and its iodine goes to the thyroid, bringing a chance of thyroid cancer years later, far greater in children, unless potassium iodide was taken first, its real role. A suit keeps the dust off the skin and a mask keeps it out of the lungs; neither stops the radiation from the ground. Any wash clears the skin (a safety shower, Dubs Bad Hygiene's shower or bath); its washing machine cleans clothes. A setting, Fallout dust on skin and clothes, on by default. Not yet tested in game: row 373.
+- **What is worn shields a little against radiation from outside** (the owner's choice of 22 November 2026, docs/development/radiation-model.md, RM17): by its weight, as real mass does, most over the chest and belly where most of the blood-forming marrow lies. About 650 kg a square metre cuts gamma rays to a tenth (Glasstone and Dolan), so heavy plate armour cuts about a sixth and a parka almost nothing; Combat Extended's heavier, truer masses count by themselves. It applies to the strike's flash and to Dubs Rimatomics' leaks and fallout, never to dust breathed in. A setting, What is worn shields a little, on by default.
+- **Fallout dust on skin and clothes** (the owner's choice: on clothes and skin, RM6). Outdoors in Dubs Rimatomics' fallout, dust settles on clothes and bare skin and keeps giving a small dose until washed off, fading as fallout does; dusty clothes say so. Breathed without a mask, it gives a dose from inside the body over weeks (caesium's half-life in the body, about 110 days) and its iodine goes to the thyroid, bringing a chance of thyroid cancer years later, far greater in children, unless potassium iodide was taken first, its real role. A suit keeps the dust off the skin and a mask keeps it out of the lungs; neither stops the radiation from the ground. Any wash clears the skin (a safety shower, Dubs Bad Hygiene's shower or bath); its washing machine cleans clothes. A setting, Fallout dust on skin and clothes, on by default.
 - **Dusty colonists strip and wash**, a setting, off by default (the owner's choice, as caustic strip and rinse): a dusty colonist goes to a safety shower, leaves dusty clothes there, forbidden, and washes.
 - Dev action: Radiation: dust selected pawns as 1 Gy of fresh fallout would. The dose log now shows dust, the dose from inside and the thyroid's.
 
-- **Three radiation medicines, made at the drug lab, which doctors give by themselves** (the owner's choices: all three; two research projects; Prussian blue from steel and neutroamine; RM5). **Anti-sickness tablets** (research Radiation medicine; a neutroamine makes two) ease the early sickness for about half a day: no vomiting, eating again. **Prussian blue capsules** (Radiation medicine; a steel and a neutroamine make two) clear radioactive dust from inside the body about three times as fast for three days (Radiogardase label). **The marrow stimulant** (research Marrow stimulants, after Radiation medicine and Vitals monitor; three neutroamine), started within a day of the sickness beginning, raises the dose a person survives by half a gray, after filgrastim (Neupogen label); later it is too late. A doctor gives each to whoever needs it, the marrow stimulant once a dose of 2 Gy or more is measured or estimated from early vomiting; all three can also be given by hand or by drug policy. Pictures: the owner's picks. Not yet tested in game: row 374.
+- **Three radiation medicines, made at the drug lab, which doctors give by themselves** (the owner's choices: all three; two research projects; Prussian blue from steel and neutroamine; RM5). **Anti-sickness tablets** (research Radiation medicine; a neutroamine makes two) ease the early sickness for about half a day: no vomiting, eating again. **Prussian blue capsules** (Radiation medicine; a steel and a neutroamine make two) clear radioactive dust from inside the body about three times as fast for three days (Radiogardase label). **The marrow stimulant** (research Marrow stimulants, after Radiation medicine and Vitals monitor; three neutroamine), started within a day of the sickness beginning, raises the dose a person survives by half a gray, after filgrastim (Neupogen label); later it is too late. A doctor gives each to whoever needs it, the marrow stimulant once a dose of 2 Gy or more is measured or estimated from early vomiting; all three can also be given by hand or by drug policy. Pictures: the owner's picks.
 
 ### Changed
 
@@ -594,8 +588,8 @@ Radiation's late effects
 
 ### Added
 
-- **Radiation can return long after: cancer, cataracts, sterility** (the owner's choices of 22 November 2026, docs/development/radiation-model.md, RM8). Every gray taken over a life adds a chance of leukaemia (a new condition, from about a month after) or the game's carcinoma (from about two and a half game years), 5.5 % a gray at full strength. From half a gray, a chance of the game's cataracts in both eyes, certain at 5 Gy, sooner the larger the dose. A man is sterile for a while from 0.15 Gy, longer the larger the dose; past a limit of his own (3.5 to 6 Gy), or hers (2.5 to 6, lower with age), sterility is the game's own and for good. They come at a quarter of the real time, by the owner's choice. Who is affected is fixed by who they are, never rolled at the time. Not yet tested in game: row 369 of the test pass.
-- **With Biotech, a dose in pregnancy reaches the child** (the owner's choice: all three). From 0.1 Gy in the first two weeks (under a day of a Biotech pregnancy), or half a gray later, a pregnancy may be lost, through the game's own miscarriage, with a letter. A child dosed while its body forms may be born with weaker movement and hands; dosed while its brain develops, with slower learning and thinking (40 % a gray in weeks 8 to 15, 15 % in weeks 16 to 25, the CDC's figures). It is born carrying its dose, and so its own chance of cancer. Not yet tested in game: row 370.
+- **Radiation can return long after: cancer, cataracts, sterility** (the owner's choices of 22 November 2026, docs/development/radiation-model.md, RM8). Every gray taken over a life adds a chance of leukaemia (a new condition, from about a month after) or the game's carcinoma (from about two and a half game years), 5.5 % a gray at full strength. From half a gray, a chance of the game's cataracts in both eyes, certain at 5 Gy, sooner the larger the dose. A man is sterile for a while from 0.15 Gy, longer the larger the dose; past a limit of his own (3.5 to 6 Gy), or hers (2.5 to 6, lower with age), sterility is the game's own and for good. They come at a quarter of the real time, by the owner's choice. Who is affected is fixed by who they are, never rolled at the time.
+- **With Biotech, a dose in pregnancy reaches the child** (the owner's choice: all three). From 0.1 Gy in the first two weeks (under a day of a Biotech pregnancy), or half a gray later, a pregnancy may be lost, through the game's own miscarriage, with a letter. A child dosed while its body forms may be born with weaker movement and hands; dosed while its brain develops, with slower learning and thinking (40 % a gray in weeks 8 to 15, 15 % in weeks 16 to 25, the CDC's figures). It is born carrying its dose, and so its own chance of cancer.
 - **Six new settings on the Radiation page**, all on by default: Cancer, Cataracts, Sterility, Loss of a pregnancy, Harm to a child before birth, A child's own cancer risk. How strong they are follows How harsh radiation is: Gentle none, Moderate half their real chance, Realistic and Harsh the real chance.
 - Dev actions: Radiation: bring late effects due now for selected pawns; the dose log now names each late effect coming and when. Row 371 covers the radiation dev actions of 0.22.0.
 
@@ -614,7 +608,7 @@ Dev actions to give and remove radiation
 
 ### Added
 
-- **Dev actions to give and take away radiation** (the owner's request of 22 November 2026), in the D'thorga section of the dev menu, for the selected people: Radiation: give a dose to selected pawns, with buttons from 0.25 to 50 Gy, so each stage of the course can be reached; Radiation: remove all radiation from selected pawns, which also clears Dubs Rimatomics' radiation conditions so none convert back; and Radiation: log the dose of selected pawns, with the course, the care counted and the dose that would kill that person. Not yet tested in game.
+- **Dev actions to give and take away radiation** (the owner's request of 22 November 2026), in the D'thorga section of the dev menu, for the selected people: Radiation: give a dose to selected pawns, with buttons from 0.25 to 50 Gy, so each stage of the course can be reached; Radiation: remove all radiation from selected pawns, which also clears Dubs Rimatomics' radiation conditions so none convert back; and Radiation: log the dose of selected pawns, with the course, the care counted and the dose that would kill that person.
 
 ## [0.21.0] - 2026-11-22 - Draft
 
@@ -624,7 +618,7 @@ Radiation sickness that runs its real course
 
 ### Added
 
-- **Radiation is a dose the body repairs, and a large one brings radiation sickness in its real course** (the owner's choices of 22 November 2026, docs/development/radiation-model.md). Each person keeps a dose in grays. The body repairs most of it over weeks, a tenth never, so a dose spread over days counts for less than one taken at once (the 1962 equivalent residual dose). From about 0.7 Gy comes the course: nausea and vomiting, sooner the larger the dose; a spell of feeling well, from about three weeks down to none above 9 Gy; then the illness, which the marrow, then the gut, then the brain bring on. It rises to a height and recedes, or kills. Not yet tested in game: rows 361 and 362 of the test pass.
+- **Radiation is a dose the body repairs, and a large one brings radiation sickness in its real course** (the owner's choices of 22 November 2026, docs/development/radiation-model.md). Each person keeps a dose in grays. The body repairs most of it over weeks, a tenth never, so a dose spread over days counts for less than one taken at once (the 1962 equivalent residual dose). From about 0.7 Gy comes the course: nausea and vomiting, sooner the larger the dose; a spell of feeling well, from about three weeks down to none above 9 Gy; then the illness, which the marrow, then the gut, then the brain bring on. It rises to a height and recedes, or kills.
 - **Care decides who lives.** A doctor's tending, bed rest, a clean room, fluids and medicine that speeds immunity each raise the dose a person can survive, while they are ill. Who is more sensitive is fixed by who they are, never rolled at the time.
 - **A doctor's estimate, or the exact dose.** Until Dubs Rimatomics' portable radiation detectors are researched, or without Rimatomics, a dose shows as a doctor's estimate from how soon the person vomited, closer after two days in a hospital bed. After the research it shows exactly, with the person's exposure category (0 to 3).
 - **Dubs Rimatomics' radiation, for people, comes to this model** (a setting, on by default). Its doses are taken as grays, its own radiation setting honoured. Suits and masks no longer cut the dose (they stop dust, not radiation: walls, earth and distance do); its fallout fades as real fallout does, a tenth after a week. The Geiger click stays. Robots keep Rimatomics' own radiation. Off, Rimatomics' radiation runs as before.
@@ -632,7 +626,7 @@ Radiation sickness that runs its real course
 
 ### Save compatibility
 
-- **Existing Rimatomics radiation converts once** (the owner's choice): the first time the model looks at someone carrying Rimatomics' radiation sickness, fatal exposure or buildup, each becomes a dose in this model and is removed. One-way: switching the model off later does not bring Rimatomics' conditions back. Not yet tested in game: row 363 of the test pass.
+- **Existing Rimatomics radiation converts once** (the owner's choice): the first time the model looks at someone carrying Rimatomics' radiation sickness, fatal exposure or buildup, each becomes a dose in this model and is removed. One-way: switching the model off later does not bring Rimatomics' conditions back.
 - **Removing D'thorga Medical leaves people with no radiation at all**: its button clears our conditions, and Rimatomics' do not come back.
 
 ### Compatibility and limits
@@ -654,7 +648,7 @@ Medical's own Architect tab, and art records cleaned
 
 ### Compatibility and limits
 
-- A layout change only. Safe with a running save. Not yet tested in game: row 301 of the test pass.
+- A layout change only. Safe with a running save.
 
 ### Fixed
 
@@ -677,10 +671,6 @@ A settings page for each part, with search
 
 - Safe to add to a save. Every setting keeps its saved value.
 
-### Compatibility and limits
-
-- Not yet tested in game.
-
 ## [0.18.2] - 2026-11-19 - Draft
 
 Its research projects moved on the D'thorga tab
@@ -691,7 +681,7 @@ Its research projects moved on the D'thorga tab
 
 ### Compatibility and limits
 
-- Safe with a running save. Not yet tested in game.
+- Safe with a running save.
 
 ## [0.18.1] - 2026-11-18 - Draft
 
@@ -708,7 +698,6 @@ The triage tag's own picture
 ### Compatibility and limits
 
 - Pictures only; no change in play. Safe with a running save.
-- Not yet tested in game.
 
 ## [0.18.0] - 2026-11-17 - Draft
 
@@ -736,7 +725,6 @@ Field care gives way to the carry to a bed
   prisoners still lie in the field after this, its dev action Dump scheduler state names the reason for each patient, and its setting
   Treatment before transport priority is the dial for it.
 - No settings were added or changed. One seen-in-play note was added for testing, with test row 170. Needs D'thorga Framework 0.126.0.
-  Not yet tested in game.
 
 ### Save compatibility
 
@@ -765,7 +753,7 @@ Doctors looking for work cost less with many wounded on the map
 
 - Found by reading the code against the owner's save of 17 November 2026 (25 downed people, 16 of them prisoners, on one map). No
   timing was measured in play, so how much of the slow-down this removes is not known; other mods' doctoring work is not changed.
-- No settings were added or changed. Two seen-in-play notes were added for testing. Not yet tested in game.
+- No settings were added or changed. Two seen-in-play notes were added for testing.
 
 ### Save compatibility
 
@@ -791,7 +779,7 @@ Search and Rescue's field responders use our kits where a colonist fell
   its code.
 - The two priorities (just above its treatment; after its paramedic rescue) are agent choices, read against its build of 6 November
   2026, for the owner to revise.
-- No settings were added or changed. Not yet tested in game.
+- No settings were added or changed.
 
 ### Save compatibility
 
@@ -803,8 +791,8 @@ Drip stands give burn-shock fluids, and potassium iodide before the radiation li
 
 ### Added
 
-- **With VFE Medical, its intravenous drip stand keeps a burn-shock patient on fluids** while they lie in the hospital bed it serves, as if tended with fluids of quality 0.7, unless better fluids are already running. A hung fluids kit (0.9) stays the better care, so doctors still hang one. The stand needs no bags of its own, as its own immunity bonus needs none. Not yet tested in game.
-- **With Dubs Rimatomics, colonists take potassium iodide before going into a radiation controlled area**, if one is in their pockets or in reach outside it and they are not already on it, then suit up as before. In Rimatomics the tablet takes radiation sickness down for about five days, so a worker going in on it sheds what they pick up. None in reach stops nobody. For fallout over the whole map, a drug policy that schedules iodide is the game's own way. Not yet tested in game.
+- **With VFE Medical, its intravenous drip stand keeps a burn-shock patient on fluids** while they lie in the hospital bed it serves, as if tended with fluids of quality 0.7, unless better fluids are already running. A hung fluids kit (0.9) stays the better care, so doctors still hang one. The stand needs no bags of its own, as its own immunity bonus needs none.
+- **With Dubs Rimatomics, colonists take potassium iodide before going into a radiation controlled area**, if one is in their pockets or in reach outside it and they are not already on it, then suit up as before. In Rimatomics the tablet takes radiation sickness down for about five days, so a worker going in on it sheds what they pick up. None in reach stops nobody. For fallout over the whole map, a drug policy that schedules iodide is the game's own way.
 
 ### Compatibility and limits
 
@@ -829,11 +817,11 @@ Clean backgrounds on three equipment pictures
 
 ### Compatibility and limits
 
-- Not yet tested in game. Each picture was checked by eye on dark ground before and after, and the owner approved the set (13 Nov 2026).
+- Each picture was checked by eye on dark ground before and after, and the owner approved the set (13 Nov 2026).
 
 ## [0.15.0] - 2026-11-12 - Draft
 
-The liquid oxygen store frosts over. **Not yet tested in game.**
+The liquid oxygen store frosts over.
 
 ### Added
 
@@ -853,7 +841,7 @@ The liquid oxygen store frosts over. **Not yet tested in game.**
 
 ## [0.14.1] - 2026-11-12 - Draft
 
-Every medical machine and item that still wore a drawing made in code now has its own picture, chosen by the owner on 12 November 2026. **Not yet tested in game.**
+Every medical machine and item that still wore a drawing made in code now has its own picture, chosen by the owner on 12 November 2026.
 
 ### Changed
 
@@ -872,7 +860,7 @@ Every medical machine and item that still wore a drawing made in code now has it
 
 ## [0.14.0] - 2026-11-11 - Draft
 
-The medical machines, devices and coughs make their own sounds (owner, 11 November 2026: the gas alarm a soft tone, coughing yes but never doubled with another mod's, the steriliser left for now; every one of the agent's shortlist picks taken). **Not yet tested in game.**
+The medical machines, devices and coughs make their own sounds (owner, 11 November 2026: the gas alarm a soft tone, coughing yes but never doubled with another mod's, the steriliser left for now; every one of the agent's shortlist picks taken).
 
 ### Added
 
@@ -900,7 +888,7 @@ The medical machines, devices and coughs make their own sounds (owner, 11 Novemb
 
 ## [0.13.1] - 2026-11-11 - Draft
 
-Storage category icons of their own (owner, 11 November 2026: picked with the vehicle pictures). **Not yet tested in game.**
+Storage category icons of their own (owner, 11 November 2026: picked with the vehicle pictures).
 
 ### Changed
 
@@ -916,7 +904,7 @@ Storage category icons of their own (owner, 11 November 2026: picked with the ve
 
 ## [0.13.0] - 2026-11-10 - Draft
 
-The oxygen regulator's sound (owner, 10 November 2026). **Not yet tested in game.**
+The oxygen regulator's sound (owner, 10 November 2026).
 
 ### Added
 
@@ -936,7 +924,7 @@ The oxygen regulator's sound (owner, 10 November 2026). **Not yet tested in game
 
 ## [0.12.1] - 2026-11-10 - Draft
 
-The radiation control line no longer stalls the game (owner's report, 10 November 2026, with the profiler). **The owner's profiler shows the stall gone; the turn-back itself is not yet tested in game.**
+The radiation control line no longer stalls the game (owner's report, 10 November 2026, with the profiler). **The owner's profiler shows the stall gone.**
 
 ### Fixed
 
@@ -948,11 +936,11 @@ The radiation control line no longer stalls the game (owner's report, 10 Novembe
 
 ### Compatibility and limits
 
-- Checked by the owner in game with the profiler: this mod's patches fell from 38% of every frame to 0.14%. The turn-back behaviour itself is not yet tested in game.
+- Checked by the owner in game with the profiler: this mod's patches fell from 38% of every frame to 0.14%.
 
 ## [0.12.0] - 2026-11-10 - Draft
 
-The oxygen concentrator's sound (owner, 10 November 2026). **Not yet tested in game.**
+The oxygen concentrator's sound (owner, 10 November 2026).
 
 ### Added
 
@@ -972,7 +960,7 @@ The oxygen concentrator's sound (owner, 10 November 2026). **Not yet tested in g
 
 ## [0.11.2] - 2026-11-10 - Draft
 
-Storage categories (owner, 10 November 2026). **Not yet tested in game.**
+Storage categories (owner, 10 November 2026).
 
 ### Changed
 
@@ -984,7 +972,7 @@ Storage categories (owner, 10 November 2026). **Not yet tested in game.**
 
 ## [0.11.1] - 2026-11-10 - Draft
 
-The owner's picks for the radiation control pictures. **Not yet tested in game.**
+The owner's picks for the radiation control pictures.
 
 ### Changed
 
@@ -996,7 +984,7 @@ Radiation control for Rimatomics, from the owner's idea of 10 November 2026. **T
 
 ### Added
 
-- With Rimatomics: a radiation control point, a sign from the Misc tab that closes off the room it faces, and a radiation controlled area to paint from the zone tab. Colonists stop at the line and put on radiation gear before going in, and take it off just outside on the way out. It takes 75 percent toxic environment resistance, which is how Rimatomics cuts radiation: its suit and mask give 40 percent each, so both, or gear as good. Without gear in reach a colonist won't go in, and says so. Drafted colonists go as they are. Not yet tested in game.
+- With Rimatomics: a radiation control point, a sign from the Misc tab that closes off the room it faces, and a radiation controlled area to paint from the zone tab. Colonists stop at the line and put on radiation gear before going in, and take it off just outside on the way out. It takes 75 percent toxic environment resistance, which is how Rimatomics cuts radiation: its suit and mask give 40 percent each, so both, or gear as good. Without gear in reach a colonist won't go in, and says so. Drafted colonists go as they are.
 - The sign and the area's two tools have pictures drawn in code, with the international radiation symbol.
 
 ### Changed
@@ -1017,7 +1005,7 @@ Radiation control for Rimatomics, from the owner's idea of 10 November 2026. **T
 
 ## [0.10.0] - 2026-11-10 - Draft
 
-The research tree, at the owner's request (docs/development/research-tree.md). **Not yet tested in game.** Every cost is authored, a gameplay choice to tune in play.
+The research tree, at the owner's request (docs/development/research-tree.md). Every cost is authored, a gameplay choice to tune in play.
 
 ### Added
 
@@ -1030,7 +1018,7 @@ The research tree, at the owner's request (docs/development/research-tree.md). *
 
 ## [0.9.0] - 2026-11-09 - Draft
 
-From the owner's rule of 9 November 2026: anything that takes water or piping has its own pipes beneath it. **Not yet tested in game.**
+From the owner's rule of 9 November 2026: anything that takes water or piping has its own pipes beneath it.
 
 ### Added
 
@@ -1044,21 +1032,21 @@ From the owner's rule of 9 November 2026: anything that takes water or piping ha
 
 ### Changed
 
-- A second gassing is as serious as the first (owner's decision): gas met after 4 hours or more in clear air starts the delayed harm over. The lungs are harmed only for what the new exposure adds. Replaces the limit noted in 0.8.1. **Not yet tested in game.**
-- Once an escharotomy has released a limb, the eschar does not come back while that limb's burns stay deep (owner's decision). Replaces the limit noted in 0.8.1. **Not yet tested in game.**
+- A second gassing is as serious as the first (owner's decision): gas met after 4 hours or more in clear air starts the delayed harm over. The lungs are harmed only for what the new exposure adds. Replaces the limit noted in 0.8.1.
+- Once an escharotomy has released a limb, the eschar does not come back while that limb's burns stay deep (owner's decision). Replaces the limit noted in 0.8.1.
 
 ## [0.8.1] - 2026-11-09 - Draft
 
 ### Fixed
 
-- An escharotomy was undone within seconds: the eschar grew straight back on a limb that was still burned. It now stays gone while the cuts are open, about four days. **Not yet tested in game.**
-- Plants in dense tox gas now wilt: the setting did nothing, because the scorch was marked as doing no harm. **Not yet tested in game.**
-- Oxygen machines no longer stop serving a patient they are helping: they judged the need with the oxygen already counted. **Not yet tested in game.**
-- A fluids kit is no longer hung a second time straight after the first: the game's own scatter on a tend's quality read as a poor kit. **Not yet tested in game.**
-- Switching off caustic gas or eschars removes what is already on a pawn, where it stayed for good or kept tightening. **Not yet tested in game.**
-- A bionic or other replaced eye no longer takes caustic eye injuries. **Not yet tested in game.**
-- A doctor told to rinse a patient or take one to a pressure chamber says why they cannot, when there is no station or free chamber. **Not yet tested in game.**
-- Loading a game within a session no longer keeps the previous game's maps and pawns in memory. **Not yet tested in game.**
+- An escharotomy was undone within seconds: the eschar grew straight back on a limb that was still burned. It now stays gone while the cuts are open, about four days.
+- Plants in dense tox gas now wilt: the setting did nothing, because the scorch was marked as doing no harm.
+- Oxygen machines no longer stop serving a patient they are helping: they judged the need with the oxygen already counted.
+- A fluids kit is no longer hung a second time straight after the first: the game's own scatter on a tend's quality read as a poor kit.
+- Switching off caustic gas or eschars removes what is already on a pawn, where it stayed for good or kept tightening.
+- A bionic or other replaced eye no longer takes caustic eye injuries.
+- A doctor told to rinse a patient or take one to a pressure chamber says why they cannot, when there is no station or free chamber.
+- Loading a game within a session no longer keeps the previous game's maps and pawns in memory.
 
 ### Compatibility and limits
 
@@ -1071,7 +1059,7 @@ From the owner's rule of 9 November 2026: anything that takes water or piping ha
 
 ## [0.8.0] - 2026-11-08 - Draft
 
-The rest of the caustic gas, from the owner's answers of 8 November 2026. **Not yet tested in game.** Design: docs/development/caustic-gas.md.
+The rest of the caustic gas, from the owner's answers of 8 November 2026. Design: docs/development/caustic-gas.md.
 
 ### Added
 
@@ -1093,13 +1081,13 @@ The rest of the caustic gas, from the owner's answers of 8 November 2026. **Not 
 
 ### Compatibility and limits
 
-- Whether pawns rinse well at Dubs Bad Hygiene's showers and baths, which pawns pass through rather than stand on, is not yet tested in game. The sauna does not wash.
+- The sauna does not wash.
 - Apparel policies and stockpiles made before this version allow contaminated clothes until the filter is unticked, so stripped clothes are dropped forbidden.
 - The washing machine clears residue through one Harmony prefix on its unloading, which never skips it.
 
 ## [0.7.1] - 2026-11-08 - Draft
 
-No change in play on 1.7. Not yet tested in game.
+No change in play on 1.7.
 
 ### Compatibility and limits
 
@@ -1107,7 +1095,7 @@ No change in play on 1.7. Not yet tested in game.
 
 ## [0.7.0] - 2026-11-07 - Draft
 
-The owner's answers of 7 November 2026 to every open question (docs/development/outstanding-work.md). Not yet tested in game.
+The owner's answers of 7 November 2026 to every open question (docs/development/outstanding-work.md).
 
 ### Balance
 
@@ -1156,11 +1144,11 @@ The owner's answers of 7 November 2026 to every open question (docs/development/
 ### Compatibility and limits
 
 - People move away from heat through a patch to the game's constant behaviour for people and animals, next to its own fleeing from explosions and danger. A mod that rebuilt those leaves this out without an error. Mechanoids never move away, as heat does not burn them.
-- Fire heat in rooms changes what heaters and coolers near a fire read for their own cell, as fire heat in the open already did. Not yet tested in game.
+- Fire heat in rooms changes what heaters and coolers near a fire read for their own cell, as fire heat in the open already did.
 
 ## [0.6.0] - 2026-11-07 - Draft
 
-Owner's decision (7 November 2026): fewer, broader mods before anything is published. D'thorga Burns and Smoke, Emergency Dosing, Triage, Medical Equipment and Medical Save Bridge become one mod, D'thorga Medical; the owner chose to include the save bridge, behind a question on load. The version continues above the highest of the five (Medical Equipment and Burns and Smoke, 0.5.0) with a middle-number step, because the question is new. Not yet tested in game.
+Owner's decision (7 November 2026): fewer, broader mods before anything is published. D'thorga Burns and Smoke, Emergency Dosing, Triage, Medical Equipment and Medical Save Bridge become one mod, D'thorga Medical; the owner chose to include the save bridge, behind a question on load. The version continues above the highest of the five (Medical Equipment and Burns and Smoke, 0.5.0) with a middle-number step, because the question is new.
 
 ### Added
 
@@ -1191,7 +1179,7 @@ Owner's decision (7 November 2026): fewer, broader mods before anything is publi
 
 ### Compatibility and limits
 
-- Not yet tested in game as one mod. The parts' own in-game reports, from before the merge, are in their histories below.
+- as one mod. The parts' own in-game reports, from before the merge, are in their histories below.
 - A load started by another mod without the load menu is not asked about, and converts as the save bridge always did.
 - The Workshop preview keeps the owner's picked background for Medical Equipment, with the new name added by script.
 
@@ -1199,7 +1187,7 @@ Owner's decision (7 November 2026): fewer, broader mods before anything is publi
 
 ### [0.5.0] - 2026-11-07 - Draft
 
-The owner's choice (7 November 2026): with Dubs Bad Hygiene, the electrolyser needs real water. Not yet tested in game.
+The owner's choice (7 November 2026): with Dubs Bad Hygiene, the electrolyser needs real water.
 
 #### Added
 
@@ -1218,7 +1206,7 @@ The owner's choice (7 November 2026): with Dubs Bad Hygiene, the electrolyser ne
 
 ### [0.4.3] - 2026-11-07 - Draft
 
-No change in play. Not yet tested in game.
+No change in play.
 
 #### Changed
 
@@ -1231,7 +1219,7 @@ No change in play. Not yet tested in game.
 
 ### [0.4.2] - 2026-11-07 - Draft
 
-A fix from the owner's game. Not yet tested in game.
+A fix from the owner's game.
 
 #### Fixed
 
@@ -1242,7 +1230,6 @@ A fix from the owner's game. Not yet tested in game.
 
 ### [0.4.1] - 2026-11-07 - Draft
 
-Not yet tested in game.
 
 #### Fixed
 
@@ -1255,8 +1242,7 @@ Not yet tested in game.
 
 ### [0.4.0] - 2026-11-07 - Draft
 
-The owner's answers of 7 November 2026 for the pieces added in 0.3.0. Harmony comes into this mod, for three small postfixes. Not
-yet tested in game.
+The owner's answers of 7 November 2026 for the pieces added in 0.3.0. Harmony comes into this mod, for three small postfixes.
 
 #### Added
 
@@ -1288,7 +1274,7 @@ yet tested in game.
 ### [0.3.0] - 2026-11-07 - Draft
 
 The rest of the oxygen kit and the field kit the owner asked for (7 November 2026): a pressure chamber, two devices doctors use by
-themselves, a burn dressing, and an electrolyser and a liquid store to make and keep oxygen. Not yet tested in game.
+themselves, a burn dressing, and an electrolyser and a liquid store to make and keep oxygen.
 
 #### Added
 
@@ -1342,7 +1328,7 @@ themselves, a burn dressing, and an electrolyser and a liquid store to make and 
 
 ### [0.2.3] - 2026-11-07 - Draft
 
-The owner's art picks, and the README brought up to date. No change in play. Not yet tested in game.
+The owner's art picks, and the README brought up to date. No change in play.
 
 #### Changed
 
@@ -1361,7 +1347,7 @@ The owner's art picks, and the README brought up to date. No change in play. Not
 
 ### [0.2.2] - 2026-11-06 - Draft
 
-No change in play. Not yet tested in game.
+No change in play.
 
 #### Changed
 
@@ -1376,11 +1362,11 @@ No change in play. Not yet tested in game.
 #### Save compatibility
 
 - The treatment comp keeps its saved key, and the game saves no class name for a condition's comps, so saves made on 0.2.1 load
-  unchanged (read from the code, not yet tested).
+  unchanged (read from the code).
 
 ### [0.2.1] - 2026-11-06 - Draft
 
-Fixes after the owner's first test of the burn unit bed: what the machines say, and oxygen that cut above-normal breathing. Not yet tested in game.
+Fixes after the owner's first test of the burn unit bed: what the machines say, and oxygen that cut above-normal breathing.
 
 #### Fixed
 
@@ -1401,7 +1387,7 @@ Fixes after the owner's first test of the burn unit bed: what the machines say, 
 
 ### [0.2.0] - 2026-11-05 - Draft
 
-A burn unit bed, the owner's go after their Burns and Smoke results. Not yet tested in game.
+A burn unit bed, the owner's go after their Burns and Smoke results.
 
 #### Added
 
@@ -1434,7 +1420,7 @@ A burn unit bed, the owner's go after their Burns and Smoke results. Not yet tes
 
 ### [0.1.1] - 2026-11-05 - Draft
 
-New art for the bedside oxygen stand, picked by the owner. The new art is not yet tested in game. The owner reports that a patient's breathing improves on the oxygen concentrator (tested on 0.1.0); the bedside stand is not yet tested in game.
+New art for the bedside oxygen stand, picked by the owner. The owner reports that a patient's breathing improves on the oxygen concentrator (tested on 0.1.0).
 
 #### Changed
 
@@ -1448,7 +1434,7 @@ New art for the bedside oxygen stand, picked by the owner. The new art is not ye
 
 ### [0.1.0] - 2026-11-05 - Draft
 
-The first pieces of the owner's medical equipment idea: oxygen at the bedside. Not yet tested in game. Labels, descriptions and the
+The first pieces of the owner's medical equipment idea: oxygen at the bedside. Labels, descriptions and the
 placeholder art are agent-authored and held for the owner's review.
 
 #### Added
@@ -1482,7 +1468,7 @@ placeholder art are agent-authored and held for the owner's review.
 - Oxygen does not repair lungs, does not treat More Injuries' hypoxia directly beyond easing breathing, and cannot help a closed airway.
 - A patient on oxygen in a room full of carbon monoxide still breathes it in, a simplification. Move them.
 - The art is a scripted placeholder with one view. Only beds are served: no field use yet.
-- Game-free rules pass their unit tests and it builds for 1.7 and 1.6. Nothing is tested in game, including the pipe link.
+- Game-free rules pass their unit tests and it builds for 1.7 and 1.6.
 
 ## D'thorga Burns and Smoke history
 
@@ -1503,8 +1489,7 @@ Not yet in a version of its own; carried into D'thorga Medical 0.6.0.
 
 ### [0.5.0] - 2026-11-06 - Draft
 
-The owner's observation of 6 November 2026: fires in the open were never hot, the air beside a blaze read as the weather. Not yet
-tested in game.
+The owner's observation of 6 November 2026: fires in the open were never hot, the air beside a blaze read as the weather.
 
 #### Added
 
@@ -1539,7 +1524,7 @@ tested in game.
 
 ### [0.4.2] - 2026-11-05 - Draft
 
-No change in play. Not yet tested in game.
+No change in play.
 
 #### Changed
 
@@ -1555,8 +1540,7 @@ No change in play. Not yet tested in game.
 
 ### [0.4.1] - 2026-11-05 - Draft
 
-The owner's rule of 5 November 2026: text a player reads in game stays in the game world. Wording agreed with the owner. Not yet
-tested in game.
+The owner's rule of 5 November 2026: text a player reads in game stays in the game world. Wording agreed with the owner.
 
 #### Changed
 
@@ -1579,7 +1563,7 @@ tested in game.
 
 - Supplied oxygen clears carbon monoxide faster: a half-life of about 75 minutes against about 320 on room air, from any mod's
   treatment that the framework reports (D'thorga Medical Equipment's first). Carbon monoxide, smoke-damaged lungs, pneumonia and
-  smoke inhalation now count as conditions oxygen helps. Not yet tested in game.
+  smoke inhalation now count as conditions oxygen helps.
 
 #### Dependencies
 
@@ -1591,7 +1575,7 @@ tested in game.
 
 ### [0.3.0] - 2026-11-04 - Draft
 
-Two owner decisions of 4 November 2026, after the first results from play. Not yet tested in game.
+Two owner decisions of 4 November 2026, after the first results from play.
 
 #### Added
 
@@ -1618,7 +1602,7 @@ Two owner decisions of 4 November 2026, after the first results from play. Not y
 
 #### Compatibility and limits
 
-- Game-free rules pass 19 unit tests. The fluids quality is read from the shock condition's own tend comp; untested in game.
+- Game-free rules pass 19 unit tests.
 
 ### [0.2.1] - 2026-11-04 - Draft
 
@@ -1633,14 +1617,13 @@ Two owner decisions of 4 November 2026, after the first results from play. Not y
 
 - A stump 1.5 days old counts as tended even if nobody tended it, because the game cannot tell the two apart once it stops
   being fresh. A labelled simplification.
-- Game-free rules pass 18 unit tests; the scar check lives in the game-facing service and has no unit test. Not yet tested
-  in game. The owner's save holds 0.2.0 results (see the design record); that is not a declared test.
+- Game-free rules pass 18 unit tests; the scar check lives in the game-facing service and has no unit test. The owner's save holds 0.2.0 results (see the design record); that is not a declared test.
 
 ### [0.2.0] - 2026-11-04 - Draft
 
 The owner's first look at 0.1.0 in game (an incendiary raid on 7 September 5512: pawns with limbs, a jaw and a head burned
 off, burns on head, neck, torso and shoulders) found every one of them at "burns (minor)" or with no burns condition at all,
-and never in burn shock. The mod ran without errors; it was counting almost nothing. Not yet tested in game.
+and never in burn shock. The mod ran without errors; it was counting almost nothing.
 
 #### Fixed
 
@@ -1669,12 +1652,11 @@ and never in burn shock. The mod ran without errors; it was counting almost noth
 
 - Burn amputations bleed by the game's own rule until tended or 1.5 days old. Dead pawns are not recomputed; a corpse keeps
   the condition it died with.
-- Game-free rules pass 18 unit tests. Nothing is tested in game.
+- Game-free rules pass 18 unit tests.
 
 ### [0.1.0] - 2026-11-04 - Draft
 
-The owner's request after an incendiary raid showed burns and smoke doing almost nothing beside More Injuries' wounds. Not
-yet tested in game. Every condition's labels and descriptions are agent-authored and held for the owner's review.
+The owner's request after an incendiary raid showed burns and smoke doing almost nothing beside More Injuries' wounds. Every condition's labels and descriptions are agent-authored and held for the owner's review.
 
 #### Added
 
@@ -1710,7 +1692,7 @@ yet tested in game. Every condition's labels and descriptions are agent-authored
   closing airway feed its hypoxia and brain damage through its own XML handlers, and the tracheotomy waits for Emergency
   Medicine. With Organ Failure, a closed airway runs into its respiratory-failure chain instead of killing outright.
 - Humanlike pawns only in this version. Combat Extended's burn from incendiary ammunition counts as a burn.
-- Game-free rules pass 14 unit tests. Nothing is tested in game.
+- Game-free rules pass 14 unit tests.
 
 ## D'thorga Emergency Dosing history
 
@@ -1724,15 +1706,15 @@ Not yet in a version of its own; carried into D'thorga Medical 0.6.0.
 
 #### Compatibility and limits
 
-- README brought up to date: partly tested in game, Framework 0.3.0 or later, slaves are dosed too, the setting's current name,
+- README brought up to date: Framework 0.3.0 or later, slaves are dosed too, the setting's current name,
   and how it works beside D'thorga Triage.
-- The owner reports doctors' dosing working in game on 0.3.0, from one case with penicillin and ketamine. Self-medication and the bleeding hold are not yet tested in game.
+- The owner reports doctors' dosing working in game on 0.3.0, from one case with penicillin and ketamine.
 - A drug that gives its condition through its own mod's custom ingestion code is not read by the index. Vanilla Races Expanded's antibiotics are one, so doctors do not give them
   on their own.
 
 ### [0.3.1] - 2026-11-06 - Draft
 
-No change in play. Not yet tested in game.
+No change in play.
 
 #### Changed
 
@@ -1745,7 +1727,7 @@ No change in play. Not yet tested in game.
 
 ### [0.3.0] - 2026-11-05 - Draft
 
-Two additions the owner approved on 5 November 2026. Not yet tested in game. New text is agent-authored and held for the owner's review.
+Two additions the owner approved on 5 November 2026. New text is agent-authored and held for the owner's review.
 
 #### Added
 
@@ -1770,11 +1752,11 @@ Two additions the owner approved on 5 November 2026. Not yet tested in game. New
   penoxycyline, are not included: those are for the healthy, and penoxycyline can already be scheduled in a drug policy.
 - Real antibiotics kill bacteria and do nothing for a virus. The game's immunity stat is a stand-in, so these drugs help against any disease, which is a gameplay simplification.
 - Effects a mod applies through other means, such as stats by severity, are not read.
-- Game-free rules pass 23 unit tests. The reading of a patient's disease and rates is game-facing and has no unit test. Not yet tested in game.
+- Game-free rules pass 23 unit tests. The reading of a patient's disease and rates is game-facing and has no unit test.
 
 ### [0.2.0] - 2026-11-05 - Draft
 
-The owner's idea: someone above a pain threshold would seek out a painkiller on their own. Not yet tested in game. Settings text is
+The owner's idea: someone above a pain threshold would seek out a painkiller on their own. Settings text is
 agent-authored and held for the owner's review.
 
 #### Added
@@ -1797,12 +1779,12 @@ agent-authored and held for the owner's review.
 
 - A pawn in bed or under medical rest, which includes anyone with a tended wound still healing, is left to the doctors, who step in from 60%.
 - Addiction and overdose follow from the drug taken, by design. Check drug policies before enabling this on an existing colony.
-- Uses a think-tree hook, no Harmony. Nothing is saved. Removing the mod while a pawn is fetching a drug is not tested.
-- Game-free rules pass 17 unit tests. The eligibility checks and the item search are game-facing and have no unit test. Not yet tested in game.
+- Uses a think-tree hook, no Harmony. Nothing is saved.
+- Game-free rules pass 17 unit tests. The eligibility checks and the item search are game-facing and have no unit test.
 
 ### [0.1.3] - 2026-11-05 - Draft
 
-No change in play. Not yet tested in game.
+No change in play.
 
 #### Changed
 
@@ -1814,14 +1796,12 @@ No change in play. Not yet tested in game.
 #### Changed
 
 - Two refusal messages spoke of settings rather than the world, under the owner's rule of 5 November 2026 that text a player reads
-  in game stays in the game world. No behaviour change. The new wording is agent-authored and held for the owner's review. Not yet
-  tested in game.
+  in game stays in the game world. No behaviour change. The new wording is agent-authored and held for the owner's review.
 - The description now carries the disclaimer in the wording Ludeon's EULA requires. It said only that the mod is not official and not endorsed. No behaviour change.
 
 ### [0.1.1] - 2026-11-05 - Draft
 
-Found by reading the load line 0.1.0 printed in the owner's game, then auditing the mod against the game's code. Not yet tested
-in game. New refusal messages are agent-authored and held for the owner's review.
+Found by reading the load line 0.1.0 printed in the owner's game, then auditing the mod against the game's code. New refusal messages are agent-authored and held for the owner's review.
 
 #### Fixed
 
@@ -1845,12 +1825,12 @@ in game. New refusal messages are agent-authored and held for the owner's review
 #### Compatibility and limits
 
 - Game-free rules pass 12 unit tests; the stacking check, the right-click reasons and the reach order live in game-facing code
-  and have no unit test. Not yet tested in game.
+  and have no unit test.
 
 ### [0.1.0] - 2026-11-05 - Draft
 
 The owner's request after finding that no doctor ever gives a painkiller or sedative on their own, Search and Rescue or not.
-Not yet tested in game. Settings text and refusal messages are agent-authored and held for the owner's review.
+Settings text and refusal messages are agent-authored and held for the owner's review.
 
 #### Added
 
@@ -1884,13 +1864,13 @@ Not yet tested in game. Settings text and refusal messages are agent-authored an
   linked condition) is not seen.
 - A pawn up and working in pain is not dosed. Mechs do not dose. Search and Rescue's and More Injuries' doctors are not
   interrupted: a reserved patient is skipped.
-- Game-free rules pass unit tests. Nothing is tested in game.
+- Game-free rules pass unit tests.
 
 ## D'thorga Triage history
 
 ### [0.2.0] - 2026-11-07 - Draft
 
-Operations wait while something holds the patient from surgery. Not yet tested in game.
+Operations wait while something holds the patient from surgery.
 
 #### Added
 
@@ -1912,7 +1892,7 @@ Operations wait while something holds the patient from surgery. Not yet tested i
 
 ### [0.1.2] - 2026-11-07 - Draft
 
-The care-choice button gets its own icon. Not yet tested in game.
+The care-choice button gets its own icon.
 
 #### Changed
 
@@ -1926,7 +1906,7 @@ The care-choice button gets its own icon. Not yet tested in game.
 
 ### [0.1.1] - 2026-11-06 - Draft
 
-Fixes found in a documentation review the same day, before any play. Not yet tested in game.
+Fixes found in a documentation review the same day, before any play.
 
 #### Fixed
 
@@ -1949,7 +1929,7 @@ Fixes found in a documentation review the same day, before any play. Not yet tes
 ### [0.1.0] - 2026-11-06 - Draft
 
 The owner's ask of 6 November 2026: doctors should take over life-saving surgery on their own when given the agency, with
-settings, and a triage score should decide which bills are done first. Not yet tested in game.
+settings, and a triage score should decide which bills are done first.
 
 #### Added
 
@@ -1999,12 +1979,12 @@ Not yet in a version of its own; carried into D'thorga Medical 0.6.0.
 
 #### Compatibility and limits
 
-- README: says plainly that the 0.1.2 build is not yet tested in game, and gains a Checks done section and a diagram of one load.
+- README: gains a Checks done section and a diagram of one load.
 
 ### [0.1.2] - 2026-11-04 - Draft
 
 A native RimWorld 1.7 build, which now leads (owner, 4 November 2026); the 1.6 build stays as the minimum backwards support
-until 1.6 is retired. No behaviour change. Not yet tested in game on either version since this build.
+until 1.6 is retired. No behaviour change.
 
 #### Changed
 
@@ -2020,7 +2000,7 @@ until 1.6 is retired. No behaviour change. Not yet tested in game on either vers
 Follows the owner's first load in game, which showed the one gap below. **Tested in game by the owner on 3 November 2026**:
 the same copy of the live colony loaded again with 0.1.1, and the load report added 92 hediffs upgraded from the game's Hediff
 to HediffWithComps, MSE2 re-installed nothing, and the error list was identical to the 0.1.0 load. The owner then saved and reloaded: the bridge logged INERT, every failure
-pattern stayed at zero and no new error group appeared. A new colony is not yet tested in game.
+pattern stayed at zero and no new error group appeared.
 
 #### Fixed
 

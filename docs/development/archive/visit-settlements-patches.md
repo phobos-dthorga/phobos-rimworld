@@ -50,7 +50,7 @@ values and `diff --component`):
   to the world as lost (`MapDeiniter.PassPawnsToWorld`). The mechs changing faction afterwards is our inference: the game reuses
   world pawns when it generates pawns for other factions.
 
-**The fix (Patches 0.13.0, not yet tested in game).** A tie-in assembly in `Mods/VisitSettlements/<version>`, loaded only with Visit
+**The fix (Patches 0.13.0).** A tie-in assembly in `Mods/VisitSettlements/<version>`, loaded only with Visit
 Settlements, prefixes its private `DeinitializeMap(Map)` and skips it while a colonist of the player's there is conscious (on foot,
 aboard a Vehicle Framework vehicle through its `AllPawnsAboard`, or in a spawned holder), a player mechanoid there is on its feet, or a
 RimPacts defence or watched battle is on there (`DefendMissionOn`, `SpectateOn`, read by name). Agent choices for the owner: mechs
@@ -89,7 +89,7 @@ Switch mechanoids, Apex Mechanoids, Enemy Mechanitors). The lambda throws (`<>c_
 called from `Enumerable.Sum`), the reset after the call never runs, and the component calls it again on the next tick: once a tick,
 for the rest of the session. Its raid timer has the same shape (`raidTickCounter` resets only after `TryTriggerRaidEvent` returns).
 
-**The fix, D'thorga Patches 0.14.1 (not yet tested in game).** `SettlementEventsGuard` in the Visit Settlements part, found by name and
+**The fix, D'thorga Patches 0.14.1.** `SettlementEventsGuard` in the Visit Settlements part, found by name and
 shape with no reference to Visit Settlements' assembly: a prefix on that one lambda (found as the only method named after the routine
 that takes a `Pawn` and returns a `float`; the routine's other float lambda takes a `Thing`) returns 0 for a pawn with no food need and
 skips the original only then, when it would throw (recorded reason: no extension point inside a lambda); and a finalizer on the

@@ -1,7 +1,7 @@
 # World elevation: slopes, descents and engine braking, altitude, and radio line of sight (18 Nov 2026)
 
 **Status (23 Nov 2026):** Descents are built in D'thorga Framework 0.251.0 ([descents as built](#descents-as-built-framework-02510-23-nov-2026)):
-both ways, brakes that heat and fade with their own setting, and four retarders; not yet tested in game, rows 416 to 419. A research record. Built from it: the fixes for gaps D3 to D5 (D'thorga Framework 0.131.0, not yet tested in game), and D2 corrected in its record. Altitude is built too (Framework 0.132.0, in [thin air, turbines and aircraft fuel](vehicle-altitude-and-turbines.md), not yet tested in game). Not built: descents and engine braking (held), anything for radio, and D1. A tile is about 30 km across (owner, 18 Nov 2026).
+both ways, brakes that heat and fade with their own setting, and four retarders. A research record. Built from it: the fixes for gaps D3 to D5 (D'thorga Framework 0.131.0), and D2 corrected in its record. Altitude is built too (Framework 0.132.0, in [thin air, turbines and aircraft fuel](vehicle-altitude-and-turbines.md)). Not built: descents and engine braking (held), anything for radio, and D1. A tile is about 30 km across (owner, 18 Nov 2026).
 
 The owner asked how slopes could be simulated in a game like RimWorld, after engine braking came up beside the
 [engine loads](archive/vehicle-engine-loads.md) work, and asked for research and a record before anything concrete is decided. They added
@@ -357,7 +357,7 @@ touches every vehicle and aircraft. Radio line of sight is the one that would sh
 
 ## Descents as built (Framework 0.251.0, 23 Nov 2026)
 
-Built at the owner's word ("Let's proceed with #1 through #5", then the three cards of 23 Nov 2026). Not yet tested in game.
+Built at the owner's word ("Let's proceed with #1 through #5", then the three cards of 23 Nov 2026).
 
 | Part | What it does | Where |
 | --- | --- | --- |

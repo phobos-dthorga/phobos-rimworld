@@ -1,7 +1,7 @@
 # D'thorga Water Tap changelog
 
 Maintained from 4 November 2026. Draft entries record preparation, not Steam publication; nothing is published
-yet. Not yet tested in game unless an entry says the owner tested it.
+yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
@@ -35,14 +35,14 @@ A setup wizard page
 
 ### Added
 
-- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): an introduction to the tap. Nothing in play changes. Not yet tested in game: row 732.
+- **A page in D'thorga Framework's setup wizard** (the owner's cards of 28 November 2026): an introduction to the tap. Nothing in play changes.
 
 ## [0.2.4] - 2026-11-09 - Draft
 
 ### Fixed
 
-- Selecting a packed tap in its crate no longer throws an error. **Not yet tested in game.**
-- A tap saved with a target above the bottle's stack limit no longer burns water for nothing. **Not yet tested in game.**
+- Selecting a packed tap in its crate no longer throws an error.
+- A tap saved with a target above the bottle's stack limit no longer burns water for nothing.
 
 ### Changed
 
@@ -50,7 +50,7 @@ A setup wizard page
 
 ## [0.2.3] - 2026-11-08 - Draft
 
-No change in play on 1.7. Not yet tested in game.
+No change in play on 1.7.
 
 ### Compatibility and limits
 
@@ -58,7 +58,7 @@ No change in play on 1.7. Not yet tested in game.
 
 ## [0.2.2] - 2026-11-07 - Draft
 
-The owner chose to tidy this up on 7 November 2026. No change in play. Not yet tested in game.
+The owner chose to tidy this up on 7 November 2026. No change in play.
 
 ### Changed
 
@@ -82,7 +82,7 @@ The owner chose to tidy this up on 7 November 2026. No change in play. Not yet t
 ## [0.2.1] - 2026-11-04 - Draft
 
 A native RimWorld 1.7 build, which now leads (owner, 4 November 2026); the 1.6 build stays as the minimum backwards support
-until 1.6 is retired. No behaviour change. Not yet tested in game on either version since this build.
+until 1.6 is retired. No behaviour change.
 
 ### Changed
 
@@ -95,7 +95,7 @@ until 1.6 is retired. No behaviour change. Not yet tested in game on either vers
 
 ## [0.2.0] - 2026-11-04 - Draft
 
-A colony limit, at the owner's request: other taps have flooded their colony with what they dispense. Not yet tested in game.
+A colony limit, at the owner's request: other taps have flooded their colony with what they dispense.
 
 ### Added
 
@@ -120,7 +120,7 @@ A colony limit, at the owner's request: other taps have flooded their colony wit
 ## [0.1.0] - 2026-11-04 - Draft
 
 First version, at the owner's request: a constant supply of bottled water for the colony, like Vanilla Chemfuel Expanded's chemfuel tap.
-Not yet tested in game. The building's description and in-game text are agent-written, held for the owner's review.
+The building's description and in-game text are agent-written, held for the owner's review.
 
 ### Added
 

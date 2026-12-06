@@ -6,7 +6,7 @@ road](vehicles-on-the-road.md).
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**, except what [Tested in game](tested-in-game.md#vehicles-on-the-road) lists for vehicles on the road.
+- **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#vehicles-on-the-road), for vehicles on the road.
 - **Each needs a fitting from the vehicle workshop**: the **remote control kit** (radio), the **route kit** (convoys, loops, supply
   runs), or the **mech control link** (Biotech). A vehicle takes a radio kit or a mech link, not both. Each draws a little on the
   battery.

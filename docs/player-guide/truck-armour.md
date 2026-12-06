@@ -6,7 +6,6 @@ it. Kits make them harder to stop, a gun ring puts a gunner on the roof, and smo
 
 ## Read this first (gotchas)
 
-- **Not yet tested in game**: the owner has passed nothing on this page yet ([what has been](tested-in-game.md)).
 - **Every kit is an upgrade**, after **truck armour** research. **Its weight rides as cargo**: the engine works harder and burns
   more. **On the Talus it also takes cargo room**; the other trucks keep their small stowage.
 - **A gunner on the ring is exposed** until you fit a gun shield.

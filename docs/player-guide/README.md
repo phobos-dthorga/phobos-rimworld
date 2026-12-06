@@ -12,9 +12,8 @@ requirements and every setting and figure; its changelog says what changed and w
 
 ## Read this first (gotchas)
 
-- **Everything in this guide is not yet tested in game, except what [Tested in game](tested-in-game.md) lists.** Not yet
-  tested means built and checked offline (builds, unit tests, reading the game's code), but not yet seen working in a real
-  colony. Treat it as "should work".
+- **What the owner has seen working in a real colony is listed on [Tested in game](tested-in-game.md).** The owner plays more
+  than they report, so a feature missing from that list may well work.
 - **Nothing is on the Steam Workshop yet.** Every mod installs from source today: see [getting started](getting-started.md).
 - **RimWorld 1.7 only.** No mod here supports 1.6.
 - **D'thorga Framework goes first.** Every other D'thorga mod needs it, loaded above them. Each mod's About file asks for the
@@ -197,8 +196,6 @@ the same way; each mod's README lists its own.
   **D'thorga: Submarines** (set aside for now: it shows only in a colony that has already researched some of it). An existing
   colony that had already done the game's research a project replaced gets that project free, once, so you lose nothing you could
   already build.
-- **Not yet tested in game**: built and checked offline (builds, unit tests, reading the game's code), but not yet seen working in
-  a real colony.
 
 ## About the pictures
 
