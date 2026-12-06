@@ -173,8 +173,8 @@ rough ground or water it is wrecked. **To land and switch off safely, switch the
 
 ## Carrying on a sling
 
-1. **Fit the helicopter a cargo hook** (Fittings and tunes). The Cherokee, Louie, Hind, Chinook, Caracal, and RimArrow's Ka-27PS and
-   Mi-38 have a mount. On the Chinook and Caracal, **whose hook is a setting**: ours by default, their author's (cargo nets), or both.
+1. **Fit the helicopter a cargo hook** (Fittings and tunes). The Cherokee, Louie, Hind, Chinook, Caracal, Griffon, and RimArrow's Ka-27PS and
+   Mi-38 have a mount. On the Chinook, Caracal and Griffon, **whose hook is a setting**: ours by default, their author's (cargo nets), or both.
 2. **Put a sling set in its cargo** (vehicle parts bench).
 3. **Press Lift a vehicle** and pick one parked outdoors nearby. A colonist hooks it up.
 4. **Where it lands, the game pauses and asks where to put the load**: click open ground, or right-click for the nearest clear spot.

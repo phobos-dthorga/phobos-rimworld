@@ -27,6 +27,14 @@ tested in game unless an entry says the owner tested it.
   working vehicles chapter is now a front page and seven pages: ore trucks, the bulk tanker, the generator set, trailers, the field
   kitchen, truck armour, and the Osprey and the Spartan. Docs only.
 
+## [0.142.0] - 2026-12-06 - Draft
+
+The Griffon follows the hook and searchlight settings. Not yet tested in game (row 1972). No setting is new; two settings' labels change (D'thorga Framework 0.491.1). The design is docs/development/transport-helicopters.md.
+
+### Changed
+
+- **The Griffon follows the Chinook's and Caracal's hook and searchlight settings** (the owner's card of 6 Dec 2026): ours only by default, so it gains our cargo hook mount (about 2,000 kg) and searchlight fitting, and by default goes without its author's hook and searchlight. Set the two settings to their author's only, or both, to keep his. A Griffon already built gains the mounts at full health.
+
 ## [0.141.1] - 2026-12-06 - Draft
 
 The run-flat tyres' words. Not yet tested in game (row 1968). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP11).

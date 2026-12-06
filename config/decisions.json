@@ -2,27 +2,6 @@
     "schemaVersion": 1,
     "decisions": [
         {
-            "id": "griffon-hook-searchlight",
-            "question": "The Griffon: whose cargo hook and searchlight should it carry?",
-            "context": "ACM17 brought Potemkin Villager's CH-146 Griffon into our tie-in (D'thorga Vehicles 0.141.0). The Chinook and Caracal follow two settings (ours only by default). The Griffon was given its author's hook (450 kg in his mod) and searchlight only, and none of ours.",
-            "options": [
-                {
-                    "id": "theirs-only",
-                    "label": "Their author's only, as built",
-                    "detail": "No setting reaches it; our hook would lift a light vehicle it is too small for"
-                },
-                {
-                    "id": "follow-settings",
-                    "label": "Follow the Chinook and Caracal settings",
-                    "detail": "Our hook (about 2 t, Bell 412's usual rating) and searchlight by default; the two settings' labels would name the Griffon too"
-                }
-            ],
-            "lean": "theirs-only",
-            "why": "Its author built it as a light helicopter with a small hook; ours would ask a hook rating no source confirmed",
-            "from": "docs/development/transport-helicopters.md",
-            "asked": "2026-12-06"
-        },
-        {
             "id": "jammer-art",
             "question": "Buy the paid art for the jammers (slice 14): the barrage jammer, the band jammer and the console?",
             "context": "Slice 14 builds the barrage and band jammer buildings and their console (JAM1, JAM2, JAM12 in docs/development/radio-jammers.md). They stand in the game world, so their pictures are paid, and nothing ships with stand-in art. Five pictures (the console has three facings), two tries each, about US$0.55, at most US$1.50. Slices 18 and 20 (spot jammer, protected gap, radar jammer) wait for slice 14.",

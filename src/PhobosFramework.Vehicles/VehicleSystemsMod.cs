@@ -265,11 +265,12 @@ public class VehicleSystemsSettings : ModSettings
     /// (Framework 0.160.0; owner, 18 Nov 2026: a setting, off by default). Off, they fly as their authors made them. Live, for a helicopter
     /// on the ground; one in the air finishes its flight first.</summary>
     public bool stockHelicoptersFly;
-    /// <summary>Whose cargo hook the Chinook and Caracal (Transport Helicopters, by potemkinvillager) carry: ours, which lifts a vehicle; their
+    /// <summary>Whose cargo hook the Chinook, Caracal and Griffon (Transport Helicopters, by potemkinvillager; the Griffon since Framework
+    /// 0.491.1, the owner's card of 6 Dec 2026) carry: ours, which lifts a vehicle; their
     /// author's, which carries cargo nets; or both (Framework 0.398.0; the owner's answer of 1 Dec 2026: a setting, ours only by default). Read
     /// by D'thorga Vehicles' XML patches, so it takes effect at the next start.</summary>
     public OursOrTheirs transportHeliHook = OursOrTheirs.Ours;
-    /// <summary>Whose searchlight the Chinook and Caracal carry: our searchlight fitting's turret, their author's own, or both (Framework
+    /// <summary>Whose searchlight the Chinook, Caracal and Griffon carry: our searchlight fitting's turret, their author's own, or both (Framework
     /// 0.398.0; the owner's answer of 1 Dec 2026: as the hook, ours only by default). Takes effect at the next start.</summary>
     public OursOrTheirs transportHeliSearchlight = OursOrTheirs.Ours;
     /// <summary>Parachute airdrops can hurt people and damage what lands (Framework 0.288.0; docs/development/airdrop.md; the owner's card of
@@ -767,8 +768,8 @@ public class VehicleSystemsMod : SettingsBookMod
         if (Settings.stockHelicoptersFly) report.On("stock helicopters flying over the map (setting)");
         if (ModsConfig.IsActive(TransportHeliFlags.PackageId))
         {
-            if (Settings.transportHeliHook != VehicleSystemsSettings.OursOrTheirs.Ours) report.On("Chinook and Caracal hooks: " + Settings.transportHeliHook + " (setting)");
-            if (Settings.transportHeliSearchlight != VehicleSystemsSettings.OursOrTheirs.Ours) report.On("Chinook and Caracal searchlights: " + Settings.transportHeliSearchlight + " (setting)");
+            if (Settings.transportHeliHook != VehicleSystemsSettings.OursOrTheirs.Ours) report.On("Chinook, Caracal and Griffon hooks: " + Settings.transportHeliHook + " (setting)");
+            if (Settings.transportHeliSearchlight != VehicleSystemsSettings.OursOrTheirs.Ours) report.On("Chinook, Caracal and Griffon searchlights: " + Settings.transportHeliSearchlight + " (setting)");
         }
         if (!Settings.airdropLandingRisk) report.Off("airdrop landing injuries and damage", "off (setting)");
         if (Settings.airdropCrewInside) report.On("vehicles airdropped with their crew inside (setting)");

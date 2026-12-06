@@ -77,6 +77,14 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.491.1] - 2026-12-06 - Draft
+
+The hook and searchlight settings name the Griffon. Not yet tested in game (row 1972). No setting is new.
+
+### Changed
+
+- **Two settings name the Griffon**: "Chinook and Caracal: whose cargo hook" and "whose searchlight" are now "Chinook, Caracal and Griffon: ...", since D'thorga Vehicles 0.142.0 brings the Griffon under them, and the hook's description gives its 2,000 kg rating. Same settings, same defaults (ours only).
+
 ## [0.491.0] - 2026-12-06 - Draft
 
 Extra fuel weighs what it holds. Not yet tested in game (row 1969). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP13).

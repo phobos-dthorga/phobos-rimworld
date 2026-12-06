@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
   <!--
-    Whose cargo hook and searchlight the Chinook and the Caracal carry (Vehicles 0.138.0; the owner's answer of 1 Dec 2026: "a setting in the
+    Whose cargo hook and searchlight the Chinook, the Caracal and the Griffon carry (Vehicles 0.138.0; the Griffon from 0.142.0, the
+    owner's card of 6 Dec 2026; the owner's answer of 1 Dec 2026: "a setting in the
     main menu for the player to decide. By default, we offer ours ONLY"; docs/development/transport-helicopters.md). Two settings on D'thorga
     Framework's aircraft page, each Ours (the default), Their author's, or Both; they take effect at the next start, as every setting that
     changes Defs does. D'thorga Framework registers the flags (TransportHeliFlags); each is on when that side's part should go.
@@ -18,10 +19,10 @@
     <flag>PhobosVehicleSystems.transportHeliDropOurHook</flag>
     <operations>
       <li Class="PatchOperationRemove">
-        <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Chinook" or defName="PhobosVehicleLoadout_Caracal"]/sling</xpath>
+        <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Chinook" or defName="PhobosVehicleLoadout_Caracal" or defName="PhobosVehicleLoadout_Griffon"]/sling</xpath>
       </li>
       <li Class="PatchOperationAdd">
-        <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Chinook" or defName="PhobosVehicleLoadout_Caracal"]/withoutRoles</xpath>
+        <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Chinook" or defName="PhobosVehicleLoadout_Caracal" or defName="PhobosVehicleLoadout_Griffon"]/withoutRoles</xpath>
         <value>
           <li>HookMount</li>
         </value>
@@ -34,7 +35,7 @@
     <flag>PhobosVehicleSystems.transportHeliDropOurSearchlight</flag>
     <operations>
       <li Class="PatchOperationAdd">
-        <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Chinook" or defName="PhobosVehicleLoadout_Caracal"]/withoutRoles</xpath>
+        <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Chinook" or defName="PhobosVehicleLoadout_Caracal" or defName="PhobosVehicleLoadout_Griffon"]/withoutRoles</xpath>
         <value>
           <li>SearchlightMount</li>
         </value>
@@ -48,7 +49,7 @@
     <flag>PhobosVehicleSystems.transportHeliDropTheirHook</flag>
     <operations>
       <li Class="PatchOperationRemove">
-        <xpath>Defs/Vehicles.VehicleDef[defName="Chinook_Helicopter" or defName="Caracal_Helicopter"]/comps/li[@Class="TransportHelicopters.CompProperties_CargoSling"]</xpath>
+        <xpath>Defs/Vehicles.VehicleDef[defName="Chinook_Helicopter" or defName="Caracal_Helicopter" or defName="Griffon_Helicopter"]/comps/li[@Class="TransportHelicopters.CompProperties_CargoSling"]</xpath>
       </li>
       <li Class="PatchOperationRemove">
         <xpath>Defs/ThingDef[@Name="Heli_CargoNetBase"]/designationCategory</xpath>
@@ -61,10 +62,10 @@
     <flag>PhobosVehicleSystems.transportHeliDropTheirSearchlight</flag>
     <operations>
       <li Class="PatchOperationRemove">
-        <xpath>Defs/Vehicles.VehicleDef[defName="Chinook_Helicopter" or defName="Caracal_Helicopter"]/comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li[key="searchlight"]</xpath>
+        <xpath>Defs/Vehicles.VehicleDef[defName="Chinook_Helicopter" or defName="Caracal_Helicopter" or defName="Griffon_Helicopter"]/comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li[key="searchlight"]</xpath>
       </li>
       <li Class="PatchOperationRemove">
-        <xpath>Defs/Vehicles.VehicleDef[defName="Chinook_Helicopter" or defName="Caracal_Helicopter"]/comps/li[@Class="TransportHelicopters.CompProperties_Searchlight"]</xpath>
+        <xpath>Defs/Vehicles.VehicleDef[defName="Chinook_Helicopter" or defName="Caracal_Helicopter" or defName="Griffon_Helicopter"]/comps/li[@Class="TransportHelicopters.CompProperties_Searchlight"]</xpath>
       </li>
     </operations>
   </Operation>

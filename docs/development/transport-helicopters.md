@@ -121,8 +121,12 @@ CH-146 Griffon to the same mod, outside our tie-in. Built in D'thorga Vehicles 0
 and a shell cost. Its figures are weaker than the Chinook's and Caracal's, and labelled so in its Defs: the engine ratings come from Bell's
 412 specification as a search reported it, the temperatures and ceiling are authored, and the empty mass has one source.
 
-**Its hook and searchlight stay its author's only** [A]: the two settings do not reach it, and none of ours is offered. The owner's
-question card asks whether to follow the settings instead (`config/decisions.json`, `griffon-hook-searchlight`).
+**Its hook and searchlight follow the Chinook's and Caracal's two settings** (Vehicles 0.142.0, Framework 0.491.1; the owner's card of
+6 Dec 2026, "Follow the Chinook and Caracal settings", against the agent's lean to keep its author's only): ours only by default, our
+hook rated at about 2,000 kg (authored from its author's own note that the real Griffon's hook lifts about 2 t; no primary source read)
+on a hook mount appended under the belly, and our searchlight fitting from the helicopters' shared loadout. The settings' labels name
+the Griffon. A Griffon already built gains the two mounts at full health, as the Chinook and Caracal did; by default it loses its
+author's hook (450 kg, cargo nets) and searchlight. Not yet tested in game (row 1972).
 
 ## Other factions' vehicles
 
