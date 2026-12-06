@@ -1,0 +1,32 @@
+[
+  {
+    "name": "weather-mast",
+    "title": "Vehicle weather mast, the fitting's picture",
+    "engine": "openai",
+    "model": "gpt-image-2",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/Snorkel.png",
+        "role": "Image 1, our approved vehicle fitting icon from the same game: match its camera, outline weight, shading, size on the canvas and finish; draw a different object"
+      },
+      {
+        "image": "mods/PhobosWeather/Common/Textures/Phobos/Weather/Things/Screen.png",
+        "role": "Image 2, our approved weather screen: match its white painted slats for the small instrument box only"
+      }
+    ],
+    "art_plan": {
+      "item": "the vehicle weather kit's fitting picture, on its own weather-mast mount (FDP8, slice 28; the owner's card vehicle-weather-kit of 6 Dec 2026: a new mount, a bought picture)",
+      "ships_as": "mods/PhobosWeather/Mods/VehicleFramework/Textures/Phobos/Weather/Fittings/WeatherMast.png",
+      "size": "a 128 by 128 fitting icon; requested at 1024",
+      "why": "the owner's card chose a bought picture for the mast"
+    },
+    "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game icon sprite of: a VEHICLE WEATHER MAST, a short instrument mast that clamps to a vehicle. Image 1 is our approved fitting icon: match its camera, finish and size on the canvas. Image 2 is our weather screen: match its white slats for the small box only.\n\nSquare canvas, plain pure white background. The object centred, filling about 75 percent of it. THREE dominant shapes, bottom to top: (1) at the foot, a dark steel CLAMP BRACKET with two bolts; (2) a short thin dark grey POLE rising from it, with a small WHITE SLATTED BOX (a tiny weather screen) fixed to its side halfway up; (3) at the top, a CUP ANEMOMETER (three small round black cups on thin arms, spinning on a hub) and just below it a small WIND VANE (a thin arrow with a flat tail fin).\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object, unless asked for above."
+  }
+]
