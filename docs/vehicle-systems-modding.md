@@ -261,6 +261,9 @@ From the shipped land loadouts (`Loadouts_Default.xml`) and the fuel heater fitt
 | `ampsFromAvionics` | `Essential` or `Other`: its `amps` are worked out from the loadout's [avionics](#avionics) (`None`: the `amps` written). Read only on a loadout's own loads. |
 | `beam` | A pool of the game's light ahead of the vehicle while the load runs (none): `radius` (6 cells), `ahead` (5 cells past the nose), `colour` (`(255,228,190,0)`), `brightness` (1.45). **Only the loadout's first load with a beam is the headlights**; another beam does nothing unless code reads it (the searchlight fitting's load, `searchlight`, has its own). |
 | `lamps` | Glows drawn on the vehicle while the load runs, under the player's **Vehicle effects** setting (none). See below. |
+| `wearRole` | The part role a device wears by running (none: running wears nothing). See [a device a vehicle carries](#a-device-a-vehicle-carries). |
+| `wearSharePerHour` | The share of that part's health worn for each hour the load runs (0). |
+| `wearFloorShare` | The share of its health running alone never wears it below (0.25, agent's default): wear asks for a repair, it never breaks a device by itself. |
 
 **The shedding order.** Shedding starts only while the engine runs, when the generator is lost (its working share below 0.2), or the battery
 is running down below 0.3 charge, and it ends once the charge is back above 0.35 (all on `PhobosVehicleRulesDef`: `shedGeneratorLost`,
@@ -1282,6 +1285,41 @@ has been shed", "{VEHICLE} has too little {SUPPLY} for {WHAT}", where the supply
 - **The player's vehicles only.** Another faction's vehicle, on the light tier, is never refused.
 - **A fitting's own power is another rule.** An ability read through `comp.Fittings.GrantsPowered(ability)` (the jamming pod) works only
   while every load in the fitting's `loads` runs, `feed` or not.
+
+### A device a vehicle carries
+
+A device is a fitting that works where the vehicle is: a radar, a jammer, a radio, an instrument. `Phobos.VehicleSystems.VehicleDevices`
+keeps once what every such device needs (D'thorga Framework, the 6 Dec 2026 round's GAT9):
+
+- **Where it is**: `VehicleDevices.PlaceOf(vehicle, mountMetres)` returns a `DevicePlace`. Standing on a map: the map, its cell and the
+  mount's height (in the air over its map, the cruising height). In flight on the world map: the tile beneath (or the centre of a station
+  held) and the cruising height over that tile's plain. In a convoy: the convoy's tile at the mount's height, plus a mast raised at a halt.
+  Inside a shuttle's hold or anywhere else: `Valid` is false.
+- **Whether it works**: `VehicleDevices.Works(vehicle, "MyGrant")` and `WhyNot(vehicle, "MyGrant", "my radar")`, the [feed](#what-a-fitting-needs-to-work)
+  rules: its fitting on a standing part, its load able to run.
+- **What it costs**: give it a `toggle` load with its real `amps`, so its switch is its on/standby switch and its power comes out of the
+  battery, and through the alternator out of the fuel, by the electrical model. Add `wearRole` and `wearSharePerHour` to the load for
+  wear by running hours. A load that is off, on standby, shed or without power wears nothing.
+- **What it sends out**: `VehicleDevices.AsEmitter(vehicle, place, use, watts, mhz, gainDbi, on)` gives the [emitter](modding/radio-framework.md)
+  to list from your `EmitterList.Register` (on a map) or `RegisterWorld` (over the world map) source.
+
+```xml
+<loads>
+  <li>
+    <name>myRadar</name>
+    <label>search radar</label>
+    <amps>25</amps>
+    <toggle>true</toggle>
+    <defaultOn>false</defaultOn>
+    <shedOrder>4</shedOrder>
+    <wearRole>MyRadarMount</wearRole>  <!-- the role of the part your fitting sits on -->
+    <wearSharePerHour>0.002</wearSharePerHour>
+  </li>
+</loads>
+```
+
+**Gotcha: the device's own work runs at its own pace.** Nothing here ticks a device: a radar sweeps, a jammer registers and an instrument
+reads at the intervals its own code keeps (for ours, its colony twin's). The wear is applied at each look of the vehicle's systems.
 
 ### Tunes
 

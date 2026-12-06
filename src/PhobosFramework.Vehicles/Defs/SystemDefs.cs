@@ -656,6 +656,17 @@ public class ElectricalLoadSpec
     /// Null: switched by hand only.
     /// </summary>
     public VehicleSystemCondition? autoOn;
+    /// <summary>
+    /// The part a device wears by running (GAT9, slice 10 of the 6 Dec 2026 round; the owner's running costs: a radar left running in a
+    /// parked vehicle wears it): the role of the part, worn by <see cref="wearSharePerHour"/> of its health for every hour the load runs. A
+    /// load switched off, on standby, shed or without power wears nothing. Null: running wears nothing.
+    /// </summary>
+    public string? wearRole;
+    /// <summary>The share of the part's health worn for each hour the load runs (for example 0.002: from new to its floor in about a fortnight of running).</summary>
+    public float wearSharePerHour;
+    /// <summary>The share of the part's health running alone never wears it below (agent's default 0.25: wear makes a device want repair, it
+    /// never breaks one by itself; damage still can).</summary>
+    public float wearFloorShare = 0.25f;
     /// <summary>What <see cref="autoOn"/> waits for, in the player's words, for the button's description: "they light at night while...".</summary>
     [MustTranslate] public string autoDescription = "";
     /// <summary>What the Systems tab says while the load is switched on but waiting for its <see cref="when"/> ("waiting for dark"), so a

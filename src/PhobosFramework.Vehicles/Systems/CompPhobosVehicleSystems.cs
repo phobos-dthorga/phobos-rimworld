@@ -1238,6 +1238,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 // part for as long as it stays off. Its stat factors are already left out (StagesInForce).
                 if (Enabled(state)) EvaluateStages(state, (float)hours);
             }
+            RunningWear((float)hours);
             Conditions.Advance((float)hours);
             RecacheStatFactors();
             History.Sample(states, now);
@@ -1257,6 +1258,22 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         finally
         {
             updating = false;
+        }
+    }
+
+    /// <summary>
+    /// A device's wear by running hours (GAT9, slice 10 of the 6 Dec 2026 round): each load with a <see cref="ElectricalLoadSpec.wearRole"/>
+    /// that runs now wears that part by its share an hour, down to its floor. A load that is off, on standby, shed or without power costs
+    /// nothing; the look over the loads reads no state for a load that wears nothing.
+    /// </summary>
+    void RunningWear(float hours)
+    {
+        IReadOnlyList<ElectricalLoadSpec> loads = Loads;
+        for (int i = 0; i < loads.Count; i++)
+        {
+            ElectricalLoadSpec load = loads[i];
+            if (load.wearRole == null || load.wearSharePerHour <= 0f || StateOf(load) != LoadState.Running) continue;
+            WearRole(load.wearRole, 0f, load.wearSharePerHour * hours, load.wearFloorShare, shedsMetal: false);
         }
     }
 

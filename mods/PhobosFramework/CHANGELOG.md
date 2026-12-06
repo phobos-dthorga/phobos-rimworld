@@ -56,6 +56,13 @@ tested in game unless an entry says the owner tested it.
 
 ### For modders
 
+- **A device a vehicle carries, kept once** (GAT9, slice 10 of the 6 Dec 2026 round; docs/development/frameworks-to-gather-2026-12-06.md):
+  VehicleDevices says where a vehicle's device is (on its map, in flight over a world tile at its cruising height, or in a convoy at its
+  mast's height), whether it works (its fitting on a standing part, its load able to run) and what it sends out, as an emitter. An
+  electrical load can now wear a part while it runs: wearRole, wearSharePerHour and wearFloorShare (a quarter, below which running alone
+  never wears it). No device of ours uses it yet, so nothing in play changes; the vehicle radar comes next. The guide is
+  docs/vehicle-systems-modding.md, "A device a vehicle carries".
+
 - **The world map kit** (GAT1 and GAT2, the owner's go of 6 Dec 2026; docs/modding/ui-kit.md): one way to draw on the globe, as part
   of the UI kit. Arcs, rings and lines; blips and rough patches with labels, hover cards and a click that selects them; jumps to a
   thing, a world object, a tile or a point. A mark with no world object of its own is selected through one stand-in object that
