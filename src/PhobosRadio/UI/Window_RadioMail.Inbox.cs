@@ -579,6 +579,10 @@ public sealed partial class Window_RadioMail
             actions.Add(new MailAction("PhobosRadioPost_Block".Translate().Resolve(), () => Block(sender), null, "PhobosRadioPost_BlockTip".Translate(message.from.Named("FROM")).Resolve()));
         }
         actions.AddRange(MailButtons.For(message));
+        // Radio 0.280.0 (MA64): everything known of the town that wrote, on one sheet.
+        if (Window_TownSheet.Has(message.place))
+            actions.Add(new MailAction("PhobosRadioSheet_Open".Translate().Resolve(), () => Window_TownSheet.Open((RimWorld.Planet.Settlement)message.place!), null,
+                "PhobosRadioSheet_OpenTip".Translate(message.place!.LabelCap.Named("TOWN")).Resolve()));
         // What the world writes is answered in its own ways, or not at all.
         if (message.kind?.Worker is not RadioMailWorld && message.place is MapParent { Destroyed: false } writer && writer != home.Parent && message.kind != RadioMailDefOf.PhobosRadio_Research && message.kind != RadioMailDefOf.PhobosRadio_ResearchOffer)
         {

@@ -250,6 +250,32 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioTies_SeasonNow>Now</PhobosRadioTies_SeasonNow>
   <PhobosRadioTies_SeasonsNone>When letters have passed for more than a season, a slider here plays the seasons back.</PhobosRadioTies_SeasonsNone>
   <PhobosRadioTies_SeasonsPlay>Play</PhobosRadioTies_SeasonsPlay>
+  <PhobosRadioSheet_Open>Town sheet</PhobosRadioSheet_Open>
+  <PhobosRadioSheet_OpenTip>Everything known of {TOWN} on one sheet: its land, its radios, its savings, its fighters, where it stands with you, what it has and lacks, and its years.</PhobosRadioSheet_OpenTip>
+  <PhobosRadioSheet_Kind>{KIND} of about {PEOPLE} people</PhobosRadioSheet_Kind>
+  <PhobosRadioSheet_Coast>on the coast</PhobosRadioSheet_Coast>
+  <PhobosRadioSheet_Land>Its land</PhobosRadioSheet_Land>
+  <PhobosRadioSheet_Radios>On the air</PhobosRadioSheet_Radios>
+  <PhobosRadioSheet_NoRadios>Nothing it keeps on the air is known.</PhobosRadioSheet_NoRadios>
+  <PhobosRadioSheet_Saving>What it saves for</PhobosRadioSheet_Saving>
+  <PhobosRadioSheet_SavingNone>Nothing known: it says what it saves for once you know it a little, and enemies do not say.</PhobosRadioSheet_SavingNone>
+  <PhobosRadioSheet_SavingFor>Saving for {SET}. The bar is how far along, as they tell it.</PhobosRadioSheet_SavingFor>
+  <PhobosRadioSheet_WithUs>With us</PhobosRadioSheet_WithUs>
+  <PhobosRadioSheet_Goodwill>Goodwill {GOODWILL} ({RELATION}).</PhobosRadioSheet_Goodwill>
+  <PhobosRadioSheet_Favours>Their people owe you {COUNT} favours.</PhobosRadioSheet_Favours>
+  <PhobosRadioSheet_Tie>By letters: {STAGE}.</PhobosRadioSheet_Tie>
+  <PhobosRadioSheet_TieNone>By letters: no closer yet.</PhobosRadioSheet_TieNone>
+  <PhobosRadioSheet_Fighters>Its fighters</PhobosRadioSheet_Fighters>
+  <PhobosRadioSheet_FightersShare>{SHARE} of its usual defenders</PhobosRadioSheet_FightersShare>
+  <PhobosRadioSheet_FightersFull>At full strength, as far as is known.</PhobosRadioSheet_FightersFull>
+  <PhobosRadioSheet_Trade>What it has and lacks</PhobosRadioSheet_Trade>
+  <PhobosRadioSheet_TradeNone>No list of its prices has come yet. Ask for one in Mail and data.</PhobosRadioSheet_TradeNone>
+  <PhobosRadioSheet_TradeFrom>By its price list of {DATE}.</PhobosRadioSheet_TradeFrom>
+  <PhobosRadioSheet_TradeOld>By its price list of {DATE}. It has had new stock since, so this may be out of date.</PhobosRadioSheet_TradeOld>
+  <PhobosRadioSheet_Has>Has: {LIST}.</PhobosRadioSheet_Has>
+  <PhobosRadioSheet_HasLine>{THING} x{COUNT}</PhobosRadioSheet_HasLine>
+  <PhobosRadioSheet_Lacks>Lacks: {LIST}.</PhobosRadioSheet_Lacks>
+  <PhobosRadioSheet_Nothing>nothing</PhobosRadioSheet_Nothing>
   <PhobosRadioTies_SeasonsPause>Pause</PhobosRadioTies_SeasonsPause>
   <PhobosRadioTies_SeasonsTip>Play the seasons back, from the first letter kept to now. Drag the slider to stop at one: the map and the ring show the ties as they stood then. A tie appears with its first letter, widens as its letters pass, and goes faint when none passed for {DAYS} days. How close a tie was then is judged by how many of its letters had passed.</PhobosRadioTies_SeasonsTip>
 </LanguageData>

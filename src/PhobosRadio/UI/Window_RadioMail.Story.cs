@@ -43,8 +43,13 @@ public sealed partial class Window_RadioMail
         KitRows.Edge(rect, colour);
         var inner = rect.ContractedBy(8f);
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, Color.white))
-            Widgets.Label(new Rect(inner.x + 4f, inner.y, inner.width * 0.6f, 24f), "PhobosRadioTies_StoryTitle".Translate(line.Who.Named("WHO")).Resolve().Truncate(inner.width * 0.6f));
+            Widgets.Label(new Rect(inner.x + 4f, inner.y, inner.width - 330f, 24f), "PhobosRadioTies_StoryTitle".Translate(line.Who.Named("WHO")).Resolve().Truncate(inner.width - 330f));
         // Where they stand, and what the next stage would give.
+        // Radio 0.280.0 (MA64): a tie with a town opens its sheet.
+        if (Window_TownSheet.Has(line.Far))
+        {
+            if (Widgets.ButtonText(new Rect(inner.xMax - 320f, inner.y, 110f, 22f), "PhobosRadioSheet_Open".Translate())) Window_TownSheet.Open((RimWorld.Planet.Settlement)line.Far!);
+        }
         var meter = new Rect(inner.xMax - 200f, inner.y + 6f, 120f, 8f);
         if (line.Stages > 0) KitRows.SegmentMeter(meter, line.Stage, line.Stages, line.Stages + 1, colour, colour, new Color(1f, 1f, 1f, 0.12f));
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft))

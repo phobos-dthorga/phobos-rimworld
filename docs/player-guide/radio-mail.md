@@ -87,6 +87,18 @@
 - **Click a row to see its story** below the list: a strip of time from the first letter kept to now, with a mark for each letter **from them** above and each **from us** below. Beside it, how close they have come, and what the next stage would give; under it, what came of the latest letters.
 - **Every tie is listed below the map**, with how close they are as a meter. **One that cannot be drawn is listed faint, with why**: where somebody lives is not known, nothing has come back yet, or a town's trust has faded with silence.
 
+### A town's sheet
+
+**Town sheet** gathers everything known of a town on one page. It opens from a letter a town wrote, from a town you click on the Ties map, and from the story of a tie with a town.
+
+- **Its land**: the ground it stands on, its hills, whether it is on the coast, and how good its land is where that is known.
+- **On the air**: each radio it keeps, as its card on the world map says it (heard, told of, silent, none).
+- **What it saves for**, once you know it a little: the set it is putting silver by for, and a bar of how far along it is, in the same steps as it tells it. Enemies do not say.
+- **With us**: goodwill, how many favours its people owe you, and how close you are by letters, with what the next stage would give.
+- **Its fighters**: the share of its usual defenders it has after a beaten raid, and how long until it is back to full.
+- **What it has and lacks**, by the last price list it sent: what it has most of, and goods its trader deals in that it had none of. It says how old the list is.
+- **Its years** across the foot, as on the world map.
+
 ### Promises
 
 **Some replies promise something by a day.** The sheet shows the promise in amber, with its date.

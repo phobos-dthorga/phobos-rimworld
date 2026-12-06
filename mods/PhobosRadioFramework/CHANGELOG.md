@@ -62,6 +62,14 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.280.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A town's sheet**: everything known of a town in one window, with its land, its radios, how far along it is saving, its fighters,
+  where it stands with you, what it has and lacks by its last price list, and its years. Town sheet opens it from a town's letter, from
+  a town chosen on the Ties map, and from a tie's story.
+
 ## [0.279.0] - 2026-12-07 - Draft
 
 ### Added

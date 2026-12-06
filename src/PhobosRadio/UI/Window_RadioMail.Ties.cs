@@ -116,8 +116,12 @@ public sealed partial class Window_RadioMail
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft))
         {
             string said = tieFocus is { } focus ? "PhobosRadioTies_Focused".Translate(focus.LabelCap.Named("PLACE")).Resolve() : "PhobosRadioTies_Head".Translate().Resolve();
-            Widgets.Label(new Rect(head.x, head.y, head.width - 350f, head.height), said.Truncate(head.width - 350f));
+            float room = head.width - (Window_TownSheet.Has(tieFocus) ? 470f : 350f);
+            Widgets.Label(new Rect(head.x, head.y, room, head.height), said.Truncate(room));
         }
+        // Radio 0.280.0 (MA64): a town chosen on the map opens its sheet.
+        if (Window_TownSheet.Has(tieFocus) && Widgets.ButtonText(new Rect(head.xMax - 460f, head.y, 110f, head.height), "PhobosRadioSheet_Open".Translate()))
+            Window_TownSheet.Open((Settlement)tieFocus!);
         if (tieFocus != null || tieShown != null)
             if (Widgets.ButtonText(new Rect(head.xMax - 110f, head.y, 110f, head.height), "PhobosRadioTies_ShowAll".Translate()))
             {

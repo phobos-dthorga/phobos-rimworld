@@ -161,7 +161,7 @@ public class WITab_PhobosTownRadio : KitWorldTab
         : TownRadios.CardOf(town).Parts.Any(static each => each.Known != TownRadioKnown.None) ? "PhobosRadioTown_HintAll".Translate().Resolve()
         : "PhobosRadioTown_HintNothing".Translate().Resolve();
 
-    static string TextOf(TownRadioKnown known) => (known switch
+    internal static string TextOf(TownRadioKnown known) => (known switch
     {
         TownRadioKnown.Heard => "PhobosRadioTown_Heard",
         TownRadioKnown.Told => "PhobosRadioTown_Told",
@@ -170,7 +170,7 @@ public class WITab_PhobosTownRadio : KitWorldTab
         _ => "PhobosRadioTown_NotHeard",
     }).Translate();
 
-    static Color ColourOf(TownRadioKnown known) => known switch
+    internal static Color ColourOf(TownRadioKnown known) => known switch
     {
         TownRadioKnown.Heard => new Color(0.55f, 0.9f, 0.55f),
         TownRadioKnown.Told => new Color(0.75f, 0.85f, 1f),
