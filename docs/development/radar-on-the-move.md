@@ -3,7 +3,9 @@
 **Status (6 Dec 2026):** **part B is built** (RMV10 to RMV15, Radio Framework 0.234.0 and Framework 0.478.0, on the owner's go of 6 Dec 2026 for
 the whole research round): not yet tested in game, test row 1951; **a `perf.py` recording before and after is owed** (the owner was
 asleep). **Part A's RMV1, RMV2 and RMV6 to RMV9 are built** (Framework 0.481.0, Radio Framework 0.236.0, slice 11): not yet tested in
-game, test row 1956; perf recording owed, before and after; what each row left owed is in its row. RMV3 to RMV5 wait for their slices. Both parts lean on
+game, test row 1956; perf recording owed, before and after; what each row left owed is in its row. **RMV3 and RMV4 (slice 21) wait for their
+paid art** (the night's go of 6 Dec 2026: no art generated, the list and cost written instead): see "The art slice 21 needs" below and the
+decision card `carried-radar-art`. RMV5 waits for the boats to be tested in game. Both parts lean on
 [three frameworks to gather](frameworks-to-gather-2026-12-06.md) (the world map kit, one emitter model, devices on vehicles).
 
 The owner, 6 Dec 2026 [O]:
@@ -137,6 +139,23 @@ Built on the world map kit (GAT1, GAT2).
 3. GAT9 and GAT5, then **part A**: RMV6 to RMV9 with the nose radar (RMV1) and the weather radar (RMV2), since those fittings already
    exist; then the early-warning dome (RMV3) and the ground mast (RMV4), which need new parts and pictures (art cost stated when
    offered); then the marine radar (RMV5) with the boats.
+
+## The art slice 21 needs (6 Dec 2026)
+
+Paid, in-world pictures (the owner's rule of 22 Nov 2026: what shows in the game world is paid), never stand-ins, two tries each, at the 25 Nov
+2026 round's real price of about US$0.055 a 1024-pixel picture with references (its ceiling 0.149). Drawn as overlays on the vehicle, by the
+rule that an upgrade is drawn on what it is fitted to; over another author's aircraft, as a mark over its art, never replacing it.
+
+| Picture | Facings [A] | Notes |
+| --- | --- | --- |
+| **Early-warning dome** (RMV3), the overlay | one | Seen from above a rotodome is a disc on short struts, alike from every side; scaled per aircraft by its overlay's draw size. On the big transports (the C-17, C-27J and others of the kind) |
+| **Early-warning dome**, the part as an item | one | It lies in stockpiles before it is fitted, so it is in the world |
+| **Ground surveillance mast** (RMV4), lowered | two (along the truck, and across it for east and west) | Folded flat along the roof or bed, the radar head at its end |
+| **Ground surveillance mast**, raised | two | The head seen from above at the top of the raised mast, its shadow beside it, as the generator set's jammer mast |
+| **Ground surveillance mast**, the part as an item | one | |
+
+**Cost: seven pictures, two tries each: about US$0.77, at most US$2.10 at the ceiling.** Button icons (raise and lower the mast, the dome's
+scope) are not paid: they go to a local night run.
 
 ## Links
 

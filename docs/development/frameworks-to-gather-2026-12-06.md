@@ -184,11 +184,11 @@ here, 6 Dec 2026, "for other sessions to follow"). The order is the agent's lean
 | 15 | The planner's globe, cover over a day, fleet health | SPL5, SPL7, SPL10 | [satellite planner](satellite-planner.md) | 2, 6; GAT11 with it | perf | Radio 0.238.0, Framework 0.484.0 (6 Dec 2026), test row 1959; the time strip joined the kit, the other picture pieces move with slice 14; perf recording owed, before and after |
 | 16 | The needs board, a trial satellite | SPL6, SPL8 | [satellite planner](satellite-planner.md) | 15 | — | Radio 0.239.0 (6 Dec 2026), test row 1960; towns, aircraft and the telescope as needs owed |
 | 17 | Launch windows, saved plans, choosing the heading, geostationary slots | SPL9, SPL11 to SPL13 | [satellite planner](satellite-planner.md) | 16 | — | Radio 0.240.0 (6 Dec 2026), test row 1961 |
-| 18 | Places inside a band, the pirate's own band, the spot jammer | JAM8, JAM9, JAM3 | [radio jammers](radio-jammers.md) | 14 | changes how jamming is shared out | |
-| 19 | The follower jammer | JAM4 | [radio jammers](radio-jammers.md) | 18, and direction finding (EW12 in [electronic warfare](electronic-warfare.md), not built) | — | |
-| 20 | The protected gap, over-printing, aimed antennas, the radar jammer | JAM5, JAM10, JAM6, JAM7 | [radio jammers](radio-jammers.md) | 18 | — | |
-| 21 | The early-warning dome and the ground radar mast | RMV3, RMV4 | [radar on the move](radar-on-the-move.md) | 11 | art | |
-| 22 | The marine radar | RMV5 | [radar on the move](radar-on-the-move.md) | 11, and the boats tested in game | never on submarines | |
+| 18 | Places inside a band, the pirate's own band, the spot jammer | JAM8, JAM9, JAM3 | [radio jammers](radio-jammers.md) | 14 | changes how jamming is shared out | Waits for slice 14 (6 Dec 2026) |
+| 19 | The follower jammer | JAM4 | [radio jammers](radio-jammers.md) | 18, and direction finding (EW12 in [electronic warfare](electronic-warfare.md), not built) | — | Skipped (6 Dec 2026): needs slice 18 and direction finding (EW12), neither built |
+| 20 | The protected gap, over-printing, aimed antennas, the radar jammer | JAM5, JAM10, JAM6, JAM7 | [radio jammers](radio-jammers.md) | 18 | — | Waits for slices 14 and 18 (6 Dec 2026) |
+| 21 | The early-warning dome and the ground radar mast | RMV3, RMV4 | [radar on the move](radar-on-the-move.md) | 11 | art | Not built (6 Dec 2026): paid art, never stand-ins; the art list and cost (about US$0.77) are in the record, with the decision card `carried-radar-art` |
+| 22 | The marine radar | RMV5 | [radar on the move](radar-on-the-move.md) | 11, and the boats tested in game | never on submarines | Skipped (6 Dec 2026): waits for the boats to be tested in game |
 | 23 to 34 | The fittings' deepenings, one slice each, in their order | FDP3 to FDP14 | [how deep each fitting runs](vehicle-fittings-depth.md) | FDP3 and FDP10 need 1; FDP6 needs 8; FDP7 and FDP8 need 10; FDP14 needs 11 | FDP5 is a tool, not game code | |
 | 35 | An over-the-horizon receiver hears the towns beside it | GAT12 | this record | — | **changes built behaviour: its own commit, tested alone**; new setting (on); outposts stay quiet (the owner) | |
 | 36 | The sea in front of an over-the-horizon array | GAT13 | this record | — | **changes built behaviour: its own commit, tested alone**; only adds | |

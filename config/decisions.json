@@ -63,6 +63,27 @@
             "why": "It is the only thing holding three slices of the jammer record, and the cost is small",
             "from": "docs/development/radio-jammers.md",
             "asked": "2026-12-06"
+        },
+        {
+            "id": "carried-radar-art",
+            "question": "Buy the paid art for the early-warning dome and the ground surveillance mast (slice 21)?",
+            "context": "Slice 21 builds the airborne early-warning dome for big transports and the ground surveillance mast for trucks (RMV3, RMV4 in docs/development/radar-on-the-move.md). Both are drawn on the vehicle and lie in stockpiles as parts, so their pictures are paid, and nothing ships with stand-ins. Seven pictures, two tries each, about US$0.77, at most US$2.10.",
+            "options": [
+                {
+                    "id": "buy",
+                    "label": "Buy them, up to US$2.10",
+                    "detail": "The art is made and picked on the Picks page, then slice 21 is built with it"
+                },
+                {
+                    "id": "wait",
+                    "label": "Wait",
+                    "detail": "The dome and the mast stay unbuilt for now"
+                }
+            ],
+            "lean": "buy",
+            "why": "The dome is the best radar a player can fly and the mast the only one that sees convoys on the world map; the cost is small",
+            "from": "docs/development/radar-on-the-move.md",
+            "asked": "2026-12-06"
         }
     ]
 }
