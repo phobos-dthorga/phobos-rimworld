@@ -1,7 +1,7 @@
 # Third-party libraries worth taking on (6 Dec 2026)
 
-**Status (6 Dec 2026):** chosen by the owner's cards; nothing is built yet. Each library's licence file is read, and its install
-asked of the owner, before it is used.
+**Status (6 Dec 2026):** chosen by the owner's cards. Step 1 is done: the licence files are read ([below](#licences-read-6-dec-2026)).
+Mermaid diagrams are built in D'thorga Companion 0.154.0 (the code viewer's Read view and the Guide); the rest is not built yet.
 
 The owner asked: **"Are there any third-party libraries we can take advantage of (with appropriate licensing and such) for either our
 mods or even Companion?"** [O] This record keeps the answer, the four cards put and the owner's choices, so a later change of mind
@@ -111,15 +111,50 @@ source.
   the record or the Def's comment; the game never loads the library. Values stay labelled as data from a published correlation, and
   any gameplay rounding is labelled as such (`chemistry.md`, `fire-smoke-and-bad-air.md`).
 
+## The owner's second cards: building the Companion's three (6 Dec 2026)
+
+Asked once the owner said to go ahead with steps 1 and 5, "but just be aware of another two sessions" [O]. The Companion showed no
+Markdown docs (the code viewer coloured a `.md` file as code; only the Guide rendered Markdown), and Search was already designed in
+the Companion's `docs/search.md` (21 Nov 2026), waiting for the owner's word, which the first card gave.
+
+| Card | Chosen [O] | Not chosen |
+| --- | --- | --- |
+| **Where Mermaid diagrams appear** | **Code viewer + Guide** (the agent's lean): a `.md` file gets a Read view with headings, tables and diagrams; Guide entries may carry a diagram; one renderer | A Docs reader page (a new page listing each repository's docs and design records); Guide only; Code viewer only |
+| **What a flame graph shows** | **Both**: a whole recording's flame graph, per thread, main thread first, a box opening Callers; and the Callers view drawn as one | Per recording, per thread (the agent's lean); From Callers only |
+| **Order of work** | **Mermaid, flame, Search** (the agent's lean): smallest first, each its own Companion version | Search first; all three in one release |
+
+## Licences read (6 Dec 2026)
+
+Each file read on 6 Dec 2026. None of them limits publishing what the software makes (tables, shapes, pictures, values): their
+conditions attach to copies of the software, which we never ship.
+
+| Library | File read | Licence | What it asks of us |
+| --- | --- | --- | --- |
+| NTIA P.528 | [`LICENSE.md`](https://github.com/NTIA/p528/blob/master/LICENSE.md) | NTIA's software disclaimer and release, the same text as LFMF's: works of NTIA employees are not under copyright in the US, and NTIA grants the right to "print, publish, prepare derivative works and distribute" | **Acknowledge NTIA's creation of the software** where we use it (the record and the tables' notes), and say we changed it if we ever do. NTIA makes no warranty of "the use of the software or the results thereof" |
+| NTIA ITM | [`LICENSE.md`](https://github.com/NTIA/itm/blob/master/LICENSE.md) | The same as P.528 | The same |
+| ft8_lib | [`LICENSE`](https://github.com/kgoba/ft8_lib/blob/master/LICENSE) | MIT, © 2018 Kārlis Goba | The notice in copies of the software; nothing for what it makes. Its README says it includes part of Mark Borgerding's KISS FFT; **that part's own licence is not read yet** (upstream KISS FFT is BSD-3-Clause, unverified for this copy) |
+| scikit-image | [`LICENSE.txt`](https://github.com/scikit-image/scikit-image/blob/main/LICENSE.txt) | BSD-3-Clause (the scikit-image team), with a few files under BSD-2-Clause and MIT | The notice when it is redistributed; we only run it |
+| thermo | [`LICENSE.txt`](https://github.com/CalebBell/thermo/blob/master/LICENSE.txt) | MIT, © Caleb Bell | The notice in copies of the software |
+| chemicals | [`LICENSE.txt`](https://github.com/CalebBell/chemicals/blob/master/LICENSE.txt) | MIT, © Caleb Bell; its README asks, but does not require, a citation | The same; cite it where a value is used (our attribution rule asks it anyway) |
+| Mermaid (Companion 0.154.0) | Each of the 115 packages' `license` | MIT, with d3 (ISC), DOMPurify (MPL-2.0 or Apache-2.0) and others listed in the Companion's `THIRD_PARTY_NOTICES.md` | **elkjs (EPL-2.0 or GPL-3.0) is left out of the build**: the Companion carries nothing copyleft |
+
+**Still open:**
+
+- **The data inside thermo and chemicals.** Their README calls it "a collection of cited and openly published data and equations"
+  and names no separate licence for it; the sources behind some values (CRC, Yaws among those it names) have terms of their own,
+  not read. Plain physical values are facts, and each will be labelled with its source, but **before a value from a commercial
+  compilation goes into a Def, read that source's terms** or take the value from a free source (NIST's Chemistry WebBook) instead.
+- **KISS FFT's licence in ft8_lib's copy**: read its `fft/` folder before ft8_lib is run.
+
 ## The order
 
 | Step | What | Waits on |
 | --- | --- | --- |
-| 1 | Read the licence files: P.528, ft8_lib, scikit-image, thermo, chemicals | Nothing |
+| 1 | Read the licence files: P.528, ft8_lib, scikit-image, thermo, chemicals | **Done 6 Dec 2026**, two points open (above) |
 | 2 | The owner installs scikit-image, thermo and chemicals (`pip install`), and gives the word to build P.528 in WSL | The owner |
 | 3 | SSIM in the kit's screen checks (phobos-modkit) | Step 2 |
 | 4 | P.528 tables for aircraft and radar | Step 2 |
-| 5 | Mermaid, flame graphs and FTS5 search in the Companion | Nothing |
+| 5 | Mermaid, flame graphs and FTS5 search in the Companion, in that order (the owner's card, 6 Dec 2026: "Mermaid, flame, Search"), each its own version | Mermaid **built** (Companion 0.154.0); flame graphs next |
 | 6 | FT8 and SSTV shapes for the Waterfall tab, measured before and after | Steps 1 and 2 (Pillow is there already) |
 | 7 | Chemistry values from thermo and chemicals | Step 2 |
 
