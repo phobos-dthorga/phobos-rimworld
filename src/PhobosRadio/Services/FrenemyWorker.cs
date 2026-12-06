@@ -171,8 +171,11 @@ public class FrenemyWorker : PenPalWorker
         pair.SetWhen(WriteAt, In(AnswerIn));
         pair.SetWhen(NoteAt, In(Own.noteDays.RandomInRange));
         Correspondences.Exchanged(pair);
-        letter.note = "PhobosRadioPen_NoteStage".Translate((pair.ours?.LabelShortCap ?? "?").Named("OURS"), pair.otherName.Named("OTHER"), pair.StageLabel.Named("STAGE"), pair.exchanges.Named("COUNT")).Resolve();
-        PhobosMail.Deliver(letter);
+        // Radio 0.270.0 (MA11): where the two stand is a result under it, no longer a note; what reading it does is added when it is read.
+        letter.results.Add(new MailResult(PhobosMailResultDefOf.PhobosMailResult_Trust, pair.Stage,
+            "PhobosRadioPen_ResultStage".Translate((pair.ours?.LabelShortCap ?? "?").Named("OURS"), pair.otherName.Named("OTHER"), pair.StageLabel.Named("STAGE"), pair.exchanges.Named("COUNT")).Resolve(), pair.place));
+        bool kept = PhobosMail.Deliver(letter);
+        pair.SetFact(LastLetter, kept ? letter.id.ToString(System.Globalization.CultureInfo.InvariantCulture) : "");
         if (Rules.mail is { } mail) PhobosMail.KeepLast(mail, letter.data, PenPalRule.LettersKept);
         if (pair is { ours: { Spawned: true } ours, other: { Spawned: true } other } && ours.Map == other.Map && Own.interaction is { } left)
             Phobos.Framework.Mood.TalkApart.Interact(fromOurs ? ours : other, fromOurs ? other : ours, left);
@@ -193,10 +196,11 @@ public class FrenemyWorker : PenPalWorker
             pair.SetWhen(ReadAt, In(TryDays));
             return;
         }
-        Feels(reader, Rules.letterThought, (int)note, writer);
-        if (note == FrenemyNote.Good) Feels(writer, Rules.letterThought, (int)note, reader);
-        Feels(reader, note == FrenemyNote.Barb ? Rules.quarrelOpinion : Rules.opinionThought, 0, writer);
-        if (note is FrenemyNote.Good or FrenemyNote.Thanks) Feels(writer, Rules.opinionThought, 0, reader);
+        PhobosMessage? read = int.TryParse(pair.Fact(LastLetter), out int id) ? PhobosMail.WithId(id) : null;
+        Feels(reader, Rules.letterThought, (int)note, writer, read);
+        if (note == FrenemyNote.Good) Feels(writer, Rules.letterThought, (int)note, reader, read);
+        Feels(reader, note == FrenemyNote.Barb ? Rules.quarrelOpinion : Rules.opinionThought, 0, writer, read);
+        if (note is FrenemyNote.Good or FrenemyNote.Thanks) Feels(writer, Rules.opinionThought, 0, reader, read);
     }
 
     // ---- One is in trouble ----

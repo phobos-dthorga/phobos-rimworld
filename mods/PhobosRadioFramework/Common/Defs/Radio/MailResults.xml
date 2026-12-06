@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The Radio's own kinds of result under a letter (Radio 0.270.0; docs/development/radio-mail-answers.md, MA11), beside D'thorga Framework's goodwill, mood, favour, opinion,
+    silver and trust. A line takes {WHO}, {AMOUNT} (with its sign), {COUNT} and {DAYS}. The colours are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_Advice</defName>
+    <label>a doctor's advice</label>
+    <line>{WHO}: a level {COUNT} doctor's advice</line>
+    <lineForDays>{WHO}: a level {COUNT} doctor's advice for {DAYS} days</lineForDays>
+    <mark>Square</mark>
+    <colour>(0.55, 0.85, 0.80)</colour>
+    <order>35</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_Care</defName>
+    <label>care</label>
+    <line>{WHO}</line>
+    <mark>Ring</mark>
+    <colour>(0.55, 0.85, 0.45)</colour>
+    <order>36</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_Came</defName>
+    <label>came with it</label>
+    <line>Came with it: {WHO}</line>
+    <mark>Square</mark>
+    <colour>(0.92, 0.80, 0.50)</colour>
+    <order>45</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+</Defs>

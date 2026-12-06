@@ -28,6 +28,8 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     /// <summary>What is kept with a pair, by name.</summary>
     internal const string WriteAt = "writeAt", Over = "over";
     private protected const string TurnIs = "turn", How = "how", Heard = "heard", Wrote = "wrote", Brought = "event";
+    /// <summary>The last letter that came, by its number, for what reading it did (Radio 0.270.0, MA12).</summary>
+    private protected const string LastLetter = "lastLetter";
     const string LoveIs = "love", Hurt = "hurt", Refused = "refused", Wants = "asks", OursWrote = "oursWrote", TheirsWrote = "theirsWrote";
     /// <summary>The moments something is due at, each asked about when its time has come.</summary>
     private protected const string StepAt = "stepAt", ReadAt = "readAt", NoteAt = "noteAt";
@@ -454,6 +456,8 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         Correspondences.Exchanged(pair);
         Brings(pair, letter, what, home);
         bool kept = PhobosMail.Deliver(letter, loud: what == PenPalEvent.Joins);
+        // Radio 0.270.0 (MA12): what reading it does is added under it, when it is read.
+        pair.SetFact(LastLetter, kept ? letter.id.ToString(System.Globalization.CultureInfo.InvariantCulture) : "");
         if (what == PenPalEvent.Joins)
         {
             // Thrown away unread, it is answered by nobody, and they do not ask again.
@@ -483,7 +487,8 @@ public class PenPalWorker : PhobosCorrespondenceWorker
                 ThingDefCountRangeClass gift = Rules.gifts.RandomElement();
                 int count = gift.countRange.RandomInRange;
                 letter.thing = WorldPost.Bring(home, gift.thingDef, count);
-                letter.note = "PhobosRadioPen_NoteGift".Translate(WorldPost.Amount(gift.thingDef, count).Named("GOODS")).Resolve();
+                // Radio 0.270.0 (MA11): what came with it is a result, no longer a note.
+                letter.results.Add(new MailResult(RadioResultDefOf.PhobosRadioResult_Came, count, WorldPost.Amount(gift.thingDef, count), home.Parent, count));
                 break;
             case PenPalEvent.Invites:
                 pair.SetWhen(MeetAt, Now);
@@ -505,8 +510,8 @@ public class PenPalWorker : PhobosCorrespondenceWorker
                 letter.note = "PhobosRadioPen_NoteParts".Translate(other, ours).Resolve();
                 break;
         }
-        string stage = "PhobosRadioPen_NoteStage".Translate(ours, other, StandText(pair).Named("STAGE"), pair.exchanges.Named("COUNT")).Resolve();
-        letter.note = letter.note.Length > 0 ? letter.note + " " + stage : stage;
+        letter.results.Add(new MailResult(PhobosMailResultDefOf.PhobosMailResult_Trust, pair.Stage,
+            "PhobosRadioPen_ResultStage".Translate(ours, other, StandText(pair).Named("STAGE"), pair.exchanges.Named("COUNT")).Resolve(), pair.place));
     }
 
     // ---- It is read ----
@@ -522,13 +527,14 @@ public class PenPalWorker : PhobosCorrespondenceWorker
             return;
         }
         PenPalEvent what = EventOf(pair);
-        if (what is PenPalEvent.Quarrel or PenPalEvent.Parts) Feels(reader, Rules.quarrelThought, what == PenPalEvent.Parts ? 1 : 0, writer);
+        PhobosMessage? read = int.TryParse(pair.Fact(LastLetter), out int id) ? PhobosMail.WithId(id) : null;
+        if (what is PenPalEvent.Quarrel or PenPalEvent.Parts) Feels(reader, Rules.quarrelThought, what == PenPalEvent.Parts ? 1 : 0, writer, read);
         else
         {
-            Feels(reader, Rules.letterThought, PenPalRule.MoodStage(pair.Stage, LoveOf(pair)), writer);
-            if (what == PenPalEvent.Comfort) Feels(reader, Rules.comfortThought, 0, writer);
-            Feels(reader, Rules.opinionThought, 0, writer);
-            Feels(writer, Rules.opinionThought, 0, reader);
+            Feels(reader, Rules.letterThought, PenPalRule.MoodStage(pair.Stage, LoveOf(pair)), writer, read);
+            if (what == PenPalEvent.Comfort) Feels(reader, Rules.comfortThought, 0, writer, read);
+            Feels(reader, Rules.opinionThought, 0, writer, read);
+            Feels(writer, Rules.opinionThought, 0, reader, read);
             if (!pair.BothOurs) RadioFriends.Wrote(reader, writer, PenPalRule.HoursPerLetter);
         }
         switch (what)
@@ -569,9 +575,18 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         pair.SetFact(Heard, "");
     }
 
-    private protected static void Feels(Pawn pawn, ThoughtDef? thought, int stage, Pawn about)
+    /// <param name="letter">The letter that did it: its mood or opinion is added under it as a result (Radio 0.270.0, MA11 and MA12).</param>
+    private protected static void Feels(Pawn pawn, ThoughtDef? thought, int stage, Pawn about, PhobosMessage? letter = null)
     {
-        if (thought != null) pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(ThoughtMaker.MakeThought(thought, Math.Clamp(stage, 0, thought.stages.Count - 1)), about);
+        if (thought == null || pawn.needs?.mood?.thoughts?.memories is not { } memories) return;
+        int at = Math.Clamp(stage, 0, thought.stages.Count - 1);
+        memories.TryGainMemory(ThoughtMaker.MakeThought(thought, at), about);
+        if (letter == null || at < 0 || thought.stages[at] is not { } felt) return;
+        if (felt.baseMoodEffect != 0f)
+            PhobosMail.AddResult(letter, new MailResult(PhobosMailResultDefOf.PhobosMailResult_Mood, felt.baseMoodEffect, pawn.LabelShortCap, pawn.MapHeld?.Parent, 1, thought.durationDays));
+        else if (felt.baseOpinionOffset != 0f)
+            PhobosMail.AddResult(letter, new MailResult(PhobosMailResultDefOf.PhobosMailResult_Opinion, felt.baseOpinionOffset,
+                "PhobosRadioPen_ResultOpinion".Translate(pawn.LabelShortCap.Named("WHO"), about.LabelShortCap.Named("OF")).Resolve(), pawn.MapHeld?.Parent));
     }
 
     void Forgives(Pawn pawn, Pawn other)

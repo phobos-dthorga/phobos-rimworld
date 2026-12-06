@@ -194,6 +194,11 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2032": {"parts": {
+      "a level (N) doctor's advice": [{"key": "framework.mail-result", "variant": "PhobosRadioResult_Advice"}],
+      "both opinions are added": [{"key": "framework.mail-result", "variant": "PhobosMailResult_Opinion"}],
+      "hours less in a coma": [{"key": "framework.mail-result", "variant": "PhobosRadioResult_Care"}]
+    }},
     "2031": {"parts": {
       "A town writes": [{"key": "radio.town-letter", "variant": "other"}],
       "one that broke something comes as urgent": [{"key": "radio.town-letter", "variant": "broke"}],

@@ -62,6 +62,14 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.270.0] - 2026-12-07 - Draft
+
+### Changed
+
+- **Doctors', counsellors' and friends' letters show what came of them as figures** (MA11 and MA12 of radio-mail-answers.md): a doctor's
+  advice shows its level and days; how far two trust each other is a result rather than a note; a friend's gift, and once a letter is read
+  or heard, the mood, opinion, hours less in a coma or breakthrough it gave are added under it.
+
 ## [0.269.0] - 2026-12-07 - Draft
 
 Towns that write truly, and answers that change them (MA17 to MA20 of radio-mail-answers.md, in the development records; the owner's

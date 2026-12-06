@@ -27,12 +27,10 @@
   <PhobosRadioPen_SubjectRefused>{WRITER} to {READER}, about the answer</PhobosRadioPen_SubjectRefused>
   <PhobosRadioPen_SubjectCondoles>To the people {READER} lived with</PhobosRadioPen_SubjectCondoles>
   <PhobosRadioPen_Quoted>{OURS} had written:</PhobosRadioPen_Quoted>
-  <PhobosRadioPen_NoteGift>With it came {GOODS}.</PhobosRadioPen_NoteGift>
   <PhobosRadioPen_NoteInvites>If {OURS} comes to {PLACE} with a caravan in the next {DAYS} days, the two meet as they planned.</PhobosRadioPen_NoteInvites>
   <PhobosRadioPen_NoteVisits>{OTHER} comes within {DAYS} days, and later if it is dangerous here or the weather is bad.</PhobosRadioPen_NoteVisits>
   <PhobosRadioPen_NoteJoins>{OTHER} is {AGE}. Best at: {SKILLS}. The buttons below answer for you. With no answer in {DAYS} days it counts as a no. A no costs nothing, and the two go on writing.</PhobosRadioPen_NoteJoins>
   <PhobosRadioPen_NoteParts>{OTHER} and {OURS} write to each other no more.</PhobosRadioPen_NoteParts>
-  <PhobosRadioPen_NoteStage>{OURS} and {OTHER}: {STAGE}. Letters read here so far: {COUNT}.</PhobosRadioPen_NoteStage>
   <PhobosRadioPen_Sweethearts>sweethearts</PhobosRadioPen_Sweethearts>
 
   <!-- They meet. -->
@@ -86,4 +84,7 @@ If {NAME} writes, they will each have two letters in the same hand, and will be 
   <PhobosRadioDup_TwoHandsWrite>Let {NAME} write to them too</PhobosRadioDup_TwoHandsWrite>
   <PhobosRadioDup_TwoHandsLeave>Leave the letters to {ORIGINAL}</PhobosRadioDup_TwoHandsLeave>
   <PhobosRadioDup_WritesToo>{NAME} has begun writing to {COUNT} of the original's pen pals.</PhobosRadioDup_WritesToo>
+  <!-- What came of a friend's letter, as results (Radio 0.270.0; docs/development/radio-mail-answers.md, MA11 and MA12). -->
+  <PhobosRadioPen_ResultStage>{OURS} and {OTHER}: {STAGE} ({COUNT} letters read here)</PhobosRadioPen_ResultStage>
+  <PhobosRadioPen_ResultOpinion>{WHO} of {OF}</PhobosRadioPen_ResultOpinion>
 </LanguageData>

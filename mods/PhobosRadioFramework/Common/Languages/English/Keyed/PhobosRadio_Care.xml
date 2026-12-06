@@ -26,7 +26,6 @@
   <PhobosRadioCare_NoteVoice>It came as {COUNSELLOR}'s voice and is on a tape by the station. {PATIENT} goes to hear it when they are free. If they cannot, somebody plays it to them, or reads the words out where there is nothing to play it on. It helps once it is heard to the end.</PhobosRadioCare_NoteVoice>
   <PhobosRadioCare_NoteVideo>It came as a video of {COUNSELLOR} and is on a tape by the station. It is worth most where there is a screen; elsewhere it counts as a voice. {PATIENT} goes to hear it when they are free. If they cannot, somebody plays it to them, or reads the words out where there is nothing to play it on.</PhobosRadioCare_NoteVideo>
   <PhobosRadioCare_NoteBadDay>The tape is by the station. Keep it on a shelf or in a wallet until {PATIENT} has a bad day, and then play it with the button on them.</PhobosRadioCare_NoteBadDay>
-  <PhobosRadioCare_NoteTrust>{PATIENT} and {COUNSELLOR}: {STAGE}. Answers so far: {COUNT}. The more they trust each other, the more it helps.</PhobosRadioCare_NoteTrust>
   <PhobosRadioCare_TapeTitle>{COUNSELLOR} to {PATIENT}, {DATE}</PhobosRadioCare_TapeTitle>
   <PhobosRadioCare_Log>{COUNSELLOR} at {PLACE} answered {PATIENT}: {FORM}.</PhobosRadioCare_Log>
 
@@ -78,4 +77,8 @@ Allies and your own other homes ask nothing, and are written to first.</PhobosRa
   <PhobosRadio_MostTherapyVoiceDesc>90 kB, kept as a tape. HF just carries it. Helps a quarter more than a letter.</PhobosRadio_MostTherapyVoiceDesc>
   <PhobosRadio_MostTherapyVideo>A video</PhobosRadio_MostTherapyVideo>
   <PhobosRadio_MostTherapyVideoDesc>22 MB, kept as a tape. A satellite, microwave or a fast data radio brings it. Helps three quarters more than a letter where there is a screen.</PhobosRadio_MostTherapyVideoDesc>
+  <!-- What came of a counsellor's answer, as results (Radio 0.270.0; docs/development/radio-mail-answers.md, MA11 and MA12). -->
+  <PhobosRadioCare_ResultTrust>{PATIENT} and {COUNSELLOR}: {STAGE} ({COUNT} answers so far)</PhobosRadioCare_ResultTrust>
+  <PhobosRadioCare_ResultComa>{PATIENT}: {HOURS} hours less in a coma</PhobosRadioCare_ResultComa>
+  <PhobosRadioCare_ResultThrough>{PATIENT}: the words from {COUNSELLOR} that were needed</PhobosRadioCare_ResultThrough>
 </LanguageData>

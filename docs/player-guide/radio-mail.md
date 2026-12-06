@@ -52,7 +52,7 @@
 - **For all mail from one sender**, choose under **Who writes**: by its grade, opens, letter, lamp, silent, or not kept.
 - **A stranger's letters only ever count as routine.** **Accept** takes them in as anyone you know. **Block** keeps nothing more, and costs you only the words.
 - **The postmarks say the way a letter came**, with the time at each place.
-- **What came of a letter is listed under it, as figures**, each after a small mark: goodwill, a favour, mood (how many people, how much, for how long) and silver. A **green dot** beside a letter in the list means something more came of it since you read it.
+- **What came of a letter is listed under it, as figures**, each after a small mark: goodwill, a favour, mood (how many people, how much, for how long), opinion, silver and trust. A doctor's advice shows its level and days; a friend's letter what came with it, and once read the mood and opinion it gave; a counsellor's answer, once read or heard, the mood it gave and any hours less in a coma. A **green dot** beside a letter in the list means something more came of it since you read it.
 - **Sent is kept among the letters kept**, three pieces to one letter's room. When the mailbox is full, the oldest sent pieces go before any letter does.
 
 ### Answer a letter

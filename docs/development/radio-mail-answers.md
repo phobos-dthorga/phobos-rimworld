@@ -108,10 +108,10 @@ Asked of the owner's five other open sessions on 7 Dec 2026, and read from the l
 | What is coming | Where it stands | What it means here |
 | --- | --- | --- |
 | **The jammers' slice 20** ([radio jammers](radio-jammers.md)): aimed antennas (JAM6), a radar jammer (JAM7), over-printing a station (JAM10), the protected gap that sets itself up with no colonist's job (JAM5, the owner's answer), and upgrades (JAM11) | Queued in another session, which holds that record | **Mail and jamming (MA26 to MA31) is designed on slice 20, not on today's jamming.** An aimed jammer drowns one direction; the gap lets our own mail through our own jammers; over-printing is a new kind of piece |
-| **Each station's place in its band** | Built (Radio 0.248.0), untested | The mail rows read `BandPlaces`, never a whole band |
-| **Direction finding** ([electronic warfare](electronic-warfare.md), EW12) | Built (Radio 0.262.0), untested. **Bearings and fixes are kept in memory only, never saved** | A letter that tells of a fix is written when the fix is made (MA30); nothing can be looked up later |
+| **Each station's place in its band** | Built (Radio 0.248.0) | The mail rows read `BandPlaces`, never a whole band |
+| **Direction finding** ([electronic warfare](electronic-warfare.md), EW12) | Built (Radio 0.262.0). **Bearings and fixes are kept in memory only, never saved** | A letter that tells of a fix is written when the fix is made (MA30); nothing can be looked up later |
 | **The marine radar on boats** ([radar on the move](radar-on-the-move.md), RMV5) | Queued; waits for the owner's picture picks | Boats' contacts join the radar report by mail (MA23) |
-| **A home in orbit that circles the planet** ([radio from orbit](radio-from-orbit.md#the-rows)) | Built (to Radio 0.264.0), untested. Towns below are in reach only during a pass | Mail to or from orbit goes through `SpacePath` and the link budget's space path, **never a tile distance** (MA6, MA35) |
+| **A home in orbit that circles the planet** ([radio from orbit](radio-from-orbit.md#the-rows)) | Built (to Radio 0.264.0). Towns below are in reach only during a pass | Mail to or from orbit goes through `SpacePath` and the link budget's space path, **never a tile distance** (MA6, MA35) |
 | A satellite deployer in orbit (OH7), a space radio telescope (OH8) | Wait for the owner's word | Nothing yet |
 | **On the air** ([the radio station](radio-broadcast-station.md#an-order-of-slices), slice 3 of [the region's order](living-region.md#an-order-of-slices)), then the studio and tapes | Design only; next in that order | Listeners write in (MA36). The row waits for slice 3 |
 | **The storyteller's beats** (LR10, LR14, LR15, LR17 to LR19) | Design only | A town's fate and a flight's distress told by mail (MA38) wait for it |
@@ -253,7 +253,7 @@ Suggestions, for the owner to pick from [A]. Each has an answer that does someth
 
 ## Starting figures
 
-All [A], for the owner to revise; none is tested.
+All [A], for the owner to revise.
 
 | Figure | Start | Why |
 | --- | --- | --- |
@@ -332,7 +332,7 @@ Built 7 Dec 2026 (Radio 0.265.1, Framework 0.504.1; phobos-modkit 1.205.0). What
 Built 7 Dec 2026 (Radio 0.266.0, Framework 0.505.0). What differs from the rows above:
 
 - **A result** (`MailResult`) is a kind (`PhobosMailResultDef`: goodwill, favour, mood, opinion, silver, each with its line, mark and colour in XML), an amount, a count, days, who in words, the place while it stands, and when. It lives on the letter (`PhobosMessage.results`), with `newResults` for MA12's dot and `piece` for the number of the piece it answers. `PhobosMail.AddResult` adds one later.
-- **Where today's results became entries**: a town's thanks for a letter (the goodwill note is gone); the moods a letter between homes gives, at both ends, the answer carrying what the first letter did there (the "glad" note is gone); the goodwill and favour an answer to one of the world's letters brings, gathered around its worker's `Answered`, so no worker was changed; and silver paid with such an answer. **Not yet**: a doctor's advice, a counsellor's answer and a friend's letter keep their notes, and opinion has a kind but no writer.
+- **Where today's results became entries**: a town's thanks for a letter (the goodwill note is gone); the moods a letter between homes gives, at both ends, the answer carrying what the first letter did there (the "glad" note is gone); the goodwill and favour an answer to one of the world's letters brings, gathered around its worker's `Answered`, so no worker was changed; and silver paid with such an answer. A doctor's advice, a counsellor's answer and a friend's or frenemy's letter followed in Radio 0.270.0: the advice (`PhobosRadioResult_Advice`), how far two trust each other (the Framework's Trust kind, in place of the notes), what came with a friend's letter (`PhobosRadioResult_Came`), and late, when read or heard, the mood and opinion they gave and a coma shortened or a breakthrough (`PhobosRadioResult_Care`). A care letter's note on how to use it stays, being no result.
 - **How they reach the letter**: a piece gathers results while it is opened (never saved), and `RadioMail.Brought`, through which every answer letter is made, hands them on with the piece's number.
 - **Sent** (`MailSent`, `PhobosMail.KeepSent`): made wherever a piece is let go: opened at home (Arrived, or Answered when a letter carries its number), lost, or called back. A letter one of the colony's own wrote is not the colony's sending, and is not kept. The tab lists this home's, newest first, with Show the answer. No ordering or filters yet.
 - **MA41**: the piece keeps `answers`, the number of the letter it answers, and Sent keeps it; nothing sets it until the reply sheet (slice 2).
@@ -382,7 +382,7 @@ Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.m
 
 ## Limits and unknowns
 
-- **Slices 0 to 4 are built (without MA21 and MA22), not tested in game or measured**; the rest is not built.
+- **Slices 0 to 4 are built (without MA21 and MA22), not measured**; the rest is not built.
 - **That the heading scrolled by the mouse wheel was inferred** from the code, not seen; the fix stands either way.
 - **Whether the logbook's cards pass through this inbox was not checked.**
 - **A place as one end of a correspondence is new**; `Correspondences` was read only as far as its public calls.

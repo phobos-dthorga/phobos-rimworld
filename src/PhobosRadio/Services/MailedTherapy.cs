@@ -30,6 +30,8 @@ public sealed class CareReply : IExposable
     public int at;
     /// <summary>How many ticks of it have been read out to them: kept when whoever reads is called away.</summary>
     public float done;
+    /// <summary>The letter it came as, by its number, for what came of it (Radio 0.270.0, MA11); nought for none.</summary>
+    public int letter;
 
     public void ExposeData()
     {
@@ -41,6 +43,7 @@ public sealed class CareReply : IExposable
         Scribe_Values.Look(ref quality, "PhobosReply_Quality");
         Scribe_Values.Look(ref at, "PhobosReply_At");
         Scribe_Values.Look(ref done, "PhobosReply_Done");
+        Scribe_Values.Look(ref letter, "PhobosReply_Letter");
     }
 }
 
@@ -136,13 +139,18 @@ public static class MailedTherapy
         float quality = TherapyRule.Quality(skill, pair?.trust ?? 0f);
         message.words = CareLetters.Write(new CareFacts(patient.LabelShort, counsellor.LabelShort, from.Label, written, pair?.Stage ?? 0, pair is { exchanges: > 0 }, skill, forBadDay));
         PhobosTape? tape = form == TherapyForm.Letter ? null : Tape(counsellor, patient, home, message.words, form == TherapyForm.Video, quality);
-        if (!forBadDay) waiting.Add(new CareReply { patient = patient, counsellorName = counsellor.LabelShortCap, home = home.Parent, tape = tape, quality = quality, at = Now });
+        CareReply? reply = forBadDay ? null : new CareReply { patient = patient, counsellorName = counsellor.LabelShortCap, home = home.Parent, tape = tape, quality = quality, at = Now };
+        if (reply != null) waiting.Add(reply);
         if (pair != null) Correspondences.Exchanged(pair);
 
         message.note = (forBadDay ? "PhobosRadioCare_NoteBadDay" : "PhobosRadioCare_Note" + form).Translate(who, by).Resolve();
-        if (pair != null) message.note += " " + "PhobosRadioCare_NoteTrust".Translate(who, by, pair.exchanges.Named("COUNT"), pair.StageLabel.Named("STAGE")).Resolve();
+        // Radio 0.270.0 (MA11): how far the two trust each other stands under it as a result, no longer in the note.
+        if (pair != null)
+            message.results.Add(new MailResult(PhobosMailResultDefOf.PhobosMailResult_Trust, pair.Stage,
+                "PhobosRadioCare_ResultTrust".Translate(who, by, pair.StageLabel.Named("STAGE"), pair.exchanges.Named("COUNT")).Resolve(), from));
         // Told at once only where somebody is in the worst of it; every other waits in the quiet folder.
         PhobosMail.Deliver(message, loud: !forBadDay && MindCare.BrokenDown(patient));
+        if (reply != null) reply.letter = message.id;
         RadioLog.Add(RadioLogKind.Talk, "PhobosRadioCare_Log".Translate(who, by, from.LabelCap.Named("PLACE"), ("PhobosRadioCare_Form" + form).Translate().Named("FORM")).Resolve());
         if (Seen.Wants("radio.therapy-answer", patient, form.ToString()))
             Seen.Note("radio.therapy-answer", patient, counsellor.LabelShort + " at " + from.Label, form.ToString(), new[] { new KeyValuePair<string, double>("quality", quality), new KeyValuePair<string, double>("trust", pair?.trust ?? 0f) });
@@ -254,19 +262,21 @@ public static class MailedTherapy
     {
         waiting.Remove(reply);
         if (reply.patient is not { Dead: false } patient) return;
-        Reached(patient, reply.counsellorName, reply.quality, 1f, 1f, again: false, violent: false, reader == null ? "read" : "read out");
+        Reached(patient, reply.counsellorName, reply.quality, 1f, 1f, again: false, violent: false, reader == null ? "read" : "read out", reply.letter);
         if (reader != null && Seen.Wants("radio.therapy-brought", patient)) Seen.Note("radio.therapy-brought", patient, reader.LabelShort);
     }
 
     /// <summary>A tape has been heard through: whoever waited for it waits no more.</summary>
     internal static void Heard(PhobosTape tape, Pawn patient, TapeHearing hearing)
     {
+        int letter = waiting.Find(reply => reply.patient == patient && reply.tape?.Key == tape.Key)?.letter ?? 0;
         waiting.RemoveAll(reply => reply.patient == patient && reply.tape?.Key == tape.Key);
-        Reached(patient, tape.SpeakerName, tape.Strength, hearing.Kind, hearing.Worth, hearing.HeardBefore, hearing.Violent, hearing.Violent ? "from a distance" : "heard");
+        Reached(patient, tape.SpeakerName, tape.Strength, hearing.Kind, hearing.Worth, hearing.HeardBefore, hearing.Violent, hearing.Violent ? "from a distance" : "heard", letter);
     }
 
     /// <summary>What a counsellor's words do once they have reached somebody: they lift them for some days, shorten a harmless coma, and now and then are the ones that were needed.</summary>
-    static void Reached(Pawn patient, string counsellor, float quality, float kind, float worth, bool again, bool violent, string how)
+    /// <param name="letter">The letter it came as, by its number: what it did is added under it (Radio 0.270.0, MA11 and MA12). Nought for none.</param>
+    static void Reached(Pawn patient, string counsellor, float quality, float kind, float worth, bool again, bool violent, string how, int letter = 0)
     {
         NamedArgument who = patient.LabelShortCap.Named("PATIENT"), by = counsellor.Named("COUNSELLOR");
         bool broken = MindCare.BrokenDown(patient);
@@ -274,6 +284,13 @@ public static class MailedTherapy
         float mood = TherapyRule.Mood(quality, kind, worth);
         MindCare.Lift(patient, CareDefOf.PhobosRadio_Counselled, null, mood);
         float hours = MindCare.Shorten(patient, TherapyRule.Coma(quality, kind, worth));
+        PhobosMessage? came = letter > 0 ? PhobosMail.WithId(letter) : null;
+        if (came != null)
+        {
+            PhobosMail.AddResult(came, new MailResult(PhobosMailResultDefOf.PhobosMailResult_Mood, Mathf.Round(mood), patient.LabelShortCap, patient.MapHeld?.Parent, 1, CareDefOf.PhobosRadio_Counselled.durationDays));
+            if (hours >= 1f)
+                PhobosMail.AddResult(came, new MailResult(RadioResultDefOf.PhobosRadioResult_Care, hours, "PhobosRadioCare_ResultComa".Translate(who, Mathf.RoundToInt(hours).Named("HOURS")).Resolve(), patient.MapHeld?.Parent));
+        }
         if (Seen.Wants("radio.therapy-reached", patient, how)) Seen.Note("radio.therapy-reached", patient, counsellor, how, new[] { new KeyValuePair<string, double>("mood", mood), new KeyValuePair<string, double>("hoursOffComa", hours) });
         if (broken || worst != null)
         {
@@ -292,6 +309,7 @@ public static class MailedTherapy
                 else patient.needs.mood.thoughts.memories.RemoveMemory(worst);
                 string text = (broken ? "PhobosRadioCare_ThroughBroken" : "PhobosRadioCare_ThroughLow").Translate(who, by, memory.Named("MEMORY")).Resolve();
                 Find.LetterStack.ReceiveLetter("PhobosRadioCare_ThroughLabel".Translate(who), text, LetterDefOf.PositiveEvent, patient);
+                if (came != null) PhobosMail.AddResult(came, new MailResult(RadioResultDefOf.PhobosRadioResult_Care, 1f, "PhobosRadioCare_ResultThrough".Translate(who, by).Resolve(), patient.MapHeld?.Parent));
                 RadioLog.Add(RadioLogKind.Talk, text);
                 string variant = broken ? "breakdown" : "low";
                 if (Seen.Wants("radio.therapy-breakthrough", patient, variant)) Seen.Note("radio.therapy-breakthrough", patient, counsellor, variant, new[] { new KeyValuePair<string, double>("ownChance", own) });

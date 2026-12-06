@@ -141,6 +141,9 @@ public static class MailedAdvice
         }
         // The advice waits in the quiet Care folder (Radio 0.220.0), unless it cannot wait: the patient has died, or is in danger of their life as it comes.
         PhobosMail.Deliver(message, loud: patient.Dead || worst is { IsCurrentlyLifeThreatening: true });
+        // Radio 0.270.0 (MA11): what it gives stands under it as a result, for Sent and the season's tally.
+        if (!late)
+            PhobosMail.AddResult(message, new MailResult(RadioResultDefOf.PhobosRadioResult_Advice, level, patient.LabelShortCap, home.Parent, level, RadioRulesDef.Current.mailedAdviceDays));
         RadioLog.Add(RadioLogKind.FactionHelp, "PhobosRadioAway_AdviceLog".Translate(doctor.Named("DOCTOR"), from.LabelCap.Named("PLACE"), who).Resolve());
         if (Seen.Wants("radio.mailed-advice", patient, item.town != null ? "town" : "home")) Seen.Note("radio.mailed-advice", patient, doctor + ", level " + level, item.town != null ? "town" : "home");
     }
