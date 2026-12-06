@@ -230,4 +230,12 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioTies_RingElsewhere>Elsewhere</PhobosRadioTies_RingElsewhere>
   <PhobosRadioTies_RingTip>{WHO}, at {PLACE}. Click to find them on the map.</PhobosRadioTies_RingTip>
   <PhobosRadioTies_RingNone>Nobody writes to anybody yet. The ring shows people; the ties between towns and your homes are on the map.</PhobosRadioTies_RingNone>
+  <PhobosRadioTies_StoryTitle>The letters of {WHO}</PhobosRadioTies_StoryTitle>
+  <PhobosRadioTies_StoryNext>Next: {NEXT}</PhobosRadioTies_StoryNext>
+  <PhobosRadioTies_NextGives>{STAGE}. {GIVES}</PhobosRadioTies_NextGives>
+  <PhobosRadioTies_StoryLast>As close as they can be.</PhobosRadioTies_StoryLast>
+  <PhobosRadioTies_StoryNone>No letters between them are kept yet.</PhobosRadioTies_StoryNone>
+  <PhobosRadioTies_StoryTheirs>From them</PhobosRadioTies_StoryTheirs>
+  <PhobosRadioTies_StoryOurs>From us</PhobosRadioTies_StoryOurs>
+  <PhobosRadioTies_StoryNow>Now</PhobosRadioTies_StoryNow>
 </LanguageData>

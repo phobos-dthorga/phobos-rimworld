@@ -24,8 +24,15 @@ public enum TieKind
 /// One tie as the Ties tab shows it: its kind, its two ends where they are known, who it is between, how close (a stage of so many), and, where it cannot be drawn on the map or is
 /// faint, why (MA68). <paramref name="Busy"/>: a piece of mail is on its way between its ends.
 /// </summary>
+/// <summary>One letter in a tie's story (Radio 0.277.0, MA61): when, which way (from the far end, or sent to it), what it was, and what came of it.</summary>
+public sealed record TieEvent(long At, bool FromThem, string What, IReadOnlyList<MailResult> Results);
+
 public sealed record TieLine(TieKind Kind, WorldObject? Near, WorldObject? Far, string Who, int Stage, int Stages, string StageLabel, string? Why, bool Busy)
 {
+    /// <summary>The correspondence it is, by number; nought for a tie between places (Radio 0.277.0).</summary>
+    public int PairId { get; init; }
+    /// <summary>The next stage, and what it would give, in words; empty at the last (Radio 0.277.0, MA61).</summary>
+    public string Next { get; init; } = "";
     /// <summary>The two people a tie between people is between, for the ring (Radio 0.275.0, MA60): ours, and the other, each by name and, where the game holds them, as a pawn.
     /// Empty names for a tie between places.</summary>
     public string OursName { get; init; } = "";
@@ -69,6 +76,7 @@ public static class MailTieList
                 pair.Stage, System.Math.Max(1, pair.def.stages.Count - 1), pair.StageLabel, why, Busy(near, far))
             {
                 OursName = pair.ours.LabelShortCap, OtherName = pair.other?.LabelShortCap ?? pair.otherName, OursPawn = pair.ours, OtherPawn = pair.other,
+                PairId = pair.id, Next = pair.Stage + 1 < pair.def.stages.Count ? pair.def.stages[pair.Stage + 1].label : "",
             });
         }
 
@@ -77,17 +85,18 @@ public static class MailTieList
         {
             if (tie.a is not { Destroyed: false } a) continue;
             int stage = MailTies.Stage(tie);
+            string next = stage < stages.stages.Count ? "PhobosRadioTies_NextGives".Translate(stages.stages[stage].label.Named("STAGE"), stages.stages[stage].gives.Named("GIVES")).Resolve() : "";
             string? why = stage == 0 ? "PhobosRadioTies_WhyFaded".Translate().Resolve() : null;
             if (tie.b == null)
             {
                 // A town and the colony: drawn from the colony's home nearest it.
                 WorldObject? near = a is Settlement town ? TownPost.Nearest(town)?.Parent : null;
                 lines.Add(new TieLine(TieKind.Town, near, a, a.LabelCap, stage, stages.stages.Count, stage == 0 ? "" : stages.LabelOf(stage),
-                    near == null ? "PhobosRadioTies_WhyNoStation".Translate().Resolve() : why, Busy(near, a)));
+                    near == null ? "PhobosRadioTies_WhyNoStation".Translate().Resolve() : why, Busy(near, a)) { Next = next });
             }
             else if (tie.b is { Destroyed: false } b)
                 lines.Add(new TieLine(TieKind.Homes, a, b, "PhobosRadioTies_Between".Translate(a.LabelCap.Named("OURS"), b.LabelCap.Named("OTHER")).Resolve(), stage, stages.stages.Count,
-                    stage == 0 ? "" : stages.LabelOf(stage), why, Busy(a, b)));
+                    stage == 0 ? "" : stages.LabelOf(stage), why, Busy(a, b)) { Next = next });
         }
 
         foreach (JointPartner partner in JointResearch.Partners)
@@ -98,6 +107,26 @@ public static class MailTieList
                 "PhobosRadioTies_Partners".Translate().Resolve(), why, Busy(near, far)) { OursName = near?.LabelCap ?? "", OtherName = partner.researcher });
         }
         return lines.OrderBy(static line => line.Kind).ThenByDescending(static line => line.Stage).ThenBy(static line => line.Who).ToList();
+    }
+
+    /// <summary>
+    /// A tie's story (Radio 0.277.0, MA61): every letter kept that passed between its ends, oldest first, each way, with what came of it. For two who write, the letters that came
+    /// by their correspondence; for places, what came from the far one to the near one and what the near one sent it. Read on a click, never by itself.
+    /// </summary>
+    public static List<TieEvent> Story(TieLine line)
+    {
+        var story = new List<TieEvent>();
+        foreach (PhobosMessage message in PhobosMail.Messages)
+        {
+            bool ours = line.PairId > 0 ? RadioCarrier.PairOf(message)?.id == line.PairId
+                : line.Far != null && message.place == line.Far && (line.Near == null || message.home == line.Near);
+            if (ours) story.Add(new TieEvent(message.arrivedAt, true, message.subject, message.results));
+        }
+        if (line.PairId == 0 && line.Far != null)
+            foreach (MailSent record in PhobosMail.Sent)
+                if (record.place == line.Far && (line.Near == null || record.home == line.Near)) story.Add(new TieEvent(record.sentAt, false, record.what, record.results));
+        story.Sort(static (a, b) => a.At.CompareTo(b.At));
+        return story;
     }
 
     static TieKind KindOf(PhobosCorrespondence pair) =>

@@ -128,6 +128,12 @@ public sealed partial class Window_RadioMail
             Ring(list);
             return;
         }
+        // Radio 0.277.0 (MA61): the story of the tie clicked, under the list.
+        if (tieShown != null && list.height > StoryHigh + 2f * TieRowHigh)
+        {
+            Story(new Rect(list.x, list.yMax - StoryHigh, list.width, StoryHigh), tieShown);
+            list.height -= StoryHigh + 4f;
+        }
         var view = new Rect(0f, 0f, list.width - 16f, ties.Count * (TieRowHigh + 3f));
         Widgets.BeginScrollView(list, ref tieScroll, view);
         try

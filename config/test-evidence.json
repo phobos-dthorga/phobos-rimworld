@@ -194,6 +194,9 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2038": {"parts": {
+      "Under the list, the tie's story": [{"key": "radio.mail-ties", "variant": "story"}]
+    }},
     "2037": {"parts": {
       "Clicking lights their place's ties on the map above": [{"key": "radio.mail-ties", "variant": "ring"}]
     }},
