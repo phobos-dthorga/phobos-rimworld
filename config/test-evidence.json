@@ -194,6 +194,10 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2040": {"parts": {
+      "How it came is a strip": [{"key": "radio.mail-journey"}],
+      "a pale part before a hop": [{"key": "radio.mail-journey", "variant": "waited"}]
+    }},
     "2039": {"parts": {
       "The label beside the slider names a season and year": [{"key": "radio.mail-ties", "variant": "seasons"}]
     }},

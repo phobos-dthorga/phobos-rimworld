@@ -20,6 +20,11 @@ public sealed class MailPostmark : IExposable
     public long at;
     public PhobosMailWayDef? way;
     string wayLabel = "";
+    /// <summary>
+    /// How long it waited at the mark before this one, before it left for here, in ticks (Framework 0.512.0; docs/development/radio-mail-answers.md, MA63): for a satellite's pass, or for
+    /// an opening on the band. Nought where nothing waited, or where it is not known.
+    /// </summary>
+    public long waited;
 
     public MailPostmark() { }
 
@@ -43,6 +48,7 @@ public sealed class MailPostmark : IExposable
         if (Scribe.mode == LoadSaveMode.Saving) wayLabel = WayLabel;
         Scribe_Defs.Look(ref way, "PhobosWay");
         Scribe_Values.Look(ref wayLabel, "PhobosWayLabel", "");
+        Scribe_Values.Look(ref waited, "PhobosWaited");
     }
 }
 

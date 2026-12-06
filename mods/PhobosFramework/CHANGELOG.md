@@ -94,6 +94,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.512.0] - 2026-12-07 - Draft
+
+### For modders
+
+- **KitHopStrip draws a journey as a strip of hops**, each as long as it took (HopLayoutRule, with a least width), in its own colour,
+  its wait drawn pale. A mail postmark gains waited, how long it waited before it left.
+
+### Save compatibility
+
+- A postmark saves its wait under a new key; older saves load with none.
+
 ## [0.511.0] - 2026-12-07 - Draft
 
 ### For modders

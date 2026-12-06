@@ -62,6 +62,22 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.279.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A letter's way drawn as a strip**: How it came shows each hop in its way's colour, as long as it took, with its hours inside and
+  the place it reached under its end; time spent waiting for a satellite's pass or an opening on the band is drawn pale. In words is a
+  click away.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.512.0, for the strip.
+
+### Save compatibility
+
+- A postmark now keeps how long its letter waited before it left. Letters already kept show no wait.
+
 ## [0.278.0] - 2026-12-07 - Draft
 
 ### Added

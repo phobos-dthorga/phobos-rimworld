@@ -98,6 +98,14 @@ Click empty ground to bring it to the middle, or drag the map. It then stays whe
   <PhobosRadioPost_Pinned>pinned</PhobosRadioPost_Pinned>
   <PhobosRadioPost_Stranger>stranger</PhobosRadioPost_Stranger>
   <PhobosRadioPost_Route>How it came</PhobosRadioPost_Route>
+  <PhobosRadioPost_RouteDrawn>Drawn</PhobosRadioPost_RouteDrawn>
+  <PhobosRadioPost_RouteWords>In words</PhobosRadioPost_RouteWords>
+  <PhobosRadioPost_RouteSwitchTip>Show how it came as a strip, each hop as long as it took, or as words with each date on the mouse.</PhobosRadioPost_RouteSwitchTip>
+  <PhobosRadioPost_HopHours>{HOURS} h</PhobosRadioPost_HopHours>
+  <PhobosRadioPost_HopTip>To {PLACE} by {WAY}: {HOURS} hours.</PhobosRadioPost_HopTip>
+  <PhobosRadioPost_HopTipNoWay>To {PLACE}: {HOURS} hours.</PhobosRadioPost_HopTipNoWay>
+  <PhobosRadioPost_HopWaitPass>{HOURS} hours of it, drawn pale, waiting for the satellite to pass.</PhobosRadioPost_HopWaitPass>
+  <PhobosRadioPost_HopWaitOpening>{HOURS} hours of it, drawn pale, waiting for an opening on the band.</PhobosRadioPost_HopWaitOpening>
   <PhobosRadioPost_RouteUnknown>Nothing on it says how it came.</PhobosRadioPost_RouteUnknown>
   <PhobosRadioPost_RouteLine>{DATE}: {PLACE}</PhobosRadioPost_RouteLine>
   <PhobosRadioPost_RouteLineBy>{DATE}: {PLACE}, {WAY}</PhobosRadioPost_RouteLineBy>

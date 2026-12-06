@@ -503,8 +503,10 @@ public sealed partial class Window_RadioMail
             y -= resultsHigh + 6f;
             Results(new Rect(rect.x, y, rect.width, resultsHigh), message.results);
         }
-        y -= 26f;
-        Route(new Rect(rect.x, y, rect.width, 20f), message);
+        // Radio 0.279.0 (MA63): the way it came, drawn or in words.
+        float routeHigh = RouteHigh(message);
+        y -= routeHigh + 6f;
+        HowItCame(new Rect(rect.x, y, rect.width, routeHigh), message);
         MailPaper.Draw(new Rect(rect.x, rect.y, rect.width - 4f, y - rect.y - 8f), message, ref paperScroll);
     }
 

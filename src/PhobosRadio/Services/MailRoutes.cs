@@ -111,11 +111,14 @@ public static class MailRoutes
             if (item.Stage == MailStage.UpFromHome || item.marks.Count == 0) Begin(item, step.fromName, from, item.sentAt);
             else item.marks.RemoveRange(1, item.marks.Count - 1);
         }
+        int before = item.marks.Count;
         if (step.satellite is { } satellite) item.marks.Add(new MailPostmark(satellite.Label, PlanetTile.Invalid, step.aboard, RadioMailDefOf.PhobosRadio_BySatellite));
         else if (step.way == RadioMailDefOf.PhobosRadio_ByMicrowave && step.to is { } to && Backbone.Fastest(from, to) is { } way)
             foreach ((BackboneLink link, bool forward) in Backbone.Links(way))
                 if ((forward ? link.b.place : link.a.place) is { } site && site != to) item.marks.Add(new MailPostmark(site.LabelCap, TileOf(site), step.ends, step.way));
         item.marks.Add(new MailPostmark(step.toName, TileOf(step.to), step.ends, step.way ?? RadioMailDefOf.PhobosRadio_ByHF));
+        // Radio 0.279.0 (MA63): how long it waited where it was, for a pass or an opening, before its first bit left.
+        if (before > 0 && before < item.marks.Count) item.marks[before].waited = System.Math.Max(0L, (long)step.begins - item.marks[before - 1].at);
         // Radio 0.197.0: whoever else heard it.
         MailEyes.Hop(item.letter, from, step.to, step.satellite != null ? RadioMailDefOf.PhobosRadio_BySatellite : step.way ?? RadioMailDefOf.PhobosRadio_ByHF);
     }
