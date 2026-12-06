@@ -16,13 +16,14 @@ public readonly record struct KitRingLink(int A, int B, Color Colour, float Widt
 /// A ring (Framework 0.509.0; docs/development/radio-mail-answers.md, MA60 and MA66, a piece of the UI kit): people or places round a circle, grouped, with lines across it
 /// between those that are tied. With the mouse over one, its lines stay and the rest fade; the caller may light some itself. Where they stand is <see cref="RingLayoutRule"/>'s.
 /// Presentation only: it says which was clicked, and the caller decides what that does.
-/// <para>Cost: while it is drawn, one pass over its nodes and 16 strokes a line; nothing is kept.</para>
+/// <para>Cost: while it is drawn, one pass over its nodes, 16 strokes a line and 64 for the rim; nothing is kept.</para>
 /// </summary>
 public static class KitRing
 {
     /// <summary>A node's size.</summary>
     public const float NodeSize = 34f;
     const int Strokes = 16;
+    const int RimStrokes = 64;
 
     static readonly Color Back = new(0.035f, 0.047f, 0.063f), Rim = new(1f, 1f, 1f, 0.08f), Ink = new(0.90f, 0.92f, 0.93f);
 
@@ -49,9 +50,7 @@ public static class KitRing
 
         if (Event.current.type == EventType.Repaint)
         {
-            GUI.color = Rim;
-            Widgets.DrawBox(new Rect(centre.x - radius, centre.y - radius, radius * 2f, radius * 2f));
-            GUI.color = Color.white;
+            Circle(centre, radius, Rim);
             bool anyLit = over >= 0 || lit is { Count: > 0 };
             for (int pass = 0; pass < 2; pass++)
                 foreach (KitRingLink link in links)
@@ -105,6 +104,19 @@ public static class KitRing
     }
 
     static Rect Box(Vector2 at) => new(at.x - NodeSize / 2f, at.y - NodeSize / 2f, NodeSize, NodeSize);
+
+    /// <summary>The ring's rim, a circle of <see cref="RimStrokes"/> short lines (Framework 0.513.1: it was a square box).</summary>
+    static void Circle(Vector2 centre, float radius, Color colour)
+    {
+        Vector2 last = centre + new Vector2(0f, -radius);
+        for (int i = 1; i <= RimStrokes; i++)
+        {
+            float angle = 2f * Mathf.PI * i / RimStrokes;
+            Vector2 next = centre + new Vector2(Mathf.Sin(angle), -Mathf.Cos(angle)) * radius;
+            Widgets.DrawLine(last, next, colour, 1f);
+            last = next;
+        }
+    }
 
     /// <summary>A line bowed towards the middle, so lines across the ring part rather than lie on one another.</summary>
     static void Curve(Vector2 from, Vector2 to, Vector2 centre, Color colour, float width)
