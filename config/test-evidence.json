@@ -194,6 +194,10 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2027": {"parts": {
+      "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
+      "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
+    }},
     "2026": {"parts": {
       "the town's held reserve comes out onto the map": [{"key": "environment.held-pawns-out", "detail": "*ICBMStrike*"}],
       "People in the open take a radiation dose": [{"key": "health.radiation-burst", "variant": "Nuclear", "detail": "ICBMStrike*"}]

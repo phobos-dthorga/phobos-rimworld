@@ -168,7 +168,7 @@ public sealed partial class Window_RadioMail
         for (int i = homes; i < places.Count; i++)
         {
             if (places[i] is not Settlement town) continue;
-            var row = new MailTownRow(town, Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile), CodeBooks.Between(home.Parent, town), MailPlaces.Holders.Contains(town));
+            var row = new MailTownRow(town, SpacePath.Apart(home.Tile, town.Tile), CodeBooks.Between(home.Parent, town), MailPlaces.Holders.Contains(town));
             if (before != null && before.TryGetValue(town, out MailTownRow? old)) (row.Takes, row.TakesTick) = (old.Takes, old.TakesTick);
             townRows.Add(row);
         }
@@ -308,7 +308,7 @@ public sealed partial class Window_RadioMail
             GUI.DrawTexture(new Rect(4f, row.y + 4f, 20f, 20f), icon);
             GUI.color = Color.white;
         }
-        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(30f, row.y, row.width - 76f, row.height), each.Label.Truncate(row.width - 78f));
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(30f, row.y, row.width - 76f, row.height), each.LabelCap.Truncate(row.width - 78f));
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleRight, PhobosWidgets.Good))
             Widgets.Label(new Rect(row.xMax - 46f, row.y, 42f, row.height), "PhobosRadioHomes_Ours".Translate());
         if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, "PhobosRadioHomes_HomeTip".Translate(each.LabelCap.Named("HOME")));

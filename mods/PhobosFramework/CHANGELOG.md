@@ -82,6 +82,23 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.504.1] - 2026-12-07 - Draft
+
+D'thorga Framework's share of the mail's faults (radio-mail-answers.md in the development records, MA2, MA5 and MA7; D'thorga Radio
+Framework 0.265.1). Not yet tested in game (row 2027). No setting is new.
+
+### Fixed
+
+- **A letter's Show button names its place with a capital** (MA7): a place the game names itself, such as "lump of compacted
+  machinery", showed a small first letter.
+
+### Added
+
+- **For modders: a letter's words as they go on paper** (MailTextRule.OnPaper, MA2): the game's colour tags taken out, bold and every
+  other tag kept. D'thorga Radio Framework's letters use it.
+- **For modders: a Debug line when a letter comes with a hole in its words** (MA5): empty brackets, two spaces together, or a space
+  before a stop, which an empty value leaves. Under Mail's detailed log, so players never see it.
+
 ## [0.504.0] - 2026-12-07 - Draft
 
 Dubs Rimatomics' nuclear strike brought in line with InterRim Ballistic Missile's (the owner's report of 7 Dec 2026). Not yet tested in

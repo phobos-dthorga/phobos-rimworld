@@ -82,7 +82,7 @@ public sealed partial class Window_RadioMail
             : "PhobosRadioSteps_KindHome".Translate().Resolve();
         if (held > 0) state += " " + "PhobosRadioSteps_Holds".Translate(held.Named("COUNT")).Resolve();
         if (chosen && !passes) state = "PhobosRadioSteps_NotNow".Translate().Resolve() + " " + state;
-        return new PlaceRow(place, place.LabelCap, state, chosen, passes, Find.WorldGrid.ApproxDistanceInTiles(home.Tile, place.Tile));
+        return new PlaceRow(place, place.LabelCap, state, chosen, passes, SpacePath.Apart(home.Tile, place.Tile));
     }
 
     void Places(Rect rect)

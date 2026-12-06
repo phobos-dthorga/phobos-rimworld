@@ -75,12 +75,13 @@
   <PhobosRadioAsk_NewsHot>Hot. We do the heavy work before breakfast.</PhobosRadioAsk_NewsHot>
   <PhobosRadioAsk_NewsBurning>Too hot for people or animals. We sleep through the afternoon and work at night.</PhobosRadioAsk_NewsBurning>
   <PhobosRadioAsk_NewsCondition>You will have it too, wherever you are: {CONDITION}.</PhobosRadioAsk_NewsCondition>
-  <PhobosRadioAsk_NewsTrade>Our trader ({TRADER}) has most of this: {PLENTY}. Hard to get here: {SHORT}.</PhobosRadioAsk_NewsTrade>
+  <PhobosRadioAsk_NewsTrade>Our trader has most of this: {PLENTY}. Hard to get here: {SHORT}.</PhobosRadioAsk_NewsTrade>
   <PhobosRadioAsk_NewsRestock>New stock is due in {TIME}.</PhobosRadioAsk_NewsRestock>
-  <PhobosRadioAsk_NewsDeals>{TOWN} ({TRADER})</PhobosRadioAsk_NewsDeals>
+  <PhobosRadioAsk_NewsDeals>{TOWN} ({KIND_indefinite}, {KM} km {BEARING})</PhobosRadioAsk_NewsDeals>
+  <PhobosRadioAsk_NewsDealsWhere>{TOWN} ({KM} km {BEARING})</PhobosRadioAsk_NewsDealsWhere>
   <PhobosRadioAsk_NewsNeighbours>Others near us who trade: {LIST}.</PhobosRadioAsk_NewsNeighbours>
   <PhobosRadioAsk_NewsEnemy>We keep a watch at night. The people of {FACTION} are no friends of ours, and {TOWN} is only {KM} km {BEARING} of us.</PhobosRadioAsk_NewsEnemy>
-  <PhobosRadioAsk_NewsLosses>{TOWN}, {KM} km {BEARING} of us, is short of fighters: a raid of theirs went badly. They say it will be about {DAYS} days before they are at full strength again.</PhobosRadioAsk_NewsLosses>
+  <PhobosRadioAsk_NewsLosses>{TOWN}, {KM} km {BEARING} of us, is short of fighters since a raid of theirs went badly. They say it will be about {DAYS} days before they are at full strength again.</PhobosRadioAsk_NewsLosses>
   <PhobosRadioAsk_NewsRuin>There was a settlement {PLACE}. There is not any more.</PhobosRadioAsk_NewsRuin>
   <PhobosRadioAsk_NewsWar>We are at war with {LIST}.</PhobosRadioAsk_NewsWar>
   <PhobosRadioAsk_NewsAllies>We stand with {LIST}.</PhobosRadioAsk_NewsAllies>

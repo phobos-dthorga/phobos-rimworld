@@ -97,7 +97,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | Ask for | Size back | What comes | Costs | How often |
 | --- | --- | --- | --- | --- |
 | **Prices** | 4 kB | What they sell, what they pay, their silver, and when new stock comes | Nothing | Daily |
-| **News** | 2 kB | The weather, their trader, whom they are at war with | Nothing | Daily |
+| **News** | 2 kB | The weather, their trader, the towns near them (what kind, how far and which way), whom they are at war with | Nothing | Daily |
 | **HF openings** | 3 kB | The next seven days of HF. Both of you need an HF set | Nothing | Daily |
 | **A lead** | 30 kB | Somewhere near you worth a journey, with a sketch map. It becomes a quest | **8 goodwill**, back if they know of nowhere | Every 10 days |
 | **Scanned book** | **24 MB** | A novel, textbook or schematic, printed beside the station | **12 goodwill** | Every 15 days |

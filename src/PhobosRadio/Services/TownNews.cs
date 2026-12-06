@@ -58,9 +58,9 @@ public static class TownNews
 
     static void Trade(Settlement town, List<string> lines)
     {
-        if (TownPrices.Refusal(town) != null || town.trader is not { TraderKind: { } kind } trader) return;
+        if (TownPrices.Refusal(town) != null || town.trader is not { TraderKind: not null } trader) return;
         if (RadioTradeNet.CallOut(town, RadioRulesDef.Current) is { } call)
-            lines.Add("PhobosRadioAsk_NewsTrade".Translate(kind.label.Named("TRADER"), call.Plenty.Named("PLENTY"), call.Short.Named("SHORT")).Resolve());
+            lines.Add("PhobosRadioAsk_NewsTrade".Translate(call.Plenty.Named("PLENTY"), call.Short.Named("SHORT")).Resolve());
         // Read once its stock has been: only then has the game settled when the next comes.
         int more = trader.NextRestockTick - Find.TickManager.TicksGame;
         if (more > 0) lines.Add("PhobosRadioAsk_NewsRestock".Translate(more.ToStringTicksToPeriod().Named("TIME")).Resolve());
@@ -71,7 +71,7 @@ public static class TownNews
         var near = Find.WorldObjects.Settlements.Where(other => other != town && other.Faction is { IsPlayer: false, Hidden: false } && WorldPlaces.SameLayer(town.Tile, other.Tile))
             .Select(other => (Town: other, Tiles: Find.WorldGrid.ApproxDistanceInTiles(town.Tile, other.Tile))).Where(static each => each.Tiles <= NearTiles).OrderBy(static each => each.Tiles).ToList();
         List<string> deal = near.Where(static each => TownPrices.Refusal(each.Town) == null).Take(MostNeighbours)
-            .Select(static each => "PhobosRadioAsk_NewsDeals".Translate(each.Town.LabelCap.Named("TOWN"), each.Town.TraderKind.label.Named("TRADER")).Resolve()).ToList();
+            .Select(each => Neighbour(town, each.Town)).ToList();
         if (deal.Count > 0) lines.Add("PhobosRadioAsk_NewsNeighbours".Translate(deal.ToCommaList(useAnd: true).Named("LIST")).Resolve());
         if (near.FirstOrDefault(each => each.Town.Faction.HostileTo(town.Faction)).Town is { } enemy)
             lines.Add("PhobosRadioAsk_NewsEnemy".Translate(enemy.Faction.Name.Named("FACTION"), enemy.LabelCap.Named("TOWN"), WorldDistance.Text(WorldDistance.Km(town.Tile, enemy.Tile)).Named("KM"),
@@ -81,6 +81,22 @@ public static class TownNews
         if (gone != null) lines.Add("PhobosRadioAsk_NewsRuin".Translate(WorldDistance.Where(gone.Tile).Named("PLACE")).Resolve());
         // Radio 0.253.0 (LM5): a neighbour still short of fighters after a beaten raid.
         if (TownLossNews.NeighbourLine(town, NearTiles) is { } weakened) lines.Add(weakened);
+    }
+
+    /// <summary>
+    /// A neighbour as the writer gives it (MA1, the owner's choice of 7 Dec 2026): "Toxo (a village, 120 km south)", its kind and where it lies from the town that writes. A
+    /// town of no known kind is given by where alone. The trader's own label is not used: the game's settlement traders have none.
+    /// </summary>
+    static string Neighbour(Settlement town, Settlement other)
+    {
+        NamedArgument km = WorldDistance.Text(WorldDistance.Km(town.Tile, other.Tile)).Named("KM"), bearing = RadarWarning.CompassOf(Find.WorldGrid.GetHeadingFromTo(town.Tile, other.Tile)).Named("BEARING");
+        TownKind? kind = TownKinds.Of(other);
+        string said = kind != null
+            ? "PhobosRadioAsk_NewsDeals".Translate(other.LabelCap.Named("TOWN"), kind.Def.Named("KIND"), km, bearing).Resolve()
+            : "PhobosRadioAsk_NewsDealsWhere".Translate(other.LabelCap.Named("TOWN"), km, bearing).Resolve();
+        string variant = kind != null ? "Kind" : "Where";
+        if (Seen.Wants("radio.mail-news-neighbour", null, variant)) Seen.Note("radio.mail-news-neighbour", null, town.LabelCap + ": " + said, variant);
+        return said;
     }
 
     static void Quarrels(Settlement town, List<string> lines)

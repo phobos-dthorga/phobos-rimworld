@@ -93,7 +93,7 @@ public class PhobosMailWorker
         if (message.thing is { Destroyed: false } thing && CameraJumper.CanJump(thing))
             yield return new MailAction("PhobosMail_ShowThing".Translate(thing.LabelNoCount.Named("THING")).Resolve(), () => CameraJumper.TryJumpAndSelect(thing));
         if (message.place is { Destroyed: false } place)
-            yield return new MailAction("PhobosMail_ShowPlace".Translate(place.Label.Named("PLACE")).Resolve(), () => CameraJumper.TryJumpAndSelect(place));
+            yield return new MailAction("PhobosMail_ShowPlace".Translate(place.LabelCap.Named("PLACE")).Resolve(), () => CameraJumper.TryJumpAndSelect(place));
     }
 }
 

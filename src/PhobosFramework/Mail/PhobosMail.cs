@@ -19,6 +19,8 @@ namespace Phobos.Framework.Mail;
 /// </summary>
 public static class PhobosMail
 {
+    static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework", "Mail");
+
     static List<PhobosMessage> messages = new();
     static List<MailSender> senders = new();
     static int nextId = 1;
@@ -115,6 +117,9 @@ public static class PhobosMail
         messages.Add(message);
         Changed();
         Tell(message, letter);
+        // Framework 0.504.1 (MA5): a value that came empty leaves a hole in the words, such as "Our trader ()"; it is a fault of ours to chase.
+        if (Logger.DebugEnabled && MailTextRule.Holes(message.words) is { Count: > 0 } holes)
+            Logger.Debug("A letter from " + message.from + " (" + (message.kind?.defName ?? "no kind") + ") came with " + string.Join(", ", holes) + " in its words: " + message.subject);
         if (Seen.Wants("framework.mail-told", null, message.told.ToString())) Seen.Note("framework.mail-told", null, message.grade + ": " + message.from + ", " + message.subject, message.told.ToString());
         return true;
     }

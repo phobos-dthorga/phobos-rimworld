@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -34,7 +35,14 @@ public static class MailPaper
 
     static Texture2D? ring, waves, perforated, disc, wax, waxRim;
 
-    /// <summary>The whole letter; it scrolls when it is long.</summary>
+    /// <summary>The words of the letter last drawn, as written and as they go on paper: worked out once a letter, not each frame.</summary>
+    static string? wordsAsWritten;
+    static string wordsOnPaper = "";
+
+    /// <summary>
+    /// The whole letter. Its heading stays where it is, and what is below it scrolls when it is long (Radio 0.265.1, MA3: the heading was in the scroll view, which was 48 px
+    /// taller than what it held, so even a short letter scrolled its heading away).
+    /// </summary>
     public static void Draw(Rect rect, PhobosMessage message, ref Vector2 scroll)
     {
         (Color paper, Color ink, Color edge, int edgeWidth) = message.stamp is { isPlayer: false } people ? PaperStock.Of(people.techLevel, message.stampColour, gilt: false) : Typing;
@@ -44,21 +52,42 @@ public static class MailPaper
         Widgets.DrawBox(rect, edgeWidth);
         GUI.color = Color.white;
 
+        // MA2: the game colours time spans, sums and counts for its dark windows; on paper they are ink like the rest.
+        if (!ReferenceEquals(wordsAsWritten, message.words))
+        {
+            (wordsAsWritten, wordsOnPaper) = (message.words, MailTextRule.OnPaper(message.words));
+            if (!ReferenceEquals(wordsOnPaper, message.words) && Seen.Wants("radio.mail-paper-ink", null, message.kind?.defName))
+                Seen.Note("radio.mail-paper-ink", null, message.from + ": " + message.subject, message.kind?.defName);
+        }
+        string words = wordsOnPaper;
+
         Texture? picture = message.kind is { } kind ? OthersCode.Ask(kind, () => kind.Worker.Picture(message), null) : null;
         float wide = rect.width - Pad * 2f - 16f, pictureHigh = picture == null ? 0f : Mathf.Min(wide, 360f) * picture.height / picture.width;
         float headHigh = MarkSize + 16f, wordsHigh, signHigh = message.isSealed ? SealSize + 8f : message.signed.Length > 0 ? 52f : 0f;
-        using (new TextBlock(GameFont.Small)) wordsHigh = message.words.Length > 0 ? Text.CalcHeight(message.words, wide) : 0f;
+        using (new TextBlock(GameFont.Small)) wordsHigh = words.Length > 0 ? Text.CalcHeight(words, wide) : 0f;
         // Radio 0.191.0: what its kind draws under the words, such as a list of prices.
         var drawing = message.kind?.Worker as IMailDrawing;
         float drawnHigh = drawing?.High(message, wide) ?? 0f;
-        var view = new Rect(0f, 0f, rect.width - 16f, Mathf.Max(rect.height - 4f, headHigh + wordsHigh + pictureHigh + drawnHigh + signHigh + 48f));
-        Widgets.BeginScrollView(rect, ref scroll, view);
+
+        var head = new Rect(rect.x, rect.y, rect.width - 16f, headHigh);
+        Widgets.BeginGroup(head);
         try
         {
-            Heading(view.width, message, ink, paper);
-            float y = headHigh;
-            Widgets.DrawBoxSolid(new Rect(Pad, y - 4f, view.width - Pad * 2f, 1f), Faded(ink, 0.35f));
-            y += 8f;
+            Heading(head.width, message, ink, paper);
+        }
+        finally
+        {
+            Widgets.EndGroup();
+        }
+        Widgets.DrawBoxSolid(new Rect(rect.x + Pad, rect.y + headHigh - 4f, head.width - Pad * 2f, 1f), Faded(ink, 0.35f));
+
+        var below = new Rect(rect.x, rect.y + headHigh + 4f, rect.width, Mathf.Max(0f, rect.height - headHigh - 6f));
+        float high = 4f + (picture == null ? 0f : pictureHigh + 14f) + (words.Length > 0 ? wordsHigh + 8f : 0f) + (drawnHigh > 0f ? drawnHigh + 10f : 0f) + signHigh;
+        var view = new Rect(0f, 0f, rect.width - 16f, Mathf.Max(below.height, high));
+        Widgets.BeginScrollView(below, ref scroll, view);
+        try
+        {
+            float y = 4f;
             if (picture != null)
             {
                 var box = new Rect(Pad, y, Mathf.Min(wide, 360f), pictureHigh);
@@ -66,9 +95,9 @@ public static class MailPaper
                 GUI.DrawTexture(box, picture);
                 y = box.yMax + 14f;
             }
-            if (message.words.Length > 0)
+            if (words.Length > 0)
             {
-                using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(Pad, y, wide, wordsHigh + 4f), message.words);
+                using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(Pad, y, wide, wordsHigh + 4f), words);
                 y += wordsHigh + 8f;
             }
             if (drawnHigh > 0f)

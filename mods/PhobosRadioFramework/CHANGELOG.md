@@ -62,6 +62,29 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.265.1] - 2026-12-07 - Draft
+
+The faults in the mail the owner's pictures showed (MA1 to MA7 of radio-mail-answers.md, in the development records; the owner's choice of
+7 Dec 2026: the faults first). Not yet tested in game (row 2027). No setting is new; D'thorga Framework 0.504.1 carries its share.
+
+### Fixed
+
+- **A town's news names its neighbours by kind and where, with no empty brackets** (MA1): "Our trader () has most of this" and
+  "Toxo (), Orange Bringa ()" showed the trader's own label, which the game leaves empty for every settlement's trader. The trader line
+  has no brackets now, and a neighbour reads "Toxo (a village, 120 km south)": its kind of town, and how far and which way from the town
+  that writes. A town of no known kind is given by where alone.
+- **"Short of fighters since a raid of theirs"** (MA4): the line read "short of fighters: A raid", because the game's text writer starts
+  a sentence after every colon. The line has no colon now.
+- **Days, sums and counts in a letter are in its ink** (MA2): the game colours them pale blue for its dark windows, which on paper was
+  hard to read. Bold stays. Letters already in a save are shown the same way.
+- **A letter's heading stays put** (MA3): the sender, stamp and subject were inside the scrolled part, which was taller than its
+  letter, so even a short letter scrolled its heading away. Only the words below it scroll now, and a letter that fits does not.
+- **The Mail map from a home in orbit shows the towns nearest the ground below** (MA6): every town on the ground counted as infinitely
+  far, so the twelve shown were whichever came first. The Write list and the list of places measure the same way. On the ground
+  nothing changes.
+- **A home in the Write list is named with a capital** (MA7), as the list of letters names it: a place the game names itself, such as
+  "lump of compacted machinery", showed a small first letter.
+
 ## [0.265.0] - 2026-12-07 - Draft
 
 The calls window from a hand-held (MC8's hand-held way in, radio-menus-clear.md in the development records; step 7 of the 6 Dec 2026
