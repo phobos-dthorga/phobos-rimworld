@@ -29,7 +29,9 @@ public class Window_SatellitePlanner : KitPanel
     /// <summary>How many hours the strip's divisions stand for.</summary>
     const int DivisionHours = 6;
 
-    static readonly string[] ViewKeys = { "globe", "cover", "needs", "trial", "fleet" };
+    static readonly string[] ViewKeys = { "globe", "cover", "needs", "trial", "plans", "fleet" };
+    /// <summary>How far one press moves a geostationary slot, in degrees [authored].</summary>
+    const float SlotStep = 5f;
     /// <summary>A pale white for the trial satellite, on the strips and the globe.</summary>
     internal static readonly Color TrialColour = new(1f, 1f, 1f, 0.55f);
     KitView[]? views;
@@ -41,12 +43,19 @@ public class Window_SatellitePlanner : KitPanel
     readonly List<NeedLine> needs = new();
     int trialRead = -1;
 
+    /// <summary>The place launch windows are sought for (SPL9), and what was found.</summary>
+    PlanetTile windowPlace = PlanetTile.Invalid;
+    string windowPlaceLabel = "";
+    List<LaunchWindows.Window> windows = new();
+    int windowsFor = -1;
+
     /// <summary>The satellite being tried (SPL8), while the planner is open; null until one is started.</summary>
     public TrialSatellite? Trial { get; private set; }
 
     sealed class NeedLine
     {
         public string Label = "";
+        public PlanetTile Tile;
         public PlannedPlace? Planned;
         public bool WantsVoice = true, WantsData = true;
         public float Voice, VoiceGap, Data, DataGap, VoiceTrial = -1f, DataTrial = -1f;
@@ -120,6 +129,7 @@ public class Window_SatellitePlanner : KitPanel
             case "cover": DrawCover(rest); break;
             case "needs": DrawNeeds(rest); break;
             case "trial": DrawTrial(rest); break;
+            case "plans": DrawPlans(rest); break;
             case "fleet": DrawFleet(rest); break;
             default: DrawGlobe(rest); break;
         }
@@ -331,7 +341,7 @@ public class Window_SatellitePlanner : KitPanel
     /// </summary>
     static NeedLine NeedOver(string label, PlanetTile tile, PlannedPlace? planned, TrialSatellite? trial, bool voice = true)
     {
-        var line = new NeedLine { Label = label, Planned = planned, WantsVoice = planned?.voice ?? voice, WantsData = planned?.data ?? true };
+        var line = new NeedLine { Label = label, Tile = tile, Planned = planned, WantsVoice = planned?.voice ?? voice, WantsData = planned?.data ?? true };
         var talk = new List<KitSpan>();
         var data = new List<KitSpan>();
         foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
@@ -449,6 +459,20 @@ public class Window_SatellitePlanner : KitPanel
             Widgets.Label(new Rect(rect.x, y + 4f, 220f, 24f), "PhobosSatPlan_TrialHeading".Translate(trial.HeadingDegrees.ToString("0").Named("DEGREES")));
             if (Widgets.ButtonText(new Rect(rect.x + 226f, y, 40f, 28f), "-")) trial.Turn(-TrialSatellite.HeadingStep);
             if (Widgets.ButtonText(new Rect(rect.x + 270f, y, 40f, 28f), "+")) trial.Turn(TrialSatellite.HeadingStep);
+            // Radio 0.240.0 (SPL12): what the heading makes of the orbit.
+            using (new TextBlock(KitColours.Quiet))
+                Widgets.Label(new Rect(rect.x + 320f, y + 4f, rect.width - 320f, 24f), "PhobosSatPlan_Inclination".Translate(trial.InclinationDegrees.ToString("0").Named("DEGREES")));
+            y += 34f;
+        }
+        else
+        {
+            // Radio 0.240.0 (SPL13): a geostationary slot within reach of the silo.
+            Widgets.Label(new Rect(rect.x, y + 4f, 220f, 24f), trial.SlotDegrees == 0f ? "PhobosSatPlan_SlotOver".Translate().Resolve()
+                : (trial.SlotDegrees > 0f ? "PhobosSatPlan_SlotEast" : "PhobosSatPlan_SlotWest").Translate(Mathf.Abs(trial.SlotDegrees).ToString("0").Named("DEGREES")).Resolve());
+            if (Widgets.ButtonText(new Rect(rect.x + 226f, y, 40f, 28f), "-")) trial.Slide(-SlotStep);
+            if (Widgets.ButtonText(new Rect(rect.x + 270f, y, 40f, 28f), "+")) trial.Slide(SlotStep);
+            using (new TextBlock(KitColours.Quiet))
+                Widgets.Label(new Rect(rect.x + 320f, y + 4f, rect.width - 320f, 24f), "PhobosSatPlan_SlotReach".Translate(RadioRulesDef.Current.satelliteGeoSlotReachDegrees.ToString("0").Named("DEGREES")));
             y += 34f;
         }
         Widgets.Label(new Rect(rect.x, y + 4f, 220f, 24f), trial.HoursAway < 0.05f ? "PhobosSatPlan_TrialLaunchNow".Translate()
@@ -464,6 +488,7 @@ public class Window_SatellitePlanner : KitPanel
             else if (Event.current.keyCode == KeyCode.UpArrow) { trial.Shift(1); Event.current.Use(); }
             else if (Event.current.keyCode == KeyCode.DownArrow) { trial.Shift(-1); Event.current.Use(); }
         }
+        y = DrawWindows(new Rect(rect.x, y, rect.width, rect.yMax - y), trial);
         y += KitText.Quiet(new Rect(rect.x, y, rect.width, 40f), "PhobosSatPlan_TrialAdds".Translate()) + 4f;
         var list = new Rect(rect.x, y, rect.width, rect.yMax - y);
         var view = new Rect(0f, 0f, list.width - 16f, needs.Count * RowHeight);
@@ -478,6 +503,96 @@ public class Window_SatellitePlanner : KitPanel
             Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - 8f, row.height), line.Label + ": " + (voice + " " + data).Trim());
         }
         Widgets.EndScrollView();
+    }
+
+    /// <summary>Launch windows for a place (SPL9): the place, the search, the best heading, and each window with a button to plan it. Returns the y below.</summary>
+    float DrawWindows(Rect rect, TrialSatellite trial)
+    {
+        float y = rect.y;
+        bool data = !trial.Payload.relaysCalls;
+        if (Widgets.ButtonText(new Rect(rect.x, y, 260f, 28f), windowPlace.Valid ? "PhobosSatPlan_WindowsFor".Translate(windowPlaceLabel.Named("PLACE")).Resolve() : "PhobosSatPlan_WindowsPick".Translate().Resolve()))
+            Find.WindowStack.Add(new FloatMenu(needs.Where(static n => n.Tile.Valid).Select(n => new FloatMenuOption(n.Label, () =>
+            {
+                (windowPlace, windowPlaceLabel) = (n.Tile, n.Label);
+                windows.Clear();
+            })).ToList()));
+        if (windowPlace.Valid)
+        {
+            if (Widgets.ButtonText(new Rect(rect.x + 266f, y, 180f, 28f), "PhobosSatPlan_FindWindows".Translate()))
+            {
+                windows = LaunchWindows.For(trial, windowPlace, data);
+                windowsFor = trial.Version;
+                if (Seen.Wants("radio.satellite-windows")) Seen.Note("radio.satellite-windows", null, windows.Count + " windows for " + windowPlaceLabel);
+            }
+            if (!trial.Geostationary && Widgets.ButtonText(new Rect(rect.x + 452f, y, 180f, 28f), "PhobosSatPlan_BestHeading".Translate()))
+            {
+                LaunchWindows.BestHeading(trial, windowPlace, data);
+                windows = LaunchWindows.For(trial, windowPlace, data);
+                windowsFor = trial.Version;
+                if (Seen.Wants("radio.satellite-windows", null, "heading")) Seen.Note("radio.satellite-windows", null, "best heading " + trial.HeadingDegrees.ToString("0"), "heading");
+            }
+        }
+        y += 34f;
+        if (windows.Count > 0 && windowsFor != trial.Version)
+        {
+            using (new TextBlock(KitColours.Dim)) Widgets.Label(new Rect(rect.x, y, rect.width, 22f), "PhobosSatPlan_WindowsStale".Translate());
+            y += 24f;
+        }
+        else
+        {
+            long now = Find.TickManager.TicksAbs;
+            Vector2 longLat = Find.WorldGrid.LongLatOf(windowPlace.Valid ? windowPlace : trial.SiloTile);
+            foreach (LaunchWindows.Window window in windows)
+            {
+                string when = "PhobosSatPlan_WindowLine".Translate(((window.Tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS"),
+                    GenDate.HourOfDay(window.Tick, longLat.x).Named("HOUR"), window.CoveredHours.ToString("0.#").Named("COVERED"), window.GapHours.ToString("0.#").Named("GAP")).Resolve();
+                Widgets.Label(new Rect(rect.x, y + 3f, rect.width - 200f, 24f), when);
+                if (Widgets.ButtonText(new Rect(rect.xMax - 196f, y, 90f, 26f), "PhobosSatPlan_UseWindow".Translate())) trial.SetLaunch(window.Tick);
+                if (Widgets.ButtonText(new Rect(rect.xMax - 100f, y, 96f, 26f), "PhobosSatPlan_PlanWindow".Translate()))
+                {
+                    WorldComponent_PhobosSatellitePlans.Current?.Plan(trial, window.Tick);
+                    Messages.Message("PhobosSatPlan_Planned".Translate(trial.Kind.LabelCap.Named("KIND")), MessageTypeDefOf.TaskCompletion, false);
+                }
+                y += 28f;
+            }
+        }
+        return y + 4f;
+    }
+
+    // ===== Planned launches (SPL11) =====
+
+    void DrawPlans(Rect rect)
+    {
+        float y = rect.y;
+        y += KitText.Quiet(new Rect(rect.x, y, rect.width, 60f), "PhobosSatPlan_PlansNote".Translate()) + 6f;
+        IReadOnlyList<PlannedLaunch> launches = WorldComponent_PhobosSatellitePlans.Current?.Launches ?? System.Array.Empty<PlannedLaunch>();
+        if (launches.Count == 0)
+        {
+            KitText.Empty(new Rect(rect.x, y, rect.width, 40f), "PhobosSatPlan_PlansNone".Translate());
+            return;
+        }
+        long now = Find.TickManager.TicksAbs;
+        const float LineHeight = 2f * 22f + 8f;
+        var list = new Rect(rect.x, y, rect.width, rect.yMax - y);
+        var view = new Rect(0f, 0f, list.width - 16f, launches.Count * LineHeight);
+        Widgets.BeginScrollView(list, ref scroll, view);
+        PlannedLaunch? remove = null;
+        for (int i = 0; i < launches.Count; i++)
+        {
+            PlannedLaunch launch = launches[i];
+            var row = new Rect(0f, i * LineHeight, view.width, LineHeight - 4f);
+            if (i % 2 == 1) Widgets.DrawLightHighlight(row);
+            KitRows.Edge(row, launch.order ? KitColours.Good : KitColours.Quiet);
+            string where = launch.kind is { } kind && PhobosSatellitePayload.Of(kind).geostationary
+                ? (launch.slotDegrees == 0f ? "PhobosSatPlan_SlotOver".Translate().Resolve() : (launch.slotDegrees > 0f ? "PhobosSatPlan_SlotEast" : "PhobosSatPlan_SlotWest").Translate(Mathf.Abs(launch.slotDegrees).ToString("0").Named("DEGREES")).Resolve())
+                : "PhobosSatPlan_TrialHeading".Translate(launch.headingDegrees.ToString("0").Named("DEGREES")).Resolve();
+            Widgets.Label(new Rect(row.x + 8f, row.y + 2f, row.width - 8f, 22f), "PhobosSatPlan_PlanLine".Translate((launch.kind?.LabelCap.ToString() ?? "?").Named("KIND"), (launch.silo?.Map?.Parent?.LabelCap ?? "?").Named("PLACE"), where.Named("WHERE"),
+                ((launch.tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS")).Resolve());
+            if (KitRows.Toggle(new Rect(row.x + 8f, row.y + 24f, 200f, 20f), "PhobosSatPlan_Order".Translate(), launch.order, "PhobosSatPlan_OrderTip".Translate())) launch.order = !launch.order;
+            if (Widgets.ButtonText(new Rect(row.x + 216f, row.y + 24f, 90f, 20f), "PhobosSatPlan_RemovePlace".Translate())) remove = launch;
+        }
+        Widgets.EndScrollView();
+        if (remove != null) WorldComponent_PhobosSatellitePlans.Current?.Remove(remove);
     }
 
     // ===== The fleet (SPL10) =====

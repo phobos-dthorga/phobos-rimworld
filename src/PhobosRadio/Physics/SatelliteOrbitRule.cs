@@ -66,6 +66,13 @@ public static class SatelliteOrbitRule
         return new Vec3(p.X * c + p.Z * s, p.Y, p.Z * c - p.X * s);
     }
 
+    /// <summary>
+    /// An orbit's inclination, in radians (Radio 0.240.0; SPL12 in docs/development/satellite-planner.md): the angle between its plane and the
+    /// equator's, 0 for one going round eastward over the equator, past a right angle for one going westward. An orbit through a place is
+    /// never inclined less than that place's latitude, as in life: launched due east, it is inclined exactly that much.
+    /// </summary>
+    public static double InclinationRadians(Vec3 u, Vec3 v) => Math.Acos(Math.Clamp(u.Cross(v).Normalized.Dot(Axis), -1.0, 1.0));
+
     /// <summary>The way east at a point on the ground (the way the planet turns it), as <see cref="Plane"/> reckons it.</summary>
     public static Vec3 East(Vec3 p) => Axis.Cross(p.Normalized) is var east && east.Length > 1e-9 ? east.Normalized : new Vec3(1, 0, 0).Cross(p.Normalized).Normalized;
 

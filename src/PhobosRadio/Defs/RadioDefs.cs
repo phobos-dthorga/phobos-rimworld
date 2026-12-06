@@ -1226,6 +1226,12 @@ public class RadioRulesDef : Def
     public float satelliteDeathMeanDays = 60f;
     /// <summary>A dead satellite comes back, in sunlight only, about this rarely on average, in days [authored]: AO-7 took 21 years.</summary>
     public float satelliteReviveMeanDays = 300f;
+    /// <summary>How far east or west of its silo a geostationary satellite can be put, in degrees of longitude (Radio 0.240.0, SPL13) [authored].</summary>
+    public float satelliteGeoSlotReachDegrees = 60f;
+    /// <summary>The step the planner's launch-window search takes through a day, in game minutes (Radio 0.240.0, SPL9) [authored].</summary>
+    public int satelliteWindowStepMinutes = 15;
+    /// <summary>How long before a planned launch window its letter comes, in game hours (Radio 0.240.0, SPL9) [authored].</summary>
+    public float satelliteWindowLetterHours = 2f;
     /// <summary>The sun's glow on the ground beneath, below which a satellite counts as in the planet's shadow [approximation].</summary>
     public float satelliteShadowGlow = 0.05f;
 

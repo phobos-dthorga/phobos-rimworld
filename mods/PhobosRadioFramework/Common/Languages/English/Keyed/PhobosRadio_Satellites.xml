@@ -80,6 +80,8 @@
   <PhobosSatPlan_View_needsTip>What each of your places gets from your satellites over the next day, and places you plan to need them.</PhobosSatPlan_View_needsTip>
   <PhobosSatPlan_View_trial>Try a satellite</PhobosSatPlan_View_trial>
   <PhobosSatPlan_View_trialTip>Try a satellite before building it: its kind, silo, heading and launch time, its track on the world map, and what it would add.</PhobosSatPlan_View_trialTip>
+  <PhobosSatPlan_View_plans>Planned launches</PhobosSatPlan_View_plans>
+  <PhobosSatPlan_View_plansTip>Launches you planned at a window: a letter before each, and with its order on, the silo launches by itself.</PhobosSatPlan_View_plansTip>
   <PhobosSatPlan_View_fleet>Fleet</PhobosSatPlan_View_fleet>
   <PhobosSatPlan_View_fleetTip>Each satellite's battery, when it will be worn, and which to replace first.</PhobosSatPlan_View_fleetTip>
   <PhobosSatPlan_None>No satellite is in orbit yet. Launch one from a launch silo.</PhobosSatPlan_None>
@@ -118,6 +120,32 @@
   <PhobosSatPlan_TrialAddsData>data +{HOURS} h</PhobosSatPlan_TrialAddsData>
   <PhobosSatPlan_TrialShort>trial</PhobosSatPlan_TrialShort>
   <PhobosSatPlan_CoverWithTrial>With the trial satellite: {HOURS} h of 24, longest gap {GAP} h</PhobosSatPlan_CoverWithTrial>
+  <!-- Radio 0.240.0 (SPL9, SPL11 to SPL13). -->
+  <PhobosSatPlan_Inclination>Inclination {DEGREES} degrees: never less than the silo's latitude, least when heading due east.</PhobosSatPlan_Inclination>
+  <PhobosSatPlan_SlotOver>Over the silo's longitude</PhobosSatPlan_SlotOver>
+  <PhobosSatPlan_SlotEast>{DEGREES} degrees east of the silo</PhobosSatPlan_SlotEast>
+  <PhobosSatPlan_SlotWest>{DEGREES} degrees west of the silo</PhobosSatPlan_SlotWest>
+  <PhobosSatPlan_SlotReach>A geostationary satellite stands over the equator, up to {DEGREES} degrees east or west of its silo.</PhobosSatPlan_SlotReach>
+  <PhobosSatPlan_WindowsPick>Launch windows for a place...</PhobosSatPlan_WindowsPick>
+  <PhobosSatPlan_WindowsFor>Launch windows for {PLACE}</PhobosSatPlan_WindowsFor>
+  <PhobosSatPlan_FindWindows>Find launch windows</PhobosSatPlan_FindWindows>
+  <PhobosSatPlan_BestHeading>Choose the best heading</PhobosSatPlan_BestHeading>
+  <PhobosSatPlan_WindowsStale>The trial has changed since these windows were found: find them again.</PhobosSatPlan_WindowsStale>
+  <PhobosSatPlan_WindowLine>In {HOURS} h (about {HOUR}:00 there): {COVERED} h a day covered, longest gap {GAP} h</PhobosSatPlan_WindowLine>
+  <PhobosSatPlan_UseWindow>Try it</PhobosSatPlan_UseWindow>
+  <PhobosSatPlan_PlanWindow>Plan it</PhobosSatPlan_PlanWindow>
+  <PhobosSatPlan_Planned>A launch of a {KIND} is planned. See it under Planned launches.</PhobosSatPlan_Planned>
+  <PhobosSatPlan_PlansNote>Each window comes back at the same time every day. A letter comes before it. With "Launch at the window" on, the silo launches by itself if it is loaded with that kind and can launch; if not, a message says why and the plan waits a day.</PhobosSatPlan_PlansNote>
+  <PhobosSatPlan_PlansNone>No launch is planned. Plan one from a window under Try a satellite.</PhobosSatPlan_PlansNone>
+  <PhobosSatPlan_PlanLine>{KIND} from {PLACE}, {WHERE}: next window in {HOURS} h</PhobosSatPlan_PlanLine>
+  <PhobosSatPlan_Order>Launch at the window</PhobosSatPlan_Order>
+  <PhobosSatPlan_OrderTip>On: the silo launches by itself at the window. Off: only a letter comes, and you launch it yourself.</PhobosSatPlan_OrderTip>
+  <PhobosSatPlan_WindowLabel>Launch window: {KIND}</PhobosSatPlan_WindowLabel>
+  <PhobosSatPlan_Window>The window you planned for a {KIND} from {PLACE} opens in {HOURS} hours. Launch it from the silo then, or the plan waits for the same window tomorrow.</PhobosSatPlan_Window>
+  <PhobosSatPlan_WindowOrdered>The window you planned for a {KIND} from {PLACE} opens in {HOURS} hours, and the silo will launch it by itself if it is loaded with one and can launch.</PhobosSatPlan_WindowOrdered>
+  <PhobosSatPlan_WrongKind>the silo is not loaded with a {KIND}</PhobosSatPlan_WrongKind>
+  <PhobosSatPlan_LaunchHeld>The planned launch of a {KIND} did not go: {WHY}. It waits for the same window tomorrow.</PhobosSatPlan_LaunchHeld>
+  <PhobosSatPlan_LaunchGone>A planned satellite launch was dropped: its silo is gone.</PhobosSatPlan_LaunchGone>
   <PhobosSatPlan_FleetNote>Soonest worn first. A worn battery goes silent in the planet's shadow, and may fail at any time after that.</PhobosSatPlan_FleetNote>
   <PhobosSatPlan_FleetDead>Dead: replace it.</PhobosSatPlan_FleetDead>
   <PhobosSatPlan_FleetNoAge>Batteries do not wear (the Satellites age setting is off).</PhobosSatPlan_FleetNoAge>

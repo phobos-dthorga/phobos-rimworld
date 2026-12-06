@@ -32,6 +32,11 @@
   planned place** on the world map for somewhere you mean to settle or reach, and tick what it will need.
 - **Try a satellite**: pick a kind, a silo, a heading and a launch time (the arrow keys work too). It is drawn pale on the world map and
   the cover strips, with what it would add to each place. **Nothing is launched**; it is gone when the planner closes.
+  - **Launch windows for a place**: the times of day when a launch fills the most of that place's gaps between your other satellites.
+    Its track over the ground is the same whenever it goes; only the time of its passes moves. **Choose the best heading** tries them all.
+  - A **geostationary** satellite has a slot instead of a heading: up to 60 degrees east or west of its silo.
+  - **Plan it** keeps the launch under **Planned launches**: a letter comes before the window, and with **Launch at the window** on,
+    **the silo launches by itself** if it is loaded with that kind. Otherwise the plan waits a day.
 - **Fleet**: each battery, **the day it will be worn**, and how long it may last after that (an average). The soonest to wear is first:
   **launch its replacement before then.**
 

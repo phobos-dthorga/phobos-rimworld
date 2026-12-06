@@ -25,6 +25,9 @@ public class CompSatelliteSilo : ThingComp
     public void NoteLoaded(ThingDef item) => loaded = item;
 
     /// <summary>The kind loaded, taken out as it is launched.</summary>
+    /// <summary>The kind loaded now, the plain satellite where none was noted (Radio 0.240.0, for a planned launch).</summary>
+    public ThingDef? LoadedKind => parent.TryGetComp<CompRefuelable>() is { Fuel: >= 1f } ? loaded ?? RadioSatelliteDefOf.PhobosRadio_Satellite : null;
+
     public ThingDef? TakeLoaded()
     {
         ThingDef? kind = loaded;

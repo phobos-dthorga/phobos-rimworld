@@ -154,6 +154,12 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1961": {"parts": {
+      "Up to three windows are listed": ["radio.satellite-windows"],
+      "The plan is listed": ["radio.satellite-plan-added"],
+      "a letter comes about two hours before": ["radio.satellite-plan-letter"],
+      "at the window the silo launches": ["radio.satellite-plan-launch"]
+    }},
     "1960": {"parts": {
       "Needs lists your settlements": ["radio.satellite-needs"],
       "The planned place is marked": ["radio.satellite-planned-place"],

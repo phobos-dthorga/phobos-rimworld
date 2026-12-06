@@ -62,6 +62,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.240.0] - 2026-12-06 - Draft
+
+Launch windows, planned launches that go by themselves, a chosen heading and geostationary slots. Not yet tested in game (row 1961). No setting is new. The design is docs/development/satellite-planner.md (SPL9, SPL11 to SPL13).
+
+### Added
+
+- **Launch windows** (SPL9, slice 17 of the 6 Dec 2026 round): in the planner, for a place, the times of day when the trial satellite's passes fill the most of its gaps between your other satellites, best first, with a button to try each. A satellite's track over the ground is the same whenever it is launched; the time only moves its passes. **Choose the best heading** tries every heading for the place (SPL12).
+- **Planned launches** (SPL11): Plan it keeps a launch (kind, silo, heading or slot, window) in the save. A letter comes two hours before each window; with Launch at the window on, the silo launches by itself if it is loaded with that kind and can launch, and otherwise a message says why and the plan waits for the next day's window.
+- **Geostationary slots** (SPL13): a geostationary satellite can be put up to 60 degrees east or west of its silo, chosen in the planner; before, always over the silo's own longitude.
+
+### Changed
+
+- **A satellite launched from a planned launch goes on the planned heading.** The silo's own button still launches on a random heading, as before.
+
+### For modders
+
+- **Satellites.Launch** takes an optional heading and geostationary slot; **SatelliteOrbitRule.InclinationRadians** gives an orbit's inclination, with tests.
+
 ## [0.239.0] - 2026-12-06 - Draft
 
 The satellite planner says what each place needs, and tries a satellite before it is built. Not yet tested in game (row 1960). No setting is new. The design is docs/development/satellite-planner.md (SPL6, SPL8).

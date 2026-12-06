@@ -176,8 +176,9 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         return new Vector3((float)d.X, (float)d.Y, (float)d.Z);
     }
 
-    /// <summary>Sets its orbit: straight over the launch tile now, heading the given way.</summary>
-    public void Launch(PlanetTile from, float headingRadians, string callSign, ThingDef? payload = null)
+    /// <summary>Sets its orbit: straight over the launch tile now, heading the given way; a geostationary one over the equator
+    /// <paramref name="slotDegrees"/> east of the silo's longitude (Radio 0.240.0, SPL13; 0 over the silo's own, as before).</summary>
+    public void Launch(PlanetTile from, float headingRadians, string callSign, ThingDef? payload = null, float slotDegrees = 0f)
     {
         payloadDef = payload;
         Vector3 over = Find.WorldGrid.GetTileCenter(from).normalized;
@@ -185,7 +186,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         u = ToUnity(pu);
         v = ToUnity(pv);
         // Geostationary: over the equator at the silo's longitude (straight over the silo's meridian).
-        if (Geostationary) u = new Vector3(over.x, 0f, over.z).sqrMagnitude > 1e-6f ? new Vector3(over.x, 0f, over.z).normalized : Vector3.right;
+        if (Geostationary) u = GeoSlot(over, slotDegrees);
         launchedTick = Find.TickManager.TicksAbs;
         turnFromTick = launchedTick;
         call = callSign;
@@ -349,6 +350,13 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     internal long LaunchedTick => launchedTick;
     /// <summary>When the planet began turning under it, as its own clock counts (ticks since its launch).</summary>
     internal double TurnFrom => turnFromTick - launchedTick;
+    /// <summary>Where a geostationary satellite stands: over the equator at the silo's longitude, turned <paramref name="slotDegrees"/> east (SPL13).</summary>
+    internal static Vector3 GeoSlot(Vector3 over, float slotDegrees)
+    {
+        Vector3 under = new Vector3(over.x, 0f, over.z).sqrMagnitude > 1e-6f ? new Vector3(over.x, 0f, over.z).normalized : Vector3.right;
+        return slotDegrees == 0f ? under : ToUnity(SatelliteOrbitRule.Turn(ToVec(under), slotDegrees * Mathf.Deg2Rad));
+    }
+
     internal static Vec3 ToVec(Vector3 a) => new(a.x, a.y, a.z);
     internal static Vector3 ToUnity(Vec3 a) => new((float)a.X, (float)a.Y, (float)a.Z);
 }
@@ -426,18 +434,19 @@ public static class Satellites
         return null;
     }
 
-    /// <summary>A new satellite over a place, heading a random way, with the next call sign.</summary>
-    internal static WorldObject_PhobosSatellite PutInOrbit(PlanetTile from, ThingDef payload)
+    /// <summary>A new satellite over a place, heading a random way unless the planner chose one (Radio 0.240.0, SPL12), with the next call sign.</summary>
+    internal static WorldObject_PhobosSatellite PutInOrbit(PlanetTile from, ThingDef payload, float? headingRadians = null, float slotDegrees = 0f)
     {
         int number = InOrbit().Count() + 1;
         var sat = (WorldObject_PhobosSatellite)WorldObjectMaker.MakeWorldObject(RadioSatelliteDefOf.PhobosRadio_SatelliteInOrbit);
-        sat.Launch(from, Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve(), payload);
+        sat.Launch(from, headingRadians ?? Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve(), payload, slotDegrees);
         Find.WorldObjects.Add(sat);
         return sat;
     }
 
-    /// <summary>Launches the loaded satellite: it is spent from the silo and circles the planet over it, heading a random way.</summary>
-    public static void Launch(Building silo)
+    /// <summary>Launches the loaded satellite: it is spent from the silo and circles the planet over it, heading a random way, or the way a
+    /// planned launch chose (Radio 0.240.0, SPL11 and SPL12), into its geostationary slot (SPL13).</summary>
+    public static void Launch(Building silo, float? headingRadians = null, float slotDegrees = 0f)
     {
         if (LaunchRefusal(silo) is { } why)
         {
@@ -448,7 +457,7 @@ public static class Satellites
         silo.GetComp<CompRefuelable>().ConsumeFuel(1f);
         // Radio 0.106.0: the kind of satellite the silo was loaded with.
         ThingDef payload = silo.GetComp<CompSatelliteSilo>()?.TakeLoaded() ?? RadioSatelliteDefOf.PhobosRadio_Satellite;
-        WorldObject_PhobosSatellite sat = PutInOrbit(map.Tile, payload);
+        WorldObject_PhobosSatellite sat = PutInOrbit(map.Tile, payload, headingRadians, slotDegrees);
         // Radio 0.104.0: the rocket rises out of the silo, straight up.
         SkyfallerMaker.SpawnSkyfaller(RadioSatelliteDefOf.PhobosRadio_RocketLeaving, silo.Position, map);
         for (int i = 0; i < 12; i++) FleckMaker.ThrowSmoke(silo.TrueCenter() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1.5f, 1.5f)), map, 2.5f);

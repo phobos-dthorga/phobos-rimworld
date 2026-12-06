@@ -107,4 +107,37 @@ public class SatelliteOrbitRuleTests
         // 50 degrees apart: the middle of the line is (R + h) cos 25° ≈ 6,137 km from the centre, below the planet: no link.
         Assert.Null(SatelliteOrbitRule.CrosslinkMetres(50 * Math.PI / 180, r, r, air));
     }
+
+    // Radio 0.240.0 (SPL12): the inclination of an orbit launched from a latitude.
+    static Vec3 At(double latitudeDegrees)
+    {
+        double lat = latitudeDegrees * Math.PI / 180;
+        return new Vec3(Math.Cos(lat), Math.Sin(lat), 0);
+    }
+
+    [Fact]
+    public void DueEastIsInclinedByTheLatitude()
+    {
+        var (u, v) = SatelliteOrbitRule.Plane(At(40), Math.PI / 2);
+        Assert.Equal(40.0, SatelliteOrbitRule.InclinationRadians(u, v) * 180 / Math.PI, 6);
+    }
+
+    [Fact]
+    public void NoHeadingIsInclinedLessThanTheLatitude()
+    {
+        for (int heading = 0; heading < 360; heading += 15)
+        {
+            var (u, v) = SatelliteOrbitRule.Plane(At(35), heading * Math.PI / 180);
+            Assert.True(SatelliteOrbitRule.InclinationRadians(u, v) * 180 / Math.PI >= 35.0 - 1e-6, "heading " + heading);
+        }
+    }
+
+    [Fact]
+    public void NorthIsPolarAndWestIsRetrograde()
+    {
+        var (u, v) = SatelliteOrbitRule.Plane(At(20), 0.0);
+        Assert.Equal(90.0, SatelliteOrbitRule.InclinationRadians(u, v) * 180 / Math.PI, 6);
+        (u, v) = SatelliteOrbitRule.Plane(At(20), 3 * Math.PI / 2);
+        Assert.Equal(160.0, SatelliteOrbitRule.InclinationRadians(u, v) * 180 / Math.PI, 6);
+    }
 }
