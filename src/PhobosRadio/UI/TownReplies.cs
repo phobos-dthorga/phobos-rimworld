@@ -28,6 +28,9 @@ public static class TownReplies
             && TownRadios.HeldOf(town) is { down.Count: > 0 } ? town : null;
     }
 
+    /// <summary>The first set that would put back what is silent at a town, or null (Radio 0.273.0).</summary>
+    internal static ThingDef? SetFor(Settlement town) => TownRadios.HeldOf(town)?.down.Select(static each => each.part?.sets.FirstOrDefault()).FirstOrDefault(static set => set != null);
+
     /// <summary>Silver in a home's stores.</summary>
     internal static IEnumerable<Thing> Silver(Map home) => home.listerThings.ThingsOfDef(ThingDefOf.Silver).Where(static thing => thing.IsInAnyStorage());
 }
@@ -69,5 +72,31 @@ public sealed class RadioReplySilverToward : PhobosMailReplyWorker
             TownSavings.Given(town, TownReplies.TowardSilver);
             if (Seen.Wants("radio.town-reply", null, "silver")) Seen.Note("radio.town-reply", null, town.LabelCap, "silver");
         }) { Refusal = refused, Order = Def.order };
+    }
+}
+
+/// <summary>
+/// Send a set (Radio 0.273.0; MA18): promises the town a set of the kind that broke, within the days goods to a town take. It goes as any set does, by caravan, drop pod or gift, and
+/// when it comes the town puts it up at once (<see cref="TownSavings"/>) and the promise is kept.
+/// </summary>
+public sealed class RadioReplySendSet : PhobosMailReplyWorker
+{
+    public override IEnumerable<MailReply> Offer(PhobosMessage message)
+    {
+        if (TownReplies.BrokenTown(message, out Map? home) is not { } town || home == null || TownReplies.SetFor(town) is not { } set) yield break;
+        string what = "PhobosRadioPromise_Goods".Translate(1.Named("COUNT"), set.label.Named("THING")).Resolve();
+        MailReply reply = RadioMailReplies.Sending(Def.LabelCap,
+            "PhobosRadioReply_SendSetSays".Translate(set.label.Named("SET"), town.LabelCap.Named("TOWN"), ((int)RadioPromiseReplies.GoodsDays).Named("DAYS")).Resolve(),
+            RadioReplyDefOf.PhobosRadio_MailLetter, home, town, message);
+        RadioPromiseReplies.Promising(reply, RadioPromiseDefOf.PhobosRadio_PromiseGoodsToTown, home, town, what, RadioPromiseReplies.GoodsDays, RadioPromises.GoodsData(set, 1), message);
+        System.Action send = reply.Send;
+        reply.Send = () =>
+        {
+            send();
+            if (Seen.Wants("radio.town-reply", null, "set")) Seen.Note("radio.town-reply", null, town.LabelCap + ": " + set.defName, "set");
+        };
+        reply.MayBring.Add(new MailMayBring(PhobosMailResultDefOf.PhobosMailResult_Goodwill, RadioPromiseReplies.GoodsGoodwill, RadioPromiseReplies.GoodsGoodwill));
+        reply.Order = Def.order;
+        yield return reply;
     }
 }

@@ -64,6 +64,24 @@ public static class TownPast
         return true;
     }
 
+    /// <summary>
+    /// Whether a town has had a hard year (Radio 0.273.0, MA20): something happened in play this calendar year or last that broke its radio or cost it savings. Read from the past it
+    /// keeps; a town nothing has happened to in play has had none.
+    /// </summary>
+    internal static bool HardYear(Settlement town) => Lately(town, static def => def.breaks != TownBreaks.None || def.savings.min < 0f);
+
+    /// <summary>Whether a town has had a good year: something in play this calendar year or last added to its savings (Radio 0.273.0, MA20).</summary>
+    internal static bool GoodYear(Settlement town) => Lately(town, static def => def.savings.max > 0f);
+
+    static bool Lately(Settlement town, System.Func<PhobosTownEventDef, bool> fits)
+    {
+        if (TownRadios.HeldOf(town)?.past is not { } past) return false;
+        int since = YearNow - 1;
+        foreach (TownEvent each in past)
+            if (each.def.time == TownEventTime.InPlay && each.year >= since && fits(each.def)) return true;
+        return false;
+    }
+
     /// <summary>A town's past as its numbers give it now, oldest first. Keeps nothing.</summary>
     internal static List<TownEvent> Make(Settlement town)
     {

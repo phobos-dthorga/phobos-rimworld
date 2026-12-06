@@ -242,4 +242,15 @@
     <description>Silver a town promised the colony in return for goods it was sent, kept when its drop pod comes.</description>
     <days>10</days>
   </Phobos.Framework.Mail.PhobosMailPromiseDef>
+  <!-- Radio 0.273.0 (MA18): the third answer to a town's broken radio, a promise of a set of the kind that broke. -->
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplySendSet</defName>
+    <label>send a set</label>
+    <description>Promises them a set of the kind that broke, by caravan, drop pod or gift, within days.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySendSet</workerClass>
+    <kinds>
+      <li>PhobosRadio_TownNews</li>
+    </kinds>
+    <order>7</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
 </Defs>

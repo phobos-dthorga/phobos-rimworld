@@ -135,7 +135,8 @@ public static class MailedTherapy
             return;
         }
         PhobosCorrespondence? pair = Correspondences.Begin(CareDefOf.PhobosRadio_Counselling, patient, counsellor, keepOther: false);
-        int skill = SocialOf(counsellor);
+        // Radio 0.273.0 (MA19): a city's counsellor is better, a village's worse.
+        int skill = Mathf.Clamp(SocialOf(counsellor) + TownPost.SizeLevels(from), 0, SkillRecord.MaxLevel);
         float quality = TherapyRule.Quality(skill, pair?.trust ?? 0f);
         message.words = CareLetters.Write(new CareFacts(patient.LabelShort, counsellor.LabelShort, from.Label, written, pair?.Stage ?? 0, pair is { exchanges: > 0 }, skill, forBadDay));
         PhobosTape? tape = form == TherapyForm.Letter ? null : Tape(counsellor, patient, home, message.words, form == TherapyForm.Video, quality);

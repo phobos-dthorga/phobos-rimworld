@@ -94,17 +94,27 @@ public static class TownNews
     /// <summary>Land at this grade or below is short of food, and at this grade or above has food to spare (Radio 0.269.0, MA20) [A]: the lowest and highest grades.</summary>
     const int PoorGrade = 0, RichGrade = 4;
 
-    /// <summary>What the land gives them (MA20): poor land is short of food, and says so, which a reply can answer; rich land has food to spare.</summary>
+    /// <summary>
+    /// What the land gives them (MA20): poor land is short of food, and says so, which a reply can answer; rich land has food to spare. Since Radio 0.273.0 the year counts too: after
+    /// a hard one (<see cref="TownPast.HardYear"/>) land a grade better is short as well, and rich land with a good one behind it says so.
+    /// </summary>
     static void Land(Settlement town, List<string> lines, ref string facts)
     {
         if (LandQuality.Of(town.Tile) is not double score) return;
         int grade = LandQualityRule.Grade(score);
-        if (grade <= PoorGrade)
+        bool hard = TownPast.HardYear(town);
+        if (grade <= PoorGrade || hard && grade <= PoorGrade + 1)
         {
-            lines.Add("PhobosRadioAsk_NewsLandPoor".Translate().Resolve());
+            lines.Add((grade <= PoorGrade && !hard ? "PhobosRadioAsk_NewsLandPoor" : "PhobosRadioAsk_NewsLandHardYear").Translate().Resolve());
             facts = MailFactsRule.Set(facts, FactShort, MailFactsRule.Get(facts, FactShort).Prepend(ThingDefOf.Pemmican.defName).Distinct().ToList());
+            if (hard && Seen.Wants("radio.town-year", null, "hard")) Seen.Note("radio.town-year", null, town.LabelCap + ", grade " + grade, "hard");
         }
-        else if (grade >= RichGrade) lines.Add("PhobosRadioAsk_NewsLandRich".Translate().Resolve());
+        else if (grade >= RichGrade)
+        {
+            bool good = !hard && TownPast.GoodYear(town);
+            lines.Add((good ? "PhobosRadioAsk_NewsLandGoodYear" : "PhobosRadioAsk_NewsLandRich").Translate().Resolve());
+            if (good && Seen.Wants("radio.town-year", null, "good")) Seen.Note("radio.town-year", null, town.LabelCap, "good");
+        }
     }
 
     static void Neighbours(Settlement town, List<string> lines, ref string facts)

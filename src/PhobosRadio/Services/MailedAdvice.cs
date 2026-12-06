@@ -112,7 +112,9 @@ public static class MailedAdvice
     // ---- The answer ----
 
     /// <summary>The skill of whoever would read it at a town; nought where they have no doctor who would.</summary>
-    internal static int LevelAt(Settlement town) => town.Faction is { } faction && FactionDoctors.On ? FactionDoctors.Counted(faction, FactionDoctors.LevelOf(faction), SkillDefOf.Medicine) : 0;
+    /// <remarks>Radio 0.273.0 (MA19): a city's doctor is better, a village's worse, by <see cref="TownPost.SizeLevels"/>.</remarks>
+    internal static int LevelAt(Settlement town) => town.Faction is { } faction && FactionDoctors.On && FactionDoctors.Counted(faction, FactionDoctors.LevelOf(faction), SkillDefOf.Medicine) is > 0 and var level
+        ? System.Math.Clamp(level + TownPost.SizeLevels(town), 1, SkillRecord.MaxLevel) : 0;
 
     /// <summary>The best doctor at another home, or null.</summary>
     internal static Pawn? DoctorAt(Map home) => home.mapPawns.FreeColonistsSpawned.Where(static pawn => RoadPost.Able(pawn) && pawn.skills?.GetSkill(SkillDefOf.Medicine) is { TotallyDisabled: false })

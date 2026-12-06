@@ -194,4 +194,8 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioReply_MakeDoResult>{WHO}, in {SKILL}, from {ADVISER}</PhobosRadioReply_MakeDoResult>
   <PhobosRadioTownPromise_Subject>From {TOWN}, in return</PhobosRadioTownPromise_Subject>
   <PhobosRadioTownPromise_Words>The {GOT} came, as you said it would. We do not forget a promise kept. You will have {WHAT} from us within {DAYS} days, by drop pod.</PhobosRadioTownPromise_Words>
+  <!-- Radio 0.273.0: Send a set, and a town's hard or good year. -->
+  <PhobosRadioReply_SendSetSays>Promises {TOWN} a {SET} within {DAYS} days, to put back what is silent. Send it by caravan, drop pod or gift; they put it up as soon as it comes.</PhobosRadioReply_SendSetSays>
+  <PhobosRadioAsk_NewsLandHardYear>It has been a hard year, and we are short of food.</PhobosRadioAsk_NewsLandHardYear>
+  <PhobosRadioAsk_NewsLandGoodYear>It has been a good year, and the land is kind to us: we have food to spare.</PhobosRadioAsk_NewsLandGoodYear>
 </LanguageData>

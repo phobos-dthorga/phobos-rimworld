@@ -194,6 +194,11 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2035": {"parts": {
+      "Send a set": [{"key": "radio.town-reply", "variant": "set"}],
+      "It has been a hard year": [{"key": "radio.town-year", "variant": "hard"}],
+      "It has been a good year": [{"key": "radio.town-year", "variant": "good"}]
+    }},
     "2034": {"parts": {
       "promises 100 silver within 10 days": [{"key": "radio.town-promise", "variant": "made"}],
       "a drop pod of 100 silver lands": [{"key": "radio.town-promise", "variant": "kept"}],

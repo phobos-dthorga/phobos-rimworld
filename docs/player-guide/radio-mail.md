@@ -109,9 +109,9 @@
 
 **A town that has had your mail writes when something really happens to it**: a storm that took its mast, a set it bought, new owners. What it writes is what its card and the map show.
 
-- **When something there broke and is still silent, two more replies appear**: **Talk them through the repair** (your best builder whose station reaches them, an hour on the radio; it is back within the day) and **Send silver toward it** (100 silver from your stores; to the repair first, then to what they save for).
-- **A town's size shapes its post.** A city answers sooner (about six tenths of the time), a village later (about one and a half times). A gift counts twice in a village and half in a city.
-- **The land shows in its news.** A town on the poorest land is short of food, which **Send (thing)** can answer with pemmican; one on the richest has food to spare.
+- **When something there broke and is still silent, three more replies appear**: **Talk them through the repair** (your best builder whose station reaches them, an hour on the radio; it is back within the day), **Send silver toward it** (100 silver from your stores; to the repair first, then to what they save for) and **Send a set** (a promise of a set of the kind that broke within 15 days; send it by caravan, drop pod or gift, and they put it up as soon as it comes).
+- **A town's size shapes its post.** A city answers sooner (about six tenths of the time), a village later (about one and a half times). A gift counts twice in a village and half in a city. **Its doctors and counsellors are better in a city** (three levels), a little better in a large town (one) and a little worse in a village (one), in the advice and answers they send.
+- **The land shows in its news.** A town on the poorest land is short of food, which **Send (thing)** can answer with pemmican; one on the richest has food to spare. **The year shows too**: after a hard year (a storm, a raid, a fire or a strike this year or last, as its card's past shows) a town on poor land a grade up is short of food as well, and a town on rich land after a good trading year says so.
 
 **The map across the top** shows your homes, the towns mail reaches, and what is under way. **Click a town to write to it.**
 

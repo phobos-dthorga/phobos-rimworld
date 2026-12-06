@@ -47,6 +47,15 @@ public static class TownPost
         _ => 1f,
     } : 1f;
 
+    /// <summary>How many levels a town's doctor and counsellor gain or lose by its size (Radio 0.273.0, MA19) [A]: a city has the best of them, a village whoever it has.</summary>
+    public static int SizeLevels(MapParent far) => far is Settlement town && TownKinds.Of(town) is { } kind ? kind.Size switch
+    {
+        TownSize.Village => -1,
+        TownSize.LargeTown => 1,
+        TownSize.City => 3,
+        _ => 0,
+    } : 0;
+
     /// <summary>How much a gift counts for in a town by its size (MA19) [A]: twice in a village, half in a city, the same gift being a larger share of a small town's savings.</summary>
     public static float GiftShare(Settlement town) => TownKinds.Of(town)?.Size switch
     {

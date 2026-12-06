@@ -62,6 +62,20 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.273.0] - 2026-12-07 - Draft
+
+### Added
+
+- **Send a set answers a town whose radio broke**: it promises a set of the kind that broke within 15 days, kept when one comes to
+  the town by caravan, drop pod or gift, which puts it up at once.
+
+### Changed
+
+- **A city's doctors and counsellors are better, a village's worse**: three levels better in a city, one in a large town, one worse
+  in a village, in the advice and the counsellor's answers they send.
+- **A town's news reads its year**: after a hard one (a storm, a raid, a fire or a strike in its past this year or last), land a
+  grade better than the poorest is short of food too; rich land after a good trading year says so.
+
 ## [0.272.0] - 2026-12-07 - Draft
 
 ### Added
