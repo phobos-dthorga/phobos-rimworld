@@ -91,7 +91,9 @@
              engine running in a river's moving water can draw water into its intake: water does not compress, so it can bend a connecting
              rod (hydrostatic lock; PropertyCasualty360's technical notebook, secondary). A breakdown every 2 hours on average while it
              lasts, taking 30 % of the engine's health (authored): a short crossing is a small gamble, driving up a river is asking for it.
-             Heavier vehicles ford the game's shallow rivers unaided. -->
+             Heavier vehicles ford the game's shallow rivers unaided. Since Framework 0.493.0 (FDP12) the river's depth is weighed against
+             the intake's height (WadingRule), which gives the same answers in the game's own rivers and reaches heavier vehicles in a mod's
+             deeper ones. -->
         <name>fording</name>
         <description>Whether the engine is breathing close to river water. A light vehicle without a snorkel can draw water into its engine.</description>
         <label>fording</label>

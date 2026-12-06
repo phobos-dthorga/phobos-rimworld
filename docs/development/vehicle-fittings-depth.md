@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 waits for the owner's card (`snorkel-wading-depth`; the agent leans to setting it aside). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is built as a switch between friends only and answering everyone (the owner's card of 6 Dec 2026; Framework 0.492.0, Radio Framework 0.245.0, test row 1973). Nothing in FDP is left unbuilt or unasked; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 is built (Framework 0.488.0, test row 1966), FDP10 (Framework 0.489.0, test row 1967) and FDP11 (Framework 0.490.0, Vehicles 0.141.1, test row 1968). FDP12 is built as a depth model on the owner's card (Framework 0.493.0, test row 1974). FDP13 is built (Framework 0.491.0, test row 1969). FDP14 is built as a switch between friends only and answering everyone (the owner's card of 6 Dec 2026; Framework 0.492.0, Radio Framework 0.245.0, test row 1973). Nothing in FDP is left unbuilt or unasked; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -163,7 +163,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | **Built**, Framework 0.488.0, row 1966 |
 | FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | **Built**, Framework 0.489.0, row 1967 |
 | FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | **Built**, Framework 0.490.0, row 1968 |
-| FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | **Waits for a card** (`snorkel-wading-depth`): see "FDP12 waits" |
+| FDP12 | **Wading depth for the snorkel**: water depth against the air intake's height | The fording rule | **Built** (Framework 0.493.0): see "FDP12 as built" |
 | FDP13 | **Extra fuel weighs what it holds** | The fuel model | **Built**, Framework 0.491.0, row 1969 |
 | FDP14 | **A transponder you can switch off**: an unknown contact to every radar, ours and theirs | The radar's friend-or-foe rule (RD9) | [Radar on the move](radar-on-the-move.md). **Built as friends only or answering everyone** (Framework 0.492.0, Radio 0.245.0): see "FDP14 as built" |
 
@@ -344,9 +344,28 @@ D'thorga Framework 0.490.0 and D'thorga Vehicles 0.141.1 (the node's words); tes
   without run-flats.
 - **Cost**: one node lookup when the drivetrain samples a moving vehicle with a flat; nothing with none.
 
-## FDP12 waits (slice 32, 6 Dec 2026)
+## FDP12 as built (slice 32, 6 Dec 2026)
 
-Not built: the agent recommends setting it aside, asked as the card `snorkel-wading-depth` in `config/decisions.json`.
+D'thorga Framework 0.493.0; test row 1974. **Not yet tested in game.** No setting.
+
+**The owner's card (6 Dec 2026): "Build the depth model anyway"**, against the agent's lean to set it aside: depth from each water terrain
+against an intake height that grows with weight, ready for a mod with deeper fordable water, with no change in today's game.
+
+- **The rule** (`WadingRule`, five tests): depth from a water terrain's path cost, so other mods' waters count: the game's shallow water
+  (30) about 0.5 m and its chest-deep water (42) about 1.2 m [authored], straight between and on past them. Intake height from weight: a
+  vehicle under 2,000 kg breathes at 0.45 m; from 2,000 kg at 1.25 m, growing with the cube root of its weight (16 t: 2.5 m) [authored].
+- **No change in today's game**, as the card said: in the game's two rivers a light vehicle still draws water and a heavier one fords
+  unaided. A mod's river of path cost 50 (about 1.7 m) would reach a 2.5 t truck but not a 10 t one. Still water is not counted, as before.
+- **Where the figures bend to keep today's answers** [A]: real vehicles breathe lower than 1.25 m at 2 t (a HMMWV fords 0.76 m unaided,
+  TM 9-2320-280-10), and a 1.2 m river would flood them; the old weight class let them ford it. Calibrating to real vehicles would change
+  today's game, so it is a new card for the owner (`wading-intake-heights`). The snorkel is still offered below 2,000 kg only and still
+  closes the intake off entirely; a mod with deeper water would also want it offered to heavier vehicles, which the same card asks.
+- **Seen in play**: `vehicles.ford-depth`, the depth over the intake where water reaches it.
+- **Cost**: one sum where the fording input already looked at the terrain; nothing new runs.
+
+### What the card replaced
+
+Before the owner's answer the agent recommended setting it aside, and asked the card `snorkel-wading-depth`:
 
 - **What was found** [observed in our Defs and code]: our trucks keep out of all water (`DisallowTerrainWithTag="Water"` in their
   Defs); the game's fordable waters are the shallow river and the chest-deep one; and the fording rule (`Input_Fording`) already says

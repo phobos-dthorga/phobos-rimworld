@@ -77,6 +77,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.493.0] - 2026-12-06 - Draft
+
+The snorkel's wading depth. Not yet tested in game (row 1974). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP12).
+
+### Changed
+
+- **A river's depth is weighed against a vehicle's air intake** (FDP12, slice 32 of the 6 Dec 2026 round; the owner's card "Build the depth model anyway"): the water's depth comes from how hard its ground is to wade, so other mods' rivers count, and the intake's height from the vehicle's weight. In the game's own rivers nothing changes: a light vehicle without a snorkel still draws water, and a heavier one fords unaided. A mod's deeper river can reach heavier vehicles too.
+
+### For modders
+
+- **WadingRule**, with tests; Input_Fording reads it, and its lowIntakeBelowKg still sets where the heavier class starts.
+
 ## [0.492.0] - 2026-12-06 - Draft
 
 The transponder's switch. Not yet tested in game (row 1973). No setting is new: a switch on each aircraft. The design is docs/development/vehicle-fittings-depth.md (FDP14).

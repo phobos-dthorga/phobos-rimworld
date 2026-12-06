@@ -361,8 +361,8 @@
       "code": "src/PhobosRadio.Vehicles/"
     },
     "PhobosFitting_Snorkel": {
-      "depth": "flat",
-      "note": "a light vehicle stops in a river without it; no wading depth (FDP12)",
+      "depth": "partial",
+      "note": "closes the intake off; the river's depth is weighed against the intake's height by weight (FDP12, slice 32), and the snorkel's own height is not modelled",
       "code": "src/PhobosFramework.Vehicles/Schema/Inputs.cs"
     },
     "PhobosFitting_SolarPanel": {

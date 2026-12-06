@@ -403,11 +403,13 @@ public class Input_Driver : VehicleSystemInput
 }
 
 /// <summary>
-/// 1 while a land vehicle with a low air intake has its engine running in a river's moving water (cross-links round three, G7; Framework
-/// 0.113.0; owner, 13 Nov 2026: river fording with a snorkel fitting), else 0. The fording class is by weight: a vehicle lighter than
-/// <c>lowIntakeBelowKg</c> (authored 2,000 kg: cars, light utility vehicles, buggies) breathes low enough to draw water; heavier ones ford
-/// the game's shallow rivers unaided, as a HMMWV fords 76 cm without a kit (TM 9-2320-280-10). The system's <c>intakeExposure</c>
-/// parameter multiplies it, so the snorkel fitting (×0) closes it off.
+/// 1 while a land vehicle has its engine running in a river's moving water deep enough to reach its air intake (cross-links round three,
+/// G7; Framework 0.113.0; owner, 13 Nov 2026: river fording with a snorkel fitting), else 0. Since Framework 0.493.0 (slice 32 of the 6 Dec
+/// 2026 round, FDP12) the water's depth, from its terrain's path cost, is weighed against the intake's height, from the vehicle's weight
+/// (<see cref="Phobos.Framework.Vehicles.Rules.WadingRule"/>): in the game's own rivers that gives the answers the weight class gave before
+/// (a vehicle lighter than <c>lowIntakeBelowKg</c> draws water, heavier ones ford unaided), and a mod's deeper river reaches heavier ones
+/// too. The system's <c>intakeExposure</c> parameter multiplies it, so the snorkel fitting (×0) closes it off. Still water is not counted,
+/// as before.
 /// </summary>
 public class Input_Fording : VehicleSystemInput
 {
@@ -417,9 +419,14 @@ public class Input_Fording : VehicleSystemInput
     {
         Vehicles.VehiclePawn vehicle = context.Vehicle;
         if (!vehicle.Spawned || !context.Comp.EngineRunning || vehicle.VehicleDef.type != VehicleType.Land) return 0f;
-        if (context.Comp.Repairs.Kilograms >= lowIntakeBelowKg) return 0f;
         TerrainDef? terrain = vehicle.Map.terrainGrid.TerrainAt(vehicle.Position);
-        return terrain != null && terrain.IsRiver ? context.Parameter("intakeExposure") : 0f;
+        if (terrain == null || !terrain.IsRiver) return 0f;
+        double depth = Phobos.Framework.Vehicles.Rules.WadingRule.DepthMetres(terrain.pathCost);
+        double intake = Phobos.Framework.Vehicles.Rules.WadingRule.IntakeMetres(context.Comp.Repairs.Kilograms, lowIntakeBelowKg);
+        if (!Phobos.Framework.Vehicles.Rules.WadingRule.Reaches(depth, intake)) return 0f;
+        if (Seen.Wants("vehicles.ford-depth", vehicle))
+            Seen.Note("vehicles.ford-depth", vehicle, terrain.defName + ": " + depth.ToString("0.00") + " m over an intake at " + intake.ToString("0.00") + " m");
+        return context.Parameter("intakeExposure");
     }
 }
 

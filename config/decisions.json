@@ -70,28 +70,23 @@
             "asked": "2026-12-06"
         },
         {
-            "id": "snorkel-wading-depth",
-            "question": "Build the snorkel's wading depth (slice 32, FDP12), or set it aside?",
-            "context": "FDP12 would weigh the water's depth against the air intake's height. Reading the game and our vehicles showed it would change nothing a player sees: our trucks keep out of all water (Vehicle Framework's terrain rule), the game's fordable waters are a shallow river and a chest-deep one, and the existing rule already says what matters: a vehicle under 2,000 kg breathes low enough to draw river water, heavier ones ford unaided, and the snorkel closes the intake off. Another author's light vehicle in a river is the only case, and it is already handled.",
+            "id": "wading-intake-heights",
+            "question": "The wading depth model keeps today's answers. Should a vehicle's air intake height follow real vehicles instead?",
+            "context": "Slice 32 (FDP12, Framework 0.493.0) weighs a river's depth (from its path cost: the game's shallow river about 0.5 m, its chest-deep one about 1.2 m) against the intake's height (from the vehicle's weight). To keep your card's 'no change in today's game', a vehicle of 2,000 kg or more breathes at 1.25 m, so it fords the chest-deep river unaided as it did before. Real vehicles breathe lower: a HMMWV fords 0.76 m without a kit. The snorkel is still offered below 2,000 kg only.",
             "options": [
                 {
-                    "id": "set-aside",
-                    "label": "Set it aside",
-                    "detail": "The record says why; the snorkel stays as it is (a light vehicle stops drawing river water)"
+                    "id": "keep-today",
+                    "label": "Keep today's answers, as built",
+                    "detail": "Light vehicles draw water in either river; heavier ones ford both unaided. Only a mod's deeper river reaches heavier vehicles"
                 },
                 {
-                    "id": "bow-wave",
-                    "label": "Build a bow wave instead",
-                    "detail": "Speed through water raises the water at the intake: a light vehicle that crosses a river slowly is safe without a snorkel, fast it gambles. Players cannot set a vehicle's speed, so it would read as chance"
-                },
-                {
-                    "id": "depth-model",
-                    "label": "Build the depth model anyway",
-                    "detail": "Depth from each water terrain (by its path cost, so other mods' waters count) against an intake height that grows with weight; ready for a mod that adds deeper fordable water, with no change in today's game"
+                    "id": "real-heights",
+                    "label": "Follow real vehicles",
+                    "detail": "Intakes from about 0.5 m on a car to about 1 m on a 2-5 t utility truck and 1.5 m on a heavy truck: mid-weight vehicles draw water in the chest-deep river, and the snorkel is offered to them too (it raises the intake above the roof). Changes today's game for other mods' vehicles; ours keep out of water"
                 }
             ],
-            "lean": "set-aside",
-            "why": "Nothing a player sees would change, so the work buys nothing now; the depth model is small to build later if a mod adds deeper fordable water",
+            "lean": "keep-today",
+            "why": "Your card chose the model for a mod with deeper water, with no change today; our own trucks never enter water, so real heights would change only other authors' vehicles",
             "from": "docs/development/vehicle-fittings-depth.md",
             "asked": "2026-12-06"
         }
