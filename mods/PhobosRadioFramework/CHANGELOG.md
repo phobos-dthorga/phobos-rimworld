@@ -62,6 +62,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.247.0] - 2026-12-06 - Draft
+
+Jammers we build, and the jamming console, with the owner's picks of their pictures. Not yet tested in game (row 1977). One setting is new, **Allies resent our jamming** (on). Needs D'thorga Framework 0.496.0. The design is docs/development/radio-jammers.md (JAM1, JAM2, JAM12).
+
+### Added
+
+- **Barrage jammers** (JAM1, slice 14 of the 6 Dec 2026 round), heavy-duty and light: a building that floods every band people talk on with noise, 2,000 W or 400 W spread over about 227.5 MHz. Every radio in reach is drowned, the colony's own included.
+- **Band jammers** (JAM2), heavy-duty and light (1,000 W or 150 W): they put all their noise into up to three whole bands of your choice, so each band gets far more; the light one on the 2 m band alone is denser there than the heavy barrage is anywhere. They start on the 2 m band.
+- **Every jammer starts on standby, heats while it sends, and rests to cool** when hot, with a message, then starts again by itself. The light models run longer before they rest.
+- **The jamming console** (JAM12): a desk that opens a window with the whole spectrum on one strip (every band a panel, your stations as green peaks, each jammer's noise as a red bar as bright as its power to the hertz, the noise floor rising under it), a waterfall of the band you pick, every jammer on the map switched to send or standby and given its bands, and who is drowned: your own stations, with how much noisier each band is, and allied towns. It works fully from the keyboard.
+- **Allies resent our jamming** (a new setting, on): a friendly or neutral town whose radios a jammer of yours drowns (about the horizon for its nearby radios, much further for shortwave) is warned of after 6 hours, and its faction loses a point of goodwill every 6 hours after that while it goes on, never below zero.
+
+### For modders
+
+- CompProperties_Jammer and CompJammer (a jammer building on D'thorga Framework's one list of emitters), CompJammerConsole, the Jammers service, GameComponent_PhobosJammedAllies, and five new figures in the radio rules (jammerAllies...).
+
 ## [0.246.0] - 2026-12-06 - Draft
 
 What the early-warning dome and the ground surveillance mast see. Not yet tested in game (row 1975). No setting is new. The design is docs/development/radar-on-the-move.md (RMV3, RMV4).

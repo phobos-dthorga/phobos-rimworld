@@ -202,6 +202,35 @@ Your own things, places you have a map on and quest sites always show.
 | The Busbar generator set's **jammer mast** | Its **Jammer** button ([the generator set](generator-set.md)) | Every band |
 | A **radio jamming pod** on an aircraft, in place of the self-protection pod | Its own switch, **off** at first. Only in the air | VHF and UHF, never HF |
 | The **EA-6B Prowler** (with D'thorga Patches) | Its **Jams** button. On radios alone, its turret, shield and power jamming stops; the **ICAP III** suite keeps radar at full strength beside radios | 2 m, the air band, 70 cm |
+| A **barrage jammer** or a **band jammer**, buildings of your own (below) | Its **Send noise** button, or the jamming console. **On standby at first** | A barrage: every band. A band jammer: up to three bands you pick |
+
+### Jammers you build
+
+**Four buildings, in the Radio tab**: a barrage jammer and a band jammer, each heavy-duty or light, and a **jamming console** to set them.
+
+<!-- generated: table jammers -->
+<!-- Filled from the files by `python scripts/doc-tables.py --write`: the Power column, the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
+| Building | Sends | Covers | Power | Research |
+| --- | --- | --- | --- | --- |
+| **Heavy barrage jammer** | 2,000 W | every band | 5,000 W | Microelectronics, High-power amplifiers |
+| **Light barrage jammer** | 400 W | every band | 1,000 W | Microelectronics |
+| **Heavy band jammer** | 1,000 W | up to three bands you pick | 2,600 W | Software radio, High-power amplifiers |
+| **Light band jammer** | 150 W | up to three bands you pick | 400 W | Software radio |
+| **Jamming console** | nothing | sets every jammer on its map | 150 W | Microelectronics |
+<!-- end generated -->
+
+- **Fewer bands, denser noise.** A barrage spreads its watts over every band, so it is thin in each. A light band jammer on the 2 m band
+  alone drowns radios there further than a heavy barrage does.
+- **Your own radios are drowned too** in what a jammer covers. Leave the band you talk on alone, or move your talk to another.
+- **Each starts on standby.** Press **Send noise** on it, or Enter at the console. On standby it is silent and draws a tenth of its power.
+- **It heats while it sends.** At its limit it stops to cool, with a message, and starts again by itself. The light models last longer.
+- **The console**: press **Open console** on the desk. It shows every band as a panel (your stations as green peaks, each jammer as a red bar
+  as bright as its noise, amber for allied towns drowned), a **waterfall** of the band you pick, your jammers, and **who is drowned**.
+  **Keys**: left and right pick a band, up and down a jammer, **Space** jams or frees the band, **Enter** sends or stands by.
+- **Allies take offence.** A friendly or neutral town whose radios you drown (its nearby radios within about a tile, its shortwave much
+  further) is warned of after 6 hours; then its faction thinks less of you, a point every 6 hours, never below zero.
+
+Setting: **Allies resent our jamming**, on.
 
 - **What fails, in order**: a remote vehicle's picture (its guns fall silent), speech, then its control link. **Morse lasts longest.** A turret joined **by coax** is untouched.
 - **What still gets through**: a radio close to its station, or nearer it than the jammer is, and a strong one.

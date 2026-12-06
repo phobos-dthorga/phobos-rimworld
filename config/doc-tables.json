@@ -650,6 +650,29 @@
       }
     },
     {
+      "doc": "docs/player-guide/radar.md",
+      "kind": "fact-cells",
+      "name": "jammers",
+      "options": {
+        "game": "rimworld",
+        "find": "Building | Sends | Covers",
+        "types": [
+          "ThingDef"
+        ],
+        "columns": {
+          "Power": "power",
+          "Research": "research"
+        },
+        "rows": {
+          "Heavy barrage jammer": "PhobosRadio_BarrageJammer",
+          "Light barrage jammer": "PhobosRadio_BarrageJammerLight",
+          "Heavy band jammer": "PhobosRadio_BandJammer",
+          "Light band jammer": "PhobosRadio_BandJammerLight",
+          "Jamming console": "PhobosRadio_JammerConsole"
+        }
+      }
+    },
+    {
       "doc": "docs/player-guide/care-and-tapes.md",
       "kind": "fact-cells",
       "name": "tape-shelf",

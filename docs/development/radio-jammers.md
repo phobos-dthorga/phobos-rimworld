@@ -1,11 +1,6 @@
 # Radio jammers we build: from barrage to a chosen slice of a band (6 Dec 2026)
 
-**Status (6 Dec 2026):** research and record only: nothing here is built. Each slice waits for the owner's word, and leans on the
-one emitter model in [three frameworks to gather](frameworks-to-gather-2026-12-06.md) (built: slices 8 and 9). **Slice 14 (JAM1, JAM2,
-JAM12) waits for its paid art**: the jammers and the console stand in the game world, so their pictures are paid, and nothing of ours
-ships with stand-in art (the owner's rules). The night's go (6 Dec 2026) said to build it only if this record allowed that without
-art; it does not, so **the art list and its cost are below, with a decision card**, and the round moved on to slice 15. Slices 18 and
-20 need slice 14, so they wait with it.
+**Status (6 Dec 2026):** **slice 14 is built** (JAM1, JAM2, JAM12's first form and the allies' setting; Radio 0.247.0, Framework 0.496.0, test row 1977, not yet tested in game; see [slice 14 as built](#slice-14-as-built-6-dec-2026)), with the owner's picks of its pictures. JAM3 to JAM11 are not built: each waits for the owner's word, in the order at the end.
 
 The owner, 6 Dec 2026 [O]: **"So... pirate stations. What if we not only made our own jammers, but we made more higher-tech ones,
 possibly upraded ones at that, which could selectively jam particular frequencies? And we could make the UIs strikingly visual too, so
@@ -142,6 +137,53 @@ button icons (open the console, pick bands) are not paid: they go to a local nig
 pilot, one try first, looked at at native size, then its second; the band jammer and the console's south facing two tries each. **Six
 tries, US$0.29**, against US$1.50. Each is offered on the Picks page; the console's east and north facings are made from its pick, by a
 reference edit of it, when slice 14 is built. Not yet picked.
+
+## Slice 14 as built (6 Dec 2026)
+
+Radio 0.247.0 and Framework 0.496.0; test row 1977. Everything below is as built, untested in game. Every figure is authored [A].
+
+- **Four jammers, not two** (the owner's comment on the picks: "the one selected is the heavy-duty model and the other is a lighter, less
+  powerful, one"). Each picture's try 1 is the heavy-duty model, try 2 the light one (`Jammers.xml`):
+
+  | Jammer | Sends | Covers | Draws while sending | Hot after | Research |
+  | --- | --- | --- | --- | --- | --- |
+  | Heavy barrage | 2,000 W | every band (about 227.5 MHz) | 5 kW | 8 h | Microelectronics basics, high-power amplifiers |
+  | Light barrage | 400 W (the Busbar mast's) | every band | 1 kW | 16 h | Microelectronics basics |
+  | Heavy band | 1,000 W | up to 3 whole bands | 2.6 kW | 10 h | Software radio, high-power amplifiers |
+  | Light band | 150 W (the aircraft pod's) | up to 3 whole bands | 400 W | 20 h | Software radio |
+
+  Three bands because each picture has three aerials. The band jammers start on the 2 m band, where pirate stations are heard today (JAM9).
+  The record's research line said the barrage's is the Busbar mast's; the heavy models add high-power amplifiers, and the band jammers
+  take software radio for their filter banks [A].
+- **How they reach the radio**: `CompJammer` keeps its state; `Jammers` (Radio, `Services/Jammers.cs`) keeps the list as they are built and
+  taken down, and registers one source on D'thorga Framework's emitter list, so the noise snapshot hears them as it hears every jammer (GAT5,
+  GAT7). A band jammer's frequencies are one narrow range at each picked band's centre, kept per set of bands, so the radio's cache of the
+  bands a list covers (`RadioJamming.BandsIn`, by list) holds. Map jammers drown radios on their own map only, as the vehicles' do.
+- **Heat and duty** (from JAM12's gauge and JAM11's cooling): heat rises while it sends and falls otherwise; at its limit it rests until 30%,
+  with a message. On standby or resting it draws a tenth of its power. **Every jammer starts on standby**, as the carried radars do (the
+  owner's card of 6 Dec 2026 for radars, carried over [A]).
+- **The console** (`Window_JammerConsole`, a kit panel): the spectrum strip (`KitSpectrum`), every band a panel from 160 m to military UHF,
+  sorted by frequency; the colony's stations as green peaks (bright while they send), allied towns drowned as amber peaks, each jammer as a
+  red bar as bright as its power per hertz (on a scale from -60 to -30 dBW a hertz, for the picture only), dim for one on standby; the floor
+  line rising with the jamming at the console. Under it a waterfall (`KitWaterfall`) of the picked band, four rows a second while the game
+  runs, our stations' streaks only while they send. Then the jammers (send or standby, the picked band jammed or freed, refusals with their
+  reasons) and **who is drowned**: each of our stations' bands that a jammer makes 1 dB or more noisier, with a meter and "drowned" past
+  the radio's 6 dB (`jammingRaisesFloorDb`), and the allied towns. **Keys**: left and right, up and down, Space, Enter. A net's place
+  across its panel is fixed from its number until JAM8 gives nets places; it is a picture, not a frequency. The console holds the map
+  still while open, as the telescope does, since its arrow keys are its own (a named exception to the kit's window flags).
+- **One console serves every jammer on its map** [A], for the cables a real one would run. It needs power to open.
+- **Allies resent our jamming** (`GameComponent_PhobosJammedAllies`, the setting on): once an hour, a friendly or neutral town that talks on a
+  band one of our sending jammers covers, within 1.5 tiles for its nearby radios or 8 for its HF (by the sky), is drowned; after 6 hours its
+  faction is warned of, then loses a point of goodwill every 6 hours, never below 0, and the count runs down an hour at a time once it
+  stops (all in the radio rules, authored). **A simplification, labelled**: reach in tiles stands for the horizon and the sky, not a sum.
+- **Not built in this slice**: the jammer being found by other factions (its own setting, with direction finding); the bearing rose (JAM6);
+  the protected gaps (JAM5). **The pictures**: the console's east and north facings are its south pick turned by script (a plan view from
+  straight above turns whole), as the paid-image rules' step 8 says, so nothing more was paid; a reference edit is for the owner's eye, if
+  the light looks wrong turned. **The radio's own waterfall tab** still draws its own picture: moving it onto `KitWaterfall` is owed, when
+  that file is next touched (GAT11).
+- **Cost**: as the record's "Cost" above. The list is kept, never searched for; the allies' check runs hourly and does nothing while no
+  jammer of ours sends; the console costs nothing shut. **A `python scripts/perf.py` recording with several jammers on is owed** (ask the
+  owner first).
 
 ## An order of slices [A]
 

@@ -12,6 +12,12 @@
   <PhobosKit_PieceMeters>A segment meter, a thin bar, toggles and a switch</PhobosKit_PieceMeters>
   <PhobosKit_PieceIcons>The mark shown where a picture is missing</PhobosKit_PieceIcons>
   <PhobosKit_PieceTimeStrip>A time strip: spans, gaps and now</PhobosKit_PieceTimeStrip>
+  <PhobosKit_PieceSpectrum>A spectrum strip: panels with peaks, a floor line and bars laid over them</PhobosKit_PieceSpectrum>
+  <PhobosKit_PieceWaterfall>A waterfall: across is frequency, down is time, brightness is strength</PhobosKit_PieceWaterfall>
+  <PhobosKit_SampleBandA>Low</PhobosKit_SampleBandA>
+  <PhobosKit_SampleBandB>Middle</PhobosKit_SampleBandB>
+  <PhobosKit_SampleBandC>High</PhobosKit_SampleBandC>
+  <PhobosKit_SampleBandD>Top</PhobosKit_SampleBandD>
   <PhobosKit_ColourQuiet>Quiet</PhobosKit_ColourQuiet>
   <PhobosKit_ColourDim>Dim</PhobosKit_ColourDim>
   <PhobosKit_ColourGood>Good</PhobosKit_ColourGood>

@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Jammers we build (slice 14 of the 6 Dec 2026 round; JAM1, JAM2 and JAM12 in docs/development/radio-jammers.md; Radio 0.247.0): a barrage
+    jammer that covers every band people talk on, a band jammer that picks up to three whole bands, each in a heavy-duty and a lighter, less
+    powerful model (the owner's comment on the picks of 6 Dec 2026: "the one selected is the heavy-duty model and the other is a lighter, less
+    powerful, one"), and the console that sets them. Their pictures are the owner's picks (paid, the card "Buy them, up to US$1.50"); each
+    texture's record says how it was made.
+
+    Every figure is authored [A], sized against the vehicles' jammers (the Busbar's mast: 400 W across every band; the aircraft pod: 150 W over
+    30 to 512 MHz). Jamming is noise, spread over the bands a jammer covers: the barrage spreads its watts over about 227.5 MHz, so the light
+    band jammer's 150 W in the 2 m band alone (4 MHz) is denser than the heavy barrage's 2,000 W everywhere. A jammer drowns the colony's own
+    radios in what it covers (noise is noise). Each starts on standby, heats while it sends, and rests when hot. Not yet tested in game (test row
+    1977).
+  -->
+
+  <ThingDef ParentName="BuildingBase" Name="PhobosRadio_JammerBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <!-- Drawn steeply from above as the game draws trees, like the mast antenna; the concrete pad (the picture's foot, about 85% down it) sits
+           on the two-by-two footprint. Measured from the pictures. -->
+      <drawSize>(3.2,4.8)</drawSize>
+      <drawOffset>(0,0,1.6)</drawOffset>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <fillPercent>0.6</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(2,2)</size>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <building>
+      <uninstallWork>800</uninstallWork>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+  </ThingDef>
+
+  <!-- JAM1, heavy-duty: 2,000 W sent out over every band (about 227.5 MHz), drawing 5 kW while it sends; hot after 8 hours, cool in 4. -->
+  <ThingDef ParentName="PhobosRadio_JammerBase">
+    <defName>PhobosRadio_BarrageJammer</defName>
+    <label>heavy barrage jammer</label>
+    <description>A cabinet of big power amplifiers under a wideband aerial, that floods every radio band people talk on with noise at once, from the longest shortwave to the military's. Spread so wide, its noise is thin in each band, so it drowns radios over a shorter reach than a jammer that covers fewer bands; but it needs no setting up. Every radio in reach is drowned, the colony's own included. It runs hot: after a long spell of sending it must rest to cool. It starts on standby.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Jammers/BarrageJammer</texPath>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <Mass>420</Mass>
+    </statBases>
+    <costList>
+      <Steel>250</Steel>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>12</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>MicroelectronicsBasics</li>
+      <li>PhobosRadio_HighPowerAmplifiers</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <uiOrder>2150</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>5000</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_Jammer">
+        <radiatedWatts>2000</radiatedWatts>
+        <hoursToHot>8</hoursToHot>
+        <hoursToCool>4</hoursToCool>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- JAM1, light: 400 W over every band (the Busbar mast's), drawing 1 kW while it sends; hot after 16 hours, cool in 4. -->
+  <ThingDef ParentName="PhobosRadio_JammerBase">
+    <defName>PhobosRadio_BarrageJammerLight</defName>
+    <label>light barrage jammer</label>
+    <description>A smaller cabinet of amplifiers under a wideband aerial, that floods every radio band people talk on with noise at once. Lighter and less powerful than the heavy model, so it drowns radios over a shorter reach, but it is cheaper, draws far less power and can send for longer before it must rest. Every radio in reach is drowned, the colony's own included. It starts on standby.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Jammers/BarrageJammerLight</texPath>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>4500</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <Mass>180</Mass>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>MicroelectronicsBasics</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <uiOrder>2151</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1000</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_Jammer">
+        <radiatedWatts>400</radiatedWatts>
+        <hoursToHot>16</hoursToHot>
+        <hoursToCool>4</hoursToCool>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- JAM2, heavy-duty: 1,000 W over up to three whole bands, one aerial each, drawing 2.6 kW while it sends; hot after 10 hours, cool in 4.
+       In the 2 m band alone that is about 17.5 dB more noise to the hertz than the barrage spreads. It starts on the 2 m band, where pirate
+       stations are heard today. -->
+  <ThingDef ParentName="PhobosRadio_JammerBase">
+    <defName>PhobosRadio_BandJammer</defName>
+    <label>heavy band jammer</label>
+    <description>A cabinet of filters and band switches with three aerials of different sizes, that puts all its noise into up to three whole bands of your choice, set at a jamming console. The fewer bands it covers, the denser its noise in each and the further it drowns radios there; bands it leaves alone are untouched, so the colony can keep talking on another. It runs hot: after a long spell of sending it must rest to cool. It starts on standby, set to the 2 m band.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Jammers/BandJammer</texPath>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <Mass>380</Mass>
+    </statBases>
+    <costList>
+      <Steel>220</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>14</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PhobosRadio_SoftwareRadio</li>
+      <li>PhobosRadio_HighPowerAmplifiers</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <uiOrder>2152</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>2600</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_Jammer">
+        <radiatedWatts>1000</radiatedWatts>
+        <picksBands>true</picksBands>
+        <mostBands>3</mostBands>
+        <startBands>
+          <li>PhobosRadio_VHF</li>
+        </startBands>
+        <hoursToHot>10</hoursToHot>
+        <hoursToCool>4</hoursToCool>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- JAM2, light: 150 W over up to three whole bands (the aircraft pod's), drawing 400 W while it sends; hot after 20 hours, cool in 4. -->
+  <ThingDef ParentName="PhobosRadio_JammerBase">
+    <defName>PhobosRadio_BandJammerLight</defName>
+    <label>light band jammer</label>
+    <description>A smaller cabinet of filters and band switches with three aerials, that puts its noise into up to three whole bands of your choice, set at a jamming console. Lighter and less powerful than the heavy model, so it drowns radios over a shorter reach, but it is cheaper, draws little power and can send for a long time before it must rest. Covering one band, it is denser there than a heavy barrage jammer is anywhere. It starts on standby, set to the 2 m band.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Jammers/BandJammerLight</texPath>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <Mass>160</Mass>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>7</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PhobosRadio_SoftwareRadio</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <uiOrder>2153</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>400</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_Jammer">
+        <radiatedWatts>150</radiatedWatts>
+        <picksBands>true</picksBands>
+        <mostBands>3</mostBands>
+        <startBands>
+          <li>PhobosRadio_VHF</li>
+        </startBands>
+        <hoursToHot>20</hoursToHot>
+        <hoursToCool>4</hoursToCool>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- JAM12, the console: a desk of two screens, a keyboard and a meter, seen from straight above. One serves every jammer on its map [A], for
+       the cables a real one would run. 150 W [authored]. Its east and north facings are its south picture turned (each record says how). The
+       desk is centred on its footprint, the cables off its back edge falling outside it. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_JammerConsole</defName>
+    <label>jamming console</label>
+    <description>An operator's desk with two screens, a keyboard and a power meter, wired to every jammer on the map. It opens the jamming console: the whole radio spectrum on one strip, a waterfall of the band you pick, every jammer switched to send or to standby and given its bands, and who is drowned, the colony's own stations and our allies' towns alike. It works fully from the keyboard.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Jammers/JammerConsole</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.4,1.6)</drawSize>
+      <drawOffsetSouth>(0,0,0.12)</drawOffsetSouth>
+      <drawOffsetNorth>(0,0,-0.12)</drawOffsetNorth>
+      <drawOffsetEast>(-0.12,0,0)</drawOffsetEast>
+      <drawOffsetWest>(0.12,0,0)</drawOffsetWest>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>true</rotatable>
+    <size>(2,1)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Flammability>0.6</Flammability>
+      <Mass>60</Mass>
+    </statBases>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <building>
+      <uninstallWork>500</uninstallWork>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>MicroelectronicsBasics</li>
+    </researchPrerequisites>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <uiOrder>2154</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>150</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li>
+        <compClass>Phobos.Radio.CompJammerConsole</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Why a faction's goodwill fell: our jamming drowned its town's radios (Allies resent our jamming). -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_JammedTheirRadios</defName>
+    <label>our jamming drowned their radios</label>
+  </HistoryEventDef>
+</Defs>

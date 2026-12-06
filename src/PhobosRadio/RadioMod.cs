@@ -194,6 +194,12 @@ public class RadioSettings : ModSettings
     /// </summary>
     public bool jammingReachesRadios = true;
     /// <summary>
+    /// Whether allied and neutral towns resent our jamming (slice 14 of the 6 Dec 2026 round; docs/development/radio-jammers.md, "Risk and
+    /// settings"): a town whose radios our jammers drown is warned of after some hours, then its faction loses goodwill a point at a time, never
+    /// below the rules' floor. Gradual and warned, so moderate (the record's lean): on by default.
+    /// </summary>
+    public bool alliesResentJamming = true;
+    /// <summary>
     /// How far the radio guesses which machines make noise (Radio 0.115.0; docs/development/radio-machine-noise.md, row MN8; the owner's
     /// card of 30 Nov 2026: everything, strays included). A machine tagged for the radio always counts.
     /// </summary>
@@ -375,6 +381,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref carriedRadarHeard, "carriedRadarHeard", true);
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
+        Scribe_Values.Look(ref alliesResentJamming, "alliesResentJamming", true);
         Scribe_Values.Look(ref machineNoiseDepth, "machineNoiseDepth", Physics.NoiseGuessDepth.Everything);
         Scribe_Values.Look(ref gentlerMachineNoiseOnHf, "gentlerMachineNoiseOnHf", false);
         Scribe_Values.Look(ref ownCallsign, "ownCallsign", "");
@@ -427,6 +434,8 @@ public class RadioMod : SettingsBookMod
         // Radio 0.53.0: the radio's own patches (the raid warning), each switched off by itself if its target is gone.
         HarmonyPatchApplier.ApplyEach(new Harmony(content.PackageId), typeof(RadioMod).Assembly, "[D'thorga Radio Framework]");
         RegisterSetup();
+        // Slice 14 of the 6 Dec 2026 round: the jammer buildings join D'thorga Framework's one list of emitters, which the noise snapshot reads.
+        Phobos.Framework.Emitters.EmitterList.Register(Services.Jammers.OnMap);
     }
 
     /// <summary>Remembers how the Log tab shows the log (Radio 0.93.0): the logbook's columns, or by day; written to the settings file at once.</summary>
@@ -495,6 +504,8 @@ public class RadioMod : SettingsBookMod
             x => Settings.listenersAmbushTraders = x, defaults.listenersAmbushTraders);
         Tick("radio.jammingReachesRadios", "PhobosRadio_SettingJammingReachesRadios", () => Settings.jammingReachesRadios,
             x => Settings.jammingReachesRadios = x, defaults.jammingReachesRadios);
+        Tick("radio.alliesResentJamming", "PhobosRadio_SettingAlliesResentJamming", () => Settings.alliesResentJamming,
+            x => Settings.alliesResentJamming = x, defaults.alliesResentJamming);
         Tick("radio.consoleNeedsReach", "PhobosRadio_SettingConsoleNeedsReach", () => Settings.consoleNeedsReach, x => Settings.consoleNeedsReach = x,
             defaults.consoleNeedsReach);
         Tick("radio.relayMastLosses", "PhobosRadio_SettingRelayMastLosses", () => Settings.relayMastLosses, x => Settings.relayMastLosses = x,
@@ -639,6 +650,10 @@ public class RadioMod : SettingsBookMod
         // Radio 0.45.0: a jammer's noise drowns radios nearby, on until turned off.
         list.Check("PhobosRadio_SettingJammingReachesRadios".Translate(), ref s.jammingReachesRadios, Defaults.jammingReachesRadios,
             "PhobosRadio_SettingJammingReachesRadiosDesc".Translate());
+        // Slice 14 of the 6 Dec 2026 round: allies take offence at jamming that drowns their towns' radios, on until turned off.
+        list.Check("PhobosRadio_SettingAlliesResentJamming".Translate(), ref s.alliesResentJamming, Defaults.alliesResentJamming,
+            "PhobosRadio_SettingAlliesResentJammingDesc".Translate(RadioRulesDef.Current.jammerAlliesWarnHours.Named("WARN"),
+                RadioRulesDef.Current.jammerAlliesHoursPerGoodwill.Named("EVERY")));
         list.Section("PhobosRadio_SectionDesk".Translate());
         list.Check("PhobosRadio_SettingDeskWaterfall".Translate(), ref s.deskWaterfall, Defaults.deskWaterfall,
             "PhobosRadio_SettingDeskWaterfallDesc".Translate());

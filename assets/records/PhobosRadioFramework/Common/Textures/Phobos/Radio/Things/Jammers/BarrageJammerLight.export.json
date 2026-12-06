@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/BarrageJammerLight.png",
+  "source": "assets/phobos-radio/generated/barrage-jammer/barrage-jammer-2.png",
+  "source_sha256": "63ec6c95c7f15671c71201e0c87c8abf7d26724a2fc74e7efef53b1bc9bff405",
+  "target_sha256": "c6fea5de528883b43fb4d2deaafb39b0df1fc7659b1a8621c031a8bfa4f6496b",
+  "size": [
+    384,
+    576
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "63ec6c95c7f15671c71201e0c87c8abf7d26724a2fc74e7efef53b1bc9bff405",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-06T16:38:33",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

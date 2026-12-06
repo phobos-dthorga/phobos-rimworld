@@ -1,0 +1,336 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Phobos.Framework.Emitters;
+using Phobos.Framework.Persistence;
+using Phobos.Radio.Physics;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>
+/// The jammer buildings (slice 14 of the 6 Dec 2026 round; JAM1, JAM2 and JAM12 in docs/development/radio-jammers.md): where they are, what each
+/// sends, and every change the player makes to them. They join D'thorga Framework's one list of emitters (GAT5), so the radio's noise snapshot hears
+/// them as it hears every other jammer, by its own physics: a jammer's watts spread over the bands it covers, fewer bands meaning more in each.
+/// <para><b>Cost:</b> the list of jammers is kept as they are built and taken down (never a search of the map); the emitter list reads it at most
+/// once a second; each jammer's heat is worked out on its rare tick. A band jammer's frequencies are kept per set of bands, as the radio keeps the
+/// bands a list of frequencies covers by the list itself (<see cref="RadioJamming.BandsIn"/>), so a change of bands costs one lookup.</para>
+/// </summary>
+public static class Jammers
+{
+    static readonly List<CompJammer> all = new();
+    static readonly PerGame game = new(() => all.Clear());
+    static readonly Dictionary<long, IReadOnlyList<FloatRange>> rangesByBands = new();
+    static List<BandDef>? bands;
+
+    /// <summary>Every band a jammer can cover, low to high: those people talk on, never a dish's narrow beam.</summary>
+    public static IReadOnlyList<BandDef> AllBands => bands ??= DefDatabase<BandDef>.AllDefsListForReading.Where(static band => !band.Microwave)
+        .OrderBy(static band => band.centreMHz).ToList();
+
+    internal static void Add(CompJammer jammer)
+    {
+        game.Check();
+        if (!all.Contains(jammer)) all.Add(jammer);
+    }
+
+    internal static void Remove(CompJammer jammer)
+    {
+        game.Check();
+        all.Remove(jammer);
+    }
+
+    /// <summary>The jammer buildings on this map, sending or not.</summary>
+    public static IReadOnlyList<CompJammer> On(Map map)
+    {
+        game.Check();
+        var here = new List<CompJammer>();
+        foreach (CompJammer jammer in all)
+            if (jammer.parent.Map == map) here.Add(jammer);
+        return here;
+    }
+
+    /// <summary>Every jammer building in the game, for the allies' check.</summary>
+    internal static IReadOnlyList<CompJammer> All
+    {
+        get
+        {
+            game.Check();
+            return all;
+        }
+    }
+
+    /// <summary>The emitter list's source: every jammer building on this map that sends now.</summary>
+    public static IEnumerable<Emitter> OnMap(Map map)
+    {
+        game.Check();
+        for (int i = 0; i < all.Count; i++)
+        {
+            CompJammer jammer = all[i];
+            if (jammer.parent.Map != map || !jammer.Live) continue;
+            string kind = jammer.Props.picksBands ? "band" : "barrage";
+            if (Seen.Wants("radio.jammer-building", jammer.parent, kind))
+                Seen.Note("radio.jammer-building", jammer.parent, jammer.Props.radiatedWatts.ToString("0") + " W over " + SpanText(jammer), kind);
+            yield return Emitter.Jammer(jammer.parent.TrueCenter(), 0f, jammer.parent.Faction, jammer.parent, jammer.Props.radiatedWatts, jammer.Mhz);
+        }
+    }
+
+    /// <summary>The frequencies a set of bands covers, one narrow range at each band's centre, kept per set so the radio's own cache holds.</summary>
+    internal static IReadOnlyList<FloatRange> RangesFor(IReadOnlyList<BandDef> picked)
+    {
+        long mask = 0;
+        IReadOnlyList<BandDef> known = AllBands;
+        for (int i = 0; i < known.Count && i < 63; i++)
+            if (picked.Contains(known[i])) mask |= 1L << i;
+        if (rangesByBands.TryGetValue(mask, out var ranges)) return ranges;
+        var made = new List<FloatRange>();
+        for (int i = 0; i < known.Count && i < 63; i++)
+            if ((mask & (1L << i)) != 0) made.Add(new FloatRange(known[i].centreMHz - 0.001f, known[i].centreMHz + 0.001f));
+        rangesByBands[mask] = made;
+        return made;
+    }
+
+    /// <summary>The bands a jammer covers: its picked ones, or every band for a barrage jammer.</summary>
+    public static IReadOnlyList<BandDef> Covered(CompJammer jammer) => jammer.Props.picksBands ? jammer.Bands : AllBands;
+
+    /// <summary>The width a jammer spreads its watts over, in Hz, as the radio's snapshot works it out.</summary>
+    public static double SpanHz(CompJammer jammer) => NoiseService.SpanOf(RadioJamming.BandsIn(jammer.Mhz));
+
+    /// <summary>How dense its noise is, from 0 (a thin barrage) to 1 (all of a heavy jammer in one narrow band): power per hertz on a scale from
+    /// -60 to -30 dBW a hertz [authored, for the console's brightness only].</summary>
+    public static float Density(CompJammer jammer)
+    {
+        double span = SpanHz(jammer);
+        if (span <= 0) return 0f;
+        double dbwPerHz = 10.0 * System.Math.Log10(jammer.Props.radiatedWatts / span);
+        return Mathf.Clamp01((float)((dbwPerHz + 60.0) / 30.0));
+    }
+
+    static string SpanText(CompJammer jammer) => (SpanHz(jammer) / 1e6).ToString("0.###") + " MHz";
+
+    // ---- What the player changes ----
+
+    /// <summary>Switches a jammer to send, or to standby.</summary>
+    public static void SetSending(CompJammer jammer, bool on) => jammer.SetSending(on);
+
+    /// <summary>Picks a band on a band jammer, or lets it go. Null when done; the reason when refused.</summary>
+    public static string? ToggleBand(CompJammer jammer, BandDef band)
+    {
+        if (!jammer.Props.picksBands) return "PhobosJammer_CoversAll".Translate().Resolve();
+        var picked = jammer.Bands.ToList();
+        if (picked.Remove(band))
+        {
+            jammer.SetBands(picked);
+            return null;
+        }
+        if (picked.Count >= jammer.Props.mostBands)
+            return "PhobosJammer_MostBands".Translate(jammer.Props.mostBands.Named("COUNT")).Resolve();
+        picked.Add(band);
+        jammer.SetBands(picked);
+        return null;
+    }
+
+    /// <summary>Its heat on its rare tick: rising while it sends, falling otherwise; at its limit it rests until cooled, and the player is told.</summary>
+    internal static void TickRare(CompJammer jammer)
+    {
+        const float hourTicks = GenDate.TicksPerHour;
+        float heat = jammer.Heat;
+        bool sends = jammer.Live;
+        heat += sends ? GenTicks.TickRareInterval / (jammer.Props.hoursToHot * hourTicks) : -GenTicks.TickRareInterval / (jammer.Props.hoursToCool * hourTicks);
+        heat = Mathf.Clamp01(heat);
+        bool rest = jammer.Resting;
+        if (!rest && heat >= 1f)
+        {
+            rest = true;
+            Messages.Message("PhobosJammer_Rests".Translate(jammer.parent.LabelShort.Named("JAMMER")), jammer.parent, MessageTypeDefOf.NeutralEvent, historical: false);
+            if (Seen.Wants("radio.jammer-rest", jammer.parent)) Seen.Note("radio.jammer-rest", jammer.parent, jammer.Props.hoursToHot.ToString("0") + " h to hot");
+        }
+        else if (rest && heat <= jammer.Props.restUntil) rest = false;
+        jammer.SetHeat(heat, rest);
+    }
+
+    /// <summary>The jammer's inspect lines: what it covers, whether it sends, and its heat.</summary>
+    internal static string InspectText(CompJammer jammer)
+    {
+        var text = new StringBuilder();
+        text.Append(jammer.Props.picksBands
+            ? jammer.Bands.Count == 0 ? "PhobosJammer_NoBands".Translate().Resolve() : "PhobosJammer_Covers".Translate(BandNames(jammer.Bands).Named("BANDS")).Resolve()
+            : "PhobosJammer_CoversEverything".Translate().Resolve());
+        text.Append('\n');
+        string state = jammer.Resting ? "PhobosJammer_StateResting".Translate().Resolve()
+            : !jammer.HasPower ? "PhobosJammer_StateNoPower".Translate().Resolve()
+            : jammer.Live ? "PhobosJammer_StateSending".Translate(jammer.Props.radiatedWatts.ToString("N0").Named("WATTS")).Resolve()
+            : "PhobosJammer_StateStandby".Translate().Resolve();
+        text.Append(state).Append('\n');
+        text.Append("PhobosJammer_Heat".Translate(jammer.Heat.ToStringPercent().Named("HEAT")).Resolve());
+        return text.ToString();
+    }
+
+    /// <summary>The bands' short names, joined.</summary>
+    public static string BandNames(IEnumerable<BandDef> list) => string.Join(", ", list.Select(static band => band.ShortLabel));
+
+    // ---- Who is drowned ----
+
+    /// <summary>
+    /// How far the jamming here raises the noise a receiver on this band hears, in dB, against its floor without it: the same sums the radio's
+    /// link budget makes (its noise snapshot; one channel's width; the call-out receiver's noise figure). 0 when no jammer reaches it.
+    /// </summary>
+    public static double FloorRaiseDb(Map map, IntVec3 cell, BandDef band)
+    {
+        if (!RadioMod.Settings.jammingReachesRadios) return 0.0;
+        NoiseService noise = RadioNet.For(map).Noise;
+        if (noise.JammerCount == 0) return 0.0;
+        float metresPerCell = RadioMod.Settings.metresPerCell;
+        double bandwidth = band.channelWidthHz > 0f ? band.channelWidthHz : 12500.0;
+        double jamming = noise.JammingDbm(cell, metresPerCell, bandwidth, band);
+        if (double.IsNegativeInfinity(jamming)) return 0.0;
+        double floor = NoiseFloor.TotalDbm(bandwidth, RadioRulesDef.Current.callOutNoiseFigureDb, noise.LocalNoiseDbm(cell, metresPerCell));
+        return NoiseFloor.WithJammingDbm(floor, jamming) - floor;
+    }
+
+    /// <summary>Whether a raise of the floor drowns a radio, by the radio's own rule.</summary>
+    public static bool Drowns(double raiseDb) => raiseDb >= RadioRulesDef.Current.jammingRaisesFloorDb;
+}
+
+/// <summary>An allied town our jammers drown: which, on which bands, and for how many hours so far.</summary>
+public readonly record struct DrownedTown(Settlement Town, IReadOnlyList<BandDef> Bands, int Hours);
+
+/// <summary>
+/// Allies resent our jamming (slice 14 of the 6 Dec 2026 round; "Risk and settings" in docs/development/radio-jammers.md): an allied or neutral
+/// town that talks on a band one of our jammers covers, near enough for the noise to reach it, is drowned; after some hours its faction is warned of,
+/// and after more it loses goodwill, a point at a time, never below the floor of the rules. Behind the setting "Allies resent our jamming", on.
+/// <para>How near is a gameplay simplification, labelled: a jammer reaches a town's VHF and UHF radios over about the horizon (the neighbouring
+/// tiles), and its HF radios much further, by the sky, both authored in the rules [A]. A town on a map of ours is never counted.</para>
+/// <para><b>Cost:</b> once an in-game hour, and nothing unless a jammer of ours sends: then one pass over the world's settlements, each measured to
+/// each sending jammer (a handful), and only those near enough asked what they talk on.</para>
+/// </summary>
+public sealed class GameComponent_PhobosJammedAllies : GameComponent
+{
+    const int CheckEvery = GenDate.TicksPerHour;
+
+    Dictionary<Faction, int> hours = new();
+    HashSet<Faction> warned = new();
+    List<Faction>? keys;
+    List<int>? values;
+    List<Faction>? warnedList;
+
+    public GameComponent_PhobosJammedAllies(Game game) { }
+
+    public static GameComponent_PhobosJammedAllies? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosJammedAllies>();
+
+    /// <summary>How many hours a faction's towns have been drowned, near enough in a row.</summary>
+    public int HoursOf(Faction faction) => hours.TryGetValue(faction, out int h) ? h : 0;
+
+    public override void GameComponentTick()
+    {
+        if (Find.TickManager.TicksGame % CheckEvery != 97) return;
+        RadioRulesDef rules = RadioRulesDef.Current;
+        var drownedNow = new HashSet<Faction>();
+        var example = new Dictionary<Faction, Settlement>();
+        if (RadioMod.Settings.alliesResentJamming && RadioMod.Settings.jammingReachesRadios)
+        {
+            foreach (DrownedTown town in Drowned(Jammers.All))
+            {
+                Faction faction = town.Town.Faction;
+                if (drownedNow.Add(faction)) example[faction] = town.Town;
+            }
+        }
+        foreach (Faction faction in hours.Keys.ToList())
+        {
+            if (drownedNow.Contains(faction)) continue;
+            int left = hours[faction] - 1;
+            if (left > 0) hours[faction] = left;
+            else
+            {
+                hours.Remove(faction);
+                warned.Remove(faction);
+            }
+        }
+        foreach (Faction faction in drownedNow)
+        {
+            int h = HoursOf(faction) + 1;
+            hours[faction] = h;
+            Settlement town = example[faction];
+            if (h >= rules.jammerAlliesWarnHours && warned.Add(faction))
+            {
+                Messages.Message("PhobosJammer_AlliesWarned".Translate(faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN")), town, MessageTypeDefOf.CautionInput, historical: true);
+                if (Seen.Wants("radio.jammer-allies", null, "warned")) Seen.Note("radio.jammer-allies", null, faction.Name + ", " + town.LabelCap + ", " + h + " h", "warned");
+            }
+            int past = h - rules.jammerAlliesWarnHours;
+            if (past <= 0 || past % Mathf.Max(1, rules.jammerAlliesHoursPerGoodwill) != 0) continue;
+            if (faction.GoodwillWith(Faction.OfPlayer) <= rules.jammerAlliesGoodwillFloor) continue;
+            faction.TryAffectGoodwillWith(Faction.OfPlayer, -1, canSendMessage: true, canSendHostilityLetter: true, reason: JammerDefOf.PhobosRadio_JammedTheirRadios);
+            if (Seen.Wants("radio.jammer-allies", null, "goodwill")) Seen.Note("radio.jammer-allies", null, faction.Name + ", " + town.LabelCap + ", " + h + " h", "goodwill");
+        }
+    }
+
+    /// <summary>
+    /// The allied and neutral towns these jammers drown now (those of them that are the player's and send), with the bands and the hours so far:
+    /// every jammer's for the hourly check, one map's for its console.
+    /// </summary>
+    public static List<DrownedTown> Drowned(IReadOnlyList<CompJammer> jammers)
+    {
+        var found = new List<DrownedTown>();
+        RadioRulesDef rules = RadioRulesDef.Current;
+        var sending = new List<CompJammer>();
+        foreach (CompJammer jammer in jammers)
+        {
+            if (!jammer.Live || jammer.parent.Faction != Faction.OfPlayer || jammer.parent.Map is not { } map || !map.Tile.Valid) continue;
+            sending.Add(jammer);
+        }
+        if (sending.Count == 0) return found;
+        float reach = Mathf.Max(rules.jammerAlliesNearTiles, rules.jammerAlliesHfTiles);
+        GameComponent_PhobosJammedAllies? tally = Current;
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (town.Faction is not { } faction || faction.IsPlayer || faction.Hidden || faction.HostileTo(Faction.OfPlayer) || town.HasMap) continue;
+            List<BandDef>? hit = null;
+            List<BandDef>? talks = null;
+            foreach (CompJammer jammer in sending)
+            {
+                float tiles = Find.WorldGrid.ApproxDistanceInTiles(jammer.parent.Map.Tile, town.Tile);
+                if (tiles > reach) continue;
+                talks ??= SettlementRadios.EndOf(town)?.End.Bands.ToList() ?? new List<BandDef>();
+                foreach (BandDef band in Jammers.Covered(jammer))
+                {
+                    if (!talks.Contains(band)) continue;
+                    float most = band.path == BandPath.Hf ? rules.jammerAlliesHfTiles : rules.jammerAlliesNearTiles;
+                    if (tiles > most) continue;
+                    hit ??= new List<BandDef>();
+                    if (!hit.Contains(band)) hit.Add(band);
+                }
+            }
+            if (hit != null) found.Add(new DrownedTown(town, hit, tally?.HoursOf(faction) ?? 0));
+        }
+        return found;
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        if (Scribe.mode == LoadSaveMode.Saving)
+        {
+            hours.RemoveAll(static pair => pair.Key == null);
+            warnedList = warned.Where(static f => f != null).ToList();
+        }
+        Scribe_Collections.Look(ref hours, "PhobosJammedAlliesHours", LookMode.Reference, LookMode.Value, ref keys, ref values);
+        Scribe_Collections.Look(ref warnedList, "PhobosJammedAlliesWarned", LookMode.Reference);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            hours ??= new Dictionary<Faction, int>();
+            hours.RemoveAll(static pair => pair.Key == null);
+            warned = new HashSet<Faction>(warnedList?.Where(static f => f != null) ?? Enumerable.Empty<Faction>());
+        }
+    }
+}
+
+[DefOf]
+public static class JammerDefOf
+{
+    /// <summary>Why a faction's goodwill fell: our jamming drowned its town's radios (slice 14 of the 6 Dec 2026 round).</summary>
+    public static HistoryEventDef PhobosRadio_JammedTheirRadios = null!;
+
+    static JammerDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(JammerDefOf));
+}

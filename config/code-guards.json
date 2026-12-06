@@ -496,6 +496,7 @@
         {"path": "src/PhobosFramework/Setup/Dialog_PhobosSetup.cs", "why": "the setup wizard is finished, not clicked away: no close X, and a click outside never closes it"},
         {"path": "src/PhobosFramework/UI/PhobosListBar.cs", "why": "the list filter drops down at the mouse and neither pauses nor blocks the map, as the game's own menus do"},
         {"path": "src/PhobosRadio/UI/Window_Telescope.cs", "why": "the telescope's arrow keys move its own view, so the map behind stays still"},
+        {"path": "src/PhobosRadio/UI/Window_JammerConsole.cs", "why": "the jamming console's arrow keys pick its band and jammer, so the map behind stays still"},
         {"path": "src/PhobosFramework.Vehicles/Presentation/MainTabWindow_PhobosFleet.cs", "why": "the fleet board's arrow keys move through its list, so the map behind stays still"}
       ]
     },

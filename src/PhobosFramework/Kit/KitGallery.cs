@@ -43,6 +43,9 @@ public static class KitGallery
         new("icons", "PhobosKit_PieceIcons", 72f, Icons),
         // Slice 15 of the 6 Dec 2026 round (GAT11): the first picture piece.
         new("timestrip", "PhobosKit_PieceTimeStrip", 2f * KitTimeStrip.Height + 40f, TimeStrip),
+        // Slice 14 of the 6 Dec 2026 round (GAT11): the spectrum strip and the waterfall, first for the jammer console.
+        new("spectrum", "PhobosKit_PieceSpectrum", KitSpectrum.Height, Spectrum),
+        new("waterfall", "PhobosKit_PieceWaterfall", 120f, Waterfall),
     };
 
     /// <summary>Every piece, in the gallery's order.</summary>
@@ -155,6 +158,48 @@ public static class KitGallery
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, KitColours.Quiet))
             Widgets.Label(new Rect(rect.x, rect.y + 2f * KitTimeStrip.Height + 14f, rect.width, 24f),
                 "PhobosKit_SampleTimeStrip".Translate(KitTimeStrip.Covered(both).ToStringPercent().Named("COVERED"), KitTimeStrip.LongestGap(both).ToStringPercent().Named("GAP")));
+    }
+
+    static List<KitSpectrumPanel>? spectrumSample;
+    static KitWaterfall? waterfallSample;
+
+    static void Spectrum(Rect rect)
+    {
+        if (spectrumSample == null)
+        {
+            spectrumSample = new List<KitSpectrumPanel>();
+            string[] labels = { "PhobosKit_SampleBandA", "PhobosKit_SampleBandB", "PhobosKit_SampleBandC", "PhobosKit_SampleBandD" };
+            for (int i = 0; i < labels.Length; i++) spectrumSample.Add(new KitSpectrumPanel { Label = labels[i].Translate() });
+            spectrumSample[0].Peaks.Add(new KitPeak(0.3f, 0.7f, KitColours.Good));
+            spectrumSample[0].Peaks.Add(new KitPeak(0.7f, 0.45f, KitColours.Bad));
+            spectrumSample[1].Bars.Add(new KitBar(0f, 1f, KitColours.Bad, 0.3f));
+            spectrumSample[1].Peaks.Add(new KitPeak(0.5f, 0.2f, KitColours.Good));
+            spectrumSample[1].Floor = 0.55f;
+            spectrumSample[2].Bars.Add(new KitBar(0.4f, 0.6f, KitColours.Caution, 0.9f));
+            spectrumSample[3].Peaks.Add(new KitPeak(0.2f, 0.85f, KitColours.Quiet));
+        }
+        KitSpectrum.Draw(new Rect(rect.x, rect.y, 400f, KitSpectrum.Height), spectrumSample, 1);
+    }
+
+    static void Waterfall(Rect rect)
+    {
+        if (waterfallSample == null)
+        {
+            // A fixed sample: grain, a steady signal, one that hops as a staircase, and a band of noise near the top.
+            waterfallSample = new KitWaterfall(128, 60);
+            var rand = new System.Random(14);
+            var row = new float[128];
+            for (int r = 0; r < 60; r++)
+            {
+                for (int i = 0; i < row.Length; i++) row[i] = (float)rand.NextDouble() * 0.2f;
+                for (int i = 20; i < 24; i++) row[i] = 0.75f;
+                int hop = 60 + (r / 12) * 12 % 50;
+                for (int i = hop; i < hop + 3; i++) row[i] = 0.9f;
+                if (r > 45) for (int i = 90; i < 126; i++) row[i] = 0.55f + (float)rand.NextDouble() * 0.2f;
+                waterfallSample.Push(row);
+            }
+        }
+        waterfallSample.Draw(new Rect(rect.x, rect.y, 400f, 120f));
     }
 
     static void Icons(Rect rect)

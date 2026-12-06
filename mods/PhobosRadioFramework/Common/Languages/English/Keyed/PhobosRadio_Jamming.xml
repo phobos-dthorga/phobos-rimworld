@@ -6,4 +6,55 @@
   <PhobosRadio_ReasonJamming>jamming drowns the signal</PhobosRadio_ReasonJamming>
   <PhobosRadio_SheetJamming>Jamming at the receivers: {ATSECOND} at the station, {ATFIRST} at the far end (in the floors above).</PhobosRadio_SheetJamming>
   <PhobosRadio_VehicleWhyJammed>Its radio link is jammed: the noise drowns the station's orders before they reach it.</PhobosRadio_VehicleWhyJammed>
+
+  <!-- Jammers we build and their console (slice 14 of the 6 Dec 2026 round; docs/development/radio-jammers.md, JAM1, JAM2 and JAM12). -->
+  <PhobosRadio_SettingAlliesResentJamming>Allies resent our jamming</PhobosRadio_SettingAlliesResentJamming>
+  <PhobosRadio_SettingAlliesResentJammingDesc>On by default. A friendly or neutral town whose radios one of the colony's jammers drowns takes offence: after {WARN} hours of it you are told, and after that its faction's goodwill falls by one every {EVERY} hours while it goes on, never below zero. A jammer reaches a town's nearby radios over about the horizon, and its shortwave radios much further. The jamming console lists the towns drowned. Off: nobody minds.</PhobosRadio_SettingAlliesResentJammingDesc>
+  <PhobosJammer_Send>Send noise</PhobosJammer_Send>
+  <PhobosJammer_SendDesc>Switch the jammer to send its {WATTS} W of noise, or to standby. Sending, it drowns every radio in reach on the bands it covers, the colony's own included, draws its full power and heats up; on standby it is silent and draws a little for its fans.</PhobosJammer_SendDesc>
+  <PhobosJammer_OpenConsole>Open console</PhobosJammer_OpenConsole>
+  <PhobosJammer_OpenConsoleDesc>Open the jamming console: the whole radio spectrum on one strip, a waterfall of the band you pick, every jammer on the map to switch and give its bands, and who is drowned.</PhobosJammer_OpenConsoleDesc>
+  <PhobosJammer_ConsoleNoPower>The console has no power.</PhobosJammer_ConsoleNoPower>
+  <PhobosJammer_ConsoleNone>No jammer on this map to set.</PhobosJammer_ConsoleNone>
+  <PhobosJammer_ConsoleServes>Wired to {COUNT} jammers on this map.</PhobosJammer_ConsoleServes>
+  <PhobosJammer_CoversAll>A barrage jammer covers every band; it has none to pick.</PhobosJammer_CoversAll>
+  <PhobosJammer_MostBands>It already covers {COUNT} bands, one for each aerial: free one first.</PhobosJammer_MostBands>
+  <PhobosJammer_Rests>{JAMMER} is too hot and has stopped sending to cool down. It starts again by itself once cool.</PhobosJammer_Rests>
+  <PhobosJammer_NoBands>Covers no band: pick one at a jamming console.</PhobosJammer_NoBands>
+  <PhobosJammer_Covers>Covers: {BANDS}</PhobosJammer_Covers>
+  <PhobosJammer_CoversEverything>Covers every band people talk on.</PhobosJammer_CoversEverything>
+  <PhobosJammer_StateResting>Resting to cool down.</PhobosJammer_StateResting>
+  <PhobosJammer_StateNoPower>No power.</PhobosJammer_StateNoPower>
+  <PhobosJammer_StateSending>Sending {WATTS} W of noise.</PhobosJammer_StateSending>
+  <PhobosJammer_StateStandby>On standby: silent.</PhobosJammer_StateStandby>
+  <PhobosJammer_Heat>Heat: {HEAT} of its limit.</PhobosJammer_Heat>
+  <PhobosJammer_AlliesWarned>Our jamming has drowned the radios of {TOWN} ({FACTION}) for hours. If it goes on, {FACTION} will think less of us.</PhobosJammer_AlliesWarned>
+  <PhobosJammer_ConsoleTitle>Jamming console</PhobosJammer_ConsoleTitle>
+  <PhobosJammer_FallLabel>{BAND}, {LOW} to {HIGH} MHz: newest at the top</PhobosJammer_FallLabel>
+  <PhobosJammer_Keys>Keys: left and right pick a band, up and down a jammer, Space jams or frees the band, Enter switches the jammer to send or standby.</PhobosJammer_Keys>
+  <PhobosJammer_Jammers>Jammers</PhobosJammer_Jammers>
+  <PhobosJammer_NoJammers>No jammer on this map yet.</PhobosJammer_NoJammers>
+  <PhobosJammer_PillResting>resting</PhobosJammer_PillResting>
+  <PhobosJammer_PillNoPower>no power</PhobosJammer_PillNoPower>
+  <PhobosJammer_PillSending>sending</PhobosJammer_PillSending>
+  <PhobosJammer_PillStandby>standby</PhobosJammer_PillStandby>
+  <PhobosJammer_NoBandsShort>no band picked</PhobosJammer_NoBandsShort>
+  <PhobosJammer_EveryBand>every band</PhobosJammer_EveryBand>
+  <PhobosJammer_ToStandby>Standby</PhobosJammer_ToStandby>
+  <PhobosJammer_ToSend>Send</PhobosJammer_ToSend>
+  <PhobosJammer_Free>Free {BAND}</PhobosJammer_Free>
+  <PhobosJammer_Jam>Jam {BAND}</PhobosJammer_Jam>
+  <PhobosJammer_Drowned>Who is drowned</PhobosJammer_Drowned>
+  <PhobosJammer_NobodyDrowned>Nobody's radio is drowned.</PhobosJammer_NobodyDrowned>
+  <PhobosJammer_OurStation>{STATION}, {BAND}</PhobosJammer_OurStation>
+  <PhobosJammer_OurStationTip>Our station: the jamming raises the noise it hears on this band by {DB} dB.</PhobosJammer_OurStationTip>
+  <PhobosJammer_OurStationTipPlain>Our station: the jamming makes this band noisier for it, but it still hears.</PhobosJammer_OurStationTipPlain>
+  <PhobosJammer_OurStationTipPlainDrowned>Our station: the jamming drowns what it would hear on this band.</PhobosJammer_OurStationTipPlainDrowned>
+  <PhobosJammer_PillDrowned>drowned</PhobosJammer_PillDrowned>
+  <PhobosJammer_PillNoisier>noisier</PhobosJammer_PillNoisier>
+  <PhobosJammer_AlliedTown>{TOWN} ({FACTION}): {BANDS}</PhobosJammer_AlliedTown>
+  <PhobosJammer_PillHours>{HOURS} h</PhobosJammer_PillHours>
+  <PhobosJammer_PillOffended>offended, {HOURS} h</PhobosJammer_PillOffended>
+  <PhobosJammer_AlliedTownTip>A friendly or neutral town whose radios our jamming drowns. After {WARN} hours we are told, then its faction thinks less of us every {EVERY} hours it goes on.</PhobosJammer_AlliedTownTip>
+  <PhobosJammer_AlliedTownTipOff>A friendly or neutral town whose radios our jamming drowns. They take no offence.</PhobosJammer_AlliedTownTipOff>
 </LanguageData>

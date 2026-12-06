@@ -154,6 +154,13 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1977": {"parts": {
+      "the console shows every band": ["radio.jammer-console"],
+      "the band jammer sends on its bands": [{"key": "radio.jammer-building", "variant": "band"}],
+      "the barrage jammer sends on all": [{"key": "radio.jammer-building", "variant": "barrage"}],
+      "stops to rest": ["radio.jammer-rest"],
+      "a message warns": [{"key": "radio.jammer-allies", "variant": "warned"}]
+    }},
     "1976": {"parts": {"the forecast card appears": ["vehicles.weather-mast"]}},
     "1975": {"parts": {
       "the dome over its fuselage": [{"key": "vehicles.fitting-picture", "variant": "PhobosFitting_EarlyWarningDome"}],

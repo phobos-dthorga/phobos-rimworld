@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/BandJammerLight.png",
+  "source": "assets/phobos-radio/generated/band-jammer/band-jammer-2.png",
+  "source_sha256": "ec6ef5a9f409446a5c55844598e10ab141e9b6949148fd6118fb9b1a39e65d6d",
+  "target_sha256": "03fc0aedc01e4ef0c5f7fcdaa47153ee4614f9e8a66d68c0533462fb4c004a56",
+  "size": [
+    384,
+    576
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "ec6ef5a9f409446a5c55844598e10ab141e9b6949148fd6118fb9b1a39e65d6d",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0048,
+      "flat": 0.88,
+      "at": [
+        404,
+        657
+      ]
+    }
+  ],
+  "date": "2026-12-06T16:38:40",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

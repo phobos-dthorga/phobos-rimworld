@@ -696,6 +696,16 @@ public class RadioRulesDef : Def
     public int jamPodGridCells = 8;
     /// <summary>How often the jammers in flight over the world map are read again, in ticks (Radio 0.75.0, EW3; authored).</summary>
     public int worldJammerRefreshTicks = 250;
+    /// <summary>
+    /// Allies resent our jamming (slice 14 of the 6 Dec 2026 round), all authored [A]: how far a jammer's noise reaches a town's VHF and UHF radios,
+    /// in world tiles (about the horizon: the neighbouring tiles), and its HF radios, by the sky; the hours a town is drowned before its faction is
+    /// warned of; the hours after that for each point of goodwill lost; and the goodwill it never falls below.
+    /// </summary>
+    public float jammerAlliesNearTiles = 1.5f;
+    public float jammerAlliesHfTiles = 8f;
+    public int jammerAlliesWarnHours = 6;
+    public int jammerAlliesHoursPerGoodwill = 6;
+    public int jammerAlliesGoodwillFloor = 0;
 
     // The coverage overlay (Radio 0.2.0). Performance is the mod's first concern: these bound what it costs.
     /// <summary>Signal to spare, in dB, at which the overlay reaches its brightest colour. Authored from the mock-up's open ground.</summary>

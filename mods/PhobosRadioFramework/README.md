@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.246.0, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.247.0, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
 
 ## Read this first (gotchas)
 
@@ -240,6 +240,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Over-the-horizon radar fills HF with noise | An over-the-horizon radar of yours has a switch: on clear channels it sees a little less; on any frequency it sees its best and makes far HF calls and mail harder, for others and **for you**, and people may complain. Off, nobody hears it, there is no switch and it sees its best | On |
 | Over-the-horizon receivers hear towns near them | A receiver with a town beside it, anyone's, your own homes included, hears the town's electrical noise and sees less far, most of all by day. Off, every receiver listens as in open country | On |
 | Jamming reaches radios | A jammer switched to radios (the Busbar's jammer mast, with D'thorga Vehicles) drowns every radio for a long way around, **your own included**: talk, remote-driven vehicles and radio-linked turrets fail, while a radio close to its station, a strong one or Morse gets through. Off, jammers blind radar only | On |
+| Allies resent our jamming | A friendly or neutral town whose radios one of your jammers drowns takes offence: after 6 hours you are told, then its faction's goodwill falls by one every 6 hours while it goes on, never below zero. The jamming console lists the towns drowned. Off, nobody minds | On |
 | Strong signals spoil nearby television | While a station sends 100 W or more, a colonist watching a television within 15 cells of one of its antennas gets a small mood hit | On |
 | Station batteries wear | A lead-acid station battery slowly loses what it holds when drawn deep or left run down, with a message when it is worn. Lithium does not wear | On |
 | Run-down station batteries freeze | A lead-acid station battery left run down in a freezing room freezes, cracks over about half a day and is lost, with a warning as it starts | On |

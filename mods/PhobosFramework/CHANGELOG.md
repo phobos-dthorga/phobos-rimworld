@@ -82,6 +82,16 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.496.0] - 2026-12-06 - Draft
+
+Two more picture pieces in the UI kit, for the Radio Framework's jamming console. Not yet tested in game (row 1977). No setting is new. The design is docs/development/frameworks-to-gather-2026-12-06.md (GAT11).
+
+### For modders
+
+- **A spectrum strip** (KitSpectrum, with KitSpectrumPanel, KitPeak and KitBar): a row of panels, each a stretch of frequencies with its signals as glowing peaks, a floor line and bars laid over it; one may be selected, and a click on a panel is returned.
+- **A waterfall** (KitWaterfall): rows of strengths pushed a few times a second, newest at the top, from dark through blue, green and yellow to white; one picture sent to the graphics card per row.
+- Both are in the gallery; their pictures for the modders' guide come with the next picture run.
+
 ## [0.495.0] - 2026-12-06 - Draft
 
 The weather mast mount, for D'thorga Weather's weather mast. Not yet tested in game (row 1976). No setting is new. The design is docs/development/vehicle-fittings-depth.md (FDP8).
