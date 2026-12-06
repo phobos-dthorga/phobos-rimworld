@@ -1,3 +1,4 @@
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Radio.Physics;
@@ -156,7 +157,7 @@ public static class RadioGuests
         if (repeater == null) return "no repeater of ours hears their set";
         List<RelayNode> relays = RelayNodes.All().ToList();
         foreach (Settlement settlement in Find.WorldObjects.Settlements.Where(s => s.Faction == faction)
-            .OrderBy(s => Find.WorldGrid.ApproxDistanceInTiles(s.Tile, map.Tile)).Take(3))
+            .OrderBy(s => WorldPlaces.TilesApart(s.Tile, map.Tile)).Take(3))
         {
             if (SpacePath.GroundTilesApart(map.Tile, settlement.Tile, rules) > rules.factionSearchTiles) break;
             if (FactionDoctors.EndOf(settlement) is not { } end) continue;

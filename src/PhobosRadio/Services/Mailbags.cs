@@ -1,3 +1,4 @@
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Mail;
@@ -282,7 +283,7 @@ public static class Mailbags
     internal static string SomeNow(Map home)
     {
         foreach (BagWaiting each in waiting) each.readyAt = Now;
-        Settlement? town = Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false, Hidden: false } faction && FactionDoctors.Talks(faction)).OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile)).FirstOrDefault();
+        Settlement? town = Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false, Hidden: false } faction && FactionDoctors.Talks(faction)).OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).FirstOrDefault();
         SatelliteMailDef? def = SatelliteMail.Asked.FirstOrDefault(static def => !HfMail.Fits(def.ReplyBits));
         if (town == null || def == null) return "no town could pack one";
         SatelliteMailItem item = SatelliteMail.ForBag(def, home, town);

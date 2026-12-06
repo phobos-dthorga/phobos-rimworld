@@ -1,3 +1,4 @@
+using Phobos.Framework.WorldMap;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -69,7 +70,7 @@ public sealed class Window_PriceList : KitPanel
         (readTick, version) = (now, TownPrices.Version);
         rowsVersion++;
         towns.Clear();
-        towns.AddRange(TownPrices.Sheets.Where(static sheet => sheet.town is { Destroyed: false }).OrderBy(sheet => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, sheet.town!.Tile)));
+        towns.AddRange(TownPrices.Sheets.Where(static sheet => sheet.town is { Destroyed: false }).OrderBy(sheet => WorldPlaces.TilesApart(home.Tile, sheet.town!.Tile)));
         rows.Clear();
         foreach (ThingDef thing in towns.SelectMany(sheet => sheet.Lines(buying)).Select(static line => line.thing!).Distinct())
         {

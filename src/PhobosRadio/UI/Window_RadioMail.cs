@@ -1,3 +1,4 @@
+using Phobos.Framework.WorldMap;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -211,7 +212,7 @@ public sealed partial class Window_RadioMail : KitPanel
         tiles.AddRange(mapWays.SelectMany(way => way.Legs).Concat(shownWay?.Legs ?? new List<MailMapLeg>()).SelectMany(leg => new[] { leg.From, leg.To }));
         if (pane is Pane.Write or Pane.Ask && place != null) tiles.Add(place.Tile);
         tiles.AddRange(MailPlaces.Holders.Where(static held => !held.Destroyed).Select(static held => held.Tile));
-        tiles.AddRange(places.Skip(homes).OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile)).Take(12).Select(town => town.Tile));
+        tiles.AddRange(places.Skip(homes).OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).Take(12).Select(town => town.Tile));
         map?.Show(tiles);
     }
 

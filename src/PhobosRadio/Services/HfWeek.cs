@@ -66,7 +66,7 @@ public sealed class HfWeek
         // Whoever tells of it first; then who holds the colony's mail, its other homes, and the towns nearest to it.
         IEnumerable<WorldObject> others = new WorldObject[] { town }.Concat(MailPlaces.Holders).Concat(SatelliteMail.Homes(home))
             .Concat(Find.WorldObjects.Settlements.Where(static other => other.Faction is { IsPlayer: false } faction && FactionDoctors.Talks(faction))
-                .OrderBy(other => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, other.Tile)).Take(30));
+                .OrderBy(other => WorldPlaces.TilesApart(home.Tile, other.Tile)).Take(30));
         var lines = new List<string>();
         foreach (WorldObject place in others.Where(static place => !place.Destroyed).Distinct())
         {

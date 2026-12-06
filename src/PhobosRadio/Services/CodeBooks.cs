@@ -1,3 +1,4 @@
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -105,7 +106,7 @@ public static class CodeBooks
     public static IEnumerable<(MapParent Place, string? Refusal)> Places(Map home)
     {
         foreach (MapParent other in SatelliteMail.Homes(home)) yield return (other, Refusal(home, other));
-        foreach (Settlement town in SatelliteMail.Towns(home, small: true).OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile)).Take(MostTowns)) yield return (town, Refusal(home, town));
+        foreach (Settlement town in SatelliteMail.Towns(home, small: true).OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).Take(MostTowns)) yield return (town, Refusal(home, town));
     }
 
     static string? Refusal(Map home, MapParent far) => pairs.Find(pair => pair.Joins(home.Parent, far)) is not { } pair ? null

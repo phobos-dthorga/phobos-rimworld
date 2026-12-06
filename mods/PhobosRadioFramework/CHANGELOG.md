@@ -62,6 +62,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.247.2] - 2026-12-06 - Draft
+
+A fault found in the owner's log of 6 Dec 2026. Not yet tested in game (row 1979). No setting is new.
+
+### Fixed
+
+- **No more "tile out of range" errors while a home is in orbit**: the look for who could help with a colonist's counselling or
+  readings measured from the orbital home to every town on the ground with the game's measure, which works only within one layer of
+  the world, so it raised an error each time (332 in under a minute in the owner's game, 166 in their recording). It and fourteen
+  more lists that put places nearest first (mail, code books, the HF week, joint research, guests, road letters, price lists, the
+  passive radar's towns) now use D'thorga Framework's measure, which puts a place on another layer last instead.
+
 ## [0.247.1] - 2026-12-06 - Draft
 
 Two tidy-ups after the jammers, on the owner's go. Not yet tested in game (row 1978). No setting is new. Needs D'thorga Framework 0.497.0.

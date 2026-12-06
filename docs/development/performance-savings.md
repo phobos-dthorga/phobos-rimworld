@@ -169,8 +169,11 @@ any slice of the 6 Dec round (Radio 0.234.0 on). So it is the **before** for eve
 - **One small saving taken at once** (Framework 0.497.1): the night drive's and the power lines' `Current` asked the world for their
   component on every call, about 0.03 ms a tick between them. They, and three more like them, now keep it (`KeptWorldPart`), and a code
   guard (kept-world-part) refuses a new one.
-- **166 errors in the log** in the minute, all "Attempted to access a tile with ID #, but it is out of range". No stack in the summary
-  says whose; read with `python scripts/triage-log.py` on the owner's `Player.log` before calling it ours or another mod's.
+- **166 errors in the log** in the minute, all "Attempted to access a tile with ID #, but it is out of range": ours. The owner's
+  `Player.log` of the same day (`triage-log.py`) had 332 in under a minute, from the Radio's counselling and readings look
+  (`CareWriters.PlacesFor`) measuring from a home in orbit to towns on the ground. Fixed in Radio 0.247.2, with fourteen more lists
+  that put places nearest first, through `WorldPlaces.TilesApart` (infinity across layers). About 60 more calls of the game's measure
+  remain in our code; most measure within one layer by construction, and none showed in the log.
 
 ## Measuring it
 

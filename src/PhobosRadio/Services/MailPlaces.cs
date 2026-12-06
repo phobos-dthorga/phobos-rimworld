@@ -86,7 +86,7 @@ public static class MailPlaces
         IEnumerable<WorldObject> towns = Find.WorldObjects.Settlements.Where(static town => town.Faction is { IsPlayer: false });
         return ours.Where(Near).OrderBy(Away).Concat(towns.Where(Near).OrderBy(Away)).Where(place => !holders.Contains(place) && Refusal(place) == null).ToList();
 
-        float Away(WorldObject place) => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, place.Tile);
+        float Away(WorldObject place) => WorldPlaces.TilesApart(home.Tile, place.Tile);
     }
 
     public static bool Full => holders.Count >= RadioRulesDef.Current.mailHolders;

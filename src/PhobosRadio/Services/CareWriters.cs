@@ -1,3 +1,4 @@
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Correspondence;
@@ -160,7 +161,7 @@ public static class CareWriters
             foreach (PhobosCorrespondence pair in Correspondences.All)
                 if (pair.def == CareDefOf.PhobosRadio_Counselling && pair.ours == patient && (knows == null || pair.trust > Correspondences.Between(pair.def, patient, knows)!.trust)) knows = pair.other;
 
-        double Far(MapParent place) => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, place.Tile);
+        double Far(MapParent place) => WorldPlaces.TilesApart(home.Tile, place.Tile);
         foreach (MapParent other in SatelliteMail.Homes(home))
         {
             Pawn? helps = forBody ? MailedAdvice.LevelAt(other.Map) > level ? MailedAdvice.DoctorAt(other.Map) : null : MailedTherapy.CounsellorAt(other.Map, patient);

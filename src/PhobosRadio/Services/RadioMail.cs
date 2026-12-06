@@ -1,3 +1,4 @@
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Mail;
@@ -172,7 +173,7 @@ public static class RadioMail
     internal static int PostSamples(Map home)
     {
         List<Settlement> towns = Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false, Hidden: false })
-            .OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile)).Take(5).ToList();
+            .OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).Take(5).ToList();
         PhobosMailWayDef[] ways = { RadioMailDefOf.PhobosRadio_BySatellite, RadioMailDefOf.PhobosRadio_ByDataRadio, RadioMailDefOf.PhobosRadio_ByMicrowave, RadioMailDefOf.PhobosRadio_ByHand, RadioMailDefOf.PhobosRadio_BySatellite };
         int came = 0;
         for (int i = 0; i < towns.Count; i++)

@@ -173,7 +173,7 @@ public static class RoadLetters
                 if (!Rand.Chance(RadioRulesDef.Current.roadLetterChance)) continue;
                 Pawn? writer = lent.LentColonistsListForReading.OfType<Pawn>().Where(MayWrite).RandomElementWithFallback();
                 Settlement? town = Find.WorldObjects.Settlements.Where(town => town.Faction == faction && WorldPlaces.SameLayer(town.Tile, main.Tile))
-                    .OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(main.Tile, town.Tile)).FirstOrDefault();
+                    .OrderBy(town => WorldPlaces.TilesApart(main.Tile, town.Tile)).FirstOrDefault();
                 if (writer != null && town != null && FromTown(writer, town)) return;
             }
         }

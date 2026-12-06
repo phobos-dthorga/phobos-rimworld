@@ -1,3 +1,4 @@
+using Phobos.Framework.WorldMap;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -308,7 +309,7 @@ public static class MailedTherapy
     {
         Map home = patient.Map;
         Settlement? town = Find.WorldObjects.Settlements.Where(each => each.Faction is { IsPlayer: false } faction && FactionDoctors.Talks(faction) && FactionDoctors.LevelOf(faction) > 0)
-            .OrderBy(each => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, each.Tile)).FirstOrDefault();
+            .OrderBy(each => WorldPlaces.TilesApart(home.Tile, each.Tile)).FirstOrDefault();
         if (town == null || FactionDoctors.CounsellorOf(town.Faction) is not { } counsellor) return "No town that is not hostile has radio.";
         long now = Find.TickManager.TicksAbs;
         var item = new SatelliteMailItem

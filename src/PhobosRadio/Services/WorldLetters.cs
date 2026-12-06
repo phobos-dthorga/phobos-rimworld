@@ -619,7 +619,7 @@ public class WorldLetterChain : WorldLetterWorker
     const int Neighbours = 4;
 
     static List<Settlement> To(Map home) => Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false } && WorldPlaces.SameLayer(town.Tile, home.Tile) && MailPlaces.Passes(town))
-        .OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile)).Take(Neighbours).ToList();
+        .OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).Take(Neighbours).ToList();
 
     public override IEnumerable<MailAction> Choices(WorldAffair affair, PhobosMessage message, Map home)
     {

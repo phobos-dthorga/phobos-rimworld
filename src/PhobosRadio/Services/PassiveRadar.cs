@@ -125,7 +125,7 @@ public static class PassiveRadar
         held = Find.WorldObjects.Settlements
             .Where(town => town.Faction is { IsPlayer: false } && WorldPlaces.SameLayer(home, town.Tile)
                 && Find.WorldGrid.ApproxDistanceInTiles(home, town.Tile) <= rules.passiveRadarTownTiles && SettlementRadios.SendsNearby(town))
-            .OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(home, town.Tile)).Take(rules.passiveRadarTownsMost).ToList();
+            .OrderBy(town => WorldPlaces.TilesApart(home, town.Tile)).Take(rules.passiveRadarTownsMost).ToList();
         townsByTile.Set(home.GetHashCode(), held);
         return held;
     }

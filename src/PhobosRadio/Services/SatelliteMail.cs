@@ -1137,7 +1137,7 @@ public static class SatelliteMail
     internal static string AnswerAsked(Map home)
     {
         List<Settlement> towns = Find.WorldObjects.Settlements.Where(town => town.Faction is { IsPlayer: false, Hidden: false } && WorldPlaces.SameLayer(town.Tile, home.Tile))
-            .OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile)).ToList();
+            .OrderBy(town => WorldPlaces.TilesApart(home.Tile, town.Tile)).ToList();
         var came = new List<string>();
         foreach (SatelliteMailDef def in Asked)
             foreach (Settlement town in towns.Where(town => def.Worker.Refusal(home, town) == null).Take(def == UI.AskedMailDefOf.PhobosRadio_AskPrices ? 3 : 1).ToList())
