@@ -1,7 +1,8 @@
 # Third-party libraries worth taking on (6 Dec 2026)
 
 **Status (6 Dec 2026):** chosen by the owner's cards. Step 1 is done: the licence files are read ([below](#licences-read-6-dec-2026)).
-Mermaid diagrams are built in D'thorga Companion 0.154.0 (the code viewer's Read view and the Guide); the rest is not built yet.
+Mermaid diagrams are built in D'thorga Companion 0.154.0 (the code viewer's Read view and the Guide), and flame graphs in 0.155.0
+(phobos-modkit 1.204.0's `flame` report, and Callers drawn as one); the rest is not built yet.
 
 The owner asked: **"Are there any third-party libraries we can take advantage of (with appropriate licensing and such) for either our
 mods or even Companion?"** [O] This record keeps the answer, the four cards put and the owner's choices, so a later change of mind
@@ -154,7 +155,7 @@ conditions attach to copies of the software, which we never ship.
 | 2 | The owner installs scikit-image, thermo and chemicals (`pip install`), and gives the word to build P.528 in WSL | The owner |
 | 3 | SSIM in the kit's screen checks (phobos-modkit) | Step 2 |
 | 4 | P.528 tables for aircraft and radar | Step 2 |
-| 5 | Mermaid, flame graphs and FTS5 search in the Companion, in that order (the owner's card, 6 Dec 2026: "Mermaid, flame, Search"), each its own version | Mermaid **built** (Companion 0.154.0); flame graphs next |
+| 5 | Mermaid, flame graphs and FTS5 search in the Companion, in that order (the owner's card, 6 Dec 2026: "Mermaid, flame, Search"), each its own version | Mermaid **built** (Companion 0.154.0); flame graphs **built** (Companion 0.155.0, kit 1.204.0); Search next |
 | 6 | FT8 and SSTV shapes for the Waterfall tab, measured before and after | Steps 1 and 2 (Pillow is there already) |
 | 7 | Chemistry values from thermo and chemicals | Step 2 |
 
