@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
@@ -266,7 +267,10 @@ public sealed class WorldComponent_PhobosRoadWork : WorldComponent
     {
     }
 
-    public static WorldComponent_PhobosRoadWork? Current => Find.World?.GetComponent<WorldComponent_PhobosRoadWork>();
+    static readonly KeptWorldPart<WorldComponent_PhobosRoadWork> kept = new();
+
+    /// <summary>The loaded world's, kept once found (Framework 0.497.1: it was looked up on every call).</summary>
+    public static WorldComponent_PhobosRoadWork? Current => kept.Get();
 
     public IEnumerable<RoadHaltJob> Jobs => bores.Cast<RoadHaltJob>().Concat(halts);
 

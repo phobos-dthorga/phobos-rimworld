@@ -142,6 +142,36 @@ Others' code, in ms a tick, as the two recordings with the setting on have it. N
 | InterRim Ballistic Missile: whether a CIWS has power | 0.7 to 0.8 | |
 | RimPacts: looking for a grav engine | 0.4 | |
 
+## The recording of 6 Dec 2026, before the overnight slices
+
+One recording by the owner, `20261206-085321` ("2 x maps, made after the unification of UI code and creation of the UI kit"), 60
+seconds at superfast, save PG14, two maps, 278 pawns, 391 mods. It ran Framework 0.477.0 and Radio 0.233.0: the UI kit round, before
+any slice of the 6 Dec round (Radio 0.234.0 on). So it is the **before** for every slice there that owes a recording
+([frameworks to gather](frameworks-to-gather-2026-12-06.md), "The whole round in one order"); the owner's next recordings are the after.
+
+| | 5 Dec, off, `20261205-000109` | 6 Dec, `20261206-085321` |
+| --- | --- | --- |
+| Ticks a second | 16 | 41 |
+| Ticking, ms a tick | 37.49 | 17.17 |
+| Pawns | 419 | 278 |
+| Ours, share of ticking | 4.7% | 6.7% |
+| **Ours, ms a tick** | **1.75** | **1.14** |
+| The radio net's pass, ms a tick (with what it calls) | 0.413 | 0.26 |
+
+- **The game ran more than twice as fast**, mostly from others' code costing less in this save and moment: The Dead Man's Switch fell
+  from 8.4% to 0.4% of ticking and Combat Extended from 11.4% to 4.8%. Another save with 140 fewer pawns, so the whole tick is not
+  comparable; ours, in ms a tick, is the fairer figure.
+- **Ours is about a third lower** a tick. Our share rose only because the whole tick shrank.
+- **The radio net's pass is steady, not a storm**: about 50 ms in every 5 seconds over the minute, from its once-a-second pass on each
+  map (`recomputeIntervalTicks`, 60), never from being marked out of date again and again.
+- **What is largest of ours** (`perf.py savings`): factory belts 0.18 ms a tick, the comp lookup lock's "nothing built on it" 0.10, the
+  radio net's own work 0.10, belts waking stuck ones 0.10. Nothing new of ours above 0.1.
+- **One small saving taken at once** (Framework 0.497.1): the night drive's and the power lines' `Current` asked the world for their
+  component on every call, about 0.03 ms a tick between them. They, and three more like them, now keep it (`KeptWorldPart`), and a code
+  guard (kept-world-part) refuses a new one.
+- **166 errors in the log** in the minute, all "Attempted to access a tile with ID #, but it is out of range". No stack in the summary
+  says whose; read with `python scripts/triage-log.py` on the owner's `Player.log` before calling it ours or another mod's.
+
 ## Measuring it
 
 Same save (PG11), same view, zoom and speed, 60 seconds each, in D'thorga Companion:

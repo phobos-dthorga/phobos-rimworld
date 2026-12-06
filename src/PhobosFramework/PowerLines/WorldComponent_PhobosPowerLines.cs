@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,7 +35,10 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
 
     public WorldComponent_PhobosPowerLines(World world) : base(world) { }
 
-    public static WorldComponent_PhobosPowerLines? Current => Find.World?.GetComponent<WorldComponent_PhobosPowerLines>();
+    static readonly KeptWorldPart<WorldComponent_PhobosPowerLines> kept = new();
+
+    /// <summary>The loaded world's, kept once found (Framework 0.497.1: it was looked up on every call).</summary>
+    public static WorldComponent_PhobosPowerLines? Current => kept.Get();
 
     /// <summary>Raised by one whenever a stretch, a job or a contract changes, for whatever keeps what it read.</summary>
     public int Version { get; private set; }

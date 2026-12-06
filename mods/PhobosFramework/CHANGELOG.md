@@ -82,6 +82,18 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.497.1] - 2026-12-06 - Draft
+
+A small saving found in the owner's recording of 6 Dec 2026 (08:53, two maps). Not yet tested in game. No setting is new.
+
+### Fixed
+
+- **The night drive, the power lines, the skies, road work and caravan cooking keep their world record** once found, where each looked it up among the world's records on every call; the night drive's check alone asked about 0.03 ms a tick in that recording.
+
+### For modders
+
+- **KeptWorldPart** (Persistence) holds one world component, looked up once for each world loaded. A code guard (kept-world-part) refuses a new static property that asks the world for its component on every call.
+
 ## [0.497.0] - 2026-12-06 - Draft
 
 The UI kit's waterfall takes a screen's own colours. Not yet tested in game (row 1978). No setting is new.

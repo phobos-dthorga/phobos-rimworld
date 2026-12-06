@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
@@ -61,7 +62,10 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
 
     public WorldComponent_PhobosSkies(World world) : base(world) { }
 
-    public static WorldComponent_PhobosSkies? Current => Find.World?.GetComponent<WorldComponent_PhobosSkies>();
+    static readonly KeptWorldPart<WorldComponent_PhobosSkies> kept = new();
+
+    /// <summary>The loaded world's, kept once found (Framework 0.497.1: it was looked up on every call).</summary>
+    public static WorldComponent_PhobosSkies? Current => kept.Get();
 
     /// <summary>Whether the player has anything on that uses them.</summary>
     public static bool InUse => FrameworkMod.Settings.helpersShotDown || FrameworkMod.Settings.aircraftShotAt && OptionalMods.IsActive(OptionalMods.VehicleFramework);

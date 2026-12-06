@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -40,7 +41,10 @@ public class NightDriving : WorldComponent
     {
     }
 
-    public static NightDriving? Current => Find.World?.GetComponent<NightDriving>();
+    static readonly KeptWorldPart<NightDriving> kept = new();
+
+    /// <summary>The loaded world's, kept once found (Framework 0.497.1: it was looked up on every call).</summary>
+    public static NightDriving? Current => kept.Get();
 
     public static bool Enabled => VehicleSystemsMod.Settings.driveThroughNight;
 

@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Vehicles.Rules;
@@ -89,7 +90,10 @@ public class PhobosCaravanCooking : WorldComponent
     /// <summary>The kitchen each caravan carries, as last looked. Derived, never saved.</summary>
     readonly Dictionary<int, (int tick, PhobosCaravanCookingExtension? kitchen)> kitchens = new();
 
-    public static PhobosCaravanCooking? Current => Find.World?.GetComponent<PhobosCaravanCooking>();
+    static readonly KeptWorldPart<PhobosCaravanCooking> kept = new();
+
+    /// <summary>The loaded world's, kept once found (Framework 0.497.1: it was looked up on every call).</summary>
+    public static PhobosCaravanCooking? Current => kept.Get();
 
     /// <summary>Whether this caravan stops for a meal while it drives through the night, instead of simmering on the move.</summary>
     public bool WantsHalts(Caravan caravan) => mealHalts.Contains(caravan.ID);

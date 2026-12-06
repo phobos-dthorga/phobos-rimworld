@@ -156,7 +156,9 @@ here, 6 Dec 2026, "for other sessions to follow"). The order is the agent's lean
 - **Take claims** for the version numbers, test rows and files you will use (`python -m phobos_modkit claims take ... --by <session>`, from
   `external/phobos-modkit/python`), and release them once committed.
 - **Ask the owner before any `python scripts/perf.py` recording** (it attaches to their game; they save first). Slices marked "perf" owe a
-  recording before and after, kept in the record.
+  recording before and after, kept in the record. **The before is `20261206-085321`** (Framework 0.477.0, Radio 0.233.0, before every
+  slice; [performance savings](performance-savings.md)): ours 1.14 ms a tick, the radio net's pass 0.26. Each slice's "owed" below is now
+  the after.
 - **Ask before any paid art**, with its cost stated first. Slices marked "art" need it.
 - **When a slice is built**: its record's status line says so (`**Status (date):**`), its rows are marked built, its changelog entry goes in
   the same commit, a test row is added with a `Seen.Note` where the behaviour happens (`config/test-evidence.json`), and any setting added
