@@ -54,6 +54,35 @@ public static class AirborneEvasion
 
     /// <summary>Notes a dodge for the test list.</summary>
     public static void Noted(VehiclePawn vehicle) => Seen.Note("aircraft.own-evasion", vehicle);
+
+    /// <summary>
+    /// The chance this shot at an aircraft in the air goes for its flares or chaff instead (Framework 0.482.0; slice 12 of the 6 Dec 2026
+    /// round, ACM9 to ACM12). The shot first starts a salvo where the aircraft dispenses by itself (<see cref="AirCombat.AutoSalvo"/>). While a
+    /// salvo is in the air, a guided shot has its roll by its seeker (<see cref="Seekers"/>, <c>LureRule</c>) and a rocket may go for a flare;
+    /// a bullet is never lured, though the salvo's dodge bonus still helps an aircraft that dodges. Any faction's aircraft alike.
+    /// </summary>
+    public static float LureFor(VehiclePawn vehicle, Thing? launcher, ThingDef? shot, out string kind)
+    {
+        kind = "";
+        if (shot == null || launcher == vehicle || !vehicle.Spawned || vehicle.Destroyed || !OnMapFlight.Airborne(vehicle)) return 0f;
+        AirCombat.AutoSalvo(vehicle);
+        if (!AirCombat.SalvoActive(vehicle)) return 0f;
+        Phobos.Framework.Rules.SeekerKind seeker = Seekers.Of(shot);
+        if (seeker != Phobos.Framework.Rules.SeekerKind.None)
+        {
+            kind = seeker.ToString();
+            return (float)AirCombat.LureChance(vehicle, seeker, int.MaxValue);
+        }
+        if (!Seekers.IsRocket(shot)) return 0f;
+        kind = "Rocket";
+        return (float)AirCombat.RocketLureChance(vehicle, int.MaxValue);
+    }
+
+    /// <summary>Notes a shot lured, by what it homed on, for the test list.</summary>
+    public static void NotedLure(VehiclePawn vehicle, string kind)
+    {
+        if (Seen.Wants("aircraft.lured", vehicle, kind)) Seen.Note("aircraft.lured", vehicle, kind, kind);
+    }
 }
 
 /// <summary>
@@ -69,6 +98,14 @@ public static class AirborneEvasionLaunchPatch
     public static void Prefix(Projectile __instance, Thing launcher, Vector3 origin, ref LocalTargetInfo usedTarget)
     {
         if (usedTarget.Thing is not VehiclePawn vehicle || __instance.def?.projectile is not { flyOverhead: false }) return;
+        // Framework 0.482.0 (ACM9 to ACM12): lured to the flares or chaff behind it first, then dodged.
+        float lure = AirborneEvasion.LureFor(vehicle, launcher, __instance.def, out string kind);
+        if (lure > 0f && Rand.Chance(lure) && AirborneEvasion.TryMissCell(vehicle, origin, out IntVec3 lured))
+        {
+            usedTarget = lured;
+            AirborneEvasion.NotedLure(vehicle, kind);
+            return;
+        }
         float chance = AirborneEvasion.ChanceFor(vehicle, launcher);
         if (chance <= 0f || !Rand.Chance(chance) || !AirborneEvasion.TryMissCell(vehicle, origin, out IntVec3 cell)) return;
         usedTarget = cell;
@@ -99,7 +136,17 @@ public static class AirborneEvasionCombatExtendedPatch
     public static void Postfix(object __instance, Thing thing, ref bool __result)
     {
         if (!__result || thing is not VehiclePawn vehicle || __instance is not Thing shot || shot.def?.projectile is not { flyOverhead: false }) return;
-        float chance = AirborneEvasion.ChanceFor(vehicle, launcherField?.GetValue(shot) as Thing);
+        Thing? launcher = launcherField?.GetValue(shot) as Thing;
+        // Framework 0.482.0 (ACM9 to ACM12): lured first, rolled once for each shot and aircraft. Under Combat Extended the shot is first
+        // seen here, as it reaches the aircraft, so an automatic salvo goes then [A].
+        float lure = AirborneEvasion.LureFor(vehicle, launcher, shot.def, out string kind);
+        if (lure > 0f && Rand.ChanceSeeded(lure, Gen.HashCombineInt(shot.thingIDNumber, vehicle.thingIDNumber + 1)))
+        {
+            __result = false;
+            AirborneEvasion.NotedLure(vehicle, kind);
+            return;
+        }
+        float chance = AirborneEvasion.ChanceFor(vehicle, launcher);
         if (chance <= 0f || !Rand.ChanceSeeded(chance, Gen.HashCombineInt(shot.thingIDNumber, vehicle.thingIDNumber))) return;
         __result = false;
         AirborneEvasion.Noted(vehicle);

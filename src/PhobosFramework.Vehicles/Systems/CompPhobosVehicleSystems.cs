@@ -4041,12 +4041,24 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             {
                 defaultLabel = "PhobosAirCombat_SalvoGizmo".Translate(),
                 defaultDesc = "PhobosAirCombat_SalvoGizmoDesc".Translate(AirCombat.SalvoCartridges(Vehicle).Named("COUNT"), AirCombat.Cartridges(Vehicle).Named("LEFT"),
-                    AirCombat.SalvoSeconds.Named("SECONDS")),
+                    AirCombat.SalvoSeconds(Vehicle).Named("SECONDS")),
                 icon = AirCombat.CartridgeIcon,
                 action = () => AirCombat.MapSalvoNow(Vehicle, When_Airborne.Airborne(this, live: true)),
             };
             if (refusal != null) salvo.Disable(refusal);
             yield return salvo;
+            // Framework 0.482.0 (ACM9; the owner's card of 6 Dec 2026, "Off by default"): a salvo by itself when shot at, per aircraft.
+            if (Vehicle.Faction == Faction.OfPlayer && Vehicle.GetComp<CompPhobosDispensers>() is { } dispensers)
+            {
+                yield return new Command_Toggle
+                {
+                    defaultLabel = "PhobosAirCombat_AutoSalvoGizmo".Translate(),
+                    defaultDesc = "PhobosAirCombat_AutoSalvoGizmoDesc".Translate(Vehicle.LabelShort.Named("VEHICLE")),
+                    icon = AirCombat.CartridgeIcon,
+                    isActive = () => dispensers.Automatic,
+                    toggleAction = () => dispensers.SetAutomatic(!dispensers.Automatic),
+                };
+            }
         }
         if (Repairs.AnyFieldFixable)
         {

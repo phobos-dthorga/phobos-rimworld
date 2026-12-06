@@ -125,14 +125,16 @@ public sealed class AircraftTrack : IAirTrack
             Framework.Defs.PhobosRulesDef.Current<PhobosAirCombatRulesDef>().climbTiles);
     }
 
-    /// <summary>Countermeasures (A16): a shot is less likely to hit, and a lock takes longer, while the dispensers have cartridges to fire.</summary>
+    /// <summary>Countermeasures (A16): a lock takes longer while the dispensers have cartridges to fire; since Framework 0.482.0 a shot is
+    /// lured by the salvo fired at its launch (ACM13), where before it was less likely to hit for as long as cartridges lasted.</summary>
     public void ModifyDefense(AirDefenseQuery query, ref float value)
     {
         if (Vehicle is not { } vehicle || query == null) return;
         switch (query.Stat)
         {
             case AirDefenseStat.HitChance:
-                value *= AirCombat.HitChanceFactor(vehicle);
+                // Framework 0.482.0 (ACM13): the salvo fired at its launch, by the one rule; its interceptors home on radar [A].
+                value *= AirCombat.HitChanceFactor(vehicle) * AirCombat.WorldLureFactor(vehicle, Phobos.Framework.Rules.SeekerKind.Radar);
                 break;
             case AirDefenseStat.LockTicks:
                 value *= AirCombat.LockTimeFactor(vehicle);

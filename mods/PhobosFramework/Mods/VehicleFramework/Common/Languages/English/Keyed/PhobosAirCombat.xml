@@ -25,7 +25,10 @@
   <!-- Framework 0.366.0 (the vehicle standard's batch 4): down in the dark on unlit ground with no landing lights burning. -->
   <PhobosAirCombat_RoughLandingDark>The {VEHICLE} came down hard: it landed in the dark with no landing lights and nothing lighting the ground. Its landing gear needs repair.</PhobosAirCombat_RoughLandingDark>
   <PhobosAirCombat_SalvoGizmo>Chaff and flares</PhobosAirCombat_SalvoGizmo>
-  <PhobosAirCombat_SalvoGizmoDesc>Fire a salvo of chaff and flares. For {SECONDS} seconds the aircraft is harder to hit.\n\nUses {COUNT} cartridges; {LEFT} in the dispensers. Haulers load more into them while the aircraft is parked.</PhobosAirCombat_SalvoGizmoDesc>
+  <PhobosAirCombat_SalvoGizmoDesc>Fire a salvo of chaff and flares. For {SECONDS} seconds, while they are in the air, a heat-seeking missile may go for the flares, a radar-guided one for the chaff, and a rocket for a flare; one fired on the warning receiver's cue is likelier to work.\n\nUses {COUNT} cartridges; {LEFT} in the dispensers. Haulers load more into them while the aircraft is parked.</PhobosAirCombat_SalvoGizmoDesc>
+  <!-- Framework 0.482.0 (ACM9). -->
+  <PhobosAirCombat_AutoSalvoGizmo>Automatic chaff and flares</PhobosAirCombat_AutoSalvoGizmo>
+  <PhobosAirCombat_AutoSalvoGizmoDesc>On: {VEHICLE} fires a salvo by itself when anything is fired at it, unless one is already in the air. It uses cartridges on every burst of fire. Off: only when you press the salvo button.</PhobosAirCombat_AutoSalvoGizmoDesc>
   <PhobosAirCombat_SalvoFired>The {VEHICLE} fires chaff and flares. {LEFT} cartridges left aboard.</PhobosAirCombat_SalvoFired>
   <PhobosAirCombat_SalvoNotAirborne>The {VEHICLE} must be in the air to fire chaff and flares.</PhobosAirCombat_SalvoNotAirborne>
   <PhobosAirCombat_SalvoDispensersOut>The {VEHICLE}'s chaff and flare dispensers are out: repair its avionics or restore its power.</PhobosAirCombat_SalvoDispensersOut>
@@ -81,4 +84,5 @@ Radar and radios: each at half strength, the radar reaching about seven tenths a
   <PhobosEnemySky_Confirm>The {VEHICLE} would come within reach of:\n{THREATS}\n\nAltogether the chance that it is hit is {CHANCE}%, and there may be others that you do not know of. A stop on the way can take it round.\n\nSend it all the same?</PhobosEnemySky_Confirm>
   <PhobosEnemySky_Hit>The {VEHICLE} was hit by {SITE}.</PhobosEnemySky_Hit>
   <PhobosEnemySky_Missed>{SITE} fired at the {VEHICLE} and missed.</PhobosEnemySky_Missed>
+  <PhobosEnemySky_Lured>{SITE} fired at the {VEHICLE}: its chaff and flares drew the missile off.</PhobosEnemySky_Lured>
 </LanguageData>

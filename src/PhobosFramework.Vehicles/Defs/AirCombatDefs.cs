@@ -92,9 +92,25 @@ public class PhobosAirCombatRulesDef : PhobosRulesDef
     public float ecmPodMissChance = 0.3f;
     public float ecmPodHitChanceFactor = 0.8f;
     public float ecmPodLockTimeFactor = 1.4f;
-    /// <summary>On a map (the Harrier's button): the dodge chance a salvo adds, for this many ticks.</summary>
+    /// <summary>On a map (the Harrier's button): the dodge chance a salvo adds. Since Framework 0.482.0 (ACM12) it lasts while the salvo's
+    /// flares are in the air (its programme and a flare's burn), and <see cref="mapSalvoTicks"/> is no longer read.</summary>
     public float mapSalvoEvasionBonus = 0.25f;
     public int mapSalvoTicks = 600;
+
+    // ---- Luring (slice 12 of the 6 Dec 2026 round; ACM9 to ACM13, LureRule) ----
+
+    /// <summary>The chance each flare lures a heat seeker, and each chaff bundle a radar-guided one, in a salvo fired on a warning receiver's
+    /// cue; fired late, by eye, the chance is multiplied by <see cref="lureLateFactor"/>. Authored.</summary>
+    public float lurePerFlare = 0.35f;
+    public float lurePerChaff = 0.3f;
+    public float lureLateFactor = 0.5f;
+    /// <summary>The chance each flare draws an unguided rocket instead (ACM12). Authored.</summary>
+    public float rocketLurePerFlare = 0.15f;
+    /// <summary>On the world map, how long after a salvo a missile arriving is still met by it, in ticks (a missile in flight takes a while to
+    /// reach its aircraft there). Authored.</summary>
+    public int worldLureTicks = 2500;
+    /// <summary>The chance a flare that reaches dry ground starts a fire there, with the setting on (ACM18). Authored.</summary>
+    public float flareFireChance = 0.1f;
 
     // ---- Evasion (A12) ----
 

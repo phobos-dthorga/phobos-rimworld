@@ -77,6 +77,25 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.482.0] - 2026-12-06 - Draft
+
+Chaff and flares that draw missiles off, by what each missile homes on, on a map and over the world map alike. Not yet tested in game (row 1957). One setting is new (Flares can start fires, off). The design is docs/development/aircraft-countermeasures.md (ACM9 to ACM13, ACM15, ACM18).
+
+### Added
+
+- **Missiles go for the flares or the chaff** (ACM10 and ACM11, slice 12 of the 6 Dec 2026 round): while a salvo is in the air, a heat-seeking missile fired at the aircraft may go for its flares and a radar-guided one for its chaff, one roll for each missile, likelier with more cartridges in the salvo and half as likely without the warning receiver's cue. A missile drawn off misses to one side. The Dead Man's Switch - Expedition's Stinger seeks heat and The Dead Man's Switch's 9M311 is drawn by chaff; another author's missile whose name says it is guided or homing counts as a heat seeker. Rockets may go for a flare too, less often (ACM12); bullets are only dodged, as before.
+- **Automatic chaff and flares, a switch on each aircraft, off to start** (ACM9): on, the aircraft fires a salvo by itself whenever something is fired at it over a map, unless one is still in the air. Other factions' aircraft always do. Every aircraft with our dispensers has the salvo button and the switch (ACM15).
+- **Flares can start fires, a setting, off to start** (ACM18): on, a flare that burns out over dry ground may start a fire there; never in rain or snow, under a roof, on water, or on bare rock or floors.
+
+### Changed
+
+- **Over the world map, each missile launched at an aircraft is drawn off or not by the same rule** (ACM13): before, every hit chance was cut to six tenths for as long as cartridges lasted. A missile drawn off sends a message and does nothing. A shot under Combat Extended starts its salvo as it reaches the aircraft.
+- **A salvo's dodge bonus lasts while its flares burn**, the programme's seconds and the flares' burn together, not a fixed 10 seconds (ACM12).
+
+### For modders
+
+- **LureRule and SeekerKind** in the core's Rules, with tests: the chance a salvo draws a seeker off. **PhobosSeekerExtension** on a projectile's Def says what it homes on (Heat, Radar or None); PhobosSkySiteDef.seeker says it for a world-map missile site, Radar by default. MapComponent_PhobosFlares.Landed is called with each flare that burns out.
+
 ## [0.481.0] - 2026-12-06 - Draft
 
 An aircraft's radar is a device with an on and standby switch, running costs and a weather radar beside it. Not yet tested in game (row 1956). No setting is new. The design is docs/development/radar-on-the-move.md (RMV1, RMV2, RMV8).

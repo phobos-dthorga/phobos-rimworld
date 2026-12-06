@@ -154,6 +154,12 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1957": {"parts": {
+      "a salvo goes by itself": ["aircraft.auto-salvo"],
+      "A missile now and then goes off to one side": ["aircraft.lured"],
+      "drew the missile off": ["aircraft.world-lured"],
+      "a fire starts where flares land": ["aircraft.flare-fire"]
+    }},
     "1956": {"parts": {
       "open the scope": ["radio.carried-radar-scope"],
       "what flies there": ["radio.carried-radar-contact"],

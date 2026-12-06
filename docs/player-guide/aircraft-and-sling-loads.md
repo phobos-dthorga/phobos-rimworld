@@ -224,7 +224,12 @@ aircraft within about 40, 90 or 150 km ([where they are](help-from-other-faction
 - **Haulers load them into a parked aircraft's dispensers**, once ten or more are missing. **Never into its cargo**: cartridges there are
   not fired.
 - **60 in a Harrier, 128 in a Hind**; the Chinook (120) and Caracal (60) once their **Self-Protection Suite** is fitted.
-- **Two go at every missile.** With a working warning receiver a hit is much less likely; without, they fire late.
-- **Enemy Harriers and Hinds carry them too**, and one you capture keeps what is left.
+- **Two go at every missile.** Each missile is then drawn off or not: **flares lure heat seekers, chaff lures radar-guided ones.**
+  With a working warning receiver they go in time and work better; without, they go late and work half as well.
+- **Over a map, press the salvo button, or switch on "Automatic chaff and flares"** (off to start): it fires a salvo whenever anything
+  is fired at the aircraft, unless one is already in the air, so it uses cartridges fast. A missile fired while the salvo is in the air
+  may go for it, a rocket may go for a flare, and bullets are only dodged. Every aircraft with dispensers has the buttons.
+- **Enemy aircraft fire theirs by themselves**, and one you capture keeps what is left.
+- **Flares can start fires** where they land on dry grass, a setting that is off to start.
 
 How flight works underneath: [flight](../development/systems/flight.md).

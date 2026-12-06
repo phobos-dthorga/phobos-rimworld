@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- D'thorga Framework 0.482.0 (docs/development/aircraft-countermeasures.md, ACM10): what other authors' anti-aircraft missiles home on, so
+       flares lure the heat seekers and chaff the radar-guided ones. Marks the Defs only; nothing else about them changes. Each does nothing
+       where its mod is not loaded. A guided shot not named here is read by its name (Seekers.cs). Not yet tested in game. -->
+
+  <!-- The Dead Man's Switch - Expedition's Stinger: an infrared seeker, as the real one. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="DMSE_Projectile_Stinger"]</xpath>
+    <value>
+      <li Class="Phobos.VehicleSystems.PhobosSeekerExtension">
+        <seeker>Heat</seeker>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- The Dead Man's Switch's 9M311 (Tunguska): steered by command along its tracking radar's line, so chaff that blinds the radar is the
+       nearest lure [A]. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Bullet_9M311_SAM"]</xpath>
+    <value>
+      <li Class="Phobos.VehicleSystems.PhobosSeekerExtension">
+        <seeker>Radar</seeker>
+      </li>
+    </value>
+  </Operation>
+</Patch>

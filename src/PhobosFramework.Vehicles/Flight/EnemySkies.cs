@@ -103,6 +103,15 @@ public static class EnemySkies
     {
         AirCombat.Heard(flight, AirCombat.Warning.Launched, site.Place);
         WorldComponent_PhobosSkies.Current?.Learn(site, "fired");
+        // Framework 0.482.0 (ACM13): the salvo fired at the launch has its roll against the missile's seeker, by the one rule (LureRule).
+        double lure = AirCombat.WorldLureChance(vehicle, site.Def.seeker);
+        if (lure > 0.0 && Rand.Chance((float)lure))
+        {
+            if (Seen.Wants("aircraft.world-lured", vehicle)) Seen.Note("aircraft.world-lured", vehicle, site.Says, site.Def.seeker.ToString());
+            if (vehicle.Faction == Faction.OfPlayer)
+                Messages.Message("PhobosEnemySky_Lured".Translate(vehicle.LabelShort.Named("VEHICLE"), site.Says.Named("SITE")).Resolve(), new GlobalTargetInfo(flight), MessageTypeDefOf.PositiveEvent);
+            return;
+        }
         bool hit = Rand.Chance(chance);
         string says = site.Says + ": " + SkyRule.Percent(chance) + "%";
         Seen.Note("aircraft.enemy-sky", vehicle, says, hit ? "hit" : "missed");

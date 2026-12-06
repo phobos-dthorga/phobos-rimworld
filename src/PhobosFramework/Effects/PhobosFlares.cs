@@ -123,6 +123,12 @@ public sealed class MapComponent_PhobosFlares : MapComponent
 
     public MapComponent_PhobosFlares(Map map) : base(map) { }
 
+    /// <summary>
+    /// Told of each flare that has reached the ground as it burns out (slice 12 of the 6 Dec 2026 round, ACM18): where a mod hangs fires on
+    /// it (D'thorga Framework's vehicles, behind their setting). Null: nothing listens, and it costs nothing.
+    /// </summary>
+    public static System.Action<Map, IntVec3>? Landed;
+
     public static MapComponent_PhobosFlares? For(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosFlares>(map);
 
     /// <summary>How many flares and chaff bundles are out or about to leave.</summary>
@@ -187,6 +193,8 @@ public sealed class MapComponent_PhobosFlares : MapComponent
             if (age >= f.look.lifeSeconds)
             {
                 flares.RemoveAt(i);
+                // A flare falls for no longer than it burns, so by now it lies on the ground.
+                if (Landed != null && f.look.fallSeconds <= f.look.lifeSeconds && f.ground.ToIntVec3() is { } landed && landed.InBounds(map)) Landed(map, landed);
                 continue;
             }
             f.ground += f.velocity * step;

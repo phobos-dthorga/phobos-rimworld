@@ -15,6 +15,9 @@ public class PhobosSkySiteDef : Def
 {
     /// <summary>How far its missiles fly; 0 for a site that only looks.</summary>
     public float missileTiles;
+    /// <summary>What its missiles home on (slice 12 of the 6 Dec 2026 round, ACM13): chaff lures radar, flares heat. Radar, as a site's
+    /// missiles are guided by its own radar [A].</summary>
+    public Phobos.Framework.Rules.SeekerKind seeker = Phobos.Framework.Rules.SeekerKind.Radar;
     /// <summary>How far its own radar sees, before the horizon.</summary>
     public float radarTiles;
     /// <summary>How far it warns the missiles of its own side, which reach further and hit better for it; 0 for none.</summary>

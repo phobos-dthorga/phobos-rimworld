@@ -178,11 +178,13 @@ public static class AirCombat
         {
             // Framework 0.480.0 (ACM16): his flares are the one stock; on the world map (he has no side there) a salvo is his salvo.
             if (!AuthorFlares.Spend(vehicle)) return false;
+            RememberSalvo(vehicle);
             if (Seen.Wants("aircraft.author-flares-spent", vehicle)) Seen.Note("aircraft.author-flares-spent", vehicle, AuthorFlares.Count(vehicle) + " left");
             if (!vehicle.Spawned) VehicleMotionFx.WorldSalvo(vehicle);
             return true;
         }
         if (Magazine(vehicle) is not { } magazine || !magazine.Spend(SalvoCartridges(vehicle))) return false;
+        RememberSalvo(vehicle);
         Seen.Note("aircraft.countermeasures-salvo", vehicle);
         // Framework 0.326.0: fired over a map, the salvo is seen, flares and chaff. Framework 0.479.0 (ACM8): over the world map, a brief
         // flash on the aircraft's world icon.
@@ -206,11 +208,66 @@ public static class AirCombat
         PhobosAirCombatRulesDef rules = Rules;
         bool jammer = JammerWorks(vehicle);
         if (jammer) Seen.Note("aircraft.jammer-cover", vehicle);
-        float factor = (float)AirCombatRule.HitChanceFactor(Works(vehicle, CountermeasuresQuantity) || jammer,
-            Cartridges(vehicle) >= SalvoCartridges(vehicle) || jammer,
-            Works(vehicle, WarningQuantity), rules.hitChanceFactorCued, rules.hitChanceFactorLate);
+        // Framework 0.482.0 (ACM13): the dispensers no longer stand here as a factor for as long as cartridges last; each missile launched
+        // has its own lure roll by the salvo fired at it (WorldLureFactor, LureRule). The infrared jammer, which needs no cartridges, keeps it.
+        float factor = jammer ? (float)AirCombatRule.HitChanceFactor(true, true, Works(vehicle, WarningQuantity), rules.hitChanceFactorCued, rules.hitChanceFactorLate) : 1f;
         // A self-protection jamming pod deceives the defence's radar as well (Framework 0.226.0).
         return EcmPod.Works(vehicle) ? factor * rules.ecmPodHitChanceFactor : factor;
+    }
+
+    // ---- Luring (Framework 0.482.0; slice 12 of the 6 Dec 2026 round, ACM9 to ACM13) ----
+
+    sealed class SalvoMemory
+    {
+        public int tick = -999999;
+        public int flares;
+        public int chaff;
+        public bool cued;
+    }
+
+    static readonly ConditionalWeakTable<VehiclePawn, SalvoMemory> lastSalvo = new();
+
+    /// <summary>Remembers what the salvo just fired held, and whether the warning receiver cued it, for the lure rolls that meet it.</summary>
+    static void RememberSalvo(VehiclePawn vehicle)
+    {
+        SalvoMemory memory = lastSalvo.GetOrCreateValue(vehicle);
+        int cartridges = SalvoCartridges(vehicle), flares = SalvoFlares(vehicle);
+        memory.tick = Find.TickManager.TicksGame;
+        memory.flares = flares;
+        memory.chaff = Math.Max(0, cartridges - flares);
+        memory.cued = Works(vehicle, WarningQuantity);
+    }
+
+    /// <summary>The chance the last salvo, fired within <paramref name="withinTicks"/>, lures a guided weapon of this seeker (LureRule).</summary>
+    public static double LureChance(VehiclePawn vehicle, SeekerKind seeker, int withinTicks)
+    {
+        if (!lastSalvo.TryGetValue(vehicle, out SalvoMemory? memory) || Find.TickManager.TicksGame - memory.tick > withinTicks) return 0.0;
+        PhobosAirCombatRulesDef rules = Rules;
+        return LureRule.Chance(seeker, memory.flares, memory.chaff, memory.cued, rules.lurePerFlare, rules.lurePerChaff, rules.lureLateFactor);
+    }
+
+    /// <summary>The chance the last salvo's flares, fired within <paramref name="withinTicks"/>, draw an unguided rocket (ACM12).</summary>
+    public static double RocketLureChance(VehiclePawn vehicle, int withinTicks) =>
+        lastSalvo.TryGetValue(vehicle, out SalvoMemory? memory) && Find.TickManager.TicksGame - memory.tick <= withinTicks
+            ? LureRule.RocketChance(memory.flares, Rules.rocketLurePerFlare) : 0.0;
+
+    /// <summary>On the world map (ACM13): the chance a missile of this seeker, launched at the aircraft, is lured by the salvo fired at its launch.</summary>
+    public static double WorldLureChance(VehiclePawn vehicle, SeekerKind seeker) => LureChance(vehicle, seeker, Rules.worldLureTicks);
+
+    /// <summary>The same as a factor on a hit chance, for another mod's air defence that multiplies factors (The Dead Man's Switch's).</summary>
+    public static float WorldLureFactor(VehiclePawn vehicle, SeekerKind seeker) => (float)LureRule.HitFactor(WorldLureChance(vehicle, seeker));
+
+    /// <summary>Whether this aircraft fires a salvo by itself when shot at on a map (ACM9): the player's by its switch, off to start; any other
+    /// faction's always.</summary>
+    public static bool AutoDispenses(VehiclePawn vehicle) =>
+        vehicle.Faction != Faction.OfPlayer || vehicle.GetComp<CompPhobosDispensers>() is { Automatic: true };
+
+    /// <summary>A shot was launched at the aircraft on a map: with automatic dispensing, a salvo goes, unless one is already in the air.</summary>
+    public static void AutoSalvo(VehiclePawn vehicle)
+    {
+        if (!AutoDispenses(vehicle) || !HasMapSalvo(vehicle) || MapSalvoRefusal(vehicle, true) != null) return;
+        MapSalvo(vehicle, true);
+        if (Seen.Wants("aircraft.auto-salvo", vehicle)) Seen.Note("aircraft.auto-salvo", vehicle, Cartridges(vehicle) + " left");
     }
 
     /// <summary>The factor chaff puts on the time a fire-control radar needs to lock on to this aircraft.</summary>
@@ -365,19 +422,13 @@ public static class AirCombat
         if (vehicles != null && !mapSalvoVehicles.Contains(vehicles)) mapSalvoVehicles.Add(vehicles);
     }
 
-    /// <summary>Whether this vehicle gets the salvo button: it carries dispensers and a tie-in scales its dodge chance.</summary>
+    /// <summary>Whether this vehicle gets the salvo button: it carries dispensers of ours. Since Framework 0.482.0 (ACM15) every such aircraft
+    /// does, as a salvo lures what comes for it; before, only one whose dodge a salvo added to.</summary>
     public static bool HasMapSalvo(VehiclePawn vehicle)
     {
         // Framework 0.480.0 (ACM16): his own button is the aircraft's one.
         if (AuthorFlares.Fitted(vehicle)) return false;
-        if (!CarriesCountermeasures(vehicle)) return false;
-        // Framework 0.203.0: an aircraft given our own dodge (AirborneEvasion) has a chance for a salvo to add to.
-        if (Carries(vehicle, fit => fit.mapEvasion > 0f)) return true;
-        foreach (Func<VehiclePawn, bool> check in mapSalvoVehicles)
-        {
-            if (check(vehicle)) return true;
-        }
-        return false;
+        return CarriesCountermeasures(vehicle);
     }
 
     /// <summary>Whether a salvo fired on a map still covers the aircraft.</summary>
@@ -385,8 +436,13 @@ public static class AirCombat
         salvoUntil.TryGetValue(vehicle, out StrongBox<int>? until) && Find.TickManager.TicksGame < until.Value;
 
 
-    /// <summary>How long a salvo fired from the map lasts, in seconds at normal speed, for its button's text (from the rules' ticks).</summary>
-    public static int SalvoSeconds => Math.Max(1, (int)Math.Round(Rules.mapSalvoTicks / (double)GenTicks.TicksPerRealSecond));
+    /// <summary>How long a salvo fired from the map covers the aircraft, in ticks (Framework 0.482.0, ACM12): while its flares are in the air,
+    /// its programme and then a flare's burn.</summary>
+    public static int SalvoTicks(VehiclePawn vehicle) =>
+        Math.Max(1, (int)Math.Round((SalvoProgrammeSeconds(vehicle) + PhobosRulesDef.Current<PhobosVehicleFxRulesDef>().flareSeconds) * GenTicks.TicksPerRealSecond));
+
+    /// <summary>The same in seconds at normal speed, for its button's text.</summary>
+    public static int SalvoSeconds(VehiclePawn vehicle) => Math.Max(1, (int)Math.Round(SalvoTicks(vehicle) / (double)GenTicks.TicksPerRealSecond));
 
     /// <summary>The cartridges' own picture, for the salvo button; if it cannot be found, our switch icon, never the game's red cross.</summary>
     public static UnityEngine.Texture2D CartridgeIcon =>
@@ -409,7 +465,7 @@ public static class AirCombat
     {
         if (MapSalvoRefusal(vehicle, airborne) is { } refusal) return refusal;
         SpendSalvo(vehicle);
-        salvoUntil.GetOrCreateValue(vehicle).Value = Find.TickManager.TicksGame + Rules.mapSalvoTicks;
+        salvoUntil.GetOrCreateValue(vehicle).Value = Find.TickManager.TicksGame + SalvoTicks(vehicle);
         Seen.Note("aircraft.map-salvo", vehicle);
         return null;
     }

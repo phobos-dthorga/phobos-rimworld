@@ -37,6 +37,12 @@ public sealed class CompPhobosDispensers : VehicleComp, IThingHolder
 {
     ThingOwner<Thing> magazine;
     bool settled;
+    bool automatic;
+
+    /// <summary>Whether it fires a salvo by itself when shot at on a map (Framework 0.482.0, ACM9): the player's switch, off to start.</summary>
+    public bool Automatic => automatic;
+
+    public void SetAutomatic(bool on) => automatic = on;
 
     public CompPhobosDispensers() => magazine = new ThingOwner<Thing>(this);
 
@@ -204,6 +210,7 @@ public sealed class CompPhobosDispensers : VehicleComp, IThingHolder
         base.PostExposeData();
         Scribe_Deep.Look(ref magazine, "PhobosDispensers_Magazine", this);
         Scribe_Values.Look(ref settled, "PhobosDispensers_Settled");
+        Scribe_Values.Look(ref automatic, "PhobosDispensers_Automatic");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) magazine ??= new ThingOwner<Thing>(this);
     }
 }
