@@ -77,6 +77,23 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.481.0] - 2026-12-06 - Draft
+
+An aircraft's radar is a device with an on and standby switch, running costs and a weather radar beside it. Not yet tested in game (row 1956). No setting is new. The design is docs/development/radar-on-the-move.md (RMV1, RMV2, RMV8).
+
+### Added
+
+- **A weather radar for any aircraft** (RMV2, slice 11 of the 6 Dec 2026 round): fitted on the same mount as the nose radar, one or the other, for 20 steel, 5 components and 1 advanced component after microelectronics. It shows the rain where the aircraft is and aircraft close by on the Radio Framework's scope, draws 8 A, and gives no help with aim.
+
+### Changed
+
+- **The nose radar starts on standby, and costs to run** (RMV1 and RMV8, slice 11; the owner's words of 6 Dec 2026, that a radar left running in a parked vehicle should cost wear, fuel and battery): its load is now a switch. Switched on, it draws its 20 A as before (the battery with the engine off, the alternator and so fuel with it running), wears its mount by a fiftieth of its health in ten hours of running down to a quarter at worst, and can be heard by other factions with the Radio Framework. **On standby it is silent and sees nothing, so its help with aim in rain, fog and snow needs it switched on**; before, it always helped and always drew its power. Another faction's radar is always on. Whether ours should start on is a question for the owner (a decision card).
+- **A faction that heard an aircraft's radar is ready for it**: its missile sites reach as far as when their own radar station sees it, for as long as the Radio Framework says.
+
+### For modders
+
+- **CarriedRadars and CarriedRadarExtension**: a fitting that grants CarriedRadar and carries the extension (kind, frequency, peak power, gain, noise figure and bandwidth, sector, mount height, a limit on aircraft, rain) is a carried radar, its feed's load its switch. WorldComponent_PhobosSkies.NoteHeard and HeardLately keep which faction heard which thing transmit, saved.
+
 ## [0.480.0] - 2026-12-06 - Draft
 
 One flare stock on Potemkin Villager's aircraft once his own suite is fitted. Not yet tested in game (row 1953). No setting is new. The design is docs/development/aircraft-countermeasures.md (ACM16).

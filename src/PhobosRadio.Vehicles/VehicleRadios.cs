@@ -70,6 +70,10 @@ public static class VehicleRadios
         // Radio 0.75.0 (EW10, EW3): the radio jamming pod, over a map in the air and over a world tile in flight, joins that list.
         Phobos.Framework.Emitters.EmitterList.Register(RadioJammerPods.OnMap);
         Phobos.Framework.Emitters.EmitterList.RegisterWorld(RadioJammerPods.Overhead);
+        // Slice 11 of the 6 Dec 2026 round (RMV9): a carried radar that transmits is an emitter too, and other factions hear it.
+        Phobos.Framework.Emitters.EmitterList.Register(CarriedRadarEmitters.OnMap);
+        Phobos.Framework.Emitters.EmitterList.RegisterWorld(CarriedRadarEmitters.Overhead);
+        RadioNet.Ticked += CarriedRadarHearing.Tick;
         // Radio 0.42.0: a convoy is a place the world map's cover picture can be drawn for, and the picture's raised mast is the Datum's.
         WorldCover.Register(new ConvoyCoverSites());
         // Radio 0.44.0: the in-touch mood on the road reads a caravan's kept reach home, never working it out.
@@ -98,6 +102,8 @@ public static class VehicleRadios
             bool ours = def.comps.Exists(comp => comp is CompProperties_PhobosVehicleSystems);
             bool aircraft = def.GetCompProperties<CompProperties_VehicleLauncher>() != null;
             bool boat = def.type == VehicleType.Sea;
+            // Slice 11 of the 6 Dec 2026 round (RMV7): an aircraft of ours may carry a radar, and its scope's button is on the vehicle.
+            if (ours && aircraft && !def.comps.Exists(comp => comp is CompProperties_PhobosCarriedRadar)) def.comps.Add(new CompProperties_PhobosCarriedRadar());
             var radio = def.GetModExtension<VehicleRadioFitting>()?.fitting?.radio
                         ?? (ours ? (aircraft ? aviationRadio ?? kitRadio : boat ? marineRadio ?? kitRadio : kitRadio) : null);
             if (radio == null) continue;

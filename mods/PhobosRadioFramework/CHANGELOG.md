@@ -62,6 +62,20 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.236.0] - 2026-12-06 - Draft
+
+An aircraft's own radar has its own scope, and other factions can hear it. Not yet tested in game (row 1956). **One setting is new**: Other factions hear our carried radars (Radar page, Early warning; on). The design is docs/development/radar-on-the-move.md (RMV1, RMV2, RMV6 to RMV9).
+
+### Added
+
+- **An aircraft's own radar scope** (RMV6 and RMV7, slice 11 of the 6 Dec 2026 round): an aircraft carrying the nose radar or the new weather radar has a Radar scope button, on the map and in flight on the world map. Its picture is worked out from the aircraft's own antenna wherever it is, by the same sum as the colony's radars: the horizon from its height, high ground between, rain where it is, and the ground's clutter when it looks down on anything or at anything low. A nose radar looks in a sector ahead, drawn on the scope; a weather radar shows the rain where it is and aircraft only within 15 km. A click on a blip or a row goes there on the world map. On standby it sees nothing. Its picture does not yet reach home, and its contacts are not yet drawn on the world map.
+- **Other factions hear our carried radars** (RMV9, a new setting, on): while one of your aircraft's radars transmits, an enemy radar site within its own reach, with no high ground between and the horizon from the radar's height allowing, hears it. Its faction's missile sites are then ready for that aircraft for 6 hours, as if their own stations saw it, and a message says which site heard it. Standby keeps it quiet. It acts only with D'thorga Framework's Enemy air defences fire at your aircraft on. Their aircraft do not yet come looking.
+
+### For modders
+
+- **RadarPlanDisplay** draws a radar's plan display (rings, sweep, blips, a sector's edges), shared by the colony's scope and an aircraft's; the colony scope draws as before.
+- **A carried radar is an emitter** in D'thorga Framework's one list while it transmits (use Radar), on a map and over the world map.
+
 ## [0.235.0] - 2026-12-06 - Draft
 
 The planet turns under every satellite's orbit. Not yet tested in game (row 1955). No setting is new. The design is docs/development/satellite-planner.md (SPL1 to SPL4).

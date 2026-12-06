@@ -21,6 +21,27 @@
             "why": "Its author built it as a light helicopter with a small hook; ours would ask a hook rating no source confirmed",
             "from": "docs/development/transport-helicopters.md",
             "asked": "2026-12-06"
+        },
+        {
+            "id": "carried-radar-starts",
+            "question": "An aircraft's radar: on or on standby when it is first fitted, or when a save first loads with it?",
+            "context": "Slice 11 (RMV8) made the nose radar's power a switch. On standby it sees nothing, so its help with aim in rain, fog and snow needs it on; on, it draws 20 A, wears its mount and can be heard by enemy radar sites.",
+            "options": [
+                {
+                    "id": "standby",
+                    "label": "Standby, as built",
+                    "detail": "Nobody is heard or worn without choosing; a Harrier in a save loses the aim help until its radar is switched on"
+                },
+                {
+                    "id": "on",
+                    "label": "On",
+                    "detail": "The aim help carries on as before; the radar draws, wears and can be heard until switched off"
+                }
+            ],
+            "lean": "standby",
+            "why": "Your words were that running a radar should cost; starting on would spend that cost on players who never chose it",
+            "from": "docs/development/radar-on-the-move.md",
+            "asked": "2026-12-06"
         }
     ]
 }

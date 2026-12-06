@@ -165,6 +165,13 @@ public class RadioSettings : ModSettings
     public bool radarNoiseOnHf = true;
 
     /// <summary>
+    /// Whether other factions hear the player's carried radars (slice 11 of the 6 Dec 2026 round; RMV9 in docs/development/radar-on-the-move.md):
+    /// an enemy site that hears one warns its faction's missile sites of that vehicle for a few hours, and a message says so. Moderate risk,
+    /// told when it happens and avoided on standby, so on by default (the record's lean). It acts only with D'thorga Framework's enemy skies on.
+    /// </summary>
+    public bool carriedRadarHeard = true;
+
+    /// <summary>
     /// Whether a hostile settlement that hears a trader caravan asked for by radio may ambush it on its way (Radio 0.53.0; the owner's card of
     /// 27 Nov 2026, "Ambush the trader"). A moderate risk (goodwill spent, a trade lost, no colonist at stake): on by default.
     /// </summary>
@@ -353,6 +360,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref contestsPerYear, "contestsPerYear", 4);
         Scribe_Values.Look(ref contestCrowding, "contestCrowding", true);
         Scribe_Values.Look(ref radarNoiseOnHf, "radarNoiseOnHf", true);
+        Scribe_Values.Look(ref carriedRadarHeard, "carriedRadarHeard", true);
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
         Scribe_Values.Look(ref machineNoiseDepth, "machineNoiseDepth", Physics.NoiseGuessDepth.Everything);
@@ -710,6 +718,9 @@ public class RadioMod : SettingsBookMod
         list.Section("PhobosRadio_SectionRadarWarning".Translate());
         list.Check("PhobosRadio_SettingRadarHoldsRaids".Translate(), ref s.radarHoldsRaids, Defaults.radarHoldsRaids,
             "PhobosRadio_SettingRadarHoldsRaidsDesc".Translate());
+        // Slice 11 of the 6 Dec 2026 round (RMV9): carried radars are heard, on until turned off.
+        list.Check("PhobosRadio_SettingCarriedRadarHeard".Translate(), ref s.carriedRadarHeard, Defaults.carriedRadarHeard,
+            "PhobosRadio_SettingCarriedRadarHeardDesc".Translate());
         // Radio 0.213.0: what flies over the region, and what its enemies send at each other.
         list.Section("PhobosRadio_SectionSky".Translate());
         list.Radio("PhobosRadio_SettingSkyTraffic".Translate(), ref s.skyTraffic, Defaults.skyTraffic, (Physics.SkyTraffic[])System.Enum.GetValues(typeof(Physics.SkyTraffic)),

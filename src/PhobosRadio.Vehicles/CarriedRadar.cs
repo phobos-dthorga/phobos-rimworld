@@ -1,0 +1,278 @@
+using System.Collections.Generic;
+using Phobos.Framework.Emitters;
+using Phobos.Framework.Persistence;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Skies;
+using Phobos.Framework.WorldMap;
+using Phobos.Radio.Physics;
+using Phobos.Radio.Services;
+using Phobos.VehicleSystems;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Vehicles;
+using Vehicles.World;
+using Verse;
+
+namespace Phobos.Radio.Vehicles;
+
+/// <summary>
+/// What a vehicle's own radar sees now (slice 11 of the 6 Dec 2026 round; RMV6 and RMV7 in docs/development/radar-on-the-move.md): the third
+/// kind of radar picture, beside a colony's and a far one, worked out from the vehicle's own antenna wherever it is (<see cref="CarriedRadars"/>).
+/// </summary>
+public sealed class CarriedRadarPicture
+{
+    public readonly List<RadarContact> Contacts = new();
+    /// <summary>Where its antenna was at the last look.</summary>
+    public DevicePlace Place = DevicePlace.Nowhere;
+    /// <summary>Which way it looked, in degrees from north: the vehicle's heading.</summary>
+    public float HeadingDegrees;
+    /// <summary>The rain where it is, in mm an hour, or null where it cannot tell (over the world map, away from any map).</summary>
+    public float? RainMmPerHour;
+    /// <summary>The farthest it would see a fighter of 5 m² at its own height, in metres: the scope's scale.</summary>
+    public double FighterMetres;
+
+    internal int lookedTick = -999999;
+    internal Vector3? lastAt;
+    internal readonly Dictionary<object, int> firstSeen = new();
+}
+
+/// <summary>
+/// A vehicle's own radar picture, worked out by the same two-way sum as the colony's radars (RMV6, through D'thorga Framework's core
+/// <c>RadarRule</c>): from its antenna at its mount, mast or cruising height; looking down from height, or at anything low, the ground's
+/// clutter costs it as it costs a home radar with no moving-target filter (RD4's rule, [A]: these sets have none); rain where it is (on a
+/// map) shortens it; the horizon and high ground between hide what they hide. A nose radar looks in a sector ahead; a weather radar shows
+/// aircraft only close. Its own aircraft is never a contact.
+/// <para>Cost: nothing while nobody looks. Worked out only while its scope is open, at most every <c>radarLookTicks</c> (30), from the shared
+/// list of what flies (<see cref="RadarTargets.InFlight"/>, gathered once a tick for every radar).</para>
+/// <para>Not built yet: its contacts drawn on the world map, and its picture sent home over a data link (RMV7's second half); its rain
+/// over the world map; a weather radar's high ground ahead. Each is owed in the record.</para>
+/// </summary>
+public static class CarriedRadarPictures
+{
+    /// <summary>The size of the fighter a scope's scale is set by, in m², and its height, in metres (as the colony scope's).</summary>
+    const double FighterSquareMetres = 5.0, FighterMetres = 3000.0;
+
+    static readonly Dictionary<VehiclePawn, CarriedRadarPicture> pictures = new();
+    static readonly PerGame game = new(() => pictures.Clear());
+
+    /// <summary>Its picture now, or null with no radar carried.</summary>
+    public static CarriedRadarPicture? Look(VehiclePawn vehicle)
+    {
+        game.Check();
+        if (CarriedRadars.Of(vehicle) is not { } radar) return null;
+        if (!pictures.TryGetValue(vehicle, out CarriedRadarPicture? picture))
+        {
+            if (pictures.Count > 32) pictures.RemoveAll(p => p.Key.Destroyed);
+            pictures[vehicle] = picture = new CarriedRadarPicture();
+        }
+        int now = Find.TickManager.TicksGame;
+        RadioRulesDef rules = RadioRulesDef.Current;
+        if (now - picture.lookedTick < rules.radarLookTicks && now >= picture.lookedTick) return picture;
+        picture.lookedTick = now;
+        Work(vehicle, radar, picture, now, rules);
+        return picture;
+    }
+
+    static void Work(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, int now, RadioRulesDef rules)
+    {
+        picture.Contacts.Clear();
+        DevicePlace place = CarriedRadars.Place(vehicle, radar);
+        picture.Place = place;
+        picture.RainMmPerHour = place.map != null ? BackboneWeather.RainRateOn(place.map) * rules.radarRainMmPerHourPerRainRate : null;
+        if (!place.Valid) return;
+        AerialVehicleInFlight? flight = VehicleDevices.FlightOf(vehicle);
+        Vector3 here = flight != null ? flight.DrawPos : Find.WorldGrid.GetTileCenter(place.tile);
+        if (place.OnMap) picture.HeadingDegrees = vehicle.FullRotation.AsAngle;
+        else if (picture.lastAt is { } before && (here - before).sqrMagnitude > 1e-8f) picture.HeadingDegrees = RadarPlaces.From(before, here).Bearing;
+        picture.lastAt = here;
+        double floor = NoiseFloor.ThermalDbm(radar.bandwidthHz, radar.noiseFigureDb), peak = Decibels.FromWatts(radar.peakWatts);
+        double rain = picture.RainMmPerHour ?? 0.0;
+        picture.FighterMetres = Reach(radar, peak, floor, FighterSquareMetres, FighterMetres, place.heightMetres, rain, rules);
+        if (!CarriedRadars.Transmitting(vehicle)) return;
+        foreach (RadarTarget target in RadarTargets.InFlight())
+        {
+            if (!WorldPlaces.SameLayer(place.tile, target.Tile) || target.Key == (object?)flight || target.Key == vehicle) continue;
+            (float bearing, float tiles) = target.At is { } at ? RadarPlaces.From(here, at)
+                : (place.tile == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(place.tile, target.Tile), Find.WorldGrid.ApproxDistanceInTiles(place.tile, target.Tile));
+            if (radar.sectorDegrees < 360f && Mathf.Abs(Mathf.DeltaAngle(picture.HeadingDegrees, bearing)) > radar.sectorDegrees / 2f) continue;
+            double metres = tiles * rules.radarMetresPerWorldTile;
+            if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules)) continue;
+            if (MapComponent_PhobosRadar.Shadowed(place.tile, target.Tile, place.heightMetres, target.HeightMetres, metres, rules)) continue;
+            if (!picture.firstSeen.ContainsKey(target.Key)) picture.firstSeen[target.Key] = now;
+            RadarIdentity identity = target.Civil ? MapComponent_PhobosRadar.Standing(target.Faction)
+                : MapComponent_PhobosRadar.Identify(target.Faction, target.Transponder, now - picture.firstSeen[target.Key], null, rules);
+            picture.Contacts.Add(new RadarContact
+            {
+                Key = target.Key,
+                Kind = target.Kind,
+                Identity = identity,
+                Label = identity == RadarIdentity.Unknown && target.Unknown is { } unknown ? unknown : target.Label,
+                Faction = target.Faction,
+                BearingDegrees = bearing,
+                RangeMetres = metres,
+                Ordinary = target.Ordinary,
+                At = target.At,
+                HeightMetres = target.HeightMetres,
+                Tile = target.Tile,
+            });
+        }
+        if (picture.firstSeen.Count > 256) picture.firstSeen.Clear();
+        if (picture.Contacts.Count > 0 && Seen.Wants("radio.carried-radar-contact", vehicle, radar.kind.ToString()))
+            Seen.Note("radio.carried-radar-contact", vehicle, picture.Contacts.Count + " in sight, " + place.heightMetres.ToString("0") + " m up", radar.kind.ToString());
+    }
+
+    /// <summary>How far it sees a target of this size at this height, in metres: the sum, clutter, rain, the horizon and its own limit.</summary>
+    static double Reach(CarriedRadarExtension radar, double peakDbm, double floorDbm, double squareMetres, double targetMetres, double radarMetres,
+        double rainMmPerHour, RadioRulesDef rules)
+    {
+        // Looking down on it, or at anything low, its echo is among the ground's.
+        bool clutter = targetMetres < radarMetres || targetMetres < rules.radarClutterMetres;
+        double needed = RadarRule.FluctuatingTargetSnrDb + (clutter ? rules.radarClutterDb : 0.0);
+        double clear = RadarRule.DetectionRangeMetres(peakDbm, radar.gainDbi, radar.megahertz, squareMetres, floorDbm, needed);
+        double wet = RadarRule.RangeInRainMetres(clear, radar.megahertz, rainMmPerHour, rules.radarRainCellKm * 1000.0);
+        double seen = RadarRule.SeenRangeMetres(wet, radarMetres, targetMetres);
+        return radar.aircraftMetres > 0f ? System.Math.Min(seen, radar.aircraftMetres) : seen;
+    }
+}
+
+/// <summary>
+/// A carried radar transmitting is an emitter (slice 11 of the 6 Dec 2026 round; RMV9 and GAT5): over a map where its vehicle stands or
+/// flies, and over the world map in flight. Read by whatever takes radars from D'thorga Framework's one list; the jammer readers pass it by.
+/// </summary>
+public static class CarriedRadarEmitters
+{
+    public static IEnumerable<Emitter> OnMap(Map map)
+    {
+        IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            if (pawns[i] is not VehiclePawn vehicle || CarriedRadars.Of(vehicle) is not { } radar || !CarriedRadars.Transmitting(vehicle)) continue;
+            yield return Of(vehicle, radar);
+        }
+    }
+
+    public static IEnumerable<Emitter> Overhead()
+    {
+        if (Find.WorldObjects == null) yield break;
+        foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
+        {
+            if (place is not AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } || CarriedRadars.Of(vehicle) is not { } radar
+                || !CarriedRadars.Transmitting(vehicle)) continue;
+            yield return Of(vehicle, radar);
+        }
+    }
+
+    static Emitter Of(VehiclePawn vehicle, CarriedRadarExtension radar) =>
+        VehicleDevices.AsEmitter(vehicle, CarriedRadars.Place(vehicle, radar), EmitterUse.Radar, radar.peakWatts,
+            new[] { new FloatRange(radar.megahertz, radar.megahertz) }, radar.gainDbi, true);
+}
+
+/// <summary>
+/// Other factions hear the player's carried radars (slice 11 of the 6 Dec 2026 round; RMV9 in docs/development/radar-on-the-move.md; the
+/// setting "Other factions hear our carried radars", on by default). A radar's pulse goes one way to a listener, so an enemy site hears it
+/// as far as that site looks out, where the horizon from the radar's height allows and no high ground stands between (the mirror of
+/// <see cref="EnemyRadars"/>' hearing of home radars). A site that hears it warns its faction's missile sites of that vehicle for
+/// <see cref="HeardHours"/>, as if their own stations saw it (D'thorga Framework's enemy skies), and a message says so the first time.
+/// <para>Not built yet: their aircraft coming to look, which needs enemy sorties the skies do not have; owed in the record.</para>
+/// <para>Cost: nothing with the setting off, or with neither of D'thorga Framework's sky settings on. Otherwise, every 250 ticks, a pass over
+/// the maps' vehicles and the flights for radars that transmit, and for each one a distance to each enemy site; the high ground only for
+/// a site within reach.</para>
+/// </summary>
+public static class CarriedRadarHearing
+{
+    const int LookTicks = 250;
+
+    /// <summary>How long a site that heard a radar keeps its faction warned of the vehicle, in game hours (authored).</summary>
+    public const int HeardHours = 6;
+
+    static readonly List<(VehiclePawn vehicle, CarriedRadarExtension radar)> transmitting = new();
+
+    static int lastTick = -1;
+
+    /// <summary>Hung on each map's radio net tick, so it runs once a tick whatever the number of maps.</summary>
+    public static void Tick(RadioNet _)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now == lastTick) return;
+        lastTick = now;
+        if (now % LookTicks != 0 || !RadioMod.Settings.carriedRadarHeard || !WorldComponent_PhobosSkies.InUse) return;
+        if (WorldComponent_PhobosSkies.Current is not { } skies) return;
+        Gather();
+        if (transmitting.Count == 0) return;
+        IReadOnlyList<SkySite> sites = skies.Sites;
+        RadioRulesDef rules = RadioRulesDef.Current;
+        foreach ((VehiclePawn vehicle, CarriedRadarExtension radar) in transmitting)
+        {
+            DevicePlace place = CarriedRadars.Place(vehicle, radar);
+            if (!place.Valid) continue;
+            foreach (SkySite site in sites)
+            {
+                if (site.Faction is not { } faction || !faction.HostileTo(Faction.OfPlayer)) continue;
+                double listensTiles = System.Math.Max(site.Def.radarTiles, site.Def.warnsTiles);
+                float tiles = WorldPlaces.TilesApart(site.Tile, place.tile);
+                if (listensTiles <= 0.0 || tiles > listensTiles) continue;
+                double metres = tiles * rules.radarMetresPerWorldTile;
+                if (metres > RadarRule.SeenRangeMetres(listensTiles * rules.radarMetresPerWorldTile, place.heightMetres, SkyRule.AntennaMetres)) continue;
+                if (MapComponent_PhobosRadar.Shadowed(site.Tile, place.tile, SkyRule.AntennaMetres, place.heightMetres, metres, rules)) continue;
+                if (!skies.NoteHeard(faction, vehicle, HeardHours * GenDate.TicksPerHour)) continue;
+                if (Seen.Wants("radio.carried-radar-heard", vehicle))
+                    Seen.Note("radio.carried-radar-heard", vehicle, site.Says + ", " + tiles.ToString("0.0") + " tiles off, " + place.heightMetres.ToString("0") + " m up");
+                Messages.Message("PhobosCarriedRadar_Heard".Translate(site.Says.Named("SITE"), vehicle.LabelShort.Named("VEHICLE"), HeardHours.Named("HOURS")).Resolve(),
+                    place.OnMap ? new LookTargets(vehicle) : VehicleDevices.FlightOf(vehicle) is { } flight ? new LookTargets(flight) : LookTargets.Invalid,
+                    MessageTypeDefOf.ThreatSmall);
+            }
+        }
+        transmitting.Clear();
+    }
+
+    /// <summary>The player's vehicles whose radars transmit now: on maps, and in flight.</summary>
+    static void Gather()
+    {
+        transmitting.Clear();
+        foreach (Map map in Find.Maps)
+        {
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+                if (pawns[i] is VehiclePawn vehicle && vehicle.Faction == Faction.OfPlayer && CarriedRadars.Of(vehicle) is { } radar && CarriedRadars.Transmitting(vehicle))
+                    transmitting.Add((vehicle, radar));
+        }
+        foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
+            if (place is AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } && vehicle.Faction == Faction.OfPlayer && CarriedRadars.Of(vehicle) is { } radar
+                && CarriedRadars.Transmitting(vehicle))
+                transmitting.Add((vehicle, radar));
+    }
+}
+
+/// <summary>The radar scope's button on a vehicle that carries a radar (slice 11 of the 6 Dec 2026 round, RMV7): on the vehicle, and on its flight.</summary>
+public static class CarriedRadarButtons
+{
+    public static IEnumerable<Gizmo> For(VehiclePawn vehicle)
+    {
+        if (vehicle.Faction != Faction.OfPlayer || CarriedRadars.Of(vehicle) == null) yield break;
+        var scope = new Command_Action
+        {
+            defaultLabel = "PhobosCarriedRadar_Scope".Translate(),
+            defaultDesc = "PhobosCarriedRadar_ScopeDesc".Translate(vehicle.LabelShort.Named("VEHICLE")),
+            icon = Phobos.Radio.UI.RadarSymbols.ScopeIcon,
+            action = () => Dialog_CarriedRadarScope.Open(vehicle),
+        };
+        yield return scope;
+    }
+}
+
+/// <summary>The comp that gives a vehicle the scope's button (added at start-up to every aircraft with our systems).</summary>
+public class CompProperties_PhobosCarriedRadar : CompProperties
+{
+    public CompProperties_PhobosCarriedRadar() => compClass = typeof(CompPhobosCarriedRadar);
+}
+
+public class CompPhobosCarriedRadar : ThingComp
+{
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (parent is not VehiclePawn vehicle) yield break;
+        foreach (Gizmo gizmo in CarriedRadarButtons.For(vehicle)) yield return gizmo;
+    }
+}

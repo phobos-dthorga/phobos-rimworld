@@ -54,6 +54,8 @@ public static class AirCombat
         if (Systems(vehicle) is not { Usable: true } comp) return false;
         _ = comp.States;
         if (!comp.TryGetQuantity(RadarQuantity, out float value) || value < WorkingFrom) return false;
+        // Slice 11 of the 6 Dec 2026 round (RMV8): a carried radar on standby sees nothing.
+        if (CarriedRadars.OnStandby(vehicle)) return false;
         if (JamFields.Covering(vehicle) is not { } field) return true;
         float dx = vehicle.DrawPos.x - field.centre.x, dz = vehicle.DrawPos.z - field.centre.z;
         double jammer = Math.Sqrt(dx * dx + dz * dz);
@@ -75,6 +77,8 @@ public static class AirCombat
         if (quantity == CountermeasuresQuantity && !CarriesCountermeasures(vehicle)) return false;
         // Inside a hostile jamming field, a radar and a warning receiver are blinded (Framework 0.225.0, JamFields).
         if (JamFields.Jams(vehicle!, quantity)) return false;
+        // Slice 11 of the 6 Dec 2026 round (RMV8): a carried radar on standby sees nothing.
+        if (quantity == RadarQuantity && CarriedRadars.OnStandby(vehicle!)) return false;
         // Built first if nothing has looked yet (Framework 0.120.5, fault-read A6): another faction's systems are made on first look, so its
         // receiver read as broken, and its dodge was cut, until it was hit or the player selected it.
         _ = comp.States;

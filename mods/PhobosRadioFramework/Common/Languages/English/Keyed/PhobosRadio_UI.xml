@@ -214,4 +214,17 @@
   <PhobosRadioAdvice_CallDropped>{ADVISER}'s radio call with {CARER} dropped. {CARER} carries on alone, at {SKILL} {OWN}.</PhobosRadioAdvice_CallDropped>
   <PhobosRadioAdvice_Helped>{ADVISER} talked {CARER} through {ACT} by radio: {CARER} worked as {SKILL} {LEVEL} instead of {OWN}.</PhobosRadioAdvice_Helped>
 
+  <!-- Slice 11 of the 6 Dec 2026 round (RMV1, RMV2, RMV7, RMV9): a vehicle's own radar and its scope. -->
+  <PhobosCarriedRadar_Scope>Radar scope</PhobosCarriedRadar_Scope>
+  <PhobosCarriedRadar_ScopeDesc>Open {VEHICLE}'s own radar scope: what its radar sees from where it is now. Its switch is with the vehicle's other loads.</PhobosCarriedRadar_ScopeDesc>
+  <PhobosCarriedRadar_ScopeTitle>{VEHICLE}'s radar</PhobosCarriedRadar_ScopeTitle>
+  <PhobosCarriedRadar_KindNose>Nose radar</PhobosCarriedRadar_KindNose>
+  <PhobosCarriedRadar_KindWeather>Weather radar</PhobosCarriedRadar_KindWeather>
+  <PhobosCarriedRadar_Transmitting>{KIND}, transmitting from {HEIGHT} up. Other factions' radar sites may hear it.</PhobosCarriedRadar_Transmitting>
+  <PhobosCarriedRadar_Rain>Rain here: {MM} mm an hour.</PhobosCarriedRadar_Rain>
+  <PhobosCarriedRadar_NoRain>No rain here.</PhobosCarriedRadar_NoRain>
+  <PhobosCarriedRadar_RainUnknown>Over the world map it cannot tell the rain.</PhobosCarriedRadar_RainUnknown>
+  <PhobosCarriedRadar_Nothing>Nothing in sight.</PhobosCarriedRadar_Nothing>
+  <PhobosCarriedRadar_NothingStandby>It sees nothing until it is switched on.</PhobosCarriedRadar_NothingStandby>
+  <PhobosCarriedRadar_Heard>{SITE} heard {VEHICLE}'s radar. Their missile sites are ready for it for the next {HOURS} hours: switch the radar to standby to stay quiet.</PhobosCarriedRadar_Heard>
 </LanguageData>

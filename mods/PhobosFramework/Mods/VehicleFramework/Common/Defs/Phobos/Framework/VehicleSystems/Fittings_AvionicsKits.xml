@@ -83,7 +83,7 @@
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_Radar</defName>
     <label>radar</label>
-    <description>A small radar in the nose. Through rain, fog and snow the aircraft still finds its targets, losing half of what the weather takes from its aim.</description>
+    <description>A small radar in the nose that finds aircraft in a sector ahead, shown on its own scope. Through rain, fog and snow the aircraft still finds its targets, losing half of what the weather takes from its aim. Switched on, it transmits: it draws power, wears its part, and other factions' stations can hear it.</description>
     <roles><li>RadarMount</li></roles>
     <kinds><li>Aircraft</li></kinds>
     <materials><Steel>30</Steel><ComponentIndustrial>6</ComponentIndustrial><ComponentSpacer>3</ComponentSpacer></materials>
@@ -93,15 +93,87 @@
     <parameterFloors>
       <li><system>PhobosVehicleSystem_Avionics</system><parameter>radar</parameter><value>1</value></li>
     </parameterFloors>
+    <!-- Slice 11 of the 6 Dec 2026 round (RMV1, RMV6 to RMV9; docs/development/radar-on-the-move.md): a carried radar. Its switch is its
+         on/standby switch, starting on standby [A]; on standby it sees nothing, so the aim help needs it on. Wear: 0.002 of the part an hour
+         running, to a quarter at worst [authored]. -->
+    <grants><li>CarriedRadar</li></grants>
+    <feed>
+      <load>kitRadar</load>
+    </feed>
     <loads>
       <li>
         <name>kitRadar</name>
         <label>radar</label>
-        <description>The radar's transmitter, receiver and display: the heaviest of the avionics.</description>
+        <description>The radar's transmitter, receiver and display: the heaviest of the avionics. Switched on, it transmits and can be heard; on standby it is silent and sees nothing.</description>
         <amps>20</amps>
+        <toggle>true</toggle>
+        <defaultOn>false</defaultOn>
         <shedOrder>3</shedOrder>
+        <wearRole>RadarMount</wearRole>
+        <wearSharePerHour>0.002</wearSharePerHour>
       </li>
     </loads>
+    <modExtensions>
+      <!-- X band, 3 kW peak, 30 dBi, 2 MHz and 4 dB, 120 degrees ahead [authored]: sized to see a fighter about three quarters as far as the
+           colony's gap-filler (25 kW, 28 dBi). -->
+      <li Class="Phobos.VehicleSystems.CarriedRadarExtension">
+        <kind>Nose</kind>
+        <megahertz>9700</megahertz>
+        <peakWatts>3000</peakWatts>
+        <gainDbi>30</gainDbi>
+        <bandwidthHz>2000000</bandwidthHz>
+        <noiseFigureDb>4</noiseFigureDb>
+        <sectorDegrees>120</sectorDegrees>
+        <mountMetres>1.5</mountMetres>
+      </li>
+    </modExtensions>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+
+  <!-- Slice 11 of the 6 Dec 2026 round (RMV2; docs/development/radar-on-the-move.md): the weather and navigation radar for transports and
+       helicopters, on the same mount as the nose radar (one or the other). It shows the rain where the aircraft is, and aircraft only
+       close (15 km [authored]: it has no processing to track one far off). It gives no help with aim. Figures [authored]: X band, 5 kW
+       peak, 28 dBi, 120 degrees ahead; 8 A. Materials, work, skill and research authored, below the nose radar's. -->
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_WeatherRadar</defName>
+    <label>weather radar</label>
+    <description>A weather and navigation radar in the nose: it shows the rain ahead, and aircraft close by, on its own scope. Switched on, it transmits: it draws power, wears its part, and other factions' stations can hear it.</description>
+    <roles><li>RadarMount</li></roles>
+    <kinds><li>Aircraft</li></kinds>
+    <materials><Steel>20</Steel><ComponentIndustrial>5</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></materials>
+    <work>4000</work>
+    <minSkill>6</minSkill>
+    <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+    <grants><li>CarriedRadar</li></grants>
+    <feed>
+      <load>kitWeatherRadar</load>
+    </feed>
+    <loads>
+      <li>
+        <name>kitWeatherRadar</name>
+        <label>weather radar</label>
+        <description>The weather radar's transmitter, receiver and display. Switched on, it transmits and can be heard; on standby it is silent and sees nothing.</description>
+        <amps>8</amps>
+        <toggle>true</toggle>
+        <defaultOn>false</defaultOn>
+        <shedOrder>4</shedOrder>
+        <wearRole>RadarMount</wearRole>
+        <wearSharePerHour>0.002</wearSharePerHour>
+      </li>
+    </loads>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.CarriedRadarExtension">
+        <kind>Weather</kind>
+        <megahertz>9375</megahertz>
+        <peakWatts>5000</peakWatts>
+        <gainDbi>28</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>5</noiseFigureDb>
+        <sectorDegrees>120</sectorDegrees>
+        <mountMetres>1.5</mountMetres>
+        <aircraftMetres>15000</aircraftMetres>
+        <showsRain>true</showsRain>
+      </li>
+    </modExtensions>
   </Phobos.VehicleSystems.PhobosVehicleFittingDef>
 
   <!-- Enemy sets for aircraft (aircraft service-life upgrades): another faction's aircraft arrives at a later generation by chance and tech

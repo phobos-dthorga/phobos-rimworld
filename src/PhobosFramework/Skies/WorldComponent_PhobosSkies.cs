@@ -55,6 +55,9 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
 
     List<SkySite>? sites;
     int sitesMade, settlementsThen;
+    /// <summary>Which faction heard which of the player's things transmit (a carried radar), until when: [faction load ID, thing ID number, tick].
+    /// Saved, so a reload is no second chance.</summary>
+    List<SkyHeard> heard = new();
 
     public WorldComponent_PhobosSkies(World world) : base(world) { }
 
@@ -66,6 +69,35 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
     public IReadOnlyList<SkyStation> Stations => stations;
 
     public bool Knows(Settlement town) => knownTowns.Contains(town.ID);
+
+    /// <summary>
+    /// A faction heard one of the player's things transmit (a carried radar: slice 11 of the 6 Dec 2026 round, RMV9 in
+    /// docs/development/radar-on-the-move.md): for <paramref name="ticks"/> its missile sites are warned of it, as if its own stations saw it.
+    /// True when this is news, not a hearing again within the time.
+    /// </summary>
+    public bool NoteHeard(Faction faction, Thing thing, int ticks)
+    {
+        int now = Find.TickManager.TicksGame;
+        heard.RemoveAll(h => h.until <= now);
+        SkyHeard? already = heard.Find(h => h.faction == faction.loadID && h.thing == thing.thingIDNumber);
+        if (already != null)
+        {
+            already.until = now + ticks;
+            return false;
+        }
+        heard.Add(new SkyHeard { faction = faction.loadID, thing = thing.thingIDNumber, until = now + ticks });
+        return true;
+    }
+
+    /// <summary>Whether this faction heard the thing lately, and so its missile sites are warned of it.</summary>
+    public bool HeardLately(Faction faction, Thing thing)
+    {
+        if (heard.Count == 0) return false;
+        int now = Find.TickManager.TicksGame;
+        foreach (SkyHeard h in heard)
+            if (h.faction == faction.loadID && h.thing == thing.thingIDNumber && h.until > now) return true;
+        return false;
+    }
 
     /// <summary>Every site that stands now.</summary>
     public IReadOnlyList<SkySite> Sites
@@ -229,11 +261,30 @@ public sealed class WorldComponent_PhobosSkies : WorldComponent
         Scribe_Collections.Look(ref knownTowns, "PhobosSky_KnownTowns", LookMode.Value);
         Scribe_Collections.Look(ref placedFor, "PhobosSky_PlacedFor", LookMode.Value);
         Scribe_Values.Look(ref nextId, "PhobosSky_NextId", 1);
+        Scribe_Collections.Look(ref heard, "PhobosSky_Heard", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         stations ??= new List<SkyStation>();
         // A kind whose mod is gone, or a faction that is.
         stations.RemoveAll(static s => s?.def == null || s.faction == null);
         knownTowns ??= new HashSet<int>();
         placedFor ??= new HashSet<int>();
+        heard ??= new List<SkyHeard>();
+        heard.RemoveAll(static h => h == null);
+    }
+}
+
+/// <summary>A faction heard one of the player's things transmit, until a tick (<see cref="WorldComponent_PhobosSkies.NoteHeard"/>). Plain
+/// numbers, so a thing or faction gone leaves nothing to resolve.</summary>
+public sealed class SkyHeard : IExposable
+{
+    public int faction;
+    public int thing;
+    public int until;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref faction, "faction");
+        Scribe_Values.Look(ref thing, "thing");
+        Scribe_Values.Look(ref until, "until");
     }
 }

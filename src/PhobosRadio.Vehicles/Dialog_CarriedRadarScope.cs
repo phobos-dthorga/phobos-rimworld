@@ -1,0 +1,102 @@
+using System.Linq;
+using Phobos.Framework.Interface;
+using Phobos.Framework.Kit;
+using Phobos.Radio.Services;
+using Phobos.Radio.UI;
+using Phobos.VehicleSystems;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Vehicles;
+using Verse;
+
+namespace Phobos.Radio.Vehicles;
+
+/// <summary>
+/// A vehicle's own radar scope (slice 11 of the 6 Dec 2026 round; RMV7 in docs/development/radar-on-the-move.md): the same plan display as
+/// the colony's (<see cref="RadarPlanDisplay"/>), centred on the vehicle, its sector's edges drawn for a nose radar; a line saying whether
+/// it transmits and from how high, the rain for a weather radar, and the list of what it sees. A click on a blip or a row goes there on the
+/// world map. It only reads the vehicle's picture (<see cref="CarriedRadarPictures"/>).
+/// <para>Cost: nothing while closed; open, its picture is worked out at most every 30 ticks.</para>
+/// </summary>
+public class Dialog_CarriedRadarScope : KitPanel
+{
+    const float ScopeSize = 420f, SideWidth = 300f, HeaderHeight = 54f, RowHeight = 24f;
+
+    readonly VehiclePawn vehicle;
+    Vector2 listScroll;
+
+    public static void Open(VehiclePawn vehicle)
+    {
+        if (Find.WindowStack.Windows.OfType<Dialog_CarriedRadarScope>().FirstOrDefault(w => w.vehicle == vehicle) is { } open)
+        {
+            Find.WindowStack.Notify_ClickedInsideWindow(open);
+            return;
+        }
+        Find.WindowStack.Add(new Dialog_CarriedRadarScope(vehicle));
+        if (Seen.Wants("radio.carried-radar-scope", vehicle)) Seen.Note("radio.carried-radar-scope", vehicle, CarriedRadars.Of(vehicle)?.kind.ToString() ?? "none");
+    }
+
+    Dialog_CarriedRadarScope(VehiclePawn vehicle) => this.vehicle = vehicle;
+
+    protected override Vector2 WantedSize => new(ScopeSize + SideWidth + Margin * 2f + 12f, Margin * 2f + KitText.TitleHeight + KitText.TitleGap + HeaderHeight + ScopeSize);
+
+    protected override string? Title => "PhobosCarriedRadar_ScopeTitle".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
+
+    protected override void DrawBody(Rect inRect, Rect whole)
+    {
+        if (vehicle.Destroyed || CarriedRadars.Of(vehicle) is not { } radar || CarriedRadarPictures.Look(vehicle) is not { } picture)
+        {
+            Close();
+            return;
+        }
+        Rect header = new(inRect.x, inRect.y, inRect.width, HeaderHeight);
+        string? why = CarriedRadars.WhyNot(vehicle);
+        string state = why ?? "PhobosCarriedRadar_Transmitting".Translate(("PhobosCarriedRadar_Kind" + radar.kind).Translate().Named("KIND"),
+            RadioUnits.Distance(picture.Place.heightMetres).Named("HEIGHT")).Resolve();
+        if (radar.showsRain)
+            state += "\n" + (picture.RainMmPerHour is not { } rain ? "PhobosCarriedRadar_RainUnknown".Translate().Resolve()
+                : rain > 0.05f ? "PhobosCarriedRadar_Rain".Translate(rain.ToString("0.#").Named("MM")).Resolve() : "PhobosCarriedRadar_NoRain".Translate().Resolve());
+        using (new TextBlock(why != null ? KitColours.Quiet : Color.white)) Widgets.Label(header, state);
+
+        float size = Mathf.Min(ScopeSize, inRect.height - HeaderHeight);
+        Rect scope = new(inRect.x, header.yMax, size, size);
+        float maxKm = RadarPlanDisplay.ScaleKm(Mathf.Max((float)(picture.FighterMetres / 1000.0),
+            picture.Contacts.Count == 0 ? 0f : (float)(picture.Contacts.Max(c => c.RangeMetres) / 1000.0)) * 1.1f);
+        RadarContact? clicked = RadarPlanDisplay.Draw(scope, picture.Contacts, maxKm, why != null, null, picture.HeadingDegrees, radar.sectorDegrees);
+
+        Rect side = new(scope.xMax + 12f, header.yMax, inRect.xMax - scope.xMax - 12f, size);
+        if (picture.Contacts.Count == 0)
+        {
+            using (new TextBlock(KitColours.Quiet)) Widgets.Label(side, why != null ? "PhobosCarriedRadar_NothingStandby".Translate() : "PhobosCarriedRadar_Nothing".Translate());
+        }
+        else
+        {
+            Rect view = new(0f, 0f, side.width - 16f, picture.Contacts.Count * RowHeight);
+            Widgets.BeginScrollView(side, ref listScroll, view);
+            float y = 0f;
+            foreach (RadarContact contact in picture.Contacts.OrderBy(static c => c.RangeMetres))
+            {
+                Rect row = new(0f, y, view.width, RowHeight);
+                GUI.color = RadarSymbols.ColourOf(contact.Identity);
+                Widgets.Label(row, contact.Title + ", " + RadioUnits.Distance(contact.RangeMetres) + ", " + RadioUnits.Distance(contact.HeightMetres));
+                GUI.color = Color.white;
+                Widgets.DrawHighlightIfMouseover(row);
+                TooltipHandler.TipRegion(row, "PhobosRadarMark_ScopeClickTip".Translate());
+                if (Widgets.ButtonInvisible(row)) clicked = contact;
+                y += RowHeight;
+            }
+            Widgets.EndScrollView();
+        }
+        if (clicked != null) GoTo(clicked);
+    }
+
+    /// <summary>To the contact on the world map: a real object is selected, so its own buttons work; anything else, the camera goes to its tile.</summary>
+    void GoTo(RadarContact contact)
+    {
+        Close();
+        if (contact.Key is WorldObject { Destroyed: false } thing) CameraJumper.TryJumpAndSelect(new GlobalTargetInfo(thing));
+        else if (contact.Tile.Valid) CameraJumper.TryJump(new GlobalTargetInfo(contact.Tile));
+        if (Seen.Wants("radio.carried-radar-goto", vehicle)) Seen.Note("radio.carried-radar-goto", vehicle, contact.Title);
+    }
+}

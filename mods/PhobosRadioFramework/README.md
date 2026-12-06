@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.235.0, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
+Version 0.236.0, built 6 December 2026 for House D'thorga. **Not yet tested in game.**
 
 ## Read this first (gotchas)
 
@@ -266,6 +266,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Show a solar flare's reach on the world map | During a solar flare, amber rings over the sunlit half of the planet, where HF is blacked out | Off |
 | Show the beacons heard on the world map | While your colony is selected, a ring round each beacon your beacon monitors hear this hour, in the colour of its best band | Off |
 | Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar, up to 4 hours for the best, and up to a day for one that sees over the horizon), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. | On |
+| Other factions hear our carried radars | While one of your aircraft's radars transmits, an enemy radar site within its reach that hears it readies its faction's missiles for that aircraft for 6 hours, and a message says so. Standby keeps it quiet. Acts only with D'thorga Framework's Enemy air defences fire at your aircraft on | On |
 | Air defence engages inbound raids on the world map | While a radar holds a drop or air raid back, missile batteries fire at it as it comes into reach; each hit means fewer raiders, and a raid cut down far enough turns back. It spends missiles | On |
 | Air defence fires at unidentified contacts | Off, a battery waits until the radar makes out that a contact is hostile (faster with someone on radar watch), and pods that fall with no warning are not fired on. On, it fires at anything hostile at once. Never at friends or neutrals | Off |
 | Orbital objects are found only by radar | Asteroids, stations and wrecks in orbit are hidden on the world map until found: by a long-range radar with space surveillance, a quest, your orbital scanner, or landing there. **It changes a colony already under way**: everything not yet found disappears from the map | Off |

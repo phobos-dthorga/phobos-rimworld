@@ -154,6 +154,12 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1956": {"parts": {
+      "open the scope": ["radio.carried-radar-scope"],
+      "what flies there": ["radio.carried-radar-contact"],
+      "A click goes to the contact": ["radio.carried-radar-goto"],
+      "it heard the radar": ["radio.carried-radar-heard"]
+    }},
     "1829": ["radio.mail-many"],
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],

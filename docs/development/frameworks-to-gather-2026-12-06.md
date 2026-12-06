@@ -97,7 +97,7 @@ is added, removed or switched, never per tick.
 
 | Row | What | Notes |
 | --- | --- | --- |
-| GAT11 | **Picture pieces in the kit**: the waterfall and spectrum curve (from `ITab_RadioWaterfall`), the radar plan display (from `Dialog_RadarScope`), the sky arc (`SkyArc`) and the time strip, as public kit parts with gallery entries | The jammer console, both scopes and the satellite planner draw with them. Moved when the first of those is built [A] |
+| GAT11 | **Picture pieces in the kit**: the waterfall and spectrum curve (from `ITab_RadioWaterfall`), the radar plan display (from `Dialog_RadarScope`), the sky arc (`SkyArc`) and the time strip, as public kit parts with gallery entries | The jammer console, both scopes and the satellite planner draw with them. Moved when the first of those is built [A] **The radar plan display moved first (slice 11, 6 Dec 2026): `RadarPlanDisplay` in the Radio's UI, shared by the colony scope and an aircraft's; it joins the kit with the rest in slice 15.** |
 
 ### Realism for the over-the-horizon radar (GAT12 to GAT14)
 
@@ -177,7 +177,7 @@ here, 6 Dec 2026, "for other sessions to follow"). The order is the agent's lean
 | 8 | One jammer shape | GAT7 | this record | 1 | perf; behaviour unchanged | Framework, Radio and Patches, unreleased (6 Dec 2026): one `Jammer` and one list; behaviour unchanged but for the pod's up-to-a-second read; perf recording owed, before and after |
 | 9 | One way to register an emitter | GAT5 | this record | 8 | perf; behaviour unchanged | Framework, Radio and Patches, unreleased (6 Dec 2026): `Emitter` and `EmitterList`; behaviour unchanged; perf recording owed, before and after |
 | 10 | Devices on vehicles: place, power, fuel, battery, wear by running hours | GAT9 | this record | — | — | Framework, unreleased (6 Dec 2026): `VehicleDevices` and the load's running wear; nothing in play changes until a device uses it |
-| 11 | Vehicle radars made real: nose and weather radar, their own scope, running costs, being heard | RMV1, RMV2, RMV6 to RMV9 | [radar on the move](radar-on-the-move.md) | 1, 9, 10 | perf; new setting (being heard, on) | |
+| 11 | Vehicle radars made real: nose and weather radar, their own scope, running costs, being heard | RMV1, RMV2, RMV6 to RMV9 | [radar on the move](radar-on-the-move.md) | 1, 9, 10 | perf; new setting (being heard, on) | Framework 0.481.0, Radio 0.236.0 (6 Dec 2026), test row 1956; data link home, world-map marks and enemy sorties owed; perf recording owed, before and after |
 | 12 | Automatic dispensing (off by default), seekers, luring, the world map by the same rule, every aircraft fires on a map, flare fires (setting, off) | ACM9 to ACM13, ACM15, ACM18 | [aircraft countermeasures](aircraft-countermeasures.md) | 4 | perf; new settings | |
 | 13 | Our own SAMs honour countermeasures | ACM14 | [aircraft countermeasures](aircraft-countermeasures.md) | 9, 12 | new setting (on) | |
 | 14 | Barrage and band jammers, the console's first form, the allies' setting | JAM1, JAM2, JAM12 | [radio jammers](radio-jammers.md) | 9; GAT11 with it | art; perf | |

@@ -74,7 +74,8 @@ public static class EnemySkies
                 if (met is { again: 0 }) contacts.Remove(met);
                 continue;
             }
-            bool warned = skies.Warned(site.Faction, stretch, share);
+            // Slice 11 of the 6 Dec 2026 round (RMV9): a faction that heard the aircraft's radar lately is warned of it too.
+            bool warned = skies.Warned(site.Faction, stretch, share) || skies.HeardLately(site.Faction, vehicle);
             double reach = site.Def.missileTiles * (warned ? 1.0 : SkyRule.UnwarnedReach);
             if (tiles > reach || !SkySight.Sees(site.Tile, site.Def.radarTiles, stretch.TileAt(share), tiles, stretch.Traveller)) continue;
             if (met == null)
