@@ -156,6 +156,142 @@
       "why": "Three slices went in today untested; play will show whether the mail needs more before either is worth its cost, and the peace road is a design of its own rather than a row",
       "from": "docs/development/radio-mail-answers.md#slice-4-as-built",
       "asked": "2026-12-07"
+    },
+    {
+      "id": "pulse-recovery",
+      "question": "When a nuclear pulse knocks a radio off the air, how does it come back?",
+      "options": [
+        {
+          "id": "job-or-day",
+          "label": "A reset job, or by itself after a day",
+          "detail": "A colonist can reset it at once with a short job; left alone it comes back by itself after about a day"
+        },
+        {
+          "id": "by-itself",
+          "label": "By itself only",
+          "detail": "No job: it comes back by itself after some hours"
+        },
+        {
+          "id": "repair-no-parts",
+          "label": "A repair job, no parts",
+          "detail": "It stays off until a colonist repairs it, but the repair uses no components"
+        }
+      ],
+      "lean": "job-or-day",
+      "why": "Acting quickly is rewarded, nothing is lost if nobody does, and no components are spent, as you asked: temporary, never ruin",
+      "asked": "2026-12-07",
+      "context": "Research record on a nuclear burst's pulse and sky against radios, towns, mail and data: temporary outcomes only, as the owner asked",
+      "from": "docs/development/nuclear-pulse-and-radio.md#questions-for-the-owner-on-the-decisions-page"
+    },
+    {
+      "id": "pulse-blackout-form",
+      "question": "Should a big burst's HF blackout be a loss that grows and fades, or a plain on/off?",
+      "options": [
+        {
+          "id": "loss-db",
+          "label": "A loss that grows and fades",
+          "detail": "Added loss in dB, worst on the low bands, so data slows before it stops and 20 m comes back before 80 m"
+        },
+        {
+          "id": "on-off",
+          "label": "On or off, like the flare",
+          "detail": "Paths through the blackout are simply shut until it ends"
+        }
+      ],
+      "lean": "loss-db",
+      "why": "It is how real absorption behaves (Glasstone and Dolan §10.78, §10.102), it makes mail and data slow down rather than stop, and it costs the same",
+      "asked": "2026-12-07",
+      "context": "Research record on a nuclear burst's pulse and sky against radios, towns, mail and data: temporary outcomes only, as the owner asked",
+      "from": "docs/development/nuclear-pulse-and-radio.md#questions-for-the-owner-on-the-decisions-page"
+    },
+    {
+      "id": "pulse-tactical-strength",
+      "question": "How strongly should a small tactical nuke disturb the radio?",
+      "options": [
+        {
+          "id": "honest",
+          "label": "Honest",
+          "detail": "It trips kit on its own map, but barely touches the sky; only big yields black out HF far away"
+        },
+        {
+          "id": "stronger",
+          "label": "Stronger than real",
+          "detail": "Every nuke blacks out HF around it for a while, so even a Mini-Nuke is felt on the air"
+        }
+      ],
+      "lean": "honest",
+      "why": "The sources say a ground burst is localised and short-lived on radio; the big sky effects belong to Rimatomics' high yield and IRBM's strategic and Solar Flare warheads",
+      "asked": "2026-12-07",
+      "context": "Research record on a nuclear burst's pulse and sky against radios, towns, mail and data: temporary outcomes only, as the owner asked",
+      "from": "docs/development/nuclear-pulse-and-radio.md#questions-for-the-owner-on-the-decisions-page"
+    },
+    {
+      "id": "pulse-spared-towns",
+      "question": "Should a nuclear pulse silence towns the living region normally spares (ones you trade, research or write with)?",
+      "options": [
+        {
+          "id": "days-at-most",
+          "label": "Yes, for a few days at most",
+          "detail": "Even towns you work with go quiet after a strike near them, but only for a few days"
+        },
+        {
+          "id": "spare",
+          "label": "No, spare them",
+          "detail": "LR5 spares them from this as from everything else"
+        }
+      ],
+      "lean": "days-at-most",
+      "why": "A nuke going off beside a town and its radio carrying on would ring false, and a few days keeps it temporary",
+      "asked": "2026-12-07",
+      "context": "Research record on a nuclear burst's pulse and sky against radios, towns, mail and data: temporary outcomes only, as the owner asked",
+      "from": "docs/development/nuclear-pulse-and-radio.md#questions-for-the-owner-on-the-decisions-page"
+    },
+    {
+      "id": "pulse-satellites",
+      "question": "What should a high-altitude burst do to satellites?",
+      "options": [
+        {
+          "id": "safe-mode",
+          "label": "Safe mode for days only",
+          "detail": "Satellites within reach go silent for some days, then come back by themselves"
+        },
+        {
+          "id": "safe-mode-harsh",
+          "label": "Safe mode, with a harsh setting",
+          "detail": "As above, plus a setting (off by default) where a high burst can kill a satellite, as Starfish Prime did in 1962"
+        }
+      ],
+      "lean": "safe-mode",
+      "why": "You asked for outcomes that disable things temporarily, never destroy what was earned",
+      "asked": "2026-12-07",
+      "context": "Research record on a nuclear burst's pulse and sky against radios, towns, mail and data: temporary outcomes only, as the owner asked",
+      "from": "docs/development/nuclear-pulse-and-radio.md#questions-for-the-owner-on-the-decisions-page"
+    },
+    {
+      "id": "pulse-first-slice",
+      "question": "Which part of the nuclear pulse work should be built first?",
+      "options": [
+        {
+          "id": "sky",
+          "label": "The sky first",
+          "detail": "The burst's own HF blackout, mail that waits and notes why, data that slows, and the HF board showing it (PU8, PU15, PU16, PU18)"
+        },
+        {
+          "id": "map",
+          "label": "The map first",
+          "detail": "Radios knocked off the air and back, disconnecting antennas, vehicle radios, one knock per burst, the letter (PU1-PU3, PU5, PU7, PU20)"
+        },
+        {
+          "id": "world",
+          "label": "The world first",
+          "detail": "Towns going quiet and telling of it, relays on the world map knocked out (PU12, PU13, PU17)"
+        }
+      ],
+      "lean": "sky",
+      "why": "Cheapest and most honest, and it reaches mail and data at once; the map and the world follow",
+      "asked": "2026-12-07",
+      "context": "Research record on a nuclear burst's pulse and sky against radios, towns, mail and data: temporary outcomes only, as the owner asked",
+      "from": "docs/development/nuclear-pulse-and-radio.md#questions-for-the-owner-on-the-decisions-page"
     }
   ]
 }

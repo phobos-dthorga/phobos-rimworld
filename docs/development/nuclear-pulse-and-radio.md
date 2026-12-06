@@ -1,0 +1,195 @@
+# A nuclear burst's pulse and sky, against radios, towns, mail and data (7 Dec 2026)
+
+**Status (7 Dec 2026):** research only. Nothing in this record is built. PU1 to PU20 wait for the owner's word, slice by slice;
+six questions are on the Decisions page (`config/decisions.json`, ids starting `pulse-`).
+
+The owner, 7 Dec 2026 [O]: **"One thing I'd like to implement with regard to the nuclear, radio, and possibly radiation code is EMP
+and interference realism."** Then: **"I'm more interested in outcomes that disable things temporarily, not destroy what the player
+has earned over time, irrecoverably."** And: **"things should bounce off our living world simulation too, plus our mail and data as
+well!"**
+
+Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise; [P] a primary source; [S] a secondary
+source; [I] our inference; [code] read in code or Defs, never run; [not read] said plainly; [authored] a gameplay figure of ours.
+
+## Read this first
+
+- **Nothing a pulse or a blackout does is permanent** [O]. Every row below knocks something off the air for minutes, hours or days,
+  and every one comes back by itself or with a short job. No row destroys a building, a part, a satellite or a town's radio for good.
+- **A ground burst's radio effects are small and short; the big ones come from big yields and high bursts** [P]. The "every
+  electronic thing for hundreds of kilometres dies" picture is a high-altitude burst's, and even there what most kit suffers is upset,
+  not ruin [I]. RimWorld's nukes go off at or near the ground. So the honest outcome scales hard with yield and height: a Mini-Nuke
+  barely touches the sky; Dubs Rimatomics' high yield and IRBM's strategic warheads do.
+- **Coupling decides who gets hit** [P]: the pulse gets in through long conductors (antennas, feed lines, power lines). A big
+  antenna on a long coax run is the most exposed thing in a colony; a hand-held in a pocket, or a spare in a metal box, the least.
+- **IRBM already deals the game's EMP with three of its tactical warheads** [code]: the Tactical Molecular Fission Warhead (EMP 180
+  over 35.9 cells), the Tactical Suppression Warhead (240 over 20.9) and the Tactical Mini-Nuke Warhead (120 over 31.9), as a second
+  explosion (`WorldObjectCompProperties_TacticalPayload`, `MissileWarhead.xml`). Its **Strategic Solar Flare Warhead** is a
+  high-altitude pulse in all but name: EMP 1,200, twenty times over 5 world tiles, plus the game's solar flare for a day, which the
+  radio's own flare already turns into an HF blackout on the sunlit side (`RadioFlare`). **Dubs Rimatomics' strike deals no EMP**
+  [code]. A row must never stack a second trip on top of the game's EMP from the same burst (PU7).
+- **Performance first** (the radio's rule): every row below runs once per burst, or adds a cheap test where a test already runs while
+  a blackout lasts. Nothing runs every tick for a whole map. Each row states its cost.
+
+## What the sources say
+
+### The pulse
+
+- **A ground burst's strong field is local**: within "a radius around ground zero of about 2 to 5 miles, depending on the explosion
+  yield" (Glasstone and Dolan 1977, §11.12) [P]. A RimWorld map is far smaller than 3 to 8 km, so a burst on the map puts the whole
+  map inside it; but most of that field falls where the blast already wrecks things [I].
+- **A high-altitude burst's field covers a continent** and is the one standards are written for: IEC 61000-2-9 gives its fast part
+  (E1) a peak of about 50 kV/m and a 2.5 ns rise (as summarised in the standard's preview and in patents citing it) [S]. MIL-STD-464 is
+  identical to it on this point (University of New Mexico note SSN 573) [S].
+- **Upset and damage start low on cables**: about 1 to 2 kV on a conductor (Radasky, summarising the EMP Commission's work, IEEE
+  presentation, 2011) [S]. The figure is volts on a cable, not a field strength.
+- **Vehicles switched off shrug it off; running ones may stall, and most restart** (the EMP Commission, 2008, already in
+  [nuclear-strike-effects.md](nuclear-strike-effects.md#the-pulse)) [P].
+- **Upset outnumbers damage** [I, unverified]: the EMP Commission's test section (DTIC ADA484672, from p. 37) holds the computer and
+  network figures; this record has [not read] them. **Re-read before quoting any threshold.**
+
+### The sky (Glasstone and Dolan 1977, chapter 10 [P]; read from a web copy, §10.01 to §10.108 verbatim, the rest [not read])
+
+- **Near-surface bursts**: "the ionization is both localized and short-lived" (§10.24). The fireball is "opaque to radio and radar
+  signals for many seconds" (§10.23) and stays dense "for times up to 3 and 4 minutes" (§10.34); the region round it absorbs
+  "appreciably for tens of seconds", "negligible for most radiofrequency systems" (§10.36).
+- **Large yields whose debris rises above 15 miles** cause "significant attenuation of HF signals ... within several hundred miles of
+  the burst point" (§10.104); otherwise effects "will generally be small, except for propagation paths close to the burst point".
+- **High bursts**: HF blackout "lasting from a few seconds to several hours" (§10.102); a megaton at 200 miles by day "would be expected
+  to disrupt HF systems out to a distance of about 1,500 miles", recovering in "a few hundred to a few thousand seconds" (§10.103);
+  large weapons can black out "for many hours over regions thousands of miles in diameter" (§10.104). Near the burst, or its magnetic
+  conjugate, MF sky wave "may be blacked out for hours" (§10.99).
+- **Lower frequencies suffer longer**: absorption "is related inversely to the square of the wave frequency" (§10.78), and "the period
+  during which the system is degraded is greater for lower than for higher frequencies" (§10.102). So 80 m comes back long after 20 m.
+- **The other hemisphere too**: beta particles from high debris "spiral along the earth's magnetic field line[s]. Upon reaching the
+  conjugate region, the beta particles will cause ionization similar to that produced near the burst point" (§10.27, §10.47).
+- **VHF, UHF and satellite links** "can also be affected, but usually only over localized regions and for periods of seconds to
+  minutes"; ground-to-ground line of sight "will not, in general, experience signal degradation" (§10.75).
+- **How much varies**: absorption and blackout length differ by about a factor of two with natural conditions (NBS, Jordano, 1979) [S].
+
+### Satellites
+
+- **Starfish Prime (1962, 400 km up) pumped a radiation belt that killed seven satellites within months**, mostly through their solar
+  cells, with doses about 100 times what Telstar was designed for (NASA NTRS 20150018896) [P]. Among them Ariel 1, TRAAC, Transit 4B,
+  Injun I and Telstar 1 (Wikipedia's list of artificial radiation belts) [S]. The belt lasted years. **This record does not take that
+  loss**: the owner wants nothing permanent (PU14).
+
+## What we already have [code]
+
+| Piece | Where | What a pulse row would use |
+| --- | --- | --- |
+| Every nuclear burst on a map goes through one call | `RadiationBursts.Burst` (Framework); IRBM, Rimatomics, Legion and the rest | The hook for PU1, PU8 and PU12, with the burst's yield and place |
+| The vehicle pulse (NK4) | `VehicleEmp`, `LargeBlasts` | Vehicles already stall by their hardening; PU5 adds their radios |
+| The radio's own flare | `RadioFlare.BlackedOut(midpoint)`, read by `HfService` (line 171), `HfBoard`, `HfForecast`, `OverHorizon` | PU8: a second, local blackout beside the flare's sunlit side |
+| Coax as cells | `Building_PhobosCoax`, `CompFeedlinePort` | PU1's coupling: the length of a station's feed line is known |
+| Towns' radios that go silent until mended | `TownDown` (part, from, until, known), `TownHappenings` (a gift, talking them through, own hands; "nothing is lost for good", LR5) | PU12: a pulse is one more way a town's radio goes down |
+| Mail that notes where it went | `MailRoutes` postmarks; satellite mail "lost and sent again" | PU15: held mail notes why it waited |
+| HF mail and data by the hour | `HfMail`'s `HfHour` (speed each way, SNR, band) | PU16: absorption lowers the speed before it shuts |
+| Satellites that fall silent | `WorldObject_PhobosSatellite.Silent`, `SatelliteLife` | PU14: a safe mode for days |
+| Relays on the world map | `DataRelays`, relay masts and posts | PU17 |
+
+**A gap worth knowing**: `HfService` ignores the flare when it looks ahead (`aheadTicks == 0 &&`), because a flare cannot be foretold.
+A burst's blackout fades on a known curve, so PU18 can let forecasts and mail plans see it ahead.
+
+## The rows
+
+Each row: what it reads and changes; the four questions (lets, stops, changes, who notices); kind and cost; risk and the agent's lean.
+
+### On the map
+
+| # | Row | Reads → changes | Lets · Stops · Changes · Who notices | Kind and cost | Risk and lean |
+| --- | --- | --- | --- | --- | --- |
+| PU1 | **Knocked off the air** | A burst on the map → each radio, repeater, radar, jammer and data modem is tripped off the air for a while, by distance, coupling (antenna height, feed-line cells, a power-line connection) and hardening [authored odds and hours] | **Lets** a strike be felt by the station. **Stops** calls, data and mail from that kit until it is back. **Changes** where and how a colony mounts its antennas. **Noticed by** whoever was on the air | C#, Radio. Once per burst: one pass over the map's radio comps (tens of things) | Small. Never a breakdown. **Take**; how it comes back is card 1 |
+| PU2 | **Back on the air** | A tripped station → back by itself after some hours, or at once when a colonist does a short "reset the set" job [authored] | **Lets** a player recover fast by acting. **Stops** nothing earned being lost. **Changes** priorities after a strike | C#, a job and a timer per tripped thing | Card 1: the lean is both (a job, or by itself after a day) |
+| PU3 | **Pull the plug** | A "disconnect the antenna" switch on every station, and one for the whole colony → a disconnected station is off the air but cannot be tripped | **Lets** a warned colony protect itself (PU19). **Stops** nothing. **Changes** a strike from luck into a drill. **Noticed by** nobody | C#, a gizmo; no tick | Small. **Take**: the real-world answer, and free |
+| PU4 | **Hardened kit** | Upgrades, never consumables: a surge arrester on the feed line, a shielded cabinet for spare hand-helds, military and valve sets rated hard → lower odds in PU1 | **Lets** research and money buy resilience. **Stops** the pulse ruling a colony that planned. **Changes** what an upgrade tree offers | XML and C#, a rating read in PU1 | Art for an arrester and a cabinet. **Take**, after PU1. An arrester is honest for the slower E2 and E3 and only partly for E1's 2.5 ns rise [I] |
+| PU5 | **A running vehicle's radio** | NK4 already stalls running vehicles; their radios trip too, by the same rule as PU1; parked, they are spared | **Lets** the real test result (engines off, nothing happens) carry to radios. **Changes** nothing else | C#, one line in the vehicle pulse | Tiny. **Take** |
+| PU6 | **The fireball's shadow** | VHF and UHF links whose line passes over ground zero are cut for a minute or two (§10.23, §10.34) | **Lets** the minute after a flash be eerily quiet. **Changes** little | C#, one segment-against-point test per link worked out during those minutes | Honest but small. **Lean: skip**, unless nearly free when PU8 is built |
+| PU7 | **One knock per burst** | The game's EMP damage on a radio thing (IRBM's Fission, Suppression and Mini-Nuke) → counts as PU1's trip, never a second one | **Stops** a double hit. **Changes** nothing for players but fairness | C#, a postfix where a radio thing takes EMP damage | Must come with PU1. **Take** |
+
+### The sky
+
+| # | Row | Reads → changes | Lets · Stops · Changes · Who notices | Kind and cost | Risk and lean |
+| --- | --- | --- | --- | --- | --- |
+| PU8 | **The burst's own blackout** | A burst large enough (yield above a threshold, or high) → a disc on the world where HF sky paths take added loss, falling with frequency squared (§10.78) and fading over hours; radius from a few tiles for Rimatomics' high yield to tens of tiles for a strategic one [authored, after §10.103 and §10.104] | **Lets** the world's radio go quiet after a big strike, lower bands longest. **Stops** HF calls, mail and data across it for a while. **Changes** which band to try first after a strike. **Noticed by** every station whose path crosses it | C#, Radio. One distance test per sky path weighed, only while a blackout lasts, beside the flare's; kept per tick as the flare is | Small. **Take**; card 2 says whether it is a loss in dB or a plain yes/no |
+| PU9 | **Fallout's long tail** | A weaker loss over the burst's fallout plume for a day or two, from beta ionisation (§10.46 to §10.58) | **Changes** little beyond PU8 | Folded into PU8's fading [A] | **Lean: fold into PU8**; not its own row in code |
+| PU10 | **The other side of the world** | A high burst also blacks out the magnetic conjugate point, at the mirrored latitude (§10.27, §10.47) [I: RimWorld has no magnetic field; mirroring the latitude is our simplification] | **Lets** a strategic strike be felt by a station on the far side of the planet, as Teak and Orange were. **Changes** HF for someone who never saw the flash | C#, a second disc in PU8 | Small. **Take with PU11**: a lovely touch for high bursts only |
+| PU11 | **IRBM's Solar Flare warhead, made honest** | Its own EMP 1,200 over 5 tiles plus a day of the game's flare → treated as the high burst it describes: PU1 at every home within its tiles, PU8 with PU10, PU12 for towns, PU14 for satellites; its stations kept working through the flare, as the radio's flare already does | **Lets** the warhead be a true high-altitude pulse. **Changes** a day of global flare into a regional event with real edges | C#, Radio.Irbm tie-in, once per strike | Needs a hook on IRBM's strategic payload [not read]. **Take** after PU8 |
+
+### The living world
+
+| # | Row | Reads → changes | Lets · Stops · Changes · Who notices | Kind and cost | Risk and lean |
+| --- | --- | --- | --- | --- | --- |
+| PU12 | **Towns go quiet** | A burst on or near a town's tile (a map strike, or a strike landing on the world) → parts of its radio go down as `TownDown`, for days by distance [authored]; mended by time, a gift, talking them through, or your own hands, as now (LR3, LR4) | **Lets** the region feel the strike: towns near it fall silent, then come back one by one. **Stops** calls and mail to them for a while. **Changes** who you can reach. **Noticed by** you, and their neighbours | C#, Radio. Once per burst, one pass over towns within a few tiles | Card 4: how LR5's "spared" towns are treated. **Take** |
+| PU13 | **Towns tell of it** | Towns in reach that heard or saw it → a line in their past ("the night the sky lit up to the north"), news letters, and, for friends, a request for help mending their radios | **Lets** the strike become part of the region's story. **Changes** the mail you get after it | XML for the words (writers', held for the owner), C# for the hook into `TownPast` and news | Small. **Take** with PU12. In-world words only |
+| PU14 | **Satellites in safe mode** | A high burst (PU11) → satellites passing within its reach go silent for some days [authored], then come back by themselves; nothing lost | **Lets** orbit radio feel a high strike. **Stops** satellite calls and mail through them for a while. **Changes** nothing for good | C#, a timer on each satellite; no tick | Card 5: the lean is safe mode only, no radiation-belt deaths (the owner's word above) |
+
+### Mail and data
+
+| # | Row | Reads → changes | Lets · Stops · Changes · Who notices | Kind and cost | Risk and lean |
+| --- | --- | --- | --- | --- | --- |
+| PU15 | **Mail waits, never lost** | Mail or data whose next leg crosses a blackout (PU8) or a tripped relay (PU1, PU17) → held at the last place it reached, and sent on when the way clears; its postmark says why ("held at (place): the sky was out") | **Lets** players see why a letter was late. **Stops** nothing being lost. **Changes** delivery times after a strike | C#, Radio. A test when a leg is about to start, which already happens | Small. **Take**, in the first slice |
+| PU16 | **Data slows before it stops** | With PU8 as added loss, an HF data link's speed falls as absorption grows (`HfHour`'s SNR), and only shuts at the bottom | **Lets** a link limp through the edge of a blackout. **Changes** a yes/no into a slope, as real absorption is | Falls out of PU8 if card 2 picks the loss in dB | Free with PU8. **Take** |
+| PU17 | **Relays on the map are knocked out** | Relay masts, relay posts and data relays within a burst's reach → tripped for hours to days; back by themselves, or at once when a caravan on their tile resets them | **Lets** a strike cut a relay chain for a while. **Stops** nothing for good (`RelayMastLosses` stays separate). **Changes** routes after a strike | C#, once per burst over relays within a few tiles | Small. **Take** with PU12 |
+| PU18 | **The board and forecast see it** | The HF board names the blackout and when each band should be back; forecasts and mail plans see its fading ahead, unlike a flare's | **Lets** a player plan. **Changes** what the HF board shows | C#, reads PU8 | Small. **Take** with PU8 |
+
+### Warning and play
+
+| # | Row | Reads → changes | Lets · Stops · Changes · Who notices | Kind and cost | Risk and lean |
+| --- | --- | --- | --- | --- | --- |
+| PU19 | **Inbound: pull the plugs** | Our radars already see IRBM missiles (Radio.Irbm) → the alert offers "Disconnect every antenna" (PU3) and, after the strike, "Reconnect" | **Lets** a radar earn its keep. **Changes** a missile alert into a drill | C#, a button on an alert we already send | Tiny. **Take** after PU3 |
+| PU20 | **What players read** | A letter after a strike that tripped kit: what is off the air, why (in plain, in-world words), and how it comes back | **Lets** players understand without the guide | XML words, C# list | **Take** with PU1 |
+
+## Questions for the owner (on the Decisions page)
+
+1. **How tripped kit comes back** (`pulse-recovery`): a colonist's short reset job, or by itself after a day (the lean); by itself only;
+   or a repair job that uses no parts.
+2. **The blackout as loss or as a switch** (`pulse-blackout-form`): added loss in dB, falling with frequency squared, so data slows
+   before it stops (the lean); or shut or open, as the flare is.
+3. **How strong a tactical burst is** (`pulse-tactical-strength`): honest, so a Mini-Nuke trips kit on its map but barely touches the
+   sky (the lean); or stronger than real, so every nuke is felt on HF.
+4. **Towns LR5 spares** (`pulse-spared-towns`): a pulse silences them too, but for days at most (the lean); or LR5 spares them from
+   this as from everything.
+5. **Satellites** (`pulse-satellites`): safe mode for days only (the lean); or safe mode, with a harsh setting (off by default) where a
+   high burst can kill one, as Starfish Prime did.
+6. **The first slice** (`pulse-first-slice`): the sky first, PU8, PU15, PU16 and PU18 (the lean: cheapest, most honest, and it reaches
+   mail and data at once); or the map first, PU1 to PU3, PU5, PU7 and PU20; or the world first, PU12, PU13 and PU17.
+
+## An order of slices [A]
+
+1. **The sky**: PU8 (with PU9 folded in), PU15, PU16, PU18.
+2. **The map**: PU1, PU2, PU3, PU5, PU7, PU20; then PU4 with its art.
+3. **The world**: PU12, PU13, PU17.
+4. **High bursts**: PU11, PU10, PU14; then PU19.
+5. PU6 only if it proves nearly free.
+
+## Settings
+
+- **No new setting is proposed** [A]. The pulse would sit under Framework's existing "Radiation from nuclear blasts" for the map, and
+  the radio's own rules Def for its figures. Card 5's harsh option would be the one new setting, off by default.
+
+## Cost
+
+- **Per burst**: one pass over the map's radio things (PU1), the towns and relays within a few tiles (PU12, PU17), and the satellites
+  (PU14). Bursts are rare; none of this repeats.
+- **While a blackout lasts**: one distance test per HF sky path weighed (PU8), cached per tick as the flare is. Nothing when none is on.
+- **Mail**: one test when a leg starts (PU15).
+- **Owed before building**: a `python scripts/perf.py` recording around a strike on the owner's colony (ask first).
+
+## Sources
+
+- **Samuel Glasstone and Philip J. Dolan (eds.), *The Effects of Nuclear Weapons*, 3rd ed., US DoD and ERDA, 1977**, chapters 10 and
+  11 [P]: [the DTRA's copy](https://www.dtra.mil/Portals/125/Documents/NTPR/newDocs/NTREReport/Glasstone%201977%20-%20The%20Effects%20of%20Nuclear%20Weapons.pdf);
+  chapter 10 read from [a web transcription](https://bkardell.com/effects-of-nuclear-math/html/chapter10.html) (hosting only),
+  §10.01 to §10.108. Check §10.109 onward against the DTRA copy before quoting it.
+- **Defense Nuclear Agency, *Capabilities of Nuclear Weapons*, DNA-EM-1, radio frequency degradation chapter, revised 1978** [P], for
+  D-region absorption and its spread: [archive.org](https://archive.org/download/DnaEm1CapabilitiesOfNuclearWeapons/ADA955401%20Capabilities%20of%20nuclear%20weapons%20DNA-EM-1%20revised%201978%20Radio%20Frequency%20Degradation%20Relevant%20to%20Radio%20and%20Radar.pdf).
+- **The EMP Commission, *Critical National Infrastructures*, 2008** [P]: [DTIC ADA484672](https://apps.dtic.mil/sti/pdfs/ADA484672.pdf).
+  Its vehicle figures are quoted in [nuclear-strike-effects.md](nuclear-strike-effects.md#the-pulse); its computer figures [not read].
+- **William Radasky, IEEE Santa Clara Valley EMC Society presentation, 2011** [S]:
+  [r6.ieee.org](https://r6.ieee.org/scv-emcs/wp-content/uploads/sites/111/012011WilliamRadasky.pdf).
+- **IEC 61000-2-9 (HEMP environment) and IEC 61000-4-24 (HEMP protective devices)** [S, previews only]:
+  [VDE's preview](https://www.vde-verlag.de/iec-normen/preview-pdf/info_iec61000-2-9{ed2.0}en.pdf); University of New Mexico,
+  [SSN 573](https://summa.unm.edu/notes/SSN/SSN573.pdf). Whether a gas discharge tube is too slow for E1 is our inference [I], not read.
+- **NASA, on Starfish Prime's toll on spacecraft** [P]: [NTRS 20150018896](https://ntrs.nasa.gov/api/citations/20150018896/downloads/20150018896.pdf);
+  the satellites named from [Wikipedia's list of artificial radiation belts](https://en.wikipedia.org/wiki/List_of_artificial_radiation_belts) [S].
+- **IRBM's warheads** [code]: its `1.6/Defs/MissileDefs/MissileWarhead.xml`, read 7 Dec 2026 from the owner's install.
