@@ -1,0 +1,97 @@
+[
+ {
+  "name": "n28-calls-on-air",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A round glass lamp glowing bright red, set in a small square dark grey metal panel, with three curved radio wave arcs rising from its top right. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a round glass lamp glowing bright red, set in a small square dark grey metal panel, with three curved radio wave arcs rising from its top right",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [2801, 2802, 2803, 2804],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallsOnAir.png",
+   "why": "the short call menus' \"On the air now...\" line (Radio Framework 0.252.0, MC7), which borrows the rare station's button until now; the owner asked for it in tonight's queue, 6 Dec 2026. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n28-calls-ships",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small grey ship seen from the side, a long low hull with a white upper deck and one tall thin mast, on a short strip of dark blue sea, with three curved radio wave arcs rising from the top of its mast. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small grey ship seen from the side, a long low hull with a white upper deck and one tall thin mast, on a short strip of dark blue sea, with three curved radio wave arcs rising from the top of its mast",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [2805, 2806, 2807, 2808],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallsShips.png",
+   "why": "the short call menus' \"Hail a ship...\" line (Radio Framework 0.252.0, MC7), which borrows the tracking beam's icon until now; the owner asked for it in tonight's queue, 6 Dec 2026. Ships here are ships in the sky as well as at sea; a plain ship reads at a glance. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n28-calls-pictures",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A square photograph print with a thick cream border, its picture showing two green hills under a pale blue sky with a yellow sun, and three curved radio wave arcs coming from its top right corner. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a square photograph print with a thick cream border, its picture showing two green hills under a pale blue sky with a yellow sun, and three curved radio wave arcs coming from its top right corner",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [2809, 2810, 2811, 2812],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallsPictures.png",
+   "why": "the short call menus' \"Send a picture...\" line (Radio Framework 0.252.0, MC7, SSTV), which borrows the SSTV kit's item picture until now; the owner asked for it in tonight's queue, 6 Dec 2026. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n28-calls-at-desk",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small brown wooden desk seen from the front, and on its top a dark grey box radio set with two round knobs and a small black microphone on a short stand beside it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small brown wooden desk seen from the front, and on its top a dark grey box radio set with two round knobs and a small black microphone on a short stand beside it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/StandingOrders.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [2813, 2814, 2815, 2816],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallsAtDesk.png",
+   "why": "the station right-click's \"At the desk...\" line (Radio Framework 0.252.0, MC7: a bounce, lessons, tapes, code books), which borrows the tape recorder's picture until now; the owner asked for it in tonight's queue, 6 Dec 2026. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n28-calls-out-of-reach",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A thin grey metal radio mast standing upright, with three curved radio wave arcs to its right that fade from dark to pale and break into short dashes before they reach a small far-off grey hill. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a thin grey metal radio mast standing upright, with three curved radio wave arcs to its right that fade from dark to pale and break into short dashes before they reach a small far-off grey hill",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [2817, 2818, 2819, 2820],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallsOutOfReach.png",
+   "why": "the faction list's folded \"Out of reach (N)...\" line (Radio Framework 0.252.0, MC10), which borrows the no-signal mark until now; the owner asked for it in tonight's queue, 6 Dec 2026. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ }
+]
