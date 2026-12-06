@@ -280,7 +280,7 @@ public static class MailPaper
 
     // ---- Dates ----
 
-    static float LongitudeOf(PlanetTile tile) => tile.Valid ? Find.WorldGrid.LongLatOf(tile).x : Find.AnyPlayerHomeMap is { } home ? Find.WorldGrid.LongLatOf(home.Tile).x : 0f;
+    internal static float LongitudeOf(PlanetTile tile) => tile.Valid ? Find.WorldGrid.LongLatOf(tile).x : Find.AnyPlayerHomeMap is { } home ? Find.WorldGrid.LongLatOf(home.Tile).x : 0f;
 
     /// <summary>A day as its place's own clock had it: "5 Apr".</summary>
     internal static string DayAt(long at, PlanetTile tile)

@@ -4,6 +4,7 @@ using Phobos.Framework.Correspondence;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld.Planet;
 using UnityEngine;
@@ -56,13 +57,17 @@ public sealed partial class Window_RadioMail
         foreach (TieLine line in ties)
         {
             if (!line.OnMap) continue;
+            // Radio 0.278.0 (MA62): back in a past season, a tie as it stood then.
+            TieReplay? then = ThenOf(line);
+            if (then is { Shown: false }) continue;
             town(line.Near!, false);
             town(line.Far!, false);
             bool lit = tieShown == line || tieFocus != null && (line.Near == tieFocus || line.Far == tieFocus);
             bool dim = !lit && (tieShown != null || tieFocus != null);
             Color kind = TieColours[line.Kind];
-            float alpha = dim ? 0.25f : line.Faint ? 0.45f : line.Busy || lit ? 1f : 0.75f;
-            var leg = new MailMapLeg(line.Near!.Tile, line.Far!.Tile, new Color(kind.r, kind.g, kind.b, alpha), false, Width: 1.2f + 3.2f * line.Closeness);
+            bool faint = then?.Faded ?? line.Faint, busy = then == null && line.Busy;
+            float alpha = dim ? 0.25f : faint ? 0.45f : busy || lit ? 1f : 0.75f;
+            var leg = new MailMapLeg(line.Near!.Tile, line.Far!.Tile, new Color(kind.r, kind.g, kind.b, alpha), false, Width: 1.2f + 3.2f * line.Closeness * (then?.Share ?? 1f));
             var way = new MailMapWay(new List<MailMapLeg> { leg }, null, null, TieTip(line));
             mapWays.Add(way);
             if (tieShown == line) shownWay = way;
@@ -122,7 +127,9 @@ public sealed partial class Window_RadioMail
         // Radio 0.275.0 (MA58, MA60): the list or the ring; the map above shows the same ties either way.
         if (KitRows.Toggle(new Rect(head.xMax - 340f, head.y, 105f, head.height), "PhobosRadioTies_AsList".Translate().Resolve(), !tieRing)) tieRing = false;
         if (KitRows.Toggle(new Rect(head.xMax - 230f, head.y, 105f, head.height), "PhobosRadioTies_AsRing".Translate().Resolve(), tieRing, "PhobosRadioTies_AsRingTip".Translate().Resolve())) tieRing = true;
-        var list = new Rect(rect.x, head.yMax + 4f, rect.width, rect.height - head.height - 4f);
+        // Radio 0.278.0 (MA62): the seasons, under the head, for the map and either view.
+        Seasons(new Rect(rect.x, head.yMax + 4f, rect.width, SeasonsHigh));
+        var list = new Rect(rect.x, head.yMax + SeasonsHigh + 8f, rect.width, rect.height - head.height - SeasonsHigh - 8f);
         if (tieRing)
         {
             Ring(list);

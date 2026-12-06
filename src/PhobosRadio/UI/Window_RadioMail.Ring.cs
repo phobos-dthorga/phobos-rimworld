@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -49,7 +50,7 @@ public sealed partial class Window_RadioMail
         var pairs = new List<(int A, int B, TieLine Line)>();
         foreach (TieLine line in ties)
         {
-            if (line.OursName.Length == 0 || line.OtherName.Length == 0) continue;
+            if (line.OursName.Length == 0 || line.OtherName.Length == 0 || ThenOf(line) is { Shown: false }) continue;
             int a = Person(line.OursPawn?.ThingID ?? "ours|" + line.OursName, line.OursName, line.OursPawn, line.Near, TieColours[TieKind.Homes]);
             int b = Person(line.OtherPawn?.ThingID ?? "other|" + line.OtherName + "|" + line.Far?.ID, line.OtherName, line.OtherPawn, line.Far, line.Far?.Faction?.Color ?? Soft);
             pairs.Add((a, b, line));
@@ -69,7 +70,10 @@ public sealed partial class Window_RadioMail
             ringPawns.Add(pawn is { Dead: false } ? pawn : null);
         }
         foreach ((int a, int b, TieLine line) in pairs)
-            ringLinks.Add(new KitRingLink(placeOf[a], placeOf[b], TieColours[line.Kind], 1.2f + 3.2f * line.Closeness, line.Faint));
+        {
+            TieReplay? then = ThenOf(line);
+            ringLinks.Add(new KitRingLink(placeOf[a], placeOf[b], TieColours[line.Kind], 1.2f + 3.2f * line.Closeness * (then?.Share ?? 1f), then?.Faded ?? line.Faint));
+        }
     }
 
     /// <summary>The ring, in place of the list.</summary>

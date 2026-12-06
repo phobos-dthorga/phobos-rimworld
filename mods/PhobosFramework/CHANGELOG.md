@@ -94,6 +94,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.511.0] - 2026-12-07 - Draft
+
+### For modders
+
+- **TieReplayRule tells how a tie stood at a past moment**, from when its letters passed: whether it had begun, the share of its letters
+  passed, and whether it had gone quiet; with the seasons to stop at. D'thorga Radio Framework's Ties tab plays the seasons back by it.
+
 ## [0.510.0] - 2026-12-07 - Draft
 
 The nuclear sky's data (the owner's cards of 7 Dec 2026). No setting is new.

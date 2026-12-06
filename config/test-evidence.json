@@ -194,6 +194,9 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2039": {"parts": {
+      "The label beside the slider names a season and year": [{"key": "radio.mail-ties", "variant": "seasons"}]
+    }},
     "2038": {"parts": {
       "Under the list, the tie's story": [{"key": "radio.mail-ties", "variant": "story"}]
     }},

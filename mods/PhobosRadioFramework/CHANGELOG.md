@@ -62,6 +62,17 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.278.0] - 2026-12-07 - Draft
+
+### Added
+
+- **Play the seasons back in the Ties tab**: a slider under its head goes back a season at a time to the first letter kept, and Play
+  steps through them. The map and the ring show the ties as they stood then, appearing, widening and going faint.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.511.0, for the seasons.
+
 ## [0.277.0] - 2026-12-07 - Draft
 
 ### Added

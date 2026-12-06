@@ -117,17 +117,42 @@ public static class MailTieList
     {
         var story = new List<TieEvent>();
         foreach (PhobosMessage message in PhobosMail.Messages)
-        {
-            bool ours = line.PairId > 0 ? RadioCarrier.PairOf(message)?.id == line.PairId
-                : line.Far != null && message.place == line.Far && (line.Near == null || message.home == line.Near);
-            if (ours) story.Add(new TieEvent(message.arrivedAt, true, message.subject, message.results));
-        }
-        if (line.PairId == 0 && line.Far != null)
-            foreach (MailSent record in PhobosMail.Sent)
-                if (record.place == line.Far && (line.Near == null || record.home == line.Near)) story.Add(new TieEvent(record.sentAt, false, record.what, record.results));
+            if (CameBy(line, message, line.PairId > 0 ? RadioCarrier.PairOf(message) : null)) story.Add(new TieEvent(message.arrivedAt, true, message.subject, message.results));
+        foreach (MailSent record in PhobosMail.Sent)
+            if (WentBy(line, record)) story.Add(new TieEvent(record.sentAt, false, record.what, record.results));
         story.Sort(static (a, b) => a.At.CompareTo(b.At));
         return story;
     }
+
+    /// <summary>
+    /// When each tie's letters passed, oldest first, in the order of <paramref name="lines"/>, for playing the seasons back (Radio 0.278.0, MA62): the same letters as its story,
+    /// gathered for every tie in one pass over the kept letters and Sent's records.
+    /// </summary>
+    public static List<List<long>> Times(IReadOnlyList<TieLine> lines)
+    {
+        var times = new List<List<long>>(lines.Count);
+        for (int i = 0; i < lines.Count; i++) times.Add(new List<long>());
+        bool anyPair = lines.Any(static line => line.PairId > 0);
+        foreach (PhobosMessage message in PhobosMail.Messages)
+        {
+            PhobosCorrespondence? pair = anyPair ? RadioCarrier.PairOf(message) : null;
+            for (int i = 0; i < lines.Count; i++)
+                if (CameBy(lines[i], message, pair)) times[i].Add(message.arrivedAt);
+        }
+        foreach (MailSent record in PhobosMail.Sent)
+            for (int i = 0; i < lines.Count; i++)
+                if (WentBy(lines[i], record)) times[i].Add(record.sentAt);
+        foreach (List<long> each in times) each.Sort();
+        return times;
+    }
+
+    /// <summary>Whether a letter came by this tie: by its correspondence for two who write, or from its far place to its near one.</summary>
+    static bool CameBy(TieLine line, PhobosMessage message, PhobosCorrespondence? pair) =>
+        line.PairId > 0 ? pair?.id == line.PairId : line.Far != null && message.place == line.Far && (line.Near == null || message.home == line.Near);
+
+    /// <summary>Whether a piece the colony sent went by this tie: from its near place to its far one. Letters between people are told by their correspondence only.</summary>
+    static bool WentBy(TieLine line, MailSent record) =>
+        line.PairId == 0 && line.Far != null && record.place == line.Far && (line.Near == null || record.home == line.Near);
 
     static TieKind KindOf(PhobosCorrespondence pair) =>
         pair.def == CareDefOf.PhobosRadio_Counselling ? TieKind.Counsellor

@@ -238,4 +238,10 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioTies_StoryTheirs>From them</PhobosRadioTies_StoryTheirs>
   <PhobosRadioTies_StoryOurs>From us</PhobosRadioTies_StoryOurs>
   <PhobosRadioTies_StoryNow>Now</PhobosRadioTies_StoryNow>
+  <PhobosRadioTies_Season>{SEASON} {YEAR}</PhobosRadioTies_Season>
+  <PhobosRadioTies_SeasonNow>Now</PhobosRadioTies_SeasonNow>
+  <PhobosRadioTies_SeasonsNone>When letters have passed for more than a season, a slider here plays the seasons back.</PhobosRadioTies_SeasonsNone>
+  <PhobosRadioTies_SeasonsPlay>Play</PhobosRadioTies_SeasonsPlay>
+  <PhobosRadioTies_SeasonsPause>Pause</PhobosRadioTies_SeasonsPause>
+  <PhobosRadioTies_SeasonsTip>Play the seasons back, from the first letter kept to now. Drag the slider to stop at one: the map and the ring show the ties as they stood then. A tie appears with its first letter, widens as its letters pass, and goes faint when none passed for {DAYS} days. How close a tie was then is judged by how many of its letters had passed.</PhobosRadioTies_SeasonsTip>
 </LanguageData>
