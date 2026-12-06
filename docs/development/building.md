@@ -734,6 +734,14 @@ assembly by about 100 bytes, and D'thorga Companion's Mods page read unchanged m
 install record (`InstallRecord.json`) keeps the commit instead. Checked: Water Tap built at two commits came out byte for byte the
 same. An assembly still changes when its own code does, or when code it uses changes how it compiles.
 
+**A Framework release no longer changes every mod built against it** (7 Dec 2026, the owner's choice). A reference records the
+referenced assembly's version, so each D'thorga Framework release changed the bytes of the ~32 mods referencing it (21 bytes in a
+Water Tap pair: the reference's version, and with it the module ID and the PE stamp), and the Companion offered unchanged mods for
+reinstall. `Directory.Build.targets` now fixes every project's **assembly version at its first number** (`0.0.0.0` below 1.0) and
+keeps the real version in the **file version** and the **informational version**. Code that wants a mod's version reads
+`BuiltVersionRule.Of(assembly)` (D'thorga Framework's `Rules/`), never `GetName().Version`. Checked: Water Tap built before and
+after a Framework version change came out byte for byte the same. Raising a first number (1.0) still changes every dependant once.
+
 | | RimWorld 1.7 (the only version, owner, 8 Nov 2026) |
 | --- | --- |
 | Target | `net10.0` |

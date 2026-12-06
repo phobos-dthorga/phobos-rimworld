@@ -8,6 +8,9 @@ says the owner tested it.
 
 ### Changed
 
+- **Each part reads the mod's version from its product version** (7 Dec 2026): assemblies now carry only the first number as their own
+  version, so a D'thorga Framework release no longer changes every part. The version the parts report is the same.
+
 - **The Prowler's jamming joins D'thorga Framework's one list of jammers** (GAT7, slice 8 of the 6 Dec 2026 round): its fields register
   once, as jamming emitters (EmitterList, slice 9), where they had registered as jam fields; radars, radios and our vehicles read them as before. Nothing in play changes.
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.

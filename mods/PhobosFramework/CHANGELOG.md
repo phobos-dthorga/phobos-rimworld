@@ -6,6 +6,12 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ### Fixed
 
+- **A new Framework version no longer changes every mod built against it** (the owner's card of 7 Dec 2026): every assembly's own
+  version is now its first number only (0.0.0.0), with the real version kept as its file and product version, so a mod whose code is
+  unchanged builds to the same bytes and is no longer offered for reinstall. Every mod's assembly changes once, with this. For
+  modders: read a mod's version with BuiltVersionRule.Of(assembly), never its assembly version; the test notes, the kit's pictures
+  and the run harness now do.
+
 - **Three of the UI kit gallery's titles fit their window** (seen in night 26's pictures, 6 Dec 2026): the rows, buttons and
   missing-picture titles were cut off with "...". Each is shorter now; the samples below them already show the rest. For modders.
 

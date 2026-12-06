@@ -23,8 +23,9 @@ public sealed class SeenNotes
         this.version = version;
     }
 
-    /// <summary>Notes for a mod whose version is its assembly's (major.minor.patch), for a mod with no version constant.</summary>
-    public static SeenNotes ForAssembly(string mod, Assembly assembly) => new(mod, assembly.GetName().Version?.ToString(3) ?? "?");
+    /// <summary>Notes for a mod whose version is the one its assembly was built as (major.minor.patch, from its informational version:
+    /// the assembly version holds only the first number), for a mod with no version constant.</summary>
+    public static SeenNotes ForAssembly(string mod, Assembly assembly) => new(mod, Rules.BuiltVersionRule.Of(assembly));
 
     /// <summary>Whether notes are being taken: check it before building a note's key at the call.</summary>
     public bool On => SeenInPlay.On;

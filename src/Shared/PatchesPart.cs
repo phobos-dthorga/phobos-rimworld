@@ -14,6 +14,7 @@ internal static class PatchesPart
     /// <summary>What every part's log lines open with.</summary>
     public const string LogPrefix = "[D'thorga Patches]";
 
-    /// <summary>The mod's version as this part was built: the one <c>Version</c> in src/PhobosPatches.props.</summary>
-    public static readonly string ModVersion = typeof(PatchesPart).Assembly.GetName().Version?.ToString(3) ?? "?";
+    /// <summary>The mod's version as this part was built: the one <c>Version</c> in src/PhobosPatches.props, read from the informational
+    /// version, since the assembly version holds only the first number (Directory.Build.targets).</summary>
+    public static readonly string ModVersion = Phobos.Framework.Rules.BuiltVersionRule.Of(typeof(PatchesPart).Assembly);
 }

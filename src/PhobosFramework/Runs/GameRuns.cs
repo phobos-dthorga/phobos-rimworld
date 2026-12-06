@@ -109,7 +109,7 @@ public static class GameRuns
             "  \"finished\": " + GameRunRule.Quote(DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ")),
             "  \"reachedMainMenu\": true",
             "  \"game\": " + GameRunRule.Quote(VersionControl.CurrentVersionStringWithRev),
-            "  \"framework\": " + GameRunRule.Quote(typeof(GameRuns).Assembly.GetName().Version?.ToString() ?? ""),
+            "  \"framework\": " + GameRunRule.Quote(BuiltVersionRule.Of(typeof(GameRuns).Assembly)),
             "  \"mods\": " + GameRunRule.List(mods),
         };
         lines.AddRange(found.Select(pair => "  " + GameRunRule.Quote(pair.Key) + ": " + pair.Value));

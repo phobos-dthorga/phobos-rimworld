@@ -130,7 +130,7 @@ public static class KitPictures
         }
         File.WriteAllText(Path.Combine(folder, "pictures.json"),
             "{\n  \"taken\": " + GameRunRule.Quote(DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ")) + ",\n  \"framework\": " +
-            GameRunRule.Quote(typeof(KitPictures).Assembly.GetName().Version?.ToString() ?? "") + ",\n  \"pieces\": " + GameRunRule.List(taken) + "\n}\n");
+            GameRunRule.Quote(BuiltVersionRule.Of(typeof(KitPictures).Assembly)) + ",\n  \"pieces\": " + GameRunRule.List(taken) + "\n}\n");
         Logger.Info("The kit's pictures are saved in " + folder + ".");
         if (closeAfter) Root.Shutdown();
     }

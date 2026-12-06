@@ -68,4 +68,15 @@
        has one (6 Dec 2026, D'thorga Patches first). Imported last, so its version is the project's. -->
   <Import Project="$(MSBuildThisFileDirectory)src/$(ModFolder).props"
           Condition="'$(ModFolder)' != '' And Exists('$(MSBuildThisFileDirectory)src/$(ModFolder).props')" />
+  <!-- The assembly version is the version's first number only (0.0.0.0 below 1.0; the owner's choice of 7 Dec 2026). A mod built against
+       D'thorga Framework records the Framework's assembly version in its reference, so with the full version every Framework release
+       changed the bytes of some thirty mods whose own code had not changed, and the Companion's Mods page offered each for reinstall.
+       The real version stays in the file version and the informational version, which code reads through BuiltVersionRule. Set here,
+       after src/<ModFolder>.props, so a version written there counts; the SDK would otherwise copy the assembly version into the file
+       version. -->
+  <PropertyGroup Condition="'$(ModFolder)' != '' And '$(Version)' != ''">
+    <AssemblyVersion>$([System.Text.RegularExpressions.Regex]::Match($(Version), '^\d+')).0.0.0</AssemblyVersion>
+    <FileVersion>$([System.Text.RegularExpressions.Regex]::Replace($(Version), '[-+].*$', ''))</FileVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+  </PropertyGroup>
 </Project>
