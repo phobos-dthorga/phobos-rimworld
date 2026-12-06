@@ -38,6 +38,26 @@
     <crowdingDb>3</crowdingDb>
   </Phobos.Radio.ContestDef>
 
+  <!--
+    Radio 0.264.0 (docs/development/radio-from-orbit.md, OH9, the owner's card of 6 Dec 2026): a contest a home in orbit works on VHF and UHF,
+    scoring the stations in its footprint, as the space station's school and amateur contacts go [unverified]. Announced only while the colony
+    has a home in orbit with a station on its bands [A]. No crowding: the crowd's noise is HF's. Field and middle score authored [A].
+  -->
+  <Phobos.Radio.ContestDef>
+    <defName>PhobosRadio_ContestSkyPass</defName>
+    <label>Sky Pass Contest</label>
+    <description>A day of working the stations below on VHF and UHF from orbit, as many and from as many named places as a pass allows.</description>
+    <bands>
+      <li>PhobosRadio_VHF</li>
+      <li>PhobosRadio_UHF</li>
+    </bands>
+    <durationDays>1</durationDays>
+    <field>60</field>
+    <middleScore>12</middleScore>
+    <crowdingDb>0</crowdingDb>
+    <onlyWithHomeInOrbit>true</onlyWithHomeInOrbit>
+  </Phobos.Radio.ContestDef>
+
   <JobDef>
     <defName>PhobosRadio_WorkContest</defName>
     <driverClass>Phobos.Radio.Work.JobDriver_PhobosWorkContest</driverClass>

@@ -62,6 +62,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.264.0] - 2026-12-07 - Draft
+
+Radio from a home in orbit, slice 6 (OH9 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).
+Not yet tested in game (rows 2016 and 2017). No setting is new.
+
+### Added
+
+- **Contests from orbit** (the owner's "go ahead with OH9"): a new contest, the **Sky Pass Contest**, runs on VHF and UHF for a day.
+  A home in orbit works the towns below it, in its sight (with homes circling, during its passes), for points and named places as in
+  the HF contests. It is announced only while you have a home in orbit with a station on VHF or UHF, so a colony on the ground sees
+  no new contest.
+
+### Changed
+
+- **A contest is announced only when a home could enter it**: before, any HF station let every contest in; now an HF contest needs a
+  station on its bands at a home on the ground. From orbit, an HF contest says why it cannot be worked: HF calls bounce off the sky
+  beneath the station.
+
 ## [0.263.0] - 2026-12-07 - Draft
 
 The follower jammer (JAM4, slice 19 in radio-jammers.md, in the development records), on the owner's card "Direction finding, then the

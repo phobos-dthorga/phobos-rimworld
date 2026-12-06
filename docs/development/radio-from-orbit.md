@@ -3,7 +3,8 @@
 **Status (6 Dec 2026):** **slice 1 (OH1, OH2) is built** in Radio Framework 0.249.0, not yet tested in game (rows 1981, 1982), and
 **slice 2 (OH4) in 0.251.0** (row 1984, untested), and **slice 3 (OH3, OH5) in 0.258.0** (rows 2010, 2011, untested), and
 **slice 4 (OH10) in 0.260.0** (rows 2012, 2013, untested), and
-**slice 5 (OH6) in 0.261.0** (rows 2014, 2015, untested); OH7 to OH9 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
+**slice 5 (OH6) in 0.261.0** (rows 2014, 2015, untested), and
+**slice 6 (OH9) in 0.264.0** (rows 2016, 2017, untested); OH7 and OH8 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
 worked from the ground only). The owner chose by card what to build (all of them) and how; the order of slices below is the agent's, for the
 owner to revise. Each slice is built on the owner's word (slice 1: "Go ahead with slice 1"; slice 2: "Go ahead with slice 2", both 6 Dec 2026).
 
@@ -179,6 +180,18 @@ player sees coming in the passes window. OH6's setting starts on, as the owner c
 - **Cost**: the setting off, one flag. On, a tile in orbit is looked up once a tick (a walk over the maps) and its place is a few
   trigonometric functions; a tile on the ground reads one flag on its layer. Not yet measured with `perf.py`.
 
+## As built: slice 6 (OH9) [A]
+
+- **A new contest, the Sky Pass Contest** (`PhobosRadio_ContestSkyPass`): VHF and UHF, one day, field 60, middle score 12, no crowding
+  (the crowd's noise is HF's) [A, authored]. `ContestDef.onlyWithHomeInOrbit` [A]: announced only while a home in orbit has a station
+  on its bands, so ground play is unchanged.
+- **Which contest is announced**: one some home could enter, a station on its bands at a home it could be worked from (before, any HF
+  station let every contest in).
+- **Worked from orbit** (`RadioContests.Try`): the bands above HF, to towns with a radio on them in view below
+  (`SpacePath.InView`, so only during passes with OH6), each link by `EvaluateWorld`'s space path. The contest stations no town stands
+  for come only while a town is worked [A]: no HF forecast reaches up there.
+- **An HF contest stays the ground's**: from orbit its station is refused with the reason (HF bounces off the sky beneath it, OH4).
+
 ## Order of building [A]
 
 Each its own commit, its changelog entry with it:
@@ -190,7 +203,7 @@ Each its own commit, its changelog entry with it:
 4. **OH10**: the rest works from orbit, before OH6, so that OH6 changes one rule rather than finds new gaps.
 5. **OH6** alone: it changes built behaviour for every orbital home, so it is tested alone. The setting, the wizard row and the
    page's new version go with it.
-6. **OH9**, then **OH7** (its picture first, by the owner's pick), then **OH8**.
+6. **OH9** (built in 0.264.0), then **OH7** (its picture first, by the owner's pick), then **OH8**.
 
 ## Relays
 

@@ -2,7 +2,7 @@
 <LanguageData>
   <!-- Radio contests (Radio 0.119.0; docs/development/radio-contests-and-expeditions.md). -->
   <PhobosRadioContest_Label>Radio contest: {CONTEST}</PhobosRadioContest_Label>
-  <PhobosRadioContest_Text>The {CONTEST} starts in {DAYS} days and runs for {LENGTH} days, on {BANDS}. {ABOUT}\n\nEach contact is a point, and each new named place worked multiplies the score. To enter while it runs, use a colonist's Radio calls, or select a colonist and right-click an HF station, then On the air now and Work the {CONTEST}: they sit up to four hours at a time making contacts. A good talker makes more. Or leave it be: the bands will simply be busy, and more far stations will be heard.</PhobosRadioContest_Text>
+  <PhobosRadioContest_Text>The {CONTEST} starts in {DAYS} days and runs for {LENGTH} days, on {BANDS}. {ABOUT}\n\nEach contact is a point, and each new named place worked multiplies the score. To enter while it runs, use a colonist's Radio calls, or select a colonist and right-click a station on its bands, then On the air now and Work the {CONTEST}: they sit up to four hours at a time making contacts. A good talker makes more. Or leave it be: the bands will simply be busy, and more far stations will be heard.</PhobosRadioContest_Text>
   <PhobosRadioContest_Crowding>While it runs, its bands are crowded: about {DB} dB more noise on them, so far calls on those bands are harder that weekend.</PhobosRadioContest_Crowding>
   <PhobosRadioContest_Started>The {CONTEST} has started. The bands are busy.</PhobosRadioContest_Started>
   <PhobosRadioContest_Ended>The {CONTEST} is over, and the bands are quiet again.</PhobosRadioContest_Ended>
@@ -13,9 +13,10 @@
   <PhobosRadioContest_None>no contest is running</PhobosRadioContest_None>
   <PhobosRadioContest_NotYet>it starts in {DAYS} days</PhobosRadioContest_NotYet>
   <PhobosRadioContest_NoBand>this station works none of its bands</PhobosRadioContest_NoBand>
+  <PhobosRadioContest_OrbitHf>from orbit, HF cannot reach the stations below: their calls bounce off the sky beneath you, so work this one from the ground</PhobosRadioContest_OrbitHf>
   <PhobosRadioContest_Sitting>{PAWN} made {MADE} contacts in the contest. The colony has {TOTAL} from {AREAS} named places, {SCORE} points so far.</PhobosRadioContest_Sitting>
   <PhobosRadio_SettingContests>Contest weekends a year</PhobosRadio_SettingContests>
-  <PhobosRadio_SettingContestsDesc>How often a radio contest runs, announced by a letter a few days ahead. Enter it from an HF station, or leave it be. A year is 60 days.</PhobosRadio_SettingContestsDesc>
+  <PhobosRadio_SettingContestsDesc>How often a radio contest runs, announced by a letter a few days ahead. Enter it from a station on its bands (an HF one, or from a home in orbit a VHF or UHF one), or leave it be. A year is 60 days.</PhobosRadio_SettingContestsDesc>
   <PhobosRadio_SettingContests0>None</PhobosRadio_SettingContests0>
   <PhobosRadio_SettingContests2>2 a year</PhobosRadio_SettingContests2>
   <PhobosRadio_SettingContests4>4 a year</PhobosRadio_SettingContests4>

@@ -206,6 +206,9 @@
     "2014": {"parts": {
       "the letter or call goes only during a pass": ["radio.home-pass"]
     }},
+    "2016": {"parts": {
+      "the colonist makes contacts with towns below the home in orbit": ["radio.contest-orbit"]
+    }},
     "1984": {"parts": {
       "the link is shut": [{"key": "radio.orbit-ionosphere", "variant": "shut"}],
       "open overhead or at night": [{"key": "radio.orbit-ionosphere", "variant": "pass"}]

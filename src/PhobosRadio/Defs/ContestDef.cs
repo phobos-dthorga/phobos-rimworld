@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Verse;
 
 namespace Phobos.Radio;
@@ -17,4 +18,12 @@ public class ContestDef : Def
     public float middleScore = 60f;
     /// <summary>How much the crowd raises HF's noise on its bands while it runs, in dB (authored), when the setting allows.</summary>
     public float crowdingDb = 3f;
+    /// <summary>
+    /// Whether it is announced only while the colony has a home in orbit with a station on its bands (Radio 0.264.0, OH9 [A]): the VHF and
+    /// UHF contest, which a home on the ground would work little of across the world map, so ground play is unchanged.
+    /// </summary>
+    public bool onlyWithHomeInOrbit;
+
+    /// <summary>Whether its contacts go by the sky's bounce: any HF band, worked from the ground.</summary>
+    public bool Skywave => bands.Any(static band => band.path == BandPath.Hf);
 }

@@ -51,6 +51,11 @@ public sealed class ContestRun : IExposable
 /// the contest's figure, the setting <c>contestCrowding</c>), more listener cards come in, and a colonist may sit at an HF station working
 /// it (<see cref="Try"/>). At its end an entry's score (contacts times areas) is placed against the contest's field and its certificate goes
 /// to the bureau.
+/// <para>
+/// Radio 0.264.0 (docs/development/radio-from-orbit.md, OH9): a home in orbit enters a contest on VHF and UHF, scoring the towns in its
+/// footprint (with circling on, during its passes: <see cref="SpacePath.InView(PlanetTile, PlanetTile)"/>); an HF contest stays the
+/// ground's, as skywave. A contest is announced only when a home has a station on its bands.
+/// </para>
 /// <para>Cost: once a game hour, one roll while none is planned; while a colonist works it, a few links every half hour. The crowding is a
 /// lookup on HF's noise. Nothing per tick.</para>
 /// </summary>
@@ -87,19 +92,35 @@ public static class RadioContests
             return;
         }
         int perYear = RadioMod.Settings.contestsPerYear;
-        if (perYear <= 0 || !Find.Maps.Any(m => m.IsPlayerHome && RadioNet.For(m).Stations.Any(s => s.Bands.Any(b => b.path == BandPath.Hf)))) return;
-        if (!Rand.MTBEventOccurs(GenDate.DaysPerYear / (float)perYear, GenDate.TicksPerDay, GenDate.TicksPerHour)) return;
-        if (!DefDatabase<ContestDef>.AllDefsListForReading.TryRandomElement(out ContestDef def)) return;
+        if (perYear <= 0 || !Rand.MTBEventOccurs(GenDate.DaysPerYear / (float)perYear, GenDate.TicksPerDay, GenDate.TicksPerHour)) return;
+        if (!DefDatabase<ContestDef>.AllDefsListForReading.Where(Enterable).TryRandomElement(out ContestDef def)) return;
         int starts = now + Rand.RangeInclusive(NoticeDaysMin, NoticeDaysMax) * GenDate.TicksPerDay;
         Current = new ContestRun { Def = def, StartsTick = starts, EndsTick = starts + (int)(def.durationDays * GenDate.TicksPerDay) };
         string bands = string.Join(", ", def.bands.Select(b => b.label));
         string text = "PhobosRadioContest_Text".Translate(def.LabelCap.Named("CONTEST"), ((starts - now) / GenDate.TicksPerDay).Named("DAYS"),
             def.durationDays.ToString("0.#").Named("LENGTH"), bands.Named("BANDS"), def.description.Named("ABOUT")).Resolve();
-        if (RadioMod.Settings.contestCrowding) text += "\n\n" + "PhobosRadioContest_Crowding".Translate(def.crowdingDb.ToString("0").Named("DB")).Resolve();
+        if (RadioMod.Settings.contestCrowding && def.crowdingDb > 0) text += "\n\n" + "PhobosRadioContest_Crowding".Translate(def.crowdingDb.ToString("0").Named("DB")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRadioContest_Label".Translate(def.LabelCap.Named("CONTEST")), text, LetterDefOf.NeutralEvent);
         RadioLog.Add(RadioLogKind.World, text);
         if (Seen.Wants("radio.contest-announced", null, def.defName)) Seen.Note("radio.contest-announced", null, def.label, def.defName);
     }
+
+    /// <summary>
+    /// Whether a home could enter it (Radio 0.264.0; before it, any HF station): a station on its bands, at a home it could be worked from:
+    /// on the ground for an HF contest, in orbit for one that asks for it.
+    /// </summary>
+    static bool Enterable(ContestDef def)
+    {
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome || (SpacePath.InSpace(map.Tile) ? def.Skywave && !def.bands.Any(Upward) : def.onlyWithHomeInOrbit)) continue;
+            if (RadioNet.For(map).Stations.Any(s => s.Bands.Any(def.bands.Contains))) return true;
+        }
+        return false;
+    }
+
+    /// <summary>A band that reaches between the ground and orbit by line of sight: above HF.</summary>
+    static bool Upward(BandDef band) => band.path != BandPath.Hf;
 
     static void Say(string key, ContestRun run)
     {
@@ -136,6 +157,9 @@ public static class RadioContests
         if (Current is not { Def: { } def } run) return "PhobosRadioContest_None".Translate();
         if (!run.OnAir) return "PhobosRadioContest_NotYet".Translate(((run.StartsTick - Find.TickManager.TicksGame) / (float)GenDate.TicksPerDay).ToString("0.#").Named("DAYS"));
         if (!station.Bands.Any(def.bands.Contains)) return "PhobosRadioContest_NoBand".Translate();
+        // Radio 0.264.0 (OH9): from orbit, only above HF; HF contacts go by the sky's bounce, which the ionosphere keeps below it.
+        if (station.parent.Map is { } map && SpacePath.InSpace(map.Tile) && !station.Bands.Any(band => Upward(band) && def.bands.Contains(band)))
+            return "PhobosRadioContest_OrbitHf".Translate();
         return null;
     }
 
@@ -160,25 +184,32 @@ public static class RadioContests
     /// </summary>
     public static int Try(CompRadio station, Pawn op)
     {
-        if (Current is not { OnAir: true, Def: { } def } run || station.parent.Map is not { } map || !WorldPlaces.OnSurface(map.Tile)) return 0;
+        if (Current is not { OnAir: true, Def: { } def } run || station.parent.Map is not { } map) return 0;
+        // Radio 0.264.0 (OH9): from orbit, the bands above HF to the towns in view below; on the ground, as before.
+        bool up = SpacePath.InSpace(map.Tile);
+        if (!up && !WorldPlaces.OnSurface(map.Tile)) return 0;
+        bool skywave = def.Skywave && !up;
+        List<BandDef> bands = up ? def.bands.Where(Upward).ToList() : def.bands;
+        if (bands.Count == 0) return 0;
         op.skills?.Learn(SkillDefOf.Social, 20f);
         if (!run.Operators.Contains(op.LabelShort)) run.Operators.Add(op.LabelShort);
         var rules = RadioRulesDef.Current;
         // Radio 0.138.0 (HP1): the antennas nobody else is on; with none, they listen and wait.
         List<RadioEndpoint> ours = RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell)
-            .Where(end => end.Bands.Any(def.bands.Contains) && RadioOnAir.UserOf(map, end, op) == null).ToList();
+            .Where(end => end.Bands.Any(bands.Contains) && RadioOnAir.UserOf(map, end, op) == null).ToList();
         if (ours.Count == 0) return 0;
-        RadioEndpoint used = ours.MaxBy(end => end.Bands.Where(def.bands.Contains).Max(end.GainOn))!;
-        var towns = Find.WorldObjects.Settlements.Where(st => st.Faction is { IsPlayer: false } && WorldPlaces.SameLayer(st.Tile, map.Tile)
-            && !run.Worked.Contains(st.ID) && SettlementRadios.HasHf(st)).OrderBy(st => st.ID).ToList();
+        RadioEndpoint used = ours.MaxBy(end => end.Bands.Where(bands.Contains).Max(end.GainOn))!;
+        var towns = Find.WorldObjects.Settlements.Where(st => st.Faction is { IsPlayer: false } && SpacePath.InView(st.Tile, map.Tile)
+            && !run.Worked.Contains(st.ID) && SettlementRadios.EndOf(st)?.End.Bands.Any(bands.Contains) == true).OrderBy(st => st.ID).ToList();
         int made = 0;
         for (int i = 0; i < System.Math.Min(TownsATry, towns.Count); i++)
         {
             Settlement town = towns[(run.Next + i) % towns.Count];
-            if (SettlementRadios.EndOf(town) is not { } theirs || OnContestBands(theirs.End, def) is not { } far) continue;
+            if (SettlementRadios.EndOf(town) is not { } theirs || OnContestBands(theirs.End, bands) is not { } far) continue;
             bool through = false;
             foreach (RadioEndpoint end in ours)
-                if (LinkBudgetService.EvaluateHfWorld(end, map.Tile, RelayNode.SiteOf(map.Tile), far, town.Tile, theirs.SiteMetres, rules) is { InTouch: true })
+                if ((skywave ? LinkBudgetService.EvaluateHfWorld(end, map.Tile, RelayNode.SiteOf(map.Tile), far, town.Tile, theirs.SiteMetres, rules)
+                        : LinkBudgetService.EvaluateWorld(end, map.Tile, RelayNode.SiteOf(map.Tile), far, town.Tile, theirs.SiteMetres, rules, out _)) is { InTouch: true })
                 {
                     through = true;
                     used = end;
@@ -192,14 +223,19 @@ public static class RadioContests
             made++;
         }
         run.Next += TownsATry;
-        RadioOnAir.Hold(op, used, def.bands.FirstOrDefault(used.Bands.Contains), TryTicks + RadioCallsOnTheGo.LookTicks);
-        // The other contest stations, which no town stands for: as many as a talker of this skill works in half an hour while a band is open.
-        if (made > 0 || AnyBandOpen(map, def))
+        RadioOnAir.Hold(op, used, bands.FirstOrDefault(used.Bands.Contains), TryTicks + RadioCallsOnTheGo.LookTicks);
+        // The other contest stations, which no town stands for: as many as a talker of this skill works in half an hour while a band is open;
+        // above HF (Radio 0.264.0), only while some town below is worked, as the stations in the footprint come with it [A].
+        if (made > 0 || skywave && AnyBandOpen(map, def))
         {
             int social = op.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0;
             made += Rand.RangeInclusive(0, 2 + social / 4);
         }
         run.Contacts += made;
+        // Test row 2016: contacts made from orbit (OH9).
+        if (made > 0 && up && Seen.Wants("radio.contest-orbit", station.parent))
+            Seen.Note("radio.contest-orbit", station.parent, made + " contacts by " + op.LabelShort + " on " + def.label, null,
+                new[] { new KeyValuePair<string, double>("contacts", made) });
         if (made > 0 && Seen.Wants("radio.contest-contact", station.parent))
             Seen.Note("radio.contest-contact", station.parent, made + " contacts by " + op.LabelShort, null,
                 new[] { new KeyValuePair<string, double>("contacts", made) });
@@ -213,10 +249,10 @@ public static class RadioContests
         return false;
     }
 
-    /// <summary>A town's set narrowed to the contest's bands, or null with none in common.</summary>
-    static RadioEndpoint? OnContestBands(RadioEndpoint end, ContestDef def)
+    /// <summary>A town's set narrowed to the contest's bands worked from here, or null with none in common.</summary>
+    static RadioEndpoint? OnContestBands(RadioEndpoint end, List<BandDef> worked)
     {
-        var bands = end.Bands.Where(def.bands.Contains).ToList();
+        var bands = end.Bands.Where(worked.Contains).ToList();
         if (bands.Count == 0 || end.Thing.TryGetComp<CompRadio>() is not { } radio) return null;
         return new RadioEndpoint(end.Thing, IntVec3.Zero, radio, bands, end.AntennaHeightMetres, end.AntennaGainDbi, new List<FeedSegment>(), end.AntennaLabel);
     }
