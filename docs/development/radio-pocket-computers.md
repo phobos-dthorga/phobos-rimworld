@@ -1,6 +1,6 @@
 # A laptop, a pocket terminal and a mobile phone (4 Dec 2026)
 
-**Status (6 Dec 2026):** design only. **Nothing is built and no picture is bought.** The owner's four answers are in ([below](#the-owners-answers)): the laptop first. Each slice waits for the owner's word. **New on 6 Dec 2026:** [the devices and letters to friends](#the-devices-and-letters-to-friends-6-dec-2026), after friends by letter were found stuck in the owner's colony, with three questions on the Decisions page.
+**Status (6 Dec 2026):** **the four faults of letters to friends are built** (Radio Framework 0.255.0, Framework 0.500.0; [as built](#the-four-faults-as-built-6-dec-2026)), not yet tested in game (rows 1999 to 2002). **No device is built and no picture is bought.** The owner's four answers are in ([below](#the-owners-answers)): the laptop first. Each slice waits for the owner's word. The three questions on [the devices and letters to friends](#the-devices-and-letters-to-friends-6-dec-2026) are answered, each as the agent leaned.
 
 **Where it came from:** with the go for [radio mail's fourth slice](radio-mail.md#slice-4-as-built) the owner wrote: "Maybe we could introduce a laptop and/or mobile phone (or PDA?) into the game too. I've been mulling that over for sometime now." [O]
 
@@ -153,6 +153,28 @@ own recreation does, and the devices add speed, reach and new kinds of contact. 
 3. **Slice 2, the pocket terminal**, with PT9 as decided.
 4. **Slice 4, the phone network**, where calls to friends are its part in correspondence.
 
+### The owner's answers (6 Dec 2026)
+
+On the Decisions page, each as the agent leaned [O]:
+
+- `pen-letters-desk`: **at any table or desk.** Built.
+- `pt9-notes-at-home`: **one correspondence.** PT9 is frenemy notes by terminal when slice 2 comes, never a second system.
+- `devices-reach-out`: **mostly outside the colony.** What the devices carry counts as reach, and goes mostly to people elsewhere.
+
+### The four faults as built (6 Dec 2026)
+
+Step 1 of the order above, in Radio Framework 0.255.0 and Framework 0.500.0. Not yet tested in game (rows 1999 to 2002).
+
+| Fault | As built | Figure [A] |
+| --- | --- | --- |
+| Writing needs a free radio-desk seat | A letter is written on a chair at a table, as the game seats somebody for a meal, or at a radio desk where that is nearer. The chair search is the Framework's `TableSeats`, read from the game's own `Toils_Ingest.TryFindChairOrSpot` | 32 cells, the game's own for a meal |
+| Dead pairs fill the cap | Where one of ours leaves a letter unwritten too long, the two lose touch: the pair ends with a line in the station's Log. Never while the writer is away from home. Frenemy notes are left out: they see each other daily | 20 days (`PenPalRule.QuietDays`), counted for older pairs from the first hour they are loaded |
+| One far person shared by many | No new pair with somebody out in the world who has that many of ours writing already; pairs already begun are kept | 2 (`PenPalRule.MostOursEach`) |
+| Our own marked "stranger" | Everything `OwnPost.From` writes makes its writer known, unless the player blocked them: letters, letters from the road, our vehicles' and places' reports | |
+
+**Cost**: the chair search runs only when somebody with time off has a letter due, once, as for a meal; the rest are a few reads of a
+pair already looked at each hour. Not measured.
+
 ### Cost of this part
 
 - **Writing anywhere costs what writing at a desk costs**: the same recreation pick, less the search for a desk.
@@ -193,6 +215,7 @@ own recreation does, and the devices add speed, reach and new kinds of contact. 
 - **[O]** That a laptop, a mobile phone or a PDA might come into the game.
 - **[O]** By the answers: the laptop first; a network of masts with a satellite phone beside it, whichever serves best; the terminal in the pack; batteries in both.
 - **[O]** (6 Dec 2026) That PDAs, laptops and phones would help letters reach outside the colony, each where it offers something the others do not.
+- **[O]** (6 Dec 2026, on the Decisions page) A letter by hand at any table or desk; PT9 one correspondence with frenemy notes; the devices' contact mostly outside the colony.
 - **[A]** Every row, figure, name and default; the rest of the order; the reading of the owner's save of 6 Dec 2026, and the leans of its three decisions.
 
 ## Sources

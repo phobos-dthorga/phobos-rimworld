@@ -172,4 +172,22 @@ public class PenPalRuleTests
         Assert.True(PenPalRule.FirstTrust("radio", 1) < PenPalRule.FirstTrust("radio", 2));
         Assert.True(PenPalRule.FirstTrust("family", 0) < PenPalRule.FirstTrust("partner", 0));
     }
+
+    // ---- PG14: one far person is never shared by many of ours ----
+
+    [Fact]
+    public void OneFarPersonIsWrittenToByAFewOfOursAtMost()
+    {
+        Assert.True(PenPalRule.RoomForOneMore(0));
+        Assert.True(PenPalRule.RoomForOneMore(PenPalRule.MostOursEach - 1));
+        Assert.False(PenPalRule.RoomForOneMore(PenPalRule.MostOursEach));
+        // The owner's colony had ten of its people writing to one.
+        Assert.False(PenPalRule.RoomForOneMore(10));
+    }
+
+    [Fact]
+    public void TwoWhoNeverWriteLoseTouchNoSoonerThanALetterIsGivenUp()
+    {
+        Assert.True(PenPalRule.QuietDays >= PenPalRule.GiveUpDays);
+    }
 }

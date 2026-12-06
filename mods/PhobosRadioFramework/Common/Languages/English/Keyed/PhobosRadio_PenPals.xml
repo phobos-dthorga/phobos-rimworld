@@ -52,6 +52,7 @@
   <PhobosRadioPen_Joined>{OTHER}, who wrote to {OURS}, has come to live with you.</PhobosRadioPen_Joined>
 
   <PhobosRadioPen_Died>Word has come that {OTHER} ({PLACE}) is dead. {OURS} wrote to them.</PhobosRadioPen_Died>
+  <PhobosRadioPen_LostTouch>{OURS} has not written to {OTHER} for {DAYS} days, and the two have lost touch.</PhobosRadioPen_LostTouch>
 
   <!-- Buttons on a letter. -->
   <PhobosRadioPen_LookAt>Look at {OTHER}</PhobosRadioPen_LookAt>

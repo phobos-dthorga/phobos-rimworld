@@ -82,6 +82,15 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.500.0] - 2026-12-06 - Draft
+
+A chair at a table, for D'thorga Radio Framework's letters to friends (PG14). Not yet tested in game. No setting is new.
+
+### Added
+
+- **Finding a chair at a table, as the game does for a meal** (TableSeats): the nearest chair of the colonist's own, free and safe,
+  with a table on one of its sides, within the game's 32 cells. For modders; nothing in play changes by itself.
+
 ## [0.499.1] - 2026-12-06 - Draft
 
 The second hidden-buttons sweep, of right-click menus and buttons added to other mods' (the owner's rule of 6 Dec 2026: "Never hide

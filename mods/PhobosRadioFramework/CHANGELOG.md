@@ -62,6 +62,29 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.255.0] - 2026-12-06 - Draft
+
+Letters to friends that were never written (PG14 in radio-pocket-computers.md, in the development records), on the owner's answers of
+6 Dec 2026: the owner's colony had 37 friendships by letter and one letter between them. Not yet tested in game (rows 1999 to 2002).
+No setting is new.
+
+### Fixed
+
+- **Letters to friends are written at any table** (the owner's card: "at any table or desk"): a colonist sits on a chair at a table,
+  as for a meal, or at a radio desk if that is nearer. Only a radio desk with a free seat would do before, and none was free.
+- **Two who never write lose touch**: where one of ours leaves a letter unwritten for 20 days, the friendship ends with a line in the
+  station's Log, so it no longer fills a place another could have. Never while the writer is away from home; notes between colonists
+  who dislike each other never end this way.
+- **One person out in the world has two of ours writing to them at most**, where ten had begun with one. Friendships already begun
+  are kept.
+- **Our own people are never strangers in the mail**: letters from colonists, from the road and from our vehicles no longer carry
+  the stranger mark. Somebody you blocked stays blocked.
+
+### Save compatibility
+
+- Safe on a colony under way. A friendship from before this version that nobody writes to has 20 days from the first hour it is
+  loaded before it is lost.
+
 ## [0.254.0] - 2026-12-06 - Draft
 
 Radio menus made clear, slice 3 (MC6 and MC8 of radio-menus-clear.md in the development records). Not yet tested in game (rows 1992 to

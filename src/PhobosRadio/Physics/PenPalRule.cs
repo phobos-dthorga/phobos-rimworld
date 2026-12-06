@@ -78,6 +78,14 @@ public static class PenPalRule
     public const double SeekDays = 20.0;
     /// <summary>Days after which a letter that has not arrived is given up, and its writer writes again.</summary>
     public const double GiveUpDays = 20.0;
+    /// <summary>Days for which two may leave a letter unwritten before they lose touch, and the pair ends (Radio 0.255.0, PG14).</summary>
+    public const double QuietDays = 20.0;
+    /// <summary>How many of the colony's may write to one person out in the world (Radio 0.255.0, PG14): one far person shared by ten was what the owner's colony showed.</summary>
+    public const int MostOursEach = 2;
+
+    /// <summary>Whether one more of ours may begin to write to somebody out in the world, who has so many of ours writing already.</summary>
+    public static bool RoomForOneMore(int oursAlready) => oursAlready < MostOursEach;
+
     /// <summary>The farthest anybody comes by land to visit a friend, in tiles.</summary>
     public const float VisitTiles = 60f;
 

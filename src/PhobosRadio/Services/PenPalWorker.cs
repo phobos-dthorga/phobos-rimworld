@@ -32,7 +32,9 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     /// <summary>The moments something is due at, each asked about when its time has come.</summary>
     private protected const string StepAt = "stepAt", ReadAt = "readAt", NoteAt = "noteAt";
     const string VisitAt = "visitAt", JoinAt = "joinAt", AskUntil = "askUntil", PartAt = "partAt";
-    static readonly string[] Agenda = { StepAt, ReadAt, NoteAt, VisitAt, JoinAt, AskUntil, PartAt };
+    /// <summary>When two lose touch, where the one of ours whose turn it is has still not written (Radio 0.255.0, PG14).</summary>
+    const string QuietAt = "quietAt";
+    static readonly string[] Agenda = { StepAt, ReadAt, NoteAt, VisitAt, JoinAt, AskUntil, PartAt, QuietAt };
     /// <summary>Moments that are only looked back at.</summary>
     const string GiftAt = "giftAt", MeetAt = "meetAt", MetAt = "metAt", InvitedUntil = "invitedUntil";
     /// <summary>Days until two who have come to live at one home no longer count as writing to each other, days between two meetings that are felt, and days to wait where nothing takes a letter (authored).</summary>
@@ -78,6 +80,15 @@ public class PenPalWorker : PhobosCorrespondenceWorker
 
     /// <summary>Whether two who write by this kind are friends: whom one would call by radio, and whose talks count for the letters.</summary>
     internal virtual bool AreFriends => true;
+
+    /// <summary>Whether two of this kind lose touch when one of ours leaves a letter unwritten too long (Radio 0.255.0, PG14).</summary>
+    private protected virtual bool LosesTouch => true;
+
+    /// <summary>Whether the next letter is one of ours to write: the colony's one, or either of two who both live with us.</summary>
+    static bool OursToWrite(PhobosCorrespondence pair) => TurnOf(pair) == PenPalTurn.Ours || pair.BothOurs && TurnOf(pair) == PenPalTurn.Theirs;
+
+    /// <summary>Whoever of ours writes next.</summary>
+    static Pawn? WriterOf(PhobosCorrespondence pair) => TurnOf(pair) == PenPalTurn.Ours ? pair.ours : pair.other;
 
     // ---- Who ----
 
@@ -131,8 +142,18 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     {
         if (other == ours || other.Dead || other.Destroyed || !other.RaceProps.Humanlike || other.DevelopmentalStage.Baby() || other.relations == null || PenPals.Stopped(ours, other)) return false;
         if (!PenPalRule.Fits(AgeOf(ours), AgeOf(other), family, stranger)) return false;
+        int oursAlready = 0;
         foreach ((PhobosCorrespondence pair, _) in PenPals.All)
+        {
             if (pair.ours == ours && pair.other == other || pair.ours == other && pair.other == ours) return false;
+            if (pair.other == other && !pair.BothOurs) oursAlready++;
+        }
+        // A few of ours at most for each far person (PG14): the owner's colony had ten writing to one.
+        if (!other.IsColonist && !PenPalRule.RoomForOneMore(oursAlready))
+        {
+            if (Seen.Wants("radio.pen-shared", ours)) Seen.Note("radio.pen-shared", ours, other.LabelShort, null, new[] { new KeyValuePair<string, double>("ours", oursAlready) });
+            return false;
+        }
         if (other.IsColonist) return RadioCarrier.HomeOf(other) is { } there && there != home && Correspondences.May(Def, other, outsider: false);
         return other.Faction is { IsPlayer: false, Hidden: false, temporary: false, defeated: false } faction && ComesHere.MayVisit(other) && !PawnUtility.IsFactionLeader(other) && !FactionDoctors.IsCounsellor(other)
             && PhobosMail.SenderOf(WorldPost.KeyOf(other)) is not { blocked: true } && Reached(faction, home);
@@ -148,7 +169,12 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         foreach (PhobosCorrespondence pair in Correspondences.All.ToList())
         {
             if (pair.def != Def) continue;
-            if (RadioCarrier.HomeOf(pair.ours) == home) Together(pair, home);
+            if (RadioCarrier.HomeOf(pair.ours) == home)
+            {
+                Together(pair, home);
+                // Older saves, and pairs that came to be by another way: whoever is to write has a while, from now.
+                if (LosesTouch && OursToWrite(pair) && pair.When(QuietAt) < 0) Set(pair, QuietAt, PenPalRule.QuietDays);
+            }
             else if (pair.ours is { Spawned: false }) Calls(pair);
         }
         if (!SatelliteMail.HasStation(home)) return;
@@ -172,6 +198,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         pair.place = other.IsColonist ? null : PlaceOf(other, home);
         pair.SetFact(How, with.How);
         pair.SetWhen(WriteAt, Now);
+        if (LosesTouch) Set(pair, QuietAt, PenPalRule.QuietDays);
         Correspondences.Closer(pair, PenPalRule.FirstTrust(with.How, RadioFriends.Of(ours) is { } held && held.Friend == other ? RadioFriends.Stage(held.Hours) : 0));
         if (Lovers(ours, other)) pair.SetFact(LoveIs, PenPalLove.Sweethearts.ToString());
         string text = (with.How == "stranger" ? "PhobosRadioPen_BeganStranger" : "PhobosRadioPen_Began").Translate(ours.LabelShortCap.Named("OURS"), pair.otherName.Named("OTHER"), WhereOf(pair).Named("PLACE")).Resolve();
@@ -237,7 +264,12 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         (string turn, long step) = (pair.Fact(TurnIs), pair.When(StepAt));
         pair.SetFact(TurnIs, PenPalRule.Sent(TurnOf(pair)).ToString());
         Set(pair, StepAt, PenPalRule.GiveUpDays);
-        if (MailCarriers.Send(pair, letter, fromOurs)) return true;
+        if (MailCarriers.Send(pair, letter, fromOurs))
+        {
+            pair.SetWhen(QuietAt, -1);
+            Plan(pair);
+            return true;
+        }
         pair.SetFact(TurnIs, turn);
         pair.SetWhen(StepAt, step);
         Plan(pair);
@@ -294,6 +326,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         if (Came(pair, JoinAt)) Joins(pair);
         if (Came(pair, AskUntil)) Answer(pair, yes: false, unsaid: true);
         if (Came(pair, StepAt)) Step(pair);
+        if (Came(pair, QuietAt) && LosesTouch && OursToWrite(pair) && LoseTouch(pair)) return;
         if (Came(pair, PartAt) && pair is { ours: { } ours, other: { } other, BothOurs: true } && Near(ours, other))
         {
             pair.SetFact(Over, "together");
@@ -318,6 +351,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         pair.SetFact(TurnIs, turn.ToString());
         pair.SetWhen(WriteAt, Now);
         pair.SetWhen(StepAt, turn == PenPalTurn.Theirs && !pair.BothOurs ? In(TryDays) : -1);
+        if (OursToWrite(pair) && pair.def?.Worker is PenPalWorker { LosesTouch: true }) pair.SetWhen(QuietAt, In(PenPalRule.QuietDays));
         Plan(pair);
     }
 
@@ -413,7 +447,9 @@ public class PenPalWorker : PhobosCorrespondenceWorker
             Set(pair, StepAt, AnswerIn);
             return;
         }
-        pair.SetWhen(WriteAt, In(AnswerIn));
+        double answer = AnswerIn;
+        pair.SetWhen(WriteAt, In(answer));
+        if (LosesTouch) pair.SetWhen(QuietAt, In(answer + PenPalRule.QuietDays));
         PenPalEvent what = pair.BothOurs ? PenPalEvent.News : EventOf(pair);
         Correspondences.Exchanged(pair);
         Brings(pair, letter, what, home);
@@ -541,6 +577,28 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     void Forgives(Pawn pawn, Pawn other)
     {
         if (Rules.quarrelOpinion != null) pawn.needs?.mood?.thoughts?.memories?.RemoveMemoriesOfDefWhereOtherPawnIs(Rules.quarrelOpinion, other);
+    }
+
+    // ---- They lose touch (PG14) ----
+
+    /// <summary>
+    /// One of ours has left a letter unwritten for <see cref="PenPalRule.QuietDays"/>, and the two lose touch: the pair ends, so it no longer
+    /// holds a place another could have. Never while the writer is away from home: then it is asked again after some hours. True where it ended.
+    /// </summary>
+    bool LoseTouch(PhobosCorrespondence pair)
+    {
+        if (WriterOf(pair) is not { } writer || RadioCarrier.HomeOf(writer) == null)
+        {
+            Set(pair, QuietAt, TryDays);
+            return false;
+        }
+        string text = "PhobosRadioPen_LostTouch".Translate(writer.LabelShortCap.Named("OURS"), (writer == pair.ours ? pair.otherName : pair.ours?.LabelShort ?? "?").Named("OTHER"),
+            ((int)PenPalRule.QuietDays).Named("DAYS")).Resolve();
+        RadioLog.Add(RadioLogKind.Friend, text);
+        if (Seen.Wants("radio.pen-over", writer, "quiet")) Seen.Note("radio.pen-over", writer, pair.otherName, "quiet");
+        pair.SetFact(Over, "quiet");
+        Correspondences.End(pair);
+        return true;
     }
 
     // ---- They meet (CL38, CL39) ----

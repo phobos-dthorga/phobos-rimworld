@@ -20,11 +20,14 @@ public static class OwnPost
 
     static long Now => Find.TickManager.TicksAbs;
 
-    /// <summary>A message from one of our own, with our own sign on its stamp.</summary>
+    /// <summary>A message from one of our own, with our own sign on its stamp. Our own are never strangers (Radio 0.255.0, PG14), though one the player has blocked stays blocked.</summary>
     public static PhobosMessage From(PhobosMessage message, string key, string name)
     {
         (message.sender, message.from, message.fromWhere) = (key, name, "PhobosRadioAway_Ours".Translate().Resolve());
         (message.stamp, message.stampColour) = (Faction.OfPlayer.def, Faction.OfPlayer.Color);
+        if (PhobosMail.SenderOf(key) is { blocked: true } or { known: true }) return message;
+        PhobosMail.Know(key, name);
+        if (Seen.Wants("radio.own-known", null)) Seen.Note("radio.own-known", null, name);
         return message;
     }
 

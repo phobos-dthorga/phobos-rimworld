@@ -6,7 +6,7 @@
 ## Read this first (gotchas)
 
 - **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
-- **You need a station that carries mail** ([radio mail](radio-mail.md)), and **recreation time**. Writing is recreation, half an hour at a desk.
+- **You need a station that carries mail** ([radio mail](radio-mail.md)), and **recreation time**. Writing is recreation, half an hour on a chair at a table, or at a radio desk if that is nearer.
 - **It is slow on purpose.** One letter goes each way about every 6 days.
 - **Their letters come to the Personal folder**, which is quiet. Only somebody who asks to live with you is told of loudly, with 15 days to answer.
 - **Frenemies need no station**, but you read their notes in the mail window, and that needs one.
@@ -25,6 +25,8 @@
 
 - **Each person has 2 friends by letter, or 3** if they are kind or like talking. The whole colony has 40. [How busy the mail is](#how-busy-the-mail-is) halves or doubles that.
 - **People at war with you can be friends too**, where some town talks to both of you and passes letters on.
+- **One person out in the world has two of yours writing to them at most.**
+- **Two who never write lose touch**: when one of yours leaves a letter unwritten for 20 days, the friendship ends, with a line in the station's Log. Never while they are away from home.
 - **Children write only to children they know, or to family.**
 - **Nobody writes to a faction's leader or to a counsellor** as a friend.
 

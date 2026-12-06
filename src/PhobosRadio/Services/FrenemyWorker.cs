@@ -30,6 +30,9 @@ public class FrenemyWorker : PenPalWorker
 
     internal override bool AreFriends => false;
 
+    /// <summary>Two who live at one home and pass notes do not lose touch by a letter left unwritten: they see each other every day (PG14).</summary>
+    private protected override bool LosesTouch => false;
+
     public override int MostFor(Pawn pawn) => Def.mostEach;
 
     static FrenemyNote? NoteIn(PhobosCorrespondence pair, string name) => Enum.TryParse(pair.Fact(name), out FrenemyNote note) ? note : null;
