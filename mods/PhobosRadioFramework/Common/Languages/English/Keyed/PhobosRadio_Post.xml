@@ -186,4 +186,12 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioReply_GiftSaysNone>A small thing from your stores would go with the next letter to {WHO}.</PhobosRadioReply_GiftSaysNone>
   <PhobosRadioReply_GiftWaiting>Something is waiting to go to {WHO} with the next letter already.</PhobosRadioReply_GiftWaiting>
   <PhobosRadioReply_GiftNone>{HOME} has nothing small to send in its stores: chocolate, beer, insect jelly, a smokeleaf joint, ambrosia or psychite tea.</PhobosRadioReply_GiftNone>
+  <!-- Radio 0.272.0: Not now, Make do, and a town's own promise. -->
+  <PhobosRadioReply_NotNowSays>Tells {HOME} plainly that it cannot be sent yet. A small disappointment there now, and no promise to break later.</PhobosRadioReply_NotNowSays>
+  <PhobosRadioReply_MakeDoSays>{ADVISER} tells {WHO} how to manage without the {THING}: experience in {SKILL}.</PhobosRadioReply_MakeDoSays>
+  <PhobosRadioReply_MakeDoNobody>Nobody at {HOME} can do {SKILL}.</PhobosRadioReply_MakeDoNobody>
+  <PhobosRadioReply_MakeDoKnows>{WHO} knows {SKILL} as well as {ADVISER} does already.</PhobosRadioReply_MakeDoKnows>
+  <PhobosRadioReply_MakeDoResult>{WHO}, in {SKILL}, from {ADVISER}</PhobosRadioReply_MakeDoResult>
+  <PhobosRadioTownPromise_Subject>From {TOWN}, in return</PhobosRadioTownPromise_Subject>
+  <PhobosRadioTownPromise_Words>The {GOT} came, as you said it would. We do not forget a promise kept. You will have {WHAT} from us within {DAYS} days, by drop pod.</PhobosRadioTownPromise_Words>
 </LanguageData>

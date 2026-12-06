@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using Phobos.Framework.Correspondence;
 using Phobos.Framework.Mail;
@@ -54,5 +55,37 @@ public sealed class RadioReplySendGift : PhobosMailReplyWorker
             ? "PhobosRadioReply_GiftSays".Translate(WorldPost.Amount(gift.Thing, gift.Count).Named("GIFT"), other.LabelShort.Named("WHO")).Resolve()
             : "PhobosRadioReply_GiftSaysNone".Translate(other.LabelShort.Named("WHO")).Resolve();
         yield return new MailReply(Def.LabelCap, says, () => MailAnswers.SendGift(pair, home, message)) { Refusal = MailAnswers.GiftRefusal(pair, home), Order = Def.order };
+    }
+}
+
+/// <summary>Not now (Radio 0.272.0): on another home's report that asks for something, an honest no. <see cref="MailAnswers.NotNow"/> decides.</summary>
+public sealed class RadioReplyNotNow : PhobosMailReplyWorker
+{
+    public override IEnumerable<MailReply> Offer(PhobosMessage message)
+    {
+        if (RadioMailReplies.HomeOf(message) is not { } home || RadioMailReplies.WriterOf(message, home) is not { HasMap: true } asks || !SatelliteMail.OwnHome(asks)
+            || !HomeReports.Asked(message).Any()) yield break;
+        ThoughtDef thought = HomeDataDefOf.PhobosRadio_ToldNotNow;
+        var reply = new MailReply(Def.LabelCap, "PhobosRadioReply_NotNowSays".Translate(asks.LabelCap.Named("HOME")).Resolve(), () => MailAnswers.NotNow(asks.Map, message))
+        {
+            Refusal = MailAnswers.Done(message, "notnow") ? "PhobosRadioReply_AlreadySent".Translate().Resolve() : null, Order = Def.order,
+        };
+        reply.MayBring.Add(new MailMayBring(PhobosMailResultDefOf.PhobosMailResult_Mood, thought.stages[0].baseMoodEffect, thought.stages[0].baseMoodEffect, thought.durationDays));
+        yield return reply;
+    }
+}
+
+/// <summary>Make do (Radio 0.272.0): on another home's report, whoever here knows the work best tells them how to do without. <see cref="MailAnswers.MakeDo"/> decides.</summary>
+public sealed class RadioReplyMakeDo : PhobosMailReplyWorker
+{
+    public override IEnumerable<MailReply> Offer(PhobosMessage message)
+    {
+        if (RadioMailReplies.HomeOf(message) is not { } home || RadioMailReplies.WriterOf(message, home) is not { HasMap: true } asks || !SatelliteMail.OwnHome(asks)
+            || HomeReports.Asked(message).FirstOrDefault() is not { Thing: { } thing }) yield break;
+        string? refused = MailAnswers.MakeDoRefusal(home, asks.Map, thing, out Pawn? adviser, out Pawn? learner);
+        if (MailAnswers.Done(message, "makedo")) refused = "PhobosRadioReply_AlreadySent".Translate().Resolve();
+        string says = "PhobosRadioReply_MakeDoSays".Translate((adviser?.LabelShort ?? "?").Named("ADVISER"), (learner?.LabelShort ?? "?").Named("WHO"), thing.label.Named("THING"),
+            MailAnswers.SkillFor(thing).label.Named("SKILL")).Resolve();
+        yield return new MailReply(Def.LabelCap, says, () => MailAnswers.MakeDo(home, asks.Map, thing, message)) { Refusal = refused, Order = Def.order };
     }
 }

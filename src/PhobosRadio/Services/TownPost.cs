@@ -117,6 +117,8 @@ public static class TownPost
             tie.data = MailFactsRule.Set(tie.data, FactNewsAt, new[] { now.ToString(System.Globalization.CultureInfo.InvariantCulture) });
             TownNews.Unasked(town, home);
         }
+        // Radio 0.272.0: towns' own promises to the colony.
+        TownPromises.Daily();
     }
 
     /// <summary>The colony's home nearest a town that has a station, or null.</summary>

@@ -81,6 +81,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.508.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A promise a town makes to the colony is counted on the town's own trust**, kept or broken, whichever home it was made to (MA13 of
+  radio-mail-answers.md). The colony's promises count as before.
+
 ## [0.507.0] - 2026-12-07 - Draft
 
 Ties and promises by mail (MA13 to MA15 of radio-mail-answers.md, in the development records), for D'thorga Radio Framework 0.268.0.

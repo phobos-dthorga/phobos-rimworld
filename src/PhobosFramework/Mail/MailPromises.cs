@@ -194,12 +194,12 @@ public static class MailPromises
         if (state == MailPromiseState.Kept)
         {
             if (there != null) Everyone(there, MailPromiseDefOf.PhobosMail_PromiseKept, -1f, letter, promise.toName);
-            if (promise.to != null) MailTies.Closer(promise.to, TieOther(promise), PhobosMailTieStagesDef.Only.promisePoints, letter);
+            if (TieOne(promise) is { } one) MailTies.Closer(one, TieOther(promise), PhobosMailTieStagesDef.Only.promisePoints, letter);
         }
         else if (state == MailPromiseState.Broken)
         {
             if (there != null) Everyone(there, MailPromiseDefOf.PhobosMail_PromiseBroken, -1f, letter, promise.toName);
-            if (promise.to != null) MailTies.Dropped(promise.to, TieOther(promise), letter);
+            if (TieOne(promise) is { } one) MailTies.Dropped(one, TieOther(promise), letter);
         }
         string key = state switch
         {
@@ -213,8 +213,14 @@ public static class MailPromises
         if (Seen.Wants("framework.mail-promise", null, variant)) Seen.Note("framework.mail-promise", null, promise.toName + ": " + promise.what, variant);
     }
 
-    /// <summary>The other end of the promise's tie: the home that made it, when made to another home; the colony, when made to a town.</summary>
-    static WorldObject? TieOther(MailPromise promise) => promise.to is MapParent home && home.HasMap && home.Faction == Faction.OfPlayer ? promise.from : null;
+    /// <summary>Whether a town made it to the colony (Framework 0.508.0): its tie is then the town's with the colony, whichever home it was made to.</summary>
+    static bool ByTown(MailPromise promise) => promise.from is { Faction: { IsPlayer: false } };
+
+    /// <summary>One end of the promise's tie: the town that made it, or the place it was made to.</summary>
+    static WorldObject? TieOne(MailPromise promise) => ByTown(promise) ? promise.from : promise.to;
+
+    /// <summary>The other end of the promise's tie: the home that made it, when made to another home; the colony, when made to a town or by one.</summary>
+    static WorldObject? TieOther(MailPromise promise) => !ByTown(promise) && promise.to is MapParent home && home.HasMap && home.Faction == Faction.OfPlayer ? promise.from : null;
 
     /// <summary>A thought for everyone of the colony's at a home, for <paramref name="days"/> (below nought: the thought's own), added under the letter as a result.</summary>
     static void Everyone(Map map, ThoughtDef thought, float days, PhobosMessage? letter = null, string where = "")

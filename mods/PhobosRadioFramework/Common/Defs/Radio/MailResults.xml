@@ -50,4 +50,12 @@
     <colour>(0.92, 0.80, 0.50)</colour>
     <order>47</order>
   </Phobos.Framework.Mail.PhobosMailResultDef>
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_Learned</defName>
+    <label>learned</label>
+    <line>{WHO}: {COUNT} experience</line>
+    <mark>Square</mark>
+    <colour>(0.60, 0.75, 0.95)</colour>
+    <order>37</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
 </Defs>

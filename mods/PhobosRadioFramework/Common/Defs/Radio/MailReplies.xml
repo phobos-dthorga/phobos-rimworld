@@ -209,4 +209,37 @@
     </kinds>
     <order>10</order>
   </Phobos.Framework.Mail.PhobosMailReplyDef>
+  <!--
+    Answers to another home's report besides "It is coming" (Radio 0.272.0; docs/development/radio-mail-answers.md, "Replies by kind"), and a town's own promise to the colony, made
+    when the colony keeps a promise of goods to a familiar town (TownPromises). The labels and days are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyNotNow</defName>
+    <label>not now</label>
+    <description>An honest no: they are a little let down now, and there is no promise to break later.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyNotNow</workerClass>
+    <kinds>
+      <li>PhobosRadio_HomeReport</li>
+    </kinds>
+    <order>30</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyMakeDo</defName>
+    <label>make do</label>
+    <description>Whoever here knows the work best tells them how to do without it.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyMakeDo</workerClass>
+    <kinds>
+      <li>PhobosRadio_HomeReport</li>
+    </kinds>
+    <order>20</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseFromTown</defName>
+    <label>a town's return</label>
+    <description>Silver a town promised the colony in return for goods it was sent, kept when its drop pod comes.</description>
+    <days>10</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
 </Defs>

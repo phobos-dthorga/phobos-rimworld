@@ -49,6 +49,8 @@ public static class RadioPromises
             promise.data = MailFactsRule.Set(promise.data, FactGot, new[] { got.ToString(System.Globalization.CultureInfo.InvariantCulture) });
             if (got < Number(promise, FactCount)) continue;
             MailPromises.Keep(promise);
+            // Radio 0.272.0: a familiar town promises something in return.
+            TownPromises.InReturn(promise, town);
             // Kept, the town's people think better of the colony (MA13) [A].
             if (town.Faction is { IsPlayer: false } faction && faction.TryAffectGoodwillWith(Faction.OfPlayer, Phobos.Radio.UI.RadioPromiseReplies.GoodsGoodwill, canSendMessage: false,
                     canSendHostilityLetter: false) && promise.letter > 0 && PhobosMail.WithId(promise.letter) is { } letter)
@@ -84,6 +86,7 @@ public static class RadioPromiseDefOf
     public static PhobosMailPromiseDef PhobosRadio_PromiseGoodsToTown = null!;
     public static PhobosMailPromiseDef PhobosRadio_PromiseGoodsHome = null!;
     public static PhobosMailPromiseDef PhobosRadio_PromiseVisit = null!;
+    public static PhobosMailPromiseDef PhobosRadio_PromiseFromTown = null!;
 
     static RadioPromiseDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioPromiseDefOf));
 }

@@ -161,6 +161,20 @@
     </stages>
   </ThoughtDef>
 
+  <!-- Radio 0.272.0: everyone at a home whose report was answered "Not now". The figures are the agent's [A]: a small dip now, and no promise to break later. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_ToldNotNow</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>told "not now"</label>
+        <description>Our other home cannot send what we asked for yet. At least they told us straight.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <JobDef>
     <defName>PhobosRadio_RecordLesson</defName>
     <driverClass>Phobos.Radio.Work.JobDriver_PhobosRecordLesson</driverClass>

@@ -183,4 +183,68 @@ public static class MailAnswers
 
     /// <summary>The thanks have gone: the next gift may follow.</summary>
     public static void Thanked(PhobosCorrespondence pair) => pair.SetFact(FactGift, "");
+
+    // ---- Not now, and Make do (Radio 0.272.0) ----
+
+    /// <summary>The experience a "make do" gives for each level the adviser has [A].</summary>
+    public const float MakeDoXpPerLevel = 50f;
+
+    /// <summary>The work that knows best how to do without a thing [A]: food is cooking, medicine is medicine, what is made is crafting, the rest is building.</summary>
+    public static SkillDef SkillFor(ThingDef thing) =>
+        thing.IsIngestible ? SkillDefOf.Cooking : thing.IsMedicine ? SkillDefOf.Medicine : thing.IsWeapon || thing.IsApparel || thing == ThingDefOf.ComponentIndustrial ? SkillDefOf.Crafting
+        : SkillDefOf.Construction;
+
+    /// <summary>Whoever at a home does a work best, or null where nobody can.</summary>
+    public static Pawn? BestAt(Map map, SkillDef skill) =>
+        map.mapPawns.FreeColonistsSpawned.Where(pawn => pawn.skills?.GetSkill(skill) is { TotallyDisabled: false }).OrderByDescending(pawn => pawn.skills!.GetSkill(skill).Level).FirstOrDefault();
+
+    /// <summary>An honest no to another home's report: a small disappointment there now, shown under the letter.</summary>
+    public static void NotNow(Map asks, PhobosMessage letter)
+    {
+        if (Done(letter, "notnow")) return;
+        MarkDone(letter, "notnow");
+        ThoughtDef thought = HomeDataDefOf.PhobosRadio_ToldNotNow;
+        int count = 0;
+        foreach (Pawn pawn in asks.mapPawns.FreeColonistsSpawned)
+            if (pawn.needs?.mood?.thoughts?.memories is { } memories)
+            {
+                memories.TryGainMemory(thought);
+                count++;
+            }
+        if (count > 0)
+            PhobosMail.AddResult(letter, new MailResult(PhobosMailResultDefOf.PhobosMailResult_Mood, thought.stages[0].baseMoodEffect,
+                "PhobosMail_PromiseWho".Translate(count.Named("COUNT"), asks.Parent.LabelCap.Named("HOME")).Resolve(), asks.Parent, count, thought.durationDays));
+        if (Seen.Wants("radio.mail-answer", null, "notnow")) Seen.Note("radio.mail-answer", null, asks.Parent.LabelCap, "notnow");
+    }
+
+    /// <summary>Why nobody here can tell them how to make do without a thing, or null.</summary>
+    public static string? MakeDoRefusal(Map home, Map asks, ThingDef thing, out Pawn? adviser, out Pawn? learner)
+    {
+        SkillDef skill = SkillFor(thing);
+        adviser = BestAt(home, skill);
+        learner = BestAt(asks, skill);
+        if (adviser == null || learner == null)
+            return "PhobosRadioReply_MakeDoNobody".Translate(skill.label.Named("SKILL"), (adviser == null ? home : asks).Parent.LabelCap.Named("HOME")).Resolve();
+        return adviser.skills!.GetSkill(skill).Level <= learner.skills!.GetSkill(skill).Level
+            ? "PhobosRadioReply_MakeDoKnows".Translate(learner.LabelShort.Named("WHO"), skill.label.Named("SKILL"), adviser.LabelShort.Named("ADVISER")).Resolve() : null;
+    }
+
+    /// <summary>Whoever here does the work best tells the asking home's best how to make do: experience in that work, shown under the letter.</summary>
+    public static void MakeDo(Map home, Map asks, ThingDef thing, PhobosMessage letter)
+    {
+        if (Done(letter, "makedo")) return;
+        string? why = MakeDoRefusal(home, asks, thing, out Pawn? adviser, out Pawn? learner);
+        if (why != null || adviser == null || learner == null)
+        {
+            if (why != null) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        MarkDone(letter, "makedo");
+        SkillDef skill = SkillFor(thing);
+        float xp = MakeDoXpPerLevel * adviser.skills!.GetSkill(skill).Level;
+        learner.skills!.Learn(skill, xp, direct: true);
+        PhobosMail.AddResult(letter, new MailResult(RadioResultDefOf.PhobosRadioResult_Learned, xp,
+            "PhobosRadioReply_MakeDoResult".Translate(learner.LabelShortCap.Named("WHO"), skill.label.Named("SKILL"), adviser.LabelShort.Named("ADVISER")).Resolve(), asks.Parent, (int)xp));
+        if (Seen.Wants("radio.mail-answer", learner, "makedo")) Seen.Note("radio.mail-answer", learner, skill.defName + " from " + adviser.LabelShort, "makedo");
+    }
 }

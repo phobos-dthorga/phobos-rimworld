@@ -114,6 +114,7 @@ public static class HomeDataDefOf
     public static ThingDef PhobosRadio_WorkedDrawings = null!;
     public static ThoughtDef PhobosRadio_NewsFromHome = null!;
     public static ThoughtDef PhobosRadio_ThankedForLesson = null!;
+    public static ThoughtDef PhobosRadio_ToldNotNow = null!;
     public static JobDef PhobosRadio_RecordLesson = null!;
     public static JobDef PhobosRadio_DrawMasterwork = null!;
     public static JobDef PhobosRadio_PrintHomeData = null!;

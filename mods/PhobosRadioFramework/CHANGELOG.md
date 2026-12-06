@@ -62,6 +62,19 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.272.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A town keeps its word too**: when you keep a promise of goods to a town that knows you, it writes to thank you and promises 100
+  silver within 10 days, which comes by drop pod. A town that falls, turns on you, or now and then simply cannot, breaks it.
+- **Not now and Make do answer another home's report**: an honest no costs a small mood there now (-1 for 2 days) and no broken
+  promise later; Make do has whoever here knows the work best teach their best, as experience in it.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.508.0, for a town's promise to grow the town's own trust.
+
 ## [0.271.0] - 2026-12-07 - Draft
 
 ### Added

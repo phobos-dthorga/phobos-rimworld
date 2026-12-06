@@ -84,6 +84,10 @@
 | **It is coming**, to another home's report that asks for something | All it asked for, within 15 days. A caravan is made ready with the first of it | That home's stores hold as many |
 | **Promise a visit**, to a letter from another home | Somebody from here within 15 days | Anybody who was here then stands there |
 
+- **A town keeps its word too.** When you keep a promise of goods to a town that knows you (familiar or closer), it writes to thank you and promises **100 silver within 10 days**. It comes by drop pod beside your station. Your people hope for it, are glad when it comes, and are let down if it does not: a town that falls, turns on you or stops talking breaks it, and now and then one simply cannot.
+- **Not now**, to another home's report: they are a little let down (-1 mood for 2 days), and there is no promise to break later.
+- **Make do**, to another home's report: whoever here does that work best tells the best there how to manage without it, as experience: 50 for each of the adviser's levels. Food is cooking, medicine is medicine, weapons, clothes and components are crafting, the rest is construction.
+
 - **Open promises show in Under way**, with the time left.
 - **At one of your homes, a promise read out raises hopes** (+2 mood). Kept, everyone there is glad (+5 for 5 days).
 - **Broken, they are let down** (-4 for 5 days), and the town or home trusts you a stage less. **With *Promises by mail can be broken* off** (D'thorga Framework's settings, Mail), a promise whose day passes simply ends.
