@@ -91,8 +91,11 @@ public static class RadioPropaganda
     public static (BandDef? Band, Physics.BandPlace Place) AirOf(Station station, Map map, RadioRulesDef rules)
     {
         BandDef? band = rules.callOutBand;
-        if (WorldPlaces.TilesApart(station.Settlement.Tile, map.Tile) > rules.pirateVhfTiles && rules.pirateHfBands.Count > 0)
+        // Radio 0.260.0 (radio-from-orbit.md, OH10): to a home in orbit above it, on 2 m straight up, as HF seldom gets through to it.
+        bool above = SpacePath.InSpace(map.Tile) && SpacePath.InView(station.Settlement.Tile, map.Tile);
+        if (!above && WorldPlaces.TilesApart(station.Settlement.Tile, map.Tile) > rules.pirateVhfTiles && rules.pirateHfBands.Count > 0)
             band = rules.pirateHfBands[(int)((uint)Gen.HashCombineInt(station.Faction.loadID, 0x41F) % (uint)rules.pirateHfBands.Count)];
+        if (above && Seen.Wants("radio.pirate-orbit")) Seen.Note("radio.pirate-orbit", null, station.Settlement.LabelCap + " to " + map.Parent?.LabelCap);
         var place = Physics.BandPlace.At(Physics.BandPlace.FractionOf(BandPlaces.Seeded(station.Faction.loadID, 0x9A7), BandPlaces.Count), 1);
         return (band, place);
     }

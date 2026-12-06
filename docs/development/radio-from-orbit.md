@@ -1,8 +1,8 @@
 # Radio from a home in orbit (6 Dec 2026)
 
 **Status (6 Dec 2026):** **slice 1 (OH1, OH2) is built** in Radio Framework 0.249.0, not yet tested in game (rows 1981, 1982), and
-**slice 2 (OH4) in 0.251.0** (row 1984, untested), and **slice 3 (OH3, OH5) in 0.258.0** (rows 2010, 2011, untested); OH6 to
-OH10 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
+**slice 2 (OH4) in 0.251.0** (row 1984, untested), and **slice 3 (OH3, OH5) in 0.258.0** (rows 2010, 2011, untested), and
+**slice 4 (OH10) in 0.260.0** (rows 2012, 2013, untested); OH6 to OH9 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
 worked from the ground only). The owner chose by card what to build (all of them) and how; the order of slices below is the agent's, for the
 owner to revise. Each slice is built on the owner's word (slice 1: "Go ahead with slice 1"; slice 2: "Go ahead with slice 2", both 6 Dec 2026).
 
@@ -146,6 +146,19 @@ player sees coming in the passes window. OH6's setting starts on, as the owner c
   chooses (`MailPlaces.Holders`; the chosen are `MailPlaces.Chosen`). Its Remove button is greyed out with the reason.
 - **Fixed with it:** slice 2 had let every HF band through on a link worked out as if a satellite stood overhead (no tile); the fixed
   limit stands there again.
+
+## As built: slice 4 (OH10) [A]
+
+- **Two rules in `SpacePath`**: `Pairs` (two places could ever talk: one layer, or the ground and orbit) and `Heading` (a bearing along
+  the ground, a place in orbit taken at the ground beneath it). The link budget's antenna aim, the backbone, the link dish and the Yagi use
+  them. Whether two can talk now stays `InView`'s to say.
+- **The backbone**: a ground-orbit dish link is worked out as any space link (`EvaluateWorld`), while in view; a troposcatter band across
+  layers is refused (Horizon). The places a dish can be aimed at are those in view, nearest first by `SpacePath.Apart`.
+- **A jammer in orbit** falls on every town in its footprint, on bands above HF only [simplification: the ionosphere screens HF most
+  hours]; the town-to-town reach rules on the ground are unchanged.
+- **A pirate station** broadcasts on 2 m (the rules' call-out band) to a home in orbit in view above it, rather than on HF.
+- **"In orbit above X"**: `WorldDistance.Where` names a place in orbit by the nearest settlement within 40 tiles of the ground beneath it;
+  `WorldDistance.Km` measures by `SpacePath.Apart`. Hostile "near" warnings stay on the ground [A].
 
 ## Order of building [A]
 

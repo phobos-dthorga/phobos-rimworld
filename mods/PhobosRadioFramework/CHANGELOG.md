@@ -62,6 +62,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.260.0] - 2026-12-06 - Draft
+
+Radio from a home in orbit, slice 4 (OH10 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development records).
+Not yet tested in game (rows 2012 and 2013). No setting is new.
+
+### Added
+
+- **Dishes and beams reach a home in orbit** (the owner's "go ahead with OH10"): a backbone dish on the ground links with one in a home in
+  orbit while each is in the other's sky (troposcatter still needs air at both ends), a link dish can be aimed at it, and a Yagi hears
+  and calls it. Each points toward the ground beneath the home in orbit.
+- **A jammer in orbit drowns the towns below it**: every town in its sight, on the bands above HF, which the ionosphere screens from it
+  most hours.
+- **Pirate stations broadcast up to a home in orbit above them** on 2 m, straight up, rather than on HF.
+- **A place in orbit is named by the ground beneath it**: "in orbit above Hollow Creek", or "in orbit, over 60 km north of Hollow
+  Creek", where distances and places are written out.
+
 ## [0.259.0] - 2026-12-06 - Draft
 
 The last pieces owed from slices 11 and 12 (radar-on-the-move.md and aircraft-countermeasures.md, in the development records), on the

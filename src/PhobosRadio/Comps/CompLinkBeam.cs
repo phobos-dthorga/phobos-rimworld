@@ -51,7 +51,7 @@ public class CompLinkBeam : ThingComp, IPhobosUpgradePicture
 
     /// <summary>The bearing it is aimed along, in degrees clockwise from north, or null: not aimed, or its place is on another layer or this very tile (a mast moved
     /// to another home keeps its place, and so turns).</summary>
-    float? Bearing => parent.Spawned && Refusal(target) == null ? Find.WorldGrid.GetHeadingFromTo(parent.Map.Tile, target) : null;
+    float? Bearing => parent.Spawned && Refusal(target) == null ? SpacePath.Heading(parent.Map.Tile, target) : null;
 
     /// <summary>Whether it is fitted and aimed.</summary>
     public bool Works => Gain > 0f && Bearing != null;
@@ -86,7 +86,7 @@ public class CompLinkBeam : ThingComp, IPhobosUpgradePicture
 
     /// <summary>Why a tile cannot be aimed at, or null.</summary>
     string? Refusal(PlanetTile tile) => !tile.Valid || tile == parent.Map.Tile ? "PhobosRadioBeam_RefusedHere"
-        : !WorldPlaces.SameLayer(parent.Map.Tile, tile) ? "PhobosRadioBeam_RefusedLayer" : null;
+        : !SpacePath.Pairs(parent.Map.Tile, tile) ? "PhobosRadioBeam_RefusedLayer" : null;
 
     static string PlaceName(PlanetTile tile) =>
         Find.WorldObjects.ObjectsAt(tile).OrderByDescending(place => place.Faction is { IsPlayer: true }).FirstOrDefault()?.LabelCap ?? "PhobosRadioBeam_OpenCountry".Translate().Resolve();

@@ -403,23 +403,31 @@ public sealed class GameComponent_PhobosJammedAllies : GameComponent
             if (town.Faction is not { } faction || faction.IsPlayer || faction.Hidden || faction.HostileTo(Faction.OfPlayer) || town.HasMap) continue;
             List<BandDef>? hit = null;
             List<BandDef>? talks = null;
+            bool fromOrbit = false;
             foreach (CompJammer jammer in sending)
             {
-                float tiles = WorldPlaces.TilesApart(jammer.parent.Map.Tile, town.Tile);
-                if (tiles > reach) continue;
+                // Radio 0.260.0 (radio-from-orbit.md, OH10): a jammer in orbit falls on every town in its footprint, above HF, which the
+                // ionosphere screens from it most hours [simplification].
+                bool up = SpacePath.InSpace(jammer.parent.Map.Tile);
+                float tiles = up ? 0f : WorldPlaces.TilesApart(jammer.parent.Map.Tile, town.Tile);
+                if (up ? !SpacePath.InView(jammer.parent.Map.Tile, town.Tile) : tiles > reach) continue;
                 talks ??= SettlementRadios.EndOf(town)?.End.Bands.ToList() ?? new List<BandDef>();
                 foreach (BandDef band in Jammers.Covered(jammer))
                 {
-                    if (!talks.Contains(band)) continue;
+                    if (!talks.Contains(band) || up && band.path == BandPath.Hf) continue;
                     float most = band.path == BandPath.Hf ? rules.jammerAlliesHfTiles : rules.jammerAlliesNearTiles;
                     if (tiles > most) continue;
                     // Radio 0.248.0 (JAM8): a spot drowns the town only where its slice sits on the town's radios.
                     if (jammer.Spot && !Jammers.SpotReaches(jammer, band, BandPlaces.OfTown(town))) continue;
                     hit ??= new List<BandDef>();
                     if (!hit.Contains(band)) hit.Add(band);
+                    fromOrbit |= up;
                 }
             }
-            if (hit != null) found.Add(new DrownedTown(town, hit, tally?.HoursOf(faction) ?? 0));
+            if (hit == null) continue;
+            found.Add(new DrownedTown(town, hit, tally?.HoursOf(faction) ?? 0));
+            // Test row 2013: a jammer in orbit drowns a town below it (OH10).
+            if (fromOrbit && Seen.Wants("radio.jammer-orbit")) Seen.Note("radio.jammer-orbit", null, town.LabelCap);
         }
         return found;
     }

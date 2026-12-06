@@ -187,6 +187,13 @@
     "2011": {"parts": {
       "the letter waits at the home in orbit": [{"key": "radio.mail-held", "variant": "orbit"}]
     }},
+    "2012": {"parts": {
+      "The dish link comes up": ["radio.backbone-orbit"]
+    }},
+    "2013": {"parts": {
+      "The towns below are drowned": ["radio.jammer-orbit"],
+      "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
+    }},
     "1984": {"parts": {
       "the link is shut": [{"key": "radio.orbit-ionosphere", "variant": "shut"}],
       "open overhead or at night": [{"key": "radio.orbit-ionosphere", "variant": "pass"}]

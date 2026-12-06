@@ -211,11 +211,11 @@ public static class LinkBudgetService
         // Radio 0.109.0 (slice F): a beam's gain is toward the far end, on a link between two tiles of one layer; along the ground the
         // bearing from each end to the other (degrees clockwise from north).
         double? bearingAB = null, bearingBA = null;
-        if ((a.Directional || b.Directional) && tileA is { } fromTile && tileB is { } toTile && fromTile != toTile
-            && Phobos.Framework.WorldMap.WorldPlaces.SameLayer(fromTile, toTile))
+        // Radio 0.260.0 (OH10): and between the ground and orbit, toward the ground beneath the one up there.
+        if ((a.Directional || b.Directional) && tileA is { } fromTile && tileB is { } toTile && fromTile != toTile && SpacePath.Pairs(fromTile, toTile))
         {
-            bearingAB = Find.WorldGrid.GetHeadingFromTo(fromTile, toTile);
-            bearingBA = Find.WorldGrid.GetHeadingFromTo(toTile, fromTile);
+            bearingAB = SpacePath.Heading(fromTile, toTile);
+            bearingBA = SpacePath.Heading(toTile, fromTile);
         }
         LinkEvaluation? best = null;
         foreach (var band in a.Bands)

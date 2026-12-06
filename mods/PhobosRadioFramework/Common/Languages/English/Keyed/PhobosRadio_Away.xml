@@ -5,6 +5,9 @@
 
   <!-- Last heard, overdue and the trail (ML15) -->
   <PhobosRadioAway_Where>{KM} km {BEARING} of {PLACE}</PhobosRadioAway_Where>
+  <PhobosRadioAway_Above>in orbit above {PLACE}</PhobosRadioAway_Above>
+  <PhobosRadioAway_AboveNear>in orbit, over {KM} km {BEARING} of {PLACE}</PhobosRadioAway_AboveNear>
+  <PhobosRadioAway_InOrbit>in orbit</PhobosRadioAway_InOrbit>
   <PhobosRadioAway_DayHour>{DAY}, {HOUR}h</PhobosRadioAway_DayHour>
   <PhobosRadioAway_BackSubject>Heard again: {NAME}</PhobosRadioAway_BackSubject>
   <PhobosRadioAway_BackWords>{NAME} has been heard again, {PLACE}. {HOME} has them on the air.</PhobosRadioAway_BackWords>

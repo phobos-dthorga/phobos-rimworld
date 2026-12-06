@@ -16,6 +16,20 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class SpacePath
 {
+    /// <summary>
+    /// Whether two places could ever talk by radio (Radio 0.260.0; docs/development/radio-from-orbit.md, OH10): two on one layer, or one on
+    /// the ground and one in orbit. Whether they can now is <see cref="InView(PlanetTile, PlanetTile)"/>'s to say.
+    /// </summary>
+    public static bool Pairs(PlanetTile a, PlanetTile b) => a.Valid && b.Valid
+        && (WorldPlaces.SameLayer(a, b) || WorldPlaces.OnSurface(a) && InSpace(b) || InSpace(a) && WorldPlaces.OnSurface(b));
+
+    /// <summary>
+    /// The bearing from one place to another, in degrees clockwise from north, along the ground; a place in orbit is taken at the ground
+    /// beneath it (OH10), which is where a beam on the ground points to meet it low in the sky.
+    /// </summary>
+    public static float Heading(PlanetTile from, PlanetTile to) => WorldPlaces.SameLayer(from, to) ? Find.WorldGrid.GetHeadingFromTo(from, to)
+        : Find.WorldGrid.GetHeadingFromTo(Find.WorldGrid.GetTileCenter(from).normalized, Find.WorldGrid.GetTileCenter(to).normalized);
+
     /// <summary>Whether a tile is in space (Odyssey's orbit).</summary>
     public static bool InSpace(PlanetTile tile) => tile.Valid && tile.LayerDef is { isSpace: true };
 

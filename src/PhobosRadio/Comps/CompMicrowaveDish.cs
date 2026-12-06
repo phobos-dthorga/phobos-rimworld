@@ -116,7 +116,7 @@ public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgrad
 
     /// <summary>The bearing it is aimed along, in degrees clockwise from north, or null while it is free.</summary>
     float? Bearing => Backbone.LinkOf(parent) is { } link && parent.Map.Parent is { } home && link.Other(home).place is { } far && far.Tile.Valid && far.Tile != parent.Map.Tile
-        ? Find.WorldGrid.GetHeadingFromTo(parent.Map.Tile, far.Tile) : null;
+        ? SpacePath.Heading(parent.Map.Tile, far.Tile) : null;
 
     public override void PostDraw()
     {

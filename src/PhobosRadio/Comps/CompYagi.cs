@@ -112,8 +112,9 @@ public class CompYagi : ThingComp, IPhobosUpgradePicture
     /// <summary>A contact far away from this colony, toward <paramref name="far"/>, with this much to spare.</summary>
     public void Hear(PlanetTile far, double marginDb)
     {
-        if (!parent.Spawned || !far.Valid || !Phobos.Framework.WorldMap.WorldPlaces.SameLayer(parent.Map.Tile, far) || far == parent.Map.Tile) return;
-        heard.Add(new Heard { tick = Find.TickManager.TicksGame, bearing = Find.WorldGrid.GetHeadingFromTo(parent.Map.Tile, far), marginDb = (float)marginDb });
+        // Radio 0.260.0 (OH10): a contact in orbit too, toward the ground beneath it.
+        if (!parent.Spawned || !far.Valid || !SpacePath.Pairs(parent.Map.Tile, far) || far == parent.Map.Tile) return;
+        heard.Add(new Heard { tick = Find.TickManager.TicksGame, bearing = SpacePath.Heading(parent.Map.Tile, far), marginDb = (float)marginDb });
         if (heard.Count > Remember) heard.RemoveAt(0);
     }
 
@@ -126,8 +127,8 @@ public class CompYagi : ThingComp, IPhobosUpgradePicture
     /// <summary>Turns the beam to a place for a call (Radio 0.137.0): whatever its mode, until the call's while is over.</summary>
     public void CallTo(PlanetTile far, int forTicks)
     {
-        if (!parent.Spawned || !far.Valid || !Phobos.Framework.WorldMap.WorldPlaces.SameLayer(parent.Map.Tile, far) || far == parent.Map.Tile) return;
-        callBearing = Find.WorldGrid.GetHeadingFromTo(parent.Map.Tile, far);
+        if (!parent.Spawned || !far.Valid || !SpacePath.Pairs(parent.Map.Tile, far) || far == parent.Map.Tile) return;
+        callBearing = SpacePath.Heading(parent.Map.Tile, far);
         callUntil = Find.TickManager.TicksGame + forTicks;
     }
 

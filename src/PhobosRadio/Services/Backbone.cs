@@ -438,7 +438,8 @@ public static class Backbone
         link.Signature = signature;
         RelayNode a = NodeOf(link.a.place, dishA, link.a.kind, link.band), b = NodeOf(link.b.place, dishB, link.b.kind, link.band);
         link.Nodes = (a, b);
-        link.Evaluation = WorldPlaces.SameLayer(tileA, tileB) ? LinkBudgetService.EvaluateWorld(a, b, rules) : null;
+        // Radio 0.260.0 (OH10): a dish on the ground and one in orbit link while each is in the other's sky; troposcatter needs air at both ends.
+        link.Evaluation = WorldPlaces.SameLayer(tileA, tileB) || SpacePath.Pairs(tileA, tileB) && !link.band.scatter ? LinkBudgetService.EvaluateWorld(a, b, rules) : null;
         link.RainMm = rain;
         link.RainDb = link.Evaluation is { } link2 ? BackboneWeather.FadeDb(link.band, rain, link2.DistanceMetres, rules) : 0.0;
         (link.Light, link.LightBps) = BackboneLight.Weigh(link, fitA, fitB, rules);
@@ -566,6 +567,7 @@ public static class Backbone
         RadioRulesDef rules = RadioRulesDef.Current;
         if ((SetFault(from.Place, from.Building ?? from.Packed, band) ?? SetFault(to.Place, to.Building ?? to.Packed, band)) is { } missing)
             return new BackbonePrediction(band, missing, 0, 0);
+        if (band.scatter && !WorldPlaces.SameLayer(from.Place.Tile, to.Place.Tile)) return new BackbonePrediction(band, BackboneState.Horizon, 0, 0);
         RelayNode a = NodeOf(from.Place, from.Building ?? from.Packed, from.Kind, band), b = NodeOf(to.Place, to.Building ?? to.Packed, to.Kind, band);
         if (LinkBudgetService.EvaluateWorld(a, b, rules) is not { } link) return new BackbonePrediction(band, BackboneState.Horizon, 0, 0);
         double rainDb = BackboneWeather.FadeDb(band, from.Place.Tile, to.Place.Tile, link.DistanceMetres, rules);
@@ -594,13 +596,16 @@ public static class Backbone
         return (best, round ? BackboneState.Weak : why);
     }
 
-    /// <summary>The places this dish could be aimed at, each with its best free dish, nearest first: those with one, on this one's layer, not linked to it already.</summary>
+    /// <summary>
+    /// The places this dish could be aimed at, each with its best free dish, nearest first: those with one, in its sky (on its layer, or between the
+    /// ground and orbit while in view: Radio 0.260.0, OH10), not linked to it already.
+    /// </summary>
     public static List<BackboneDish> Targets(BackboneDish from)
     {
         var targets = new List<BackboneDish>();
         foreach (WorldObject place in Places())
         {
-            if (place == from.Place || !WorldPlaces.SameLayer(place.Tile, from.Place.Tile) || links.Any(link => link.Has(place) && link.Has(from.Place))) continue;
+            if (place == from.Place || !SpacePath.InView(place.Tile, from.Place.Tile) || links.Any(link => link.Has(place) && link.Has(from.Place))) continue;
             // Radio 0.187.0: one with a troposcatter set goes to another with one, and else is kept back.
             bool scatters = from.Fit.Scatter;
             BackboneDish? free = Dishes(place).Where(dish => dish.Link == null).OrderByDescending(dish => scatters && dish.Fit.Scatter)
@@ -608,7 +613,7 @@ public static class Backbone
                 .ThenByDescending(dish => dish.Fit.Watts).FirstOrDefault();
             if (free != null) targets.Add(free);
         }
-        return targets.OrderBy(dish => WorldPlaces.TilesApart(from.Place.Tile, dish.Place.Tile)).ToList();
+        return targets.OrderBy(dish => SpacePath.Apart(from.Place.Tile, dish.Place.Tile)).ToList();
     }
 
     /// <summary>Aims two free dishes at each other.</summary>
@@ -681,6 +686,11 @@ public static class Backbone
 
     static void NoteUp(BackboneLink link)
     {
+        // Test row 2012: a dish link between the ground and orbit (Radio 0.260.0, OH10).
+        if (link.Evaluation is { } up && link.a.place is { } one && link.b.place is { } two && !WorldPlaces.SameLayer(one.Tile, two.Tile)
+            && Seen.Wants("radio.backbone-orbit"))
+            Seen.Note("radio.backbone-orbit", null, Names(link) + ", " + link.band!.label, null,
+                new[] { new KeyValuePair<string, double>("kilometres", up.DistanceMetres / 1000.0) });
         if (link.Evaluation is not { } weighed || !Seen.Wants("radio.backbone-link", null, link.band!.defName)) return;
         Seen.Note("radio.backbone-link", null, Names(link) + ", " + link.band.label, link.band.defName, new[]
         {
