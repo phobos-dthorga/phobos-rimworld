@@ -1,0 +1,152 @@
+[
+ {
+  "name": "marine-radar-scanner",
+  "title": "Marine radar scanner, as fitted on a boat",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PowerLines/LineTransformer.png",
+    "role": "Image 1, our approved machine from the same game seen from straight above: match its camera, thick near-black outline, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "the marine radar (RMV5, slice 22 in docs/development/radar-on-the-move.md), its scanner on a boat, drawn alone on white and laid on by script",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Overlays/MarineRadar.png",
+   "size": "about 2 cells across on a boat, 256 px wide; requested at 1536 by 1024",
+   "why": "drawn on the vehicle, so the paid service; the owner's card of 6 Dec 2026, \"Buy them, up to US$5\" (steps 4 to 7 of the 6 Dec handoff); one try first (owner, 5 Dec 2026)"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nImage 1 is our approved machine seen from above: match its camera, outline weight, shading and finish only.\n\nCreate an ORIGINAL game sprite of: a boat's RADAR SCANNER seen from straight above, alone.\n\nWide canvas, plain pure white background. The object centred, filling about 85 percent of the width. TWO dominant shapes: (1) a LONG, NARROW, FLAT BAR, pale cream-white, running from the left of the canvas to the right, rounded at both ends, with a thin darker seam along its length; (2) at its middle, under it, a SMALL ROUND DARK GREY PEDESTAL showing a little on each side of the bar, with a short black cable. Plain and marine.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object, unless asked for above."
+ },
+ {
+  "name": "marine-radar-item",
+  "title": "Marine radar, as a part lying in a stockpile",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PowerLines/LineTransformer.png",
+    "role": "Image 1, our approved machine from the same game seen from straight above: match its camera, thick near-black outline, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "the marine radar (RMV5) as a part item lying in a stockpile",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Things/MarineRadar.png",
+   "size": "one cell drawn at 1.4, 180 px; requested at 1024",
+   "why": "lies in stockpiles before it is fitted, so it is in the world: paid; the owner's card of 6 Dec 2026, \"Buy them, up to US$5\" (steps 4 to 7 of the 6 Dec handoff); one try first (owner, 5 Dec 2026)"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nImage 1 is our approved machine seen from above: match its camera, outline weight, shading and finish only.\n\nCreate an ORIGINAL game item sprite of: a boat's RADAR SCANNER packed for shipping, seen from straight above.\n\nSquare canvas, plain pure white background. The object centred, filling about 85 percent of it. THREE dominant shapes: (1) a LONG, NARROW, FLAT pale cream-white BAR lying diagonally across the canvas from lower left to upper right, rounded at both ends; (2) beside it, a SQUAT ROUND DARK GREY PEDESTAL with a coiled black cable; (3) under both, TWO PLAIN WOODEN CRADLE BEAMS, with two short black straps holding the bar down. Plain and new, a crated boat part.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object, unless asked for above."
+ },
+ {
+  "name": "mast-df-array",
+  "title": "Direction-finding array on the radio mast (building upgrade overlay)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-radio/generated/mast-collinear/mast-collinear-1.png",
+    "role": "our approved radio mast, picked by the owner: redraw it unchanged, adding only the direction-finding array, so the array can be cut out as an overlay that lines up with the shipped picture"
+   }
+  ],
+  "art_plan": {
+   "item": "the station's direction-finding set (EW12), an upgrade on the radio mast; the overlay is the difference between this edit and the pick, registered to the shipped Mast.png",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/MastDirectionFinder.png",
+   "size": "the mast's own canvas, drawSize (3, 4.5), 384 by 576",
+   "why": "drawn on a building in the world, so the paid service; the owner's card of 6 Dec 2026, \"Buy them, up to US$5\" (steps 4 to 7 of the 6 Dec handoff); one try first (owner, 5 Dec 2026)"
+  },
+  "prompt": "IMAGE EDIT. Image 1 is our approved radio mast, a lattice mast with a white antenna on top and three guy wires, seen as the game draws it.\n\nReturn image 1 UNCHANGED: the same object, the same position, size, angle, colours, outline and white background, pixel for pixel wherever possible.\n\nAdd ONLY one thing: a DIRECTION-FINDING ARRAY just below the white antenna: a small flat square frame of four short dark grey arms in a cross, clamped round the mast, with a short upright black rod antenna standing at the end of each of the four arms, and thin black cables running from each rod down into the lattice. Draw it in the same style: a thick near-black outline, flat cel shading.\n\nDo not move, redraw, recolour or resize anything else. No text, letters, numbers, people, vehicles, floor or cast shadow."
+ },
+ {
+  "name": "band-jammer-cooling",
+  "title": "Band jammer cooling (building upgrade overlay, pilot)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-radio/generated/band-jammer/band-jammer-1.png",
+    "role": "our approved band jammer, picked by the owner: redraw it unchanged, adding only the cooling unit, so it can be cut out as an overlay that lines up with the shipped picture"
+   }
+  ],
+  "art_plan": {
+   "item": "JAM11's cooling on the band jammer (docs/development/radio-jammers.md); the pilot of the jammer upgrade family, the others to follow once the owner has seen it",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/BandJammerCooling.png",
+   "size": "the jammer's own canvas, 384 by 576",
+   "why": "drawn on a building in the world, so the paid service; the owner's card of 6 Dec 2026, \"Buy them, up to US$5\" (steps 4 to 7 of the 6 Dec handoff); one try first (owner, 5 Dec 2026)"
+  },
+  "prompt": "IMAGE EDIT. Image 1 is our approved band jammer, an olive drab radio cabinet on a concrete pad with three antennas on a pole, seen as the game draws it.\n\nReturn image 1 UNCHANGED: the same object, the same position, size, angle, colours, outline and white background, pixel for pixel wherever possible.\n\nAdd ONLY one thing: a COOLING UNIT on the LEFT side of the cabinet: a tall olive drab box bolted to the cabinet's left side, as tall as the cabinet, with a large round black fan grille on its front and rows of thin horizontal cooling fins above and below it, and two short black pipes running from it into the cabinet. Draw it in the same style: a thick near-black outline, flat cel shading.\n\nDo not move, redraw, recolour or resize anything else. No text, letters, numbers, people, vehicles, floor or cast shadow."
+ },
+ {
+  "name": "band-jammer-aimed",
+  "title": "Band jammer aimed antenna (building upgrade overlay, pilot)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-radio/generated/band-jammer/band-jammer-1.png",
+    "role": "our approved band jammer, picked by the owner: redraw it unchanged, adding only the aimed antenna, so it can be cut out as an overlay that lines up with the shipped picture"
+   }
+  ],
+  "art_plan": {
+   "item": "JAM11's aimed antennas (JAM6) on the band jammer; pilot",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/BandJammerAimed.png",
+   "size": "the jammer's own canvas, 384 by 576",
+   "why": "drawn on a building in the world, so the paid service; the owner's card of 6 Dec 2026, \"Buy them, up to US$5\" (steps 4 to 7 of the 6 Dec handoff); one try first (owner, 5 Dec 2026)"
+  },
+  "prompt": "IMAGE EDIT. Image 1 is our approved band jammer, an olive drab radio cabinet on a concrete pad with three antennas on a pole, seen as the game draws it.\n\nReturn image 1 UNCHANGED: the same object, the same position, size, angle, colours, outline and white background, pixel for pixel wherever possible.\n\nAdd ONLY one thing: an AIMED ANTENNA on the pole, halfway between the cabinet's top and the crossbar: a short dark grey arm sticking out to the RIGHT from a clamp on the pole, carrying a FLAT RECTANGULAR dark grey PANEL ANTENNA facing right, with a small round pan-and-tilt motor where it meets the arm and one black cable down the pole. Draw it in the same style: a thick near-black outline, flat cel shading.\n\nDo not move, redraw, recolour or resize anything else. No text, letters, numbers, people, vehicles, floor or cast shadow."
+ },
+ {
+  "name": "band-jammer-taller-mast",
+  "title": "Band jammer taller mast (building upgrade overlay, pilot)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-radio/generated/band-jammer/band-jammer-1.png",
+    "role": "our approved band jammer, picked by the owner: redraw it unchanged, adding only the mast's guys and bracing, so they can be cut out as an overlay that lines up with the shipped picture"
+   }
+  ],
+  "art_plan": {
+   "item": "JAM11's taller mast on the band jammer; pilot. Drawn as a guyed, braced lattice sleeve round the pole, since the antennas cannot move in an overlay",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/BandJammerMast.png",
+   "size": "the jammer's own canvas, 384 by 576",
+   "why": "drawn on a building in the world, so the paid service; the owner's card of 6 Dec 2026, \"Buy them, up to US$5\" (steps 4 to 7 of the 6 Dec handoff); one try first (owner, 5 Dec 2026)"
+  },
+  "prompt": "IMAGE EDIT. Image 1 is our approved band jammer, an olive drab radio cabinet on a concrete pad with three antennas on a pole, seen as the game draws it.\n\nReturn image 1 UNCHANGED: the same object, the same position, size, angle, colours, outline and white background, pixel for pixel wherever possible.\n\nAdd ONLY one thing: a TALLER, STRONGER MAST: a dark grey open LATTICE SLEEVE of crossed steel struts wrapped round the pole from the cabinet's top up to just under the crossbar, and TWO thin dark GUY WIRES running from each end of the crossbar down and out to small square concrete anchor blocks on the pad's two bottom corners. Draw it in the same style: a thick near-black outline, flat cel shading.\n\nDo not move, redraw, recolour or resize anything else. No text, letters, numbers, people, vehicles, floor or cast shadow."
+ }
+]
