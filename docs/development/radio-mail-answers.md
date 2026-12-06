@@ -1,6 +1,6 @@
 # Mail that answers back: replies with results, Sent, more kinds, and pictures of ties (7 Dec 2026)
 
-**Status (7 Dec 2026):** **slices 0 to 3 are built**, on the owner's word, and **not yet tested in game**: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0), [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0) and [promises and trust](#slice-3-as-built) (MA13 to MA15; Radio 0.268.0, Framework 0.507.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026; the rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
+**Status (7 Dec 2026):** **slices 0 to 4 are built** (slice 4 without MA21 and MA22), on the owner's word, and **not yet tested in game**: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0), [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0), [promises and trust](#slice-3-as-built) (MA13 to MA15; Radio 0.268.0, Framework 0.507.0) and [towns that write truly](#slice-4-as-built) (MA17 to MA20; Radio 0.269.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026; the rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
 
 **Where it came from:** the owner, on 7 Dec 2026, with five pictures of Mail and data in play [O]:
 
@@ -361,6 +361,17 @@ Built 7 Dec 2026 (Radio 0.268.0, Framework 0.507.0). Not yet tested in game (row
 - **Not in this slice**: a town's own promises to the colony; "not now" as a reply; replies to prices, lessons and care letters. A town's size and land (MA19, MA20) wait for slice 4.
 - **Cost**: the ties are a short list read when something passes or a town's price, answer time or card is asked for; promises, a handful of cheap questions once a game hour; unasked news, one pass over the ties once a game day. **Not measured.**
 
+## Slice 4 as built
+
+Built 7 Dec 2026 (Radio 0.269.0). Not yet tested in game (row 2031). No setting is new. What differs from the rows above:
+
+- **MA17**: a town writes when it remembers something of the colony's years as it happens (`TownPast.Add`, so a storm, a set bought and new owners all come the same way), if any mail has passed between it and the colony, it is not at war with it and its people talk. The letter is a town's news (the same kind, so the news replies fit it too), with the event kept as data; it marks the event told. A town that only changed hands to a hostile faction does not write.
+- **MA18**: two replies, Talk them through the repair (`TownHappenings.TalkThrough`, the hour on the radio a call offers, with nobody pressing it from a call) and Send silver toward it (100 silver [A] from the home's stores, through `TownSavings.Given`, as a draft the town's traders honour: a simplification, since no silver travels). **Send a set** is not built: a set already goes by caravan or drop pod, as a gift.
+- **MA19**: answer time by size (village 1.4, town 1, large town 0.8, city 0.6 of the usual [A]) and a gift's worth by size (twice in a village, three quarters in a large town, half in a city [A]), in `TownPost`. More writers and better counsellors in a city are not built.
+- **MA20**: a town's news says its land is poor (the lowest grade of `LandQualityRule`) and names pemmican as short, so Send what is short answers it; or rich (the highest), with food to spare, in words only: its prices are the game's. Bad and good years are not read.
+- **Not built, and why**: **MA21** (soil and seed by post) needs D'thorga Farming to read a town's advice into its next good year, which waits on that mod's side. **MA22** (a weakened town writes): `TownLosses` weakens the home town of a beaten raid, which is nearly always at war with the colony, so a friendly weakened town hardly ever occurs; the hostile road to peace "in steps" is a design of its own. The agent recommends leaving MA22 until the owner wants a peace road by letters.
+- **Cost**: a town's letter, one look along the ties when something happens in a town (a few times a day across the world); the replies, only when Answer is pressed; size and land, a lookup each when a reply or news is worked out. **Not measured.**
+
 ## What a next game would need
 
 The shared rule asks what cannot be generic yet. **Results, promises, trust between places, the Sent record, and the ring and banded pictures hold nothing of RimWorld**: they belong in D'thorga Framework's core as written, and the pictures in its UI kit. A next game would bring its own mail, its own kinds of result and its own places. The replies by kind, and every row of part C, are this game's.
@@ -371,7 +382,7 @@ Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.m
 
 ## Limits and unknowns
 
-- **Slices 0 to 3 are built, not tested in game or measured**; the rest is not built.
+- **Slices 0 to 4 are built (without MA21 and MA22), not tested in game or measured**; the rest is not built.
 - **That the heading scrolled by the mouse wheel was inferred** from the code, not seen; the fix stands either way.
 - **Whether the logbook's cards pass through this inbox was not checked.**
 - **A place as one end of a correspondence is new**; `Correspondences` was read only as far as its public calls.

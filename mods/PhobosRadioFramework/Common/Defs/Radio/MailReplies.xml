@@ -135,4 +135,30 @@
     </kinds>
     <order>20</order>
   </Phobos.Framework.Mail.PhobosMailReplyDef>
+  <!--
+    Answers that change a town (Radio 0.269.0; docs/development/radio-mail-answers.md, MA18): offered on a town's letter that something there broke, while it is still silent. The
+    silver is the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyTalkThrough</defName>
+    <label>talk them through the repair</label>
+    <description>Your best builder whose station reaches them talks their people through mending it, for an hour on the radio.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyTalkThrough</workerClass>
+    <kinds>
+      <li>PhobosRadio_TownNews</li>
+    </kinds>
+    <order>5</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplySilverToward</defName>
+    <label>send silver toward it</label>
+    <description>Silver from your stores toward their repair, as a gift.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySilverToward</workerClass>
+    <kinds>
+      <li>PhobosRadio_TownNews</li>
+    </kinds>
+    <order>6</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
 </Defs>

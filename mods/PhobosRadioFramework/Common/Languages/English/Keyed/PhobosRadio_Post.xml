@@ -165,4 +165,14 @@ Click empty ground to bring it to the middle, or drag the map. It then stays whe
   <PhobosRadioTrust_RaidWarning>{TOWN}, who trust you by your letters, send word at once: raiders of {FACTION} have set out near them, bound for {COLONY}.
 
 They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
+  <!-- Towns that write truly, and answers that change them (Radio 0.269.0; docs/development/radio-mail-answers.md, MA17 to MA20). -->
+  <PhobosRadioTownLetter_Subject>{TOWN} writes</PhobosRadioTownLetter_Subject>
+  <PhobosRadioTownLetter_Words>We wanted you to hear it from us. {WHAT}</PhobosRadioTownLetter_Words>
+  <PhobosRadioTownLetter_Log>{TOWN} wrote to say: {WHAT}</PhobosRadioTownLetter_Log>
+  <PhobosRadioReply_TalkThroughSays>{WHO} goes to the radio for an hour to talk {TOWN}'s people through the repair. What is silent there is back within the day.</PhobosRadioReply_TalkThroughSays>
+  <PhobosRadioReply_OurBestBuilder>Your best builder</PhobosRadioReply_OurBestBuilder>
+  <PhobosRadioReply_SilverTowardSays>{COUNT} silver from your stores to {TOWN}, as a draft their traders honour. It goes to the repair first, then to what they save for. A village counts it for more, a city for less.</PhobosRadioReply_SilverTowardSays>
+  <PhobosRadioReply_SilverShort>{HOME} has {HAVE} silver in its stores, short of {COUNT}.</PhobosRadioReply_SilverShort>
+  <PhobosRadioAsk_NewsLandPoor>Little grows here, and we are short of food.</PhobosRadioAsk_NewsLandPoor>
+  <PhobosRadioAsk_NewsLandRich>The land is kind to us, and we have food to spare.</PhobosRadioAsk_NewsLandRich>
 </LanguageData>

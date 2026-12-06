@@ -125,6 +125,37 @@
       "why": "Upgrades tuned before the base jammers are played would be guesses on guesses",
       "from": "docs/development/radio-jammers.md#an-order-of-slices-a",
       "asked": "2026-12-06"
+    },
+    {
+      "id": "mail-ma21-ma22",
+      "question": "Should the last two rows of slice 4 (mail that answers back) be built, and how?",
+      "context": "Slice 4 is built without MA21 (soil and seed by post) and MA22 (a weakened town writes). MA21 needs D'thorga Farming to turn a town's advice into a likelier good year. MA22: the towns a beaten raid weakens are the raiders' home towns, nearly always at war with you, so a friendly weakened town hardly ever happens; the row's other half is a road to peace by letters, in steps.",
+      "options": [
+        {
+          "id": "leave-both",
+          "label": "Leave both for now",
+          "detail": "Test slices 2 to 4 in play first; come back to them if the mail feels thin"
+        },
+        {
+          "id": "ma21-only",
+          "label": "Build soil and seed by post",
+          "detail": "With D'thorga Farming active: send your soil readings to a town and its next good year is likelier; ask a rich-land town for a season's help with your field care"
+        },
+        {
+          "id": "peace-road",
+          "label": "Design the road to peace by letters",
+          "detail": "A weakened hostile town may ask for quiet; a short design record first, in steps, never changing a raid"
+        },
+        {
+          "id": "both",
+          "label": "Both",
+          "detail": "Soil and seed by post now, and the peace road as a design record"
+        }
+      ],
+      "lean": "leave-both",
+      "why": "Three slices went in today untested; play will show whether the mail needs more before either is worth its cost, and the peace road is a design of its own rather than a row",
+      "from": "docs/development/radio-mail-answers.md#slice-4-as-built",
+      "asked": "2026-12-07"
     }
   ]
 }

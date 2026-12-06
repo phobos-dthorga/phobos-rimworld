@@ -181,6 +181,8 @@ public static class TownPast
         }
         TownRadios.Changed();
         if (Seen.Wants("radio.town-happening", null, def.defName)) Seen.Note("radio.town-happening", null, town.LabelCap + ": " + now.Words(town), def.defName);
+        // Radio 0.269.0 (MA17): a town that has had the colony's mail writes of it.
+        TownLetters.Happened(town, now);
         return now;
     }
 

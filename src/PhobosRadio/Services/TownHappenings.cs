@@ -177,7 +177,7 @@ public static class TownHappenings
     }
 
     /// <summary>The player chose it: an hour on the radio, as a neighbour's call is. Its end comes to <see cref="TalkedThrough"/>. Why nobody can, in the player's words, or null.</summary>
-    public static string? TalkThrough(Settlement town, Pawn negotiator)
+    public static string? TalkThrough(Settlement town, Pawn? negotiator)
     {
         (Pawn? helper, string? refused) = RadioRunners.ByRadio(town.Faction, SkillDefOf.Construction, RadioRulesDef.Current.neighbourMinSkill, negotiator);
         if (helper == null) return refused;

@@ -35,8 +35,26 @@ public static class TownPost
     /// <summary>The stage the colony stands at with a town; nought for a place of the colony's own or none.</summary>
     public static int Stage(WorldObject? place) => place is Settlement { Faction.IsPlayer: false } town ? MailTies.Stage(town) : 0;
 
-    /// <summary>How much of the usual answer time a town takes: a fifth less once it knows the colony (MA14).</summary>
-    public static float AnswerShare(MapParent far) => MailTieRule.AnswerShare(Stage(far) >= SoonerFrom ? 1 : 0);
+    /// <summary>How much of the usual answer time a town takes: a fifth less once it knows the colony (MA14), and by its size (MA19, Radio 0.269.0).</summary>
+    public static float AnswerShare(MapParent far) => MailTieRule.AnswerShare(Stage(far) >= SoonerFrom ? 1 : 0) * SizeAnswerShare(far);
+
+    /// <summary>A town's answer time by its size (MA19) [A]: a city within hours, a village when it can. One for a place that is no town.</summary>
+    public static float SizeAnswerShare(MapParent far) => far is Settlement town && TownKinds.Of(town) is { } kind ? kind.Size switch
+    {
+        TownSize.Village => 1.4f,
+        TownSize.LargeTown => 0.8f,
+        TownSize.City => 0.6f,
+        _ => 1f,
+    } : 1f;
+
+    /// <summary>How much a gift counts for in a town by its size (MA19) [A]: twice in a village, half in a city, the same gift being a larger share of a small town's savings.</summary>
+    public static float GiftShare(Settlement town) => TownKinds.Of(town)?.Size switch
+    {
+        TownSize.Village => 2f,
+        TownSize.LargeTown => 0.75f,
+        TownSize.City => 0.5f,
+        _ => 1f,
+    };
 
     /// <summary>How far from a town raiders may set out for it to see them go, in tiles [A].</summary>
     public const float WarnTiles = 30f;

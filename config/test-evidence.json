@@ -194,6 +194,12 @@
       "The towns below are drowned": ["radio.jammer-orbit"],
       "the pirate broadcast comes in on 2 m": ["radio.pirate-orbit"]
     }},
+    "2031": {"parts": {
+      "A town writes": [{"key": "radio.town-letter", "variant": "other"}],
+      "one that broke something comes as urgent": [{"key": "radio.town-letter", "variant": "broke"}],
+      "Talk them through": [{"key": "radio.town-reply", "variant": "talk"}],
+      "Send silver": [{"key": "radio.town-reply", "variant": "silver"}]
+    }},
     "2030": {"parts": {
       "a promise is made": [{"key": "framework.mail-promise", "variant": "made"}],
       "a promise kept": [{"key": "framework.mail-promise", "variant": "Kept"}],

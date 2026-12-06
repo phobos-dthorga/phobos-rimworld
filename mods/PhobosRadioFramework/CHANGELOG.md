@@ -62,6 +62,28 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.269.0] - 2026-12-07 - Draft
+
+Towns that write truly, and answers that change them (MA17 to MA20 of radio-mail-answers.md, in the development records; the owner's
+go-ahead of 7 Dec 2026 for slices 2 to 4). Not yet tested in game (row 2031). No setting is new.
+
+### Added
+
+- **A town that has had your mail writes of what really happens to it**: a storm that took its mast, a set it bought, new owners. It is the
+  same event its card and the map show, and it arrives as its news. A town at war with you, or whose people do not talk, does not write.
+- **Answers that change a town**, on its letter that something broke while it is still silent: Talk them through the repair (your best
+  builder whose station reaches them, for an hour on the radio, and it is back within the day), and Send silver toward it (100 silver from
+  your stores, to the repair first and then to what they save for).
+- **A town's size shapes its post**: a city answers in about six tenths of the usual time, a village in about one and a half times; a gift
+  counts twice in a village and half in a city.
+- **The land shapes what a town says**: on the poorest land it is short of food, which Send what is short can answer with pemmican; on the
+  richest it has food to spare.
+
+### Compatibility and limits
+
+- Not built from this slice's rows: soil and seed by post (MA21), which waits on D'thorga Farming's side, and a weakened town's letter (MA22),
+  since the towns a beaten raid weakens are nearly always at war with you; both are in the record.
+
 ## [0.268.0] - 2026-12-07 - Draft
 
 Promises and trust by mail (MA13, MA14 and MA15 of radio-mail-answers.md, in the development records; the owner's go-ahead of 7 Dec 2026 for

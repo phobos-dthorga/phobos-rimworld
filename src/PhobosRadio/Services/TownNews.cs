@@ -57,6 +57,7 @@ public static class TownNews
             lines.Add("PhobosRadioAsk_NewsCondition".Translate(condition.Label.Named("CONDITION")).Resolve());
         facts = "";
         Trade(town, lines, ref facts);
+        Land(town, lines, ref facts);
         Neighbours(town, lines, ref facts);
         Quarrels(town, lines);
         return lines;
@@ -88,6 +89,22 @@ public static class TownNews
         // Read once its stock has been: only then has the game settled when the next comes.
         int more = trader.NextRestockTick - Find.TickManager.TicksGame;
         if (more > 0) lines.Add("PhobosRadioAsk_NewsRestock".Translate(more.ToStringTicksToPeriod().Named("TIME")).Resolve());
+    }
+
+    /// <summary>Land at this grade or below is short of food, and at this grade or above has food to spare (Radio 0.269.0, MA20) [A]: the lowest and highest grades.</summary>
+    const int PoorGrade = 0, RichGrade = 4;
+
+    /// <summary>What the land gives them (MA20): poor land is short of food, and says so, which a reply can answer; rich land has food to spare.</summary>
+    static void Land(Settlement town, List<string> lines, ref string facts)
+    {
+        if (LandQuality.Of(town.Tile) is not double score) return;
+        int grade = LandQualityRule.Grade(score);
+        if (grade <= PoorGrade)
+        {
+            lines.Add("PhobosRadioAsk_NewsLandPoor".Translate().Resolve());
+            facts = MailFactsRule.Set(facts, FactShort, MailFactsRule.Get(facts, FactShort).Prepend(ThingDefOf.Pemmican.defName).Distinct().ToList());
+        }
+        else if (grade >= RichGrade) lines.Add("PhobosRadioAsk_NewsLandRich".Translate().Resolve());
     }
 
     static void Neighbours(Settlement town, List<string> lines, ref string facts)

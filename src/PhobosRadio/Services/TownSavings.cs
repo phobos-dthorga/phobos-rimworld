@@ -162,6 +162,8 @@ public static class TownSavings
     /// <summary>A gift reached a town. It goes to what is broken first, and then to what they save for.</summary>
     internal static void Given(Settlement town, double value)
     {
+        // Radio 0.269.0 (MA19): the same gift counts for more in a village and less in a city.
+        value *= TownPost.GiftShare(town);
         if (value < 0.5 || !CouldHave(town)) return;
         TownRadio held = TownRadios.Held(town);
         TownYears.Note(held, TownDid.Gift, value);
