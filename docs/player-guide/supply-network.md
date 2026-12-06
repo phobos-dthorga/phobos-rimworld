@@ -51,6 +51,8 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
   - **another colony's station** with the **repeater** upgrade, for a call meant for one colony.
 - **The same relays can send books and lessons between your homes**: with a convoy at the mast or post, press **Fit data relay** (15 steel,
   2 components). [How it works](radio-mail.md#between-your-own-homes).
+- **A busy mast can take a second relay radio**: with a convoy there, press **Fit a second relay radio**. It passes calls on twice the
+  channels, but both radios share the antenna through a combiner, so calls through it reach a little less far.
 - **Put the relay on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn
   hop by hop, **the weakest hop in amber**.
 - **With Relay masts and radar sites wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the relay

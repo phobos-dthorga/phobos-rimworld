@@ -350,6 +350,18 @@
       <Steel>25</Steel>
       <ComponentIndustrial>3</ComponentIndustrial>
     </mailboxCosts>
+    <!-- A second relay radio at a mast (Radio 0.250.0; docs/development/relay-mast-sharing.md). The radio and the combiner are authored; the combiner's
+         loss is from Sinclair's TJ2 and TJA2 VHF combiner sheets (2.9 to 3.5 dB), rounded. A service takes one component more for each two fittings. -->
+    <secondRelayRadioCosts>
+      <Steel>10</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </secondRelayRadioCosts>
+    <combinerCosts>
+      <Steel>10</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </combinerCosts>
+    <combinerLossDb>3</combinerLossDb>
+    <serviceFittingsPerComponent>2</serviceFittingsPerComponent>
     <!-- Along a power line (Radio 0.210.0; docs/development/remote-power.md, RP7 and RP8). Agent defaults, authored: 1,200 bits a second; a line that was seen to is silent for half a
          year, then 3 dB louder each year, 12 dB at most; whole up to 10 MHz, and half as much for each doubling of the frequency above. -->
     <lineDataBps>1200</lineDataBps>

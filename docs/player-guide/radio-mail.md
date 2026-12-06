@@ -163,7 +163,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | **Wide data modem** (after it) | Up to 400 kbit/s on a strong signal. Best on the terminal, with four channels side by side | Desk, terminal |
 
 - **Both ends need the same kind.** Industrial towns have the first, spacer towns and the Empire both.
-- **Relays need a data relay**: with a caravan on a relay mast's or post's tile, press **Fit data relay** (15 steel, 2 components). Up to two on the way. A station of yours needs the **repeater** and a **data modem**.
+- **Relays need a data relay**: with a caravan on a relay mast's or post's tile, press **Fit data relay** (15 steel, 2 components). Up to two on the way. A mast with a **second relay radio** takes a modem for each. A station of yours needs the **repeater** and a **data modem**.
 - **The whole way runs at its slowest hop.** Put a relay on a hill half way.
 - **If the radio falls out of touch**, what has crossed stays across.
 - **At the top speed** a book takes about an hour of game time and a lesson about 3. A weak link can take days.

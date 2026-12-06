@@ -1,7 +1,8 @@
 # Sharing a relay mast: more radios, and what a full mast costs (6 Dec 2026)
 
-**Status (6 Dec 2026):** design only; nothing here is built. Two questions wait on the Decisions page (`config/decisions.json`:
-`relay-mast-costs`, `relay-second-radio`).
+**Status (6 Dec 2026):** the second relay radio, its combiner, the dearer service and a modem for each radio are built (Radio
+0.250.0), not yet tested in game. Not built: Strengthen the mast (waits for its picture), fitting time, a UHF second radio. The
+owner chose **Sharing parts when needed** and **Build it now** on the Decisions page, 6 Dec 2026.
 
 Labels: **[O]** the owner's idea or choice, **[A]** the agent's proposal or default, for the owner to revise.
 
@@ -116,9 +117,17 @@ is the combiner's loss on both radios, or a second antenna and the room for it.
 - **How often**: when a caravan fits or removes something, and when a route is worked out (already cached until something changes).
 - **What makes it run again**: a fitting added or removed, as now. **No tick, no per-frame work.**
 
-## Questions for the owner
+## The owner's answers (6 Dec 2026)
 
-On the Decisions page:
+- **`relay-mast-costs`: Sharing parts when needed** (B) [O].
+- **`relay-second-radio`: Build it now** [O], against the agent's lean to wait for a full mast in play.
 
-- **`relay-mast-costs`**: flat prices, sharing parts when needed, or each fitting dearer. Lean: sharing parts (B).
-- **`relay-second-radio`**: build a second relay radio now, or record it and build it once a full mast is seen in play. Lean: record now.
+## How it was built (Radio 0.250.0)
+
+- **A second relay radio, same band only** [A]: Fit a second relay radio at a mast, priced as the radio (10 steel, 3 components) plus
+  the combiner (10 steel, 2 components) plus a data modem where the mast sends data on, all named on the button. The mast's node
+  books twice the rules' `repeaterChannels`, and its transmit power is cut by `combinerLossDb` (3 dB); what it hears is unchanged.
+- **Service**: one component more for every `serviceFittingsPerComponent` (2) fittings, where masts wear. Radar sites keep their own.
+- **A data relay on a two-radio mast** takes a modem for each radio, fitted before or after the second radio.
+- **Not built**: Strengthen the mast and the load rule (the mast's world icon is one picture; a visible upgrade waits for its picture,
+  the shared rule); fitting time (optional, not chosen); a UHF second radio. The button reuses the relay mast's own icon [A].

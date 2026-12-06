@@ -249,7 +249,7 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
-**Would be leaned on by a shared mast** ([sharing a relay mast](relay-mast-sharing.md), designed 6 Dec 2026, not built): a second relay radio raises a mast's channels, through a combiner that costs both radios signal; it needs a node's channel count to follow what is fitted.
+**Leaned on by a shared mast** ([sharing a relay mast](relay-mast-sharing.md), built in Radio 0.250.0): a second relay radio doubles a mast's channels on its node, through a combiner that costs both radios 3 dB of transmit power.
 
 **Leaned on by radar on the move** ([RMV7](radar-on-the-move.md#how-it-works), designed 6 Dec 2026, not built): a vehicle's radar
 picture reaches home only over a data link, through the relays here (`RelayNodes.BestChain`), as a colony's radar data link does; it needs

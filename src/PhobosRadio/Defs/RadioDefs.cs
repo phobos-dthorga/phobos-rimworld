@@ -551,6 +551,16 @@ public class RadioRulesDef : Def
     /// <summary>What a mailbox at a relay mast or a relay post takes.</summary>
     public List<ThingDefCountClass> mailboxCosts = new();
 
+    // A second relay radio at a mast (Radio 0.250.0; docs/development/relay-mast-sharing.md; the owner's decisions of 6 Dec 2026). Prices authored.
+    /// <summary>What a second relay radio at a relay mast takes, besides its combiner [authored].</summary>
+    public List<ThingDefCountClass> secondRelayRadioCosts = new();
+    /// <summary>What the combiner takes that lets two transmitters share one antenna [authored].</summary>
+    public List<ThingDefCountClass> combinerCosts = new();
+    /// <summary>What a combiner costs every transmitter through it, in dB: Sinclair's TJ2 and TJA2 VHF combiner sheets give 2.9 to 3.5 dB, rounded to 3.</summary>
+    public float combinerLossDb = 3f;
+    /// <summary>How many of a mast's fittings add one component to a service, where masts wear [authored].</summary>
+    public int serviceFittingsPerComponent = 2;
+
     // Along a power line (Radio 0.210.0; docs/development/remote-power.md, RP7 and RP8). Every figure authored, for the owner to revise.
     /// <summary>How fast data goes along a power line, in bits a second, whatever its length.</summary>
     public float lineDataBps = 1200f;

@@ -154,6 +154,9 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
+    "1983": {"parts": {
+      "the mast says it passes calls on 4 channels": [{"key": "radio.second-relay-radio", "expect": {"channels": "= 4"}}]
+    }},
     "1981": {"parts": {
       "the piece goes by data radio": ["radio.mail-from-orbit"]
     }},

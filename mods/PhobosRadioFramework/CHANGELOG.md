@@ -62,6 +62,26 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.250.0] - 2026-12-06 - Draft
+
+A second relay radio for a busy mast (the owner's decisions of 6 Dec 2026, "Build it now" and "Sharing parts when needed":
+relay-mast-sharing.md in the development records). Not yet tested in game (row 1983). No setting is new.
+
+### Added
+
+- **A relay mast can take a second relay radio**: a caravan on its tile presses Fit a second relay radio (10 steel and 3 components
+  for the radio, 10 steel and 2 components for the combiner, and a data modem besides where the mast sends data on). The mast then
+  passes calls on twice the channels, 4 where it had 2. Both radios share its antenna through a combiner, so each sends at half
+  its power and calls through the mast reach a little less far (3 dB, from Sinclair's VHF combiner sheets). The button stays,
+  greyed out, once a mast has two, and the mast's own text says so. It shows nothing new on the mast's picture.
+
+### Changed
+
+- **A data relay at a mast with two radios takes a data modem for each**, and its button names the price.
+- **Servicing a mast takes one component more for every two things fitted to it** (a data relay, a mailbox, a ground station, sky
+  antennas, a second radio, each dish), where masts wear (the setting for mast wear, off by default), since there is more to see to.
+  A mast with one fitting or none takes what it took before.
+
 ## [0.249.0] - 2026-12-06 - Draft
 
 Radio from a home in orbit, slice 1 (OH1 and OH2 of the owner's round of 6 Dec 2026: radio-from-orbit.md in the development

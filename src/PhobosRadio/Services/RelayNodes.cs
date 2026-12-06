@@ -387,6 +387,20 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         Held.TryAdd(ThingMaker.MakeThing(RelayDefOf.PhobosRadio_DataRelayUnit));
     }
 
+    // Radio 0.250.0 (docs/development/relay-mast-sharing.md): a second relay radio beside the first, through a combiner (SecondRelayRadios). With a data relay
+    // fitted, both radios carry data, as the second's price takes a modem too.
+    bool secondRadio;
+    public bool SecondRadio => secondRadio;
+    public void FitSecondRadio() => secondRadio = true;
+    /// <summary>How many relay radios it has.</summary>
+    public int RadioCount => secondRadio ? 2 : 1;
+    /// <summary>The channels it relays on: the rules' for each radio.</summary>
+    public int Channels => RadioRulesDef.Current.repeaterChannels * RadioCount;
+
+    /// <summary>How many things are fitted to it, each a little more to see to at a service (Radio 0.250.0).</summary>
+    protected int Fittings => (CarriesData ? 1 : 0) + (mailbox ? 1 : 0) + (groundRadio ? 1 : 0) + (sky is { Count: > 0 } ? 1 : 0) + (secondRadio ? 1 : 0)
+        + (dishes?.Count ?? 0);
+
     ThingOwner<Thing>? held;
     /// <summary>The packed microwave dishes fitted to it (Radio 0.151.0; docs/development/radio-data-links.md, DL23).</summary>
     ThingOwner<Thing>? dishes;
@@ -429,8 +443,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     public virtual bool Works => !RelayMastLosses.On || RelayMastRule.Works(condition);
 
     // What a place of the mast's kind does its own way (Radio 0.200.0: the over-the-horizon radar's two sites).
-    /// <summary>How many components a service takes.</summary>
-    public virtual int ServiceNeeds => ServiceComponents;
+    /// <summary>How many components a service takes: one, and one more for each two things fitted (Radio 0.250.0; the owner's "Sharing parts when needed").</summary>
+    public virtual int ServiceNeeds => ServiceComponents + Fittings / System.Math.Max(1, RadioRulesDef.Current.serviceFittingsPerComponent);
     /// <summary>Whether somebody there keeps it mended, so that it does not wear.</summary>
     protected virtual bool Kept => false;
     /// <summary>Whether raiders would find anything there to take or knock down, with nobody in their way.</summary>
@@ -537,6 +551,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         foreach (Gizmo gizmo in base.GetCaravanGizmos(caravan)) yield return gizmo;
         foreach (Gizmo gizmo in UI.BackboneButtons.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in DataRelays.ForCaravan(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in SecondRelayRadios.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in GroundStations.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in Mailboxes.ForCaravan(caravan, this)) yield return gizmo;
         if (!RelayMastLosses.On || caravan.Faction != Faction.OfPlayer) yield break;
@@ -558,7 +573,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
 
     /// <summary>The mast as a relay, while it stands and works, or null: what the relay search and the world map's pictures both read.</summary>
     public RelayNode? Node() => !Destroyed && Works && Radio is { } radio
-        ? new RelayNode(RadioEndpoint.BuiltIn(radio.parent, IntVec3.Zero, radio), Tile, LabelCap, this, Repeater: true, SiteMetres: RelayNode.SiteOf(Tile))
+        ? new RelayNode(RadioEndpoint.BuiltIn(radio.parent, IntVec3.Zero, radio, secondRadio ? RadioRulesDef.Current.combinerLossDb : 0f), Tile, LabelCap, this,
+            Repeater: true, SiteMetres: RelayNode.SiteOf(Tile), Channels: secondRadio ? Channels : 0)
         : null;
 
     public static WorldObject_PhobosRelayMast Make(PlanetTile tile)
@@ -601,11 +617,12 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         string text = base.GetInspectString();
         string line = WhatItIs;
         line += "\n" + DataRelays.Line(this);
+        if (SecondRelayRadios.Line(this) is { } second) line += "\n" + second;
         if (GroundStations.InspectLine(this) is { } ground) line += "\n" + ground;
         if (Mailboxes.Line(this) is { } post) line += "\n" + post;
         if (RelayMastLosses.On)
             line += "\n" + (Works ? "PhobosRadio_RelayCondition" : "PhobosRadio_RelayConditionWornOut").Translate(condition.ToStringPercent().Named("CONDITION")).Resolve();
-        if (RelayNodes.UseLine(this, RadioRulesDef.Current.repeaterChannels) is { } use) line += "\n" + use;
+        if (RelayNodes.UseLine(this, Channels) is { } use) line += "\n" + use;
         if (UI.BackboneText.Lines(this) is { } beams) line += "\n" + beams;
         return text.NullOrEmpty() ? line : text + "\n" + line;
     }
@@ -628,6 +645,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         Scribe_Deep.Look(ref sky, "PhobosRadio_RelaySky", this);
         Scribe_Values.Look(ref groundRadio, "PhobosRadio_GroundRadio");
         Scribe_Values.Look(ref mailbox, "PhobosRadio_Mailbox");
+        Scribe_Values.Look(ref secondRadio, "PhobosRadio_RelaySecondRadio");
     }
 }
 

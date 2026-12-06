@@ -316,6 +316,18 @@ public sealed class RadioEndpoint
             GainByBand = BuiltInGains(radio.Props),
         };
 
+    /// <summary>
+    /// The same, its transmitter feeding the antenna through a loss (Radio 0.250.0: a relay mast's combiner, <see cref="RadioRulesDef.combinerLossDb"/>);
+    /// what it hears is as before, as a combined site's receivers have their own way in.
+    /// </summary>
+    public static RadioEndpoint BuiltIn(Thing thing, IntVec3 cell, CompRadio radio, float transmitLossDb) =>
+        transmitLossDb <= 0f ? BuiltIn(thing, cell, radio)
+        : new(thing, cell, radio, radio.Props.bands, radio.Props.antennaHeightMetres, radio.Props.antennaGainDbi, NoFeedline, "PhobosRadio_AntennaBuiltIn".Translate())
+        {
+            GainByBand = BuiltInGains(radio.Props),
+            TransmitPowerWatts = radio.Props.transmitPowerWatts * UnityEngine.Mathf.Pow(10f, -transmitLossDb / 10f),
+        };
+
     /// <summary>The built-in antenna's own figures by band (Radio 0.113.0, whips per band); null when it has none, so nothing is allocated.</summary>
     public static Dictionary<BandDef, float>? BuiltInGains(CompProperties_Radio props)
     {

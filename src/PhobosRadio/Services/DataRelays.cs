@@ -28,6 +28,18 @@ public static class DataRelays
 {
     static PhobosBuildingUpgradeDef Kit => RelayDefOf.PhobosRadio_UpgradeDataModem;
 
+    /// <summary>A station's data modem's price, which one radio's data relay takes.</summary>
+    public static IEnumerable<(ThingDef what, int count)> KitCost => Kit.Cost;
+
+    /// <summary>What fitting one at this site takes: a modem for each relay radio it has (Radio 0.250.0: two at a mast with a second radio).</summary>
+    static List<(ThingDef what, int count)> CostAt(IDataRelaySite site)
+    {
+        int radios = site is WorldObject_PhobosRelayMast mast ? mast.RadioCount : 1;
+        return Kit.Cost.Select(line => (line.what, line.count * radios)).ToList();
+    }
+
+    static string CostTextAt(IDataRelaySite site) => CostAt(site).Select(static line => new ThingDefCountClass(line.what, line.count).Summary).ToCommaList(useAnd: true);
+
     static IEnumerable<Thing> Carried(Caravan caravan, ThingDef what) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == what);
 
     /// <summary>Why a caravan cannot fit one now, or null.</summary>
@@ -35,8 +47,8 @@ public static class DataRelays
     {
         if (site.CarriesData) return "PhobosRadio_DataRelayFittedAlready".Translate().Resolve();
         if (!Kit.Researched) return "PhobosRadio_DataRelayResearch".Translate(Kit.researchPrerequisite!.LabelCap.Named("RESEARCH")).Resolve();
-        return Kit.Cost.Any(line => Stacks.Count(Carried(caravan, line.what)) < line.count)
-            ? "PhobosRadio_DataRelayShort".Translate(Kit.CostText.Named("COST")).Resolve() : null;
+        return CostAt(site).Any(line => Stacks.Count(Carried(caravan, line.what)) < line.count)
+            ? "PhobosRadio_DataRelayShort".Translate(CostTextAt(site).Named("COST")).Resolve() : null;
     }
 
     public static void Fit(Caravan caravan, IDataRelaySite site)
@@ -46,7 +58,7 @@ public static class DataRelays
             Messages.Message(why, caravan, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        foreach ((ThingDef what, int count) in Kit.Cost) Stacks.Spend(Carried(caravan, what), count);
+        foreach ((ThingDef what, int count) in CostAt(site)) Stacks.Spend(Carried(caravan, what), count);
         site.FitDataRelay();
         DataWays.Forget();
         var place = (WorldObject)site;
@@ -65,7 +77,7 @@ public static class DataRelays
         var fit = new Command_Action
         {
             defaultLabel = "PhobosRadio_DataRelayFit".Translate(),
-            defaultDesc = "PhobosRadio_DataRelayFitDesc".Translate(((WorldObject)site).LabelCap.Named("PLACE"), Kit.CostText.Named("COST")),
+            defaultDesc = "PhobosRadio_DataRelayFitDesc".Translate(((WorldObject)site).LabelCap.Named("PLACE"), CostTextAt(site).Named("COST")),
             icon = UI.RadioTextures.FitDataRelay,
             action = () => Fit(caravan, site),
         };

@@ -33,6 +33,12 @@
   <PhobosRadio_DataRelayFitDesc>Fit a data modem to the radio at {PLACE}, so that it sends data on as well as speech: pictures, books, lessons and radar pictures. It takes each piece in and sends it on afresh, so a way through relays runs at its slowest hop.\n\nBoth ends need a data modem too. It takes {COST} from what the caravan carries, and stays here.</PhobosRadio_DataRelayFitDesc>
   <PhobosRadio_DataRelayFittedAlready>It has a data relay already, so it sends data on as well as speech.</PhobosRadio_DataRelayFittedAlready>
   <PhobosRadio_DataRelayResearch>Needs research: {RESEARCH}.</PhobosRadio_DataRelayResearch>
+  <PhobosRadio_SecondRadioFit>Fit a second relay radio</PhobosRadio_SecondRadioFit>
+  <PhobosRadio_SecondRadioFitDesc>Fit a second relay radio to {PLACE}, beside the one it has. Both share its antenna through a combiner, so it passes twice as many calls at once ({CHANNELS} channels); but each radio sends at half its power through the combiner, so calls through the mast reach a little less far.\n\nIt takes from what the caravan carries: the radio, {RADIO}; the combiner, {COMBINER}{MODEM}. It stays here.</PhobosRadio_SecondRadioFitDesc>
+  <PhobosRadio_SecondRadioModem>; and a data modem for the new radio, as the mast sends data on, {MODEM}</PhobosRadio_SecondRadioModem>
+  <PhobosRadio_SecondRadioFittedAlready>It has two relay radios already.</PhobosRadio_SecondRadioFittedAlready>
+  <PhobosRadio_SecondRadioFitted>{PLACE} has a second relay radio: it passes calls on {CHANNELS} channels now.</PhobosRadio_SecondRadioFitted>
+  <PhobosRadio_SecondRadioLine>Two relay radios share its antenna through a combiner: {CHANNELS} channels, each sending at half its power.</PhobosRadio_SecondRadioLine>
   <PhobosRadio_DataRelayShort>The caravan needs to carry {COST}.</PhobosRadio_DataRelayShort>
   <PhobosRadio_DataRelayFitted>{PLACE} now sends data on.</PhobosRadio_DataRelayFitted>
   <PhobosRadio_DataRelayLine>Sends on speech and data.</PhobosRadio_DataRelayLine>
