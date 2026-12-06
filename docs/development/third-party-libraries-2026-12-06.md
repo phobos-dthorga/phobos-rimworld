@@ -1,0 +1,128 @@
+# Third-party libraries worth taking on (6 Dec 2026)
+
+**Status (6 Dec 2026):** chosen by the owner's cards; nothing is built yet. Each library's licence file is read, and its install
+asked of the owner, before it is used.
+
+The owner asked: **"Are there any third-party libraries we can take advantage of (with appropriate licensing and such) for either our
+mods or even Companion?"** [O] This record keeps the answer, the four cards put and the owner's choices, so a later change of mind
+starts from the same list.
+
+Markers: [O] the owner's words or choice; [A] the agent's default, for the owner to revise.
+
+## Before you start
+
+- **Our mods ship only our own assemblies** [A]. Two mods carrying the same third-party DLL at different versions leave the game
+  loading one of them, and the other mod breaks. So a library for the mods runs on the owner's PC and **only what it makes ships**:
+  tables, pictures or values, as VOACAP's HF tables and NTIA's LFMF ground wave already do (`radio-hf.md`). Nothing here costs
+  anything in game beyond reading what it made.
+- **Already in use, so not new:** VOACAP (voacapl in WSL), NTIA's LFMF, ITURHFProp (already a cross-check option in `radio-hf.md`),
+  Pillow and numpy (the kit's screen checks, `png.py`), ffmpeg (all audio), and in the Companion ECharts, three.js and Shiki. The
+  Companion's and the kit's `THIRD_PARTY_NOTICES.md` list everything carried today.
+- **Every install is the owner's** (the shared rules): each Python library below is a `pip install` the owner runs, and each NTIA
+  model is built in WSL at the owner's word, as LFMF was on 28 Nov 2026.
+- **A new library goes into its repository's `THIRD_PARTY_NOTICES.md`** in the commit that first uses it.
+
+## Looked at and set aside
+
+| Candidate | Why not |
+| --- | --- |
+| Prepatcher (Zetrith) | Does not work on RimWorld 1.7 (`rimworld-1.7-readiness.md`: keep it off) |
+| dssim | AGPL-3.0 |
+| fldigi | GPL; ft8_lib and pySSTV do what we need under MIT |
+| SGP4 satellite tracking | Needs real orbital elements; our planet is invented and `OrbitRule` already covers what the game needs |
+| FastNoiseLite, ZString | The game has its own noise code (`Verse.Noise`); a speed library inside a mod brings back the shipped-DLL clash |
+| Tantivy (search) | The SQLite we already bundle has full-text search (FTS5) |
+| speedscope | ECharts, already carried, can draw a flame graph |
+
+## The owner's cards (6 Dec 2026)
+
+### 1. Radio models from NTIA
+
+Asked: which NTIA models to take on, each run on the owner's PC in WSL, with only our tables shipped.
+
+| | Option | What it meant |
+| --- | --- | --- |
+| **Chosen** [O] | **P.528 now, ITM later** (the agent's lean) | P.528 serves the most work underway (radar, aircraft, air defence). ITM waits until the terrain rule gets its turn. Each licence file is read before use |
+| | Both now | P.528's tables and an ITM check of `TerrainRule` in the same round |
+| | P.528 only | ITM off the list |
+| | Neither for now | Keep the radio's current rules |
+
+- **[NTIA P.528](https://github.com/NTIA/p528)**: the US reference implementation of ITU-R P.528-5, air-to-ground path loss from
+  125 MHz to 15.5 GHz, adopted by the ITU-R as its reference software ([ITS, 2019](https://its.ntia.gov/about/news-articles/2019/its-open-sources-p528-reference-software-implementation/)).
+  For aircraft radios, radar on aircraft, air defence and radar on the move (`radar-on-the-move.md`,
+  `radar-and-air-defence.md`), as tables made the way VOACAP's are.
+- **[NTIA ITM](https://github.com/NTIA/itm)** (Longley-Rice, later): the yardstick for `TerrainRule`'s single knife-edge, a labelled
+  simplification. A check of our figures, not a replacement for the rule [A], because the radio's first concern is performance.
+- **Licence:** LFMF's `LICENSE.md` (read 28 Nov 2026) says works of NTIA employees are not under copyright in the US. P.528 and ITM
+  come from the same NTIA group, but **their own `LICENSE.md` files are not read yet**: read each before use. A third-party index
+  lists both as "other".
+
+### 2. Real radio modes: SSTV and FT8
+
+Asked: what to make with pySSTV (SSTV, MIT) and ft8_lib (FT8, MIT), which produce the exact signal a real station sends, not an
+imitation of a sound.
+
+| | Option | What it meant |
+| --- | --- | --- |
+| **Chosen** [O] | **Waterfall pictures only** (the agent's lean), with the owner's word: "though we'll have to be careful of the performance" | True FT8 and SSTV waterfall pictures for the radio's screens, from real signals. Visual, so it works whatever the volume |
+| | Pictures and sounds | The waterfalls, plus real SSTV audio of in-game pictures and FT8 sounds on the air |
+| | Sounds only | Real SSTV and FT8 audio, no new pictures |
+| | Neither | Leave the modes as they are |
+
+- **[pySSTV](https://pypi.org/project/pySSTV/)** (dnet, MIT; needs Pillow): Martin, Scottie, Robot36 and other modes, from any picture.
+- **[ft8_lib](https://github.com/kgoba/ft8_lib/)** (kgoba, MIT per two secondary sources; **its `LICENSE` file not read yet**). It
+  bundles part of KISS FFT, under BSD-3-Clause.
+- **Where they fit:** the radio already has a Waterfall tab, drawn from `SignalShape` (`src/PhobosRadio/Physics/SignalShape.cs`,
+  Radio 0.145.0; `radio-visuals.md`), always on a software radio's terminal and off by default on the desk (the owner, 24 Nov 2026).
+  The real signals would give that tab true shapes for FT8 and SSTV.
+- **Performance, as the owner asked** [A]: the signals are made and turned into spectra on the owner's PC (ffmpeg's spectrum
+  picture, or the kit's own reader), and what ships is a **small precomputed shape per mode**, a few kilobytes, read once when the
+  game loads. Nothing is synthesised, decoded or transformed in game, and the tab draws only while it is open, as now. Measure with
+  `python scripts/perf.py` before and after (ask the owner first, as for every recording).
+- Sounds synthesised in Python were rejected in Phobos Ostranauts (`sound-generation.md`). This is different: these are the real
+  modes' signals, and only their pictures are used.
+
+### 3. The Companion
+
+Asked: which to add. Several could be chosen.
+
+| | Option | What it meant |
+| --- | --- | --- |
+| **Chosen** [O] | **Mermaid diagrams** | Draw ` ```mermaid ` blocks wherever the Companion shows docs, loaded only when a page has one (the library is large). The shared rules make diagrams Mermaid; the Companion's own docs hold six (`architecture.md`, `art-and-sound.md`, `code-reading.md`), and nothing in the Companion drew them on 6 Dec 2026 |
+| **Chosen** [O] | **SSIM for screen checks** | [scikit-image](https://scikit-image.org/) (BSD-3-Clause) beside the pixel count in the kit's `game_screens.py`: SSIM compares shapes and edges, so it ignores one-pixel shifts and smoothing but catches a real change in layout. Optional, as Pillow and numpy are in `png.py`; the owner installs it |
+| **Chosen** [O] | **Flame graphs (ECharts)** | A flame graph on the Performance page, drawn with the ECharts already carried; no new library |
+| **Chosen** [O] | **Full-text search (FTS5)** | Search across logs, Defs and docs with the full-text search built into the SQLite already bundled (rusqlite with SQLite built in); no new library |
+
+**What a next game needs:** all four are game-free, so nothing more.
+
+### 4. Chemistry
+
+Asked: should real property data from Python libraries back the chemistry build and the gas model, each value labelled with its
+source.
+
+| | Option | What it meant |
+| --- | --- | --- |
+| **Chosen** [O] | **thermo / chemicals** (Caleb Bell; the agent's lean) | Real boiling points, vapour pressures and heats of reaction for recipes and gases; the owner installs them; licences read first |
+| | Those plus Cantera | Also equilibrium and combustion figures (Cantera, BSD-3-Clause), for fires, burners and reactions |
+| | Not now | Keep the current authored values |
+
+- **Licence:** MIT as the agent recalls it, **not read yet**: read each package's licence before use.
+- **How values travel** [A]: a kit or repository script looks a value up and writes it, with its source and the library's version, into
+  the record or the Def's comment; the game never loads the library. Values stay labelled as data from a published correlation, and
+  any gameplay rounding is labelled as such (`chemistry.md`, `fire-smoke-and-bad-air.md`).
+
+## The order
+
+| Step | What | Waits on |
+| --- | --- | --- |
+| 1 | Read the licence files: P.528, ft8_lib, scikit-image, thermo, chemicals | Nothing |
+| 2 | The owner installs scikit-image, thermo and chemicals (`pip install`), and gives the word to build P.528 in WSL | The owner |
+| 3 | SSIM in the kit's screen checks (phobos-modkit) | Step 2 |
+| 4 | P.528 tables for aircraft and radar | Step 2 |
+| 5 | Mermaid, flame graphs and FTS5 search in the Companion | Nothing |
+| 6 | FT8 and SSTV shapes for the Waterfall tab, measured before and after | Steps 1 and 2 (Pillow is there already) |
+| 7 | Chemistry values from thermo and chemicals | Step 2 |
+
+Sources: [NTIA/p528](https://github.com/NTIA/p528); [NTIA/itm](https://github.com/NTIA/itm); [NTIA/LFMF](https://github.com/NTIA/LFMF);
+[ITS: ITM](https://its.ntia.gov/software/itm); [kgoba/ft8_lib](https://github.com/kgoba/ft8_lib/); [pySSTV on PyPI](https://pypi.org/project/pySSTV/);
+[dnet/pySSTV](https://github.com/dnet/pySSTV). Read 6 Dec 2026.
