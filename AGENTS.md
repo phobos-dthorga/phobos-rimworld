@@ -102,6 +102,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Which mods patch a method | `python scripts/query-patches.py` |
 | What each vehicle's systems and parts are bound to, what looks wrong, and what falls below the vehicle standard | `python scripts/vehicle-bindings.py` |
 | Whether a fitting, tune or upgrade node promises something nothing reads | `python -m phobos_modkit effects list --root ../../..` (from `external/phobos-modkit/python`; the gate's "declared effects") |
+| How deeply each fitting, tune and upgrade node is modelled, and which are not judged yet | `python -m phobos_modkit effects depth --root ../../..` (same folder; the table is `config/fitting-depth.json`) |
 | Time, a frozen game, memory, what is inside the running game | `python scripts/perf.py` (ask first) |
 | Which code and mods lead to a slow method; who waits on a lock; our mods' cost across recordings | `python scripts/perf.py callers`, its report's lock waits, `trend` |
 | Where our own code could cost less, with its file and line | `python scripts/perf.py savings` |

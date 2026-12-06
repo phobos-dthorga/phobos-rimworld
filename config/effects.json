@@ -3,6 +3,7 @@
   "data": ["mods/**/*.xml"],
   "skip": ["mods/**/Languages/**/*.xml"],
   "code": ["src/**/*.cs"],
+  "depth": "config/fitting-depth.json",
   "kinds": [
     {
       "element": "Phobos.VehicleSystems.PhobosVehicleFittingDef",
@@ -36,6 +37,7 @@
     },
     {
       "element": "Vehicles.UpgradeTreeDef",
+      "subjects": "nodes/li/key",
       "id": "defName",
       "label": "upgrade node",
       "effects": [

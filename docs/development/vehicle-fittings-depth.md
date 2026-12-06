@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 to FDP14 are not built yet; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 to FDP14 are not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -22,8 +22,10 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
   asks only the first question.
 - **Countermeasures have a record of their own**: [aircraft countermeasures](aircraft-countermeasures.md). **The radar kit has one
   too**: [radar on the move](radar-on-the-move.md).
-- **No list of fittings is generated or checked in**: this inventory was read from the Defs and code. A generated one is proposed below
-  (FDP5).
+- **The list is a tool now** (FDP5, slice 25): `config/fitting-depth.json` holds this inventory's judgements, one per fitting, tune and
+  upgrade node, and `python -m phobos_modkit effects depth --root ../../..` (from `external/phobos-modkit/python`) lists every one the
+  Defs hold beside its depth, with what is new and not judged yet and what was judged but is gone. The inventory below was read by hand
+  from the Defs and code.
 
 How deep: **full**, its own model with state; **partial**, some model; **flat**, a factor, an offset or a flag; **nothing**, no effect
 beyond its power draw.
@@ -154,7 +156,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP2 | **The radar kit and the terrain-following radar made real** | `RadarRule` (moved to the Framework, GAT6) | [Radar on the move](radar-on-the-move.md) (RMV1, RMV2) |
 | FDP3 | **The warning receiver by the sum** | The radar's one-way half | RD16 in [radar and air defence](radar-and-air-defence.md). **Built**, Framework 0.485.0, row 1962 |
 | FDP4 | **The HF tuner by its standing-wave loss** | `TunerRule` | `radio-vehicle-hf.md` already plans it. **Built**, Radio 0.242.0, row 1963 |
-| FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | — |
+| FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | **Built** as phobos-modkit 1.196.0's `effects depth`, not in vehicle-bindings: see "FDP5 as built" |
 | FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | — |
 | FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | — |
 | FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | — |
@@ -225,3 +227,21 @@ Radio Framework 0.242.0; test row 1963. Not yet tested in game.
 - **Owed**: the vehicle's Fittings tab could show the SWR band by band, as the home station's SWR meter does; not built.
   **perf recording owed, before and after**: by reasoning, a few more sums per band where an end is built, which is already only asked
   at most once a tenth of a game hour a convoy.
+
+## FDP5 as built (slice 25, 6 Dec 2026)
+
+phobos-modkit 1.196.0; a tool, so no mod version and no test row.
+
+- **Where**: `effects depth`, beside the kit's declared-effects check, not in `vehicle-bindings.py` as the row first said [A changed by
+  the agent]: the shared rules put a tool game-free in the kit, and the effects table already finds every fitting, tune and upgrade
+  node from the Defs alone, with no game run. `vehicle-bindings.py` reads a report the game writes, so a depth column there would
+  need a game start.
+- **The table**: `config/effects.json` names `config/fitting-depth.json` under `depth`, and the upgrade trees' kind gives its nodes as
+  subjects (`Tree/NodeKey`). The depth table holds the levels (full, partial, flat, flag, nothing) and one entry per thing, with a
+  note, the code that reads it and a deeper twin where there is one. It was seeded from this record's inventory, with FDP3 and FDP4's
+  changes and the carried radars of slice 11 written in.
+- **What it showed on 6 Dec 2026**: 253 things (85 fittings, 9 tunes, 159 nodes); 231 judged, 22 not: the Seabed Crawler's 8 nodes
+  (left out with submarines, on purpose) and 14 the inventory never read (the C-27J's defensive aids, fire tank and gun kit; the Osprey's
+  second hook, armour kit, inlet barrier and three guns; the flatbed's high sides; the shower trailer's four). **Not judged yet** is
+  a list for the next audit, not a fault.
+- **Never fails the gate**: a depth is a person's judgement; the report keeps the list whole.

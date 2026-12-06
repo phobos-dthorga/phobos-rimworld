@@ -1,0 +1,992 @@
+{
+  "description": "How deeply each vehicle fitting, tune and upgrade node of ours is modelled (FDP5, slice 25 of the 6 Dec 2026 round; the judgements of docs/development/vehicle-fittings-depth.md's inventory, read 6 Dec 2026, updated by the slices since). Run: python -m phobos_modkit effects depth --root ../../.. from external/phobos-modkit/python. A new fitting shows as not judged until somebody reads its code and writes it here.",
+  "levels": [
+    {
+      "name": "full",
+      "means": "its own model, with state"
+    },
+    {
+      "name": "partial",
+      "means": "some model"
+    },
+    {
+      "name": "flat",
+      "means": "a factor, an offset, or a flat input to a full model"
+    },
+    {
+      "name": "flag",
+      "means": "on or off"
+    },
+    {
+      "name": "nothing",
+      "means": "no effect beyond its power draw or weight"
+    }
+  ],
+  "entries": {
+    "PhobosFitting_AllTerrainTyres": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_Autopilot": {
+      "depth": "flat",
+      "note": "speed and fuel factors",
+      "code": "src/PhobosFramework.Vehicles/Flight/Rounds.cs"
+    },
+    "PhobosFitting_AuxFuelTank": {
+      "depth": "flat",
+      "note": "fuelCapacityFactor; extra fuel weighs as a share of the base tank (FDP13)"
+    },
+    "PhobosFitting_AviationRadio": {
+      "depth": "full",
+      "note": "the radio's link budget",
+      "code": "src/PhobosRadio.Vehicles/"
+    },
+    "PhobosFitting_Awning": {
+      "depth": "full",
+      "note": "camp kits",
+      "code": "src/PhobosFramework.Vehicles/Camp/CompPhobosCamp.cs"
+    },
+    "PhobosFitting_AwningRoom": {
+      "depth": "full",
+      "note": "camp kits",
+      "code": "src/PhobosFramework.Vehicles/Camp/CompPhobosCamp.cs"
+    },
+    "PhobosFitting_BatteryWarmer": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_BlockHeater": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_CabBunk": {
+      "depth": "full",
+      "note": "camp kits",
+      "code": "src/PhobosFramework.Vehicles/Camp/CompPhobosCamp.cs"
+    },
+    "PhobosFitting_CabBunkAccelerated": {
+      "depth": "flat",
+      "note": "the game's sleep accelerator's own figures",
+      "code": "src/PhobosFramework.Vehicles/Camp/CrewMachines.cs"
+    },
+    "PhobosFitting_CabInsulation": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_CabStereo": {
+      "depth": "partial",
+      "code": "src/PhobosFramework.Vehicles/LifeAboard/LifeAboard.cs"
+    },
+    "PhobosFitting_CabinOxygen": {
+      "depth": "partial",
+      "note": "lets the aircraft cruise high",
+      "code": "src/PhobosFramework.Vehicles/Service/CruiseHeight.cs",
+      "twin": "D'thorga Medical's oxygen supply (FDP7)"
+    },
+    "PhobosFitting_CampFridge": {
+      "depth": "partial",
+      "code": "src/PhobosFramework.Vehicles/Service/CampAccessories.cs",
+      "twin": "the cold box"
+    },
+    "PhobosFitting_CargoHook": {
+      "depth": "full"
+    },
+    "PhobosFitting_CrewWaterTank": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles.Hygiene/CompPhobosCrewWater.cs"
+    },
+    "PhobosFitting_DeckTent": {
+      "depth": "full",
+      "note": "camp kits",
+      "code": "src/PhobosFramework.Vehicles/Camp/CompPhobosCamp.cs"
+    },
+    "PhobosFitting_DeckTentRoomy": {
+      "depth": "full",
+      "note": "camp kits",
+      "code": "src/PhobosFramework.Vehicles/Camp/CompPhobosCamp.cs"
+    },
+    "PhobosFitting_DeepCycleBattery": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_DualBandRadio": {
+      "depth": "full",
+      "note": "the radio's link budget",
+      "code": "src/PhobosRadio.Vehicles/"
+    },
+    "PhobosFitting_EcmPod": {
+      "depth": "flat",
+      "note": "misses for unmanned turrets, hit and lock factors",
+      "code": "src/PhobosFramework.Vehicles/Service/EcmPod.cs",
+      "twin": "the burn-through sum of the colony's jammers"
+    },
+    "PhobosFitting_ExhaustBrake": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_Extinguisher": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "PhobosFitting_FastRope": {
+      "depth": "full"
+    },
+    "PhobosFitting_FerryTank": {
+      "depth": "flat",
+      "note": "fuelCapacityFactor; extra fuel weighs as a share of the base tank (FDP13)"
+    },
+    "PhobosFitting_FoldOutCamper": {
+      "depth": "full",
+      "note": "camp kits",
+      "code": "src/PhobosFramework.Vehicles/Camp/CompPhobosCamp.cs"
+    },
+    "PhobosFitting_FoldOutCamperRoomy": {
+      "depth": "full",
+      "note": "camp kits",
+      "code": "src/PhobosFramework.Vehicles/Camp/CompPhobosCamp.cs"
+    },
+    "PhobosFitting_FrogfootDispensers": {
+      "depth": "partial",
+      "note": "the dispensers' magazine has state; the lure is LureRule's chance (slice 12)",
+      "code": "src/PhobosFramework.Vehicles/Systems/CompPhobosDispensers.cs"
+    },
+    "PhobosFitting_FrogfootR195": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_FuelHeater": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_Galley": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/SetOut/CaravanCooking.cs"
+    },
+    "PhobosFitting_GearReductionStarter": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_HarrierPegasus1161": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_HeavyAirFilter": {
+      "depth": "flat",
+      "note": "airFilterPerHour x0.4"
+    },
+    "PhobosFitting_HeavyAlternator": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_HeavyBrakes": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_HeavySprings": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_HfCompactSet": {
+      "depth": "full",
+      "note": "the link budget; its tuner matches to 10:1 (FDP4)",
+      "code": "src/PhobosRadio.Vehicles/VehicleHf.cs"
+    },
+    "PhobosFitting_HfHaltWire": {
+      "depth": "full",
+      "note": "gain and SWR band by band (FDP4)",
+      "code": "src/PhobosRadio.Vehicles/VehicleHf.cs"
+    },
+    "PhobosFitting_HfMobileSet": {
+      "depth": "full",
+      "note": "the link budget; its tuner matches to 10:1 (FDP4)",
+      "code": "src/PhobosRadio.Vehicles/VehicleHf.cs"
+    },
+    "PhobosFitting_HfRackSet": {
+      "depth": "full",
+      "note": "the link budget",
+      "code": "src/PhobosRadio.Vehicles/VehicleHf.cs"
+    },
+    "PhobosFitting_HfTunedWhip": {
+      "depth": "full",
+      "note": "tunes itself; TunerRule (FDP4)",
+      "code": "src/PhobosRadio.Vehicles/VehicleHf.cs"
+    },
+    "PhobosFitting_HfWhip": {
+      "depth": "full",
+      "note": "gain and SWR band by band, through TunerRule (FDP4, slice 24)",
+      "code": "src/PhobosRadio.Vehicles/VehicleHf.cs",
+      "twin": "the home station's tuner"
+    },
+    "PhobosFitting_HfWireAerial": {
+      "depth": "full",
+      "note": "gain and SWR band by band (FDP4)",
+      "code": "src/PhobosRadio.Vehicles/VehicleHf.cs"
+    },
+    "PhobosFitting_HouseBattery": {
+      "depth": "full",
+      "note": "deeper than the game's own battery"
+    },
+    "PhobosFitting_HouseBatteryLithium": {
+      "depth": "full",
+      "note": "deeper than the game's own battery"
+    },
+    "PhobosFitting_LandingLights": {
+      "depth": "flat",
+      "note": "read by rough landings",
+      "code": "src/PhobosFramework.Vehicles/Service/RoughLandings.cs"
+    },
+    "PhobosFitting_LitterKit": {
+      "depth": "partial",
+      "note": "holds and tends patients",
+      "code": "src/PhobosFramework.Vehicles/Litter/CompPhobosLitter.cs",
+      "twin": "Medical's bedside machines"
+    },
+    "PhobosFitting_LitterKitMonitored": {
+      "depth": "flat",
+      "note": "the game's vitals monitor's own figures",
+      "code": "src/PhobosFramework.Vehicles/Camp/CrewMachines.cs"
+    },
+    "PhobosFitting_MarineRadio": {
+      "depth": "full",
+      "note": "the radio's link budget",
+      "code": "src/PhobosRadio.Vehicles/"
+    },
+    "PhobosFitting_MechControlLink": {
+      "depth": "full"
+    },
+    "PhobosFitting_MorseKey": {
+      "depth": "full",
+      "note": "the radio's link budget",
+      "code": "src/PhobosRadio.Vehicles/"
+    },
+    "PhobosFitting_NavigationSet": {
+      "depth": "flat",
+      "note": "speed and fuel factors in the weather",
+      "code": "src/PhobosFramework.Vehicles/Service/RoughLandings.cs"
+    },
+    "PhobosFitting_NightSight": {
+      "depth": "flat",
+      "note": "an aim factor",
+      "code": "src/PhobosFramework.Vehicles/Service/TurretPace.cs"
+    },
+    "PhobosFitting_OilCooler": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_OptionallyPilotedKit": {
+      "depth": "full"
+    },
+    "PhobosFitting_PowerOutlet": {
+      "depth": "full"
+    },
+    "PhobosFitting_ProwlerIcapII": {
+      "depth": "flat",
+      "note": "radius factors only; its grant is read by nothing (accepted in config/effects.json)"
+    },
+    "PhobosFitting_ProwlerIcapIII": {
+      "depth": "flat",
+      "note": "radius factors only; its grant is read by nothing (accepted in config/effects.json)"
+    },
+    "PhobosFitting_Radar": {
+      "depth": "full",
+      "note": "the two-way radar sum, its own scope and standby switch (RMV, slice 11 of the 6 Dec 2026 round); still gives back half the aim lost to weather and dark",
+      "code": "src/PhobosFramework.Vehicles/Service/CarriedRadars.cs",
+      "twin": "the colony radars"
+    },
+    "PhobosFitting_RadioJammerPod": {
+      "depth": "full",
+      "note": "noise in the radio's link budget",
+      "code": "src/PhobosRadio.Vehicles/RadioJammerPods.cs"
+    },
+    "PhobosFitting_ReadingLight": {
+      "depth": "partial",
+      "code": "src/PhobosFramework.Vehicles/LifeAboard/LifeAboard.cs"
+    },
+    "PhobosFitting_RearTent": {
+      "depth": "full",
+      "note": "camp kits",
+      "code": "src/PhobosFramework.Vehicles/Camp/CompPhobosCamp.cs"
+    },
+    "PhobosFitting_RecoveryWinch": {
+      "depth": "full"
+    },
+    "PhobosFitting_RemoteControlKit": {
+      "depth": "full",
+      "note": "drives another vehicle over the radio",
+      "code": "src/PhobosRadio.Vehicles/"
+    },
+    "PhobosFitting_RepeaterKit": {
+      "depth": "full",
+      "note": "the radio's link budget",
+      "code": "src/PhobosRadio.Vehicles/"
+    },
+    "PhobosFitting_RescueHoist": {
+      "depth": "full"
+    },
+    "PhobosFitting_RoadTyres": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_RoofTent": {
+      "depth": "full",
+      "note": "camp kits",
+      "code": "src/PhobosFramework.Vehicles/Camp/CompPhobosCamp.cs"
+    },
+    "PhobosFitting_RouteKit": {
+      "depth": "full"
+    },
+    "PhobosFitting_SatelliteDome": {
+      "depth": "full",
+      "note": "the radio's link budget",
+      "code": "src/PhobosRadio.Vehicles/"
+    },
+    "PhobosFitting_SatelliteFlat": {
+      "depth": "full",
+      "note": "the radio's link budget",
+      "code": "src/PhobosRadio.Vehicles/"
+    },
+    "PhobosFitting_Searchlight": {
+      "depth": "partial",
+      "note": "a fixed pool a few cells ahead, never aimed (FDP9 deepens it)",
+      "code": "src/PhobosFramework.Vehicles/Systems/Searchlight.cs"
+    },
+    "PhobosFitting_SideFly": {
+      "depth": "full",
+      "note": "camp kits",
+      "code": "src/PhobosFramework.Vehicles/Camp/CompPhobosCamp.cs"
+    },
+    "PhobosFitting_SlowScanConsole": {
+      "depth": "full",
+      "note": "the radio's link budget",
+      "code": "src/PhobosRadio.Vehicles/"
+    },
+    "PhobosFitting_Snorkel": {
+      "depth": "flat",
+      "note": "a light vehicle stops in a river without it; no wading depth (FDP12)",
+      "code": "src/PhobosFramework.Vehicles/Schema/Inputs.cs"
+    },
+    "PhobosFitting_SolarPanel": {
+      "depth": "partial",
+      "note": "sky glow times open sky, as deep as the game's solar",
+      "code": "src/PhobosFramework.Vehicles/Schema/Inputs.cs"
+    },
+    "PhobosFitting_SuppressionCrew": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "PhobosFitting_SuppressionEngine": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "PhobosFitting_TransmissionCooler": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_Turbocharger": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_UpratedRadiator": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_WarthogUpratedTF34": {
+      "depth": "flat",
+      "note": "a flat input to a full model (drivetrain, engines, electrics, heat)"
+    },
+    "PhobosFitting_WeatherRadar": {
+      "depth": "full",
+      "note": "the two-way radar sum, and the rain where it is (slice 11)",
+      "code": "src/PhobosFramework.Vehicles/Service/CarriedRadars.cs",
+      "twin": "the colony radars"
+    },
+    "PhobosFitting_WorkLamps": {
+      "depth": "partial",
+      "note": "an 8-cell game light",
+      "code": "src/PhobosFramework.Vehicles/Systems/WorkLamps.cs"
+    },
+    "PhobosTune_BoostHigh": {
+      "depth": "flat",
+      "note": "a flat input to the drivetrain model"
+    },
+    "PhobosTune_BoostLow": {
+      "depth": "flat",
+      "note": "a flat input to the drivetrain model"
+    },
+    "PhobosTune_BoostStandard": {
+      "depth": "flat",
+      "note": "a flat input to the drivetrain model"
+    },
+    "PhobosTune_EngineBalanced": {
+      "depth": "flat",
+      "note": "a flat input to the drivetrain model"
+    },
+    "PhobosTune_EngineEconomy": {
+      "depth": "flat",
+      "note": "a flat input to the drivetrain model"
+    },
+    "PhobosTune_EnginePower": {
+      "depth": "flat",
+      "note": "a flat input to the drivetrain model"
+    },
+    "PhobosTune_GearingLong": {
+      "depth": "flat",
+      "note": "a flat input to the drivetrain model"
+    },
+    "PhobosTune_GearingShort": {
+      "depth": "flat",
+      "note": "a flat input to the drivetrain model"
+    },
+    "PhobosTune_GearingStandard": {
+      "depth": "flat",
+      "note": "a flat input to the drivetrain model"
+    },
+    "Phobos_C27J_UpgradeTree/Stretchers": {
+      "depth": "partial",
+      "note": "holds and tends patients",
+      "code": "src/PhobosFramework.Vehicles/Litter/CompPhobosLitter.cs",
+      "twin": "Medical's bedside machines"
+    },
+    "Phobos_ChaserBin_UpgradeTree/PhobosChaserBinFastAuger": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Combine_UpgradeTree/PhobosCombineFrontCorn": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Combine_UpgradeTree/PhobosCombineFrontStandard": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Combine_UpgradeTree/PhobosCombineFrontWide": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Combine_UpgradeTree/PhobosCombineStrawChopper": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Combine_UpgradeTree/PhobosCombineTankExtension": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Cultivator_UpgradeTree/PhobosCultivatorWings": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_DrillRig_UpgradeTree/DiamondBit": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_DrillRig_UpgradeTree/ElectricPowerPack": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosAmmoLocker": {
+      "depth": "partial",
+      "code": "src/PhobosFramework.Vehicles/Service/AmmoLocker.cs"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosArmouredCab": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosBodyPlates": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosEmpHardening": {
+      "depth": "flat",
+      "code": "src/PhobosFramework.Vehicles/Service/VehicleEmp.cs"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosEngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosGunRing": {
+      "depth": "flag"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosGunShield": {
+      "depth": "flag"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosHeavyCabPlates": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosRamBar": {
+      "depth": "flat"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosRingGun40": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosRingGun50": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosRingGun762": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosRunFlatTyres": {
+      "depth": "flat",
+      "note": "armour only; a flat tyre still drags (FDP11)"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosSmokeDischargers": {
+      "depth": "partial",
+      "note": "the game's smoke launcher; smoke never hides from radar or heat sights (FDP10)",
+      "code": "src/PhobosFramework.Vehicles/Service/SmokeDischargers.cs"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosSuppressionCrew": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "Phobos_DrillRig_UpgradeTree/PhobosSuppressionEngine": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "Phobos_DrillRig_UpgradeTree/RcHammer": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_DrillRig_UpgradeTree/TallMast": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_DrillRig_UpgradeTree/WorkLights": {
+      "depth": "partial",
+      "note": "an 8-cell game light",
+      "code": "src/PhobosFramework.Vehicles/Systems/WorkLamps.cs"
+    },
+    "Phobos_FieldKitchen_UpgradeTree/PhobosBillyBigKettle": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_FieldKitchen_UpgradeTree/PhobosBillyDiningAnnex": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_FieldKitchen_UpgradeTree/PhobosBillyInsulatedTent": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_FieldKitchen_UpgradeTree/PhobosBillySecondRange": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_FuelBowser_UpgradeTree/PhobosBowserLagging": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_FuelBowser_UpgradeTree/PhobosBowserSecondHose": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_FuelBowser_UpgradeTree/PhobosTrailerElectricPump": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/BatteryBuffer": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/BiggerAlternator": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/CableReel": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/GroundJammer": {
+      "depth": "partial",
+      "note": "radios by noise, radar by burn-through",
+      "code": "src/PhobosFramework.Vehicles/Service/JamFields.cs"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/HeatRecovery": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/HeavyFan": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosAmmoLocker": {
+      "depth": "partial",
+      "code": "src/PhobosFramework.Vehicles/Service/AmmoLocker.cs"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosArmouredCab": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosEmpHardening": {
+      "depth": "flat",
+      "code": "src/PhobosFramework.Vehicles/Service/VehicleEmp.cs"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosEngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosExhaustTurboGenerator": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosGunRing": {
+      "depth": "flag"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosGunShield": {
+      "depth": "flag"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosHeavyCabPlates": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosRamBar": {
+      "depth": "flat"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosRemoteWeaponStation": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosRingGun762": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosRunFlatTyres": {
+      "depth": "flat",
+      "note": "armour only; a flat tyre still drags (FDP11)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosServiceLead": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosSmokeDischargers": {
+      "depth": "partial",
+      "note": "the game's smoke launcher; smoke never hides from radar or heat sights (FDP10)",
+      "code": "src/PhobosFramework.Vehicles/Service/SmokeDischargers.cs"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosSuppressionCrew": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "Phobos_GeneratorSet_UpgradeTree/PhobosSuppressionEngine": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "Phobos_Osprey_UpgradeTree/InfraredJammer": {
+      "depth": "flat",
+      "note": "never runs out",
+      "code": "src/PhobosFramework.Vehicles/Service/AirCombat.cs"
+    },
+    "Phobos_Osprey_UpgradeTree/TerrainRadar": {
+      "depth": "nothing",
+      "note": "draws power only; its words promise flying low and blind",
+      "twin": "the radar code"
+    },
+    "Phobos_PasteBowser_UpgradeTree/PhobosBowserLagging": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_PasteBowser_UpgradeTree/PhobosBowserSecondHose": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_PasteBowser_UpgradeTree/PhobosTrailerElectricPump": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Plough_UpgradeTree/PhobosPloughWings": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_SeedDrill_UpgradeTree/PhobosDrillHopperExtension": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_SeedDrill_UpgradeTree/PhobosDrillWings": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/GeophoneArray": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/LongRangeArray": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/PhobosArmouredCab": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/PhobosEmpHardening": {
+      "depth": "flat",
+      "code": "src/PhobosFramework.Vehicles/Service/VehicleEmp.cs"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/PhobosEngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/PhobosHeavyCabPlates": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/PhobosRamBar": {
+      "depth": "flat"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/PhobosRunFlatTyres": {
+      "depth": "flat",
+      "note": "armour only; a flat tyre still drags (FDP11)"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/PhobosSmokeDischargers": {
+      "depth": "partial",
+      "note": "the game's smoke launcher; smoke never hides from radar or heat sights (FDP10)",
+      "code": "src/PhobosFramework.Vehicles/Service/SmokeDischargers.cs"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/PhobosSuppressionCrew": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/PhobosSuppressionEngine": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/PoweredArray": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/RadiometricProbe": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/SurveyBattery": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_SurveyTruck_UpgradeTree/WorkLights": {
+      "depth": "partial",
+      "note": "an 8-cell game light",
+      "code": "src/PhobosFramework.Vehicles/Systems/WorkLamps.cs"
+    },
+    "Phobos_Tanker_UpgradeTree/ElectricPump": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tanker_UpgradeTree/HighVolumeLiquidTank": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tanker_UpgradeTree/HoseReel": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tanker_UpgradeTree/InsulatedLiquidTank": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tanker_UpgradeTree/LiquidTank": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosAmmoLocker": {
+      "depth": "partial",
+      "code": "src/PhobosFramework.Vehicles/Service/AmmoLocker.cs"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosArmouredCab": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosBodyPlates": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosEmpHardening": {
+      "depth": "flat",
+      "code": "src/PhobosFramework.Vehicles/Service/VehicleEmp.cs"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosEngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosGunRing": {
+      "depth": "flag"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosGunShield": {
+      "depth": "flag"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosHeavyCabPlates": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosRamBar": {
+      "depth": "flat"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosRingGun762": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosRunFlatTyres": {
+      "depth": "flat",
+      "note": "armour only; a flat tyre still drags (FDP11)"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosSmokeDischargers": {
+      "depth": "partial",
+      "note": "the game's smoke launcher; smoke never hides from radar or heat sights (FDP10)",
+      "code": "src/PhobosFramework.Vehicles/Service/SmokeDischargers.cs"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosSuppressionCrew": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "Phobos_Tanker_UpgradeTree/PhobosSuppressionEngine": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "Phobos_Tanker_UpgradeTree/ThreeCompartments": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tanker_UpgradeTree/TwoCompartments": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tipper_UpgradeTree/BulkBody": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tipper_UpgradeTree/HighSides": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosArmouredCab": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosBodyPlates": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosEmpHardening": {
+      "depth": "flat",
+      "code": "src/PhobosFramework.Vehicles/Service/VehicleEmp.cs"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosEngineGuards": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosGunRing": {
+      "depth": "flag"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosGunShield": {
+      "depth": "flag"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosHeavyCabPlates": {
+      "depth": "flat",
+      "note": "Vehicle Framework armour, carried weight"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosLoadingGrab": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosRamBar": {
+      "depth": "flat"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosRemoteWeaponStation": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosRingGun40": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosRingGun50": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosRingGun762": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosRunFlatTyres": {
+      "depth": "flat",
+      "note": "armour only; a flat tyre still drags (FDP11)"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosSmokeDischargers": {
+      "depth": "partial",
+      "note": "the game's smoke launcher; smoke never hides from radar or heat sights (FDP10)",
+      "code": "src/PhobosFramework.Vehicles/Service/SmokeDischargers.cs"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosSuppressionCrew": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "Phobos_Tipper_UpgradeTree/PhobosSuppressionEngine": {
+      "depth": "full",
+      "code": "src/PhobosFramework.Vehicles/Service/FireFighting.cs"
+    },
+    "Phobos_Tipper_UpgradeTree/RockBody": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT130RC_UpgradeTree/PhobosTractorDualWheels": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT130RC_UpgradeTree/PhobosTractorFrontWeights": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT130RC_UpgradeTree/PhobosTractorLiquidBallast": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT130_UpgradeTree/PhobosTractorDualWheels": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT130_UpgradeTree/PhobosTractorLiquidBallast": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT400B_UpgradeTree/PhobosTractorLiquidBallast": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT400_UpgradeTree/PhobosTractorFrontWeights": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT400_UpgradeTree/PhobosTractorLiquidBallast": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT60_UpgradeTree/PhobosTractorDualWheels": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT60_UpgradeTree/PhobosTractorFrontWeights": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_TractorT60_UpgradeTree/PhobosTractorLiquidBallast": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_WaterBowser_UpgradeTree/PhobosBowserLagging": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_WaterBowser_UpgradeTree/PhobosBowserReverseOsmosis": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_WaterBowser_UpgradeTree/PhobosBowserSecondHose": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    },
+    "Phobos_WaterBowser_UpgradeTree/PhobosTrailerElectricPump": {
+      "depth": "full",
+      "note": "the work vehicle's own model (the inventory's work-vehicle family)"
+    }
+  }
+}
