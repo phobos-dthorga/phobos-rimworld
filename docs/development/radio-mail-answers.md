@@ -1,6 +1,6 @@
 # Mail that answers back: replies with results, Sent, more kinds, and pictures of ties (7 Dec 2026)
 
-**Status (7 Dec 2026):** research and design only. **Nothing here is built, and nothing is to be built without the owner's word**: the owner asked for "strictly a research and record purview" [O]. The faults in part A are found and their fixes written down, not made (the owner's card: "Record only"). Rows MA1 to MA68.
+**Status (7 Dec 2026):** research and design only. **Nothing here is built, and nothing is to be built without the owner's word**: the owner asked for "strictly a research and record purview" [O]. The faults in part A are found and their fixes written down, not made (the owner's card: "Record only"). Rows MA1 to MA68. **All eight of the owner's cards are answered** (7 Dec 2026), and [the order](#an-order-of-slices) is theirs for its first step: the faults, then results and Sent.
 
 **Where it came from:** the owner, on 7 Dec 2026, with five pictures of Mail and data in play [O]:
 
@@ -40,7 +40,14 @@ Every card as put on 7 Dec 2026, with every option offered. **(R)** marks the on
 | How far may an answer reach, in the design? | **Everything, promises too (R)**: moods and ties between people; standing with towns (goodwill, favours, trust in stages); the towns themselves (savings, a radio mended sooner, defenders recovering); and promises that lift hopes now and let people down if broken, with their own setting. **Everything but promises**: nothing can be broken, so an answer can only help. **People and standing only**: an answer never changes a town itself | **Everything, promises too** |
 | Which pictures of how things relate should the record design? | **Both views, one tab (R)**: a Ties tab with the world map (a line for every tie) and a ring of people (lines across for who writes to whom), with a slider to play the seasons back. **World map only**: the cheapest, since that map exists. **Ring of people only**: a new piece for the UI kit. **Both, with a mock-up first**: a working page to try before any build | **Both views, one tab** |
 
-Four more choices are left open, on the Decisions page (`config/decisions.json`): which part is built first, how much trust with a town may give, whether overheard mail is wanted, and which new kinds come first.
+Four more were put on the Decisions page once the record was written, and answered there the same day [O]:
+
+| Question | Options | The owner's answer |
+| --- | --- | --- |
+| Which part should be built first, when the owner gives the word? | **The faults, then results and Sent (R)**: the small fix first, then every letter shows what came of it as figures, with a Sent folder. **The faults only, for now**. **The reply sheet first**: Answer opens fitting replies at once; results stay as words until the next slice. **The Ties pictures first**: drawn from what exists today, before replies change. **Hold all of it**: nothing is built until what waits to be tested has been played | **The faults, then results and Sent** |
+| How much should trust with a town's voice give (MA14)? | **News, speed, a warning, holding mail (R)**: news sent unasked, quicker answers, word at once of a raid setting out from near them, and the town holds your mail. **News and speed only**: nothing that helps in a fight or in trade. **All of that, and better prices**: as the first, and a small favour in that town's prices at the highest stage; this touches trade balance, which other mods of the owner's also change | **All of that, and better prices**. This goes beyond the agent's lean |
+| Should stations overhear other towns' plain mail (MA29)? | **Yes, switched on (R)**: its own setting that starts on, as the design rules give for a moderate risk. **Yes, switched off at first**: as enemies reading your mail and false letters do now. **Leave it out**: mail stays between sender and receiver | **Yes, switched on** |
+| Which of the new kinds (MA45 to MA57) should come first? | **Between people first (R)**: a game by mail, news of a life, a request for a person, a round letter. **With towns first**: an apprentice, a referral the other way, an exchange of prisoners, the market circular, invitations, work by post. **Machines that write first**. **In the record's order** | **Between people first** |
 
 ## What the pictures showed
 
@@ -149,7 +156,7 @@ Found, with the smallest fix for each. **Not fixed**: the owner's card.
 | MA11 | **What came of it: a result kept as data** | Under every letter and every sent piece, a list: who, what, how much, for how long. "34 people at Amber Anchorage: +6 mood for 3 days." "Ryūmon Protectorate: goodwill 45 to 47." "Barracuda's Stream: HF back 6 days sooner." Each line has its own small mark | **Lets** the player see and measure what they did [O: "Nothing's happening invisibly to them"]. **Noticed by** Sent, the Ties pictures, the season's tally, and other mods | A result is a kind (a Def, so another mod adds its own), an amount, who or where, and when. The `note` stays for words. In the Framework, with no radio in it |
 | MA12 | **Late results** | A promise kept on day 3, a town that mends a week later, a lesson studied all season: the result is added to the letter when it happens, and the letter shows a dot for "something came of this" | **Changes** the inbox from a pile to a record that goes on | MA11. Told by the quiet lamp, never a pop-up |
 | MA13 | **Promises** | A reply may promise: a visit, goods, help, by a day it names. Hopes rise now, at the home or town it is made to. Kept, the tie grows and the mood is larger and longer. Broken, people are let down, and trust falls. Under way shows each promise with its days left | **Lets** a wishful reply be worth something [O]. **Stops** promising freely. **Noticed by** everyone it was read out to | A small ledger of promises; kept or broken is checked when something arrives or the day passes. [Its risk](#risk-and-settings) is low, and it has a setting |
-| MA14 | **Trust with a town's voice** | The voice a town already has (`TownVoice`) comes to know this home. Answers, requests met and promises kept bring it closer, in stages; long silence lets it fade. Each stage gives a real thing: news sent unasked; quicker answers; word, at once and by the fastest way, of a raid setting out from near them; holding our mail | **Lets** a town become a friend over seasons, apart from its faction's goodwill. **Noticed by** that town, and whoever takes it: the voice may stay, grow careful or go | The Framework's `Correspondences`, today between two people; a place as one end is new. **A raid is told of only once the storyteller has chosen it.** How much a stage gives is an open card |
+| MA14 | **Trust with a town's voice** | The voice a town already has (`TownVoice`) comes to know this home. Answers, requests met and promises kept bring it closer, in stages; long silence lets it fade. Each stage gives a real thing [O, by card]: news sent unasked; quicker answers; word, at once and by the fastest way, of a raid setting out from near them; holding our mail; and, at the highest stage, **a small favour in that town's prices** | **Lets** a town become a friend over seasons, apart from its faction's goodwill. **Noticed by** that town, its trade window, and whoever takes it: the voice may stay, grow careful or go | The Framework's `Correspondences`, today between two people; a place as one end is new. **A raid is told of only once the storyteller has chosen it.** The price favour adds to the game's own for a settlement (`Settlement_TraderTracker.TradePriceImprovementOffsetForPlayer`, 2% today [G]), so the trade window shows it as the game shows its own |
 | MA15 | **How close our homes are** | The same, between two of our own homes: letters answered, needs met and visits promised and made bring them closer. A close pair reads each other's letters with more feeling, and a death or a wedding at one is felt at the other | **Lets** a second home be more than an outpost. **Noticed by** everyone at both | MA11, MA13 |
 | MA16 | **Open to other modders** | A mod adds a reply to any kind, a kind of result with its mark, and a stage of trust, in XML with a worker where needed | **Lets** others' letters answer back too | As [care mail opened the rest](radio-care-mail.md#open-to-others-as-built) |
 
@@ -186,7 +193,7 @@ The agent's first list [A]. "Send again" and today's Write page stay beside them
 | MA26 | **Jamming reaches the mail** | A piece whose place in the band lies under a jammer, on a hop the jammer covers, is slowed by repeats or spoilt. The route line on the map breaks at that hop, with the jammer's mark. The mail goes another way where it has one | **Stops** jamming without thought. **Noticed by** every route drawn on the map | `RadioJamming.Jammed` with `BandPlaces` [C, S]; today only satellite mail is checked. **Waits for slice 20** for aimed jammers |
 | MA27 | **Our own mail passes our own jammers** | With the protected gap fitted, the mail's own places in the band stay clear, and the route line says so | **Lets** a colony jam and still write | JAM5, as the owner answered it: set up by the station's computers. **Waits for slice 20** |
 | MA28 | **Friends drowned out write to say so** | A faction whose towns our jammers have drowned for hours writes. Replies: **We will stop** (a promise, and it is checked), **This is whom we jam, and why** (by the best talker), **Take this place in the band** (with the gap) | **Noticed by** allies, in their own words | `GameComponent_PhobosJammedAllies` [C]; MA13 |
-| MA29 | **Overheard** | A station in reach of two towns' plain mail, on a band it listens to, catches some of it: prices, a quarrel coming, a raid already on its way. Reading it is free; acting on it in a way they notice costs goodwill, as opening a letter gone astray does now | **Lets** listening be worth building for. **Stops** nothing. **Noticed by** the towns, if the player shows what they know | The mirror of enemies who read our plain reports ([radio mail, slice 6](radio-mail.md#slice-6-as-built)). An open card; [risk](#risk-and-settings) moderate, with a setting |
+| MA29 | **Overheard** | A station in reach of two towns' plain mail, on a band it listens to, catches some of it: prices, a quarrel coming, a raid already on its way. Reading it is free; acting on it in a way they notice costs goodwill, as opening a letter gone astray does now | **Lets** listening be worth building for. **Stops** nothing. **Noticed by** the towns, if the player shows what they know | The mirror of enemies who read our plain reports ([radio mail, slice 6](radio-mail.md#slice-6-as-built)). **Wanted, and switched on** [O, by card]; [risk](#risk-and-settings) moderate, with a setting |
 | MA30 | **A fix, written down** | When direction finding fixes a sender, a note is written at that moment: where, on what band, how sure. It can be sent on to a friend whose town is near it | **Lets** a fix outlast the evening | Fixes are never saved [S], so the note is made when the fix is |
 | MA31 | **Our words over their station** | Over-printing a station is listed in Sent as a piece like any other: what was said, over whom, for how long, and who heard | **Lets** it be looked back on | JAM10. **Waits for slice 20** |
 | MA32 | **A pass over us** | A town the planner lists as wanting a satellite writes: put one over us, and we will hold your mail and pay toward the launch. Launched, a new blue line joins the map | **Lets** a launch be asked for by someone | `SatelliteNeeds` lists towns [C]; [the satellite planner](satellite-planner.md) |
@@ -255,6 +262,7 @@ All [A], for the owner to revise; none is tested.
 | A promise broken | -4 for 5 days, and trust falls by a stage's worth of letters | It must cost more than it gave, or every reply would promise |
 | Trust with a town: stages | Known, familiar, trusted, close; about 4, 10, 20 and 35 answered exchanges | A season or two of ordinary writing reaches "trusted" |
 | Trust fading | A stage in 60 days of silence | Slow; worked out when read, never ticked |
+| The price favour of a close town | 3% beside the game's own 2% for any settlement [G], both buying and selling, at that town only | Enough to see in the trade window, small beside what a good negotiator gives. Lost if trust falls a stage |
 | A village against a city: what the same gift is worth | In proportion to people, within one half to twice | A kindness counts for more where there are fewer |
 | Sent records kept | Within the letters kept (1,000); a record is about a third the size of a letter | No new limit to learn |
 | People on the ring | 60, the closest tied first; the rest as "others at X" | So it reads, and draws quickly |
@@ -268,7 +276,7 @@ All [A], for the owner to revise; none is tested.
 | --- | --- | --- | --- |
 | Promises (MA13) | Mood for some days, and trust with a place. Seen coming: the promise shows its days left | Low | "Promises by mail can be broken": on |
 | Jamming reaches the mail (MA26) | A letter late, or spoilt as mail already can be. Seen coming: the route shows the jammed hop before sending | Low | "Jammers slow and spoil mail": on |
-| Overheard mail (MA29) | Goodwill, only when the player acts on what was heard, and is told so first | Moderate | "Stations overhear others' mail": on |
+| Overheard mail (MA29) | Goodwill, only when the player acts on what was heard, and is told so first | Moderate | "Stations overhear others' mail": on [O, by card] |
 | Everything else | Nothing of the player's | None | No setting. The existing "How busy the mail is" paces every letter the world writes by itself |
 
 ## Cost
@@ -293,19 +301,19 @@ All [A], for the owner to revise; none is tested.
 
 ## An order of slices
 
-The agent's order [A], for the owner to revise. Each slice is whole by itself and waits for the owner's word.
+**Slices 0 and 1 come first by the owner's card** [O]; the rest is the agent's order [A], for the owner to revise. Each slice is whole by itself and waits for the owner's word to start.
 
 | Slice | Rows | Why here |
 | --- | --- | --- |
-| **0. The faults** | MA1 to MA7 | Small, and seen in every news letter. On the owner's word alone |
-| **1. Results, and Sent** | MA11, MA12, MA40 to MA44, MA67 | Everything after shows through these. Today's results (goodwill, moods, favours) become entries at once, so the first slice already makes the invisible visible |
+| **0. The faults** [O] | MA1 to MA7 | Small, and seen in every news letter |
+| **1. Results, and Sent** [O] | MA11, MA12, MA40 to MA44, MA67 | Everything after shows through these. Today's results (goodwill, moods, favours) become entries at once, so the first slice already makes the invisible visible |
 | **2. The reply sheet** | MA8 to MA10, MA16, and the first replies of the table | Answer answers |
 | **3. Promises and trust** | MA13 to MA15 | What makes a reply matter over time |
 | **4. Towns that write truly, and answers that change them** | MA17 to MA22 | The living region reaches the inbox |
 | **5. The Ties tab** | MA58 to MA66, MA68; the map view first, then the ring | By now there are ties and results worth drawing |
 | **6. Radar and weather by mail** | MA23 to MA25, MA32 to MA35 | Each a small kind of its own |
 | **7. Jamming and the mail** | MA26 to MA31 | **After the jammers' slice 20** |
-| **8. More kinds** | MA45 to MA57, a few at a time | On the owner's picks |
+| **8. More kinds** | **Between people first** [O]: MA45 (a game by mail), MA46 (a request for a person), MA47 (news of a life), MA54 (a round letter). Then MA48 to MA53 and MA55 to MA57, a few at a time | The owner's card |
 | **Waiting on other work** | MA36, MA37 (the station on the air); MA38 (the storyteller's beats); MA39 (conquerors who jam) | Each says what it waits for |
 
 ## What a next game would need
@@ -324,6 +332,7 @@ Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.m
 - **Whether the logbook's cards pass through this inbox was not checked.**
 - **A place as one end of a correspondence is new**; `Correspondences` was read only as far as its public calls.
 - **Word of a raid from a trusted town (MA14) needs a look at how the radar's warning holds a raid** before it is firm: the letter must come after the storyteller's choice and before the raid, and the mail is slow.
+- **The price favour of a close town (MA14) meets other mods' prices.** The owner chose it knowing that; which of their mods patch a settlement's prices was not looked up. Before it is built: `python scripts/query-patches.py` on the game's price methods, and the favour is added where the game adds its own, so it stacks plainly and shows in the trade window.
 - **How other mods in the owner's list change towns** (RimPacts, Custom Base Framework) was not read again for this record. A row that changes a town's savings or radios goes through the calls [a living region](living-region.md#rules-it-must-keep) names, so they are told.
 - **No source on real correspondence, signal reports or games by post was read.** That such things exist in amateur radio and in chess is from the agent's memory, with no citation.
 
@@ -343,14 +352,14 @@ Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.m
 
 ## Who chose what
 
-- **[O]** The six requests; research and record only; the faults recorded and not fixed; "kind of town and where" in the brackets; an answer may reach everything, promises too; both pictures in one tab, with no mock-up first; that work about to be built be taken into account, by asking the other sessions.
-- **[A]** Every row, name, figure, grade and default; a result kept as data as the centre; the order of slices; which rows wait for what.
+- **[O]** The six requests; research and record only; the faults recorded and not fixed; "kind of town and where" in the brackets; an answer may reach everything, promises too; both pictures in one tab, with no mock-up first; that work about to be built be taken into account, by asking the other sessions; the faults, then results and Sent, as the first to build; trust that gives everything offered and better prices too; overheard mail, switched on; the kinds between people first.
+- **[A]** Every row, name, figure, grade and default; a result kept as data as the centre; the order of slices after the first two; which rows wait for what.
 - **[S]** What the other sessions are building and have built since this session's code was read.
 
 ## Sources
 
 No source outside the game and our own code was read for this record.
 
-- **[G] The game's files** (Ludeon Studios, RimWorld 1.7), read on 7 Dec 2026 in the owner's installation: the settlement trader kinds `Base_Outlander_Standard`, `Base_Neolithic_Standard` and `Base_Empire_Standard` have no label, and factions name them as their towns' traders. The colouring of time spans by the text resolver was read in the game's code by a search of this session, not by the writer.
+- **[G] The game's files** (Ludeon Studios, RimWorld 1.7), read on 7 Dec 2026 in the owner's installation: the settlement trader kinds `Base_Outlander_Standard`, `Base_Neolithic_Standard` and `Base_Empire_Standard` have no label, and factions name them as their towns' traders. The colouring of time spans by the text resolver was read in the game's code by a search of this session, not by the writer. A settlement's own price favour, `Settlement_TraderTracker.TradePriceImprovementOffsetForPlayer` (0.02), was found with `scripts/query-code.py` in the game's decompiled code.
 - **[C] Our code**, read on 7 Dec 2026: `TownNews`, `TownLossNews`, `MailPaper`, `Window_RadioMail` (Write and Inbox), `PhobosMailDefs`, `PhobosMessage`, `PhobosMail`, `SatelliteMail`, `WorldPost`, `WorldLetters`, `HomeDataWorkers`, `RadioMail`, `Correspondences`, `TownKinds`, `LandQuality`, `TownRadios`, `TownHappenings`, `TownSavings`, `TownLosses`, `RadarTracks`, `RadioJamming`, `MailMap` and the UI kit, where this record names them.
 - **[S] The owner's other sessions**, by message on 7 Dec 2026, and the living-world handoff of that day.
