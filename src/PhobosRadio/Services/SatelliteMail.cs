@@ -81,6 +81,10 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     public Thing? about;
     /// <summary>Whatever else its kind needs to know it by (Radio 0.196.0): which letter it answers, and how.</summary>
     public string data = "";
+    /// <summary>The letter in the colony's mail this piece answers, by its number; nought for none (Radio 0.266.0; docs/development/radio-mail-answers.md, MA41). Sent keeps it.</summary>
+    public int answers;
+    /// <summary>What came of it while it was opened (Radio 0.266.0, MA11): the letter it brings takes them, and Sent keeps them. Never saved: gathered and handed on in one go.</summary>
+    internal readonly List<MailResult> results = new();
 
     public double RequestBits => (kilobytes > 0f ? kilobytes * 8000.0 : def?.RequestBits ?? 0) + attached * 8000.0;
     public double ReplyBits => replyKilobytes > 0f ? replyKilobytes * 8000.0 : kilobytes > 0f ? kilobytes * 8000.0 : def?.ReplyBits ?? 0;
@@ -136,6 +140,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
         if (Scribe.mode == LoadSaveMode.Saving && about is { Discarded: true }) about = null;
         Scribe_References.Look(ref about, "PhobosMailIsAbout", saveDestroyedThings: true);
         Scribe_Values.Look(ref data, "PhobosMailData", "");
+        Scribe_Values.Look(ref answers, "PhobosMailAnswers");
     }
 }
 
@@ -534,10 +539,26 @@ public static class SatelliteMail
         return OthersCode.Rests(def) ? "PhobosRadioMail_Faulty".Translate().Resolve() : why;
     }
 
-    /// <summary>Whoever waits for a piece is told that it will not come. A fault in that holds up no other mail.</summary>
-    static void TellLost(SatelliteMailItem item)
+    /// <summary>Whoever waits for a piece is told that it will not come, and Sent keeps it. A fault in that holds up no other mail.</summary>
+    static void TellLost(SatelliteMailItem item, MailSentState state = MailSentState.Lost)
     {
         if (item.def is { } def) OthersCode.Run(def, () => def.Worker.Lost(item));
+        KeepSent(item, state);
+    }
+
+    /// <summary>
+    /// Sent keeps a piece the colony sent, once it is let go (Radio 0.266.0; docs/development/radio-mail-answers.md, MA40): what, to whom, by which way, how it ended and what came of
+    /// it. A letter one of the colony's own wrote to it is not the colony's sending, and is not kept. Cost: one small record, when a piece is let go.
+    /// </summary>
+    static void KeepSent(SatelliteMailItem item, MailSentState state)
+    {
+        if (item.letter != null || item.def is not { } def) return;
+        PhobosMail.KeepSent(new MailSent
+        {
+            piece = item.id, what = item.content?.LabelNoCount.CapitalizeFirst() ?? def.LabelCap.ToString(), kindName = def.defName, to = item.townName, place = item.Far, home = item.home,
+            sentAt = item.sentAt, endedAt = Find.TickManager.TicksAbs, way = item.marks.Count > 1 ? MailRoutes.Text(item.marks) : MailRoutes.WayOf(item).LabelCap.ToString(), state = state,
+            answers = item.answers, results = item.results.ToList(),
+        });
     }
 
     /// <summary>Why this kind cannot go to this town, or this other home, now; or null.</summary>
@@ -777,7 +798,7 @@ public static class SatelliteMail
         items.Remove(item);
         Version++;
         GiveBack(item);
-        TellLost(item);
+        TellLost(item, MailSentState.CalledBack);
         Forgive(item);
         Messages.Message("PhobosRadioMail_Cancelled".Translate().Resolve(), MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.mail-called-back")) Seen.Note("radio.mail-called-back", null, item.def?.label + ", " + item.townName);
@@ -894,7 +915,7 @@ public static class SatelliteMail
             Version++;
             try
             {
-                Arrived(item);
+                if (Arrived(item)) KeepSent(item, MailSentState.Arrived);
             }
             catch (System.Exception error)
             {
@@ -1094,28 +1115,29 @@ public static class SatelliteMail
         }
     }
 
-    static void Arrived(SatelliteMailItem item)
+    /// <summary>Opens a piece that is home. False when it was lost after all, and whoever waited is told so.</summary>
+    static bool Arrived(SatelliteMailItem item)
     {
-        if (item.def is not { } def) return;
+        if (item.def is not { } def) return false;
         if (item.HomeMap is not { } home)
         {
             TellLost(item);
-            return;
+            return false;
         }
         if (item.letter != null)
         {
             Open(item, home);
-            return;
+            return true;
         }
         if (def.betweenHomes)
         {
             if (!item.OneWay && item.FarMap is { } there) def.Worker.AnsweredHome(item, home, there);
-            return;
+            return true;
         }
         if (item.town is not { } town)
         {
             TellLost(item);
-            return;
+            return false;
         }
         Answered(item, def, home, town);
         double hours = (item.At - item.sentAt) / GenDate.TicksPerHour;
@@ -1123,19 +1145,20 @@ public static class SatelliteMail
             Seen.Note("radio.mail-radio", null, town.Label, def.defName, new[] { new KeyValuePair<string, double>("hours", hours) });
         if (item.bySteps && Seen.Wants("radio.mail-across", null, def.defName))
             Seen.Note("radio.mail-across", null, town.Label + ": " + MailRoutes.Text(item.marks), def.defName, new[] { new KeyValuePair<string, double>("hours", hours) });
-        if (item.satellite is not { } satellite) return;
+        if (item.satellite is not { } satellite) return true;
         if (Seen.Wants("radio.mail-home", null, def.defName))
             Seen.Note("radio.mail-home", null, town.Label + " by " + satellite.Label, def.defName, new[] { new KeyValuePair<string, double>("hours", hours) });
         if (satellite.Geostationary && Seen.Wants("radio.mail-geostationary"))
             Seen.Note("radio.mail-geostationary", null, def.label + ", " + town.Label, null, new[] { new KeyValuePair<string, double>("hours", hours) });
+        return true;
     }
 
     /// <summary>A town's answer is home, whatever brought it.</summary>
     internal static void Answered(SatelliteMailItem item, SatelliteMailDef def, Map home, Settlement town)
     {
-        if (def.goodwillGain > 0 && town.Faction is { } faction && FactionDoctors.Talks(faction))
-            faction.TryAffectGoodwillWith(Faction.OfPlayer, def.goodwillGain, canSendMessage: false, canSendHostilityLetter: false,
-                reason: SatelliteMailDefOf.PhobosRadio_MailBySatellite);
+        if (def.goodwillGain > 0 && town.Faction is { } faction && FactionDoctors.Talks(faction)
+            && faction.TryAffectGoodwillWith(Faction.OfPlayer, def.goodwillGain, canSendMessage: false, canSendHostilityLetter: false, reason: SatelliteMailDefOf.PhobosRadio_MailBySatellite))
+            item.results.Add(new MailResult(PhobosMailResultDefOf.PhobosMailResult_Goodwill, def.goodwillGain, faction.Name, town));
         def.Worker.Answered(item, home, town);
     }
 

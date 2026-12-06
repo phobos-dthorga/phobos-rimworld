@@ -458,6 +458,14 @@ public sealed partial class Window_RadioMail
             GUI.DrawTexture(new Rect(left + 31f, row.y + 5f, 9f, 9f), MailPaper.Disc);
             GUI.color = Color.white;
         }
+        // Radio 0.266.0 (MA12): something came of it since it was read.
+        else if (message.newResults)
+        {
+            GUI.color = PhobosWidgets.Good;
+            GUI.DrawTexture(new Rect(left + 31f, row.y + 32f, 9f, 9f), MailPaper.Disc);
+            GUI.color = Color.white;
+            TooltipHandler.TipRegion(new Rect(left + 27f, row.y + 28f, 17f, 17f), "PhobosRadioPost_NewResultsTip".Translate());
+        }
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, message.read ? Soft : Color.white))
             Widgets.Label(new Rect(left + 46f, row.y + 2f, row.width - TickWide - 106f, 24f), words.From);
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, Soft)) Widgets.Label(new Rect(row.xMax - 64f, row.y + 5f, 60f, 18f), words.When);
@@ -477,9 +485,11 @@ public sealed partial class Window_RadioMail
     void Letter(Rect rect, PhobosMessage message)
     {
         ReadActions(message);
+        PhobosMail.SeenResults(message);
         float buttons = ActionsHigh(rect.width), noteHigh = 0f;
         if (message.note.Length > 0)
             using (new TextBlock(GameFont.Small)) noteHigh = Mathf.Min(rect.height * 0.30f, Text.CalcHeight(message.note, rect.width - 34f) + 12f);
+        float resultsHigh = message.results.Count > 0 ? Mathf.Min(rect.height * 0.25f, MailResultsView.High(message.results) + 10f) : 0f;
         float y = rect.yMax - buttons;
         Buttons(new Rect(rect.x, y, rect.width, buttons), message);
         if (noteHigh > 0f)
@@ -487,9 +497,24 @@ public sealed partial class Window_RadioMail
             y -= noteHigh + 6f;
             Note(new Rect(rect.x, y, rect.width, noteHigh), message.note);
         }
+        // Radio 0.266.0 (MA11): what came of it, as figures, each after its mark.
+        if (resultsHigh > 0f)
+        {
+            y -= resultsHigh + 6f;
+            Results(new Rect(rect.x, y, rect.width, resultsHigh), message.results);
+        }
         y -= 26f;
         Route(new Rect(rect.x, y, rect.width, 20f), message);
         MailPaper.Draw(new Rect(rect.x, rect.y, rect.width - 4f, y - rect.y - 8f), message, ref paperScroll);
+    }
+
+    readonly MailResultsView resultsView = new();
+
+    void Results(Rect rect, IReadOnlyList<MailResult> results)
+    {
+        Widgets.DrawBoxSolid(rect, new Color(1f, 1f, 1f, 0.045f));
+        KitRows.Edge(rect, PhobosWidgets.Good);
+        resultsView.Draw(new Rect(rect.x + 10f, rect.y + 5f, rect.width - 16f, rect.height - 8f), results);
     }
 
     void Note(Rect rect, string note)

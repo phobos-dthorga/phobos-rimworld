@@ -10,11 +10,24 @@
   <PhobosRadioPost_SubjectNotes>Notes on {PROJECT}</PhobosRadioPost_SubjectNotes>
   <PhobosRadioPost_SubjectDone>{PROJECT} is done</PhobosRadioPost_SubjectDone>
   <PhobosRadioPost_SubjectThanks>With thanks</PhobosRadioPost_SubjectThanks>
-  <PhobosRadioPost_Goodwill>{FACTION} thinks better of you for writing: {GOODWILL} goodwill.</PhobosRadioPost_Goodwill>
   <PhobosRadioPost_InAlbum>It is in the station's picture album as well.</PhobosRadioPost_InAlbum>
   <PhobosRadioPost_BookNote>The last page is here. {TOWN} scanned {BOOK} for you, and it has been printed and bound beside the station.</PhobosRadioPost_BookNote>
   <PhobosRadioPost_ReadOut>Read out to everyone at {HOME}.</PhobosRadioPost_ReadOut>
-  <PhobosRadioPost_Glad>Read out to everyone at {HOME}. People there with someone dear at {FROM}: {COUNT}.</PhobosRadioPost_Glad>
+  <!-- Sent: what this home sent that is done (Radio 0.266.0). -->
+  <PhobosRadioSent_Tab>Sent</PhobosRadioSent_Tab>
+  <PhobosRadioSent_TabTip>What this home sent that is done: how each ended, the answer it got and what came of it. Kept among the letters kept, three to a letter, and the oldest go first.</PhobosRadioSent_TabTip>
+  <PhobosRadioSent_None>Nothing sent from here has finished yet. What is still going is under Under way.</PhobosRadioSent_None>
+  <PhobosRadioSent_Title>{WHAT} to {TO}</PhobosRadioSent_Title>
+  <PhobosRadioSent_When>Sent {SENT}, by {WAY}. Done {ENDED}.</PhobosRadioSent_When>
+  <PhobosRadioSent_Answered>Answered</PhobosRadioSent_Answered>
+  <PhobosRadioSent_Arrived>Arrived</PhobosRadioSent_Arrived>
+  <PhobosRadioSent_Lost>Lost</PhobosRadioSent_Lost>
+  <PhobosRadioSent_CalledBack>Called back</PhobosRadioSent_CalledBack>
+  <PhobosRadioSent_ShowAnswer>Show the answer</PhobosRadioSent_ShowAnswer>
+  <PhobosRadioPost_NewResultsTip>Something came of this letter since you read it.</PhobosRadioPost_NewResultsTip>
+  <!-- Who a letter between homes cheered, before its mood in the list of what came of it (Radio 0.266.0). -->
+  <PhobosRadioPost_ResultDear>{COUNT} at {HOME} with someone dear at {FROM}</PhobosRadioPost_ResultDear>
+  <PhobosRadioPost_ResultOthers>{COUNT} others at {HOME}</PhobosRadioPost_ResultOthers>
   <PhobosRadioPost_OpenAlbum>Picture album</PhobosRadioPost_OpenAlbum>
   <PhobosRadioPost_NotInAlbum>The album no longer keeps this picture.</PhobosRadioPost_NotInAlbum>
 

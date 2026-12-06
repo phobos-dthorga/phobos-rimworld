@@ -87,6 +87,13 @@ public sealed class PhobosMessage : IExposable
     /// <summary>Whatever else its kind needs to know it by, as it wishes.</summary>
     public string data = "";
 
+    /// <summary>What came of it, as data (Framework 0.505.0; docs/development/radio-mail-answers.md, MA11): shown under it, and read by Sent. <see cref="note"/> keeps its words.</summary>
+    public List<MailResult> results = new();
+    /// <summary>Something came of it after it was read (MA12): its list marks it until it is opened again.</summary>
+    public bool newResults;
+    /// <summary>The piece of the colony's it answers or carries, by the carrier's number (MA41); nought for none. Sent finds its answer by it.</summary>
+    public int piece;
+
     /// <summary>It was written in a code that only its reader can read (Framework 0.444.1; docs/development/radio-mail.md, ML28): nobody on its way could.</summary>
     public bool isSealed;
 
@@ -157,9 +164,14 @@ public sealed class PhobosMessage : IExposable
         Scribe_Values.Look(ref pinned, "PhobosPinned");
         Scribe_Values.Look(ref stranger, "PhobosStranger");
         Scribe_Values.Look(ref told, "PhobosTold", MailTelling.Lamp);
+        Scribe_Collections.Look(ref results, "PhobosResults", LookMode.Deep);
+        Scribe_Values.Look(ref newResults, "PhobosNewResults");
+        Scribe_Values.Look(ref piece, "PhobosPiece");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         marks ??= new List<MailPostmark>();
         marks.RemoveAll(mark => mark == null);
+        results ??= new List<MailResult>();
+        results.RemoveAll(static result => result == null);
     }
 }
 

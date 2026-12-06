@@ -25,6 +25,20 @@ public static class PhobosMarks
         return edge - Mathf.Sqrt(fromX * fromX + fromY * fromY);
     });
 
+    static Texture2D? dot, diamond, square, ring;
+
+    /// <summary>A round dot (Framework 0.505.0, for the marks of what came of a letter).</summary>
+    public static Texture2D Dot => dot ??= Make(32, static (x, y) => 14.5f - Mathf.Sqrt((x - 15.5f) * (x - 15.5f) + (y - 15.5f) * (y - 15.5f)));
+
+    /// <summary>A square stood on its corner.</summary>
+    public static Texture2D Diamond => diamond ??= Make(32, static (x, y) => 14.5f - (Mathf.Abs(x - 15.5f) + Mathf.Abs(y - 15.5f)));
+
+    /// <summary>A square, a little rounded.</summary>
+    public static Texture2D Square => square ??= Make(32, static (x, y) => 12.5f - Mathf.Max(Mathf.Abs(x - 15.5f), Mathf.Abs(y - 15.5f)));
+
+    /// <summary>A ring.</summary>
+    public static Texture2D Ring => ring ??= Make(32, static (x, y) => 2.6f - Mathf.Abs(Mathf.Sqrt((x - 15.5f) * (x - 15.5f) + (y - 15.5f) * (y - 15.5f)) - 11.5f));
+
     static Texture2D Make(int size, Func<int, int, float> alpha)
     {
         var made = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "PhobosMark" };

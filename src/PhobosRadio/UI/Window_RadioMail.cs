@@ -26,7 +26,7 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public sealed partial class Window_RadioMail : KitPanel
 {
-    enum Pane { Inbox, UnderWay, Write, Ask, Senders, Places }
+    enum Pane { Inbox, UnderWay, Sent, Write, Ask, Senders, Places }
 
     const int ReadTicks = 60, KindsTicks = 250, TownsTicks = 2500;
     const float TitleHigh = 36f, TabsHigh = 28f, Gap = 8f;
@@ -246,6 +246,7 @@ public sealed partial class Window_RadioMail : KitPanel
         {
             case Pane.Inbox: Inbox(body); break;
             case Pane.UnderWay: UnderWay(body); break;
+            case Pane.Sent: Sent(body); break;
             case Pane.Write: Write(body); break;
             case Pane.Ask: Ask(body); break;
             case Pane.Senders: Senders(body); break;
@@ -284,6 +285,7 @@ public sealed partial class Window_RadioMail : KitPanel
         int unread = PhobosMail.Unread, under = pieces.Count;
         Tab(Pane.Inbox, unread > 0 ? "PhobosRadioPost_TabInboxUnread".Translate(unread.Named("COUNT")).Resolve() : "PhobosRadioPost_TabInbox".Translate().Resolve(), "PhobosRadioPost_TabInboxTip".Translate().Resolve());
         Tab(Pane.UnderWay, under > 0 ? "PhobosRadioPost_TabUnderWayCount".Translate(under.Named("COUNT")).Resolve() : "PhobosRadioPost_TabUnderWay".Translate().Resolve(), "PhobosRadioPost_TabUnderWayTip".Translate().Resolve());
+        Tab(Pane.Sent, "PhobosRadioSent_Tab".Translate().Resolve(), "PhobosRadioSent_TabTip".Translate().Resolve());
         Tab(Pane.Write, "PhobosRadioPost_TabWrite".Translate().Resolve(), "PhobosRadioPost_TabWriteTip".Translate().Resolve());
         Tab(Pane.Ask, "PhobosRadioAsk_Tab".Translate().Resolve(), "PhobosRadioAsk_TabTip".Translate().Resolve());
         Tab(Pane.Senders, "PhobosRadioPost_TabSenders".Translate().Resolve(), "PhobosRadioPost_TabSendersTip".Translate().Resolve());

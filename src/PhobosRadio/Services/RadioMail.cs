@@ -21,16 +21,19 @@ public static class RadioMail
     internal static void Know(MapParent place) => PhobosMail.Know(PhobosMail.KeyOf(place), place.LabelCap);
 
     /// <summary>A message that a piece of mail has brought, with the postmarks of its way.</summary>
-    public static PhobosMessage Brought(SatelliteMailItem item, PhobosMailKindDef kind, MapParent from, MapParent to, double bits, string subject, string words) =>
-        new PhobosMessage(kind, item.grade, subject, words) { kilobytes = (float)(bits / 8000.0), marks = item.marks.ToList(), isSealed = CodeBooks.Between(from, to) }.From(from).To(to);
+    public static PhobosMessage Brought(SatelliteMailItem item, PhobosMailKindDef kind, MapParent from, MapParent to, double bits, string subject, string words)
+    {
+        var message = new PhobosMessage(kind, item.grade, subject, words) { kilobytes = (float)(bits / 8000.0), marks = item.marks.ToList(), isSealed = CodeBooks.Between(from, to), piece = item.id };
+        // Radio 0.266.0 (MA11): what came of it so far stands under it.
+        message.results.AddRange(item.results);
+        return message.From(from).To(to);
+    }
 
     /// <summary>A town's answer to a letter of the colony's.</summary>
     public static void Letter(SatelliteMailItem item, Map home, Settlement town, string words)
     {
-        PhobosMessage message = Brought(item, RadioMailDefOf.PhobosRadio_Letter, town, home.Parent, item.ReplyBits, "PhobosRadioPost_SubjectAnswer".Translate().Resolve(), words);
-        if (item.def is { goodwillGain: > 0 } def && town.Faction is { } faction && FactionDoctors.Talks(faction))
-            message.note = "PhobosRadioPost_Goodwill".Translate(faction.Name.Named("FACTION"), def.goodwillGain.Named("GOODWILL")).Resolve();
-        PhobosMail.Deliver(message);
+        // Radio 0.266.0 (MA11): the goodwill it brought stands under it as a result, no longer as a note.
+        PhobosMail.Deliver(Brought(item, RadioMailDefOf.PhobosRadio_Letter, town, home.Parent, item.ReplyBits, "PhobosRadioPost_SubjectAnswer".Translate().Resolve(), words));
     }
 
     /// <summary>An empty message has come back: the way it took each way, and how long it was away.</summary>
@@ -62,11 +65,23 @@ public static class RadioMail
     }
 
     /// <summary>A letter between two of the colony's homes: the first, which reaches the other home, or the answer to it.</summary>
-    public static void HomeLetter(SatelliteMailItem item, Map from, Map to, string words, int glad, bool answer) =>
-        PhobosMail.Deliver(WithNote(Brought(item, RadioMailDefOf.PhobosRadio_Letter, from.Parent, to.Parent, answer ? item.ReplyBits : item.RequestBits,
-            (answer ? "PhobosRadioPost_SubjectAnswer" : "PhobosRadioPost_SubjectNews").Translate().Resolve(), words), glad > 0
-            ? "PhobosRadioPost_Glad".Translate(to.Parent.LabelCap.Named("HOME"), from.Parent.LabelCap.Named("FROM"), glad.Named("COUNT")).Resolve()
-            : "PhobosRadioPost_ReadOut".Translate(to.Parent.LabelCap.Named("HOME")).Resolve()));
+    /// <summary>A letter between two homes, read out to everyone at the one it comes to; what it did to their mood stands under it (Radio 0.266.0, MA11).</summary>
+    public static void HomeLetter(SatelliteMailItem item, Map from, Map to, string words, (int Close, int Others) glad, bool answer)
+    {
+        PhobosMessage message = WithNote(Brought(item, RadioMailDefOf.PhobosRadio_Letter, from.Parent, to.Parent, answer ? item.ReplyBits : item.RequestBits,
+            (answer ? "PhobosRadioPost_SubjectAnswer" : "PhobosRadioPost_SubjectNews").Translate().Resolve(), words), "PhobosRadioPost_ReadOut".Translate(to.Parent.LabelCap.Named("HOME")).Resolve());
+        ThoughtDef thought = HomeDataDefOf.PhobosRadio_NewsFromHome;
+        void Mood(int count, int stage, string who)
+        {
+            if (count > 0 && thought.stages.Count > stage)
+                message.results.Add(new MailResult(PhobosMailResultDefOf.PhobosMailResult_Mood, thought.stages[stage].baseMoodEffect, who, to.Parent, count, thought.durationDays));
+        }
+        Mood(glad.Close, 1, "PhobosRadioPost_ResultDear".Translate(glad.Close.Named("COUNT"), to.Parent.LabelCap.Named("HOME"), from.Parent.LabelCap.Named("FROM")).Resolve());
+        Mood(glad.Others, 0, "PhobosRadioPost_ResultOthers".Translate(glad.Others.Named("COUNT"), to.Parent.LabelCap.Named("HOME")).Resolve());
+        // What ours did there goes home with the piece: its answer, and Sent, show both ends.
+        if (!answer) item.results.AddRange(message.results.Skip(item.results.Count));
+        PhobosMail.Deliver(message);
+    }
 
     /// <summary>Something another home has sent as data: a copy of a book, a lesson, a set of drawings. <paramref name="text"/> says what it is and what it needs now.</summary>
     public static void Parcel(SatelliteMailItem item, Map to, Thing content, string words, string text)

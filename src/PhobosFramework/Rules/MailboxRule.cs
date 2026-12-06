@@ -126,6 +126,23 @@ public static class MailboxRule
         return go;
     }
 
+    /// <summary>How many records of sent pieces weigh as much as one letter (Framework 0.505.0; MA44) [authored: a record holds no words, about a third of a letter's size].</summary>
+    public const int SentPerLetter = 3;
+
+    /// <summary>What the records of sent pieces weigh among the letters kept, in letters, rounded up.</summary>
+    public static int SentWeight(int sent) => (Math.Max(0, sent) + SentPerLetter - 1) / SentPerLetter;
+
+    /// <summary>
+    /// How many of the oldest records of sent pieces go (Framework 0.505.0; MA44): they count among the letters kept, by <see cref="SentWeight"/>, and always go before a letter
+    /// does, so the limit is never a new one to learn and no letter is lost for them.
+    /// </summary>
+    public static int SentToLetGo(int sent, int letters, int most)
+    {
+        int go = 0;
+        while (go < sent && letters + SentWeight(sent - go) > Math.Max(1, most)) go++;
+        return go;
+    }
+
     /// <summary>Where a piece joins those waiting to go: behind all of its own grade and above, before the rest.</summary>
     public static int PlaceOf(IReadOnlyList<MailGrade> waiting, MailGrade grade)
     {

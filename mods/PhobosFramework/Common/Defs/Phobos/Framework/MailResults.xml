@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What can come of a letter, kept as data under it and in Sent (Framework 0.505.0; docs/development/radio-mail-answers.md, MA11 and MA67). Another mod adds a kind of its
+    own the same way. A line takes {WHO}, {AMOUNT} (with its sign), {COUNT} and {DAYS}; lineForDays is used instead for a result that lasts. Each is drawn with a small mark
+    (Dot, Diamond, Square or Ring) in its colour. The colours are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosMailResult_Goodwill</defName>
+    <label>goodwill</label>
+    <line>{WHO}: goodwill {AMOUNT}</line>
+    <mark>Diamond</mark>
+    <colour>(0.45, 0.75, 0.95)</colour>
+    <order>10</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosMailResult_Favour</defName>
+    <label>favour</label>
+    <line>{WHO}: a favour worth {AMOUNT} goodwill</line>
+    <mark>Ring</mark>
+    <colour>(0.45, 0.75, 0.95)</colour>
+    <order>20</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosMailResult_Mood</defName>
+    <label>mood</label>
+    <line>{WHO}: mood {AMOUNT}</line>
+    <lineForDays>{WHO}: mood {AMOUNT} for {DAYS} days</lineForDays>
+    <mark>Dot</mark>
+    <colour>(0.55, 0.85, 0.45)</colour>
+    <order>30</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosMailResult_Opinion</defName>
+    <label>opinion</label>
+    <line>{WHO}: opinion {AMOUNT}</line>
+    <mark>Dot</mark>
+    <colour>(0.95, 0.6, 0.75)</colour>
+    <order>40</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosMailResult_Silver</defName>
+    <label>silver</label>
+    <line>{WHO}: {AMOUNT} silver</line>
+    <mark>Square</mark>
+    <colour>(0.82, 0.82, 0.86)</colour>
+    <order>50</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+</Defs>

@@ -89,6 +89,6 @@ public static class RadioFavours
     public static string LetterNote(Faction faction, int goodwill) => OverFor(faction, goodwill) <= 0 ? ""
         : "\n\n" + "PhobosRadioFavour_LetterNote".Translate(faction.Name.Named("FACTION"), FavourRule.Worth.Named("WORTH")).Resolve();
 
-    private static int OverFor(Faction faction, int goodwill) =>
+    internal static int OverFor(Faction faction, int goodwill) =>
         FavourRule.Over(faction.BaseGoodwillWith(Faction.OfPlayer), faction.CalculateAdjustedGoodwillChange(Faction.OfPlayer, goodwill));
 }

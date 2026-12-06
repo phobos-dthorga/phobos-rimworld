@@ -23,6 +23,8 @@ public static class PhobosMail
 
     static List<PhobosMessage> messages = new();
     static List<MailSender> senders = new();
+    /// <summary>The pieces the colony sent, once done, the oldest first (Framework 0.505.0; MA40).</summary>
+    static List<MailSent> sent = new();
     static int nextId = 1;
     static int toldFullTick = -99999;
 
@@ -40,6 +42,9 @@ public static class PhobosMail
 
     public static IReadOnlyList<MailSender> Senders => senders;
 
+    /// <summary>Every sent piece kept, the oldest first (Framework 0.505.0; MA40).</summary>
+    public static IReadOnlyList<MailSent> Sent => sent;
+
     /// <summary>Opens the mail at a message, or at what is new with none given. Set by whoever has a window for it.</summary>
     public static Action<PhobosMessage?>? Reader { get; set; }
 
@@ -47,6 +52,7 @@ public static class PhobosMail
     {
         messages = new List<PhobosMessage>();
         senders = new List<MailSender>();
+        sent = new List<MailSent>();
         nextId = 1;
         toldFullTick = -99999;
         Changed();
@@ -56,10 +62,13 @@ public static class PhobosMail
     {
         Scribe_Collections.Look(ref messages, "PhobosMailMessages", LookMode.Deep);
         Scribe_Collections.Look(ref senders, "PhobosMailSenders", LookMode.Deep);
+        Scribe_Collections.Look(ref sent, "PhobosMailSent", LookMode.Deep);
         Scribe_Values.Look(ref nextId, "PhobosMailNextId", 1);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         messages ??= new List<PhobosMessage>();
         senders ??= new List<MailSender>();
+        sent ??= new List<MailSent>();
+        sent.RemoveAll(static record => record == null);
         messages.RemoveAll(message => message == null);
         senders.RemoveAll(sender => sender == null || sender.key.NullOrEmpty());
         Changed();
@@ -95,6 +104,59 @@ public static class PhobosMail
             string.Join(";", message.marks.Select(static mark => mark.place + "@" + mark.at)), ours ? message.words : "");
     }
 
+    // ---- What came of it, and what was sent (Framework 0.505.0; docs/development/radio-mail-answers.md, MA11, MA12, MA40, MA44) ----
+
+    /// <summary>
+    /// Adds what came of a letter, now or later. One added after it was read marks it in the list (MA12), and Sent's record of the piece it answers takes it too.
+    /// Cost: a look over the sent records, when something happens.
+    /// </summary>
+    public static void AddResult(PhobosMessage message, MailResult result)
+    {
+        message.results.Add(result);
+        if (message.read) message.newResults = true;
+        if (message.piece != 0)
+            foreach (MailSent record in sent)
+                if (record.piece == message.piece && record.home == message.home) record.results.Add(result);
+        Changed();
+        if (Seen.Wants("framework.mail-result", null, result.kind?.defName)) Seen.Note("framework.mail-result", null, message.from + ": " + result.Line, result.kind?.defName);
+    }
+
+    /// <summary>The letter that answered a piece, while it is kept.</summary>
+    public static PhobosMessage? AnswerTo(MailSent record) => record.piece == 0 ? null : messages.FindLast(message => message.piece == record.piece && message.home == record.home);
+
+    /// <summary>
+    /// Keeps a piece the colony sent, once it is done, with what came of it so far. The oldest records go first when they and the letters fill the mailbox, and before any
+    /// letter does (<see cref="MailboxRule.SentToLetGo"/>).
+    /// </summary>
+    public static void KeepSent(MailSent record)
+    {
+        // What came of it went into its answer, where there is one: that answer's list is the whole of it.
+        if (AnswerTo(record) is { } answer)
+        {
+            record.state = MailSentState.Answered;
+            record.results = answer.results.ToList();
+        }
+        sent.Add(record);
+        LetGoOfSent();
+        Changed();
+        if (Seen.Wants("framework.mail-sent", null, record.state.ToString())) Seen.Note("framework.mail-sent", null, record.what + " to " + record.to, record.state.ToString(),
+            new[] { new KeyValuePair<string, double>("kept", sent.Count) });
+    }
+
+    static void LetGoOfSent()
+    {
+        int go = MailboxRule.SentToLetGo(sent.Count, messages.Count, FrameworkMod.Settings.mostMailKept);
+        if (go > 0) sent.RemoveRange(0, go);
+    }
+
+    /// <summary>Takes the mark of something new off a letter, once it is opened.</summary>
+    public static void SeenResults(PhobosMessage message)
+    {
+        if (!message.newResults) return;
+        message.newResults = false;
+        Changed();
+    }
+
     // ---- Coming in ----
 
     /// <summary>
@@ -115,6 +177,7 @@ public static class PhobosMail
         message.id = nextId++;
         message.arrivedAt = Find.TickManager.TicksAbs;
         messages.Add(message);
+        LetGoOfSent();
         Changed();
         Tell(message, letter);
         // Framework 0.504.1 (MA5): a value that came empty leaves a hole in the words, such as "Our trader ()"; it is a fault of ours to chase.

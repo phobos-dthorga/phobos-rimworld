@@ -71,20 +71,21 @@ public class HomeDataLetter : SatelliteMailWorker
         RadioLog.Add(RadioLogKind.Talk, "PhobosRadioHomes_LetterLog".Translate(there.Parent.LabelCap.Named("FROM")).Resolve());
     }
 
-    /// <summary>Everyone at one home hears from another; how many have someone there.</summary>
-    static int News(Map at, Map from)
+    /// <summary>Everyone at one home hears from another; how many have someone there, and how many others heard it.</summary>
+    static (int Close, int Others) News(Map at, Map from)
     {
         List<Pawn> there = from.mapPawns.FreeColonists;
-        int close = 0;
+        int close = 0, others = 0;
         foreach (Pawn pawn in at.mapPawns.FreeColonistsSpawned)
         {
             if (pawn.needs?.mood?.thoughts?.memories is not { } memories) continue;
             bool known = there.Any(other => pawn.GetMostImportantRelation(other) != null || pawn.relations != null && pawn.relations.OpinionOf(other) >= Pawn_RelationsTracker.FriendOpinionThreshold);
             memories.TryGainMemory((Thought_Memory)ThoughtMaker.MakeThought(HomeDataDefOf.PhobosRadio_NewsFromHome, known ? 1 : 0));
             if (known) close++;
+            else others++;
             if (Seen.Wants("radio.home-letter", pawn, known ? "close" : "other")) Seen.Note("radio.home-letter", pawn, "from " + from.Parent.Label, known ? "close" : "other");
         }
-        return close;
+        return (close, others);
     }
 }
 

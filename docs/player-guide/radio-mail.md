@@ -35,6 +35,7 @@
 | --- | --- |
 | **Inbox** | Read, answer, pin and throw away. The folders above it are **Inbox**, [**Care**](care-and-tapes.md#the-care-folder) and [**Personal**](friends-by-letter.md) |
 | **Under way** | What is on its way, and the one thing each piece waits for. What has not left can be called back |
+| **Sent** | What this home sent that is done: answered, arrived, lost or called back, by which way, and what came of it. **Show the answer** opens the letter that answered it |
 | **Write** | Send from this home |
 | **Ask** | [Ask a town for something](#ask-a-town-for-something) |
 | **Who writes** | Every sender: how their mail makes itself known, whom you take none from, and how often your own report |
@@ -52,6 +53,8 @@
 - **For all mail from one sender**, choose under **Who writes**: by its grade, opens, letter, lamp, silent, or not kept.
 - **A stranger's letters only ever count as routine.** **Accept** takes them in as anyone you know. **Block** keeps nothing more, and costs you only the words.
 - **The postmarks say the way a letter came**, with the time at each place.
+- **What came of a letter is listed under it, as figures**, each after a small mark: goodwill, a favour, mood (how many people, how much, for how long) and silver. A **green dot** beside a letter in the list means something more came of it since you read it.
+- **Sent is kept among the letters kept**, three pieces to one letter's room. When the mailbox is full, the oldest sent pieces go before any letter does.
 
 **The map across the top** shows your homes, the towns mail reaches, and what is under way. **Click a town to write to it.**
 

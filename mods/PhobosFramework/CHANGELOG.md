@@ -82,7 +82,22 @@ tested in game unless an entry says the owner tested it.
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
-## [0.504.1] - 2026-12-07 - Draft
+## [0.505.0] - 2026-12-07 - Draft
+
+What came of a letter, kept as data, and the record of what was sent (MA11, MA12, MA40, MA44 and MA67 of radio-mail-answers.md, in the
+development records; D'thorga Radio Framework 0.266.0). Not yet tested in game (row 2028). No setting is new.
+
+### Added
+
+- **For modders: what came of a letter, as data** (MailResult, PhobosMailResultDef): a kind, an amount, how many, how long, who or
+  where, and when, kept with the letter and listed under it with a small mark of its kind. Goodwill, favour, mood, opinion and silver
+  are defined; another mod adds its own kinds in XML. PhobosMail.AddResult adds one later and marks the letter as having something new.
+- **For modders: a record of what was sent** (MailSent, PhobosMail.KeepSent): to whom, what, when, by which way, how it ended, the
+  letter that answered it and what came of it. Records count among the letters kept, three to a letter, and go before any letter does.
+- **For modders: a list of results to draw** (MailResultsView), and four small marks drawn in code (PhobosMarks.Dot, Diamond, Square,
+  Ring).
+
+
 
 D'thorga Framework's share of the mail's faults (radio-mail-answers.md in the development records, MA2, MA5 and MA7; D'thorga Radio
 Framework 0.265.1). Not yet tested in game (row 2027). No setting is new.

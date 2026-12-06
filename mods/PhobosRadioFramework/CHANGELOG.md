@@ -62,7 +62,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
-## [0.265.1] - 2026-12-07 - Draft
+## [0.266.0] - 2026-12-07 - Draft
+
+What came of a letter, as figures, and a Sent tab (MA11, MA12, MA40 to MA44 and MA67 of radio-mail-answers.md, in the development records;
+the owner's choice of 7 Dec 2026: results and Sent after the faults). Not yet tested in game (row 2028). No setting is new; D'thorga
+Framework 0.505.0 keeps the results and the records.
+
+### Added
+
+- **What came of a letter is listed under it**: goodwill a town's answer brings, the mood a letter between homes gave (how many people at
+  which home, how much, for how long), the goodwill and favours an answer to one of the world's letters brought, and silver paid with it.
+  Each line has a small mark of its kind. Something that comes of a letter after it was read puts a green dot beside it in the list.
+- **The Sent tab**: every piece this home sent that is done, newest first, as Answered, Arrived, Lost or Called back, with when it went
+  and came, the way it took, and what came of it. Show the answer opens the letter that answered it. Sent is kept among the letters
+  kept, three pieces to a letter, and the oldest go before any letter does.
+- **For modders: a piece knows which letter it answers** (SatelliteMailItem.answers), and Sent keeps it, for the replies to come.
+
+### Changed
+
+- **A town's thanks for a letter and the cheer a letter between homes brings are figures under it now**, not a line of words in its note.
+
+
 
 The faults in the mail the owner's pictures showed (MA1 to MA7 of radio-mail-answers.md, in the development records; the owner's choice of
 7 Dec 2026: the faults first). Not yet tested in game (row 2027). No setting is new; D'thorga Framework 0.504.1 carries its share.

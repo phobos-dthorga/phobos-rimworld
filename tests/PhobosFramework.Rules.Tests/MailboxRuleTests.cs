@@ -138,4 +138,20 @@ public class MailboxRuleTests
         Assert.Empty(MailboxRule.BeforeTheLast(new[] { true, true, true }, 0));
         Assert.Empty(MailboxRule.BeforeTheLast(System.Array.Empty<bool>(), 20));
     }
+
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(1, 1)]
+    [InlineData(3, 1)]
+    [InlineData(4, 2)]
+    public void ThreeSentRecordsWeighAsOneLetter(int sent, int weight) => Assert.Equal(weight, MailboxRule.SentWeight(sent));
+
+    [Fact]
+    public void SentRecordsGoBeforeAnyLetter()
+    {
+        Assert.Equal(0, MailboxRule.SentToLetGo(30, 990, 1000));
+        Assert.Equal(3, MailboxRule.SentToLetGo(33, 990, 1000));
+        Assert.Equal(12, MailboxRule.SentToLetGo(12, 1000, 1000));
+        Assert.Equal(0, MailboxRule.SentToLetGo(0, 1200, 1000));
+    }
 }

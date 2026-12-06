@@ -416,6 +416,7 @@ public static class WorldPost
             affair.paid += silver;
         }
         (affair.answer, affair.until) = (choice, 0);
+        if (silver > 0 && LetterOf(affair) is { } letter) PhobosMail.AddResult(letter, new MailResult(PhobosMailResultDefOf.PhobosMailResult_Silver, -silver, to!.LabelCap, to));
         Note(affair, (silver > 0 ? "PhobosRadioWorldPost_AnsweredSilver".Translate(silver.Named("SILVER")) : "PhobosRadioWorldPost_Answered".Translate()).Resolve());
         Messages.Message("PhobosRadioWorldPost_Sent".Translate(to!.LabelCap.Named("TOWN")), new GlobalTargetInfo(to), MessageTypeDefOf.TaskCompletion, historical: false);
     }
@@ -426,12 +427,23 @@ public static class WorldPost
         if (AffairOf(item) is { } affair) Reached(affair);
     }
 
+    /// <summary>The letter whose answer is being settled now, so that what its worker does is written under it (Radio 0.266.0, MA11); null between answers.</summary>
+    static PhobosMessage? settling;
+
     static void Reached(WorldAffair affair)
     {
         affair.answerSent = true;
         if (affair.town is { } town) unanswered.Remove(town.ID);
         if (Seen.Wants("radio.world-answer", null, affair.def!.defName)) Seen.Note("radio.world-answer", null, affair.answer + " to " + affair.writer + ", " + affair.townName, affair.def.defName);
-        OthersCode.Run(affair.def!, () => affair.def!.Worker.Answered(affair, affair.answer));
+        settling = LetterOf(affair);
+        try
+        {
+            OthersCode.Run(affair.def!, () => affair.def!.Worker.Answered(affair, affair.answer));
+        }
+        finally
+        {
+            settling = null;
+        }
     }
 
     /// <summary>An answer was lost on the way or called back: the question stands again for some days.</summary>
@@ -463,9 +475,14 @@ public static class WorldPost
     /// <summary>Goodwill that mail has brought or lost; what is over the limit is remembered as a favour.</summary>
     public static void Goodwill(Faction? faction, int goodwill)
     {
-        if (faction is not { IsPlayer: false } || goodwill == 0) return;
+        if (faction is not { IsPlayer: false } || goodwill == 0 || !faction.CanChangeGoodwillFor(Faction.OfPlayer, goodwill)) return;
+        // Radio 0.266.0 (MA11): under the letter being answered, what of it was goodwill and what a favour.
+        int over = goodwill > 0 ? System.Math.Max(0, RadioFavours.OverFor(faction, goodwill)) : 0;
         if (goodwill > 0) RadioFavours.Thank(faction, goodwill, WorldDefOf.PhobosRadio_WorldMail);
-        else if (faction.CanChangeGoodwillFor(Faction.OfPlayer, goodwill)) faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: true, reason: WorldDefOf.PhobosRadio_WorldMail);
+        else faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: true, reason: WorldDefOf.PhobosRadio_WorldMail);
+        if (settling == null) return;
+        if (goodwill - over != 0) PhobosMail.AddResult(settling, new MailResult(PhobosMailResultDefOf.PhobosMailResult_Goodwill, goodwill - over, faction.Name));
+        if (over > 0) PhobosMail.AddResult(settling, new MailResult(PhobosMailResultDefOf.PhobosMailResult_Favour, over, faction.Name));
     }
 
     /// <summary>Everybody at a home feels it.</summary>
