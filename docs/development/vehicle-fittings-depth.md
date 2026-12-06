@@ -2,7 +2,7 @@
 
 **Status (6 Dec 2026):** the deepenings are being built in the round's order, slices 23 to 34 of [three frameworks to gather](frameworks-to-gather-2026-12-06.md)
 (the owner's go for the whole round, 6 Dec 2026). **FDP3 and FDP4 are built** (FDP3: D'thorga Framework 0.485.0, Radio Framework 0.241.0,
-test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 to FDP14 are not built yet; most lean on
+test row 1962; FDP4: Radio Framework 0.242.0, test row 1963): see "as built" below. Not yet tested in game. FDP5 is a tool now (phobos-modkit 1.196.0, `effects depth`). FDP6 is built too (Framework 0.486.0, test row 1964), and FDP7 (Framework 0.487.0, Medical 0.48.0, test row 1965). FDP8 waits for the owner's card (`vehicle-weather-kit`). FDP9 to FDP14 are not built yet; most lean on
 "devices on vehicles" in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"Are there any other vehicle parts/fittings/customizations/etc that need a deeper simulation in their code of
@@ -159,7 +159,7 @@ Cheapest first: those with a colony twin, shared through "devices on vehicles" (
 | FDP5 | **A generated list of fittings with their depth**, so the next audit is a tool, not a read | `python scripts/vehicle-bindings.py`'s report gains a depth column from `config/effects.json` [A] | **Built** as phobos-modkit 1.196.0's `effects depth`, not in vehicle-bindings: see "FDP5 as built" |
 | FDP6 | **The Busbar's warning-receiver radius** by burn-through, as its radar jamming already is | `BurnThroughRule` | **Built**, Framework 0.486.0, row 1964 |
 | FDP7 | **Litter oxygen** from D'thorga Medical, where it is installed | Medical's oxygen supply | **Built**, Framework 0.487.0, Medical 0.48.0, row 1965 |
-| FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | — |
+| FDP8 | **A vehicle weather kit**: the colony's weather instrument carried, feeding forecasts on the move | `CompPhobosWeatherInstrument` | **Waits for a card** (`vehicle-weather-kit`): see "FDP8 waits" |
 | FDP9 | **An aimed searchlight**: turned by a crew member, lighting what it points at | — | — |
 | FDP10 | **Smoke that hides**: from radar and heat sights, not only the eye | The radar sum; the night sight | — |
 | FDP11 | **Run-flats that drive flat**: slower, but going | The drivetrain's rolling resistance | — |
@@ -278,3 +278,17 @@ D'thorga Framework 0.487.0 and D'thorga Medical 0.48.0; test row 1965. Not yet t
   supply burns fuel, the cabin's does not [authored, as the fitting's own description says].
 - **Cost**: nothing with Medical absent or nobody on a litter; otherwise one fitting check and a look at each patient's breathing per
   pass. No perf recording needed by the round's order (not marked perf).
+
+## FDP8 waits (slice 28, 6 Dec 2026)
+
+Not built: two things want the owner, asked as the card `vehicle-weather-kit` in `config/decisions.json`.
+
+- **What was found**: the colony's weather instruments are D'thorga Weather's, so the kit is that mod's, in a folder that loads only
+  with Vehicle Framework (a tie-in, optional both ways). **On the world map nothing has weather of its own**: the game makes a map's
+  weather only when the map opens. So "forecasts on the move" can only mean a vehicle standing on a map (a camp, a raid site, a
+  caravan's stop) counting as that map's barometer, and giving the colony's forecast card there; a convoy on the road between tiles
+  has no weather to read [observed in the game's code; a design consequence, not a choice].
+- **The card asks** which mount the kit goes on and what its picture is. The agent's lean: the cabin or avionics mount most vehicles
+  already have, and D'thorga Weather's own barometer picture, the same instrument, so no paid art. The other options: a new mast mount
+  on every loadout with a bought picture, or leaving it.
+- Once answered, the slice is built in D'thorga Weather's Vehicle Framework folder, with its own test row.

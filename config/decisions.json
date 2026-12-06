@@ -84,6 +84,32 @@
             "why": "The dome is the best radar a player can fly and the mast the only one that sees convoys on the world map; the cost is small",
             "from": "docs/development/radar-on-the-move.md",
             "asked": "2026-12-06"
+        },
+        {
+            "id": "vehicle-weather-kit",
+            "question": "How should the vehicle weather kit (slice 28, FDP8) be fitted and pictured?",
+            "context": "The kit makes a vehicle standing on a map count as the forecast's barometer there, so a convoy at a camp or a raid site gets the colony's forecast card. The colony's instruments belong to D'thorga Weather, so the kit is that mod's, in a folder that loads only with Vehicle Framework. On the world map nothing has weather of its own (the game makes it when a map opens), so there is no forecast to feed on the move. Two things want the owner: which mount it goes on, and its picture on the Fittings tab.",
+            "options": [
+                {
+                    "id": "cabin-avionics-own-barometer-picture",
+                    "label": "Cabin or avionics mount; the barometer's own picture",
+                    "detail": "Fits the 10 vehicles with a cabin and the 11 aircraft with avionics. Its icon is D'thorga Weather's barometer, the same instrument, so no new art"
+                },
+                {
+                    "id": "new-mast-mount",
+                    "label": "A new weather-mast mount on every loadout",
+                    "detail": "A place of its own on each vehicle; every loadout gains a row, and a new picture is bought for the mast"
+                },
+                {
+                    "id": "leave",
+                    "label": "Leave it",
+                    "detail": "No vehicle weather kit for now"
+                }
+            ],
+            "lean": "cabin-avionics-own-barometer-picture",
+            "why": "It reuses mounts most vehicles already have and a picture of the very instrument it is, and needs no paid art",
+            "from": "docs/development/vehicle-fittings-depth.md",
+            "asked": "2026-12-06"
         }
     ]
 }
