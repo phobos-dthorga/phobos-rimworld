@@ -50,6 +50,19 @@ public class CompBeltAccess : ThingComp
         beltsMayTake = Props.startsOn;
     }
 
+    /// <summary>Counted for <see cref="BeltGate"/> while spawned (0.17.1).</summary>
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        BeltGate.Count(this, 1);
+    }
+
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        base.PostDeSpawn(map, mode);
+        BeltGate.Count(this, -1);
+    }
+
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         if (parent.Faction != Faction.OfPlayer) yield break;

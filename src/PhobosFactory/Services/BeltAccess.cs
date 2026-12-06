@@ -56,7 +56,10 @@ public static class BeltAccess
 
     public static void SetBeltsMayTake(CompBeltAccess access, bool value)
     {
+        bool counted = access.parent.Spawned;
+        if (counted) BeltGate.Count(access, -1);
         access.BeltsMayTake = value;
+        if (counted) BeltGate.Count(access, 1);
         string key = access.Props.startsOn
             ? (value ? "PhobosFactory_BeltsMayTakeHopperOn" : "PhobosFactory_BeltsMayTakeHopperOff")
             : (value ? "PhobosFactory_BeltsMayTakeOn" : "PhobosFactory_BeltsMayTakeOff");
@@ -65,7 +68,7 @@ public static class BeltAccess
     }
 
     /// <summary>Whether switched-on storage is directly behind the belt, the one side it may take storage from.</summary>
-    public static bool HasStorageToTakeFrom(Building_Conveyor belt) => SwitchedOnStorage(belt, Behind(belt)) != null;
+    public static bool HasStorageToTakeFrom(Building_Conveyor belt) => BeltGate.PullMatters && SwitchedOnStorage(belt, Behind(belt)) != null;
 
     /// <summary>
     /// Moves the first stack on switched-on storage that its filter allows onto the belt, when
@@ -73,7 +76,7 @@ public static class BeltAccess
     /// </summary>
     public static bool TryTakeFrom(Building_Conveyor belt, Rot4 side)
     {
-        if (side != Behind(belt) || !belt.IsHashIntervalTick(PullScanIntervalTicks) || !belt.HasSpace()) return false;
+        if (!BeltGate.PullMatters || side != Behind(belt) || !belt.IsHashIntervalTick(PullScanIntervalTicks) || !belt.HasSpace()) return false;
         var storage = SwitchedOnStorage(belt, side);
         return storage != null && TakeFirstAllowed(belt, storage);
     }
@@ -113,7 +116,7 @@ public static class BeltAccess
     /// <summary>Whether a factory machine may treat this input cell like a factory hopper.</summary>
     public static bool FeedsInputCell(IntVec3 cell, Map? map)
     {
-        if (map == null || !cell.InBounds(map)) return false;
+        if (!BeltGate.PullMatters || map == null || !cell.InBounds(map)) return false;
         foreach (var thing in map.thingGrid.ThingsListAtFast(cell))
         {
             if (thing is Building_Storage storage && IsSwitchedOn(storage)) return true;

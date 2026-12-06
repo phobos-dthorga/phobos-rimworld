@@ -19,12 +19,14 @@ namespace Phobos.Factory;
 /// instead (<see cref="BeltAccess.TryTakeFrom"/>); storage at the belt's sides is left alone, so belts can run
 /// past it. VFE Factory's order of sides is kept, so storage behind a belt goes before a hopper at its side.</item>
 /// </list>
+/// Since 0.17.1 both return at once while <see cref="BeltGate"/> counts nothing for them to do, which is most belts in most colonies.
 /// </summary>
 [HarmonyPatch(typeof(Building_Conveyor), "TryPullFromDir")]
 public static class TryPullFromDirPatch
 {
     public static bool Prefix(Building_Conveyor __instance, Rot4 dir, ref bool __result)
     {
+        if (!BeltGate.PrefixMatters) return true;
         var storage = BeltAccess.StorageBeside(__instance, dir);
         if (storage == null) return true;
         if (BeltAccess.RefusesBelts(storage))

@@ -19,6 +19,17 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   hopper's four stacks too. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.17.1] - 2026-12-07 - Draft
+
+Not yet tested in game. No setting is new.
+
+### Fixed
+
+- **Belts cost less when nothing of ours concerns them** (the owner's performance recording of 6 Dec 2026, where a belt's pull
+  took 0.2 ms a tick, our largest cost while ticking): the mod now counts, as storage is built, removed or switched, the hoppers
+  switched off or obeying their filter and the ordinary storage switched on. While there are none, a belt's pull, and a machine's
+  input cell, go straight to VFE Factory's own code. Belts behave exactly as before.
+
 ## [0.17.0] - 2026-12-06 - Draft
 
 The UI kit and a third code tidy, built over several commits; this entry grows as they land. Not yet tested in game. No setting is new. The design is docs/development/ui-kit-2026-12-06.md.

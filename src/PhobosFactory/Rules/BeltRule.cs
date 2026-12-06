@@ -23,6 +23,12 @@ public static class BeltRule
     /// <summary>Whether this is a hopper the player has switched off, which belts must leave alone.</summary>
     public static bool RefusesBelts(bool mayTake, bool startsOn) => !mayTake && startsOn;
 
+    /// <summary>
+    /// Whether the belt pull's prefix has anything to do at this storage (0.17.1): a hopper switched off, which belts leave alone, or
+    /// one whose Def asks belts to obey its filter. Anywhere else VFE Factory's own pull runs unchanged.
+    /// </summary>
+    public static bool PrefixActs(bool mayTake, bool startsOn, bool obeysFilter) => RefusesBelts(mayTake, startsOn) || obeysFilter;
+
     /// <summary>Whether inspect text mentions the switch: only when it differs from where it started.</summary>
     public static bool ShowsInInspect(bool mayTake, bool startsOn) => mayTake != startsOn;
 }

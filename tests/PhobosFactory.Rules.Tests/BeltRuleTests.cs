@@ -20,6 +20,17 @@ public class BeltRuleTests
         Assert.False(BeltRule.IsStuck(waiting: false, heldStacks: 0));
 
     [Fact]
+    public void ThePrefixActsOnlyAtASwitchedOffHopperOrOneThatObeysItsFilter()
+    {
+        Assert.True(BeltRule.PrefixActs(mayTake: false, startsOn: true, obeysFilter: false));
+        Assert.True(BeltRule.PrefixActs(mayTake: true, startsOn: true, obeysFilter: true));
+        // A hopper left on and ordinary storage either way leave the pull as VFE Factory wrote it.
+        Assert.False(BeltRule.PrefixActs(mayTake: true, startsOn: true, obeysFilter: false));
+        Assert.False(BeltRule.PrefixActs(mayTake: true, startsOn: false, obeysFilter: false));
+        Assert.False(BeltRule.PrefixActs(mayTake: false, startsOn: false, obeysFilter: false));
+    }
+
+    [Fact]
     public void AHopperSwitchedOffRefusesBelts()
     {
         Assert.True(BeltRule.RefusesBelts(mayTake: false, startsOn: true));
