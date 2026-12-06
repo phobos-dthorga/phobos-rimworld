@@ -258,9 +258,10 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 picture reaches home only over a data link, through the relays here (`RelayNodes.BestChain`), as a colony's radar data link does; it needs
 nothing new of them.
 
-**Leaned on by radio from orbit** ([radio from a home in orbit](radio-from-orbit.md#relays), designed 6 Dec 2026, not built): an orbital
+**Leaned on by radio from orbit** ([radio from a home in orbit](radio-from-orbit.md#relays), designed 6 Dec 2026, slices 1 and 2 built): an orbital
 home is a relay over its region, and mail held at it goes on through the relays and holders on the ground; with its circling setting
-on, a chain through it stands only during its passes. It needs nothing new of them.
+on, a chain through it stands only during its passes. It needs nothing new of them. OH10 lets a backbone dish link reach it while
+it is in view, so it can join the backbone as one more node.
 
 **Leaned on by the satellite planner** ([satellite planner](satellite-planner.md), designed 6 Dec 2026, not built): satellites are relays,
 and the planner shows each one's cover through the day once the planet turns under its orbit; it needs nothing new of them.

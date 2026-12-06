@@ -1,7 +1,8 @@
 # Radio from a home in orbit (6 Dec 2026)
 
 **Status (6 Dec 2026):** **slice 1 (OH1, OH2) is built** in Radio Framework 0.249.0, not yet tested in game (rows 1981, 1982), and
-**slice 2 (OH4) in 0.251.0** (row 1984, untested); OH3, OH5 to OH9 are designed, not built. The owner chose by card what to build (all of them) and how; the order of slices below is the agent's, for the
+**slice 2 (OH4) in 0.251.0** (row 1984, untested); OH3, OH5 to OH10 are designed, not built (OH10 added on the owner's "Yes, add OH10", 6 Dec 2026, after a review of what still
+worked from the ground only). The owner chose by card what to build (all of them) and how; the order of slices below is the agent's, for the
 owner to revise. Each slice is built on the owner's word (slice 1: "Go ahead with slice 1"; slice 2: "Go ahead with slice 2", both 6 Dec 2026).
 
 **Where it came from.** The owner, 6 Dec 2026, with a home in orbit (the gravship Audeamus): "Currently, mail, and likely other
@@ -60,6 +61,9 @@ itself again.
 - **A space radio telescope** [O] (OH8).
 - **Contests from orbit** [O] (OH9).
 
+**3. The rest works from orbit** [O] (OH10; "Yes, add OH10 and go ahead with OH3 + OH5", 6 Dec 2026), after a review of the code
+with the other sessions: four things no other row covered.
+
 **3. The ionosphere.** **[O] "Live limit from the HF sky"** (the agent's lean). The options put:
 - **The live limit from the HF model's own sky** [O].
 - Keep the fixed 12 MHz.
@@ -85,6 +89,7 @@ footprint"** (the agent's lean). The options put:
 | **OH7** | **Deploy satellites from orbit** [O] | A small **satellite deployer** built on an orbital home: a satellite loaded in it is pushed out with no rocket and no silo. It takes the station's height and, with OH6 on, its plane; it cannot reach geostationary orbit (that stays the silo's, with its rocket). Real: CubeSats are pushed out of the space station [unverified]. **Needs a picture** (paid art, the owner's pick) | As a launch today |
 | **OH8** | **A space radio telescope** [O] | A radio telescope may stand on an orbital home: no air above it, and the station's own machines still count as noise. With one of the colony's ground telescopes also working, the two are **one telescope as wide as the distance between them** (space VLBI: Japan's HALCA, 1997, and Russia's RadioAstron, 2011 [unverified]): the pair counts as the next size up for what it can make out [A: the exact gain is to be fitted to the [huge telescopes](radio-huge-telescopes.md)' rules before it is built] | One check of the pair when a strip is worked |
 | **OH9** | **Contests from orbit** [O] | An orbital home takes part in a contest on VHF and UHF, scoring the stations in its footprint (or in its passes, with OH6). HF contests stay on the ground: they are skywave. Real: satellite contacts, and the space station's school contacts (ARISS) [unverified] | As a contest today |
+| **OH10** | **The rest works from orbit** [O] | Four places still assumed the ground (review of 6 Dec 2026, with the other sessions): (1) **a dish link of the backbone, and a link dish's aim, reach a home in orbit** while it is in view, as a ground station tracks a space station (`Backbone`, `CompLinkBeam`'s refusal); with OH6 on, only during its passes; (2) **a Yagi may be aimed at it** the same way (`CompYagi`); (3) **a jammer in orbit drowns the towns in its footprint** (`Jammers`' allies, by `SpacePath.InView` in place of tiles apart); (4) **a pirate station speaks to a home in orbit on VHF** when the home is in view above it (`RadioPropaganda.AirOf`), since HF mostly cannot reach it (OH4). With them, **a place is described as above the town beneath it** rather than far from every one (`WorldDistance`). Warnings of hostile towns "near" stay the ground's: nothing on the ground is near a station 400 km up [A] | As each is today: one more in-view check where a layer check stood |
 
 ## Which checks change
 
@@ -134,16 +139,19 @@ Each its own commit, its changelog entry with it:
 
 1. **OH1 and OH2**: the fix. They make no sense apart: the rule is what the mail needs.
 2. **OH4**: the live ionosphere, on its own, as it changes built behaviour.
-3. **OH3 and OH5**: satellites and the mailbox in orbit.
-4. **OH6** alone: it changes built behaviour for every orbital home, so it is tested alone. The setting, the wizard row and the
+3. **OH3 and OH5**: satellites and the mailbox in orbit, with the satellite lists that skipped a home in orbit (the passes window, the
+   planner's needs, a space telescope's tapes).
+4. **OH10**: the rest works from orbit, before OH6, so that OH6 changes one rule rather than finds new gaps.
+5. **OH6** alone: it changes built behaviour for every orbital home, so it is tested alone. The setting, the wizard row and the
    page's new version go with it.
-5. **OH9**, then **OH7** (its picture first, by the owner's pick), then **OH8**.
+6. **OH9**, then **OH7** (its picture first, by the owner's pick), then **OH8**.
 
 ## Relays
 
 Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.md#relays)): an orbital home **is** a relay over its
 region since 0.100.0, and mail held at it (OH5) goes on through the relays and holders the ground has; it needs nothing new of
-them. With OH6 on, a chain through the station stands only during its passes.
+them. With OH6 on, a chain through the station stands only during its passes. OH10 lets the backbone's dish links reach the station while it
+is in view, so it joins the backbone as a node like any home; nothing new is asked of the relays.
 
 ## Sources
 
