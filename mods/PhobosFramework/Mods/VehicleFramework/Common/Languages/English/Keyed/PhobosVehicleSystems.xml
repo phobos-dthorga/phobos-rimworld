@@ -495,6 +495,8 @@
   <PhobosVehicleSystems_RepairWaitingMechanic>{WORK}: everything is aboard, waiting for a mechanic.</PhobosVehicleSystems_RepairWaitingMechanic>
   <PhobosVehicleSystems_RepairNeeds>{WORK}: needs {SUPPLIES} in its cargo.</PhobosVehicleSystems_RepairNeeds>
   <PhobosVehicleSystems_RepairNeedsOr>{WORK}: needs {SUPPLIES} in its cargo, or one of these instead: {OTHERS}.</PhobosVehicleSystems_RepairNeedsOr>
+  <PhobosVehicleSystems_RepairMadeAt>None of it is here yet: {LIST}.</PhobosVehicleSystems_RepairMadeAt>
+  <PhobosVehicleSystems_RepairMadeAtItem>{SUPPLY} is made at a {BENCH}</PhobosVehicleSystems_RepairMadeAtItem>
   <PhobosVehicleSystems_RepairReplaced>{MECHANIC} fitted a new {PART} to the {VEHICLE}.</PhobosVehicleSystems_RepairReplaced>
   <PhobosVehicleSystems_RepairReline>re-lining the {PART}</PhobosVehicleSystems_RepairReline>
   <PhobosVehicleSystems_RepairRelined>{MECHANIC} re-lined the {PART} of the {VEHICLE} with fresh panels. It catches spall as when new.</PhobosVehicleSystems_RepairRelined>

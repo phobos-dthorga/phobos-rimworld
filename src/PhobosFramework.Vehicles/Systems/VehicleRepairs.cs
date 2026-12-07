@@ -492,9 +492,32 @@ public sealed class VehicleRepairs
     {
         if (repair.NeedsRig && !comp.Fittings.AtRig()) return "PhobosVehicleSystems_RepairNeedsRig".Translate(repair.Label.CapitalizeFirst().Named("WORK"), VehicleFittings.RigReach.Named("CELLS")).Resolve();
         string own = repair.Options[0].Select(line => line.def.label + " x" + line.count).ToCommaList(useAnd: true);
-        if (repair.Options.Count == 1) return "PhobosVehicleSystems_RepairNeeds".Translate(repair.Label.CapitalizeFirst().Named("WORK"), own.Named("SUPPLIES")).Resolve();
-        string others = repair.Options.Skip(1).Select(o => o[0].def.label).ToCommaList(useAnd: false);
-        return "PhobosVehicleSystems_RepairNeedsOr".Translate(repair.Label.CapitalizeFirst().Named("WORK"), own.Named("SUPPLIES"), others.Named("OTHERS")).Resolve();
+        string needs;
+        if (repair.Options.Count == 1) needs = "PhobosVehicleSystems_RepairNeeds".Translate(repair.Label.CapitalizeFirst().Named("WORK"), own.Named("SUPPLIES")).Resolve();
+        else
+        {
+            string others = repair.Options.Skip(1).Select(o => o[0].def.label).ToCommaList(useAnd: false);
+            needs = "PhobosVehicleSystems_RepairNeedsOr".Translate(repair.Label.CapitalizeFirst().Named("WORK"), own.Named("SUPPLIES"), others.Named("OTHERS")).Resolve();
+        }
+        return MadeAtLine(repair) is { } madeAt ? needs + " " + madeAt : needs;
+    }
+
+    /// <summary>
+    /// Where the supplies of the first way of paying that are nowhere on the vehicle's map are made (Framework 0.536.0; the owner's report of
+    /// 8 Dec 2026: broken glass was never re-glazed while nobody made a laminated pane, and nothing said where one comes from). Null when
+    /// every one is on the map, the vehicle is away, or none of the missing is made at a bench.
+    /// </summary>
+    string? MadeAtLine(RepairWork repair)
+    {
+        if (comp.Vehicle.MapHeld is not { } map) return null;
+        var missing = new List<string>();
+        foreach ((ThingDef def, int _) in repair.Options[0])
+        {
+            if (map.listerThings.ThingsOfDef(def).Count > 0 || comp.CountInCargo(def) > 0) continue;
+            if (Phobos.Framework.Items.MadeAt.Bench(def) is { } bench)
+                missing.Add("PhobosVehicleSystems_RepairMadeAtItem".Translate(def.label.Named("SUPPLY"), bench.label.Named("BENCH")).Resolve());
+        }
+        return missing.Count == 0 ? null : "PhobosVehicleSystems_RepairMadeAt".Translate(missing.ToCommaList(useAnd: true).Named("LIST")).Resolve();
     }
 
     /// <summary>Does the first ready repair, using its supplies from the cargo, and says so. False when none is ready.</summary>

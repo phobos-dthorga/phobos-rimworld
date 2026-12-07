@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.536.0] - 2026-12-08 - Draft
+
+### Changed
+
+- **A vehicle waiting on a supply nobody has says where it is made** (the owner's report of 8 Dec 2026: broken windscreens
+  everywhere and none re-glazed): re-glazing needs a laminated pane (or armoured panes), and none had ever been made, but nothing
+  said so. A repair's waiting line now adds, for each supply not on the map, the bench that makes it ("laminated pane is made at a
+  machining table"). It works for every repair, not only glass.
+- **The glass-gone alert says how glass is put back**: it wrongly told you to load panes into the cargo by hand. Haulers bring them
+  from your stores; it now says so, and names the chain (plastic film from chemfuel, then laminated panes, armoured panes or vision
+  blocks, all at a machining table).
+
 ## [0.535.0] - 2026-12-08 - Draft
 
 ### Added
