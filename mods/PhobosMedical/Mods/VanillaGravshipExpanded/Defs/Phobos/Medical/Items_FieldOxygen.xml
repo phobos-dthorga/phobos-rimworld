@@ -13,6 +13,8 @@
       <drawSize>0.8</drawSize>
     </graphicData>
     <stackLimit>10</stackLimit>
+    <!-- A lit wick counts down only in CompExplosive's tick, so the kit ticks as the game's mortar shells do (NF4, the new-mods review). -->
+    <tickerType>Normal</tickerType>
     <techLevel>Industrial</techLevel>
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>

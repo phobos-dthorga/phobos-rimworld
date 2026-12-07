@@ -6,6 +6,11 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A burning field oxygen kit goes off again** (NF4, the new-mods review of 7 Dec 2026): its wick lit but never burned down, since the
+  kit had no tick, and the game said so at start. It now ticks as the game's mortar shells do.
+
 ### Changed
 
 - **The burns and radiation chapters open with a painted scene** (the owner's picks, 5 Dec 2026). Docs only.
