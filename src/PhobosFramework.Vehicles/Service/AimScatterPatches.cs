@@ -73,6 +73,7 @@ public static class FrameworkTurretScatterPace
         "CloseAirSupport.Flight.VtolVehicleTurret:FireTurret",
         "EA6BProwler.Flight.VtolVehicleTurret:FireTurret",
         "VTOLVehicle.VtolVehicleTurret:FireTurret",
+        "VTOLSupplemental.FixedWing.VtolVehicleTurret:FireTurret",
     };
 
     static bool Prepare() => Found().GetEnumerator().MoveNext();
@@ -109,6 +110,7 @@ public static class FrameworkTurretAimSway
         "CloseAirSupport.Flight.VtolVehicleTurret:FireTurretCEFromFirePoint",
         "EA6BProwler.Flight.VtolVehicleTurret:FireTurretCEFromFirePoint",
         "VTOLVehicle.VtolVehicleTurret:FireTurretCEFromFirePoint",
+        "VTOLSupplemental.FixedWing.VtolVehicleTurret:FireTurretCEFromFirePoint",
     };
 
     static bool Prepare() => OptionalMods.IsActive(OptionalMods.CombatExtended) && Found().GetEnumerator().MoveNext();

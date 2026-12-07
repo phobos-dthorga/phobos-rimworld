@@ -51,6 +51,11 @@ public static class AuthorFlares
         Add(found, AccessTools.TypeByName("TransportHelicopters.CompFlareDispenser"), AccessTools.Field("TransportHelicopters.CompFlareDispenser:flares"),
             AccessTools.PropertyGetter("TransportHelicopters.CompFlareDispenser:Installed"),
             AccessTools.Field("TransportHelicopters.CompProperties_FlareDispenser:flaresPerSalvo"));
+        // Supplemental Framework for VTOL Vehicle swaps the four mods' dispensers (and the C-130's) for its own copy at start, while its
+        // flare takeover is on (NF1 in docs/development/new-mods-review-2026-12-07.md); the same shape, read 7 Dec 2026.
+        Add(found, AccessTools.TypeByName("VTOLSupplemental.Transport.CompFlareDispenser"), AccessTools.Field("VTOLSupplemental.Transport.CompFlareDispenser:flares"),
+            AccessTools.PropertyGetter("VTOLSupplemental.Transport.CompFlareDispenser:Installed"),
+            AccessTools.Field("VTOLSupplemental.Transport.CompProperties_FlareDispenser:flaresPerSalvo"));
         return found;
     }
 

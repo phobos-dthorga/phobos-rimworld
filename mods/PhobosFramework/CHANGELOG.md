@@ -6,6 +6,12 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ### Fixed
 
+- **One stock of flares again with Supplemental Framework for VTOL Vehicle** (NF1, the new-mods review of 7 Dec 2026): that mod swaps the
+  Hind's, Mongoose's, Prowler's, Chinook's, Caracal's, Griffon's and C-130's flare dispensers for its own, which our "his stock, our world
+  map" rule did not know, so our dispensers were offered again beside his. It now reads that dispenser too, so the C-130 joins the rule.
+- **The C-130's guns scatter by their accuracy as the other jets' do** (NF3): its turrets are Supplemental Framework for VTOL Vehicle's
+  own, now patched like the jets' copies, with Combat Extended as without.
+
 - **A new Framework version no longer changes every mod built against it** (the owner's card of 7 Dec 2026): every assembly's own
   version is now its first number only (0.0.0.0), with the real version kept as its file and product version, so a mod whose code is
   unchanged builds to the same bytes and is no longer offered for reinstall. Every mod's assembly changes once, with this. For

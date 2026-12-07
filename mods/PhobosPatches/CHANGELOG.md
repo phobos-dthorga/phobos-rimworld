@@ -6,6 +6,16 @@ says the owner tested it.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Aircraft rearming and sorties work with Supplemental Framework for VTOL Vehicle** (NF2 and NF3, the new-mods review of 7 Dec 2026):
+  that mod takes over the Hind's and the Mongoose's ground rearm with its own copy, and the C-130 flies on its fixed-wing copy, so rearming
+  kept to one kind of ammunition on neither, and the C-130 had none of our sortie rules. Both copies are now patched like the authors'
+  own, and this part now loads with that mod or Transport Helicopters as well.
+- **Rearm and refuel work follows the aircraft mod's own work** (NF2): our armourers' copies of the Hind's and Mongoose's rearming and
+  the transport helicopters' flare loading now take whatever work the author's own copy does once the game has loaded, so with that
+  mod's takeover on or off, armourers do the same work as the haulers.
+
 ### Changed
 
 - **Each part reads the mod's version from its product version** (7 Dec 2026): assemblies now carry only the first number as their own

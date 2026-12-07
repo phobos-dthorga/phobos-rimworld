@@ -26,6 +26,8 @@ internal static class FixedWingCopies
         new("potemkinvillager.av8bharrier", "the Harrier", "AV8BHarrier.Flight", "HFW_RearmVehicle"),
         new("potemkinvillager.CloseAirSupport", "the A-10 and Su-25", "CloseAirSupport.Flight", "CAS_RearmVehicle"),
         new("potemkinvillager.ea6bprowler", "the Prowler", "EA6BProwler.Flight", "PRW_RearmVehicle"),
+        // Supplemental Framework for VTOL Vehicle's own copy, which the C-130 flies on (NF3 in the new-mods review, read 7 Dec 2026).
+        new("potemkinvillager.vtolsupplemental", "the C-130 and other aircraft on the shared framework", "VTOLSupplemental.FixedWing", "VSFW_RearmVehicle"),
     };
 
     /// <summary>The copies of the jet mods that are active.</summary>
