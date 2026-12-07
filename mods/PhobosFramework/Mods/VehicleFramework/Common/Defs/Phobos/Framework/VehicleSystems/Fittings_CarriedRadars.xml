@@ -221,10 +221,11 @@
   <!-- RMV5 (slice 22; the owner's "Build it now", 8 Dec 2026): a boat's marine radar on its radar scanner mount (Loadouts_Default.xml), never
        on a submarine. X band, as most real marine radars are (RD30's sourcing); 10 kW peak, 30 dBi, all round, the scanner 6 m above the
        water [authored, sized between a small boat's 4 kW set and a ship's 25 kW]. It tells no moving echo from the sea's, so it sees boats
-       still or moving, and pays the sea's clutter for anything low, as a real one does in a swell. 10 A while on [authored]. No picture of its
-       own yet: the scanner is not drawn on the boat (the paid art is the owner's call, config/decisions.json). -->
+       still or moving, and pays the sea's clutter for anything low, as a real one does in a swell. 10 A while on [authored]. Its pictures are the owner's
+       picks of 8 Dec 2026 (the card "Buy it, up to US$0.30"; Framework 0.543.0): the scanner drawn on the boat, and the crated part as its icon. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_MarineRadar</defName>
+    <iconPath>Phobos/VehicleSystems/Things/MarineRadar</iconPath>
     <label>marine radar</label>
     <description>A turning radar scanner on a short mast, with its display at the helm. Switched on, it sees other boats all round, still or moving, and aircraft flying low over the sea, on its own scope; waves hide what is small and close to the water. Switched on, it transmits: it draws power, wears its part, and other factions' stations can hear it.</description>
     <roles><li>RadarMount</li></roles>
@@ -262,6 +263,19 @@
         <sectorDegrees>360</sectorDegrees>
         <mountMetres>6</mountMetres>
         <seesVessels>true</seesVessels>
+      </li>
+      <!-- The open-array scanner seen from above, about 2.7 m long [authored, a small ship's 9 ft array], on the boat's middle line where nobody
+           placed it (FittingPictureRule.DefaultFront); to revise once seen in game. -->
+      <li Class="Phobos.VehicleSystems.PhobosFittingPictureExtension">
+        <look>
+          <graphicData>
+            <texPath>Phobos/VehicleSystems/Overlays/MarineRadar</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(1.8, 1.2)</drawSize>
+            <shaderType>Cutout</shaderType>
+            <layer>4</layer>
+          </graphicData>
+        </look>
       </li>
     </modExtensions>
   </Phobos.VehicleSystems.PhobosVehicleFittingDef>

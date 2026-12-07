@@ -4,6 +4,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.544.0] - 2026-12-08 - Draft
+
+### Added
+
+- **The marine radar is drawn on the boat** (the owner's picks of 8 Dec 2026, from the card on the radar's picture): its long scanner on
+  the boat's middle line while it is fitted, and the crated part as its icon in the fitting lists.
+
 ## [0.543.0] - 2026-12-08 - Draft
 
 ### Added

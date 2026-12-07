@@ -1,26 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "marine-radar-picture",
-      "question": "Should the marine radar's scanner be drawn on the boat, with a paid picture?",
-      "context": "The marine radar (slice 22, Framework 0.538.0) works but is not drawn: the boat looks the same with or without it. The rule that an upgrade and the picture agree asks for one. A turning scanner on a short mast, one facing (it is round from above), as an overlay, about two tries at US$0.055 each.",
-      "options": [
-        {
-          "id": "buy",
-          "label": "Buy it, up to US$0.30",
-          "detail": "Two tries, offered on the Picks page"
-        },
-        {
-          "id": "later",
-          "label": "Later",
-          "detail": "Leave it undrawn for now"
-        }
-      ],
-      "lean": "buy",
-      "why": "It is cheap, and a fitting the player cannot see breaks the upgrade-and-picture rule",
-      "from": "docs/development/radar-on-the-move.md",
-      "asked": "2026-12-08"
-    }
-  ]
+  "decisions": []
 }

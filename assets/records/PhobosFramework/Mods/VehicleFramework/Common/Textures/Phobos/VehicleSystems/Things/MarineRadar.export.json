@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Things/MarineRadar.png",
+  "source": "assets/phobos-radio/generated/marine-radar-item/marine-radar-item-1.png",
+  "source_sha256": "a8dc7bf03dc73b085c9d1b81a397b1fcdf270066375e87519d7b5bd62b315477",
+  "target_sha256": "375bf5aeb25598976e3ff48983ce15df89b6f1a63f52572d33c86c283a06d0fd",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "a8dc7bf03dc73b085c9d1b81a397b1fcdf270066375e87519d7b5bd62b315477",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-08T07:45:12",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

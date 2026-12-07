@@ -425,6 +425,7 @@
       "no box opens": ["aircraft.unattended-launch"],
       "it flies on with a message saying so": ["aircraft.unattended-accepted"]
     }},
+    "2111": [{"key": "vehicles.fitting-picture", "variant": "PhobosFitting_MarineRadar"}],
     "2105": {"parts": {
       "the array joins the sets": [{"key": "radio.direction-mast"}],
       "the mast draws orange lines": [{"key": "radio.direction-bearing", "variant": "Map", "detail": "*"}]
