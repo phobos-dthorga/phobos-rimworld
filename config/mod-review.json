@@ -1,0 +1,4 @@
+{
+  "_about": "scripts/mod-review.py: the package-ID prefixes of our own mods, listed apart in a review and not judged. The design's topic tags come with its tie-in hints (docs/development/mod-review-tool.md, step 5).",
+  "ourPrefixes": ["phobosdthorga."]
+}

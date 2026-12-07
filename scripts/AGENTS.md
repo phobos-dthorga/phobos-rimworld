@@ -34,6 +34,7 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
 | Which active mods are ready for a game version | `version-readiness.py` | `rimworld-readiness.md` |
 | The settings the owner plays with | `mod-settings.py` | `rimworld-settings.md` |
 | The owner's mod list | `refresh-mod-list.py` | this file, below |
+| Which mods are new, switched or updated since the last review, and whether each is safe (`accept --apply` once the owner has read it) | `mod-review.py` | `mod-review.md` |
 | A mod's Workshop page and comments; a Steam collection | `workshop-research.py` | `workshop.md` |
 | What updating or going back would change | `installs.py` | `installs.md` |
 | The code behind a changelog entry | `changes.py` | `changes.md` |

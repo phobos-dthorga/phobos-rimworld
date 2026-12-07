@@ -111,6 +111,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | The settings the owner plays with | `python scripts/mod-settings.py` |
 | The modders' reference site; types with no summary | `python scripts/reference-site.py` |
 | The owner's mod list | `python scripts/refresh-mod-list.py` |
+| Which mods are new, switched or updated since the last review, and whether each is safe | `python scripts/mod-review.py` |
 | A mod's Workshop page, comments, a collection | `python scripts/workshop-research.py` |
 | A mod's version, everywhere it is written | `python scripts/release.py constants` |
 | A mod's Workshop page, change notes and upload state | `python scripts/workshop.py` (`status`, `show`, `notes`) |
