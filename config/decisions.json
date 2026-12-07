@@ -125,6 +125,126 @@
       "why": "Upgrades tuned before the base jammers are played would be guesses on guesses",
       "from": "docs/development/radio-jammers.md#an-order-of-slices-a",
       "asked": "2026-12-06"
+    },
+    {
+      "id": "vsf-startup-report",
+      "question": "Draft a report to potemkinvillager about the VTOL framework's 88-second start-up cost?",
+      "context": "Supplemental Framework for VTOL Vehicle spends 87.5 s of every start in Takeover.Run (startup-impact, both launches with today's list). For each mechanic it takes over, it asks Harmony about every patched method in the game, so a large list pays most. Agents only draft; you post.",
+      "options": [
+        {
+          "id": "draft",
+          "label": "Draft it",
+          "detail": "A plain report for your tracker, with the loop and a suggested fix (gather the patch list once)"
+        },
+        {
+          "id": "wait",
+          "label": "Wait a week",
+          "detail": "The mod is new today; see whether its next update changes it"
+        },
+        {
+          "id": "no",
+          "label": "No report",
+          "detail": "Live with the wait, or switch takeovers off in its settings"
+        }
+      ],
+      "lean": "draft",
+      "why": "88 s at every start is dire on any large list, the cause is one loop, and the author answers players the same day",
+      "from": "docs/development/new-mods-review-2026-12-07.md#questions-for-the-owner",
+      "asked": "2026-12-07"
+    },
+    {
+      "id": "weathering-on",
+      "question": "Switch Weathering on?",
+      "context": "It ages, dirties and rusts buildings, faster in bad weather, with a restore order. No Harmony; stat parts on benches and doors. It reads the weather and never chooses it, so our forecasts are untouched. Its author is active (new toggles 6 Dec).",
+      "options": [
+        {
+          "id": "on",
+          "label": "Switch it on",
+          "detail": "And a forecast line about weather that ages buildings faster (NM14) later"
+        },
+        {
+          "id": "off",
+          "label": "Leave it off",
+          "detail": "Keep it subscribed for later"
+        }
+      ],
+      "lean": "on",
+      "why": "No conflict found with our mods, and it gives our weather something to matter for",
+      "from": "docs/development/new-mods-review-2026-12-07.md#questions-for-the-owner",
+      "asked": "2026-12-07"
+    },
+    {
+      "id": "vehicleraid-framework",
+      "question": "VehicleRaid Framework: switch it on, study it first, or leave it?",
+      "context": "Raids with vehicles. About 278 Harmony patches deep in Vehicle Framework, several on methods we patch (CanMoveFinal, DisembarkPawn, CanLaunchWithCargoCapacity). Players report a crash with Yet another Optimizer, which you do not run. Its source is public.",
+      "options": [
+        {
+          "id": "study",
+          "label": "Study it first",
+          "detail": "Read its source against our patches, then decide (NM15)"
+        },
+        {
+          "id": "on",
+          "label": "Switch it on now",
+          "detail": "Try it, with a save made first"
+        },
+        {
+          "id": "off",
+          "label": "Leave it off",
+          "detail": "No study for now"
+        }
+      ],
+      "lean": "study",
+      "why": "It is the riskiest of the new mods to our vehicle code, and its source makes a study cheap",
+      "from": "docs/development/new-mods-review-2026-12-07.md#questions-for-the-owner",
+      "asked": "2026-12-07"
+    },
+    {
+      "id": "deltav-wait",
+      "question": "RimExodus Delta-V and Launch into empty space: wait, or try them?",
+      "context": "Delta-V is an alpha with about 254 patches on gravship code we read, and it changes the game's Mass stat. It needs Launch into empty space, which declares RimWorld 1.6 only. Both would matter to radio from orbit (OH7, OH8).",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Wait",
+          "detail": "Until Launch into empty space declares 1.7 and Delta-V leaves alpha"
+        },
+        {
+          "id": "try",
+          "label": "Try them",
+          "detail": "On a test colony, not the main save"
+        }
+      ],
+      "lean": "wait",
+      "why": "An alpha on a 1.6-only base, touching code we read, is a lot of risk for a colony you care about",
+      "from": "docs/development/new-mods-review-2026-12-07.md#questions-for-the-owner",
+      "asked": "2026-12-07"
+    },
+    {
+      "id": "new-mods-fixes-who",
+      "question": "Who takes the faults the review found, and the review tool?",
+      "context": "NF1 to NF3: the VTOL framework swaps the aircraft mods' types at start, so our one-stock flares (six aircraft), the Hind's and Mongoose's one-kind rearming, and the C-130's rearm and aim scatter miss. NF4: about 42 config errors in our Defs. The review tool is designed in docs/development/mod-review-tool.md.",
+      "options": [
+        {
+          "id": "aircraft-first",
+          "label": "Aircraft faults first, tool by the Companion session",
+          "detail": "NF1 to NF3 done together (the NF6 way), then NF4; the free Companion and kit session builds the tool"
+        },
+        {
+          "id": "tool-first",
+          "label": "The tool first",
+          "detail": "Build the review tool, then the faults"
+        },
+        {
+          "id": "later",
+          "label": "Later",
+          "detail": "Keep them in the record for now"
+        }
+      ],
+      "lean": "aircraft-first",
+      "why": "Your 6 Dec card (one stock: his) is broken on six aircraft today, and the C-130 is new and missing our fixes",
+      "from": "docs/development/new-mods-review-2026-12-07.md#questions-for-the-owner",
+      "asked": "2026-12-07"
     }
   ]
 }

@@ -143,6 +143,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Vehicles at Work](vehicles-at-work-tie-ins.md) (19 Nov 2026): what we gain from it and learn from it, VW1 to VW7. VW1 to VW3 built; two faults fixed.
 - [The authors' override contract](vehicle-author-overrides.md) (13 Nov 2026): what another author can set for their vehicles. Record only.
 - [What four new mods teach us](four-mods-study-2026-11-21.md) (21 Nov 2026): Farm and Ranch, Moving Parts, Realistic Rain; LM1 to LM11. LM1, LM2 building.
+- [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
 
 ### Research and figures
 
@@ -280,6 +281,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 ## The owner's game and tools
 
 - [The owner's mod list](owner-mod-list.md): every mod the owner has on, with suggestions; written by `refresh-mod-list.py`. Living.
+- [A new-mods review tool](mod-review-tool.md) (7 Dec 2026): one command and a Companion page for each new batch of mods. Design.
 - [RimWorld modding reference](rimworld-modding-reference.md) (18 Oct 2026): versions, About.xml, load folders, Ludeon's EULA. Reference.
 - [Mod installs](mod-installs.md) (18 Nov 2026): updates, going back, backups, builds and textures; Companion's Mods page.
 - [The AGENTS.md split](agents-split-2026-11-21.md) (21 Nov 2026): where each of the 99 rules went; the root 56 to 14 KB. Built.

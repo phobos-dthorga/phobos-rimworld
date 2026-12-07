@@ -1,0 +1,228 @@
+# New mods since 23 Nov: checks, faults found and tie-ins (7 Dec 2026)
+
+**Status (7 Dec 2026):** record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
+are proposals for the owner; the owner's mod list was refreshed in its own commit the same day.
+
+**A research record.** The owner, 7 December 2026: "I have added many new mods to my Rimworld game … do not only a bunch of checks
+on them to make sure everything is okay for both my game and our own mods, but also, check for any worthy tie-ins between our mods
+… keep the ones which are activated and *possibly* make use of the *new ones* which are *only deactivated* right at this moment.
+… This is strictly a research and record purview." The owner's cards the same day: the baseline is the last recorded list (23 Nov
+2026), the list is refreshed, the open sessions are asked what they build next, and the review tool is designed but not built
+([mod-review-tool.md](mod-review-tool.md)).
+
+How to read it:
+
+- **[tool]** was shown by one of our tools on 7 Dec 2026 (the command is named); **[code]** was read in source: ours, the source a
+  mod ships in its folder, or our decompile of a mod with no public source (`.local/decompiled/VTOLSupplemental-1.7-2026-12-07`, made
+  7 Dec 2026 from the installed build; it stays in `.local/` and is summarised here in our words); **[page]** is a mod's Workshop page and
+  its newest comments (`scripts/workshop-research.py report`, 7 Dec 2026); **[I]** is our inference; **[A]** is the agent's choice, for
+  the owner to revise.
+- **NF rows** are faults of ours the review turned up. **NM rows** are tie-in proposals in the
+  [cross-links record's](soft-dependency-crosslinks.md) layout: each says what it **lets** the player do, what it **stops**, and how it
+  **changes** play. Kinds: **XML**, **C#** (by name), **hook**.
+- Authors are named with their Workshop page; Steam only hosts their work.
+
+## Read this first
+
+1. **Supplemental Framework for VTOL Vehicle takes over parts of the other aircraft mods at start-up, and four fixes of ours lose
+   their aim** [tool, code]. It removes the Hind's, Mongoose's, Transport Helicopters', Close Air Support's and the Prowler's own
+   Harmony patches for the mechanics it carries, and swaps their components, jobs and turrets for its own types (the log: "Took over
+   126 mechanic copies from older mods; 19 settings imported; 156 components, buildings, jobs and turrets now the framework's").
+   Our code that reads those mods' types by name now misses:
+   - **Our flare tie-in (ACM16, "one stock: his")** reads each author's `CompFlareDispenser` by name; every one of them is now the
+     framework's `VTOLSupplemental.Transport.CompFlareDispenser`, so the aircraft fall back to our own magazine (NF1).
+   - **Rearming keeps to one kind of ammunition** patches the Hind's and Mongoose's own rearm classes; their rearm work and job are now the
+     framework's `Rotorcraft` copies (NF2).
+   - **The C-130 Hercules gets neither our rearm fixes nor our aim scatter**: it runs on the framework's own fixed-wing copy, which our
+     fixed lists do not name (NF3).
+   - The Harrier's, Close Air Support's and the Prowler's flight, guns and rearm are **not** taken over (only their flares are), so our
+     patches still reach them; the save check "each jet's guns are its own mod's copy" found nothing wrong on 6 jets [tool].
+   - **Who fixes it:** a session the owner names; NF1 is one line (the framework's dispenser has the same `flares`, `Installed` and
+     `flaresPerSalvo` [code]).
+2. **That takeover costs about 88 seconds at every start** [tool]. `python scripts/startup-impact.py mod
+   potemkinvillager.vtolsupplemental`: 88.1 s in both launches with today's list, 87.5 s of it in `VTOLSupplemental.Takeover.Run()`.
+   Time to the main menu went from 130 to 187 s (6 to 7 Dec) to 208 to 223 s. Its takeover asks Harmony about every patched method in
+   the game once for each mechanic it takes over [code], so a large mod list pays most. The owner can switch a takeover off in its
+   settings (none are off now [tool]); that keeps the older copy, which is what our code expects, but is not measured for speed. A
+   report to its author is offered, not drafted (question 1).
+3. **Our own mods log about 42 "Config error" lines at start** [tool: `triage-log.py`, today's log] (NF4). Most are harmless
+   warnings; three may change play: `PhobosVehicles_FuelPump` and `PhobosVehicles_DepotBay` burn fuel per tick on a Rare ticker, and
+   `PhobosMedical_FieldOxygenKit` has an explosive component the game says needs the Normal ticker.
+4. **Adaptive Vehicle Gate: a player says it "does not work with GTek's vehicles"** [page, 7 Dec 2026], and the owner runs two GTek
+   vehicles. Its gates have no Vehicle Framework code [code: its DLL's names], so how vehicles path through them is the open question
+   (NM8).
+5. **Hatshots had a severe fault on RimWorld 1.7.5028** [page]: every pawn invisible and errors without end after a pawn with its own
+   start-up injuries spawned (reports name Alpha Animals, Milira and Apex Mechanoids; the owner runs Apex Mechanoids). The author pushed
+   a fix on 7 Dec 2026, the date of the installed build [tool]; make sure Steam has updated it before the next start.
+6. **The switched-off mods:** VehicleRaid Framework is the riskiest to switch on (about 278 patches deep in Vehicle Framework, several on
+   methods we patch); RimExodus Delta-V is an alpha that needs Launch into empty space, which declares RimWorld 1.6 only; Weathering is
+   the safest and the best fit with our Weather (NM14). Details in [the switched-off mods](#the-switched-off-mods).
+7. **No Def of ours clashes with a new mod's, and no new mod patches our Defs** [tool: `query-defs.py sql`]. The known-problems feed
+   has nothing new for this list [tool: `mod-list check --known`], and the newest save passes all 22 save checks [tool].
+
+## What changed since 23 Nov
+
+From `python scripts/refresh-mod-list.py` (7 Dec 2026), against the list committed on 23 Nov 2026: 383 on and 29 off then, **399 on and
+34 off now**. RimWorld moved from 1.7.5014 to 1.7.5021 by its version file (the log says 1.7.5028). The mods' own rules show no missing
+requirement, no load-order break and no declared incompatibility; 81 mods do not declare 1.7 (98 on 23 Nov).
+
+| Newly on | Author | What it is |
+| --- | --- | --- |
+| [Ascension Megacorp](https://steamcommunity.com/sharedfiles/filedetails/?id=3678583415) | AobaKuma, Prototype-Alpha and others | A corporate faction: mechs, a debt-and-bonds trader, mining raids |
+| [Automaton Turrets](https://steamcommunity.com/sharedfiles/filedetails/?id=3850838015) | SHSH554 | Seven powered turrets, one a dazzling searchlight |
+| [Whereabouts](https://steamcommunity.com/sharedfiles/filedetails/?id=3840582908) | Black Phoenix | Search the world for missing colonists from the comms console |
+| [Drill that asteroid! (VFE Factory patch)](https://steamcommunity.com/sharedfiles/filedetails/?id=3850701769) | Cordax | Asteroid processes for the Factory drill platform |
+| [[LTS]Furnishing 1.7](https://steamcommunity.com/sharedfiles/filedetails/?id=3848880397) | Kyyndle | About 130 furnishings: 35 doors (hangar and blast doors), lights, a freezer |
+| [Intimacy - Friends n' Lovers](https://steamcommunity.com/sharedfiles/filedetails/?id=3498422643) | rosaline | Relationships and intimacy (no tie-in sought) |
+| [DMS Character Editor Support](https://steamcommunity.com/sharedfiles/filedetails/?id=3845313225) | lzzd | Character Editor accepts Dead Man's Switch pawns |
+| [Transport Aircraft: C-130 Hercules](https://steamcommunity.com/sharedfiles/filedetails/?id=3852203901) | potemkinvillager | A 21×17 transport: hold for vehicles, airdrops, gunship, sprayer, flares |
+| [Transport Helicopters](https://steamcommunity.com/sharedfiles/filedetails/?id=3847663436) | potemkinvillager | Chinook, Caracal, Griffon (**already tied in**: [transport-helicopters.md](transport-helicopters.md)) |
+| [Supplemental Framework for VTOL Vehicle](https://steamcommunity.com/sharedfiles/filedetails/?id=3850384375) | potemkinvillager | The shared framework his aircraft mods move onto; the C-130 needs it |
+| [Bigger Gravships](https://steamcommunity.com/sharedfiles/filedetails/?id=3522759531) | RedMattis | Settings for grav engine reach, thrusters, tanks |
+| [RimThunder Functional Furniture Expanded Rework](https://steamcommunity.com/sharedfiles/filedetails/?id=3852233629) | RimThunderTeams | Garage doors, a checkpoint barrier, street lamps, a lathe |
+| [Hatshots](https://steamcommunity.com/sharedfiles/filedetails/?id=3848833161) | tk421storm | Headgear flies off on a downing head hit |
+| [Adaptive Vehicle Gate](https://steamcommunity.com/sharedfiles/filedetails/?id=3851653350) | chezhou9413 | Gates of any length that join from 1×1 pieces |
+
+Ours newly on since 23 Nov: D'thorga Chemistry, D'thorga Radio Framework, D'thorga Weather.
+
+| Newly subscribed but off | Author |
+| --- | --- |
+| [Location Matters](https://steamcommunity.com/sharedfiles/filedetails/?id=3840582600) (study only: [location-matters-lessons.md](location-matters-lessons.md)) | Black Phoenix |
+| [Launch into empty space](https://steamcommunity.com/sharedfiles/filedetails/?id=3532333408) | siiftun1857 |
+| [VehicleRaid Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3667863988) ([source](https://github.com/Gabrieel1483/VehicleRaid-Framework)) | gabrieel1482 |
+| [Weathering](https://steamcommunity.com/sharedfiles/filedetails/?id=3850358035) | Jongsh |
+| [RimExodus: Delta-V [ALPHA]](https://steamcommunity.com/sharedfiles/filedetails/?id=3844207954) | Laurence-042 |
+| [Research Commission](https://steamcommunity.com/sharedfiles/filedetails/?id=3822832387) (switched off; our telescope tie-in to it is safe off) | Marukun |
+
+## Health of each new mod
+
+Comments: the newest up to 50 per page, read 7 Dec 2026 [page]. Harmony: `python scripts/query-patches.py mod <id>` [tool]. Start-up:
+`startup-impact.py` [tool], two launches with this list (trust only a difference that repeats). Verdicts are [A].
+
+| Mod | 1.7 | Harmony | Shared with ours | Players say | Start-up | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ascension Megacorp | yes | 15 | `Projectile.Launch` (postfix, harmless) | A map-generation config error, fixed by the author (Oct); mining raids pollute | small | Keep |
+| Automaton Turrets | yes | none | none | Quiet | small | Keep |
+| Whereabouts | yes | 9 | none; both add a comp to `Settlement` | Quiet; the author answers | small | Keep |
+| Drill that asteroid! | yes | 3 | Pipe System `ProcessesOptions` (ours is a postfix; low risk) | No comments yet | small | Keep |
+| [LTS]Furnishing 1.7 | yes | 2 | fire heat (NF5); `DoBillsCook` (both add stoves, both kept [tool]) | An older build broke pathing with other mods' doors; fixed in this build | 1.1 s | Keep |
+| Intimacy | yes | 12 | none | Bugs fixed promptly by the author | small | Keep |
+| DMS Character Editor Support | yes | 1 | none | Quiet | small | Keep |
+| C-130 Hercules | yes | 45 | many Vehicle Framework methods; NF3 | Two comments, new today | 1.1 s | Keep; NF3 |
+| Transport Helicopters | yes | 38 | `ApplyDamage`, `Projectile.Launch`, upgrade tree; already tied in | Quiet; the author answers | small | Keep |
+| Supplemental Framework for VTOL Vehicle | yes | 255 | launcher, repair, damage, gizmos, destroy | One comment, new today | **88 s** | Keep (the C-130 needs it); NF1 to NF3; question 1 |
+| Bigger Gravships | yes | 1 | `GenerateImpliedDefs_PreResolve` (ours too, in Factory) | Settings that sometimes do not apply; author busy | small | Keep |
+| RimThunder Furniture Rework | yes | 1 | none | No comments yet | small | Keep; NM8 |
+| Hatshots | yes | 4 | none | **Severe 1.7.5028 fault, fixed 7 Dec** | small | Keep once updated |
+| Adaptive Vehicle Gate | yes | 13 | none of ours; path-cost transpilers beside VTOL Vehicle's and VSF's | **Not working with GTek's vehicles** (7 Dec) | small | Keep; watch NM8 |
+
+**Radio noise:** every powered machine the new mods add is already caught by our machine-noise rules (doors, lamps, turret traverse
+motors, screens) [tool: `machine-noise.py`]; only Ascension's corpse storage falls to "stray, unknown electronics".
+
+## Faults of ours the review turned up
+
+| # | Fault | Shown by | Where | Fix, in a line [A] |
+| --- | --- | --- | --- | --- |
+| NF1 | With VSF on, our "one stock: his" flares (ACM16) no longer find his dispensers on the Hind, Mongoose, Prowler, Chinook, Caracal, Griffon or C-130: each now carries the framework's dispenser, so ours are offered again beside his | [code] VSF `TypeSwap` swaps `CompFlareDispenser` for all six mods; [code] ours reads the four authors' types only | `src/PhobosFramework.Vehicles/Service/AuthorFlares.cs:42-52` | Add `VTOLSupplemental.Transport.CompFlareDispenser` (same `flares`, `Installed`, `flaresPerSalvo`) |
+| NF2 | With VSF on, "rearming keeps to one kind of ammunition" likely no longer applies to the Hind and Mongoose: their rearm work and job become the framework's `Rotorcraft` copies, and our patches sit on the authors' classes [I] | [code] VSF `TypeSwap` (`VSF_GroundRearm`) and `Takeover` | `src/PhobosPatches.AircraftRearm/RearmOneKind.cs:30-32`; our work-giver Defs in `mods/PhobosPatches/Mods/HindHelicopter` and `MongooseHelicopter` name the authors' classes | Add the framework's `VTOLSupplemental.Rotorcraft` copy as a further entry; better, read the class each Def actually carries at start (NF6) |
+| NF3 | The C-130 gets neither our rearm fixes nor our aim scatter | [tool] its class is `VTOLSupplemental.FixedWing.VtolVehiclePawn`; [code] VSF carries `FixedWing.VtolVehicleTurret`, `FixedWing.JobDriver_RearmVehicle` and the job `VSFW_RearmVehicle` | `src/PhobosPatches.AircraftRearm/FixedWingCopies.cs:24-29`; `src/PhobosFramework.Vehicles/Service/AimScatterPatches.cs:72-74, 108-110` | Add a fourth copy (`VTOLSupplemental.FixedWing`, `VSFW_RearmVehicle`) |
+| NF4 | About 42 config errors at start in our Defs (below) | [tool] `triage-log.py`, today's log | Framework, Vehicles, Radio, Medical, Chemistry, Farming | See the list below |
+| NF5 | In a cell with [LTS]Furnishing's freezer, our fire heat is not added to temperature lookups: its prefix on `GetTemperatureForCell` returns the freezer's temperature and skips the game's method, which is the one that calls `TryGetTemperatureForCell`, where our postfix sits | [code] LTS's shipped `Source/Harmony/Harmony.cs:36-57`; [code] the game's `GenTemperature.GetTemperatureForCell` | `src/PhobosMedical/BurnsAndSmoke/Heat/FireHeatPatch.cs` | Rare (a fire inside a freezer cell); record only [A] |
+| NF6 | Our aircraft tie-ins list each author's types by name in four places; a framework that swaps types at start leaves them pointing at classes no vehicle carries, with no warning | [code] the four files above | `AuthorFlares`, `FixedWingCopies`, `RearmOneKind`, `AimScatterPatches` | One place that finds, at start, which class each aircraft Def actually carries, and a load report line when a listed type is present but unused [A] |
+
+NF4, our config errors by mod [tool]:
+
+- **D'thorga Radio Framework** (16): the three launchers, three fire-control posts, three radars, the Great Dish, the Great Bowl and four
+  jammers: "impassable, player-buildable building that can be shot/seen over".
+- **D'thorga Framework and Vehicles** (21): parts with `smeltProducts` but `smeltable=false` (engine assembly, drivetrain kit, electrical
+  kit, transmission, turbine assembly and blades, reduction gearbox, flight computer, hydraulic actuator, electric motor, salvaged parts,
+  bottoming wheel set, scrubber rack, hydrophone array, laboratory fittings, analyser bench, sonar transducer, sensor sail, laboratory hull
+  section).
+- **Fuel on the wrong ticker:** `PhobosVehicles_FuelPump` and `PhobosVehicles_DepotBay`, "Refuelable component set to consume fuel per
+  tick, but parent tickertype is Rare". Whether they burn fuel as meant is [I].
+- **D'thorga Medical:** `PhobosMedical_FieldOxygenKit`, "CompExplosive requires Normal ticker type". Whether it can go off is [I].
+- **Smaller:** `PhobosCamp_Table` and `PhobosCamp_Stool` list `BuildingsFurniture` twice; `Phobos_CanvasDoor` uses stuff terrain
+  affordance without stuff; `PhobosChemistry_LimeKiln` (and its frame) has a construct effect its stuff overrides; four vehicle sustainer
+  sounds (`PhobosVehicleSystems_CoolantBoiling`, `KnockDiesel`, `KnockPetrol`, `TurboRush`) use PrioritizeNewest; `PhobosVehicles_C27JCabin`
+  sound needs MapOnly; `PhobosFarming_FieldBin` is impassable but can be shot over.
+
+Other authors' errors in the same log, for the owner's information (none is ours to fix): VFE - Factory's patch on a Pipe System
+process and its `FindMod` for Vanilla Chemfuel Expanded; Progression: Waste's `vehicleMovementPermissions`; Automatic Hydroponics'
+hemofungus processes; Combat Extended's ammo injector (two recipes); Life Support Pack's ticker; Enhanced Ideology on two Dead Man's Switch
+issues; HugsLib reading a news file as Defs.
+
+## Tie-in candidates
+
+What the open sessions said they build next (asked 7 Dec 2026): the jammers' slice 20 with the radar jammer JAM7, then the marine
+radar RMV5 ([radio-jammers.md](radio-jammers.md)); the nuclear pulse's high-burst slice ([nuclear-pulse-and-radio.md](nuclear-pulse-and-radio.md));
+the mail answers' rows that wait ([radio-mail-answers.md](radio-mail-answers.md)). The "Serves" column ties each row to that work.
+
+| # | Link, and the other mod | Reads → changes | Lets · Stops · Changes | Kind | Serves | Verdict [A] |
+| --- | --- | --- | --- | --- | --- | --- |
+| NM1 | **The C-130 into our aircraft systems** (C-130 Hercules) | Its Def → our avionics, HF set, parts bill, flight model and radar figure, as the C-17 had ([archive/c17-globemaster.md](archive/c17-globemaster.md)) | Lets: fly it with our systems, see it on our radar · Stops: nothing · Changes: a heavy lifter with our wear and faults | XML, C# by name | Radar jammer JAM7 (an aircraft to hide), RMV5 | **Yes, after NF3** |
+| NM2 | **Its flares into our countermeasures** (C-130) | Its swapped dispenser → ACM16's one stock | Lets: its flares spent from the world map too · Stops: two stocks · Changes: nothing else | C# by name | Countermeasures | **Yes, with NF1** |
+| NM3 | **Its hold and airdrops beside ours** (C-130) | Its vehicle bay, airdrop and LAPES drops → our hold, [parachute airdrops](airdrop.md) and LAPES rule | Lets: our airdrop rules (wind, LAPES accidents) for its drops · Stops: double handling of cargo · Changes: airdrops by C-130 feel like ours | C# hook | Airdrops | **Study first**: its hold patches Vehicle Framework's crew and cargo lists, as ours do [I] |
+| NM4 | **Aircraft for vehicle contracts by letter** (C-130, Chinook, Caracal) | Vehicle class → contract kinds (MA57) | Lets: towns ask for airlift by post · Stops: nothing · Changes: a use for big transports | XML | Mail MA57 | Yes, small |
+| NM5 | **Watch the jets move onto the framework** (VSF) | Its takeover list → our fixed lists | Lets: our fixes follow when the Harrier, CAS or Prowler lose their own copies · Stops: silent loss · Changes: nothing in play | C# (NF6) | Every aircraft fix | **Yes, as NF6** |
+| NM6 | **Whereabouts by radio** (Whereabouts) | Our console reach, satellites and mail → its search | Lets: search for a missing colonist from a radio set, not only the comms console; our satellites shorten its satellite fee's wait; a letter to a town can ask after them · Stops: nothing · Changes: rescue becomes a radio task | C# hook (public source shipped) | Mail, satellites | Yes, medium |
+| NM7 | **Automaton Turrets cued by our radar** (Automaton Turrets) | Our fire-control net → its turrets' targets | Lets: ground turrets get warning of raids seen on radar · Stops: nothing · Changes: modest (no anti-air) | C# hook | Radar | Low [A] |
+| NM8 | **Gates and hangar doors for vehicles** (Adaptive Vehicle Gate, RimThunder garage doors, LTS hangar and blast doors) | Their door kinds → our depot bays, garage, standby power and gas code | Lets: a closed hangar for our aircraft and trucks · Stops: vehicles stuck at gates · Changes: bases built round vehicles | C#, XML | Garage and fleet | **Check first**: how Vehicle Framework paths through each (the GTek report) |
+| NM9 | **Bigger Gravships and our gravship dispatches** (Bigger Gravships) | Its thruster and tank settings → our dispatch reach | Lets: dispatches that know a bigger ship's reach · Stops: wrong "stuck" warnings · Changes: nothing else | none needed [I] | Dispatches, OH7 | Record only: our code reads thrusters and tanks at run time |
+| NM10 | **Ascension's air strikes on our radar** (Ascension Megacorp) | Its Fortified air support → our Fortified radar | Lets: warning of its strikes · Stops: nothing · Changes: none, it already shows [I] | none | Radar | Check in play |
+| NM11 | **Asteroid feedstocks for Chemistry** (Drill that asteroid!) | Its asteroid metals → our chemistry inputs | Lets: orbital mining feeds the works · Stops: nothing · Changes: a reason to mine asteroids | XML | Chemistry | Low |
+| NM12 | **RimThunder's lathe into our parts bills** (RimThunder Furniture Rework) | Its lathe → our parts benches' facilities | Lets: the lathe speeds parts making · Stops: nothing · Changes: small | XML | Parts bills | Low |
+| NM13 | **Street lamps with Weather** (RimThunder Furniture Rework, LTS lights) | Night-only lamps → our fog and storm states | Lets: lamps on in fog by day · Stops: nothing · Changes: small | C# hook | Weather | Low |
+| NM14 | **Weathering with our Weather** (Weathering, off) | Our forecasts → its ageing (it reads the weather now, does not choose it) | Lets: a forecast of storms that age buildings faster · Stops: nothing · Changes: upkeep becomes weather-aware | none needed; a forecast line [I] | Weather slice 2 | **Switch on if the owner wants it**; no conflict found |
+| NM15 | **VehicleRaid Framework's raiders and our air defence** (off) | Its raid vehicles → our radar, air defence, living region | Lets: raids with vehicles our defences see · Stops: nothing · Changes: much | C# | Living region, AD | **Study before switching on** (its source is public) |
+| NM16 | **Delta-V and orbit radio** (off) | Its ship flight → OH7, OH8 | Lets: radio between ships in orbit · Stops: nothing · Changes: much | C# | Radio from orbit | **Wait**: an alpha needing a 1.6-only mod; it also changes the game's `Mass` stat |
+
+No tie-in is sought with Hatshots, Intimacy or DMS Character Editor Support: none touches what our mods model [A].
+
+### The switched-off mods
+
+| Mod | Players say [page] | Risk to our mods | Lean [A] |
+| --- | --- | --- | --- |
+| Weathering | Active author; texture baking misses some mods' art; new toggles 6 Dec | Low: stat parts on benches and doors; no Harmony | Switch on if wanted (NM14) |
+| VehicleRaid Framework | Crashes with Yet another Optimizer (not on the owner's list); author asks for lists | High: about 278 patches deep in Vehicle Framework, sharing `CanMoveFinal`, `DisembarkPawn` and `CanLaunchWithCargoCapacity` with us | Leave off until studied (NM15) |
+| RimExodus Delta-V | Alpha; active author | High: about 254 patches on gravship code we read, a `Mass` stat part, needs Launch into empty space (1.6 only) | Wait (NM16) |
+| Launch into empty space | Last updated Jul 2025; 1.6 only | Low alone | Off unless Delta-V |
+| Location Matters | Active author, fixes landing | Studied already | Stays study-only |
+| Research Commission | Active author | Our telescope tie-in to it stays and is safe off | Owner's choice |
+
+### Ranked short list [A]
+
+1. **NF1, NF2 and NF3 together, done the NF6 way**: the owner's 6 Dec card ("one stock: his") is broken today on six aircraft, and the
+   C-130 is new and missing our fixes.
+2. **NF4's three that may change play** (fuel pump, depot bay, oxygen kit), then the rest as one tidy change.
+3. **NM8**: check vehicles through the new gates before the owner builds a base round them.
+4. **NM1 with NM2**, then NM4 (small, and the mail session named it).
+5. **NM6**: Whereabouts by radio.
+
+## Questions for the owner
+
+Written to `config/decisions.json` for the Companion's Decisions page:
+
+1. Report the 88-second start-up cost to the VTOL framework's author? Agent's lean: **yes, draft it** (88 s every start is dire on any large
+   list, and the cause is one loop [code]); the owner posts.
+2. Weathering: switch it on? Agent's lean: **yes if you want the look**; no conflict found with ours.
+3. VehicleRaid Framework: Agent's lean: **leave off** until a study of its patches against ours.
+4. Delta-V and Launch into empty space: Agent's lean: **wait** for a 1.7 Launch into empty space and Delta-V's beta.
+5. Which session builds NF1 to NF3 and the review tool? Agent's lean: **NF1 to NF3 first, by whichever session takes aircraft next; the
+   tool by the Companion and kit session, now free**.
+
+## Who chose what
+
+**Owner (7 Dec 2026):** the review's scope (new mods since 23 Nov, on and off), research and record only, the refresh, asking the open
+sessions, and designing the tool rather than building it here.
+**Agent:** every verdict, lean and ranking, the NF and NM rows, and which findings count as faults, for the owner to revise.
+
+## Sources
+
+- The mods' Workshop pages, linked above, and their newest comments (read 7 Dec 2026 with `scripts/workshop-research.py report`).
+- Source shipped in the mods' folders: [LTS]Furnishing (`Source/Harmony/Harmony.cs`), Whereabouts, Hatshots, Transport Helicopters.
+- VehicleRaid Framework's public source: <https://github.com/Gabrieel1483/VehicleRaid-Framework> (not read line by line here).
+- Supplemental Framework for VTOL Vehicle has no public source ([tool] `source-repos.py`); `Takeover.cs` and `TypeSwap.cs` were read from
+  our decompile of the installed build, and its `Defs/MechanicDefs` from its folder.
+- Our tools, all 7 Dec 2026: `refresh-mod-list.py`, `triage-log.py`, `query-patches.py` (`mod`, `who`, `targets`), `query-defs.py`
+  (`sql`, `patched`), `startup-impact.py`, `machine-noise.py`, `mod-settings.py`, `query-save.py checks`, the kit's `mod-list check
+  --known`, `source-repos.py`, `query-code.py`.
