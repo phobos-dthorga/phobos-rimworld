@@ -25,6 +25,9 @@ the general engineering rules there (parts bills, pipes beneath, optional tie-in
   29, 34 and 39), the armoured cab in the far one. A tie-in node may hang from ours, never ours from a tie-in's;
   other authors' trees are left alone. **`python scripts/check-upgrade-trees.py`** (part of the gate) checks every tree, `show` prints
   them, and `--write` redraws the Mermaid diagram each tree's design record carries under its `<!-- upgrade-tree: DEFNAME -->` line.
+- **Every gun button names its calibre** (owner, 8 Dec 2026: the Osprey's two ramp guns both read "Ramp gun"): "Ramp gun, 7.62 mm",
+  "Remote weapon station, .50", in the turret's `gizmoLabel` or, without one, its label. **`python scripts/check-gun-labels.py`** (part
+  of the gate) checks every turret of ours; one that fires no calibre (smoke dischargers) is named in its `IGNORED`, with the reason.
 - **A vehicle accessory uses up something real** (owner, 13 Nov 2026): battery and alternator power, fuel, water or goods from the game
   world. A store such as a water tank runs down as it is used and is refilled by the player's people, never by itself. Gear with nothing
   to plug in (an awning, a roof rack) costs its materials and its weight, with no wear or upkeep (`docs/development/vehicle-accessories.md`).

@@ -26,6 +26,9 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ### Changed
 
+- **The remote weapon station's button says it is a .50** (the generator set's and the tipper's), as every gun button now names its
+  calibre; a check in the repository's gate keeps it so for every gun to come.
+
 - **The Osprey's description says its 5,600 kg is as built** (the owner's screenshots, 8 Dec 2026): each gun or kit fitted takes
   its weight from that, which is why the info card and the cargo bar show less once one is on.
 

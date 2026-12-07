@@ -600,7 +600,7 @@ Kit weight: 250 kg more, carried as cargo.</upgradeExplanation>
             <li>
               <key>RemoteWeaponStation</key>
               <def>PhobosTurret_RemoteWeaponStation</def>
-              <gizmoLabel>Remote weapon station</gizmoLabel>
+              <gizmoLabel>Remote weapon station, .50</gizmoLabel>
               <component>
                 <key>Cab</key>
                 <healthPercent>0</healthPercent>
