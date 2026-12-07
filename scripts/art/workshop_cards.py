@@ -9,7 +9,13 @@ every release in seconds and a page's pictures never go stale. Three layouts:
 
 - header: a wide scene with the house crest, "D'thorga", the mod's name and a line, on a dark band at the left;
 - section: a wide scene with a headline and a line at the bottom left, as the guide's banners and the mods' previews have;
-- shot: a screenshot from the owner's game, cropped to a box, with a headline on a dark band above it.
+- shot: a screenshot from the owner's game, cropped to a box, with a headline on a dark band above it;
+- grid: many features in one picture (the owner's request of 8 Dec 2026, "dense information"): a headline, then tiles of an icon,
+  a label and a short line each, `columns` across (default 3). Icons are the mods' own textures or night-run icons;
+- facts: big figures with a label under each (counts, ranges, tie-ins), `columns` across (default 4), on the dark band.
+
+Words drawn into a picture cannot be searched or translated, so every grid and facts card's words are also written as text on the
+page (agent default, the reason the owner chose "pictures first, text behind" on 30 Nov 2026).
 
 Paintings are written as JPEG (smaller, no loss you can see in a painting) and screenshots as PNG (the game's lettering stays sharp).
 The house layout's colours and fonts are make_preview.py's (Windows' Arial; agent default for the owner to change). Every picture gets a
@@ -109,6 +115,69 @@ def shot(card: dict, source: Path) -> Image.Image:
     return image
 
 
+TILE_HEIGHT = 250
+FACT_HEIGHT = 170
+TOP = 96
+
+
+def band_with_headline(card: dict, height: int) -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    image = Image.new('RGB', (WIDTH, height), BAND)
+    draw = ImageDraw.Draw(image)
+    draw.line((34, TOP - 18, WIDTH - 34, TOP - 18), fill=house.ACCENT[:3], width=2)
+    words(draw, (34, TOP - 34), card['headline'], 46)
+    if card.get('line'):
+        words(draw, (WIDTH - 34, TOP - 36), card['line'], 26, bold=False, fill=house.SUB_INK, anchor='rs')
+    return image, draw
+
+
+def grid(card: dict) -> Image.Image:
+    tiles = card['tiles']
+    columns = card.get('columns', 3)
+    rows = -(-len(tiles) // columns)
+    image, draw = band_with_headline(card, TOP + rows * TILE_HEIGHT + 20)
+    width = (WIDTH - 68) // columns
+    icon_side = 128
+    for index, tile in enumerate(tiles):
+        x = 34 + (index % columns) * width
+        y = TOP + (index // columns) * TILE_HEIGHT
+        draw.rounded_rectangle((x + 6, y + 6, x + width - 6, y + TILE_HEIGHT - 6), 14, fill=(22, 26, 30), outline=(48, 54, 60), width=2)
+        middle = x + width // 2
+        if tile.get('icon'):
+            icon = Image.open(ROOT / tile['icon']).convert('RGBA')
+            icon.thumbnail((icon_side, icon_side), Image.LANCZOS)
+            image.paste(icon, (middle - icon.width // 2, y + 18 + (icon_side - icon.height) // 2), icon)
+        words(draw, (middle, y + 18 + icon_side + 40), tile['label'], 30, anchor='ms')
+        if tile.get('line'):
+            words(draw, (middle, y + 18 + icon_side + 76), tile['line'], 22, bold=False, fill=house.SUB_INK, anchor='ms')
+    return image
+
+
+def facts(card: dict) -> Image.Image:
+    items = card['facts']
+    columns = card.get('columns', 4)
+    rows = -(-len(items) // columns)
+    image, draw = band_with_headline(card, TOP + rows * FACT_HEIGHT + 10)
+    width = (WIDTH - 68) // columns
+    for index, fact in enumerate(items):
+        middle = 34 + (index % columns) * width + width // 2
+        y = TOP + (index // columns) * FACT_HEIGHT
+        words(draw, (middle, y + 86), fact['figure'], 72, fill=house.ACCENT, anchor='ms')
+        words(draw, (middle, y + 130), fact['label'], 26, bold=False, fill=house.SUB_INK, anchor='ms')
+    return image
+
+
+def card_sources(card: dict) -> list[str]:
+    if card['layout'] == 'grid':
+        return [tile['icon'] for tile in card['tiles'] if tile.get('icon')]
+    if card['layout'] == 'facts':
+        return []
+    return [card['source']]
+
+
+DRAWN = {'grid': grid, 'facts': facts}
+SHARP = ('shot', 'grid', 'facts')  # Lettering and icons stay sharp as PNG.
+
+
 RECORD = """# {name}
 
 **{made}** Laid out by script (`scripts/art/workshop_cards.py`, {date}) for a Workshop page, from `{list}`: layout `{layout}`. Its words
@@ -126,15 +195,18 @@ def draw(listing: Path, out: Path | None = None, date: str = '') -> list[Path]:
     crest = ROOT / spec['crest'] if spec.get('crest') else None
     written = []
     for card in spec['cards']:
-        source = ROOT / card['source']
         layout = card['layout']
-        image = header(card, source, crest) if layout == 'header' else section(card, source) if layout == 'section' else shot(card, source)
-        target = folder / (card['name'] + ('.png' if layout == 'shot' else '.jpg'))
-        if layout == 'shot':
+        if layout in DRAWN:
+            image = DRAWN[layout](card)
+        else:
+            source = ROOT / card['source']
+            image = header(card, source, crest) if layout == 'header' else section(card, source) if layout == 'section' else shot(card, source)
+        target = folder / (card['name'] + ('.png' if layout in SHARP else '.jpg'))
+        if layout in SHARP:
             image.save(target, optimize=True)
         else:
             image.save(target, quality=88, optimize=True, progressive=True)
-        sources = [f"- `{card['source']}`: SHA-256 `{sha(source)}`"]
+        sources = [f"- `{path}`: SHA-256 `{sha(ROOT / path)}`" for path in card_sources(card)] or ['- none: drawn from the words in the card list']
         if layout == 'header' and crest is not None:
             sources.append(f"- `{spec['crest']}`: SHA-256 `{sha(crest)}`")
         target.with_suffix('.record.md').write_text(RECORD.format(
