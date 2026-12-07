@@ -157,7 +157,7 @@ conditions attach to copies of the software, which we never ship.
 | 2 | The owner installs scikit-image, thermo and chemicals (`pip install`), and gives the word to build P.528 in WSL | scikit-image **installed 7 Dec 2026** (0.26.0, on the owner's go); thermo, chemicals and P.528 still the owner's |
 | 3 | SSIM in the kit's screen checks (phobos-modkit) | **Built**, kit 1.207.0 (7 Dec 2026). Measured on a 1280x720 screen of text: full-size SSIM gave a one-pixel shift 0.77 and smoothing (0.953) less than five reworded lines (0.961), so the claim above that it "ignores one-pixel shifts" did not hold. On copies a quarter the size, smoothing and brightness score 0.996 or more and every real change 0.975 or less, so it decides there at 0.99 (agent default). A whole-screen one-pixel shift still counts as a change (0.944) |
 | 4 | P.528 tables for aircraft and radar | Step 2 |
-| 5 | Mermaid, flame graphs and FTS5 search in the Companion, in that order (the owner's card, 6 Dec 2026: "Mermaid, flame, Search"), each its own version | Mermaid **built** (Companion 0.154.0); flame graphs **built** (Companion 0.155.0, kit 1.204.0); Search next |
+| 5 | Mermaid, flame graphs and FTS5 search in the Companion, in that order (the owner's card, 6 Dec 2026: "Mermaid, flame, Search"), each its own version | Mermaid **built** (Companion 0.154.0); flame graphs **built** (Companion 0.155.0, kit 1.204.0); Search **built** (Companion 0.160.0, kit 1.214.0) |
 | 6 | FT8 and SSTV shapes for the Waterfall tab, measured before and after | Steps 1 and 2 (Pillow is there already) |
 | 7 | Chemistry values from thermo and chemicals | Step 2 |
 
