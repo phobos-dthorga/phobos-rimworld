@@ -756,6 +756,8 @@ public class RadioRulesDef : Def
     /// </summary>
     public RimWorld.TechLevel pirateHopTech = RimWorld.TechLevel.Spacer;
     public float pirateHopShareBelow = 0.34f;
+    /// <summary>Our own stations hopping (Radio 0.338.0; EW23): what a hopping station's loudness to other factions' direction finders is multiplied by [A].</summary>
+    public float hopFoundFactor = 0.5f;
 
     // The coverage overlay (Radio 0.2.0). Performance is the mod's first concern: these bound what it costs.
     /// <summary>Signal to spare, in dB, at which the overlay reaches its brightest colour. Authored from the mock-up's open ground.</summary>

@@ -296,6 +296,31 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
 
   <!-- The terminal's own (Radio 0.164.0; docs/development/radio-upgrades-review.md, RU18): it has four channels already, so the set above, whose
        two are a figure that replaces the station's, would take channels away. Twice as many, as the desk's does. Authored. -->
+  <!-- EW23, our own nets hopping (Radio 0.338.0; the owner's word of 8 Dec 2026): inside the set, so nothing new shows on it. Real basis:
+       SINCGARS hops about 100 times a second over 2,320 channels. What it does today: only a faction that hops itself overhears the station (trader
+       ambushes, mail read on its way), and direction finders find it at half the rate. Against a spot jammer it would gain about 22 dB on 2 m,
+       once any enemy jams that way. Cost, work and skill are the agent's proposals for the owner to revise. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeFrequencyHopping</defName>
+    <label>frequency hopping</label>
+    <description>A synthesiser and a shared code that make the station jump from channel to channel many times a second. Enemies who cannot hop themselves can no longer overhear its calls, so they cannot ambush a trader asked for by radio or read the mail it sends, and their direction finders take twice as long to find it. A faction that hops its own radios can still follow.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <work>1500</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_FrequencyHopping</researchPrerequisite>
+    <figures>
+      <li><name>frequencyHopping</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeSecondSoftwareRadio</defName>
     <label>second software radio</label>

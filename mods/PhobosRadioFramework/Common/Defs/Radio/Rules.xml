@@ -106,6 +106,9 @@
          the band; a follower riding the hops drowns all of it. -->
     <pirateHopTech>Spacer</pirateHopTech>
     <pirateHopShareBelow>0.34</pirateHopShareBelow>
+    <!-- Our own stations hopping (Radio 0.338.0; EW23), authored [A]: a hopping station is half as loud to direction finders, as its signal never
+         sits on one channel long. Real hopping sets are harder, not impossible, to fix. -->
+    <hopFoundFactor>0.5</hopFoundFactor>
 
     <!-- The coverage overlay shown while a base station or an antenna is selected. Performance is this mod's first concern, so
          these bound its cost: real time per frame, the quick first pass's block size. All authored; measure and tune. -->

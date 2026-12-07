@@ -42,6 +42,10 @@ public static class RadioUpgrades
     public const string ReflectorWires = "reflectorWires";
     /// <summary>A beam with a longer boom (Radio 0.167.0): its width between half-power points in degrees, and how much less it hears behind, in dB.</summary>
     public const string BeamWidthDegrees = "beamWidthDegrees", FrontToBackDb = "frontToBackDb";
+    /// <summary>1 on a station with the frequency-hopping upgrade (Radio 0.338.0; EW23 in docs/development/electronic-warfare.md).</summary>
+    public const string FrequencyHopping = "frequencyHopping";
+    /// <summary>Whether a station of ours hops (EW23): only a faction that hops itself overhears it, and direction finders find it more slowly.</summary>
+    public static bool Hops(Thing station) => Figure(station, FrequencyHopping, 0f) >= 1f;
     /// <summary>How many 25 kHz channels a station has (Radio 0.7.0): a second transceiver.</summary>
     public const string Channels = "channels";
     /// <summary>How much quieter a station's receiver is, in dB, taken off its noise figure: a receive preamplifier.</summary>

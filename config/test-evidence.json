@@ -440,6 +440,7 @@
       "a letter says it gives up and flies home": [{"key": "aircraft.control-link", "variant": "GoingHome"}],
       "the link back sends it on": [{"key": "aircraft.control-link", "variant": "Linked"}]
     }},
+    "2123": [{"key": "radio.hop-unheard", "variant": "overhear"}],
     "2120": [{"key": "radio.radar-bursts"}],
     "2122": {"parts": {
       "speed and heading": ["radio.carried-radar-track"],

@@ -372,8 +372,14 @@ net beats a spot, a follower beats a hopping net" made real. (Slice 22 was the m
   misses a hop; a real one is only as fast as its receiver.
 - **The console**: a hopper not ridden is drawn at a place drawn afresh each game second, so its peak jumps and the waterfall shows a
   staircase. A picture, not its real hops.
-- **Not built** [A]: our own nets hopping (a research and a station upgrade, as EW23 first proposed). No enemy jams with a spot yet, so it
-  would gain nothing; it waits for one.
+- **Our own nets hopping: built in Radio 0.338.0** (the owner's word of 8 Dec 2026 [O]), as a research (`PhobosRadio_FrequencyHopping`)
+  and a station upgrade (`PhobosRadio_UpgradeFrequencyHopping`, on the base station, terminal and shortwave station). No enemy jams with a
+  spot yet, so it was given what it does today [A]: **a hopping station is overheard only by a faction that hops itself**
+  (`RadioPropaganda.Hops`, the same rule as the pirates': spacer and above, a seeded third one step below), in `RadioDiplomacy.Ears`, which
+  the trader ambush and the mail read on its way both ask; and **direction finders find it at half the rate** (`hopFoundFactor`, RD17).
+  Against a spot jammer it would gain about 22 dB on 2 m, once raiders' radios ([NPC radios](npc-radios.md)) give an enemy one.
+  Cost: one figure read per station when its ends are made (kept a rare tick), and one faction check per listening town. Seen note
+  `radio.hop-unheard`.
 - **Cost**, stated before building: one walk of the jammers (a few) each time a hopping station's place is asked for (hourly, and by the open
   console every two seconds); one hash per hopper per console draw. Nothing per tick.
 - **Settings**: none new.

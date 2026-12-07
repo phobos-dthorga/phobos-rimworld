@@ -251,6 +251,9 @@ Your own things, places you have a map on and quest sites always show.
   happens to them: a radar is found within a day or so, a station that only talks now and then takes days. **Short bursts** on a radar make
   it ten times slower to find, but it sees only during its bursts, so warnings come later.
 
+- **Frequency hopping** (research after Software radio, then a station upgrade): enemies who do not hop their own radios can no longer
+  overhear that station, so they cannot ambush a trader you ask for by radio or read the mail it sends, and they take twice as long to find it.
+
 Settings: **Allies resent our jamming**, on; **Other factions find our jammers**, on; **Enemies hunt our running radars and stations**, off.
 
 - **What fails, in order**: a remote vehicle's picture (its guns fall silent), speech, then its control link. **Morse lasts longest.** A turret joined **by coax** is untouched.

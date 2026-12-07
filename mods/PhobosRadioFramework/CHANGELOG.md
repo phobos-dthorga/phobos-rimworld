@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.338.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Frequency hopping for our own stations** (EW23 in docs/development/electronic-warfare.md): a research after Software radio, and an
+  upgrade for the base station, the radio terminal and the shortwave station. Enemies who cannot hop themselves can no longer overhear its
+  calls, so they cannot ambush a trader asked for by radio or read the mail it sends; their direction finders take twice as long to find it.
+  A faction that hops its own radios can still follow.
+
 ## [0.337.0] - 2026-12-08 - Draft
 
 ### Added

@@ -74,7 +74,7 @@ public static class JammerHunters
                     foreach (BandDef band in station.Bands) hf |= band.path == BandPath.Hf;
                     bool on = station.parent.TryGetComp<CompPowerTrader>() is not { } power || power.PowerOn;
                     hunted.Add(new Hunted(station.parent, station.Hunt, Kind.Station, on && !station.parent.IsBrokenDown(),
-                        station.Props.transmitPowerWatts * rules.stationFoundTalkShare, hf));
+                        station.Props.transmitPowerWatts * rules.stationFoundTalkShare * (RadioUpgrades.Hops(station.parent) ? rules.hopFoundFactor : 1f), hf));
                 }
             }
         return true;

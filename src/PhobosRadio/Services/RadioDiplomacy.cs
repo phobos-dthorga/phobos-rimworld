@@ -306,7 +306,13 @@ public static class RadioDiplomacy
         {
             if (settlement.Faction is not { } faction || known?.Contains(faction) == true || !faction.HostileTo(Faction.OfPlayer)) continue;
             if (SpacePath.GroundTilesApart(tile, settlement.Tile, rules) > rules.factionSearchTiles) continue;
-            if (FactionDoctors.EndOf(settlement) is { } ear && radios.Exists(radio => LinkBudgetService.EvaluateWorld(radio, ear, rules) is { Outcome: >= LinkOutcome.Marginal })) yield return settlement;
+            // Radio 0.338.0 (EW23): a station of ours that hops is overheard only by a faction that hops itself and so can follow it.
+            bool follows = RadioPropaganda.Hops(faction, rules);
+            if (FactionDoctors.EndOf(settlement) is not { } ear) continue;
+            if (radios.Exists(radio => (follows || !radio.Hops) && LinkBudgetService.EvaluateWorld(radio, ear, rules) is { Outcome: >= LinkOutcome.Marginal }))
+                yield return settlement;
+            else if (!follows && Seen.Wants("radio.hop-unheard", null) && radios.Exists(radio => radio.Hops && LinkBudgetService.EvaluateWorld(radio, ear, rules) is { Outcome: >= LinkOutcome.Marginal }))
+                Seen.Note("radio.hop-unheard", null, faction.Name + " at " + settlement.LabelCap, "overhear");
         }
     }
 }

@@ -283,8 +283,10 @@ public static class FactionDoctors
         foreach (CompRadio station in RadioNet.For(map).Stations)
         {
             if (!Phobos.Radio.Services.RadioFlare.Works(station.parent)) continue;
+            // Radio 0.338.0 (EW23): a station with the frequency-hopping upgrade marks its ends, so only a faction that hops can overhear them.
+            bool hops = RadioUpgrades.Hops(station.parent);
             foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
-                ends.Add(new RelayNode(end, map.Tile, map.Parent.LabelCap, map, SiteMetres: RelayNode.SiteOf(map.Tile)));
+                ends.Add(new RelayNode(end, map.Tile, map.Parent.LabelCap, map, SiteMetres: RelayNode.SiteOf(map.Tile), Hops: hops));
         }
         ends.Sort((a, b) => b.End.AntennaHeightMetres.CompareTo(a.End.AntennaHeightMetres));
         return ends;

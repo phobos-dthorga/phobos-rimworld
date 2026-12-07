@@ -20,9 +20,11 @@ namespace Phobos.Radio.Services;
 /// 0.48.0): its height is its own, in the air, not its tile's ground; only a picture reads it (the side view draws no hill under it).
 /// <paramref name="Moving"/> (Radio 0.49.1): it relays while on the move, so its tile changes as it goes (an aircraft in transit). Calls
 /// pass through it as through any relay; only the world map's network picture leaves it out, as it would start again at every tile.
+/// <paramref name="Hops"/> (Radio 0.338.0, EW23): a station of ours with the frequency-hopping upgrade; only a faction that hops itself can
+/// overhear it (<see cref="RadioDiplomacy.Ears"/>).
 /// </summary>
 public sealed record RelayNode(RadioEndpoint End, PlanetTile Tile, string Label, object Owner, bool Repeater = false, double SiteMetres = 0, int Channels = 0,
-    bool Airborne = false, bool Moving = false)
+    bool Airborne = false, bool Moving = false, bool Hops = false)
 {
     /// <summary>The height a tile's ground lifts a node on it by.</summary>
     public static double SiteOf(PlanetTile tile) => Propagation.SiteHeightMetres((int)Find.WorldGrid[tile].hilliness);

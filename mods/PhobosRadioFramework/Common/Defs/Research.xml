@@ -26,6 +26,21 @@
     <researchViewY>3.20</researchViewY>
   </ResearchProjectDef>
 
+  <!-- Radio 0.338.0 (EW23 in docs/development/electronic-warfare.md; the owner's word of 8 Dec 2026): our own nets hopping. Authored cost,
+       placed after software radio, whose synthesisers it needs. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_FrequencyHopping</defName>
+    <label>frequency hopping</label>
+    <description>Teach the colony's stations to jump from channel to channel many times a second, in a pattern only our own radios know. Enemies who cannot hop themselves can no longer overhear our calls, and their direction finders take longer to find our stations.</description>
+    <baseCost>1600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_SoftwareRadio</li>
+    </prerequisites>
+    <researchViewX>14.00</researchViewX>
+    <researchViewY>4.00</researchViewY>
+  </ResearchProjectDef>
+
   <!-- Radio 0.12.0 (docs/development/autonomous-vehicles.md, step 4): the remote control kit for vehicles. Authored cost, placed after
        software radio, whose data modems it builds on. -->
   <ResearchProjectDef>
