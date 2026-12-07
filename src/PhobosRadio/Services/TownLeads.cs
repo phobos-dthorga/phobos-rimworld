@@ -53,9 +53,11 @@ public static class TownLeads
     /// Makes one of <paramref name="scripts"/> and no other, told of by a town's people (Radio 0.319.1: a notice asks for one kind of quest, and <see cref="Make"/> put the traders'
     /// own first). Null where none can be made now.
     /// </summary>
-    public static Quest? MakeOf(IEnumerable<QuestScriptDef> scripts, Map home, Settlement town, string discovered) => Try(scripts.Where(static script => script != null).ToList(), home, town, discovered);
+    /// <para><paramref name="set"/> puts more on the quest's slate before it is made (Radio 0.320.0: work by post names its own settlement).</para>
+    public static Quest? MakeOf(IEnumerable<QuestScriptDef> scripts, Map home, Settlement town, string discovered, Action<Slate>? set = null) =>
+        Try(scripts.Where(static script => script != null).ToList(), home, town, discovered, set);
 
-    static Quest? Try(List<QuestScriptDef> scripts, Map home, Settlement town, string discovered)
+    static Quest? Try(List<QuestScriptDef> scripts, Map home, Settlement town, string discovered, Action<Slate>? set = null)
     {
         while (scripts.Count > 0)
         {
@@ -67,6 +69,7 @@ public static class TownLeads
             slate.Set("map", home);
             slate.Set("discoveryMethod", discovered);
             if (town.Faction?.leader is { } leader) slate.Set("asker", leader);
+            set?.Invoke(slate);
             try
             {
                 if (script.CanRun(slate, home)) return QuestUtility.GenerateQuestAndMakeAvailable(script, slate);

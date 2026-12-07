@@ -142,6 +142,7 @@ public static class TownPost
         Apprentices.Daily();
         // Radio 0.318.0 (MA55): a town's notice to all in reach, and thanks when it is answered.
         Notices.Daily();
+        WorkByPost.Daily();
     }
 
     /// <summary>The colony's home nearest a town that has a station, or null.</summary>

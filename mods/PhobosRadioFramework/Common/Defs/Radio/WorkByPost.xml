@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Work offered by post (Radio 0.320.0; docs/development/radio-mail-answers.md, MA57): a town writes to hire the colony's vehicles. The offer is D'thorga Framework's own
+    contract quest, so nothing comes without its vehicles part. Written by Phobos.Radio.Services.WorkByPost. Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_WorkOffer</defName>
+    <label>work offered</label>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyWorkYes</defName>
+    <label>yes, we take the work</label>
+    <description>Take the work, as accepting it in the Quests tab would.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyWorkYes</workerClass>
+    <kinds>
+      <li>PhobosRadio_WorkOffer</li>
+    </kinds>
+    <order>40</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyWorkNo</defName>
+    <label>no, thank you</label>
+    <description>Turn the work down. It costs nothing.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyWorkNo</workerClass>
+    <kinds>
+      <li>PhobosRadio_WorkOffer</li>
+    </kinds>
+    <order>41</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+</Defs>

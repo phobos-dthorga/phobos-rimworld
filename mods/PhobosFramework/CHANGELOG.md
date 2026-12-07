@@ -94,6 +94,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.531.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A vehicle contract may come from a town that writes**: with D'thorga Radio Framework, a town in reach may offer one by letter, and
+  the contract is then that town's. For modders: the contract quest keeps a settlement already set on its slate.
+
 ## [0.530.0] - 2026-12-07 - Draft
 
 ### Added

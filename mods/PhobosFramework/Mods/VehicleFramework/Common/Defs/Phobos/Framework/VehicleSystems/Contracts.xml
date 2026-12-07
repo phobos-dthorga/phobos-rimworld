@@ -31,12 +31,16 @@
     <root Class="QuestNode_Sequence">
       <nodes>
         <li Class="QuestNode_GetMap" />
-        <li Class="QuestNode_GetNearbySettlement">
-          <maxTileDistance>32</maxTileDistance>
-          <storeAs>settlement</storeAs>
-          <storeFactionLeaderAs>asker</storeFactionLeaderAs>
-          <storeCanCaravanAs>canCaravan</storeCanCaravanAs>
-          <canBeSpace>false</canBeSpace>
+        <!-- A town that offers work by post (Radio Framework 0.320.0, MA57) sets its own settlement, asker and canCaravan; otherwise a nearby one is picked, as before. -->
+        <li Class="QuestNode_IsSet">
+          <name>settlement</name>
+          <elseNode Class="QuestNode_GetNearbySettlement">
+            <maxTileDistance>32</maxTileDistance>
+            <storeAs>settlement</storeAs>
+            <storeFactionLeaderAs>asker</storeFactionLeaderAs>
+            <storeCanCaravanAs>canCaravan</storeCanCaravanAs>
+            <canBeSpace>false</canBeSpace>
+          </elseNode>
         </li>
         <li Class="QuestNode_GetFactionOf">
           <thing>$asker</thing>

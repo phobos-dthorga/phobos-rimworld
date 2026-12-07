@@ -46,6 +46,13 @@ only all or nothing, and chose both of these [O] ([the whole look](radio-help-an
 - **Cost**: nothing but when the button is shown, which already counted the caravan's goods. Nothing new is saved: the hours-done figure
   counts what was handed over.
 
+## Offered by letter (Framework 0.531.0, Radio Framework 0.320.0)
+
+**With D'thorga Radio Framework, a town in reach may write to offer a contract** ([work offered by post, MA57](radio-mail-answers.md)):
+the quest is this one, made for the town that wrote. Its settlement node is now the game's own `QuestNode_IsSet`, so a settlement
+already on the slate stays, and with none a nearby one is picked as before. Yes in the letter accepts it; No dismisses it. The setting
+above still rules: at 0% no contract is made, by letter or otherwise. **Cost**: none here; the letter's own is in its record.
+
 ## What it does to the player
 
 | Question | Answer |

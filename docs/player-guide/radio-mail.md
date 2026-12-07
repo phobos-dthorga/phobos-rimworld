@@ -154,6 +154,11 @@ every 60 days.
 lost on the road**, or **outlaws wanted**. **We will look** makes it one of the game's own quests (a downed refugee, an item stash or a
 bandit camp), which you reach as any other. **If it ends well, the town gives +5 goodwill.**
 
+**A friendly town within 32 tiles of a home may write to hire your vehicles**, every 10 days at most: a load of chemfuel, water or
+stone, spare parts, or hours of work on site, as the vehicle contracts offer (D'thorga Framework's vehicles part). The letter gives the
+terms and how long the offer stands. **Yes** takes the work, as accepting it in the Quests tab would, and the pay is shown there;
+**No** turns it down at no cost. **No letter comes without a vehicle that can do the work**, or with the contracts setting at 0%.
+
 **A town that knows you may offer an apprenticeship**, by its size, now and then (at most every 60 days):
 
 - **A city or large town offers to teach** one of yours a trade (crafting, construction, medicine, cooking, plants, intellectual or

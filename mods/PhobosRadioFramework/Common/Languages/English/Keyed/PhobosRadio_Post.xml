@@ -471,4 +471,12 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioInvite_FuneralNote>{DEAD} is buried at {TOWN} on {DAY}, {TIME} from now. Any caravan of yours that stands at the town then is with them: a better mood for some days, and {GOODWILL} goodwill.</PhobosRadioInvite_FuneralNote>
   <PhobosRadioInvite_Funeral>{CARAVAN} was at {TOWN} when {DEAD} was buried.</PhobosRadioInvite_Funeral>
   <PhobosRadioInvite_FuneralMissed>{TOWN} had kept a place for you at the burial, and nobody came.</PhobosRadioInvite_FuneralMissed>
+  <!-- Work offered by post (Radio 0.320.0, MA57) -->
+  <PhobosRadioWork_Discovered>{TOWN} wrote to hire your vehicles.</PhobosRadioWork_Discovered>
+  <PhobosRadioWork_Words>{TOWN} writes to hire your vehicles.\n\n{TERMS}\n\nThe offer stands for {TIME}. Yes takes the work, as accepting it in the Quests tab would; the pay is there too.</PhobosRadioWork_Words>
+  <PhobosRadioWork_YesSays>We write to {TOWN} that we take the work, and it is accepted when the letter has gone.</PhobosRadioWork_YesSays>
+  <PhobosRadioWork_NoSays>We write to {TOWN} that we cannot take the work this time. It costs nothing.</PhobosRadioWork_NoSays>
+  <PhobosRadioWork_Answered>We have answered this already.</PhobosRadioWork_Answered>
+  <PhobosRadioWork_Gone>The offer is no longer open.</PhobosRadioWork_Gone>
+  <PhobosRadioWork_NeedsAccepter>This work needs somebody named to accept it: open it in the Quests tab.</PhobosRadioWork_NeedsAccepter>
 </LanguageData>
