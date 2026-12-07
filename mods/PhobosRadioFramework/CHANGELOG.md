@@ -62,6 +62,13 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.305.0] - 2026-12-07 - Draft
+
+### Added
+
+- **Ask a town with HF for a signal report**: their operator listens for you through a day and writes how you came in, hour by hour,
+  when you were best and what would help, all read from the real link between your stations and theirs.
+
 ## [0.304.0] - 2026-12-07 - Draft
 
 ### Added

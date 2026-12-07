@@ -348,4 +348,22 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioRound_Quiet>All quiet here. There are {COUNT} of us, and everyone sends their best.</PhobosRadioRound_Quiet>
   <PhobosRadioRound_Stopped>Nothing could take the round letter on from {HOME}, so it stopped here, with the lines it had.</PhobosRadioRound_Stopped>
   <PhobosRadioRound_ResultWho>{COUNT} at {HOME}</PhobosRadioRound_ResultWho>
+
+  <!-- Radio 0.305.0: a signal report by mail (docs/development/radio-mail-answers.md, MA34). -->
+  <PhobosRadioSignal_Subject>How you sound at {TOWN}</PhobosRadioSignal_Subject>
+  <PhobosRadioSignal_Opening>How you came in at {TOWN} through the day, by our clock:</PhobosRadioSignal_Opening>
+  <PhobosRadioSignal_LookStrong>{HOUR}: strong, on {BAND}.</PhobosRadioSignal_LookStrong>
+  <PhobosRadioSignal_LookReadable>{HOUR}: readable, on {BAND}.</PhobosRadioSignal_LookReadable>
+  <PhobosRadioSignal_LookWeak>{HOUR}: weak, on {BAND}. Hard work.</PhobosRadioSignal_LookWeak>
+  <PhobosRadioSignal_LookNone>{HOUR}: nothing heard.</PhobosRadioSignal_LookNone>
+  <PhobosRadioSignal_BestGone>You were best at {BEST}, and gone by {GONE}.</PhobosRadioSignal_BestGone>
+  <PhobosRadioSignal_BestAllDay>You were best at {BEST}, and we heard you all day.</PhobosRadioSignal_BestAllDay>
+  <PhobosRadioSignal_AdviceLowerBand>Try {BAND} after dark: that is when it carried you best.</PhobosRadioSignal_AdviceLowerBand>
+  <PhobosRadioSignal_AdviceMast>Your aerial is only {METRES} m up. A mast of {TALL} m or more would do more than power: doubling power gives only {DB} dB.</PhobosRadioSignal_AdviceMast>
+  <PhobosRadioSignal_AdvicePower>Your mast is fine. More power would help: you send {WATTS} W, and each doubling gives {DB} dB.</PhobosRadioSignal_AdvicePower>
+  <PhobosRadioSignal_AdviceQuieter>We hear you better than you hear us: something near your aerial is noisy. Quieter machines near it would help more than anything else.</PhobosRadioSignal_AdviceQuieter>
+  <PhobosRadioSignal_ByRelay>You came in best through your relay at {RELAY}: use it for us.</PhobosRadioSignal_ByRelay>
+  <PhobosRadioSignal_AdviceNothing>Nothing to change: you came in well whenever we listened.</PhobosRadioSignal_AdviceNothing>
+  <PhobosRadioSignal_NoHf>Nobody at {HOME} has an HF station to be heard by.</PhobosRadioSignal_NoHf>
+  <PhobosRadioSignal_TownNoHf>{TOWN} has no HF set to listen with.</PhobosRadioSignal_TownNoHf>
 </LanguageData>

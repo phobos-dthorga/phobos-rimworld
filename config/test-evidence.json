@@ -264,6 +264,9 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2058": {"parts": {
+      "A town with HF answers with a letter of how you came in there through the day": [{"key": "radio.signal-report"}]
+    }},
     "2057": {"parts": {
       "A round letter leaves the home the others report to": [{"key": "radio.round-letter", "variant": "start"}],
       "At each home on the way it gains a line about that home": [{"key": "radio.round-letter", "variant": "passed"}],

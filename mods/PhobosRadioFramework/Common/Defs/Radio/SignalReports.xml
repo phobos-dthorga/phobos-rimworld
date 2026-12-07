@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A signal report by mail (Radio 0.305.0; docs/development/radio-mail-answers.md, MA34): asked of a town with HF, its operator writes how you sound there through a day,
+    from the real link, and what would help. Answered by Phobos.Radio.Services.SignalReports. Labels and words are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_SignalReport</defName>
+    <label>signal report</label>
+    <iconPath>Phobos/Radio/UI/WorldCover</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_AskSignalReport</defName>
+    <label>a signal report</label>
+    <description>Ask their operator how your HF station sounds there through a day, and what would help. For a home and a town that both have HF.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailSignal</workerClass>
+    <order>131</order>
+    <iconPath>Phobos/Radio/UI/WorldCover</iconPath>
+    <asked>true</asked>
+    <perTown>true</perTown>
+    <repeatDays><li>7</li><li>15</li></repeatDays>
+    <requestKilobytes>0.2</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <answerHours>2~8</answerHours>
+    <everyDays>1</everyDays>
+    <replies>
+      <li>Our operator listened for you all day, as asked. Here is the log.</li>
+      <li>We kept an ear out for you round the clock. This is what we heard.</li>
+      <li>From our operator's book, with a few words of advice. Good listening to everybody at {HOME}.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+</Defs>

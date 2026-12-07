@@ -187,6 +187,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | **Prices** | 4 kB | What they sell, what they pay, their silver, and when new stock comes | Nothing | Daily |
 | **News** | 2 kB | The weather, their trader, the towns near them (what kind, how far and which way), whom they are at war with | Nothing | Daily |
 | **HF openings** | 3 kB | The next seven days of HF. Both of you need an HF set | Nothing | Daily |
+| **A signal report** | 2 kB | How your best HF station came in there through a day, every 3 hours: strong, readable, weak or not heard, and on which band. When you were best, when you were gone, and what would help: a lower band after dark, a taller mast (under 15 m), more power (under 400 W), quieter machines near your aerial, or the relay that carried you best. Both of you need an HF set | Nothing | Every 7 days |
 | **A lead** | 30 kB | Somewhere near you worth a journey, with a sketch map. It becomes a quest | **8 goodwill**, back if they know of nowhere | Every 10 days |
 | **Scanned book** | **24 MB** | A novel, textbook or schematic, printed beside the station | **12 goodwill** | Every 15 days |
 
