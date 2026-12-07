@@ -17,6 +17,9 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ### Added
 
+- **The booster pack, jump-start kit and vehicle parts kits can be made four at a time** (the owner's list of 8 Dec 2026): the
+  engine, gas turbine, transmission, reduction gearbox, drivetrain and electrical kits each have a second bill, x4, for four times the
+  work and the cost.
 - **Several colonists can work on one vehicle or building job at once** (the owner's rule of 7 Dec 2026, "many hands";
   docs/development/many-hands.md): services, diagnoses, repairs with supplies, camp and trailer set-up, hitching up and sling hook-ups
   on any vehicle, upgrades and ordinary repairs on ours, and building upgrades. They share one figure of work left, so two finish in

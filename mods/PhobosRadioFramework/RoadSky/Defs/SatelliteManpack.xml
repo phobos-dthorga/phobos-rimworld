@@ -26,6 +26,9 @@
       <ComponentIndustrial>5</ComponentIndustrial>
     </costList>
     <recipeMaker>
+      <workAmount>14000</workAmount>
+      <!-- An x4 bill (the owner's list of 8 Dec 2026): four for four times the work and cost. -->
+      <bulkRecipeCount>4</bulkRecipeCount>
       <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
       <skillRequirements>
         <Crafting>7</Crafting>

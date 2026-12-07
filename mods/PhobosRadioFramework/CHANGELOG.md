@@ -70,6 +70,8 @@ published yet. unless an entry says the owner tested it.
 
 ### Added
 
+- **Hand-held radios, manpacks and the slow-scan camera kit can be made four at a time** (the owner's list of 8 Dec 2026): each has a
+  second bill, x4, for four times the work and the cost, the game's own way of making a batch.
 - **Radio awards go on the QSL wall** (the owner's list of 8 Dec 2026: the walls did not take awards): the bureau now posts each award
   and contest certificate on paper, which a QSL wall holds beside the cards, shows in its slot and lends out to read for a small
   lift in mood. The QSL wall is the game's bookcase, which holds only books, so the framed certificate could never go on it.
