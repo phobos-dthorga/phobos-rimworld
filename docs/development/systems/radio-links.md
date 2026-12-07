@@ -193,6 +193,7 @@ relays through its dual-band radio, else its aviation radio, from cruise height 
 | Which bands a jammer covers | Bands, then slices of a band | `RadioJamming.BandsIn`, `SlicesIn` (JAM3) | Built |
 | Aimed array, radar horns, over-printing, protected gap, amplifier | JAM6, JAM7, JAM10, JAM5, JAM11 | [radio jammers](../radio-jammers.md) | Built (Radio 0.325.0) |
 | Aircraft jamming fields | `JamFieldRule.Share`, `Blinds`, `RadarReach` (√share) | `src/PhobosFramework.Vehicles/` | Built |
+| Raiders' nets jammed | A raid's net works its home town's bands; our aircraft overhead drowning every band hold it 3 h, our map's jammers drowning all where it comes in leave VehicleRaid vehicles 1 h behind, a band covered counts as drowned [simplification] (NR1 to NR3, NR5) | `Services/RaidNets.cs`, [NPC radios](../npc-radios.md) | Built (Radio 0.335.0) |
 | Drones lose their link under jamming | EW22, RD23 | [electronic warfare](../electronic-warfare.md), [radar and air defence](../radar-and-air-defence.md) | Planned: UA25 |
 | Frequency hopping; directional antennas against jamming | EW23, EW24 | [electronic warfare](../electronic-warfare.md) | Planned, later |
 

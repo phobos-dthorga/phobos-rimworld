@@ -1,6 +1,6 @@
 # VehicleRaid Framework tie-in (NM15)
 
-**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026); VR5 built (Framework 0.535.0, Vehicles 0.144.0). VR6 to VR9 chosen by the owner (question card, 8 Dec 2026, all four); VR9 built (Framework 0.537.0); VR7 built (Vehicles 0.145.0, by phobos-rimworld-2b, handed over by this session), and its Companion plugin (D'thorga VehicleRaid Lists, Companion 0.163.0); VR10 built (Vehicles 0.146.0); VR6 and VR8 next. Session phobos-rimworld-b9 held the tie-in and released it with its handoff; **phobos-rimworld-bc holds it from 8 Dec 2026**, on the owner's "Let's continue!". VR11 to VR14 (the living towns, [below](#with-the-living-towns-vr11-to-vr15-8-dec-2026)) are recorded, not built; VR15 is speculative.
+**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026); VR5 built (Framework 0.535.0, Vehicles 0.144.0). VR6 to VR9 chosen by the owner (question card, 8 Dec 2026, all four); VR9 built (Framework 0.537.0); VR7 built (Vehicles 0.145.0, by phobos-rimworld-2b, handed over by this session), and its Companion plugin (D'thorga VehicleRaid Lists, Companion 0.163.0); VR10 built (Vehicles 0.146.0); VR6 built (Framework 0.548.0, Radio 0.335.0, as NR1 to NR3 and NR5 of [npc-radios.md](npc-radios.md)); VR8 next. Session phobos-rimworld-b9 held the tie-in and released it with its handoff; **phobos-rimworld-bc holds it from 8 Dec 2026**, on the owner's "Let's continue!". VR11 to VR15 (the living towns, [below](#with-the-living-towns-vr11-to-vr15-8-dec-2026)) are built (Framework 0.543.0, Radio 0.332.0; VR13 reworked in Framework 0.546.0).
 
 **The owner's word:** "Switch on and build the tie-in" (Decisions page, 8 Dec 2026), and "Make it a soft-dep though" the same day. The study
 behind it is in [new-mods-review-2026-12-07.md](new-mods-review-2026-12-07.md#vehicleraid-framework-studied-nm15-8-dec-2026).
@@ -27,11 +27,11 @@ its public source stops in May 2026, so after each of its updates the names are 
 | VR8 | **Its settlements and outposts** in our town help, dispatches and scouting | Next |
 | VR9 | **Its Hover Config list shows only what can fly**: our vehicles that cannot fly are left out while that list is drawn (`Patch_VehicleRaid_HoverList` in `PhobosFramework.Vehicles/Service/VehicleRaidHoverList.cs`). The rule is `PhobosRaidVehicle.FitForRaids`, shared with VR5, or the Def is an aircraft. Its other readers of the list are none in its 28 Nov 2026 build, and the filter is on only during that draw. Cost: one filtered copy, kept while its list is the same | **Built** (Framework 0.537.0) |
 | VR10 | **Every vehicle of the mods we tie into, in its lists too**: a second list based on ours, with each land and air vehicle of 19 tied vehicle mods (about 65 vehicles) for outlanders and pirates in all four lists, one preset per mod in `Mods/VehicleRaidTied/<Mod>/NaturalRaidPresets`, loaded only when that mod and VehicleRaid are both active. Boats, trains and mods we don't tie into are left out. Made with D'thorga VehicleRaid Lists' writer. Details below | **Built** (Vehicles 0.146.0) |
-| VR11 | **A town's vehicles on its card** (VR8's first part): "Its vehicles" beside "Its fighters", as far as you know the town | Recorded |
-| VR12 | **A town's vehicles sized to the town**: its settlement and outpost vehicle budget scaled by the town's people and the losses it still feels | Recorded; one patch, waits for the owner's card |
+| VR11 | **A town's vehicles on its card** (VR8's first part): "Its vehicles" beside "Its fighters", as far as you know the town | **Built** (Radio 0.332.0) |
+| VR12 | **A town's vehicles sized to the town**: its settlement and outpost vehicle budget scaled by the town's people and the losses it still feels | **Built** (Framework 0.543.0; one patch, on the patch watch) |
 | VR13 | **A raid vehicle's crew count against their home town, each for themself**; those who go home alive count no more | **Built** (Framework 0.543.0; reworked in 0.546.0) |
-| VR14 | **Convoy chatter names its town** (VR6 on LM1) | Recorded; after jam21's jammer raids land |
-| VR15 | **A town's aircraft named on our radar** [A, speculative] | Recorded |
+| VR14 | **Convoy chatter names its town** (VR6 on LM1) | **Built** (Radio 0.332.0) |
+| VR15 | **A town's aircraft named on our radar** [A, speculative] | **Built** (Radio 0.332.0) |
 
 ## With the living towns, VR11 to VR15 (8 Dec 2026)
 
