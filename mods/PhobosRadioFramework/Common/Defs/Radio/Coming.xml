@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What is coming (Radio 0.313.0; docs/development/radio-mail-answers.md, MA53): the list a home sends ahead of a caravan or drop pods bound for another of the colony's homes,
+    and the promise it carries, kept when it arrives. Written by Phobos.Radio.Services.Coming. Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Coming</defName>
+    <label>what is coming</label>
+    <iconPath>Phobos/Radio/UI/Signal</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseComing</defName>
+    <label>what is coming</label>
+    <description>A caravan or drop pods on their way from another of our homes, kept when anybody on the list stands here or the pods come down.</description>
+    <workerClass>Phobos.Radio.Services.RadioPromiseComing</workerClass>
+    <days>5</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
+</Defs>

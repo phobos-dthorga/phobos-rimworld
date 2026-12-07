@@ -413,4 +413,11 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioJammedFriends_ExplainedBy>{FACTION}, told by {TALKER}</PhobosRadioJammedFriends_ExplainedBy>
   <PhobosRadioJammedFriends_NoGap>Our jammers leave no clear place on the bands {TOWN} talks on.</PhobosRadioJammedFriends_NoGap>
   <PhobosRadioJammedFriends_PlaceSays>Tell {TOWN} to move to {PLACE}, which our spot jammers leave clear. They move their radios there for good, and are glad of the help (+{GOODWILL} goodwill).</PhobosRadioJammedFriends_PlaceSays>
+  <!-- What is coming (Radio 0.313.0; radio-mail-answers.md, MA53) -->
+  <PhobosRadioComing_WhatCaravan>a caravan of {COUNT}</PhobosRadioComing_WhatCaravan>
+  <PhobosRadioComing_WhatPods>drop pods with {COUNT} aboard</PhobosRadioComing_WhatPods>
+  <PhobosRadioComing_Nobody>nobody, only goods</PhobosRadioComing_Nobody>
+  <PhobosRadioComing_NoGoods>- nothing besides</PhobosRadioComing_NoGoods>
+  <PhobosRadioComing_Subject>Coming to you: {WHAT}, from {HOME}</PhobosRadioComing_Subject>
+  <PhobosRadioComing_Words>{WHAT} is on its way to you, there by {DATE}.\n\nWho: {WHO}.\n\nWhat:\n{GOODS}\n\nDo not worry at the wait.</PhobosRadioComing_Words>
 </LanguageData>

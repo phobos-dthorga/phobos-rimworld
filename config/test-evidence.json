@@ -264,6 +264,11 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2066": {"parts": {
+      "Within the hour a list is sent ahead, naming who and the goods": [{"key": "radio.coming", "variant": "sent"}],
+      "a promise of what is coming shows under Promises and its people have the hopeful thought": [{"key": "radio.coming", "variant": "read"}],
+      "When the caravan or pods arrive, the promise is kept": [{"key": "radio.coming", "variant": "arrived"}]
+    }},
     "2065": {"parts": {
       "The drowned town writes to your nearest home": [{"key": "radio.jammed-friends", "variant": "wrote"}],
       "with the jammer off for its 5 days it is kept, with goodwill": [{"key": "radio.jammed-friends", "variant": "stop-kept"}],

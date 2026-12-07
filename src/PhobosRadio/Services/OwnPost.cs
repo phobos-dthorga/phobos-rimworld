@@ -45,6 +45,8 @@ public static class OwnPost
         // Radio 0.196.0: what the world has written, with what it brings.
         WorldPost.Came(message, home);
         if (!PhobosMail.Deliver(message)) WorldPost.Unread(message);
+        // Radio 0.313.0 (MA53): a list of what is coming is read out, and hope rises there.
+        Coming.Read(message);
         if (Seen.Wants("radio.own-post", null, message.kind?.defName))
             Seen.Note("radio.own-post", null, message.from + ", " + message.subject + ": " + MailRoutes.Text(message.marks), message.kind?.defName,
                 new[] { new KeyValuePair<string, double>("hours", message.marks.Count == 0 ? 0 : (Now - message.marks[0].at) / (double)GenDate.TicksPerHour) });

@@ -62,6 +62,13 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.313.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A list goes ahead of a caravan or drop pods to another of your homes**: who and what is coming, and by when. The home that expects it
+  hopes while it waits, and the promise is kept when they arrive.
+
 ## [0.312.0] - 2026-12-07 - Draft
 
 ### Added

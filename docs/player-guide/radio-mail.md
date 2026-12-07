@@ -368,6 +368,11 @@ next makes such a piece has its quality **rolled twice and the better kept**.
 
 **In a game already begun**, tick lessons, printed copies and drawings in your bookcases and stockpiles.
 
+**A list goes ahead of a caravan or drop pods** bound for another of your homes, by itself: who is in it, the 8 most valuable goods, and
+the day it should be there. When the list arrives, **everybody there hopes instead of worrying while they wait**, and it shows under
+**Promises**. It is kept when anybody on the list stands there, or the pods come down; a caravan that never comes breaks it. The caravan
+must still be within 2 tiles of the home it left when it is first seen on its way, and both homes need a powered station.
+
 ## Sealed letters and false ones
 
 **Two settings are off until you turn them on** (Calling page, under Mail): **Enemies may read plain mail** and **False letters**. Without them a code book is worth a little goodwill and a red seal.
