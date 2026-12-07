@@ -4,6 +4,16 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.146.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Outlanders and pirates field the vehicles of the other vehicle mods we work with, with VehicleRaid Framework** (the owner's
+  choices of 8 Dec 2026; VR10): every land and air vehicle of 19 mods, from Vanilla Vehicles Expanded and RimThunder to the Hind,
+  the Black Hawk and the C-17, in its raid, settlement, outpost and ambush lists. Each list loads only when you have that mod too.
+  Light vehicles come with smaller raids, tanks and jets only with big ones; aircraft fly in and never lie in ambush. Those with
+  upgrades arrive fitted with one of up to three loadouts. Nothing you set in its window changes; untick any of them there.
+
 ## [0.145.0] - 2026-12-08 - Draft
 
 ### Added

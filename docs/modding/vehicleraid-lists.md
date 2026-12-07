@@ -46,6 +46,11 @@ Or set things up in its window and press **Export as Patch XML**: it writes the 
 pirates in all four lists. The Talus tipper has three loadouts: a 7.62 mm ring gun with its shield, a .50 ring gun with heavy cab
 plates and smoke, or the remote weapon station. Each lists the gun ring first, because the guns need it.
 
+**For another author's vehicles, give each mod its own file**, in a folder loaded only beside that mod (`IfModActiveAll` with
+VehicleRaid's package ID and theirs). VehicleRaid keeps an entry even when its vehicle isn't installed, so one file naming every mod
+would leave entries behind. D'thorga Vehicles' second list does this for the 19 vehicle mods it ties into, in
+`mods/PhobosVehicles/Mods/VehicleRaidTied/`.
+
 ## Fields worth knowing
 
 | Field | Meaning |

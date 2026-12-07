@@ -37,5 +37,24 @@
     <li IfModActive="aoba.deadmanswitch.core">Mods/DeadManSwitch</li>
     <li IfModActive="PhobosDthorga.RadioFramework">Mods/RadioFramework</li>
     <li IfModActive="gabrieel1482.raidvehicleframework">Mods/VehicleRaid</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,OskarPotocki.VanillaVehiclesExpanded">Mods/VehicleRaidTied/VanillaVehiclesExpanded</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,OskarPotocki.VanillaVehiclesExpandedTier3">Mods/VehicleRaidTied/VanillaVehiclesExpandedTier3</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,hmv.lunartika">Mods/VehicleRaidTied/HUMVEE</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,rimthunder.core">Mods/VehicleRaidTied/RimThunderCore</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,aoba.rimthunder.roca">Mods/VehicleRaidTied/RimThunderRoaringTiger</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,rimthunderteams.rimthunder.desertsabre">Mods/VehicleRaidTied/RimThunderDesertSabre</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,killerbot.jltv">Mods/VehicleRaidTied/GTekLATV</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,killerbot.navistarmaxxpro">Mods/VehicleRaidTied/GTekMaxxPro</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,serinairo.frontlineworkshop">Mods/VehicleRaidTied/FrontlineWorkshop</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,turbo.rimworld.bmp1ifv">Mods/VehicleRaidTied/BMP1</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,potemkinvillager.av8bharrier">Mods/VehicleRaidTied/HarrierVtol</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,potemkinvillager.mi24hindhelicopter">Mods/VehicleRaidTied/HindHelicopter</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,potemkinvillager.mongooseattackhelicopter">Mods/VehicleRaidTied/MongooseHelicopter</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,potemkinvillager.CloseAirSupport">Mods/VehicleRaidTied/CloseAirSupport</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,potemkinvillager.ea6bprowler">Mods/VehicleRaidTied/EA6BProwler</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,z3nt3.uh60blackhawk">Mods/VehicleRaidTied/UH60Blackhawk</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,potemkinvillager.transporthelicopters">Mods/VehicleRaidTied/TransportHelicopters</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,z3nt3.c17globemaster">Mods/VehicleRaidTied/C17Globemaster</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,rimarrow.srt">Mods/VehicleRaidTied/RimArrowSearchRescue</li>
   </v1.7>
 </loadFolders>

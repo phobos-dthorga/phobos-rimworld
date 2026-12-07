@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **112 tie-in folders across ten mods** (recounted 8 Dec 2026: Vehicles 33, Patches 31, Factory Additions 16, Framework 11,
-  Medical 7, Farming 1, Chemistry 1, Radio Framework 10, Water Tap 1, Weather 1; 133 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **113 tie-in folders across ten mods** (recounted 8 Dec 2026: Vehicles 34, Patches 31, Factory Additions 16, Framework 11,
+  Medical 7, Farming 1, Chemistry 1, Radio Framework 10, Water Tap 1, Weather 1; 152 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -85,6 +85,7 @@ All XML; the code is in the Framework.
 | The Dead Man's Switch (`aoba.deadmanswitch.core`) | The bulk bunker links to its automatic benches as a material source (0.63.0, UH2) | `Mods/DeadManSwitch` |
 | D'thorga Radio Framework (`PhobosDthorga.RadioFramework`) | The remote control kit's antenna on our five service trucks (0.117.0), shown while the Radio Framework's kit fitting is on; until 0.136.2 the kit was also an upgrade node there ([autonomous vehicles by radio](autonomous-vehicles.md), step 4) | `Mods/RadioFramework` |
 | VehicleRaid Framework (`gabrieel1482.raidvehicleframework`) | A preset it reads at start-up: the Osprey (0.144.0, VR5), and the armed Talus, Busbar, Kelly, Ullage and C-27J (0.145.0, VR7), for outlanders and pirates in its raid, settlement, outpost and ambush lists; copyable templates beside it. The Framework keeps our other vehicles out of its Auto-fill | `Mods/VehicleRaid` |
+| VehicleRaid Framework + each vehicle mod we tie into (Vanilla Vehicles Expanded and its Tier 3, HUMVEE, RimThunder Core, Roaring Tiger and Desert Sabre, GTek's L-ATV and MaxxPro, Frontline Workshop, BMP-1, Harrier, Hind, Mongoose, Close Air Support, EA-6B Prowler, UH-60 Black Hawk, Transport Helicopters, C-17 Globemaster, RimArrow) | One preset per mod with every land and air vehicle it adds, for outlanders and pirates in all four lists, loaded only beside that mod (0.146.0, VR10) | `Mods/VehicleRaidTied` (a folder per mod) |
 | Vanilla Vehicles Expanded, VFE Power (`vanillaexpanded.vfepower`), RimThunder Core (`RimThunder.Core`) | `MayRequire` research prerequisites | `Defs/Phobos/Vehicles/Research.xml` |
 | RimThunder, Vanilla Vehicles Expanded, Rimefeller, Vanilla Gravship Expanded | Their engines, transmissions, tyres, wheels, radiators, batteries, alternators, tanks, suspension, wiring, exhausts, castings, synthylene and oxygen canisters stand in for our parts, by role | Framework's `PartSupplies.xml` |
 

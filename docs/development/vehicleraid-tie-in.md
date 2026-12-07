@@ -1,6 +1,6 @@
 # VehicleRaid Framework tie-in (NM15)
 
-**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026); VR5 built (Framework 0.535.0, Vehicles 0.144.0). VR6 to VR9 chosen by the owner (question card, 8 Dec 2026, all four); VR9 built (Framework 0.537.0); VR7 built (Vehicles 0.145.0, by phobos-rimworld-2b, handed over by this session), its Companion plugin next; VR6 and VR8 next. This session (phobos-rimworld-b9) holds the tie-in from 8 Dec 2026, on the owner's word.
+**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026); VR5 built (Framework 0.535.0, Vehicles 0.144.0). VR6 to VR9 chosen by the owner (question card, 8 Dec 2026, all four); VR9 built (Framework 0.537.0); VR7 built (Vehicles 0.145.0, by phobos-rimworld-2b, handed over by this session), and its Companion plugin (D'thorga VehicleRaid Lists, Companion 0.163.0); VR10 built (Vehicles 0.146.0); VR6 and VR8 next. This session (phobos-rimworld-b9) holds the tie-in from 8 Dec 2026, on the owner's word.
 
 **The owner's word:** "Switch on and build the tie-in" (Decisions page, 8 Dec 2026), and "Make it a soft-dep though" the same day. The study
 behind it is in [new-mods-review-2026-12-07.md](new-mods-review-2026-12-07.md#vehicleraid-framework-studied-nm15-8-dec-2026).
@@ -23,9 +23,10 @@ its public source stops in May 2026, so after each of its updates the names are 
 
 | VR5 | **Our vehicles in its raids, on purpose only.** Its Auto-fill put every vehicle into every faction's raids, ours included (tractors, ploughs, trailers, the T400's rear half); a by-name postfix on its `CanAutoFillVehicle` now leaves out ours unless the Def carries `PhobosRaidVehicle`. A preset in Vehicles' `Mods/VehicleRaid/NaturalRaidPresets` adds the Osprey for outlanders and pirates | **Built** (Framework 0.535.0, Vehicles 0.144.0) |
 | VR6 | **Raid radio chatter**: its raid vehicles' convoy talk overheard before they arrive, and our jammers scrambling it. Reads jamming through `JammedCalls.Jammed` / `NoiseService.JammingDbm` only, so the jammer slices' work counts by itself | Next |
-| VR7 | **Our armed vehicles in all four of its lists, and templates for players**: the Talus, Busbar, Kelly, Ullage and C-27J join the Osprey for outlanders and pirates, in Raids, Settlements, Outposts and Ambush. Their guns and armour come from its own `upgradeLoadouts`, fitted at spawn, so no C# was needed. Six commented templates in `Mods/VehicleRaid/Templates` (never loaded) and a guide, `docs/modding/vehicleraid-lists.md` | **Built** (Vehicles 0.145.0); its Companion plugin is next (below) |
+| VR7 | **Our armed vehicles in all four of its lists, and templates for players**: the Talus, Busbar, Kelly, Ullage and C-27J join the Osprey for outlanders and pirates, in Raids, Settlements, Outposts and Ambush. Their guns and armour come from its own `upgradeLoadouts`, fitted at spawn, so no C# was needed. Six commented templates in `Mods/VehicleRaid/Templates` (never loaded) and a guide, `docs/modding/vehicleraid-lists.md` | **Built** (Vehicles 0.145.0); its Companion plugin built (D'thorga VehicleRaid Lists, Companion 0.163.0) |
 | VR8 | **Its settlements and outposts** in our town help, dispatches and scouting | Next |
 | VR9 | **Its Hover Config list shows only what can fly**: our vehicles that cannot fly are left out while that list is drawn (`Patch_VehicleRaid_HoverList` in `PhobosFramework.Vehicles/Service/VehicleRaidHoverList.cs`). The rule is `PhobosRaidVehicle.FitForRaids`, shared with VR5, or the Def is an aircraft. Its other readers of the list are none in its 28 Nov 2026 build, and the filter is on only during that draw. Cost: one filtered copy, kept while its list is the same | **Built** (Framework 0.537.0) |
+| VR10 | **Every vehicle of the mods we tie into, in its lists too**: a second list based on ours, with each land and air vehicle of 19 tied vehicle mods (about 65 vehicles) for outlanders and pirates in all four lists, one preset per mod in `Mods/VehicleRaidTied/<Mod>/NaturalRaidPresets`, loaded only when that mod and VehicleRaid are both active. Boats, trains and mods we don't tie into are left out. Made with D'thorga VehicleRaid Lists' writer. Details below | **Built** (Vehicles 0.146.0) |
 
 ## VR7, what it rests on (8 Dec 2026)
 
@@ -64,6 +65,33 @@ this in the future. We actually might need a Companion page for this very abilit
   new extension point as well. VR6 to VR8 add no patch to it: they read from our side, and VR7 is preset XML only.
 - **Open, for the owner:** a Companion page listing every patch of ours that waits on another mod gaining a feature, and noticing when it
   does (a "patches that could become data" watch, game-free). Recorded as a decision in `config/decisions.json`.
+
+## VR10, what it rests on (8 Dec 2026)
+
+- **The owner's word** (question cards, 8 Dec 2026): "a second list that's based off the first, and includes all the other vehicles in our
+  purview as well, even though it includes ones from third-party developers"; then "Every land and air vehicle", "Tiers like the first
+  list" and "One file per mod, gated".
+- **Why a file per mod [code]:** `VRF_PresetMerger.AddMissing` adds an entry by its PawnKind name without asking whether the PawnKind
+  exists, and the player's settings keep it. One file naming every mod's vehicles would leave entries behind for vehicles the player
+  doesn't have, so each file sits in a folder `LoadFolders.xml` loads only beside its mod (`IfModActiveAll`).
+- **Which vehicles:** every land and air vehicle of the vehicle mods with a tie-in folder in D'thorga Vehicles: Vanilla Vehicles Expanded
+  and its Tier 3, HUMVEE, RimThunder Core, Roaring Tiger and Desert Sabre, GTek's L-ATV and MaxxPro, Frontline Workshop, BMP-1, Harrier,
+  Hind, Mongoose, Close Air Support, EA-6B Prowler, UH-60 Black Hawk, Transport Helicopters, C-17 Globemaster and RimArrow. Left out:
+  boats (VehicleRaid leaves sea vehicles out of raids too), Trains of the Rim (they need rails), and vehicle mods we don't tie into (the
+  C-130 Hercules, Progression: Waste's garbage truck).
+- **Agent choices [A], for the owner to revise:** each vehicle's tier: light 250 points from 800-point raids (cars, bikes, MRAPs, the
+  HUMVEE, VVE's light armed cars), medium 350 from 1500 (APCs, the HEMTT, helicopters, VVE's armoured cars and transport aircraft),
+  heavy 500 from 2500 (tanks, the howitzer, attack jets, the Hind, the Goliath, the C-17); helicopter or aeroplane flight for each
+  aircraft; the loadouts, from each vehicle's own upgrade tree (everything that fits together in tree order, then up to two more starting
+  from a node the first left out). Upgrade nodes our own patches add (the MaxxPro's extra mounts, the transport helicopters'
+  self-protection) are not in them, because the plugin reads the Defs as their mods wrote them.
+- **Unconfirmed [I]:** the BMP-1 isn't in the owner's mod list, so its four PawnKinds are taken as each vehicle's `defName` plus
+  `_PawnKind` (the BMP-1 might name its own); a wrong name only adds an entry that never spawns. Aircraft that fly by their own mod also
+  get VehicleRaid's hover comp on a raid, the same risk as the Osprey (test row 2098).
+- **Four questions.** Lets: the player meet raiders in the vehicles of the mods they have. Stops: nothing. Changes: what VehicleRaid's
+  lists hold at start-up, only adding. Outside notices: only its settings window and its raids.
+- **Cost:** VehicleRaid reads the files once at start-up. Nothing ticks.
+- **A next game** would need its own raid-list mod's format as data in the plugin, and nothing here.
 
 ## VR5, what it rests on (8 Dec 2026)
 
