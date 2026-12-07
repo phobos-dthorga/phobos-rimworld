@@ -92,7 +92,7 @@ public static class TownNews
     }
 
     /// <summary>Land at this grade or below is short of food, and at this grade or above has food to spare (Radio 0.269.0, MA20) [A]: the lowest and highest grades.</summary>
-    const int PoorGrade = 0, RichGrade = 4;
+    internal const int PoorGrade = 0, RichGrade = 4;
 
     /// <summary>
     /// What the land gives them (MA20): poor land is short of food, and says so, which a reply can answer; rich land has food to spare. Since Radio 0.273.0 the year counts too: after

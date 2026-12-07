@@ -295,4 +295,15 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioDid_TotalDays>{AMOUNT}, over {DAYS} days in all</PhobosRadioDid_TotalDays>
   <PhobosRadioTies_SeasonsPause>Pause</PhobosRadioTies_SeasonsPause>
   <PhobosRadioTies_SeasonsTip>Play the seasons back, from the first letter kept to now. Drag the slider to stop at one: the map and the ring show the ties as they stood then. A tie appears with its first letter, widens as its letters pass, and goes faint when none passed for {DAYS} days. How close a tie was then is judged by how many of its letters had passed.</PhobosRadioTies_SeasonsTip>
+
+  <!-- Radio 0.282.0: soil and seed by post (docs/development/radio-mail-answers.md, MA21). -->
+  <PhobosRadioSoil_SendSays>{WHO} writes up our fields' soil readings and what has worked here, for the growers of {TOWN}. For {DAYS} days their next good harvest is likelier: {PERCENT}% in all, by how good a grower writes. If it comes, the town has a good year and remembers who helped.</PhobosRadioSoil_SendSays>
+  <PhobosRadioSoil_AskSays>Asks the growers of {TOWN}, whose land is rich, what they do. Their advice holds from now: for {DAYS} days, the fields in care at {HOME} give {PERCENT}% more.</PhobosRadioSoil_AskSays>
+  <PhobosRadioSoil_OurBestGrower>our best grower</PhobosRadioSoil_OurBestGrower>
+  <PhobosRadioSoil_NoReadings>No field here has had its soil tested in the last {DAYS} days: press Test the soil on a growing zone first.</PhobosRadioSoil_NoReadings>
+  <PhobosRadioSoil_NoGrower>Nobody here can write up the fields: no colonist does plant work.</PhobosRadioSoil_NoGrower>
+  <PhobosRadioSoil_AlreadySent>Our readings are already with {TOWN} this season.</PhobosRadioSoil_AlreadySent>
+  <PhobosRadioSoil_SentResult>{WHO}'s soil readings, for {TOWN}</PhobosRadioSoil_SentResult>
+  <PhobosRadioSoil_NotFamiliar>{TOWN} does not know us well enough yet to share what its growers do: write to them a little more.</PhobosRadioSoil_NotFamiliar>
+  <PhobosRadioSoil_AdviceAlready>Our fields here are already following a town's advice this season.</PhobosRadioSoil_AdviceAlready>
 </LanguageData>

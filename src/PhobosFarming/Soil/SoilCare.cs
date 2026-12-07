@@ -40,6 +40,17 @@ public static class SoilCare
 
     static SoilCare() => SoilGoods.Laid += Laid;
 
+    /// <summary>How many fields on a map have a soil reading taken within <see cref="FieldAdvice.ReadingDays"/>: what letters can carry of the fields (Farming 0.12.0, MA21),
+    /// registered by <see cref="FarmingMod"/> at start-up.</summary>
+    internal static int RecentReadings(Map map)
+    {
+        if (!On) return 0;
+        int since = Find.TickManager.TicksGame - FieldAdvice.ReadingDays * GenDate.TicksPerDay, count = 0;
+        foreach (Zone zone in map.zoneManager.AllZones)
+            if (zone is Zone_Growing && Of(zone)?.reading is { } reading && reading.tick >= since) count++;
+        return count;
+    }
+
     static SoilFigures Figures => PhobosSoilRulesDef.Current.figures;
 
     public static bool On => FarmingMod.Settings.soilRules != SoilRules.Off;
@@ -111,7 +122,8 @@ public static class SoilCare
     public static float FactorFor(Plant plant)
     {
         if (!On || !plant.sown || !plant.Spawned || At(plant.Map, plant.Position, out Zone_Growing? zone) is not { } soil) return 1f;
-        return soil.FactorFor(plant.def, () => (float)SharesOf(zone!, soil, plant.def).Factor);
+        // Farming 0.12.0 (MA21): a season's advice by post from a town on rich land.
+        return soil.FactorFor(plant.def, () => (float)SharesOf(zone!, soil, plant.def).Factor) * (1f + FieldAdvice.Help(plant.Map));
     }
 
     /// <summary>A ripe plant is being harvested, by hand or machine: it has used what lay under it.</summary>

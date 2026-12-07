@@ -7,7 +7,7 @@ harvester cuts it, row by row by themselves.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.11.1, built 6 December 2026 for House D'thorga.
+Version 0.12.0, built 7 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 

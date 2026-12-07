@@ -264,6 +264,29 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2053": {"parts": {
+      "Once sent, the letter shows the readings going": [{"key": "radio.soil-post", "variant": "sent"}],
+      "the town often has a good harvest": [{"key": "radio.soil-post", "variant": "harvest"}],
+      "The growers' advice shows": [{"key": "radio.soil-post", "variant": "advice"}]
+    }},
+    "2084": ["radio.nuclear-sky-radar"],
+    "2083": {"parts": {
+      "Towns within about a quarter of the blackout's reach go silent": ["radio.pulse-town"],
+      "A message names the relays knocked out": [{"key": "radio.pulse-relay", "variant": "out"}],
+      "Reset the relay": [{"key": "radio.pulse-relay", "variant": "reset"}],
+      "calls pass through it again": [{"key": "radio.pulse-relay", "variant": "back"}]
+    }},
+    "2082": {"parts": {
+      "The running vehicle's radio goes off": [{"key": "radio.pulse-trip", "variant": "Vehicle"}],
+      "The game's EMP knocks the station and the colonist's hand-held off the air": ["radio.pulse-emp"]
+    }},
+    "2081": {"parts": {
+      "A letter lists the sets that went off": ["radio.pulse-letter"],
+      "A tripped station": [{"key": "radio.pulse-trip", "variant": "Station"}, {"key": "radio.pulse-trip", "variant": "Carried"}],
+      "the unplugged one says its antennas are unplugged": ["radio.pulse-unplug"],
+      "A colonist on radio watch resets it": [{"key": "radio.pulse-back", "variant": "reset"}],
+      "the rest come back by themselves within a day": [{"key": "radio.pulse-back", "variant": "itself"}]
+    }},
     "2052": {"parts": {
       "Two or more colonists work the same job at once": ["vehicles.many-hands"],
       "A building upgrade takes several builders too": ["framework.many-hands-building"]

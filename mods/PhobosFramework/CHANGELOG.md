@@ -94,6 +94,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.515.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A meeting point for the fields' advice by post** (for modders): FieldAdvice, where a mod that keeps soil readings says how many
+  fields were read lately and a mod that brings advice says what it adds to a harvest, so the two never reference each other; and a
+  rule for spreading odds over a number of days. Nothing in play changes by itself.
+
 ## [0.514.0] - 2026-12-07 - Draft
 
 ### Added

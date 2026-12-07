@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Soil and seed by post (Radio 0.282.0; docs/development/radio-mail-answers.md, MA21), offered only where something keeps soil readings (D'thorga Farming). The replies are offered
+    on a town's news; the service is Phobos.Radio.Services.SoilByPost. Labels, words and figures are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplySoilReadings</defName>
+    <label>send our soil readings</label>
+    <description>Our best grower writes up the fields' readings and what has worked here, for their growers.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySoilReadings</workerClass>
+    <kinds>
+      <li>PhobosRadio_TownNews</li>
+    </kinds>
+    <order>40</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyAskGrowers</defName>
+    <label>ask their growers' advice</label>
+    <description>Asks a town on rich land what its growers do, for our own fields.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyAskGrowers</workerClass>
+    <kinds>
+      <li>PhobosRadio_TownNews</li>
+    </kinds>
+    <order>41</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_Harvest</defName>
+    <label>a good harvest</label>
+    <line>{WHO}: a good harvest, with our readings</line>
+    <mark>Square</mark>
+    <colour>(0.62, 0.85, 0.42)</colour>
+    <order>48</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_GrowersAdvice</defName>
+    <label>growers' advice</label>
+    <line>{WHO}: fields in care give {AMOUNT}% more</line>
+    <lineForDays>{WHO}: fields in care give {AMOUNT}% more, for {DAYS} days</lineForDays>
+    <mark>Square</mark>
+    <colour>(0.50, 0.78, 0.45)</colour>
+    <order>49</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <!-- Noted when it is done: never drawn by itself. A save keeps a line by its place, so add new lines at the end and never move one. -->
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlaySoilHarvest</defName>
+    <label>a good harvest</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <savings>0.2~0.5</savings>
+    <lines>
+      <li>The fields at {TOWN} gave more this year than anyone remembers, and {PERSON} says the letter about the soil made the difference.</li>
+      <li>{PERSON} limed the low fields the way the letter said. The harvest at {TOWN} was the best in years.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+</Defs>

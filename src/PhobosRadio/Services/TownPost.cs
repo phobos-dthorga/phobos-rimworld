@@ -128,6 +128,8 @@ public static class TownPost
         }
         // Radio 0.272.0: towns' own promises to the colony.
         TownPromises.Daily();
+        // Radio 0.282.0: soil readings sent to towns, and their harvests.
+        SoilByPost.Daily();
     }
 
     /// <summary>The colony's home nearest a town that has a station, or null.</summary>

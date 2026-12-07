@@ -103,7 +103,7 @@ public static class MailAnswers
     /// <summary>Whether a reply has been sent on this letter already.</summary>
     public static bool Done(PhobosMessage letter, string what) => MailFactsRule.Get(letter.data, FactDone).Contains(what);
 
-    static void MarkDone(PhobosMessage letter, string what) =>
+    internal static void MarkDone(PhobosMessage letter, string what) =>
         letter.data = MailFactsRule.Set(letter.data, FactDone, MailFactsRule.Get(letter.data, FactDone).Append(what));
 
     /// <summary>The teacher hears they were thanked: a mood, shown under the letter.</summary>

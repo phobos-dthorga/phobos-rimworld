@@ -69,6 +69,7 @@
 | A lesson from another home | **Thank the teacher**: whoever recorded it is glad to hear it (+3 mood for 5 days) |
 | A counsellor's answer | **Tell them how it went**: the two trust each other more, and the counsellor's next answer is better for it |
 | A pen friend's letter | **Send something with the next one**: up to 5 chocolate, beer, insect jelly, a smokeleaf joint, ambrosia or psychite tea from your stores, the first you have. Your friends grow a little closer, and their next letter thanks you for it |
+| A town's news, with D'thorga Farming | **Send our soil readings**: your best grower writes up a field tested in the last 60 days. For 15 days the town's next good harvest is likelier, from 25% to 85% in all by the grower's plant skill; if it comes, the town has a good year, writes to say so, and gives +3 goodwill. Once a season with each town. **Ask their growers' advice**, only from a town on rich land that knows you: for 15 days your fields in care at that home give 8% more. One town's advice at a time |
 
 - **Each reply shows what it takes before it goes**: its size there and back, how long its answer would take, and any goodwill it costs. **In green, what may come of it**, such as "+2 goodwill", or "+3 to +6 mood for 3 days" at your other home.
 - **A greyed Send button has its reason over it**, such as no way of mail reaching them now.

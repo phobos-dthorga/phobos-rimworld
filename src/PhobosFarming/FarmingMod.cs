@@ -48,7 +48,7 @@ public class FarmingMod : SettingsBookMod
     const string DmsLegionPackageId = "srxf.deadmanswitch.legion";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.11.1";
+    public const string ModVersion = "0.12.0";
     public const string LogPrefix = "[D'thorga Farming]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Farming");
@@ -67,6 +67,8 @@ public class FarmingMod : SettingsBookMod
             .On("paddocks").On("combine harvester").On("bulk bins").On("field care").Log());
         LongEventHandler.ExecuteWhenFinished(AgriculturalFrameHay.Apply);
         RegisterSetup();
+        // Farming 0.12.0 (docs/development/radio-mail-answers.md, MA21): what letters can carry of the fields, for D'thorga Radio Framework's soil and seed by post.
+        Phobos.Framework.Soil.FieldAdvice.ReadingsOn = SoilCare.RecentReadings;
     }
 
     /// <summary>The settings D'thorga Framework's setup wizard offers (Farming 0.8.0), with the labels this mod's settings window shows.</summary>

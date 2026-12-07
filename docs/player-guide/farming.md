@@ -91,6 +91,7 @@ combine harvester cuts it, row by row by themselves, emptying its grain into a c
 Without Dubs Bad Hygiene nothing feeds phosphorus yet.
 
 5. **Plough between crops** for a little more. Ploughing also burns off some humus. **Peas and chickpeas** need no nitrogen and leave some for the next crop.
+6. **With D'thorga Radio Framework, write about your fields by post.** Answer a town's news with **Send our soil readings** once a field has been tested in the last 60 days, and the town's next good harvest is likelier for 15 days. A town on rich land that knows you can be asked for **its growers' advice**: for 15 days your fields in care at that home give 8% more. [Radio mail](radio-mail.md#answer-a-letter) has the detail.
 
 **Straw**, where a crop leaves any, lies in heaps where each row ends, as a combine leaves it; fit the **straw chopper** to chop it
 into the field instead. Only straw is chopped: a second product people can eat is always kept.
