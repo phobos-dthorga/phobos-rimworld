@@ -1,0 +1,221 @@
+# Radar and sensors
+
+**Status (8 Dec 2026):** living; written from the code at D'thorga Radio Framework 0.326.0 and D'thorga Framework 0.538.0. Built:
+the radar equation, colony, carried and over-the-horizon radars, pictures, being heard, direction finding, the warning receiver,
+the transponder, night sight, searchlights and landing lights. Planned rows are marked Planned in each table, with their record
+and row. Passed in game rows: see the test list.
+
+This page says how our radars and other sensors see now, so that a session working on aircraft, air defence, scouting or
+electronic warfare reads one page instead of re-reading the radar records and the code. **Change this page in the same commit as
+any change to the sensing it describes.** Why it is this way is in the [decision log](../decisions/radar-and-sensors.md). Radio links
+(link budgets, data rates, the ledger, satellites, jamming on links) are on [radio links](radio-links.md).
+
+## Read this first (gotchas)
+
+- **Every radar counts 30 km a world tile** (`RadioRulesDef.radarMetresPerWorldTile`): colony stations, carried radars, enemy sites,
+  over-the-horizon and passive radar. VHF/UHF radio links count 1 km a tile; see [radio links](radio-links.md#read-this-first-gotchas).
+- **The sensors sit in the Radio, the flight code in the Framework.** `PhobosFramework.Vehicles` cannot reference
+  `CarriedRadarPictures` or `RadarContact`; flight code that decides from a picture needs a seam the Radio registers, the way
+  `SkySight.Register` and `EmitterList.Register` work (planned: UA1 in [autonomous aircraft](../autonomous-aircraft.md)).
+- **A carried radar works out its picture only when asked** (`CarriedRadarPictures.Look(vehicle)`, at most once every
+  `radarLookTicks` 30). Today the scope, the world-map marks and the picture sent home ask.
+- **A carried radar never sees aircraft over a local map.** It reads `RadarTargets.InFlight` (things between tiles), never
+  `RadarTargets.OverMap`, which only colonies read. On a map an aircraft's radar only helps aim (`AirCombat.RadarSeesAt`).
+- **Built-in radars make no picture.** The C-17's and the Prowler's loadouts set `radar` true but carry no `CarriedRadarExtension`,
+  so `CarriedRadars.Of` returns null: aim help only. Only fitted radars make pictures.
+- **Carried pictures have no tracks**: no speed, heading or memory of a lost contact. Only colonies keep `RadarTracks`.
+- **Is it in the air, and how high?** Always ask `OnMapFlight` (`FliesItself`, `Airborne`, `Climb`;
+  `src/PhobosFramework.Vehicles/Service/OnMapFlight.cs`). It reads our flight, the other flight frameworks and VehicleRaid's hover
+  craft by name. Never read another mod's hover or flight comp directly.
+- **Most aircraft sensing is the player's only.** The world-map flight hooks, the warning receiver, direction finding, cruise height
+  and the searchlight work for the player's aircraft; other factions' aircraft run a lighter model.
+
+## What it does
+
+A player meets these as: radar stations and a scope at home that see raids, drop pods and aircraft coming; radars on vehicles and
+aircraft that mark contacts on the world map and send their picture home; enemy sites that hear a transmitting radar and send a
+flight to look; direction finding that turns bearings into a fix; a warning receiver that hears being tracked, locked and launched
+at; a transponder that answers friends; and searchlights and night sights that change what can be seen and hit at night.
+
+## How it works
+
+```mermaid
+flowchart LR
+  T[Targets: aircraft in flight, sky traffic, dispatches, missiles, shells, pods, vessels] --> E[Echo: radar equation]
+  E --> H{Horizon and terrain shadow}
+  H --> C[Clutter: +10 dB below 100 m or looking down]
+  C --> W[Rain: ITU-R P.838-3 over a 20 km cell]
+  W --> J[Jamming: burn-through on the colony picture]
+  J --> D{SNR >= 21.1 dB Swerling 1}
+  D -->|yes| P[Picture: contact, bearing, range, height, identity]
+  P --> I[Identify: transponder at once, else after a delay]
+  P --> S[Scope, world-map marks, picture home over relays]
+  R[Transmitting radar] --> Heard[Enemy sites hear it: warn faction 6 h, send a look-see flight]
+```
+
+### The radar equation
+
+| Piece | Figure or rule | Where | Status |
+| --- | --- | --- | --- |
+| Echo | NAWCWD TP 8347 two-way form, sections 4-3 and 4-4 | `src/PhobosFramework/Rules/RadarRule.cs` (`EchoDbm`) | Built |
+| Target as a gain | Gσ = 10 log σ + 20 log f(MHz) − 38.54 | `RadarRule.TargetGainConstantDb` | Built |
+| Seeing a target | 21.1 dB above noise for a flickering target (Swerling 1); 13.1 dB for a steady one | `RadarRule.FluctuatingTargetSnrDb`, `SteadyTargetSnrDb` | Built |
+| Noise | `NoiseFloor.ThermalDbm(bandwidth, noise figure)` | `src/PhobosRadio/Physics/NoiseFloor.cs` | Built |
+| Range | `DetectionRangeMetres`; the echo falls with the fourth power of distance | `RadarRule` | Built |
+| Horizon | 4/3-Earth (`SeenRangeMetres`); high ground between hides a target (`MapComponent_PhobosRadar.Shadowed`, `WorldTerrain.Between`) | `RadarRule`, `MapComponent_PhobosRadar` | Built |
+| Clutter | +10 dB (`radarClutterDb`) when looking down on a target or a target below 100 m; a radar that tells moving targets pays none but loses still ones | `RadarRule`, `CarriedRadars.cs` | Built |
+| Rain | ITU-R P.838-3 by band; rain rate × 6 mm/h over a 20 km cell (`radarRainCellKm`); range falls as 1/40 of the dB lost; on a map only | `RadarRule.RainDbPerKm`, `RangeInRainMetres` | Built |
+| Heard by a warning receiver | One-way sum (`HeardRangeMetres`) | `RadarRule` | Built |
+| Jamming on the colony picture | Burn-through by the sum (`BurnThroughRule`): R = radius × factor × √(d ÷ radius), factor = ((P·G) ÷ (10 kW·30 dBi))^¼ | `src/PhobosFramework/Rules/BurnThroughRule.cs` | Built |
+| Jamming on a carried radar | No term in its `Reach()` (as read on 8 Dec) | `CarriedRadar.cs` | Planned: see [autonomous aircraft](../autonomous-aircraft.md) UA27 |
+| World-map rain for the weather radar | `BackboneWeather.RainAt(tile)` exists; the picture's rain is null off a map | | Planned: UA11 |
+
+### Radar sizes
+
+`AirTrackSpec.RadarSquareMetres` (`src/PhobosFramework.Vehicles/Defs/SystemDefs.cs`) = 5 m² × (body size ÷ 1.5)⁴; no aircraft sets its
+own. Worked (arithmetic): C-17 about 253 m², Osprey about 80, C-27J about 33, Hind about 16, Close Air Support's jets about 6.5 to 10,
+Prowler about 8, Harrier and Mongoose about 3.8. Rules.xml: an aircraft 2 m² a body size, a person 1 m², a drop pod 2 m². Sky traffic
+(`SkyTraffic.xml`): 30, 12, 6, 5, 3 and 1 m², and 0.5 m² for missiles and interceptors. **A drone's own size** (RD2, "a small drone
+seen late") is planned: UA27.
+
+### Radars
+
+| Radar | Frequency | Peak power | Gain | Notes | Status |
+| --- | --- | --- | --- | --- | --- |
+| Gap-filler station | 9.4 GHz | 25 kW | 28 dBi | 3x3 | Built |
+| Air-search station | 3 GHz | 100 kW | 33 dBi | 5x5 | Built |
+| Long-range station | 1.3 GHz | 1 MW | 38 dBi | 9x9 | Built |
+| Nose (carried) | 9.7 GHz | 3 kW | 30 dBi | 120°; also helps aim | Built |
+| Weather (carried) | 9.375 GHz | 5 kW | 28 dBi | 120°; aircraft only within 15 km; shows rain on a map | Built |
+| Early-warning dome (carried) | 3.1 GHz | 200 kW | 34 dBi | 360°; tells moving targets; aircraft of 16 t empty and more | Built |
+| Ground surveillance mast (carried) | 9.5 GHz | 2 kW | 32 dBi | 360°; 15 m mast raised at a halt; sees moving caravans | Built |
+| Marine (carried, boats) | 9.41 GHz | 10 kW | 30 dBi | 360°; 6 m up; 1 MHz, NF 5; sees vessels and aircraft; still boats count | Built (RMV5, Radio 0.326.0) |
+| Sea search from the air | reuse `seesVessels` on an aircraft radar | | | antenna height from the flight | Planned: UA15 |
+| Air defence trackers and illuminators | 20 kW, 38 dBi; 125 kW-equivalent, 42 dBi; 600 kW, 38 dBi | | | `AirDefence/Defs/AirDefence.xml` (authored) | Built |
+
+Carried radars: Defs in `Fittings_AvionicsKits.xml` and `Fittings_CarriedRadars.xml` (the Framework's Vehicle Framework folder); each is
+a device on the vehicle (`VehicleDevices`) with on/standby (starts on standby), real amps, and wear by running hours; the antenna sits at
+`VehicleDevices.PlaceOf`: on a map, or at cruise height over the tile below in flight. Station radars: `mods/PhobosRadioFramework/Radar/Defs/Radar.xml`,
+upgrades (towers, plot extractor, data link, moving-target filter, watch alarm, passive radar) beside them.
+
+### Pictures and contacts
+
+`CarriedRadarPicture`: contacts, place, heading, rain (null off a map), the scope's scale. A `RadarContact` has key, kind (Aircraft,
+Raid, Missile, Shell, Falling, Ground, Vessel), identity (Unknown, Friend, Neutral, Hostile), label, faction, bearing, range, height,
+tile, an exact position where known, and age. Identity: an ally's or our own transponder answers at once; a civil one is known at first
+sight; anything else is Unknown for `radarIdentifyBaseTicks` (2,500) times a share. Targets come from `RadarTargets.InFlight`
+(every faction's aircraft in flight, background sky traffic, faction dispatches, IRBM missiles, Combat Extended shells, pods).
+
+| Piece | Where | Status |
+| --- | --- | --- |
+| Colony picture and contacts; over a map every working radar sees the whole map | `MapComponent_PhobosRadar` (`Contacts`, `OverMap`) | Built |
+| Tracks with speed, heading and lost memory | `src/PhobosRadio/Services/LivingSky/RadarTracks.cs` (colonies only) | Built |
+| Tracks for carried pictures | | Planned: UA2 |
+| Carried radar over a local map; pictures for built-in radars | | Planned: UA3 |
+| World-map marks | `CarriedRadarMarks` | Built |
+| Picture sent home over relays | `CarriedSentPicture` through `RelayNodes.BestChain`; 200 kB a picture (see [radio links](radio-links.md#data-speed)) | Built |
+| Picture sent up to an aircraft from home | none | Planned: UA1 |
+| Early warning that holds a raid (one hold a raid) | `RadarWarning`, `RaidHolds` | Built |
+| Over-the-horizon radar: blind under 17 tiles, sees 17 to 100, up to a day's warning | `src/PhobosRadio/Services/OverHorizon/` | Built |
+| Passive radar | `PassiveRadar.cs` | Built |
+| Radar rows still research or planned | RD12, RD15, RD17, RD18, RD20 to RD27, RD29 to RD31, RD34 | Planned: [radar and air defence](../radar-and-air-defence.md) |
+
+### Being heard
+
+`CarriedRadarHearing` (every 250 ticks): enemy sites hear a transmitting carried radar, warn their faction for 6 hours (`NoteHeard`) and
+send a look-see flight (`CarriedRadarSorties`, `SkySorties`). `CarriedRadarFleet` lists transmitting vehicles (kept 60 ticks), shared with
+direction finding. Enemy sites use the radio's full sums through `EnemyRadars` (`SkySight`), so terrain and clutter apply to them too.
+Our jammers hide our aircraft near home from other factions' radars (`Jammers.RadarSeesThroughTiles`, JAM7). Raiders hunting our emitters
+(EW15 / RD17) and enemy aircraft that turn away or fly low when heard (RD16's other half): Planned.
+
+### Direction finding, the warning receiver and the transponder
+
+| Sensor | What it does | Where | Status |
+| --- | --- | --- | --- |
+| Direction finding (EW12) | Player's vehicles and aircraft in flight; every 250 ticks (offset 125); bearings within 3°; two bearings crossing at 30° or more make a fix; kept 2 h on a map, a day over the world, never saved; a map fix lifts the fog where they cross; a world fix reveals an enemy site (`WorldComponent_PhobosSkies.Learn`); it only listens | `src/PhobosRadio.Vehicles/DirectionFinding.cs`; emitters from `EmitterList.On(map)` | Built |
+| Warning receiver | World map, player's flights: hears enemy sites (`SkyRule.HeardTiles`, `SkySight.HeardAloft`) and other aircraft's radars (`RadarRule.HeardRangeMetres`, `EmitterList.Overhead`); a message once per emitter; on a map `AirCombat.WarningHears` (Tracked, Locked, Launched) and the tone; a launch fires a salvo automatically | `src/PhobosFramework.Vehicles/Flight/WarningReceiver.cs`, `AirCombat.cs` | Built |
+| Transponder | Friends only, or answering everyone (non-enemies hold fire; enemy radars find it at full reach) | `src/PhobosFramework.Vehicles/Service/Transponder.cs` | Built |
+| Emitters | One model for every emitter (use, MHz span, watts, gain, on/standby), refreshed every 60 ticks a map | `Phobos.Framework.Emitters.Emitter`, `EmitterList` (GAT5) | Built |
+| A structured threat picture for flight code | Warning receiver and direction finding only send messages and ID lists today | | Planned: UA1 |
+
+### Light and night
+
+| Piece | What it does | Where | Status |
+| --- | --- | --- | --- |
+| Searchlight | Lights the game's light grid at night, with power; aimed at a spot or person within `aimReachCells`, which needs a crew member aboard; player's aircraft; aim not saved | `src/PhobosFramework.Vehicles/Systems/Searchlight.cs`, `Presentation/SearchlightButtons.cs` (FDP9) | Built |
+| Searchlight aimed by a flight computer, no crew | | | Planned: UA8 |
+| Landing lights | Read by `RoughLandings.DarkUnlit` | `PhobosFitting_LandingLights` | Built |
+| Night sight | An infrared camera in words; changes aim only (`AvionicsAimRule`) | avionics | Built |
+| Heat camera as a sensor and picture source | | | Planned: UA8 |
+| Darkness and weather | `When_Dark`, `When_Night`, `When_PoorVisibility` (night, or the weather's accuracy below a threshold; off a map only night counts) | `src/PhobosFramework.Vehicles/Schema/Conditions.cs` | Built |
+| Radio landing beacon homed on by direction finding | | | Planned: UA31 |
+
+## Code
+
+| File | What it holds |
+| --- | --- |
+| `src/PhobosFramework/Rules/RadarRule.cs`, `BurnThroughRule.cs`, `SkyRule.cs` | The sums, shared with the Framework |
+| `src/PhobosFramework.Vehicles/Service/CarriedRadars.cs`, `OnMapFlight.cs`, `Transponder.cs`, `AirCombat.cs` | Carried radar data, airborne state, identity, aircraft combat |
+| `src/PhobosRadio.Vehicles/CarriedRadar.cs`, `CarriedRadarLink.cs`, `CarriedRadarSorties.cs`, `AircraftRadarTargets.cs`, `DirectionFinding.cs` | Carried pictures, sending home, being heard, targets, direction finding |
+| `src/PhobosRadio/Services/RadarPicture.cs`, `EnemyRadars.cs`, `PassiveRadar.cs`, `RadarWarning.cs`, `LivingSky/RadarTracks.cs`, `OverHorizon/` | Colony radar, enemy radar, tracks, early warning |
+
+## Defs and XML
+
+`RadioRulesDef` radar figures (`Rules.xml`), `CarriedRadarExtension` (`Fittings_AvionicsKits.xml`, `Fittings_CarriedRadars.xml`), station
+radars (`Radar/Defs/Radar.xml`), air defence (`AirDefence/Defs/AirDefence.xml`), sky traffic (`SkyTraffic.xml`).
+
+## Settings
+
+`carriedRadarHeard` (Radio, on), `samCountermeasures`, `overHorizonTownNoise`, the transponder switch, and the air-defence settings; the
+full list is in the settings reference (`python scripts/mod-settings.py`).
+
+## Saved data and removal
+
+Pictures and bearings are worked out when asked and not saved; tracks and known sites are kept by their world components
+(`WorldComponent_PhobosSkies` saves `SkyStation`s with a `known` flag).
+
+## Tie-ins
+
+IRBM (`RadarUtility.IsMissileDetected`), Combat Extended shells, Fortified Features Framework's tracks and sensors (read-only), The Dead
+Man's Switch's air defence, VehicleRaid's hover craft (through `OnMapFlight`), Rimatomics' dish (by name). The detail is in
+[radar and air defence](../radar-and-air-defence.md) and [air-defence tie-ins](../air-defence-tie-ins.md).
+
+## Performance
+
+Asked only when someone looks: carried pictures (30-tick throttle, cache pruned past 32), `RadarTargets.InFlight` (once a tick at most),
+colony pictures. Fixed cadences: hearing and direction finding every 250 ticks, offset; `CarriedRadarFleet` 60; `EmitterList` and
+`JamFields` 60 a map; the warning receiver and enemy skies 60 a player flight. Most rows still owe a `perf.py` recording.
+
+## Limits and known gaps
+
+The gotchas above, plus: weather does not touch world-map flight except night; a carried radar ignores jamming; nothing puts a radar on
+standby when it would be wiser (planned: UA9, emission control).
+
+## Tests
+
+`tests/PhobosFramework.Rules.Tests` (`RadarRule`, `BurnThroughRule`, `SkyRule`), `tests/PhobosRadio.Physics.Tests`; in-game rows in
+[the test pass](../in-game-test-pass.md).
+
+## Sources
+
+The sums are ours, built on these (read 28 Nov 2026 for the radar record; its [Sources](../radar-and-air-defence.md#sources) list the rest).
+
+- Naval Air Warfare Center Weapons Division, *Electronic Warfare and Radar Systems Engineering Handbook*, NAWCWD TP 8347, 4th
+  edition, 2013 (primary): the radar equations, burn-through, horizon and radar cross-section. Copy read at
+  [everyspec.com](https://everyspec.com/USN/NAVY-General/NAWCWD_TP_8347_4TH-ED_2013_55921/) (a hosting site, not the author).
+- The MathWorks, ["Modeling Radar Detectability Factors"](https://www.mathworks.com/help/radar/ug/modeling-radar-detectability-factors.html)
+  (vendor documentation): 13.12 dB steady and 21.14 dB Swerling 1, 90 % chance, one false alarm in a million.
+- International Telecommunication Union, ["Specific attenuation model for rain for use in prediction methods", ITU-R P.838-3](https://www.itu.int/rec/R-REC-P.838-3-200503-I/en)
+  (primary).
+- Radar sizes from the formula above are authored; the per-body figures in Rules.xml and SkyTraffic.xml are authored from the radar
+  record's secondary sources.
+
+## Why it is this way
+
+[Decision log](../decisions/radar-and-sensors.md); [radar and air defence](../radar-and-air-defence.md); [radar on the move](../radar-on-the-move.md);
+[aircraft countermeasures](../aircraft-countermeasures.md); [electronic warfare](../electronic-warfare.md); [over the horizon](../radio-over-the-horizon.md).
+
+**Records kept in place:** [radar and air defence](../radar-and-air-defence.md), [radar on the move](../radar-on-the-move.md),
+[air-defence tie-ins](../air-defence-tie-ins.md), [aircraft countermeasures](../aircraft-countermeasures.md),
+[electronic warfare](../electronic-warfare.md), [radio jammers](../radio-jammers.md), [over the horizon](../radio-over-the-horizon.md) and
+[autonomous aircraft](../autonomous-aircraft.md).

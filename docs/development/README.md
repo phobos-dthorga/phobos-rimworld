@@ -203,11 +203,14 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 ## Radio
 
 - [D'thorga Radio Framework: design](radio-framework-design.md) (18 Oct 2026): the owner's design, a snapshot of the living doc. Phase 1 built.
+- [Radio links](systems/radio-links.md) (8 Dec 2026): how link budgets, modes, data, the ledger, relays, satellites and jamming work now. Living.
+- [Radar and sensors](systems/radar-and-sensors.md) (8 Dec 2026): how radars, pictures, direction finding, warning and light work now. Living.
 - [Radio reference checks](radio-reference-checks.md) (18 Oct 2026): each reference figure checked against its source. Research.
 - [Map scale research](map-scale-research.md) (19 Oct 2026): what a cell and a world tile measure, and why 1 m per cell. Research.
 - [Help by radio, and favours owed](radio-help-and-favours.md) (3 Dec 2026): a third answer to a town, and free traders. Built, not yet tested.
 - [The radio at a friendly town](town-help-by-radio.md) (3 Dec 2026): calls, cargo, fuel and repairs by townsfolk.
 - [Autonomous vehicles by radio](autonomous-vehicles.md) (24 Nov 2026): crewless trucks driven and traded for by radio. Steps 1-9 and 11 built; 10 designed.
+- [Autonomous aircraft](autonomous-aircraft.md) (8 Dec 2026): crewless aircraft on missions by radio, radar and direction finding, UA1-UA40. Record only.
 - [The fleet on the air](radio-fleet-ideas.md) (1 Dec 2026): ideas after trading by radio (beacons, eavesdropping, convoys, route advice). Ideas only.
 - [Radio visuals](radio-visuals.md) (23 Nov 2026): twenty ways to show the link budget as pictures; coverage, ray line and side view built. Partly built.
 - [Radio advice and relays](radio-advice-and-relays.md) (26 Nov 2026): advice by radio, the Elmer, other factions' doctors, relays. Partly built.

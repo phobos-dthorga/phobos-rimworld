@@ -407,7 +407,8 @@ aircraft count, as another faction's flight is never updated. **Cost:** the rela
 is searched, as the convoy source makes; the hold, one path count and one fuel sum per holding aircraft each rare tick.
 
 **Not built:** a hold ordered from the ground before take-off (launch toward the place, then order it in flight); a lower loiter burn; a
-crewless aircraft asking a real control link (EW9).
+crewless aircraft asking a real control link (EW9). EW9 is taken up as UA4 in [autonomous aircraft](autonomous-aircraft.md)
+(8 Dec 2026), with EW22 as UA25.
 
 ## Slice 4: pods, the Prowler's bands and world links (28 Nov 2026)
 

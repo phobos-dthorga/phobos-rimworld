@@ -34,6 +34,10 @@ is the way it is lives in its [decision log](../decisions/README.md) and in the 
   dose. Living.
 - [Farming](farming.md) (24 Nov 2026): D'thorga Farming's paddocks, the field run, the combine and its fronts, bins and the
   silo, crop classes, the Thane tractors, the plough, cultivators and drill, seed, and the Agricultural Frame's hay. Living.
+- [Radio links](radio-links.md) (8 Dec 2026): link budgets in dBm, the noise floor, modes and data speeds, the channel ledger, bands
+  and radios, relays, satellites, jamming on links, and the two world scales. Living.
+- [Radar and sensors](radar-and-sensors.md) (8 Dec 2026): the radar equation, radar sizes, station and carried radars, pictures and
+  tracks, being heard, direction finding, the warning receiver, the transponder, searchlights and night sight. Living.
 - [Factory Additions](factory.md) (24 Nov 2026): what D'thorga Factory Additions adds to VFE Factory: the belt switch, stuck
   belts, the output guard, bill repair, the fabrication bay's generated bills, the deep hopper, new bills and piped water. Living.
 - [Patches](patches.md) (24 Nov 2026): D'thorga Patches' tie-ins by kind: fixes for other authors' faults, fixes our design

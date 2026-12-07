@@ -1,0 +1,272 @@
+# Radio links
+
+**Status (8 Dec 2026):** living; written from the code at D'thorga Radio Framework 0.326.0 and D'thorga Framework 0.538.0. Built:
+link budgets in dBm, the noise floor, modes, data speeds, the channel ledger, bands, radios, relays, satellites and jamming on
+links. Planned rows are marked Planned in each table, with their record and row. Passed in game rows: see the test list.
+
+This page says how a radio link is weighed now, so that a session working on anything that talks by radio (vehicles, aircraft,
+mail, relays, jammers) reads one page instead of the forty-odd radio records. **Change this page in the same commit as any change to
+the physics it describes.** Why it is this way is in the [decision log](../decisions/radio-links.md). Radar, direction finding and
+the other sensors are on [radar and sensors](radar-and-sensors.md).
+
+## Read this first (gotchas)
+
+- **Two world scales.** VHF, UHF and microwave links count **1 km a world tile** (`RadioRulesDef.metresPerWorldTile`, a gameplay
+  choice). HF, every radar, the warning receiver, descents and every distance a player reads count **30 km a tile**
+  (`hfMetresPerWorldTile`, `radarMetresPerWorldTile`, `WorldScaleRule.KilometresPerTile`). Heights are always real metres. So an
+  aircraft at 3,000 m has a radio horizon of about 240 km: about 240 tiles for its VHF/UHF radios, about 8 tiles for its radar. This
+  is deliberate; the reasons are in the [decision log](../decisions/radio-links.md).
+- **One service weighs every link**: `LinkBudgetService` (`src/PhobosRadio/Services/LinkBudgetService.cs`). A display choice changes
+  only what the UI shows. A new use of the radio is a new ledger kind with its own mode, never a second system of frequencies.
+- **The worse direction decides** (`LinkBudget`). A link is two-way.
+- **Margin, not range, is the answer.** Margin = received power − noise floor − the mode's required signal-to-noise. 0 dB is
+  marginal, 6 dB workable, 15 dB clean (`marginalDb`, `workableDb`, `cleanDb` in Rules.xml).
+- **Jamming is noise.** It is power-summed into the floor, so it cuts every margin decibel for decibel once it dominates.
+- **The picture is derived from control** on the same path (`OtherMode`): picture margin = control margin − about 15 dB. Pictures
+  always fail before control does.
+- **Signal delay is not modelled yet.** Planned as UA24 in [autonomous aircraft](../autonomous-aircraft.md).
+- **The only setting that touches physics is `dataSpeed`** (Shannon, steps or fixed). Every other figure is in the rules Defs.
+
+## What it does
+
+A player meets these sums as: whether a call gets through, how clean it sounds, how fast data and pictures move, how many radios a
+station serves at once, whether a vehicle or aircraft can be driven or flown from a console, and when jamming cuts them off. The link
+sheet (opened from a radio) shows the sum for one hop: the ground between, the deciding edge, the horizon and the margin.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Transmitter: watts, gain, cable] --> P[Path loss: free space or plane earth, terrain edge, horizon]
+  P --> R[Receiver: gain, cable]
+  R --> M{Margin = received - floor - need}
+  N[Noise floor: thermal + machine noise + jamming] --> M
+  M -->|>= 6 dB| T[In touch: the ledger may serve it]
+  M -->|0 to 6 dB| W[Marginal: voice garbled, data slow]
+  M -->|< 0 dB| X[No link]
+  T --> L[Channel ledger: channels per use, order, pre-emption]
+  L --> D[Data speed: Shannon, steps or fixed]
+```
+
+### The sum
+
+| Piece | Formula or figure | Where | Status |
+| --- | --- | --- | --- |
+| Free-space loss | 20 log d(km) + 20 log f(MHz) + 32.45 | `src/PhobosFramework/Rules/PathLossRule.cs` | Built |
+| Plane-earth loss | 40 log d − 20 log h1·h2 (the worse of the two is used) | `src/PhobosRadio/Physics/Propagation.cs` | Built |
+| Radio horizon | 4.12 (√h1 + √h2) km, heights in metres (4/3-Earth) | `PathLossRule`, `Propagation.RadioHorizonMetres` | Built |
+| Past the horizon | +200 dB (`overHorizonLossDb`): no VHF/UHF link closes | `LinkBudgetService.EvaluateTiles` | Built |
+| Hills between | Single knife-edge, ITU-R P.526 (`TerrainRule.LossDb`), ground from `WorldTerrain.Between` | `LinkBudgetService` | Built |
+| Walls and roofs (on a map) | `ObstructionService.Walk` | `LinkBudgetService.Evaluate` | Built |
+| Thermal noise | −174 dBm + 10 log B + noise figure | `src/PhobosRadio/Physics/NoiseFloor.cs` (`ThermalDbm`) | Built |
+| Machine noise | Quoted in 12.5 kHz, scaled by bandwidth, power-summed | `NoiseFloor.TotalDbm`, [machine noise](../radio-machine-noise.md) | Built |
+| Jamming | Power-summed into the floor | `NoiseFloor.WithJammingDbm` | Built |
+| Received power | Ptx + Gtx − Ltx − path − obstruction + Grx − Lrx | `src/PhobosRadio/Physics/LinkSheet.cs` (`LinkMath`) | Built |
+| Cable | Loss scales with √f; cables 8, 4.8, 2.65, 1.45 dB per 100 m | `Physics/Coax.cs`, `Feedline.xml` | Built |
+| "In touch" for data | Margin ≥ `workableDb` (6 dB) | `SpeechLines.LeastDb` | Built |
+| Signal delay | Distance ÷ speed of light per hop, plus the time to send a frame at the mode's speed (frame bits ÷ bit/s), per hop | none | Planned: UA24 |
+
+Entry points: `Evaluate` (two radios on one map, every shared band tried, best margin kept); `EvaluateWorld` → `EvaluateTiles` (two
+world tiles); `EvaluateWorld(RelayNode, RelayNode)` (satellites); `EvaluateOverhead`, `EvaluateCrosslink`, `EvaluateBounce` and
+`EvaluateHfWorld` (HF by ground wave or skywave through `HfService`, with atmospheric noise). `WorldLinkPath` is the link sheet's
+view of one hop and is built only while a sheet is open.
+
+Worked figures (arithmetic from the Defs, NF 8 dB): control data's floor is about −125 dBm, so margin 0 is at about −119 dBm and "in
+touch" at about −113 dBm. A full-width picture's floor is about −119 dBm; its margin 0 is at about −104 dBm.
+
+### Modes
+
+From `mods/PhobosRadioFramework/Common/Defs/Radio/Modes.xml`. Required signal-to-noise figures carry their sources in the file;
+modem shortfalls, steps and fixed speeds are authored.
+
+| Mode | Width | Needs | Speeds (steps; fixed; top) | Status |
+| --- | --- | --- | --- | --- |
+| VoiceFM | 12.5 kHz | 12 dB | voice | Built |
+| VoiceAM | 6 kHz | 10 dB | voice | Built |
+| VoiceSSB | 2.4 kHz | 10 dB | voice | Built |
+| CW | 500 Hz | 3 dB | Morse | Built |
+| ControlData | 12.5 kHz | 6 dB | 1,200 bit/s only (Bell 202 packet tones; shortfall 17.6 dB) | Built |
+| DataNarrow | 12.5 kHz | 0 dB | 2.4k at 0 dB to 38.4k at 24 dB; fixed 9,600; top 48k | Built |
+| DataWide | 100 kHz | 0 dB | 16k at 0 dB to 256k at 24 dB; fixed 64k; top 400k | Built |
+| DataHf | 2.4 kHz | −5 dB | 300 at −5 dB to 5,900 at 20 dB; fixed 600; 3 dB fading; 120 kB per message; HF only | Built |
+| RadarPicture | 2.4 kHz | 10 dB | 1.2k to 9.6k (shortfall 20 dB) | Built |
+| PictureVideo | 50 kHz | 15 dB | a moving picture, about 158 kbit/s whole (Shannon at 9 dB, arithmetic) | Built |
+| DigitalWeak | 2.5 kHz | −21 dB | about 6 bit/s | Built |
+
+Microwave (`mods/PhobosRadioFramework/Backbone/Defs/Microwave.xml`): 6, 10 and 24 GHz beams (10, 28 and 56 MHz channels; modems to 60,
+168 and 336 Mbit/s) and 4.7 GHz troposcatter (6 Mbit/s). Radio units 0.1 W. Microwave bands are never jammed. Built.
+
+### Data speed
+
+`src/PhobosRadio/Physics/DataSpeed.cs`: `LimitBps` is Shannon, B log2(1 + SNR). `Bps` follows the player's `dataSpeed` choice:
+Shannon less the modem's shortfall (capped at its top), its steps, or its fixed speed. `AcknowledgedBps` needs the return direction
+too. `DataRoom` / `DataRoomRule`: data gets only the channels calls leave free, or the pauses between calls. Worked times
+(arithmetic): a 200 kB radar picture (`radarPictureKilobytes`) takes about 1,333 s at 1.2 kbit/s, 167 s at 9.6 kbit/s and 25 s at
+64 kbit/s; a 30 kB SSTV picture (`sstvKilobytes`) about 25 s at 9.6 kbit/s.
+
+### Pictures
+
+`src/PhobosRadio/Physics/OtherMode.cs` derives the picture's margin from the control margin with no second walk: picture = control −
+10 log(50k / 12.5k) − (15 − 6) ≈ control − 15.02 dB (an approximation: the whole floor is taken to rise with bandwidth).
+`Physics/PictureRule.cs`: `Served` gives the whole picture at picture margin ≥ 0; where speeds follow the signal it goes coarse down to
+`pictureLeastShare` 0.4; `Aim` worsens a gun's aim to `pictureWorstAim` 0.5 at the least share; `pictureShortfallDb` 6. Worked
+(arithmetic): the picture disappears below a control margin of about 7.5 dB and is whole from about 15 dB. `ServedNarrow` gives at
+most half a picture through a relay short of channels; `PictureWayRule.Best` finds a picture's way home.
+
+### The channel ledger
+
+`src/PhobosRadio/Physics/Channels.cs`: channels per use = ⌈mode width ÷ channel width⌉; radios per use = ⌊1 ÷ duty⌋. `Allocate`
+serves lower order first; a kind that pre-empts puts off the weakest radio of the last-served kind. Channels are 25 kHz on VHF/UHF
+(`channelWidthHz`) and 3 kHz on HF. `vehiclesPerOperator` 2; one operator a station. Station channels: base station 1, radio terminal
+4, relay post 4; a second relay radio at a mast goes through a 3 dB combiner.
+
+| Kind (`ChannelKinds.xml`) | Mode | Order | Pre-empts | Channels a use | Radios a use | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| VehicleControl | ControlData | 50 | yes | 1 | 2 | Built |
+| VehiclePicture | PictureVideo | 60 | no | 2 | 1 | Built |
+| UrgentVoice | VoiceFM | 80 | yes | 1 | 5 | Built |
+| GuardVoice | VoiceFM | 90 | yes | 1 | 5 | Built |
+| RoadPicture | PictureVideo | 95 | no | 2 | 1 | Built |
+| LocalVoice | VoiceFM | 100 | no | 1 | 5 | Built |
+| Data | DataNarrow | 200 | never served by the ledger | — | — | Built |
+
+### Bands
+
+From `Bands.xml`. VHF 144–148 MHz; UHF 430–450; air band 117.975–137 and military UHF 225–399.975 (both through the aviation
+upgrade); marine 156–162.025; HF 160, 80, 40, 30, 20, 17, 15, 12 and 10 m (25 kHz channels on VHF/UHF, 3 kHz on HF). Built.
+
+### Radios
+
+| Radio | Bands | Mode | Power | NF | Antenna | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vehicle control radio (remote control kit) | VHF | ControlData | 25 W | 8 dB | 0 dBi, 3 m | Built |
+| Aviation radio | Air band, military UHF | AM | 10 W | 8 dB | 0 dBi (2 dBi skyward); asks no channel | Built |
+| Dual-band | VHF, UHF | FM | 25 W | 8 dB | 3 m | Built |
+| Marine | Marine | FM | 25 W | | | Built |
+| HF rack, mobile, compact | HF | SSB | 100 W | 12, 10, 8 dB | | Built |
+| Base station; terminal | | | 25 W; 10 W | 6; 2 dB | | Built |
+| Relay mast; relay post | | | 25 W at 10 m; 50 W at 20 m | | | Built |
+| Hand-held | | | 5 W | | | Built |
+| Crewless aircraft data link (VHF or military UHF, the player's choice) | | ControlData + PictureVideo | | | | Planned: UA4 |
+
+Fittings: `mods/PhobosRadioFramework/Common/Defs/Radio/Fittings.xml` and the Vehicle Framework folder's Defs. The repeater kit adds
+a duplexer and relays only while its vehicle stands still on the world map.
+
+### Relays and the flying relay
+
+`RelayNodes.BestChain` (`src/PhobosRadio/Services/RelayNodes.cs`) and `Physics/RelayRule.cs`: a chain is as good as its worst hop; at
+most three hops; ties broken by relay class within `relayClassTieDb` 3; a place is leased for `relayLeaseTicks` 2,500. The flying
+relay (`src/PhobosRadio.Vehicles/AircraftRelay.cs`, `AircraftRelaySource`, EW7): a player's aircraft in flight with the repeater kit
+relays through its dual-band radio, else its aviation radio, from cruise height (`FlightRadio.PlaceOf`). Built. More on relays:
+[radio advice and relays](../radio-advice-and-relays.md#relays).
+
+### Satellites
+
+| Piece | Figure | Where | Status |
+| --- | --- | --- | --- |
+| Geometry | Slant range, elevation, footprint; the ground turns under the orbit | `OrbitRule`, `SatelliteOrbitRule`, `Physics/SkyPass.cs` | Built |
+| Lap | 360 minutes by default (setting `satelliteLapMinutes`, presets) | `RadioMod` | Built |
+| Low orbit | 400 km (`orbitHeightMetres`), mask 5° (`orbitMinElevationDegrees`) | Rules.xml | Built |
+| A pass | At most about 31 min at the default lap (arithmetic, 15.4° footprint) | `SkyPass` | Built |
+| Doppler | `DopplerRule` at 7.67 km/s, loss capped at 10 dB; the tracking upgrade removes it | | Built |
+| Ionosphere | Lowest usable frequency follows the sky (OH4) | | Built |
+| Crosslinks | The line must clear 100 km grazing height | `SatelliteOrbitRule.CrosslinkMetres` | Built |
+| Low FM satellite | 5 W, 2 dBi, 1 conversation | `Satellites.xml` | Built |
+| Linear | 8 conversations | `Satellites.xml` | Built |
+| Geostationary (35,786 km) | UHF + military UHF, 50 W, 13 dBi, 4 conversations | `Satellites.xml` | Built |
+| Big dish | 50 W, 30 dBi, 12 conversations | `Satellites.xml` | Built |
+| Satellite dome on a vehicle | 9 dBi circular, NF 3, vehicles of 2,000 kg or more; flat antenna (SG12) for smaller | `PhobosRadio.Vehicles/SatelliteDome.cs` | Built |
+| Satellite planner | SPL1 to SPL13 | [satellite planner](../satellite-planner.md) | Built |
+| Deploying satellites from orbit; space telescope | OH7, OH8 | [radio from orbit](../radio-from-orbit.md) | Planned |
+| Delay over a satellite | about 0.24 s one way through a geostationary relay (up and down, 35,786 km at least each way), about 0.5 s there and back (arithmetic) | none | Planned: UA24 |
+
+### Jamming on links
+
+| Piece | Figure or rule | Where | Status |
+| --- | --- | --- | --- |
+| Jammer at the antenna | P + 10 log(min(B, span) ÷ span) − free-space loss at the band's centre | `src/PhobosRadio/Physics/Jamming.cs` (`AtAntennaDbm`) | Built |
+| At the receiver | + antenna gain − cable | `Jamming.AtInputDbm` | Built |
+| On a map | Every jammer summed (slices, beams, the gap) | `NoiseService.JammingDbm` | Built |
+| Between tiles | Map jammers plus jammers flying overhead (EW3) | `WorldEndJammingDbm` | Built |
+| Calls off a map | VHF control data, reply at −90 dBm, NF 8 (EW18) | `JammedCalls.Jammed` (`Services/RadioJamming.cs`) | Built |
+| Named as the cause | When jamming raises the floor by more than 6 dB (`jammingRaisesFloorDb`) | `LinkEvaluation.JammingLimits` | Built |
+| Which bands a jammer covers | Bands, then slices of a band | `RadioJamming.BandsIn`, `SlicesIn` (JAM3) | Built |
+| Aimed array, radar horns, over-printing, protected gap, amplifier | JAM6, JAM7, JAM10, JAM5, JAM11 | [radio jammers](../radio-jammers.md) | Built (Radio 0.325.0) |
+| Aircraft jamming fields | `JamFieldRule.Share`, `Blinds`, `RadarReach` (√share) | `src/PhobosFramework.Vehicles/` | Built |
+| Drones lose their link under jamming | EW22, RD23 | [electronic warfare](../electronic-warfare.md), [radar and air defence](../radar-and-air-defence.md) | Planned: UA25 |
+| Frequency hopping; directional antennas against jamming | EW23, EW24 | [electronic warfare](../electronic-warfare.md) | Planned, later |
+
+Jammer powers: heavy barrage 2,000 W and light 400 W (about 227.5 MHz wide); heavy band jammer 1,000 W and light 150 W (up to three
+whole bands); aircraft pod 150 W (30–512 MHz, never HF); Prowler pods 1,000 W (64–150 and 270–500 MHz); ICAP III communications
+jammer 300 W (30–500 MHz, unverified); busbar mast 400 W radiated. **Pictures drop about 15 dB before control under the same
+jamming**, because both see the same density and the picture needs more.
+
+## Code
+
+| File | What it holds |
+| --- | --- |
+| `src/PhobosRadio/Services/LinkBudgetService.cs` | Every link's sum, on a map and between tiles |
+| `src/PhobosRadio/Physics/` | `NoiseFloor`, `LinkSheet` (`LinkMath`, `LinkBudget`, `MarginBands`), `OtherMode`, `DataSpeed`, `Channels`, `PictureRule`, `RelayRule`, `Jamming`, `Coax`, `Amplifier`, `SkyPass`, `Propagation` |
+| `src/PhobosFramework/Rules/PathLossRule.cs` | Free space and the horizon, shared with the Framework |
+| `src/PhobosRadio/Services/RelayNodes.cs` | Relay chains |
+| `src/PhobosRadio/Services/RadioJamming.cs`, `NoiseService.cs`, `Jammers.cs` | Jamming |
+| `src/PhobosRadio.Vehicles/FlightRadio.cs`, `AircraftRelay.cs`, `VehicleRadios.cs`, `SatelliteDome.cs` | Radios on vehicles and aircraft |
+
+## Defs and XML
+
+`RadioRulesDef` (`src/PhobosRadio/Defs/RadioDefs.cs`; values in `Common/Defs/Radio/Rules.xml`), `ModeDef` (`Modes.xml`),
+`ChannelKindDef` (`ChannelKinds.xml`), `BandDef` (`Bands.xml`), radio fittings (`Fittings.xml`), satellites (`Satellites.xml`),
+microwave (`Backbone/Defs/Microwave.xml`).
+
+## Settings
+
+`dataSpeed` (the only physics setting), `satelliteLapMinutes`, and the jamming settings in [radio jammers](../radio-jammers.md). The full
+list is in the settings reference (`python scripts/mod-settings.py`).
+
+## Saved data and removal
+
+The sums are worked out when asked and never saved. Satellite passes for a day are kept in `SkyTrack`; relay leases expire.
+
+## Tie-ins
+
+Vehicle Framework (`src/PhobosRadio.Vehicles`), D'thorga Framework (shared rules in `src/PhobosFramework/Rules`), and the jammers
+and fields on aircraft (`src/PhobosFramework.Vehicles`).
+
+## Performance
+
+The radio's rule is performance first (`src/PhobosRadio/AGENTS.md`): nothing runs every tick for a whole map; a sum runs when asked
+or on its own cadence (jamming fields and emitters every 60 ticks a map; flying relays and carried radios on the 250-tick world hook).
+Most rows still owe a `perf.py` recording.
+
+## Limits and known gaps
+
+- No signal delay (UA24).
+- No crewless aircraft data link yet (EW9, taken up as UA4).
+- Two world scales: see the gotcha and the decision log.
+- Microwave is never jammed.
+
+## Tests
+
+Rule tests in `tests/PhobosRadio.Physics.Tests` and `tests/PhobosFramework.Rules.Tests`; in-game rows in
+[the test pass](../in-game-test-pass.md).
+
+## Sources
+
+The sums are ours, built on these; each Def figure names its own source in the file, or says it is authored.
+
+- International Telecommunication Union, [Recommendation ITU-R P.526-16, "Propagation by diffraction" (11/2025)](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.526-16-202511-I!!PDF-E.pdf)
+  (primary): the single knife-edge over hills.
+- C. E. Shannon, ["A Mathematical Theory of Communication" (1948)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
+  (primary, hosted by Harvard's mathematics department): the data-speed limit.
+- The free-space loss, plane-earth loss, 4/3-Earth horizon and thermal noise (−174 dBm/Hz) are textbook forms; the radio's records
+  name the texts used ([radio framework design](../radio-framework-design.md), [world coverage](../radio-world-coverage.md)).
+- Every "arithmetic" figure on this page is ours, from the Defs.
+
+## Why it is this way
+
+[Decision log](../decisions/radio-links.md); [radio framework design](../radio-framework-design.md); [data links](../radio-data-links.md);
+[world coverage](../radio-world-coverage.md); [HF](../radio-hf.md); [orbit and satellites](../radio-orbit-and-satellites.md);
+[electronic warfare](../electronic-warfare.md); [radio jammers](../radio-jammers.md).
+
+**Records kept in place:** every `radio-*.md` record in `docs/development/`, [electronic warfare](../electronic-warfare.md),
+[radio jammers](../radio-jammers.md), [satellite planner](../satellite-planner.md) and [autonomous aircraft](../autonomous-aircraft.md).

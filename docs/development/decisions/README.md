@@ -22,3 +22,5 @@ choice*" where the record names no chooser and the agent that wrote it is taken 
 - [Factory Additions](factory.md) (24 Nov 2026): 117 decisions, 28 Oct to 17 Nov 2026. Living.
 - [Patches](patches.md) (24 Nov 2026): 136 decisions, 2 to 22 Nov 2026. Living.
 - [Medical save bridge](medical-save-bridge.md) (24 Nov 2026): 13 decisions, 3 to 7 Nov 2026. Living.
+- [Radio links](radio-links.md) (8 Dec 2026): 7 decisions, 18 Nov to 8 Dec 2026, and why VHF/UHF count 1 km a tile. Living.
+- [Radar and sensors](radar-and-sensors.md) (8 Dec 2026): 7 decisions, 28 Nov to 8 Dec 2026. Living.

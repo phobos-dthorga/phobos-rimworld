@@ -1124,6 +1124,8 @@ truck waits for an operator, at its 250-tick look; a reach is one relay search, 
 - ~~**What the second Vehicle Framework seat checks need**, and whether a moving crewless truck needs help to keep ticking: read at
   step 3.~~ Read: it keeps ticking; caravans and aircraft are known limits ([step 3](#step-3-driven-from-a-station-framework-02780-radio-0110)).
 - **Icons for the two buttons**, borrowed until made.
+- **Aircraft have their own record now** (8 Dec 2026): [autonomous aircraft](autonomous-aircraft.md), UA1 to UA40, takes up crewless
+  aircraft beyond the round between places: missions, the control link, lost link, sensors and soft landings.
 - ~~**The lost-link letter's reason**: when the operator leaves, the letter should say so rather than "lost its link".~~ Built (Framework
   0.314.0, Radio 0.20.1, the owner's go of 26 Nov 2026): `RemoteLink.Why`, an in-world sentence each source gives when it has no link (the
   radio: no operator, hands full, channels full, out of reach; the route: leader gone or undriven, off the loop's place; the mechanitor:
