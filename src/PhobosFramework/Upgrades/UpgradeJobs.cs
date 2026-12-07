@@ -127,6 +127,16 @@ public class JobDriver_PhobosFitBuildingUpgrade : JobDriver
 
     public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(TargetA, job, Workers(TargetA.Thing), 0, null, errorOnFailed);
 
+    /// <summary>Whether another pawn is at this same upgrade now.</summary>
+    bool AnotherAtIt()
+    {
+        foreach (Pawn other in pawn.Map.mapPawns.AllPawnsSpawned)
+        {
+            if (other != pawn && other.CurJobDef == job.def && other.CurJob.targetA.Thing == TargetA.Thing) return true;
+        }
+        return false;
+    }
+
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
@@ -142,6 +152,12 @@ public class JobDriver_PhobosFitBuildingUpgrade : JobDriver
             if (!order.Work(work.actor, amount)) return;
             finished = true;
             ReadyForNextToil();
+        };
+        // Seen in play (many hands, slice 2): a builder joined an upgrade another was already working on.
+        work.initAction = () =>
+        {
+            if (Seen.Wants("framework.many-hands-building", TargetA.Thing) && AnotherAtIt())
+                Seen.Note("framework.many-hands-building", TargetA.Thing, pawn.LabelShort + " joined");
         };
         work.defaultCompleteMode = ToilCompleteMode.Never;
         work.WithEffect(EffecterDefOf.ConstructMetal, TargetIndex.A);

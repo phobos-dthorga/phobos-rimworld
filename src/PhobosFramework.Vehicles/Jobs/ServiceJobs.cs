@@ -35,17 +35,8 @@ static class ServiceTargets
 
     /// <summary>Whether as many of the pawn's faction as the vehicle allows are servicing it now (Framework 0.139.1 allowed one; many
     /// hands, the owner's rule of 7 Dec 2026, allows the vehicle's limit, <see cref="VehicleWorkLimits"/>, sharing one figure of work).</summary>
-    public static bool ServiceFull(Pawn pawn, VehiclePawn vehicle)
-    {
-        if (vehicle.Map == null) return false;
-        JobDef service = VehicleSystemsJobDefOf.PhobosVehicleSystems_ServiceVehicle;
-        int allowed = vehicle.TotalAllowedFor(service), at = 0;
-        foreach (Pawn other in vehicle.Map.mapPawns.SpawnedPawnsInFaction(pawn.Faction))
-        {
-            if (other != pawn && other.CurJobDef == service && other.CurJob.targetA.Thing == vehicle && ++at >= allowed) return true;
-        }
-        return false;
-    }
+    public static bool ServiceFull(Pawn pawn, VehiclePawn vehicle) =>
+        VehicleWorkLimits.Full(pawn, vehicle, VehicleSystemsJobDefOf.PhobosVehicleSystems_ServiceVehicle);
 
     public static bool Workable(Pawn pawn, VehiclePawn vehicle, bool forced) =>
         vehicle.Spawned && !vehicle.Drafted && VehicleMotion.AtRest(vehicle) && !vehicle.IsForbidden(pawn) && (forced || !Phobos.Framework.Environment.AttachedFires.OnFire(vehicle));

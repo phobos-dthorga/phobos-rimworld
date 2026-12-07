@@ -94,6 +94,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.514.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A note when a colonist joins someone's job, for testing** (many hands, slice 2): with the seen-in-play setting on, a colonist who
+  joins vehicle work or a building upgrade another is already doing is noted, so the test list sees shared work happen.
+
+### Changed
+
+- **A survey or drill rig takes as many operators as other vehicle jobs** (many hands, slice 3): everyone who could stand beside it
+  could work it before. Now it is 2, 3 or 4 by the vehicle's size, moved by the setting Colonists on one vehicle job.
+
 ## [0.513.1] - 2026-12-07 - Draft
 
 ### Fixed

@@ -370,7 +370,7 @@ still be fitted on its own below.
   upgrades keep their own costs.
 - **Several colonists can work on one job at once and share it**: a service, a diagnosis, a repair with supplies, setting up camp
   or a trailer, hitching up or hooking on a sling load, on any vehicle, and an upgrade or an ordinary repair on our own. Two finish
-  in about half the time. A small vehicle takes 2, a medium one 3 and a large one 4; the setting **Colonists on one vehicle job**
+  in about half the time. A survey or drill rig takes the same number of operators. A small vehicle takes 2, a medium one 3 and a large one 4; the setting **Colonists on one vehicle job**
   adds or takes away up to two. Vehicle Framework's own setting for more than one colonist per job must be on (it is by default).
 - **An upgrade starts once all its materials are in the vehicle, and builders bring them as well as haulers**, so construction
   drones such as the uca can fetch and fit upgrades on their own.

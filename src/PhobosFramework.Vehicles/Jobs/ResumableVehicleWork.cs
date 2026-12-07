@@ -64,6 +64,9 @@ public abstract class PhobosResumableVehicleWork : JobDriver_WorkVehicle
         total = TotalWork;
         work = ResumableWork.Join(resumeKey, total);
         joined = true;
+        // Seen in play (many hands, slice 2): a colonist joined work another was already doing.
+        if (Seen.On && OthersAt(resumeKey) && Seen.Wants("vehicles.many-hands", Vehicle, job.def.defName))
+            Seen.Note("vehicles.many-hands", Vehicle, pawn.LabelShort + " joined", job.def.defName);
     }
 
     protected override IEnumerable<Toil> MakeNewToils()

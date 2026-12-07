@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.513.1, built 7 December 2026 for House D'thorga.
+Version 0.514.0, built 7 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -245,7 +245,7 @@ offers to restart). RimWorld saves only what you change.
 | Repairs, service and fittings | A tank needs upgrades for compartments | Off: every liquid tank has three compartments free | On |
 | Repairs, service and fittings | Time to fit and tune / Materials to fit and tune | Quick, shorter, standard or long; light, standard or heavy | Standard / Standard |
 | Repairs, service and fittings | Bigger vehicles cost more to fit and tune | Scales fitting costs by weight | On |
-| Repairs, service and fittings | Colonists on one vehicle job | How many may share one service, repair, upgrade, set-up or hitch at once: by size 2, 3 or 4, one or two fewer or more | By size (2, 3 or 4) |
+| Repairs, service and fittings | Colonists on one vehicle job | How many may share one service, repair, upgrade, set-up, hitch or rig at once: by size 2, 3 or 4, one or two fewer or more | By size (2, 3 or 4) |
 | Cabs, camps and caravans | Passengers feel the cab | Moods about a warm or cold cab | On |
 | Cabs, camps and caravans | Every closed cab has climate control | Gives climate control to every closed cab, not only modern ones | Off |
 | Cabs, camps and caravans | Walk-in cabins | Colonists can walk into a vehicle's cabin (the Osprey's) to wait, rest or tend the wounded, on the ground or in flight | On |

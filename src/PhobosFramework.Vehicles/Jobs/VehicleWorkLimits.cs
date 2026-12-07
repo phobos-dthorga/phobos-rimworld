@@ -30,6 +30,8 @@ public static class VehicleWorkLimits
             VehicleSystemsJobDefOf.PhobosVehicleSystems_RepairWithSupplies, VehicleSystemsJobDefOf.PhobosVehicleSystems_HitchUp,
             VehicleSystemsJobDefOf.PhobosVehicleSystems_TrailerSetUp, VehicleSystemsJobDefOf.PhobosVehicleSystems_SlingHookUp,
             VehicleCampDefOf.PhobosVehicleSystems_CampWork,
+            // Many hands, slice 3 (the owner's go of 7 Dec 2026): a survey or drill rig took everyone who could stand beside it.
+            RigDefOf.PhobosVehicleSystems_Survey, RigDefOf.PhobosVehicleSystems_Drill,
         };
         JobDef[] frameworks = { JobDefOf_Vehicles.UpgradeVehicle, JobDefOf_Vehicles.RepairVehicle };
         foreach (VehicleDef vehicle in DefDatabase<VehicleDef>.AllDefsListForReading)
@@ -58,6 +60,19 @@ public static class VehicleWorkLimits
         VehicleJobLimitations limit = new(job.defName, ManyHandsRule.BySize(cells));
         vehicle.properties.vehicleJobLimitations.Add(limit);
         Added.Add((limit, cells));
+    }
+
+    /// <summary>Whether as many of the pawn's faction as the vehicle allows at this job are at it now, the pawn aside. For jobs that
+    /// count their own workers rather than through Vehicle Framework's reservation: a service, and rig work.</summary>
+    public static bool Full(Pawn pawn, VehiclePawn vehicle, JobDef job)
+    {
+        if (vehicle.Map == null) return false;
+        int allowed = vehicle.TotalAllowedFor(job), at = 0;
+        foreach (Pawn other in vehicle.Map.mapPawns.SpawnedPawnsInFaction(pawn.Faction))
+        {
+            if (other != pawn && other.CurJobDef == job && other.CurJob.targetA.Thing == vehicle && ++at >= allowed) return true;
+        }
+        return false;
     }
 
     /// <summary>Sets every limit we added from the vehicle's size and the setting. Called at start-up and when the setting changes.</summary>

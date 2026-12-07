@@ -48,7 +48,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [A setup wizard on first load](first-load-setup-wizard.md) (9 Nov 2026): introduces our mods and sets them up. Built 28 Nov (Framework 0.362.0); untested.
 - [Alternate looks](alternate-looks.md) (19 Nov 2026): good unused pictures as choosable looks; skins and customisation. Record only.
 - [Identity](identity-cards.md) (5 Dec 2026): a tab of cards for every person, strangers too, drawn like QSL cards; ID1 to ID16.
-- [Many hands on one task](many-hands.md) (7 Dec 2026): several colonists share one vehicle or building job; every task of ours sorted. Slice 1 built.
+- [Many hands on one task](many-hands.md) (7 Dec 2026): several colonists share one vehicle or building job; every task of ours sorted. Slices 1-3 built.
 - [Identity: keepsakes and duplicates](identity-keepsakes-and-duplicates.md) (5 Dec 2026): effects kept on request; Anomaly's duplicates. All built, untested.
 
 ## Vehicles

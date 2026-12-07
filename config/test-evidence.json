@@ -264,6 +264,10 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2052": {"parts": {
+      "Two or more colonists work the same job at once": ["vehicles.many-hands"],
+      "A building upgrade takes several builders too": ["framework.many-hands-building"]
+    }},
     "2051": {"parts": {
       "A letter names the place": ["radio.nuclear-sky"],
       "The HF bands tab says the sky above is still dark": ["radio.nuclear-sky-board"],

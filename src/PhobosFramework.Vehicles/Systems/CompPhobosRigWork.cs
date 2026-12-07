@@ -362,6 +362,8 @@ public abstract class WorkGiver_PhobosRigWork : WorkGiver_Scanner
         if (t is not VehiclePawn vehicle || t.Faction != pawn.Faction || vehicle.IsForbidden(pawn)) return null;
         CompPhobosRigWork? work = WorkOf(vehicle);
         if (work == null || !work.Deployed) return null;
+        // No more operators than the vehicle allows (many hands, slice 3, 7 Dec 2026): 2, 3 or 4 by size, moved by the setting.
+        if (VehicleWorkLimits.Full(pawn, vehicle, work.WorkJob)) return null;
         string? why = work.WhyNoWork();
         if (why != null)
         {
