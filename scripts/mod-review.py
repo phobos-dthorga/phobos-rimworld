@@ -8,6 +8,7 @@ docs/development/mod-review-tool.md.
     python scripts/mod-review.py                        what changed since the last accepted review, and each mod's health
     python scripts/mod-review.py --since 2026-11-24     every mod first seen since a date
     python scripts/mod-review.py --online --known       also ask Steam about each item, and judge the feeds' known problems
+    python scripts/mod-review.py --harmony              also each mod's Harmony patches, off mods too, and the methods ours patch
     python scripts/mod-review.py accept --apply         the review is read: move the baseline to now
     python scripts/mod-review.py baseline               what the last accepted review saw
 """
