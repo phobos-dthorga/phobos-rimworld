@@ -454,4 +454,16 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioApprentice_Nobody>your apprentice</PhobosRadioApprentice_Nobody>
   <PhobosRadioApprentice_WelcomeSays>Their youngster comes to {HOME} with a group of visitors from {TOWN}, and the village thinks better of us (+{GOODWILL} goodwill).</PhobosRadioApprentice_WelcomeSays>
   <PhobosRadioApprentice_NoVisit>Visitors from {TOWN} could not come now.</PhobosRadioApprentice_NoVisit>
+  <!-- A notice (Radio 0.318.0; radio-mail-answers.md, MA55) -->
+  <PhobosRadioNotice_SubjectMissing>Notice from {TOWN}: missing</PhobosRadioNotice_SubjectMissing>
+  <PhobosRadioNotice_WordsMissing>To all who hear this: one of ours went out and did not come back. They may be hurt and alone out there. Anyone who brings them in will have the thanks of {TOWN}.</PhobosRadioNotice_WordsMissing>
+  <PhobosRadioNotice_SubjectLost>Notice from {TOWN}: lost on the road</PhobosRadioNotice_SubjectLost>
+  <PhobosRadioNotice_WordsLost>To all who hear this: goods of ours were left behind on the road when a caravan was set upon. Whoever finds them may keep them, and {TOWN} will be glad they were not wasted.</PhobosRadioNotice_WordsLost>
+  <PhobosRadioNotice_SubjectWanted>Notice from {TOWN}: wanted</PhobosRadioNotice_SubjectWanted>
+  <PhobosRadioNotice_WordsWanted>To all who hear this: a band of outlaws has a camp in the wilds and preys on our roads. {TOWN} would count it a great service if somebody cleared them out.</PhobosRadioNotice_WordsWanted>
+  <PhobosRadioNotice_LookSays>Tell {TOWN} we will look. Where it is becomes a quest; go there by caravan, vehicle or drop pod. If it ends well, {TOWN} thanks us (+{GOODWILL} goodwill).</PhobosRadioNotice_LookSays>
+  <PhobosRadioNotice_Looking>We are already looking.</PhobosRadioNotice_Looking>
+  <PhobosRadioNotice_NoQuest>Nothing can be made of this notice now.</PhobosRadioNotice_NoQuest>
+  <PhobosRadioNotice_NoPlace>Nobody could say where to look for what {TOWN} posted. Try again later.</PhobosRadioNotice_NoPlace>
+  <PhobosRadioNotice_Discovered>a notice from {TOWN}</PhobosRadioNotice_Discovered>
 </LanguageData>

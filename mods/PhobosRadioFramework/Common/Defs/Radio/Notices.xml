@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A notice (Radio 0.318.0; docs/development/radio-mail-answers.md, MA55): a town posts to all in reach that somebody is missing, something was lost on the road, or somebody
+    is wanted. Written by Phobos.Radio.Services.Notices. Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Notice</defName>
+    <label>notice</label>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyNoticeLook</defName>
+    <label>we will look</label>
+    <description>Say we will look. Where it is becomes a quest; go there as to any other. If it ends well, the town thanks us.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyNoticeLook</workerClass>
+    <kinds>
+      <li>PhobosRadio_Notice</li>
+    </kinds>
+    <order>40</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+</Defs>

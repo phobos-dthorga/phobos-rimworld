@@ -264,6 +264,11 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2070": {"parts": {
+      "A notice arrives": [{"key": "radio.notice", "variant": "posted"}],
+      "**We will look** makes a quest of it": [{"key": "radio.notice", "variant": "looking"}],
+      "When that quest ends well, +5 goodwill shows under the notice": [{"key": "radio.notice", "variant": "thanked"}]
+    }},
     "2069": {"parts": {
       "A city writes offering to teach a trade": [{"key": "radio.apprentice", "variant": "offered"}],
       "**We will send someone** puts the promise under Promises": [{"key": "radio.apprentice", "variant": "accepted"}],

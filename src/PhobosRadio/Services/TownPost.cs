@@ -140,6 +140,8 @@ public static class TownPost
         MachineMail.Daily();
         // Radio 0.317.0 (MA48): towns offer to teach, or ask to send a youngster; apprentices learn.
         Apprentices.Daily();
+        // Radio 0.318.0 (MA55): a town's notice to all in reach, and thanks when it is answered.
+        Notices.Daily();
     }
 
     /// <summary>The colony's home nearest a town that has a station, or null.</summary>

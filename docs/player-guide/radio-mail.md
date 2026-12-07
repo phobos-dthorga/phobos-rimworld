@@ -150,6 +150,10 @@ way between you, that gets your news, may write now and then: put a satellite ov
 500 silver by drop pod, +5 goodwill, and **holds your mail from then on**, whatever its people think of you. A town asks again at most
 every 60 days.
 
+**A friendly town within 20 tiles of a home may post a notice** to all in reach, every 8 days at most: **somebody missing**, **goods
+lost on the road**, or **outlaws wanted**. **We will look** makes it one of the game's own quests (a downed refugee, an item stash or a
+bandit camp), which you reach as any other. **If it ends well, the town gives +5 goodwill.**
+
 **A town that knows you may offer an apprenticeship**, by its size, now and then (at most every 60 days):
 
 - **A city or large town offers to teach** one of yours a trade (crafting, construction, medicine, cooking, plants, intellectual or
