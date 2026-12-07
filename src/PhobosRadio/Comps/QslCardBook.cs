@@ -73,7 +73,47 @@ public class ReadingOutcomeDoerQslMemory : BookOutcomeDoer
         if (Seen.Wants("radio.qsl-card-read", reader)) Seen.Note("radio.qsl-card-read", reader, Book.Label, far ? "far" : "near");
     }
 
-    public override string GetBenefitsString(Pawn? reader = null) => "PhobosRadioQsl_ReadBenefit".Translate().Resolve();
+    public override string GetBenefitsString(Pawn? reader = null) =>
+        (Book is QslAwardBook ? "PhobosRadioQsl_AwardReadBenefit" : "PhobosRadioQsl_ReadBenefit").Translate().Resolve();
+}
+
+/// <summary>
+/// An award on paper (the owner's list of 8 Dec 2026: "Our QSL walls don't accept awards"): the bureau's certificate as the game's own
+/// book, so a QSL wall holds it beside the cards and colonists take it down to read, as a card. The QSL wall is the game's bookcase,
+/// which holds only books; the framed certificate posted before is furniture, and hangs on a wall by itself instead.
+/// </summary>
+public class QslAwardBook : Book
+{
+    static readonly AccessTools.FieldRef<Book, string> TitleRef = AccessTools.FieldRefAccess<Book, string>("title");
+    static readonly AccessTools.FieldRef<Book, string> DescriptionRef = AccessTools.FieldRefAccess<Book, string>("description");
+
+    /// <summary>The award's name, as the logbook gives it. Saved.</summary>
+    public string Award = "";
+
+    /// <summary>Makes the paper for an award.</summary>
+    public static QslAwardBook Make(string award)
+    {
+        var book = (QslAwardBook)ThingMaker.MakeThing(RadioQslDefOf.PhobosRadio_AwardPaper);
+        book.Award = award;
+        book.Write();
+        return book;
+    }
+
+    public override void GenerateBook(Pawn? author = null, long? fixedDate = null) => Write();
+
+    void Write()
+    {
+        if (Award.Length == 0) return;
+        TitleRef(this) = Award;
+        DescriptionRef(this) = "PhobosRadioQsl_CertificateText".Translate(Award.Named("AWARD"), Faction.OfPlayer.Name.Named("COLONY")).Resolve();
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref Award, "PhobosQslAward", "");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) Write();
+    }
 }
 
 [DefOf]
@@ -81,6 +121,7 @@ public static class RadioQslDefOf
 {
     public static ThingDef PhobosRadio_QslCard = null!;
     public static ThingDef PhobosRadio_QslCertificate = null!;
+    public static ThingDef PhobosRadio_AwardPaper = null!;
 
     static RadioQslDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioQslDefOf));
 }

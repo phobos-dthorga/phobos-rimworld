@@ -68,6 +68,19 @@ published yet. unless an entry says the owner tested it.
   and the slow-scan camera kit were one to a stack, so a store of them filled a shelf a set at a time. A manpack is taken off its stack
   when a colonist puts it on, as a hand-held is.
 
+### Added
+
+- **Radio awards go on the QSL wall** (the owner's list of 8 Dec 2026: the walls did not take awards): the bureau now posts each award
+  and contest certificate on paper, which a QSL wall holds beside the cards, shows in its slot and lends out to read for a small
+  lift in mood. The QSL wall is the game's bookcase, which holds only books, so the framed certificate could never go on it.
+- **Framed award certificates and framed SSTV pictures hang on a wall** (the same list), as the game's wall lamp does, instead of
+  standing on the floor. One already placed stays where it is; moved again, it needs a wall.
+
+### Save compatibility
+
+- **Awards come on paper, not framed**: a framed certificate already in a colony stays as it is. For modders: the new ThingDef is
+  PhobosRadio_AwardPaper (class QslAwardBook), with the thought PhobosRadio_ReadAward.
+
 ## [0.322.0] - 2026-12-07 - Draft
 
 ### Added

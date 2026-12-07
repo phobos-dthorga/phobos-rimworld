@@ -24,6 +24,9 @@ public class Building_QslWall : Building_Bookcase
     static readonly float[] SlotsAcross = { -0.375f, -0.225f, -0.075f, 0.075f, 0.225f, 0.375f };
     static readonly Vector2 CardEdge = new(0.11f, 0.05f);
 
+    /// <summary>The picture an award on paper shows in its slot, loaded once.</summary>
+    static Texture2D? AwardFace;
+
     /// <summary>Which way the wall it hangs on lies, for its seen-in-play note: a fixed word, never translated (it is a note's case).</summary>
     static string WallFacing(Rot4 rot) => rot == Rot4.North ? "north" : rot == Rot4.East ? "east" : rot == Rot4.South ? "south" : "west";
 
@@ -39,10 +42,17 @@ public class Building_QslWall : Building_Bookcase
         foreach (Book book in HeldBooks)
         {
             if (slot >= SlotsAcross.Length) break;
-            if (book is not QslCardBook { Card: { } card }) continue;
+            // An award on paper (8 Dec 2026) shows as the certificate's own picture; any other book is held but not drawn.
+            Texture2D? face = book switch
+            {
+                QslCardBook { Card: { } card } => QslCardArt.Front(card),
+                QslAwardBook => AwardFace ??= ContentFinder<Texture2D>.Get("Phobos/Radio/Things/QslCertificate"),
+                _ => null,
+            };
+            if (face == null) continue;
             Vector3 offset = turn * new Vector3(SlotsAcross[slot++], 0f, front);
             var pos = new Vector3(board.x + offset.x, alt, board.z + offset.z);
-            Material mat = MaterialPool.MatFrom(new MaterialRequest(QslCardArt.Front(card), ShaderDatabase.Cutout));
+            Material mat = MaterialPool.MatFrom(new MaterialRequest(face, ShaderDatabase.Cutout));
             Matrix4x4 matrix = Matrix4x4.TRS(pos, turn, new Vector3(CardEdge.x, 1f, CardEdge.y));
             Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
         }

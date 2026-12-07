@@ -631,13 +631,8 @@ public static class RadioQsl
         return posted;
     }
 
-    private static Thing Certificate(string label)
-    {
-        Thing certificate = ThingMaker.MakeThing(RadioQslDefOf.PhobosRadio_QslCertificate);
-        certificate.SetFaction(Faction.OfPlayer);
-        certificate.TryGetComp<CompQslCertificate>()?.SetAward(label);
-        return MinifyUtility.MakeMinified(certificate);
-    }
+    /// <summary>An award as the bureau posts it: on paper since the owner's list of 8 Dec 2026, so a QSL wall holds it with the cards.</summary>
+    private static Thing Certificate(string label) => QslAwardBook.Make(label);
 
     // ---- Radio 0.130.0 (RE11): keeping the logbook ----
 

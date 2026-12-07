@@ -231,11 +231,30 @@
     <graphicData>
       <texPath>Phobos/Radio/Things/QslCertificate</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <!-- Hung on a wall, as the game's wall lamp is (the owner's answer of 8 Dec 2026): drawn upright, against the wall it faces. -->
+      <drawRotated>false</drawRotated>
+      <drawSize>0.7</drawSize>
+      <drawOffsetNorth>(0,0,0.32)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,-0.32)</drawOffsetSouth>
+      <drawOffsetEast>(0.32,0,0)</drawOffsetEast>
+      <drawOffsetWest>(-0.32,0,0)</drawOffsetWest>
     </graphicData>
-    <altitudeLayer>Building</altitudeLayer>
-    <passability>PassThroughOnly</passability>
-    <fillPercent>0.2</fillPercent>
-    <rotatable>false</rotatable>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+    <overrideMinifiedRot>North</overrideMinifiedRot>
+    <canOverlapZones>true</canOverlapZones>
+    <terrainAffordanceNeeded IsNull="True" />
+    <placeWorkers>
+      <li>Placeworker_AttachedToWall</li>
+    </placeWorkers>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+    </building>
     <size>(1,1)</size>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
