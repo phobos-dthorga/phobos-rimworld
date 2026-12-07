@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    An invitation (Radio 0.319.0; docs/development/radio-mail-answers.md, MA56). The feast letter (WorldMail.xml) also asks to a fair now; this file holds the funeral, written
+    when a pen pal of ours dies (never drawn at random: weight 0), and the promise "we will come" makes for any of them.
+  -->
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownFuneral</defName>
+    <label>a funeral</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterFuneral</workerClass>
+    <from>Town</from>
+    <weight>0</weight>
+    <kind>PhobosRadio_TownAsks</kind>
+    <grade>Priority</grade>
+    <words>PhobosRadio_TownFuneralWords</words>
+    <facts><li>day</li></facts>
+    <goodwill>6</goodwill>
+    <gladThought>PhobosRadio_WentToFuneral</gladThought>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownFuneralWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->[dead] has died</li>
+        <li>r_subject->We bury [dead] on [day]</li>
+        <li>r_letter->[hello]\n\n[what] [come]\n\n[bye]</li>
+        <li>what->[dead] died this week. [dead] wrote to somebody at [home] for a long while, and kept the letters in a box under the bed. We bury [dead] on [day].</li>
+        <li>what->We are sorry to tell you that [dead] is dead. Among the things [dead] left was a bundle of letters from [home]. The burial is on [day].</li>
+        <li>come->If whoever wrote to [dead] can come, there is a place for them beside the family.</li>
+        <li>come->Nobody here knew the one who wrote to [dead], but we would like to. Come if the road allows.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_WentToFuneral</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>said goodbye</label>
+        <description>We stood with their people while they buried one of their own. Sad, but it was right to be there.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseInvitation</defName>
+    <label>to come</label>
+    <description>We said we would come to a town's feast, fair or funeral, kept when a caravan of ours stands at the town from the evening before the day.</description>
+    <workerClass>Phobos.Radio.Services.RadioPromiseInvitation</workerClass>
+    <days>16</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
+</Defs>

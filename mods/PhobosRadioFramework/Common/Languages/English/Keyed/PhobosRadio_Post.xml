@@ -466,4 +466,9 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioNotice_NoQuest>Nothing can be made of this notice now.</PhobosRadioNotice_NoQuest>
   <PhobosRadioNotice_NoPlace>Nobody could say where to look for what {TOWN} posted. Try again later.</PhobosRadioNotice_NoPlace>
   <PhobosRadioNotice_Discovered>a notice from {TOWN}</PhobosRadioNotice_Discovered>
+  <!-- An invitation (Radio 0.319.0, MA56) -->
+  <PhobosRadioInvite_PromiseWhat>to be at {TOWN} on {DAY}</PhobosRadioInvite_PromiseWhat>
+  <PhobosRadioInvite_FuneralNote>{DEAD} is buried at {TOWN} on {DAY}, {TIME} from now. Any caravan of yours that stands at the town then is with them: a better mood for some days, and {GOODWILL} goodwill.</PhobosRadioInvite_FuneralNote>
+  <PhobosRadioInvite_Funeral>{CARAVAN} was at {TOWN} when {DEAD} was buried.</PhobosRadioInvite_Funeral>
+  <PhobosRadioInvite_FuneralMissed>{TOWN} had kept a place for you at the burial, and nobody came.</PhobosRadioInvite_FuneralMissed>
 </LanguageData>

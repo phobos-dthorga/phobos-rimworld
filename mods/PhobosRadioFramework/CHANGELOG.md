@@ -62,6 +62,13 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.319.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A town may ask you to a fair, or to the funeral of a pen pal of yours**, as it asks you to a feast. We will come is now a promise
+  in your ledger, kept when a caravan of yours is at the town on the day.
+
 ## [0.318.0] - 2026-12-07 - Draft
 
 ### Added

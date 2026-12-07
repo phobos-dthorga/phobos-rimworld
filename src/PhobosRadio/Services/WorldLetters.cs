@@ -212,7 +212,7 @@ public class WorldLetterRequest : WorldLetterAsks
 public class WorldLetterInvites : WorldLetterWorker
 {
     /// <summary>How far ahead they ask, in days, and what it costs to be expected and not come [authored].</summary>
-    static readonly IntRange Ahead = new(11, 16);
+    protected virtual IntRange Ahead => new(11, 16);
     const int NotComing = -3;
 
     public override bool Asks(WorldAffair affair) => affair.outcome.Length == 0;
@@ -231,9 +231,16 @@ public class WorldLetterInvites : WorldLetterWorker
         long left = affair.day - Now;
         affair.until = affair.day;
         affair.dueAt = affair.day + GenDate.TicksPerDay;
-        message.note = left <= 0 ? "PhobosRadioWorldPost_FeastLate".Translate().Resolve()
-            : "PhobosRadioWorldPost_FeastNote".Translate(affair.townName.Named("TOWN"), DayOf(affair).Named("DAY"), ((int)left).ToStringTicksToPeriod().Named("TIME"), Def.goodwill.Named("GOODWILL")).Resolve();
+        message.note = left <= 0 ? "PhobosRadioWorldPost_FeastLate".Translate().Resolve() : Note(affair, DayOf(affair), ((int)left).ToStringTicksToPeriod());
     }
+
+    /// <summary>What the letter's note says of the day ahead, what is told when a caravan was there, and when nobody came (Radio 0.319.0: a funeral says its own).</summary>
+    protected virtual string Note(WorldAffair affair, string day, string time) =>
+        "PhobosRadioWorldPost_FeastNote".Translate(affair.townName.Named("TOWN"), day.Named("DAY"), time.Named("TIME"), Def.goodwill.Named("GOODWILL")).Resolve();
+
+    protected virtual string Went(Caravan caravan, WorldAffair affair) => "PhobosRadioWorldPost_Feast".Translate(caravan.LabelCap.Named("CARAVAN"), affair.townName.Named("TOWN")).Resolve();
+
+    protected virtual string Missed(WorldAffair affair) => "PhobosRadioWorldPost_FeastMissed".Translate(affair.townName.Named("TOWN")).Resolve();
 
     public override IEnumerable<MailAction> Choices(WorldAffair affair, PhobosMessage message, Map home)
     {
@@ -244,6 +251,8 @@ public class WorldLetterInvites : WorldLetterWorker
     public override void Answered(WorldAffair affair, string answer)
     {
         if (answer == "no") affair.dueAt = 0;
+        // Radio 0.319.0 (radio-mail-answers.md, MA56): "we come" is a promise in MA13's ledger, kept when a caravan of ours is there on the day.
+        else if (answer == "yes") Invitations.Promise(affair);
     }
 
     public override void Hour(WorldAffair affair)
@@ -260,7 +269,7 @@ public class WorldLetterInvites : WorldLetterWorker
             guests++;
         }
         WorldPost.Goodwill(town.Faction, Def.goodwill);
-        string text = "PhobosRadioWorldPost_Feast".Translate(visit.Caravan.LabelCap.Named("CARAVAN"), affair.townName.Named("TOWN")).Resolve();
+        string text = Went(visit.Caravan, affair);
         WorldPost.Note(affair, text);
         Tell(text, visit.Caravan, MessageTypeDefOf.PositiveEvent);
         if (Seen.Wants("radio.world-feast")) Seen.Note("radio.world-feast", null, text, null, new[] { new KeyValuePair<string, double>("guests", guests) });
@@ -270,7 +279,7 @@ public class WorldLetterInvites : WorldLetterWorker
     {
         if (affair is not { answer: "yes", answerSent: true }) return;
         WorldPost.Goodwill(affair.town?.Faction, NotComing);
-        WorldPost.Note(affair, "PhobosRadioWorldPost_FeastMissed".Translate(affair.townName.Named("TOWN")).Resolve());
+        WorldPost.Note(affair, Missed(affair));
     }
 }
 

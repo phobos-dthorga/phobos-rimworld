@@ -264,6 +264,11 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2071": {"parts": {
+      "their town writes to ask you to the funeral": [{"key": "radio.invitation", "variant": "funeral"}],
+      "**We will come** puts the promise under Promises": [{"key": "radio.invitation", "variant": "promised"}],
+      "A caravan at the town on the day keeps it": [{"key": "radio.invitation", "variant": "kept"}]
+    }},
     "2070": {"parts": {
       "A notice arrives": [{"key": "radio.notice", "variant": "posted"}],
       "**We will look** makes a quest of it": [{"key": "radio.notice", "variant": "looking"}],

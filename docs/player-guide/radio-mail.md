@@ -251,7 +251,8 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | **A town** | News, thanks, a new leader | Send good wishes: a little goodwill |
 | **A town, after a raid on you** | Are you alive? | Say so: 2 goodwill |
 | **A town** | It needs something, and pays a fifth over its worth | **Load a caravan**, then **Hand over** there: 7 goodwill. A gift by pod counts too, unpaid |
-| **A town** | Come to our feast, 11 to 16 days off | Have a caravan there that day: 8 goodwill and a good mood. **Said yes and nobody came: -3** |
+| **A town** | Come to our feast or fair, 11 to 16 days off | Have a caravan there that day: 8 goodwill and a good mood. **We will come** is a promise in your ledger. **Said yes and nobody came: -3** |
+| **A pen pal's town, when they die** | Come to the funeral, 3 to 6 days off | Have a caravan there that day: 6 goodwill and a small lift in mood. **We will come** is a promise, as above |
 | **A town** | It has fallen out with another | Stand by it, urge peace, or stay out |
 | **Somebody you healed, let go or traded with** | What became of them. Perhaps a present, or: may I come and live with you? | **Yes** brings that very person. **Who is ...?** shows what they can do |
 | **A colonist's family** | A letter to them | Nothing. They are glad |

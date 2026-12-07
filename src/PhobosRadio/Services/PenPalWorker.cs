@@ -742,6 +742,8 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         Messages.Message(text, ours.Spawned ? new LookTargets(ours) : LookTargets.Invalid, MessageTypeDefOf.NegativeEvent, historical: false);
         RadioLog.Add(RadioLogKind.Friend, text);
         if (Seen.Wants("radio.pen-over", ours, "died")) Seen.Note("radio.pen-over", ours, pair.otherName, "died");
+        // Radio 0.319.0 (MA56): their town asks the colony to the funeral.
+        Invitations.Funeral(other, pair.otherName);
     }
 
     /// <summary>They have heard that their friend here is dead, and write once more, to whoever is left.</summary>

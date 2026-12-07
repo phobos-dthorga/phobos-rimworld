@@ -533,7 +533,7 @@
     <grade>Priority</grade>
     <words>PhobosRadio_TownFeastWords</words>
     <facts><li>day</li></facts>
-    <topics><li>harvest</li><li>founding</li><li>wedding</li></topics>
+    <topics><li>harvest</li><li>founding</li><li>wedding</li><li>fair</li></topics>
     <goodwill>8</goodwill>
     <gladThought>PhobosRadio_WentToFeast</gladThought>
   </Phobos.Radio.WorldLetterDef>
@@ -551,6 +551,8 @@
         <li>what(topic==founding)->On [day] we drink to the first winter here, because nobody who was in it can believe it was survived.</li>
         <li>what(topic==wedding)->There is to be a wedding here on [day], and the bride's mother has cooked for twice the town.</li>
         <li>what(topic==wedding)->Two of ours are marrying on [day], and they asked for guests from far away, to make it look important.</li>
+        <li>what(topic==fair)->On [day] we hold the fair: stalls, a goat race and a contest for the heaviest pumpkin, which the same family wins every year.</li>
+        <li>what(topic==fair)->There is a fair at [town] on [day], with traders from three valleys and a band that knows four songs.</li>
         <li>come->Send somebody. Send anybody. We would like to see what the people at [home] look like.</li>
         <li>come->There will be a table for you, and a roof, and somebody who sings badly until late.</li>
         <li>come->Bring nothing but your boots and an appetite.</li>
