@@ -212,13 +212,14 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | Ask for | Size back | What comes | Costs | How often |
 | --- | --- | --- | --- | --- |
 | **Prices** | 4 kB | What they sell, what they pay, their silver, and when new stock comes | Nothing | Daily |
+| **Market circular** | 6 kB | The best prices among the towns it trades with (itself and up to 4 friendly towns with a trader within 12 tiles): where your goods fetch most, and where things are cheapest, 8 lines each. Every town in it has its prices kept for **Compare prices** | Nothing | Daily; **best every 7 days by itself** |
 | **News** | 2 kB | The weather, their trader, the towns near them (what kind, how far and which way), whom they are at war with | Nothing | Daily |
 | **HF openings** | 3 kB | The next seven days of HF. Both of you need an HF set | Nothing | Daily |
 | **A signal report** | 2 kB | How your best HF station came in there through a day, every 3 hours: strong, readable, weak or not heard, and on which band. When you were best, when you were gone, and what would help: a lower band after dark, a taller mast (under 15 m), more power (under 400 W), quieter machines near your aerial, or the relay that carried you best. Both of you need an HF set | Nothing | Every 7 days |
 | **A lead** | 30 kB | Somewhere near you worth a journey, with a sketch map. It becomes a quest | **8 goodwill**, back if they know of nowhere | Every 10 days |
 | **Scanned book** | **24 MB** | A novel, textbook or schematic, printed beside the station | **12 goodwill** | Every 15 days |
 
-- **Every few days by itself**: the button beside prices, news and HF openings. 12 of these at most, and no goodwill.
+- **Every few days by itself**: the button beside prices, the market circular, news and HF openings. 12 of these at most, and no goodwill.
 - **Prices go old.** When a town gets new stock its list is marked **old**. Ask again before a caravan sets out. They are for your best negotiator, and only for goods your colony counts as resources.
 - **Compare prices** puts the last list of each town side by side, with the best framed in green. **Click a thing** for a graph of their last 12 lists. **What they have in stock changes most**: on every list is worth a caravan, on one of five
   is luck.

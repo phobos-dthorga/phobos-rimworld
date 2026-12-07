@@ -432,4 +432,12 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioMachine_LastHour>23:00</PhobosRadioMachine_LastHour>
   <PhobosRadioMachine_FirstDay>6 days ago</PhobosRadioMachine_FirstDay>
   <PhobosRadioMachine_LastDay>today</PhobosRadioMachine_LastDay>
+  <!-- The market circular (Radio 0.315.0; radio-mail-answers.md, MA51) -->
+  <PhobosRadioCircular_Subject>Market circular from {TOWN}</PhobosRadioCircular_Subject>
+  <PhobosRadioCircular_NoTrade>No town near {TOWN} has a trader now.</PhobosRadioCircular_NoTrade>
+  <PhobosRadioCircular_None>None of the traders near {TOWN} had anything to say this week.</PhobosRadioCircular_None>
+  <PhobosRadioCircular_Nothing>- nothing this week</PhobosRadioCircular_Nothing>
+  <PhobosRadioCircular_Words>From the traders of {TOWNS}.\n\nWhere your goods fetch most:\n{SELL}\n\nWhere things are cheapest:\n{BUY}</PhobosRadioCircular_Words>
+  <PhobosRadioCircular_Line>- {THING}: {PRICE} silver at {TOWN}</PhobosRadioCircular_Line>
+  <PhobosRadioCircular_Log>Market circular received from {TOWN}.</PhobosRadioCircular_Log>
 </LanguageData>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The market circular (Radio 0.315.0; docs/development/radio-mail-answers.md, MA51): asked of a town, best as a weekly standing order, it lists the best prices among the
+    towns it trades with. Written by Phobos.Radio.Services.MarketCircular. Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Circular</defName>
+    <label>market circular</label>
+    <workerClass>Phobos.Radio.UI.RadioMailCircular</workerClass>
+    <iconThing>Silver</iconThing>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_AskCircular</defName>
+    <label>market circular</label>
+    <description>The best prices among the towns this one trades with (itself and the friendly towns with a trader near it): where your goods fetch most, and where things are cheapest. Every town in it has its prices kept for Compare. Best asked every 7 days.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailCircular</workerClass>
+    <order>115</order>
+    <iconThing>Silver</iconThing>
+    <asked>true</asked>
+    <perTown>true</perTown>
+    <repeatDays><li>7</li><li>15</li></repeatDays>
+    <requestKilobytes>0.2</requestKilobytes>
+    <replyKilobytes>6</replyKilobytes>
+    <answerHours>2~8</answerHours>
+    <everyDays>1</everyDays>
+    <replies>
+      <li>This week's circular. Our clerk walked the market and sent riders to the others.</li>
+      <li>The circular, as the traders round here gave it. Prices change; this is how they stood.</li>
+      <li>Here is what our neighbours ask and pay. Do not tell them we told you.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+</Defs>

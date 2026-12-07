@@ -169,7 +169,7 @@ public static class TownPrices
         return sheets.Count;
     }
 
-    static void Keep(PriceSheet sheet)
+    internal static void Keep(PriceSheet sheet)
     {
         Remember(sheet);
         sheets.RemoveAll(other => other.town == sheet.town);
@@ -190,7 +190,7 @@ public static class TownPrices
     static Pawn? Negotiator(Map home) => home.mapPawns.FreeColonistsSpawned.ToList().Where(static pawn => !pawn.Downed && !pawn.WorkTagIsDisabled(WorkTags.Social))
         .OrderByDescending(static pawn => pawn.GetStatValue(StatDefOf.TradePriceImprovement)).FirstOrDefault();
 
-    static PriceSheet? Read(Map home, Settlement town)
+    internal static PriceSheet? Read(Map home, Settlement town)
     {
         if (Refusal(town) != null || town.trader is not { TraderKind: { } kind } trader) return null;
         Pawn? negotiator = Negotiator(home);
