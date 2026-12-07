@@ -1,6 +1,6 @@
 # Autonomous aircraft (8 Dec 2026)
 
-**Status (8 Dec 2026):** rows UA1 to UA40 designed; built: UA7 (one bingo-fuel rule, `BingoRule`, Framework 0.539.0). **Every row is to be built** over time, one slice at a
+**Status (8 Dec 2026):** rows UA1 to UA40 designed; built: UA7 (one bingo-fuel rule, `BingoRule`, Framework 0.539.0), UA1 (the sensor seam, `IAircraftSenses`, Framework 0.540.0 and Radio 0.329.0: radar contacts, direction finding, jamming; the warning receiver is still read through `WarningReceiver` directly) and UA5 (a crewless round refuses a leg through known fire before it leaves, `ThreatPolicyRule`, Framework 0.540.0; "avoid" waits for UA6, and the default is on the Decisions page). **Every row is to be built** over time, one slice at a
 time (the owner, 8 Dec 2026). Today a crewless aircraft can only fly a round between places
 ([autonomous vehicles, crewless rounds](autonomous-vehicles.md#crewless-rounds-framework-03100), Framework 0.310.0).
 

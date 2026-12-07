@@ -68,6 +68,27 @@
       "why": "It gives a fix real teeth without adding a threat the storyteller did not choose, so your rule holds with no exception",
       "from": "docs/development/radio-jammers.md",
       "asked": "2026-12-08"
+    },
+    {
+      "id": "crewless-threat-default",
+      "question": "When a crewless aircraft's next leg passes known air defences, should it stay or fly anyway, until the mission planner lets you choose per mission?",
+      "context": "UA5 (Framework 0.540.0): nobody aboard means nobody to answer the yes/no box. A crewless round now stays while known sites would fire (the agent's default) and says which; 'fly anyway' sends it with a message. Avoiding (routing round) comes with UA6.",
+      "options": [
+        {
+          "id": "refuse",
+          "label": "Stay",
+          "detail": "It waits until the way is clear, and says which sites and the chance"
+        },
+        {
+          "id": "accept",
+          "label": "Fly anyway",
+          "detail": "It goes, and a message says it flies into known fire"
+        }
+      ],
+      "lean": "refuse",
+      "why": "Nobody chose to fly into the fire; an aircraft waiting is recoverable, one shot down may not be",
+      "from": "docs/development/autonomous-aircraft.md",
+      "asked": "2026-12-08"
     }
   ]
 }

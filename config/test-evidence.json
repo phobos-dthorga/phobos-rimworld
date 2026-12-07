@@ -418,6 +418,10 @@
       "The window's title names the colonist, on the go": [{"key": "radio.calls-window-go", "variant": "Opened"}],
       "Call starts the call on the hand-held": [{"key": "radio.calls-window-go", "variant": "Call"}]
     }},
+    "2102": {"parts": {
+      "it stays and says why": ["aircraft.unattended-refused"],
+      "no box opens": ["aircraft.unattended-launch"]
+    }},
     "2101": {"parts": {
       "a message says the jammer follows each hop": ["radio.jammer-rides-hops"]
     }},

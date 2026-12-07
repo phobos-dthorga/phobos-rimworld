@@ -68,4 +68,7 @@
   <PhobosRound_SlingCollect>Sling: collect from the depot here</PhobosRound_SlingCollect>
   <PhobosRound_SlingCollected>{HELICOPTER} collected {LOAD} from the depot, {WEIGHT} kg on the hook.</PhobosRound_SlingCollected>
   <PhobosRound_WaitSlingCrew>its load waits for someone to hook it up.</PhobosRound_WaitSlingCrew>
+  <!-- UA5: launching with nobody aboard. -->
+  <PhobosRound_WaitThreat>known air defences would fire on the leg to {PLACE}, a {CHANCE}% chance of a hit, and with nobody aboard it does not fly into fire. It flies on once the way is clear:\n{THREATS}</PhobosRound_WaitThreat>
+  <PhobosRound_FliesIntoThreat>{VEHICLE} flies to {PLACE} with nobody aboard, through known air defences: a {CHANCE}% chance of a hit.</PhobosRound_FliesIntoThreat>
 </LanguageData>

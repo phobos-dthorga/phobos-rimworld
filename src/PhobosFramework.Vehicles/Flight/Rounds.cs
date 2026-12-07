@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Skies;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -392,6 +394,8 @@ public sealed class CompPhobosRound : VehicleComp
             crewless = before;
             return reason;
         }
+        // UA5: with nobody aboard to answer the box before a risky launch, its policy decides here, before it leaves.
+        if (crewless && ThreatRefusal(next) is { } threat) return threat;
         if (Vehicle.CompFueledTravel is { } fuel)
         {
             float needed = launcher.FuelNeededToLaunchAtDist(next.tile);
@@ -399,6 +403,26 @@ public sealed class CompPhobosRound : VehicleComp
                 return "PhobosRound_WaitFuel".Translate(Mathf.CeilToInt(needed * (float)RoundRule.FuelMargin).Named("NEEDED"), Mathf.FloorToInt(fuel.Fuel).Named("ABOARD"),
                     next.Label.Named("PLACE")).Resolve();
         }
+        return null;
+    }
+
+    static readonly List<SkyThreat> threats = new();
+
+    /// <summary>Why a crewless round stays for known sites on its next leg, or null when it goes (saying so when it flies into fire).</summary>
+    string? ThreatRefusal(RoundStop next)
+    {
+        PlanetTile from = Vehicle.Spawned ? Vehicle.Map.Tile : Vehicle.GetCaravan()?.Tile ?? PlanetTile.Invalid;
+        if (!from.Valid) return null;
+        double chance = EnemySkies.KnownRisk(Vehicle, from, new[] { next.tile }, threats);
+        ThreatPolicy policy = ThreatPolicyRule.RoundDefault;
+        if (!ThreatPolicyRule.Goes(policy, chance, Skies.WorthSaying))
+        {
+            if (Seen.Wants("aircraft.unattended-refused", Vehicle)) Seen.Note("aircraft.unattended-refused", Vehicle, SkyRule.Percent(chance) + "%");
+            return "PhobosRound_WaitThreat".Translate(SkyRule.Percent(chance).Named("CHANCE"), next.Label.Named("PLACE"), EnemySkies.ThreatLines(threats).Named("THREATS")).Resolve();
+        }
+        if (ThreatPolicyRule.SaysSo(chance, Skies.WorthSaying))
+            Messages.Message("PhobosRound_FliesIntoThreat".Translate(Vehicle.LabelShort.Named("VEHICLE"), SkyRule.Percent(chance).Named("CHANCE"), next.Label.Named("PLACE")).Resolve(),
+                Vehicle, MessageTypeDefOf.CautionInput, false);
         return null;
     }
 

@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.540.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Flight code can ask an aircraft's sensors** (UA1, the autonomous aircraft record, step 1): a link through which the coming crewless
+  missions ask what the aircraft's own radar sees (what, whose, which way, how far and how high), whether its direction-finding set works,
+  and whether a hostile jammer covers it. D'thorga Radio Framework answers it; without the Radio the answers are "nothing seen". It is
+  asked only when a mission asks, so it adds no work while nothing asks. Nothing changes in play yet.
+
+### Changed
+
+- **An aircraft with nobody aboard no longer waits on a yes/no box before a risky launch** (UA5): the box asked before flying where
+  known air defences may fire, and with nobody aboard to answer it a crewless round could stall. Now a crewless round weighs its next leg
+  before it leaves: where known air defences would fire, it stays, and its inspect line and a message say which sites and the chance of
+  a hit; it flies on once the way is clear. A launch with a crew aboard still asks.
+
 ## [0.539.0] - 2026-12-08 - Draft
 
 ### Changed

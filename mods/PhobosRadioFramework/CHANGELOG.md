@@ -5,6 +5,14 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.329.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Aircraft sensors for flight code** (UA1, the autonomous aircraft record, step 1): with D'thorga Framework 0.540.0, the Radio answers
+  what an aircraft's own radar sees and whether its direction-finding set works, for the crewless missions to come. It looks only when
+  asked, no oftener than the radar scope does. Nothing changes in play yet.
+
 ## [0.328.0] - 2026-12-08 - Draft
 
 **Jammers: slice 23, frequency hopping** (EW23; docs/development/radio-jammers.md, "Slice 23 as built"; the owner's go-ahead of 8 Dec 2026).

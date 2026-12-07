@@ -153,31 +153,57 @@ public static class EnemySkies
     static PlanetTile clearedFor;
     static int clearedTick = -1;
 
-    /// <summary>Asks before an aircraft goes where sites the player knows of may fire at it. True when it may go now; otherwise a yes sends it.</summary>
-    internal static bool Confirm(VehiclePawn? vehicle, PlanetTile from, TargetData<GlobalTargetInfo> targets, Action relaunch)
+    /// <summary>
+    /// The chance that sites the player knows of hit the aircraft on its way through these stops, and those sites, worst first (UA5 took it out
+    /// of <see cref="Confirm"/> so a crewless round asks it before leaving). 0 with the setting off or a stop with no tile.
+    /// </summary>
+    public static double KnownRisk(VehiclePawn vehicle, PlanetTile from, IEnumerable<PlanetTile> stops, List<SkyThreat> threats)
     {
-        if (!On || vehicle?.Faction != Faction.OfPlayer || targets.targets is not { Count: > 0 } stops || WorldComponent_PhobosSkies.Current == null) return true;
-        PlanetTile last = stops[stops.Count - 1].Tile;
-        if (cleared == vehicle && clearedFor == last && Find.TickManager.TicksGame - clearedTick < GenTicks.TickRareInterval) return true;
+        threats.Clear();
+        if (!On || WorldComponent_PhobosSkies.Current == null) return 0.0;
         float share = StoryMercy.Share();
         SkyTraveller traveller = Traveller(vehicle);
-        var threats = new List<SkyThreat>();
         PlanetTile at = from;
-        foreach (GlobalTargetInfo stop in stops)
+        foreach (PlanetTile stop in stops)
         {
-            if (!stop.Tile.Valid) return true;
-            foreach (SkyThreat threat in Skies.Along(new SkyWay(traveller, at, stop.Tile), share))
+            if (!stop.Valid) return 0.0;
+            foreach (SkyThreat threat in Skies.Along(new SkyWay(traveller, at, stop), share))
                 if (threat.Site is { Known: true } site && !threat.Mistake && !threats.Any(t => t.Site!.Key == site.Key && t.Chance >= threat.Chance))
                 {
                     threats.RemoveAll(t => t.Site!.Key == site.Key);
                     threats.Add(threat);
                 }
-            at = stop.Tile;
+            at = stop;
         }
-        double chance = Skies.Chance(threats);
+        threats.Sort(static (a, b) => b.Chance.CompareTo(a.Chance));
+        return Skies.Chance(threats);
+    }
+
+    /// <summary>The known sites as the box and a crewless round's wait list them, one a line.</summary>
+    public static string ThreatLines(List<SkyThreat> threats) =>
+        threats.Select(static t => "PhobosDispatch_WayThreat".Translate(t.Says.Named("SITE"), SkyRule.Percent(t.Chance).Named("CHANCE")).Resolve()).ToLineList("  - ");
+
+    static readonly List<SkyThreat> asked = new();
+
+    /// <summary>
+    /// Asks before an aircraft goes where sites the player knows of may fire at it. True when it may go now; otherwise a yes sends it. With
+    /// nobody aboard there is nobody to ask (UA5): it goes, its round having weighed the threat by its policy before it left.
+    /// </summary>
+    internal static bool Confirm(VehiclePawn? vehicle, PlanetTile from, TargetData<GlobalTargetInfo> targets, Action relaunch)
+    {
+        if (!On || vehicle?.Faction != Faction.OfPlayer || targets.targets is not { Count: > 0 } stops || WorldComponent_PhobosSkies.Current == null) return true;
+        if (!RemoteControl.CrewDrives(vehicle))
+        {
+            if (Seen.Wants("aircraft.unattended-launch", vehicle)) Seen.Note("aircraft.unattended-launch", vehicle, "no box asked");
+            return true;
+        }
+        PlanetTile last = stops[stops.Count - 1].Tile;
+        if (cleared == vehicle && clearedFor == last && Find.TickManager.TicksGame - clearedTick < GenTicks.TickRareInterval) return true;
+        List<SkyThreat> threats = asked;
+        double chance = KnownRisk(vehicle, from, stops.Select(static s => s.Tile), threats);
         if (chance < Skies.WorthSaying) return true;
         if (Seen.Wants("aircraft.enemy-sky-asked", vehicle)) Seen.Note("aircraft.enemy-sky-asked", vehicle, SkyRule.Percent(chance) + "%");
-        string lines = threats.OrderByDescending(static t => t.Chance).Select(static t => "PhobosDispatch_WayThreat".Translate(t.Says.Named("SITE"), SkyRule.Percent(t.Chance).Named("CHANCE")).Resolve()).ToLineList("  - ");
+        string lines = ThreatLines(threats);
         Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosEnemySky_Confirm".Translate(vehicle.LabelShort.Named("VEHICLE"), lines.Named("THREATS"), SkyRule.Percent(chance).Named("CHANCE")).Resolve(), () =>
         {
             cleared = vehicle;
