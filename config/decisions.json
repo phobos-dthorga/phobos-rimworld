@@ -125,25 +125,6 @@
       "why": "Upgrades tuned before the base jammers are played would be guesses on guesses",
       "from": "docs/development/radio-jammers.md#an-order-of-slices-a",
       "asked": "2026-12-06"
-    },
-    {
-      "id": "parts-smelt-back",
-      "question": "Should vehicle parts be smeltable for some of their steel back?",
-      "context": "21 vehicle parts in D'thorga Framework and Vehicles (the engine assembly, drivetrain kit, salvaged vehicle parts and others) list what smelting gives back, about half their steel, but are not smeltable, so the game writes a config error at start and the smelter never takes them (NF4, the new-mods review of 7 Dec 2026). No design record says either way.",
-      "options": [
-        {
-          "id": "smeltable",
-          "label": "Make them smeltable",
-          "detail": "A worn-out or spare part goes to the electric smelter for about half its steel back, as written. Changes play: a new use for spare parts"
-        },
-        {
-          "id": "drop",
-          "label": "Drop the smelt figures",
-          "detail": "Nothing in play changes: parts stay unsmeltable, and the config error goes"
-        }
-      ],
-      "lean": "smeltable",
-      "why": "The figures were written on purpose and give back less than the parts cost, so there is no loop; spare and salvaged parts gain a use, as the game's own weapons and apparel have. Dropping them is the no-change choice."
     }
   ]
 }

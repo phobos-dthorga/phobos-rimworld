@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Spare and salvaged vehicle parts smelted for about half their steel back (the owner's answer of 8 Dec 2026, "Make them smeltable";
+       NF4 in docs/development/new-mods-review-2026-12-07.md). Shaped as the game's own SmeltWeapon; the parts are named one by one, since
+       the game's smelting filters cover only weapons and apparel. What each gives is its own smeltProducts. -->
+  <RecipeDef>
+    <defName>PhobosVehicles_SmeltParts</defName>
+    <label>smelt vehicle parts</label>
+    <description>Use heat and strong electromagnets to break down spare or salvaged vehicle parts for some of their steel.</description>
+    <jobString>Smelting vehicle parts.</jobString>
+    <workAmount>1600</workAmount>
+    <workSpeedStat>SmeltingSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <specialProducts>
+      <li>Smelted</li>
+    </specialProducts>
+    <recipeUsers>
+      <li>ElectricSmelter</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>PhobosCategory_VehicleParts</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PhobosVehicles_EngineAssembly</li>
+        <li>PhobosVehicles_DrivetrainKit</li>
+        <li>PhobosVehicles_ElectricalKit</li>
+        <li>PhobosVehicles_Transmission</li>
+        <li>PhobosVehicles_TurbineAssembly</li>
+        <li>PhobosVehicles_TurbineBlades</li>
+        <li>PhobosVehicles_ReductionGearbox</li>
+        <li>PhobosVehicles_FlightComputer</li>
+        <li>PhobosVehicles_HydraulicActuator</li>
+        <li>PhobosVehicles_ElectricMotor</li>
+        <li>PhobosVehicleSystems_SalvagedParts</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>PhobosVehicleSystems_SalvagedParts</li>
+      </thingDefs>
+    </defaultIngredientFilter>
+  </RecipeDef>
+</Defs>

@@ -4,6 +4,8 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.532.0] - 2026-12-08 - Draft
+
 ### Fixed
 
 - **Fewer config errors at start** (NF4, the new-mods review of 7 Dec 2026): the fuel pump and depot bay tanks say they burn nothing, the
@@ -26,6 +28,8 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ### Added
 
+- **Spare and salvaged vehicle parts can be smelted** (the owner's answer of 8 Dec 2026): the electric smelter has a smelt vehicle parts
+  bill, giving about half a part's steel back. A new bill takes salvaged parts only, until you allow others in its filter.
 - **A vehicle's info card counts crew and passengers apart** (the owner's screenshots, 8 Dec 2026), for any author's vehicles: the
   Osprey read "Crew 27" for two pilots, a crew chief and 24 passengers, and now reads Crew 3 and Passengers 24. A seat is a passenger
   seat when it works nothing and its role is named as one; hovering either row lists its seats. The inspect line for an aircraft's
@@ -57,8 +61,8 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   each as a picture, and FOLDER/screens.json says what it took and what it passed over, and why. A run now outlives the scene change
   a loaded save brings. Started without the argument, nothing happens. For modders and the tools.
 - **A vehicle's hydraulic pump can be heard under its hydraulic work** (S110, 5 Dec 2026): a vehicle's Def names a Hydraulics
-  sound, the work loops its hydraulics drive (`hydraulicLoops`) and how long the pump runs as it sets up or packs up
-  (`hydraulicSetUpSeconds`), and the pump plays while any of that work is under way. D'thorga Vehicles' tipper, drill rig and
+  sound, the work loops its hydraulics drive (hydraulicLoops) and how long the pump runs as it sets up or packs up
+  (hydraulicSetUpSeconds), and the pump plays while any of that work is under way. D'thorga Vehicles' tipper, drill rig and
   survey truck use it. For other modders too.
 - **A turbocharged engine is heard on boost** (the owner's pick, 5 Dec 2026): a soft rush of air over the engine while the
   turbocharger pushes hard, under the one sound volume setting. A whistle was tried first and turned down.

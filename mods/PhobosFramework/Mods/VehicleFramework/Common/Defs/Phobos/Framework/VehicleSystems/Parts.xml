@@ -45,6 +45,7 @@
         <Crafting>6</Crafting>
       </skillRequirements>
     </recipeMaker>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Steel>30</Steel>
     </smeltProducts>
@@ -91,6 +92,7 @@
         <Crafting>6</Crafting>
       </skillRequirements>
     </recipeMaker>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Steel>45</Steel>
     </smeltProducts>
@@ -137,6 +139,7 @@
         <Crafting>6</Crafting>
       </skillRequirements>
     </recipeMaker>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Steel>12</Steel>
     </smeltProducts>
@@ -182,6 +185,7 @@
         <Crafting>6</Crafting>
       </skillRequirements>
     </recipeMaker>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Steel>20</Steel>
     </smeltProducts>
@@ -234,6 +238,7 @@
         <Crafting>8</Crafting>
       </skillRequirements>
     </recipeMaker>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Steel>30</Steel>
     </smeltProducts>
@@ -281,6 +286,7 @@
         <Crafting>8</Crafting>
       </skillRequirements>
     </recipeMaker>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Plasteel>15</Plasteel>
     </smeltProducts>
@@ -328,6 +334,7 @@
         <Crafting>7</Crafting>
       </skillRequirements>
     </recipeMaker>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Steel>30</Steel>
     </smeltProducts>
@@ -376,6 +383,7 @@
         <Crafting>8</Crafting>
       </skillRequirements>
     </recipeMaker>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Steel>5</Steel>
     </smeltProducts>
@@ -419,6 +427,7 @@
         <Crafting>5</Crafting>
       </skillRequirements>
     </recipeMaker>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Steel>15</Steel>
     </smeltProducts>
@@ -467,6 +476,7 @@
         <Crafting>6</Crafting>
       </skillRequirements>
     </recipeMaker>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Steel>12</Steel>
     </smeltProducts>

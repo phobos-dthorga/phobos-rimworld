@@ -4,8 +4,12 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.143.0] - 2026-12-08 - Draft
+
 ### Fixed
 
+- **The seabed crawler's parts no longer write config errors at start** (NF4, the new-mods review of 7 Dec 2026): they are smeltable,
+  as their smelting figures always said. They stay set aside with the submarine work. Nothing in play changes.
 - **The C-27J's cabin sound no longer writes a config error at start** (NF4, the new-mods review of 7 Dec 2026): it is now heard on the
   camera, as it is meant to be while you follow the aircraft on the world map.
 

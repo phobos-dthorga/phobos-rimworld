@@ -24,6 +24,7 @@
     <thingCategories>
       <li>PhobosCategory_VehicleParts</li>
     </thingCategories>
+    <smeltable>true</smeltable>
     <smeltProducts>
       <Steel>6</Steel>
     </smeltProducts>
