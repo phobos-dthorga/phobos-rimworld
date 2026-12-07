@@ -65,6 +65,7 @@
 | A town's news | **Good wishes**; **Ask after** each neighbour it names, which asks that town for its own news |
 | A town's answer to your letter | **Write on** |
 | A letter from another of your homes | **Good news** |
+| Another home needs a doctor | **Send our doctor**: your best doctor here (Medicine 6 or more) goes until everyone there is well. It says how they feel: glad where someone dear to them is there (+3 for 5 days), reluctant where someone dear stays behind (-3), willing otherwise (+1). The caravan window opens with them chosen and the way begun; nothing leaves until you send it. **Not now** answers it too |
 | A town's prices | **Hold this for us**: the town's prices are 3% kinder for you for 10 days, until your caravan comes. One hold at a time with each town |
 | A lesson from another home | **Thank the teacher**: whoever recorded it is glad to hear it (+3 mood for 5 days) |
 | A counsellor's answer | **Tell them how it went**: the two trust each other more, and the counsellor's next answer is better for it |
@@ -238,6 +239,8 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 **Write to them**: under **Write**, the list **Away from home**. It is read out when their radio gets through, or fetched at a [place that holds your mail](#places-that-hold-your-mail). Everybody there is happier for four days. One every three days.
 
 **They write home themselves** after a day or more away, to a partner, family, a friend or everybody: +6, +4 or +2 for four days. Somebody **lent to another faction** writes too.
+
+**A home with nobody to tend its sick asks for a doctor.** When colonists at one of your homes need tending or are sick and nobody there has Medicine 6 or more with doctoring allowed, it writes to the nearest of your homes that has one, at most every 5 days. See [Answer a letter](#answer-a-letter).
 
 **News of a life goes to those dear to them.** When one of yours has a baby, marries or dies at a home with a station, whoever there knew them best writes to your other homes with a station, to the partner, family and friends they have there; nothing to press. A birth: +5 mood for 6 days to each who reads it. A wedding: +4. A death: the game's own grief is unchanged, but **two or more who read it together grieve with company**, +3 for 6 days; one alone gets nothing more. Births need Biotech.
 

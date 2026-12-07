@@ -130,6 +130,8 @@ public static class TownPost
         TownPromises.Daily();
         // Radio 0.282.0: soil readings sent to towns, and their harvests.
         SoilByPost.Daily();
+        // Radio 0.303.0: a home with nobody to tend its sick asks another for a doctor (MA46).
+        PersonRequests.Daily();
     }
 
     /// <summary>The colony's home nearest a town that has a station, or null.</summary>

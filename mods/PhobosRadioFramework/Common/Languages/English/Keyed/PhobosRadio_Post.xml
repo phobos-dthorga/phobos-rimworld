@@ -330,4 +330,14 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioGame_AheadFar>{WHO} is well ahead.</PhobosRadioGame_AheadFar>
   <PhobosRadioGame_EndWon>{WHO} won the game, after {MOVES} moves.</PhobosRadioGame_EndWon>
   <PhobosRadioGame_EndDrawn>The game ended level after {MOVES} moves: a draw.</PhobosRadioGame_EndDrawn>
+
+  <!-- Radio 0.303.0: a request for a person (docs/development/radio-mail-answers.md, MA46). -->
+  <PhobosRadioPerson_Subject>{HOME} needs a doctor</PhobosRadioPerson_Subject>
+  <PhobosRadioPerson_Words>We need a doctor here at {HOME} until everyone is well. {COUNT} of us are sick or hurt, and nobody here can tend them properly. Can you send someone?</PhobosRadioPerson_Words>
+  <PhobosRadioPerson_SaysGlad>{WHO} goes to {HOME} until everyone is well, and is glad to: {OTHER} is there. The caravan window opens with them chosen.</PhobosRadioPerson_SaysGlad>
+  <PhobosRadioPerson_SaysWilling>{WHO} goes to {HOME} until everyone is well, and is willing. The caravan window opens with them chosen.</PhobosRadioPerson_SaysWilling>
+  <PhobosRadioPerson_SaysReluctant>{WHO} goes to {HOME} until everyone is well, but would rather stay: {OTHER} is here. The caravan window opens with them chosen.</PhobosRadioPerson_SaysReluctant>
+  <PhobosRadioPerson_SaysNobody>Nobody here can go as their doctor now.</PhobosRadioPerson_SaysNobody>
+  <PhobosRadioPerson_NoDoctor>Nobody at {HOME} can go as a doctor: it takes Medicine {LEVEL} or more, with doctoring allowed.</PhobosRadioPerson_NoDoctor>
+  <PhobosRadioPerson_AskerGone>The home that asked is no longer there.</PhobosRadioPerson_AskerGone>
 </LanguageData>

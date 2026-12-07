@@ -62,6 +62,14 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.303.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A home asks another for a doctor**: a home with sick or wounded colonists and nobody who can tend them writes to the nearest of your
+  homes that has a doctor. Send our doctor says who would go and how they feel about it, and opens the caravan window with them chosen;
+  Not now answers it too.
+
 ## [0.302.0] - 2026-12-07 - Draft
 
 ### Added

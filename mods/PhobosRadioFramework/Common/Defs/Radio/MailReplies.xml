@@ -221,6 +221,8 @@
     <workerClass>Phobos.Radio.UI.RadioReplyNotNow</workerClass>
     <kinds>
       <li>PhobosRadio_HomeReport</li>
+      <!-- Radio 0.303.0 (MA46): a home's request for a person. -->
+      <li>PhobosRadio_PersonRequest</li>
     </kinds>
     <order>30</order>
   </Phobos.Framework.Mail.PhobosMailReplyDef>

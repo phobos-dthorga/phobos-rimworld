@@ -58,13 +58,13 @@ public sealed class RadioReplySendGift : PhobosMailReplyWorker
     }
 }
 
-/// <summary>Not now (Radio 0.272.0): on another home's report that asks for something, an honest no. <see cref="MailAnswers.NotNow"/> decides.</summary>
+/// <summary>Not now (Radio 0.272.0): on another home's report that asks for something, or since 0.303.0 its request for a person (MA46), an honest no. <see cref="MailAnswers.NotNow"/> decides.</summary>
 public sealed class RadioReplyNotNow : PhobosMailReplyWorker
 {
     public override IEnumerable<MailReply> Offer(PhobosMessage message)
     {
         if (RadioMailReplies.HomeOf(message) is not { } home || RadioMailReplies.WriterOf(message, home) is not { HasMap: true } asks || !SatelliteMail.OwnHome(asks)
-            || !HomeReports.Asked(message).Any()) yield break;
+            || !HomeReports.Asked(message).Any() && message.kind != PersonDefOf.PhobosRadio_PersonRequest) yield break;
         ThoughtDef thought = HomeDataDefOf.PhobosRadio_ToldNotNow;
         var reply = new MailReply(Def.LabelCap, "PhobosRadioReply_NotNowSays".Translate(asks.LabelCap.Named("HOME")).Resolve(), () => MailAnswers.NotNow(asks.Map, message))
         {

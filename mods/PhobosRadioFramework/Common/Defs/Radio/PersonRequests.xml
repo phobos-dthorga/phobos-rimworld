@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A request for a person (Radio 0.303.0; docs/development/radio-mail-answers.md, MA46): a home with sick or wounded and no doctor asks another of the colony's homes for one.
+    Written by Phobos.Radio.Services.PersonRequests. Labels, words and moods are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_PersonRequest</defName>
+    <label>request for a person</label>
+    <iconPath>Phobos/Radio/UI/Mail/HomeReport</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplySendPerson</defName>
+    <label>send our doctor</label>
+    <description>Our best doctor goes to them until everyone is well: the caravan window opens with them chosen.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySendPerson</workerClass>
+    <kinds>
+      <li>PhobosRadio_PersonRequest</li>
+    </kinds>
+    <order>10</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_SentToHelp</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>glad to go and help</label>
+        <description>They need a doctor, and someone I care about is there. I would have asked to go anyway.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>sent to help</label>
+        <description>They need a doctor over there. It is good to be needed.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>sent away to help</label>
+        <description>They need a doctor, so I am going. But someone I love stays behind, and I will miss them.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
