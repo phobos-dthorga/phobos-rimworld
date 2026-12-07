@@ -9,4 +9,9 @@
   <PhobosGuns_RateOfFireDesc>The most rounds this gun fires in a minute, in its fastest firing mode, pauses between bursts included.</PhobosGuns_RateOfFireDesc>
   <PhobosGuns_UpgradeLine>{GUN}: fires {AMMO}, holds {ROUNDS} rounds, reaches {RANGE} cells, up to {RPM} rounds a minute.</PhobosGuns_UpgradeLine>
   <PhobosGuns_UpgradeLineNoAmmo>{GUN}: holds {ROUNDS} rounds, reaches {RANGE} cells, up to {RPM} rounds a minute.</PhobosGuns_UpgradeLineNoAmmo>
+
+  <!-- Crew and passengers on the vehicle info card. -->
+  <PhobosVehicleCard_CrewDesc>The seats whose people work the vehicle: driving or flying it, or working a gun.</PhobosVehicleCard_CrewDesc>
+  <PhobosVehicleCard_Passengers>Passengers</PhobosVehicleCard_Passengers>
+  <PhobosVehicleCard_PassengersDesc>The seats for people riding along, who work nothing.</PhobosVehicleCard_PassengersDesc>
 </LanguageData>

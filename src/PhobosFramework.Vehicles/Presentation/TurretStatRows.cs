@@ -88,6 +88,57 @@ public static class TurretStatRowsPatch
 }
 
 /// <summary>
+/// Splits the info card's crew count into crew and passengers (the owner's screenshots of 8 Dec 2026: the Osprey read "Crew 27" for
+/// three crew and 24 passengers). Vehicle Framework counts every seat as crew (VehicleDef.SpecialDisplayStats, read in its source of
+/// 18 Nov 2026). Here a seat counts as crew when its role works something (a role with handling types: driving, a gun, a cannon) and
+/// as a passenger when its role's key names it one ("passenger", "cabin"); every other seat is crew. Its row is found by its translated label, as Vehicle Framework gives it no other name: presentation only.
+/// </summary>
+[HarmonyPatch(typeof(VehicleDef), nameof(VehicleDef.SpecialDisplayStats), typeof(VehiclePawn))]
+public static class CrewAndPassengerRowsPatch
+{
+    /// <summary>Vehicle Framework's crew row sits at 99995; passengers go just under it.</summary>
+    const int CrewPriority = 99995, PassengerPriority = 99994;
+
+    static bool IsPassengerRole(VehicleRole role) =>
+        (role.key ?? "").IndexOf("passenger", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+        (role.key ?? "").IndexOf("cabin", System.StringComparison.OrdinalIgnoreCase) >= 0;
+
+    public static IEnumerable<VehicleStatDrawEntry> Postfix(IEnumerable<VehicleStatDrawEntry> __result, VehicleDef __instance, VehiclePawn vehicle)
+    {
+        string crewLabel = "VF_CrewCount".Translate().CapitalizeFirst();
+        foreach (VehicleStatDrawEntry entry in __result)
+        {
+            if (entry.LabelCap != crewLabel)
+            {
+                yield return entry;
+                continue;
+            }
+            List<VehicleRole>? roles = vehicle?.handlers?.Select(h => h.role).ToList() ?? __instance.properties?.roles;
+            if (roles.NullOrEmpty())
+            {
+                yield return entry;
+                continue;
+            }
+            int crew = 0, passengers = 0;
+            System.Text.StringBuilder crewSeats = new(), passengerSeats = new();
+            foreach (VehicleRole role in roles!)
+            {
+                // A seat working nothing is a passenger only when its role says so: a crew chief or a loadmaster works no handling type
+                // until a gun is fitted, yet is crew.
+                bool works = role.HandlingTypes != HandlingType.None || !IsPassengerRole(role);
+                if (works) crew += role.Slots; else passengers += role.Slots;
+                (works ? crewSeats : passengerSeats).AppendLine($"x{role.Slots}  {role.label}");
+            }
+            yield return new VehicleStatDrawEntry(entry.CategoryLabel, entry.CategoryDisplayOrder, crewLabel, crew.ToString(),
+                "PhobosVehicleCard_CrewDesc".Translate() + "\n\n" + crewSeats, CrewPriority);
+            if (passengers > 0)
+                yield return new VehicleStatDrawEntry(entry.CategoryLabel, entry.CategoryDisplayOrder, "PhobosVehicleCard_Passengers".Translate(),
+                    passengers.ToString(), "PhobosVehicleCard_PassengersDesc".Translate() + "\n\n" + passengerSeats, PassengerPriority);
+        }
+    }
+}
+
+/// <summary>
 /// Adds each added gun's line to the description of every upgrade that adds a gun, in every author's upgrade tree, once at start-up:
 /// Vehicle Framework's upgrade tab, its hover and our fittings window all show an upgrade's description.
 /// </summary>

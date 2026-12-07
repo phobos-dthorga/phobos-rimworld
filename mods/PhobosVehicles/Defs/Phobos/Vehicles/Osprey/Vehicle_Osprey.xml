@@ -15,7 +15,7 @@
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_Osprey</defName>
     <label>V-22 Osprey</label>
-    <description>Bell Boeing V-22 Osprey: a tiltrotor that takes off and lands like a helicopter and flies between places like an aeroplane, twice as fast as any helicopter. Two pilots fly it; a crew chief works the ramp; 24 can ride in the cabin. It carries 5,600 kg, lifting the lighter loads straight up and the heavy ones from a short roll. Thirsty, unarmoured as built, and best used to deliver and leave.</description>
+    <description>Bell Boeing V-22 Osprey: a tiltrotor that takes off and lands like a helicopter and flies between places like an aeroplane, twice as fast as any helicopter. Two pilots fly it; a crew chief works the ramp; 24 passengers ride in the cabin. It carries 5,600 kg as built, less what each gun or kit fitted weighs, lifting the lighter loads straight up and the heavy ones from a short roll. Thirsty, unarmoured as built, and best used to deliver and leave.</description>
     <graphicData>
       <texPath>Phobos/Vehicles/Osprey/Osprey</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>

@@ -26,6 +26,11 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ### Added
 
+- **A vehicle's info card counts crew and passengers apart** (the owner's screenshots, 8 Dec 2026), for any author's vehicles: the
+  Osprey read "Crew 27" for two pilots, a crew chief and 24 passengers, and now reads Crew 3 and Passengers 24. A seat is a passenger
+  seat when it works nothing and its role is named as one; hovering either row lists its seats. The inspect line for an aircraft's
+  hold now reads "Vehicle hold" and says it takes vehicles, so it is not taken for the cargo limit.
+
 - **Every vehicle gun says what it fires** (the owner's screenshots, 8 Dec 2026), for any author's vehicles. Each gun's section of
   the info card gains an Ammunition row (the calibre, such as 7.62x51mm NATO, with a link to read about it) and a Rate of fire row
   (up to so many a minute), where before both were hidden in the hover text. Every upgrade that adds a gun ends its description with

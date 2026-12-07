@@ -22,6 +22,9 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ### Changed
 
+- **The Osprey's description says its 5,600 kg is as built** (the owner's screenshots, 8 Dec 2026): each gun or kit fitted takes
+  its weight from that, which is why the info card and the cargo bar show less once one is on.
+
 - **Gun buttons say their calibre** (the owner's screenshots, 8 Dec 2026), as the CH-47's already did: the Osprey's read
   "Ramp gun, 7.62 mm", "Ramp gun, .50" and "Belly minigun, 7.62 mm", so the two ramp guns are told apart, and the C-27J's
   reads "Side gun, 30 mm". The Osprey's belly gun is called the belly minigun everywhere, its fitting included.

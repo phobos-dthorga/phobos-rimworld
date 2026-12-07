@@ -108,8 +108,8 @@
   <PhobosHold_RefuseEmpty>The hold of {VEHICLE} is empty.</PhobosHold_RefuseEmpty>
   <PhobosHold_MsgLoaded>{LOAD} drove aboard {VEHICLE}.</PhobosHold_MsgLoaded>
   <PhobosHold_MsgNoRoom>No room behind the ramp: {COUNT} vehicles stay in the hold of {VEHICLE}.</PhobosHold_MsgNoRoom>
-  <PhobosHold_InspectEmpty>Hold: empty (up to {KILOGRAMS} kg)</PhobosHold_InspectEmpty>
-  <PhobosHold_Inspect>Hold: {VEHICLES} ({KILOGRAMS} of {LIMIT} kg)</PhobosHold_Inspect>
+  <PhobosHold_InspectEmpty>Vehicle hold: empty (takes vehicles up to {KILOGRAMS} kg)</PhobosHold_InspectEmpty>
+  <PhobosHold_Inspect>Vehicle hold: {VEHICLES} ({KILOGRAMS} of {LIMIT} kg)</PhobosHold_Inspect>
 
   <!-- What another faction sends (Framework 0.448.0) -->
   <PhobosDispatch_HintMarker>Lay a drop zone marker if you want it on a particular spot.</PhobosDispatch_HintMarker>
