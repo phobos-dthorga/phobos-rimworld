@@ -94,6 +94,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.530.0] - 2026-12-07 - Draft
+
+### Added
+
+- **Papers come in five readable standards** (the owner, 7 Dec 2026: marks were lost on dark paper; docs/development/readable-colours.md):
+  hide, parchment, card, glossy and typing paper, each with its own ink, pen and postmark inks. The dark ones (hide, glossy) now sign
+  and stamp in light inks. Every ink is held by tests to the contrast figures D'thorga Companion holds its themes to: 4.5:1 for words,
+  3:1 for marks, 1.5:1 for lines.
+
+### Fixed
+
+- **A card's edge in its faction's colour always shows**: a colour from any mod, or a gilt edge, is darkened or lightened only as far as
+  it must be to stand out from the sheet. QSL cards, Identity cards and joint research papers keep their look otherwise. For modders:
+  ContrastRule and PaperRule, game-free, in Rules.
+
 ## [0.529.0] - 2026-12-07 - Draft
 
 ### Added

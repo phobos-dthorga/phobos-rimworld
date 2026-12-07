@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Interface;
 using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -183,7 +185,8 @@ public class RadioMailOpenings : RadioMailAsked, IMailDrawing
                 else if (carry == HfCarry.Morse) Widgets.DrawBoxSolid(new Rect(box.x, box.yMax - 5f, box.width, 5f), Faded(ink, strong));
                 if (look == current)
                 {
-                    GUI.color = new Color(0.72f, 0.12f, 0.10f);
+                    // Radio 0.316.0: red as far as the paper lets it show (it was lost on hide).
+                    GUI.color = PaperStock.ToColour(ContrastRule.Readable(new Rgb(0.72f, 0.12f, 0.10f), PaperStock.ToRgb(paper), ContrastRule.Marks));
                     Widgets.DrawBox(box, 2);
                     GUI.color = Color.white;
                 }

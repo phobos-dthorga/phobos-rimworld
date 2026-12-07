@@ -25,10 +25,7 @@ public static class MailPaper
     /// <summary>The longest name round a postmark, in letters: more would meet itself.</summary>
     const int MarkLetters = 17;
 
-    static readonly Color[] Inks = { new(0.10f, 0.12f, 0.26f), new(0.34f, 0.07f, 0.09f), new(0.07f, 0.07f, 0.08f) };
     static readonly Color Cream = new(0.95f, 0.93f, 0.87f);
-    /// <summary>What another home of the colony's writes on, and anybody whose people have no stock of their own: typing paper.</summary>
-    static readonly (Color Paper, Color Ink, Color Edge, int EdgeWidth) Typing = (new Color(0.914f, 0.875f, 0.776f), new Color(0.169f, 0.149f, 0.125f), new Color(0.70f, 0.64f, 0.52f), 1);
 
     static readonly Color Wax = new(0.55f, 0.07f, 0.08f);
     const float SealSize = 66f;
@@ -45,7 +42,11 @@ public static class MailPaper
     /// </summary>
     public static void Draw(Rect rect, PhobosMessage message, ref Vector2 scroll)
     {
-        (Color paper, Color ink, Color edge, int edgeWidth) = message.stamp is { isPlayer: false } people ? PaperStock.Of(people.techLevel, message.stampColour, gilt: false) : Typing;
+        // Radio 0.316.0 (Framework 0.530.0): one of the paper standards, each held to the contrast rule, with its own pen and postmark inks; another home of the
+        // colony's, and anybody whose people have no stock of their own, types on typing paper.
+        PaperStandard standard = Standard(message);
+        if (Seen.Wants("radio.mail-paper-standard", null, standard.Name)) Seen.Note("radio.mail-paper-standard", null, message.from + ": " + message.subject, standard.Name);
+        (Color paper, Color ink, Color edge, int edgeWidth) = (PaperStock.ToColour(standard.Paper), PaperStock.ToColour(standard.Ink), PaperStock.ToColour(standard.Edge), standard.EdgeWidth);
         Widgets.DrawBoxSolid(new Rect(rect.x + 3f, rect.y + 4f, rect.width, rect.height), new Color(0f, 0f, 0f, 0.35f));
         Widgets.DrawBoxSolid(rect, paper);
         GUI.color = edge;
@@ -73,13 +74,13 @@ public static class MailPaper
         Widgets.BeginGroup(head);
         try
         {
-            Heading(head.width, message, ink, paper);
+            Heading(head.width, message, ink, paper, standard);
         }
         finally
         {
             Widgets.EndGroup();
         }
-        Widgets.DrawBoxSolid(new Rect(rect.x + Pad, rect.y + headHigh - 4f, head.width - Pad * 2f, 1f), Faded(ink, 0.35f));
+        Widgets.DrawBoxSolid(new Rect(rect.x + Pad, rect.y + headHigh - 4f, head.width - Pad * 2f, 1f), Faded(ink, PaperRule.RuleShare));
 
         var below = new Rect(rect.x, rect.y + headHigh + 4f, rect.width, Mathf.Max(0f, rect.height - headHigh - 6f));
         float high = 4f + (picture == null ? 0f : pictureHigh + 14f) + (words.Length > 0 ? wordsHigh + 8f : 0f) + (drawnHigh > 0f ? drawnHigh + 10f : 0f) + signHigh;
@@ -107,8 +108,8 @@ public static class MailPaper
             }
             if (message.signed.Length > 0)
             {
-                PenSignature.Draw(new Rect(Pad + 4f, y, 150f, 26f), message.signed, Faded(Inks[0], 0.85f));
-                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faded(ink, 0.75f))) Widgets.Label(new Rect(Pad, y + 28f, 260f, 20f), message.signed);
+                PenSignature.Draw(new Rect(Pad + 4f, y, 150f, 26f), message.signed, PaperStock.ToColour(standard.Pen, PaperRule.PenShare));
+                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faded(ink, PaperRule.QuietShare))) Widgets.Label(new Rect(Pad, y + 28f, 260f, 20f), message.signed);
             }
             // Radio 0.197.0 (ML28): nobody on its way could read it.
             if (message.isSealed) Seal(new Rect(view.width - Pad - SealSize - 12f, y, SealSize, SealSize), message);
@@ -121,13 +122,17 @@ public static class MailPaper
 
     static Color Faded(Color colour, float share) => new(colour.r, colour.g, colour.b, share);
 
-    static void Heading(float wide, PhobosMessage message, Color ink, Color paper)
+    /// <summary>The paper standard a letter is written on.</summary>
+    static PaperStandard Standard(PhobosMessage message) =>
+        message.stamp is { isPlayer: false } people ? PaperStock.Standard(people.techLevel, message.stampColour, gilt: false) : PaperRule.Typing;
+
+    static void Heading(float wide, PhobosMessage message, Color ink, Color paper, PaperStandard standard)
     {
         var stamp = new Rect(wide - Pad - StampWide, 12f, StampWide, StampHigh);
         // How many of its places there is room for: where it was written is stamped on the stamp itself, where it came to beside it.
         float left = Mathf.Max(200f, stamp.x - MarkSize * 1.5f - 4f) - Pad;
         using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(Pad, 10f, left, 32f), message.from.Truncate(left));
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faded(ink, 0.8f)))
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faded(ink, PaperRule.QuietShare)))
         {
             Widgets.Label(new Rect(Pad, 40f, left, 20f), message.fromWhere.Truncate(left));
             Widgets.Label(new Rect(Pad, 57f, left, 20f), "PhobosRadioPost_To".Translate(message.homeName.Named("HOME"), DateAt(message.arrivedAt, message.home?.Tile ?? PlanetTile.Invalid).Named("DATE")).Resolve().Truncate(left));
@@ -137,8 +142,8 @@ public static class MailPaper
         Stamp(stamp, message, paper);
         if (message.marks.Count == 0) return;
         int seed = Gen.HashCombineInt(message.id, 40503);
-        Mark(new Vector2(stamp.x + 3f, stamp.center.y + 9f), message.marks[0], seed, withWaves: true);
-        if (message.marks.Count > 1) Mark(new Vector2(stamp.x - MarkSize * 0.94f, stamp.center.y - 1f), message.marks[^1], seed + 7, withWaves: false);
+        Mark(new Vector2(stamp.x + 3f, stamp.center.y + 9f), message.marks[0], seed, withWaves: true, standard);
+        if (message.marks.Count > 1) Mark(new Vector2(stamp.x - MarkSize * 0.94f, stamp.center.y - 1f), message.marks[^1], seed + 7, withWaves: false, standard);
     }
 
     // ---- The stamp ----
@@ -156,7 +161,9 @@ public static class MailPaper
             Rect face = rect.ContractedBy(6f);
             Color own = message.stampColour;
             Color.RGBToHSV(own, out float hue, out float strong, out float bright);
-            Widgets.DrawBoxSolid(face, Color.HSVToRGB(hue, strong * 0.85f, Mathf.Clamp(bright, 0.25f, 0.58f)));
+            // Radio 0.316.0: the face is its people's colour, from any mod; darkened or lightened only as far as the cream value on it needs to be read.
+            Rgb shade = PaperStock.ToRgb(Color.HSVToRGB(hue, strong * 0.85f, Mathf.Clamp(bright, 0.25f, 0.58f)));
+            Widgets.DrawBoxSolid(face, PaperStock.ToColour(ContrastRule.GroundFor(PaperStock.ToRgb(Cream), shade, ContrastRule.Words)));
             GUI.color = Faded(Cream, 0.7f);
             Widgets.DrawBox(face.ContractedBy(2f));
             if ((message.stamp?.FactionIcon ?? message.kind?.Icon) is { } sign)
@@ -207,11 +214,12 @@ public static class MailPaper
 
     // ---- Postmarks ----
 
-    static void Mark(Vector2 centre, MailPostmark mark, int seed, bool withWaves)
+    static void Mark(Vector2 centre, MailPostmark mark, int seed, bool withWaves, PaperStandard standard)
     {
         int roll = Gen.HashCombineInt(seed, 7907) & 0xffff;
         float tilt = roll % 41 - 20f;
-        Color ink = Faded(Inks[(seed & 0xff) % Inks.Length], 0.62f + roll % 23 / 100f);
+        // Radio 0.316.0: in the paper's own postmark inks, never fainter than PaperRule.FaintestMarkShare (they were dark on every paper, and lost on a dark one).
+        Color ink = PaperStock.ToColour(standard.Marks[(seed & 0xff) % standard.Marks.Count], PaperRule.FaintestMarkShare + roll % 23 / 100f);
         var box = new Rect(centre.x - MarkSize / 2f, centre.y - MarkSize / 2f, MarkSize, MarkSize);
         Turned(centre, tilt, () =>
         {

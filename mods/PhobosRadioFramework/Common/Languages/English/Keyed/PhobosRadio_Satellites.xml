@@ -136,7 +136,9 @@
   <PhobosSatPlan_FindWindows>Find launch windows</PhobosSatPlan_FindWindows>
   <PhobosSatPlan_BestHeading>Choose the best heading</PhobosSatPlan_BestHeading>
   <PhobosSatPlan_WindowsStale>The trial has changed since these windows were found: find them again.</PhobosSatPlan_WindowsStale>
-  <PhobosSatPlan_WindowLine>In {HOURS} h (about {HOUR}:00 there): {COVERED} h a day covered, longest gap {GAP} h</PhobosSatPlan_WindowLine>
+  <PhobosSatPlan_WindowLine>In {HOURS} h (about {HOUR}:00 there): {COVERED} h a day covered, longest gap {GAP} h; this one alone {OWN} h</PhobosSatPlan_WindowLine>
+  <PhobosSatPlan_AlreadyNeverSets>{PLACE} is covered all day already: {SATELLITES} never sets there, so a launch adds no hours. The windows are ranked by the hours this satellite would cover by itself.</PhobosSatPlan_AlreadyNeverSets>
+  <PhobosSatPlan_AlreadyAllDay>{PLACE} is covered all day already by the satellites up now, so a launch adds no hours. The windows are ranked by the hours this satellite would cover by itself.</PhobosSatPlan_AlreadyAllDay>
   <PhobosSatPlan_UseWindow>Try it</PhobosSatPlan_UseWindow>
   <PhobosSatPlan_PlanWindow>Plan it</PhobosSatPlan_PlanWindow>
   <PhobosSatPlan_Planned>A launch of a {KIND} is planned. See it under Planned launches.</PhobosSatPlan_Planned>

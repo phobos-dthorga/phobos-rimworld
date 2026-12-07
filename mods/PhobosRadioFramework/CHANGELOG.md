@@ -62,6 +62,22 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.316.0] - 2026-12-07 - Draft
+
+### Fixed
+
+- **A letter's signature and postmarks show on dark paper** (the owner, 7 Dec 2026; docs/development/readable-colours.md): they were
+  always drawn in dark inks, and all but vanished on the tribes' hide and on the glossy stock of spacer and Fallen Empire towns. Each
+  of the five papers now signs and stamps in inks of its own that read on it. A stamp's face in its people's colour is darkened or
+  lightened only as far as its value needs to be read, and the red mark on a band-hours letter shows on hide.
+
+### Changed
+
+- **The satellite planner says when a place is covered all day already** (the owner, 7 Dec 2026, over Amber Anchorage, which a
+  geostationary satellite covers all day): it names the satellite that never sets there, each launch window also gives the hours the
+  new satellite would cover by itself, and when every window covers the same, they are ranked by those hours. Choose the best
+  heading picks by them too.
+
 ## [0.315.0] - 2026-12-07 - Draft
 
 ### Added

@@ -267,6 +267,13 @@
     "2068": {"parts": {
       "The circular arrives naming the towns it covers": [{"key": "radio.market-circular"}]
     }},
+    "2090": {"parts": {
+      "light on the dark papers": [{"key": "radio.mail-paper-standard", "variant": "Hide"}, {"key": "radio.mail-paper-standard", "variant": "Glossy"}],
+      "dark on the light ones": [{"key": "radio.mail-paper-standard", "variant": "Typing"}]
+    }},
+    "2091": {"parts": {
+      "names the satellite that never sets there": [{"key": "radio.satellite-windows", "variant": "already"}]
+    }},
     "2067": {"parts": {
       "Each day a radar's day arrives in the Machines folder": [{"key": "radio.machine-mail", "variant": "radar"}],
       "After 7 days a jammer's week arrives there too": [{"key": "radio.machine-mail", "variant": "jammer"}]

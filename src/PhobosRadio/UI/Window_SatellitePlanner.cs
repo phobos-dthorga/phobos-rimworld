@@ -48,6 +48,8 @@ public class Window_SatellitePlanner : KitPanel
     string windowPlaceLabel = "";
     List<LaunchWindows.Window> windows = new();
     int windowsFor = -1;
+    /// <summary>What already covered the place when the windows were found (Radio 0.316.0).</summary>
+    LaunchWindows.Before windowsBefore;
 
     /// <summary>The satellite being tried (SPL8), while the planner is open; null until one is started.</summary>
     public TrialSatellite? Trial { get; private set; }
@@ -469,13 +471,17 @@ public class Window_SatellitePlanner : KitPanel
             if (Widgets.ButtonText(new Rect(rect.x + 266f, y, 180f, 28f), "PhobosSatPlan_FindWindows".Translate()))
             {
                 windows = LaunchWindows.For(trial, windowPlace, data);
+                windowsBefore = LaunchWindows.Already(windowPlace, data);
                 windowsFor = trial.Version;
                 if (Seen.Wants("radio.satellite-windows")) Seen.Note("radio.satellite-windows", null, windows.Count + " windows for " + windowPlaceLabel);
+                if (windowsBefore.AllDay && Seen.Wants("radio.satellite-windows", null, "already"))
+                    Seen.Note("radio.satellite-windows", null, windowPlaceLabel + " covered all day by " + string.Join(", ", windowsBefore.NeverSet), "already");
             }
             if (!trial.Geostationary && Widgets.ButtonText(new Rect(rect.x + 452f, y, 180f, 28f), "PhobosSatPlan_BestHeading".Translate()))
             {
                 LaunchWindows.BestHeading(trial, windowPlace, data);
                 windows = LaunchWindows.For(trial, windowPlace, data);
+                windowsBefore = LaunchWindows.Already(windowPlace, data);
                 windowsFor = trial.Version;
                 if (Seen.Wants("radio.satellite-windows", null, "heading")) Seen.Note("radio.satellite-windows", null, "best heading " + trial.HeadingDegrees.ToString("0"), "heading");
             }
@@ -490,10 +496,19 @@ public class Window_SatellitePlanner : KitPanel
         {
             long now = Find.TickManager.TicksAbs;
             Vector2 longLat = Find.WorldGrid.LongLatOf(windowPlace.Valid ? windowPlace : trial.SiloTile);
+            // Radio 0.316.0: covered all day already, every window reads alike; say why, and that they are ranked by the trial's own hours.
+            if (windows.Count > 0 && windowsBefore.AllDay)
+            {
+                string why = windowsBefore.NeverSet.Count > 0
+                    ? "PhobosSatPlan_AlreadyNeverSets".Translate(windowPlaceLabel.Named("PLACE"), string.Join(", ", windowsBefore.NeverSet).Named("SATELLITES")).Resolve()
+                    : "PhobosSatPlan_AlreadyAllDay".Translate(windowPlaceLabel.Named("PLACE")).Resolve();
+                y += KitText.Quiet(new Rect(rect.x, y, rect.width, 60f), why) + 4f;
+            }
             foreach (LaunchWindows.Window window in windows)
             {
                 string when = "PhobosSatPlan_WindowLine".Translate(((window.Tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS"),
-                    GenDate.HourOfDay(window.Tick, longLat.x).Named("HOUR"), window.CoveredHours.ToString("0.#").Named("COVERED"), window.GapHours.ToString("0.#").Named("GAP")).Resolve();
+                    GenDate.HourOfDay(window.Tick, longLat.x).Named("HOUR"), window.CoveredHours.ToString("0.#").Named("COVERED"), window.GapHours.ToString("0.#").Named("GAP"),
+                    window.OwnHours.ToString("0.#").Named("OWN")).Resolve();
                 Widgets.Label(new Rect(rect.x, y + 3f, rect.width - 200f, 24f), when);
                 if (Widgets.ButtonText(new Rect(rect.xMax - 196f, y, 90f, 26f), "PhobosSatPlan_UseWindow".Translate())) trial.SetLaunch(window.Tick);
                 if (Widgets.ButtonText(new Rect(rect.xMax - 100f, y, 96f, 26f), "PhobosSatPlan_PlanWindow".Translate()))

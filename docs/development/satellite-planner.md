@@ -3,7 +3,9 @@
 **Status (6 Dec 2026):** **SPL1 to SPL4 are built** (Radio 0.235.0, test row 1955, the owner's go of 6 Dec 2026 for the whole round);
 **SPL5, SPL7 and SPL10 are built** (Radio 0.238.0 and Framework 0.484.0, slice 15, test row 1959; a `perf.py` recording with the planner
 open over a fleet is owed, before and after); **SPL6 and SPL8 are built** (Radio 0.239.0, slice 16, test row 1960; SPL6's towns, aircraft and telescopes in Radio 0.256.0, row 2003, on the owner's card "Now"); **SPL9 and SPL11 to SPL13 are built**
-(Radio 0.240.0, slice 17, test row 1961). Every row is built; what each left out is in its row. Each later slice comes in the round's order. The planner's map
+(Radio 0.240.0, slice 17, test row 1961). **A place already covered all day says so** (Radio 0.316.0, test row 2091: the owner saw every window
+read "24 h, gap 0" over Amber Anchorage, which the geostationary DO-2 covered all day; the windows now show the trial's own hours too, and are
+ranked by them when the cover ties). Every row is built; what each left out is in its row. Each later slice comes in the round's order. The planner's map
 leans on the world map kit in [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
 
 The owner, 6 Dec 2026 [O]: **"I would like to make a planner of some kind for the satellite viewer so that the player can have an easier

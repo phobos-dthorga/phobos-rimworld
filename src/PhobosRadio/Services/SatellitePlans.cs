@@ -120,12 +120,36 @@ public sealed class TrialSatellite
 /// </summary>
 public static class LaunchWindows
 {
-    /// <summary>One window: when, and the hours a day the place would then be covered, with its longest gap.</summary>
-    public readonly record struct Window(long Tick, float CoveredHours, float GapHours);
+    /// <summary>
+    /// One window: when, the hours a day the place would then be covered with its longest gap, and the hours the trial satellite alone would
+    /// cover there (Radio 0.316.0: with the place already covered all day, every window read "24 h, gap 0", and only these tell them apart).
+    /// </summary>
+    public readonly record struct Window(long Tick, float CoveredHours, float GapHours, float OwnHours);
+
+    /// <summary>
+    /// What already covers a place, before any launch (Radio 0.316.0; the owner, 7 Dec 2026, saw every window read "24 h, gap 0" over Amber
+    /// Anchorage, which a geostationary satellite covered all day): the hours a day the satellites up now cover it, carrying the same
+    /// (talk or data), and those of them that never set there.
+    /// </summary>
+    public readonly record struct Before(float CoveredHours, IReadOnlyList<string> NeverSet)
+    {
+        /// <summary>Whether it is covered all day already, so a launch can add no hours there.</summary>
+        public bool AllDay => CoveredHours >= 24f - 0.05f;
+    }
+
+    /// <summary>What already covers a place for talk or data, before any launch.</summary>
+    public static Before Already(PlanetTile place, bool data)
+    {
+        var never = new List<string>();
+        foreach (WorldObject_PhobosSatellite satellite in Carrying(data))
+            if (SatelliteSky.Track(satellite, place) is { Always: true }) never.Add(satellite.Label);
+        return new Before((float)Phobos.Framework.Rules.SpanRule.Covered(OthersOver(place, data)) * 24f, never);
+    }
 
     /// <summary>
     /// The best times over the next day to launch the trial satellite for a place, best first, at least an hour apart: by the hours covered
-    /// together with the satellites already up that carry the same (talk or data), then the shorter longest gap.
+    /// together with the satellites already up that carry the same (talk or data), then the shorter longest gap, then the more hours the
+    /// trial covers by itself.
     /// </summary>
     public static List<Window> For(TrialSatellite trial, PlanetTile place, bool data, int most = 3)
     {
@@ -139,10 +163,11 @@ public static class LaunchWindows
         for (int at = 0; at < day; at += step)
         {
             // Launched "at" ticks from now and up for a long while: its passes over the day from now, as they will stand each day.
-            (float covered, float gap) = With(others, track, day - at);
-            all.Add(new Window(now + at, covered * 24f, gap * 24f));
+            (float covered, float gap, float own) = With(others, track, day - at);
+            all.Add(new Window(now + at, covered * 24f, gap * 24f, own * 24f));
         }
-        foreach (Window window in all.OrderByDescending(static w => System.Math.Round(w.CoveredHours, 1)).ThenBy(static w => w.GapHours).ThenBy(static w => w.Tick))
+        foreach (Window window in all.OrderByDescending(static w => System.Math.Round(w.CoveredHours, 1)).ThenBy(static w => w.GapHours)
+            .ThenByDescending(static w => System.Math.Round(w.OwnHours, 1)).ThenBy(static w => w.Tick))
         {
             if (windows.Any(w => System.Math.Abs(w.Tick - window.Tick) < GenDate.TicksPerHour)) continue;
             windows.Add(window);
@@ -154,37 +179,45 @@ public static class LaunchWindows
     /// <summary>The heading, in steps of the trial's, that covers the place most, with its best window; the trial is left at that heading.</summary>
     public static float BestHeading(TrialSatellite trial, PlanetTile place, bool data)
     {
-        float best = trial.HeadingDegrees, bestHours = -1f, bestGap = float.MaxValue;
+        float best = trial.HeadingDegrees, bestHours = -1f, bestGap = float.MaxValue, bestOwn = -1f;
         for (float heading = 0f; heading < 360f; heading += TrialSatellite.HeadingStep)
         {
             trial.SetHeading(heading);
             if (For(trial, place, data, 1) is not { Count: > 0 } found) continue;
             Window window = found[0];
-            if (window.CoveredHours > bestHours + 0.05f || (System.Math.Abs(window.CoveredHours - bestHours) <= 0.05f && window.GapHours < bestGap))
-                (best, bestHours, bestGap) = (heading, window.CoveredHours, window.GapHours);
+            // Radio 0.316.0: where every heading leaves the place covered alike (covered all day already), the one the trial covers most by itself wins.
+            bool same = System.Math.Abs(window.CoveredHours - bestHours) <= 0.05f;
+            if (window.CoveredHours > bestHours + 0.05f || same && window.GapHours < bestGap - 0.05f
+                || same && System.Math.Abs(window.GapHours - bestGap) <= 0.05f && window.OwnHours > bestOwn + 0.05f)
+                (best, bestHours, bestGap, bestOwn) = (heading, window.CoveredHours, window.GapHours, window.OwnHours);
         }
         trial.SetHeading(best);
         return best;
     }
 
+    static IEnumerable<WorldObject_PhobosSatellite> Carrying(bool data) =>
+        Satellites.InOrbit().Where(s => !s.Dead && (data ? s.Payload.CarriesData : s.Payload.relaysCalls));
+
     static List<(double, double)> OthersOver(PlanetTile place, bool data)
     {
         var spans = new List<(double, double)>();
         double day = GenDate.TicksPerDay;
-        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
+        foreach (WorldObject_PhobosSatellite satellite in Carrying(data))
         {
-            if (satellite.Dead || (data ? !satellite.Payload.CarriesData : !satellite.Payload.relaysCalls)) continue;
             if (SatelliteSky.Track(satellite, place) is not { } track) continue;
             AddPasses(spans, track, SatelliteSky.Clock(satellite), day);
         }
         return spans;
     }
 
-    static (float Covered, float Gap) With(List<(double, double)> others, SkyTrack track, double clockNow)
+    static (float Covered, float Gap, float Own) With(List<(double, double)> others, SkyTrack track, double clockNow)
     {
+        var own = new List<(double, double)>();
+        AddPasses(own, track, clockNow, GenDate.TicksPerDay);
         var spans = new List<(double, double)>(others);
-        AddPasses(spans, track, clockNow, GenDate.TicksPerDay);
-        return ((float)Phobos.Framework.Rules.SpanRule.Covered(spans), (float)Phobos.Framework.Rules.SpanRule.LongestGap(spans));
+        spans.AddRange(own);
+        return ((float)Phobos.Framework.Rules.SpanRule.Covered(spans), (float)Phobos.Framework.Rules.SpanRule.LongestGap(spans),
+            (float)Phobos.Framework.Rules.SpanRule.Covered(own));
     }
 
     /// <summary>A track's passes over the day from its clock now, as shares of the day.</summary>

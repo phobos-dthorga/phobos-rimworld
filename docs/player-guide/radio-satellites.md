@@ -37,6 +37,9 @@
   the cover strips, with what it would add to each place. **Nothing is launched**; it is gone when the planner closes.
   - **Launch windows for a place**: the times of day when a launch fills the most of that place's gaps between your other satellites.
     Its track over the ground is the same whenever it goes; only the time of its passes moves. **Choose the best heading** tries them all.
+    Each window also says how many hours **this one alone** would cover there.
+  - **A place already covered all day says so**, naming any satellite that never sets there (a geostationary one in reach covers a place
+    all day by itself). A launch adds no hours there, so the windows are ranked by the new satellite's own hours instead.
   - A **geostationary** satellite has a slot instead of a heading: up to 60 degrees east or west of its silo.
   - **Plan it** keeps the launch under **Planned launches**: a letter comes before the window, and with **Launch at the window** on,
     **the silo launches by itself** if it is loaded with that kind. Otherwise the plan waits a day.
