@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.534.1] - 2026-12-08 - Draft
+
+### Fixed
+
+- **Tapes and tape wallets keep their book parts when a save loads**: their Defs left out the list of what reading them does (they
+  have none), and the game's code for readable things fails on a missing list. It then dropped that part from every tape, with one
+  error each in the log (44 in the owner's save). With an empty list they load whole and quietly. A gate test now holds every book
+  of ours to it.
+
 ## [0.534.0] - 2026-12-08 - Draft
 
 ### Added

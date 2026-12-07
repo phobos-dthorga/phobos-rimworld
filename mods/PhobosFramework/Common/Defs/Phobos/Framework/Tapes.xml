@@ -36,6 +36,8 @@
     <comps Inherit="False">
       <li Class="CompProperties_Forbiddable" />
       <li Class="CompProperties_Book">
+        <!-- Nobody reads a tape, but the list must be there: the game's readable comp fails on a missing one, and drops the comp. -->
+        <doers />
         <pickWeight>0</pickWeight>
         <nameMaker>Namer_TextBook</nameMaker>
         <descriptionMaker>Description_SkillBook</descriptionMaker>
@@ -78,6 +80,8 @@
     <comps Inherit="False">
       <li Class="CompProperties_Forbiddable" />
       <li Class="CompProperties_Book">
+        <!-- Nobody reads a tape, but the list must be there: the game's readable comp fails on a missing one, and drops the comp. -->
+        <doers />
         <pickWeight>0</pickWeight>
         <nameMaker>Namer_TextBook</nameMaker>
         <descriptionMaker>Description_SkillBook</descriptionMaker>
