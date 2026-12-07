@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    News of a life (Radio 0.301.0; docs/development/radio-mail-answers.md, MA47): a birth, a wedding or a death at one of the colony's homes, told by letter to those dear to them
+    at the others. Written by Phobos.Radio.Services.LifeNews. Labels, words and moods are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_LifeNews</defName>
+    <label>news of a life</label>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_LifeNewsRead</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>a birth, by letter</label>
+        <description>They wrote to tell us themselves. A new little one, and we were the first they told.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>a wedding, by letter</label>
+        <description>They are married. I wish I had been there, but they wrote to tell me, and that means something.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>grieved with company</label>
+        <description>The letter came and we read it together. It does not make it smaller, but nobody had to hear it alone.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

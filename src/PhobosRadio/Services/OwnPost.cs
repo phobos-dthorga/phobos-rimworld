@@ -38,6 +38,8 @@ public static class OwnPost
         // Radio 0.225.0: from one of two people who write to each other: what becomes of it is their own kind's to say.
         if (RadioCarrier.Delivered(message, home)) return;
         if (message.kind == RoadDefOf.PhobosRadio_LetterHome) RoadLetters.Read(message, home);
+        // Radio 0.301.0 (MA47): news of a life, read by those it was written for.
+        if (message.kind == LifeNewsDefOf.PhobosRadio_LifeNews) LifeNews.Read(message, home);
         // Radio 0.196.0: what the world has written, with what it brings.
         WorldPost.Came(message, home);
         if (!PhobosMail.Deliver(message)) WorldPost.Unread(message);

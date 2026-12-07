@@ -239,6 +239,8 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 
 **They write home themselves** after a day or more away, to a partner, family, a friend or everybody: +6, +4 or +2 for four days. Somebody **lent to another faction** writes too.
 
+**News of a life goes to those dear to them.** When one of yours has a baby, marries or dies at a home with a station, whoever there knew them best writes to your other homes with a station, to the partner, family and friends they have there; nothing to press. A birth: +5 mood for 6 days to each who reads it. A wedding: +4. A death: the game's own grief is unchanged, but **two or more who read it together grieve with company**, +3 for 6 days; one alone gets nothing more. Births need Biotech.
+
 ## How fast data runs
 
 **The link window's "Data, sending" and "Data, receiving" say how fast files would move, each way.** A clearer signal is faster.

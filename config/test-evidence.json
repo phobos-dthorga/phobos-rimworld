@@ -264,6 +264,11 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2054": {"parts": {
+      "A letter comes to the other home": [{"key": "radio.life-news"}],
+      "Its note says who read it": [{"key": "radio.life-news-read"}],
+      "two or more who read it together grieve with company": [{"key": "radio.life-news-read", "variant": "Death", "expect": {"readers": ">= 2"}}]
+    }},
     "2053": {"parts": {
       "Once sent, the letter shows the readings going": [{"key": "radio.soil-post", "variant": "sent"}],
       "the town often has a good harvest": [{"key": "radio.soil-post", "variant": "harvest"}],

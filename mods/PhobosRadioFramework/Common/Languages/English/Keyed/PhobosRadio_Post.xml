@@ -306,4 +306,16 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioSoil_SentResult>{WHO}'s soil readings, for {TOWN}</PhobosRadioSoil_SentResult>
   <PhobosRadioSoil_NotFamiliar>{TOWN} does not know us well enough yet to share what its growers do: write to them a little more.</PhobosRadioSoil_NotFamiliar>
   <PhobosRadioSoil_AdviceAlready>Our fields here are already following a town's advice this season.</PhobosRadioSoil_AdviceAlready>
+
+  <!-- Radio 0.301.0: news of a life (docs/development/radio-mail-answers.md, MA47). -->
+  <PhobosRadioLife_BirthSubject>A child for {NAME}</PhobosRadioLife_BirthSubject>
+  <PhobosRadioLife_Birth>{NAME} has had a baby at {HOME}: {OTHER}. Mother and child are both well. We wanted you to hear it from us, not from a report.</PhobosRadioLife_Birth>
+  <PhobosRadioLife_WeddingSubject>{NAME} and {OTHER} are married</PhobosRadioLife_WeddingSubject>
+  <PhobosRadioLife_Wedding>{NAME} and {OTHER} were married at {HOME}. We wished you could have been there, and we drank to everyone who could not be.</PhobosRadioLife_Wedding>
+  <PhobosRadioLife_DeathSubject>Sad news about {NAME}</PhobosRadioLife_DeathSubject>
+  <PhobosRadioLife_Death>We have sad news from {HOME}. {NAME} has died. We did not want you to hear it from a report. Look after each other.</PhobosRadioLife_Death>
+  <PhobosRadioLife_Read>Read together by {COUNT} at {HOME} who were close to them.</PhobosRadioLife_Read>
+  <PhobosRadioLife_ReadAlone>Read by {READER} at {HOME}, alone with it.</PhobosRadioLife_ReadAlone>
+  <PhobosRadioLife_NobodyHere>None of those it was written for are at {HOME} now.</PhobosRadioLife_NobodyHere>
+  <PhobosRadioLife_ResultWho>{COUNT} at {HOME}</PhobosRadioLife_ResultWho>
 </LanguageData>
