@@ -3,11 +3,163 @@
   "crest": "docs/reference/images/dthorga-crest.png",
   "folder": "images",
   "cards": [
-    {"name": "header", "layout": "header", "source": "assets/phobos-previews/generated/workshop-framework-header/workshop-framework-header-2.png",
-     "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 2), with the house crest (the owner's pick of 29 Nov 2026).", "title": "Framework", "line": "Vehicle systems, room gases and standby power"},
-    {"name": "gases", "layout": "section", "source": "assets/phobos-previews/generated/workshop-framework-gases/workshop-framework-gases-1.png",
-     "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 1).", "headline": "Smoke and carbon monoxide", "line": "Fires fill rooms; only sealed helmets keep it out"},
-    {"name": "power", "layout": "section", "source": "assets/phobos-previews/generated/workshop-framework-power/workshop-framework-power-2.png",
-     "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 2).", "headline": "Standby power", "line": "Idle benches draw a tenth; empty rooms go dark"}
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/workshop-framework-header/workshop-framework-header-2.png",
+      "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 2), with the house crest (the owner's pick of 29 Nov 2026).",
+      "title": "Framework",
+      "line": "Vehicle systems, room gases and standby power"
+    },
+    {
+      "name": "gases",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/workshop-framework-gases/workshop-framework-gases-1.png",
+      "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 1).",
+      "headline": "Smoke and carbon monoxide",
+      "line": "Fires fill rooms; only sealed helmets keep it out"
+    },
+    {
+      "name": "power",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/workshop-framework-power/workshop-framework-power-2.png",
+      "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 2).",
+      "headline": "Standby power",
+      "line": "Idle benches draw a tenth; empty rooms go dark"
+    },
+    {
+      "name": "vehicle-systems",
+      "layout": "grid",
+      "headline": "Vehicles with working systems",
+      "tiles": [
+        {
+          "label": "Batteries",
+          "line": "Start engines and power equipment",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Dash/Battery.png"
+        },
+        {
+          "label": "Oil and cooling",
+          "line": "Keep engines serviced",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Dash/OilLevel.png"
+        },
+        {
+          "label": "Tyres",
+          "line": "Wear and damage affect the trip",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Dash/Tyre.png"
+        },
+        {
+          "label": "Vehicle fittings",
+          "line": "Choose parts for the job",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings.png"
+        },
+        {
+          "label": "Fuel pumps",
+          "line": "Refuel vehicles at a station",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Stations/FuelPump.png"
+        },
+        {
+          "label": "Repairs",
+          "line": "Maintain vehicles on the road",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/CaravanRepair.png"
+        }
+      ]
+    },
+    {
+      "name": "camp-and-stations",
+      "layout": "grid",
+      "headline": "Make camp",
+      "tiles": [
+        {
+          "label": "Camp beds",
+          "line": "Sleep beside a vehicle",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Camp/CamperBed_south.png"
+        },
+        {
+          "label": "Camp lights",
+          "line": "Light a parked camp",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Camp/CampLantern.png"
+        },
+        {
+          "label": "Camp kitchen",
+          "line": "Prepare food on the road",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Camp/KitchenBox_south.png"
+        },
+        {
+          "label": "House battery",
+          "line": "Power camp gear while parked",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Things/HouseBattery.png"
+        },
+        {
+          "label": "Fridge",
+          "line": "Keep food cool in the vehicle",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/CampFridge.png"
+        },
+        {
+          "label": "Power outlet",
+          "line": "Run equipment from a vehicle",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/CampOutlet.png"
+        }
+      ]
+    },
+    {
+      "name": "air-drops",
+      "layout": "grid",
+      "headline": "Drops and rescue",
+      "tiles": [
+        {
+          "label": "People",
+          "line": "Drop people by parachute",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Airdrop/PersonnelParachute.png"
+        },
+        {
+          "label": "Cargo",
+          "line": "Drop goods in bundles",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Airdrop/CargoParachute.png"
+        },
+        {
+          "label": "Vehicles",
+          "line": "Put a vehicle on a platform",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Airdrop/HeavyDropRig.png"
+        },
+        {
+          "label": "Guided cargo",
+          "line": "Steer a load to its target",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Airdrop/GuidedCargoParachute.png"
+        },
+        {
+          "label": "Repack",
+          "line": "Bring spent parachutes home",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Airdrop/SpentParachute.png"
+        },
+        {
+          "label": "Drop zones",
+          "line": "Mark where loads should land",
+          "icon": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Airdrop/DropZoneMarker.png"
+        }
+      ]
+    },
+    {
+      "name": "framework-facts",
+      "layout": "facts",
+      "headline": "Framework at a glance",
+      "facts": [
+        {
+          "figure": "3",
+          "label": "parachute load kinds"
+        },
+        {
+          "figure": "2",
+          "label": "house battery types"
+        },
+        {
+          "figure": "3",
+          "label": "vehicle information tabs"
+        },
+        {
+          "figure": "3",
+          "label": "supply drop categories"
+        }
+      ]
+    }
   ]
 }

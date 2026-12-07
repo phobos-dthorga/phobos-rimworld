@@ -1,0 +1,83 @@
+{
+  "doc": "Fleet cards; vehicle icons await layered and tinted rendering.",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "working-fleet",
+      "layout": "grid",
+      "headline": "Working trucks",
+      "tiles": [
+        {
+          "label": "Datum",
+          "line": "Find ore with a survey truck"
+        },
+        {
+          "label": "Kelly",
+          "line": "Drill a discovered deposit"
+        },
+        {
+          "label": "Talus",
+          "line": "Load and tip bulk goods"
+        },
+        {
+          "label": "Ullage",
+          "line": "Carry and pump fluids"
+        },
+        {
+          "label": "Busbar",
+          "line": "Take power to a work site"
+        }
+      ]
+    },
+    {
+      "name": "trailers-and-aircraft",
+      "layout": "grid",
+      "headline": "Trailers and aircraft",
+      "tiles": [
+        {
+          "label": "Flatbed",
+          "line": "Tow cargo behind a vehicle"
+        },
+        {
+          "label": "Bowsers",
+          "line": "Carry water, fuel or paste"
+        },
+        {
+          "label": "Field kitchen",
+          "line": "Cook at a camp"
+        },
+        {
+          "label": "V-22 Osprey",
+          "line": "Lift off and fly far"
+        },
+        {
+          "label": "C-27J Spartan",
+          "line": "Carry people or a small vehicle"
+        }
+      ]
+    },
+    {
+      "name": "vehicles-facts",
+      "layout": "facts",
+      "headline": "The fleet at a glance",
+      "facts": [
+        {
+          "figure": "5",
+          "label": "service trucks"
+        },
+        {
+          "figure": "3",
+          "label": "bowser variants"
+        },
+        {
+          "figure": "2",
+          "label": "transport aircraft"
+        },
+        {
+          "figure": "1",
+          "label": "flatbed trailer"
+        }
+      ]
+    }
+  ]
+}

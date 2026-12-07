@@ -1,0 +1,102 @@
+{
+  "doc": "Workshop cards from the mod’s own shipped textures.",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "care-and-equipment",
+      "layout": "grid",
+      "headline": "Care and equipment",
+      "tiles": [
+        {
+          "label": "Burn care",
+          "line": "Treat serious burns in a unit",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/BurnUnitBed_south.png"
+        },
+        {
+          "label": "Oxygen",
+          "line": "Support breathing at the bedside",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/BedsideOxygenStand.png"
+        },
+        {
+          "label": "Ventilator",
+          "line": "Support breathing through a tube",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/Ventilator.png"
+        },
+        {
+          "label": "Field kits",
+          "line": "Bring equipment to the patient",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/FluidsKit.png"
+        },
+        {
+          "label": "Safety shower",
+          "line": "Wash away corrosive acid",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/SafetyShower.png"
+        },
+        {
+          "label": "Gas alarm",
+          "line": "Warn of dangerous room gas",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/GasAlarm.png"
+        }
+      ]
+    },
+    {
+      "name": "triage-and-treatment",
+      "layout": "grid",
+      "headline": "Triage and treatment",
+      "tiles": [
+        {
+          "label": "Triage",
+          "line": "The worst cases come first",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Triage/UI/TriageTag.png"
+        },
+        {
+          "label": "Doctors dose",
+          "line": "Give medicines as needed",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/Antiemetic.png"
+        },
+        {
+          "label": "Vaccines",
+          "line": "Prepare against disease",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/VaccineViral.png"
+        },
+        {
+          "label": "Radiation care",
+          "line": "Treat sickness and fallout",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/PrussianBlue.png"
+        },
+        {
+          "label": "Toxic areas",
+          "line": "Mark where people need gear",
+          "icon": "mods/PhobosMedical/Common/Textures/Phobos/Medical/Protection/ToxicAreaExpand.png"
+        },
+        {
+          "label": "Save bridge",
+          "line": "Add body-part mods to a colony"
+        }
+      ]
+    },
+    {
+      "name": "medical-facts",
+      "layout": "facts",
+      "headline": "Medical at a glance",
+      "facts": [
+        {
+          "figure": "4",
+          "label": "vaccine kinds"
+        },
+        {
+          "figure": "3",
+          "label": "radiation medicines"
+        },
+        {
+          "figure": "2",
+          "label": "protective area types"
+        },
+        {
+          "figure": "5",
+          "label": "older mods replaced"
+        }
+      ]
+    }
+  ]
+}

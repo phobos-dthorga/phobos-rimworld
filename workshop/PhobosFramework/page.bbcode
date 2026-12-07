@@ -6,9 +6,9 @@
 
 [h2]Read this first (gotchas)[/h2]
 [list]
-[*][b]Seen working in game:[/b] the owner has passed the gas layer, supplied oxygen, standby power, the settings pages and about forty vehicle features, among them lights, fittings and tunes, glass, towing, trips to the dyno bay, the service yard, sling loads and aircraft fuel.
+[*][b]Seen working in game:[/b] gases, supplied oxygen, standby power and vehicle features. The player guide lists the owner's results.
 [*][b]Needs Harmony[/b], which nearly every mod list already has. [b]RimWorld 1.7 only.[/b]
-[*][b]Load it before any D'thorga mod that needs it[/b], and after The Dead Man's Switch - Expedition, Rimefeller and Vanilla Expanded Framework where you have them. The mod asks for that order itself, so RimSort sorts it for you. Loaded before one of them, its tie-in with that mod is refused with a red error.
+[*][b]Load it before any D'thorga mod that needs it[/b], and after The Dead Man's Switch - Expedition, Rimefeller and Vanilla Expanded Framework where you have them. Its load order handles this; a tie-in loaded too early is refused.
 [*][b]The vehicle systems change every Vehicle Framework vehicle you have, from any mod.[/b] To narrow that, set Which vehicles in the D'thorga Vehicle Systems settings [b]before you load a colony[/b]: it needs a restart. Switching vehicles off later is safe.
 [*][b]Settings to decide before a colony:[/b] Which vehicles and Parts for building (both need a restart); Drivetrain shown, speeds unchanged, which keeps every vehicle at its author's speed; the rule for an aircraft too heavy or too hot to lift off; and, for steam locomotives, Boiler explosions and Realistic feed water.
 [*][b]Idle buildings use less power, and lights in empty rooms go dark[/b] (setting Idle buildings use less power, on by default). It stands down by itself while LightsOut or Turn It On and Off - RePowered is active.
@@ -38,9 +38,51 @@ The shared library the D'thorga mods build on. On its own it changes little you 
 [/list]
 
 [h3]With Vehicle Framework[/h3]
-Every vehicle gets systems that fit what it is, by what it runs on and whether it drives, floats or flies: a battery and alternator, an engine that runs hot, coolant and oil, tyres or tracks, brakes and a gearbox, wear that a mechanic services, and parts that can fail. Dashboard, Health and Systems tabs show it all, with as many figures as you choose to see. A workshop (parts bench, inspection pit, dyno bay, depot bay), jump-starting, towing, a recovery winch, headlights, fires and extinguishers, and aircraft lift limits come with it. Every figure is in XML that other mods can change.
+Vehicle systems, camping and air drops need Vehicle Framework.
 
-The full guide is the player guide's five vehicle chapters, starting with [url=https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/vehicle-systems.md]Vehicle systems[/url].
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/vehicle-systems.png[/img]
+[h3]Vehicles with working systems[/h3]
+[list]
+[*][b]Batteries:[/b] Start engines and power equipment.
+[*][b]Oil and cooling:[/b] Keep engines serviced.
+[*][b]Tyres:[/b] Wear and damage affect the trip.
+[*][b]Vehicle fittings:[/b] Choose parts for the job.
+[*][b]Fuel pumps:[/b] Refuel vehicles at a station.
+[*][b]Repairs:[/b] Maintain vehicles on the road.
+[/list]
+
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/camp-and-stations.png[/img]
+[h3]Make camp[/h3]
+[list]
+[*][b]Camp beds:[/b] Sleep beside a vehicle.
+[*][b]Camp lights:[/b] Light a parked camp.
+[*][b]Camp kitchen:[/b] Prepare food on the road.
+[*][b]House battery:[/b] Power camp gear while parked.
+[*][b]Fridge:[/b] Keep food cool in the vehicle.
+[*][b]Power outlet:[/b] Run equipment from a vehicle.
+[/list]
+
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/air-drops.png[/img]
+[h3]Drops and rescue[/h3]
+[list]
+[*][b]People:[/b] Drop people by parachute.
+[*][b]Cargo:[/b] Drop goods in bundles.
+[*][b]Vehicles:[/b] Put a vehicle on a platform.
+[*][b]Guided cargo:[/b] Steer a load to its target.
+[*][b]Repack:[/b] Bring spent parachutes home.
+[*][b]Drop zones:[/b] Mark where loads should land.
+[/list]
+
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosFramework/images/framework-facts.png[/img]
+[h3]Framework at a glance[/h3]
+[list]
+[*][b]3[/b] parachute load kinds.
+[*][b]2[/b] house battery types.
+[*][b]3[/b] vehicle information tabs.
+[*][b]3[/b] supply drop categories.
+[/list]
+
+[url=https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/vehicle-systems.md]Read the vehicle systems guide[/url].
 
 [h2]Requirements[/h2]
 [list]

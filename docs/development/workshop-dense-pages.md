@@ -1,6 +1,6 @@
 # Dense Workshop pages: pictures that carry many features
 
-**Status (8 Dec 2026):** the grid and facts layouts are built in `scripts/art/workshop_cards.py`; no page has its dense cards yet, and the Companion button is not built.
+**Status (8 Dec 2026):** the grid and facts layouts are built in `scripts/art/workshop_cards.py`; Radio, Medical, Patches, Farming, Chemistry, Factory Additions, Weather and Water Tap have draft dense cards. Framework has three grids and a facts card; Vehicles has a draft awaiting composed vehicle icons. The Companion button is not built.
 
 The owner's request of 8 Dec 2026: "pretty up" the Steam Workshop descriptions with inline pictures that carry more, denser
 information than words alone, "seeing as just how many features are within most of our RimWorld mods", queued for the GPU run, with
@@ -35,16 +35,16 @@ was first on 30 Nov and keeps its three cards.
 
 | # | Page | Features (README rows) | Grids to draw | Facts card | GPU gaps (local icons) | Paid scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Radio | ~200 | On the air (sets, masts), Far reach (HF, moonbounce, satellites), Radar and air defence, Mail and people | yes | mail kinds already shipped; a few call-screen icons | header, 1 section |
-| 2 | Framework | ~210 | Vehicle systems (fittings), Camp and stations, Airdrops | yes | few | has 3 |
-| 3 | Vehicles | ~76 | The fleet (one tile per truck and aircraft, from their bodies), Upgrades | yes | none: bodies ship | header |
-| 4 | Medical | ~109 | Care and equipment, Triage | yes | some (procedures are buttons) | header |
-| 5 | Patches | ~87 | What it fixes, by mod | yes | mod-free symbols (no other authors' art) | none |
-| 6 | Farming | ~46 | Field care, Plough and machines | small | a few | header |
-| 7 | Chemistry | ~37 | The chain, as a flow of items | small | few | hero exists (night 24) |
-| 8 | Factory Additions | ~28 | One grid | small | few | header |
-| 9 | Weather | ~24 | One grid | small | few | hero exists (night 24) |
-| 10 | Water Tap | ~24 | One grid | no | none | header |
+| 1 | Radio | ~200 | Four grids drawn: on the air, further afield, radar and defence, people and mail | drawn | seven icon gaps below | header, 1 section |
+| 2 | Framework | ~210 | Three grids drawn: vehicle systems, camp and air drops | drawn | none | has 3 |
+| 3 | Vehicles | ~76 | Two fleet grids drafted; vehicle layers need composition | drawn | ten composed pictures needed | header |
+| 4 | Medical | ~109 | two grids drawn | drawn | one gap below | header |
+| 5 | Patches | ~87 | one grid drawn | drawn | eight gaps below | none |
+| 6 | Farming | ~46 | two grids drawn | drawn | five gaps below | header |
+| 7 | Chemistry | ~37 | two grids drawn | drawn | none | hero exists (night 24) |
+| 8 | Factory Additions | ~28 | one grid drawn | drawn | six gaps below | header |
+| 9 | Weather | ~24 | one grid drawn | drawn | three gaps below | hero exists (night 24) |
+| 10 | Water Tap | ~24 | one grid drawn | no | five gaps below | header |
 
 **Never other authors' art on our pages** (the art rules): a tie-in tile uses our own picture or a plain symbol.
 
@@ -61,3 +61,41 @@ was first on 30 Nov and keeps its three cards.
 The drawer is already a plain script, so it is usable now. A Companion form (`Draw pictures` beside each page on the Publish page,
 showing the cards before anything is committed) would join the art and sound plugin. Per the shared rule "every game from the start",
 the drawer would move to phobos-modkit first. Not built: the owner's call.
+
+## Gaps for the night run
+
+Radio feature tiles without a suitable icon:
+
+- Radio watch: a small dark headset with a curved band and two padded earpieces.
+- Coverage: a pale map with concentric green arcs spreading from a small mast.
+- Horizon radar: a low dark tower with horizontal wires and a curved horizon behind it.
+- Jamming: a dark antenna sending jagged red waves across green waves.
+- Passive radar: a small receiver with a green screen and faint reflected arcs.
+- Care letters: a folded cream letter with a small red cross.
+- Radio friends: two small hand-held radios with a curved line of signal between them.
+
+Medical: save bridge — a paper folder with a red cross and two curved arrows.
+
+Farming: paddocks — a green field divided by pale boundary lines; tractors — a small green tractor; combine — a broad green harvester with a front; test soil — a brown soil sample beside a small gauge; lime and feed — two open sacks, one white and one brown.
+
+Weather: forecast card — a small calendar with a cloud and raindrops; frost warning — a white snowflake above a leaf; station page — a dark chart with a line and small sun and cloud symbols.
+
+Water Tap: water quality — a clear bottle with a label and blue drop; colony limit — a row of bottles beside a marked gauge; caravans — a tied pack beside a water bottle; factory belts — a bottle on a short dark conveyor; tap controls — two small round plus and minus buttons.
+
+Patches: Harrier — a plain jet silhouette; Close Air Support — two different jet silhouettes; InterRim — a missile over a spreading ring; Vehicle Framework — a wheel beside a small flame; Dead Man’s Switch — a small four-rotor craft over a box; Biotech — a mechanical hand beside a lightning bolt; Visit Settlements — a doorway beside a map marker; Nice Research Tab — an open book with a small tick.
+
+Factory Additions: storage belts — boxes on a conveyor; output guard — a box before a closed gate; fabrication bay — a workbench with a robotic arm; deep hopper — four stacked boxes; piped water — a blue drop above a pipe; extra bills — a stack of paper with a small gear.
+
+Vehicles: the ten empty fleet tiles need the already-shipped body and fitted-part layers composed and tinted as in game, not new generated pictures. The truck bodies alone leave the tipper, tanker and drill rig incomplete. The existing vehicle review and guide figure tools describe the masks and layers; the Workshop drawer currently takes one image per tile.
+
+## How the figures were counted
+
+- Radio: two hand-held bands, four feedlines and three display modes are listed in its README; the mail guide lists four urgency grades.
+- Chemistry: the five working machines, two field products, six upgrade rows and two pipe placements are listed in its README and chemistry guide.
+- Medical: the dosing guide lists four vaccine kinds; the radiation guide lists three medicines; the medical guide names toxic and radiation areas and the five predecessor mods.
+- Farming: the README lists three tractor sizes, three grain storage kinds, three combine fronts and two cultivator models.
+- Patches: the README names two predecessor mods, the Harrier, A-10 and Su-25; its description names the extinction warhead's three zones and bomb cases, fills and missile seeker heads as three kinds of munitions parts.
+- Factory: its guide lists four stacks, three input cells and four fabrication bill sources; its README lists two water settings.
+- Weather: the README names two buildings, three forecast days and one vehicle mast; its guide gives three morning readings for the screen's best reach.
+- Vehicles: the README lists five service trucks, three bowser variants, two transport aircraft and one flatbed trailer.
+- Framework preview: the air-drops guide lists three parachute load kinds and food, medicine and materials; the camping guide lists two house batteries, and the vehicle systems guide names the Dashboard, Health and Systems views.

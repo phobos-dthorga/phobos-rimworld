@@ -1,0 +1,63 @@
+{
+  "doc": "Workshop cards from the mod’s own shipped textures.",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "weather-overview",
+      "layout": "grid",
+      "headline": "Your weather station",
+      "tiles": [
+        {
+          "label": "Barometer",
+          "line": "See the next weather change",
+          "icon": "mods/PhobosWeather/Common/Textures/Phobos/Weather/Things/Barometer.png"
+        },
+        {
+          "label": "Weather screen",
+          "line": "Read temperatures and frost",
+          "icon": "mods/PhobosWeather/Common/Textures/Phobos/Weather/Things/Screen.png"
+        },
+        {
+          "label": "Vehicle mast",
+          "line": "Forecast at a vehicle’s stop",
+          "icon": "mods/PhobosWeather/Mods/VehicleFramework/Textures/Phobos/Weather/Fittings/WeatherMast.png"
+        },
+        {
+          "label": "Forecast card",
+          "line": "See rain and snow chances"
+        },
+        {
+          "label": "Frost warning",
+          "line": "Protect crops before a cold night"
+        },
+        {
+          "label": "Station page",
+          "line": "Explore the forecast by hour"
+        }
+      ]
+    },
+    {
+      "name": "weather-facts",
+      "layout": "facts",
+      "headline": "Weather at a glance",
+      "facts": [
+        {
+          "figure": "2",
+          "label": "station buildings"
+        },
+        {
+          "figure": "3",
+          "label": "forecast days"
+        },
+        {
+          "figure": "3",
+          "label": "readings for best reach"
+        },
+        {
+          "figure": "1",
+          "label": "vehicle mast fitting"
+        }
+      ]
+    }
+  ]
+}

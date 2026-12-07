@@ -1,0 +1,103 @@
+{
+  "doc": "Workshop cards from Chemistry’s own shipped textures.",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "chemistry-chain",
+      "layout": "grid",
+      "headline": "From stone, water and air",
+      "tiles": [
+        {
+          "label": "Lime kiln",
+          "line": "Stone and wood make quicklime",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LimeKiln.png"
+        },
+        {
+          "label": "Hydrogen cell",
+          "line": "Water and power make hydrogen",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/HydrogenCell.png"
+        },
+        {
+          "label": "Air separator",
+          "line": "Separate nitrogen from air",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AirSeparator.png"
+        },
+        {
+          "label": "Ammonia converter",
+          "line": "Combine hydrogen and nitrogen",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AmmoniaConverter.png"
+        },
+        {
+          "label": "Urea works",
+          "line": "Make fertiliser from gases",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/UreaWorks.png"
+        },
+        {
+          "label": "Gas holder",
+          "line": "Store gas for later",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GasHolder.png"
+        }
+      ]
+    },
+    {
+      "name": "working-works",
+      "layout": "grid",
+      "headline": "Run and refine the works",
+      "tiles": [
+        {
+          "label": "Gas pipes",
+          "line": "Connect each stage of the chain",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/UI/GasPipe.png"
+        },
+        {
+          "label": "Gas valve",
+          "line": "Separate a pipe by hand",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GasValve.png"
+        },
+        {
+          "label": "Firebrick coat",
+          "line": "Burn less wood for lime",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/KilnBrick.png"
+        },
+        {
+          "label": "Second stack",
+          "line": "Make more hydrogen",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/SecondStack.png"
+        },
+        {
+          "label": "Gas recovery",
+          "line": "Recover gas from the converter",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/GasRecovery.png"
+        },
+        {
+          "label": "Flue heater",
+          "line": "Use heat to save wood",
+          "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/FlueHeater.png"
+        }
+      ]
+    },
+    {
+      "name": "chemistry-facts",
+      "layout": "facts",
+      "headline": "The works at a glance",
+      "facts": [
+        {
+          "figure": "5",
+          "label": "working machines"
+        },
+        {
+          "figure": "2",
+          "label": "field products"
+        },
+        {
+          "figure": "6",
+          "label": "machine upgrades"
+        },
+        {
+          "figure": "2",
+          "label": "gas pipe types"
+        }
+      ]
+    }
+  ]
+}

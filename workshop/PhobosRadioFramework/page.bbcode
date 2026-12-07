@@ -1,36 +1,76 @@
 [h1]D'thorga Radio Framework[/h1]
-[b]Version:[/b] 0.326.0
+[b]Version:[/b] 0.327.0
 [b]Publication status:[/b] Not published yet - draft held for the owner's review
 
 [h2]Read this first (gotchas)[/h2]
 [list]
-[*][b]Work on this mod is paused for now.[/b] No new features are planned until it resumes; a fault that is reported is still fixed.
 [*][b]Needs D'thorga Framework and Vanilla Expanded Framework.[/b] Vanilla Expanded Framework's pipe network carries the radio feedline, and D'thorga Framework gives the upgrades. Load this mod after the game, its expansions, Vanilla Expanded Framework and D'thorga Framework. The mod asks for that order itself, so RimSort sorts it for you.
-[*][b]The upgrades are experimental:[/b] the radio desk, the whip and the mast each have an Upgrades button.
 [*][b]RimWorld 1.7 only.[/b]
-[*][b]Decide before you start a colony:[/b] the mod setting Metres per cell (default 1, from 0.5 to 30) changes how far every signal and every feedline reaches. Changing it in a running colony changes which radios can reach each other. The “In touch” mood can be turned off in the same settings.
-[*][b]The hand-held radio is worn on the belt[/b], so a colonist cannot wear a shield belt and a hand-held at the same time.
+[*][b]Decide before you start a colony:[/b] the mod setting Metres per map cell (default 1, from 0.5 to 30) changes how far every signal and every feedline reaches. Changing it in a running colony changes which radios can reach each other. The “In touch” mood can be turned off in the same settings.
+[*][b]The hand-held radio is worn on the belt[/b], so a colonist cannot wear a shield belt and a hand-held at the same time. A hand-held carried in inventory also works.
+[*][b]Listen for calls:[/b] keep Radio watch assigned or fit selective call, so a call from outside has someone to hear it.
+[*][b]Machine noise affects reception.[/b] Keep antennas away from powered machinery, especially on HF.
 [*][b]Safe to add to a running colony.[/b]
 [*][b]Safe to remove once you have deconstructed every radio building and dropped every hand-held.[/b] The first load afterwards shows one harmless “could not find class” error.
 [/list]
 
 [h2]What it does[/h2]
-Radio that works like radio. Whether two radios can reach each other is worked out from real physics: how strong the transmitter is, the antennas, the cable to them, the distance, what stands in the way, and the electrical noise your own colony makes. Twice the distance gives a quarter of the signal.
+Radio links depend on distance, antennas, obstructions and electrical noise. Build a local network, then reach towns, travellers and satellites.
 
-This first part covers short-range radio on one map. Research Local radio (after Microelectronics Basics), then build:
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosRadioFramework/images/on-the-air.png[/img]
+[h3]On the air[/h3]
 [list]
-[*][b]Hand-held radios[/b], VHF or UHF, made at the machining table and worn on the belt. VHF reaches further outdoors; UHF copes better with walls.
-[*][b]A radio base station[/b] (Architect > D'thorga > Radio), which needs power and has a short antenna of its own.
-[*][b]Coax feedline[/b], laid like power conduit from the station to an antenna. It loses some signal along its length and can run under walls.
-[*][b]A whip antenna[/b] (3 m high), a cheap way to get the antenna outside, or [b]a mast antenna[/b] (10 m high), which sees over walls.
-[*][b]Upgrades[/b], fitted by builders: a quieter receiver for the desk, a taller pole for the whip, and an extension or a longer antenna for the mast.
+[*][b]Hand-helds:[/b] VHF and UHF on the move.
+[*][b]Base station:[/b] Keep the colony in touch.
+[*][b]Antennas:[/b] Raise them above obstacles.
+[*][b]Feedlines:[/b] Connect stations to antennas.
+[*][b]Radio watch:[/b] Listen for calls and warnings.
+[*][b]Coverage:[/b] See where the signal reaches.
 [/list]
 
-What weakens a signal: distance; walls and closed doors on the straight line between two antennas, where that line is below 2.5 m (wood least, plasteel most); natural rock, heavily; the roof over each end; a long feedline; and your own generators and batteries, which add noise near them.
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosRadioFramework/images/far-reach.png[/img]
+[h3]Further afield[/h3]
+[list]
+[*][b]HF station:[/b] Reach towns across the planet.
+[*][b]HF antennas:[/b] Wires, verticals and beams.
+[*][b]Relays:[/b] Extend a caravan’s reach.
+[*][b]Microwave:[/b] Link homes and relay masts.
+[*][b]Satellites:[/b] Call and send mail through orbit.
+[*][b]Radio telescope:[/b] Study the sky for research.
+[/list]
 
-Colonists who can reach home by radio get an “In touch” mood. Three display modes show as much of the working as you like: Plain shows signal bars and a reason in plain words, Operator adds the radio figures, and Engineer shows every step of the sum. The result is the same in each.
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosRadioFramework/images/radar.png[/img]
+[h3]Radar and defence[/h3]
+[list]
+[*][b]Radar:[/b] Find incoming aircraft and pods.
+[*][b]Scope:[/b] Watch and identify tracks.
+[*][b]Missile batteries:[/b] Fire at identified hostiles.
+[*][b]Horizon radar:[/b] Look beyond the horizon.
+[*][b]Jamming:[/b] Disrupt radios and radar.
+[*][b]Passive radar:[/b] See aircraft using broadcasts.
+[/list]
 
-Everything is a Def, so another mod can add a radio, a band, an antenna or a noisy machine without any code.
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosRadioFramework/images/people-and-mail.png[/img]
+[h3]People and mail[/h3]
+[list]
+[*][b]Letters:[/b] Write to towns and friends.
+[*][b]Mailbags:[/b] Carry letters between homes.
+[*][b]Code books:[/b] Seal messages to trusted towns.
+[*][b]Care letters:[/b] Ask a distant doctor for help.
+[*][b]Recorded tapes:[/b] Comfort someone in a breakdown.
+[*][b]Radio friends:[/b] Chat and build friendships.
+[/list]
+
+[img]https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/workshop/PhobosRadioFramework/images/radio-facts.png[/img]
+[h3]Radio at a glance[/h3]
+[list]
+[*][b]2[/b] hand-held bands.
+[*][b]4[/b] feedline types.
+[*][b]3[/b] display modes.
+[*][b]4[/b] mail urgency grades.
+[/list]
+
+[url=https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/radio.md]Read the radio player guide[/url] for building, operation and further chapters.
 
 [h2]Requirements[/h2]
 [list]

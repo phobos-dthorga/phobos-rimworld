@@ -1,0 +1,60 @@
+{
+  "doc": "Workshop cards, using only this mod’s shipped textures.",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "factory-overview",
+      "layout": "grid",
+      "headline": "Build a better factory",
+      "tiles": [
+        {
+          "label": "Storage belts",
+          "line": "Take goods from storage"
+        },
+        {
+          "label": "Output guard",
+          "line": "Wait when the output is full"
+        },
+        {
+          "label": "Fabrication bay",
+          "line": "Automate advanced recipes"
+        },
+        {
+          "label": "Deep hopper",
+          "line": "Hold four stacks on one cell"
+        },
+        {
+          "label": "Piped water",
+          "line": "Supply the conveyor oven"
+        },
+        {
+          "label": "Extra bills",
+          "line": "Make recipes from other mods"
+        }
+      ]
+    },
+    {
+      "name": "factory-facts",
+      "layout": "facts",
+      "headline": "Factory at a glance",
+      "facts": [
+        {
+          "figure": "4",
+          "label": "stacks in a deep hopper"
+        },
+        {
+          "figure": "3",
+          "label": "machine input cells"
+        },
+        {
+          "figure": "4",
+          "label": "fabrication bill sources"
+        },
+        {
+          "figure": "2",
+          "label": "water settings"
+        }
+      ]
+    }
+  ]
+}

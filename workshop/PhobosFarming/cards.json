@@ -1,0 +1,98 @@
+{
+  "doc": "Workshop cards from the mod’s own shipped textures.",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "fields-and-machines",
+      "layout": "grid",
+      "headline": "Work the fields",
+      "tiles": [
+        {
+          "label": "Paddocks",
+          "line": "Mark a growing zone for machines"
+        },
+        {
+          "label": "Tractors",
+          "line": "Hitch tools for field work"
+        },
+        {
+          "label": "Plough",
+          "line": "Turn over the soil",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Plough/Plough_south.png"
+        },
+        {
+          "label": "Cultivator",
+          "line": "Prepare the ground",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Cultivator/Cultivator_south.png"
+        },
+        {
+          "label": "Seed drill",
+          "line": "Sow with seed from its hopper",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Things/Seed.png"
+        },
+        {
+          "label": "Combine",
+          "line": "Harvest in rows with a front"
+        }
+      ]
+    },
+    {
+      "name": "grain-and-soil",
+      "layout": "grid",
+      "headline": "Keep grain and tend soil",
+      "tiles": [
+        {
+          "label": "Field bin",
+          "line": "Store grain near a field",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/FieldBin/FieldBin.png"
+        },
+        {
+          "label": "Grain silo",
+          "line": "Keep grain longer with power",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Silo/Silo.png"
+        },
+        {
+          "label": "Chaser bin",
+          "line": "Take grain from a full combine",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/ChaserBin/ChaserBin_south.png"
+        },
+        {
+          "label": "Test soil",
+          "line": "Check acidity and plant food"
+        },
+        {
+          "label": "Lime and feed",
+          "line": "Improve a cared-for field"
+        },
+        {
+          "label": "Machine upgrades",
+          "line": "Fit fronts and wider implements",
+          "icon": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Upgrades/FrontCorn.png"
+        }
+      ]
+    },
+    {
+      "name": "farming-facts",
+      "layout": "facts",
+      "headline": "Farming at a glance",
+      "facts": [
+        {
+          "figure": "3",
+          "label": "tractor size classes"
+        },
+        {
+          "figure": "3",
+          "label": "grain storage kinds"
+        },
+        {
+          "figure": "3",
+          "label": "combine front choices"
+        },
+        {
+          "figure": "2",
+          "label": "cultivator models"
+        }
+      ]
+    }
+  ]
+}

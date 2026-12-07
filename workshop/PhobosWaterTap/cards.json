@@ -1,0 +1,38 @@
+{
+  "doc": "Workshop cards from the mod’s own shipped textures.",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "water-tap",
+      "layout": "grid",
+      "headline": "Bottles ready to go",
+      "tiles": [
+        {
+          "label": "Bottle tap",
+          "line": "Fills bottles from water towers",
+          "icon": "mods/PhobosWaterTap/Common/Textures/Phobos/WaterTap/BottleTap.png"
+        },
+        {
+          "label": "Water quality",
+          "line": "Untreated water stays labelled"
+        },
+        {
+          "label": "Colony limit",
+          "line": "Choose the map-wide bottle limit"
+        },
+        {
+          "label": "For caravans",
+          "line": "Pack bottles before a journey"
+        },
+        {
+          "label": "Factory belts",
+          "line": "Feed bottles onto conveyors"
+        },
+        {
+          "label": "Tap controls",
+          "line": "Choose how many bottles to keep"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "doc": "Dense Workshop cards drawn from Radio Framework’s own shipped textures and player guide.",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "on-the-air",
+      "layout": "grid",
+      "headline": "On the air",
+      "tiles": [
+        {
+          "label": "Hand-helds",
+          "line": "VHF and UHF on the move",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Handheld.png"
+        },
+        {
+          "label": "Base station",
+          "line": "Keep the colony in touch",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/BaseStation.png"
+        },
+        {
+          "label": "Antennas",
+          "line": "Raise them above obstacles",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png"
+        },
+        {
+          "label": "Feedlines",
+          "line": "Connect stations to antennas",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CoaxIcon.png"
+        },
+        {
+          "label": "Radio watch",
+          "line": "Listen for calls and warnings"
+        },
+        {
+          "label": "Coverage",
+          "line": "See where the signal reaches"
+        }
+      ]
+    },
+    {
+      "name": "far-reach",
+      "layout": "grid",
+      "headline": "Further afield",
+      "tiles": [
+        {
+          "label": "HF station",
+          "line": "Reach towns across the planet",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfStation.png"
+        },
+        {
+          "label": "HF antennas",
+          "line": "Wires, verticals and beams",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Dipole40Flat_south.png"
+        },
+        {
+          "label": "Relays",
+          "line": "Extend a caravan’s reach",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/World/RelayMast.png"
+        },
+        {
+          "label": "Microwave",
+          "line": "Link homes and relay masts",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishIcon.png"
+        },
+        {
+          "label": "Satellites",
+          "line": "Call and send mail through orbit",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/Satellite.png"
+        },
+        {
+          "label": "Radio telescope",
+          "line": "Study the sky for research",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Telescopes/GreatDishIcon.png"
+        }
+      ]
+    },
+    {
+      "name": "radar",
+      "layout": "grid",
+      "headline": "Radar and defence",
+      "tiles": [
+        {
+          "label": "Radar",
+          "line": "Find incoming aircraft and pods",
+          "icon": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png"
+        },
+        {
+          "label": "Scope",
+          "line": "Watch and identify tracks",
+          "icon": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/Console.png"
+        },
+        {
+          "label": "Missile batteries",
+          "line": "Fire at identified hostiles",
+          "icon": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRange.png"
+        },
+        {
+          "label": "Horizon radar",
+          "line": "Look beyond the horizon"
+        },
+        {
+          "label": "Jamming",
+          "line": "Disrupt radios and radar"
+        },
+        {
+          "label": "Passive radar",
+          "line": "See aircraft using broadcasts"
+        }
+      ]
+    },
+    {
+      "name": "people-and-mail",
+      "layout": "grid",
+      "headline": "People and mail",
+      "tiles": [
+        {
+          "label": "Letters",
+          "line": "Write to towns and friends",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/QslCard.png"
+        },
+        {
+          "label": "Mailbags",
+          "line": "Carry letters between homes",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mail/Mailbag.png"
+        },
+        {
+          "label": "Code books",
+          "line": "Seal messages to trusted towns",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mail/CodeBook.png"
+        },
+        {
+          "label": "Care letters",
+          "line": "Ask a distant doctor for help"
+        },
+        {
+          "label": "Recorded tapes",
+          "line": "Comfort someone in a breakdown",
+          "icon": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Tapes/Recorder.png"
+        },
+        {
+          "label": "Radio friends",
+          "line": "Chat and build friendships"
+        }
+      ]
+    },
+    {
+      "name": "radio-facts",
+      "layout": "facts",
+      "headline": "Radio at a glance",
+      "facts": [
+        {
+          "figure": "2",
+          "label": "hand-held bands"
+        },
+        {
+          "figure": "4",
+          "label": "feedline types"
+        },
+        {
+          "figure": "3",
+          "label": "display modes"
+        },
+        {
+          "figure": "4",
+          "label": "mail urgency grades"
+        }
+      ]
+    }
+  ]
+}

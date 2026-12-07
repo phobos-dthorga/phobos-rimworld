@@ -1,0 +1,73 @@
+{
+  "doc": "Workshop cards, using only this mod’s shipped textures.",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "patches-overview",
+      "layout": "grid",
+      "headline": "Patches by mod",
+      "tiles": [
+        {
+          "label": "Harrier VTOL",
+          "line": "Parts and flight controls"
+        },
+        {
+          "label": "Close Air Support",
+          "line": "Parts for the A-10 and Su-25"
+        },
+        {
+          "label": "Combat Extended",
+          "line": "Bomb cases and ammunition",
+          "icon": "mods/PhobosPatches/Mods/AircraftMunitions/Textures/Phobos/VehiclePatches/BombCaseMk82.png"
+        },
+        {
+          "label": "InterRim",
+          "line": "A blast spread over time"
+        },
+        {
+          "label": "Vehicle Framework",
+          "line": "Put out persistent vehicle fires"
+        },
+        {
+          "label": "Dead Man’s Switch",
+          "line": "Keep drone platforms supplied"
+        },
+        {
+          "label": "Biotech",
+          "line": "Optional power for mech charging"
+        },
+        {
+          "label": "Visit Settlements",
+          "line": "Keep a visited map open"
+        },
+        {
+          "label": "Nice Research Tab",
+          "line": "Guard against blank entries"
+        }
+      ]
+    },
+    {
+      "name": "patches-facts",
+      "layout": "facts",
+      "headline": "Patches at a glance",
+      "facts": [
+        {
+          "figure": "2",
+          "label": "older mods replaced"
+        },
+        {
+          "figure": "3",
+          "label": "jets with part upgrades"
+        },
+        {
+          "figure": "3",
+          "label": "warhead impact zones"
+        },
+        {
+          "figure": "3",
+          "label": "munitions part kinds"
+        }
+      ]
+    }
+  ]
+}
