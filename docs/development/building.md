@@ -142,7 +142,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.ApexMechanoids` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.Biotech` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.Classical` | 1 | 0 | 0 | 0 |
-| `PhobosPatches.CombatExtended` | 1 | 3 | 1 | 0 |
+| `PhobosPatches.CombatExtended` | 1 | 4 | 1 | 0 |
 | `PhobosPatches.DmsLegion` | 0 | 1 | 0 | 0 |
 | `PhobosPatches.Harrier` | 13 | 5 | 5 | 0 |
 | `PhobosPatches.Irbm` | 7 | 0 | 1 | 0 |
@@ -158,7 +158,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-270 patched methods named in attributes, 37 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+270 patched methods named in attributes, 38 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -474,7 +474,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosPatches.CombatExtended</code>: 1 patched method, 3 by name</summary>
+<details><summary><code>PhobosPatches.CombatExtended</code>: 1 patched method, 4 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosPatches.CombatExtended/`) |
 | --- | --- | --- |
@@ -482,6 +482,7 @@ Every HarmonyPatch attribute was read.
 | by name in TargetMethod | prefix | `Airdrop/ShotDownParachutes.cs` |
 | by name in TargetMethod | postfix | `KeepGuns/SidearmLoopGuard.cs` |
 | by name in TargetMethod | prefix | `RadiationBurstPatch.cs` |
+| by name in TargetMethod | postfix | `StuckReloadGuard.cs` |
 
 </details>
 

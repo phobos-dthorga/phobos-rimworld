@@ -14,7 +14,7 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/mod-consolidation.md)).
 
-Version 0.61.1, built 8 December 2026 for House D'thorga. **Seen working in game:** the Vehicle Framework fires part (owner,
+Version 0.61.2, built 8 December 2026 for House D'thorga. **Seen working in game:** the Vehicle Framework fires part (owner,
 10 November 2026: the stuck fires went out), one missile strike on an earlier version (owner, 7 November 2026), the Prison Labor
 guard, drone platforms kept topped up and drones called home in time, soldiers going back to their own guns, sidearms that loop
 being stopped, mech rechargers drawing real power, and the Nice Research Tab guard.
@@ -86,7 +86,8 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
   parts by role; the Chinook's, Caracal's and Griffon's flares are loaded under Rearm and refuel too.
 - **With Combat Extended**: bombs, missiles and jamming pods that cost what they weigh, each bomb on a steel bomb case; bombs and
   rockets at The Dead Man's Switch's ammunition fabricator; soldiers who go back to their own guns, and sidearms that stop looping
-  with Simple Sidearms; a temporary guard for ammo sets that would stop Combat Extended's ammo setup.
+  with Simple Sidearms; a temporary guard for ammo sets that would stop Combat Extended's ammo setup; and turrets that were left
+  "already reloading", with nobody reloading them, freed within two in-game hours.
 - **RimThunder with The Dead Man's Switch - Expedition**: heavy castings 12 at a time at the rotary forger.
 - **The Dead Man's Switch's drone platforms**: refilled with steel by colonists, drones called home while they can still get
   there, and their wrecks carried back for their steel.

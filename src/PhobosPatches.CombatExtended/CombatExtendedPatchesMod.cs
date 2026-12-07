@@ -43,6 +43,8 @@ public class CombatExtendedPatchesSettings : ModSettings
 /// <item><b>Soldiers keep their guns</b> (0.26.0; docs/development/soldiers-keep-their-guns.md): colonists left holding a grenade or a satchel
 /// charge, or nothing after being downed, go back to their own gun. Its own behaviour, with three settings; its memory lives in D'thorga
 /// Framework's part store. It reaches Combat Extended and Simple Sidearms by name and references no assembly of either.</item>
+/// <item>A <b>temporary</b> guard (Patches 0.61.2, the owner's word of 8 Dec 2026) that frees a turret Combat Extended left marked as
+/// reloading with nobody reloading it (<see cref="StuckReloadGuard"/>).</item>
 /// <item>A <b>temporary</b> guard (owner, 10 Nov 2026) against an ammo set entry naming ammo that does not exist, which stops Combat Extended's
 /// whole ammo setup at startup. The Dead Man's Switch - Synthriada's Combat Extended patch adds such entries. With no empty entries the guard
 /// does nothing, so it stands down by itself when that is fixed. How to take it out: docs/development/temporary-patches.md.</item>
@@ -55,6 +57,7 @@ public class CombatExtendedPatchesMod : SettingsBookMod
     const string KeepGunsFeature = "soldiers go back to their own guns instead of fighting with grenades";
     const string SidearmsFeature = "Simple Sidearms keeps a colonist's gun, not a grenade, as the weapon it hands back";
     const string SidearmLoopFeature = "Simple Sidearms fetches no copy of a weapon that the loadout would only drop again";
+    const string StuckReloadFeature = "temporary guard: turrets left marked as reloading with nobody reloading them are freed";
 
     public static CombatExtendedPatchesSettings Settings { get; private set; } = new();
 
@@ -73,6 +76,8 @@ public class CombatExtendedPatchesMod : SettingsBookMod
         var report = new LoadReport(PatchesPart.LogPrefix, PatchesPart.ModVersion, "Combat Extended");
         if (EmptyAmmoLinksGuard.Active) report.On(AmmoFeature);
         else report.Off(AmmoFeature, "Combat Extended's code has changed");
+        if (StuckReloadGuard.Active) report.On(StuckReloadFeature);
+        else report.Off(StuckReloadFeature, "Combat Extended's code has changed");
         if (Settings.keepGuns) report.On(KeepGunsFeature);
         else report.Off(KeepGunsFeature, "its setting is off, as the player chose");
         if (OptionalMods.IsActive("petetimessix.simplesidearms"))

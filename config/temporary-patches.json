@@ -26,6 +26,7 @@
     {"row": 20, "patch": "RaidOrdersOnLoadPatch", "mod": "Vanilla Factions Expanded - Classical", "file": "VFEC.dll", "members": ["LordJob_ScorpionRaid.*"]},
     {"row": 28, "patch": "Patch_MusicManagerPlay_ChooseNextSong_NoWeight", "mod": "RimWorld", "file": "Assembly-CSharp.dll", "members": ["MusicManagerPlay.ChooseNextSong", "MusicManagerPlay.AppropriateNow"]},
     {"row": 29, "patch": "CompLookupLock", "mod": "RimWorld", "file": "Assembly-CSharp.dll", "members": ["GenTypes.IsSealedWithCache", "ThingWithComps.GetComp"]},
+    {"row": 31, "patch": "StuckReloadGuard", "mod": "Combat Extended", "file": "CombatExtended.dll", "members": ["Building_TurretGunCE.Tick", "JobDriver_ReloadTurret.MakeNewToils", "Building_AutoloaderCE.StartReload"]},
     {"row": 30, "patch": "RepairStationSearch", "mod": "Apex Mechanoids", "file": "ApexMechanoids.dll", "members": ["Building_RepairStation.IsPawnClaimedByAnyRepairStation"]},
     {"row": 21, "patch": "GravshipLandingAlignment", "mod": "Vehicle Framework", "file": "Vehicles.dll", "members": ["Ext_Vehicles.AdjustForVehicleOccupiedRect"]},
     {"row": 22, "patch": "TurretQueueSavePatch", "mod": "Vehicle Framework", "file": "Vehicles.dll", "members": ["CompVehicleTurrets.PostExposeData"]},

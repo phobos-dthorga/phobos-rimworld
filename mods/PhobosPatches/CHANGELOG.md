@@ -6,6 +6,15 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.61.2] - 2026-12-08 - Draft
+
+### Fixed
+
+- **Turrets stuck "already reloading" are freed** (with Combat Extended): Combat Extended saves a turret's reloading mark, and only the
+  reload itself clears it, so a reload that was lost left the turret refusing every colonist and autoloader for good, empty. Once an
+  in-game hour, a turret marked as reloading with nobody and no autoloader reloading it, two looks running, is cleared, and the log says
+  which. A turret really being reloaded is left alone. A temporary guard until Combat Extended clears such marks itself.
+
 ## [0.61.1] - 2026-12-08 - Draft
 
 ### Fixed
