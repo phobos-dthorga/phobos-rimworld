@@ -4,6 +4,37 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.547.0] - 2026-12-08 - Draft
+
+### Added
+
+- **An aircraft's built-in radar gives a radar picture** (UA3, the autonomous aircraft record, step 3): a loadout's avionics can now
+  carry its radar's figures, so a radar built into the aircraft shows on the scope as a fitted one does, working whenever the
+  aircraft's radar works. A fitted radar still comes first.
+
+### For modders
+
+- AvionicsFit.radarSet takes a CarriedRadarExtension's fields; CarriedRadars.BuiltIn(vehicle) reads it.
+
+## [0.546.0] - 2026-12-08 - Draft
+
+### Changed
+
+- **A raid vehicle's crew count for themselves, not the vehicle** (VR13; your word of 8 Dec 2026: "Shouldn't a lost vehicle count as the
+  vehicle's occupants that were present at the time, and only then, if they happened to die, or be captured"). From 0.543.0 a VehicleRaid
+  raid vehicle lost counted as three of its town's fighters. Now each of its crew killed, downed or taken counts one, and a wrecked vehicle
+  counts nothing by itself.
+
+### Added
+
+- **Raiders who go home give their town its fighter back** (your word, the same day: "they could be sent back in a prisoner exchange").
+  One counted as downed or taken who later leaves alive with their own people (carried off by friends, released, ransomed or exchanged) is
+  taken off the town's losses, for the raid's own people and a vehicle's crew alike. One who joins the colony stays lost.
+
+### Save compatibility
+
+- Safe to update: the town losses' record gains a short list of those who may yet go home, empty in an older save.
+
 ## [0.545.0] - 2026-12-08 - Draft
 
 ### Added

@@ -17,6 +17,15 @@ public class TownLossRuleTests
     }
 
     [Fact]
+    public void Those_who_come_home_are_taken_off_never_below_none()
+    {
+        Assert.Equal(11.0, TownLossRule.Returned(12, 0, 1), 6);
+        Assert.Equal(5.0, TownLossRule.Returned(12, TownLossRule.RecoverDays / 2, 1), 6);
+        Assert.Equal(0.0, TownLossRule.Returned(1, 0, 3), 6);
+        Assert.Equal(12.0, TownLossRule.Returned(12, 0, -2), 6);
+    }
+
+    [Fact]
     public void New_losses_add_to_what_is_still_felt()
     {
         Assert.Equal(9.0, TownLossRule.Added(12, TownLossRule.RecoverDays / 2, 3), 6);

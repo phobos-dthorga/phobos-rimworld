@@ -19,10 +19,11 @@ any change to the sensing it describes.** Why it is this way is in the [decision
   `SkySight.Register` and `EmitterList.Register` work (planned: UA1 in [autonomous aircraft](../autonomous-aircraft.md)).
 - **A carried radar works out its picture only when asked** (`CarriedRadarPictures.Look(vehicle)`, at most once every
   `radarLookTicks` 30). Today the scope, the world-map marks and the picture sent home ask.
-- **A carried radar never sees aircraft over a local map.** It reads `RadarTargets.InFlight` (things between tiles), never
-  `RadarTargets.OverMap`, which only colonies read. On a map an aircraft's radar only helps aim (`AirCombat.RadarSeesAt`).
-- **Built-in radars make no picture.** The C-17's and the Prowler's loadouts set `radar` true but carry no `CarriedRadarExtension`,
-  so `CarriedRadars.Of` returns null: aim help only. Only fitted radars make pictures.
+- **A carried radar sees over the local map it stands or flies over** (UA3, Radio 0.334.0): `CarriedRadarPictures.OverMap` reads the
+  colonies' `RadarTargets.OverMap` list and weighs each by its own sum and sector, range in cells times `metresPerCell`.
+- **Built-in radars make a picture when their loadout gives figures** (UA3, Framework 0.547.0): `AvionicsFit.radarSet`, read by
+  `CarriedRadars.Of` when no fitted radar stands; it works while the avionics' `radar` does, with no standby switch. The C-17, C-27J
+  and Prowler carry the weather radar's figures [authored].
 - **Carried pictures have no tracks**: no speed, heading or memory of a lost contact. Only colonies keep `RadarTracks`.
 - **Is it in the air, and how high?** Always ask `OnMapFlight` (`FliesItself`, `Airborne`, `Climb`;
   `src/PhobosFramework.Vehicles/Service/OnMapFlight.cs`). It reads our flight, the other flight frameworks and VehicleRaid's hover

@@ -21,9 +21,6 @@ public static class TownVehicleRule
     public const double LeastMercy = 0.75;
     /// <summary>The least share of the budget any town keeps, all told: weakened, never stripped bare.</summary>
     public const double LeastShare = 0.25;
-    /// <summary>How many of a town's fighters a lost raid vehicle counts as: its crew, about.</summary>
-    public const int FightersPerVehicle = 3;
-
     /// <summary>A town's share for its size: the square root of its people against <see cref="OrdinaryPeople"/>, within its bounds.</summary>
     public static double Size(int people) =>
         people <= 0 ? 1.0 : Math.Clamp(Math.Sqrt(people / (double)OrdinaryPeople), LeastSize, MostSize);

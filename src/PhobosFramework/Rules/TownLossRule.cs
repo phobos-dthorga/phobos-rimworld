@@ -32,6 +32,9 @@ public static class TownLossRule
     /// <summary>What a town feels after <paramref name="more"/> new losses: what is left of the old ones, and the new ones whole.</summary>
     public static double Added(double losses, double daysSince, int more) => Remaining(losses, daysSince) + Math.Max(0, more);
 
+    /// <summary>What a town feels when <paramref name="back"/> of those it lost come home alive (Framework 0.546.0): what is left of its losses, less them, never below none.</summary>
+    public static double Returned(double losses, double daysSince, int back) => Math.Max(0.0, Remaining(losses, daysSince) - Math.Max(0, back));
+
     /// <summary>How many of a town's people fight for it.</summary>
     public static int Fighters(int people) => Math.Max(LeastFighters, (int)Math.Round(Math.Max(0, people) * FighterShare));
 

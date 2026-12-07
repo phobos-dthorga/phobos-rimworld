@@ -84,8 +84,14 @@ public static class CarriedRadars
         if (AirCombat.Systems(vehicle) is not { Usable: true } comp) return null;
         foreach (PhobosVehicleFittingDef def in comp.Fittings.FittedDefs())
             if (def.GetModExtension<CarriedRadarExtension>() is { } radar) return radar;
-        return null;
+        return BuiltIn(vehicle);
     }
+
+    /// <summary>The radar built into its avionics, with figures for a picture (UA3, Framework 0.547.0), or null.</summary>
+    public static CarriedRadarExtension? BuiltIn(VehiclePawn? vehicle) =>
+        AirCombat.Systems(vehicle)?.Props.loadout?.avionics is { radar: true, radarSet: { } set } ? set : null;
+
+    static bool IsBuiltIn(VehiclePawn vehicle, CarriedRadarExtension radar) => radar == BuiltIn(vehicle);
 
     /// <summary>The look a vehicle shows while its radar's mast is up (slice 21): a fitting picture's state look names it.</summary>
     public const string MastRaisedLook = "PhobosRadarMastRaised";
@@ -93,7 +99,8 @@ public static class CarriedRadars
     /// <summary>Whether it transmits now: the player's switched on with power, another faction's whenever its part stands; one on a mast only
     /// with the vehicle at rest, the mast up.</summary>
     public static bool Transmitting(VehiclePawn vehicle) =>
-        Of(vehicle) is { } radar && (vehicle.Faction != Faction.OfPlayer || Feeds.Works(vehicle, Grant)) && (radar.mastMetres <= 0f || VehicleMotion.AtRest(vehicle));
+        Of(vehicle) is { } radar && (IsBuiltIn(vehicle, radar) ? AirCombat.Works(vehicle, AirCombat.RadarQuantity)
+            : (vehicle.Faction != Faction.OfPlayer || Feeds.Works(vehicle, Grant)) && (radar.mastMetres <= 0f || VehicleMotion.AtRest(vehicle)));
 
     /// <summary>Whether its mast is up now (slice 21, RMV4): a radar on a mast, transmitting. Drawn by the mast's raised picture.</summary>
     public static bool Raised(VehiclePawn vehicle) => Of(vehicle) is { mastMetres: > 0f } && Transmitting(vehicle);

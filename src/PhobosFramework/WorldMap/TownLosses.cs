@@ -32,6 +32,7 @@ public static class TownLosses
     const string RecordKey = "PhobosFramework.TownLosses";
     const string RaiderIds = "raiders", RaiderTowns = "raiderTowns", RaiderTicks = "raiderTicks";
     const string TownIds = "towns", TownHundredths = "hundredths", TownTicks = "ticks";
+    const string HeldIds = "held", HeldTowns = "heldTowns", HeldTicks = "heldTicks";
 
     static readonly ConditionalWeakTable<PawnGroupMakerParms, object> thinned = new();
 
@@ -42,6 +43,8 @@ public static class TownLosses
     sealed class Lists
     {
         public List<int> raiders = null!, raiderTowns = null!, raiderTicks = null!, towns = null!, hundredths = null!, ticks = null!;
+        /// <summary>Those counted as lost who are alive (downed or taken), and may yet go home (Framework 0.546.0).</summary>
+        public List<int> held = null!, heldTowns = null!, heldTicks = null!;
     }
 
     /// <summary>The six lists, kept in step; null before a game exists.</summary>
@@ -52,9 +55,11 @@ public static class TownLosses
         {
             raiders = record.Ints(RaiderIds), raiderTowns = record.Ints(RaiderTowns), raiderTicks = record.Ints(RaiderTicks),
             towns = record.Ints(TownIds), hundredths = record.Ints(TownHundredths), ticks = record.Ints(TownTicks),
+            held = record.Ints(HeldIds), heldTowns = record.Ints(HeldTowns), heldTicks = record.Ints(HeldTicks),
         };
         Trim(lists.raiders, lists.raiderTowns, lists.raiderTicks);
         Trim(lists.towns, lists.hundredths, lists.ticks);
+        Trim(lists.held, lists.heldTowns, lists.heldTicks);
         return lists;
     }
 
@@ -95,17 +100,42 @@ public static class TownLosses
         if (noted > 0 && Seen.Wants("world.raid-watched", null)) Seen.Note("world.raid-watched", null, noted + " from " + home.LabelCap);
     }
 
-    /// <summary>One of a raid's people left its group: lost violently, a loss for its town; gone off the map, home; else nothing yet.</summary>
-    public static void Left(Pawn pawn, PawnLostCondition how)
+    /// <summary>
+    /// One of a raid's people left its group: lost violently, a loss for its town; gone off the map, home; else nothing yet. Since Framework 0.546.0 the crew of
+    /// VehicleRaid's raid vehicles count too, each for themself and only when they themself are lost (the owner, 8 Dec 2026): they came in a vehicle, not with the
+    /// raid's people, so their town is the one their group's raid is from (<see cref="TownVehicles.HomeOfGroup"/>). One downed or taken is kept, so that going home
+    /// gives the town its fighter back (<see cref="Returned"/>).
+    /// </summary>
+    public static void Left(Pawn pawn, PawnLostCondition how, Lord? group = null)
     {
         bool lost = how is PawnLostCondition.Incapped or PawnLostCondition.Killed or PawnLostCondition.MadePrisoner;
-        if (!lost && how != PawnLostCondition.ExitedMap || pawn == null || Read() is not { raiders.Count: > 0 } lists) return;
+        if (!lost && how != PawnLostCondition.ExitedMap || pawn == null || Read() is not { } lists) return;
         int at = lists.raiders.IndexOf(pawn.thingIDNumber);
-        if (at < 0) return;
-        int townId = lists.raiderTowns[at], came = lists.raiderTicks[at];
-        RemoveAt(lists.raiders, lists.raiderTowns, lists.raiderTicks, at);
-        if (!lost || !On || !TownLossRule.StillCounts(DaysSince(came)) || TownOf(townId) is not { } town) return;
+        Settlement? town;
+        if (at >= 0)
+        {
+            int townId = lists.raiderTowns[at], came = lists.raiderTicks[at];
+            RemoveAt(lists.raiders, lists.raiderTowns, lists.raiderTicks, at);
+            if (!lost || !On || !TownLossRule.StillCounts(DaysSince(came)) || TownOf(townId) is not { } noted) return;
+            town = noted;
+        }
+        else
+        {
+            // Not one of the raid's own people: a vehicle's crew, by its group, else nothing.
+            if (!lost || !On || !pawn.RaceProps.Humanlike || group == null || pawn.Faction is not { IsPlayer: false } faction
+                || TownVehicles.HomeOfGroup(group, faction) is not { } home) return;
+            town = home;
+            if (Seen.Wants("world.town-losses-crew", null, how.ToString()))
+                Seen.Note("world.town-losses-crew", null, town.LabelCap + ": " + pawn.LabelShort, how.ToString(),
+                    new[] { new KeyValuePair<string, double>("felt", Felt(town) + 1) });
+        }
         Add(lists, town, 1);
+        if (how != PawnLostCondition.Killed && !lists.held.Contains(pawn.thingIDNumber))
+        {
+            lists.held.Add(pawn.thingIDNumber);
+            lists.heldTowns.Add(town.ID);
+            lists.heldTicks.Add(Find.TickManager.TicksGame);
+        }
         if (Seen.Wants("world.town-losses", null, how.ToString()))
             Seen.Note("world.town-losses", null, town.LabelCap + ": " + pawn.LabelShort, how.ToString(),
                 new[] { new KeyValuePair<string, double>("felt", Felt(town)) });
@@ -131,7 +161,7 @@ public static class TownLosses
     /// The home town of a raid, from its people (Framework 0.543.0, for VehicleRaid's vehicles, VR13 and VR15): the town the first of them still watched was noted against,
     /// else the latest raid of this faction still watched. Null with none.
     /// </summary>
-    public static Settlement? HomeOfRaid(IEnumerable<Pawn>? people, Faction faction)
+    public static Settlement? HomeOfRaid(IEnumerable<Pawn>? people, Faction faction, bool latestToo = true)
     {
         if (!On || Read() is not { raiders.Count: > 0 } lists) return null;
         if (people != null)
@@ -140,26 +170,32 @@ public static class TownLosses
                 int at = pawn == null ? -1 : lists.raiders.IndexOf(pawn.thingIDNumber);
                 if (at >= 0 && TownOf(lists.raiderTowns[at]) is { } town) return town;
             }
+        if (!latestToo) return null;
         for (int i = lists.raiders.Count - 1; i >= 0; i--)
             if (TownLossRule.StillCounts(DaysSince(lists.raiderTicks[i])) && TownOf(lists.raiderTowns[i]) is { } town && town.Faction == faction) return town;
         return null;
     }
 
     /// <summary>
-    /// A raid vehicle of VehicleRaid's was destroyed, downed or taken (Framework 0.543.0, VR13): its crew's worth of fighters (<see cref="TownVehicleRule.FightersPerVehicle"/>)
-    /// lost to its home town, as raiders are. Nothing for any other vehicle or pawn.
+    /// Someone counted as lost, downed or taken, has gone back to the world alive and with their own people (Framework 0.546.0; the owner, 8 Dec 2026: "they could be
+    /// sent back in a prisoner exchange"): carried off by their friends, released, ransomed or exchanged. Their town has its fighter back, as much as is still felt.
+    /// One who joined the colony or another faction stays lost. Cost: one look along a short list for each person passed to the world.
     /// </summary>
-    internal static void VehicleLeft(Pawn pawn, Lord lord, PawnLostCondition how)
+    internal static void Returned(Pawn pawn)
     {
-        // Only its raid vehicles' own group is asked about (TownVehicles.HomeOf reads the group's kind); crew are people, counted as raiders already.
-        if (!On || pawn == null || lord == null || pawn.RaceProps.Humanlike) return;
-        bool lost = how is PawnLostCondition.Incapped or PawnLostCondition.Killed or PawnLostCondition.MadePrisoner or PawnLostCondition.ChangedFaction;
-        if (!lost || TownVehicles.HomeOf(pawn, lord, lord.faction) is not { } town || Read() is not { } lists) return;
-        Add(lists, town, TownVehicleRule.FightersPerVehicle);
-        if (Seen.Wants("world.town-losses-vehicle", null, how.ToString()))
-            Seen.Note("world.town-losses-vehicle", null, town.LabelCap + ": " + pawn.LabelShort, how.ToString(),
-                new[] { new KeyValuePair<string, double>("felt", Felt(town)) });
-        Lost?.Invoke(town, TownVehicleRule.FightersPerVehicle);
+        if (!On || pawn == null || pawn.Dead || Read() is not { held.Count: > 0 } lists) return;
+        int at = lists.held.IndexOf(pawn.thingIDNumber);
+        if (at < 0) return;
+        int townId = lists.heldTowns[at];
+        RemoveAt(lists.held, lists.heldTowns, lists.heldTicks, at);
+        if (TownOf(townId) is not { } town || pawn.Faction != town.Faction) return;
+        int felt = lists.towns.IndexOf(town.ID);
+        if (felt < 0) return;
+        double now = TownLossRule.Returned(lists.hundredths[felt] / 100.0, DaysSince(lists.ticks[felt]), 1);
+        lists.hundredths[felt] = (int)Math.Round(now * 100.0);
+        lists.ticks[felt] = Find.TickManager.TicksGame;
+        if (Seen.Wants("world.town-losses-returned", null))
+            Seen.Note("world.town-losses-returned", null, town.LabelCap + ": " + pawn.LabelShort, null, new[] { new KeyValuePair<string, double>("felt", now) });
     }
 
     static void Add(Lists lists, Settlement town, int more)

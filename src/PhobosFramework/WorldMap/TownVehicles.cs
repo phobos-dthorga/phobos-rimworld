@@ -131,6 +131,17 @@ public static class TownVehicles
     /// </summary>
     public static Settlement? HomeOf(Pawn? vehicle) => vehicle == null ? null : HomeOf(vehicle, vehicle.GetLord(), vehicle.Faction);
 
+    /// <summary>
+    /// The town a raid group is from (Framework 0.546.0, for a VehicleRaid vehicle's crew): a raid vehicle's own group by <see cref="HomeOf(Pawn)"/>'s rule, or any group with
+    /// the raid's own people in it. Null with neither.
+    /// </summary>
+    internal static Settlement? HomeOfGroup(Lord group, Faction faction)
+    {
+        if (group.LordJob?.GetType().FullName == "VehicleRaidFramework.LordJob_VehicleRaid" && Ready())
+            return TownLosses.HomeOfRaid((naturalLord!.GetValue(group.LordJob) as Lord)?.ownedPawns, faction);
+        return TownLosses.HomeOfRaid(group.ownedPawns, faction, latestToo: false);
+    }
+
     internal static Settlement? HomeOf(Pawn vehicle, Lord? lord, Faction? faction)
     {
         if (!On || lord?.LordJob == null || faction == null || faction.IsPlayer || !Ready() || lord.LordJob.GetType().FullName != "VehicleRaidFramework.LordJob_VehicleRaid") return null;

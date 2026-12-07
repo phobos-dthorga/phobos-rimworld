@@ -5,6 +5,14 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.334.0] - 2026-12-08 - Draft
+
+### Added
+
+- **A carried radar sees what flies over the map it is on** (UA3, with D'thorga Framework 0.547.0): over a colony or any local map, an
+  aircraft's or truck's radar now shows the aircraft and helicopters over that map, as the colony's radar does, each within its own
+  reach and the sector it looks through. Before, it saw only what flew between tiles on the world map.
+
 ## [0.333.0] - 2026-12-08 - Draft
 
 ### Added

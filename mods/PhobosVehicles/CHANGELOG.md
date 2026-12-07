@@ -4,6 +4,13 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.147.0] - 2026-12-08 - Draft
+
+### Added
+
+- **The C-17's, C-27J's and Prowler's radars give a radar picture** (UA3, with D'thorga Framework 0.547.0): their built-in weather and
+  navigation radars take the weather radar fitting's figures, aircraft within 15 km ahead and the rain.
+
 ## [0.146.0] - 2026-12-08 - Draft
 
 ### Added

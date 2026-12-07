@@ -29,10 +29,19 @@ internal static class Patch_Lord_Notify_PawnLost_TownLosses
 {
     static void Postfix(Lord __instance, Pawn pawn, PawnLostCondition cond)
     {
-        TownLosses.Left(pawn, cond);
-        // Framework 0.543.0 (VR13): a VehicleRaid raid vehicle lost counts against its home town too.
-        TownLosses.VehicleLeft(pawn, __instance, cond);
+        // Framework 0.546.0: the group, so a VehicleRaid vehicle's crew count for themselves (VR13).
+        TownLosses.Left(pawn, cond, __instance);
     }
+}
+
+/// <summary>
+/// Someone counted as lost goes back to the world alive (Framework 0.546.0): carried off the map by their friends, released, ransomed or exchanged. Every way a
+/// person leaves a map or is handed over ends here, so one postfix that only reads hears them all; their town has its fighter back.
+/// </summary>
+[HarmonyPatch(typeof(WorldPawns), nameof(WorldPawns.PassToWorld))]
+internal static class Patch_WorldPawns_PassToWorld_TownLosses
+{
+    static void Postfix(Pawn pawn) => TownLosses.Returned(pawn);
 }
 
 /// <summary>

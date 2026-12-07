@@ -126,6 +126,7 @@ public static class CarriedRadarPictures
         }
         if (radar.seesGround) Ground(vehicle, radar, picture, place, here, peak, floor, rain, now, rules);
         if (radar.seesVessels) Vessels(vehicle, radar, picture, place, here, peak, floor, rain, now, rules);
+        if (place.OnMap) OverMap(vehicle, radar, picture, place, peak, floor, rain, now, rules);
         if (picture.firstSeen.Count > 256) picture.firstSeen.Clear();
         if (picture.Contacts.Count > 0 && Seen.Wants("radio.carried-radar-contact", vehicle, radar.kind.ToString()))
             Seen.Note("radio.carried-radar-contact", vehicle, picture.Contacts.Count + " in sight, " + place.heightMetres.ToString("0") + " m up", radar.kind.ToString());
@@ -213,6 +214,48 @@ public static class CarriedRadarPictures
             });
             if (Seen.Wants("radio.carried-radar-vessel", vehicle))
                 Seen.Note("radio.carried-radar-vessel", vehicle, caravan.LabelCap + ", " + (metres / 1000.0).ToString("0") + " km, aerial " + place.heightMetres.ToString("0") + " m up");
+        }
+    }
+
+    static readonly List<MapRadarTarget> mapTargets = new();
+
+    /// <summary>
+    /// What flies over the map it stands or flies over (UA3, Radio 0.334.0): the colony radar's own list of targets over a map
+    /// (<see cref="RadarTargets.OverMap"/>), each weighed by this set's sum, sector and clutter from where it is, its range in the map's cells.
+    /// A ground target nobody flies is left to the eye; the world map's own contacts are not repeated here.
+    /// <para>Cost: only while it transmits over a map, at the radar's look throttle; one pass over the map's flying things.</para>
+    /// </summary>
+    static void OverMap(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, DevicePlace place, double peak, double floor,
+        double rain, int now, RadioRulesDef rules)
+    {
+        mapTargets.Clear();
+        RadarTargets.OverMap(place.map!, mapTargets);
+        float metresPerCell = RadioMod.Settings.metresPerCell;
+        foreach (MapRadarTarget target in mapTargets)
+        {
+            if (target.Thing == vehicle || !target.Thing.Spawned) continue;
+            Vector3 offset = (target.Thing.Position - vehicle.Position).ToVector3();
+            float bearing = (Mathf.Atan2(offset.x, offset.z) * Mathf.Rad2Deg + 360f) % 360f;
+            if (radar.sectorDegrees < 360f && Mathf.Abs(Mathf.DeltaAngle(picture.HeadingDegrees, bearing)) > radar.sectorDegrees / 2f) continue;
+            double metres = offset.magnitude * metresPerCell;
+            if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules)) continue;
+            if (!picture.firstSeen.ContainsKey(target.Thing)) picture.firstSeen[target.Thing] = now;
+            RadarIdentity identity = MapComponent_PhobosRadar.Identify(target.Faction, target.Transponder, now - picture.firstSeen[target.Thing], null, rules);
+            picture.Contacts.Add(new RadarContact
+            {
+                Key = target.Thing,
+                Kind = target.Kind,
+                Identity = identity,
+                Label = target.Thing.LabelShortCap,
+                Faction = target.Faction,
+                BearingDegrees = bearing,
+                RangeMetres = metres,
+                Ordinary = target.Faction == Faction.OfPlayer,
+                HeightMetres = target.HeightMetres,
+                Tile = place.tile,
+            });
+            if (Seen.Wants("radio.carried-radar-over-map", vehicle))
+                Seen.Note("radio.carried-radar-over-map", vehicle, target.Thing.LabelShortCap + ", " + metres.ToString("0") + " m");
         }
     }
 

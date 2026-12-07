@@ -91,6 +91,20 @@
       <autopilot>true</autopilot>
       <!-- Its AN/APS-133 weather and mapping radar (secondary: FAS). Unarmed: no sight. -->
       <radar>true</radar>
+      <!-- Its picture (UA3, Framework 0.547.0): its AN/APS-133 given the D'thorga weather radar fitting's figures [authored, from the
+           fitting, to revise]: X band, 5 kW peak, 28 dBi, 120 degrees ahead, aircraft only within 15 km, and the rain. -->
+      <radarSet>
+        <kind>Weather</kind>
+        <megahertz>9375</megahertz>
+        <peakWatts>5000</peakWatts>
+        <gainDbi>28</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>5</noiseFigureDb>
+        <sectorDegrees>120</sectorDegrees>
+        <mountMetres>1.5</mountMetres>
+        <aircraftMetres>15000</aircraftMetres>
+        <showsRain>true</showsRain>
+      </radarSet>
       <sight>None</sight>
       <nightSight>false</nightSight>
       <!-- The AN/AAR-47 missile warning system and AN/ALE-47 flare dispensers (secondary: Airforce Technology); 56 of the Air Force's carry
