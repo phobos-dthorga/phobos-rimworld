@@ -23,6 +23,12 @@ published yet. unless an entry says the owner tested it.
   first. It never brings a raid the storyteller did not send.
 - **Short bursts for a radar**: a switch on each radar. It sends a tenth of the time, so it is found far more slowly, but sees only during
   its bursts, so warnings come later.
+- **Where bearings cross, a diamond** (RV14 in docs/development/radio-visuals.md): a selected mast or vehicle with a direction-finding set
+  draws a yellow diamond round where the newest bearings on one sender cross, as wide as the fix may be off, and narrower as more sets cross.
+
+### Fixed
+
+- **The light band jammer's white patch between its cables** is gone.
 
 ## [0.335.0] - 2026-12-08 - Draft
 
