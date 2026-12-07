@@ -371,4 +371,8 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioWeather_Chart>the weather chart by HF from {TOWN}, on {BAND}</PhobosRadioWeather_Chart>
   <PhobosRadioWeather_Readings>the readings of {TOWN}, upwind</PhobosRadioWeather_Readings>
   <PhobosRadioWeather_FrostSaved>{TOWN} saved its crop from the frost, thanks to the warning {HOME} sent on by radio (+{GOODWILL} goodwill).</PhobosRadioWeather_FrostSaved>
+  <!-- Radio 0.307.0: a pass over us (docs/development/radio-mail-answers.md, MA32). -->
+  <PhobosRadioPass_Subject>A satellite over {TOWN}?</PhobosRadioPass_Subject>
+  <PhobosRadioPass_Words>We hear that {HOME} puts satellites in orbit. Our mail to you waits for hours for one that sees us both, and some days it never comes. Put one over us, and we will hold your mail whatever anyone here says of you, and pay {SILVER} silver toward the launch. We will watch the sky for the next {DAYS} days.</PhobosRadioPass_Words>
+  <PhobosRadioPass_Kept>{TOWN} saw {CALL} pass over, as it asked. It sends {SILVER} silver toward the launch, and holds your mail from now on.</PhobosRadioPass_Kept>
 </LanguageData>

@@ -135,6 +135,12 @@
 
 ### Towns write to you
 
+**A town short of satellite time may ask for a pass over it.** While you have a satellite silo, a town you order mail from with no ground
+way between you, that gets your news, may write now and then: put a satellite over us. **Launch one that passes over the town within
+60 days** (the planner's needs list shows which towns are short, and its trial shows whether a launch would pass over them) and it sends
+500 silver by drop pod, +5 goodwill, and **holds your mail from then on**, whatever its people think of you. A town asks again at most
+every 60 days.
+
 **A town that has had your mail writes when something really happens to it**: a storm that took its mast, a set it bought, new owners. What it writes is what its card and the map show.
 
 - **When something there broke and is still silent, three more replies appear**: **Talk them through the repair** (your best builder whose station reaches them, an hour on the radio; it is back within the day), **Send silver toward it** (100 silver from your stores; to the repair first, then to what they save for) and **Send a set** (a promise of a set of the kind that broke within 15 days; send it by caravan, drop pod or gift, and they put it up as soon as it comes).

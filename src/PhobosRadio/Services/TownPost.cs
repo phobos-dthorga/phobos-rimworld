@@ -107,7 +107,7 @@ public static class TownPost
     }
 
     /// <summary>Whether a town holds the colony's mail whatever its faction's goodwill (MA14, trusted).</summary>
-    public static bool Holds(Settlement town) => Stage(town) >= HoldsFrom;
+    public static bool Holds(Settlement town) => Stage(town) >= HoldsFrom || SatellitePasses.Holds(town);
 
     /// <summary>An answered exchange with a town, or the town's answer to a reply: one exchange's points, shown under <paramref name="letter"/> when a stage is reached.</summary>
     public static void Exchanged(Settlement town, PhobosMessage? letter = null) =>
@@ -128,6 +128,7 @@ public static class TownPost
         }
         // Radio 0.272.0: towns' own promises to the colony.
         TownPromises.Daily();
+        SatellitePasses.Daily();
         // Radio 0.282.0: soil readings sent to towns, and their harvests.
         SoilByPost.Daily();
         // Radio 0.303.0: a home with nobody to tend its sick asks another for a doctor (MA46).

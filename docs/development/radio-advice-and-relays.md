@@ -267,6 +267,9 @@ home is a relay over its region, and mail held at it goes on through the relays 
 on, a chain through it stands only during its passes. It needs nothing new of them. OH10 lets a backbone dish link reach it while
 it is in view, so it can join the backbone as one more node.
 
+**Leaned on by a pass over us** ([MA32 as built](radio-mail-answers.md#step-3-as-built-radar-and-weather-by-mail), Radio 0.307.0): a town short of
+satellite time asks the colony to put one over it, and a satellite that passes over it is the answer; it needs nothing new of them.
+
 **Leaned on by the satellite planner** ([satellite planner](satellite-planner.md), designed 6 Dec 2026, not built): satellites are relays,
 and the planner shows each one's cover through the day once the planet turns under its orbit; it needs nothing new of them.
 
