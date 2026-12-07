@@ -144,6 +144,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [The authors' override contract](vehicle-author-overrides.md) (13 Nov 2026): what another author can set for their vehicles. Record only.
 - [What four new mods teach us](four-mods-study-2026-11-21.md) (21 Nov 2026): Farm and Ranch, Moving Parts, Realistic Rain; LM1 to LM11. LM1, LM2 building.
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
+- [VehicleRaid Framework tie-in](vehicleraid-tie-in.md) (8 Dec 2026): its aircraft on our radar and air defence, soft dependency (NM15). VR1 built.
 
 ### Research and figures
 

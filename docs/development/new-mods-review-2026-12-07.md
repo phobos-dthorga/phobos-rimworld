@@ -1,6 +1,6 @@
 # New mods since 23 Nov: checks, faults found and tie-ins (7 Dec 2026)
 
-**Status (8 Dec 2026):** NF1 to NF3 built (Framework and Patches, Unreleased, 8 Dec 2026; NM2 comes with NF1, since the C-130's dispenser is the framework's); NF6 built as a log line (Patches, the same day); NF4 built the same day in each mod, the oxygen kit's wick on its own (Medical), except the 21 parts' smelt products, a question on the Decisions page (parts-smelt-back); NF5 and the NM tie-ins not built. Until then (7 Dec 2026) record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
+**Status (8 Dec 2026):** NF1 to NF3 built (Framework and Patches, Unreleased, 8 Dec 2026; NM2 comes with NF1, since the C-130's dispenser is the framework's); NF6 built as a log line (Patches, the same day); NF4 built the same day in each mod, the oxygen kit's wick on its own (Medical), except the 21 parts' smelt products, a question on the Decisions page (parts-smelt-back); NF5 and the NM tie-ins not built; VehicleRaid Framework studied (NM15, [below](#vehicleraid-framework-studied-nm15-8-dec-2026)). Until then (7 Dec 2026) record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
 are proposals for the owner; the owner's mod list was refreshed in its own commit the same day. All five of the owner's cards are
 answered (8 Dec 2026, [below](#questions-for-the-owner)): the aircraft faults (NF1 to NF3) go first, then NF4, and the Companion and kit
 session builds the review tool. A handoff for the sessions that build them is in `.local/handoff/2026-12-08-new-mods-fixes.md`.
@@ -205,6 +205,32 @@ No tie-in is sought with Hatshots, Intimacy or DMS Character Editor Support: non
 3. **NM8**: check vehicles through the new gates before the owner builds a base round them.
 4. **NM1 with NM2**, then NM4 (small, and the mail session named it).
 5. **NM6**: Whereabouts by radio.
+
+## VehicleRaid Framework, studied (NM15; 8 Dec 2026)
+
+The owner's card of 8 Dec 2026: "study it first". Research and record only; nothing built.
+
+**The owner's answer (8 Dec 2026): switch it on and build the tie-in, as a soft dependency**: [vehicleraid-tie-in.md](vehicleraid-tie-in.md), VR1 built. The agent's lean had been: switch it on to try, with no tie-in yet. Nothing of ours breaks when the two meet, as far
+as code shows; one question (raiders in our vehicles) is answered only by playing. Try it on a copy of a save first, since it is
+a large mod with a known crash beside Yet another Optimizer (not on the owner's list). A tie-in (our radar and air defence seeing its
+raids, NM15 proper) waits until play shows how its raids arrive.
+
+**What was read.** Its public source ([GitHub](https://github.com/Gabrieel1483/VehicleRaid-Framework), cloned to the sources folder)
+ends on 29 May 2026 with 54 source files; the build in play (Workshop item 3667863988, `gabrieel1482.raidvehicleframework`, its
+1.7 assembly dated 28 Nov 2026) has 479. So the source is far behind, and the findings below come from our decompile of the installed
+build, `.local/decompiled/VehicleRaidFramework-1.7-2026-11-28/` [code].
+
+| Question | Answer | Source |
+| --- | --- | --- |
+| How deep it patches | 189 methods named by attribute (135 prefixes, 122 postfixes, 25 finalizers, no transpilers) and 8 applied by hand, for Vanilla Vehicles Expanded's movement and its own start-up | [code] |
+| Methods we patch too | 17: `CanLaunchWithCargoCapacity`, `DisembarkPawn`, `DynamicDrawPhaseAt`, `TurretRotationTick`, `FireTurret`, `VehiclePathFollower.CostToPayThisTick`, `CompVehicleTurrets.PostExposeData`, the upgrade tab's `DrawButtons`, `Pawn.Kill`, `Pawn_JobTracker.StartJob`, `Projectile.Launch`, both hit reports, `TradeDeal.TryExecute`, `IncidentWorker_Raid.TryGenerateRaidInfo`, `FactionDialogMaker.FactionDialogFor`, `BackCompatibility.GetBackCompatibleType`. `CanMoveFinal` is not among them in this build | [code], our `src/` |
+| Which of those can stop ours | Three prefixes skip the original, each only in its own case: `DisembarkPawn` for its own airborne raid vehicles (it drops the pawn itself), the upgrade tab's buttons for a vehicle not the player's, and `TradeDeal.TryExecute` when a trader's vehicles are over weight (the trade is refused). Our postfix on the trade checks the result, so a refused trade counts nothing in the towns' savings | [code] `VehicleHover_DisembarkPawn_Patch`, `Patch_BlockUpgradeButtons`, `Patch_TradeDeal_TryExecuteWeight`; `src/PhobosRadio/Services/TownSavings.cs` |
+| Do its raiders' vehicles get our systems | Its raid list is drawn from every vehicle Def in the game (`VRF_VehicleKindCache`), so a raid may come in one of ours, carrying our comps: wear, faults, radios. Whether our refusals to move hold up an NPC raid is not shown by code: our caravan refusal applies only off-map, and on a map it is the AI's path that decides [I] | [code] `VRF_VehicleKindCache.cs`; `src/PhobosFramework.Vehicles/Service/Patches.cs` (`CaravanRefusalPatch`) |
+| Gravship fuel, airdrops, trade | Airdrops: it patches the game's `AirdropSkyfaller.SpawnThings` for its own assault drops, not our parachute drops. Trade: the weight rule above, for its traders' vehicles only. Gravships: it keeps gravship vehicles out of its disembark rule (`CrewManager.IsGravshipVehicle`) and does not touch fuel in the methods read | [code] |
+| Cost per tick | Five map components, each gated: two every 300 ticks, one every 60, two only while a raid of theirs is under way. Cheap while no raid is on the map | [code] its `MapComponentTick`s |
+
+**Gotchas if switched on:** a raid may arrive in one of our vehicles; its NPC vehicles' upgrade buttons are hidden (by design);
+an over-weight trader refuses a trade with its own message.
 
 ## Questions for the owner
 

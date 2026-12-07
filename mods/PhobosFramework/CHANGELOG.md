@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.533.0] - 2026-12-08 - Draft
+
+### Added
+
+- **VehicleRaid Framework's aircraft fly to our radar and air defence** (the owner's word of 8 Dec 2026; VR1 in docs/development/
+  vehicleraid-tie-in.md): its raiders' aircraft and hover vehicles were taken for parked, since it marks them airborne in its own way.
+  With it installed, they now show on the radar scope at their height and air defence can engage them. Nothing is needed: without it,
+  nothing changes.
+
 ## [0.532.0] - 2026-12-08 - Draft
 
 ### Fixed
