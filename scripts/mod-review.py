@@ -9,6 +9,8 @@ docs/development/mod-review-tool.md.
     python scripts/mod-review.py --since 2026-11-24     every mod first seen since a date
     python scripts/mod-review.py --online --known       also ask Steam about each item, and judge the feeds' known problems
     python scripts/mod-review.py --harmony              also each mod's Harmony patches, off mods too, and the methods ours patch
+    python scripts/mod-review.py --harmony --defs       also its Defs and XML patches against ours, and tie-in hints from our
+                                                        topic tags (config/mod-review.json); a hint is a lead, never a verdict
     python scripts/mod-review.py accept --apply         the review is read: move the baseline to now
     python scripts/mod-review.py baseline               what the last accepted review saw
 """
@@ -26,13 +28,15 @@ REPORTS = ('review', 'baseline', 'accept')
 
 
 def arguments(argv, config=CONFIG, settings=deploy.SETTINGS_FILE):
-    """The kit's command line: the report (review by default), RimWorld, our prefixes for a review, the settings file."""
+    """The kit's command line: the report (review by default), RimWorld, our prefixes and this repository (for its topic tags and
+    tie-ins, read with --defs) for a review, the settings file."""
     argv = list(argv)
     report = argv.pop(0) if argv and argv[0] in REPORTS else 'review'
     extra = ['--name', 'RimWorld']
     if report == 'review':
         for prefix in json.loads(Path(config).read_text(encoding='utf-8')).get('ourPrefixes', []):
             extra += ['--ours', prefix]
+        extra += ['--repo', str(Path(config).resolve().parents[1])]
     if Path(settings).is_file():
         extra += ['--settings', str(settings)]
     return [report] + extra + argv

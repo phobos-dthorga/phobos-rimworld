@@ -1,9 +1,11 @@
 # A new-mods review tool: design (7 Dec 2026)
 
-**Status (8 Dec 2026):** steps 1 and 2 and most of step 3 built in phobos-modkit 1.215.0 and 1.216.0 (`mod-review`: the baseline, the
-diff, each mod's rules and known problems judged as if switched on, and with `--harmony` its patches and the methods ours patch too;
-`scripts/mod-review.py` here), with the patch reader's gap (NF5) fixed; the Companion plugin in D'thorga Companion 0.161.0. Not built:
-Def clashes for switched-off mods and steps 4 to 7.
+**Status (8 Dec 2026):** steps 1 to 5 built in phobos-modkit 1.215.0 to 1.217.0 (`mod-review`: the baseline, the diff, each mod's
+rules and known problems judged as if switched on; with `--harmony` its patches and the methods ours patch too; with `--defs` its Defs
+and XML patches against ours from a copy of the list in the kit's cache, how many of its Defs the patched-Defs file holds, and tie-in
+hints from `config/mod-review.json`'s topic tags; `scripts/mod-review.py` here), with the patch reader's gap (NF5) fixed; the
+Companion plugin in D'thorga Companion 0.161.0 (it shows steps 1 to 3 so far). The topic tags are agent defaults for the owner to
+revise. Not built: steps 6 and 7.
 
 **Why.** The owner adds mods every few days and asks each time for the same review: what is new or switched off since the last look,
 whether it is safe for the game and our mods, and what it could tie into. The first review ([new-mods-review-2026-12-07.md](new-mods-review-2026-12-07.md))
