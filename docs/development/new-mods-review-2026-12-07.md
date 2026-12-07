@@ -1,7 +1,9 @@
 # New mods since 23 Nov: checks, faults found and tie-ins (7 Dec 2026)
 
 **Status (7 Dec 2026):** record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
-are proposals for the owner; the owner's mod list was refreshed in its own commit the same day.
+are proposals for the owner; the owner's mod list was refreshed in its own commit the same day. Four of the owner's five cards are
+answered (8 Dec 2026, [below](#questions-for-the-owner)); who takes the faults is still open. A handoff for the session that builds the
+fixes is in `.local/handoff/2026-12-08-new-mods-fixes.md`.
 
 **A research record.** The owner, 7 December 2026: "I have added many new mods to my Rimworld game … do not only a bunch of checks
 on them to make sure everything is okay for both my game and our own mods, but also, check for any worthy tie-ins between our mods
@@ -43,11 +45,12 @@ How to read it:
    potemkinvillager.vtolsupplemental`: 88.1 s in both launches with today's list, 87.5 s of it in `VTOLSupplemental.Takeover.Run()`.
    Time to the main menu went from 130 to 187 s (6 to 7 Dec) to 208 to 223 s. Its takeover asks Harmony about every patched method in
    the game once for each mechanic it takes over [code], so a large mod list pays most. The owner can switch a takeover off in its
-   settings (none are off now [tool]); that keeps the older copy, which is what our code expects, but is not measured for speed. A
-   report to its author is offered, not drafted (question 1).
+   settings (none are off now [tool]); that keeps the older copy, which is what our code expects, but is not measured for speed.
+   **Owner (8 Dec 2026): wait a week before any report**, to see whether the mod's next update changes it.
 3. **Our own mods log about 42 "Config error" lines at start** [tool: `triage-log.py`, today's log] (NF4). Most are harmless
-   warnings; three may change play: `PhobosVehicles_FuelPump` and `PhobosVehicles_DepotBay` burn fuel per tick on a Rare ticker, and
-   `PhobosMedical_FieldOxygenKit` has an explosive component the game says needs the Normal ticker.
+   warnings; one changes play: `PhobosMedical_FieldOxygenKit`'s explosive counts its wick down only in `CompTick` [code], which its
+   ticker never calls, so a lit kit never goes off. The fuel pump's and depot bay's messages are cosmetic: both are tanks with a
+   consumption rate of 0 [tool: `query-defs.py patched`].
 4. **Adaptive Vehicle Gate: a player says it "does not work with GTek's vehicles"** [page, 7 Dec 2026], and the owner runs two GTek
    vehicles. Its gates have no Vehicle Framework code [code: its DLL's names], so how vehicles path through them is the open question
    (NM8).
@@ -56,7 +59,7 @@ How to read it:
    a fix on 7 Dec 2026, the date of the installed build [tool]; make sure Steam has updated it before the next start.
 6. **The switched-off mods:** VehicleRaid Framework is the riskiest to switch on (about 278 patches deep in Vehicle Framework, several on
    methods we patch); RimExodus Delta-V is an alpha that needs Launch into empty space, which declares RimWorld 1.6 only; Weathering is
-   the safest and the best fit with our Weather (NM14). Details in [the switched-off mods](#the-switched-off-mods).
+   the safest and the best fit with our Weather (NM14), and the owner keeps it off (8 Dec 2026). Details in [the switched-off mods](#the-switched-off-mods).
 7. **No Def of ours clashes with a new mod's, and no new mod patches our Defs** [tool: `query-defs.py sql`]. The known-problems feed
    has nothing new for this list [tool: `mod-list check --known`], and the newest save passes all 22 save checks [tool].
 
@@ -139,8 +142,13 @@ NF4, our config errors by mod [tool]:
   bottoming wheel set, scrubber rack, hydrophone array, laboratory fittings, analyser bench, sonar transducer, sensor sail, laboratory hull
   section).
 - **Fuel on the wrong ticker:** `PhobosVehicles_FuelPump` and `PhobosVehicles_DepotBay`, "Refuelable component set to consume fuel per
-  tick, but parent tickertype is Rare". Whether they burn fuel as meant is [I].
-- **D'thorga Medical:** `PhobosMedical_FieldOxygenKit`, "CompExplosive requires Normal ticker type". Whether it can go off is [I].
+  tick, but parent tickertype is Rare". Cosmetic: both tanks have `fuelConsumptionRate` 0, and the game raises it whenever
+  `consumeFuelOnlyWhenUsed` is false on a ticker other than Normal [code: `CompProperties_Refuelable.ConfigErrors`]; setting that flag
+  silences it with no change in play.
+- **D'thorga Medical:** `PhobosMedical_FieldOxygenKit`, "CompExplosive requires Normal ticker type". A real fault: the wick counts down
+  only in `CompExplosive.CompTick` [code], so a kit whose wick is lit (by fire or a hit) never explodes.
+- **D'thorga Radio Framework's open-frame buildings:** the game skips this check where `disableImpassableShotOverConfigError` is true
+  [code: `Verse.ThingDef.cs:1975`], which suits masts, launchers and dishes that bullets should pass.
 - **Smaller:** `PhobosCamp_Table` and `PhobosCamp_Stool` list `BuildingsFurniture` twice; `Phobos_CanvasDoor` uses stuff terrain
   affordance without stuff; `PhobosChemistry_LimeKiln` (and its frame) has a construct effect its stuff overrides; four vehicle sustainer
   sounds (`PhobosVehicleSystems_CoolantBoiling`, `KnockDiesel`, `KnockPetrol`, `TurboRush`) use PrioritizeNewest; `PhobosVehicles_C27JCabin`
@@ -172,9 +180,9 @@ the mail answers' rows that wait ([radio-mail-answers.md](radio-mail-answers.md)
 | NM11 | **Asteroid feedstocks for Chemistry** (Drill that asteroid!) | Its asteroid metals → our chemistry inputs | Lets: orbital mining feeds the works · Stops: nothing · Changes: a reason to mine asteroids | XML | Chemistry | Low |
 | NM12 | **RimThunder's lathe into our parts bills** (RimThunder Furniture Rework) | Its lathe → our parts benches' facilities | Lets: the lathe speeds parts making · Stops: nothing · Changes: small | XML | Parts bills | Low |
 | NM13 | **Street lamps with Weather** (RimThunder Furniture Rework, LTS lights) | Night-only lamps → our fog and storm states | Lets: lamps on in fog by day · Stops: nothing · Changes: small | C# hook | Weather | Low |
-| NM14 | **Weathering with our Weather** (Weathering, off) | Our forecasts → its ageing (it reads the weather now, does not choose it) | Lets: a forecast of storms that age buildings faster · Stops: nothing · Changes: upkeep becomes weather-aware | none needed; a forecast line [I] | Weather slice 2 | **Switch on if the owner wants it**; no conflict found |
-| NM15 | **VehicleRaid Framework's raiders and our air defence** (off) | Its raid vehicles → our radar, air defence, living region | Lets: raids with vehicles our defences see · Stops: nothing · Changes: much | C# | Living region, AD | **Study before switching on** (its source is public) |
-| NM16 | **Delta-V and orbit radio** (off) | Its ship flight → OH7, OH8 | Lets: radio between ships in orbit · Stops: nothing · Changes: much | C# | Radio from orbit | **Wait**: an alpha needing a 1.6-only mod; it also changes the game's `Mass` stat |
+| NM14 | **Weathering with our Weather** (Weathering, off) | Our forecasts → its ageing (it reads the weather now, does not choose it) | Lets: a forecast of storms that age buildings faster · Stops: nothing · Changes: upkeep becomes weather-aware | none needed; a forecast line [I] | Weather slice 2 | No conflict found; **owner: Weathering stays off** (8 Dec), so this waits |
+| NM15 | **VehicleRaid Framework's raiders and our air defence** (off) | Its raid vehicles → our radar, air defence, living region | Lets: raids with vehicles our defences see · Stops: nothing · Changes: much | C# | Living region, AD | **Owner: study it first** (8 Dec; its source is public) |
+| NM16 | **Delta-V and orbit radio** (off) | Its ship flight → OH7, OH8 | Lets: radio between ships in orbit · Stops: nothing · Changes: much | C# | Radio from orbit | **Owner: wait** (8 Dec): an alpha needing a 1.6-only mod; it also changes the game's `Mass` stat |
 
 No tie-in is sought with Hatshots, Intimacy or DMS Character Editor Support: none touches what our mods model [A].
 
@@ -182,9 +190,9 @@ No tie-in is sought with Hatshots, Intimacy or DMS Character Editor Support: non
 
 | Mod | Players say [page] | Risk to our mods | Lean [A] |
 | --- | --- | --- | --- |
-| Weathering | Active author; texture baking misses some mods' art; new toggles 6 Dec | Low: stat parts on benches and doors; no Harmony | Switch on if wanted (NM14) |
-| VehicleRaid Framework | Crashes with Yet another Optimizer (not on the owner's list); author asks for lists | High: about 278 patches deep in Vehicle Framework, sharing `CanMoveFinal`, `DisembarkPawn` and `CanLaunchWithCargoCapacity` with us | Leave off until studied (NM15) |
-| RimExodus Delta-V | Alpha; active author | High: about 254 patches on gravship code we read, a `Mass` stat part, needs Launch into empty space (1.6 only) | Wait (NM16) |
+| Weathering | Active author; texture baking misses some mods' art; new toggles 6 Dec | Low: stat parts on benches and doors; no Harmony | Lean was switch on; **owner: leave it off** (8 Dec) |
+| VehicleRaid Framework | Crashes with Yet another Optimizer (not on the owner's list); author asks for lists | High: about 278 patches deep in Vehicle Framework, sharing `CanMoveFinal`, `DisembarkPawn` and `CanLaunchWithCargoCapacity` with us | **Owner: study it first** (8 Dec; NM15) |
+| RimExodus Delta-V | Alpha; active author | High: about 254 patches on gravship code we read, a `Mass` stat part, needs Launch into empty space (1.6 only) | **Owner: wait** (8 Dec; NM16) |
 | Launch into empty space | Last updated Jul 2025; 1.6 only | Low alone | Off unless Delta-V |
 | Location Matters | Active author, fixes landing | Studied already | Stays study-only |
 | Research Commission | Active author | Our telescope tie-in to it stays and is safe off | Owner's choice |
@@ -193,27 +201,31 @@ No tie-in is sought with Hatshots, Intimacy or DMS Character Editor Support: non
 
 1. **NF1, NF2 and NF3 together, done the NF6 way**: the owner's 6 Dec card ("one stock: his") is broken today on six aircraft, and the
    C-130 is new and missing our fixes.
-2. **NF4's three that may change play** (fuel pump, depot bay, oxygen kit), then the rest as one tidy change.
+2. **NF4: the oxygen kit's wick first** (the one that changes play), then the rest as one tidy change.
 3. **NM8**: check vehicles through the new gates before the owner builds a base round them.
 4. **NM1 with NM2**, then NM4 (small, and the mail session named it).
 5. **NM6**: Whereabouts by radio.
 
 ## Questions for the owner
 
-Written to `config/decisions.json` for the Companion's Decisions page:
+**Answered by the owner, 8 Dec 2026** (cards on the Companion's Decisions page):
 
-1. Report the 88-second start-up cost to the VTOL framework's author? Agent's lean: **yes, draft it** (88 s every start is dire on any large
-   list, and the cause is one loop [code]); the owner posts.
-2. Weathering: switch it on? Agent's lean: **yes if you want the look**; no conflict found with ours.
-3. VehicleRaid Framework: Agent's lean: **leave off** until a study of its patches against ours.
-4. Delta-V and Launch into empty space: Agent's lean: **wait** for a 1.7 Launch into empty space and Delta-V's beta.
-5. Which session builds NF1 to NF3 and the review tool? Agent's lean: **NF1 to NF3 first, by whichever session takes aircraft next; the
+- **The VTOL framework's start-up cost: wait a week** before any report, to see whether its next update changes it (check again from
+  15 Dec 2026: `python scripts/startup-impact.py mod potemkinvillager.vtolsupplemental`).
+- **Weathering: leave it off** (against the agent's lean). NM14 waits with it.
+- **VehicleRaid Framework: study it first** (NM15), from its public source, research and record only.
+- **Delta-V and Launch into empty space: wait** (NM16).
+
+Still open, in `config/decisions.json`:
+
+1. Which session builds NF1 to NF3 and the review tool? Agent's lean: **NF1 to NF3 first, by whichever session takes aircraft next; the
    tool by the Companion and kit session, now free**.
 
 ## Who chose what
 
 **Owner (7 Dec 2026):** the review's scope (new mods since 23 Nov, on and off), research and record only, the refresh, asking the open
-sessions, and designing the tool rather than building it here.
+sessions, and designing the tool rather than building it here. **Owner (8 Dec 2026):** wait a week on the start-up report, Weathering
+off, VehicleRaid Framework studied first, Delta-V waits.
 **Agent:** every verdict, lean and ranking, the NF and NM rows, and which findings count as faults, for the owner to revise.
 
 ## Sources
