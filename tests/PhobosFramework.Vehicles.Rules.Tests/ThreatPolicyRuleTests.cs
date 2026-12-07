@@ -8,19 +8,19 @@ public class ThreatPolicyRuleTests
     [Fact]
     public void AClearWayAlwaysGoes()
     {
-        Assert.True(ThreatPolicyRule.Goes(ThreatPolicy.Refuse, 0.01, 0.05));
-        Assert.True(ThreatPolicyRule.Goes(ThreatPolicy.Accept, 0.0, 0.05));
-        Assert.False(ThreatPolicyRule.SaysSo(0.01, 0.05));
+        Assert.True(ThreatPolicyRule.Goes(0.005, 1, false, 0.01));
+        Assert.False(ThreatPolicyRule.SaysSo(0.005, 0.01));
     }
 
     [Fact]
-    public void RefuseStaysAndAcceptGoesAndSaysSo()
+    public void ItGoesUpToTheRiskAllowedAndNoFurther()
     {
-        Assert.False(ThreatPolicyRule.Goes(ThreatPolicy.Refuse, 0.05, 0.05));
-        Assert.True(ThreatPolicyRule.Goes(ThreatPolicy.Accept, 0.9, 0.05));
-        Assert.True(ThreatPolicyRule.SaysSo(0.9, 0.05));
+        Assert.True(ThreatPolicyRule.Goes(0.05, 5, false, 0.01));
+        Assert.False(ThreatPolicyRule.Goes(0.06, 5, false, 0.01));
+        Assert.True(ThreatPolicyRule.Goes(0.2, 25, false, 0.01));
+        Assert.True(ThreatPolicyRule.SaysSo(0.05, 0.01));
     }
 
     [Fact]
-    public void ARoundRefusesByDefault() => Assert.Equal(ThreatPolicy.Refuse, ThreatPolicyRule.RoundDefault);
+    public void IgnoringAirDefencesAlwaysGoes() => Assert.True(ThreatPolicyRule.Goes(0.9, 1, true, 0.01));
 }

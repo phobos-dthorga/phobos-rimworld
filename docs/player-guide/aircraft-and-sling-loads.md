@@ -225,6 +225,8 @@ and can hurt people in its seats. **It comes down at a crash site only if it can
 aircraft within about 40, 90 or 150 km ([where they are](help-from-other-factions.md#missiles-and-radar-stations-on-the-world-map)).
 
 - **You are asked before it goes** where you know of some. **Add a stop on the way to fly round them.**
+- **An aircraft with nobody aboard is not asked.** It flies on when the chance of a hit is no more than **Most risk a crewless aircraft
+  takes** (5% to start), and stays otherwise, saying which sites; **Crewless aircraft ignore air defences** (off to start) sends it regardless.
 - **Fly low and use the hills.** **Destroy the radar station** that warns them, and their missiles reach less far and hit half as often.
 
 **Chaff and flares:**

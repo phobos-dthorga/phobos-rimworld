@@ -113,6 +113,14 @@ public class FrameworkSettings : ModSettings
     /// <summary>The same air defences fire at the player's own aircraft in flight on the world map (Vehicle Framework's part, Flight/EnemySkies; RD14; the owner's card of 5 Dec 2026: "Yes, own setting,
     /// off"). Graded high: an aircraft and its crew can be lost at once.</summary>
     public bool aircraftShotAt;
+    /// <summary>The most chance of a hit a crewless aircraft takes on a leg past known air defences, in whole percent (UA5; the owner's answer of
+    /// 8 Dec 2026: "It depends on the risk as chosen in the main-menu settings"). 5 by default: the agent's choice, for the owner to revise.</summary>
+    public int crewlessRiskPercent = 5;
+    /// <summary>The risks offered, as preset buttons (authored).</summary>
+    public static readonly int[] CrewlessRiskChoices = { 1, 5, 10, 25, 50 };
+    /// <summary>Crewless aircraft fly whatever known air defences lie on the way (the same answer: "another setting ... to ignore completely,
+    /// which is off by default").</summary>
+    public bool crewlessIgnoreDefences;
     /// <summary>A small dot on rows that changed since the player last looked (UI/WhatIsNew.cs; the owner's card of 5 Dec 2026: "Yes, a small mark", with a setting to turn it off).</summary>
     public bool markWhatIsNew = true;
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
@@ -222,6 +230,8 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref friendlyFire, "PhobosFramework_FriendlyFire", false);
         Scribe_Values.Look(ref crashEnemies, "PhobosFramework_CrashEnemies", false);
         Scribe_Values.Look(ref aircraftShotAt, "PhobosFramework_AircraftShotAt", false);
+        Scribe_Values.Look(ref crewlessRiskPercent, "PhobosFramework_CrewlessRiskPercent", 5);
+        Scribe_Values.Look(ref crewlessIgnoreDefences, "PhobosFramework_CrewlessIgnoreDefences", false);
         Scribe_Values.Look(ref markWhatIsNew, "PhobosFramework_MarkWhatIsNew", true);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
@@ -249,7 +259,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.541.0";
+    public const string ModVersion = "0.542.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -523,7 +533,19 @@ public class FrameworkMod : SettingsBookMod
             list.Outdent();
         }
         if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
+        {
             list.Check("PhobosFramework_SettingAircraftShotAt".Translate(), ref s.aircraftShotAt, Defaults.aircraftShotAt, "PhobosFramework_SettingAircraftShotAtDesc".Translate());
+            if (s.aircraftShotAt)
+            {
+                list.Indent();
+                list.Check("PhobosFramework_SettingCrewlessIgnoreDefences".Translate(), ref s.crewlessIgnoreDefences, Defaults.crewlessIgnoreDefences,
+                    "PhobosFramework_SettingCrewlessIgnoreDefencesDesc".Translate());
+                if (!s.crewlessIgnoreDefences)
+                    list.Radio("PhobosFramework_SettingCrewlessRisk".Translate(), ref s.crewlessRiskPercent, Defaults.crewlessRiskPercent, FrameworkSettings.CrewlessRiskChoices,
+                        percent => "PhobosFramework_CrewlessRiskOption".Translate(percent.Named("PERCENT")), null, "PhobosFramework_SettingCrewlessRiskDesc".Translate());
+                list.Outdent();
+            }
+        }
         if (Skies.WorldComponent_PhobosSkies.InUse)
             list.Check("PhobosFramework_SettingFriendlyFire".Translate(), ref s.friendlyFire, Defaults.friendlyFire, "PhobosFramework_SettingFriendlyFireDesc".Translate());
 

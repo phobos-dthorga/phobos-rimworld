@@ -408,21 +408,25 @@ public sealed class CompPhobosRound : VehicleComp
 
     static readonly List<SkyThreat> threats = new();
 
-    /// <summary>Why a crewless round stays for known sites on its next leg, or null when it goes (saying so when it flies into fire).</summary>
+    /// <summary>Why a crewless round stays for known sites on its next leg, or null when it goes (saying so when it flies into fire). The risk it
+    /// takes is the player's setting (Framework 0.542.0).</summary>
     string? ThreatRefusal(RoundStop next)
     {
         PlanetTile from = Vehicle.Spawned ? Vehicle.Map.Tile : Vehicle.GetCaravan()?.Tile ?? PlanetTile.Invalid;
         if (!from.Valid) return null;
         double chance = EnemySkies.KnownRisk(Vehicle, from, new[] { next.tile }, threats);
-        ThreatPolicy policy = ThreatPolicyRule.RoundDefault;
-        if (!ThreatPolicyRule.Goes(policy, chance, Skies.WorthSaying))
+        FrameworkSettings settings = FrameworkMod.Settings;
+        if (!ThreatPolicyRule.Goes(chance, settings.crewlessRiskPercent, settings.crewlessIgnoreDefences, Skies.WorthSaying))
         {
             if (Seen.Wants("aircraft.unattended-refused", Vehicle)) Seen.Note("aircraft.unattended-refused", Vehicle, SkyRule.Percent(chance) + "%");
             return "PhobosRound_WaitThreat".Translate(SkyRule.Percent(chance).Named("CHANCE"), next.Label.Named("PLACE"), EnemySkies.ThreatLines(threats).Named("THREATS")).Resolve();
         }
         if (ThreatPolicyRule.SaysSo(chance, Skies.WorthSaying))
+        {
+            if (Seen.Wants("aircraft.unattended-accepted", Vehicle)) Seen.Note("aircraft.unattended-accepted", Vehicle, SkyRule.Percent(chance) + "%");
             Messages.Message("PhobosRound_FliesIntoThreat".Translate(Vehicle.LabelShort.Named("VEHICLE"), SkyRule.Percent(chance).Named("CHANCE"), next.Label.Named("PLACE")).Resolve(),
                 Vehicle, MessageTypeDefOf.CautionInput, false);
+        }
         return null;
     }
 

@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.541.0, built 8 December 2026 for House D'thorga.
+Version 0.542.0, built 8 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -133,7 +133,9 @@ offers to restart). RimWorld saves only what you change.
 | General | Also in worlds already under way | The same in a world already being played: towns you know may grow or shrink. Off again, their sizes are back | Off |
 | General | Help from other factions can be shot down on its way | Enemies of those who help you have missiles at their larger towns, and radar stations that warn them. What you ask for may be lost on the way, with what you paid. You are told the danger first and can have them go round. Off: everything gets through | **Off** |
 | General | Enemies may go after those who came down (under the one above) | Whoever shot a helper down sometimes sends people to the crash site, some hours after you get there. You are told as you arrive | **Off** |
-| General | Enemy air defences fire at your aircraft (with Vehicle Framework) | The missiles at enemy factions' larger towns fire at your aircraft within their reach on the world map. You are asked before it goes where you know of some. A hit can bring it down with everybody aboard | **Off** |
+| General | Enemy air defences fire at your aircraft (with Vehicle Framework) | The missiles at enemy factions' larger towns fire at your aircraft within their reach on the world map. You are asked before it goes where you know of some; one with nobody aboard goes by the two settings below. A hit can bring it down with everybody aboard | **Off** |
+| General | Crewless aircraft ignore air defences (with Vehicle Framework, under the one above) | An aircraft with nobody aboard flies its round whatever air defences you know of lie on the way, and says when it flies into them | **Off** |
+| General | Most risk a crewless aircraft takes (with Vehicle Framework, under the one above) | An aircraft with nobody aboard flies on when the chance of a hit on its next leg is no more than this, and says so; with more it stays, says which sites, and flies on once the way is clear. 1%, 5%, 10%, 25% or 50% | **5%** |
 | General | Air defences sometimes fire at friends by mistake (with one of the two on) | Factions that are no enemy of a flight have a small chance of shooting at it all the same, and so have your own missile batteries when friends fly in. Hold fire rules yours out | **Off** |
 | General | Mark what changed since you last looked | A small yellow dot beside a row that says something else than when you last had its window or tab open, with what it said before in the tooltip. It is gone the next time. The radar scope's strip and towns' Radio tabs have it, with D'thorga Radio Framework | On |
 | General | Power lines wear, and storms bring them down | A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Power places make less when nobody sees to them for long, and an old line hums on HF. Off: no line falls by itself | On |

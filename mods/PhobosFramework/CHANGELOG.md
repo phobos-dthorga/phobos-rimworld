@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.542.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Two settings for crewless aircraft and air defences** (UA5; your answer on the Decisions page, 8 Dec 2026): **Most risk a crewless
+  aircraft takes** (1%, 5%, 10%, 25% or 50%; 5% to start) decides when an aircraft with nobody aboard flies a leg past air defences you
+  know of: no more than that, it flies on and says so; more, it stays, says which sites and the chance, and flies on once the way is
+  clear. **Crewless aircraft ignore air defences** (off to start) sends it regardless. Both sit under **Enemy air defences fire at your
+  aircraft** in D'thorga Framework's settings. Before this, a crewless round stayed at any risk worth a word.
+
 ## [0.541.0] - 2026-12-08 - Draft
 
 ### For modders

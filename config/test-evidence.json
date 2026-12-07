@@ -420,7 +420,8 @@
     }},
     "2102": {"parts": {
       "it stays and says why": ["aircraft.unattended-refused"],
-      "no box opens": ["aircraft.unattended-launch"]
+      "no box opens": ["aircraft.unattended-launch"],
+      "it flies on with a message saying so": ["aircraft.unattended-accepted"]
     }},
     "2104": {"parts": {
       "the raiders make for the jammer first": [{"key": "radio.jammer-hunted", "variant": "goes-for"}]
