@@ -21,6 +21,14 @@ public static class RadioUpgrades
     public const string SpotJammer = "spotJammer";
     /// <summary>Radio 0.263.0 (JAM4): the follower's receiver on a band jammer with the spot exciter, which puts its spot on whoever it hears.</summary>
     public const string FollowerJammer = "followerJammer";
+    /// <summary>Radio 0.325.0 (JAM6): an aimed array on a band jammer, its forward gain in dBi; its width and back are <see cref="BeamWidthDegrees"/> and <see cref="FrontToBackDb"/>.</summary>
+    public const string JammerBeamDbi = "jammerBeamDbi";
+    /// <summary>Radio 0.325.0 (JAM7): radar horns on a band jammer, the radius it blinds radars across on the map, in cells, and around the home, in world tiles.</summary>
+    public const string RadarJamCells = "radarJamCells", RadarJamTiles = "radarJamTiles";
+    /// <summary>Radio 0.325.0 (JAM5): the protected gap, its notch's depth in dB, and the share of its power each protected place costs.</summary>
+    public const string GapNotchDb = "gapNotchDb", GapShareEach = "gapShareEach";
+    /// <summary>Radio 0.325.0 (JAM11): an amplifier stage (times the watts), cooling (times the hours to hot) and a taller mast (times the radar's reach).</summary>
+    public const string JammerWattsFactor = "jammerWattsFactor", JammerCoolingFactor = "jammerCoolingFactor", JammerMastFactor = "jammerMastFactor";
     /// <summary>An antenna's gain, in dBi: a longer collinear.</summary>
     public const string GainDbi = "gainDbi";
     /// <summary>What an antenna's own improvement adds to its gain on every band, in dB (Radio 0.167.0): more radials, spokes at the ends of a shortened

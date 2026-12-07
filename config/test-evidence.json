@@ -414,6 +414,21 @@
       "The window's title names the colonist, on the go": [{"key": "radio.calls-window-go", "variant": "Opened"}],
       "Call starts the call on the hand-held": [{"key": "radio.calls-window-go", "variant": "Call"}]
     }},
+    "2025": {"parts": {
+      "its inspect pane says twice the watts, and it rests later with cooling": [{"key": "radio.jammer-upgraded", "expect": {"watts": "> 0"}}]
+    }},
+    "2024": {"parts": {
+      "its inspect pane says how many of our nets it keeps clear": [{"key": "radio.jammer-gap", "expect": {"notchDb": "> 0"}}]
+    }},
+    "2023": {"parts": {
+      "a message says our jammer played our broadcast over theirs": [{"key": "radio.over-printed"}]
+    }},
+    "2022": {"parts": {
+      "the aircraft is not seen by their radar": [{"key": "radio.radar-jammer-hides"}]
+    }},
+    "2021": {"parts": {
+      "the rose turns with the beam": [{"key": "radio.jammer-beam"}]
+    }},
     "2019": {"parts": {
       "the jammer's inspect pane says it is following": [{"key": "radio.jammer-follow", "variant": "On"}],
       "a message says the jammer heard them and put its spot on them": [{"key": "radio.jammer-follow", "variant": "Found"}]

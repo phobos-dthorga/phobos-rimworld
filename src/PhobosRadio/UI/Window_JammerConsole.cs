@@ -174,6 +174,16 @@ public sealed class Window_JammerConsole : KitPanel
             case KeyCode.F:
                 if (jammers.Count > 0) refusal = Jammers.ToggleFollow(jammers[selectedJammer]);
                 break;
+            // Radio 0.325.0 (JAM10, JAM6): O over-prints; Q and E turn an aimed beam.
+            case KeyCode.O:
+                if (jammers.Count > 0) refusal = Jammers.ToggleOverPrint(jammers[selectedJammer]);
+                break;
+            case KeyCode.Q:
+                if (jammers.Count > 0) refusal = Jammers.TurnBeam(jammers[selectedJammer], -1);
+                break;
+            case KeyCode.E:
+                if (jammers.Count > 0) refusal = Jammers.TurnBeam(jammers[selectedJammer], 1);
+                break;
             case KeyCode.LeftArrow:
                 band = (band - 1 + bands.Count) % bands.Count;
                 break;
@@ -341,7 +351,7 @@ public sealed class Window_JammerConsole : KitPanel
     void DrawJammer(Rect line, CompJammer jammer, BandDef shown)
     {
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, Color.white))
-            Widgets.Label(new Rect(line.x + 6f, line.y + 2f, line.width - 200f, 24f), jammer.parent.LabelCap.Truncate(line.width - 200f));
+            Widgets.Label(new Rect(line.x + 6f, line.y + 2f, line.width - 220f, 24f), jammer.parent.LabelCap.Truncate(line.width - 220f));
         (string state, Color colour) = jammer.Resting ? ("PhobosJammer_PillResting".Translate().Resolve(), KitColours.Caution)
             : !jammer.HasPower ? ("PhobosJammer_PillNoPower".Translate().Resolve(), KitColours.Bad)
             : jammer.Live ? ("PhobosJammer_PillSending".Translate().Resolve(), KitColours.Bad)
@@ -366,6 +376,19 @@ public sealed class Window_JammerConsole : KitPanel
         if (KitButtons.Act(pick, covered ? "PhobosJammer_Free".Translate(shown.ShortLabel.Named("BAND")) : "PhobosJammer_Jam".Translate(shown.ShortLabel.Named("BAND")), cannot))
             ToggleBand(jammer, shown);
         if (jammer.Props.picksBands) DrawSpotButtons(new Rect(line.xMax - 184f, line.y + 32f, 180f, SpotButtonsHeight), jammer, shown);
+        if (jammer.Aimed) DrawRose(new Rect(line.xMax - 214f, line.y + 4f, 24f, 24f), jammer);
+    }
+
+    /// <summary>Radio 0.325.0 (JAM6): the bearing rose, a ring with the beam's line, drawn only for an aimed jammer while the console is open.</summary>
+    static void DrawRose(Rect rect, CompJammer jammer)
+    {
+        Vector2 centre = rect.center;
+        float radius = rect.width / 2f;
+        Widgets.DrawBoxSolid(rect, KitColours.Dim * new Color(1f, 1f, 1f, 0.25f));
+        double radians = jammer.BeamBearing * System.Math.PI / 180.0;
+        var tip = new Vector2(centre.x + radius * (float)System.Math.Sin(radians), centre.y - radius * (float)System.Math.Cos(radians));
+        Widgets.DrawLine(centre, tip, jammer.Live ? KitColours.Bad : KitColours.Quiet, 2f);
+        TooltipHandler.TipRegion(rect, Jammers.BearingText(jammer.BeamBearing));
     }
 
     /// <summary>Radio 0.248.0 (JAM3): the spot's buttons, for the mouse: switch to a spot or back, move it, widen or narrow it.</summary>

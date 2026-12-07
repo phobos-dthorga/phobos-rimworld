@@ -54,6 +54,7 @@
   <PhobosRadioPropaganda_Pirate>A pirate station of {FACTION} near {SETTLEMENT} was on the air tonight, preaching {IDEO}: {HEARD} of ours heard it, {JAMMED} were spared by our jamming.</PhobosRadioPropaganda_Pirate>
   <PhobosRadioPropaganda_Propaganda>{FACTION}'s station at {SETTLEMENT} broadcast for {IDEO} tonight: {HEARD} of ours heard it, {JAMMED} were spared by our jamming.</PhobosRadioPropaganda_Propaganda>
   <PhobosRadioPropaganda_Countered>{FACTION}'s station at {SETTLEMENT} broadcast for {IDEO} tonight, but our own broadcast evening drowned it out: {HEARD} of ours were on the air.</PhobosRadioPropaganda_Countered>
+  <PhobosRadioPropaganda_OverPrinted>{FACTION}'s station at {SETTLEMENT} broadcast for {IDEO} tonight, but our jammer played our own broadcast over it: {HEARD} of ours heard ours instead.</PhobosRadioPropaganda_OverPrinted>
   <PhobosRadioPropaganda_SiteLabel>{FACTION} pirate station</PhobosRadioPropaganda_SiteLabel>
   <PhobosRadioPropaganda_FixedLabel>Pirate station found</PhobosRadioPropaganda_FixedLabel>
   <PhobosRadioPropaganda_FixedText>Night after night our operators took bearings on {FACTION}'s pirate station with the beam antenna, and the lines cross. We know where it is now.\n\nIt is held, as you would expect. Take it, and the broadcasts stop for a good while.</PhobosRadioPropaganda_FixedText>

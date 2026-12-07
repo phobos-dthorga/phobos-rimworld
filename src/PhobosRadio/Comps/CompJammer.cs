@@ -67,6 +67,11 @@ public class CompJammer : ThingComp
     // Radio 0.263.0 (JAM4): following, with the follower's receiver fitted; the hour it last listened (not saved: it listens again after a load).
     bool following;
     int followedHour = -1;
+    // Radio 0.325.0 (slice 20): the aimed array's bearing, degrees clockwise from north (JAM6); over-printing our own broadcast (JAM10); the
+    // places of the colony's own nets the protected gap notches out, one bit a place (JAM5: derived, never saved, gathered at the rare tick).
+    float beamBearing;
+    bool overPrinting;
+    ulong gapSteps;
 
     public CompProperties_Jammer Props => (CompProperties_Jammer)props;
 
@@ -81,6 +86,51 @@ public class CompJammer : ThingComp
     /// <summary>The frequencies it covers, as the emitter list wants them: null for every band; one slice for a spot (Radio 0.248.0).</summary>
     public IReadOnlyList<FloatRange>? Mhz => Spot ? mhz ??= Jammers.SliceRanges(spotBand!, SpotStep, spotWidth)
         : Props.picksBands ? mhz ??= Jammers.RangesFor(bands) : null;
+    /// <summary>The watts it sends out now (Radio 0.325.0): its own, times an amplifier stage's, less the protected gap's share.</summary>
+    public float Watts => Props.radiatedWatts * Figure(RadioUpgrades.JammerWattsFactor, 1f) * (1f - GapShare);
+    /// <summary>How many hours of sending heat it to its limit: an amplifier stage heats it faster, cooling slower (Radio 0.325.0, JAM11).</summary>
+    public float HoursToHot => Props.hoursToHot * Figure(RadioUpgrades.JammerCoolingFactor, 1f) / Mathf.Max(1f, Figure(RadioUpgrades.JammerWattsFactor, 1f));
+    /// <summary>Its draw's share while sending: an amplifier stage draws as many times more as it sends (Radio 0.325.0).</summary>
+    public float DrawFactor => Figure(RadioUpgrades.JammerWattsFactor, 1f);
+
+    /// <summary>Whether the aimed array is fitted (Radio 0.325.0, JAM6), and its forward gain, half-power width and front-to-back ratio.</summary>
+    public bool Aimed => BeamDbi > 0f;
+    public float BeamDbi => Figure(RadioUpgrades.JammerBeamDbi, 0f);
+    public float BeamWidth => Figure(RadioUpgrades.BeamWidthDegrees, 50f);
+    public float FrontToBack => Figure(RadioUpgrades.FrontToBackDb, 20f);
+    /// <summary>Where the beam points, degrees clockwise from north.</summary>
+    public float BeamBearing => beamBearing;
+
+    /// <summary>The radius it blinds radars across on the map, in cells; 0 without the radar horns (Radio 0.325.0, JAM7). A taller mast reaches
+    /// further, and more watts further again, by the square root (the burn-through sum's jammer term falls as the square of distance).</summary>
+    public float RadarCells => RadarReach(RadioUpgrades.RadarJamCells);
+    /// <summary>The same, around its home on the world, in tiles.</summary>
+    public float RadarTiles => RadarReach(RadioUpgrades.RadarJamTiles);
+    float RadarReach(string key)
+    {
+        float radius = Figure(key, 0f);
+        return radius <= 0f ? 0f : radius * Figure(RadioUpgrades.JammerMastFactor, 1f) * Mathf.Sqrt(Mathf.Max(1f, Figure(RadioUpgrades.JammerWattsFactor, 1f)));
+    }
+
+    /// <summary>The protected gap's notch, in dB; 0 without it (Radio 0.325.0, JAM5).</summary>
+    public float GapNotchDb => Figure(RadioUpgrades.GapNotchDb, 0f);
+    /// <summary>The colony's places it notches out, one bit a place.</summary>
+    public ulong GapSteps => GapNotchDb > 0f ? gapSteps : 0UL;
+    /// <summary>The share of its power the notches cost: a share each, never more than half [authored].</summary>
+    public float GapShare => GapNotchDb <= 0f ? 0f : Mathf.Min(0.5f, Figure(RadioUpgrades.GapShareEach, 0.05f) * PlacesIn(gapSteps));
+
+    /// <summary>Whether it plays our own broadcast over a pirate or propaganda station instead of noise (Radio 0.325.0, JAM10): it needs the spot exciter.</summary>
+    public bool OverPrinting => overPrinting && SpotFitted;
+
+    float Figure(string key, float own) => RadioUpgrades.Figure(parent, key, own);
+
+    internal static int PlacesIn(ulong steps)
+    {
+        int count = 0;
+        for (; steps != 0; steps &= steps - 1) count++;
+        return count;
+    }
+
     public bool HasPower => power is not { PowerOn: false } && !parent.IsBrokenDown() && !Services.RadioPulse.Tripped(parent);
 
     /// <summary>Whether it sends noise now: power, switched to send, not resting, and (for a band jammer) a band picked or a spot set.</summary>
@@ -138,6 +188,8 @@ public class CompJammer : ThingComp
         Scribe_Values.Look(ref spotStep, "PhobosJammerSpotStep", -1);
         Scribe_Values.Look(ref spotWidth, "PhobosJammerSpotWidth");
         Scribe_Values.Look(ref following, "PhobosJammerFollowing");
+        Scribe_Values.Look(ref beamBearing, "PhobosJammerBeamBearing");
+        Scribe_Values.Look(ref overPrinting, "PhobosJammerOverPrinting");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             bands ??= new List<BandDef>();
@@ -189,6 +241,26 @@ public class CompJammer : ThingComp
         followedHour = -1;
     }
 
+    internal void SetBearing(float to)
+    {
+        beamBearing = to;
+        pending = true;
+    }
+
+    internal void SetOverPrinting(bool on)
+    {
+        overPrinting = on;
+        pending = true;
+    }
+
+    /// <summary>The colony's places the gap notches out, gathered at the rare tick; the radio told when they change.</summary>
+    internal void SetGapSteps(ulong steps)
+    {
+        if (steps == gapSteps) return;
+        gapSteps = steps;
+        pending = true;
+    }
+
     internal void SetHeat(float to, bool rest)
     {
         if (rest != resting) pending = true;
@@ -202,7 +274,7 @@ public class CompJammer : ThingComp
         if (!parent.Spawned) return;
         Jammers.TickRare(this);
         // The game sets a machine's draw again whenever its net changes, so the standby draw is put on top here, as the telescope's radar is.
-        if (power is { PowerOn: true }) power.PowerOutput = -power.Props.PowerConsumption * (Live ? 1f : Props.standbyShare);
+        if (power is { PowerOn: true }) power.PowerOutput = -power.Props.PowerConsumption * (Live ? DrawFactor : Props.standbyShare);
         // The emitter list keeps a map's emitters for a second, so the radio is told of a change at the next rare tick, after that has passed.
         if (pending)
         {
@@ -229,6 +301,22 @@ public class CompJammer : ThingComp
             isActive = () => sending,
             toggleAction = () => Jammers.SetSending(this, !sending),
         };
+        // Radio 0.325.0 (JAM6, JAM10): the beam and over-printing, also at the console.
+        if (Aimed)
+        {
+            string desc = "PhobosJammer_TurnDesc".Translate(Jammers.BearingText(beamBearing).Named("BEARING")).Resolve();
+            yield return new Command_Action { defaultLabel = "PhobosJammer_TurnLeft".Translate(), defaultDesc = desc, icon = TexUI.RotLeftTex, action = () => Jammers.TurnBeam(this, -1) };
+            yield return new Command_Action { defaultLabel = "PhobosJammer_TurnRight".Translate(), defaultDesc = desc, icon = TexUI.RotRightTex, action = () => Jammers.TurnBeam(this, 1) };
+        }
+        if (Props.picksBands && SpotFitted)
+            yield return new Command_Toggle
+            {
+                defaultLabel = "PhobosJammer_OverPrint".Translate(),
+                defaultDesc = "PhobosJammer_OverPrintDesc".Translate(),
+                icon = parent.def.uiIcon,
+                isActive = () => OverPrinting,
+                toggleAction = () => Jammers.ToggleOverPrint(this),
+            };
     }
 }
 

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using Phobos.Framework.Emitters;
 using Phobos.Framework.Persistence;
+using BurnThroughRule = Phobos.Framework.Rules.BurnThroughRule;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -100,8 +101,9 @@ public static class Jammers
             if (jammer.parent.Map != map || !jammer.Live) continue;
             string kind = jammer.Spot ? "spot" : jammer.Props.picksBands ? "band" : "barrage";
             if (Seen.Wants("radio.jammer-building", jammer.parent, kind))
-                Seen.Note("radio.jammer-building", jammer.parent, jammer.Props.radiatedWatts.ToString("0") + " W over " + SpanText(jammer), kind);
-            yield return Emitter.Jammer(jammer.parent.TrueCenter(), 0f, jammer.parent.Faction, jammer.parent, jammer.Props.radiatedWatts, jammer.Mhz);
+                Seen.Note("radio.jammer-building", jammer.parent, jammer.Watts.ToString("0") + " W over " + SpanText(jammer), kind);
+            // Radio 0.325.0 (JAM7): with the radar horns, a radius in cells, so the map's radars (ours and raiders' vehicles') take it by burn-through.
+            yield return Emitter.Jammer(jammer.parent.TrueCenter(), jammer.RadarCells, jammer.parent.Faction, jammer.parent, jammer.Watts, jammer.Mhz);
         }
     }
 
@@ -273,7 +275,7 @@ public static class Jammers
     {
         double span = SpanHz(jammer);
         if (span <= 0) return 0f;
-        double dbwPerHz = 10.0 * System.Math.Log10(jammer.Props.radiatedWatts / span);
+        double dbwPerHz = 10.0 * System.Math.Log10(jammer.Watts / span);
         return Mathf.Clamp01((float)((dbwPerHz + 60.0) / 30.0));
     }
 
@@ -307,16 +309,28 @@ public static class Jammers
         const float hourTicks = GenDate.TicksPerHour;
         float heat = jammer.Heat;
         bool sends = jammer.Live;
-        heat += sends ? GenTicks.TickRareInterval / (jammer.Props.hoursToHot * hourTicks) : -GenTicks.TickRareInterval / (jammer.Props.hoursToCool * hourTicks);
+        heat += sends ? GenTicks.TickRareInterval / (jammer.HoursToHot * hourTicks) : -GenTicks.TickRareInterval / (jammer.Props.hoursToCool * hourTicks);
         heat = Mathf.Clamp01(heat);
         // Radio 0.263.0 (JAM4): a follower listens while it has power, sending or not.
         if (jammer.Following && jammer.HasPower) Follow(jammer);
+        // Radio 0.325.0 (JAM5): the protected gap finds the colony's own nets by itself (the owner: "everything's automated by computers").
+        // Seen in play (Radio 0.325.0, row 2025): an amplifier stage or cooling at work, with what they make of its watts and hours.
+        if (sends && (jammer.DrawFactor != 1f || jammer.HoursToHot != jammer.Props.hoursToHot) && Seen.Wants("radio.jammer-upgraded", jammer.parent))
+            Seen.Note("radio.jammer-upgraded", jammer.parent, jammer.Watts.ToString("0") + " W, " + jammer.HoursToHot.ToString("0") + " h to hot", null,
+                new[] { new KeyValuePair<string, double>("watts", jammer.Watts), new KeyValuePair<string, double>("hoursToHot", jammer.HoursToHot) });
+        if (jammer.GapNotchDb > 0f)
+        {
+            jammer.SetGapSteps(sends ? OurPlaces(jammer.parent.Map) : 0UL);
+            if (jammer.GapSteps != 0 && Seen.Wants("radio.jammer-gap", jammer.parent))
+                Seen.Note("radio.jammer-gap", jammer.parent, CompJammer.PlacesIn(jammer.GapSteps) + " of our nets kept clear", null,
+                    new[] { new KeyValuePair<string, double>("notchDb", jammer.GapNotchDb) });
+        }
         bool rest = jammer.Resting;
         if (!rest && heat >= 1f)
         {
             rest = true;
             Messages.Message("PhobosJammer_Rests".Translate(jammer.parent.LabelShort.Named("JAMMER")), jammer.parent, MessageTypeDefOf.NeutralEvent, historical: false);
-            if (Seen.Wants("radio.jammer-rest", jammer.parent)) Seen.Note("radio.jammer-rest", jammer.parent, jammer.Props.hoursToHot.ToString("0") + " h to hot");
+            if (Seen.Wants("radio.jammer-rest", jammer.parent)) Seen.Note("radio.jammer-rest", jammer.parent, jammer.HoursToHot.ToString("0") + " h to hot");
         }
         else if (rest && heat <= jammer.Props.restUntil) rest = false;
         jammer.SetHeat(heat, rest);
@@ -333,11 +347,99 @@ public static class Jammers
         text.Append('\n');
         string state = jammer.Resting ? "PhobosJammer_StateResting".Translate().Resolve()
             : !jammer.HasPower ? "PhobosJammer_StateNoPower".Translate().Resolve()
-            : jammer.Live ? "PhobosJammer_StateSending".Translate(jammer.Props.radiatedWatts.ToString("N0").Named("WATTS")).Resolve()
+            : jammer.Live ? "PhobosJammer_StateSending".Translate(jammer.Watts.ToString("N0").Named("WATTS")).Resolve()
             : "PhobosJammer_StateStandby".Translate().Resolve();
         text.Append(state).Append('\n');
         text.Append("PhobosJammer_Heat".Translate(jammer.Heat.ToStringPercent().Named("HEAT")).Resolve());
+        if (jammer.Aimed) text.Append('\n').Append("PhobosJammer_Beam".Translate(BearingText(jammer.BeamBearing).Named("BEARING"), jammer.BeamDbi.ToString("0").Named("GAIN")).Resolve());
+        if (jammer.RadarCells > 0f) text.Append('\n').Append("PhobosJammer_RadarReach".Translate(jammer.RadarCells.ToString("0").Named("CELLS"), jammer.RadarTiles.ToString("0.#").Named("TILES")).Resolve());
+        if (jammer.GapNotchDb > 0f) text.Append('\n').Append("PhobosJammer_Gap".Translate(CompJammer.PlacesIn(jammer.GapSteps).Named("COUNT"), jammer.GapShare.ToStringPercent().Named("SHARE")).Resolve());
+        if (jammer.OverPrinting) text.Append('\n').Append("PhobosJammer_OverPrintingNow".Translate().Resolve());
         return text.ToString();
+    }
+
+    // ---- Slice 20 (Radio 0.325.0): aimed, radar, over-printing, the gap ----
+
+    /// <summary>How far one press turns an aimed jammer's beam, in degrees: sixteen points of the compass [authored].</summary>
+    public const float BeamStep = 22.5f;
+
+    /// <summary>Turns an aimed jammer's beam by steps, clockwise for a positive number (JAM6). Null when done; the reason when refused.</summary>
+    public static string? TurnBeam(CompJammer jammer, int steps)
+    {
+        if (!jammer.Aimed) return "PhobosJammer_BeamNeedsArray".Translate().Resolve();
+        jammer.SetBearing((float)BeamRule.Normalise(jammer.BeamBearing + steps * BeamStep));
+        if (Seen.Wants("radio.jammer-beam", jammer.parent))
+            Seen.Note("radio.jammer-beam", jammer.parent, BearingText(jammer.BeamBearing), null, new[] { new KeyValuePair<string, double>("bearing", jammer.BeamBearing) });
+        return null;
+    }
+
+    /// <summary>A bearing as players read it: degrees and the compass point.</summary>
+    public static string BearingText(float bearing)
+    {
+        string[] points = { "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW" };
+        int point = Mathf.RoundToInt(bearing / BeamStep) % points.Length;
+        return bearing.ToString("000") + "\u00B0 " + points[point];
+    }
+
+    /// <summary>The bearing from a jammer's cell to another, degrees clockwise from north (the map's +z), for the beam's gain toward it.</summary>
+    public static double BearingTo(IntVec3 from, IntVec3 to) => BeamRule.Normalise(System.Math.Atan2(to.x - from.x, to.z - from.z) * 180.0 / System.Math.PI);
+
+    /// <summary>Switches a jammer with the spot exciter to over-print a pirate or propaganda station with our own broadcast, or back to noise (JAM10).</summary>
+    public static string? ToggleOverPrint(CompJammer jammer)
+    {
+        if (!jammer.Props.picksBands) return "PhobosJammer_CoversAll".Translate().Resolve();
+        if (!jammer.OverPrinting && !jammer.SpotFitted) return "PhobosJammer_SpotNeedsExciter".Translate().Resolve();
+        jammer.SetOverPrinting(!jammer.OverPrinting);
+        return null;
+    }
+
+    /// <summary>
+    /// Whether a live over-printing jammer on this map covers a station on the air at this band and place (JAM10): its spot on it, or the
+    /// whole band picked. Listeners then hear ours instead, which counts as the evening's counter-broadcast. Cost: a walk of the jammers, once
+    /// an hour per station in the broadcast hours.
+    /// </summary>
+    public static CompJammer? OverPrints(Map map, BandDef band, in BandPlace place)
+    {
+        for (int i = 0; i < all.Count; i++)
+        {
+            CompJammer jammer = all[i];
+            if (jammer.parent.Map != map || !jammer.Live || !jammer.OverPrinting) continue;
+            if (jammer.Spot ? SpotReaches(jammer, band, place) : jammer.Bands.Contains(band)) return jammer;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// The colony's own nets' places on a map, one bit a place, for the protected gap (JAM5): every powered station of ours the net counted.
+    /// Read at the jammer's rare tick, never inside the noise snapshot (which the net's own pass makes).
+    /// </summary>
+    static ulong OurPlaces(Map map)
+    {
+        ulong steps = 0;
+        IReadOnlyList<CompRadio> stations = RadioNet.For(map).Stations;
+        for (int i = 0; i < stations.Count; i++)
+            if (stations[i].parent.Faction == Faction.OfPlayer) steps |= 1UL << Mathf.Clamp(BandPlaces.Step(stations[i]), 0, 63);
+        return steps;
+    }
+
+    /// <summary>
+    /// How far another faction's radar at <paramref name="site"/> still sees a traveller near one of the player's homes through a radar jammer
+    /// there (JAM7, with the burn-through sum, RD5), in world tiles; infinite where none covers it. The field is the jammer's radius in tiles
+    /// around its home; a traveller outside every field is not hidden. Cost: a walk of the jammers, only when another faction's radar is asked
+    /// about one of the player's aircraft.
+    /// </summary>
+    public static double RadarSeesThroughTiles(PlanetTile site, PlanetTile at)
+    {
+        double through = double.PositiveInfinity;
+        for (int i = 0; i < all.Count; i++)
+        {
+            CompJammer jammer = all[i];
+            float radius = jammer.RadarTiles;
+            if (radius <= 0f || !jammer.Live || jammer.parent.Faction != Faction.OfPlayer || jammer.parent.Map is not { } map) continue;
+            if (!WorldPlaces.SameLayer(map.Tile, at) || WorldPlaces.TilesApart(map.Tile, at) > radius) continue;
+            through = System.Math.Min(through, BurnThroughRule.Range(WorldPlaces.TilesApart(map.Tile, site), radius));
+        }
+        return through;
     }
 
     /// <summary>The bands' short names, joined.</summary>

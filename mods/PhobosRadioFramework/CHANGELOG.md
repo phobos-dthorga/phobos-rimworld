@@ -5,6 +5,34 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.325.0] - 2026-12-08 - Draft
+
+**Jammers: slice 20** (docs/development/radio-jammers.md, "Slice 20 as built"; the owner's cards of 8 Dec 2026: aimed, then radar, then
+over-printing, then the gap, with the jammer upgrades).
+
+### Added
+
+- **An aimed array for the band jammers** (JAM6): an upgrade whose noise goes mostly one way, about 10 dBi where it points and 20 dB
+  down behind. Turned a sixteenth of the way round from the jammer's buttons or Q and E at the console, which draws a bearing
+  rose beside the jammer.
+- **Radar horns and a taller mast** (JAM7): with the horns fitted, a sending jammer blinds hostile radars by the burn-through sum,
+  across 40 cells of the map (raiders' radar vehicles) and 3 world tiles around the home (other factions' radar stations looking at our
+  aircraft). Our own radars and friends' are not troubled. The taller mast reaches half as far again.
+- **Over-printing** (JAM10): a band jammer with the spot exciter may play our own broadcast over a pirate or propaganda station it
+  covers instead of noise (the Over-print button, or O at the console). Our people hear ours, which counts as the evening's
+  counter-broadcast without anyone on the air.
+- **The protected gap** (JAM5): an upgrade after the spot exciter that finds the colony's own nets' places by itself, with no colonist
+  to set it up (the owner's card: "everything's automated by computers"), and notches the jammer's noise 35 dB at each, at 5% of its
+  power a place, never more than half.
+- **An amplifier stage and jammer cooling** (JAM11), inside the cabinet, on every jammer: twice the watts (with twice the draw and
+  twice the heat), and twice as long before it must rest.
+
+### For modders
+
+- New upgrade figures: jammerBeamDbi (with beamWidthDegrees and frontToBackDb), radarJamCells, radarJamTiles,
+  jammerMastFactor, jammerWattsFactor, jammerCoolingFactor, gapNotchDb and gapShareEach. New saved keys on a jammer:
+  PhobosJammerBeamBearing, PhobosJammerOverPrinting.
+
 ## [0.324.0] - 2026-12-08 - Draft
 
 ### Added

@@ -126,6 +126,13 @@ public static class RadioPropaganda
         int heard = 0, jammed = 0;
         // Radio 0.248.0 (JAM9): on its own band and place, no longer always the 2 m band.
         (BandDef? airBand, Physics.BandPlace airPlace) = AirOf(station, map, rules);
+        // Radio 0.325.0 (JAM10): a jammer over-printing them puts ours over theirs, which counts as the evening's counter-broadcast.
+        CompJammer? printer = airBand == null ? null : Jammers.OverPrints(map, airBand, airPlace);
+        if (printer != null)
+        {
+            countered = true;
+            if (Seen.Wants("radio.over-printed", printer.parent)) Seen.Note("radio.over-printed", printer.parent, station.Faction.Name + " on " + airBand!.ShortLabel);
+        }
         if (airBand != null && Seen.Wants("radio.pirate-band", null, airBand.path == BandPath.Hf ? "hf" : "vhf"))
             Seen.Note("radio.pirate-band", null, station.Faction.Name + ", " + airBand.ShortLabel + " " + BandPlaces.FrequencyText(BandPlaces.MHzOf(airBand, airPlace)),
                 airBand.path == BandPath.Hf ? "hf" : "vhf");
@@ -149,9 +156,9 @@ public static class RadioPropaganda
         if ((heard > 0 || jammed > 0) && (!loggedDay.TryGetValue(station.Faction, out int last) || last != day))
         {
             loggedDay[station.Faction] = day;
-            string key = countered ? "PhobosRadioPropaganda_Countered" : station.Pirate ? "PhobosRadioPropaganda_Pirate" : "PhobosRadioPropaganda_Propaganda";
+            string key = printer != null ? "PhobosRadioPropaganda_OverPrinted" : countered ? "PhobosRadioPropaganda_Countered" : station.Pirate ? "PhobosRadioPropaganda_Pirate" : "PhobosRadioPropaganda_Propaganda";
             string text = key.Translate(station.Faction.Name.Named("FACTION"), station.Settlement.LabelCap.Named("SETTLEMENT"), theirs.name.Named("IDEO"),
-                heard.Named("HEARD"), jammed.Named("JAMMED")).Resolve();
+                (printer != null ? heard + jammed : heard).Named("HEARD"), jammed.Named("JAMMED")).Resolve();
             RadioLog.Add(RadioLogKind.World, text);
             Messages.Message(text, MessageTypeDefOf.NeutralEvent, historical: false);
             if (Seen.Wants("radio.propaganda", null, countered ? "countered" : station.Pirate ? "pirate" : "propaganda"))

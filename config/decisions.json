@@ -2,84 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "slice-20-order",
-      "question": "In what order should slice 20's four jammer pieces be built?",
-      "context": "Slice 20 is ready now that slices 14 and 18 are built: aimed antennas (JAM6), the radar jammer (JAM7), over-printing (JAM10) and the protected gap (JAM5). The record lists them gap, over-printing, aimed, radar.",
-      "options": [
-        {
-          "id": "aimed-first",
-          "label": "Aimed, radar, over-printing, gap",
-          "detail": "Aimed antennas first: smallest, and it spares your colony and allies behind the jammer. Then the radar jammer, over-printing, and the gap last"
-        },
-        {
-          "id": "as-written",
-          "label": "As the record lists them",
-          "detail": "The protected gap, over-printing, aimed antennas, the radar jammer"
-        },
-        {
-          "id": "radar-first",
-          "label": "The radar jammer first",
-          "detail": "Hides your aircraft near home from enemy radar stations, tying jammers into the air defence work; the rest after"
-        },
-        {
-          "id": "hold",
-          "label": "Hold slice 20",
-          "detail": "Test slices 14 and 18 in play before any more jamming"
-        }
-      ],
-      "lean": "aimed-first",
-      "why": "Aimed antennas are the smallest piece and make every jammer built so far less of a nuisance to your own and your friends; the radar jammer adds the most play; the gap overlaps most with what slice 18 already does, so it goes last",
-      "from": "docs/development/radio-jammers.md#an-order-of-slices-a",
-      "asked": "2026-12-06"
-    },
-    {
-      "id": "protected-gap-size",
-      "question": "How big should the protected gap (JAM5) be, now that stations can move their place in a band?",
-      "context": "Slice 18 already lets you move your own stations away from a spot with Place in band, which does half the gap's job. The gap still matters for a jammer covering a whole band, where there is nowhere to move to.",
-      "options": [
-        {
-          "id": "simple",
-          "label": "Simple",
-          "detail": "Your own nets in a jammed band stay clear at a share of the jammer's power; no colonist's job"
-        },
-        {
-          "id": "full",
-          "label": "As designed",
-          "detail": "A notch per net costs power and a colonist's set-up job at the jammer; a moved net needs setting up again"
-        },
-        {
-          "id": "drop",
-          "label": "Drop it",
-          "detail": "Place in band and the spot jammer are enough"
-        }
-      ],
-      "lean": "simple",
-      "why": "Moving a station already covers the spot jammer's case; a power share keeps the barrage and band jammers usable without a job per net to maintain",
-      "from": "docs/development/radio-jammers.md#the-jammers-jam1-to-jam7",
-      "asked": "2026-12-06"
-    },
-    {
-      "id": "recording-before-slice-20",
-      "question": "Should slice 20 wait for a performance recording with a spot jammer sending?",
-      "context": "Slice 18 changed how jamming is shared out, and the radio's rule is performance first. The before for every overnight slice is the recording 20261206-085321.",
-      "options": [
-        {
-          "id": "record-first",
-          "label": "Record first",
-          "detail": "You record a busy colony with a spot jammer sending; slice 20 is built after, with a clean before"
-        },
-        {
-          "id": "build-now",
-          "label": "Build now",
-          "detail": "Slice 20 goes ahead; one recording later covers slices 14, 18 and 20 together"
-        }
-      ],
-      "lean": "record-first",
-      "why": "Measuring slices 14 and 18 alone tells which one costs what; mixed with slice 20 a cost could not be placed",
-      "from": "docs/development/frameworks-to-gather-2026-12-06.md#the-order",
-      "asked": "2026-12-06"
-    },
-    {
       "id": "marine-radar-wait",
       "question": "Should the marine radar (slice 22) keep waiting for the boats to be tested in game?",
       "context": "The marine radar (RMV5) sees other boats and the coast, and aircraft flying low, on surface boats only, never submarines. It was skipped because the boats it fits are not yet tested in game.",
@@ -98,32 +20,6 @@
       "lean": "wait",
       "why": "A fault in the boats and one in their radar would be hard to tell apart in one test",
       "from": "docs/development/radar-on-the-move.md",
-      "asked": "2026-12-06"
-    },
-    {
-      "id": "jammer-upgrades-later",
-      "question": "When should the jammer upgrades (JAM11: amplifier stages, cooling, a taller mast) come?",
-      "context": "The record leaves them for later, with their own list. Their figures are balance: how far, how hot, how long a jammer may send.",
-      "options": [
-        {
-          "id": "after-play",
-          "label": "After you play slices 14 and 18",
-          "detail": "Their figures are set from how the jammers feel in your game"
-        },
-        {
-          "id": "with-20",
-          "label": "With slice 20",
-          "detail": "Build them alongside the next jammer pieces"
-        },
-        {
-          "id": "now",
-          "label": "Now",
-          "detail": "Build them as the next slice"
-        }
-      ],
-      "lean": "after-play",
-      "why": "Upgrades tuned before the base jammers are played would be guesses on guesses",
-      "from": "docs/development/radio-jammers.md#an-order-of-slices-a",
       "asked": "2026-12-06"
     }
   ]

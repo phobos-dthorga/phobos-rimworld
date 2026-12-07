@@ -53,15 +53,38 @@ public sealed class NoiseService
         public readonly HashSet<BandDef>? Bands;
         /// <summary>A spot jammer's slices (Radio 0.248.0, JAM3): empty for every other jammer.</summary>
         public readonly IReadOnlyList<JamSlice> Slices;
+        /// <summary>Radio 0.325.0 (JAM6): an aimed array's beam (bearing, forward gain, half-power width, front-to-back); a forward gain of 0 for none.</summary>
+        public readonly float Bearing, BeamDbi, BeamWidth, FrontToBack;
+        /// <summary>Radio 0.325.0 (JAM5): the places its protected gap notches out, one bit a place, and the notch's depth.</summary>
+        public readonly ulong GapSteps;
+        public readonly float NotchDb;
 
-        public Jam(IntVec3 cell, double radiatedDbm, double spanHz, HashSet<BandDef>? bands, IReadOnlyList<JamSlice> slices)
+        public Jam(IntVec3 cell, double radiatedDbm, double spanHz, HashSet<BandDef>? bands, IReadOnlyList<JamSlice> slices, CompJammer? building = null)
         {
             Cell = cell;
             RadiatedDbm = radiatedDbm;
             SpanHz = spanHz;
             Bands = bands;
             Slices = slices;
+            if (building == null) return;
+            BeamDbi = building.BeamDbi;
+            Bearing = building.BeamBearing;
+            BeamWidth = building.BeamWidth;
+            FrontToBack = building.FrontToBack;
+            GapSteps = building.GapSteps;
+            NotchDb = GapSteps == 0 ? 0f : building.GapNotchDb;
         }
+
+        /// <summary>What its beam and its gap add toward a receiver at this cell on a net at this place, in dB (0 for a plain jammer).</summary>
+        public double ShapeDb(IntVec3 cell, in BandPlace place)
+        {
+            double db = 0;
+            if (BeamDbi > 0f && cell != Cell) db += BeamRule.GainDbi(BeamDbi, Bearing, Jammers.BearingTo(Cell, cell), BeamWidth, FrontToBack);
+            if (NotchDb > 0f && place.Known && (GapSteps & (1UL << StepOf(place))) != 0) db -= NotchDb;
+            return db;
+        }
+
+        static int StepOf(in BandPlace place) => System.Math.Min(63, System.Math.Max(0, (int)(place.Fraction * BandPlaces.Count)));
 
         public bool Covers(BandDef band) => Bands == null || Bands.Contains(band);
     }
@@ -221,8 +244,11 @@ public sealed class NoiseService
             IReadOnlyList<JamSlice> slices = RadioJamming.SlicesIn(jammer.mhz);
             var span = SpanOfRanges(jammer.mhz);
             if (span <= 0) continue;
-            jams.Add(new Jam(cell, Decibels.FromWatts(jammer.watts), span, bands, slices));
+            // Radio 0.325.0 (slice 20): a building's beam and gap, read from its comp once a snapshot.
+            CompJammer? building = (jammer.source as ThingWithComps)?.GetComp<CompJammer>();
+            jams.Add(new Jam(cell, Decibels.FromWatts(jammer.watts), span, bands, slices, building));
             signature = unchecked(signature * 31 + Gen.HashCombineInt(cell.GetHashCode(), (int)jammer.watts) + (bands?.Count ?? -1));
+            if (building != null) signature = unchecked(signature * 31 + (int)building.BeamBearing + (int)building.GapSteps * 7);
             // Seen in play (Radio 0.45.0, row 707): a jammer heard by the radio, and whose.
             var whose = jammer.source?.Faction == Faction.OfPlayer ? "ours" : "theirs";
             if (jammer.source != null && Seen.Wants("radio.jamming", jammer.source, whose))
@@ -358,7 +384,7 @@ public sealed class NoiseService
             if (jam.Covers(band))
             {
                 var metres = jam.Cell.DistanceTo(cell) * metresPerCell;
-                milliwatts += Decibels.ToMilliwatts(Jamming.AtAntennaDbm(jam.RadiatedDbm, jam.SpanHz, bandwidthHz, metres, band.centreMHz));
+                milliwatts += Decibels.ToMilliwatts(Jamming.AtAntennaDbm(jam.RadiatedDbm + jam.ShapeDb(cell, place), jam.SpanHz, bandwidthHz, metres, band.centreMHz));
                 continue;
             }
             for (int i = 0; i < jam.Slices.Count; i++)
@@ -369,7 +395,7 @@ public sealed class NoiseService
                     RadioRulesDef.Current.spotSpillDb);
                 if (heard <= 0) continue;
                 var metres = jam.Cell.DistanceTo(cell) * metresPerCell;
-                milliwatts += Decibels.ToMilliwatts(Jamming.AtAntennaDbm(jam.RadiatedDbm, jam.SpanHz, heard, metres, band.centreMHz));
+                milliwatts += Decibels.ToMilliwatts(Jamming.AtAntennaDbm(jam.RadiatedDbm + jam.ShapeDb(cell, place), jam.SpanHz, heard, metres, band.centreMHz));
             }
         }
         return Decibels.MilliwattsToDbm(milliwatts);

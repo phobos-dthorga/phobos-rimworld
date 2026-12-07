@@ -41,6 +41,12 @@ public static class EnemyRadars
         // interrogator's reply does]; only an echo is lost in it.
         if (traveller.Metres < rules.radarClutterMetres && !traveller.AnswersEveryone) sum = RadarRule.RangeAfterLossMetres(sum, rules.radarClutterDb);
         if (metres > RadarRule.SeenRangeMetres(sum, SkyRule.AntennaMetres, traveller.Metres)) return false;
+        // Radio 0.325.0 (JAM7): near a home of ours with a radar jammer sending, only inside its burn-through range.
+        if (traveller.Of.IsPlayer && tiles > Jammers.RadarSeesThroughTiles(site, at))
+        {
+            if (Seen.Wants("radio.radar-jammer-hides")) Seen.Note("radio.radar-jammer-hides", null, tiles.ToString("0.0") + " tiles off, hidden by our radar jammer");
+            return false;
+        }
         if (!MapComponent_PhobosRadar.Shadowed(site, at, SkyRule.AntennaMetres, traveller.Metres, metres, rules)) return true;
         if (Seen.Wants("radio.enemy-radar-shadowed")) Seen.Note("radio.enemy-radar-shadowed", null, tiles.ToString("0.0") + " tiles off, at " + traveller.Metres.ToString("0") + " m");
         return false;

@@ -897,4 +897,141 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- Slice 20 (Radio 0.325.0; docs/development/radio-jammers.md, "Slice 20 as built"). Every cost, work, skill, research and figure is the
+       agent's proposal [A], marked authored where it stands for a real figure. The aimed array, the radar horns and the taller mast show
+       outside the cabinet; their pictures follow (the owner's yes of 8 Dec 2026, about US$3). The rest sit inside it (the shared rule: gear
+       inside a case needs no picture). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeJammerAimedArray</defName>
+    <label>aimed array</label>
+    <description>A turning array of beam antennas in place of the jammer's all-round aerials. Its noise goes mostly one way: about ten times stronger where it points, and a hundred times weaker behind, so it can drown radios on one side and spare the colony's own on the other. It is turned a sixteenth of the way round at a time, from the jammer or its console.</description>
+    <buildings>
+      <li>PhobosRadio_BandJammer</li>
+      <li>PhobosRadio_BandJammerLight</li>
+    </buildings>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>1500</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+    <figures>
+      <!-- A few stacked Yagis: about 10 dBi forward, 50 degrees wide at the half-power points, 20 dB down behind [authored]. -->
+      <li><name>jammerBeamDbi</name><value>10</value></li>
+      <li><name>beamWidthDegrees</name><value>50</value></li>
+      <li><name>frontToBackDb</name><value>20</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeJammerRadarHorns</defName>
+    <label>radar horns</label>
+    <description>Microwave horns and a noise source tuned to the radar bands, on the jammer's mast. While the jammer sends, hostile radars see less near it: raiders' radars on this map, and other factions' radar stations looking at our aircraft near this home, see only as close as their burn-through allows. Our own radars and friends' are not troubled.</description>
+    <buildings>
+      <li>PhobosRadio_BandJammer</li>
+      <li>PhobosRadio_BandJammerLight</li>
+    </buildings>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <work>1800</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HighPowerAmplifiers</researchPrerequisite>
+    <figures>
+      <!-- The field's radius for the burn-through sum: 40 cells on the map, 3 world tiles around the home [authored]. -->
+      <li><name>radarJamCells</name><value>40</value></li>
+      <li><name>radarJamTiles</name><value>3</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeJammerTallMast</defName>
+    <label>taller mast</label>
+    <description>A taller lattice mast for the radar horns, lifting them clear of the ground's clutter: the radar jamming reaches half as far again.</description>
+    <buildings>
+      <li>PhobosRadio_BandJammer</li>
+      <li>PhobosRadio_BandJammerLight</li>
+    </buildings>
+    <prerequisite>PhobosRadio_UpgradeJammerRadarHorns</prerequisite>
+    <costList>
+      <Steel>60</Steel>
+    </costList>
+    <work>1200</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HighPowerAmplifiers</researchPrerequisite>
+    <figures>
+      <li><name>jammerMastFactor</name><value>1.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeJammerAmplifierStage</defName>
+    <label>amplifier stage</label>
+    <description>A second power amplifier stage inside the cabinet. The jammer sends twice the watts, draws twice the power while it sends, and heats twice as fast. Nothing changes on the outside.</description>
+    <buildings>
+      <li>PhobosRadio_BarrageJammer</li>
+      <li>PhobosRadio_BarrageJammerLight</li>
+      <li>PhobosRadio_BandJammer</li>
+      <li>PhobosRadio_BandJammerLight</li>
+    </buildings>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <work>1200</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HighPowerAmplifiers</researchPrerequisite>
+    <figures>
+      <li><name>jammerWattsFactor</name><value>2</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeJammerCooling</defName>
+    <label>jammer cooling</label>
+    <description>Bigger heat sinks and ducted fans inside the cabinet. The jammer may send twice as long before it must rest. Nothing changes on the outside.</description>
+    <buildings>
+      <li>PhobosRadio_BarrageJammer</li>
+      <li>PhobosRadio_BarrageJammerLight</li>
+      <li>PhobosRadio_BandJammer</li>
+      <li>PhobosRadio_BandJammerLight</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>900</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LinearAmplifiers</researchPrerequisite>
+    <figures>
+      <li><name>jammerCoolingFactor</name><value>2</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeJammerProtectedGap</defName>
+    <label>protected gap</label>
+    <description>A notch filter bank and a small computer inside the cabinet, beside the spot exciter. It finds where the colony's own nets sit in each band by itself and cuts a deep gap in the jammer's noise at each, so our radios keep talking while others' are drowned. Each gap costs a little of the jammer's power. A gap is cut at a place, so anyone else on that same place is spared too. Nothing changes on the outside.</description>
+    <buildings>
+      <li>PhobosRadio_BandJammer</li>
+      <li>PhobosRadio_BandJammerLight</li>
+    </buildings>
+    <prerequisite>PhobosRadio_UpgradeSpotExciter</prerequisite>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <work>1800</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+    <figures>
+      <!-- A notch about 35 dB deep, at 5% of the power for each place kept clear, never more than half [authored]. -->
+      <li><name>gapNotchDb</name><value>35</value></li>
+      <li><name>gapShareEach</name><value>0.05</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
 </Defs>

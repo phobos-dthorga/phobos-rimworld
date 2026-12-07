@@ -1,7 +1,7 @@
 # Radio jammers we build: from barrage to a chosen slice of a band (6 Dec 2026)
 
 **Status (6 Dec 2026):** **slice 14 is built** (JAM1, JAM2, JAM12's first form and the allies' setting; Radio 0.247.0, Framework 0.496.0, test row 1977; see [slice 14 as built](#slice-14-as-built-6-dec-2026)), with the owner's picks of its pictures. **Slice 18 is built** (JAM3, JAM8, JAM9; Radio 0.248.0, test row 1980; see [slice 18 as built](#slice-18-as-built-6-dec-2026)), the spot jammer as an upgrade on the band jammers, by the owner's choice. **Slice 19 is built** (JAM4, the follower; Radio 0.263.0, test row 2019; see
-[slice 19 as built](#slice-19-as-built-7-dec-2026)), with direction finding (EW12) before it. JAM5 to JAM7 and JAM10 and JAM11 are not built: each waits for the owner's word, in the order at the end.
+[slice 19 as built](#slice-19-as-built-7-dec-2026)), with direction finding (EW12) before it. JAM5 to JAM7, JAM10 and JAM11 are built in slice 20 ([as built](#slice-20-as-built-8-dec-2026)).
 
 The owner, 6 Dec 2026 [O]: **"So... pirate stations. What if we not only made our own jammers, but we made more higher-tech ones,
 possibly upraded ones at that, which could selectively jam particular frequencies? And we could make the UIs strikingly visual too, so
@@ -272,6 +272,47 @@ Where it differs from JAM4 above:
 - **Cost**: once a game hour per following jammer, the broadcast stations' search (each faction's nearest town in reach). The owner's
   recording `20261206-235945` (the after; the before is `20261206-085321`) shows every jamming method together at a few milliseconds in
   60 seconds, about 0.0% of the main thread; the follower adds a step an hour.
+
+## Slice 20 as built (8 Dec 2026)
+
+Radio 0.325.0; test rows 2021 to 2025. On the owner's cards of 8 Dec 2026 (`slice-20-order`: aimed, then radar, then over-printing,
+then the gap; `protected-gap-size`: "As designed, but without the need for a colonist to setup under the premise/idea that
+everything's automated by computers at the stage jammers come into play, even simplistic computers"; `jammer-upgrades-later`: "With
+slice 20"; `recording-before-slice-20`: the owner makes the recording). Every cost, work, skill, research and figure is the agent's
+proposal [A], marked authored where it stands for a real figure. No Framework change: the noise snapshot reads the jammer's comp from
+its emitter's source.
+
+- **Aimed (JAM6)**: the **aimed array** upgrade on both band jammers: forward 10 dBi, 50 degrees at the half-power points, 20 dB
+  front-to-back [authored, a few stacked Yagis], through the radio's one beam pattern (`BeamRule.GainDbi`, as the HF beams use). A saved
+  bearing in sixteen steps; turned from two buttons on the jammer or Q and E at the console, which draws a small **bearing rose** beside
+  an aimed jammer. The noise sum adds the beam's gain toward each receiver's cell. **Simplification**: the gain is on top of the jammer's
+  power, as an array's forward gain is, with no loss elsewhere beyond its pattern.
+- **Radar (JAM7)**: the **radar horns** upgrade gives a sending jammer a radius, 40 cells and 3 world tiles [authored]. On the map the
+  emitter carries the cells, so every radar that already reads jammers (raiders' radar vehicles, enemy radar on the map) takes it by the
+  burn-through sum (RD5); those checks skip our own faction and friends, so our own radars are not troubled. On the world, another
+  faction's radar asked about one of our aircraft within the tiles of a home with one sending sees it only inside
+  `BurnThroughRule.Range` of its distance from the jammer. The **taller mast** multiplies both by 1.5; more watts by their square root.
+- **Over-printing (JAM10)**: a mode on a band jammer with the spot exciter, saved. When a pirate or propaganda station broadcasts and a
+  sending over-printing jammer covers its band and place (its spot reaches it, or the whole band is picked), the evening counts as
+  countered, and the message says ours was played over theirs. **Simplification**: it is still noise to every other radio in its slice.
+- **The protected gap (JAM5)**, after the spot exciter: no set-up job (the owner's card). At each rare tick while sending, the jammer
+  reads the places of the colony's powered stations on its map and notches its noise 35 dB at each [authored], at 5% of its power a
+  place, never more than half [authored]. A receiver hears the notch when its net's place is known and protected, on any band the jammer
+  covers (one place serves every band, as JAM8 has it). **Labelled**: a notch is cut at a place, not for a side, so anyone else there is
+  spared too; a receiver with no known place (a town's radios, a hand-held off every net) hears no notch.
+- **JAM11**: the **amplifier stage** (twice the watts, draw and heating) and **jammer cooling** (twice the hours to hot), on all four
+  jammers, inside the cabinet, so no picture. The **aimed array**, **radar horns** and **taller mast** show outside, and their pictures
+  follow (the owner's yes, about US$3).
+- **Cost**, stated before building:
+  - The noise snapshot (about once a second, only while a jammer is heard) reads one comp per jammer and copies five figures.
+  - Each receiver and jammer, when a link is worked out: for an aimed jammer one bearing (an arc tangent) and the pattern's few
+    multiplications; for a gap jammer one bit test. Plain jammers cost what they did.
+  - The gap's places: one walk of the net's stations per gap jammer at its rare tick, while sending.
+  - Over-printing: one walk of the jammers per station, once an hour in the broadcast hours.
+  - The world radar: one walk of the jammers when another faction's radar is asked about one of our aircraft, which happens only near
+    one.
+  - The rose: drawn only while the console is open.
+- **Settings**: none new.
 
 ## An order of slices [A]
 
