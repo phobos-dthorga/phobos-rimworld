@@ -440,4 +440,18 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioCircular_Words>From the traders of {TOWNS}.\n\nWhere your goods fetch most:\n{SELL}\n\nWhere things are cheapest:\n{BUY}</PhobosRadioCircular_Words>
   <PhobosRadioCircular_Line>- {THING}: {PRICE} silver at {TOWN}</PhobosRadioCircular_Line>
   <PhobosRadioCircular_Log>Market circular received from {TOWN}.</PhobosRadioCircular_Log>
+  <!-- An apprentice (Radio 0.317.0; radio-mail-answers.md, MA48) -->
+  <PhobosRadioApprentice_OfferSubject>{TOWN} offers to teach {TRADE}</PhobosRadioApprentice_OfferSubject>
+  <PhobosRadioApprentice_OfferWords>We have a master of {TRADE} here with room for one more. Send one of yours and we will teach them for a season, {DAYS} days, if they stay that long. They can write home from here.</PhobosRadioApprentice_OfferWords>
+  <PhobosRadioApprentice_AskSubject>{TOWN} asks a favour</PhobosRadioApprentice_AskSubject>
+  <PhobosRadioApprentice_AskWords>One of our young ones wants to learn {TRADE}, and nobody here can teach it. Would you have them for a while? They would come with some of ours, and we would not forget it.</PhobosRadioApprentice_AskWords>
+  <PhobosRadioApprentice_SendSays>Promise a caravan to {TOWN} within {COME} days. While it stays there, its colonist keenest on {TRADE} learns it each day, for up to {DAYS} days.</PhobosRadioApprentice_SendSays>
+  <PhobosRadioApprentice_Already>We already have a place at {TOWN}.</PhobosRadioApprentice_Already>
+  <PhobosRadioApprentice_PromiseWhat>an apprentice of {TRADE} at {TOWN}</PhobosRadioApprentice_PromiseWhat>
+  <PhobosRadioApprentice_DoneSubject>Your apprentice at {TOWN}</PhobosRadioApprentice_DoneSubject>
+  <PhobosRadioApprentice_DoneWords>{WHO} learned {TRADE} with us for {DAYS} days. They are welcome back at {TOWN} whenever they like.</PhobosRadioApprentice_DoneWords>
+  <PhobosRadioApprentice_NeverWords>Nobody came to learn {TRADE}, so we gave the place to someone else. Ask again some other time.</PhobosRadioApprentice_NeverWords>
+  <PhobosRadioApprentice_Nobody>your apprentice</PhobosRadioApprentice_Nobody>
+  <PhobosRadioApprentice_WelcomeSays>Their youngster comes to {HOME} with a group of visitors from {TOWN}, and the village thinks better of us (+{GOODWILL} goodwill).</PhobosRadioApprentice_WelcomeSays>
+  <PhobosRadioApprentice_NoVisit>Visitors from {TOWN} could not come now.</PhobosRadioApprentice_NoVisit>
 </LanguageData>

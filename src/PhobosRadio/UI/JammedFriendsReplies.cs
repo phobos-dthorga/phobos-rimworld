@@ -25,19 +25,8 @@ public static class JammedFriendsReplies
     }
 
     /// <summary>A reply that answers the town by letter and then does <paramref name="then"/>, once the letter has gone.</summary>
-    internal static MailReply Answering(string label, string says, Map home, Settlement town, PhobosMessage message, System.Action then, string? refusal)
-    {
-        MailReply reply = RadioMailReplies.Sending(label, says, RadioReplyDefOf.PhobosRadio_MailLetter, home, town, message);
-        System.Action send = reply.Send;
-        reply.Send = () =>
-        {
-            int before = SatelliteMail.Items.Count;
-            send();
-            if (SatelliteMail.Items.Count > before) then();
-        };
-        if (refusal != null) reply.Refusal = refusal;
-        return reply;
-    }
+    internal static MailReply Answering(string label, string says, Map home, Settlement town, PhobosMessage message, System.Action then, string? refusal) =>
+        RadioMailReplies.SendingThen(label, says, home, town, message, then, refusal);
 }
 
 /// <summary>We will stop: a promise of quiet on the faction's radios, checked every hour.</summary>

@@ -99,6 +99,24 @@ public static class RadioMailReplies
         return reply;
     }
 
+    /// <summary>
+    /// A reply that answers by letter, as <see cref="Sending"/>, and then does <paramref name="then"/> once the letter has gone (Radio 0.317.0, from MA28's own): the effect is the
+    /// service's to decide. A refusal of the caller's own takes the place of the letter's.
+    /// </summary>
+    public static MailReply SendingThen(string label, string says, Map home, MapParent far, PhobosMessage message, System.Action then, string? refusal)
+    {
+        MailReply reply = Sending(label, says, RadioReplyDefOf.PhobosRadio_MailLetter, home, far, message);
+        System.Action send = reply.Send;
+        reply.Send = () =>
+        {
+            int before = SatelliteMail.Items.Count;
+            send();
+            if (SatelliteMail.Items.Count > before) then();
+        };
+        if (refusal != null) reply.Refusal = refusal;
+        return reply;
+    }
+
     /// <summary>Its size there and back, how soon an answer would be home, and what it costs in goodwill, as the Write page shows them.</summary>
     public static void Figures(MailReply reply, SatelliteMailDef def, Map home, MapParent far)
     {

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    An apprentice (Radio 0.317.0; docs/development/radio-mail-answers.md, MA48): a city offers to teach one of ours a trade for a season, or a village asks to send a
+    youngster here. Written by Phobos.Radio.Services.Apprentices. Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Apprentice</defName>
+    <label>apprentice</label>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplySendApprentice</defName>
+    <label>we will send someone</label>
+    <description>Promise a caravan to the town. While a caravan of ours stays there, its colonist keenest on the trade learns it, for up to a season.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySendApprentice</workerClass>
+    <kinds>
+      <li>PhobosRadio_Apprentice</li>
+    </kinds>
+    <order>40</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyWelcomeYoungster</defName>
+    <label>yes, send them</label>
+    <description>Their youngster comes with a group of visitors from the village to learn here, and the village thinks better of us.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyWelcomeYoungster</workerClass>
+    <kinds>
+      <li>PhobosRadio_Apprentice</li>
+    </kinds>
+    <order>41</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseApprentice</defName>
+    <label>an apprentice</label>
+    <description>Somebody promised to a town to learn a trade there, kept when a caravan of ours stands at the town.</description>
+    <workerClass>Phobos.Radio.Services.RadioPromiseApprentice</workerClass>
+    <days>20</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
+</Defs>

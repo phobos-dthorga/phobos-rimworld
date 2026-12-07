@@ -264,6 +264,14 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2069": {"parts": {
+      "A city writes offering to teach a trade": [{"key": "radio.apprentice", "variant": "offered"}],
+      "**We will send someone** puts the promise under Promises": [{"key": "radio.apprentice", "variant": "accepted"}],
+      "its colonist learns the trade each day": [{"key": "radio.apprentice", "variant": "learned"}],
+      "After 15 days there the town writes that it is done": [{"key": "radio.apprentice", "variant": "done"}],
+      "A village writes asking to send a youngster": [{"key": "radio.apprentice", "variant": "asked"}],
+      "brings friendly visitors from it and +6 goodwill": [{"key": "radio.apprentice", "variant": "welcomed"}]
+    }},
     "2068": {"parts": {
       "The circular arrives naming the towns it covers": [{"key": "radio.market-circular"}]
     }},

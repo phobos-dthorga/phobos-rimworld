@@ -150,6 +150,15 @@ way between you, that gets your news, may write now and then: put a satellite ov
 500 silver by drop pod, +5 goodwill, and **holds your mail from then on**, whatever its people think of you. A town asks again at most
 every 60 days.
 
+**A town that knows you may offer an apprenticeship**, by its size, now and then (at most every 60 days):
+
+- **A city or large town offers to teach** one of yours a trade (crafting, construction, medicine, cooking, plants, intellectual or
+  artistic). **We will send someone** promises a caravan there within **20 days**. **Each day a caravan of yours stays at the town**,
+  its colonist keenest on that trade (the least able first) learns it, for up to **15 days**, and writes home as anybody on the road does.
+  The town writes when it is done; nobody coming breaks the promise.
+- **A village asks to send a youngster** to learn here. **Yes, send them** brings a group of friendly visitors from the village, and
+  **+6 goodwill**.
+
 **A friendly town your jammers drown writes to say so**, at the moment its faction is first warned of ("Our jamming has drowned the
 radios of..."), if it talks by radio. It goes to your home nearest it. Three answers:
 

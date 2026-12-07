@@ -62,6 +62,13 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.317.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A town may offer an apprenticeship**: a city offers to teach one of yours a trade while your caravan stays there, for up to a
+  season, and a village asks to send a youngster to you, coming with friendly visitors.
+
 ## [0.316.0] - 2026-12-07 - Draft
 
 ### Fixed
