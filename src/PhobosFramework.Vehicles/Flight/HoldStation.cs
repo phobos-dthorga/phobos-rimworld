@@ -6,6 +6,7 @@ using UnityEngine;
 using Vehicles;
 using Vehicles.World;
 using Verse;
+using Phobos.Framework.Vehicles.Rules;
 
 namespace Phobos.VehicleSystems;
 
@@ -96,7 +97,7 @@ public class ArrivalAction_PhobosHoldStation : VehicleArrivalAction
 public static class HoldStation
 {
     /// <summary>Extra tiles of fuel kept over the way home, so it turns before the margin is gone (a lap's worth; authored).</summary>
-    public const float ReserveTiles = 2f;
+    public static readonly float ReserveTiles = (float)BingoRule.Hold.ReserveTiles;
 
     /// <summary>Nodes kept ahead of a holding aircraft, a lap's worth, so its path never runs empty between looks (a fast aircraft may pass
     /// several tiles in one).</summary>
@@ -130,8 +131,8 @@ public static class HoldStation
         if (vehicle.CompFueledTravel is not { } fuel || vehicle.CompVehicleLauncher is not { } launcher) return null;
         float there = Find.WorldGrid.ApproxDistanceInTiles(here, tile);
         float back = home != null ? Find.WorldGrid.ApproxDistanceInTiles(tile, home.Tile) : 0f;
-        float needed = launcher.FuelNeededToLaunchAtDist(there + back + ReserveTiles) * ReturnFlight.FuelMargin;
-        return fuel.Fuel >= needed ? null : "PhobosHold_NoFuel".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        float burn = launcher.FuelNeededToLaunchAtDist((float)BingoRule.Hold.Tiles(there + back));
+        return BingoRule.Hold.Enough(fuel.Fuel, burn) ? null : "PhobosHold_NoFuel".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
     }
 
     /// <summary>Sends the aircraft to hold over a tile, telling the player what it did or why not.</summary>
@@ -169,7 +170,7 @@ public static class HoldStation
         TopUp(flight, hold.Centre);
         if (vehicle.CompFueledTravel is not { } fuel || vehicle.CompVehicleLauncher is not { } launcher) return;
         float back = hold.Home is { HasMap: true } home ? Find.WorldGrid.ApproxDistanceInTiles(hold.Centre, home.Tile) : 0f;
-        if (fuel.Fuel > launcher.FuelNeededToLaunchAtDist(back + ReserveTiles) * ReturnFlight.FuelMargin) return;
+        if (!BingoRule.Hold.Bingo(fuel.Fuel, launcher.FuelNeededToLaunchAtDist((float)BingoRule.Hold.Tiles(back)))) return;
         Messages.Message("PhobosHold_MsgFuel".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), flight, MessageTypeDefOf.CautionInput,
             historical: false);
         if (Seen.Wants("flight.hold-station", vehicle, "fuel")) Seen.Note("flight.hold-station", vehicle, "turned for home on fuel", "fuel");

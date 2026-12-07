@@ -34,7 +34,7 @@ public static class RoundRule
 
     /// <summary>The fuel a leg must have aboard against what Vehicle Framework says it burns: exactly that (Framework 0.310.0, the owner's
     /// answer on the Decisions page, 26 Nov 2026, over 0.307.0's sixth more).</summary>
-    public const double FuelMargin = 1.0;
+    public static readonly double FuelMargin = BingoRule.Round.Margin;
 
     /// <summary>The fewest stops a round has: there and back.</summary>
     public const int FewestStops = 2;
@@ -61,7 +61,10 @@ public static class RoundRule
     public static int WaitTicks(float hours) => (int)Math.Round(Math.Max(0f, hours) * TicksPerHour);
 
     /// <summary>Whether there is fuel aboard for the next leg with its margin; an aircraft that takes no fuel always has.</summary>
-    public static bool HasFuelFor(double aboard, double needed, double margin = FuelMargin) => needed <= 0 || aboard >= needed * margin;
+    public static bool HasFuelFor(double aboard, double needed) => BingoRule.Round.Enough(aboard, needed);
+
+    /// <summary>As <see cref="HasFuelFor(double, double)"/>, with another margin.</summary>
+    public static bool HasFuelFor(double aboard, double needed, double margin) => new BingoRule(margin, 0).Enough(aboard, needed);
 
     /// <summary>Whether its wait at a stop is over.</summary>
     public static bool WaitOver(int now, int waitUntil) => waitUntil >= 0 && now >= waitUntil;

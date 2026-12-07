@@ -1,6 +1,6 @@
 # Autonomous aircraft (8 Dec 2026)
 
-**Status (8 Dec 2026):** record only; rows UA1 to UA40 designed, none built. **Every row is to be built** over time, one slice at a
+**Status (8 Dec 2026):** rows UA1 to UA40 designed; built: UA7 (one bingo-fuel rule, `BingoRule`, Framework 0.539.0). **Every row is to be built** over time, one slice at a
 time (the owner, 8 Dec 2026). Today a crewless aircraft can only fly a round between places
 ([autonomous vehicles, crewless rounds](autonomous-vehicles.md#crewless-rounds-framework-03100), Framework 0.310.0).
 

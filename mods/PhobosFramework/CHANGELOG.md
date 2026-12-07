@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.539.0] - 2026-12-08 - Draft
+
+### Changed
+
+- **One fuel rule for every flight that must get home** (UA7, the autonomous aircraft record, step 1): a round's leg, the way home after
+  a job on a tile, and holding over a tile each kept their own fuel margin. They now ask one rule, which later crewless missions will
+  ask too. Every figure is as before: a round's leg needs exactly its fuel (the owner's choice), the way home 15% more, and a hold
+  15% more over the way home and two tiles. Nothing changes in play.
+
 ## [0.538.0] - 2026-12-08 - Draft
 
 ### Added

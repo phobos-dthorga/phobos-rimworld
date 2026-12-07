@@ -4,6 +4,7 @@ using RimWorld.Planet;
 using Vehicles;
 using Vehicles.World;
 using Verse;
+using Phobos.Framework.Vehicles.Rules;
 
 namespace Phobos.VehicleSystems;
 
@@ -15,13 +16,13 @@ namespace Phobos.VehicleSystems;
 public static class ReturnFlight
 {
     /// <summary>Fuel kept in hand over a leg's need: the airdrop's 15% (authored, Framework 0.288.0).</summary>
-    public const float FuelMargin = 1.15f;
+    public static readonly float FuelMargin = (float)BingoRule.Return.Margin;
 
     /// <summary>Whether the aircraft has the fuel for <paramref name="legs"/> legs between two tiles, with the margin.</summary>
     public static bool EnoughFuel(VehiclePawn vehicle, PlanetTile from, PlanetTile to, int legs = 1)
     {
         if (vehicle.CompFueledTravel is not { } fuel || vehicle.CompVehicleLauncher is not { } launcher) return true;
-        return fuel.Fuel >= launcher.FuelNeededToLaunchAtDist(Find.WorldGrid.ApproxDistanceInTiles(from, to)) * FuelMargin * legs;
+        return BingoRule.Return.Enough(fuel.Fuel, launcher.FuelNeededToLaunchAtDist(Find.WorldGrid.ApproxDistanceInTiles(from, to)), legs);
     }
 
     /// <summary>The journey home and how it lands there, when home is another place it has the fuel for; else nothing (it stays).</summary>
