@@ -11,7 +11,8 @@ every release in seconds and a page's pictures never go stale. Three layouts:
 - section: a wide scene with a headline and a line at the bottom left, as the guide's banners and the mods' previews have;
 - shot: a screenshot from the owner's game, cropped to a box, with a headline on a dark band above it;
 - grid: many features in one picture (the owner's request of 8 Dec 2026, "dense information"): a headline, then tiles of an icon,
-  a label and a short line each, `columns` across (default 3). Icons are the mods' own textures or night-run icons;
+  a label and a short line each, `columns` across (default 3). Icons are the mods' own textures or night-run icons. A vehicle tile
+  may name its RimWorld paint colours, layers and attached pictures; the existing review-card painter applies its paint mask;
 - facts: big figures with a label under each (counts, ranges, tie-ins), `columns` across (default 4), on the dark band.
 
 Words drawn into a picture cannot be searched or translated, so every grid and facts card's words are also written as text on the
@@ -19,7 +20,8 @@ page (agent default, the reason the owner chose "pictures first, text behind" on
 
 Paintings are written as JPEG (smaller, no loss you can see in a painting) and screenshots as PNG (the game's lettering stays sharp).
 The house layout's colours and fonts are make_preview.py's (Windows' Arial; agent default for the owner to change). Every picture gets a
-record beside it naming its sources by hash. Game-free: a next game's pages use the same list with their own pictures. Needs Pillow.
+record beside it naming its sources by hash. Other games can use the other layouts with their own pictures; their vehicle paint
+would need its own adapter. Needs Pillow.
 """
 from __future__ import annotations
 
@@ -130,6 +132,45 @@ def band_with_headline(card: dict, height: int) -> tuple[Image.Image, ImageDraw.
     return image, draw
 
 
+def vehicle_icon(spec: dict) -> Image.Image:
+    """Use RimWorld's existing paint-mask renderer, then place the shipped parts."""
+    import review_cards
+
+    folder, facing = spec['folder'], spec.get('facing', 'south')
+    colours = tuple(spec['colours'])
+    layers = spec['layers']
+    picture = review_cards.tinted(folder, layers[0], colours, facing)
+    for layer in layers[1:]:
+        overlay = review_cards.tinted(folder, layer, colours, facing)
+        if overlay.size != picture.size:
+            overlay = overlay.resize(picture.size, Image.Resampling.LANCZOS)
+        picture.alpha_composite(overlay)
+    components = spec.get('components', [])
+    if components:
+        # Attachment positions and sizes are supplied in the source picture's
+        # own coordinate system. Expand the canvas if a part extends past it.
+        width, height = picture.size
+        placed = []
+        for part in components:
+            overlay = Image.open(ROOT / part['path']).convert('RGBA')
+            overlay = overlay.resize((round(width * part['size'][0]), round(height * part['size'][1])), Image.Resampling.LANCZOS)
+            if part.get('rotate'):
+                overlay = overlay.rotate(part['rotate'], expand=True, resample=Image.Resampling.BICUBIC)
+            x = round(width * part['centre'][0] - overlay.width / 2)
+            y = round(height * part['centre'][1] - overlay.height / 2)
+            placed.append((overlay, x, y))
+        left = min([0] + [x for _, x, _ in placed])
+        top = min([0] + [y for _, _, y in placed])
+        right = max([width] + [x + part.width for part, x, _ in placed])
+        bottom = max([height] + [y + part.height for part, _, y in placed])
+        canvas = Image.new('RGBA', (right - left, bottom - top))
+        canvas.alpha_composite(picture, (-left, -top))
+        for part, x, y in placed:
+            canvas.alpha_composite(part, (x - left, y - top))
+        picture = canvas
+    return picture
+
+
 def grid(card: dict) -> Image.Image:
     tiles = card['tiles']
     columns = card.get('columns', 3)
@@ -142,8 +183,8 @@ def grid(card: dict) -> Image.Image:
         y = TOP + (index // columns) * TILE_HEIGHT
         draw.rounded_rectangle((x + 6, y + 6, x + width - 6, y + TILE_HEIGHT - 6), 14, fill=(22, 26, 30), outline=(48, 54, 60), width=2)
         middle = x + width // 2
-        if tile.get('icon'):
-            icon = Image.open(ROOT / tile['icon']).convert('RGBA')
+        if tile.get('vehicle') or tile.get('icon'):
+            icon = vehicle_icon(tile['vehicle']) if tile.get('vehicle') else Image.open(ROOT / tile['icon']).convert('RGBA')
             icon.thumbnail((icon_side, icon_side), Image.LANCZOS)
             image.paste(icon, (middle - icon.width // 2, y + 18 + (icon_side - icon.height) // 2), icon)
         words(draw, (middle, y + 18 + icon_side + 40), tile['label'], 30, anchor='ms')
@@ -168,7 +209,21 @@ def facts(card: dict) -> Image.Image:
 
 def card_sources(card: dict) -> list[str]:
     if card['layout'] == 'grid':
-        return [tile['icon'] for tile in card['tiles'] if tile.get('icon')]
+        sources = []
+        for tile in card['tiles']:
+            if tile.get('vehicle'):
+                spec = tile['vehicle']
+                base = Path('mods/PhobosVehicles/Textures/Phobos/Vehicles') / spec['folder']
+                for layer in spec['layers']:
+                    for suffix in ('.png', 'm.png'):
+                        path = base / (layer + '_' + spec.get('facing', 'south') + suffix)
+                        if (ROOT / path).is_file():
+                            sources.append(path.as_posix())
+                sources.extend(part['path'] for part in spec.get('components', []))
+                sources.extend(spec.get('references', []))
+            elif tile.get('icon'):
+                sources.append(tile['icon'])
+        return sources
     if card['layout'] == 'facts':
         return []
     return [card['source']]

@@ -1,6 +1,6 @@
 # Dense Workshop pages: pictures that carry many features
 
-**Status (8 Dec 2026):** the grid and facts layouts are built in `scripts/art/workshop_cards.py`; Radio, Medical, Patches, Farming, Chemistry, Factory Additions, Weather and Water Tap have draft dense cards. Framework has three grids and a facts card; Vehicles has a draft awaiting composed vehicle icons. The Companion button is not built.
+**Status (8 Dec 2026):** the grid and facts layouts are built in `scripts/art/workshop_cards.py`; Radio, Medical, Patches, Farming, Chemistry, Factory Additions, Weather and Water Tap have draft dense cards. Framework has three grids and a facts card; Vehicles has composed and tinted fleet pictures. The Companion button is not built.
 
 The owner's request of 8 Dec 2026: "pretty up" the Steam Workshop descriptions with inline pictures that carry more, denser
 information than words alone, "seeing as just how many features are within most of our RimWorld mods", queued for the GPU run, with
@@ -37,7 +37,7 @@ was first on 30 Nov and keeps its three cards.
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Radio | ~200 | Four grids drawn: on the air, further afield, radar and defence, people and mail | drawn | seven icon gaps below | header, 1 section |
 | 2 | Framework | ~210 | Three grids drawn: vehicle systems, camp and air drops | drawn | none | has 3 |
-| 3 | Vehicles | ~76 | Two fleet grids drafted; vehicle layers need composition | drawn | ten composed pictures needed | header |
+| 3 | Vehicles | ~76 | Two fleet grids drawn from bodies and parts | drawn | none | header |
 | 4 | Medical | ~109 | two grids drawn | drawn | one gap below | header |
 | 5 | Patches | ~87 | one grid drawn | drawn | eight gaps below | none |
 | 6 | Farming | ~46 | two grids drawn | drawn | five gaps below | header |
@@ -86,7 +86,7 @@ Patches: Harrier — a plain jet silhouette; Close Air Support — two different
 
 Factory Additions: storage belts — boxes on a conveyor; output guard — a box before a closed gate; fabrication bay — a workbench with a robotic arm; deep hopper — four stacked boxes; piped water — a blue drop above a pipe; extra bills — a stack of paper with a small gear.
 
-Vehicles: the ten empty fleet tiles need the already-shipped body and fitted-part layers composed and tinted as in game, not new generated pictures. The truck bodies alone leave the tipper, tanker and drill rig incomplete. The existing vehicle review and guide figure tools describe the masks and layers; the Workshop drawer currently takes one image per tile.
+Vehicles: the ten fleet tiles are composed from the shipped south-facing bodies, paint masks and relevant parts. The Osprey rotors and Spartan propellers are placed from their shipped layout records. Colours are recorded in the card list; card records hash every texture, mask and placement source. The RimWorld-specific adapter reuses the paint renderer in `scripts/art/review_cards.py`; another game would supply its own paint-mask adapter and attachment coordinates.
 
 ## How the figures were counted
 

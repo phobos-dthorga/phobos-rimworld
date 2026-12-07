@@ -170,9 +170,9 @@ def sprites(args) -> int:
 
 # ---- Overlays on our vehicles ----
 
-def tinted(folder: str, prefix: str, colours: tuple | None) -> Image.Image:
-    body = Image.open(VEHICLES / folder / f'{prefix}_north.png').convert('RGBA')
-    mask_path = VEHICLES / folder / f'{prefix}_northm.png'
+def tinted(folder: str, prefix: str, colours: tuple | None, facing: str = 'north') -> Image.Image:
+    body = Image.open(VEHICLES / folder / f'{prefix}_{facing}.png').convert('RGBA')
+    mask_path = VEHICLES / folder / f'{prefix}_{facing}m.png'
     if not mask_path.is_file():
         return body
     if colours is None:
