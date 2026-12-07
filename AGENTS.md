@@ -125,6 +125,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Whether a rule we keep in one place has a new copy | `python -m phobos_modkit code guards --root ../../..` (from `external/phobos-modkit/python`; the gate's "code guards") |
 | Whether a text players read is true, worth saying and plain; what looks wrong in them | `python -m phobos_modkit words list --root ../../..` (same folder; a report, never a gate failure). **With the files you changed**, `--shown-by src/Thing.cs`: `external/phobos-modkit/rules/words.md` |
 | Which blocks of our code repeat, and which copies have drifted apart | `python -m phobos_modkit code repeats --root ../../..` (same folder; a report, never a gate failure) |
+| Which of our patches wait on another mod gaining a feature, and whether an update brought it | `python -m phobos_modkit patch-watch list --root ../../..` (same folder; the list is `config/patch-watch.json`: a patch that exists only because another mod can't say it in data gets a watch) |
 | What a mod of ours is called anywhere (folder, package ID, old names), and which version is installed | `python -m phobos_modkit products list --root ../../..`, `products installed` (same folder; the gate's "products") |
 | The generated tables in our docs (projects, Harmony patches, mod needs, settings, the player guide's fact columns) | `python scripts/doc-tables.py` (`--write`) |
 

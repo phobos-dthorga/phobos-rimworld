@@ -63,8 +63,12 @@ this in the future. We actually might need a Companion page for this very abilit
 - **How it is watched now:** `python scripts/upstream.py` already flags an update that changes the methods we patch
   (`VRF_SettingsUI.CanAutoFillVehicle`, `DrawHoverVehicleList`, `VRF_VehicleKindCache.AllVehicleDefs`); each such update is read for a
   new extension point as well. VR6 to VR8 add no patch to it: they read from our side, and VR7 is preset XML only.
-- **Open, for the owner:** a Companion page listing every patch of ours that waits on another mod gaining a feature, and noticing when it
-  does (a "patches that could become data" watch, game-free). Recorded as a decision in `config/decisions.json`.
+- **The patch watch, built** (the owner's answer to `patch-retirement-watch`, "Build the page", 8 Dec 2026): both patches are watches in
+  `config/patch-watch.json`, read by phobos-modkit's `patch-watch` (1.219.0) and D'thorga Companion's **Patch watch** page (0.164.0,
+  D'thorga Patch Watch). Each names **signs** of the feature in VehicleRaid's own files (a field or type with "AutoFill" or "Exclu", or
+  "HoverExclu"; words in its XML); what was there already on 8 Dec 2026 (its three Auto-fill settings) is ignored. Home says when a
+  sign appears, or when VehicleRaid changes after a watch's `checked` date; read the update, then move `checked`. A sign is a lead,
+  never a verdict.
 
 ## VR10, what it rests on (8 Dec 2026)
 
