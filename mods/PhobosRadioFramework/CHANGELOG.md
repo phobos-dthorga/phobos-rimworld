@@ -62,6 +62,12 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+### Balance
+
+- **Manpacks and the slow-scan camera kit stack to ten** (the owner's list of 8 Dec 2026): the HF manpack, the satellite manpack
+  and the slow-scan camera kit were one to a stack, so a store of them filled a shelf a set at a time. A manpack is taken off its stack
+  when a colonist puts it on, as a hand-held is.
+
 ## [0.322.0] - 2026-12-07 - Draft
 
 ### Added

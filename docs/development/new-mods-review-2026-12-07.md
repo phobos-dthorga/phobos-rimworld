@@ -1,9 +1,9 @@
 # New mods since 23 Nov: checks, faults found and tie-ins (7 Dec 2026)
 
 **Status (7 Dec 2026):** record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
-are proposals for the owner; the owner's mod list was refreshed in its own commit the same day. Four of the owner's five cards are
-answered (8 Dec 2026, [below](#questions-for-the-owner)); who takes the faults is still open. A handoff for the session that builds the
-fixes is in `.local/handoff/2026-12-08-new-mods-fixes.md`.
+are proposals for the owner; the owner's mod list was refreshed in its own commit the same day. All five of the owner's cards are
+answered (8 Dec 2026, [below](#questions-for-the-owner)): the aircraft faults (NF1 to NF3) go first, then NF4, and the Companion and kit
+session builds the review tool. A handoff for the sessions that build them is in `.local/handoff/2026-12-08-new-mods-fixes.md`.
 
 **A research record.** The owner, 7 December 2026: "I have added many new mods to my Rimworld game … do not only a bunch of checks
 on them to make sure everything is okay for both my game and our own mods, but also, check for any worthy tie-ins between our mods
@@ -215,17 +215,16 @@ No tie-in is sought with Hatshots, Intimacy or DMS Character Editor Support: non
 - **Weathering: leave it off** (against the agent's lean). NM14 waits with it.
 - **VehicleRaid Framework: study it first** (NM15), from its public source, research and record only.
 - **Delta-V and Launch into empty space: wait** (NM16).
+- **Who builds: the aircraft faults first, the tool by the Companion session** (the agent's lean). NF1 to NF3 together, the NF6 way,
+  then NF4; the Companion and kit session builds the review tool from `mod-review-tool.md`.
 
-Still open, in `config/decisions.json`:
-
-1. Which session builds NF1 to NF3 and the review tool? Agent's lean: **NF1 to NF3 first, by whichever session takes aircraft next; the
-   tool by the Companion and kit session, now free**.
+No question from this review is open.
 
 ## Who chose what
 
 **Owner (7 Dec 2026):** the review's scope (new mods since 23 Nov, on and off), research and record only, the refresh, asking the open
 sessions, and designing the tool rather than building it here. **Owner (8 Dec 2026):** wait a week on the start-up report, Weathering
-off, VehicleRaid Framework studied first, Delta-V waits.
+off, VehicleRaid Framework studied first, Delta-V waits, and the aircraft faults first with the tool by the Companion session.
 **Agent:** every verdict, lean and ranking, the NF and NM rows, and which findings count as faults, for the owner to revise.
 
 ## Sources

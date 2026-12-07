@@ -87,7 +87,7 @@
       <texPath>Phobos/Framework/Goods/SoilTestKit</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
-    <stackLimit>1</stackLimit>
+    <stackLimit>10</stackLimit>
     <healthAffectsPrice>true</healthAffectsPrice>
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>

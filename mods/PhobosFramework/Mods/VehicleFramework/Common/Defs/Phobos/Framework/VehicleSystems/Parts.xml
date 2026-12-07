@@ -13,7 +13,7 @@
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>
-    <stackLimit>5</stackLimit>
+    <stackLimit>10</stackLimit>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <MarketValue>420</MarketValue>
@@ -56,7 +56,7 @@
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>
-    <stackLimit>5</stackLimit>
+    <stackLimit>10</stackLimit>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <MarketValue>480</MarketValue>
@@ -99,7 +99,7 @@
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>
-    <stackLimit>5</stackLimit>
+    <stackLimit>10</stackLimit>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <MarketValue>340</MarketValue>
@@ -142,7 +142,7 @@
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>
-    <stackLimit>5</stackLimit>
+    <stackLimit>10</stackLimit>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <Mass>30</Mass>
@@ -187,7 +187,7 @@
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>
-    <stackLimit>5</stackLimit>
+    <stackLimit>10</stackLimit>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <MarketValue>1550</MarketValue>
@@ -280,7 +280,7 @@
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>
-    <stackLimit>5</stackLimit>
+    <stackLimit>10</stackLimit>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <MarketValue>570</MarketValue>

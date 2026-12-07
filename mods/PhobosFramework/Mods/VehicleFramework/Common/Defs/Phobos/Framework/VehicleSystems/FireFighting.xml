@@ -103,7 +103,7 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.85</drawSize>
     </graphicData>
-    <stackLimit>5</stackLimit>
+    <stackLimit>10</stackLimit>
     <techLevel>Industrial</techLevel>
     <statBases>
       <MaxHitPoints>80</MaxHitPoints>
@@ -157,7 +157,7 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.9</drawSize>
     </graphicData>
-    <stackLimit>5</stackLimit>
+    <stackLimit>10</stackLimit>
     <techLevel>Industrial</techLevel>
     <statBases>
       <MaxHitPoints>80</MaxHitPoints>

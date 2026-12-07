@@ -16,7 +16,7 @@
       <texPath>Phobos/Radio/Things/SkyGear/SatelliteManpack</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
-    <stackLimit>1</stackLimit>
+    <stackLimit>10</stackLimit>
     <statBases>
       <Mass>7</Mass>
       <WorkToMake>14000</WorkToMake>

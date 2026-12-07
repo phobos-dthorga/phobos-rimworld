@@ -942,7 +942,7 @@
       <texPath>Phobos/Radio/Things/Manpack</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
-    <stackLimit>1</stackLimit>
+    <stackLimit>10</stackLimit>
     <statBases>
       <Mass>6</Mass>
       <WorkToMake>12000</WorkToMake>

@@ -12,7 +12,7 @@
       <texPath>Phobos/Radio/Things/SSTVKit</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
-    <stackLimit>1</stackLimit>
+    <stackLimit>10</stackLimit>
     <healthAffectsPrice>true</healthAffectsPrice>
     <useHitPoints>true</useHitPoints>
     <statBases>
