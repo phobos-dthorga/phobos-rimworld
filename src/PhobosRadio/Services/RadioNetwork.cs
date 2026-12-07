@@ -315,9 +315,19 @@ public static class RadioOverheardRaiders
         if (tile == map.Tile) return false;
         var net = new RelayNode(set, tile, faction.Name, faction, SiteMetres: RelayNode.SiteOf(tile));
         LinkOutcome best = LinkOutcome.NoContact;
+        bool drownedHere = false;
         foreach (RelayNode station in FactionDoctors.StationEnds(map))
-            if (LinkBudgetService.EvaluateWorld(station, net, rules) is { } link && link.Outcome > best) best = link.Outcome;
-        if (!NetworkRule.Heard(best)) return false;
+            if (LinkBudgetService.EvaluateWorld(station, net, rules) is { } link)
+            {
+                if (link.Outcome > best) best = link.Outcome;
+                // Radio 0.335.0 (NR3, VR6): our own jamming, at our end, holding the link back.
+                if (link.JammingLimits && !double.IsNegativeInfinity(link.JammingAtADbm)) drownedHere = true;
+            }
+        if (!NetworkRule.Heard(best))
+        {
+            if (drownedHere) RaidNets.Deafened(fi.parms, map);
+            return false;
+        }
         // Nobody on watch: nobody heard, and nothing is logged; the raid comes as the game sends it.
         if (RadioWatch.Reaches(map, matters: true) is not { } listener) return false;
 

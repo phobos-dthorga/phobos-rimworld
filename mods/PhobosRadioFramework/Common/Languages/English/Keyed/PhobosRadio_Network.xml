@@ -40,6 +40,10 @@
 
   <!-- RN30, overheard raiders. -->
   <PhobosRadioOverheard_Label>Raiders overheard</PhobosRadioOverheard_Label>
+  <PhobosRaidNet_JammedLabel>Raiders' radios jammed</PhobosRaidNet_JammedLabel>
+  <PhobosRaidNet_JammedText>Our aircraft overhead is drowning the radios of {FACTION} from {TOWN} on their way to {COLONY} ({BANDS}). They have stopped to regroup: expect them from the {BEARING} in about {TIME}, later than they meant.</PhobosRaidNet_JammedText>
+  <PhobosRaidNet_Switched>{FACTION} from {TOWN} lost {FROM} to our jamming overhead and moved to {TO}. They keep coming.</PhobosRaidNet_Switched>
+  <PhobosRaidNet_Deafened>{LISTENER} heard nothing of raiders on the way to {COLONY}: our own jammer drowns the bands they would use.</PhobosRaidNet_Deafened>
   <PhobosRadioOverheard_Text>{LISTENER} overheard raiders of {FACTION} talking on the radio: {COUNT} of them, coming from the {BEARING}. They will reach {COLONY} in about {TIME}.</PhobosRadioOverheard_Text>
   <PhobosRadioOverheard_Faint>{LISTENER} caught strange voices on the radio, broken up and faint, but clearly armed people on the move. Something is coming to {COLONY}, in about {TIME}.</PhobosRadioOverheard_Faint>
 

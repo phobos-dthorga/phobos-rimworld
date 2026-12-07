@@ -177,6 +177,12 @@
     "2108": [{"key": "world.town-losses-crew", "expect": {"felt": "> 0"}}],
     "2114": [{"key": "radio.carried-radar-over-map"}],
     "2113": [{"key": "world.town-losses-returned", "expect": {"felt": ">= 0"}}],
+    "2115": {"parts": {
+      "held to regroup": [{"key": "radio.raid-net-jammed", "expect": {"hours": "> 0"}}],
+      "moved bands": ["radio.raid-net-switched"]
+    }},
+    "2116": ["radio.raid-net-deafened"],
+    "2117": [{"key": "framework.vehicleraid.fall-behind", "expect": {"hours": "> 0"}}],
     "1990": ["radio.town-loss-news"],
     "1991": ["radio.mail-news-losses"],
     "1995": [{"key": "world.raid-reach", "expect": {"towns": "> 0"}}],

@@ -944,6 +944,10 @@ public class RadioRulesDef : Def
     public float overheardRaidTiles = 3f;
     /// <summary>How long an overheard raid is held, in game hours (RN30).</summary>
     public float overheardRaidHours = 2f;
+    /// <summary>How long a raid whose net our aircraft overhead drown on every band stops to regroup, in game hours (NR2, Radio 0.335.0) [A].</summary>
+    public float jammedRaidHoldHours = 3f;
+    /// <summary>How long a raid's vehicles wait behind its people when our map's jammers drown its net where it comes in, in game hours (NR5, Radio 0.335.0) [A].</summary>
+    public float vehiclesBehindHours = 1f;
     /// <summary>How far, in tiles, a convoy hears other travellers on the road channel (RN27, Radio 0.83.0).</summary>
     public float roadChannelTiles = 3f;
     /// <summary>A call for a load (RN18, Radio 0.83.0): how many loose stacks near the caller, within how many cells, how far from the loop's drop-off.</summary>

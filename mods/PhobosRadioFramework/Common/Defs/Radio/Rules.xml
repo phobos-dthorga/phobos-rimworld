@@ -264,6 +264,9 @@
     <fieldSet>PhobosRadio_HandheldVHF</fieldSet>
     <overheardRaidTiles>3</overheardRaidTiles>
     <overheardRaidHours>2</overheardRaidHours>
+    <!-- NR2 and NR5 (docs/development/npc-radios.md): authored, the agent's figures for the owner to revise. -->
+    <jammedRaidHoldHours>3</jammedRaidHoldHours>
+    <vehiclesBehindHours>1</vehiclesBehindHours>
     <roadChannelTiles>3</roadChannelTiles>
     <liftLooseStacks>4</liftLooseStacks>
     <liftNearCells>8</liftNearCells>

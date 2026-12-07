@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.548.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Raid vehicles fall behind under our jamming** (VR6, NR5 in docs/development/npc-radios.md; your card of 8 Dec 2026). When the D'thorga Radio
+  Framework finds our jammers drowning every band of a raid's radios where it comes in, VehicleRaid Framework's vehicles for that raid hold back in its
+  own "hold, then assault" way for a while before going in, as if they had lost touch. The raid itself is unchanged.
+
 ## [0.547.0] - 2026-12-08 - Draft
 
 ### Added

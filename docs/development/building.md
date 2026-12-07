@@ -130,7 +130,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 37 | 7 | 1 | 0 |
+| `PhobosFramework` | 37 | 8 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 130 | 20 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
@@ -153,12 +153,12 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.RimPacts` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.VehicleFramework` | 5 | 0 | 0 | 0 |
 | `PhobosPatches.VisitSettlements` | 0 | 0 | 3 | 0 |
-| `PhobosRadio` | 25 | 3 | 0 | 0 |
+| `PhobosRadio` | 26 | 3 | 0 | 0 |
 | `PhobosRadio.CombatExtended` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-273 patched methods named in attributes, 42 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+274 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -209,7 +209,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 37 patched methods, 7 by name</summary>
+<details><summary><code>PhobosFramework</code>: 37 patched methods, 8 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -253,6 +253,7 @@ Every HarmonyPatch attribute was read.
 | by name in TargetMethod | prefix | `Health/RimatomicsStrikeBurst.cs` |
 | by name in TargetMethod (3 classes) | prefix, postfix, finalizer | `Incidents/RaidHolds.cs` |
 | by name in TargetMethod | postfix | `Incidents/RaidVehicleAutoFill.cs` |
+| by name in TargetMethod | prefix | `Incidents/RaidVehiclesBehind.cs` |
 | by name in TargetMethod | postfix | `WorldMap/TownVehicles.cs` |
 | by name in TargetMethods | postfix | `Gases/BadAirPatches.cs` |
 
@@ -578,7 +579,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosRadio</code>: 25 patched methods, 3 by name</summary>
+<details><summary><code>PhobosRadio</code>: 26 patched methods, 3 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosRadio/`) |
 | --- | --- | --- |
@@ -592,6 +593,7 @@ Every HarmonyPatch attribute was read.
 | `Frame.CompleteConstruction` | prefix, finalizer | `Things/WorkedDrawings.cs` |
 | `GenRecipe.PostProcessProduct` | prefix, finalizer | `Things/WorkedDrawings.cs` |
 | `IncidentWorker_Raid.TryExecuteWorker` | postfix | `Services/JammerHunters.cs` |
+| `IncidentWorker_Raid.TryGenerateRaidInfo` | postfix | `Services/RaidNets.cs` |
 | `IncidentWorker_RaidEnemy.GetLetterText` | postfix | `Services/JammerHunters.cs` |
 | `LearningGiver_Radiotalking.CanDo` | postfix | `Services/RadioSchool.cs` |
 | `LearningGiver_Radiotalking.TryGiveJob` | postfix | `Services/RadioSchool.cs` |

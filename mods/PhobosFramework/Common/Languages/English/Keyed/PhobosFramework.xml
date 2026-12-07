@@ -108,6 +108,7 @@
   <PhobosFramework_CompassNorthWest>north-west</PhobosFramework_CompassNorthWest>
   <PhobosRaidHome_Letter>They came from {TOWN}, about {DISTANCE} to the {DIRECTION}.</PhobosRaidHome_Letter>
   <PhobosRaidHome_LetterNear>They came from {TOWN}, close by.</PhobosRaidHome_LetterNear>
+  <PhobosRaidNet_VehiclesBehind>The vehicles of {FACTION} have lost touch under our jamming: they hold back for now.</PhobosRaidNet_VehiclesBehind>
   <PhobosTownLosses_PaneOne>Lost a fighter to a beaten raid lately; at full strength again in about {DAYS} days.</PhobosTownLosses_PaneOne>
   <PhobosTownLosses_Pane>Lost about {COUNT} fighters to beaten raids lately; at full strength again in about {DAYS} days.</PhobosTownLosses_Pane>
   <!-- Framework 0.499.0 (LM6): a colony's "Who may raid" tab on the world map. -->

@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.335.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Raiders carry their town's radios** (NR1 in docs/development/npc-radios.md; your card of 8 Dec 2026, "NPCs should carry their own (vehicular)
+  radios, manpacks, etc. too, perhaps in relation to our living towns system"): a raid's net works the bands of its home town's radios.
+- **Jam their radios from the air and they regroup** (VR6, NR2): one of your aircraft jamming over the tile a raid comes through drowns their net. On
+  every band they have, they stop to regroup and arrive about three hours later, with a letter; on only some, they move to the rest and you hear it.
+- **Our own jammer deafens us** (NR3): when your jammer drowns the raiders' bands at home, whoever is on watch says they heard nothing because of it.
+
 ## [0.334.0] - 2026-12-08 - Draft
 
 ### Added

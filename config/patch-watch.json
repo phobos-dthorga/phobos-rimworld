@@ -254,6 +254,30 @@
           "contains": "BudgetModifier"
         }
       ]
+    },
+    {
+      "id": "vehicleraid-fall-behind",
+      "game": "rimworld",
+      "mod": "gabrieel1482.raidvehicleframework",
+      "name": "VehicleRaid Framework",
+      "ours": "src/PhobosFramework/Incidents/RaidVehiclesBehind.cs (VR6, NR5)",
+      "waitsFor": "A way to ask a raid's vehicle group to hold for a while: a public hold call, a field set before its graph is made, or a hook other mods can answer",
+      "retiresAs": "A call to its hold, with no patch",
+      "checked": "2026-12-08",
+      "signs": [
+        {
+          "kind": "text",
+          "contains": "RequestHold"
+        },
+        {
+          "kind": "text",
+          "contains": "ExternalHold"
+        },
+        {
+          "kind": "type",
+          "contains": "HoldRequest"
+        }
+      ]
     }
   ]
 }
