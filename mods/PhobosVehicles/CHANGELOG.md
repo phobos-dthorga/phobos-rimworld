@@ -4,6 +4,11 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+### Fixed
+
+- **The C-27J's cabin sound no longer writes a config error at start** (NF4, the new-mods review of 7 Dec 2026): it is now heard on the
+  camera, as it is meant to be while you follow the aircraft on the world map.
+
 ### Added
 
 - **The generator set and the trains take the direction finder mount** (D'thorga Framework 0.503.0), as every other vehicle does,

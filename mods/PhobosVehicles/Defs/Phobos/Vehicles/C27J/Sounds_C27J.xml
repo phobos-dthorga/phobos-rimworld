@@ -246,6 +246,8 @@
     <subSounds>
       <li>
         <muteWhenPaused>True</muteWhenPaused>
+        <!-- Heard on the camera, on the world map too (NF4: a subsound in the world needs a map). -->
+        <onCamera>True</onCamera>
         <grains>
           <li Class="AudioGrain_Clip">
             <clipPath>Phobos/Vehicles/C27J/Cabin</clipPath>
