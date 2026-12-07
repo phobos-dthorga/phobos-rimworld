@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.330.0] - 2026-12-08 - Draft
+
+**Jammers: the upgrade pictures, and raiders who found a jammer go for it** (docs/development/radio-jammers.md, "Slice 20's pictures" and
+"Slice 21 as built"; the owner's picks and card of 8 Dec 2026). Two changes in one commit, as they share the record.
+
+### Added
+
+- **The aimed array, radar horns and taller mast are drawn on the band jammers** (with D'thorga Framework 0.541.0): the array on its own
+  thin pole at the pad's left, the horns on a short pole at its right, and the taller mast, horns on top, in the horns' place when fitted.
+  The array's picture does not turn with its aim; the console's rose shows that.
+
+### Changed
+
+- **A raid by a faction that found our jammer makes for it first**: when the storyteller sends that faction's raid to assault the colony,
+  its raiders attack the jammer, then go on with their assault as any raid does. A siege or any other plan keeps its own. The raid itself
+  is still the storyteller's; VehicleRaid Framework's vehicles in it stay with them.
+
 ## [0.329.0] - 2026-12-08 - Draft
 
 ### Added

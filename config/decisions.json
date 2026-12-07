@@ -2,27 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "patch-retirement-watch",
-      "question": "Should D'thorga Companion get a page that lists our patches waiting on another mod gaining a feature, and notices when it does?",
-      "context": "Your word on the VehicleRaid patches (8 Dec 2026): keep them, watch the mod, 'we actually might need a Companion page for this very ability'. Its lists can only add, so VR5's Auto-fill guard and VR9's Hover Config filter are patches until it offers an exclusion. upstream.py already flags updates that change what we patch, but nothing lists what would let a patch become data.",
-      "options": [
-        {
-          "id": "build-page",
-          "label": "Build the page",
-          "detail": "A game-free list in the Companion: each patch, the feature that would retire it, and a flag when an update looks like it added one"
-        },
-        {
-          "id": "record-only",
-          "label": "Records only",
-          "detail": "Keep the note in each design record, and read each update by hand"
-        }
-      ],
-      "lean": "build-page",
-      "why": "Patches waiting on other authors exist in every game; one page stops them being forgotten, and upstream.py already finds the updates to look at",
-      "from": "docs/development/vehicleraid-tie-in.md",
-      "asked": "2026-12-08"
-    },
-    {
       "id": "marine-radar-picture",
       "question": "Should the marine radar's scanner be drawn on the boat, with a paid picture?",
       "context": "The marine radar (slice 22, Framework 0.538.0) works but is not drawn: the boat looks the same with or without it. The rule that an upgrade and the picture agree asks for one. A turning scanner on a short mast, one facing (it is round from above), as an overlay, about two tries at US$0.055 each.",
@@ -41,32 +20,6 @@
       "lean": "buy",
       "why": "It is cheap, and a fitting the player cannot see breaks the upgrade-and-picture rule",
       "from": "docs/development/radar-on-the-move.md",
-      "asked": "2026-12-08"
-    },
-    {
-      "id": "jammer-found-raid",
-      "question": "When another faction fixes our jammer's place, should it send a raid of its own for it?",
-      "context": "Built in Radio 0.327.0 (slice 21): a hostile town in reach takes bearings on a sending jammer, warns you at a bearing (about 6 hours) and fixes it (about 18). Your C# rule of 6 Dec 2026 says our mods never add a threat the storyteller did not choose, unless you give your word, a strong reason and a setting. So today a fix only marks the next raid that faction's storyteller sends here as having come for the jammer, in its letter. The jammer design's 'they may come for it' would need the exception.",
-      "options": [
-        {
-          "id": "origin-only",
-          "label": "Keep it as built",
-          "detail": "The storyteller still chooses every raid; a fix gives the next raid by that faction its reason, nothing more"
-        },
-        {
-          "id": "own-raid",
-          "label": "A raid of its own",
-          "detail": "A fix brings a raid by that faction half a day to a day later, at the storyteller's usual size, behind the same setting (the exception, on your word)"
-        },
-        {
-          "id": "target-jammer",
-          "label": "Their next raid goes for it",
-          "detail": "Keep the storyteller's choice, but raiders of that raid make for the jammer first (more work: steering a raid's plan)"
-        }
-      ],
-      "lean": "target-jammer",
-      "why": "It gives a fix real teeth without adding a threat the storyteller did not choose, so your rule holds with no exception",
-      "from": "docs/development/radio-jammers.md",
       "asked": "2026-12-08"
     },
     {

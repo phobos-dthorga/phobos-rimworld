@@ -4,6 +4,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.541.0] - 2026-12-08 - Draft
+
+### For modders
+
+- **A building upgrade can hide another's overlay** (hidesOverlayOf on a building upgrade Def): while it is fitted, the upgrades it
+  names are not drawn, where its picture takes their place. First used by D'thorga Radio Framework 0.330.0's taller jammer mast.
+
 ## [0.540.0] - 2026-12-08 - Draft
 
 ### Added

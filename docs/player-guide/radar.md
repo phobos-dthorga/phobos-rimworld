@@ -244,7 +244,7 @@ Your own things, places you have a map on and quest sites always show.
   waterfall shows a staircase. **A spot that stays put drowns only a small share of a hopper. A follower rides its hops** and drowns all of it.
 
 - **Your jammer can be found.** A hostile town in reach that can listen takes bearings on it while it sends: about 6 hours in, a
-  message warns you; about 18 in, they know where it is, and the next raid they send says it came for the jammer. **Switch it off to let
+  message warns you; about 18 in, they know where it is, and the next raid they send makes for the jammer first. **Switch it off to let
   the trail cool.** The inspect pane says who has a bearing on it.
 
 Settings: **Allies resent our jamming**, on; **Other factions find our jammers**, on.

@@ -230,6 +230,12 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork
         for (int i = 0; i < fitted.Count; i++)
         {
             if (fitted[i].OverlayGraphic is not { } graphic) continue;
+            if (!fitted[i].OverlayShownWith(fitted.Contains))
+            {
+                // Framework 0.541.0: another fitted upgrade's picture takes its place.
+                if (Seen.Wants("framework.upgrade-overlay-hidden", parent, fitted[i].defName)) Seen.Note("framework.upgrade-overlay-hidden", parent, parent.def.label, fitted[i].defName);
+                continue;
+            }
             Vector3 at = parent.DrawPos;
             at.y += fitted[i].overlayAltitude;
             graphic.Draw(at, parent.Rotation, parent);

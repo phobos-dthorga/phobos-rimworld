@@ -318,7 +318,7 @@ its emitter's source.
 
 On the owner's yes of 8 Dec 2026 (about US$3) [O]: the request is `assets/phobos-radio/requests/jammer-upgrades-paid.json`
 (`gpt-image-2`, medium, our band jammer as the style reference). **Six tries, US$0.29.** Offered on the Picks page as
-`jammer-aimed-array`, `jammer-radar-horns` and `jammer-tall-mast`; not yet picked.
+`jammer-aimed-array`, `jammer-radar-horns` and `jammer-tall-mast`. **Picked 8 Dec 2026** [O]: the aimed array try 2, the radar horns try 1, the taller mast try 2; put in with Radio 0.330.0.
 
 - **Each part is drawn alone on white and laid on by script** [A], not as an edit of one jammer: one picture then serves the heavy and
   light band jammers, and the cabinet cannot move (the 6 Dec pilot's taller mast failed that way; this is its one correction). The
@@ -327,8 +327,10 @@ On the owner's yes of 8 Dec 2026 (about US$3) [O]: the request is `assets/phobos
 - **Where they stand** [A]: the aimed array on its own thin pole at the pad's left, the radar horns on a short pole at its right, and the
   taller mast in the horns' place when fitted (the framework then hides the horns' own picture). The aimed array's picture does not turn
   with its bearing; the console's rose shows that.
-- **After the picks**: export, lay each into the jammers' 384 by 576 frame, give the three upgrades their `overlay`, and archive the
-  originals (picks to `art-masters`, the rest to `art-references`).
+- **As put in** (Radio 0.330.0, Framework 0.541.0): each pick is exported as picked (`ship_picks.py`) and laid on by its overlay's draw
+  size and offset, its pole's foot on the pad's corner, so the shipped picture stays the one picked. The taller mast hides the horns' short
+  pole through the Framework's new `hidesOverlayOf`. Originals on `art-masters` (picks) and `art-references` (the rest). The three 6 Dec
+  pilots were settled without being put in.
 
 ## Slice 21 as built (8 Dec 2026)
 
@@ -343,12 +345,15 @@ the jammer design: **our jammer can be found** ("Risk and settings" above). Ever
   says they know its place, for 5 days. A new faction coming into reach starts the trail again.
 - **The storyteller still chooses every raid** (the shared C# rule of 6 Dec 2026: our mods never add a threat without the owner's word, a
   strong reason and a setting). So a fix does not bring a raid: the next raid the storyteller sends to that map **by that faction** ends its
-  letter saying they came for the jammer, and the fix is spent. **The stronger form is a decision card** (`jammer-found-raid`): a raid of
-  its own, or their next raid making for the jammer.
+  letter saying they came for the jammer, and the fix is spent. **Since Radio 0.330.0 that raid makes for the jammer first** (the owner's
+  card `jammer-found-raid`, 8 Dec 2026 [O]: "Their next raid goes for it"): a raid sent to assault the colony gets our lord job
+  (`LordJob_PhobosForJammer`): the game's assault on things, the jammer, then the game's whole colony assault, attached as its siege
+  attaches it. A siege or any other plan keeps its own. **Simplification**: on the way to the jammer they do not give up yet. Cost: one look
+  at the map's lords when such a raid lands.
 - **Setting**: **Other factions find our jammers**, on (moderate, and seen coming, as the record leaned).
 - **Cost**, stated before building: once a game hour, while the setting is on, one walk of the jammers; for each of ours sending at home,
   one walk of the world's towns. Nothing per tick or frame.
-- **Not built**: raiders on the map making for the jammer; our stations and radars being found (EW15, RD17 in
+- **Not built**: our stations and radars being found (EW15, RD17 in
   [radar and air defence](radar-and-air-defence.md), still records only).
 
 ## Slice 23 as built: frequency hopping (8 Dec 2026)

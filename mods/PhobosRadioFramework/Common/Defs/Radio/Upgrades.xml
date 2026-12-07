@@ -899,12 +899,12 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
 
   <!-- Slice 20 (Radio 0.325.0; docs/development/radio-jammers.md, "Slice 20 as built"). Every cost, work, skill, research and figure is the
        agent's proposal [A], marked authored where it stands for a real figure. The aimed array, the radar horns and the taller mast show
-       outside the cabinet; their pictures follow (the owner's yes of 8 Dec 2026, about US$3). The rest sit inside it (the shared rule: gear
+       outside the cabinet; their pictures are laid beside it (Radio 0.330.0). The rest sit inside it (the shared rule: gear
        inside a case needs no picture). -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeJammerAimedArray</defName>
     <label>aimed array</label>
-    <description>A turning array of beam antennas in place of the jammer's all-round aerials. Its noise goes mostly one way: about ten times stronger where it points, and a hundred times weaker behind, so it can drown radios on one side and spare the colony's own on the other. It is turned a sixteenth of the way round at a time, from the jammer or its console.</description>
+    <description>A turning array of beam antennas on its own pole beside the cabinet; the jammer sends through it instead of its all-round aerials. Its noise goes mostly one way: about ten times stronger where it points, and a hundred times weaker behind, so it can drown radios on one side and spare the colony's own on the other. It is turned a sixteenth of the way round at a time, from the jammer or its console.</description>
     <buildings>
       <li>PhobosRadio_BandJammer</li>
       <li>PhobosRadio_BandJammerLight</li>
@@ -922,6 +922,13 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
       <li><name>beamWidthDegrees</name><value>50</value></li>
       <li><name>frontToBackDb</name><value>20</value></li>
     </figures>
+    <overlay>
+      <!-- Drawn alone and laid beside the cabinet, its pole at the pad's left (Radio 0.330.0; the owner's pick of 8 Dec 2026, try 2) -->
+      <texPath>Phobos/Radio/Things/Jammers/JammerAimedArray</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,2.25)</drawSize>
+      <drawOffset>(-0.95,0,-0.606)</drawOffset>
+    </overlay>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
@@ -944,6 +951,13 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
       <li><name>radarJamCells</name><value>40</value></li>
       <li><name>radarJamTiles</name><value>3</value></li>
     </figures>
+    <overlay>
+      <!-- Drawn alone and laid beside the cabinet, its pole at the pad's right (Radio 0.330.0; the owner's pick of 8 Dec 2026, try 1) -->
+      <texPath>Phobos/Radio/Things/Jammers/JammerRadarHorns</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15,1.725)</drawSize>
+      <drawOffset>(0.963,0,-0.838)</drawOffset>
+    </overlay>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
@@ -964,6 +978,16 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     <figures>
       <li><name>jammerMastFactor</name><value>1.5</value></li>
     </figures>
+    <overlay>
+      <!-- Drawn alone, standing where the horns' short pole stood, which it hides (Radio 0.330.0; the owner's pick of 8 Dec 2026, try 2) -->
+      <texPath>Phobos/Radio/Things/Jammers/JammerTallMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,3.3)</drawSize>
+      <drawOffset>(0.963,0,-0.006)</drawOffset>
+    </overlay>
+    <hidesOverlayOf>
+      <li>PhobosRadio_UpgradeJammerRadarHorns</li>
+    </hidesOverlayOf>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>

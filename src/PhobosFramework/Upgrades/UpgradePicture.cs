@@ -136,7 +136,7 @@ public static class UpgradePicture
         {
             foreach (PhobosBuildingUpgradeDef def in upgrades.Available)
             {
-                if (def.overlay == null || !view.Has(def) || def.OverlayGraphic?.MatAt(building.Rotation, building)?.mainTexture is not { } over) continue;
+                if (def.overlay == null || !view.Has(def) || !def.OverlayShownWith(view.Has) || def.OverlayGraphic?.MatAt(building.Rotation, building)?.mainTexture is not { } over) continue;
                 Vector3 offset = def.overlay.DrawOffsetForRot(building.Rotation);
                 above.Add(new UpgradePiece(over, new Vector2(offset.x, offset.z), def.overlay.drawSize, 0f, Color.white));
             }

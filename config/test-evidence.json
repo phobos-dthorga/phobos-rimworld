@@ -422,6 +422,12 @@
       "it stays and says why": ["aircraft.unattended-refused"],
       "no box opens": ["aircraft.unattended-launch"]
     }},
+    "2104": {"parts": {
+      "the raiders make for the jammer first": [{"key": "radio.jammer-hunted", "variant": "goes-for"}]
+    }},
+    "2103": {"parts": {
+      "the taller mast stands in the horns' place": [{"key": "framework.upgrade-overlay-hidden", "variant": "PhobosRadio_UpgradeJammerRadarHorns"}]
+    }},
     "2101": {"parts": {
       "a message says the jammer follows each hop": ["radio.jammer-rides-hops"]
     }},

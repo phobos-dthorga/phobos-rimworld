@@ -46,6 +46,13 @@ public class PhobosBuildingUpgradeDef : Def
     public bool offered = true;
     /// <summary>The overlay's height above the building (authored: just over it).</summary>
     public float overlayAltitude = 0.04f;
+    /// <summary>
+    /// Upgrades whose overlay is not drawn while this one is fitted (Framework 0.541.0): where this one's picture takes the other's place, as the
+    /// radio jammer's taller mast carries the radar horns its short pole held.
+    /// </summary>
+    public List<PhobosBuildingUpgradeDef> hidesOverlayOf = new();
+    // Those that hide this one's overlay, worked out on first draw (a list of none for nearly all).
+    List<PhobosBuildingUpgradeDef>? hiddenBy;
 
     [Unsaved] Graphic? overlayGraphic;
 
@@ -53,6 +60,15 @@ public class PhobosBuildingUpgradeDef : Def
     public Graphic? OverlayGraphic => overlay == null ? null : overlayGraphic ??= overlay.Graphic;
 
     public bool Researched => researchPrerequisite == null || researchPrerequisite.IsFinished;
+
+    /// <summary>Whether its overlay is drawn beside these fitted upgrades: not when one of them hides it.</summary>
+    public bool OverlayShownWith(System.Func<PhobosBuildingUpgradeDef, bool> fitted)
+    {
+        hiddenBy ??= DefDatabase<PhobosBuildingUpgradeDef>.AllDefsListForReading.Where(other => other.hidesOverlayOf.Contains(this)).ToList();
+        for (int i = 0; i < hiddenBy.Count; i++)
+            if (fitted(hiddenBy[i])) return false;
+        return true;
+    }
 
     public bool Sets(string figure) => figures.Any(f => f.name == figure);
 

@@ -6,6 +6,7 @@ using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using Verse.AI.Group;
 
 namespace Phobos.Radio.Services;
 
@@ -111,10 +112,38 @@ public static class JammerHunters
             if (jammer.parent.Map != map || jammer.Hunter != faction || jammer.HuntFixedUntil <= 0) continue;
             string line = "PhobosJammer_HuntRaid".Translate(faction.Name.Named("FACTION"), jammer.parent.LabelShort.Named("JAMMER")).Resolve();
             if (Seen.Wants("radio.jammer-hunted", jammer.parent, "raid")) Seen.Note("radio.jammer-hunted", jammer.parent, faction.Name, "raid");
+            // Radio 0.330.0 (the owner's card jammer-found-raid, 8 Dec 2026: "Their next raid goes for it"): the raid makes for the jammer once its
+            // lords are made, just after this letter.
+            pending = (parms, jammer.parent);
             Forget(jammer);
             return line;
         }
         return null;
+    }
+
+    static (IncidentParms Parms, Thing Jammer)? pending;
+
+    /// <summary>
+    /// After a raid this letter named a jammer for is made: its raiders, if they were sent to assault the colony, make for the jammer first and then
+    /// go on with their assault (<see cref="LordJob_PhobosForJammer"/>). A siege, a kidnapping or any other plan keeps its own: the storyteller's
+    /// choice of raid stays as it was; only where its raiders go first changes.
+    /// </summary>
+    internal static void AfterRaid(IncidentParms parms)
+    {
+        if (pending is not { } was || was.Parms != parms) return;
+        pending = null;
+        if (parms.target is not Map map || was.Jammer is not { Spawned: true } jammer || jammer.Map != map || parms.faction is not { } faction) return;
+        var lords = new List<Lord>();
+        foreach (Lord lord in map.lordManager.lords)
+            if (lord.faction == faction && lord.LordJob is LordJob_AssaultColony && lord.ownedPawns.Count > 0 && lord.ticksInToil < 2) lords.Add(lord);
+        foreach (Lord lord in lords)
+        {
+            var pawns = new List<Pawn>(lord.ownedPawns);
+            lord.RemoveAllPawns(interruptPawnJobs: false);
+            map.lordManager.RemoveLord(lord);
+            LordMaker.MakeNewLord(faction, new LordJob_PhobosForJammer(faction, jammer), map, pawns);
+            if (Seen.Wants("radio.jammer-hunted", jammer, "goes-for")) Seen.Note("radio.jammer-hunted", jammer, faction.Name + ", " + pawns.Count + " raiders", "goes-for");
+        }
     }
 
     /// <summary>The inspect pane's line: who has a bearing or a fix on it. Null when nobody has.</summary>
@@ -137,5 +166,67 @@ internal static class Patch_IncidentWorker_RaidEnemy_GetLetterText_JammerHunters
     {
         if (__result == null || JammerHunters.LetterLine(parms) is not { } line) return;
         __result += "\n\n" + line;
+    }
+}
+
+/// <summary>
+/// The raid made, its raiders make for a jammer they found (Radio 0.330.0): a postfix on the raid's execution, after its lords are made. It changes
+/// where they go first, never which raid came; the raid's own method has no extension point after its lords.
+/// <para><b>Before VehicleRaid Framework's own postfix</b> here (Harmony id "VRF.VehicleRaidFramework"; found by the session planning its town tie-in,
+/// 8 Dec 2026, read in its decompile, not seen in play): it gives a raid's vehicles a parent lord, and sends them home when that lord leaves the
+/// map. Running first, ours is the lord it finds, and it stays for the whole raid.</para>
+/// </summary>
+[HarmonyPatch(typeof(IncidentWorker_Raid), "TryExecuteWorker")]
+[HarmonyBefore("VRF.VehicleRaidFramework")]
+[HarmonyPriority(Priority.First)]
+internal static class Patch_IncidentWorker_Raid_TryExecuteWorker_JammerHunters
+{
+    static void Postfix(IncidentParms parms, bool __result)
+    {
+        if (__result) JammerHunters.AfterRaid(parms);
+    }
+}
+
+/// <summary>
+/// Raiders who came for a jammer they found by its signal (Radio 0.330.0; the owner's card jammer-found-raid): they assault the jammer, and once it is
+/// wrecked, or gone, they assault the colony as their raid was sent to. Built from the game's own toils (<see cref="LordToil_AssaultThings"/>, then the whole
+/// <see cref="LordJob_AssaultColony"/> graph, as the game's siege attaches it), so after the jammer they give up, kidnap and flee as any raid does.
+/// <b>Simplification</b>: on the way to the jammer they do not give up yet. Saved with the map as any lord is.
+/// </summary>
+public class LordJob_PhobosForJammer : LordJob
+{
+    Faction? faction;
+    List<Thing> things = new();
+
+    public LordJob_PhobosForJammer() { }
+
+    public LordJob_PhobosForJammer(Faction faction, Thing jammer)
+    {
+        this.faction = faction;
+        things = new List<Thing> { jammer };
+    }
+
+    public override StateGraph CreateGraph()
+    {
+        var graph = new StateGraph();
+        var forJammer = new LordToil_AssaultThings(things);
+        graph.AddToil(forJammer);
+        // Then the game's own assault, whole, as its siege attaches it: giving up, kidnapping and fleeing as any raid.
+        StateGraph assault = graph.AttachSubgraph(new LordJob_AssaultColony(faction).CreateGraph());
+        var done = new Transition(forJammer, assault.StartingToil);
+        done.AddTrigger(new Trigger_ThingsDamageTaken(things, 1f));
+        graph.AddTransition(done);
+        return graph;
+    }
+
+    public override void ExposeData()
+    {
+        Scribe_References.Look(ref faction, "PhobosFaction");
+        Scribe_Collections.Look(ref things, "PhobosThings", LookMode.Reference);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            things ??= new List<Thing>();
+            things.RemoveAll(static thing => thing == null);
+        }
     }
 }
