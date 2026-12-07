@@ -15,7 +15,16 @@
   },
   "mods": {
     "PhobosWeather": {
-      "itemId": "3850689861",
+      "itemId": "3852218892",
+      "requires": [
+        "PhobosFramework"
+      ],
+      "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
+      "uploadedVersion": "0.2.0",
+      "uploadedVisibility": "private"
+    },
+    "PhobosChemistry": {
+      "itemId": "3852217817",
       "requires": [
         "PhobosFramework"
       ],
@@ -23,81 +32,74 @@
       "uploadedVersion": "0.1.0",
       "uploadedVisibility": "private"
     },
-    "PhobosChemistry": {
-      "itemId": null,
-      "requires": [
-        "PhobosFramework"
-      ],
-      "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)"
-    },
     "PhobosFactoryAdditions": {
-      "itemId": "3850690354",
+      "itemId": "3852217986",
       "requires": [
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.16.0",
+      "uploadedVersion": "0.17.1",
       "uploadedVisibility": "private"
     },
     "PhobosFarming": {
-      "itemId": "3850690013",
+      "itemId": "3852218068",
       "requires": [
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.10.0",
+      "uploadedVersion": "0.12.0",
       "uploadedVisibility": "private"
     },
     "PhobosFramework": {
-      "itemId": "3850683950",
+      "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.461.0",
+      "uploadedVersion": "0.529.0",
       "uploadedVisibility": "private"
     },
     "PhobosMedical": {
-      "itemId": "3850689300",
+      "itemId": "3852218178",
       "requires": [
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.46.1",
+      "uploadedVersion": "0.48.0",
       "uploadedVisibility": "private"
     },
     "PhobosPatches": {
-      "itemId": "3850689528",
+      "itemId": "3852218277",
       "requires": [
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.57.1",
+      "uploadedVersion": "0.61.0",
       "uploadedVisibility": "private"
     },
     "PhobosRadioFramework": {
-      "itemId": "3850686152",
+      "itemId": "3852218405",
       "requires": [
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.213.0",
+      "uploadedVersion": "0.315.0",
       "uploadedVisibility": "private"
     },
     "PhobosVehicles": {
-      "itemId": "3850684772",
+      "itemId": "3852218563",
       "requires": [
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.140.2",
+      "uploadedVersion": "0.142.0",
       "uploadedVisibility": "private"
     },
     "PhobosWaterTap": {
-      "itemId": "3850689723",
+      "itemId": "3852218758",
       "requires": [
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.3.0",
+      "uploadedVersion": "0.3.1",
       "uploadedVisibility": "private"
     }
   },
