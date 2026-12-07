@@ -462,6 +462,8 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         PenPalEvent what = pair.BothOurs ? PenPalEvent.News : EventOf(pair);
         Correspondences.Exchanged(pair);
         Brings(pair, letter, what, home);
+        // Radio 0.302.0 (MA45): a game by mail carries its moves.
+        GamesByMail.Move(pair, letter, fromOurs, home);
         bool kept = PhobosMail.Deliver(letter, loud: what == PenPalEvent.Joins);
         // Radio 0.270.0 (MA12): what reading it does is added under it, when it is read.
         pair.SetFact(LastLetter, kept ? letter.id.ToString(System.Globalization.CultureInfo.InvariantCulture) : "");

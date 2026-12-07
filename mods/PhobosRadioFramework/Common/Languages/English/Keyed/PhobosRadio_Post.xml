@@ -318,4 +318,16 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioLife_ReadAlone>Read by {READER} at {HOME}, alone with it.</PhobosRadioLife_ReadAlone>
   <PhobosRadioLife_NobodyHere>None of those it was written for are at {HOME} now.</PhobosRadioLife_NobodyHere>
   <PhobosRadioLife_ResultWho>{COUNT} at {HOME}</PhobosRadioLife_ResultWho>
+
+  <!-- Radio 0.302.0: a game by mail (docs/development/radio-mail-answers.md, MA45). -->
+  <PhobosRadioGame_StartSays>{OURS} sends a first move to {WHO} with the next letter. Each letter then carries a move each way, {MOVES} moves in all: a little recreation for whoever reads it, and the two grow a little closer. Whoever is ahead at the end wins.</PhobosRadioGame_StartSays>
+  <PhobosRadioGame_AlreadyPlaying>A game with {WHO} is already under way.</PhobosRadioGame_AlreadyPlaying>
+  <PhobosRadioGame_NobodyToPlay>Nobody of ours is here to play.</PhobosRadioGame_NobodyToPlay>
+  <PhobosRadioGame_Move>The game, after move {MOVE} of {MOVES}: {BOARD}</PhobosRadioGame_Move>
+  <PhobosRadioGame_Level>level.</PhobosRadioGame_Level>
+  <PhobosRadioGame_AheadLittle>{WHO} is a little ahead.</PhobosRadioGame_AheadLittle>
+  <PhobosRadioGame_Ahead>{WHO} is ahead.</PhobosRadioGame_Ahead>
+  <PhobosRadioGame_AheadFar>{WHO} is well ahead.</PhobosRadioGame_AheadFar>
+  <PhobosRadioGame_EndWon>{WHO} won the game, after {MOVES} moves.</PhobosRadioGame_EndWon>
+  <PhobosRadioGame_EndDrawn>The game ended level after {MOVES} moves: a draw.</PhobosRadioGame_EndDrawn>
 </LanguageData>

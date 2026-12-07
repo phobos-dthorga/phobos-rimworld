@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A game by mail (Radio 0.302.0; docs/development/radio-mail-answers.md, MA45): two who write to each other play a board game by letter. Played by
+    Phobos.Radio.Services.GamesByMail; the game's figures are D'thorga Framework's GameByMailRule. Labels, words and moods are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyGameByMail</defName>
+    <label>play a game by mail</label>
+    <description>Sends a first move with the next letter: a board game, a move each way with every letter.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyGameByMail</workerClass>
+    <kinds>
+      <li>PhobosRadio_FriendsLetter</li>
+    </kinds>
+    <order>20</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_GameByMail</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>won a game by mail</label>
+        <description>A whole season of letters, and I won. I am already looking forward to the next one.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>lost a game by mail</label>
+        <description>I lost, but it was a good game, and every letter had a move in it to look forward to.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>drew a game by mail</label>
+        <description>A season of moves, and neither of us could get ahead. A fair result.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

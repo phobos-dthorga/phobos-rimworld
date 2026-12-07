@@ -62,6 +62,18 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.302.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A game by mail**: on a friend's letter, Play a game by mail sends a first move with the next one. Every letter then carries a move each
+  way and says where the game stands; each is a little recreation for whoever reads it and brings the two closer. After 12 moves, about a
+  season, whoever is ahead has won.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.527.0, for the game's rule.
+
 ## [0.301.0] - 2026-12-07 - Draft
 
 ### Added

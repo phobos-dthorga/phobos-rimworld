@@ -264,6 +264,10 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2055": {"parts": {
+      "Each of their letters ends with where the game stands": [{"key": "radio.mail-game", "variant": "move"}],
+      "After the last, the letter says who won": [{"key": "radio.mail-game", "variant": "end"}]
+    }},
     "2054": {"parts": {
       "A letter comes to the other home": [{"key": "radio.life-news"}],
       "Its note says who read it": [{"key": "radio.life-news-read"}],
