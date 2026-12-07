@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.548.1] - 2026-12-08 - Draft
+
+### Fixed
+
+- **Loading a save with an aircraft whose radar is built in no longer closes the game** (your crash of 8 Dec 2026, a stack overflow
+  while the map loaded). Since 0.547.0, asking whether a built-in radar was sending asked whether it was jammed or on standby, and
+  both of those asked the map's radars again, without end. Whether it sends now asks only whether its radar works. As a safeguard,
+  a radar or jammer list that is asked for again while it is being read answers with nothing, and says so once in the log.
+
 ## [0.548.0] - 2026-12-08 - Draft
 
 ### Added

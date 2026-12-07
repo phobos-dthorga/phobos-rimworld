@@ -128,6 +128,29 @@ public static class EmitterList
         game.Check();
         int now = Find.TickManager.TicksGame;
         if (byMap.TryGetValue(map, out (int tick, List<Emitter> emitters) cached) && now - cached.tick < RefreshTicks && now >= cached.tick) return cached.emitters;
+        // Framework 0.548.1: a source that asks for this list while it is being read gets nothing, said once, rather than a loop that
+        // overflows the stack and closes the game (a built-in radar did, on loading a save, 8 Dec 2026).
+        if (reading)
+        {
+            if (!loopSaid) FrameworkMod.Logger.Warn("An emitter's source asked for the emitter list while it was being read; it got none.\n" + System.Environment.StackTrace);
+            loopSaid = true;
+            return Array.Empty<Emitter>();
+        }
+        reading = true;
+        try
+        {
+            return Read(map, now);
+        }
+        finally
+        {
+            reading = false;
+        }
+    }
+
+    static bool reading, loopSaid;
+
+    static List<Emitter> Read(Map map, int now)
+    {
         var emitters = new List<Emitter>();
         for (int i = 0; i < sources.Count; i++)
         {

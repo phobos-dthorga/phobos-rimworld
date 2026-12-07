@@ -99,7 +99,7 @@ public static class CarriedRadars
     /// <summary>Whether it transmits now: the player's switched on with power, another faction's whenever its part stands; one on a mast only
     /// with the vehicle at rest, the mast up.</summary>
     public static bool Transmitting(VehiclePawn vehicle) =>
-        Of(vehicle) is { } radar && (IsBuiltIn(vehicle, radar) ? AirCombat.Works(vehicle, AirCombat.RadarQuantity)
+        Of(vehicle) is { } radar && (IsBuiltIn(vehicle, radar) ? AirCombat.RadarSetWorks(vehicle)
             : (vehicle.Faction != Faction.OfPlayer || Feeds.Works(vehicle, Grant)) && (radar.mastMetres <= 0f || VehicleMotion.AtRest(vehicle)));
 
     /// <summary>Whether its mast is up now (slice 21, RMV4): a radar on a mast, transmitting. Drawn by the mast's raised picture.</summary>

@@ -98,6 +98,18 @@ public static class AirCombat
         return false;
     }
 
+    /// <summary>
+    /// Whether the radar system itself works, jamming and standby aside: what a built-in radar needs to transmit (Framework 0.548.1). Being
+    /// jammed blinds a radar but does not stop it sending, and standby is decided from this, so neither may be asked here: asking them made
+    /// "transmitting" ask the map's emitters, which ask "transmitting" again, a loop that overflowed the stack on loading a save.
+    /// </summary>
+    internal static bool RadarSetWorks(VehiclePawn vehicle)
+    {
+        if (Systems(vehicle) is not { Usable: true } comp) return false;
+        _ = comp.States;
+        return comp.TryGetQuantity(RadarQuantity, out float value) && value >= WorkingFrom;
+    }
+
     static bool Works(VehiclePawn? vehicle, string quantity, bool jamming)
     {
         if (Systems(vehicle) is not { Usable: true } comp) return false;
