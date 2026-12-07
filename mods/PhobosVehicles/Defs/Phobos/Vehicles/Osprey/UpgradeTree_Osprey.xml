@@ -346,7 +346,7 @@
       <key>BellyGun</key>
       <label>Belly minigun</label>
       <displayLabel>true</displayLabel>
-      <description>A minigun in a turret that lowers from the belly and fires all round by itself while the aircraft has power. It weighs 360 kg, carried as cargo would be.</description>
+      <description>A 7.62 mm minigun in a turret that lowers from the belly and fires all round by itself while the aircraft has power. It weighs 360 kg, carried as cargo would be.</description>
       <icon>Phobos/Vehicles/Osprey/Upgrades/BellyGun</icon>
       <work>4000</work>
       <gridCoordinate>(39, 2)</gridCoordinate>

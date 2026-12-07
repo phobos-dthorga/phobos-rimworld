@@ -385,7 +385,7 @@
   <ResearchProjectDef ParentName="PhobosResearchTruckBase">
     <defName>PhobosResearch_OspreyBellyGun</defName>
     <label>belly gun</label>
-    <description>A minigun in a turret that lowers from the V-22 Osprey's belly and fires all round by itself while it has power.</description>
+    <description>A 7.62 mm minigun in a turret that lowers from the V-22 Osprey's belly and fires all round by itself while it has power.</description>
     <baseCost>2000</baseCost>
     <researchViewX>3</researchViewX>
     <researchViewY>4.2</researchViewY>

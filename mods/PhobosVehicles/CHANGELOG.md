@@ -4,6 +4,14 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.144.1] - 2026-12-08 - Draft
+
+### Fixed
+
+- **The Osprey's belly gun says its calibre where you choose it**: its upgrade and its research now say "a 7.62 mm minigun", as its
+  fire button already did. Its cost is as meant: our upgrades are priced like tunes and rise with a vehicle's weight (the setting
+  "Bigger vehicles cost more to fit and tune", on), so on the Osprey it costs several times its base.
+
 ## [0.144.0] - 2026-12-08 - Draft
 
 ### Added
