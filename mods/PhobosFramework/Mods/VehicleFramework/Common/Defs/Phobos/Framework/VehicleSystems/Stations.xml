@@ -343,6 +343,8 @@
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Refuelable">
         <fuelConsumptionRate>0</fuelConsumptionRate>
+        <!-- A tank: it burns nothing, and this tells the game so on its rare tick (NF4). -->
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
         <fuelCapacity>200</fuelCapacity>
         <fuelFilter>
           <thingDefs>

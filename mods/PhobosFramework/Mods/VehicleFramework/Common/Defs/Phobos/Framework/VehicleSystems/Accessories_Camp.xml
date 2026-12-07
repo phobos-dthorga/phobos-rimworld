@@ -815,9 +815,7 @@
     <rotatable>true</rotatable>
     <surfaceType>Eat</surfaceType>
     <minifiedDef>MinifiedThing</minifiedDef>
-    <thingCategories>
-      <li>BuildingsFurniture</li>
-    </thingCategories>
+    <!-- Its furniture base already files it under furniture (NF4). -->
     <designationCategory>PhobosVehicles_MotorPool</designationCategory>
     <uiOrder>2029</uiOrder>
     <statBases>
@@ -866,9 +864,7 @@
     <fillPercent>0.3</fillPercent>
     <rotatable>true</rotatable>
     <minifiedDef>MinifiedThing</minifiedDef>
-    <thingCategories>
-      <li>BuildingsFurniture</li>
-    </thingCategories>
+    <!-- Its furniture base already files it under furniture (NF4). -->
     <designationCategory>PhobosVehicles_MotorPool</designationCategory>
     <uiOrder>2030</uiOrder>
     <statBases>

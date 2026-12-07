@@ -6,6 +6,9 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ### Fixed
 
+- **Fewer config errors at start** (NF4, the new-mods review of 7 Dec 2026): the fuel pump and depot bay tanks say they burn nothing, the
+  camp table and stool are filed under furniture once, the canvas flap no longer asks for a stuff it has none of, and four engine sounds
+  that run continuously use the game's mode for such sounds. Nothing in play changes.
 - **One stock of flares again with Supplemental Framework for VTOL Vehicle** (NF1, the new-mods review of 7 Dec 2026): that mod swaps the
   Hind's, Mongoose's, Prowler's, Chinook's, Caracal's, Griffon's and C-130's flare dispensers for its own, which our "his stock, our world
   map" rule did not know, so our dispensers were offered again beside his. It now reads that dispenser too, so the C-130 joins the rule.

@@ -72,6 +72,8 @@
     <uiIconPath>Phobos/VehicleSystems/Camp/CanvasFlap</uiIconPath>
     <stuffCategories Inherit="False" />
     <costStuffCount>0</costStuffCount>
+    <!-- Made of no stuff, so the door base's stuff-led ground rule has nothing to read (NF4). -->
+    <useStuffTerrainAffordance>false</useStuffTerrainAffordance>
     <designationCategory IsNull="True" />
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <filthLeaving IsNull="True" />

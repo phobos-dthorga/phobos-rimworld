@@ -114,6 +114,7 @@
   <SoundDef>
     <defName>PhobosVehicleSystems_CoolantBoiling</defName>
     <sustain>True</sustain>
+    <priorityMode>PrioritizeNearest</priorityMode>
     <context>MapOnly</context>
     <maxSimultaneous>3</maxSimultaneous>
     <subSounds>
@@ -200,6 +201,7 @@
   <SoundDef>
     <defName>PhobosVehicleSystems_KnockDiesel</defName>
     <sustain>True</sustain>
+    <priorityMode>PrioritizeNearest</priorityMode>
     <context>MapOnly</context>
     <maxSimultaneous>3</maxSimultaneous>
     <subSounds>
@@ -223,6 +225,7 @@
   <SoundDef>
     <defName>PhobosVehicleSystems_KnockPetrol</defName>
     <sustain>True</sustain>
+    <priorityMode>PrioritizeNearest</priorityMode>
     <context>MapOnly</context>
     <maxSimultaneous>3</maxSimultaneous>
     <subSounds>
@@ -641,6 +644,7 @@
   <SoundDef>
     <defName>PhobosVehicleSystems_TurboRush</defName>
     <sustain>True</sustain>
+    <priorityMode>PrioritizeNearest</priorityMode>
     <context>MapOnly</context>
     <maxSimultaneous>3</maxSimultaneous>
     <subSounds>
