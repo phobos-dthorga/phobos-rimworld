@@ -133,7 +133,9 @@ internal sealed class RadarContactSelection : IKitGlobeSelection
         };
         if (RadarTracks.Of(home)?.MotionOf(contact.Key) is { } motion)
             lines.Add("PhobosRadarMark_Moving".Translate(motion.Kmh.ToString("0").Named("SPEED"), RadarWarning.CompassOf(motion.Heading).Named("HEADING")).Resolve());
-        if (contact.By is { } vehicle)
+        if (contact.ReportedBy is { } town)
+            lines.Add("PhobosRadarMark_ReportedBy".Translate(town.Named("TOWN"), contact.AgeTicks.ToStringTicksToPeriod().Named("AGO")).Resolve());
+        else if (contact.By is { } vehicle)
             lines.Add("PhobosRadarMark_SeenByVehicleLink".Translate(home.Parent.LabelCap.Named("HOME"), vehicle.Named("VEHICLE"),
                 AirDefence.Distance(contact.RangeMetres).Named("RANGE"), RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING")).Resolve());
         else

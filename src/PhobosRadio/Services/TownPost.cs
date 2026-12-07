@@ -129,6 +129,7 @@ public static class TownPost
         // Radio 0.272.0: towns' own promises to the colony.
         TownPromises.Daily();
         SatellitePasses.Daily();
+        TownRadarReports.Daily();
         // Radio 0.282.0: soil readings sent to towns, and their harvests.
         SoilByPost.Daily();
         // Radio 0.303.0: a home with nobody to tend its sick asks another for a doctor (MA46).

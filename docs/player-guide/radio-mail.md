@@ -128,7 +128,7 @@
 | --- | --- |
 | Known | Their answers come a fifth sooner |
 | Familiar | They send their news now and then without being asked |
-| Trusted | Word at once of raiders setting out near them; they hold your mail whatever their people think of you |
+| Trusted | Word at once of raiders setting out near them; they hold your mail whatever their people think of you. **An industrial (or more advanced) town with a radio sends its radar picture once a day**: what flies within 8 world tiles of it and more than 4 from your nearest home with a station shows on that home's world map and scope, marked "reported by" the town, with its age, until it is 12 hours old |
 | Close | 3% better prices, buying and selling, at that town only |
 
 - **Two of your homes grow close the same way.** Once trusted, everyone at one feels a letter from the other as dearly as those with family there.

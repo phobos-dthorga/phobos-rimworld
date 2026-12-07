@@ -384,4 +384,7 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioRadarReport_TownSubject>{TOWN} on your radar report</PhobosRadioRadarReport_TownSubject>
   <PhobosRadioRadarReport_TownGlad>{HOSTILE} hostile in our sky, and we would not have known. We owe you for that.</PhobosRadioRadarReport_TownGlad>
   <PhobosRadioRadarReport_TownThanks>Nothing in it that worries us, but it is good to know someone is watching.</PhobosRadioRadarReport_TownThanks>
+  <!-- Radio 0.309.0: reports back from a trusted town's radar (docs/development/radio-mail-answers.md, MA24). -->
+  <PhobosRadarMark_ReportedBy>Reported by the radar at {TOWN}, {AGO} ago. Placed to about a tile.</PhobosRadarMark_ReportedBy>
+  <PhobosRadioTownRadar_Log>{TOWN} sent its radar picture to {HOME}: {COUNT} in its sky.</PhobosRadioTownRadar_Log>
 </LanguageData>

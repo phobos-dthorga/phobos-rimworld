@@ -62,6 +62,13 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.309.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A trusted town with a radar sends you its picture**: once a day, what flies near it beyond your own reach shows on your world map
+  and scope, placed to about a tile and named as its report, until it goes stale. A home with no radar has it too.
+
 ## [0.308.0] - 2026-12-07 - Draft
 
 ### Added

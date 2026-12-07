@@ -105,6 +105,8 @@ public sealed class RadarContact
     public bool Remote;
     /// <summary>The vehicle whose own radar sent it home (Radio 0.257.0), or null.</summary>
     public string? By;
+    /// <summary>The town whose radar report placed it (Radio 0.309.0; docs/development/radio-mail-answers.md, MA24), or null.</summary>
+    public string? ReportedBy;
     /// <summary>A held raid: the blurred count, "7 to 13".</summary>
     public string? Count;
     /// <summary>How old another colony's picture of it is, in ticks (Radio 0.173.0): 0 for what is seen now. It is where <see cref="Tile"/> was then.</summary>
@@ -142,6 +144,8 @@ public abstract class SentPicture
     public virtual float Sooner => 1f;
     /// <summary>The vehicle whose own radar it is (Radio 0.257.0), or null for a colony's or a far site's radars.</summary>
     public virtual string? Sender => null;
+    /// <summary>The town whose radar report it is (Radio 0.309.0, MA24), or null.</summary>
+    public virtual string? ReportedBy => null;
 
     public abstract bool Sees(RadarTarget target, RadioRulesDef rules);
 
@@ -711,6 +715,7 @@ public class MapComponent_PhobosRadar : MapComponent
             Tile = target.Tile,
             Rough = by is { Rough: true },
             By = by?.Sender,
+            ReportedBy = by?.ReportedBy,
         });
     }
 
