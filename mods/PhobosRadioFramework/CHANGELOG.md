@@ -5,6 +5,8 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.323.0] - 2026-12-08 - Draft
+
 ### Fixed
 
 - **Fewer config errors at start** (NF4, the new-mods review of 7 Dec 2026): the launchers, fire-control posts, radars, jammers, the
@@ -31,8 +33,8 @@ published yet. unless an entry says the owner tested it.
   Expanded: Chemistry between the stars, It was the oven, A valley that listens, Time from dead stars and Somebody is out there,
   in the same round night-sky badge as Somewhere else entirely. They showed the telescope window's buttons. Nothing else in play
   changes.
-- **Two settings rows in the README use the window's own words** (5 Dec 2026): *How much of the maths to show* (it said Display
-  mode) and *"In touch with home" mood for colonists whose radio reaches a base station*. A check now fails while the README
+- **Two settings rows in the README use the window's own words** (5 Dec 2026): "How much of the maths to show" (it said Display
+  mode) and "In touch with home mood for colonists whose radio reaches a base station". A check now fails while the README
   leaves out a setting the window shows. Nothing in play changes.
 - **A new picture, and scenes at the top of seven guide chapters** (the owner's picks, 5 Dec 2026): a colonist calling on a
   hand-held beside an old truck at sunset, and painted scenes for care letters and tapes, talking on the radio, HF, radar,
@@ -45,8 +47,8 @@ published yet. unless an entry says the owner tested it.
   Nothing in play changes.
 - **The README is a third shorter, and lists every setting** (the player docs refresh, 5 Dec 2026). The version history is gone from
   its gotchas, figures and settings, and what the mod adds is one line for each of the twelve guide chapters, with care letters,
-  tapes and friends by letter first. Fifteen settings it had missed now have rows, among them *Radio terminals make radio noise*,
-  *Research together with friendly towns* and the air defence and orbit settings. Nothing in play changes.
+  tapes and friends by letter first. Fifteen settings it had missed now have rows, among them "Radio terminals make radio noise",
+  "Research together with friendly towns" and the air defence and orbit settings. Nothing in play changes.
 - **The all-mode transceiver stays an uncommon, dearer upgrade for the VHF desk** (the owner confirmed it on 30 Nov 2026, as
   built in 0.89.0). Nothing in play changes.
 - **The art and sound records no longer ship in the mod's folder** (the owner's choice of 23 Nov 2026, in the docs rewrite).

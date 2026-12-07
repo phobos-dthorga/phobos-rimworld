@@ -4,6 +4,8 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08 - Draft
+
 ### Fixed
 
 - **The lime kiln no longer writes a config error at start** (NF4, the new-mods review of 7 Dec 2026): built of stone, it kept the

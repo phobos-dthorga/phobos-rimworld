@@ -3,7 +3,7 @@
        names every part's code reads (PatchesPart: the package ID that is also the Harmony ID, the log prefix and the version as built).
        Directory.Build.targets imports src/<ModFolder>.props for any project whose mod has one, so another mod can share the same way. -->
   <PropertyGroup>
-    <Version>0.61.0</Version>
+    <Version>0.61.1</Version>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)Shared/PatchesPart.cs" Link="Shared/PatchesPart.cs" />

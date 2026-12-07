@@ -6,6 +6,8 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.61.1] - 2026-12-08 - Draft
+
 ### Fixed
 
 - **Aircraft rearming and sorties work with Supplemental Framework for VTOL Vehicle** (NF2 and NF3, the new-mods review of 7 Dec 2026):

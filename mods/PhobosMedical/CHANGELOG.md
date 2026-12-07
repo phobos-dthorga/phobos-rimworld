@@ -6,6 +6,8 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.48.1] - 2026-12-08 - Draft
+
 ### Fixed
 
 - **A burning field oxygen kit goes off again** (NF4, the new-mods review of 7 Dec 2026): its wick lit but never burned down, since the

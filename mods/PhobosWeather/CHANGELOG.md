@@ -4,6 +4,8 @@ Maintained from 5 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-08 - Draft
+
 ### Changed
 
 - **A new picture** (the owner's pick, 5 Dec 2026): a colonist opening the weather screen as a storm comes over the valley, in

@@ -7,7 +7,7 @@ itself from your water towers. Nobody has to stand at a basin filling bottles.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.3.1, built 5 December 2026 for House D'thorga.
+Version 0.3.2, built 8 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 

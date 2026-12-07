@@ -5,6 +5,8 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.17.2] - 2026-12-08 - Draft
+
 ### Changed
 
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.

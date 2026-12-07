@@ -4,6 +4,8 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-08 - Draft
+
 ### Fixed
 
 - **The field bin no longer writes a config error at start** (NF4, the new-mods review of 7 Dec 2026): the game asks whether an
