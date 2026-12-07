@@ -154,6 +154,16 @@ every 60 days.
 lost on the road**, or **outlaws wanted**. **We will look** makes it one of the game's own quests (a downed refugee, an item stash or a
 bandit camp), which you reach as any other. **If it ends well, the town gives +5 goodwill.**
 
+**A town whose raid you beat may ask for its people back**, 1 to 10 days after, while you hold any of them prisoner (this needs D'thorga
+Framework's setting "Beaten raids weaken their town", on by default). It is still at war with you, so you answer by doing, not by
+letter:
+
+- **For silver**: they are set free and walk out, and the town sends **half their worth** in silver by drop pod.
+- **For goodwill**: they are set free for nothing, for **4 goodwill each, 15 at most**, beside what setting a prisoner free brings.
+  Not offered by a faction that can never be friends.
+- **One for one**: offered only when that faction holds one of yours. Theirs walk out and **yours comes home**, on foot or by drop pod
+  as a ransom would.
+
 **A friendly town within 32 tiles of a home may write to hire your vehicles**, every 10 days at most: a load of chemfuel, water or
 stone, spare parts, or hours of work on site, as the vehicle contracts offer (D'thorga Framework's vehicles part). The letter gives the
 terms and how long the offer stands. **Yes** takes the work, as accepting it in the Quests tab would, and the pay is shown there;

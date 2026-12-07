@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    An exchange of prisoners (Radio 0.321.0; docs/development/radio-mail-answers.md, MA50): a town whose raid was beaten asks for its people back. Written by
+    Phobos.Radio.Services.Prisoners. Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_PrisonerAsk</defName>
+    <label>prisoners asked for</label>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyPrisonersSilver</defName>
+    <label>for silver</label>
+    <description>Set them free, and they pay for them.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyPrisonersSilver</workerClass>
+    <kinds>
+      <li>PhobosRadio_PrisonerAsk</li>
+    </kinds>
+    <order>40</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyPrisonersGoodwill</defName>
+    <label>for goodwill</label>
+    <description>Set them free, asking nothing.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyPrisonersGoodwill</workerClass>
+    <kinds>
+      <li>PhobosRadio_PrisonerAsk</li>
+    </kinds>
+    <order>41</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyPrisonersExchange</defName>
+    <label>one for one</label>
+    <description>Set them free, for one of ours they hold.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyPrisonersExchange</workerClass>
+    <kinds>
+      <li>PhobosRadio_PrisonerAsk</li>
+    </kinds>
+    <order>42</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+</Defs>

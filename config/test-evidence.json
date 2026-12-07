@@ -264,6 +264,12 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2073": {"parts": {
+      "The town writes asking for them by name": [{"key": "radio.prisoners", "variant": "asked"}],
+      "**For silver** sets them free and silver lands by drop pod": [{"key": "radio.prisoners", "variant": "silver"}],
+      "**For goodwill** sets them free and goodwill rises": [{"key": "radio.prisoners", "variant": "goodwill"}],
+      "**One for one** sets theirs free and brings yours home": [{"key": "radio.prisoners", "variant": "exchange"}]
+    }},
     "2072": {"parts": {
       "A letter from the town offers a contract with its terms": [{"key": "radio.work-by-post", "variant": "offered"}],
       "**Yes** accepts it there": [{"key": "radio.work-by-post", "variant": "accepted"}],

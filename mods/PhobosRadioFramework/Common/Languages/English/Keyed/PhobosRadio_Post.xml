@@ -479,4 +479,17 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioWork_Answered>We have answered this already.</PhobosRadioWork_Answered>
   <PhobosRadioWork_Gone>The offer is no longer open.</PhobosRadioWork_Gone>
   <PhobosRadioWork_NeedsAccepter>This work needs somebody named to accept it: open it in the Quests tab.</PhobosRadioWork_NeedsAccepter>
+  <!-- An exchange of prisoners (Radio 0.321.0, MA50) -->
+  <PhobosRadioPrisoners_Subject>{TOWN} asks for its people</PhobosRadioPrisoners_Subject>
+  <PhobosRadioPrisoners_Words>You beat us, and you hold {NAMES}. We ask for them back. We will pay {SILVER} silver, or you may let them go for nothing and be thought better of. We are still at war, so do not write: let them walk out, and we will know your answer.</PhobosRadioPrisoners_Words>
+  <PhobosRadioPrisoners_WordsOurs>We hold {OURS} of yours. Let ours go, and {OURS} comes home to you.</PhobosRadioPrisoners_WordsOurs>
+  <PhobosRadioPrisoners_SilverSays>They are set free now and walk out; {TOWN} sends {SILVER} silver by drop pod.</PhobosRadioPrisoners_SilverSays>
+  <PhobosRadioPrisoners_GoodwillSays>They are set free now and walk out, asking nothing: {GOODWILL} goodwill with {FACTION}, beside what setting a prisoner free brings.</PhobosRadioPrisoners_GoodwillSays>
+  <PhobosRadioPrisoners_ExchangeSays>They are set free now and walk out, and {OURS} comes home from {TOWN}.</PhobosRadioPrisoners_ExchangeSays>
+  <PhobosRadioPrisoners_Answered>We have answered this already.</PhobosRadioPrisoners_Answered>
+  <PhobosRadioPrisoners_NoneHeld>None of those they asked for is our prisoner any more.</PhobosRadioPrisoners_NoneHeld>
+  <PhobosRadioPrisoners_NoFriends>They will never be friends with us, whatever we do.</PhobosRadioPrisoners_NoFriends>
+  <PhobosRadioPrisoners_OursGone>They no longer hold one of ours.</PhobosRadioPrisoners_OursGone>
+  <PhobosRadioPrisoners_Home>{OURS} is back from {TOWN}.</PhobosRadioPrisoners_Home>
+  <PhobosRadioPrisoners_Log>We set {COUNT} prisoners free for {TOWN}.</PhobosRadioPrisoners_Log>
 </LanguageData>

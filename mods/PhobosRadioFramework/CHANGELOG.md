@@ -62,6 +62,13 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.321.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A town whose raid you beat may ask for its people back**, the prisoners you hold: for silver, for goodwill, or one for one where it
+  holds one of yours. They walk out the game's own way; the raid itself is never changed.
+
 ## [0.320.0] - 2026-12-07 - Draft
 
 ### Added
