@@ -62,6 +62,13 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.310.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A direction-finding fix is written down in your mail**: what, where, on what band, when, and how far the spot may be off, so it
+  outlasts the evening. It can be sent on to a friendly town near the place.
+
 ## [0.309.0] - 2026-12-07 - Draft
 
 ### Added

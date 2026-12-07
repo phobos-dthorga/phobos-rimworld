@@ -129,7 +129,7 @@ public static class DirectionFinding
             Line line = new(here, PlanetTile.Invalid, bearing, now, vehicle.thingIDNumber);
             if (Add(key, line) && Seen.Wants("radio.direction-bearing", vehicle))
                 Seen.Note("radio.direction-bearing", vehicle, source.LabelShort + " at " + bearing.ToString("0") + " degrees", "Map");
-            if (fixedKeys.Contains(key) || !Crossing(key, line, out double x, out double z)) continue;
+            if (fixedKeys.Contains(key) || !Crossing(key, line, out double x, out double z, out double angle)) continue;
             IntVec3 cell = new Vector3((float)x, 0f, (float)z).ToIntVec3();
             if (!cell.InBounds(map) || !map.fogGrid.IsFogged(emitter.centre.ToIntVec3())) continue;
             fixedKeys.Add(key);
@@ -139,6 +139,10 @@ public static class DirectionFinding
                 Seen.Note("radio.direction-fix", vehicle, source.LabelShort + ", " + (cell - emitter.centre.ToIntVec3()).LengthHorizontal.ToString("0") + " cells off", "Map");
             Messages.Message("PhobosDirectionFinding_FixMap".Translate(vehicle.LabelShort.Named("VEHICLE"), source.LabelShort.Named("THING")).Resolve(),
                 new LookTargets(cell, map), MessageTypeDefOf.NeutralEvent);
+            // Radio 0.310.0 (MA30): the operator writes the fix down, with how far it may be off at this range.
+            double rangeKm = System.Math.Sqrt((x - here.x) * (x - here.x) + (z - here.z) * (z - here.z)) * metresPerCell / 1000.0;
+            FixNotes.Write(map, map.Tile, source.LabelShort, FixNotes.Band(emitter.mhz), "PhobosRadioFix_AtHome".Translate(map.Parent.LabelCap.Named("PLACE")).Resolve(),
+                BearingRule.Spread(rangeKm, ErrorDegrees, angle), angle, vehicle.LabelShort);
         }
     }
 
@@ -159,9 +163,11 @@ public static class DirectionFinding
             Line line = new(Vector3.zero, place.tile, bearing, now, vehicle.thingIDNumber);
             if (Add(key, line) && Seen.Wants("radio.direction-bearing", vehicle))
                 Seen.Note("radio.direction-bearing", vehicle, site.Says + " at " + bearing.ToString("0") + " degrees", "World");
-            if (!CrossingOverhead(key, line)) continue;
+            if (!CrossingOverhead(key, line, out double angle)) continue;
             if (Seen.Wants("radio.direction-fix", vehicle)) Seen.Note("radio.direction-fix", vehicle, site.Says, "World");
             skies.Learn(site, "fixed", say: true);
+            FixNotes.Write(null, site.Tile, site.Says, "PhobosRadioFix_RadarBand".Translate().Resolve(), WorldDistance.Where(site.Tile),
+                BearingRule.Spread(WorldDistance.Km(place.tile, site.Tile), ErrorDegrees, angle), angle, vehicle.LabelShort);
         }
     }
 
@@ -187,20 +193,25 @@ public static class DirectionFinding
     }
 
     /// <summary>Whether a kept bearing on a map crosses this one well, and where.</summary>
-    static bool Crossing(string key, Line line, out double x, out double z)
+    static bool Crossing(string key, Line line, out double x, out double z, out double angle)
     {
-        x = z = 0.0;
+        x = z = angle = 0.0;
         foreach (Line other in lines[key])
             if (other.tick != line.tick || other.by != line.by)
-                if (BearingRule.Cross(other.from.x, other.from.z, other.bearing, line.from.x, line.from.z, line.bearing, MinCrossDegrees, out x, out z)) return true;
+                if (BearingRule.Cross(other.from.x, other.from.z, other.bearing, line.from.x, line.from.z, line.bearing, MinCrossDegrees, out x, out z))
+                {
+                    angle = BearingRule.CrossingAngle(other.bearing, line.bearing);
+                    return true;
+                }
         return false;
     }
 
     /// <summary>Whether a kept bearing over the world map crosses this one well, from another tile.</summary>
-    static bool CrossingOverhead(string key, Line line)
+    static bool CrossingOverhead(string key, Line line, out double angle)
     {
+        angle = 0.0;
         foreach (Line other in lines[key])
-            if (other.tile != line.tile && BearingRule.CrossingAngle(other.bearing, line.bearing) >= MinCrossDegrees) return true;
+            if (other.tile != line.tile && (angle = BearingRule.CrossingAngle(other.bearing, line.bearing)) >= MinCrossDegrees) return true;
         return false;
     }
 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A fix, written down (Radio 0.310.0; docs/development/radio-mail-answers.md, MA30): the note an operator writes when direction finding fixes a sender, and the reply that sends
+    it on to a friendly town near the place. Written by Phobos.Radio.Services.FixNotes. Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_FixNote</defName>
+    <label>fix</label>
+    <iconPath>Phobos/Radio/UI/Signal</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplySendFixOn</defName>
+    <label>send it on to them</label>
+    <description>Send the fix on to the friendly town nearest the place, which is glad to know what is out there.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplySendFixOn</workerClass>
+    <kinds>
+      <li>PhobosRadio_FixNote</li>
+    </kinds>
+    <order>40</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+</Defs>

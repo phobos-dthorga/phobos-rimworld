@@ -57,4 +57,10 @@ public class BearingRuleTests
         Assert.Equal(7.0, BearingRule.Read(2, 5, 1), 6);
         Assert.Equal(7.0, BearingRule.Read(2, 5, 3), 6);
     }
+
+    [Fact]
+    public void ASquareCutSpreadsByTheSidewaysError() => Assert.Equal(1000 * System.Math.Sin(3 * System.Math.PI / 180), BearingRule.Spread(1000, 3, 90), 6);
+
+    [Fact]
+    public void AShallowCutSpreadsFurther() => Assert.True(BearingRule.Spread(1000, 3, 20) > 2.9 * BearingRule.Spread(1000, 3, 90));
 }

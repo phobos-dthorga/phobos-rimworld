@@ -387,4 +387,17 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <!-- Radio 0.309.0: reports back from a trusted town's radar (docs/development/radio-mail-answers.md, MA24). -->
   <PhobosRadarMark_ReportedBy>Reported by the radar at {TOWN}, {AGO} ago. Placed to about a tile.</PhobosRadarMark_ReportedBy>
   <PhobosRadioTownRadar_Log>{TOWN} sent its radar picture to {HOME}: {COUNT} in its sky.</PhobosRadioTownRadar_Log>
+  <!-- Radio 0.310.0: a fix, written down (docs/development/radio-mail-answers.md, MA30). -->
+  <PhobosRadioFix_Subject>Fix: {WHAT}</PhobosRadioFix_Subject>
+  <PhobosRadioFix_Words>{BY} fixed {WHAT} {WHERE}, on {BAND}, {WHEN}. The bearings crossed at {ANGLE} degrees, {CUT}: it is there to within about {SPREAD}.</PhobosRadioFix_Words>
+  <PhobosRadioFix_CutGood>a good cut</PhobosRadioFix_CutGood>
+  <PhobosRadioFix_CutFair>a fair cut</PhobosRadioFix_CutFair>
+  <PhobosRadioFix_CutShallow>a shallow cut, so not to be trusted far</PhobosRadioFix_CutShallow>
+  <PhobosRadioFix_Km>{KM} km</PhobosRadioFix_Km>
+  <PhobosRadioFix_Metres>{METRES} m</PhobosRadioFix_Metres>
+  <PhobosRadioFix_Mhz>about {MHZ} MHz</PhobosRadioFix_Mhz>
+  <PhobosRadioFix_AllBands>every band at once</PhobosRadioFix_AllBands>
+  <PhobosRadioFix_RadarBand>its radar's band</PhobosRadioFix_RadarBand>
+  <PhobosRadioFix_AtHome>at {PLACE}</PhobosRadioFix_AtHome>
+  <PhobosRadioFix_SendOnSays>Send the fix on to {TOWN}, near the place. They are glad to know (+{GOODWILL} goodwill).</PhobosRadioFix_SendOnSays>
 </LanguageData>

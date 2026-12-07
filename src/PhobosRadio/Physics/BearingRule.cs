@@ -61,4 +61,15 @@ public static class BearingRule
     /// -1 to 1 (a seeded draw, so the same set and emitter read the same within one look).
     /// </summary>
     public static double Read(double trueBearing, double errorDegrees, double unit) => Normalise(trueBearing + Math.Clamp(unit, -1.0, 1.0) * errorDegrees);
+
+    /// <summary>
+    /// How far a fix may be from the sender (Radio 0.310.0; docs/development/radio-mail-answers.md, MA30): a bearing <paramref name="errorDegrees"/> out moves its line sideways by
+    /// the range times the sine of the error, and where two lines cross at an angle that sideways error spreads along the other line by one over the sine of the angle. A
+    /// simplification of the error ellipse: the worse of the two lines, at the longer range. In the units of <paramref name="range"/>.
+    /// </summary>
+    public static double Spread(double range, double errorDegrees, double crossDegrees)
+    {
+        double cross = Math.Clamp(crossDegrees, 1.0, 90.0) * Math.PI / 180.0;
+        return Math.Abs(range) * Math.Sin(Math.Abs(errorDegrees) * Math.PI / 180.0) / Math.Sin(cross);
+    }
 }

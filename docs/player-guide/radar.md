@@ -262,6 +262,9 @@ switch.
   the fog on the map lifts round that spot, with a message. The set is a few degrees off, so the spot may be a little out.
 - **Across the world**: on an aircraft, a convoy or a truck at home, it finds other factions' **hidden radar sites**. Two bearings from
   different places put the site on the world map.
+- **Every fix is written down** in your mail, at that moment: what, where, on what band, when, how well the bearings crossed, and how far
+  the spot may be off (a few degrees out at a long range is a wide spot; a square cut is the best). **Send it on to them** offers the note
+  to a friendly town within 10 world tiles of the place that knows you (+2 goodwill).
 - **Select the vehicle to see its bearings** as orange lines on the map.
 - **It only listens.** Nothing can hear it.
 
