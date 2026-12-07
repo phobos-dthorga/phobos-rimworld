@@ -420,4 +420,16 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioComing_NoGoods>- nothing besides</PhobosRadioComing_NoGoods>
   <PhobosRadioComing_Subject>Coming to you: {WHAT}, from {HOME}</PhobosRadioComing_Subject>
   <PhobosRadioComing_Words>{WHAT} is on its way to you, there by {DATE}.\n\nWho: {WHO}.\n\nWhat:\n{GOODS}\n\nDo not worry at the wait.</PhobosRadioComing_Words>
+  <!-- Machines that write (Radio 0.314.0; radio-mail-answers.md, MA52) -->
+  <PhobosRadioMachine_RadarSubject>Radar's day: {SEEN} contacts, {UNKNOWN} unknown</PhobosRadioMachine_RadarSubject>
+  <PhobosRadioMachine_RadarWords>{SEEN} contacts today, {UNKNOWN} of them unknown. Busiest at {HOUR}:00, with {MOST} on the screen. Each bar is an hour, as the screen stood at its look; red is unknown.</PhobosRadioMachine_RadarWords>
+  <PhobosRadioMachine_RadarSigned>radar log</PhobosRadioMachine_RadarSigned>
+  <PhobosRadioMachine_JamSubject>Jammer's week: {HOURS} hours on</PhobosRadioMachine_JamSubject>
+  <PhobosRadioMachine_JamWords>{HOURS} hours on this week. Drowned: {DROWNED}. Towns that wrote about it: {WROTE}. Each bar is a day.</PhobosRadioMachine_JamWords>
+  <PhobosRadioMachine_JamNobody>no friendly town</PhobosRadioMachine_JamNobody>
+  <PhobosRadioMachine_JamSigned>jammer log</PhobosRadioMachine_JamSigned>
+  <PhobosRadioMachine_FirstHour>0:00</PhobosRadioMachine_FirstHour>
+  <PhobosRadioMachine_LastHour>23:00</PhobosRadioMachine_LastHour>
+  <PhobosRadioMachine_FirstDay>6 days ago</PhobosRadioMachine_FirstDay>
+  <PhobosRadioMachine_LastDay>today</PhobosRadioMachine_LastDay>
 </LanguageData>

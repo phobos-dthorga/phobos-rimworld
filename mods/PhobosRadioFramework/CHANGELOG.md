@@ -62,6 +62,13 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.314.0] - 2026-12-07 - Draft
+
+### Added
+
+- **Your radars and jammers write their own reports**, in a quiet Machines folder: a radar's day and a jammer's week, in figures with a
+  small bar graph on the paper.
+
 ## [0.313.0] - 2026-12-07 - Draft
 
 ### Added

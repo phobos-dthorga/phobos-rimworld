@@ -401,6 +401,10 @@ public sealed class GameComponent_PhobosJammedAllies : GameComponent
     /// <summary>How many hours a faction's towns have been drowned, near enough in a row.</summary>
     public int HoursOf(Faction faction) => hours.TryGetValue(faction, out int h) ? h : 0;
 
+    /// <summary>The factions drowned at the last hourly count (Radio 0.314.0, MA52: a jammer's week names them).</summary>
+    public IReadOnlyCollection<Faction> DrownedLast => drownedLast;
+    HashSet<Faction> drownedLast = new();
+
     /// <summary>Whether a faction bears our noise now, persuaded by a letter (MA28): it loses no goodwill for it while it does.</summary>
     public bool Bears(Faction faction) => bearing.TryGetValue(faction, out long until) && Find.TickManager.TicksAbs < until;
 
@@ -431,6 +435,7 @@ public sealed class GameComponent_PhobosJammedAllies : GameComponent
             }
         }
         JammedFriends.Hourly(drownedNow);
+        drownedLast = drownedNow;
         foreach (Faction faction in hours.Keys.ToList())
         {
             if (drownedNow.Contains(faction)) continue;

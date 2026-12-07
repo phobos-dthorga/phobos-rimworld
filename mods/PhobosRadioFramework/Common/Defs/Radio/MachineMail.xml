@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Machines that write (Radio 0.314.0; docs/development/radio-mail-answers.md, MA52): a radar's day and a jammer's week, as figures and a small bar graph on paper, in a quiet
+    folder of their own so they never crowd the inbox. Written by Phobos.Radio.Services.MachineMail. Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailFolderDef>
+    <defName>PhobosRadio_Machines</defName>
+    <label>machines</label>
+    <description>What your own machines report: a radar's day and a jammer's week, in figures. Quiet: it never tells you of new mail.</description>
+    <quiet>true</quiet>
+    <order>40</order>
+  </Phobos.Framework.Mail.PhobosMailFolderDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_MachineReport</defName>
+    <label>machine's report</label>
+    <iconPath>Phobos/Radio/UI/Signal</iconPath>
+    <workerClass>Phobos.Radio.UI.RadioMachineMailWorker</workerClass>
+    <folder>PhobosRadio_Machines</folder>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+</Defs>

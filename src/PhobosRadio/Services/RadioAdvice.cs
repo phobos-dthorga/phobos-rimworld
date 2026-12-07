@@ -977,6 +977,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadarNoise.Hourly();
             // Radio 0.313.0 (radio-mail-answers.md, MA53): a list goes ahead of a caravan or pods bound for another home.
             Coming.Hourly();
+            // Radio 0.314.0 (MA52): the machines keep their figures for their reports.
+            MachineMail.Hourly();
         }
     }
 

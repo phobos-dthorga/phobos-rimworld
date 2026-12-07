@@ -9,7 +9,7 @@
 
 - **Mail needs a way between the two places**: data radio, a satellite, microwave, HF or a power line. The window picks the soonest and says how long it takes.
 - **From a home in orbit**, mail goes down by **data radio** to the towns and homes in sight below (about 3,400 km of ground across), and on through any place holding your mail. Satellites don't reach a home up there yet, and HF never does: it bounces off the sky beneath. With **Enemies may read plain mail** on, any enemy town below can hear its plain reports.
-- **Ordinary mail is quiet**: one alert, and an amber lamp on your stations. Letters in **Care** give no sign at all but the number on their folder.
+- **Ordinary mail is quiet**: one alert, and an amber lamp on your stations. Letters in **Care** and **Machines** give no sign at all but the number on their folder.
 - **Your calls come first.** On a busy desk mail crawls. The **radio terminal**, with four channels, is the better home for it.
 - **What a satellite or a far mailbox holds is lost** if it fails or is destroyed.
 - **The inbox keeps 1,000 letters.** The oldest read one goes first. **Pin what you want to keep.**
@@ -32,7 +32,7 @@
 
 | Pane | What it is for |
 | --- | --- |
-| **Inbox** | Read, answer, pin and throw away. The folders above it are **Inbox**, [**Care**](care-and-tapes.md#the-care-folder) and [**Personal**](friends-by-letter.md) |
+| **Inbox** | Read, answer, pin and throw away. The folders above it are **Inbox**, [**Care**](care-and-tapes.md#the-care-folder), [**Personal**](friends-by-letter.md) and [**Machines**](#machines-that-write) |
 | **Under way** | What is on its way, and the one thing each piece waits for. What has not left can be called back |
 | **Sent** | What this home sent that is done: answered, arrived, lost or called back, by which way, and what came of it. **Show the answer** opens the letter that answered it |
 | **Write** | Send from this home |
@@ -55,6 +55,15 @@
 - **How it came is drawn as a strip** under the letter: each hop in its way's colour (satellite, HF, microwave, by hand), as long as it took, with its hours inside and the place it reached under its end. **A pale part** before a hop is time it waited for a satellite to pass or for an opening on the band. **A red stripe along a hop** means jamming slowed it there (by HF): its tip says by how many dB it raised the noise, and on the map that way is broken in the middle with a small red cross. Mail always takes whichever way is soonest, so where a jammer slows one way, it goes another if there is one. Hover over a hop for its hours; press **In words** for the postmarks as a line, with each date on the mouse, and **Drawn** to go back.
 - **What came of a letter is listed under it, as figures**, each after a small mark: goodwill, a favour, mood (how many people, how much, for how long), opinion, silver and trust. A doctor's advice shows its level and days; a friend's letter what came with it, and once read the mood and opinion it gave; a counsellor's answer, once read or heard, the mood it gave and any hours less in a coma. A **green dot** beside a letter in the list means something more came of it since you read it.
 - **Sent is kept among the letters kept**, three pieces to one letter's room. When the mailbox is full, the oldest sent pieces go before any letter does.
+
+### Machines that write
+
+**Your own machines report in figures, in the quiet Machines folder**, each with a small bar graph on the paper:
+
+| Report | When | What it says |
+| --- | --- | --- |
+| **Radar's day** | Once a day, from each home with a working radar | Contacts seen and how many were unknown, the busiest hour, and a bar for each hour as the screen stood at its look (red: unknown) |
+| **Jammer's week** | Every 7 days, from each home whose jammer sent | Hours on, a bar a day, the friendly factions it drowned, and how many towns wrote about it |
 
 ### Answer a letter
 

@@ -48,6 +48,8 @@ public static class JammedFriends
             .From(town).To(home);
         letter.data = MailFactsRule.Set(letter.data, FactTown, new[] { town.ID.ToString(System.Globalization.CultureInfo.InvariantCulture) });
         PhobosMail.Deliver(letter);
+        // Radio 0.314.0 (MA52): counted in the jammer's week.
+        MachineMail.Wrote(home);
         if (Seen.Wants("radio.jammed-friends", null, "wrote")) Seen.Note("radio.jammed-friends", null, town.LabelCap + ", " + hours + " h, " + bandList, "wrote");
     }
 

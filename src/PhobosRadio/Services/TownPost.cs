@@ -136,6 +136,8 @@ public static class TownPost
         PersonRequests.Daily();
         // Radio 0.304.0: once a season, a letter round all the colony's homes (MA54).
         RoundLetters.Daily();
+        // Radio 0.314.0 (MA52): a radar's day, and a jammer's week.
+        MachineMail.Daily();
     }
 
     /// <summary>The colony's home nearest a town that has a station, or null.</summary>
