@@ -1,6 +1,6 @@
 # Mail that answers back: replies with results, Sent, more kinds, and pictures of ties (7 Dec 2026)
 
-**Status (7 Dec 2026):** **slices 0 to 4 are built** (slice 4 without MA21 and MA22), on the owner's word: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0), [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0), [promises and trust](#slice-3-as-built) (MA13 to MA15; Radio 0.268.0, Framework 0.507.0) [towns that write truly](#slice-4-as-built) (MA17 to MA20; Radio 0.269.0), and [the replies left from slices 1 to 3](#the-left-out-pieces-as-built) (Radio 0.270.0 to 0.273.0, Framework 0.508.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026; the rest is design, and each further slice waits for the owner's word. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
+**Status (7 Dec 2026):** **slices 0 to 4 are built** (slice 4 without MA21 and MA22), on the owner's word: [the faults](#slice-0-as-built) (MA1 to MA7; D'thorga Radio Framework 0.265.1, D'thorga Framework 0.504.1), [results and Sent](#slice-1-as-built) (MA11, MA12, MA40, MA41's number, MA44, MA67; Radio 0.266.0, Framework 0.505.0), [the reply sheet](#slice-2-as-built) (MA8 to MA10, MA16; Radio 0.267.0, Framework 0.506.0), [promises and trust](#slice-3-as-built) (MA13 to MA15; Radio 0.268.0, Framework 0.507.0) [towns that write truly](#slice-4-as-built) (MA17 to MA20; Radio 0.269.0), and [the replies left from slices 1 to 3](#the-left-out-pieces-as-built) (Radio 0.270.0 to 0.273.0, Framework 0.508.0). The owner gave the word for slices 2 to 4 on 7 Dec 2026, and for slice 5, [the Ties tab](#slice-5-as-built), which is built (Radio 0.274.0 to 0.281.0, Framework 0.509.0 to 0.513.1). **The way forward is agreed, and every step of it has the owner's word** ([the agreed way forward](#the-agreed-way-forward-7-dec-2026)): MA21, then the kinds between people, then radar and weather by mail, then what of jamming needs no new jammer, then the other kinds; what waits on other work keeps waiting. Rows MA1 to MA68. All eight of the owner's cards are answered (7 Dec 2026).
 
 **Where it came from:** the owner, on 7 Dec 2026, with five pictures of Mail and data in play [O]:
 
@@ -316,6 +316,23 @@ All [A], for the owner to revise.
 | **8. More kinds** | **Between people first** [O]: MA45 (a game by mail), MA46 (a request for a person), MA47 (news of a life), MA54 (a round letter). Then MA48 to MA53 and MA55 to MA57, a few at a time | The owner's card |
 | **Waiting on other work** | MA36, MA37 (the station on the air); MA38 (the storyteller's beats); MA39 (conquerors who jam) | Each says what it waits for |
 
+### The agreed way forward (7 Dec 2026)
+
+**The owner, 7 Dec 2026, on the agent's leans after slice 5** [O]: "given all of your leans which I agree with, I'd record them in the appropriate design records as the way to go forward, henceforth", and the word to build steps 1 to 5 below "as soon as ready", with the small pieces still open. This order replaces the table above from here on; each step is still built a piece a commit, with its own version, test row and entry here.
+
+| Step | Rows | What it does | Why here |
+| --- | --- | --- | --- |
+| **1. Soil and seed by post** | MA21 | With D'thorga Farming active: send a town your soil readings and its next good year is likelier; ask a rich-land town for a season's help with your field care | The owner's card on MA21 and MA22 (7 Dec 2026): "Build soil and seed by post". MA22's road to peace stays a recorded idea, not chosen |
+| **2. Kinds between people** | MA45 a game by mail, MA46 a request for a person, MA47 news of a life, MA54 a round letter | Letters between your own people and far friends | The owner's card: between people first. They need nothing else built |
+| **3. Radar and weather by mail, in part** | MA34 a signal report first; then MA33 the weather chart, MA32 a pass over us, MA23 and MA24 radar reports | A friend's operator explains your signal from the real link; forecasts and radar pictures given and received | MA34 teaches the radio the owner cares for most. **MA25 and MA35 are held**: they touch the sky's crossfire and the satellites, where another session works on the nuclear pulse (7 Dec 2026) |
+| **4. Jamming and the mail, what needs no new jammer** | MA30 a fix written down; MA26 jamming reaches the mail (with the jam marks on a letter's journey, left from slice 5); MA28 friends drowned out write | Built on direction finding (Radio 0.262.0) and the jammers of slices 14 to 19 | **MA27 and MA31 wait for the jammers' slice 20**, as before |
+| **5. The other kinds** | MA53 what is coming and MA52 machines that write first; then MA48, MA51, MA55 to MA57; MA50 and MA49 last | A few at a time | MA53 and MA52 are cheap and make the colony's own mail feel alive; MA50 (prisoners) and MA49 (a referral) need the most care, near raids and medicine |
+| **Waiting** | MA36 and MA37 (the station on the air, "the world listens"), MA38 (the storyteller's beats), MA39 (conquerors who jam) | | None of the work they read is built; each starts when its own does |
+
+**The small pieces still open:** where a letter was jammed goes in with MA26 (step 4). The save's size with a full Sent folder, and a recording with the Ties tab open and shut, need the owner's game: they are asked for when the owner next plays, not built round. `MailMap` moves into the Framework's kit only when a mod besides the Radio Framework needs a world map in a window.
+
+**The agent's advice, kept with it** [A]: a play session after step 1, before step 2, since sixteen rows of mail work (2027 to 2042) have no verdict yet and the new screens are where a quick look finds layout faults cheaply. The owner's word lets the steps go on regardless; the advice stands for the owner to take or not.
+
 ## Slice 0 as built
 
 Built 7 Dec 2026 (Radio 0.265.1, Framework 0.504.1; phobos-modkit 1.205.0). What differs from the rows above:
@@ -444,7 +461,7 @@ Leans on the relays ([radio advice and relays, Relays](radio-advice-and-relays.m
 
 ## Who chose what
 
-- **[O]** The six requests; research and record only; the faults recorded and not fixed; "kind of town and where" in the brackets; an answer may reach everything, promises too; both pictures in one tab, with no mock-up first; that work about to be built be taken into account, by asking the other sessions; the faults, then results and Sent, as the first to build; trust that gives everything offered and better prices too; overheard mail, switched on; the kinds between people first.
+- **[O]** The six requests; research and record only; the faults recorded and not fixed; "kind of town and where" in the brackets; an answer may reach everything, promises too; both pictures in one tab, with no mock-up first; that work about to be built be taken into account, by asking the other sessions; the faults, then results and Sent, as the first to build; trust that gives everything offered and better prices too; overheard mail, switched on; the kinds between people first; MA21 built and MA22's road to peace not chosen; the agent's leans after slice 5 agreed as the way forward, with the word to build its steps 1 to 5 (7 Dec 2026).
 - **[A]** Every row, name, figure, grade and default; a result kept as data as the centre; the order of slices after the first two; which rows wait for what.
 - **[S]** What the other sessions are building and have built since this session's code was read.
 
