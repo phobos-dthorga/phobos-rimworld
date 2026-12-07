@@ -37,6 +37,8 @@ public static class OwnPost
         message.To(home.Parent);
         // Radio 0.225.0: from one of two people who write to each other: what becomes of it is their own kind's to say.
         if (RadioCarrier.Delivered(message, home)) return;
+        // Radio 0.304.0 (MA54): a round letter on its way round gains a line here and goes on.
+        if (RoundLetters.PassOn(message, home)) return;
         if (message.kind == RoadDefOf.PhobosRadio_LetterHome) RoadLetters.Read(message, home);
         // Radio 0.301.0 (MA47): news of a life, read by those it was written for.
         if (message.kind == LifeNewsDefOf.PhobosRadio_LifeNews) LifeNews.Read(message, home);

@@ -340,4 +340,12 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioPerson_SaysNobody>Nobody here can go as their doctor now.</PhobosRadioPerson_SaysNobody>
   <PhobosRadioPerson_NoDoctor>Nobody at {HOME} can go as a doctor: it takes Medicine {LEVEL} or more, with doctoring allowed.</PhobosRadioPerson_NoDoctor>
   <PhobosRadioPerson_AskerGone>The home that asked is no longer there.</PhobosRadioPerson_AskerGone>
+
+  <!-- Radio 0.304.0: a round letter (docs/development/radio-mail-answers.md, MA54). -->
+  <PhobosRadioRound_Subject>The round letter, from {HOME}</PhobosRadioRound_Subject>
+  <PhobosRadioRound_Opening>This letter goes round all of our homes and comes back to {HOME}. Add a line, read the others, and send it on.</PhobosRadioRound_Opening>
+  <PhobosRadioRound_Line>From {HOME}, {WRITER} writes: {NEWS}</PhobosRadioRound_Line>
+  <PhobosRadioRound_Quiet>All quiet here. There are {COUNT} of us, and everyone sends their best.</PhobosRadioRound_Quiet>
+  <PhobosRadioRound_Stopped>Nothing could take the round letter on from {HOME}, so it stopped here, with the lines it had.</PhobosRadioRound_Stopped>
+  <PhobosRadioRound_ResultWho>{COUNT} at {HOME}</PhobosRadioRound_ResultWho>
 </LanguageData>

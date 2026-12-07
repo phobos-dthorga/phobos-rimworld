@@ -132,6 +132,8 @@ public static class TownPost
         SoilByPost.Daily();
         // Radio 0.303.0: a home with nobody to tend its sick asks another for a doctor (MA46).
         PersonRequests.Daily();
+        // Radio 0.304.0: once a season, a letter round all the colony's homes (MA54).
+        RoundLetters.Daily();
     }
 
     /// <summary>The colony's home nearest a town that has a station, or null.</summary>

@@ -62,6 +62,13 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.304.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A round letter goes round your homes**: once a season, with two or more homes on the air, the home the others report to starts a
+  letter that goes from home to home. Each adds a line about itself from its own news, everyone there reads it, and it comes back whole.
+
 ## [0.303.0] - 2026-12-07 - Draft
 
 ### Added

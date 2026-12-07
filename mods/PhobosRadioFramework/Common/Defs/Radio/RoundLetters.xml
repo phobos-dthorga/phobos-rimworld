@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A round letter (Radio 0.304.0; docs/development/radio-mail-answers.md, MA54): once a season, one letter goes from home to home, each adding a line, and comes back whole.
+    Written by Phobos.Radio.Services.RoundLetters. Labels, words and moods are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_RoundLetter</defName>
+    <label>round letter</label>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_RoundLetterRead</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the round letter came by</label>
+        <description>A page from each of our homes, and we added ours. It is good to hear how the others are getting on.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>the round letter came back</label>
+        <description>It went all the way round and came back full. A line from every one of our homes, in their own words.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

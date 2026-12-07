@@ -242,6 +242,8 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 
 **A home with nobody to tend its sick asks for a doctor.** When colonists at one of your homes need tending or are sick and nobody there has Medicine 6 or more with doctoring allowed, it writes to the nearest of your homes that has one, at most every 5 days. See [Answer a letter](#answer-a-letter).
 
+**A round letter goes round your homes once a season.** With two or more homes with stations, the home the others report to starts it every 15 days: it goes from home to home by your own post, each adds a line about itself from its news, and everyone there reads it (+2 for 4 days); it comes back whole (+3 for 4 days there). It follows **Who writes** for the home that starts it. Where nothing can carry it on, it stops at the home it reached, with the lines it has.
+
 **News of a life goes to those dear to them.** When one of yours has a baby, marries or dies at a home with a station, whoever there knew them best writes to your other homes with a station, to the partner, family and friends they have there; nothing to press. A birth: +5 mood for 6 days to each who reads it. A wedding: +4. A death: the game's own grief is unchanged, but **two or more who read it together grieve with company**, +3 for 6 days; one alone gets nothing more. Births need Biotech.
 
 ## How fast data runs
