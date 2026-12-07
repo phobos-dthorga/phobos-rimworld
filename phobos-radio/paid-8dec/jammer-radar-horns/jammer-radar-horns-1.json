@@ -1,0 +1,51 @@
+{
+  "file": "jammer-radar-horns-1.png",
+  "sha256": "9ae41d27cce9da2d7a9c6f32c05373e11a4c88e874fcda7577a0596ec4c4f609",
+  "date": "2026-12-08T05:54:47",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP. No isometric angle.\n\nCreate an ORIGINAL game sprite of ONE STANDING PART ONLY, on its own: a short pole carrying microwave horn antennas. Image 1 is our approved radio building: match its camera, outline and finish only, and do NOT draw its cabinet, pad or antennas.\n\nTall canvas, plain pure white background. The part stands centred, filling about 75 percent of the height, and is NARROW. Bottom to top: (1) at the foot, a small square dark grey steel base plate with four bolts; (2) a THICK SHORT DARK STEEL POLE, two black cables taped down it; (3) at the top of the pole, a small olive drab steel box; (4) on the box, THREE SMALL PYRAMID-SHAPED HORN ANTENNAS side by side, each a hollow four-sided funnel of grey metal flaring open towards the viewer and slightly upward, the middle one a little larger, each with a short square pipe at its narrow back. Plain, military, electrical; nothing glowing.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1536
+  ],
+  "request_file": "assets/phobos-radio/requests/jammer-upgrades-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1071,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 367
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2443
+  },
+  "cost_usd": 0.0486,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1536
+  ],
+  "seconds": 24.3,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/BandJammer.png",
+      "sha256": "9648ab4ca0d2fe185bc0b743bbe53eaec42d1d4c347c6eea725f26c86c89b4dc",
+      "role": "Image 1, our approved band jammer from the same game: match its camera, outline weight, shading, dark steel and olive drab finish; do not copy its shape or draw its cabinet"
+    }
+  ]
+}
