@@ -4,6 +4,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.535.0] - 2026-12-08 - Draft
+
+### Added
+
+- **VehicleRaid Framework's Auto-fill leaves our work vehicles out** (the owner's choice of 8 Dec 2026; VR5 in docs/development/
+  vehicleraid-tie-in.md): its Auto-fill put every vehicle in the game into every faction's raids, tribes included, so tractors,
+  ploughs, trailers and tankers came with raiders. A vehicle of ours now goes in only when its Def is marked fit for raids (for
+  modders: the PhobosRaidVehicle extension); other mods' vehicles are untouched, and any of ours can still be added by hand in its
+  window. Without VehicleRaid Framework, nothing changes.
+
 ## [0.534.1] - 2026-12-08 - Draft
 
 ### Fixed

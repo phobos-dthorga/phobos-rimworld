@@ -1,6 +1,6 @@
 # VehicleRaid Framework tie-in (NM15)
 
-**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026).
+**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026); VR5 built (Framework 0.535.0, Vehicles 0.144.0).
 
 **The owner's word:** "Switch on and build the tie-in" (Decisions page, 8 Dec 2026), and "Make it a soft-dep though" the same day. The study
 behind it is in [new-mods-review-2026-12-07.md](new-mods-review-2026-12-07.md#vehicleraid-framework-studied-nm15-8-dec-2026).
@@ -20,6 +20,27 @@ its public source stops in May 2026, so after each of its updates the names are 
 | VR2 | Warning by radio: its convoys and air raids heard or seen coming. Its raids are the game's own (below), so all five warnings already held them; what was missing is that they may bring vehicles, now said in the radar's identification and in overheard talk | **Built** (Framework 0.534.0, Radio 0.324.0) |
 | VR3 | Its traders' vehicles in our town trade and contracts | **Works already** [code]: its traders are the game's trade caravans with vehicles added, so our trade postfix counts them in the towns' savings; a trade it refuses for weight counts nothing |
 | VR4 | What its raids leave: wrecks to our salvage, captured vehicles to our health and parts | **Works already** [code]: its raid vehicles are ordinary Vehicle Framework vehicles of any Def, so our salvage, health and parts take them as any faction's; its hotwire job is its own way to capture one. Play shows the rest; nothing built |
+
+| VR5 | **Our vehicles in its raids, on purpose only.** Its Auto-fill put every vehicle into every faction's raids, ours included (tractors, ploughs, trailers, the T400's rear half); a by-name postfix on its `CanAutoFillVehicle` now leaves out ours unless the Def carries `PhobosRaidVehicle`. A preset in Vehicles' `Mods/VehicleRaid/NaturalRaidPresets` adds the Osprey for outlanders and pirates | **Built** (Framework 0.535.0, Vehicles 0.144.0) |
+
+## VR5, what it rests on (8 Dec 2026)
+
+- **The owner's word:** "Ship our preset", then, told a preset cannot keep anything out, "Keep ours out + tiny preset" (question cards,
+  8 Dec 2026). Prompted by the owner's screenshots of its settings.
+- **What was found [code]:** its Auto-fill takes every `PawnKindDef` whose race is a vehicle, for every raidable faction, leaving out only
+  sea vehicles, gravships and (by a setting) unarmed ones; with "Auto-fill transport vehicles" on, as the owner has it, that is every land
+  vehicle. Mod presets (`NaturalRaidPresets/*.xml` in any loaded folder) are merged at start-up by `VRF_PresetMerger.AddMissing`: entries
+  are only added, never changed, so a player's own choice stands, but a deleted entry returns at the next start (untick it instead). A
+  raid entry with `helicopterMode` gives that one raid vehicle its hover comp (`VRF_VehiclePreparation`), so no Def patch is needed and
+  the player's own Ospreys are unchanged.
+- **Agent choices [A], for the owner to revise:** the Osprey only (the rest of our fleet is work vehicles); the game's outlanders
+  (`OutlanderCivil`, `OutlanderRough`) and pirates (`Pirate`), not tribes or the Empire; raids only; 300 points of the raid; raids of
+  1500 points or more. Our vehicles are kept out of Auto-fill by package ID (`PhobosDthorga.`), so a new vehicle of ours is out by default.
+- **Four questions.** Lets: the player meet raiders who fly in by Osprey, on the radar (VR1). Stops: our work vehicles arriving with
+  raiders. Changes: what Auto-fill writes into its lists. Outside notices: only its settings window and its raids.
+- **Risk [I], the one to watch:** the Osprey flies on the map by our own flight, and a raid Osprey also gets VehicleRaid's hover comp.
+  Whether the two fight over it (jerks, stalls, a vanish) only play shows: test row 2098.
+- **Cost:** a look at one Def per vehicle when Auto-fill is pressed; the preset is read once at start-up by VehicleRaid. Nothing ticks.
 
 ## VR1, the four questions (shared rule)
 

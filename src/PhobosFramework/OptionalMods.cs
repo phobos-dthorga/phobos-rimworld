@@ -32,6 +32,8 @@ public static class OptionalMods
     public const string Rimatomics = "Dubwise.Rimatomics";
     /// <summary>Fortified Features Framework: its radars hold falling drop pods for a warning (one hold per raid, Framework 0.383.0).</summary>
     public const string FortifiedFeatures = "AOBA.Framework";
+    /// <summary>VehicleRaid Framework: its Auto-fill leaves out our work vehicles (Framework 0.535.0, VR5).</summary>
+    public const string VehicleRaid = "gabrieel1482.raidvehicleframework";
 
     public static bool IsActive(string packageId)
     {

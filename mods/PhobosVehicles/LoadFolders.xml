@@ -36,5 +36,6 @@
     <li IfModActive="dubwise.rimefeller">Mods/Rimefeller</li>
     <li IfModActive="aoba.deadmanswitch.core">Mods/DeadManSwitch</li>
     <li IfModActive="PhobosDthorga.RadioFramework">Mods/RadioFramework</li>
+    <li IfModActive="gabrieel1482.raidvehicleframework">Mods/VehicleRaid</li>
   </v1.7>
 </loadFolders>

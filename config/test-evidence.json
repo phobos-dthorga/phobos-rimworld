@@ -311,6 +311,9 @@
     "2095": {"parts": {
       "a turret stuck reloading is freed": [{"key": "patches.ce-stuck-reload.cleared"}]
     }},
+    "2097": {"parts": {
+      "Our work vehicles are not in its list": [{"key": "framework.vehicleraid.autofill-kept-out"}]
+    }},
     "2067": {"parts": {
       "Each day a radar's day arrives in the Machines folder": [{"key": "radio.machine-mail", "variant": "radar"}],
       "After 7 days a jammer's week arrives there too": [{"key": "radio.machine-mail", "variant": "jammer"}]

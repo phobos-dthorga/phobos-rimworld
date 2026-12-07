@@ -4,6 +4,16 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.144.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Outlanders and pirates may bring an Osprey, with VehicleRaid Framework** (the owner's choice of 8 Dec 2026; VR5 in
+  docs/development/vehicleraid-tie-in.md): a raid preset it reads at start-up, when its "Auto-load mod presets on startup" is on,
+  sends the V-22 Osprey with outlander and pirate raids of 1500 points or more, flying in. It only adds what is missing, so nothing
+  you set in its window changes; to stop it, untick the Osprey there. The Osprey is our only vehicle marked fit for raids. Your own
+  Ospreys are untouched.
+
 ## [0.143.0] - 2026-12-08 - Draft
 
 ### Fixed

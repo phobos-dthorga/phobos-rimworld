@@ -593,6 +593,8 @@
       <li Class="Phobos.VehicleSystems.PhobosVehicleCabinExtension">
         <climateControl>true</climateControl>
       </li>
+      <!-- Fit to come with raiders (D'thorga Vehicles 0.144.0): VehicleRaid Framework's Auto-fill may take it; our other vehicles stay out. -->
+      <li Class="Phobos.Framework.Incidents.PhobosRaidVehicle" />
       <!-- Its own voice (D'thorga Vehicles 0.85.0; Sounds_Osprey.xml). The engine loops follow the load, at one pitch: the real
            recordings carry the proprotors' own rotor beat, which a real Osprey holds nearly steady. -->
       <li Class="Phobos.VehicleSystems.PhobosEngineSoundExtension">
