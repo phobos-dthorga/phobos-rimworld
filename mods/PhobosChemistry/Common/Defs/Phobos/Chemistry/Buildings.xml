@@ -30,6 +30,8 @@
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_LimeKiln</defName>
+    <!-- Built of stone, so the stone's own building effect shows; the machines' metal one only drew a config error (NF4). -->
+    <constructEffect IsNull="True" />
     <label>lime kiln</label>
     <description>A brick shaft with a fire box at its foot. Bring it wood, and limestone or marble, and light it: after some hours the stone gives up its gas and comes out as quicklime, which sweetens sour soil. A blower can draw the gas off for a urea works; without power the gas blows away and the lime is made all the same.</description>
     <graphicData>

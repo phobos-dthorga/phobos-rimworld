@@ -4,6 +4,11 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+### Fixed
+
+- **The lime kiln no longer writes a config error at start** (NF4, the new-mods review of 7 Dec 2026): built of stone, it kept the
+  other machines' metal building effect, which its stone always overrode. Nothing in play changes.
+
 ### Changed
 
 - **A new picture** (the owner's pick, 5 Dec 2026): a small works yard at dusk, a worker feeding the kiln beside the gas holder,
