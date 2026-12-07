@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.327.0] - 2026-12-08 - Draft
+
+**Jammers: slice 21** (docs/development/radio-jammers.md, "Slice 21 as built"; the owner's go-ahead of 8 Dec 2026).
+
+### Added
+
+- **Other factions find our jammers** (the setting of the same name, on): a hostile town in reach, industrial or above, takes bearings on
+  a sending jammer. After about 6 hours a message warns of their bearing; after about 18 a letter says they know its place, for 5 days. A
+  louder jammer is found sooner, and silence lets the trail cool. The next raid the storyteller sends here by that faction says in its
+  letter that it came for the jammer. No raid is added. The inspect pane says who has a bearing or knows its place.
+
+### Save compatibility
+
+- Safe to add mid-game: each jammer saves its trail, who follows it and until when they know its place.
+
 ## [0.326.0] - 2026-12-08 - Draft
 
 ### Added

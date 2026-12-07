@@ -72,6 +72,18 @@ public class CompJammer : ThingComp
     float beamBearing;
     bool overPrinting;
     ulong gapSteps;
+    // Radio 0.327.0 (slice 21): other factions finding it. The trail their direction finders have, in hours of sending at the reference watts; who
+    // follows it; whether the player was told of their bearing; and until when they know its place (a game tick; 0: they do not).
+    float huntTrail;
+    Faction? hunter;
+    bool huntTold;
+    int huntFixedUntil;
+
+    /// <summary>The trail other factions' direction finders have on it, and who follows it (slice 21; <see cref="JammerHunters"/>).</summary>
+    internal float HuntTrail { get => huntTrail; set => huntTrail = value; }
+    internal Faction? Hunter { get => hunter; set => hunter = value; }
+    internal bool HuntTold { get => huntTold; set => huntTold = value; }
+    internal int HuntFixedUntil { get => huntFixedUntil; set => huntFixedUntil = value; }
 
     public CompProperties_Jammer Props => (CompProperties_Jammer)props;
 
@@ -190,6 +202,10 @@ public class CompJammer : ThingComp
         Scribe_Values.Look(ref following, "PhobosJammerFollowing");
         Scribe_Values.Look(ref beamBearing, "PhobosJammerBeamBearing");
         Scribe_Values.Look(ref overPrinting, "PhobosJammerOverPrinting");
+        Scribe_Values.Look(ref huntTrail, "PhobosJammerHuntTrail");
+        Scribe_References.Look(ref hunter, "PhobosJammerHunter");
+        Scribe_Values.Look(ref huntTold, "PhobosJammerHuntTold");
+        Scribe_Values.Look(ref huntFixedUntil, "PhobosJammerHuntFixedUntil");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             bands ??= new List<BandDef>();

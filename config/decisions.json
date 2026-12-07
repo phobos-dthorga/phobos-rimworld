@@ -42,6 +42,32 @@
       "why": "It is cheap, and a fitting the player cannot see breaks the upgrade-and-picture rule",
       "from": "docs/development/radar-on-the-move.md",
       "asked": "2026-12-08"
+    },
+    {
+      "id": "jammer-found-raid",
+      "question": "When another faction fixes our jammer's place, should it send a raid of its own for it?",
+      "context": "Built in Radio 0.327.0 (slice 21): a hostile town in reach takes bearings on a sending jammer, warns you at a bearing (about 6 hours) and fixes it (about 18). Your C# rule of 6 Dec 2026 says our mods never add a threat the storyteller did not choose, unless you give your word, a strong reason and a setting. So today a fix only marks the next raid that faction's storyteller sends here as having come for the jammer, in its letter. The jammer design's 'they may come for it' would need the exception.",
+      "options": [
+        {
+          "id": "origin-only",
+          "label": "Keep it as built",
+          "detail": "The storyteller still chooses every raid; a fix gives the next raid by that faction its reason, nothing more"
+        },
+        {
+          "id": "own-raid",
+          "label": "A raid of its own",
+          "detail": "A fix brings a raid by that faction half a day to a day later, at the storyteller's usual size, behind the same setting (the exception, on your word)"
+        },
+        {
+          "id": "target-jammer",
+          "label": "Their next raid goes for it",
+          "detail": "Keep the storyteller's choice, but raiders of that raid make for the jammer first (more work: steering a raid's plan)"
+        }
+      ],
+      "lean": "target-jammer",
+      "why": "It gives a fix real teeth without adding a threat the storyteller did not choose, so your rule holds with no exception",
+      "from": "docs/development/radio-jammers.md",
+      "asked": "2026-12-08"
     }
   ]
 }

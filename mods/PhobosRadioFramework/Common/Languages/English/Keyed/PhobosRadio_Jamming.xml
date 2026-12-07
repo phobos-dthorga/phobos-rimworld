@@ -10,6 +10,8 @@
   <!-- Jammers we build and their console (slice 14 of the 6 Dec 2026 round; docs/development/radio-jammers.md, JAM1, JAM2 and JAM12). -->
   <PhobosRadio_SettingAlliesResentJamming>Allies resent our jamming</PhobosRadio_SettingAlliesResentJamming>
   <PhobosRadio_SettingAlliesResentJammingDesc>On by default. A friendly or neutral town whose radios one of the colony's jammers drowns takes offence: after {WARN} hours of it you are told, and after that its faction's goodwill falls by one every {EVERY} hours while it goes on, never below zero. A jammer reaches a town's nearby radios over about the horizon, and its shortwave radios much further. The jamming console lists the towns drowned. Off: nobody minds.</PhobosRadio_SettingAlliesResentJammingDesc>
+  <PhobosRadio_SettingJammersCanBeFound>Other factions find our jammers</PhobosRadio_SettingJammersCanBeFound>
+  <PhobosRadio_SettingJammersCanBeFoundDesc>On by default. A hostile town in reach, with the means to listen, takes bearings on a jammer while it sends: a louder jammer is found sooner, and a silent one lets the trail cool. After about {BEARING} hours of sending you are warned; after about {FIX} they know its place, and the next raid they send here says it came for the jammer. It never brings a raid the storyteller did not send. Off: nobody listens.</PhobosRadio_SettingJammersCanBeFoundDesc>
   <PhobosJammer_Send>Send noise</PhobosJammer_Send>
   <PhobosJammer_SendDesc>Switch the jammer to send its {WATTS} W of noise, or to standby. Sending, it drowns every radio in reach on the bands it covers, the colony's own included, draws its full power and heats up; on standby it is silent and draws a little for its fans.</PhobosJammer_SendDesc>
   <PhobosJammer_OpenConsole>Open console</PhobosJammer_OpenConsole>
@@ -79,6 +81,12 @@
   <PhobosJammer_OverPrintOff>Back to noise</PhobosJammer_OverPrintOff>
   <PhobosJammer_OverPrintDesc>Play our own broadcast over a pirate or propaganda station this jammer covers, instead of noise. Our people hear ours, which counts as an evening's counter-broadcast without anyone on the air. Key at the console: O.</PhobosJammer_OverPrintDesc>
   <PhobosJammer_OverPrintingNow>Over-printing: plays our broadcast over any station it covers</PhobosJammer_OverPrintingNow>
+  <PhobosJammer_HuntBearing>{FACTION} has taken a bearing on our {JAMMER}. If it keeps sending, they will soon know where it is; silence lets the trail go cold.</PhobosJammer_HuntBearing>
+  <PhobosJammer_HuntFixedLabel>Our jammer is found</PhobosJammer_HuntFixedLabel>
+  <PhobosJammer_HuntFixed>{FACTION} has fixed the place of our {JAMMER} by direction finding. For the next {DAYS} days, a raid they send here will come knowing where it is.</PhobosJammer_HuntFixed>
+  <PhobosJammer_HuntRaid>They found our {JAMMER} by its signal, and came for it. ({FACTION})</PhobosJammer_HuntRaid>
+  <PhobosJammer_HuntBearingNow>{FACTION} has a bearing on it</PhobosJammer_HuntBearingNow>
+  <PhobosJammer_HuntKnown>{FACTION} knows where it is</PhobosJammer_HuntKnown>
   <PhobosJammer_Follows>{JAMMER} heard {FACTION} broadcasting on {BAND} and put its spot on them.</PhobosJammer_Follows>
   <PhobosJammer_NoSpot>This jammer is not jamming a spot. Switch it to one first.</PhobosJammer_NoSpot>
   <PhobosJammer_SpotCovers>Jams a spot of {BAND}: {FROM} to {TO}</PhobosJammer_SpotCovers>

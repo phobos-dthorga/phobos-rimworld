@@ -418,6 +418,11 @@
       "The window's title names the colonist, on the go": [{"key": "radio.calls-window-go", "variant": "Opened"}],
       "Call starts the call on the hand-held": [{"key": "radio.calls-window-go", "variant": "Call"}]
     }},
+    "2100": {"parts": {
+      "a message warns of their bearing": [{"key": "radio.jammer-hunted", "variant": "bearing"}],
+      "a letter says they know where it is": [{"key": "radio.jammer-hunted", "variant": "fixed"}],
+      "their raid's letter says they came for it": [{"key": "radio.jammer-hunted", "variant": "raid"}]
+    }},
     "2025": {"parts": {
       "its inspect pane says twice the watts, and it rests later with cooling": [{"key": "radio.jammer-upgraded", "expect": {"watts": "> 0"}}]
     }},
@@ -3124,6 +3129,9 @@
     }}
   },
   "order": [
+    {"name": "a jammer's bearing is warned of before its place is known", "row": "2100",
+     "first": {"key": "radio.jammer-hunted", "variant": "bearing"},
+     "then": {"key": "radio.jammer-hunted", "variant": "fixed"}},
     {"name": "a starved fire's door warns before it bursts", "row": "1023",
      "first": {"key": "framework.flare-up-warned"},
      "then": {"key": "framework.flare-up"}},

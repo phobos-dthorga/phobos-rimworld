@@ -355,6 +355,7 @@ public static class Jammers
         if (jammer.RadarCells > 0f) text.Append('\n').Append("PhobosJammer_RadarReach".Translate(jammer.RadarCells.ToString("0").Named("CELLS"), jammer.RadarTiles.ToString("0.#").Named("TILES")).Resolve());
         if (jammer.GapNotchDb > 0f) text.Append('\n').Append("PhobosJammer_Gap".Translate(CompJammer.PlacesIn(jammer.GapSteps).Named("COUNT"), jammer.GapShare.ToStringPercent().Named("SHARE")).Resolve());
         if (jammer.OverPrinting) text.Append('\n').Append("PhobosJammer_OverPrintingNow".Translate().Resolve());
+        if (JammerHunters.InspectLine(jammer) is { } hunted) text.Append('\n').Append(hunted);
         return text.ToString();
     }
 
@@ -537,6 +538,8 @@ public sealed class GameComponent_PhobosJammedAllies : GameComponent
             }
         }
         JammedFriends.Hourly(drownedNow);
+        // Radio 0.327.0 (slice 21): other factions take bearings on our jammers, in the same hour.
+        JammerHunters.Hourly(Jammers.All);
         drownedLast = drownedNow;
         foreach (Faction faction in hours.Keys.ToList())
         {

@@ -717,6 +717,19 @@ public class RadioRulesDef : Def
     public int jammerAlliesHoursPerGoodwill = 6;
     public int jammerAlliesGoodwillFloor = 0;
     /// <summary>
+    /// Other factions find our jammers (Radio 0.327.0, slice 21; JammerHunters), all authored [A]: the watts at which a jammer adds one hour to the
+    /// trail each hour it sends, and the least and most it adds; how much the trail cools in a silent hour; the trail at which they have a bearing
+    /// (a warning) and a fix; how many days they know its place after a fix; and the least technology a faction listens with.
+    /// </summary>
+    public float jammerFoundReferenceWatts = 400f;
+    public float jammerFoundLeast = 0.5f;
+    public float jammerFoundMost = 3f;
+    public float jammerFoundCoolPerHour = 0.5f;
+    public float jammerFoundBearingHours = 6f;
+    public float jammerFoundFixHours = 18f;
+    public float jammerFoundKnownDays = 5f;
+    public RimWorld.TechLevel jammerFoundLeastTech = RimWorld.TechLevel.Industrial;
+    /// <summary>
     /// Places in a band and the spot jammer (slice 18 of the 6 Dec 2026 round; JAM3, JAM8 and JAM9 in docs/development/radio-jammers.md), all
     /// authored [A]: how many places a net may sit at across a band; how far below a slice's density its spill outside it lies, in dB; the
     /// widths a spot may take, in Hz (0: one channel of its band), never wider than the band; how near a pirate or propaganda station's town

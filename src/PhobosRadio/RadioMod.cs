@@ -207,6 +207,12 @@ public class RadioSettings : ModSettings
     /// </summary>
     public bool alliesResentJamming = true;
     /// <summary>
+    /// Whether other factions find our jammers by direction finding (Radio 0.327.0, slice 21; docs/development/radio-jammers.md, "Risk and settings"):
+    /// a hostile town in reach takes bearings on a sending jammer, the player is warned, and a raid the storyteller sends by the faction that fixed it
+    /// says it came for the jammer. Seen coming, so moderate (the record's lean): on by default.
+    /// </summary>
+    public bool jammersCanBeFound = true;
+    /// <summary>
     /// How far the radio guesses which machines make noise (Radio 0.115.0; docs/development/radio-machine-noise.md, row MN8; the owner's
     /// card of 30 Nov 2026: everything, strays included). A machine tagged for the radio always counts.
     /// </summary>
@@ -390,6 +396,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
         Scribe_Values.Look(ref alliesResentJamming, "alliesResentJamming", true);
+        Scribe_Values.Look(ref jammersCanBeFound, "jammersCanBeFound", true);
         Scribe_Values.Look(ref machineNoiseDepth, "machineNoiseDepth", Physics.NoiseGuessDepth.Everything);
         Scribe_Values.Look(ref gentlerMachineNoiseOnHf, "gentlerMachineNoiseOnHf", false);
         Scribe_Values.Look(ref ownCallsign, "ownCallsign", "");
@@ -519,6 +526,8 @@ public class RadioMod : SettingsBookMod
             x => Settings.jammingReachesRadios = x, defaults.jammingReachesRadios);
         Tick("radio.alliesResentJamming", "PhobosRadio_SettingAlliesResentJamming", () => Settings.alliesResentJamming,
             x => Settings.alliesResentJamming = x, defaults.alliesResentJamming);
+        Tick("radio.jammersCanBeFound", "PhobosRadio_SettingJammersCanBeFound", () => Settings.jammersCanBeFound,
+            x => Settings.jammersCanBeFound = x, defaults.jammersCanBeFound);
         Tick("radio.consoleNeedsReach", "PhobosRadio_SettingConsoleNeedsReach", () => Settings.consoleNeedsReach, x => Settings.consoleNeedsReach = x,
             defaults.consoleNeedsReach);
         Tick("radio.relayMastLosses", "PhobosRadio_SettingRelayMastLosses", () => Settings.relayMastLosses, x => Settings.relayMastLosses = x,
@@ -669,6 +678,10 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingAlliesResentJamming".Translate(), ref s.alliesResentJamming, Defaults.alliesResentJamming,
             "PhobosRadio_SettingAlliesResentJammingDesc".Translate(RadioRulesDef.Current.jammerAlliesWarnHours.Named("WARN"),
                 RadioRulesDef.Current.jammerAlliesHoursPerGoodwill.Named("EVERY")));
+        // Radio 0.327.0 (slice 21): other factions find our jammers, on until turned off.
+        list.Check("PhobosRadio_SettingJammersCanBeFound".Translate(), ref s.jammersCanBeFound, Defaults.jammersCanBeFound,
+            "PhobosRadio_SettingJammersCanBeFoundDesc".Translate(RadioRulesDef.Current.jammerFoundBearingHours.Named("BEARING"),
+                RadioRulesDef.Current.jammerFoundFixHours.Named("FIX")));
         list.Section("PhobosRadio_SectionDesk".Translate());
         list.Check("PhobosRadio_SettingDeskWaterfall".Translate(), ref s.deskWaterfall, Defaults.deskWaterfall,
             "PhobosRadio_SettingDeskWaterfallDesc".Translate());

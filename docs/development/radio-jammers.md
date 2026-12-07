@@ -1,7 +1,7 @@
 # Radio jammers we build: from barrage to a chosen slice of a band (6 Dec 2026)
 
 **Status (6 Dec 2026):** **slice 14 is built** (JAM1, JAM2, JAM12's first form and the allies' setting; Radio 0.247.0, Framework 0.496.0, test row 1977; see [slice 14 as built](#slice-14-as-built-6-dec-2026)), with the owner's picks of its pictures. **Slice 18 is built** (JAM3, JAM8, JAM9; Radio 0.248.0, test row 1980; see [slice 18 as built](#slice-18-as-built-6-dec-2026)), the spot jammer as an upgrade on the band jammers, by the owner's choice. **Slice 19 is built** (JAM4, the follower; Radio 0.263.0, test row 2019; see
-[slice 19 as built](#slice-19-as-built-7-dec-2026)), with direction finding (EW12) before it. JAM5 to JAM7, JAM10 and JAM11 are built in slice 20 ([as built](#slice-20-as-built-8-dec-2026)).
+[slice 19 as built](#slice-19-as-built-7-dec-2026)), with direction finding (EW12) before it. JAM5 to JAM7, JAM10 and JAM11 are built in slice 20 ([as built](#slice-20-as-built-8-dec-2026)). **Slice 21 is built** (our jammer can be found; Radio 0.327.0, test row 2100; [as built](#slice-21-as-built-8-dec-2026)).
 
 The owner, 6 Dec 2026 [O]: **"So... pirate stations. What if we not only made our own jammers, but we made more higher-tech ones,
 possibly upraded ones at that, which could selectively jam particular frequencies? And we could make the UIs strikingly visual too, so
@@ -329,6 +329,27 @@ On the owner's yes of 8 Dec 2026 (about US$3) [O]: the request is `assets/phobos
   with its bearing; the console's rose shows that.
 - **After the picks**: export, lay each into the jammers' 384 by 576 frame, give the three upgrades their `overlay`, and archive the
   originals (picks to `art-masters`, the rest to `art-references`).
+
+## Slice 21 as built (8 Dec 2026)
+
+Radio 0.327.0; test row 2100. On the owner's go-ahead of 8 Dec 2026 [O] ("Let's get this work underway"), for the last unbuilt piece of
+the jammer design: **our jammer can be found** ("Risk and settings" above). Every figure is authored [A], in `RadioRulesDef` (`jammerFound*`).
+
+- **Who listens** [A]: the nearest hostile, visible faction with a town in reach and the means to listen (industrial or above). Reach is the
+  allies' reach: 1.5 tiles for a jammer on VHF and UHF, 8 for one on any shortwave band. A jammer in orbit is left out, and the aimed array's
+  beam is not counted [simplification].
+- **The trail** (`JammerHuntRule`, game-free, with tests): each game hour a jammer sends, it grows by its loudness, the square root of its
+  watts against 400 W, between 0.5 and 3; each silent hour it cools by 0.5. **At 6 a message warns** of their bearing; **at 18 a letter**
+  says they know its place, for 5 days. A new faction coming into reach starts the trail again.
+- **The storyteller still chooses every raid** (the shared C# rule of 6 Dec 2026: our mods never add a threat without the owner's word, a
+  strong reason and a setting). So a fix does not bring a raid: the next raid the storyteller sends to that map **by that faction** ends its
+  letter saying they came for the jammer, and the fix is spent. **The stronger form is a decision card** (`jammer-found-raid`): a raid of
+  its own, or their next raid making for the jammer.
+- **Setting**: **Other factions find our jammers**, on (moderate, and seen coming, as the record leaned).
+- **Cost**, stated before building: once a game hour, while the setting is on, one walk of the jammers; for each of ours sending at home,
+  one walk of the world's towns. Nothing per tick or frame.
+- **Not built**: raiders on the map making for the jammer; our stations and radars being found (EW15, RD17 in
+  [radar and air defence](radar-and-air-defence.md), still records only).
 
 ## An order of slices [A]
 

@@ -241,7 +241,11 @@ Your own things, places you have a map on and quest sites always show.
   press **Follow** under it at the console (key **F**). Once an hour it listens across those bands and puts its spot on a pirate or
   propaganda station on the air there, with a message. **It needs power, not sending**, to listen.
 
-Setting: **Allies resent our jamming**, on.
+- **Your jammer can be found.** A hostile town in reach that can listen takes bearings on it while it sends: about 6 hours in, a
+  message warns you; about 18 in, they know where it is, and the next raid they send says it came for the jammer. **Switch it off to let
+  the trail cool.** The inspect pane says who has a bearing on it.
+
+Settings: **Allies resent our jamming**, on; **Other factions find our jammers**, on.
 
 - **What fails, in order**: a remote vehicle's picture (its guns fall silent), speech, then its control link. **Morse lasts longest.** A turret joined **by coax** is untouched.
 - **What still gets through**: a radio close to its station, or nearer it than the jammer is, and a strong one.
