@@ -31,8 +31,12 @@ public static class BandPlaces
         return BandPlace.At(BandPlace.FractionOf(Step(station), Count), channels);
     }
 
-    /// <summary>Where a town's radios sit on a band, seeded from the town: one channel wide.</summary>
-    public static BandPlace OfTown(Settlement town) => BandPlace.At(BandPlace.FractionOf(Seeded(town.ID, 0x70E), Count), 1);
+    /// <summary>Where a town's radios sit on a band, seeded from the town, or where it moved them (Radio 0.312.0, MA28): one channel wide.</summary>
+    public static BandPlace OfTown(Settlement town) => BandPlace.At(BandPlace.FractionOf(StepOfTown(town), Count), 1);
+
+    /// <summary>A town's place, from 0 to <see cref="Count"/> - 1: where it moved its radios to clear our jamming, or seeded from the town.</summary>
+    public static int StepOfTown(Settlement town) =>
+        GameComponent_PhobosJammedAllies.Current?.MovedStep(town) is int moved && moved >= 0 ? Mathf.Min(moved, Count - 1) : Seeded(town.ID, 0x70E);
 
     /// <summary>The frequency at a place on a band, in MHz.</summary>
     public static double MHzAt(BandDef band, int step) => band.lowMHz + BandPlace.FractionOf(step, Count) * (band.highMHz - band.lowMHz);

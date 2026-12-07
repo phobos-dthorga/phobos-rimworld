@@ -141,6 +141,17 @@ way between you, that gets your news, may write now and then: put a satellite ov
 500 silver by drop pod, +5 goodwill, and **holds your mail from then on**, whatever its people think of you. A town asks again at most
 every 60 days.
 
+**A friendly town your jammers drown writes to say so**, at the moment its faction is first warned of ("Our jamming has drowned the
+radios of..."), if it talks by radio. It goes to your home nearest it. Three answers:
+
+- **We will stop**: a promise of quiet on that faction's radios for **5 days**. **Every hour is checked**: if your jammers drown one of
+  its towns in that time, the promise is broken. Kept, +4 goodwill; broken, -4 and your tie with them falls a stage.
+- **This is whom we jam, and why**: your best talker (Social) explains, with the chance shown (better with more Social, and with an
+  ally). If they accept, **they bear the noise for 15 days without losing goodwill**; the letter says whether they did.
+- **Take this place in the band**: only where **spot jammers** do the drowning, never a barrage. The town is told the nearest place
+  your slices leave clear on every band you drown it on, and **moves its radios there for good** (+2 goodwill). Shown greyed, with the
+  reason, where there is no gap.
+
 **A town that has had your mail writes when something really happens to it**: a storm that took its mast, a set it bought, new owners. What it writes is what its card and the map show.
 
 - **When something there broke and is still silent, three more replies appear**: **Talk them through the repair** (your best builder whose station reaches them, an hour on the radio; it is back within the day), **Send silver toward it** (100 silver from your stores; to the repair first, then to what they save for) and **Send a set** (a promise of a set of the kind that broke within 15 days; send it by caravan, drop pod or gift, and they put it up as soon as it comes).

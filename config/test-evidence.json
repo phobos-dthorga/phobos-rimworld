@@ -264,6 +264,13 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2065": {"parts": {
+      "The drowned town writes to your nearest home": [{"key": "radio.jammed-friends", "variant": "wrote"}],
+      "with the jammer off for its 5 days it is kept, with goodwill": [{"key": "radio.jammed-friends", "variant": "stop-kept"}],
+      "drowned again in them it is broken": [{"key": "radio.jammed-friends", "variant": "stop-broken"}],
+      "the letter then says whether they bear the noise": [{"key": "radio.jammed-friends", "variant": "accepted"}, {"key": "radio.jammed-friends", "variant": "not-persuaded"}],
+      "names a clear frequency": [{"key": "radio.jammed-friends", "variant": "moved"}]
+    }},
     "2064": {"parts": {
       "The letter's strip has a red stripe along the jammed hop": [{"key": "radio.mail-jammed"}]
     }},

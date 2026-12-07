@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Friends drowned out write to say so (Radio 0.312.0; docs/development/radio-mail-answers.md, MA28): the letter a town drowned by our jamming writes when its faction is
+    first warned of, its three answers, the promise of quiet and the two results of an explanation. Written by Phobos.Radio.Services.JammedFriends. Words and colours are the
+    agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_JammedFriends</defName>
+    <label>drowned out</label>
+    <iconPath>Phobos/Radio/UI/Signal</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyWeWillStop</defName>
+    <label>we will stop</label>
+    <description>Promise quiet on their radios for some days. Every hour is checked: drowned once in that time, the promise is broken.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyWeWillStop</workerClass>
+    <kinds>
+      <li>PhobosRadio_JammedFriends</li>
+    </kinds>
+    <order>40</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyWhyWeJam</defName>
+    <label>this is whom we jam, and why</label>
+    <description>Our best talker explains. If they are persuaded, they bear the noise for a while without thinking less of us.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyWhyWeJam</workerClass>
+    <kinds>
+      <li>PhobosRadio_JammedFriends</li>
+    </kinds>
+    <order>41</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyTakePlace</defName>
+    <label>take this place in the band</label>
+    <description>Where our spot jammers leave part of the band clear, tell them the nearest clear place. They move their radios there for good.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyTakePlace</workerClass>
+    <kinds>
+      <li>PhobosRadio_JammedFriends</li>
+    </kinds>
+    <order>42</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseQuiet</defName>
+    <label>quiet on their radios</label>
+    <description>Quiet promised on a faction's radios, kept when its days pass without one of its towns drowned by our jamming.</description>
+    <workerClass>Phobos.Radio.Services.RadioPromiseQuiet</workerClass>
+    <days>5</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_Bears</defName>
+    <label>they bear it</label>
+    <line>{WHO}: they bear our noise</line>
+    <lineForDays>{WHO}: they bear our noise for {DAYS} days</lineForDays>
+    <mark>Square</mark>
+    <colour>(0.55, 0.85, 0.55)</colour>
+    <order>47</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+
+  <Phobos.Framework.Mail.PhobosMailResultDef>
+    <defName>PhobosRadioResult_NotPersuaded</defName>
+    <label>not persuaded</label>
+    <line>{WHO}: not persuaded</line>
+    <lineForDays>{WHO}: not persuaded</lineForDays>
+    <mark>Square</mark>
+    <colour>(0.85, 0.55, 0.45)</colour>
+    <order>48</order>
+  </Phobos.Framework.Mail.PhobosMailResultDef>
+</Defs>

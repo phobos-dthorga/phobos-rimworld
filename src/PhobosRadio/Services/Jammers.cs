@@ -387,6 +387,12 @@ public sealed class GameComponent_PhobosJammedAllies : GameComponent
     List<Faction>? keys;
     List<int>? values;
     List<Faction>? warnedList;
+    // Radio 0.312.0 (MA28): factions that bear our noise until a tick, and towns that moved their radios to a clear place in the band (town ID to place).
+    Dictionary<Faction, long> bearing = new();
+    Dictionary<int, int> moved = new();
+    List<Faction>? bearKeys;
+    List<long>? bearValues;
+    List<int>? movedKeys, movedValues;
 
     public GameComponent_PhobosJammedAllies(Game game) { }
 
@@ -395,20 +401,36 @@ public sealed class GameComponent_PhobosJammedAllies : GameComponent
     /// <summary>How many hours a faction's towns have been drowned, near enough in a row.</summary>
     public int HoursOf(Faction faction) => hours.TryGetValue(faction, out int h) ? h : 0;
 
+    /// <summary>Whether a faction bears our noise now, persuaded by a letter (MA28): it loses no goodwill for it while it does.</summary>
+    public bool Bears(Faction faction) => bearing.TryGetValue(faction, out long until) && Find.TickManager.TicksAbs < until;
+
+    /// <summary>The faction bears our noise for so many days from now.</summary>
+    public void Bear(Faction faction, float days) => bearing[faction] = Find.TickManager.TicksAbs + (long)(days * GenDate.TicksPerDay);
+
+    /// <summary>The place a town moved its radios to, or -1.</summary>
+    public int MovedStep(Settlement town) => moved.Count > 0 && moved.TryGetValue(town.ID, out int step) ? step : -1;
+
+    /// <summary>The town moves its radios to this place in the band, for good.</summary>
+    public void MoveTown(Settlement town, int step) => moved[town.ID] = step;
+
     public override void GameComponentTick()
     {
         if (Find.TickManager.TicksGame % CheckEvery != 97) return;
         RadioRulesDef rules = RadioRulesDef.Current;
         var drownedNow = new HashSet<Faction>();
         var example = new Dictionary<Faction, Settlement>();
+        var bandsOf = new Dictionary<Faction, IReadOnlyList<BandDef>>();
         if (RadioMod.Settings.alliesResentJamming && RadioMod.Settings.jammingReachesRadios)
         {
             foreach (DrownedTown town in Drowned(Jammers.All))
             {
                 Faction faction = town.Town.Faction;
-                if (drownedNow.Add(faction)) example[faction] = town.Town;
+                if (!drownedNow.Add(faction)) continue;
+                example[faction] = town.Town;
+                bandsOf[faction] = town.Bands;
             }
         }
+        JammedFriends.Hourly(drownedNow);
         foreach (Faction faction in hours.Keys.ToList())
         {
             if (drownedNow.Contains(faction)) continue;
@@ -429,7 +451,10 @@ public sealed class GameComponent_PhobosJammedAllies : GameComponent
             {
                 Messages.Message("PhobosJammer_AlliesWarned".Translate(faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN")), town, MessageTypeDefOf.CautionInput, historical: true);
                 if (Seen.Wants("radio.jammer-allies", null, "warned")) Seen.Note("radio.jammer-allies", null, faction.Name + ", " + town.LabelCap + ", " + h + " h", "warned");
+                // Radio 0.312.0 (MA28): the drowned town writes to say so.
+                JammedFriends.Write(town, h, bandsOf[faction]);
             }
+            if (Bears(faction)) continue;
             int past = h - rules.jammerAlliesWarnHours;
             if (past <= 0 || past % Mathf.Max(1, rules.jammerAlliesHoursPerGoodwill) != 0) continue;
             if (faction.GoodwillWith(Faction.OfPlayer) <= rules.jammerAlliesGoodwillFloor) continue;
@@ -499,10 +524,16 @@ public sealed class GameComponent_PhobosJammedAllies : GameComponent
         }
         Scribe_Collections.Look(ref hours, "PhobosJammedAlliesHours", LookMode.Reference, LookMode.Value, ref keys, ref values);
         Scribe_Collections.Look(ref warnedList, "PhobosJammedAlliesWarned", LookMode.Reference);
+        if (Scribe.mode == LoadSaveMode.Saving) bearing.RemoveAll(static pair => pair.Key == null || pair.Value < Find.TickManager.TicksAbs);
+        Scribe_Collections.Look(ref bearing, "PhobosJammedAlliesBearing", LookMode.Reference, LookMode.Value, ref bearKeys, ref bearValues);
+        Scribe_Collections.Look(ref moved, "PhobosJammedAlliesMoved", LookMode.Value, LookMode.Value, ref movedKeys, ref movedValues);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             hours ??= new Dictionary<Faction, int>();
             hours.RemoveAll(static pair => pair.Key == null);
+            bearing ??= new Dictionary<Faction, long>();
+            bearing.RemoveAll(static pair => pair.Key == null);
+            moved ??= new Dictionary<int, int>();
             warned = new HashSet<Faction>(warnedList?.Where(static f => f != null) ?? Enumerable.Empty<Faction>());
         }
     }

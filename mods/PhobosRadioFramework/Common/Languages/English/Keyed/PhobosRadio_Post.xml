@@ -402,4 +402,15 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioFix_SendOnSays>Send the fix on to {TOWN}, near the place. They are glad to know (+{GOODWILL} goodwill).</PhobosRadioFix_SendOnSays>
   <!-- Radio 0.311.0: jamming reaches the mail (docs/development/radio-mail-answers.md, MA26). -->
   <PhobosRadioPost_HopJammed>Jamming raised the noise on it by {DB} dB, which slowed it.</PhobosRadioPost_HopJammed>
+  <!-- Friends drowned out write (Radio 0.312.0; radio-mail-answers.md, MA28) -->
+  <PhobosRadioJammedFriends_Subject>Our radios are drowned: {TOWN}</PhobosRadioJammedFriends_Subject>
+  <PhobosRadioJammedFriends_Words>For {HOURS} hours now our radios on {BANDS} have heard nothing but your noise. The noise comes from your way. We cannot call our caravans, we cannot hear our neighbours, and if trouble comes we cannot ask for help. {FACTION} had thought better of you. Tell us what you mean by it.</PhobosRadioJammedFriends_Words>
+  <PhobosRadioJammedFriends_StopWhat>quiet on the radios of {FACTION}</PhobosRadioJammedFriends_StopWhat>
+  <PhobosRadioJammedFriends_StopOpen>We have already promised {FACTION} quiet on their radios.</PhobosRadioJammedFriends_StopOpen>
+  <PhobosRadioJammedFriends_StopSays>Promise {FACTION} quiet on their radios for {DAYS} days. Every hour is checked: if our jammers drown one of their towns in that time, the promise is broken. Kept, they think better of us (+{KEPT} goodwill); broken, worse (-{BROKEN}), and our tie with them falls.</PhobosRadioJammedFriends_StopSays>
+  <PhobosRadioJammedFriends_NoTalker>Nobody at {HOME} can talk them round.</PhobosRadioJammedFriends_NoTalker>
+  <PhobosRadioJammedFriends_WhySays>{TALKER} explains whom we jam and why. A {CHANCE}% chance that {FACTION} accepts it and bears our noise for {DAYS} days without thinking less of us.</PhobosRadioJammedFriends_WhySays>
+  <PhobosRadioJammedFriends_ExplainedBy>{FACTION}, told by {TALKER}</PhobosRadioJammedFriends_ExplainedBy>
+  <PhobosRadioJammedFriends_NoGap>Our jammers leave no clear place on the bands {TOWN} talks on.</PhobosRadioJammedFriends_NoGap>
+  <PhobosRadioJammedFriends_PlaceSays>Tell {TOWN} to move to {PLACE}, which our spot jammers leave clear. They move their radios there for good, and are glad of the help (+{GOODWILL} goodwill).</PhobosRadioJammedFriends_PlaceSays>
 </LanguageData>
