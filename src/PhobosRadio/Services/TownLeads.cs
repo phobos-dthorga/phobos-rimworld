@@ -46,7 +46,17 @@ public static class TownLeads
     public static Quest? Make(List<QuestScriptDef> leads, Map home, Settlement town, string discovered)
     {
         List<QuestScriptDef> scripts = QuestUtility.GetGiverQuests(QuestGiverTag.Traders).ToList();
-        if (scripts.Count == 0) scripts = leads.Where(static script => script != null).ToList();
+        return MakeOf(scripts.Count > 0 ? scripts : leads, home, town, discovered);
+    }
+
+    /// <summary>
+    /// Makes one of <paramref name="scripts"/> and no other, told of by a town's people (Radio 0.319.1: a notice asks for one kind of quest, and <see cref="Make"/> put the traders'
+    /// own first). Null where none can be made now.
+    /// </summary>
+    public static Quest? MakeOf(IEnumerable<QuestScriptDef> scripts, Map home, Settlement town, string discovered) => Try(scripts.Where(static script => script != null).ToList(), home, town, discovered);
+
+    static Quest? Try(List<QuestScriptDef> scripts, Map home, Settlement town, string discovered)
+    {
         while (scripts.Count > 0)
         {
             QuestScriptDef script = scripts.RandomElementByWeight(static script => Math.Max(0.01f, script.rootSelectionWeight));

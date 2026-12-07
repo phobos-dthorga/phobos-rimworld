@@ -97,7 +97,7 @@ public static class Notices
     {
         if (LookRefusal(letter) != null || ScriptOf(KindOf(letter)) is not { } script) return;
         string discovered = "PhobosRadioNotice_Discovered".Translate(town.LabelCap.Named("TOWN")).Resolve();
-        if (TownLeads.Make(new List<QuestScriptDef> { script }, home, town, discovered) is not { } quest)
+        if (TownLeads.MakeOf(new[] { script }, home, town, discovered) is not { } quest)
         {
             Messages.Message("PhobosRadioNotice_NoPlace".Translate(town.LabelCap.Named("TOWN")), MessageTypeDefOf.RejectInput, historical: false);
             return;
