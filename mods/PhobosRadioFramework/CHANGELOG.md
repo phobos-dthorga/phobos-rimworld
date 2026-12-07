@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.324.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Raid warnings say when raiders may bring vehicles** (VR2 in docs/development/vehicleraid-tie-in.md, with D'thorga Framework
+  0.534.0): with VehicleRaid Framework installed, a radar's identification and overheard raiders' talk add that this faction has
+  raided with vehicles, on the ground or in the air, and may bring some this time. Its vehicles are chosen only as the raid arrives,
+  so the warning never says more than "may". Without it, nothing changes.
+
 ## [0.323.0] - 2026-12-08 - Draft
 
 ### Fixed

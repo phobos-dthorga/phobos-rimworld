@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.534.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Whether a raid may bring VehicleRaid Framework's vehicles** (the owner's word of 8 Dec 2026; VR2 in docs/development/
+  vehicleraid-tie-in.md): a shared reading of its settings, for the Radio Framework's warnings. With it installed, a faction it has
+  vehicles set for is known to "may bring" them; without it, nothing changes.
+
 ## [0.533.0] - 2026-12-08 - Draft
 
 ### Added

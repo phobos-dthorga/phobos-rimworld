@@ -1,6 +1,6 @@
 # VehicleRaid Framework tie-in (NM15)
 
-**Status (8 Dec 2026):** slice 1 built (Framework 0.533.0); slices 2 to 4 proposed, each on the owner's word.
+**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026).
 
 **The owner's word:** "Switch on and build the tie-in" (Decisions page, 8 Dec 2026), and "Make it a soft-dep though" the same day. The study
 behind it is in [new-mods-review-2026-12-07.md](new-mods-review-2026-12-07.md#vehicleraid-framework-studied-nm15-8-dec-2026).
@@ -17,9 +17,9 @@ its public source stops in May 2026, so after each of its updates the names are 
 | # | What | State |
 | --- | --- | --- |
 | VR1 | **Its aircraft are in the air to us.** It keeps "airborne" on its own hover comp, not the vehicle's class, so our one reader of on-map flight (`OnMapFlight`) took them for parked. It now reads the comp too, so everything that asks (34 places: our radar's map picture, air defence, evasion, ground fire, landing and the rest) sees them flying, at their height | **Built** (Framework 0.533.0) |
-| VR2 | Warning by radio: its convoys and air raids heard or seen coming, through ground listening and the living region | Proposed |
-| VR3 | Its traders' vehicles in our town trade and contracts | Proposed |
-| VR4 | What its raids leave: wrecks to our salvage, captured vehicles to our health and parts (mostly works already: our salvage takes any faction's vehicle) | Check in play first |
+| VR2 | Warning by radio: its convoys and air raids heard or seen coming. Its raids are the game's own (below), so all five warnings already held them; what was missing is that they may bring vehicles, now said in the radar's identification and in overheard talk | **Built** (Framework 0.534.0, Radio 0.324.0) |
+| VR3 | Its traders' vehicles in our town trade and contracts | **Works already** [code]: its traders are the game's trade caravans with vehicles added, so our trade postfix counts them in the towns' savings; a trade it refuses for weight counts nothing |
+| VR4 | What its raids leave: wrecks to our salvage, captured vehicles to our health and parts | **Works already** [code]: its raid vehicles are ordinary Vehicle Framework vehicles of any Def, so our salvage, health and parts take them as any faction's; its hotwire job is its own way to capture one. Play shows the rest; nothing built |
 
 ## VR1, the four questions (shared rule)
 
@@ -40,3 +40,17 @@ if they capture one.
 
 **Unconfirmed [I]:** whether our missiles' hits bring its aircraft down as its own crash code expects (its `HoverState.Crashing`). Only
 play shows it; test row 2096.
+
+## What VR2 to VR4 found (8 Dec 2026)
+
+- **It ships no raid incidents of its own** [code]: its `IncidentWorker_VehicleRaid` and trader workers are for content mods to use, and
+  the one that does (an Empire add-on) is 1.6 only. In play, its vehicles are added to the game's own raids as they arrive
+  (`Patch_NaturalRaidVehicleInjector`, `Patch_PrepareResolvedVehicleRaid`), for a faction it has vehicles set for, at its chance
+  (35% by default). So our radar, overheard radios, allies' warnings, town letters and word of mouth already held them.
+- **VR2, the four questions.** Lets: the player know a raid may come with vehicles and ready air defence or anti-armour. Stops:
+  nothing. Changes: two warning letters gain a line. Outside notices: only the letter. Risk: none to the player's things; the
+  storyteller's choices are untouched (the vehicles are still rolled by it, after our hold). Cost: one search of its short faction
+  list per warning. Soft dependency, read by name in `Phobos.Framework.Incidents.RaidVehicles`; a changed name logs once and goes quiet.
+- **Simplification [A]:** the allies', town and word-of-mouth warnings do not add the line, since they hold the raid before its faction
+  is chosen. Ground listening is not tied in: it hears what is on the map, and its vehicles there are ordinary vehicles already.
+- **Inference [I]:** VR3 and VR4 rest on code reading; the owner's play has the last word.

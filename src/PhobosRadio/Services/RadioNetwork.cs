@@ -335,6 +335,8 @@ public static class RadioOverheardRaiders
             text = "PhobosRadioOverheard_Text".Translate(listener.LabelShort.Named("LISTENER"), faction.Name.Named("FACTION"),
                 (low + "-" + high).Named("COUNT"), RadarWarning.CompassOf(bearing).Named("BEARING"), delay.ToStringTicksToPeriod().Named("TIME"),
                 map.Parent.LabelCap.Named("COLONY")).Resolve();
+            // Framework 0.534.0 (VR2): what was made out of their talk says they may have vehicles with them.
+            if (RaidVehicles.MayBring(faction)) text += "\n\n" + "PhobosRadio_RaidMayBringVehicles".Translate(faction.Name.Named("FACTION")).Resolve();
         }
         else
         {

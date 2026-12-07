@@ -566,6 +566,8 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
         string time = (raid.fireTick - Find.TickManager.TicksGame).ToStringTicksToPeriod();
         string text = "PhobosRadar_IdentifiedText".Translate(raid.map!.Parent.LabelCap.Named("COLONY"), who.Named("FACTION"), raid.CountText.Named("COUNT"),
             RadarWarning.CompassOf(raid.bearing).Named("BEARING"), time.Named("TIME")).Resolve();
+        // Framework 0.534.0 (VR2): a faction VehicleRaid Framework has vehicles set for may bring them; never more than "may".
+        if (RaidVehicles.MayBring(raid.faction)) text += "\n\n" + "PhobosRadio_RaidMayBringVehicles".Translate(who.Named("FACTION")).Resolve();
         LetterDef letter = MapComponent_PhobosRadar.Standing(raid.faction) == RadarIdentity.Hostile ? LetterDefOf.ThreatBig : LetterDefOf.NeutralEvent;
         Find.LetterStack.ReceiveLetter("PhobosRadar_IdentifiedLabel".Translate(who.Named("FACTION")), text, letter,
             new LookTargets(raid.marker is { Destroyed: false } ? new GlobalTargetInfo(raid.marker) : new GlobalTargetInfo(raid.map.Parent)));
