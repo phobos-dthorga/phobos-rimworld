@@ -22,6 +22,8 @@
     <passability>Impassable</passability>
     <blockWind>true</blockWind>
     <fillPercent>0.9</fillPercent>
+    <!-- Good cover that a shot can still clear, as authored: the game's own switch for an impassable building shot over (NF4). -->
+    <disableImpassableShotOverConfigError>true</disableImpassableShotOverConfigError>
     <castEdgeShadows>true</castEdgeShadows>
     <tickerType>Rare</tickerType>
     <rotatable>false</rotatable>

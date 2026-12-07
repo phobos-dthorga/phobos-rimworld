@@ -4,6 +4,11 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+### Fixed
+
+- **The field bin no longer writes a config error at start** (NF4, the new-mods review of 7 Dec 2026): the game asks whether an
+  impassable building should be shot over; the bin stays good cover that a shot can clear, as before. Nothing in play changes.
+
 ### Changed
 
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
