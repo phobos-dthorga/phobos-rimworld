@@ -84,7 +84,9 @@ public sealed class RadarTracks : MapComponent
     public const int RewindTicks = GenDate.TicksPerDay;
 
     /// <summary>How long a trail is, and in how many pieces it fades (authored).</summary>
-    const int TrailTicks = GenDate.TicksPerHour * 3, TrailPieces = 8;
+    /// <summary>How long a lost contact is remembered (shared since UA2 with a vehicle's own picture).</summary>
+    public const int TrailTicks = GenDate.TicksPerHour * 3;
+    const int TrailPieces = 8;
 
     /// <summary>Unseen for longer than this, and a track has a gap; for longer than that, and it is another track (authored).</summary>
     const int GapTicks = 750, AnotherTicks = GenDate.TicksPerHour * 2;
@@ -263,11 +265,8 @@ public sealed class RadarTracks : MapComponent
     {
         if (!newest.TryGetValue(KeyOf(key), out RadarTrack? track) || track.line.Points.Count < 2) return null;
         TrackPoint a = track.line.Points[track.line.Points.Count - 2], b = track.line.Points[track.line.Points.Count - 1];
-        if (b.Tick <= a.Tick) return null;
         float radius = Find.WorldGrid.GetTileCenter(map.Tile).magnitude;
-        (float heading, float tiles) = RadarPlaces.From(RadarPlaces.Vector(a.At, radius), RadarPlaces.Vector(b.At, radius));
-        float hours = (b.Tick - a.Tick) / (float)GenDate.TicksPerHour;
-        return (tiles * RadioRulesDef.Current.radarMetresPerWorldTile / 1000f / hours, heading);
+        return RadarMotion.OverWorld(RadarPlaces.Vector(a.At, radius), a.Tick, RadarPlaces.Vector(b.At, radius), b.Tick);
     }
 
     /// <summary>The tick this home's radars first saw a contact, as one track (Radio 0.234.0, RMV13); null for one not followed.</summary>

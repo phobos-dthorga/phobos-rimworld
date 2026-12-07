@@ -86,6 +86,13 @@
   <PhobosJammer_HuntFixed>{FACTION} has fixed the place of our {JAMMER} by direction finding. For the next {DAYS} days, a raid they send here will come knowing where it is.</PhobosJammer_HuntFixed>
   <PhobosJammer_HuntRaid>They found our {JAMMER} by its signal, and are making for it first. ({FACTION})</PhobosJammer_HuntRaid>
   <PhobosJammer_HuntBearingNow>{FACTION} has a bearing on it</PhobosJammer_HuntBearingNow>
+  <!-- Our radars and stations found too (Radio 0.336.0; RD17), behind a setting that starts off. -->
+  <PhobosRadio_SettingEmittersCanBeFound>Enemies hunt our running radars and stations</PhobosRadio_SettingEmittersCanBeFound>
+  <PhobosRadio_SettingEmittersCanBeFoundDesc>Off by default. As with jammers, a hostile town in reach with the means to listen takes bearings on our radars and radio stations while they send. A radar is loud and found within a day or so; a station that only talks now and then takes days. You are warned at a bearing; at a fix, the next raid they send here makes for it first. A radar switched to short bursts sends {SHARE}% of the time, so it is found far more slowly, but it sees only during its bursts. It never brings a raid the storyteller did not send. Off: nobody hunts them.</PhobosRadio_SettingEmittersCanBeFoundDesc>
+  <PhobosEmitter_HuntBearing>{FACTION} has taken a bearing on our {THING}. If it keeps sending, they will soon know where it is; silence or short bursts let the trail go cold.</PhobosEmitter_HuntBearing>
+  <PhobosEmitter_HuntFixedLabel>Our {THING} is found</PhobosEmitter_HuntFixedLabel>
+  <PhobosEmitter_HuntFixed>{FACTION} has fixed the place of our {THING} by direction finding. For the next {DAYS} days, a raid they send here will come knowing where it is, and make for it first.</PhobosEmitter_HuntFixed>
+  <PhobosEmitter_HuntRaid>They found our {THING} by its signal, and are making for it first. ({FACTION})</PhobosEmitter_HuntRaid>
   <PhobosJammer_HuntKnown>{FACTION} knows where it is</PhobosJammer_HuntKnown>
   <PhobosJammer_Follows>{JAMMER} heard {FACTION} broadcasting on {BAND} and put its spot on them.</PhobosJammer_Follows>
   <PhobosJammer_RidesHops>{JAMMER} heard {FACTION} hopping across {BAND}, and follows each hop with its spot. A spot that stays put would drown only a small share of them.</PhobosJammer_RidesHops>

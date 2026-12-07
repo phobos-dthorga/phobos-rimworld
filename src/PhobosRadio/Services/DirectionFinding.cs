@@ -264,13 +264,55 @@ public static class DirectionFinding
         foreach (KeyValuePair<string, List<Line>> pair in lines)
         {
             if (!pair.Key.StartsWith(prefix, System.StringComparison.Ordinal)) continue;
+            bool mine = false;
             foreach (Line line in pair.Value)
             {
                 if (line.by != vehicle.thingIDNumber) continue;
+                mine = true;
                 double r = line.bearing * Mathf.Deg2Rad;
                 Vector3 to = line.from + new Vector3((float)System.Math.Sin(r), 0f, (float)System.Math.Cos(r)) * LineCells;
                 GenDraw.DrawLineBetween(line.from, to, SimpleColor.Orange);
             }
+            if (mine) DrawDiamond(pair.Value);
         }
+    }
+
+    static readonly Dictionary<int, Line> latest = new();
+
+    /// <summary>
+    /// RV14's diamond (Radio 0.336.0; docs/development/radio-visuals.md): where the newest bearing of each set or mast on one emitter cross, a diamond
+    /// round their mean crossing, as wide as <see cref="BearingRule.Spread"/> says the best pair may be off, and narrower the more pairs cross, by one
+    /// over the square root of their count [A: a simplification, as if each crossing's error were independent]. Drawn only while a taker is selected,
+    /// from the lines already kept: a few sums, no search. Presentation only.
+    /// </summary>
+    static void DrawDiamond(List<Line> keyLines)
+    {
+        latest.Clear();
+        foreach (Line line in keyLines)
+            if (!latest.TryGetValue(line.by, out Line was) || was.tick < line.tick) latest[line.by] = line;
+        if (latest.Count < 2) return;
+        double sumX = 0.0, sumZ = 0.0, best = double.MaxValue;
+        int pairs = 0;
+        var newest = new List<Line>(latest.Values);
+        for (int i = 0; i < newest.Count; i++)
+            for (int j = i + 1; j < newest.Count; j++)
+            {
+                Line a = newest[i], b = newest[j];
+                if (!BearingRule.Cross(a.from.x, a.from.z, a.bearing, b.from.x, b.from.z, b.bearing, MinCrossDegrees, out double x, out double z)) continue;
+                double range = System.Math.Max(System.Math.Sqrt((x - a.from.x) * (x - a.from.x) + (z - a.from.z) * (z - a.from.z)),
+                    System.Math.Sqrt((x - b.from.x) * (x - b.from.x) + (z - b.from.z) * (z - b.from.z)));
+                best = System.Math.Min(best, BearingRule.Spread(range, ErrorDegrees, BearingRule.CrossingAngle(a.bearing, b.bearing)));
+                sumX += x;
+                sumZ += z;
+                pairs++;
+            }
+        if (pairs == 0) return;
+        float half = Mathf.Max(1f, (float)(best / System.Math.Sqrt(pairs)));
+        var centre = new Vector3((float)(sumX / pairs), AltitudeLayer.MetaOverlays.AltitudeFor(), (float)(sumZ / pairs));
+        Vector3 n = centre + new Vector3(0f, 0f, half), e = centre + new Vector3(half, 0f, 0f), s = centre - new Vector3(0f, 0f, half), w = centre - new Vector3(half, 0f, 0f);
+        GenDraw.DrawLineBetween(n, e, SimpleColor.Yellow);
+        GenDraw.DrawLineBetween(e, s, SimpleColor.Yellow);
+        GenDraw.DrawLineBetween(s, w, SimpleColor.Yellow);
+        GenDraw.DrawLineBetween(w, n, SimpleColor.Yellow);
     }
 }

@@ -5,6 +5,10 @@
   <!-- The stations and the console. -->
   <PhobosRadar_Roofed>Under a roof: it sees nothing. A radar needs open sky over all of it.</PhobosRadar_Roofed>
   <PhobosRadar_Off>Not working: it needs power.</PhobosRadar_Off>
+  <PhobosRadar_BetweenBursts>Between bursts: it sends and sees for a few minutes every {HOURS} h.</PhobosRadar_BetweenBursts>
+  <PhobosRadar_InBursts>Sending in short bursts.</PhobosRadar_InBursts>
+  <PhobosRadar_BurstsLabel>Short bursts</PhobosRadar_BurstsLabel>
+  <PhobosRadar_BurstsDesc>Send only in short bursts, {SHARE}% of the time. Enemies listening for it take far longer to find it, but between bursts it sees nothing, so warnings come later.</PhobosRadar_BurstsDesc>
   <PhobosRadar_Inspect>{BAND} radar, antenna {HEIGHT} m up. Sees a fighter at height to {FIGHTER} km, a ten-pod drop to {DROP} km.</PhobosRadar_Inspect>
   <PhobosRadar_ScopeView>Scope</PhobosRadar_ScopeView>
   <PhobosRadar_InspectRain>Rain: {RAIN} mm an hour, which shortens its reach.</PhobosRadar_InspectRain>

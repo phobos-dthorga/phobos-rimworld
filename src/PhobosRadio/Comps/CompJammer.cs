@@ -72,20 +72,13 @@ public class CompJammer : ThingComp
     float beamBearing;
     bool overPrinting;
     ulong gapSteps;
-    // Radio 0.327.0 (slice 21): other factions finding it. The trail their direction finders have, in hours of sending at the reference watts; who
-    // follows it; whether the player was told of their bearing; and until when they know its place (a game tick; 0: they do not).
-    float huntTrail;
-    Faction? hunter;
-    bool huntTold;
-    int huntFixedUntil;
+    // Radio 0.327.0 (slice 21): other factions finding it; since Radio 0.334.0 (RD17) the same state radars and stations keep.
+    readonly EmitterHunt hunt = new();
     // Radio 0.328.0 (EW23): the hopping station's faction a follower rides, saved so a load keeps riding it.
     Faction? ridesHopsOf;
 
-    /// <summary>The trail other factions' direction finders have on it, and who follows it (slice 21; <see cref="JammerHunters"/>).</summary>
-    internal float HuntTrail { get => huntTrail; set => huntTrail = value; }
-    internal Faction? Hunter { get => hunter; set => hunter = value; }
-    internal bool HuntTold { get => huntTold; set => huntTold = value; }
-    internal int HuntFixedUntil { get => huntFixedUntil; set => huntFixedUntil = value; }
+    /// <summary>What other factions' direction finders have on it (slice 21; <see cref="JammerHunters"/>).</summary>
+    internal EmitterHunt Hunt => hunt;
     /// <summary>The faction whose hopping station this follower rides (EW23); null when it rides none.</summary>
     internal Faction? RidesHopsOf { get => ridesHopsOf; set => ridesHopsOf = value; }
 
@@ -206,10 +199,7 @@ public class CompJammer : ThingComp
         Scribe_Values.Look(ref following, "PhobosJammerFollowing");
         Scribe_Values.Look(ref beamBearing, "PhobosJammerBeamBearing");
         Scribe_Values.Look(ref overPrinting, "PhobosJammerOverPrinting");
-        Scribe_Values.Look(ref huntTrail, "PhobosJammerHuntTrail");
-        Scribe_References.Look(ref hunter, "PhobosJammerHunter");
-        Scribe_Values.Look(ref huntTold, "PhobosJammerHuntTold");
-        Scribe_Values.Look(ref huntFixedUntil, "PhobosJammerHuntFixedUntil");
+        hunt.Expose("PhobosJammerHuntTrail", "PhobosJammerHunter", "PhobosJammerHuntTold", "PhobosJammerHuntFixedUntil");
         Scribe_References.Look(ref ridesHopsOf, "PhobosJammerRidesHopsOf");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {

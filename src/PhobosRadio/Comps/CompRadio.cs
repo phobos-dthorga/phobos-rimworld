@@ -138,10 +138,17 @@ public class CompRadio : ThingComp
     public bool orderSendHelp = true;
     public bool orderPassSightings = true;
 
+    // Radio 0.334.0 (RD17): what other factions' direction finders have on a station of ours.
+    private readonly EmitterHunt hunt = new();
+
+    /// <summary>What other factions' direction finders have on this station (RD17; <see cref="JammerHunters"/>).</summary>
+    internal EmitterHunt Hunt => hunt;
+
     public override void PostExposeData()
     {
         base.PostExposeData();
         if (!Props.isStation) return;
+        hunt.Expose("PhobosRadioHuntTrail", "PhobosRadioHunter", "PhobosRadioHuntTold", "PhobosRadioHuntFixedUntil");
         Scribe_Values.Look(ref orderAnswerNeighbours, "PhobosRadio_OrderAnswerNeighbours", true);
         Scribe_Values.Look(ref orderAskTrader, "PhobosRadio_OrderAskTrader");
         Scribe_Values.Look(ref orderTraderSilver, "PhobosRadio_OrderTraderSilver", RadioStandingOrders.DefaultTraderSilver);
@@ -373,6 +380,8 @@ public class CompRadio : ThingComp
         if (Tuned)
             sb.AppendLine("PhobosRadioTinker_Inspect".Translate((tunedBy ?? "?").Named("NAME"), RadioRulesDef.Current.tuneGainDb.ToString("0.#").Named("DB"),
                 (tunedUntil - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve());
+        // Radio 0.334.0 (RD17): who has a bearing or a fix on it.
+        if (JammerHunters.InspectLine(hunt, jammer: false) is { } hunted) sb.AppendLine(hunted);
         var powerComp = parent.TryGetComp<CompPowerTrader>();
         // Radio 0.300.0 (PU1, PU3): tripped by a nuclear pulse, or unplugged: what it waits for, in place of power.
         if (Services.RadioPulse.InspectLine(parent) is { } offAir)

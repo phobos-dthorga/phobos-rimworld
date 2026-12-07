@@ -247,7 +247,11 @@ Your own things, places you have a map on and quest sites always show.
   message warns you; about 18 in, they know where it is, and the next raid they send makes for the jammer first. **Switch it off to let
   the trail cool.** The inspect pane says who has a bearing on it.
 
-Settings: **Allies resent our jamming**, on; **Other factions find our jammers**, on.
+- **Your radars and stations can be found too, if you turn it on.** With **Enemies hunt our running radars and stations** on, the same
+  happens to them: a radar is found within a day or so, a station that only talks now and then takes days. **Short bursts** on a radar make
+  it ten times slower to find, but it sees only during its bursts, so warnings come later.
+
+Settings: **Allies resent our jamming**, on; **Other factions find our jammers**, on; **Enemies hunt our running radars and stations**, off.
 
 - **What fails, in order**: a remote vehicle's picture (its guns fall silent), speech, then its control link. **Morse lasts longest.** A turret joined **by coax** is untouched.
 - **What still gets through**: a radio close to its station, or nearer it than the jammer is, and a strong one.

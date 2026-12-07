@@ -440,6 +440,16 @@
       "a letter says it gives up and flies home": [{"key": "aircraft.control-link", "variant": "GoingHome"}],
       "the link back sends it on": [{"key": "aircraft.control-link", "variant": "Linked"}]
     }},
+    "2120": [{"key": "radio.radar-bursts"}],
+    "2122": {"parts": {
+      "speed and heading": ["radio.carried-radar-track"],
+      "lost kept": ["radio.carried-radar-lost"]
+    }},
+    "2119": {"parts": {
+      "a message says they have a bearing": [{"key": "radio.emitter-hunted", "variant": "bearing"}],
+      "a letter says they found it": [{"key": "radio.emitter-hunted", "variant": "fixed"}],
+      "their next raid makes for the radar first": [{"key": "radio.emitter-hunted", "variant": "goes-for"}, {"key": "radio.emitter-hunted", "variant": "raid"}]
+    }},
     "2105": {"parts": {
       "the array joins the sets": [{"key": "radio.direction-mast"}],
       "the mast draws orange lines": [{"key": "radio.direction-bearing", "variant": "Map", "detail": "*"}]

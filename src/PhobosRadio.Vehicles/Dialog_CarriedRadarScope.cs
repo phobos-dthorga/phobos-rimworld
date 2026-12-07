@@ -66,23 +66,37 @@ public class Dialog_CarriedRadarScope : KitPanel
         RadarContact? clicked = RadarPlanDisplay.Draw(scope, picture.Contacts, maxKm, why != null, null, picture.HeadingDegrees, radar.sectorDegrees);
 
         Rect side = new(scope.xMax + 12f, header.yMax, inRect.xMax - scope.xMax - 12f, size);
-        if (picture.Contacts.Count == 0)
+        if (picture.Contacts.Count == 0 && picture.Lost.Count == 0)
         {
             using (new TextBlock(KitColours.Quiet)) Widgets.Label(side, why != null ? "PhobosCarriedRadar_NothingStandby".Translate() : "PhobosCarriedRadar_Nothing".Translate());
         }
         else
         {
-            Rect view = new(0f, 0f, side.width - 16f, picture.Contacts.Count * RowHeight);
+            Rect view = new(0f, 0f, side.width - 16f, (picture.Contacts.Count + picture.Lost.Count) * RowHeight);
             Widgets.BeginScrollView(side, ref listScroll, view);
             float y = 0f;
             foreach (RadarContact contact in picture.Contacts.OrderBy(static c => c.RangeMetres))
             {
                 Rect row = new(0f, y, view.width, RowHeight);
                 GUI.color = RadarSymbols.ColourOf(contact.Identity);
-                Widgets.Label(row, contact.Title + ", " + RadioUnits.Distance(contact.RangeMetres) + ", " + RadioUnits.Distance(contact.HeightMetres));
+                string line = contact.Title + ", " + RadioUnits.Distance(contact.RangeMetres) + ", " + RadioUnits.Distance(contact.HeightMetres);
+                if (contact.Motion is { } motion)
+                    line += ", " + "PhobosCarriedRadar_Moving".Translate(motion.Kmh.ToString("0").Named("SPEED"), RadarWarning.CompassOf(motion.Heading).Named("HEADING")).Resolve();
+                Widgets.Label(row, line);
                 GUI.color = Color.white;
                 Widgets.DrawHighlightIfMouseover(row);
                 TooltipHandler.TipRegion(row, "PhobosRadarMark_ScopeClickTip".Translate());
+                if (Widgets.ButtonInvisible(row)) clicked = contact;
+                y += RowHeight;
+            }
+            foreach (RadarContact contact in picture.Lost.OrderBy(static c => c.AgeTicks))
+            {
+                Rect row = new(0f, y, view.width, RowHeight);
+                using (new TextBlock(KitColours.Quiet))
+                    Widgets.Label(row, "PhobosCarriedRadar_Lost".Translate(contact.Title.Named("NAME"), RadioUnits.Distance(contact.RangeMetres).Named("RANGE"),
+                        contact.AgeTicks.ToStringTicksToPeriod().Named("AGO")));
+                Widgets.DrawHighlightIfMouseover(row);
+                TooltipHandler.TipRegion(row, "PhobosCarriedRadar_LostTip".Translate());
                 if (Widgets.ButtonInvisible(row)) clicked = contact;
                 y += RowHeight;
             }

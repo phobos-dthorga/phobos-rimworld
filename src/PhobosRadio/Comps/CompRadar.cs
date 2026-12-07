@@ -71,6 +71,10 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
     private Material? antennaMat;
     private float rainMmPerHour;
     private double burnThroughMetres = double.PositiveInfinity;
+    // Radio 0.334.0 (RD17): sending in short bursts, and what other factions' direction finders have on it.
+    private bool bursts;
+    private readonly EmitterHunt hunt = new();
+    private static readonly CachedTexture BurstsIcon = new("Phobos/Radio/UI/SignalMarginal");
 
     public CompProperties_Radar Props => (CompProperties_Radar)props;
 
@@ -79,8 +83,52 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
 
     public bool Powered => (power == null || power.PowerOn) && (flick == null || flick.SwitchIsOn) && !Services.RadioPulse.Tripped(parent);
 
-    /// <summary>It has power and open sky.</summary>
-    public bool Working => parent.Spawned && Powered && !roofed && !parent.IsBrokenDown();
+    /// <summary>It has power and open sky, and, in short bursts, this is one of them (Radio 0.334.0, RD17): between bursts it sees nothing.</summary>
+    public bool Working => parent.Spawned && Powered && !roofed && !parent.IsBrokenDown() && (!bursts || InBurst);
+
+    /// <summary>It sends at all: powered and standing, in bursts or not, roofed or not (a roof blinds it; it does not silence it). For being found.</summary>
+    public bool Radiating => parent.Spawned && Powered && !parent.IsBrokenDown();
+
+    /// <summary>Sending in short bursts (Radio 0.334.0, RD17): a burst each game hour [A], so it is found far more slowly and sees only in its bursts.</summary>
+    public bool Bursts => bursts;
+
+    /// <summary>What other factions' direction finders have on it (RD17; <see cref="JammerHunters"/>).</summary>
+    internal EmitterHunt Hunt => hunt;
+
+    /// <summary>Whether now is one of its bursts: the first part of each period, by the rules (<see cref="RadioRulesDef.radarBurstOnTicks"/>).</summary>
+    private static bool InBurst
+    {
+        get
+        {
+            var rules = RadioRulesDef.Current;
+            return Find.TickManager.TicksGame % Math.Max(1, rules.radarBurstEveryTicks) < rules.radarBurstOnTicks;
+        }
+    }
+
+    /// <summary>The share of the time a radar in bursts sends, from the rules: what being found by it is multiplied by.</summary>
+    public static float BurstShare
+    {
+        get
+        {
+            var rules = RadioRulesDef.Current;
+            return Mathf.Clamp01(rules.radarBurstOnTicks / (float)Math.Max(1, rules.radarBurstEveryTicks));
+        }
+    }
+
+    /// <summary>Switches short bursts on or off (RD17); the radar picture looks again.</summary>
+    public void SetBursts(bool on)
+    {
+        bursts = on;
+        if (parent.Spawned) MapComponent_PhobosRadar.For(parent.Map).MarkDirty();
+        if (on && Seen.Wants("radio.radar-bursts", parent)) Seen.Note("radio.radar-bursts", parent, "short bursts", parent.def.defName);
+    }
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Values.Look(ref bursts, "PhobosRadarBursts");
+        hunt.Expose("PhobosRadarHuntTrail", "PhobosRadarHunter", "PhobosRadarHuntTold", "PhobosRadarHuntFixedUntil");
+    }
 
     public bool HasPlotExtractor => RadioUpgrades.Figure(parent, PlotExtractorFigure, 0f) >= 1f;
 
@@ -254,7 +302,9 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
     {
         if (!parent.Spawned) return string.Empty;
         if (roofed) return "PhobosRadar_Roofed".Translate();
-        if (!Working) return "PhobosRadar_Off".Translate();
+        if (bursts && Radiating && !Working)
+            return Hunted("PhobosRadar_BetweenBursts".Translate((RadioRulesDef.Current.radarBurstEveryTicks / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS")).Resolve());
+        if (!Working) return Hunted("PhobosRadar_Off".Translate());
         var rules = RadioRulesDef.Current;
         double fighter = SeesMetres(5.0, 3000.0) / 1000.0;
         double drop = SeesMetres(10 * rules.radarDropPodSquareMetres, rules.radarDropCarrierMetres) / 1000.0;
@@ -263,8 +313,12 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
         if (rainMmPerHour > 0f) text += "\n" + "PhobosRadar_InspectRain".Translate(rainMmPerHour.ToString("0").Named("RAIN"));
         if (!double.IsPositiveInfinity(burnThroughMetres))
             text += "\n" + "PhobosRadar_InspectJammed".Translate(AirDefence.Distance(burnThroughMetres).Named("RANGE"));
-        return text;
+        if (bursts) text += "\n" + "PhobosRadar_InBursts".Translate();
+        return Hunted(text);
     }
+
+    /// <summary>Adds who has a bearing or a fix on it, when anybody has (RD17).</summary>
+    private string Hunted(string text) => JammerHunters.InspectLine(hunt, jammer: false) is { } line ? text + "\n" + line : text;
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
@@ -276,6 +330,15 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
             defaultDesc = "PhobosRadar_ScopeViewDesc".Translate(),
             icon = RadarSymbols.ScopeIcon,
             action = () => Dialog_RadarScope.Open(parent.Map),
+        };
+        // Radio 0.334.0 (RD17): short bursts, so it is found far more slowly; it sees only in its bursts.
+        yield return new Command_Toggle
+        {
+            defaultLabel = "PhobosRadar_BurstsLabel".Translate(),
+            defaultDesc = "PhobosRadar_BurstsDesc".Translate((BurstShare * 100f).ToString("0").Named("SHARE")),
+            icon = BurstsIcon.Texture,
+            isActive = () => bursts,
+            toggleAction = () => SetBursts(!bursts),
         };
     }
 }

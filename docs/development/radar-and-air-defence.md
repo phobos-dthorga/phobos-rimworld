@@ -241,6 +241,13 @@ station 8 tiles, 6,000 W; a man-portable SAM, 2 charges, 40 cells.
 
 ## Part 5: countermeasures beyond missiles
 
+**RD20 to RD23 wait on NPC radios** (the owner, 8 Dec 2026: "I only want you to document #4 in the sense that we are going to be giving NPCs/Raiders
+radios themselves (handhelds, manpacks, etc.), perhaps in relation to our living towns system [...] before we do anything about #4, it's only
+prudent [...] that we flesh this out more before thinking about jamming more in this sense"). Jamming a raid's drop, a siege's spotting, its calls
+for help or its beacons and drones all depend on how raiders talk, which [NPC radios](npc-radios.md) designs (NR rows, from the raiders' own
+hand-helds, manpacks and vehicle sets drawn from their home town's kit). **Build none of RD20 to RD23 until that record has settled how raiders'
+radios work**, then read each row again against it.
+
 **The owner's question, and the answer this record takes.** The owner asked whether jamming should also disable turrets and mechanoids.
 The adopted design is **degrade and cut off, not switch off**, because jamming hides and confuses but does not break machines (NAWCWD
 TP 8347, sections 4-2 and 4-8 [S]); because EMP already owns "switch off" in the game, with its own counters; and because an
@@ -601,6 +608,28 @@ the world map is open. **Not yet measured in play.**
 
 **Said plainly.** Turning the first setting on hides what an existing colony has not yet found. An object another mod draws by its own
 means would still show. Each kind of object having its own radar size is left for later.
+
+## RD17 as built (Radio 0.336, 8 Dec 2026)
+
+On the owner's word of 8 Dec 2026 [O] ("let's get started on #1"). Every figure is authored [A], for the owner to revise.
+
+- **One hunt for every emitter of ours**: slice 21's jammer hunt (`JammerHunters`, `JammerHuntRule`) now walks our radars
+  (`MapComponent_PhobosRadar.Radars`) and our stations (`RadioNet.Stations`) on home maps as well. Each keeps its trail in an `EmitterHunt`
+  saved on its comp (`PhobosRadarHunt*`, `PhobosRadioHunt*`; a jammer keeps its old keys). A raid sent by the faction that fixed one makes for
+  it first, with the same lord (`LordJob_PhobosForJammer`), so VehicleRaid's vehicles stay with it. The storyteller's raid is never changed.
+- **Loudness** [A]: a radar's peak watts times its duty, 0.2% (a 100 kW air search averages 200 W: found in about a day); a station's
+  transmitter watts times the share of the hour it talks, 15% (a 100 W station adds about a fifth of an hour an hour, so days). Radars and stations
+  have a floor of a tenth, against a jammer's half. A radar sends while powered and standing, roofed or not: a roof blinds it, it does not silence it.
+  Reach: the allies' reach, near for VHF, UHF and the radars' microwave bands, HF further.
+- **Short bursts** (`CompRadar.Bursts`, a switch on each radar): it sends for the first 250 ticks of every 2,500, and only then is it `Working`, so its
+  picture and warnings come only in bursts and its antenna stands still between them. Found at a tenth of the rate. Real basis: weapon-locating radars
+  radiate no more than two minutes where an enemy listens (ATP 3-09.12 [S]). Off is the radar's own power switch, as before.
+- **Setting**: **Enemies hunt our running radars and stations**, off, as the risk table leans (a building lost at once). Jammers keep their own,
+  on. Seen notes: `radio.emitter-hunted` (bearing, fixed, raid, goes-for), `radio.radar-bursts`.
+- **Cost**, stated before building: once a game hour, while either setting is on, one walk of the jammers and of each home map's radars and stations
+  (a few); for each one sending, one walk of the world's towns; again once when a raid's letter is written. Nothing per tick; `Working` adds one
+  modulo while in bursts.
+- **Not built**: anti-radiation missiles (RD18), which would strike what is found; enemy radars hunted by ours is EW12's direction finding.
 
 ## Questions for the owner
 

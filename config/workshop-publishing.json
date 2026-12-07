@@ -54,7 +54,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.533.0",
+      "uploadedVersion": "0.545.0",
       "uploadedVisibility": "private"
     },
     "PhobosMedical": {
@@ -81,7 +81,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.323.0",
+      "uploadedVersion": "0.333.0",
       "uploadedVisibility": "private"
     },
     "PhobosVehicles": {
@@ -90,7 +90,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.143.0",
+      "uploadedVersion": "0.146.0",
       "uploadedVisibility": "private"
     },
     "PhobosWaterTap": {

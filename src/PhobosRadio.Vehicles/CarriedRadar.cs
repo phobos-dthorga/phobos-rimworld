@@ -35,6 +35,19 @@ public sealed class CarriedRadarPicture
     internal int lookedTick = -999999;
     internal Vector3? lastAt;
     internal readonly Dictionary<object, int> firstSeen = new();
+    /// <summary>What it saw and sees no more (UA2): each where it was last seen, <see cref="RadarContact.AgeTicks"/> since then, for as long as
+    /// the colony's tracks remember a lost contact (<see cref="RadarTracks.TrailTicks"/>). Derived, never saved.</summary>
+    public readonly List<RadarContact> Lost = new();
+    internal readonly Dictionary<object, CarriedPlot> plots = new();
+}
+
+/// <summary>A contact's last two plots on a vehicle's own picture (UA2): on the globe, or in cells over the map it stands over.</summary>
+internal sealed class CarriedPlot
+{
+    public Vector3 At, Before;
+    public int Tick, BeforeTick = -1;
+    public bool Cells;
+    public RadarContact Last = null!;
 }
 
 /// <summary>
@@ -78,6 +91,7 @@ public static class CarriedRadarPictures
         if (now - picture.lookedTick < rules.radarLookTicks && now >= picture.lookedTick) return picture;
         picture.lookedTick = now;
         Work(vehicle, radar, picture, now, rules);
+        Follow(picture, picture.Place, now);
         return picture;
     }
 
@@ -128,6 +142,7 @@ public static class CarriedRadarPictures
         if (radar.seesVessels) Vessels(vehicle, radar, picture, place, here, peak, floor, rain, now, rules);
         if (place.OnMap) OverMap(vehicle, radar, picture, place, peak, floor, rain, now, rules);
         if (picture.firstSeen.Count > 256) picture.firstSeen.Clear();
+
         if (picture.Contacts.Count > 0 && Seen.Wants("radio.carried-radar-contact", vehicle, radar.kind.ToString()))
             Seen.Note("radio.carried-radar-contact", vehicle, picture.Contacts.Count + " in sight, " + place.heightMetres.ToString("0") + " m up", radar.kind.ToString());
     }
@@ -257,6 +272,52 @@ public static class CarriedRadarPictures
             if (Seen.Wants("radio.carried-radar-over-map", vehicle))
                 Seen.Note("radio.carried-radar-over-map", vehicle, target.Thing.LabelShortCap + ", " + metres.ToString("0") + " m");
         }
+    }
+
+    /// <summary>
+    /// Speed, heading and memory for its contacts (UA2 in docs/development/autonomous-aircraft.md): each live contact's plot is kept with the one
+    /// before, and its motion read by the colony's own rule (<see cref="RadarMotion"/>); a contact no longer seen stays in <see cref="CarriedRadarPicture.Lost"/>
+    /// where it was last seen, for as long as the colony's tracks keep one. It does not coast on along its heading: where it went is unknown [A].
+    /// <para>Cost: at the radar's look throttle, while its scope is open or a reader asks; a dictionary lookup and one distance a contact.</para>
+    /// </summary>
+    static void Follow(CarriedRadarPicture picture, DevicePlace place, int now)
+    {
+        float metresPerCell = RadioMod.Settings.metresPerCell;
+        foreach (RadarContact contact in picture.Contacts)
+        {
+            bool cells = place.OnMap && contact.Key is Thing { Spawned: true } thing && thing.Map == place.map;
+            Vector3 at = cells ? ((Thing)contact.Key).DrawPos : contact.At ?? Find.WorldGrid.GetTileCenter(contact.Tile);
+            if (!picture.plots.TryGetValue(contact.Key, out CarriedPlot? plot)) picture.plots[contact.Key] = plot = new CarriedPlot { At = at, Tick = now, Cells = cells };
+            else if (plot.Tick != now)
+            {
+                if (plot.Cells != cells || now - plot.Tick > RadarTracks.TrailTicks) plot.BeforeTick = -1;
+                else { plot.Before = plot.At; plot.BeforeTick = plot.Tick; }
+                plot.At = at; plot.Tick = now; plot.Cells = cells;
+            }
+            plot.Last = contact;
+            if (plot.BeforeTick >= 0)
+                contact.Motion = cells ? RadarMotion.OverMap(plot.Before, plot.BeforeTick, plot.At, plot.Tick, metresPerCell)
+                    : RadarMotion.OverWorld(plot.Before, plot.BeforeTick, plot.At, plot.Tick);
+        }
+        picture.Lost.Clear();
+        List<object>? gone = null;
+        foreach (KeyValuePair<object, CarriedPlot> pair in picture.plots)
+        {
+            int since = now - pair.Value.Tick;
+            if (since <= 0) continue;
+            if (since > RadarTracks.TrailTicks || pair.Key is Thing { Destroyed: true } || pair.Key is WorldObject { Destroyed: true }) { (gone ??= new()).Add(pair.Key); continue; }
+            RadarContact last = pair.Value.Last;
+            picture.Lost.Add(new RadarContact
+            {
+                Key = last.Key, Kind = last.Kind, Identity = last.Identity, Label = last.Label, Faction = last.Faction, BearingDegrees = last.BearingDegrees,
+                RangeMetres = last.RangeMetres, HeightMetres = last.HeightMetres, Tile = last.Tile, At = last.At, Ordinary = last.Ordinary, AgeTicks = since,
+            });
+        }
+        if (gone != null) foreach (object key in gone) picture.plots.Remove(key);
+        if (picture.Contacts.Find(static c => c.Motion != null) is { Motion: { } moving } && Seen.Wants("radio.carried-radar-track"))
+            Seen.Note("radio.carried-radar-track", null, moving.Kmh.ToString("0") + " km/h");
+        if (picture.Lost.Count > 0 && Seen.Wants("radio.carried-radar-lost"))
+            Seen.Note("radio.carried-radar-lost", null, picture.Lost.Count + " lost");
     }
 
     /// <summary>How far it sees a target of this size at this height, in metres: the sum, clutter, rain, the horizon and its own limit.</summary>

@@ -353,8 +353,8 @@ the jammer design: **our jammer can be found** ("Risk and settings" above). Ever
 - **Setting**: **Other factions find our jammers**, on (moderate, and seen coming, as the record leaned).
 - **Cost**, stated before building: once a game hour, while the setting is on, one walk of the jammers; for each of ours sending at home,
   one walk of the world's towns. Nothing per tick or frame.
-- **Not built**: our stations and radars being found (EW15, RD17 in
-  [radar and air defence](radar-and-air-defence.md), still records only).
+- **Our stations and radars found too**: built in Radio 0.336.0 (EW15, RD17; [as built](radar-and-air-defence.md#rd17-as-built-radio-0336-8-dec-2026)),
+  the same hunt with its own setting, off.
 
 ## Slice 23 as built: frequency hopping (8 Dec 2026)
 

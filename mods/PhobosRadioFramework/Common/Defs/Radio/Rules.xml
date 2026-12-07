@@ -72,6 +72,15 @@
     <jammerFoundFixHours>18</jammerFoundFixHours>
     <jammerFoundKnownDays>5</jammerFoundKnownDays>
     <jammerFoundLeastTech>Industrial</jammerFoundLeastTech>
+    <!-- Our radars and stations found too (Radio 0.336.0; RD17 in docs/development/radar-and-air-defence.md), all authored [A]: a tenth of an hour at
+         the least, against a jammer's half; a radar sends about 0.2% of the time (short pulses: a 100 kW air search averages 200 W); a station talks
+         about 15% of an hour; short bursts send for 250 ticks of every 2,500 (about 6 game minutes an hour). Real basis: weapon-locating radars are
+         told to radiate no more than two minutes where an enemy listens (ATP 3-09.12). -->
+    <emitterFoundLeast>0.1</emitterFoundLeast>
+    <radarFoundDuty>0.002</radarFoundDuty>
+    <stationFoundTalkShare>0.15</stationFoundTalkShare>
+    <radarBurstOnTicks>250</radarBurstOnTicks>
+    <radarBurstEveryTicks>2500</radarBurstEveryTicks>
     <!-- Places in a band and the spot jammer (slice 18 of the 6 Dec 2026 round; docs/development/radio-jammers.md, JAM3, JAM8, JAM9), all
          authored [A]: 16 places across a band; a spot's spill 40 dB below its density (a real exciter's skirts); a spot one channel wide
          (0), then 25 kHz, 100 kHz, 250 kHz, 1 MHz, 2 MHz and 4 MHz, never wider than its band; a pirate or propaganda station within 6 tiles

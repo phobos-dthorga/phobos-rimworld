@@ -120,6 +120,8 @@ public sealed class RadarContact
     public bool Ordinary;
     /// <summary>Where it is exactly, on the globe; null for a contact with no more than its tile, or only a bearing and a range.</summary>
     public Vector3? At;
+    /// <summary>How fast and which way it goes, from its last two plots (UA2, a vehicle's own picture), or null where not followed.</summary>
+    public (float Kmh, float Heading)? Motion;
 
     /// <summary>What it is called, with how many for a raid.</summary>
     public string Title => Count != null ? Label + " (" + Count + ")" : Label;

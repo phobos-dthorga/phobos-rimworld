@@ -146,6 +146,8 @@ research or design with nothing built; **living** means kept current by every ch
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
 - [VehicleRaid Framework tie-in](vehicleraid-tie-in.md) (8 Dec 2026): VehicleRaid with our radar, towns and radios (NM15). VR1-VR15 built but VR8.
 - [Raiders' and other people's radios](npc-radios.md) (8 Dec 2026): raids' nets from their towns, and our jamming. NR1-NR3, NR5 built.
+- [NPC radio uses and evidence](npc-radio-uses-and-evidence.md) (8 Dec 2026): roles, cross-mod uses and visible consequences. Record only.
+- [Claude: NPC radio handoff](npc-radio-claude-handoff.md) (8 Dec 2026): scope, proposed slices and implementation boundaries. Record only.
 
 ### Research and figures
 

@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.337.0] - 2026-12-08 - Draft
+
+### Added
+
+- **A vehicle's own radar follows what it sees** (UA2 in docs/development/autonomous-aircraft.md): its scope gives each contact's speed and
+  heading from its last two looks, worked out by the same rule as the colony's radar tracks, and keeps a contact it has lost, faded, where it
+  was last seen, for as long as the colony's tracks do (three hours). It does not guess where a lost contact went.
+
+## [0.336.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Enemies can find our running radars and radio stations** (RD17 in docs/development/radar-and-air-defence.md; EW15): as jammers are
+  found, behind its own setting, **Enemies hunt our running radars and stations**, off. A radar is loud and found within a day or so; a
+  station that only talks now and then takes days. You are warned at a bearing; at a fix, the next raid that faction sends makes for it
+  first. It never brings a raid the storyteller did not send.
+- **Short bursts for a radar**: a switch on each radar. It sends a tenth of the time, so it is found far more slowly, but sees only during
+  its bursts, so warnings come later.
+
 ## [0.335.0] - 2026-12-08 - Draft
 
 ### Added

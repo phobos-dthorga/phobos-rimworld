@@ -730,6 +730,16 @@ public class RadioRulesDef : Def
     public float jammerFoundKnownDays = 5f;
     public RimWorld.TechLevel jammerFoundLeastTech = RimWorld.TechLevel.Industrial;
     /// <summary>
+    /// Our radars and stations found too (Radio 0.336.0; RD17), all authored [A]: the least a radar or station adds to the trail in an hour it sends
+    /// (lower than a jammer's, so a quiet station is found slowly); a radar's duty, the share of its peak watts it sends on average; the share of an
+    /// hour a station talks; and a radar's short bursts, on for the first ticks of each period.
+    /// </summary>
+    public float emitterFoundLeast = 0.1f;
+    public float radarFoundDuty = 0.002f;
+    public float stationFoundTalkShare = 0.15f;
+    public int radarBurstOnTicks = 250;
+    public int radarBurstEveryTicks = 2500;
+    /// <summary>
     /// Places in a band and the spot jammer (slice 18 of the 6 Dec 2026 round; JAM3, JAM8 and JAM9 in docs/development/radio-jammers.md), all
     /// authored [A]: how many places a net may sit at across a band; how far below a slice's density its spill outside it lies, in dB; the
     /// widths a spot may take, in Hz (0: one channel of its band), never wider than the band; how near a pirate or propaganda station's town

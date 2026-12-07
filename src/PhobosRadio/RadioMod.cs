@@ -213,6 +213,12 @@ public class RadioSettings : ModSettings
     /// </summary>
     public bool jammersCanBeFound = true;
     /// <summary>
+    /// Whether other factions find our running radars and radio stations too (Radio 0.336.0; RD17 in docs/development/radar-and-air-defence.md, EW15 in
+    /// electronic-warfare.md): as jammers are found, and a raid the storyteller sends by the faction that fixed one makes for it first. A building lost
+    /// to a raid that came for it is a high risk, so off by default, as both records say.
+    /// </summary>
+    public bool emittersCanBeFound;
+    /// <summary>
     /// How far the radio guesses which machines make noise (Radio 0.115.0; docs/development/radio-machine-noise.md, row MN8; the owner's
     /// card of 30 Nov 2026: everything, strays included). A machine tagged for the radio always counts.
     /// </summary>
@@ -397,6 +403,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
         Scribe_Values.Look(ref alliesResentJamming, "alliesResentJamming", true);
         Scribe_Values.Look(ref jammersCanBeFound, "jammersCanBeFound", true);
+        Scribe_Values.Look(ref emittersCanBeFound, "emittersCanBeFound");
         Scribe_Values.Look(ref machineNoiseDepth, "machineNoiseDepth", Physics.NoiseGuessDepth.Everything);
         Scribe_Values.Look(ref gentlerMachineNoiseOnHf, "gentlerMachineNoiseOnHf", false);
         Scribe_Values.Look(ref ownCallsign, "ownCallsign", "");
@@ -530,6 +537,8 @@ public class RadioMod : SettingsBookMod
             x => Settings.alliesResentJamming = x, defaults.alliesResentJamming);
         Tick("radio.jammersCanBeFound", "PhobosRadio_SettingJammersCanBeFound", () => Settings.jammersCanBeFound,
             x => Settings.jammersCanBeFound = x, defaults.jammersCanBeFound);
+        Tick("radio.emittersCanBeFound", "PhobosRadio_SettingEmittersCanBeFound", () => Settings.emittersCanBeFound,
+            x => Settings.emittersCanBeFound = x, defaults.emittersCanBeFound);
         Tick("radio.consoleNeedsReach", "PhobosRadio_SettingConsoleNeedsReach", () => Settings.consoleNeedsReach, x => Settings.consoleNeedsReach = x,
             defaults.consoleNeedsReach);
         Tick("radio.relayMastLosses", "PhobosRadio_SettingRelayMastLosses", () => Settings.relayMastLosses, x => Settings.relayMastLosses = x,
@@ -684,6 +693,9 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingJammersCanBeFound".Translate(), ref s.jammersCanBeFound, Defaults.jammersCanBeFound,
             "PhobosRadio_SettingJammersCanBeFoundDesc".Translate(RadioRulesDef.Current.jammerFoundBearingHours.Named("BEARING"),
                 RadioRulesDef.Current.jammerFoundFixHours.Named("FIX")));
+        // Radio 0.336.0 (RD17): our radars and stations found too, off until turned on.
+        list.Check("PhobosRadio_SettingEmittersCanBeFound".Translate(), ref s.emittersCanBeFound, Defaults.emittersCanBeFound,
+            "PhobosRadio_SettingEmittersCanBeFoundDesc".Translate((CompRadar.BurstShare * 100f).ToString("0").Named("SHARE")));
         list.Section("PhobosRadio_SectionDesk".Translate());
         list.Check("PhobosRadio_SettingDeskWaterfall".Translate(), ref s.deskWaterfall, Defaults.deskWaterfall,
             "PhobosRadio_SettingDeskWaterfallDesc".Translate());

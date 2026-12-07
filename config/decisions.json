@@ -1,4 +1,46 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "npc-radio-first-use",
+      "question": "Which NPC radio use should be the first implementation slice?",
+      "context": "The 8 Dec discussion is recorded as proposals, not an instruction to implement all of them.",
+      "options": [
+        {"id": "trader", "label": "Trader arrival/help call", "detail": "One civilian call with a visible request-to-outcome chain, using existing radio surfaces."},
+        {"id": "squad", "label": "Squad reports and fallback", "detail": "A real sighting changes connected groups' orders; disconnected groups retain older orders."},
+        {"id": "medical", "label": "Casualty request and handover", "detail": "Reported condition, accepted response and collection through Medical's existing services."},
+        {"id": "record", "label": "Keep as design for now", "detail": "No implementation slice opens."}
+      ],
+      "lean": "trader",
+      "why": "Exercises actual delivery, acceptance, evidence filtering and visible completion with a small civilian consumer before combat AI.",
+      "from": "docs/development/npc-radio-uses-and-evidence.md",
+      "asked": "2026-12-08"
+    },
+    {
+      "id": "npc-radio-visible-evidence",
+      "question": "Should NPC radio effects reveal only facts the colony has learned?",
+      "context": "The owner asked how subtle effects become measurable; the proposed log distinguishes delivery, acknowledgement, action and result.",
+      "options": [
+        {"id": "known", "label": "Known facts in every player mode", "detail": "Observation, interception and reports grant evidence; a developer view alone can expose full internal causality."},
+        {"id": "all", "label": "Explicit full-information option", "detail": "An optional player diagnostic view reveals internal enemy outcomes and must be clearly identified as full information."}
+      ],
+      "lean": "known",
+      "why": "Makes outcomes explainable without giving hidden enemy positions, recipient counts or failed orders away through Engineer mode.",
+      "from": "docs/development/npc-radio-uses-and-evidence.md",
+      "asked": "2026-12-08"
+    },
+    {
+      "id": "npc-radio-risk-defaults",
+      "question": "Accept the proposed NPC radio risk grades and defaults for future slices?",
+      "context": "No settings are added now. The design proposes separate high-risk off switches for stronger enemy targeting, deception and automatic hazardous dispatch.",
+      "options": [
+        {"id": "accept", "label": "Accept proposed grades", "detail": "Harmless civilian communication starts on; each high-risk addition starts off; existing jammer/hunting settings stay authoritative."},
+        {"id": "per-slice", "label": "Judge each selected slice", "detail": "Keep these grades advisory and settle the exact risk and setting before building that behaviour."}
+      ],
+      "lean": "per-slice",
+      "why": "Exact risk depends on whether the selected slice advises, changes enemy decisions or automatically sends people into danger.",
+      "from": "docs/development/npc-radio-uses-and-evidence.md",
+      "asked": "2026-12-08"
+    }
+  ]
 }

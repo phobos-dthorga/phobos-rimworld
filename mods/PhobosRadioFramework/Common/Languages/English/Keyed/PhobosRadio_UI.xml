@@ -229,6 +229,9 @@
   <PhobosCarriedRadar_Rain>Rain here: {MM} mm an hour.</PhobosCarriedRadar_Rain>
   <PhobosCarriedRadar_NoRain>No rain here.</PhobosCarriedRadar_NoRain>
   <PhobosCarriedRadar_RainUnknown>Over the world map it cannot tell the rain.</PhobosCarriedRadar_RainUnknown>
+  <PhobosCarriedRadar_Moving>{SPEED} km an hour, heading {HEADING}</PhobosCarriedRadar_Moving>
+  <PhobosCarriedRadar_Lost>{NAME}: lost {AGO} ago, last seen {RANGE} away</PhobosCarriedRadar_Lost>
+  <PhobosCarriedRadar_LostTip>No longer seen. Shown where it was last seen; where it went since is not known. Click to go there.</PhobosCarriedRadar_LostTip>
   <PhobosCarriedRadar_Nothing>Nothing in sight.</PhobosCarriedRadar_Nothing>
   <PhobosCarriedRadar_NothingStandby>It sees nothing until it is switched on.</PhobosCarriedRadar_NothingStandby>
   <PhobosCarriedRadar_SortieSent>{FACTION} is sending an aircraft to look there: move on before it comes.</PhobosCarriedRadar_SortieSent>
