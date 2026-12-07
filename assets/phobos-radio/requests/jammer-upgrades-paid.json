@@ -1,0 +1,71 @@
+[
+ {
+  "name": "jammer-aimed-array",
+  "title": "Jammer aimed array (stand-alone part, laid on both band jammers)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/BandJammer.png",
+    "role": "Image 1, our approved band jammer from the same game: match its camera, outline weight, shading, dark steel and olive drab finish; do not copy its shape or draw its cabinet"
+   }
+  ],
+  "art_plan": {
+   "item": "the aimed array (JAM6, slice 20 in docs/development/radio-jammers.md), an upgrade drawn beside the band jammers' cabinet, on its own pole at the pad's left corner",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/JammerAimedArray.png",
+   "size": "laid into the jammers' own 384 by 576 frame by script, about 70 px wide and 330 px tall there",
+   "why": "drawn on a building in the world, so the paid service; the owner's yes of 8 Dec 2026, about US$3, for the three outside upgrades. Drawn alone, not as an edit of one jammer, so one picture serves the heavy and light band jammers and the cabinet cannot move (the 6 Dec pilot's taller mast failed that way)"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP. No isometric angle.\n\nCreate an ORIGINAL game sprite of ONE STANDING PART ONLY, on its own: a tall thin antenna pole carrying a small array of beam antennas. Image 1 is our approved radio building: match its camera, outline and finish only, and do NOT draw its cabinet, pad or antennas.\n\nTall canvas, plain pure white background. The part stands centred, filling about 85 percent of the height, and is NARROW. Bottom to top: (1) at the foot, a small square dark grey steel base plate with four bolts; (2) a THIN STRAIGHT DARK STEEL POLE rising almost the full height, one black cable taped down it; (3) near the top of the pole, a small round grey motor housing clamped to the pole; (4) above the motor, a short horizontal crossbar holding TWO IDENTICAL BEAM ANTENNAS stacked one above the other, both pointing to the LEFT: each a straight thin boom with five short thin silver rods across it, the rods getting a little shorter towards the boom's left tip, like a thin fishbone. Plain, military, electrical; nothing glowing.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+ },
+ {
+  "name": "jammer-radar-horns",
+  "title": "Jammer radar horns (stand-alone part, laid on both band jammers)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/BandJammer.png",
+    "role": "Image 1, our approved band jammer from the same game: match its camera, outline weight, shading, dark steel and olive drab finish; do not copy its shape or draw its cabinet"
+   }
+  ],
+  "art_plan": {
+   "item": "the radar horns (JAM7, slice 20 in docs/development/radio-jammers.md), an upgrade drawn beside the band jammers' cabinet, on a short pole at the pad's right corner",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/JammerRadarHorns.png",
+   "size": "laid into the jammers' own 384 by 576 frame by script, about 70 px wide and 260 px tall there",
+   "why": "drawn on a building in the world, so the paid service; the owner's yes of 8 Dec 2026, about US$3"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP. No isometric angle.\n\nCreate an ORIGINAL game sprite of ONE STANDING PART ONLY, on its own: a short pole carrying microwave horn antennas. Image 1 is our approved radio building: match its camera, outline and finish only, and do NOT draw its cabinet, pad or antennas.\n\nTall canvas, plain pure white background. The part stands centred, filling about 75 percent of the height, and is NARROW. Bottom to top: (1) at the foot, a small square dark grey steel base plate with four bolts; (2) a THICK SHORT DARK STEEL POLE, two black cables taped down it; (3) at the top of the pole, a small olive drab steel box; (4) on the box, THREE SMALL PYRAMID-SHAPED HORN ANTENNAS side by side, each a hollow four-sided funnel of grey metal flaring open towards the viewer and slightly upward, the middle one a little larger, each with a short square pipe at its narrow back. Plain, military, electrical; nothing glowing.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+ },
+ {
+  "name": "jammer-tall-mast",
+  "title": "Jammer taller mast with radar horns (stand-alone part, laid on both band jammers)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/BandJammer.png",
+    "role": "Image 1, our approved band jammer from the same game: match its camera, outline weight, shading, dark steel and olive drab finish; do not copy its shape or draw its cabinet"
+   }
+  ],
+  "art_plan": {
+   "item": "the taller mast (JAM11, slice 20 in docs/development/radio-jammers.md): a lattice mast carrying the radar horns, drawn in place of the horns' short pole when fitted, at the pad's right corner",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Jammers/JammerTallMast.png",
+   "size": "laid into the jammers' own 384 by 576 frame by script, about 80 px wide and 540 px tall there",
+   "why": "drawn on a building in the world, so the paid service; the owner's yes of 8 Dec 2026, about US$3; the 6 Dec pilot (band-jammer-taller-mast-1) failed as an overlay, and this is its one correction (paid rules, rule 7): the mast drawn alone"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP. No isometric angle.\n\nCreate an ORIGINAL game sprite of ONE STANDING PART ONLY, on its own: a tall thin lattice mast with microwave horn antennas at its top. Image 1 is our approved radio building: match its camera, outline and finish only, and do NOT draw its cabinet, pad or antennas.\n\nTall canvas, plain pure white background. The part stands centred, filling about 95 percent of the height, and is NARROW. Bottom to top: (1) at the foot, a small square concrete footing; (2) a TALL NARROW THREE-SIDED LATTICE MAST of dark grey steel: three thin straight legs close together, joined by a zigzag of thin cross braces all the way up, straight and upright, tapering very slightly towards the top; no guy wires; (3) at the very top, a small olive drab steel box; (4) on the box, THREE SMALL PYRAMID-SHAPED HORN ANTENNAS side by side, each a hollow four-sided funnel of grey metal flaring open towards the viewer and slightly upward, the middle one a little larger. Two black cables run down one leg. Plain, military, electrical; nothing glowing.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo text, letters, numbers, logos, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+ }
+]

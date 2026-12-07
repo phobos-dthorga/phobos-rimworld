@@ -314,6 +314,22 @@ its emitter's source.
   - The rose: drawn only while the console is open.
 - **Settings**: none new.
 
+### Slice 20's pictures (8 Dec 2026)
+
+On the owner's yes of 8 Dec 2026 (about US$3) [O]: the request is `assets/phobos-radio/requests/jammer-upgrades-paid.json`
+(`gpt-image-2`, medium, our band jammer as the style reference). **Six tries, US$0.29.** Offered on the Picks page as
+`jammer-aimed-array`, `jammer-radar-horns` and `jammer-tall-mast`; not yet picked.
+
+- **Each part is drawn alone on white and laid on by script** [A], not as an edit of one jammer: one picture then serves the heavy and
+  light band jammers, and the cabinet cannot move (the 6 Dec pilot's taller mast failed that way; this is its one correction). The
+  6 Dec pilots (`band-jammer-aimed`, `band-jammer-taller-mast`, `band-jammer-cooling`, still on the Picks page) are superseded; cooling
+  now sits inside the cabinet and needs no picture.
+- **Where they stand** [A]: the aimed array on its own thin pole at the pad's left, the radar horns on a short pole at its right, and the
+  taller mast in the horns' place when fitted (the framework then hides the horns' own picture). The aimed array's picture does not turn
+  with its bearing; the console's rose shows that.
+- **After the picks**: export, lay each into the jammers' 384 by 576 frame, give the three upgrades their `overlay`, and archive the
+  originals (picks to `art-masters`, the rest to `art-references`).
+
 ## An order of slices [A]
 
 1. GAT5 and GAT7 (one emitter model) from [three frameworks to gather](frameworks-to-gather-2026-12-06.md).
