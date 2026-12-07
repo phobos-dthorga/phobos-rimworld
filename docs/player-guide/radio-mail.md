@@ -154,6 +154,11 @@ every 60 days.
 lost on the road**, or **outlaws wanted**. **We will look** makes it one of the game's own quests (a downed refugee, an item stash or a
 bandit camp), which you reach as any other. **If it ends well, the town gives +5 goodwill.**
 
+**A friendly town's doctor may write to yours for advice** (within 30 tiles of a home, every 12 days at most), only when your best
+doctor knows **at least 3 levels more** of Medicine than theirs. **Send our advice** has your best doctor write back: they **learn
+800 Medicine experience** from the case, and the reply shows the patient's chance on that advice (better the more your doctor knows).
+**3 to 6 days later** the town writes how the patient fared: **if they lived, 4 goodwill**; if not, a sad letter and nothing lost.
+
 **A town whose raid you beat may ask for its people back**, 1 to 10 days after, while you hold any of them prisoner (this needs D'thorga
 Framework's setting "Beaten raids weaken their town", on by default). It is still at war with you, so you answer by doing, not by
 letter:

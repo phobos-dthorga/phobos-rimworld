@@ -492,4 +492,17 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioPrisoners_OursGone>They no longer hold one of ours.</PhobosRadioPrisoners_OursGone>
   <PhobosRadioPrisoners_Home>{OURS} is back from {TOWN}.</PhobosRadioPrisoners_Home>
   <PhobosRadioPrisoners_Log>We set {COUNT} prisoners free for {TOWN}.</PhobosRadioPrisoners_Log>
+  <!-- A referral the other way (Radio 0.322.0, MA49) -->
+  <PhobosRadioReferral_Subject>{TOWN}'s doctor asks for advice</PhobosRadioReferral_Subject>
+  <PhobosRadioReferral_Words>I am the doctor at {TOWN}, such as I am. I have a patient with {AILMENT}, and I am out of ideas. The readings are below: pulse, temperature, breathing, every hour for two days. I have heard your doctor knows more than I do. What would they do?</PhobosRadioReferral_Words>
+  <PhobosRadioReferral_Fever>a fever that will not break</PhobosRadioReferral_Fever>
+  <PhobosRadioReferral_Wound>a wound that will not close</PhobosRadioReferral_Wound>
+  <PhobosRadioReferral_Infection>an infection that is spreading</PhobosRadioReferral_Infection>
+  <PhobosRadioReferral_Lungs>a chest that rattles and lungs that fill</PhobosRadioReferral_Lungs>
+  <PhobosRadioReferral_AdviseSays>{DOCTOR} writes what they would do, and learns from the case. On that advice the patient has a {CHANCE}% chance; if they live, {GOODWILL} goodwill.</PhobosRadioReferral_AdviseSays>
+  <PhobosRadioReferral_Answered>We have sent our advice already.</PhobosRadioReferral_Answered>
+  <PhobosRadioReferral_NoDoctor>Nobody here can read the figures: we need somebody able to doctor.</PhobosRadioReferral_NoDoctor>
+  <PhobosRadioReferral_NewsSubject>News from {TOWN}'s doctor</PhobosRadioReferral_NewsSubject>
+  <PhobosRadioReferral_Lived>The patient lived. We did as your doctor wrote, and it worked. Thank you. {TOWN} will not forget it. ({GOODWILL} goodwill.)</PhobosRadioReferral_Lived>
+  <PhobosRadioReferral_Died>The patient died. We did as your doctor wrote, and it was not enough; it may be nothing would have been. Thank you for trying. {TOWN} is grateful all the same.</PhobosRadioReferral_Died>
 </LanguageData>

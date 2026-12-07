@@ -264,6 +264,11 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2074": {"parts": {
+      "The town's doctor writes with a patient's readings": [{"key": "radio.referral", "variant": "asked"}],
+      "your doctor gains Medicine experience": [{"key": "radio.referral", "variant": "advised"}],
+      "the town writes how the patient fared": [{"key": "radio.referral", "variant": "lived"}, {"key": "radio.referral", "variant": "died"}]
+    }},
     "2073": {"parts": {
       "The town writes asking for them by name": [{"key": "radio.prisoners", "variant": "asked"}],
       "**For silver** sets them free and silver lands by drop pod": [{"key": "radio.prisoners", "variant": "silver"}],

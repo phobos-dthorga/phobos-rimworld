@@ -62,6 +62,13 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.322.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A town's doctor may write to yours for advice**, sending a patient's readings. Send our advice teaches your doctor from the case,
+  and the town writes later of how the patient fared: goodwill if they lived.
+
 ## [0.321.0] - 2026-12-07 - Draft
 
 ### Added

@@ -144,6 +144,7 @@ public static class TownPost
         Notices.Daily();
         WorkByPost.Daily();
         Prisoners.Daily();
+        Referrals.Daily();
     }
 
     /// <summary>The colony's home nearest a town that has a station, or null.</summary>

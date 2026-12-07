@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A referral the other way (Radio 0.322.0; docs/development/radio-mail-answers.md, MA49): a town's doctor sends a patient's readings to ours. Written by
+    Phobos.Radio.Services.Referrals. Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Referral</defName>
+    <label>a doctor asks</label>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailReplyDef>
+    <defName>PhobosRadio_ReplyReferralAdvise</defName>
+    <label>send our advice</label>
+    <description>Our best doctor reads the figures and writes what they would do. They learn from the case, and the town writes later of how the patient fared.</description>
+    <workerClass>Phobos.Radio.UI.RadioReplyReferralAdvise</workerClass>
+    <kinds>
+      <li>PhobosRadio_Referral</li>
+    </kinds>
+    <order>40</order>
+  </Phobos.Framework.Mail.PhobosMailReplyDef>
+</Defs>
