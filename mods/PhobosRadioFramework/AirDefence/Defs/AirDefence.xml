@@ -249,6 +249,8 @@
     <drawerType>MapMeshAndRealTime</drawerType>
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
+    <!-- Open frames that shots pass and are seen through: the game's own switch for that (NF4). -->
+    <disableImpassableShotOverConfigError>true</disableImpassableShotOverConfigError>
     <fillPercent>0.5</fillPercent>
     <canOverlapZones>false</canOverlapZones>
     <rotatable>false</rotatable>

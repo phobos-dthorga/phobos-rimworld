@@ -25,6 +25,8 @@
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
+    <!-- Open frames that shots pass and are seen through: the game's own switch for that (NF4). -->
+    <disableImpassableShotOverConfigError>true</disableImpassableShotOverConfigError>
     <blockWind>true</blockWind>
     <fillPercent>0.6</fillPercent>
     <rotatable>false</rotatable>

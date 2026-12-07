@@ -1,6 +1,6 @@
 # New mods since 23 Nov: checks, faults found and tie-ins (7 Dec 2026)
 
-**Status (8 Dec 2026):** NF1 to NF3 built (Framework and Patches, Unreleased, 8 Dec 2026; NM2 comes with NF1, since the C-130's dispenser is the framework's); NF6 built as a log line (Patches, the same day); NF4, NF5 and the NM tie-ins not built. Until then (7 Dec 2026) record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
+**Status (8 Dec 2026):** NF1 to NF3 built (Framework and Patches, Unreleased, 8 Dec 2026; NM2 comes with NF1, since the C-130's dispenser is the framework's); NF6 built as a log line (Patches, the same day); NF4 built the same day in each mod, the oxygen kit's wick on its own (Medical), except the 21 parts' smelt products, a question on the Decisions page (parts-smelt-back); NF5 and the NM tie-ins not built. Until then (7 Dec 2026) record only: nothing built from it. Faults of ours found (NF1 to NF6) and tie-in candidates (NM1 to NM16)
 are proposals for the owner; the owner's mod list was refreshed in its own commit the same day. All five of the owner's cards are
 answered (8 Dec 2026, [below](#questions-for-the-owner)): the aircraft faults (NF1 to NF3) go first, then NF4, and the Companion and kit
 session builds the review tool. A handoff for the sessions that build them is in `.local/handoff/2026-12-08-new-mods-fixes.md`.
@@ -133,7 +133,7 @@ motors, screens) [tool: `machine-noise.py`]; only Ascension's corpse storage fal
 | NF5 | In a cell with [LTS]Furnishing's freezer, our fire heat is not added to temperature lookups: its prefix on `GetTemperatureForCell` returns the freezer's temperature and skips the game's method, which is the one that calls `TryGetTemperatureForCell`, where our postfix sits | [code] LTS's shipped `Source/Harmony/Harmony.cs:36-57`; [code] the game's `GenTemperature.GetTemperatureForCell` | `src/PhobosMedical/BurnsAndSmoke/Heat/FireHeatPatch.cs` | Rare (a fire inside a freezer cell); record only [A] |
 | NF6 | Our aircraft tie-ins list each author's types by name in four places; a framework that swaps types at start leaves them pointing at classes no vehicle carries, with no warning | [code] the four files above | `AuthorFlares`, `FixedWingCopies`, `RearmOneKind`, `AimScatterPatches` | One place that finds, at start, which class each aircraft Def actually carries, and a load report line when a listed type is present but unused [A]. **Built 8 Dec 2026, the log line only**: `AuthorGivers.ReportUnused` names each watched author class that is loaded but used by no work giver or comp; the one-place resolver is left until the rows prove awkward. Test rows 2092 to 2094 cover NF1 to NF3 |
 
-NF4, our config errors by mod [tool]:
+NF4, our config errors by mod [tool]: **Built 8 Dec 2026** (the C-27J cabin sound took `onCamera`, not `MapOnly`, since it plays over the world map; the four sounds took an explicit `PrioritizeNearest`, the game's default being the newest; the kiln nulls only its own `constructEffect`; the parts' smelting waits on the owner's card).
 
 - **D'thorga Radio Framework** (16): the three launchers, three fire-control posts, three radars, the Great Dish, the Great Bowl and four
   jammers: "impassable, player-buildable building that can be shot/seen over".
