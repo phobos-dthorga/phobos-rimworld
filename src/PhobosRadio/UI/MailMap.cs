@@ -28,7 +28,7 @@ public sealed record MailMapPlace(WorldObject? Place, string Label, Color Colour
 /// in dots, with when it opens (Radio 0.188.0): <paramref name="Opens"/> in short, and <paramref name="Tip"/> in full.
 /// </summary>
 /// <para>Since Radio 0.274.0 a leg may be drawn wider (<paramref name="Width"/>, nought for the usual) and fainter (its colour's alpha): the Ties tab's lines.</para>
-public readonly record struct MailMapLeg(PlanetTile From, PlanetTile To, Color Colour, bool High, string? Opens = null, string? Tip = null, float Width = 0f);
+public readonly record struct MailMapLeg(PlanetTile From, PlanetTile To, Color Colour, bool High, string? Opens = null, string? Tip = null, float Width = 0f, bool Jammed = false);
 
 /// <summary>A letter's way on the map. Under way, <see cref="Item"/> says how far along it is; with none it is one that has come, and its way is run through over and over.
 /// With no <paramref name="Icon"/> (Radio 0.254.0, the calls window's lines) nothing runs along it: it is only a line.</summary>
@@ -85,7 +85,8 @@ public sealed class MailMap
                 over = mark.way ?? over;
                 continue;
             }
-            if (from.Valid && from != mark.tile) legs.Add(new MailMapLeg(from, mark.tile, (over ?? mark.way)?.colour ?? Color.grey, (over ?? mark.way) is { high: true }));
+            if (from.Valid && from != mark.tile)
+                legs.Add(new MailMapLeg(from, mark.tile, (over ?? mark.way)?.colour ?? Color.grey, (over ?? mark.way) is { high: true }, Jammed: mark.jammedDb > 0f));
             from = mark.tile;
             over = null;
         }
@@ -268,12 +269,23 @@ public sealed class MailMap
             for (int i = 1; i <= Steps; i++)
             {
                 Vector2 next = Bow(from, to, leg.High, i / (float)Steps);
-                // In dots while it is shut.
-                if (!Off(last, next, inside) && (leg.Opens == null || i % 2 == 0))
+                // In dots while it is shut; Radio 0.311.0 (MA26): broken in its middle where jamming slowed it.
+                bool gap = leg.Jammed && i > Steps * 2 / 5 && i <= Steps * 3 / 5;
+                if (!gap && !Off(last, next, inside) && (leg.Opens == null || i % 2 == 0))
                     Widgets.DrawLine(leg.Opens == null ? last : Vector2.Lerp(last, next, 0.25f), next, colour, wide);
                 last = next;
             }
+            if (leg.Jammed) JamMark(Bow(from, to, leg.High, 0.5f), strength);
         }
+    }
+
+    /// <summary>The jammer's mark where a way was broken by jamming (Radio 0.311.0, MA26): a small red cross.</summary>
+    static void JamMark(Vector2 at, float strength)
+    {
+        const float Arm = 4f;
+        var red = new Color(0.95f, 0.30f, 0.25f, strength);
+        Widgets.DrawLine(at + new Vector2(-Arm, -Arm), at + new Vector2(Arm, Arm), red, 2f);
+        Widgets.DrawLine(at + new Vector2(-Arm, Arm), at + new Vector2(Arm, -Arm), red, 2f);
     }
 
     /// <summary>Where somebody was heard from, hour by hour: a thin line with a dot at each place.</summary>

@@ -25,6 +25,11 @@ public sealed class MailPostmark : IExposable
     /// an opening on the band. Nought where nothing waited, or where it is not known.
     /// </summary>
     public long waited;
+    /// <summary>
+    /// How far jamming raised the noise on the hop to here when it arrived, in dB (Framework 0.529.0; docs/development/radio-mail-answers.md, MA26): nought where nothing
+    /// jammed it, or where it is not known. A hop so marked was slowed by the jamming, as the band's own figures had it.
+    /// </summary>
+    public float jammedDb;
 
     public MailPostmark() { }
 
@@ -49,6 +54,7 @@ public sealed class MailPostmark : IExposable
         Scribe_Defs.Look(ref way, "PhobosWay");
         Scribe_Values.Look(ref wayLabel, "PhobosWayLabel", "");
         Scribe_Values.Look(ref waited, "PhobosWaited");
+        Scribe_Values.Look(ref jammedDb, "PhobosJammedDb");
     }
 }
 

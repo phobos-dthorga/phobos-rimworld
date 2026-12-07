@@ -9,7 +9,7 @@ namespace Phobos.Framework.Kit;
 /// One hop along a strip: where it ended, how long it took (any unit, for its width), the share of that spent waiting before it left, its colour, the words inside it (its
 /// hours), and what the mouse says over it.
 /// </summary>
-public readonly record struct KitHop(string To, double Length, float WaitShare, Color Colour, string Inside, string Tip);
+public readonly record struct KitHop(string To, double Length, float WaitShare, Color Colour, string Inside, string Tip, bool Jammed = false);
 
 /// <summary>
 /// A strip of hops (Framework 0.512.0; docs/development/radio-mail-answers.md, MA63 and MA66, a piece of the UI kit): a journey from left to right, each hop as wide as it was
@@ -20,9 +20,9 @@ public static class KitHopStrip
 {
     /// <summary>The height it needs: the strip and the names under it.</summary>
     public const float Height = 36f;
-    const float BarHigh = 16f, Least = 26f, Tick = 2f;
+    const float BarHigh = 16f, Least = 26f, Tick = 2f, JamMark = 4f;
 
-    static readonly Color Back = new(1f, 1f, 1f, 0.05f), Ink = new(0.90f, 0.92f, 0.93f);
+    static readonly Color Back = new(1f, 1f, 1f, 0.05f), Ink = new(0.90f, 0.92f, 0.93f), JamColour = new(0.95f, 0.30f, 0.25f);
 
     /// <summary>Draws the strip in <paramref name="rect"/>, from <paramref name="from"/> along <paramref name="hops"/>.</summary>
     public static void Draw(Rect rect, string from, IReadOnlyList<KitHop> hops)
@@ -42,6 +42,8 @@ public static class KitHopStrip
             if (wait > 0f) Widgets.DrawBoxSolid(new Rect(box.x, box.y + 4f, wait, box.height - 8f), new Color(hop.Colour.r, hop.Colour.g, hop.Colour.b, 0.35f));
             Widgets.DrawBoxSolid(new Rect(box.x + wait, box.y, box.width - wait, box.height), new Color(hop.Colour.r, hop.Colour.g, hop.Colour.b, 0.85f));
             Widgets.DrawBoxSolid(new Rect(box.xMax - Tick / 2f, rect.y - 1f, Tick, BarHigh + 4f), Ink);
+            // Framework 0.529.0 (MA26): a hop that jamming slowed carries a mark along its top.
+            if (hop.Jammed) Widgets.DrawBoxSolid(new Rect(box.x + wait, box.y, box.width - wait, JamMark), JamColour);
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, Color.black))
                 if (Text.CalcSize(hop.Inside).x < box.width - 4f) Widgets.Label(new Rect(box.x + wait, box.y, box.width - wait, box.height), hop.Inside);
             Name(hop.To, box.xMax, rect, i == hops.Count - 1 ? TextAnchor.UpperRight : TextAnchor.UpperCenter, ref named);

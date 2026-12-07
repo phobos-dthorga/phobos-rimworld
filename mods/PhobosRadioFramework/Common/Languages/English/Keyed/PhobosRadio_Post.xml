@@ -400,4 +400,6 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioFix_RadarBand>its radar's band</PhobosRadioFix_RadarBand>
   <PhobosRadioFix_AtHome>at {PLACE}</PhobosRadioFix_AtHome>
   <PhobosRadioFix_SendOnSays>Send the fix on to {TOWN}, near the place. They are glad to know (+{GOODWILL} goodwill).</PhobosRadioFix_SendOnSays>
+  <!-- Radio 0.311.0: jamming reaches the mail (docs/development/radio-mail-answers.md, MA26). -->
+  <PhobosRadioPost_HopJammed>Jamming raised the noise on it by {DB} dB, which slowed it.</PhobosRadioPost_HopJammed>
 </LanguageData>

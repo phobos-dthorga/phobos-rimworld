@@ -117,6 +117,24 @@ public static class HfMail
 
     static HfHour Weigh(WorldObject from, WorldObject to, bool desk) => Weigh(Ends(from, desk), Ends(to, desk), desk);
 
+    /// <summary>
+    /// How far jamming raises the noise now on the best HF link between two places, in dB, at whichever end it is worse (Radio 0.311.0; docs/development/radio-mail-answers.md, MA26):
+    /// the floor each end hears with the jamming, less the floor without it. Nought where nothing jams or there is no link. Asked once as a hop arrives.
+    /// </summary>
+    internal static double JammedDb(WorldObject from, WorldObject to)
+    {
+        if (!RadioJamming.Any || !RadioMod.Settings.jammingReachesRadios) return 0;
+        List<RelayNode> ours = Ends(from, false);
+        LinkEvaluation? best = null;
+        if (ours.Count > 0)
+            foreach (RelayNode end in Ends(to, false))
+                if (HfReach.LinkTo(ours, end, RadioRulesDef.Current, Mode) is { } link && (best == null || link.MarginDb > best.MarginDb)) best = link;
+        if (best == null) return 0;
+        double atA = best.Budget.Reverse.Inputs.NoiseFloorDbm - Physics.NoiseFloor.TotalDbm(best.Mode.bandwidthHz, best.NoiseFigureADb, best.LocalNoiseAtADbm);
+        double atB = best.Budget.Forward.Inputs.NoiseFloorDbm - Physics.NoiseFloor.TotalDbm(best.Mode.bandwidthHz, best.NoiseFigureBDb, best.LocalNoiseAtBDbm);
+        return Math.Max(0, Math.Max(atA, atB));
+    }
+
     static HfHour Weigh(List<RelayNode> ours, List<RelayNode> theirs, bool desk)
     {
         LinkEvaluation? best = null;

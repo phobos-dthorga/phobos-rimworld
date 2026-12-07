@@ -17,6 +17,8 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class MailRoutes
 {
+    /// <summary>How far jamming must raise the noise on a hop for it to be marked, in dB [A]: as loud as all the other noise there together.</summary>
+    public const double JamMarkDb = 3;
     /// <summary>The answer is written: its kind may give it a size of its own. One that throws is named, and the answer goes as any other would.</summary>
     static void Written(SatelliteMailItem item)
     {
@@ -117,6 +119,14 @@ public static class MailRoutes
             foreach ((BackboneLink link, bool forward) in Backbone.Links(way))
                 if ((forward ? link.b.place : link.a.place) is { } site && site != to) item.marks.Add(new MailPostmark(site.LabelCap, TileOf(site), step.ends, step.way));
         item.marks.Add(new MailPostmark(step.toName, TileOf(step.to), step.ends, step.way ?? RadioMailDefOf.PhobosRadio_ByHF));
+        // Radio 0.311.0 (MA26): a hop by HF that jamming slowed is marked where it came, with how far the jamming raised the noise.
+        if (step.satellite == null && (step.way ?? RadioMailDefOf.PhobosRadio_ByHF) == RadioMailDefOf.PhobosRadio_ByHF && step.to is { } there
+            && HfMail.JammedDb(from, there) is var jammed && jammed >= JamMarkDb)
+        {
+            item.marks[^1].jammedDb = (float)jammed;
+            if (Seen.Wants("radio.mail-jammed", null, null))
+                Seen.Note("radio.mail-jammed", null, from.LabelCap + " to " + there.LabelCap, null, new[] { new KeyValuePair<string, double>("db", jammed) });
+        }
         // Radio 0.279.0 (MA63): how long it waited where it was, for a pass or an opening, before its first bit left.
         if (before > 0 && before < item.marks.Count) item.marks[before].waited = System.Math.Max(0L, (long)step.begins - item.marks[before - 1].at);
         // Radio 0.197.0: whoever else heard it.

@@ -59,8 +59,10 @@ public sealed partial class Window_RadioMail
                 waited = true;
                 tip += " " + (to.way == RadioMailDefOf.PhobosRadio_BySatellite ? "PhobosRadioPost_HopWaitPass" : "PhobosRadioPost_HopWaitOpening").Translate(Hours(wait).Named("HOURS")).Resolve();
             }
+            // Radio 0.311.0 (MA26): a hop that jamming slowed says so.
+            if (to.jammedDb > 0f) tip += " " + "PhobosRadioPost_HopJammed".Translate(((int)System.Math.Round(to.jammedDb)).Named("DB")).Resolve();
             journey.Add(new KitHop(to.place, ticks, ticks > 0 ? wait / (float)ticks : 0f, to.way?.colour ?? Soft,
-                "PhobosRadioPost_HopHours".Translate(hours.Named("HOURS")).Resolve(), tip));
+                "PhobosRadioPost_HopHours".Translate(hours.Named("HOURS")).Resolve(), tip, to.jammedDb > 0f));
         }
         if (Seen.Wants("radio.mail-journey", null, waited ? "waited" : "hops"))
             Seen.Note("radio.mail-journey", null, message.subject + ": " + journey.Count + " hops", waited ? "waited" : "hops");

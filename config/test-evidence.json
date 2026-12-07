@@ -264,6 +264,9 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2064": {"parts": {
+      "The letter's strip has a red stripe along the jammed hop": [{"key": "radio.mail-jammed"}]
+    }},
     "2063": {"parts": {
       "A note arrives in your mail with what was fixed": [{"key": "radio.fix-note", "variant": "written"}],
       "Send it on to them** gives goodwill": [{"key": "radio.fix-note", "variant": "sent-on"}]
