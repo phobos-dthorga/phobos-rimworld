@@ -21,6 +21,27 @@
       "why": "A fault in the boats and one in their radar would be hard to tell apart in one test",
       "from": "docs/development/radar-on-the-move.md",
       "asked": "2026-12-06"
+    },
+    {
+      "id": "patch-retirement-watch",
+      "question": "Should D'thorga Companion get a page that lists our patches waiting on another mod gaining a feature, and notices when it does?",
+      "context": "Your word on the VehicleRaid patches (8 Dec 2026): keep them, watch the mod, 'we actually might need a Companion page for this very ability'. Its lists can only add, so VR5's Auto-fill guard and VR9's Hover Config filter are patches until it offers an exclusion. upstream.py already flags updates that change what we patch, but nothing lists what would let a patch become data.",
+      "options": [
+        {
+          "id": "build-page",
+          "label": "Build the page",
+          "detail": "A game-free list in the Companion: each patch, the feature that would retire it, and a flag when an update looks like it added one"
+        },
+        {
+          "id": "record-only",
+          "label": "Records only",
+          "detail": "Keep the note in each design record, and read each update by hand"
+        }
+      ],
+      "lean": "build-page",
+      "why": "Patches waiting on other authors exist in every game; one page stops them being forgotten, and upstream.py already finds the updates to look at",
+      "from": "docs/development/vehicleraid-tie-in.md",
+      "asked": "2026-12-08"
     }
   ]
 }

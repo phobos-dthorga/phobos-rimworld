@@ -1,6 +1,6 @@
 # VehicleRaid Framework tie-in (NM15)
 
-**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026); VR5 built (Framework 0.535.0, Vehicles 0.144.0).
+**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026); VR5 built (Framework 0.535.0, Vehicles 0.144.0). VR6 to VR9 chosen by the owner (question card, 8 Dec 2026, all four); VR9 built (Framework 0.537.0), VR6 to VR8 next. This session (phobos-rimworld-b9) holds the tie-in from 8 Dec 2026, on the owner's word.
 
 **The owner's word:** "Switch on and build the tie-in" (Decisions page, 8 Dec 2026), and "Make it a soft-dep though" the same day. The study
 behind it is in [new-mods-review-2026-12-07.md](new-mods-review-2026-12-07.md#vehicleraid-framework-studied-nm15-8-dec-2026).
@@ -22,6 +22,27 @@ its public source stops in May 2026, so after each of its updates the names are 
 | VR4 | What its raids leave: wrecks to our salvage, captured vehicles to our health and parts | **Works already** [code]: its raid vehicles are ordinary Vehicle Framework vehicles of any Def, so our salvage, health and parts take them as any faction's; its hotwire job is its own way to capture one. Play shows the rest; nothing built |
 
 | VR5 | **Our vehicles in its raids, on purpose only.** Its Auto-fill put every vehicle into every faction's raids, ours included (tractors, ploughs, trailers, the T400's rear half); a by-name postfix on its `CanAutoFillVehicle` now leaves out ours unless the Def carries `PhobosRaidVehicle`. A preset in Vehicles' `Mods/VehicleRaid/NaturalRaidPresets` adds the Osprey for outlanders and pirates | **Built** (Framework 0.535.0, Vehicles 0.144.0) |
+| VR6 | **Raid radio chatter**: its raid vehicles' convoy talk overheard before they arrive, and our jammers scrambling it. Reads jamming through `JammedCalls.Jammed` / `NoiseService.JammingDbm` only, so the jammer slices' work counts by itself | Next |
+| VR7 | **More raid presets**: our armed vehicles in its raids. Our trucks' guns are upgrades, so a raid truck arrives unarmed unless fitted at spawn; `RaiderFlight.cs` is the starting point | Next |
+| VR8 | **Its settlements and outposts** in our town help, dispatches and scouting | Next |
+| VR9 | **Its Hover Config list shows only what can fly**: our vehicles that cannot fly are left out while that list is drawn (`Patch_VehicleRaid_HoverList` in `PhobosFramework.Vehicles/Service/VehicleRaidHoverList.cs`). The rule is `PhobosRaidVehicle.FitForRaids`, shared with VR5, or the Def is an aircraft. Its other readers of the list are none in its 28 Nov 2026 build, and the filter is on only during that draw. Cost: one filtered copy, kept while its list is the same | **Built** (Framework 0.537.0) |
+
+## Patches kept, and watched for retirement (owner, 8 Dec 2026)
+
+**The owner asked why we patch a mod built on freely edited lists.** Its presets (`NaturalRaidPresets/*.xml`) can only add entries,
+never remove or hide one, and two of its features ignore the lists and walk every vehicle in code: Auto-fill (VR5's guard) and the Hover
+Config list (VR9). Neither has an exclusion list or a tag a Def can carry, so "leave ours out" cannot be said in its XML today.
+
+**The owner's word** (question cards, 8 Dec 2026): VR9, "Keep the patch, and monitor the mod for the ability to add certain features as
+this in the future. We actually might need a Companion page for this very ability"; VR5, "Similar to as before" (keep it, and watch).
+
+- **What would retire each patch:** an exclusion its presets or a Def can express (a "never auto-fill" or "not in hover list" flag, a
+  per-mod exclusion list, or Auto-fill skipping kinds a preset already holds as disabled). When one appears, the patch becomes XML.
+- **How it is watched now:** `python scripts/upstream.py` already flags an update that changes the methods we patch
+  (`VRF_SettingsUI.CanAutoFillVehicle`, `DrawHoverVehicleList`, `VRF_VehicleKindCache.AllVehicleDefs`); each such update is read for a
+  new extension point as well. VR6 to VR8 add no patch to it: they read from our side, and VR7 is preset XML first.
+- **Open, for the owner:** a Companion page listing every patch of ours that waits on another mod gaining a feature, and noticing when it
+  does (a "patches that could become data" watch, game-free). Recorded as a decision in `config/decisions.json`.
 
 ## VR5, what it rests on (8 Dec 2026)
 

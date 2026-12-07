@@ -11,6 +11,16 @@ namespace Phobos.Framework.Incidents;
 /// </summary>
 public class PhobosRaidVehicle : DefModExtension
 {
+    /// <summary>Every mod of ours has a package ID that begins so (mods/AGENTS.md).</summary>
+    const string OurPackages = "PhobosDthorga.";
+
+    /// <summary>Whether a vehicle may come with raiders: anything not ours, and ours only where marked. Read by the Auto-fill guard and
+    /// the Hover Config list (VR9).</summary>
+    public static bool FitForRaids(ThingDef race)
+    {
+        string? package = race.modContentPack?.PackageId;
+        return package == null || !package.StartsWith(OurPackages, StringComparison.OrdinalIgnoreCase) || race.HasModExtension<PhobosRaidVehicle>();
+    }
 }
 
 /// <summary>
@@ -25,24 +35,14 @@ public class PhobosRaidVehicle : DefModExtension
 [HarmonyPatch]
 internal static class Patch_VehicleRaid_CanAutoFillVehicle
 {
-    /// <summary>Every mod of ours has a package ID that begins so (mods/AGENTS.md).</summary>
-    const string OurPackages = "PhobosDthorga.";
-
     static bool Prepare() => OptionalMods.IsActive(OptionalMods.VehicleRaid) && TargetMethod() != null;
 
     static MethodBase? TargetMethod() => AccessTools.Method("VehicleRaidFramework.VRF_SettingsUI:CanAutoFillVehicle", new[] { typeof(PawnKindDef) });
 
     static void Postfix(PawnKindDef kind, ref bool __result)
     {
-        if (!__result || kind?.race is not { } race || FitForRaids(race)) return;
+        if (!__result || kind?.race is not { } race || PhobosRaidVehicle.FitForRaids(race)) return;
         __result = false;
         if (Seen.Wants("framework.vehicleraid.autofill-kept-out")) Seen.Note("framework.vehicleraid.autofill-kept-out", null, race.defName);
-    }
-
-    /// <summary>Whether a vehicle may be put into raids by Auto-fill: anything not ours, and ours only where marked.</summary>
-    internal static bool FitForRaids(ThingDef race)
-    {
-        string? package = race.modContentPack?.PackageId;
-        return package == null || !package.StartsWith(OurPackages, StringComparison.OrdinalIgnoreCase) || race.HasModExtension<PhobosRaidVehicle>();
     }
 }

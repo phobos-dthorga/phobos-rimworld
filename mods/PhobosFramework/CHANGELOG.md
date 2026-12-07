@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.537.0] - 2026-12-08 - Draft
+
+### Changed
+
+- **VehicleRaid Framework's Hover Config list shows only what can fly** (the owner's screenshots and card of 8 Dec 2026, VR9): its list
+  held every vehicle in the game, so our tractors, ploughs, chaser bins and trailers filled it, each marked "No hover". Ours that cannot
+  fly are now left out of that list; our aircraft, the Osprey and every other author's vehicles stay. Its raids and other lists are
+  unchanged. A soft dependency: without VehicleRaid Framework nothing changes.
+
 ## [0.536.0] - 2026-12-08 - Draft
 
 ### Changed
