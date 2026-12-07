@@ -135,7 +135,9 @@ public static class RelayNodes
     /// Whether this node may pass a call on between tiles: the one place relaying is gated (the owner's card of 26 Nov 2026, "Two kinds, by
     /// physics": between tiles it needs a repeater). Its source declares one, or its radio relays by itself.
     /// </summary>
-    public static bool CanRelay(RelayNode node) => node.Repeater || node.End.Thing?.TryGetComp<CompRadio>()?.Props.relays == true;
+    public static bool CanRelay(RelayNode node) => (node.Repeater || node.End.Thing?.TryGetComp<CompRadio>()?.Props.relays == true)
+        // Radio 0.300.0 (PU17): a relay a nuclear pulse knocked out passes nothing on until it is back.
+        && !RadioPulse.PlaceOut(node.Owner);
 
     /// <summary>A caller whose call goes another way after all lets go of its places at the relays (Radio 0.138.1).</summary>
     public static void LetGo(object caller) => Ledger.Release(caller);
@@ -554,6 +556,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         foreach (Gizmo gizmo in SecondRelayRadios.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in GroundStations.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in Mailboxes.ForCaravan(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in RadioPulse.ForCaravan(caravan, this)) yield return gizmo;
         if (!RelayMastLosses.On || caravan.Faction != Faction.OfPlayer) yield break;
         var service = new Command_Action
         {
@@ -620,6 +623,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         if (SecondRelayRadios.Line(this) is { } second) line += "\n" + second;
         if (GroundStations.InspectLine(this) is { } ground) line += "\n" + ground;
         if (Mailboxes.Line(this) is { } post) line += "\n" + post;
+        if (RadioPulse.RelayLine(this) is { } pulse) line += "\n" + pulse;
         if (RelayMastLosses.On)
             line += "\n" + (Works ? "PhobosRadio_RelayCondition" : "PhobosRadio_RelayConditionWornOut").Translate(condition.ToStringPercent().Named("CONDITION")).Resolve();
         if (RelayNodes.UseLine(this, Channels) is { } use) line += "\n" + use;

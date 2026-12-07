@@ -169,7 +169,7 @@ public static class OverHorizon
         // A flare shuts the sky over the planet's sunlit side, and nobody knows of it beforehand.
         if (ticksAhead == 0 && RadioFlare.BlackedOut(halfway)) return OverHorizonPatch.Shut;
         long when = Find.TickManager.TicksAbs + ticksAhead;
-        return patches.Get((receiver.ID, turn, deep, when / GenDate.TicksPerHour), _ =>
+        OverHorizonPatch found = patches.Get((receiver.ID, turn, deep, when / GenDate.TicksPerHour), _ =>
         {
             float longitude = Mathf.Atan2(halfway.x, -halfway.z) * Mathf.Rad2Deg, latitude = Mathf.Asin(Mathf.Clamp(halfway.y, -1f, 1f)) * Mathf.Rad2Deg;
             // Slice 35 of the 6 Dec 2026 round (GAT12): a receiver beside a town hears its noise. Slice 36 (GAT13): each half with the sea in front gains.
@@ -180,6 +180,12 @@ public static class OverHorizon
             return OverHorizonRule.Look(table, rules.Figures, HfService.YearFraction(when, longitude), HfService.Ahead(ticksAhead, HfService.SunspotsNow), latitude, patchKm, GenDate.HourFloat(when, longitude),
                 RadarSiteNoise.Residential(receiver), seaFronts);
         });
+        // Radio 0.300.0: a large nuclear burst's darkened sky (PU8) soaks up the radar's beam too, out and back, as its own sky loss is
+        // counted twice. Outside the hour's cache, as the darkening fades within it; nothing while no sky is dark.
+        double dark = found.KHz > 0 ? NuclearSky.AddedDb(found.KHz / 1000.0, halfway, when) : 0;
+        if (dark <= 0) return found;
+        if (Seen.Wants("radio.nuclear-sky-radar", null)) Seen.Note("radio.nuclear-sky-radar", null, receiver.LabelCap);
+        return found with { MarginDb = found.MarginDb - 2 * dark };
     }
 
     /// <summary>The bands a receiver's radar works by, in kHz, along the middle of its view, now or some ticks from now: the best for each distance.</summary>

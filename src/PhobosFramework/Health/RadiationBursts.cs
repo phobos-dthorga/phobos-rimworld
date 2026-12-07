@@ -60,6 +60,8 @@ public static class RadiationBursts
     /// </summary>
     public static int Burst(Map? map, IntVec3 centre, PhobosRadiationBurst? burst, float explosionRadius, string source)
     {
+        // Framework 0.526.0 (PU1): a nuclear burst's pulse is told first, whatever the radiation setting.
+        if (burst is { kind: RadiationBurstKind.Nuclear }) NuclearBursts.Tell(map, burst.wholeMap && map != null ? map.Center : centre, source);
         if (map == null || burst == null || !On(burst.kind)) return 0;
         try
         {

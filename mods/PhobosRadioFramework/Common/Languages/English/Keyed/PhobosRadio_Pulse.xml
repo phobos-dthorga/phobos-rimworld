@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A nuclear burst's pulse against the colony's radios, towns and relays (Radio 0.300.0; docs/development/nuclear-pulse-and-radio.md, PU1
+       to PU3, PU5, PU7, PU12, PU17 and PU20). Words are the agent's, for the owner to revise. Nothing here is broken for good. -->
+
+  <!-- The letter after a burst (PU20). -->
+  <PhobosRadioPulse_Label>Radios knocked off the air</PhobosRadioPulse_Label>
+  <PhobosRadioPulse_Text>The blast's electromagnetic pulse surged through every antenna, feed line and power cable at {PLACE}. Sets cut out to protect themselves, fuses blew, and some electronics locked up. Nothing is burnt out.\n\nOff the air:\n{LIST}\n\nHand-helds switched off by the surge: {CARRIED}. Whoever carries one switches it back on within the hour.\n\nEach set comes back by itself within a day. A colonist on radio watch can reset one at once: it takes a quarter of an hour at the set.\n\nUnplugging a station's antennas before a strike keeps it safe, as nothing can surge in.</PhobosRadioPulse_Text>
+  <PhobosRadioPulse_None>none of the sets, only hand-helds</PhobosRadioPulse_None>
+  <PhobosRadioPulse_More>and {COUNT} more</PhobosRadioPulse_More>
+  <PhobosRadioPulse_Spared>Stations with their antennas unplugged, and so untouched: {COUNT}.</PhobosRadioPulse_Spared>
+
+  <!-- Back on the air (PU2). -->
+  <PhobosRadioPulse_ResetDone>{NAME} reset the {SET}. It is back on the air.</PhobosRadioPulse_ResetDone>
+  <PhobosRadioPulse_BackByItself>Radios knocked off the air at {PLACE} came back by themselves: {COUNT}.</PhobosRadioPulse_BackByItself>
+  <PhobosRadioPulse_InspectTripped>Off the air: a surge tripped it. Back by itself in {TIME}, or at once when someone on radio watch resets it.</PhobosRadioPulse_InspectTripped>
+
+  <!-- Unplugging (PU3). -->
+  <PhobosRadioPulse_Unplug>Unplug antennas</PhobosRadioPulse_Unplug>
+  <PhobosRadioPulse_UnplugDesc>Disconnect this station's antennas and feed lines. It is off the air while they are out, but a nuclear blast's pulse cannot surge into it. Plug them back in to go on the air again.</PhobosRadioPulse_UnplugDesc>
+  <PhobosRadioPulse_Unplugged>The {SET}'s antennas are unplugged: it is off the air, and safe from a blast's pulse.</PhobosRadioPulse_Unplugged>
+  <PhobosRadioPulse_PluggedIn>The {SET}'s antennas are plugged back in: it is on the air.</PhobosRadioPulse_PluggedIn>
+  <PhobosRadioPulse_UnplugAll>Unplug every antenna</PhobosRadioPulse_UnplugAll>
+  <PhobosRadioPulse_UnplugAllDesc>Disconnect the antennas of every station here at once, before a nuclear strike. They are all off the air until plugged back in.</PhobosRadioPulse_UnplugAllDesc>
+  <PhobosRadioPulse_PlugAll>Plug every antenna back in</PhobosRadioPulse_PlugAll>
+  <PhobosRadioPulse_PlugAllDesc>Connect the antennas of every station here again, so they are all back on the air.</PhobosRadioPulse_PlugAllDesc>
+  <PhobosRadioPulse_UnpluggedAll>Antennas unplugged at stations: {COUNT}. They are off the air until plugged back in.</PhobosRadioPulse_UnpluggedAll>
+  <PhobosRadioPulse_PluggedAll>Antennas plugged back in at stations: {COUNT}.</PhobosRadioPulse_PluggedAll>
+  <PhobosRadioPulse_InspectUnplugged>Off the air: its antennas are unplugged.</PhobosRadioPulse_InspectUnplugged>
+
+  <!-- Relays on the world map (PU17). -->
+  <PhobosRadioPulse_RelaysOut>A nuclear blast's pulse knocked out the relay radios at {RELAYS}. Each comes back by itself within a day, or at once when a caravan there resets it.</PhobosRadioPulse_RelaysOut>
+  <PhobosRadioPulse_ResetRelay>Reset the relay</PhobosRadioPulse_ResetRelay>
+  <PhobosRadioPulse_ResetRelayDesc>The relay radio at {RELAY} was knocked out by a nuclear blast's pulse. Switch it off and on again, and check its fuses, to bring it back on the air at once.</PhobosRadioPulse_ResetRelayDesc>
+  <PhobosRadioPulse_RelayReset>The relay at {RELAY} is reset and back on the air.</PhobosRadioPulse_RelayReset>
+  <PhobosRadioPulse_RelayInspect>Knocked out by a nuclear blast's pulse: back by itself in {TIME}, or at once when a caravan here resets it.</PhobosRadioPulse_RelayInspect>
+</LanguageData>

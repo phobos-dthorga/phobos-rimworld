@@ -127,8 +127,10 @@ public class TownChangeRuleTests
             // The save keeps one name with a happening: somebody, or the radio.
             string words = string.Concat(def.Element("lines")!.Elements("li").Select(static li => li.Value));
             Assert.False(words.Contains("{PERSON}") && (words.Contains("{PART}") || words.Contains("{SET}")));
-            // What is drawn by chance does something by itself. What we note afterwards does not, but for a strike, which the sky brings and not chance.
-            Assert.Equal(Of(def, "commonality") != "0" || Of(def, "defName").StartsWith("PhobosRadio_PastPlayStruck", System.StringComparison.Ordinal),
+            // What is drawn by chance does something by itself. What we note afterwards does not, but for a strike, which the sky brings and not chance,
+            // and since Radio 0.300.0 a nuclear blast's pulse (PU12), whose silence a town names as its cause.
+            Assert.Equal(Of(def, "commonality") != "0" || Of(def, "defName").StartsWith("PhobosRadio_PastPlayStruck", System.StringComparison.Ordinal)
+                || Of(def, "defName") == "PhobosRadio_PastPlayPulse",
                 def.Element("breaks") != null || def.Element("savings") != null);
         });
         string[] drawn = Defs.Where(static def => Of(def, "commonality") != "0").Select(static def => Of(def, "breaks")).ToArray();

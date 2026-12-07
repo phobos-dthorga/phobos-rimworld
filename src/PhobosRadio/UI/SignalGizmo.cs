@@ -35,6 +35,15 @@ public static class RadioTextures
     /// <summary>"Out of reach...": the bars with no signal.</summary>
     public static readonly Texture2D CallsOutOfReach = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/SignalNone", false) ?? Signal;
 
+    // The nuclear pulse's buttons (Radio 0.300.0, PU3 and PU17). Until each has a picture of its own, painted locally (night 29's request),
+    // it borrows one of ours that says the same thing; the signal icon if one is ever missing.
+    /// <summary>A station's "Unplug antennas": the coax.</summary>
+    public static readonly Texture2D PulseUnplug = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/CoaxIcon", false) ?? Signal;
+    /// <summary>"Unplug every antenna": the heavy hardline.</summary>
+    public static readonly Texture2D PulseUnplugAll = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/CoaxHeavyHardlineIcon", false) ?? Signal;
+    /// <summary>A caravan's "Reset the relay": the bars with a clean signal.</summary>
+    public static readonly Texture2D PulseResetRelay = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/SignalClean", false) ?? Signal;
+
     // The remote-control Drive from the station button's own picture (Radio 0.28.0, the owner's night-16 pick).
     public static readonly Texture2D DriveFromStation = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/DriveFromStation");
 

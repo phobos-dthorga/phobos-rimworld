@@ -185,7 +185,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Patches](systems/patches.md) (24 Nov 2026): how each tie-in patch works now, temporary and permanent, by kind. Living.
 - [Nuclear strikes, vehicles and people](nuclear-strike-effects.md) (22 Nov 2026): vehicles in a strike; the real effects; NK1 to NK27. Partly built, untested.
 - [Radiation from other nuclear and antimatter weapons](radiation-bursts.md) (27 Nov 2026): IRBM, Legion, antigrain, boiler, Rimatomics.
-- [A nuclear burst's pulse and sky](nuclear-pulse-and-radio.md) (7 Dec 2026): radios, towns, mail, data out a while; PU1-PU20. Slice 1 built, untested.
+- [A nuclear burst's pulse and sky](nuclear-pulse-and-radio.md) (7 Dec 2026): radios, towns, mail, data out a while; PU1-PU20. Sky, map, world built.
 - [Fallout in the ground](ground-fallout.md) (29 Nov 2026): fallout with a place, downwind and patchy, fading slowly. Slice 1 built, untested.
 - [Soldiers keep their guns](soldiers-keep-their-guns.md) (19 Nov 2026): why soldiers fought with grenades under CE, and the fix.
 - [Rearm and refuel](rearm-and-refuel-work.md) (27 Nov 2026): a work type of its own for rearming and refuelling, ucas included.

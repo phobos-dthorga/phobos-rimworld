@@ -81,7 +81,7 @@ public class CompJammer : ThingComp
     /// <summary>The frequencies it covers, as the emitter list wants them: null for every band; one slice for a spot (Radio 0.248.0).</summary>
     public IReadOnlyList<FloatRange>? Mhz => Spot ? mhz ??= Jammers.SliceRanges(spotBand!, SpotStep, spotWidth)
         : Props.picksBands ? mhz ??= Jammers.RangesFor(bands) : null;
-    public bool HasPower => power is not { PowerOn: false } && !parent.IsBrokenDown();
+    public bool HasPower => power is not { PowerOn: false } && !parent.IsBrokenDown() && !Services.RadioPulse.Tripped(parent);
 
     /// <summary>Whether it sends noise now: power, switched to send, not resting, and (for a band jammer) a band picked or a spot set.</summary>
     public bool Live => parent.Spawned && sending && !resting && HasPower && (!Props.picksBands || bands.Count > 0 || Spot);

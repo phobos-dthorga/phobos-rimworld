@@ -77,7 +77,7 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
     /// <summary>Under a roof somewhere over its footprint, at its last look.</summary>
     public bool Roofed => roofed;
 
-    public bool Powered => (power == null || power.PowerOn) && (flick == null || flick.SwitchIsOn);
+    public bool Powered => (power == null || power.PowerOn) && (flick == null || flick.SwitchIsOn) && !Services.RadioPulse.Tripped(parent);
 
     /// <summary>It has power and open sky.</summary>
     public bool Working => parent.Spawned && Powered && !roofed && !parent.IsBrokenDown();
@@ -294,7 +294,7 @@ public class CompRadarConsole : ThingComp
 {
     private CompPowerTrader? power;
 
-    public bool Working => parent.Spawned && (power == null || power.PowerOn) && !parent.IsBrokenDown();
+    public bool Working => parent.Spawned && (power == null || power.PowerOn) && !parent.IsBrokenDown() && !Services.RadioPulse.Tripped(parent);
 
     /// <summary>A bell that rings for what nobody is at the scope to see (Radio 0.192.0, RU28).</summary>
     public bool HasWatchAlarm => RadioUpgrades.Figure(parent, RadioUpgrades.WatchAlarm, 0f) >= 1f;

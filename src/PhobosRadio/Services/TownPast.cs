@@ -47,7 +47,7 @@ public static class TownPast
     /// <summary>The calendar's year the colony began in.</summary>
     static int ColonyYear => GenDate.Year(Find.TickManager.gameStartAbsTick, 0f);
 
-    static int YearNow => GenDate.Year(Find.TickManager.TicksAbs, 0f);
+    internal static int YearNow => GenDate.Year(Find.TickManager.TicksAbs, 0f);
 
     /// <summary>What a town's past is judged by.</summary>
     readonly record struct Facts(TownKind Kind, TechLevel Tech, bool Radio, List<PhobosTownRadioPartDef> Parts, TownRadios.Land Land, float Temperature);

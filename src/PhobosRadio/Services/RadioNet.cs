@@ -898,7 +898,8 @@ public sealed class RadioNet : MapComponent
             // flare, RadioFlare.Works).
             if (!Phobos.Radio.Services.RadioFlare.Works(building))
             {
-                unpoweredStation = true;
+                // Radio 0.300.0: one off the air by a nuclear pulse or unplugged has power; the hand-helds' button must not say it lacks it.
+                if (!RadioPulse.OffAir(building)) unpoweredStation = true;
                 continue;
             }
             stations.Add(radio);

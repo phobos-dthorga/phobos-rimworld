@@ -153,6 +153,8 @@ public static class VehicleHf
     /// <summary>The HF set this vehicle carries, fitted and powered, or null.</summary>
     public static VehicleHfSetDef? SetOf(VehiclePawn vehicle)
     {
+        // Radio 0.300.0 (PU5): tripped by a nuclear pulse, the vehicle's radio is off until reset or a day passes.
+        if (RadioPulse.Tripped(vehicle)) return null;
         if (vehicle.GetComp<CompPhobosVehicleSystems>() is not { } systems || !Feeds.Works(systems, Grant)) return null;
         foreach (VehicleHfSetDef set in DefDatabase<VehicleHfSetDef>.AllDefsListForReading)
             if (systems.Fittings.Grants(set.needsGrant)) return set;

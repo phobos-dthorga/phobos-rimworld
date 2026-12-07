@@ -94,6 +94,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.526.0] - 2026-12-07 - Draft
+
+The nuclear pulse's event (the owner's cards of 7 Dec 2026). No setting is new.
+
+### Added
+
+- **Every nuclear burst on a map is told, whatever the radiation setting** (docs/development/nuclear-pulse-and-radio.md, PU1): for
+  modders, NuclearBursts.Happened, told by RadiationBursts.Burst before its dose, for D'thorga Radio Framework 0.300.0 to knock radios
+  off the air. Antimatter bursts tell nothing. Nothing in play changes without the Radio Framework.
+
 ## [0.515.0] - 2026-12-07 - Draft
 
 ### Added

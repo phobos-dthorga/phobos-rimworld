@@ -695,4 +695,9 @@ public static class RadioDebugActions
     [DebugAction(Category, "Nuclear sky blackout over this home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void NuclearSkyHere() => Phobos.Framework.Health.SkyBlackouts.Tell(Find.CurrentMap.Tile,
         new Phobos.Framework.Health.PhobosSkyBlackout { radiusKm = 800f, peakDbAt10MHz = 30f, fadeHours = 3f }, "the dev action");
+
+    /// <summary>Radio 0.300.0 (PU1): a nuclear burst's pulse at the clicked cell, through the same event every burst on a map tells; nothing
+    /// is struck, nobody is dosed.</summary>
+    [DebugAction(Category, "Nuclear pulse here (radios only)", actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void NuclearPulseHere() => Phobos.Framework.Health.NuclearBursts.Tell(Find.CurrentMap, Verse.UI.MouseCell(), "the dev action");
 }

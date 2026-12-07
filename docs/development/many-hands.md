@@ -77,7 +77,8 @@ a wreck, pumping and purging a tank), so slice 2 moved them. A new task of ours 
 These stay one pawn: one seat, console, tool or place to stand, or something one person does.
 
 - **Radio**: every call, watch, chat, broadcast, contest, expedition, trade, SSTV, tape, logbook, letter, mail, code book, lesson,
-  masterwork and desk task; listening; reading tapes and notes; taking a joint picture; talking in person.
+  masterwork and desk task; listening; reading tapes and notes; taking a joint picture; talking in person; resetting a set a nuclear
+  pulse tripped (one front panel; Radio 0.300.0).
 - **Personal**: sleeping in a bunk, entering and leaving a cabin, visiting, eating or drinking from a vehicle, claiming a vehicle,
   taking the wheel, taking cover, filing a book or paper, reading identity cards, taking personal effects, reading the weather.
 - **Carrying one person**: to a litter, out of a crash site.

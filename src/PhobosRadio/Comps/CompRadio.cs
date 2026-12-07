@@ -324,6 +324,8 @@ public class CompRadio : ThingComp
                 icon = Phobos.Radio.UI.RadioTextures.StandingOrders,
                 action = () => Find.WindowStack.Add(new Phobos.Radio.UI.Dialog_PhobosStandingOrders(this)),
             };
+            // Radio 0.300.0 (PU3): unplug this station's antennas, or every station's, before a nuclear strike.
+            foreach (Gizmo gizmo in RadioPulse.Gizmos(this)) yield return gizmo;
             yield break;
         }
         // A radio built into a vehicle (Radio 0.10.0): its bars, while the net counts it (a tie-in may say it is not fitted).
@@ -372,7 +374,12 @@ public class CompRadio : ThingComp
             sb.AppendLine("PhobosRadioTinker_Inspect".Translate((tunedBy ?? "?").Named("NAME"), RadioRulesDef.Current.tuneGainDb.ToString("0.#").Named("DB"),
                 (tunedUntil - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve());
         var powerComp = parent.TryGetComp<CompPowerTrader>();
-        if (powerComp != null && !Services.RadioFlare.Works(parent))
+        // Radio 0.300.0 (PU1, PU3): tripped by a nuclear pulse, or unplugged: what it waits for, in place of power.
+        if (Services.RadioPulse.InspectLine(parent) is { } offAir)
+        {
+            sb.Append(offAir);
+        }
+        else if (powerComp != null && !Services.RadioFlare.Works(parent))
         {
             sb.Append("PhobosRadio_StationWaitingPower".Translate());
         }

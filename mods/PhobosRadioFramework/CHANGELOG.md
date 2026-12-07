@@ -62,6 +62,35 @@ published yet. unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.300.0] - 2026-12-07 - Draft
+
+The nuclear pulse on the map and in the region (the owner's cards of 7 Dec 2026). No setting is new. Needs D'thorga Framework 0.526.0.
+
+### Added
+
+- **A nuclear blast on the map knocks radios off the air for a while, and nothing is broken** (docs/development/nuclear-pulse-and-radio.md,
+  PU1, PU5 and PU20; the owner: "outcomes that disable things temporarily"). Stations, amplifiers, radars and jammers are tripped by
+  odds from 95% at the blast to 50% at the map's far side, running vehicles' radios by 57% to 30%, hand-helds by 14% to 8%. A letter
+  lists what went off, why and how it comes back. Every figure is authored.
+- **A colonist on radio watch resets a tripped set in a quarter of an hour, or it comes back by itself within a day** (PU2, the owner's
+  card 1). A hand-held's carrier switches it on again within the hour. One pair of hands: one front panel.
+- **Unplug antennas, and Unplug every antenna, on every station** (PU3): an unplugged station is off the air and safe from the pulse,
+  until plugged back in. Both buttons borrow our coax pictures until their own are drawn.
+- **The game's EMP knocks radios off the air the same way, once** (PU7): the missile mod's tactical warheads, an EMP grenade or shell.
+- **Towns near a large nuclear blast fall silent for one to four days, and come back** (PU12 and PU13; card 4): within a quarter of its
+  darkened sky. A town you share research or mail with is silenced too, three days at most. It is mended as any other silence. Towns
+  further off remember the flash in their past.
+- **Relay masts and relay posts near a large blast are knocked out for a day** (PU17): calls and data do not pass through them until
+  they are back, or a caravan there uses Reset the relay.
+- **The over-the-horizon radar sees less under a darkened sky** (PU8, owed since 0.276.0): its beam takes the sky's added loss
+  out and back.
+- For testing, the dev menu's Nuclear pulse here (radios only). Nuclear sky blackout over this home now knocks out towns and relays too.
+  For modders: RadioPulse, and IRadioPulseTaker for things a burst reaches beyond buildings and colonists.
+
+### Save compatibility
+
+- Safe to add to a running colony. What is off the air and what is unplugged is saved; removing the mod leaves entries the game drops.
+
 ## [0.282.0] - 2026-12-07 - Draft
 
 ### Added

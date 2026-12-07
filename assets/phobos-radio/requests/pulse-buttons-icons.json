@@ -1,0 +1,74 @@
+[
+ {
+  "name": "pulse-unplug",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A thick black coaxial cable with a round silver plug on its end, pulled a short way out of a round silver socket on a small dark grey metal box, a small gap between them. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a thick black coaxial cable with a round silver plug on its end, pulled a short way out of a round silver socket on a small dark grey metal box, a small gap between them",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2901,
+   2902,
+   2903,
+   2904
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/PulseUnplug.png",
+   "why": "a station's \"Unplug antennas\" button (Radio Framework 0.300.0, PU3), which borrows the coax icon until now. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "pulse-unplug-all",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Three thick black cables side by side, each with a round silver plug hanging loose below a row of three empty round silver sockets on a long dark grey panel. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "three thick black cables side by side, each with a round silver plug hanging loose below a row of three empty round silver sockets on a long dark grey panel",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2905,
+   2906,
+   2907,
+   2908
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/PulseUnplugAll.png",
+   "why": "the stations' \"Unplug every antenna\" button (Radio Framework 0.300.0, PU3), which borrows the heavy hardline icon until now. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "pulse-reset-relay",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small grey metal radio box on a short thin mast, a round green lamp lit on its front, and a curved green arrow circling round it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small grey metal radio box on a short thin mast, a round green lamp lit on its front, and a curved green arrow circling round it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2909,
+   2910,
+   2911,
+   2912
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/PulseResetRelay.png",
+   "why": "a caravan's \"Reset the relay\" button (Radio Framework 0.300.0, PU17), which borrows the clean signal bars until now. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ }
+]

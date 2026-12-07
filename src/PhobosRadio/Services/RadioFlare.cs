@@ -77,6 +77,8 @@ public static class RadioFlare
     /// </summary>
     public static StationPower PowerOf(Thing thing)
     {
+        // Radio 0.300.0 (PU1, PU3): tripped by a nuclear pulse, or unplugged by the player: off the air, whatever its power.
+        if (RadioPulse.OffAir(thing)) return StationPower.None;
         if (thing.TryGetComp<CompPowerTrader>() is not { } power || power.PowerOn) return StationPower.Grid;
         if (!thing.Spawned) return StationPower.None;
         if (thing.TryGetComp<CompFlickable>() is { SwitchIsOn: false }) return StationPower.None;

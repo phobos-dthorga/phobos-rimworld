@@ -48,6 +48,8 @@ public static class CarriedRadios
     /// <summary>The first rule's answer that has one; with none, in use.</summary>
     public static CarriedRadioUse UseOf(Pawn carrier, CompRadio radio)
     {
+        // Radio 0.300.0 (PU5, PU7): a vehicle whose radio a nuclear pulse or the game's EMP tripped.
+        if (RadioPulse.Tripped(carrier)) return CarriedRadioUse.Off;
         foreach (var rule in rules)
         {
             if (rule.UseOf(carrier, radio) is { } use) return use;

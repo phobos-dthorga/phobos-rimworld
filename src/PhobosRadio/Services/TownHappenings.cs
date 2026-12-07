@@ -18,6 +18,8 @@ public static class TownHappeningDefOf
     public static PhobosTownEventDef PhobosRadio_PastPlayGiven = null!;
     public static PhobosTownEventDef PhobosRadio_PastPlayNewOwners = null!;
     public static PhobosTownEventDef PhobosRadio_PastPlaySetTaken = null!;
+    public static PhobosTownEventDef PhobosRadio_PastPlayPulse = null!;
+    public static PhobosTownEventDef PhobosRadio_PastPlayPulseSeen = null!;
 
     static TownHappeningDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(TownHappeningDefOf));
 }
@@ -82,6 +84,42 @@ public static class TownHappenings
             else if (TownSavings.Next(town, held) is { } next) TownSavings.Put(town, held, next.price * share, ours: false);
         }
         return TownPast.Add(town, held, what, about?.defName, told: false);
+    }
+
+    /// <summary>
+    /// A nuclear burst's pulse silenced every radio the town sends on, for <paramref name="days"/> (Radio 0.300.0; docs/development/
+    /// nuclear-pulse-and-radio.md, PU12): mended as any other silence, by time, a gift, talking them through or the colony's own hands. Unlike
+    /// <see cref="Happen"/>, a town LR5 spares is silenced too, as the owner chose (card 4, 7 Dec 2026): the caller gives it fewer days. A part
+    /// already silent is left as it was. Null when it had nothing on the air.
+    /// </summary>
+    internal static TownEvent? Pulse(Settlement town, int days)
+    {
+        List<PhobosTownRadioPartDef> sends = TownRadios.PartsOf(town).Where(static part => part.bands.Count > 0).ToList();
+        if (sends.Count == 0) return null;
+        TownRadio held = TownRadios.Held(town);
+        TownPast.Keep(town, held);
+        TownRadios.ToChange(town);
+        int today = TownRadios.Today, most = TownRadios.Worked().Contains(town.ID) ? Rules.worstDaysInUse : int.MaxValue, added = 0;
+        foreach (PhobosTownRadioPartDef part in sends)
+        {
+            if (held.down.Exists(each => each.part == part)) continue;
+            held.down.Add(new TownDown { part = part, from = today, until = today + System.Math.Max(1, System.Math.Min(most, days)) });
+            added++;
+        }
+        // The same burst told twice (on its map, then to the region) is remembered once.
+        if (added == 0) return null;
+        TownRadios.Changed(held);
+        return TownPast.Add(town, held, TownHappeningDefOf.PhobosRadio_PastPlayPulse, null, told: false);
+    }
+
+    /// <summary>A town far enough from a large burst to keep its radios saw the flash, and remembers it (Radio 0.300.0, PU13). Null when its
+    /// past already holds that night from today.</summary>
+    internal static TownEvent? SawFlash(Settlement town)
+    {
+        TownRadio held = TownRadios.Held(town);
+        List<TownEvent> past = TownPast.Keep(town, held);
+        if (past.Exists(static each => each.def == TownHappeningDefOf.PhobosRadio_PastPlayPulseSeen && each.year == TownPast.YearNow)) return null;
+        return TownPast.Add(town, held, TownHappeningDefOf.PhobosRadio_PastPlayPulseSeen, null, told: false);
     }
 
     static bool EnemyNear(Settlement town) => Find.WorldObjects.Settlements.Any(other => other.Faction is { IsPlayer: false } enemy && enemy != town.Faction && enemy.HostileTo(town.Faction)

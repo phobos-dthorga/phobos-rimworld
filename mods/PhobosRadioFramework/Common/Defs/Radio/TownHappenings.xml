@@ -158,4 +158,33 @@
       <li>It missed {TOWN} and hit the good potato field. There was soup for a week, with bits in it.</li>
     </lines>
   </Phobos.Radio.PhobosTownEventDef>
+  <!-- Radio 0.300.0 (docs/development/nuclear-pulse-and-radio.md, PU12 and PU13; the owner, 7 Dec 2026): a nuclear burst's pulse silenced
+       the town for some days, or a town further off saw the flash. Nothing in them is broken for good. Words are the agent's [A]. -->
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayPulse</defName>
+    <label>silenced by a nuclear flash</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <radio>true</radio>
+    <breaks>All</breaks>
+    <lines>
+      <li>A white flash filled the sky, and every radio in {TOWN} died in the same moment. Nothing was burnt. It took days of fuses and patience to bring them back one by one.</li>
+      <li>Sparks jumped from the aerials of {TOWN} the night of the blast. {PERSON} spent the next days resetting every set in town.</li>
+      <li>When the bomb went off, the sets of {TOWN} went quiet with a crackle. The oldest one, all valves, was the first to come back.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayPulseSeen</defName>
+    <label>saw a far nuclear flash</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <lines>
+      <li>One night the sky over the horizon lit up white, and the radio of {TOWN} hissed and went quiet for hours.</li>
+      <li>{PERSON} was on watch the night of the far flash. The low bands faded to nothing, and came back by morning.</li>
+      <li>They still talk in {TOWN} of the night the sky glowed, and the radio would not carry until dawn.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
 </Defs>

@@ -49,7 +49,8 @@ public static class PawnHandhelds
         for (int i = 0; i < found.Count; i++)
         {
             CompRadio radio = found[i];
-            if (radio.Props.isStation) continue;
+            // Radio 0.300.0 (PU1): a hand-held tripped by a nuclear pulse is off until its carrier switches it on again.
+            if (radio.Props.isStation || RadioPulse.Tripped(radio.parent)) continue;
             if (radio.parent is Apparel { Wearer: not null })
             {
                 firstWorn ??= radio;

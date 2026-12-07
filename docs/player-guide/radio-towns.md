@@ -64,6 +64,11 @@ The **Radio** tab lists them by year, and the station's Log keeps them. These ol
 - **Call its faction** with someone good at **Construction** at home, and talk them through it for an hour. They are back within a day.
 - **Go there with 2 components** and someone good at Construction, and press the button on the **Radio** tab. They are back at once, for up to 8 goodwill.
 
+**A large nuclear blast silences towns near it** (within about a quarter of the area its sky darkens): every radio they send on goes
+quiet for one to four days, then comes back, mended as any other. A town you share research or mail with is silent three days at most.
+Towns further off remember seeing the flash. Your relay masts and relay posts nearby are knocked out for a day, or until a caravan
+there uses **Reset the relay**.
+
 ### How a town gets a new radio
 
 - **It saves up.** The tab says for what, and how far along it is. **A gift counts for all its worth**; a twentieth of your trade there counts too. Once you have helped, **Gifts are for** chooses what.

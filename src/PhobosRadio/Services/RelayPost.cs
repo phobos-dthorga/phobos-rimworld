@@ -83,6 +83,7 @@ public class Outpost_PhobosRelayPost : Outpost, IGroundSite, IDataRelaySite, IMa
         foreach (Gizmo gizmo in DataRelays.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in GroundStations.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in Mailboxes.ForCaravan(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in RadioPulse.ForCaravan(caravan, this)) yield return gizmo;
     }
 
     static readonly PhobosRelayPostExtension Defaults = new();

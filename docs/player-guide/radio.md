@@ -241,6 +241,21 @@ It is about 50 degrees wide, and does not see over the horizon: height helps mor
 - **A battery that has cut out gathers some charge before it starts the station again.**
 - Two settings switch off the lead-acid battery's wear and freezing.
 
+## A nuclear blast's pulse
+
+**A nuclear blast on your map knocks radios off the air for a while. Nothing is broken.** Its pulse surges through antennas, feed lines
+and power cables: sets cut out, fuses blow. A letter lists what went off.
+
+- **Stations, amplifiers, radars and jammers** are hit most: nearly all near the blast, about half at the map's far side. **Hand-helds**
+  rarely: their carrier switches them on again within the hour. **A vehicle's radio** only while its engine runs; parked, it is spared.
+- **Back on the air**: a colonist on **radio watch** resets a set in a quarter of an hour, before any other radio watch work; or it comes
+  back by itself within a day. The station's pane says which it waits for.
+- **Unplug antennas** on a station takes it off the air and keeps it safe from the pulse; **Unplug every antenna** does every station at
+  once, before a strike, and then **Plug every antenna back in**.
+- **An EMP grenade or shell** knocks a set off the air the same way, once.
+- **Large blasts reach the region too**: see [towns](radio-towns.md#towns-that-change). To try it, the dev menu's **Nuclear pulse here
+  (radios only)** strikes nothing and doses nobody.
+
 ## Try it
 
 1. Wear a VHF hand-held and walk outside, behind a stone wall, then into a mountain. Watch the bars, the reason, and the line.

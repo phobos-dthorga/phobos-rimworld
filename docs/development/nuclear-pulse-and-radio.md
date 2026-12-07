@@ -1,7 +1,9 @@
 # A nuclear burst's pulse and sky, against radios, towns, mail and data (7 Dec 2026)
 
-**Status (7 Dec 2026):** **slice 1, the sky, is built** (PU8, PU15, PU16, PU18; Radio Framework, D'thorga Framework and D'thorga
-Patches, test row 2051; [as built](#slice-1-as-built-7-dec-2026)), not yet tested in game. Every other row waits for the owner's word;
+**Status (7 Dec 2026):** **the sky, the map and the world are built**: slice 1 (PU8, PU15, PU16, PU18; test row 2051;
+[as built](#slice-1-as-built-7-dec-2026)), and the map and world slices together (PU1, PU2, PU3, PU5, PU7, PU12, PU13, PU17, PU20;
+Radio Framework 0.300.0, D'thorga Framework 0.526.0, test rows 2081 to 2084; [as built](#the-map-and-the-world-as-built-7-dec-2026)).
+Not built: PU4 (hardened kit, waits on its art), PU6, and the high bursts' slice (PU10, PU11, PU14, PU19), each on the owner's word;
 the owner's six answers are [below](#the-owners-answers-7-dec-2026).
 
 The owner, 7 Dec 2026 [O]: **"One thing I'd like to implement with regard to the nuclear, radio, and possibly radiation code is EMP
@@ -199,7 +201,8 @@ What differs from the rows above, and what was chosen in building:
 - **PU18**: the HF bands tab gains a note with when this station's lowest and highest bands come back; the rose on the world map
   takes the loss too.
 - **A letter** when one begins, while the colony has an HF station, naming the place and the reach.
-- **Not yet**: the over-the-horizon radar's own sky look does not take the loss (it reads its table directly); PU9's fallout tail is
+- **Since Radio 0.300.0** the over-the-horizon radar's own sky look takes the loss too, twice (out and back), as its sky loss is
+  counted. PU9's fallout tail is
   folded into the fade, as planned.
 - **Saved**: each darkened sky, in the radio's `GameComponent_PhobosNuclearSky`; dropped once even 1.8 MHz is under 0.5 dB. Safe to add
   mid-game; removing the Radio Framework leaves an unused entry the game drops.
@@ -207,6 +210,57 @@ What differs from the rows above, and what was chosen in building:
   once a game hour a pass over the list. **Owed**: a `perf.py` recording around a strike on the owner's colony (ask first).
 - **For testing**: the dev menu's "Nuclear sky blackout over this home" (Phobos Radio) tells the same event with the extinction-class
   figures, striking nothing.
+
+## The map and the world as built (7 Dec 2026)
+
+The owner, 7 Dec 2026: **"Okay, let's implement Slices #1 and #2"**, meaning the first two rows of the agent's table of remaining slices
+(the world, then the map), built together as one change. What differs from the rows above, and what was chosen in building:
+
+- **Where a burst is told**: every nuclear burst on a map already passes through Framework's `RadiationBursts.Burst`, which now tells
+  `NuclearBursts.Happened` first, **whatever the radiation setting**. Antimatter bursts tell nothing. The sky event of slice 1
+  (`SkyBlackouts`) carries the region: towns and relays. The radio keeps everything (`RadioPulse`); Framework keeps nothing.
+- **PU1, who is hit** [authored]: each of the colony's radio buildings (radio, amplifier, radar, jammer), its colonists' hand-helds and
+  its running vehicles with a radio, once per burst, by odds that fall from the burst to the map's far side:
+
+  | Exposure | Odds at the burst | At the map's far side | Off the air for, with nobody to reset it |
+  | --- | --- | --- | --- |
+  | A station, amplifier, radar or jammer (long antenna, feed line, mains) | 95% | 50% | a day |
+  | A running vehicle's radio (PU5) | 57% | 30% | a day |
+  | A hand-held, worn or carried (short whip, battery) | 14% | 8% | an hour: its carrier switches it on again |
+
+  The whole map counts: a burst's pulse reaches far beyond a map's few hundred metres [P, §§ on the pulse above]. The odds are
+  authored, after the coupling the sources describe; antenna height and feed length are not weighed yet [A: simpler].
+- **Off the air** is one test, at the top of `RadioFlare.PowerOf` (every radio, station and amplifier asks it), and in the radar's,
+  the jammer's, the hand-helds' and a vehicle's own checks; the network then works without it. Nothing is broken and no part loses
+  health.
+- **PU2**: "Reset sets the pulse tripped", radio watch work, first in its list: a quarter of an hour at the set; or by itself after a
+  day (the owner's card 1). **One pair of hands** (one front panel; `docs/development/many-hands.md`).
+- **PU3**: every station has **Unplug antennas** (a toggle) and **Unplug every antenna** / **Plug every antenna back in** (every
+  station on the map). An unplugged station is off the air and cannot be tripped; the letter counts it as spared. The buttons borrow
+  our coax pictures until their own are drawn in a local night run (`assets/phobos-radio/requests/pulse-buttons-icons.json`).
+- **PU5**: running is judged as the vehicle's own pulse judges it (NK4). A tripped vehicle's local radio and HF set are off.
+- **PU7**: the game's EMP on the colony's radio building, vehicle or colonist (IRBM's tactical warheads, an EMP grenade) trips it the
+  same way, once, through a postfix on the game's stun damage worker. **This reaches every EMP, not only a nuclear one** [A]: an EMP
+  grenade at a station now takes it off the air too.
+- **PU12** [authored]: towns within a quarter of a large burst's darkened sky (100 km for Rimatomics' high yield, 200 km for the
+  extinction-class warhead) lose every radio they send on for one to four days by distance; a town struck on its own map, four.
+  A town LR5 spares (research or mail under way) is silenced too, **three days at most** (the owner's card 4); one the colony works
+  with, a week at most, as before. Mended as any other silence: time, a gift, talking them through, own hands.
+  `TownHappenings.Pulse`, remembered as "silenced by a nuclear flash".
+- **PU13**: towns further off but within the darkened sky remember seeing the flash (once a year each); towns that have the colony's
+  mail write of either. No new request for help: the existing ways to mend a town already answer it.
+- **PU17**: the colony's relay masts and relay posts within the same quarter are knocked out for a day; a caravan there has **Reset
+  the relay**. A relay out passes nothing on (`RelayNodes.CanRelay`). Satellites wait for the high bursts' slice (PU14).
+- **PU20**: one letter per burst on a home map, listing the sets off the air, why, and how they come back.
+- **Not chosen**: a second trip from a later burst while one is out (one knock until it is back); enemies' radios (only the colony's
+  are weighed, so a strike never decides a raid's odds through our code).
+- **For testing**: the dev menu's **Nuclear pulse here (radios only)** tells the map's event at the clicked cell, striking nothing and
+  dosing nobody. **Nuclear sky blackout over this home** now also knocks out towns and relays within 200 km.
+- **Saved**: tripped things and relays with when each is back, and unplugged stations, in the radio's
+  `GameComponent_PhobosRadioPulse`; towns in their own `TownDown`. Safe to add mid-game.
+- **Cost as built**: per burst, one pass over the colony's buildings and colonists on that map, and over the world's towns and relays.
+  While anything is out, a dictionary look per power question about a radio, and four times an hour a pass over what is out; with
+  nothing out, a count read. **Owed**: a `perf.py` recording around a strike on the owner's colony (ask first).
 
 ## An order of slices [A]
 
