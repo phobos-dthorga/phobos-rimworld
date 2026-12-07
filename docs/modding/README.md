@@ -27,4 +27,5 @@ each. Players start at [the player guide](../player-guide/README.md) instead.
 - [Mail and data](mail-and-data.md): friends by letter, letters the world writes, buttons, folders, tapes, and orders and filters for the radio station's lists, with an example mod in
   [`examples/DthorgaMailExample`](../../examples/DthorgaMailExample/README.md).
 - [D'thorga Vehicles](vehicles.md): loadouts for your own vehicles, and where the designs are.
+- [VehicleRaid Framework lists](vehicleraid-lists.md): templates for its six tabs, to send your own vehicles with other factions.
 - [D'thorga Water Tap](water-tap.md): another building that fills bottles, in XML.

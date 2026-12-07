@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Template for VehicleRaid Framework's "Configure Gravship Thrusters" window, from D'thorga Vehicles (dthorga): the hover speed each
+  thruster adds to a raiding gravship, which is the sum of all its thrusters. A key is the thruster building's defName, as the
+  game's Def inspector (development mode) shows it; a thruster with no entry keeps VehicleRaid's own speed.
+-->
+<VRF_NaturalRaidPreset formatVersion="2">
+  <Settings>
+    <thrusterSpeedSettings>
+      <keys>
+        <li>MyMod_BigThruster</li>
+      </keys>
+      <values>
+        <li>2.5</li>
+      </values>
+    </thrusterSpeedSettings>
+  </Settings>
+</VRF_NaturalRaidPreset>

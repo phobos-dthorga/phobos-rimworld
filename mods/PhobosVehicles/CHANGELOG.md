@@ -4,6 +4,17 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.145.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Outlanders and pirates field our armed trucks and aircraft, with VehicleRaid Framework** (the owner's choices of 8 Dec 2026;
+  VR7): the Talus tipper, Busbar generator set, Kelly drill rig, Ullage tanker and C-27J Spartan join the Osprey in its raid,
+  settlement, outpost and ambush lists. Each arrives fitted with one of a few gun and armour loadouts. Bigger raids only for the
+  drill rig, tanker and aircraft. Nothing you set in its window changes; untick any of them there.
+- **Templates for your own VehicleRaid lists**: six commented files, one per tab, in Mods/VehicleRaid/Templates, with a guide in
+  the D'thorga modding docs. They are never loaded by themselves.
+
 ## [0.144.1] - 2026-12-08 - Draft
 
 ### Fixed

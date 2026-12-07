@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Template for VehicleRaid Framework's Hover Config tab, from D'thorga Vehicles (dthorga): VehicleRaid's own flight for a vehicle
+  that has none. Added at start-up, so it takes effect after a restart. Leave out aircraft that already fly by their own mod: two
+  flight systems on one vehicle may fight each other.
+-->
+<VRF_NaturalRaidPreset formatVersion="2">
+  <Settings>
+    <hoverConfigs>
+      <li>
+        <!-- The vehicle's own defName (not its PawnKind). -->
+        <vehicleDefName>MyMod_Gunship</vehicleDefName>
+        <enabled>true</enabled>
+        <!-- Hover, Airplane or Gravship. -->
+        <flightType>Hover</flightType>
+        <!-- Ticks to land. -->
+        <maxTicks>600</maxTicks>
+        <maxTicksVertical>400</maxTicksVertical>
+        <maxTicksPropeller>800</maxTicksPropeller>
+        <hoverMoveSpeed>4.5</hoverMoveSpeed>
+        <hoverAltitude>4</hoverAltitude>
+        <hoverShadowOffset>1.5</hoverShadowOffset>
+        <hoverBobAmount>0.22</hoverBobAmount>
+        <hoverBobSpeed>2</hoverBobSpeed>
+        <hoverRotationSpeed>60</hoverRotationSpeed>
+        <angularVelocityPropeller>59</angularVelocityPropeller>
+      </li>
+    </hoverConfigs>
+  </Settings>
+</VRF_NaturalRaidPreset>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Template for VehicleRaid Framework's Ambush tab, from D'thorga Vehicles (dthorga). Vehicles that ambush the player's caravans.
+  Copy into a NaturalRaidPresets folder of your own mod, change the names, and start the game. It only adds what is missing:
+  nothing the player set in VehicleRaid's window changes. Several factions: repeat the faction's <li>.
+-->
+<VRF_NaturalRaidPreset formatVersion="2">
+  <Settings>
+    <factionConfigs>
+      <li>
+        <!-- The faction's defName: OutlanderCivil, OutlanderRough, Pirate, TribeCivil, TribeRough, Empire... -->
+        <factionDefName>Pirate</factionDefName>
+        <ambushBudget>600</ambushBudget>
+        <ambushUseManualBudget>true</ambushUseManualBudget>
+        <ambushVehicleEntries>
+          <li>
+            <!-- The vehicle: its vehicle defName followed by _PawnKind. -->
+            <vehicleKindDefName>MyMod_Truck_PawnKind</vehicleKindDefName>
+            <enabled>true</enabled>
+            <!-- Points it costs out of the raid's vehicle share. 0 lets VehicleRaid estimate it. -->
+            <combatPowerOverride>250</combatPowerOverride>
+            <!-- Only in raids at least this big; maxRaidPoints 0 means no ceiling. -->
+            <minRaidPoints>800</minRaidPoints>
+            <maxRaidPoints>0</maxRaidPoints>
+            <!-- Fuel it arrives with, in percent. -->
+            <fuelPercent>60</fuelPercent>
+            <!-- One loadout is picked at random each time it spawns. List every prerequisite node as well:
+                 a node whose prerequisites are missing is skipped, with a warning in the log. -->
+            <upgradeLoadouts>
+              <li>
+                <nodeKeys>
+                  <li>MyGunRing</li>
+                  <li>MyRingGun</li>
+                </nodeKeys>
+              </li>
+              <li>
+                <nodeKeys>
+                  <li>MyArmouredCab</li>
+                </nodeKeys>
+              </li>
+            </upgradeLoadouts>
+          </li>
+        </ambushVehicleEntries>
+      </li>
+    </factionConfigs>
+  </Settings>
+</VRF_NaturalRaidPreset>
