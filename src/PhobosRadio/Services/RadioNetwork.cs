@@ -336,7 +336,11 @@ public static class RadioOverheardRaiders
                 (low + "-" + high).Named("COUNT"), RadarWarning.CompassOf(bearing).Named("BEARING"), delay.ToStringTicksToPeriod().Named("TIME"),
                 map.Parent.LabelCap.Named("COLONY")).Resolve();
             // Framework 0.534.0 (VR2): what was made out of their talk says they may have vehicles with them.
-            if (RaidVehicles.MayBring(faction)) text += "\n\n" + "PhobosRadio_RaidMayBringVehicles".Translate(faction.Name.Named("FACTION")).Resolve();
+            // Radio 0.332.0 (VR14): with the raid's home town known (LM1), the talk names where its vehicles set out from.
+            if (RaidVehicles.MayBring(faction))
+                text += "\n\n" + (RaidHomes.For(fi.parms) is { } home
+                    ? "PhobosRadio_RaidVehiclesFromTown".Translate(faction.Name.Named("FACTION"), home.LabelCap.Named("TOWN"))
+                    : "PhobosRadio_RaidMayBringVehicles".Translate(faction.Name.Named("FACTION"))).Resolve();
         }
         else
         {

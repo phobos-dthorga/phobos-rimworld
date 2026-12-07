@@ -34,7 +34,8 @@ public sealed record TownSheetFacts(
     IReadOnlyList<string> Has,
     IReadOnlyList<string> Lacks,
     long? PricesAt,
-    bool PricesOld);
+    bool PricesOld,
+    string VehiclesLine = "");
 
 /// <summary>
 /// Reads a town's sheet (Radio 0.280.0, MA64). Presentation asks for it; it decides nothing.
@@ -87,7 +88,20 @@ public static class TownSheet
             along?.Next.SetLabel, alongStep, TownLosses.DefenderShare(town), TownLosses.PaneLine(town),
             faction?.PlayerGoodwill ?? 0, faction == null || faction.IsPlayer ? "" : faction.PlayerRelationKind.GetLabelCap(), faction == null ? 0 : RadioFavours.Owed(faction),
             stage, stages.stages.Count, stages.LabelOf(stage), tieNext, has, lacks,
-            prices?.at, prices != null && TownPrices.AgeOf(prices) == PriceAge.Old);
+            prices?.at, prices != null && TownPrices.AgeOf(prices) == PriceAge.Old, VehiclesLine(town, stage));
+    }
+
+    /// <summary>
+    /// What the colony may expect of the town's vehicles under VehicleRaid Framework (Radio 0.332.0, VR11 in docs/development/vehicleraid-tie-in.md): nothing known
+    /// until the town is known by letters; then about how many it keeps and how often; once familiar, of what kinds too. Empty without VehicleRaid, or when it keeps none.
+    /// </summary>
+    static string VehiclesLine(Settlement town, int tieStage)
+    {
+        if (TownVehicles.Guess(town) is not { } guess) return "";
+        if (tieStage < 1) return "PhobosRadioSheet_VehiclesUnknown".Translate().Resolve();
+        string line = "PhobosRadioSheet_Vehicles".Translate(guess.About.Named("COUNT"), guess.Chance.ToStringPercent().Named("CHANCE")).Resolve();
+        if (tieStage >= 2 && guess.Kinds.Count > 0) line += "\n" + "PhobosRadioSheet_VehicleKinds".Translate(string.Join(", ", guess.Kinds).Named("KINDS")).Resolve();
+        return line;
     }
 
     /// <summary>What changes a sheet: the town's radios, the mail, or the prices.</summary>

@@ -130,6 +130,8 @@ public sealed class Window_TownSheet : KitPanel
             Widgets.Label(new Rect(bar.xMax + 8f, y - 2f, area.width - bar.width - 12f, 18f), "PhobosRadioSheet_FightersShare".Translate(((float)facts.FighterShare).ToStringPercent().Named("SHARE")));
         y += BarHigh + 6f;
         Text(area, ref y, facts.FightersLine.Length > 0 ? facts.FightersLine : "PhobosRadioSheet_FightersFull".Translate().Resolve(), KitColours.Quiet);
+        // Radio 0.332.0 (VR11): its vehicles, as far as they are known.
+        if (facts.VehiclesLine.Length > 0) Text(area, ref y, facts.VehiclesLine, KitColours.Quiet);
         y += Gap;
         Heading(area, ref y, "PhobosRadioSheet_Trade");
         if (facts.PricesAt is not { } at)

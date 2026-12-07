@@ -1,6 +1,6 @@
 # VehicleRaid Framework tie-in (NM15)
 
-**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026); VR5 built (Framework 0.535.0, Vehicles 0.144.0). VR6 to VR9 chosen by the owner (question card, 8 Dec 2026, all four); VR9 built (Framework 0.537.0); VR7 built (Vehicles 0.145.0, by phobos-rimworld-2b, handed over by this session), and its Companion plugin (D'thorga VehicleRaid Lists, Companion 0.163.0); VR10 built (Vehicles 0.146.0); VR6 and VR8 next. This session (phobos-rimworld-b9) holds the tie-in from 8 Dec 2026, on the owner's word.
+**Status (8 Dec 2026):** VR1 built (Framework 0.533.0); VR2 built (Framework 0.534.0, Radio 0.324.0); VR3 and VR4 found to work through what we have already, by code reading, so no code for them (owner: "Continue with VR2, VR3, and VR4", 8 Dec 2026); VR5 built (Framework 0.535.0, Vehicles 0.144.0). VR6 to VR9 chosen by the owner (question card, 8 Dec 2026, all four); VR9 built (Framework 0.537.0); VR7 built (Vehicles 0.145.0, by phobos-rimworld-2b, handed over by this session), and its Companion plugin (D'thorga VehicleRaid Lists, Companion 0.163.0); VR10 built (Vehicles 0.146.0); VR6 and VR8 next. Session phobos-rimworld-b9 held the tie-in and released it with its handoff; **phobos-rimworld-bc holds it from 8 Dec 2026**, on the owner's "Let's continue!". VR11 to VR14 (the living towns, [below](#with-the-living-towns-vr11-to-vr15-8-dec-2026)) are recorded, not built; VR15 is speculative.
 
 **The owner's word:** "Switch on and build the tie-in" (Decisions page, 8 Dec 2026), and "Make it a soft-dep though" the same day. The study
 behind it is in [new-mods-review-2026-12-07.md](new-mods-review-2026-12-07.md#vehicleraid-framework-studied-nm15-8-dec-2026).
@@ -27,6 +27,43 @@ its public source stops in May 2026, so after each of its updates the names are 
 | VR8 | **Its settlements and outposts** in our town help, dispatches and scouting | Next |
 | VR9 | **Its Hover Config list shows only what can fly**: our vehicles that cannot fly are left out while that list is drawn (`Patch_VehicleRaid_HoverList` in `PhobosFramework.Vehicles/Service/VehicleRaidHoverList.cs`). The rule is `PhobosRaidVehicle.FitForRaids`, shared with VR5, or the Def is an aircraft. Its other readers of the list are none in its 28 Nov 2026 build, and the filter is on only during that draw. Cost: one filtered copy, kept while its list is the same | **Built** (Framework 0.537.0) |
 | VR10 | **Every vehicle of the mods we tie into, in its lists too**: a second list based on ours, with each land and air vehicle of 19 tied vehicle mods (about 65 vehicles) for outlanders and pirates in all four lists, one preset per mod in `Mods/VehicleRaidTied/<Mod>/NaturalRaidPresets`, loaded only when that mod and VehicleRaid are both active. Boats, trains and mods we don't tie into are left out. Made with D'thorga VehicleRaid Lists' writer. Details below | **Built** (Vehicles 0.146.0) |
+| VR11 | **A town's vehicles on its card** (VR8's first part): "Its vehicles" beside "Its fighters", as far as you know the town | Recorded |
+| VR12 | **A town's vehicles sized to the town**: its settlement and outpost vehicle budget scaled by the town's people and the losses it still feels | Recorded; one patch, waits for the owner's card |
+| VR13 | **Lost raid vehicles count against their home town** (LM4's way) | Recorded |
+| VR14 | **Convoy chatter names its town** (VR6 on LM1) | Recorded; after jam21's jammer raids land |
+| VR15 | **A town's aircraft named on our radar** [A, speculative] | Recorded |
+
+## With the living towns, VR11 to VR15 (8 Dec 2026)
+
+**The owner asked** (8 Dec 2026): "What do we have, or could we have, regarding Vehicle Raids and our living towns system?", then to take
+into account what is about to be built and to work with the other open sessions; then "Let's continue!". Agent's design [A] throughout,
+for the owner to revise.
+
+**What it rests on [code]:**
+- **No town keeps a fleet in VehicleRaid.** A settlement's vehicles are rolled when its map is made (`Patch_SettlementVehicleInjector`,
+  a postfix on `GenStep_Settlement.ScatterAt`), from the faction's list and a budget (`VRF_CaravanBudgetUtility.GetBudget`): a figure
+  from its settings plus, where set, **the player's colony wealth ÷ 50** (capped). The town itself never enters it, so a metropolis and
+  a vicus, or a town that just lost half its fighters, field the same.
+- **What a town is already ours:** LM1 gives each raid a home town; LM3 and LM4 keep its losses (`TownLosses`) and thin its defenders
+  (`TownLosses.DefenderShare`, `ThinDefenders`), which is Toxo's "Its fighters: 100% of its usual defenders"; LR28 gives its people.
+- **An outpost's count can be known ahead [code]:** `VRF_OutpostVehicleCounter.CountExpectedVehicles(faction)` is seeded by the faction,
+  so what a scout reports is what is met. Settlements have no such reader; VR11 would work theirs out the same way, from the same lists.
+
+| # | What | How | Four questions | Cost |
+| --- | --- | --- | --- | --- |
+| VR11 | "Its vehicles" on a town's card | Read its faction's settlement list by name (as VR2 reads its settings), the budget as VR12 would make it, shown by how well you know the town (a guess, a count, the kinds). Nothing is shown that nobody could know | Lets: plan an attack or a trade trip. Stops: nothing. Changes: nothing in play. Notices: you | Worked out when the card opens; nothing ticks |
+| VR12 | A town-sized vehicle budget | A by-name postfix on `GetBudget` for the Settlement and Outpost contexts, scaling by the town's people against its kind's usual, and by `DefenderShare`. **A patch**: its lists cannot say this. Goes on the patch watch (`config/patch-watch.json`, b6's page) | Lets: a beaten town be weaker in armour too. Stops: a vicus fielding a metropolis's armour. Changes: vehicles at a town you visit, never a raid (storyteller untouched). Notices: whoever attacks a town | One sum when a map is made |
+| VR13 | Lost vehicles count | A raid vehicle destroyed or captured counts as so many fighters lost to its home town, through `TownLosses.Left` / `ShotDown` [A: a vehicle as its crew's worth] | Lets: wrecking a raid's armour weaken its town. Changes: its savings and defenders, by LM3's rules | One look when a vehicle is lost |
+| VR14 | Convoy chatter names its town | VR6 built on `RaidVehicles.MayBring` and LM1's home town: "armour from Red Cut on the east road" | Lets: know who is coming and with what | When the raid is held for its warning |
+| VR15 | A town's aircraft on our radar [speculative] | A raid's or trader's flier tagged with its home town, read through 1d's `AircraftSenses.Current` contacts, never a copy | Lets: "a Red Cut helicopter" | Per contact already worked out |
+
+**Agreed with other sessions (8 Dec 2026):**
+- **jam21 (phobos-rimworld-52), jammer-found raids:** its raid moves raiders to `LordJob_PhobosForJammer`. VehicleRaid's vehicles keep
+  their own lord whose `naturalRaidLord` is the raid's infantry lord, and leave the map ("RaidNaturalExit") if that lord is gone. Told by
+  this session; jam21's postfix now runs before VehicleRaid's (`HarmonyBefore("VRF.VehicleRaidFramework")`, `Priority.First`), so its new
+  lord is the parent; vehicles are not steered to the jammer. Test row added by jam21. VR14 waits for that work to land.
+- **phobos-rimworld-1d, autonomous aircraft:** no town work; VR15 reads `IAircraftSenses` and asks 1d for any new question on it.
+- **phobos-rimworld-b6, patch watch:** VR12's patch, if built, is added to its watch.
 
 ## VR7, what it rests on (8 Dec 2026)
 

@@ -27,7 +27,12 @@ internal static class Patch_IncidentWorker_Raid_TryGenerateRaidInfo_TownLosses
 [HarmonyPatch(typeof(Lord), nameof(Lord.Notify_PawnLost))]
 internal static class Patch_Lord_Notify_PawnLost_TownLosses
 {
-    static void Postfix(Pawn pawn, PawnLostCondition cond) => TownLosses.Left(pawn, cond);
+    static void Postfix(Lord __instance, Pawn pawn, PawnLostCondition cond)
+    {
+        TownLosses.Left(pawn, cond);
+        // Framework 0.543.0 (VR13): a VehicleRaid raid vehicle lost counts against its home town too.
+        TownLosses.VehicleLeft(pawn, __instance, cond);
+    }
 }
 
 /// <summary>

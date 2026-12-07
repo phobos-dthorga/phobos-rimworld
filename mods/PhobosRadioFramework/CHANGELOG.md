@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.332.0] - 2026-12-08 - Draft
+
+### Added
+
+- **A town's sheet says what vehicles it keeps** (VR11 in docs/development/vehicleraid-tie-in.md). With VehicleRaid Framework, under
+  "Its fighters": whether it is known yet, then about how many it keeps and how often, and once you are familiar, of what kinds.
+- **Overheard raiders name where their vehicles came from** (VR14): the letter names the raid's home town.
+- **Raid vehicles on the radar name their town** (VR15): "Hind, from Red Cut".
+
 ## [0.331.0] - 2026-12-08 - Draft
 
 ### Added

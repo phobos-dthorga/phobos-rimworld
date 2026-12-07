@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.543.0] - 2026-12-08 - Draft
+
+### Added
+
+- **A town's vehicles follow the town** (VR12 in docs/development/vehicleraid-tie-in.md; your answer of 8 Dec 2026, "Patch it, yes, and
+  should the storyteller have a say, maybe?"). With VehicleRaid Framework, the vehicles waiting at a town or an outpost were the same for
+  every town of a faction, whatever its size. Now a village keeps about half, a city up to twice, a town still weakened by beaten raids
+  fewer, and a storyteller that allows little trouble just now a little fewer again (never more). Raids are untouched. Behind **Beaten
+  raids weaken their town**.
+- **Raid vehicles lost count against their town** (VR13): a VehicleRaid raid vehicle destroyed, downed or captured counts as about three
+  of the home town's fighters lost, as its raiders do.
+
+### For modders
+
+- **TownVehicles** (Phobos.Framework.WorldMap): a town's vehicle share, a guess at what it keeps, and the home town of a VehicleRaid raid
+  vehicle; **TownLosses.HomeOfRaid** gives a raid's home from its people.
+
 ## [0.542.0] - 2026-12-08 - Draft
 
 ### Added

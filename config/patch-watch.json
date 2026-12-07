@@ -226,6 +226,34 @@
           "contains": "onFertilize"
         }
       ]
+    },
+    {
+      "id": "vehicleraid-town-budget",
+      "game": "rimworld",
+      "mod": "gabrieel1482.raidvehicleframework",
+      "name": "VehicleRaid Framework",
+      "ours": "src/PhobosFramework/WorldMap/TownVehicles.cs (VR12)",
+      "waitsFor": "A settlement and outpost vehicle budget that can follow the town itself: a per-settlement multiplier, a hook others can add to, or a budget read from the settlement's own size",
+      "retiresAs": "Our town share given through its hook or a setting, with no patch",
+      "checked": "2026-12-08",
+      "signs": [
+        {
+          "kind": "text",
+          "contains": "BudgetMultiplier"
+        },
+        {
+          "kind": "field",
+          "contains": "BudgetFactor"
+        },
+        {
+          "kind": "text",
+          "contains": "SettlementBudgetScale"
+        },
+        {
+          "kind": "type",
+          "contains": "BudgetModifier"
+        }
+      ]
     }
   ]
 }

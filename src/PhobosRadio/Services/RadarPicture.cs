@@ -767,7 +767,10 @@ public class MapComponent_PhobosRadar : MapComponent
                 Kind = target.Kind,
                 Identity = target.Kind == RadarContactKind.Falling ? RadarIdentity.Unknown
                     : Identify(target.Faction, target.Transponder, now - firstSeen[target.Thing], skill, rules),
-                Label = target.Thing.LabelShortCap,
+                // Radio 0.332.0 (VR15): a VehicleRaid raid vehicle, once known, is named with the town it came from.
+                Label = target.Kind != RadarContactKind.Falling && TownVehicles.HomeOf(target.Thing as Pawn) is { } town
+                    ? "PhobosRadar_ContactFromTown".Translate(target.Thing.LabelShortCap.Named("LABEL"), town.LabelCap.Named("TOWN")).Resolve()
+                    : target.Thing.LabelShortCap,
                 Faction = target.Faction,
                 BearingDegrees = (Mathf.Atan2(offset.x, offset.z) * Mathf.Rad2Deg + 360f) % 360f,
                 RangeMetres = offset.magnitude * metresPerCell,

@@ -173,6 +173,8 @@
     "1993": [{"key": "radio.on-air-now"}],
     "1994": [{"key": "radio.calls-window-call"}],
     "1989": [{"key": "world.town-losses-shot-down", "expect": {"count": "> 0"}}],
+    "2107": [{"key": "world.town-vehicles-sized", "expect": {"share": "> 0"}}],
+    "2108": [{"key": "world.town-losses-vehicle", "expect": {"felt": "> 0"}}],
     "1990": ["radio.town-loss-news"],
     "1991": ["radio.mail-news-losses"],
     "1995": [{"key": "world.raid-reach", "expect": {"towns": "> 0"}}],

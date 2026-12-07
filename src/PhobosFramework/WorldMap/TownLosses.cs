@@ -127,6 +127,41 @@ public static class TownLosses
         return home;
     }
 
+    /// <summary>
+    /// The home town of a raid, from its people (Framework 0.543.0, for VehicleRaid's vehicles, VR13 and VR15): the town the first of them still watched was noted against,
+    /// else the latest raid of this faction still watched. Null with none.
+    /// </summary>
+    public static Settlement? HomeOfRaid(IEnumerable<Pawn>? people, Faction faction)
+    {
+        if (!On || Read() is not { raiders.Count: > 0 } lists) return null;
+        if (people != null)
+            foreach (Pawn pawn in people)
+            {
+                int at = pawn == null ? -1 : lists.raiders.IndexOf(pawn.thingIDNumber);
+                if (at >= 0 && TownOf(lists.raiderTowns[at]) is { } town) return town;
+            }
+        for (int i = lists.raiders.Count - 1; i >= 0; i--)
+            if (TownLossRule.StillCounts(DaysSince(lists.raiderTicks[i])) && TownOf(lists.raiderTowns[i]) is { } town && town.Faction == faction) return town;
+        return null;
+    }
+
+    /// <summary>
+    /// A raid vehicle of VehicleRaid's was destroyed, downed or taken (Framework 0.543.0, VR13): its crew's worth of fighters (<see cref="TownVehicleRule.FightersPerVehicle"/>)
+    /// lost to its home town, as raiders are. Nothing for any other vehicle or pawn.
+    /// </summary>
+    internal static void VehicleLeft(Pawn pawn, Lord lord, PawnLostCondition how)
+    {
+        // Only its raid vehicles' own group is asked about (TownVehicles.HomeOf reads the group's kind); crew are people, counted as raiders already.
+        if (!On || pawn == null || lord == null || pawn.RaceProps.Humanlike) return;
+        bool lost = how is PawnLostCondition.Incapped or PawnLostCondition.Killed or PawnLostCondition.MadePrisoner or PawnLostCondition.ChangedFaction;
+        if (!lost || TownVehicles.HomeOf(pawn, lord, lord.faction) is not { } town || Read() is not { } lists) return;
+        Add(lists, town, TownVehicleRule.FightersPerVehicle);
+        if (Seen.Wants("world.town-losses-vehicle", null, how.ToString()))
+            Seen.Note("world.town-losses-vehicle", null, town.LabelCap + ": " + pawn.LabelShort, how.ToString(),
+                new[] { new KeyValuePair<string, double>("felt", Felt(town)) });
+        Lost?.Invoke(town, TownVehicleRule.FightersPerVehicle);
+    }
+
     static void Add(Lists lists, Settlement town, int more)
     {
         int at = lists.towns.IndexOf(town.ID);

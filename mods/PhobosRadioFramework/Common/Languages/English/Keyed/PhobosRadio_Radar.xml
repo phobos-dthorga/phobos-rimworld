@@ -46,6 +46,8 @@
   <PhobosRadar_UnknownContacts>Unknown contacts</PhobosRadar_UnknownContacts>
   <PhobosRadar_UnknownFaction>an unknown group</PhobosRadar_UnknownFaction>
   <PhobosRadar_IdentifiedLabel>Contacts identified: {FACTION}</PhobosRadar_IdentifiedLabel>
+  <PhobosRadio_RaidVehiclesFromTown>Their talk names vehicles from {TOWN}: {FACTION} may bring some this time, on the ground or in the air.</PhobosRadio_RaidVehiclesFromTown>
+  <PhobosRadar_ContactFromTown>{LABEL}, from {TOWN}</PhobosRadar_ContactFromTown>
   <PhobosRadio_RaidMayBringVehicles>{FACTION} have been known to raid with vehicles, on the ground or in the air: they may bring some this time.</PhobosRadio_RaidMayBringVehicles>
   <PhobosRadar_IdentifiedText>The contacts coming in towards {COLONY} are {FACTION}: {COUNT}, from the {BEARING}, about {TIME} out.</PhobosRadar_IdentifiedText>
   <PhobosRadar_ContactLabelKnown>Contacts: {FACTION}</PhobosRadar_ContactLabelKnown>
