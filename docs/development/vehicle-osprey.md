@@ -338,7 +338,7 @@ flowchart TB
   InfraredJammer["Infrared jammer"]
   TerrainRadar["Terrain-following radar"]
   InletBarrier["Inlet barrier"]
-  BellyGun["Belly gun"]
+  BellyGun["Belly minigun"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
   ArmourKit --> PhobosSpallLiner
   classDef tiein stroke-dasharray: 5 5

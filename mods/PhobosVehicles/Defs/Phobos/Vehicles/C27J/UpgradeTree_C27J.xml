@@ -197,7 +197,7 @@
             <li>
               <key>GunKit</key>
               <def>Phobos_C27J_GunKit</def>
-              <gizmoLabel>Side gun</gizmoLabel>
+              <gizmoLabel>Side gun, 30 mm</gizmoLabel>
               <component>
                 <key>AftHold</key>
                 <healthPercent>0</healthPercent>

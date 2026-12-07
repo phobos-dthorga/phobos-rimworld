@@ -17,6 +17,10 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ### Changed
 
+- **Gun buttons say their calibre** (the owner's screenshots, 8 Dec 2026), as the CH-47's already did: the Osprey's read
+  "Ramp gun, 7.62 mm", "Ramp gun, .50" and "Belly minigun, 7.62 mm", so the two ramp guns are told apart, and the C-27J's
+  reads "Side gun, 30 mm". The Osprey's belly gun is called the belly minigun everywhere, its fitting included.
+
 - **The README opens with the mod's picture** (the player docs refresh, 5 Dec 2026), the one the game's mod list shows.
   Nothing in play changes.
   The working vehicles chapter of the player guide opens with it too.

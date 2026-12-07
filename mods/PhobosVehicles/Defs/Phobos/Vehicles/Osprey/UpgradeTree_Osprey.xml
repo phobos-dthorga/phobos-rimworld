@@ -263,7 +263,7 @@
             <li>
               <key>RampM240</key>
               <def>Phobos_Osprey_RampM240</def>
-              <gizmoLabel>Ramp gun</gizmoLabel>
+              <gizmoLabel>Ramp gun, 7.62 mm</gizmoLabel>
               <!-- It stops with the aft cabin it is mounted in [A], and works slower as that part is damaged (D'thorga Framework's weapon rules). -->
               <component>
                 <key>AftCabin</key>
@@ -318,7 +318,7 @@
             <li>
               <key>RampM2HB</key>
               <def>Phobos_Osprey_RampM2HB</def>
-              <gizmoLabel>Ramp gun</gizmoLabel>
+              <gizmoLabel>Ramp gun, .50</gizmoLabel>
               <!-- It stops with the aft cabin it is mounted in [A], and works slower as that part is damaged (D'thorga Framework's weapon rules). -->
               <component>
                 <key>AftCabin</key>
@@ -344,7 +344,7 @@
            a gunner in the cabin by video; here no seat names it, so it fires all round by itself and, under D'thorga Framework's weapon rules,
            stops while it has no power and nobody is aboard (the design's choice [A]). Not drawn: it is under the aircraft. -->
       <key>BellyGun</key>
-      <label>Belly gun</label>
+      <label>Belly minigun</label>
       <displayLabel>true</displayLabel>
       <description>A minigun in a turret that lowers from the belly and fires all round by itself while the aircraft has power. It weighs 360 kg, carried as cargo would be.</description>
       <icon>Phobos/Vehicles/Osprey/Upgrades/BellyGun</icon>
@@ -360,7 +360,7 @@
             <li>
               <key>BellyGun</key>
               <def>Phobos_Osprey_BellyGun</def>
-              <gizmoLabel>Belly gun</gizmoLabel>
+              <gizmoLabel>Belly minigun, 7.62 mm</gizmoLabel>
               <!-- It stops with the aft cabin it is mounted in [A], and works slower as that part is damaged (D'thorga Framework's weapon rules). -->
               <component>
                 <key>AftCabin</key>
