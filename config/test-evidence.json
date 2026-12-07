@@ -264,6 +264,10 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2061": {"parts": {
+      "The town writes back about it": [{"key": "radio.radar-report", "variant": "town"}],
+      "The other home gets a letter listing what was seen": [{"key": "radio.radar-report", "variant": "home"}]
+    }},
     "2060": {"parts": {
       "The town writes asking for a satellite over it": [{"key": "radio.satellite-pass", "variant": "asked"}],
       "it sends 500 silver by drop pod and says it holds your mail from now on": [{"key": "radio.satellite-pass", "variant": "kept"}]

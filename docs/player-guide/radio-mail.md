@@ -182,6 +182,7 @@ every 60 days.
 | **Letter** | 2 kB each way | A letter back, and 2 goodwill | Every 4 days, each faction |
 | **Picture** | 30 kB each way | A view of their place for the album; a little goodwill, once a day at most | Every 2 days |
 | **An echo** | Tiny | It comes straight back, and tells you which way your mail goes and how long it takes. Free | Any time |
+| **Radar report** | 6 kB | What your radars at that home followed in the last 3 days, as it stood when sent. **A town within 10 world tiles** gives 1 goodwill for each hostile one, up to 4; any town grows closer. Needs something on your radar | Every 3 days, each town |
 | [**A patient's readings**](care-and-tapes.md#a-patients-readings) | | Their doctor's advice, for three days | |
 
 ### Ask a town for something
@@ -344,6 +345,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | **Recorded lesson** | 60 MB | Colonists learn a skill from yours | 15 cloth or 10 wood |
 | **Worked drawings** | 8 MB | A better chance of good quality on one piece | 5 cloth or 3 wood, and **the drawings go** |
 | [**A tape**](care-and-tapes.md#tapes-for-a-bad-day) | 90 kB | A colonist's voice, for one person there | Nothing |
+| **Radar report** | 6 kB | A letter there with what your radars here followed in the last 3 days, as it stood when sent: a home with no radar of its own has the picture, as old as the post was slow | Nothing |
 
 **Someone with Radio watch prints** books, lessons and drawings at the other end: an hour, with the cloth or wood **in one stack**.
 

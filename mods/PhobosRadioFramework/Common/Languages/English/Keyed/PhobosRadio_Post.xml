@@ -375,4 +375,13 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioPass_Subject>A satellite over {TOWN}?</PhobosRadioPass_Subject>
   <PhobosRadioPass_Words>We hear that {HOME} puts satellites in orbit. Our mail to you waits for hours for one that sees us both, and some days it never comes. Put one over us, and we will hold your mail whatever anyone here says of you, and pay {SILVER} silver toward the launch. We will watch the sky for the next {DAYS} days.</PhobosRadioPass_Words>
   <PhobosRadioPass_Kept>{TOWN} saw {CALL} pass over, as it asked. It sends {SILVER} silver toward the launch, and holds your mail from now on.</PhobosRadioPass_Kept>
+  <!-- Radio 0.308.0: a radar report by mail (docs/development/radio-mail-answers.md, MA23). -->
+  <PhobosRadioRadarReport_Nothing>The radars at {HOME} have followed nothing in the last {DAYS} days.</PhobosRadioRadarReport_Nothing>
+  <PhobosRadioRadarReport_Opening>The radars at {HOME} followed {COUNT} things in the {DAYS} days before this was written:</PhobosRadioRadarReport_Opening>
+  <PhobosRadioRadarReport_Kind>- {KIND}: {COUNT}, of them {HOSTILE} hostile</PhobosRadioRadarReport_Kind>
+  <PhobosRadioRadarReport_Track>{WHAT} ({IDENTITY}): last seen {AGO} before this was written, {KM} km away at the nearest.</PhobosRadioRadarReport_Track>
+  <PhobosRadioRadarReport_Subject>Radar report from {HOME}</PhobosRadioRadarReport_Subject>
+  <PhobosRadioRadarReport_TownSubject>{TOWN} on your radar report</PhobosRadioRadarReport_TownSubject>
+  <PhobosRadioRadarReport_TownGlad>{HOSTILE} hostile in our sky, and we would not have known. We owe you for that.</PhobosRadioRadarReport_TownGlad>
+  <PhobosRadioRadarReport_TownThanks>Nothing in it that worries us, but it is good to know someone is watching.</PhobosRadioRadarReport_TownThanks>
 </LanguageData>

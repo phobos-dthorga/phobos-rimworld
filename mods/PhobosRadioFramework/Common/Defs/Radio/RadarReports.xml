@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A radar report by mail (Radio 0.308.0; docs/development/radio-mail-answers.md, MA23): the last three days of a home's radar tracks, to a town or to another home, as they stood
+    when it was sent. Read by Phobos.Radio.Services.RadarReports. Sizes, hours and words are the agent's [A], for the owner to revise.
+  -->
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_RadarReport</defName>
+    <label>radar report</label>
+    <iconPath>Phobos/Radio/UI/RadarJobAir</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_SendRadarReport</defName>
+    <label>radar report</label>
+    <description>What your radars here followed over the last three days: how many of each kind, how many were hostile, and the newest hostile or unknown ones by name. A town near you is glad of word of hostile ones.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailRadarReport</workerClass>
+    <order>45</order>
+    <iconPath>Phobos/Radio/UI/RadarJobAir</iconPath>
+    <requestKilobytes>6</requestKilobytes>
+    <replyKilobytes>1</replyKilobytes>
+    <answerHours>2~8</answerHours>
+    <everyDays>3</everyDays>
+    <perTown>true</perTown>
+    <replies>
+      <li>Your report came. We read it out at supper.</li>
+      <li>Our lookout has pinned your report beside the door.</li>
+      <li>Thank you for the report. We will keep an eye on the sky.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeRadarReport</defName>
+    <label>radar report</label>
+    <description>What your radars here followed over the last three days, as a letter there. It is as old as the post is slow.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailRadarReportHome</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <oneWay>true</oneWay>
+    <order>45</order>
+    <iconPath>Phobos/Radio/UI/RadarJobAir</iconPath>
+    <requestKilobytes>6</requestKilobytes>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+</Defs>
