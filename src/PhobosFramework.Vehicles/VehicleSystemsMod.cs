@@ -379,6 +379,14 @@ public class VehicleSystemsSettings : ModSettings
     /// <summary>What a crewless supply run does when it drives out of reach (Framework 0.329.0; the owner's card: a setting; agent default:
     /// it holds, as remote-controlled vehicles do by default). Live.</summary>
     public SupplyRunLostLink supplyRunLostLink = SupplyRunLostLink.Hold;
+    /// <summary>A round flown with nobody aboard needs its radios to reach home to keep flying its leg (UA4, Framework 0.545.0; the owner's
+    /// cards of 8 Dec 2026). Graded moderate by the agent, so on. Live.</summary>
+    public bool crewlessFlightLink = true;
+    /// <summary>How long a crewless aircraft that lost its link circles before it gives up and flies home, in game hours (the owner's card: one
+    /// hour by default, set per mission; a setting until the mission planner).</summary>
+    public float crewlessLoiterHours = 1f;
+    /// <summary>The loiters offered, as preset buttons (authored).</summary>
+    public static readonly float[] CrewlessLoiterChoices = { 0.5f, 1f, 2f, 4f };
     /// <summary>How far the vehicle systems' messages nobody asked for are quietened (Framework 0.186.0, VehicleMessageLevel; owner's
     /// choice of 20 Nov 2026: a setting; agent default: every message, as before). Live.</summary>
     public MessageLevel messageLevel = MessageLevel.All;
@@ -612,6 +620,8 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref litterCollectsEnemies, "PhobosVehicleSystems_LitterCollectsEnemies", true);
         Scribe_Values.Look(ref supplyRunRadio, "PhobosVehicleSystems_SupplyRunRadio", SupplyRunRadio.AllTheWay);
         Scribe_Values.Look(ref supplyRunLostLink, "PhobosVehicleSystems_SupplyRunLostLink", SupplyRunLostLink.Hold);
+        Scribe_Values.Look(ref crewlessFlightLink, "PhobosVehicleSystems_CrewlessFlightLink", true);
+        Scribe_Values.Look(ref crewlessLoiterHours, "PhobosVehicleSystems_CrewlessLoiterHours", 1f);
         Scribe_Values.Look(ref messageLevel, "PhobosVehicleSystems_MessageLevel", MessageLevel.All);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -1113,6 +1123,15 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Radio("PhobosVehicleSettings_SupplyRunLostLink".Translate(), ref s.supplyRunLostLink, d.supplyRunLostLink,
             (SupplyRunLostLink[])System.Enum.GetValues(typeof(SupplyRunLostLink)), mode => ("PhobosVehicleSettings_SupplyRunLostLink" + mode).Translate(),
             mode => ("PhobosVehicleSettings_SupplyRunLostLink" + mode + "Desc").Translate(), "PhobosVehicleSettings_SupplyRunLostLinkDesc".Translate());
+        // UA4 (Framework 0.545.0): a crewless aircraft's control link, and its loiter when the link is lost.
+        list.Check("PhobosVehicleSettings_CrewlessFlightLink".Translate(), ref s.crewlessFlightLink, d.crewlessFlightLink, "PhobosVehicleSettings_CrewlessFlightLinkDesc".Translate());
+        if (s.crewlessFlightLink)
+        {
+            list.Indent();
+            list.Radio("PhobosVehicleSettings_CrewlessLoiter".Translate(), ref s.crewlessLoiterHours, d.crewlessLoiterHours, VehicleSystemsSettings.CrewlessLoiterChoices,
+                hours => "PhobosVehicleSettings_CrewlessLoiterOption".Translate(hours.ToString("0.#").Named("HOURS")), null, "PhobosVehicleSettings_CrewlessLoiterDesc".Translate());
+            list.Outdent();
+        }
         // Framework 0.282.0 (step 7b): the mechanitor level; shown only with Biotech, which it needs.
         if (ModsConfig.BiotechActive) list.Check("PhobosVehicleSystems_SettingMechControl".Translate(), ref s.mechControl, d.mechControl, "PhobosVehicleSystems_SettingMechControlDesc".Translate());
     }

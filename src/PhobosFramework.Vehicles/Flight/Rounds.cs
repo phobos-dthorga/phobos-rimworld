@@ -430,23 +430,97 @@ public sealed class CompPhobosRound : VehicleComp
         return null;
     }
 
+    /// <summary>How it lands at a stop. A place whose map has gone since it was picked (abandoned, or a camp packed up) is landed on as a tile; at
+    /// an ally's town it gives everything aboard as it lands, or lands to trade (Framework 0.315.0).</summary>
+    IArrivalAction ArrivalFor(RoundStop stop) =>
+        stop.Town is { } town && stop.action == RoundStopAction.Gift ? new ArrivalAction_PhobosRoundGift(Vehicle, town)
+            : stop.Town == null && stop.OnMap ? new ArrivalAction_LandToCell(Vehicle, stop.parent!, stop.cell, stop.rot)
+            : new ArrivalAction_LandToCaravan(Vehicle);
+
     void Fly(int next, VehicleCaravan? caravan)
     {
         RoundStop stop = stops[next];
         var data = new TargetData<GlobalTargetInfo>();
         data.targets.Add(new GlobalTargetInfo(stop.tile));
-        // A place whose map has gone since it was picked (abandoned, or a camp packed up) is landed on as a tile.
-        // At an ally's town it gives everything aboard as it lands, or lands to trade (Framework 0.315.0).
-        IArrivalAction action = stop.Town is { } town && stop.action == RoundStopAction.Gift ? new ArrivalAction_PhobosRoundGift(Vehicle, town)
-            : stop.Town == null && stop.OnMap ? new ArrivalAction_LandToCell(Vehicle, stop.parent!, stop.cell, stop.rot)
-            : new ArrivalAction_LandToCaravan(Vehicle);
+        IArrivalAction action = ArrivalFor(stop);
         at = next;
+        link = FlightLink.Linked;
+        lostSince = -1;
         waitUntil = -1;
         waitingWhy = null;
         if (Seen.Wants("aircraft.round-leg", Vehicle, stop.OnMap ? "map" : "tile")) Seen.Note("aircraft.round-leg", Vehicle, stop.Label, stop.OnMap ? "map" : "tile");
         if (crewless && Seen.Wants("aircraft.round-crewless", Vehicle, stop.OnMap ? "map" : "tile")) Seen.Note("aircraft.round-crewless", Vehicle, stop.Label, stop.OnMap ? "map" : "tile");
         if (caravan != null) caravan.Launch(data, action);
         else Vehicle.CompVehicleLauncher.Launch(data, action);
+    }
+
+    // ---- The control link in flight (UA4, Framework 0.545.0) ----
+
+    /// <summary>Where its control link stands while it flies a leg with nobody aboard. Saved, with when it was lost.</summary>
+    FlightLink link = FlightLink.Linked;
+    int lostSince = -1;
+
+    /// <summary>Where its control link stands now (UA4).</summary>
+    public FlightLink Link => link;
+
+    /// <summary>
+    /// The flight's rare look (UA4; docs/development/autonomous-aircraft.md, step 2): with nobody aboard, its orders come by radio, so it keeps
+    /// its leg while its radios reach home (the Radio's way-home search from cruise height, through relays: <see cref="IAircraftSenses.LinkHome"/>).
+    /// Lost, it flies on for the delay remote-controlled vehicles wait, then circles where it is for the loiter the settings give (its fuel cuts
+    /// it short, as any hold's does), then gives up the round and flies home. The link back while it circles sends it on its leg again. Without
+    /// the Radio, or with the setting off, nothing is judged. Cost: one kept answer read every 250 ticks a crewless leg.
+    /// </summary>
+    public void LinkLook(AerialVehicleInFlight flight)
+    {
+        if (!running || !crewless || !flight.Flying || at < 0 || at >= stops.Count) return;
+        VehicleSystemsSettings settings = VehicleSystemsMod.Settings;
+        if (!settings.crewlessFlightLink || !AircraftSenses.Registered)
+        {
+            link = FlightLink.Linked;
+            lostSince = -1;
+            return;
+        }
+        // A hold the player ordered is the player's: the link is not judged under it.
+        if (link == FlightLink.Linked && HoldStation.Of(flight) != null) return;
+        bool linked = AircraftSenses.Current.LinkHome(flight) is { CarriesOrders: true };
+        int now = Find.TickManager.TicksGame;
+        if (linked) lostSince = -1;
+        else if (lostSince < 0) lostSince = now;
+        FlightLink before = link;
+        link = AutonomousFlightRule.Next(before, linked, linked ? 0 : now - lostSince, PhobosRemoteControlRulesDef.Current.lostLinkDelayTicks,
+            RoundRule.WaitTicks(settings.crewlessLoiterHours));
+        if (link == before) return;
+        RoundStop stop = stops[at];
+        if (Seen.Wants("aircraft.control-link", Vehicle, link.ToString())) Seen.Note("aircraft.control-link", Vehicle, before + " to " + link, link.ToString());
+        switch (link)
+        {
+            case FlightLink.Linked:
+                if (!AutonomousFlightRule.Resumes(before, link)) return;
+                flight.OrderFlyToTiles(new List<FlightNode> { new(new GlobalTargetInfo(stop.tile)) }, ArrivalFor(stop));
+                Messages.Message("PhobosRound_LinkBack".Translate(Vehicle.LabelShort.Named("VEHICLE"), stop.Label.Named("PLACE")).Resolve(),
+                    new GlobalTargetInfo(flight), MessageTypeDefOf.PositiveEvent, false);
+                return;
+            case FlightLink.Waiting:
+                Messages.Message("PhobosRound_LinkLost".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), new GlobalTargetInfo(flight),
+                    MessageTypeDefOf.CautionInput, false);
+                return;
+            case FlightLink.Loitering:
+                PlanetTile here = FlightPlace.TileUnder(flight);
+                if (!here.Valid) return;
+                flight.OrderFlyToTiles(new List<FlightNode> { new(here) },
+                    new ArrivalAction_PhobosHoldStation(Vehicle, here, HoldStation.NearestHome(here), IntVec3.Invalid, Rot4.North));
+                Find.LetterStack.ReceiveLetter("PhobosRound_LinkLoiterLabel".Translate(Vehicle.LabelShort.Named("VEHICLE")),
+                    "PhobosRound_LinkLoiter".Translate(Vehicle.LabelShort.Named("VEHICLE"), settings.crewlessLoiterHours.ToString("0.#").Named("HOURS"),
+                        stop.Label.Named("PLACE")), LetterDefOf.NegativeEvent, new GlobalTargetInfo(flight));
+                return;
+            default:
+                running = false;
+                waitingWhy = null;
+                if (HoldStation.Of(flight) is { } hold) hold.EndHold(flight);
+                Find.LetterStack.ReceiveLetter("PhobosRound_LinkHomeLabel".Translate(Vehicle.LabelShort.Named("VEHICLE")),
+                    "PhobosRound_LinkHome".Translate(Vehicle.LabelShort.Named("VEHICLE")), LetterDefOf.NegativeEvent, new GlobalTargetInfo(flight));
+                return;
+        }
     }
 
     void Waits(string why)
@@ -493,6 +567,8 @@ public sealed class CompPhobosRound : VehicleComp
         Scribe_Values.Look(ref at, "PhobosRound_At", -1);
         Scribe_Values.Look(ref waitUntil, "PhobosRound_WaitUntil", -1);
         Scribe_Values.Look(ref crewless, "PhobosRound_Crewless");
+        Scribe_Values.Look(ref link, "PhobosRound_Link", FlightLink.Linked);
+        Scribe_Values.Look(ref lostSince, "PhobosRound_LostSince", -1);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) stops ??= new List<RoundStop>();
     }
 }

@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.545.0] - 2026-12-08 - Draft
+
+### Added
+
+- **A crewless aircraft keeps its round only while its radios reach home** (UA4, the autonomous aircraft record, step 2; your cards of 8
+  Dec 2026): with nobody aboard, its orders come by radio. With D'thorga Radio Framework, its radios are weighed from its cruising height
+  to home, straight or through a relay mast or another aircraft with the repeater kit. When the link is lost it says so and flies on for
+  a moment; then it circles where it is (a letter says so) for up to an hour, as the settings give, and its fuel can cut that short. If the
+  link comes back it flies on to its stop; if not, it gives up the round and flies home (a letter says so). Two new settings, under
+  Remote control: **Crewless aircraft need a radio link** (on) and **How long it circles without a link** (1 h). Without the Radio, or with
+  the setting off, crewless rounds fly as before.
+
 ## [0.544.0] - 2026-12-08 - Draft
 
 ### Added

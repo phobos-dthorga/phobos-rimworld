@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using RimWorld.Planet;
 using Vehicles;
+using Vehicles.World;
 
 namespace Phobos.VehicleSystems;
 
@@ -45,6 +46,12 @@ public interface IAircraftSenses
 
     /// <summary>Whether its direction-finding set works now.</summary>
     bool FindsDirection(VehiclePawn vehicle);
+
+    /// <summary>
+    /// Its radios' way home from where it flies, as a convoy's is answered (UA4, Framework 0.545.0): <see cref="ConvoyReach.CarriesOrders"/> says
+    /// whether orders reach it. Kept by the source for a tenth of a game hour; null with no radio to ask with.
+    /// </summary>
+    ConvoyReach? LinkHome(AerialVehicleInFlight flight) => null;
 }
 
 /// <summary>The registered sensors, and the Framework's own answers that need no Radio (UA1).</summary>

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Phobos.Radio.Services;
 using Phobos.VehicleSystems;
 using Vehicles;
+using Vehicles.World;
 using Verse;
 
 namespace Phobos.Radio.Vehicles;
@@ -26,6 +27,10 @@ public sealed class AircraftSensesRadio : IAircraftSenses
     }
 
     public bool FindsDirection(VehiclePawn vehicle) => VehicleDirectionFinding.Works(vehicle);
+
+    /// <summary>Its way home by its voice radios (the aviation radio on military UHF, the dual-band on VHF) or HF, from cruise height and through
+    /// relays: the flight's kept answer (UA4, Radio 0.333.0).</summary>
+    public ConvoyReach? LinkHome(AerialVehicleInFlight flight) => FlightRadio.Of(flight);
 
     internal static SensedKind Kind(RadarContactKind kind) => kind switch
     {

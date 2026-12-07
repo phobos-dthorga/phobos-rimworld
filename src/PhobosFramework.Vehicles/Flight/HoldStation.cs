@@ -178,7 +178,7 @@ public static class HoldStation
     }
 
     /// <summary>The player's home colony nearest a tile, or null.</summary>
-    static MapParent? NearestHome(PlanetTile tile) => Find.Maps
+    internal static MapParent? NearestHome(PlanetTile tile) => Find.Maps
         .Where(map => map.IsPlayerHome && map.Parent != null)
         .Select(map => map.Parent)
         .OrderBy(parent => Find.WorldGrid.ApproxDistanceInTiles(tile, parent.Tile))

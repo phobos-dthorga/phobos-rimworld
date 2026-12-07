@@ -147,7 +147,7 @@ upgrade); marine 156–162.025; HF 160, 80, 40, 30, 20, 17, 15, 12 and 10 m (25 
 | Base station; terminal | | | 25 W; 10 W | 6; 2 dB | | Built |
 | Relay mast; relay post | | | 25 W at 10 m; 50 W at 20 m | | | Built |
 | Hand-held | | | 5 W | | | Built |
-| Crewless aircraft data link (VHF or military UHF, the player's choice) | | ControlData + PictureVideo | | | | Planned: UA4 |
+| Crewless aircraft control link | Military UHF (aviation radio), VHF (dual-band) | as the voice way home | | | | Built, first slice (UA4, Radio 0.333.0): `FlightRadio.Of`'s way home; asks no ledger channel yet |
 
 Fittings: `mods/PhobosRadioFramework/Common/Defs/Radio/Fittings.xml` and the Vehicle Framework folder's Defs. The repeater kit adds
 a duplexer and relays only while its vehicle stands still on the world map.

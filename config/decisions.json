@@ -1,4 +1,26 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "crewless-data-link-fitting",
+      "question": "Should a crewless aircraft's control link be its own fitting with a drawn data-link antenna, or stay on the radios it already has?",
+      "context": "UA4's first slice (Framework 0.545.0) carries a crewless aircraft's orders on its existing radios (the aviation radio on military UHF, the dual-band on VHF); the optionally piloted kit already says it carries data links. The record proposed a new data-link fitting, drawn on each airframe (paid art for every aircraft), using the ledger's vehicle-control channels.",
+      "options": [
+        {
+          "id": "existing",
+          "label": "Keep the radios it has",
+          "detail": "No new fitting or pictures; the link is as good as its aviation or dual-band radio"
+        },
+        {
+          "id": "fitting",
+          "label": "Its own data-link fitting",
+          "detail": "A fitting with its own power and antenna, asking the vehicle-control channels; a picture bought for each airframe"
+        }
+      ],
+      "lean": "existing",
+      "why": "It works now with no new art for every airframe; a fitting adds little until the picture link (UA8's camera) needs the bandwidth",
+      "from": "docs/development/autonomous-aircraft.md",
+      "asked": "2026-12-08"
+    }
+  ]
 }

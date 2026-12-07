@@ -5,6 +5,14 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.333.0] - 2026-12-08 - Draft
+
+### Added
+
+- **A crewless aircraft's orders go by its radios** (UA4, with D'thorga Framework 0.545.0): the Radio answers whether an aircraft flying a
+  round with nobody aboard still reaches home, by the same way-home search its crew's talk uses: its aviation radio on military UHF or its
+  dual-band radio on VHF, from its cruising height, straight or through relays, kept a tenth of a game hour.
+
 ## [0.332.0] - 2026-12-08 - Draft
 
 ### Added

@@ -71,4 +71,11 @@
   <!-- UA5: launching with nobody aboard. -->
   <PhobosRound_WaitThreat>known air defences would fire on the leg to {PLACE}, a {CHANCE}% chance of a hit, more than a crewless aircraft is set to take. It flies on once the way is clear:\n{THREATS}</PhobosRound_WaitThreat>
   <PhobosRound_FliesIntoThreat>{VEHICLE} flies to {PLACE} with nobody aboard, through known air defences: a {CHANCE}% chance of a hit.</PhobosRound_FliesIntoThreat>
+  <!-- UA4: the control link of a crewless aircraft in flight. -->
+  <PhobosRound_LinkLost>{VEHICLE} has lost its radio link home. With nobody aboard it flies on for now, in case the link comes back.</PhobosRound_LinkLost>
+  <PhobosRound_LinkBack>{VEHICLE} has its radio link home again and flies on to {PLACE}.</PhobosRound_LinkBack>
+  <PhobosRound_LinkLoiterLabel>{VEHICLE} circles: no link</PhobosRound_LinkLoiterLabel>
+  <PhobosRound_LinkLoiter>{VEHICLE}, flying with nobody aboard, can no longer hear home by radio. It circles where it is for up to {HOURS} hours, waiting for the link; if it comes back, it flies on to {PLACE}. Otherwise, or when its fuel runs low, it flies home and gives up its round.\n\nA relay on the way (a relay mast, another aircraft with the repeater kit) or a higher flight keeps it in touch.</PhobosRound_LinkLoiter>
+  <PhobosRound_LinkHomeLabel>{VEHICLE} gives up its round</PhobosRound_LinkHomeLabel>
+  <PhobosRound_LinkHome>{VEHICLE} never heard home again and is flying back. Its round has stopped; start it again once it is home.</PhobosRound_LinkHome>
 </LanguageData>

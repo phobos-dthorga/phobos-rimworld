@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.544.0, built 8 December 2026 for House D'thorga.
+Version 0.545.0, built 8 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -267,6 +267,8 @@ offers to restart). RimWorld saves only what you change.
 | Cabs, camps and caravans | Litters collect downed enemies as prisoners | With **Take casualties aboard** on, a vehicle's litters also take downed enemies who could be captured, and each becomes your prisoner as they are put aboard: their faction thinks less of you. Off: an enemy is taken only when you order it | On |
 | Remote control | Crewless supply runs need radio reach | With the radio framework: a supply truck with nobody aboard must stay in reach of home all the way, or only to set off and at stops | All the way |
 | Remote control | A crewless supply truck out of reach | It holds where it is, carries on, or turns back to its last stop | Holds |
+| Remote control | Crewless aircraft need a radio link | An aircraft flying its round with nobody aboard keeps its leg only while its radios reach home, straight or through a relay; lost, it circles, then gives up and flies home | On |
+| Remote control | How long it circles without a link (under the one above) | How long it circles waiting for the link before flying home: 0.5, 1, 2 or 4 h; its fuel can cut it short | 1 h |
 | Cabs, camps and caravans | Warn before a parked vehicle is lost | Days of warning; 0 turns it off | 3 days |
 | Contracts | How often settlements offer contracts | Settlements hire your vehicles for deliveries and work on site; the figure is beside the game's trade requests, in quarters from never to 300% | 100% |
 | Contracts | Enemies may wait at contract sites | The place where a broken-down vehicle or a hurt traveller waits may hold the game's rescue threats, where violent quests are allowed. People can die there | Off |

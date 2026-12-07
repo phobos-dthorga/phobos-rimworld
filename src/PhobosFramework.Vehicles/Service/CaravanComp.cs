@@ -285,6 +285,8 @@ public class WorldObjectComp_PhobosFlightSystems : WorldObjectComp
         // A stop for fuel: down on the ground, the systems run as for a vehicle standing still.
         if (!flight.Flying && comp.LandedRefuelUntil <= 0) return;
         using (PhobosTiming.Measure("vehicle rare tick / in flight")) comp.UpdateNow();
+        // UA4 (Framework 0.545.0): a round flown with nobody aboard keeps its leg while its orders reach it.
+        if (flight.Flying) comp.Vehicle.GetComp<CompPhobosRound>()?.LinkLook(flight);
         if (flight.Flying) Seen.Note("aircraft.systems-run-in-flight", comp.Vehicle);
         // Avionics A4: judged once it is down on a map (RoughLandings).
         if (flight.Flying) comp.ArrivingFromWorld = true;
