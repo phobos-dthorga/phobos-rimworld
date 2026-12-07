@@ -15,6 +15,8 @@ says the owner tested it.
 - **Rearm and refuel work follows the aircraft mod's own work** (NF2): our armourers' copies of the Hind's and Mongoose's rearming and
   the transport helicopters' flare loading now take whatever work the author's own copy does once the game has loaded, so with that
   mod's takeover on or off, armourers do the same work as the haulers.
+- **The log says when an aircraft mod's own rearm or flare classes go unused** (NF6): at start, one line for each that is loaded but used
+  by nothing, a sign another mod has taken it over and our fixes for it stand idle, so this cannot go unseen again.
 
 ### Changed
 
