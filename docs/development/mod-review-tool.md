@@ -1,11 +1,15 @@
 # A new-mods review tool: design (7 Dec 2026)
 
-**Status (8 Dec 2026):** steps 1 to 5 built in phobos-modkit 1.215.0 to 1.217.0 (`mod-review`: the baseline, the diff, each mod's
+**Status (8 Dec 2026):** steps 1 to 7 built in phobos-modkit 1.215.0 to 1.218.0 (`mod-review`: the baseline, the diff, each mod's
 rules and known problems judged as if switched on; with `--harmony` its patches and the methods ours patch too; with `--defs` its Defs
 and XML patches against ours from a copy of the list in the kit's cache, how many of its Defs the patched-Defs file holds, and tie-in
-hints from `config/mod-review.json`'s topic tags; `scripts/mod-review.py` here), with the patch reader's gap (NF5) fixed; the
+hints from `config/mod-review.json`'s topic tags; the types our C# reads by name that a mod defines, and its namesakes; `record`
+for a record skeleton; `scripts/mod-review.py` here), with the patch reader's gap (NF5) fixed; the
 Companion plugin in D'thorga Companion 0.161.0 (it shows steps 1 to 3 so far). The topic tags are agent defaults for the owner to
-revise. Not built: steps 6 and 7.
+revise. Step 6 differs from the plan: the patched-Defs file is written before any C# runs, so it cannot show a takeover made in C#;
+namesakes (a mod's own type with the short name of one we read) are the lead for those instead, and found the VTOL framework's
+`VtolVehiclePawn` and the C-130's flare dispenser, both checked by phobos-rimworld-85 on 8 Dec 2026 and not faults
+(`namesakesChecked`).
 
 **Why.** The owner adds mods every few days and asks each time for the same review: what is new or switched off since the last look,
 whether it is safe for the game and our mods, and what it could tie into. The first review ([new-mods-review-2026-12-07.md](new-mods-review-2026-12-07.md))

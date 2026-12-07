@@ -11,6 +11,8 @@ docs/development/mod-review-tool.md.
     python scripts/mod-review.py --harmony              also each mod's Harmony patches, off mods too, and the methods ours patch
     python scripts/mod-review.py --harmony --defs       also its Defs and XML patches against ours, and tie-in hints from our
                                                         topic tags (config/mod-review.json); a hint is a lead, never a verdict
+    python scripts/mod-review.py record --harmony --defs --out docs/development/new-mods-review-DATE.md --apply
+                                                        the review as a record skeleton for a session to finish
     python scripts/mod-review.py accept --apply         the review is read: move the baseline to now
     python scripts/mod-review.py baseline               what the last accepted review saw
 """
@@ -24,16 +26,16 @@ import deploy  # noqa: E402  (shared path settings)
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / 'config' / 'mod-review.json'
-REPORTS = ('review', 'baseline', 'accept')
+REPORTS = ('review', 'record', 'baseline', 'accept')
 
 
 def arguments(argv, config=CONFIG, settings=deploy.SETTINGS_FILE):
-    """The kit's command line: the report (review by default), RimWorld, our prefixes and this repository (for its topic tags and
-    tie-ins, read with --defs) for a review, the settings file."""
+    """The kit's command line: the report (review by default), RimWorld, our prefixes and this repository (for its topic tags,
+    tie-ins and by-name readers, read with --defs) for a review or a record, the settings file."""
     argv = list(argv)
     report = argv.pop(0) if argv and argv[0] in REPORTS else 'review'
     extra = ['--name', 'RimWorld']
-    if report == 'review':
+    if report in ('review', 'record'):
         for prefix in json.loads(Path(config).read_text(encoding='utf-8')).get('ourPrefixes', []):
             extra += ['--ours', prefix]
         extra += ['--repo', str(Path(config).resolve().parents[1])]

@@ -1,21 +1,151 @@
 {
-  "_about": "scripts/mod-review.py (phobos-modkit's mod-review): ourPrefixes are our mods' package-ID prefixes, listed apart and not judged; ourNamespaces the C# namespaces of our classes, so a mod naming one is a lead. topics are tie-in hint tags (docs/development/mod-review-tool.md, step 5): a mod meets a tag when it defines Defs of a type in defTypes, names a class containing a word in classes, has a Def name containing a word in words, or patches a type containing a word in harmony (with --harmony). Words match case-blind, as parts. A hint is a lead to read, never a verdict. Agent defaults of 8 Dec 2026, for the owner to revise.",
-  "ourPrefixes": ["phobosdthorga."],
-  "ourNamespaces": ["Phobos"],
+  "_about": "scripts/mod-review.py (phobos-modkit's mod-review): ourPrefixes are our mods' package-ID prefixes, listed apart and not judged; ourNamespaces the C# namespaces of our classes, so a mod naming one is a lead. topics are tie-in hint tags (docs/development/mod-review-tool.md, step 5): a mod meets a tag when it defines Defs of a type in defTypes, names a class containing a word in classes, has a Def name containing a word in words, or patches a type containing a word in harmony (with --harmony). Words match case-blind, as parts. A hint is a lead to read, never a verdict. Agent defaults of 8 Dec 2026, for the owner to revise. byName names where our by-name lookups' sources and type lookups are kept; namesakesChecked holds namesakes checked against the code and why.",
+  "ourPrefixes": [
+    "phobosdthorga."
+  ],
+  "ourNamespaces": [
+    "Phobos"
+  ],
+  "byName": {
+    "file": "config/update-check.json",
+    "key": "targets"
+  },
   "topics": {
-    "vehicles": {"defTypes": ["Vehicles.VehicleDef", "Vehicles.VehicleTurretDef", "Vehicles.UpgradeTreeDef"],
-                 "classes": ["Vehicles.", "VehiclePawn", "CompVehicle"], "harmony": ["Vehicles."]},
-    "aircraft": {"classes": ["Aerial", "Aircraft", "Helicopter", "VTOL", "Flight"],
-                 "words": ["Helicopter", "Aircraft", "Jet", "Plane", "VTOL"], "harmony": ["Aerial", "Flight", "Skyfaller"]},
-    "radio": {"classes": ["Radio", "CommsConsole", "Antenna"], "words": ["Radio", "Antenna", "Comms"],
-              "harmony": ["CommsConsole", "Radio"]},
-    "weather": {"defTypes": ["WeatherDef", "GameConditionDef"], "classes": ["Weather", "GameCondition"],
-                "harmony": ["Weather", "GameCondition"]},
-    "chemistry": {"classes": ["Refinery", "Chemistry"], "words": ["Chemistry", "Acid", "Sulfur", "Sulphur", "Nitrate", "Solvent"]},
-    "medical": {"defTypes": ["HediffDef", "SurgeryOutcomeEffectDef"], "classes": ["Medical", "Surgery", "Tend"],
-                "words": ["Surgery", "Medicine", "Tend"], "harmony": ["TendUtility", "HealthUtility", "Recipe_Surgery"]},
-    "factory": {"defTypes": ["PipeSystem.PipeNetDef", "PipeSystem.ProcessDef"],
-                "classes": ["PipeSystem", "Hopper", "Conveyor", "Assembler"], "words": ["Conveyor", "Hopper", "Assembler"]},
-    "gravships": {"classes": ["Gravship", "GravEngine", "Substructure"], "words": ["Gravship"], "harmony": ["Gravship"]}
+    "vehicles": {
+      "defTypes": [
+        "Vehicles.VehicleDef",
+        "Vehicles.VehicleTurretDef",
+        "Vehicles.UpgradeTreeDef"
+      ],
+      "classes": [
+        "Vehicles.",
+        "VehiclePawn",
+        "CompVehicle"
+      ],
+      "harmony": [
+        "Vehicles."
+      ]
+    },
+    "aircraft": {
+      "classes": [
+        "Aerial",
+        "Aircraft",
+        "Helicopter",
+        "VTOL",
+        "Flight"
+      ],
+      "words": [
+        "Helicopter",
+        "Aircraft",
+        "Jet",
+        "Plane",
+        "VTOL"
+      ],
+      "harmony": [
+        "Aerial",
+        "Flight",
+        "Skyfaller"
+      ]
+    },
+    "radio": {
+      "classes": [
+        "Radio",
+        "CommsConsole",
+        "Antenna"
+      ],
+      "words": [
+        "Radio",
+        "Antenna",
+        "Comms"
+      ],
+      "harmony": [
+        "CommsConsole",
+        "Radio"
+      ]
+    },
+    "weather": {
+      "defTypes": [
+        "WeatherDef",
+        "GameConditionDef"
+      ],
+      "classes": [
+        "Weather",
+        "GameCondition"
+      ],
+      "harmony": [
+        "Weather",
+        "GameCondition"
+      ]
+    },
+    "chemistry": {
+      "classes": [
+        "Refinery",
+        "Chemistry"
+      ],
+      "words": [
+        "Chemistry",
+        "Acid",
+        "Sulfur",
+        "Sulphur",
+        "Nitrate",
+        "Solvent"
+      ]
+    },
+    "medical": {
+      "defTypes": [
+        "HediffDef",
+        "SurgeryOutcomeEffectDef"
+      ],
+      "classes": [
+        "Medical",
+        "Surgery",
+        "Tend"
+      ],
+      "words": [
+        "Surgery",
+        "Medicine",
+        "Tend"
+      ],
+      "harmony": [
+        "TendUtility",
+        "HealthUtility",
+        "Recipe_Surgery"
+      ]
+    },
+    "factory": {
+      "defTypes": [
+        "PipeSystem.PipeNetDef",
+        "PipeSystem.ProcessDef"
+      ],
+      "classes": [
+        "PipeSystem",
+        "Hopper",
+        "Conveyor",
+        "Assembler"
+      ],
+      "words": [
+        "Conveyor",
+        "Hopper",
+        "Assembler"
+      ]
+    },
+    "gravships": {
+      "classes": [
+        "Gravship",
+        "GravEngine",
+        "Substructure"
+      ],
+      "words": [
+        "Gravship"
+      ],
+      "harmony": [
+        "Gravship"
+      ]
+    }
+  },
+  "namesakesChecked": {
+    "VTOLSupplemental.FixedWing.VtolVehiclePawn": "OnMapFlight finds any vehicle class with IsAirborne and CurrentDrawProgress; HoverPilots is for hovering, and these jets cannot hover (checked 8 Dec 2026)",
+    "C130Hercules.CompFlareDispenser": "the VTOL framework swaps it for VTOLSupplemental.Transport.CompFlareDispenser, which AuthorFlares reads (NF1; checked 8 Dec 2026)",
+    "C130Hercules.CompProperties_FlareDispenser": "swapped with the dispenser above (checked 8 Dec 2026)"
   }
 }
