@@ -1,7 +1,7 @@
 # Radio jammers we build: from barrage to a chosen slice of a band (6 Dec 2026)
 
 **Status (6 Dec 2026):** **slice 14 is built** (JAM1, JAM2, JAM12's first form and the allies' setting; Radio 0.247.0, Framework 0.496.0, test row 1977; see [slice 14 as built](#slice-14-as-built-6-dec-2026)), with the owner's picks of its pictures. **Slice 18 is built** (JAM3, JAM8, JAM9; Radio 0.248.0, test row 1980; see [slice 18 as built](#slice-18-as-built-6-dec-2026)), the spot jammer as an upgrade on the band jammers, by the owner's choice. **Slice 19 is built** (JAM4, the follower; Radio 0.263.0, test row 2019; see
-[slice 19 as built](#slice-19-as-built-7-dec-2026)), with direction finding (EW12) before it. JAM5 to JAM7, JAM10 and JAM11 are built in slice 20 ([as built](#slice-20-as-built-8-dec-2026)). **Slice 21 is built** (our jammer can be found; Radio 0.327.0, test row 2100; [as built](#slice-21-as-built-8-dec-2026)).
+[slice 19 as built](#slice-19-as-built-7-dec-2026)), with direction finding (EW12) before it. JAM5 to JAM7, JAM10 and JAM11 are built in slice 20 ([as built](#slice-20-as-built-8-dec-2026)). **Slice 21 is built** (our jammer can be found; Radio 0.327.0, test row 2100; [as built](#slice-21-as-built-8-dec-2026)). **Slice 23 is built** (frequency hopping, EW23; Radio 0.328.0, test row 2101; [as built](#slice-23-as-built-frequency-hopping-8-dec-2026)).
 
 The owner, 6 Dec 2026 [O]: **"So... pirate stations. What if we not only made our own jammers, but we made more higher-tech ones,
 possibly upraded ones at that, which could selectively jam particular frequencies? And we could make the UIs strikingly visual too, so
@@ -350,6 +350,28 @@ the jammer design: **our jammer can be found** ("Risk and settings" above). Ever
   one walk of the world's towns. Nothing per tick or frame.
 - **Not built**: raiders on the map making for the jammer; our stations and radars being found (EW15, RD17 in
   [radar and air defence](radar-and-air-defence.md), still records only).
+
+## Slice 23 as built: frequency hopping (8 Dec 2026)
+
+Radio 0.328.0; test row 2101. On the owner's go-ahead of 8 Dec 2026 [O], for EW23 in [electronic warfare](electronic-warfare.md): "a hopping
+net beats a spot, a follower beats a hopping net" made real. (Slice 22 was the marine radar, in another record.) Every figure is authored [A].
+
+- **Who hops** [A]: the pirate and propaganda stations of every spacer (or higher) faction, and of about a third of industrial factions
+  (seeded per faction; `pirateHopTech`, `pirateHopShareBelow`).
+- **A hopper has no place to sit a spot on**: it is heard as a place not known, which the radio already treats as the average over the band
+  (`SpotJamming.Covered`): a spot drowns only its width over the band's, about 22 dB less than a spot sitting on a fixed station's channel on
+  2 m (EW23's own sum). A spot never counts as covering it, so over-printing a hopper needs a follower too. A band jammer covering the whole
+  band still drowns it, as it would in life.
+- **A follower beats it**: following, with power, on its band, the jammer rides that faction's hops (saved, `PhobosJammerRidesHopsOf`), and
+  the station is then under its spot wherever it hops, with a message. Its spot keeps its width. **Simplification**: the follower never
+  misses a hop; a real one is only as fast as its receiver.
+- **The console**: a hopper not ridden is drawn at a place drawn afresh each game second, so its peak jumps and the waterfall shows a
+  staircase. A picture, not its real hops.
+- **Not built** [A]: our own nets hopping (a research and a station upgrade, as EW23 first proposed). No enemy jams with a spot yet, so it
+  would gain nothing; it waits for one.
+- **Cost**, stated before building: one walk of the jammers (a few) each time a hopping station's place is asked for (hourly, and by the open
+  console every two seconds); one hash per hopper per console draw. Nothing per tick.
+- **Settings**: none new.
 
 ## An order of slices [A]
 

@@ -740,6 +740,12 @@ public class RadioRulesDef : Def
     public List<float> spotWidthsHz = new();
     public float pirateVhfTiles = 6f;
     public List<BandDef> pirateHfBands = new();
+    /// <summary>
+    /// Frequency hopping (Radio 0.328.0; EW23), authored [A]: the technology from which every pirate or propaganda station hops across its band, and
+    /// the share of factions one step below it whose stations hop too (seeded per faction).
+    /// </summary>
+    public RimWorld.TechLevel pirateHopTech = RimWorld.TechLevel.Spacer;
+    public float pirateHopShareBelow = 0.34f;
 
     // The coverage overlay (Radio 0.2.0). Performance is the mod's first concern: these bound what it costs.
     /// <summary>Signal to spare, in dB, at which the overlay reaches its brightest colour. Authored from the mock-up's open ground.</summary>

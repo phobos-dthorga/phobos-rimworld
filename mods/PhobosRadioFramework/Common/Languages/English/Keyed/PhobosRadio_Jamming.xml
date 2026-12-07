@@ -88,6 +88,7 @@
   <PhobosJammer_HuntBearingNow>{FACTION} has a bearing on it</PhobosJammer_HuntBearingNow>
   <PhobosJammer_HuntKnown>{FACTION} knows where it is</PhobosJammer_HuntKnown>
   <PhobosJammer_Follows>{JAMMER} heard {FACTION} broadcasting on {BAND} and put its spot on them.</PhobosJammer_Follows>
+  <PhobosJammer_RidesHops>{JAMMER} heard {FACTION} hopping across {BAND}, and follows each hop with its spot. A spot that stays put would drown only a small share of them.</PhobosJammer_RidesHops>
   <PhobosJammer_NoSpot>This jammer is not jamming a spot. Switch it to one first.</PhobosJammer_NoSpot>
   <PhobosJammer_SpotCovers>Jams a spot of {BAND}: {FROM} to {TO}</PhobosJammer_SpotCovers>
   <PhobosJammer_SpotOn>Spot {BAND}</PhobosJammer_SpotOn>

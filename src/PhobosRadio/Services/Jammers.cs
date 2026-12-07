@@ -160,6 +160,8 @@ public static class Jammers
     public static bool SpotReaches(CompJammer jammer, BandDef band, in BandPlace place)
     {
         if (!jammer.Spot || jammer.SpotBand != band) return false;
+        // Radio 0.328.0 (EW23): a net with no place (a hopper not ridden) is never under a spot; it hears only the slice's share of the band.
+        if (!place.Known) return false;
         (double low, double high) = SliceOf(jammer);
         return SpotJamming.Covered(band.lowMHz, band.highMHz, low, high, place, band.ChannelWidthHz, band.ChannelWidthHz) > 0.0;
     }
@@ -241,6 +243,18 @@ public static class Jammers
         foreach (RadioPropaganda.Station station in RadioPropaganda.StationsFor(map, rules))
         {
             if (RadioPropaganda.AirOf(station, map, rules) is not ({ } band, var place) || !jammer.Bands.Contains(band)) continue;
+            // Radio 0.328.0 (EW23): a hopper is ridden, not sat on. The spot keeps its place and width; the receiver follows each hop.
+            if (RadioPropaganda.Hops(station.Faction, rules))
+            {
+                if (jammer.RidesHopsOf == station.Faction) return;
+                if (!jammer.Spot || jammer.SpotBand != band) jammer.SetSpot(true, band, jammer.SpotStep, jammer.SpotWidth);
+                jammer.RidesHopsOf = station.Faction;
+                if (Seen.Wants("radio.jammer-rides-hops", jammer.parent)) Seen.Note("radio.jammer-rides-hops", jammer.parent, station.Faction.Name + " on " + band.ShortLabel);
+                Messages.Message("PhobosJammer_RidesHops".Translate(jammer.parent.LabelShort.Named("JAMMER"), station.Faction.Name.Named("FACTION"),
+                    band.ShortLabel.Named("BAND")).Resolve(), jammer.parent, MessageTypeDefOf.NeutralEvent, historical: false);
+                return;
+            }
+            jammer.RidesHopsOf = null;
             int step = Mathf.Clamp(Mathf.RoundToInt((float)(place.Fraction * BandPlaces.Count - 0.5)), 0, BandPlaces.Count - 1);
             if (jammer.Spot && jammer.SpotBand == band && jammer.SpotStep == step) return;
             jammer.SetSpot(true, band, step, jammer.SpotWidth);
@@ -250,6 +264,21 @@ public static class Jammers
                 band.ShortLabel.Named("BAND")).Resolve(), jammer.parent, MessageTypeDefOf.NeutralEvent, historical: false);
             return;
         }
+    }
+
+    /// <summary>
+    /// The jammer on this map riding a hopping station's hops on this band (Radio 0.328.0, EW23): following, with power, its spot on the band and
+    /// locked on that faction. Null when none: then the hopper is heard as the average over the band. Cost: a walk of the jammers (a few), from
+    /// the station's place, read hourly and by the console.
+    /// </summary>
+    public static CompJammer? RidingHops(Map map, Faction faction, BandDef band)
+    {
+        for (int i = 0; i < all.Count; i++)
+        {
+            CompJammer jammer = all[i];
+            if (jammer.parent.Map == map && jammer.Following && jammer.HasPower && jammer.RidesHopsOf == faction && jammer.Spot && jammer.SpotBand == band) return jammer;
+        }
+        return null;
     }
 
     /// <summary>Seen in play: a spot set or moved, with its band, edges and width. Only on the player's press.</summary>

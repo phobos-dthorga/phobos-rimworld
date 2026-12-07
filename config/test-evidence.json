@@ -418,6 +418,9 @@
       "The window's title names the colonist, on the go": [{"key": "radio.calls-window-go", "variant": "Opened"}],
       "Call starts the call on the hand-held": [{"key": "radio.calls-window-go", "variant": "Call"}]
     }},
+    "2101": {"parts": {
+      "a message says the jammer follows each hop": ["radio.jammer-rides-hops"]
+    }},
     "2100": {"parts": {
       "a message warns of their bearing": [{"key": "radio.jammer-hunted", "variant": "bearing"}],
       "a letter says they know where it is": [{"key": "radio.jammer-hunted", "variant": "fixed"}],

@@ -97,7 +97,23 @@ public static class RadioPropaganda
             band = rules.pirateHfBands[(int)((uint)Gen.HashCombineInt(station.Faction.loadID, 0x41F) % (uint)rules.pirateHfBands.Count)];
         if (above && Seen.Wants("radio.pirate-orbit")) Seen.Note("radio.pirate-orbit", null, station.Settlement.LabelCap + " to " + map.Parent?.LabelCap);
         var place = Physics.BandPlace.At(Physics.BandPlace.FractionOf(BandPlaces.Seeded(station.Faction.loadID, 0x9A7), BandPlaces.Count), 1);
+        // Radio 0.328.0 (EW23, slice 23): a hopping station has no place to sit a spot on. Heard as the average over the band, unless a follower
+        // rides its hops: then it is under the follower's spot wherever it hops.
+        if (band != null && Hops(station.Faction, rules))
+            place = Jammers.RidingHops(map, station.Faction, band) is { } rider ? Physics.BandPlace.At(Physics.BandPlace.FractionOf(rider.SpotStep, BandPlaces.Count), 1)
+                : Physics.BandPlace.Unknown;
         return (band, place);
+    }
+
+    /// <summary>
+    /// Whether a faction's station hops across its band (Radio 0.328.0; EW23 in docs/development/electronic-warfare.md, "Slice 23 as built" in
+    /// docs/development/radio-jammers.md): every faction at or above the rules' technology, and a seeded share of those one step below [A].
+    /// </summary>
+    public static bool Hops(Faction faction, RadioRulesDef rules)
+    {
+        if (faction.def.techLevel >= rules.pirateHopTech) return true;
+        if (faction.def.techLevel != rules.pirateHopTech - 1) return false;
+        return (uint)Gen.HashCombineInt(faction.loadID, 0x40B) % 1000u < (uint)(rules.pirateHopShareBelow * 1000f);
     }
 
     /// <summary>Whether the map's evening broadcast hours are on now.</summary>

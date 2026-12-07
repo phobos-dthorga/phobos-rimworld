@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.328.0] - 2026-12-08 - Draft
+
+**Jammers: slice 23, frequency hopping** (EW23; docs/development/radio-jammers.md, "Slice 23 as built"; the owner's go-ahead of 8 Dec 2026).
+
+### Added
+
+- **Pirate and propaganda stations may hop across their band**: every spacer faction's, and about a third of industrial factions'. A spot
+  jammer then drowns only its share of the band, not the whole station; over-printing needs its spot on them too. **A follower beats a
+  hopper**: a band jammer following rides each hop with its spot, with a message, and drowns all of it. The console shows a hopper as a
+  peak that jumps about its band, and a staircase down the waterfall.
+
+### Save compatibility
+
+- Safe to add mid-game: a following jammer saves whose hops it rides.
+
 ## [0.327.0] - 2026-12-08 - Draft
 
 **Jammers: slice 21** (docs/development/radio-jammers.md, "Slice 21 as built"; the owner's go-ahead of 8 Dec 2026).

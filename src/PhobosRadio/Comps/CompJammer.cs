@@ -78,12 +78,16 @@ public class CompJammer : ThingComp
     Faction? hunter;
     bool huntTold;
     int huntFixedUntil;
+    // Radio 0.328.0 (EW23): the hopping station's faction a follower rides, saved so a load keeps riding it.
+    Faction? ridesHopsOf;
 
     /// <summary>The trail other factions' direction finders have on it, and who follows it (slice 21; <see cref="JammerHunters"/>).</summary>
     internal float HuntTrail { get => huntTrail; set => huntTrail = value; }
     internal Faction? Hunter { get => hunter; set => hunter = value; }
     internal bool HuntTold { get => huntTold; set => huntTold = value; }
     internal int HuntFixedUntil { get => huntFixedUntil; set => huntFixedUntil = value; }
+    /// <summary>The faction whose hopping station this follower rides (EW23); null when it rides none.</summary>
+    internal Faction? RidesHopsOf { get => ridesHopsOf; set => ridesHopsOf = value; }
 
     public CompProperties_Jammer Props => (CompProperties_Jammer)props;
 
@@ -206,6 +210,7 @@ public class CompJammer : ThingComp
         Scribe_References.Look(ref hunter, "PhobosJammerHunter");
         Scribe_Values.Look(ref huntTold, "PhobosJammerHuntTold");
         Scribe_Values.Look(ref huntFixedUntil, "PhobosJammerHuntFixedUntil");
+        Scribe_References.Look(ref ridesHopsOf, "PhobosJammerRidesHopsOf");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             bands ??= new List<BandDef>();

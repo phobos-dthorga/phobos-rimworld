@@ -240,6 +240,8 @@ Your own things, places you have a map on and quest sites always show.
 - **A jammer that follows them**: fit a band jammer with the **follower's receiver** too (after the spot exciter), pick its bands, and
   press **Follow** under it at the console (key **F**). Once an hour it listens across those bands and puts its spot on a pirate or
   propaganda station on the air there, with a message. **It needs power, not sending**, to listen.
+- **Some stations hop** across their band (every spacer faction's, some industrial ones'): on the console their peak jumps about, and the
+  waterfall shows a staircase. **A spot that stays put drowns only a small share of a hopper. A follower rides its hops** and drowns all of it.
 
 - **Your jammer can be found.** A hostile town in reach that can listen takes bearings on it while it sends: about 6 hours in, a
   message warns you; about 18 in, they know where it is, and the next raid they send says it came for the jammer. **Switch it off to let

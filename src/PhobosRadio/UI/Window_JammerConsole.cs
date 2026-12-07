@@ -52,7 +52,7 @@ public sealed class Window_JammerConsole : KitPanel
     readonly List<CompJammer> jammers = new();
     int jammersVersion = -1;
     /// <summary>The pirate and propaganda stations heard on this map, their band and place, and whether they are on the air now (Radio 0.248.0).</summary>
-    readonly List<(BandDef Band, Physics.BandPlace Place, bool OnAir)> pirates = new();
+    readonly List<(BandDef Band, Physics.BandPlace Place, bool OnAir, int Hops)> pirates = new();
     const float SpotButtonsHeight = 24f;
 
     Window_JammerConsole(Thing console)
@@ -241,8 +241,8 @@ public sealed class Window_JammerConsole : KitPanel
             }
             foreach (DrownedTown town in towns)
                 if (town.Bands.Contains(b)) panel.Peaks.Add(new KitPeak((float)BandPlaces.OfTown(town.Town).Fraction, 0.6f, KitColours.Caution));
-            foreach ((BandDef pirateBand, Physics.BandPlace place, bool onAir) in pirates)
-                if (pirateBand == b) panel.Peaks.Add(new KitPeak((float)place.Fraction, onAir ? 0.8f : 0.3f, KitColours.Bad));
+            foreach ((BandDef pirateBand, Physics.BandPlace place, bool onAir, int hops) in pirates)
+                if (pirateBand == b) panel.Peaks.Add(new KitPeak(Across(place, hops), onAir ? 0.8f : 0.3f, KitColours.Bad));
             foreach (CompJammer jammer in jammers)
             {
                 if (!Jammers.Covered(jammer).Contains(b)) continue;
@@ -275,9 +275,17 @@ public sealed class Window_JammerConsole : KitPanel
             RadioRulesDef rules = RadioRulesDef.Current;
             bool onAir = RadioPropaganda.OnAirHours(map, rules);
             foreach (RadioPropaganda.Station station in RadioPropaganda.StationsFor(map, rules))
-                if (RadioPropaganda.AirOf(station, map, rules) is ({ } pirateBand, var place)) pirates.Add((pirateBand, place, onAir));
+                if (RadioPropaganda.AirOf(station, map, rules) is ({ } pirateBand, var place))
+                    pirates.Add((pirateBand, place, onAir, place.Known ? -1 : station.Faction.loadID));
         }
     }
+
+    /// <summary>
+    /// Where a pirate station stands across its band's panel: its place, or for a hopper not ridden (Radio 0.328.0, EW23) a place drawn afresh each
+    /// game second from its faction, so its peak jumps about and the waterfall shows the staircase of its hops. A picture, not its real hops.
+    /// </summary>
+    static float Across(Physics.BandPlace place, int hops) => hops < 0 ? (float)place.Fraction
+        : (uint)Gen.HashCombineInt(hops, Find.TickManager.TicksGame / 60) % 1000u / 1000f;
 
     /// <summary>Where a jammer's noise lies across a band's panel, from 0 to 1: all of it, or a spot's slice (Radio 0.248.0).</summary>
     static (float From, float To) Across(CompJammer jammer, BandDef b)
@@ -312,8 +320,8 @@ public sealed class Window_JammerConsole : KitPanel
             if (!station.Bands.Contains(shown) || !net.StationKeyed(station.parent)) continue;
             Streak((float)BandPlaces.Of(station).Fraction, 0.82f);
         }
-        foreach ((BandDef pirateBand, Physics.BandPlace place, bool onAir) in pirates)
-            if (onAir && pirateBand == shown) Streak((float)place.Fraction, 0.7f);
+        foreach ((BandDef pirateBand, Physics.BandPlace place, bool onAir, int hops) in pirates)
+            if (onAir && pirateBand == shown) Streak(Across(place, hops), 0.7f);
         fall.Push(row);
 
         void Streak(float across, float strength)
