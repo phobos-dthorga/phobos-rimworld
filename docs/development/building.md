@@ -132,7 +132,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
 | `PhobosFramework` | 36 | 5 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 128 | 18 | 0 | 0 |
+| `PhobosFramework.Vehicles` | 129 | 18 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -158,7 +158,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-268 patched methods named in attributes, 37 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+269 patched methods named in attributes, 37 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -255,7 +255,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 128 patched methods, 18 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 129 patched methods, 18 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -377,6 +377,7 @@ Every HarmonyPatch attribute was read.
 | `VehicleTurret.TurretDisabled (getter)` | postfix | `Service/SubmersiblePatches.cs`, `Service/TurretPacePatches.cs` |
 | `VehicleTurret.TurretRotationTick` | prefix, finalizer | `Service/TurretPacePatches.cs` |
 | `VehicleTurret.WarmupTicks (getter)` | postfix | `Service/TurretPacePatches.cs` |
+| `VehicleTurretDef.SpecialDisplayStats` | postfix | `Presentation/TurretStatRows.cs` |
 | `VehicleTweener.TweenedPosRoot` | postfix | `Hitch/HitchPatches.cs` |
 | `VehicleWorkGiver.JobOnThing` | prefix | `Flight/FlightPatches.cs` |
 | `WinterPathingHelper.GetCurrentWinterMovementDifficultyFor` | postfix | `Service/RoadGround.cs` |

@@ -23,6 +23,11 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ### Added
 
+- **Every vehicle gun says what it fires** (the owner's screenshots, 8 Dec 2026), for any author's vehicles. Each gun's section of
+  the info card gains an Ammunition row (the calibre, such as 7.62x51mm NATO, with a link to read about it) and a Rate of fire row
+  (up to so many a minute), where before both were hidden in the hover text. Every upgrade that adds a gun ends its description with
+  one line for it: what it fires, the rounds it holds, its reach and its rate.
+
 - **The booster pack, jump-start kit and vehicle parts kits can be made four at a time** (the owner's list of 8 Dec 2026): the
   engine, gas turbine, transmission, reduction gearbox, drivetrain and electrical kits each have a second bill, x4, for four times the
   work and the cost.

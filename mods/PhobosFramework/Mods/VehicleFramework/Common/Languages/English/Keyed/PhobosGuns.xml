@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What a vehicle's gun fires, on the info card and on the upgrades that add a gun (D'thorga Framework; the owner's screenshots of 8 Dec 2026). -->
+  <PhobosGuns_Ammunition>Ammunition</PhobosGuns_Ammunition>
+  <PhobosGuns_AmmunitionDesc>What this gun fires. Click a name below to read about it.</PhobosGuns_AmmunitionDesc>
+  <PhobosGuns_MadeFrom>rounds made from {MATERIAL}</PhobosGuns_MadeFrom>
+  <PhobosGuns_RateOfFire>Rate of fire</PhobosGuns_RateOfFire>
+  <PhobosGuns_RateOfFireValue>up to {RPM} a minute</PhobosGuns_RateOfFireValue>
+  <PhobosGuns_RateOfFireDesc>The most rounds this gun fires in a minute, in its fastest firing mode, pauses between bursts included.</PhobosGuns_RateOfFireDesc>
+  <PhobosGuns_UpgradeLine>{GUN}: fires {AMMO}, holds {ROUNDS} rounds, reaches {RANGE} cells, up to {RPM} rounds a minute.</PhobosGuns_UpgradeLine>
+  <PhobosGuns_UpgradeLineNoAmmo>{GUN}: holds {ROUNDS} rounds, reaches {RANGE} cells, up to {RPM} rounds a minute.</PhobosGuns_UpgradeLineNoAmmo>
+</LanguageData>
