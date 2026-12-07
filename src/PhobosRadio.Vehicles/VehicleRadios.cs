@@ -112,8 +112,9 @@ public static class VehicleRadios
             bool aircraft = def.GetCompProperties<CompProperties_VehicleLauncher>() != null;
             bool boat = def.type == VehicleType.Sea;
             // Slice 11 of the 6 Dec 2026 round (RMV7): an aircraft of ours may carry a radar, and its scope's button is on the vehicle. Since
-            // Radio 0.246.0 (slice 21, RMV4) a land vehicle too, for the ground surveillance mast; never a boat yet (the marine radar waits).
-            if (ours && !boat && !def.comps.Exists(comp => comp is CompProperties_PhobosCarriedRadar)) def.comps.Add(new CompProperties_PhobosCarriedRadar());
+            // Radio 0.246.0 (slice 21, RMV4) a land vehicle too, for the ground surveillance mast; and a boat, for the marine radar (slice 22,
+            // RMV5; the button shows only with a radar fitted, so never on a submarine, whose mount is left out).
+            if (ours && !def.comps.Exists(comp => comp is CompProperties_PhobosCarriedRadar)) def.comps.Add(new CompProperties_PhobosCarriedRadar());
             var radio = def.GetModExtension<VehicleRadioFitting>()?.fitting?.radio
                         ?? (ours ? (aircraft ? aviationRadio ?? kitRadio : boat ? marineRadio ?? kitRadio : kitRadio) : null);
             if (radio == null) continue;

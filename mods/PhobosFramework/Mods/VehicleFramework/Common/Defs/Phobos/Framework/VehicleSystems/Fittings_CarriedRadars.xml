@@ -217,4 +217,52 @@
       </li>
     </modExtensions>
   </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+
+  <!-- RMV5 (slice 22; the owner's "Build it now", 8 Dec 2026): a boat's marine radar on its radar scanner mount (Loadouts_Default.xml), never
+       on a submarine. X band, as most real marine radars are (RD30's sourcing); 10 kW peak, 30 dBi, all round, the scanner 6 m above the
+       water [authored, sized between a small boat's 4 kW set and a ship's 25 kW]. It tells no moving echo from the sea's, so it sees boats
+       still or moving, and pays the sea's clutter for anything low, as a real one does in a swell. 10 A while on [authored]. No picture of its
+       own yet: the scanner is not drawn on the boat (the paid art is the owner's call, config/decisions.json). -->
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_MarineRadar</defName>
+    <label>marine radar</label>
+    <description>A turning radar scanner on a short mast, with its display at the helm. Switched on, it sees other boats all round, still or moving, and aircraft flying low over the sea, on its own scope; waves hide what is small and close to the water. Switched on, it transmits: it draws power, wears its part, and other factions' stations can hear it.</description>
+    <roles><li>RadarMount</li></roles>
+    <kinds><li>Boat</li></kinds>
+    <materials><Steel>25</Steel><ComponentIndustrial>4</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></materials>
+    <kilograms>60</kilograms>
+    <work>3000</work>
+    <minSkill>5</minSkill>
+    <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+    <grants><li>CarriedRadar</li></grants>
+    <feed>
+      <load>kitMarineRadar</load>
+    </feed>
+    <loads>
+      <li>
+        <name>kitMarineRadar</name>
+        <label>marine radar</label>
+        <description>The marine radar's scanner, transmitter and display. Switched on, it transmits and can be heard; on standby it is silent and sees nothing.</description>
+        <amps>10</amps>
+        <toggle>true</toggle>
+        <defaultOn>false</defaultOn>
+        <shedOrder>4</shedOrder>
+        <wearRole>RadarMount</wearRole>
+        <wearSharePerHour>0.002</wearSharePerHour>
+      </li>
+    </loads>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.CarriedRadarExtension">
+        <kind>Marine</kind>
+        <megahertz>9410</megahertz>
+        <peakWatts>10000</peakWatts>
+        <gainDbi>30</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>5</noiseFigureDb>
+        <sectorDegrees>360</sectorDegrees>
+        <mountMetres>6</mountMetres>
+        <seesVessels>true</seesVessels>
+      </li>
+    </modExtensions>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
 </Defs>

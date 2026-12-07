@@ -222,7 +222,7 @@ internal sealed class CarriedContactSelection : IKitGlobeSelection
             "PhobosRadarMark_What".Translate(("PhobosRadarMark_Kind" + contact.Kind).Translate().Named("KIND"),
                 ("PhobosRadar_Identity" + contact.Identity).Translate().Named("IDENTITY")).Resolve(),
         };
-        if (contact.Kind != RadarContactKind.Ground) lines.Add("PhobosRadarMark_Height".Translate(contact.HeightMetres.ToString("0").Named("HEIGHT")).Resolve());
+        if (contact.Kind is not (RadarContactKind.Ground or RadarContactKind.Vessel)) lines.Add("PhobosRadarMark_Height".Translate(contact.HeightMetres.ToString("0").Named("HEIGHT")).Resolve());
         lines.Add("PhobosRadarMark_SeenByVehicle".Translate(vehicle.LabelShort.Named("VEHICLE"), AirDefence.Distance(contact.RangeMetres).Named("RANGE"),
             RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING")).Resolve());
         if (picture.firstSeen.TryGetValue(contact.Key, out int first))

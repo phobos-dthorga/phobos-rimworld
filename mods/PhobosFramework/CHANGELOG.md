@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.538.0] - 2026-12-08 - Draft
+
+### Added
+
+- **A marine radar for boats** (RMV5, slice 22; the owner's "Build it now", 8 Dec 2026): boats get a radar scanner mount, never
+  submarines, and a marine radar fitting for it, made from materials. With D'thorga Radio Framework, switched on, it sees other boats at
+  sea, still or moving, and aircraft flying low, on the boat's own radar scope. Every figure is authored. Not drawn on the boat yet.
+
 ## [0.537.0] - 2026-12-08 - Draft
 
 ### Changed

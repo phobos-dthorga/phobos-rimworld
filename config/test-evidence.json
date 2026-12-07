@@ -311,6 +311,10 @@
     "2095": {"parts": {
       "a turret stuck reloading is freed": [{"key": "patches.ce-stuck-reload.cleared"}]
     }},
+    "2099": {"parts": {
+      "aircraft on its scope": [{"key": "radio.carried-radar-contact", "variant": "Marine"}],
+      "a vessel at sea": ["radio.carried-radar-vessel"]
+    }},
     "2097": {"parts": {
       "Our work vehicles are not in its list": [{"key": "framework.vehicleraid.autofill-kept-out"}]
     }},

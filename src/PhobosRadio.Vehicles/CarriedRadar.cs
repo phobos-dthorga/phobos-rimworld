@@ -56,6 +56,9 @@ public static class CarriedRadarPictures
     /// <summary>What a convoy or caravan on the move is to a ground surveillance radar (slice 21, RMV4) [authored]: its echo in m², a convoy of
     /// vehicles about a truck's, people and animals on foot about a few people's; and its height, in metres, for the horizon.</summary>
     const double ConvoySquareMetres = 10.0, OnFootSquareMetres = 2.0, GroundTargetMetres = 2.5;
+    /// <summary>A boat to a marine radar (slice 22) [authored]: 50 m² of echo, its top 4 m above the sea; real small craft are a few to some
+    /// tens of square metres, ships far more.</summary>
+    const double VesselSquareMetres = 50.0, VesselTargetMetres = 4.0;
 
     static readonly Dictionary<VehiclePawn, CarriedRadarPicture> pictures = new();
     static readonly PerGame game = new(() => pictures.Clear());
@@ -122,6 +125,7 @@ public static class CarriedRadarPictures
             });
         }
         if (radar.seesGround) Ground(vehicle, radar, picture, place, here, peak, floor, rain, now, rules);
+        if (radar.seesVessels) Vessels(vehicle, radar, picture, place, here, peak, floor, rain, now, rules);
         if (picture.firstSeen.Count > 256) picture.firstSeen.Clear();
         if (picture.Contacts.Count > 0 && Seen.Wants("radio.carried-radar-contact", vehicle, radar.kind.ToString()))
             Seen.Note("radio.carried-radar-contact", vehicle, picture.Contacts.Count + " in sight, " + place.heightMetres.ToString("0") + " m up", radar.kind.ToString());
@@ -168,6 +172,47 @@ public static class CarriedRadarPictures
             });
             if (Seen.Wants("radio.carried-radar-ground", vehicle))
                 Seen.Note("radio.carried-radar-ground", vehicle, caravan.LabelCap + ", " + (metres / 1000.0).ToString("0") + " km, mast " + place.heightMetres.ToString("0") + " m up");
+        }
+    }
+
+    /// <summary>
+    /// Other vessels within its reach over the world map (slice 22, RMV5: the marine radar): every convoy at sea that holds a boat, still or
+    /// moving, at its tile's centre, by the same sum as an aircraft. It tells no moving echo from the sea's, so a boat low on the water pays the
+    /// clutter, as a real marine radar's picture does in a swell [A]. No world object of the game's or ours is a ship otherwise, so these are
+    /// the player's and other factions' boat convoys only.
+    /// <para>Cost: only while its scope is open and it transmits; a pass over the world's caravans, a distance each, the sum for the near ones.</para>
+    /// </summary>
+    static void Vessels(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, DevicePlace place, Vector3 here, double peak,
+        double floor, double rain, int now, RadioRulesDef rules)
+    {
+        Caravan? own = vehicle.GetVehicleCaravan();
+        foreach (Caravan caravan in Find.WorldObjects.Caravans)
+        {
+            if (caravan == own || caravan is not VehicleCaravan convoy || !caravan.Tile.Valid || !WorldPlaces.SameLayer(place.tile, caravan.Tile)
+                || !convoy.VehiclesListForReading.Exists(v => v.VehicleDef.type == VehicleType.Sea)) continue;
+            float tiles = place.tile == caravan.Tile ? 0f : Find.WorldGrid.ApproxDistanceInTiles(place.tile, caravan.Tile);
+            double metres = tiles * rules.radarMetresPerWorldTile;
+            if (metres > Reach(radar, peak, floor, VesselSquareMetres, VesselTargetMetres, place.heightMetres, rain, rules)) continue;
+            Vector3 at = Find.WorldGrid.GetTileCenter(caravan.Tile);
+            float bearing = place.tile == caravan.Tile ? 0f : RadarPlaces.From(here, at).Bearing;
+            if (!picture.firstSeen.ContainsKey(caravan)) picture.firstSeen[caravan] = now;
+            RadarIdentity identity = MapComponent_PhobosRadar.Identify(caravan.Faction, caravan.Faction == Faction.OfPlayer, now - picture.firstSeen[caravan], null, rules);
+            picture.Contacts.Add(new RadarContact
+            {
+                Key = caravan,
+                Kind = RadarContactKind.Vessel,
+                Identity = identity,
+                Label = identity == RadarIdentity.Unknown ? "PhobosCarriedRadar_UnknownVessel".Translate().Resolve() : caravan.LabelCap,
+                Faction = caravan.Faction,
+                BearingDegrees = bearing,
+                RangeMetres = metres,
+                Ordinary = caravan.Faction == Faction.OfPlayer,
+                At = at,
+                HeightMetres = 0.0,
+                Tile = caravan.Tile,
+            });
+            if (Seen.Wants("radio.carried-radar-vessel", vehicle))
+                Seen.Note("radio.carried-radar-vessel", vehicle, caravan.LabelCap + ", " + (metres / 1000.0).ToString("0") + " km, aerial " + place.heightMetres.ToString("0") + " m up");
         }
     }
 

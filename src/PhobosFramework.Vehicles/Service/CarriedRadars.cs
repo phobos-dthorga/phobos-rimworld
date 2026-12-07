@@ -16,6 +16,8 @@ public enum CarriedRadarKind
     /// <summary>A truck's ground surveillance mast (RMV4, slice 21): raised at a halt, it sees aircraft low over the hills and convoys on the
     /// move.</summary>
     GroundSurveillance,
+    /// <summary>A boat's marine radar (RMV5, slice 22): other vessels all round, still or moving, and aircraft low over the sea.</summary>
+    Marine,
 }
 
 /// <summary>
@@ -52,6 +54,8 @@ public class CarriedRadarExtension : DefModExtension
     public bool tellsMoving;
     /// <summary>Whether it sees convoys and caravans on the move over the world map (slice 21, RMV4: the ground surveillance mast).</summary>
     public bool seesGround;
+    /// <summary>Whether it sees other vessels over the world map, still or moving (slice 22, RMV5: the marine radar).</summary>
+    public bool seesVessels;
 
     public override System.Collections.Generic.IEnumerable<string> ConfigErrors()
     {

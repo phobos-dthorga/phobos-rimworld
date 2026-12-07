@@ -1745,6 +1745,24 @@
           <lastOrder>3</lastOrder>
         </add>
       </li>
+      <li>
+        <!-- Slice 22 of the 6 Dec 2026 round (docs/development/radar-on-the-move.md, RMV5; the owner's "Build it now", 8 Dec 2026): a short
+             mast for the marine radar's scanner, never on a submarine. Appended last, lastOrder 4, so a saved boat keeps its parts where they
+             were. Health and hit weights the direction finder mount's, outside [authored]. -->
+        <role>RadarMount</role>
+        <notOnSubmersibles>true</notOnSubmersibles>
+        <add>
+          <key>PhobosMarineRadarMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>radar scanner mount</label>
+          <health>15</health>
+          <depth>External</depth>
+          <hitWeight>0.05</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>4</lastOrder>
+        </add>
+      </li>
     </partRoles>
     <factoryFittings>
       <li MayRequire="PhobosDthorga.RadioFramework">PhobosFitting_MarineRadio</li>

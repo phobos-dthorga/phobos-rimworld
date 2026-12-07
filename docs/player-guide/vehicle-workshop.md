@@ -274,6 +274,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | **Night sight** | sensor station | [Avionics](aircraft-and-sling-loads.md#avionics) |
 | **Radar**, **weather radar**, **early-warning dome** | radar bay (one of them) | [Avionics](aircraft-and-sling-loads.md#avionics) |
 | **Ground surveillance mast** | radar mast mount (land vehicles) | This page, above |
+| **Marine radar** | radar scanner mount (boats, never submarines): sees other boats and low aircraft on the boat's radar scope | This page |
 | **Weather mast** | weather mast mount (land vehicles and boats) | [The weather](weather.md#setting-it-up) |
 | **Self-protection jamming pod**, **radio jamming pod** | pod pylon | [Avionics](aircraft-and-sling-loads.md#avionics) |
 | **Landing lights** | landing lights | [Lights](aircraft-and-sling-loads.md#lights-and-searchlights) |

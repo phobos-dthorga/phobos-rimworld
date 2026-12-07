@@ -6,7 +6,7 @@ asleep). **Part A's RMV1, RMV2 and RMV6 to RMV9 are built** (Framework 0.481.0, 
 Framework 0.257.0, on the owner's card of 6 Dec 2026 "Now"): not yet tested in game, test row 2004. **RMV9's enemy sorties are built** (Radio
 Framework 0.259.0, the same card): not yet tested in game, test row 2006. **RMV3 and RMV4 are built too** (slice 21,
 Framework 0.494.0, Radio Framework 0.246.0, with the owner's picks of 6 Dec 2026): not yet tested in game, test row 1975; see "RMV3 and RMV4
-as built" below. RMV5 waits for the boats to be tested in game. Both parts lean on
+as built" below. **RMV5, the marine radar, is built** (slice 22, Framework 0.538.0, Radio Framework 0.326.0; the owner's "Build it now", 8 Dec 2026): see "RMV5 as built". Both parts lean on
 [three frameworks to gather](frameworks-to-gather-2026-12-06.md) (the world map kit, one emitter model, devices on vehicles).
 
 The owner, 6 Dec 2026 [O]:
@@ -71,7 +71,7 @@ is found, sized against the colony's three radars (gap-filler: X band 9,400 MHz,
 | RMV2 | **Weather and navigation radar** | Transports and helicopters | Rain ahead (the radar's rain model, RD4) and high ground; aircraft only close | Lets a flight see a storm cell and go round it; the Osprey's terrain-following radar becomes this kind made real (RMV9) **Built (slice 11): `PhobosFitting_WeatherRadar` on the same mount (one or the other), 9,375 MHz, 5 kW, 28 dBi, aircraft within 15 km [authored], the rain where it is (on a map; over the world map it cannot tell [A]). Owed: high ground ahead, and the Osprey's terrain radar made this kind (it is an upgrade node, not a fitting).** |
 | RMV3 | **Airborne early warning** | Big transports, as a refit (a dome on the back): real aircraft of the kind are transport and airliner conversions, such as the E-3 on a Boeing 707 and the Erieye on Embraer jets [S, general knowledge, not re-checked this session] | All around, far: the best radar a player can fly | Height is its gift: at cruise height it sees over the terrain shadow that blinds a ground radar. Pairs with the flying relay's "hold station" order (EW7 in [electronic warfare](electronic-warfare.md)) for patrols **Built (slice 21): see "RMV3 and RMV4 as built".** |
 | RMV4 | **Ground surveillance mast** | Trucks (a mast raised when deployed, like the generator set's) | Aircraft low over the hills around it, and **moving things on the ground**: caravans and vehicle convoys on the world map, which no radar of ours sees today | A forward picket for an outpost or a camp **Built (slice 21): see "RMV3 and RMV4 as built".** |
-| RMV5 | **Marine radar** | Surface boats (RD30; never submarines, which stay on the back burner) | Other vessels and the coast; aircraft low | X band in life [S, RD30's own sourcing] |
+| RMV5 | **Marine radar** | Surface boats (RD30; never submarines, which stay on the back burner) | Other vessels and the coast; aircraft low | X band in life [S, RD30's own sourcing] **Built (slice 22): see "RMV5 as built". The coast is not shown [A].** |
 
 ### How it works
 
@@ -207,6 +207,29 @@ under the existing "Other factions hear our carried radars". Every figure is [A]
   look is a pass over the world's caravans only while its scope is open and it transmits.
 - **Still owed**: a `perf.py` recording before and after. Its contacts on the world map and its picture sent home came with RMV7's second
   half (Radio Framework 0.257.0).
+
+## RMV5 as built (slice 22, 8 Dec 2026)
+
+Framework 0.538.0 and Radio Framework 0.326.0, on the owner's "Build it now" (the Decisions page, 8 Dec 2026, against the agent's lean to
+wait for the boats' own test). A fault seen in play may be the boats' or the radar's: say which part of the row it was. Every figure is
+[A], in `Fittings_CarriedRadars.xml`.
+
+| | Marine radar (RMV5) |
+| --- | --- |
+| **Goes on** | A new **radar scanner mount** on every boat (`Loadouts_Default.xml`, the boat loadout, appended last, lastOrder 4), never a submarine |
+| **The radar** | X band, 9,410 MHz, 10 kW peak, 30 dBi, all round, 6 m above the water |
+| **Tells a moving echo from the sea's** | No: it sees boats still or moving, and anything low pays the sea's clutter [A] |
+| **What it sees** | Aircraft, by the same sum as the others; **other vessels**: every convoy on the world map holding a boat, 50 m², 4 m tall [A] |
+| **Power and wear** | 10 A; 0.002 of its mount an hour |
+| **Made** | Fitted from materials (25 steel, 4 components, 1 advanced), no part item, like the weather radar |
+
+- **The scope's button** is now on boats too (the comp is added to every vehicle of ours; it shows only with a radar fitted).
+- **A new contact kind**, `RadarContactKind.Vessel`, appended last.
+- **Simplifications [A]:** the coast is not shown, and nothing on the map itself; no world object of the game's is a ship, so vessels are boat
+  convoys only (ours and other factions'). Wrecks (RD30) are not found.
+- **Not drawn yet:** the scanner has no picture on the boat. Buying one is a decision for the owner (`config/decisions.json`).
+- **Seen in play**: `radio.carried-radar-contact` (its `Marine` case), `radio.carried-radar-vessel`.
+- **Cost**: the vessel look is a pass over the world's caravans only while its scope is open and it transmits.
 
 ## Links
 

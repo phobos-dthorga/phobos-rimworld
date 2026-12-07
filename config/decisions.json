@@ -2,27 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "marine-radar-wait",
-      "question": "Should the marine radar (slice 22) keep waiting for the boats to be tested in game?",
-      "context": "The marine radar (RMV5) sees other boats and the coast, and aircraft flying low, on surface boats only, never submarines. It was skipped because the boats it fits are not yet tested in game.",
-      "options": [
-        {
-          "id": "wait",
-          "label": "Keep waiting",
-          "detail": "Build it after you have tested the boats"
-        },
-        {
-          "id": "build-now",
-          "label": "Build it now",
-          "detail": "Build it on the untested boats; a boat fault would show in both at once"
-        }
-      ],
-      "lean": "wait",
-      "why": "A fault in the boats and one in their radar would be hard to tell apart in one test",
-      "from": "docs/development/radar-on-the-move.md",
-      "asked": "2026-12-06"
-    },
-    {
       "id": "patch-retirement-watch",
       "question": "Should D'thorga Companion get a page that lists our patches waiting on another mod gaining a feature, and notices when it does?",
       "context": "Your word on the VehicleRaid patches (8 Dec 2026): keep them, watch the mod, 'we actually might need a Companion page for this very ability'. Its lists can only add, so VR5's Auto-fill guard and VR9's Hover Config filter are patches until it offers an exclusion. upstream.py already flags updates that change what we patch, but nothing lists what would let a patch become data.",
@@ -41,6 +20,27 @@
       "lean": "build-page",
       "why": "Patches waiting on other authors exist in every game; one page stops them being forgotten, and upstream.py already finds the updates to look at",
       "from": "docs/development/vehicleraid-tie-in.md",
+      "asked": "2026-12-08"
+    },
+    {
+      "id": "marine-radar-picture",
+      "question": "Should the marine radar's scanner be drawn on the boat, with a paid picture?",
+      "context": "The marine radar (slice 22, Framework 0.538.0) works but is not drawn: the boat looks the same with or without it. The rule that an upgrade and the picture agree asks for one. A turning scanner on a short mast, one facing (it is round from above), as an overlay, about two tries at US$0.055 each.",
+      "options": [
+        {
+          "id": "buy",
+          "label": "Buy it, up to US$0.30",
+          "detail": "Two tries, offered on the Picks page"
+        },
+        {
+          "id": "later",
+          "label": "Later",
+          "detail": "Leave it undrawn for now"
+        }
+      ],
+      "lean": "buy",
+      "why": "It is cheap, and a fitting the player cannot see breaks the upgrade-and-picture rule",
+      "from": "docs/development/radar-on-the-move.md",
       "asked": "2026-12-08"
     }
   ]

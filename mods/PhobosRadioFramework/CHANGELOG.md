@@ -5,6 +5,14 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.326.0] - 2026-12-08 - Draft
+
+### Added
+
+- **A boat's marine radar on its scope** (RMV5, slice 22, with D'thorga Framework 0.538.0): a boat with the marine radar fitted has a
+  Radar scope button. Switched on, it shows aircraft, and other convoys at sea that hold a boat, still or moving, unknown until
+  identified. Waves hide what is small and low. The coast is not shown, and wrecks are not found.
+
 ## [0.325.0] - 2026-12-08 - Draft
 
 **Jammers: slice 20** (docs/development/radio-jammers.md, "Slice 20 as built"; the owner's cards of 8 Dec 2026: aimed, then radar, then

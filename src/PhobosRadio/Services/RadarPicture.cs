@@ -22,6 +22,8 @@ public enum RadarContactKind
     Falling,
     /// <summary>A convoy or caravan moving over the ground (Radio 0.246.0): seen by a carried ground surveillance radar.</summary>
     Ground,
+    /// <summary>A vessel at sea (Radio, slice 22): seen by a boat's marine radar.</summary>
+    Vessel,
 }
 
 /// <summary>
