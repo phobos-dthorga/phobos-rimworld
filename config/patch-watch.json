@@ -12,14 +12,31 @@
       "retiresAs": "A flag on our vehicles' Defs, or entries in our NaturalRaidPresets",
       "checked": "2026-12-08",
       "signs": [
-        {"kind": "field", "contains": "AutoFill", "ignore": [
-          "VehicleRaidFramework.VRF_ModSettings.AutoFillAmmoFraction",
-          "VehicleRaidFramework.VRF_ModSettings.AutoFillSiegeDropVehicles",
-          "VehicleRaidFramework.VRF_ModSettings.AutoFillTransportVehicles"]},
-        {"kind": "type", "contains": "Exclu"},
-        {"kind": "type", "contains": "Blacklist"},
-        {"kind": "text", "contains": "FromAutoFill"},
-        {"kind": "text", "contains": "NeverAutoFill"}
+        {
+          "kind": "field",
+          "contains": "AutoFill",
+          "ignore": [
+            "VehicleRaidFramework.VRF_ModSettings.AutoFillAmmoFraction",
+            "VehicleRaidFramework.VRF_ModSettings.AutoFillSiegeDropVehicles",
+            "VehicleRaidFramework.VRF_ModSettings.AutoFillTransportVehicles"
+          ]
+        },
+        {
+          "kind": "type",
+          "contains": "Exclu"
+        },
+        {
+          "kind": "type",
+          "contains": "Blacklist"
+        },
+        {
+          "kind": "text",
+          "contains": "FromAutoFill"
+        },
+        {
+          "kind": "text",
+          "contains": "NeverAutoFill"
+        }
       ]
     },
     {
@@ -32,10 +49,182 @@
       "retiresAs": "A flag on our vehicles' Defs, or nothing if it lists only what can fly",
       "checked": "2026-12-08",
       "signs": [
-        {"kind": "field", "contains": "HoverExclu"},
-        {"kind": "field", "contains": "canHover"},
-        {"kind": "type", "contains": "HoverExclu"},
-        {"kind": "text", "contains": "hoverExclu"}
+        {
+          "kind": "field",
+          "contains": "HoverExclu"
+        },
+        {
+          "kind": "field",
+          "contains": "canHover"
+        },
+        {
+          "kind": "type",
+          "contains": "HoverExclu"
+        },
+        {
+          "kind": "text",
+          "contains": "hoverExclu"
+        }
+      ]
+    },
+    {
+      "id": "vehicleframework-seats",
+      "game": "rimworld",
+      "mod": "SmashPhil.VehicleFramework",
+      "name": "Vehicle Framework",
+      "ours": "src/PhobosFramework.Vehicles/Visits/VisitSeats.cs, Cabins/CabinSharedSeats.cs",
+      "waitsFor": "A way to decide who may hold a seat, and to answer that a role is full",
+      "retiresAs": "Our seat rules through its own hook",
+      "checked": "2026-12-08",
+      "signs": [
+        {
+          "kind": "type",
+          "contains": "SeatPolicy"
+        },
+        {
+          "kind": "type",
+          "contains": "SeatValidator"
+        },
+        {
+          "kind": "field",
+          "contains": "seatFilter"
+        },
+        {
+          "kind": "type",
+          "contains": "RoleValidator"
+        }
+      ]
+    },
+    {
+      "id": "vehicleframework-caravans",
+      "game": "rimworld",
+      "mod": "SmashPhil.VehicleFramework",
+      "name": "Vehicle Framework",
+      "ours": "src/PhobosFramework.Vehicles/Hitch/CaravanForming.cs",
+      "waitsFor": "Hooks in forming and sending a vehicle caravan: whether a vehicle may go, its mass and food, and who leaves",
+      "retiresAs": "Our trailer and hitch rules through its hooks",
+      "checked": "2026-12-08",
+      "signs": [
+        {
+          "kind": "type",
+          "contains": "CaravanValidator"
+        },
+        {
+          "kind": "type",
+          "contains": "FormCaravanExtension"
+        },
+        {
+          "kind": "field",
+          "contains": "canCaravanWorker"
+        }
+      ]
+    },
+    {
+      "id": "vehicleframework-systems",
+      "game": "rimworld",
+      "mod": "SmashPhil.VehicleFramework",
+      "name": "Vehicle Framework",
+      "ours": "src/PhobosFramework.Vehicles/Service/TurretPacePatches.cs, Systems/BatteryDrive.cs, Service/Patches.cs, Tanks/CompPhobosTank.cs",
+      "waitsFor": "Extension points for per-vehicle turret figures, what may drive a vehicle besides fuel, repair and health sums, and refusing a part's removal",
+      "retiresAs": "Each through its own hook, in data where it can be",
+      "checked": "2026-12-08",
+      "signs": [
+        {
+          "kind": "type",
+          "contains": "TurretModifier"
+        },
+        {
+          "kind": "type",
+          "contains": "StatModifierExtension"
+        },
+        {
+          "kind": "type",
+          "contains": "PowerSource"
+        },
+        {
+          "kind": "field",
+          "contains": "fuelSource"
+        },
+        {
+          "kind": "type",
+          "contains": "RepairWorker"
+        },
+        {
+          "kind": "type",
+          "contains": "RemovalValidator"
+        }
+      ]
+    },
+    {
+      "id": "pipesystem-bill-waits",
+      "game": "rimworld",
+      "mod": "OskarPotocki.VanillaFactionsExpanded.Core",
+      "name": "Vanilla Expanded Framework (Pipe System)",
+      "ours": "src/PhobosFactory.Hygiene/Patches.cs",
+      "waitsFor": "A way for a process to wait on something outside its own pipe net, such as water",
+      "retiresAs": "A condition on our processes",
+      "checked": "2026-12-08",
+      "signs": [
+        {
+          "kind": "type",
+          "contains": "ProcessCondition"
+        },
+        {
+          "kind": "type",
+          "contains": "ProcessWorker"
+        },
+        {
+          "kind": "field",
+          "contains": "waitCondition"
+        }
+      ]
+    },
+    {
+      "id": "vfefactory-belts",
+      "game": "rimworld",
+      "mod": "VanillaExpanded.VFEFactory",
+      "name": "Vanilla Factions Expanded - Factory",
+      "ours": "src/PhobosFactory/Patches/PeriodicCacheCheckPatch.cs",
+      "waitsFor": "An extension point for what a conveyor belt pulls from a building",
+      "retiresAs": "Our machines registering as sources",
+      "checked": "2026-12-08",
+      "signs": [
+        {
+          "kind": "type",
+          "contains": "ConveyorSource"
+        },
+        {
+          "kind": "type",
+          "contains": "IConveyor"
+        },
+        {
+          "kind": "type",
+          "contains": "BeltExtension"
+        }
+      ]
+    },
+    {
+      "id": "dubs-soil-and-rain",
+      "game": "rimworld",
+      "mod": "Dubwise.DubsBadHygiene",
+      "name": "Dubs Bad Hygiene",
+      "ours": "src/PhobosFramework.Hygiene/BiosolidsInSoil.cs, RainIrrigation.cs",
+      "waitsFor": "Extension points where biosolids are spread and where irrigation waters a square",
+      "retiresAs": "Our soil and rain rules through its hooks",
+      "checked": "2026-12-08",
+      "signs": [
+        {
+          "kind": "type",
+          "contains": "FertilizerExtension"
+        },
+        {
+          "kind": "type",
+          "contains": "IrrigationExtension"
+        },
+        {
+          "kind": "field",
+          "contains": "onFertilize"
+        }
       ]
     }
   ]
