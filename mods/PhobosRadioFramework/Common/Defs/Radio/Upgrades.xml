@@ -449,6 +449,27 @@ The capsule is strong, but a blast that wrecks the station can open it and scatt
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- EW12's station set (Radio Framework 0.331.0; docs/development/electronic-warfare.md, "Slice 5: direction finding, as built"): the
+       vehicles' direction-finding set on a radio mast, with the picture the owner picked on 8 Dec 2026. It grants DirectionFinder, read by the
+       Radio core's DirectionFinding. Real basis: an Adcock array, four upright aerials on a cross-arm and a receiver that compares them. Cost,
+       work and skill are the agent's proposals for the owner to revise. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeMastDirectionFinder</defName>
+    <label>direction-finding array</label>
+    <description>Four short upright aerials on a cross-arm near the top of the mast, and a receiver that compares them, so the mast tells which way a signal comes from. It takes a bearing on every radar, jammer and transmitter of other people it hears, on the map and across the world. A mast stands still, so a fix needs a second bearing from somewhere else: another mast with the array, or a vehicle with a direction-finding set. Then a hidden emitter on the map is uncovered, and another faction's hidden radar site is put on the world map. It only listens, so nothing can hear it.</description>
+    <buildings>
+      <li>PhobosRadio_Mast</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <work>2500</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+    <grants><li>DirectionFinder</li></grants>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <!-- The dipoles' masts (Radio 0.64.0; the owner's card of 28 Nov 2026: "make use of all of these", each a real kind with its own
        advantages). A dipole comes on guyed steel poles with a pulley (10 m; 8 m for the V and the shortened) and takes either of these;
        the taller wins if both are fitted. What height does depends on the band: on the short bands low throws the signal upward and high throws it

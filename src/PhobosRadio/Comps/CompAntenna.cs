@@ -105,6 +105,19 @@ public class CompAntenna : ThingComp, IPhobosUpgradeNote
         if (!feedFlat && Seen.Wants("radio.upright-feed", parent)) Seen.Note("radio.upright-feed", parent, "switched to the upright", parent.def.defName);
     }
 
+    /// <summary>Radio 0.331.0: a mast built or loaded with the direction-finding array joins the sets that take bearings (a list, never a search).</summary>
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        DirectionFinding.MastChanged(parent);
+    }
+
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        base.PostDeSpawn(map, mode);
+        DirectionFinding.MastChanged(parent);
+    }
+
     public override void PostExposeData()
     {
         base.PostExposeData();
@@ -172,12 +185,16 @@ public class CompAntenna : ThingComp, IPhobosUpgradeNote
         if (!parent.Spawned || parent.Faction != RimWorld.Faction.OfPlayer) return;
         RadioCoverage.For(parent.Map).Show(parent);
         UI.RadioCoaxView.Draw(parent);
+        // Radio 0.331.0: a mast's direction-finding array draws its bearings while it is selected.
+        DirectionFinding.DrawFor(parent);
     }
 
     /// <summary>An upgrade fitted or taken off: the net and the picture work it in at once (Radio 0.4.0).</summary>
     public override void ReceiveCompSignal(string signal)
     {
         RadioUpgrades.Notice(parent, signal);
+        // Radio 0.331.0: a mast's direction-finding array joins or leaves the sets that take bearings.
+        if (signal == CompPhobosBuildingUpgrades.ChangedSignal) DirectionFinding.MastChanged(parent);
         // Radio 0.64.0: a dipole draws the mast its upgrade names, so its picture is printed again.
         if (parent is Building_PhobosDipole && parent.Spawned) parent.DirtyMapMesh(parent.Map);
     }

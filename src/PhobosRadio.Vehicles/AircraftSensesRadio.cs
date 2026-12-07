@@ -25,7 +25,7 @@ public sealed class AircraftSensesRadio : IAircraftSenses
                 contact.RangeMetres, contact.HeightMetres, contact.Tile));
     }
 
-    public bool FindsDirection(VehiclePawn vehicle) => DirectionFinding.Works(vehicle);
+    public bool FindsDirection(VehiclePawn vehicle) => VehicleDirectionFinding.Works(vehicle);
 
     internal static SensedKind Kind(RadarContactKind kind) => kind switch
     {

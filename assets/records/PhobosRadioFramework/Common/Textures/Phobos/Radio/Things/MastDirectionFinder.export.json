@@ -1,0 +1,25 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/MastDirectionFinder.png",
+  "base_master": "assets/phobos-radio/generated/mast-collinear/mast-collinear-1.png",
+  "base_master_sha256": "8c5ff7f9c6fe4f4334ef49df70ef2595fb182f8136a8679f26df90ba5c1799fa",
+  "edit_master": "assets/phobos-radio/generated/mast-df-array/mast-df-array-1.png",
+  "edit_master_sha256": "c6709a4cc4ae33df983429ab7db30ca8f36339d055e4301d5e01639a64bb6ebd",
+  "target_sha256": "3d836dea5937df9a663e9048e8c2b66fdf5e3c524e738aa5dfe2267ea1f55232",
+  "size": [
+    384,
+    576
+  ],
+  "draw_size_for_base_aspect": [
+    1.0,
+    1.5
+  ],
+  "shift": [
+    0,
+    0
+  ],
+  "difference": 90,
+  "min_area": 40,
+  "date": "2026-12-08T07:39:17",
+  "tool": "export_overlay.py: the edit's added pixels, framed and scaled as export_sprite framed the base",
+  "note": "After export_overlay.py, every pixel below row 196 was cleared: the redraw's lattice and guy wires differed by specks, and only the array at the top is the upgrade."
+}

@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.331.0] - 2026-12-08 - Draft
+
+### Added
+
+- **A direction-finding array for the radio mast** (docs/development/electronic-warfare.md, "Slice 5: direction finding, as built"; the
+  picture the owner picked on 8 Dec 2026): four short aerials on a cross-arm near the top, after Software radio. The mast takes bearings on
+  other people's radars, jammers and transmitters as a vehicle's set does, without Vehicle Framework. A mast stands still, so a fix needs a
+  second bearing: another mast with the array, or a vehicle's set. A selected mast draws its bearings.
+
+### Changed
+
+- **Direction finding moved into the Radio Framework's core**, so masts and vehicles share one list of bearings: a mast's bearing and a
+  vehicle's cross to make a fix.
+
 ## [0.330.0] - 2026-12-08 - Draft
 
 **Jammers: the upgrade pictures, and raiders who found a jammer go for it** (docs/development/radio-jammers.md, "Slice 20's pictures" and

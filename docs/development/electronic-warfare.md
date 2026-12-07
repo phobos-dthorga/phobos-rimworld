@@ -505,7 +505,14 @@ follower" (`direction-finding-next`, step 4 of the 6 Dec 2026 handoff). Every fi
 - **Cost**: as the class says. Nothing while no set is on. Then every 250 ticks: the shared walk of the player's vehicles, and per working set
   one read of its map's emitter list (kept a second) with a distance each, and one distance per unknown hostile site, the high ground only
   within hearing. Lines drawn only while selected. **A `perf.py` recording is owed** with the round's others (ask the owner first).
-- **Not built**: the station upgrade (its picture first); raiders hunting our emitters (EW15); the follower jammer (slice 19 in [radio jammers](radio-jammers.md), Radio 0.263.0) is
+- **The station upgrade, as built (Radio 0.331.0)**: the direction-finding array on the radio mast
+  (`PhobosRadio_UpgradeMastDirectionFinder`, after Software radio; the picture the owner picked on 8 Dec 2026, an Adcock array cut as an
+  overlay from an edit of the mast's master). `DirectionFinding` moved into the Radio core, so the array works without Vehicle Framework; the
+  vehicle part adds its sets through `AddFinders`, and both share one list of bearings, so a mast's and a vehicle's cross. Masts carrying it
+  are kept in a list as the upgrade is fitted or taken off and the mast is built, loaded or lost (`CompAntenna`), never searched for. It
+  needs no power of its own [A: a labelled simplification, fed up the coax], and its height is the mast's. A mast alone never fixes: its
+  bearings all start from one place. Cost, work and skill are agent proposals for the owner to revise.
+- **Not built**: raiders hunting our emitters (EW15); the follower jammer (slice 19 in [radio jammers](radio-jammers.md), Radio 0.263.0) is
   built beside it and listens on its own aerials, so it does not read these bearings [A].
 
 ## Questions for the owner

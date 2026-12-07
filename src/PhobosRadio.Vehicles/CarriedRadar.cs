@@ -359,7 +359,7 @@ public class CompPhobosCarriedRadar : VehicleComp
     public override void PostDrawExtraSelectionOverlays()
     {
         base.PostDrawExtraSelectionOverlays();
-        DirectionFinding.DrawFor(Vehicle);
+        Services.DirectionFinding.DrawFor(Vehicle);
     }
 
     /// <summary>In a convoy on the world map (Radio 0.246.0): the ground surveillance mast is raised at a halt there too.</summary>

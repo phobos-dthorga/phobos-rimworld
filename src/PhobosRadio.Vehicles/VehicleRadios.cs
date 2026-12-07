@@ -76,8 +76,8 @@ public static class VehicleRadios
         Phobos.Framework.Emitters.EmitterList.Register(CarriedRadarEmitters.OnMap);
         Phobos.Framework.Emitters.EmitterList.RegisterWorld(CarriedRadarEmitters.Overhead);
         RadioNet.Ticked += CarriedRadarHearing.Tick;
-        // Radio 0.262.0 (EW12): the direction-finding sets take their bearings.
-        RadioNet.Ticked += DirectionFinding.Tick;
+        // Radio 0.262.0 (EW12): the direction-finding sets take their bearings; since Radio 0.331.0 the core ticks them, and the vehicles add theirs.
+        VehicleDirectionFinding.Register();
         // Radio 0.257.0 (RMV7): what a carried radar sees is marked on the world map, and sent home over the vehicle's radios.
         WorldComponent_PhobosRadarView.MarkOthers += CarriedRadarMarks.Mark;
         RadarTargets.Register(new CarriedPictureSource());
