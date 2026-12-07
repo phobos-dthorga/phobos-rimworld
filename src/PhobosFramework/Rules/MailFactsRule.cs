@@ -38,4 +38,12 @@ public static class MailFactsRule
     public static List<int> Numbers(string data, string name) =>
         Get(data, name).Select(static each => int.TryParse(each, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int n) ? (int?)n : null)
             .Where(static n => n != null).Select(static n => n!.Value).ToList();
+
+    /// <summary>The first value under a name as a long number, such as a tick; 0 where there is none (Framework 0.528.0).</summary>
+    public static long Long(string data, string name) =>
+        Get(data, name).FirstOrDefault() is { } text && long.TryParse(text, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out long n) ? n : 0L;
+
+    /// <summary>The data with one long number under a name; 0 takes the name out (Framework 0.528.0).</summary>
+    public static string SetLong(string data, string name, long value) =>
+        Set(data, name, value == 0 ? Array.Empty<string>() : new[] { value.ToString(System.Globalization.CultureInfo.InvariantCulture) });
 }

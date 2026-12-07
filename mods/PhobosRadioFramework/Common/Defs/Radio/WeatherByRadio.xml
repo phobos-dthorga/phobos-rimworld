@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A frost warning sent on to a town downwind (Radio 0.306.0; docs/development/radio-mail-answers.md, MA33): where it saves the town's crop, the town has a good year and
+    remembers who warned it. Made by Phobos.Radio.Services.WeatherByRadio, never by chance. Words are the agent's [A], for the owner to revise.
+  -->
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayFrostSaved</defName>
+    <label>a crop saved from the frost</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <savings>0.1~0.3</savings>
+    <lines>
+      <li>A frost warning came over the radio one evening, and {PERSON} had the whole of {TOWN} out covering the fields by dark. The crop came through.</li>
+      <li>{PERSON} still tells how the radio warned {TOWN} of the frost in time, and how the neighbours' fields were black the next morning and theirs were not.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+</Defs>

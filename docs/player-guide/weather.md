@@ -35,6 +35,17 @@ furniture research; on the vehicle's weather mast mount). Wherever the vehicle s
 counts as that place's barometer, so the card appears there too. **On the road between places it tells nothing**: the weather only
 exists where a map is open.
 
+**Help by radio** (with D'thorga Radio Framework): help from afar makes the forecast see further, and the station's page names it.
+
+- **The weather chart by HF.** With an HF station at home, the chart of the nearest industrial (or more advanced) town you can hear comes in
+  by itself, once a day. **A chart alone is a forecast**: the card appears even with no barometer or screen, but without a screen it gives no
+  temperatures and no frost warning. A chart sees further ahead than a barometer, and tells the hour of a change less well.
+- **A neighbour's readings.** A friendly town with a radio, within about 25 world tiles, that knows your colony a little by letters, sends its
+  readings. **The one upwind counts most**: weather comes with the prevailing wind, from the east near the equator and near the poles, from
+  the west between 30° and 60° of latitude. Readings are best a day ahead.
+- **A frost sent on.** When your forecast foresees a frost (from a screen), your operator passes it to the friendly towns downwind that
+  know you. Once a season each, it may save a town's crop: +2 goodwill, and a good year in its news.
+
 ## Reading the card
 
 Each day is a picture of its likeliest sky, with **the chance of rain, snow or thunder at some time in it**. Under them is tonight's low, with a frost mark at 0 °C or below.

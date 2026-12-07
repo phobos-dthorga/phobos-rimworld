@@ -94,6 +94,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
   build, so the guide cannot go out of date unseen. Nothing in play changes.
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.528.0] - 2026-12-07 - Draft
+
+### Added
+
+- **A forecast can take help from afar** (for modders): another mod may give it a source that sees further, such as the weather chart by
+  radio, and may hear each evening's foretold low. The prevailing wind by latitude is a new game-free rule, with tests.
+
 ## [0.527.0] - 2026-12-07 - Draft
 
 ### Added

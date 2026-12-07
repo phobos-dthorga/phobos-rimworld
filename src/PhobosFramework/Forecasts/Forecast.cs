@@ -47,8 +47,12 @@ public sealed class Forecast
     public readonly double SkillNow, SkillDay;
 
     /// <summary>What the instruments that stand on a map can do together.</summary>
-    public static double[] SkillsOf(MapComponent_PhobosForecast station) =>
-        ForecastRule.Skills(station.HasBarometer, station.Screen is { } screen ? screen.Quality * station.Readings / ForecastRule.FullRecord : 0);
+    public static double[] SkillsOf(MapComponent_PhobosForecast station)
+    {
+        double[] skills = ForecastRule.Skills(station.HasBarometer, station.Screen is { } screen ? screen.Quality * station.Readings / ForecastRule.FullRecord : 0);
+        foreach (ForecastHelp help in station.Helps) skills = ForecastRule.Best(skills, help.Skills);
+        return skills;
+    }
 
     public Forecast(MapComponent_PhobosForecast station, SkyPlace place, double[] skills, int now)
     {

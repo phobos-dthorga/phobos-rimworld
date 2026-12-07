@@ -38,8 +38,7 @@ public static class SoilByPost
     static long Now => Find.TickManager.TicksAbs;
     static long Season => (long)SeasonDays * GenDate.TicksPerDay;
 
-    static long LongOf(MailTie tie, string fact) =>
-        MailFactsRule.Get(tie.data, fact).FirstOrDefault() is { } text && long.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out long at) ? at : 0L;
+    static long LongOf(MailTie tie, string fact) => MailFactsRule.Long(tie.data, fact);
 
     static void SetFact(MailTie tie, string fact, string value) => tie.data = MailFactsRule.Set(tie.data, fact, value.Length > 0 ? new[] { value } : System.Array.Empty<string>());
 

@@ -232,6 +232,31 @@ public static class ForecastRule
     public static readonly double[] Barometer = { 0.55, 0.20, 0, 0 };
     public static readonly double[] FullStation = { 0.75, 0.50, 0.25, 0 };
 
+    /// <summary>
+    /// What help from afar can do (Framework 0.528.0; docs/development/radio-mail-answers.md, MA33), authored, every one: **the weather chart by HF** sees the whole
+    /// region, so it holds further ahead than a barometer but tells the hour of a change less well; **a neighbour's readings**, from upwind, are a day's warning, best at
+    /// a day ahead. Each is the most it gives, straight upwind or with a clean chart.
+    /// </summary>
+    public static readonly double[] Chart = { 0.45, 0.40, 0.30, 0.15 };
+    public static readonly double[] Neighbour = { 0.30, 0.40, 0.15, 0 };
+
+    /// <summary>Help counts where it sees further than the station: the better of the two at each distance ahead. A simplification: sources that agree are not counted twice.</summary>
+    public static double[] Best(double[] skills, double[] help)
+    {
+        var best = new double[skills.Length];
+        for (int i = 0; i < best.Length; i++) best[i] = Math.Max(skills[i], i < help.Length ? help[i] : 0);
+        return best;
+    }
+
+    /// <summary>A table of skills at a share of its worth, 0 to 1.</summary>
+    public static double[] Scaled(double[] skills, double share)
+    {
+        share = Math.Clamp(share, 0, 1);
+        var scaled = new double[skills.Length];
+        for (int i = 0; i < scaled.Length; i++) scaled[i] = skills[i] * share;
+        return scaled;
+    }
+
     /// <summary>What a station of these parts can do: the screen counts by how well it stands and how lately it was read, and for two thirds without a barometer (authored).</summary>
     public static double[] Skills(bool barometer, double screen)
     {

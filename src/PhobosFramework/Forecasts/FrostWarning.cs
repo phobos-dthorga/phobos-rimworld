@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
@@ -17,6 +18,14 @@ public static class FrostWarning
 {
     /// <summary>Fewer than this many plants are not worth a letter (authored).</summary>
     const int LeastPlants = 3;
+
+    /// <summary>
+    /// A night's low foretold at the evening look, whether or not the colony's own crops are at risk or its warnings are on (Framework 0.528.0; MA33 of
+    /// docs/development/radio-mail-answers.md): D'thorga Radio Framework passes a frost on to the towns downwind.
+    /// </summary>
+    public static event Action<Map, float>? Foreseen;
+
+    internal static void Foresee(Map map, float low) => Foreseen?.Invoke(map, low);
 
     public static void Give(Map map, Forecast forecast, bool always = false)
     {

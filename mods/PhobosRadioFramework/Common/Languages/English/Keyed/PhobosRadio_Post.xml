@@ -366,4 +366,9 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioSignal_AdviceNothing>Nothing to change: you came in well whenever we listened.</PhobosRadioSignal_AdviceNothing>
   <PhobosRadioSignal_NoHf>Nobody at {HOME} has an HF station to be heard by.</PhobosRadioSignal_NoHf>
   <PhobosRadioSignal_TownNoHf>{TOWN} has no HF set to listen with.</PhobosRadioSignal_TownNoHf>
+
+  <!-- Radio 0.306.0: the weather chart, neighbours' readings and a frost sent on (docs/development/radio-mail-answers.md, MA33). -->
+  <PhobosRadioWeather_Chart>the weather chart by HF from {TOWN}, on {BAND}</PhobosRadioWeather_Chart>
+  <PhobosRadioWeather_Readings>the readings of {TOWN}, upwind</PhobosRadioWeather_Readings>
+  <PhobosRadioWeather_FrostSaved>{TOWN} saved its crop from the frost, thanks to the warning {HOME} sent on by radio (+{GOODWILL} goodwill).</PhobosRadioWeather_FrostSaved>
 </LanguageData>

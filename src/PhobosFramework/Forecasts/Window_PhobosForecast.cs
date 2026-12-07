@@ -104,6 +104,7 @@ public sealed class Window_PhobosForecast : KitPanel
             lines.Add("PhobosForecast_Record".Translate(station.Readings.Named("READINGS"), ForecastRule.FullRecord.Named("FULL")).Resolve());
         }
         if (!forecast.HasBarometer) lines.Add("PhobosForecast_NoBarometer".Translate().Resolve());
+        foreach (ForecastHelp help in station.Helps) lines.Add("PhobosForecast_HelpLine".Translate(help.Label.Named("HELP")).Resolve());
         if (station.SurprisedAt >= 0 && Find.TickManager.TicksGame - station.SurprisedAt < GenDate.TicksPerDay) lines.Add("PhobosForecast_Surprised".Translate().Resolve());
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft)) Widgets.Label(inner, string.Join("\n", lines));
         if (Mouse.IsOver(inner))

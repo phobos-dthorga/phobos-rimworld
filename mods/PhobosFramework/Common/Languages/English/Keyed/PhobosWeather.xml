@@ -45,6 +45,7 @@
   <PhobosForecast_DayTip>{CHANCE}: the chance of rain, snow or thunder at some time in the day. The picture is the sky it is likeliest to show.</PhobosForecast_DayTip>
   <PhobosForecast_NowLine>Now: {WEATHER}</PhobosForecast_NowLine>
   <PhobosForecast_NoBarometer>A barometer would make it surer, most of all about the next change.</PhobosForecast_NoBarometer>
+  <PhobosForecast_HelpLine>With help from {HELP}.</PhobosForecast_HelpLine>
   <PhobosForecast_Surprised>Within the last day the weather changed in a way nobody could have seen coming.</PhobosForecast_Surprised>
   <PhobosForecast_SkillTip>How far this station sees: the next change rightly {NEXT} of the time, and a day ahead {DAY}. Where it loses the thread, it falls back on what is usual here. The odds it gives allow for that.\n\nMore instruments, a screen in open ground and a reading every morning make it see further.</PhobosForecast_SkillTip>
   <PhobosForecast_Clock>{HOUR}h</PhobosForecast_Clock>

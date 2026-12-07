@@ -97,6 +97,19 @@ public sealed class MapComponent_PhobosForecast : MapComponent
     /// </summary>
     public static void AddBarometerSource(Func<Map, bool> source) => carriedBarometers.Add(source);
 
+    static readonly List<Func<Map, ForecastHelp?>> helpSources = new();
+    readonly List<ForecastHelp> helps = new();
+
+    /// <summary>
+    /// Help from afar a map may have, asked as the station looks, once an hour (Framework 0.528.0; docs/development/radio-mail-answers.md, MA33): the weather chart by HF,
+    /// a neighbour's readings, from D'thorga Radio Framework. Each answers with what it gives, or null; a map with help and no instruments has a forecast from the help
+    /// alone. Registered once at start-up; a source should keep its answer for the day, as it is asked every hour. A source that throws is the station's fault like any other.
+    /// </summary>
+    public static void AddHelpSource(Func<Map, ForecastHelp?> source) => helpSources.Add(source);
+
+    /// <summary>The help this map's forecast had at its last look.</summary>
+    public IReadOnlyList<ForecastHelp> Helps => helps;
+
     /// <summary>Whether the colony has a barometer on this map: a built one, or one carried (<see cref="AddBarometerSource"/>).</summary>
     public bool HasBarometer
     {
@@ -151,7 +164,11 @@ public sealed class MapComponent_PhobosForecast : MapComponent
 
     void LookInner()
     {
-        bool weather = WeatherPlace.HasWeather(map), station = weather && (HasBarometer || Screen != null);
+        helps.Clear();
+        if (WeatherPlace.HasWeather(map))
+            for (int i = 0; i < helpSources.Count; i++)
+                if (helpSources[i](map) is { } help) helps.Add(help);
+        bool weather = WeatherPlace.HasWeather(map), station = weather && (HasBarometer || Screen != null || helps.Count > 0);
         Forced = weather && map.weatherDecider.ForcedWeather != null;
         if (Forced || !weather) Drop();
         if (!station) due = coming = null;
@@ -352,6 +369,7 @@ public sealed class MapComponent_PhobosForecast : MapComponent
         lastEvening = today;
         if (forecast.Days.Count > 1) coming = new ForecastDay { day = today + 1, chance = (float)forecast.Days[1].Wet, low = forecast.HasTemperature ? forecast.Days[1].Low : ForecastDay.NoLow };
         if (FrameworkMod.Settings.frostWarnings && forecast.HasTemperature) FrostWarning.Give(map, forecast);
+        if (forecast.HasTemperature) FrostWarning.Foresee(map, forecast.TonightLow);
     }
 
     public override void ExposeData()

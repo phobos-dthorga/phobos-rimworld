@@ -1,7 +1,8 @@
 # The weather station: a forecast with honest odds (3 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1 is coded in D'thorga Framework 0.451.0, with its rule tested outside the game. Its small mod, D'thorga Weather 0.1.0, is whole. Not tested in game: rows 1641 to 1645
-of [the test pass](in-game-test-pass.md). Slices 2 to 4 are not built. The owner, 5 Dec 2026: "do the weather as well, all step-wise if necessary ^ ^".
+**Status (7 Dec 2026):** slice 1 is built in D'thorga Framework 0.451.0, with its rule tested outside the game; its small mod, D'thorga Weather 0.1.0, is whole (rows 1641 to 1645
+of [the test pass](in-game-test-pass.md)). **WX6, neighbours' readings, and WX8's chart by HF are built by the radio** as MA33 of [mail that answers back](radio-mail-answers.md#step-3-as-built-radar-and-weather-by-mail)
+(Radio 0.306.0, Framework 0.528.0), with a frost passed on downwind. The rest of slices 2 to 4 is not built. The owner, 5 Dec 2026: "do the weather as well, all step-wise if necessary ^ ^".
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, as new ground after the radio. The owner: "Do the design records for other new ground you
 suggested too!"

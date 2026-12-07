@@ -49,4 +49,13 @@ public class MailFactsRuleTests
 
     [Fact]
     public void OtherWordsLeaveNoNumbers() => Assert.Empty(MailFactsRule.Numbers("near=a,b", "near"));
+
+    [Fact]
+    public void ALongNumberKeepsAndClears()
+    {
+        string data = MailFactsRule.SetLong("x=1", "at", 9_000_000_000L);
+        Assert.Equal(9_000_000_000L, MailFactsRule.Long(data, "at"));
+        Assert.Equal(0L, MailFactsRule.Long(MailFactsRule.SetLong(data, "at", 0), "at"));
+        Assert.Equal(new[] { "1" }, MailFactsRule.Get(data, "x"));
+    }
 }

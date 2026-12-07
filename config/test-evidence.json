@@ -264,6 +264,11 @@
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
     }},
+    "2059": {"parts": {
+      "the station's page says \"With help from the weather chart by HF from ...\"": [{"key": "radio.weather-chart", "variant": "chart"}],
+      "With a friendly town upwind it also names its readings": [{"key": "radio.weather-chart", "variant": "readings"}],
+      "A foretold frost may save a town downwind its crop": [{"key": "radio.frost-sent-on", "variant": "saved"}]
+    }},
     "2058": {"parts": {
       "A town with HF answers with a letter of how you came in there through the day": [{"key": "radio.signal-report"}]
     }},
