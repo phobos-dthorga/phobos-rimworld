@@ -124,9 +124,9 @@ public static class TownGoods
 
     /// <summary>Places the order now if the caller sits at the desk, or calls them there first (MD18 slice A): the order is placed, and the
     /// market counts it, only when they sit. With no desk the caller is already on the line (an open call), and it is placed now.</summary>
-    public static string? PlaceFromDesk(Settlement town, Map home, Pawn caller, Thing? desk, int way, List<(Thing Thing, int Count)> picks, bool payAhead) => desk == null
-        ? Place(town, home, caller, way, picks, payAhead)
-        : RadioDeskCall.Send(caller, desk, new TownGoodsErrand { town = town, home = home, way = way, payAhead = payAhead,
+    public static string? PlaceFromDesk(Settlement town, Map home, Pawn caller, Thing? desk, int way, List<(Thing Thing, int Count)> picks, bool payAhead, int payFrom = 0) => desk == null
+        ? Place(town, home, caller, way, picks, payAhead, payFrom)
+        : RadioDeskCall.Send(caller, desk, new TownGoodsErrand { town = town, home = home, way = way, payAhead = payAhead, payFrom = payFrom,
             things = picks.Select(static p => p.Thing).ToList(), counts = picks.Select(static p => p.Count).ToList() });
 
     // ---- Placing an order ----
@@ -136,7 +136,8 @@ public static class TownGoods
     /// many of each, as the window chose them. Returns why it could not be done, or null. Only what really moved is ordered (the stock study:
     /// a requested count is not proof it moved).
     /// </summary>
-    public static string? Place(Settlement town, Map home, Pawn caller, int way, List<(Thing Thing, int Count)> picks, bool payAhead = false)
+    /// <param name="payFrom">The rest of MD18 slice C: the account paying ahead, by id, when not the one at the ordering town (0: that one).</param>
+    public static string? Place(Settlement town, Map home, Pawn caller, int way, List<(Thing Thing, int Count)> picks, bool payAhead = false, int payFrom = 0)
     {
         if (!RadioMod.Settings.townGoods || Store is not { } store) return null;
         string? refused = Refusal(town) ?? WayRefusal(town, home, way);
@@ -164,21 +165,47 @@ public static class TownGoods
         order.FixPrices();
         order.goodsText = GoodsText(order.goods);
         // MD18 (Radio 0.344.0): paid ahead from the account at the town, the goods come already paid; refused, they go back on the shelf.
+        // The rest of slice C (the owner's card, "goods held till paid"): from another town's account, a transfer goes first and the town sets
+        // the goods aside until it lands.
+        bool waits = false;
         if (payAhead)
         {
             int total = Mathf.CeilToInt(order.GoodsTotal * order.Factor);
-            if (CreditUnion.PayAhead(town, total, order.goodsText) is { } unpaid)
+            CreditUnionAccount? from = payFrom > 0 ? CreditUnion.Accounts.FirstOrDefault(each => each.id == payFrom) : null;
+            waits = from != null && from.town != town;
+            if ((waits ? CreditUnion.PayFrom(from!, town, total, order.goodsText, order.id) : CreditUnion.PayAhead(town, total, order.goodsText)) is { } unpaid)
             {
                 order.held.TryTransferAllToContainer(stock, canMergeWithExistingStacks: true);
                 return unpaid;
             }
-            order.paid = total;
+            if (waits)
+            {
+                order.state = TownGoodsOrder.AwaitingPay;
+                order.awaiting = total;
+            }
+            else order.paid = total;
         }
         store.Add(order);
         MarketMemory.Ordered(town, order.goods.GroupBy(static thing => thing.def)
             .Select(group => (group.Key, group.Sum(static thing => thing.stackCount), heldBefore.TryGetValue(group.Key, out int held) ? held : 0)));
-        Faction faction = town.Faction;
+        string text = waits
+            ? "PhobosRadioGoods_PlacedAwaiting".Translate(town.LabelCap.Named("TOWN"), order.goodsText.Named("GOODS"), order.awaiting.Named("SILVER")).Resolve()
+            : Dispatch(order, town, home);
+        Messages.Message(text, new LookTargets(town), MessageTypeDefOf.PositiveEvent, historical: true);
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioGoods_LogPlaced".Translate(caller.LabelShort.Named("CALLER"), text.Named("ORDER")).Resolve());
+        string variant = waits ? "placed awaiting pay" : way switch { WayCaravan => "placed caravan", WayTruck => "placed truck", _ => "placed collect" };
+        if (Seen.Wants("radio.town-goods", caller, variant))
+            Seen.Note("radio.town-goods", caller, town.LabelCap + ": " + order.goodsText, variant,
+                new[] { new KeyValuePair<string, double>("charge", order.charge), new KeyValuePair<string, double>("goods", order.GoodsTotal) });
+        return null;
+    }
+
+    /// <summary>The order sets off: its caravan or truck on the road, or held for collection with the ledger's promise. Returns what to tell.</summary>
+    static string Dispatch(TownGoodsOrder order, Settlement town, Map home)
+    {
+        int way = order.way;
         string text;
+        order.state = way == WayCollect ? TownGoodsOrder.Holding : TownGoodsOrder.Travelling;
         if (way is WayCaravan or WayTruck)
         {
             int arrive = Find.TickManager.TicksGame + TravelTicks(town, home, way);
@@ -196,13 +223,42 @@ public static class TownGoods
             order.holdUntil = promise.dueAt;
             text = "PhobosRadioGoods_PlacedCollect".Translate(town.LabelCap.Named("TOWN"), order.goodsText.Named("GOODS"), days.Named("DAYS")).Resolve();
         }
+        return text;
+    }
+
+    // ---- Paid from another town's account (the rest of MD18 slice C) ----
+
+    /// <summary>The payment has landed at the ordering town: the order goes on, paid, its goods free to take. False when there is no such order waiting.</summary>
+    internal static bool PaymentLanded(int id, int amount)
+    {
+        if (Store?.Find(id) is not { state: TownGoodsOrder.AwaitingPay } order || order.town is not { Destroyed: false } town || order.home is not { } home
+            || !Find.Maps.Contains(home)) return false;
+        order.paid = amount;
+        order.awaiting = 0;
+        string text = "PhobosRadioGoods_PaidNow".Translate(town.LabelCap.Named("TOWN"), amount.Named("SILVER"), Dispatch(order, town, home).Named("ORDER")).Resolve();
+        Store.Changed();
         Messages.Message(text, new LookTargets(town), MessageTypeDefOf.PositiveEvent, historical: true);
-        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioGoods_LogPlaced".Translate(caller.LabelShort.Named("CALLER"), text.Named("ORDER")).Resolve());
-        string variant = way switch { WayCaravan => "placed caravan", WayTruck => "placed truck", _ => "placed collect" };
-        if (Seen.Wants("radio.town-goods", caller, variant))
-            Seen.Note("radio.town-goods", caller, town.LabelCap + ": " + order.goodsText, variant,
-                new[] { new KeyValuePair<string, double>("charge", order.charge), new KeyValuePair<string, double>("goods", order.GoodsTotal) });
-        return null;
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.town-goods", null, "paid by transfer"))
+            Seen.Note("radio.town-goods", null, order.townName + ": " + order.goodsText, "paid by transfer", new[] { new KeyValuePair<string, double>("silver", amount) });
+        return true;
+    }
+
+    /// <summary>The payment cannot come (the owner's card): the order goes on unpaid, to be paid in the trade window, and a letter says why.</summary>
+    internal static void PaymentFailed(int id, string why)
+    {
+        if (Store?.Find(id) is not { state: TownGoodsOrder.AwaitingPay } order) return;
+        order.awaiting = 0;
+        if (order.town is not { Destroyed: false } town || order.home is not { } home || !Find.Maps.Contains(home))
+        {
+            End(order, "PhobosRadioGoods_TownGone".Translate(order.townName.Named("TOWN")).Resolve(), "town gone");
+            return;
+        }
+        string text = "PhobosRadioGoods_PayFailed".Translate(town.LabelCap.Named("TOWN"), why.Named("WHY"), Dispatch(order, town, home).Named("ORDER")).Resolve();
+        Store.Changed();
+        Find.LetterStack.ReceiveLetter("PhobosRadioGoods_PayFailedLabel".Translate(town.LabelCap.Named("TOWN")), text, LetterDefOf.NeutralEvent, new LookTargets(town), town.Faction);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.town-goods", null, "pay failed")) Seen.Note("radio.town-goods", null, order.townName + ": " + order.goodsText, "pay failed");
     }
 
     /// <summary>Puts the order's caravan or truck on the road, to arrive then: a truck's driver sells as the town does, a caravan as one of its caravans.</summary>
@@ -464,6 +520,12 @@ public static class TownGoods
                 if (order.site is not { Destroyed: false })
                     LoseOrder(order, "PhobosRadioGoods_HelpNeverCame".Translate(order.townName.Named("TOWN"), order.goodsText.Named("GOODS")).Resolve(), "rescue late");
                 break;
+            case TownGoodsOrder.AwaitingPay:
+                // The town is gone or hostile: the goods with it; a payment still on its way comes back when it lands (no order waits for it).
+                if (townGone) End(order, "PhobosRadioGoods_TownGone".Translate(order.townName.Named("TOWN")).Resolve(), "town gone");
+                // No payment on its way any more (a record lost to another mod or an old load): the order goes on unpaid.
+                else if (!CreditUnion.Paying(order.id)) PaymentFailed(order.id, "PhobosRadioGoods_PayVanished".Translate().Resolve());
+                break;
             case TownGoodsOrder.Holding:
                 order.Prune();
                 if (order.goods.Count == 0) Store?.Remove(order);
@@ -512,7 +574,10 @@ public sealed class TownGoodsOrder : IExposable, IThingHolder
 {
     /// <summary>Where it stands: on the road (goods held here), with their caravan's trader on the home map, held at the town, or under attack on
     /// the road with its goods at the place of the attack (Radio 0.349.0, MD17 #3). Saved: a new state goes last.</summary>
-    public const int Travelling = 0, Arrived = 1, Holding = 2, UnderAttack = 3;
+    public const int Travelling = 0, Arrived = 1, Holding = 2, UnderAttack = 3, AwaitingPay = 4;
+
+    /// <summary>The rest of MD18 slice C: set aside at the town while a payment from another town's account is on its way, and how much it is.</summary>
+    public int awaiting;
 
     /// <summary>MD17 #3: the place of the attack, while it is under attack; and how long the rest of the way takes once saved.</summary>
     public WorldObject? site;
@@ -632,6 +697,7 @@ public sealed class TownGoodsOrder : IExposable, IThingHolder
         Scribe_Values.Look(ref charge, "PhobosCharge");
         Scribe_Values.Look(ref factor, "PhobosFactor");
         Scribe_Values.Look(ref paid, "PhobosPaid");
+        Scribe_Values.Look(ref awaiting, "PhobosAwaiting");
         Scribe_Values.Look(ref goodsText, "PhobosGoodsText", "");
         Scribe_References.Look(ref carrier, "PhobosCarrier");
         Scribe_Values.Look(ref promise, "PhobosPromise");
@@ -766,6 +832,8 @@ public class TownGoodsErrand : DeskErrand
     public Map? home;
     public int way;
     public bool payAhead;
+    /// <summary>The account paying ahead, by id, when not the one at the ordering town (0: that one).</summary>
+    public int payFrom;
     public List<Thing> things = new();
     public List<int> counts = new();
 
@@ -775,7 +843,7 @@ public class TownGoodsErrand : DeskErrand
         var picks = new List<(Thing, int)>();
         for (int i = 0; i < things.Count && i < counts.Count; i++) if (things[i] != null) picks.Add((things[i], counts[i]));
         if (Seen.Wants("radio.desk-call", pawn, "town-goods")) Seen.Note("radio.desk-call", pawn, town.LabelCap + " from " + desk.LabelShort, "town-goods");
-        return TownGoods.Place(town, home, pawn, way, picks, payAhead);
+        return TownGoods.Place(town, home, pawn, way, picks, payAhead, payFrom);
     }
 
     public override string Going(Pawn pawn) =>
@@ -790,6 +858,7 @@ public class TownGoodsErrand : DeskErrand
         Scribe_References.Look(ref home, "PhobosRadio_Home");
         Scribe_Values.Look(ref way, "PhobosRadio_Way");
         Scribe_Values.Look(ref payAhead, "PhobosRadio_PayAhead");
+        Scribe_Values.Look(ref payFrom, "PhobosRadio_PayFrom");
         Scribe_Collections.Look(ref things, "PhobosRadio_Things", LookMode.Reference);
         Scribe_Collections.Look(ref counts, "PhobosRadio_Counts", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) { things ??= new(); counts ??= new(); }

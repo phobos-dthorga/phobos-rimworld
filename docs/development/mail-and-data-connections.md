@@ -659,6 +659,19 @@ The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that nee
 | The Ledger | A frozen account's row has an amber (caution) edge and a "frozen" pill whose hover gives `CreditUnion.Frozen`'s reason. Asked each frame the page draws, from the 250-tick cache |
 | Cost | Nothing per tick. One draw (a few silver stacks counted) when a receipt comes; the page's frozen question is the cache slice C built |
 
+### Paying ahead from another town's account, as built (Radio 0.353.0, 9 Dec 2026)
+
+| Piece | As built (agent's choices within the owner's card "goods held till paid", for the owner to revise) |
+| --- | --- |
+| The window | "Pay from your account at <town>" names the chosen account; "Which account" lists every account with its fee, or greyed with its reason. The account at the ordering town is chosen first where there is one, else the first held |
+| Rules | The ordering town at "familiar" or closer, as paying ahead from its own account; the paying account not frozen and holding the total and fee above its share |
+| The payment | A transfer marked with the order (`orderId`): the total and fee leave the account at once, its letter goes to the paying town, and on the receipt the silver travels at a caravan's pace. It is the ordering town's income, so no vault grows there |
+| Meanwhile | The order is placed in a new state, **waiting for payment**: the goods leave the shop into the order and are not sold to anyone, the colony included. Nothing sets off and no collection hold runs |
+| Landing | The order goes on as one paid ahead: its caravan or truck sets off, or the hold for collection begins, with its goods free in the trade window |
+| Cannot come | **Whole or nothing** [A]: a paying town too poor to send the whole total at once sends nothing; the total and fee go back to the account. The same when the paying town is gone before it acts. The order then goes on unpaid, for the trade window, with a letter saying why. A payment that lands after its order has gone (the town fell, or turned hostile) goes back to the paying account |
+| A fault found and fixed | Slice B's transfers between accounts began marked as instructed, so no letter went and they arrived at the next hourly look; they now wait for their letter, as designed |
+| Cost | Nothing per tick. The hourly look over open orders gains one check per waiting order (a handful at most). Saved: a figure and a state on the order, an order id on the transfer |
+
 The owner's preferences above explain the direction; they do not show what RimWorld players in general prefer. **Tynan Sylvester and
 Ludeon Studios** describe RimWorld's story-generating intent on the [official game site](https://rimworldgame.com/); that is a statement of
 design intent, not a survey or an endorsement of these proposals. The four other authors and their Workshop pages are named beside MD13 to

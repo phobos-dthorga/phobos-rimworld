@@ -29,6 +29,8 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
     int way;
     /// <summary>MD18: pay from the colony's account at the town, so the goods come already paid.</summary>
     bool payAhead;
+    /// <summary>The rest of MD18 slice C: which account pays, by id; the one at the town when the colony is a member there, else the first that can.</summary>
+    int payFrom;
     Vector2 scroll;
     float listHeight;
 
@@ -41,7 +43,14 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
         foreach (Thing thing in TownGoods.Stock(town)) TransferRows.Add(rows, thing);
         foreach (TransferableOneWay row in rows) prices[row] = TownGoods.UnitPrice(row.AnyThing, town, caller);
         way = TownGoods.WayRefusal(town, home, TownGoods.WayCaravan) == null ? TownGoods.WayCaravan : TownGoods.WayCollect;
+        payFrom = (CreditUnion.Of(town) ?? CreditUnion.Accounts.FirstOrDefault())?.id ?? 0;
     }
+
+    /// <summary>The account chosen to pay ahead, if it still exists.</summary>
+    CreditUnionAccount? Payer => CreditUnion.Accounts.FirstOrDefault(each => each.id == payFrom);
+
+    /// <summary>Whether the chosen account is at another town, so the payment travels as a transfer first.</summary>
+    bool ByTransfer => Payer is { } payer && payer.town != town;
 
     protected override Vector2 WantedSize => new(760f, 700f);
 
@@ -114,7 +123,11 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
             "PhobosRadioGoods_GoodsTotal".Translate(goods.Named("SILVER")).Resolve(),
             "PhobosRadioGoods_Charge".Translate(charge.Named("CHARGE")).Resolve() + " " + how,
             "PhobosRadioGoods_Total".Translate((goods + charge).Named("SILVER")).Resolve(),
-            payAhead ? "PhobosRadioBank_PayAheadLine".Translate((goods + charge).Named("SILVER"), town.LabelCap.Named("TOWN")).Resolve() : "PhobosRadioGoods_PayLater".Translate().Resolve(),
+            !payAhead ? "PhobosRadioGoods_PayLater".Translate().Resolve()
+                : ByTransfer && Payer is { } payer
+                ? "PhobosRadioBank_PayFromLine".Translate((goods + charge).Named("SILVER"), CreditUnion.FeeTo(payer, town.Tile, goods + charge).Named("FEE"), payer.townName.Named("FROM"),
+                    town.LabelCap.Named("TOWN")).Resolve()
+                : "PhobosRadioBank_PayAheadLine".Translate((goods + charge).Named("SILVER"), town.LabelCap.Named("TOWN")).Resolve(),
             when,
         };
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
@@ -131,22 +144,41 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
         string? refused = rows.Any(static row => row.CountToTransfer > 0) ? TownGoods.WayRefusal(town, home, way) : "PhobosRadioGoods_NothingChosen".Translate().Resolve();
         if (refused != null) TooltipHandler.TipRegion(button, refused);
         if (!Widgets.ButtonText(button, "PhobosRadioGoods_Place".Translate().Resolve(), active: refused == null) || refused != null) return;
-        if (TownGoods.PlaceFromDesk(town, home, caller, desk, way, Picks(), payAhead) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+        if (TownGoods.PlaceFromDesk(town, home, caller, desk, way, Picks(), payAhead, payAhead && ByTransfer ? payFrom : 0) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
         else Close();
     }
 
     /// <summary>MD18 (Radio 0.344.0): pay from the account at the town; greyed with its reason where the colony cannot.</summary>
+    /// <summary>The rest of slice C: a button beside it picks another of the colony's accounts, which pays by transfer first.</summary>
     void DrawPayAhead(Rect area)
     {
         int total = Mathf.CeilToInt(GoodsTotal) + TownGoods.Charge(town, home, way);
-        string? refused = CreditUnion.PayAheadRefusal(town, Mathf.Max(1, total));
+        CreditUnionAccount? payer = Payer;
+        string? refused = payer == null ? CreditUnion.PayAheadRefusal(town, Mathf.Max(1, total)) : CreditUnion.PayFromRefusal(payer, town, Mathf.Max(1, total));
         if (refused != null) payAhead = false;
-        string label = "PhobosRadioBank_PayAhead".Translate(town.LabelCap.Named("TOWN")).Resolve();
-        TooltipHandler.TipRegion(area, refused ?? "PhobosRadioBank_PayAheadTip".Translate(town.LabelCap.Named("TOWN")).Resolve());
+        string at = payer?.townName ?? town.LabelCap;
+        string label = "PhobosRadioBank_PayAhead".Translate(at.Named("TOWN")).Resolve();
+        TooltipHandler.TipRegion(area, refused ?? (ByTransfer
+            ? "PhobosRadioBank_PayFromTip".Translate(at.Named("FROM"), town.LabelCap.Named("TOWN")).Resolve()
+            : "PhobosRadioBank_PayAheadTip".Translate(town.LabelCap.Named("TOWN")).Resolve()));
         bool chosen = payAhead;
+        float width = Mathf.Min(area.width - 130f, 360f);
         using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
-            Widgets.CheckboxLabeled(new Rect(area.x, area.y + (area.height - 24f) / 2f, Mathf.Min(area.width, 360f), 24f), label, ref chosen, disabled: refused != null);
+            Widgets.CheckboxLabeled(new Rect(area.x, area.y + (area.height - 24f) / 2f, width, 24f), label, ref chosen, disabled: refused != null);
         payAhead = chosen && refused == null;
+        if (CreditUnion.Accounts.Count < 2) return;
+        var pick = new Rect(area.x + width + Gap, area.y + (area.height - 28f) / 2f, 120f, 28f);
+        if (!Widgets.ButtonText(pick, "PhobosRadioBank_PayFromPick".Translate().Resolve())) return;
+        var options = new List<FloatMenuOption>();
+        foreach (CreditUnionAccount each in CreditUnion.Accounts)
+        {
+            int id = each.id;
+            string? why = CreditUnion.PayFromRefusal(each, town, Mathf.Max(1, total));
+            string name = each.town == town ? "PhobosRadioBank_PayFromHere".Translate(each.townName.Named("TOWN")).Resolve()
+                : "PhobosRadioBank_PayFromOption".Translate(each.townName.Named("FROM"), CreditUnion.FeeTo(each, town.Tile, Mathf.Max(1, total)).Named("FEE")).Resolve();
+            options.Add(why == null ? new FloatMenuOption(name, () => payFrom = id) : new FloatMenuOption(name + " (" + why + ")", null));
+        }
+        Find.WindowStack.Add(new FloatMenu(options));
     }
 
     /// <summary>The chosen counts, spread over each row's stacks as the game's trade window takes them.</summary>

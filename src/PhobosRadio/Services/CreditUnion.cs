@@ -212,6 +212,46 @@ public static class CreditUnion
     }
 
     /// <summary>
+    /// Why an order at <paramref name="town"/> cannot be paid from this account; null when it can (the rest of slice C, the owner's card of
+    /// 9 Dec 2026). The account at the ordering town itself goes by <see cref="PayAheadRefusal"/>; any other pays by transfer, with its fee.
+    /// </summary>
+    public static string? PayFromRefusal(CreditUnionAccount from, Settlement town, int amount)
+    {
+        if (from.town == town) return PayAheadRefusal(town, amount);
+        if (Refusal(town) is { } refused) return refused;
+        if (from.town is not { Destroyed: false }) return "PhobosRadioBank_NoTown".Translate().Resolve();
+        if (Frozen(from) is { } frozen) return frozen;
+        if (!LedgerRule.CloseEnough(TownPost.Stage(town), PayAheadFrom)) return "PhobosRadioBank_NotFamiliar".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        int fee = FeeTo(from, town.Tile, amount);
+        if (!LedgerRule.CanPay(from.balance, from.share, amount, fee))
+            return "PhobosRadioBank_TransferShort".Translate(amount.Named("AMOUNT"), fee.Named("FEE"), LedgerRule.Free(from.balance, from.share).Named("FREE")).Resolve();
+        return null;
+    }
+
+    /// <summary>
+    /// Pays an order from another town's account (the owner's card: "goods held till paid"): a transfer to the ordering town, its instruction a
+    /// letter as any transfer's. The town sets the goods aside until it lands (<see cref="TownGoods.PaymentLanded"/>); if it cannot come, the
+    /// order goes on unpaid (<see cref="TownGoods.PaymentFailed"/>). Null when sent.
+    /// </summary>
+    public static string? PayFrom(CreditUnionAccount from, Settlement town, int amount, string goods, int orderId)
+    {
+        if (PayFromRefusal(from, town, amount) is { } refused) return refused;
+        int fee = FeeTo(from, town.Tile, amount);
+        Change(from, -(amount + fee), CreditUnionEntry.TransferOut);
+        var transfer = new CreditUnionTransfer(Store!.NextId(), from, town, amount, fee, orderId) { journey = Journey(from.tile, town.Tile) };
+        Store.AddTransfer(transfer);
+        Instruct(transfer);
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioBank_PaySent".Translate(amount.Named("AMOUNT"), fee.Named("FEE"), from.townName.Named("FROM"), goods.Named("GOODS"),
+            town.LabelCap.Named("TOWN")).Resolve());
+        if (Seen.Wants("radio.credit-union", null, "pay from sent"))
+            Seen.Note("radio.credit-union", null, from.townName + " → " + town.LabelCap + ": " + amount, "pay from sent", new[] { new KeyValuePair<string, double>("fee", fee) });
+        return null;
+    }
+
+    /// <summary>Whether a payment for this order is still on its way.</summary>
+    public static bool Paying(int orderId) => orderId > 0 && Store?.Transfers.Any(each => each.orderId == orderId) == true;
+
+    /// <summary>
     /// What was paid ahead for goods never bought comes back to the colony's account at the town, or, if that town fell, at its faction's
     /// next town that holds one. With no account of the colony's at that faction left, it is lost with the town, and the letter says so.
     /// </summary>
@@ -235,10 +275,21 @@ public static class CreditUnion
     // ---- Transfers between two accounts ----
 
     /// <summary>A transfer's fee: by the tiles between the two towns, never under the least.</summary>
-    public static int FeeFor(CreditUnionAccount from, CreditUnionAccount to, int amount)
+    public static int FeeFor(CreditUnionAccount from, CreditUnionAccount to, int amount) => FeeTo(from, to.tile, amount);
+
+    /// <summary>The fee from an account to any town's tile, by the tiles between, never under the least.</summary>
+    public static int FeeTo(CreditUnionAccount from, PlanetTile tile, int amount)
     {
-        float tiles = WorldPlaces.TilesApart(from.tile, to.tile);
+        float tiles = WorldPlaces.TilesApart(from.tile, tile);
         return LedgerRule.Fee(amount, float.IsInfinity(tiles) ? 0 : Mathf.RoundToInt(tiles), Rules.creditUnionFeePerTile, Rules.creditUnionFeeLeast);
+    }
+
+    /// <summary>How long silver takes between two towns once it sets off: a caravan's pace, at least an hour, a day where no way is known.</summary>
+    static int Journey(PlanetTile from, PlanetTile to)
+    {
+        float tiles = WorldPlaces.TilesApart(from, to);
+        return float.IsInfinity(tiles) ? GenDate.TicksPerDay
+            : Mathf.Max(GenDate.TicksPerHour, Mathf.RoundToInt(tiles * CaravanTicksPerMoveUtility.DefaultTicksPerMove * Rules.radioTraderTravelFactor));
     }
 
     /// <summary>Why this transfer cannot be sent; null when it can.</summary>
@@ -264,9 +315,7 @@ public static class CreditUnion
         if (TransferRefusal(from, to, amount) is { } refused) return refused;
         int fee = FeeFor(from, to, amount);
         Change(from, -(amount + fee), CreditUnionEntry.TransferOut);
-        float tiles = WorldPlaces.TilesApart(from.tile, to.tile);
-        int ticks = float.IsInfinity(tiles) ? GenDate.TicksPerDay
-            : Mathf.Max(GenDate.TicksPerHour, Mathf.RoundToInt(tiles * CaravanTicksPerMoveUtility.DefaultTicksPerMove * Rules.radioTraderTravelFactor));
+        int ticks = Journey(from.tile, to.tile);
         var transfer = new CreditUnionTransfer(Store!.NextId(), from, to, amount, fee, 0) { journey = ticks };
         Store.AddTransfer(transfer);
         Instruct(transfer);
@@ -290,6 +339,13 @@ public static class CreditUnion
         {
             // The paying town is gone before it heard: nothing left it, so the record settles as a letter that came (to, or back).
             Store?.RemoveTransfer(transfer);
+            if (transfer.orderId > 0)
+            {
+                // An order's payment never set off: what left the account comes back, and the order goes on unpaid.
+                if (from != null) Change(from, transfer.amount + transfer.fee, CreditUnionEntry.Refund);
+                TownGoods.PaymentFailed(transfer.orderId, "PhobosRadioBank_PayNoTown".Translate(transfer.fromName.Named("FROM")).Resolve());
+                return;
+            }
             TransferCame(transfer);
             return;
         }
@@ -310,6 +366,16 @@ public static class CreditUnion
         {
             int asked = transfer.amount;
             int sent = Draw(from, asked);
+            if (sent < asked && transfer.orderId > 0)
+            {
+                // An order's payment goes whole or not at all (agent's choice): what was drawn goes back, the account gets all of it and the fee
+                // back, and the order goes on unpaid, to pay on collection.
+                from.vault += sent;
+                Change(from, asked + transfer.fee, CreditUnionEntry.Refund);
+                Store.RemoveTransfer(transfer);
+                TownGoods.PaymentFailed(transfer.orderId, "PhobosRadioBank_PayShort".Translate(from.townName.Named("FROM"), asked.Named("AMOUNT")).Resolve());
+                return;
+            }
             if (sent < asked)
             {
                 Change(from, asked - sent, CreditUnionEntry.Refund);
@@ -353,6 +419,23 @@ public static class CreditUnion
     /// </summary>
     internal static void TransferCame(CreditUnionTransfer transfer)
     {
+        if (transfer.orderId > 0)
+        {
+            // The rest of slice C: an order's payment is the ordering town's income, not a deposit. With the order gone, it comes back.
+            if (TownGoods.PaymentLanded(transfer.orderId, transfer.amount)) return;
+            if (Store?.Accounts.FirstOrDefault(each => each.id == transfer.fromId) is { } payer)
+            {
+                if (transfer.instructed) payer.vault += transfer.amount;
+                Change(payer, transfer.amount, CreditUnionEntry.Refund);
+                Told("PhobosRadioBank_PayCameBack".Translate(transfer.amount.Named("AMOUNT"), transfer.toName.Named("TO"), transfer.fromName.Named("FROM")).Resolve(),
+                    payer.town, MessageTypeDefOf.NeutralEvent);
+            }
+            else Told("PhobosRadioBank_TransferLost".Translate(transfer.amount.Named("AMOUNT"), transfer.fromName.Named("FROM"), transfer.toName.Named("TO")).Resolve(),
+                null, MessageTypeDefOf.NegativeEvent);
+            if (Seen.Wants("radio.credit-union", null, "payment back"))
+                Seen.Note("radio.credit-union", null, transfer.fromName + " → " + transfer.toName + ": " + transfer.amount, "payment back");
+            return;
+        }
         CreditUnionAccount? to = Store?.Accounts.FirstOrDefault(each => each.id == transfer.toId);
         CreditUnionAccount? back = to == null ? Store?.Accounts.FirstOrDefault(each => each.id == transfer.fromId) : null;
         string text;
@@ -735,6 +818,8 @@ public sealed class CreditUnionTransfer : IExposable
     /// <summary>Whether the paying town's receipt is home (the silver is on its way); whether its letter is in the mail now; how many were sent.</summary>
     public bool instructed = true, asking;
     public int letters;
+    /// <summary>The rest of slice C: the town order this transfer pays (MD17), or 0 for a transfer between two accounts.</summary>
+    public int orderId;
     public string fromName = "", toName = "";
     public PlanetTile fromTile, toTile;
 
@@ -746,6 +831,19 @@ public sealed class CreditUnionTransfer : IExposable
         (fromId, toId, fromName, toName, fromTile, toTile) = (from.id, to.id, from.townName, to.townName, from.tile, to.tile);
         (this.amount, this.fee, this.arrive) = (amount, fee, arrive);
         sent = Find.TickManager.TicksGame;
+        // Radio 0.353.0: a new transfer waits for its letter. Before, it began marked instructed (the default kept for older saves), so no letter
+        // went and the silver arrived at the next hourly look.
+        instructed = false;
+    }
+
+    /// <summary>A payment for a town order, from an account to the ordering town (no account there needed).</summary>
+    public CreditUnionTransfer(int id, CreditUnionAccount from, Settlement town, int amount, int fee, int orderId)
+    {
+        this.id = id;
+        (fromId, fromName, fromTile, toName, toTile, this.orderId) = (from.id, from.townName, from.tile, town.LabelCap, town.Tile, orderId);
+        (this.amount, this.fee) = (amount, fee);
+        sent = Find.TickManager.TicksGame;
+        instructed = false;
     }
 
     /// <summary>How far along its way it is, 0 to 1.</summary>
@@ -765,6 +863,7 @@ public sealed class CreditUnionTransfer : IExposable
         Scribe_Values.Look(ref instructed, "PhobosInstructed", true);
         Scribe_Values.Look(ref asking, "PhobosAsking");
         Scribe_Values.Look(ref letters, "PhobosLetters");
+        Scribe_Values.Look(ref orderId, "PhobosOrderId");
         Scribe_Values.Look(ref fromName, "PhobosFromName", "");
         Scribe_Values.Look(ref toName, "PhobosToName", "");
         Scribe_Values.Look(ref fromTile, "PhobosFromTile");

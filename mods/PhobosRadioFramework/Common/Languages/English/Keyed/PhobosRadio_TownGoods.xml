@@ -40,6 +40,11 @@
 
   <!-- Messages, the log and the ledger -->
   <PhobosRadioGoods_PlacedCaravan>{TOWN} has set aside {GOODS} for you. A caravan from {TOWN} is on its way with them and should arrive in about {TIME}.</PhobosRadioGoods_PlacedCaravan>
+  <PhobosRadioGoods_PlacedAwaiting>{TOWN} has set aside {GOODS} for you. They stay there until your payment of {SILVER} silver arrives.</PhobosRadioGoods_PlacedAwaiting>
+  <PhobosRadioGoods_PaidNow>Your payment of {SILVER} silver has reached {TOWN}. {ORDER} They are already paid for.</PhobosRadioGoods_PaidNow>
+  <PhobosRadioGoods_PayFailedLabel>Order unpaid: {TOWN}</PhobosRadioGoods_PayFailedLabel>
+  <PhobosRadioGoods_PayFailed>Your payment for the order at {TOWN} could not come: {WHY}. The order goes ahead anyway, and you pay for the goods in the trade window. {ORDER}</PhobosRadioGoods_PayFailed>
+  <PhobosRadioGoods_PayVanished>the transfer is no longer on its way</PhobosRadioGoods_PayVanished>
   <PhobosRadioGoods_PlacedCollect>{TOWN} is holding {GOODS} for you to buy. Days left to collect: {DAYS}.</PhobosRadioGoods_PlacedCollect>
   <PhobosRadioGoods_PromiseWhat>to collect {GOODS} from {TOWN}</PhobosRadioGoods_PromiseWhat>
   <PhobosRadioGoods_LogPlaced>{CALLER} placed an order. {ORDER}</PhobosRadioGoods_LogPlaced>

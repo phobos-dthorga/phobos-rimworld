@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.353.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Pay a town order from another town's account** (credit unions, your card of 9 Dec 2026). The order window's "Pay from your account"
+  gains a "Which account" button listing every account you hold, each with its fee or the reason it cannot pay. From another town, the
+  total and its fee go as a transfer; the town sets the goods aside, and sends them already paid once the payment arrives. If it cannot
+  come (the paying town holds too little to send it all at once, or is gone), the payment and fee are back in your account, and a letter
+  says the order goes ahead for you to pay in the trade window.
+
+### Fixed
+
+- **Transfers between accounts now wait for their letter.** Since 0.347.0 a new transfer skipped its letter to the paying town and
+  arrived within the hour; now the letter goes first, and the silver then travels at a caravan's pace, as designed.
+
 ## [0.352.0] - 2026-12-09 - Draft
 
 ### Added

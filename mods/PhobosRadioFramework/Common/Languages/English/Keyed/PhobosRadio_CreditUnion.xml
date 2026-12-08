@@ -89,6 +89,15 @@
   <!-- Paying ahead, refunds and transfers (Radio 0.344.0, MD18 step 3) -->
   <PhobosRadioBank_PayAhead>Pay from your account at {TOWN}</PhobosRadioBank_PayAhead>
   <PhobosRadioBank_PayAheadTip>The total is taken from your account at {TOWN} now, and the goods come already paid: take them in the trade window for nothing. Anything you do not take is paid back to the account.</PhobosRadioBank_PayAheadTip>
+  <PhobosRadioBank_PayFromLine>Paid by transfer from your account at {FROM}: {SILVER} silver, and a fee of {FEE}. {TOWN} sets the goods aside until the payment arrives.</PhobosRadioBank_PayFromLine>
+  <PhobosRadioBank_PayFromTip>The total and its fee leave your account at {FROM} now, as a transfer to {TOWN}. The town sets the goods aside until it arrives, then sends them already paid. If the payment cannot come, the order goes ahead and you pay in the trade window.</PhobosRadioBank_PayFromTip>
+  <PhobosRadioBank_PayFromPick>Which account</PhobosRadioBank_PayFromPick>
+  <PhobosRadioBank_PayFromHere>Your account at {TOWN} (no fee)</PhobosRadioBank_PayFromHere>
+  <PhobosRadioBank_PayFromOption>Your account at {FROM} (by transfer, fee {FEE})</PhobosRadioBank_PayFromOption>
+  <PhobosRadioBank_PaySent>Sent {AMOUNT} silver (and a fee of {FEE}) from your account at {FROM} to pay for {GOODS} at {TOWN}.</PhobosRadioBank_PaySent>
+  <PhobosRadioBank_PayNoTown>{FROM} was gone before it could send the payment, so all of it is back in your account</PhobosRadioBank_PayNoTown>
+  <PhobosRadioBank_PayShort>{FROM} holds too little silver to send all {AMOUNT} at once, so it sent nothing, and the payment and its fee are back in your account there</PhobosRadioBank_PayShort>
+  <PhobosRadioBank_PayCameBack>The order at {TO} was gone when your payment arrived, so {AMOUNT} silver went back to your account at {FROM}.</PhobosRadioBank_PayCameBack>
   <PhobosRadioBank_PayAheadLine>Paid now from your account at {TOWN}: {SILVER} silver. The goods come free to take.</PhobosRadioBank_PayAheadLine>
   <PhobosRadioBank_NotFamiliar>{TOWN} lets only colonies it knows well pay ahead. Exchange more letters with them first.</PhobosRadioBank_NotFamiliar>
   <PhobosRadioBank_PaidAhead>Paid {AMOUNT} silver ahead from your account at {TOWN} for {GOODS}.</PhobosRadioBank_PaidAhead>
