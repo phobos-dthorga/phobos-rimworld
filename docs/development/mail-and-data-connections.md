@@ -593,7 +593,8 @@ The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that nee
 
 | Question | Options offered | The owner's choice |
 | --- | --- | --- |
-| Do the colony's deposits add to the town's own silver (the dividend now comes from the town's stock silver, less with a letter when the town is poor)? | No, kept apart (agent's lean: no pumping a town's stock); yes, a share (about a quarter); yes, all of it, a withdrawal taking it back out | **Yes, all of it**: "just like a credit union in real life". Deposits join the town's stock silver and withdrawals take it out, so a big deposit changes what the town can trade. When the town's silver is short of a withdrawal, what happens is still to design (pay what it has and owe the rest, or refuse with a letter) |
+| Do the colony's deposits add to the town's own silver (the dividend now comes from the town's stock silver, less with a letter when the town is poor)? | No, kept apart (agent's lean: no pumping a town's stock); yes, a share (about a quarter); yes, all of it, a withdrawal taking it back out | **Yes, all of it**: "just like a credit union in real life". Deposits join the town's stock silver and withdrawals take it out |
+| A withdrawal larger than the town's silver now? | Pay what it has and owe the rest (agent's lean); refuse with a letter until it holds enough; pay in full regardless | **Pay what it has, owe the rest**: the rest stays in the account to draw later as the town earns, and a letter explains |
 | What counts as "cut off by war", freezing the account (no deposits, withdrawals or dividends) rather than the town falling? | Faction hostile to the colony (agent's lean); hostile, or no radio path; hostile, or besieged | **Hostile, besieged, or no radio path**: all three. "Besieged" needs a world-map siege to read (ours or another mod's); until one exists it is the hostile and no-path parts |
 
 ## Attribution and limits
