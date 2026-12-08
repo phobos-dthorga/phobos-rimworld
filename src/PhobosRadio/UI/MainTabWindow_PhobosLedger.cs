@@ -117,13 +117,20 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
     void DrawAccount(Rect row, int index, CreditUnionAccount account)
     {
         KitRows.Row(row, index);
-        KitRows.Edge(row, account.trusted ? KitColours.Good : KitColours.Quiet);
+        // Slice C: a frozen account shows it, its reason on hover (CreditUnion.Frozen is cached every 250 ticks, so cheap to ask each frame).
+        string? frozen = CreditUnion.Frozen(account);
+        KitRows.Edge(row, frozen != null ? KitColours.Caution : account.trusted ? KitColours.Good : KitColours.Quiet);
         var inner = row.ContractedBy(6f);
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
         {
             Widgets.Label(new Rect(inner.x + 4f, inner.y, NameWidth, 24f), account.townName);
-            KitRows.Pill(inner.x + 4f, inner.y + 24f, account.trusted ? "PhobosLedger_Trusted".Translate().Resolve() : "PhobosLedger_Member".Translate().Resolve(),
+            float after = inner.x + 4f + KitRows.Pill(inner.x + 4f, inner.y + 24f, account.trusted ? "PhobosLedger_Trusted".Translate().Resolve() : "PhobosLedger_Member".Translate().Resolve(),
                 account.trusted ? KitColours.Good : KitColours.Quiet);
+            if (frozen != null)
+            {
+                float width = KitRows.Pill(after + 4f, inner.y + 24f, "PhobosLedger_Frozen".Translate().Resolve(), KitColours.Caution);
+                TooltipHandler.TipRegion(new Rect(after + 4f, inner.y + 24f, width, KitRows.PillHeight), frozen);
+            }
             var balance = new Rect(inner.x + NameWidth, inner.y, BalanceWidth, inner.height);
             using (new TextBlock(account.Behind ? KitColours.Quiet : Color.white))
                 Widgets.Label(new Rect(balance.x, balance.y, balance.width, 24f), account.knownAt < 0 ? "-" : account.known.ToString());

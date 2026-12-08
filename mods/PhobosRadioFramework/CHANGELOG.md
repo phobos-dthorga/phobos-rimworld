@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.351.0] - 2026-12-09 - Draft
+
+### Changed
+
+- **Transfers move the towns' own silver** (credit unions, your card of 9 Dec 2026). When the paying town acts on a transfer, the silver
+  leaves its own store, and it joins the receiving town's when it lands, as a deposit does. A town too poor to send it all sends what it
+  has, and a letter says the rest is back in your account there; one with nothing sends nothing and keeps no fee.
+- **A frozen account shows on the Ledger**: its row has an amber edge and a frozen pill, and hovering on the pill says why (the town is
+  hostile, or no letter can reach it).
+
 ## [0.350.0] - 2026-12-09 - Draft
 
 ### Added

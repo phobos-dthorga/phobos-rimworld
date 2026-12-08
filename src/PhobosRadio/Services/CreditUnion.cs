@@ -304,6 +304,30 @@ public static class CreditUnion
     internal static void Receipt(SatelliteMailItem item)
     {
         if (TransferOf(item) is not { } transfer || transfer.instructed) return;
+        // Slice C, the owner's card: a transfer moves the towns' own silver too. The paying town draws it from its vault and shop now; short,
+        // it sends what it has and the rest stays in the account, as a withdrawal does, with a letter. With nothing at all, nothing sets off.
+        if (Store?.Accounts.FirstOrDefault(each => each.id == transfer.fromId) is { } from)
+        {
+            int asked = transfer.amount;
+            int sent = Draw(from, asked);
+            if (sent < asked)
+            {
+                Change(from, asked - sent, CreditUnionEntry.Refund);
+                transfer.amount = sent;
+                Find.LetterStack.ReceiveLetter("PhobosRadioBank_PaidPartLabel".Translate(from.townName.Named("TOWN")),
+                    "PhobosRadioBank_TransferPart".Translate(from.townName.Named("TOWN"), asked.Named("ASKED"), sent.Named("AMOUNT"), (asked - sent).Named("OWED"),
+                        transfer.toName.Named("TO")).Resolve(), LetterDefOf.NeutralEvent, from.town is { Destroyed: false } town ? new LookTargets(town) : LookTargets.Invalid);
+                if (Seen.Wants("radio.credit-union", null, "transfer part"))
+                    Seen.Note("radio.credit-union", null, transfer.fromName + " → " + transfer.toName + ": " + sent + " of " + asked, "transfer part",
+                        new[] { new KeyValuePair<string, double>("owed", asked - sent) });
+                if (sent <= 0)
+                {
+                    Change(from, transfer.fee, CreditUnionEntry.Refund); // Nothing was sent, so no fee is kept.
+                    Store.RemoveTransfer(transfer);
+                    return;
+                }
+            }
+        }
         transfer.instructed = true;
         transfer.asking = false;
         transfer.sent = Find.TickManager.TicksGame;
@@ -334,11 +358,13 @@ public static class CreditUnion
         string text;
         if (to != null)
         {
+            to.vault += transfer.amount; // Slice C: it joins the receiving town's own silver, as a deposit does.
             Change(to, transfer.amount, CreditUnionEntry.TransferIn);
             text = "PhobosRadioBank_Arrived".Translate(transfer.amount.Named("AMOUNT"), transfer.fromName.Named("FROM"), transfer.toName.Named("TO")).Resolve();
         }
         else if (back != null)
         {
+            if (transfer.instructed) back.vault += transfer.amount; // Silver that left the paying town's vault goes back into it.
             Change(back, transfer.amount, CreditUnionEntry.TransferIn);
             text = "PhobosRadioBank_CameBack".Translate(transfer.amount.Named("AMOUNT"), transfer.toName.Named("TO"), transfer.fromName.Named("FROM")).Resolve();
         }

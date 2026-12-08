@@ -77,6 +77,7 @@
   <PhobosLedger_TileDividendTip>Members are paid {RATE}% of their balance a year, a quarter of it each quadrum.</PhobosLedger_TileDividendTip>
   <PhobosLedger_Days>in {DAYS} days</PhobosLedger_Days>
   <PhobosLedger_Member>member</PhobosLedger_Member>
+  <PhobosLedger_Frozen>frozen</PhobosLedger_Frozen>
   <PhobosLedger_Trusted>trusted</PhobosLedger_Trusted>
   <PhobosLedger_AsOf>as of {DATE}</PhobosLedger_AsOf>
   <PhobosLedger_Behind>(changed since)</PhobosLedger_Behind>
@@ -97,6 +98,7 @@
   <PhobosRadioBank_SameAccount>Choose another account to send to.</PhobosRadioBank_SameAccount>
   <PhobosRadioBank_TransferShort>Sending {AMOUNT} silver costs a fee of {FEE}, and only {FREE} can leave this account: the joining share stays.</PhobosRadioBank_TransferShort>
   <PhobosRadioBank_Sent>Sent {AMOUNT} silver from {FROM} to {TO}, with a fee of {FEE}. The letter takes about {TIME}.</PhobosRadioBank_Sent>
+  <PhobosRadioBank_TransferPart>{TOWN} holds too little silver to send all {ASKED} to {TO}. It sent {AMOUNT}; the other {OWED} is back in your account there, to send or draw once the town earns more.</PhobosRadioBank_TransferPart>
   <PhobosRadioBank_Arrived>{AMOUNT} silver from {FROM} has reached your account at {TO}.</PhobosRadioBank_Arrived>
   <PhobosRadioBank_CameBack>Your account at {TO} was gone when the transfer came, so {AMOUNT} silver went back to {FROM}.</PhobosRadioBank_CameBack>
   <PhobosRadioBank_TransferLost>A transfer of {AMOUNT} silver from {FROM} to {TO} found neither account open, and is lost.</PhobosRadioBank_TransferLost>

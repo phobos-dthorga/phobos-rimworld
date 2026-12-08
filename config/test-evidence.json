@@ -508,6 +508,7 @@
       "late": [{"key": "radio.town-goods-rescue", "variant": "rescue late"}],
       "site ended": [{"key": "road.ambush-end", "variant": "Saved"}]
     }},
+    "2151": [{"key": "radio.credit-union", "variant": "transfer part"}],
     "2147": {"parts": {
       "paid part": [{"key": "radio.credit-union", "variant": "paid part"}],
       "frozen": [{"key": "radio.credit-union", "variant": "frozen"}]

@@ -640,6 +640,25 @@ The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that nee
 | Cost | Nothing per tick. Once a day per account: a few silver stacks counted and one added. The freeze answer: at most one way-finding per account every 250 ticks while a window asks |
 
 
+### The rest of slice C, the owner's cards (9 Dec 2026)
+
+| Question | Options offered | The owner's choice |
+| --- | --- | --- |
+| Paying an MD17 order ahead from another town's account: the silver travels as a transfer first. How does the order behave meanwhile, and if the transfer comes back? | Goods held till paid: placed and set aside, released when the transfer lands; if it comes back, the order drops to paying on collection, with a letter (agent's lean); paid on promise: marked paid at once, a returned transfer becomes a debt at the ordering town and a little goodwill lost; the order waits, placed only when the transfer lands | **Goods held till paid** |
+| Deposits sent with a courier that visits: which visitors, and can the silver be lost? | A member town's own traders (arriving by themselves or called by radio), at a caravan's pace, ambushed now and then (more through hostile ground), a lost deposit lost with a letter (agent's lean); any friendly visitor of the faction, always arriving; the member town's own traders, always arriving | **Its own traders, risky** |
+| Should transfers move the towns' own silver (the vaults) too? | Yes, both ends: the paying town's vault pays it out, short paying what it has; the receiving town's vault grows (agent's lean); no, figures only | **Yes, both ends** |
+| Joining by letter: how does the 50-silver share get there? (several allowed) | A transfer from another account; with a courier, as courier deposits; owed, at towns "familiar" or closer, taken from the first deposit | **All three** |
+
+### Transfers and the vaults, and the frozen pill, as built (Radio 0.351.0, 9 Dec 2026)
+
+| Piece | As built (agent's choices within the owner's card, for the owner to revise) |
+| --- | --- |
+| When the silver moves | When the paying town's receipt comes home (slice B), the town draws the amount from its vault, then its shop's silver, as a withdrawal does. **Short, it sends what it has**: the rest goes back into the account (an entry of its own), with a letter. With nothing at all, the transfer ends there and its fee comes back too |
+| The fee | Stays with the paying town: it left the balance and is the town's income, so its vault does not move for it |
+| Landing | The amount joins the receiving town's vault. A transfer sent back (the receiving account gone) returns to the paying town's vault if it had left it |
+| The Ledger | A frozen account's row has an amber (caution) edge and a "frozen" pill whose hover gives `CreditUnion.Frozen`'s reason. Asked each frame the page draws, from the 250-tick cache |
+| Cost | Nothing per tick. One draw (a few silver stacks counted) when a receipt comes; the page's frozen question is the cache slice C built |
+
 The owner's preferences above explain the direction; they do not show what RimWorld players in general prefer. **Tynan Sylvester and
 Ludeon Studios** describe RimWorld's story-generating intent on the [official game site](https://rimworldgame.com/); that is a statement of
 design intent, not a survey or an endorsement of these proposals. The four other authors and their Workshop pages are named beside MD13 to
