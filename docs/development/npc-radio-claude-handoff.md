@@ -10,7 +10,9 @@ nothing else is open. The design itself is [NPC radio uses and visible consequen
   offers where to come in, goods they want and help on the road; a colonist at a station sends the answer; an unheard call is mentioned
   on arrival. Every other NU idea and NR row waits for the owner's word.
 - **The implementing session starts from `.local/handoff/2026-12-08-trader-call-and-md3.md`** (on the owner's machine): 1a, 1b, 1c, then
-  mail's **MD3 production orders**, which the owner chose as the first mail slice (8 Dec 2026). The trader call's "goods they want" and
+  mail's **MD3 production orders** and **MD17 ordering goods from towns**, as the owner chose (8 Dec 2026). **ChatGPT works beside it**
+  on research and draft words only (`.local/handoff/2026-12-08-trader-call-chatgpt.md`): a study of Vanilla Trading Expanded's bank and
+  contracts, the "wanted notice" mod, the trade mods that touch prices, and draft texts for the trader call. The trader call's "goods they want" and
   MD3 share one rule: see [One request, two carriers](mail-and-data-connections.md#one-request-two-carriers).
 - **Two new settings come with it**, both proposed on: "Traders call ahead by radio" (low risk) and "Traders ask for help on the road"
   (moderate, its own). Tell the owner each one in the reply that delivers it.

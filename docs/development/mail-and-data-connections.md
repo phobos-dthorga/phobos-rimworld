@@ -1,8 +1,9 @@
 # Mail and data: work, services and consequences
 
-**Status (8 Dec 2026):** record only; nothing in it is built. Sixteen ideas (MD1-MD16: twelve between our mods, four with other authors'
+**Status (8 Dec 2026):** record only; nothing in it is built. Eighteen ideas (MD1-MD18: fourteen between our mods, four with other authors'
 mods), each placed beside the mail already built (MA rows) and the NPC radio ideas (NU rows) it meets. The owner chose **MD3, production
-orders, as the first mail slice**, after the NPC radio trader call (8 Dec 2026); it is not designed in detail yet. No setting is added.
+orders, as the first mail slice**, after the NPC radio trader call (8 Dec 2026), then **MD17, ordering goods from towns** (outlined with
+the owner's picks); neither is designed in detail yet. MD18, bank accounts and transfers, is an idea. No setting is added.
 
 ## The owner's answers (8 Dec 2026, question cards)
 
@@ -13,8 +14,10 @@ orders, as the first mail slice**, after the NPC radio trader call (8 Dec 2026);
 
 ## Gotchas first
 
-- **Only MD3 is chosen**, and only to follow the NPC radio trader call (owner, 8 Dec 2026, by card). Every other row, story and risk
+- **Only MD3, then MD17, are chosen**, to follow the NPC radio trader call (owner, 8 Dec 2026, by card). Every other row, story and risk
   grade is the agent's proposal and waits for the owner's word. MD3's details (who orders, what, terms) go to the owner by card first.
+- **MD17 (ordering from towns) delivers through faction dispatches** (`PhobosDispatchDef`), with every way a town really has; drop pods
+  only from factions with the technology. See [MD17](#md17-ordering-goods-from-towns-chosen-8-dec-2026).
 - **Much of this already exists in part.** Mail that answers back (MA1-MA68, most built) has promises, results, referrals, a market
   circular, machines that write, notices and work by post. **Read the table [What each idea extends](#what-each-idea-extends-of-the-mail-we-have)
   before designing any row**: each MD row extends a built kind, never a second copy of it.
@@ -232,7 +235,86 @@ call a written sequel. **The other leads offered then:** MD1 (fault reports, on 
 (referrals, paired with the NPC radio casualty call). Each starts with one real consumer, one evidence source and a whole request-to-result
 flow, and grows only after that flow earns its place.
 
-Only MD3 is chosen; the rest stay a menu, not a queue.
+Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
+
+## MD17: ordering goods from towns (chosen 8 Dec 2026)
+
+**Status:** chosen by the owner, to follow MD3; designed in outline here, not built. **MD18** (banking) grew from its payment question
+and is an idea only.
+
+**The owner's idea** (8 Dec 2026): "a way, similar to 1b, where you can request goods of pretty much any available type within your game in
+Rimworld from others, provided that they are selling said goods. I'm just unsure of how to handle delivery; pods are the easiest, but I
+feel that's taking the easy way out."
+
+### The owner's picks (question cards, 8 Dec 2026)
+
+| Question | Options offered | The owner's pick |
+| --- | --- | --- |
+| Which delivery ways towns offer (each town only what it really has) | Caravan, truck, collect; meet halfway; by air; post, boat, pods | **All of them** |
+| How an order is paid | Their choice by trust; always on delivery; always paid ahead | **Their choice by trust**, and: "this offers an excellent opportunity for us to open up some banking/EFT functionality. We could perhaps even study the code of, 'Vanilla Trading Expanded', for ideas" (MD18) |
+| Goods lost on the way | Story, not refund; always refunded; always your loss | **Story, not refund**, and: "what's that mod which allows you to, 'Post a wanted notice', at the Comms Console? That might have some ideas/inspiration for us to learn from as well in terms of the trader being ambushed and such" |
+| Where it fits | After MD3; before MD3; record only | **After MD3** |
+
+### What it does (agent's outline, for the owner to revise)
+
+- **What can be ordered:** anything in a town's **real trade stock**, as the trade net already reads it (RN26, `RadioTradeNet.cs`: reading
+  it makes it, as a visit would). The colony orders from what it **knows** of that stock (the trade net, the market circular MA51, a visit);
+  it may be gone by the time the order arrives. Ordered stock is set aside and **leaves their shop**, so it cannot be sold twice.
+- **Prices:** the game's own price rules, read without the trade window (`BulkOrders.cs` is the pattern), plus a delivery charge by way and
+  distance [A].
+- **One goods service** with 1b and MD3: what is wanted, how many, at what price, and now **which way it comes**.
+- **Delivery is a dispatch** (`PhobosDispatchDef`, [faction dispatches](faction-dispatches.md)): one order record, couriers, danger on the
+  way (FD20), crash sites (FD21), the storyteller's part (FD23). The ways, each offered only by a town that really has it:
+
+| Way | Who offers it | Notes |
+| --- | --- | --- |
+| **Their caravan walks in** | Any town | Arrives as a trader asked for does (`RadioTraderOrder`); **calls ahead as the trader call 1a does**; can be ambushed (the radio-trader ambush) |
+| **Their truck** | A town that owns one (`TownVehicles`, VR11) | Faster, carries more; the driver unloads, is paid and leaves (FD10's visitor, with unloading) |
+| **You collect** | Any town | Held as a promise (MA13) for some days [A]; townsfolk help load (town help by radio); cheapest; the road's risk is yours |
+| **Meet halfway** | Any town | A world-map meeting (ML34, `WorldMeetings.cs`), its false letters included |
+| **By air** | A town with aircraft or a helicopter | Lands or drops by parachute (FD6 couriers); fast, dear, small loads; weather and a landing spot; can be shot down |
+| **By post** | Any town the mail reaches | Small things only, by weight [A]; slow and cheap |
+| **By boat** | A coastal town, once harbours are built ([working boats](working-boats.md)) | Waits on the harbour slice |
+| **Drop pods** | Only a faction with the technology (spacer, the Empire) | What a rich high-tech town would really do, priced to match |
+
+- **Payment by trust:** on delivery by default (the courier carries the silver home, and can be robbed of it too); a town that trusts the
+  colony (MA14) allows paying ahead or credit. **Lost goods are a story, not a refund**: a crash site or an ambush to reach and recover from;
+  the town may resend or refund by its trust and by whose fault it was. Nothing is automatic.
+- **Four questions:** lets the player buy what a town sells without going there, choosing speed, price and risk; stops nothing that exists;
+  changes trade into planning routes, couriers and trust; noticed by the seller, its couriers, raiders on the road, the storyteller and the
+  colony's trust with that town.
+- **Risk (graded for the slice when built):** ordering is low; a lost courier's goods are the town's or the colony's by the terms, never a
+  person of the player's unless they go to collect or recover.
+
+### Inspiration to study first (other authors' work)
+
+- **Vanilla Trading Expanded**, by **Oskar Potocki and Taranchuk** ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2785616901)):
+  by its description, a bank (deposits kept out of colony wealth, fees by relations, nothing for allies), loans, contracts posted on an
+  "extranet" (offering more makes it likelier someone brings the item), a stock market and changing prices. In the owner's list it is
+  **subscribed, off**. **No public source was found** (`source-repos.py`, 8 Dec 2026), so studying it means decompiling its installed 1.6
+  assembly into `.local/decompiled/`, never committed, summarised in our own words. Player comments report a contract paid far below its
+  promise after the bank's fee, and an infinite-money exploit fixed with a wait between loans: **lessons for MD18**.
+- **The "wanted notice" mod is not confirmed.** The owner remembers posting a wanted notice at the comms console. Candidates from a search on
+  8 Dec 2026: **A Petition for Provisions (Continued)** ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2444190820);
+  by its description, items asked of non-hostile factions at the console, priced up by distance, and trouble if you cannot pay when the
+  caravan comes; declares 1.7; not installed), or **Vanilla Trading Expanded's own contracts**. **Ask the owner which it was** before
+  studying it.
+
+## MD18: bank accounts and transfers (idea, 8 Dec 2026)
+
+**Status:** an idea from the owner's answer on MD17's payment; not designed, not chosen to build.
+
+The owner: "this offers an excellent opportunity for us to open up some banking/EFT functionality". The agent's first thoughts:
+
+- **An account at a town** that pays and is paid by letter: an order paid by transfer, not by a courier carrying silver. A transfer is a
+  letter (a request, a commitment, a receipt, in this record's steps), so it is late, lost or jammed as mail is, and **known facts only**
+  applies: the colony knows its balance as of the last statement.
+- **What it stops:** silver carried on every courier, robbed on every road. **What it adds:** a town that can fail, be conquered (RimPacts)
+  or cut off, taking deposits with it; credit and loans by trust (MA14).
+- **Never a money tap:** fees, no interest that beats the vanilla economy (the balance rule in `mods/AGENTS.md`), and the lessons above.
+- **Beside Vanilla Trading Expanded, not against it:** if the owner turns VTE on, our accounts should defer to its bank or tie into it,
+  never run a second bank beside it. Decide after studying it.
+- Its design, four questions, risk and cost wait for the owner's word.
 
 ## Attribution and limits
 
