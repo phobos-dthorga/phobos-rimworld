@@ -719,6 +719,43 @@ The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that nee
 | Setting | **Credit union loans** (`creditUnionLoans`), on |
 | Cost | Nothing per tick. Once a day per open loan: a few sums and at most one account change. Saved: one record per loan, one per faction lent by |
 
+
+### Slice E and debt collectors, the owner's cards (9 Dec 2026)
+
+| Question | Options offered | The owner's choice |
+| --- | --- | --- |
+| What the Ledger does when Vanilla Trading Expanded is active (subscribed and off in the owner's game: this serves other players) | Show its faction banks' balances, read only (agent's lean); show them, and transfer between a VTE bank and our accounts, each side's fees applied; leave VTE alone | **Show it, and transfer between** |
+| How the Ledger's own bottom-bar icon is made | Paid art, a small batch (agent's lean); keep the game's silver picture | **Neither: the owner asked why their own GPU was not offered.** It should have been: `assets/AGENTS.md` sends icons and buttons to the local run, and only what appears in the game world to paid art. The agent followed the handoff's "paid art" without checking the rule. **Corrected: a small local batch (3 or 4, about 10 minutes) on the owner's go, never while a game is open** |
+| How debt collectors come, given our rule that never adds or forces a threat | Give a storyteller's own raid by that faction a reason (agent's lean); our own collection visit, non-hostile, asking for the silver, refusing turning them hostile, which adds an event of ours and needs the owner's word and a setting; leave collectors out | **Our own collection visit**: the owner's word for an exception to the storyteller rule (`src/AGENTS.md`) |
+
+### Debt collectors, designed (agent's design from the card, for the owner to revise)
+
+The storyteller rule allows an exception with a strong reason, the owner's word and a setting. **The reason**: a debt the colony chose to take
+and chose not to repay is a consequence of the player's own act, not trouble the storyteller paces; **the word**: the card above; **the setting**:
+**"Debt collectors"**, on, beside "Credit union loans".
+
+| Piece | Design [A: agent's figures and choices] |
+| --- | --- |
+| When | A loan overdue past the measured step (plain 120 days [A], sooner for a heavy debt and in hard times, as the other steps) **and** heavy for the town (weight at least half [A]). At most once every 30 days [A]. Only when the faction is not hostile (hostile, the account is frozen already and goodwill does the rest) |
+| The visit | A visitor group of the lending faction, the game's own (`VisitorGroup`), sent to the home nearest the town, its size the game's own for a visit. A letter with a choice as they arrive: **Pay** (what is owed, from silver in storage or the home area; short, as much as there is, the rest still owed) or **Refuse** |
+| Refused, or the colony cannot pay any | Goodwill falls by a large step [A: 40], which may turn the faction hostile by the game's own rule; then the visitors, now hostile, act as the game makes them. **We never spawn a raid**: the visit is the event of ours, and what follows is the game's own hostility |
+| Paid | The loan is settled or reduced; goodwill recovers a little [A: +5]; the steps reset (no further goodwill fall until a new step is due) |
+| Cost | Nothing per tick: one check in the loan's daily look. Saved: the day of the last visit on the loan |
+
+### Slice E: the VTE tie-in, designed (agent's design from the card, for the owner to revise)
+
+| Piece | Design [A: agent's choices] |
+| --- | --- |
+| Only when active | `ModsConfig.IsActive` for VTE's package ID. **By name, not a reference**: VTE's `TradingManager`, `Bank` and their members read through one adapter class (`VteBanks`), each lookup held by `check-targets` so an update that renames one is caught, and the tie-in stands down quietly (a message in the log, never an error) if any is missing. No VTE assembly in our build |
+| The Ledger | A row per VTE faction bank the colony has: "<faction>'s bank (Vanilla Trading Expanded)", its balance as VTE holds it (live: VTE has no statements by mail), in VTE's own colour band. Never counted in our tiles' totals |
+| Transfers between | From the bank's row, or an account's Transfer menu, to the other side. **Each side's own fee** (the owner's card): ours by distance (`FeeFor`, to the nearest town of that faction), VTE's by its goodwill curve (`Bank.Fees`, read from VTE). The silver leaves one side at once and reaches the other by our transfer letter, as transfers do; VTE's balance changes only through its own setter (`DepositAmount`), so its overdue-loan servicing runs as VTE intends |
+| Never two banks quietly holding one colony's silver | Each side shows only its own balance; a transfer shows on both, and nothing is mirrored |
+| Cost | Nothing per tick. The Ledger reads VTE's balances once when the books change and once a second while open. Saved: the transfer record as ours, with a flag for which end is VTE |
+
+### The Ledger's icon
+
+A small local batch on the owner's go (`assets/AGENTS.md`): two wordings by plain shapes (an open ledger book with a coin; a stack of coins on a
+book), two seeds each, a comparison sheet, the owner's pick, exported as the bottom-bar icon in `MainButtonDef` instead of the silver texture.
 ### A living economy (the owner's direction, 9 Dec 2026): not designed yet
 
 The owner's answer on interest asks for an economy that reacts to events at their own scale (booms, busts, recessions, perhaps a stock
