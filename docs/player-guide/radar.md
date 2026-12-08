@@ -79,6 +79,23 @@ Setting: **Radar warns of drop and air raids**, on. Off, raids come as usual.
 
 **Settings** (Radar, under The sky over the region): **Other factions' flights** (Some at first) and **Enemies of each other exchange missiles** (on).
 
+## Traders on the ground
+
+**Trading parties travel between the towns near your colony, along the roads.** Each is on the world map, but **you see one only once you
+know of it**:
+
+| You have | You find out |
+| --- | --- |
+| **A radio station** and somebody listening | Parties whose town keeps a radio, within about 40 tiles, as your stations hear them |
+| **A radar** | Parties within **3 tiles** of that home |
+| **People nearby** (a home or a caravan) | Parties passing within **1 tile** |
+
+- **Click one** to see whose it is, where it comes from and goes to, why, how far along it is, and how you know of it.
+- **They attack nobody**, and nothing yet happens when your caravans meet them.
+
+**Settings** (Radio, under The sky over the region): **Traders on the ground** (Few at first: up to three at once), **Show every trader on
+the ground** (off), and **Traders take the game's own way** (off: they keep to the roads).
+
 ### Looking back
 
 - **A trail** behind each contact is its last three hours.

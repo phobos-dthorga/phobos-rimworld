@@ -11,6 +11,15 @@ public enum SkyTraffic
     Many,
 }
 
+/// <summary>How many trading parties travel between the towns near the colony at once (a setting; Radio 0.350.0, living region LR32).</summary>
+public enum GroundTrafficAmount
+{
+    None,
+    Few,
+    Some,
+    Many,
+}
+
 /// <summary>How a flight's height goes with its way.</summary>
 public enum SkyPath
 {

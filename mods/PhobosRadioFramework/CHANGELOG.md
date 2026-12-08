@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.350.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Traders on the ground** (living region slice 11, LR32 to LR35, your cards of 9 Dec 2026). Trading parties travel between the towns
+  within 30 tiles of your colony, to a town of their own or a friend's up to 25 tiles away, along the roads. **Each is a real world object**,
+  drawn in its faction's colour with the game's own caravan picture, moving tile by tile.
+- **Found out, not shown.** A party appears only once your radio hears it (its town's radio, by the ordinary link sum, within 40 tiles), a
+  radar at a home sees it within 3 tiles, or a home or caravan of yours sees it pass within 1 tile. The radio log notes each one found.
+- **Click one for its panel**: whose it is, from where to where, why, how far along, the time left, and how you know of it.
+- **New settings**: **Traders on the ground** (none, few, some, many; **Few** at first, until it is measured), **Show every trader on the
+  ground** (off), and **Traders take the game's own way** (off: they keep to the roads).
+- Meeting them, habits and absences, and the other ties (LR36 to LR38) come later.
+
 ## [0.349.0] - 2026-12-09 - Draft
 
 ### Added

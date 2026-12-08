@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.349.0, built 9 December 2026 for House D'thorga.
+Version 0.350.0, built 9 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -284,6 +284,9 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Time for a satellite to go round the planet | How long each of your satellites takes for one lap: 1½ hours as in real life (passes of about ten minutes), 3, 6 or 12 hours. Longer laps give longer passes | 6 hours |
 | Other factions' flights | How many aircraft of other factions fly over your part of the world: none, few, some or many. A radar sees them and an air band radio hears their pilots. They attack nobody | Some |
 | Enemies of each other exchange missiles | About every eight days two factions at war send a few missiles or an air strike at one another's towns, never at you. A town that is hit may lose a radio for some days and ask for medicine. None is wiped out or changes hands | On |
+| Traders on the ground | How many trading parties travel between the towns near you at once: none, few (3), some (6) or many (12). Each shows on the world map once your radio hears it, a radar sees it or your people see it pass. They attack nobody | Few |
+| Show every trader on the ground | Shows every trading party, not only those you know of | Off |
+| Traders take the game's own way | Parties take the game's world pathfinder instead of keeping to the roads | Off |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. A big dish may stick for some days after launch. Off: satellites never age, and dishes open at once | On |
 | Homes in orbit circle the planet | A home of yours in orbit goes round the planet as a satellite does, so it talks with the ground only while it passes over: mail, calls and convoys wait for a pass. Its inspect pane says what it is over and its next pass. Off: it stays over the place it parked, always in touch with the ground beneath it | On |
 | How fast a data link runs | How the link sheet's data speeds are worked out: **as clear as the signal is** (smoothly, by Shannon's limit less what a modem falls short of it), **in steps** (each modem shifts between a few speeds), or **one speed** (a link carries data at it, or none). The first also covers picture swaps, other colonies' radar pictures, remote guns' cameras and speech by the words that get through, faint lines included; the other two leave those simple | As clear as the signal is |

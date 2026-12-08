@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards, and is not built. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). LR36 to LR38 are not. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -325,7 +325,7 @@ flowchart LR
 | LR26 | **A corridor.** You are asked to let one side's flights pass over, and the other side hears that you said yes |
 | LR27 | **You are the only one both sides can hear.** A truce made over your radio desk |
 
-### G. Traffic on the ground (9 Dec 2026, design only)
+### G. Traffic on the ground (9 Dec 2026; LR32 to LR35 built in Radio 0.350.0)
 
 Asked by the owner after seeing World Map in Motion (another author's mod) draw NPC caravans walking between towns, and taking it
 for ours: "we've been striving to implement this". The owner is turning that mod off, expecting it to clash. Nothing here is
@@ -357,6 +357,32 @@ Given by question cards on 9 Dec 2026, with every option as it was offered. **Bo
 | When can you see one on the world map? | **Found out** (the agent's lean) · Always shown · Near yours only | **Found out** → LR34 |
 | Which way do they travel? | **Roads, measured first** (the agent's lean) · Straight lines · The game's pathfinder | **Roads, measured first, by default**, "but there's also a setting for enabling the game's pathfinder for player's to choose if they wish." → LR35 |
 | Which part comes first? | **Traders you can see** (the agent's lean) · Meeting them first · Habits and absences first | **Traders you can see** → slice 11 |
+
+#### Slice 11, first part, as built (Radio 0.350.0)
+
+The owner, 9 Dec 2026: "Let's build the what could come next" [O]. LR32 to LR35; row 2149 of the [test list](in-game-test-pass.md).
+
+**Where it is:** `Services/LivingGround/GameComponent_PhobosGroundTraffic.cs` in the Radio (who travels, who finds them out, the panel's
+words); in the Framework, game-free of the radio, `WorldMap/RoadTravellers.cs` (the world object, `WorldObject_PhobosRoadTraveller`, and the
+ways, `RoadRoutes`, on the shared `TileRouteRule`).
+
+| The design said | What was built, and why [A] |
+| --- | --- |
+| LR32: each with a reason | Two for now: goods to a town of its own faction, or trade with a friend (any faction not hostile to it). The word-of-mouth "trader on the move" letter is not joined to it yet |
+| LR32: real world objects, capped, near your colonies | One world object each. Towns within **30 tiles [A]** of a home send them, to towns within **25 tiles [A]**; at most one new trip an hour. **Few (3) by default [A]**, the radio's first rule, until measured on the owner's colony |
+| LR32: can be ambushed or attacked | **Not yet**: that is meeting them (LR37). They are plain world objects, not the game's caravans, so nothing of the game's caravan meetings applies to them yet |
+| LR33: drawn, with a panel | The game's own caravan pictures in the faction's colour, drawn between tiles as they move; the inspect pane is the panel |
+| LR34: found out | Heard by the colony's stations (the town's own radio mix carried on the road, by the ordinary link sum, within the sky's 40 tiles); seen by a home's radar within **3 tiles [A]** (RMV4's sum gives about its own tile on flat land; 3 stands for a mast on high ground); seen by a home or a caravan within **1 tile [A]**. Looked for every 2 game hours. Once found, it stays shown |
+| LR35: roads, worked out once and kept | A search that costs 1 a road tile and **5 [A]** off the road, so a way keeps to the roads where they go near and leaves them where it must. Kept for the session by pair of places, never saved. The pathfinder setting takes the game's world path |
+| Speed | A walking caravan's pace as the radio's traders keep it, the same on and off the road **[simplification]** |
+
+- **Cost, as built:** nothing per tick in the Radio; once a game hour a glance at the parties and at most one new trip (one route search the
+  first time a pair is asked); every 2 hours each party not yet found costs a few distances and one link sum for each home's station. Each
+  party is a world object that steps every 250 ticks. **Not yet measured with `scripts/perf.py`** on the owner's colony: the owner's go is
+  needed for a recording.
+- **Removing the mods from a save [C]:** the parties are D'thorga Framework's world objects. Without the Radio Framework they keep walking
+  and leave at the end of their way, and no new ones start. Without D'thorga Framework the game cannot load their class and drops them with
+  an error in the log on load; nothing else of the save depends on them.
 
 ## Rules it must keep
 
@@ -404,7 +430,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | 8. **The world listens** | Station: BR34 to BR37; LR20 to LR23 | Fan clubs and visitors, goodwill, trade by air, taller masts, music across front lines |
 | 9. **Machines on the air** | Station: BR41, BR42, BR49 | A subpersona, then a persona with a will |
 | 10. **The wide world** | Station: shortwave and satellites, BR38, BR39 | The planet, and those who listen for other reasons |
-| 11. **Traffic on the ground** (designed 9 Dec 2026) | LR32 to LR35 first; LR36 to LR38 after | Trader caravans as real world objects on the roads, found out by radio and radar, with a panel; then habits, meetings and ties |
+| 11. **Traffic on the ground** (designed 9 Dec 2026; LR32 to LR35 built, 0.350.0) | LR32 to LR35 first; LR36 to LR38 after | Trader caravans as real world objects on the roads, found out by radio and radar, with a panel; then habits, meetings and ties |
 | On their own word | LR24 to LR27, BR43 to BR48 | The speculative ones |
 
 **Slices 1, 2 and 4 need no bought picture.** Slice 3 needs a rec-room set, and may begin without it.

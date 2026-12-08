@@ -306,6 +306,15 @@
     <townGoodsTruckPerTile>4</townGoodsTruckPerTile>
     <townGoodsTruckTimeShare>0.5</townGoodsTruckTimeShare>
     <townGoodsTruckStayHours>12</townGoodsTruckStayHours>
+    <!-- Traffic on the ground (Radio 0.350.0, living region LR32 to LR34) [authored, for the owner to revise]: the radar's reach for a party on
+         foot or by cart stands for a mast on high ground; RMV4's own sum gives about its own tile on flat land. -->
+    <groundTrafficFew>3</groundTrafficFew>
+    <groundTrafficSome>6</groundTrafficSome>
+    <groundTrafficMany>12</groundTrafficMany>
+    <groundTrafficRegionTiles>30</groundTrafficRegionTiles>
+    <groundTrafficTripTiles>25</groundTrafficTripTiles>
+    <groundTrafficSeenTiles>1</groundTrafficSeenTiles>
+    <groundTrafficRadarTiles>3</groundTrafficRadarTiles>
     <!-- MD17 #3, rescue on the road (Radio 0.349.0) [authored, from the design of 8 Dec 2026, for the owner to revise]. -->
     <townGoodsRescueHours>6</townGoodsRescueHours>
     <townGoodsLateDays>3</townGoodsLateDays>

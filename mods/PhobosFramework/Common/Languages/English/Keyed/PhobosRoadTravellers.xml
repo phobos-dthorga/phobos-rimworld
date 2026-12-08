@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Traders on the ground (Framework 0.556.0, living region LR32 and LR33). -->
+  <PhobosRoad_TravellerLabel>{FACTION} traders</PhobosRoad_TravellerLabel>
+  <PhobosRoad_TravellerPanel>From {FROM} to {TO}: {DONE} of the way, about {LEFT} to go.</PhobosRoad_TravellerPanel>
+</LanguageData>

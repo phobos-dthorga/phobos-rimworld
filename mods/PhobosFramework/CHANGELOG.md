@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.556.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Travellers on the ground** (for the Radio Framework's traders on the ground). A world object that walks a way from one town to another,
+  drawn between tiles as it goes, hidden until its sender says the player knows of it, with its panel in the inspect pane.
+- **Ways that keep to the roads.** A way between two places follows the roads wherever they go, leaving them only where it must, or the
+  game's own pathfinder by choice. Each pair is worked out once and kept for the session.
+
+### For modders
+
+- RoadTravellers.Send puts a traveller on the map; RoadTravellers.ShowAll and WorldObject_PhobosRoadTraveller.Panel let the sender decide
+  what is shown. RoadRoutes.Between gives a way, by road or by pathfinder.
+
 ## [0.555.0] - 2026-12-09 - Draft
 
 ### Added

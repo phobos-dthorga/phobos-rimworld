@@ -1,0 +1,209 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.WorldMap;
+
+/// <summary>
+/// Ways between towns for travellers on the ground (Framework 0.556.0; docs/development/living-region.md, LR35, the owner's card of 9 Dec 2026:
+/// "roads, measured first, by default", and the game's own pathfinder as a setting). By road, a way keeps to the roads wherever they go and
+/// leaves them only where it must; worked out once for each pair of places and kept for the session (never saved: it can be worked out again).
+/// <para>Cost: one search when a pair is first asked for, of at most 20,000 tiles looked at; nothing after.</para>
+/// </summary>
+public static class RoadRoutes
+{
+    /// <summary>What a tile off the road costs against one on it (authored): high enough that a way keeps to the roads where they go anywhere near.</summary>
+    public const double OffRoadCost = 5.0;
+
+    static readonly Dictionary<(int, int, bool), List<PlanetTile>?> kept = new();
+    static World? keptFor;
+
+    /// <summary>Whether a traveller on foot or by cart can cross this tile at all.</summary>
+    public static bool CanCross(PlanetTile tile) => WorldPlaces.OnSurface(tile) && Find.WorldGrid[tile] is { WaterCovered: false } ground && ground.hilliness != Hilliness.Impassable;
+
+    /// <summary>Whether a road runs through this tile.</summary>
+    public static bool OnRoad(PlanetTile tile) => Find.WorldGrid[tile] is SurfaceTile { Roads: { Count: > 0 } };
+
+    /// <summary>The way from one place to another, first tile to last, or null where there is none: by road, or by the game's own pathfinder.</summary>
+    public static List<PlanetTile>? Between(PlanetTile from, PlanetTile to, bool pathfinder)
+    {
+        if (!WorldPlaces.SameLayer(from, to) || from == to) return null;
+        if (keptFor != Find.World)
+        {
+            kept.Clear();
+            keptFor = Find.World;
+        }
+        var key = (from.tileId, to.tileId, pathfinder);
+        if (kept.TryGetValue(key, out List<PlanetTile>? way)) return way;
+        return kept[key] = pathfinder ? ByPathfinder(from, to) : ByRoad(from, to);
+    }
+
+    static List<PlanetTile>? ByPathfinder(PlanetTile from, PlanetTile to)
+    {
+        if (!Find.WorldReachability.CanReach(from, to)) return null;
+        using WorldPath path = from.Layer.Pather.FindPath(from, to, null);
+        if (!path.Found) return null;
+        var nodes = new List<PlanetTile>(path.NodesReversed);
+        nodes.Reverse();
+        return nodes;
+    }
+
+    static List<PlanetTile>? ByRoad(PlanetTile from, PlanetTile to)
+    {
+        PlanetLayer layer = from.Layer;
+        WorldGrid grid = Find.WorldGrid;
+        var beside = new List<PlanetTile>();
+        IEnumerable<int> Beside(int id)
+        {
+            layer.GetTileNeighbors(new PlanetTile(id, layer), beside);
+            return beside.Select(static tile => tile.tileId).ToArray();
+        }
+        double Enter(int id)
+        {
+            var tile = new PlanetTile(id, layer);
+            if (id == to.tileId) return 1.0;
+            return !CanCross(tile) ? double.PositiveInfinity : OnRoad(tile) ? 1.0 : OffRoadCost;
+        }
+        // Every step costs at least 1, so the straight distance never overestimates.
+        List<int>? way = TileRouteRule.Find(from.tileId, to.tileId, Beside, Enter, id => 0.9 * grid.ApproxDistanceInTiles(new PlanetTile(id, layer), to));
+        return way?.Select(id => new PlanetTile(id, layer)).ToList();
+    }
+}
+
+/// <summary>
+/// Travellers on the ground (Framework 0.556.0; LR32 to LR34): what a mod that sends them says of them. Whoever sends travellers decides who has
+/// found them out; the core only asks.
+/// </summary>
+public static class RoadTravellers
+{
+    /// <summary>Whether every traveller is shown, found out or not (a sender's setting). Null shows only those found out.</summary>
+    public static Func<bool>? ShowAll { get; set; }
+
+    /// <summary>Told when a traveller reaches the end of its way, before it leaves the map.</summary>
+    public static Action<WorldObject_PhobosRoadTraveller>? Arrived { get; set; }
+
+    /// <summary>Puts a traveller on the world map at the start of its way, or null where the way is too short or the Def is missing.</summary>
+    public static WorldObject_PhobosRoadTraveller? Send(WorldObjectDef def, Faction faction, Settlement from, Settlement to, List<PlanetTile> way, float tilesPerDay, string reason)
+    {
+        if (way.Count < 2 || WorldObjectMaker.MakeWorldObject(def) is not WorldObject_PhobosRoadTraveller traveller) return null;
+        traveller.SetFaction(faction);
+        traveller.Tile = way[0];
+        traveller.Set(from, to, way, tilesPerDay, reason);
+        Find.WorldObjects.Add(traveller);
+        return traveller;
+    }
+}
+
+/// <summary>
+/// One party on the ground, from one town to another along a way (LR32, the owner's card: a real world object). It moves by itself and is drawn
+/// between tiles as it goes, but only once found out (LR34); its inspect text is its panel (LR33): who, from where to where, why, how far along.
+/// <para>Cost: a few sums every 250 ticks; drawn only while shown and on screen, as every world object is.</para>
+/// </summary>
+public class WorldObject_PhobosRoadTraveller : WorldObject
+{
+    const int StepTicks = 250;
+
+    public Settlement? from, to;
+    public string fromName = "", toName = "";
+    /// <summary>Why it travels: a sender's own key, which the sender words.</summary>
+    public string reason = "";
+    /// <summary>Who found it out, by the sender's own key; empty while nobody has.</summary>
+    public string foundBy = "";
+    List<int> way = new();
+    int step;
+    float along;
+    float tilesPerDay;
+    int nextStep;
+
+    /// <summary>The sender's words for its reason and its finding, for the panel.</summary>
+    public static Func<WorldObject_PhobosRoadTraveller, string>? Panel { get; set; }
+
+    internal void Set(Settlement from, Settlement to, List<PlanetTile> route, float tilesPerDay, string reason)
+    {
+        (this.from, this.to, fromName, toName, this.tilesPerDay, this.reason) = (from, to, from.LabelCap, to.LabelCap, tilesPerDay, reason);
+        way = route.Select(static tile => tile.tileId).ToList();
+        step = 0;
+        along = 0f;
+    }
+
+    /// <summary>Whether it is drawn and can be picked: found out, or every one is shown.</summary>
+    public bool Shown => foundBy.Length > 0 || RoadTravellers.ShowAll?.Invoke() == true;
+
+    public bool Found => foundBy.Length > 0;
+
+    /// <summary>The share of the way behind it.</summary>
+    public float ShareDone => way.Count < 2 ? 1f : Mathf.Clamp01((step + along) / (way.Count - 1));
+
+    /// <summary>Ticks until it gets there.</summary>
+    public int TicksLeft => tilesPerDay <= 0f ? 0 : Mathf.CeilToInt((way.Count - 1 - step - along) / tilesPerDay * GenDate.TicksPerDay);
+
+    PlanetTile TileOf(int index) => new(way[Mathf.Clamp(index, 0, way.Count - 1)], Tile.Layer);
+
+    protected override void TickInterval(int delta)
+    {
+        base.TickInterval(delta);
+        if (Find.TickManager.TicksGame is var now && now < nextStep) return;
+        nextStep = now + StepTicks;
+        along += tilesPerDay * StepTicks / GenDate.TicksPerDay;
+        while (along >= 1f && step < way.Count - 1)
+        {
+            along -= 1f;
+            step++;
+            Tile = TileOf(step);
+        }
+        if (step < way.Count - 1) return;
+        RoadTravellers.Arrived?.Invoke(this);
+        if (!Destroyed) Destroy();
+    }
+
+    public override Vector3 DrawPos
+    {
+        get
+        {
+            if (way.Count < 2 || step >= way.Count - 1) return base.DrawPos;
+            Vector3 a = Find.WorldGrid.GetTileCenter(TileOf(step)), b = Find.WorldGrid.GetTileCenter(TileOf(step + 1));
+            return Vector3.Lerp(a, b, along);
+        }
+    }
+
+    public override Material Material => MaterialPool.MatFrom(def.texture, ShaderDatabase.WorldOverlayTransparentLit, Faction?.Color ?? Color.white, WorldMaterials.DynamicObjectRenderQueue);
+
+    public override bool SelectableNow => Shown && base.SelectableNow;
+
+    public override Texture2D ExpandingIcon => Shown ? base.ExpandingIcon : BaseContent.ClearTex;
+
+    public override void Draw()
+    {
+        if (Shown) base.Draw();
+    }
+
+    public override string Label => Faction == null ? base.Label : "PhobosRoad_TravellerLabel".Translate(Faction.Name.Named("FACTION")).Resolve();
+
+    public override string GetInspectString()
+    {
+        string text = "PhobosRoad_TravellerPanel".Translate(fromName.Named("FROM"), toName.Named("TO"), ShareDone.ToStringPercent().Named("DONE"),
+            TicksLeft.ToStringTicksToPeriod().Named("LEFT")).Resolve();
+        return Panel?.Invoke(this) is { Length: > 0 } more ? text + "\n" + more : text;
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_References.Look(ref from, "PhobosRoad_From");
+        Scribe_References.Look(ref to, "PhobosRoad_To");
+        Scribe_Values.Look(ref fromName, "PhobosRoad_FromName", "");
+        Scribe_Values.Look(ref toName, "PhobosRoad_ToName", "");
+        Scribe_Values.Look(ref reason, "PhobosRoad_Reason", "");
+        Scribe_Values.Look(ref foundBy, "PhobosRoad_FoundBy", "");
+        Scribe_Collections.Look(ref way, "PhobosRoad_Way", LookMode.Value);
+        Scribe_Values.Look(ref step, "PhobosRoad_Step");
+        Scribe_Values.Look(ref along, "PhobosRoad_Along");
+        Scribe_Values.Look(ref tilesPerDay, "PhobosRoad_TilesPerDay");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) way ??= new List<int>();
+    }
+}

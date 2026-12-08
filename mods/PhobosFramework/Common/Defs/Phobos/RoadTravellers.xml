@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Traders on the ground between towns (Framework 0.556.0; living region LR32). The game's own caravan pictures, in the faction's colour. RoadTravellers.Send puts one on the world map. -->
+  <WorldObjectDef>
+    <defName>PhobosRoad_Traveller</defName>
+    <label>traders</label>
+    <description>A trading party on its way from one town to another.</description>
+    <worldObjectClass>Phobos.Framework.WorldMap.WorldObject_PhobosRoadTraveller</worldObjectClass>
+    <texture>World/WorldObjects/Caravan</texture>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/Caravan</expandingIconTexture>
+    <expandingIconPriority>90</expandingIconPriority>
+    <expandMore>true</expandMore>
+  </WorldObjectDef>
+</Defs>

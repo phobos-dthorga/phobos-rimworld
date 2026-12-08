@@ -300,6 +300,13 @@ public class RadioSettings : ModSettings
     public bool followTownOwners = true;
     /// <summary>How much of other factions' flies over the region, for a radar to see and an air band radio to hear (Radio 0.213.0; docs/development/living-region.md, LR6). No risk: it lands nowhere and attacks nobody.</summary>
     public Physics.SkyTraffic skyTraffic = Physics.SkyTraffic.Some;
+    /// <summary>How many trading parties travel between the towns near the colony, as real world objects (Radio 0.350.0; docs/development/living-region.md,
+    /// LR32). No risk: they attack nobody. Few, the agent's default for the radio's first rule (performance), until measured.</summary>
+    public Physics.GroundTrafficAmount groundTraffic = Physics.GroundTrafficAmount.Few;
+    /// <summary>Whether every trading party on the ground is shown, not only those the colony has heard, seen by radar or seen pass (LR34). Off.</summary>
+    public bool groundTrafficAllKnown;
+    /// <summary>Whether trading parties take the game's own world pathfinder instead of keeping to the roads (LR35, the owner's card). Off: roads.</summary>
+    public bool groundTrafficPathfinder;
     /// <summary>Whether factions at war with each other exchange missiles and air strikes now and then (LR11). Low risk (a town's radio is down for a while, and never the colony's loss): on, the record's choice.</summary>
     public bool skyCrossfire = true;
 
@@ -463,6 +470,9 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref townChanges, "townChanges", Physics.TownChanging.Sometimes);
         Scribe_Values.Look(ref followTownOwners, "followTownOwners", true);
         Scribe_Values.Look(ref skyTraffic, "skyTraffic", Physics.SkyTraffic.Some);
+        Scribe_Values.Look(ref groundTraffic, "groundTraffic", Physics.GroundTrafficAmount.Few);
+        Scribe_Values.Look(ref groundTrafficAllKnown, "groundTrafficAllKnown");
+        Scribe_Values.Look(ref groundTrafficPathfinder, "groundTrafficPathfinder");
         Scribe_Values.Look(ref skyCrossfire, "skyCrossfire", true);
         Scribe_Values.Look(ref strangeSignals, "strangeSignals", false);
         Scribe_Values.Look(ref rollCall, "rollCall", true);
@@ -547,6 +557,9 @@ public class RadioMod : SettingsBookMod
             () => Settings.skyTraffic, x => Settings.skyTraffic = x, defaults.skyTraffic,
             (Physics.SkyTraffic[])System.Enum.GetValues(typeof(Physics.SkyTraffic)), x => ("PhobosRadio_SkyTraffic" + x).Translate());
         Tick("radio.skyCrossfire", "PhobosRadio_SettingSkyCrossfire", () => Settings.skyCrossfire, x => Settings.skyCrossfire = x, defaults.skyCrossfire);
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.groundTraffic", this, () => "PhobosRadio_SettingGroundTraffic".Translate(), () => "PhobosRadio_SettingGroundTrafficDesc".Translate(),
+            () => Settings.groundTraffic, x => Settings.groundTraffic = x, defaults.groundTraffic,
+            (Physics.GroundTrafficAmount[])System.Enum.GetValues(typeof(Physics.GroundTrafficAmount)), x => ("PhobosRadio_GroundTraffic" + x).Translate());
         Tick("radio.terminalNoise", "PhobosRadio_SettingTerminalNoise", () => Settings.terminalNoise, x => Settings.terminalNoise = x, defaults.terminalNoise);
         Tick("radio.strongSignalsSpoilTelevision", "PhobosRadio_SettingStrongSignalsSpoilTelevision", () => Settings.strongSignalsSpoilTelevision,
             x => Settings.strongSignalsSpoilTelevision = x, defaults.strongSignalsSpoilTelevision);
@@ -864,6 +877,11 @@ public class RadioMod : SettingsBookMod
         list.Radio("PhobosRadio_SettingSkyTraffic".Translate(), ref s.skyTraffic, Defaults.skyTraffic, (Physics.SkyTraffic[])System.Enum.GetValues(typeof(Physics.SkyTraffic)),
             x => ("PhobosRadio_SkyTraffic" + x).Translate(), x => ("PhobosRadio_SkyTraffic" + x + "Desc").Translate(), "PhobosRadio_SettingSkyTrafficDesc".Translate());
         list.Check("PhobosRadio_SettingSkyCrossfire".Translate(), ref s.skyCrossfire, Defaults.skyCrossfire, "PhobosRadio_SettingSkyCrossfireDesc".Translate());
+        // Radio 0.350.0: traffic on the ground (living region slice 11).
+        list.Radio("PhobosRadio_SettingGroundTraffic".Translate(), ref s.groundTraffic, Defaults.groundTraffic, (Physics.GroundTrafficAmount[])System.Enum.GetValues(typeof(Physics.GroundTrafficAmount)),
+            x => ("PhobosRadio_GroundTraffic" + x).Translate(), x => ("PhobosRadio_GroundTraffic" + x + "Desc").Translate(), "PhobosRadio_SettingGroundTrafficDesc".Translate());
+        list.Check("PhobosRadio_SettingGroundTrafficAllKnown".Translate(), ref s.groundTrafficAllKnown, Defaults.groundTrafficAllKnown, "PhobosRadio_SettingGroundTrafficAllKnownDesc".Translate());
+        list.Check("PhobosRadio_SettingGroundTrafficPathfinder".Translate(), ref s.groundTrafficPathfinder, Defaults.groundTrafficPathfinder, "PhobosRadio_SettingGroundTrafficPathfinderDesc".Translate());
         // Radio 0.85.0: missile batteries (slice 4). Firing at raids on their way in is on; firing before a contact is identified is off.
         list.Section("PhobosRadio_SectionAirDefence".Translate());
         list.Check("PhobosRadio_SettingAirDefenceEngagesInbound".Translate(), ref s.airDefenceEngagesInbound, Defaults.airDefenceEngagesInbound,

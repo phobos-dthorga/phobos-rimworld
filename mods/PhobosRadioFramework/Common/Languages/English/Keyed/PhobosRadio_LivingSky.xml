@@ -88,4 +88,27 @@ Bring or send {COUNT} medicine of any kind to {TOWN} within {DAYS} days, as a gi
   <PhobosRadio_SkyTrafficManyDesc>About ten regular flights, and four others a day.</PhobosRadio_SkyTrafficManyDesc>
   <PhobosRadio_SettingSkyCrossfire>Enemies of each other exchange missiles</PhobosRadio_SettingSkyCrossfire>
   <PhobosRadio_SettingSkyCrossfireDesc>About every eight days, two factions at war with each other send a few missiles or an air strike at one another's towns. Never at you. Your radar follows them, and afterwards you hear what each side says of it. A town that is hit may lose a radio for some days and some of its savings, and may ask you for medicine. It is never wiped out and never changes hands. With "How often towns' radios change by themselves" at Never, a town that is hit loses neither a radio nor savings.</PhobosRadio_SettingSkyCrossfireDesc>
+  <!-- Traffic on the ground (Radio 0.350.0, living region slice 11). -->
+  <PhobosRadio_SettingGroundTraffic>Traders on the ground</PhobosRadio_SettingGroundTraffic>
+  <PhobosRadio_SettingGroundTrafficDesc>Trading parties travel between the towns near your colony, along the roads, and show on the world map once you know of them: heard by your radio, seen by a radar, or seen passing by your people. Click one to see who it is, where it is going, and how far along it is. They attack nobody.</PhobosRadio_SettingGroundTrafficDesc>
+  <PhobosRadio_GroundTrafficNone>None</PhobosRadio_GroundTrafficNone>
+  <PhobosRadio_GroundTrafficNoneDesc>No trading parties of ours on the roads.</PhobosRadio_GroundTrafficNoneDesc>
+  <PhobosRadio_GroundTrafficFew>Few</PhobosRadio_GroundTrafficFew>
+  <PhobosRadio_GroundTrafficFewDesc>Up to three on the road at once.</PhobosRadio_GroundTrafficFewDesc>
+  <PhobosRadio_GroundTrafficSome>Some</PhobosRadio_GroundTrafficSome>
+  <PhobosRadio_GroundTrafficSomeDesc>Up to six on the road at once.</PhobosRadio_GroundTrafficSomeDesc>
+  <PhobosRadio_GroundTrafficMany>Many</PhobosRadio_GroundTrafficMany>
+  <PhobosRadio_GroundTrafficManyDesc>Up to twelve on the road at once.</PhobosRadio_GroundTrafficManyDesc>
+  <PhobosRadio_SettingGroundTrafficAllKnown>Show every trader on the ground</PhobosRadio_SettingGroundTrafficAllKnown>
+  <PhobosRadio_SettingGroundTrafficAllKnownDesc>Show every trading party on the world map, not only those your radio has heard, a radar has seen or your people have seen pass.</PhobosRadio_SettingGroundTrafficAllKnownDesc>
+  <PhobosRadio_SettingGroundTrafficPathfinder>Traders take the game's own way</PhobosRadio_SettingGroundTrafficPathfinder>
+  <PhobosRadio_SettingGroundTrafficPathfinderDesc>Trading parties take the way the game's own pathfinder finds, minding hills, rivers and ground, instead of keeping to the roads. Each new trip costs a little more to work out.</PhobosRadio_SettingGroundTrafficPathfinderDesc>
+  <PhobosRadioGround_Heard>{LISTENER} heard {FACTION} traders on the radio, on the road from {FROM} to {TO}.</PhobosRadioGround_Heard>
+  <PhobosRadioGround_Seen>{FACTION} traders were seen on the road from {FROM} to {TO}.</PhobosRadioGround_Seen>
+  <PhobosRadioGround_ReasonOwn>Taking goods to {TO}, a town of their own.</PhobosRadioGround_ReasonOwn>
+  <PhobosRadioGround_ReasonFriend>Going to trade with {FRIEND}, who are friends of theirs.</PhobosRadioGround_ReasonFriend>
+  <PhobosRadioGround_KnownRadio>Your radio heard them.</PhobosRadioGround_KnownRadio>
+  <PhobosRadioGround_KnownRadar>Your radar saw them.</PhobosRadioGround_KnownRadar>
+  <PhobosRadioGround_KnownSeen>Your people saw them pass.</PhobosRadioGround_KnownSeen>
+  <PhobosRadioGround_KnownAll>Shown because every trader on the ground is shown.</PhobosRadioGround_KnownAll>
 </LanguageData>
