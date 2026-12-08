@@ -271,7 +271,7 @@ Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
 ## MD17: ordering goods from towns (chosen 8 Dec 2026)
 
 
-**Status:** chosen by the owner, to follow MD3; designed in outline here, not built. **MD18** (banking) grew from its payment question
+**Status:** chosen by the owner, to follow MD3; first slice designed with the owner's cards (below), not built. **MD18** (banking) grew from its payment question
 and is an idea only.
 
 **The owner's idea** (8 Dec 2026): "a way, similar to 1b, where you can request goods of pretty much any available type within your game in
@@ -286,6 +286,43 @@ feel that's taking the easy way out."
 | How an order is paid | Their choice by trust; always on delivery; always paid ahead | **Their choice by trust**, and: "this offers an excellent opportunity for us to open up some banking/EFT functionality. We could perhaps even study the code of, 'Vanilla Trading Expanded', for ideas" (MD18) |
 | Goods lost on the way | Story, not refund; always refunded; always your loss | **Story, not refund**, and: "what's that mod which allows you to, 'Post a wanted notice', at the Comms Console? That might have some ideas/inspiration for us to learn from as well in terms of the trader being ambushed and such" |
 | Where it fits | After MD3; before MD3; record only | **After MD3** |
+
+### The owner's second cards (8 Dec 2026)
+
+| Question | Options offered | The owner's pick |
+| --- | --- | --- |
+| Which ways the first slice builds | Caravan + you collect; caravan, collect and truck; caravan only | **Caravan, collect and truck**. The other ways stay planned, in later slices |
+| What delivery costs | By way and distance; a flat share of the goods; no charge, slower | **By way and distance**, shown before ordering |
+| How long a town holds goods you collect | 15 days, by trust; 10 days; until collected | **15 days, by trust**: up to 30 for a town that trusts the colony by letter (MA14); missed, the goods go back on sale and a little goodwill is lost |
+| Which mod had the wanted notice | RimMarket; another; not sure | **RimMarket** ([study](vte-banking-study.md#wanted-notices)): inspiration for convoys and ambushes, keeping "lost goods are a story, not a refund" |
+
+### First slice, designed (agent's design from the cards, 8 Dec 2026, for the owner to revise)
+
+**The one idea that holds it together: the goods travel as stock priced for the colony.** The ordered goods leave the town's shop and go
+into the courier's stock (their caravan's trader, their truck's driver) or stay held at the town for collection, **at the price agreed when
+ordering**. The colony pays the way it always does: **in the game's own trade window**, buying exactly what it ordered at that price. 1b's
+price patch already sets one caravan's prices for named goods (`WantedVisit`); MD17 adds the buying direction, so no new payment path, and
+the window's figure is what is paid. Payment ahead and credit (by MA14 trust) come later, with MD18 still only an idea.
+
+| Piece | Built on | Notes |
+| --- | --- | --- |
+| **Ordering** | A new answer on the radio call to a faction (`CallFaction`), and the town's mail page: "Order goods from {TOWN}" | Opens a window of the town's **real stock** as the trade net reads it (`RadioTradeNet`, the game's own stock): goods, count held, unit price, a number box per row (the game's trade widgets), the way, the delivery charge, the total. Each way greyed with its reason where the town lacks it |
+| **Price** | The game's rules without the window (`BulkOrders` pattern), plus the charge | **Charge by way and distance [A]**: caravan 2 silver a tile, truck 4 a tile, collect free, each with a 20-silver least. Shown before ordering |
+| **Goods set aside** | The settlement's own trade stock | Taken out of their shop into the order (a `ThingOwner` on our order record), so they cannot be sold twice; **put back on sale** if the order ends unpaid |
+| **Their caravan** | `RadioTraderOrder` (free) with the order's goods | Calls ahead (1a), can be ambushed (the radio-trader ambush). The goods are added to the caravan's stock on arrival, priced at the order's price for the colony |
+| **Their truck** | `TownVehicles` (VR11), FD10's visitor | Only a town that owns a road vehicle. Faster (half the caravan's time [A]), dearer charge. Drives in, parks, the driver trades the goods in the window, then leaves. **Needs the unloading visitor**: the slice's biggest new piece |
+| **You collect** | An MA13 promise (new kind, "goods held for you") | Held **15 days, 30 for a town that trusts us (MA14)**. Your caravan at the town buys them in the settlement's own trade window at the order's price. Missed: back on sale, **-2 goodwill [A]** |
+| **Lost on the way** | The ambush that already exists | A story, never an automatic refund: the order is marked lost, the town writes what happened, and recovering or resending stays a later slice (FD20/FD21 sites, RimMarket's rescue as study) |
+
+- **Four questions:** lets the player buy what a town sells without going there, choosing speed against charge; stops nothing that exists;
+  changes trade into planning which way and when; noticed by the town (stock gone from its shop), its couriers, raiders on the road (the
+  ambush), and the colony's trust with that town (holding times).
+- **Risk: low** (the player pays only for what arrives, in the window; a missed collection costs 2 goodwill): its own setting, "Order goods
+  from towns", **on**.
+- **Cost:** nothing per tick. The order window reads one settlement's stock when opened; placing an order moves things once; arrivals reuse
+  the trader orders' 250-tick look; held goods are checked by the ledger's hourly look. **Saved:** one order record per order (town, home,
+  way, goods held, price per good, charge, due, state) in a game component, removed when bought, collected, lost or put back.
+- **What a next game would need:** nothing generic yet; the price-in-the-window idea is RimWorld's own trade window.
 
 ### What it does (agent's outline, for the owner to revise)
 
@@ -326,7 +363,8 @@ feel that's taking the easy way out."
   **subscribed, off**. **No public source was found** (`source-repos.py`, 8 Dec 2026), so studying it means decompiling its installed 1.6
   assembly into `.local/decompiled/`, never committed, summarised in our own words. Player comments report a contract paid far below its
   promise after the bank's fee, and an infinite-money exploit fixed with a wait between loans: **lessons for MD18**.
-- **The "wanted notice" mod is not confirmed.** The owner remembers posting a wanted notice at the comms console. Candidates from a search on
+- **The "wanted notice" mod is RimMarket** (the owner, 8 Dec 2026, by card). The note below was written before it was confirmed.
+- **The "wanted notice" mod was not confirmed then.** The owner remembers posting a wanted notice at the comms console. Candidates from a search on
   8 Dec 2026: **A Petition for Provisions (Continued)** ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2444190820);
   by its description, items asked of non-hostile factions at the console, priced up by distance, and trouble if you cannot pay when the
   caravan comes; declares 1.7; not installed), or **Vanilla Trading Expanded's own contracts**. **Ask the owner which it was** before
