@@ -272,8 +272,7 @@ Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
 
 
 **Status:** chosen by the owner, to follow MD3; first slice designed with the owner's cards (below). **Built 8 Dec 2026 (Radio 0.341.0), all but the
-truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **MD18** (banking) grew from its payment question and is an idea
-only, now with the owner's direction: [our own bank](#md18-bank-accounts-and-transfers-idea-8-dec-2026).
+truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-designed-not-built), chosen and designed.
 
 **The owner's idea** (8 Dec 2026): "a way, similar to 1b, where you can request goods of pretty much any available type within your game in
 Rimworld from others, provided that they are selling said goods. I'm just unsure of how to handle delivery; pods are the easiest, but I
@@ -395,23 +394,85 @@ trade window's patches) and `src/PhobosRadio/UI/Dialog_PhobosTownGoods.cs` (the 
   caravan comes; declares 1.7; not installed), or **Vanilla Trading Expanded's own contracts**. **Ask the owner which it was** before
   studying it.
 
-## MD18: bank accounts and transfers (idea, 8 Dec 2026)
+## MD18: the town credit union (chosen 8 Dec 2026, designed, not built)
 
-**Status:** an idea from the owner's answer on MD17's payment; not designed, not chosen to build.
+**Status:** chosen by the owner on 8 Dec 2026 ("I love your ideas"), designed from the cards below; not built. The anchor
+`#md18-bank-accounts-and-transfers-idea-8-dec-2026` is kept below for older links.
 
-The owner: "this offers an excellent opportunity for us to open up some banking/EFT functionality". The agent's first thoughts:
+<a id="md18-bank-accounts-and-transfers-idea-8-dec-2026"></a>
 
-- **An account at a town** that pays and is paid by letter: an order paid by transfer, not by a courier carrying silver. A transfer is a
-  letter (a request, a commitment, a receipt, in this record's steps), so it is late, lost or jammed as mail is, and **known facts only**
-  applies: the colony knows its balance as of the last statement.
-- **What it stops:** silver carried on every courier, robbed on every road. **What it adds:** a town that can fail, be conquered (RimPacts)
-  or cut off, taking deposits with it; credit and loans by trust (MA14).
-- **Never a money tap:** fees, no interest that beats the vanilla economy (the balance rule in `mods/AGENTS.md`), and the lessons above.
-- **Our own bank, not a third party's** (the owner, 8 Dec 2026: "I want to develop our own, not rely on a third-party solution unless it is
-  perhaps a tie-in of some kind"). MD18 is built as ours. Vanilla Trading Expanded, RimMarket and the like are study only
-  ([VTE study](vte-banking-study.md)), or an optional tie-in when one is active; never a dependency, and our accounts never wait on theirs.
-  How a tie-in would meet VTE's bank (one balance, not two) is a question for MD18's design.
-- Its design, four questions, risk and cost wait for the owner's word.
+The owner, first (on MD17's payment): "this offers an excellent opportunity for us to open up some banking/EFT functionality". Then: **our own,
+not a third party's** ("I want to develop our own, not rely on a third-party solution unless it is perhaps a tie-in of some kind"): Vanilla
+Trading Expanded, RimMarket and the like are study only ([VTE study](vte-banking-study.md)) or an optional tie-in when one is active; never a
+dependency, and our accounts never wait on theirs. And: **visually striking like the rest of our UIs, built from our kits** wherever they serve.
+
+### The owner's cards (8 Dec 2026)
+
+| Question | Options offered | The owner's pick |
+| --- | --- | --- |
+| Where an account lives | A town; a faction (as VTE); both (branches) | **A town**, "maybe like a credit union even?" |
+| A town falls (conquered or destroyed) | Part is lost; all lost; moves to the faction | **Part is lost**: the faction's other towns honour part of it, by trust |
+| How it looks, where it opens | Its own bottom-bar page; a window from town pages; a station tab | **Its own bottom-bar page**, built from the kit |
+| Loans in the first slice | Later slice; first slice; never | **Later slice** |
+
+### The idea: each town's credit union (agent's design, for the owner to revise)
+
+**A credit union belongs to its members** (Australia's customer-owned banks, Great Southern Bank, once Credit Union Australia, among them;
+the United States' credit unions): the colony **joins** a town's credit union rather than opening an account with a stranger. That gives the
+bank a story that fits our mail: membership is a tie between the colony and the town (MA14), and what the town thinks of its members matters.
+
+| Piece | Design [A: agent's figures and choices] |
+| --- | --- |
+| **Joining** | At a town that trusts the colony at least "known" by letter (MA14), with a joining share: a small deposit that is the colony's stake, returned on leaving [A: 50 silver]. Asked for by letter or in person |
+| **Deposits** | Silver carried to the town by a caravan of the colony's (deposited in its trade window's place, a button on the town), or sent with any courier that visits. Kept out of colony wealth, as stock in a town's shop is [the raid-points question, to check with the code] |
+| **Statements by mail** | The colony knows its balance **as of the last statement** (known facts only): a statement letter after every change, and monthly. A late or jammed letter leaves the page showing the old figure, dated |
+| **Transfers** | A transfer is a letter (request, commitment, receipt, as this record's steps go): pay a town for an MD17 order ahead, or move silver between two credit unions. Late, lost or jammed as mail is; a lost transfer is resent from the record, never lost silver |
+| **Paying MD17 ahead** | MD17's order window gains "Pay from your account": the price is settled by transfer, so the goods come **already paid** and the trade window shows them free to take. Ahead by trust: only a town at "familiar" or closer [A] |
+| **Fees, never a tap** | A small fee per transfer by distance [A], a yearly dividend for members **below the vanilla economy's returns** (the balance rule: no loop that makes value from nothing) [A: 2% a year, paid quarterly, from the town's own silver] |
+| **A town falls** | **Part is lost** (the owner's card): the faction's other towns honour a share by its trust [A: 50%, 75% if trusted], the rest gone; a town cut off by war only freezes it. Moderate risk: its own setting, **on**, the grade the owner's to confirm |
+| **Loans** | A later slice (the owner's card), by trust, with the saved wait between loans enforced in the service (VTE's exploit) |
+| **VTE as a tie-in** | When VTE is active, a later choice: our page shows its balance beside ours, never two banks quietly holding one colony's silver. Study only until designed |
+
+### The look: "Ledger", a page on the bottom bar (the owner's card; built from the UI kit)
+
+Every piece below is a part of D'thorga Framework's kit, so it looks like the rest of our pages and costs nothing new to keep:
+
+| Part of the page | Kit piece | What it shows |
+| --- | --- | --- |
+| The page | `KitMainTab` | A bottom-bar page as the game's Work and Schedule are, with the screen guard |
+| Header figures | `KitTiles` | Total held, by town; the dividend due; transfers on their way; each tile's colour from the town's standing |
+| Views | `KitViews` strip | Accounts, transfers, statements (loans when built) |
+| Each account | `KitRows` + `KitBands` | A row per credit union: its town, membership, balance as last heard and its date; banded columns of what came in and went out |
+| Balance over time | `KitTimeStrip` | A strip per account: deposits, transfers and the dividend as spans, the stretch since the last statement drawn faint (not known) |
+| Transfers on the globe | `KitGlobe` (arcs, hover cards) | An arc from home to town for each transfer on its way, jammed or lost ones in their colour; a click jumps to the town |
+| The town's page | `WITab_PhobosTownRadio` | A "Credit union" line and button beside "Order goods by radio" |
+| Icon | `KitIcons` | Its own icon on the bottom bar, generated through the paid-art rules when built |
+
+A picture of the page is drawn by the kit gallery's pictures run when built, for the owner's look before a test.
+
+### Four questions (agent's answers)
+
+- **Lets the player:** keep silver safe from raids and roads, pay towns at a distance, pay MD17 orders ahead, earn a little by belonging.
+- **Stops:** nothing that exists; silver at home works as always.
+- **Changes:** trade becomes planning where to keep silver; a town's fate becomes the colony's business; letters carry money.
+- **Noticed by:** the town (membership, its silver), the faction (honouring a fallen town's share), raiders (a town worth taking holds the
+  colony's silver), the mail (statements, jammed transfers), the storyteller only through what wealth it can see.
+
+### Risk and cost (agent's grades)
+
+- **Risk: moderate** (a fallen town takes part of the deposits, warned of by a slow slide of the town's fortunes and its letters): setting
+  **"Town credit unions"**, on; the owner to confirm the grade.
+- **Cost:** nothing per tick. Balances change on events (a deposit, a letter, a town's fall); the dividend once a quarter; the page draws only
+  while open, from saved figures. **Saved:** one small record per membership and per transfer on its way.
+- **What a next game would need:** a ledger of accounts, transfers and statements is game-free and belongs in phobos-modkit's or the
+  Framework's rules (`Rules/`, with tests); RimWorld's factions, towns, mail and trade window are this game's adapters.
+
+### First slice (agent's default, for the owner to revise)
+
+1. The ledger rule (game-free, tested): accounts, statements known as of a date, transfers by state, the dividend, a fall's share.
+2. Membership and deposits at a town, statements by mail, the "Ledger" page (tiles, rows, time strip).
+3. Transfers, globe arcs, and paying MD17 orders ahead.
+4. A town's fall. Loans and the VTE tie-in stay later slices.
 
 ## Attribution and limits
 

@@ -125,11 +125,14 @@ public sealed class CompPhobosCrewWater : ThingComp, IVehicleCarriedLoad, IVehic
         bool lay = parked && Fitted;
         if (lay && tower is not { Spawned: true }) Lay();
         else if (!lay && tower is { Spawned: true }) TakeUp();
+        // A save that holds the tower on top of our underlay's pipe is cleared at the next look (Framework 0.551.1).
+        if (tower is { Spawned: true } && DubsPipes.ClearUnderlayAt(tower.Position, tower.Map, tower)) DubsPipes.Redraw(tower.Map, CellRect.SingleCell(tower.Position));
     }
 
     void Lay()
     {
         if (Props.towerDef == null) return;
+        DubsPipes.ClearUnderlayAt(Vehicle.Position, Vehicle.Map);
         tower = GenSpawn.Spawn(ThingMaker.MakeThing(Props.towerDef), Vehicle.Position, Vehicle.Map, WipeMode.Vanish);
         tower.SetFaction(Vehicle.Faction);
         if (Tower is not { } water) return;

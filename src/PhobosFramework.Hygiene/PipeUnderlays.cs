@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DubsBadHygiene;
 using Phobos.Framework.Persistence;
 using RimWorld;
@@ -43,6 +44,28 @@ public static class DubsPipes
             if (things[i].TryGetComp<CompPipe>() is { mode: PipeType.Sewage }) return true;
         }
         return false;
+    }
+
+    /// <summary>
+    /// Takes up the hidden pipe one of our underlays laid on a cell, so a stand-in with Dubs' own pipe comp (a trailer's waste tank or water feed, a crew water
+    /// tank) can stand there (Framework 0.551.1; the night run of 8 Dec 2026 logged "More than 1 pipe comp in the same cell" under a parked shower trailer and a
+    /// drill rig: the vehicle's underlay had piped the cell while its stand-in was up, and the stand-in was laid on top). Called before laying a stand-in, and
+    /// with the stand-in itself as <paramref name="keep"/> at each look, which clears a save that already holds both. A pipe the player built is never touched.
+    /// Returns whether anything was taken up; the caller redraws.
+    /// </summary>
+    public static bool ClearUnderlayAt(IntVec3 cell, Map map, Thing? keep = null)
+    {
+        if (!cell.InBounds(map)) return false;
+        List<Thing> things = cell.GetThingList(map);
+        bool took = false;
+        for (int i = things.Count - 1; i >= 0; i--)
+        {
+            Thing thing = things[i];
+            if (thing == keep || !PipeUnderlay.LaidByUs(thing) || thing.TryGetComp<CompPipe>() is not { mode: PipeType.Sewage }) continue;
+            thing.Destroy(DestroyMode.Vanish);
+            took = true;
+        }
+        return took;
     }
 
     /// <summary>

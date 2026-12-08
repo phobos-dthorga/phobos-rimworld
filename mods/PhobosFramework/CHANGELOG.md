@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.551.1] - 2026-12-08 - Draft
+
+### Fixed
+
+- **No more "More than 1 pipe comp in the same cell" under parked trailers and crew water tanks** (Dubs Bad Hygiene). A shower trailer's
+  waste tank or water feed, or a crew water tank, could be laid on a cell where the vehicle's hidden plumbing already had a pipe, and the
+  error then came back at every load. The hidden pipe now makes way for the tank, and a save that already has both is cleared the next
+  time the vehicle's pipes are looked at. A pipe you built yourself is never removed.
+
 ## [0.551.0] - 2026-12-08 - Draft
 
 ### For modders

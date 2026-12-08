@@ -146,6 +146,14 @@ public sealed class CompPhobosTrailerPlumbing : VehicleComp, ISetUpPart
             if (parked && septic is not { Spawned: true }) LaySeptic(Vehicle.Map);
             else if (!parked && !setOut && septic is { Spawned: true }) TakeUpSeptic();
         }
+        // A save that holds a stand-in on top of our underlay's pipe is cleared at the next look (Framework 0.551.1).
+        ClearUnder(tower);
+        ClearUnder(septic);
+    }
+
+    static void ClearUnder(Thing? standIn)
+    {
+        if (standIn is { Spawned: true } && DubsPipes.ClearUnderlayAt(standIn.Position, standIn.Map, standIn)) DubsPipes.Redraw(standIn.Map, CellRect.SingleCell(standIn.Position));
     }
 
     public string? SetUpPartRefusal() => null;
@@ -178,6 +186,7 @@ public sealed class CompPhobosTrailerPlumbing : VehicleComp, ISetUpPart
     {
         if (tower is not { Spawned: true } && TowerDef != null)
         {
+            DubsPipes.ClearUnderlayAt(Cell(Props.towerCell), map);
             tower = GenSpawn.Spawn(ThingMaker.MakeThing(TowerDef), Cell(Props.towerCell), map, WipeMode.Vanish);
             tower.SetFaction(Vehicle.Faction);
             if (Props.ownWater && Tower is { } own)
@@ -194,6 +203,7 @@ public sealed class CompPhobosTrailerPlumbing : VehicleComp, ISetUpPart
     void LaySeptic(Map map)
     {
         if (septic is { Spawned: true } || Props.septicDef == null) return;
+        DubsPipes.ClearUnderlayAt(Cell(Props.septicCell), map);
         septic = GenSpawn.Spawn(ThingMaker.MakeThing(Props.septicDef), Cell(Props.septicCell), map, WipeMode.Vanish);
         septic.SetFaction(Vehicle.Faction);
         if (Septic is { } tank)
