@@ -230,6 +230,9 @@ public class VehicleSystemsSettings : ModSettings
     /// oxygen line, with fuel and speed following it (Framework 0.141.0; owner, 18 Nov 2026: build it). Off, every leg is flown as its author
     /// made it, with avionics A14's fixed figures for a jet whose oxygen is out. Live.</summary>
     public bool cruiseHeight = true;
+    /// <summary>Every aircraft flies between world tiles at its real cruise speed, its world fuel burn scaled so its range stays the
+    /// author's (Framework 0.559.0; the owner, 9 Dec 2026: on by default, every aircraft). Live: <see cref="WorldSpeeds.Apply"/>.</summary>
+    public bool realWorldSpeeds = true;
     /// <summary>Ammunition in a burning vehicle's cargo can cook off (Framework 0.113.0, cross-links G13; owner, 13 Nov 2026: on by default,
     /// and only ever where Combat Extended's ammunition system is on). Live.</summary>
     public bool ammoCookOff = true;
@@ -572,6 +575,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref fuelFilterStarves, "PhobosVehicleSystems_FuelFilterStarves", false);
         Scribe_Values.Look(ref intakeSeparators, "PhobosVehicleSystems_IntakeSeparators", true);
         Scribe_Values.Look(ref cruiseHeight, "PhobosVehicleSystems_CruiseHeight", true);
+        Scribe_Values.Look(ref realWorldSpeeds, "PhobosVehicleSystems_RealWorldSpeeds", true);
         Scribe_Values.Look(ref ammoCookOff, "PhobosVehicleSystems_AmmoCookOff", true);
         Scribe_Values.Look(ref fireWearOthers, "PhobosVehicleSystems_FireWearOthers", true);
         Scribe_Values.Look(ref fireWearUnderFireproof, "PhobosVehicleSystems_FireWearUnderFireproof", true);
@@ -931,6 +935,9 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Section("PhobosVehicleSettings_SectionFlight".Translate());
         list.Check("PhobosVehicleSystems_SettingAircraftFuel".Translate(), ref s.aircraftFuel, d.aircraftFuel, "PhobosVehicleSystems_SettingAircraftFuelDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingCruiseHeight".Translate(), ref s.cruiseHeight, d.cruiseHeight, "PhobosVehicleSystems_SettingCruiseHeightDesc".Translate());
+        bool realSpeeds = s.realWorldSpeeds;
+        list.Check("PhobosVehicleSystems_SettingRealWorldSpeeds".Translate(), ref s.realWorldSpeeds, d.realWorldSpeeds, "PhobosVehicleSystems_SettingRealWorldSpeedsDesc".Translate());
+        if (s.realWorldSpeeds != realSpeeds) WorldSpeeds.Apply();
         list.Check("PhobosVehicleSystems_SettingDamagedEnginesWeaker".Translate(), ref s.damagedEnginesWeaker, d.damagedEnginesWeaker,
             "PhobosVehicleSystems_SettingDamagedEnginesWeakerDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingLopsidedThrust".Translate(), ref s.lopsidedThrust, d.lopsidedThrust,

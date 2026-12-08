@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.559.0] - 2026-12-09 - Draft
+
+### Changed
+
+- **Aircraft fly at real speeds between places** (owner, 9 Dec 2026: the Osprey felt "way, WAY, too fast"). Every aircraft crossed the
+  world map at five to six times its real speed: the Osprey at about 2,650 km/h against its real 446, faster than the Harrier. Now each
+  flies at its real cruising speed, a tile counting as about 30 km, so the Osprey covers about 15 tiles an hour. Each burns less fuel an
+  hour to match, so its range is unchanged. Real speeds come from a table other mods can add to; an aircraft with no real figure flies at
+  a fifth of its author's speed. Radio and radar reach are not affected.
+
+### Settings
+
+- New: Aircraft fly at real speeds between places (Aircraft section). On by default (owner's choice); off puts every aircraft back to
+  its author's speed, at once.
+
+### Save compatibility
+
+- Safe to update mid-game. An aircraft already in flight takes its new speed from its next stretch.
+
 ## [0.558.0] - 2026-12-09 - Draft
 
 ### Added

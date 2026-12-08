@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Real cruise speeds between world tiles (Framework 0.559.0; the owner, 9 Dec 2026: every aircraft, setting on by default). A row for an
+       aircraft not installed does nothing; add rows for your own in a Def of this type. Figures are published cruise speeds as summarised on
+       each type's Wikipedia page [S, page named]; [A] marks a figure set by an agent where no cruise figure was found, from the type's top
+       speed or its class. All are rounded; checked against the pages on 9 Dec 2026 only where marked [S]. -->
+  <Phobos.VehicleSystems.PhobosAircraftCruiseDef>
+    <defName>PhobosAircraftCruise_Default</defName>
+    <unlistedDivisor>5</unlistedDivisor>
+    <aircraft>
+      <!-- Ours -->
+      <li><vehicle>Phobos_Osprey</vehicle><cruiseKmh>446</cruiseKmh></li>            <!-- [S] "Bell Boeing V-22 Osprey": 241 kn -->
+      <li><vehicle>Phobos_C27J</vehicle><cruiseKmh>583</cruiseKmh></li>              <!-- [S, unverified] "Alenia C-27J Spartan": 315 kn -->
+      <!-- Transports -->
+      <li><vehicle>C17_Globemaster</vehicle><cruiseKmh>830</cruiseKmh></li>          <!-- [S, unverified] "Boeing C-17 Globemaster III": 450 kn -->
+      <li><vehicle>Hercules_Transport</vehicle><cruiseKmh>540</cruiseKmh></li>       <!-- [S, unverified] "Lockheed C-130 Hercules", C-130H: 292 kn -->
+      <!-- Jets -->
+      <li><vehicle>Harrier_Jet</vehicle><cruiseKmh>850</cruiseKmh></li>              <!-- [A] AV-8B, about 0.8 of its 1,083 km/h top speed -->
+      <li><vehicle>Warthog_Jet</vehicle><cruiseKmh>560</cruiseKmh></li>              <!-- [S, unverified] "Fairchild Republic A-10 Thunderbolt II": 300 kn -->
+      <li><vehicle>Frogfoot_Jet</vehicle><cruiseKmh>750</cruiseKmh></li>             <!-- [A] Su-25, about 0.8 of its 975 km/h top speed -->
+      <li><vehicle>Prowler_Jet</vehicle><cruiseKmh>770</cruiseKmh></li>              <!-- [S, unverified] "Northrop Grumman EA-6B Prowler": about 418 kn -->
+      <!-- Helicopters -->
+      <li><vehicle>Chinook_Helicopter</vehicle><cruiseKmh>291</cruiseKmh></li>       <!-- [S, unverified] "Boeing CH-47 Chinook": 157 kn -->
+      <li><vehicle>Caracal_Helicopter</vehicle><cruiseKmh>262</cruiseKmh></li>       <!-- [S, unverified] "Eurocopter EC725": 141 kn -->
+      <li><vehicle>Griffon_Helicopter</vehicle><cruiseKmh>226</cruiseKmh></li>       <!-- [S, unverified] "Bell CH-146 Griffon": 122 kn -->
+      <li><vehicle>UH60_Blackhawk</vehicle><cruiseKmh>280</cruiseKmh></li>           <!-- [S, unverified] "Sikorsky UH-60 Black Hawk": 152 kn -->
+      <li><vehicle>Hind_Helicopter</vehicle><cruiseKmh>265</cruiseKmh></li>          <!-- [S, unverified] "Mil Mi-24": 265 km/h -->
+      <li><vehicle>Mongoose_AttackHelicopter</vehicle><cruiseKmh>250</cruiseKmh></li> <!-- [A] AgustaWestland A129, its class -->
+      <li><vehicle>RAH_Ka27PS_Vehicle</vehicle><cruiseKmh>230</cruiseKmh></li>       <!-- [A] Kamov Ka-27, its class -->
+      <li><vehicle>RAH_Mi38_Vehicle</vehicle><cruiseKmh>285</cruiseKmh></li>         <!-- [A] Mil Mi-38, its class -->
+    </aircraft>
+  </Phobos.VehicleSystems.PhobosAircraftCruiseDef>
+</Defs>

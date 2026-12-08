@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.558.0, built 9 December 2026 for House D'thorga.
+Version 0.559.0, built 9 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -191,6 +191,7 @@ offers to restart). RimWorld saves only what you change.
 | Engines and driving | Jump-start leads must be crafted | A jump-start needs a jump-start kit | On |
 | Engines and driving | Every vehicle carries a booster pack | No kit or pack needed | Off |
 | Aircraft and sling loads | Aircraft fuel follows the engines | An aircraft burns its author's rate flying about or cruising in good order; a hover or a climb burns more, a worn engine and what is switched on a little more, and idling on the ground with a pilot aboard burns fuel too. Off: the authors' flat rates | On |
+| Aircraft and sling loads | Aircraft fly at real speeds between places | Every aircraft crosses the world map at its real cruising speed, a tile counting as about 30 km (the Osprey about 15 tiles an hour), and burns less fuel an hour to match, so its range does not change. Aircraft with no real figure fly at a fifth of their author's speed. Off: as fast as their authors made them, several times their real speed | On |
 | Aircraft and sling loads | Cruising height between places | Each stretch of a flight between places is flown at a height of its own: over the highest ground on the way, lower where the engines cannot climb at the aircraft's weight or someone aboard has no oxygen. A jet flown low is slower and thirstier; a stretch over ground too high to climb is refused before launch. Your own aircraft with cruising figures only. Off: every flight is flown as its author made it | On |
 | Aircraft and sling loads | Damaged turbine engines give less power | A damaged turbine gives from half its power, badly damaged, to all of it, sound, so a shot-up aircraft flies, climbs and hovers weaker before an engine stops | On |
 | Aircraft and sling loads | Lopsided thrust unsettles twin jets | A twin-engined jet with one engine out or weaker dodges less fire and burns a little more fuel. Helicopters and the Osprey are not affected | On |
