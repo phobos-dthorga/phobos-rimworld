@@ -110,5 +110,12 @@ Bring or send {COUNT} medicine of any kind to {TOWN} within {DAYS} days, as a gi
   <PhobosRadioGround_KnownRadio>Your radio heard them.</PhobosRadioGround_KnownRadio>
   <PhobosRadioGround_KnownRadar>Your radar saw them.</PhobosRadioGround_KnownRadar>
   <PhobosRadioGround_KnownSeen>Your people saw them pass.</PhobosRadioGround_KnownSeen>
+  <PhobosRadioGround_ReasonWeekly>Its weekly run to {TO}.</PhobosRadioGround_ReasonWeekly>
+  <PhobosRadioGround_RunKnown>{FACTION} traders from {FROM} go to {TO} every {DAYS} days: your people know the run now.</PhobosRadioGround_RunKnown>
+  <PhobosRadioGround_RunMissed>The {FACTION} traders from {FROM} to {TO} did not set out this week. {WHY}</PhobosRadioGround_RunMissed>
+  <PhobosRadioGround_RunBack>The {FACTION} traders from {FROM} to {TO} are on the road again.</PhobosRadioGround_RunBack>
+  <PhobosRadioGround_RunEnded>The {FACTION} traders from {FROM} to {TO} have stopped their run. {WHY}</PhobosRadioGround_RunEnded>
+  <PhobosRadioGround_WhyLosses>{TOWN} is still short of people after a raid of theirs was beaten.</PhobosRadioGround_WhyLosses>
+  <PhobosRadioGround_WhyUnknown>Nobody knows why.</PhobosRadioGround_WhyUnknown>
   <PhobosRadioGround_KnownAll>Shown because every trader on the ground is shown.</PhobosRadioGround_KnownAll>
 </LanguageData>

@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.352.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Weekly trader runs, and the week they do not come** (living region LR36, on your word of 9 Dec 2026). Some towns near your colony
+  now send a trading party to another town **every 7 days**, for 30 to 60 days (up to half the Traders on the ground setting's number of
+  parties at once: 2 with Few). Once your people have found **2** of a run's parties, the radio log tells you the run is known; from then
+  on it tells you **the week it does not set out, and why**: something came down on the town from the air, its radio is silent, it is
+  still short of people after a raid of theirs you beat, or nobody knows (5 times in 100). It tells you when the run is back, and when it
+  stops for good.
+- **A hurt town sends no traders** for a while, on a run or otherwise, by the same signs.
+- No new settings. The new figures are radio rules, for tuning in play.
+
 ## [0.351.0] - 2026-12-09 - Draft
 
 ### Changed

@@ -92,6 +92,11 @@ know of it**:
 
 - **Click one** to see whose it is, where it comes from and goes to, why, how far along it is, and how you know of it.
 - **They attack nobody**, and nothing yet happens when your caravans meet them.
+- **Some towns have a weekly run** to another town. Once your people have found two of its parties, **the radio log tells you the run is
+  known**, and from then on **it tells you the week it does not come**, and why: something came down on the town from the air, its
+  radio is silent, it is still short of people after a raid of theirs you beat, or nobody knows. It tells you when the run is back, and
+  when it stops for good.
+- **A hurt town sends nobody** for a while, on a run or otherwise.
 
 **Settings** (Radio, under The sky over the region): **Traders on the ground** (Few at first: up to three at once), **Show every trader on
 the ground** (off), and **Traders take the game's own way** (off: they keep to the roads).

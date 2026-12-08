@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). LR36 to LR38 are not. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)). LR37 and LR38 are not. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -325,7 +325,7 @@ flowchart LR
 | LR26 | **A corridor.** You are asked to let one side's flights pass over, and the other side hears that you said yes |
 | LR27 | **You are the only one both sides can hear.** A truce made over your radio desk |
 
-### G. Traffic on the ground (9 Dec 2026; LR32 to LR35 built in Radio 0.350.0)
+### G. Traffic on the ground (9 Dec 2026; LR32 to LR35 built in Radio 0.350.0, LR36 in 0.352.0)
 
 Asked by the owner after seeing World Map in Motion (another author's mod) draw NPC caravans walking between towns, and taking it
 for ours: "we've been striving to implement this". The owner is turning that mod off, expecting it to clash. Nothing here is
@@ -383,6 +383,25 @@ ways, `RoadRoutes`, on the shared `TileRouteRule`).
 - **Removing the mods from a save [C]:** the parties are D'thorga Framework's world objects. Without the Radio Framework they keep walking
   and leave at the end of their way, and no new ones start. Without D'thorga Framework the game cannot load their class and drops them with
   an error in the log on load; nothing else of the save depends on them.
+
+#### LR36, habits and absences, as built (Radio 0.352.0)
+
+The owner, 9 Dec 2026: "Let's get all of these implemented then" [O]. Row 2150 of the [test list](in-game-test-pass.md).
+
+**Where it is:** `Services/LivingGround/GroundHabits.cs` (the runs, `GroundRoute`, saved in the ground traffic's game component).
+
+| The design said | What was built, and why [A] |
+| --- | --- |
+| The weekly trader from a town | A **run**: a pair of towns near a home, picked as any trip is, that sends a party **every 7 days [A]** (an hour or so either way), for **30 to 60 days [A]**. Up to **half the setting's parties, rounded up [A]** at once (Few: 2), one new run an hour at most. A run's party goes even when random trips are at their limit, since the runs have their own cap. Its panel says "Its weekly run to ..." |
+| You come to know it | Once the colony has found **2 [A]** of its parties (heard, seen by radar or seen pass, as any party), the radio log and a quiet message say the run is known |
+| The week it does not come | A known run that does not set out is told once, with why: **a town hurt** (below), or **5 in 100 [A]** for no reason anybody knows; and told again when it is back. A run that ends (its time is up, a town is gone or changed hands, the two fell out) is told if it was known |
+| A town hurt sends none for a while | **Read from LR14's existing state, never a flag of its own**: struck from the air in the last 3 days (the sky's crossfire), its radio silent, or still feeling a raid the colony beat (D'thorga Framework's `TownLosses`, at least half a person, as its pane counts them). A hurt town sends no run and starts no random trip either |
+
+- **Cost, as built:** nothing per tick. Once a game hour, a pass over at most a handful of runs, with the same route search (kept for the
+  session) any trip uses. Saved: each run's two towns, its faction, names and a few numbers. **Not yet measured with `scripts/perf.py`**.
+- **Removing the mod:** the runs are in the Radio Framework's game component and go with it; their parties are D'thorga Framework's
+  world objects, as LR32's.
+- **The words reused** from the sky's runs (LR9) for "struck", "silent" and the endings, so a town's troubles read the same in the air and on the road.
 
 ## Rules it must keep
 

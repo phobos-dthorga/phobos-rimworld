@@ -509,6 +509,12 @@
       "site ended": [{"key": "road.ambush-end", "variant": "Saved"}]
     }},
     "2151": [{"key": "radio.credit-union", "variant": "transfer part"}],
+    "2150": {"parts": {
+      "known": [{"key": "radio.ground-route", "variant": "known"}],
+      "missed": [{"key": "radio.ground-route", "variant": "missed"}],
+      "back": [{"key": "radio.ground-route", "variant": "back"}],
+      "ended": [{"key": "radio.ground-route", "variant": "ended"}]
+    }},
     "2147": {"parts": {
       "paid part": [{"key": "radio.credit-union", "variant": "paid part"}],
       "frozen": [{"key": "radio.credit-union", "variant": "frozen"}]

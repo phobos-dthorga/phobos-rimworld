@@ -21,7 +21,7 @@ namespace Phobos.Radio.Services;
 public sealed class GameComponent_PhobosGroundTraffic : GameComponent
 {
     /// <summary>The reasons a party travels, as saved keys: between towns of one faction, or to a friend's.</summary>
-    public const string ReasonOwn = "own", ReasonFriend = "friend";
+    public const string ReasonOwn = "own", ReasonFriend = "friend", ReasonWeekly = "weekly";
 
     /// <summary>How it was found out, as saved keys.</summary>
     public const string FoundRadio = "radio", FoundRadar = "radar", FoundSeen = "seen";
@@ -29,6 +29,8 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
     const int LookTicks = GenDate.TicksPerHour, ListenEvery = 2;
 
     List<WorldObject_PhobosRoadTraveller> parties = new();
+    /// <summary>The weekly runs (Radio 0.351.0, LR36).</summary>
+    List<GroundRoute> routes = new();
     int looks;
 
     public GameComponent_PhobosGroundTraffic(Game game)
@@ -41,6 +43,18 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
 
     public IReadOnlyList<WorldObject_PhobosRoadTraveller> Parties => parties;
 
+    public IReadOnlyList<GroundRoute> Routes => routes;
+
+    /// <summary>A weekly run sets out (LR36): it goes even with the random trips at their limit, since its own number is capped.</summary>
+    internal WorldObject_PhobosRoadTraveller? SendRun(GroundRoute route)
+    {
+        if (GroundTraffic.Send(route.fromTown!, route.toTown!, ReasonWeekly) is not { } sent) return null;
+        parties.Add(sent);
+        return sent;
+    }
+
+    internal void Found(WorldObject_PhobosRoadTraveller party) => GroundHabits.Found(routes, party);
+
     public override void GameComponentTick()
     {
         if (Find.TickManager.TicksGame % LookTicks != 0) return;
@@ -49,7 +63,8 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
         if (looks % ListenEvery == 0)
             foreach (WorldObject_PhobosRoadTraveller party in parties)
                 if (!party.Found) GroundTraffic.Look(party);
-        if (parties.Count < GroundTraffic.Most && GroundTraffic.NewTrip() is { } sent) parties.Add(sent);
+        GroundHabits.Hourly(this, routes, Find.TickManager.TicksGame);
+        if (parties.Count(static party => party.reason != ReasonWeekly) < GroundTraffic.Most && GroundTraffic.NewTrip() is { } sent) parties.Add(sent);
     }
 
     public override void ExposeData()
@@ -57,7 +72,9 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
         base.ExposeData();
         Scribe_Collections.Look(ref parties, "PhobosRadio_GroundParties", LookMode.Reference);
         Scribe_Values.Look(ref looks, "PhobosRadio_GroundLooks");
+        Scribe_Collections.Look(ref routes!, "PhobosRadio_GroundRoutes", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) parties = parties?.Where(static party => party != null).ToList() ?? new List<WorldObject_PhobosRoadTraveller>();
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) (routes ??= new List<GroundRoute>()).RemoveAll(static route => route?.faction == null);
     }
 }
 
@@ -81,22 +98,33 @@ public static class GroundTraffic
     static bool Trades(Settlement town) => town is { Destroyed: false } && town.Faction is { IsPlayer: false, defeated: false } faction && faction.def.humanlikeFaction
         && !faction.def.caravanTraderKinds.NullOrEmpty() && WorldPlaces.OnSurface(town.Tile);
 
-    /// <summary>A new trip between two towns near a home, or null this hour: none near, no friend near enough, or no way between them.</summary>
-    internal static WorldObject_PhobosRoadTraveller? NewTrip()
+    /// <summary>Two towns near a home that might trade, and the way between them; null when there are none, or no way. A town hurt sends nobody (LR36).</summary>
+    internal static (Settlement From, Settlement To, List<PlanetTile> Way)? Pick()
     {
         if (Most <= 0) return null;
         List<PlanetTile> homes = SkyPlans.Homes();
         if (homes.Count == 0) return null;
         float region = Rules.groundTrafficRegionTiles;
+        int now = Find.TickManager.TicksGame;
         List<Settlement> near = Find.WorldObjects.Settlements.Where(town => Trades(town) && homes.Any(home => WorldPlaces.TilesApart(home, town.Tile) <= region)).ToList();
-        if (near.Count < 2 || !near.TryRandomElement(out Settlement from)) return null;
+        if (near.Count < 2 || !near.Where(town => GroundHabits.Hurt(town, now) == null).TryRandomElement(out Settlement from)) return null;
         Faction faction = from.Faction;
         float farthest = Rules.groundTrafficTripTiles;
         if (!Find.WorldObjects.Settlements.Where(to => to != from && to.Faction is { defeated: false } other && !other.IsPlayer && !other.HostileTo(faction)
                 && WorldPlaces.TilesApart(from.Tile, to.Tile) <= farthest).TryRandomElement(out Settlement to)) return null;
         if (RoadRoutes.Between(from.Tile, to.Tile, RadioMod.Settings.groundTrafficPathfinder) is not { Count: >= 2 } way) return null;
-        string reason = to.Faction == faction ? GameComponent_PhobosGroundTraffic.ReasonOwn : GameComponent_PhobosGroundTraffic.ReasonFriend;
-        WorldObject_PhobosRoadTraveller? party = RoadTravellers.Send(GroundTrafficDefOf.PhobosRoad_Traveller, faction, from, to, way, TilesPerDay, reason);
+        return (from, to, way);
+    }
+
+    /// <summary>A new trip between two towns near a home, or null this hour.</summary>
+    internal static WorldObject_PhobosRoadTraveller? NewTrip() => Pick() is var (from, to, _)
+        ? Send(from, to, to.Faction == from.Faction ? GameComponent_PhobosGroundTraffic.ReasonOwn : GameComponent_PhobosGroundTraffic.ReasonFriend) : null;
+
+    /// <summary>A party sets out from one town to another, along the kept way; null with no way.</summary>
+    internal static WorldObject_PhobosRoadTraveller? Send(Settlement from, Settlement to, string reason)
+    {
+        if (RoadRoutes.Between(from.Tile, to.Tile, RadioMod.Settings.groundTrafficPathfinder) is not { Count: >= 2 } way) return null;
+        WorldObject_PhobosRoadTraveller? party = RoadTravellers.Send(GroundTrafficDefOf.PhobosRoad_Traveller, from.Faction, from, to, way, TilesPerDay, reason);
         if (party != null && Seen.Wants("radio.ground-traffic", null, "sent")) Seen.Note("radio.ground-traffic", null, from.LabelCap + " to " + to.LabelCap, "sent",
             new[] { new KeyValuePair<string, double>("tiles", way.Count - 1) });
         return party;
@@ -124,13 +152,15 @@ public static class GroundTraffic
             ? "PhobosRadioGround_Heard".Translate(who!.LabelShort.Named("LISTENER"), party.Faction.Name.Named("FACTION"), party.fromName.Named("FROM"), party.toName.Named("TO"))
             : "PhobosRadioGround_Seen".Translate(party.Faction.Name.Named("FACTION"), party.fromName.Named("FROM"), party.toName.Named("TO"))).Resolve();
         RadioLog.Add(RadioLogKind.World, text);
+        GameComponent_PhobosGroundTraffic.Current?.Found(party);
         if (Seen.Wants("radio.ground-traffic", who, how)) Seen.Note("radio.ground-traffic", who, party.fromName + " to " + party.toName, how);
     }
 
     /// <summary>The panel's own lines: why it travels, and how the colony knows of it.</summary>
     internal static string Panel(WorldObject_PhobosRoadTraveller party)
     {
-        string why = party.reason == GameComponent_PhobosGroundTraffic.ReasonOwn
+        string why = party.reason == GameComponent_PhobosGroundTraffic.ReasonWeekly ? "PhobosRadioGround_ReasonWeekly".Translate(party.toName.Named("TO")).Resolve()
+            : party.reason == GameComponent_PhobosGroundTraffic.ReasonOwn
             ? "PhobosRadioGround_ReasonOwn".Translate(party.toName.Named("TO")).Resolve()
             : "PhobosRadioGround_ReasonFriend".Translate((party.to?.Faction?.Name ?? party.toName).Named("FRIEND")).Resolve();
         string known = party.foundBy switch

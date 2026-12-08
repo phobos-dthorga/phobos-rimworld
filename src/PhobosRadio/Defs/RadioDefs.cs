@@ -999,6 +999,11 @@ public class RadioRulesDef : Def
     /// in tiles; the farthest trip; how near the colony's people see one pass, and a home's radar sees one.</summary>
     public int groundTrafficFew = 3, groundTrafficSome = 6, groundTrafficMany = 12;
     public float groundTrafficRegionTiles = 30f, groundTrafficTripTiles = 25f, groundTrafficSeenTiles = 1f, groundTrafficRadarTiles = 3f;
+    /// <summary>Habits and absences (Radio 0.351.0; LR36) [A]: days between a town's runs; times found before the colony knows a run; how long a run goes on, in days;
+    /// days an ended one is kept; the chance a run does not come for no reason the colony can know; the raid losses a town still feels (as its pane counts them) that keep it home.</summary>
+    public int groundTrafficRouteEveryDays = 7, groundTrafficRouteKnownAfter = 2, groundTrafficRouteKeepDays = 15;
+    public IntRange groundTrafficRouteDays = new(30, 60);
+    public float groundTrafficRouteMissChance = 0.05f, groundTrafficHurtFelt = 0.5f;
     /// <summary>MD17 #3, rescue on the road (Radio 0.349.0) [A]: hours the couriers hold out; days the place stays after; the share of the goods
     /// left there then; goodwill for saving them; their number by caravan and by truck; the attackers' strength as a share of the home's raid points.</summary>
     public float townGoodsRescueHours = 6f, townGoodsLateDays = 3f, townGoodsLateShare = 0.5f, townGoodsRescuePoints = 0.6f;
