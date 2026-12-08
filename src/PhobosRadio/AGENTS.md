@@ -67,6 +67,13 @@ open again** (owner, 23 Nov 2026), after its time on the back burner from 9 Nov 
   "Relays" section gains a line linking back. Where a problem is one of reach, **the right repeater, relay or upgrade is the first
   answer, before a setting** (the owner's answer of the same day, on calls nobody hears).
 
+- **A feature that needs someone at a radio desk calls the best colonist to one** (owner, 9 Dec 2026: "if a pawn is required to be present
+  at a radio station for a particular feature to work, then a request is to be made for the most appropriate pawn as determined by our
+  code to come to said radio station"). "Nobody is at the desk" is never a refusal by itself: our code picks the most appropriate free
+  colonist (able to talk and hear, the feature's skill first, then the nearest), sends them to the nearest working desk whose route passes,
+  and the feature's step runs when they sit, with a message saying who was asked and why. Refusals that remain still say why (nobody able,
+  no working desk, out of reach). One shared helper does this; the first is planned in `.local/handoff/2026-12-09-md18-next.md`, slice A.
+
 ## Moved here from the root AGENTS.md (21 Nov 2026)
 
 - **Worn apparel is never spawned.** A hand-held worn by a pawn has `Spawned == false`; find radios by
