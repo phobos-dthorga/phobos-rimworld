@@ -1,6 +1,6 @@
 # A living economy (9 Dec 2026)
 
-**Status (9 Dec 2026):** design only; nothing is built, by the owner's card ("Design only for now"). Eight cards answered
+**Status (9 Dec 2026):** design only; nothing is built, by the owner's card ("Design only for now"). Ten cards answered
 [below](#the-owners-cards-9-dec-2026). Each slice waits for the owner's word.
 
 **Where it came from:** the owner, 9 Dec 2026, answering the loan-interest card of [MD18](mail-and-data-connections.md#a-living-economy-the-owners-direction-9-dec-2026-not-designed-yet):
@@ -189,9 +189,9 @@ flowchart LR
 | EC3 | **Hardship feeds loans**: `CreditUnion.Mood(town)` from the town's gap and its faction's verdict [A: gap -10 in 100 gives about 1.3; +10 in 100 about 0.85] | **Changes** what a loan costs and how soon a missed one is answered, as the owner asked. **Noticed by** the credit union's terms window | One figure a town, kept from the quadrum | Low: dearer loans in hard times, shown before taking |
 | EC4 | **Spill and damping** between trading partners | **Lets** a famine in one valley reach the next town's market a season later. **Noticed by** the towns that traded with it | Only along trade that happened | None |
 | EC5 | **Besieged, measured** [A]: a town of a faction really at war, hit within 10 days, and nothing arrived for 10 days though its runs were due | **Lets** MD18's freeze of an account work as the owner chose ("hostile, besieged, or no radio path"). **Noticed by** the credit union, the town's card, the radio | From EC1's facts | Low: an account is frozen while it lasts, and you are told |
-| EC6 | **The Ledger's economy page**: world, faction and nearby towns' verdicts, a line of each one's output over time, and **why** (the facts that moved it) | **Lets** a player trace a recession to the frost that caused it | Drawn only while open | None |
+| EC6 | **The Ledger's economy page**: world, faction and nearby towns' verdicts, a line of each one's output over time, and **why** (the facts that moved it). **A town's figures appear once they are found out by listening** [O, card 9]: its news heard on the colony's radio, or told by a trader; a far town's news is older. World and faction verdicts are public news. A setting shows every town [A, as LR2's "all known"] | **Lets** a player trace a recession to the frost that caused it | Drawn only while open | None |
 | EC7 | **Market reports by radio**: a weekly report on the trade net, the region's news on [the radio station](living-region.md#e-with-your-own-station), a town's operator telling you times are hard [A]. **Found out by listening**, like a town's radios (LR2): a far town's news comes later | **Changes** what a radio desk is worth to a trader colony. **Noticed by** the operator | One line a week | None |
-| EC8 | **Prices by goods kind**, where RimPacts is not the price layer: food dearer where harvests failed nearby, weapons and medicine at war, raw goods after a mine is lost; others unmoved. One late factor on the trade window's price, never letting a good be bought and sold back at a profit ([trade-price-mods.md](trade-price-mods.md)) [A] | **Lets** a colony that farms through a regional famine sell well. **Changes** where you trade. **Noticed by** the trade window, MD17's orders | One look-up a row; worked out once a quadrum | Low. A setting for how strongly, with none among its steps [A] |
+| EC8 | **Prices by goods kind**, where RimPacts is not the price layer: food dearer where harvests failed nearby, weapons and medicine at war, raw goods after a mine is lost; others unmoved. One late factor on the trade window's price, never letting a good be bought and sold back at a profit ([trade-price-mods.md](trade-price-mods.md)) [A]. **How strongly is a setting, 0.8 to 1.2 by default** [O, card 10]: the span RimPacts' players know, with steps from none to wide for those who want it harsher [A: the wide end about 0.6 to 1.6] | **Lets** a colony that farms through a regional famine sell well. **Changes** where you trade. **Noticed by** the trade window, MD17's orders | One look-up a row; worked out once a quadrum | Low. The setting above, its default 0.8 to 1.2 [O] |
 | EC9 | **Traders' silver and stock** follow their town's output [A], where RimPacts does not already | **Stops** a starving town from buying all your luxuries | On the game's own stock renewal | None |
 | EC10 | **Towns' savings and vaults grow by output** (LR29's figure per person times the town's output against its trend) | **Lets** a booming town buy its HF set sooner | Already daily | None |
 | EC11 | **RimPacts' economy set by ours**: at its quarter, its state follows our world verdict instead of its roll; its letters, prices and traders then tell the same story ([card](#the-owners-cards-9-dec-2026)) | **Stops** two economies disagreeing. **Noticed by** everything RimPacts' state moves | One by-name patch, once a quarter | Low. A setting, **on** where RimPacts is [A] |
@@ -335,7 +335,18 @@ Asked by question cards; each card as put, the chosen option first. [O]
   instead?" Answered under [Libraries](#libraries).
 - Math.NET Numerics anyway, for statistics later.
 
-**Open, in `config/decisions.json`** (D'thorga Companion's Decisions page): whether towns' economies are found out by listening (as their
-radios are, LR2) or shown on the Ledger from the start (`ec-found-out`), and how strongly prices move without RimPacts (`ec-price-strength`,
-EC8). **For when slice 1 is near**: the [A] figures (weights, the Boom and Recession thresholds, the hardship span), tuned with the replay
-tool first.
+**9. `ec-found-out`: are towns' booms and recessions found out by listening, or shown on the Ledger from the start?** (answered on
+D'thorga Companion's Decisions page)
+
+- **Chosen: found out by listening**: a town's figures appear once your radio has heard its news or a trader told you; far towns' news
+  comes later. A setting shows everything. (EC6, EC7)
+- Shown from the start: every town's figures and graphs on the Ledger at once.
+
+**10. `ec-price-strength`: without RimPacts, how strongly should hard and good times move prices by goods kind?**
+
+- **Chosen: a setting, 0.8 to 1.2 by default**: steps from none to wide; the harsh end for players who want it. (EC8)
+- Like RimPacts, 0.8 to 1.2, fixed: the span its players know, so retiring it changes nothing they feel.
+- Wider, 0.6 to 1.6: a real famine can make food very dear; harsher, more to gain for a farming colony.
+
+**For when slice 1 is near**: the [A] figures (weights, the Boom and Recession thresholds, the hardship span), tuned with the replay tool
+first.

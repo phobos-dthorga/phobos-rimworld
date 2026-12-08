@@ -1,7 +1,8 @@
 # World travel speeds: land vehicles and boats (9 Dec 2026)
 
-**Status (9 Dec 2026):** designed, WT1 to WT9; nothing built yet. Aircraft were done first (Framework 0.559.0, `WorldSpeeds`). Three
-question cards wait in `config/decisions.json` (`wt-route-choice`, `wt-unlisted-vehicles`, `wt-sea-state`).
+**Status (9 Dec 2026):** designed, WT1 to WT9; nothing built yet. Aircraft were done first (Framework 0.559.0, `WorldSpeeds`). The
+owner's three cards are answered ([below](#the-owners-cards-9-dec-2026)): the fastest route, a default by kind with a safeguard, rough
+seas slow boats by the wind.
 
 The owner, 9 Dec 2026, after the aircraft were found five to six times too fast: "Now, what about road vehicles and even boats?" Then,
 by card: model it **"whatever would be modelled realistically, even if it requires new sim code"**, and **check and fix all** vehicles,
@@ -73,14 +74,26 @@ flat roads at cruise.
 ### WT7. Boats
 
 A boat crosses a sea or river tile at its real cruising speed, slowed by a river's current upstream and helped downstream [A], and by
-the sea's state where the weather station's wind gives one (card `wt-sea-state`). Vehicle Framework's own river and ocean costs stay
-for route choice.
+the sea's state where the weather station's wind gives one: **rough seas slow boats, by the wind** [O, card `wt-sea-state`]. Vehicle
+Framework's own river and ocean costs stay for route choice.
 
 ### WT8. Every vehicle, ours and others'
 
 The table carries rows for every land vehicle and boat installed in the owner's game (the owner's card: check and fix all): ours,
 RimThunder's, Vanilla Vehicles Expanded's, Frontline Workshop's, GTek's, the trains (rails at their own track speed). A vehicle with no
-row: card `wt-unlisted-vehicles`. One setting, on by default as for the aircraft: "Vehicles travel at real speeds between places".
+row takes **a default by its kind** [O, card `wt-unlisted-vehicles`], with **a safeguard against silly values** [O: "perhaps additionally
+with a safe guard of some kind so the player won't be left with the possibility of there being silly, outrageous, values"]. The safeguard,
+as the agent proposes it [A]:
+
+- **The default comes from the vehicle's own facts**, not its name: its kind (wheeled, tracked, rail, boat), its running gear and, through
+  WT4, its engine's power against its mass. A light car and a laden 8x8 truck get different defaults.
+- **Every speed is held to a span for its kind**, a row's, a default's or another author's: never above what its power allows (WT4), and
+  never outside a plain span for the kind [A, to source: about 20 to 130 km/h on a good road for wheels, 10 to 75 for tracks, 3 to 60 knots
+  for boats]. A figure outside is held to the span, never used as it is.
+- **A vehicle on a default, or held to the span, says so**: in the caravan's explanation ("speed by its kind: no published figure yet"),
+  once in the log, and in `python scripts/vehicle-bindings.py`'s report, so its row gets written.
+
+One setting, on by default as for the aircraft: "Vehicles travel at real speeds between places".
 
 ### WT9. Other factions
 
@@ -100,17 +113,32 @@ same speed for the vehicles they are drawn with, so a trader's truck and the pla
 
 Low: nothing is lost at once; trips take longer or shorter, shown before departure. The setting starts on [O for the aircraft; A here].
 
-## Open questions (cards)
+## The owner's cards (9 Dec 2026)
 
-- `wt-route-choice`: Vehicle Framework picks a route by its own tile costs. Keep its route choice and only time the trip by WT1-WT5,
-  or teach the route finder our speeds so it takes the fast road round?
-- `wt-unlisted-vehicles`: a vehicle with no row (a mod not yet researched): keep its author's speed, or a class default?
-- `wt-sea-state`: should rough seas slow boats, from the wind?
+Answered on D'thorga Companion's Decisions page; each card as put, the chosen option first. [O]
+
+**`wt-route-choice`: should convoys choose their route by real travel time?** Vehicle Framework picks a route by its own tile costs,
+where every road counts the same.
+
+- **Chosen: pick the fastest route**: teach the route finder our speeds (WT1 to WT5), so a convoy takes the highway round instead of the
+  dirt track through.
+- Keep its routes, time them truly: routes as today, only the time real; simpler, sometimes a slower way.
+
+**`wt-unlisted-vehicles`: a vehicle with no real-speed row (a mod not yet researched): what speed?**
+
+- **Chosen: a default by its kind**, with the owner's note: "Can we do a default by its kind, perhaps additionally with a safe guard of
+  some kind so the player won't be left with the possibility of there being silly, outrageous, values?" The safeguard is under WT8.
+- Its author's speed, unchanged until a row is added.
+
+**`wt-sea-state`: should rough seas slow boats?**
+
+- **Chosen: yes, by the wind** (WT7): strong wind slows small boats most and big ships least.
+- No: calm-water speed always.
 
 ## Order of building [A]
 
 1. WT1 and WT5 with the table for every installed vehicle (the most felt: real base, convoy at its slowest).
-2. WT2 roads by kind.
+2. WT2 roads by kind, and the route finder taught our speeds (card `wt-route-choice`).
 3. WT4 power and grade as speeds; WT6 fuel checked.
 4. WT3 running gear off-road.
 5. WT7 boats; WT9 other factions.
