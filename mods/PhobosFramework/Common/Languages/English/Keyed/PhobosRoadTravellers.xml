@@ -3,4 +3,17 @@
   <!-- Traders on the ground (Framework 0.556.0, living region LR32 and LR33). -->
   <PhobosRoad_TravellerLabel>{FACTION} traders</PhobosRoad_TravellerLabel>
   <PhobosRoad_TravellerPanel>From {FROM} to {TO}: {DONE} of the way, about {LEFT} to go.</PhobosRoad_TravellerPanel>
+  <!-- Meeting them (Framework 0.558.0, LR37). -->
+  <PhobosRoad_PartyTrade>Trade</PhobosRoad_PartyTrade>
+  <PhobosRoad_PartyTradeDesc>Trade with these {FACTION} traders, from what your caravan carries.</PhobosRoad_PartyTradeDesc>
+  <PhobosRoad_PartyAttack>Attack</PhobosRoad_PartyAttack>
+  <PhobosRoad_PartyAttackDesc>Fall on these {FACTION} traders and take what they carry. {FACTION} will become hostile at once, as if you had attacked one of their towns, and their friends may hear of it.</PhobosRoad_PartyAttackDesc>
+  <PhobosRoad_PartyAttackHostileDesc>Fall on these {FACTION} traders and take what they carry. You are already at war with them.</PhobosRoad_PartyAttackHostileDesc>
+  <PhobosRoad_PartyNoTradeHostile>They will not trade with you: you are at war with them.</PhobosRoad_PartyNoTradeHostile>
+  <PhobosRoad_PartyMoving>Your caravan must stop here first.</PhobosRoad_PartyMoving>
+  <PhobosRoad_PartyNoGoods>They have nothing to trade.</PhobosRoad_PartyNoGoods>
+  <PhobosRoad_PartyNoNegotiator>Nobody in your caravan can talk to them.</PhobosRoad_PartyNoNegotiator>
+  <PhobosRoad_PartyNoFighters>Nobody in your caravan is able to fight.</PhobosRoad_PartyNoFighters>
+  <PhobosRoad_PartyTraderName>{FACTION} traders from {FROM}</PhobosRoad_PartyTraderName>
+  <PhobosRoad_FightArrived>Your caravan falls on the {FACTION} traders on the road from {FROM} to {TO}. They stand by their goods.</PhobosRoad_FightArrived>
 </LanguageData>

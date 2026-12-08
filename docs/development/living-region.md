@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)). LR37 and LR38 are not. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)). LR38 is not. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -325,7 +325,7 @@ flowchart LR
 | LR26 | **A corridor.** You are asked to let one side's flights pass over, and the other side hears that you said yes |
 | LR27 | **You are the only one both sides can hear.** A truce made over your radio desk |
 
-### G. Traffic on the ground (9 Dec 2026; LR32 to LR35 built in Radio 0.350.0, LR36 in 0.352.0)
+### G. Traffic on the ground (9 Dec 2026; LR32 to LR35 built in Radio 0.350.0, LR36 in 0.352.0, LR37 in 0.354.0)
 
 Asked by the owner after seeing World Map in Motion (another author's mod) draw NPC caravans walking between towns, and taking it
 for ours: "we've been striving to implement this". The owner is turning that mod off, expecting it to clash. Nothing here is
@@ -403,6 +403,32 @@ The owner, 9 Dec 2026: "Let's get all of these implemented then" [O]. Row 2150 o
 - **Removing the mod:** the runs are in the Radio Framework's game component and go with it; their parties are D'thorga Framework's
   world objects, as LR32's.
 - **The words reused** from the sky's runs (LR9) for "struck", "silent" and the endings, so a town's troubles read the same in the air and on the road.
+
+#### LR37, meeting them, as built (Radio 0.354.0)
+
+The owner, 9 Dec 2026: "Let's get all of these implemented then", and by card the same day, **attacking on by default** [O]. Row 2153 of the
+[test list](in-game-test-pass.md).
+
+**Where it is:** in D'thorga Framework, game-free of the radio, `WorldMap/RoadParties.cs` (the buttons, `RoadPartyTrader`, the fight site
+`WorldObject_PhobosRoadFight`) with `Defs/Phobos/RoadParties.xml`; in the Radio, the setting and `GroundTraffic.Attacked` (who hears).
+
+| The design said | What was built, and why [A] |
+| --- | --- |
+| Your caravan crosses theirs | A caravan of the player's **stopped on a found party's tile** gets **Trade** and **Attack** (the game shows a world object's caravan buttons only on its own tile [C]). The party **waits up to half a day [A]** for a caravan stopped with it, so the two can meet; a caravan can stop on the road ahead of one |
+| To trade | The game's own trade window. Each party carries one of its faction's **caravan trader kinds**, chosen when it sets out; its goods are made the first time the window opens, as the game stocks a town's (`Settlement_TraderTracker` is the pattern [C]), and bought and sold from and into the caravan |
+| To fight; attacking costs goodwill | **Its faction turns hostile at once**: it loses the goodwill that makes it hostile, as the game does when the player attacks one of its towns [C]. A **site of its own** takes the party's place (MD17's road ambush is the pattern), and the caravan goes in at once. The party's people are made **as the game makes a trader caravan** of their kind (traders, carriers with the goods, and guards; **400 raid points [A]**), standing by their goods. What the player wins is what they carried |
+| Its friends hear of it by radio | **Every ally of its faction** (the game's Ally relation) **loses 10 goodwill [A]** with the colony, and the radio log names them. **[Simplification: every ally hears, wherever its towns are.]** |
+| To help | **Not built**: nothing puts a party in trouble yet. It may come with LR38 or a later slice |
+| Its own setting (moderate risk) | **Caravans may attack traders on the ground**, **on** (the owner's card). Off takes the Attack button away |
+
+- **The storyteller is untouched:** nothing here makes a threat for the colony; the only fight is the one the player starts, where the player
+  sends people.
+- **Cost, as built:** nothing per tick. Each party, at the step it already takes every 250 ticks, looks for a player's caravan stopped on its
+  tile (a pass over the player's caravans). A party's goods are made once, when its window first opens, and saved with it after. The fight's
+  map is the game's own, made only when the caravan goes in. **Not yet measured with `scripts/perf.py`**.
+- **Removing the mods from a save:** a party's goods are saved with it, in D'thorga Framework; a fight site is D'thorga Framework's too. Without
+  it the game drops both with an error in the log on load, as for LR32's parties. The faction's hostility and the allies' goodwill are the
+  game's own and stay.
 
 ## Rules it must keep
 

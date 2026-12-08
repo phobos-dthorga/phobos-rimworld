@@ -1004,6 +1004,8 @@ public class RadioRulesDef : Def
     public int groundTrafficRouteEveryDays = 7, groundTrafficRouteKnownAfter = 2, groundTrafficRouteKeepDays = 15;
     public IntRange groundTrafficRouteDays = new(30, 60);
     public float groundTrafficRouteMissChance = 0.05f, groundTrafficHurtFelt = 0.5f;
+    /// <summary>Meeting them (Radio 0.354.0; LR37) [A]: goodwill each ally of an attacked party's faction loses with the colony when it hears.</summary>
+    public int groundTrafficFriendsGoodwill = 10;
     /// <summary>MD17 #3, rescue on the road (Radio 0.349.0) [A]: hours the couriers hold out; days the place stays after; the share of the goods
     /// left there then; goodwill for saving them; their number by caravan and by truck; the attackers' strength as a share of the home's raid points.</summary>
     public float townGoodsRescueHours = 6f, townGoodsLateDays = 3f, townGoodsLateShare = 0.5f, townGoodsRescuePoints = 0.6f;

@@ -37,6 +37,8 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
     {
         RoadTravellers.ShowAll = static () => RadioMod.Settings.groundTrafficAllKnown;
         WorldObject_PhobosRoadTraveller.Panel = GroundTraffic.Panel;
+        RoadParties.MayAttack = static () => RadioMod.Settings.groundTrafficAttack;
+        RoadParties.Attacked = GroundTraffic.Attacked;
     }
 
     public static GameComponent_PhobosGroundTraffic? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosGroundTraffic>();
@@ -156,6 +158,30 @@ public static class GroundTraffic
         if (Seen.Wants("radio.ground-traffic", who, how)) Seen.Note("radio.ground-traffic", who, party.fromName + " to " + party.toName, how);
     }
 
+    /// <summary>
+    /// A caravan of the colony's fell on a party (LR37): its faction is hostile already (the Framework's doing, as for a town attacked). Its allies hear of it
+    /// by radio and think less of the colony, and the radio log says so. [Simplification: every ally hears, wherever its towns are.]
+    /// </summary>
+    internal static void Attacked(WorldObject_PhobosRoadTraveller party, Caravan caravan)
+    {
+        Faction victim = party.Faction;
+        int loss = Rules.groundTrafficFriendsGoodwill;
+        var told = new List<string>();
+        foreach (Faction friend in Find.FactionManager.AllFactionsListForReading)
+        {
+            if (friend == victim || friend.IsPlayer || friend.defeated || friend.Hidden || !friend.def.humanlikeFaction || friend.HostileTo(Faction.OfPlayer)
+                || victim.RelationKindWith(friend) != FactionRelationKind.Ally) continue;
+            if (friend.TryAffectGoodwillWith(Faction.OfPlayer, -loss, canSendMessage: true, canSendHostilityLetter: true, GroundTrafficDefOf.PhobosRadio_AttackedFriendsTraders))
+                told.Add(friend.Name);
+        }
+        string text = (told.Count == 0
+            ? "PhobosRadioGround_AttackedHeard".Translate(caravan.LabelCap.Named("CARAVAN"), victim.Name.Named("FACTION"))
+            : "PhobosRadioGround_AttackedFriends".Translate(caravan.LabelCap.Named("CARAVAN"), victim.Name.Named("FACTION"), told.ToCommaList(useAnd: true).Named("FRIENDS"), loss.Named("GOODWILL"))).Resolve();
+        RadioLog.Add(RadioLogKind.World, text);
+        if (Seen.Wants("radio.ground-attack", null, told.Count > 0 ? "friends" : "alone"))
+            Seen.Note("radio.ground-attack", null, victim.Name, told.Count > 0 ? "friends" : "alone", new[] { new KeyValuePair<string, double>("friends", told.Count) });
+    }
+
     /// <summary>The panel's own lines: why it travels, and how the colony knows of it.</summary>
     internal static string Panel(WorldObject_PhobosRoadTraveller party)
     {
@@ -178,6 +204,7 @@ public static class GroundTraffic
 public static class GroundTrafficDefOf
 {
     public static WorldObjectDef PhobosRoad_Traveller = null!;
+    public static HistoryEventDef PhobosRadio_AttackedFriendsTraders = null!;
 
     static GroundTrafficDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(GroundTrafficDefOf));
 }

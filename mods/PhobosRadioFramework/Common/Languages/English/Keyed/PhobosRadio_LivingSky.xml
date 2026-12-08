@@ -103,6 +103,10 @@ Bring or send {COUNT} medicine of any kind to {TOWN} within {DAYS} days, as a gi
   <PhobosRadio_SettingGroundTrafficAllKnownDesc>Show every trading party on the world map, not only those your radio has heard, a radar has seen or your people have seen pass.</PhobosRadio_SettingGroundTrafficAllKnownDesc>
   <PhobosRadio_SettingGroundTrafficPathfinder>Traders take the game's own way</PhobosRadio_SettingGroundTrafficPathfinder>
   <PhobosRadio_SettingGroundTrafficPathfinderDesc>Trading parties take the way the game's own pathfinder finds, minding hills, rivers and ground, instead of keeping to the roads. Each new trip costs a little more to work out.</PhobosRadio_SettingGroundTrafficPathfinderDesc>
+  <PhobosRadio_SettingGroundTrafficAttack>Caravans may attack traders on the ground</PhobosRadio_SettingGroundTrafficAttack>
+  <PhobosRadio_SettingGroundTrafficAttackDesc>A caravan of yours stopped with a trading party may attack it as well as trade. Their faction becomes hostile at once, and its allies hear of it by radio and think less of you. Off: you can only trade with them.</PhobosRadio_SettingGroundTrafficAttackDesc>
+  <PhobosRadioGround_AttackedHeard>{CARAVAN} fell on {FACTION} traders on the road. The news is on the air.</PhobosRadioGround_AttackedHeard>
+  <PhobosRadioGround_AttackedFriends>{CARAVAN} fell on {FACTION} traders on the road. Their allies heard it on the radio: {FRIENDS} each think {GOODWILL} worse of you.</PhobosRadioGround_AttackedFriends>
   <PhobosRadioGround_Heard>{LISTENER} heard {FACTION} traders on the radio, on the road from {FROM} to {TO}.</PhobosRadioGround_Heard>
   <PhobosRadioGround_Seen>{FACTION} traders were seen on the road from {FROM} to {TO}.</PhobosRadioGround_Seen>
   <PhobosRadioGround_ReasonOwn>Taking goods to {TO}, a town of their own.</PhobosRadioGround_ReasonOwn>

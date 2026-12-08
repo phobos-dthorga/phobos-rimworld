@@ -104,7 +104,7 @@ public static class RoadTravellers
 /// between tiles as it goes, but only once found out (LR34); its inspect text is its panel (LR33): who, from where to where, why, how far along.
 /// <para>Cost: a few sums every 250 ticks; drawn only while shown and on screen, as every world object is.</para>
 /// </summary>
-public class WorldObject_PhobosRoadTraveller : WorldObject
+public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
 {
     const int StepTicks = 250;
 
@@ -115,6 +115,10 @@ public class WorldObject_PhobosRoadTraveller : WorldObject
     /// <summary>Who found it out, by the sender's own key; empty while nobody has.</summary>
     public string foundBy = "";
     List<int> way = new();
+    /// <summary>Its goods for trading (Framework 0.558.0, LR37).</summary>
+    RoadPartyTrader trader;
+    /// <summary>How long it has waited on its way for a caravan of the player's stopped with it.</summary>
+    int waited;
     int step;
     float along;
     float tilesPerDay;
@@ -123,10 +127,15 @@ public class WorldObject_PhobosRoadTraveller : WorldObject
     /// <summary>The sender's words for its reason and its finding, for the panel.</summary>
     public static Func<WorldObject_PhobosRoadTraveller, string>? Panel { get; set; }
 
+    public WorldObject_PhobosRoadTraveller() => trader = new RoadPartyTrader(this);
+
+    public RoadPartyTrader Trader => trader;
+
     internal void Set(Settlement from, Settlement to, List<PlanetTile> route, float tilesPerDay, string reason)
     {
         (this.from, this.to, fromName, toName, this.tilesPerDay, this.reason) = (from, to, from.LabelCap, to.LabelCap, tilesPerDay, reason);
         way = route.Select(static tile => tile.tileId).ToList();
+        trader.Choose(Faction);
         step = 0;
         along = 0f;
     }
@@ -149,6 +158,12 @@ public class WorldObject_PhobosRoadTraveller : WorldObject
         base.TickInterval(delta);
         if (Find.TickManager.TicksGame is var now && now < nextStep) return;
         nextStep = now + StepTicks;
+        // LR37: it waits a while for a caravan of the player's that stopped with it, so the two can meet.
+        if (waited < RoadParties.MostWaitTicks && Shown && RoadParties.Met(Tile))
+        {
+            waited += StepTicks;
+            return;
+        }
         along += tilesPerDay * StepTicks / GenDate.TicksPerDay;
         while (along >= 1f && step < way.Count - 1)
         {
@@ -159,6 +174,25 @@ public class WorldObject_PhobosRoadTraveller : WorldObject
         if (step < way.Count - 1) return;
         RoadTravellers.Arrived?.Invoke(this);
         if (!Destroyed) Destroy();
+    }
+
+    public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan)
+    {
+        foreach (Gizmo gizmo in base.GetCaravanGizmos(caravan)) yield return gizmo;
+        foreach (Gizmo gizmo in RoadParties.Gizmos(this, caravan)) yield return gizmo;
+    }
+
+    public override void Destroy()
+    {
+        trader.Clear();
+        base.Destroy();
+    }
+
+    public ThingOwner? GetDirectlyHeldThings() => null;
+
+    public void GetChildHolders(List<IThingHolder> outChildren)
+    {
+        outChildren.Add(trader);
     }
 
     public override Vector3 DrawPos
@@ -204,6 +238,14 @@ public class WorldObject_PhobosRoadTraveller : WorldObject
         Scribe_Values.Look(ref step, "PhobosRoad_Step");
         Scribe_Values.Look(ref along, "PhobosRoad_Along");
         Scribe_Values.Look(ref tilesPerDay, "PhobosRoad_TilesPerDay");
+        Scribe_Values.Look(ref waited, "PhobosRoad_Waited");
+        Scribe_Deep.Look(ref trader, "PhobosRoad_Trader", this);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && trader == null)
+        {
+            // A party from before Framework 0.558.0: it chooses its goods now.
+            trader = new RoadPartyTrader(this);
+            if (Faction != null) trader.Choose(Faction);
+        }
         if (Scribe.mode == LoadSaveMode.PostLoadInit) way ??= new List<int>();
     }
 }

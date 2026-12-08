@@ -515,6 +515,12 @@
       "failed": [{"key": "radio.town-goods", "variant": "pay failed"}]
     }},
     "2151": [{"key": "radio.credit-union", "variant": "transfer part"}],
+    "2153": {"parts": {
+      "trade": [{"key": "road.party-trade"}],
+      "attack": [{"key": "road.party-attack"}],
+      "fight": [{"key": "road.party-fight"}],
+      "heard": [{"key": "radio.ground-attack"}]
+    }},
     "2150": {"parts": {
       "known": [{"key": "radio.ground-route", "variant": "known"}],
       "missed": [{"key": "radio.ground-route", "variant": "missed"}],

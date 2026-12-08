@@ -28,4 +28,9 @@
     <defName>PhobosRadio_PeaceByRadio</defName>
     <label>peace agreed by radio</label>
   </HistoryEventDef>
+  <!-- Meeting them (Radio 0.354.0; living region LR37): an ally of the faction whose traders the colony attacked heard of it. -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_AttackedFriendsTraders</defName>
+    <label>attacked their friends' traders on the road</label>
+  </HistoryEventDef>
 </Defs>

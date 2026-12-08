@@ -307,6 +307,9 @@ public class RadioSettings : ModSettings
     public bool groundTrafficAllKnown;
     /// <summary>Whether trading parties take the game's own world pathfinder instead of keeping to the roads (LR35, the owner's card). Off: roads.</summary>
     public bool groundTrafficPathfinder;
+    /// <summary>Whether a caravan of the player's may attack a trading party it meets (Radio 0.354.0; LR37, the owner's card of 9 Dec 2026: on by default).
+    /// Moderate risk, by the player's choice only: the party's faction turns hostile and its allies lose goodwill with the colony.</summary>
+    public bool groundTrafficAttack = true;
     /// <summary>Whether factions at war with each other exchange missiles and air strikes now and then (LR11). Low risk (a town's radio is down for a while, and never the colony's loss): on, the record's choice.</summary>
     public bool skyCrossfire = true;
 
@@ -473,6 +476,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref groundTraffic, "groundTraffic", Physics.GroundTrafficAmount.Few);
         Scribe_Values.Look(ref groundTrafficAllKnown, "groundTrafficAllKnown");
         Scribe_Values.Look(ref groundTrafficPathfinder, "groundTrafficPathfinder");
+        Scribe_Values.Look(ref groundTrafficAttack, "groundTrafficAttack", true);
         Scribe_Values.Look(ref skyCrossfire, "skyCrossfire", true);
         Scribe_Values.Look(ref strangeSignals, "strangeSignals", false);
         Scribe_Values.Look(ref rollCall, "rollCall", true);
@@ -882,6 +886,7 @@ public class RadioMod : SettingsBookMod
             x => ("PhobosRadio_GroundTraffic" + x).Translate(), x => ("PhobosRadio_GroundTraffic" + x + "Desc").Translate(), "PhobosRadio_SettingGroundTrafficDesc".Translate());
         list.Check("PhobosRadio_SettingGroundTrafficAllKnown".Translate(), ref s.groundTrafficAllKnown, Defaults.groundTrafficAllKnown, "PhobosRadio_SettingGroundTrafficAllKnownDesc".Translate());
         list.Check("PhobosRadio_SettingGroundTrafficPathfinder".Translate(), ref s.groundTrafficPathfinder, Defaults.groundTrafficPathfinder, "PhobosRadio_SettingGroundTrafficPathfinderDesc".Translate());
+        list.Check("PhobosRadio_SettingGroundTrafficAttack".Translate(), ref s.groundTrafficAttack, Defaults.groundTrafficAttack, "PhobosRadio_SettingGroundTrafficAttackDesc".Translate());
         // Radio 0.85.0: missile batteries (slice 4). Firing at raids on their way in is on; firing before a contact is identified is off.
         list.Section("PhobosRadio_SectionAirDefence".Translate());
         list.Check("PhobosRadio_SettingAirDefenceEngagesInbound".Translate(), ref s.airDefenceEngagesInbound, Defaults.airDefenceEngagesInbound,

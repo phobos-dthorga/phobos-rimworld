@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.354.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Meet traders on the road: trade with them, or attack them** (living region LR37, your card of 9 Dec 2026: attacking on by default).
+  Stop a caravan on a found trading party's tile and it gets **Trade** and **Attack** buttons. The party waits up to half a day for you.
+  Trade opens the game's own trade window, with goods of one of their faction's trader kinds. Attack makes their faction **hostile at once**,
+  as attacking one of their towns would, and your caravan goes in to fight the party's own people (traders, carriers and guards, with their
+  goods). **Their allies hear of it on the radio** and each think 10 worse of you; the radio log says who.
+- **New setting: Caravans may attack traders on the ground** (on). Off: you can only trade with them.
+
 ## [0.353.0] - 2026-12-09 - Draft
 
 ### Added

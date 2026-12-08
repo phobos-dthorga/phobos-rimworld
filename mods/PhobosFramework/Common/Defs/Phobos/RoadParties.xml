@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A fight with a trading party the player attacked on the road (Framework 0.558.0; living region LR37). RoadParties.Attack puts one on the world map. -->
+  <WorldObjectDef ParentName="Site">
+    <defName>PhobosRoad_Fight</defName>
+    <label>traders attacked</label>
+    <worldObjectClass>Phobos.Framework.WorldMap.WorldObject_PhobosRoadFight</worldObjectClass>
+  </WorldObjectDef>
+
+  <SitePartDef>
+    <defName>PhobosRoad_FightPart</defName>
+    <label>traders attacked</label>
+    <description>A trading party your caravan fell on, with the goods it carries.</description>
+    <workerClass>Phobos.Framework.WorldMap.SitePartWorker_PhobosRoadFight</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Ambush</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>Go to the {0}</approachOrderString>
+    <approachingReportString>Going to the {0}.</approachingReportString>
+    <arrivedLetter>Your caravan falls on the traders.</arrivedLetter>
+    <arrivedLetterDef>ThreatSmall</arrivedLetterDef>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>PhobosRoad_Fight</defName>
+    <linkWithSite>PhobosRoad_FightPart</linkWithSite>
+    <order>1600</order>
+    <genStep Class="Phobos.Framework.WorldMap.GenStep_PhobosRoadFight">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+    </genStep>
+  </GenStepDef>
+
+  <HistoryEventDef>
+    <defName>PhobosRoad_AttackedTraders</defName>
+    <label>attacked their traders on the road</label>
+  </HistoryEventDef>
+</Defs>

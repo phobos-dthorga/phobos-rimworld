@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.558.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Trading parties on the road can be met** (living region LR37, for the Radio Framework's traders on the ground). A caravan stopped on a
+  party's tile can trade with it in the game's own trade window, or attack it: the party's faction turns hostile as for a town attacked,
+  and the caravan fights the party's people, made as the game makes a trader caravan, on a map of its own. A party waits up to half a day
+  for a caravan stopped with it. The sending mod says whether attacking is allowed and hears of each attack.
+
 ## [0.557.0] - 2026-12-09 - Draft
 
 ### Added

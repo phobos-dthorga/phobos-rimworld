@@ -91,7 +91,12 @@ know of it**:
 | **People nearby** (a home or a caravan) | Parties passing within **1 tile** |
 
 - **Click one** to see whose it is, where it comes from and goes to, why, how far along it is, and how you know of it.
-- **They attack nobody**, and nothing yet happens when your caravans meet them.
+- **They attack nobody.**
+- **Meet them with a caravan.** Stop a caravan on a party's tile (it waits up to half a day for you) and it gets two buttons:
+  - **Trade**: the game's own trade window, with their goods.
+  - **Attack**: **their faction becomes hostile at once**, as if you had attacked one of their towns, and your caravan fights the party's
+    people for what they carry. **Their allies hear of it on the radio** and each think 10 worse of you.
+  - The setting **Caravans may attack traders on the ground** (on) takes the Attack button away.
 - **Some towns have a weekly run** to another town. Once your people have found two of its parties, **the radio log tells you the run is
   known**, and from then on **it tells you the week it does not come**, and why: something came down on the town from the air, its
   radio is silent, it is still short of people after a raid of theirs you beat, or nobody knows. It tells you when the run is back, and
@@ -99,7 +104,7 @@ know of it**:
 - **A hurt town sends nobody** for a while, on a run or otherwise.
 
 **Settings** (Radio, under The sky over the region): **Traders on the ground** (Few at first: up to three at once), **Show every trader on
-the ground** (off), and **Traders take the game's own way** (off: they keep to the roads).
+the ground** (off), **Traders take the game's own way** (off: they keep to the roads), and **Caravans may attack traders on the ground** (on).
 
 ### Looking back
 
