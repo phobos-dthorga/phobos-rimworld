@@ -13,7 +13,7 @@ namespace Phobos.Radio.UI;
 /// <summary>
 /// Ordering goods from a town (Radio 0.341.0; docs/development/mail-and-data-connections.md, MD17): its real stock with the game's own count box
 /// and arrows, the price agreed for one of each, how the goods come (each way greyed with its reason where the town lacks it), the delivery
-/// charge and the total, all before ordering. Presentation only: the order is one call to <see cref="TownGoods.Place"/>.
+/// charge and the total, all before ordering. Presentation only: the order is one call to <see cref="TownGoods.PlaceFromDesk"/>.
 /// </summary>
 public sealed class Dialog_PhobosTownGoods : KitDialog
 {
@@ -22,6 +22,8 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
     readonly Settlement town;
     readonly Map home;
     readonly Pawn caller;
+    /// <summary>The desk the caller places the order from (MD18 slice A): they are called there when not sitting at it; null when already on the line.</summary>
+    readonly Thing? desk;
     readonly List<TransferableOneWay> rows = new();
     readonly Dictionary<TransferableOneWay, float> prices = new();
     int way;
@@ -30,8 +32,9 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
     Vector2 scroll;
     float listHeight;
 
-    public Dialog_PhobosTownGoods(Settlement town, Map home, Pawn caller)
+    public Dialog_PhobosTownGoods(Settlement town, Map home, Pawn caller, Thing? desk = null)
     {
+        this.desk = desk;
         this.town = town;
         this.home = home;
         this.caller = caller;
@@ -128,7 +131,7 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
         string? refused = rows.Any(static row => row.CountToTransfer > 0) ? TownGoods.WayRefusal(town, home, way) : "PhobosRadioGoods_NothingChosen".Translate().Resolve();
         if (refused != null) TooltipHandler.TipRegion(button, refused);
         if (!Widgets.ButtonText(button, "PhobosRadioGoods_Place".Translate().Resolve(), active: refused == null) || refused != null) return;
-        if (TownGoods.Place(town, home, caller, way, Picks(), payAhead) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+        if (TownGoods.PlaceFromDesk(town, home, caller, desk, way, Picks(), payAhead) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
         else Close();
     }
 

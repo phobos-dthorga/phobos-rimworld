@@ -9,6 +9,14 @@
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 
+  <!-- A colonist called to a radio desk for a feature's step (Radio 0.346.0, MD18 slice A). -->
+  <JobDef>
+    <defName>PhobosRadio_DeskErrand</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosDeskErrand</driverClass>
+    <reportString>going to the radio desk.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
   <!-- A check-in's goodwill, named in the faction's goodwill history. -->
   <HistoryEventDef>
     <defName>PhobosRadio_CheckedInByRadio</defName>

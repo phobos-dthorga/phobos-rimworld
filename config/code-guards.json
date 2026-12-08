@@ -166,6 +166,22 @@
       ]
     },
     {
+      "id": "radio-desk-call",
+      "rule": "A feature that needs someone at a radio desk calls the most appropriate colonist to one, never refusing because nobody sits there (the owner, 9 Dec 2026).",
+      "use": "RadioDeskCall.Choose / Send with a DeskErrand (src/PhobosRadio/Services/RadioDeskCall.cs)",
+      "pattern": "AtDesks\\.FirstOrDefault\\(\\)",
+      "files": [
+        "src/PhobosRadio/**/*.cs",
+        "src/PhobosRadio.*/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Services/TraderCalls.cs",
+          "why": "a trader's own call coming in, heard by whoever is listening: no player action asks anyone to a desk"
+        }
+      ]
+    },
+    {
       "id": "caravan-hands",
       "rule": "Who in a caravan can be put to work is one rule: colonists and slaves of the player's, alive and up, never prisoners or guests.",
       "use": "Phobos.Framework.WorldMap.CaravanHands (src/PhobosFramework/WorldMap/CaravanHands.cs)",

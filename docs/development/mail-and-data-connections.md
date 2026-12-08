@@ -577,6 +577,18 @@ A picture of the page is drawn by the kit gallery's pictures run when built, for
 | The Ledger | A Transfers view (rows with a time strip of how far each has gone) and tile; the bands gain "Transfers and refunds"; the strip's colours add paid ahead (amber) and transfers (purple) |
 | Cost | The hourly look also checks transfers on their way (a handful at most). Saved: one small record per transfer on its way |
 
+### Slice A, as built: calling a colonist to the desk (9 Dec 2026)
+
+The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that needs someone at a radio desk calls the best colonist to one.
+
+| Piece | As built (agent's choices, for the owner to revise) |
+| --- | --- |
+| The helper | `RadioDeskCall` (radio core), held by the `radio-desk-call` code guard. **Who:** someone already seated at a working desk whose route passes goes first, with no walk; otherwise free colonists (`FreeForCall` to a desk: not drafted, in bed, on a call or in a lord's duty), not downed or in a mental state, the feature's skill first (Social by default), ties to the nearest. **Where:** the nearest working desk the colonist can reach whose route passes `RadioRoutes.AtDesk` for the feature's needs. **Then:** an ordered job, `PhobosRadio_DeskErrand`, whose seated step runs the feature's `DeskErrand` once; the errand is saved with the job |
+| Refusals | No working station; nobody free and able (or the first route reason met); out of reach. "Nobody is sitting there" is gone |
+| MD17 ordering by radio | The town tab's Order button picks the colonist and desk; the window opens with that colonist's prices. Place sends them, with a message; the goods leave the shop, the market counts the order (MD17 #4) and any pay-ahead is taken only when they sit. Interrupted, a message says nothing was taken. From an open call the negotiator is already on the line, so it is placed at once, as before |
+| Other "nobody at the desk" places | `TraderCalls` picks whoever is at a desk to hear a trader's own incoming call: no player action asks anyone, so it stays (the guard's one exception). `RadioWatch`'s pick is the watch itself. No other feature refused for an empty desk |
+| Cost | Nothing per tick. One look over the map's free colonists and stations when the tab draws the button and when the player acts; saved, one small errand per colonist on the way |
+
 ## Attribution and limits
 
 The owner's preferences above explain the direction; they do not show what RimWorld players in general prefer. **Tynan Sylvester and

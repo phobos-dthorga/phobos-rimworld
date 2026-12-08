@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.346.0] - 2026-12-09 - Draft
+
+### Changed
+
+- **Ordering from a town calls a colonist to the radio** (MD18 slice A; your rule of 9 Dec 2026). The Order button no longer needs someone
+  already sitting at a station: it picks the best free colonist (Social first, then whoever is nearest), and when you place the order
+  they walk to the nearest working station and place it as they sit down, with a message saying who went and why. If they are
+  interrupted on the way, a message says so and nothing is taken from the shop. It is still refused, with the reason, when there is no
+  working station, nobody is free and able, or no station reaches the town.
+
+### For modders
+
+- RadioDeskCall.Choose and Send, with a DeskErrand, call the most appropriate colonist to a desk for any feature; the radio-desk-call
+  code guard points new features at it.
+
 ## [0.345.0] - 2026-12-09 - Draft
 
 ### Added

@@ -101,21 +101,33 @@ public static class TownGoods
     /// <summary>Days a town holds goods for collection: longer for a town that trusts the colony by letter (MA14).</summary>
     public static int HoldDays(Settlement town) => TownPost.Stage(town) >= HoldsLongerFrom ? Rules.townGoodsHoldTrustedDays : Rules.townGoodsHoldDays;
 
-    /// <summary>A town on the world map the colony can order from now, by radio: the home whose stations reach it, and who is at a desk there.</summary>
-    public static (Map? Home, Pawn? Caller, string? Refused) ByRadio(Settlement town)
+    /// <summary>A town on the world map the colony can order from now, by radio: the home whose stations reach it, and the colonist and desk
+    /// to place it from. Since Radio 0.346.0 (MD18 slice A) nobody sitting at a desk is no refusal: the best colonist is called to one
+    /// (<see cref="RadioDeskCall"/>).</summary>
+    public static (Map? Home, Pawn? Caller, Thing? Desk, string? Refused) ByRadio(Settlement town)
     {
-        if (Refusal(town) is { } refused) return (null, null, refused);
+        if (Refusal(town) is { } refused) return (null, null, null, refused);
         Map? reached = null;
+        string? why = null;
         foreach (Map map in Find.Maps)
         {
             if (!map.IsPlayerHome || !RadioDiplomacy.InReach(map).Any(link => link.Settlement == town)) continue;
-            reached = map;
-            if (RadioWatch.Of(map).AtDesks.FirstOrDefault() is { } caller) return (map, caller, null);
+            reached ??= map;
+            (Pawn? caller, Thing? desk, string? none) = RadioDeskCall.Choose(map, RadioCallNeeds.FactionCall);
+            if (caller != null) return (map, caller, desk, null);
+            why ??= none;
         }
         return reached == null
-            ? (null, null, "PhobosRadioGoods_OutOfReach".Translate(town.LabelCap.Named("TOWN")).Resolve())
-            : (reached, null, "PhobosRadioGoods_NobodyAtDesk".Translate().Resolve());
+            ? (null, null, null, "PhobosRadioGoods_OutOfReach".Translate(town.LabelCap.Named("TOWN")).Resolve())
+            : (reached, null, null, why);
     }
+
+    /// <summary>Places the order now if the caller sits at the desk, or calls them there first (MD18 slice A): the order is placed, and the
+    /// market counts it, only when they sit. With no desk the caller is already on the line (an open call), and it is placed now.</summary>
+    public static string? PlaceFromDesk(Settlement town, Map home, Pawn caller, Thing? desk, int way, List<(Thing Thing, int Count)> picks, bool payAhead) => desk == null
+        ? Place(town, home, caller, way, picks, payAhead)
+        : RadioDeskCall.Send(caller, desk, new TownGoodsErrand { town = town, home = home, way = way, payAhead = payAhead,
+            things = picks.Select(static p => p.Thing).ToList(), counts = picks.Select(static p => p.Count).ToList() });
 
     // ---- Placing an order ----
 
@@ -637,5 +649,42 @@ internal static class Patch_TransferableUtility_TransferAsOne_TownGoods
     static void Postfix(Thing a, Thing b, ref bool __result)
     {
         if (__result && TownGoods.Holding && !TownGoods.SameRow(a, b)) __result = false;
+    }
+}
+
+/// <summary>An order waiting for its caller to sit at the radio desk (Radio 0.346.0, MD18 slice A). Nothing leaves the shop before then.</summary>
+public class TownGoodsErrand : DeskErrand
+{
+    public Settlement? town;
+    public Map? home;
+    public int way;
+    public bool payAhead;
+    public List<Thing> things = new();
+    public List<int> counts = new();
+
+    public override string? Run(Pawn pawn, Thing desk)
+    {
+        if (town == null || home == null) return Interrupted(pawn);
+        var picks = new List<(Thing, int)>();
+        for (int i = 0; i < things.Count && i < counts.Count; i++) if (things[i] != null) picks.Add((things[i], counts[i]));
+        if (Seen.Wants("radio.desk-call", pawn, "town-goods")) Seen.Note("radio.desk-call", pawn, town.LabelCap + " from " + desk.LabelShort, "town-goods");
+        return TownGoods.Place(town, home, pawn, way, picks, payAhead);
+    }
+
+    public override string Going(Pawn pawn) =>
+        "PhobosRadioGoods_GoingToDesk".Translate(pawn.LabelShort.Named("PAWN"), (town?.LabelCap ?? "?").Named("TOWN")).Resolve();
+
+    public override string Interrupted(Pawn pawn) =>
+        "PhobosRadioGoods_DeskInterrupted".Translate(pawn.LabelShort.Named("PAWN"), (town?.LabelCap ?? "?").Named("TOWN")).Resolve();
+
+    public override void ExposeData()
+    {
+        Scribe_References.Look(ref town, "PhobosRadio_Town");
+        Scribe_References.Look(ref home, "PhobosRadio_Home");
+        Scribe_Values.Look(ref way, "PhobosRadio_Way");
+        Scribe_Values.Look(ref payAhead, "PhobosRadio_PayAhead");
+        Scribe_Collections.Look(ref things, "PhobosRadio_Things", LookMode.Reference);
+        Scribe_Collections.Look(ref counts, "PhobosRadio_Counts", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) { things ??= new(); counts ??= new(); }
     }
 }

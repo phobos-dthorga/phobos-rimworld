@@ -132,17 +132,17 @@ public class WITab_PhobosTownRadio : KitWorldTab
             if (Widgets.ButtonText(row, label.Truncate(row.width - 8f))) TownHappenings.Mend(town);
     }
 
-    /// <summary>Ordering goods from the town by radio (Radio 0.341.0, MD17): greyed with its reason while no home reaches it, or nobody sits at a desk.</summary>
+    /// <summary>Ordering goods from the town by radio (Radio 0.341.0, MD17): greyed with its reason while no home reaches it, or nobody can be called to a desk (Radio 0.346.0).</summary>
     static void DrawOrder(Settlement town, Rect row)
     {
-        (Map? home, Pawn? caller, string? refused) = TownGoods.ByRadio(town);
+        (Map? home, Pawn? caller, Thing? desk, string? refused) = TownGoods.ByRadio(town);
         TooltipHandler.TipRegion(row, refused ?? "PhobosRadioGoods_TabTip".Translate(town.LabelCap.Named("TOWN"), caller!.LabelShort.Named("CALLER")).Resolve());
         // Pressed all the same, it says why not.
         using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
             if (Widgets.ButtonText(row, "PhobosRadioGoods_Tab".Translate().Resolve()))
             {
-                if (refused != null || home == null || caller == null) Messages.Message(refused ?? "", MessageTypeDefOf.RejectInput, historical: false);
-                else KitWindow.Open(new Dialog_PhobosTownGoods(town, home, caller));
+                if (refused != null || home == null || caller == null || desk == null) Messages.Message(refused ?? "", MessageTypeDefOf.RejectInput, historical: false);
+                else KitWindow.Open(new Dialog_PhobosTownGoods(town, home, caller, desk));
             }
     }
 

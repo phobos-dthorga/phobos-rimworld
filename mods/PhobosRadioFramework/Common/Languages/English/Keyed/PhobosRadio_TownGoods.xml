@@ -8,11 +8,12 @@
   <!-- Ways in -->
   <PhobosRadioGoods_CallOption>Order goods from {TOWN}</PhobosRadioGoods_CallOption>
   <PhobosRadioGoods_Tab>Order goods by radio</PhobosRadioGoods_Tab>
-  <PhobosRadioGoods_TabTip>Pick goods from what {TOWN} has for sale. {CALLER} places the order from a radio station.</PhobosRadioGoods_TabTip>
+  <PhobosRadioGoods_TabTip>Pick goods from what {TOWN} has for sale. {CALLER} places the order from a radio station, and is called to one if not already there.</PhobosRadioGoods_TabTip>
   <PhobosRadioGoods_Hostile>{TOWN} will not trade with you.</PhobosRadioGoods_Hostile>
   <PhobosRadioGoods_NotTrading>{TOWN} is not trading now.</PhobosRadioGoods_NotTrading>
   <PhobosRadioGoods_OutOfReach>None of your radio stations can reach {TOWN}.</PhobosRadioGoods_OutOfReach>
-  <PhobosRadioGoods_NobodyAtDesk>Nobody is at a radio station to place the order.</PhobosRadioGoods_NobodyAtDesk>
+  <PhobosRadioGoods_GoingToDesk>{PAWN} is going to the radio desk to place your order with {TOWN}.</PhobosRadioGoods_GoingToDesk>
+  <PhobosRadioGoods_DeskInterrupted>{PAWN} never reached the radio desk, so the order with {TOWN} was not placed. Nothing was taken from the shop.</PhobosRadioGoods_DeskInterrupted>
 
   <!-- The order window -->
   <PhobosRadioGoods_Title>Order goods from {TOWN}</PhobosRadioGoods_Title>

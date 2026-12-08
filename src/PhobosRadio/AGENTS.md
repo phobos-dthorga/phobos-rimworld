@@ -72,7 +72,7 @@ open again** (owner, 23 Nov 2026), after its time on the back burner from 9 Nov 
   code to come to said radio station"). "Nobody is at the desk" is never a refusal by itself: our code picks the most appropriate free
   colonist (able to talk and hear, the feature's skill first, then the nearest), sends them to the nearest working desk whose route passes,
   and the feature's step runs when they sit, with a message saying who was asked and why. Refusals that remain still say why (nobody able,
-  no working desk, out of reach). One shared helper does this; the first is planned in `.local/handoff/2026-12-09-md18-next.md`, slice A.
+  no working desk, out of reach). One shared helper does this: `RadioDeskCall` (Radio 0.346.0), held by the `radio-desk-call` code guard.
 
 ## Moved here from the root AGENTS.md (21 Nov 2026)
 

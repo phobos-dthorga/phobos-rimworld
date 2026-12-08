@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Calling the best colonist to a radio desk (Radio 0.346.0, MD18 slice A). -->
+  <PhobosRadioDeskCall_NoDesk>There is no working radio station here.</PhobosRadioDeskCall_NoDesk>
+  <PhobosRadioDeskCall_Nobody>Nobody here is free and able to go to a radio station.</PhobosRadioDeskCall_Nobody>
+</LanguageData>
