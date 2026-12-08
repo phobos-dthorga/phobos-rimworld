@@ -183,11 +183,7 @@ public static class TownGoods
         {
             int arrive = Find.TickManager.TicksGame + TravelTicks(town, home, way);
             (int ambush, Faction? by) = RadioDiplomacy.Ambush(home);
-            // A truck's driver sells as the town does; a caravan as one of its caravans.
-            TraderKindDef kind = way == WayTruck && town.TraderKind != null ? town.TraderKind
-                : faction.def.caravanTraderKinds.RandomElementByWeight(static k => k.CalculatedCommonality);
-            GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, home, kind, arrive, ambush, by, town.LabelCap)
-                { free = true, goodsOrder = order.id, truckFrom = way == WayTruck ? town : null });
+            SendOn(order, town, home, arrive, ambush, by);
             text = (way == WayTruck ? "PhobosRadioGoods_PlacedTruck" : "PhobosRadioGoods_PlacedCaravan").Translate(town.LabelCap.Named("TOWN"), order.goodsText.Named("GOODS"),
                 (arrive - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
         }
@@ -207,6 +203,16 @@ public static class TownGoods
             Seen.Note("radio.town-goods", caller, town.LabelCap + ": " + order.goodsText, variant,
                 new[] { new KeyValuePair<string, double>("charge", order.charge), new KeyValuePair<string, double>("goods", order.GoodsTotal) });
         return null;
+    }
+
+    /// <summary>Puts the order's caravan or truck on the road, to arrive then: a truck's driver sells as the town does, a caravan as one of its caravans.</summary>
+    static void SendOn(TownGoodsOrder order, Settlement town, Map home, int arrive, int ambush, Faction? by)
+    {
+        Faction faction = town.Faction;
+        TraderKindDef kind = order.way == WayTruck && town.TraderKind != null ? town.TraderKind
+            : faction.def.caravanTraderKinds.RandomElementByWeight(static k => k.CalculatedCommonality);
+        GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, home, kind, arrive, ambush, by, town.LabelCap)
+            { free = true, goodsOrder = order.id, truckFrom = order.way == WayTruck ? town : null });
     }
 
     /// <summary>
@@ -276,17 +282,99 @@ public static class TownGoods
     {
         if (Store?.Find(id) is not { state: TownGoodsOrder.Travelling } order) return;
         string goods = order.goodsText;
-        // MD18: what was paid ahead comes back to the account: nothing of it reached the colony.
+        LoseOrder(order, (ambushers == null
+            ? "PhobosRadioGoods_LostText".Translate(order.townName.Named("TOWN"), goods.Named("GOODS"))
+            : "PhobosRadioGoods_LostTextBy".Translate(order.townName.Named("TOWN"), goods.Named("GOODS"), ambushers.Name.Named("AMBUSHERS"))).Resolve(), "lost");
+    }
+
+    // ---- Rescue on the road (Radio 0.349.0, MD17 #3) ----
+
+    /// <summary>The name our attacks on the road go by in D'thorga Framework's <see cref="RoadAmbushes"/>.</summary>
+    internal const string RoadOwner = "radio.town-goods";
+
+    /// <summary>
+    /// Their caravan or truck, about to be lost, is attacked on the road instead (the owner's card, "window, then site"): halfway, where the colony
+    /// can go to help. Only when the setting is on, the order still on the road, a home's stations hear the town, and there is somebody hostile to both
+    /// and a place to put it; otherwise false, and it is lost as before. The storyteller's choices are untouched: the ambush was already rolled.
+    /// </summary>
+    internal static bool UnderAttack(RadioTraderOrder trip)
+    {
+        if (!RadioMod.Settings.saveAmbushedCouriers || Store?.Find(trip.goodsOrder) is not { state: TownGoodsOrder.Travelling } order
+            || order.town is not { Destroyed: false } town || town.Faction is not { } faction || order.home is not { } home || !Find.Maps.Contains(home)) return false;
+        if (!RadioDiplomacy.InReach(home).Any(link => link.Settlement == town)) return false;
+        if (RoadAmbushes.AttackersFor(faction, trip.ambusher) is not { } attackers || WorldPlaces.FreeMiddle(home.Tile, town.Tile, 3) is not { } at) return false;
+        int window = Mathf.RoundToInt(Rules.townGoodsRescueHours * GenDate.TicksPerHour);
+        var news = new RoadAmbushNews(RoadOwner, order.id, faction, attackers, at, order.way == WayTruck ? Rules.townGoodsTruckCouriers : Rules.townGoodsCaravanCouriers,
+            window, Mathf.RoundToInt(Rules.townGoodsLateDays * GenDate.TicksPerDay), Rules.townGoodsLateShare, StorytellerUtility.DefaultThreatPointsNow(home) * Rules.townGoodsRescuePoints);
+        if (RoadAmbushes.Make(news, order.held) is not { } site) return false;
+        order.state = TownGoodsOrder.UnderAttack;
+        order.site = site;
+        order.onwardTicks = TravelTicks(town, home, order.way) / 2;
+        Store.Changed();
+        string text = "PhobosRadioGoods_AttackText".Translate(order.townName.Named("TOWN"), order.goodsText.Named("GOODS"), attackers.Name.Named("ATTACKERS"),
+            WorldPlaces.Describe(site.Tile).Named("PLACE"), window.ToStringTicksToPeriod().Named("TIME")).Resolve();
+        Find.LetterStack.ReceiveLetter("PhobosRadioGoods_AttackLabel".Translate(order.townName.Named("TOWN")), text, LetterDefOf.ThreatSmall, new LookTargets(site), faction);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.town-goods-rescue", null, "call")) Seen.Note("radio.town-goods-rescue", null, order.townName + ": " + order.goodsText, "call");
+        return true;
+    }
+
+    /// <summary>D'thorga Framework tells how an attack ended: saved, the goods go on to the colony and the town thanks it; late, the order is lost.</summary>
+    internal static void RoadEnded(int id, RoadAmbushEnd end, List<Thing> back)
+    {
+        if (Store?.Find(id) is not { state: TownGoodsOrder.UnderAttack } order) return;
+        order.site = null;
+        if (end == RoadAmbushEnd.Late || order.town is not { Destroyed: false } town || order.home is not { } home || !Find.Maps.Contains(home))
+        {
+            foreach (Thing thing in back) thing.Destroy();
+            LoseOrder(order, "PhobosRadioGoods_HelpNeverCame".Translate(order.townName.Named("TOWN"), order.goodsText.Named("GOODS")).Resolve(), "rescue late");
+            return;
+        }
+        // What came through, at the price agreed for its kind of thing (stacks may have joined on the ground).
+        var priceOf = new Dictionary<ThingDef, float>();
+        for (int i = 0; i < order.goods.Count && i < order.prices.Count; i++) priceOf[order.goods[i].def] = order.prices[i];
+        order.goods.Clear();
+        order.prices.Clear();
+        foreach (Thing thing in back)
+        {
+            if (!order.held.TryAdd(thing, canMergeWithExistingStacks: false)) { thing.Destroy(); continue; }
+            order.goods.Add(thing);
+            order.prices.Add(priceOf.TryGetValue(thing.def, out float price) ? price : thing.MarketValue);
+        }
+        order.state = TownGoodsOrder.Travelling;
+        Store.Changed();
+        int goodwill = Rules.townGoodsRescueGoodwill;
+        FactionThanks.Give(town.Faction, goodwill, RoadAmbushDefOf.PhobosRoad_Rescued);
+        string text;
+        if (order.goods.Count == 0)
+        {
+            text = "PhobosRadioGoods_SavedNothing".Translate(order.townName.Named("TOWN"), goodwill.Named("GOODWILL")).Resolve();
+            LoseOrder(order, text, "rescued empty", letter: false);
+        }
+        else
+        {
+            SendOn(order, town, home, Find.TickManager.TicksGame + order.onwardTicks, 0, null);
+            text = "PhobosRadioGoods_Saved".Translate(order.townName.Named("TOWN"), GoodsText(order.goods).Named("GOODS"), order.onwardTicks.ToStringTicksToPeriod().Named("TIME"),
+                goodwill.Named("GOODWILL")).Resolve();
+        }
+        Find.LetterStack.ReceiveLetter("PhobosRadioGoods_SavedLabel".Translate(order.townName.Named("TOWN")), text, LetterDefOf.PositiveEvent, new LookTargets(town), town.Faction);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.town-goods-rescue", null, "saved")) Seen.Note("radio.town-goods-rescue", null, order.townName + ": " + order.goodsText, "saved");
+    }
+
+    /// <summary>An order that will never come: what was paid ahead comes back to the account (MD18), the goods are gone, the town writes.</summary>
+    static void LoseOrder(TownGoodsOrder order, string text, string variant, bool letter = true)
+    {
+        string goods = order.goodsText;
         CreditUnion.Refund(order.town, order.town?.Faction, order.townName, order.paid);
         order.held.ClearAndDestroyContents();
         Store!.Remove(order);
-        string text = (ambushers == null
-            ? "PhobosRadioGoods_LostText".Translate(order.townName.Named("TOWN"), goods.Named("GOODS"))
-            : "PhobosRadioGoods_LostTextBy".Translate(order.townName.Named("TOWN"), goods.Named("GOODS"), ambushers.Name.Named("AMBUSHERS"))).Resolve();
+        if (variant != "lost" && Seen.Wants("radio.town-goods-rescue", null, variant)) Seen.Note("radio.town-goods-rescue", null, order.townName + ": " + goods, variant);
+        if (!letter) return;
         Find.LetterStack.ReceiveLetter("PhobosRadioGoods_LostLabel".Translate(order.townName.Named("TOWN")), text, LetterDefOf.NegativeEvent,
             order.town is { Destroyed: false } town ? new LookTargets(town) : LookTargets.Invalid, order.town?.Faction);
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioGoods_LogLost".Translate(order.townName.Named("TOWN"), goods.Named("GOODS")).Resolve());
-        if (Seen.Wants("radio.town-goods", null, "lost")) Seen.Note("radio.town-goods", null, order.townName + ": " + goods, "lost");
+        if (variant == "lost" && Seen.Wants("radio.town-goods", null, "lost")) Seen.Note("radio.town-goods", null, order.townName + ": " + goods, "lost");
     }
 
     // ---- The trade window ----
@@ -371,6 +459,11 @@ public static class TownGoods
                 else if (order.carrier is not { Dead: false } carrier || !carrier.SpawnedOrAnyParentSpawned || carrier.MapHeld != order.home || townGone)
                     End(order, "PhobosRadioGoods_LeftUnbought".Translate(order.townName.Named("TOWN"), GoodsText(order.goods).Named("GOODS")).Resolve(), "back on sale");
                 break;
+            case TownGoodsOrder.UnderAttack:
+                // The place went without telling us (removed by another mod, or a load that lost it): the order is lost.
+                if (order.site is not { Destroyed: false })
+                    LoseOrder(order, "PhobosRadioGoods_HelpNeverCame".Translate(order.townName.Named("TOWN"), order.goodsText.Named("GOODS")).Resolve(), "rescue late");
+                break;
             case TownGoodsOrder.Holding:
                 order.Prune();
                 if (order.goods.Count == 0) Store?.Remove(order);
@@ -417,8 +510,13 @@ public static class TownGoods
 /// </summary>
 public sealed class TownGoodsOrder : IExposable, IThingHolder
 {
-    /// <summary>Where it stands: on the road (goods held here), with their caravan's trader on the home map, or held at the town.</summary>
-    public const int Travelling = 0, Arrived = 1, Holding = 2;
+    /// <summary>Where it stands: on the road (goods held here), with their caravan's trader on the home map, held at the town, or under attack on
+    /// the road with its goods at the place of the attack (Radio 0.349.0, MD17 #3). Saved: a new state goes last.</summary>
+    public const int Travelling = 0, Arrived = 1, Holding = 2, UnderAttack = 3;
+
+    /// <summary>MD17 #3: the place of the attack, while it is under attack; and how long the rest of the way takes once saved.</summary>
+    public WorldObject? site;
+    public int onwardTicks;
 
     public int id;
     public Settlement? town;
@@ -503,6 +601,8 @@ public sealed class TownGoodsOrder : IExposable, IThingHolder
     /// <summary>Drops what is no longer the order's: bought, eaten, destroyed.</summary>
     public void Prune()
     {
+        // Under attack, the goods are at the place of the attack: the order knows them again only if they are saved.
+        if (state == UnderAttack) return;
         for (int i = goods.Count - 1; i >= 0; i--)
         {
             if (Holds(goods[i])) continue;
@@ -536,6 +636,8 @@ public sealed class TownGoodsOrder : IExposable, IThingHolder
         Scribe_References.Look(ref carrier, "PhobosCarrier");
         Scribe_Values.Look(ref promise, "PhobosPromise");
         Scribe_Values.Look(ref holdUntil, "PhobosHoldUntil");
+        Scribe_References.Look(ref site, "PhobosSite");
+        Scribe_Values.Look(ref onwardTicks, "PhobosOnwardTicks");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             held ??= new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
@@ -566,7 +668,12 @@ public class GameComponent_PhobosTownGoods : GameComponent
     bool stale = true;
 
     // Radio 0.343.0 (MD17 #2): D'thorga Framework asks whether a truck of ours still has goods to sell, by this name.
-    public GameComponent_PhobosTownGoods(Game game) => TownTrucks.Register(TownGoods.TruckOwner, TownGoods.TruckWanted);
+    // Radio 0.349.0 (MD17 #3): and tells how an attack on the road ended, by this name.
+    public GameComponent_PhobosTownGoods(Game game)
+    {
+        TownTrucks.Register(TownGoods.TruckOwner, TownGoods.TruckWanted);
+        RoadAmbushes.Register(TownGoods.RoadOwner, TownGoods.RoadEnded);
+    }
 
     public static GameComponent_PhobosTownGoods? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosTownGoods>();
 

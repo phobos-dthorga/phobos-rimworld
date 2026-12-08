@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- An attack on somebody's goods on the road, for the player to go to (Framework 0.555.0; MD17 #3). RoadAmbushes.Make puts one on the world map. -->
+  <WorldObjectDef ParentName="Site">
+    <defName>PhobosRoad_Ambush</defName>
+    <label>attack on the road</label>
+    <worldObjectClass>Phobos.Framework.Trade.WorldObject_PhobosRoadAmbush</worldObjectClass>
+  </WorldObjectDef>
+
+  <SitePartDef>
+    <defName>PhobosRoad_AmbushPart</defName>
+    <label>attack on the road</label>
+    <description>Couriers on the road are under attack here, with the goods they carry.</description>
+    <workerClass>Phobos.Framework.Trade.SitePartWorker_PhobosRoadAmbush</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Ambush</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>Go to the {0}</approachOrderString>
+    <approachingReportString>Going to the {0}.</approachingReportString>
+    <arrivedLetter>You have reached the attack on the road.</arrivedLetter>
+    <arrivedLetterDef>ThreatSmall</arrivedLetterDef>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>PhobosRoad_Ambush</defName>
+    <linkWithSite>PhobosRoad_AmbushPart</linkWithSite>
+    <order>1600</order>
+    <genStep Class="Phobos.Framework.Trade.GenStep_PhobosRoadAmbush">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+    </genStep>
+  </GenStepDef>
+
+  <HistoryEventDef>
+    <defName>PhobosRoad_Rescued</defName>
+    <label>saved their couriers on the road</label>
+  </HistoryEventDef>
+</Defs>

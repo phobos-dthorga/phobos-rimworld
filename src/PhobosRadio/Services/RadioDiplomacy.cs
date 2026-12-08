@@ -434,6 +434,8 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
                 // Radio 0.341.0 (MD17): a caravan bringing ordered goods is told of in the town's own letter, the goods lost with it.
                 if (order.goodsOrder > 0)
                 {
+                    // Radio 0.349.0 (MD17 #3): heard by the colony, the couriers hold out on the road for a while, for it to come and help.
+                    if (TownGoods.UnderAttack(order)) continue;
                     TownGoods.Lost(order.goodsOrder, order.ambusher);
                     if (Seen.Wants("radio.trader-ambushed", null, "lost")) Seen.Note("radio.trader-ambushed", null, order.faction.Name, "lost");
                     continue;

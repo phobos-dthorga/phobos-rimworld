@@ -66,4 +66,13 @@
   <PhobosRadio_SettingMarketsRememberDesc>Towns remember what you order from them. A town your orders have nearly emptied of something says so on the trade net, and towns near it sell that a little dearer for a while. A town you order from often counts you a regular: a little off its prices, and now and then a call by radio with what it has.</PhobosRadio_SettingMarketsRememberDesc>
   <PhobosRadioMarket_Regular>{TOWN} counts you a regular after {DEALS} orders: {PERCENT}% off its prices for {DAYS} days, and it will call now and then with what it has.</PhobosRadioMarket_Regular>
   <PhobosRadioMarket_Offer>{TOWN} calls its regulars: it has {PLENTY} for sale.</PhobosRadioMarket_Offer>
+  <!-- MD17 #3, rescue on the road (Radio 0.349.0). -->
+  <PhobosRadio_SettingSaveCouriers>Save ambushed couriers</PhobosRadio_SettingSaveCouriers>
+  <PhobosRadio_SettingSaveCouriersDesc>When the caravan or truck bringing goods you ordered is attacked on the road, and your radios can hear its town, the town calls for help instead of simply losing the order. Get a caravan there in time and fight beside the couriers to save them and the goods; arrive late and only what the attackers left is there, guarded. Colonists you send can be hurt or killed. Off, the order is lost as before.</PhobosRadio_SettingSaveCouriersDesc>
+  <PhobosRadioGoods_AttackLabel>Couriers under attack: {TOWN}</PhobosRadioGoods_AttackLabel>
+  <PhobosRadioGoods_AttackText>A call on the radio from {TOWN}:\n\nOur couriers bringing your {GOODS} are under attack by {ATTACKERS}, {PLACE}. They can hold out for about {TIME}.\n\nIf you can get people there in time, fight beside them: what they still have will come on to you. Late, they will be gone, and the attackers will guard what they leave.</PhobosRadioGoods_AttackText>
+  <PhobosRadioGoods_Saved>A letter from {TOWN}:\n\nOur couriers are alive because of you. They are on their way again with {GOODS}, and should reach you in about {TIME}.\n\nWe will not forget this. ({GOODWILL} goodwill)</PhobosRadioGoods_Saved>
+  <PhobosRadioGoods_SavedNothing>A letter from {TOWN}:\n\nOur couriers are alive because of you, though nothing of your order was left to bring. Anything you paid ahead is back in your account.\n\nWe will not forget this. ({GOODWILL} goodwill)</PhobosRadioGoods_SavedNothing>
+  <PhobosRadioGoods_SavedLabel>Couriers saved: {TOWN}</PhobosRadioGoods_SavedLabel>
+  <PhobosRadioGoods_HelpNeverCame>A letter from {TOWN}:\n\nOur couriers bringing your {GOODS} could not hold out, and help did not come in time. The order is lost.\n\nWhat the attackers left lies where they were attacked, for a few days.\n\n(Nothing was paid for the goods, or what was paid ahead is back in your account.)</PhobosRadioGoods_HelpNeverCame>
 </LanguageData>

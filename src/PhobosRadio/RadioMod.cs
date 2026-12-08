@@ -353,6 +353,13 @@ public class RadioSettings : ModSettings
     public bool townGoods = true;
 
     /// <summary>
+    /// Whether a lost order's couriers call for help instead (Radio 0.349.0, MD17 #3): the town radios that they are under attack on the road, and a
+    /// caravan of the colony's that gets there within the window can save them and the goods. High risk (colonists sent can die); on by the owner's
+    /// word (9 Dec 2026), for the first-load setup wizard to put before every player.
+    /// </summary>
+    public bool saveAmbushedCouriers = true;
+
+    /// <summary>
     /// Whether the colony can join towns' credit unions and keep silver there, with its Ledger page on the bottom bar (Radio 0.342.0, MD18).
     /// Moderate risk: when a town falls, part of the account is lost. On.
     /// </summary>
@@ -465,6 +472,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref traderHelpOnRoad, "traderHelpOnRoad", true);
         Scribe_Values.Look(ref townOrders, "townOrders", true);
         Scribe_Values.Look(ref townGoods, "townGoods", true);
+        Scribe_Values.Look(ref saveAmbushedCouriers, "saveAmbushedCouriers", true);
         Scribe_Values.Look(ref creditUnions, "creditUnions", true);
         Scribe_Values.Look(ref marketsRemember, "marketsRemember", true);
         Scribe_Values.Look(ref callForLoad, "callForLoad", true);
@@ -596,6 +604,8 @@ public class RadioMod : SettingsBookMod
             defaults.traderHelpOnRoad);
         Tick("radio.townOrders", "PhobosRadio_SettingTownOrders", () => Settings.townOrders, x => Settings.townOrders = x, defaults.townOrders);
         Tick("radio.townGoods", "PhobosRadio_SettingTownGoods", () => Settings.townGoods, x => Settings.townGoods = x, defaults.townGoods);
+        Tick("radio.saveAmbushedCouriers", "PhobosRadio_SettingSaveCouriers", () => Settings.saveAmbushedCouriers, x => Settings.saveAmbushedCouriers = x,
+            defaults.saveAmbushedCouriers);
         Tick("radio.creditUnions", "PhobosRadio_SettingCreditUnions", () => Settings.creditUnions, x => Settings.creditUnions = x, defaults.creditUnions);
         Tick("radio.marketsRemember", "PhobosRadio_SettingMarketsRemember", () => Settings.marketsRemember, x => Settings.marketsRemember = x, defaults.marketsRemember);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
@@ -809,6 +819,7 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingTraderHelpOnRoadDesc".Translate());
         list.Check("PhobosRadio_SettingTownOrders".Translate(), ref s.townOrders, Defaults.townOrders, "PhobosRadio_SettingTownOrdersDesc".Translate());
         list.Check("PhobosRadio_SettingTownGoods".Translate(), ref s.townGoods, Defaults.townGoods, "PhobosRadio_SettingTownGoodsDesc".Translate());
+        list.Check("PhobosRadio_SettingSaveCouriers".Translate(), ref s.saveAmbushedCouriers, Defaults.saveAmbushedCouriers, "PhobosRadio_SettingSaveCouriersDesc".Translate());
         list.Check("PhobosRadio_SettingCreditUnions".Translate(), ref s.creditUnions, Defaults.creditUnions, "PhobosRadio_SettingCreditUnionsDesc".Translate());
         list.Check("PhobosRadio_SettingMarketsRemember".Translate(), ref s.marketsRemember, Defaults.marketsRemember, "PhobosRadio_SettingMarketsRememberDesc".Translate());
         list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,

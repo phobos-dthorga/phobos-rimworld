@@ -995,6 +995,10 @@ public class RadioRulesDef : Def
     public float townGoodsTruckPerTile = 4f, townGoodsTruckTimeShare = 0.5f;
     /// <summary>MD17 #2 [A]: the longest their truck waits at the colony for its goods to be bought, in game hours.</summary>
     public float townGoodsTruckStayHours = 12f;
+    /// <summary>MD17 #3, rescue on the road (Radio 0.349.0) [A]: hours the couriers hold out; days the place stays after; the share of the goods
+    /// left there then; goodwill for saving them; their number by caravan and by truck; the attackers' strength as a share of the home's raid points.</summary>
+    public float townGoodsRescueHours = 6f, townGoodsLateDays = 3f, townGoodsLateShare = 0.5f, townGoodsRescuePoints = 0.6f;
+    public int townGoodsRescueGoodwill = 5, townGoodsCaravanCouriers = 3, townGoodsTruckCouriers = 2;
     /// <summary>MD17 #4, a market that remembers (Radio 0.345.0) [A]: days an order's goods are remembered; the share of a good's stock orders must take to leave a town short of it.</summary>
     public float marketMemoryDays = 15f, marketShortShare = 0.75f;
     /// <summary>MD17 #4 [A]: how near a town must be, in tiles, to sell dearer what its neighbour is short of; the rise for each short neighbour, and the most.</summary>

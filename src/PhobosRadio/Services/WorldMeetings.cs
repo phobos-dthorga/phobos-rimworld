@@ -57,18 +57,7 @@ public sealed class WorldLetterMeeting : WorldLetterWorker
     }
 
     /// <summary>A free place near the middle of the way between two, or null.</summary>
-    static PlanetTile? Middle(Map home, Settlement town)
-    {
-        if (!Find.WorldReachability.CanReach(home.Tile, town.Tile)) return null;
-        using WorldPath path = home.Tile.Layer.Pather.FindPath(home.Tile, town.Tile, null);
-        if (!path.Found || path.NodeCount < 4) return null;
-        List<PlanetTile> nodes = path.NodesReversed;
-        int middle = nodes.Count / 2;
-        for (int off = 0; off <= AroundMiddle; off++)
-            foreach (int i in new[] { middle - off, middle + off })
-                if (i > 0 && i < nodes.Count - 1 && !Find.WorldObjects.AnyWorldObjectAt(nodes[i])) return nodes[i];
-        return null;
-    }
+    static PlanetTile? Middle(Map home, Settlement town) => WorldPlaces.FreeMiddle(home.Tile, town.Tile, AroundMiddle);
 
     /// <summary>An enemy writes it in the town's name, where there is one, and another town to hand it in at. [Simplification: that town takes in anybody's letters.]</summary>
     static void Forge(WorldAffair affair, Settlement town, Map home)

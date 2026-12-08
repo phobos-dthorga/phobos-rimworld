@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.555.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Attacks on the road** (for MD17 #3 in the Radio Framework). A place on the world map where somebody's couriers hold out against
+  attackers with the goods they carry. Go there within the time they can hold out and fight beside them; win while one still stands, and the
+  goods still on the ground go on with them. After that time, part of the goods lies there under guard for a few days.
+
+### For modders
+
+- RoadAmbushes.Make puts such a place on the world map, and RoadAmbushes.Register tells its sender how it ended, by name, as
+  TownTrucks does. RoadAmbushes.AttackersFor picks who attacks. WorldPlaces.FreeMiddle finds a free tile near the middle of the way
+  between two places (moved from the Radio Framework's world meetings).
+
 ## [0.554.1] - 2026-12-09 - Draft
 
 ### Fixed

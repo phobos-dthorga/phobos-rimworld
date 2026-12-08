@@ -165,6 +165,20 @@ by radio** on the town's page on the world map. **The town must be in reach of a
 
 Setting: **Order goods from towns**, on.
 
+### Couriers attacked on the road
+
+**When raiders stop the caravan or truck bringing your order, and your radios hear its town, the town calls for help.** A letter names
+the attackers and the place, about halfway along the road, and **its couriers can hold out for about 6 hours**. Send a caravan there and
+fight beside them:
+
+- **Beat the attackers while a courier still stands**: they go on to you with whatever of the goods is still on the ground (what you
+  picked up yourselves is yours), in about half the trip's time, and **the town thanks you with 5 goodwill**.
+- **Too late, or every courier falls**: the order is lost. **About half the goods stay there for 3 days, guarded** by some of the
+  attackers, and what you take is yours. Anything you paid ahead comes back to your account.
+- **Nobody goes**: the order is lost, and the town writes that help never came.
+
+**Colonists you send can be hurt or killed.** Setting: **Save ambushed couriers**, on. Off, an ambushed order is simply lost.
+
 ### Markets that remember
 
 **Towns remember what you order.** Order most of a good a town has and, from the next day, **it says on the trade net it is short of

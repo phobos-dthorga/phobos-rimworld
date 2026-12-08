@@ -1,6 +1,6 @@
 # Mail and data: work, services and consequences
 
-**Status (8 Dec 2026):** MD3 (production orders) is built (Radio 0.340.0); MD17 is built in its caravan, collect and truck ways (Radio 0.343.0), its #3 and #4 designed; MD18 is in progress; the other ideas are records only. Eighteen ideas (MD1-MD18: fourteen between our mods, four with other authors'
+**Status (8 Dec 2026):** MD3 (production orders) is built (Radio 0.340.0); MD17 is built in its caravan, collect and truck ways (Radio 0.343.0), with #4 (Radio 0.345.0) and #3 (Radio 0.349.0); MD18 is in progress; the other ideas are records only. Eighteen ideas (MD1-MD18: fourteen between our mods, four with other authors'
 mods), each placed beside the mail already built (MA rows) and the NPC radio ideas (NU rows) it meets. The owner chose **MD3, production
 orders, as the first mail slice**, after the NPC radio trader call (8 Dec 2026), then **MD17, ordering goods from towns** (outlined with
 the owner's picks); neither is designed in detail yet. MD18, bank accounts and transfers, is an idea. No setting is added.
@@ -272,7 +272,7 @@ Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
 
 
 **Status:** chosen by the owner, to follow MD3; first slice designed with the owner's cards (below). **Built 8 Dec 2026 (Radio 0.341.0), all but the
-truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **Their truck is built (Radio 0.343.0, Framework 0.553.0)**: [as built](#their-truck-as-built-radio-03430-with-framework-05530-8-dec-2026). **#4, a market that remembers, is built (Radio 0.345.0); #3, rescue on the road, is designed, on by default by the owner's word, not built**. **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-first-slice-built), chosen and designed.
+truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **Their truck is built (Radio 0.343.0, Framework 0.553.0)**: [as built](#their-truck-as-built-radio-03430-with-framework-05530-8-dec-2026). **#4, a market that remembers, is built (Radio 0.345.0); #3, rescue on the road, is built (Radio 0.349.0, Framework 0.555.0), on by default by the owner's word**. **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-first-slice-built), chosen and designed.
 
 **The owner's idea** (8 Dec 2026): "a way, similar to 1b, where you can request goods of pretty much any available type within your game in
 Rimworld from others, provided that they are selling said goods. I'm just unsure of how to handle delivery; pods are the easiest, but I
@@ -372,7 +372,7 @@ Code: `src/PhobosFramework/Trade/TownTrucks.cs` (the core's hook), `src/PhobosFr
 - **What a next game would need:** the core's hook (`TownTrucks`) is game-free in shape: a service that drives in, a sender asked by name
   whether it is still wanted. A next game supplies its own driving.
 
-### #3: rescue on the road (designed 8 Dec 2026, from the owner's card; not built; on by default, the owner's exception)
+### #3: rescue on the road (designed 8 Dec 2026, from the owner's card; built: Radio 0.349.0 with Framework 0.555.0, 9 Dec 2026; on by default, the owner's exception)
 
 **The owner's card (8 Dec 2026):** "Window, then site": the town radios that its caravan or truck is under attack, with a stated window; reach it
 in time and the goods and people are saved; late, a site with what is left. RimMarket is inspiration only ([study](vte-banking-study.md#convoys-for-md17)).
@@ -398,6 +398,25 @@ in time and the goods and people are saved; late, a site with what is left. RimM
 - **Cost:** nothing per tick. One order at a time can be under attack per home [A]; the window is checked by the order's hourly look; the
   site is the game's own map, made only when a caravan enters it. Saved: the order's state (under attack, until when, the site).
 - **What a next game would need:** nothing generic; it is RimWorld's site and map machinery.
+
+**As built (Radio 0.349.0 with Framework 0.555.0, row 2148):** the design above, on the owner's word of 9 Dec 2026 ("Let's build the
+what could come next"). Code: `src/PhobosRadio/Services/TownGoods.cs` (`UnderAttack`, `RoadEnded`), and the place itself, game-free of
+who sends what, in Framework's `src/PhobosFramework/Trade/RoadAmbushes.cs` (FD21's crash site the pattern). Setting **Save ambushed couriers**, on.
+- **When the call comes [agent's choice]:** at the moment the caravan would have arrived, not halfway through its trip; the place is still
+  halfway along the world path (`WorldPlaces.FreeMiddle`, moved into the Framework from the Radio's world meetings), and once saved the
+  rest of the way takes half the whole trip.
+- **Heard by:** the order's own home, when its stations reach the town (the same reach as ordering); not every home.
+- **Who attacks:** the faction that overheard the order, where it is hostile to both the colony and the couriers; else another such
+  faction; with none, the order is lost as before.
+- **The couriers [A]:** 3 for a caravan, 2 for a truck, of the town's faction, holding by the goods; a truck's run has no vehicle on the
+  site's map **[agent's choice, simplification]**. The attackers: the game's combat group at **0.6 [A]** of the home's raid points (half of
+  that guarding after the window). All authored figures are in the radio rules (`townGoodsRescue*`, `townGoodsLate*`, `townGoods*Couriers`).
+- **Saved:** whatever of the goods still lies on the ground goes on with the couriers at its agreed price; what the colony picked up is
+  its own. Saving the couriers when nothing was left ends the order with thanks, and any payment ahead comes back.
+- **Left before it was over,** or every courier fell: the order is lost; what lies there is the colony's.
+- **Not built:** "one order at a time under attack per home" was not needed (each order has its own place).
+- **Cost, as built:** nothing per tick; each place looks every 250 ticks at its window (and on its map at who stands); one world path when
+  the call is made.
 
 ### #4: a market that remembers what you buy (built: Radio 0.345.0 with Framework 0.554.0, 9 Dec 2026)
 

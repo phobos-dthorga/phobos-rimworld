@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.349.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Couriers attacked on the road can be saved** (MD17 #3, your card "window, then site"). When the caravan or truck bringing goods you
+  ordered would be lost to an ambush, and your radios hear its town, the town calls instead: its couriers are holding out halfway along
+  the road, for about 6 hours. Send a caravan and fight beside them. Drive the attackers off while a courier still stands, and they go on
+  to you with what is left on the ground, in about half the time the whole way takes, and the town gives 5 goodwill and a letter of
+  thanks. Arrive late, or let every courier fall, and the order is lost: the attackers leave about half the goods there, guarded, for 3
+  days, and what you take is yours. Anything you paid ahead comes back to your account. Nobody sent means the order is lost, as before,
+  with a letter saying help never came.
+- **New setting: Save ambushed couriers**, on. Off, an ambushed order is lost as before. Colonists you send can be hurt or killed: it is on
+  by your word of 9 Dec 2026, for the first-load setup wizard to offer the choice to every player.
+
 ## [0.348.0] - 2026-12-09 - Draft
 
 ### Changed

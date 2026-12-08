@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- An attack on goods on the road (Framework 0.555.0, MD17 #3). -->
+  <PhobosRoad_AmbushArrived>{FACTION}'s couriers are holding out here against {ATTACKERS}, with the goods they carry.\n\nDrive the attackers off while one of the couriers still stands, and they go on their way with what is left on the ground. Anything you pick up yourselves is yours.</PhobosRoad_AmbushArrived>
+  <PhobosRoad_AmbushArrivedLate>The couriers of {FACTION} are gone. {ATTACKERS} left some of them to guard what they did not carry off.\n\nWhat you take from here is yours.</PhobosRoad_AmbushArrivedLate>
+  <PhobosRoad_AmbushInspect>Under attack by {ATTACKERS}. The couriers can hold out for about {TIME} more.</PhobosRoad_AmbushInspect>
+  <PhobosRoad_AmbushInspectLate>The couriers are gone. Some goods are left, guarded.</PhobosRoad_AmbushInspectLate>
+</LanguageData>

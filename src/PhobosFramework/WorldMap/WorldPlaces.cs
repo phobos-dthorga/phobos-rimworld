@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -85,6 +86,24 @@ public static class WorldPlaces
         }
         if (nearest != null) tiles = best;
         return nearest;
+    }
+
+    /// <summary>
+    /// A free tile near the middle of the way between two places, by the game's own world path, or null where there is no way or it is too short
+    /// (moved here from the Radio's world meetings for MD17 #3, Framework 0.555.0). Looks up to <paramref name="around"/> steps either side of the middle.
+    /// Cost: one world path, when asked.
+    /// </summary>
+    public static PlanetTile? FreeMiddle(PlanetTile from, PlanetTile to, int around)
+    {
+        if (!SameLayer(from, to) || !Find.WorldReachability.CanReach(from, to)) return null;
+        using WorldPath path = from.Layer.Pather.FindPath(from, to, null);
+        if (!path.Found || path.NodeCount < 4) return null;
+        List<PlanetTile> nodes = path.NodesReversed;
+        int middle = nodes.Count / 2;
+        for (int off = 0; off <= around; off++)
+            foreach (int i in new[] { middle - off, middle + off })
+                if (i > 0 && i < nodes.Count - 1 && !Find.WorldObjects.AnyWorldObjectAt(nodes[i])) return nodes[i];
+        return null;
     }
 
     /// <summary>A distance in tiles, in the player's words: whole kilometres (WorldScaleRule).</summary>

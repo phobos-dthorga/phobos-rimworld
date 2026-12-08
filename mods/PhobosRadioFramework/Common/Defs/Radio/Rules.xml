@@ -306,6 +306,14 @@
     <townGoodsTruckPerTile>4</townGoodsTruckPerTile>
     <townGoodsTruckTimeShare>0.5</townGoodsTruckTimeShare>
     <townGoodsTruckStayHours>12</townGoodsTruckStayHours>
+    <!-- MD17 #3, rescue on the road (Radio 0.349.0) [authored, from the design of 8 Dec 2026, for the owner to revise]. -->
+    <townGoodsRescueHours>6</townGoodsRescueHours>
+    <townGoodsLateDays>3</townGoodsLateDays>
+    <townGoodsLateShare>0.5</townGoodsLateShare>
+    <townGoodsRescuePoints>0.6</townGoodsRescuePoints>
+    <townGoodsRescueGoodwill>5</townGoodsRescueGoodwill>
+    <townGoodsCaravanCouriers>3</townGoodsCaravanCouriers>
+    <townGoodsTruckCouriers>2</townGoodsTruckCouriers>
     <!-- MD17 #4, a market that remembers (Radio 0.345.0) [authored, from the design of 8 Dec 2026, for the owner to revise]. -->
     <marketMemoryDays>15</marketMemoryDays>
     <marketShortShare>0.75</marketShortShare>
