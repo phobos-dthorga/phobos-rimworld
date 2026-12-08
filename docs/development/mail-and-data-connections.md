@@ -683,6 +683,41 @@ The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that nee
 | Nowhere to leave it | A courier's town gone or hostile on arrival: the silver comes back to the home's trade drop spot, with a message. A transfer for joining whose town is gone goes back to its account |
 | Cost | Nothing per tick. The hourly look over transfers covers couriers too (a handful at most). Saved: on the transfer record, the town joined, a courier flag, who robbed it, and the home |
 
+### Slice D: loans, the owner's cards (9 Dec 2026)
+
+| Question | Options offered | The owner's choice |
+| --- | --- | --- |
+| How big a loan, and from what? | By trust, from the town's vault: about a quarter at "familiar", half at "trusted", never more than it holds (agent's lean); by balance, up to twice it (as VTE's long-term loan); a few fixed sizes unlocked by trust | **By trust, from the vault** |
+| What a loan costs, and how it is paid back | A flat fee agreed up front (about 10% for 30 days, 15% for 60), repaid from the account as deposits come (agent's lean); daily interest growing until repaid; a flat fee, repaid by hand only | **Daily interest**, and the owner's direction: "a reasonably realistic economy as part of the living world mechanism we are developing that reacts to events at appropriate scales as they happen. There'll be booms, busts, recessions, perhaps a stock market even [...] all be interconnected [...] several levels deep into each other." Third-party libraries welcome where one serves |
+| A loan not repaid by its due day (several allowed) | Frozen and no new loans from that faction (agent's lean); goodwill drops (VTE: -100 at once; lean about -15, then monthly); the town's letters cool a stage (MA14); debt collectors after a long time, through the storyteller's own incident | **All four**, "chosen as appropriate and [reacting] accordingly as measured for the situation at hand, perhaps even by how the economy is even performing currently too" |
+| The wait between loans, and a setting | A loan's full term before the next from that faction, even if repaid early, enforced in the service and saved, with a setting "Credit union loans", on (agent's lean); the wait, no setting; one loan at a time only | **The term-length wait, and the setting** |
+
+### Slice D: loans, designed (agent's design from the cards, for the owner to revise)
+
+| Piece | Design [A: agent's figures and choices] |
+| --- | --- |
+| Who lends | A town where the colony is a member, not frozen, at "familiar" or closer (MA14). One open loan per faction; **the next only once the last loan's term has passed since it was taken**, even if repaid early (VTE's fix, held in the service and saved, never only in a window) |
+| How much | Up to the stage's share of the town's **vault** [A: 25% at familiar, 50% at trusted], so a poor town lends little and a deposit-rich one more; paid out of the vault into the account, never made from nothing. A term chosen from 15, 30 or 60 days [A] |
+| Interest | **Daily, simple, on what is still owed** [A: simple, not compounding, so the debt reads plainly], at a yearly rate made of a base [A: 12% a year] **times the economy's mood for that town**, a single figure that is 1 until the living economy exists (below). Shown before taking, as a daily figure and as the total if repaid on the due day |
+| Paying back | Each day, what the account holds above its share pays the interest first, then the principal [A: automatic, as the agent's lean on the cost card offered; no card answer said by hand only]. A **Repay** button on the Ledger pays more at once from that account. Deposits by any way (caravan, courier, transfer) feed it through the account |
+| Missed: measured, not fixed | Overdue, the response grows with **how late, how much is owed against the town's vault, and the economy's mood**, as the owner asked: (1) at once, the account is frozen for taking out and no town of that faction lends; (2) after a week [A], goodwill falls by an amount scaled by the debt's weight (about 5 to 15 [A]) and again each month it stays unpaid; (3) after a month [A], the town's tie by letter (MA14) slips a stage; (4) after four months [A], when the debt is heavy for the town, a **debt collection** becomes possible as the storyteller's own ordinary raid with a reason given to it (never forced or resized: the storyteller rule in `src/AGENTS.md`), the debt cleared by what is taken. Lighter debts in good times stop at the first steps; heavy ones in hard times go further sooner |
+| The economy's seam | `LoanRule` (game-free, Framework `Rules/`, tested) takes a **mood** figure for every sum: rate, limit and how fast missed steps come. Until the living economy is designed, mood is 1 everywhere. When it is, booms lower rates and soften steps, busts raise them, and a town's own fortunes (its vault, the market memory of MD17 #4, raids, a fall) feed its mood. Nothing in loans needs rewriting then |
+| The Ledger | A Loans view (`KitViews`): each loan's owed figure, daily interest, due date and a `KitTimeStrip` of its term, overdue in the caution colour; Take a loan and Repay on an account's row, each greyed with its reason |
+| Setting | **"Credit union loans"**, on (the owner's card). Risk: **moderate** (a missed loan costs goodwill and a town's trust, and may bring collectors), graded by the agent, the owner's card confirming a setting |
+| Cost | Nothing per tick. The daily look the accounts already make adds one sum per open loan (a handful at most). Saved: one small record per loan, and one date per faction for the wait |
+| What a next game would need | `LoanRule` is game-free; a game supplies its towns, its trust stages, its own goodwill and its storyteller's raid as adapters |
+
+### A living economy (the owner's direction, 9 Dec 2026): not designed yet
+
+The owner's answer on interest asks for an economy that reacts to events at their own scale (booms, busts, recessions, perhaps a stock
+market), each system feeding the others several levels deep. **It is its own record when designed**, not a part of MD18; loans meet it
+only through the mood seam above. The pieces already built that it would grow from: MD17 #4's market memory (towns remember the colony's
+buying), the living region's traders on the ground (LR32-LR37), the credit unions' vaults, and towns' falls. On libraries (the owner
+asked): **the agent's lean is none for the simulation itself**, since an economy of a few dozen towns is a small set of our own rules,
+cheapest written as game-free `Rules/` with tests; **Math.NET Numerics** (MIT) is the one worth asking to add, if the design wants
+random walks or mean-reverting prices (an Ornstein-Uhlenbeck process for a town's prices, for example), and it is a question for that
+design, not for loans.
+
 The owner's preferences above explain the direction; they do not show what RimWorld players in general prefer. **Tynan Sylvester and
 Ludeon Studios** describe RimWorld's story-generating intent on the [official game site](https://rimworldgame.com/); that is a statement of
 design intent, not a survey or an endorsement of these proposals. The four other authors and their Workshop pages are named beside MD13 to
