@@ -272,7 +272,7 @@ Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
 
 
 **Status:** chosen by the owner, to follow MD3; first slice designed with the owner's cards (below). **Built 8 Dec 2026 (Radio 0.341.0), all but the
-truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-designed-not-built), chosen and designed.
+truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-steps-1-2-and-4-built), chosen and designed.
 
 **The owner's idea** (8 Dec 2026): "a way, similar to 1b, where you can request goods of pretty much any available type within your game in
 Rimworld from others, provided that they are selling said goods. I'm just unsure of how to handle delivery; pods are the easiest, but I
@@ -394,9 +394,9 @@ trade window's patches) and `src/PhobosRadio/UI/Dialog_PhobosTownGoods.cs` (the 
   caravan comes; declares 1.7; not installed), or **Vanilla Trading Expanded's own contracts**. **Ask the owner which it was** before
   studying it.
 
-## MD18: the town credit union (chosen 8 Dec 2026, designed, not built)
+## MD18: the town credit union (chosen 8 Dec 2026; steps 1, 2 and 4 built)
 
-**Status:** chosen by the owner on 8 Dec 2026 ("I love your ideas"), designed from the cards below; not built. The anchor
+**Status:** chosen by the owner on 8 Dec 2026 ("I love your ideas"), designed from the cards below. Steps 1, 2 and 4 of the first slice built the same day (Radio 0.342.0, Framework 0.552.0, rows 2134-2137); step 3 (transfers, globe arcs, paying ahead) next. The anchor
 `#md18-bank-accounts-and-transfers-idea-8-dec-2026` is kept below for older links.
 
 <a id="md18-bank-accounts-and-transfers-idea-8-dec-2026"></a>
@@ -473,6 +473,19 @@ A picture of the page is drawn by the kit gallery's pictures run when built, for
 2. Membership and deposits at a town, statements by mail, the "Ledger" page (tiles, rows, time strip).
 3. Transfers, globe arcs, and paying MD17 orders ahead.
 4. A town's fall. Loans and the VTE tie-in stay later slices.
+
+### First slice, as built (8 Dec 2026: steps 1, 2 and 4)
+
+| Piece | As built (agent's choices, for the owner to revise) |
+| --- | --- |
+| The rule | `LedgerRule` in the Framework's `Rules/`, game-free with tests: the tie to join, the quarter's dividend (rounded down, so never above the rate), a transfer's fee by distance (for step 3), what is free above the share, the part honoured after a fall, whether a figure is behind, whole quarters due (never negative, so a load never pays twice) |
+| Joining | At the town's page, "Credit union", with a caravan of the colony's at the town carrying the 50-silver share; the town at "known" or closer (MA14). Joining in person only for now: by letter waits for step 3's transfers |
+| Deposits and wealth | **Settled from the design's open question**: silver paid in is destroyed and kept as a figure in the account, and made again when taken out, so it is out of colony wealth (and raid points) by construction. No courier deposits yet |
+| Statements | Written after every change and with each dividend; by radio within the hour where `SatelliteMail.RadioWay` finds a way, else by road at the caravan's pace (`TownGoods.TravelTicks`). They arrive as letters in the mailbox from "<town> credit union"; an older statement arriving late tells nothing new. Not yet jammed or lost on the way: they ride a timer, not the mail's carriers |
+| Dividend | 2% a year, paid each quadrum (15 days) on the daily look, from nothing for now: **not yet from the town's own silver**, as the design says; a later piece |
+| A town's fall | The daily look: a town destroyed or no longer its faction's. Its faction's nearest town, if any and not hostile, takes the honoured part (50%, 75% when the town trusted the colony at the last look) as a new account; the rest is lost; a letter says which. A town cut off by war does not freeze it yet |
+| The Ledger | `MainTabWindow_PhobosLedger` (a `KitMainTab`): `KitTiles` (held as last heard, accounts, statements on the way, next dividend), a `KitViews` strip (Accounts; Where it came from), `KitRows` with an edge by trust and a pill, the balance faint and dated when behind, a `KitTimeStrip` of 60 days (each change a mark, the unknown stretch faint), and `KitBands` from paid in, dividends and honoured to each account. Its button's picture is the game's silver until our own icon is drawn |
+| Cost | Nothing per tick: one hourly look at statements on their way while any account is open, a daily look for dividends and falls; the page rebuilds its tiles only when the books change. Saved: one record per account with its last 40 entries |
 
 ## Attribution and limits
 

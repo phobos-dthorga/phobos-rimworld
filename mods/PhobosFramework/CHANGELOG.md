@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.552.0] - 2026-12-08 - Draft
+
+### For modders
+
+- **LedgerRule, the sums of an account at a town's credit union** (MD18, for D'thorga Radio Framework 0.342.0): the joining tie, the
+  quarter's dividend rounded down, a transfer's fee by distance, what may be taken out above the joining share, the part honoured when a
+  town falls, whether a statement is behind, and whole quarters due. Game-free, with tests.
+
+### Fixed
+
+- **A vehicle's radar no longer misses the radio's jammer check while a save loads.** Listing the radars on a map could set up a
+  vehicle's systems for the first time, which asked the radio for the same list again and got an empty one. A radar whose vehicle has not
+  set up its systems yet now waits for the vehicle's first moment of play, about a second.
+- **The screens check no longer saves black pictures as taken.** A screen the game could not read (on night run 28, all 24 of them) is
+  now passed over with the reason, so a run that saw nothing says so.
+
 ## [0.551.1] - 2026-12-08 - Draft
 
 ### Fixed

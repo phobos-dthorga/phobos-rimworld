@@ -470,6 +470,24 @@
       "caravan gone": [{"key": "radio.town-goods", "variant": "back on sale"}]
     }},
     "2133": [{"key": "radio.town-goods", "variant": "lost"}],
+    "2134": [{"key": "radio.credit-union", "variant": "joined"}],
+    "2135": {"parts": {
+      "paid in": [{"key": "radio.credit-union", "variant": "paid in"}],
+      "taken out": [{"key": "radio.credit-union", "variant": "taken out"}],
+      "left": [{"key": "radio.credit-union", "variant": "left"}]
+    }},
+    "2136": [{"key": "radio.credit-union", "variant": "statement"}],
+    "2137": {"parts": {
+      "dividend": [{"key": "radio.credit-union", "variant": "dividend"}],
+      "fell": [{"key": "radio.credit-union", "variant": "fell"}]
+    }},
+    "2140": {"parts": {
+      "ordered": [{"key": "radio.town-goods", "variant": "placed truck"}],
+      "drove in": [{"key": "vehicles.town-truck", "variant": "arrived"}],
+      "parked": [{"key": "vehicles.town-truck", "variant": "parked"}],
+      "goods handed": [{"key": "radio.town-goods", "variant": "arrived truck"}],
+      "drove off": [{"key": "vehicles.town-truck", "variant": "left"}]
+    }},
     "2129": {"parts": {
       "accepted": [{"key": "radio.town-order", "variant": "collect"}],
       "they came": [{"key": "radio.town-order", "variant": "collect came"}]

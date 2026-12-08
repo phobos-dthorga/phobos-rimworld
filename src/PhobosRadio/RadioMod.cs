@@ -353,6 +353,12 @@ public class RadioSettings : ModSettings
     public bool townGoods = true;
 
     /// <summary>
+    /// Whether the colony can join towns' credit unions and keep silver there, with its Ledger page on the bottom bar (Radio 0.342.0, MD18).
+    /// Moderate risk: when a town falls, part of the account is lost. On.
+    /// </summary>
+    public bool creditUnions = true;
+
+    /// <summary>
     /// Whether a colonist on a hand-held with loose stacks around them, far out, calls a loop vehicle to pick up the load (Radio 0.83.0, RN18;
     /// needs Vehicle Framework and the route kit). Low risk (a loop runs late), so on.
     /// </summary>
@@ -457,6 +463,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref traderHelpOnRoad, "traderHelpOnRoad", true);
         Scribe_Values.Look(ref townOrders, "townOrders", true);
         Scribe_Values.Look(ref townGoods, "townGoods", true);
+        Scribe_Values.Look(ref creditUnions, "creditUnions", true);
         Scribe_Values.Look(ref callForLoad, "callForLoad", true);
         Scribe_Values.Look(ref tradeByRadio, "tradeByRadio", true);
         Scribe_Values.Look(ref logbookColumns, "logbookColumns", false);
@@ -586,6 +593,7 @@ public class RadioMod : SettingsBookMod
             defaults.traderHelpOnRoad);
         Tick("radio.townOrders", "PhobosRadio_SettingTownOrders", () => Settings.townOrders, x => Settings.townOrders = x, defaults.townOrders);
         Tick("radio.townGoods", "PhobosRadio_SettingTownGoods", () => Settings.townGoods, x => Settings.townGoods = x, defaults.townGoods);
+        Tick("radio.creditUnions", "PhobosRadio_SettingCreditUnions", () => Settings.creditUnions, x => Settings.creditUnions = x, defaults.creditUnions);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
         Tick("radio.tradeByRadio", "PhobosRadio_SettingTradeByRadio", () => Settings.tradeByRadio, x => Settings.tradeByRadio = x, defaults.tradeByRadio);
         Tick("radio.watchForEveryone", "PhobosRadio_SettingWatchForEveryone", () => Settings.watchForEveryone, x => Settings.watchForEveryone = x,
@@ -797,6 +805,7 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingTraderHelpOnRoadDesc".Translate());
         list.Check("PhobosRadio_SettingTownOrders".Translate(), ref s.townOrders, Defaults.townOrders, "PhobosRadio_SettingTownOrdersDesc".Translate());
         list.Check("PhobosRadio_SettingTownGoods".Translate(), ref s.townGoods, Defaults.townGoods, "PhobosRadio_SettingTownGoodsDesc".Translate());
+        list.Check("PhobosRadio_SettingCreditUnions".Translate(), ref s.creditUnions, Defaults.creditUnions, "PhobosRadio_SettingCreditUnionsDesc".Translate());
         list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,
             "PhobosRadio_SettingForewarningsDesc".Translate());
         // Radio 0.160.0: research together with a town by mail, on until turned off.

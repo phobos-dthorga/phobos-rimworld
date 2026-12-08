@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- MD18 the town credit union (Radio 0.342.0). -->
+  <PhobosRadio_SettingCreditUnions>Town credit unions</PhobosRadio_SettingCreditUnions>
+  <PhobosRadio_SettingCreditUnionsDesc>Join a friendly town's credit union and keep silver there, paid in and taken out by a caravan of yours at the town. Silver kept there is out of your colony's wealth and out of raiders' reach, and earns a small dividend each quarter. You know each balance as of the last statement the town sent you. If the town falls, its faction's next town honours only part of your account. The Ledger on the bottom bar shows every account.</PhobosRadio_SettingCreditUnionsDesc>
+
+  <!-- The town's page and the counter -->
+  <PhobosRadioBank_Tab>Credit union</PhobosRadioBank_Tab>
+  <PhobosRadioBank_TabMember>Your account: {BALANCE} silver as of {DATE}.</PhobosRadioBank_TabMember>
+  <PhobosRadioBank_TabNotMember>Join the town's credit union with a caravan of yours at the town.</PhobosRadioBank_TabNotMember>
+  <PhobosRadioBank_Title>{TOWN} credit union</PhobosRadioBank_Title>
+  <PhobosRadioBank_IntroJoin>The people of {TOWN} keep their silver together and lend to each other. A colony they know may join: the joining share of {SHARE} silver stays in your account until you leave.</PhobosRadioBank_IntroJoin>
+  <PhobosRadioBank_IntroMember>Your caravan at {TOWN} can pay silver into your account or take it out.</PhobosRadioBank_IntroMember>
+  <PhobosRadioBank_TileBalance>In their books</PhobosRadioBank_TileBalance>
+  <PhobosRadioBank_TileBalanceTip>Your balance as the clerk reads it at the counter.</PhobosRadioBank_TileBalanceTip>
+  <PhobosRadioBank_TileFree>Can be taken out</PhobosRadioBank_TileFree>
+  <PhobosRadioBank_TileFreeTip>Everything but the joining share of {SHARE} silver, which stays until you leave.</PhobosRadioBank_TileFreeTip>
+  <PhobosRadioBank_TileCaravan>Caravan's silver</PhobosRadioBank_TileCaravan>
+  <PhobosRadioBank_Amount>Amount</PhobosRadioBank_Amount>
+  <PhobosRadioBank_Join>Join</PhobosRadioBank_Join>
+  <PhobosRadioBank_PayIn>Pay in</PhobosRadioBank_PayIn>
+  <PhobosRadioBank_TakeOut>Take out</PhobosRadioBank_TakeOut>
+  <PhobosRadioBank_Leave>Leave, take everything</PhobosRadioBank_Leave>
+
+  <!-- Refusals -->
+  <PhobosRadioBank_Off>Town credit unions are switched off in the Radio Framework's settings.</PhobosRadioBank_Off>
+  <PhobosRadioBank_NoTown>The town is gone.</PhobosRadioBank_NoTown>
+  <PhobosRadioBank_Hostile>{TOWN} is hostile to you.</PhobosRadioBank_Hostile>
+  <PhobosRadioBank_Member>You are already a member at {TOWN}.</PhobosRadioBank_Member>
+  <PhobosRadioBank_NotMember>You are not a member at {TOWN}.</PhobosRadioBank_NotMember>
+  <PhobosRadioBank_NotKnown>{TOWN} does not know you well enough yet. Exchange letters with them first.</PhobosRadioBank_NotKnown>
+  <PhobosRadioBank_NoCaravan>None of your caravans is at {TOWN}.</PhobosRadioBank_NoCaravan>
+  <PhobosRadioBank_ShareShort>Your caravan needs {SHARE} silver for the joining share.</PhobosRadioBank_ShareShort>
+  <PhobosRadioBank_NoAmount>Choose an amount above nothing.</PhobosRadioBank_NoAmount>
+  <PhobosRadioBank_CaravanShort>Your caravan carries only {SILVER} silver.</PhobosRadioBank_CaravanShort>
+  <PhobosRadioBank_AccountShort>Only {FREE} silver can be taken out: the joining share of {SHARE} stays until you leave.</PhobosRadioBank_AccountShort>
+
+  <!-- What happened -->
+  <PhobosRadioBank_Joined>You joined the credit union of {TOWN} with a share of {SHARE} silver.</PhobosRadioBank_Joined>
+  <PhobosRadioBank_PaidIn>Paid {AMOUNT} silver into your account at {TOWN}. Their books now show {BALANCE}.</PhobosRadioBank_PaidIn>
+  <PhobosRadioBank_TookOut>Took {AMOUNT} silver out of your account at {TOWN}. Their books now show {BALANCE}.</PhobosRadioBank_TookOut>
+  <PhobosRadioBank_Left>You left the credit union of {TOWN} and took all {AMOUNT} silver.</PhobosRadioBank_Left>
+
+  <!-- Statements by mail -->
+  <PhobosRadioBank_Sender>{TOWN} credit union</PhobosRadioBank_Sender>
+  <PhobosRadioBank_StatementSubject>Your statement from {TOWN}</PhobosRadioBank_StatementSubject>
+  <PhobosRadioBank_StatementWords>On {DATE}, your account at the {TOWN} credit union stood at {BALANCE} silver, of which {FREE} can be taken out.</PhobosRadioBank_StatementWords>
+  <PhobosRadioBank_NoStatement>no statement yet</PhobosRadioBank_NoStatement>
+
+  <!-- A town falls -->
+  <PhobosRadioBank_FellLabel>{TOWN} has fallen</PhobosRadioBank_FellLabel>
+  <PhobosRadioBank_FellPart>{TOWN} has fallen, and your account of {BALANCE} silver with it. {NEXT} honours {HONOURED} silver of it and has opened an account for you there. {LOST} silver is lost.</PhobosRadioBank_FellPart>
+  <PhobosRadioBank_FellAll>{TOWN} has fallen, and no town of theirs is left to honour your account. All {BALANCE} silver is lost.</PhobosRadioBank_FellAll>
+
+  <!-- The Ledger -->
+  <PhobosLedger_Title>Ledger</PhobosLedger_Title>
+  <PhobosLedger_ViewAccounts>Accounts</PhobosLedger_ViewAccounts>
+  <PhobosLedger_ViewFlow>Where it came from</PhobosLedger_ViewFlow>
+  <PhobosLedger_ViewFlowTip>The silver each account holds, by what put it there: paid in, dividends, or honoured after a town fell.</PhobosLedger_ViewFlowTip>
+  <PhobosLedger_None>You have no accounts. Open a town's page on the world map and press Credit union while a caravan of yours is there.</PhobosLedger_None>
+  <PhobosLedger_NoFlow>Nothing has been paid in yet.</PhobosLedger_NoFlow>
+  <PhobosLedger_TileKnown>Held, as last heard</PhobosLedger_TileKnown>
+  <PhobosLedger_TileKnownTip>The sum of every account as its last statement gave it.</PhobosLedger_TileKnownTip>
+  <PhobosLedger_TileAccounts>Accounts</PhobosLedger_TileAccounts>
+  <PhobosLedger_TileOnWay>Statements on the way</PhobosLedger_TileOnWay>
+  <PhobosLedger_TileOnWayTip>Letters the credit unions have written that have not reached you yet. By radio they come within the hour; by road, at a caravan's pace.</PhobosLedger_TileOnWayTip>
+  <PhobosLedger_TileDividend>Next dividend</PhobosLedger_TileDividend>
+  <PhobosLedger_TileDividendTip>Members are paid {RATE}% of their balance a year, a quarter of it each quadrum.</PhobosLedger_TileDividendTip>
+  <PhobosLedger_Days>in {DAYS} days</PhobosLedger_Days>
+  <PhobosLedger_Member>member</PhobosLedger_Member>
+  <PhobosLedger_Trusted>trusted</PhobosLedger_Trusted>
+  <PhobosLedger_AsOf>as of {DATE}</PhobosLedger_AsOf>
+  <PhobosLedger_Behind>(changed since)</PhobosLedger_Behind>
+  <PhobosLedger_BalanceTip>Their books show {BOOKS} silver, including your joining share of {SHARE}. What you see here is the last statement that reached you.</PhobosLedger_BalanceTip>
+  <PhobosLedger_StripTip>The last {DAYS} days: green paid in, amber taken out, blue dividends, red honoured after a fall. The faint stretch is time since your last statement.</PhobosLedger_StripTip>
+  <PhobosLedger_FlowPaidIn>Paid in</PhobosLedger_FlowPaidIn>
+  <PhobosLedger_FlowDividend>Dividends</PhobosLedger_FlowDividend>
+  <PhobosLedger_FlowHonoured>Honoured after a fall</PhobosLedger_FlowHonoured>
+</LanguageData>

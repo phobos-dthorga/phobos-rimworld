@@ -345,7 +345,7 @@ public static class CarriedRadarEmitters
         IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
         for (int i = 0; i < pawns.Count; i++)
         {
-            if (pawns[i] is not VehiclePawn vehicle || CarriedRadars.Of(vehicle) is not { } radar || !CarriedRadars.Transmitting(vehicle)) continue;
+            if (pawns[i] is not VehiclePawn vehicle || CarriedRadars.Of(vehicle) is not { } radar || !CarriedRadars.Transmitting(vehicle, buildSystems: false)) continue;
             yield return Of(vehicle, radar);
         }
     }
@@ -356,7 +356,7 @@ public static class CarriedRadarEmitters
         foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
         {
             if (place is not AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } || CarriedRadars.Of(vehicle) is not { } radar
-                || !CarriedRadars.Transmitting(vehicle)) continue;
+                || !CarriedRadars.Transmitting(vehicle, buildSystems: false)) continue;
             yield return Of(vehicle, radar);
         }
     }

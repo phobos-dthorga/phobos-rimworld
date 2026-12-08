@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.342.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Town credit unions, and the Ledger** (MD18, the first part, from your cards of 8 Dec 2026). Join a friendly town's credit union with a
+  caravan of yours at the town, once the town knows you by letter: press **Credit union** on its page on the world map. The joining share
+  of 50 silver stays in the account until you leave. Your caravan there pays silver in or takes it out; silver kept there is out of your
+  colony's wealth and out of raiders' reach. The town writes a statement after every change, by radio within the hour where you have a way,
+  else by road, and you know each balance only as of the last statement that came. Members are paid 2% a year, a quarter of it each quadrum.
+  If the town falls, its faction's nearest town honours half your account, three quarters if the town trusted you, and the rest is lost.
+  **The Ledger**, a new page on the bottom bar, shows every account: totals, each balance as last heard (faint and dated when it changed
+  since), its last 60 days on a time strip, and where the silver came from. New setting, on: Town credit unions.
+
+### Compatibility and limits
+
+- Transfers between accounts, paying an order from a town ahead from your account, and arcs on the globe come in the next part; loans
+  later. The Ledger's button uses the game's silver picture until art of our own is picked.
+
 ## [0.341.0] - 2026-12-08 - Draft
 
 ### Added

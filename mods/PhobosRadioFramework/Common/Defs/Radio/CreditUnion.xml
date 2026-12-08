@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- MD18 the town credit union (Radio 0.342.0): the Ledger's button on the bottom bar. Its picture is the game's own silver, set at start-up
+       (MainTabWindow_PhobosLedger.cs), until art of our own is picked. -->
+  <MainButtonDef>
+    <defName>PhobosLedger</defName>
+    <label>ledger</label>
+    <description>Your accounts at towns' credit unions: each balance as the last statement gave it, what came in and went out, and the dividend due.</description>
+    <tabWindowClass>Phobos.Radio.UI.MainTabWindow_PhobosLedger</tabWindowClass>
+    <workerClass>Phobos.Radio.UI.MainButtonWorker_PhobosLedger</workerClass>
+    <order>67</order>
+    <validWithoutMap>true</validWithoutMap>
+    <hotKey>PhobosMainTab_Ledger</hotKey>
+  </MainButtonDef>
+
+  <!-- A key for the Ledger in the game's own list of main tab keys, with none set by default, so it takes none another mod uses. -->
+  <KeyBindingDef>
+    <defName>PhobosMainTab_Ledger</defName>
+    <label>toggle ledger tab</label>
+    <category>MainTabs</category>
+  </KeyBindingDef>
+</Defs>

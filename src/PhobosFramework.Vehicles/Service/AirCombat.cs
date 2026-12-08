@@ -103,9 +103,12 @@ public static class AirCombat
     /// jammed blinds a radar but does not stop it sending, and standby is decided from this, so neither may be asked here: asking them made
     /// "transmitting" ask the map's emitters, which ask "transmitting" again, a loop that overflowed the stack on loading a save.
     /// </summary>
-    internal static bool RadarSetWorks(VehiclePawn vehicle)
+    /// <param name="buildSystems">False for a reader that runs inside the emitter list (Framework 0.552.0): building the systems there asks the radio net,
+    /// which asks the emitter list again. Unbuilt, the set counts as not working until the vehicle's first tick builds them.</param>
+    internal static bool RadarSetWorks(VehiclePawn vehicle, bool buildSystems = true)
     {
         if (Systems(vehicle) is not { Usable: true } comp) return false;
+        if (!buildSystems && !comp.StatesBuilt) return false;
         _ = comp.States;
         return comp.TryGetQuantity(RadarQuantity, out float value) && value >= WorkingFrom;
     }

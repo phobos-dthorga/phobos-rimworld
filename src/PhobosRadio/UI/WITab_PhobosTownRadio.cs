@@ -42,6 +42,7 @@ public class WITab_PhobosTownRadio : KitWorldTab
             if (!card.State.NullOrEmpty()) left += Text.CalcHeight(card.State, LeftWidth) + Gap;
             if (Buttons(town)) left += Button + Gap;
             if (RadioMod.Settings.townGoods) left += Button + Gap;
+            if (RadioMod.Settings.creditUnions) left += Button + Gap;
             float right = 34f + Text.CalcHeight(PastHint(card), RightWidth);
             foreach ((int _, string words) in card.Past) right += Text.CalcHeight(words, RightWidth - YearWidth) + Gap;
             return KitTab.Margin * 2f + Mathf.Max(left, right) + TownYearsView.HeightFor(town);
@@ -92,6 +93,11 @@ public class WITab_PhobosTownRadio : KitWorldTab
             DrawOrder(town, new Rect(area.x, y, area.width, Button));
             y += Button + Gap;
         }
+        if (RadioMod.Settings.creditUnions)
+        {
+            DrawBank(town, new Rect(area.x, y, area.width, Button));
+            y += Button + Gap;
+        }
         using (new TextBlock(KitColours.Quiet)) Paragraph(Hint(town), area, ref y);
         DrawPast(town, TownRadios.CardOf(town), new Rect(area.xMax + Between, area.y, RightWidth, area.height));
         if (years > 0f) TownYearsView.Draw(town, new Rect(rect.x, area.yMax, rect.width, years));
@@ -137,6 +143,19 @@ public class WITab_PhobosTownRadio : KitWorldTab
             {
                 if (refused != null || home == null || caller == null) Messages.Message(refused ?? "", MessageTypeDefOf.RejectInput, historical: false);
                 else KitWindow.Open(new Dialog_PhobosTownGoods(town, home, caller));
+            }
+    }
+
+    /// <summary>MD18 (Radio 0.342.0): the credit union's counter, with the account as last heard; greyed with its reason where it cannot open.</summary>
+    static void DrawBank(Settlement town, Rect row)
+    {
+        string? refused = CreditUnion.Refusal(town);
+        TooltipHandler.TipRegion(row, refused ?? CreditUnion.TabLine(town));
+        using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
+            if (Widgets.ButtonText(row, "PhobosRadioBank_Tab".Translate().Resolve()))
+            {
+                if (refused != null) Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+                else KitWindow.Open(new Dialog_PhobosCreditUnion(town));
             }
     }
 

@@ -1161,6 +1161,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         Vehicle.statHandler.MarkAllDirty();
     }
 
+    /// <summary>Whether its systems have been built yet (Framework 0.552.0): a reader that must not build them, such as an emitter source, asks first.</summary>
+    public bool StatesBuilt => states != null;
+
     void EnsureStates()
     {
         if (states != null || !Usable) return;

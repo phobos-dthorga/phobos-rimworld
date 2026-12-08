@@ -1,0 +1,456 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Items;
+using Phobos.Framework.Mail;
+using Phobos.Framework.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>
+/// The town credit union (Radio 0.342.0; docs/development/mail-and-data-connections.md, MD18, with the owner's cards of 8 Dec 2026). The colony
+/// <b>joins</b> a town's credit union, at a town that knows it by letter (MA14), with a joining share that stays until it leaves. Silver is
+/// paid in and taken out by a caravan of the colony's at the town: paid in, it leaves the caravan and is only a figure in the town's books, so
+/// it is out of the colony's wealth and out of a raider's reach. The colony knows its balance <b>as of the last statement</b> that reached it:
+/// the credit union writes after every change and with each quarter's dividend, and the letter comes by radio where there is a way, else by
+/// road. When a town falls, the faction's nearest other town honours part of the account (more when the town trusted the colony) and the
+/// rest is lost (the owner's card).
+/// <para>Cost: nothing per tick. Once a game hour, a look at the statements on their way (a handful at most) while any account is open;
+/// once a day, the dividend and the towns' fates. The Ledger page draws only while open, from saved figures. Saved: one small record per
+/// account, its last 40 entries and its statements on their way.</para>
+/// </summary>
+public static class CreditUnion
+{
+    /// <summary>The tie a town must have with the colony before the colony may join (MA14, "known").</summary>
+    public const int JoinFrom = 1;
+    /// <summary>How many entries an account keeps for its page.</summary>
+    public const int KeepEntries = 40;
+    /// <summary>How long a statement by radio takes: written and sent within the hour.</summary>
+    const int RadioTicks = GenDate.TicksPerHour;
+
+    static RadioRulesDef Rules => RadioRulesDef.Current;
+
+    static GameComponent_PhobosCreditUnion? Store => GameComponent_PhobosCreditUnion.Current;
+
+    public static IReadOnlyList<CreditUnionAccount> Accounts => Store?.Accounts ?? (IReadOnlyList<CreditUnionAccount>)System.Array.Empty<CreditUnionAccount>();
+
+    public static CreditUnionAccount? Of(Settlement town) => Store?.Accounts.FirstOrDefault(account => account.town == town);
+
+    /// <summary>The colony's caravan at the town, if one is there to pay in or take out.</summary>
+    public static Caravan? CaravanAt(Settlement town) =>
+        Find.WorldObjects.Caravans.FirstOrDefault(caravan => caravan.Faction == Faction.OfPlayer && caravan.Tile == town.Tile);
+
+    public static int SilverIn(Caravan caravan) =>
+        CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == ThingDefOf.Silver).Sum(thing => thing.stackCount);
+
+    // ---- Refusals: every one says why ----
+
+    /// <summary>Why the colony cannot deal with this town's credit union at all; null when it can.</summary>
+    public static string? Refusal(Settlement town)
+    {
+        if (!RadioMod.Settings.creditUnions) return "PhobosRadioBank_Off".Translate().Resolve();
+        if (town is not { Destroyed: false } || town.Faction is not { IsPlayer: false } faction) return "PhobosRadioBank_NoTown".Translate().Resolve();
+        if (faction.HostileTo(Faction.OfPlayer)) return "PhobosRadioBank_Hostile".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        return null;
+    }
+
+    /// <summary>Why the colony cannot join here; null when it can.</summary>
+    public static string? JoinRefusal(Settlement town, Caravan? caravan)
+    {
+        if (Refusal(town) is { } refused) return refused;
+        if (Of(town) != null) return "PhobosRadioBank_Member".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (!LedgerRule.CloseEnough(TownPost.Stage(town), JoinFrom)) return "PhobosRadioBank_NotKnown".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (caravan == null) return "PhobosRadioBank_NoCaravan".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (SilverIn(caravan) < Rules.creditUnionShare) return "PhobosRadioBank_ShareShort".Translate(Rules.creditUnionShare.Named("SHARE")).Resolve();
+        return null;
+    }
+
+    /// <summary>Why this much cannot be paid in or taken out now; null when it can.</summary>
+    public static string? MoveRefusal(Settlement town, Caravan? caravan, int amount, bool payIn)
+    {
+        if (Refusal(town) is { } refused) return refused;
+        if (Of(town) is not { } account) return "PhobosRadioBank_NotMember".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (caravan == null) return "PhobosRadioBank_NoCaravan".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (amount <= 0) return "PhobosRadioBank_NoAmount".Translate().Resolve();
+        if (payIn && SilverIn(caravan) < amount) return "PhobosRadioBank_CaravanShort".Translate(SilverIn(caravan).Named("SILVER")).Resolve();
+        if (!payIn && LedgerRule.Free(account.balance, account.share) < amount)
+            return "PhobosRadioBank_AccountShort".Translate(LedgerRule.Free(account.balance, account.share).Named("FREE"), account.share.Named("SHARE")).Resolve();
+        return null;
+    }
+
+    // ---- What the colony does ----
+
+    /// <summary>Joins: the share leaves the caravan into the account. Returns what happened, or why not.</summary>
+    public static string Join(Settlement town, Caravan? caravan)
+    {
+        if (JoinRefusal(town, caravan) is { } refused) return refused;
+        int share = Rules.creditUnionShare;
+        Take(caravan!, share);
+        var account = new CreditUnionAccount(Store!.NextId(), town, caravan!.Tile, share);
+        Store.Add(account);
+        PhobosMail.Know(SenderKey(town), SenderName(town));
+        Change(account, share, CreditUnionEntry.Joined);
+        string text = "PhobosRadioBank_Joined".Translate(town.LabelCap.Named("TOWN"), share.Named("SHARE")).Resolve();
+        Told(text, town, MessageTypeDefOf.PositiveEvent);
+        if (Seen.Wants("radio.credit-union", null, "joined")) Seen.Note("radio.credit-union", null, town.LabelCap + ": " + share, "joined");
+        return text;
+    }
+
+    /// <summary>Pays silver in from the caravan, or takes it out to the caravan. Returns what happened, or why not.</summary>
+    public static string Move(Settlement town, Caravan? caravan, int amount, bool payIn)
+    {
+        if (MoveRefusal(town, caravan, amount, payIn) is { } refused) return refused;
+        CreditUnionAccount account = Of(town)!;
+        if (payIn) Take(caravan!, amount);
+        else Give(caravan!, amount);
+        Change(account, payIn ? amount : -amount, payIn ? CreditUnionEntry.PaidIn : CreditUnionEntry.TakenOut);
+        string text = (payIn ? "PhobosRadioBank_PaidIn" : "PhobosRadioBank_TookOut").Translate(amount.Named("AMOUNT"), town.LabelCap.Named("TOWN"), account.balance.Named("BALANCE")).Resolve();
+        Told(text, town, MessageTypeDefOf.NeutralEvent);
+        string variant = payIn ? "paid in" : "taken out";
+        if (Seen.Wants("radio.credit-union", null, variant))
+            Seen.Note("radio.credit-union", null, town.LabelCap + ": " + amount, variant, new[] { new KeyValuePair<string, double>("balance", account.balance) });
+        return text;
+    }
+
+    /// <summary>Leaves: everything, the share too, goes out to the caravan, and the account closes.</summary>
+    public static string Leave(Settlement town, Caravan? caravan)
+    {
+        if (Refusal(town) is { } refused) return refused;
+        if (Of(town) is not { } account) return "PhobosRadioBank_NotMember".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (caravan == null) return "PhobosRadioBank_NoCaravan".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        int all = account.balance;
+        Give(caravan, all);
+        Store!.Remove(account);
+        string text = "PhobosRadioBank_Left".Translate(town.LabelCap.Named("TOWN"), all.Named("AMOUNT")).Resolve();
+        Told(text, town, MessageTypeDefOf.NeutralEvent);
+        if (Seen.Wants("radio.credit-union", null, "left")) Seen.Note("radio.credit-union", null, town.LabelCap + ": " + all, "left");
+        return text;
+    }
+
+    static void Take(Caravan caravan, int amount) =>
+        Stacks.Spend(CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == ThingDefOf.Silver), amount);
+
+    static void Give(Caravan caravan, int amount)
+    {
+        while (amount > 0)
+        {
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = Mathf.Min(amount, ThingDefOf.Silver.stackLimit);
+            amount -= silver.stackCount;
+            CaravanInventoryUtility.GiveThing(caravan, silver);
+        }
+    }
+
+    static void Told(string text, Settlement? town, MessageTypeDef kind)
+    {
+        Messages.Message(text, town is { Destroyed: false } ? new LookTargets(town) : LookTargets.Invalid, kind, historical: true);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+    }
+
+    // ---- The books ----
+
+    /// <summary>A change to the account: the balance moves, the entry is kept, and the credit union writes a statement.</summary>
+    internal static void Change(CreditUnionAccount account, int amount, int kind)
+    {
+        account.balance += amount;
+        account.lastChange = Find.TickManager.TicksGame;
+        account.Keep(new CreditUnionEntry(account.lastChange, amount, kind));
+        Write(account);
+        Store?.Changed();
+    }
+
+    /// <summary>
+    /// The credit union writes a statement of the balance as it is now. It reaches the colony by radio within the hour where the colony and
+    /// the town have a way, else by road at a caravan's pace; until then the page shows the last one that came.
+    /// </summary>
+    static void Write(CreditUnionAccount account)
+    {
+        if (account.town is not { Destroyed: false } town || Home(account) is not { } home) return;
+        bool radio = SatelliteMail.RadioWay(home, town) != null;
+        int arrive = Find.TickManager.TicksGame + (radio ? RadioTicks : TownGoods.TravelTicks(town, home));
+        account.onWay.Add(new CreditUnionStatement(account.balance, Find.TickManager.TicksGame, arrive, radio));
+    }
+
+    static Map? Home(CreditUnionAccount account) => account.home is { HasMap: true } parent ? parent.Map : Find.AnyPlayerHomeMap;
+
+    /// <summary>A statement reaches the colony: the page learns the balance as of its date, and the letter is in the mail.</summary>
+    static void Came(CreditUnionAccount account, CreditUnionStatement statement)
+    {
+        if (statement.written < account.knownAt) return; // An older letter that came later tells nothing new.
+        account.known = statement.balance;
+        account.knownAt = statement.written;
+        if (account.town is not { Destroyed: false } town || Home(account) is not { } home) return;
+        string subject = "PhobosRadioBank_StatementSubject".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        string words = "PhobosRadioBank_StatementWords".Translate(town.LabelCap.Named("TOWN"), statement.balance.Named("BALANCE"),
+            GenDate.DateFullStringAt(GenDate.TickGameToAbs(statement.written), Find.WorldGrid.LongLatOf(town.Tile)).Named("DATE"),
+            LedgerRule.Free(statement.balance, account.share).Named("FREE")).Resolve();
+        PhobosMessage message = new PhobosMessage(RadioMailDefOf.PhobosRadio_Letter, MailGrade.Routine, subject, words)
+        {
+            signed = SenderName(town), kilobytes = 1f,
+        }.From(town, SenderName(town)).To(home.Parent);
+        message.sender = SenderKey(town);
+        PhobosMailWayDef way = statement.radio ? RadioMailDefOf.PhobosRadio_ByDataRadio : RadioMailDefOf.PhobosRadio_ByHand;
+        message.marks = MailRoutes.Straight(town, home.Parent, way, GenDate.TickGameToAbs(statement.written), Find.TickManager.TicksAbs);
+        PhobosMail.Deliver(message, null);
+        if (Seen.Wants("radio.credit-union", null, "statement"))
+            Seen.Note("radio.credit-union", null, town.LabelCap + ": " + statement.balance, "statement",
+                new[] { new KeyValuePair<string, double>("hours", (Find.TickManager.TicksGame - statement.written) / (double)GenDate.TicksPerHour) });
+    }
+
+    static string SenderKey(Settlement town) => "PhobosCreditUnion_" + town.ID;
+
+    static string SenderName(Settlement town) => "PhobosRadioBank_Sender".Translate(town.LabelCap.Named("TOWN")).Resolve();
+
+    // ---- Time ----
+
+    /// <summary>Once a game hour: statements that have come.</summary>
+    internal static void Hourly(CreditUnionAccount account)
+    {
+        int now = Find.TickManager.TicksGame;
+        for (int i = account.onWay.Count - 1; i >= 0; i--)
+        {
+            CreditUnionStatement statement = account.onWay[i];
+            if (statement.arrive > now) continue;
+            account.onWay.RemoveAt(i);
+            Came(account, statement);
+        }
+    }
+
+    /// <summary>Once a day: a fallen town's account goes to its faction's next town, and the quarter's dividend is paid.</summary>
+    internal static void Daily(CreditUnionAccount account)
+    {
+        if (Fell(account)) return;
+        int today = GenDate.DaysPassed;
+        int quarters = LedgerRule.QuartersDue(today, account.lastDividendDay);
+        if (quarters <= 0) return;
+        account.lastDividendDay += quarters * LedgerRule.DaysPerQuarter;
+        int dividend = 0;
+        for (int i = 0; i < quarters; i++) dividend += LedgerRule.Dividend(account.balance + dividend, Rules.creditUnionDividendYearly);
+        if (dividend <= 0) return;
+        Change(account, dividend, CreditUnionEntry.Dividend);
+        if (Seen.Wants("radio.credit-union", null, "dividend"))
+            Seen.Note("radio.credit-union", null, account.townName + ": " + dividend, "dividend", new[] { new KeyValuePair<string, double>("silver", dividend) });
+    }
+
+    /// <summary>
+    /// Whether the town has fallen (destroyed, or no longer its faction's): the faction's nearest other town takes the account on at the
+    /// honoured part, more when the town trusted the colony, and the rest is lost; with no town left to take it, all of it is. A letter says so.
+    /// </summary>
+    static bool Fell(CreditUnionAccount account)
+    {
+        if (account.town is { Destroyed: false } town && town.Faction == account.faction) return false;
+        bool trusted = account.trusted;
+        int balance = account.balance;
+        int honoured = LedgerRule.Honoured(balance, trusted, Rules.creditUnionFallShare, Rules.creditUnionFallTrustedShare);
+        Settlement? next = account.faction is { } faction && !faction.HostileTo(Faction.OfPlayer)
+            ? Find.WorldObjects.Settlements.Where(each => each.Faction == faction && each != account.town && Of(each) == null)
+                .OrderBy(each => Find.WorldGrid.ApproxDistanceInTiles(each.Tile, account.tile)).FirstOrDefault()
+            : null;
+        string lostFrom = account.townName;
+        Store!.Remove(account);
+        string text;
+        if (next == null || honoured <= 0)
+            text = "PhobosRadioBank_FellAll".Translate(lostFrom.Named("TOWN"), balance.Named("BALANCE")).Resolve();
+        else
+        {
+            var moved = new CreditUnionAccount(Store.NextId(), next, account.tile, Mathf.Min(account.share, honoured)) { home = account.home, lastDividendDay = account.lastDividendDay };
+            moved.entries.AddRange(account.entries);
+            Store.Add(moved);
+            PhobosMail.Know(SenderKey(next), SenderName(next));
+            Change(moved, honoured, CreditUnionEntry.Honoured);
+            text = "PhobosRadioBank_FellPart".Translate(lostFrom.Named("TOWN"), balance.Named("BALANCE"), next.LabelCap.Named("NEXT"), honoured.Named("HONOURED"),
+                (balance - honoured).Named("LOST")).Resolve();
+        }
+        Find.LetterStack.ReceiveLetter("PhobosRadioBank_FellLabel".Translate(lostFrom.Named("TOWN")), text, LetterDefOf.NegativeEvent,
+            next != null ? new LookTargets(next) : LookTargets.Invalid, account.faction);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.credit-union", null, "fell"))
+            Seen.Note("radio.credit-union", null, lostFrom + ": " + balance, "fell", new[] { new KeyValuePair<string, double>("honoured", next == null ? 0 : honoured) });
+        return true;
+    }
+
+    /// <summary>A town's tie is noted as it changes, so a fall can tell whether it trusted the colony after the town is gone.</summary>
+    internal static void NoteTrust(CreditUnionAccount account)
+    {
+        if (account.town is { Destroyed: false } town) account.trusted = TownPost.Stage(town) >= TownPost.HoldsFrom;
+    }
+
+    /// <summary>The town's page line: membership and the balance as last heard.</summary>
+    public static string TabLine(Settlement town) => Of(town) is { } account
+        ? "PhobosRadioBank_TabMember".Translate(account.known.Named("BALANCE"), account.KnownDate.Named("DATE")).Resolve()
+        : "PhobosRadioBank_TabNotMember".Translate().Resolve();
+}
+
+/// <summary>One line in an account's books.</summary>
+public sealed class CreditUnionEntry : IExposable
+{
+    public const int Joined = 0, PaidIn = 1, TakenOut = 2, Dividend = 3, Honoured = 4;
+
+    public int tick, amount, kind;
+
+    public CreditUnionEntry() { }
+
+    public CreditUnionEntry(int tick, int amount, int kind) => (this.tick, this.amount, this.kind) = (tick, amount, kind);
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref tick, "PhobosTick");
+        Scribe_Values.Look(ref amount, "PhobosAmount");
+        Scribe_Values.Look(ref kind, "PhobosKind");
+    }
+}
+
+/// <summary>A statement on its way: the balance when written, and when it reaches the colony.</summary>
+public sealed class CreditUnionStatement : IExposable
+{
+    public int balance, written, arrive;
+    public bool radio;
+
+    public CreditUnionStatement() { }
+
+    public CreditUnionStatement(int balance, int written, int arrive, bool radio) => (this.balance, this.written, this.arrive, this.radio) = (balance, written, arrive, radio);
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref balance, "PhobosBalance");
+        Scribe_Values.Look(ref written, "PhobosWritten");
+        Scribe_Values.Look(ref arrive, "PhobosArrive");
+        Scribe_Values.Look(ref radio, "PhobosRadio");
+    }
+}
+
+/// <summary>The colony's account at one town's credit union.</summary>
+public sealed class CreditUnionAccount : IExposable
+{
+    public int id;
+    public Settlement? town;
+    public string townName = "";
+    public Faction? faction;
+    public MapParent? home;
+    public PlanetTile tile;
+    /// <summary>The balance in the town's books, and the joining share kept in it.</summary>
+    public int balance, share;
+    /// <summary>The balance as the last statement to come gave it, and when that statement was written.</summary>
+    public int known, knownAt;
+    public int joined, lastChange, lastDividendDay;
+    /// <summary>Whether the town trusted the colony when last looked at, for a fall.</summary>
+    public bool trusted;
+    public List<CreditUnionEntry> entries = new();
+    public List<CreditUnionStatement> onWay = new();
+
+    public CreditUnionAccount() { }
+
+    public CreditUnionAccount(int id, Settlement town, PlanetTile tile, int share)
+    {
+        this.id = id;
+        this.town = town;
+        townName = town.LabelCap;
+        faction = town.Faction;
+        home = Find.AnyPlayerHomeMap?.Parent;
+        this.tile = town.Tile;
+        this.share = share;
+        joined = Find.TickManager.TicksGame;
+        lastDividendDay = GenDate.DaysPassed;
+        knownAt = -1;
+    }
+
+    /// <summary>Whether something changed after the last statement that came.</summary>
+    public bool Behind => LedgerRule.Behind(lastChange, knownAt);
+
+    public string KnownDate => knownAt < 0 ? "PhobosRadioBank_NoStatement".Translate().Resolve()
+        : GenDate.DateFullStringAt(GenDate.TickGameToAbs(knownAt), Find.WorldGrid.LongLatOf(tile));
+
+    public void Keep(CreditUnionEntry entry)
+    {
+        entries.Add(entry);
+        if (entries.Count > CreditUnion.KeepEntries) entries.RemoveRange(0, entries.Count - CreditUnion.KeepEntries);
+    }
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref id, "PhobosId");
+        Scribe_References.Look(ref town, "PhobosTown");
+        Scribe_Values.Look(ref townName, "PhobosTownName", "");
+        Scribe_References.Look(ref faction, "PhobosFaction");
+        Scribe_References.Look(ref home, "PhobosHome");
+        Scribe_Values.Look(ref tile, "PhobosTile");
+        Scribe_Values.Look(ref balance, "PhobosBalance");
+        Scribe_Values.Look(ref share, "PhobosShare");
+        Scribe_Values.Look(ref known, "PhobosKnown");
+        Scribe_Values.Look(ref knownAt, "PhobosKnownAt", -1);
+        Scribe_Values.Look(ref joined, "PhobosJoined");
+        Scribe_Values.Look(ref lastChange, "PhobosLastChange");
+        Scribe_Values.Look(ref lastDividendDay, "PhobosLastDividendDay");
+        Scribe_Values.Look(ref trusted, "PhobosTrusted");
+        Scribe_Collections.Look(ref entries, "PhobosEntries", LookMode.Deep);
+        Scribe_Collections.Look(ref onWay, "PhobosOnWay", LookMode.Deep);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            entries ??= new List<CreditUnionEntry>();
+            onWay ??= new List<CreditUnionStatement>();
+        }
+    }
+}
+
+/// <summary>The colony's credit union accounts, saved with the game.</summary>
+public sealed class GameComponent_PhobosCreditUnion : GameComponent
+{
+    List<CreditUnionAccount> accounts = new();
+    int nextId = 1;
+    /// <summary>Bumped on every change, so the Ledger page rebuilds its rows only then.</summary>
+    public int Version { get; private set; }
+
+    public GameComponent_PhobosCreditUnion(Game game) { }
+
+    public static GameComponent_PhobosCreditUnion? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosCreditUnion>();
+
+    public IReadOnlyList<CreditUnionAccount> Accounts => accounts;
+
+    public int NextId() => nextId++;
+
+    public void Add(CreditUnionAccount account)
+    {
+        accounts.Add(account);
+        Changed();
+    }
+
+    public void Remove(CreditUnionAccount account)
+    {
+        accounts.Remove(account);
+        Changed();
+    }
+
+    public void Changed() => Version++;
+
+    public override void GameComponentTick()
+    {
+        if (accounts.Count == 0) return;
+        int now = Find.TickManager.TicksGame;
+        if (now % GenDate.TicksPerHour != 0) return;
+
+        foreach (CreditUnionAccount account in accounts.ToList())
+        {
+            CreditUnion.Hourly(account);
+            if (now % GenDate.TicksPerDay != 0) continue;
+            CreditUnion.NoteTrust(account);
+            CreditUnion.Daily(account);
+        }
+        Changed(); // A statement that came changes what the page knows.
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Collections.Look(ref accounts, "PhobosRadio_CreditUnions", LookMode.Deep);
+        Scribe_Values.Look(ref nextId, "PhobosRadio_CreditUnionNextId", 1);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            accounts ??= new List<CreditUnionAccount>();
+            accounts.RemoveAll(static account => account == null);
+            Changed();
+        }
+    }
+}

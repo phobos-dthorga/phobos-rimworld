@@ -302,6 +302,10 @@
     <townGoodsHoldDays>15</townGoodsHoldDays>
     <townGoodsHoldTrustedDays>30</townGoodsHoldTrustedDays>
     <townGoodsMissedGoodwill>2</townGoodsMissedGoodwill>
+    <!-- MD17 #2, their truck (Radio 0.343.0) [authored, from the MD17 design]: twice the caravan's charge a tile, half its time, a 12-hour stay. -->
+    <townGoodsTruckPerTile>4</townGoodsTruckPerTile>
+    <townGoodsTruckTimeShare>0.5</townGoodsTruckTimeShare>
+    <townGoodsTruckStayHours>12</townGoodsTruckStayHours>
     <!-- NR2 and NR5 (docs/development/npc-radios.md): authored, the agent's figures for the owner to revise. -->
     <jammedRaidHoldHours>3</jammedRaidHoldHours>
     <vehiclesBehindHours>1</vehiclesBehindHours>
@@ -557,5 +561,10 @@
       <li>fast</li>
       <li>radio</li>
     </shipTalkTopics>
+    <!-- MD18 the town credit union (Radio 0.342.0) [authored, the agent's figures for the owner to revise]. -->
+    <creditUnionShare>50</creditUnionShare>
+    <creditUnionDividendYearly>0.02</creditUnionDividendYearly>
+    <creditUnionFallShare>0.5</creditUnionFallShare>
+    <creditUnionFallTrustedShare>0.75</creditUnionFallTrustedShare>
   </Phobos.Radio.RadioRulesDef>
 </Defs>

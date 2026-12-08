@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.341.0, built 8 December 2026 for House D'thorga.
+Version 0.342.0, built 8 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -231,6 +231,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Traders ask for help on the road | Now and then a trader calling ahead says a guard is hurt or a pack animal is lame; promise to meet them and your nearest free doctor treats them when they arrive (+4 goodwill). Saying nothing costs nothing | On |
 | Towns send production orders | Friendly towns write asking you to make goods by a day for a quoted price; bring them, have their caravan collect, or decline. An accepted order missed costs 8 goodwill | On |
 | Order goods from towns | Order goods from a friendly town's stock on a radio call or from its page on the world map: their caravan brings them, or the town holds them for you to collect. You pay in the trade window, the delivery charge added; goods not collected in time go back on sale (2 goodwill) | On |
+| Town credit unions | Join a friendly town's credit union and keep silver there, paid in and taken out by a caravan of yours at the town; statements by mail, a quarterly dividend, and the Ledger page on the bottom bar. When a town falls, part of the account is lost. Moderate risk (MD18) | On |
 | Far factions call you | How often a faction far across the planet calls your HF station with news, a trader for nothing or a request for help: never, or about every 5, 10 or 20 days | 10 days |
 | Call hostile factions | Hostile factions with a radio can be called, to ask for peace or pay their raiders to leave; silver is paid only if they agree | On |
 | Dare hostile factions to attack | Adds a choice on those calls that brings a raid from them within a day | Off |

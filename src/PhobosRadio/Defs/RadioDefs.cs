@@ -991,6 +991,10 @@ public class RadioRulesDef : Def
     public int townGoodsHoldDays = 15, townGoodsHoldTrustedDays = 30;
     /// <summary>MD17 [A]: goodwill lost when goods held for collection are not collected.</summary>
     public int townGoodsMissedGoodwill = 2;
+    /// <summary>MD17 #2, their truck (Radio 0.343.0) [A]: its delivery charge in silver a tile (the least is <see cref="townGoodsChargeLeast"/>), and its time as a share of their caravan's.</summary>
+    public float townGoodsTruckPerTile = 4f, townGoodsTruckTimeShare = 0.5f;
+    /// <summary>MD17 #2 [A]: the longest their truck waits at the colony for its goods to be bought, in game hours.</summary>
+    public float townGoodsTruckStayHours = 12f;
     /// <summary>How long a raid whose net our aircraft overhead drown on every band stops to regroup, in game hours (NR2, Radio 0.335.0) [A].</summary>
     public float jammedRaidHoldHours = 3f;
     /// <summary>How long a raid's vehicles wait behind its people when our map's jammers drown its net where it comes in, in game hours (NR5, Radio 0.335.0) [A].</summary>
@@ -1346,6 +1350,12 @@ public class RadioRulesDef : Def
     /// <summary>How much of the galaxy's plane must be mapped before its arms, and before how it turns, can be made out.</summary>
     public float skyArmsShare = 0.6f;
     public float skyCurveShare = 0.97f;
+    /// <summary>MD18 the town credit union (Radio 0.342.0) [A]: the joining share in silver, kept in the account until the colony leaves.</summary>
+    public int creditUnionShare = 50;
+    /// <summary>MD18 [A]: the members' dividend, a share of the balance a year, paid each quarter; below what the vanilla economy returns.</summary>
+    public float creditUnionDividendYearly = 0.02f;
+    /// <summary>MD18 [A]: the part of an account a fallen town's faction honours, and the part when the town trusted the colony (MA14).</summary>
+    public float creditUnionFallShare = 0.5f, creditUnionFallTrustedShare = 0.75f;
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

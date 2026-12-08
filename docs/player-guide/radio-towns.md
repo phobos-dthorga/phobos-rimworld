@@ -164,6 +164,24 @@ by radio** on the town's page on the world map. **The town must be in reach of a
 
 Setting: **Order goods from towns**, on.
 
+## Keeping silver at a town: credit unions
+
+**A friendly town that knows you by letter lets your colony join its credit union.** Send a caravan there with at least **50 silver**, open
+the town's page on the world map and press **Credit union**, then **Join**. **The joining share of 50 silver stays in the account until you
+leave.**
+
+- **Your caravan at the town pays silver in or takes it out.** Silver kept there is **out of your colony's wealth and out of raiders' reach**.
+- **You know your balance only as of the last statement.** The town writes after every change: **by radio within the hour** where you have
+  a way to it, **else by road** at a caravan's pace.
+- **Members are paid a dividend**: 2% a year, a quarter of it each quadrum (15 days).
+- **If the town falls**, its faction's nearest town honours **half** your account, **three quarters** if the town trusted you, and opens an
+  account for you there. **The rest is lost**; with no town of theirs left, all of it is.
+
+**The Ledger**, on the bottom bar, shows every account: totals, each balance as last heard (faint, with its date, when something changed
+since), its last 60 days on a strip, and where the silver came from. Click an account to go to its town.
+
+Setting: **Town credit unions**, on.
+
 ## When a trader calls ahead
 
 **A trader caravan from a town that keeps radios calls a few hours before it arrives**, whether the storyteller sends it or you asked for it.

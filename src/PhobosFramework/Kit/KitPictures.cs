@@ -151,11 +151,24 @@ public static class KitPictures
         {
             picture.ReadPixels(new Rect(x, Screen.height - top - h, w, h), 0, 0);
             picture.Apply();
+            // Framework 0.552.0: a screen the game could not read gives an all-black picture (night run 28, 8 Dec 2026: all 24 screens),
+            // which is refused rather than saved as taken.
+            if (AllBlack(picture)) throw new InvalidOperationException("the screen could not be read (nothing was drawn, or the window was minimised)");
             File.WriteAllBytes(path, picture.EncodeToPNG());
         }
         finally
         {
             UnityEngine.Object.Destroy(picture);
         }
+    }
+
+    static bool AllBlack(Texture2D picture)
+    {
+        Color32[] pixels = picture.GetPixels32();
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            if (pixels[i].r != 0 || pixels[i].g != 0 || pixels[i].b != 0) return false;
+        }
+        return true;
     }
 }
