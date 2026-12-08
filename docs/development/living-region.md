@@ -357,6 +357,7 @@ Given by question cards on 9 Dec 2026, with every option as it was offered. **Bo
 | When can you see one on the world map? | **Found out** (the agent's lean) · Always shown · Near yours only | **Found out** → LR34 |
 | Which way do they travel? | **Roads, measured first** (the agent's lean) · Straight lines · The game's pathfinder | **Roads, measured first, by default**, "but there's also a setting for enabling the game's pathfinder for player's to choose if they wish." → LR35 |
 | Which part comes first? | **Traders you can see** (the agent's lean) · Meeting them first · Habits and absences first | **Traders you can see** → slice 11 |
+| LR37: may your caravan attack a party it meets, from the start? (asked 9 Dec 2026) | **On by default** (the agent's lean), a setting turns it off · Off by default | **On by default** → LR37 |
 
 #### Slice 11, first part, as built (Radio 0.350.0)
 
