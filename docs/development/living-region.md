@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards, and is not built. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -325,6 +325,39 @@ flowchart LR
 | LR26 | **A corridor.** You are asked to let one side's flights pass over, and the other side hears that you said yes |
 | LR27 | **You are the only one both sides can hear.** A truce made over your radio desk |
 
+### G. Traffic on the ground (9 Dec 2026, design only)
+
+Asked by the owner after seeing World Map in Motion (another author's mod) draw NPC caravans walking between towns, and taking it
+for ours: "we've been striving to implement this". The owner is turning that mod off, expecting it to clash. Nothing here is
+built, and before this section no record of ours had trader caravans that move on the world map: "{FACTION} trader on the move"
+(word of mouth) is a letter only, and [radar-on-the-move](radar-on-the-move.md) works out a horizon for caravans that did not yet
+exist. The owner's answers to the four cards are [below](#ground-traffic-the-owners-answers).
+
+| Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| LR32 | **Trader caravans that travel** between towns, each with a reason: trade with a friend, a town's weekly run, the trader the radio already says is "on the move" [A]. **Each is a real world object** [O], so it can be ambushed or attacked if the player chooses | **Lets** a caravan be met, followed, robbed or guarded. **Changes** the region from places into traffic. **Noticed by** the faction that sent it, and by whoever was robbed | A world object for each, for a capped number at once, only in the region near your colonies [A]. To be measured | Low. A setting for how many: none, few, some, many [A] |
+| LR33 | **Drawn on the world map, with a panel**: who it is, from where to where, how far along [O, the first slice] | **Lets** you watch the trade between towns | Drawing only what is on screen | None |
+| LR34 | **Found out, not shown** [O]: a caravan appears only once your radio has heard it, a radar has seen it or one of your caravans has met it, as LR2 does for towns. A setting shows them all [A] | **Lets** listening and radar pay off on the ground. **Noticed by** the operator and the radar crew | A few marks for each caravan | None. "All known" setting |
+| LR35 | **Routes follow the roads** [O], worked out once and kept, measured before anything is promised. **A setting lets the game's own world pathfinder route them instead** [O], for players who want ground and rivers respected | **Changes** what a road is worth: it is where traders pass | Route once for each trip; the pathfinder setting costs more | None. Setting: roads (default) or pathfinder |
+| LR36 | **Habits and absences**: the weekly trader from a town, and the week it does not come. A town hurt (LR14) sends none for a while [A] | **Lets** an absence be news, as LR9 does in the air | None beyond LR32 | None |
+| LR37 | **Meeting them**: your caravan crosses theirs to trade, help or fight. Attacking one costs goodwill with its faction, and its friends hear of it by radio [A] | **Lets** a choice of trade or piracy. **Noticed by** the faction, for good or ill | The game's own caravan meetings where they fit | Moderate, by the player's choice |
+| LR38 | **Ties**: the air band and VHF hear their chatter; a radar sees them by [radar-on-the-move](radar-on-the-move.md)'s horizon; mail mentions them; [VehicleRaid](vehicleraid-tie-in.md)'s town-sized vehicles may ride with them [A] | **Lets** every system we have see the same traffic | Reading only | None |
+
+**Open for the build, not for the owner** [A]: whether a world object per caravan stays cheap enough with hundreds of mods (the
+radio's first rule is performance; a cap and region-only drawing are the plan), and how removing the mod from a save leaves its
+caravans (to be reported honestly when built).
+
+#### Ground traffic: the owner's answers
+
+Given by question cards on 9 Dec 2026, with every option as it was offered. **Bold** is the choice.
+
+| Question | Offered | The owner's answer |
+| --- | --- | --- |
+| What is each trader caravan in the game? | Cheap drawing (the agent's lean) · **Real world object** · Drawing, real when met | **Real world object**: "because I want the ability to ambush/attack, if the player so chooses." → LR32 |
+| When can you see one on the world map? | **Found out** (the agent's lean) · Always shown · Near yours only | **Found out** → LR34 |
+| Which way do they travel? | **Roads, measured first** (the agent's lean) · Straight lines · The game's pathfinder | **Roads, measured first, by default**, "but there's also a setting for enabling the game's pathfinder for player's to choose if they wish." → LR35 |
+| Which part comes first? | **Traders you can see** (the agent's lean) · Meeting them first · Habits and absences first | **Traders you can see** → slice 11 |
+
 ## Rules it must keep
 
 - **Cheap.** The radio's first rule is performance. A flight or a missile of ours is a start, an end and two times, and nothing moves it. Counts have a limit. Nothing is worked out while no radar, radio or window asks.
@@ -371,6 +404,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | 8. **The world listens** | Station: BR34 to BR37; LR20 to LR23 | Fan clubs and visitors, goodwill, trade by air, taller masts, music across front lines |
 | 9. **Machines on the air** | Station: BR41, BR42, BR49 | A subpersona, then a persona with a will |
 | 10. **The wide world** | Station: shortwave and satellites, BR38, BR39 | The planet, and those who listen for other reasons |
+| 11. **Traffic on the ground** (designed 9 Dec 2026) | LR32 to LR35 first; LR36 to LR38 after | Trader caravans as real world objects on the roads, found out by radio and radar, with a panel; then habits, meetings and ties |
 | On their own word | LR24 to LR27, BR43 to BR48 | The speculative ones |
 
 **Slices 1, 2 and 4 need no bought picture.** Slice 3 needs a rec-room set, and may begin without it.
