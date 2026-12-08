@@ -32,6 +32,7 @@ its public source stops in May 2026, so after each of its updates the names are 
 | VR13 | **A raid vehicle's crew count against their home town, each for themself**; those who go home alive count no more | **Built** (Framework 0.543.0; reworked in 0.546.0) |
 | VR14 | **Convoy chatter names its town** (VR6 on LM1) | **Built** (Radio 0.332.0) |
 | VR15 | **A town's aircraft named on our radar** [A, speculative] | **Built** (Radio 0.332.0) |
+| (LR38) | **A town's vehicle rides with its traders on the road** ([living-region.md](living-region.md#lr38-the-ties-as-built-radio-03570)): MD17's truck choice, at VehicleRaid's settlement chance; named on the party's panel, parked empty by the goods in a fight | **Built** (Framework 0.561.0, Radio 0.357.0) |
 
 ## With the living towns, VR11 to VR15 (8 Dec 2026)
 

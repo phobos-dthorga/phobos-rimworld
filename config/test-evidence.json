@@ -534,6 +534,11 @@
       "fight": [{"key": "road.party-fight"}],
       "heard": [{"key": "radio.ground-attack"}]
     }},
+    "2156": {"parts": {
+      "chatter": [{"key": "radio.ground-chatter"}],
+      "mail": [{"key": "radio.ground-mail"}],
+      "vehicle": [{"key": "road.party-vehicle"}]
+    }},
     "2150": {"parts": {
       "known": [{"key": "radio.ground-route", "variant": "known"}],
       "missed": [{"key": "radio.ground-route", "variant": "missed"}],

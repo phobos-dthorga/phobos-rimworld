@@ -121,5 +121,16 @@ Bring or send {COUNT} medicine of any kind to {TOWN} within {DAYS} days, as a gi
   <PhobosRadioGround_RunEnded>The {FACTION} traders from {FROM} to {TO} have stopped their run. {WHY}</PhobosRadioGround_RunEnded>
   <PhobosRadioGround_WhyLosses>{TOWN} is still short of people after a raid of theirs was beaten.</PhobosRadioGround_WhyLosses>
   <PhobosRadioGround_WhyUnknown>Nobody knows why.</PhobosRadioGround_WhyUnknown>
+  <!-- Ties (Radio 0.357.0, LR38). -->
+  <PhobosRadioGround_KnownMail>A town's letter told you of them.</PhobosRadioGround_KnownMail>
+  <PhobosRadioGround_RadarUnknown>Something moving on the ground</PhobosRadioGround_RadarUnknown>
+  <PhobosRadioGround_NewsOut>Our traders are on the road to {TO}, about {LEFT} from there.</PhobosRadioGround_NewsOut>
+  <PhobosRadioGround_NewsComing>{FACTION} traders from {FROM} are on the road to us, due in about {LEFT}.</PhobosRadioGround_NewsComing>
+  <PhobosRadioGround_Chatter1>{LISTENER} heard the {FACTION} traders bound for {TO} calling ahead to say they are on their way.</PhobosRadioGround_Chatter1>
+  <PhobosRadioGround_Chatter2>{LISTENER} heard the {FACTION} traders from {FROM} arguing on the radio about where to stop for the night.</PhobosRadioGround_Chatter2>
+  <PhobosRadioGround_Chatter3>{LISTENER} heard the {FACTION} traders' guards calling the road clear, on the way to {TO}.</PhobosRadioGround_Chatter3>
+  <PhobosRadioGround_Chatter4>{LISTENER} heard the {FACTION} traders from {FROM} asking their town how prices stand in {TO}.</PhobosRadioGround_Chatter4>
+  <PhobosRadioGround_Chatter5>{LISTENER} heard the {FACTION} traders bound for {TO} complaining about a lame pack animal.</PhobosRadioGround_Chatter5>
+  <PhobosRadioGround_Chatter6>{LISTENER} heard the {FACTION} traders from {FROM} reporting the weather on the road.</PhobosRadioGround_Chatter6>
   <PhobosRadioGround_KnownAll>Shown because every trader on the ground is shown.</PhobosRadioGround_KnownAll>
 </LanguageData>

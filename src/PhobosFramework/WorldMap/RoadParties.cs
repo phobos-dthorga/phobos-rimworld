@@ -28,6 +28,9 @@ public static class RoadParties
     /// <summary>Told after a party is attacked, its faction already hostile: the party (about to leave the world map) and the caravan.</summary>
     public static Action<WorldObject_PhobosRoadTraveller, Caravan>? Attacked { get; set; }
 
+    /// <summary>A town's vehicles for its parties (Framework 0.561.0, LR38), filled by the vehicles' assembly while VehicleRaid Framework is on; null takes none.</summary>
+    public static IRoadPartyVehicles? Vehicles { get; set; }
+
     /// <summary>Told when a trade window with a party opens.</summary>
     public static Action<WorldObject_PhobosRoadTraveller, Caravan>? Traded { get; set; }
 
@@ -246,10 +249,11 @@ public static class RoadPartyDefOf
 public sealed class WorldObject_PhobosRoadFight : Site
 {
     TraderKindDef? kind;
+    ThingDef? vehicle;
     string fromName = "", toName = "";
     bool made;
 
-    internal void Set(WorldObject_PhobosRoadTraveller party) => (kind, fromName, toName) = (party.Trader.TraderKind, party.fromName, party.toName);
+    internal void Set(WorldObject_PhobosRoadTraveller party) => (kind, vehicle, fromName, toName) = (party.Trader.TraderKind, party.vehicle, party.fromName, party.toName);
 
     /// <summary>The map is being made: the party's people, and what they carry.</summary>
     internal void Arrive(Map map, IntVec3 at)
@@ -270,6 +274,9 @@ public sealed class WorldObject_PhobosRoadFight : Site
             GenSpawn.Spawn(pawn, cell, map);
         }
         if (group.Count > 0) LordMaker.MakeNewLord(faction, new LordJob_DefendPoint(at, 8f, 12f, addFleeToil: true), map, group);
+        // LR38: the town's vehicle that rode with them stands parked by their goods, nobody in it; theirs until somebody takes it.
+        if (vehicle != null && RoadParties.Vehicles?.Park(vehicle, faction, map, at) is { } parked && Seen.Wants("road.party-vehicle", parked))
+            Seen.Note("road.party-vehicle", parked, vehicle.LabelCap + " of " + faction.Name);
         if (Seen.Wants("road.party-fight", null)) Seen.Note("road.party-fight", group.FirstOrDefault(), group.Count + " of " + faction.Name);
     }
 
@@ -288,7 +295,21 @@ public sealed class WorldObject_PhobosRoadFight : Site
         Scribe_Values.Look(ref fromName, "PhobosRoad_FromName", "");
         Scribe_Values.Look(ref toName, "PhobosRoad_ToName", "");
         Scribe_Values.Look(ref made, "PhobosRoad_Made");
+        Scribe_Defs.Look(ref vehicle, "PhobosRoad_Vehicle");
     }
+}
+
+/// <summary>
+/// A town's vehicles for its parties on the road (Framework 0.561.0; docs/development/living-region.md, LR38, with VehicleRaid Framework's town vehicles,
+/// docs/development/vehicleraid-tie-in.md VR11): which one rides along, and parking it in a fight. The vehicles' assembly fills it.
+/// </summary>
+public interface IRoadPartyVehicles
+{
+    /// <summary>One of the vehicles this town keeps, to ride with a party it sends, or null for none this time.</summary>
+    ThingDef? RideAlong(Settlement town);
+
+    /// <summary>Puts the vehicle on the fight's map near this cell, empty and the faction's; null where it cannot.</summary>
+    Thing? Park(ThingDef vehicle, Faction faction, Map map, IntVec3 near);
 }
 
 public sealed class SitePartWorker_PhobosRoadFight : SitePartWorker

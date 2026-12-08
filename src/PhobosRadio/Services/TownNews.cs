@@ -29,6 +29,7 @@ public static class TownNews
         // Radio 0.267.0 (MA9): what it names, kept beside its words for the replies.
         message.data = facts;
         PhobosMail.Deliver(message);
+        GroundTraffic.ToldOf(town);
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioAsk_NewsLog".Translate(town.Label.Named("TOWN")).Resolve());
         if (Seen.Wants("radio.mail-news")) Seen.Note("radio.mail-news", null, town.LabelCap + ": " + string.Join(" / ", lines), null, new[] { new KeyValuePair<string, double>("lines", lines.Count) });
     }
@@ -40,6 +41,7 @@ public static class TownNews
         var message = new PhobosMessage(AskedDefOf.PhobosRadio_TownNews, MailGrade.Routine, "PhobosRadioAsk_NewsSubject".Translate(town.LabelCap.Named("TOWN")).Resolve(),
             "PhobosRadioTrust_Unasked".Translate(town.LabelCap.Named("TOWN")).Resolve() + "\n\n" + string.Join("\n", lines)) { data = facts, isSealed = CodeBooks.Between(town, home.Parent) };
         PhobosMail.Deliver(message.From(town).To(home.Parent));
+        GroundTraffic.ToldOf(town);
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioTrust_UnaskedLog".Translate(town.Label.Named("TOWN")).Resolve());
         if (Seen.Wants("radio.trust-unasked-news")) Seen.Note("radio.trust-unasked-news", null, town.LabelCap + ": " + string.Join(" / ", lines));
     }
@@ -60,6 +62,8 @@ public static class TownNews
         Land(town, lines, ref facts);
         Neighbours(town, lines, ref facts);
         Quarrels(town, lines);
+        // Radio 0.357.0 (LR38): its traders on the road, out and coming.
+        GroundTraffic.NewsLines(town, lines);
         return lines;
     }
 

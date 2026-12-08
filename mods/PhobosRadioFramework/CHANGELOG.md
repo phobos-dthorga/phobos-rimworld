@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.357.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Traders on the road are heard talking.** Once a trip, after you have found a trader party and it is some way along, your radio
+  may overhear its talk on the road: calling ahead, arguing over where to camp, asking about prices. A line in the radio log.
+- **Radar sees traders on the road by its real reach.** Each party is a radar target on the ground, and every radar judges it by
+  its own range, its horizon and the hills between, as it does an aircraft. A radar at home sees through the ground's clutter only
+  with the moving-target filter; of the radars on vehicles, only the ground surveillance mast sees them. A mast on high ground
+  sees into the next valley; one in a valley sees little past its own place.
+- **Town news letters tell of their traders on the road**: where the town's own party is, and when one coming to it is due. A
+  party a letter names shows on the world map from then on.
+- **With VehicleRaid Framework, a town's vehicle may ride with its traders.** Its panel names it, it makes a bigger echo on radar,
+  and if you attack the party it stands parked by their goods, empty, for you to take.
+- Requires D'thorga Framework 0.561.0.
+
 ## [0.356.0] - 2026-12-09 - Draft
 
 ### Added

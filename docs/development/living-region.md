@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)). LR38 is not. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0); [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)). **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)). **Traffic on the ground** (LR32 to LR38, slice 11) was designed on 9 Dec 2026 from the owner's cards; **its first part, LR32 to LR35, is built** (Radio Framework 0.350.0 with Framework 0.556.0, on the owner's word of 9 Dec 2026; [what differs](#slice-11-first-part-as-built-radio-03500)). **LR36, habits and absences, is built** (Radio Framework 0.352.0; [what differs](#lr36-habits-and-absences-as-built-radio-03520)), and **LR37, meeting them** (Radio Framework 0.354.0 with Framework 0.558.0; [what differs](#lr37-meeting-them-as-built-radio-03540)), and **LR38, the ties** (Radio Framework 0.357.0 with Framework 0.561.0; [what differs](#lr38-the-ties-as-built-radio-03570)): slice 11 is built whole. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -430,6 +430,30 @@ The owner, 9 Dec 2026: "Let's get all of these implemented then", and by card th
   it the game drops both with an error in the log on load, as for LR32's parties. The faction's hostility and the allies' goodwill are the
   game's own and stay.
 
+#### LR38, the ties, as built (Radio 0.357.0)
+
+The owner, 9 Dec 2026: "You may begin on LR38, the ties (chatter, radar seeing ground traffic by its real horizon, mail, VehicleRaid)" [O].
+Row 2156 of the [test list](in-game-test-pass.md).
+
+| The design said | What was built, and why [A] |
+| --- | --- |
+| The air band and VHF hear their chatter | **VHF only**: a found party's talk is overheard **once a trip**, once it is **3 tenths of the way [A]** along, on the same link sum that finds one by radio (its town's own radio mix carried on the road). A line of the radio log, from six. **Not the air band**: a caravan's sets are a town's VHF and handhelds; the air band stays the sky's (LR8) [A] |
+| A radar sees them by radar-on-the-move's horizon | **Each party is a radar target** (`GroundTrafficTargets`, on the radar's shared seam), on the ground at its tile, **2.5 m tall, 2 m² on foot, 10 m² with a vehicle** (RMV4's own figures for a caravan). **Every radar decides by its own sum**, its horizon and the high ground between, as for a flight. A home's radar pays the ground's clutter unless it has the moving-target filter (RU26); of the radars vehicles carry, only those that look at the ground (RMV4's mast) see them. **Found by radar** now means a home's radar picture holds it, pictures sent home by a vehicle's radar included: **the 3-tile stand-in of 0.350.0 is no longer read** (`groundTrafficRadarTiles` stays in the rules, unread, until the next first-number version removes it) |
+| Mail mentions them | A town's **news letter** (asked for, or sent unasked by a town that knows you) says where **its own party** is on the road and when **a party coming to it** is due, as they truly are. A party a letter names is **found by mail** and shown from then on ("A town's letter told you of them") |
+| VehicleRaid's town-sized vehicles may ride with them | **With VehicleRaid Framework on**, a party may take **the vehicle MD17's truck would be** (the first land vehicle of those its town keeps, VR11), as often as VehicleRaid's own settlement chance says a town keeps vehicles. Its panel names it, a radar sees a bigger echo, and **in a fight it stands parked by the goods, empty and theirs**, for the player to take (VR4). **[Simplification: the party keeps a walking pace with it.]** Without VehicleRaid, none ever rides along |
+
+- **Where it is:** the Radio's `Services/LivingGround/GameComponent_PhobosGroundTraffic.cs` (chatter, the radar finding, the letter's lines, the
+  radar targets), `Services/TownNews.cs` (the lines' place in a letter) and `PhobosRadio.Vehicles/CarriedRadar.cs` (only ground-looking radars);
+  D'thorga Framework's `WorldMap/RoadTravellers.cs` and `RoadParties.cs` (the party's vehicle, the seam `IRoadPartyVehicles`), filled by the
+  vehicles' `Dispatches/RoadPartyVehicles.cs`.
+- **Cost, as built:** nothing per tick. Every 2 game hours, each found party not yet overheard costs one link sum; each party is one record when a
+  radar picture is asked for (at most a dozen), and the finding reads the home's picture, which is kept between its looks. A letter walks the
+  parties once. Choosing a vehicle is one seeded roll of the town's list as a party sets out. **Not yet measured with `scripts/perf.py`**.
+- **Removing the mods:** what is overheard is a list of party ids in the Radio Framework's game component, and goes with it. A party's vehicle is a
+  Def name saved with the party in D'thorga Framework; with VehicleRaid or the vehicles gone, the name finds no Def and the game drops it with a
+  line in the log, and the party goes on without it.
+- **Still owed:** a party in trouble that the colony can help (LR37's "to help").
+
 ## Rules it must keep
 
 - **Cheap.** The radio's first rule is performance. A flight or a missile of ours is a start, an end and two times, and nothing moves it. Counts have a limit. Nothing is worked out while no radar, radio or window asks.
@@ -476,7 +500,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | 8. **The world listens** | Station: BR34 to BR37; LR20 to LR23 | Fan clubs and visitors, goodwill, trade by air, taller masts, music across front lines |
 | 9. **Machines on the air** | Station: BR41, BR42, BR49 | A subpersona, then a persona with a will |
 | 10. **The wide world** | Station: shortwave and satellites, BR38, BR39 | The planet, and those who listen for other reasons |
-| 11. **Traffic on the ground** (designed 9 Dec 2026; LR32 to LR35 built, 0.350.0) | LR32 to LR35 first; LR36 to LR38 after | Trader caravans as real world objects on the roads, found out by radio and radar, with a panel; then habits, meetings and ties |
+| 11. **Traffic on the ground** (designed 9 Dec 2026; built whole, LR38 last in 0.357.0) | LR32 to LR35 first; LR36 to LR38 after | Trader caravans as real world objects on the roads, found out by radio and radar, with a panel; then habits, meetings and ties |
 | On their own word | LR24 to LR27, BR43 to BR48 | The speculative ones |
 
 **Slices 1, 2 and 4 need no bought picture.** Slice 3 needs a rec-room set, and may begin without it.

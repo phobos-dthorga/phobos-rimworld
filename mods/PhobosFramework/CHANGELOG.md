@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.561.0] - 2026-12-09 - Draft
+
+### Added
+
+- **A town's vehicle may ride with its traders on the road**, with VehicleRaid Framework on: the land vehicle the town would send
+  as its truck, as often as VehicleRaid says a town keeps vehicles. The party's panel names it, and in a fight with the party it
+  stands parked by their goods, empty and theirs, for you to take.
+
+### For modders
+
+- **IRoadPartyVehicles**, set on RoadParties.Vehicles: which vehicle rides with a town's party, and parking it on a fight's map.
+  The vehicles' assembly fills it. A party's vehicle is saved with it.
+
 ## [0.560.0] - 2026-12-09 - Draft
 
 ### For modders

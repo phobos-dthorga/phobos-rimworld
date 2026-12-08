@@ -114,6 +114,8 @@ public static class CarriedRadarPictures
         foreach (RadarTarget target in RadarTargets.InFlight())
         {
             if (!WorldPlaces.SameLayer(place.tile, target.Tile) || target.Key == (object?)flight || target.Key == vehicle) continue;
+            // Radio 0.357.0 (LR38): traders on the road are for the radars that look at the ground (RMV4's mast), at the mast's own sum.
+            if (target.Kind == RadarContactKind.Ground && !radar.seesGround) continue;
             (float bearing, float tiles) = target.At is { } at ? RadarPlaces.From(here, at)
                 : (place.tile == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(place.tile, target.Tile), Find.WorldGrid.ApproxDistanceInTiles(place.tile, target.Tile));
             if (radar.sectorDegrees < 360f && Mathf.Abs(Mathf.DeltaAngle(picture.HeadingDegrees, bearing)) > radar.sectorDegrees / 2f) continue;

@@ -3,6 +3,8 @@
   <!-- Traders on the ground (Framework 0.556.0, living region LR32 and LR33). -->
   <PhobosRoad_TravellerLabel>{FACTION} traders</PhobosRoad_TravellerLabel>
   <PhobosRoad_TravellerPanel>From {FROM} to {TO}: {DONE} of the way, about {LEFT} to go.</PhobosRoad_TravellerPanel>
+  <!-- A town's vehicle riding with them (Framework 0.561.0, LR38). -->
+  <PhobosRoad_TravellerVehicle>Their {VEHICLE} rides with them.</PhobosRoad_TravellerVehicle>
   <!-- Meeting them (Framework 0.558.0, LR37). -->
   <PhobosRoad_PartyTrade>Trade</PhobosRoad_PartyTrade>
   <PhobosRoad_PartyTradeDesc>Trade with these {FACTION} traders, from what your caravan carries.</PhobosRoad_PartyTradeDesc>

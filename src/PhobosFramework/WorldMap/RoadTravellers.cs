@@ -115,6 +115,11 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
     /// <summary>Who found it out, by the sender's own key; empty while nobody has.</summary>
     public string foundBy = "";
     List<int> way = new();
+    /// <summary>
+    /// One of its town's vehicles riding with it (Framework 0.561.0, LR38: VehicleRaid Framework's town vehicles, through <see cref="RoadParties.Vehicles"/>),
+    /// or null. Chosen when it sets out; named on its panel, a bigger echo to a radar, and parked by its goods in a fight.
+    /// </summary>
+    public ThingDef? vehicle;
     /// <summary>Its goods for trading (Framework 0.558.0, LR37).</summary>
     RoadPartyTrader trader;
     /// <summary>How long it has waited on its way for a caravan of the player's stopped with it.</summary>
@@ -136,6 +141,7 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
         (this.from, this.to, fromName, toName, this.tilesPerDay, this.reason) = (from, to, from.LabelCap, to.LabelCap, tilesPerDay, reason);
         way = route.Select(static tile => tile.tileId).ToList();
         trader.Choose(Faction);
+        vehicle = RoadParties.Vehicles?.RideAlong(from);
         step = 0;
         along = 0f;
     }
@@ -222,6 +228,7 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
     {
         string text = "PhobosRoad_TravellerPanel".Translate(fromName.Named("FROM"), toName.Named("TO"), ShareDone.ToStringPercent().Named("DONE"),
             TicksLeft.ToStringTicksToPeriod().Named("LEFT")).Resolve();
+        if (vehicle != null) text += "\n" +"PhobosRoad_TravellerVehicle".Translate(vehicle.LabelCap.Named("VEHICLE")).Resolve();
         return Panel?.Invoke(this) is { Length: > 0 } more ? text + "\n" + more : text;
     }
 
@@ -239,6 +246,7 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
         Scribe_Values.Look(ref along, "PhobosRoad_Along");
         Scribe_Values.Look(ref tilesPerDay, "PhobosRoad_TilesPerDay");
         Scribe_Values.Look(ref waited, "PhobosRoad_Waited");
+        Scribe_Defs.Look(ref vehicle, "PhobosRoad_Vehicle");
         Scribe_Deep.Look(ref trader, "PhobosRoad_Trader", this);
         if (Scribe.mode == LoadSaveMode.PostLoadInit && trader == null)
         {
