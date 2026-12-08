@@ -589,6 +589,13 @@ The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that nee
 | Other "nobody at the desk" places | `TraderCalls` picks whoever is at a desk to hear a trader's own incoming call: no player action asks anyone, so it stays (the guard's one exception). `RadioWatch`'s pick is the watch itself. No other feature refused for an empty desk |
 | Cost | Nothing per tick. One look over the map's free colonists and stations when the tab draws the button and when the player acts; saved, one small errand per colonist on the way |
 
+### Slice C, the owner's cards (9 Dec 2026)
+
+| Question | Options offered | The owner's choice |
+| --- | --- | --- |
+| Do the colony's deposits add to the town's own silver (the dividend now comes from the town's stock silver, less with a letter when the town is poor)? | No, kept apart (agent's lean: no pumping a town's stock); yes, a share (about a quarter); yes, all of it, a withdrawal taking it back out | **Yes, all of it**: "just like a credit union in real life". Deposits join the town's stock silver and withdrawals take it out, so a big deposit changes what the town can trade. When the town's silver is short of a withdrawal, what happens is still to design (pay what it has and owe the rest, or refuse with a letter) |
+| What counts as "cut off by war", freezing the account (no deposits, withdrawals or dividends) rather than the town falling? | Faction hostile to the colony (agent's lean); hostile, or no radio path; hostile, or besieged | **Hostile, besieged, or no radio path**: all three. "Besieged" needs a world-map siege to read (ours or another mod's); until one exists it is the hostile and no-path parts |
+
 ## Attribution and limits
 
 The owner's preferences above explain the direction; they do not show what RimWorld players in general prefer. **Tynan Sylvester and
