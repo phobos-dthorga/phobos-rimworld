@@ -600,7 +600,7 @@ public static class SatelliteMail
     static string OrbitRefusal() => "PhobosRadioMail_FromOrbit".Translate().Resolve();
 
     /// <summary>Why nothing at all would take mail to a town: no satellite serves this home, and no data radio or HF reaches the town. Or null.</summary>
-    static string? NoWayAtAll(Map home, MapParent far) =>
+    internal static string? NoWayAtAll(Map home, MapParent far) =>
         RadioWay(home, far) != null || MayStep(home, far) || SatelliteRefusal(home) is null ? null
             : SpacePath.InSpace(home.Tile) ? OrbitRefusal() : SatelliteRefusal(home) + " " + "PhobosRadioMail_OrByRadio".Translate().Resolve();
 

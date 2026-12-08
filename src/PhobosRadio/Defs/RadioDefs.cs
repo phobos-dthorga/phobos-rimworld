@@ -1366,6 +1366,8 @@ public class RadioRulesDef : Def
     /// <summary>MD18 [A]: a transfer's fee between two credit unions, in silver a world tile between the towns, and the least it costs.</summary>
     public float creditUnionFeePerTile = 0.5f;
     public int creditUnionFeeLeast = 5;
+    /// <summary>MD18 slice C (Radio 0.348.0) [A]: the share of the credit union's vault the town puts into its shop's silver each day, to trade with.</summary>
+    public float creditUnionLendDaily = 0.1f;
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

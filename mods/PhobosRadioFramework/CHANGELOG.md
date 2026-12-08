@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.348.0] - 2026-12-09 - Draft
+
+### Changed
+
+- **Your deposits become the town's own silver** (MD18 slice C, your card: "just like a credit union in real life"). Each day the town
+  puts a tenth of what its credit union holds into its shop, so a town you bank with can buy more from your caravans.
+- **A town short of silver pays what it has.** Take out more than it holds and it pays what it can; the rest stays in your account for
+  later, and a letter says so. Leaving needs the whole balance, so it waits until the town can pay it.
+- **Dividends come from the town's silver.** A poor town pays less, and its letter says how much was due.
+- **An account freezes instead of being lost** while the town is hostile to you, or while no letter can pass between you. Nothing moves
+  and no dividend is paid until it opens again.
+
 ## [0.347.0] - 2026-12-09 - Draft
 
 ### Changed

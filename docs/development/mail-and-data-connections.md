@@ -607,7 +607,19 @@ The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that nee
 | A withdrawal larger than the town's silver now? | Pay what it has and owe the rest (agent's lean); refuse with a letter until it holds enough; pay in full regardless | **Pay what it has, owe the rest**: the rest stays in the account to draw later as the town earns, and a letter explains |
 | What counts as "cut off by war", freezing the account (no deposits, withdrawals or dividends) rather than the town falling? | Faction hostile to the colony (agent's lean); hostile, or no radio path; hostile, or besieged | **Hostile, besieged, or no radio path**: all three. "Besieged" needs a world-map siege to read (ours or another mod's); until one exists it is the hostile and no-path parts |
 
-## Attribution and limits
+### Slice C, as built: the town's own silver and the freeze (Radio 0.348.0, 9 Dec 2026)
+
+| Piece | As built (agent's choices within the owner's cards, for the owner to revise) |
+| --- | --- |
+| Engine limit | The game destroys and renews a town's whole shop stock, silver too, at each restock. Silver only put into the shop would vanish, and the deposits with it. So each account keeps a **vault**: the town's own silver in its credit union, a saved figure |
+| Deposits | The joining share and every deposit go into the vault. **Each day the town puts 10% of the vault [A] into its shop's silver** to trade with, so a big deposit lets it buy more from the colony's caravans; what restocking clears away was the town's, spent |
+| Withdrawals | Drawn from the vault, then the shop's own silver things. **Short, it pays what it has, the rest stays in the account** (the owner's card), with a letter. Leaving needs the whole balance, so it is refused, with the figures, while the town cannot pay it all |
+| Dividend | Drawn the same way. A poor town pays less, with a letter saying how much was due and how much it paid; the rest is not owed |
+| Freeze | `CreditUnion.Frozen`: hostile, or no way for mail between the colony and the town ("no radio path" read as any mail way, since the bank works by letter). No deposits, withdrawals, transfers (either end), payments ahead, leaving or dividends; a frozen quarter's dividend is not paid later. **Besieged waits** for something that marks a town besieged. Worked out at most every 250 ticks, not saved |
+| Older saves | An account's vault starts at its balance, as if the deposits had always fed it |
+| Not yet built | Joining by letter, deposits by a courier that visits, paying ahead from another town's account: handed on (`.local/handoff/2026-12-09-md18-slice-d-on.md`) |
+| Cost | Nothing per tick. Once a day per account: a few silver stacks counted and one added. The freeze answer: at most one way-finding per account every 250 ticks while a window asks |
+
 
 The owner's preferences above explain the direction; they do not show what RimWorld players in general prefer. **Tynan Sylvester and
 Ludeon Studios** describe RimWorld's story-generating intent on the [official game site](https://rimworldgame.com/); that is a statement of

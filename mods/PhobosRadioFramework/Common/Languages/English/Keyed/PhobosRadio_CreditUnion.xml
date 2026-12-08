@@ -27,6 +27,14 @@
   <PhobosRadioBank_Off>Town credit unions are switched off in the Radio Framework's settings.</PhobosRadioBank_Off>
   <PhobosRadioBank_NoTown>The town is gone.</PhobosRadioBank_NoTown>
   <PhobosRadioBank_Hostile>{TOWN} is hostile to you.</PhobosRadioBank_Hostile>
+  <PhobosRadioBank_FrozenHostile>Your account at {TOWN} is frozen while the town is hostile to you. Nothing is lost; it opens again with peace.</PhobosRadioBank_FrozenHostile>
+  <PhobosRadioBank_FrozenNoWay>Your account at {TOWN} is frozen: no letter can pass between you and the town. Nothing is lost; it opens again once a way is back.</PhobosRadioBank_FrozenNoWay>
+  <PhobosRadioBank_TownHasNone>{TOWN} has no silver to pay out just now. Your balance is untouched.</PhobosRadioBank_TownHasNone>
+  <PhobosRadioBank_PaidPartLabel>{TOWN} paid part</PhobosRadioBank_PaidPartLabel>
+  <PhobosRadioBank_PaidPart>You asked {TOWN}'s credit union for {ASKED} silver, but the town holds only {AMOUNT} just now, and paid that. The other {OWED} stays in your account, to take out as the town earns.</PhobosRadioBank_PaidPart>
+  <PhobosRadioBank_CannotPayAll>{TOWN} holds only {HOLDS} silver just now and cannot pay out your whole {AMOUNT}. Take out what it has, and leave once it can pay the rest.</PhobosRadioBank_CannotPayAll>
+  <PhobosRadioBank_PoorDividendLabel>Small dividend from {TOWN}</PhobosRadioBank_PoorDividendLabel>
+  <PhobosRadioBank_PoorDividend>{TOWN}'s credit union owed its members {DUE} silver this quarter, but the town is short of silver and could pay you only {PAID}.</PhobosRadioBank_PoorDividend>
   <PhobosRadioBank_Member>You are already a member at {TOWN}.</PhobosRadioBank_Member>
   <PhobosRadioBank_NotMember>You are not a member at {TOWN}.</PhobosRadioBank_NotMember>
   <PhobosRadioBank_NotKnown>{TOWN} does not know you well enough yet. Exchange letters with them first.</PhobosRadioBank_NotKnown>

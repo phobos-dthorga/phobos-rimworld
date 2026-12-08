@@ -58,6 +58,31 @@ public static class CreditUnion
         return null;
     }
 
+    /// <summary>
+    /// Why an account is frozen now (MD18 slice C, the owner's card of 9 Dec 2026: "hostile, besieged, or while there's no radio path"), or
+    /// null: no deposits, withdrawals, transfers, payments ahead or dividends while it is, and the account is kept, not lost. Nothing in the
+    /// game marks a town besieged yet, so that part waits for one. "No radio path" is read as no way for mail between the colony and the town.
+    /// </summary>
+    public static string? Frozen(CreditUnionAccount account)
+    {
+        // Asked by windows every frame: worked out at most every 250 ticks (finding a way for mail is not free). Not saved.
+        int now = Find.TickManager.TicksGame;
+        if (now - account.frozenAt < GenTicks.TickRareInterval && now >= account.frozenAt) return account.frozenWhy;
+        account.frozenAt = now;
+        account.frozenWhy = FrozenNow(account);
+        if (account.frozenWhy != null && Seen.Wants("radio.credit-union", null, "frozen"))
+            Seen.Note("radio.credit-union", null, account.townName + ": " + account.frozenWhy, "frozen");
+        return account.frozenWhy;
+    }
+
+    static string? FrozenNow(CreditUnionAccount account)
+    {
+        if (account.town is not { Destroyed: false } town) return null;
+        if (town.Faction is { } faction && faction.HostileTo(Faction.OfPlayer)) return "PhobosRadioBank_FrozenHostile".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (Home(account) is { } home && SatelliteMail.NoWayAtAll(home, town) != null) return "PhobosRadioBank_FrozenNoWay".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        return null;
+    }
+
     /// <summary>Why the colony cannot join here; null when it can.</summary>
     public static string? JoinRefusal(Settlement town, Caravan? caravan)
     {
@@ -74,6 +99,7 @@ public static class CreditUnion
     {
         if (Refusal(town) is { } refused) return refused;
         if (Of(town) is not { } account) return "PhobosRadioBank_NotMember".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (Frozen(account) is { } frozen) return frozen;
         if (caravan == null) return "PhobosRadioBank_NoCaravan".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (amount <= 0) return "PhobosRadioBank_NoAmount".Translate().Resolve();
         if (payIn && SilverIn(caravan) < amount) return "PhobosRadioBank_CaravanShort".Translate(SilverIn(caravan).Named("SILVER")).Resolve();
@@ -91,6 +117,7 @@ public static class CreditUnion
         int share = Rules.creditUnionShare;
         Take(caravan!, share);
         var account = new CreditUnionAccount(Store!.NextId(), town, caravan!.Tile, share);
+        account.vault += share;
         Store.Add(account);
         PhobosMail.Know(SenderKey(town), SenderName(town));
         Change(account, share, CreditUnionEntry.Joined);
@@ -105,10 +132,28 @@ public static class CreditUnion
     {
         if (MoveRefusal(town, caravan, amount, payIn) is { } refused) return refused;
         CreditUnionAccount account = Of(town)!;
-        if (payIn) Take(caravan!, amount);
-        else Give(caravan!, amount);
+        int asked = amount;
+        if (payIn)
+        {
+            Take(caravan!, amount);
+            account.vault += amount; // The owner's card: deposits join the town's own silver.
+        }
+        else
+        {
+            // The owner's card: a town short of silver pays what it has, and owes the rest, which stays in the account.
+            amount = Draw(account, amount);
+            if (amount <= 0) return "PhobosRadioBank_TownHasNone".Translate(town.LabelCap.Named("TOWN")).Resolve();
+            Give(caravan!, amount);
+        }
         Change(account, payIn ? amount : -amount, payIn ? CreditUnionEntry.PaidIn : CreditUnionEntry.TakenOut);
         string text = (payIn ? "PhobosRadioBank_PaidIn" : "PhobosRadioBank_TookOut").Translate(amount.Named("AMOUNT"), town.LabelCap.Named("TOWN"), account.balance.Named("BALANCE")).Resolve();
+        if (amount < asked)
+        {
+            string owed = "PhobosRadioBank_PaidPart".Translate(town.LabelCap.Named("TOWN"), asked.Named("ASKED"), amount.Named("AMOUNT"), (asked - amount).Named("OWED")).Resolve();
+            Find.LetterStack.ReceiveLetter("PhobosRadioBank_PaidPartLabel".Translate(town.LabelCap.Named("TOWN")), owed, LetterDefOf.NeutralEvent, new LookTargets(town));
+            if (Seen.Wants("radio.credit-union", null, "paid part"))
+                Seen.Note("radio.credit-union", null, town.LabelCap + ": " + amount + " of " + asked, "paid part", new[] { new KeyValuePair<string, double>("owed", asked - amount) });
+        }
         Told(text, town, MessageTypeDefOf.NeutralEvent);
         string variant = payIn ? "paid in" : "taken out";
         if (Seen.Wants("radio.credit-union", null, variant))
@@ -123,7 +168,10 @@ public static class CreditUnion
         if (Of(town) is not { } account) return "PhobosRadioBank_NotMember".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (caravan == null) return "PhobosRadioBank_NoCaravan".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (LeaveRefusal(town) is { } open) return open;
+        if (Frozen(account) is { } frozen) return frozen;
         int all = account.balance;
+        if (Holds(account) < all) return "PhobosRadioBank_CannotPayAll".Translate(town.LabelCap.Named("TOWN"), Holds(account).Named("HOLDS"), all.Named("AMOUNT")).Resolve();
+        Draw(account, all);
         Give(caravan, all);
         Store!.Remove(account);
         string text = "PhobosRadioBank_Left".Translate(town.LabelCap.Named("TOWN"), all.Named("AMOUNT")).Resolve();
@@ -144,6 +192,7 @@ public static class CreditUnion
     {
         if (Refusal(town) is { } refused) return refused;
         if (Of(town) is not { } account) return "PhobosRadioBank_NotMember".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (Frozen(account) is { } frozen) return frozen;
         if (!LedgerRule.CloseEnough(TownPost.Stage(town), PayAheadFrom)) return "PhobosRadioBank_NotFamiliar".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (!LedgerRule.CanPay(account.balance, account.share, amount, 0))
             return "PhobosRadioBank_AccountShort".Translate(LedgerRule.Free(account.balance, account.share).Named("FREE"), account.share.Named("SHARE")).Resolve();
@@ -199,6 +248,7 @@ public static class CreditUnion
         if (from == to) return "PhobosRadioBank_SameAccount".Translate().Resolve();
         if (from.town is not { Destroyed: false } || to.town is not { Destroyed: false }) return "PhobosRadioBank_NoTown".Translate().Resolve();
         if (amount <= 0) return "PhobosRadioBank_NoAmount".Translate().Resolve();
+        if ((Frozen(from) ?? Frozen(to)) is { } frozen) return frozen;
         int fee = FeeFor(from, to, amount);
         if (!LedgerRule.CanPay(from.balance, from.share, amount, fee))
             return "PhobosRadioBank_TransferShort".Translate(amount.Named("AMOUNT"), fee.Named("FEE"), LedgerRule.Free(from.balance, from.share).Named("FREE")).Resolve();
@@ -414,16 +464,69 @@ public static class CreditUnion
     internal static void Daily(CreditUnionAccount account)
     {
         if (Fell(account)) return;
+        Lend(account);
         int today = GenDate.DaysPassed;
         int quarters = LedgerRule.QuartersDue(today, account.lastDividendDay);
         if (quarters <= 0) return;
         account.lastDividendDay += quarters * LedgerRule.DaysPerQuarter;
-        int dividend = 0;
-        for (int i = 0; i < quarters; i++) dividend += LedgerRule.Dividend(account.balance + dividend, Rules.creditUnionDividendYearly);
+        // Frozen (slice C), a quarter's dividend is not paid, and not paid later.
+        if (Frozen(account) != null) return;
+        int due = 0;
+        for (int i = 0; i < quarters; i++) due += LedgerRule.Dividend(account.balance + due, Rules.creditUnionDividendYearly);
+        if (due <= 0) return;
+        // Slice C: from the town's own silver; a poor town pays less, and its letter says why.
+        int dividend = Draw(account, due);
+        if (dividend < due && account.town is { } poor)
+        {
+            if (Seen.Wants("radio.credit-union", null, "poor dividend"))
+                Seen.Note("radio.credit-union", null, poor.LabelCap + ": " + dividend + " of " + due, "poor dividend", new[] { new KeyValuePair<string, double>("silver", dividend) });
+            Find.LetterStack.ReceiveLetter("PhobosRadioBank_PoorDividendLabel".Translate(poor.LabelCap.Named("TOWN")),
+                "PhobosRadioBank_PoorDividend".Translate(poor.LabelCap.Named("TOWN"), due.Named("DUE"), dividend.Named("PAID")).Resolve(), LetterDefOf.NeutralEvent, new LookTargets(poor));
+        }
         if (dividend <= 0) return;
         Change(account, dividend, CreditUnionEntry.Dividend);
         if (Seen.Wants("radio.credit-union", null, "dividend"))
             Seen.Note("radio.credit-union", null, account.townName + ": " + dividend, "dividend", new[] { new KeyValuePair<string, double>("silver", dividend) });
+    }
+
+    // ---- The town's own silver (slice C) ----
+
+    /// <summary>The silver in the town's shop now, its own (the game renews it at each restock).</summary>
+    static int ShopSilver(Settlement town) => town.trader?.StockListForReading.Where(static thing => thing.def == ThingDefOf.Silver).Sum(static thing => thing.stackCount) ?? 0;
+
+    /// <summary>What the town can pay out now: its credit union's vault, then its shop's silver.</summary>
+    public static int Holds(CreditUnionAccount account) => account.vault + (account.town is { Destroyed: false } town ? ShopSilver(town) : 0);
+
+    /// <summary>
+    /// Takes up to <paramref name="amount"/> from the town's silver, the vault first, then the shop's silver things (counted from the things,
+    /// never from the game's answer). Returns what it could take.
+    /// </summary>
+    static int Draw(CreditUnionAccount account, int amount)
+    {
+        int fromVault = Mathf.Min(account.vault, amount);
+        account.vault -= fromVault;
+        int rest = amount - fromVault;
+        if (rest <= 0 || account.town is not { Destroyed: false } town || town.trader == null) return fromVault;
+        int before = ShopSilver(town);
+        Stacks.Spend(town.trader.StockListForReading.Where(static thing => thing.def == ThingDefOf.Silver).ToList(), rest);
+        return fromVault + Mathf.Max(0, before - ShopSilver(town));
+    }
+
+    /// <summary>
+    /// Once a day (the owner's card: "just like a credit union in real life"), the town puts a share of the vault into its shop's silver to
+    /// trade with, so a big deposit lets it buy more from the colony's caravans. The game renews a shop's stock now and then, silver too, so
+    /// what was put in and not spent by then is the town's, spent: an engine limit, and the reason the vault is a figure of ours.
+    /// </summary>
+    static void Lend(CreditUnionAccount account)
+    {
+        if (account.vault <= 0 || account.town is not { Destroyed: false } town || town.trader == null) return;
+        int lend = Mathf.Min(account.vault, Mathf.CeilToInt(account.vault * Rules.creditUnionLendDaily));
+        if (lend <= 0) return;
+        int before = ShopSilver(town);
+        Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+        silver.stackCount = lend;
+        town.trader.GetDirectlyHeldThings().TryAdd(silver, canMergeWithExistingStacks: true);
+        account.vault -= Mathf.Max(0, ShopSilver(town) - before);
     }
 
     /// <summary>
@@ -532,6 +635,11 @@ public sealed class CreditUnionAccount : IExposable
     public int joined, lastChange, lastDividendDay;
     /// <summary>Whether the town trusted the colony when last looked at, for a fall.</summary>
     public bool trusted;
+    /// <summary>MD18 slice C (Radio 0.348.0): the town's own silver in its credit union, as deposits feed it and withdrawals take it out.</summary>
+    public int vault;
+    /// <summary>Why it is frozen, as last worked out, and when (not saved).</summary>
+    public string? frozenWhy;
+    public int frozenAt = -99999;
     public List<CreditUnionEntry> entries = new();
     public List<CreditUnionStatement> onWay = new();
 
@@ -578,6 +686,9 @@ public sealed class CreditUnionAccount : IExposable
         Scribe_Values.Look(ref joined, "PhobosJoined");
         Scribe_Values.Look(ref lastChange, "PhobosLastChange");
         Scribe_Values.Look(ref lastDividendDay, "PhobosLastDividendDay");
+        // Older saves: the vault starts at the balance, as if the deposits had always fed it.
+        Scribe_Values.Look(ref vault, "PhobosVault", -1);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && vault < 0) vault = balance;
         Scribe_Values.Look(ref trusted, "PhobosTrusted");
         Scribe_Collections.Look(ref entries, "PhobosEntries", LookMode.Deep);
         Scribe_Collections.Look(ref onWay, "PhobosOnWay", LookMode.Deep);
