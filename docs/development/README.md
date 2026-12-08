@@ -269,6 +269,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.
 - [Mail that answers back](radio-mail-answers.md) (7 Dec 2026): replies, results, Sent, new kinds, ties; MA1 to MA68. Slices 0 to 4 and left-out replies built.
+- [Mail and data connections](mail-and-data-connections.md) (8 Dec 2026): sixteen ideas beside built mail and NPC radio. MD3 chosen first; nothing built.
 
 ## Art and sound
 

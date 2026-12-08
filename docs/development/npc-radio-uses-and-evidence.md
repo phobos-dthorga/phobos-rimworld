@@ -88,6 +88,15 @@ These are possible integration seams, not recommendations to install or compatib
 - Fresh Workshop research on 8 Dec 2026 read 50 comments for each candidate. CE's returned metadata declared 1.6 and comments disagreed about 1.7; Search and Rescue declared 1.6/1.7 and had problem reports. These are dated source observations, not support verdicts. Refresh comments before recommending either mod to a player.
 - VehicleRaid and other existing vehicle/jammer adapters are covered by [NPC radios](npc-radios.md) and [electronic warfare](electronic-warfare.md); reuse those boundaries instead of adding another adapter for the same service. Other third-party ideas require their own primary-source and current-comment review.
 
+## The mail side
+
+[Mail and data](mail-and-data-connections.md) (8 Dec 2026, record only) proposes MD1-MD16, the letter side of many NU rows here. **Its
+[One request, two carriers](mail-and-data-connections.md#one-request-two-carriers) section is the shared design**: a request is one record
+whether it comes by voice or by letter, and the steps below map onto mail's built shapes in Framework core (`MailPromise` for a
+commitment, `MailResult` for what came of it; `src/PhobosFramework/Mail/`). The pairs: NU08 with MD8, NU09 with MD5 and MD11, NU10 with
+MD7, NU11 with MD1 and MD9, NU12 with MD3 and MD12, NU01/NU14/NU18 with MD10, NU19 with MD11, NU20 with MD12. **Reuse those shapes before
+adding the "shared causal history" proposed under Architecture below**; add a new one only for what they cannot hold.
+
 ## Visibility contract: message to consequence
 
 **Every consequential feature should let the player identify what changed, why it changed, and what evidence they possess.** If that cannot be communicated clearly, simplify the behaviour before adding depth.
@@ -242,6 +251,8 @@ The owner's answers above settle the order, the visibility rule and how risk is 
   - **Where to come in**: the letter offers the map's edges and "your trade spot"; the caravan walks in at the answered spot.
   - **Goods they want**: up to three things from what their kind buys [A], each with a better price while they are on the map [A].
     The mechanism (a price factor on that trader only) is settled at build time, with the trade mods in the owner's list read first.
+    **Build it once for letters too**: MD3 and MD12 of [Mail and data](mail-and-data-connections.md#one-request-two-carriers) ask for goods
+    the same way, so the rule for what is wanted and at what price lives in one place.
   - **Help on the road**, now and then [A]: a guard hurt or a pack animal lame. Answered "we'll meet you", a colonist with medicine goes to
     where they come in when they arrive and treats them; a little goodwill [A] for help given, **nothing lost for none given**.
 - **The answer.** The player picks in the letter; **a colonist at a working station sends it** (the next hour someone is on watch). The

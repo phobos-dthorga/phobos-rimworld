@@ -1,0 +1,244 @@
+# Mail and data: work, services and consequences
+
+**Status (8 Dec 2026):** record only; nothing in it is built. Sixteen ideas (MD1-MD16: twelve between our mods, four with other authors'
+mods), each placed beside the mail already built (MA rows) and the NPC radio ideas (NU rows) it meets. The owner chose **MD3, production
+orders, as the first mail slice**, after the NPC radio trader call (8 Dec 2026); it is not designed in detail yet. No setting is added.
+
+## The owner's answers (8 Dec 2026, question cards)
+
+| Question | Options offered | The owner's pick |
+| --- | --- | --- |
+| The first mail slice, after the NPC radio trader call | MD3 production orders; MD1 fault reports; MD8 patient referrals; keep as design | **MD3 production orders** |
+| Do the NPC radio answers hold for mail (known facts only; risk judged per slice) | Yes, both; known facts only, risk table accepted now; decide mail separately | **Yes, both** |
+
+## Gotchas first
+
+- **Only MD3 is chosen**, and only to follow the NPC radio trader call (owner, 8 Dec 2026, by card). Every other row, story and risk
+  grade is the agent's proposal and waits for the owner's word. MD3's details (who orders, what, terms) go to the owner by card first.
+- **Much of this already exists in part.** Mail that answers back (MA1-MA68, most built) has promises, results, referrals, a market
+  circular, machines that write, notices and work by post. **Read the table [What each idea extends](#what-each-idea-extends-of-the-mail-we-have)
+  before designing any row**: each MD row extends a built kind, never a second copy of it.
+- **One request, two carriers.** The same request can come by voice (the [NPC radio record](npc-radio-uses-and-evidence.md): a trader
+  calling ahead, a patrol asking for a medic) or by letter (this record). Both use one set of steps and one store. See
+  [One request, two carriers](#one-request-two-carriers).
+- **The shapes are already in Framework core**: a letter kind (`PhobosMailKindDef`, `PhobosMailWorker`), a promise (`MailPromise`, MA13),
+  a result kept as data (`MailResult`, MA11), all in `src/PhobosFramework/Mail/`. Build on these; **do not add a new history store** until
+  one of them cannot hold what a slice needs.
+- **The owner's NPC radio answers hold for mail too** (owner, 8 Dec 2026, by card: "Yes, both"): **show only what the colony has
+  learned**, and **judge each slice's risk when it is chosen**. The risk table below is advice.
+- **The NPC radio trader call (slice 1b, "goods they want") meets MD3 and MD12.** Build the goods-wanted rule once, so a trader's call and
+  a town's letter ask for goods the same way.
+- **Information and goods travel separately**: a letter never moves a sample, a part, a patient or grain. **Reports keep their age**:
+  nothing is updated from a map nobody watches.
+- **The storyteller keeps threats**: no row adds, cancels or resizes a raid, and no kindness is repaid with a guaranteed rescue.
+
+## The owner's intent
+
+On 8 Dec 2026 the owner asked for new kinds of Mail and Data, especially ones joining our mods to each other, with other authors' mods
+welcome too. In the talk that followed, the owner said what makes such links appealing to them:
+
+- A consequence need not be foreseen when the first choice is made; finding it later gives a fresh problem to solve.
+- An event can be a disaster for the colony and still rewarding to play through; the owner enjoys the problem-solving and the varied
+  circumstances.
+- RimWorld's darkness and peril are part of its appeal; succeeding after real difficulty feels rewarding.
+
+These are the owner's preferences, not findings about every player. **They do not mean every outcome favours the colony**, and they
+authorise no extra punishments, guaranteed rescues, changes to the storyteller's choices or a new difficulty rule.
+
+**The agent's reading:** give actions a history that can matter again. A village helped through a poor harvest may later sell to you; an
+injured stranger may become a pen friend. Such outcomes follow recorded events and real opportunities, not a fixed chain every colony
+repeats, and several answers stay possible when circumstances change.
+
+## What each idea extends, of the mail we have
+
+Read before any row. "Built" means in the mod today, per its record; it is not a test verdict.
+
+| MD row | Built mail it extends | Voice side (NPC radio record) | What would be new |
+| --- | --- | --- | --- |
+| MD1 industrial fault reports | MA52 machines that write (a machine's own figures, a quiet folder); radio advice | NU11 workers report an emergency | Sending those figures to a town with the expertise, and its diagnosis back |
+| MD2 laboratory submissions | MA21 soil and seed by post (readings, not samples) | None | A physical sample carried there, and findings by letter |
+| MD3 production orders and tenders | MA13 promises (goods by a day); MA51 the market circular; MA57 work offered by post | NU12 a trader asks for goods ahead (**trader call slice 1b**) | A quoted order the colony accepts, makes and delivers |
+| MD4 batch certificates and recalls | None | None | Batch identity on goods; needs its own design first |
+| MD5 vehicle service dossiers | Vehicle contracts; the vehicle logbook | NU09 a convoy asks for repair | A vehicle's real faults and fitted parts sent ahead to a depot |
+| MD6 freight bookings and receipts | MA53 what is coming (a list sent ahead of our caravans); MA13 promises | None | Carriage booked for others, and receipts that close it |
+| MD7 weather and harvest bulletins | MA33 the weather chart and neighbours' readings; MA21 | NU10 farms trade weather and harvest reports | One briefing joining forecast, ripe crops, storage and machines |
+| MD8 patient referrals and discharge | MA49 a referral the other way (their readings, our advice); medical advice by mail | NU08 a patrol asks for help with a casualty | A patient actually sent to us, admitted, and a discharge letter home |
+| MD9 workplace exposure reports | Gas and fire exposure in Medical and Chemistry | NU11 | Linking a real exposure to its machine incident and to follow-up care |
+| MD10 survey and reconnaissance packages | MA24 reports back (radar marks with their age); data over the radio | NU01 scout reports, NU14 expeditions send observations | Route notes and pictures sent as dated packages |
+| MD11 mutual aid | MA46 a request for a person (Yes forms the caravan); MA57; town help by radio | NU09, NU19 an emergency net across factions | Committing named people or machines to another town's need |
+| MD12 public circulars and classifieds | MA51 the market circular; MA55 a notice | NU20 NPCs listen to broadcasts | Our own adverts for goods, work and services, and enquiries back |
+| MD13-MD16 (other authors' mods) | See [Other authors' mods](#catalogue-other-authors-mods) | None | Each a tie-in, optional |
+
+## Catalogue: links between our mods
+
+**All rows are proposals.** Each answers the four design questions. A "stops" entry limits the new action only; nothing existing is
+quietly restricted.
+
+| ID | Kind, and the mods it joins | Lets the player | Stops | Changes play | Who else notices |
+| --- | --- | --- | --- | --- | --- |
+| MD1 | **Industrial fault reports**: Chemistry, Factory Additions, Radio | Send a machine's figures and service history; get back a diagnosis, a request for readings or a parts list | Firm advice without enough evidence; a letter never repairs a machine | Choose to shut down, look further or keep producing while parts travel | Operators, repairers, the town advising |
+| MD2 | **Laboratory samples and results**: Farming, Chemistry, Water Tap, Medical | Send a real soil, water or material sample; get its findings by letter | A letter standing in for a sample the analysis needs | Choose local analysis or outside help; arrange carriage before acting | Growers, water users, doctors where it matters, the laboratory |
+| MD3 | **Production orders and tenders**: Chemistry, Farming, Factory Additions, Vehicles | Quote amounts and dates for lime, fertiliser, grain or made goods | Taking an enquiry as an order, or counting goods delivered before handover | Plan production, set supplies aside and arrange delivery for an accepted order | The town ordering, the workers, the carriers |
+| MD4 | **Batch certificates and recalls**: Chemistry, Factory Additions, Medical | Send origin and inspection records with goods; warn buyers and offer to replace | Claiming an inspection that never happened, or recalling goods nobody can identify | Trace a fault across deliveries and decide how to put it right | Buyers, users and their carers. A quality or contamination model needs its own design |
+| MD5 | **Vehicle service dossiers**: Vehicles, Framework, Radio | Send real faults, fitted parts and history ahead; ask for a quote and parts | A letter giving an instant repair, or revealing faults nobody found | Bring the right parts and knowledge to an expedition or depot visit | Depot staff, mechanics, the crew |
+| MD6 | **Freight bookings and receipts**: Vehicles, Farming, Chemistry | Book carriage, confirm collection, report shortages, confirm unloading | A booking counted as cargo moved; a receipt or payment twice | Match goods to transport, with records to settle a short or missed delivery | Sender, carrier, receiver |
+| MD7 | **Weather and harvest bulletins**: Weather, Farming, Vehicles | Join dated forecasts, ripe crops, storage and machine readiness in one briefing | Old news taken as current; a forecast surer than the Weather mod's | Decide which field gets the combine first, or whether a delivery waits | Growers, drivers, whoever a warning is passed to |
+| MD8 | **Patient referrals and discharge**: Medical, Vehicles, Radio | Send a patient's known state and treatment ahead; prepare care; send recovery instructions home | A referral counted as transport, admission or treatment done | Arrange beds, supplies, doctors and transport across homes | The patient, family, carers, the referring town |
+| MD9 | **Workplace exposure reports**: Chemistry, Medical, Framework | Link a real gas, smoke or radiation exposure with its machine incident and later care | An exposure or illness invented to make a letter | Look for the source, repair it, arrange follow-up | The workers, doctors, whoever runs the works |
+| MD10 | **Survey and reconnaissance packages**: Vehicles, Radio | Send dated route notes, marked pictures and readings; a short summary ahead of large files | Showing anything nobody saw, or an old position as live | Choose routes on evidence whose gaps and age are known | Crews, planners, the towns receiving it |
+| MD11 | **Mutual aid**: Medical, Vehicles, Farming, Chemistry | Commit named people or machines to water, harvest, repairs or medical work | Committing absent machines, or calling aid done before the work is | Weigh home needs against an outside promise; send and bring back a real party | Helpers, those left at home, the town asking |
+| MD12 | **Our circulars and classifieds**: Radio and the content mods | Advertise goods, wants, work and services; receive enquiries | An advert moving goods, hiring someone or guaranteeing a buyer by itself | Let production and skills attract chances through existing trade and work | Interested towns, would-be workers, buyers |
+
+## Catalogue: other authors' mods
+
+Chosen from the owner's enabled mod list as refreshed on 8 Dec 2026. Listing one is not advice to add a dependency; each would be an
+optional tie-in. Each author is named beside their work.
+
+| ID | Partner and source | Lets the player | Stops | Changes play | Who else notices |
+| --- | --- | --- | --- | --- | --- |
+| MD13 | **Hospitality (Continued)**, kept by **Zaljerem** from **Orion's** original ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3509486825)) | Take enquiries and bookings, agree needs and dates, hear back after a stay | A booking counted as a visit, or going round Hospitality's own guest rules | Prepare rooms; perhaps Medical stays to recover, or Farming's seasonal fairs | Guests, hosts, their towns |
+| MD14 | **Research Papers**, by **ChaoticEnrico** ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3492739424)) | Ask who holds a paper, arrange a loan or exchange, confirm arrival | Making knowledge, restoring research or copying a paper outside its own rules | Plan archive visits beside joint research and carrying documents | Researchers, lenders, borrowers |
+| MD15 | **Dubs Bad Hygiene**, by **Dubwise** ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=836308268)) | Trade supply, inspection and water-service reports; arrange tanker deliveries with Water Tap, Chemistry and Vehicles | Taking plumbing state as proof of chemical or microbial quality | Coordinate pipes and supplies with what that mod exposes | Water users, service workers, customer towns |
+| MD16 | **Vanilla Outposts Expanded**, by **legodude17 and Oskar Potocki** ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2688941031)) | Trade production statements, requisitions, dispatch notes and receipts; agree the next shipment where it allows | Assuming orders or resources the mod does not expose | Plan supply between outposts and homes, beside MA52's outpost figures | Outpost workers, haulers, the homes receiving |
+
+**What was checked (8 Dec 2026):** `python scripts/workshop-research.py report` read each mod's details and its newest 50 comments. All four
+declared 1.7. Comments included problem reports; Hospitality had a 30 Nov report of guests not arriving. **No partner's code was read.**
+Before any tie-in: read its comments again and its public source (`python scripts/source-repos.py`, `query-code.py`).
+
+## One request, two carriers
+
+The [NPC radio record](npc-radio-uses-and-evidence.md#visibility-contract-message-to-consequence) and this one arrived at the same steps
+from two sides. **They are one set of steps**, carried either by voice (now, over a live two-way link, to whoever is on watch) or by letter
+(stored, later, over the mail's route and relays). The agent's proposal:
+
+| Step | Voice (NPC radio) | Letter (mail) | Where it lives today |
+| --- | --- | --- | --- |
+| Someone asks or reports | A call: a trader ahead of arrival, a patrol's casualty | A letter kind: a request, a report | `PhobosMailKindDef`; the radio log for calls |
+| It is sent, by a route | Link budget and relay chain, the moment it is made | The mail's own route and timing | Sent (MA40), a letter's journey (MA63) |
+| It arrives, or does not, and why | Heard by someone on watch, or missed | Delivered, delayed, lost to jamming (MA26) | The radio log; the letter |
+| It is acknowledged | Answered on the air | A reply (MA8 to MA10) | The reply sheet |
+| Someone takes it on | A colonist accepts, a task starts | A promise by a day | `MailPromise` (MA13) |
+| What came of it | Arrived where asked, treated, paid | Kept or broken; goodwill, silver, mood | `MailResult` (MA11), its marks (MA67) |
+| What the colony knows | Only what it heard, saw or was told | The same: a report keeps its age | The owner's NPC radio answer: known facts only |
+
+**Rules that follow** (agent's proposal):
+
+- **A request is one record, whichever way it came.** An urgent need goes by voice where a link exists; paperwork and goods by letter. A
+  voice call that leads to a delivery leaves a promise and results, the same as a letter would, so the Ties tab and Sent show it.
+- **Pick the carrier by urgency and reach, never by system.** Out of voice reach, a request comes by letter if the mail reaches; an urgent
+  letter whose sender can be heard may be followed by a call.
+- **Pairs to build together, when the owner picks them:**
+
+| Need | Voice | Letter | Built ground |
+| --- | --- | --- | --- |
+| Goods wanted | NU12, trader call 1b | MD3, MD12 | MA13, MA51 |
+| A casualty | NU08 | MD8 | MA49, medical advice |
+| A repair | NU09 | MD5, MD11 | Vehicle contracts, MA57 |
+| An industrial emergency | NU11 | MD1, MD9 | MA52 |
+| Weather and harvest | NU10 | MD7 | MA33, MA21 |
+| What was seen out there | NU01, NU14, NU18 | MD10 | MA24, MA38 (towns at war write from both sides) |
+| Help between towns | NU19 | MD11 | MA46, town help by radio |
+| What is on offer | NU20 | MD12 | MA51, MA55 |
+
+## How the letters should work
+
+Agent's proposal for the first slice built, using existing services wherever possible:
+
+| What a letter is for | What it means | Built shape |
+| --- | --- | --- |
+| **A request** | Somebody asks; it may be refused, put off or answered | A letter kind with a reply sheet |
+| **A report** | A snapshot with who saw it, where and when; passing it on keeps its origin | A letter kind; MA24's ageing marks |
+| **Advice or an instruction** | Something someone can act on; its arrival does nothing physical | Medical and radio advice |
+| **A commitment** | An accepted obligation, its terms and consequences shown before it is accepted | `MailPromise` |
+| **A receipt or outcome** | A real handover, a finished task or a known result, linked to its request | `MailResult` |
+
+- **Information and goods travel separately.** A sample, part, patient or load of grain needs real transport. A summary can go by HF while
+  pictures or long records wait for capacity, on the existing data links; **never a second routing or bandwidth model**. Message sizes and
+  analysis times come from the chosen content, or are authored and marked [A].
+- **Age and doubt stay visible.** A diagnosis can ask for more. A report says when its figures were taken. Late news is worth less, and is
+  never silently refreshed from the far end.
+- **Results stay visible.** Replies and receipts link to the letter that began them, in Sent, the results and the Ties tab. Routine
+  paperwork stays quiet (MA52's own folder is the pattern); an unchanged condition is not announced twice.
+- **A problem keeps its ways out.** A late order may allow more time, a smaller delivery, a substitute, hired transport or cancellation on
+  stated terms. Failure need not end the correspondence or guarantee compensation. The owner's enjoyment of peril does not justify
+  inventing an unrelated disaster.
+
+## Four possible stories
+
+Illustrations, not scripted chains or promised rewards.
+
+**The farm service.** A village sends soil samples (MD2). The colony analyses them, offers lime or fertiliser (MD3), makes it through
+Chemistry and delivers it (MD6). The village later writes of its harvest, and may become a regular buyer or have food to sell when the
+colony is short. A good harvest is never assumed just because goods were sent.
+
+**The regional workshop.** An outpost reports a failure (MD1 or MD16). An engineer asks for readings, names a likely fault and asks for
+parts. Factory Additions makes them; a service vehicle carries them and mechanics fit them (MD5, MD6, MD11). A receipt and a later report
+show whether it helped. Late parts, a wrong diagnosis or a need at home change the options, with no set ending.
+
+**The country hospital.** A town sends a referral (MD8). The colony prepares care and transport; the patient arrives and is treated.
+Letters reach the family, discharge instructions go home with them, and later letters may tell of recovery, complications or renewed
+friendship. Survival or friendship depends on real state and the existing correspondence rules.
+
+**The trader who called ahead** (both records together). A trader radios ahead asking for fertiliser (NU12, the trader call). Nobody can
+make enough in time; the colony sells what it has, and the trader leaves a standing order by letter (MD3) with a promise by a day
+(`MailPromise`). Two weeks later a storm floods the road (Weather): the delivery is late, the town writes to ask why, and the colony offers a
+smaller load now and the rest later. Whatever happens is written as results on the thread, and the town's trust follows what was kept.
+
+## Risk proposals
+
+Agent's grades, and advice only: the owner chose to judge each slice's risk when it is chosen (8 Dec 2026), for mail as for NPC radios. Existing travel, illness and machine hazards keep their rules; reading mail adds no hazard by itself.
+
+| Rows | Proposed risk, and why | Before building |
+| --- | --- | --- |
+| MD1, MD5, MD7, MD9, MD10, MD12, MD15, MD16 | **Low**: reporting what exists; no new direct loss | Reports never stop machines, move people, spend goods or change production by themselves |
+| MD2, MD3, MD6, MD13, MD14 | **Moderate** where accepted work uses supplies, ties up goods or makes a visible obligation | Show terms and costs; its own setting, **on**, per the shared design rule |
+| MD4 | **Low** for records and voluntary replacement; **high** if it grows contamination that destroys goods or harms people | A high-risk part starts **off** behind its own setting |
+| MD8, MD11 | **Low** for the letters; **high** if a new dispatch can strand, injure or kill someone | Transport uses existing systems; a high-risk addition starts **off** behind its own setting |
+
+No setting is added by this record. A slice names its settings, labels and defaults in its own design, and the reply that delivers it tells
+the owner.
+
+## Ownership, cost and limits
+
+- **Mail stays mail.** Extend the existing kinds, world letters, promises, results and saving. Shared pieces belong in Framework core
+  (where `src/PhobosFramework/Mail/` already is); diagnosis, laboratory rules and production stay with the mod that owns them. Screens read
+  and delegate.
+- **Optional means optional.** A missing mod removes only its kinds; tie-ins load through the repository's optional folders, and core
+  references no optional assembly. No new standalone mod is proposed.
+- **Work is real.** Production, repair, care and hauling use their existing jobs, shared among many hands where the task allows. Nobody
+  gains skill, finishes a repair or is paid because a letter was opened.
+- **Cost is bounded and event-driven.** MD1, MD5 and MD9 record on an incident, a service or a request; MD2 and MD4 on a sample, inspection
+  or batch; MD3, MD6, MD8, MD11, MD13 and MD14 on a letter or a handover; MD7, MD10, MD15 and MD16 on a source update or a scheduled
+  summary; MD12 on posting and a bounded enquiry schedule. **No whole-map scan, nothing per tick or per frame**; a promise's check is once
+  an hour and looks at one place (the `PhobosMailPromiseWorker` rule). Saved evidence is bounded, and replies never copy whole histories.
+- **Measured when built**, with retention, cadence and budgets chosen for the slice. A recording of the running game needs the owner's
+  permission, and a save first.
+- **Threats stay the storyteller's.** Reports may describe known trouble and change how the player prepares; they never add, cancel or
+  resize a raid.
+- **Other factions' vehicles stay theirs.** MD5, MD6, MD10 and MD11 read the same vehicle state on any faction's vehicle where it exists. A
+  raid shows only what the colony could see; a captured vehicle keeps its real faults and history but gives no access to its former
+  owner's mail. No new hostile vehicle AI; no submarine work (on the back burner).
+- **Saves and removal are planned per slice.** Stable numbers, saved letters, and handovers and receipts that cannot happen twice:
+  reopening, forwarding, reloading or a duplicate never repeats a payment, knowledge or a transfer. Absent people, lost goods and gone
+  places stay explainable.
+- **For a next game:** the steps above (ask, send, arrive, answer, commit, result) carry over; a next game needs adapters for its messages,
+  identities, inventories, jobs, transport and saved outcomes. Nothing here warrants a game-free framework before a second game needs one.
+
+## Starting points
+
+**The owner chose MD3, production orders** (8 Dec 2026), to be built after the NPC radio trader call, sharing 1b's ("goods they want")
+rule for what is wanted and at what price. It joins Chemistry, Farming and Factory Additions to mail through MA13's promises, and gives the trader
+call a written sequel. **The other leads offered then:** MD1 (fault reports, on MA52's machine figures), MD2 (laboratory samples, on MA21) or MD8
+(referrals, paired with the NPC radio casualty call). Each starts with one real consumer, one evidence source and a whole request-to-result
+flow, and grows only after that flow earns its place.
+
+Only MD3 is chosen; the rest stay a menu, not a queue.
+
+## Attribution and limits
+
+The owner's preferences above explain the direction; they do not show what RimWorld players in general prefer. **Tynan Sylvester and
+Ludeon Studios** describe RimWorld's story-generating intent on the [official game site](https://rimworldgame.com/); that is a statement of
+design intent, not a survey or an endorsement of these proposals. The four other authors and their Workshop pages are named beside MD13 to
+MD16; their mods are possible partners, not evidence that any interaction here exists. Our own behaviour is cited through its guides and
+records. The original record was written by a Codex session on 8 Dec 2026 and reworked by a Claude session the same evening, after
+reading the latest commits, the mail records and code, and the NPC radio record.

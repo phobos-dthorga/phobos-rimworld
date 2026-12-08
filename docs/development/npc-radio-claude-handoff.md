@@ -9,6 +9,9 @@ nothing else is open. The design itself is [NPC radio uses and visible consequen
 - **Only the trader call is open**, in the order 1a, 1b, 1c of its design. The owner's picks: both kinds of trader call ahead; the call
   offers where to come in, goods they want and help on the road; a colonist at a station sends the answer; an unheard call is mentioned
   on arrival. Every other NU idea and NR row waits for the owner's word.
+- **The implementing session starts from `.local/handoff/2026-12-08-trader-call-and-md3.md`** (on the owner's machine): 1a, 1b, 1c, then
+  mail's **MD3 production orders**, which the owner chose as the first mail slice (8 Dec 2026). The trader call's "goods they want" and
+  MD3 share one rule: see [One request, two carriers](mail-and-data-connections.md#one-request-two-carriers).
 - **Two new settings come with it**, both proposed on: "Traders call ahead by radio" (low risk) and "Traders ask for help on the road"
   (moderate, its own). Tell the owner each one in the reply that delivers it.
 - **[NPC radios](npc-radios.md) owns the NR rows** and their state (NR1-NR3 and NR5 built in Radio 0.335.0 / Framework 0.548.0, rows
