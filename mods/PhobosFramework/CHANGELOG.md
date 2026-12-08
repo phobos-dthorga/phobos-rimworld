@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.549.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Other mods' vitals monitors count as vitals monitors** (your report of 8 Dec 2026). A new shared check takes any
+  bedside facility that gives a bed what the game's monitor gives (better tending, faster immunity and safer surgery) as a vitals monitor,
+  whatever its name: in your game, the wall-mounted vitals monitor and VFE Medical's vitals centre. Props that only look like one, such as
+  the ancient vitals monitor, give nothing and do not count.
+
 ## [0.548.1] - 2026-12-08 - Draft
 
 ### Fixed

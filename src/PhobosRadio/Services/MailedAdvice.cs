@@ -57,9 +57,9 @@ public static class MailedAdvice
 
     // ---- Whose readings there are ----
 
-    /// <summary>Whether a patient lies in a bed with a vitals monitor that has power.</summary>
+    /// <summary>Whether a patient lies in a bed with a vitals monitor that has power: the game's, or any mod's that does what it does.</summary>
     static bool Monitored(Pawn patient) => patient.CurrentBed()?.TryGetComp<CompAffectedByFacilities>() is { } bed
-        && bed.LinkedFacilitiesListForReading.Any(static facility => facility.def == ThingDefOf.VitalsMonitor && (facility.TryGetComp<CompPowerTrader>()?.PowerOn ?? true));
+        && bed.LinkedFacilitiesListForReading.Any(static facility => Phobos.Framework.Buildings.VitalsMonitors.Working(facility));
 
     /// <summary>The patients at a home whose readings could go: lying under a monitor with something a doctor could help with.</summary>
     internal static List<SatelliteMailChoice> Patients(Map home) => home.mapPawns.AllPawnsSpawned

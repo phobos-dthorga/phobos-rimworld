@@ -5,6 +5,14 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.338.1] - 2026-12-08 - Draft
+
+### Fixed
+
+- **Patient reports see every kind of vitals monitor** (your report of 8 Dec 2026). Sending a patient's readings to a far doctor, and the
+  doctor's call about a patient in danger, looked only for the game's own vitals monitor, so a patient beside a wall-mounted monitor or a
+  vitals centre could not be chosen. Any powered monitor that does what the game's does now counts (D'thorga Framework 0.549.0).
+
 ## [0.338.0] - 2026-12-08 - Draft
 
 ### Added
