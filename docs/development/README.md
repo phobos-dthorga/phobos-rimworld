@@ -148,6 +148,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Raiders' and other people's radios](npc-radios.md) (8 Dec 2026): raids' nets from their towns, and our jamming. NR1-NR3, NR5 built.
 - [NPC radio uses and evidence](npc-radio-uses-and-evidence.md) (8 Dec 2026): roles, cross-mod uses and visible consequences. Trader call 1a built.
 - [Trade price mods](trade-price-mods.md) (8 Dec 2026): active price/window hooks and options for trader call 1b. Research only.
+- [Settlement stock](settlement-stock-study.md) (8 Dec 2026): restocking, held goods and the trade window for MD17. Research only.
 - [VTE banking study](vte-banking-study.md) (8 Dec 2026): accounts, loans, contracts and wanted notices for MD17/MD18. Research only.
 - [Claude: NPC radio handoff](npc-radio-claude-handoff.md) (8 Dec 2026): scope, proposed slices and implementation boundaries. Record only.
 

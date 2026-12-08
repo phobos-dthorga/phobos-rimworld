@@ -1,10 +1,10 @@
 # Banking, contracts and wanted notices (8 Dec 2026)
 
-**Status (8 Dec 2026):** research and ChatGPT suggestions for MD17 and MD18; no implementation or gameplay verdict. RimMarket is the strongest match for the owner's remembered notice.
+**Status (8 Dec 2026):** research and ChatGPT suggestions for MD17 and MD18; no implementation or gameplay verdict. The owner confirmed RimMarket; its convoy mechanics are examined further in [Convoys, for MD17](#convoys-for-md17).
 
 ## Read first
 
-- **The remembered command is in RimMarket:** its installed English text says “Post a wanted notice”. Its road convoys and rescue fights also fit the owner's recollection. The owner can confirm the memory; this identifies the matching command, not their past action.
+- **The remembered command is in RimMarket:** its installed English text says “Post a wanted notice”. Its road convoys and rescue fights also fit the owner's recollection. The owner confirmed it in the [MD17 second cards](mail-and-data-connections.md#the-owners-second-cards-8-dec-2026).
 - **VTE's player-posted purchase contracts use pods.** Its collecting caravans are for the opposite direction: selling goods against an NPC's contract.
 - **VTE's installed bank data differs from its description:** maximum goodwill still has a 5% fee, rather than no fee for allies. Its account belongs to a faction, not a town. No town-loss confiscation rule was found.
 - These are readings of descriptions, comments, XML and code, not confirmed interactions in the owner's colony. VTE is installed but absent from the active mod list used by the tools.
@@ -146,7 +146,64 @@ In **Eximeisty's [quest definition](https://github.com/NicolasIannello/IWantThis
 
 **Oskar Potocki and Taranchuk's [VTE](https://steamcommunity.com/sharedfiles/filedetails/?id=2785616901)** has purchase contracts but neither the exact command nor the road-rescue mechanism found in RimMarket. Search results also name Simple Warrants as an item-bounty system; it was not studied as a confirmed match and this note makes no delivery or compatibility claim for it. Searches covered wanted, bounty, request and requisition terminology; this is a candidate investigation, not an exhaustive catalogue of every Workshop mod.
 
-**Likeliest match: BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)**, because it is active, uses the owner's exact remembered command, and has the ambushed road convoy with a rescue encounter. The owner remains the authority on which mod they remember.
+**The owner has now confirmed BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)** in the [MD17 second cards](mail-and-data-connections.md#the-owners-second-cards-8-dec-2026). It was the strongest match in this earlier investigation because it is active, uses the remembered command, and has the ambushed road convoy with a rescue encounter.
+
+## Convoys, for MD17
+
+**Scope (8 Dec 2026):** the owner confirmed **BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)** in the MD17 second cards. This section extends the earlier overview, rather than repeating the banking study. It reads the same installed 1.7 DLL (`RimMarket-80cc71aebff59f54` in the private cache) through `query-code.py`, with no assembly execution or gameplay compatibility verdict. File names below are relative to that decompile. The earlier source search found no public repository for this mod.
+
+### Travel is a saved world object
+
+In **BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)**, `TradeRouteUtility.Depart` (`RimMarket.Routes/TradeRouteUtility.cs`, lines 690–714) creates a `TradeConvoy` world object at its settlement, with faction, route and escort state. `TryPath` (lines 401–427) asks the world's pathfinder, reverses its node list and totals movement costs. `StepCost` (lines 429–440) uses the game's caravan movement cost with an authored base of 3,300 ticks; sea steps use a separate authored rate. These are mod balance choices, not measured travel realism.
+
+**BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)** `TradeConvoy.Tick` (`RimMarket.Routes/TradeConvoy.cs`, lines 259–308) spends that step cost, moves to the next node and checks for an ambush on intermediate arrivals. It checks **at most one ambush per trip**, recorded by `ambushedThisTrip`. When attacked, it pauses travel; at the destination it retries arrival every 2,500 ticks while waiting. `ExposeData` (lines 372–412) saves route/order ids, path/index, remaining cost, waiting/escort/sea state, attacker, ambush deadline, plunder and survivor/battle references. This is a travelling marker with deferred encounter/arrival generation, not proof it carries MD17's reserved stock objects from departure.
+
+### What decides an ambush
+
+The following are **BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)** authored rules in `RimMarket.Routes/TradeRouteUtility.cs`, not probabilities proposed for ours:
+
+| Rule | Member | Reviewed behaviour |
+| --- | --- | --- |
+| Nearby danger | `DangerAt`, lines 136–173 | Considers non-player, undefeated settlements on the same layer whose faction is hostile to the travelling faction and within three tiles. Uses the strongest nearby risk: 6%, or 8% for a permanent enemy. A hostile territory claimant contributes 5% when no nearby threat was selected, or adds 2 percentage points otherwise |
+| Road fallback and escort | `ChanceAt`, lines 190–203 | When no attacker was selected, a suitable road-bandit faction gives a 0.4% chance. Escort multiplies the final chance by 0.35 |
+| Eligible journeys | `RollAmbush`, lines 240–253 | Requires the convoy's faction; sea convoys do not roll this ambush |
+| Whole-trip display | `TripRisk`, lines 205–225 | Combines survival across intermediate nodes, excluding the end nodes; it is distinct from one tile's probability |
+| Pause and help opportunity | `StartAmbush`, lines 275–294; `ConvoyBattleUtility.CanHelp` and `HoldOutTicks` | Sets a short resolution deadline, but extends it when rescue is possible. The help deadline is based on estimated travel from the colony, with authored slack/randomness and a one-to-three-day clamp |
+
+**BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)** `ResolveAmbush` (lines 296–328) uses these outcomes if the player does not enter a rescue encounter:
+
+| Outcome | No escort | Escort |
+| --- | --- | --- |
+| Repel the attack | 50% | 75% |
+| Continue with plunder recorded | 35% | 20% |
+| Lose the convoy | 15% | 5% |
+
+The plunder fraction is randomly 30–60%. In **BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)**, `TradeRouteUtility.Plunder` (lines 345–399) later removes that approximate share by market value from non-pawn inventory carried by the arrived caravan, rather than directly removing a fixed percentage of each ordered item. Nearby settlements and territory are inputs to the roll; no encounter with an already travelling raider group is established by this code alone.
+
+### How a rescue encounter is made
+
+In **BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)**, `ConvoyBattleUtility.CanHelp` (`RimMarket.Routes/ConvoyBattleUtility.cs`, lines 77–105) requires an attacked, valid convoy, a non-hostile travelling faction and a usable trader kind. The attacker must be able to fight and hostile to the player. It refuses to create an encounter over an existing map parent or map at that tile; an existing unresolved convoy battle has its own continuation path.
+
+**BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)** `Start` (lines 153–226) generates a trader party and attackers on a 120 × 120 temporary map. Escort multiplies guard points by 1.5; attackers use 1.4 times those points, subject to faction minimums. `BuildCamp` (lines 347–365) places a selected camp prefab or falls back to a defensive ring. Traders/guards defend the camp; attackers arrive near an edge and assault. The player's rescue caravan enters near the camp. These pawns are generated for the rescue; they were not already fully simulated as a moving world-map party.
+
+In **BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)**, `Check` (lines 489–509) loses the encounter if its trader is dead, discarded, absent or no longer on the map. Victory requires the trader to remain, not be carried by a hostile pawn, and no active threat hostile to the convoy's faction. `Win` (lines 523–549) ends the ambush with no plunder, sends survivors onward, gives 10 goodwill and 3 safety-reputation points, and marks the next route visit free if a route exists. `Lose` (lines 551–560) goes through convoy loss. Survivor references are retained for later arrival through `ArriveWith`, with explicit pinning/cleanup in `TradeConvoy`; simply spawning another fresh caravan would lose that continuity.
+
+### The payload and refund differences matter
+
+**BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)** `SpecialOrderUtility.TryArrive` (`RimMarket.Orders/SpecialOrderUtility.cs`, lines 458–556) applies recorded plunder to the spawned/replayed caravan **before** `Deliver` creates a specific order's goods using `MakeSpecific` (lines 573–627). A specific order is put into the courier's inventory as a parcel; `HandOver` (lines 728–759) later drops those actual parcel things. Thus the road-plunder percentage must **not** be described as proof that the specific ordered parcel has lost that fraction. This differs from carrying MD17's exact reserved stock all the way through the journey.
+
+On total convoy loss, **BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)** `TradeRouteUtility.LoseConvoy` calls `SpecialOrderUtility.Notify_ConvoyLost`, which cancels with a 50% refund of recorded cash paid when a receiving map exists. That policy belongs to its prepaid orders. **MD17's first slice instead pays in the trade window after arrival or collection**, so a lost order is not automatically lost prepaid silver. Its loss letter must not promise a reimbursement, resend, rescue site or recovered goods that the first slice has not made available.
+
+### ChatGPT's suggestions for our later recovery slice
+
+These are **ideas only**, using the owner's [MD17 choices](mail-and-data-connections.md#the-owners-second-cards-8-dec-2026); no new behaviour is selected here.
+
+1. Borrow the opportunity to intervene: a town reports trouble, a reachable encounter has a stated window, and rescuing it preserves the surviving people and goods. Reuse our dispatch/danger/site machinery rather than add RimMarket's separate convoy and risk stores beside it.
+2. Keep the exact goods that left the town's shop. Damage, theft, recovery and purchase should all refer to those objects or a deliberately reconciled quantity record; do not recreate the complete shopping list after the loss calculation.
+3. Report what the colony learns from the town, a witness or the site. A hidden risk roll does not itself tell the colony which faction attacked or whether anyone survived.
+4. Let losses produce later correspondence or a recovery opportunity without guaranteeing either. A replacement offer would be a new set of terms, not an automatic refund attached to every loss.
+5. If a rescue can expose colonists, grade that risk and its setting when that later slice is designed. The current low-risk payment-after-arrival order does not authorise automatic rescue dispatches or new threats.
+6. Keep the first slice modest as designed: mark the order lost and send the town's letter. Its drafts can give the loss weight without inventing dead couriers, an ambush location or a promise to send replacements.
 
 ## ChatGPT's suggestions, for the owner
 
