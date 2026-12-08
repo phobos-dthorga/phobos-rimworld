@@ -1,0 +1,123 @@
+# Aircraft orders: missions, the take-off line, coming home dry, turning on the spot, stands (9 Dec 2026)
+
+**Status (9 Dec 2026):** designed, AO1 to AO6; nothing built yet. Four question cards wait in `config/decisions.json`
+(`ao-stand-arrival`, `ao-dry-default`, `ao-turn-scope`, `ao-mission-reach`).
+
+The owner, 9 Dec 2026: the Osprey and our related code "need the ability to do the following: Sortie, Line up, Return when munitions
+are spent, Turn 90 degrees, Parking spot (maybe?)", studying the third-party VTOL mods' code, with "original wording when it comes to
+our own implementation of these so it doesn't look like we are doing a 1-on-1 copy", our own graphics (the owner's GPU, next overnight
+run), and "genericize these where you can and put them into Framework". **[O]**
+
+**How to read the marks.** **[O]** the owner's word or card. **[code: file]** read in code on 9 Dec 2026. **[A]** an agent's default,
+for the owner to revise.
+
+## Read this first
+
+- **Our names are our own** [A]: **Fly a mission** (their "Sortie"), **Taxi to the start** (their "Line up"), **Come home dry** (their
+  "return to base when bombs are gone"), **Turn on the spot** (their quarter-turn) and **Aircraft stand** (their parking spot; "stand"
+  is the word real airfields use). No label, key, class name or texture of theirs is reused.
+- **Everything goes into D'thorga Framework, on our own flight** (`CompPhobosFlight`) [A]: so it works on the Osprey and on every
+  aircraft that flies on our flight code (Vanilla Vehicles Expanded's Mosquito, Cherokee and Louie behind their setting), and on any
+  faction's aircraft. Nothing is Osprey-only except its Defs.
+- **We do not touch Potemkin's jets** (Harrier, Close Air Support, Prowler): they already have all five of their own. Our AircraftRearm
+  patches (`SortieOverHome`, `SortieFuel`) stay as they are.
+- **What we studied** [code: `.local/decompiled/AV8BHarrier-1.7-2026-11-26`, Potemkin's Harrier]: the behaviour lives in its
+  `VtolVehiclePawn` and `VtolFlightController`, not in `VtolVehicleTurret` (that class only aims guns). Summarised in our words under
+  each row; none of its code is copied, and the decompile stays in `.local/`.
+- **Most of the pieces already exist under other names** [code]: `Land(cell, Rot4)`, `Circle`, `Depart`, `FlightJourneys.Enter`,
+  `ReturnFlight.Home`, `BingoRule`, the footprint checks `FlightRules.SpotRefusal` and `StripRefusal`, and the depot bays' assignment.
+  The new work is mostly orders and gizmos that join them up.
+
+## The rows
+
+### AO1. Fly a mission
+
+**How the Harrier does it:** the order picks a map on the world, flies there through Vehicle Framework's launcher, comes in at the
+edge, and circles or makes attack runs until told to go home, or until fuel or bombs run out. It checks fuel for the trip out, the
+trip back, an hour over the target and a tenth of the tank in reserve.
+
+**Ours [A]:** one order, "Fly a mission", with a target that is either a place on this map or a tile on the world.
+- **On this map**: take off, fly to the cell, circle it (`Circle`, the orbit size the player set) with the gunners free to fire, and
+  come home to the aircraft's stand (AO5), or to where it took off, when called back, at bingo (`BingoRule`) or dry (AO3).
+- **On the world**: `Depart` with a new "mission" arrival intent through `FlightJourneys.Enter`: arrive circling, not landing (as our
+  `HoldStation` does), and come home by `ReturnFlight.Home` on the same three triggers. The fuel check reuses `BingoRule`'s margins,
+  never a second copy.
+- One "Come home" button ends either kind.
+
+### AO2. Taxi to the start
+
+**How the Harrier does it:** a button, greyed out while no take-off point is found, taxis the jet to the end of a marked runway. It
+turns first if the runway is well off the nose, then snaps the jet square to the runway's heading.
+
+**Ours [A]:** for any aircraft of ours that needs a rolling take-off (`TakeoffRoll`, which today needs the nose already on the strip).
+The button finds the nearest strip that fits (`StripRefusal`, `StripCells`) and the start of it, drives there, and ends facing down it
+(a turn on the spot, AO4, if it arrives the wrong way). Greyed out, with the reason, when no strip fits. The Osprey only needs it when
+it is too heavy to lift straight up, so the button shows for it too.
+
+### AO3. Come home dry
+
+**How the Harrier does it:** while flying, every half second, it looks at its main weapons. Once they have had ammunition and now
+none has any, it heads home, or lands at once if it is already over home. A per-jet toggle, on by default.
+
+**Ours [A]:** a toggle on each armed aircraft, "Come home dry". On the flight comp's rare tick, read the turrets that count as
+weapons: every turret with ammunition except those a Def marks as not counting (smoke, flares). The list is data, a small extension
+on the turret Def, never names in C#. Once any of them held rounds and now none does, call the same "Come home" as AO1. A letter
+says why it came back. The same watch serves crewless rounds (`CompPhobosRound`), so the autonomous aircraft record's missions use it too.
+
+### AO4. Turn on the spot
+
+**How the Harrier does it:** a button on the ground. Left-click turns clockwise and right-click turns anticlockwise. It checks the
+new footprint is clear, lifts the jet off the ground grid, sets the new facing and puts it back.
+
+**Ours [A]:** "Turn on the spot", left for clockwise and right for anticlockwise (keyboard: the button's hotkey, then Shift for the
+other way, for the owner's keyboard-first play). Refused with its reason when the turned footprint is blocked or off the map
+(`FlightRules.SpotRefusal` with the new `Rot4`). Only on the ground, with engines able to taxi. A tiltrotor or helicopter could turn
+in the air, but the turn takes time either way: a quarter turn costs ticks by the aircraft's size [A], not an instant snap.
+
+### AO5. Aircraft stand
+
+**How the Harrier does it:** a parking-spot building, with one jet assigned to each. A button assigns or clears it and shows the
+footprint. After landing at home the jet taxis to its spot, faces the spot's way and shuts down.
+
+**Ours [A]:** an **Aircraft stand**, a floor marking with a facing, built from the Architect's D'thorga tab. Its size follows the
+aircraft assigned to it: the stand draws that aircraft's footprint. One aircraft per stand, assigned from either side (the stand's
+button or the aircraft's), on the depot bays' pattern (`CompPhobosDepotBay.SetAssigned`, `ParkingCell`), moved into one shared
+"assigned place" helper so the bays and stands share it. Coming home, a VTOL or helicopter sets down on its stand directly; a
+fixed-wing aircraft lands on the strip and taxis there (card `ao-stand-arrival`). Every "come home" (AO1, AO3, bingo, crewless rounds)
+aims for the stand first.
+
+### AO6. Other factions
+
+The design rule for vehicles [O, 11 Nov 2026]: a raider's aircraft on our flight comes home dry too, which for a raider means it
+leaves the map when its guns are empty; an aircraft standing at a base we attack sits on its stand if that base has one; a captured
+aircraft keeps its stand empty until assigned. Costs one look per aircraft on the rare tick.
+
+## The four questions
+
+- **What it lets the player do:** send an aircraft to work over a place and have it come back by itself; park a fleet neatly; square
+  an aircraft up for take-off or a tight hangar.
+- **What it stops them doing:** nothing new is taken away. Turning is refused where the footprint is blocked.
+- **How it changes the way they play:** air support becomes a standing order rather than hand-flying each pass; airfields get a layout.
+- **What outside the aircraft notices:** a letter when an aircraft comes home dry or at bingo; raiders leave when dry; the stand is a
+  building others see on the map. The radio's sky traffic already hears aircraft coming and going.
+
+## Risk
+
+- **Fly a mission** puts the aircraft and its crew over danger, but only on the player's order: no setting of its own.
+- **Come home dry** lowers risk; on by default (card `ao-dry-default`).
+- **Turn on the spot** and **stands**: no risk.
+
+## Pictures (our own, for the owner's GPU, next overnight run)
+
+Four button icons (Fly a mission, Taxi to the start, Come home dry, Turn on the spot left and right as one picture mirrored) and the
+stand's floor marking (a painted outline and a facing arrow, tinted, so one texture fits every size). The art rules in
+`assets/AGENTS.md` apply; the request goes into the night queue when the run is planned.
+
+## Order of building [A]
+
+1. AO4 Turn on the spot (smallest, and AO2 and AO5 need it).
+2. AO3 Come home dry, with the "Come home" order it shares with AO1.
+3. AO5 Aircraft stand, with the shared assigned-place helper.
+4. AO1 Fly a mission, on this map first, then the world.
+5. AO2 Taxi to the start.
+6. AO6 checked across all of them.

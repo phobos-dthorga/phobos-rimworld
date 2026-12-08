@@ -1,4 +1,104 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "ao-stand-arrival",
+      "question": "How does an aircraft come onto its stand at home?",
+      "context": "AO5 Aircraft stand: what happens after a mission or a call home.",
+      "options": [
+        {
+          "id": "by-kind",
+          "label": "VTOLs set down on it, planes taxi",
+          "detail": "Helicopters and tiltrotors land straight on the stand; fixed-wing land on the strip and taxi over"
+        },
+        {
+          "id": "all-taxi",
+          "label": "Everything lands, then taxis",
+          "detail": "Every aircraft lands where it can and drives to its stand"
+        },
+        {
+          "id": "all-direct",
+          "label": "Everything sets down on it",
+          "detail": "Simplest; planes would 'land' on a stand without a strip"
+        }
+      ],
+      "lean": "by-kind",
+      "why": "It is how real airfields work, and the Osprey can hover straight onto its stand",
+      "from": "docs/development/aircraft-orders.md",
+      "asked": "2026-12-09"
+    },
+    {
+      "id": "ao-dry-default",
+      "question": "Should 'Come home dry' start on for each armed aircraft?",
+      "context": "AO3: once its guns have had rounds and none are left, the aircraft flies home by itself.",
+      "options": [
+        {
+          "id": "on",
+          "label": "On by default",
+          "detail": "The player switches it off per aircraft"
+        },
+        {
+          "id": "off",
+          "label": "Off by default",
+          "detail": "The player switches it on per aircraft"
+        }
+      ],
+      "lean": "on",
+      "why": "It lowers risk: an empty gunship circling a fight helps nobody",
+      "from": "docs/development/aircraft-orders.md",
+      "asked": "2026-12-09"
+    },
+    {
+      "id": "ao-turn-scope",
+      "question": "Which vehicles get 'Turn on the spot'?",
+      "context": "AO4: a quarter turn on the ground, left-click clockwise, right-click anticlockwise, refused when the turned footprint is blocked.",
+      "options": [
+        {
+          "id": "aircraft",
+          "label": "Aircraft only",
+          "detail": "Aircraft on our flight code"
+        },
+        {
+          "id": "tracked-too",
+          "label": "Aircraft and tracked vehicles",
+          "detail": "Tanks can pivot-steer; wheeled trucks cannot"
+        },
+        {
+          "id": "all",
+          "label": "Every vehicle of ours",
+          "detail": "Simplest, though a truck cannot really pivot"
+        }
+      ],
+      "lean": "aircraft",
+      "why": "Aircraft and pivot-steering tanks can turn in place; trucks cannot, so 'aircraft' first, tracked later if wanted",
+      "from": "docs/development/aircraft-orders.md",
+      "asked": "2026-12-09"
+    },
+    {
+      "id": "ao-mission-reach",
+      "question": "Where can 'Fly a mission' go?",
+      "context": "AO1: take off, circle the target with the gunners free, come home when called, at bingo fuel or dry.",
+      "options": [
+        {
+          "id": "map-then-world",
+          "label": "This map first, then the world",
+          "detail": "Two slices; the map one is quicker and tests the come-home path"
+        },
+        {
+          "id": "both",
+          "label": "Both at once",
+          "detail": "One bigger slice"
+        },
+        {
+          "id": "map-only",
+          "label": "This map only",
+          "detail": "World trips stay as today's Depart and hold"
+        }
+      ],
+      "lean": "map-then-world",
+      "why": "Smaller slices, and the same come-home code serves both",
+      "from": "docs/development/aircraft-orders.md",
+      "asked": "2026-12-09"
+    }
+  ]
 }
