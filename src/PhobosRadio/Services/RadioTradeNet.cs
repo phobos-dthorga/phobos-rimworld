@@ -93,8 +93,15 @@ public static class RadioTradeNet
         var shortOf = new List<ThingDef>();
         if (settlement.trader is not { CanTradeNow: true } trader || trader.TraderKind is not { } kind || rules.tradeNetGoods == null) return shortOf;
         List<Thing> stock = trader.StockListForReading;
+        // Radio 0.345.0 (MD17 #4): what the colony's orders have left it short of comes first, whatever the rules' list.
+        foreach (ThingDef good in MarketMemory.ShortAt(settlement))
+        {
+            if (shortOf.Count >= rules.tradeNetShort) break;
+            shortOf.Add(good);
+        }
         foreach (ThingDef good in rules.tradeNetGoods)
         {
+            if (shortOf.Contains(good)) continue;
             if (shortOf.Count >= rules.tradeNetShort) break;
             if (!kind.WillTrade(good) || stock.Any(thing => thing.def == good)) continue;
             shortOf.Add(good);

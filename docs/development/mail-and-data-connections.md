@@ -272,7 +272,7 @@ Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
 
 
 **Status:** chosen by the owner, to follow MD3; first slice designed with the owner's cards (below). **Built 8 Dec 2026 (Radio 0.341.0), all but the
-truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **Their truck is built (Radio 0.343.0, Framework 0.553.0)**: [as built](#their-truck-as-built-radio-03430-with-framework-05530-8-dec-2026). **#3, rescue on the road, and #4, a market that remembers, are designed from the owner's cards, not built**. **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-first-slice-built), chosen and designed.
+truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **Their truck is built (Radio 0.343.0, Framework 0.553.0)**: [as built](#their-truck-as-built-radio-03430-with-framework-05530-8-dec-2026). **#4, a market that remembers, is built (Radio 0.345.0); #3, rescue on the road, is designed, on by default by the owner's word, not built**. **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-first-slice-built), chosen and designed.
 
 **The owner's idea** (8 Dec 2026): "a way, similar to 1b, where you can request goods of pretty much any available type within your game in
 Rimworld from others, provided that they are selling said goods. I'm just unsure of how to handle delivery; pods are the easiest, but I
@@ -372,7 +372,7 @@ Code: `src/PhobosFramework/Trade/TownTrucks.cs` (the core's hook), `src/PhobosFr
 - **What a next game would need:** the core's hook (`TownTrucks`) is game-free in shape: a service that drives in, a sender asked by name
   whether it is still wanted. A next game supplies its own driving.
 
-### #3: rescue on the road (designed 8 Dec 2026, from the owner's card; not built)
+### #3: rescue on the road (designed 8 Dec 2026, from the owner's card; not built; on by default, the owner's exception)
 
 **The owner's card (8 Dec 2026):** "Window, then site": the town radios that its caravan or truck is under attack, with a stated window; reach it
 in time and the goods and people are saved; late, a site with what is left. RimMarket is inspiration only ([study](vte-banking-study.md#convoys-for-md17)).
@@ -388,15 +388,18 @@ in time and the goods and people are saved; late, a site with what is left. RimM
 - **Four questions:** lets the player save an order and a town's people, at a risk; stops nothing; turns a loss into a choice to go or not;
   noticed by the town (goodwill, its letter), the ambushers' faction (their losses), the storyteller (the fight is the player's choice, never
   an extra raid on the home), and the courier's survivors.
-- **Risk: high** (agent's grade, for the owner): it sends colonists into a fight, and they can die. **Its own setting, "Save ambushed couriers",
-  off.** The owner confirms the grade.
+- **Risk: high** (agent's grade). **The owner's exception (9 Dec 2026, relayed by session md18-build): on by default.** In the owner's
+  words: "Enable by default, but with the starting wizard we'll design, players will have the explicit option to disable if they so
+  choose." So its setting, **"Save ambushed couriers", starts on** despite the high grade; the reason is that the first-load setup
+  wizard ([setup wizard](first-load-setup-wizard.md)) will put the choice before every player. The setting's description says plainly
+  that colonists sent to help can die.
 - **Storyteller:** the ambush is already rolled by the order, not added; the fight happens only where the player sends people. Nothing chosen
   by the storyteller is changed.
 - **Cost:** nothing per tick. One order at a time can be under attack per home [A]; the window is checked by the order's hourly look; the
   site is the game's own map, made only when a caravan enters it. Saved: the order's state (under attack, until when, the site).
 - **What a next game would need:** nothing generic; it is RimWorld's site and map machinery.
 
-### #4: a market that remembers what you buy (designed 8 Dec 2026, from the owner's card; not built)
+### #4: a market that remembers what you buy (built: Radio 0.345.0 with Framework 0.554.0, 9 Dec 2026)
 
 **The owner's card (8 Dec 2026):** all three: an emptied town says so, its neighbours' prices rise, and a town the colony keeps trading with
 becomes a regular. Read [trade price mods](trade-price-mods.md) first: many mods patch prices; ours is the 1b late postfix.
@@ -415,6 +418,16 @@ becomes a regular. Read [trade price mods](trade-price-mods.md) first: many mods
   postfix asks one dictionary, and returns at once while no town is short. Saved: per town, the goods counted and until when; the regulars.
 - **What a next game would need:** the counting and the price share are game-free rules (Framework `Rules/`); a next game supplies its shops.
 
+
+**As built (Radio 0.345.0, rows 2143-2144):** the design above, with the owner's go of 9 Dec 2026 (relayed by session md18-build). Code:
+`src/PhobosRadio/Services/MarketMemory.cs`, the sums in Framework's `MarketMemoryRule`. Setting **Markets remember**, on.
+- **What counts:** orders from towns (MD17) only, each good against what the shop held before the order **[agent's choice: MD3 and
+  ordinary trade later]**. "Short" lasts the 15 remembered days, not until the shop's renewal (the stock is not watched).
+- **Where prices move:** in the town's own trade window and the order window (the 1b postfix, buying direction, after every other mod's
+  factor), never on an ordered good's agreed price, and **not on that town's caravans** (whose home a caravan trader does not say).
+- **The regular's call** waits for a day when a home's stations reach the town; heard, its next is a quadrum later.
+- **Cost, as built:** placing an order notes its goods once; once a game day (and once after a load) one pass over the counts and the
+  world's towns (only while some town is short); the price patch returns at once while nothing is remembered.
 ### What it does (agent's outline, for the owner to revise)
 
 - **What can be ordered:** anything in a town's **real trade stock**, as the trade net already reads it (RN26, `RadioTradeNet.cs`: reading

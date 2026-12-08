@@ -69,7 +69,9 @@ public static class TownGoods
     public static float UnitPrice(Thing thing, Settlement town, Pawn negotiator)
     {
         float priceType = town.TraderKind?.PriceTypeFor(thing.def, TradeAction.PlayerBuys).PriceMultiplier() ?? 1f;
-        return TradeUtility.GetPricePlayerBuy(thing, priceType, 1f, negotiator.GetStatValue(StatDefOf.TradePriceImprovement), town.TradePriceImprovementOffsetForPlayer);
+        float price = TradeUtility.GetPricePlayerBuy(thing, priceType, 1f, negotiator.GetStatValue(StatDefOf.TradePriceImprovement), town.TradePriceImprovementOffsetForPlayer);
+        // Radio 0.345.0 (MD17 #4): dearer where neighbours are short of it, a little less for a regular.
+        return price * MarketMemory.BuyFactor(town, thing.def);
     }
 
     /// <summary>Tiles between the town and the home.</summary>
@@ -128,6 +130,9 @@ public static class TownGoods
         string? refused = Refusal(town) ?? WayRefusal(town, home, way);
         if (refused != null) return refused;
         ThingOwner stock = CurrentStock(town);
+        // Radio 0.345.0 (MD17 #4): what the shop held of each good before, for the market's memory.
+        var heldBefore = new Dictionary<ThingDef, int>();
+        foreach (Thing each in stock) heldBefore[each.def] = heldBefore.TryGetValue(each.def, out int n) ? n + each.stackCount : each.stackCount;
         var order = new TownGoodsOrder(store.NextId(), town, home, way);
         foreach ((Thing thing, int count) in picks)
         {
@@ -158,6 +163,8 @@ public static class TownGoods
             order.paid = total;
         }
         store.Add(order);
+        MarketMemory.Ordered(town, order.goods.GroupBy(static thing => thing.def)
+            .Select(group => (group.Key, group.Sum(static thing => thing.stackCount), heldBefore.TryGetValue(group.Key, out int held) ? held : 0)));
         Faction faction = town.Faction;
         string text;
         if (way is WayCaravan or WayTruck)

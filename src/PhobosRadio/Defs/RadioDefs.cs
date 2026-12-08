@@ -995,6 +995,13 @@ public class RadioRulesDef : Def
     public float townGoodsTruckPerTile = 4f, townGoodsTruckTimeShare = 0.5f;
     /// <summary>MD17 #2 [A]: the longest their truck waits at the colony for its goods to be bought, in game hours.</summary>
     public float townGoodsTruckStayHours = 12f;
+    /// <summary>MD17 #4, a market that remembers (Radio 0.345.0) [A]: days an order's goods are remembered; the share of a good's stock orders must take to leave a town short of it.</summary>
+    public float marketMemoryDays = 15f, marketShortShare = 0.75f;
+    /// <summary>MD17 #4 [A]: how near a town must be, in tiles, to sell dearer what its neighbour is short of; the rise for each short neighbour, and the most.</summary>
+    public float marketNeighbourTiles = 10f, marketNeighbourRise = 0.1f, marketNeighbourRiseMost = 0.2f;
+    /// <summary>MD17 #4 [A]: deals within the window (days) that make the colony a regular, for how many days, and its discount.</summary>
+    public int marketRegularDeals = 3;
+    public float marketRegularWindowDays = 30f, marketRegularDays = 60f, marketRegularDiscount = 0.05f;
     /// <summary>How long a raid whose net our aircraft overhead drown on every band stops to regroup, in game hours (NR2, Radio 0.335.0) [A].</summary>
     public float jammedRaidHoldHours = 3f;
     /// <summary>How long a raid's vehicles wait behind its people when our map's jammers drown its net where it comes in, in game hours (NR5, Radio 0.335.0) [A].</summary>

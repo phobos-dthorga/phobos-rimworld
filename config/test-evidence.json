@@ -490,6 +490,11 @@
       "dividend": [{"key": "radio.credit-union", "variant": "dividend"}],
       "fell": [{"key": "radio.credit-union", "variant": "fell"}]
     }},
+    "2143": [{"key": "radio.market-memory", "variant": "dearer"}],
+    "2144": {"parts": {
+      "regular": [{"key": "radio.market-memory", "variant": "regular"}],
+      "offer": [{"key": "radio.market-memory", "variant": "offer"}]
+    }},
     "2140": {"parts": {
       "ordered": [{"key": "radio.town-goods", "variant": "placed truck"}],
       "drove in": [{"key": "vehicles.town-truck", "variant": "arrived"}],

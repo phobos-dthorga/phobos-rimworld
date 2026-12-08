@@ -4,6 +4,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.554.0] - 2026-12-09 - Draft
+
+### For modders
+
+- **MarketMemoryRule**, the market that remembers (MD17, for D'thorga Radio Framework 0.345.0): whether orders have left a town short of
+  a good, the price factor of its neighbours, whether deals make a regular, and a regular's discount. Game-free, with tests.
+
 ## [0.553.1] - 2026-12-09 - Draft
 
 ### Fixed

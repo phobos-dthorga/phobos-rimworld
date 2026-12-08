@@ -60,4 +60,9 @@
   <PhobosRadioGoods_WhenTruck>Their truck should arrive in about {TIME}.</PhobosRadioGoods_WhenTruck>
   <PhobosRadioGoods_PlacedTruck>{TOWN} has set aside {GOODS} for you. {TOWN}'s truck is on its way with them and should arrive in about {TIME}.</PhobosRadioGoods_PlacedTruck>
   <PhobosRadioGoods_ArrivedTruck>The truck from {TOWN} has arrived with {GOODS}. You can buy your order when you trade with its driver.</PhobosRadioGoods_ArrivedTruck>
+  <!-- Radio 0.345.0, MD17 #4: a market that remembers. -->
+  <PhobosRadio_SettingMarketsRemember>Markets remember</PhobosRadio_SettingMarketsRemember>
+  <PhobosRadio_SettingMarketsRememberDesc>Towns remember what you order from them. A town your orders have nearly emptied of something says so on the trade net, and towns near it sell that a little dearer for a while. A town you order from often counts you a regular: a little off its prices, and now and then a call by radio with what it has.</PhobosRadio_SettingMarketsRememberDesc>
+  <PhobosRadioMarket_Regular>{TOWN} counts you a regular after {DEALS} orders: {PERCENT}% off its prices for {DAYS} days, and it will call now and then with what it has.</PhobosRadioMarket_Regular>
+  <PhobosRadioMarket_Offer>{TOWN} calls its regulars: it has {PLENTY} for sale.</PhobosRadioMarket_Offer>
 </LanguageData>

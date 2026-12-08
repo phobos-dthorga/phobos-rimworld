@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.345.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Markets remember what you buy** (MD17, from your card of 8 Dec 2026: all three parts). Order most of a good a town has and, from the
+  next day, it says on the trade net it is short of it, and towns within 10 tiles sell that good about 10% dearer (20% at most) for 15
+  days. Order from the same town three times within 30 days and it counts you a regular for 60 days: 5% off its prices, in its order
+  window and its own trade window, and about once a quadrum a radio call with what it has for sale, where your stations reach it. Worked
+  out once a game day. New setting, on: Markets remember. Needs D'thorga Framework 0.554.0.
+
+### Compatibility and limits
+
+- Only orders from towns (MD17) count for now; production orders (MD3) and ordinary trade do not yet. Prices move only at the town's own
+  trade window and in the order window, after every other mod's price change; a caravan from that town keeps its usual prices.
+
 ## [0.344.0] - 2026-12-09 - Draft
 
 ### Added

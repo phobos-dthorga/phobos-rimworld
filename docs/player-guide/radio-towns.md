@@ -165,6 +165,15 @@ by radio** on the town's page on the world map. **The town must be in reach of a
 
 Setting: **Order goods from towns**, on.
 
+### Markets that remember
+
+**Towns remember what you order.** Order most of a good a town has and, from the next day, **it says on the trade net it is short of
+it**, and **towns within 10 tiles sell that good about 10% dearer** (20% at most) for 15 days. **Order from the same town three times
+within 30 days and it counts you a regular** for 60 days: **5% off its prices**, and about once a quadrum a radio call with what it has
+for sale, where your stations reach it.
+
+Setting: **Markets remember**, on.
+
 ## Keeping silver at a town: credit unions
 
 **A friendly town that knows you by letter lets your colony join its credit union.** Send a caravan there with at least **50 silver**, open

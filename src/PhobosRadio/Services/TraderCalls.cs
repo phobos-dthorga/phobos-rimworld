@@ -280,7 +280,8 @@ public static class TraderCalls
     internal static float PriceFor(Tradeable row, TradeAction action, float price)
     {
         // Radio 0.341.0 (MD17): goods ordered from a town sell at the price agreed for them.
-        if (action == TradeAction.PlayerBuys) return TownGoods.BuyPrice(row, price);
+        // Radio 0.345.0 (MD17 #4): at a town, the market's memory (dearer where its neighbours are short, less for a regular).
+        if (action == TradeAction.PlayerBuys) return MarketMemory.BuyPrice(row, TownGoods.BuyPrice(row, price));
         if (pricing || action != TradeAction.PlayerSells || Store is not { Visits.Count: > 0 } store || TradeSession.trader is not Pawn { Faction: { } faction } trader) return price;
         if (row.ThingDef is not { } def || VisitFor(store, faction, trader.MapHeld, def) is not { } visit) return price;
         pricing = true;
