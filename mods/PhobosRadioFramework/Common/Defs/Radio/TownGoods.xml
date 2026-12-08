@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- MD17 ordering goods from towns (Radio 0.341.0). The colony's promise to collect goods a town holds for it: kept when all are bought
+       there, broken when the hold runs out. The days are set when ordering (15, or 30 for a town that trusts the colony), not from here. -->
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseCollect</defName>
+    <label>goods held for you</label>
+    <description>Goods a town set aside for the colony to collect, kept when a caravan of the colony's has bought all of them there.</description>
+    <days>15</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
+
+</Defs>

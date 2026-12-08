@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.551.0] - 2026-12-08 - Draft
+
+### For modders
+
+- **Rows of goods with the game's count box are shared** (TransferRows, moved from the vehicles into the Framework's core, with an optional
+  column such as a price). The depot and townsfolk cargo windows use it as before, and the Radio Framework's window for ordering goods
+  from towns uses it too.
+
 ## [0.550.0] - 2026-12-08 - Draft
 
 ### For modders

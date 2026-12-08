@@ -153,12 +153,12 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.RimPacts` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.VehicleFramework` | 5 | 0 | 0 | 0 |
 | `PhobosPatches.VisitSettlements` | 0 | 0 | 3 | 0 |
-| `PhobosRadio` | 28 | 3 | 0 | 0 |
+| `PhobosRadio` | 30 | 3 | 0 | 0 |
 | `PhobosRadio.CombatExtended` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-276 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+278 patched methods named in attributes, 43 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -579,7 +579,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosRadio</code>: 28 patched methods, 3 by name</summary>
+<details><summary><code>PhobosRadio</code>: 30 patched methods, 3 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosRadio/`) |
 | --- | --- | --- |
@@ -607,8 +607,10 @@ Every HarmonyPatch attribute was read.
 | `ShotReport.HitReportFor` | postfix | `Services/RadarGuns.cs` |
 | `Storyteller.TryFire` | prefix | `Services/RadioNews.cs` |
 | `Tradeable.GetPriceFor` | postfix | `Services/TraderCalls.cs` |
-| `Tradeable.ResolveTrade` | prefix | `Services/TraderCalls.cs` |
+| `Tradeable.ResolveTrade` | prefix, postfix | `Services/TraderCalls.cs` |
+| `TradeDeal.AddAllTradeables` | postfix | `Services/TownGoods.cs` |
 | `TradeDeal.TryExecute` | prefix, postfix | `Services/TownSavings.cs` |
+| `TransferableUtility.TransferAsOne` | postfix | `Services/TownGoods.cs` |
 | `Utils.RequirementsStringBase` | postfix | `Services/ValleyTelescope.cs` |
 | `WorldObjectSelectionUtility.HiddenBehindTerrainNow` | postfix | `Services/OrbitWatch.cs` |
 | by name in TargetMethod | postfix | `Services/TelescopeTies/TelescopeGravships.cs` |

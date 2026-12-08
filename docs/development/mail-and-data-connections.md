@@ -271,8 +271,9 @@ Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
 ## MD17: ordering goods from towns (chosen 8 Dec 2026)
 
 
-**Status:** chosen by the owner, to follow MD3; first slice designed with the owner's cards (below), not built. **MD18** (banking) grew from its payment question
-and is an idea only.
+**Status:** chosen by the owner, to follow MD3; first slice designed with the owner's cards (below). **Built 8 Dec 2026 (Radio 0.341.0), all but the
+truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **MD18** (banking) grew from its payment question and is an idea
+only, now with the owner's direction: [our own bank](#md18-bank-accounts-and-transfers-idea-8-dec-2026).
 
 **The owner's idea** (8 Dec 2026): "a way, similar to 1b, where you can request goods of pretty much any available type within your game in
 Rimworld from others, provided that they are selling said goods. I'm just unsure of how to handle delivery; pods are the easiest, but I
@@ -323,6 +324,30 @@ the window's figure is what is paid. Payment ahead and credit (by MA14 trust) co
   the trader orders' 250-tick look; held goods are checked by the ledger's hourly look. **Saved:** one order record per order (town, home,
   way, goods held, price per good, charge, due, state) in a game component, removed when bought, collected, lost or put back.
 - **What a next game would need:** nothing generic yet; the price-in-the-window idea is RimWorld's own trade window.
+
+### First slice, as built (Radio 0.341.0, 8 Dec 2026)
+
+Rows 2130-2133 of the [test list](in-game-test-pass.md). Code: `src/PhobosRadio/Services/TownGoods.cs` (the order, its game component and the
+trade window's patches) and `src/PhobosRadio/UI/Dialog_PhobosTownGoods.cs` (the window). Setting **Order goods from towns**, on. ChatGPT's
+[stock study](settlement-stock-study.md) shaped the goods' handling; its draft words (A column, mostly) became the window, messages and letter.
+
+| Piece | As built |
+| --- | --- |
+| **Ordering** | "Order goods from {TOWN}" on a radio call to a faction (the settlement on the line), and "Order goods by radio" on a town's page on the world map: greyed, with its reason, while no home's stations reach that town or nobody sits at a desk there **[agent's choice: by radio, not by letter; ordering by mail from a town beyond reach waits for a later slice]**. The window lists the town's real stock (items; silver and people left out) with the game's count box, the price for one, the two ways (greyed with their reason), the goods total, the charge, the total, and when |
+| **Price** | The game's own buying price for each thing, by the town's trader kind and the caller's skill, fixed when ordering. **The charge is shared over the goods' prices by their worth [agent's choice]**: the trade window has no line for a charge, so buying them all pays exactly the total the window showed; buying some pays its share |
+| **Goods set aside** | Moved out of the town's shop (its current stock, read first: the study's restock warning) into the order, never merged, each with its price. Unbought, they go back to the shop as it is then; with the town gone, they are gone too |
+| **Their caravan** | A free `RadioTraderOrder` with the order's id: calls ahead (1a), can be ambushed (the radio-trader ambush). On arrival the goods go to **its trader's own pack [agent's choice]** (the game lists only pack animals while trading, so a patch adds them to the trade window); a caravan that leaves with goods unbought puts them back on sale at the town |
+| **You collect** | The colony's promise in MA13's ledger, "goods held for you", 15 days, 30 at MA14's "trusted" stage. The town's own trade window lists the held goods at the agreed price. Missed: back on sale, -2 goodwill, the promise broken. **Collecting has no charge [agent's reading of the card]**: the 20-silver least applies to deliveries only |
+| **Lost on the way** | The goods are destroyed with the caravan; the town's letter (ChatGPT's draft A, naming who attacked, since the ambush is known) replaces the usual ambush letter, and says nothing was paid |
+| **The trade window** | Three patches, each returning at once while no order holds goods: the price (in the 1b postfix, buying direction), the rows (an order's goods never share a row, so each keeps its price) and the deal's list (goods held by a caravan's trader or a town). Purchases are counted from the goods themselves, after each row changes hands |
+| **Their truck** | **Not built in this slice**: it needs the unloading visitor, the slice's largest piece; the handoff allowed shipping the rest first. It is hidden from the window until it is built (it cannot be ordered at all yet) |
+
+- **Risk, as built: low.** The colony pays only for what it buys; a missed collection costs 2 goodwill and a broken promise.
+- **Cost, as built:** nothing per tick. The window reads one town's stock when opened; placing moves things once; arrivals ride the trader
+  orders' 250-tick look; once a game hour, each open order looks at its own goods. In the trade window the patches ask one dictionary while
+  an order holds goods. Saved: one record per order, in `GameComponent_PhobosTownGoods`.
+- **Reach and relays:** ordering by radio uses the same reach as any call to a faction, relays included
+  ([radio advice and relays](radio-advice-and-relays.md#relays)): a town beyond reach is greyed out; the right relay is the answer.
 
 ### What it does (agent's outline, for the owner to revise)
 
@@ -382,8 +407,10 @@ The owner: "this offers an excellent opportunity for us to open up some banking/
 - **What it stops:** silver carried on every courier, robbed on every road. **What it adds:** a town that can fail, be conquered (RimPacts)
   or cut off, taking deposits with it; credit and loans by trust (MA14).
 - **Never a money tap:** fees, no interest that beats the vanilla economy (the balance rule in `mods/AGENTS.md`), and the lessons above.
-- **Beside Vanilla Trading Expanded, not against it:** if the owner turns VTE on, our accounts should defer to its bank or tie into it,
-  never run a second bank beside it. Decide after studying it.
+- **Our own bank, not a third party's** (the owner, 8 Dec 2026: "I want to develop our own, not rely on a third-party solution unless it is
+  perhaps a tie-in of some kind"). MD18 is built as ours. Vanilla Trading Expanded, RimMarket and the like are study only
+  ([VTE study](vte-banking-study.md)), or an optional tie-in when one is active; never a dependency, and our accounts never wait on theirs.
+  How a tie-in would meet VTE's bank (one balance, not two) is a question for MD18's design.
 - Its design, four questions, risk and cost wait for the owner's word.
 
 ## Attribution and limits

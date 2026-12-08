@@ -984,6 +984,13 @@ public class RadioRulesDef : Def
     public int townOrderBrokenGoodwill = 8;
     /// <summary>MD3 [A]: the chance an order is for something the colony makes (the owner's card: made goods first).</summary>
     public float townOrderMadeShare = 0.75f;
+    /// <summary>MD17 ordering goods from towns (Radio 0.341.0) [A]: their caravan's delivery charge in silver a tile, and the least it charges.</summary>
+    public float townGoodsCaravanPerTile = 2f;
+    public int townGoodsChargeLeast = 20;
+    /// <summary>MD17 [A]: days a town holds goods for the colony to collect; for a town that trusts the colony by letter (MA14).</summary>
+    public int townGoodsHoldDays = 15, townGoodsHoldTrustedDays = 30;
+    /// <summary>MD17 [A]: goodwill lost when goods held for collection are not collected.</summary>
+    public int townGoodsMissedGoodwill = 2;
     /// <summary>How long a raid whose net our aircraft overhead drown on every band stops to regroup, in game hours (NR2, Radio 0.335.0) [A].</summary>
     public float jammedRaidHoldHours = 3f;
     /// <summary>How long a raid's vehicles wait behind its people when our map's jammers drown its net where it comes in, in game hours (NR5, Radio 0.335.0) [A].</summary>

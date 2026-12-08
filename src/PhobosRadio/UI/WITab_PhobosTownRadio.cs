@@ -41,6 +41,7 @@ public class WITab_PhobosTownRadio : KitWorldTab
             if (SettlementRadios.KitOf(town) != null) left += card.Parts.Count * Row + Gap;
             if (!card.State.NullOrEmpty()) left += Text.CalcHeight(card.State, LeftWidth) + Gap;
             if (Buttons(town)) left += Button + Gap;
+            if (RadioMod.Settings.townGoods) left += Button + Gap;
             float right = 34f + Text.CalcHeight(PastHint(card), RightWidth);
             foreach ((int _, string words) in card.Past) right += Text.CalcHeight(words, RightWidth - YearWidth) + Gap;
             return KitTab.Margin * 2f + Mathf.Max(left, right) + TownYearsView.HeightFor(town);
@@ -86,6 +87,11 @@ public class WITab_PhobosTownRadio : KitWorldTab
             DrawButtons(town, new Rect(area.x, y, area.width, Button));
             y += Button + Gap;
         }
+        if (RadioMod.Settings.townGoods)
+        {
+            DrawOrder(town, new Rect(area.x, y, area.width, Button));
+            y += Button + Gap;
+        }
         using (new TextBlock(KitColours.Quiet)) Paragraph(Hint(town), area, ref y);
         DrawPast(town, TownRadios.CardOf(town), new Rect(area.xMax + Between, area.y, RightWidth, area.height));
         if (years > 0f) TownYearsView.Draw(town, new Rect(rect.x, area.yMax, rect.width, years));
@@ -118,6 +124,20 @@ public class WITab_PhobosTownRadio : KitWorldTab
         // Pressed all the same, it says why not.
         using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
             if (Widgets.ButtonText(row, label.Truncate(row.width - 8f))) TownHappenings.Mend(town);
+    }
+
+    /// <summary>Ordering goods from the town by radio (Radio 0.341.0, MD17): greyed with its reason while no home reaches it, or nobody sits at a desk.</summary>
+    static void DrawOrder(Settlement town, Rect row)
+    {
+        (Map? home, Pawn? caller, string? refused) = TownGoods.ByRadio(town);
+        TooltipHandler.TipRegion(row, refused ?? "PhobosRadioGoods_TabTip".Translate(town.LabelCap.Named("TOWN"), caller!.LabelShort.Named("CALLER")).Resolve());
+        // Pressed all the same, it says why not.
+        using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
+            if (Widgets.ButtonText(row, "PhobosRadioGoods_Tab".Translate().Resolve()))
+            {
+                if (refused != null || home == null || caller == null) Messages.Message(refused ?? "", MessageTypeDefOf.RejectInput, historical: false);
+                else KitWindow.Open(new Dialog_PhobosTownGoods(town, home, caller));
+            }
     }
 
     static string ViewOf(Settlement town) => "town:" + town.ID;

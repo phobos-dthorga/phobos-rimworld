@@ -279,6 +279,8 @@ public static class TraderCalls
     /// </summary>
     internal static float PriceFor(Tradeable row, TradeAction action, float price)
     {
+        // Radio 0.341.0 (MD17): goods ordered from a town sell at the price agreed for them.
+        if (action == TradeAction.PlayerBuys) return TownGoods.BuyPrice(row, price);
         if (pricing || action != TradeAction.PlayerSells || Store is not { Visits.Count: > 0 } store || TradeSession.trader is not Pawn { Faction: { } faction } trader) return price;
         if (row.ThingDef is not { } def || VisitFor(store, faction, trader.MapHeld, def) is not { } visit) return price;
         pricing = true;
@@ -634,13 +636,19 @@ internal static class Patch_Tradeable_GetPriceFor_Wanted
     static void Postfix(Tradeable __instance, TradeAction action, ref float __result) => __result = TraderCalls.PriceFor(__instance, action, __result);
 }
 
-/// <summary>Counts goods sold to a caravan collecting a town's order (MD3), as each row changes hands. A prefix that never skips: it reads the count first.</summary>
+/// <summary>
+/// Counts goods sold to a caravan collecting a town's order (MD3), as each row changes hands. A prefix that never skips: it reads the count first.
+/// Radio 0.341.0 (MD17): the postfix counts what is left of an order of goods bought from a town, once the row has changed hands.
+/// </summary>
 [HarmonyPatch(typeof(Tradeable), nameof(Tradeable.ResolveTrade))]
 internal static class Patch_Tradeable_ResolveTrade_Orders
 {
-    static void Prefix(Tradeable __instance)
+    static void Prefix(Tradeable __instance, out int __state)
     {
         TraderCalls.NoteWanted(__instance);
         TraderCalls.Selling(__instance);
+        __state = TownGoods.Buying(__instance);
     }
+
+    static void Postfix(int __state) => TownGoods.Bought(__state);
 }

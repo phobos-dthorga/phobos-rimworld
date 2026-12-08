@@ -249,6 +249,9 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by ordering goods from towns** ([MD17 as built](mail-and-data-connections.md#first-slice-as-built-radio-03410-8-dec-2026), Radio
+0.341.0): an order is placed on a call to the town, so the town must be in reach as any call is, relays included. It needs nothing new of them.
+
 **NPC follow-up (8 Dec 2026, record only):** [NPC radio uses and evidence](npc-radio-uses-and-evidence.md) proposes equipped NPC relay operators and vehicle gateways using this relay registry, equipment gates, capacity and weakest-hop checks; it adds no forwarding capability by itself.
 
 **Leaned on by mail that answers back** ([its Relays section](radio-mail-answers.md#relays), designed 7 Dec 2026; the signal report built in Radio 0.305.0): replies, radar

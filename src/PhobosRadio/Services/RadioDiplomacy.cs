@@ -336,6 +336,8 @@ public sealed class RadioTraderOrder : IExposable
     public bool calledAhead;
     /// <summary>The town's production order (MD3) this caravan comes to collect, by its letter's affair; 0 for none (Radio 0.340.0).</summary>
     public int orderAffair;
+    /// <summary>The order of goods from a town (MD17) this caravan brings, by its id; 0 for none (Radio 0.341.0).</summary>
+    public int goodsOrder;
 
     public RadioTraderOrder() { }
 
@@ -363,6 +365,7 @@ public sealed class RadioTraderOrder : IExposable
         Scribe_Values.Look(ref free, "free");
         Scribe_Values.Look(ref calledAhead, "calledAhead");
         Scribe_Values.Look(ref orderAffair, "orderAffair");
+        Scribe_Values.Look(ref goodsOrder, "goodsOrder");
     }
 }
 
@@ -396,6 +399,9 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
     /// <summary>Whether a trader asked for by radio is still on its way to this map (Radio 0.73.0: the standing order waits for it).</summary>
     public bool HasOrderFor(Map map) => orders.Any(order => order.map == map);
 
+    /// <summary>Whether the caravan bringing an order of goods (MD17) is still on its way.</summary>
+    public bool HasGoodsOrder(int id) => orders.Any(order => order.goodsOrder == id);
+
     public void CheckedIn(Faction faction) => checkedIn[faction] = Find.TickManager.TicksGame;
 
     /// <summary>Ticks until this faction can be checked in with again; 0 or less when it can.</summary>
@@ -420,6 +426,13 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
             if (order.ambush == 2)
             {
                 orders.RemoveAt(i);
+                // Radio 0.341.0 (MD17): a caravan bringing ordered goods is told of in the town's own letter, the goods lost with it.
+                if (order.goodsOrder > 0)
+                {
+                    TownGoods.Lost(order.goodsOrder, order.ambusher);
+                    if (Seen.Wants("radio.trader-ambushed", null, "lost")) Seen.Note("radio.trader-ambushed", null, order.faction.Name, "lost");
+                    continue;
+                }
                 Find.LetterStack.ReceiveLetter("PhobosRadioCall_AmbushLostLabel".Translate(), (order.free
                     ? "PhobosRadioCall_AmbushLostFree".Translate(order.faction.Name.Named("FACTION"), (order.ambusher?.Name ?? "?").Named("AMBUSHERS"))
                     : "PhobosRadioCall_AmbushLost".Translate(order.faction.Name.Named("FACTION"), (order.ambusher?.Name ?? "?").Named("AMBUSHERS"))).Resolve(), LetterDefOf.NegativeEvent, new LookTargets(order.map.Parent));
@@ -444,6 +457,7 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
         TraderCalls.Arriving(parms, storyteller: false);
         if (!IncidentDefOf.TraderCaravanArrival.Worker.TryExecute(parms)) return false;
         if (order.orderAffair > 0) TownOrders.Arrived(order, map);
+        if (order.goodsOrder > 0) TownGoods.Arrived(order.goodsOrder, map, order.faction!, before);
         if (order.byWord)
         {
             if (Seen.Wants("radio.ask-caravan", null, "arrived")) Seen.Note("radio.ask-caravan", null, order.faction!.Name + ", asked of " + order.from, "arrived");

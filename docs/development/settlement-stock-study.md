@@ -1,6 +1,6 @@
 # Settlement stock and held orders (8 Dec 2026)
 
-**Status (8 Dec 2026):** code research for MD17's first slice; no gameplay verdict or implementation change. Read with the [MD17 design](mail-and-data-connections.md#first-slice-designed-agents-design-from-the-cards-8-dec-2026-for-the-owner-to-revise).
+**Status (8 Dec 2026):** code research for MD17's first slice, used by its build the same day (Radio 0.341.0: [as built](mail-and-data-connections.md#first-slice-as-built-radio-03410-8-dec-2026)). The open points in "Implications" are settled there: goods held outside the shop, own trade-window rows, the charge shared over the goods' prices, purchases counted from the goods themselves. Read with the [MD17 design](mail-and-data-connections.md#first-slice-designed-agents-design-from-the-cards-8-dec-2026-for-the-owner-to-revise).
 
 ## What the implementing session needs first
 

@@ -145,6 +145,25 @@ Setting: **Towns send production orders**, on.
 - **To use one**: call them and ask for a trader (**free, as a favour**) or for supplies or help (**as a favour they owe us**). Where your radio cannot reach, ask a visiting trader. They must still be an ally.
 - **Three at most are owed.** The comms console does not know of favours.
 
+## Ordering goods from a town
+
+**Buy from a town's stock without going there.** On a radio call to a friendly town choose **Order goods from ...**, or press **Order goods
+by radio** on the town's page on the world map. **The town must be in reach of a station, and someone must sit at its desk.**
+
+- **Pick from what they have for sale now.** The window shows the price for one of each, the delivery charge and the total **before you
+  order**. What you order is set aside for you at once and leaves their shop.
+- **Nothing is paid when you order.** You pay in the **trade window**, at the price agreed; any delivery charge is added to the goods'
+  prices there, so buying them all pays the total you were shown.
+
+| Way | What happens |
+| --- | --- |
+| **Their caravan** | It sets out at once and calls ahead before it comes. **Charge: 2 silver a tile, at least 20.** Trade with them to buy your order. Raiders can stop it on the road: the town writes to tell you, and you lose nothing you paid. Greyed, with the reason, for a town that sends no caravans or in weather they will not travel in |
+| **You collect** | **No charge.** The town holds the goods **15 days, 30 if it trusts you by letter**. Send a caravan there and buy them in its trade window. **Not collected in time: back on sale, -2 goodwill** |
+
+- **A caravan that leaves before you buy everything** takes the rest home: it goes back on sale there.
+
+Setting: **Order goods from towns**, on.
+
 ## When a trader calls ahead
 
 **A trader caravan from a town that keeps radios calls a few hours before it arrives**, whether the storyteller sends it or you asked for it.

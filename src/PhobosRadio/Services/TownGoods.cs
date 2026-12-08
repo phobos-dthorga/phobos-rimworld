@@ -1,0 +1,566 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using Phobos.Framework.Mail;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>
+/// Ordering goods from towns (Radio 0.341.0; docs/development/mail-and-data-connections.md, MD17, "First slice, designed", with the owner's
+/// cards of 8 Dec 2026). From a radio call to a town, or its page on the world map, the colony picks goods from what the town really has for
+/// sale. They leave the town's shop into the order, so they cannot be sold twice, at the price the game's own rules give when ordering, and
+/// come one of two ways: <b>their caravan</b> brings them (a trader asked for, at no goodwill, that calls ahead and can be ambushed), or the town
+/// <b>holds them for the colony to collect</b> (a promise in the mail's ledger: 15 days, 30 for a town that trusts the colony). Nothing is paid
+/// when ordering: the colony buys them in the game's own trade window at the agreed price, the delivery charge shared over it. Unbought, the
+/// goods go back on sale at the town; missed collection costs a little goodwill. Lost on the road, they are a story, never a refund: nothing
+/// had been paid.
+/// <para>Cost: nothing per tick. The order window reads one town's stock when it opens; placing an order moves things once; arrivals ride the
+/// asked-for traders' 250-tick look; once a game hour, each open order (a handful at most) looks at its own goods. In the trade window, three
+/// patches ask one dictionary while any order holds goods, and return at once while none does. Saved: one record per order, its goods inside
+/// it until they reach the caravan, removed when bought, put back or lost.</para>
+/// </summary>
+public static class TownGoods
+{
+    /// <summary>How the goods come: their caravan, or the colony collects.</summary>
+    public const int WayCaravan = 0, WayCollect = 1;
+    /// <summary>The stage at which a town holds goods twice as long (MA14, "trusted").</summary>
+    public const int HoldsLongerFrom = TownPost.HoldsFrom;
+
+    static GameComponent_PhobosTownGoods? Store => GameComponent_PhobosTownGoods.Current;
+
+    static RadioRulesDef Rules => RadioRulesDef.Current;
+
+    // ---- What can be ordered ----
+
+    /// <summary>Why nothing can be ordered from this town now, in the player's words, or null.</summary>
+    public static string? Refusal(Settlement town)
+    {
+        if (town.Faction is not { IsPlayer: false } faction || faction.HostileTo(Faction.OfPlayer))
+            return "PhobosRadioGoods_Hostile".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (town.trader is not { CanTradeNow: true } || town.TraderKind == null) return "PhobosRadioGoods_NotTrading".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        return null;
+    }
+
+    /// <summary>Why the goods cannot come this way, or null: each town offers only what it has (the owner's card).</summary>
+    public static string? WayRefusal(Settlement town, Map home, int way)
+    {
+        if (way != WayCaravan) return null;
+        if (town.Faction is not { } faction || faction.def.caravanTraderKinds.NullOrEmpty())
+            return "PhobosRadioGoods_NoCaravans".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (!faction.def.allowedArrivalTemperatureRange.ExpandedBy(-4f).Includes(home.mapTemperature.SeasonalTemp)) return "BadTemperature".Translate();
+        return null;
+    }
+
+    /// <summary>What the town has for sale that can be ordered: its items, silver and people left out.</summary>
+    public static List<Thing> Stock(Settlement town) => town.trader?.StockListForReading
+        .Where(static thing => thing.def.category == ThingCategory.Item && thing.def != ThingDefOf.Silver && thing is not Pawn).ToList() ?? new List<Thing>();
+
+    /// <summary>The price for one, by the game's own rules without the trade window (<c>BulkOrders</c>' pattern): the town's trader, the caller's skill.</summary>
+    public static float UnitPrice(Thing thing, Settlement town, Pawn negotiator)
+    {
+        float priceType = town.TraderKind?.PriceTypeFor(thing.def, TradeAction.PlayerBuys).PriceMultiplier() ?? 1f;
+        return TradeUtility.GetPricePlayerBuy(thing, priceType, 1f, negotiator.GetStatValue(StatDefOf.TradePriceImprovement), town.TradePriceImprovementOffsetForPlayer);
+    }
+
+    /// <summary>Tiles between the town and the home.</summary>
+    public static float Tiles(Settlement town, Map home) => WorldPlaces.TilesApart(town.Tile, home.Tile);
+
+    /// <summary>The delivery charge (the owner's card: by way and distance, shown before ordering): so much a tile, at least the rules' least; collecting is free.</summary>
+    public static int Charge(Settlement town, Map home, int way)
+    {
+        if (way != WayCaravan) return 0;
+        float tiles = Tiles(town, home);
+        if (float.IsInfinity(tiles)) tiles = 0f;
+        return Mathf.Max(Rules.townGoodsChargeLeast, Mathf.CeilToInt(tiles * Rules.townGoodsCaravanPerTile));
+    }
+
+    /// <summary>How long their caravan takes, at a walking caravan's pace as a trader asked for by radio, never less than an hour. An approximation: the path is not walked.</summary>
+    public static int TravelTicks(Settlement town, Map home)
+    {
+        float tiles = Tiles(town, home);
+        if (float.IsInfinity(tiles)) return RadioDiplomacy.ConsoleTraderArrivalTicks;
+        return Mathf.Max(GenDate.TicksPerHour, Mathf.RoundToInt(tiles * CaravanTicksPerMoveUtility.DefaultTicksPerMove * Rules.radioTraderTravelFactor));
+    }
+
+    /// <summary>Days a town holds goods for collection: longer for a town that trusts the colony by letter (MA14).</summary>
+    public static int HoldDays(Settlement town) => TownPost.Stage(town) >= HoldsLongerFrom ? Rules.townGoodsHoldTrustedDays : Rules.townGoodsHoldDays;
+
+    /// <summary>A town on the world map the colony can order from now, by radio: the home whose stations reach it, and who is at a desk there.</summary>
+    public static (Map? Home, Pawn? Caller, string? Refused) ByRadio(Settlement town)
+    {
+        if (Refusal(town) is { } refused) return (null, null, refused);
+        Map? reached = null;
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome || !RadioDiplomacy.InReach(map).Any(link => link.Settlement == town)) continue;
+            reached = map;
+            if (RadioWatch.Of(map).AtDesks.FirstOrDefault() is { } caller) return (map, caller, null);
+        }
+        return reached == null
+            ? (null, null, "PhobosRadioGoods_OutOfReach".Translate(town.LabelCap.Named("TOWN")).Resolve())
+            : (reached, null, "PhobosRadioGoods_NobodyAtDesk".Translate().Resolve());
+    }
+
+    // ---- Placing an order ----
+
+    /// <summary>
+    /// Takes the chosen goods out of the town's shop into a new order and sends it on its way. <paramref name="picks"/>: stock things and how
+    /// many of each, as the window chose them. Returns why it could not be done, or null. Only what really moved is ordered (the stock study:
+    /// a requested count is not proof it moved).
+    /// </summary>
+    public static string? Place(Settlement town, Map home, Pawn caller, int way, List<(Thing Thing, int Count)> picks)
+    {
+        if (!RadioMod.Settings.townGoods || Store is not { } store) return null;
+        string? refused = Refusal(town) ?? WayRefusal(town, home, way);
+        if (refused != null) return refused;
+        ThingOwner stock = CurrentStock(town);
+        var order = new TownGoodsOrder(store.NextId(), town, home, way);
+        foreach ((Thing thing, int count) in picks)
+        {
+            // Gone from the shop since the window opened (sold, or the stock renewed): left out.
+            if (count <= 0 || thing.holdingOwner != stock) continue;
+            float price = UnitPrice(thing, town, caller);
+            // Never merged: each thing stays the one ordered, at its price. What moved is judged by where it is now, not by the game's answer.
+            stock.TryTransferToContainer(thing, order.held, Math.Min(count, thing.stackCount), out Thing? moved, canMergeWithExistingStacks: false);
+            if (moved is { Destroyed: false } && moved.holdingOwner == order.held && !order.goods.Contains(moved))
+            {
+                order.goods.Add(moved);
+                order.prices.Add(price);
+            }
+        }
+        if (order.goods.Count == 0) return "PhobosRadioGoods_NothingMoved".Translate().Resolve();
+        order.charge = Charge(town, home, way);
+        order.FixPrices();
+        order.goodsText = GoodsText(order.goods);
+        store.Add(order);
+        Faction faction = town.Faction;
+        string text;
+        if (way == WayCaravan)
+        {
+            int arrive = Find.TickManager.TicksGame + TravelTicks(town, home);
+            (int ambush, Faction? by) = RadioDiplomacy.Ambush(home);
+            TraderKindDef kind = faction.def.caravanTraderKinds.RandomElementByWeight(static k => k.CalculatedCommonality);
+            GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, home, kind, arrive, ambush, by, town.LabelCap) { free = true, goodsOrder = order.id });
+            text = "PhobosRadioGoods_PlacedCaravan".Translate(town.LabelCap.Named("TOWN"), order.goodsText.Named("GOODS"),
+                (arrive - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
+        }
+        else
+        {
+            int days = HoldDays(town);
+            string what = "PhobosRadioGoods_PromiseWhat".Translate(order.goodsText.Named("GOODS"), town.LabelCap.Named("TOWN")).Resolve();
+            MailPromise promise = MailPromises.Make(TownGoodsDefOf.PhobosRadio_PromiseCollect, home.Parent, town, what, days);
+            order.promise = promise.id;
+            order.holdUntil = promise.dueAt;
+            text = "PhobosRadioGoods_PlacedCollect".Translate(town.LabelCap.Named("TOWN"), order.goodsText.Named("GOODS"), days.Named("DAYS")).Resolve();
+        }
+        Messages.Message(text, new LookTargets(town), MessageTypeDefOf.PositiveEvent, historical: true);
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioGoods_LogPlaced".Translate(caller.LabelShort.Named("CALLER"), text.Named("ORDER")).Resolve());
+        string variant = way == WayCaravan ? "placed caravan" : "placed collect";
+        if (Seen.Wants("radio.town-goods", caller, variant))
+            Seen.Note("radio.town-goods", caller, town.LabelCap + ": " + order.goodsText, variant,
+                new[] { new KeyValuePair<string, double>("charge", order.charge), new KeyValuePair<string, double>("goods", order.GoodsTotal) });
+        return null;
+    }
+
+    /// <summary>
+    /// The town's shop as it is now. Reading the stock makes it where the game has thrown the last away (the stock study: it is renewed every
+    /// 30 days, and an empty one at once), so the owner is asked for only after it.
+    /// </summary>
+    static ThingOwner CurrentStock(Settlement town)
+    {
+        _ = town.trader.StockListForReading;
+        return town.trader.GetDirectlyHeldThings();
+    }
+
+    /// <summary>Goods in words: "20 steel and 2 packaged survival meals".</summary>
+    internal static string GoodsText(IEnumerable<Thing> goods) => goods.GroupBy(static thing => thing.LabelNoCount)
+        .Select(static group => group.Sum(static thing => thing.stackCount) + " " + group.Key).ToCommaList(useAnd: true);
+
+    // ---- On the way ----
+
+    /// <summary>Their caravan has come: the order's goods go to its trader, who sells them at the agreed price while it is here.</summary>
+    internal static void Arrived(int id, Map map, Faction faction, HashSet<Pawn> before)
+    {
+        if (Store?.Find(id) is not { state: TownGoodsOrder.Travelling } order) return;
+        Pawn? trader = map.mapPawns.SpawnedPawnsInFaction(faction).FirstOrDefault(pawn => !before.Contains(pawn) && pawn.TraderKind != null);
+        if (trader?.inventory?.innerContainer is not { } carried)
+        {
+            End(order, "PhobosRadioGoods_NoTrader".Translate(order.townName.Named("TOWN")).Resolve(), "back on sale");
+            return;
+        }
+        // Not merged into the trader's own stacks: each thing stays the one ordered, at its price.
+        order.held.TryTransferAllToContainer(carried, canMergeWithExistingStacks: false);
+        order.carrier = trader;
+        order.state = TownGoodsOrder.Arrived;
+        order.Prune();
+        Store!.Changed();
+        string text = "PhobosRadioGoods_Arrived".Translate(order.townName.Named("TOWN"), GoodsText(order.goods).Named("GOODS")).Resolve();
+        Messages.Message(text, new LookTargets(trader), MessageTypeDefOf.PositiveEvent, historical: true);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.town-goods", trader, "arrived")) Seen.Note("radio.town-goods", trader, order.townName + ": " + order.goodsText, "arrived");
+    }
+
+    /// <summary>Their caravan was lost on the road: the goods with it. A story, not a refund (the owner's card): nothing had been paid.</summary>
+    internal static void Lost(int id, Faction? ambushers)
+    {
+        if (Store?.Find(id) is not { state: TownGoodsOrder.Travelling } order) return;
+        string goods = order.goodsText;
+        order.held.ClearAndDestroyContents();
+        Store!.Remove(order);
+        string text = (ambushers == null
+            ? "PhobosRadioGoods_LostText".Translate(order.townName.Named("TOWN"), goods.Named("GOODS"))
+            : "PhobosRadioGoods_LostTextBy".Translate(order.townName.Named("TOWN"), goods.Named("GOODS"), ambushers.Name.Named("AMBUSHERS"))).Resolve();
+        Find.LetterStack.ReceiveLetter("PhobosRadioGoods_LostLabel".Translate(order.townName.Named("TOWN")), text, LetterDefOf.NegativeEvent,
+            order.town is { Destroyed: false } town ? new LookTargets(town) : LookTargets.Invalid, order.town?.Faction);
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioGoods_LogLost".Translate(order.townName.Named("TOWN"), goods.Named("GOODS")).Resolve());
+        if (Seen.Wants("radio.town-goods", null, "lost")) Seen.Note("radio.town-goods", null, order.townName + ": " + goods, "lost");
+    }
+
+    // ---- The trade window ----
+
+    /// <summary>Whether any order holds goods now: every trade-window patch returns at once while none does.</summary>
+    internal static bool Holding => Store is { Holding: true };
+
+    /// <summary>The order whose goods this is, still held for it; null for anything else.</summary>
+    internal static TownGoodsOrder? OrderOf(Thing thing) => Store?.OrderOf(thing);
+
+    /// <summary>
+    /// The trade window's buying price for a row of an order's goods: the agreed price, with the delivery charge shared over the goods by their
+    /// worth, so buying all of them pays the total shown when ordering. Not capped: it is the price agreed. Every other row as it was.
+    /// </summary>
+    internal static float BuyPrice(Tradeable row, float price)
+    {
+        if (!Holding || row.thingsTrader.Count == 0 || OrderOf(row.thingsTrader[0]) is not { } order) return price;
+        Thing thing = row.thingsTrader[0];
+        int at = order.goods.IndexOf(thing);
+        return at < 0 ? price : order.prices[at] * order.Factor;
+    }
+
+    /// <summary>Goods of different orders, or an order's goods and anything else, never share a row of the trade window: each has its own price.</summary>
+    internal static bool SameRow(Thing a, Thing b) => OrderOf(a) == OrderOf(b);
+
+    static readonly Action<TradeDeal, Thing, Transactor> addToTradeables =
+        AccessTools.MethodDelegate<Action<TradeDeal, Thing, Transactor>>(AccessTools.Method(typeof(TradeDeal), "AddToTradeables"));
+
+    /// <summary>
+    /// The trade window opens: an order's goods are on sale from whoever holds them for the colony, their caravan's trader or the town itself.
+    /// The game lists neither (a trader's own pack while trading, nor anything outside a town's shop), so they are added here, once each.
+    /// </summary>
+    internal static void AddToDeal(TradeDeal deal)
+    {
+        if (!Holding || TradeSession.giftMode || TradeSession.trader is not { } trader) return;
+        foreach (TownGoodsOrder order in Store!.Orders)
+        {
+            if (!order.SoldBy(trader)) continue;
+            foreach (Thing thing in order.goods)
+                if (order.Holds(thing) && !deal.AllTradeables.Any(row => row.thingsTrader.Contains(thing))) addToTradeables(deal, thing, Transactor.Trader);
+        }
+    }
+
+    /// <summary>A row is about to change hands: the order it is of, to look at once it has.</summary>
+    internal static int Buying(Tradeable row) =>
+        Holding && row.ActionToDo == TradeAction.PlayerBuys && row.thingsTrader.Count > 0 && OrderOf(row.thingsTrader[0]) is { } order ? order.id : 0;
+
+    /// <summary>A row of an order's goods has changed hands: what is left is counted from the goods themselves; all bought, the order is done.</summary>
+    internal static void Bought(int id)
+    {
+        if (id == 0 || Store?.Find(id) is not { } order) return;
+        order.Prune();
+        Store.Changed();
+        if (Seen.Wants("radio.town-goods", null, "bought")) Seen.Note("radio.town-goods", null, order.townName + ": " + order.goodsText, "bought");
+        if (order.goods.Count > 0) return;
+        if (order.promise > 0 && MailPromises.WithId(order.promise) is { } promise) MailPromises.Keep(promise);
+        Store.Remove(order);
+        string text = "PhobosRadioGoods_AllBought".Translate(order.townName.Named("TOWN"), order.goodsText.Named("GOODS")).Resolve();
+        Messages.Message(text, MessageTypeDefOf.PositiveEvent, historical: true);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.town-goods", null, order.way == WayCollect ? "collected" : "all bought"))
+            Seen.Note("radio.town-goods", null, order.townName + ": " + order.goodsText, order.way == WayCollect ? "collected" : "all bought");
+    }
+
+    // ---- The hourly look ----
+
+    /// <summary>Once a game hour, for each open order: a caravan that never came or has gone, a hold run out, a town gone.</summary>
+    internal static void Look(TownGoodsOrder order)
+    {
+        bool townGone = order.town is not { Destroyed: false } town || town.Faction == null || town.Faction.HostileTo(Faction.OfPlayer);
+        switch (order.state)
+        {
+            case TownGoodsOrder.Travelling:
+                if (GameComponent_PhobosRadioDiplomacy.Current?.HasGoodsOrder(order.id) != true)
+                    End(order, "PhobosRadioGoods_NeverCame".Translate(order.townName.Named("TOWN"), order.goodsText.Named("GOODS")).Resolve(), "back on sale");
+                break;
+            case TownGoodsOrder.Arrived:
+                order.Prune();
+                if (order.goods.Count == 0) Store?.Remove(order);
+                else if (order.carrier is not { Spawned: true, Dead: false } carrier || carrier.Map != order.home || townGone)
+                    End(order, "PhobosRadioGoods_LeftUnbought".Translate(order.townName.Named("TOWN"), GoodsText(order.goods).Named("GOODS")).Resolve(), "back on sale");
+                break;
+            case TownGoodsOrder.Holding:
+                order.Prune();
+                if (order.goods.Count == 0) Store?.Remove(order);
+                else if (townGone) End(order, "PhobosRadioGoods_TownGone".Translate(order.townName.Named("TOWN")).Resolve(), "town gone");
+                else if (Find.TickManager.TicksAbs > order.holdUntil) Missed(order);
+                break;
+        }
+    }
+
+    /// <summary>The colony did not come in time: the goods go back on sale and the town thinks a little less of it (the owner's card).</summary>
+    static void Missed(TownGoodsOrder order)
+    {
+        string goods = GoodsText(order.goods);
+        int goodwill = Rules.townGoodsMissedGoodwill;
+        WorldPost.Goodwill(order.town?.Faction, -goodwill);
+        End(order, "PhobosRadioGoods_Missed".Translate(order.townName.Named("TOWN"), goods.Named("GOODS"), (-goodwill).Named("GOODWILL")).Resolve(), "missed");
+    }
+
+    /// <summary>
+    /// The order ends with goods unbought: back on sale in the town's shop as it is now (never the one captured when ordering, which a restock
+    /// may have thrown away), from wherever they are; with the town gone, they are gone with it. A trader who died here leaves them where they lie.
+    /// </summary>
+    static void End(TownGoodsOrder order, string text, string variant)
+    {
+        if (order.town is { Destroyed: false } town && town.trader != null)
+        {
+            ThingOwner stock = CurrentStock(town);
+            foreach (Thing thing in order.goods.ToList())
+                if (order.Holds(thing) && order.carrier is not { Dead: true }) thing.holdingOwner.TryTransferToContainer(thing, stock, thing.stackCount);
+        }
+        order.held.ClearAndDestroyContents();
+        Store?.Remove(order);
+        Messages.Message(text, order.town is { Destroyed: false } there ? new LookTargets(there) : LookTargets.Invalid, variant == "missed" ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.NeutralEvent, historical: true);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.town-goods", null, variant)) Seen.Note("radio.town-goods", null, order.townName + ": " + order.goodsText, variant);
+    }
+}
+
+/// <summary>
+/// One order of goods from a town (Radio 0.341.0, MD17): the town, the home, the way, the goods and the price agreed for each, the delivery
+/// charge, and where it stands. Holds the goods itself until they reach their caravan's trader; after that, it knows them by reference. Saved.
+/// </summary>
+public sealed class TownGoodsOrder : IExposable, IThingHolder
+{
+    /// <summary>Where it stands: on the road (goods held here), with their caravan's trader on the home map, or held at the town.</summary>
+    public const int Travelling = 0, Arrived = 1, Holding = 2;
+
+    public int id;
+    public Settlement? town;
+    public string townName = "";
+    public Map? home;
+    public int way;
+    public int state;
+    /// <summary>The goods while the order holds them itself (on the road, or held at the town). Never ticked: food keeps, as in a town's shop.</summary>
+    public ThingOwner<Thing> held;
+    /// <summary>Every thing ordered and still unbought, wherever it is, and the agreed price for one of each, by the same place in the list.</summary>
+    public List<Thing> goods = new();
+    public List<float> prices = new();
+    public int charge;
+    public string goodsText = "";
+    /// <summary>Their caravan's trader, once it has come.</summary>
+    public Pawn? carrier;
+    /// <summary>The ledger's promise to collect, and when the hold runs out (absolute ticks).</summary>
+    public int promise;
+    public long holdUntil;
+
+    public TownGoodsOrder() => held = new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
+
+    public TownGoodsOrder(int id, Settlement town, Map home, int way) : this()
+    {
+        this.id = id;
+        this.town = town;
+        townName = town.LabelCap;
+        this.home = home;
+        this.way = way;
+        state = way == TownGoods.WayCollect ? Holding : Travelling;
+    }
+
+    /// <summary>The goods' worth at the agreed prices, the charge left out.</summary>
+    public float GoodsTotal
+    {
+        get
+        {
+            float total = 0f;
+            for (int i = 0; i < goods.Count; i++) total += goods[i].stackCount * prices[i];
+            return total;
+        }
+    }
+
+    /// <summary>The charge shared over the goods by their worth, as a factor on each price: fixed when ordering, as the window showed it.</summary>
+    public float Factor => factor > 0f ? factor : 1f;
+
+    float factor;
+
+    /// <summary>Fixes the charge's share once the goods and the charge are known, before anything is bought.</summary>
+    public void FixPrices()
+    {
+        float total = GoodsTotal;
+        factor = total > 0f ? 1f + charge / total : 1f;
+    }
+
+    /// <summary>Whether this thing is still the order's, where the order keeps it.</summary>
+    public bool Holds(Thing thing) => thing is { Destroyed: false } && thing.holdingOwner is { } owner
+        && (owner == held || (state == Arrived && carrier != null && owner == carrier.inventory?.innerContainer));
+
+    /// <summary>Whether this trader sells the order's goods: the caravan's trader that brought them, or the town holding them.</summary>
+    public bool SoldBy(ITrader trader) => state switch
+    {
+        Arrived => trader == carrier,
+        Holding => trader == town,
+        _ => false,
+    };
+
+    /// <summary>Drops what is no longer the order's: bought, eaten, destroyed.</summary>
+    public void Prune()
+    {
+        for (int i = goods.Count - 1; i >= 0; i--)
+        {
+            if (Holds(goods[i])) continue;
+            goods.RemoveAt(i);
+            prices.RemoveAt(i);
+        }
+    }
+
+    public IThingHolder? ParentHolder => null;
+
+    public void GetChildHolders(List<IThingHolder> outChildren) => ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
+
+    public ThingOwner GetDirectlyHeldThings() => held;
+
+    public void ExposeData()
+    {
+        if (Scribe.mode == LoadSaveMode.Saving) Prune();
+        Scribe_Values.Look(ref id, "PhobosId");
+        Scribe_References.Look(ref town, "PhobosTown");
+        Scribe_Values.Look(ref townName, "PhobosTownName", "");
+        Scribe_References.Look(ref home, "PhobosHome");
+        Scribe_Values.Look(ref way, "PhobosWay");
+        Scribe_Values.Look(ref state, "PhobosState");
+        Scribe_Deep.Look(ref held, "PhobosHeld", this);
+        Scribe_Collections.Look(ref goods, "PhobosGoods", LookMode.Reference);
+        Scribe_Collections.Look(ref prices, "PhobosPrices", LookMode.Value);
+        Scribe_Values.Look(ref charge, "PhobosCharge");
+        Scribe_Values.Look(ref factor, "PhobosFactor");
+        Scribe_Values.Look(ref goodsText, "PhobosGoodsText", "");
+        Scribe_References.Look(ref carrier, "PhobosCarrier");
+        Scribe_Values.Look(ref promise, "PhobosPromise");
+        Scribe_Values.Look(ref holdUntil, "PhobosHoldUntil");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            held ??= new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
+            goods ??= new List<Thing>();
+            prices ??= new List<float>();
+            // A thing gone since (a reference that did not come back) is dropped with its price.
+            if (prices.Count != goods.Count) prices = Enumerable.Repeat(prices.FirstOrDefault(), goods.Count).ToList();
+            for (int i = goods.Count - 1; i >= 0; i--)
+            {
+                if (goods[i] != null) continue;
+                goods.RemoveAt(i);
+                prices.RemoveAt(i);
+            }
+        }
+    }
+}
+
+/// <summary>
+/// The orders of goods from towns (Radio 0.341.0, MD17). Saved under PhobosRadio_TownGoods. Keeps, never saved, which order each held thing is
+/// of, for the trade window's patches. Cost: once a game hour while any order is open; nothing otherwise.
+/// </summary>
+public class GameComponent_PhobosTownGoods : GameComponent
+{
+    List<TownGoodsOrder> orders = new();
+    int nextId = 1;
+    /// <summary>Each thing an open order has, to its order: rebuilt when an order changes. Never saved.</summary>
+    readonly Dictionary<Thing, TownGoodsOrder> index = new();
+    bool stale = true;
+
+    public GameComponent_PhobosTownGoods(Game game) { }
+
+    public static GameComponent_PhobosTownGoods? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosTownGoods>();
+
+    public IReadOnlyList<TownGoodsOrder> Orders => orders;
+
+    public bool Holding => orders.Count > 0;
+
+    public int NextId() => nextId++;
+
+    public TownGoodsOrder? Find(int id) => orders.Find(order => order.id == id);
+
+    public void Add(TownGoodsOrder order)
+    {
+        orders.Add(order);
+        stale = true;
+    }
+
+    public void Remove(TownGoodsOrder order)
+    {
+        orders.Remove(order);
+        stale = true;
+    }
+
+    /// <summary>An order's goods have moved or changed hands.</summary>
+    public void Changed() => stale = true;
+
+    public TownGoodsOrder? OrderOf(Thing thing)
+    {
+        if (stale)
+        {
+            index.Clear();
+            foreach (TownGoodsOrder order in orders)
+                foreach (Thing each in order.goods)
+                    index[each] = order;
+            stale = false;
+        }
+        return index.TryGetValue(thing, out TownGoodsOrder? found) && found.Holds(thing) ? found : null;
+    }
+
+    public override void GameComponentTick()
+    {
+        if (orders.Count == 0 || Verse.Find.TickManager.TicksGame % GenDate.TicksPerHour != 0) return;
+        foreach (TownGoodsOrder order in orders.ToList()) TownGoods.Look(order);
+        stale = true;
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Collections.Look(ref orders, "PhobosRadio_TownGoods", LookMode.Deep);
+        Scribe_Values.Look(ref nextId, "PhobosRadio_TownGoodsNextId", 1);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            orders ??= new List<TownGoodsOrder>();
+            orders.RemoveAll(static order => order == null || order.home == null);
+            stale = true;
+        }
+    }
+}
+
+[DefOf]
+public static class TownGoodsDefOf
+{
+    public static PhobosMailPromiseDef PhobosRadio_PromiseCollect = null!;
+
+    static TownGoodsDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(TownGoodsDefOf));
+}
+
+/// <summary>An order's goods, held for the colony, are on sale from whoever holds them (MD17): added after the game lists the trader's own goods.</summary>
+[HarmonyPatch(typeof(TradeDeal), "AddAllTradeables")]
+internal static class Patch_TradeDeal_AddAllTradeables_TownGoods
+{
+    static void Postfix(TradeDeal __instance) => TownGoods.AddToDeal(__instance);
+}
+
+/// <summary>An order's goods never share a trade-window row with anything else, so each keeps its agreed price (MD17). Only ever says no.</summary>
+[HarmonyPatch(typeof(TransferableUtility), nameof(TransferableUtility.TransferAsOne))]
+internal static class Patch_TransferableUtility_TransferAsOne_TownGoods
+{
+    static void Postfix(Thing a, Thing b, ref bool __result)
+    {
+        if (__result && TownGoods.Holding && !TownGoods.SameRow(a, b)) __result = false;
+    }
+}

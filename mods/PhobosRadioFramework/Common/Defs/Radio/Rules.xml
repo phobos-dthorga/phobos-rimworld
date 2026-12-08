@@ -296,6 +296,12 @@
     <townOrderCollectFactor>1.4</townOrderCollectFactor>
     <townOrderBrokenGoodwill>8</townOrderBrokenGoodwill>
     <townOrderMadeShare>0.75</townOrderMadeShare>
+    <!-- MD17 ordering goods from towns (Radio 0.341.0) [authored, from the owner's cards of 8 Dec 2026]: the charge by distance, the hold by trust. -->
+    <townGoodsCaravanPerTile>2</townGoodsCaravanPerTile>
+    <townGoodsChargeLeast>20</townGoodsChargeLeast>
+    <townGoodsHoldDays>15</townGoodsHoldDays>
+    <townGoodsHoldTrustedDays>30</townGoodsHoldTrustedDays>
+    <townGoodsMissedGoodwill>2</townGoodsMissedGoodwill>
     <!-- NR2 and NR5 (docs/development/npc-radios.md): authored, the agent's figures for the owner to revise. -->
     <jammedRaidHoldHours>3</jammedRaidHoldHours>
     <vehiclesBehindHours>1</vehiclesBehindHours>

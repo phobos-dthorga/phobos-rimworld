@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Dispatches;
+using Phobos.Framework.Kit;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Phobos.Radio.UI;
@@ -64,6 +66,7 @@ public static class RadioCallDialog
         if (map != null)
         {
             root.options.Add(TraderOption(negotiator, map, faction, link));
+            if (RadioMod.Settings.townGoods) root.options.Add(GoodsOption(negotiator, map, link));
             root.options.Add(AidOption(negotiator, map, faction, link));
         }
         // Radio 0.204.0: what they would send, by digital too, as a list suits a text line well; with no colony, help for something stuck all the same.
@@ -150,6 +153,20 @@ public static class RadioCallDialog
         }
         kinds.options.Add(new DiaOption("GoBack".Translate()) { linkLateBind = () => Root(negotiator, faction, link) });
         option.link = kinds;
+        return option;
+    }
+
+    /// <summary>Ordering goods from the settlement on the line (Radio 0.341.0, MD17): its window opens as the call ends.</summary>
+    static DiaOption GoodsOption(Pawn negotiator, Map map, FactionDoctorLink link)
+    {
+        Settlement town = link.Settlement;
+        var option = new DiaOption("PhobosRadioGoods_CallOption".Translate(town.LabelCap.Named("TOWN")).Resolve());
+        if (TownGoods.Refusal(town) is { } refused) option.Disable(refused);
+        else
+        {
+            option.action = () => KitWindow.Open(new Dialog_PhobosTownGoods(town, map, negotiator));
+            option.resolveTree = true;
+        }
         return option;
     }
 

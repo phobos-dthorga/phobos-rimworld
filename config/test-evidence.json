@@ -456,6 +456,20 @@
       "accepted": [{"key": "radio.town-order", "variant": "bring"}],
       "kept": [{"key": "radio.town-order", "variant": "kept"}]
     }},
+    "2130": {"parts": {
+      "ordered": [{"key": "radio.town-goods", "variant": "placed caravan"}],
+      "they came": [{"key": "radio.town-goods", "variant": "arrived"}],
+      "all bought": [{"key": "radio.town-goods", "variant": "all bought"}]
+    }},
+    "2131": {"parts": {
+      "ordered": [{"key": "radio.town-goods", "variant": "placed collect"}],
+      "collected": [{"key": "radio.town-goods", "variant": "collected"}]
+    }},
+    "2132": {"parts": {
+      "missed": [{"key": "radio.town-goods", "variant": "missed"}],
+      "caravan gone": [{"key": "radio.town-goods", "variant": "back on sale"}]
+    }},
+    "2133": [{"key": "radio.town-goods", "variant": "lost"}],
     "2129": {"parts": {
       "accepted": [{"key": "radio.town-order", "variant": "collect"}],
       "they came": [{"key": "radio.town-order", "variant": "collect came"}]

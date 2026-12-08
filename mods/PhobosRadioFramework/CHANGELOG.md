@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.341.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Order goods from towns** (MD17, the first part you designed on 8 Dec 2026). On a radio call to a friendly town, or from its page on the
+  world map, pick goods from what it has for sale; they are set aside for you at once. Their caravan brings them (it calls ahead, and
+  raiders can stop it on the road: the town writes, and nothing was paid), or the town holds them for 15 days, 30 if it trusts you, for a
+  caravan of yours to collect. You pay in the trade window at the price agreed, with the delivery charge (2 silver a tile, at least 20;
+  none when you collect) added to it. Not collected in time, the goods go back on sale, -2 goodwill. New setting, on: Order goods from towns.
+
+### Compatibility and limits
+
+- Delivery by their truck, the other ways you chose and paying ahead come in later parts. Goods ordered from a town's shop leave it, so
+  other mods that read a town's stock see them gone until they are bought or go back on sale.
+
 ## [0.340.0] - 2026-12-08 - Draft
 
 ### Added

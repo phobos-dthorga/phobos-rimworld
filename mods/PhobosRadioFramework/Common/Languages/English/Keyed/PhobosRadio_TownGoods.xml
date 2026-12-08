@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- MD17 ordering goods from towns (Radio 0.341.0). -->
+  <PhobosRadio_SettingTownGoods>Order goods from towns</PhobosRadio_SettingTownGoods>
+  <PhobosRadio_SettingTownGoodsDesc>On a radio call to a friendly town, or from its page on the world map, order goods from what it has for sale. Their caravan brings them, or the town holds them for a caravan of yours to collect. Nothing is paid when ordering: you buy the goods in the trade window at the price agreed, with any delivery charge added. Goods held for you and not collected in time go back on sale, and the town thinks a little less of you.</PhobosRadio_SettingTownGoodsDesc>
+
+  <!-- Ways in -->
+  <PhobosRadioGoods_CallOption>Order goods from {TOWN}</PhobosRadioGoods_CallOption>
+  <PhobosRadioGoods_Tab>Order goods by radio</PhobosRadioGoods_Tab>
+  <PhobosRadioGoods_TabTip>Pick goods from what {TOWN} has for sale. {CALLER} places the order from a radio station.</PhobosRadioGoods_TabTip>
+  <PhobosRadioGoods_Hostile>{TOWN} will not trade with you.</PhobosRadioGoods_Hostile>
+  <PhobosRadioGoods_NotTrading>{TOWN} is not trading now.</PhobosRadioGoods_NotTrading>
+  <PhobosRadioGoods_OutOfReach>None of your radio stations can reach {TOWN}.</PhobosRadioGoods_OutOfReach>
+  <PhobosRadioGoods_NobodyAtDesk>Nobody is at a radio station to place the order.</PhobosRadioGoods_NobodyAtDesk>
+
+  <!-- The order window -->
+  <PhobosRadioGoods_Title>Order goods from {TOWN}</PhobosRadioGoods_Title>
+  <PhobosRadioGoods_Intro>{CALLER} has {TOWN} on the radio. Choose what to order from what they have for sale now. The goods are set aside for you as soon as you order.</PhobosRadioGoods_Intro>
+  <PhobosRadioGoods_Goods>Goods available</PhobosRadioGoods_Goods>
+  <PhobosRadioGoods_NoStock>{TOWN} has nothing for sale now.</PhobosRadioGoods_NoStock>
+  <PhobosRadioGoods_Each>{PRICE} each</PhobosRadioGoods_Each>
+  <PhobosRadioGoods_WayCaravan>Their caravan</PhobosRadioGoods_WayCaravan>
+  <PhobosRadioGoods_WayCaravanTip>A caravan from {TOWN} brings the goods. It sets out at once, takes about {TIME} and calls ahead before it comes. Raiders can stop it on the road.</PhobosRadioGoods_WayCaravanTip>
+  <PhobosRadioGoods_WayCollect>You collect</PhobosRadioGoods_WayCollect>
+  <PhobosRadioGoods_WayCollectTip>{TOWN} holds the goods for {DAYS} days. Send a caravan there and buy them in its trade window.</PhobosRadioGoods_WayCollectTip>
+  <PhobosRadioGoods_NoCaravans>{TOWN} cannot send a caravan.</PhobosRadioGoods_NoCaravans>
+  <PhobosRadioGoods_GoodsTotal>Goods total: {SILVER} silver</PhobosRadioGoods_GoodsTotal>
+  <PhobosRadioGoods_Charge>Delivery charge: {CHARGE} silver</PhobosRadioGoods_Charge>
+  <PhobosRadioGoods_ChargeHow>({PERTILE} silver a tile for {TILES} tiles, at least {LEAST})</PhobosRadioGoods_ChargeHow>
+  <PhobosRadioGoods_ChargeNone>(none when you collect)</PhobosRadioGoods_ChargeNone>
+  <PhobosRadioGoods_Total>Total at purchase: {SILVER} silver</PhobosRadioGoods_Total>
+  <PhobosRadioGoods_PayLater>Nothing is paid now. Pay in the trade window when you buy the goods: the delivery charge is added to their prices there.</PhobosRadioGoods_PayLater>
+  <PhobosRadioGoods_WhenCaravan>Their caravan should arrive in about {TIME}.</PhobosRadioGoods_WhenCaravan>
+  <PhobosRadioGoods_WhenCollect>{TOWN} holds them for {DAYS} days. Not collected by then, they go back on sale ({GOODWILL} goodwill).</PhobosRadioGoods_WhenCollect>
+  <PhobosRadioGoods_NothingChosen>Choose how many of something to order first.</PhobosRadioGoods_NothingChosen>
+  <PhobosRadioGoods_Place>Place order</PhobosRadioGoods_Place>
+  <PhobosRadioGoods_NothingMoved>Those goods have been sold since. Nothing was ordered.</PhobosRadioGoods_NothingMoved>
+
+  <!-- Messages, the log and the ledger -->
+  <PhobosRadioGoods_PlacedCaravan>{TOWN} has set aside {GOODS} for you. A caravan from {TOWN} is on its way with them and should arrive in about {TIME}.</PhobosRadioGoods_PlacedCaravan>
+  <PhobosRadioGoods_PlacedCollect>{TOWN} is holding {GOODS} for you to buy. Days left to collect: {DAYS}.</PhobosRadioGoods_PlacedCollect>
+  <PhobosRadioGoods_PromiseWhat>to collect {GOODS} from {TOWN}</PhobosRadioGoods_PromiseWhat>
+  <PhobosRadioGoods_LogPlaced>{CALLER} placed an order. {ORDER}</PhobosRadioGoods_LogPlaced>
+  <PhobosRadioGoods_Arrived>The caravan from {TOWN} has arrived with {GOODS}. You can buy your order when you trade with them.</PhobosRadioGoods_Arrived>
+  <PhobosRadioGoods_NoTrader>The caravan from {TOWN} came without its trader, so your order went back on sale at {TOWN}.</PhobosRadioGoods_NoTrader>
+  <PhobosRadioGoods_AllBought>You have bought all of your order from {TOWN}: {GOODS}.</PhobosRadioGoods_AllBought>
+  <PhobosRadioGoods_NeverCame>The caravan from {TOWN} could not come, so your order of {GOODS} went back on sale there.</PhobosRadioGoods_NeverCame>
+  <PhobosRadioGoods_LeftUnbought>The caravan from {TOWN} has gone. What you did not buy, {GOODS}, is back on sale at {TOWN}.</PhobosRadioGoods_LeftUnbought>
+  <PhobosRadioGoods_TownGone>{TOWN} no longer holds your order.</PhobosRadioGoods_TownGone>
+  <PhobosRadioGoods_Missed>You did not collect {GOODS} from {TOWN} in time. The goods are back on sale ({GOODWILL} goodwill).</PhobosRadioGoods_Missed>
+  <PhobosRadioGoods_LostLabel>Order lost: {TOWN}</PhobosRadioGoods_LostLabel>
+  <PhobosRadioGoods_LostText>A letter from {TOWN}:\n\nWe have bad news about {GOODS}. The order was lost on the road from {TOWN}.\n\nWe had set those goods aside for you. We are sorry they did not reach you.\n\n(Nothing was paid for them.)</PhobosRadioGoods_LostText>
+  <PhobosRadioGoods_LostTextBy>A letter from {TOWN}:\n\nWe have bad news about {GOODS}. The caravan bringing your order was attacked on the road by {AMBUSHERS}, who had heard it asked for on the radio, and the order was lost.\n\nWe had set those goods aside for you. We are sorry they did not reach you.\n\n(Nothing was paid for them.)</PhobosRadioGoods_LostTextBy>
+  <PhobosRadioGoods_LogLost>Your order of {GOODS} from {TOWN} was lost on the road.</PhobosRadioGoods_LogLost>
+
+</LanguageData>
