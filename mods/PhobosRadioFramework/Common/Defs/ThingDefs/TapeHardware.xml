@@ -51,6 +51,7 @@
             <li>Phobos_Tape</li>
             <li>Phobos_TapeWallet</li>
             <li>PhobosRadio_RecordedLesson</li>
+            <li>PhobosRadio_CodeBook</li>
           </thingDefs>
         </filter>
       </fixedStorageSettings>
@@ -63,6 +64,7 @@
             <li>Phobos_Tape</li>
             <li>Phobos_TapeWallet</li>
             <li>PhobosRadio_RecordedLesson</li>
+            <li>PhobosRadio_CodeBook</li>
           </thingDefs>
         </filter>
       </defaultStorageSettings>

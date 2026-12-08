@@ -38,7 +38,7 @@ public abstract class JobDriver_PhobosLongDeskWork : JobDriver_PhobosAtDesk
             EndJobWith(JobCondition.Succeeded);
         });
         toil.defaultCompleteMode = ToilCompleteMode.Never;
-        toil.WithProgressBar(TargetIndex.A, () => DeskWork.Done(Key) / Ticks);
+        toil.WithProgressBar(TargetIndex.A, () => DeskWork.Done(Key) / Ticks, alwaysShow: true);
         return toil;
     }
 

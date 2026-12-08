@@ -122,6 +122,7 @@ public static class CodeBooks
         var pair = new CodePair { id = nextId++, home = home.Parent, homeName = home.Parent.LabelCap, far = road ? null : far, farName = far?.LabelCap ?? "", road = road, inUse = road, since = Find.TickManager.TicksAbs };
         pair.book = (CodeBook)ThingMaker.MakeThing(MailEyesDefOf.PhobosRadio_CodeBook);
         (pair.book.pair, pair.book.homeName, pair.book.farName, pair.book.road) = (pair.id, pair.homeName, pair.farName, road);
+        pair.book.Name();
         pairs.Add(pair);
         return pair.book;
     }

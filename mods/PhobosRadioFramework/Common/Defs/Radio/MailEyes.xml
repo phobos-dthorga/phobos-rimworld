@@ -6,22 +6,15 @@
     Def (codeBookHours); the chances are in src/PhobosRadio/Physics/MailEyesRule.cs.
   -->
 
-  <ThingDef>
+  <!-- A book nobody reads, as a tape is, so it stands on a tape shelf or a bookcase. -->
+  <ThingDef ParentName="BookBase">
     <defName>PhobosRadio_CodeBook</defName>
     <label>code book</label>
     <description>Page after page of numbers, written twice by hand: this is one copy, and its twin stays at the station. Whoever has this one can read what you write to them, and nobody else can.
 
 Take it to the place it is for with a caravan, or send it to a town in a gift. One written for the road works for as long as a caravan carries it. If it is lost on its way, write another: a code somebody else may have is worth nothing.</description>
     <thingClass>Phobos.Radio.CodeBook</thingClass>
-    <category>Item</category>
-    <selectable>true</selectable>
-    <rotatable>false</rotatable>
-    <altitudeLayer>Item</altitudeLayer>
     <tickerType>Never</tickerType>
-    <alwaysHaulable>true</alwaysHaulable>
-    <useHitPoints>true</useHitPoints>
-    <drawGUIOverlay>true</drawGUIOverlay>
-    <stackLimit>1</stackLimit>
     <tradeability>None</tradeability>
     <burnableByRecipe>false</burnableByRecipe>
     <graphicData>
@@ -29,9 +22,9 @@ Take it to the place it is for with a caravan, or send it to a town in a gift. O
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.75</drawSize>
     </graphicData>
-    <thingCategories>
-      <li>ItemsMisc</li>
-    </thingCategories>
+    <possessionCount>0</possessionCount>
+    <uiIconPath>Phobos/Radio/Things/Mail/CodeBook</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
     <statBases>
       <MaxHitPoints>60</MaxHitPoints>
       <DeteriorationRate>2</DeteriorationRate>
@@ -40,8 +33,26 @@ Take it to the place it is for with a caravan, or send it to a town in a gift. O
       <Beauty>0</Beauty>
       <MarketValue>0</MarketValue>
     </statBases>
-    <comps>
+    <comps Inherit="False">
       <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Book">
+        <!-- Nobody reads it, but the list must be there: the game's readable comp fails on a missing one. -->
+        <doers />
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_TextBook</nameMaker>
+        <descriptionMaker>Description_SkillBook</descriptionMaker>
+        <!-- The game's own textbook, open and standing, until code books have pictures of their own. -->
+        <openGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+      </li>
     </comps>
   </ThingDef>
 

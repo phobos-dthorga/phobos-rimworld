@@ -62,4 +62,9 @@ public static class JobWaitToils
     /// <summary>The game's bar over the colonist while this step waits. It shows however far out the camera is: a wait is what a player looks
     /// for from far away, where the game's bars for ordinary work show only up close.</summary>
     public static Toil WithWaitBar(this Toil toil, JobWait wait) => toil.WithProgressBar(TargetIndex.None, () => wait.Share, alwaysShow: true);
+
+    /// <summary>The game's bar over the colonist for a step of set length (<see cref="ToilCompleteMode.Delay"/>), shown however far out the camera
+    /// is (Framework 0.562.0): the game's own <c>WithProgressBarToilDelay</c> shows only up close.</summary>
+    public static Toil WithDelayBar(this Toil toil) =>
+        toil.WithProgressBar(TargetIndex.None, () => 1f - (float)toil.actor.jobs.curDriver.ticksLeftThisToil / System.Math.Max(1, toil.defaultDuration), alwaysShow: true);
 }

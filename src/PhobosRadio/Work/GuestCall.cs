@@ -1,3 +1,4 @@
+using Phobos.Framework.Interface;
 using System.Collections.Generic;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -25,6 +26,7 @@ public class JobDriver_PhobosGuestCall : JobDriver_PhobosAtDesk, IRadioDeskCall
         Toil talk = Seated("PhobosRadio_GuestCall", () => talking = true, delta => talked += delta, hangsUpBusy: true);
         talk.defaultCompleteMode = ToilCompleteMode.Delay;
         talk.defaultDuration = System.Math.Max(60, job.count);
+        talk.WithDelayBar();
         talk.socialMode = RandomSocialMode.Off;
         talk.AddFinishAction(() =>
         {

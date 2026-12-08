@@ -1,3 +1,4 @@
+using Phobos.Framework.Interface;
 using System.Collections.Generic;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -37,6 +38,7 @@ public class JobDriver_PhobosDeskErrand : JobDriver_PhobosAtDesk
         });
         sit.defaultCompleteMode = ToilCompleteMode.Delay;
         sit.defaultDuration = FactionCallOnTheGo.OnTheLineTicks;
+        sit.WithDelayBar();
         yield return sit;
     }
 

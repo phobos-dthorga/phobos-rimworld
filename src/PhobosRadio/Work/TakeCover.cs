@@ -1,3 +1,4 @@
+using Phobos.Framework.Interface;
 using System.Collections.Generic;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -31,6 +32,7 @@ public class JobDriver_PhobosTakeCover : JobDriver
         };
         wait.defaultCompleteMode = ToilCompleteMode.Delay;
         wait.defaultDuration = RadioRulesDef.Current.coverTicks;
+        wait.WithDelayBar();
         wait.handlingFacing = false;
         wait.socialMode = RandomSocialMode.Quiet;
         yield return wait;

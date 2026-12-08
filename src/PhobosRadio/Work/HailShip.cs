@@ -59,6 +59,7 @@ public class JobDriver_PhobosHailShip : JobDriver_PhobosAtDesk, IRadioDeskCall
         });
         talk.defaultCompleteMode = ToilCompleteMode.Delay;
         talk.defaultDuration = FactionCallOnTheGo.OnTheLineTicks;
+        talk.WithDelayBar();
         talk.AddFinishAction(() => calling = false);
         yield return talk;
     }

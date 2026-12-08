@@ -1,3 +1,4 @@
+using Phobos.Framework.Interface;
 using System.Collections.Generic;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
@@ -57,10 +58,11 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
         {
             if (Link() is not { } link) return;
             calling = true;
-            RadioCallDialog.Open(pawn, link.Faction, link);
+            RadioCallDialog.OpenForJob(this, link.Faction, link);
         });
         call.defaultCompleteMode = ToilCompleteMode.Delay;
         call.defaultDuration = OnTheLineTicks;
+        call.WithDelayBar();
         call.AddFinishAction(() => calling = false);
         yield return call;
     }

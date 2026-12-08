@@ -4,6 +4,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.562.0] - 2026-12-09 - Draft
+
+### For modders
+
+- **A bar for a step of set length that shows from any distance**: JobWaitToils.WithDelayBar. The game's own bar for such a step
+  shows only when the camera is close.
+
 ## [0.561.0] - 2026-12-09 - Draft
 
 ### Added

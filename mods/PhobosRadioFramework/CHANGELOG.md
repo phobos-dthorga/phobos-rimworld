@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.358.0] - 2026-12-09 - Draft
+
+### Changed
+
+- **Code books stand on shelves like books.** A code book is now a book nobody reads, as a tape is, so it goes on the tape shelf
+  and on bookcases. Nobody reads it for fun, and it teaches nothing. On a shelf it looks like the game's own textbook for now.
+  Code books in a saved game change by themselves when it loads.
+- **Long work at the radio desk shows its bar from any distance**: writing code books, recording lessons and drawing up a
+  masterwork. The bar was there, but showed only when the camera was close.
+
+### Added
+
+- **More radio work shows how long is left**: calling a faction, talking with a guest, an errand at the desk, talking with a
+  passing ship and taking cover each show a bar over the colonist.
+- Requires D'thorga Framework 0.562.0.
+
 ## [0.357.0] - 2026-12-09 - Draft
 
 ### Added
