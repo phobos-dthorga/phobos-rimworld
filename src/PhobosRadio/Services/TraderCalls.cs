@@ -92,7 +92,7 @@ public static class TraderCalls
         Faction faction = call.faction!;
         LinkOutcome best = Link(map, faction);
         if (!NetworkRule.Heard(best)) return false;
-        string kind = call.kind!.label;
+        string kind = Find.ActiveLanguageWorker.WithIndefiniteArticle(call.kind!.label);
         if (RadioWatch.Hear(map, faction.Name, "PhobosRadioTraderCall_What".Translate(kind.Named("KIND")).Resolve(), "trader-call", matters: true) is not { } listener) return false;
         call.answersHeard = NetworkRule.MadeOut(best);
         call.heardBy = listener.LabelShort;
@@ -148,7 +148,10 @@ public static class TraderCalls
     {
         if (Store?.Find(id) is not { } call || call.sent) return;
         call.way = way;
-        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioTraderCall_LogChosen".Translate(call.faction!.Name.Named("FACTION"), WayLabel(way).Named("WAY")).Resolve());
+        NamedArgument faction = call.faction!.Name.Named("FACTION");
+        RadioLog.Add(RadioLogKind.Diplomacy, (way == WayOwn
+            ? "PhobosRadioTraderCall_LogChosenOwn".Translate(faction)
+            : "PhobosRadioTraderCall_LogChosen".Translate(faction, WayLabel(way).Named("WAY"))).Resolve());
     }
 
     /// <summary>Whether the letter for this call can still be answered.</summary>
@@ -178,11 +181,12 @@ public static class TraderCalls
     {
         call.sent = true;
         NamedArgument who = sender.LabelShort.Named("SENDER"), faction = call.faction!.Name.Named("FACTION"), way = WayLabel(call.way).Named("WAY");
-        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioTraderCall_LogSent".Translate(who, faction, way).Resolve());
+        bool own = call.way == TraderCalls.WayOwn;
+        RadioLog.Add(RadioLogKind.Diplomacy, (own ? "PhobosRadioTraderCall_LogSentOwn".Translate(who, faction) : "PhobosRadioTraderCall_LogSent".Translate(who, faction, way)).Resolve());
         // Heard back over the same two-way link, looked at again now.
         call.answersHeard = NetworkRule.MadeOut(Link(call.map!, call.faction));
         RadioLog.Add(RadioLogKind.Diplomacy, (call.answersHeard
-            ? "PhobosRadioTraderCall_LogAcknowledged".Translate(faction, way)
+            ? own ? "PhobosRadioTraderCall_LogAcknowledgedOwn".Translate(faction) : "PhobosRadioTraderCall_LogAcknowledged".Translate(faction, way)
             : "PhobosRadioTraderCall_LogNoReply".Translate(faction)).Resolve());
         if (Seen.Wants("radio.trader-call-answer", sender, call.answersHeard ? "heard back" : "no reply"))
             Seen.Note("radio.trader-call-answer", sender, call.faction.Name + ", " + WayLabel(call.way), call.answersHeard ? "heard back" : "no reply");
@@ -348,7 +352,9 @@ public class ChoiceLetter_PhobosTraderCall : ChoiceLetter_PhobosOffer
             {
                 int pick = way;
                 string? refused = map == null ? null : TraderCalls.WayRefusal(map, pick);
-                yield return Answer("PhobosRadioTraderCall_Answer".Translate(TraderCalls.WayLabel(pick).Named("WAY")).Resolve(), () => TraderCalls.Choose(callId, pick), refused);
+                string label = pick == TraderCalls.WayOwn ? "PhobosRadioTraderCall_AnswerOwn".Translate().Resolve()
+                    : "PhobosRadioTraderCall_Answer".Translate(TraderCalls.WayLabel(pick).Named("WAY")).Resolve();
+                yield return Answer(label, () => TraderCalls.Choose(callId, pick), refused);
             }
         }
     }

@@ -5,6 +5,13 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.339.1] - 2026-12-08 - Draft
+
+### Fixed
+
+- **Trader calls read properly.** Choosing "their own way" now gives whole sentences in the letter and the radio log, and a trader's
+  kind takes "an" where it should ("an exotic goods trader"). The call's letter and log lines are plainer too.
+
 ## [0.339.0] - 2026-12-08 - Draft
 
 ### Added
