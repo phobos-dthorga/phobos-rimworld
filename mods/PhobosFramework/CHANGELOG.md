@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.553.0] - 2026-12-08 - Draft
+
+### Added
+
+- **A town's truck drives in, parks and goes home** (MD17, for D'thorga Radio Framework 0.343.0's ordered goods). With Vehicle Framework
+  and VehicleRaid Framework, the town's own land vehicle, of those VehicleRaid says it keeps, enters at the map's edge with its crew,
+  parks near where traders wait, and its driver gets out to trade beside it. When it is no longer wanted there, or its stay is over, the
+  driver boards and it drives off the map. Shot up, it stays where it stopped.
+
+### For modders
+
+- **TownTrucks**, in Phobos.Framework.Trade: ask why a town cannot send its truck to a map, send it with a trader kind and a stay, and
+  register by name how to ask whether a run of yours is still wanted. **TownVehicles.Keeps**: the vehicles a town keeps, from the
+  same seeded roll as its sheet's guess.
+
 ## [0.552.0] - 2026-12-08 - Draft
 
 ### For modders

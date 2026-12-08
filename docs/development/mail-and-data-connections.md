@@ -1,6 +1,6 @@
 # Mail and data: work, services and consequences
 
-**Status (8 Dec 2026):** MD3 (production orders) is built (Radio 0.340.0); the other ideas are records only. Eighteen ideas (MD1-MD18: fourteen between our mods, four with other authors'
+**Status (8 Dec 2026):** MD3 (production orders) is built (Radio 0.340.0); MD17 is built in its caravan, collect and truck ways (Radio 0.343.0), its #3 and #4 designed; MD18 is in progress; the other ideas are records only. Eighteen ideas (MD1-MD18: fourteen between our mods, four with other authors'
 mods), each placed beside the mail already built (MA rows) and the NPC radio ideas (NU rows) it meets. The owner chose **MD3, production
 orders, as the first mail slice**, after the NPC radio trader call (8 Dec 2026), then **MD17, ordering goods from towns** (outlined with
 the owner's picks); neither is designed in detail yet. MD18, bank accounts and transfers, is an idea. No setting is added.
@@ -272,7 +272,7 @@ Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
 
 
 **Status:** chosen by the owner, to follow MD3; first slice designed with the owner's cards (below). **Built 8 Dec 2026 (Radio 0.341.0), all but the
-truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-steps-1-2-and-4-built), chosen and designed.
+truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **Their truck is built (Radio 0.343.0, Framework 0.553.0)**: [as built](#their-truck-as-built-radio-03430-with-framework-05530-8-dec-2026). **#3, rescue on the road, and #4, a market that remembers, are designed from the owner's cards, not built**. **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-steps-1-2-and-4-built), chosen and designed.
 
 **The owner's idea** (8 Dec 2026): "a way, similar to 1b, where you can request goods of pretty much any available type within your game in
 Rimworld from others, provided that they are selling said goods. I'm just unsure of how to handle delivery; pods are the easiest, but I
@@ -347,6 +347,73 @@ trade window's patches) and `src/PhobosRadio/UI/Dialog_PhobosTownGoods.cs` (the 
   an order holds goods. Saved: one record per order, in `GameComponent_PhobosTownGoods`.
 - **Reach and relays:** ordering by radio uses the same reach as any call to a faction, relays included
   ([radio advice and relays](radio-advice-and-relays.md#relays)): a town beyond reach is greyed out; the right relay is the answer.
+
+### Their truck, as built (Radio 0.343.0 with Framework 0.553.0, 8 Dec 2026)
+
+Row 2140 of the [test list](in-game-test-pass.md). The owner's card of 8 Dec 2026: **"Real truck drives in"**, not a driver walking in alone.
+Code: `src/PhobosFramework/Trade/TownTrucks.cs` (the core's hook), `src/PhobosFramework.Vehicles/Dispatches/TownTruckRuns.cs` (the driving), and
+`TownGoods.TruckArrives` in Radio.
+
+| Piece | As built |
+| --- | --- |
+| **Who offers it** | A town with a land vehicle among those VehicleRaid Framework says it keeps (`TownVehicles.Keeps`, the same seeded roll as its sheet's guess, VR11). Without Vehicle Framework and VehicleRaid, or a town that keeps none, the button is **greyed with its reason**, never hidden |
+| **Charge and time** | 4 silver a tile, at least 20 [A]; half a caravan's time [A] (`townGoodsTruckPerTile`, `townGoodsTruckTimeShare`) |
+| **On the road** | The same trader order as their caravan (`RadioTraderOrder.truckFrom`): it calls ahead, and can be ambushed. Lost: the town's letter, as a caravan's. Hurt: its driver is cut, and the usual letter says so |
+| **Arriving** | It enters at a map edge it can stand on whole, with its faction's crew, and drives to a free spot within 18 cells [A] of where traders wait (`RCellFinder.TryFindRandomSpotJustOutsideColony`). Nowhere to park: it stops where it came in. **Its driver gets out and stands by it, as a trader** selling the order's goods at the agreed price (the town's own trader kind) |
+| **Leaving** | Once everything is bought, or after 12 hours [A] (`townGoodsTruckStayHours`), the driver walks back, boards, and it drives off the nearest edge. Unbought goods go back on sale at the town, as a caravan's do |
+| **Shot up** | A driver downed, killed or taken: the truck stays where it stood, the town's, a story for the player; the order ends as a caravan's whose trader died |
+| **A town that no longer keeps one** | When the truck is due and the town keeps none any more, its caravan comes instead (agent's choice) |
+
+- **Risk: low**, as their caravan: the colony pays only for what it buys. No new setting: it is part of **Order goods from towns**.
+- **Cost:** nothing per tick. Each truck on a map is looked at every 250 ticks (`GameComponent_PhobosTownTrucks`); finding where to park is one
+  radial search when it arrives. Saved: one record per truck on a map, gone when it leaves.
+- **What outside notices:** raiders on the road (the ambush), the colony's people (a vehicle and a trader at the edge of the base), and the
+  town, whose goods go back on sale if unbought.
+- **What a next game would need:** the core's hook (`TownTrucks`) is game-free in shape: a service that drives in, a sender asked by name
+  whether it is still wanted. A next game supplies its own driving.
+
+### #3: rescue on the road (designed 8 Dec 2026, from the owner's card; not built)
+
+**The owner's card (8 Dec 2026):** "Window, then site": the town radios that its caravan or truck is under attack, with a stated window; reach it
+in time and the goods and people are saved; late, a site with what is left. RimMarket is inspiration only ([study](vte-banking-study.md#convoys-for-md17)).
+
+| Piece | Built on | Notes |
+| --- | --- | --- |
+| **The call** | The ambush already rolled when ordering (`RadioDiplomacy.Ambush`): today "lost" (2) ends the order at once | With this setting on, a "lost" roll becomes **an attack in progress** instead, partway along the road (a world tile on the line between town and home [A]). The town radios it to every home whose stations reach it, with **a window of 6 hours [A]**. Heard by nobody: the order is lost, as today |
+| **Going to help** | FD21 crash sites (`CrashSite`), FD20's danger on the way | A site on that tile: the courier's people (the order's faction) holding out against the ambushers' faction, the order's **own goods** (the order's things, never a remade list) in the courier's pack or truck. A caravan of the colony's that enters it in the window fights beside them |
+| **In time** | The site's map | The ambushers beaten or gone, and a courier left standing: the courier goes on to the colony as ordered, with what survived; the town's goodwill **+5 [A]**, a thanks letter |
+| **Late** | The same site | After the window the couriers are gone (dead, or fled home); the site stays **3 days [A]** with what the ambushers left (half the goods [A]) and some of them guarding it. What the colony carries away is its own; nothing is paid, and the order ends |
+| **Not gone** | Nothing new | The window passes: the order is lost, as today, and the town's letter says help never came |
+
+- **Four questions:** lets the player save an order and a town's people, at a risk; stops nothing; turns a loss into a choice to go or not;
+  noticed by the town (goodwill, its letter), the ambushers' faction (their losses), the storyteller (the fight is the player's choice, never
+  an extra raid on the home), and the courier's survivors.
+- **Risk: high** (agent's grade, for the owner): it sends colonists into a fight, and they can die. **Its own setting, "Save ambushed couriers",
+  off.** The owner confirms the grade.
+- **Storyteller:** the ambush is already rolled by the order, not added; the fight happens only where the player sends people. Nothing chosen
+  by the storyteller is changed.
+- **Cost:** nothing per tick. One order at a time can be under attack per home [A]; the window is checked by the order's hourly look; the
+  site is the game's own map, made only when a caravan enters it. Saved: the order's state (under attack, until when, the site).
+- **What a next game would need:** nothing generic; it is RimWorld's site and map machinery.
+
+### #4: a market that remembers what you buy (designed 8 Dec 2026, from the owner's card; not built)
+
+**The owner's card (8 Dec 2026):** all three: an emptied town says so, its neighbours' prices rise, and a town the colony keeps trading with
+becomes a regular. Read [trade price mods](trade-price-mods.md) first: many mods patch prices; ours is the 1b late postfix.
+
+| Piece | Built on | Notes |
+| --- | --- | --- |
+| **An emptied town says so** | `RadioTradeNet.ShortOf`, MD17's orders | Goods ordered from a town (by kind of thing) are counted for **15 days [A]**. A town whose orders took most of a good's stock [A: 3/4] says on the trade net it is short of it, until its shop is renewed |
+| **Neighbours' prices rise** | The 1b price postfix | Towns within **10 tiles [A]** of a town short of a good sell it **+10% [A]** dearer while it is short; never stacked past +20% [A] |
+| **A regular buyer** | MA14 trust, the trader call | A town the colony has ordered from (or sold to by order, MD3) **3 times in 30 days [A]** counts it a regular for 60 days: **5% [A]** off its prices to the colony, and it calls with an offer of what it has newly stocked once a quadrum [A] |
+
+- **Four questions:** lets the player plan around shortages and earn a discount by loyalty; stops nothing (prices only move by a little); changes
+  trade into choosing where to buy, and when; noticed by the towns (their trade-net talk), their neighbours (prices), and the colony's standing
+  with a regular town.
+- **Risk: low** (prices only, by a little, each stated): its own setting, "Markets remember", **on**.
+- **Cost:** **once a game day**, one pass over the open counts (a handful of towns at most), on the trade net; nothing per tick. The price
+  postfix asks one dictionary, and returns at once while no town is short. Saved: per town, the goods counted and until when; the regulars.
+- **What a next game would need:** the counting and the price share are game-free rules (Framework `Rules/`); a next game supplies its shops.
 
 ### What it does (agent's outline, for the owner to revise)
 

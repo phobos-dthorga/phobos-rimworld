@@ -158,9 +158,10 @@ by radio** on the town's page on the world map. **The town must be in reach of a
 | Way | What happens |
 | --- | --- |
 | **Their caravan** | It sets out at once and calls ahead before it comes. **Charge: 2 silver a tile, at least 20.** Trade with them to buy your order. Raiders can stop it on the road: the town writes to tell you, and you lose nothing you paid. Greyed, with the reason, for a town that sends no caravans or in weather they will not travel in |
+| **Their truck** | **Faster and dearer: 4 silver a tile, at least 20, about half the caravan's time.** It calls ahead, drives in, parks near your colony, and **its driver sells you your order beside it**; once you have bought it all, or after 12 hours, it drives home. Raiders can stop it on the road, as a caravan. Greyed, with the reason, for a town that keeps no vehicle (towns keep vehicles only with Vehicle Framework and VehicleRaid Framework) |
 | **You collect** | **No charge.** The town holds the goods **15 days, 30 if it trusts you by letter**. Send a caravan there and buy them in its trade window. **Not collected in time: back on sale, -2 goodwill** |
 
-- **A caravan that leaves before you buy everything** takes the rest home: it goes back on sale there.
+- **A caravan or truck that leaves before you buy everything** takes the rest home: it goes back on sale there.
 
 Setting: **Order goods from towns**, on.
 

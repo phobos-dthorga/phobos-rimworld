@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {"id": "vehicleraid-hard-dependency",
+     "question": "Make VehicleRaid Framework a hard dependency, and of which mod?",
+     "context": "You asked on 8 Dec 2026, with MD17's truck. VehicleRaid is read softly in 15 files today (town vehicles, raid vehicles, radar, raid nets, the town sheet); without it each lookup is empty and nothing breaks. A town's truck needs it to know which vehicle a town keeps, so without it the truck is greyed with its reason.",
+     "options": [
+       {"id": "keep-soft", "label": "Keep it optional", "detail": "Nothing changes; the truck and town vehicles show only with it installed"},
+       {"id": "framework-vehicles", "label": "Hard for D'thorga Framework's vehicle part only", "detail": "Its VehicleFramework folder would refuse to load without it; Radio stays free of it"},
+       {"id": "radio-and-framework", "label": "Hard for Radio and Framework", "detail": "Every player of either must install it"}],
+     "lean": "keep-soft",
+     "why": "Each use already stands down cleanly without it, and a hard dependency costs every player who doesn't want vehicle raids. The vehicle part could make it hard later at no cost to saves. A hard dependency also ties our updates to its author's: VR11 already reads five of its members by name.",
+     "from": "docs/development/mail-and-data-connections.md", "asked": "2026-12-08"}
+  ]
 }

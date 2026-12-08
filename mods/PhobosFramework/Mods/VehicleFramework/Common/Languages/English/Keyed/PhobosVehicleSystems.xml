@@ -1207,4 +1207,7 @@
   <PhobosCarriedRadar_What>its radar</PhobosCarriedRadar_What>
   <PhobosCarriedRadar_Standby>{VEHICLE}'s radar is on standby: switch it on to see. While it transmits it draws power, wears its part, and can be heard.</PhobosCarriedRadar_Standby>
   <PhobosCarriedRadar_MastDown>{VEHICLE}'s radar mast is folded while it moves: it goes up, and the radar sees, once {VEHICLE} halts.</PhobosCarriedRadar_MastDown>
+  <!-- Framework 0.553.0, MD17 #2: a town's truck. -->
+  <PhobosTownTruck_NoTruck>{TOWN} keeps no road vehicle it could send.</PhobosTownTruck_NoTruck>
+  <PhobosTownTruck_Parked>{TOWN}'s truck has parked. {DRIVER} waits beside it to trade.</PhobosTownTruck_Parked>
 </LanguageData>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using Phobos.Framework.Mail;
+using Phobos.Framework.Trade;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -27,8 +28,10 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class TownGoods
 {
-    /// <summary>How the goods come: their caravan, or the colony collects.</summary>
-    public const int WayCaravan = 0, WayCollect = 1;
+    /// <summary>How the goods come: their caravan, the colony collects, or their truck (Radio 0.343.0, MD17 #2). Saved: a new way goes last.</summary>
+    public const int WayCaravan = 0, WayCollect = 1, WayTruck = 2;
+    /// <summary>The name a truck run of ours goes by in D'thorga Framework's <see cref="TownTrucks"/>.</summary>
+    internal const string TruckOwner = "radio.town-goods";
     /// <summary>The stage at which a town holds goods twice as long (MA14, "trusted").</summary>
     public const int HoldsLongerFrom = TownPost.HoldsFrom;
 
@@ -50,6 +53,7 @@ public static class TownGoods
     /// <summary>Why the goods cannot come this way, or null: each town offers only what it has (the owner's card).</summary>
     public static string? WayRefusal(Settlement town, Map home, int way)
     {
+        if (way == WayTruck) return TownTrucks.Refusal(town, home);
         if (way != WayCaravan) return null;
         if (town.Faction is not { } faction || faction.def.caravanTraderKinds.NullOrEmpty())
             return "PhobosRadioGoods_NoCaravans".Translate(town.LabelCap.Named("TOWN")).Resolve();
@@ -74,18 +78,22 @@ public static class TownGoods
     /// <summary>The delivery charge (the owner's card: by way and distance, shown before ordering): so much a tile, at least the rules' least; collecting is free.</summary>
     public static int Charge(Settlement town, Map home, int way)
     {
-        if (way != WayCaravan) return 0;
+        if (way == WayCollect) return 0;
         float tiles = Tiles(town, home);
         if (float.IsInfinity(tiles)) tiles = 0f;
-        return Mathf.Max(Rules.townGoodsChargeLeast, Mathf.CeilToInt(tiles * Rules.townGoodsCaravanPerTile));
+        return Mathf.Max(Rules.townGoodsChargeLeast, Mathf.CeilToInt(tiles * PerTile(way)));
     }
 
+    /// <summary>The charge a tile for this way: their truck's is dearer (MD17 #2).</summary>
+    public static float PerTile(int way) => way == WayTruck ? Rules.townGoodsTruckPerTile : Rules.townGoodsCaravanPerTile;
+
     /// <summary>How long their caravan takes, at a walking caravan's pace as a trader asked for by radio, never less than an hour. An approximation: the path is not walked.</summary>
-    public static int TravelTicks(Settlement town, Map home)
+    public static int TravelTicks(Settlement town, Map home, int way = WayCaravan)
     {
         float tiles = Tiles(town, home);
-        if (float.IsInfinity(tiles)) return RadioDiplomacy.ConsoleTraderArrivalTicks;
-        return Mathf.Max(GenDate.TicksPerHour, Mathf.RoundToInt(tiles * CaravanTicksPerMoveUtility.DefaultTicksPerMove * Rules.radioTraderTravelFactor));
+        float share = way == WayTruck ? Rules.townGoodsTruckTimeShare : 1f;
+        if (float.IsInfinity(tiles)) return Mathf.RoundToInt(RadioDiplomacy.ConsoleTraderArrivalTicks * share);
+        return Mathf.Max(GenDate.TicksPerHour, Mathf.RoundToInt(tiles * CaravanTicksPerMoveUtility.DefaultTicksPerMove * Rules.radioTraderTravelFactor * share));
     }
 
     /// <summary>Days a town holds goods for collection: longer for a town that trusts the colony by letter (MA14).</summary>
@@ -141,13 +149,16 @@ public static class TownGoods
         store.Add(order);
         Faction faction = town.Faction;
         string text;
-        if (way == WayCaravan)
+        if (way is WayCaravan or WayTruck)
         {
-            int arrive = Find.TickManager.TicksGame + TravelTicks(town, home);
+            int arrive = Find.TickManager.TicksGame + TravelTicks(town, home, way);
             (int ambush, Faction? by) = RadioDiplomacy.Ambush(home);
-            TraderKindDef kind = faction.def.caravanTraderKinds.RandomElementByWeight(static k => k.CalculatedCommonality);
-            GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, home, kind, arrive, ambush, by, town.LabelCap) { free = true, goodsOrder = order.id });
-            text = "PhobosRadioGoods_PlacedCaravan".Translate(town.LabelCap.Named("TOWN"), order.goodsText.Named("GOODS"),
+            // A truck's driver sells as the town does; a caravan as one of its caravans.
+            TraderKindDef kind = way == WayTruck && town.TraderKind != null ? town.TraderKind
+                : faction.def.caravanTraderKinds.RandomElementByWeight(static k => k.CalculatedCommonality);
+            GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, home, kind, arrive, ambush, by, town.LabelCap)
+                { free = true, goodsOrder = order.id, truckFrom = way == WayTruck ? town : null });
+            text = (way == WayTruck ? "PhobosRadioGoods_PlacedTruck" : "PhobosRadioGoods_PlacedCaravan").Translate(town.LabelCap.Named("TOWN"), order.goodsText.Named("GOODS"),
                 (arrive - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
         }
         else
@@ -161,7 +172,7 @@ public static class TownGoods
         }
         Messages.Message(text, new LookTargets(town), MessageTypeDefOf.PositiveEvent, historical: true);
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioGoods_LogPlaced".Translate(caller.LabelShort.Named("CALLER"), text.Named("ORDER")).Resolve());
-        string variant = way == WayCaravan ? "placed caravan" : "placed collect";
+        string variant = way switch { WayCaravan => "placed caravan", WayTruck => "placed truck", _ => "placed collect" };
         if (Seen.Wants("radio.town-goods", caller, variant))
             Seen.Note("radio.town-goods", caller, town.LabelCap + ": " + order.goodsText, variant,
                 new[] { new KeyValuePair<string, double>("charge", order.charge), new KeyValuePair<string, double>("goods", order.GoodsTotal) });
@@ -189,21 +200,45 @@ public static class TownGoods
     {
         if (Store?.Find(id) is not { state: TownGoodsOrder.Travelling } order) return;
         Pawn? trader = map.mapPawns.SpawnedPawnsInFaction(faction).FirstOrDefault(pawn => !before.Contains(pawn) && pawn.TraderKind != null);
-        if (trader?.inventory?.innerContainer is not { } carried)
+        if (trader?.inventory?.innerContainer == null)
         {
             End(order, "PhobosRadioGoods_NoTrader".Translate(order.townName.Named("TOWN")).Resolve(), "back on sale");
             return;
         }
-        // Not merged into the trader's own stacks: each thing stays the one ordered, at its price.
-        order.held.TryTransferAllToContainer(carried, canMergeWithExistingStacks: false);
-        order.carrier = trader;
+        Hand(order, trader, "PhobosRadioGoods_Arrived", "arrived");
+    }
+
+    /// <summary>
+    /// Their truck has come (MD17 #2): D'thorga Framework drives it in and parks it, and its driver sells the order's goods at the agreed price, as a
+    /// caravan's trader would. False when it could not come now (no edge to enter by, or the town no longer keeps it): the order waits and tries again.
+    /// </summary>
+    internal static bool TruckArrives(RadioTraderOrder trip, Settlement town, Map map)
+    {
+        if (Store?.Find(trip.goodsOrder) is not { state: TownGoodsOrder.Travelling } order) return true;
+        int stay = Mathf.RoundToInt(Rules.townGoodsTruckStayHours * GenDate.TicksPerHour);
+        if (TownTrucks.Send(town, map, trip.kind!, TruckOwner, order.id, stay) is not { } driver) return false;
+        Hand(order, driver, "PhobosRadioGoods_ArrivedTruck", "arrived truck");
+        // Shot at on the road: its driver is the one there to be hurt, and is, for certain.
+        if (trip.ambush == 1) GameComponent_PhobosRadioDiplomacy.Hurt(trip, map, new[] { driver }, static _ => true);
+        return true;
+    }
+
+    /// <summary>Whether a truck of ours still has an order's goods to sell: asked by D'thorga Framework, so it knows when to drive home.</summary>
+    internal static bool TruckWanted(int id) => Store?.Find(id) is { state: TownGoodsOrder.Arrived } order && order.goods.Any(order.Holds);
+
+    /// <summary>The goods go to whoever sells them here, kept apart from their own stacks, at the agreed price.</summary>
+    static void Hand(TownGoodsOrder order, Pawn carrier, string key, string variant)
+    {
+        // Not merged into the carrier's own stacks: each thing stays the one ordered, at its price.
+        order.held.TryTransferAllToContainer(carrier.inventory.innerContainer, canMergeWithExistingStacks: false);
+        order.carrier = carrier;
         order.state = TownGoodsOrder.Arrived;
         order.Prune();
         Store!.Changed();
-        string text = "PhobosRadioGoods_Arrived".Translate(order.townName.Named("TOWN"), GoodsText(order.goods).Named("GOODS")).Resolve();
-        Messages.Message(text, new LookTargets(trader), MessageTypeDefOf.PositiveEvent, historical: true);
+        string text = key.Translate(order.townName.Named("TOWN"), GoodsText(order.goods).Named("GOODS")).Resolve();
+        Messages.Message(text, new LookTargets(carrier.SpawnedParentOrMe), MessageTypeDefOf.PositiveEvent, historical: true);
         RadioLog.Add(RadioLogKind.Diplomacy, text);
-        if (Seen.Wants("radio.town-goods", trader, "arrived")) Seen.Note("radio.town-goods", trader, order.townName + ": " + order.goodsText, "arrived");
+        if (Seen.Wants("radio.town-goods", carrier, variant)) Seen.Note("radio.town-goods", carrier, order.townName + ": " + order.goodsText, variant);
     }
 
     /// <summary>Their caravan was lost on the road: the goods with it. A story, not a refund (the owner's card): nothing had been paid.</summary>
@@ -299,7 +334,7 @@ public static class TownGoods
             case TownGoodsOrder.Arrived:
                 order.Prune();
                 if (order.goods.Count == 0) Store?.Remove(order);
-                else if (order.carrier is not { Spawned: true, Dead: false } carrier || carrier.Map != order.home || townGone)
+                else if (order.carrier is not { Dead: false } carrier || !carrier.SpawnedOrAnyParentSpawned || carrier.MapHeld != order.home || townGone)
                     End(order, "PhobosRadioGoods_LeftUnbought".Translate(order.townName.Named("TOWN"), GoodsText(order.goods).Named("GOODS")).Resolve(), "back on sale");
                 break;
             case TownGoodsOrder.Holding:
@@ -479,7 +514,8 @@ public class GameComponent_PhobosTownGoods : GameComponent
     readonly Dictionary<Thing, TownGoodsOrder> index = new();
     bool stale = true;
 
-    public GameComponent_PhobosTownGoods(Game game) { }
+    // Radio 0.343.0 (MD17 #2): D'thorga Framework asks whether a truck of ours still has goods to sell, by this name.
+    public GameComponent_PhobosTownGoods(Game game) => TownTrucks.Register(TownGoods.TruckOwner, TownGoods.TruckWanted);
 
     public static GameComponent_PhobosTownGoods? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosTownGoods>();
 

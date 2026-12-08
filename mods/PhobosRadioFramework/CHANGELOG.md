@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.343.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Their truck brings an order from a town** (MD17, its third way, from your card of 8 Dec 2026: "Real truck drives in"). In the order
+  window, **Their truck** is offered by a town that keeps a road vehicle: it costs 4 silver a tile, at least 20, and takes about half a
+  caravan's time. It calls ahead and can be ambushed on the road as a caravan can. It drives in from the edge of the map, parks near where
+  traders wait, and its driver gets out and sells you your order at the agreed price. Once you have bought everything (or after 12 hours)
+  the driver gets back in and drives home; anything you did not buy goes back on sale at the town. Greyed, with its reason, for a town
+  that keeps no vehicle. Needs D'thorga Framework 0.553.0. No new setting: it is part of Order goods from towns.
+
+### Compatibility and limits
+
+- Which towns keep a vehicle comes from VehicleRaid Framework (with Vehicle Framework): without them, the truck is greyed for every town.
+  A town that no longer keeps one when its truck is due sends its caravan instead.
+
 ## [0.342.0] - 2026-12-08 - Draft
 
 ### Added

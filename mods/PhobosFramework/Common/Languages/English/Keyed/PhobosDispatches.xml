@@ -73,4 +73,6 @@
   <PhobosDispatch_LostBlame>You knew of the danger and sent them straight into it. It costs you {GOODWILL} goodwill.</PhobosDispatch_LostBlame>
   <PhobosDispatch_LostByYou>Your own battery took them for enemies.</PhobosDispatch_LostByYou>
   <PhobosDispatch_LostOurBlame>They know whose missile it was. It costs you {GOODWILL} goodwill.</PhobosDispatch_LostOurBlame>
+  <!-- Framework 0.553.0, MD17 #2: a town's truck. -->
+  <PhobosTownTruck_NoVehicles>No town can drive here: that needs Vehicle Framework and VehicleRaid Framework.</PhobosTownTruck_NoVehicles>
 </LanguageData>

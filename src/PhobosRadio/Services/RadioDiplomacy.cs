@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
+using Phobos.Framework.Trade;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -338,6 +340,8 @@ public sealed class RadioTraderOrder : IExposable
     public int orderAffair;
     /// <summary>The order of goods from a town (MD17) this caravan brings, by its id; 0 for none (Radio 0.341.0).</summary>
     public int goodsOrder;
+    /// <summary>The town whose truck brings the goods (Radio 0.343.0, MD17 #2); null for a caravan.</summary>
+    public Settlement? truckFrom;
 
     public RadioTraderOrder() { }
 
@@ -366,6 +370,7 @@ public sealed class RadioTraderOrder : IExposable
         Scribe_Values.Look(ref calledAhead, "calledAhead");
         Scribe_Values.Look(ref orderAffair, "orderAffair");
         Scribe_Values.Look(ref goodsOrder, "goodsOrder");
+        Scribe_References.Look(ref truckFrom, "PhobosTruckFrom");
     }
 }
 
@@ -452,6 +457,9 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
     static bool Arrive(RadioTraderOrder order)
     {
         Map map = order.map!;
+        // Radio 0.343.0 (MD17 #2): their truck drives in instead of a caravan walking in; a town that no longer keeps one sends its caravan.
+        if (order.truckFrom is { Destroyed: false } town && TownTrucks.Refusal(town, map) == null)
+            return TownGoods.TruckArrives(order, town, map);
         var before = new HashSet<Pawn>(map.mapPawns.SpawnedPawnsInFaction(order.faction!));
         var parms = new IncidentParms { target = map, faction = order.faction, traderKind = order.kind, forced = true };
         TraderCalls.Arriving(parms, storyteller: false);
@@ -464,16 +472,22 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
         }
         else if (Seen.Wants("radio.trader-arrived", null)) Seen.Note("radio.trader-arrived", null, order.faction!.Name + " from " + order.from);
         if (order.ambush != 1) return true;
-        foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(order.faction!))
+        Hurt(order, map, map.mapPawns.SpawnedPawnsInFaction(order.faction!).Where(pawn => !before.Contains(pawn)).ToList(), Rand.Chance);
+        return true;
+    }
+
+    /// <summary>An ambushed caravan or truck comes hurt: some of those who came are cut, and the player is told. <paramref name="hit"/>: whether each is hit, by its chance.</summary>
+    internal static void Hurt(RadioTraderOrder order, Map map, IEnumerable<Pawn> came, Func<float, bool> hit)
+    {
+        foreach (Pawn pawn in came)
         {
-            if (before.Contains(pawn) || !pawn.RaceProps.Humanlike || !Rand.Chance(0.5f)) continue;
+            if (!pawn.RaceProps.Humanlike || !hit(0.5f)) continue;
             // Authored: a cut or two each, for the half of them that were hit.
-            for (int hit = Rand.RangeInclusive(1, 2); hit > 0; hit--) pawn.TakeDamage(new DamageInfo(DamageDefOf.Cut, Rand.Range(5f, 10f)));
+            for (int cut = Rand.RangeInclusive(1, 2); cut > 0; cut--) pawn.TakeDamage(new DamageInfo(DamageDefOf.Cut, Rand.Range(5f, 10f)));
         }
         Find.LetterStack.ReceiveLetter("PhobosRadioCall_AmbushHurtLabel".Translate(), "PhobosRadioCall_AmbushHurt".Translate(order.faction!.Name.Named("FACTION"),
             (order.ambusher?.Name ?? "?").Named("AMBUSHERS")).Resolve(), LetterDefOf.NeutralEvent, new LookTargets(map.Parent));
         if (Seen.Wants("radio.trader-ambushed", null, "hurt")) Seen.Note("radio.trader-ambushed", null, order.faction.Name, "hurt");
-        return true;
     }
 
     public override void ExposeData()

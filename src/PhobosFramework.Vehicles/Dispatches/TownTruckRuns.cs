@@ -1,0 +1,250 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework;
+using Phobos.Framework.Trade;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Vehicles;
+using Verse;
+using Verse.AI;
+using Verse.AI.Group;
+
+namespace Phobos.VehicleSystems;
+
+/// <summary>
+/// A town's own road vehicle comes to a colony with goods and goes home (Framework 0.553.0; docs/development/mail-and-data-connections.md, MD17 #2,
+/// "their truck"). Fills <see cref="TownTrucks"/>: the town's vehicle, of those VehicleRaid Framework says it keeps (VR11), enters at the map's edge
+/// with its crew, drives to a spot near where traders wait and parks; its driver gets out as a trader and stands by it. Once the sender no longer wants
+/// it there (its goods bought) or its stay is over, the driver gets back in and it drives off the map. Shot up, it stays where it stopped: a story.
+/// <para>Cost: nothing per tick. Each run is looked at every 250 ticks (a handful at most, usually none); finding where to park is one radial search when
+/// it arrives. Saved: one record per run, gone when the truck has left.</para>
+/// </summary>
+[StaticConstructorOnStartup]
+public static class TownTruckRuns
+{
+    static TownTruckRuns() => TownTrucks.Service = new Service();
+
+    /// <summary>How near the waiting spot it parks, in cells (authored).</summary>
+    internal const float ParkReach = 18f;
+    /// <summary>How long it may take to reach the spot, or the edge, before it gives up driving there, in ticks (authored: six hours).</summary>
+    internal const int DriveLimitTicks = GenDate.TicksPerHour * 6;
+
+    /// <summary>The town's road vehicle it would send, or null: the first land vehicle of those it keeps.</summary>
+    internal static VehicleDef? TruckOf(Settlement town) =>
+        TownVehicles.Keeps(town).OfType<VehicleDef>().FirstOrDefault(static def => def.type == VehicleType.Land && !LoadoutSelector.IsTrailer(def));
+
+    sealed class Service : ITownTruckService
+    {
+        public string? Refusal(Settlement town, Map map)
+        {
+            if (TruckOf(town) == null) return "PhobosTownTruck_NoTruck".Translate(town.LabelCap.Named("TOWN")).Resolve();
+            return null;
+        }
+
+        public Pawn? Send(Settlement town, Map map, TraderKindDef kind, string owner, int key, int stayTicks)
+        {
+            if (TruckOf(town) is not { } def || town.Faction is not { } faction || GameComponent_PhobosTownTrucks.Current is not { } store) return null;
+            if (!EdgeCell(map, def, out IntVec3 edge)) return null;
+            VehiclePawn vehicle = VehicleSpawner.GenerateVehicle(def, faction);
+            RaiderFlight.FuelAndCrew(vehicle, faction, map);
+            Pawn? driver = vehicle.AllPawnsAboard.FirstOrDefault(static pawn => pawn.RaceProps.Humanlike);
+            if (driver == null || !vehicle.HasEnoughOperators)
+            {
+                vehicle.Destroy();
+                return null;
+            }
+            GenSpawn.Spawn(vehicle, edge, map, Rot4.North);
+            driver.trader ??= new Pawn_TraderTracker(driver);
+            driver.trader.traderKind = kind;
+            var run = new TownTruckRun { vehicle = vehicle, driver = driver, owner = owner, key = key, stayTicks = stayTicks, since = Find.TickManager.TicksGame, town = town.LabelCap };
+            if (!run.DriveToSpot())
+            {
+                // Nowhere to park within reach: it stops where it came in, and its driver gets out there.
+                run.Park();
+            }
+            store.Add(run);
+            if (Seen.Wants("vehicles.town-truck", vehicle, "arrived")) Seen.Note("vehicles.town-truck", vehicle, town.LabelCap, "arrived");
+            return driver;
+        }
+    }
+
+    /// <summary>A cell on the map's edge the vehicle can stand on, whole, and reach the colony from. False when none.</summary>
+    static bool EdgeCell(Map map, VehicleDef def, out IntVec3 cell)
+    {
+        int inset = Mathf.Max(def.Size.x, def.Size.z) / 2 + 1;
+        cell = IntVec3.Invalid;
+        if (!CellFinder.TryFindRandomEdgeCellWith(c =>
+        {
+            IntVec3 inner = Inward(c, map, inset);
+            CellRect body = def.VehicleRect(inner, Rot4.North);
+            return body.InBounds(map) && body.Cells.All(each => each.Standable(map) && !each.Fogged(map)) && map.reachability.CanReachColony(inner);
+        }, map, CellFinder.EdgeRoadChance_Neutral, out IntVec3 found)) return false;
+        cell = Inward(found, map, inset);
+        return true;
+    }
+
+    static IntVec3 Inward(IntVec3 c, Map map, int by) =>
+        new(Mathf.Clamp(c.x, by, map.Size.x - 1 - by), 0, Mathf.Clamp(c.z, by, map.Size.z - 1 - by));
+}
+
+/// <summary>One town truck on a map (Framework 0.553.0, MD17 #2): where it is in its visit. Saved.</summary>
+public sealed class TownTruckRun : IExposable
+{
+    public const int Driving = 0, Parked = 1, Leaving = 2;
+
+    public VehiclePawn? vehicle;
+    public Pawn? driver;
+    public string owner = "";
+    public int key;
+    public int stayTicks;
+    public int stage;
+    /// <summary>When this stage began (game ticks).</summary>
+    public int since;
+    public IntVec3 spot = IntVec3.Invalid;
+    public string town = "";
+
+    Map? Map => vehicle?.MapHeld;
+
+    /// <summary>Drives to a free spot near where traders wait. False when it cannot.</summary>
+    internal bool DriveToSpot()
+    {
+        if (vehicle is not { Spawned: true } v) return false;
+        Map map = v.Map;
+        if (!RCellFinder.TryFindRandomSpotJustOutsideColony(v.Position, map, out IntVec3 waiting)) return false;
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(waiting, TownTruckRuns.ParkReach, useCenter: true))
+        {
+            CellRect body = v.VehicleRect(cell, Rot4.North);
+            if (!body.InBounds(map) || !body.Cells.All(c => c.Standable(map) && c.GetFirstBuilding(map) == null && (c.GetFirstPawn(map) is not { } there || there == v))) continue;
+            if (!v.CanReachVehicle(cell, PathEndMode.OnCell, Danger.Deadly, TraverseMode.ByPawn)) continue;
+            spot = cell;
+            if (!v.Drafted) v.ignition.Drafted = true;
+            v.vehiclePather.StartPath(new LocalTargetInfo(cell), PathEndMode.OnCell);
+            stage = Driving;
+            since = Find.TickManager.TicksGame;
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>It stops; its driver gets out and waits by it, as a trader.</summary>
+    internal void Park()
+    {
+        stage = Parked;
+        since = Find.TickManager.TicksGame;
+        if (vehicle is not { Spawned: true } v || driver is not { Dead: false } d) return;
+        if (v.Drafted) v.ignition.Drafted = false;
+        if (!d.Spawned) v.DisembarkPawn(d);
+        if (!d.Spawned) return;
+        d.mindState.wantsToTradeWithColony = true;
+        d.GetLord()?.Notify_PawnLost(d, PawnLostCondition.Undefined);
+        LordMaker.MakeNewLord(d.Faction, new LordJob_DefendPoint(d.Position, wanderRadius: 3f, defendRadius: 6f), v.Map, new[] { d });
+        Messages.Message("PhobosTownTruck_Parked".Translate(town.Named("TOWN"), d.LabelShort.Named("DRIVER")).Resolve(), new LookTargets(d), MessageTypeDefOf.NeutralEvent, historical: false);
+        if (Seen.Wants("vehicles.town-truck", v, "parked")) Seen.Note("vehicles.town-truck", v, town, "parked");
+    }
+
+    /// <summary>Its driver gets back in (walking over first) and it drives off the map's nearest edge. False while the driver is still walking over.</summary>
+    bool Board()
+    {
+        if (vehicle is not { Spawned: true } v || driver is not { Dead: false, Downed: false } d) return true;
+        if (d.Spawned)
+        {
+            d.mindState.wantsToTradeWithColony = false;
+            if (d.Position.DistanceTo(v.Position) > Mathf.Max(v.def.size.x, v.def.size.z) + 1f)
+            {
+                if (d.CurJobDef != JobDefOf.Goto) d.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, v.Position), JobCondition.InterruptForced);
+                return false;
+            }
+            d.GetLord()?.Notify_PawnLost(d, PawnLostCondition.ExitedMap);
+            if (!v.TryAddPawn(d)) d.ExitMap(allowedToJoinOrCreateCaravan: false, Rot4.Invalid);
+        }
+        return true;
+    }
+
+    void Leave()
+    {
+        stage = Leaving;
+        since = Find.TickManager.TicksGame;
+        if (vehicle is not { Spawned: true } v) return;
+        Map map = v.Map;
+        if (!v.Drafted) v.ignition.Drafted = true;
+        if (CellFinder.TryFindRandomEdgeCellWith(c => v.CanReachVehicle(c, PathEndMode.OnCell, Danger.Deadly, TraverseMode.ByPawn), map, CellFinder.EdgeRoadChance_Neutral, out IntVec3 edge))
+            v.vehiclePather.StartPath(new LocalTargetInfo(edge), PathEndMode.OnCell);
+        if (Seen.Wants("vehicles.town-truck", v, "left")) Seen.Note("vehicles.town-truck", v, town, "left");
+    }
+
+    /// <summary>Every 250 ticks. True when the run is over and can be forgotten.</summary>
+    internal bool Look()
+    {
+        int now = Find.TickManager.TicksGame;
+        if (vehicle is not { Spawned: true, Dead: false } v || v.Faction == null || v.Faction.IsPlayer || v.Faction.HostileTo(Faction.OfPlayer)) return true;
+        bool moving = v.vehiclePather.Moving;
+        switch (stage)
+        {
+            case Driving:
+                if (!moving || now - since > TownTruckRuns.DriveLimitTicks) Park();
+                return false;
+            case Parked:
+                // The driver fell, or was taken: the truck waits where it is, a story for the player.
+                if (driver is not { Dead: false } d || d.Downed || d.IsPrisoner) return true;
+                if (TownTrucks.StillWanted(owner, key) && now - since < stayTicks) return false;
+                if (Board()) Leave();
+                return false;
+            case Leaving:
+                if (v.Position.x <= 1 || v.Position.z <= 1 || v.Position.x >= v.Map.Size.x - 2 || v.Position.z >= v.Map.Size.z - 2 || (!moving && now - since > GenDate.TicksPerHour)
+                    || now - since > TownTruckRuns.DriveLimitTicks)
+                {
+                    v.ExitMap(allowedToJoinOrCreateCaravan: false, Rot4.Invalid);
+                    return true;
+                }
+                return false;
+        }
+        return true;
+    }
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref vehicle, "PhobosVehicle");
+        Scribe_References.Look(ref driver, "PhobosDriver");
+        Scribe_Values.Look(ref owner, "PhobosOwner", "");
+        Scribe_Values.Look(ref key, "PhobosKey");
+        Scribe_Values.Look(ref stayTicks, "PhobosStay");
+        Scribe_Values.Look(ref stage, "PhobosStage");
+        Scribe_Values.Look(ref since, "PhobosSince");
+        Scribe_Values.Look(ref spot, "PhobosSpot", IntVec3.Invalid);
+        Scribe_Values.Look(ref town, "PhobosTown", "");
+    }
+}
+
+/// <summary>The town trucks on the colony's maps (Framework 0.553.0, MD17 #2). Saved under PhobosTownTrucks. Cost: every 250 ticks while any is here; nothing otherwise.</summary>
+public class GameComponent_PhobosTownTrucks : GameComponent
+{
+    const int LookTicks = 250;
+
+    List<TownTruckRun> runs = new();
+
+    public GameComponent_PhobosTownTrucks(Game game) { }
+
+    public static GameComponent_PhobosTownTrucks? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosTownTrucks>();
+
+    public void Add(TownTruckRun run) => runs.Add(run);
+
+    public override void GameComponentTick()
+    {
+        if (runs.Count == 0 || Find.TickManager.TicksGame % LookTicks != 0) return;
+        for (int i = runs.Count - 1; i >= 0; i--)
+            if (runs[i].Look()) runs.RemoveAt(i);
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Collections.Look(ref runs, "PhobosTownTrucks", LookMode.Deep);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            runs ??= new List<TownTruckRun>();
+            runs.RemoveAll(static run => run?.vehicle == null);
+        }
+    }
+}

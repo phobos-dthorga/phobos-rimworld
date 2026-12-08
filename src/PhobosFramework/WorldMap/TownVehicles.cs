@@ -97,11 +97,28 @@ public static class TownVehicles
     /// </summary>
     public static TownVehicleGuess? Guess(Settlement town)
     {
+        if (Roll(town, out float chance) is not { Count: > 0 } defs) return null;
+        var kinds = new List<string>();
+        foreach (ThingDef def in defs)
+            if (!kinds.Contains(def.LabelCap)) kinds.Add(def.LabelCap);
+        return new TownVehicleGuess(defs.Count, chance, kinds);
+    }
+
+    /// <summary>
+    /// The vehicles a town keeps (Framework 0.553.0, for MD17's truck): the same seeded roll as <see cref="Guess"/>, one def for each vehicle, so what its sheet
+    /// promises is what it can send. Empty without VehicleRaid, or when its faction keeps none.
+    /// </summary>
+    public static IReadOnlyList<ThingDef> Keeps(Settlement town) => Roll(town, out _) ?? (IReadOnlyList<ThingDef>)Array.Empty<ThingDef>();
+
+    static List<ThingDef>? Roll(Settlement town, out float chance)
+    {
+        chance = 0f;
         if (town.Faction is not { IsPlayer: false } faction || !Ready()) return null;
         try
         {
             object? all = settings!.GetValue(null);
-            if (all == null || settlementChance!.GetValue(all) is not float chance || chance <= 0f) return null;
+            if (all == null || settlementChance!.GetValue(all) is not float rolled || rolled <= 0f) return null;
+            chance = rolled;
             object? config = factionConfig!.Invoke(all, new object[] { faction.def.defName });
             if (config == null || eligible!.Invoke(null, new[] { config, settlementContext! }) is not IList candidates || candidates.Count == 0) return null;
             float wealthBudget = budget!.Invoke(null, new object?[] { config, settlementContext, null, null }) is float b ? b : 0f;
@@ -110,11 +127,11 @@ public static class TownVehicles
             IList? list;
             try { list = spawnList!.Invoke(null, new object[] { config, candidates, sized }) as IList; }
             finally { Rand.PopState(); }
-            if (list == null || list.Count == 0) return null;
-            var kinds = new List<string>();
+            if (list == null) return null;
+            var defs = new List<ThingDef>();
             foreach (object? each in list)
-                if (each is ITuple { Length: >= 3 } tuple && tuple[2] is ThingDef def && !kinds.Contains(def.LabelCap)) kinds.Add(def.LabelCap);
-            return new TownVehicleGuess(list.Count, chance, kinds);
+                if (each is ITuple { Length: >= 3 } tuple && tuple[2] is ThingDef def) defs.Add(def);
+            return defs;
         }
         catch (Exception)
         {

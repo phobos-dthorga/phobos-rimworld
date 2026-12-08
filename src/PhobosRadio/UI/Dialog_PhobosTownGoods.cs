@@ -71,17 +71,20 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
 
     void DrawWays(Rect area)
     {
-        int[] ways = { TownGoods.WayCaravan, TownGoods.WayCollect };
+        int[] ways = { TownGoods.WayCaravan, TownGoods.WayTruck, TownGoods.WayCollect };
         for (int i = 0; i < ways.Length; i++)
         {
             int each = ways[i];
             var button = new Rect(area.x + i * (WayWidth + Gap), area.y, WayWidth, area.height);
             string? refused = TownGoods.WayRefusal(town, home, each);
             if (way == each) Widgets.DrawHighlightSelected(button);
-            string label = (each == TownGoods.WayCaravan ? "PhobosRadioGoods_WayCaravan" : "PhobosRadioGoods_WayCollect").Translate().Resolve();
-            TooltipHandler.TipRegion(button, refused ?? (each == TownGoods.WayCaravan
-                ? "PhobosRadioGoods_WayCaravanTip".Translate(town.LabelCap.Named("TOWN"), TownGoods.TravelTicks(town, home).ToStringTicksToPeriod().Named("TIME"))
-                : "PhobosRadioGoods_WayCollectTip".Translate(town.LabelCap.Named("TOWN"), TownGoods.HoldDays(town).Named("DAYS"))).Resolve());
+            string label = (each switch { TownGoods.WayCaravan => "PhobosRadioGoods_WayCaravan".Translate(), TownGoods.WayTruck => "PhobosRadioGoods_WayTruck".Translate(), _ => "PhobosRadioGoods_WayCollect".Translate() }).Resolve();
+            TooltipHandler.TipRegion(button, refused ?? (each switch
+            {
+                TownGoods.WayCaravan => "PhobosRadioGoods_WayCaravanTip".Translate(town.LabelCap.Named("TOWN"), TownGoods.TravelTicks(town, home).ToStringTicksToPeriod().Named("TIME")),
+                TownGoods.WayTruck => "PhobosRadioGoods_WayTruckTip".Translate(town.LabelCap.Named("TOWN"), TownGoods.TravelTicks(town, home, each).ToStringTicksToPeriod().Named("TIME")),
+                _ => "PhobosRadioGoods_WayCollectTip".Translate(town.LabelCap.Named("TOWN"), TownGoods.HoldDays(town).Named("DAYS")),
+            }).Resolve());
             if (Widgets.ButtonText(button, label, active: refused == null) && refused == null) way = each;
         }
     }
@@ -90,12 +93,14 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
     {
         int goods = Mathf.RoundToInt(GoodsTotal);
         int charge = TownGoods.Charge(town, home, way);
-        string how = way == TownGoods.WayCaravan
-            ? "PhobosRadioGoods_ChargeHow".Translate(RadioRulesDef.Current.townGoodsCaravanPerTile.Named("PERTILE"), Mathf.RoundToInt(TownGoods.Tiles(town, home)).Named("TILES"),
+        string how = way != TownGoods.WayCollect
+            ? "PhobosRadioGoods_ChargeHow".Translate(TownGoods.PerTile(way).Named("PERTILE"), Mathf.RoundToInt(TownGoods.Tiles(town, home)).Named("TILES"),
                 RadioRulesDef.Current.townGoodsChargeLeast.Named("LEAST")).Resolve()
             : "PhobosRadioGoods_ChargeNone".Translate().Resolve();
         string when = way == TownGoods.WayCaravan
             ? "PhobosRadioGoods_WhenCaravan".Translate(TownGoods.TravelTicks(town, home).ToStringTicksToPeriod().Named("TIME")).Resolve()
+            : way == TownGoods.WayTruck
+            ? "PhobosRadioGoods_WhenTruck".Translate(TownGoods.TravelTicks(town, home, way).ToStringTicksToPeriod().Named("TIME")).Resolve()
             : "PhobosRadioGoods_WhenCollect".Translate(town.LabelCap.Named("TOWN"), TownGoods.HoldDays(town).Named("DAYS"),
                 RadioRulesDef.Current.townGoodsMissedGoodwill.Named("GOODWILL")).Resolve();
         string[] lines =

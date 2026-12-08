@@ -54,4 +54,10 @@
   <PhobosRadioGoods_LostTextBy>A letter from {TOWN}:\n\nWe have bad news about {GOODS}. The caravan bringing your order was attacked on the road by {AMBUSHERS}, who had heard it asked for on the radio, and the order was lost.\n\nWe had set those goods aside for you. We are sorry they did not reach you.\n\n(Nothing was paid for them.)</PhobosRadioGoods_LostTextBy>
   <PhobosRadioGoods_LogLost>Your order of {GOODS} from {TOWN} was lost on the road.</PhobosRadioGoods_LogLost>
 
+  <!-- Radio 0.343.0, MD17 #2: their truck. -->
+  <PhobosRadioGoods_WayTruck>Their truck</PhobosRadioGoods_WayTruck>
+  <PhobosRadioGoods_WayTruckTip>{TOWN}'s own truck brings the goods: faster than a caravan and dearer. It sets out at once, takes about {TIME} and calls ahead before it comes. Its driver parks near your colony and trades from it, then drives home. Raiders can stop it on the road.</PhobosRadioGoods_WayTruckTip>
+  <PhobosRadioGoods_WhenTruck>Their truck should arrive in about {TIME}.</PhobosRadioGoods_WhenTruck>
+  <PhobosRadioGoods_PlacedTruck>{TOWN} has set aside {GOODS} for you. {TOWN}'s truck is on its way with them and should arrive in about {TIME}.</PhobosRadioGoods_PlacedTruck>
+  <PhobosRadioGoods_ArrivedTruck>The truck from {TOWN} has arrived with {GOODS}. You can buy your order when you trade with its driver.</PhobosRadioGoods_ArrivedTruck>
 </LanguageData>
