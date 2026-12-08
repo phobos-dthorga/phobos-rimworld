@@ -9,7 +9,8 @@
     "build": [
       "python",
       "scripts/deploy.py",
-      "--build-only"
+      "--build-only",
+      "{mods}"
     ],
     "imageBase": "https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/"
   },
