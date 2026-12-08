@@ -279,6 +279,23 @@
     <!-- NR9 (Radio 0.339.0): a trader caravan calls ahead from this many tiles out, this many hours before it comes [authored]. -->
     <traderCallTiles>3</traderCallTiles>
     <traderCallHours>3</traderCallHours>
+    <!-- NR9 1b and 1c (Radio 0.340.0) [authored]: goods wanted and how much more is paid; someone hurt on the road and the goodwill for help. -->
+    <traderWantsChance>0.6</traderWantsChance>
+    <traderWantsMost>3</traderWantsMost>
+    <traderWantsMadeShare>0.5</traderWantsMadeShare>
+    <traderWantsFactor>1.25</traderWantsFactor>
+    <traderVisitHours>48</traderVisitHours>
+    <traderHelpChance>0.25</traderHelpChance>
+    <traderHelpGoodwill>4</traderHelpGoodwill>
+    <!-- MD3 production orders (Radio 0.340.0) [authored]. -->
+    <townOrderWorthLeast>400</townOrderWorthLeast>
+    <townOrderWorthMost>900</townOrderWorthMost>
+    <townOrderDaysLeast>8</townOrderDaysLeast>
+    <townOrderDaysMost>14</townOrderDaysMost>
+    <townOrderFactor>1.3</townOrderFactor>
+    <townOrderCollectFactor>1.4</townOrderCollectFactor>
+    <townOrderBrokenGoodwill>8</townOrderBrokenGoodwill>
+    <townOrderMadeShare>0.75</townOrderMadeShare>
     <!-- NR2 and NR5 (docs/development/npc-radios.md): authored, the agent's figures for the owner to revise. -->
     <jammedRaidHoldHours>3</jammedRaidHoldHours>
     <vehiclesBehindHours>1</vehiclesBehindHours>

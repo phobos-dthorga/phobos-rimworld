@@ -960,6 +960,30 @@ public class RadioRulesDef : Def
     public float traderCallTiles = 3f;
     /// <summary>How many game hours before it comes a trader caravan calls ahead, and so how long a storyteller's caravan is held (NR9) [A].</summary>
     public float traderCallHours = 3f;
+    /// <summary>How often a trader's call says it wants some goods (NR9 1b) [A].</summary>
+    public float traderWantsChance = 0.6f;
+    /// <summary>The most different goods it asks for (1b) [A].</summary>
+    public int traderWantsMost = 3;
+    /// <summary>The chance each wanted good is something the colony makes, not any good (1b) [A].</summary>
+    public float traderWantsMadeShare = 0.5f;
+    /// <summary>How much more they pay for wanted goods, as a factor, capped at their own selling price (1b) [A].</summary>
+    public float traderWantsFactor = 1.25f;
+    /// <summary>How long, in game hours after they come, the better price lasts (1b, MD3) [A].</summary>
+    public float traderVisitHours = 48f;
+    /// <summary>How often a trader's call says someone is hurt on the road (1c) [A].</summary>
+    public float traderHelpChance = 0.25f;
+    /// <summary>Goodwill when someone hurt on the road is seen to (1c) [A].</summary>
+    public int traderHelpGoodwill = 4;
+    /// <summary>MD3 production orders (Radio 0.340.0) [A]: what an order is worth in silver at market, least and most.</summary>
+    public float townOrderWorthLeast = 400f, townOrderWorthMost = 900f;
+    /// <summary>MD3 [A]: days the town gives to make and deliver it, least and most.</summary>
+    public int townOrderDaysLeast = 8, townOrderDaysMost = 14;
+    /// <summary>MD3 [A]: the quote for goods brought, as a factor of their market value; and how much more their collecting caravan pays in the trade window.</summary>
+    public float townOrderFactor = 1.3f, townOrderCollectFactor = 1.4f;
+    /// <summary>MD3 [A]: goodwill lost for an order accepted and missed.</summary>
+    public int townOrderBrokenGoodwill = 8;
+    /// <summary>MD3 [A]: the chance an order is for something the colony makes (the owner's card: made goods first).</summary>
+    public float townOrderMadeShare = 0.75f;
     /// <summary>How long a raid whose net our aircraft overhead drown on every band stops to regroup, in game hours (NR2, Radio 0.335.0) [A].</summary>
     public float jammedRaidHoldHours = 3f;
     /// <summary>How long a raid's vehicles wait behind its people when our map's jammers drown its net where it comes in, in game hours (NR5, Radio 0.335.0) [A].</summary>

@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.340.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Traders say what they want, and when they are hurt** (the rest of the trader call you designed). A trader calling ahead may now name up
+  to three goods they want, often things your colony makes, and pay up to 25% more for them in the trade window while they are here, never
+  more than they would sell the same thing for. Now and then a caller says a guard is hurt or a pack animal is lame: promise to meet them
+  and, when they arrive, your nearest free colonist who can doctor goes to treat them. Help earns 4 goodwill; saying nothing costs nothing.
+  New setting, on: Traders ask for help on the road.
+- **Production orders by mail** (MD3, from your four cards). Friendly towns now write asking you to make goods by a day, for a quoted price:
+  mostly things your colony makes. Answer that you will bring them (a caravan hands them over at the town and is paid part by part), that
+  their caravan should collect (it comes on the day, calls ahead, and pays more in the trade window; offered only by towns that send
+  caravans), or decline. An accepted order is a promise: kept, 6 goodwill and a thank-you letter; missed, 8 goodwill lost. New setting,
+  on: Towns send production orders.
+
 ## [0.339.1] - 2026-12-08 - Draft
 
 ### Fixed

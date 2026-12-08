@@ -1,6 +1,6 @@
 # NPC radio uses and visible consequences
 
-**Status (8 Dec 2026):** the trader call's first part (1a) is built (Radio 0.339.0, rows 2124-2125); its 1b and 1c, and every other use here, are not built. The owner answered its three choices the same day (see [The owner's answers](#the-owners-answers-8-dec-2026)), picking the trader call first (see [Slice 1](#slice-1-the-trader-call-designed-8-dec-2026)). The existing raid-net baseline is recorded separately in [NPC radios](npc-radios.md).
+**Status (8 Dec 2026):** the trader call (slice 1) is built: 1a in Radio 0.339.0 (rows 2124-2125), 1b and 1c in Radio 0.340.0 (rows 2126-2127). Every other use here is not built. The owner answered its three choices the same day (see [The owner's answers](#the-owners-answers-8-dec-2026)), picking the trader call first (see [Slice 1](#slice-1-the-trader-call-designed-8-dec-2026)). The existing raid-net baseline is recorded separately in [NPC radios](npc-radios.md).
 
 ## The owner's answers (8 Dec 2026)
 
@@ -229,7 +229,7 @@ The owner's answers above settle the order, the visibility rule and how risk is 
 
 ## Slice 1: the trader call (designed 8 Dec 2026)
 
-**Status:** 1a built (Radio 0.339.0, rows 2124-2125); 1b and 1c designed, not built. It is NR9's first part ([NPC radios](npc-radios.md): "a trader is heard before arriving"), and NU12 and NU16 here.
+**Status:** built: 1a (Radio 0.339.0, rows 2124-2125), 1b and 1c (Radio 0.340.0, rows 2126-2127). It is NR9's first part ([NPC radios](npc-radios.md): "a trader is heard before arriving"), and NU12 and NU16 here.
 
 ### The owner's picks (question cards, 8 Dec 2026)
 
@@ -299,6 +299,19 @@ Code: `src/PhobosRadio/Services/TraderCalls.cs`. Agent choices, for the owner to
   An asked-for trader whose call is missed says so when it arrives, hours later.
 - **Rules [A]:** `traderCallTiles` 3 (same as overheard raiders), `traderCallHours` 3 (same as the raid warning).
 - Cost as written above; measured cost waits for a recording on the owner's colony.
+
+### As built: 1b and 1c (Radio 0.340.0, 8 Dec 2026)
+
+- **Goods they want** come from the one rule in D'thorga Framework's core, `GoodsWanted` (Framework 0.550.0), which MD3 uses too and MD17
+  will: up to three goods [A] the trader kind deals in, half of them [A] things some recipe makes, told in the call only when it is heard.
+- **The price**, the owner's lean of 8 Dec 2026 ([trade price mods](trade-price-mods.md)): a postfix on `Tradeable.GetPriceFor`, run last,
+  raising only the colony's sale of a wanted good to that trader's faction on that map by 1.25 [A], never above the trader's own selling
+  price for it, never lowering it. It lasts 48 hours [A] from their arrival. Saved as a small `WantedVisit` record, dropped when its time is up.
+- **Help on the road**: a 25% chance [A] per heard call, behind its own setting (on). The hurt pawn is wounded as it comes in (a cut or
+  bruise or two [A]); a promise sent with the answer sends the nearest free colonist who can doctor with a tend job (the radio's urgent-call
+  pattern). Any treatment, promised or not, is thanked with 4 goodwill [A] at the next hourly look; none costs nothing.
+- **Cost**: the price postfix returns at once unless a visit is open and the colony is selling; then one list look and one nested price.
+  The hurt look runs every 60 ticks only while a caravan with someone hurt is spawning (an hour at most); the thanks look once an hour.
 
 ### Build order (agent's default)
 

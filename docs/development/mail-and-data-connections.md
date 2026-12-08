@@ -1,6 +1,6 @@
 # Mail and data: work, services and consequences
 
-**Status (8 Dec 2026):** record only; nothing in it is built. Eighteen ideas (MD1-MD18: fourteen between our mods, four with other authors'
+**Status (8 Dec 2026):** MD3 (production orders) is built (Radio 0.340.0); the other ideas are records only. Eighteen ideas (MD1-MD18: fourteen between our mods, four with other authors'
 mods), each placed beside the mail already built (MA rows) and the NPC radio ideas (NU rows) it meets. The owner chose **MD3, production
 orders, as the first mail slice**, after the NPC radio trader call (8 Dec 2026), then **MD17, ordering goods from towns** (outlined with
 the owner's picks); neither is designed in detail yet. MD18, bank accounts and transfers, is an idea. No setting is added.
@@ -239,8 +239,7 @@ Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
 
 ## MD3: production orders (the owner's picks, 8 Dec 2026)
 
-Not built. The owner answered four question cards on 8 Dec 2026; the detailed design (four questions, risk, cost, what is saved) is
-written from these before code.
+**Built** (Radio 0.340.0, rows 2128-2129), from the owner's four cards of 8 Dec 2026 below. Code: `src/PhobosRadio/Services/TownOrders.cs`.
 
 | Question | Options offered | The owner's pick |
 | --- | --- | --- |
@@ -248,6 +247,26 @@ written from these before code.
 | What goods | Both, made goods first; only made goods; anything their traders buy | **Both, made goods first**: mostly what the colony makes (lime, fertiliser, chemicals, parts, meals), plus what that town's traders buy, from the one goods-wanted rule shared with the trader call (1b) |
 | An order accepted and missed | Goodwill loss as MA13; no pay, nothing lost; player picks per order | **Goodwill loss, as MA13**: a broken promise costs goodwill and trust; a part delivery is paid in part |
 | How the goods reach the town | Player picks in the reply; they collect; the colony delivers | **The player picks in the reply**, and, in the owner's words, "it should also be based on what the town has available to themselves as well per our living towns sim": the ways offered follow what that town really has (its caravans, vehicles, aircraft, as MD17's delivery ways), with the trader call's call-ahead when they collect |
+
+### MD3 as designed and built (agent's design from the cards, 8 Dec 2026)
+
+| Lets the player | Stops | Changes how they play | Who else notices |
+| --- | --- | --- | --- |
+| Take work from friendly towns: make goods to order for a quoted price, delivered or collected | Taking an order and forgetting it unpunished | Production is planned around dates; a town that collects needs nothing carried | The town (goodwill, the mail ledger's promise, its thank-you), its caravan, the colonists who make and carry |
+
+- **A world-post letter of its own** (`PhobosRadio_TownOrder`, weight 2, at most every 12 days [A]), on the request letter's pattern. Goods
+  from `GoodsWanted`: one good, three in four times [A] something a recipe makes, of the town's technology and its traders' kinds; worth
+  400-900 silver [A]; due in 8-14 days [A]; quoted at 1.3 times market value [A]. Answered within 4 days [A].
+- **Ways from what the town has** (the owner's addition to the fourth card): "bring" always; "collect" only from a faction that sends
+  caravans and can arrive in the home's season. The way list is the place MD17's further ways (their truck, by air) join.
+- **Bring**: the caravan's hand-over at the town now takes a part, for a letter that allows it (`WorldLetterAsks.TakesPart`), each part paid
+  at the quote. **Collect**: an asked-for trader (`RadioTraderOrder`, free) due on the day, so it calls ahead (1a); its goods sell for 1.4 times [A]
+  in the trade window (1b's `WantedVisit`, capped as 1b's are), and each sale counts towards the order.
+- **Kept**: the ledger's promise (`PhobosRadio_PromiseOrder`) kept, 6 goodwill [A], a thank-you letter. **Missed**: 8 goodwill lost [A]
+  on the day; the ledger breaks the promise by its own rule (its setting).
+- **Risk: moderate** (goodwill at stake once accepted): its own setting, "Towns send production orders", on.
+- **Cost**: nothing per tick. Work happens when a letter is written, answered, handed over or due, and on each trade-window sale of a
+  collected order (one list look). **Saved**: in the letter's own affair (`got`, `promise`) and the ledger's promise; no new store.
 
 ## MD17: ordering goods from towns (chosen 8 Dec 2026)
 

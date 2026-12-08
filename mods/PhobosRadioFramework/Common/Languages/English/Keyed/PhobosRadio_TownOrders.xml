@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- MD3 production orders by mail (Radio 0.340.0). -->
+  <PhobosRadio_SettingTownOrders>Towns send production orders</PhobosRadio_SettingTownOrders>
+  <PhobosRadio_SettingTownOrdersDesc>Friendly towns write asking the colony to make goods by a day, at a quoted price. You choose whether to bring the goods to them or have their caravan collect them. An order you accept and miss costs goodwill.</PhobosRadio_SettingTownOrdersDesc>
+
+  <PhobosRadioOrder_Note>{TOWN} orders {GOODS}, to be delivered within {TIME}. Brought to the town: {SILVER} silver, paid part by part as it comes. Kept: {GOODWILL} goodwill. Accepted and missed: -{BROKEN} goodwill.</PhobosRadioOrder_Note>
+  <PhobosRadioOrder_Bring>We will make them and bring them</PhobosRadioOrder_Bring>
+  <PhobosRadioOrder_BringTip>A caravan of ours hands the goods over at the town and is paid {SILVER} silver in all, part by part. Missed: -{BROKEN} goodwill.</PhobosRadioOrder_BringTip>
+  <PhobosRadioOrder_Collect>We will make them; please collect</PhobosRadioOrder_Collect>
+  <PhobosRadioOrder_CollectTip>Their caravan comes on the day and calls ahead. Sell them the goods in the trade window, where they pay up to {PERCENT}% more for them. Missed: -{BROKEN} goodwill.</PhobosRadioOrder_CollectTip>
+  <PhobosRadioOrder_Decline>We cannot take this order</PhobosRadioOrder_Decline>
+  <PhobosRadioOrder_NoCaravans>{TOWN} sends no caravans to collect goods.</PhobosRadioOrder_NoCaravans>
+  <PhobosRadioOrder_PromiseWhat>the order of {GOODS}</PhobosRadioOrder_PromiseWhat>
+  <PhobosRadioOrder_CameToCollect>{FACTION} have come to collect their order: {GOODS}. They pay more for it in the trade window.</PhobosRadioOrder_CameToCollect>
+  <PhobosRadioOrder_Part>{TOWN} took {GOODS} of their order and paid {SILVER} silver. Still owed: {LEFT}.</PhobosRadioOrder_Part>
+  <PhobosRadioOrder_Done>{TOWN} have all of their order: {GOODS} ({GOODWILL} goodwill).</PhobosRadioOrder_Done>
+  <PhobosRadioOrder_Missed>The day for {TOWN}'s order has passed with {LEFT} still owed ({GOODWILL} goodwill).</PhobosRadioOrder_Missed>
+
+</LanguageData>

@@ -32,4 +32,19 @@
   <PhobosRadioTraderCall_LogCameAsAsked>{FACTION}'s caravan came in from {WAY}, as asked.</PhobosRadioTraderCall_LogCameAsAsked>
   <PhobosRadioTraderCall_Missed>The arriving {KIND} from {FACTION} mention calling ahead on the way here. They heard no reply.</PhobosRadioTraderCall_Missed>
 
+  <!-- 1b: goods they want; 1c: help on the road (Radio 0.340.0). -->
+  <PhobosRadio_SettingTraderHelpOnRoad>Traders ask for help on the road</PhobosRadio_SettingTraderHelpOnRoad>
+  <PhobosRadio_SettingTraderHelpOnRoadDesc>Now and then a trader calling ahead says a guard is hurt or a pack animal is lame. If you promise to meet them, the nearest free colonist who can doctor goes to treat them when they arrive. Help earns a little goodwill; saying nothing costs nothing.</PhobosRadio_SettingTraderHelpOnRoadDesc>
+  <PhobosRadioTraderCall_Wants>They are looking for {GOODS}, and will pay up to {PERCENT}% more for them while they are here.</PhobosRadioTraderCall_Wants>
+  <PhobosRadioTraderCall_HurtGuard>They say one of their guards is hurt, and ask whether someone can meet them with medicine.</PhobosRadioTraderCall_HurtGuard>
+  <PhobosRadioTraderCall_HurtAnimal>They say one of their pack animals is lame, and ask whether someone can meet them when they arrive.</PhobosRadioTraderCall_HurtAnimal>
+  <PhobosRadioTraderCall_AnswerHelp>We will meet you with medicine</PhobosRadioTraderCall_AnswerHelp>
+  <PhobosRadioTraderCall_HelpPromised>Already promised: the promise goes out with your answer.</PhobosRadioTraderCall_HelpPromised>
+  <PhobosRadioTraderCall_LogHelpChosen>Promise for {FACTION} waiting to be sent: we will meet them with medicine.</PhobosRadioTraderCall_LogHelpChosen>
+  <PhobosRadioTraderCall_LogSentHelp>{SENDER} told {FACTION} that someone will meet them with medicine.</PhobosRadioTraderCall_LogSentHelp>
+  <PhobosRadioTraderCall_LogHurtCame>{PAWN} of {FACTION} came in hurt from the road.</PhobosRadioTraderCall_LogHurtCame>
+  <PhobosRadioTraderCall_Meeting>{DOCTOR} is going to treat {PAWN}, as promised.</PhobosRadioTraderCall_Meeting>
+  <PhobosRadioTraderCall_LogNobodyToMeet>Nobody was free to treat {PAWN}, as promised.</PhobosRadioTraderCall_LogNobodyToMeet>
+  <PhobosRadioTraderCall_Thanked>{FACTION} thank you for seeing to {PAWN} ({GOODWILL} goodwill).</PhobosRadioTraderCall_Thanked>
+
 </LanguageData>

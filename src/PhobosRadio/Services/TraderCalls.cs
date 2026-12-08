@@ -5,6 +5,9 @@ using System.Reflection;
 using HarmonyLib;
 using Phobos.Framework.Incidents;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Trade;
+using Phobos.Framework.Work;
+using Verse.AI;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -29,6 +32,8 @@ public static class TraderCalls
 {
     /// <summary>Way in: the map's four edges by <see cref="Rot4"/> index, then the caravan packing spot, then their own way.</summary>
     public const int WaySpot = 4, WayOwn = 5, WayNone = -1;
+    /// <summary>Who is hurt on the road (1c): nobody, a guard, a pack animal.</summary>
+    public const int HurtNone = 0, HurtGuard = 1, HurtAnimal = 2;
     const int RetryTicks = GenDate.TicksPerDay;
 
     static readonly MethodInfo? resolveGeneral = AccessTools.Method(typeof(IncidentWorker_NeutralGroup), "TryResolveParmsGeneral");
@@ -100,6 +105,18 @@ public static class TraderCalls
         string text = "PhobosRadioTraderCall_Text".Translate(listener.LabelShort.Named("LISTENER"), faction.Name.Named("FACTION"), kind.Named("KIND"),
             time.Named("TIME"), map.Parent.LabelCap.Named("COLONY")).Resolve();
         if (!call.answersHeard) text += "\n\n" + "PhobosRadioTraderCall_Faint".Translate(faction.Name.Named("FACTION")).Resolve();
+        // 1b (Radio 0.340.0): goods they want, from the one rule the mail's orders use too; 1c: help on the road, now and then.
+        RadioRulesDef rules = RadioRulesDef.Current;
+        if (Rand.Chance(rules.traderWantsChance))
+            call.wanted = GoodsWanted.Pick(call.kind, faction.def.techLevel, Rand.RangeInclusive(1, rules.traderWantsMost), rules.traderWantsMadeShare);
+        if (call.wanted.Count > 0)
+            text += "\n\n" + "PhobosRadioTraderCall_Wants".Translate(GoodsWanted.Names(call.wanted).Named("GOODS"),
+                Mathf.RoundToInt((rules.traderWantsFactor - 1f) * 100f).Named("PERCENT")).Resolve();
+        if (RadioMod.Settings.traderHelpOnRoad && Rand.Chance(rules.traderHelpChance))
+        {
+            call.hurt = Rand.Bool ? HurtGuard : HurtAnimal;
+            text += "\n\n" + (call.hurt == HurtGuard ? "PhobosRadioTraderCall_HurtGuard" : "PhobosRadioTraderCall_HurtAnimal").Translate().Resolve();
+        }
         var letter = (ChoiceLetter_PhobosTraderCall)LetterMaker.MakeLetter("PhobosRadioTraderCall_Label".Translate(faction.Name.Named("FACTION")), text,
             RadioTraderCallDefOf.PhobosRadio_TraderCall, new LookTargets(map.Parent), faction);
         letter.callId = call.id;
@@ -154,6 +171,17 @@ public static class TraderCalls
             : "PhobosRadioTraderCall_LogChosen".Translate(faction, WayLabel(way).Named("WAY"))).Resolve());
     }
 
+    /// <summary>The player says someone will meet them with medicine (1c): sent with the answer.</summary>
+    public static void Help(int id)
+    {
+        if (Store?.Find(id) is not { hurt: > HurtNone, help: false, sent: false } call) return;
+        call.help = true;
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioTraderCall_LogHelpChosen".Translate(call.faction!.Name.Named("FACTION")).Resolve());
+    }
+
+    /// <summary>Whether the call asks for help on the road, and whether it was already promised.</summary>
+    public static (bool Asks, bool Promised) HelpOf(int id) => Store?.Find(id) is { } call ? (call.hurt > HurtNone, call.help) : (false, false);
+
     /// <summary>Whether the letter for this call can still be answered.</summary>
     public static bool Open(int id) => Store?.Find(id) is { sent: false } call && call.arriveTick > Find.TickManager.TicksGame;
 
@@ -163,7 +191,7 @@ public static class TraderCalls
     public static void Hourly()
     {
         if (Store is not { } store) return;
-        int now = Find.TickManager.TicksGame;
+        int now = Verse.Find.TickManager.TicksGame;
         foreach (TraderCall call in store.Calls.ToList())
         {
             if (call.map == null || !Find.Maps.Contains(call.map) || call.faction == null || call.faction.HostileTo(Faction.OfPlayer) || now > call.arriveTick + RetryTicks)
@@ -180,6 +208,7 @@ public static class TraderCalls
     static void Send(TraderCall call, Pawn sender)
     {
         call.sent = true;
+        if (call.help) RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioTraderCall_LogSentHelp".Translate(sender.LabelShort.Named("SENDER"), call.faction!.Name.Named("FACTION")).Resolve());
         NamedArgument who = sender.LabelShort.Named("SENDER"), faction = call.faction!.Name.Named("FACTION"), way = WayLabel(call.way).Named("WAY");
         bool own = call.way == TraderCalls.WayOwn;
         RadioLog.Add(RadioLogKind.Diplomacy, (own ? "PhobosRadioTraderCall_LogSentOwn".Translate(who, faction) : "PhobosRadioTraderCall_LogSent".Translate(who, faction, way)).Resolve());
@@ -206,6 +235,9 @@ public static class TraderCalls
         if (call == null) return;
         store.Close(call);
         NamedArgument who = faction.Name.Named("FACTION");
+        // 1b: what they asked for fetches more while they are here; 1c: who is hurt comes in hurt, and is met where the answer promised it.
+        if (call.wanted.Count > 0) store.Visit(new WantedVisit(faction, map, call.wanted, RadioRulesDef.Current.traderWantsFactor));
+        if (call.hurt > HurtNone) store.Hurt(parms, call.hurt, call.help && call.sent);
         if (call.missed)
         {
             Missed(call);
@@ -233,6 +265,110 @@ public static class TraderCalls
         Messages.Message(text, new LookTargets(call.map!.Parent), MessageTypeDefOf.NeutralEvent, historical: true);
         RadioLog.Add(RadioLogKind.Diplomacy, text);
         if (Seen.Wants("radio.trader-call-missed", null)) Seen.Note("radio.trader-call-missed", null, call.faction.Name);
+    }
+
+    // ---- 1b: a better price for what they want ----
+
+    [ThreadStatic] static bool pricing;
+
+    /// <summary>
+    /// The trade window's price for one row, raised where the trader on the other side wants it: only that trader's faction on that map, only
+    /// the wanted goods, only when the colony sells, and never above what the trader would sell the same thing for, so nothing can be bought
+    /// back and sold again at a profit. Every other mod's factor is already in the price it raises (the owner's lean, 8 Dec 2026;
+    /// docs/development/trade-price-mods.md).
+    /// </summary>
+    internal static float PriceFor(Tradeable row, TradeAction action, float price)
+    {
+        if (pricing || action != TradeAction.PlayerSells || Store is not { Visits.Count: > 0 } store || TradeSession.trader is not Pawn { Faction: { } faction } trader) return price;
+        if (row.ThingDef is not { } def || VisitFor(store, faction, trader.MapHeld, def) is not { } visit) return price;
+        pricing = true;
+        float cap;
+        try { cap = row.GetPriceFor(TradeAction.PlayerBuys); }
+        finally { pricing = false; }
+        float raised = price * visit.factor;
+        if (cap > 0f) raised = Mathf.Min(raised, cap);
+        return Mathf.Max(price, raised);
+    }
+
+    static WantedVisit? VisitFor(GameComponent_PhobosTraderCalls store, Faction faction, Map? map, ThingDef def)
+    {
+        int now = Verse.Find.TickManager.TicksGame;
+        foreach (WantedVisit visit in store.Visits)
+            if (visit.faction == faction && visit.map == map && now <= visit.until && visit.goods.Contains(def)) return visit;
+        return null;
+    }
+
+    /// <summary>A row is about to change hands: goods sold to a caravan collecting a town's order count towards it (MD3).</summary>
+    internal static void Selling(Tradeable row)
+    {
+        if (Store is not { Visits.Count: > 0 } store || row.ActionToDo != TradeAction.PlayerSells || TradeSession.trader is not Pawn { Faction: { } faction } trader) return;
+        if (row.ThingDef is not { } def || VisitFor(store, faction, trader.MapHeld, def) is not { orderAffair: > 0 } visit) return;
+        if (Seen.Wants("radio.trader-wanted-sold", trader)) Seen.Note("radio.trader-wanted-sold", trader, def.defName);
+        TownOrders.Collected(visit.orderAffair, def, row.CountToTransferToDestination);
+    }
+
+    /// <summary>Notes a sale of wanted goods for a trader's own wants (1b), for the test list.</summary>
+    internal static void NoteWanted(Tradeable row)
+    {
+        if (Store is not { Visits.Count: > 0 } store || row.ActionToDo != TradeAction.PlayerSells || TradeSession.trader is not Pawn { Faction: { } faction } trader) return;
+        if (row.ThingDef is { } def && VisitFor(store, faction, trader.MapHeld, def) is { orderAffair: 0 } && Seen.Wants("radio.trader-wanted-sold", trader))
+            Seen.Note("radio.trader-wanted-sold", trader, def.defName);
+    }
+
+    // ---- 1c: help on the road ----
+
+    /// <summary>Who was hurt on the road comes in hurt; where the player promised, the nearest free doctor goes to them with medicine.</summary>
+    internal static HelpOnRoad? HurtOne(List<Pawn> pawns, int hurt, bool met)
+    {
+        Pawn? victim = (hurt == HurtAnimal ? pawns.Where(static p => p.Spawned && p.RaceProps.Animal) : Enumerable.Empty<Pawn>())
+            .Concat(pawns.Where(static p => p.Spawned && p.RaceProps.Humanlike && p.TraderKind == null))
+            .Concat(pawns.Where(static p => p.Spawned && p.RaceProps.Humanlike)).FirstOrDefault();
+        if (victim?.Faction is not { } faction) return null;
+        // Authored: a wound or two that need tending and kill nobody.
+        DamageDef damage = victim.RaceProps.Animal ? DamageDefOf.Blunt : DamageDefOf.Cut;
+        for (int hit = Rand.RangeInclusive(1, 2); hit > 0; hit--) victim.TakeDamage(new DamageInfo(damage, Rand.Range(4f, 7f)));
+        NamedArgument who = victim.LabelShort.Named("PAWN"), from = faction.Name.Named("FACTION");
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioTraderCall_LogHurtCame".Translate(who, from).Resolve());
+        if (met) Meet(victim);
+        return new HelpOnRoad { pawn = victim, faction = faction, met = met };
+    }
+
+    static void Meet(Pawn victim)
+    {
+        Pawn? doctor = SendNearest.Find(victim, p => !p.WorkTypeIsDisabled(WorkTypeDefOf.Doctor) && p.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)
+            && p.CurJob is not { playerForced: true } && p.CurJob?.workGiverDef?.emergency != true);
+        Job? job = null;
+        if (doctor != null && victim.health.HasHediffsNeedingTend())
+        {
+            Thing? medicine = HealthAIUtility.FindBestMedicine(doctor, victim);
+            job = medicine == null ? JobMaker.MakeJob(JobDefOf.TendPatient, victim)
+                : medicine.SpawnedParentOrMe != medicine ? JobMaker.MakeJob(JobDefOf.TendPatient, victim, medicine, medicine.SpawnedParentOrMe)
+                : JobMaker.MakeJob(JobDefOf.TendPatient, victim, medicine);
+        }
+        if (doctor == null || job == null || !SendNearest.Order(doctor, job))
+        {
+            RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioTraderCall_LogNobodyToMeet".Translate(victim.LabelShort.Named("PAWN")).Resolve());
+            return;
+        }
+        string text = "PhobosRadioTraderCall_Meeting".Translate(doctor.LabelShort.Named("DOCTOR"), victim.LabelShort.Named("PAWN")).Resolve();
+        Messages.Message(text, new LookTargets(doctor, victim), MessageTypeDefOf.NeutralEvent, historical: false);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.trader-help-met", doctor)) Seen.Note("radio.trader-help-met", doctor, victim.LabelShort);
+    }
+
+    /// <summary>Once an hour: someone hurt who has been seen to is thanked for, a little goodwill; gone untended, nothing is lost. True when done with.</summary>
+    internal static bool LookedAfter(HelpOnRoad help)
+    {
+        if (help.pawn is not { Spawned: true, Dead: false } pawn || help.faction == null || help.faction.HostileTo(Faction.OfPlayer)) return true;
+        if (pawn.health.HasHediffsNeedingTend()) return false;
+        int goodwill = RadioRulesDef.Current.traderHelpGoodwill;
+        help.faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: false, canSendHostilityLetter: false);
+        string text = "PhobosRadioTraderCall_Thanked".Translate(help.faction.Name.Named("FACTION"), pawn.LabelShort.Named("PAWN"), goodwill.ToStringWithSign().Named("GOODWILL")).Resolve();
+        Messages.Message(text, new LookTargets(pawn), MessageTypeDefOf.PositiveEvent, historical: true);
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        if (Seen.Wants("radio.trader-help-thanked", pawn, help.met ? "met" : "unasked"))
+            Seen.Note("radio.trader-help-thanked", pawn, help.faction.Name, help.met ? "met" : "unasked", new[] { new KeyValuePair<string, double>("goodwill", goodwill) });
+        return true;
     }
 
     // ---- Ways in ----
@@ -267,6 +403,60 @@ public static class TraderCalls
     }
 }
 
+/// <summary>
+/// Goods somebody's caravan pays more for while it is on a map (Radio 0.340.0; NR9 1b, and MD3's goods a town collects): its faction, the map,
+/// the goods, by how much, and until when. Saved; dropped when its time is up.
+/// </summary>
+public sealed class WantedVisit : IExposable
+{
+    public Faction? faction;
+    public Map? map;
+    public List<ThingDef> goods = new();
+    public float factor = 1f;
+    public int until;
+    /// <summary>The town's order (MD3) whose goods these are, by its letter's affair; 0 for a trader's own wants.</summary>
+    public int orderAffair;
+
+    public WantedVisit() { }
+
+    public WantedVisit(Faction faction, Map map, List<ThingDef> goods, float factor, int orderAffair = 0)
+    {
+        this.faction = faction;
+        this.map = map;
+        this.goods = goods.ToList();
+        this.factor = factor;
+        this.orderAffair = orderAffair;
+        until = Find.TickManager.TicksGame + Mathf.RoundToInt(RadioRulesDef.Current.traderVisitHours * GenDate.TicksPerHour);
+    }
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref faction, "faction");
+        Scribe_References.Look(ref map, "map");
+        Scribe_Collections.Look(ref goods, "goods", LookMode.Def);
+        Scribe_Values.Look(ref factor, "factor", 1f);
+        Scribe_Values.Look(ref until, "until");
+        Scribe_Values.Look(ref orderAffair, "orderAffair");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) goods ??= new List<ThingDef>();
+        goods?.RemoveAll(static def => def == null);
+    }
+}
+
+/// <summary>Somebody of a caravan who came in hurt (1c), until they are seen to or gone. Saved.</summary>
+public sealed class HelpOnRoad : IExposable
+{
+    public Pawn? pawn;
+    public Faction? faction;
+    public bool met;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref pawn, "pawn");
+        Scribe_References.Look(ref faction, "faction");
+        Scribe_Values.Look(ref met, "met");
+    }
+}
+
 /// <summary>A trader's call ahead, while its caravan is on the way (Radio 0.339.0). Saved; removed when it arrives or gives up.</summary>
 public sealed class TraderCall : IExposable
 {
@@ -285,6 +475,11 @@ public sealed class TraderCall : IExposable
     /// <summary>Nobody heard the call (an asked-for trader); the caravan says so when it arrives.</summary>
     public bool missed;
     public string heardBy = "";
+    /// <summary>Goods they said they want (1b), told in the call.</summary>
+    public List<ThingDef> wanted = new();
+    /// <summary>Who is hurt on the road (1c), and whether the player promised to meet them.</summary>
+    public int hurt;
+    public bool help;
 
     public void ExposeData()
     {
@@ -299,6 +494,11 @@ public sealed class TraderCall : IExposable
         Scribe_Values.Look(ref answersHeard, "answersHeard");
         Scribe_Values.Look(ref missed, "missed");
         Scribe_Values.Look(ref heardBy, "heardBy", "");
+        Scribe_Collections.Look(ref wanted, "wanted", LookMode.Def);
+        Scribe_Values.Look(ref hurt, "hurt");
+        Scribe_Values.Look(ref help, "help");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) wanted ??= new List<ThingDef>();
+        wanted?.RemoveAll(static def => def == null);
     }
 }
 
@@ -306,9 +506,48 @@ public sealed class TraderCall : IExposable
 public class GameComponent_PhobosTraderCalls : GameComponent
 {
     List<TraderCall> calls = new();
+    List<WantedVisit> visits = new();
+    List<HelpOnRoad> helped = new();
+    /// <summary>Caravans coming in this tick with someone hurt: the game fills their list as it spawns them. Never saved (a tick at most).</summary>
+    readonly List<(List<Pawn> Pawns, int Hurt, bool Met, int Since)> arriving = new();
+
+    public IReadOnlyList<WantedVisit> Visits => visits;
+
+    public void Visit(WantedVisit visit)
+    {
+        visits.RemoveAll(old => old.faction == visit.faction && old.map == visit.map && old.orderAffair == visit.orderAffair);
+        visits.Add(visit);
+    }
+
+    public void Hurt(IncidentParms parms, int hurt, bool met)
+    {
+        parms.storeGeneratedNeutralPawns ??= new List<Pawn>();
+        arriving.Add((parms.storeGeneratedNeutralPawns, hurt, met, Verse.Find.TickManager.TicksGame));
+    }
+
+    const int LookTicks = 60;
+
+    public override void GameComponentTick()
+    {
+        int now = Verse.Find.TickManager.TicksGame;
+        if (now % LookTicks != 0) return;
+        for (int i = arriving.Count - 1; i >= 0; i--)
+        {
+            (List<Pawn> pawns, int hurt, bool met, int since) = arriving[i];
+            if (pawns.Count == 0 && now - since < GenDate.TicksPerHour) continue;
+            arriving.RemoveAt(i);
+            if (pawns.Count > 0 && TraderCalls.HurtOne(pawns, hurt, met) is { } help) helped.Add(help);
+        }
+        if (now % GenDate.TicksPerHour != 0) return;
+        visits.RemoveAll(visit => visit.faction == null || visit.map == null || now > visit.until);
+        for (int i = helped.Count - 1; i >= 0; i--)
+            if (TraderCalls.LookedAfter(helped[i])) helped.RemoveAt(i);
+    }
     int nextId = 1;
 
     public GameComponent_PhobosTraderCalls(Game game) { }
+
+    public static GameComponent_PhobosTraderCalls? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosTraderCalls>();
 
     public IReadOnlyList<TraderCall> Calls => calls;
 
@@ -328,10 +567,16 @@ public class GameComponent_PhobosTraderCalls : GameComponent
         base.ExposeData();
         Scribe_Collections.Look(ref calls, "PhobosRadio_TraderCalls", LookMode.Deep);
         Scribe_Values.Look(ref nextId, "PhobosRadio_TraderCallNextId", 1);
+        Scribe_Collections.Look(ref visits, "PhobosRadio_WantedVisits", LookMode.Deep);
+        Scribe_Collections.Look(ref helped, "PhobosRadio_HelpOnRoad", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             calls ??= new List<TraderCall>();
             calls.RemoveAll(call => call.faction == null || call.map == null || call.kind == null || call.faction.HostileTo(Faction.OfPlayer));
+            visits ??= new List<WantedVisit>();
+            visits.RemoveAll(static visit => visit.faction == null || visit.map == null || visit.goods.Count == 0);
+            helped ??= new List<HelpOnRoad>();
+            helped.RemoveAll(static help => help.pawn == null || help.faction == null);
         }
     }
 }
@@ -348,6 +593,9 @@ public class ChoiceLetter_PhobosTraderCall : ChoiceLetter_PhobosOffer
         get
         {
             Map? map = TraderCalls.MapOf(callId);
+            (bool asks, bool promised) = TraderCalls.HelpOf(callId);
+            if (asks) yield return Answer("PhobosRadioTraderCall_AnswerHelp".Translate().Resolve(), () => TraderCalls.Help(callId),
+                promised ? "PhobosRadioTraderCall_HelpPromised".Translate().Resolve() : null, keepsLetter: true);
             for (int way = 0; way <= TraderCalls.WayOwn; way++)
             {
                 int pick = way;
@@ -372,4 +620,27 @@ public static class RadioTraderCallDefOf
     public static LetterDef PhobosRadio_TraderCall = null!;
 
     static RadioTraderCallDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioTraderCallDefOf));
+}
+
+/// <summary>
+/// The better price for goods a caravan wants (Radio 0.340.0, NR9 1b): a postfix on the trade window's price for a row, run last so every
+/// other mod's factor is already in it (RimMarket, RimPacts, Vanilla Gravship Expanded, Ascension Megacorp; docs/development/trade-price-mods.md).
+/// It only ever raises a colony sale, and never above the trader's own price for the same thing.
+/// </summary>
+[HarmonyPatch(typeof(Tradeable), nameof(Tradeable.GetPriceFor))]
+internal static class Patch_Tradeable_GetPriceFor_Wanted
+{
+    [HarmonyPriority(Priority.Last)]
+    static void Postfix(Tradeable __instance, TradeAction action, ref float __result) => __result = TraderCalls.PriceFor(__instance, action, __result);
+}
+
+/// <summary>Counts goods sold to a caravan collecting a town's order (MD3), as each row changes hands. A prefix that never skips: it reads the count first.</summary>
+[HarmonyPatch(typeof(Tradeable), nameof(Tradeable.ResolveTrade))]
+internal static class Patch_Tradeable_ResolveTrade_Orders
+{
+    static void Prefix(Tradeable __instance)
+    {
+        TraderCalls.NoteWanted(__instance);
+        TraderCalls.Selling(__instance);
+    }
 }

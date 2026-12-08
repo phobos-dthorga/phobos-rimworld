@@ -4,6 +4,13 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.550.0] - 2026-12-08 - Draft
+
+### For modders
+
+- **One rule for goods somebody wants** (GoodsWanted, in the Framework's core): what a trader or a town asks for and how many, made goods
+  first where asked. The Radio Framework's trader calls and production orders use it, and goods ordered from towns will.
+
 ## [0.549.0] - 2026-12-08 - Draft
 
 ### Added

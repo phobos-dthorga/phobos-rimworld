@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- MD3 production orders by mail (Radio 0.340.0). The words are agent-authored, for the owner's review. -->
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownOrder</defName>
+    <label>a production order</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterOrder</workerClass>
+    <from>Town</from>
+    <weight>2</weight>
+    <everyDays>12</everyDays>
+    <kind>PhobosRadio_TownAsks</kind>
+    <grade>Priority</grade>
+    <words>PhobosRadio_TownOrderWords</words>
+    <facts><li>goods</li><li>days</li><li>price</li></facts>
+    <answerDays>4</answerDays>
+    <thenDays>1~2</thenDays>
+    <goodwill>6</goodwill>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownOrderWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->An order: [goods]</li>
+        <li>r_subject->Could you make us [goods]?</li>
+        <li>r_letter->[hello]\n\n[why] [ask]\n\n[bye]</li>
+        <li>why->Word is your people make good things, and we have work that needs them.</li>
+        <li>why->Our own workshop cannot keep up this [season], and we would rather buy from neighbours than from strangers.</li>
+        <li>why->We have a season's work ahead of us and not enough of what it takes.</li>
+        <li>ask->We would like [goods] within [days] days, and we will pay [price] silver for them.</li>
+        <li>ask->Our offer: [price] silver for [goods], delivered within [days] days.</li>
+        <li>r_endsubject->The order is in</li>
+        <li>r_endsubject->Thank you for [goods]</li>
+        <li>r_end->[hello]\n\nEverything arrived and has been counted twice. We will write again when we need more.\n\n[bye]</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Framework.Mail.PhobosMailPromiseDef>
+    <defName>PhobosRadio_PromiseOrder</defName>
+    <label>an order</label>
+    <description>A town's production order the colony accepted, kept when all of the goods have reached the town or its caravan.</description>
+    <days>14</days>
+  </Phobos.Framework.Mail.PhobosMailPromiseDef>
+
+</Defs>

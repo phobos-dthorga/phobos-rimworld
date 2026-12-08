@@ -334,6 +334,8 @@ public sealed class RadioTraderOrder : IExposable
     public bool free;
     /// <summary>It has called ahead, heard or not (Radio 0.339.0, NR9).</summary>
     public bool calledAhead;
+    /// <summary>The town's production order (MD3) this caravan comes to collect, by its letter's affair; 0 for none (Radio 0.340.0).</summary>
+    public int orderAffair;
 
     public RadioTraderOrder() { }
 
@@ -360,6 +362,7 @@ public sealed class RadioTraderOrder : IExposable
         Scribe_Values.Look(ref byWord, "byWord");
         Scribe_Values.Look(ref free, "free");
         Scribe_Values.Look(ref calledAhead, "calledAhead");
+        Scribe_Values.Look(ref orderAffair, "orderAffair");
     }
 }
 
@@ -440,6 +443,7 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
         var parms = new IncidentParms { target = map, faction = order.faction, traderKind = order.kind, forced = true };
         TraderCalls.Arriving(parms, storyteller: false);
         if (!IncidentDefOf.TraderCaravanArrival.Worker.TryExecute(parms)) return false;
+        if (order.orderAffair > 0) TownOrders.Arrived(order, map);
         if (order.byWord)
         {
             if (Seen.Wants("radio.ask-caravan", null, "arrived")) Seen.Note("radio.ask-caravan", null, order.faction!.Name + ", asked of " + order.from, "arrived");

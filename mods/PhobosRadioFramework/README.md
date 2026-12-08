@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.339.1, built 8 December 2026 for House D'thorga.
+Version 0.340.0, built 8 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -228,6 +228,8 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Travellers and neighbours warn of raids in person | When no radar or radio warned of a raid, visitors on your map, or a nearby town your radio cannot reach, may have seen the raiders: about one time in three they warn you, and the raid comes half as much later as a radio warning gives | On |
 | Raiders' radios can be overheard | Raiders from a faction that keeps radios talk as they come: with someone on watch and a station that hears them, the raid is held back about two hours with a warning (how many and which side on a good line, only that something comes on a poor one). Raiders dropping from orbit are left to radar | On |
 | Traders call ahead by radio | A trader caravan from a town that keeps radios calls a few hours before it arrives. If someone on watch hears it, you choose where it comes in, and a colonist at a station sends the answer; if nobody hears, the caravan says so when it arrives | On |
+| Traders ask for help on the road | Now and then a trader calling ahead says a guard is hurt or a pack animal is lame; promise to meet them and your nearest free doctor treats them when they arrive (+4 goodwill). Saying nothing costs nothing | On |
+| Towns send production orders | Friendly towns write asking you to make goods by a day for a quoted price; bring them, have their caravan collect, or decline. An accepted order missed costs 8 goodwill | On |
 | Far factions call you | How often a faction far across the planet calls your HF station with news, a trader for nothing or a request for help: never, or about every 5, 10 or 20 days | 10 days |
 | Call hostile factions | Hostile factions with a radio can be called, to ask for peace or pay their raiders to leave; silver is paid only if they agree | On |
 | Dare hostile factions to attack | Adds a choice on those calls that brings a raid from them within a day | Off |

@@ -447,6 +447,19 @@
       "they came in as asked": ["radio.trader-call-came"]
     }},
     "2125": [{"key": "radio.trader-call-missed"}],
+    "2126": [{"key": "radio.trader-wanted-sold"}],
+    "2127": {"parts": {
+      "a doctor goes": ["radio.trader-help-met"],
+      "thanked": [{"key": "radio.trader-help-thanked", "variant": "met"}]
+    }},
+    "2128": {"parts": {
+      "accepted": [{"key": "radio.town-order", "variant": "bring"}],
+      "kept": [{"key": "radio.town-order", "variant": "kept"}]
+    }},
+    "2129": {"parts": {
+      "accepted": [{"key": "radio.town-order", "variant": "collect"}],
+      "they came": [{"key": "radio.town-order", "variant": "collect came"}]
+    }},
     "2120": [{"key": "radio.radar-bursts"}],
     "2122": {"parts": {
       "speed and heading": ["radio.carried-radar-track"],

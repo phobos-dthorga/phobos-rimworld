@@ -128,6 +128,11 @@ public abstract class WorldLetterAsks : WorldLetterWorker
     /// <summary>Whether it still waits for them, whatever has been written since.</summary>
     public bool Wants(WorldAffair affair) => affair.came && affair.outcome.Length == 0 && affair.answer != "no" && (affair.until > Now || affair.answer.Length > 0);
 
+    /// <summary>How many are still wanted (Radio 0.340.0: an order counts what came already).</summary>
+    public virtual int Remaining(WorldAffair affair) => affair.count;
+    /// <summary>Whether a caravan may hand over part of them (MD3's orders pay a part in part).</summary>
+    public virtual bool TakesPart => false;
+
     /// <summary>A caravan offers them: whether anybody takes them.</summary>
     public virtual bool Takes(WorldAffair affair, Caravan caravan) => true;
     /// <summary>They are there; by no caravan for a gift.</summary>

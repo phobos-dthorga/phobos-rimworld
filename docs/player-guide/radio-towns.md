@@ -122,6 +122,20 @@ RimPacts and other mods let factions take each other's towns. **Nothing of ours 
 
 Setting: **Neighbours ask for help (by radio, or by runner)**, on.
 
+### Production orders
+
+**By mail, a friendly town may order goods**, mostly things your colony makes: how many, by which day, and the price.
+
+| Answer | What happens |
+| --- | --- |
+| **We will make them and bring them** | A caravan of yours hands them over at the town (its "hand over" button). **Paid part by part**, so you can take some now and the rest later |
+| **We will make them; please collect** | Their caravan comes on the day and calls ahead. **Sell them the goods in the trade window**, where they pay more for them. Greyed, with the reason, for a town that sends no caravans |
+| **We cannot take this order** | Nothing |
+
+- **Accepted, it is a promise**: kept, **+6 goodwill** and a thank-you letter; **missed, -8 goodwill**.
+
+Setting: **Towns send production orders**, on.
+
 ### Favours owed to you
 
 **A faction at 100 goodwill cannot think better of you, so it owes you instead.** Every 12 goodwill that had no room is one favour: **a trader caravan for nothing, or up to 12 goodwill off what they send you**.
@@ -143,7 +157,13 @@ Setting: **Neighbours ask for help (by radio, or by runner)**, on.
 - **A faint call** may mean they never hear your answer: the log says "no reply heard".
 - **Nobody heard?** The caravan tells you on arrival that it called and nobody answered.
 
-Setting: **Traders call ahead by radio**, on.
+- **Goods they want:** a call may name up to three things they are looking for. **They pay up to a quarter more for those while they
+  are here**, in the trade window, never more than they sell the same thing for.
+- **Help on the road:** now and then a guard is hurt or a pack animal lame. Press **We will meet you with medicine** before you answer
+  where to come in. When they arrive, **your nearest free colonist who can doctor goes to treat them**: **+4 goodwill** once treated.
+  Saying nothing costs nothing.
+
+Settings: **Traders call ahead by radio**, on; **Traders ask for help on the road**, on.
 
 ## Where the radio cannot reach
 

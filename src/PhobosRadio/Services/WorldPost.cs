@@ -533,7 +533,8 @@ public static class WorldPost
                 icon = thing.uiIcon, iconAngle = thing.uiIconAngle, defaultIconColor = thing.uiIconColor,
                 action = () => HandOver(affair, asks, caravan),
             };
-            if (has < affair.count) give.Disable("PhobosRadioWorldPost_HandOverFew".Translate(Amount(thing, affair.count).Named("GOODS"), has.Named("HAVE")).Resolve());
+            int wanted = asks.Remaining(affair);
+            if (has < wanted && !(asks.TakesPart && has > 0)) give.Disable("PhobosRadioWorldPost_HandOverFew".Translate(Amount(thing, affair.count).Named("GOODS"), has.Named("HAVE")).Resolve());
             yield return give;
         }
     }
@@ -541,13 +542,15 @@ public static class WorldPost
     static void HandOver(WorldAffair affair, WorldLetterAsks asks, Caravan caravan)
     {
         if (!affairs.Contains(affair) || !asks.Wants(affair) || !OthersCode.Ask(affair.def!, () => asks.Takes(affair, caravan), false)) return;
-        int left = affair.count;
+        int wanted = asks.Remaining(affair), left = wanted;
         foreach (Thing thing in CaravanInventoryUtility.TakeThings(caravan, thing =>
         {
             int take = thing.def == affair.thing ? Mathf.Min(left, thing.stackCount) : 0;
             left -= take;
             return take;
         })) thing.Destroy();
+        // Radio 0.340.0 (MD3): how many were really handed over, for a letter that takes a part.
+        affair.say[TownOrders.FactHanded] = (wanted - left).ToString(System.Globalization.CultureInfo.InvariantCulture);
         OthersCode.Run(affair.def!, () => asks.Brought(affair, caravan));
     }
 
