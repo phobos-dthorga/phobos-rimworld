@@ -1,0 +1,341 @@
+# A living economy (9 Dec 2026)
+
+**Status (9 Dec 2026):** design only; nothing is built, by the owner's card ("Design only for now"). Eight cards answered
+[below](#the-owners-cards-9-dec-2026). Each slice waits for the owner's word.
+
+**Where it came from:** the owner, 9 Dec 2026, answering the loan-interest card of [MD18](mail-and-data-connections.md#a-living-economy-the-owners-direction-9-dec-2026-not-designed-yet):
+"Daily interest and I want to implement, eventually, a reasonably realistic economy as part of the living world mechanism we are developing
+that reacts to events at appropriate scales as they happen. There'll be booms, busts, recessions, perhaps a stock market even, and so on and
+so forth. It will all be interconnected as well so one system bounces off another and they all go several levels deep into each other." On
+missed loans: each consequence "chosen as appropriate and reacts accordingly as measured for the situation at hand, perhaps even by how the
+economy is even performing currently too". [O]
+
+Then, the same day, on seeing that the economy already in their game is a dice roll: **"I want the three-state cycle (Normal, Boom, or
+Recession) to NOT be random but instead be driven by real, honest, data."** And: **"That should be the case wherever possible and in cases
+where it's the exception, there should be a strong, valid, reason."** [O]
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read
+in the game's code, our code or another mod's code; **[sum]** worked out by hand. Every figure marked [A] is a ballpark to tune in play.
+
+## Read this first
+
+- **Honest data, never dice** [O]. Every boom, recession and price move here has a cause in the game that a player could trace: a harvest
+  that failed on that town's real ground, trade that really moved or was really robbed, a town really hit. **Where randomness stays, this
+  record names it and gives the strong reason beside it** ([the list](#where-randomness-stays)). Today the list of our own dice is empty.
+  **It is a shared rule for every game since 9 Dec 2026** [O, by card]: phobos-modkit 1.223.0, `external/phobos-modkit/rules/designs.md`
+  ("Honest data, not dice"), in force here when this repository's pin next moves.
+- **The owner means to retire RimPacts once ours is greater than it** [O, 9 Dec 2026: "I will likely be disabling RimPacts at one point,
+  as soon as ours becomes greater than it. There'll likely be a migration module of some sort too for players like myself who wish to
+  migrate from RimPacts and to our own mod(s)."] So **ours must stand whole without RimPacts**: every effect RimPacts' economy has (prices,
+  traders' silver, how often traders come, tributes, road risk) needs a form of ours, used when RimPacts is absent (EC8, EC9, EC18), and
+  a way to carry a save's RimPacts state across (EC19).
+- **Graphs matter here** [O, 9 Dec 2026: "Graphs will be important too to such features as these"]. [What we have and what is needed](#graphs).
+- **RimPacts already runs an economy in the owner's game, and it is dice** [C]. Each quarter (15 days by its setting) Normal turns to Boom
+  20 times in 100 and to Recession 20 times in 100; Boom or Recession goes back to Normal 40 in 100, plus 10 for each quarter it has lasted.
+  Nothing in the world causes it. It moves prices, traders' silver, how often traders come, tributes and road risk ([below](#rimpacts-wowgag)).
+  **So "never two markets quietly disagreeing" is first about RimPacts, not VTE.**
+- **The owner's world is in a RimPacts World War now** (the Rim Accord against the Red Horizon Bloc, since tick 47,760,001; read from the
+  newest save, PG18, 9 Dec 2026) [C]. A World War freezes RimPacts' economy: no turns while it lasts. Its saved state has no value, so it is
+  the default, Normal.
+- **Vanilla Trading Expanded is subscribed but off** in the owner's game ([owner-mod-list.md](owner-mod-list.md)). Its stock market and news
+  are dice too ([below](#vanilla-trading-expanded-oskar-potocki-and-taranchuk)). Its ties come last.
+- **The loans' "mood" is a hardship figure** [C]: 1 is ordinary, **above 1 is hard times** (dearer, less lent, sooner steps), below 1 good
+  times. `LoanRule` holds it between 0.25 and 4. The economy's first output is this figure, per town.
+- **The economy never adds or forces a threat** (the storyteller rule, `src/AGENTS.md`). It may give a raid the storyteller chose a reason
+  ("they come from the hungry valley"); it never makes one, sizes one or brings one sooner.
+- **A RimWorld year is 60 days**: a quadrum (15 days) is the economy's quarter, and the game's own seasons and RimPacts' quarter line up with
+  it [C]. Real business cycles run some years; in game years that is a fitting length for a colony that lives 10 to 20 of them (the
+  owner's save is at 19.2 years).
+
+## What exists today [C]
+
+### Ours
+
+| Piece | Where | What it gives the economy |
+| --- | --- | --- |
+| **The loans' mood seam** | `CreditUnion.Mood()` (returns 1), `LoanRule` (`Limit`, `DailyInterest`, `StepAfter`, `GoodwillLoss` all take it) | The one place that already asks "how are times". Nothing in loans needs rewriting |
+| **Credit unions' vaults** | `CreditUnion.cs`: each account's town keeps a saved vault | A town's money, as a saved figure |
+| **Towns' savings** (LR29) | `TownSavings`: a town puts by a figure per person per year, plus trade, gifts; raids take 30 to 60 in 100 | A town's income, already accrued by its size |
+| **Market memory** (MD17 #4) | `MarketMemory`, `MarketMemoryRule`: towns remember the colony's orders; short goods, dearer neighbours, regulars | Demand, and the colony's own pull on a market |
+| **Trade at a town** | `TownSavings.Traded`, from the `TradeDeal.TryExecute` patch (`TownTradePatch`) | The colony's trades, by value, already counted |
+| **Traffic on the ground** (LR32-LR38) | `GameComponent_PhobosGroundTraffic`, `GroundHabits`: real world objects between towns, weekly runs, the week they do not come, robbed or met | Goods really moving, and goods really lost |
+| **Town sizes** (LR28) | `TownKinds`: Custom Base Framework's kinds, or ours | How many people make and buy |
+| **Towns hurt and changing hands** | `SkyCrossfire` (LR11 hits), `TownOwners` (LR30), `TownSavings.Lost`, `NuclearSky`, `CreditUnion.Fell` | Shocks |
+| **The telescope's market tie** | `TelescopeMarket`: a seen rock becomes VTE news, the price falls on landing and comes back | The pattern for honest events feeding VTE |
+| **VTE's banks** | `VteBanks` (Radio 0.361.0, session 7b, being committed) | Reading and writing VTE by name, standing down when it is missing |
+
+**Not yet anywhere:** a mark that a town is besieged (MD18's freeze waits for one), and any record of a town's output over time.
+
+### RimPacts (wowgag)
+
+**wowgag's [[WG] RimPacts - Diplomacy Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3762723122)**, active in the owner's
+list. Read in its decompiled 16 Nov 2026 build; **the members below are unchanged in the installed 7 Dec 2026 build** (compared member by
+member with `assembly-archive.py compare RimPacts.dll --back 6 --show`, 9 Dec 2026). No public source was found for it
+([trade-price-mods.md](trade-price-mods.md)). Its figures are its authored balance, not ours.
+
+| What | How it works | Where |
+| --- | --- | --- |
+| **One economy for the whole world**: Normal, Boom, Recession | A dice roll each quarter, as in "Read this first"; a letter and a chronicle line when it turns. Frozen while a World War lasts | `WorldComponent_RimPacts.EconomyQuarterTick`, `EconomyRecoverChance`, `WorldWarFreezesEconomy` |
+| What a Boom or Recession does | Prices +5 in 100 or -8 in 100; traders' silver x1.25 or x0.6; how often traders come x1.2 or x0.65; tributes x1.1 or x0.8; road risk x1.5 in a recession; trade-company upgrades blocked in a recession | `EcoPriceOffset`, `EcoTraderSilverMult`, `EcoTradeFreqMult`, `EcoTributeMult`, `EcoRouteRiskMult`, `TradeExUpgradeBlock` |
+| **Prices by faction and goods kind** | Six kinds: raw, food, medicine, weapons, apparel, luxury. A faction's factor is its tech level's base, a fixed lean per faction, a slow drift between quarters (seeded dice), the economy's offset, the World War's stage (early +12 in 100, mid +5, late -25), a world event's offset and treaty offsets, held to 0.8 to 1.2. Weapons and medicine dearer at war | `RptMarketUtility.FactionFactor`, `PriceFactor`, `Drift`; `WorldWarStagePriceOffset` |
+| **World events, per faction** | Eight kinds by weighted dice (a good harvest, a find of ore, a specialty, a golden age; a plague, a famine, a crash of all prices, a shortage of raw goods), each with a change of the faction's power and a price offset by goods kind, for 15 days, at a random faction, at most one every 40 days | `RptTuning.WorldEvents`, `FireWorldEvent`, `WorldEventCatOffset` |
+| Economic pressure | Only under an embargo: a faction's pressure grows toward a target set by its tech level and ties | `EconomicPressure`, `EconomicTarget`, `EconomicExposure` |
+| Wars | Its own list of who is at war with whom, and World Wars between two blocs with stages | `RptMarketUtility.IsAtWar`, `ww*` fields |
+
+### Vanilla Trading Expanded (Oskar Potocki and Taranchuk)
+
+**Oskar Potocki and Taranchuk's [Vanilla Trading Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2785616901)**, off in the
+owner's game; read in its public 1.6 source (the folder its 1.7 build loads). Its banks, loans and contracts are studied in
+[vte-banking-study.md](vte-banking-study.md). For the economy: **companies start at a random value of 5 to 1,000**
+(`Company` constructor), **news comes at random** (`TradingManager.GameComponentTick`, by its news rate) and moves a company's value or a
+good's price by a random amount (`RandomPriceImpact`, `AffectPriceRandomly`, `SeasonalPriceUpdates`, `DoPriceRebalances`). The colony's own
+sales and purchases also move prices (`ProcessPlayerTransactions`), by chance and a random amount. Its `StatWorker.GetBaseValueFor` prefix
+changes market value for the whole game.
+
+### RimMarket (BenFD and Tomson Johnson)
+
+**BenFD and Tomson Johnson's [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660)**, active: haggling, market
+reputation, wanted notices and convoys on the road ([vte-banking-study.md](vte-banking-study.md#wanted-notices)). It has no economy state;
+its convoys arriving or lost are trade an honest economy could count. RimPacts already has a bridge to it (`RptRimMarketBridge`).
+
+## Where randomness stays
+
+The owner's rule [O]: honest data wherever possible; an exception needs a strong, valid reason, written here.
+
+| Where | Kept? | The reason |
+| --- | --- | --- |
+| The economy's own rules (output, trend, verdicts, spill, prices, mood) | **No dice** [A] | Every input is a game fact; the sums are fixed rules |
+| The weather of towns far from any map | **Not ours to keep or drop**: the game works out every tile's temperature, with its own day-to-day variation, without a map [C] | That is the world's weather. We read it as data and add nothing. The game simulates no storms or rain off a map, so **the economy uses no off-map storms at all**, rather than inventing them |
+| What people say about the economy (radio reports, two towns that disagree) | **No dice** [A] | Reports differ by **what each place has seen and how old its news is**: a far town hears late. That is honest and needs no draw |
+| A new save, or this mod added to a running one | **No dice** [A] | Every town starts on its trend, from what the save holds that day. It has no history before; it is not invented |
+| RimPacts' and VTE's own draws | **Theirs** | Where a tie lets our measured state stand in for their roll, the cards ask whether it should |
+| Our existing living-region draws: storms on masts (LR3), random trips (LR32), the week a run does not come (LR36, 5 in 100), a flight that does not come (LR9) | **To change when next touched** | The shared rule reaches them ([card 3](#the-owners-cards-9-dec-2026)): each is made honest, or given its strong reason, when its row is next worked on, with the living region's record. Trips can follow real demand once the economy exists (EC12) |
+
+## How it works
+
+### A town's output, measured
+
+Once a day each town gathers what happened to it; once a quadrum its **output** is summed, and set against its own **trend**. [A]
+
+| Measure | From | Honest because |
+| --- | --- | --- |
+| **Harvest** | The share of the quadrum's days the town's tile was in growing temperatures, by the game's own temperature for that tile and day, against the same quadrum's share on that tile's ordinary seasonal curve; less under world-wide conditions that stop plants (a volcanic winter, toxic or nuclear fallout where the game holds them for the world or a nearby map); less by the tile's pollution | A cold spring there really was cold. A town on rich warm ground and one on tundra differ by their ground |
+| **Trade** | Worth that moved through the town: our ground traffic arriving (LR32-LR36), the colony's trades and orders there (`TownSavings.Traded`, MD17), RimMarket's convoys arriving, where present | Only what arrived counts; robbed goods count as lost (LR37) |
+| **Damage** | Hits (LR11), a change of owner (LR30), a nuclear strike, people lost, its faction at war (RimPacts' real wars, else the game's hostility), a neighbour fallen | Each is something that happened |
+| **Money** | The credit union's vault, loans paid out, repaid and missed (MD18), the town's savings (LR29) | Saved figures, not guesses |
+| **Size** | People, by the town's kind (LR28) | A city makes and buys more than a vicus |
+
+**Output** = people x (a base of crafts and services + harvest + trade) x (1 - damage), in silver a quadrum [A: base and weights to tune;
+the base keeps a town of no trade and no farms from reading zero]. **Trend** = the average of its last 8 quadrums (two game years) [A],
+started at the first quadrum's output. **Gap** = output against trend, as a share.
+
+### Verdicts: Boom, Normal, Recession
+
+Worked out for each town, each faction (its towns summed), the region round each home (the towns that really trade with it) and the world.
+
+| Verdict | When [A] | Real-world grounding |
+| --- | --- | --- |
+| **Recession** | Output fell two quadrums running, or the gap is below -4 in 100 | "Two quarters of falling output" is a common rule of thumb; the US NBER's dating committee instead judges a broad, lasting fall. From general knowledge; not checked against a source for this record |
+| **Boom** | The gap above +5 in 100 for two quadrums running | Output well above its trend for a while |
+| **Normal** | Otherwise. **Leaving** a verdict needs the gap back halfway to zero (hysteresis), so a verdict does not flicker | |
+
+### Several levels deep, with damping
+
+```mermaid
+flowchart LR
+  subgraph Facts[What happened]
+    W[Tile temperatures, world conditions, pollution]
+    T[Traders arrived or robbed]
+    C[Colony's trades, orders, loans]
+    D[Hits, falls, wars, strikes]
+  end
+  W --> H[Harvest]
+  T --> TR[Trade]
+  C --> TR
+  D --> DM[Damage]
+  H --> O[Town output]
+  TR --> O
+  DM --> O
+  O --> V[Town verdict and gap]
+  O -- its purchases, by real trade shares, one quadrum later --> TR2[Neighbours' trade]
+  TR2 --> O2[Neighbours' output]
+  V --> F[Faction verdict]
+  F --> Wd[World verdict]
+  V --> M[Hardship: the loans' mood]
+  M --> L[What the credit union lends]
+  L --> C
+  V --> P[Prices by goods kind]
+  V --> S[Traders' silver and trips]
+  S --> T
+  Wd -. when RimPacts is active .-> RP[RimPacts' economy state]
+  V --> N[Reports by radio, the Ledger]
+```
+
+- **Spill** [A]: a town in trouble buys less from its partners, by **the share of its trade each partner really had** in the last two
+  quadrums, one quadrum later. That reaches their output, and from there their partners', each step smaller since no town buys all of a
+  partner's output.
+- **Damping** [A]: each step passes on at most the partner's share (below 1), a quadrum late; a town's loss passes along once a quadrum, never
+  back to where it came from in the same quadrum; and every factor that follows a verdict is held to a span (prices 0.8 to 1.2, as RimPacts
+  holds its own; hardship 0.7 to 1.5 inside `LoanRule`'s 0.25 to 4). So nothing runs away.
+- **The credit loop** [A]: hard times raise hardship; the credit union lends less and acts sooner on missed loans (already built); vaults grow
+  more slowly as output falls. Good times do the reverse. That is the lending side of a boom and its bust, from figures already saved.
+
+## The rows
+
+| Row | What | Lets, stops, changes, noticed by | Cost | Risk and setting |
+| --- | --- | --- | --- | --- |
+| EC1 | **Towns measured**: harvest, trade, damage, money and size, each day, as above [A] | **Changes** nothing by itself. **Noticed by** every row below | A pass over towns spread through the day ([cost](#cost)) | None. The economy's master switch, **on** [A] |
+| EC2 | **Output, trend and verdicts** for town, faction, region and world [A] | **Lets** booms and recessions have causes. **Noticed by** the Ledger, radio reports, loans | Once a quadrum, one pass | None |
+| EC3 | **Hardship feeds loans**: `CreditUnion.Mood(town)` from the town's gap and its faction's verdict [A: gap -10 in 100 gives about 1.3; +10 in 100 about 0.85] | **Changes** what a loan costs and how soon a missed one is answered, as the owner asked. **Noticed by** the credit union's terms window | One figure a town, kept from the quadrum | Low: dearer loans in hard times, shown before taking |
+| EC4 | **Spill and damping** between trading partners | **Lets** a famine in one valley reach the next town's market a season later. **Noticed by** the towns that traded with it | Only along trade that happened | None |
+| EC5 | **Besieged, measured** [A]: a town of a faction really at war, hit within 10 days, and nothing arrived for 10 days though its runs were due | **Lets** MD18's freeze of an account work as the owner chose ("hostile, besieged, or no radio path"). **Noticed by** the credit union, the town's card, the radio | From EC1's facts | Low: an account is frozen while it lasts, and you are told |
+| EC6 | **The Ledger's economy page**: world, faction and nearby towns' verdicts, a line of each one's output over time, and **why** (the facts that moved it) | **Lets** a player trace a recession to the frost that caused it | Drawn only while open | None |
+| EC7 | **Market reports by radio**: a weekly report on the trade net, the region's news on [the radio station](living-region.md#e-with-your-own-station), a town's operator telling you times are hard [A]. **Found out by listening**, like a town's radios (LR2): a far town's news comes later | **Changes** what a radio desk is worth to a trader colony. **Noticed by** the operator | One line a week | None |
+| EC8 | **Prices by goods kind**, where RimPacts is not the price layer: food dearer where harvests failed nearby, weapons and medicine at war, raw goods after a mine is lost; others unmoved. One late factor on the trade window's price, never letting a good be bought and sold back at a profit ([trade-price-mods.md](trade-price-mods.md)) [A] | **Lets** a colony that farms through a regional famine sell well. **Changes** where you trade. **Noticed by** the trade window, MD17's orders | One look-up a row; worked out once a quadrum | Low. A setting for how strongly, with none among its steps [A] |
+| EC9 | **Traders' silver and stock** follow their town's output [A], where RimPacts does not already | **Stops** a starving town from buying all your luxuries | On the game's own stock renewal | None |
+| EC10 | **Towns' savings and vaults grow by output** (LR29's figure per person times the town's output against its trend) | **Lets** a booming town buy its HF set sooner | Already daily | None |
+| EC11 | **RimPacts' economy set by ours**: at its quarter, its state follows our world verdict instead of its roll; its letters, prices and traders then tell the same story ([card](#the-owners-cards-9-dec-2026)) | **Stops** two economies disagreeing. **Noticed by** everything RimPacts' state moves | One by-name patch, once a quarter | Low. A setting, **on** where RimPacts is [A] |
+| EC12 | **Trips follow demand**: ground traffic between towns goes where there is something to sell and someone to buy, by EC1's figures, in place of the random trips (LR32) | **Lets** the traffic on your radar say where the money is. **Noticed by** whoever listens to the roads | Same as today's trips | None. Touches the living region's own rows: with that record, on the owner's word |
+| EC13 | **RimPacts' world events from real causes**: a famine only where harvests failed, a plague after real sickness or a strike, a golden age after a long boom ([card](#the-owners-cards-9-dec-2026)) | **Stops** a famine in a good year | By name, from EC2 | Low |
+| EC14 | **A stock market** ([card](#the-owners-cards-9-dec-2026)): shares in a faction's trade, priced from its measured output and recent growth, paying a share of real output; bought and sold through a credit-union account [A]. **Returns below the vanilla economy's**, as MD18's dividends (no loop that makes value from nothing) | **Lets** a colony bet on a neighbour's recovery. **Changes** what a peace or a war is worth to you. **Noticed by** the Ledger, the radio | One price a faction a quadrum | Moderate: silver can be lost in a recession. A setting, **on** [A, a moderate risk starts on] |
+| EC15 | **VTE fed honestly** when it is active: our events become its news (as `TelescopeMarket` does), its companies' values follow our measured factions ([card](#the-owners-cards-9-dec-2026)) | **Stops** VTE's dice from contradicting ours | By name, as today's tie | Low |
+| EC16 | **What towns pay for help** (rewards for [help by radio](radio-help-and-favours.md), bounties) follows their means [A] | **Lets** a rich town pay well and a poor one ask a favour instead | From EC2 | None |
+| EC17 | **A raid gets its reason, never its being**: when the storyteller sends raiders from a faction in recession, the letter may say why ("their harvest failed twice") [A] | **Lets** a threat have a story. **Stops** nothing the storyteller chose | One line on a letter | None. The storyteller rule |
+| EC18 | **Whole without RimPacts** [O: the owner means to retire it]: every effect of RimPacts' economy has a form of ours, used when RimPacts is absent. Prices by goods kind (EC8), traders' silver and stock (EC9), road risk for our own traffic by the region's verdict [A]. **How often the storyteller's traders visit stays the storyteller's** [A]: ours changes what they carry and how much of our own traffic moves, never its choice of visits | **Lets** the owner switch RimPacts off and lose no economy. **Noticed by** the trade window, the roads | As EC8 and EC9 | Low |
+| EC19 | **Moving from RimPacts** [O: "a migration module of some sort"]: what the economy needs carried across when a save drops RimPacts. **Not its economy state**: ours is measured, so it needs none. **Its wars are**: who is at war with whom feeds EC1's damage. Until the living region has wars of its own ([LR17-LR19](living-region.md#d-in-tune-with-the-storyteller)), a migration copies RimPacts' wars and World War sides into ours before it is removed; without either, the game's own hostility stands in [A] | **Stops** a migration from making a world at war look peaceful | Once, at migration | None. The migration module is its own design, when the owner asks |
+| EC20 | **Every town measured in full** [O, by card], with **finer settings for towns far out if performance needs them** [O]: for example how far from a home towns are measured in full, the rest summed by faction from their count, tech level and wars [A] | **Stops** a far famine from being less real than a near one | The figures under [cost](#cost), measured before any such setting is offered | None |
+
+## Cost
+
+**Performance first** (`src/PhobosRadio/AGENTS.md`). Measured with `perf.py` once built, on the owner's colony (asked first). [A]
+
+- **Per tick: nothing.**
+- **Daily**: the owner's world holds about 480 towns across 16 factions (newest save, 9 Dec 2026). A pass each game hour over a 24th of them
+  (about 20 towns): a dozen sums and one tile temperature each (the game's own, kept per tile for the day). Expected well under a millisecond
+  an hour [A, to measure].
+- **Quadrum**: one pass for outputs, trends and verdicts, and the spill along trade that happened (a few thousand pairs at most).
+- **Events**: counted where our code already sees them (trades, arrivals, hits, falls, loans); no new patch for them. New patches: the price
+  factor (EC8, a late postfix), RimPacts' quarter (EC11), VTE's news (EC15).
+- **Saved**: one readable line a town [A]: this and last quadrum's output, trend, the quadrums in its verdict and the running sums, about 100
+  bytes, so **about 50 KB in the owner's world** [sum]. Faction and world outputs for 40 quadrums (ten game years): a few KB. One readable line a
+  town follows the living region's choice (saves were measured there; compression was not worth it).
+
+## The storyteller
+
+The economy changes prices, loans, savings, traders and words. **It never sends, sizes, brings forward or cancels a threat** (`src/AGENTS.md`).
+Hard times do not breed raids here: that would be a second storyteller. The one precedent for a threat with a cause, MD18's debt collectors,
+needed the owner's word, a setting and the storyteller's own raid; nothing here asks for another.
+
+## What a next game would need
+
+The rules are game-free [A]: `EconomyRule` in `src/PhobosFramework/Rules/` (output, trend, verdict with hysteresis, spill, hardship), tested with
+xUnit, as `LoanRule` and `MarketMemoryRule` are. **A next game supplies**: places with a size and a position; for each, a harvest signal from
+its own climate, trade that moved and damage; and what the verdicts move there (prices, lending). Should a second game want it, the rule
+classes move to a shared library then. Everything RimWorld-only (tiles, Defs, RimPacts, VTE) stays in the radio and framework mods' adapters.
+
+## Graphs
+
+The owner, 9 Dec 2026: "Graphs will be important too to such features as these which will be involved." [O]
+
+**What we have** [C]: `PhobosWidgets.HistoryGraph` and `HistoryGraphs` (D'thorga Framework, `UI/PhobosWidgets.cs`) draw one or several
+series on the game's own `SimpleCurveDrawer`, with marks on the line (`CurveMark`); `HistoryRing` keeps the samples; `GraphScaleRule`
+keeps a graph from lying flat on its floor; the same file draws small lines for rows. All speak in hours today.
+
+**What the economy needs** [A], each built once in the framework's UI kit, for every later use:
+
+| Need | Why |
+| --- | --- |
+| **A time axis in quadrums and years** | An economy's story is told over years, not hours |
+| **Boom and Recession shown as bands behind the line** | The verdict and the figure it came from, in one look |
+| **Output and its trend together** | The gap, which decides the verdict, is the space between them |
+| **A mark for each cause**, saying it on hover ("a hard frost at Tarn Hollow", "the Thursday caravan robbed") | The owner's rule: a player can trace every turn to what caused it |
+| **Small lines in rows**: a town's card, the Ledger's faction rows, a share's price | Many at a glance, the detail on a click |
+| **Prices by goods kind** over time, and **share prices** (EC14) | What a trader and an investor each want to see |
+| **Colours told apart without colour**: Boom and Recession differ by pattern or label too, not only green and red | Readable by colour-blind players |
+
+**Cost**: drawn only while the window is open; at most 40 points a series, from the saved quadrum history; nothing kept between frames but
+the curve, rebuilt when a quadrum turns [A].
+
+## Libraries
+
+**None in the mod** [A, the owner agreed Math.NET has no use left]. The owner then asked whether **other libraries** would now suit better.
+The agent's answer:
+
+- **Math.NET would only come back** if the spill were solved all at once as an input-output system (Leontief's model: every level's sum in one
+  matrix sum). Spreading it a quadrum a step is the same sum, far cheaper for about 480 towns, and more honest, since money takes time to travel.
+  So no.
+- **No chart library fits RimWorld's windows**: they are drawn by immediate-mode calls each frame, where Unity chart packages expect a
+  different interface. The game's curve drawer and our widgets serve.
+- **Where a library helps is outside the game, for tuning**: a game-free tool in phobos-modkit that replays a save's towns (their tiles,
+  trades and hits from the save index) through the economy's rules quadrum by quadrum, and draws the cycles, so the [A] figures are
+  tuned against the owner's own world before anything ships. **numpy is installed already**; the graphs can be drawn as SVG by the tool
+  itself or on a D'thorga Companion page, so **nothing new needs installing**. If the owner wants richer plots, matplotlib
+  (its own BSD-style licence) is the one to ask for.
+
+## Slices proposed [A]
+
+1. **Measure and tell**: EC1 to EC7 (measures, verdicts, hardship to loans, spill, besieged, the Ledger page with its graphs, radio
+   reports). Nothing yet moves prices, so it can be watched for a while. **The tuning replay tool beside it.**
+2. **One economy with RimPacts**: EC11, then EC13.
+3. **Whole without RimPacts**: EC8 to EC10, EC16, EC18.
+4. **Trips by demand**: EC12, with the living region's record.
+5. **A stock market**: EC14.
+6. **VTE, when switched on**: EC15. **Moving from RimPacts** (EC19) when the owner asks for the migration.
+
+## The owner's cards (9 Dec 2026)
+
+Asked by question cards; each card as put, the chosen option first. [O]
+
+**1. RimPacts' Boom and Recession, when RimPacts is present.**
+
+- **Chosen: ours sets it**, with the owner's note: "and I will likely be disabling RimPacts at one point, as soon as ours becomes greater
+  than it. There'll likely be a migration module of some sort too for players like myself who wish to migrate from RimPacts and to our own
+  mod(s)." (EC11, EC18, EC19)
+- Read it, add ours on top: RimPacts' dice stay; its state is one more input.
+- Stand apart: two economies side by side, free to disagree.
+
+**2. During a RimPacts World War** (its economy freezes; its war stages move prices).
+- **Chosen: yes, war included**: our verdict keeps setting RimPacts' state; its war-stage prices stay on top as its own.
+- Respect its freeze: our verdict shows on our Ledger only until the war ends.
+
+**3. How far the honest-data rule reaches.**
+
+- **Chosen: every game, as a shared rule**: written into phobos-modkit (1.223.0, `rules/designs.md`); existing dice change when next
+  touched, not in a sweep.
+- This repository's living world: the economy, the living region and their ties, as each is next touched.
+- The economy only.
+
+**4. What next.**
+
+- **Chosen: design only for now.**
+- Go for slice 1 (measure and tell).
+- Slices 1 and 2 together.
+
+**5. RimPacts' world events** (eight per-faction events by weighted dice).
+- **Chosen: fire them from real causes** (EC13): a famine only where harvests failed, a golden age after a long boom.
+- Suppress them; our own events do their work.
+- Leave them as they are until RimPacts is retired.
+
+**6. A stock market.**
+
+- **Chosen: yes, ours, a later slice** (EC14, slice 5).
+- Yes, and sooner, right after measure-and-tell.
+- Only VTE's, fed by our data, when VTE is switched on.
+- No stock market.
+
+**7. How detailed.**
+
+- **Chosen: every town**, with the owner's note: "and maybe for performance reasons, if needed, we can have more finely grained
+  options/settings for those that are farther out." (EC20)
+- Near homes in detail, the rest by faction.
+
+**8. A library for the simulation.**
+
+- **Chosen in part: Math.NET has no use left**, with the owner's question: "but are there other libraries that would now be more suitable
+  instead?" Answered under [Libraries](#libraries).
+- Math.NET Numerics anyway, for statistics later.
+
+**Open, in `config/decisions.json`** (D'thorga Companion's Decisions page): whether towns' economies are found out by listening (as their
+radios are, LR2) or shown on the Ledger from the start (`ec-found-out`), and how strongly prices move without RimPacts (`ec-price-strength`,
+EC8). **For when slice 1 is near**: the [A] figures (weights, the Boom and Recession thresholds, the hardship span), tuned with the replay
+tool first.

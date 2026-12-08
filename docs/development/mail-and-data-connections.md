@@ -763,6 +763,10 @@ A small local batch on the owner's go (`assets/AGENTS.md`): two wordings by plai
 book), two seeds each, a comparison sheet, the owner's pick, exported as the bottom-bar icon in `MainButtonDef` instead of the silver texture.
 ### A living economy (the owner's direction, 9 Dec 2026): not designed yet
 
+**Designed since, in its own record: [A living economy](living-economy.md)** (9 Dec 2026, EC1 to EC20, design only). Loans meet it through
+the mood seam (its EC3), and slice C's "besieged" freeze waits on its EC5. The paragraph below is kept as written that day; on libraries, the
+owner's later cards set Math.NET aside, since the economy now runs on honest data rather than random walks.
+
 The owner's answer on interest asks for an economy that reacts to events at their own scale (booms, busts, recessions, perhaps a stock
 market), each system feeding the others several levels deep. **It is its own record when designed**, not a part of MD18; loans meet it
 only through the mood seam above. The pieces already built that it would grow from: MD17 #4's market memory (towns remember the colony's
