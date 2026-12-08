@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Items;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -26,6 +27,8 @@ public static class CreditUnion
 {
     /// <summary>The tie a town must have with the colony before the colony may join (MA14, "known").</summary>
     public const int JoinFrom = 1;
+    /// <summary>The tie a town must have before it lets the colony pay an order ahead from its account (MA14, "familiar").</summary>
+    public const int PayAheadFrom = 2;
     /// <summary>How many entries an account keeps for its page.</summary>
     public const int KeepEntries = 40;
     /// <summary>How long a statement by radio takes: written and sent within the hour.</summary>
@@ -121,6 +124,7 @@ public static class CreditUnion
         if (Refusal(town) is { } refused) return refused;
         if (Of(town) is not { } account) return "PhobosRadioBank_NotMember".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (caravan == null) return "PhobosRadioBank_NoCaravan".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (LeaveRefusal(town) is { } open) return open;
         int all = account.balance;
         Give(caravan, all);
         Store!.Remove(account);
@@ -128,6 +132,127 @@ public static class CreditUnion
         Told(text, town, MessageTypeDefOf.NeutralEvent);
         if (Seen.Wants("radio.credit-union", null, "left")) Seen.Note("radio.credit-union", null, town.LabelCap + ": " + all, "left");
         return text;
+    }
+
+    /// <summary>Why the colony cannot leave yet: an order paid ahead from this account is still open, and its refund would have nowhere to go.</summary>
+    public static string? LeaveRefusal(Settlement town) =>
+        GameComponent_PhobosTownGoods.Current?.Orders.Any(order => order.paid > 0 && order.town == town) == true
+            ? "PhobosRadioBank_PaidOrderOpen".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;
+
+    // ---- Paying a town's order ahead (MD17's window) ----
+
+    /// <summary>Why this order cannot be paid ahead from the account at its town; null when it can.</summary>
+    public static string? PayAheadRefusal(Settlement town, int amount)
+    {
+        if (Refusal(town) is { } refused) return refused;
+        if (Of(town) is not { } account) return "PhobosRadioBank_NotMember".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (!LedgerRule.CloseEnough(TownPost.Stage(town), PayAheadFrom)) return "PhobosRadioBank_NotFamiliar".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (!LedgerRule.CanPay(account.balance, account.share, amount, 0))
+            return "PhobosRadioBank_AccountShort".Translate(LedgerRule.Free(account.balance, account.share).Named("FREE"), account.share.Named("SHARE")).Resolve();
+        return null;
+    }
+
+    /// <summary>Pays an order ahead from the account at its town: the town's own credit union, so no fee and no letter on the road. Null when paid.</summary>
+    public static string? PayAhead(Settlement town, int amount, string goods)
+    {
+        if (PayAheadRefusal(town, amount) is { } refused) return refused;
+        CreditUnionAccount account = Of(town)!;
+        Change(account, -amount, CreditUnionEntry.Paid);
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioBank_PaidAhead".Translate(amount.Named("AMOUNT"), goods.Named("GOODS"), town.LabelCap.Named("TOWN")).Resolve());
+        if (Seen.Wants("radio.credit-union", null, "paid ahead"))
+            Seen.Note("radio.credit-union", null, town.LabelCap + ": " + amount, "paid ahead", new[] { new KeyValuePair<string, double>("silver", amount) });
+        return null;
+    }
+
+    /// <summary>
+    /// What was paid ahead for goods never bought comes back to the colony's account at the town, or, if that town fell, at its faction's
+    /// next town that holds one. With no account of the colony's at that faction left, it is lost with the town, and the letter says so.
+    /// </summary>
+    public static void Refund(Settlement? town, Faction? faction, string townName, int amount)
+    {
+        if (amount <= 0) return;
+        CreditUnionAccount? account = (town != null ? Of(town) : null) ?? Accounts.FirstOrDefault(each => each.faction == faction && faction != null);
+        string text;
+        if (account == null)
+            text = "PhobosRadioBank_RefundLost".Translate(amount.Named("AMOUNT"), townName.Named("TOWN")).Resolve();
+        else
+        {
+            Change(account, amount, CreditUnionEntry.Refund);
+            text = "PhobosRadioBank_Refunded".Translate(amount.Named("AMOUNT"), account.townName.Named("TOWN")).Resolve();
+        }
+        Told(text, account?.town, account == null ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.NeutralEvent);
+        if (Seen.Wants("radio.credit-union", null, "refunded"))
+            Seen.Note("radio.credit-union", null, townName + ": " + amount, "refunded", new[] { new KeyValuePair<string, double>("silver", amount) });
+    }
+
+    // ---- Transfers between two accounts ----
+
+    /// <summary>A transfer's fee: by the tiles between the two towns, never under the least.</summary>
+    public static int FeeFor(CreditUnionAccount from, CreditUnionAccount to, int amount)
+    {
+        float tiles = WorldPlaces.TilesApart(from.tile, to.tile);
+        return LedgerRule.Fee(amount, float.IsInfinity(tiles) ? 0 : Mathf.RoundToInt(tiles), Rules.creditUnionFeePerTile, Rules.creditUnionFeeLeast);
+    }
+
+    /// <summary>Why this transfer cannot be sent; null when it can.</summary>
+    public static string? TransferRefusal(CreditUnionAccount from, CreditUnionAccount to, int amount)
+    {
+        if (!RadioMod.Settings.creditUnions) return "PhobosRadioBank_Off".Translate().Resolve();
+        if (from == to) return "PhobosRadioBank_SameAccount".Translate().Resolve();
+        if (from.town is not { Destroyed: false } || to.town is not { Destroyed: false }) return "PhobosRadioBank_NoTown".Translate().Resolve();
+        if (amount <= 0) return "PhobosRadioBank_NoAmount".Translate().Resolve();
+        int fee = FeeFor(from, to, amount);
+        if (!LedgerRule.CanPay(from.balance, from.share, amount, fee))
+            return "PhobosRadioBank_TransferShort".Translate(amount.Named("AMOUNT"), fee.Named("FEE"), LedgerRule.Free(from.balance, from.share).Named("FREE")).Resolve();
+        return null;
+    }
+
+    /// <summary>
+    /// A transfer is a letter between the two credit unions: the amount and its fee leave the first account at once, and the amount reaches
+    /// the second when the letter does, at a caravan's pace between the towns. Returns what happened, or why not.
+    /// </summary>
+    public static string Transfer(CreditUnionAccount from, CreditUnionAccount to, int amount)
+    {
+        if (TransferRefusal(from, to, amount) is { } refused) return refused;
+        int fee = FeeFor(from, to, amount);
+        Change(from, -(amount + fee), CreditUnionEntry.TransferOut);
+        float tiles = WorldPlaces.TilesApart(from.tile, to.tile);
+        int ticks = float.IsInfinity(tiles) ? GenDate.TicksPerDay
+            : Mathf.Max(GenDate.TicksPerHour, Mathf.RoundToInt(tiles * CaravanTicksPerMoveUtility.DefaultTicksPerMove * Rules.radioTraderTravelFactor));
+        int arrive = Find.TickManager.TicksGame + ticks;
+        Store!.AddTransfer(new CreditUnionTransfer(Store.NextId(), from, to, amount, fee, arrive));
+        string text = "PhobosRadioBank_Sent".Translate(amount.Named("AMOUNT"), from.townName.Named("FROM"), to.townName.Named("TO"), fee.Named("FEE"),
+            ticks.ToStringTicksToPeriod().Named("TIME")).Resolve();
+        Told(text, from.town, MessageTypeDefOf.NeutralEvent);
+        if (Seen.Wants("radio.credit-union", null, "transfer sent"))
+            Seen.Note("radio.credit-union", null, from.townName + " → " + to.townName + ": " + amount, "transfer sent", new[] { new KeyValuePair<string, double>("fee", fee) });
+        return text;
+    }
+
+    /// <summary>
+    /// A transfer's letter has come: the amount is the second account's. If that account is gone (left, or its town fell), the letter goes back
+    /// and the amount returns to the first; with neither left, it is lost, and a letter says so. Never lost silver while an account remains.
+    /// </summary>
+    internal static void TransferCame(CreditUnionTransfer transfer)
+    {
+        CreditUnionAccount? to = Store?.Accounts.FirstOrDefault(each => each.id == transfer.toId);
+        CreditUnionAccount? back = to == null ? Store?.Accounts.FirstOrDefault(each => each.id == transfer.fromId) : null;
+        string text;
+        if (to != null)
+        {
+            Change(to, transfer.amount, CreditUnionEntry.TransferIn);
+            text = "PhobosRadioBank_Arrived".Translate(transfer.amount.Named("AMOUNT"), transfer.fromName.Named("FROM"), transfer.toName.Named("TO")).Resolve();
+        }
+        else if (back != null)
+        {
+            Change(back, transfer.amount, CreditUnionEntry.TransferIn);
+            text = "PhobosRadioBank_CameBack".Translate(transfer.amount.Named("AMOUNT"), transfer.toName.Named("TO"), transfer.fromName.Named("FROM")).Resolve();
+        }
+        else text = "PhobosRadioBank_TransferLost".Translate(transfer.amount.Named("AMOUNT"), transfer.fromName.Named("FROM"), transfer.toName.Named("TO")).Resolve();
+        Told(text, (to ?? back)?.town, to != null || back != null ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NegativeEvent);
+        string variant = to != null ? "transfer arrived" : back != null ? "transfer back" : "transfer lost";
+        if (Seen.Wants("radio.credit-union", null, variant))
+            Seen.Note("radio.credit-union", null, transfer.fromName + " → " + transfer.toName + ": " + transfer.amount, variant);
     }
 
     static void Take(Caravan caravan, int amount) =>
@@ -287,7 +412,10 @@ public static class CreditUnion
 /// <summary>One line in an account's books.</summary>
 public sealed class CreditUnionEntry : IExposable
 {
-    public const int Joined = 0, PaidIn = 1, TakenOut = 2, Dividend = 3, Honoured = 4;
+    public const int Joined = 0, PaidIn = 1, TakenOut = 2, Dividend = 3, Honoured = 4, Paid = 5, TransferOut = 6, TransferIn = 7, Refund = 8;
+
+    /// <summary>Whether this kind of entry is silver coming into the account.</summary>
+    public static bool In(int kind) => kind is Joined or PaidIn or Dividend or Honoured or TransferIn or Refund;
 
     public int tick, amount, kind;
 
@@ -395,10 +523,47 @@ public sealed class CreditUnionAccount : IExposable
     }
 }
 
+/// <summary>A transfer on its way between two of the colony's accounts: a letter between two credit unions.</summary>
+public sealed class CreditUnionTransfer : IExposable
+{
+    public int id, fromId, toId, amount, fee, sent, arrive;
+    public string fromName = "", toName = "";
+    public PlanetTile fromTile, toTile;
+
+    public CreditUnionTransfer() { }
+
+    public CreditUnionTransfer(int id, CreditUnionAccount from, CreditUnionAccount to, int amount, int fee, int arrive)
+    {
+        this.id = id;
+        (fromId, toId, fromName, toName, fromTile, toTile) = (from.id, to.id, from.townName, to.townName, from.tile, to.tile);
+        (this.amount, this.fee, this.arrive) = (amount, fee, arrive);
+        sent = Find.TickManager.TicksGame;
+    }
+
+    /// <summary>How far along its way it is, 0 to 1.</summary>
+    public float Done => arrive <= sent ? 1f : Mathf.Clamp01((Find.TickManager.TicksGame - sent) / (float)(arrive - sent));
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref id, "PhobosId");
+        Scribe_Values.Look(ref fromId, "PhobosFromId");
+        Scribe_Values.Look(ref toId, "PhobosToId");
+        Scribe_Values.Look(ref amount, "PhobosAmount");
+        Scribe_Values.Look(ref fee, "PhobosFee");
+        Scribe_Values.Look(ref sent, "PhobosSent");
+        Scribe_Values.Look(ref arrive, "PhobosArrive");
+        Scribe_Values.Look(ref fromName, "PhobosFromName", "");
+        Scribe_Values.Look(ref toName, "PhobosToName", "");
+        Scribe_Values.Look(ref fromTile, "PhobosFromTile");
+        Scribe_Values.Look(ref toTile, "PhobosToTile");
+    }
+}
+
 /// <summary>The colony's credit union accounts, saved with the game.</summary>
 public sealed class GameComponent_PhobosCreditUnion : GameComponent
 {
     List<CreditUnionAccount> accounts = new();
+    List<CreditUnionTransfer> transfers = new();
     int nextId = 1;
     /// <summary>Bumped on every change, so the Ledger page rebuilds its rows only then.</summary>
     public int Version { get; private set; }
@@ -408,6 +573,14 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
     public static GameComponent_PhobosCreditUnion? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosCreditUnion>();
 
     public IReadOnlyList<CreditUnionAccount> Accounts => accounts;
+
+    public IReadOnlyList<CreditUnionTransfer> Transfers => transfers;
+
+    public void AddTransfer(CreditUnionTransfer transfer)
+    {
+        transfers.Add(transfer);
+        Changed();
+    }
 
     public int NextId() => nextId++;
 
@@ -427,9 +600,16 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
 
     public override void GameComponentTick()
     {
-        if (accounts.Count == 0) return;
+        if (accounts.Count == 0 && transfers.Count == 0) return;
         int now = Find.TickManager.TicksGame;
         if (now % GenDate.TicksPerHour != 0) return;
+        for (int i = transfers.Count - 1; i >= 0; i--)
+        {
+            if (transfers[i].arrive > now) continue;
+            CreditUnionTransfer transfer = transfers[i];
+            transfers.RemoveAt(i);
+            CreditUnion.TransferCame(transfer);
+        }
 
         foreach (CreditUnionAccount account in accounts.ToList())
         {
@@ -445,9 +625,12 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
     {
         base.ExposeData();
         Scribe_Collections.Look(ref accounts, "PhobosRadio_CreditUnions", LookMode.Deep);
+        Scribe_Collections.Look(ref transfers, "PhobosRadio_CreditUnionTransfers", LookMode.Deep);
         Scribe_Values.Look(ref nextId, "PhobosRadio_CreditUnionNextId", 1);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            transfers ??= new List<CreditUnionTransfer>();
+            transfers.RemoveAll(static transfer => transfer == null);
             accounts ??= new List<CreditUnionAccount>();
             accounts.RemoveAll(static account => account == null);
             Changed();

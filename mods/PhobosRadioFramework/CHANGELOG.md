@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.344.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Pay town orders ahead, and send silver between your accounts** (MD18, the rest of the credit union's first part). When you order goods
+  from a town where you have an account and the town knows you well (familiar by letter), tick **Pay from your account**: the total is taken
+  now, and the goods come free to take in the trade window. Anything you do not take, or an order lost on the road, is paid back to the
+  account. **Transfer** on an account in the Ledger sends silver to another of your accounts as a letter between the credit unions: a fee
+  of half a silver a tile between the towns (at least 5), arriving at a caravan's pace. If the account it was sent to is gone, it comes back.
+  The Ledger gains a **Transfers** view and tile, and while it is open over the world map, each transfer's path is drawn on the globe.
+
+### Compatibility and limits
+
+- You can pay ahead only from the account at the town you order from. You cannot leave a credit union while an order paid from it is open.
+
 ## [0.343.0] - 2026-12-08 - Draft
 
 ### Added

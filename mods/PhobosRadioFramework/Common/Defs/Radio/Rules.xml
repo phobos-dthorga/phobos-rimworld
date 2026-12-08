@@ -566,5 +566,7 @@
     <creditUnionDividendYearly>0.02</creditUnionDividendYearly>
     <creditUnionFallShare>0.5</creditUnionFallShare>
     <creditUnionFallTrustedShare>0.75</creditUnionFallTrustedShare>
+    <creditUnionFeePerTile>0.5</creditUnionFeePerTile>
+    <creditUnionFeeLeast>5</creditUnionFeeLeast>
   </Phobos.Radio.RadioRulesDef>
 </Defs>

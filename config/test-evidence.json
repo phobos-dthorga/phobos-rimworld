@@ -471,6 +471,15 @@
     }},
     "2133": [{"key": "radio.town-goods", "variant": "lost"}],
     "2134": [{"key": "radio.credit-union", "variant": "joined"}],
+    "2141": {"parts": {
+      "paid ahead": [{"key": "radio.credit-union", "variant": "paid ahead"}],
+      "paid back": [{"key": "radio.credit-union", "variant": "refunded"}]
+    }},
+    "2142": {"parts": {
+      "sent": [{"key": "radio.credit-union", "variant": "transfer sent"}],
+      "arrived": [{"key": "radio.credit-union", "variant": "transfer arrived"}],
+      "came back": [{"key": "radio.credit-union", "variant": "transfer back"}, {"key": "radio.credit-union", "variant": "transfer lost"}]
+    }},
     "2135": {"parts": {
       "paid in": [{"key": "radio.credit-union", "variant": "paid in"}],
       "taken out": [{"key": "radio.credit-union", "variant": "taken out"}],

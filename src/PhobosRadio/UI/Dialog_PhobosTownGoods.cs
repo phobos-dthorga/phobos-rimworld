@@ -25,6 +25,8 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
     readonly List<TransferableOneWay> rows = new();
     readonly Dictionary<TransferableOneWay, float> prices = new();
     int way;
+    /// <summary>MD18: pay from the colony's account at the town, so the goods come already paid.</summary>
+    bool payAhead;
     Vector2 scroll;
     float listHeight;
 
@@ -66,6 +68,7 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
         DrawWays(new Rect(body.x, y, body.width, ButtonHeight));
         y += ButtonHeight + Gap;
         DrawSums(new Rect(body.x, y, body.width, FootLines * Line));
+        if (RadioMod.Settings.creditUnions) DrawPayAhead(new Rect(body.x, body.yMax - ButtonHeight, body.width - WayWidth - Gap, ButtonHeight));
         DrawPlace(new Rect(body.xMax - WayWidth, body.yMax - ButtonHeight, WayWidth, ButtonHeight));
     }
 
@@ -108,7 +111,7 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
             "PhobosRadioGoods_GoodsTotal".Translate(goods.Named("SILVER")).Resolve(),
             "PhobosRadioGoods_Charge".Translate(charge.Named("CHARGE")).Resolve() + " " + how,
             "PhobosRadioGoods_Total".Translate((goods + charge).Named("SILVER")).Resolve(),
-            "PhobosRadioGoods_PayLater".Translate().Resolve(),
+            payAhead ? "PhobosRadioBank_PayAheadLine".Translate((goods + charge).Named("SILVER"), town.LabelCap.Named("TOWN")).Resolve() : "PhobosRadioGoods_PayLater".Translate().Resolve(),
             when,
         };
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
@@ -125,8 +128,22 @@ public sealed class Dialog_PhobosTownGoods : KitDialog
         string? refused = rows.Any(static row => row.CountToTransfer > 0) ? TownGoods.WayRefusal(town, home, way) : "PhobosRadioGoods_NothingChosen".Translate().Resolve();
         if (refused != null) TooltipHandler.TipRegion(button, refused);
         if (!Widgets.ButtonText(button, "PhobosRadioGoods_Place".Translate().Resolve(), active: refused == null) || refused != null) return;
-        if (TownGoods.Place(town, home, caller, way, Picks()) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+        if (TownGoods.Place(town, home, caller, way, Picks(), payAhead) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
         else Close();
+    }
+
+    /// <summary>MD18 (Radio 0.344.0): pay from the account at the town; greyed with its reason where the colony cannot.</summary>
+    void DrawPayAhead(Rect area)
+    {
+        int total = Mathf.CeilToInt(GoodsTotal) + TownGoods.Charge(town, home, way);
+        string? refused = CreditUnion.PayAheadRefusal(town, Mathf.Max(1, total));
+        if (refused != null) payAhead = false;
+        string label = "PhobosRadioBank_PayAhead".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        TooltipHandler.TipRegion(area, refused ?? "PhobosRadioBank_PayAheadTip".Translate(town.LabelCap.Named("TOWN")).Resolve());
+        bool chosen = payAhead;
+        using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
+            Widgets.CheckboxLabeled(new Rect(area.x, area.y + (area.height - 24f) / 2f, Mathf.Min(area.width, 360f), 24f), label, ref chosen, disabled: refused != null);
+        payAhead = chosen && refused == null;
     }
 
     /// <summary>The chosen counts, spread over each row's stacks as the game's trade window takes them.</summary>

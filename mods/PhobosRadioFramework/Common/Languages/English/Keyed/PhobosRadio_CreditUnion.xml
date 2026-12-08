@@ -73,8 +73,35 @@
   <PhobosLedger_AsOf>as of {DATE}</PhobosLedger_AsOf>
   <PhobosLedger_Behind>(changed since)</PhobosLedger_Behind>
   <PhobosLedger_BalanceTip>Their books show {BOOKS} silver, including your joining share of {SHARE}. What you see here is the last statement that reached you.</PhobosLedger_BalanceTip>
-  <PhobosLedger_StripTip>The last {DAYS} days: green paid in, amber taken out, blue dividends, red honoured after a fall. The faint stretch is time since your last statement.</PhobosLedger_StripTip>
+  <PhobosLedger_StripTip>The last {DAYS} days: green paid in, amber taken out or paid, purple transfers and refunds, blue dividends, red honoured after a fall. The faint stretch is time since your last statement.</PhobosLedger_StripTip>
   <PhobosLedger_FlowPaidIn>Paid in</PhobosLedger_FlowPaidIn>
   <PhobosLedger_FlowDividend>Dividends</PhobosLedger_FlowDividend>
   <PhobosLedger_FlowHonoured>Honoured after a fall</PhobosLedger_FlowHonoured>
+  <!-- Paying ahead, refunds and transfers (Radio 0.344.0, MD18 step 3) -->
+  <PhobosRadioBank_PayAhead>Pay from your account at {TOWN}</PhobosRadioBank_PayAhead>
+  <PhobosRadioBank_PayAheadTip>The total is taken from your account at {TOWN} now, and the goods come already paid: take them in the trade window for nothing. Anything you do not take is paid back to the account.</PhobosRadioBank_PayAheadTip>
+  <PhobosRadioBank_PayAheadLine>Paid now from your account at {TOWN}: {SILVER} silver. The goods come free to take.</PhobosRadioBank_PayAheadLine>
+  <PhobosRadioBank_NotFamiliar>{TOWN} lets only colonies it knows well pay ahead. Exchange more letters with them first.</PhobosRadioBank_NotFamiliar>
+  <PhobosRadioBank_PaidAhead>Paid {AMOUNT} silver ahead from your account at {TOWN} for {GOODS}.</PhobosRadioBank_PaidAhead>
+  <PhobosRadioBank_PaidOrderOpen>An order from {TOWN} paid from this account is still open. Leave once it is done.</PhobosRadioBank_PaidOrderOpen>
+  <PhobosRadioBank_Refunded>{AMOUNT} silver for goods you never took is paid back into your account at {TOWN}.</PhobosRadioBank_Refunded>
+  <PhobosRadioBank_RefundLost>{AMOUNT} silver paid ahead to {TOWN} could not be paid back: you have no account left with them.</PhobosRadioBank_RefundLost>
+  <PhobosRadioBank_SameAccount>Choose another account to send to.</PhobosRadioBank_SameAccount>
+  <PhobosRadioBank_TransferShort>Sending {AMOUNT} silver costs a fee of {FEE}, and only {FREE} can leave this account: the joining share stays.</PhobosRadioBank_TransferShort>
+  <PhobosRadioBank_Sent>Sent {AMOUNT} silver from {FROM} to {TO}, with a fee of {FEE}. The letter takes about {TIME}.</PhobosRadioBank_Sent>
+  <PhobosRadioBank_Arrived>{AMOUNT} silver from {FROM} has reached your account at {TO}.</PhobosRadioBank_Arrived>
+  <PhobosRadioBank_CameBack>Your account at {TO} was gone when the transfer came, so {AMOUNT} silver went back to {FROM}.</PhobosRadioBank_CameBack>
+  <PhobosRadioBank_TransferLost>A transfer of {AMOUNT} silver from {FROM} to {TO} found neither account open, and is lost.</PhobosRadioBank_TransferLost>
+  <PhobosLedger_ViewTransfers>Transfers</PhobosLedger_ViewTransfers>
+  <PhobosLedger_ViewTransfersTip>Silver on its way between your accounts, and when each transfer arrives. Open the world map to see their paths.</PhobosLedger_ViewTransfersTip>
+  <PhobosLedger_NoTransfers>No transfers on the way. Press Transfer on an account to send silver to another.</PhobosLedger_NoTransfers>
+  <PhobosLedger_TileTransfers>Transfers on the way</PhobosLedger_TileTransfers>
+  <PhobosLedger_TileTransfersTip>Silver travelling between your accounts, as letters between the credit unions.</PhobosLedger_TileTransfersTip>
+  <PhobosLedger_Transfer>Transfer</PhobosLedger_Transfer>
+  <PhobosLedger_TransferTip>Send silver from {TOWN} to another of your accounts. The fee goes by the distance between the towns.</PhobosLedger_TransferTip>
+  <PhobosLedger_NoOther>You need an account at a second town to send silver to.</PhobosLedger_NoOther>
+  <PhobosLedger_TransferAmount>Send {AMOUNT} silver to {TO} (fee {FEE})</PhobosLedger_TransferAmount>
+  <PhobosLedger_TransferRow>{FROM} to {TO}: {AMOUNT} silver (fee {FEE})</PhobosLedger_TransferRow>
+  <PhobosLedger_TransferComes>Arrives in about {TIME}</PhobosLedger_TransferComes>
+  <PhobosLedger_FlowTransfers>Transfers and refunds</PhobosLedger_FlowTransfers>
 </LanguageData>

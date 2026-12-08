@@ -178,6 +178,12 @@ leave.**
 - **If the town falls**, its faction's nearest town honours **half** your account, **three quarters** if the town trusted you, and opens an
   account for you there. **The rest is lost**; with no town of theirs left, all of it is.
 
+- **Pay an order ahead**: ordering goods from a town where you have an account and that **knows you well** by letter, tick **Pay from
+  your account**. The total is taken now and **the goods are free to take** in the trade window; **anything you don't take is paid back**.
+  You can't leave that credit union until the order is done.
+- **Send silver between your accounts**: **Transfer** on an account in the Ledger. **Fee: half a silver a tile between the towns, at least
+  5.** It travels as a letter at a caravan's pace; if the other account is gone when it comes, it goes back.
+
 **The Ledger**, on the bottom bar, shows every account: totals, each balance as last heard (faint, with its date, when something changed
 since), its last 60 days on a strip, and where the silver came from. Click an account to go to its town.
 

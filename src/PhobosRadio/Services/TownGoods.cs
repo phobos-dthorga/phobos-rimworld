@@ -122,7 +122,7 @@ public static class TownGoods
     /// many of each, as the window chose them. Returns why it could not be done, or null. Only what really moved is ordered (the stock study:
     /// a requested count is not proof it moved).
     /// </summary>
-    public static string? Place(Settlement town, Map home, Pawn caller, int way, List<(Thing Thing, int Count)> picks)
+    public static string? Place(Settlement town, Map home, Pawn caller, int way, List<(Thing Thing, int Count)> picks, bool payAhead = false)
     {
         if (!RadioMod.Settings.townGoods || Store is not { } store) return null;
         string? refused = Refusal(town) ?? WayRefusal(town, home, way);
@@ -146,6 +146,17 @@ public static class TownGoods
         order.charge = Charge(town, home, way);
         order.FixPrices();
         order.goodsText = GoodsText(order.goods);
+        // MD18 (Radio 0.344.0): paid ahead from the account at the town, the goods come already paid; refused, they go back on the shelf.
+        if (payAhead)
+        {
+            int total = Mathf.CeilToInt(order.GoodsTotal * order.Factor);
+            if (CreditUnion.PayAhead(town, total, order.goodsText) is { } unpaid)
+            {
+                order.held.TryTransferAllToContainer(stock, canMergeWithExistingStacks: true);
+                return unpaid;
+            }
+            order.paid = total;
+        }
         store.Add(order);
         Faction faction = town.Faction;
         string text;
@@ -246,6 +257,8 @@ public static class TownGoods
     {
         if (Store?.Find(id) is not { state: TownGoodsOrder.Travelling } order) return;
         string goods = order.goodsText;
+        // MD18: what was paid ahead comes back to the account: nothing of it reached the colony.
+        CreditUnion.Refund(order.town, order.town?.Faction, order.townName, order.paid);
         order.held.ClearAndDestroyContents();
         Store!.Remove(order);
         string text = (ambushers == null
@@ -274,6 +287,8 @@ public static class TownGoods
         if (!Holding || row.thingsTrader.Count == 0 || OrderOf(row.thingsTrader[0]) is not { } order) return price;
         Thing thing = row.thingsTrader[0];
         int at = order.goods.IndexOf(thing);
+        // MD18: paid ahead from the colony's account, the goods are free to take.
+        if (at >= 0 && order.paid > 0) return 0f;
         return at < 0 ? price : order.prices[at] * order.Factor;
     }
 
@@ -361,6 +376,8 @@ public static class TownGoods
     /// </summary>
     static void End(TownGoodsOrder order, string text, string variant)
     {
+        // MD18: paid ahead, what was not bought comes back to the account at the price agreed, never more than was paid.
+        if (order.paid > 0) CreditUnion.Refund(order.town, order.town?.Faction, order.townName, Math.Min(order.paid, order.UnboughtWorth));
         if (order.town is { Destroyed: false } town && town.trader != null)
         {
             ThingOwner stock = CurrentStock(town);
@@ -431,6 +448,20 @@ public sealed class TownGoodsOrder : IExposable, IThingHolder
 
     float factor;
 
+    /// <summary>MD18: silver paid ahead from the colony's account at the town; 0 when the order is paid in the trade window.</summary>
+    public int paid;
+
+    /// <summary>What the goods still held for the colony are worth at the agreed prices, the charge shared in, rounded up.</summary>
+    public int UnboughtWorth
+    {
+        get
+        {
+            float total = 0f;
+            for (int i = 0; i < goods.Count; i++) if (Holds(goods[i])) total += goods[i].stackCount * prices[i];
+            return Mathf.CeilToInt(total * Factor);
+        }
+    }
+
     /// <summary>Fixes the charge's share once the goods and the charge are known, before anything is bought.</summary>
     public void FixPrices()
     {
@@ -481,6 +512,7 @@ public sealed class TownGoodsOrder : IExposable, IThingHolder
         Scribe_Collections.Look(ref prices, "PhobosPrices", LookMode.Value);
         Scribe_Values.Look(ref charge, "PhobosCharge");
         Scribe_Values.Look(ref factor, "PhobosFactor");
+        Scribe_Values.Look(ref paid, "PhobosPaid");
         Scribe_Values.Look(ref goodsText, "PhobosGoodsText", "");
         Scribe_References.Look(ref carrier, "PhobosCarrier");
         Scribe_Values.Look(ref promise, "PhobosPromise");

@@ -1356,6 +1356,9 @@ public class RadioRulesDef : Def
     public float creditUnionDividendYearly = 0.02f;
     /// <summary>MD18 [A]: the part of an account a fallen town's faction honours, and the part when the town trusted the colony (MA14).</summary>
     public float creditUnionFallShare = 0.5f, creditUnionFallTrustedShare = 0.75f;
+    /// <summary>MD18 [A]: a transfer's fee between two credit unions, in silver a world tile between the towns, and the least it costs.</summary>
+    public float creditUnionFeePerTile = 0.5f;
+    public int creditUnionFeeLeast = 5;
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

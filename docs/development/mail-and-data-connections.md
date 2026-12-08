@@ -272,7 +272,7 @@ Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
 
 
 **Status:** chosen by the owner, to follow MD3; first slice designed with the owner's cards (below). **Built 8 Dec 2026 (Radio 0.341.0), all but the
-truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **Their truck is built (Radio 0.343.0, Framework 0.553.0)**: [as built](#their-truck-as-built-radio-03430-with-framework-05530-8-dec-2026). **#3, rescue on the road, and #4, a market that remembers, are designed from the owner's cards, not built**. **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-steps-1-2-and-4-built), chosen and designed.
+truck**: see [First slice, as built](#first-slice-as-built-radio-03410-8-dec-2026). **Their truck is built (Radio 0.343.0, Framework 0.553.0)**: [as built](#their-truck-as-built-radio-03430-with-framework-05530-8-dec-2026). **#3, rescue on the road, and #4, a market that remembers, are designed from the owner's cards, not built**. **MD18** (banking) grew from its payment question: [the town credit union](#md18-the-town-credit-union-chosen-8-dec-2026-first-slice-built), chosen and designed.
 
 **The owner's idea** (8 Dec 2026): "a way, similar to 1b, where you can request goods of pretty much any available type within your game in
 Rimworld from others, provided that they are selling said goods. I'm just unsure of how to handle delivery; pods are the easiest, but I
@@ -461,9 +461,9 @@ becomes a regular. Read [trade price mods](trade-price-mods.md) first: many mods
   caravan comes; declares 1.7; not installed), or **Vanilla Trading Expanded's own contracts**. **Ask the owner which it was** before
   studying it.
 
-## MD18: the town credit union (chosen 8 Dec 2026; steps 1, 2 and 4 built)
+## MD18: the town credit union (chosen 8 Dec 2026; first slice built)
 
-**Status:** chosen by the owner on 8 Dec 2026 ("I love your ideas"), designed from the cards below. Steps 1, 2 and 4 of the first slice built the same day (Radio 0.342.0, Framework 0.552.0, rows 2134-2137); step 3 (transfers, globe arcs, paying ahead) next. The anchor
+**Status:** chosen by the owner on 8 Dec 2026 ("I love your ideas"), designed from the cards below. Steps 1, 2 and 4 of the first slice built the same day (Radio 0.342.0, Framework 0.552.0, rows 2134-2137), step 3 on 9 Dec (Radio 0.344.0, rows 2141-2142). Loans and the VTE tie-in are later slices. The anchor
 `#md18-bank-accounts-and-transfers-idea-8-dec-2026` is kept below for older links.
 
 <a id="md18-bank-accounts-and-transfers-idea-8-dec-2026"></a>
@@ -553,6 +553,16 @@ A picture of the page is drawn by the kit gallery's pictures run when built, for
 | A town's fall | The daily look: a town destroyed or no longer its faction's. Its faction's nearest town, if any and not hostile, takes the honoured part (50%, 75% when the town trusted the colony at the last look) as a new account; the rest is lost; a letter says which. A town cut off by war does not freeze it yet |
 | The Ledger | `MainTabWindow_PhobosLedger` (a `KitMainTab`): `KitTiles` (held as last heard, accounts, statements on the way, next dividend), a `KitViews` strip (Accounts; Where it came from), `KitRows` with an edge by trust and a pill, the balance faint and dated when behind, a `KitTimeStrip` of 60 days (each change a mark, the unknown stretch faint), and `KitBands` from paid in, dividends and honoured to each account. Its button's picture is the game's silver until our own icon is drawn |
 | Cost | Nothing per tick: one hourly look at statements on their way while any account is open, a daily look for dividends and falls; the page rebuilds its tiles only when the books change. Saved: one record per account with its last 40 entries |
+
+### Step 3, as built (9 Dec 2026)
+
+| Piece | As built (agent's choices, for the owner to revise) |
+| --- | --- |
+| Paying ahead | MD17's window gains "Pay from your account at <town>", greyed with its reason unless the colony is a member there, the town is at "familiar" or closer (MA14) and the account holds the total above the share. **Only from the account at the ordering town**, so no fee and no letter on the road: paying from another town's account is a transfer first. The total (goods and charge, rounded up) leaves at once; the order is marked paid and its goods cost nothing in the trade window. What is not taken when the order ends, and the whole of a lost order, is paid back at the agreed prices, never above what was paid; to the account at the town, or the faction's next one if it fell, else lost with a letter. Leaving is refused while a paid order is open |
+| Transfers | From the Ledger: "Transfer" on an account, a menu of the others, the game's own slider with the fee as it moves. Fee 0.5 silver a tile between the towns, least 5 [A]. Amount and fee leave at once; the amount arrives at a caravan's pace between the towns. An account gone on arrival sends it back; with neither left, it is lost, and a message says so. Not yet jammed or lost on the road: a timer, as statements are |
+| Globe arcs | `WorldComponent_PhobosLedgerArcs`: a `KitGlobe` arc per transfer, only while the Ledger is open over the world map; otherwise one check a frame |
+| The Ledger | A Transfers view (rows with a time strip of how far each has gone) and tile; the bands gain "Transfers and refunds"; the strip's colours add paid ahead (amber) and transfers (purple) |
+| Cost | The hourly look also checks transfers on their way (a handful at most). Saved: one small record per transfer on its way |
 
 ## Attribution and limits
 

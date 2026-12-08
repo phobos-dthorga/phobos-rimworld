@@ -3,6 +3,7 @@ using System.Linq;
 using HarmonyLib;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -38,10 +39,11 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
 {
     const float RowHeight = 58f, Gap = 8f, NameWidth = 220f, BalanceWidth = 200f, StripDays = 60f;
     const string Strip = "PhobosLedger";
-    const string ViewAccounts = "accounts", ViewFlow = "flow";
+    const string ViewAccounts = "accounts", ViewTransfers = "transfers", ViewFlow = "flow";
+    const float TransferButton = 96f;
 
     static readonly Color PaidIn = KitColours.Good, TakenOut = KitColours.Caution, Dividend = new(0.45f, 0.70f, 0.95f), Honoured = KitColours.Bad,
-        Unknown = new(1f, 1f, 1f, 0.12f);
+        Transfer = new(0.70f, 0.55f, 0.95f), Unknown = new(1f, 1f, 1f, 0.12f);
 
     Vector2 scroll;
     int builtFor = -1;
@@ -52,6 +54,7 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
     static List<KitView> Views => new()
     {
         new(ViewAccounts, "PhobosLedger_ViewAccounts".Translate().Resolve()),
+        new(ViewTransfers, "PhobosLedger_ViewTransfers".Translate().Resolve(), "PhobosLedger_ViewTransfersTip".Translate().Resolve()),
         new(ViewFlow, "PhobosLedger_ViewFlow".Translate().Resolve(), "PhobosLedger_ViewFlowTip".Translate().Resolve()),
     };
 
@@ -72,6 +75,7 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
             return;
         }
         if (view == ViewFlow) DrawFlow(rest, accounts);
+        else if (view == ViewTransfers) DrawTransfers(rest);
         else DrawAccounts(rest, accounts);
     }
 
@@ -88,6 +92,9 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
         tiles.Clear();
         tiles.Add(new("PhobosLedger_TileKnown".Translate().Resolve(), known.ToString(), KitColours.Good, "PhobosLedger_TileKnownTip".Translate().Resolve()));
         tiles.Add(new("PhobosLedger_TileAccounts".Translate().Resolve(), accounts.Count.ToString(), Color.white));
+        int moving = GameComponent_PhobosCreditUnion.Current?.Transfers.Count ?? 0;
+        tiles.Add(new("PhobosLedger_TileTransfers".Translate().Resolve(), moving.ToString(), moving > 0 ? Transfer : KitColours.Quiet,
+            "PhobosLedger_TileTransfersTip".Translate().Resolve()));
         tiles.Add(new("PhobosLedger_TileOnWay".Translate().Resolve(), onWay.ToString(), onWay > 0 ? KitColours.Caution : KitColours.Quiet,
             "PhobosLedger_TileOnWayTip".Translate().Resolve()));
         tiles.Add(new("PhobosLedger_TileDividend".Translate().Resolve(), accounts.Count == 0 ? "-" : "PhobosLedger_Days".Translate(Mathf.Max(0, nextDividend).Named("DAYS")).Resolve(),
@@ -126,7 +133,8 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
                     : "PhobosLedger_AsOf".Translate(account.KnownDate.Named("DATE")).Resolve());
             TooltipHandler.TipRegion(balance, "PhobosLedger_BalanceTip".Translate(account.balance.ToString().Named("BOOKS"), account.share.Named("SHARE")).Resolve());
         }
-        var strip = new Rect(inner.x + NameWidth + BalanceWidth, inner.y + (inner.height - KitTimeStrip.Height) / 2f, inner.xMax - inner.x - NameWidth - BalanceWidth - 4f, KitTimeStrip.Height);
+        var strip = new Rect(inner.x + NameWidth + BalanceWidth, inner.y + (inner.height - KitTimeStrip.Height) / 2f, inner.xMax - inner.x - NameWidth - BalanceWidth - TransferButton - 12f, KitTimeStrip.Height);
+        DrawTransferButton(new Rect(inner.xMax - TransferButton, inner.y + (inner.height - 28f) / 2f, TransferButton, 28f), account);
         KitTimeStrip.Draw(strip, Spans(account), now: 1f, divisions: 4);
         TooltipHandler.TipRegion(strip, "PhobosLedger_StripTip".Translate(((int)StripDays).Named("DAYS")).Resolve());
         if (Widgets.ButtonInvisible(row) && account.town is { Destroyed: false } town)
@@ -154,21 +162,90 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
 
     static Color ColourOf(int kind) => kind switch
     {
-        CreditUnionEntry.TakenOut => TakenOut,
+        CreditUnionEntry.TakenOut or CreditUnionEntry.Paid => TakenOut,
+        CreditUnionEntry.TransferOut or CreditUnionEntry.TransferIn or CreditUnionEntry.Refund => Transfer,
         CreditUnionEntry.Dividend => Dividend,
         CreditUnionEntry.Honoured => Honoured,
         _ => PaidIn,
     };
 
-    /// <summary>Where the silver in each account came from, as bands: paid in, dividends, honoured after a fall.</summary>
+    /// <summary>
+    /// Sends silver to another of the colony's accounts: a menu of the others, then the game's own slider for the amount, its fee shown as it
+    /// moves. One call to <see cref="CreditUnion.Transfer"/>; refused, it says why.
+    /// </summary>
+    static void DrawTransferButton(Rect rect, CreditUnionAccount from)
+    {
+        var others = CreditUnion.Accounts.Where(each => each != from).ToList();
+        string? refused = others.Count == 0 ? "PhobosLedger_NoOther".Translate().Resolve() : null;
+        TooltipHandler.TipRegion(rect, refused ?? "PhobosLedger_TransferTip".Translate(from.townName.Named("TOWN")).Resolve());
+        using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
+            if (!Widgets.ButtonText(rect, "PhobosLedger_Transfer".Translate().Resolve())) return;
+        if (refused != null)
+        {
+            Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        Find.WindowStack.Add(new FloatMenu(others.Select(to => new FloatMenuOption(to.townName, () => AskAmount(from, to))).ToList()));
+    }
+
+    static void AskAmount(CreditUnionAccount from, CreditUnionAccount to)
+    {
+        int most = LedgerRule.Free(from.balance, from.share);
+        if (most <= 0)
+        {
+            Messages.Message("PhobosRadioBank_TransferShort".Translate(0.Named("AMOUNT"), 0.Named("FEE"), most.Named("FREE")).Resolve(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        Find.WindowStack.Add(new Dialog_Slider(amount => "PhobosLedger_TransferAmount".Translate(amount.Named("AMOUNT"), to.townName.Named("TO"),
+                CreditUnion.FeeFor(from, to, amount).Named("FEE")).Resolve(), 1, most,
+            amount => Messages.Message(CreditUnion.Transfer(from, to, amount), MessageTypeDefOf.NeutralEvent, historical: false)));
+    }
+
+    /// <summary>Transfers on their way: from, to, the amount and its fee, and when each comes, as a bar of how far it has gone.</summary>
+    void DrawTransfers(Rect area)
+    {
+        IReadOnlyList<CreditUnionTransfer> transfers = GameComponent_PhobosCreditUnion.Current?.Transfers ?? (IReadOnlyList<CreditUnionTransfer>)System.Array.Empty<CreditUnionTransfer>();
+        if (transfers.Count == 0)
+        {
+            using (new TextBlock(KitColours.Quiet)) Widgets.Label(area, "PhobosLedger_NoTransfers".Translate());
+            return;
+        }
+        var view = new Rect(0f, 0f, area.width - 16f, transfers.Count * RowHeight);
+        Widgets.BeginScrollView(area, ref scroll, view);
+        for (int i = 0; i < transfers.Count; i++)
+        {
+            CreditUnionTransfer transfer = transfers[i];
+            var row = new Rect(0f, i * RowHeight, view.width, RowHeight - 2f);
+            KitRows.Row(row, i);
+            KitRows.Edge(row, Transfer);
+            var inner = row.ContractedBy(6f);
+            using (new TextBlock(GameFont.Small))
+                Widgets.Label(new Rect(inner.x + 4f, inner.y, NameWidth + BalanceWidth, 24f),
+                    "PhobosLedger_TransferRow".Translate(transfer.fromName.Named("FROM"), transfer.toName.Named("TO"), transfer.amount.Named("AMOUNT"), transfer.fee.Named("FEE")).Resolve());
+            using (new TextBlock(GameFont.Tiny, KitColours.Quiet))
+                Widgets.Label(new Rect(inner.x + 4f, inner.y + 24f, NameWidth + BalanceWidth, 20f),
+                    "PhobosLedger_TransferComes".Translate(Mathf.Max(0, transfer.arrive - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve());
+            var strip = new Rect(inner.x + NameWidth + BalanceWidth, inner.y + (inner.height - KitTimeStrip.Height) / 2f, inner.xMax - inner.x - NameWidth - BalanceWidth - 4f, KitTimeStrip.Height);
+            KitTimeStrip.Draw(strip, new List<KitSpan> { new(0f, transfer.Done, Transfer) }, now: transfer.Done, divisions: 4);
+        }
+        Widgets.EndScrollView();
+    }
+
+    /// <summary>Where the silver in each account came from, as bands: paid in, dividends, transfers and refunds, honoured after a fall.</summary>
     static void DrawFlow(Rect area, IReadOnlyList<CreditUnionAccount> accounts)
     {
-        int[] kinds = { CreditUnionEntry.PaidIn, CreditUnionEntry.Dividend, CreditUnionEntry.Honoured };
+        int[] kinds = { CreditUnionEntry.PaidIn, CreditUnionEntry.Dividend, CreditUnionEntry.TransferIn, CreditUnionEntry.Honoured };
         var left = new List<KitBandBox>();
         for (int k = 0; k < kinds.Length; k++)
         {
             int sum = accounts.Sum(account => Sum(account, kinds[k]));
-            string label = k switch { 0 => "PhobosLedger_FlowPaidIn".Translate().Resolve(), 1 => "PhobosLedger_FlowDividend".Translate().Resolve(), _ => "PhobosLedger_FlowHonoured".Translate().Resolve() };
+            string label = k switch
+            {
+                0 => "PhobosLedger_FlowPaidIn".Translate().Resolve(),
+                1 => "PhobosLedger_FlowDividend".Translate().Resolve(),
+                2 => "PhobosLedger_FlowTransfers".Translate().Resolve(),
+                _ => "PhobosLedger_FlowHonoured".Translate().Resolve(),
+            };
             left.Add(new KitBandBox(label, sum.ToString(), ColourOf(kinds[k]), label + ": " + sum.ToString()));
         }
         var right = accounts.Select(account => new KitBandBox(account.townName, account.balance.ToString(), account.trusted ? KitColours.Good : KitColours.Quiet,
@@ -188,6 +265,32 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
         KitBands.Draw(area, left, right, bands);
     }
 
-    /// <summary>What came in of one kind, among the entries the account keeps.</summary>
-    static int Sum(CreditUnionAccount account, int kind) => account.entries.Where(entry => (entry.kind == kind || kind == CreditUnionEntry.PaidIn && entry.kind == CreditUnionEntry.Joined) && entry.amount > 0).Sum(entry => entry.amount);
+    /// <summary>What came in under one heading, among the entries the account keeps: joining counts as paid in, a refund as a transfer.</summary>
+    static int Sum(CreditUnionAccount account, int kind) => account.entries.Where(entry => entry.amount > 0 && (entry.kind == kind
+        || kind == CreditUnionEntry.PaidIn && entry.kind == CreditUnionEntry.Joined || kind == CreditUnionEntry.TransferIn && entry.kind == CreditUnionEntry.Refund)).Sum(entry => entry.amount);
+}
+
+/// <summary>
+/// Transfers on their way, as arcs on the globe from one town to the other (MD18, the design's "transfers on
+/// the globe"). Drawn only while the Ledger is open over the world and a transfer is on its way: otherwise this costs one check a frame.
+/// </summary>
+public sealed class WorldComponent_PhobosLedgerArcs : WorldComponent
+{
+    const float Width = 0.5f;
+    static readonly Color Colour = new(0.70f, 0.55f, 0.95f, 0.9f);
+
+    public WorldComponent_PhobosLedgerArcs(World world) : base(world) { }
+
+    public override void WorldComponentUpdate()
+    {
+        if (GameComponent_PhobosCreditUnion.Current is not { Transfers.Count: > 0 } store || !WorldRendererUtility.WorldSelected) return;
+        if (Find.MainTabsRoot.OpenTab?.defName != "PhobosLedger") return;
+        Material material = KitGlobe.LineMaterial(Colour);
+        foreach (CreditUnionTransfer transfer in store.Transfers)
+        {
+            if (!WorldPlaces.SameLayer(transfer.fromTile, transfer.toTile)) continue;
+            Vector3 from = Find.WorldGrid.GetTileCenter(transfer.fromTile), to = Find.WorldGrid.GetTileCenter(transfer.toTile);
+            KitGlobe.Arc(from, to, material, Width);
+        }
+    }
 }
