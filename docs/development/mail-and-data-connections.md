@@ -742,6 +742,11 @@ and chose not to repay is a consequence of the player's own act, not trouble the
 | Paid | The loan is settled or reduced; goodwill recovers a little [A: +5]; the steps reset (no further goodwill fall until a new step is due) |
 | Cost | Nothing per tick: one check in the loan's daily look. Saved: the day of the last visit on the loan |
 
+**Debt collectors, as built (Radio 0.359.0)**: as designed above. The visit is the game's own `VisitorGroup` for the lending faction; the
+question opens as they arrive (`DebtCollectorsDialog`, presentation only). Refusing uses the game's own goodwill change with its hostility
+letter. The figures are constants beside the other steps (`CreditUnion.Loans.cs`): 120 plain days, a debt weight of at least half, every 30
+days, -40 refused, +5 paid [A].
+
 ### Slice E: the VTE tie-in, designed (agent's design from the card, for the owner to revise)
 
 | Piece | Design [A: agent's choices] |

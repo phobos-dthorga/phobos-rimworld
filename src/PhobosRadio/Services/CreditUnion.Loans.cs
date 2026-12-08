@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Items;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -16,13 +17,18 @@ namespace Phobos.Radio.Services;
 /// its share, and from the due day on, all that is owed; Repay pays more at any time. (The borrowed silver sits in the same account, so a daily
 /// repayment of everything would take it straight back.) One loan a faction at a time, and the next only once the last one's term has passed, even if repaid early (VTE's fix, held here and
 /// saved). Missed, the answer is measured by how late, how heavy the debt is for the town and the mood: the account cannot be drawn on and the
-/// faction lends no more, then goodwill falls, then the town's tie by letter slips. Debt collectors are designed and not built.
+/// faction lends no more, then goodwill falls, then the town's tie by letter slips, and at last, for a heavy debt, the faction's debt collectors
+/// visit (Radio 0.359.0; the owner's card: our own visit, an exception to the storyteller rule with its setting, "Debt collectors").
 /// <para>Cost: nothing per tick. Once a day, a few sums per open loan (a handful at most). Saved: one small record per loan, one date per faction.</para>
 /// </summary>
 public static partial class CreditUnion
 {
     /// <summary>Plain days late before goodwill falls, and before the town's tie slips (both measured by <see cref="LoanRule.StepAfter"/>) [A].</summary>
     const int GoodwillAfterDays = 7, TieAfterDays = 30, GoodwillEveryDays = 30;
+    /// <summary>Debt collectors [A]: plain days late (measured as the other steps), how heavy the debt must be, how often they come, and the
+    /// goodwill a refusal costs and a payment wins back.</summary>
+    const int CollectorsAfterDays = 120, CollectorsEveryDays = 30, RefusedGoodwill = 40, PaidGoodwill = 5;
+    const float CollectorsWeight = 0.5f;
 
     public static IReadOnlyList<CreditUnionLoan> Loans => Store?.Loans ?? (IReadOnlyList<CreditUnionLoan>)System.Array.Empty<CreditUnionLoan>();
 
@@ -116,6 +122,55 @@ public static partial class CreditUnion
             Seen.Note("radio.credit-union", null, loan.townName + ": " + loan.principal, "loan settled", new[] { new KeyValuePair<string, double>("late", loan.DaysLate) });
     }
 
+    // ---- Debt collectors (Radio 0.359.0) ----
+
+    /// <summary>
+    /// The lending faction's own visitors come to the home nearest the town to collect (the game's visitor group, its own size), and ask: pay
+    /// from the silver at home, or refuse. Our event, on the owner's word and behind its setting; a refusal costs goodwill, and whatever follows
+    /// is the game's own hostility, never a raid of ours.
+    /// </summary>
+    static void SendCollectors(CreditUnionLoan loan, Settlement town, Faction lender)
+    {
+        Map? home = Find.Maps.Where(static map => map.IsPlayerHome).OrderBy(map => Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile)).FirstOrDefault();
+        if (home == null) return;
+        loan.lastCollectorsDay = GenDate.DaysPassed;
+        var parms = new IncidentParms { target = home, faction = lender, forced = true, points = StorytellerUtility.DefaultThreatPointsNow(home) };
+        if (!IncidentDefOf.VisitorGroup.Worker.TryExecute(parms)) return;
+        UI.DebtCollectorsDialog.Open(loan, home, SilverOn(home).Sum(static thing => thing.stackCount));
+        if (Seen.Wants("radio.credit-union", null, "collectors came"))
+            Seen.Note("radio.credit-union", null, loan.townName + ": " + loan.owed, "collectors came", new[] { new KeyValuePair<string, double>("owed", loan.owed) });
+    }
+
+    /// <summary>The colony pays the collectors from its silver at home: what is owed, or as much as there is. Returns what happened.</summary>
+    public static string PayCollectors(CreditUnionLoan loan, Map home)
+    {
+        int held = SilverOn(home).Sum(static thing => thing.stackCount);
+        int pay = Mathf.Min(held, loan.owed);
+        if (pay <= 0) return RefuseCollectors(loan);
+        Stacks.Spend(SilverOn(home), pay);
+        loan.owed -= pay;
+        loan.interestDue = Mathf.Max(0, loan.interestDue - pay);
+        if (loan.faction != null) WorldPost.Goodwill(loan.faction, PaidGoodwill);
+        string text = "PhobosRadioLoan_CollectorsPaid".Translate(pay.Named("AMOUNT"), loan.townName.Named("TOWN"), loan.owed.Named("OWED")).Resolve();
+        if (Seen.Wants("radio.credit-union", null, "collectors paid"))
+            Seen.Note("radio.credit-union", null, loan.townName + ": " + pay, "collectors paid", new[] { new KeyValuePair<string, double>("silver", pay) });
+        if (loan.owed <= 0) Settled(loan);
+        else Store?.Changed();
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        return text;
+    }
+
+    /// <summary>The colony refuses the collectors (or has nothing to give): the faction thinks much less of it, by the game's own goodwill.</summary>
+    public static string RefuseCollectors(CreditUnionLoan loan)
+    {
+        if (loan.faction != null) loan.faction.TryAffectGoodwillWith(Faction.OfPlayer, -RefusedGoodwill, canSendMessage: true, canSendHostilityLetter: true);
+        string text = "PhobosRadioLoan_CollectorsRefused".Translate((loan.faction?.Name ?? loan.townName).Named("FACTION"), RefusedGoodwill.Named("GOODWILL"),
+            loan.owed.Named("OWED")).Resolve();
+        if (Seen.Wants("radio.credit-union", null, "collectors refused")) Seen.Note("radio.credit-union", null, loan.townName + ": " + loan.owed, "collectors refused");
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        return text;
+    }
+
     /// <summary>Why the colony may not draw on this account now: frozen (slice C), or an overdue loan with its faction (slice D). Deposits still go in.</summary>
     static string? OutHold(CreditUnionAccount account) =>
         Frozen(account) ?? (LoanOf(account.faction) is { Overdue: true } loan
@@ -150,6 +205,9 @@ public static partial class CreditUnion
             if (Seen.Wants("radio.credit-union", null, "loan goodwill"))
                 Seen.Note("radio.credit-union", null, loan.townName + ": " + loss, "loan goodwill", new[] { new KeyValuePair<string, double>("goodwill", loss) });
         }
+        if (RadioMod.Settings.debtCollectors && town != null && weight >= CollectorsWeight && late >= LoanRule.StepAfter(CollectorsAfterDays, weight, mood)
+            && GenDate.DaysPassed - loan.lastCollectorsDay >= CollectorsEveryDays && loan.faction is { } lender && !lender.HostileTo(Faction.OfPlayer))
+            SendCollectors(loan, town, lender);
         if (!loan.tieSlipped && town != null && late >= LoanRule.StepAfter(TieAfterDays, weight, mood))
         {
             loan.tieSlipped = true;
@@ -171,7 +229,7 @@ public sealed class CreditUnionLoan : IExposable
     public Faction? faction;
     public string townName = "";
     public bool toldOverdue, tieSlipped;
-    public int lastGoodwillDay = -99999;
+    public int lastGoodwillDay = -99999, lastCollectorsDay = -99999;
 
     public CreditUnionLoan() { }
 
@@ -204,6 +262,7 @@ public sealed class CreditUnionLoan : IExposable
         Scribe_Values.Look(ref toldOverdue, "PhobosToldOverdue");
         Scribe_Values.Look(ref tieSlipped, "PhobosTieSlipped");
         Scribe_Values.Look(ref lastGoodwillDay, "PhobosLastGoodwillDay", -99999);
+        Scribe_Values.Look(ref lastCollectorsDay, "PhobosLastCollectorsDay", -99999);
     }
 }
 

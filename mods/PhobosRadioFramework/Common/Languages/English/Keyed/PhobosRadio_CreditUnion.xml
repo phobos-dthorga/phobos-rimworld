@@ -111,6 +111,15 @@
   <PhobosRadioBank_CourierBack>{TOWN} could not take the {AMOUNT} silver you sent with a trader, so it has been brought back to your home.</PhobosRadioBank_CourierBack>
   <PhobosRadio_SettingCreditUnionLoans>Credit union loans</PhobosRadio_SettingCreditUnionLoans>
   <PhobosRadio_SettingCreditUnionLoansDesc>Borrow from a town's credit union, from its own silver, by how well the town knows you, with daily interest. A loan not repaid by its day stops you drawing on the account and costs goodwill, and later the town's trust by letter.</PhobosRadio_SettingCreditUnionLoansDesc>
+  <PhobosRadio_SettingDebtCollectors>Debt collectors</PhobosRadio_SettingDebtCollectors>
+  <PhobosRadio_SettingDebtCollectorsDesc>A loan left unpaid for months, and heavy for the town, brings the lender's collectors to your colony: pay them from your silver, or refuse and lose much of their goodwill. This is an event of ours, sent on top of the storyteller's own.</PhobosRadio_SettingDebtCollectorsDesc>
+  <PhobosRadioLoan_CollectorsTitle>Debt collectors from {TOWN}</PhobosRadioLoan_CollectorsTitle>
+  <PhobosRadioLoan_CollectorsAsk>People of {FACTION} have come for your unpaid loan from {TOWN}: {OWED} silver. You have {SILVER} silver in storage or your home area.</PhobosRadioLoan_CollectorsAsk>
+  <PhobosRadioLoan_CollectorsPay>Pay them {AMOUNT} silver</PhobosRadioLoan_CollectorsPay>
+  <PhobosRadioLoan_CollectorsNothing>You have nothing to give them</PhobosRadioLoan_CollectorsNothing>
+  <PhobosRadioLoan_CollectorsRefuse>Refuse to pay</PhobosRadioLoan_CollectorsRefuse>
+  <PhobosRadioLoan_CollectorsPaid>You paid the collectors {AMOUNT} silver towards your loan from {TOWN}. Still owed: {OWED}.</PhobosRadioLoan_CollectorsPaid>
+  <PhobosRadioLoan_CollectorsRefused>{FACTION} thinks much less of you for refusing its collectors: goodwill -{GOODWILL}. You still owe {OWED} silver.</PhobosRadioLoan_CollectorsRefused>
   <PhobosRadioLoan_Off>Credit union loans are off in the Radio settings.</PhobosRadioLoan_Off>
   <PhobosRadioLoan_Open>You already owe {OWED} silver on a loan from {TOWN}; that faction lends one loan at a time.</PhobosRadioLoan_Open>
   <PhobosRadioLoan_Wait>That faction lends again in {DAYS} days, once your last loan's term has passed.</PhobosRadioLoan_Wait>
@@ -140,6 +149,17 @@
   <PhobosLedger_LoanLate>Overdue by {DAYS} days. Interest about {DAILY} a day.</PhobosLedger_LoanLate>
   <PhobosLedger_Repay>Repay</PhobosLedger_Repay>
   <PhobosLedger_RepayTip>Pay what your account at {TOWN} holds above its share into the loan now. Each day the account pays the interest by itself, and on the due day all that is owed.</PhobosLedger_RepayTip>
+  <PhobosRadioVte_BankName>{FACTION}'s bank (Vanilla Trading Expanded)</PhobosRadioVte_BankName>
+  <PhobosRadioVte_NotReady>Vanilla Trading Expanded's banks are not available.</PhobosRadioVte_NotReady>
+  <PhobosRadioVte_TownPoor>{TOWN} holds too little silver to send all {AMOUNT} at once, so it sent nothing.</PhobosRadioVte_TownPoor>
+  <PhobosRadioVte_Short>That bank holds only {BALANCE} silver.</PhobosRadioVte_Short>
+  <PhobosRadioVte_FeesEatIt>The fees would take all of it.</PhobosRadioVte_FeesEatIt>
+  <PhobosRadioVte_Sent>Sent {AMOUNT} silver from {FROM} to {TO}. Our fee: {FEE}; the bank keeps {THEIRS} as its own fee.</PhobosRadioVte_Sent>
+  <PhobosRadioVte_Taken>Took {AMOUNT} silver from {FROM} for your account at {TO}. The bank kept {THEIRS} as its fee, and ours is {FEE}.</PhobosRadioVte_Taken>
+  <PhobosLedger_Vte>Vanilla Trading Expanded</PhobosLedger_Vte>
+  <PhobosLedger_VteSendTip>Move silver from {BANK} to one of your credit union accounts. The bank keeps {FEE}% as its fee, and ours goes by distance.</PhobosLedger_VteSendTip>
+  <PhobosLedger_VteFromAmount>Take {AMOUNT} silver to {TO}: the bank keeps {THEIRS}, our fee {FEE}</PhobosLedger_VteFromAmount>
+  <PhobosLedger_VteToAmount>Send {AMOUNT} silver to {BANK}: our fee {FEE}, and the bank keeps {THEIRS}</PhobosLedger_VteToAmount>
   <PhobosRadioBank_PayFromLine>Paid by transfer from your account at {FROM}: {SILVER} silver, and a fee of {FEE}. {TOWN} sets the goods aside until the payment arrives.</PhobosRadioBank_PayFromLine>
   <PhobosRadioBank_PayFromTip>The total and its fee leave your account at {FROM} now, as a transfer to {TOWN}. The town sets the goods aside until it arrives, then sends them already paid. If the payment cannot come, the order goes ahead and you pay in the trade window.</PhobosRadioBank_PayFromTip>
   <PhobosRadioBank_PayFromPick>Which account</PhobosRadioBank_PayFromPick>

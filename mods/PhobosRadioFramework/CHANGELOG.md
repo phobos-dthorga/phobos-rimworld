@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.359.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Debt collectors** (your card of 9 Dec 2026). A loan left unpaid for months, and heavy for the town, brings the lending faction's own
+  visitors to the home nearest the town, at most once a month. As they arrive you choose: **pay them** from your silver in storage or
+  the home area (as much as you have; what is left stays owed), or **refuse**, which costs 40 goodwill and may turn them hostile by the
+  game's own rule. Paying wins back a little goodwill.
+- **New setting: Debt collectors** (Radio settings, on). It is an event of ours sent on top of the storyteller's own, on your word; turn
+  it off and missed loans stop at goodwill and the town's trust.
+
 ## [0.358.0] - 2026-12-09 - Draft
 
 ### Changed
