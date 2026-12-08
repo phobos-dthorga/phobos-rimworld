@@ -933,6 +933,7 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioPropaganda.Hourly();
             // Radio 0.182.0 (SG14): ships overhead that no comms console announced.
             OrbitShips.Hourly();
+            TraderCalls.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

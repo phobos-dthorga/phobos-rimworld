@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.339.0] - 2026-12-08 - Draft
+
+### Added
+
+- **Traders call ahead by radio** (the first part of the trader call you designed on 8 Dec 2026). A trader caravan from a town that keeps
+  radios now calls a few hours before it arrives, both the caravans the storyteller sends and the ones you ask for by radio. If someone on
+  watch hears the call, a letter asks where they should come in: any edge of the map, the edge nearest your caravan packing spot, or their
+  own way. A colonist at a working radio station sends your answer the next time someone sits at one, and the radio log shows each step on
+  its own line: the call heard, the answer sent and by whom, their reply, and where they came in. A storyteller's caravan waits those few
+  hours and then comes as itself; nothing about it is changed. If nobody hears the call, the caravan says so when it arrives. New setting,
+  on: Traders call ahead by radio.
+
 ## [0.338.1] - 2026-12-08 - Draft
 
 ### Fixed

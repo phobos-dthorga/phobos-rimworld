@@ -131,6 +131,20 @@ Setting: **Neighbours ask for help (by radio, or by runner)**, on.
 - **To use one**: call them and ask for a trader (**free, as a favour**) or for supplies or help (**as a favour they owe us**). Where your radio cannot reach, ask a visiting trader. They must still be an ally.
 - **Three at most are owed.** The comms console does not know of favours.
 
+## When a trader calls ahead
+
+**A trader caravan from a town that keeps radios calls a few hours before it arrives**, whether the storyteller sends it or you asked for it.
+**You need someone on radio watch to hear it.**
+
+- **Heard:** a letter asks where they should come in: an edge of the map, the edge nearest your **caravan packing spot**, or their own way.
+  A choice that cannot work is greyed and says why.
+- **Your answer goes out only when a colonist sits at a working radio station**, and it must go before they arrive. The radio log shows
+  the call, who sent the answer, their reply, and where they came in.
+- **A faint call** may mean they never hear your answer: the log says "no reply heard".
+- **Nobody heard?** The caravan tells you on arrival that it called and nobody answered.
+
+Setting: **Traders call ahead by radio**, on.
+
 ## Where the radio cannot reach
 
 **Neighbours with no radio, or out of reach, still help, more slowly and in person.** A relay that brings them into reach is quicker and surer.

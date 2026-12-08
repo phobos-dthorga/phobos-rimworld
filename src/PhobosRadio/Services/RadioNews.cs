@@ -70,18 +70,25 @@ internal static class Patch_Storyteller_TryFire_RaidWarning
 {
     static bool Prefix(FiringIncident fi, bool queued, ref bool __result, bool __runOriginal)
     {
-        if (!__runOriginal || queued) return true;
+        if (!__runOriginal) return true;
+        if (queued)
+        {
+            // Radio 0.339.0 (NR9, slice 1a): a trader caravan held for its call comes in where the colony's answer asked.
+            if (fi?.def?.Worker is IncidentWorker_TraderCaravanArrival && fi.parms != null) TraderCalls.Arriving(fi.parms, storyteller: true);
+            return true;
+        }
         // Radio 0.232.0 (LM11): the raid warnings have the game choose a raid's faction, plan and way in early; a raid none of them holds
         // goes on with those choices put back, as it came, so other mods do not take it for a scripted raid.
         RaidChoices before = RaidChoices.Of(fi.parms);
         // A radar's warning first (Radio 0.74.0, RD7), then the raiders' own radios overheard (Radio 0.82.0, RN30), then an ally's, then
         // (Radio 0.81.0, RN45) word of mouth from travellers or a town the radio does not reach: one hold per raid, whichever gives it. Last,
         // an incident that is no raid, heard of first on the radio (Radio 0.82.0, RN28 and RN29), and a trade ship heard coming (Radio 0.182.0, SG14).
+        // Last of all, a land trader caravan that calls ahead (Radio 0.339.0, NR9).
         // What falls from the sky, and a flare, while a huge telescope watches (Radio 0.193.0, HT10 and HT16).
         // A town that trusts the colony by letter sends word too (Radio 0.268.0, MA14), after an ally's and before word of mouth.
         // Radio 0.335.0 (NR2, VR6): first, a raid whose net our aircraft overhead drown stops to regroup.
         if (!RaidNets.TryHold(fi) && !RadarWarning.TryHold(fi) && !RadioOverheardRaiders.TryHold(fi) && !RadioNews.TryHold(fi) && !TownPost.TryHold(fi) && !RadioWordOfMouthWarning.TryHold(fi)
-            && !SkyRocks.TryHoldFlare(fi) && !RadioForewarnings.TryHold(fi) && !OrbitShips.TryHold(fi) && !SkyRocks.TryHold(fi))
+            && !SkyRocks.TryHoldFlare(fi) && !RadioForewarnings.TryHold(fi) && !OrbitShips.TryHold(fi) && !SkyRocks.TryHold(fi) && !TraderCalls.TryHold(fi))
         {
             before.PutBack(fi.parms);
             return true;

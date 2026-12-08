@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Traders call ahead by radio (Radio 0.339.0, NR9 slice 1a). -->
+  <PhobosRadio_SettingTraderCallsAhead>Traders call ahead by radio</PhobosRadio_SettingTraderCallsAhead>
+  <PhobosRadio_SettingTraderCallsAheadDesc>A trader caravan from a town that keeps radios calls a few hours before it arrives. If someone on watch hears the call, you can choose where the caravan comes in, and a colonist at a radio station sends your answer. If nobody hears the call, the caravan mentions it when it arrives.</PhobosRadio_SettingTraderCallsAheadDesc>
+
+  <PhobosRadioTraderCall_What>a {KIND} on its way</PhobosRadioTraderCall_What>
+  <PhobosRadioTraderCall_Label>{FACTION} calling ahead</PhobosRadioTraderCall_Label>
+  <PhobosRadioTraderCall_Text>{LISTENER} heard a caravan of {FACTION} on the radio: a {KIND}, about {TIME} out from {COLONY}.\n\nThey ask where they should come in. A colonist at a working radio station sends your answer the next time someone sits at one; it must go out before the caravan arrives.</PhobosRadioTraderCall_Text>
+  <PhobosRadioTraderCall_Faint>The signal was faint: {FACTION} may not hear the answer.</PhobosRadioTraderCall_Faint>
+  <PhobosRadioTraderCall_Answer>Come in by {WAY}</PhobosRadioTraderCall_Answer>
+  <PhobosRadioTraderCall_North>the north edge</PhobosRadioTraderCall_North>
+  <PhobosRadioTraderCall_East>the east edge</PhobosRadioTraderCall_East>
+  <PhobosRadioTraderCall_South>the south edge</PhobosRadioTraderCall_South>
+  <PhobosRadioTraderCall_West>the west edge</PhobosRadioTraderCall_West>
+  <PhobosRadioTraderCall_Spot>the edge nearest the caravan packing spot</PhobosRadioTraderCall_Spot>
+  <PhobosRadioTraderCall_Own>their own way</PhobosRadioTraderCall_Own>
+  <PhobosRadioTraderCall_NoSpot>There is no caravan packing spot on this map.</PhobosRadioTraderCall_NoSpot>
+  <PhobosRadioTraderCall_NoEdge>No way in from that edge reaches the colony.</PhobosRadioTraderCall_NoEdge>
+
+  <PhobosRadioTraderCall_LogHeard>{LISTENER} heard {FACTION} calling ahead: a {KIND}, about {TIME} out.</PhobosRadioTraderCall_LogHeard>
+  <PhobosRadioTraderCall_LogChosen>Answer for {FACTION} waiting to be sent: come in by {WAY}.</PhobosRadioTraderCall_LogChosen>
+  <PhobosRadioTraderCall_LogSent>{SENDER} sent {FACTION} the answer: come in by {WAY}.</PhobosRadioTraderCall_LogSent>
+  <PhobosRadioTraderCall_LogAcknowledged>{FACTION} answered: they will come in by {WAY}.</PhobosRadioTraderCall_LogAcknowledged>
+  <PhobosRadioTraderCall_LogNoReply>No reply heard from {FACTION}. They may not have heard the answer.</PhobosRadioTraderCall_LogNoReply>
+  <PhobosRadioTraderCall_LogNeverSent>{FACTION}'s caravan arrived before anyone sent the answer, so they came in their own way.</PhobosRadioTraderCall_LogNeverSent>
+  <PhobosRadioTraderCall_LogCameAsAsked>{FACTION}'s caravan came in by {WAY}, as asked.</PhobosRadioTraderCall_LogCameAsAsked>
+  <PhobosRadioTraderCall_Missed>The {KIND} of {FACTION} says they called ahead by radio on the way here, and nobody answered.</PhobosRadioTraderCall_Missed>
+
+</LanguageData>

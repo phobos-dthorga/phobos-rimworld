@@ -441,6 +441,12 @@
       "the link back sends it on": [{"key": "aircraft.control-link", "variant": "Linked"}]
     }},
     "2123": [{"key": "radio.hop-unheard", "variant": "overhear"}],
+    "2124": {"parts": {
+      "the call heard": ["radio.trader-call-heard"],
+      "the answer sent": ["radio.trader-call-answer"],
+      "they came in as asked": ["radio.trader-call-came"]
+    }},
+    "2125": [{"key": "radio.trader-call-missed"}],
     "2120": [{"key": "radio.radar-bursts"}],
     "2122": {"parts": {
       "speed and heading": ["radio.carried-radar-track"],

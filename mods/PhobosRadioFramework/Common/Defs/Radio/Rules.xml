@@ -276,6 +276,9 @@
     <fieldSet>PhobosRadio_HandheldVHF</fieldSet>
     <overheardRaidTiles>3</overheardRaidTiles>
     <overheardRaidHours>2</overheardRaidHours>
+    <!-- NR9 (Radio 0.339.0): a trader caravan calls ahead from this many tiles out, this many hours before it comes [authored]. -->
+    <traderCallTiles>3</traderCallTiles>
+    <traderCallHours>3</traderCallHours>
     <!-- NR2 and NR5 (docs/development/npc-radios.md): authored, the agent's figures for the owner to revise. -->
     <jammedRaidHoldHours>3</jammedRaidHoldHours>
     <vehiclesBehindHours>1</vehiclesBehindHours>

@@ -329,6 +329,12 @@ public class RadioSettings : ModSettings
     public bool overhearRaiders = true;
 
     /// <summary>
+    /// Whether a land trader caravan from a town that keeps radios calls ahead, held a few hours, and asks where to come in (Radio 0.339.0, NR9
+    /// slice 1a). Low risk: nothing of the player's is at stake. On.
+    /// </summary>
+    public bool traderCallsAhead = true;
+
+    /// <summary>
     /// Whether a colonist on a hand-held with loose stacks around them, far out, calls a loop vehicle to pick up the load (Radio 0.83.0, RN18;
     /// needs Vehicle Framework and the route kit). Low risk (a loop runs late), so on.
     /// </summary>
@@ -429,6 +435,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref rollCall, "rollCall", true);
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
         Scribe_Values.Look(ref overhearRaiders, "overhearRaiders", true);
+        Scribe_Values.Look(ref traderCallsAhead, "traderCallsAhead", true);
         Scribe_Values.Look(ref callForLoad, "callForLoad", true);
         Scribe_Values.Look(ref tradeByRadio, "tradeByRadio", true);
         Scribe_Values.Look(ref logbookColumns, "logbookColumns", false);
@@ -552,6 +559,8 @@ public class RadioMod : SettingsBookMod
         Tick("radio.forewarnings", "PhobosRadio_SettingForewarnings", () => Settings.forewarnings, x => Settings.forewarnings = x, defaults.forewarnings);
         Tick("radio.overhearRaiders", "PhobosRadio_SettingOverhearRaiders", () => Settings.overhearRaiders, x => Settings.overhearRaiders = x,
             defaults.overhearRaiders);
+        Tick("radio.traderCallsAhead", "PhobosRadio_SettingTraderCallsAhead", () => Settings.traderCallsAhead, x => Settings.traderCallsAhead = x,
+            defaults.traderCallsAhead);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
         Tick("radio.tradeByRadio", "PhobosRadio_SettingTradeByRadio", () => Settings.tradeByRadio, x => Settings.tradeByRadio = x, defaults.tradeByRadio);
         Tick("radio.watchForEveryone", "PhobosRadio_SettingWatchForEveryone", () => Settings.watchForEveryone, x => Settings.watchForEveryone = x,
@@ -756,6 +765,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.82.0 (RN30, RN28, RN29): raiders overheard, and neighbours and strangers calling ahead, each on until turned off.
         list.Check("PhobosRadio_SettingOverhearRaiders".Translate(), ref s.overhearRaiders, Defaults.overhearRaiders,
             "PhobosRadio_SettingOverhearRaidersDesc".Translate());
+        // Radio 0.339.0 (NR9): traders call ahead by radio, on until turned off.
+        list.Check("PhobosRadio_SettingTraderCallsAhead".Translate(), ref s.traderCallsAhead, Defaults.traderCallsAhead,
+            "PhobosRadio_SettingTraderCallsAheadDesc".Translate());
         list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,
             "PhobosRadio_SettingForewarningsDesc".Translate());
         // Radio 0.160.0: research together with a town by mail, on until turned off.

@@ -1,6 +1,6 @@
 # NPC radio uses and visible consequences
 
-**Status (8 Dec 2026):** nothing in this record is built. The owner answered its three choices the same day (see [The owner's answers](#the-owners-answers-8-dec-2026)): the trader call is the first slice, now designed with the owner's picks (see [Slice 1](#slice-1-the-trader-call-designed-8-dec-2026)) and built next; the rest stay proposals. The existing raid-net baseline is recorded separately in [NPC radios](npc-radios.md).
+**Status (8 Dec 2026):** the trader call's first part (1a) is built (Radio 0.339.0, rows 2124-2125); its 1b and 1c, and every other use here, are not built. The owner answered its three choices the same day (see [The owner's answers](#the-owners-answers-8-dec-2026)), picking the trader call first (see [Slice 1](#slice-1-the-trader-call-designed-8-dec-2026)). The existing raid-net baseline is recorded separately in [NPC radios](npc-radios.md).
 
 ## The owner's answers (8 Dec 2026)
 
@@ -229,7 +229,7 @@ The owner's answers above settle the order, the visibility rule and how risk is 
 
 ## Slice 1: the trader call (designed 8 Dec 2026)
 
-**Status:** designed, not built. It is NR9's first part ([NPC radios](npc-radios.md): "a trader is heard before arriving"), and NU12 and NU16 here.
+**Status:** 1a built (Radio 0.339.0, rows 2124-2125); 1b and 1c designed, not built. It is NR9's first part ([NPC radios](npc-radios.md): "a trader is heard before arriving"), and NU12 and NU16 here.
 
 ### The owner's picks (question cards, 8 Dec 2026)
 
@@ -283,6 +283,22 @@ The owner's answers above settle the order, the visibility rule and how risk is 
 - **Answers:** once a game hour, the open calls (a handful) look for someone on watch. Nothing per frame, nothing per pawn.
 - **Saved:** one small record per caravan on its way (faction, map, kind, arrival, answer, state, times), removed when it arrives or
   goes; no links or prices are saved.
+
+### As built: 1a (Radio 0.339.0, 8 Dec 2026)
+
+Code: `src/PhobosRadio/Services/TraderCalls.cs`. Agent choices, for the owner to revise:
+
+- **"Your trade spot" is the edge nearest the caravan packing spot.** The game has no trade spot of its own, and the caravan's lord picks
+  where it waits as it is made, so the answer decides only where they walk in. Greyed, with its reason, when no packing spot is placed.
+- **An edge is greyed when no cell on it reaches the colony**, by the game's own edge finder.
+- **The storyteller's faction is chosen early** by the game's own rule (as the raid warnings choose a raid's), so the call names who comes;
+  its way in is put back so the game picks it again on arrival unless the answer was heard.
+- **The answer is sent by whoever sits at a working desk** on the hourly look (`RadioWatch` desks), not by a new job: the colonist on watch
+  is already at a station. Heard back when the link to the caravan is workable or better at the time it is sent.
+- **A storyteller caravan nobody hears** is not held, so it arrives at once; its "we called and nobody answered" message comes as it does.
+  An asked-for trader whose call is missed says so when it arrives, hours later.
+- **Rules [A]:** `traderCallTiles` 3 (same as overheard raiders), `traderCallHours` 3 (same as the raid warning).
+- Cost as written above; measured cost waits for a recording on the owner's colony.
 
 ### Build order (agent's default)
 

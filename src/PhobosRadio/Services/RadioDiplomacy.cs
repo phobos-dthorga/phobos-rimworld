@@ -332,6 +332,8 @@ public sealed class RadioTraderOrder : IExposable
     public bool byWord;
     /// <summary>No goodwill was paid for it (Radio 0.159.0): a favour, or a caravan turned our way. Only the words of an ambush differ.</summary>
     public bool free;
+    /// <summary>It has called ahead, heard or not (Radio 0.339.0, NR9).</summary>
+    public bool calledAhead;
 
     public RadioTraderOrder() { }
 
@@ -357,6 +359,7 @@ public sealed class RadioTraderOrder : IExposable
         Scribe_Values.Look(ref from, "from", "");
         Scribe_Values.Look(ref byWord, "byWord");
         Scribe_Values.Look(ref free, "free");
+        Scribe_Values.Look(ref calledAhead, "calledAhead");
     }
 }
 
@@ -403,6 +406,8 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
         for (int i = orders.Count - 1; i >= 0; i--)
         {
             RadioTraderOrder order = orders[i];
+            // Radio 0.339.0 (NR9): a trader asked for calls ahead a few hours before it comes; an ambushed one never gets the chance.
+            if (!order.calledAhead && order.ambush != 2 && !order.byWord && order.arriveTick - TraderCalls.CallAheadTicks <= now) TraderCalls.CallAhead(order);
             if (order.arriveTick > now) continue;
             if (order.faction == null || order.map == null || order.kind == null || !Find.Maps.Contains(order.map) || order.faction.HostileTo(Faction.OfPlayer))
             {
@@ -433,6 +438,7 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
         Map map = order.map!;
         var before = new HashSet<Pawn>(map.mapPawns.SpawnedPawnsInFaction(order.faction!));
         var parms = new IncidentParms { target = map, faction = order.faction, traderKind = order.kind, forced = true };
+        TraderCalls.Arriving(parms, storyteller: false);
         if (!IncidentDefOf.TraderCaravanArrival.Worker.TryExecute(parms)) return false;
         if (order.byWord)
         {
