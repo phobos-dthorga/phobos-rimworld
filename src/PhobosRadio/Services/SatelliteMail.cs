@@ -1167,7 +1167,7 @@ public static class SatelliteMail
             && faction.TryAffectGoodwillWith(Faction.OfPlayer, def.goodwillGain, canSendMessage: false, canSendHostilityLetter: false, reason: SatelliteMailDefOf.PhobosRadio_MailBySatellite))
             item.results.Add(new MailResult(PhobosMailResultDefOf.PhobosMailResult_Goodwill, def.goodwillGain, faction.Name, town));
         // Radio 0.268.0 (MA14): every exchange a town answers brings it and the colony a little closer.
-        if (town.Faction is { } talks && FactionDoctors.Talks(talks)) TownPost.Exchanged(town);
+        if (def.bringsCloser && town.Faction is { } talks && FactionDoctors.Talks(talks)) TownPost.Exchanged(town);
         def.Worker.Answered(item, home, town);
     }
 

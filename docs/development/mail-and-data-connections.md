@@ -589,6 +589,16 @@ The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that nee
 | Other "nobody at the desk" places | `TraderCalls` picks whoever is at a desk to hear a trader's own incoming call: no player action asks anyone, so it stays (the guard's one exception). `RadioWatch`'s pick is the watch itself. No other feature refused for an empty desk |
 | Cost | Nothing per tick. One look over the map's free colonists and stations when the tab draws the button and when the player acts; saved, one small errand per colonist on the way |
 
+### Slice B: statements and transfers as real mail (designed and built 9 Dec 2026)
+
+| Piece | As built (agent's choices, for the owner to revise) |
+| --- | --- |
+| Statements | Written as before, after every change. Each now goes up from the town as a piece of mail of its own kind (`PhobosRadio_BankStatement`, 1 KB), by whatever carries the town's answers to the colony: data radio, wire, satellite or steps across. It can be late, jammed or lost like any letter. **Lost, nothing is resent**: the Ledger's figure stays faint and dated until the next statement comes. Where no carrier reaches the colony at all, it comes by road at a caravan's pace, as before |
+| Transfers | The amount and its fee still leave the first account at once. **The instruction is a letter** (`PhobosRadio_BankTransfer`, 0.5 KB) from the colony to the sending town, and the town's receipt comes back with it; only when the receipt is home does the silver set off between the towns, at a caravan's pace as before. **Lost or jammed, the letter is resent from the record** at the next hourly look; with no way to send it, the record waits and tries again each hour. Never lost silver |
+| Trust | These two kinds do not bring the town and the colony closer (MA14): a statement follows every change, so it would let deposit-and-withdraw farm trust. A new flag on mail kinds, `bringsCloser` (default on) |
+| Not shown among letters to write | Both kinds are sent from the credit union's own code only (`fromItsOwnWindow`), and take no place from a home's few pieces under way (`uncounted`) |
+| Cost | Nothing per tick. Each statement or instruction is one more piece in the mail's own hourly work (a handful at most). The hourly look the credit union already makes also checks transfers waiting for a letter (a handful at most). Saved: a flag and a state on each transfer, and the mail pieces the mail already saves |
+
 ### Slice C, the owner's cards (9 Dec 2026)
 
 | Question | Options offered | The owner's choice |

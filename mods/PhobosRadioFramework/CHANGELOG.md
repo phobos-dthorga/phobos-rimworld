@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.347.0] - 2026-12-09 - Draft
+
+### Changed
+
+- **Credit union statements come as real mail** (MD18 slice B). A statement travels like any letter from the town, by data radio,
+  wire, satellite or relay, and can be late, jammed or lost. A lost one is not sent again: the Ledger shows the old balance, faint and
+  dated, until the next statement arrives. Where nothing carries mail from the town, it still comes by road.
+- **Transfers start with a letter.** The silver and the fee leave your account at once, as before. Your instruction then goes to the
+  paying town as a letter, and the silver sets off between the towns only when the town's receipt is back. If the letter is lost or
+  jammed, it is sent again within the hour. Silver is never lost this way.
+- Statements and transfer letters do not make a town trust you more, so frequent deposits cannot raise it.
+
 ## [0.346.0] - 2026-12-09 - Draft
 
 ### Changed

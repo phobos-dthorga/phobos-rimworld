@@ -46,6 +46,8 @@ public class SatelliteMailDef : Def
     public bool perTown;
     /// <summary>It is not among the few pieces a home may have under way (Radio 0.222.0), and takes no place from them: for a kind whose worker keeps a limit of its own.</summary>
     public bool uncounted;
+    /// <summary>Whether its answer brings the town and the colony a little closer (MA14). Off for a kind sent after every change, so it cannot be farmed (Radio 0.347.0: bank statements and transfers).</summary>
+    public bool bringsCloser = true;
     /// <summary>It is sent from a window of its own (Radio 0.160.0: a round of joint research), so it is not among the kinds to choose from.</summary>
     public bool fromItsOwnWindow;
     /// <summary>Where it stands in the window's list, the lowest first.</summary>

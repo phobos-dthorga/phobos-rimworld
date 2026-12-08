@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The town credit union's own mail (Radio 0.347.0, MD18 slice B; docs/development/mail-and-data-connections.md). Sent only by the
+       credit union's code, never from the window of letters to write, and taking no place from a home's few pieces under way. Neither
+       brings the town closer: statements follow every change, and would let deposits farm trust. Sizes are authored. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_BankStatement</defName>
+    <label>credit union statement</label>
+    <description>The credit union's statement of your balance there, as of the day it was written.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailBankStatement</workerClass>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <uncounted>true</uncounted>
+    <bringsCloser>false</bringsCloser>
+    <order>200</order>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <requestKilobytes>0.2</requestKilobytes>
+    <replyKilobytes>1</replyKilobytes>
+    <answerHours>0~0</answerHours>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_BankTransfer</defName>
+    <label>credit union transfer</label>
+    <description>Your instruction to a credit union to send silver to another, and its receipt.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailBankTransfer</workerClass>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <uncounted>true</uncounted>
+    <bringsCloser>false</bringsCloser>
+    <order>201</order>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <requestKilobytes>0.5</requestKilobytes>
+    <replyKilobytes>0.5</replyKilobytes>
+    <answerHours>1~1</answerHours>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+</Defs>

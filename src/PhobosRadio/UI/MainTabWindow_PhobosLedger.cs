@@ -86,7 +86,7 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
         if (version == builtFor) return;
         builtFor = version;
         IReadOnlyList<CreditUnionAccount> accounts = CreditUnion.Accounts;
-        int known = accounts.Sum(account => account.known), onWay = accounts.Sum(account => account.onWay.Count);
+        int known = accounts.Sum(account => account.known), onWay = accounts.Sum(account => account.onWay.Count + CreditUnion.InMail(account));
         int nextDividend = accounts.Count == 0 ? 0
             : accounts.Min(account => account.lastDividendDay + LedgerRule.DaysPerQuarter) - GenDate.DaysPassed;
         tiles.Clear();

@@ -31,8 +31,6 @@ public static class CreditUnion
     public const int PayAheadFrom = 2;
     /// <summary>How many entries an account keeps for its page.</summary>
     public const int KeepEntries = 40;
-    /// <summary>How long a statement by radio takes: written and sent within the hour.</summary>
-    const int RadioTicks = GenDate.TicksPerHour;
 
     static RadioRulesDef Rules => RadioRulesDef.Current;
 
@@ -219,8 +217,9 @@ public static class CreditUnion
         float tiles = WorldPlaces.TilesApart(from.tile, to.tile);
         int ticks = float.IsInfinity(tiles) ? GenDate.TicksPerDay
             : Mathf.Max(GenDate.TicksPerHour, Mathf.RoundToInt(tiles * CaravanTicksPerMoveUtility.DefaultTicksPerMove * Rules.radioTraderTravelFactor));
-        int arrive = Find.TickManager.TicksGame + ticks;
-        Store!.AddTransfer(new CreditUnionTransfer(Store.NextId(), from, to, amount, fee, arrive));
+        var transfer = new CreditUnionTransfer(Store!.NextId(), from, to, amount, fee, 0) { journey = ticks };
+        Store.AddTransfer(transfer);
+        Instruct(transfer);
         string text = "PhobosRadioBank_Sent".Translate(amount.Named("AMOUNT"), from.townName.Named("FROM"), to.townName.Named("TO"), fee.Named("FEE"),
             ticks.ToStringTicksToPeriod().Named("TIME")).Resolve();
         Told(text, from.town, MessageTypeDefOf.NeutralEvent);
@@ -228,6 +227,51 @@ public static class CreditUnion
             Seen.Note("radio.credit-union", null, from.townName + " → " + to.townName + ": " + amount, "transfer sent", new[] { new KeyValuePair<string, double>("fee", fee) });
         return text;
     }
+
+    /// <summary>
+    /// Sends a transfer's instruction to the paying town as a letter (Radio 0.347.0, MD18 slice B); its receipt coming home sets the silver
+    /// off between the towns. Lost or with no way now, the record sends it again at the next hourly look: never lost silver.
+    /// </summary>
+    internal static void Instruct(CreditUnionTransfer transfer)
+    {
+        if (transfer.instructed || transfer.asking) return;
+        CreditUnionAccount? from = Store?.Accounts.FirstOrDefault(each => each.id == transfer.fromId);
+        if (from?.town is not { Destroyed: false } town)
+        {
+            // The paying town is gone before it heard: nothing left it, so the record settles as a letter that came (to, or back).
+            Store?.RemoveTransfer(transfer);
+            TransferCame(transfer);
+            return;
+        }
+        if (Home(from) is not { } home
+            || SatelliteMail.SendSized(CreditUnionDefOf.PhobosRadio_BankTransfer, home, town, TransferKilobytes, TransferAnswerHours) is not { } item) return;
+        item.data = transfer.id.ToString();
+        transfer.asking = true;
+        transfer.letters++;
+    }
+
+    /// <summary>The paying town's receipt is home: the silver sets off between the towns.</summary>
+    internal static void Receipt(SatelliteMailItem item)
+    {
+        if (TransferOf(item) is not { } transfer || transfer.instructed) return;
+        transfer.instructed = true;
+        transfer.asking = false;
+        transfer.sent = Find.TickManager.TicksGame;
+        transfer.arrive = transfer.sent + transfer.journey;
+        if (Seen.Wants("radio.credit-union", null, "transfer instructed"))
+            Seen.Note("radio.credit-union", null, transfer.fromName + " → " + transfer.toName + ": " + transfer.amount, "transfer instructed",
+                new[] { new KeyValuePair<string, double>("letters", transfer.letters) });
+        Store?.Changed();
+    }
+
+    /// <summary>The instruction was lost or jammed: the record sends it again at the next hourly look.</summary>
+    internal static void InstructionLost(SatelliteMailItem item)
+    {
+        if (TransferOf(item) is { instructed: false } transfer) transfer.asking = false;
+    }
+
+    static CreditUnionTransfer? TransferOf(SatelliteMailItem item) =>
+        int.TryParse(item.data, out int id) ? Store?.Transfers.FirstOrDefault(each => each.id == id) : null;
 
     /// <summary>
     /// A transfer's letter has come: the amount is the second account's. If that account is gone (left, or its town fell), the letter goes back
@@ -288,21 +332,43 @@ public static class CreditUnion
     }
 
     /// <summary>
-    /// The credit union writes a statement of the balance as it is now. It reaches the colony by radio within the hour where the colony and
-    /// the town have a way, else by road at a caravan's pace; until then the page shows the last one that came.
+    /// The credit union writes a statement of the balance as it is now. Since Radio 0.347.0 (MD18 slice B) it comes as real mail, by whatever
+    /// carries the town's answers to the colony, late, jammed or lost as any letter; lost, nothing is resent and the page waits for the next.
+    /// Where nothing carries mail from the town, it comes by road at a caravan's pace. Until then the page shows the last one that came.
     /// </summary>
     static void Write(CreditUnionAccount account)
     {
         if (account.town is not { Destroyed: false } town || Home(account) is not { } home) return;
-        bool radio = SatelliteMail.RadioWay(home, town) != null;
-        int arrive = Find.TickManager.TicksGame + (radio ? RadioTicks : TownGoods.TravelTicks(town, home));
-        account.onWay.Add(new CreditUnionStatement(account.balance, Find.TickManager.TicksGame, arrive, radio));
+        int now = Find.TickManager.TicksGame;
+        if (SatelliteMail.SendBack(CreditUnionDefOf.PhobosRadio_BankStatement, home, town, StatementKilobytes) is { } item)
+        {
+            item.data = account.id + ":" + account.balance + ":" + now;
+            return;
+        }
+        account.onWay.Add(new CreditUnionStatement(account.balance, now, now + TownGoods.TravelTicks(town, home), radio: false));
+    }
+
+    const float StatementKilobytes = 1f, TransferKilobytes = 0.5f, TransferAnswerHours = 1f;
+
+    /// <summary>A statement that came by mail (Radio 0.347.0): the page learns the balance as of its date.</summary>
+    internal static void StatementByMail(SatelliteMailItem item)
+    {
+        if (item.data.Split(':') is not [{ } who, { } balance, { } written] || !int.TryParse(who, out int id) || !int.TryParse(balance, out int held)
+            || !int.TryParse(written, out int at) || Store?.Accounts.FirstOrDefault(each => each.id == id) is not { } account) return;
+        Came(account, new CreditUnionStatement(held, at, Find.TickManager.TicksGame, radio: true), item.marks.ToList());
+    }
+
+    /// <summary>Statements of this account still in the mail, for the Ledger's count of those on their way.</summary>
+    public static int InMail(CreditUnionAccount account)
+    {
+        string prefix = account.id + ":";
+        return SatelliteMail.Items.Count(item => item.def == CreditUnionDefOf.PhobosRadio_BankStatement && item.data.StartsWith(prefix));
     }
 
     static Map? Home(CreditUnionAccount account) => account.home is { HasMap: true } parent ? parent.Map : Find.AnyPlayerHomeMap;
 
     /// <summary>A statement reaches the colony: the page learns the balance as of its date, and the letter is in the mail.</summary>
-    static void Came(CreditUnionAccount account, CreditUnionStatement statement)
+    static void Came(CreditUnionAccount account, CreditUnionStatement statement, List<MailPostmark>? marks = null)
     {
         if (statement.written < account.knownAt) return; // An older letter that came later tells nothing new.
         account.known = statement.balance;
@@ -318,7 +384,7 @@ public static class CreditUnion
         }.From(town, SenderName(town)).To(home.Parent);
         message.sender = SenderKey(town);
         PhobosMailWayDef way = statement.radio ? RadioMailDefOf.PhobosRadio_ByDataRadio : RadioMailDefOf.PhobosRadio_ByHand;
-        message.marks = MailRoutes.Straight(town, home.Parent, way, GenDate.TickGameToAbs(statement.written), Find.TickManager.TicksAbs);
+        message.marks = marks ?? MailRoutes.Straight(town, home.Parent, way, GenDate.TickGameToAbs(statement.written), Find.TickManager.TicksAbs);
         PhobosMail.Deliver(message, null);
         if (Seen.Wants("radio.credit-union", null, "statement"))
             Seen.Note("radio.credit-union", null, town.LabelCap + ": " + statement.balance, "statement",
@@ -527,6 +593,11 @@ public sealed class CreditUnionAccount : IExposable
 public sealed class CreditUnionTransfer : IExposable
 {
     public int id, fromId, toId, amount, fee, sent, arrive;
+    /// <summary>Radio 0.347.0: how long the silver takes between the towns, set off once the paying town's receipt is home.</summary>
+    public int journey;
+    /// <summary>Whether the paying town's receipt is home (the silver is on its way); whether its letter is in the mail now; how many were sent.</summary>
+    public bool instructed = true, asking;
+    public int letters;
     public string fromName = "", toName = "";
     public PlanetTile fromTile, toTile;
 
@@ -541,7 +612,7 @@ public sealed class CreditUnionTransfer : IExposable
     }
 
     /// <summary>How far along its way it is, 0 to 1.</summary>
-    public float Done => arrive <= sent ? 1f : Mathf.Clamp01((Find.TickManager.TicksGame - sent) / (float)(arrive - sent));
+    public float Done => !instructed ? 0f : arrive <= sent ? 1f : Mathf.Clamp01((Find.TickManager.TicksGame - sent) / (float)(arrive - sent));
 
     public void ExposeData()
     {
@@ -552,6 +623,11 @@ public sealed class CreditUnionTransfer : IExposable
         Scribe_Values.Look(ref fee, "PhobosFee");
         Scribe_Values.Look(ref sent, "PhobosSent");
         Scribe_Values.Look(ref arrive, "PhobosArrive");
+        Scribe_Values.Look(ref journey, "PhobosJourney");
+        // Older saves had no letter: their transfers were already on the road (default true).
+        Scribe_Values.Look(ref instructed, "PhobosInstructed", true);
+        Scribe_Values.Look(ref asking, "PhobosAsking");
+        Scribe_Values.Look(ref letters, "PhobosLetters");
         Scribe_Values.Look(ref fromName, "PhobosFromName", "");
         Scribe_Values.Look(ref toName, "PhobosToName", "");
         Scribe_Values.Look(ref fromTile, "PhobosFromTile");
@@ -582,6 +658,12 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
         Changed();
     }
 
+    public void RemoveTransfer(CreditUnionTransfer transfer)
+    {
+        transfers.Remove(transfer);
+        Changed();
+    }
+
     public int NextId() => nextId++;
 
     public void Add(CreditUnionAccount account)
@@ -605,6 +687,12 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
         if (now % GenDate.TicksPerHour != 0) return;
         for (int i = transfers.Count - 1; i >= 0; i--)
         {
+            // Radio 0.347.0: one still waiting for its letter (lost, or no way before) is sent again.
+            if (!transfers[i].instructed)
+            {
+                CreditUnion.Instruct(transfers[i]);
+                continue;
+            }
             if (transfers[i].arrive > now) continue;
             CreditUnionTransfer transfer = transfers[i];
             transfers.RemoveAt(i);
