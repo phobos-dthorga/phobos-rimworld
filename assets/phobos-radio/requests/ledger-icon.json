@@ -1,0 +1,46 @@
+[
+ {
+  "name": "ledger-open-book",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, An open book lying flat with cream pages covered in thin grey ruled lines and two neat columns, a dark green leather cover, and one round gold coin resting on the right page. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "an open book lying flat with cream pages covered in thin grey ruled lines and two neat columns, a dark green leather cover, and one round gold coin resting on the right page",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2901,
+   2902
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Ledger.png",
+   "why": "the Ledger's button on the bottom bar (MD18, Radio 0.342.0), which shows the game's own silver until now; the owner asked on 9 Dec 2026 for it to be made on their own GPU (an icon, made locally: assets/AGENTS.md), and for it to be queued. Plan: docs/development/mail-and-data-connections.md, The Ledger's icon. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "ledger-coins-on-book",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A closed thick book with a dark green leather cover and cream page edges, lying flat, with a short stack of four round gold coins standing on top of it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a closed thick book with a dark green leather cover and cream page edges, lying flat, with a short stack of four round gold coins standing on top of it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   2903,
+   2904
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Ledger.png",
+   "why": "the Ledger's button on the bottom bar (MD18, Radio 0.342.0), which shows the game's own silver until now; the owner asked on 9 Dec 2026 for it to be made on their own GPU (an icon, made locally: assets/AGENTS.md), and for it to be queued. Plan: docs/development/mail-and-data-connections.md, The Ledger's icon. Candidates only: nothing is wired until the owner picks"
+  }
+ }
+]
