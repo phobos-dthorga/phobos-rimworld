@@ -642,6 +642,9 @@ public class ElectricalLoadSpec
     /// reading enters the band just above the one that refuses a start, so the engine still starts, and comes back once charging lifts it
     /// past again (<c>StartReserveRule</c>). Nothing of this on a house battery. Null: the load runs the battery down as the player leaves it.</summary>
     public string? startReserve;
+    /// <summary>The load keeps someone aboard alive or safe (cabin oxygen): while anyone is aboard, the charge reserve never switches it off,
+    /// and the player is warned instead (Framework 0.563.0, the shared rule "Stored charge is never flattened by surprise").</summary>
+    public bool keepWhileAboard;
     /// <summary>A standing load of a running engine (Framework 0.243.0: its control, injectors, fuel pump and ignition), which a rated power
     /// and the vehicle author's fuel rate already allow for: the alternator's work for it is counted in the nominal cruise and takes nothing
     /// off driving, as the water pump's does.</summary>
@@ -1209,6 +1212,12 @@ public class PhobosVehicleRulesDef : PhobosRulesDef
     public float shedRecoveredCharge = 0.35f;
     /// <summary>A battery that went flat powers its loads again at this many times the flat line (check C1; authored).</summary>
     public float flatRecoveryFactor = 2f;
+    /// <summary>The charge reserve (Framework 0.563.0; ChargeReserveRule): the band above the line worth keeping (the top of "barely enough
+    /// to start") over which ranked loads go out, rank 1 first; how far past it a rank must charge back to come on again; and, for electrics
+    /// with no starter that refuses a start, the charge kept instead. Authored.</summary>
+    public float reserveHeadroom = 0.3f;
+    public float reserveRecoveryMargin = 0.05f;
+    public float reserveFloorCharge = 0.2f;
     /// <summary>What a sound drive belt can carry, as a share of the engine's rated power (Framework 0.131.0, the engine-load ledger;
     /// authored: comfortably more than everything on it at once, so only a worn or damaged belt slips). A belt in poorer condition
     /// carries that share times its condition; asked for more, it slips and underdrives everything on it.</summary>

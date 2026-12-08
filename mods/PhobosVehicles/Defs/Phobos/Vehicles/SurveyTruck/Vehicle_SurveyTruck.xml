@@ -856,6 +856,7 @@
         <label>survey console</label>
         <description>The recorder and sensors, while a survey is running on the truck's own electrics.</description>
         <amps>30</amps>
+        <shedOrder>3</shedOrder>
         <when Class="Phobos.VehicleSystems.When_SurveyDrawing">
           <what>Console</what>
         </when>
@@ -865,6 +866,7 @@
         <label>powered array</label>
         <description>Runs the survey three times as fast. It needs a powered grid beside the truck or the large battery.</description>
         <amps>150</amps>
+        <shedOrder>3</shedOrder>
         <toggle>true</toggle>
         <defaultOn>false</defaultOn>
         <iconPath>Phobos/VehicleSystems/Stations/SurveyArray</iconPath>
@@ -881,6 +883,7 @@
         <label>work lights</label>
         <description>Lamps over the work, on at night while it is set up.</description>
         <amps>6</amps>
+        <shedOrder>5</shedOrder>
         <toggle>true</toggle>
         <iconPath>Phobos/VehicleSystems/Headlights</iconPath>
         <available Class="Phobos.VehicleSystems.When_StatAbove">

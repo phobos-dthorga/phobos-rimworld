@@ -76,6 +76,6 @@ a [bowser](trailers.md#pintle-bowsers) this way, and a bowser fills the tanker.
 untreated water through its membrane, **about 470 litres an hour**, and it comes out **clean to drink**.
 
 - **A quarter of what passes runs off as reject**, so you end with less than you started with.
-- **It draws 1,500 W from the truck's electrics**, about 62 A beside the electric pump. With the engine off it runs the battery down.
+- **It draws 1,500 W from the truck's electrics**, about 62 A beside the electric pump. With the engine off it runs the battery down, then switches itself off in time to keep enough to start the engine.
 - **The membrane wears.** A mechanic fits a new **membrane cartridge** (made at the vehicle parts bench). The button says how much is
   left to treat and how much membrane is left.

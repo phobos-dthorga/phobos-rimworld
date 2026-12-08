@@ -1090,6 +1090,7 @@
         <label>infrared jammer</label>
         <description>The two jammer turrets, ready to blind a missile the warning receiver hears.</description>
         <amps>40</amps>
+        <shedOrder>3</shedOrder>
         <available Class="Phobos.VehicleSystems.When_StatAbove">
           <stat>Phobos_InfraredJammer</stat>
           <value>0</value>
@@ -1101,6 +1102,7 @@
         <label>terrain-following radar</label>
         <description>The radar in the nose, sweeping the ground ahead.</description>
         <amps>20</amps>
+        <shedOrder>3</shedOrder>
         <available Class="Phobos.VehicleSystems.When_StatAbove">
           <stat>Phobos_TerrainRadar</stat>
           <value>0</value>

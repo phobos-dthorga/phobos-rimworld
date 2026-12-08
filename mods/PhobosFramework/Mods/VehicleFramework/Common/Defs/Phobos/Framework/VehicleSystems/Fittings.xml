@@ -270,6 +270,7 @@
         <description>The cabin's oxygen concentrator and masks. It runs while the engine turns.</description>
         <amps>3</amps>
         <shedOrder>3</shedOrder>
+        <keepWhileAboard>true</keepWhileAboard>
         <when Class="Phobos.VehicleSystems.When_EngineRunning" />
       </li>
     </loads>

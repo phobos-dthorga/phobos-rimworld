@@ -1019,6 +1019,7 @@
         <label>defensive aids</label>
         <description>The turrets that blind heat-seeking missiles, ready to act on the missile warning receiver's cue.</description>
         <amps>40</amps>
+        <shedOrder>3</shedOrder>
         <available Class="Phobos.VehicleSystems.When_StatAbove">
           <stat>Phobos_InfraredJammer</stat>
           <value>0</value>

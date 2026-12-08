@@ -252,7 +252,7 @@ public partial class ITab_VehicleSystems
                 LoadState.Running => ("PhobosVehicleSystems_SysLoadRunning", PhobosWidgets.Good),
                 LoadState.SwitchedOff => ("PhobosVehicleSystems_SysLoadSwitchedOff", PhobosWidgets.Off),
                 LoadState.Shed => ("PhobosVehicleSystems_SysLoadShed", PhobosWidgets.Caution),
-                LoadState.KeptForStart => ("PhobosVehicleSystems_SysLoadKeptForStart", PhobosWidgets.Caution),
+                LoadState.KeptForStart => (comp.KeptForStartKey, PhobosWidgets.Caution),
                 LoadState.NoPower => ("PhobosVehicleSystems_SysLoadNoPower", PhobosWidgets.Bad),
                 LoadState.Shorted => ("PhobosVehicleSystems_SysLoadShorted", PhobosWidgets.Bad),
                 _ => ("PhobosVehicleSystems_SysLoadIdle", DetailColour),

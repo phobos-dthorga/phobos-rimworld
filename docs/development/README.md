@@ -57,6 +57,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [The vehicle standard](vehicle-standard.md) (27 Nov 2026): what each kind shows on Systems, Fittings and Health; VS1 to VS12. Partly built.
 ### Systems and health
 
+- [The charge reserve](charge-reserve.md) (9 Dec 2026): loads switch off in order before a battery runs flat, keeping the start. Built.
 - [Vehicle systems](vehicle-systems-design.md) (8 Nov 2026): the schema-driven service for electrical, coolant, oil and more. Built.
 - [The vehicle tabs](vehicle-tabs-design.md) (8 Nov 2026): the Dashboard, Systems and Health tabs and their history graphs. Built.
 - [How our vehicle features look](vehicle-presentation-design.md) (11 Nov 2026): the diagnosis report, fleet board, icons and graphs. Partly built.

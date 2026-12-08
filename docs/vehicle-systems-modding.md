@@ -188,8 +188,14 @@ draws `amps` while its conditions hold, and the electrical system adds them up a
   loadout already has is ignored.
 - **`shedOrder` 0 is essential and never shed.** Give every comfort, light and work load a rank of 1 or more, or it runs the battery
   flat with the generator lost. The shipped comforts (the air conditioner, the cab stereo, the reading light) take 1, shed first.
-- **Nothing is shed with the engine stopped.** A parked vehicle's loads run the battery down by the player's choice; `startReserve` is the
-  guard for that.
+- **The charge reserve keeps a parked vehicle startable** (Framework 0.563.0). Whether the engine runs or not, every load with a
+  `shedOrder` of 1 or more that draws on the starting battery goes out in rank order as the starting power falls toward the top of its
+  "barely enough to start" stage, the last rank out before it gets there, and comes back once charging lifts it again
+  (`ChargeReserveRule`, in D'thorga Framework's core, game-free; the band and margin are the rules Def's `reserveHeadroom` and
+  `reserveRecoveryMargin`). Electrics with no starter that refuses a start keep `reserveFloorCharge` of the charge instead. **So a rank is
+  all a load of yours needs**; `startReserve` still works for a load that must go out at the line itself.
+- **`keepWhileAboard`**: a load that keeps people aboard alive or safe (cabin oxygen) is never put out by the reserve while anyone is
+  aboard; the player is warned instead. A winch or hoist working with someone on it needs nothing: give it `shedOrder` 0.
 - **The other factions' vehicles run no loads**: their electrics are on the light tier. Headlights alone still burn on them at night
   while they move.
 

@@ -1963,6 +1963,7 @@
       "Take out of yard goes with trips off or the vehicle kept out": [{"key": "vehicles.service-yard.order-goes", "variant": "taken out"}]
     }},
     "482": ["vehicles.kept-for-start"],
+    "2160": ["vehicles.charge-reserve", "vehicles.reserve-kept-for-life"],
     "458": {"parts": {
       "old damage alone starts no new course": [{"key": "radiation.course", "variant": "held"}],
       "a fresh dose starts a new course": [{"key": "radiation.course", "variant": "again"}]

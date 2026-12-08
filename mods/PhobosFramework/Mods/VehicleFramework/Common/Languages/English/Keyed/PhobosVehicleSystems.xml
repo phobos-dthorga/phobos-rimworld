@@ -231,6 +231,7 @@
   <PhobosVehicleSystems_SysLoadShed>cut to save the battery</PhobosVehicleSystems_SysLoadShed>
   <PhobosVehicleSystems_SysLoadNoPower>no power: the battery is flat</PhobosVehicleSystems_SysLoadNoPower>
   <PhobosVehicleSystems_SysLoadKeptForStart>off to keep enough to start the engine</PhobosVehicleSystems_SysLoadKeptForStart>
+  <PhobosVehicleSystems_SysLoadKeptForCharge>off to keep the battery from running flat</PhobosVehicleSystems_SysLoadKeptForCharge>
   <!-- Framework 0.123.0 (G12). -->
   <PhobosVehicleSystems_SysLoadShorted>dead: its wiring is shorted</PhobosVehicleSystems_SysLoadShorted>
   <PhobosVehicleSystems_SysLoadAmps>{STATE}, {AMPS} A</PhobosVehicleSystems_SysLoadAmps>
@@ -351,6 +352,9 @@
   <PhobosVehicleSystems_MsgHouseBatteryFreezing>The {VEHICLE}'s run-down house battery is freezing and may crack. Run the engine to charge it, or move the vehicle somewhere warmer.</PhobosVehicleSystems_MsgHouseBatteryFreezing>
   <PhobosVehicleSystems_HouseBatteryChargeInspect>Charge: {COUNT}%</PhobosVehicleSystems_HouseBatteryChargeInspect>
   <PhobosVehicleSystems_MsgKeptForStart>The {VEHICLE}'s {LOADS} are off, to keep enough in its battery to start the engine. Run the engine to charge it, or fit a house battery to carry them.</PhobosVehicleSystems_MsgKeptForStart>
+  <PhobosVehicleSystems_MsgKeptForCharge>The {VEHICLE}'s {LOADS} are off, to keep its battery from running flat. Charge it to bring them back.</PhobosVehicleSystems_MsgKeptForCharge>
+  <PhobosVehicleSystems_MsgReserveOverridden>The {VEHICLE}'s {LOAD} is back on by your order, though its battery is low: it may now run flat.</PhobosVehicleSystems_MsgReserveOverridden>
+  <PhobosVehicleSystems_MsgReserveKeptForLife>The {VEHICLE}'s {LOADS} stay on for the people aboard, though its battery is low: run the engine or get them out before it goes flat.</PhobosVehicleSystems_MsgReserveKeptForLife>
   <PhobosVehicleSystems_KeptForStartWhy>Dark: its vehicle keeps the rest of its battery to start the engine. Run the engine to charge it, or fit a house battery.</PhobosVehicleSystems_KeptForStartWhy>
   <PhobosVehicleSystems_MsgFridgeNoPower>The fridge in the {VEHICLE} has lost power, and the food it kept cold will warm.</PhobosVehicleSystems_MsgFridgeNoPower>
   <PhobosVehicleSystems_MsgStartingPowerLow>The {VEHICLE}'s battery may soon be too weak to start the engine. Start it to charge the battery, or switch off its lights and heaters.</PhobosVehicleSystems_MsgStartingPowerLow>

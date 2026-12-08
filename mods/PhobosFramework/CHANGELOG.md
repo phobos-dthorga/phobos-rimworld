@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.563.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Batteries are never flattened by surprise** (the owner's shared rule of 9 Dec 2026). A vehicle left with its fridge, radios, radar
+  or lights on no longer runs its battery flat: as the battery falls toward being too low to start the engine, those loads switch off a
+  few at a time, comforts first and lights last, each saying why on the Systems tab, with one message naming them. The engine still
+  starts, and they come back on by themselves once it has charged the battery. Electric vehicles keep a fifth of their charge instead.
+- **Your order still stands**: a load you switch back on while the battery is low stays on, with a warning that the battery may now run
+  flat. Cabin oxygen is never switched off while anyone is aboard; you are warned instead.
+
+### For modders
+
+- **ChargeReserveRule, a game-free rule for any stored charge with ranked loads**: which ranks go out as a reading falls toward a floor,
+  and when they come back. Vehicle loads take part through the shedOrder they already have; a new keepWhileAboard field marks life
+  support. The figures are the vehicle rules Def's reserveHeadroom, reserveRecoveryMargin and reserveFloorCharge.
+
 ## [0.562.0] - 2026-12-09 - Draft
 
 ### For modders

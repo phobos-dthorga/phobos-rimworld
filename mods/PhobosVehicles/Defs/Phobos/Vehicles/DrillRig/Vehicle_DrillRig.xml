@@ -992,6 +992,7 @@
         <label>work lights</label>
         <description>Lamps over the work, on at night while it is set up.</description>
         <amps>6</amps>
+        <shedOrder>5</shedOrder>
         <toggle>true</toggle>
         <iconPath>Phobos/VehicleSystems/Headlights</iconPath>
         <available Class="Phobos.VehicleSystems.When_StatAbove">

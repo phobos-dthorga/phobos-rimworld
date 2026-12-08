@@ -1387,6 +1387,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         NotifyShedding();
         NotifyPower();
         NotifyStartReserve();
+        NotifyKeptForLife();
         UpdateFridge();
         // A cold box packed on a trailer in tow stays cold while its load on this vehicle runs (Framework 0.216.0).
         if (Hitch is { Trailer: not null } && LoadRuns(ColdInTow.LoadName)) ColdInTow.Chill(Vehicle);
@@ -2088,7 +2089,88 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     /// <summary>Whether this load is out now to keep enough in the starting battery to start the engine: it keeps a reading clear, draws
     /// on the starting battery (not a house battery), and that reading is held below its line.</summary>
-    bool KeptForStart(ElectricalLoadSpec load) => load.startReserve != null && !OnHouseBattery(load) && startHeld.Contains(load.startReserve);
+    bool KeptForStart(ElectricalLoadSpec load) =>
+        !OnHouseBattery(load) && ((load.startReserve != null && startHeld.Contains(load.startReserve)) || HeldByReserve(load));
+
+    // ---- The charge reserve (Framework 0.563.0; the owner's shared design rule of 9 Dec 2026, "Stored charge is never flattened by
+    // surprise"): every ranked load on the starting battery goes out in its shed order before the battery is too low to start the engine,
+    // parked or not, so a vehicle left with its radar, fridge and radios on is never found flat. ChargeReserveRule decides. ----
+
+    /// <summary>How many shed ranks the charge reserve holds out now (<see cref="ChargeReserveRule.Depth"/>). Derived at each update from the
+    /// starting power (or, with no starter that refuses a start, the charge) and the battery's trend, never saved.</summary>
+    public int ReserveDepth { get; private set; }
+    /// <summary>The reserve reads the charge against an authored floor, not the starting power: these electrics have no starter that refuses
+    /// a start (an electric vehicle), so the Systems tab says "to keep the battery from running flat" rather than "to start the engine".</summary>
+    public bool ReserveOnCharge { get; private set; }
+    /// <summary>Loads the player switched back on while the reserve held them (the shared rule: the player's order is obeyed, with the
+    /// warning). Cleared once the reserve lets go. Not saved: after a load the reserve may hold them again, which errs toward the battery.</summary>
+    readonly HashSet<string> reserveOverridden = new();
+    /// <summary>The labels of the loads kept running for the people aboard though the reserve would hold them, from the last update.</summary>
+    readonly List<string> keptForLifeLoads = new();
+    bool keptForLifeBefore;
+
+    /// <summary>Whether the charge reserve holds this load out now: it has a shed rank, its rank is out, the player has not ordered it back
+    /// on, and it is not keeping anyone aboard alive (<see cref="ElectricalLoadSpec.keepWhileAboard"/>).</summary>
+    bool HeldByReserve(ElectricalLoadSpec load) =>
+        ChargeReserveRule.IsOut(load.shedOrder, ReserveDepth) && !reserveOverridden.Contains(load.name) && !KeptForLife(load);
+
+    bool KeptForLife(ElectricalLoadSpec load) => load.keepWhileAboard && Vehicle != null && Vehicle.AllPawnsAboard.Any();
+
+    void UpdateChargeReserve(bool charging)
+    {
+        int ranks = shedRanks ?? 0;
+        double reading = double.NaN, floor = double.NaN;
+        ReserveOnCharge = false;
+        if (ranks > 0 && TryGetQuantity("startingPower", out float starting) && !double.IsNaN(StartLine("startingPower")))
+        {
+            reading = starting;
+            floor = StartLine("startingPower");
+        }
+        else if (ranks > 0 && !GeneratorOnly && TryGetQuantity("charge", out float charge))
+        {
+            reading = charge;
+            floor = Rules.reserveFloorCharge;
+            ReserveOnCharge = true;
+        }
+        int before = ReserveDepth;
+        ReserveDepth = ChargeReserveRule.Depth(reading, floor, ranks, ReserveDepth, charging, Rules.reserveHeadroom, Rules.reserveRecoveryMargin);
+        if (before == 0 && ReserveDepth > 0 && Vehicle?.Faction == Faction.OfPlayer)
+            Seen.Note("vehicles.charge-reserve", Vehicle, ReserveOnCharge ? "charge" : "start");
+        if (ReserveDepth == 0) reserveOverridden.Clear();
+        keptForLifeLoads.Clear();
+        if (ReserveDepth == 0) return;
+        IReadOnlyList<ElectricalLoadSpec> loads = Loads;
+        for (int i = 0; i < loads.Count; i++)
+        {
+            ElectricalLoadSpec load = loads[i];
+            if (KeptForLife(load) && ChargeReserveRule.IsOut(load.shedOrder, ReserveDepth) && LoadActive(load.name)) keptForLifeLoads.Add(load.label);
+        }
+    }
+
+    /// <summary>The player switches a load on (<see cref="SetSwitch"/>): if the reserve holds it, the order is obeyed, and the player is told
+    /// the battery may now run flat.</summary>
+    void OverrideReserve(ElectricalLoadSpec load)
+    {
+        if (OnHouseBattery(load) || !ChargeReserveRule.IsOut(load.shedOrder, ReserveDepth) || !reserveOverridden.Add(load.name)) return;
+        if (Vehicle?.Faction != Faction.OfPlayer) return;
+        VehicleNotices.Send("PhobosVehicleSystems_MsgReserveOverridden".Translate(Vehicle.LabelShort.Named("VEHICLE"), load.label.Named("LOAD")).Resolve(),
+            Vehicle, MessageTypeDefOf.CautionInput);
+    }
+
+    /// <summary>One warning when loads keeping people aboard alive stay on against the reserve, for the player's vehicles.</summary>
+    void NotifyKeptForLife()
+    {
+        bool was = keptForLifeBefore;
+        keptForLifeBefore = keptForLifeLoads.Count > 0;
+        if (was || !keptForLifeBefore || Vehicle?.Faction != Faction.OfPlayer) return;
+        string loads = keptForLifeLoads.ToCommaList(useAnd: true);
+        Seen.Note("vehicles.reserve-kept-for-life", Vehicle, loads);
+        VehicleNotices.Send("PhobosVehicleSystems_MsgReserveKeptForLife".Translate(Vehicle.LabelShort.Named("VEHICLE"), loads.Named("LOADS")).Resolve(),
+            Vehicle, MessageTypeDefOf.NegativeEvent);
+    }
+
+    /// <summary>The Systems tab's words for a load out to keep the start, or out to keep the battery from running flat.</summary>
+    public string KeptForStartKey => ReserveOnCharge ? "PhobosVehicleSystems_SysLoadKeptForCharge" : "PhobosVehicleSystems_SysLoadKeptForStart";
 
     /// <summary>The line a load keeping this reading clear goes out at: from the reading's own stages in the system that has it, never a
     /// figure of its own (the electrical system's starting power: the top of "barely enough to start", 0.2).</summary>
@@ -2128,6 +2210,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             if (held) startHeld.Add(quantity);
             else startHeld.Remove(quantity);
         }
+        UpdateChargeReserve(charging);
     }
 
     /// <summary>One message when wanted loads go out to keep the start, for the player's vehicles; none at the first look after a load.</summary>
@@ -2143,7 +2226,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (was || !keptForStartBefore || Vehicle?.Faction != Faction.OfPlayer) return;
         string loads = keptForStartLoads.ToCommaList(useAnd: true);
         Seen.Note("vehicles.kept-for-start", Vehicle, loads);
-        VehicleNotices.Send("PhobosVehicleSystems_MsgKeptForStart".Translate(Vehicle.LabelShort.Named("VEHICLE"), loads.Named("LOADS")).Resolve(),
+        string message = ReserveOnCharge ? "PhobosVehicleSystems_MsgKeptForCharge".Translate(Vehicle.LabelShort.Named("VEHICLE"), loads.Named("LOADS")).Resolve()
+            : "PhobosVehicleSystems_MsgKeptForStart".Translate(Vehicle.LabelShort.Named("VEHICLE"), loads.Named("LOADS")).Resolve();
+        VehicleNotices.Send(message,
             Vehicle, MessageTypeDefOf.CautionInput);
     }
 
@@ -3544,6 +3629,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     public void SetSwitch(ElectricalLoadSpec load, bool on)
     {
+        if (on) OverrideReserve(load);
         loadSwitches[Automatic(load) ? AutoKey(load) : load.name] = on;
         if (states != null && states.Count > 0) loadAmps = SumLoads(new SystemContext(this, states[0]));
         // The light follows the switch at once, not at the next rare tick (Framework 0.171.0).

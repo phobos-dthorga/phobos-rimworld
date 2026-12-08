@@ -4,6 +4,14 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.148.0] - 2026-12-09 - Draft
+
+### Changed
+
+- **More loads switch off before the battery is flat** (with D'thorga Framework 0.563.0): the Osprey's terrain radar and infrared
+  jammer, the C-27J's infrared jammer, the survey truck's array, console and work lights and the drill rig's work lights now take their
+  turn with the rest, instead of running the battery down.
+
 ## [0.147.0] - 2026-12-08 - Draft
 
 ### Added
