@@ -122,6 +122,9 @@ for word; the root's rules apply here too.
   (Factory Additions) and Harmony.
   VEF is CC BY-NC-ND 4.0 with a rider that permits depending on it: never copy its DLLs, source, art or
   XML into this repository or a build, and never adapt its code (`THIRD_PARTY_NOTICES.md`).
+- **VehicleRaid Framework stays optional** (owner, 9 Dec 2026, taking the agent's lean on its decision card): no mod of ours declares it
+  in `modDependencies`. Every use reads it by name (`OptionalMods.VehicleRaid`, `TownVehicles`) and stands down without it, and a button
+  that needs it (a town's truck) is greyed with a reason that names the missing mod, never a reason that blames the town.
 - **Other Vanilla Expanded mods may become hard dependencies where one earns its place** (owner, 7 Nov 2026: they are
   stable, long-lived and of high quality), not by default, and never as a habit of adding mods. Say when one brings a DLC with it:
   Vanilla Gravship Expanded needs Odyssey, so D'thorga Medical keeps it optional and strongly recommends it.

@@ -39,6 +39,8 @@ public static class TownTruckRuns
     {
         public string? Refusal(Settlement town, Map map)
         {
+            // VehicleRaid stays optional (owner, 9 Dec 2026): without it no town is known to keep a vehicle, and the reason names what is missing.
+            if (!OptionalMods.IsActive(OptionalMods.VehicleRaid)) return "PhobosTownTruck_NoVehicles".Translate().Resolve();
             if (TruckOf(town) == null) return "PhobosTownTruck_NoTruck".Translate(town.LabelCap.Named("TOWN")).Resolve();
             return null;
         }

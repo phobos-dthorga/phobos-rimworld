@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.553.1] - 2026-12-09 - Draft
+
+### Fixed
+
+- **A town's truck greyed with the wrong reason without VehicleRaid Framework.** With Vehicle Framework but not VehicleRaid, the
+  button said the town keeps no road vehicle; it now says the truck needs VehicleRaid Framework. VehicleRaid stays optional, by your
+  choice of 9 Dec 2026.
+
 ## [0.553.0] - 2026-12-08 - Draft
 
 ### Added
