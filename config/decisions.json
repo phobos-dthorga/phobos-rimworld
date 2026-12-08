@@ -2,102 +2,66 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "ao-stand-arrival",
-      "question": "How does an aircraft come onto its stand at home?",
-      "context": "AO5 Aircraft stand: what happens after a mission or a call home.",
+      "id": "wt-route-choice",
+      "question": "Should convoys choose their route by real travel time?",
+      "context": "WT1-WT5: trips will be timed by real speeds on each road and ground. Vehicle Framework still picks the route by its own tile costs, where every road counts the same.",
       "options": [
         {
-          "id": "by-kind",
-          "label": "VTOLs set down on it, planes taxi",
-          "detail": "Helicopters and tiltrotors land straight on the stand; fixed-wing land on the strip and taxi over"
+          "id": "teach-router",
+          "label": "Pick the fastest route",
+          "detail": "Teach the route finder our speeds, so a convoy takes the highway round instead of the dirt track through"
         },
         {
-          "id": "all-taxi",
-          "label": "Everything lands, then taxis",
-          "detail": "Every aircraft lands where it can and drives to its stand"
-        },
-        {
-          "id": "all-direct",
-          "label": "Everything sets down on it",
-          "detail": "Simplest; planes would 'land' on a stand without a strip"
+          "id": "time-only",
+          "label": "Keep its routes, time them truly",
+          "detail": "Routes as today; only the time taken is real. Simpler, sometimes a slower way"
         }
       ],
-      "lean": "by-kind",
-      "why": "It is how real airfields work, and the Osprey can hover straight onto its stand",
-      "from": "docs/development/aircraft-orders.md",
+      "lean": "teach-router",
+      "why": "Realistic: drivers take the fast road; otherwise real speeds make odd routes visibly slow",
+      "from": "docs/development/world-travel-speeds.md",
       "asked": "2026-12-09"
     },
     {
-      "id": "ao-dry-default",
-      "question": "Should 'Come home dry' start on for each armed aircraft?",
-      "context": "AO3: once its guns have had rounds and none are left, the aircraft flies home by itself.",
+      "id": "wt-unlisted-vehicles",
+      "question": "A vehicle with no real-speed row (a mod not yet researched): what speed?",
+      "context": "WT8: every installed vehicle gets a row, but a newly installed mod's vehicles won't have one until researched.",
       "options": [
         {
-          "id": "on",
-          "label": "On by default",
-          "detail": "The player switches it off per aircraft"
+          "id": "class-default",
+          "label": "A default by its kind",
+          "detail": "Truck, tank, car, boat: a typical real speed for its class, from its size and running gear"
         },
         {
-          "id": "off",
-          "label": "Off by default",
-          "detail": "The player switches it on per aircraft"
+          "id": "author",
+          "label": "Its author's speed",
+          "detail": "Unchanged until a row is added"
         }
       ],
-      "lean": "on",
-      "why": "It lowers risk: an empty gunship circling a fight helps nobody",
-      "from": "docs/development/aircraft-orders.md",
+      "lean": "class-default",
+      "why": "Keeps a new mod's trucks in step with the rest of the fleet",
+      "from": "docs/development/world-travel-speeds.md",
       "asked": "2026-12-09"
     },
     {
-      "id": "ao-turn-scope",
-      "question": "Which vehicles get 'Turn on the spot'?",
-      "context": "AO4: a quarter turn on the ground, left-click clockwise, right-click anticlockwise, refused when the turned footprint is blocked.",
+      "id": "wt-sea-state",
+      "question": "Should rough seas slow boats?",
+      "context": "WT7: boats cross sea tiles at their real cruising speed. The weather already gives wind.",
       "options": [
         {
-          "id": "aircraft",
-          "label": "Aircraft only",
-          "detail": "Aircraft on our flight code"
+          "id": "yes",
+          "label": "Yes, by the wind",
+          "detail": "Strong wind slows small boats most and big ships least"
         },
         {
-          "id": "tracked-too",
-          "label": "Aircraft and tracked vehicles",
-          "detail": "Tanks can pivot-steer; wheeled trucks cannot"
-        },
-        {
-          "id": "all",
-          "label": "Every vehicle of ours",
-          "detail": "Simplest, though a truck cannot really pivot"
+          "id": "no",
+          "label": "No",
+          "detail": "Calm-water speed always"
         }
       ],
-      "lean": "aircraft",
-      "why": "Aircraft and pivot-steering tanks can turn in place; trucks cannot, so 'aircraft' first, tracked later if wanted",
-      "from": "docs/development/aircraft-orders.md",
-      "asked": "2026-12-09"
-    },
-    {
-      "id": "ao-mission-reach",
-      "question": "Where can 'Fly a mission' go?",
-      "context": "AO1: take off, circle the target with the gunners free, come home when called, at bingo fuel or dry.",
-      "options": [
-        {
-          "id": "map-then-world",
-          "label": "This map first, then the world",
-          "detail": "Two slices; the map one is quicker and tests the come-home path"
-        },
-        {
-          "id": "both",
-          "label": "Both at once",
-          "detail": "One bigger slice"
-        },
-        {
-          "id": "map-only",
-          "label": "This map only",
-          "detail": "World trips stay as today's Depart and hold"
-        }
-      ],
-      "lean": "map-then-world",
-      "why": "Smaller slices, and the same come-home code serves both",
-      "from": "docs/development/aircraft-orders.md",
+      "lean": "yes",
+      "why": "Real small craft slow hard in a sea; it gives the weather station a use at sea",
+      "from": "docs/development/world-travel-speeds.md",
       "asked": "2026-12-09"
     }
   ]

@@ -1,7 +1,13 @@
 # Aircraft orders: missions, the take-off line, coming home dry, turning on the spot, stands (9 Dec 2026)
 
-**Status (9 Dec 2026):** designed, AO1 to AO6; nothing built yet. Four question cards wait in `config/decisions.json`
-(`ao-stand-arrival`, `ao-dry-default`, `ao-turn-scope`, `ao-mission-reach`).
+**Status (9 Dec 2026):** designed, AO1 to AO6; nothing built yet. The owner's four cards are answered (below).
+
+## The owner's choices (9 Dec 2026, by card in the Companion)
+
+- **Coming onto a stand** [O]: VTOLs and helicopters set down on it; fixed-wing aircraft land on the strip and taxi over.
+- **Come home dry** [O]: on by default for each armed aircraft.
+- **Turn on the spot** [O]: aircraft only.
+- **Fly a mission** [O]: **both at once**, this map and the world in one slice (not the agent's lean of this map first).
 
 The owner, 9 Dec 2026: the Osprey and our related code "need the ability to do the following: Sortie, Line up, Return when munitions
 are spent, Turn 90 degrees, Parking spot (maybe?)", studying the third-party VTOL mods' code, with "original wording when it comes to
@@ -83,7 +89,7 @@ footprint. After landing at home the jet taxis to its spot, faces the spot's way
 aircraft assigned to it: the stand draws that aircraft's footprint. One aircraft per stand, assigned from either side (the stand's
 button or the aircraft's), on the depot bays' pattern (`CompPhobosDepotBay.SetAssigned`, `ParkingCell`), moved into one shared
 "assigned place" helper so the bays and stands share it. Coming home, a VTOL or helicopter sets down on its stand directly; a
-fixed-wing aircraft lands on the strip and taxis there (card `ao-stand-arrival`). Every "come home" (AO1, AO3, bingo, crewless rounds)
+fixed-wing aircraft lands on the strip and taxis there [O]. Every "come home" (AO1, AO3, bingo, crewless rounds)
 aims for the stand first.
 
 ### AO6. Other factions
@@ -104,7 +110,7 @@ aircraft keeps its stand empty until assigned. Costs one look per aircraft on th
 ## Risk
 
 - **Fly a mission** puts the aircraft and its crew over danger, but only on the player's order: no setting of its own.
-- **Come home dry** lowers risk; on by default (card `ao-dry-default`).
+- **Come home dry** lowers risk; on by default [O].
 - **Turn on the spot** and **stands**: no risk.
 
 ## Pictures (our own, for the owner's GPU, next overnight run)
@@ -118,6 +124,6 @@ stand's floor marking (a painted outline and a facing arrow, tinted, so one text
 1. AO4 Turn on the spot (smallest, and AO2 and AO5 need it).
 2. AO3 Come home dry, with the "Come home" order it shares with AO1.
 3. AO5 Aircraft stand, with the shared assigned-place helper.
-4. AO1 Fly a mission, on this map first, then the world.
+4. AO1 Fly a mission, this map and the world together [O].
 5. AO2 Taxi to the start.
 6. AO6 checked across all of them.
