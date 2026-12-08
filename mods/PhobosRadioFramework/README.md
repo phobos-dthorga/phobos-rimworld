@@ -8,7 +8,7 @@ satellites, radar, radio telescopes and mail.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.355.0, built 9 December 2026 for House D'thorga.
+Version 0.356.0, built 9 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -232,6 +232,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Towns send production orders | Friendly towns write asking you to make goods by a day for a quoted price; bring them, have their caravan collect, or decline. An accepted order missed costs 8 goodwill | On |
 | Order goods from towns | Order goods from a friendly town's stock on a radio call or from its page on the world map: their caravan brings them, or the town holds them for you to collect. You pay in the trade window, the delivery charge added; goods not collected in time go back on sale (2 goodwill) | On |
 | Town credit unions | Join a friendly town's credit union and keep silver there, paid in and taken out by a caravan of yours at the town; statements by mail, a quarterly dividend, and the Ledger page on the bottom bar. When a town falls, part of the account is lost. Moderate risk (MD18) | On |
+| Credit union loans | Borrow from a town's credit union, from its own silver, by how well the town knows you, with daily interest. A loan not repaid by its day stops you drawing on that faction's accounts and costs goodwill, and later the town's trust by letter. Moderate risk (MD18) | On |
 | Markets remember | Towns remember what you order: a town your orders nearly emptied of something says so on the trade net, towns near it sell that a little dearer for a while, and a town you order from often counts you a regular, with a little off its prices and a call now and then. Low risk (MD17) | On |
 | Save ambushed couriers | When the caravan or truck bringing goods you ordered is ambushed, and your radios hear its town, the town calls for help: reach its couriers within about 6 hours and fight beside them to save them and the goods. Colonists sent can be hurt or killed. High risk, on by the owner's word (MD17 #3) | On |
 | Far factions call you | How often a faction far across the planet calls your HF station with news, a trader for nothing or a request for help: never, or about every 5, 10 or 20 days | 10 days |

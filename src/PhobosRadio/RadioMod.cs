@@ -374,6 +374,8 @@ public class RadioSettings : ModSettings
     /// Moderate risk: when a town falls, part of the account is lost. On.
     /// </summary>
     public bool creditUnions = true;
+    /// <summary>MD18 slice D (Radio 0.356.0): loans from credit unions. Moderate risk (a missed loan costs goodwill and a town's trust); on, the owner's card.</summary>
+    public bool creditUnionLoans = true;
     /// <summary>MD17 #4 (Radio 0.345.0): towns remember what the colony orders. Low risk: on.</summary>
     public bool marketsRemember = true;
 
@@ -488,6 +490,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref townGoods, "townGoods", true);
         Scribe_Values.Look(ref saveAmbushedCouriers, "saveAmbushedCouriers", true);
         Scribe_Values.Look(ref creditUnions, "creditUnions", true);
+        Scribe_Values.Look(ref creditUnionLoans, "creditUnionLoans", true);
         Scribe_Values.Look(ref marketsRemember, "marketsRemember", true);
         Scribe_Values.Look(ref callForLoad, "callForLoad", true);
         Scribe_Values.Look(ref tradeByRadio, "tradeByRadio", true);
@@ -624,6 +627,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.saveAmbushedCouriers", "PhobosRadio_SettingSaveCouriers", () => Settings.saveAmbushedCouriers, x => Settings.saveAmbushedCouriers = x,
             defaults.saveAmbushedCouriers);
         Tick("radio.creditUnions", "PhobosRadio_SettingCreditUnions", () => Settings.creditUnions, x => Settings.creditUnions = x, defaults.creditUnions);
+        Tick("radio.creditUnionLoans", "PhobosRadio_SettingCreditUnionLoans", () => Settings.creditUnionLoans, x => Settings.creditUnionLoans = x, defaults.creditUnionLoans);
         Tick("radio.marketsRemember", "PhobosRadio_SettingMarketsRemember", () => Settings.marketsRemember, x => Settings.marketsRemember = x, defaults.marketsRemember);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
         Tick("radio.tradeByRadio", "PhobosRadio_SettingTradeByRadio", () => Settings.tradeByRadio, x => Settings.tradeByRadio = x, defaults.tradeByRadio);
@@ -838,6 +842,7 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingTownGoods".Translate(), ref s.townGoods, Defaults.townGoods, "PhobosRadio_SettingTownGoodsDesc".Translate());
         list.Check("PhobosRadio_SettingSaveCouriers".Translate(), ref s.saveAmbushedCouriers, Defaults.saveAmbushedCouriers, "PhobosRadio_SettingSaveCouriersDesc".Translate());
         list.Check("PhobosRadio_SettingCreditUnions".Translate(), ref s.creditUnions, Defaults.creditUnions, "PhobosRadio_SettingCreditUnionsDesc".Translate());
+        list.Check("PhobosRadio_SettingCreditUnionLoans".Translate(), ref s.creditUnionLoans, Defaults.creditUnionLoans, "PhobosRadio_SettingCreditUnionLoansDesc".Translate());
         list.Check("PhobosRadio_SettingMarketsRemember".Translate(), ref s.marketsRemember, Defaults.marketsRemember, "PhobosRadio_SettingMarketsRememberDesc".Translate());
         list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,
             "PhobosRadio_SettingForewarningsDesc".Translate());

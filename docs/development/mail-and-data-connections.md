@@ -707,6 +707,18 @@ The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that nee
 | Cost | Nothing per tick. The daily look the accounts already make adds one sum per open loan (a handful at most). Saved: one small record per loan, and one date per faction for the wait |
 | What a next game would need | `LoanRule` is game-free; a game supplies its towns, its trust stages, its own goodwill and its storyteller's raid as adapters |
 
+### Slice D: loans, as built (Radio 0.356.0, Framework 0.560.0, 9 Dec 2026)
+
+| Piece | As built (agent's choices within the owner's cards, for the owner to revise) |
+| --- | --- |
+| The rule | `LoanRule` in the Framework's `Rules/`, with tests: the limit (never more than the vault), daily simple interest carried in fractions, the total due, the wait, a debt's weight, the measured step days and the goodwill lost. Every sum takes the mood, `CreditUnion.Mood`, 1 for now |
+| Taking | The Ledger's **Borrow** on an account: a term (15, 30, 60 days), then the game's slider showing the total due. The loan is **credited to the balance**, which is a claim on the town's vault: the vault pays only when the silver is drawn out, as any balance |
+| Paying back | **Changed from the design while building**: each day the account pays that day's interest from its free silver, and from the due day all that is owed. A daily repayment of everything would have taken the borrowed silver straight back, since it sits in the same account. **Repay** on the Loans view pays as much as is free at any time. A loan follows its faction: if its town falls, the faction's next account pays it |
+| Missed | Overdue: a letter; nothing can be drawn from that faction's accounts (taking out, transfers from them, paying ahead, joining by transfer from them, leaving), and the faction lends no more; paying in still works and repays. Goodwill and the town's tie at the measured days (plain 7 and 30, sooner for heavy debts). **Debt collectors are not built yet**: the design keeps them for a later step, as the storyteller's own raid given a reason |
+| The wait | Saved per faction (`CreditUnionLoanWait`): the day the last loan was taken and its term; checked in `LoanRefusal`, never only in a window |
+| Setting | **Credit union loans** (`creditUnionLoans`), on |
+| Cost | Nothing per tick. Once a day per open loan: a few sums and at most one account change. Saved: one record per loan, one per faction lent by |
+
 ### A living economy (the owner's direction, 9 Dec 2026): not designed yet
 
 The owner's answer on interest asks for an economy that reacts to events at their own scale (booms, busts, recessions, perhaps a stock

@@ -109,6 +109,37 @@
   <PhobosRadioBank_CourierRobbed>The trader carrying your {AMOUNT} silver to {TOWN} was robbed on the road by {BY}. The silver is gone.</PhobosRadioBank_CourierRobbed>
   <PhobosRadioBank_Raiders>raiders</PhobosRadioBank_Raiders>
   <PhobosRadioBank_CourierBack>{TOWN} could not take the {AMOUNT} silver you sent with a trader, so it has been brought back to your home.</PhobosRadioBank_CourierBack>
+  <PhobosRadio_SettingCreditUnionLoans>Credit union loans</PhobosRadio_SettingCreditUnionLoans>
+  <PhobosRadio_SettingCreditUnionLoansDesc>Borrow from a town's credit union, from its own silver, by how well the town knows you, with daily interest. A loan not repaid by its day stops you drawing on the account and costs goodwill, and later the town's trust by letter.</PhobosRadio_SettingCreditUnionLoansDesc>
+  <PhobosRadioLoan_Off>Credit union loans are off in the Radio settings.</PhobosRadioLoan_Off>
+  <PhobosRadioLoan_Open>You already owe {OWED} silver on a loan from {TOWN}; that faction lends one loan at a time.</PhobosRadioLoan_Open>
+  <PhobosRadioLoan_Wait>That faction lends again in {DAYS} days, once your last loan's term has passed.</PhobosRadioLoan_Wait>
+  <PhobosRadioLoan_TownPoor>{TOWN} has no silver of its own to lend now.</PhobosRadioLoan_TownPoor>
+  <PhobosRadioLoan_TooMuch>The town lends at most {MOST} silver.</PhobosRadioLoan_TooMuch>
+  <PhobosRadioLoan_NoTerm>Choose a term of 15, 30 or 60 days.</PhobosRadioLoan_NoTerm>
+  <PhobosRadioLoan_Taken>You borrowed {AMOUNT} silver from {TOWN} for {DAYS} days. If nothing is repaid before then, {DUE} will be owed on the day. The silver is in your account there. Each day it pays that day's interest, and on the due day all that is owed, from what it holds above its share.</PhobosRadioLoan_Taken>
+  <PhobosRadioLoan_Repaid>Paid {AMOUNT} silver towards your loan from {TOWN}. Still owed: {OWED}.</PhobosRadioLoan_Repaid>
+  <PhobosRadioLoan_NothingFree>Your account at {TOWN} has nothing above its share to repay with. Pay silver in, and it goes to the loan.</PhobosRadioLoan_NothingFree>
+  <PhobosRadioLoan_NoAccount>You have no account left with {TOWN}'s faction to repay from. Join one of its towns and pay silver in.</PhobosRadioLoan_NoAccount>
+  <PhobosRadioLoan_Settled>Your loan from {TOWN} is repaid in full.</PhobosRadioLoan_Settled>
+  <PhobosRadioLoan_Held>Your loan from {TOWN} is overdue ({OWED} silver owed): nothing can be drawn from your accounts with that faction until it is repaid. Silver paid in still goes to the loan.</PhobosRadioLoan_Held>
+  <PhobosRadioLoan_LeaveOpen>Repay your loan from {TOWN} before leaving its credit union.</PhobosRadioLoan_LeaveOpen>
+  <PhobosRadioLoan_OverdueLabel>Loan overdue: {TOWN}</PhobosRadioLoan_OverdueLabel>
+  <PhobosRadioLoan_Overdue>Your loan from {TOWN} was due and {OWED} silver is still owed. Until it is repaid you cannot draw on your accounts with that faction, and it lends no more. The longer it stays unpaid, and the heavier it is for the town, the more it costs you in goodwill and in the town's trust.</PhobosRadioLoan_Overdue>
+  <PhobosRadioLoan_Goodwill>{FACTION} thinks less of you for the unpaid loan ({OWED} silver): goodwill -{GOODWILL}.</PhobosRadioLoan_Goodwill>
+  <PhobosRadioLoan_TieSlipped>{TOWN} trusts you less by letter for the long-unpaid loan.</PhobosRadioLoan_TieSlipped>
+  <PhobosLedger_ViewLoans>Loans</PhobosLedger_ViewLoans>
+  <PhobosLedger_ViewLoansTip>What you owe each town's credit union, its daily interest, and when it is due.</PhobosLedger_ViewLoansTip>
+  <PhobosLedger_NoLoans>No loans open.</PhobosLedger_NoLoans>
+  <PhobosLedger_Borrow>Borrow</PhobosLedger_Borrow>
+  <PhobosLedger_BorrowTip>Borrow from {TOWN}'s own silver: at most {MOST} now, at {RATE}% a year, interest added daily. Choose a term, then the amount.</PhobosLedger_BorrowTip>
+  <PhobosLedger_LoanTerm>{DAYS} days</PhobosLedger_LoanTerm>
+  <PhobosLedger_LoanAmount>Borrow {AMOUNT} silver for {DAYS} days: {DUE} owed on the day if nothing is repaid before</PhobosLedger_LoanAmount>
+  <PhobosLedger_LoanRow>{TOWN}: {OWED} owed (borrowed {PRINCIPAL})</PhobosLedger_LoanRow>
+  <PhobosLedger_LoanDue>Due in {DAYS} days. Interest about {DAILY} a day.</PhobosLedger_LoanDue>
+  <PhobosLedger_LoanLate>Overdue by {DAYS} days. Interest about {DAILY} a day.</PhobosLedger_LoanLate>
+  <PhobosLedger_Repay>Repay</PhobosLedger_Repay>
+  <PhobosLedger_RepayTip>Pay what your account at {TOWN} holds above its share into the loan now. Each day the account pays the interest by itself, and on the due day all that is owed.</PhobosLedger_RepayTip>
   <PhobosRadioBank_PayFromLine>Paid by transfer from your account at {FROM}: {SILVER} silver, and a fee of {FEE}. {TOWN} sets the goods aside until the payment arrives.</PhobosRadioBank_PayFromLine>
   <PhobosRadioBank_PayFromTip>The total and its fee leave your account at {FROM} now, as a transfer to {TOWN}. The town sets the goods aside until it arrives, then sends them already paid. If the payment cannot come, the order goes ahead and you pay in the trade window.</PhobosRadioBank_PayFromTip>
   <PhobosRadioBank_PayFromPick>Which account</PhobosRadioBank_PayFromPick>

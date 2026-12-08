@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.356.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Credit union loans** (your cards of 9 Dec 2026). Each account on the Ledger has a **Borrow** button: a town familiar with you lends
+  up to a quarter of its own silver, half when it trusts you, for 15, 30 or 60 days, at 12% a year added daily. The total owed on the day
+  is shown before you take it. The silver is in your account there, to draw, send or pay with.
+- **Paying it back.** Each day the account pays that day's interest from what it holds above its share, and on the due day all that is
+  owed; **Repay** on the new **Loans** view pays more at any time. One loan from a faction at a time, and the next only once the last
+  one's term has passed, even if repaid early.
+- **A missed loan is answered by how late and how heavy it is for the town.** At once, nothing can be drawn from your accounts with that
+  faction and it lends no more (paying in still works); after about a week, goodwill falls (5 to 15, again each month it stays unpaid);
+  after about a month, the town trusts you less by letter. Heavy debts are answered sooner.
+- **New setting: Credit union loans** (Radio settings, on). Turn it off to take no new loans.
+- Requires D'thorga Framework 0.560.0.
+
 ## [0.355.0] - 2026-12-09 - Draft
 
 ### Added

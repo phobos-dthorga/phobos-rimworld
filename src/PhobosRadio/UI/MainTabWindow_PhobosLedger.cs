@@ -39,8 +39,8 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
 {
     const float RowHeight = 58f, Gap = 8f, NameWidth = 220f, BalanceWidth = 200f, StripDays = 60f;
     const string Strip = "PhobosLedger";
-    const string ViewAccounts = "accounts", ViewTransfers = "transfers", ViewFlow = "flow";
-    const float TransferButton = 96f;
+    const string ViewAccounts = "accounts", ViewTransfers = "transfers", ViewFlow = "flow", ViewLoans = "loans";
+    const float TransferButton = 96f, LoanButton = 86f;
 
     static readonly Color PaidIn = KitColours.Good, TakenOut = KitColours.Caution, Dividend = new(0.45f, 0.70f, 0.95f), Honoured = KitColours.Bad,
         Transfer = new(0.70f, 0.55f, 0.95f), Unknown = new(1f, 1f, 1f, 0.12f);
@@ -56,6 +56,7 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
         new(ViewAccounts, "PhobosLedger_ViewAccounts".Translate().Resolve()),
         new(ViewTransfers, "PhobosLedger_ViewTransfers".Translate().Resolve(), "PhobosLedger_ViewTransfersTip".Translate().Resolve()),
         new(ViewFlow, "PhobosLedger_ViewFlow".Translate().Resolve(), "PhobosLedger_ViewFlowTip".Translate().Resolve()),
+        new(ViewLoans, "PhobosLedger_ViewLoans".Translate().Resolve(), "PhobosLedger_ViewLoansTip".Translate().Resolve()),
     };
 
     protected override void DrawBody(Rect inRect)
@@ -76,6 +77,7 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
         }
         if (view == ViewFlow) DrawFlow(rest, accounts);
         else if (view == ViewTransfers) DrawTransfers(rest);
+        else if (view == ViewLoans) DrawLoans(rest);
         else DrawAccounts(rest, accounts);
     }
 
@@ -140,8 +142,9 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
                     : "PhobosLedger_AsOf".Translate(account.KnownDate.Named("DATE")).Resolve());
             TooltipHandler.TipRegion(balance, "PhobosLedger_BalanceTip".Translate(account.balance.ToString().Named("BOOKS"), account.share.Named("SHARE")).Resolve());
         }
-        var strip = new Rect(inner.x + NameWidth + BalanceWidth, inner.y + (inner.height - KitTimeStrip.Height) / 2f, inner.xMax - inner.x - NameWidth - BalanceWidth - TransferButton - 12f, KitTimeStrip.Height);
+        var strip = new Rect(inner.x + NameWidth + BalanceWidth, inner.y + (inner.height - KitTimeStrip.Height) / 2f, inner.xMax - inner.x - NameWidth - BalanceWidth - TransferButton - LoanButton - 18f, KitTimeStrip.Height);
         DrawTransferButton(new Rect(inner.xMax - TransferButton, inner.y + (inner.height - 28f) / 2f, TransferButton, 28f), account);
+        DrawLoanButton(new Rect(inner.xMax - TransferButton - LoanButton - 6f, inner.y + (inner.height - 28f) / 2f, LoanButton, 28f), account);
         KitTimeStrip.Draw(strip, Spans(account), now: 1f, divisions: 4);
         TooltipHandler.TipRegion(strip, "PhobosLedger_StripTip".Translate(((int)StripDays).Named("DAYS")).Resolve());
         if (Widgets.ButtonInvisible(row) && account.town is { Destroyed: false } town)
@@ -169,7 +172,8 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
 
     static Color ColourOf(int kind) => kind switch
     {
-        CreditUnionEntry.TakenOut or CreditUnionEntry.Paid => TakenOut,
+        CreditUnionEntry.TakenOut or CreditUnionEntry.Paid or CreditUnionEntry.LoanRepaid => TakenOut,
+        CreditUnionEntry.Loan => KitColours.Caution,
         CreditUnionEntry.TransferOut or CreditUnionEntry.TransferIn or CreditUnionEntry.Refund => Transfer,
         CreditUnionEntry.Dividend => Dividend,
         CreditUnionEntry.Honoured => Honoured,
@@ -193,6 +197,68 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
             return;
         }
         Find.WindowStack.Add(new FloatMenu(others.Select(to => new FloatMenuOption(to.townName, () => AskAmount(from, to))).ToList()));
+    }
+
+    /// <summary>MD18 slice D: borrow from this account's town, a term from a menu, then the game's own slider, the total due shown as it moves.</summary>
+    static void DrawLoanButton(Rect rect, CreditUnionAccount account)
+    {
+        string? refused = CreditUnion.LoanRefusal(account);
+        TooltipHandler.TipRegion(rect, refused ?? "PhobosLedger_BorrowTip".Translate(account.townName.Named("TOWN"), CreditUnion.LoanLimit(account).Named("MOST"),
+            (RadioRulesDef.Current.creditUnionLoanYearly * CreditUnion.Mood(account.town) * 100f).ToString("0.#").Named("RATE")).Resolve());
+        using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
+            if (!Widgets.ButtonText(rect, "PhobosLedger_Borrow".Translate().Resolve())) return;
+        if (refused != null)
+        {
+            Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        int most = CreditUnion.LoanLimit(account);
+        float rate = RadioRulesDef.Current.creditUnionLoanYearly, mood = CreditUnion.Mood(account.town);
+        Find.WindowStack.Add(new FloatMenu(LoanRule.Terms.Select(days => new FloatMenuOption("PhobosLedger_LoanTerm".Translate(days.Named("DAYS")).Resolve(), () =>
+            Find.WindowStack.Add(new Dialog_Slider(amount => "PhobosLedger_LoanAmount".Translate(amount.Named("AMOUNT"), days.Named("DAYS"),
+                    LoanRule.OwedOnDueDay(amount, rate, mood, days).Named("DUE")).Resolve(), 1, most,
+                amount => Messages.Message(CreditUnion.TakeLoan(account, amount, days), MessageTypeDefOf.NeutralEvent, historical: false))))).ToList()));
+    }
+
+    /// <summary>MD18 slice D: open loans, what each owes, its daily interest and due day, a strip of its term (overdue in the caution colour), and Repay.</summary>
+    void DrawLoans(Rect area)
+    {
+        IReadOnlyList<CreditUnionLoan> loans = CreditUnion.Loans;
+        if (loans.Count == 0)
+        {
+            using (new TextBlock(KitColours.Quiet)) Widgets.Label(area, "PhobosLedger_NoLoans".Translate());
+            return;
+        }
+        var view = new Rect(0f, 0f, area.width - 16f, loans.Count * RowHeight);
+        Widgets.BeginScrollView(area, ref scroll, view);
+        for (int i = 0; i < loans.Count; i++)
+        {
+            CreditUnionLoan loan = loans[i];
+            Color colour = loan.Overdue ? KitColours.Bad : KitColours.Caution;
+            var row = new Rect(0f, i * RowHeight, view.width, RowHeight - 2f);
+            KitRows.Row(row, i);
+            KitRows.Edge(row, colour);
+            var inner = row.ContractedBy(6f);
+            float daily = LoanRule.DailyInterest(loan.owed, loan.yearly, CreditUnion.Mood(loan.town));
+            using (new TextBlock(GameFont.Small))
+                Widgets.Label(new Rect(inner.x + 4f, inner.y, NameWidth + BalanceWidth, 24f),
+                    "PhobosLedger_LoanRow".Translate(loan.townName.Named("TOWN"), loan.owed.Named("OWED"), loan.principal.Named("PRINCIPAL")).Resolve());
+            using (new TextBlock(GameFont.Tiny, loan.Overdue ? KitColours.Bad : KitColours.Quiet))
+                Widgets.Label(new Rect(inner.x + 4f, inner.y + 24f, NameWidth + BalanceWidth, 20f), loan.Overdue
+                    ? "PhobosLedger_LoanLate".Translate(loan.DaysLate.Named("DAYS"), daily.ToString("0.0").Named("DAILY")).Resolve()
+                    : "PhobosLedger_LoanDue".Translate((loan.DueDay - GenDate.DaysPassed).Named("DAYS"), daily.ToString("0.0").Named("DAILY")).Resolve());
+            float done = Mathf.Clamp01((GenDate.DaysPassed - loan.takenDay) / (float)Mathf.Max(1, loan.term));
+            var strip = new Rect(inner.x + NameWidth + BalanceWidth, inner.y + (inner.height - KitTimeStrip.Height) / 2f,
+                inner.xMax - inner.x - NameWidth - BalanceWidth - TransferButton - 12f, KitTimeStrip.Height);
+            KitTimeStrip.Draw(strip, new List<KitSpan> { new(0f, done, colour) }, now: done, divisions: 4);
+            var repay = new Rect(inner.xMax - TransferButton, inner.y + (inner.height - 28f) / 2f, TransferButton, 28f);
+            string? refused = CreditUnion.RepayRefusal(loan);
+            TooltipHandler.TipRegion(repay, refused ?? "PhobosLedger_RepayTip".Translate(loan.townName.Named("TOWN")).Resolve());
+            using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
+                if (Widgets.ButtonText(repay, "PhobosLedger_Repay".Translate().Resolve()))
+                    Messages.Message(refused ?? CreditUnion.RepayNow(loan), refused == null ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.RejectInput, historical: false);
+        }
+        Widgets.EndScrollView();
     }
 
     static void AskAmount(CreditUnionAccount from, CreditUnionAccount to)

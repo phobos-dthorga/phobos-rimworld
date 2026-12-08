@@ -1383,6 +1383,11 @@ public class RadioRulesDef : Def
     public int creditUnionFeeLeast = 5;
     /// <summary>MD18 slice C (Radio 0.348.0) [A]: the share of the credit union's vault the town puts into its shop's silver each day, to trade with.</summary>
     public float creditUnionLendDaily = 0.1f;
+    /// <summary>MD18 slice D (Radio 0.356.0): loans. The yearly rate before the economy's mood [A: 12%]; the share of a town's vault it lends at
+    /// familiar and at trusted [A: 25%, 50%]; the goodwill a missed loan costs at each step, from the lightest debt to the heaviest [A: 5 to 15].</summary>
+    public float creditUnionLoanYearly = 0.12f;
+    public float creditUnionLoanFamiliarShare = 0.25f, creditUnionLoanTrustedShare = 0.5f;
+    public int creditUnionLoanGoodwillLeast = 5, creditUnionLoanGoodwillMost = 15;
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.560.0] - 2026-12-09 - Draft
+
+### For modders
+
+- **LoanRule**, the arithmetic of a credit union loan: how much a town lends by trust from its own silver, daily simple interest carried
+  in fractions, the total due on the day, the wait before the next loan, and how a missed loan is answered by how heavy the debt is. Every
+  sum takes an economy "mood" figure, 1 for now. Used by D'thorga Radio Framework's credit union loans.
+
 ## [0.559.0] - 2026-12-09 - Draft
 
 ### Changed

@@ -23,7 +23,7 @@ namespace Phobos.Radio.Services;
 /// once a day, the dividend and the towns' fates. The Ledger page draws only while open, from saved figures. Saved: one small record per
 /// account, its last 40 entries and its statements on their way.</para>
 /// </summary>
-public static class CreditUnion
+public static partial class CreditUnion
 {
     /// <summary>The tie a town must have with the colony before the colony may join (MA14, "known").</summary>
     public const int JoinFrom = 1;
@@ -107,7 +107,7 @@ public static class CreditUnion
     {
         if (Refusal(town) is { } refused) return refused;
         if (Of(town) is not { } account) return "PhobosRadioBank_NotMember".Translate(town.LabelCap.Named("TOWN")).Resolve();
-        if (Frozen(account) is { } frozen) return frozen;
+        if ((payIn ? Frozen(account) : OutHold(account)) is { } frozen) return frozen;
         if (caravan == null) return "PhobosRadioBank_NoCaravan".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (amount <= 0) return "PhobosRadioBank_NoAmount".Translate().Resolve();
         if (payIn && SilverIn(caravan) < amount) return "PhobosRadioBank_CaravanShort".Translate(SilverIn(caravan).Named("SILVER")).Resolve();
@@ -162,7 +162,7 @@ public static class CreditUnion
     {
         if (JoinAnyRefusal(town) is { } refused) return refused;
         if (from.town is not { Destroyed: false }) return "PhobosRadioBank_NoTown".Translate().Resolve();
-        if (Frozen(from) is { } frozen) return frozen;
+        if (OutHold(from) is { } frozen) return frozen;
         int share = Rules.creditUnionShare, fee = FeeTo(from, town.Tile, share);
         if (!LedgerRule.CanPay(from.balance, from.share, share, fee))
             return "PhobosRadioBank_TransferShort".Translate(share.Named("AMOUNT"), fee.Named("FEE"), LedgerRule.Free(from.balance, from.share).Named("FREE")).Resolve();
@@ -361,7 +361,9 @@ public static class CreditUnion
     /// <summary>Why the colony cannot leave yet: an order paid ahead from this account is still open, and its refund would have nowhere to go.</summary>
     public static string? LeaveRefusal(Settlement town) =>
         GameComponent_PhobosTownGoods.Current?.Orders.Any(order => order.paid > 0 && order.town == town) == true
-            ? "PhobosRadioBank_PaidOrderOpen".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;
+            ? "PhobosRadioBank_PaidOrderOpen".Translate(town.LabelCap.Named("TOWN")).Resolve()
+            : Of(town) is { } account && Loans.Any(loan => loan.accountId == account.id)
+            ? "PhobosRadioLoan_LeaveOpen".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;
 
     // ---- Paying a town's order ahead (MD17's window) ----
 
@@ -370,7 +372,7 @@ public static class CreditUnion
     {
         if (Refusal(town) is { } refused) return refused;
         if (Of(town) is not { } account) return "PhobosRadioBank_NotMember".Translate(town.LabelCap.Named("TOWN")).Resolve();
-        if (Frozen(account) is { } frozen) return frozen;
+        if (OutHold(account) is { } frozen) return frozen;
         if (!LedgerRule.CloseEnough(TownPost.Stage(town), PayAheadFrom)) return "PhobosRadioBank_NotFamiliar".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (!LedgerRule.CanPay(account.balance, account.share, amount, 0))
             return "PhobosRadioBank_AccountShort".Translate(LedgerRule.Free(account.balance, account.share).Named("FREE"), account.share.Named("SHARE")).Resolve();
@@ -398,7 +400,7 @@ public static class CreditUnion
         if (from.town == town) return PayAheadRefusal(town, amount);
         if (Refusal(town) is { } refused) return refused;
         if (from.town is not { Destroyed: false }) return "PhobosRadioBank_NoTown".Translate().Resolve();
-        if (Frozen(from) is { } frozen) return frozen;
+        if (OutHold(from) is { } frozen) return frozen;
         if (!LedgerRule.CloseEnough(TownPost.Stage(town), PayAheadFrom)) return "PhobosRadioBank_NotFamiliar".Translate(town.LabelCap.Named("TOWN")).Resolve();
         int fee = FeeTo(from, town.Tile, amount);
         if (!LedgerRule.CanPay(from.balance, from.share, amount, fee))
@@ -477,7 +479,7 @@ public static class CreditUnion
         if (from == to) return "PhobosRadioBank_SameAccount".Translate().Resolve();
         if (from.town is not { Destroyed: false } || to.town is not { Destroyed: false }) return "PhobosRadioBank_NoTown".Translate().Resolve();
         if (amount <= 0) return "PhobosRadioBank_NoAmount".Translate().Resolve();
-        if ((Frozen(from) ?? Frozen(to)) is { } frozen) return frozen;
+        if ((OutHold(from) ?? Frozen(to)) is { } frozen) return frozen;
         int fee = FeeFor(from, to, amount);
         if (!LedgerRule.CanPay(from.balance, from.share, amount, fee))
             return "PhobosRadioBank_TransferShort".Translate(amount.Named("AMOUNT"), fee.Named("FEE"), LedgerRule.Free(from.balance, from.share).Named("FREE")).Resolve();
@@ -886,10 +888,10 @@ public static class CreditUnion
 /// <summary>One line in an account's books.</summary>
 public sealed class CreditUnionEntry : IExposable
 {
-    public const int Joined = 0, PaidIn = 1, TakenOut = 2, Dividend = 3, Honoured = 4, Paid = 5, TransferOut = 6, TransferIn = 7, Refund = 8;
+    public const int Joined = 0, PaidIn = 1, TakenOut = 2, Dividend = 3, Honoured = 4, Paid = 5, TransferOut = 6, TransferIn = 7, Refund = 8, Loan = 9, LoanRepaid = 10;
 
     /// <summary>Whether this kind of entry is silver coming into the account.</summary>
-    public static bool In(int kind) => kind is Joined or PaidIn or Dividend or Honoured or TransferIn or Refund;
+    public static bool In(int kind) => kind is Joined or PaidIn or Dividend or Honoured or TransferIn or Refund or Loan;
 
     public int tick, amount, kind;
 
@@ -1094,6 +1096,9 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
 {
     List<CreditUnionAccount> accounts = new();
     List<CreditUnionTransfer> transfers = new();
+    /// <summary>Radio 0.356.0 (slice D): open loans, and when each faction last lent (the wait before the next).</summary>
+    List<CreditUnionLoan> loans = new();
+    List<CreditUnionLoanWait> waits = new();
     int nextId = 1;
     /// <summary>Bumped on every change, so the Ledger page rebuilds its rows only then.</summary>
     public int Version { get; private set; }
@@ -1120,6 +1125,29 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
 
     public int NextId() => nextId++;
 
+    public IReadOnlyList<CreditUnionLoan> Loans => loans;
+
+    public void AddLoan(CreditUnionLoan loan)
+    {
+        loans.Add(loan);
+        Changed();
+    }
+
+    public void RemoveLoan(CreditUnionLoan loan)
+    {
+        loans.Remove(loan);
+        Changed();
+    }
+
+    public CreditUnionLoanWait? Wait(Faction? faction) => faction == null ? null : waits.Find(each => each.faction == faction);
+
+    public void Waited(Faction faction, int day, int term)
+    {
+        CreditUnionLoanWait wait = Wait(faction) ?? new CreditUnionLoanWait { faction = faction };
+        if (!waits.Contains(wait)) waits.Add(wait);
+        (wait.day, wait.term) = (day, term);
+    }
+
     public void Add(CreditUnionAccount account)
     {
         accounts.Add(account);
@@ -1136,7 +1164,7 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
 
     public override void GameComponentTick()
     {
-        if (accounts.Count == 0 && transfers.Count == 0) return;
+        if (accounts.Count == 0 && transfers.Count == 0 && loans.Count == 0) return;
         int now = Find.TickManager.TicksGame;
         if (now % GenDate.TicksPerHour != 0) return;
         for (int i = transfers.Count - 1; i >= 0; i--)
@@ -1160,6 +1188,8 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
             CreditUnion.NoteTrust(account);
             CreditUnion.Daily(account);
         }
+        if (now % GenDate.TicksPerDay == 0)
+            foreach (CreditUnionLoan loan in loans.ToList()) CreditUnion.LoanDaily(loan);
         Changed(); // A statement that came changes what the page knows.
     }
 
@@ -1169,8 +1199,14 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
         Scribe_Collections.Look(ref accounts, "PhobosRadio_CreditUnions", LookMode.Deep);
         Scribe_Collections.Look(ref transfers, "PhobosRadio_CreditUnionTransfers", LookMode.Deep);
         Scribe_Values.Look(ref nextId, "PhobosRadio_CreditUnionNextId", 1);
+        Scribe_Collections.Look(ref loans, "PhobosRadio_CreditUnionLoans", LookMode.Deep);
+        Scribe_Collections.Look(ref waits, "PhobosRadio_CreditUnionLoanWaits", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            loans ??= new List<CreditUnionLoan>();
+            loans.RemoveAll(static loan => loan == null);
+            waits ??= new List<CreditUnionLoanWait>();
+            waits.RemoveAll(static wait => wait?.faction == null);
             transfers ??= new List<CreditUnionTransfer>();
             transfers.RemoveAll(static transfer => transfer == null);
             accounts ??= new List<CreditUnionAccount>();

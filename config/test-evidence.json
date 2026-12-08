@@ -508,6 +508,13 @@
       "late": [{"key": "radio.town-goods-rescue", "variant": "rescue late"}],
       "site ended": [{"key": "road.ambush-end", "variant": "Saved"}]
     }},
+    "2155": {"parts": {
+      "taken": [{"key": "radio.credit-union", "variant": "loan taken"}],
+      "overdue": [{"key": "radio.credit-union", "variant": "loan overdue"}],
+      "goodwill": [{"key": "radio.credit-union", "variant": "loan goodwill"}],
+      "tie": [{"key": "radio.credit-union", "variant": "loan tie"}],
+      "settled": [{"key": "radio.credit-union", "variant": "loan settled"}]
+    }},
     "2154": {"parts": {
       "by transfer": [{"key": "radio.credit-union", "variant": "joined by letter"}],
       "on a promise": [{"key": "radio.credit-union", "variant": "joined on promise"}],

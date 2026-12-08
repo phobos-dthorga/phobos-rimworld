@@ -606,5 +606,11 @@
     <creditUnionFeeLeast>5</creditUnionFeeLeast>
     <!-- MD18 slice C (Radio 0.348.0) [authored]: the share of the vault a town puts into its shop's silver each day. -->
     <creditUnionLendDaily>0.1</creditUnionLendDaily>
+    <!-- MD18 slice D: loans (agent's figures, for the owner to revise). -->
+    <creditUnionLoanYearly>0.12</creditUnionLoanYearly>
+    <creditUnionLoanFamiliarShare>0.25</creditUnionLoanFamiliarShare>
+    <creditUnionLoanTrustedShare>0.5</creditUnionLoanTrustedShare>
+    <creditUnionLoanGoodwillLeast>5</creditUnionLoanGoodwillLeast>
+    <creditUnionLoanGoodwillMost>15</creditUnionLoanGoodwillMost>
   </Phobos.Radio.RadioRulesDef>
 </Defs>
