@@ -89,6 +89,26 @@
   <!-- Paying ahead, refunds and transfers (Radio 0.344.0, MD18 step 3) -->
   <PhobosRadioBank_PayAhead>Pay from your account at {TOWN}</PhobosRadioBank_PayAhead>
   <PhobosRadioBank_PayAheadTip>The total is taken from your account at {TOWN} now, and the goods come already paid: take them in the trade window for nothing. Anything you do not take is paid back to the account.</PhobosRadioBank_PayAheadTip>
+  <PhobosRadioBank_JoinOnWay>Your joining share is already on its way to {TOWN}.</PhobosRadioBank_JoinOnWay>
+  <PhobosRadioBank_JoinOnPromise>Join on a promise</PhobosRadioBank_JoinOnPromise>
+  <PhobosRadioBank_JoinOnPromiseTip>Join now with nothing paid. The first {SHARE} silver you pay in becomes your share, and nothing can be taken out until it is there. Only a town that is familiar with you allows it.</PhobosRadioBank_JoinOnPromiseTip>
+  <PhobosRadioBank_JoinedOnPromise>You joined the credit union at {TOWN} on a promise. The first {SHARE} silver you pay in becomes your share.</PhobosRadioBank_JoinedOnPromise>
+  <PhobosRadioBank_JoinByTransfer>Join by transfer</PhobosRadioBank_JoinByTransfer>
+  <PhobosRadioBank_JoinByTransferTip>Send the joining share from one of your other accounts, by letter. You join {TOWN}'s credit union when it arrives.</PhobosRadioBank_JoinByTransferTip>
+  <PhobosRadioBank_NoAccountYet>You have no account yet to send the share from.</PhobosRadioBank_NoAccountYet>
+  <PhobosRadioBank_JoinSent>Sent your joining share of {SHARE} silver (and a fee of {FEE}) from {FROM} to {TOWN}. You join when it arrives.</PhobosRadioBank_JoinSent>
+  <PhobosRadioBank_JoinShort>{FROM} holds too little silver to send your joining share to {TOWN}, so it sent nothing; the share and its fee are back in your account there.</PhobosRadioBank_JoinShort>
+  <PhobosRadioBank_JoinedByLetter>Your silver has reached {TOWN}: you are now a member of its credit union, with {AMOUNT} silver in your account.</PhobosRadioBank_JoinedByLetter>
+  <PhobosRadioBank_Courier>Send with their trader</PhobosRadioBank_Courier>
+  <PhobosRadioBank_CourierTip>{COURIER} is visiting and can carry this much of your silver to {TOWN}'s credit union, to pay in, or to join if you are not a member yet. You have {SILVER} silver in storage or your home area. It travels at a caravan's pace, and it can be robbed on the road.</PhobosRadioBank_CourierTip>
+  <PhobosRadioBank_NoCourier>No trader of {FACTION} is visiting any of your homes now.</PhobosRadioBank_NoCourier>
+  <PhobosRadioBank_HomeShort>You have only {SILVER} silver in storage or your home area.</PhobosRadioBank_HomeShort>
+  <PhobosRadioBank_CourierSent>{COURIER} took {AMOUNT} silver for your account at {TOWN}. It should get there in about {TIME}.</PhobosRadioBank_CourierSent>
+  <PhobosRadioBank_CourierCame>The {AMOUNT} silver you sent with a trader has reached {TOWN}. Your balance there is now {BALANCE}.</PhobosRadioBank_CourierCame>
+  <PhobosRadioBank_CourierRobbedLabel>Silver lost on the road: {TOWN}</PhobosRadioBank_CourierRobbedLabel>
+  <PhobosRadioBank_CourierRobbed>The trader carrying your {AMOUNT} silver to {TOWN} was robbed on the road by {BY}. The silver is gone.</PhobosRadioBank_CourierRobbed>
+  <PhobosRadioBank_Raiders>raiders</PhobosRadioBank_Raiders>
+  <PhobosRadioBank_CourierBack>{TOWN} could not take the {AMOUNT} silver you sent with a trader, so it has been brought back to your home.</PhobosRadioBank_CourierBack>
   <PhobosRadioBank_PayFromLine>Paid by transfer from your account at {FROM}: {SILVER} silver, and a fee of {FEE}. {TOWN} sets the goods aside until the payment arrives.</PhobosRadioBank_PayFromLine>
   <PhobosRadioBank_PayFromTip>The total and its fee leave your account at {FROM} now, as a transfer to {TOWN}. The town sets the goods aside until it arrives, then sends them already paid. If the payment cannot come, the order goes ahead and you pay in the trade window.</PhobosRadioBank_PayFromTip>
   <PhobosRadioBank_PayFromPick>Which account</PhobosRadioBank_PayFromPick>

@@ -86,11 +86,19 @@ public static class CreditUnion
     /// <summary>Why the colony cannot join here; null when it can.</summary>
     public static string? JoinRefusal(Settlement town, Caravan? caravan)
     {
+        if (JoinAnyRefusal(town) is { } refused) return refused;
+        if (caravan == null) return "PhobosRadioBank_NoCaravan".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        if (SilverIn(caravan) < Rules.creditUnionShare) return "PhobosRadioBank_ShareShort".Translate(Rules.creditUnionShare.Named("SHARE")).Resolve();
+        return null;
+    }
+
+    /// <summary>Why the colony cannot join here in any way: off, no town, hostile, already a member, or not known by letter. Null when it can.</summary>
+    static string? JoinAnyRefusal(Settlement town)
+    {
         if (Refusal(town) is { } refused) return refused;
         if (Of(town) != null) return "PhobosRadioBank_Member".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (!LedgerRule.CloseEnough(TownPost.Stage(town), JoinFrom)) return "PhobosRadioBank_NotKnown".Translate(town.LabelCap.Named("TOWN")).Resolve();
-        if (caravan == null) return "PhobosRadioBank_NoCaravan".Translate(town.LabelCap.Named("TOWN")).Resolve();
-        if (SilverIn(caravan) < Rules.creditUnionShare) return "PhobosRadioBank_ShareShort".Translate(Rules.creditUnionShare.Named("SHARE")).Resolve();
+        if (Store?.Transfers.Any(each => each.joinTown == town) == true) return "PhobosRadioBank_JoinOnWay".Translate(town.LabelCap.Named("TOWN")).Resolve();
         return null;
     }
 
@@ -125,6 +133,176 @@ public static class CreditUnion
         Told(text, town, MessageTypeDefOf.PositiveEvent);
         if (Seen.Wants("radio.credit-union", null, "joined")) Seen.Note("radio.credit-union", null, town.LabelCap + ": " + share, "joined");
         return text;
+    }
+
+    // ---- Joining by letter, and deposits with a courier (the rest of slice C, the owner's cards of 9 Dec 2026) ----
+
+    /// <summary>Why the colony cannot join on a promise here: only a town at "familiar" or closer lets it (the share comes from the first deposits).</summary>
+    public static string? JoinOnPromiseRefusal(Settlement town)
+    {
+        if (JoinAnyRefusal(town) is { } refused) return refused;
+        if (!LedgerRule.CloseEnough(TownPost.Stage(town), PayAheadFrom)) return "PhobosRadioBank_NotFamiliar".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        return null;
+    }
+
+    /// <summary>Joins on a promise: the account opens empty, and the share is the first silver paid in (nothing is free until it is there).</summary>
+    public static string JoinOnPromise(Settlement town)
+    {
+        if (JoinOnPromiseRefusal(town) is { } refused) return refused;
+        var account = Open(town);
+        Change(account, 0, CreditUnionEntry.Joined);
+        string text = "PhobosRadioBank_JoinedOnPromise".Translate(town.LabelCap.Named("TOWN"), account.share.Named("SHARE")).Resolve();
+        Told(text, town, MessageTypeDefOf.PositiveEvent);
+        if (Seen.Wants("radio.credit-union", null, "joined on promise")) Seen.Note("radio.credit-union", null, town.LabelCap, "joined on promise");
+        return text;
+    }
+
+    /// <summary>Why the colony cannot join here with the share sent from another account; null when it can.</summary>
+    public static string? JoinByTransferRefusal(CreditUnionAccount from, Settlement town)
+    {
+        if (JoinAnyRefusal(town) is { } refused) return refused;
+        if (from.town is not { Destroyed: false }) return "PhobosRadioBank_NoTown".Translate().Resolve();
+        if (Frozen(from) is { } frozen) return frozen;
+        int share = Rules.creditUnionShare, fee = FeeTo(from, town.Tile, share);
+        if (!LedgerRule.CanPay(from.balance, from.share, share, fee))
+            return "PhobosRadioBank_TransferShort".Translate(share.Named("AMOUNT"), fee.Named("FEE"), LedgerRule.Free(from.balance, from.share).Named("FREE")).Resolve();
+        return null;
+    }
+
+    /// <summary>Joins by letter, the share sent from another account as a transfer: the account opens when it lands.</summary>
+    public static string JoinByTransfer(CreditUnionAccount from, Settlement town)
+    {
+        if (JoinByTransferRefusal(from, town) is { } refused) return refused;
+        int share = Rules.creditUnionShare, fee = FeeTo(from, town.Tile, share);
+        Change(from, -(share + fee), CreditUnionEntry.TransferOut);
+        var transfer = new CreditUnionTransfer(Store!.NextId(), from, town, share, fee, 0) { journey = Journey(from.tile, town.Tile), joinTown = town };
+        Store.AddTransfer(transfer);
+        Instruct(transfer);
+        string text = "PhobosRadioBank_JoinSent".Translate(share.Named("SHARE"), fee.Named("FEE"), from.townName.Named("FROM"), town.LabelCap.Named("TOWN")).Resolve();
+        Told(text, town, MessageTypeDefOf.NeutralEvent);
+        if (Seen.Wants("radio.credit-union", null, "join by transfer")) Seen.Note("radio.credit-union", null, from.townName + " → " + town.LabelCap, "join by transfer");
+        return text;
+    }
+
+    /// <summary>A trader of the town's faction visiting one of the colony's homes now, to carry silver to the town's credit union; null when none is.</summary>
+    public static Pawn? CourierFor(Settlement town) =>
+        town.Faction is not { } faction || faction.HostileTo(Faction.OfPlayer) ? null
+            : Find.Maps.Where(static map => map.IsPlayerHome).SelectMany(map => map.mapPawns.SpawnedPawnsInFaction(faction))
+                .FirstOrDefault(static pawn => pawn.TraderKind != null && !pawn.Downed && !pawn.Dead);
+
+    /// <summary>The colony's own silver on a map: not forbidden, in storage or the home area. What a courier can be handed.</summary>
+    static List<Thing> SilverOn(Map map) => map.listerThings.ThingsOfDef(ThingDefOf.Silver)
+        .Where(thing => !thing.IsForbidden(Faction.OfPlayer) && (thing.IsInAnyStorage() || map.areaManager.Home[thing.Position])).ToList();
+
+    public static int SilverHome(Pawn courier) => SilverOn(courier.Map).Sum(static thing => thing.stackCount);
+
+    /// <summary>Why this much cannot go with the courier now: to deposit, or, not a member yet, to join (at least the share). Null when it can.</summary>
+    public static string? CourierRefusal(Settlement town, int amount)
+    {
+        if (Refusal(town) is { } refused) return refused;
+        if (CourierFor(town) is not { } courier) return "PhobosRadioBank_NoCourier".Translate((town.Faction?.Name ?? town.LabelCap).Named("FACTION")).Resolve();
+        if (Of(town) is { } account)
+        {
+            if (Frozen(account) is { } frozen) return frozen;
+        }
+        else
+        {
+            if (JoinAnyRefusal(town) is { } join) return join;
+            if (amount < Rules.creditUnionShare) return "PhobosRadioBank_ShareShort".Translate(Rules.creditUnionShare.Named("SHARE")).Resolve();
+        }
+        if (amount <= 0) return "PhobosRadioBank_NoAmount".Translate().Resolve();
+        if (SilverHome(courier) < amount) return "PhobosRadioBank_HomeShort".Translate(SilverHome(courier).Named("SILVER")).Resolve();
+        return null;
+    }
+
+    /// <summary>
+    /// Hands silver to the town's visiting trader, to carry to its credit union at a caravan's pace: a deposit, or the share and the rest to join.
+    /// The owner's card ("its own traders, risky"): the road's ambush is rolled now, as for a trader the radio calls; robbed, the silver is lost
+    /// with a letter when it would have come.
+    /// </summary>
+    public static string SendWithCourier(Settlement town, int amount)
+    {
+        if (CourierRefusal(town, amount) is { } refused) return refused;
+        Pawn courier = CourierFor(town)!;
+        Map map = courier.Map;
+        Stacks.Spend(SilverOn(map), amount);
+        (int ambush, Faction? by) = RadioDiplomacy.Ambush(map);
+        CreditUnionAccount? account = Of(town);
+        var transfer = new CreditUnionTransfer(Store!.NextId(), map, town, amount, account)
+            { journey = Journey(map.Tile, town.Tile), robbedBy = ambush == 2 ? by?.Name ?? "" : null };
+        transfer.arrive = transfer.sent + transfer.journey;
+        Store.AddTransfer(transfer);
+        string text = "PhobosRadioBank_CourierSent".Translate(courier.LabelShort.Named("COURIER"), amount.Named("AMOUNT"), town.LabelCap.Named("TOWN"),
+            transfer.journey.ToStringTicksToPeriod().Named("TIME")).Resolve();
+        Told(text, town, MessageTypeDefOf.NeutralEvent);
+        if (Seen.Wants("radio.credit-union", courier, "courier sent"))
+            Seen.Note("radio.credit-union", courier, town.LabelCap + ": " + amount, "courier sent", new[] { new KeyValuePair<string, double>("silver", amount) });
+        return text;
+    }
+
+    /// <summary>Opens an empty account at the town, its share owed until paid in.</summary>
+    static CreditUnionAccount Open(Settlement town)
+    {
+        var account = new CreditUnionAccount(Store!.NextId(), town, town.Tile, Rules.creditUnionShare);
+        Store.Add(account);
+        PhobosMail.Know(SenderKey(town), SenderName(town));
+        return account;
+    }
+
+    /// <summary>A courier's silver, or a joining share sent by transfer, has come to the town (or not).</summary>
+    static void CourierOrJoinCame(CreditUnionTransfer transfer)
+    {
+        if (transfer.robbedBy != null)
+        {
+            string lost = "PhobosRadioBank_CourierRobbed".Translate(transfer.amount.Named("AMOUNT"), transfer.toName.Named("TOWN"),
+                (transfer.robbedBy.Length > 0 ? transfer.robbedBy : "PhobosRadioBank_Raiders".Translate().Resolve()).Named("BY")).Resolve();
+            Find.LetterStack.ReceiveLetter("PhobosRadioBank_CourierRobbedLabel".Translate(transfer.toName.Named("TOWN")), lost, LetterDefOf.NegativeEvent);
+            RadioLog.Add(RadioLogKind.Diplomacy, lost);
+            if (Seen.Wants("radio.credit-union", null, "courier robbed")) Seen.Note("radio.credit-union", null, transfer.toName + ": " + transfer.amount, "courier robbed");
+            return;
+        }
+        Settlement? town = transfer.joinTown ?? Store?.Accounts.FirstOrDefault(each => each.id == transfer.toId)?.town;
+        CreditUnionAccount? account = town != null ? Of(town) : null;
+        string text;
+        if (account == null && town is { Destroyed: false } && transfer.joinTown != null && Refusal(town) == null)
+        {
+            account = Open(town);
+            account.vault += transfer.amount;
+            Change(account, transfer.amount, CreditUnionEntry.Joined);
+            text = "PhobosRadioBank_JoinedByLetter".Translate(town.LabelCap.Named("TOWN"), transfer.amount.Named("AMOUNT")).Resolve();
+            if (Seen.Wants("radio.credit-union", null, "joined by letter")) Seen.Note("radio.credit-union", null, town.LabelCap + ": " + transfer.amount, "joined by letter");
+        }
+        else if (account != null)
+        {
+            account.vault += transfer.amount;
+            Change(account, transfer.amount, CreditUnionEntry.PaidIn);
+            text = "PhobosRadioBank_CourierCame".Translate(transfer.amount.Named("AMOUNT"), account.townName.Named("TOWN"), account.balance.Named("BALANCE")).Resolve();
+            if (Seen.Wants("radio.credit-union", null, "courier came")) Seen.Note("radio.credit-union", null, account.townName + ": " + transfer.amount, "courier came");
+        }
+        else if (Store?.Accounts.FirstOrDefault(each => each.id == transfer.fromId) is { } payer)
+        {
+            // Sent from an account, with nowhere to go: back to it, the vault too if it had left it.
+            if (transfer.instructed) payer.vault += transfer.amount;
+            Change(payer, transfer.amount, CreditUnionEntry.Refund);
+            text = "PhobosRadioBank_PayCameBack".Translate(transfer.amount.Named("AMOUNT"), transfer.toName.Named("TO"), payer.townName.Named("FROM")).Resolve();
+        }
+        else
+        {
+            // A courier with nowhere to leave it brings it home with the town's next trader: here, at once, at the home's trade spot.
+            text = "PhobosRadioBank_CourierBack".Translate(transfer.amount.Named("AMOUNT"), transfer.toName.Named("TOWN")).Resolve();
+            if (transfer.home is { HasMap: true } parent && parent.Map is { } map)
+            {
+                int left = transfer.amount;
+                while (left > 0)
+                {
+                    Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+                    silver.stackCount = Mathf.Min(left, ThingDefOf.Silver.stackLimit);
+                    left -= silver.stackCount;
+                    GenPlace.TryPlaceThing(silver, DropCellFinder.TradeDropSpot(map), map, ThingPlaceMode.Near);
+                }
+            }
+        }
+        Told(text, account?.town ?? town, MessageTypeDefOf.PositiveEvent);
     }
 
     /// <summary>Pays silver in from the caravan, or takes it out to the caravan. Returns what happened, or why not.</summary>
@@ -339,6 +517,11 @@ public static class CreditUnion
         {
             // The paying town is gone before it heard: nothing left it, so the record settles as a letter that came (to, or back).
             Store?.RemoveTransfer(transfer);
+            if (transfer.joinTown != null)
+            {
+                if (from != null) Change(from, transfer.amount + transfer.fee, CreditUnionEntry.Refund);
+                return;
+            }
             if (transfer.orderId > 0)
             {
                 // An order's payment never set off: what left the account comes back, and the order goes on unpaid.
@@ -366,6 +549,14 @@ public static class CreditUnion
         {
             int asked = transfer.amount;
             int sent = Draw(from, asked);
+            if (sent < asked && transfer.joinTown != null)
+            {
+                from.vault += sent;
+                Change(from, asked + transfer.fee, CreditUnionEntry.Refund);
+                Store.RemoveTransfer(transfer);
+                Told("PhobosRadioBank_JoinShort".Translate(from.townName.Named("FROM"), transfer.toName.Named("TOWN")).Resolve(), from.town, MessageTypeDefOf.NegativeEvent);
+                return;
+            }
             if (sent < asked && transfer.orderId > 0)
             {
                 // An order's payment goes whole or not at all (agent's choice): what was drawn goes back, the account gets all of it and the fee
@@ -419,6 +610,11 @@ public static class CreditUnion
     /// </summary>
     internal static void TransferCame(CreditUnionTransfer transfer)
     {
+        if (transfer.joinTown != null || transfer.courier)
+        {
+            CourierOrJoinCame(transfer);
+            return;
+        }
         if (transfer.orderId > 0)
         {
             // The rest of slice C: an order's payment is the ordering town's income, not a deposit. With the order gone, it comes back.
@@ -820,6 +1016,13 @@ public sealed class CreditUnionTransfer : IExposable
     public int letters;
     /// <summary>The rest of slice C: the town order this transfer pays (MD17), or 0 for a transfer between two accounts.</summary>
     public int orderId;
+    /// <summary>The rest of slice C: the town joined when this lands (a share sent by transfer or with a courier); null otherwise.</summary>
+    public Settlement? joinTown;
+    /// <summary>Silver carried by a visiting trader of the town's (no letter); robbed on the road by whom ("" for nameless raiders), or null.</summary>
+    public bool courier;
+    public string? robbedBy;
+    /// <summary>A courier's home, for silver it brings back when there is nowhere to leave it.</summary>
+    public MapParent? home;
     public string fromName = "", toName = "";
     public PlanetTile fromTile, toTile;
 
@@ -846,6 +1049,17 @@ public sealed class CreditUnionTransfer : IExposable
         instructed = false;
     }
 
+    /// <summary>Silver handed to a visiting trader at a home, for the town's credit union: a deposit, or, with no account there, to join.</summary>
+    public CreditUnionTransfer(int id, Map home, Settlement town, int amount, CreditUnionAccount? account)
+    {
+        this.id = id;
+        (fromName, fromTile, toName, toTile, this.home) = (home.Parent.LabelCap, home.Tile, town.LabelCap, town.Tile, home.Parent);
+        (this.amount, courier) = (amount, true);
+        toId = account?.id ?? 0;
+        joinTown = account == null ? town : null;
+        sent = Find.TickManager.TicksGame;
+    }
+
     /// <summary>How far along its way it is, 0 to 1.</summary>
     public float Done => !instructed ? 0f : arrive <= sent ? 1f : Mathf.Clamp01((Find.TickManager.TicksGame - sent) / (float)(arrive - sent));
 
@@ -864,6 +1078,10 @@ public sealed class CreditUnionTransfer : IExposable
         Scribe_Values.Look(ref asking, "PhobosAsking");
         Scribe_Values.Look(ref letters, "PhobosLetters");
         Scribe_Values.Look(ref orderId, "PhobosOrderId");
+        Scribe_References.Look(ref joinTown, "PhobosJoinTown");
+        Scribe_Values.Look(ref courier, "PhobosCourier");
+        Scribe_Values.Look(ref robbedBy, "PhobosRobbedBy");
+        Scribe_References.Look(ref home, "PhobosHome");
         Scribe_Values.Look(ref fromName, "PhobosFromName", "");
         Scribe_Values.Look(ref toName, "PhobosToName", "");
         Scribe_Values.Look(ref fromTile, "PhobosFromTile");

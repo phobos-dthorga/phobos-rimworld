@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.355.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Join a credit union without a caravan** (your cards of 9 Dec 2026). A town's credit union window now offers **Join by transfer**
+  (the 50-silver share sent by letter from another of your accounts; you join when it arrives) and **Join on a promise** (at a town
+  familiar with you: nothing paid now, and the first 50 silver you pay in becomes your share).
+- **Send silver with their trader.** While a trader of the town's faction is visiting one of your homes, the window shows **Send with
+  their trader**: they carry that much of your stored silver to the credit union at a caravan's pace, to pay in, or to join if you are not
+  a member yet. Hostile towns that hear your radio may rob them on the road; then the silver is lost, and a letter says so when it would
+  have arrived.
+
 ## [0.354.0] - 2026-12-09 - Draft
 
 ### Added

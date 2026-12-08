@@ -672,6 +672,17 @@ The owner's rule of 9 Dec 2026 (`src/PhobosRadio/AGENTS.md`): a feature that nee
 | A fault found and fixed | Slice B's transfers between accounts began marked as instructed, so no letter went and they arrived at the next hourly look; they now wait for their letter, as designed |
 | Cost | Nothing per tick. The hourly look over open orders gains one check per waiting order (a handful at most). Saved: a figure and a state on the order, an order id on the transfer |
 
+### Joining by letter and deposits with a courier, as built (Radio 0.355.0, 9 Dec 2026)
+
+| Piece | As built (agent's choices within the owner's cards, for the owner to revise) |
+| --- | --- |
+| Where | The town's credit union window: beside Join (a caravan at the town), **Join by transfer** and **Join on a promise**; and, while one of the town faction's traders visits a home, **Send with their trader** with the amount box |
+| By transfer | The share (50) and its fee leave the chosen account, as a transfer whose letter goes to the paying town; the account opens when it lands, the share in its vault. Whole or nothing, as an order's payment: a town too poor sends nothing and the share and fee come back. A second join while one is on its way is refused |
+| On a promise | At "familiar" or closer: the account opens at once with a balance of 0 and its share of 50, so nothing is free until 50 is paid in. No new record: the share rule already holds it |
+| With their trader | Any spawned trader pawn of the town's faction on a home map [A: the game does not record which town a caravan came from, so the faction's trader carries for that town]. It takes the colony's silver from storage or the home area, and travels at a caravan's pace (`Journey`). A member deposits; not a member, the amount (at least the share) joins. **Risky** (the owner's card): `RadioDiplomacy.Ambush` is rolled at sending, the same roll the radio-called traders face, so more hostile towns hearing the colony means more danger [A: our reading of "more often through hostile ground"]; robbed (the roll's lost case), the silver is gone, with a letter when it would have come |
+| Nowhere to leave it | A courier's town gone or hostile on arrival: the silver comes back to the home's trade drop spot, with a message. A transfer for joining whose town is gone goes back to its account |
+| Cost | Nothing per tick. The hourly look over transfers covers couriers too (a handful at most). Saved: on the transfer record, the town joined, a courier flag, who robbed it, and the home |
+
 The owner's preferences above explain the direction; they do not show what RimWorld players in general prefer. **Tynan Sylvester and
 Ludeon Studios** describe RimWorld's story-generating intent on the [official game site](https://rimworldgame.com/); that is a statement of
 design intent, not a survey or an endorsement of these proposals. The four other authors and their Workshop pages are named beside MD13 to
