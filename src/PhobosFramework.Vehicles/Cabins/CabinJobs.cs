@@ -32,21 +32,25 @@ public class JobDriver_PhobosEnterCabin : JobDriver
         {
             initAction = () =>
             {
-                if (VehicleCabins.Of(Vehicle) is not { } comp || VehicleCabins.Open(comp) is not { } cabin || VehicleCabins.WayOut(cabin) is not { } wayOut)
+                // Held here, not read from the job: going through the door despawns the pawn, which ends this job, so the job is gone by the
+                // time the note below runs (Framework 0.554.1: the Osprey's cabin threw there and its error recovery left the colonist
+                // idle, so the idle walk-out sent them straight back out).
+                VehiclePawn vehicle = Vehicle;
+                if (VehicleCabins.Of(vehicle) is not { } comp || VehicleCabins.Open(comp) is not { } cabin || VehicleCabins.WayOut(cabin) is not { } wayOut)
                 {
-                    Messages.Message("PhobosCabin_CouldNotOpen".Translate(Vehicle.LabelShort.Named("VEHICLE")), Vehicle, MessageTypeDefOf.RejectInput, historical: false);
+                    Messages.Message("PhobosCabin_CouldNotOpen".Translate(vehicle.LabelShort.Named("VEHICLE")), vehicle, MessageTypeDefOf.RejectInput, historical: false);
                     return;
                 }
                 bool carrying = pawn.carryTracker?.CarriedThing is Pawn;
                 // Several may walk up together: the last ones find it full at the door (Framework 0.211.1).
-                if (VehicleCabins.EnterRefusal(Vehicle, carrying ? 2 : 1) is string full)
+                if (VehicleCabins.EnterRefusal(vehicle, carrying ? 2 : 1) is string full)
                 {
-                    Messages.Message("PhobosCabin_CannotEnter".Translate(Vehicle.LabelShort.Named("VEHICLE"), full.Named("REASON")), Vehicle, MessageTypeDefOf.RejectInput, historical: false);
-                    Seen.Note("vehicles.cabin-full", Vehicle);
+                    Messages.Message("PhobosCabin_CannotEnter".Translate(vehicle.LabelShort.Named("VEHICLE"), full.Named("REASON")), vehicle, MessageTypeDefOf.RejectInput, historical: false);
+                    Seen.Note("vehicles.cabin-full", vehicle);
                     return;
                 }
-                if (!VehicleCabins.Move(pawn, cabin, wayOut.Position, Vehicle)) return;
-                Seen.Note("vehicles.cabin-entered", Vehicle, variant: carrying ? "carrying" : "walking");
+                if (!VehicleCabins.Move(pawn, cabin, wayOut.Position, vehicle)) return;
+                Seen.Note("vehicles.cabin-entered", vehicle, variant: carrying ? "carrying" : "walking");
                 if (carrying) VehicleCabins.SettleCarried(pawn);
             },
             defaultCompleteMode = ToilCompleteMode.Instant,
@@ -75,7 +79,7 @@ public class JobDriver_PhobosLeaveCabin : JobDriver
         {
             initAction = () =>
             {
-                VehiclePawn vehicle = WayOut.Vehicle!;
+                VehiclePawn vehicle = WayOut.Vehicle!; // held before the move ends the job, as on the way in
                 bool carrying = pawn.carryTracker?.CarriedThing is Pawn;
                 if (!VehicleCabins.Move(pawn, vehicle.Map, VehicleCabins.BesideVehicle(vehicle), vehicle)) return;
                 Seen.Note("vehicles.cabin-left", vehicle, variant: carrying ? "carrying" : "walking");

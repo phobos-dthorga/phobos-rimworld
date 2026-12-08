@@ -4,6 +4,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.554.1] - 2026-12-09 - Draft
+
+### Fixed
+
+- **Going into a vehicle's cabin threw you straight back out.** The colonist did go through the door, but the step that follows read
+  the vehicle from the order they had just finished, and failed. The game then left them standing idle inside, and an idle colonist in a
+  cabin walks out, so they came straight back out (seen on the V-22 Osprey). The cabin's way in and way out now keep hold of the vehicle
+  before anyone goes through.
+
 ## [0.554.0] - 2026-12-09 - Draft
 
 ### For modders
