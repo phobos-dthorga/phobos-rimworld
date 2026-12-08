@@ -237,7 +237,20 @@ flow, and grows only after that flow earns its place.
 
 Only MD3 and, after it, MD17 are chosen; the rest stay a menu, not a queue.
 
+## MD3: production orders (the owner's picks, 8 Dec 2026)
+
+Not built. The owner answered four question cards on 8 Dec 2026; the detailed design (four questions, risk, cost, what is saved) is
+written from these before code.
+
+| Question | Options offered | The owner's pick |
+| --- | --- | --- |
+| Which towns send orders | Friendly towns by mail; only towns that trust us (MA14); allies only | **Friendly towns by mail**: any non-hostile town whose mail reaches the colony, more often the more it trusts us (MA14) |
+| What goods | Both, made goods first; only made goods; anything their traders buy | **Both, made goods first**: mostly what the colony makes (lime, fertiliser, chemicals, parts, meals), plus what that town's traders buy, from the one goods-wanted rule shared with the trader call (1b) |
+| An order accepted and missed | Goodwill loss as MA13; no pay, nothing lost; player picks per order | **Goodwill loss, as MA13**: a broken promise costs goodwill and trust; a part delivery is paid in part |
+| How the goods reach the town | Player picks in the reply; they collect; the colony delivers | **The player picks in the reply**, and, in the owner's words, "it should also be based on what the town has available to themselves as well per our living towns sim": the ways offered follow what that town really has (its caravans, vehicles, aircraft, as MD17's delivery ways), with the trader call's call-ahead when they collect |
+
 ## MD17: ordering goods from towns (chosen 8 Dec 2026)
+
 
 **Status:** chosen by the owner, to follow MD3; designed in outline here, not built. **MD18** (banking) grew from its payment question
 and is an idea only.
