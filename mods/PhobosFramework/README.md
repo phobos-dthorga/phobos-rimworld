@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.556.0, built 9 December 2026 for House D'thorga.
+Version 0.557.0, built 9 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -244,6 +244,7 @@ offers to restart). RimWorld saves only what you change.
 | Repairs, service and fittings (dyno bay trips) | A vehicle that cannot drive is towed to the dyno bay | A vehicle with the recovery winch fetches it and tows it into the bay's reach | On |
 | Repairs, service and fittings (dyno bay trips) | Light vehicles that cannot drive are pushed to the dyno bay by hand | With no tow vehicle free, colonists who haul push it there, six at most | On |
 | Repairs, service and fittings | Tunes, changes of grade and heavy overhauls need a dyno bay | Tunes, grade changes, head machining and turbine overhauls wait for a powered dyno bay in reach | On |
+| Repairs, service and fittings | Vehicles too big for a dyno bay | A vehicle this long or longer (such as a large cargo plane) has its bay work done where it stands | 20 cells or longer |
 | Repairs, service and fittings | A tank needs upgrades for compartments | Off: every liquid tank has three compartments free | On |
 | Repairs, service and fittings | Time to fit and tune / Materials to fit and tune | Quick, shorter, standard or long; light, standard or heavy | Standard / Standard |
 | Repairs, service and fittings | Bigger vehicles cost more to fit and tune | Scales fitting costs by weight | On |

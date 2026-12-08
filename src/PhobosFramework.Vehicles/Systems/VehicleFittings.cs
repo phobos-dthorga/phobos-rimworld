@@ -914,6 +914,8 @@ public sealed class VehicleFittings
         if (AssumeRigForTest) return true;
         VehiclePawn vehicle = comp.Vehicle;
         if (!vehicle.Spawned) return false;
+        // Too big for any bay (Framework 0.557.0; owner, 9 Dec 2026): the bay's work is done where it stands, and no bay trip is sent.
+        if (TooBigForBay(vehicle)) return true;
         // Framework 0.130.0 (step S8): a repair job asks every tick, so the answer is kept for a second of game time while the vehicle stands
         // where it stood (paused, it is kept: the inspect pane asks every frame), and the rigs come from the map's own list.
         int now = Find.TickManager.TicksGame;
@@ -938,6 +940,10 @@ public sealed class VehicleFittings
         nearRigMap = vehicle.Map;
         return found;
     }
+
+    /// <summary>Whether the vehicle is long enough, by the setting, to have its dyno-bay work done where it stands.</summary>
+    public static bool TooBigForBay(VehiclePawn vehicle) =>
+        ReachRule.TooBigForBay(vehicle.VehicleDef.Size.x, vehicle.VehicleDef.Size.z, Settings.noRigLength);
 
     /// <summary>How long the rig answer is kept: a second of game time (authored). Derived, never saved.</summary>
     const int NearRigTicks = 60;

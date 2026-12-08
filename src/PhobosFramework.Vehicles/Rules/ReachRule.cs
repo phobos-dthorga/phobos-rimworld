@@ -15,6 +15,13 @@ public static class ReachRule
         drawnCells <= footprintCells ? 0 : (int)Math.Ceiling((drawnCells - footprintCells) / 2.0 - 1e-6);
 
     /// <summary>
+    /// Whether a vehicle is too big to be worked at a dyno bay, and so has its tunes, grades and overhauls worked where it stands (Framework
+    /// 0.557.0; owner, 9 Dec 2026: "For really large vehicles, particularly ones like the Globemaster ... disable the requirement of the Dyno
+    /// Bay"). Its footprint's longer side reaches the setting's length; a length of 0 or less turns this off.
+    /// </summary>
+    public static bool TooBigForBay(int sizeX, int sizeZ, int length) => length > 0 && Math.Max(sizeX, sizeZ) >= length;
+
+    /// <summary>
     /// How many tiles an aircraft can still fly on the fuel aboard (Framework 0.114.1; the owner's report of 16 Nov 2026: no range line on an
     /// aircraft in flight). Vehicle Framework's own launch planner (CompVehicleLauncher.FuelNeededToLaunchAtDist, read in its 1.7 build) needs
     /// rate x multiplier x tiles / (0.001 x flight speed) fuel for a flight of so many tiles; this is that, turned round. 0 when it cannot fly

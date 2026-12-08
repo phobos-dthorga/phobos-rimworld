@@ -45,6 +45,9 @@ public class VehicleSystemsSettings : ModSettings
     /// <summary>Colonists can patch leaks and shorts in the field. Live.</summary>
     public bool fieldFixes = true;
     public bool tuningNeedsRig = true;
+    /// <summary>A vehicle whose footprint is at least this many cells long has its dyno-bay work done where it stands (Framework 0.557.0;
+    /// owner, 9 Dec 2026, for the Globemaster). 0 turns it off. Agent default: 20, which takes the C-17 (29 long) and no truck. Live.</summary>
+    public int noRigLength = 20;
     /// <summary>What the time to fit and tune is multiplied by (Framework 0.91.0; owner, 11 Nov 2026: a day or more each by default, with
     /// presets). Live: waiting work takes the new figure.</summary>
     public float fitTimeFactor = 1f;
@@ -508,6 +511,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref otherPartShare, "PhobosVehicleSystems_OtherPartShare", 0.5f);
         Scribe_Values.Look(ref fieldFixes, "PhobosVehicleSystems_FieldFixes", true);
         Scribe_Values.Look(ref tuningNeedsRig, "PhobosVehicleSystems_TuningNeedsRig", true);
+        Scribe_Values.Look(ref noRigLength, "PhobosVehicleSystems_NoRigLength", 20);
         Scribe_Values.Look(ref fitTimeFactor, "PhobosVehicleSystems_FitTimeFactor", 1f);
         Scribe_Values.Look(ref fitMaterialFactor, "PhobosVehicleSystems_FitMaterialFactor", 1f);
         Scribe_Values.Look(ref workersPerJobAdjust, "PhobosVehicleSystems_WorkersPerJobAdjust", 0);
@@ -1057,6 +1061,8 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosVehicleSettings_BayTripPushing".Translate(), ref s.bayTripPushing, d.bayTripPushing, "PhobosVehicleSettings_BayTripPushingDesc".Translate());
         list.Section("PhobosVehicleSettings_SectionFittings".Translate());
         list.Check("PhobosVehicleSystems_SettingTuningNeedsRig".Translate(), ref s.tuningNeedsRig, d.tuningNeedsRig, "PhobosVehicleSystems_SettingTuningNeedsRigDesc".Translate());
+        list.Choice("PhobosVehicleSystems_SettingNoRigLength".Translate(), s.noRigLength, d.noRigLength, new[] { 0, 12, 16, 20, 30 }, NoRigLengthLabel,
+            chosen => Settings.noRigLength = chosen, "PhobosVehicleSystems_SettingNoRigLengthDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingTankCompartments".Translate(), ref s.tankCompartmentsNeedUpgrades, d.tankCompartmentsNeedUpgrades, "PhobosVehicleSystems_SettingTankCompartmentsDesc".Translate());
         // What fitting and tuning cost (Framework 0.91.0): presets, not sliders (owner); a change re-prices work already waiting.
         list.Choice("PhobosVehicleSystems_SettingFitTime".Translate(), s.fitTimeFactor, d.fitTimeFactor, new[] { 0.25f, 0.5f, 1f, 2f }, FitTimeLabel,
@@ -1174,6 +1180,10 @@ public class VehicleSystemsMod : SettingsBookMod
         else if (Current.Game != null && list.Button("PhobosVehicleSystems_RemoveButton".Translate()))
             Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosVehicleSystems_RemoveConfirm".Translate(), Sweep, destructive: true));
     }
+
+    static string NoRigLengthLabel(int length) => length <= 0
+        ? "PhobosVehicleSystems_NoRigLengthOff".Translate().Resolve()
+        : "PhobosVehicleSystems_NoRigLengthCells".Translate(length.Named("CELLS")).Resolve();
 
     static string FitTimeLabel(float factor) => factor switch
     {

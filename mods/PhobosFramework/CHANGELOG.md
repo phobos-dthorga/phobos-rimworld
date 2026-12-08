@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.557.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Vehicles too big for a dyno bay** (owner, 9 Dec 2026, for the Globemaster). A vehicle at least 20 cells long has its tunes, grade
+  changes, overhauls and diagnoses done where it stands, as if parked at a dyno bay, and is never sent on a bay trip. The C-17 (29 long)
+  qualifies; no truck does.
+
+### Settings
+
+- New: Vehicles too big for a dyno bay (Fittings section). Off, 12, 16, 20 or 30 cells or longer; default 20 (agent default).
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.556.0] - 2026-12-09 - Draft
 
 ### Added

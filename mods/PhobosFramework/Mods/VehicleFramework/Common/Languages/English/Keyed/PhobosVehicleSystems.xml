@@ -865,6 +865,10 @@
 
   <PhobosVehicleSystems_SettingTuningNeedsRig>Tunes, changes of grade and heavy overhauls need a dyno bay</PhobosVehicleSystems_SettingTuningNeedsRig>
   <PhobosVehicleSystems_SettingTuningNeedsRigDesc>An engine or gearing tune, changing a working part for one of another grade, machining a badly warped cylinder head, or a turbine's hot-section overhaul waits until the vehicle is parked within reach of a working dyno bay. Fittings, ordinary repairs and replacing a destroyed part can still be done anywhere. Turn this off to work them all anywhere.</PhobosVehicleSystems_SettingTuningNeedsRigDesc>
+  <PhobosVehicleSystems_SettingNoRigLength>Vehicles too big for a dyno bay</PhobosVehicleSystems_SettingNoRigLength>
+  <PhobosVehicleSystems_SettingNoRigLengthDesc>A vehicle at least this many cells long, such as a large cargo plane, has its tunes, changes of grade, overhauls and diagnoses done where it stands, as if parked at a dyno bay, and is never sent on a trip to one.</PhobosVehicleSystems_SettingNoRigLengthDesc>
+  <PhobosVehicleSystems_NoRigLengthOff>Off: every vehicle needs a bay</PhobosVehicleSystems_NoRigLengthOff>
+  <PhobosVehicleSystems_NoRigLengthCells>{CELLS} cells or longer</PhobosVehicleSystems_NoRigLengthCells>
   <PhobosVehicleSystems_RepairNeedsRig>{WORK}: waiting to be parked within {CELLS} cells of a working dyno bay.</PhobosVehicleSystems_RepairNeedsRig>
   <PhobosVehicleSystems_FitNoRigNote>This vehicle is not within {CELLS} cells of a working dyno bay, so tunes and changes of grade will wait until it is.</PhobosVehicleSystems_FitNoRigNote>
   <PhobosVehicleSystems_RigInspectReady>Reaches vehicles parked within {CELLS} cells.</PhobosVehicleSystems_RigInspectReady>
