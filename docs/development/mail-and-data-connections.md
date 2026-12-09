@@ -495,7 +495,7 @@ becomes a regular. Read [trade price mods](trade-price-mods.md) first: many mods
 
 ## MD18: the town credit union (chosen 8 Dec 2026; first slice built)
 
-**Status:** chosen by the owner on 8 Dec 2026 ("I love your ideas"), designed from the cards below. Steps 1, 2 and 4 of the first slice built the same day (Radio 0.342.0, Framework 0.552.0, rows 2134-2137), step 3 on 9 Dec (Radio 0.344.0, rows 2141-2142). Loans and the VTE tie-in are later slices. The anchor
+**Status:** chosen by the owner on 8 Dec 2026 ("I love your ideas"), designed from the cards below. Steps 1, 2 and 4 of the first slice built the same day (Radio 0.342.0, Framework 0.552.0, rows 2134-2137), step 3 on 9 Dec (Radio 0.344.0, rows 2141-2142). Loans (slice D, Radio 0.356.0), debt collectors (Radio 0.359.0) and the VTE tie-in (slice E, Radio 0.363.0, row 2159) followed on 9 Dec. The anchor
 `#md18-bank-accounts-and-transfers-idea-8-dec-2026` is kept below for older links.
 
 <a id="md18-bank-accounts-and-transfers-idea-8-dec-2026"></a>
@@ -756,6 +756,10 @@ days, -40 refused, +5 paid [A].
 | Transfers between | From the bank's row, or an account's Transfer menu, to the other side. **Each side's own fee** (the owner's card): ours by distance (`FeeFor`, to the nearest town of that faction), VTE's by its goodwill curve (`Bank.Fees`, read from VTE). The silver leaves one side at once and reaches the other by our transfer letter, as transfers do; VTE's balance changes only through its own setter (`DepositAmount`), so its overdue-loan servicing runs as VTE intends |
 | Never two banks quietly holding one colony's silver | Each side shows only its own balance; a transfer shows on both, and nothing is mirrored |
 | Cost | Nothing per tick. The Ledger reads VTE's balances once when the books change and once a second while open. Saved: the transfer record as ours, with a flag for which end is VTE |
+
+**Slice E, as built (Radio 0.363.0, test row 2159)**: as designed above. `VteBanks` reads VTE by name (each member written out for
+check-targets), `CreditUnion.Vte.cs` moves the silver, and the Ledger shows a row per friendly faction's bank. A transfer goes on its way at
+once, with no letter, since VTE's bank has no post. Written by an earlier session and finished by another on the owner's word of 9 Dec 2026.
 
 ### The Ledger's icon
 

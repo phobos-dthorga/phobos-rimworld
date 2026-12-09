@@ -43,7 +43,7 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
     const float TransferButton = 96f, LoanButton = 86f;
 
     static readonly Color PaidIn = KitColours.Good, TakenOut = KitColours.Caution, Dividend = new(0.45f, 0.70f, 0.95f), Honoured = KitColours.Bad,
-        Transfer = new(0.70f, 0.55f, 0.95f), Unknown = new(1f, 1f, 1f, 0.12f);
+        Transfer = new(0.70f, 0.55f, 0.95f), Unknown = new(1f, 1f, 1f, 0.12f), VteColour = new(0.85f, 0.75f, 0.45f);
 
     Vector2 scroll;
     int builtFor = -1;
@@ -70,7 +70,7 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
         y += KitViews.Height + Gap;
         var rest = new Rect(inRect.x, y, inRect.width, inRect.yMax - y);
         IReadOnlyList<CreditUnionAccount> accounts = CreditUnion.Accounts;
-        if (accounts.Count == 0)
+        if (accounts.Count == 0 && !VteBanks.Ready)
         {
             using (new TextBlock(KitColours.Quiet)) Widgets.Label(rest, "PhobosLedger_None".Translate());
             return;
@@ -105,15 +105,55 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
 
     void DrawAccounts(Rect area, IReadOnlyList<CreditUnionAccount> accounts)
     {
-        var view = new Rect(0f, 0f, area.width - 16f, accounts.Count * RowHeight);
+        // Slice E: Vanilla Trading Expanded's banks, when it is active, below ours; read when the books change, and once a second while open.
+        if (vteFor != builtFor || Find.TickManager.TicksGame - vteAt > 60)
+        {
+            vte = VteBanks.All();
+            (vteFor, vteAt) = (builtFor, Find.TickManager.TicksGame);
+        }
+        var view = new Rect(0f, 0f, area.width - 16f, (accounts.Count + vte.Count) * RowHeight);
         Widgets.BeginScrollView(area, ref scroll, view);
-        for (int i = 0; i < accounts.Count; i++)
+        for (int i = 0; i < accounts.Count + vte.Count; i++)
         {
             float top = i * RowHeight;
             if (!KitRows.InView(top, RowHeight, scroll, area.height)) continue;
-            DrawAccount(new Rect(0f, top, view.width, RowHeight - 2f), i, accounts[i]);
+            var row = new Rect(0f, top, view.width, RowHeight - 2f);
+            if (i < accounts.Count) DrawAccount(row, i, accounts[i]);
+            else DrawVteBank(row, i, vte[i - accounts.Count]);
         }
         Widgets.EndScrollView();
+    }
+
+    List<(Faction Faction, string Name, int Balance)> vte = new();
+    int vteFor = -2, vteAt = -9999;
+
+    /// <summary>A VTE faction bank's row: its name, its balance as VTE holds it now, and Send to one of our accounts.</summary>
+    static void DrawVteBank(Rect row, int index, (Faction Faction, string Name, int Balance) bank)
+    {
+        KitRows.Row(row, index);
+        KitRows.Edge(row, VteColour);
+        var inner = row.ContractedBy(6f);
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
+        {
+            Widgets.Label(new Rect(inner.x + 4f, inner.y, NameWidth + BalanceWidth, 24f), bank.Name);
+            KitRows.Pill(inner.x + 4f, inner.y + 24f, "PhobosLedger_Vte".Translate().Resolve(), VteColour);
+            Widgets.Label(new Rect(inner.x + NameWidth, inner.y, BalanceWidth, 24f), bank.Balance.ToString());
+        }
+        var send = new Rect(inner.xMax - TransferButton, inner.y + (inner.height - 28f) / 2f, TransferButton, 28f);
+        IReadOnlyList<CreditUnionAccount> ours = CreditUnion.Accounts;
+        string? refused = ours.Count == 0 ? "PhobosRadioBank_NoAccountYet".Translate().Resolve() : bank.Balance <= 0 ? "PhobosRadioVte_Short".Translate(0.Named("BALANCE")).Resolve() : null;
+        TooltipHandler.TipRegion(send, refused ?? "PhobosLedger_VteSendTip".Translate(bank.Name.Named("BANK"), (VteBanks.Fee(bank.Faction) * 100f).ToString("0").Named("FEE")).Resolve());
+        using (new TextBlock(refused == null ? Color.white : KitColours.Quiet))
+            if (!Widgets.ButtonText(send, "PhobosLedger_Transfer".Translate().Resolve())) return;
+        if (refused != null)
+        {
+            Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        Find.WindowStack.Add(new FloatMenu(ours.Select(to => new FloatMenuOption(to.townName, () =>
+            Find.WindowStack.Add(new Dialog_Slider(amount => "PhobosLedger_VteFromAmount".Translate(amount.Named("AMOUNT"), to.townName.Named("TO"),
+                    CreditUnion.VteTheirFee(bank.Faction, amount).Named("THEIRS"), CreditUnion.VteOurFee(to, bank.Faction, amount).Named("FEE")).Resolve(), 1, bank.Balance,
+                amount => Messages.Message(CreditUnion.FromVte(bank.Faction, to, amount), MessageTypeDefOf.NeutralEvent, historical: false))))).ToList()));
     }
 
     void DrawAccount(Rect row, int index, CreditUnionAccount account)
@@ -196,7 +236,24 @@ public sealed class MainTabWindow_PhobosLedger : KitMainTab
             Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        Find.WindowStack.Add(new FloatMenu(others.Select(to => new FloatMenuOption(to.townName, () => AskAmount(from, to))).ToList()));
+        var options = others.Select(to => new FloatMenuOption(to.townName, () => AskAmount(from, to))).ToList();
+        // Slice E: Vanilla Trading Expanded's banks, when it is active.
+        foreach ((Faction faction, string name, int _) in VteBanks.All())
+            options.Add(new FloatMenuOption(name, () => AskVteAmount(from, faction, name)));
+        Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    static void AskVteAmount(CreditUnionAccount from, Faction faction, string bank)
+    {
+        int most = LedgerRule.Free(from.balance, from.share);
+        if (most <= 0)
+        {
+            Messages.Message("PhobosRadioBank_TransferShort".Translate(0.Named("AMOUNT"), 0.Named("FEE"), most.Named("FREE")).Resolve(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        Find.WindowStack.Add(new Dialog_Slider(amount => "PhobosLedger_VteToAmount".Translate(amount.Named("AMOUNT"), bank.Named("BANK"),
+                CreditUnion.VteOurFee(from, faction, amount).Named("FEE"), CreditUnion.VteTheirFee(faction, amount).Named("THEIRS")).Resolve(), 1, most,
+            amount => Messages.Message(CreditUnion.ToVte(from, faction, amount), MessageTypeDefOf.NeutralEvent, historical: false)));
     }
 
     /// <summary>MD18 slice D: borrow from this account's town, a term from a menu, then the game's own slider, the total due shown as it moves.</summary>

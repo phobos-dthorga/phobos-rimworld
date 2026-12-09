@@ -508,6 +508,11 @@
       "late": [{"key": "radio.town-goods-rescue", "variant": "rescue late"}],
       "site ended": [{"key": "road.ambush-end", "variant": "Saved"}]
     }},
+    "2159": {"parts": {
+      "sent": [{"key": "radio.credit-union", "variant": "vte sent"}],
+      "taken": [{"key": "radio.credit-union", "variant": "vte taken"}],
+      "arrived": [{"key": "radio.credit-union", "variant": "vte arrived"}]
+    }},
     "2158": {"parts": {
       "came": [{"key": "radio.credit-union", "variant": "collectors came"}],
       "paid": [{"key": "radio.credit-union", "variant": "collectors paid"}],

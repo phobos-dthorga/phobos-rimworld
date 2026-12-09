@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.363.0] - 2026-12-09 - Draft
+
+### Added
+
+- **Vanilla Trading Expanded's banks on the Ledger** (your card of 9 Dec 2026: "show it, and transfer between"). With that mod active,
+  each friendly faction's bank has its own row with its balance, below your credit unions. Send silver from a credit union to a faction's
+  bank from the account's Transfer menu, or from the bank to one of your accounts with its row's Transfer button. Each side keeps its own
+  fee: ours by how far the faction's nearest town is, theirs by your goodwill with them. The silver leaves at once and arrives at a
+  caravan's pace; if its end is gone by then, it goes back. Without that mod, nothing changes.
+
 ## [0.362.1] - 2026-12-09 - Draft
 
 ### Fixed

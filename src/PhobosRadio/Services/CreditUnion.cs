@@ -612,6 +612,11 @@ public static partial class CreditUnion
     /// </summary>
     internal static void TransferCame(CreditUnionTransfer transfer)
     {
+        if (transfer.vteFaction != null)
+        {
+            VteCame(transfer);
+            return;
+        }
         if (transfer.joinTown != null || transfer.courier)
         {
             CourierOrJoinCame(transfer);
@@ -1023,6 +1028,9 @@ public sealed class CreditUnionTransfer : IExposable
     /// <summary>Silver carried by a visiting trader of the town's (no letter); robbed on the road by whom ("" for nameless raiders), or null.</summary>
     public bool courier;
     public string? robbedBy;
+    /// <summary>Radio 0.363.0 (slice E): the faction whose Vanilla Trading Expanded bank is one end, and whether the silver is going to it.</summary>
+    public Faction? vteFaction;
+    public bool toVte;
     /// <summary>A courier's home, for silver it brings back when there is nowhere to leave it.</summary>
     public MapParent? home;
     public string fromName = "", toName = "";
@@ -1049,6 +1057,18 @@ public sealed class CreditUnionTransfer : IExposable
         (this.amount, this.fee) = (amount, fee);
         sent = Find.TickManager.TicksGame;
         instructed = false;
+    }
+
+    /// <summary>Between one of our accounts and a faction's VTE bank, either way; on its way at once (no letter: VTE's bank has no post).</summary>
+    public CreditUnionTransfer(int id, CreditUnionAccount ours, Faction faction, int amount, int fee, bool toVte, int journey)
+    {
+        this.id = id;
+        string bank = "PhobosRadioVte_BankName".Translate(faction.Name.Named("FACTION")).Resolve();
+        (vteFaction, this.toVte, this.amount, this.fee, this.journey) = (faction, toVte, amount, fee, journey);
+        if (toVte) (fromId, fromName, fromTile, toName, toTile) = (ours.id, ours.townName, ours.tile, bank, ours.tile);
+        else (toId, toName, toTile, fromName, fromTile) = (ours.id, ours.townName, ours.tile, bank, ours.tile);
+        sent = Find.TickManager.TicksGame;
+        arrive = sent + journey;
     }
 
     /// <summary>Silver handed to a visiting trader at a home, for the town's credit union: a deposit, or, with no account there, to join.</summary>
@@ -1082,6 +1102,8 @@ public sealed class CreditUnionTransfer : IExposable
         Scribe_Values.Look(ref orderId, "PhobosOrderId");
         Scribe_References.Look(ref joinTown, "PhobosJoinTown");
         Scribe_Values.Look(ref courier, "PhobosCourier");
+        Scribe_References.Look(ref vteFaction, "PhobosVteFaction");
+        Scribe_Values.Look(ref toVte, "PhobosToVte");
         Scribe_Values.Look(ref robbedBy, "PhobosRobbedBy");
         Scribe_References.Look(ref home, "PhobosHome");
         Scribe_Values.Look(ref fromName, "PhobosFromName", "");
