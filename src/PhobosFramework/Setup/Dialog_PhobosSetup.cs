@@ -67,6 +67,15 @@ public class Dialog_PhobosSetup : KitDialog
         closeOnClickedOutside = false;
     }
 
+    /// <summary>The steps' keys as they stand, for the picture run (<see cref="SetupPictures"/>).</summary>
+    internal List<string> StepKeys() => Steps().Select(s => s.Key).ToList();
+
+    /// <summary>Shows the step at <paramref name="index"/>, as a click on the step list does: the picture run's way through.</summary>
+    internal void ShowStep(int index) => GoTo(Steps(), index);
+
+    /// <summary>The session behind the window, so the picture run can put the settings back.</summary>
+    internal SetupSession Session => session;
+
     /// <summary>The steps as they stand: the topics come and go as answers open and close pathways.</summary>
     List<(string Key, string Label)> Steps()
     {

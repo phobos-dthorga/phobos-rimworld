@@ -3,7 +3,7 @@
 **Status (10 Dec 2026):** round two built in D'thorga Framework 0.571.0: questions by topic, chosen by the mods it finds and by earlier
 answers, after one play style and a list of what we found ([round two](#round-two-questions-from-what-it-finds-10-dec-2026)); test rows
 732 to 734 and 2183 to 2185. Tie-in lines only where they matter (the owner's word, 10 Dec 2026): 44 lines,
-built in 0.574.0. Every registered setting is asked or kept to the settings window with a reason, held by a check (Framework 0.575.0 and 0.576.0, Radio 0.376.0): 100 settings, 96 asked. Still to come: pictures of each step. Round one, a page per mod, was built in 0.362.0 (28 Nov
+built in 0.574.0. Every registered setting is asked or kept to the settings window with a reason, held by a check (Framework 0.575.0 and 0.576.0, Radio 0.376.0): 100 settings, 96 asked. Pictures of each step are ready to take on the owner's word (0.579.0). Round one, a page per mod, was built in 0.362.0 (28 Nov
 2026), on the owner's six answers ([answers](#the-owners-answers-28-nov-2026)); [as built](#as-built-framework-03620) says what it did.
 
 How Framework services works now: [systems/framework-services.md](systems/framework-services.md); this record keeps the wizard's history.
@@ -265,7 +265,10 @@ settings are among the questions still to add (below).
    - *Before you start*: marking what changed.
    **Kept to the settings window [A]**: strong signals spoiling television, the most a counsellor sends, how busy the mail is (a
    performance knob), and following towns that change hands (only with a conquest mod). RimPacts following ours waits for that tie-in.
-4. **Pictures of each step** for the owner to look at without playing (KitPictures, a `setup` set), on the owner's word.
+4. **Pictures of each step: ready to take** (Framework 0.579.0). The `setup` set in `config/pictures.json`; `python scripts/pictures.py take --set setup --apply`
+   starts RimWorld on a copy of the owner's mod list and settings, so it waits for the owner's word, never while they play. `SetupPictures` opens the
+   whole wizard, saves each step as `NN-KEY.png` into `docs/development/images/setup-wizard`, then closes it with `SetupSession.Discard`: no
+   setting changes and nothing counts as seen. A step taller than the window shows its top part only [A].
 
 ### What a next game would need, round two
 

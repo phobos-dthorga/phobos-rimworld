@@ -385,4 +385,11 @@ public sealed class SetupSession
         SetupWizard.MarkSeen(Shown());
         SetupWizard.Note("skipped", () => Asked.Count() + " question(s)");
     }
+
+    /// <summary>Puts every setting back as it was when the wizard opened, and nothing else: nothing is written, remembered or marked
+    /// seen, so the wizard opens as before next time. The picture run's way out (<see cref="SetupPictures"/>).</summary>
+    public void Discard()
+    {
+        foreach (KeyValuePair<string, string> was in before) SetupSettings.Get(was.Key)?.Set(was.Value);
+    }
 }

@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.579.0] - 2026-12-10 - Draft
+
+### Added
+
+- **For modders: the setup wizard can take pictures of itself.** Started with the setup pictures argument, the game opens the whole
+  wizard at the main menu, saves a picture of each step and closes, putting back every setting the play style moved and marking
+  nothing as seen. A step taller than the window shows its top part.
+
 ## [0.578.2] - 2026-12-10 - Draft
 
 ### Fixed

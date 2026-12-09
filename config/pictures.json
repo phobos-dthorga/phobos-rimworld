@@ -4,11 +4,26 @@
     {
       "name": "ui-kit",
       "folder": "docs/modding/images/kit",
-      "sources": ["src/PhobosFramework/Kit", "mods/PhobosFramework/Common/Languages/English/Keyed/PhobosKit.xml"],
+      "sources": [
+        "src/PhobosFramework/Kit",
+        "mods/PhobosFramework/Common/Languages/English/Keyed/PhobosKit.xml"
+      ],
       "what": "The D'thorga UI kit's gallery, one picture per piece, for the modders' guide (docs/framework-modding.md, The UI kit).",
       "take": "python scripts/pictures.py take --set ui-kit --apply, on the owner's word (it starts RimWorld and uses the graphics card); or as a step of a night plan for scripts/art-run.py",
       "game": "rimworld",
       "argument": "-dthorga-kit-pictures={folder}"
+    },
+    {
+      "name": "setup",
+      "folder": "docs/development/images/setup-wizard",
+      "sources": [
+        "src/PhobosFramework/Setup",
+        "mods/PhobosFramework/Common/Languages/English/Keyed/PhobosSetup.xml"
+      ],
+      "what": "The setup wizard, one picture per step as the owner's mods show it, for the owner to look at without playing (docs/development/first-load-setup-wizard.md). Closes the wizard without Finish or Skip, so no setting changes.",
+      "take": "python scripts/pictures.py take --set setup --apply, on the owner's word (it starts RimWorld and uses the graphics card); or as a step of a night plan for scripts/art-run.py",
+      "game": "rimworld",
+      "argument": "-dthorga-setup-pictures={folder}"
     }
   ]
 }
