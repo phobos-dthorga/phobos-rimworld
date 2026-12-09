@@ -83,7 +83,10 @@ class Grammar(unittest.TestCase):
             # A name it does not know may need the other one, or neither.
             self.assertIsNone(A_BEFORE.search(text), f'{pack}: {text}')
 
-    def check_resolves(self, who, root, rules, facts, state):
+    def check_resolves(self, who, root, rules, facts, state, memory=None):
+        if memory is not None:
+            self.walk_remembered(who, root, rules, facts, state, memory)
+            return
         open_, seen = [root], set()
         while open_:
             symbol = open_.pop()
@@ -94,6 +97,31 @@ class Grammar(unittest.TestCase):
             self.assertTrue(lines, f'{who}: nothing for [{symbol}] when {state}')
             for text in lines:
                 open_ += SYMBOL.findall(text)
+
+    def walk_remembered(self, who, root, rules, facts, state, memory):
+        """check_resolves for one set of rules over many states, with the same verdicts. Which lines of a word fit depends only on
+        the questions that word's own lines ask, so the words each of its fitting lines leads to are worked out once for each answer
+        to those questions, and kept in memory (one dict per set of rules). Walking all 280,920 states of the letters took 40 s."""
+        if not memory:
+            by_word = {}
+            for word, asks, text in rules:
+                by_word.setdefault(word, []).append((asks, SYMBOL.findall(text)))
+            memory[None] = {word: (lines, sorted({name for asks, _ in lines for name, _, _ in asks})) for word, lines in by_word.items()}
+        index = memory[None]
+        open_, seen = [root], set()
+        while open_:
+            symbol = open_.pop()
+            if symbol in seen or symbol in facts:
+                continue
+            seen.add(symbol)
+            lines, asked = index.get(symbol, ([], []))
+            key = (symbol, tuple(state.get(name, '') for name in asked))
+            leads = memory.get(key)
+            if leads is None:
+                fitting = [symbols for asks, symbols in lines if fits(asks, state)]
+                leads = memory[key] = [s for symbols in fitting for s in symbols] if fitting else False
+            self.assertTrue(leads is not False, f'{who}: nothing for [{symbol}] when {state}')
+            open_ += leads
 
 
 class JointLetters(Grammar):
@@ -126,9 +154,10 @@ class JointLetters(Grammar):
         ways = [dict.fromkeys(others, 'false'), dict.fromkeys(others, 'true')] + [dict(dict.fromkeys(others, 'false'), **{one: 'true'}) for one in others]
         for manner, words in self.manners.items():
             rules = self.packs[COMMON] + self.packs[words] + [('ask', [], ''), ('thanks', [], '')]
+            memory = {}     # one manner's rules, so one memory of what each word leads to
             for trust, *values in itertools.product(TRUSTS, *[('true', 'false')] * len(FRAME)):
                 for way, journey in itertools.product(ways, self.journeys(manner)):
-                    self.check_resolves(manner, 'r_letter', rules, self.facts - set(OWN_SYMBOL), dict(way, trust=trust, **journey, **dict(zip(FRAME, values))))
+                    self.check_resolves(manner, 'r_letter', rules, self.facts - set(OWN_SYMBOL), dict(way, trust=trust, **journey, **dict(zip(FRAME, values))), memory)
 
     def test_what_a_town_writes_of_its_own_accord_can_be_put_together(self):
         for root in ('r_first', 'r_quiet', 'r_shut'):

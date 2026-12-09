@@ -276,6 +276,12 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   a new project is never left out. `--only` and `--skip` narrow it while iterating; **never hand-type a loop of builds and
   tests** (one missed four of seven test projects). Read a failed step's full output, whose path the report gives, only when
   its summary is not enough.
+- **The gate is kept fast** (the owner's ask of 10 Dec 2026: "Whatever is taking the longest after every commit"; kit 1.226.0). Its
+  Python tests run through the kit's `python-tests`, a test file to a process and several at once, so **a test file must pass on
+  its own** (`python -m unittest discover -s tests -p test_x.py`); the run lasts as long as the slowest file, so `python -m
+  phobos_modkit python-tests --root ../../.. --json` (from `external/phobos-modkit/python`) names the slowest five to speed up
+  first. The reference site step names its `inputs` and is not run again while they are unchanged since its last pass: **a new
+  file it reads goes into that list in `config/gate.json`**, or a change to it goes unseen; `check-all.py --fresh` runs everything.
 - **The commit guard enforces it** (owner's go-ahead, 18 Nov 2026): `.githooks/pre-commit` refuses a commit whose staged files
   no full, un-narrowed passing gate run saw exactly as staged. **After cloning, run `git config core.hooksPath .githooks`**;
   never pass `--no-verify`. It cannot pass a commit that stages only part of a file: when another session has uncommitted
