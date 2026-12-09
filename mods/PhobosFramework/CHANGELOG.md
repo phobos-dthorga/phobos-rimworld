@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.580.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The sea beside any place, now and ahead** (working boats, WB1): wind and waves for the open sea or a lake beside a map, worked out
+  from the world itself for any hour and never saved, for the harbour board in D'thorga Vehicles 0.152.0 and the boats to come.
+- **For modders: building upgrades that fill the same place.** An upgrade can name others in its inPlaceOf list; while one of them is
+  fitted it waits, saying which to take off first, and the Upgrades window lists them.
+
+### Save compatibility
+
+- Safe. Nothing new is saved.
+
 ## [0.579.0] - 2026-12-10 - Draft
 
 ### Added

@@ -74,7 +74,9 @@ flat roads at cruise.
 ### WT7. Boats
 
 A boat crosses a sea or river tile at its real cruising speed, slowed by a river's current upstream and helped downstream [A], and by
-the sea's state where the weather station's wind gives one: **rough seas slow boats, by the wind** [O, card `wt-sea-state`]. Vehicle
+the sea's state where the weather station's wind gives one: **rough seas slow boats, by the wind** [O, card `wt-sea-state`]. **The wind and waves of the
+open sea already exist** (10 Dec 2026): `TileSea` gives them for any tile and hour, and `SeakeepingRule.Speed` the share of speed a boat keeps in them
+(working-boats.md, WB1 and WB2), so WT7 reads those rather than a model of its own. Vehicle
 Framework's own river and ocean costs stay for route choice.
 
 ### WT8. Every vehicle, ours and others'

@@ -26,6 +26,8 @@
   <PhobosUpgrade_RefuseNeedsFirst>It builds on the {FIRST}, which must be fitted first.</PhobosUpgrade_RefuseNeedsFirst>
   <PhobosUpgrade_RefuseResearch>Needs the research {RESEARCH} first.</PhobosUpgrade_RefuseResearch>
   <PhobosUpgrade_RefuseNeeded>The {OTHER} builds on it: take that off first.</PhobosUpgrade_RefuseNeeded>
+  <PhobosUpgrade_RefuseInPlaceOf>The {OTHER} fills its place: take that off first, and the {UPGRADE} goes there instead.</PhobosUpgrade_RefuseInPlaceOf>
+  <PhobosUpgrade_InPlaceOf>In place of: {OTHER}.</PhobosUpgrade_InPlaceOf>
 
   <PhobosUpgrade_Ordered>The {UPGRADE} is to be fitted to the {BUILDING}. Builders will bring {COST}.</PhobosUpgrade_Ordered>
   <PhobosUpgrade_RemovalOrdered>The {UPGRADE} is to be taken off the {BUILDING}.</PhobosUpgrade_RemovalOrdered>

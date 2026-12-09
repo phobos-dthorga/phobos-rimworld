@@ -51,6 +51,14 @@ public class PhobosBuildingUpgradeDef : Def
     /// radio jammer's taller mast carries the radar horns its short pole held.
     /// </summary>
     public List<PhobosBuildingUpgradeDef> hidesOverlayOf = new();
+    /// <summary>
+    /// Upgrades that fill the same place on the building (Framework 0.580.0, the harbour board's signal mast or its screen): while one of them is fitted, this one
+    /// waits until it comes off. Named on either side is enough; <see cref="Rival"/> reads both.
+    /// </summary>
+    public List<PhobosBuildingUpgradeDef> inPlaceOf = new();
+
+    /// <summary>Whether this one and that one fill the same place, named on either side.</summary>
+    public bool Rival(PhobosBuildingUpgradeDef other) => other != this && (inPlaceOf.Contains(other) || other.inPlaceOf.Contains(this));
     // Those that hide this one's overlay, worked out on first draw (a list of none for nearly all).
     List<PhobosBuildingUpgradeDef>? hiddenBy;
 

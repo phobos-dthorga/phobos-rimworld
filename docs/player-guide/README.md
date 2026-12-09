@@ -140,6 +140,7 @@ the same way; each mod's README lists its own.
 | [Convoys and remote driving](convoys-and-remote.md) | D'thorga Framework, with VF; Radio Framework to drive by radio | Driving from a station, convoys, loops, aircraft rounds, supply runs, mechlinks |
 | [Journeys](journeys.md) | D'thorga Framework, with VF | The world map: reach, trouble, depots, contracts, work on the road, town help, ambushes |
 | [The fleet and the service yard](fleet-and-yard.md) | D'thorga Framework, with VF | The fleet board, parks, trips to the dyno bay and the service yard |
+| [The harbour](harbour.md) | D'thorga Vehicles, with VF | The harbour board that reads the sea, and mooring posts that show their berth |
 | [Aircraft and sling loads](aircraft-and-sling-loads.md) | D'thorga Framework, with VF | Take-off checks, engines, fuel and height, the sling, air defence |
 | [Drops and rescue from the air](air-drops-and-rescue.md) | D'thorga Framework, with VF | Parachute drops, allies' supply drops, water drops, the air ambulance |
 | [Help from other factions](help-from-other-factions.md) | D'thorga Framework | Supply drops, and parts, fuel or a mechanic for a gravship, vehicle or convoy that cannot go on |

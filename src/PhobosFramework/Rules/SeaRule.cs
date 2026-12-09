@@ -182,4 +182,47 @@ public static class SeaRule
 
     /// <summary>The wind's force on the Beaufort scale, 0 to 12, from its speed in metres a second: the scale's own formula, speed = 0.836 x force to the power 1.5.</summary>
     public static int Beaufort(double speed) => (int)Math.Clamp(Math.Round(Math.Pow(Math.Max(0, speed) / 0.836, 2.0 / 3)), 0, 12);
+
+    /// <summary>The Beaufort force from which a gale is said (force 8), and from which small craft are warned (force 6), as the National Weather Service names them.</summary>
+    public const int GaleForce = 8, SmallCraftForce = 6;
+
+    /// <summary>The wind and the sea at one place and hour (Framework 0.580.0, for the harbour board): the wind of that hour, and the waves its last 12 hours raised.</summary>
+    public static SeaHour At(SeaWindPattern pattern, SeaPlace place, double hour)
+    {
+        SeaWind now = pattern.At(place.Latitude, place.Longitude, hour, place.Winter);
+        double six = pattern.At(place.Latitude, place.Longitude, hour - FirstLookBack, place.Winter).Speed;
+        double twelve = pattern.At(place.Latitude, place.Longitude, hour - SecondLookBack, place.Winter).Speed;
+        return new SeaHour(hour, now, WaveHeight(now.Speed, six, twelve, Sheltered(now.From, place.LandBearings), place.Lake));
+    }
+
+    /// <summary>
+    /// The roughest hour from <paramref name="fromHour"/> to <paramref name="hours"/> ahead, looked at every <paramref name="step"/> hours with the last hour
+    /// always included: the harbour board's "worst ahead". The season is held as it is at the start, an authored simplification over two days.
+    /// </summary>
+    public static SeaHour Worst(SeaWindPattern pattern, SeaPlace place, double fromHour, int hours, int step)
+    {
+        SeaHour worst = At(pattern, place, fromHour);
+        if (hours <= 0) return worst;
+        step = Math.Max(1, step);
+        for (int ahead = step; ; ahead += step)
+        {
+            int at = Math.Min(ahead, hours);
+            SeaHour then = At(pattern, place, fromHour + at);
+            if (then.Waves > worst.Waves) worst = then;
+            if (at == hours) return worst;
+        }
+    }
+}
+
+/// <summary>
+/// A place at sea, as the waves need it (Framework 0.580.0): its latitude and longitude in degrees, its season from -1 in high summer to 1 in the deep of winter, the
+/// bearings to land around it in degrees, and whether it is a lake. Game-free; the game's side fills it from the world map.
+/// </summary>
+public sealed record SeaPlace(double Latitude, double Longitude, double Winter, IReadOnlyList<double> LandBearings, bool Lake);
+
+/// <summary>The sea at one hour (Framework 0.580.0): the hour since the world began, the wind then, and the waves in metres.</summary>
+public readonly record struct SeaHour(double Hour, SeaWind Wind, double Waves)
+{
+    public SeaState State => SeaRule.State(Waves);
+    public int Force => SeaRule.Beaufort(Wind.Speed);
 }

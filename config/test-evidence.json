@@ -2021,6 +2021,16 @@
     "2187": ["radio.crewless-link-heard"],
     "2191": ["vehicles.reserve-carried"],
     "2192": ["airdrop.stock-refused-why"],
+    "2196": {"parts": {
+      "chalkboard": [{"key": "vehicles.harbour-board.read", "variant": "12"}],
+      "signal mast": [{"key": "vehicles.harbour-board.read", "variant": "24"}],
+      "lit screen": [{"key": "vehicles.harbour-board.read", "variant": "48"}]
+    }},
+    "2197": ["vehicles.harbour-board.gale"],
+    "2198": {"parts": {
+      "timber pile": [{"key": "vehicles.mooring-post.berth", "variant": "5"}],
+      "cast-iron bollard": [{"key": "vehicles.mooring-post.berth", "variant": "11"}]
+    }},
     "2188": {"parts": {
       "ordered": [{"key": "flight.scout", "variant": "ordered"}],
       "searching": [{"key": "flight.scout", "variant": "searching"}],

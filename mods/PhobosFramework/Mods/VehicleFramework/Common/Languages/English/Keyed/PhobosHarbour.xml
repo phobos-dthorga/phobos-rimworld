@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The harbour board and the mooring post (Framework 0.580.0): docs/development/working-boats.md, WB16, WB32, WB46 and WB47. -->
+  <PhobosHarbour_NoWater>No sea or lake lies beside this place: there is nothing for the board to read.</PhobosHarbour_NoWater>
+  <PhobosHarbour_SeaNow>The sea now: {STATE}, waves {WAVES} m; wind force {FORCE} from the {FROM}.</PhobosHarbour_SeaNow>
+  <PhobosHarbour_Ahead>Worst in the next {HOURS} hours: {STATE}, waves {WAVES} m, wind force {FORCE}, in about {IN} hours.</PhobosHarbour_Ahead>
+  <PhobosHarbour_ScreenDark>The screen is dark without power: it reads no further ahead than a chalk board.</PhobosHarbour_ScreenDark>
+  <PhobosHarbour_Boat>{BOAT}: made for waves to {LIMIT} m; the worst ahead would be {FIT}.</PhobosHarbour_Boat>
+
+  <PhobosHarbour_Fit_Easy>easy going</PhobosHarbour_Fit_Easy>
+  <PhobosHarbour_Fit_Lively>lively</PhobosHarbour_Fit_Lively>
+  <PhobosHarbour_Fit_Hard>hard going</PhobosHarbour_Fit_Hard>
+  <PhobosHarbour_Fit_Over>more than she was made for</PhobosHarbour_Fit_Over>
+  <PhobosHarbour_Fit_FarOver>far more than she was made for</PhobosHarbour_Fit_FarOver>
+
+  <PhobosHarbour_State_Glassy>calm as glass</PhobosHarbour_State_Glassy>
+  <PhobosHarbour_State_Rippled>rippled</PhobosHarbour_State_Rippled>
+  <PhobosHarbour_State_Smooth>smooth</PhobosHarbour_State_Smooth>
+  <PhobosHarbour_State_Slight>slight</PhobosHarbour_State_Slight>
+  <PhobosHarbour_State_Moderate>moderate</PhobosHarbour_State_Moderate>
+  <PhobosHarbour_State_Rough>rough</PhobosHarbour_State_Rough>
+  <PhobosHarbour_State_VeryRough>very rough</PhobosHarbour_State_VeryRough>
+  <PhobosHarbour_State_High>high</PhobosHarbour_State_High>
+  <PhobosHarbour_State_VeryHigh>very high</PhobosHarbour_State_VeryHigh>
+  <PhobosHarbour_State_Phenomenal>phenomenal</PhobosHarbour_State_Phenomenal>
+
+  <PhobosHarbour_From_0>north</PhobosHarbour_From_0>
+  <PhobosHarbour_From_1>north-east</PhobosHarbour_From_1>
+  <PhobosHarbour_From_2>east</PhobosHarbour_From_2>
+  <PhobosHarbour_From_3>south-east</PhobosHarbour_From_3>
+  <PhobosHarbour_From_4>south</PhobosHarbour_From_4>
+  <PhobosHarbour_From_5>south-west</PhobosHarbour_From_5>
+  <PhobosHarbour_From_6>west</PhobosHarbour_From_6>
+  <PhobosHarbour_From_7>north-west</PhobosHarbour_From_7>
+
+  <PhobosHarbour_GaleAlert>Gale coming</PhobosHarbour_GaleAlert>
+  <PhobosHarbour_GaleIntro>The harbour board warns of a gale on the water. Boats out may want to come in, and boats in to stay there.</PhobosHarbour_GaleIntro>
+
+  <PhobosHarbour_Berth>Berth: a hull up to {CELLS} cells long and {BEAM} wide, drawn on the water it faces.</PhobosHarbour_Berth>
+  <PhobosHarbour_BerthBlocked>{COUNT} of the berth's cells are not open water: land, a bridge or something built.</PhobosHarbour_BerthBlocked>
+</LanguageData>

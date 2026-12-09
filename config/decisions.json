@@ -330,6 +330,31 @@
       "why": "Keeps returns below the vanilla economy's, tuned with the replay tool",
       "from": "docs/development/living-economy-next.md",
       "asked": "2026-12-10"
+    },
+    {
+      "id": "wb-steel-bollard",
+      "question": "The steel bollards' picture shows a service box for shore power, water and fuel, which only mooring can give. When should they be offered?",
+      "options": [
+        {
+          "id": "with-mooring",
+          "label": "With mooring, after the Trawler trip",
+          "detail": "Picture and services arrive together; until then the post has timber and cast iron"
+        },
+        {
+          "id": "now-berth-only",
+          "label": "Now, for the 25-cell berth only",
+          "detail": "Needs the service box painted out of its picture first (a paid edit)"
+        },
+        {
+          "id": "now-power",
+          "label": "Now, with shore power only",
+          "detail": "The post carries the colony's power to a boat beside it; water and fuel later"
+        }
+      ],
+      "lean": "with-mooring",
+      "why": "An upgrade's picture never shows gear it does not have, and mooring is the next step anyway",
+      "from": "docs/development/working-boats.md",
+      "asked": "2026-12-10"
     }
   ]
 }

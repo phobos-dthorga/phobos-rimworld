@@ -1,8 +1,10 @@
 # Working boats: the sea as a place to go and a trade (3 Dec 2026)
 
-**Status (4 Dec 2026):** slice 1, the harbour, has the owner's go. **Built, as tested sums with nothing in the game yet:** the wind and waves at any place and hour
-(`SeaRule`, WB1), what a boat can take and how the sea slows her (`SeakeepingRule`, WB2), and where her goods are put down (`QuaysideRule`, WB45). Its pictures are
-picked and in the mod, with no building using them yet. The rest of slice 1 follows a Trawler trip in the owner's game. Everything else is design only. Nothing here is tested in game.
+**Status (10 Dec 2026):** slice 1, the harbour, is part built. **In the game (Framework 0.580.0, Vehicles 0.152.0):** the sea at any place and hour, read
+from the world map (`TileSea`, WB1 whole); the **harbour board** with its signal mast and powered display (WB32, WB47), reading the sea, each boat's limit and a
+gale warning; the **mooring post** with its cast-iron bollard (WB46), drawing the berth it holds (WB16's drawing). **Built as sums only:** how the sea slows a
+boat (`SeakeepingRule`, WB2) and where her goods are put down (`QuaysideRule`, WB45). **Still to come in slice 1, after a Trawler trip in the owner's game:**
+mooring itself, the steel bollards with their services, boats left safely ashore (WB17) and cargo work (WB19). Everything past slice 1 is design only.
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, to which the owner said yes: "Working boats, on the surface rather than submarines. Think ferries,
 a small cargo coaster, a salvage tug, harbours, lighthouses and marine radio. Weather and waves would matter, and you'd never quite know what you'd find out
@@ -355,14 +357,15 @@ as building upgrades?", and of the board, "Upgrades again here too? XD". So both
 
 | # | Step | Picture | What it gives |
 | --- | --- | --- | --- |
-| WB46 | **The mooring post**, as built | A weathered timber pile, with a rope fender | Holds a hull of up to 5 cells long (the Dinghy, the Trawler). Cheap, and needs no research |
-| WB46 | **Cast-iron bollard** | A squat iron bollard on a timber base, with old tyres as fenders | Hulls of up to 11 cells. Loading beside it is quicker: there is something to swing a sling from |
-| WB46 | **Steel bollards and services** | Two steel bollards and a service box, with a rubber fender | Any hull, the 25-cell workboat included; **shore power, water and fuel** from our leads and pipes |
-| WB47 | **The harbour board**, as built | A chalkboard in a roofed case, with a barometer and a tide clock | The sea now, each boat's limit, who is out and when they are due; the next 12 hours, roughly |
-| WB47 | **Signal mast** | A white mast with a crossarm over the board. A black cone or ball is hoisted on it when the sea gets up (drawn by code, only while it is true) | The next 24 hours. **Seen by everyone on the map, and by a boat at sea within two tiles**: they know before they leave or come in |
-| WB47 | **Powered display** | A weatherproof cabinet with a lit screen and a wind gauge. Needs power | The next two days, and a letter when a boat is late. Without power it reads as the board it was |
+| WB46 | **The mooring post**, as built | A weathered timber pile, with a rope fender | Holds a hull of up to 5 cells long and 2 wide (the Dinghy, the Trawler). Cheap, and needs no research. **Built 10 Dec 2026**: draws its berth while placed and selected |
+| WB46 | **Cast-iron bollard** | A squat iron bollard on a timber base, with old tyres as fenders | Hulls of up to 11 cells long and 4 wide. **Built 10 Dec 2026** (Smithing). Quicker loading waits for mooring: there is no loading at a post yet [A] |
+| WB46 | **Steel bollards and services** | Two steel bollards and a service box, with a rubber fender | Any hull, the 25-cell workboat included; **shore power, water and fuel** from our leads and pipes. **Waits for mooring** [A, 10 Dec 2026]: its picture shows the service box, so it is not offered until the services are real |
+| WB47 | **The harbour board**, as built | A chalkboard in a roofed case, with a barometer and a tide clock | The sea now, each boat's limit, who is out and when they are due; the next 12 hours, roughly. **Built 10 Dec 2026**, but for who is out: boats at sea come with sailing |
+| WB47 | **Signal mast** | A white mast with a crossarm over the board. A black cone or ball is hoisted on it when the sea gets up (drawn by code, only while it is true) | The next 24 hours. **Seen by everyone on the map, and by a boat at sea within two tiles**: they know before they leave or come in. **Built 10 Dec 2026** (Complex furniture) as a "Gale coming" alert for the map; the cone and ball wait for their pictures, and boats at sea for sailing |
+| WB47 | **Powered display** | A weatherproof cabinet with a lit screen and a wind gauge. Needs power | The next two days, and a letter when a boat is late. Without power it reads as the board it was. **Built 10 Dec 2026** (Microelectronics, 60 W) with the same gale alert as the mast, in place of the mast; the late-boat letter waits for sailing |
 
-**The fender comes with its post** and is drawn on whichever side the berth lies. **A player who likes the timber pile keeps it**: no upgrade is ever needed for the boats there are.
+**The fender comes with its post** and is drawn on whichever side the berth lies (with mooring: no fender is drawn yet). **The mast and the display are either/or**
+[A, 10 Dec 2026]: each takes the board's place in its picture, so D'thorga Framework's building upgrades gained `inPlaceOf` (0.580.0), and the window says which. **A player who likes the timber pile keeps it**: no upgrade is ever needed for the boats there are.
 
 ### Beside mods that change water (WB45)
 

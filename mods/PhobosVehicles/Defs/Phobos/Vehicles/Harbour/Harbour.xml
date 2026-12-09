@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The harbour's first two buildings (D'thorga Vehicles 0.152.0, Framework 0.580.0; docs/development/working-boats.md, WB16, WB32, WB46 and WB47): a mooring
+    post that shows the berth it holds, and a harbour board that reads the sea. Both take their looks as upgrades (the owner, 4 Dec 2026: "Maybe even as building
+    upgrades?" and "Upgrades again here too? XD"). Pictures bought and picked by the owner on 4 Dec 2026 (assets/phobos-vehicles/requests/harbour-paid.json).
+    Every cost, size and figure is authored [A]. The steel bollards wait for mooring, whose shore power, water and fuel their service box shows.
+  -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosVehicles_MooringPost</defName>
+    <label>mooring post</label>
+    <description>A thick timber pile for tying up a boat, set at the water's edge on a beach, a bank or a bridge. It faces the water, and while it is placed or selected the berth it holds is drawn on the water: green where a hull could lie, red where land, a bridge or something built is in the way. As built it holds a hull up to 5 cells long, enough for a dinghy or a trawler.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Harbour/PostTimber</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+      <drawOffset>(0,0,0.15)</drawOffset>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <costList>
+      <WoodLog>30</WoodLog>
+    </costList>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <uiOrder>140</uiOrder>
+    <placeWorkers>
+      <li>Phobos.VehicleSystems.PlaceWorker_PhobosBerth</li>
+    </placeWorkers>
+    <comps>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosMooringPost">
+        <berthCells>5</berthCells>
+        <berthBeam>2</berthBeam>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with>
+              <li>PhobosUpgrade_IronBollard</li>
+            </with>
+            <texPath>Phobos/Vehicles/Harbour/PostIron</texPath>
+            <drawSize>(1.3,1.3)</drawSize>
+            <drawOffset>(0,0,0.15)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosUpgrade_IronBollard</defName>
+    <label>cast-iron bollard</label>
+    <description>A squat cast-iron bollard bolted to a timber base, with turns of heavy rope round its neck, in place of the timber pile. It holds a hull up to 11 cells long and 4 wide, and the berth drawn on the water grows to match.</description>
+    <buildings>
+      <li>PhobosVehicles_MooringPost</li>
+    </buildings>
+    <costList>
+      <Steel>60</Steel>
+    </costList>
+    <work>900</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>Smithing</researchPrerequisite>
+    <figures>
+      <li>
+        <name>berthCells</name>
+        <value>11</value>
+      </li>
+      <li>
+        <name>berthBeam</name>
+        <value>4</value>
+      </li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosVehicles_HarbourBoard</defName>
+    <label>harbour board</label>
+    <description>A chalkboard in a roofed case, with a barometer and a tide clock, for the waterfront. It shows the sea outside now, the worst of the next 12 hours, and how that would suit each of the colony's boats on this map. A place with no sea or lake beside it has nothing to show.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Harbour/BoardChalk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+      <drawOffset>(0,0,0.5)</drawOffset>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <costList>
+      <WoodLog>40</WoodLog>
+      <Steel>10</Steel>
+    </costList>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <uiOrder>141</uiOrder>
+    <comps>
+      <!-- Draws nothing until the screen is fitted, so the chalkboard and the mast need no power: the comp sets the screen's draw. -->
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+        <showPowerNeededIfOff>false</showPowerNeededIfOff>
+      </li>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosHarbourBoard">
+        <forecastHours>12</forecastHours>
+        <stepHours>3</stepHours>
+        <screenWatts>60</screenWatts>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with>
+              <li>PhobosUpgrade_HarbourSignalMast</li>
+            </with>
+            <texPath>Phobos/Vehicles/Harbour/BoardMast</texPath>
+            <drawSize>(2.4,3.6)</drawSize>
+            <drawOffset>(0,0,1.2)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with>
+              <li>PhobosUpgrade_HarbourScreen</li>
+            </with>
+            <texPath>Phobos/Vehicles/Harbour/BoardScreen</texPath>
+            <drawSize>(2.2,2.2)</drawSize>
+            <drawOffset>(0,0,0.5)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosUpgrade_HarbourSignalMast</defName>
+    <label>signal mast</label>
+    <description>A white mast with a crossarm over the board, in place of its roofed case. It reads the sea 24 hours ahead, and when a gale is due in that time the whole colony is warned. It needs no power.</description>
+    <buildings>
+      <li>PhobosVehicles_HarbourBoard</li>
+    </buildings>
+    <costList>
+      <WoodLog>30</WoodLog>
+      <Steel>20</Steel>
+      <Cloth>10</Cloth>
+    </costList>
+    <work>1000</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>ComplexFurniture</researchPrerequisite>
+    <inPlaceOf>
+      <li>PhobosUpgrade_HarbourScreen</li>
+    </inPlaceOf>
+    <grants>
+      <li>PhobosHarbourWarns</li>
+    </grants>
+    <figures>
+      <li>
+        <name>forecastHours</name>
+        <value>24</value>
+      </li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosUpgrade_HarbourScreen</defName>
+    <label>powered display</label>
+    <description>A weatherproof cabinet with a lit screen and a wind gauge, in place of the chalkboard. With power (60 W) it reads the sea two days ahead, and warns the whole colony when a gale is due in that time. Without power it is dark, and reads no further than the chalkboard did.</description>
+    <buildings>
+      <li>PhobosVehicles_HarbourBoard</li>
+    </buildings>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>1400</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+    <grants>
+      <li>PhobosHarbourWarns</li>
+      <li>PhobosHarbourScreen</li>
+    </grants>
+    <figures>
+      <li>
+        <name>forecastHours</name>
+        <value>48</value>
+      </li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

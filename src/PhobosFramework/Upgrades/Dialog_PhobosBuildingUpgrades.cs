@@ -151,6 +151,8 @@ public class Dialog_PhobosBuildingUpgrades : KitDialog
         foreach (string note in notes) y += Line(x, y, width, note, NoteColour, draw);
         y += Line(x, y, width, "PhobosUpgrade_Cost".Translate(def.CostText.Named("COST")), KitColours.Quiet, draw);
         if (def.prerequisite != null) y += Line(x, y, width, "PhobosUpgrade_BuildsOn".Translate(def.prerequisite.label.Named("FIRST")), KitColours.Quiet, draw);
+        string rivals = DefDatabase<PhobosBuildingUpgradeDef>.AllDefsListForReading.Where(other => other.offered && def.Rival(other)).Select(other => other.label).ToCommaList(useAnd: false);
+        if (!rivals.NullOrEmpty()) y += Line(x, y, width, "PhobosUpgrade_InPlaceOf".Translate(rivals.Named("OTHER")), KitColours.Quiet, draw);
         if (def.researchPrerequisite != null)
         {
             y += Line(x, y, width, "PhobosUpgrade_Research".Translate(def.researchPrerequisite.label.Named("RESEARCH")),
