@@ -366,6 +366,8 @@ public static class AirCombat
             Messages.Message("PhobosAirCombat_FiredByEye".Translate(vehicle.LabelShort.Named("VEHICLE")), new GlobalTargetInfo(flight), MessageTypeDefOf.NegativeEvent);
         }
         if (vehicle.Faction != Faction.OfPlayer || !receiver) return;
+        // UA9: a crewless aircraft tracked by a hostile radar goes quiet by itself.
+        if (warning != Warning.Launched) EmissionControl.Tracked(flight!, vehicle);
         // Framework 0.502.0 (ACM7): a launch is heard as the receiver's tone too.
         if (launched) LaunchWarning.OnWorld(vehicle);
         // Framework 0.138.0: the warning is the note's case, so tracking, lock-on and launch are each noted once a session.

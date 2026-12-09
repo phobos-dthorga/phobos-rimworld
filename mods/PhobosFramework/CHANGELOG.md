@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.570.0] - 2026-12-10 - Draft
+
+### Added
+
+- **Going quiet** (UA9). A vehicle with a radar has a Go quiet switch beside its radar scope, on the vehicle and on its flight. Quiet, its
+  radar is off the air: enemy listening posts no longer hear it or send aircraft after it, and it sees nothing on radar. A direction finder
+  and the warning receiver keep listening. A crewless aircraft goes quiet by itself when an enemy radar tracks it; switch it back on and it
+  stays on the air from then on.
+
+### Save compatibility
+
+- Safe to add to a running colony. The quiet switch of each vehicle is saved with the game.
+
 ## [0.569.0] - 2026-12-10 - Draft
 
 ### Added

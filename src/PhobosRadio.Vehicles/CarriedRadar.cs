@@ -446,6 +446,8 @@ public static class CarriedRadarButtons
         // UA33: greyed while a pulse has it off the air, saying when it is back.
         if (VehiclePulseLines.Of(vehicle) is { } offAir) scope.Disable(offAir);
         yield return scope;
+        // UA9: the quiet switch, beside the scope.
+        foreach (Gizmo quiet in EmissionControl.Buttons(vehicle)) yield return quiet;
     }
 }
 

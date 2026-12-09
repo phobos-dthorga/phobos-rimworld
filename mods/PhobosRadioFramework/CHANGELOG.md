@@ -5,6 +5,12 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.371.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The Go quiet switch sits beside the radar scope** (UA9, with D'thorga Framework 0.570.0), on a vehicle and on its flight.
+
 ## [0.370.0] - 2026-12-10 - Draft
 
 ### Fixed

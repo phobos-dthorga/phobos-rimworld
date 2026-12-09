@@ -21,7 +21,13 @@ The relays it leans on: [radio advice and relays](radio-advice-and-relays.md#rel
 `CruiseRule.TerrainFollowingMetres`, 60 m [A], over its highest ground, `CruiseLimit.Low`, under the 100 m clutter line; the speed and fuel
 follow from the height as any leg's, so a propeller or jet pays and a rotor gains. Read at each leg, so a switch in flight holds from the
 next. **Found while building it**: enemy air defences took a leg's height, which is over the sea, as height over the ground; every radar now
-reads `AirCombat.MetresOverGround`. Night and weather at full speed still wait for their own rule. The radar still emits, for UA9 and UA26).
+reads `AirCombat.MetresOverGround`. Night and weather at full speed still wait for their own rule. The radar still emits, for UA9 and UA26);
+UA9 (Framework 0.570.0, Radio 0.371.0: `EmissionControl`, a Go quiet switch on any vehicle of the player's that carries a radar, saved per
+vehicle; quiet, `CarriedRadars.Transmitting` is false, the one place the hearing sites, the scope, the emitter list and `RadarSeesAt` ask,
+so the aircraft is neither heard nor sees by radar; direction finding and the warning receiver listen on. A crewless aircraft goes quiet by
+itself when its warning receiver hears a hostile radar track or lock on [A], unless the player switched it back on, which then holds. **Links
+are not quieted**: the control and picture links are no emitters yet, so "orders only on call" waits for UA26, which makes them so. A quiet
+scouting mission is the player's switch thrown before it leaves; no mission order of its own [A]).
 **Every row is to be built** over time, one slice at a
 time (the owner, 8 Dec 2026). Today a crewless aircraft can only fly a round between places
 ([autonomous vehicles, crewless rounds](autonomous-vehicles.md#crewless-rounds-framework-03100), Framework 0.310.0).

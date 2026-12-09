@@ -1238,4 +1238,13 @@
   <!-- Framework 0.553.0, MD17 #2: a town's truck. -->
   <PhobosTownTruck_NoTruck>{TOWN} keeps no road vehicle it could send.</PhobosTownTruck_NoTruck>
   <PhobosTownTruck_Parked>{TOWN}'s truck has parked. {DRIVER} waits beside it to trade.</PhobosTownTruck_Parked>
+
+  <!-- Going quiet (UA9, Framework 0.570.0) -->
+  <PhobosEmissionControl_Label>Go quiet</PhobosEmissionControl_Label>
+  <PhobosEmissionControl_Desc>Switch {VEHICLE}'s radar off the air, so enemy listening posts cannot hear it and send aircraft after it. It sees nothing on radar while quiet. What only listens, such as a direction finder or the warning receiver, keeps working.</PhobosEmissionControl_Desc>
+  <PhobosEmissionControl_DescCrewless>Switch {VEHICLE}'s radar off the air, so enemy listening posts cannot hear it and send aircraft after it. It sees nothing on radar while quiet. What only listens, such as a direction finder or the warning receiver, keeps working.
+
+With nobody aboard, it goes quiet by itself when an enemy radar tracks it. Switch it back on to keep it on the air from then on.</PhobosEmissionControl_DescCrewless>
+  <PhobosEmissionControl_WhyNot>{VEHICLE} is keeping quiet: its radar is off the air.</PhobosEmissionControl_WhyNot>
+  <PhobosEmissionControl_WentQuiet>An enemy radar is tracking {VEHICLE}. With nobody aboard, it has switched its own radar off the air so it cannot be heard.</PhobosEmissionControl_WentQuiet>
 </LanguageData>

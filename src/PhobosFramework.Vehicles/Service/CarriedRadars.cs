@@ -100,7 +100,7 @@ public static class CarriedRadars
     /// with the vehicle at rest, the mast up.</summary>
     /// <param name="buildSystems">False from an emitter source (Framework 0.552.0): see AirCombat.RadarSetWorks.</param>
     public static bool Transmitting(VehiclePawn vehicle, bool buildSystems = true) =>
-        Of(vehicle) is { } radar && (IsBuiltIn(vehicle, radar) ? AirCombat.RadarSetWorks(vehicle, buildSystems)
+        Of(vehicle) is { } radar && !EmissionControl.Quiet(vehicle) && (IsBuiltIn(vehicle, radar) ? AirCombat.RadarSetWorks(vehicle, buildSystems)
             : (vehicle.Faction != Faction.OfPlayer || Feeds.Works(vehicle, Grant)) && (radar.mastMetres <= 0f || VehicleMotion.AtRest(vehicle)));
 
     /// <summary>Whether its mast is up now (slice 21, RMV4): a radar on a mast, transmitting. Drawn by the mast's raised picture.</summary>
@@ -111,7 +111,9 @@ public static class CarriedRadars
 
     /// <summary>Why it does not transmit, in the player's words, or null when it does.</summary>
     public static string? WhyNot(VehiclePawn vehicle) =>
-        Transmitting(vehicle) ? null : VehicleDevices.WhyNot(vehicle, Grant, "PhobosCarriedRadar_What".Translate().Resolve())
+        Transmitting(vehicle) ? null
+            : EmissionControl.Quiet(vehicle) ? "PhobosEmissionControl_WhyNot".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve()
+            : VehicleDevices.WhyNot(vehicle, Grant, "PhobosCarriedRadar_What".Translate().Resolve())
             ?? (Of(vehicle) is { mastMetres: > 0f } && Feeds.Works(vehicle, Grant)
                 ? "PhobosCarriedRadar_MastDown".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve()
                 : "PhobosCarriedRadar_Standby".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve());

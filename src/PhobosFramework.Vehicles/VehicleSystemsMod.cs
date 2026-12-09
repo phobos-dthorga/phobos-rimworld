@@ -1240,6 +1240,8 @@ public static class SystemIcons
     public static readonly Texture2D IntakeSeparator = Load("Phobos/VehicleSystems/IntakeSeparator");
     /// <summary>The systems schematic's button (Framework 0.363.0), drawn by script (scripts/art/draw_schematic_icon.py).</summary>
     public static readonly Texture2D Schematic = Load("Phobos/VehicleSystems/Schematic");
+    /// <summary>The quiet switch (UA9, Framework 0.570.0), drawn by script (scripts/art/draw_emission_control_icon.py).</summary>
+    public static readonly Texture2D EmissionControl = Load("Phobos/VehicleSystems/EmissionControl");
     static readonly Dictionary<string, Texture2D> byPath = new();
 
     static Texture2D Load(string path) => ContentFinder<Texture2D>.Get(path, reportFailure: false) ?? BaseContent.WhiteTex;
