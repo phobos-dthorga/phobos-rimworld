@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Rules;
 using Xunit;
 
@@ -57,6 +58,26 @@ public class AlmanacRuleTests
         Assert.Equal((int)EconomyVerdict.Recession, back.turned[0].Figure);
         Assert.Equal(2, back.fallen);
         Assert.Null(AlmanacYear.Parse("nonsense"));
+    }
+
+    [Fact]
+    public void TheYearsPictureKeepsEachQuadrumAndAnOldLineLeavesThemUnmeasured()
+    {
+        // A year begun at its third quadrum: the first two stay unmeasured.
+        var y = new AlmanacYear { year = 5504, quadrums = 2 };
+        AlmanacRule.Note(y, EconomyVerdict.Recession, 800, new[] { Town("Tarn", -0.2, -200, EconomyCause.Frost) }, NoneTurned, 0, 1000);
+        AlmanacRule.Note(y, EconomyVerdict.Normal, 1050, new[] { Town("Tarn", 0.05, 50, EconomyCause.None) }, NoneTurned, 0, 1000);
+        AlmanacYear back = AlmanacYear.Parse(y.ToLine())!;
+        Assert.Equal(new[] { -1.0, -1.0, 800.0, 1050.0 }, back.output);
+        Assert.Equal(1000.0, back.usual[2]);
+        Assert.Equal(EconomyVerdict.Recession, back.verdicts[2]);
+        Assert.Equal(EconomyVerdict.Normal, back.verdicts[3]);
+
+        // A line saved before the picture had its figures (ten fields) still reads, with nothing measured.
+        string old = string.Join("|", y.ToLine().Split('|').Take(10));
+        AlmanacYear older = AlmanacYear.Parse(old)!;
+        Assert.All(older.output, value => Assert.True(value < 0));
+        Assert.Equal(4, older.quadrums);
     }
 
     [Fact]

@@ -1,6 +1,6 @@
 # The living economy: five new directions (10 Dec 2026)
 
-**Status (10 Dec 2026):** WF1 (frost loss) and the almanac's AL1 to AL3 and AL5 built (Radio 0.379.0, Framework 0.581.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026)); AL4, AL6, the almanac's book and every other row not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
+**Status (10 Dec 2026):** WF1 (frost loss) and the whole almanac, AL1 to AL6 with its book, built (Radio 0.379.0 and 0.380.0, Framework 0.581.0 and 0.582.0: [as built](#as-built-frost-and-the-almanac-10-dec-2026)); AL4 reads the year on the trade net's radio log until the broadcast station and the weather almanac (WX11) exist; every other row not built. The owner answered all 14 questions the same day ([the owner's answers](#the-owners-answers-10-dec-2026)): **where an answer differs from a section below, the answer wins.**
 
 **Where it came from:** the agent proposed five directions for [the living economy](living-economy.md) on 10 Dec 2026, after its slice 1,
 the tuning replay tool and "the world by breadth" were built. The owner: "write them down as a design guide for other sessions to
@@ -263,8 +263,7 @@ flowchart LR
 ## As built: frost and the almanac (10 Dec 2026)
 
 The owner asked for #1 and #2 of the agent's suggestions, "step-wise if necessary". Built: **WF1** and **AL1 to AL3, AL5**. Not yet: the
-almanac's **book item** (the owner's answer "a Ledger page and a book": the Ledger page is built, the book is the next step), AL4 (the year
-on the air, beyond the radio log's line) and AL6 (the year's picture).
+almanac's **book item**, AL4 and AL6, built next the same day on the owner's "Go ahead with the almanac book and AL4 + AL6 as well" (below).
 
 **WF1, frost loss** [C, the game's rule; A, the rest]:
 - **The game's own rule, read in its code** (RimWorld 1.7, `Plant.LeaflessTemperatureThresh` and `Plant.MakeLeafless`): a plant goes leafless,
@@ -296,6 +295,22 @@ the silver above or below its usual, its cause, its boom so far), names it by th
 largest cause moved under 0.5 in 100 of the world's output is **Quiet Fields**), and keeps the last 20. The Ledger's **Almanac** page lists
 the years and tells the chosen one; **Rename** uses the game's rename window. Saved: one line a year, about 300 bytes [sum], so about 6 KB
 for 20 years. A year told whole is a line on the radio log and a message. **Cost**: a list of the towns' figures once a quadrum, nothing more.
+
+**The book, the year on the air and its picture** (Radio 0.380.0, Framework 0.582.0) [A, within the owner's answers]:
+- **Who hears the year** [A]: a home whose own station reaches, at Marginal or better by the one link budget, a town within the sky's hearing
+  (`SkyHearing.FarthestTiles`) that is friendly or neutral and keeps a radio. **Cost**: once a year, a link sum for each home and town until one is heard.
+- **AL4, as built** [A]: neither the broadcast station ([radio-broadcast-station.md](radio-broadcast-station.md)) nor the weather almanac (WX11)
+  exists yet, so the year is read out on the radio log of the homes that hear it: its title and its first three lines (the world's year, what
+  moved the towns, the hardest-hit town). A home that hears none gets only the year's name, which is public news. When the station is built,
+  it reads the same lines (`LivingEconomy.AlmanacLines`); WX11 then adds the colony's own climate lines.
+- **The book** [A]: printed at a home that hears the year, through the printing that research papers use (`HomePrinting.Wait`, a
+  `PhobosRadio_MailAlmanac` kind with no window of its own): 10 cloth or 6 wood, a colonist at a desk. The `AlmanacBook` keeps the year's
+  saved line as printed, so it reads the same after the Ledger lets the year go or the player renames it; its words are written again from
+  that line at each load, in the language of the day. Read for pleasure only (the game's joy outcome), worth 4 silver, less than its paper.
+  The picture is the game's textbook, tinted; one of its own waits for the owner.
+- **AL6** [A]: `AlmanacYear` keeps the world's output, its usual and its verdict for each quadrum of the year (an eleventh field of its line,
+  about 60 bytes more), and the Almanac page draws them with `PhobosWidgets.PeriodGraph`, the bands named as on the Economy page. A year told
+  before 0.380.0 has no picture. **Cost**: drawn only while the page is open, on repaint.
 
 ## How a session picks one up
 

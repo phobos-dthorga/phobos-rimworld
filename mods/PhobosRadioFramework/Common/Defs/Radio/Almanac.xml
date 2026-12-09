@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The year's almanac as a book (Radio 0.380.0; docs/development/living-economy-next.md, AL3; the owner's answer of 10 Dec 2026: "a Ledger page and a book").
+    At each year's end, every home whose radio hears a town of the region has its almanac to print at a desk, with cloth or wood, as research papers are
+    printed. It is read for its pleasure only, as a novel is. The picture is the game's own textbook, used in place and tinted; a picture of its own waits
+    for the owner. Figures authored [A]: the paper a little more than a research paper's, the worth no more than the paper.
+  -->
+  <ThingDef ParentName="BookBase">
+    <defName>PhobosRadio_AlmanacBook</defName>
+    <label>almanac</label>
+    <description>A year of the region's fortunes, written down from what was heard on the radio: how the towns fared, what hurt them and what helped. It stands on a shelf and is read like a book, for the pleasure of it.</description>
+    <thingClass>Phobos.Radio.AlmanacBook</thingClass>
+    <tradeability>Sellable</tradeability>
+    <possessionCount>0</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Book/Textbook/Textbook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(128, 70, 52)</color>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Textbook/Textbook</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>0.4</Mass>
+      <MarketValue>4</MarketValue>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Book">
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_TextBook</nameMaker>
+        <descriptionMaker>Description_SkillBook</descriptionMaker>
+        <openGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(128, 70, 52)</color>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(128, 70, 52)</color>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="BookOutcomeProperties_JoyFactorModifier" />
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- How the almanac is printed: never sent or asked for by mail, only made at a home's desk at the year's end. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_MailAlmanac</defName>
+    <label>almanac</label>
+    <description>The year's almanac, written from what the radio heard of the region's towns.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailAlmanac</workerClass>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <order>95</order>
+    <iconThing>TextBook</iconThing>
+    <everyDays>0</everyDays>
+    <printCosts>
+      <Cloth>10</Cloth>
+      <WoodLog>6</WoodLog>
+    </printCosts>
+  </Phobos.Radio.SatelliteMailDef>
+</Defs>

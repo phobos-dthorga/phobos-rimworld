@@ -4,6 +4,14 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.582.0] - 2026-12-10 - Draft
+
+### For modders
+
+- **An almanac year keeps its picture.** AlmanacYear holds the world's output, its usual and its verdict for each quadrum of the year
+  (an output below nought is a quadrum not measured), saved as an eleventh field of its line; AlmanacRule.Note takes the world's usual
+  as a new last argument. A line saved before reads as before, with no quadrum measured.
+
 ## [0.581.0] - 2026-12-10 - Draft
 
 ### For modders

@@ -137,7 +137,7 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
 /// The living economy's measures and what reads them (Radio 0.367.0, slice 1): the measures (EC1), the quadrum's verdicts (EC2), hardship for the
 /// loans (EC3), spill between partners (EC4), besieged (EC5), and what the colony has found out by listening (EC6, EC7: the owner's card 9).
 /// </summary>
-public static class LivingEconomy
+public static partial class LivingEconomy
 {
     static EconomyFigures F => RadioRulesDef.Current.economy;
 
@@ -336,7 +336,7 @@ public static class LivingEconomy
         if (factions.Count > 0)
         {
             AlmanacYear year = store.AlmanacFor(store.Quadrum);
-            AlmanacRule.Note(year, World?.run.Verdict ?? EconomyVerdict.Normal, world, told, turned, 0);
+            AlmanacRule.Note(year, World?.run.Verdict ?? EconomyVerdict.Normal, world, told, turned, 0, World?.Trend(f) ?? 0);
             if (year.quadrums >= AlmanacRule.QuadrumsAYear) YearTold(store, year);
         }
         if (Seen.Wants("radio.economy-quadrum", null))
@@ -351,17 +351,6 @@ public static class LivingEconomy
         for (int i = place.verdicts.Count - 1; i >= 0 && place.verdicts[i] == EconomyVerdict.Boom; i--) boom++;
         return new AlmanacPlace(KeyOf(town), town.LabelCap, Known(town), place.Gap(f), place.Output - trend,
             place.causes.Count > 0 ? place.causes[place.causes.Count - 1] : EconomyCause.None, boom);
-    }
-
-    /// <summary>A year told whole (AL2, AL4): kept, and said on the radio log and in a message, by the name its largest cause gave it.</summary>
-    static void YearTold(GameComponent_PhobosEconomy store, AlmanacYear year)
-    {
-        store.CloseYear();
-        string text = "PhobosAlmanac_YearTold".Translate(year.year.Named("YEAR"), YearName(year).Named("NAME")).Resolve();
-        RadioLog.Add(RadioLogKind.World, text);
-        Messages.Message(text, MessageTypeDefOf.NeutralEvent, historical: false);
-        if (Seen.Wants("radio.almanac-year", null))
-            Seen.Note("radio.almanac-year", null, year.name.ToString(), null, new[] { new KeyValuePair<string, double>("year", year.year) });
     }
 
     /// <summary>A year's name as the almanac gives it: the player's own, or the rule's from its largest cause.</summary>

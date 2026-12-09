@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.581.0, built 10 December 2026 for House D'thorga.
+Version 0.582.0, built 10 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -206,6 +206,7 @@ offers to restart). RimWorld saves only what you change.
 | Aircraft and sling loads | Rough landings | An aircraft landing blind, or with its flight controls shot about, may come down hard and damage its landing gear; a working autopilot halves the risk. Landing in the dark with no landing lights and nothing lighting the ground carries the same risk, autopilot or not. Never harms the crew | On |
 | Aircraft and sling loads | Sights and weather affect an aircraft's aim | A damaged or basic sight misses more; so does every aircraft at night without a night sight, and in rain, fog or snow, with a working radar giving back half | On |
 | Aircraft and sling loads | Stock helicopters fly over the map | The Cherokee, the Louie and the Mosquito take off, fly about, hover, circle and land on the map as the Osprey does, and leave and arrive flying; their pictures were drawn for flying straight off the map, so a hover may look a little odd. Off: they fly as their authors made them | Off |
+| Aircraft and sling loads | Aircraft kept off the ground may attack and land | Aircraft made never to travel the world map on the ground (the C-17 Globemaster III, the Warbird, the Smuggler) can attack a town, landing at its edge, in its centre or where you choose, and can land on open ground to wait there until they take off again. Any aircraft that cannot go somewhere says why. Off: they go only where their authors allowed | On |
 | Aircraft and sling loads | Airdrop landings can hurt and damage | People landing by parachute are hurt at the real rate (about 5 in 1,000 jumps, more at night, in wind, with heavy kit, on first jumps and when dropped low); cargo and vehicles now and then land hard. Off: everything lands unharmed, still carried by the wind | On |
 | Aircraft and sling loads | Vehicles may drop with their crew inside | A vehicle dropped by parachute keeps its crew inside, as Soviet airborne troops did in 1973 and 1976; they are hurt far more often than a jumper. High risk. Off: a vehicle with people inside stays in the hold | Off |
 | Aircraft and sling loads | Packers' skill decides whether canopies fail | Parachutes and drop rigs carry the quality of the person who packed them, and a badly packed one can fail: a jumper lands roughly on the reserve, cargo or a vehicle lands hard. Off: canopies never fail | Off |

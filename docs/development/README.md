@@ -75,6 +75,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Flight](systems/flight.md) (23 Nov 2026): how aircraft fly, lift, refuel, see, dodge and jam now. Living.
 - [Parachute airdrops](airdrop.md) (25 Nov 2026): people, cargo and vehicles by parachute on the wind; the vehicle hold; the C-17's study.
 - [The Chinook and Caracal](transport-helicopters.md) (1 Dec 2026): two transport helicopters in the fold; real engines, hooks, bills.
+- [Aircraft destinations](aircraft-destinations.md) (10 Dec 2026): attack and land-here for the C-17 and kin; every refusal says why. Built.
 - [The C-27J Spartan](vehicle-c27j.md) (26 Nov 2026): our first aeroplane: a vehicle hold, drops, LAPES and four fits. Designed.
 - [Working boats](working-boats.md) (3 Dec 2026): waves, finds, salvage, passage, harbours, callers, a large workboat. Slice 1's sums built, the rest design.
 - [The world map and the cab](vehicle-world-map-design.md) (8 Nov 2026): caravans, cab climate, booster packs, ground and cab moods. Built.
@@ -272,7 +273,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Dispatches](faction-dispatches.md) (5 Dec 2026): help from other factions, and dangers on its way; FD1 to FD24. All built, untested.
 - [A living region](living-region.md) (4 Dec 2026): towns' own radios, air traffic, crossfire, the storyteller. Slices 1, 2, 4 built, untested.
 - [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data, RimPacts set by ours, graphs, shares. Slice 1 built (10 Dec).
-- [The living economy: five new directions](living-economy-next.md) (10 Dec 2026): five directions; frost loss and the almanac page built.
+- [The living economy: five new directions](living-economy-next.md) (10 Dec 2026): five directions; frost loss and the whole almanac built.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.

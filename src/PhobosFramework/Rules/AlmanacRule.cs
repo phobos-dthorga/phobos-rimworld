@@ -33,6 +33,12 @@ public sealed class AlmanacYear
     /// <summary>Factions whose times turned, oldest first, each with the verdict it turned to as its figure.</summary>
     public readonly List<AlmanacMention> turned = new();
     public int fallen, frostTowns, nuclearTowns;
+    /// <summary>
+    /// The year's picture (AL6): the world's output, its usual and its verdict in each quadrum of the year, 0 to 3. An output below nought is a quadrum not
+    /// measured (the year began after it, or it has not come yet).
+    /// </summary>
+    public readonly double[] output = { -1, -1, -1, -1 }, usual = { -1, -1, -1, -1 };
+    public readonly EconomyVerdict[] verdicts = new EconomyVerdict[AlmanacRule.QuadrumsAYear];
 
     public string Title => rename.Length > 0 ? rename : name.ToString();
 
@@ -45,6 +51,7 @@ public sealed class AlmanacYear
             .Append(frostTowns).Append(';').Append(nuclearTowns);
         line.Append('|').Append(Mention(worst)).Append('|').Append(Mention(best)).Append('|').Append(Mention(longestBoom));
         line.Append('|').Append(string.Join("^", turned.Select(Mention)));
+        line.Append('|').Append(string.Join(";", output.Select(N).Concat(usual.Select(N)).Concat(verdicts.Select(static v => ((int)v).ToString(CultureInfo.InvariantCulture)))));
         return line.ToString();
     }
 
@@ -62,6 +69,12 @@ public sealed class AlmanacYear
         (y.worst, y.best, y.longestBoom) = (ReadMention(f[6]), ReadMention(f[7]), ReadMention(f[8]));
         foreach (string each in f[9].Split('^'))
             if (ReadMention(each) is { } turned) y.turned.Add(turned);
+        // The picture's figures, since Radio 0.380.0: a year written before keeps its quadrums unmeasured.
+        string[] p = f.Length > 10 ? f[10].Split(';') : Array.Empty<string>();
+        if (p.Length >= 3 * AlmanacRule.QuadrumsAYear)
+            for (int q = 0; q < AlmanacRule.QuadrumsAYear; q++)
+                (y.output[q], y.usual[q], y.verdicts[q]) = (D(p[q]), D(p[AlmanacRule.QuadrumsAYear + q]),
+                    (EconomyVerdict)Math.Clamp(I(p[2 * AlmanacRule.QuadrumsAYear + q]), 0, Enum.GetValues(typeof(EconomyVerdict)).Length - 1));
         return y;
     }
 
@@ -97,12 +110,13 @@ public static class AlmanacRule
     /// <summary>
     /// One quadrum of the year noted: the world's verdict and output, every town measured (its gap and the silver it lost or gained against its usual,
     /// by cause), the factions that turned, and towns fallen and struck. The places' heard flags are kept, so a far town the colony never heard of is
-    /// told as one (AL5).
+    /// told as one (AL5). <paramref name="worldUsual"/> is the world's usual output, for the year's picture (AL6).
     /// </summary>
     public static void Note(AlmanacYear y, EconomyVerdict world, double worldOutput, IEnumerable<AlmanacPlace> towns,
-        IEnumerable<(string Name, bool Heard, EconomyVerdict To)> turned, int fallen)
+        IEnumerable<(string Name, bool Heard, EconomyVerdict To)> turned, int fallen, double worldUsual = 0)
     {
         int q = y.quadrums;
+        if (q < QuadrumsAYear) (y.output[q], y.usual[q], y.verdicts[q]) = (Math.Max(0, worldOutput), Math.Max(0, worldUsual), world);
         if (world == EconomyVerdict.Recession) y.worldHard++;
         else if (world == EconomyVerdict.Boom) y.worldGood++;
         y.worldOutput += Math.Max(0, worldOutput);

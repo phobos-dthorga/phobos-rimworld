@@ -89,6 +89,9 @@
   <PhobosAlmanac_Frost>A killing frost took the crops of a town {COUNT} times.</PhobosAlmanac_Frost>
   <PhobosAlmanac_Nuclear>Nuclear fire struck a town {COUNT} times.</PhobosAlmanac_Nuclear>
   <PhobosAlmanac_Fallen>{COUNT} towns fell.</PhobosAlmanac_Fallen>
+  <PhobosAlmanac_OnAir>On the air from the region's towns, the year {YEAR} told: {TITLE}. {LINES}</PhobosAlmanac_OnAir>
+  <PhobosAlmanac_ToPrint>{HOME} has heard enough of the year to write its almanac, {TITLE}.</PhobosAlmanac_ToPrint>
+  <PhobosAlmanac_BookWords>The almanac of the year {YEAR}, written at {HOME} from what the radio heard of the region's towns.\n\n{LINES}</PhobosAlmanac_BookWords>
   <PhobosAlmanac_FarTown>a far-off town the colony never heard from</PhobosAlmanac_FarTown>
 
   <!-- The credit union. -->

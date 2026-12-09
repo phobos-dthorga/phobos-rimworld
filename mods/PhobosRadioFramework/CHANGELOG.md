@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.380.0] - 2026-12-10 - Draft
+
+### Added
+
+- **The almanac as a book.** At each year's end, every home whose radio hears a town of the region has the year's almanac to print at a
+  radio desk, with 10 cloth or 6 wood, as research papers are printed. It stands on a shelf and is read for pleasure, as a novel is, and
+  keeps the year as it was printed, so it reads the same after the Ledger lets the year go or you rename it there. The picture is the
+  game's own textbook, tinted, until it has one of its own.
+- **The year on the air.** At those homes the radio log reads the year out as the towns tell it: its name, the world's good and hard
+  quadrums, what moved the towns most and the hardest-hit town. A home that hears no town still learns the year's name.
+- **The year's picture.** Each year on the Ledger's Almanac page shows the world's output and its usual through the year, with its
+  hard and good times shaded and named.
+
+### Save compatibility
+
+- Safe to update mid-game. Years told before this version keep their lines and have no picture; the year in progress draws its picture
+  from its next quadrum on.
+
 ## [0.379.0] - 2026-12-10 - Draft
 
 ### Added

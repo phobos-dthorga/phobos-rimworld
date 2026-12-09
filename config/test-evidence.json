@@ -1986,6 +1986,13 @@
     }},
     "2199": [{"key": "radio.economy-frost"}],
     "2200": [{"key": "radio.almanac-year"}],
+    "2201": {"parts": {
+      "attack": [{"key": "aircraft.destination-added", "variant": "attack"}],
+      "land": [{"key": "aircraft.destination-added", "variant": "land"}]
+    }},
+    "2202": [{"key": "aircraft.destination-refused-why"}],
+    "2203": [{"key": "radio.almanac-book"}],
+    "2204": [{"key": "radio.almanac-on-air"}],
     "2166": [{"key": "radio.credit-union", "variant": "frozen", "detail": "*besieged*"}],
     "2172": {"parts": {
       "orders carried by Morse or digital": [{"key": "radio.crewless-flight-hf"}]

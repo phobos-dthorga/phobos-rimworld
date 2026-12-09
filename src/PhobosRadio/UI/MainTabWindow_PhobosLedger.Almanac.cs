@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
@@ -11,14 +12,14 @@ using Verse;
 namespace Phobos.Radio.UI;
 
 /// <summary>
-/// The Ledger's Almanac page (AL3, AL5; docs/development/living-economy-next.md): the living economy's years, newest first, each named by what moved the
+/// The Ledger's Almanac page (AL3, AL5, AL6 from Radio 0.380.0; docs/development/living-economy-next.md): the living economy's years, newest first, each named by what moved the
 /// most silver world-wide (or by the player, the owner's answer), and told in a few measured lines. A town the colony never heard of is told as a far-off
 /// town. Presentation only: the lines are rebuilt when the economy's figures change, and renaming goes through the game's own rename window.
 /// </summary>
 public sealed partial class MainTabWindow_PhobosLedger
 {
     const string ViewAlmanac = "almanac";
-    const float AlmanacListWidth = 300f, AlmanacRow = 30f, AlmanacLine = 26f, AlmanacCausesShown = 3;
+    const float AlmanacListWidth = 300f, AlmanacRow = 30f, AlmanacLine = 26f, AlmanacPictureHeight = 200f;
 
     int almanacFor = -1, almanacChosen = -1;
     readonly List<AlmanacYear> almanacYears = new();
@@ -77,6 +78,8 @@ public sealed partial class MainTabWindow_PhobosLedger
             Find.WindowStack.Add(new Dialog_RenameAlmanacYear(new AlmanacTitle(year, store)));
         TooltipHandler.TipRegion(rename, "PhobosAlmanac_RenameTip".Translate());
         y += 36f;
+        float drawn = DrawAlmanacPicture(new Rect(area.x, y, area.width, Mathf.Min(AlmanacPictureHeight, area.height * 0.4f)), year);
+        if (drawn > 0f) y += drawn + Gap;
         foreach (string line in almanacLines)
         {
             float height = Text.CalcHeight(line, area.width);
@@ -85,32 +88,45 @@ public sealed partial class MainTabWindow_PhobosLedger
         }
     }
 
-    static string YearTitle(AlmanacYear year) => year.rename.Length > 0 ? year.rename
-        : "PhobosAlmanac_Title".Translate(LivingEconomy.YearName(year).Named("NAME"), year.year.Named("YEAR")).Resolve();
+    static string YearTitle(AlmanacYear year) => LivingEconomy.YearTitle(year);
 
-    /// <summary>The chosen year's lines, each a figure the economy measured; a town the colony never heard of is a far-off town (AL5).</summary>
+    /// <summary>The chosen year's lines, written by the economy's service, the same the book and the radio use.</summary>
     void RebuildAlmanacLines()
     {
         almanacLines.Clear();
-        if (almanacYears.FirstOrDefault(year => year.year == almanacChosen) is not { } y) return;
-        static string Who(AlmanacMention m) => m.Heard ? m.Name : "PhobosAlmanac_FarTown".Translate().Resolve();
-        static string When(AlmanacMention m) => ((Quadrum)Math.Clamp(m.Quadrum, 0, 3)).Label();
-        almanacLines.Add("PhobosAlmanac_World".Translate(y.worldHard.Named("HARD"), y.worldGood.Named("GOOD"), y.quadrums.Named("QUADRUMS")).Resolve());
-        var causes = Enumerable.Range(1, y.weights.Length - 1).Where(i => Math.Abs(y.weights[i]) >= 1).OrderByDescending(i => Math.Abs(y.weights[i])).Take((int)AlmanacCausesShown).ToList();
-        if (causes.Count > 0)
-            almanacLines.Add("PhobosAlmanac_Moved".Translate(causes.Select(i => "PhobosAlmanac_MovedPart".Translate(LivingEconomy.CauseText((EconomyCause)i).Named("CAUSE"),
-                ((int)Math.Abs(y.weights[i])).Named("SILVER"), (y.weights[i] < 0 ? "PhobosAlmanac_Lost" : "PhobosAlmanac_Gained").Translate().Named("WAY")).Resolve()).ToCommaList(useAnd: true).Named("PARTS")).Resolve());
-        if (y.worst is { Figure: < 0 } worst)
-            almanacLines.Add("PhobosAlmanac_Worst".Translate(Who(worst).Named("TOWN"), LivingEconomy.GapText(worst.Figure).Named("GAP"), When(worst).Named("QUADRUM"), LivingEconomy.CauseText(worst.Cause).Named("CAUSE")).Resolve());
-        if (y.best is { Figure: > 0 } best)
-            almanacLines.Add("PhobosAlmanac_Best".Translate(Who(best).Named("TOWN"), LivingEconomy.GapText(best.Figure).Named("GAP"), When(best).Named("QUADRUM"), LivingEconomy.CauseText(best.Cause).Named("CAUSE")).Resolve());
-        if (y.longestBoom is { } boom)
-            almanacLines.Add("PhobosAlmanac_Boom".Translate(Who(boom).Named("TOWN"), ((int)boom.Figure).Named("COUNT"), When(boom).Named("QUADRUM")).Resolve());
-        foreach (AlmanacMention turned in y.turned)
-            almanacLines.Add("PhobosAlmanac_Turned".Translate(Who(turned).Named("FACTION"), LivingEconomy.VerdictLabel((EconomyVerdict)(int)turned.Figure).Named("VERDICT"), When(turned).Named("QUADRUM")).Resolve());
-        if (y.frostTowns > 0) almanacLines.Add("PhobosAlmanac_Frost".Translate(y.frostTowns.Named("COUNT")).Resolve());
-        if (y.nuclearTowns > 0) almanacLines.Add("PhobosAlmanac_Nuclear".Translate(y.nuclearTowns.Named("COUNT")).Resolve());
-        if (y.fallen > 0) almanacLines.Add("PhobosAlmanac_Fallen".Translate(y.fallen.Named("COUNT")).Resolve());
+        if (almanacYears.FirstOrDefault(year => year.year == almanacChosen) is { } y) almanacLines.AddRange(LivingEconomy.AlmanacLines(y));
+    }
+
+    /// <summary>
+    /// The year's picture (AL6): the world's output and its usual through the quadrums measured, with its hard and good times shaded and named. Nothing
+    /// when fewer than two quadrums were measured. Draws on repaint only.
+    /// </summary>
+    static float DrawAlmanacPicture(Rect area, AlmanacYear year)
+    {
+        int first = Array.FindIndex(year.output, static v => v >= 0), last = Array.FindLastIndex(year.output, static v => v >= 0);
+        if (first < 0 || last - first < 1) return 0f;
+        int shown = last - first + 1;
+        var outputs = new List<float>();
+        var usual = new List<float>();
+        var bands = new List<PhobosWidgets.GraphBand>();
+        for (int i = 0; i < shown; i++)
+        {
+            outputs.Add((float)Math.Max(0, year.output[first + i]));
+            usual.Add((float)Math.Max(0, year.usual[first + i]));
+            EconomyVerdict verdict = year.verdicts[first + i];
+            if (verdict == EconomyVerdict.Normal) continue;
+            int to = i;
+            while (to + 1 < shown && year.verdicts[first + to + 1] == verdict) to++;
+            bands.Add(new(i, to, verdict == EconomyVerdict.Boom ? BoomBand : RecessionBand, LivingEconomy.VerdictLabel(verdict)));
+            i = to;
+        }
+        float most = Mathf.Max(1f, Mathf.Max(outputs.Max(), usual.Max())) * 1.15f;
+        PhobosWidgets.PeriodGraph(area, new List<PhobosWidgets.GraphSeries>
+        {
+            new(outputs, "PhobosLedger_EconomyOutput".Translate().Resolve(), OutputLine),
+            new(usual, "PhobosLedger_EconomyTrend".Translate().Resolve(), TrendLine),
+        }, bands, 0f, most, shown, "PhobosLedger_EconomyQuadrum".Translate().Resolve());
+        return area.height;
     }
 }
 

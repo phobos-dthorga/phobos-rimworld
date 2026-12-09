@@ -246,6 +246,11 @@ ask it for, or by trading with it. A town heard of long ago says how old its new
 the Long Frost**, of the Burning Roads, of Plenty, or Quiet Fields when little did), the world's good and hard quadrums, the hardest-hit and
 best-off towns, the longest boom, the factions whose times turned, and towns lost to frost, fire from the sky or conquest. A town you never
 heard from is a far-off town. **Rename** gives a year your own name for it; leave it empty for its own back. The last 20 years are kept.
+Each year has a graph of the world's output against its usual, its hard and good times shaded.
+
+**At the year's end, a home whose radio hears a nearby town** hears the year read out on its radio log, and has the year's **almanac** to
+print at a radio desk, with 10 cloth or 6 wood. The almanac is a book: it goes on a shelf and is read for pleasure, and it keeps the year
+as it was printed.
 
 Settings: **A living economy**, on; **Show every town's economy**, off.
 
