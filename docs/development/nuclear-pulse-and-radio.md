@@ -252,6 +252,12 @@ The owner, 7 Dec 2026: **"Okay, let's implement Slices #1 and #2"**, meaning the
 - **PU17**: the colony's relay masts and relay posts within the same quarter are knocked out for a day; a caravan there has **Reset
   the relay**. A relay out passes nothing on (`RelayNodes.CanRelay`). Satellites wait for the high bursts' slice (PU14).
 - **PU20**: one letter per burst on a home map, listing the sets off the air, why, and how they come back.
+- **Aircraft in flight** (Radio 0.366.0, 10 Dec 2026; [autonomous aircraft](autonomous-aircraft.md), UA33): the colony's aircraft over a
+  struck map's tile, or within the quarter of a large burst's darkened sky where towns and relays are knocked out, are tripped as a
+  running vehicle (PU5's odds, falling from the burst to the edge of that reach) [A]. A tripped vehicle's voice radios, radar picture and
+  direction finding are off wherever it is, not only on a map. Nobody can reset a set aloft: back by itself within a day, or within the
+  hour when someone aboard can work a radio [A]. One message names the aircraft hit. A dual-band-only vehicle now counts as carrying a
+  radio for PU5 and PU7.
 - **Not chosen**: a second trip from a later burst while one is out (one knock until it is back); enemies' radios (only the colony's
   are weighed, so a strike never decides a raid's odds through our code).
 - **For testing**: the dev menu's **Nuclear pulse here (radios only)** tells the map's event at the clicked cell, striking nothing and

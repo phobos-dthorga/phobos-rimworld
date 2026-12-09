@@ -18,16 +18,18 @@ public static class VehicleVoice
 {
     static readonly List<FeedSegment> NoFeedline = new();
 
-    /// <summary>Every voice radio on this vehicle that is fitted and has power.</summary>
+    /// <summary>Every voice radio on this vehicle that is fitted and has power, and none while a pulse has tripped it (UA33, Radio 0.366.0: in
+    /// flight or on the road too, not only on a map).</summary>
     public static IEnumerable<CompRadio> Of(VehiclePawn vehicle)
     {
+        if (Phobos.Radio.Services.RadioPulse.Tripped(vehicle)) yield break;
         if (vehicle.GetComp<CompRadio>() is { } own && VehicleRadios.OnNet(vehicle)) yield return own;
         if (CrossBand.Fitted(vehicle) && CrossBand.Voice is { } dualBand) yield return dualBand;
     }
 
     /// <summary>Whether this vehicle works any voice radio now.</summary>
-    public static bool Any(VehiclePawn vehicle) =>
-        CrossBand.Fitted(vehicle) || vehicle.GetComp<CompRadio>() != null && VehicleRadios.OnNet(vehicle);
+    public static bool Any(VehiclePawn vehicle) => !Phobos.Radio.Services.RadioPulse.Tripped(vehicle)
+        && (CrossBand.Fitted(vehicle) || vehicle.GetComp<CompRadio>() != null && VehicleRadios.OnNet(vehicle));
 
     /// <summary>One of a vehicle's voice radios as an end between tiles, its aerial on a mast of this height when that is higher.</summary>
     public static RadioEndpoint EndOf(VehiclePawn vehicle, CompRadio radio, float mastMetres = 0f) =>

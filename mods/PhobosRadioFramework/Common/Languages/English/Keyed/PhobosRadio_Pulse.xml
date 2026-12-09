@@ -34,4 +34,8 @@
   <PhobosRadioPulse_ResetRelayDesc>The relay radio at {RELAY} was knocked out by a nuclear blast's pulse. Switch it off and on again, and check its fuses, to bring it back on the air at once.</PhobosRadioPulse_ResetRelayDesc>
   <PhobosRadioPulse_RelayReset>The relay at {RELAY} is reset and back on the air.</PhobosRadioPulse_RelayReset>
   <PhobosRadioPulse_RelayInspect>Knocked out by a nuclear blast's pulse: back by itself in {TIME}, or at once when a caravan here resets it.</PhobosRadioPulse_RelayInspect>
+
+  <!-- Aircraft in flight (UA33, Radio 0.366.0; docs/development/autonomous-aircraft.md). -->
+  <PhobosRadioPulse_FlightsOut>A nuclear blast's pulse surged through the radios and avionics of {AIRCRAFT}. They are off the air: an aircraft with nobody aboard flies on by itself as it does when it loses its link, and its sets come back within a day. A crew aboard switches theirs back on within the hour.</PhobosRadioPulse_FlightsOut>
+  <PhobosRadioPulse_FlightTripped>Radios and avionics off the air: a surge tripped them. Back in {TIME}.</PhobosRadioPulse_FlightTripped>
 </LanguageData>

@@ -1976,6 +1976,10 @@
       "drawn while open": [{"key": "radio.laptop.drawn"}],
       "shut before flat": [{"key": "radio.laptop.shut"}]
     }},
+    "2171": {"parts": {
+      "a crewless aircraft is tripped in flight": [{"key": "radio.pulse-flight", "variant": "crewless"}],
+      "a crewed aircraft is tripped in flight": [{"key": "radio.pulse-flight", "variant": "crewed"}]
+    }},
     "458": {"parts": {
       "old damage alone starts no new course": [{"key": "radiation.course", "variant": "held"}],
       "a fresh dose starts a new course": [{"key": "radiation.course", "variant": "again"}]

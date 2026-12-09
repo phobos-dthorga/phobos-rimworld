@@ -26,6 +26,16 @@ public enum PulseExposure
 public interface IRadioPulseTaker
 {
     IEnumerable<Thing> Exposed(Map map);
+
+    /// <summary>Whether this thing carries a radio of the taker's (UA33, Radio 0.366.0): the game's EMP trips it as it would a radio comp.</summary>
+    bool Carries(Thing thing) => false;
+
+    /// <summary>The colony's radio things aloft on the world within <paramref name="tiles"/> of a burst (UA33, Radio 0.366.0): each with how many
+    /// tiles away it is, and whether someone aboard can switch its sets off and on again.</summary>
+    IEnumerable<(Thing Thing, double Tiles, bool Crewed)> Aloft(PlanetTile tile, double tiles) => Enumerable.Empty<(Thing, double, bool)>();
+
+    /// <summary>Told when one of its things is tripped, so what it keeps about that thing's links is let go at once.</summary>
+    void Tripped(Thing thing) { }
 }
 
 /// <summary>
@@ -40,7 +50,10 @@ public interface IRadioPulseTaker
 /// <para>Who is hit [authored, after the coupling the sources describe: the pulse gets in through long conductors]: each exposed thing once per
 /// burst, by its exposure's odds, falling from the burst to the map's far side. The game's EMP on a radio thing (IRBM's tactical warheads, an
 /// EMP grenade) counts as the same trip, never a second one (PU7).</para>
-/// <para>Cost: per burst, one pass over the colony's buildings and colonists on that map, and the towns and relays on the world. While anything is
+/// <para>Aircraft in flight (UA33, Radio 0.366.0): over a struck map's tile, or within a large burst's knocked-out reach, the colony's aircraft are
+/// tripped as running vehicles; a crew aboard has them back within the hour, a crewless one within a day, its lost-link procedure flying it meanwhile.</para>
+/// <para>Cost: per burst, one pass over the colony's buildings and colonists on that map, the towns and relays on the world, and the world's
+/// objects for the colony's aircraft in flight. While anything is
 /// out, a dictionary look for each power question about a radio, and a pass over the few out things four times an hour; with nothing out, a count
 /// read.</para>
 /// </summary>
@@ -98,6 +111,9 @@ public static class RadioPulse
 
     public static bool Unplugged(Thing thing) => unplugged.Count != 0 && unplugged.Contains(thing);
 
+    /// <summary>The tick a tripped thing is back on the air by itself, or null when it is not tripped (UA33: a flight's own line).</summary>
+    public static int? BackAt(Thing thing) => things.Count != 0 && things.TryGetValue(thing, out int until) ? until : null;
+
     /// <summary>The tripped things a colonist could reset on this map: spawned, the colony's.</summary>
     public static IEnumerable<Thing> ToReset(Map map)
     {
@@ -134,6 +150,8 @@ public static class RadioPulse
             + spared + " spared as unplugged.");
         if (map.Parent is Settlement town && TownRadios.MayChange(town)) KnockOut(town, TownDaysMost);
         foreach (WorldObject relay in RelaysAt(map.Tile, 0)) places[relay] = Find.TickManager.TicksGame + OutTicks;
+        // UA33: the colony's aircraft flying over the struck map's tile, as close to the burst as anything on it.
+        TripAloft(map.Tile, 0, 0);
         if (map.IsPlayerHome && (tripped.Count > 0 || spared > 0)) Letter(map, tripped, spared);
     }
 
@@ -171,10 +189,12 @@ public static class RadioPulse
     static bool IsKit(Thing thing) => thing is ThingWithComps with && (with.GetComp<CompRadio>() != null || with.GetComp<CompAmplifier>() != null
         || with.GetComp<CompRadar>() != null || with.GetComp<CompJammer>() != null);
 
-    static void Trip(Thing thing, PulseExposure how)
+    static void Trip(Thing thing, PulseExposure how, bool crewed = false)
     {
-        things[thing] = Find.TickManager.TicksGame + (how == PulseExposure.Carried ? CarriedOutTicks : OutTicks);
+        // UA33: a crew in flight switches the sets off and on again within the hour, as a hand-held's carrier does [A].
+        things[thing] = Find.TickManager.TicksGame + (how == PulseExposure.Carried || crewed ? CarriedOutTicks : OutTicks);
         if (thing.MapHeld is { } map) RadioNet.For(map).MarkDirty();
+        foreach (IRadioPulseTaker taker in takers) taker.Tripped(thing);
         if (Seen.Wants("radio.pulse-trip", thing, how.ToString())) Seen.Note("radio.pulse-trip", thing, thing.LabelShort, how.ToString());
     }
 
@@ -196,7 +216,8 @@ public static class RadioPulse
             return;
         }
         if (Tripped(victim) || Unplugged(victim)) return;
-        if (victim is Pawn carrier && carrier.GetComp<CompRadio>() != null) Trip(victim, PulseExposure.Vehicle);
+        // UA33: or a radio only a tie-in knows of, such as a vehicle's dual-band set.
+        if (victim is Pawn carrier && (carrier.GetComp<CompRadio>() != null || takers.Exists(taker => taker.Carries(carrier)))) Trip(victim, PulseExposure.Vehicle);
         else if (victim is Building && IsKit(victim)) Trip(victim, PulseExposure.Station);
         else return;
         if (Seen.Wants("radio.pulse-emp", victim)) Seen.Note("radio.pulse-emp", victim, victim.LabelShort);
@@ -345,8 +366,38 @@ public static class RadioPulse
                 new LookTargets(relays), MessageTypeDefOf.NegativeEvent);
             if (Seen.Wants("radio.pulse-relay", null, "out")) Seen.Note("radio.pulse-relay", null, relays.Count + " relays", "out");
         }
+        // UA33: the colony's aircraft aloft within the same reach.
+        TripAloft(tile, reachKm / kmPerTile, reachKm / kmPerTile);
         RadioMod.Logger.Info("A nuclear burst (" + source + ") reached the region: " + knocked + " towns knocked off the air within " + reachKm.ToString("0")
             + " km, " + saw + " more saw it, " + relays.Count + " relays out.");
+    }
+
+    /// <summary>
+    /// The colony's aircraft aloft within <paramref name="tiles"/> of a burst are tripped as a running vehicle is (UA33, Radio 0.366.0;
+    /// docs/development/autonomous-aircraft.md): a vehicle's odds, falling from the burst to the edge of <paramref name="reachTiles"/>. Their
+    /// radios and avionics are off the air, so a crewless one's link is lost and it starts its lost-link procedure (UA4). One message names them.
+    /// </summary>
+    static void TripAloft(PlanetTile tile, double tiles, double reachTiles)
+    {
+        if (takers.Count == 0) return;
+        var tripped = new List<Thing>();
+        foreach (IRadioPulseTaker taker in takers)
+        {
+            foreach ((Thing thing, double apart, bool crewed) in taker.Aloft(tile, tiles).ToList())
+            {
+                if (Tripped(thing)) continue;
+                float odds = VehicleShare * Mathf.Lerp(OddsAtBurst, OddsAtFarSide, reachTiles <= 0 ? 0f : Mathf.Clamp01((float)(apart / reachTiles)));
+                if (!Rand.Chance(odds)) continue;
+                Trip(thing, PulseExposure.Vehicle, crewed);
+                tripped.Add(thing);
+                if (Seen.Wants("radio.pulse-flight", thing, crewed ? "crewed" : "crewless"))
+                    Seen.Note("radio.pulse-flight", thing, thing.LabelShort + ", " + apart.ToString("0.#") + " tiles", crewed ? "crewed" : "crewless");
+            }
+        }
+        if (tripped.Count == 0) return;
+        Messages.Message("PhobosRadioPulse_FlightsOut".Translate(tripped.Select(each => each.LabelShort).ToCommaList(useAnd: true).Named("AIRCRAFT")).Resolve(),
+            MessageTypeDefOf.NegativeEvent);
+        RadioMod.Logger.Info("A nuclear burst's pulse reached " + tripped.Count + " of the colony's aircraft in flight.");
     }
 
     static bool KnockOut(Settlement town, int days)

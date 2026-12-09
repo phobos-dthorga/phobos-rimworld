@@ -5,6 +5,30 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.366.0] - 2026-12-10 - Draft
+
+### Added
+
+- **A nuclear blast's pulse reaches your aircraft in flight** (autonomous aircraft, UA33). Flying over a struck map, or within the
+  reach where a large blast knocks out towns and relays, an aircraft's radios and avionics can be knocked off the air, at a running
+  vehicle's odds, falling with distance. A crewless aircraft then loses its link and flies its lost-link procedure: it circles for the
+  time you set, then comes home. Its sets come back by themselves within a day; a crew aboard switches theirs back on within the hour.
+  One message names the aircraft hit, and the flight's inspect text says when its sets are back.
+- **A tripped vehicle's radar and direction finding go dark too**, with its radios: no radar picture, its scope button greyed saying
+  when it is back, and no bearings.
+- **A solar flare needs nothing new for aircraft**: as for stations, it blacks out only HF sky paths on the sunlit side, so a crewless
+  aircraft on VHF or military UHF keeps its link; one whose only way home is HF loses it there and starts its lost-link procedure.
+
+### Fixed
+
+- **A vehicle tripped by a pulse stays off the air once it leaves the map.** Its voice radios kept carrying calls and orders in flight
+  or on the road; now they are silent until the set is back, as its HF set already was.
+- **A vehicle with only a dual-band radio is reached by a pulse and the game's EMP**, as one with any other radio is.
+
+### For modders
+
+- IRadioPulseTaker gains three methods with defaults (Carries, Aloft, Tripped); RadioPulse gains BackAt. Existing takers need no change.
+
 ## [0.364.0] - 2026-12-10 - Draft
 
 ### Added

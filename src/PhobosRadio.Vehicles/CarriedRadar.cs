@@ -80,7 +80,8 @@ public static class CarriedRadarPictures
     public static CarriedRadarPicture? Look(VehiclePawn vehicle)
     {
         game.Check();
-        if (CarriedRadars.Of(vehicle) is not { } radar) return null;
+        // UA33 (Radio 0.366.0): a pulse tripped the vehicle's sets, its radar among them: no picture until it is back.
+        if (CarriedRadars.Of(vehicle) is not { } radar || RadioPulse.Tripped(vehicle)) return null;
         if (!pictures.TryGetValue(vehicle, out CarriedRadarPicture? picture))
         {
             if (pictures.Count > 32) pictures.RemoveAll(p => p.Key.Destroyed);
@@ -442,6 +443,8 @@ public static class CarriedRadarButtons
             icon = Phobos.Radio.UI.RadarSymbols.ScopeIcon,
             action = () => Dialog_CarriedRadarScope.Open(vehicle),
         };
+        // UA33: greyed while a pulse has it off the air, saying when it is back.
+        if (VehiclePulseLines.Of(vehicle) is { } offAir) scope.Disable(offAir);
         yield return scope;
     }
 }

@@ -13,8 +13,8 @@ namespace Phobos.Radio.Vehicles;
 /// </summary>
 public static class VehicleDirectionFinding
 {
-    /// <summary>Whether this vehicle's set works now: fitted on a standing part, switched on and powered.</summary>
-    public static bool Works(VehiclePawn vehicle) => VehicleDevices.Works(vehicle, Services.DirectionFinding.Grant);
+    /// <summary>Whether this vehicle's set works now: fitted on a standing part, switched on and powered, and not tripped by a pulse (UA33).</summary>
+    public static bool Works(VehiclePawn vehicle) => VehicleDevices.Works(vehicle, Services.DirectionFinding.Grant) && !Services.RadioPulse.Tripped(vehicle);
 
     /// <summary>Called once at start-up.</summary>
     public static void Register() => Services.DirectionFinding.AddFinders(static working =>

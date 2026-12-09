@@ -100,6 +100,9 @@ public static class FlightRadio
         return reach;
     }
 
+    /// <summary>Lets go of a vehicle's kept way home, so the next look works it out again (UA33: a pulse tripped its radios).</summary>
+    internal static void Forget(VehiclePawn vehicle) => kept.Forget(vehicle);
+
     static ConvoyReach? WorkOut(AerialVehicleInFlight flight, VehiclePawn vehicle)
     {
         List<RelayNode> starts = VoiceEnds(flight);
@@ -179,6 +182,8 @@ public class WorldObjectComp_PhobosFlightHf : WorldObjectComp
     {
         if (parent is not AerialVehicleInFlight flight) return null;
         string? reach = FlightRadio.Of(flight)?.Line;
+        // UA33 (Radio 0.366.0): its radios and avionics knocked off the air by a pulse, and when they are back.
+        if (flight.Vehicle is { } aboard && VehiclePulseLines.Of(aboard) is { } pulse) reach = reach == null ? pulse : pulse + "\n" + reach;
         // Radio 0.189.0: when home last heard it.
         string heard = string.Join("\n", LastHeard.Lines(flight));
         return heard.Length == 0 ? reach : reach == null ? heard : reach + "\n" + heard;
