@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using RimWorld;
 using Verse;
@@ -326,7 +327,7 @@ public static class RadioStandingOrders
         int hour = RadioRulesDef.Current.watchTraderHour;
         foreach (Map map in Find.Maps)
         {
-            if (map.IsPlayerHome && GenLocalDate.HourOfDay(map) == hour) TryAskTrader(map);
+            if (WorldPlaces.PlayersPlace(map) && GenLocalDate.HourOfDay(map) == hour) TryAskTrader(map);
         }
     }
 

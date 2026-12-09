@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using Phobos.Framework.Kit;
 using RimWorld;
@@ -98,7 +99,7 @@ public static class RadioNeighbours
     /// </summary>
     public static bool TryAsk(bool forced)
     {
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
+        foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
             if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map)) is { } link && Ask(map, link, forced) is { } heard) return heard;
         if (forced) Messages.Message("PhobosRadioNeighbour_NoneToAsk".Translate().Resolve(), MessageTypeDefOf.RejectInput, historical: false);
         return false;

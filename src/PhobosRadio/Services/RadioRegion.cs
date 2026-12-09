@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using Phobos.Framework.Kit;
 using RimWorld;
@@ -28,7 +29,7 @@ public static class RadioRegion
     public static string? TryOverhear(bool forced)
     {
         var rules = RadioRulesDef.Current;
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
+        foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
         {
             if (RadioWatch.Reaches(map) is not { } listener) continue;
             IReadOnlyList<FactionDoctorLink> reach = RadioDiplomacy.InReach(map);

@@ -85,7 +85,7 @@ public static class RadioRollCall
         RadioRulesDef rules = RadioRulesDef.Current;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome) continue;
+            if (!WorldPlaces.PlayersPlace(map)) continue;
             int hour = GenLocalDate.HourOfDay(map);
             if (!NetworkRule.RollCallHour(hour, rules.rollCallMorningHour, rules.rollCallEveningHour)) continue;
             int stamp = Find.TickManager.TicksGame / GenDate.TicksPerHour;
@@ -244,10 +244,10 @@ public static class RadioForewarnings
         Map? map = fi.parms.target switch
         {
             Map one => one,
-            World => Find.Maps.FirstOrDefault(m => m.IsPlayerHome && RadioGossipHour.HasWorkingStation(m)),
+            World => Find.Maps.FirstOrDefault(m => WorldPlaces.PlayersPlace(m) && RadioGossipHour.HasWorkingStation(m)),
             _ => null,
         };
-        if (map == null || !map.IsPlayerHome || !RadioGossipHour.HasWorkingStation(map)) return false;
+        if (map == null || !WorldPlaces.PlayersPlace(map) || !RadioGossipHour.HasWorkingStation(map)) return false;
         if (!fi.def.Worker.CanFireNow(fi.parms)) return false;
         (int warners, string who) = Warners(def, map);
         if (warners <= 0) return false;
@@ -297,7 +297,7 @@ public static class RadioOverheardRaiders
     {
         if (!RadioMod.Settings.overhearRaiders || RaidHolds.Releasing || fi?.def == null || fi.parms == null) return false;
         if (fi.def.Worker is not IncidentWorker_RaidEnemy worker || fi.parms.forced || fi.parms.quest != null) return false;
-        if (fi.parms.target is not Map map || !map.IsPlayerHome) return false;
+        if (fi.parms.target is not Map map || !WorldPlaces.PlayersPlace(map)) return false;
         if (!worker.CanFireNow(fi.parms) || !RadarWarning.Resolve(worker, fi.parms)) return false;
         PawnsArrivalModeDef mode = fi.parms.raidArrivalMode;
         if (!mode.walkIn && mode.defName != RadarWarning.AirAssaultMode) return false;

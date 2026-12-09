@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using System.Text;
 using Phobos.Framework.Interface;
@@ -188,7 +189,7 @@ public static class RadarBandsView
         int lines = 0;
         foreach (Map home in Find.Maps)
         {
-            if (!home.IsPlayerHome || home.IsPocketMap || RadarBands.Of(home) is not { } page || !page.By.Contains(receiver)) continue;
+            if (!WorldPlaces.PlayersPlace(home) || home.IsPocketMap || RadarBands.Of(home) is not { } page || !page.By.Contains(receiver)) continue;
             RadarBands.Work(home, page);
             Vector3 from = Find.WorldGrid.GetTileCenter(home.Tile);
             foreach (SkyPlace place in page.Places)

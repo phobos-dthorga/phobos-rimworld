@@ -1,4 +1,5 @@
 using System;
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
@@ -128,7 +129,7 @@ public sealed partial class Window_RadioMail
         PhobosListBar<PhobosMessage> bar = InboxBar;
         int homesNow = 0;
         foreach (Map each in Find.Maps)
-            if (each.IsPlayerHome) homesNow++;
+            if (WorldPlaces.PlayersPlace(each)) homesNow++;
         if (lettersVersion != PhobosMail.Version || homesShown != homesNow || !folderRead)
         {
             (lettersVersion, homesShown, folderRead) = (PhobosMail.Version, homesNow, true);
@@ -183,7 +184,7 @@ public sealed partial class Window_RadioMail
         {
             group = "PhobosRadioList_GroupHome".Translate();
             foreach (Map each in Find.Maps)
-                if (each.IsPlayerHome && each.Parent is { } parent)
+                if (WorldPlaces.PlayersPlace(each) && each.Parent is { } parent)
                     filters.Add(new("home", group, "Place_" + parent.ID, parent.LabelCap, message => message.home == parent));
         }
         group = "PhobosRadioList_GroupKind".Translate();

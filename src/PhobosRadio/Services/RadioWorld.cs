@@ -178,7 +178,7 @@ public static class RadioGossipHour
         if (!RadioAir.Live) return;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || GenLocalDate.HourOfDay(map) != WorldRule.GossipHour || !HasWorkingStation(map)) continue;
+            if (!WorldPlaces.PlayersPlace(map) || GenLocalDate.HourOfDay(map) != WorldRule.GossipHour || !HasWorkingStation(map)) continue;
             RadioSilentKey.Memorial(map);
             OpenOn(map);
         }
@@ -393,7 +393,7 @@ public static class RadioWordOfMouth
         if (Find.Maps == null) return;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome) continue;
+            if (!WorldPlaces.PlayersPlace(map)) continue;
             foreach (Verse.AI.Group.Lord lord in map.lordManager.lords)
             {
                 if (lord.faction is not { } faction || faction.IsPlayer || faction.HostileTo(Faction.OfPlayer) || !heard.Add(lord.loadID)) continue;

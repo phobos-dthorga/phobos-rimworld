@@ -1,4 +1,5 @@
 using System;
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
@@ -169,7 +170,7 @@ public class Window_JointResearch : KitPanel
 
     protected override void DrawBody(Rect body, Rect whole)
     {
-        if (!home.IsPlayerHome || !Find.Maps.Contains(home)) { Close(); return; }
+        if (!WorldPlaces.PlayersPlace(home) || !Find.Maps.Contains(home)) { Close(); return; }
         Draw(whole);
     }
 

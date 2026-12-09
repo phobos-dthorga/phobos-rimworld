@@ -123,7 +123,7 @@ public static class RadioDiplomacy
         float least = float.MaxValue;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome) continue;
+            if (!WorldPlaces.PlayersPlace(map)) continue;
             float tiles = from.Valid ? WorldPlaces.TilesApart(from, map.Tile) : 0f;
             if (nearest != null && tiles >= least) continue;
             nearest = map;

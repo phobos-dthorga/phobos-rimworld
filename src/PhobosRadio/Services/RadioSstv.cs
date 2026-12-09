@@ -1,4 +1,5 @@
 using System.Collections;
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Radio.Physics;
@@ -131,7 +132,7 @@ public static class RadioSstv
         double send = 0, hear = 0;
         if (link.Direct is { } direct && RadioData.HasFastModem(direct.A) && RadioData.HasFastModem(direct.B)) (send, hear) = RadioData.InOneChannel(direct);
         int relays = 0;
-        if ((send <= 0 || hear <= 0) && map is { IsPlayerHome: true } && DataWays.Between(map, link.Settlement, called: true) is { } way)
+        if ((send <= 0 || hear <= 0) && WorldPlaces.PlayersPlace(map) && DataWays.Between(map, link.Settlement, called: true) is { } way)
             ((send, hear), relays) = (way.Speed, way.Relays);
         return PictureRule.SwapTicks(rules.sstvTalkTicks, rules.sstvKilobytes * 8000.0, send, hear) is { } ticks && ticks < slow.Ticks
             ? new SstvWay(ticks, true, send, hear, relays) : slow;
@@ -256,7 +257,7 @@ public static class RadioSstv
     {
         var rules = RadioRulesDef.Current;
         if (rules.sstvFriendMtbDays <= 0f || !Rand.MTBEventOccurs(rules.sstvFriendMtbDays, GenDate.TicksPerDay, GenDate.TicksPerHour)) return;
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && RadioNet.For(m).Stations.Any(s => CanSend(s.parent))).InRandomOrder())
+        foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && RadioNet.For(m).Stations.Any(s => CanSend(s.parent))).InRandomOrder())
         {
             if (RadioWatch.Of(map, fresh: true).FirstListener is not { } listener) continue;
             foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned.InRandomOrder())

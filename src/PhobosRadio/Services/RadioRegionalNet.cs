@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using RimWorld;
 using Verse;
@@ -63,7 +64,7 @@ public static class RadioRegionalNet
     public static bool TryRelay(bool forced)
     {
         var rules = RadioRulesDef.Current;
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
+        foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
         {
             List<Pair> pairs = PairsFor(map, rules);
             if (pairs.Count == 0) continue;

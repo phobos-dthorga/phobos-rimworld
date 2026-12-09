@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
@@ -19,7 +20,7 @@ public static class RadioBandReport
         int hour = RadioRulesDef.Current.bandReportHour;
         if (hour < 0) return;
         foreach (Map map in Find.Maps)
-            if (map.IsPlayerHome && GenLocalDate.HourOfDay(map) == hour) Report(map);
+            if (WorldPlaces.PlayersPlace(map) && GenLocalDate.HourOfDay(map) == hour) Report(map);
     }
 
     /// <summary>The report on this map now: why not, or null when it was logged.</summary>

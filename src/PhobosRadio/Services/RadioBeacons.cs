@@ -184,7 +184,7 @@ public static class RadioBeacons
         if (Find.Maps == null) return;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || !WorldPlaces.OnSurface(map.Tile)) continue;
+            if (!WorldPlaces.PlayersPlace(map) || !WorldPlaces.OnSurface(map.Tile)) continue;
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {
                 if (RadioUpgrades.Figure(station.parent, RadioDigital.BeaconMonitor, 0f) < 1f) continue;

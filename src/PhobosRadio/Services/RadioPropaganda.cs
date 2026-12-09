@@ -130,7 +130,7 @@ public static class RadioPropaganda
         var rules = RadioRulesDef.Current;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || !OnAirHours(map, rules)) continue;
+            if (!WorldPlaces.PlayersPlace(map) || !OnAirHours(map, rules)) continue;
             foreach (Station station in StationsFor(map, rules)) Broadcast(map, station, rules);
         }
     }

@@ -1,4 +1,5 @@
 using HarmonyLib;
+using Phobos.Framework.WorldMap;
 using Phobos.Framework.Incidents;
 using RimWorld;
 using RimWorld.Planet;
@@ -26,7 +27,7 @@ public static class RadioNews
         // never held again.
         if (RaidHolds.Releasing) return false;
         if (fi.def.Worker is not IncidentWorker_RaidEnemy || fi.parms.forced || fi.parms.quest != null) return false;
-        if (fi.parms.target is not Map map || !map.IsPlayerHome) return false;
+        if (fi.parms.target is not Map map || !WorldPlaces.PlayersPlace(map)) return false;
         if (!fi.def.Worker.CanFireNow(fi.parms)) return false;
         if (WarningAlly(map) is not { } ally) return false;
         // Radio 0.73.0 (RN4b; docs/development/radio-life-on-the-air.md): an ally's warning is heard only if someone listens; one nobody hears is missed (logged), and the raid comes as the game sends it.

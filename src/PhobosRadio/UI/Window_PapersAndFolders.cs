@@ -1,4 +1,5 @@
 using System;
+using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
@@ -322,7 +323,7 @@ public class Dialog_RenameFolder : Dialog_Rename<PaperFolder>
 /// <summary>The button that opens the papers of a home: on a paper, on a folder and on a bookcase with either.</summary>
 public static class PapersGizmo
 {
-    public static Gizmo? For(Map? map, Book? from) => map is not { IsPlayerHome: true } ? null : new Command_Action
+    public static Gizmo? For(Map? map, Book? from) => !WorldPlaces.PlayersPlace(map) ? null : new Command_Action
     {
         defaultLabel = "PhobosRadioPapers_Gizmo".Translate(),
         defaultDesc = "PhobosRadioPapers_GizmoDesc".Translate(),

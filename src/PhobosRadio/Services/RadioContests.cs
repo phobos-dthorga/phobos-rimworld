@@ -113,7 +113,7 @@ public static class RadioContests
     {
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || (SpacePath.InSpace(map.Tile) ? def.Skywave && !def.bands.Any(Upward) : def.onlyWithHomeInOrbit)) continue;
+            if (!WorldPlaces.PlayersPlace(map) || (SpacePath.InSpace(map.Tile) ? def.Skywave && !def.bands.Any(Upward) : def.onlyWithHomeInOrbit)) continue;
             if (RadioNet.For(map).Stations.Any(s => s.Bands.Any(def.bands.Contains))) return true;
         }
         return false;

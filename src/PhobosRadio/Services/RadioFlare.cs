@@ -1,4 +1,5 @@
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -109,7 +110,7 @@ public static class RadioFlare
         bool begins = on && wasOn == false;
         wasOn = on;
         if (!begins) return;
-        bool hf = Find.Maps.Any(map => map.IsPlayerHome && RadioNet.For(map).Stations.Any(s => s.Bands.Any(b => b.path == BandPath.Hf)));
+        bool hf = Find.Maps.Any(map => WorldPlaces.PlayersPlace(map) && RadioNet.For(map).Stations.Any(s => s.Bands.Any(b => b.path == BandPath.Hf)));
         if (!hf) return;
         Find.LetterStack.ReceiveLetter("PhobosRadioFlare_Label".Translate(), "PhobosRadioFlare_Text".Translate(), LetterDefOf.NegativeEvent);
         if (Seen.Wants("radio.flare-letter", null)) Seen.Note("radio.flare-letter");

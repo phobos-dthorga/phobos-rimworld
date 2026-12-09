@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
@@ -37,7 +38,7 @@ public sealed partial class Window_RadioMail
     public static void OpenRoad(string key)
     {
         if (LastHeard.WithKey(key) is not { } track) return;
-        Map? at = track.home is { HasMap: true } heard && heard.Map.IsPlayerHome ? heard.Map : Find.CurrentMap is { IsPlayerHome: true } here ? here : Find.AnyPlayerHomeMap;
+        Map? at = track.home is { HasMap: true } heard && WorldPlaces.PlayersPlace(heard.Map) ? heard.Map : Find.CurrentMap is { } here && WorldPlaces.PlayersPlace(here) ? here : Find.AnyPlayerHomeMap;
         if (at == null) return;
         Window_RadioMail window = Shown(at);
         window.SetHome(at);

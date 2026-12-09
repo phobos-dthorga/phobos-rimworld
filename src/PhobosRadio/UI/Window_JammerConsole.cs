@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Kit;
@@ -270,7 +271,7 @@ public sealed class Window_JammerConsole : KitPanel
         ours.SortByDescending(static x => x.Raise);
         // Radio 0.248.0 (JAM9): the pirate and propaganda stations this home hears, every two seconds with the list.
         pirates.Clear();
-        if (RadioPropaganda.On && map.IsPlayerHome)
+        if (RadioPropaganda.On && WorldPlaces.PlayersPlace(map))
         {
             RadioRulesDef rules = RadioRulesDef.Current;
             bool onAir = RadioPropaganda.OnAirHours(map, rules);

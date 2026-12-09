@@ -48,7 +48,7 @@ public static class RadioGuests
         var rules = RadioRulesDef.Current;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || RadioNet.For(map).Stations.Count == 0) continue;
+            if (!WorldPlaces.PlayersPlace(map) || RadioNet.For(map).Stations.Count == 0) continue;
             if (GenLocalDate.HourOfDay(map) == rules.guestCallHour) GuestsCallHome(map, rules);
             if (RadioMod.Settings.prisonerCalls) PrisonersLook(map, rules);
         }

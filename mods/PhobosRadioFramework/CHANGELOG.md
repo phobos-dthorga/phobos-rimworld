@@ -5,6 +5,17 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.362.0] - 2026-12-09 - Draft
+
+### Changed
+
+- **A camp is a full radio place** (your word of 9 Dec 2026, with phones, PDAs and laptops coming). Everything the radio does at a
+  home now works at a camp, or any other place your faction holds: the radio mail windows, the price list, joint research and the
+  research net, papers and folders; radar pictures and alerts; and the radio's daily life, such as roll calls, the gossip hour,
+  news, trade and weather nets, regional calls, guests, strange signals, picture transmissions (SSTV), propaganda, contests and
+  beacons. Requests made over a call can go to the camp too, and enemy radars can find it. Mail carried by hand is still delivered
+  to your homes only.
+
 ## [0.359.1] - 2026-12-09 - Draft
 
 ### Fixed

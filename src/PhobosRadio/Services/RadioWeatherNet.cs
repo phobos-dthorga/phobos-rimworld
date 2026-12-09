@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using Verse;
 
@@ -23,7 +24,7 @@ public static class RadioWeatherNet
         if (!RadioMod.Settings.forewarnings || rules.weatherNetConditions == null) return;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome) continue;
+            if (!WorldPlaces.PlayersPlace(map)) continue;
             List<GameCondition> active = map.gameConditionManager.ActiveConditions;
             bool first = !known.TryGetValue(map, out var seen);
             if (first) known[map] = seen = new HashSet<GameCondition>();

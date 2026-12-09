@@ -54,7 +54,7 @@ public static class RadarFounderStartup
         RadarTargets.Register(new SkyTrafficTargets());
         // Radio 0.206.0 (docs/development/remote-power.md): what a finished site would take from a power line, and talking to a town about one by radio.
         PowerLinePlaces.Register(static place => place is WorldObject_PhobosRadarSite site ? site.WantsFromLine : 0f);
-        PowerTowns.RegisterCaller(static town => Find.Maps.Exists(map => map.IsPlayerHome && RadioDiplomacy.InReach(map).Any(link => link.Faction == town.Faction)));
+        PowerTowns.RegisterCaller(static town => Find.Maps.Exists(map => WorldPlaces.PlayersPlace(map) && RadioDiplomacy.InReach(map).Any(link => link.Faction == town.Faction)));
         CaravanHands.Elsewhere = static place => place is Outpost outpost ? outpost.AllPawns : null;
         PowerTowns.ConsoleCounts = static () => !RadioMod.Settings.consoleNeedsReach;
     }
@@ -106,7 +106,7 @@ public static class RadarFounding
     {
         int hostile = Find.WorldObjects.Settlements.Count(town => town.Faction is { IsPlayer: false } faction && faction.HostileTo(Faction.OfPlayer) && WorldPlaces.SameLayer(tile, town.Tile)
             && OverHorizon.InView(tile, facing, Find.WorldGrid.GetTileCenter(town.Tile)));
-        List<string> homes = Find.Maps.Where(map => map.IsPlayerHome && !map.IsPocketMap && WorldPlaces.SameLayer(tile, map.Tile) && OverHorizon.InView(tile, facing, Find.WorldGrid.GetTileCenter(map.Tile)))
+        List<string> homes = Find.Maps.Where(map => WorldPlaces.PlayersPlace(map) && !map.IsPocketMap && WorldPlaces.SameLayer(tile, map.Tile) && OverHorizon.InView(tile, facing, Find.WorldGrid.GetTileCenter(map.Tile)))
             .Select(static map => (string)map.Parent.LabelCap).ToList();
         string text = "PhobosRadarSite_SideTowns".Translate(hostile.Named("COUNT")).Resolve();
         return homes.Count == 0 ? text : text + ", " + homes.ToCommaList(useAnd: true);
@@ -166,7 +166,7 @@ public class WorldComponent_PhobosRadarSiteView : WorldComponent
                 else if (site.Role == RadarSiteRole.Receiver) Watched(site.Tile, site.Facing);
                 if (!OverHorizon.HasPartner(site)) Between(site.Tile);
                 break;
-            case MapParent { HasMap: true } home when home.Map.IsPlayerHome && home.Map.GetComponent<MapComponent_PhobosRadar>() is { } picture:
+            case MapParent { HasMap: true } home when WorldPlaces.PlayersPlace(home.Map) && home.Map.GetComponent<MapComponent_PhobosRadar>() is { } picture:
                 foreach (OverHorizonPicture far in picture.OverHorizonPictures)
                     if (far.Coming) Watched(far.Receiver.Tile, far.Receiver.Facing);
                 break;

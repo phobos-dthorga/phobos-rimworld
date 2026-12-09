@@ -58,7 +58,7 @@ public static class EnemyRadars
         RadioRulesDef rules = RadioRulesDef.Current;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || !WorldPlaces.SameLayer(map.Tile, site) || WorldPlaces.TilesApart(map.Tile, site) is var tiles && tiles > radarTiles) continue;
+            if (!WorldPlaces.PlayersPlace(map) || !WorldPlaces.SameLayer(map.Tile, site) || WorldPlaces.TilesApart(map.Tile, site) is var tiles && tiles > radarTiles) continue;
             double highest = MapComponent_PhobosRadar.For(map).HighestWorkingMetres;
             if (highest <= 0.0 || MapComponent_PhobosRadar.Shadowed(map.Tile, site, highest, SkyRule.AntennaMetres, tiles * rules.radarMetresPerWorldTile, rules)) continue;
             if (Seen.Wants("radio.enemy-radar-heard")) Seen.Note("radio.enemy-radar-heard", null, tiles.ToString("0.0") + " tiles off");
@@ -80,7 +80,7 @@ public sealed class SkyDanger_OwnBatteries : SkyDanger
         if (!FrameworkMod.Settings.friendlyFire || way.Traveller.Of.IsPlayer || way.Traveller.Of.HostileTo(Faction.OfPlayer)) yield break;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || way.TilesFrom(map.Tile, out double share) > def.reachTiles || map.GetComponent<MapComponent_PhobosAirDefence>() is not { } defence || defence.ReadyFor(way.Traveller.Metres) == null) continue;
+            if (!WorldPlaces.PlayersPlace(map) || way.TilesFrom(map.Tile, out double share) > def.reachTiles || map.GetComponent<MapComponent_PhobosAirDefence>() is not { } defence || defence.ReadyFor(way.Traveller.Metres) == null) continue;
             var picture = MapComponent_PhobosRadar.For(map);
             double chance = def.chance * (picture.HighestWorkingMetres > 0.0 ? Answered : 1.0) * (picture.WatchSkill() != null ? Watched : 1.0) * way.Traveller.ChanceFactor;
             yield return new SkyThreat(def, "PhobosSkyDanger_Own".Translate(map.Parent.LabelCap.Named("PLACE")).Resolve(), Faction.OfPlayer, chance, share, Mistake: true)

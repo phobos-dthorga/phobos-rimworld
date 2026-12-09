@@ -578,7 +578,7 @@ public static class RadioQsl
         if ((!cards.Any(card => !card.Delivered) && awards.All(certificatesPosted.Contains) && contestCertificates.Count == 0) || Find.Maps == null) return;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome) continue;
+            if (!WorldPlaces.PlayersPlace(map)) continue;
             foreach (Verse.AI.Group.Lord lord in map.lordManager.lords)
             {
                 if (lord.faction is not { } faction || faction.IsPlayer || faction.HostileTo(Faction.OfPlayer) || postedBy.Contains(lord.loadID)) continue;

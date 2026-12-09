@@ -31,7 +31,7 @@ public static class WorldPlaces
     /// a home (<see cref="Map.IsPlayerHome"/> says no). For what works wherever the player has set up (radio contact, reach, relays); what
     /// truly means home (mail delivery, visitors, debts, letters) still asks <see cref="Map.IsPlayerHome"/>. Two field reads, nothing kept.
     /// </summary>
-    public static bool PlayersPlace(Map? map) =>
+    public static bool PlayersPlace([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] Map? map) =>
         map != null && (map.IsPlayerHome || !map.IsPocketMap && map.Parent != null && map.ParentFaction is { IsPlayer: true });
 
     /// <summary>

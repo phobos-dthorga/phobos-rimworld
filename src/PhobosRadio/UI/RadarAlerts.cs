@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using System.Text;
 using Phobos.Radio.Services;
@@ -86,7 +87,7 @@ public class Alert_PhobosRadarRoofed : Alert
         culprits.Clear();
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || map.GetComponent<MapComponent_PhobosRadar>() is not { } picture) continue;
+            if (!WorldPlaces.PlayersPlace(map) || map.GetComponent<MapComponent_PhobosRadar>() is not { } picture) continue;
             foreach (CompRadar radar in picture.Radars)
                 if (radar.Roofed && radar.parent.Faction == Faction.OfPlayer) culprits.Add(radar.parent);
         }

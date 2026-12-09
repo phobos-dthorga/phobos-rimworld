@@ -1,4 +1,5 @@
 using System;
+using Phobos.Framework.WorldMap;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Radio.Services;
@@ -43,7 +44,7 @@ public class Window_ResearchNet : KitPanel
 
     protected override void DrawBody(Rect inRect, Rect whole)
     {
-        if (!home.IsPlayerHome || !Find.Maps.Contains(home)) { Close(); return; }
+        if (!WorldPlaces.PlayersPlace(home) || !Find.Maps.Contains(home)) { Close(); return; }
         Draw(inRect);
     }
 

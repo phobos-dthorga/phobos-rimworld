@@ -41,12 +41,12 @@ public class WorldComponent_PhobosRadarView : WorldComponent
     public override void WorldComponentUpdate()
     {
         if (!WorldRendererUtility.WorldSelected) return;
-        Map? selected = Find.WorldSelector.FirstSelectedObject is MapParent { HasMap: true, Map.IsPlayerHome: true } parent ? parent.Map : null;
+        Map? selected = Find.WorldSelector.FirstSelectedObject is MapParent { HasMap: true } parent && WorldPlaces.PlayersPlace(parent.Map) ? parent.Map : null;
         keys.Clear();
         int marked = 0;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || !WorldPlaces.OnSurface(map.Tile) || map.GetComponent<MapComponent_PhobosRadar>() is not { } picture || RadarTracks.Of(map) is not { } tracks) continue;
+            if (!WorldPlaces.PlayersPlace(map) || !WorldPlaces.OnSurface(map.Tile) || map.GetComponent<MapComponent_PhobosRadar>() is not { } picture || RadarTracks.Of(map) is not { } tracks) continue;
             int? then = tracks.Wound;
             if (then == null && !picture.AnyEyes) continue;
             List<RadarContact> contacts = then is { } past ? tracks.Then(past) : picture.Contacts();

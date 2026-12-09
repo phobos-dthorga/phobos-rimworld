@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using System.Linq;
 using System.Text;
 using RimWorld;
@@ -60,7 +61,7 @@ public static class RadioStrangeSignals
         float chance = rules.strangeChancePerLevel * (Level + 1);
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || GenLocalDate.HourOfDay(map) != rules.strangeHour || RadioNet.For(map).Stations.Count == 0) continue;
+            if (!WorldPlaces.PlayersPlace(map) || GenLocalDate.HourOfDay(map) != rules.strangeHour || RadioNet.For(map).Stations.Count == 0) continue;
             if (Rand.Chance(chance)) Hear(map);
         }
     }

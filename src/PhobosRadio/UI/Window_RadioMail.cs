@@ -82,8 +82,8 @@ public sealed partial class Window_RadioMail : KitPanel
     /// <summary>Opens the mail at a message, wherever the player is: the Framework's alert and letters ask for this (<see cref="PhobosMail.Reader"/>).</summary>
     public static void Open(PhobosMessage? message)
     {
-        Map? at = message?.home is { HasMap: true } theirs && theirs.Map.IsPlayerHome ? theirs.Map
-            : Find.CurrentMap is { IsPlayerHome: true } here ? here : Find.AnyPlayerHomeMap;
+        Map? at = message?.home is { HasMap: true } theirs && WorldPlaces.PlayersPlace(theirs.Map) ? theirs.Map
+            : Find.CurrentMap is { } here && WorldPlaces.PlayersPlace(here) ? here : Find.AnyPlayerHomeMap;
         if (at == null)
         {
             // With no home at all there is no desk to read it at: the words alone.
@@ -186,7 +186,7 @@ public sealed partial class Window_RadioMail : KitPanel
         mapWays.Clear();
         var shown = new HashSet<WorldObject>();
         foreach (Map each in Find.Maps)
-            if (each.IsPlayerHome && each.Parent is { } own && shown.Add(own))
+            if (WorldPlaces.PlayersPlace(each) && each.Parent is { } own && shown.Add(own))
                 mapPlaces.Add(new MailMapPlace(own, own.LabelCap, own.Faction?.Color ?? Color.white, true, PhobosMail.UnreadAt(own), "PhobosRadioPost_MapHomeTip".Translate(own.LabelCap.Named("HOME")).Resolve()));
         void Town(WorldObject town, bool reached)
         {
@@ -224,7 +224,7 @@ public sealed partial class Window_RadioMail : KitPanel
 
     protected override void DrawBody(Rect body, Rect whole)
     {
-        if (!home.IsPlayerHome || !Find.Maps.Contains(home)) { Close(); return; }
+        if (!WorldPlaces.PlayersPlace(home) || !Find.Maps.Contains(home)) { Close(); return; }
         Draw(whole);
     }
 
@@ -281,7 +281,7 @@ public sealed partial class Window_RadioMail : KitPanel
     /// <summary>Which home's desk this is, where the colony has more than one.</summary>
     void HomeButton(Rect rect)
     {
-        List<Map> all = Find.Maps.Where(each => each.IsPlayerHome).ToList();
+        List<Map> all = Find.Maps.Where(each => WorldPlaces.PlayersPlace(each)).ToList();
         if (all.Count < 2 || !Widgets.ButtonText(rect, "PhobosRadioPost_AtHome".Translate(home.Parent.LabelCap.Named("HOME")).Resolve().Truncate(rect.width - 12f))) return;
         Find.WindowStack.Add(new FloatMenu(all.Select(each => new FloatMenuOption(each.Parent.LabelCap, () => SetHome(each))).ToList()));
     }
@@ -326,7 +326,7 @@ public sealed partial class Window_RadioMail : KitPanel
             kindsTick = asksTick = readTick = -99999;
         }
         else if (places.Contains(at)) WriteTo(at, MailGrade.Routine);
-        else if (at is { HasMap: true } && at.Map.IsPlayerHome) SetHome(at.Map);
+        else if (at is { HasMap: true } && WorldPlaces.PlayersPlace(at.Map)) SetHome(at.Map);
         else Messages.Message("PhobosRadioMail_NoneServesBoth".Translate(at.LabelCap.Named("TOWN")), at, MessageTypeDefOf.RejectInput, historical: false);
     }
 

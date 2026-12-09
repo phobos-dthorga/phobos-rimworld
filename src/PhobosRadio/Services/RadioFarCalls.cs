@@ -40,7 +40,7 @@ public static class RadioFarCalls
     public static string? TryCall()
     {
         RadioRulesDef rules = RadioRulesDef.Current;
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
+        foreach (Map map in Find.Maps.Where(m => WorldPlaces.PlayersPlace(m) && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
         {
             var far = RadioDiplomacy.InReach(map).Where(link => link.Band is { path: BandPath.Hf }
                 && WorldPlaces.TilesApart(map.Tile, link.Settlement.Tile) > rules.factionSearchTiles).ToList();

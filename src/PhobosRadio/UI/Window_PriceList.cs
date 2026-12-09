@@ -57,7 +57,7 @@ public sealed class Window_PriceList : KitPanel
 
     protected override void DrawBody(Rect inRect, Rect whole)
     {
-        if (!home.IsPlayerHome || !Find.Maps.Contains(home)) { Close(); return; }
+        if (!WorldPlaces.PlayersPlace(home) || !Find.Maps.Contains(home)) { Close(); return; }
         Draw(inRect);
     }
 
