@@ -34,7 +34,8 @@ beneath, the links' made-up rain from the place's yearly rainfall, where before 
 sizes wait for a drone of ours (UA19, later): any Def can already set `radarSquareMetres`, so nothing is missing for it but the drone.
 UA11's "missions avoid heavy rain" waits for a rule in which rain harms or slows an aircraft; with none, avoiding it would only lengthen
 the flight. Jamming over the world map, away from any map, is not modelled for a carried radar.) **UA12 already stood**: every aircraft's
-transponder comes answering friends only, crewless or not (`Transponder`, FDP14), and only the player's own switch changes it.
+transponder comes answering friends only, crewless or not (`Transponder`, FDP14), and only the player's own switch changes it. **UA8's picture is queued** (10 Dec 2026): the heat camera turret's paid request, `assets/phobos-framework/requests/heat-camera-paid.json`, two tries,
+waits in `config/art.json` for the owner to run and pick; the turret is built once its picture is picked.
 **Every row is to be built** over time, one slice at a
 time (the owner, 8 Dec 2026). Today a crewless aircraft can only fly a round between places
 ([autonomous vehicles, crewless rounds](autonomous-vehicles.md#crewless-rounds-framework-03100), Framework 0.310.0).
