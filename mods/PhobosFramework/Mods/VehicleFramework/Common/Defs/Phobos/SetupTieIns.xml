@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What D'thorga Vehicle Systems does with other authors' mods, one plain line each, for the setup wizard's "What we found" step (round two; the owner's card
+       of 10 Dec 2026, "every tie-in, one line"; docs/development/first-load-setup-wizard.md). A line shows only while every mod it names is
+       loaded. The register of tie-ins is docs/development/tie-in-register.md. The parts lines follow VehicleSystems/PartSupplies.xml, the one
+       table that both building and repairs draw from; the "Parts for building" question chooses whether other mods' parts are used. -->
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_VehicleSystemsEveryVehicle</defName>
+    <description>Every vehicle, from any mod, gets real systems: how it drives, uses fuel, wears and is repaired all change, unless you keep them to D'thorga vehicles.</description>
+    <packageIds><li>SmashPhil.VehicleFramework</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_FrameworkRimThunderParts</defName>
+    <description>Its engines, gearboxes, wheels, fuel tanks and heavy castings go into our vehicles and buildings, and into their repairs, in place of ours.</description>
+    <packageIds><li>rimthunder.core</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_FrameworkVveParts</defName>
+    <description>Its engine blocks, gearboxes, wheels, suspension, radiators, batteries, alternators, wiring, fuel tanks and exhausts go into our vehicles and buildings, and into their repairs, in place of ours.</description>
+    <packageIds><li>OskarPotocki.VanillaVehiclesExpanded</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_FrameworkRimefellerParts</defName>
+    <description>Its synthylene makes hose sets, and its fibre composite makes rotor blades, in place of ours.</description>
+    <packageIds><li>dubwise.rimefeller</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_FrameworkGravshipOxygen</defName>
+    <description>Its oxygen canisters go into the oxygen stores our vehicles and buildings are built with, in place of ours.</description>
+    <packageIds><li>vanillaexpanded.gravship</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+</Defs>

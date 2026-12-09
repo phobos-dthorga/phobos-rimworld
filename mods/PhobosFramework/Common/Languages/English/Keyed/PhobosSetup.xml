@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The setup wizard (Framework 0.362.0; round two, the owner's cards of 10 Dec 2026; docs/development/first-load-setup-wizard.md). -->
+  <PhobosFramework_SetupButton>Setup and introduction</PhobosFramework_SetupButton>
+  <PhobosFramework_SetupButtonDesc>Opens the setup wizard again with everything in it: the D'thorga mods you have, how they work with your other mods, and every question, as you last answered it.</PhobosFramework_SetupButtonDesc>
+
+  <PhobosFramework_SetupStepWelcome>Welcome</PhobosFramework_SetupStepWelcome>
+  <PhobosFramework_SetupStepFound>What we found</PhobosFramework_SetupStepFound>
+  <PhobosFramework_SetupStepStyle>How you play</PhobosFramework_SetupStepStyle>
+  <PhobosFramework_SetupStepReview>Review</PhobosFramework_SetupStepReview>
+  <PhobosFramework_SetupStepOf>Step {STEP} of {COUNT}</PhobosFramework_SetupStepOf>
+
+  <PhobosFramework_SetupWelcomeTitle>Welcome to D'thorga</PhobosFramework_SetupWelcomeTitle>
+  <PhobosFramework_SetupWelcome>This sets up the D'thorga mods you have. First, what they are and how they work with the other mods you have loaded. Then a few questions, chosen by which mods you have: how you like to play, and the choices worth making before a colony begins. Some answers lead to more questions, and some to none.\n\nEvery choice here is also in Options > Mod settings, where you can change it later. "Skip setup" keeps your settings as they are.</PhobosFramework_SetupWelcome>
+  <PhobosFramework_SetupWelcomeAgain>Something is new since you last finished this: a question, a mod of ours, or a mod we work with that you have added. Only what is new is asked; everything else stays as you set it.\n\n"Skip setup" keeps your settings as they are.</PhobosFramework_SetupWelcomeAgain>
+  <PhobosFramework_SetupWelcomeEverything>Everything is here: each mod of ours, each mod we work with, and each question for the mods you have, with the answers you gave last time. Change what you like, then press Finish on the last step.\n\n"Skip setup" keeps your settings as they are.</PhobosFramework_SetupWelcomeEverything>
+  <PhobosFramework_SetupModsFound>You have {COUNT} mods loaded, {OURS} of them ours. Ours work with the others in {TIEINS} ways worth knowing.</PhobosFramework_SetupModsFound>
+
+  <PhobosFramework_SetupFoundTitle>What we found</PhobosFramework_SetupFoundTitle>
+  <PhobosFramework_SetupFoundOurs>Your D'thorga mods</PhobosFramework_SetupFoundOurs>
+  <PhobosFramework_SetupFoundTieIns>How ours work with your other mods</PhobosFramework_SetupFoundTieIns>
+  <PhobosFramework_SetupFoundTieInsText>Only for the mods you have loaded. Click a mod of ours to show or hide its list.</PhobosFramework_SetupFoundTieInsText>
+  <PhobosFramework_SetupFoundFoldDesc>Click to show or hide.</PhobosFramework_SetupFoundFoldDesc>
+  <PhobosFramework_SetupFoundStandsDown>steps back</PhobosFramework_SetupFoundStandsDown>
+  <PhobosFramework_SetupFoundStandsDownDesc>Where the other mod does the same thing, ours steps back and leaves it to theirs.</PhobosFramework_SetupFoundStandsDownDesc>
+  <PhobosFramework_SetupGuide>Read its player guide</PhobosFramework_SetupGuide>
+  <PhobosFramework_SetupGuideDesc>Opens this mod's chapter of the player guide in your web browser.</PhobosFramework_SetupGuideDesc>
+
+  <PhobosFramework_SetupStyleTitle>How do you like to play?</PhobosFramework_SetupStyleTitle>
+  <PhobosFramework_SetupStyleText>Your answer picks a first answer to each question that follows, unless you have already chosen its settings; you can change any of them. Picking a style here changes every answer you have not picked yourself in this window.</PhobosFramework_SetupStyleText>
+  <PhobosFramework_SetupStyleGentle>Gentle</PhobosFramework_SetupStyleGentle>
+  <PhobosFramework_SetupStyleGentleDesc>Fewer ways to lose things: where a question has an easier answer, it is picked.</PhobosFramework_SetupStyleGentleDesc>
+  <PhobosFramework_SetupStyleStandard>Standard</PhobosFramework_SetupStyleStandard>
+  <PhobosFramework_SetupStyleStandardDesc>As the mods are made to be played: each question's recommended answer.</PhobosFramework_SetupStyleStandardDesc>
+  <PhobosFramework_SetupStyleHarsh>Harsh</PhobosFramework_SetupStyleHarsh>
+  <PhobosFramework_SetupStyleHarshDesc>Closer to the real thing, losses included: where a question has a harsher answer, it is picked.</PhobosFramework_SetupStyleHarshDesc>
+
+  <PhobosFramework_SetupFrom>From {MOD}</PhobosFramework_SetupFrom>
+  <PhobosFramework_SetupRecommended>(recommended)</PhobosFramework_SetupRecommended>
+  <PhobosFramework_SetupMarkRecommended>recommended</PhobosFramework_SetupMarkRecommended>
+  <PhobosFramework_SetupMarkRestart>needs a restart</PhobosFramework_SetupMarkRestart>
+  <PhobosFramework_SetupRiskLow>low risk</PhobosFramework_SetupRiskLow>
+  <PhobosFramework_SetupRiskModerate>moderate risk</PhobosFramework_SetupRiskModerate>
+  <PhobosFramework_SetupRiskHigh>high risk</PhobosFramework_SetupRiskHigh>
+  <PhobosFramework_SetupRiskDesc>How much you could lose with this on: low is a slow loss you are warned of, high is a whole thing or a person at once.</PhobosFramework_SetupRiskDesc>
+  <PhobosFramework_SetupOwnMix>Now: your own mix, set one by one.</PhobosFramework_SetupOwnMix>
+  <PhobosFramework_SetupShowEach>Show each setting</PhobosFramework_SetupShowEach>
+  <PhobosFramework_SetupShowEachDesc>Shows every setting this question's answers set, so you can choose each one yourself.</PhobosFramework_SetupShowEachDesc>
+  <PhobosFramework_SetupOn>On</PhobosFramework_SetupOn>
+  <PhobosFramework_SetupOff>Off</PhobosFramework_SetupOff>
+
+  <PhobosFramework_SetupFinishTitle>Ready</PhobosFramework_SetupFinishTitle>
+  <PhobosFramework_SetupChanged>What you changed</PhobosFramework_SetupChanged>
+  <PhobosFramework_SetupChange>{SETTING}: {WAS} to {NOW}</PhobosFramework_SetupChange>
+  <PhobosFramework_SetupNoChanges>Nothing changed: your settings stay as they were.</PhobosFramework_SetupNoChanges>
+  <PhobosFramework_SetupRestartNote>Some of these take effect after a restart: the game asks when you press Finish.</PhobosFramework_SetupRestartNote>
+  <PhobosFramework_SetupFinishText>Open this again at any time from Options > Mod settings > D'thorga Framework, General page: "Setup and introduction". Every setting is there too, with a search box.</PhobosFramework_SetupFinishText>
+  <PhobosFramework_SetupBack>Back</PhobosFramework_SetupBack>
+  <PhobosFramework_SetupNext>Next</PhobosFramework_SetupNext>
+  <PhobosFramework_SetupFinish>Finish</PhobosFramework_SetupFinish>
+  <PhobosFramework_SetupSkip>Skip setup</PhobosFramework_SetupSkip>
+  <PhobosFramework_SetupSkipDesc>Close without changing anything: every setting goes back to what it was when this opened. It opens again by itself only when something is new.</PhobosFramework_SetupSkipDesc>
+</LanguageData>

@@ -48,4 +48,15 @@
   <PhobosKit_SampleSwitch>A switch</PhobosKit_SampleSwitch>
   <PhobosKit_SampleTimeStrip>Together they cover {COVERED}; the longest gap is {GAP}, over the end into the start.</PhobosKit_SampleTimeStrip>
   <PhobosKit_SampleMissing>A picture that cannot be found shows this mark, so a missing file is seen and named, not hidden.</PhobosKit_SampleMissing>
+  <PhobosKit_PieceSteps>Steps worked through in order: done, here and ahead</PhobosKit_PieceSteps>
+  <PhobosKit_PieceChoices>Answers to choose from: cards with a line each, or a strip of short ones</PhobosKit_PieceChoices>
+  <PhobosKit_SampleStep>Step {NUMBER}</PhobosKit_SampleStep>
+  <PhobosKit_SampleChoice>Answer {NUMBER}</PhobosKit_SampleChoice>
+  <PhobosKit_SampleChoiceText>A line or two saying what this answer means.</PhobosKit_SampleChoiceText>
+  <PhobosKit_SampleMark>recommended</PhobosKit_SampleMark>
+  <!-- The restart prompt (KitRestart), shared by the settings window and the setup wizard. -->
+  <PhobosKit_RestartAtMenu>These changes take effect when the game next starts:\n\n{SETTINGS}\n\nRestart the game now?</PhobosKit_RestartAtMenu>
+  <PhobosKit_RestartInGame>These changes take effect when the game next starts:\n\n{SETTINGS}\n\nSave your game and restart it when it suits you. Until then, the game carries on as before.</PhobosKit_RestartInGame>
+  <PhobosKit_RestartNow>Restart now</PhobosKit_RestartNow>
+  <PhobosKit_RestartLater>Later</PhobosKit_RestartLater>
 </LanguageData>

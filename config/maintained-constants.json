@@ -10,7 +10,7 @@
     "PhobosFactoryAdditions.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.17.2",
+      "value": "0.18.0",
       "description": "D'thorga Factory Additions's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.570.0",
+      "value": "0.571.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -110,7 +110,7 @@
     "PhobosMedical.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.48.1",
+      "value": "0.49.0",
       "description": "D'thorga Medical's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -154,7 +154,7 @@
     "PhobosPatches.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.61.2",
+      "value": "0.61.3",
       "description": "D'thorga Patches's version: About.xml, src/PhobosPatches.props (every part's projects and their PatchesPart.ModVersion read it), both READMEs and its Workshop page",
       "targets": [
         {
@@ -186,7 +186,7 @@
     "PhobosRadioFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.372.0",
+      "value": "0.373.0",
       "description": "D'thorga Radio Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -238,7 +238,7 @@
     "PhobosVehicles.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.149.0",
+      "value": "0.150.0",
       "description": "D'thorga Vehicles's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -266,7 +266,7 @@
     "PhobosWaterTap.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.3.2",
+      "value": "0.4.0",
       "description": "D'thorga Water Tap's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -298,7 +298,7 @@
     "PhobosFarming.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.12.1",
+      "value": "0.13.0",
       "description": "D'thorga Farming's version: About.xml, its project, its ModVersion constant and both READMEs and its Workshop page",
       "targets": [
         {
@@ -334,7 +334,7 @@
     "PhobosWeather.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.2.1",
+      "value": "0.3.0",
       "description": "D'thorga Weather's version: About.xml, both READMEs and its Workshop page (the mod has no project of its own)",
       "targets": [
         {
@@ -362,7 +362,7 @@
     "PhobosChemistry.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.1.1",
+      "value": "0.2.0",
       "description": "D'thorga Chemistry's version: About.xml, both READMEs and its Workshop page (the mod has no project of its own)",
       "targets": [
         {

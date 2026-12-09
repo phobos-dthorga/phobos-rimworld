@@ -9,7 +9,7 @@ and new bills, from neutroamine out of human meat to other mods' drug lab recipe
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.17.2, built 8 December 2026 for House D'thorga. **Seen working in game:** the human-meat bill (owner, 28 October 2026),
+Version 0.18.0, built 10 December 2026 for House D'thorga. **Seen working in game:** the human-meat bill (owner, 28 October 2026),
 the drug lab bills appearing on their machines (29 October 2026), belts taking from switched-on storage only when they point away
 from it (29 and 30 October 2026), a bill with no recipe taken off a machine (10 November 2026), and a deep hopper taking four
 stacks of output. Two of these passed only in part.

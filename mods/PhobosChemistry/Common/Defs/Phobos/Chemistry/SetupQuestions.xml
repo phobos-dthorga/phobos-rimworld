@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Chemistry's question in the setup wizard (round two; docs/development/first-load-setup-wizard.md, the owner's cards of 10 Dec
+       2026). The setting is D'thorga Framework's (FrameworkMod.RegisterSetup), asked only with this mod, whose machines are the ones that wear. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_PlantPartsWear</defName>
+    <label>Should the parts of working machines wear?</label>
+    <description>The parts of a lime kiln, a hydrogen cell and the like wear as they work, catalysts age and the machine drifts out of adjustment. Builders mend them and researchers set them right.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>60</order>
+    <gentle>false</gentle>
+    <setting>framework.plantPartsWear</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

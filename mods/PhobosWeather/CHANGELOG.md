@@ -4,6 +4,13 @@ Maintained from 5 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **Its setup page is now two questions** in the setup wizard: where the weather card stands, and whether you are warned of frost.
+  Its questions need D'thorga Framework 0.571.0.
+
 ## [0.2.1] - 2026-12-08 - Draft
 
 ### Changed

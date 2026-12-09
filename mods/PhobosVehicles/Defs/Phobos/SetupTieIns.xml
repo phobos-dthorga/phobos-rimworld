@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What D'thorga Vehicles does with other authors' mods, one plain line each, for the setup wizard's "What we found" step (round two; the owner's card
+       of 10 Dec 2026, "every tie-in, one line"; docs/development/first-load-setup-wizard.md). A line shows only while every mod it names is
+       loaded. The register of tie-ins is docs/development/tie-in-register.md. -->
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_VehiclesOthersMatch</defName>
+    <description>Other mods' vehicles you already drive get the systems that match what they really are, such as a diesel truck or a jet.</description>
+    <packageIds><li>SmashPhil.VehicleFramework</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+</Defs>

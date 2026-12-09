@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Vehicle Systems' questions in the setup wizard (round two; docs/development/first-load-setup-wizard.md, the owner's cards of 10
+       Dec 2026), loaded only with Vehicle Framework. The settings are registered in VehicleSystemsMod.RegisterSetup. The answers of "How much
+       should vehicles ask of you?" are the page's three presets of 28 Nov 2026 (Lighter, Full, Harsher), unchanged. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleScope</defName>
+    <label>Which vehicles should get systems?</label>
+    <description>Systems are a battery, an engine that runs hot, oil, tyres and brakes that wear, and parts a mechanic services. Switching other mods' vehicles off later is safe.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>10</order>
+    <answers>
+      <li>
+        <key>all</key>
+        <label>Every vehicle with a fitting design</label>
+        <description>Every Vehicle Framework vehicle from any mod gets systems by what it runs on and whether it drives, floats or flies.</description>
+        <recommended>true</recommended>
+        <sets><li><setting>vehicles.scope</setting><value>AllVehicles</value></li></sets>
+      </li>
+      <li>
+        <key>ours</key>
+        <label>Only D'thorga vehicles</label>
+        <description>Other mods' vehicles stay exactly as their authors made them.</description>
+        <sets><li><setting>vehicles.scope</setting><value>PhobosOnly</value></li></sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleDemands</defName>
+    <label>How much should vehicles ask of you?</label>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>10</order>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>Vehicles show their systems but drive at their authors' speeds; a destroyed part is repaired like any other damage; every vehicle carries a booster pack for a flat battery; a jet too heavy to hover gets a warning only.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>vehicles.drivetrain</setting><value>DisplayOnly</value></li>
+          <li><setting>vehicles.destroyedParts</setting><value>false</value></li>
+          <li><setting>vehicles.jumpStartNeedsKit</setting><value>false</value></li>
+          <li><setting>vehicles.assumeBoosterPack</setting><value>true</value></li>
+          <li><setting>vehicles.hoverLimit</setting><value>WarnOnly</value></li>
+          <li><setting>vehicles.realisticFeedWater</setting><value>false</value></li>
+          <li><setting>vehicles.boilerExplosions</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>full</key>
+        <label>Full</label>
+        <description>Engines, loads and ground decide how fast a vehicle goes; a destroyed part needs a new one; a flat battery needs a jump-start kit or a booster pack you make; a jet too heavy to hover uses the runway.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.drivetrain</setting><value>Full</value></li>
+          <li><setting>vehicles.destroyedParts</setting><value>true</value></li>
+          <li><setting>vehicles.jumpStartNeedsKit</setting><value>true</value></li>
+          <li><setting>vehicles.assumeBoosterPack</setting><value>false</value></li>
+          <li><setting>vehicles.hoverLimit</setting><value>RefusePadUseRunway</value></li>
+          <li><setting>vehicles.realisticFeedWater</setting><value>false</value></li>
+          <li><setting>vehicles.boilerExplosions</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As Full, and steam locomotives (Trains of the Rim) take on their real water at water stops, and a boiler run dry can explode.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>vehicles.drivetrain</setting><value>Full</value></li>
+          <li><setting>vehicles.destroyedParts</setting><value>true</value></li>
+          <li><setting>vehicles.jumpStartNeedsKit</setting><value>true</value></li>
+          <li><setting>vehicles.assumeBoosterPack</setting><value>false</value></li>
+          <li><setting>vehicles.hoverLimit</setting><value>RefusePadUseRunway</value></li>
+          <li><setting>vehicles.realisticFeedWater</setting><value>true</value></li>
+          <li><setting>vehicles.boilerExplosions</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

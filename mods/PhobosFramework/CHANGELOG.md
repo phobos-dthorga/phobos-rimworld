@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.571.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **The setup wizard asks questions, chosen by the mods it finds.** Each mod's page of settings is now a few plain questions,
+  grouped by topic and shown only while the mods they are about are loaded; some follow from an earlier answer. A first question,
+  how you like to play (Gentle, Standard or Harsh), picks a first answer to the rest, unless you have already chosen those settings.
+- **What we found.** Before the questions, the wizard shows each D'thorga mod you have, then what ours does with each other author's
+  mod you have loaded, one line each, folded under our mod.
+- **A mod added later brings only its own questions.** The wizard opens again by itself with that mod's card, lines and questions,
+  and a question changed in an update is asked again on its own; your other answers stay as they were.
+- **One restart prompt** for the settings window and the wizard.
+
+### Save compatibility
+
+- Safe to add to a running colony: the wizard writes only settings. If you finished the first wizard, it opens once more with the
+  new questions, showing the settings you already have as your answers.
+
+### For modders
+
+- PhobosSetupPageDef is now a mod's card only (order, version, guideUrl): its settings, presets, otherMods and moreSettings fields are
+  gone. Questions are PhobosSetupQuestionDef (topic, order, version, whenMods, whenAnyMod, unlessMods, whenAnswers, and either setting
+  with gentle and harsh, or answers that set registered settings), grouped by PhobosSetupTopicDef; a line about another mod is a
+  PhobosTieInDef (packageIds, standsDown). How to write them: docs/framework-modding.md.
+- The UI kit gains KitSteps (a step list), KitChoice (answer cards and a strip of answers) and KitRestart (the restart prompt), each
+  in the kit's gallery. The PhobosFramework_SettingsRestart keys are replaced by PhobosKit_Restart keys.
+
 ## [0.570.0] - 2026-12-10 - Draft
 
 ### Added

@@ -4,6 +4,13 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **Its setup page is now a question** in the setup wizard: should the parts of working machines wear. Its gentle answer is no
+  wear. With Dubs Bad Hygiene loaded, the wizard says the hydrogen cell takes its water from the plumbing. Its questions need D'thorga Framework 0.571.0.
+
 ## [0.1.1] - 2026-12-08 - Draft
 
 ### Fixed

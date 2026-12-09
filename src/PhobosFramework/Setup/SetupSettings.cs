@@ -8,7 +8,7 @@ namespace Phobos.Framework.Setup;
 
 /// <summary>
 /// One setting the setup wizard can show and set (Framework 0.362.0; docs/development/first-load-setup-wizard.md). Its value travels as
-/// text, the key a page's presets name in XML: "true" or "false" for a tick, the option's own name for a choice. The mod that owns it
+/// text, the key a question's answers name in XML: "true" or "false" for a tick, the option's own name for a choice. The mod that owns it
 /// registers it once, with the label its settings window already shows, so both say the same thing; the settings window stays the master.
 /// </summary>
 public sealed class SetupSetting
@@ -58,7 +58,7 @@ public sealed class SetupSetting
 }
 
 /// <summary>
-/// The settings the setup wizard knows, by ID (Framework 0.362.0). A mod registers its own from its Mod constructor; a page Def names them.
+/// The settings the setup wizard knows, by ID (Framework 0.362.0). A mod registers its own from its Mod constructor; a question Def names them.
 /// The wizard never knows a mod's settings class.
 /// </summary>
 public static class SetupSettings
@@ -66,6 +66,9 @@ public static class SetupSettings
     static readonly Dictionary<string, SetupSetting> all = new(StringComparer.Ordinal);
 
     public static SetupSetting? Get(string id) => all.TryGetValue(id, out SetupSetting? setting) ? setting : null;
+
+    /// <summary>Every setting registered: the wizard notes each one's value when it opens, so skipping puts back whatever a question set.</summary>
+    public static IEnumerable<SetupSetting> All => all.Values;
 
     /// <summary>A tick: on or off.</summary>
     public static void Tick(string id, Mod owner, Func<string> label, Func<string?>? tip, Func<bool> get, Action<bool> set, bool byDefault,

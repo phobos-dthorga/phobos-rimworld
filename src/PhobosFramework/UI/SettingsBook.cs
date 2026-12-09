@@ -139,18 +139,10 @@ public sealed class SettingsBook
 
     void AskToRestart()
     {
-        string names = string.Join("\n", restartBefore.Keys.Select(label => "  - " + label));
+        List<string> names = restartBefore.Keys.ToList();
         restartBefore.Clear();
         Seen.Note("framework.settings-pages", what: Id, variant: "restart reminder");
-        if (Current.ProgramState == ProgramState.Entry)
-        {
-            Find.WindowStack.Add(new Dialog_MessageBox("PhobosFramework_SettingsRestartAtMenu".Translate(names.Named("SETTINGS")),
-                "PhobosFramework_SettingsRestartNow".Translate(), GenCommandLine.Restart, "PhobosFramework_SettingsRestartLater".Translate()));
-        }
-        else
-        {
-            Find.WindowStack.Add(new Dialog_MessageBox("PhobosFramework_SettingsRestartInGame".Translate(names.Named("SETTINGS"))));
-        }
+        Kit.KitRestart.Ask(names);
     }
 
     /// <summary>A setting that needs a restart changed: remembered with its first value, forgotten if put back to it.</summary>

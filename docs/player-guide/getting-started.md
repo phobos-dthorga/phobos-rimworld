@@ -83,9 +83,10 @@ Generated from each mod's own files by `python scripts/doc-tables.py --write`: c
 
 ## Settings to decide before a colony
 
-**The setup wizard asks these for you**: the first time the game starts with D'thorga mods, a window on the main menu gives each
-active mod a page, presets first. **Skip setup** keeps your settings; **Setup and introduction** (D'thorga Framework's settings,
-General) opens it again.
+**The setup wizard asks these for you**: the first time the game starts with D'thorga mods, a window on the main menu shows what it
+found (each D'thorga mod, and what ours does with the other mods you have), asks how you like to play (Gentle, Standard or Harsh),
+then asks a few questions by topic, only those about mods you have. When you add a mod later, it opens again with only what that mod
+brings. **Skip setup** keeps your settings; **Setup and introduction** (D'thorga Framework's settings, General) opens all of it again.
 
 Most settings can change at any time; these are awkward to change mid-colony, or worth knowing before your colonists meet them.
 They are under **Options > Mod settings**, one entry per mod. **Type in the search box to find a setting on any page**; a setting

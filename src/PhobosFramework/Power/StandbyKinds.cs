@@ -25,7 +25,7 @@ public static class StandbyKinds
     {
         foreach (string id in SameJobPackageIds)
         {
-            if (ModsConfig.IsActive(id)) OtherModActive ??= ModLister.GetActiveModWithIdentifier(id, ignorePostfix: true)?.Name ?? id;
+            if (ModsConfig.IsActive(id)) OtherModActive ??= OptionalMods.NameOf(id);
         }
         List<ThingDef> defs = DefDatabase<ThingDef>.AllDefsListForReading;
         for (int i = 0; i < defs.Count; i++)

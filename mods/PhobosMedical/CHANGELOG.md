@@ -6,6 +6,14 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.49.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **Its setup page is now four questions** in the setup wizard: how far doctors may go without your orders, people in pain
+  fetching their own painkillers, tox gas acting fast, and fires heating the air in the open. With Vanilla Gravship Expanded
+  loaded, the wizard names the piped-oxygen equipment that comes with it. Its questions need D'thorga Framework 0.571.0.
+
 ## [0.48.1] - 2026-12-08 - Draft
 
 ### Fixed

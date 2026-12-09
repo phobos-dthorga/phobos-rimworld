@@ -5,6 +5,12 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **Its card in the setup wizard** says, with Vanilla Factions Expanded - Factory loaded, what ours does with it. Its questions need D'thorga Framework 0.571.0.
+
 ## [0.17.2] - 2026-12-08 - Draft
 
 ### Changed

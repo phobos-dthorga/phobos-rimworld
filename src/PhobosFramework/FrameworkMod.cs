@@ -151,9 +151,14 @@ public class FrameworkSettings : ModSettings
     /// <summary>Verbose logging (owner, 16 Nov 2026: a master switch and a tick per part; both off by default): every log of ours writes
     /// its detail lines.</summary>
     public bool verboseAll;
-    /// <summary>The setup wizard's pages seen, by Def name, at the version seen (Setup/SetupWizard; Framework 0.362.0, the owner's cards of 28
-    /// Nov 2026). Not a setting the window shows: the wizard opens again only for a page that is new or changed.</summary>
+    /// <summary>The setup wizard's cards, questions and tie-ins seen, by Def name, at the version seen (Setup/SetupWizard; Framework 0.362.0,
+    /// the owner's cards of 28 Nov 2026; questions and tie-ins since round two, 10 Dec 2026). Not a setting the window shows: the wizard opens
+    /// again only for what is new or changed, or brought by a mod added since.</summary>
     public Dictionary<string, int> setupSeen = new();
+    /// <summary>The setup wizard's answers, by question: so an answer that only leads on is remembered, and a pathway shows as it was left.</summary>
+    public Dictionary<string, string> setupAnswers = new();
+    /// <summary>The play style chosen first in the setup wizard (gentle, standard or harsh; the owner's card of 10 Dec 2026).</summary>
+    public string setupStyle = Rules.SetupRule.Standard;
     /// <summary>
     /// The switches of the kinds of writing people take up by themselves (Framework 0.469.0; docs/development/radio-care-mail.md, CL10), by the kind's defName: only those that are not as
     /// their Def starts them. Shown by <see cref="Correspondence.CorrespondenceSwitches"/>.
@@ -243,6 +248,9 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref frostWarnings, "PhobosFramework_FrostWarnings", true);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit) setupSeen ??= new Dictionary<string, int>();
+        Scribe_Collections.Look(ref setupAnswers, "PhobosFramework_SetupAnswers", LookMode.Value, LookMode.Value);
+        setupAnswers ??= new Dictionary<string, string>();
+        Scribe_Values.Look(ref setupStyle, "PhobosFramework_SetupStyle", Rules.SetupRule.Standard);
         Scribe_Collections.Look(ref correspondenceSwitches, "PhobosFramework_CorrespondenceSwitches", LookMode.Value, LookMode.Value);
         correspondenceSwitches ??= new Dictionary<string, bool>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) standbyPercent = Rules.StandbyPowerRule.ClampPercent(standbyPercent);
@@ -259,7 +267,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.570.0";
+    public const string ModVersion = "0.571.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -285,8 +293,9 @@ public class FrameworkMod : SettingsBookMod
         // The owner's card of 28 Nov 2026, "Load checks": mistakes inside our Defs' nested objects, as config errors.
         LongEventHandler.ExecuteWhenFinished(Defs.NestedConfigChecks.Run);
         RegisterSetup();
-        // Framework 0.362.0: the setup wizard, on the main menu, once per install and again for pages new or changed. Every mod's
-        // constructor has run by now, so every setting a page names is registered.
+        // Framework 0.362.0: the setup wizard, on the main menu, once per install and again for what is new or changed. Every mod's
+        // constructor has run by now, so every setting a question names is registered.
+        LongEventHandler.ExecuteWhenFinished(Setup.SetupWizard.CheckPathways);
         LongEventHandler.ExecuteWhenFinished(Setup.SetupWizard.OpenIfDue);
     }
 

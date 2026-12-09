@@ -1057,39 +1057,59 @@ building is finished or placed again; never on a load, and never for a raid's or
 - Give the SoundDef `PhobosSoundVolumeExtension` (see [Shared helpers](#shared-helpers)) if the one **D'thorga sounds volume** setting
   should scale it.
 
-## Setup wizard pages (Framework 0.362.0)
+## Setup wizard questions (Framework 0.571.0)
 
-The setup wizard opens on the main menu once per install, and again only for pages that are new or changed; the player can reopen it from
-D'thorga Framework's settings. Each page, a `PhobosSetupPageDef`, is one mod's introduction card and the settings worth choosing before a colony, often as presets.
-**A page only drives settings that already exist**: each is registered from C# by the mod that owns it, and the page names it by ID. From
-`mods/PhobosFarming/Common/Defs/Phobos/Farming/SetupPages.xml` (trimmed to one preset):
+The setup wizard opens on the main menu the first time the game starts with our mods, and again by itself only for what is new: a
+mod's card, a line about another mod, or a question the player has not seen at its version. The player can reopen all of it from
+D'thorga Framework's settings. Its steps are: Welcome, **What we found** (a card per mod, then a line per other mod loaded), **How
+do you like to play?** (Gentle, Standard or Harsh), a step per topic with questions to ask, and a review of the changes.
+
+Four Defs feed it, all data:
+
+| Def | What it is |
+| --- | --- |
+| `PhobosSetupPageDef` | Your mod's card in What we found: `label`, `description`, `order` (100), `version` (1), `guideUrl`; the picture is your mod's preview |
+| `PhobosTieInDef` | One plain line about what your mod does with another author's mod: `description`, `packageIds` (all must be loaded), `standsDown` (ours steps back for theirs) |
+| `PhobosSetupTopicDef` | A step of questions, by subject rather than by mod: `label`, `description`, `order` (100) |
+| `PhobosSetupQuestionDef` | A question with 2 to 4 answers, each setting registered settings, below |
+
+**A question only drives settings that already exist**: each is registered from C# by the mod that owns it, and the question names it
+by ID. From `mods/PhobosFarming/Common/Defs/Phobos/Farming/SetupQuestions.xml`, the short form and a follow-up that waits on it:
 
 ```xml
-<Phobos.Framework.Setup.PhobosSetupPageDef>
-  <defName>PhobosSetup_Farming</defName>
-  <label>D'thorga Farming</label>                       <!-- the page's title -->
-  <description>Machines that work your fields: ...</description>  <!-- its introduction -->
-  <order>40</order>
-  <otherMods>With The Dead Man's Switch - Legion, its Agricultural Frame drops hay only for crops that leave straw (...).</otherMods>
-  <settings>
-    <li>farming.handsMayHelp</li>
-    <li>farming.driverCanFail</li>
-    <li>farming.handsUseSeed</li>
-  </settings>
-  <presets>
+<Phobos.Framework.Setup.PhobosSetupQuestionDef>
+  <defName>PhobosSetupQ_FarmingSoilRules</defName>
+  <label>Can a field's soil be cared for?</label>       <!-- the question -->
+  <description>Ploughed, fed, limed and tested ...</description>
+  <topic>PhobosSetupTopic_Land</topic>
+  <order>20</order>
+  <setting>farming.soilRules</setting>                  <!-- the setting's own options are the answers -->
+</Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+<Phobos.Framework.Setup.PhobosSetupQuestionDef>
+  <defName>PhobosSetupQ_FarmingSoilEverywhere</defName>
+  <label>Which fields have a soil to care for?</label>
+  <topic>PhobosSetupTopic_Land</topic>
+  <order>30</order>
+  <whenAnswers>                                          <!-- asked only after this answer -->
+    <li><question>PhobosSetupQ_FarmingSoilRules</question><answers><li>FieldCare</li></answers></li>
+  </whenAnswers>
+  <answers>
     <li>
-      <label>Standard</label>
-      <description>A new paddock is for machines only, and a machine's driver can fail a harvest as a colonist by hand can.</description>
+      <key>paddocks</key>
+      <label>Paddocks only</label>
+      <description>Only growing zones marked as worked by machines have a soil to care for.</description>
       <recommended>true</recommended>
-      <values>
-        <li><setting>farming.handsMayHelp</setting><value>false</value></li>
-        <li><setting>farming.driverCanFail</setting><value>true</value></li>
-        <li><setting>farming.handsUseSeed</setting><value>false</value></li>
-      </values>
+      <sets><li><setting>farming.soilEverywhere</setting><value>false</value></li></sets>
     </li>
-  </presets>
-  <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/farming.md</guideUrl>
-</Phobos.Framework.Setup.PhobosSetupPageDef>
+    <li>
+      <key>everywhere</key>
+      <label>Every growing zone</label>
+      <description>Every growing zone has one, so a colony with no machines can feed and lime its fields too.</description>
+      <sets><li><setting>farming.soilEverywhere</setting><value>true</value></li></sets>
+    </li>
+  </answers>
+</Phobos.Framework.Setup.PhobosSetupQuestionDef>
 ```
 
 Each setting is registered once, in your Mod constructor, with the label your settings window already shows (from
@@ -1102,22 +1122,31 @@ Phobos.Framework.Setup.SetupSettings.Tick("farming.handsMayHelp", this, () => "P
 // A choice among options: SetupSettings.Choice<T>(id, this, label, tip, get, set, byDefault, options, optionLabel)
 ```
 
-| Field | What it does (default) |
+| Question field | What it does (default) |
 | --- | --- |
-| `label`, `description` | The page's title and its introduction; the picture is your mod's own preview image |
-| `order` | Where the page sits among the others; equal orders keep the mods' load order (100) |
-| `version` | Raise it when the page's choices change, so players who saw an older one see it again (1) |
-| `settings` | The settings shown, by the IDs their mods registered, in order (empty) |
-| `presets` | Named sets of values shown as buttons; each has a `label`, a `description`, `recommended` (false) and `values`, each a `setting` and its `value` (empty) |
-| `otherMods` | What your mod changes in other authors' mods, in plain words, shown in amber; translatable (none) |
-| `moreSettings` | Where the rest of your settings are, for the line under the rows; translatable (none) |
-| `guideUrl` | Your player guide's chapter, opened in the browser (none) |
+| `label`, `description` | The question in plain words, and a line under it |
+| `topic` | The `PhobosSetupTopicDef` it is asked in. Required |
+| `order` | Where it sits in its topic; equal orders keep the mods' load order (100) |
+| `version` | Raise it when the question or its answers change, so players who answered an older one are asked it again (1) |
+| `whenMods`, `whenAnyMod`, `unlessMods` | Package IDs: asked only while all of `whenMods` and one of `whenAnyMod` are loaded, and none of `unlessMods` (empty) |
+| `whenAnswers` | Earlier questions and the answers that lead here, each a `question` and its `answers`; a question waits only on one asked before it (empty) |
+| `setting` | The short form: one registered setting, whose own options are the answers, labelled as the settings window labels them |
+| `gentle`, `harsh` | For the short form, the option the Gentle and Harsh styles pick; Standard picks the setting's default (none) |
+| `answers` | Otherwise, 2 to 4 answers: `key`, `label`, `description`, `styles` (gentle, standard, harsh), `recommended` (one at most), and `sets`, each a `setting` and its `value`; an answer may set nothing, when it only leads to other questions |
+| `risk` | `low`, `moderate` or `high`: how much the player could lose with it on, shown beside the question (none) |
 
-- **Every page is used**; it is not a rules Def. Value keys are text: `true` or `false` for a tick, the option's own name for a choice
-  (an enum's name, or a number in invariant figures).
-- A setting ID nobody registered is left off the page silently, so a tie-in's setting appears only with its mod. A preset that sets an
-  ID not in `settings` is a config error; a value the setting does not have is passed over.
-- Settings no preset sets are shown at all times; the rest are shown one by one only on request.
+- **Value keys are text**: `true` or `false` for a tick, the option's own name for a choice (an enum's name, or a number in
+  invariant figures).
+- **A setting nobody registered drops out quietly**, so a tie-in's setting appears only with its mod; an answer left setting nothing
+  is dropped, and a question left with fewer than two answers is not asked.
+- **The play style fills the answers**: the answer tagged with the chosen style, else the recommended one, else the first. It fills
+  only a question whose settings are all still at their defaults: a setting the player chose before stands, unless they pick a style
+  on its step themselves.
+- **A question that drops off the pathway gives back what it set**, and is not marked seen, so it is asked when it comes back.
+- **The pathway is checked at start-up**: a question that waits on one asked after it, on an answer that does not exist, or on a
+  question that does not exist is an error in the log.
+- **Put a tie-in's lines and questions in its `IfModActive` folder**, so they load only with that mod; `whenMods` says the same for
+  a question kept in your mod's own Defs.
 - Finishing writes each mod's settings file and asks for a restart where a registered setting says it needs one; skipping puts every
   setting back as it was.
 

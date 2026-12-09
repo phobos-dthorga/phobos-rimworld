@@ -46,6 +46,9 @@ public static class KitGallery
         // Slice 14 of the 6 Dec 2026 round (GAT11): the spectrum strip and the waterfall, first for the jammer console.
         new("spectrum", "PhobosKit_PieceSpectrum", KitSpectrum.Height, Spectrum),
         new("waterfall", "PhobosKit_PieceWaterfall", 120f, Waterfall),
+        // Round two of the setup wizard (10 Dec 2026): its step list and its answers, for any window worked through in order.
+        new("steps", "PhobosKit_PieceSteps", 4f * (KitSteps.RowHeight + 2f), Steps),
+        new("choices", "PhobosKit_PieceChoices", 200f, Choices),
     };
 
     /// <summary>Every piece, in the gallery's order.</summary>
@@ -207,5 +210,34 @@ public static class KitGallery
         GUI.DrawTexture(new Rect(rect.x, rect.y, 64f, 64f), KitIcons.Missing);
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, KitColours.Quiet))
             Widgets.Label(new Rect(rect.x + 76f, rect.y, rect.width - 76f, 64f), "PhobosKit_SampleMissing".Translate());
+    }
+
+    static readonly KitScroll stepsSample = new();
+
+    static void Steps(Rect rect)
+    {
+        var labels = new List<string>();
+        for (int i = 1; i <= 4; i++) labels.Add("PhobosKit_SampleStep".Translate(i.Named("NUMBER")));
+        KitSteps.List(new Rect(rect.x, rect.y, 220f, rect.height), labels, 1, stepsSample);
+    }
+
+    static int chosenSample;
+
+    static void Choices(Rect rect)
+    {
+        float y = rect.y;
+        for (int i = 0; i < 2; i++)
+        {
+            string text = "PhobosKit_SampleChoiceText".Translate();
+            float height = KitChoice.HeightOf(rect.width, text);
+            var marks = i == 0 ? new List<KitMark> { new("PhobosKit_SampleMark".Translate(), KitColours.Good) } : null;
+            if (KitChoice.Card(new Rect(rect.x, y, rect.width, height), "PhobosKit_SampleChoice".Translate((i + 1).Named("NUMBER")), text, chosenSample == i, marks))
+                chosenSample = i;
+            y += height + 6f;
+        }
+        var labels = new List<string>();
+        for (int i = 3; i <= 6; i++) labels.Add("PhobosKit_SampleChoice".Translate(i.Named("NUMBER")));
+        int picked = KitChoice.Strip(new Rect(rect.x, y, rect.width, KitChoice.StripHeight(rect.width, labels)), labels, chosenSample - 2);
+        if (picked >= 0) chosenSample = picked + 2;
     }
 }

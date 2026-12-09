@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Rules;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -9,311 +10,407 @@ using Verse.Sound;
 namespace Phobos.Framework.Setup;
 
 /// <summary>
-/// The setup wizard's window (Framework 0.362.0; docs/development/first-load-setup-wizard.md): the steps down the left as the settings
-/// window lists its pages, a welcome, a page per mod (its preview, what it does, what it changes in other mods, presets first and each
-/// setting on request), and a summary. Presentation only: every change goes through <see cref="SetupSession"/>.
+/// The setup wizard's window (Framework 0.362.0; round two, the owner's cards of 10 Dec 2026; docs/development/first-load-setup-wizard.md):
+/// the steps down the left, then a welcome, what we found (a card per mod of ours, and a line for each other mod ours works with), the play
+/// style, a step per topic with the questions the mods and earlier answers lead to, and a review. Drawn with the UI kit. Presentation only:
+/// every change goes through <see cref="SetupSession"/>.
 /// </summary>
 public class Dialog_PhobosSetup : KitDialog
 {
-    const float StepListWidth = 200f;
-    const float ColumnGap = 14f;
+    const float StepListWidth = 210f;
+    const float ColumnGap = 16f;
     const float FooterHeight = 38f;
-    const float StepRowHeight = 30f;
-    const float PictureWidth = 240f;
-    const float PresetButtonHeight = 34f;
+    const float PictureWidth = 220f;
     const float FooterButtonWidth = 150f;
+    const float GuideButtonWidth = 240f;
+    const float Gap = 10f;
+    const float QuestionGap = 22f;
+    const float SettingRowHeight = 28f;
+
+    const string Welcome = "welcome";
+    const string Found = "found";
+    const string StyleStep = "style";
+    const string Review = "review";
+    const string TopicPrefix = "topic:";
+
+    static (string Label, string Description) StyleWords(string style) => style switch
+    {
+        SetupRule.Gentle => ("PhobosFramework_SetupStyleGentle".Translate(), "PhobosFramework_SetupStyleGentleDesc".Translate()),
+        SetupRule.Harsh => ("PhobosFramework_SetupStyleHarsh".Translate(), "PhobosFramework_SetupStyleHarshDesc".Translate()),
+        _ => ("PhobosFramework_SetupStyleStandard".Translate(), "PhobosFramework_SetupStyleStandardDesc".Translate()),
+    };
+
+    static string RiskWords(string risk) => risk switch
+    {
+        "high" => "PhobosFramework_SetupRiskHigh".Translate(),
+        "moderate" => "PhobosFramework_SetupRiskModerate".Translate(),
+        _ => "PhobosFramework_SetupRiskLow".Translate(),
+    };
 
     readonly SetupSession session;
+    readonly KitScroll stepScroll = new();
+    readonly KitScroll contentScroll = new();
     readonly HashSet<string> detailsShown = new();
-    int step;
-    Vector2 contentScroll;
-    Vector2 stepScroll;
-    float contentHeight = 400f;
+    readonly HashSet<string> tieInGroupsOpen = new();
+    string current = Welcome;
+    int lastIndex;
 
-    protected override Vector2 WantedSize => new(1000f, 720f);
+    protected override Vector2 WantedSize => new(1040f, 740f);
 
     public Dialog_PhobosSetup(SetupSession session)
     {
         this.session = session;
-        // The kit's one exception for this dialog: the wizard is finished, never clicked away.
+        // The kit's one exception for this dialog (docs/development/ui-kit-2026-12-06.md): the wizard is finished, never clicked away.
         doCloseX = false;
         closeOnAccept = false;
         closeOnCancel = false;
         closeOnClickedOutside = false;
     }
 
-    int LastStep => session.Pages.Count + 1;
-    PhobosSetupPageDef? PageAt(int index) => index >= 1 && index <= session.Pages.Count ? session.Pages[index - 1] : null;
+    /// <summary>The steps as they stand: the topics come and go as answers open and close pathways.</summary>
+    List<(string Key, string Label)> Steps()
+    {
+        var steps = new List<(string, string)> { (Welcome, "PhobosFramework_SetupStepWelcome".Translate().ToString()) };
+        if (session.Cards.Count > 0 || session.TieIns.Count > 0) steps.Add((Found, "PhobosFramework_SetupStepFound".Translate().ToString()));
+        if (session.AsksStyle) steps.Add((StyleStep, "PhobosFramework_SetupStepStyle".Translate().ToString()));
+        foreach ((PhobosSetupTopicDef topic, _) in session.Topics()) steps.Add((TopicPrefix + topic.defName, topic.LabelCap.ToString()));
+        steps.Add((Review, "PhobosFramework_SetupStepReview".Translate().ToString()));
+        return steps;
+    }
 
-    string StepLabel(int index) => index == 0 ? "PhobosFramework_SetupStepWelcome".Translate().ToString()
-        : index == LastStep ? "PhobosFramework_SetupStepFinish".Translate().ToString()
-        : PageAt(index)!.LabelCap.ToString();
+    int IndexOf(List<(string Key, string Label)> steps)
+    {
+        int at = steps.FindIndex(s => s.Key == current);
+        if (at < 0)
+        {
+            // Its topic has left the pathway: stay at the same place in the list.
+            at = Mathf.Clamp(lastIndex, 0, steps.Count - 1);
+            current = steps[at].Key;
+        }
+        lastIndex = at;
+        return at;
+    }
 
-    /// <summary>Its step list and pages are its own layout; it has no title line.</summary>
     protected override void DrawBody(Rect titled, Rect inRect)
     {
+        List<(string Key, string Label)> steps = Steps();
+        int at = IndexOf(steps);
         var body = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - FooterHeight - 8f);
-        DrawSteps(new Rect(body.x, body.y, StepListWidth, body.height));
+        int clicked = KitSteps.List(new Rect(body.x, body.y, StepListWidth, body.height), steps.Select(s => s.Label).ToList(), at, stepScroll);
+        if (clicked >= 0) GoTo(steps, clicked);
         DrawContent(new Rect(body.x + StepListWidth + ColumnGap, body.y, body.width - StepListWidth - ColumnGap, body.height));
-        DrawFooter(new Rect(inRect.x, inRect.yMax - FooterHeight, inRect.width, FooterHeight));
+        DrawFooter(new Rect(inRect.x, inRect.yMax - FooterHeight, inRect.width, FooterHeight), steps, at);
     }
 
     // Keyboard over mouse: Enter goes on, Escape goes back.
     public override void OnAcceptKeyPressed()
     {
-        if (step < LastStep) GoTo(step + 1);
+        List<(string Key, string Label)> steps = Steps();
+        int at = IndexOf(steps);
+        if (at < steps.Count - 1) GoTo(steps, at + 1);
         else FinishAndClose();
     }
 
     public override void OnCancelKeyPressed()
     {
-        if (step > 0) GoTo(step - 1);
+        List<(string Key, string Label)> steps = Steps();
+        int at = IndexOf(steps);
+        if (at > 0) GoTo(steps, at - 1);
     }
 
-    void GoTo(int index)
+    void GoTo(List<(string Key, string Label)> steps, int index)
     {
-        step = Mathf.Clamp(index, 0, LastStep);
-        contentScroll = Vector2.zero;
+        index = Mathf.Clamp(index, 0, steps.Count - 1);
+        current = steps[index].Key;
+        lastIndex = index;
+        contentScroll.ToTop();
         SoundDefOf.Click.PlayOneShotOnCamera();
-    }
-
-    void DrawSteps(Rect rect)
-    {
-        int count = LastStep + 1;
-        float height = count * (StepRowHeight + 2f);
-        bool scrolls = height > rect.height;
-        var view = new Rect(0f, 0f, rect.width - (scrolls ? 16f : 0f), height);
-        Widgets.BeginScrollView(rect, ref stepScroll, view);
-        for (int i = 0; i < count; i++)
-        {
-            var row = new Rect(0f, i * (StepRowHeight + 2f), view.width, StepRowHeight);
-            Widgets.DrawOptionBackground(row, i == step);
-            Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(new Rect(row.x + 8f, row.y, row.width - 12f, row.height), StepLabel(i).Truncate(row.width - 12f));
-            Text.Anchor = TextAnchor.UpperLeft;
-            if (Widgets.ButtonInvisible(row) && i != step) GoTo(i);
-        }
-        Widgets.EndScrollView();
     }
 
     void DrawContent(Rect rect)
     {
-        var view = new Rect(0f, 0f, rect.width - 16f, Mathf.Max(contentHeight, rect.height - 4f));
-        Widgets.BeginScrollView(rect, ref contentScroll, view);
-        var listing = new Listing_Standard();
-        listing.Begin(view);
-        if (step == 0) DrawWelcome(listing);
-        else if (step == LastStep) DrawFinish(listing);
-        else DrawPage(listing, PageAt(step)!);
-        contentHeight = listing.CurHeight + 12f;
-        listing.End();
-        Widgets.EndScrollView();
+        Rect view = contentScroll.Begin(rect);
+        float y = 0f;
+        float width = view.width - 4f;
+        if (current == Welcome) y = DrawWelcome(width, y);
+        else if (current == Found) y = DrawFound(width, y);
+        else if (current == StyleStep) y = DrawStyle(width, y);
+        else if (current == Review) y = DrawReview(width, y);
+        else if (session.Topics().FirstOrDefault(t => TopicPrefix + t.Topic.defName == current) is { Topic: not null } topic)
+            y = DrawTopic(width, y, topic.Topic, topic.Questions);
+        contentScroll.End(y + Gap);
     }
 
-    static void Heading(Listing_Standard listing, string text)
+    static float Label(float x, float y, float width, string text, GameFont font = GameFont.Small)
     {
-        Text.Font = GameFont.Medium;
-        listing.Label(text);
-        Text.Font = GameFont.Small;
-        listing.Gap(4f);
-    }
-
-    static void Subtle(Listing_Standard listing, string text)
-    {
-        GUI.color = ColoredText.SubtleGrayColor;
-        listing.Label(text);
-        GUI.color = Color.white;
-    }
-
-    void DrawWelcome(Listing_Standard listing)
-    {
-        Heading(listing, "PhobosFramework_SetupWelcomeTitle".Translate());
-        listing.Label(session.FirstTime ? "PhobosFramework_SetupWelcome".Translate() : "PhobosFramework_SetupWelcomeAgain".Translate());
-        listing.Gap();
-        Subtle(listing, "PhobosFramework_SetupPagesHere".Translate());
-        foreach (PhobosSetupPageDef page in session.Pages) listing.Label("  - " + page.LabelCap);
-    }
-
-    void DrawPage(Listing_Standard listing, PhobosSetupPageDef page)
-    {
-        Heading(listing, page.LabelCap);
-        if (page.modContentPack != null) Subtle(listing, "PhobosFramework_SetupFrom".Translate(page.modContentPack.Name.Named("MOD")));
-        listing.Gap(6f);
-        DrawIntroduction(listing, page);
-
-        if (page.otherMods is { Length: > 0 } others)
+        using (new TextBlock(font, TextAnchor.UpperLeft))
         {
-            listing.Gap();
-            GUI.color = SettingsUi.WarningColor;
-            listing.Label("PhobosFramework_SetupOtherMods".Translate());
-            listing.Label(others);
-            GUI.color = Color.white;
+            float height = Text.CalcHeight(text, width);
+            Widgets.Label(new Rect(x, y, width, height), text);
+            return y + height;
         }
+    }
 
-        List<SetupSetting> settings = SetupWizard.SettingsOf(page);
-        if (settings.Count == 0)
+    static float Heading(float width, float y, string text) => KitText.Title(new Rect(0f, y, width, KitText.TitleHeight), text).y;
+
+    float DrawWelcome(float width, float y)
+    {
+        y = Heading(width, y, "PhobosFramework_SetupWelcomeTitle".Translate());
+        string text = session.Everything ? "PhobosFramework_SetupWelcomeEverything".Translate()
+            : session.FirstTime ? "PhobosFramework_SetupWelcome".Translate() : "PhobosFramework_SetupWelcomeAgain".Translate();
+        y = Label(0f, y, width, text) + Gap;
+        y += KitText.Quiet(new Rect(0f, y, width, 40f), "PhobosFramework_SetupModsFound".Translate(session.ModCount.Named("COUNT"), session.OurModCount.Named("OURS"),
+            SetupWizard.TieIns().Count.Named("TIEINS")));
+        return y;
+    }
+
+    float DrawFound(float width, float y)
+    {
+        y = Heading(width, y, "PhobosFramework_SetupFoundTitle".Translate());
+        if (session.Cards.Count > 0)
         {
-            listing.Gap();
-            Subtle(listing, "PhobosFramework_SetupNoSettings".Translate());
+            y = KitRows.SectionBar(y, width, null, "PhobosFramework_SetupFoundOurs".Translate(), session.Cards.Count.ToString());
+            foreach (PhobosSetupPageDef card in session.Cards) y = DrawCard(width, y, card) + Gap;
         }
-        else
+        if (session.TieIns.Count > 0)
         {
-            HashSet<string> always = SetupWizard.OutsidePresets(page);
-            bool hasPresets = page.presets.Count > 0;
-            if (hasPresets) DrawPresets(listing, page);
-            bool details = !hasPresets || detailsShown.Contains(page.defName);
-            if (hasPresets && settings.Any(s => !always.Contains(s.Id)))
+            y = KitRows.SectionBar(y, width, null, "PhobosFramework_SetupFoundTieIns".Translate(), session.TieIns.Count.ToString());
+            y += KitText.Quiet(new Rect(0f, y, width, 40f), "PhobosFramework_SetupFoundTieInsText".Translate()) + 4f;
+            int row = 0;
+            foreach (IGrouping<string, PhobosTieInDef> group in session.TieIns.GroupBy(t => t.modContentPack?.Name ?? ""))
             {
-                bool before = details;
-                listing.CheckboxLabeled("PhobosFramework_SetupShowEach".Translate(), ref details, "PhobosFramework_SetupShowEachDesc".Translate());
-                if (details != before)
+                bool open = tieInGroupsOpen.Contains(group.Key);
+                var bar = new Rect(0f, y, width, KitRows.SectionHeight);
+                y = KitRows.SectionBar(y, width, null, (open ? "- " : "+ ") + group.Key, group.Count().ToString());
+                TooltipHandler.TipRegion(bar, "PhobosFramework_SetupFoundFoldDesc".Translate());
+                if (Widgets.ButtonInvisible(bar))
                 {
-                    if (details) detailsShown.Add(page.defName);
-                    else detailsShown.Remove(page.defName);
+                    if (open) tieInGroupsOpen.Remove(group.Key);
+                    else tieInGroupsOpen.Add(group.Key);
                 }
+                if (!open) continue;
+                foreach (PhobosTieInDef tieIn in group) y = DrawTieIn(width, y, tieIn, row++);
+                y += 4f;
             }
-            listing.GapLine();
-            foreach (SetupSetting setting in settings)
-                if (details || always.Contains(setting.Id)) DrawSetting(listing, setting);
         }
-
-        if (page.moreSettings is { Length: > 0 } more)
-        {
-            listing.Gap();
-            Subtle(listing, more);
-        }
-        if (page.guideUrl is { Length: > 0 } url)
-        {
-            listing.Gap();
-            Rect button = listing.GetRect(30f);
-            button.width = 260f;
-            TooltipHandler.TipRegion(button, "PhobosFramework_SetupGuideDesc".Translate());
-            if (Widgets.ButtonText(button, "PhobosFramework_SetupGuide".Translate())) Application.OpenURL(url);
-        }
+        return y;
     }
 
-    /// <summary>The mod's own preview beside its introduction; the text alone where the mod has no preview.</summary>
-    static void DrawIntroduction(Listing_Standard listing, PhobosSetupPageDef page)
+    /// <summary>A mod's card: its preview beside its title, what it does, and a button for its guide.</summary>
+    static float DrawCard(float width, float y, PhobosSetupPageDef card)
     {
-        Texture2D? picture = page.modContentPack?.ModMetaData?.PreviewImage;
-        string text = page.description ?? "";
-        if (picture == null)
+        Texture2D? picture = card.modContentPack?.ModMetaData?.PreviewImage;
+        float textX = picture != null ? PictureWidth + ColumnGap : 0f;
+        float textWidth = width - textX;
+        float top = y;
+        float pictureHeight = picture != null ? PictureWidth * picture.height / Mathf.Max(1f, picture.width) : 0f;
+        if (picture != null) Widgets.DrawTextureFitted(new Rect(0f, y, PictureWidth, pictureHeight), picture, 1f);
+        float textY = Label(textX, y, textWidth, "<b>" + card.LabelCap + "</b>");
+        textY = Label(textX, textY + 2f, textWidth, card.description ?? "") + 6f;
+        if (card.guideUrl is { Length: > 0 } url)
         {
-            listing.Label(text);
-            return;
+            if (KitButtons.Act(new Rect(textX, textY, Mathf.Min(GuideButtonWidth, textWidth), 30f), "PhobosFramework_SetupGuide".Translate(), null,
+                    "PhobosFramework_SetupGuideDesc".Translate()))
+                Application.OpenURL(url);
+            textY += 30f;
         }
-        float textWidth = listing.ColumnWidth - PictureWidth - ColumnGap;
-        float pictureHeight = PictureWidth * picture.height / Mathf.Max(1f, picture.width);
-        Rect row = listing.GetRect(Mathf.Max(pictureHeight, Text.CalcHeight(text, textWidth)));
-        Widgets.DrawTextureFitted(new Rect(row.x, row.y, PictureWidth, pictureHeight), picture, 1f);
-        Widgets.Label(new Rect(row.x + PictureWidth + ColumnGap, row.y, textWidth, row.height), text);
+        return Mathf.Max(top + pictureHeight, textY);
     }
 
-    void DrawPresets(Listing_Standard listing, PhobosSetupPageDef page)
+    static float DrawTieIn(float width, float y, PhobosTieInDef tieIn, int index)
     {
-        listing.Gap();
-        listing.Label("PhobosFramework_SetupPresets".Translate());
-        int matching = SetupWizard.MatchingPreset(page);
-        int count = page.presets.Count;
-        Rect row = listing.GetRect(PresetButtonHeight);
-        float width = (row.width - (count - 1) * 8f) / count;
-        for (int i = 0; i < count; i++)
+        float right = 0f;
+        string? mark = tieIn.standsDown ? "PhobosFramework_SetupFoundStandsDown".Translate().ToString() : null;
+        if (mark != null)
         {
-            SetupPreset preset = page.presets[i];
-            var button = new Rect(row.x + i * (width + 8f), row.y, width, row.height);
-            if (i == matching) Widgets.DrawHighlightSelected(button.ExpandedBy(2f));
-            string label = preset.recommended ? preset.label + " " + "PhobosFramework_SetupRecommended".Translate() : preset.label;
-            TooltipHandler.TipRegion(button, preset.description);
-            if (Widgets.ButtonText(button, label)) session.Apply(page, preset);
+            using (new TextBlock(GameFont.Tiny)) right = Text.CalcSize(mark).x + 16f;
         }
-        listing.Gap(4f);
-        string now = matching >= 0 ? page.presets[matching].label : "PhobosFramework_SetupOwnMix".Translate().ToString();
-        Subtle(listing, "PhobosFramework_SetupNow".Translate(now.Named("PRESET")));
-        if (matching >= 0 && !page.presets[matching].description.NullOrEmpty()) listing.Label(page.presets[matching].description);
+        string text = "<b>" + SetupWizard.TieInName(tieIn) + "</b>: " + tieIn.description;
+        float height;
+        using (new TextBlock(GameFont.Small)) height = Mathf.Max(KitRows.PillHeight + 8f, Text.CalcHeight(text, width - 16f - right) + 6f);
+        var row = new Rect(0f, y, width, height);
+        KitRows.Row(row, index);
+        Label(8f, y + 3f, width - 16f - right, text);
+        if (mark != null)
+        {
+            KitRows.Pill(new Rect(width - right, y + 4f, right - 6f, KitRows.PillHeight), mark, KitColours.Quiet);
+            TooltipHandler.TipRegion(row, "PhobosFramework_SetupFoundStandsDownDesc".Translate());
+        }
+        return y + height;
     }
 
-    void DrawSetting(Listing_Standard listing, SetupSetting setting)
+    float DrawStyle(float width, float y)
     {
-        string label = setting.Restart ? setting.Label + "  " + "PhobosFramework_SettingsNeedsRestart".Translate().Colorize(ColoredText.SubtleGrayColor) : setting.Label;
-        if (setting.IsTick)
+        y = Heading(width, y, "PhobosFramework_SetupStyleTitle".Translate());
+        y = Label(0f, y, width, "PhobosFramework_SetupStyleText".Translate()) + Gap;
+        foreach (string style in SetupRule.Styles)
         {
-            bool on = setting.Current == "true";
-            bool was = on;
-            listing.CheckboxLabeled(label, ref on, setting.Tip);
-            if (on != was) session.Set(setting, on ? "true" : "false");
-            return;
+            (string label, string text) = StyleWords(style);
+            float height = KitChoice.HeightOf(width, text);
+            List<KitMark>? marks = style == SetupRule.Standard ? new List<KitMark> { new("PhobosFramework_SetupMarkRecommended".Translate(), KitColours.Good) } : null;
+            if (KitChoice.Card(new Rect(0f, y, width, height), label, text, session.Style == style, marks)) session.SetStyle(style);
+            y += height + 6f;
         }
-        Rect row = listing.GetRect(Mathf.Max(30f, Text.CalcHeight(label, listing.ColumnWidth / 2f)));
-        Widgets.DrawHighlightIfMouseover(row);
-        if (setting.Tip is { } tip) TooltipHandler.TipRegion(row, tip);
-        Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(row.LeftHalf(), label);
-        Text.Anchor = TextAnchor.UpperLeft;
-        bool clicked = Widgets.ButtonText(row.RightHalf().ContractedBy(0f, 2f), setting.OptionLabel(setting.Current));
-        listing.Gap(listing.verticalSpacing);
-        if (!clicked) return;
-        var menu = new List<FloatMenuOption>();
-        foreach (string key in setting.Options)
-        {
-            string chosen = key;
-            menu.Add(new FloatMenuOption(setting.OptionLabel(chosen), () => session.Set(setting, chosen)));
-        }
-        Find.WindowStack.Add(new FloatMenu(menu));
+        return y;
     }
 
-    void DrawFinish(Listing_Standard listing)
+    float DrawTopic(float width, float y, PhobosSetupTopicDef topic, List<PhobosSetupQuestionDef> questions)
     {
-        Heading(listing, "PhobosFramework_SetupFinishTitle".Translate());
-        List<(SetupSetting Setting, string Was, string Now)> changes = session.Changes();
-        if (changes.Count == 0) listing.Label("PhobosFramework_SetupNoChanges".Translate());
+        y = Heading(width, y, topic.LabelCap);
+        if (!topic.description.NullOrEmpty()) y += KitText.Quiet(new Rect(0f, y, width, 60f), topic.description) + Gap;
+        foreach (PhobosSetupQuestionDef question in questions) y = DrawQuestion(width, y, question) + QuestionGap;
+        return y;
+    }
+
+    float DrawQuestion(float width, float y, PhobosSetupQuestionDef question)
+    {
+        IReadOnlyList<SetupChoice> choices = session.ChoicesOf(question);
+        y = Label(0f, y, width, "<b>" + question.LabelCap + "</b>", GameFont.Medium) + 2f;
+        float x = 0f;
+        if (question.modContentPack != null)
+        {
+            string from = "PhobosFramework_SetupFrom".Translate(question.modContentPack.Name.Named("MOD"));
+            x += KitRows.Tag(x, y, from) + 6f;
+        }
+        if (question.risk is { } risk)
+        {
+            float wide = KitRows.Pill(x, y, RiskWords(risk), RiskColour(risk));
+            TooltipHandler.TipRegion(new Rect(x, y, wide, KitRows.PillHeight), "PhobosFramework_SetupRiskDesc".Translate());
+            x += wide + 6f;
+        }
+        if (choices.Any(c => c.NeedsRestart)) KitRows.Pill(x, y, "PhobosFramework_SetupMarkRestart".Translate(), KitColours.Caution);
+        y += KitRows.PillHeight + 4f;
+        if (!question.description.NullOrEmpty()) y += KitText.Quiet(new Rect(0f, y, width, 80f), question.description) + 6f;
+
+        string? chosen = session.ChosenOf(question);
+        bool cards = choices.Any(c => !c.Description.NullOrEmpty() || c.Sets.Count > 1);
+        if (cards)
+        {
+            foreach (SetupChoice choice in choices)
+            {
+                float height = KitChoice.HeightOf(width, choice.Description);
+                if (KitChoice.Card(new Rect(0f, y, width, height), choice.Label, choice.Description, choice.Key == chosen, Marks(choice)))
+                    session.Choose(question, choice);
+                y += height + 4f;
+            }
+        }
         else
         {
-            listing.Label("PhobosFramework_SetupChanged".Translate());
-            foreach ((SetupSetting setting, string was, string now) in changes)
+            List<string> labels = choices.Select(c => c.Recommended ? c.Label + " " + "PhobosFramework_SetupRecommended".Translate().ToString() : c.Label).ToList();
+            float height = KitChoice.StripHeight(width, labels);
+            int picked = KitChoice.Strip(new Rect(0f, y, width, height), labels, choices.ToList().FindIndex(c => c.Key == chosen),
+                choices.Select(c => c.Sets.Count == 1 ? c.Sets[0].Setting.Tip : null).ToList());
+            if (picked >= 0) session.Choose(question, choices[picked]);
+            y += height + 4f;
+        }
+        if (chosen == null && choices.All(c => !c.LeadsOnly))
+            y += KitText.Quiet(new Rect(0f, y, width, 30f), "PhobosFramework_SetupOwnMix".Translate()) + 4f;
+        if (cards && choices.Any(c => c.Sets.Count > 1)) y = DrawEachSetting(width, y, question, choices);
+        return y;
+    }
+
+    static List<KitMark>? Marks(SetupChoice choice)
+    {
+        if (!choice.Recommended && !choice.NeedsRestart) return null;
+        var marks = new List<KitMark>();
+        if (choice.Recommended) marks.Add(new KitMark("PhobosFramework_SetupMarkRecommended".Translate(), KitColours.Good));
+        if (choice.NeedsRestart) marks.Add(new KitMark("PhobosFramework_SetupMarkRestart".Translate(), KitColours.Caution));
+        return marks;
+    }
+
+    static Color RiskColour(string risk) => risk == "high" ? KitColours.Bad : risk == "moderate" ? KitColours.Caution : KitColours.Quiet;
+
+    /// <summary>Under an answer that sets several settings, each of them on request, so the player can choose them one by one.</summary>
+    float DrawEachSetting(float width, float y, PhobosSetupQuestionDef question, IReadOnlyList<SetupChoice> choices)
+    {
+        bool open = detailsShown.Contains(question.defName);
+        var toggle = new Rect(0f, y, 260f, 24f);
+        if (KitRows.Switch(toggle, "PhobosFramework_SetupShowEach".Translate(), open, "PhobosFramework_SetupShowEachDesc".Translate()))
+        {
+            if (open) detailsShown.Remove(question.defName);
+            else detailsShown.Add(question.defName);
+        }
+        y += toggle.height + 4f;
+        if (!open) return y;
+        List<SetupSetting> settings = choices.SelectMany(c => c.Sets.Select(s => s.Setting)).Distinct().ToList();
+        for (int i = 0; i < settings.Count; i++)
+        {
+            SetupSetting setting = settings[i];
+            var row = new Rect(0f, y, width, SettingRowHeight);
+            KitRows.Row(row, i);
+            string label = setting.Restart ? setting.Label + "  " + "PhobosFramework_SettingsNeedsRestart".Translate().Colorize(KitColours.Quiet) : setting.Label;
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
+                Widgets.Label(new Rect(row.x + 8f, row.y, row.width * 0.55f - 8f, row.height), label.Truncate(row.width * 0.55f - 8f));
+            if (setting.Tip is { } tip) TooltipHandler.TipRegion(row, tip);
+            var value = new Rect(row.x + row.width * 0.55f, row.y + 2f, row.width * 0.45f - 4f, row.height - 4f);
+            if (setting.IsTick)
             {
-                string line = "  - " + "PhobosFramework_SetupChange".Translate(setting.Label.Named("SETTING"), setting.OptionLabel(was).Named("WAS"),
+                bool on = setting.Current == "true";
+                if (KitRows.Switch(value, (on ? "PhobosFramework_SetupOn" : "PhobosFramework_SetupOff").Translate(), on))
+                    session.SetOne(question, setting, on ? "false" : "true");
+            }
+            else if (Widgets.ButtonText(value, setting.OptionLabel(setting.Current)))
+            {
+                var menu = setting.Options.Select(key => new FloatMenuOption(setting.OptionLabel(key), () => session.SetOne(question, setting, key))).ToList();
+                Find.WindowStack.Add(new FloatMenu(menu));
+            }
+            y += SettingRowHeight;
+        }
+        return y + 4f;
+    }
+
+    float DrawReview(float width, float y)
+    {
+        y = Heading(width, y, "PhobosFramework_SetupFinishTitle".Translate());
+        List<(SetupSetting Setting, string Was, string Now)> changes = session.Changes();
+        if (changes.Count == 0) y = Label(0f, y, width, "PhobosFramework_SetupNoChanges".Translate()) + Gap;
+        else
+        {
+            y = KitRows.SectionBar(y, width, null, "PhobosFramework_SetupChanged".Translate(), changes.Count.ToString());
+            for (int i = 0; i < changes.Count; i++)
+            {
+                (SetupSetting setting, string was, string now) = changes[i];
+                string line = "PhobosFramework_SetupChange".Translate(setting.Label.Named("SETTING"), setting.OptionLabel(was).Named("WAS"),
                     setting.OptionLabel(now).Named("NOW"));
-                if (setting.Restart) line += "  " + "PhobosFramework_SettingsNeedsRestart".Translate().Colorize(SettingsUi.WarningColor);
-                listing.Label(line);
+                float height;
+                using (new TextBlock(GameFont.Small)) height = Mathf.Max(SettingRowHeight, Text.CalcHeight(line, width - 16f) + 6f);
+                var row = new Rect(0f, y, width, height);
+                KitRows.Row(row, i);
+                if (setting.Restart) KitRows.Edge(row, KitColours.Caution);
+                Label(10f, y + 4f, width - 16f, line);
+                y += height;
             }
             if (changes.Any(c => c.Setting.Restart))
             {
-                listing.Gap(4f);
-                GUI.color = SettingsUi.WarningColor;
-                listing.Label("PhobosFramework_SetupRestartNote".Translate());
-                GUI.color = Color.white;
+                y += 6f;
+                using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, KitColours.Caution)) y = Label(0f, y, width, "PhobosFramework_SetupRestartNote".Translate());
             }
+            y += Gap;
         }
-        listing.Gap();
-        Subtle(listing, "PhobosFramework_SetupFinishText".Translate());
+        y += KitText.Quiet(new Rect(0f, y, width, 60f), "PhobosFramework_SetupFinishText".Translate());
+        return y;
     }
 
-    void DrawFooter(Rect rect)
+    void DrawFooter(Rect rect, List<(string Key, string Label)> steps, int at)
     {
         var skip = new Rect(rect.x, rect.y, FooterButtonWidth, rect.height);
-        TooltipHandler.TipRegion(skip, "PhobosFramework_SetupSkipDesc".Translate());
-        if (Widgets.ButtonText(skip, "PhobosFramework_SetupSkip".Translate()))
+        if (KitButtons.Act(skip, "PhobosFramework_SetupSkip".Translate(), null, "PhobosFramework_SetupSkipDesc".Translate()))
         {
             session.Skip();
             Close();
         }
         var next = new Rect(rect.xMax - FooterButtonWidth, rect.y, FooterButtonWidth, rect.height);
-        if (step < LastStep)
+        bool last = at >= steps.Count - 1;
+        if (KitButtons.Act(next, (last ? "PhobosFramework_SetupFinish" : "PhobosFramework_SetupNext").Translate(), null))
         {
-            if (Widgets.ButtonText(next, "PhobosFramework_SetupNext".Translate())) GoTo(step + 1);
+            if (last) FinishAndClose();
+            else GoTo(steps, at + 1);
         }
-        else if (Widgets.ButtonText(next, "PhobosFramework_SetupFinish".Translate())) FinishAndClose();
-        if (step > 0)
-        {
-            var back = new Rect(next.x - FooterButtonWidth - 10f, rect.y, FooterButtonWidth, rect.height);
-            if (Widgets.ButtonText(back, "PhobosFramework_SetupBack".Translate())) GoTo(step - 1);
-        }
-        Text.Anchor = TextAnchor.MiddleCenter;
-        GUI.color = ColoredText.SubtleGrayColor;
-        Widgets.Label(new Rect(skip.xMax, rect.y, next.x - skip.xMax - FooterButtonWidth - 10f, rect.height),
-            "PhobosFramework_SetupStepOf".Translate((step + 1).Named("STEP"), (LastStep + 1).Named("COUNT")));
-        GUI.color = Color.white;
-        Text.Anchor = TextAnchor.UpperLeft;
+        var back = new Rect(next.x - FooterButtonWidth - 10f, rect.y, FooterButtonWidth, rect.height);
+        if (at > 0 && KitButtons.Act(back, "PhobosFramework_SetupBack".Translate(), null)) GoTo(steps, at - 1);
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, KitColours.Quiet))
+            Widgets.Label(new Rect(skip.xMax, rect.y, back.x - skip.xMax, rect.height),
+                "PhobosFramework_SetupStepOf".Translate((at + 1).Named("STEP"), steps.Count.Named("COUNT")));
     }
 
     void FinishAndClose()

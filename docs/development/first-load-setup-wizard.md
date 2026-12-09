@@ -1,9 +1,10 @@
 # A setup wizard on first load (9 Nov 2026, designed 28 Nov 2026)
 
-**Status (28 Nov 2026):** built in D'thorga Framework 0.362.0, with a page in each of the eight mods; **not yet tested in game** (test
-rows 732 to 734). The owner recorded the idea on 9 Nov 2026 and asked on 28 Nov 2026 for a generic wizard that introduces new players
-to our mods and helps them set up, then answered its six questions ([answers](#the-owners-answers-28-nov-2026)): on the main menu, in
-the game, presets first, a card per mod, built now, and other mods named. [As built](#as-built-framework-03620) says what differs.
+**Status (10 Dec 2026):** round two built in D'thorga Framework 0.571.0: questions by topic, chosen by the mods it finds and by earlier
+answers, after one play style and a list of what we found ([round two](#round-two-questions-from-what-it-finds-10-dec-2026)); test rows
+732 to 734 and 2183 to 2185. Still to come: a line for every tie-in (about 113, with a gate check), a coverage check that every
+registered setting is asked, and questions for the settings not asked yet. Round one, a page per mod, was built in 0.362.0 (28 Nov
+2026), on the owner's six answers ([answers](#the-owners-answers-28-nov-2026)); [as built](#as-built-framework-03620) says what it did.
 
 How Framework services works now: [systems/framework-services.md](systems/framework-services.md); this record keeps the wizard's history.
 
@@ -29,6 +30,10 @@ How Framework services works now: [systems/framework-services.md](systems/framew
   default) and the switches ([farming soil](farming-soil.md)).
 - **28 Nov 2026** [O]: "we also need to create a genericized wizard screen which will help new players become introduced to our mods
   and help them get setup." Then, by card: "Design record next".
+- **10 Dec 2026** [O], before public release: "it should live in Framework, or the bulk of it anyway, and the functionality of it
+  should be such that it is based therein from what mods of ours (as well as third-party ones that are noticed) it detects from your
+  running game. It will then dynamically generate questions and their pathways for the player from such." Also: take into account
+  the features about to be built, ask the other open sessions, and make extensive use of the UI kit.
 
 ## What it would hold [A]
 
@@ -145,6 +150,82 @@ Each card as put, the chosen option first and marked; every choice was the agent
 - **Keyboard**: Enter goes on, Escape goes back.
 - **A next game**: the page format and the rule are game-free; the window and the settings registry are RimWorld's.
 
+## Round two: questions from what it finds (10 Dec 2026)
+
+**Why a rework, not a fresh start.** The first wizard detected nothing (a page showed because its mod loaded; "other mods" was free
+text shown whether that mod was loaded or not), covered few settings (29 registered; the Radio showed 9 of about 55), drew with its own
+step list, scroll views and restart prompt instead of the UI kit, and had three preset vocabularies. Kept: the setting registry, the
+session (Skip puts everything back), the seen versions, and the window's place on the main menu.
+
+### The owner's answers (10 Dec 2026, by card)
+
+Every choice was the agent's lean.
+
+| # | Card | Chosen | Also offered |
+| --- | --- | --- | --- |
+| 1 | Grouping | **By topic**: a step per subject, with questions from any of our mods | By mod, as in round one. By mod inside topics |
+| 2 | Play style | **One style up front** (Gentle, Standard or Harsh) picks a first answer to every later question | Presets per topic. No styles |
+| 3 | What we found | **Every tie-in, one plain line**, grouped under our mod, folded by default | Only tie-ins with a choice or a stand-down. No list, questions only |
+| 4 | A mod added later | **Reopen with only what it brings**: its card, lines and questions | A note on the main menu with a button. Nothing automatic |
+
+The six other sessions open on 10 Dec 2026 were asked what they were about to build; none touches the wizard's files, and their
+settings are among the questions still to add (below).
+
+### How it works
+
+- **Steps**: Welcome; **What we found** (a card per mod of ours, then a line per other author's mod loaded, under the mod of ours it
+  belongs to); **How do you like to play?** (the first time, and when opened from the settings); a step per topic with questions to
+  ask; a review of the changes; Finish (with the restart prompt where a setting needs one).
+- **Data** (written up for other modders in [framework modding](../framework-modding.md#setup-wizard-questions-framework-05710)):
+  `PhobosSetupPageDef` is now a mod's card only; `PhobosTieInDef` a line about another mod; `PhobosSetupTopicDef` a step;
+  `PhobosSetupQuestionDef` a question, shown only while its mods are loaded (`whenMods`, `whenAnyMod`, `unlessMods`) and after the
+  answers it waits on (`whenAnswers`): **the pathway**. An answer sets registered settings, or nothing when it only leads on.
+- **The rules are game-free** (`Rules/SetupRule.cs`, unit-tested): which questions are shown in order, which answer a style picks
+  (the tagged one, else the recommended, else the first), and the pathway's errors (waiting on a question not asked before it, or on
+  an answer it does not have), logged at start-up.
+- **Six topics** [A]: Before you start; Vehicles and travel; Radio and the wider world; Trade and towns; Health; Fields, weather and
+  power. A topic with nothing to ask is passed over. Trade and towns has no question yet.
+- **Built on the UI kit**: KitSteps (the step list), KitChoice (answer cards and strips) and KitRestart (one restart prompt, shared
+  with the settings window) are new kit pieces with gallery entries; the window uses KitScroll, KitRows and KitButtons throughout.
+
+### Agent defaults [A], for the owner to revise
+
+- **Versions are per question**: raising one asks that question again on its own, keeping the earlier answer as its first pick.
+- **The style fills only what nobody has chosen**: a question whose settings are all at their defaults takes the style's answer; a
+  setting the player already moved (in the settings window or the first wizard) stands, unless they press a style on its step. Without
+  this, everyone who finished the first wizard would have had their choices quietly reset to Standard on updating.
+- **A question that drops off the pathway gives back what it set**, and is not marked seen, so it is asked again when it returns.
+- **Answers that only lead on are remembered** (with the settings, not the save), so a follow-up stays on the pathway next time.
+- **The display modes are one question**, How much detail do you want to read?, setting the Vehicle Systems, Radio and Medical modes
+  together (all Plain by default); each can still be set alone in its mod's settings.
+- **Farming's soil is the first pathway**: Which fields have a soil to care for? is asked only after Can a field's soil be cared
+  for? is answered Field care.
+- **D'thorga Chemistry's machine wear is off for the Gentle style** (its question's gentle value); Standard and Harsh keep it on.
+- **The old presets became answers**: Vehicle Systems' Lighter, Full and Harsher, the Radio's Gentler, Standard and Harsher and
+  Farming's Easier, Standard and Harsher are each one question's three answers, tagged gentle, standard and harsh, so nothing a preset
+  set is lost. Farming's soil settings, which every preset set alike, became questions of their own.
+- **The coverage check will fail the gate**, not only report (built with the questions still to add).
+
+### Still to come
+
+1. **A line for every tie-in** (owner's answer 3): about 113, written from [the tie-in register](tie-in-register.md), each in the
+   tie-in's own `Mods/<Other>/` folder; `tests/test_tie_in_register.py` then checks every conditional folder has a line and every
+   line's mods are in the register. Built so far: Vehicle Systems (every vehicle, and the parts from RimThunder, Vanilla Vehicles
+   Expanded, Rimefeller and Vanilla Gravship Expanded), Vehicles, Medical, Farming, Chemistry, Factory Additions and Water Tap.
+   D'thorga Patches lost its free-text line, and gets its lines in this step.
+2. **A coverage check** (`tests/test_setup_coverage.py`): every registered setting is set by a question or listed, with a reason, as
+   settings-window-only; every setting needing a restart is registered; no setting is set by two questions.
+3. **Questions for what is built and not asked yet**: rescue on the road (on, high risk, the owner's word of 9 Dec 2026), a living
+   economy (Trade and towns), marking what is new, real aircraft speeds, the crewless aircraft settings, overheard mail, and the
+   Radio's other settings, grouped where they belong together; RimPacts following ours once that tie-in is built.
+4. **Pictures of each step** for the owner to look at without playing (KitPictures, a `setup` set), on the owner's word.
+
+### What a next game would need
+
+The question format, the pathway and style rules (`SetupRule`) and the tie-in lines are game-free data and code. A next game needs its
+own window, its own way to read and write a setting by ID, its own list of loaded mods by ID, and its own first-start moment, as in
+round one. The rules could move to phobos-modkit's C# side if a second C# game takes them up.
+
 ## History
 
 - **9 Nov 2026**: recorded for later ("Status: recorded for later"), with an example table of choices that change other authors'
@@ -153,3 +234,5 @@ Each card as put, the chosen option first and marked; every choice was the agent
   answered above as proposals.
 - **19 Nov 2026**: Farming's SL8 made it the wizard's first use.
 - **28 Nov 2026**: the owner asked for it as a generic wizard and for this design.
+- **10 Dec 2026**: round two, on the owner's request for questions and pathways built from the mods found, and four cards; built in
+  Framework 0.571.0.

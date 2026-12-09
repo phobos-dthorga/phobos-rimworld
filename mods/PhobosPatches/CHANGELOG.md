@@ -6,6 +6,13 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.61.3] - 2026-12-10 - Draft
+
+### Changed
+
+- **Its card in the setup wizard** no longer carries a line about other mods: the new wizard lists those itself, beside each mod
+  it finds. Its questions need D'thorga Framework 0.571.0.
+
 ## [0.61.2] - 2026-12-08 - Draft
 
 ### Fixed

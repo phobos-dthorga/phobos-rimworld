@@ -422,8 +422,11 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **Rules Defs: the first loaded wins.** A second mod's instance is ignored, not merged.
 - **The base class for interval map components** was considered and is not built; it waits in [outstanding
   work](../outstanding-work.md).
-- **The setup wizard** (Framework 0.362.0): on the main menu, once per install and again for a page new or changed, a page per mod
-  from `PhobosSetupPageDef`s, its settings registered by each mod with `SetupSettings`; [its record](../first-load-setup-wizard.md).
+- **The setup wizard** (Framework 0.362.0; questions since 0.571.0): on the main menu, once per install and again for what is new.
+  A card per mod (`PhobosSetupPageDef`), a line per other mod loaded (`PhobosTieInDef`), a play style, then questions by topic
+  (`PhobosSetupQuestionDef`, `PhobosSetupTopicDef`), each shown only with its mods and after the answers it waits on. The questions
+  set settings registered by each mod with `SetupSettings`; the pathway is the game-free `SetupRule`. [Its record](../first-load-setup-wizard.md);
+  how to write the Defs: [framework modding](../../framework-modding.md#setup-wizard-questions-framework-05710).
   **Alternate looks** are recorded and not built.
 
 ## Tests

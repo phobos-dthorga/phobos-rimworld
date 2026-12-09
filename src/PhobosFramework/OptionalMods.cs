@@ -45,6 +45,9 @@ public static class OptionalMods
         return result;
     }
 
+    /// <summary>An active mod's name as its About file gives it, or its package ID when it is not active (setup wizard round two, 10 Dec 2026).</summary>
+    public static string NameOf(string packageId) => ModLister.GetActiveModWithIdentifier(packageId, ignorePostfix: true)?.Name ?? packageId;
+
     public static HediffDef? HediffDefNamed(string defName) => Cached(hediffs, defName, DefDatabase<HediffDef>.GetNamedSilentFail);
     public static StatDef? StatDefNamed(string defName) => Cached(stats, defName, DefDatabase<StatDef>.GetNamedSilentFail);
     public static ThingDef? ThingDefNamed(string defName) => Cached(things, defName, DefDatabase<ThingDef>.GetNamedSilentFail);

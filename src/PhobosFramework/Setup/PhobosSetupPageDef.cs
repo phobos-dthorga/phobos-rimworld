@@ -1,59 +1,40 @@
-using System.Collections.Generic;
-using System.Linq;
 using Verse;
 
 namespace Phobos.Framework.Setup;
 
 /// <summary>
-/// One page of the setup wizard (Framework 0.362.0; docs/development/first-load-setup-wizard.md): a mod's introduction card and the
-/// settings worth choosing before a colony. <c>label</c> is its title and <c>description</c> its introduction; the picture is the
-/// mod's own preview. Any mod adds its pages in XML, so a new setting is a row here, never a change to the wizard.
+/// One mod's card in the setup wizard's "What we found" step (Framework 0.362.0 as a page; round two, 10 Dec 2026, a card only:
+/// docs/development/first-load-setup-wizard.md). <c>label</c> is its title and <c>description</c> what the mod does; the picture is the
+/// mod's own preview. Its choices are questions now (<see cref="PhobosSetupQuestionDef"/>), and what it does with other authors' mods is
+/// its tie-ins (<see cref="PhobosTieInDef"/>), shown only when those mods are loaded.
 /// </summary>
 public class PhobosSetupPageDef : Def
 {
-    /// <summary>Where the page sits among the others; pages of equal order keep the mods' load order.</summary>
+    /// <summary>Where the card sits among the others; cards of equal order keep the mods' load order (100).</summary>
     public float order = 100f;
-    /// <summary>Raise it when the page's choices change, so the wizard shows it again to players who saw an older one.</summary>
+    /// <summary>Raise it when the card says something new, so players who saw an older one see it again (1).</summary>
     public int version = 1;
-    /// <summary>The settings, by the IDs their mods registered (<see cref="SetupSettings"/>), in the order shown.</summary>
-    public List<string> settings = new();
-    /// <summary>Named sets of values, shown as buttons; the settings they set are shown one by one only on request.</summary>
-    public List<SetupPreset> presets = new();
-    /// <summary>What this mod changes in other authors' mods, in plain words; shown in amber. Empty for none.</summary>
-    [MustTranslate] public string? otherMods;
-    /// <summary>Where the rest of its settings are, for the line under the rows.</summary>
-    [MustTranslate] public string? moreSettings;
     /// <summary>The player guide's chapter for this mod, opened in the browser.</summary>
     public string? guideUrl;
+}
 
-    /// <summary>The presets as the game-free rule reads them.</summary>
-    public List<IReadOnlyList<(string Setting, string Value)>> PresetValues() =>
-        presets.Select(p => (IReadOnlyList<(string, string)>)p.values.Select(v => (v.setting, v.value)).ToList()).ToList();
+/// <summary>
+/// One thing a mod of ours does with another author's mod, as the setup wizard tells it (round two; the owner's card of 10 Dec 2026, "every
+/// tie-in, one line"). It is shown only while every mod it names is loaded; put it inside the tie-in's own <c>Mods/&lt;Other&gt;/</c> folder
+/// and the mod's <c>LoadFolders.xml</c> loads it only then. <c>description</c> is the one plain line; the other mod's name comes from the
+/// game, or from <c>label</c> when given.
+/// </summary>
+public class PhobosTieInDef : Def
+{
+    /// <summary>The other mods, by package ID: all of them loaded, or it is not shown.</summary>
+    public System.Collections.Generic.List<string> packageIds = new();
+    /// <summary>Ours steps back where theirs does the same thing, rather than adding to it.</summary>
+    public bool standsDown;
 
-    public override IEnumerable<string> ConfigErrors()
+    public override System.Collections.Generic.IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        foreach (SetupPreset preset in presets)
-        {
-            if (preset.label.NullOrEmpty()) yield return "a preset has no label";
-            foreach (SetupValue value in preset.values)
-                if (!settings.Contains(value.setting)) yield return "preset " + preset.label + " sets " + value.setting + ", which is not in settings";
-        }
+        if (packageIds.Count == 0) yield return "names no other mod";
+        if (description.NullOrEmpty()) yield return "has no description: the one line the wizard shows";
     }
-}
-
-/// <summary>A named set of values: "As the game plays", the recommended one, a harsher one.</summary>
-public class SetupPreset
-{
-    [MustTranslate] public string label = "";
-    [MustTranslate] public string description = "";
-    public bool recommended;
-    public List<SetupValue> values = new();
-}
-
-/// <summary>One setting's value in a preset: the setting's ID and its value's key ("true", "false", an option's name).</summary>
-public class SetupValue
-{
-    public string setting = "";
-    public string value = "";
 }

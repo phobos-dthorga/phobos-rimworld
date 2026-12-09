@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Farming's questions in the setup wizard (round two; docs/development/first-load-setup-wizard.md, the owner's cards of 10 Dec
+       2026). The settings are registered in FarmingMod.RegisterSetup. The answers of "How should machines and hands share the fields?" are the
+       page's three presets of 28 Nov 2026 (Easier, Standard, Harsher) less the soil settings, which every preset set alike and which are
+       now questions of their own. Farming's soil preset (SL8) joins as a question when soil is built. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FarmingHands</defName>
+    <label>How should machines and hands share the fields?</label>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>10</order>
+    <answers>
+      <li>
+        <key>easier</key>
+        <label>Easier</label>
+        <description>Colonists may sow and harvest a new paddock by hand too, and a machine's driver never fails a harvest.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>farming.handsMayHelp</setting><value>true</value></li>
+          <li><setting>farming.driverCanFail</setting><value>false</value></li>
+          <li><setting>farming.handsUseSeed</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>Standard</label>
+        <description>A new paddock is for machines only, and a machine's driver can fail a harvest as a colonist by hand can.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>farming.handsMayHelp</setting><value>false</value></li>
+          <li><setting>farming.driverCanFail</setting><value>true</value></li>
+          <li><setting>farming.handsUseSeed</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As Standard, and colonists sowing by hand take seed from a stockpile, as machines do.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>farming.handsMayHelp</setting><value>false</value></li>
+          <li><setting>farming.driverCanFail</setting><value>true</value></li>
+          <li><setting>farming.handsUseSeed</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FarmingSoilRules</defName>
+    <label>Can a field's soil be cared for?</label>
+    <description>Ploughed, fed, limed and tested for a bigger harvest. A field nobody cares for gives what it does in the plain game, never less.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>20</order>
+    <setting>farming.soilRules</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Only once soil can be cared for: the pathway's first use. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FarmingSoilEverywhere</defName>
+    <label>Which fields have a soil to care for?</label>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>30</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_FarmingSoilRules</question><answers><li>FieldCare</li></answers></li>
+    </whenAnswers>
+    <answers>
+      <li>
+        <key>paddocks</key>
+        <label>Paddocks only</label>
+        <description>Only growing zones marked as worked by machines have a soil to care for.</description>
+        <recommended>true</recommended>
+        <sets><li><setting>farming.soilEverywhere</setting><value>false</value></li></sets>
+      </li>
+      <li>
+        <key>everywhere</key>
+        <label>Every growing zone</label>
+        <description>Every growing zone has one, so a colony with no machines can feed and lime its fields too.</description>
+        <sets><li><setting>farming.soilEverywhere</setting><value>true</value></li></sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

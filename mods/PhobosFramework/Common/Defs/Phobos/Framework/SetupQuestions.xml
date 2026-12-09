@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Framework's questions in the setup wizard (round two; docs/development/first-load-setup-wizard.md, the owner's cards of 10 Dec
+       2026). Each sets settings the Framework registers (FrameworkMod.RegisterSetup), or, for how much to show, those of every mod of ours
+       that has one. Raise a question's version when it or its answers change, so players are asked it again. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_BillParts</defName>
+    <label>Whose parts should our buildings and vehicles be built from?</label>
+    <description>Some things of ours are built from parts: an engine, a fuel tank, tyres. Other mods may make such parts too.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>20</order>
+    <answers>
+      <li>
+        <key>others</key>
+        <label>Other mods' parts where they make one</label>
+        <description>Where a mod you have makes a part that suits, a build asks for that part; everything else is ours. Repairs take either.</description>
+        <recommended>true</recommended>
+        <sets><li><setting>framework.billParts</setting><value>OthersWhereInstalled</value></li></sets>
+      </li>
+      <li>
+        <key>ours</key>
+        <label>Always our own parts</label>
+        <description>A build asks only for our own parts and materials, whatever else you have.</description>
+        <sets><li><setting>framework.billParts</setting><value>AlwaysOurs</value></li></sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- One question for every mod of ours that shows figures: their settings windows keep a choice each. An answer sets only those of the
+       mods loaded. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_HowMuchToShow</defName>
+    <label>How much detail do you want to read?</label>
+    <description>What vehicles, radios and medical equipment show when you look at them.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>30</order>
+    <answers>
+      <li>
+        <key>plain</key>
+        <label>Plain</label>
+        <description>Words only: no figures or percentages.</description>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.displayMode</setting><value>Plain</value></li>
+          <li><setting>radio.displayMode</setting><value>Plain</value></li>
+          <li><setting>medical.displayMode</setting><value>Plain</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>operator</key>
+        <label>Operator</label>
+        <description>The figures someone who works the equipment would want to see.</description>
+        <sets>
+          <li><setting>vehicles.displayMode</setting><value>Operator</value></li>
+          <li><setting>radio.displayMode</setting><value>Operator</value></li>
+          <li><setting>medical.displayMode</setting><value>Operator</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>engineer</key>
+        <label>Engineer</label>
+        <description>The full working, line by line.</description>
+        <sets>
+          <li><setting>vehicles.displayMode</setting><value>Engineer</value></li>
+          <li><setting>radio.displayMode</setting><value>Engineer</value></li>
+          <li><setting>medical.displayMode</setting><value>Engineer</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_KeepGameLogAlive</defName>
+    <label>Keep the game's log going after its message limit?</label>
+    <description>The game stops writing its log after 10,000 messages in a session, so a fault after that leaves no trace. Kept going, the log names the message that filled it.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>40</order>
+    <setting>framework.keepGameLogAlive</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_GasSource</defName>
+    <label>Where should gases come from?</label>
+    <description>Smoke and fumes are taken from the game and other mods where they already exist, and ours fill in only where nothing else does.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>80</order>
+    <setting>framework.gasSourceMode</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_StandbyPower</defName>
+    <label>Should idle buildings use less power?</label>
+    <description>A workbench, television, turret or powered door draws full power only while in use, and lights in empty rooms dim.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>80</order>
+    <setting>framework.standbyPower</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RainSoaksFields</defName>
+    <label>Should rain soak open fields?</label>
+    <description>Rain wets the soil crops grow in outdoors. It only ever helps them grow.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>70</order>
+    <setting>framework.rainSoaksFields</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

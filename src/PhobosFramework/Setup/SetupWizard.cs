@@ -1,132 +1,388 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
-using RimWorld;
 using Verse;
 
 namespace Phobos.Framework.Setup;
 
+/// <summary>One answer as the wizard offers it: from a question's XML, or one option of a short-form question's setting.</summary>
+public sealed class SetupChoice
+{
+    public readonly string Key;
+    public readonly string Label;
+    public readonly string? Description;
+    public readonly IReadOnlyCollection<string> Styles;
+    public readonly bool Recommended;
+    /// <summary>The registered settings it sets, each to a value; empty when it only leads on.</summary>
+    public readonly IReadOnlyList<(SetupSetting Setting, string Value)> Sets;
+
+    public SetupChoice(string key, string label, string? description, IReadOnlyCollection<string> styles, bool recommended,
+        IReadOnlyList<(SetupSetting Setting, string Value)> sets)
+    {
+        Key = key;
+        Label = label;
+        Description = description;
+        Styles = styles;
+        Recommended = recommended;
+        Sets = sets;
+    }
+
+    public bool LeadsOnly => Sets.Count == 0;
+    public bool NeedsRestart => Sets.Any(s => s.Setting.Restart);
+}
+
 /// <summary>
-/// The setup wizard's service (Framework 0.362.0; docs/development/first-load-setup-wizard.md, the owner's cards of 28 Nov 2026): on the
-/// main menu, once per install, and again only for pages that are new or changed; reopened from D'thorga Framework's settings. It only
-/// drives settings that already exist, through <see cref="SetupSettings"/>. The window presents; everything it changes goes through here.
+/// The setup wizard's service (Framework 0.362.0; round two, the owner's cards of 10 Dec 2026; docs/development/first-load-setup-wizard.md):
+/// on the main menu, once per install, and again only for what is new, changed, or brought by a mod added since; reopened from D'thorga
+/// Framework's settings. It asks questions chosen by the mods it finds loaded and by the answers before them, and only drives settings that
+/// already exist, through <see cref="SetupSettings"/>. The window presents; everything it changes goes through here.
 /// </summary>
 public static class SetupWizard
 {
-    /// <summary>Every page, in order, with a setting list trimmed to what is registered (a tie-in's settings only with its mod).</summary>
-    public static List<PhobosSetupPageDef> Pages() =>
+    static Dictionary<string, int> Seen => FrameworkMod.Settings.setupSeen;
+    internal static Dictionary<string, string> Remembered => FrameworkMod.Settings.setupAnswers;
+
+    /// <summary>The mods' cards, in order.</summary>
+    public static List<PhobosSetupPageDef> Cards() =>
         DefDatabase<PhobosSetupPageDef>.AllDefsListForReading
             .OrderBy(p => p.order)
             .ThenBy(p => p.modContentPack?.loadOrder ?? int.MaxValue)
             .ToList();
 
-    /// <summary>The settings a page shows now: those registered.</summary>
-    public static List<SetupSetting> SettingsOf(PhobosSetupPageDef page) =>
-        page.settings.Select(SetupSettings.Get).Where(s => s != null).Select(s => s!).ToList();
+    /// <summary>The tie-ins whose every other mod is loaded, by our mod's load order.</summary>
+    public static List<PhobosTieInDef> TieIns() =>
+        DefDatabase<PhobosTieInDef>.AllDefsListForReading
+            .Where(t => t.packageIds.All(OptionalMods.IsActive))
+            .OrderBy(t => t.modContentPack?.loadOrder ?? int.MaxValue)
+            .ThenBy(t => TieInName(t), StringComparer.OrdinalIgnoreCase)
+            .ToList();
 
-    /// <summary>Its settings no preset sets: shown at all times.</summary>
-    public static HashSet<string> OutsidePresets(PhobosSetupPageDef page) =>
-        new(SetupRule.OutsidePresets(page.settings, page.PresetValues()));
+    /// <summary>The other mods a tie-in names, as the player knows them.</summary>
+    public static string TieInName(PhobosTieInDef tieIn) =>
+        !tieIn.label.NullOrEmpty() ? tieIn.LabelCap.ToString() : string.Join(" + ", tieIn.packageIds.Select(OptionalMods.NameOf));
 
-    /// <summary>The preset the settings match now, or -1.</summary>
-    public static int MatchingPreset(PhobosSetupPageDef page) =>
-        SetupRule.MatchingPreset(page.PresetValues(), id => SetupSettings.Get(id)?.Current);
+    /// <summary>Every question, in the wizard's order: by topic, then by its place in the topic, then by mod.</summary>
+    public static List<PhobosSetupQuestionDef> Questions() =>
+        DefDatabase<PhobosSetupQuestionDef>.AllDefsListForReading
+            .Where(q => q.topic != null)
+            .OrderBy(q => q.topic!.order)
+            .ThenBy(q => q.topic!.defName, StringComparer.Ordinal)
+            .ThenBy(q => q.order)
+            .ThenBy(q => q.modContentPack?.loadOrder ?? int.MaxValue)
+            .ThenBy(q => q.defName, StringComparer.Ordinal)
+            .ToList();
 
-    static Dictionary<string, int> SeenPages => FrameworkMod.Settings.setupSeen;
+    /// <summary>Whether the mods loaded let it be asked.</summary>
+    public static bool ModsAllow(PhobosSetupQuestionDef question) =>
+        SetupRule.ModsAllow(question.whenMods, question.whenAnyMod, question.unlessMods, OptionalMods.IsActive);
 
-    /// <summary>The pages the player has not seen at their present version.</summary>
-    public static List<PhobosSetupPageDef> DuePages()
+    internal static IReadOnlyList<(string Question, IReadOnlyCollection<string> Answers)> When(PhobosSetupQuestionDef question) =>
+        question.whenAnswers.Select(w => (w.question, (IReadOnlyCollection<string>)w.answers)).ToList();
+
+    /// <summary>
+    /// Its answers as they can be offered now: a short form's setting's options, or the XML's answers with only the settings that are
+    /// registered. An answer whose every setting is missing (its mod is not loaded) is left out; fewer than two left means it is not asked.
+    /// </summary>
+    public static List<SetupChoice> ChoicesOf(PhobosSetupQuestionDef question)
     {
-        List<PhobosSetupPageDef> pages = Pages();
-        var due = new HashSet<string>(SetupRule.DuePages(SeenPages, pages.Select(p => (p.defName, p.version))));
-        return pages.Where(p => due.Contains(p.defName)).ToList();
+        var choices = new List<SetupChoice>();
+        if (question.setting is { } id)
+        {
+            if (SetupSettings.Get(id) is not { } setting) return choices;
+            foreach (string option in setting.Options)
+            {
+                var styles = new List<string>();
+                if (Same(option, question.gentle)) styles.Add(SetupRule.Gentle);
+                if (Same(option, setting.Default)) styles.Add(SetupRule.Standard);
+                if (Same(option, question.harsh)) styles.Add(SetupRule.Harsh);
+                choices.Add(new SetupChoice(option, setting.OptionLabel(option), null, styles, Same(option, setting.Default),
+                    new[] { (setting, option) }));
+            }
+            return choices;
+        }
+        foreach (SetupAnswer answer in question.answers)
+        {
+            var sets = answer.sets.Select(v => (Setting: SetupSettings.Get(v.setting), v.value)).Where(v => v.Setting != null)
+                .Select(v => (v.Setting!, v.value)).ToList();
+            if (answer.sets.Count > 0 && sets.Count == 0) continue;
+            choices.Add(new SetupChoice(answer.key, answer.label.CapitalizeFirst(), answer.description, answer.styles, answer.recommended, sets));
+        }
+        return choices.Count >= 2 ? choices : new List<SetupChoice>();
     }
 
-    /// <summary>At start-up, on the main menu: opens the wizard with the pages due, if any. A game started straight into a save waits.</summary>
+    static bool Same(string a, string? b) => b != null && string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+    internal static bool Due(Def def, int version) => SetupRule.Due(Seen, def.defName, version);
+
+    /// <summary>At start-up, on the main menu: opens the wizard when anything is new to the player. A game started straight into a save waits.</summary>
     public static void OpenIfDue()
     {
         if (Current.ProgramState != ProgramState.Entry || Find.WindowStack == null) return;
-        List<PhobosSetupPageDef> due = DuePages();
-        if (due.Count == 0) return;
-        Find.WindowStack.Add(new Dialog_PhobosSetup(new SetupSession(due, firstTime: SeenPages.Count == 0)));
-        Note("opened", () => due.Count == Pages().Count ? "every page" : "new pages");
+        var session = new SetupSession(everything: false);
+        if (!session.HasAnything) return;
+        Find.WindowStack.Add(new Dialog_PhobosSetup(session));
+        Note("opened", () => session.FirstTime ? "first time" : "new questions or mods");
     }
 
-    /// <summary>From D'thorga Framework's settings: every page, at any time.</summary>
+    /// <summary>From D'thorga Framework's settings: everything, at any time.</summary>
     public static void OpenAll()
     {
-        Find.WindowStack.Add(new Dialog_PhobosSetup(new SetupSession(Pages(), firstTime: false)));
+        Find.WindowStack.Add(new Dialog_PhobosSetup(new SetupSession(everything: true)));
         Note("opened", () => "from the settings");
     }
 
-    internal static void MarkSeen(IEnumerable<PhobosSetupPageDef> pages)
+    /// <summary>
+    /// Once Defs are loaded: logs each broken pathway (a question waiting on one asked after it, or on an answer it lacks), since such a
+    /// question would never be asked. Short-form questions' answers are known only once their settings are registered, which is so by now.
+    /// </summary>
+    public static void CheckPathways()
     {
-        foreach (PhobosSetupPageDef page in pages) SeenPages[page.defName] = page.version;
+        List<PhobosSetupQuestionDef> questions = Questions();
+        foreach (string error in SetupRule.PathwayErrors(questions.Select(q => (q.defName, (IReadOnlyCollection<string>)q.AnswerKeys(), When(q))).ToList()))
+            FrameworkMod.Logger.Error("setup wizard: " + error);
+    }
+
+    internal static void MarkSeen(IEnumerable<(string DefName, int Version)> things)
+    {
+        foreach ((string defName, int version) in things) Seen[defName] = version;
         LoadedModManager.GetMod<FrameworkMod>()?.WriteSettings();
     }
 
-    /// <summary>Test rows 732 to 734's seen-in-play note, one per case: opened, preset, finished, skipped. Its text is built only when wanted.</summary>
-    internal static void Note(string variant, System.Func<string> what)
+    /// <summary>The seen-in-play note, one per case: opened, preset (a play style or an answer), finished, skipped. Its text is built only when wanted.</summary>
+    internal static void Note(string variant, Func<string> what)
     {
         if (Phobos.Framework.Seen.Wants("framework.setup-wizard", variant: variant)) Phobos.Framework.Seen.Note("framework.setup-wizard", what: what(), variant: variant);
     }
 }
 
 /// <summary>
-/// One showing of the wizard: the pages shown, each setting's value when it opened, and what finishing or skipping does with them.
+/// One showing of the wizard: what it shows, each setting's value when it opened, the answer chosen to each question, and what finishing
+/// or skipping does with them. A question shown for the first time, its settings still at their defaults, takes the play style's answer at once, so the player sees what the
+/// style chose and Finish keeps it; a question that drops off the pathway gives its settings back.
 /// </summary>
 public sealed class SetupSession
 {
-    public readonly List<PhobosSetupPageDef> Pages;
-    /// <summary>The first showing on this install: the welcome says so.</summary>
+    /// <summary>Opened from the settings window: every card, tie-in and question, not only what is new.</summary>
+    public readonly bool Everything;
+    /// <summary>The first showing on this install: nothing was seen before.</summary>
     public readonly bool FirstTime;
+    public readonly List<PhobosSetupPageDef> Cards;
+    public readonly List<PhobosTieInDef> TieIns;
+    /// <summary>How many mods are loaded, ours and everyone's, and how many of them are ours, for the welcome.</summary>
+    public readonly int ModCount;
+    public readonly int OurModCount;
+    public string Style { get; private set; }
+
+    readonly List<PhobosSetupQuestionDef> askable;
+    readonly Dictionary<string, List<SetupChoice>> choices = new();
     readonly Dictionary<string, string> before = new();
+    readonly Dictionary<string, string?> opening = new();
+    readonly Dictionary<string, string?> chosen = new();
+    readonly HashSet<string> byHand = new();
+    readonly HashSet<string> applied = new();
+    List<PhobosSetupQuestionDef> onPathway = new();
 
-    public SetupSession(List<PhobosSetupPageDef> pages, bool firstTime)
+    /// <summary>The start every package ID of ours has (PhobosDthorga.Radio and the like).</summary>
+    const string OurPackagePrefix = "PhobosDthorga.";
+
+    public SetupSession(bool everything)
     {
-        Pages = pages;
-        FirstTime = firstTime;
-        foreach (SetupSetting setting in pages.SelectMany(SetupWizard.SettingsOf)) before[setting.Id] = setting.Current;
+        Everything = everything;
+        FirstTime = FrameworkMod.Settings.setupSeen.Count == 0;
+        Style = SetupRule.Styles.Contains(FrameworkMod.Settings.setupStyle) ? FrameworkMod.Settings.setupStyle : SetupRule.Standard;
+        ModCount = LoadedModManager.RunningModsListForReading.Count;
+        OurModCount = LoadedModManager.RunningModsListForReading.Count(m => m.PackageId.StartsWith(OurPackagePrefix, StringComparison.OrdinalIgnoreCase));
+        Cards = SetupWizard.Cards().Where(c => everything || SetupWizard.Due(c, c.version)).ToList();
+        TieIns = SetupWizard.TieIns().Where(t => everything || SetupWizard.Due(t, 1)).ToList();
+        foreach (SetupSetting setting in SetupSettings.All) before[setting.Id] = setting.Current;
+        askable = new List<PhobosSetupQuestionDef>();
+        foreach (PhobosSetupQuestionDef question in SetupWizard.Questions())
+        {
+            List<SetupChoice> offered = SetupWizard.ChoicesOf(question);
+            if (offered.Count < 2) continue;
+            askable.Add(question);
+            choices[question.defName] = offered;
+            opening[question.defName] = chosen[question.defName] = Opening(question, offered);
+        }
+        Refresh();
     }
 
-    /// <summary>Sets every value a preset names that is registered.</summary>
-    public void Apply(PhobosSetupPageDef page, SetupPreset preset)
+    /// <summary>The answer a question shows when the wizard opens: the one remembered, if its settings still hold; else the one they match.</summary>
+    static string? Opening(PhobosSetupQuestionDef question, List<SetupChoice> offered)
     {
-        foreach (SetupValue value in preset.values) SetupSettings.Get(value.setting)?.Set(value.value);
-        SetupWizard.Note("preset", () => page.defName + ": " + preset.label);
+        if (SetupWizard.Remembered.TryGetValue(question.defName, out string? key) && offered.FirstOrDefault(c => c.Key == key) is { } remembered
+            && (remembered.LeadsOnly || Holds(remembered)))
+            return remembered.Key;
+        int at = Matching(offered);
+        return at >= 0 ? offered[at].Key : null;
     }
 
-    public void Set(SetupSetting setting, string key) => setting.Set(key);
+    static bool Holds(SetupChoice choice) => choice.Sets.All(s => string.Equals(s.Setting.Current, s.Value, StringComparison.OrdinalIgnoreCase));
+
+    static int Matching(List<SetupChoice> offered)
+    {
+        var sets = offered.Select(c => (IReadOnlyList<(string, string)>)c.Sets.Select(s => (s.Setting.Id, s.Value)).ToList()).ToList();
+        return SetupRule.MatchingPreset(sets, id => SetupSettings.Get(id)?.Current);
+    }
+
+    /// <summary>Whether there is anything to show: when opened by itself at start-up, nothing new means it stays shut.</summary>
+    public bool HasAnything => Cards.Count > 0 || TieIns.Count > 0 || Asked.Any();
+
+    /// <summary>The play style is asked the first time and whenever the player opens the wizard themselves.</summary>
+    public bool AsksStyle => FirstTime || Everything;
+
+    bool Due(PhobosSetupQuestionDef question) => SetupWizard.Due(question, question.version);
+
+    /// <summary>The questions put to the player now: on the pathway, and new to them unless they asked for everything.</summary>
+    public IEnumerable<PhobosSetupQuestionDef> Asked => onPathway.Where(q => Everything || Due(q));
+
+    /// <summary>The topics with a question put to the player, in order, each with its questions.</summary>
+    public List<(PhobosSetupTopicDef Topic, List<PhobosSetupQuestionDef> Questions)> Topics() =>
+        Asked.GroupBy(q => q.topic!).Select(g => (g.Key, g.ToList())).ToList();
+
+    public IReadOnlyList<SetupChoice> ChoicesOf(PhobosSetupQuestionDef question) =>
+        choices.TryGetValue(question.defName, out List<SetupChoice>? offered) ? offered : Array.Empty<SetupChoice>();
+
+    /// <summary>The answer the question shows: for one that leads on, the answer chosen; otherwise the one its settings hold now, or null
+    /// for the player's own mix.</summary>
+    public string? ChosenOf(PhobosSetupQuestionDef question)
+    {
+        if (!chosen.TryGetValue(question.defName, out string? key) || key == null) return null;
+        List<SetupChoice> offered = choices[question.defName];
+        SetupChoice? choice = offered.FirstOrDefault(c => c.Key == key);
+        if (choice == null) return null;
+        if (choice.LeadsOnly || Holds(choice)) return key;
+        int at = Matching(offered);
+        return at >= 0 ? offered[at].Key : null;
+    }
+
+    /// <summary>The player picks an answer: its settings are set, and the pathway is worked out again.</summary>
+    public void Choose(PhobosSetupQuestionDef question, SetupChoice choice)
+    {
+        byHand.Add(question.defName);
+        Apply(question, choice);
+        SetupWizard.Note("preset", () => question.defName + ": " + choice.Key);
+        Refresh();
+    }
+
+    /// <summary>The player sets one of an answer's settings by itself: the question shows the answer that now matches, or their own mix.</summary>
+    public void SetOne(PhobosSetupQuestionDef question, SetupSetting setting, string key)
+    {
+        setting.Set(key);
+        byHand.Add(question.defName);
+        applied.Add(question.defName);
+        chosen[question.defName] = ChosenOf(question);
+        Refresh();
+    }
+
+    /// <summary>The player picks a play style: every question they have not answered themselves takes the style's answer.</summary>
+    public void SetStyle(string style)
+    {
+        if (!SetupRule.Styles.Contains(style)) return;
+        Style = style;
+        foreach (PhobosSetupQuestionDef question in onPathway.ToList())
+            if (!byHand.Contains(question.defName) && StyleChoice(question) is { } choice) Apply(question, choice);
+        SetupWizard.Note("preset", () => "style " + style);
+        Refresh();
+    }
+
+    SetupChoice? StyleChoice(PhobosSetupQuestionDef question)
+    {
+        List<SetupChoice> offered = choices[question.defName];
+        string? key = SetupRule.StyleAnswer(offered.Select(c => (c.Key, c.Styles, c.Recommended)).ToList(), Style);
+        return offered.FirstOrDefault(c => c.Key == key);
+    }
+
+    /// <summary>Whether every setting the question's answers set is still at its default.</summary>
+    bool AtDefaults(PhobosSetupQuestionDef question) =>
+        choices[question.defName].SelectMany(c => c.Sets).All(s => string.Equals(s.Setting.Current, s.Setting.Default, StringComparison.OrdinalIgnoreCase));
+
+    void Apply(PhobosSetupQuestionDef question, SetupChoice choice)
+    {
+        chosen[question.defName] = choice.Key;
+        foreach ((SetupSetting setting, string value) in choice.Sets) setting.Set(value);
+        applied.Add(question.defName);
+    }
+
+    /// <summary>
+    /// Works out the pathway again: a question new to the player, its settings still at their defaults, takes the style's answer the first time it is on the pathway (one asked
+    /// again at a new version keeps the answer it had); a question
+    /// that has dropped off gives back what it set, unless a question still on the pathway set the same.
+    /// </summary>
+    void Refresh()
+    {
+        for (int pass = 0; pass <= askable.Count; pass++)
+        {
+            List<string> shown = SetupRule.Shown(askable.Select(q => (q.defName, SetupWizard.ModsAllow(q), SetupWizard.When(q))).ToList(),
+                id => chosen.TryGetValue(id, out string? key) ? key : null);
+            var shownSet = new HashSet<string>(shown);
+            onPathway = askable.Where(q => shownSet.Contains(q.defName)).ToList();
+            bool changed = false;
+            foreach (PhobosSetupQuestionDef question in onPathway)
+            {
+                if (applied.Contains(question.defName) || byHand.Contains(question.defName) || !Due(question)) continue;
+                // Asked again at a new version: an answer the player gave before stands, rather than the style's.
+                if (FrameworkMod.Settings.setupSeen.ContainsKey(question.defName) && opening[question.defName] != null) continue;
+                // A setting the player has already moved off its default (in the settings window, or the first wizard) stands too: the
+                // style fills only what nobody has chosen yet. Pressing a style on its step still sets them all (SetStyle).
+                if (!AtDefaults(question)) continue;
+                if (StyleChoice(question) is not { } choice) continue;
+                Apply(question, choice);
+                changed = true;
+            }
+            foreach (PhobosSetupQuestionDef question in askable.Where(q => !shownSet.Contains(q.defName) && applied.Contains(q.defName)).ToList())
+            {
+                GiveBack(question, shownSet);
+                changed = true;
+            }
+            if (!changed) return;
+        }
+    }
+
+    void GiveBack(PhobosSetupQuestionDef question, HashSet<string> shown)
+    {
+        var stillSet = new HashSet<string>(askable.Where(q => shown.Contains(q.defName) && applied.Contains(q.defName))
+            .SelectMany(q => choices[q.defName].Where(c => c.Key == chosen[q.defName]).SelectMany(c => c.Sets.Select(s => s.Setting.Id))));
+        foreach (SetupChoice choice in choices[question.defName])
+        foreach ((SetupSetting setting, _) in choice.Sets)
+            if (!stillSet.Contains(setting.Id) && before.TryGetValue(setting.Id, out string? was)) setting.Set(was);
+        applied.Remove(question.defName);
+        byHand.Remove(question.defName);
+        chosen[question.defName] = opening[question.defName];
+    }
 
     /// <summary>What changed since the wizard opened: the setting, its value then and now.</summary>
     public List<(SetupSetting Setting, string Was, string Now)> Changes() =>
         before.Select(b => (Setting: SetupSettings.Get(b.Key), Was: b.Value))
-            .Where(c => c.Setting != null && c.Setting.Current != c.Was)
+            .Where(c => c.Setting != null && !string.Equals(c.Setting.Current, c.Was, StringComparison.OrdinalIgnoreCase))
             .Select(c => (c.Setting!, c.Was, c.Setting!.Current))
             .ToList();
 
-    /// <summary>Keeps the choices: writes each mod's settings file, marks the pages seen, and asks for a restart when a choice needs one.</summary>
+    IEnumerable<(string, int)> Shown() =>
+        Cards.Select(c => (c.defName, c.version))
+            .Concat(TieIns.Select(t => (t.defName, 1)))
+            .Concat(onPathway.Select(q => (q.defName, q.version)));
+
+    /// <summary>Keeps the choices: writes each mod's settings file, remembers the answers and the style, marks what was shown as seen, and
+    /// asks for a restart when a choice needs one.</summary>
     public void Finish()
     {
         List<(SetupSetting Setting, string Was, string Now)> changes = Changes();
         foreach (Mod owner in changes.Select(c => c.Setting.Owner).Distinct()) owner.WriteSettings();
-        SetupWizard.MarkSeen(Pages);
+        foreach (PhobosSetupQuestionDef question in onPathway)
+            if (chosen.TryGetValue(question.defName, out string? key) && key != null) SetupWizard.Remembered[question.defName] = key;
+        FrameworkMod.Settings.setupStyle = Style;
+        SetupWizard.MarkSeen(Shown());
         SetupWizard.Note("finished", () => changes.Count + " change(s)");
-        List<string> restart = changes.Where(c => c.Setting.Restart).Select(c => "  - " + c.Setting.Label).ToList();
-        if (restart.Count == 0) return;
-        NamedArgument names = string.Join("\n", restart).Named("SETTINGS");
-        // As the settings window asks (SettingsBook): restart now from the main menu; in a game, a reminder only.
-        if (Current.ProgramState == ProgramState.Entry)
-            Find.WindowStack.Add(new Dialog_MessageBox("PhobosFramework_SettingsRestartAtMenu".Translate(names),
-                "PhobosFramework_SettingsRestartNow".Translate(), GenCommandLine.Restart, "PhobosFramework_SettingsRestartLater".Translate()));
-        else Find.WindowStack.Add(new Dialog_MessageBox("PhobosFramework_SettingsRestartInGame".Translate(names)));
+        Kit.KitRestart.Ask(changes.Where(c => c.Setting.Restart).Select(c => c.Setting.Label));
     }
 
-    /// <summary>Skips: every setting goes back to what it was when the wizard opened, and the pages count as seen.</summary>
+    /// <summary>Skips: every setting goes back to what it was when the wizard opened, and what was shown counts as seen.</summary>
     public void Skip()
     {
         foreach (KeyValuePair<string, string> was in before) SetupSettings.Get(was.Key)?.Set(was.Value);
-        SetupWizard.MarkSeen(Pages);
-        SetupWizard.Note("skipped", () => Pages.Count + " page(s)");
+        SetupWizard.MarkSeen(Shown());
+        SetupWizard.Note("skipped", () => Asked.Count() + " question(s)");
     }
 }

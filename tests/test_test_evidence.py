@@ -103,6 +103,12 @@ class TestEvidenceMapTests(unittest.TestCase):
     def test_the_map_names_each_row_once(self):
         self.assertEqual([], testpass.repeated_evidence(ROOT))
 
+    def test_no_part_is_named_like_a_row(self):
+        """A row written inside the row above's parts still parses, and is read as a part of it (rows 2181-2182 inside 2180, 10 Dec 2026)."""
+        misplaced = [f'{row}: part "{name}"' for row, entry in self.map['rows'].items() if isinstance(entry, dict)
+                     for name in entry.get('parts', {}) if re.fullmatch(r'\d+', name)]
+        self.assertEqual([], misplaced, 'a row number inside another row\'s parts: close that row\'s "parts" before it')
+
 
 if __name__ == '__main__':
     unittest.main()

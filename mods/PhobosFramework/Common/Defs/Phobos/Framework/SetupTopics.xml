@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The setup wizard's topics (round two; docs/development/first-load-setup-wizard.md, the owner's card of 10 Dec 2026, "by topic"): each
+       a step, with the questions any of our mods put in it. A topic with nothing to ask is passed over. A mod adds a question to a topic by
+       naming it; a new topic needs a good reason, as every one is a step more. -->
+  <Phobos.Framework.Setup.PhobosSetupTopicDef>
+    <defName>PhobosSetupTopic_Basics</defName>
+    <label>Before you start</label>
+    <description>Choices best made before a colony begins. Some take effect only after a restart: the game asks when you finish.</description>
+    <order>10</order>
+  </Phobos.Framework.Setup.PhobosSetupTopicDef>
+  <Phobos.Framework.Setup.PhobosSetupTopicDef>
+    <defName>PhobosSetupTopic_Vehicles</defName>
+    <label>Vehicles and travel</label>
+    <description>How vehicles run, wear and break, and how they travel.</description>
+    <order>20</order>
+  </Phobos.Framework.Setup.PhobosSetupTopicDef>
+  <Phobos.Framework.Setup.PhobosSetupTopicDef>
+    <defName>PhobosSetupTopic_Radio</defName>
+    <label>Radio and the wider world</label>
+    <description>Who hears your calls, who warns you of trouble, and what can go wrong on the air.</description>
+    <order>30</order>
+  </Phobos.Framework.Setup.PhobosSetupTopicDef>
+  <Phobos.Framework.Setup.PhobosSetupTopicDef>
+    <defName>PhobosSetupTopic_Trade</defName>
+    <label>Trade and towns</label>
+    <description>How the towns around you trade, lend and change.</description>
+    <order>40</order>
+  </Phobos.Framework.Setup.PhobosSetupTopicDef>
+  <Phobos.Framework.Setup.PhobosSetupTopicDef>
+    <defName>PhobosSetupTopic_Health</defName>
+    <label>Health and danger</label>
+    <description>Burns, smoke and bad air, and how your colonists look after each other.</description>
+    <order>50</order>
+  </Phobos.Framework.Setup.PhobosSetupTopicDef>
+  <Phobos.Framework.Setup.PhobosSetupTopicDef>
+    <defName>PhobosSetupTopic_Land</defName>
+    <label>Fields, weather and power</label>
+    <description>Your fields and the machines that work them, the weather, and saving power.</description>
+    <order>60</order>
+  </Phobos.Framework.Setup.PhobosSetupTopicDef>
+</Defs>

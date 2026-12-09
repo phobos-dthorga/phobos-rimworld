@@ -5,6 +5,14 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.373.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **Its setup page is now six questions** in the setup wizard: how many metres wide a map cell is, how dangerous the airwaves
+  should be (the old Gentler, Standard and Harsher), allies' raid warnings, radar warning of drop-pod and air raids, radio
+  terminals' noise and homes in orbit. Its questions need D'thorga Framework 0.571.0.
+
 ## [0.372.0] - 2026-12-10 - Draft
 
 ### Added

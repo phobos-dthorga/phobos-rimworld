@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Weather's questions in the setup wizard (round two; docs/development/first-load-setup-wizard.md, the owner's cards of 10 Dec
+       2026). Both settings are D'thorga Framework's (FrameworkMod.RegisterSetup), asked only with this mod, which gives them something to do. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_WeatherCard</defName>
+    <label>Where should the weather card stand?</label>
+    <description>A small card with the days ahead, on every map with a barometer or a weather screen.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>40</order>
+    <setting>framework.weatherCard</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FrostWarnings</defName>
+    <label>Should you be warned of frost?</label>
+    <description>The evening before a night cold enough to cost you crops, a letter says which and about how many. It needs a weather screen that is read in the mornings.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>50</order>
+    <setting>framework.frostWarnings</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

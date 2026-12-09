@@ -40,6 +40,9 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitColours` | The palette: `Quiet`, `Dim`, `Good`, `Caution`, `Bad` |
 | `KitIcons` | Picture lookups that show our mark, never the game's red X, when a file is missing |
 | `KitGuard` | The guard the bases use, for a screen of another kind |
+| `KitSteps` | A list of steps down the side of a window: those done, the one you are on lit, those to come; a click returns the step chosen (Framework 0.571.0) |
+| `KitChoice`, `KitMark` | Answers to a question: `Card`, a card with a title, a line of text, marks such as "recommended" and the game's own radio button, edged in gold when chosen (`HeightOf` sizes it); `Strip`, short answers side by side (`StripHeight`) (Framework 0.571.0) |
+| `KitRestart` | The one prompt for settings that need a restart: at the main menu it offers to restart now, in a game it says to save first (Framework 0.571.0) |
 | `ChoiceLetter_PhobosOffer` | A letter that asks the player something, with the game's own countdown |
 | `KitTimeStrip`, `KitSpan` | A time strip: spans of a stretch of time in their colours, the gaps none covers marked, divisions and a line for now; `Covered` and `LongestGap` sum them (the core's `SpanRule`) |
 | `KitSpectrum`, `KitSpectrumPanel`, `KitPeak`, `KitBar` | A spectrum strip: a row of panels, each a stretch of frequencies with its signals as glowing peaks, a floor line, and bars laid over it; one may be selected, and a click on a panel is returned |
@@ -67,7 +70,7 @@ lag behind the kit for a while**: the gallery in your game is always the kit as 
 
 ![The mark shown where a picture is missing](images/kit/icons.png)
 
-The time strip (`timestrip`, Framework 0.484.0), the spectrum strip (`spectrum`) and the waterfall (`waterfall`, both Framework 0.496.0) have
+The time strip (`timestrip`, Framework 0.484.0), the spectrum strip (`spectrum`), the waterfall (`waterfall`, both Framework 0.496.0), the steps (`steps`) and the answers (`choices`, both Framework 0.571.0) have
 no picture yet: they come with the next picture run. The gallery shows them.
 
 ## 1. Copy the example

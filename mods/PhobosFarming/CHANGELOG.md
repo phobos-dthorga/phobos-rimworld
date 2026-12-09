@@ -4,6 +4,14 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **Its setup page is now questions** in the setup wizard: how machines and hands share the fields, and whether a field's soil can
+  be cared for; only if it can, which fields have a soil to care for. With The Dead Man's Switch Legion loaded, the wizard says its
+  Agricultural Frame drops hay only for crops that leave straw. Its questions need D'thorga Framework 0.571.0.
+
 ## [0.12.1] - 2026-12-08 - Draft
 
 ### Fixed

@@ -4,6 +4,12 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.150.0] - 2026-12-10 - Draft
+
+### Changed
+
+- **Its card in the setup wizard** says, with Vehicle Framework loaded, how other mods' vehicles are matched to ours. Its questions need D'thorga Framework 0.571.0.
+
 ## [0.149.0] - 2026-12-10 - Draft
 
 ### Added

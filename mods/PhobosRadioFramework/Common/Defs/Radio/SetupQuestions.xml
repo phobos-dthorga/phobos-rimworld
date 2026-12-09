@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Radio Framework's questions in the setup wizard (round two; docs/development/first-load-setup-wizard.md, the owner's cards of
+       10 Dec 2026). The settings are registered in RadioMod.RegisterSetup. The answers of "How dangerous should the airwaves be?" are the
+       page's three presets of 28 Nov 2026 (Gentler, Standard, Harsher), unchanged. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioMetresPerCell</defName>
+    <label>How many metres wide is one cell of the map?</label>
+    <description>Radio reach, distances and cable losses are worked out in metres. Changing it later changes every distance, so links that worked may stop. 1 m matches the furniture; about 26 m matches walking speed.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>50</order>
+    <setting>radio.metresPerCell</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioDanger</defName>
+    <label>How dangerous should the airwaves be?</label>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>10</order>
+    <answers>
+      <li>
+        <key>gentler</key>
+        <label>Gentler</label>
+        <description>Nobody ambushes a trader you call for, jammers leave radios alone, and relay masts never wear out or get knocked down.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>radio.listenersAmbushTraders</setting><value>false</value></li>
+          <li><setting>radio.jammingReachesRadios</setting><value>false</value></li>
+          <li><setting>radio.relayMastLosses</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>Standard</label>
+        <description>A hostile settlement that hears you call a trader may ambush it, and a jammer's noise drowns radios near it, yours too. Relay masts left on the world map stay standing.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>radio.listenersAmbushTraders</setting><value>true</value></li>
+          <li><setting>radio.jammingReachesRadios</setting><value>true</value></li>
+          <li><setting>radio.relayMastLosses</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As Standard, and relay masts left on the world map wear out and can be knocked down by raiders.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>radio.listenersAmbushTraders</setting><value>true</value></li>
+          <li><setting>radio.jammingReachesRadios</setting><value>true</value></li>
+          <li><setting>radio.relayMastLosses</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioAlliesWarn</defName>
+    <label>Should allies warn you of raids by radio?</label>
+    <description>When raiders head for your colony and an ally is in reach of your radio stations, the ally calls to warn you, and the raid arrives a few hours later.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>20</order>
+    <setting>radio.alliesWarnOfRaids</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioRadarHolds</defName>
+    <label>Should radar give warning of drop-pod and air raids?</label>
+    <description>A raid the radar sees coming arrives later, by how far out it was seen, and a letter warns of it. Raids that walk in are not held.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>30</order>
+    <setting>radio.radarHoldsRaids</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioTerminalNoise</defName>
+    <label>Should radio terminals make radio noise?</label>
+    <description>A radio terminal's computer makes electrical noise, as real ones do, so an antenna close to it hears colonists less well.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>40</order>
+    <setting>radio.terminalNoise</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_RadioOrbitalHomes</defName>
+    <label>Should homes in orbit circle the planet?</label>
+    <description>A home of yours in orbit goes round the planet as a satellite does, so it talks with the ground only while it passes over: mail, calls and convoys wait for a pass.</description>
+    <topic>PhobosSetupTopic_Radio</topic>
+    <order>50</order>
+    <setting>radio.orbitalHomesCircle</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

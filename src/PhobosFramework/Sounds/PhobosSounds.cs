@@ -87,7 +87,7 @@ public static class SoundsElsewhere
     {
         foreach (string packageId in packageIds)
         {
-            if (OptionalMods.IsActive(packageId)) return ModLister.GetActiveModWithIdentifier(packageId, ignorePostfix: true)?.Name ?? packageId;
+            if (OptionalMods.IsActive(packageId)) return OptionalMods.NameOf(packageId);
         }
         var wanted = new List<string>(words);
         foreach (SoundDef def in DefDatabase<SoundDef>.AllDefsListForReading)

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Medical's questions in the setup wizard (round two; docs/development/first-load-setup-wizard.md, the owner's cards of 10 Dec
+       2026). The settings are registered in MedicalMod.RegisterSetup; how much its equipment shows is D'thorga Framework's question for every
+       mod. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalTriage</defName>
+    <label>How far may doctors go without your orders?</label>
+    <description>For your colonists, unless you set someone on their own. Operations the doctors queue appear in the list like any other and are withdrawn once the condition is gone.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>10</order>
+    <setting>medical.triageColonists</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalSelfMedication</defName>
+    <label>Should people in pain fetch their own painkillers?</label>
+    <description>A colonist up and about in serious pain takes the best painkiller their drug policy allows. Check your drug policies first. Teetotalers never do.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>20</order>
+    <setting>medical.selfMedication</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalCausticFast</defName>
+    <label>Should tox gas act fast?</label>
+    <description>Off, the gas stings, seems to pass, and the real harm comes on hours later. On, closer to the game's own feel, it hurts at once.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>30</order>
+    <setting>medical.causticFast</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalFireHeat</defName>
+    <label>Should fires heat the air around them in the open?</label>
+    <description>Each fire outdoors heats the cells around it: anyone close by can suffer heatstroke and burns, crops stop growing and food spoils.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>40</order>
+    <setting>medical.fireHeatOutdoors</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

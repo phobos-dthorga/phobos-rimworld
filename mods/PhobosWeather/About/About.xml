@@ -4,7 +4,7 @@
   <name>D'thorga Weather</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.2.1</modVersion>
+  <modVersion>0.3.0</modVersion>
   <description>A small weather station whose odds are true. A barometer tells you what comes next. A weather screen, read by somebody each morning, tells you three days: the chance of rain, the temperature hour by hour, and frost the evening before it takes your crops.
 
 When the station says 70%, it rains about seven times in ten. It is never certain, and it never cheats: the weather is still chosen by the game, by the same odds as always. A fire, a drought or something unnatural still changes the sky as it would without this mod, and the station says so when nobody could have seen it coming.
